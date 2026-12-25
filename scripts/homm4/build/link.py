@@ -27,13 +27,7 @@ LIBCMT and OLDNAMES. The Rich header says that a C object was loaded before all 
 its two libraries.
 
 What the original had and we do not: nine objects of the game's C compiler. LINK dropped all their functions, since nobody calls
-them, and kept their data behind that of windows_game, the last C++ object:
-
-    0xa87938    the words of a query: "", basic, info, rules, players, status, packets, echo, secure
-    0xa87960    a record of 240 bytes that begins with two INVALID_SOCKETs, and at 0xa87a50 the pointer to it
-    0xa87a54    char[64] "master.gamespy.com"              all three: GameSpy's Query & Reporting, a library in C
-    0xa87ac4    80 00 00 ... (64 bytes)                    the padding of MD5
-    0xa87b04    1
+them, and kept their data behind that of windows_game, the last C++ object (docs/matching/README.md lists it).
 
 What they imported counts, too. LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those included that it drops later.
 The order of the original's import tables comes out for few sets of dropped imports, and one of them has the Rich header's sum, if

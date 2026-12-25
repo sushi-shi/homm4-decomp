@@ -129,7 +129,7 @@ static t_artifact_file read_file_id(std::string keyword)
 {
 	for (t_artifact_file i = t_artifact_file(0); i < sizeof(k_file_keywords) / sizeof(k_file_keywords[0]); enum_incr(i))
 	{
-		if (_strcmpi(k_file_keywords[i], keyword.c_str()) == 0)
+		if (stricmp(k_file_keywords[i], keyword.c_str()) == 0)
 			return i;
 	}
 	return k_file_none;

@@ -79,7 +79,7 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 
 			// The number alone would be wrong after a change of the enumeration.
 			read_string16(stream, keyword);
-			if (_strcmpi(get_obstacle_keyword(m_type).c_str(), keyword.c_str()) != 0)
+			if (stricmp(get_obstacle_keyword(m_type).c_str(), keyword.c_str()) != 0)
 			{
 				t_obstacle_type type = get_obstacle_type(keyword);
 

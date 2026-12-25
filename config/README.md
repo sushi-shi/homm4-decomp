@@ -24,7 +24,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/unit-names.tsv` | units that no symbol names | hand |
 | `retail/names.tsv` | names that no source line can claim | hand |
 | `retail/folds.tsv` | further names of functions that the linker folded, with the reason | hand |
-| `retail/vendor-imports.tsv` | what Bink's and Miles's DLLs supply: `dll name hint symbol` | hand, from the import table |
+| `retail/vendor-imports.tsv` | what the DLLs of DirectX 8, Bink and Miles supply: `dll name hint symbol compiler form` | hand, from the import table |
 | `retail/stand-ins.tsv` | ranges of the executable that stand for vendor libraries we do not have | hand |
 | `retail/source-times.tsv` | compile times of the units with an unnamed namespace | hand, from RTTI names |
 | `vc6/builds.toml` | the compiler's DLLs that `homm4 vc6` knows, by hash | hand |

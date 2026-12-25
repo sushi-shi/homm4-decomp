@@ -204,7 +204,7 @@ namespace
 		{
 			bool operator()(t_layer_origin const& layer, std::string const& name)
 			{
-				return _strcmpi(layer.name.c_str(), name.c_str()) < 0;
+				return stricmp(layer.name.c_str(), name.c_str()) < 0;
 			}
 		};
 

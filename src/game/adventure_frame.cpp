@@ -332,6 +332,10 @@ void set_visible_materials(t_material_display& display, bool only_gold)
 
 DATA(0x00a98c6c)
 t_counted_ptr<t_dialog_cheat> g_cheats_window;
+
+// Evidence: its place in .bss, in front of the flags of force_end_turn and process_messages.
+DATA(0x00a992c8)
+bool g_enter_down_was_pressed = false;
 }
 
 VA(0x004a32a0, 0xed)
@@ -2057,7 +2061,7 @@ void t_adventure_frame::process_arriving_caravans()
 }
 
 DATA(0x00a992c9)
-static bool s_is_forcing_end_turn;
+static bool s_is_forcing_end_turn = false;
 
 // When the time of the turn is up. A window that the player has open closes first, and the function comes again.
 VA(0x004b26f0, 0x22b)
@@ -4025,12 +4029,6 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 		m_map_window->halt_movement();
 }
 
-namespace
-{
-	DATA(0x00a992c8)
-	bool g_enter_down_was_pressed;
-}
-
 VA(0x004be660, 0x149)
 bool t_adventure_frame::key_up(t_key_event event)
 {
@@ -4670,7 +4668,7 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 }
 
 DATA(0x00a992ca)
-static bool s_processes_messages;
+static bool s_processes_messages = false;
 
 VA(0x004c1760, 0x120)
 void t_adventure_frame::process_queued_messages()

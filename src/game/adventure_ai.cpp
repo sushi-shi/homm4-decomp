@@ -1966,6 +1966,12 @@ void t_adventure_ai::build_damage_spell_list()
 	}
 }
 
+// Dead in retail (never called): the list is built, but nothing reads it.
+std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
+{
+	return m_damage_spells;
+}
+
 // The armies that belong to nobody.
 VA(0x00480e60, 0x25a)
 void t_adventure_ai::do_neutral_player()
@@ -3488,11 +3494,28 @@ float t_adv_ai_data_cache::get_ai_value(t_town const* town)
 	return result.first->second;
 }
 
+// Dead in retail (never called), like the two below: reset_army() forgets the values of everybody.
+void t_adv_ai_data_cache::reset_ai_value(t_creature_stack const* stack)
+{
+	m_stack_values.erase(stack);
+}
+
+void t_adv_ai_data_cache::reset_ai_value(t_creature_array const* army)
+{
+	m_army_values.erase(army);
+}
+
+void t_adv_ai_data_cache::reset_ai_value(t_town const* town)
+{
+	m_town_values.erase(town);
+}
+
 VA(0x00486530, 0x1ca)
 float t_adv_ai_data_cache::value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left,
                                                   t_creature_array const& right)
 {
-	t_pair_value_map::value_type                value(t_creature_array_pair(&left, &right), 0);
+	t_creature_array_pair                       pair(&left, &right);
+	t_pair_value_map::value_type                value(pair, 0);
 	std::pair<t_pair_value_map::iterator, bool> result = m_swap_values.insert(value);
 
 	if (result.second)
@@ -3504,12 +3527,25 @@ float t_adv_ai_data_cache::value_of_creature_swap(t_adventure_ai const& ai, t_cr
 	return result.first->second;
 }
 
+// Dead in retail (never called): the armies and garrisons ask value_of_combat() itself.
+float t_adv_ai_data_cache::value_of_combat(t_creature_array const& attacker, t_creature_array const& defender)
+{
+	t_creature_array_pair                       pair(&attacker, &defender);
+	t_pair_value_map::value_type                value(pair, 0);
+	std::pair<t_pair_value_map::iterator, bool> result = m_combat_values.insert(value);
+
+	if (result.second)
+		result.first->second = ::value_of_combat(&attacker, &defender);
+	return result.first->second;
+}
+
 VA(0x004867b0, 0x67)
 float t_adv_ai_data_cache::value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender,
                                                 bool at_attacker)
 {
-	std::pair<t_pair_value_map::iterator, bool> result =
-		m_combat_losses.insert(t_pair_value_map::value_type(t_creature_array_pair(&attacker, &defender), 0));
+	t_creature_array_pair                       pair(&attacker, &defender);
+	t_pair_value_map::value_type                value(pair, 0);
+	std::pair<t_pair_value_map::iterator, bool> result = m_combat_losses.insert(value);
 
 	if (result.second)
 		result.first->second = ::value_lost_in_combat(&attacker, &defender, at_attacker);

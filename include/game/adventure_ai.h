@@ -127,6 +127,7 @@ public:
 	{
 		return m_ship_cost;
 	}
+	std::vector<t_spell> const& get_damage_spells() const;
 	float                   get_ship_construction_barrier() const;
 	t_material_array const& get_ship_cost() const;
 	int                     get_spell_immunity_levels() const;

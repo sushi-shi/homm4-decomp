@@ -670,8 +670,8 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	m_obelisk_treasures_placed.reset();
 	m_used_names.clear();
 	m_artifact_importance.clear();
-	m_spell_importance.clear();
-	m_unknown_6b4.clear();
+	m_parchment_importance.clear();
+	m_scroll_importance.clear();
 }
 
 VA(0x004ce6c0, 0x5a)
@@ -1287,11 +1287,11 @@ bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t
 	if (header.version < 23)
 	{
 		m_artifact_importance.clear();
-		m_spell_importance.clear();
-		m_unknown_6b4.clear();
+		m_parchment_importance.clear();
+		m_scroll_importance.clear();
 		return true;
 	}
-	return m_artifact_importance.read(stream) && m_spell_importance.read(stream) && m_unknown_6b4.read(stream);
+	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
 void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
@@ -6032,11 +6032,11 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 	if (version < 28)
 	{
 		m_artifact_importance.clear();
-		m_spell_importance.clear();
-		m_unknown_6b4.clear();
+		m_parchment_importance.clear();
+		m_scroll_importance.clear();
 		return true;
 	}
-	return m_artifact_importance.read(stream) && m_spell_importance.read(stream) && m_unknown_6b4.read(stream);
+	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
 // The game has only the copies in its callers.
@@ -6044,9 +6044,9 @@ bool t_adventure_map::write_ai_importance_maps(std::streambuf& stream) const
 {
 	if (!m_artifact_importance.write(stream))
 		return false;
-	if (!m_spell_importance.write(stream))
+	if (!m_parchment_importance.write(stream))
 		return false;
-	if (!m_unknown_6b4.write(stream))
+	if (!m_scroll_importance.write(stream))
 		return false;
 	return true;
 }

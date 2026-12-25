@@ -1,7 +1,7 @@
 // What an object must have to stand on a map: a place to be drawn, a footprint and an owner.
 //
-// Evidence: 2002 has an object file abstract_adv_object. The numbers of its initializers exclude
-// adventure_object_memory_cache.h, which adventure_object.h needs.
+// Evidence: the debug build has an object file abstract_adv_object. The numbers of its initializers
+// exclude adventure_object_memory_cache.h, which adventure_object.h needs.
 #ifndef ABSTRACT_ADV_OBJECT_H
 #define ABSTRACT_ADV_OBJECT_H
 

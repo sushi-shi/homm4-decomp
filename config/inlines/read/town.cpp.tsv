@@ -80,7 +80,7 @@ t_town::buy_building(t_town_building)	c45ae096da81	read beside 2002, nothing los
 t_town::can_afford(t_town_building) const	28edf6ff88be	read beside 2002, nothing lost
 t_town::can_build(t_town_building) const	9eecb49cd44e	read beside 2002, nothing lost
 t_town::can_buy(t_town_building) const	047f5b10f7e1	read beside 2002, nothing lost
-t_town::captured(t_army *, t_adventure_frame *)	b02fce51e90d	compiled without the message to the loser over the network and with a test of the new owner more (is_local, by fit): equal
+t_town::captured(t_army *, t_adventure_frame *)	b85c42c94e44	compiled without the message to the loser over the network and with a test of the new owner more (is_local, by fit): equal
 t_town::check_bonus_buildings(t_army *, t_window *, bool)	ecb51450dbaf	compiled without the test for can_act at the beginning: equal
 t_town::create_building(t_town_building)	b9da3145489b	equal to 2002 but for update_state, which is virtual in Complete: 15 bytes for the call and 2 for the saved register
 t_town::create_creatures(t_creature_type, int, int)	bfecdaf6d57c	compiled without the price in gold (the traits' cost is used directly) and with an assert on one local at the end: equal (the text of the assert is not known, count >= 0 fits)
@@ -89,7 +89,7 @@ t_town::destroy()	0f4924fbf888	read beside 2002, nothing lost
 t_town::display_growth_breakdown_window(t_town_building, t_window *)	3ea9286dc12f	compiled without the plural name of the creature and without set_default_result: 113 calls each; what is left is the frame alone: nine places of 3 or 6 bytes, locals on the other side of 0x80
 t_town::execute_script(t_town_scriptable_event, t_army *)	13ee8f4d59fd	equal to 2002 but for two things: execute was virtual there (+12), and the last argument of the context, the town, was 0 as it still is in the Mac's (-2)
 t_town::find_new_ship_position(t_adv_map_point &, bool) const	7d538c8ad5b0	compiled as it stands: equal
-t_town::free_prisoners()	39356356d598	compiled with a plain pointer to the adjacent armies (the owned pointer is Complete's): 104 calls each; seven locals lie on the other side of 0x80; left: +2 at the second replacer, -3 at get_adjacent_armies, +1 at the size behind it, -3 at can_add_hero of the army, +1 where the hero is given to the freed ones
+t_town::free_prisoners()	29718fd2e856	compiled with a plain pointer to the adjacent armies (the owned pointer is Complete's): 104 calls each; seven locals lie on the other side of 0x80; left: +2 at the second replacer, -3 at get_adjacent_armies, +1 at the size behind it, -3 at can_add_hero of the army, +1 where the hero is given to the freed ones
 t_town::get_adjacent_armies()	084c28843960	read beside 2002, nothing lost
 t_town::get_ai_town_data_cache() const	75dcd191b2ca	read beside 2002, nothing lost
 t_town::get_anti_stealth_level() const	37937863151d	read beside 2002, nothing lost

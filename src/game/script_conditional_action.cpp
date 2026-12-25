@@ -2,7 +2,7 @@
 
 #include "script_conditional_action.h"
 
-#include "adventure_map.h" // Complete sets up k_tile_size here (0x8248b0), although the numbers of 2002 do without this header
+#include "adventure_map.h" // Complete sets up k_tile_size here (0x8248b0), although the numbers of the debug build do without this header
 #include "script_context.h"
 #include "va.h"
 

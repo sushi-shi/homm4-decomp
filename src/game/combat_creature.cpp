@@ -118,8 +118,8 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 {
 	initialize();
 	m_wounds = stack->get_wounds();
-	m_defense_skill_bonus[0] = stack->get_defense_bonus(false);
-	m_defense_skill_bonus[1] = stack->get_defense_bonus(true);
+	m_defense_factors[0] = stack->get_defense_bonus(false);
+	m_defense_factors[1] = stack->get_defense_bonus(true);
 	transfer_spells(stack);
 	m_creature_id = m_battlefield.get_new_battlefield_id();
 	m_morale = stack->get_morale();
@@ -900,18 +900,18 @@ void t_combat_creature::on_moving()
 }
 
 VA(0x005edbd0, 0x50)
-void t_combat_creature::refresh_label_position(bool moved)
+void t_combat_creature::refresh_label_position(bool avoids_others)
 {
 	if (m_label != 0 && get_number() != 0)
-		m_battlefield.move_object(*m_label, m_label->compute_position(moved));
+		m_battlefield.move_object(*m_label, m_label->compute_position(avoids_others));
 }
 
 VA(0x005edc20, 0x9d)
-void t_combat_creature::on_moved(bool teleported)
+void t_combat_creature::on_moved(bool cell_changed)
 {
 	t_battlefield& battlefield = m_battlefield;
 
-	if (teleported)
+	if (cell_changed)
 		battlefield.add_threat(this);
 	battlefield.set_creature_drawing_order(*this);
 	refresh_label_position(true);
@@ -929,7 +929,7 @@ bool t_combat_creature::has_ability(t_creature_ability ability) const
 	switch (ability)
 	{
 	case k_ability_area_effect:
-		if (m_cheating_state == k_cheating_2)
+		if (m_cheating_state == k_cheating_jack)
 			return true;
 		break;
 	case k_ability_block:
@@ -1553,7 +1553,7 @@ int t_combat_creature::get_attack_range() const
 VA(0x005efa50, 0x1d)
 t_missile_type t_combat_creature::get_missile_type() const
 {
-	if (m_cheating_state == k_cheating_2)
+	if (m_cheating_state == k_cheating_jack)
 		return k_missile_boulder;
 	return m_creature_stack->get_missile_type();
 }
@@ -1600,10 +1600,10 @@ int t_combat_creature::get_combat_movement() const
 		movement >>= 1;
 	switch (m_cheating_state)
 	{
-	case k_cheating_1:
+	case k_cheating_adam:
 		movement += 15000;
 		break;
-	case k_cheating_2:
+	case k_cheating_jack:
 		if (movement > 1200)
 			movement = 1200;
 		break;
@@ -2228,7 +2228,7 @@ void t_combat_creature::set_influence()
 VA(0x005f1ed0, 0x282)
 float t_combat_creature::get_defense_bonus(bool ranged) const
 {
-	float bonus = m_defense_skill_bonus[ranged];
+	float bonus = m_defense_factors[ranged];
 
 	if (m_is_elevated)
 		bonus *= 2.0f;
@@ -3736,13 +3736,13 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
 // The damage of a turn of shooting. The target can shoot back: the damage of that goes to the retaliation target, which is this
 // creature or one that stands in front of it.
 VA(0x005f79a0, 0x125)
-int t_combat_creature::project_ranged_damage(t_combat_creature const& target, int& damage,
+int t_combat_creature::project_ranged_damage(t_combat_creature const& target, int& retaliation_damage,
                                              t_combat_creature const*& retaliation_target) const
 {
 	int result = 0;
 	int attacks = get_attacks(true);
 
-	damage = 0;
+	retaliation_damage = 0;
 	retaliation_target = this;
 	if (target.can_retaliate(*this, true, 1) && m_battlefield.get_difficulty() >= k_difficulty_intermediate)
 	{
@@ -3759,14 +3759,14 @@ int t_combat_creature::project_ranged_damage(t_combat_creature const& target, in
 		attacks--;
 		result = get_ranged_damage(target, 0, 0);
 		if (attacker_first && !target_first)
-			damage = target.get_ranged_damage(*retaliation_target, result, 0);
+			retaliation_damage = target.get_ranged_damage(*retaliation_target, result, 0);
 		else
-			damage = target.get_ranged_damage(*retaliation_target, 0, 0);
+			retaliation_damage = target.get_ranged_damage(*retaliation_target, 0, 0);
 	}
 	while (attacks-- != 0)
 	{
 		if (retaliation_target == this)
-			result += get_ranged_damage(target, damage, result);
+			result += get_ranged_damage(target, retaliation_damage, result);
 		else
 			result += get_ranged_damage(target, 0, result);
 	}
@@ -3774,12 +3774,12 @@ int t_combat_creature::project_ranged_damage(t_combat_creature const& target, in
 }
 
 VA(0x005f7ad0, 0x142)
-t_combat_path_finder& t_combat_creature::get_path_finder(bool unknown) const
+t_combat_path_finder& t_combat_creature::get_path_finder(bool ignores_targets) const
 {
-	t_owned_ptr<t_combat_path_finder>& path_finder = m_ai_data->path_finders[unknown];
+	t_owned_ptr<t_combat_path_finder>& path_finder = m_ai_data->path_finders[ignores_targets];
 
 	if (path_finder.get() == 0)
-		path_finder.reset(new t_combat_path_finder(*this, unknown));
+		path_finder.reset(new t_combat_path_finder(*this, ignores_targets));
 	return *path_finder;
 }
 
@@ -4322,7 +4322,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_default_spell = t_spell(get<short>(stream));
 	m_is_defending = get<unsigned char>(stream) != 0;
 	m_defense_bonus = get<short>(stream);
-	::read(stream, m_defense_skill_bonus, sizeof(m_defense_skill_bonus));
+	::read(stream, m_defense_factors, sizeof(m_defense_factors));
 	m_got_bad_luck = get<unsigned char>(stream) != 0;
 	m_got_bad_morale = get<unsigned char>(stream) != 0;
 	m_got_good_luck = get<unsigned char>(stream) != 0;
@@ -4475,7 +4475,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	put<short>(stream, m_default_spell);
 	put<unsigned char>(stream, m_is_defending);
 	put<short>(stream, m_defense_bonus);
-	::write(stream, m_defense_skill_bonus, sizeof(m_defense_skill_bonus));
+	::write(stream, m_defense_factors, sizeof(m_defense_factors));
 	put<unsigned char>(stream, m_got_bad_luck);
 	put<unsigned char>(stream, m_got_bad_morale);
 	put<unsigned char>(stream, m_got_good_luck);

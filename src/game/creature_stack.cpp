@@ -551,7 +551,7 @@ int t_creature_stack::get_spell_cost(t_spell spell) const
 }
 
 VA(0x00651760, 0x2b)
-int t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const
+int t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
 	int percentage = 100 + grail_data.get_grail_spell_bonus(get_spell_alignment(spell));
 

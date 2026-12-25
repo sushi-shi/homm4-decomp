@@ -325,13 +325,13 @@ int t_abstract_combat_creature::get_spell_cost(t_spell spell) const
 }
 
 VA(0x0040ccd0, 0x1e)
-int t_abstract_combat_creature::get_spell_power(t_spell spell, int base) const
+int t_abstract_combat_creature::get_spell_power(t_spell spell, int number) const
 {
-	return get_spell_power(spell, get_grail_data(), base);
+	return get_spell_power(spell, get_grail_data(), number);
 }
 
 VA(0x0040ccf0, 0x1f)
-int t_abstract_combat_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const
+int t_abstract_combat_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
 	return m_creature_stack->get_spell_power(spell, grail_data, m_number);
 }

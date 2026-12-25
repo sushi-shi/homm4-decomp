@@ -21,7 +21,7 @@ t_attackable_obstacle::t_attackable_obstacle(t_combat_object_model_cache const& 
 }
 
 VA(0x00556550, 0x17)
-int t_attackable_obstacle::get_total_hits(bool permanent, t_spell spell) const
+int t_attackable_obstacle::get_total_hits(bool permanent, t_spell ignored_spell) const
 {
 	return m_hit_points - m_wounds;
 }

@@ -89,7 +89,7 @@ public:
 	virtual int                          get_speed() const;
 	virtual int                          get_spell_cost(t_spell spell) const;
 	virtual int                          get_spell_points() const;
-	virtual int  get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const;
+	virtual int  get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const;
 	virtual bool has_ability(t_creature_ability ability) const;
 	virtual bool knows_spell(t_spell spell) const;
 	virtual t_artifact remove_backpack(int index);
@@ -129,7 +129,7 @@ public:
 			return 0;
 		return bodies;
 	}
-	int  get_spell_power(t_spell spell, int base) const;
+	int  get_spell_power(t_spell spell, int number) const;
 	bool has_artifact_immunity(t_spell spell, std::string* artifact_name) const;
 	bool has_moved() const
 	{

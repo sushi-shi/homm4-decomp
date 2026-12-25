@@ -366,17 +366,17 @@ bool t_creature::knows_spell(t_spell spell) const
 }
 
 VA(0x0063dd90, 0xbc)
-int t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const
+int t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
-	if (base < 0)
-		base = m_number;
+	if (number < 0)
+		number = m_number;
 
 	int percentage = grail_data.get_grail_spell_bonus(get_spell_alignment(spell)) + 100;
 
 	if (spell == k_spell_rebirth)
 		return get_basic_spell_power(spell, 0, m_number * percentage);
 	if (spell_is(spell, k_spell_property_damage | k_spell_property_summoning, false) || spell == k_spell_resurrection)
-		return get_basic_spell_power(spell, 0, get_traits().spell_power * percentage * base / 100);
+		return get_basic_spell_power(spell, 0, get_traits().spell_power * percentage * number / 100);
 	return get_basic_spell_power(spell, 0, percentage);
 }
 

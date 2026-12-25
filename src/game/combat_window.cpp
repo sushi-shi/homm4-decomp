@@ -2272,10 +2272,10 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 
 	switch (state)
 	{
-		case k_cheating_1:
+		case k_cheating_adam:
 			model = get_adam_model(battlefield.get_model_scale());
 			break;
-		case k_cheating_2:
+		case k_cheating_jack:
 			model = get_jack_model(battlefield.get_model_scale());
 			break;
 	}
@@ -2329,10 +2329,10 @@ bool t_combat_window::menu_click(int item)
 						return true;
 					}
 					case k_cheat_tatooed_white_trash:
-						hero_model_cheat(*m_battlefield, k_cheating_1);
+						hero_model_cheat(*m_battlefield, k_cheating_adam);
 						return true;
 					case k_cheat_old_man_jack:
-						hero_model_cheat(*m_battlefield, k_cheating_2);
+						hero_model_cheat(*m_battlefield, k_cheating_jack);
 						return true;
 				}
 			}

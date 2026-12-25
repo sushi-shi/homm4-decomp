@@ -118,7 +118,7 @@ public:
 	virtual int                                        get_spell_cost(t_spell spell) const;
 	virtual int                                        get_spell_points() const;
 	virtual int                                        get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data,
-	                                                           int base) const;
+	                                                           int number) const;
 	virtual int                                        get_tactics_defense_bonus(bool at_sea) const;
 	virtual int                                        get_tactics_move_bonus(bool at_sea) const;
 	virtual int                                        get_tactics_offense_bonus(bool at_sea) const;

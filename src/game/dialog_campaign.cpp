@@ -428,6 +428,7 @@ void t_scenario_dialog::initialize()
 		volume = k_silent;
 	set_music_volume(minimum(volume, g_old_music_volume));
 	play_music(k_main_menu_music);
+	// October 2002 called init_voice_over() here, which did nothing but call one method of the dialog.
 	play_voice_over_sound();
 	assert(m_header != 0);
 	if (m_is_prologue)

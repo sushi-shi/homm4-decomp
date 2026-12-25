@@ -27,7 +27,7 @@ from homm4.sema import brief, shape
 LEADS, GROUPS = ROOT / "build/mac/leads.tsv", ROOT / "build/mac/groups.tsv"
 REVIEWS = ROOT / "config/reviews/mac.tsv"
 COMPARED = ROOT / "build/mac/2002.pickle"
-SUGGESTED, UNTOLD, VERSION, TAKEN, REFUSED = STATES = ("suggested", "cannot be told", "version may differ", "taken", "refused")
+SUGGESTED, TYPE, UNTOLD, VERSION, TAKEN, REFUSED = STATES = ("suggested", "type", "cannot be told", "version may differ", "taken", "refused")
 NEW = "not in 2002"
 #: Numbers in a file have the byte order of the PC. The Mac turns each of them around, so it cannot take a whole array or structure.
 ONE_VALUE = re.compile(r"\?(get|put)@@YA|\?\?[56]@YA")
@@ -271,7 +271,7 @@ class Leads:
                     state, reason = UNTOLD, ("byte order: the Mac reads and writes value by value what Windows takes at once",)
                 elif known and (some := sorted(one for one in reach.inside if one in ours.source().functions and one != known
                                                and pairs.method(one) == pairs.method(known) and _scope(one) == _scope(known))):
-                    reason = ("ours calls another overload or instance of it: a hint at a type", *some[:3])
+                    state, reason = TYPE, ("ours calls another overload or instance of it", *some[:3])
                 elif outer := self.through(name, [known] if known else likely.get(helper, ())):
                     reason = ("ours reaches it only through a function of another unit; an inline one?", outer)
                 elif not known and (some := self.plausible(helper, offered[helper])):

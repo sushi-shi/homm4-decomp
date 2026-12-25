@@ -33,8 +33,9 @@ the reason. Else the row says `version may differ` and stands at the end.
 The Mac has the other byte order. Where Windows writes a whole array with one `write(stream, &m_funds, sizeof(m_funds))`, the Mac needs
 `put` for each number. Network, sound and window code calls the Mac's system. Such rows are `cannot be told`, with that reason.
 
-Two more reasons are hints of another kind. "Another overload or instance" can mean that a type of ours is wrong. "Only through a function
-of another unit" means that ours does call it, but in a function that Visual C++ cannot copy there: perhaps an inline one of a header.
+Two kinds of rows hint at something else than a lost helper. `type`: ours calls another overload or instance of the same function, such as
+`get<int>` where the Mac has `get<unsigned long>`; the code of Complete is the same for both. And "only through a function of another
+unit": ours does call it, but in a function that Visual C++ cannot copy there, perhaps an inline one of a header.
 
 ## Who decides
 
@@ -50,15 +51,17 @@ homm4 mac calls 0x006326d0                      # one function; or a unit, or a 
 ```
 
 ```
-t_combat_window::menu_click(int)
-  0x6326d0; Mac 0x1fd0c0, known by `table`; 2002: size differs; US 2.2: the same code
+t_town::visit_booster(bool, t_army *, t_town_building, t_window *)
+  0x895970; Mac 0x4c0620, known by `calls`; 2002: size differs; US 2.2: the same code
   Mac                                                       ours
-  t_window::set_visible(bool)                               show_grid > t_window::set_visible(bool)
-  0x3f1150 (156 bytes, 57 callers)                          -
-                                                            t_window::get_parent()
+                                                            t_army::get_creatures()
+  t_adv_object_map_info::get_owner() const                  t_adv_object_map_info::get_owner() const
+  bitset<188>::test(unsigned int) const                     -
+  t_abstract_town::has(t_town_building) const               -
 ```
 
-The second line is a helper of ours that CodeWarrior copied, the third a call for which ours has nothing, the last one says nothing.
+The first line says nothing: CodeWarrior copied that helper. In the last two ours has nothing. A line such as `save_game() > ok_dialog`
+on our side means that ours makes the call in a helper, which CodeWarrior copied.
 `homm4 mac --help` explains the columns of the list. What became of a row, taken or refused, and why, goes into `config/reviews/mac.tsv`.
 
 ## The pairs

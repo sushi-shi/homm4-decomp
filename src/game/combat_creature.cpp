@@ -4455,12 +4455,12 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	change_active_spell_effect();
 
 	int hue = m_hue;
-	int hue_amount = m_hue_amount;
+	int hue_amount = m_hue_delta;
 	int saturation = m_saturation;
 	int brightness = m_brightness;
 
 	m_hue = 0;
-	m_hue_amount = 0;
+	m_hue_delta = 0;
 	m_saturation = 256;
 	m_brightness = 256;
 	set_color(hue, hue_amount, saturation, brightness);

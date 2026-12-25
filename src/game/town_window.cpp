@@ -2111,7 +2111,7 @@ VA(0x008b8630, 0x47)
 void t_town_window::on_close()
 {
 	stop_listening();
-	if (g_cheats_window && g_cheats_window->is_open())
+	if (g_cheats_window != 0 && g_cheats_window->is_open())
 		g_cheats_window->close(true);
 	g_cheats_window = 0;
 }

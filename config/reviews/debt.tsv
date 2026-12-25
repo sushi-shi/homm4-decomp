@@ -297,8 +297,8 @@ warning of clang:conditional-uninitialized	src/game/creature_array_window.cpp	se
 warning of clang:conditional-uninitialized	src/game/default_heroes.cpp	*g_default_heroes[[]best];	Never happens: the game has generic heroes of both sexes, 100 men and 95 women.
 warning of clang:conditional-uninitialized	src/game/dialog_file.cpp	*color < count;*	Not read before it has a value: from version 48 on the count is read, and this needs version 49.
 warning of clang:conditional-uninitialized	src/game/dialog_teleporter_entrance.cpp	*mini_map->*	Not read before it has a value: the loop always runs at least once.
-warning of clang:conditional-uninitialized	src/game/draw_adventure_tile.cpp	result += more*	Never happens: the light of a tile is at most 0xeaab, which makes 29 here or 30 with the pattern, and the switch goes up to 32.
 warning of clang:conditional-uninitialized	src/game/hue_pixel.cpp	return *(red, green, blue);	Never happens: a hue goes from 0 to 767. adjust_hue() lets 768 pass, but nothing asks for such a hue.
+warning of clang:sometimes-uninitialized	src/game/draw_adventure_tile.cpp	default:	Never happens: the light of a tile is at most 0xeaab, which makes 29 here or 30 with the pattern, and the switch goes up to 32.
 warning of clang:sometimes-uninitialized	src/game/main_menu.cpp	else if (width == 1280)	Never happens: the game knows only these three widths, also for a wrong number in the registry.
 warning of clang:conditional-uninitialized	src/game/mana_leech.cpp	*result_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:sometimes-uninitialized	src/game/material_pile.cpp	default:	Never happens: there are only these seven materials, and an assert stands there.

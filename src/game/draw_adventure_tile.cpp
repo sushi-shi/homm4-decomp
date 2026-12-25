@@ -195,10 +195,12 @@ namespace
 		return (color & g_alpha_16th_mask) >> 4;
 	}
 
-	// Evidence: 28 or 29 tuples are missing here by the RTM code of draw_adventure_tile
-	// 0x70d2e0, which calls it and gets a copy in ours. They leave no trace:
-	// `long more` or `result = result & ...` together with other such forms fills them,
-	// so none of these is proven.
+	// Chosen for the match, not proven: a `break` in every case, a `default` in every switch, and
+	// `!= 0` in the tests of the masks.
+	//
+	// Evidence: the Chinese edition calls this function in 0x70d2e0, so it costs 28 or 29 tuples
+	// more than without these forms, which make no code and bring 29. Others fill the gap as well,
+	// for example `long more` with the breaks. Complete's compiler is content with all of them.
 	VA(0x00709820, 0x6f0)
 	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
 	{
@@ -221,6 +223,8 @@ namespace
 		case 3:
 			light += is_odd_row | is_odd_column;
 			break;
+		default:
+			break;
 		}
 
 		if (light <= 16)
@@ -229,38 +233,57 @@ namespace
 			{
 			case 0:
 				return 0;
+				break;
 			case 1:
 				return color - light_half(color) - light_4th(color) - light_8th(color) - light_16th(color);
+				break;
 			case 2:
 				return color - light_half(color) - light_4th(color) - light_8th(color);
+				break;
 			case 3:
 				return color - light_half(color) - light_4th(color) - light_16th(color);
+				break;
 			case 4:
 				return color - light_half(color) - light_4th(color);
+				break;
 			case 5:
 				return color - light_half(color) - light_8th(color) - light_16th(color);
+				break;
 			case 6:
 				return color - light_half(color) - light_8th(color);
+				break;
 			case 7:
 				return color - light_half(color) - light_16th(color);
+				break;
 			case 8:
 				return color - light_half(color);
+				break;
 			case 9:
 				return color - light_4th(color) - light_8th(color) - light_16th(color);
+				break;
 			case 10:
 				return color - light_4th(color) - light_8th(color);
+				break;
 			case 11:
 				return color - light_4th(color) - light_16th(color);
+				break;
 			case 12:
 				return color - light_4th(color);
+				break;
 			case 13:
 				return color - light_8th(color) - light_16th(color);
+				break;
 			case 14:
 				return color - light_8th(color);
+				break;
 			case 15:
 				return color - light_16th(color);
+				break;
 			case 16:
 				return color;
+			default:
+				break;
+				break;
 			}
 			return 0;
 		}
@@ -317,6 +340,8 @@ namespace
 		case 32:
 			more = color;
 			break;
+		default:
+			break;
 		}
 
 		int          low_bits = color & g_low_bit_mask;
@@ -325,17 +350,17 @@ namespace
 		result += more & g_inverted_low_bit_mask;
 		if ((result & g_overflow_mask) == 0)
 			return result | low_bits;
-		if (result & g_blue_overflow_mask)
+		if ((result & g_blue_overflow_mask) != 0)
 		{
 			result &= g_inverted_blue_overflow_mask;
 			result |= g_blue_16_bit_mask;
 		}
-		if (result & g_green_overflow_mask)
+		if ((result & g_green_overflow_mask) != 0)
 		{
 			result &= g_inverted_green_overflow_mask;
 			result |= g_green_16_bit_mask;
 		}
-		if (result & g_red_overflow_mask)
+		if ((result & g_red_overflow_mask) != 0)
 		{
 			result &= g_inverted_red_overflow_mask;
 			result |= g_red_16_bit_mask;

@@ -753,6 +753,9 @@ int t_creature_array::get_experience_value() const
 DATA(0x00aafc60)
 static t_external_string const k_max_level_reached_multiple("max_level_reached_multiple.misc");
 
+// A hero who came into the map above its highest level is cut down to it here, and the others of
+// the army get the rest.
+//
 // Evidence: the debug build passes the map, the player and the window to
 // t_hero::add_experience, and calls the same functions in the same order as this source.
 VA(0x00641310, 0x511)

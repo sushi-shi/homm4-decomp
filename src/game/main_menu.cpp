@@ -1256,6 +1256,8 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	                      map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
 }
 
+// The map after the one that was won. Unset after the last one, and also after "Cancel" in the
+// window of the next map. Then the victory is lost, for nothing has saved it.
 VA(0x00771070, 0x6d1)
 t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished)
 {

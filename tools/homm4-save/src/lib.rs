@@ -40,8 +40,8 @@ pub use ai::{AdventureAi, MapValues};
 pub use army::{Actor, ActorAction, Army, Direction, LevelPoint, ScreenPoint};
 pub use artifact::{
     Ability, AlignedBonus, Artifact, ArtifactLevel, ArtifactOrNone, ArtifactSet, Artifacts, CreatureGrowth, Damage,
-    Effect, Fragment, InCombat, Income, MagicWeapon, Movement, OneAbility, OneSkill, OneSpell, Properties, Slot,
-    SpellCharges, SpellCost, SpellWithAttack, Spells, Strength, Target, Zero,
+    Effect, Fragment, InCombat, Income, MagicWeapon, Movement, OneAbility, OneSkill, OneSpell, Properties, SizedSet,
+    Slot, SpellCharges, SpellCost, SpellWithAttack, Spells, Strength, Target, Zero,
 };
 pub use buffer::{Buffer, CaravanState, Contents, ObjectState, Package, Packing, Shrouds, Tiles, WholeObject};
 pub use caravan::{Caravan, CaravanCache, CaravanCaches, CaravanCopy, ObjectCache, SmallPlace};
@@ -57,7 +57,7 @@ pub use names::{Building, Key, Material, Owner, TownKind};
 pub use object::*;
 pub use part::{
     As, Clock, Each, Fixed, Frame, Id, Inside, Known, Less, Listed, Maybe, Nothing, Number, Of, Optional, Part, Place,
-    Point, RawPoint, SameVersion, Set, Stored, Text, Unset, Versioned,
+    Point, RawPoint, SameVersion, Set, Sometimes, Stored, Text, Unset, Versioned,
 };
 pub use player::{ObeliskColour, Player};
 pub use replay::*;

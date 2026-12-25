@@ -8,7 +8,8 @@
 use crate::buffer::{CaravanState, ObjectState, WholeObject};
 use crate::part::{choice, record};
 use crate::{
-    ActorAction, As, Buffer, Direction, Id, LevelPoint, Listed, Maybe, Point, RawPoint, Stored, Unset, Versioned,
+    ActorAction, As, Buffer, Direction, Id, LevelPoint, Listed, Maybe, Point, RawPoint, Sometimes, Stored, Unset,
+    Versioned,
 };
 
 crate::names::keys! {
@@ -39,7 +40,7 @@ choice! {
 
 record! {
     /// What each event has; `t_adventure_event_base::write`.
-    pub struct Happened {
+    pub struct Happened[object] {
         object: Id,
         player: i32,
         /// Counted by the map.
@@ -49,7 +50,7 @@ record! {
 
 record! {
     /// Something moves; `t_adventure_event_mover::write` at `0x0049b1c0`.
-    pub struct Moved<'a> {
+    pub struct Moved<'a>[event] {
         old_start: LevelPoint [..30],
         old_destination: LevelPoint [..30],
         start: Point [30..],
@@ -85,10 +86,10 @@ record! {
         visible_enemy_direction: i32,
         previous: RawPoint,
         going: As<i32, Going>,
-        /// The search for a human player does not set these three.
-        barrier: Unset<4>,
-        danger: Unset<4>,
-        value: Unset<4>,
+        /// Only the search for a computer player sets these three.
+        barrier: Sometimes<f32>,
+        danger: Sometimes<f32>,
+        value: Sometimes<f32>,
         is_reached: u32,
         blocked_by_enemy: u32,
         was_visited: u32,
@@ -111,22 +112,22 @@ record! {
         /// What [`Search`] has as numbers of 0 or 1 and as directions.
         bits: u32,
         adjusted_move_cost: u32,
-        barrier: Unset<4>,
+        barrier: Sometimes<f32>,
         /// The address of the creatures that have to be fought.
         enemy: Unset<4>,
-        danger: Unset<4>,
+        danger: Sometimes<f32>,
         previous: RawPoint,
         move_cost: u32,
         movement_left: u32,
         going: As<i32, Going>,
-        value: Unset<4>,
+        value: Sometimes<f32>,
         place: RawPoint,
     }
 }
 
 record! {
     /// Something appears.
-    pub struct Placed<'a> {
+    pub struct Placed<'a>[event] {
         object: Stored<Buffer<'a, WholeObject>>,
         event: Happened,
     }
@@ -134,7 +135,7 @@ record! {
 
 record! {
     /// Something goes away.
-    pub struct Removed<'a> {
+    pub struct Removed<'a>[event] {
         object: Stored<Buffer<'a, WholeObject>>,
         /// As it was before the events.
         state: Stored<Buffer<'a, ObjectState>> [28..],
@@ -145,7 +146,7 @@ record! {
 
 record! {
     /// An army comes out somewhere else.
-    pub struct Teleported {
+    pub struct Teleported[event] {
         old_from: LevelPoint [..30],
         from: Point [30..],
         to: LevelPoint,
@@ -155,7 +156,7 @@ record! {
 
 record! {
     /// Something changes.
-    pub struct Updated<'a> {
+    pub struct Updated<'a>[event] {
         old_state: Stored<Buffer<'a, ObjectState>>,
         new_state: Stored<Buffer<'a, ObjectState>>,
         has_new_picture: bool [55..],
@@ -165,7 +166,7 @@ record! {
 
 record! {
     /// Somebody sees more of the map.
-    pub struct Uncovered {
+    pub struct Uncovered[event] {
         direction: Maybe<i32, Direction>,
         place: Point,
         by: Id,
@@ -175,7 +176,7 @@ record! {
 
 record! {
     /// A picture does something else.
-    pub struct NewAction {
+    pub struct NewAction[event] {
         action: As<i32, ActorAction>,
         event: Happened,
     }
@@ -183,7 +184,7 @@ record! {
 
 record! {
     /// Something gets another owner.
-    pub struct NewOwner {
+    pub struct NewOwner[event] {
         /// 1 for an army, 2 for anything else.
         kind: i32,
         new_owner: i32,
@@ -194,7 +195,7 @@ record! {
 
 record! {
     /// A spell is seen at an army.
-    pub struct ShownEffect {
+    pub struct ShownEffect[event] {
         army: Id,
         effect: As<i32, SpellEffect>,
         run_modal: bool,
@@ -204,7 +205,7 @@ record! {
 
 record! {
     /// An army looks at what it comes to.
-    pub struct Looked {
+    pub struct Looked[event] {
         direction: Maybe<i32, Direction>,
         event: Happened,
     }
@@ -212,7 +213,7 @@ record! {
 
 record! {
     /// A caravan leaves, or it is no more.
-    pub struct CaravanEvent<'a> {
+    pub struct CaravanEvent<'a>[event] {
         caravan: Buffer<'a, CaravanState>,
         id: Id,
         version: u16,
@@ -222,7 +223,7 @@ record! {
 
 record! {
     /// A caravan changes.
-    pub struct UpdatedCaravan<'a> {
+    pub struct UpdatedCaravan<'a>[event] {
         new_state: Buffer<'a, CaravanState>,
         old_state: Buffer<'a, CaravanState>,
         id: Id,

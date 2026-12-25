@@ -269,6 +269,24 @@ impl<'a, const N: usize> Part<'a> for Unset<N> {
     }
 }
 
+/// A number that the game sets in some cases only. In the others it says as little as [`Unset`].
+#[derive(Clone, Copy, Debug)]
+pub struct Sometimes<T>(pub T);
+
+impl<'a, T: Part<'a>> Part<'a> for Sometimes<T> {
+    fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
+        T::read(reader, place).map(Self)
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.0.write(writer)
+    }
+
+    fn show(&self, view: &mut dyn View) {
+        view.value(Sort::Sometimes, &format_args!("{:?}", self.0));
+    }
+}
+
 /// Milliseconds since the computer was started, as `timeGetTime` tells them.
 #[derive(Clone, Copy, Debug)]
 pub struct Clock(pub u32);
@@ -397,7 +415,7 @@ impl<'a, K: Key + 'a, T: Part<'a>> Part<'a> for Each<'a, K, T> {
 
 /// A set of things that `K` names: one bit for each, the lowest bit of the first byte for the first one.
 ///
-/// The game writes no other bits. It reads those behind the last one and forgets them.
+/// The game writes no other bits. It reads those behind the last one and forgets them; here they are shown by their number.
 #[derive(Clone, Copy)]
 pub struct Set<'a, K> {
     bytes: &'a [u8],
@@ -429,6 +447,10 @@ impl<'a, K: Key + 'a> Part<'a> for Set<'a, K> {
     fn show(&self, view: &mut dyn View) {
         for key in self.iter() {
             inside(view, Name::Label(&key), |view| view.value(Sort::Set, &"yes"));
+        }
+        for bit in (usize::from(K::COUNT)..8 * self.bytes.len()).filter(|bit| self.bytes[bit / 8] >> (bit % 8) & 1 != 0)
+        {
+            inside(view, Name::Number(bit), |view| view.value(Sort::Set, &"yes"));
         }
     }
 }
@@ -609,6 +631,9 @@ impl<'a, N: Number, T: Part<'a> + Known> Part<'a> for SameVersion<'a, N, T> {
     }
 
     fn show(&self, view: &mut dyn View) {
+        if self.version != T::LAST {
+            inside(view, Name::Field("version"), |view| view.value(Sort::Set, &self.version));
+        }
         show_items(&self.items, view);
     }
 }
@@ -847,7 +872,7 @@ macro_rules! choice {
                 }
             }
 
-            $crate::part::choice! { @show $($word $variant)* }
+            $crate::part::choice! { @show $life $($word $variant)* }
         }
     };
 
@@ -858,7 +883,7 @@ macro_rules! choice {
 
         impl<'a> $crate::Part<'a> for $name {
             $crate::part::choice! { @numbered 'a $width $what $($number $variant($type))* }
-            $crate::part::choice! { @show $($word $variant)* }
+            $crate::part::choice! { @show 'a $($word $variant)* }
         }
     };
 
@@ -869,7 +894,7 @@ macro_rules! choice {
 
         impl<$life> $crate::Part<$life> for $name<$life> {
             $crate::part::choice! { @numbered $life $width $what $($number $variant($type))* }
-            $crate::part::choice! { @show $($word $variant)* }
+            $crate::part::choice! { @show $life $($word $variant)* }
         }
     };
 
@@ -902,13 +927,19 @@ macro_rules! choice {
         }
     };
 
-    (@show $($word:literal $variant:ident)*) => {
+    (@show $life:lifetime $($word:literal $variant:ident)*) => {
         fn show(&self, view: &mut dyn $crate::View) {
             match self {
                 $(Self::$variant(part) => {
                     view.value($crate::Sort::Set, &$word);
                     $crate::Part::show(part, view);
                 })*
+            }
+        }
+
+        fn label(&self) -> Option<$crate::Label<$life>> {
+            match self {
+                $(Self::$variant(part) => $crate::Part::label(part),)*
             }
         }
     };

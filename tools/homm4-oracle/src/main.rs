@@ -8,6 +8,7 @@
 //! homm4-oracle rebuild [--kind KIND] FILE|FOLDER...    everything taken apart and put together again
 //! homm4-oracle show    ARCHIVE NAME                    a member as text
 //! homm4-oracle show    FILE                            a file outside the archives as text
+//! homm4-oracle compare [--all] FILE.h4s FILE.h4s       what is different in two saved games
 //! homm4-oracle fields  KIND FIELDS FILE|FOLDER...      what the readers find in all files of a kind
 //! homm4-oracle scripts CAMPAIGN                        the scripts of a campaign as text
 //! homm4-oracle scripts --check FILE|FOLDER...          all scripts of all campaigns as text and back
@@ -19,6 +20,8 @@
 //!
 //! FILE is an archive or a file that the game keeps outside of them. CAMPAIGN is such a file, `.h4c`, or ARCHIVE NAME of
 //! a member `game_maps`.
+//!
+//! The exit code is 0 if everything is well, 1 if a check found something, and 2 if the work could not be done.
 
 mod archive;
 mod campaign;
@@ -36,6 +39,7 @@ mod saved;
 mod scripts;
 mod show;
 
+use std::io::{ErrorKind, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -51,6 +55,7 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle rebuild [--kind KIND] FILE|FOLDER...
        homm4-oracle show ARCHIVE NAME
        homm4-oracle show FILE
+       homm4-oracle compare [--all] FILE.h4s FILE.h4s
        homm4-oracle fields KIND FIELDS FILE|FOLDER...
        homm4-oracle scripts FILE.h4c|ARCHIVE NAME
        homm4-oracle scripts --check FILE|FOLDER...
@@ -88,6 +93,8 @@ fn main() -> ExitCode {
             .ok_or_else(|| format!("{path}: not a file of the game that has a reader"))
             .and_then(|file| show(file.kind, &file.bytes()?))
             .map(|()| true),
+        ["compare", "--all", first, second] => compare(first, second, true),
+        ["compare", first, second] => compare(first, second, false),
         ["fields", kind, fields, ref paths @ ..] if !paths.is_empty() => Input::open(paths)
             .and_then(|input| fields::write(&input.archives, &input.files, kind, Path::new(fields)))
             .map(|sources| {
@@ -123,7 +130,7 @@ fn main() -> ExitCode {
         Ok(false) => ExitCode::FAILURE,
         Err(failure) => {
             eprintln!("{failure}");
-            ExitCode::FAILURE
+            ExitCode::from(2)
         }
     }
 }
@@ -250,7 +257,25 @@ fn check_scripts(input: &Input) -> Result<bool, Failure> {
     Ok(campaigns != 0 && counts.different.is_empty())
 }
 
+/// Prints a long text, or as much of it as somebody reads.
+fn print(text: &str) -> Result<(), Failure> {
+    match std::io::stdout().write_all(text.as_bytes()) {
+        Err(error) if error.kind() != ErrorKind::BrokenPipe => Err(error.to_string()),
+        _ => Ok(()),
+    }
+}
+
+/// Compares two saved games by names.
+fn compare(first: &str, second: &str, all: bool) -> Result<bool, Failure> {
+    let bytes = |path: &str| match File::new(Path::new(path)) {
+        Some(file) if file.kind == "saved_game" => file.bytes(),
+        _ => Err(format!("{path}: not a saved game")),
+    };
+    let (text, is_the_same) = saved::compare(&bytes(first)?, &bytes(second)?, all)?;
+    print(&text)?;
+    Ok(is_the_same)
+}
+
 fn show(kind: &str, bytes: &[u8]) -> Result<(), Failure> {
-    print!("{}", show::show(kind, bytes).ok_or_else(|| format!("no text for the kind {kind}"))??);
-    Ok(())
+    print(&show::show(kind, bytes).ok_or_else(|| format!("no text for the kind {kind}"))??)
 }

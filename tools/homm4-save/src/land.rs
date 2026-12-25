@@ -130,7 +130,7 @@ record! {
         rock: As<u8, Rock>,
         has_rock_transition: bool,
         /// Before version 36 of saved games, two bits for each team and nothing about those that hide.
-        old_visibility: u16 [..36],
+        old_visibility: u16 [14..36],
         visibility: Visibility [36..],
         terrain_transitions: Listed<'a, u8, TerrainTransition>,
         road_transitions: Listed<'a, u8, RoadTransition>,

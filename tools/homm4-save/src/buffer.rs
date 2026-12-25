@@ -7,7 +7,8 @@ use core::marker::PhantomData;
 
 use homm4_read::{Full, List, Reader, Writer};
 
-use crate::{Caravan, Cells, Error, Object, Of, Part, Place, Shroud, State, Tile, View, Why};
+use crate::view::inside;
+use crate::{Caravan, Cells, Error, Name, Object, Of, Part, Place, Shroud, Sort, State, Tile, View, Why};
 
 /// What a [`Buffer`] holds.
 pub trait Contents: Copy + 'static {
@@ -96,8 +97,15 @@ impl<'a, C: Contents> Part<'a> for Buffer<'a, C> {
         })
     }
 
+    /// An empty buffer is the same as none. The game has one for each state that a removal does not have, once it has read
+    /// the removal from a file; so a game that was loaded before it was saved has more of them.
     fn show(&self, view: &mut dyn View) {
-        view.package(self);
+        if self.blocks.is_empty() {
+            view.value(Sort::Set, &"none");
+            inside(view, Name::Field("empty_buffer"), |view| view.value(Sort::Unset, &"yes"));
+        } else {
+            view.package(self);
+        }
     }
 }
 
@@ -105,6 +113,9 @@ impl<'a, C: Contents> Part<'a> for Buffer<'a, C> {
 pub trait Package {
     /// Whether the bytes are packed.
     fn packing(&self) -> Packing;
+
+    /// The size at which the game begins another block.
+    fn block_size(&self) -> u32;
 
     /// Gives the blocks one after the other.
     fn blocks(&self, take: &mut dyn FnMut(&[u8]));
@@ -139,6 +150,10 @@ impl<C: Contents> Buffer<'_, C> {
 impl<C: Contents> Package for Buffer<'_, C> {
     fn packing(&self) -> Packing {
         C::PACKING
+    }
+
+    fn block_size(&self) -> u32 {
+        self.block_size
     }
 
     fn blocks(&self, take: &mut dyn FnMut(&[u8])) {

@@ -4184,8 +4184,8 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 
 	center = position << 4;
 	half_size = footprint_size << 3;
-	center.column += half_size;
 	center.row += half_size;
+	center.column += half_size;
 	if (!creature.has_ability(k_ability_ignore_zones_of_control))
 	{
 		for (offset.row = 0; offset.row < size; offset.row++)

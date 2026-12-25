@@ -892,7 +892,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 }
 
 VA(0x00522e20, 0x3c1)
-void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	t_counted_ptr<t_army>            self = this;
 	t_counted_ptr<t_adventure_frame> frame_reference = frame;
@@ -1209,14 +1209,14 @@ void t_army::destroy()
 }
 
 VA(0x005242b0, 0xe6)
-bool t_army::preplacement(t_adventure_map& map, int player_number)
+bool t_army::preplacement(t_adventure_map& map, int pass)
 {
 	if (!map.guards_can_move() && m_patrol_type == k_patrol_guard)
 		set_patrol_radius(1);
 
 	t_player* player = map.get_player(m_initial_color);
 
-	if (m_add_start_creatures && player_number == 0)
+	if (m_add_start_creatures && pass == 0)
 	{
 		t_town_type alignment;
 
@@ -1232,7 +1232,7 @@ bool t_army::preplacement(t_adventure_map& map, int player_number)
 			add_start_creature(*this, alignment, k_building_dwelling_2);
 		}
 	}
-	return t_creature_array::preplacement(map, player_number, player);
+	return t_creature_array::preplacement(map, pass, player);
 }
 
 // Evidence: the reference to the point decides the order of two additions in the number of its tile. The debug build copies

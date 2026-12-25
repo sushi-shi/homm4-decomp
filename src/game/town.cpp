@@ -1494,7 +1494,7 @@ void t_town::army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv
 }
 
 VA(0x008965e0, 0x2f)
-void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	if (attacker_lost(result))
 		execute_script(k_town_event_defended, army);
@@ -2400,11 +2400,11 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 }
 
 VA(0x0089aa90, 0x144)
-bool t_town::preplacement(t_adventure_map& map, int player_number)
+bool t_town::preplacement(t_adventure_map& map, int pass)
 {
 	int i;
 
-	if (player_number == 0)
+	if (pass == 0)
 	{
 		if (m_name_is_custom)
 			map.add_mapped_name(get_name(), this);
@@ -2416,7 +2416,7 @@ bool t_town::preplacement(t_adventure_map& map, int player_number)
 				map.add_mapped_name(hero->get_name(false, -1), hero);
 		}
 	}
-	return t_abstract_town::preplacement(map, player_number);
+	return t_abstract_town::preplacement(map, pass);
 }
 
 VA(0x0089abe0, 0xc5)
@@ -3205,7 +3205,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 		if (!find_new_ship_position(position, false))
 			return;
 		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(),
-		            k_army_path_state_2);
+		            k_army_path_at_sea);
 	}
 	else if (type == k_path_search_caravan)
 	{
@@ -3253,7 +3253,7 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 		for (destination.column = rect.left(); destination.column < rect.right(); destination.column++)
 		{
 			if (map->can_place_new_boat(destination, false))
-				finder.push(destination, point, point.movement_left, 0, 0, k_army_path_state_2);
+				finder.push(destination, point, point.movement_left, 0, 0, k_army_path_at_sea);
 		}
 	}
 }

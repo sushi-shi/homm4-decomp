@@ -249,7 +249,7 @@ void t_adventure_path_finder::initialize()
 	point.previous.column = -1;
 	point.previous.level = -1;
 	point.move_cost = 0;
-	point.state = at_sea ? k_army_path_state_2 : k_army_path_state_0;
+	point.state = at_sea ? k_army_path_at_sea : k_army_path_on_land;
 	point.movement_left = movement[at_sea];
 	point.adjusted_move_cost = 0;
 	point.enemy = 0;
@@ -373,7 +373,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 {
 	static t_map_point_2d const* offsets = get_direction_offsets();
 
-	if (step.from.state == k_army_path_state_2)
+	if (step.from.state == k_army_path_at_sea)
 	{
 		if (m_map->is_land(step.to))
 		{
@@ -395,7 +395,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 			    && m_path_type != k_path_search_danger && m_path_type != k_path_search_guard_danger
 			    && m_path_type != k_path_search_shown_danger && m_path_type != k_path_search_wandering
 			    && m_path_type != k_path_search_guarding)
-				step.to.state = k_army_path_state_0;
+				step.to.state = k_army_path_on_land;
 			return true;
 		}
 		// A ship does not go between two cells of land.
@@ -432,7 +432,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 		{
 			if (m_path_type != k_path_search_visible && m_path_type != k_path_search_enemy_attack
 			    && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
-				step.to.state = k_army_path_state_2;
+				step.to.state = k_army_path_at_sea;
 			return true;
 		}
 	}
@@ -451,7 +451,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 
 		step.to.barrier = ai.get_ship_construction_barrier();
 	}
-	step.to.state = k_army_path_state_2;
+	step.to.state = k_army_path_at_sea;
 	return true;
 }
 
@@ -475,14 +475,14 @@ bool t_adventure_path_finder::check_danger(t_path_step& step) const
 
 	step.to.is_dangerous = danger > 0;
 	if (step.from.is_dangerous == false && step.to.is_dangerous == true)
-		step.to.movement_left = m_max_movement[step.to.state == k_army_path_state_2];
+		step.to.movement_left = m_max_movement[step.to.state == k_army_path_at_sea];
 	if (check_trigger(step) != 0)
 		step.to.danger += step.trigger->ai_activation_value_drop(*m_army);
 	if (step.to.move_cost >= step.from.movement_left)
 	{
 		if (step.to.is_dangerous && (step.trigger == 0 || step.from.state != step.to.state))
 			step.to.danger += danger;
-		step.to.movement_left = m_max_movement[step.to.state == k_army_path_state_2];
+		step.to.movement_left = m_max_movement[step.to.state == k_army_path_at_sea];
 	}
 	else
 	{
@@ -490,7 +490,7 @@ bool t_adventure_path_finder::check_danger(t_path_step& step) const
 		if (step.from.movement_left <= 400 && step.to.is_dangerous)
 		{
 			step.to.danger += danger;
-			step.to.movement_left = m_max_movement[step.to.state == k_army_path_state_2];
+			step.to.movement_left = m_max_movement[step.to.state == k_army_path_at_sea];
 		}
 	}
 	step.to.adjusted_move_cost += k_barrier_weight * step.to.barrier;
@@ -562,7 +562,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		assert(step.from.adjusted_move_cost == data.adjusted_move_cost);
 		step.from = t_adventure_path_point(step.from, data);
 		if (!is_simple && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
-			at_sea = step.from.state == k_army_path_state_2;
+			at_sea = step.from.state == k_army_path_at_sea;
 		if (at_sea == (step.from.on_bridge || m_map->is_land(step.from)))
 			continue;
 
@@ -629,7 +629,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 					continue;
 			}
 			else if (step.to.move_cost >= step.from.movement_left)
-				step.to.movement_left = m_max_movement[step.to.state == k_army_path_state_2];
+				step.to.movement_left = m_max_movement[step.to.state == k_army_path_at_sea];
 			else
 				step.to.movement_left = step.from.movement_left - step.to.move_cost;
 			step.to.adjusted_move_cost += step.to.move_cost;
@@ -665,6 +665,8 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	}
 }
 
+// Despite its name: whether the point lies in the area that the army of a computer player patrols, or in the one of a danger
+// search.
 VA(0x004fff30, 0xfe)
 bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& point)
 {
@@ -791,10 +793,10 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 
 	step.to = t_adventure_path_point(place, point);
 	step.from = point;
-	if (state == k_army_path_state_4)
+	if (state == k_army_path_keep_state)
 		state = point.state;
-	else if (state == k_army_path_state_5)
-		state = m_map->is_ocean(place) ? k_army_path_state_2 : k_army_path_state_0;
+	else if (state == k_army_path_by_terrain)
+		state = m_map->is_ocean(place) ? k_army_path_at_sea : k_army_path_on_land;
 
 	unsigned int adjusted_move_cost = point.adjusted_move_cost + move_cost + penalty;
 
@@ -811,7 +813,7 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 	step.trigger_is_known = true;
 	step.trigger = 0;
 	if (move_cost >= point.movement_left)
-		step.to.movement_left = m_army->get_max_movement(state == k_army_path_state_2);
+		step.to.movement_left = m_army->get_max_movement(state == k_army_path_at_sea);
 	else
 		step.to.movement_left = point.movement_left - move_cost;
 	if (m_path_type == k_path_search_destinations)
@@ -887,8 +889,8 @@ namespace
 		float             danger;
 		t_adv_map_point   previous;
 		unsigned int      move_cost;
-		unsigned int      unknown_2c;
-		t_army_path_state unknown_30;
+		unsigned int      movement_left;
+		t_army_path_state state;
 		float             value;
 	};
 
@@ -934,8 +936,8 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 			point.danger = old_point.danger;
 			point.previous = old_point.previous;
 			point.move_cost = old_point.move_cost;
-			point.movement_left = old_point.unknown_2c;
-			point.state = old_point.unknown_30;
+			point.movement_left = old_point.movement_left;
+			point.state = old_point.state;
 			point.value = old_point.value;
 			point.step_count = 0;
 			push_back(point);
@@ -1035,7 +1037,7 @@ namespace
 			return;
 		if (m_map->is_land(adjacent_point) != is_land)
 			return;
-		m_finder->push(adjacent_point, m_point, 0, 0, 0, k_army_path_state_5);
+		m_finder->push(adjacent_point, m_point, 0, 0, 0, k_army_path_by_terrain);
 	}
 } // namespace
 

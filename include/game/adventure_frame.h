@@ -207,7 +207,7 @@ protected:
 	void        end_turn_click(t_button* button);
 	void        free_experience();
 	void        game_menu(t_button* button);
-	t_direction get_scroll_direction(t_screen_point const& point, int& speed) const;
+	t_direction get_scroll_direction(t_screen_point const& point, int& border_distance) const;
 	void        gold_bar_clicked(t_button* button);
 	void        initialize();
 	void        kingdom_overview();
@@ -286,7 +286,7 @@ private:
 	t_creature_detail_display                 m_creature_details;
 	int                                       m_unknown_168;    // never used
 	t_counted_ptr<t_day_scroll_window>        m_day_window;
-	int                                       m_scroll_speed;
+	int                                       m_border_distance;
 	bool                                      m_shroud_turned_on; // by this object, for a network game
 	t_cached_ptr<t_animation>                 m_hourglass;
 	t_counted_ptr<t_animated_window>          m_hourglass_window;
@@ -300,7 +300,7 @@ private:
 	t_cached_ptr<t_bitmap_group>              m_bitmaps;        // of the frame, for the resolution
 	t_window_list                             m_non_permanent_windows; // made again for each resolution
 	int                                       m_key_scroll_direction;
-	std::bitset<6>                            m_unknown_1cc;
+	std::bitset<6>                            m_is_out_of_game; // eliminated, retired or gone: no second report of a lost connection
 	t_listener_list                           m_listeners;
 	t_counted_ptr<t_button>                   m_marketplace_button;
 	t_material_display                        m_materials;
@@ -314,10 +314,10 @@ private:
 	t_message_map                             m_messages;       // that wait, by the number of the sender
 	bool                                      m_update_needed;  // something has changed while the updates were held
 	t_counted_ptr<t_player_scroll_window>     m_player_window;
-	t_timed_callback                          m_unknown_2a0;
+	t_timed_callback                          m_message_callback;
 	bool                                      m_cheat_menu_removed;
 	t_counted_ptr<t_button>                   m_resources_bar;
-	bool                                      m_unknown_2c8;
+	bool                                      m_playback_is_paused;
 	t_counted_ptr<t_text_window>              m_replay_text;    // says that the game replays a turn
 	t_counted_ptr<t_window>                   m_right_window;   // the parent of the controls
 	t_counted_ptr<t_army>                     m_selected_army;

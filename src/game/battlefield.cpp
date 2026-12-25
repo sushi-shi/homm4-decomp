@@ -3474,15 +3474,15 @@ void t_battlefield::select_next_creature()
 		      || defender_lives && (attacker_lives || attacker_has_summoned)))
 		{
 			if (m_used_town_gate[0])
-				m_combat_window->set_result(k_combat_result_3);
+				m_combat_window->set_result(k_combat_result_attacker_used_town_gate);
 			else if (m_used_town_gate[1])
-				m_combat_window->set_result(k_combat_result_7);
+				m_combat_window->set_result(k_combat_result_defender_used_town_gate);
 			else if (!attacker_lives && !defender_lives)
 				m_combat_window->set_result(k_combat_result_both_lost);
 			else if (!attacker_lives)
-				m_combat_window->set_result(k_combat_result_0);
+				m_combat_window->set_result(k_combat_result_attacker_defeated);
 			else
-				m_combat_window->set_result(k_combat_result_4);
+				m_combat_window->set_result(k_combat_result_defender_defeated);
 			m_state = k_combat_state_ended;
 			m_combat_window->display_creature_ready(0);
 			set_buttons();
@@ -6104,9 +6104,9 @@ void t_battlefield::surrender()
 	get_player(defender)->spend(k_gold, cost);
 	get_player(!defender)->gain(k_gold, cost);
 	if (defender)
-		m_combat_window->force_combat_termination(k_combat_result_6);
+		m_combat_window->force_combat_termination(k_combat_result_defender_surrendered);
 	else
-		m_combat_window->force_combat_termination(k_combat_result_2);
+		m_combat_window->force_combat_termination(k_combat_result_attacker_surrendered);
 }
 
 DATA(0x00aa0ea8)

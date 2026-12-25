@@ -36,7 +36,7 @@ void t_combat_context_army::on_combat_end(t_combat_result result)
 	t_combat_context_adv_object::on_combat_end(result);
 	if (!m_is_restored)
 		return;
-	if (result < k_combat_result_0 || !defender_won(result))
+	if (result < k_combat_result_attacker_defeated || !defender_won(result))
 		return;
 	if (m_defending_army->get_position() == m_origin)
 		return;

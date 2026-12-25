@@ -40,7 +40,7 @@ public:
 	virtual void            on_end_turn();
 	virtual void            on_event_record_start();
 	virtual void            place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool            preplacement(t_adventure_map& map, int player_number);
+	virtual bool            preplacement(t_adventure_map& map, int pass);
 	virtual bool            process_continuous_events(t_adventure_map& map);
 	virtual void            process_new_day();
 	virtual bool            process_timed_events(t_adventure_map& map, bool new_day);
@@ -68,7 +68,8 @@ protected:
 	std::vector<t_counted_ptr<t_ownable_continuous_event> >  m_continuous_events;
 	std::vector<t_counted_ptr<t_ownable_timed_event> >       m_timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;
-	t_bool_array                                             m_visited; // by the players, who then know the creatures
+	// The players who know the creatures: after a visit, or a right click with enough scouting.
+	t_bool_array                                             m_visited;
 };
 
 #endif

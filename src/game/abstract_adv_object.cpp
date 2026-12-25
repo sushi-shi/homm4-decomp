@@ -49,7 +49,7 @@ bool t_abstract_adv_object::visible_through_obstacles(int subimage) const
 	return false;
 }
 
-bool t_abstract_adv_object::is_visible_to(int player_number) const
+bool t_abstract_adv_object::is_visible_to(int team) const
 {
 	return true;
 }

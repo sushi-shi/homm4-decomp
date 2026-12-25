@@ -146,7 +146,7 @@ void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& poin
 	}
 }
 
-bool t_adventure_object::preplacement(t_adventure_map& map, int player_number)
+bool t_adventure_object::preplacement(t_adventure_map& map, int pass)
 {
 	return false;
 }
@@ -720,9 +720,9 @@ bool t_adventure_object::is_under_shroud(int team) const
 }
 
 VA(0x004fae90, 0x29)
-bool t_adventure_object::hidden_by_fog_of_war(int player_number) const
+bool t_adventure_object::hidden_by_fog_of_war(int team) const
 {
-	return player_number >= 0 && !is_visible_to(player_number);
+	return team >= 0 && !is_visible_to(team);
 }
 
 VA(0x004faec0, 0x69)
@@ -758,7 +758,7 @@ t_adv_object_icon_type t_adventure_object::get_icon_type() const
 	return k_adv_object_icon_none;
 }
 
-void t_adventure_object::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy,
+void t_adventure_object::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses,
                                        t_adventure_frame* frame)
 {
 }

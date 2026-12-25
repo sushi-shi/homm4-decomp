@@ -92,7 +92,7 @@ public:
 	virtual float                              get_defense_basic(bool ranged) const;
 	virtual float                              get_defense_bonus(bool ranged) const;
 	virtual float                              get_defense_reduction(bool ranged) const;
-	virtual int                                get_experience_value(int level) const;
+	virtual int                                get_experience_value(int count) const;
 	virtual int                                get_hit_points() const;
 	virtual void                               get_income(int day, t_material_array& result) const;
 	virtual int                                get_leadership_luck_bonus() const;
@@ -127,7 +127,7 @@ public:
 	virtual bool                               is_native_terrain(t_terrain_type terrain) const;
 	virtual bool                               knows_spell(t_spell spell) const;
 	virtual void                               learn_spells(t_town const* town);
-	virtual bool                               preplacement(t_adventure_map& map, int player_number, t_player* player);
+	virtual bool                               preplacement(t_adventure_map& map, int pass, t_player* player);
 	virtual void                               process_new_day(t_player* player, bool creatures_grow, t_creature_array* army,
 	                                                           int day);
 	virtual bool                               read(std::streambuf& stream);

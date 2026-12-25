@@ -1086,9 +1086,9 @@ void t_simulated_combat::run()
 	if (!attacker_lives && !defender_lives)
 		m_result = k_combat_result_both_lost;
 	else if (!attacker_lives)
-		m_result = k_combat_result_0;
+		m_result = k_combat_result_attacker_defeated;
 	else
-		m_result = k_combat_result_4;
+		m_result = k_combat_result_defender_defeated;
 }
 
 VA(0x00848770, 0x15c)
@@ -1279,7 +1279,7 @@ float t_simulated_combat::query_combat_value() const
 	result = 0;
 	if (m_armies[1]->get_owner() == 0)
 		result = attacker.ai_value() - m_armies[0]->ai_value();
-	if (m_result >= k_combat_result_4 && m_result <= k_combat_result_7)
+	if (m_result >= k_combat_result_defender_defeated && m_result <= k_combat_result_defender_used_town_gate)
 	{
 		result += m_armies[1]->ai_value() * aggression;
 		result += ai_value_of_xp_for_army(m_armies[0], m_armies[1]->get_experience_value());

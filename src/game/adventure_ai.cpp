@@ -3442,8 +3442,8 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 							continue;
 						if (map->get_trigger_object(neighbor, t_direction((direction - 4) & 7), 0) == 0)
 							continue;
-						start.state = map->is_land(neighbor) ? k_army_path_state_0 : k_army_path_state_2;
-						path_finder.push(neighbor, start, 0, 0, 0, k_army_path_state_4);
+						start.state = map->is_land(neighbor) ? k_army_path_on_land : k_army_path_at_sea;
+						path_finder.push(neighbor, start, 0, 0, 0, k_army_path_keep_state);
 						result.first->second.push_back(neighbor);
 					}
 				}
@@ -4207,10 +4207,10 @@ float value_of_combat(t_creature_array const* attacker, t_creature_array const* 
 }
 
 VA(0x00489b40, 0x1bc)
-float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool attacker_stays)
+float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool at_attacker)
 {
 	t_creature_array*    armies[2] = { const_cast<t_creature_array*>(attacker), const_cast<t_creature_array*>(defender) };
-	t_adv_map_point      position = attacker_stays ? attacker->get_position() : defender->get_position();
+	t_adv_map_point      position = at_attacker ? attacker->get_position() : defender->get_position();
 	t_combat_escape_data escape_data;
 
 	escape_data.find_towns(armies[0]->get_map(), armies, position, 0, 0);

@@ -597,9 +597,9 @@ bool ai_check_retreat(t_battlefield& battlefield)
 	else if (!battlefield.can_retreat(defender, 0))
 		return false;
 	else if (defender)
-		window->force_combat_termination(k_combat_result_5);
+		window->force_combat_termination(k_combat_result_defender_retreated);
 	else
-		window->force_combat_termination(k_combat_result_1);
+		window->force_combat_termination(k_combat_result_attacker_retreated);
 	return true;
 }
 
@@ -697,8 +697,8 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 	if (window->is_network_game())
 		window->net_send_retreat();
 	if (defender)
-		window->force_combat_termination(k_combat_result_5);
+		window->force_combat_termination(k_combat_result_defender_retreated);
 	else
-		window->force_combat_termination(k_combat_result_1);
+		window->force_combat_termination(k_combat_result_attacker_retreated);
 	return true;
 }

@@ -2072,7 +2072,7 @@ bool t_hero::write_events(std::streambuf& stream) const
 }
 
 VA(0x00730890, 0x13)
-int t_hero::get_experience_value(int level) const
+int t_hero::get_experience_value(int count) const
 {
 	return (m_level + 1) * 100;
 }

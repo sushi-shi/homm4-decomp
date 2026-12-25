@@ -72,7 +72,8 @@ public:
 	void                            reset_army();
 	void                            reset_danger();
 	void                            reset_player();
-	float                           value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender, bool unknown);
+	float                           value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender,
+	                                                     bool at_attacker);
 	float                           value_of_combat(t_creature_array const& attacker, t_creature_array const& defender);
 	float                           value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
 
@@ -282,7 +283,7 @@ bool  survives_combat_series(t_creature_array* army, std::list<t_creature_array*
 // What the second army is worth for the town if the first one is there too.
 float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other);
 float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender);
-float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool unknown);
+float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool at_attacker);
 
 // Asks the other players to pass the computer to this one.
 void request_player(t_adventure_map& map, t_player const* player, bool unknown);

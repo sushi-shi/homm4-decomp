@@ -123,6 +123,7 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 	else
 	{
 		t_player* player = army->get_owner();
+
 		if (!player->is_computer())
 		{
 			t_counted_ptr<t_treasure_chest_window> window = new t_treasure_chest_window(frame, this);
@@ -148,7 +149,6 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 		{
 			int   experience = m_gold - k_gold_minus_experience;
 			float gold_value = player->get_material_value(k_gold) * m_gold;
-
 			float experience_value = ai_value_of_xp(army, experience);
 
 			if (experience_value < gold_value)
@@ -193,18 +193,18 @@ void t_adv_treasure_chest::initialize(t_adventure_map& map)
 	}
 }
 
-bool t_adv_treasure_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
-{
-	m_artifact = static_cast<t_artifact_type>(get<int>(stream));
-	m_gold = get<int>(stream);
-	return true;
-}
-
 VA(0x004757e0, 0x69)
 bool t_adv_treasure_chest::write(std::streambuf& stream) const
 {
 	put<t_artifact_type>(stream, m_artifact);
 	put<int>(stream, m_gold);
+	return true;
+}
+
+bool t_adv_treasure_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+{
+	m_artifact = static_cast<t_artifact_type>(get<int>(stream));
+	m_gold = get<int>(stream);
 	return true;
 }
 

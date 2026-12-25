@@ -211,7 +211,8 @@ pub struct Tile<'a> {
     /// Whether rock of the neighbours reaches into it. The game keeps and saves this, but no use was found.
     pub rock_transition: bool,
     /// What each player sees at the start: three bits for each, the first player lowest, and three more for the rest.
-    /// 0 is dark, 1 seen before, from 2 seen now. The bits above them are lost.
+    /// 0 is dark, 1 seen before, from 2 seen now, until somebody who sees the cell goes away and nobody else is near. The
+    /// bits above them are lost.
     pub seen: u32,
     /// The ground of the neighbours that reaches into the cell.
     pub transitions: Items<'a, Transition>,

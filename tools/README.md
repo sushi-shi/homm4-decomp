@@ -56,9 +56,10 @@ target/release/homm4-oracle compare One.h4s Other.h4s                        # w
 target/release/homm4-oracle unpack DATA/text.h4r text                        # an archive as a new folder
 target/release/homm4-oracle pack text New.h4r                                # the archive of such a folder
 target/release/homm4-oracle repack DATA MAPS                                 # everything packed again and compared
+target/release/homm4-oracle test-map Test.h4c                                # a small map of ours
 ```
 
-[Scripts](../docs/formats/scripts.md) describes the text.
+[Scripts](../docs/formats/scripts.md) describes the text, and [a map for tests](../docs/tooling/test-map.md) the map.
 
 `compare` prints `path: first | second` for each value, also for those in the packed parts of a saved game. An object keeps
 its number, so it is found again wherever it stands. The game writes some values without setting them, and some times of

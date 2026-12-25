@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 mark_path_map(t_combat_path_map &, const t_combat_creature *, bool)	937215fea130	names1	read beside 2002; rect.top_left.row is written out there too, no call of top()
-t_combat_path_finder::generate_paths()	07947fa1f7f5	names1	read beside 2002; rect.top_left.row is written out there too, no call of top()
-t_combat_path_finder::initialize()	9642227a2e81	names1	read beside 2002; rect.top_left.row is written out there too, no call of top()
-t_combat_path_finder::initialize_tower(const t_map_rect_2d &, const t_map_point_2d &)	d9406fbabbbf	names1	read beside 2002; rect.top_left.row is written out there too, no call of top()
+t_combat_path_finder::generate_paths()	07947fa1f7f5	names1	STILL DIFFERS from 2002: 0x845 there 0x856, same 31 calls; static offsets and the attack part not explained
+t_combat_path_finder::initialize()	9642227a2e81	names1	beside 2002: one byte less (0x440 there 0x441), after the loop over the costs; same 39 calls
+t_combat_path_finder::initialize_tower(const t_map_rect_2d &, const t_map_point_2d &)	d9406fbabbbf	names1	beside 2002: two bytes more (0x29c there 0x29a), not explained; same 10 calls
 t_combat_path_finder::t_combat_path_finder(const t_combat_creature &, bool)	c588bf995691	names1	read beside 2002; rect.top_left.row is written out there too, no call of top()
 t_combat_path_finder::tower_initialization()	abbf8de8ad89	names1	read beside 2002; rect.top_left.row is written out there too, no call of top()

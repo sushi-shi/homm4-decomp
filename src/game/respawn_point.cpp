@@ -19,11 +19,6 @@ namespace
 	int const k_maximum_experience = 700;
 	int const k_free_distance = 2;
 	int const k_version = 0;
-
-	DATA(0x00ac1a40)
-	double const k_daily_growth = pow(1.1, 1.0 / 7);
-	DATA(0x00ac1a38)
-	double const k_growth_rate = k_daily_growth - 1.0; // Dead in retail (never used)
 }
 
 VA(0x00802ce0, 0x87)
@@ -56,6 +51,14 @@ t_respawn_point::t_respawn_point(std::streambuf& stream, unsigned short version)
 	m_patrol_radius = get<unsigned char>(stream);
 	m_patrol_type = static_cast<t_patrol_type>(get<unsigned char>(stream));
 	stream >> m_location;
+}
+
+namespace
+{
+	DATA(0x00ac1a40)
+	double const k_daily_growth = pow(1.1, 1.0 / 7);
+	DATA(0x00ac1a38)
+	double const k_growth_rate = k_daily_growth - 1.0; // Dead in retail (never used)
 }
 
 // The day does not matter any more, the experience does not grow.

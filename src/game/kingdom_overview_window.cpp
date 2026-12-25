@@ -147,7 +147,7 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	}
 
 	t_screen_rect  portrait_rect = rings->find("portrait")->get_rect();
-	t_screen_point portrait_point = portrait_rect.top_left(); // never read
+	t_screen_point portrait_point = portrait_rect.top_left(); // Dead in retail (never read)
 	t_screen_point origin;
 
 	origin.x = 0;

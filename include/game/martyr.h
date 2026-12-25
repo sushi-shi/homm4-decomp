@@ -1,6 +1,6 @@
 // The damage that a martyr takes for another creature.
 //
-// Evidence: the constructor (0x0078C1E0) shows the members; their names are guesses.
+// Evidence: the constructor (0x0078c1e0) shows the members; their names are guesses.
 #ifndef MARTYR_H
 #define MARTYR_H
 

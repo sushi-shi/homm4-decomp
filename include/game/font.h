@@ -1,4 +1,7 @@
 // The fonts of the game: a picture for each character of a row of characters.
+//
+// Evidence: m_base_line is measured in the 21 fonts of the game. In every one it is the number of rows down to the lower edge of
+// the letters that do not hang below the line, or one less.
 #ifndef FONT_H
 #define FONT_H
 
@@ -43,7 +46,7 @@ class t_font
 {
 public:
 	t_font();
-	t_font(int first_character, int height, int unknown_10, int unknown_4, int character_count);
+	t_font(int first_character, int height, int unknown_10, int base_line, int character_count);
 	virtual ~t_font();
 
 	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, char const* text, unsigned short color,
@@ -62,7 +65,7 @@ public:
 	}
 	t_screen_rect get_rect(char const* text) const
 	{
-		return t_screen_rect(0, 0, get_width(text), get_height());
+		return t_screen_rect(0, 0, get_width(text), m_height);
 	}
 	int  get_width(char const* text) const;
 	int  get_wrapped_height(char const* text, int width) const;
@@ -81,15 +84,27 @@ public:
 
 		int index = character - m_first_character;
 		if (index < 0 || index >= m_character_count)
+		{
+#ifdef _DEBUG
+			// Dead in retail (debug build only): only the first unknown character stops the program.
+			static bool have_fired = false;
+
+			if (!have_fired)
+			{
+				assert(false);
+				have_fired = true;
+			}
+#endif
 			index = 0;
+		}
 		return m_characters + index;
 	}
 
 protected:
-	int            m_unknown_4;
+	int            m_base_line; // Dead in retail (never read): so many rows of a letter stand above the line
 	int            m_first_character;
 	int            m_height;
-	int            m_unknown_10;
+	int            m_unknown_10; // Dead in retail (never read): grows with the height, 11 for 10 and 40 for 36
 	int            m_character_count;
 	t_font_bitmap* m_characters;
 };

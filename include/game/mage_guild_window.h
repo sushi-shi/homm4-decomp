@@ -1,7 +1,5 @@
 // The window with the spells of a mage guild: an index of two pages, and a page with the details of one spell and the heroes
 // who know it.
-//
-// Evidence: the name of k_spell_frames is a guess (another one with that name is the static data of basic_dialog.cpp).
 #ifndef MAGE_GUILD_WINDOW_H
 #define MAGE_GUILD_WINDOW_H
 
@@ -33,7 +31,7 @@ class t_text_window;
 class t_town;
 
 extern t_pointer_cache<t_font> k_script_font;
-extern t_bitmap_group_cache    k_spell_frames;
+extern t_bitmap_group_cache const k_frame_bitmaps;
 extern t_button_cache          k_spellbook_index_button;
 extern t_external_string       k_text_cost;
 

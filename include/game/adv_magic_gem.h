@@ -7,6 +7,8 @@
 #include "dialog_magic_gem.h"
 #include "owned_adv_object.h"
 
+class t_bitmap_group_cache;
+
 class t_adv_magic_gem : public t_stationary_adventure_object
 {
 public:
@@ -20,7 +22,9 @@ public:
 
 private:
 	t_magic_gem_type m_type;
-	int              m_unknown_4c; // nothing uses it
+	int              m_unknown_4c; // Dead in retail (never used): neither 2002 nor Complete names it, and no saved game has it
 };
+
+extern t_bitmap_group_cache k_pick_hero_bitmaps;
 
 #endif

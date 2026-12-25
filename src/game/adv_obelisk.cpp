@@ -73,9 +73,14 @@ VA(0x004495c0, 0x69c)
 void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                      t_adventure_frame* frame)
 {
-	t_adventure_map*              map = frame->get_map();
-	t_obelisk_color               color = static_cast<t_obelisk_color>(get_major_subtype());
-	t_player*                     player = army->get_owner();
+	int              count = 0;
+	int              required = 0; // Dead in retail (never read).
+	t_adventure_map* map = frame->get_map();
+	t_obelisk_color  color = static_cast<t_obelisk_color>(get_major_subtype());
+	t_player*        player = army->get_owner();
+
+	required = map->get_required_obelisks(color);
+
 	t_counted_ptr<t_basic_dialog> dialog;
 
 	dialog = new t_basic_dialog(0);
@@ -97,8 +102,7 @@ void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point,
 			m_visited[number] = true;
 			player->inc_obelisk_count(color);
 
-			int count = player->get_obelisk_count(color);
-
+			count = player->get_obelisk_count(color);
 			if (count >= map->get_required_obelisks(color) && !map->get_obelisk_treasure_placed(color))
 			{
 				place_artifact(map, army);
@@ -141,6 +145,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	t_level_map_point_2d                        center;
 	t_level_map_point_2d                        point;
 	t_map_point_2d                              size;
+	t_map_point_2d                              offset;
 	t_obelisk_color                             color = static_cast<t_obelisk_color>(get_major_subtype());
 	std::vector<t_level_map_point_2d>           centers;
 	std::vector<t_level_map_point_2d>           candidates;
@@ -149,6 +154,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	std::vector<int>                            radii;
 	std::list<t_obelisk_marker>                 markers = map->get_obelisk_marker_list(color);
 	int                                         i;
+	int                                         radius;
 
 	if (markers.size() != 0)
 	{
@@ -158,7 +164,8 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 		{
 			center = marker->get_location();
 			centers.push_back(center);
-			radii.push_back(marker->get_radius());
+			radius = marker->get_radius();
+			radii.push_back(radius);
 			marker++;
 		}
 		size = t_map_point_2d(1, 1);
@@ -173,22 +180,23 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	for (i = 0; i < centers.size(); i++)
 	{
 		int extent = (radii[i] + 0.5) * 0.5;
-		int row;
-		int column;
 
-		for (row = -extent; row < size.row + extent; row++)
+		for (offset.row = -extent; offset.row < size.row + extent; offset.row++)
 		{
-			for (column = -extent; column < size.column + extent; column++)
+			for (offset.column = -extent; offset.column < size.column + extent; offset.column++)
 			{
-				// The direction is not used: every cell that fits is entered eight times.
+				// Retail bug: the direction is not used, so every cell that fits is entered eight times.
 				for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 				{
-					point = centers[i] + t_map_point_2d(row, column);
+					point = centers[i] + offset;
 					if (!map->is_valid(point))
 						continue;
 					if (!map->is_land(point))
 						continue;
-					if (distance(point - centers[i]) > radii[i])
+
+					t_map_point_2d difference = point - centers[i];
+
+					if (distance(difference) > radii[i])
 						continue;
 
 					t_adventure_tile& tile = map->get_adv_tile(t_level_map_point_2d(point, centers[i].level));
@@ -215,8 +223,10 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 
 							if (type.get() == k_adv_object_decorative && subtype == 6)
 							{
-								decoration_positions.push_back(map->get_object_pos(id));
+								t_level_map_point_2d position = map->get_object_pos(id);
+
 								decorations.push_back(object);
+								decoration_positions.push_back(position);
 								found = true;
 								break;
 							}
@@ -262,6 +272,7 @@ float t_adv_obelisk::ai_value(t_adventure_ai const& ai, t_creature_array const& 
 	t_player*        player = army.get_owner();
 	t_adventure_map* map = army.get_map();
 	t_obelisk_color  color = static_cast<t_obelisk_color>(get_major_subtype());
+	int              required = map->get_required_obelisks(color); // Dead in retail (never read).
 
 	return player->ai_get_artifact_value(k_artifact_relic) / (player->get_obelisk_count(color) + 1);
 }

@@ -25,9 +25,9 @@ t_hero const* select_hero_by_target(t_script_hero_target target, t_creature_arra
 		case k_script_hero_target_any_in_army:
 			if (army != 0)
 				return army->get_any_hero();
-			if (garrison == 0)
-				return 0;
-			return other_army != 0 ? other_army->get_any_hero() : 0;
+			if (garrison != 0)
+				return other_army != 0 ? other_army->get_any_hero() : 0;
+			return 0;
 		case k_script_hero_target_any_in_garrison:
 			return garrison != 0 ? garrison->get_any_hero() : 0;
 		case k_script_hero_target_any_in_other_army:
@@ -75,7 +75,7 @@ t_player const* select_player_by_target(t_script_player_target target, t_adventu
 		case k_script_player_target_other:
 			return other_player;
 		default:
-			assert(map != 0);
+			assert(map != 0 && target >= k_script_player_target_first_color);
 			return map != 0 ? map->get_player(get_player_color(target)) : 0;
 	}
 }
@@ -150,15 +150,14 @@ t_creature_array* select_army_by_target(t_script_army_target target, t_creature_
 VA(0x00836D80, 0x42)
 void post_execute_validate(t_creature_array* army)
 {
-	if (army != 0)
-	{
-		army->check_hero_levels(true);
+	if (army == 0)
+		return;
+	army->check_hero_levels(true);
 
-		t_army* adventure_army = army->get_army();
+	t_army* adventure_army = army->get_army();
 
-		if (adventure_army != 0)
-			adventure_army->get_adventure_frame()->update_army(adventure_army);
-	}
+	if (adventure_army != 0)
+		adventure_army->get_adventure_frame()->update_army(adventure_army);
 }
 
 VA(0x00836DD0, 0x1aa)

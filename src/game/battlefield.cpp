@@ -170,14 +170,12 @@ VA(0x0055e1b0, 0x28)
 t_attack_angle const* t_attack_angle_list::get_closest() const
 {
 	t_attack_angle const* result = 0;
-	const_iterator        angle = begin();
-	const_iterator        stop = end();
+	const_iterator        angle;
 
-	while (angle != stop)
+	for (angle = begin(); angle != end(); ++angle)
 	{
 		if (result == 0 || angle->path_cost < result->path_cost)
 			result = angle;
-		++angle;
 	}
 	return result;
 }
@@ -186,14 +184,12 @@ VA(0x0055e1e0, 0x28)
 t_attack_angle const* t_attack_angle_list::get_farthest() const
 {
 	t_attack_angle const* result = 0;
-	const_iterator        angle = begin();
-	const_iterator        stop = end();
+	const_iterator        angle;
 
-	while (angle != stop)
+	for (angle = begin(); angle != end(); ++angle)
 	{
 		if (result == 0 || angle->path_cost > result->path_cost)
 			result = angle;
-		++angle;
 	}
 	return result;
 }
@@ -348,9 +344,7 @@ static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_p
 		model = models[i];
 
 		position = items[i].position;
-
 		int row = model->get_footprint_size().row + (position.row >> 4);
-
 		if (row > result)
 			result = row;
 	}
@@ -359,16 +353,15 @@ static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_p
 
 static int find_castle_inside_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
 {
+	int                                      result = 0;
 	std::vector<t_combat_castle_item> const& items = castle.get_objects();
 	t_map_point_2d                           position;
-	int                                      result = 0;
+	int                                      row = 0;
 
 	for (int i = 0; i < items.size(); i++)
 	{
 		position = items[i].position;
-
-		int row = position.row >> 4;
-
+		row = position.row >> 4;
 		if (row > result)
 			result = row;
 	}
@@ -817,20 +810,23 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 VA(0x00562e90, 0x7a)
 void t_battlefield::set_forbidden_cells()
 {
-	int row = m_map.get_size();
+	t_map_point_2d point;
 
-	while (row-- != 0)
+	point.row = m_map.get_size();
+	while (point.row-- != 0)
 	{
-		t_map_point_2d      point(row, m_map.get_row_start(row));
-		int                 end = m_map.get_row_end(row);
+		point.column = m_map.get_row_start(point.row);
+
+		int                 end = m_map.get_row_end(point.row);
 		t_battlefield_cell* cell = &m_map.get(point);
 
 		cell->set_forbidden(true);
-		for (; point.column < end; point.column++)
+		while (point.column < end)
 		{
-			if (point.column + row <= 54)
+			if (point.column + point.row <= 54)
 				cell->set_forbidden(true);
 			cell++;
+			point.column++;
 		}
 		cell[-1].set_forbidden(true);
 	}
@@ -896,13 +892,16 @@ void t_battlefield::set_creature_drawing_order(t_combat_creature& creature)
 VA(0x00563180, 0x56)
 void t_battlefield::remove(t_combat_creature* creature)
 {
-	for (t_combat_creature_list::iterator position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	t_combat_creature_list::iterator position = m_creatures.begin();
+
+	while (position != m_creatures.end())
 	{
 		if (position->get() == creature)
 		{
 			m_creatures.erase(position);
 			return;
 		}
+		position++;
 	}
 }
 
@@ -931,6 +930,7 @@ int t_battlefield::compute_terrain_height(t_map_point_2d const& position) const
 
 	left = (left - top) * offset.row / 16 + top;
 	right = (bottom - right) * offset.row / 16 + right;
+
 	int height = (right - left) * offset.column / 16 + left;
 	return height;
 }
@@ -1515,7 +1515,10 @@ bool t_battlefield::off_map(int size, t_map_point_2d const& position) const
 VA(0x005653a0, 0x1f)
 bool t_battlefield::off_map(t_combat_object_base const& object, t_map_point_2d const& position) const
 {
-	return off_map(object.get_footprint().get_size(), position);
+	t_combat_footprint const& footprint = object.get_footprint();
+	int                       size = footprint.get_size();
+
+	return off_map(size, position);
 }
 
 VA(0x005653c0, 0xcd)
@@ -1650,7 +1653,8 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
 }
 
-static char const* const k_message_icon_names[k_message_icon_count]
+DATA(0x00a58c44)
+static char const* k_message_icon_names[k_message_icon_count]
 	= { "damage", "death", "heal", "stoned", "angel", "spell_points", "good_luck", "bad_luck", "shield" };
 
 static void add_message_icon(t_battlefield& battlefield, t_message_icon icon, t_window* text_window, t_window* window);
@@ -1744,8 +1748,8 @@ static t_cached_ptr<t_bitmap_group> get_message_icon(double scale)
 VA(0x00566b60, 0x34c)
 void t_battlefield::add_text(t_abstract_combat_object& object, std::string const& text, t_pixel_24 const& color, t_message_icon icon)
 {
-	t_map_point_3d               position = object.get_position();
 	t_screen_point               point;
+	t_map_point_3d               position = object.get_position();
 	t_cached_ptr<t_bitmap_group> bitmaps;
 
 	switch (icon)
@@ -2000,8 +2004,9 @@ bool t_battlefield::show_good_morale()
 	{
 		t_combat_creature* other = *position;
 
-		if (other->get_number() != 0 && !other->is_incapacitated() && !other->has_moved() && other->got_good_morale()
-		    && other->show_morale_animation())
+		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
+			continue;
+		if (other->got_good_morale() && other->show_morale_animation())
 			shown = true;
 	}
 	return shown;
@@ -2016,7 +2021,9 @@ bool t_battlefield::show_bad_morale()
 	{
 		t_combat_creature* other = *position;
 
-		if (other->get_number() != 0 && !other->is_incapacitated() && !other->has_moved() && other->show_morale_animation())
+		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
+			continue;
+		if (other->show_morale_animation())
 			shown = true;
 	}
 	return shown;
@@ -2034,7 +2041,7 @@ void t_battlefield::update_retaliation()
 }
 
 DATA(0x00a58c68)
-static t_spell const k_incapacitating_spells[]
+static t_spell k_incapacitating_spells[]
 	= { k_spell_blind, k_spell_stun, k_spell_terror, k_spell_confusion, k_spell_summon_stinkbug };
 
 VA(0x00567ef0, 0x706)
@@ -3734,7 +3741,9 @@ t_wall_bonus t_battlefield::crosses_wall(t_map_point_2d const& start, t_map_poin
 	}
 	if (steps < 0)
 		return k_wall_bonus_none;
-	return sign.row < 0 ? k_wall_bonus_defender : k_wall_bonus_attacker;
+	if (sign.row < 0)
+		return k_wall_bonus_defender;
+	return k_wall_bonus_attacker;
 }
 // Every call is expanded, so the program has no copy of its own.
 t_wall_bonus t_battlefield::crosses_wall(t_combat_creature const& attacker, t_attackable_object const& target) const
@@ -4059,8 +4068,9 @@ void t_battlefield::left_button_down(t_screen_point const& point)
 {
 	if (m_state != k_combat_state_player_turn || m_is_dialog_delay)
 		return;
-	if (m_spell != 0)
-		m_spell->left_button_down(point);
+	if (m_spell == 0)
+		return;
+	m_spell->left_button_down(point);
 }
 
 VA(0x00571de0, 0x8e)
@@ -4086,13 +4096,12 @@ void t_battlefield::cast_default_spell(t_screen_point const& point)
 	if (spell == k_spell_none)
 		return;
 	m_spell = create_combat_spell(*this, spell);
-	if (m_spell != 0)
-	{
-		set_buttons();
-		if (!m_spell->begin_casting() || !m_spell->left_click(point))
-			m_spell = 0;
-		set_buttons();
-	}
+	if (m_spell == 0)
+		return;
+	set_buttons();
+	if (!m_spell->begin_casting() || !m_spell->left_click(point))
+		m_spell = 0;
+	set_buttons();
 }
 
 VA(0x00571f20, 0x233)
@@ -4713,6 +4722,12 @@ t_mouse_window* t_battlefield::get_spell_cannot_cast_cursor() const
 	return m_spell_cannot_cast_cursor.window;
 }
 
+// Dead in retail (never called).
+t_mouse_window* t_battlefield::get_tower_move_cursor() const
+{
+	return m_tower_cursor.window;
+}
+
 VA(0x005743f0, 0x250)
 void t_battlefield::begin_throw_potion(t_direction direction)
 {
@@ -4976,6 +4991,11 @@ void t_battlefield::set_influences()
 		(*position)->set_influence();
 }
 
+// Dead in retail (never called). It is empty in 2002 too.
+void t_battlefield::set_passability(t_battlefield_preset_map_in_game const* map)
+{
+}
+
 VA(0x00575bb0, 0xf6)
 void t_battlefield::add_action(t_handler action, bool is_first)
 {
@@ -5088,7 +5108,7 @@ void t_battlefield::initialize_morale()
 		m_initial_hits[i] = 0;
 		m_morale_changes[i] = 0;
 	}
-	for (; position != stop; ++position)
+	for (; position != stop; position++)
 	{
 		(*position)->check_morale();
 		m_initial_hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits(false, k_spell_none);
@@ -5142,11 +5162,10 @@ static void check_transparency(t_abstract_combat_object& object, t_battlefield& 
 VA(0x005764b0, 0x1ac)
 void t_battlefield::set_transparency()
 {
+	t_combat_creature_list::const_iterator    selected;
+	t_combat_creature_list::const_iterator    selected_stop = m_selected_creatures.end();
 	t_combat_creature_list::iterator          position = m_creatures.begin();
 	t_combat_creature_list::iterator          stop = m_creatures.end();
-	t_combat_creature_list::iterator          selected;
-	t_combat_creature_list::iterator          selected_stop = m_selected_creatures.end();
-	t_stationary_combat_object_list::iterator object;
 	t_screen_rect                             rect;
 	std::vector<t_screen_rect>                rects;
 	std::vector<int>                          depths;
@@ -5160,9 +5179,10 @@ void t_battlefield::set_transparency()
 	for (; position != stop; position++)
 		check_transparency(**position, *this, rects, depths);
 
+	t_stationary_combat_object_list::iterator object = m_stationary_objects.begin();
 	t_stationary_combat_object_list::iterator object_stop = m_stationary_objects.end();
 
-	for (object = m_stationary_objects.begin(); object != object_stop; object++)
+	for (; object != object_stop; object++)
 		check_transparency(**object, *this, rects, depths);
 }
 
@@ -5239,9 +5259,11 @@ t_player* t_battlefield::get_player(bool defender) const
 VA(0x005768a0, 0x25)
 t_player_color t_battlefield::get_player_color(bool defender) const
 {
-	if (m_players[defender] == 0)
+	t_player* player = m_players[defender];
+
+	if (player == 0)
 		return k_player_gray;
-	return m_players[defender]->get_color();
+	return player->get_color();
 }
 
 VA(0x005768d0, 0xd9)
@@ -5336,7 +5358,8 @@ t_combat_creature_list t_battlefield::get_resurrection_targets(t_screen_point co
 	position = result.begin();
 	while (position != result.end())
 	{
-		current = position++;
+		current = position;
+		position++;
 		if (!can_place(**current, (*current)->get_cell_position()) || !can_affect(*m_acting_creature, spell, **current))
 			result.erase(current);
 	}
@@ -5660,8 +5683,13 @@ int t_battlefield::get_active_creature_count(bool defender) const
 	{
 		t_combat_creature const* creature = *position;
 
-		if (creature->get_controller() == defender && creature->get_number() != 0 && !creature->is_incapacitated())
-			result++;
+		if (creature->get_controller() != defender)
+			continue;
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->is_incapacitated())
+			continue;
+		result++;
 	}
 	return result;
 }
@@ -5770,15 +5798,15 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		return false;
 	if (!read_vertex_map(stream, m_vertices))
 		return false;
-	m_cursor_mode = (t_combat_cursor_mode)get<char>(stream);
+	m_cursor_mode = t_combat_cursor_mode(get<char>(stream));
 	m_data_cache.new_action();
 	m_data_cache.clear_paths();
 	m_is_sea_battle = get<char>(stream) != 0;
 	m_is_town_battle = context->get_town() != 0;
 	m_last_side_is_defender = get<char>(stream) != 0;
-	stream.sgetn((char*)m_morale_changes, sizeof(m_morale_changes));
+	::read(stream, m_morale_changes, sizeof(m_morale_changes));
 	if (version >= 1)
-		stream.sgetn((char*)m_retreat_checked, sizeof(m_retreat_checked));
+		::read(stream, m_retreat_checked, sizeof(m_retreat_checked));
 	else
 		memset(m_retreat_checked, 0, sizeof(m_retreat_checked));
 	if (version < 5)
@@ -5816,7 +5844,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		m_attackable_obstacles.push_back(obstacle);
 	}
 	m_gate = reader.read_gate();
-	stream.sgetn((char*)m_initial_hits, sizeof(m_initial_hits));
+	::read(stream, m_initial_hits, sizeof(m_initial_hits));
 	count = get<unsigned int>(stream);
 	while (count-- != 0)
 	{
@@ -5942,8 +5970,8 @@ bool t_battlefield::write(std::streambuf& stream) const
 	put<char>(stream, m_cursor_mode);
 	put<char>(stream, m_is_sea_battle);
 	put<char>(stream, m_last_side_is_defender);
-	stream.sputn((char const*)m_morale_changes, sizeof(m_morale_changes));
-	stream.sputn((char const*)m_retreat_checked, sizeof(m_retreat_checked));
+	::write(stream, m_morale_changes, sizeof(m_morale_changes));
+	::write(stream, m_retreat_checked, sizeof(m_retreat_checked));
 	put<long>(stream, m_next_battlefield_id);
 	put<long>(stream, m_next_stationary_object_id);
 	put<unsigned short>(stream, t_abstract_combat_object::get_version());
@@ -5974,7 +6002,7 @@ bool t_battlefield::write(std::streambuf& stream) const
 	for (; obstacle != m_attackable_obstacles.end(); ++obstacle)
 		writer.write(*obstacle);
 	writer.write(m_gate);
-	stream.sputn((char const*)m_initial_hits, sizeof(m_initial_hits));
+	::write(stream, m_initial_hits, sizeof(m_initial_hits));
 
 	t_combat_creature_list::const_iterator creature = m_selected_creatures.begin();
 
@@ -6004,25 +6032,25 @@ bool t_battlefield::get_acting_side() const
 	return m_acting_creature->get_controller();
 }
 
-static t_hero* get_best_diplomat(t_battlefield const& battlefield, bool defender, t_skill& skill);
+static t_hero const* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill);
 
 VA(0x00579780, 0x54)
-bool t_battlefield::can_force_surrender(bool defender, t_hero*& hero, t_skill& skill) const
+bool t_battlefield::can_force_surrender(bool defender, t_hero const*& hero, t_skill& skill) const
 {
 	t_skill enemy_skill;
 
-	hero = get_best_diplomat(*this, defender, skill);
-	get_best_diplomat(*this, !defender, enemy_skill);
+	hero = get_charm(*this, defender, skill);
+	get_charm(*this, !defender, enemy_skill);
 	return enemy_skill.mastery < skill.mastery;
 }
 
 // The hero with the best charm or diplomacy.
 VA(0x005797e0, 0xdd)
-static t_hero* get_best_diplomat(t_battlefield const& battlefield, bool defender, t_skill& skill)
+static t_hero const* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill)
 {
 	t_combat_creature_list::const_iterator stop = battlefield.creatures_end();
 	t_combat_creature_list::const_iterator position = battlefield.creatures_begin();
-	t_hero*                                result = 0;
+	t_hero const*                          result = 0;
 
 	skill.mastery = k_mastery_none;
 	for (; position != stop; ++position)
@@ -6099,7 +6127,8 @@ int t_battlefield::calculate_surrender_cost(bool defender) const
 
 	if (percentage > get_diplomacy_surrender_percentage(diplomacy))
 		percentage = get_diplomacy_surrender_percentage(diplomacy);
-	return cost * percentage * 0.01;
+	cost = cost * percentage * 0.01;
+	return cost;
 }
 
 VA(0x00579a30, 0x82)
@@ -6135,7 +6164,9 @@ bool t_battlefield::shackles_of_war_present(std::string* text) const
 		t_hero const*     hero = creature->get_hero();
 		t_artifact const* artifact;
 
-		if (hero != 0 && has_shackles_of_war(*hero, artifact))
+		if (hero == 0)
+			continue;
+		if (has_shackles_of_war(*hero, artifact))
 		{
 			if (text != 0)
 			{
@@ -6199,7 +6230,7 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 			return false;
 		}
 		if (text != 0)
-			*text = replace_keywords(k_text_wish_to_retreat, "%town_name", m_escape_data->town_names[defender]);
+			*text = replace_keywords(k_text_wish_to_retreat, "%town_name", m_escape_data->town_names[defender + k_town_for_retreat]);
 		return true;
 	}
 	if (text == 0)
@@ -6274,7 +6305,7 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 			std::string cost_text = format_string("%i", cost);
 
 			*text = replace_keywords(k_text_wish_to_surrender, "%surrender_cost", cost_text, "%town_name",
-			                         m_escape_data->town_names[defender + 2]);
+			                         m_escape_data->town_names[defender + k_town_for_surrender]);
 		}
 		return true;
 	}
@@ -6317,7 +6348,7 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 VA(0x0057b7f0, 0x21)
 bool t_battlefield::is_in_castle(t_map_point_2d const& position) const
 {
-	if (m_castle_level == 0)
+	if (m_castle_level == k_town_image_village)
 		return false;
 	return position.row < m_castle_inside_row;
 }
@@ -6398,7 +6429,7 @@ void t_battlefield::show_movement_shading(t_combat_creature* creature)
 	if (m_area_shader == 0)
 	{
 		m_area_shader = new t_combat_area_shader(this);
-		place_object(static_cast<t_combat_area_shader*>(m_area_shader), t_map_point_3d(0, 0, 0));
+		place_object(m_area_shader.get(), t_map_point_3d(0, 0, 0));
 	}
 	m_shading_creature = creature;
 

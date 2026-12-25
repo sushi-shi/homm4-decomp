@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_map_renderer::adv_object_hit_test(const t_screen_point &) const	4c37da2dc820	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_map_renderer::t_abstract_exclude_func::~t_abstract_exclude_func()	b4f911769096	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_map_renderer::t_exclude_nothing_func::operator()(int) const	471923a36e09	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_map_renderer_client::on_rects_dirtied(const std::vector<t_screen_rect> &)	b4f911769096	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_map_renderer_client::on_view_moved(int, const t_screen_point &, const t_screen_point &)	b4f911769096	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_map_renderer_client::~t_map_renderer_client()	b4f911769096	leaf5	read with the distances of 2002; what differs and could be read from them is in the source

@@ -106,7 +106,7 @@ private:
 	t_notification_handler*        m_handler;
 	bool                           m_is_connected;
 	bool                           m_host_search_finished;
-	std::list<t_network_host_info> m_hosts;       // never used
+	std::list<t_network_host_info> m_hosts;       // Dead in retail (never used)
 	unsigned long                  m_host_search; // the operation
 	t_partial_message_map          m_partial_messages; // by the number of the sender
 	t_owned_ptr<t_network_lobby>   m_lobby;       // never set

@@ -61,18 +61,22 @@ void t_compound_object::on_idle()
 VA(0x00637e30, 0x161)
 void t_compound_object::place(t_battlefield& battlefield, t_map_point_2d const& position)
 {
-	t_compound_object_model const& model = *m_model;
-	t_map_point_3d                 position_3d(position, 0);
-	t_map_point_2d                 size = model.get_footprint_size();
+	std::vector<t_counted_ptr<t_object_segment> > const& segments = m_model->get_segments();
+	t_map_point_3d                                       position_3d(position, 0);
+	t_map_point_2d                                       size = m_model->get_footprint_size();
 
 	position_3d.height = battlefield.compute_terrain_height(position_3d, size);
 	m_position = position_3d;
 
-	int count = model.get_segments().size();
+	int count = segments.size();
 
 	m_segments.reserve(count);
 	while (count--)
-		place_segment(battlefield, new t_stationary_combat_object(battlefield, this));
+	{
+		t_stationary_combat_object* object = new t_stationary_combat_object(battlefield, this);
+
+		place_segment(battlefield, object);
+	}
 }
 
 VA(0x00637fa0, 0x1de)
@@ -83,7 +87,7 @@ void t_compound_object::place_segment(t_battlefield& battlefield, t_stationary_c
 	t_map_point_3d                                       offset;
 	t_screen_point                                       screen_position;
 	t_screen_point                                       base;
-	t_screen_point                                       displacement; // not used
+	t_screen_point                                       displacement; // Dead in retail (never used): the build of 2002 has it
 	double                                               scale = battlefield.get_model_scale();
 	int                                                  index;
 
@@ -175,6 +179,7 @@ bool t_compound_object::read(t_combat_reader& reader)
 	}
 	m_segments.clear();
 	::read(stream, &m_position, sizeof(m_position));
+	assert(!m_is_removed);
 	return true;
 }
 

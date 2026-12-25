@@ -1,0 +1,13 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_drag_artifact::accepted(t_window *)	d2b5feecde75	h4-townwin	local window put back; the rest is as in 2002
+t_drag_artifact::get_drag_source() const	4cac6e69ae85	h4-townwin	local window put back; the rest is as in 2002
+t_drag_artifact::t_drag_artifact(const t_artifact &, t_drag_artifact_source *)	c1c238a2cfd3	h4-townwin	local window put back; the rest is as in 2002
+t_drag_artifact::~t_drag_artifact()	76424c282de6	h4-townwin	local window put back; the rest is as in 2002
+t_drag_artifact_source::accept_drag(t_drag_object *, const t_mouse_event &)	8c22d5b6f53b	h4-townwin	local window put back; the rest is as in 2002
+t_drag_artifact_source::drag_accepted(t_window *)	46f2c3f6149d	h4-townwin	local window put back; the rest is as in 2002
+t_drag_artifact_source::drag_event(const t_mouse_event &)	5bda1a4a57f7	h4-townwin	local window put back; the rest is as in 2002
+t_drag_artifact_source::restore(const t_artifact &)	8eaa6bc3ef05	h4-townwin	local window put back; the rest is as in 2002
+t_drag_artifact_source::set(const t_artifact &, t_creature_stack *, int)	6c8639992183	h4-townwin	local window put back; the rest is as in 2002
+t_drag_artifact_source::t_drag_artifact_source(const t_screen_rect &, t_artifact_slot, t_drag_artifact_source_holder *, t_window *)	fafd0a39b089	h4-townwin	local window put back; the rest is as in 2002
+t_drag_artifact_source::update()	2122e10168a6	h4-townwin	local window put back; the rest is as in 2002

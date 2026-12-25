@@ -25,7 +25,7 @@ unsigned int g_free_list_cache_size = 0;
 DATA(0x00aa5ac8)
 bool g_list_destroyed = false;
 
-} // namespace
+}
 
 class t_cache_base_list : public std::list<t_cache_base*>
 {
@@ -73,7 +73,7 @@ inline t_cache_base_list& get_free_list()
 	return g_free_list;
 }
 
-} // namespace
+}
 
 VA(0x005a7f60, 0x17)
 t_cache_base::t_cache_base()

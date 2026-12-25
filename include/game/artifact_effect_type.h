@@ -6,8 +6,12 @@
 //
 // Evidence: the names are ours. They follow the functions of get_artifact_damage_modifier.cpp that look for a number
 // (get_artifact_luck looks for 22) and those of default_artifacts.cpp that make an effect with it
-// (get_scouting, get_magic_weapon). Nothing that has a name uses the unknown ones. Number 51, a higher mastery of a skill, is
-// known only to the estimate of the computer player: no artifact has it.
+// (get_scouting, get_magic_weapon). Number 51, a higher mastery of a skill, is known only to the estimate of the computer player:
+// no artifact has it.
+//
+// The unknown ones stand only in the table of artifact_effect.cpp, which can make an effect of every number. No artifact and no
+// class of heroes has one and nothing asks for one. The debug map has the numbers and the classes alone (t_combat for 2, 12, 14
+// and 41), and the campaign editor does not have the effects.
 enum t_artifact_effect_type
 {
 	k_artifact_effect_movement,
@@ -73,7 +77,7 @@ enum t_artifact_effect_type
 	k_artifact_effect_type_count
 };
 
-// Evidence: t_influence_visitor::check_target (0x005CFF30) compares the side and get_const_hero with it.
+// Evidence: t_influence_visitor::check_target (0x005cff30) compares the side and get_const_hero with it.
 enum t_artifact_target
 {
 	k_artifact_target_owner, // the hero who wears it

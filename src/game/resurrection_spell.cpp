@@ -52,9 +52,9 @@ int t_resurrection_spell::get_health_power(t_combat_creature const& target) cons
 	int power = get_basic_health_power();
 	int maximum = target.get_wounds() + target.get_salvageable_bodies() * target.get_hit_points();
 
-	if (power <= maximum)
-		return power;
-	return maximum;
+	if (power > maximum)
+		power = maximum;
+	return power;
 }
 
 VA(0x00803bd0, 0x1fc)
@@ -65,7 +65,7 @@ t_combat_creature_list t_resurrection_spell::get_targets(t_screen_point const& p
 	t_battlefield&         battlefield = m_battlefield;
 
 	targets = battlefield.get_resurrection_targets(point, defender, m_spell);
-	if (targets.size() == 0)
+	if (targets.empty())
 	{
 		t_combat_creature* creature = battlefield.creature_hit_test(point);
 
@@ -87,8 +87,10 @@ double t_resurrection_spell::ai_weight(t_combat_creature const& target) const
 	double value = target.get_ai_value_per_hit() * power;
 
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
-		return value * 10.0;
-	return get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) * value;
+		value *= 10.0;
+	else
+		value *= get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+	return value;
 }
 
 VA(0x00803f10, 0x10a)
@@ -100,7 +102,7 @@ bool t_resurrection_spell::can_cast(t_screen_point const& point) const
 		return false;
 	if (!m_battlefield.can_see_cell(*get_caster(), cell))
 		return false;
-	return get_targets(point).size() != 0;
+	return !get_targets(point).empty();
 }
 
 VA(0x00804020, 0x11f)
@@ -129,8 +131,9 @@ std::string t_resurrection_spell::get_text(t_combat_creature* creature)
 		return replace_keywords(k_text_heal, "%creatures", creature->get_name(false, -1));
 
 	std::string name;
+	int         number = (power - creature->get_wounds()) / creature->get_hit_points() + 1;
 
-	name = get_name_text(creature, (power - creature->get_wounds()) / creature->get_hit_points() + 1);
+	name = get_name_text(creature, number);
 	return replace_keywords(k_text_resurrect, "%creatures", name);
 }
 
@@ -362,9 +365,9 @@ int t_animate_dead::get_health_power(t_combat_creature const& target) const
 	int power = get_basic_health_power();
 	int maximum = target.get_salvageable_bodies() * target.get_hit_points();
 
-	if (power <= maximum)
-		return power;
-	return maximum;
+	if (power > maximum)
+		power = maximum;
+	return power;
 }
 
 VA(0x008058f0, 0x503)
@@ -428,7 +431,7 @@ double t_animate_dead::get_cancel_weight(t_combat_creature const& target) const
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;
 	if (target.belongs_to_defender() == m_caster->get_controller())
-		return -value;
+		value = -value;
 	return value;
 }
 
@@ -436,15 +439,16 @@ VA(0x00805e00, 0x188)
 t_combat_creature_list t_animate_dead::get_targets(t_screen_point const& point) const
 {
 	t_combat_creature_list           targets;
-	std::string                      reason; // Evidence: the game makes and destroys a string that it does not use.
 	t_combat_creature_list::iterator iterator;
 	t_combat_creature_list::iterator current;
+	std::string                      reason; // Evidence: the game makes and destroys a string that it does not use.
 
 	targets = m_battlefield.get_creatures_with_casualties(point, true, true);
 	iterator = targets.begin();
 	while (iterator != targets.end())
 	{
-		current = iterator++;
+		current = iterator;
+		iterator++;
 		if (!::can_cast(*m_caster, m_spell, **current, 0))
 			targets.erase(current);
 	}
@@ -606,7 +610,6 @@ public:
 
 protected:
 	virtual std::string get_text(t_combat_creature* creature);
-	virtual void        resurrect(t_counted_ptr<t_combat_creature> creature);
 };
 
 t_combat_spell_registration<t_acid> const k_acid_registration(k_spell_acid);
@@ -691,16 +694,13 @@ std::string t_acid::get_text(t_combat_creature* creature)
 
 	if (creature->get_number() == 0)
 	{
-		text = get_name_text(creature, creature->get_salvageable_bodies());
+		int bodies = creature->get_salvageable_bodies();
+
+		text = get_name_text(creature, bodies);
 		return replace_keywords(k_text_destroy, "%creatures", text);
 	}
 	::can_cast(*m_caster, m_spell, *creature, &text);
 	return text;
-}
-
-void t_acid::resurrect(t_counted_ptr<t_combat_creature> creature)
-{
-	t_resurrection_spell::resurrect(creature);
 }
 
 namespace

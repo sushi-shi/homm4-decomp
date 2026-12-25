@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_spell_actor_animation::on_idle()	0defcc880f99	names1	size and calls equal 2002, or came with Complete
+t_spell_actor_animation::t_spell_actor_animation(t_battlefield &, t_combat_actor &, t_counted_ptr<t_combat_spell>, t_handler)	2d731608da99	names1	size and calls equal 2002, or came with Complete

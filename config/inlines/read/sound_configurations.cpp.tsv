@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+get_bink_volume()	4bd1166d61ca	h4-combatwin	read beside 2002, no difference
+get_sound_volume()	4719cf69b53d	h4-combatwin	read beside 2002, no difference
+set_bink_volume(int)	39f02f251056	h4-combatwin	read beside 2002, no difference
+set_sound_volume(int)	67635172618d	h4-combatwin	read beside 2002, no difference

@@ -26,6 +26,8 @@
 
 #include "va.h"
 
+#include <assert.h>
+
 DATA(0x00ab8ba8)
 static t_external_string const k_text_no_caravans_global("caravan_view.no_caravans_global");
 DATA(0x00ab8b90)
@@ -83,7 +85,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 		t_caravan_set::const_iterator caravan;
 
 		for (caravan = caravans.begin(); caravan != caravans.end(); caravan++)
-			m_caravans.push_back((*caravan).get());
+			m_caravans.push_back(caravan->get());
 
 		t_counted_ptr<t_town_list> towns = player.get_towns();
 		t_town_list::iterator      current;
@@ -236,7 +238,7 @@ void t_dialog_caravan_view::add_caravans_for_town(t_town* town, int excluded_pla
 	while (caravan != end && (*caravan)->get_destination().get() == town)
 	{
 		if ((*caravan)->get_owner_number() != excluded_player)
-			m_caravans.push_back((*caravan).get());
+			m_caravans.push_back(caravan->get());
 		caravan++;
 	}
 }
@@ -255,6 +257,7 @@ void t_dialog_caravan_view::close_dialog()
 VA(0x00698130, 0x5e)
 void t_dialog_caravan_view::scroll(t_scrollbar* scrollbar, int position)
 {
+	assert(m_caravans.size() <= k_visible_count || position + k_visible_count <= m_caravans.size());
 	m_position = position;
 
 	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
@@ -270,7 +273,7 @@ void t_dialog_caravan_view::selection_changed(t_creature_info_window* window, in
 		return;
 	for (int i = 0; i < k_visible_count; i++)
 	{
-		if (i != index && m_visible_caravans[i].creatures != 0)
+		if (i != index && m_visible_caravans[i].creatures.get() != 0)
 			m_visible_caravans[i].creatures->select_creature(-1);
 	}
 }
@@ -280,11 +283,13 @@ void t_dialog_caravan_view::update_visible(int index)
 {
 	int number = m_position + index;
 
+	assert(number < m_caravans.size());
+
 	if (m_visible_caravans[index].creatures.get() == 0)
 		return;
 
 	t_caravan const* caravan = m_caravans[number];
-	int              owner_number = caravan->get_owner_number(); // not used
+	int              owner_number = caravan->get_owner_number(); // Dead in retail (never read)
 	t_player*        owner = caravan->get_owner();
 	t_bitmap_layer*  layer = m_banners->find(k_player_color_keyword[owner->get_color()]);
 
@@ -311,6 +316,7 @@ void t_dialog_caravan_view::update_visible(int index)
 		return;
 	}
 
+	// Evidence: in the debug build of 2002 get_arrival_day comes first, in one expression; the game asks for today first.
 	int today = m_frame->get_displayed_day();
 	int days = caravan->get_arrival_day() - today;
 

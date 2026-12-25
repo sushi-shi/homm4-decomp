@@ -250,8 +250,8 @@ public:
 	void set_material_values(t_material_values const& values);
 	void set_max_level(unsigned short level)
 	{
-		m_has_max_level = true;
 		m_max_level = level;
+		m_has_max_level = true;
 	}
 	void set_name(std::string const& name)
 	{
@@ -336,7 +336,7 @@ private:
 	bool                                                m_has_password;
 	t_counted_ptr<t_army_array>                         m_graveyards;
 	bool                                                m_keys[k_key_count];
-	std::string                                         m_unknown_f4;
+	std::string                                         m_unknown_f4; // Dead in retail (never used): nothing names it, and no saved game has it
 	int                                                 m_lighthouse_count;
 	bool                                                m_is_local; // plays at this computer
 	t_material_values                                   m_material_values;

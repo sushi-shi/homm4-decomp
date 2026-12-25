@@ -1,7 +1,7 @@
 // Lays colors over cells of the battlefield: over the ground, and below the creatures.
 //
-// Evidence: a class of Complete, which the debug map does not have; all names are ours. The constructor 0x005E79A0 and the
-// virtual functions at 0x009822AC.
+// Evidence: a class of Complete, which the debug map does not have; all names are ours. The constructor 0x005e79a0 and the
+// virtual functions at 0x009822ac.
 #ifndef COMBAT_AREA_SHADER_H
 #define COMBAT_AREA_SHADER_H
 
@@ -48,7 +48,7 @@ public:
 
 private:
 	t_owned_ptr<t_bitmap_layer> m_layer; // 0 if no cell has a color
-	t_screen_point              m_unknown_64;
+	t_screen_point              m_unknown_64; // Dead in retail (never used): only its place is known; 2002 does not have the class
 };
 
 #endif

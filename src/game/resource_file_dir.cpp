@@ -236,19 +236,19 @@ bool t_resource_file_dir::write(std::streambuf& stream)
 	t_memory_buffer buffer;
 
 	put<int>(buffer, m_entries.size());
-	for (unsigned int i = 0; i < m_entries.size(); i++)
+	for (unsigned int index = 0; index < m_entries.size(); index++)
 	{
-		put(buffer, m_entries[i].m_offset);
-		put<int>(buffer, m_entries[i].get_length());
-		put<unsigned long>(buffer, m_entries[i].get_uncompressed_size());
-		::write(buffer, &m_entries[i].m_date, sizeof(m_entries[i].m_date));
-		if (!write_string16(buffer, m_entries[i].m_name))
+		put(buffer, m_entries[index].m_offset);
+		put<int>(buffer, m_entries[index].get_length());
+		put<unsigned long>(buffer, m_entries[index].get_uncompressed_size());
+		::write(buffer, &m_entries[index].m_date, sizeof(m_entries[index].m_date));
+		if (!write_string16(buffer, m_entries[index].m_name))
 			return false;
-		if (!write_string16(buffer, m_entries[i].m_directory))
+		if (!write_string16(buffer, m_entries[index].m_directory))
 			return false;
-		if (!write_string16(buffer, m_entries[i].m_alias))
+		if (!write_string16(buffer, m_entries[index].m_alias))
 			return false;
-		put(buffer, m_entries[i].m_compression);
+		put(buffer, m_entries[index].m_compression);
 	}
 	dispose(m_offset, m_length);
 
@@ -268,12 +268,14 @@ void t_resource_file_dir::remove(std::string const& name)
 	std::vector<t_resource_dir_entry>::iterator i;
 
 	for (i = m_entries.begin(); i != m_entries.end(); i++)
-		if (_strcmpi(i->m_name.c_str(), name.c_str()) == 0)
-			break;
-	if (i != m_entries.end())
 	{
-		dispose(i->m_offset, i->get_length());
-		m_entries.erase(i);
+		if (stricmp(i->m_name.c_str(), name.c_str()) == 0)
+		{
+			assert(i->get_length() == 0 || i->m_alias.empty());
+			dispose(i->m_offset, i->get_length());
+			m_entries.erase(i);
+			break;
+		}
 	}
 }
 
@@ -284,7 +286,7 @@ void t_resource_file_dir::rename(std::string const& old_name, std::string const&
 
 	for (i = m_entries.begin(); i != m_entries.end(); i++)
 	{
-		if (_strcmpi(i->m_name.c_str(), old_name.c_str()) == 0)
+		if (stricmp(i->m_name.c_str(), old_name.c_str()) == 0)
 		{
 			i->m_name = new_name;
 			break;
@@ -298,7 +300,7 @@ void t_resource_file_dir::update(t_resource_dir_entry const& entry)
 	std::vector<t_resource_dir_entry>::iterator i;
 
 	for (i = m_entries.begin(); i != m_entries.end(); i++)
-		if (_strcmpi(i->m_name.c_str(), entry.m_name.c_str()) == 0)
+		if (stricmp(i->m_name.c_str(), entry.m_name.c_str()) == 0)
 			break;
 	if (i != m_entries.end())
 		*i = entry;
@@ -312,7 +314,7 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 	std::vector<t_resource_dir_entry>::iterator i;
 
 	for (i = m_entries.begin(); i != m_entries.end(); i++)
-		if (_strcmpi(i->m_name.c_str(), entry.m_name.c_str()) == 0)
+		if (stricmp(i->m_name.c_str(), entry.m_name.c_str()) == 0)
 			break;
 	if (i == m_entries.end())
 	{
@@ -321,7 +323,10 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 		i--;
 	}
 	else
+	{
+		assert(i->get_length() == 0 || i->m_alias.empty());
 		dispose(i->m_offset, i->get_length());
+	}
 	if (m_length == 0)
 		write(stream);
 	if (data.size() > 0 && entry.m_compression == k_uncompressed)

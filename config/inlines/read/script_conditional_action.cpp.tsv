@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_conditional_action::choose_branch(const t_script_context_army &) const	1b545484933c	tidy1	put in: evaluate(context), the script's context converts by itself; the conditions of 2002's execute functions stand in choose_branch
+t_script_conditional_action::choose_branch(const t_script_context_global &) const	0315c4107c38	tidy1	put in: evaluate(context), the script's context converts by itself; the conditions of 2002's execute functions stand in choose_branch
+t_script_conditional_action::choose_branch(const t_script_context_hero &) const	bb8302cf2456	tidy1	put in: evaluate(context), the script's context converts by itself; the conditions of 2002's execute functions stand in choose_branch
+t_script_conditional_action::choose_branch(const t_script_context_object &) const	8fef40805d2c	tidy1	put in: evaluate(context), the script's context converts by itself; the conditions of 2002's execute functions stand in choose_branch
+t_script_conditional_action::choose_branch(const t_script_context_town &) const	00d105d71434	tidy1	put in: evaluate(context), the script's context converts by itself; the conditions of 2002's execute functions stand in choose_branch
+t_script_conditional_action::read(std::streambuf &, int)	ae2687b6b88b	names1	the conditions of 2002's execute functions stand in choose_branch
+t_script_conditional_action::read_from_map(std::streambuf &, int)	5d9515aee6a2	names1	the conditions of 2002's execute functions stand in choose_branch
+t_script_conditional_action::write(std::streambuf &) const	344d19e9571b	names1	the conditions of 2002's execute functions stand in choose_branch

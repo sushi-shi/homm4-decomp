@@ -9,6 +9,7 @@
 
 #include "counted_ptr.h"
 #include "creature_array.h"
+#include "hero.h"
 #include "hero_carryover_data.h"
 #include "ownable_event.h"
 #include "owned_adv_object.h"
@@ -24,12 +25,7 @@ public:
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 
 private:
-	enum
-	{
-		k_built_in_event_count = 3
-	};
-
-	t_counted_ptr<t_ownable_built_in_event>                  m_built_in_events[k_built_in_event_count];
+	t_counted_ptr<t_ownable_built_in_event>                  m_built_in_events[k_hero_scriptable_event_count];
 	t_counted_ptr<t_hero_carryover_data>                     m_data; // the hero of that name, once it has been found
 	std::vector<t_counted_ptr<t_ownable_continuous_event> >  m_continuous_events;
 	std::string                                              m_name; // empty for the most powerful hero that is left

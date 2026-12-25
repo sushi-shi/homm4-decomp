@@ -1,0 +1,311 @@
+# Functions of the debug build of October 2002 that our source does not have, or not under that name. docs/matching/README.md says what
+# the verdicts mean. The inline functions stand in inlines/lost.tsv.
+unit	name	verdict	ours	reason
+CommMsgBuffer	??0CommMsgBuffer@@QAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommMsgBuffer	??1CommMsgBuffer@@QAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommMsgBuffer	??2CommMsgBuffer@@SAPAXIH@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommMsgBuffer	??2CommMsgBuffer@@SAPAXIPADH@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommMsgBuffer	?Reference@CommMsgBuffer@@QAEHXZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommMsgBuffer	?Release@CommMsgBuffer@@QAEHXZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	??0CommSession@@QAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	??1CommSession@@QAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?Cleanup@CommSession@@QAEXXZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?DirectPlayMessageHandler@CommSession@@IAEJKPAX@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?DirectPlayMessageHandler@CommSession@@KGJPAXK0@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?GetDP@CommSession@@QAEPAUIDirectPlay8Peer@@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?GetInterfaceList@CommSession@@QAEPAUIfRecord@Comm@@U_GUID@3@@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?Host@CommSession@@QAE_NPBDU_GUID@Comm@@GPBU23@@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?Initialize@CommSession@@QAE_NPAUCallbackTable@Comm@@PAX@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?Join@CommSession@@QAE_NU_GUID@Comm@@PBDGG@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?ProcessCreatePlayer@CommSession@@IAEXPAU_DPNMSG_CREATE_PLAYER@@@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?ReleaseInterfaceList@CommSession@@QAEXPAUIfRecord@Comm@@@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?ReleaseReceiveBuffer@CommSession@@QAEXK@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+CommSession	?SendReliable@CommSession@@QAE_NKPAVCommMsgBuffer@@_N@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+Logger	??0Logger@@QAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+Logger	??1Logger@@QAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+Logger	?Initialize@Logger@@QAE_NPBD_N1@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+Logger	?LogWrite@Logger@@IAEXHPBDPAD@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+Logger	?OpenLogFile@Logger@@IAE_NXZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+Logger	?SetLevel@Logger@@QAEXH@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+Logger	?Shutdown@Logger@@QAEXXZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+abstract_stationary_adv_object	??0t_abstract_stationary_adv_object@@QAE@ABV?$t_resource_cache@Vt_adv_object_model@@@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+adv_artifact	??0t_adv_spell_artifact@@QAE@W4t_artifact_type@@W4t_spell@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+adv_blacksmith	?activate_trigger@t_adv_blacksmith@@UAEXPAVt_army@@ABUt_adv_map_point@@W4t_direction@@PAVt_adventure_frame@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
+adv_blacksmith	?ai_value@t_adv_blacksmith@@UBEMABVt_adventure_ai@@ABVt_creature_array@@H@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
+adv_blacksmith	?calculate_purchase_options@t_adv_blacksmith@@IBEXAAV?$map@MHU?$less@M@std@@V?$allocator@H@2@@std@@ABVt_creature_array@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
+adv_blacksmith	?get_version@t_adv_blacksmith@@UBEHXZ	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
+adv_blacksmith	?place@t_adv_blacksmith@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
+adv_blacksmith	?read@t_adv_blacksmith@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
+adv_blacksmith	?right_click@t_adv_blacksmith@@UAEXABUt_mouse_event@@PAVt_adventure_frame@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
+adv_blacksmith	?visit@t_adv_blacksmith@@MAEXPAVt_hero@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
+adv_blacksmith	?write@t_adv_blacksmith@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
+adventure_ai	?build_distance_map@t_adventure_ai@@IAEXXZ	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
+adventure_ai	?build_distance_points@t_adv_ai_data_cache@@IAEXAAVt_adventure_map@@AAUt_distance_map_info@1@ABUt_adv_map_point@@HPAVt_creature_array@@@Z	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
+adventure_ai	?calculate_mage_guild_level@t_adventure_ai@@IAEXXZ	not determinable	adventure_ai.h	m_buildable_mage_guild_level is still there with its -1, but nothing computes it.
+adventure_ai	?clear_distance_map@t_adventure_ai@@IAEXXZ	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
+adventure_ai	?get_distance_points@t_adv_ai_data_cache@@QAEABV?$vector@Ut_distance_point@t_adv_ai_data_cache@@V?$allocator@Ut_distance_point@t_adv_ai_data_cache@@@std@@@std@@PAVt_adventure_map@@ABUt_adv_map_point@@HPAVt_creature_array@@@Z	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
+adventure_ai	?get_mage_guild_level@t_adventure_ai@@QBEHXZ	not determinable	adventure_ai.h	m_buildable_mage_guild_level is still there with its -1, but nothing computes it.
+adventure_ai	?is_expendable_object@?%c:\work\game\adventure_ai.cpp@@YA_NPBVt_adventure_object@@@Z	not determinable		Its class or file is still there; size and calls do not settle the body.
+adventure_ai	?mark_army_on_distance_map@t_adventure_ai@@IAEXPAVt_army@@@Z	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
+adventure_ai	?swap_artifacts@t_ai_army_builder@@IAEXAAVt_creature_array@@0@Z	not determinable		Its class or file is still there; size and calls do not settle the body.
+adventure_ai	?update_invalidated_threat@t_adventure_ai@@IAEXXZ	not determinable		Its class or file is still there; size and calls do not settle the body.
+adventure_events_base	?get_team_turn_on@t_adventure_event_base@@QAEHXZ	reworked	set_playback	Complete's events know their playback.
+adventure_events_base	?set_handler@t_adventure_event_base@@QAEXABV?$t_handler_1@PAVt_adventure_event_base@@@@@Z	reworked	set_playback	Complete's events know their playback.
+adventure_events_mover	?mover_finish@t_adventure_event_mover@@IAEXXZ	dropped	update (0x49af20)	A handler for the end of the movement; Complete's update() asks m_mover->is_done().
+adventure_events_playback	?attach@t_adventure_event_playback@@QAEXPAVt_adventure_map@@@Z	reworked	adventure_event_playback_base.h	The base class of Complete has the map and asks for the player with get_player_number().
+adventure_events_playback	?set_player_turn@t_adventure_event_playback@@QAEXH@Z	reworked	adventure_event_playback_base.h	The base class of Complete has the map and asks for the player with get_player_number().
+adventure_frame	?get_network_session@t_adventure_frame@@QBEPAVt_network_session@@XZ	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
+adventure_frame	?net_callback@t_adventure_frame@@KA_NPAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
+adventure_frame	??0t_combat_context_remote@?%c:\work\game\adventure_frame.cpp@@QAE@PAVt_creature_array@@0ABUt_adv_map_point@@PAVt_town@@PBVt_ownable_garrisonable_adv_object@@@Z	moved	network_combat.cpp	The type information of Complete has the class in network_combat.cpp.
+adventure_frame	?get_type@t_combat_context_remote@?%c:\work\game\adventure_frame.cpp@@UBE?AW4t_combat_context_type@@XZ	moved	network_combat.cpp	The type information of Complete has the class in network_combat.cpp.
+adventure_frame	?on_combat_end@t_combat_context_remote@?%c:\work\game\adventure_frame.cpp@@UAEXW4t_combat_result@@@Z	moved	network_combat.cpp	The type information of Complete has the class in network_combat.cpp.
+adventure_frame	?read@t_combat_context_remote@?%c:\work\game\adventure_frame.cpp@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAVt_adventure_map@@@Z	moved	network_combat.cpp	The type information of Complete has the class in network_combat.cpp.
+adventure_frame	?write@t_combat_context_remote@?%c:\work\game\adventure_frame.cpp@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	moved	network_combat.cpp	The type information of Complete has the class in network_combat.cpp.
+adventure_frame	?set_day_text@?%c:\work\game\adventure_frame.cpp@@YAXPAVt_text_window@@H@Z	not determinable	day_scroll_window.cpp	Size and calls do not settle the body; Complete's t_day_scroll_window sets its texts itself.
+adventure_frame	??0t_day_scroll@@QAE@XZ	reworked	day_scroll_window.cpp	Type information of Complete: t_day_scroll_window on t_scroll_window; new_day has the size and calls of 2002.
+adventure_frame	?init@t_day_scroll@@QAEXUt_screen_point@@HPAVt_window@@@Z	reworked	day_scroll_window.cpp	Type information of Complete: t_day_scroll_window on t_scroll_window; new_day has the size and calls of 2002.
+adventure_frame	?init@t_turn_duration_timer@@QAEXPAVt_adventure_frame@@@Z	reworked	turn_duration_timer.cpp	Complete's t_turn_duration_timer does it itself.
+adventure_frame	?net_async_receive@t_adventure_frame@@IAE_NKPAEI@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+adventure_frame	?net_combat_results@t_adventure_frame@@IAEXPAUt_nm_combat_results@@I@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+adventure_frame	?net_combat_start@t_adventure_frame@@IAEXPAUt_nm_combat_start@@I@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+adventure_frame	?net_send_combat_results@t_adventure_frame@@QAEXW4t_combat_result@@AAVt_creature_array@@1@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+adventure_frame	?net_send_combat_start@t_adventure_frame@@QAEXAAVt_creature_array@@PAVt_player@@01AAVt_adventure_map@@ABUt_adv_map_point@@PAVt_town@@PBVt_ownable_garrisonable_adv_object@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+adventure_frame	?new_day@t_day_scroll@@QAEXH@Z	reworked	day_scroll_window.cpp	Type information of Complete: t_day_scroll_window on t_scroll_window; new_day has the size and calls of 2002.
+adventure_frame	?on_idle@t_day_scroll@@UAEXXZ	reworked	day_scroll_window.cpp	Type information of Complete: t_day_scroll_window on t_scroll_window; new_day has the size and calls of 2002.
+adventure_frame	?pause_turn_time@t_adventure_frame@@QAEXXZ	reworked	turn_duration_timer.cpp	Complete's t_turn_duration_timer does it itself.
+adventure_frame	?reset_turn_time@t_adventure_frame@@QAEXXZ	reworked	turn_duration_timer.cpp	Complete's t_turn_duration_timer does it itself.
+adventure_frame	?unpause_turn_time@t_adventure_frame@@QAEXXZ	reworked	turn_duration_timer.cpp	Complete's t_turn_duration_timer does it itself.
+adventure_map	?is_river@t_adventure_map@@QBE_NABUt_level_map_point_2d@@@Z	not determinable		An overload for the map beside the static is_river of combat_window that our source has.
+adventure_map	?record_set_owner_event@t_adventure_map@@QAE_NPAVt_army@@H@Z	not determinable		An overload that Complete does not call; our source has the other one.
+adventure_map	?adventure_event_finished@t_adventure_map@@QAEXPAVt_adventure_event_base@@@Z	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
+adventure_map	?event_playback_finish@t_adventure_map@@QAEXXZ	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
+adventure_map	?start_event_playback@t_adventure_map@@QAEXXZ	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
+adventure_map	?stop_event_playback@t_adventure_map@@QAEXXZ	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
+adventure_map_window	?attempt_retreat@@YA_NPAVt_army@@W4t_direction@@PAVt_adventure_map_window@@@Z	not determinable	adventure_map_window.cpp:765 says so	Complete's t_adventure_map_window asks the frame.
+adventure_path_finder	?validate_water_step@t_adventure_path_finder@@IBE_NABUt_path_step@@@Z	not determinable		It returns a constant, true or false.
+ai_value	?ai_average_skill_value@@YAMMW4t_skill_type@@0PBVt_creature_array@@PBVt_single_use_object@@@Z	not determinable		Size and calls do not settle the body.
+ai_value	?ai_bonus_for_move_speed@@YAMH@Z	not determinable		Size and calls do not settle the body.
+ai_value	?ai_get_best_spell@@YA?AW4t_spell@@PBVt_hero@@PBVt_creature_array@@AAH@Z	not determinable		Size and calls do not settle the body.
+ai_value	?ai_get_value_of_additional_level@@YAMW4t_skill_type@@@Z	not determinable		Size and calls do not settle the body.
+ai_value	?ai_value_of_abstract_artifact@@YAMABVt_creature_array@@W4t_artifact_type@@@Z	not determinable		Size and calls do not settle the body.
+ai_value	?ai_value_of_additional_damage@@YAMPBVt_creature_stack@@_NH@Z	not determinable		Size and calls do not settle the body.
+ai_value	?ai_value_of_additional_hit_points@@YAMMMM@Z	not determinable		Size and calls do not settle the body.
+ai_value	?ai_value_of_additional_move_speed@@YAMPBVt_creature_array@@H@Z	not determinable		Size and calls do not settle the body.
+ai_value	?ai_value_of_additional_move_speed@@YAMPBVt_creature_stack@@H@Z	not determinable		Size and calls do not settle the body.
+ai_value	?ai_value_of_additional_speed@@YAMPBVt_creature_array@@H@Z	not determinable		Size and calls do not settle the body.
+ai_value	?ai_value_of_artifact_complex@@YAMABVt_creature_array@@ABVt_artifact@@@Z	not determinable		Size and calls do not settle the body.
+ai_value	?get_generic_creature_artifact_effect_value@@YAMABVt_artifact@@@Z	not determinable		Size and calls do not settle the body.
+army_dialog_base	?backpack_down_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
+army_dialog_base	?backpack_up_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
+basic_dialog	?add_mana@t_basic_dialog@@QAEXH@Z	not determinable	basic_dialog.cpp	The shape of add_spell_points; the icon and the text are not known.
+battlefield	?can_place@t_battlefield@@QBE_NABVt_combat_object_base@@ABUt_map_point_2d@@PBVt_abstract_combat_object@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+battlefield	?can_see_subcell@t_battlefield@@QBE_NABVt_combat_creature@@ABUt_map_point_2d@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+battlefield	?compute_terrain_height_under_object@t_battlefield@@QBEHABVt_abstract_combat_object@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+battlefield	?enemy_adjacent@t_battlefield@@QBE_NABVt_combat_creature@@ABUt_map_point_2d@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+battlefield	?get_attack_angles@t_battlefield@@QBEXABVt_attackable_object@@AAVt_attack_angle_list@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+battlefield	?get_cell_vertex_quad@t_battlefield@@QAE?AV?$t_quad@AAVt_battlefield_cell_vertex@@@@ABUt_map_point_2d@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+battlefield	?object_hit_test@t_battlefield@@QAE?AViterator@?$list@V?$t_counted_ptr@Vt_abstract_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@std@@@std@@KABUt_screen_point@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+battlefield	?object_hit_test@t_battlefield@@QBE?AVconst_iterator@?$list@V?$t_counted_ptr@Vt_abstract_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@std@@@std@@KABUt_screen_point@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+battlefield	?find_nearest_town@t_battlefield@@QBEPAVt_town@@_NAA_N1@Z	reworked	t_combat_escape_data::find_towns	Complete's t_combat_escape_data looks for the towns.
+battlefield	?set_acting_remote@t_battlefield@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+battlefield_preset_map	??0t_alpha_iterator@@QAE@ABVt_bitmap_layer_24@@Ut_screen_rect@@@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+battlefield_preset_map	??1t_alpha_iterator@@QAE@XZ	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+battlefield_preset_map	?calculate_passability_map@t_battlefield_preset_map@@QAEXABVt_bitmap_layer_24@@00Ut_screen_rect@@@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+battlefield_preset_map	?check_iso_cell@t_alpha_iterator@@IAE_NHHHP6A_NE@Z@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+battlefield_preset_map	?check_iso_cell_alpha@t_alpha_iterator@@KA_NE@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+battlefield_preset_map	?check_iso_cell_invisible@t_alpha_iterator@@KA_NE@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+battlefield_preset_map	?clip_screen_point@t_alpha_iterator@@IAEXAAUt_screen_point@@@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+battlefield_preset_map	?get_pixel_alpha@t_alpha_iterator@@QAEEHH@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+battlefield_preset_map	?initialize_passability_map@t_battlefield_preset_map@@QAEXHHABUt_screen_point@@@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+battlefield_preset_map	?is_iso_cell_alpha@t_alpha_iterator@@QAE_NHHH@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+battlefield_preset_map	?is_iso_cell_invisible@t_alpha_iterator@@QAE_NHHH@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
+bink_wrapper	?draw_to@t_bink_wrapper@@QAEXAAV?$t_abstract_bitmap@G@@ABUt_screen_rect@@1@Z	not determinable		Four calls and no test of m_bink, so its body is not that of its neighbours.
+bink_wrapper	?read@t_bink_wrapper@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	not determinable		It returns a constant, true or false.
+bink_wrapper	?write@t_bink_wrapper@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	not determinable		Four calls and no test of m_bink, so its body is not that of its neighbours.
+bitmap_raw_cache	?do_read@t_scaled_bitmap_raw_cache_data@?%c:\work\game\bitmap_raw_cache.cpp@@MAEPAVt_bitmap_raw_16@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	dropped		Virtual, and the executable has no type information of t_scaled_bitmap_raw_cache_data.
+blacksmith_window	?creature_double_click@t_blacksmith_window@@IAEXPAVt_creature_array_window@@H@Z	not determinable		One call with two arguments; which function is open.
+button	?set_text@t_button@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		Four times the same five calls, for the four images.
+color_count	??0t_color_count@@QAE@ABUt_pixel_24@@@Z	not determinable		Complete's link order still has the unit, but no code of it.
+color_cube	??0t_color_cube@@QAE@XZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_cube	?cut@t_color_cube@@IAEXHAAV1@H@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_cube	?cut@t_color_cube@@QAE?AW4t_axis@@AAV1@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_cube	?find_best_cut@t_color_cube@@IBEHHAAVt_color_sum@@AA_J@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_cube	?init@t_color_cube@@QAEXAAV?$vector@V?$t_counted_ptr@Ut_color_count@@@@V?$allocator@V?$t_counted_ptr@Ut_color_count@@@@@std@@@std@@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_cube	?set_indexes@t_color_cube@@QAEXG@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_cube	?verify@t_color_cube@@QAEXXZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_sum	??0t_color_sum@@QAE@XZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_sum	??Yt_color_sum@@QAEAAV0@ABUt_color_count@@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_sum	??Zt_color_sum@@QAEAAV0@ABUt_color_count@@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_sum	?get_average@t_color_sum@@QBE?AUt_pixel_24@@XZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_sum	?get_delta@t_color_sum@@QBE_JXZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+combat_ai	?no_heroes@@YA_NAAVt_battlefield@@_N@Z	not determinable		Size and calls do not settle the body.
+combat_creature	?clear_spells@t_combat_creature@@AAEXW4t_town_type@@ABVt_combat_action_message@@@Z	not determinable		Size and calls do not settle the body.
+combat_creature	?get_basic_damage_multiplier@@YANABVt_combat_creature@@_N@Z	not determinable		Size and calls do not settle the body.
+combat_creature	?increase_permanent_death_count@t_combat_creature@@AAEXH@Z	not determinable		No calls and 0x4f bytes more than an addition: a limit that is not known.
+combat_header_table	?get_date_string@t_combat_header_table@@QBEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		Size and calls do not settle the body.
+combat_object_visitor	??1t_combat_object_visitor@@UAE@XZ	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
+combat_object_visitor	?visit@t_combat_object_visitor@@UAEXAAVt_combat_actor@@@Z	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
+combat_object_visitor	?visit@t_combat_object_visitor@@UAEXAAVt_stationary_combat_object@@@Z	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
+combat_object_visitor	?visit@t_combat_object_visitor@@UAEXABVt_combat_actor@@@Z	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
+combat_object_visitor	?visit@t_combat_object_visitor@@UAEXABVt_stationary_combat_object@@@Z	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
+combat_path_finder	?contains_quicksand@t_combat_path_finder@@IBE_NABUt_map_point_2d@@@Z	not determinable		Known: false for no creature, for a point outside of the battlefield and for one that flies, then every cell of its footprint; which three questions a cell is asked is not.
+combat_path_finder	?contains_water@t_combat_path_finder@@IBE_NABUt_map_point_2d@@@Z	not determinable		Known: false for no creature, for a point outside of the battlefield and for one that flies, then every cell of its footprint; which three questions a cell is asked is not.
+combat_window	?net_callback@t_combat_window@@KA_NPAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
+combat_window	?get_alternate_texture@@YAHW4t_terrain_type@@@Z	not determinable		Size and calls do not settle the body.
+combat_window	?is_all_snow@@YA_NAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@H@Z	not determinable		Size and calls do not settle the body.
+combat_window	?quit@t_combat_window@@QAEXXZ	not determinable		It ends as the menu does, yes_no_dialog and then do_quit(0) of the frame; the test in front of that, five calls, is not known.
+combat_window	?find_nearest_town@t_combat_window@@QBEPAVt_town@@_NAA_N1PAUt_adv_map_point@@@Z	reworked	t_combat_escape_data::find_towns	Complete's t_combat_escape_data looks for the towns.
+combat_window	?net_async_disconnected@t_combat_window@@IAE_NJ@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+combat_window	?net_async_drop_player@t_combat_window@@IAE_NK@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+combat_window	?net_async_receive@t_combat_window@@IAE_NKPAEI@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+combat_window	?net_send_acting_creature@t_combat_window@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+combat_window	?net_send_begin_ranged_attack@t_combat_window@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+combat_window	?place_terrain@@YAXAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@1PBH@Z	reworked	place_terrain	Complete gives it the random number generator.
+creature_array_window	?set_disabled@t_creature_array_window@@QAEXH_N@Z	not determinable		It shows three windows (disabled, !disabled, disabled); which ones is open.
+creature_select_window	?button_click@t_creature_toggle_window@@IAEXPAVt_button@@PAVt_creature_stack@@@Z	reworked	t_creature_select_window::select	Complete's window calls select(int).
+creature_traits	?is_ownable@@YA_NW4t_creature_type@@@Z	not determinable		Two creature types, but nothing says which.
+debug_message	?do_debug_message@@YAXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z	dropped		Only the debug build reports errors in a window.
+dialog_campaign	?init_voice_over@t_scenario_dialog@@IAEXXZ	not determinable		It calls one function of the dialog without arguments, perhaps play_voice_over_sound.
+dialog_campaign_selection	?add_text@t_campaign_selection_dialog@@IAEPAVt_text_window@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0H_N1@Z	dropped		The function create_text is empty in 2002, and only it needs add_text.
+dialog_campaign_selection	?create_text@t_campaign_selection_dialog@@IAEXXZ	dropped		The function create_text is empty in 2002, and only it needs add_text.
+dialog_campaign_selection	?chaos_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	reworked	dialog_campaign_selection.cpp:172	Complete makes the buttons in a loop, with the campaign as the argument of one handler.
+dialog_campaign_selection	?death_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	reworked	dialog_campaign_selection.cpp:172	Complete makes the buttons in a loop, with the campaign as the argument of one handler.
+dialog_campaign_selection	?life_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	reworked	dialog_campaign_selection.cpp:172	Complete makes the buttons in a loop, with the campaign as the argument of one handler.
+dialog_campaign_selection	?might_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	reworked	dialog_campaign_selection.cpp:172	Complete makes the buttons in a loop, with the campaign as the argument of one handler.
+dialog_campaign_selection	?nature_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	reworked	dialog_campaign_selection.cpp:172	Complete makes the buttons in a loop, with the campaign as the argument of one handler.
+dialog_campaign_selection	?order_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	reworked	dialog_campaign_selection.cpp:172	Complete makes the buttons in a loop, with the campaign as the argument of one handler.
+dialog_combat_creature	?create_text@t_dialog_combat_creature@@IAEXPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_justification@@@Z	not determinable		Size and calls do not settle the body.
+dialog_combat_results	?add_text_creature_select@t_combat_results_dialog@@IAEPAVt_text_window@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HUt_screen_point@@_N@Z	not determinable		Size and calls do not settle the body.
+dialog_combat_results	?get_destination_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVt_adventure_map@@PAVt_player@@ABUt_adv_map_point@@AAVt_creature_array@@PBVt_town@@@Z	not determinable		Size and calls do not settle the body.
+dialog_full_army	??0t_dialog_full_army@@QAE@PAVt_window@@@Z	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
+dialog_full_army	?check_drag_drop@t_dialog_full_army@@IAEXABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@Z	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
+dialog_full_army	?close_click@t_dialog_full_army@@IAEXPAVt_button@@@Z	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
+dialog_full_army	?create_full_army_window@t_dialog_full_army@@IAEXXZ	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
+dialog_full_army	?init_dialog@t_dialog_full_army@@QAEXAAVt_creature_array@@0@Z	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
+dialog_options_base	?create_text@t_dialog_options_base@@IAEXPBDV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		Size and calls do not settle the body.
+dialog_resurrect	??0t_dialog_resurrect@@QAE@PAVt_window@@AAV?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@PAVt_player@@@Z	not determinable		Complete's link order still has the unit, but no code of it.
+dialog_resurrect	?buy_clicked@t_dialog_resurrect@@IAEXPAVt_button@@@Z	not determinable		Complete's link order still has the unit, but no code of it.
+dialog_resurrect	?close_clicked@t_dialog_resurrect@@IAEXPAVt_button@@@Z	not determinable		Complete's link order still has the unit, but no code of it.
+dialog_resurrect	?selection_change@t_dialog_resurrect@@IAEXPAVt_creature_select_window@@PAVt_creature_stack@@@Z	not determinable		Complete's link order still has the unit, but no code of it.
+dib_section	?construct_dib_section@@YAXHHIAAPAUHBITMAP__@@AAPAXAAH@Z	not determinable		The end agrees with 2002, 0x28 bytes of the header part are not explained.
+diff	??0t_diff@@QAE@XZ	not determinable		Complete's link order still has the unit, but no code of it.
+diff	??1t_diff@@UAE@XZ	not determinable		Complete's link order still has the unit, but no code of it.
+diff	?apply@t_diff@@QAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@00@Z	not determinable		Complete's link order still has the unit, but no code of it.
+drag_garrison	??0t_drag_garrison@@QAE@PBVt_bitmap_layer@@PAVt_garrison_button@@@Z	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
+drag_garrison	??1t_drag_garrison@@UAE@XZ	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
+drag_garrison	?accepted@t_drag_garrison@@UAEXPAVt_window@@@Z	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
+enum_map	??0t_enum_map_base@@QAE@PBUt_string_pair@@0H@Z	not determinable		An overload that Complete does not call; our source has the other one.
+external_string	?get_list@t_external_string@@CA?AV?$t_shared_ptr@V?$list@PAVt_external_string@@V?$allocator@PAVt_external_string@@@std@@@std@@@@XZ	dropped	main_menu.cpp:491 says so	2002 loaded all texts at the start of the debug build; Complete's class keeps no list.
+external_string	?load_all@t_external_string@@SAHXZ	dropped	main_menu.cpp:491 says so	2002 loaded all texts at the start of the debug build; Complete's class keeps no list.
+fireball	??0t_cloud_animation@?%c:\work\game\fireball.cpp@@QAE@AAVt_battlefield@@AAVt_combat_actor@@@Z	moved	cloud_animation.cpp	Type information of Complete: the class has no namespace and a unit of its own.
+fireball	?end_animation@t_cloud_animation@?%c:\work\game\fireball.cpp@@IAEXXZ	moved	cloud_animation.cpp	Type information of Complete: the class has no namespace and a unit of its own.
+fireball	?on_idle@t_cloud_animation@?%c:\work\game\fireball.cpp@@UAEXXZ	moved	cloud_animation.cpp	Type information of Complete: the class has no namespace and a unit of its own.
+garrison_button	??0t_garrison_button@@QAE@PBVt_bitmap_layer@@Ut_screen_point@@PAVt_creature_array_window@@V?$t_handler_1@PAVt_garrison_button@@@@PAVt_window@@@Z	dropped		t_garrison_button had a vftable in 2002; Complete has no type information of it.
+garrison_button	?accept_drag@t_garrison_button@@UAE_NPAVt_drag_object@@ABUt_mouse_event@@@Z	dropped		t_garrison_button had a vftable in 2002; Complete has no type information of it.
+garrison_button	?drag_event@t_garrison_button@@UAEXABUt_mouse_event@@@Z	dropped		t_garrison_button had a vftable in 2002; Complete has no type information of it.
+garrison_button	?highlight@t_garrison_button@@QAEX_N@Z	dropped		t_garrison_button had a vftable in 2002; Complete has no type information of it.
+garrison_button	?left_button_down@t_garrison_button@@UAEXABUt_mouse_event@@@Z	dropped		t_garrison_button had a vftable in 2002; Complete has no type information of it.
+garrison_button	?left_button_up@t_garrison_button@@UAEXABUt_mouse_event@@@Z	dropped		t_garrison_button had a vftable in 2002; Complete has no type information of it.
+garrison_button	?on_close@t_garrison_button@@MAEXXZ	dropped		t_garrison_button had a vftable in 2002; Complete has no type information of it.
+garrison_button	?select@t_garrison_button@@QAEX_N@Z	dropped		t_garrison_button had a vftable in 2002; Complete has no type information of it.
+hero	?ai_start_turn@t_hero@@QAEXPBVt_creature_array@@@Z	not determinable		It stores a constant in one member and the result of a free function with one argument in another; no function of 2002 fits.
+main_menu	??0t_menu_animation@?%c:\work\game\main_menu.cpp@@QAE@ABV?$t_cached_ptr@Vt_animation@@@@Ut_screen_point@@HHPAVt_main_menu@@@Z	dropped		t_menu_animation had a vftable in 2002; Complete has no type information of it.
+main_menu	??0t_menu_still@?%c:\work\game\main_menu.cpp@@QAE@PBVt_bitmap_layer@@Ut_screen_point@@HPAVt_main_menu@@_N@Z	dropped		t_menu_still had a vftable in 2002; Complete has no type information of it.
+main_menu	?left_button_up@t_menu_animation@?%c:\work\game\main_menu.cpp@@UAEXABUt_mouse_event@@@Z	dropped		t_menu_animation had a vftable in 2002; Complete has no type information of it.
+main_menu	?mouse_leaving@t_menu_animation@?%c:\work\game\main_menu.cpp@@UAEXPAVt_window@@0ABUt_mouse_event@@@Z	dropped		t_menu_animation had a vftable in 2002; Complete has no type information of it.
+main_menu	?mouse_move@t_menu_still@?%c:\work\game\main_menu.cpp@@UAEXABUt_mouse_event@@@Z	dropped		t_menu_still had a vftable in 2002; Complete has no type information of it.
+main_menu	?net_callback@t_main_menu@@KA_NPAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
+main_menu	?click@t_item@t_main_menu@@QAEXXZ	not determinable	main_menu.h	Nothing but each other asks for them; t_item has two windows in Complete that nothing uses (m_unknown_0, m_unknown_c).
+main_menu	?click@t_main_menu@@QAEXH@Z	not determinable	main_menu.h	Nothing but each other asks for them; t_item has two windows in Complete that nothing uses (m_unknown_0, m_unknown_c).
+main_menu	?net_async_drop_player@t_main_menu@@IAE_NK@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+main_menu	?net_async_new_player@t_main_menu@@IAE_NK@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+main_menu	?net_async_receive@t_main_menu@@IAE_NKPAEI@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+main_menu	?net_drop@t_main_menu@@IAEXPBD@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+memory_manager	?get_physical_memory_left@@YAKXZ	not determinable		get_total_physical_memory less get_allocated_memory; six bytes are not explained.
+mini_map_renderer	?on_terrain_changed@t_internal_map_data@mini_map_renderer_details@@QAEXHABV?$t_vector_set@Ut_map_point_2d@@U?$less@Ut_map_point_2d@@@std@@V?$allocator@Ut_map_point_2d@@@3@@@@Z	reworked	mini_map_renderer.cpp:576	Complete has it in t_mini_map_renderer::t_impl, with the points only.
+mini_map_renderer	?on_terrain_changed@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@HABV?$t_vector_set@Ut_map_point_2d@@U?$less@Ut_map_point_2d@@@std@@V?$allocator@Ut_map_point_2d@@@3@@@@Z	reworked	mini_map_renderer.cpp:576	Complete has it in t_mini_map_renderer::t_impl, with the points only.
+music	?play_sound@@YAXAAVt_sound@@@Z	dropped		Ours is another function of the same name, in adventure_events_spells_effect.
+network_event	??0t_network_event@@QAE@PAVt_network_session@@W4t_network_event_type@@@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+network_event	??1t_network_event@@QAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+network_session	??0t_network_session@@QAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+network_session	??1t_network_session@@UAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
+network_session	?callback_install@t_network_session@@QAEXP6A_NPAXPAUt_network_event@@@Z0@Z	dropped	network_manager.h	The queue of events of 2002; t_network_manager has no function of this name.
+network_session	?callback_remove@t_network_session@@QAEXP6A_NPAXPAUt_network_event@@@Z0@Z	dropped	network_manager.h	The queue of events of 2002; t_network_manager has no function of this name.
+network_session	?default_callback@t_network_session@@KA_NPAXPAUt_network_event@@@Z	dropped	network_manager.h	The queue of events of 2002; t_network_manager has no function of this name.
+network_session	?process_and_free@t_network_session@@QAEXPAUt_network_event@@@Z	dropped	network_manager.h	The queue of events of 2002; t_network_manager has no function of this name.
+network_session	?session_startup@t_network_session@@IAE_NXZ	dropped	network_manager.h	The queue of events of 2002; t_network_manager has no function of this name.
+network_session	?connected@t_network_session@@KAXPAXKJ@Z	reworked	network_manager.cpp	The class t_network_manager of Complete has functions of these names.
+network_session	?create_player@t_network_session@@KAPAXPAXK@Z	reworked	network_manager.cpp	The class t_network_manager of Complete has functions of these names.
+network_session	?destroy_player@t_network_session@@KAXPAXK0W4DestroyPlayerReason@Comm@@@Z	reworked	network_manager.cpp	The class t_network_manager of Complete has functions of these names.
+network_session	?disconnected@t_network_session@@KAXPAXJ@Z	reworked	network_manager.cpp	The class t_network_manager of Complete has functions of these names.
+network_session	?receive@t_network_session@@KA_NPAXK0PAEIK@Z	reworked	network_manager.cpp	The class t_network_manager of Complete has functions of these names.
+network_session	?send@t_network_session@@QAE_NKPAVCommMsgBuffer@@@Z	reworked	network_manager.cpp	The class t_network_manager of Complete has functions of these names.
+network_session	?start_host@t_network_session@@QAE_NPBD@Z	reworked	network_manager.cpp	The class t_network_manager of Complete has functions of these names.
+network_session	?start_join@t_network_session@@QAE_NPBD@Z	reworked	network_manager.cpp	The class t_network_manager of Complete has functions of these names.
+network_session	?terminate@t_network_session@@QAEXXZ	reworked	network_manager.cpp	The class t_network_manager of Complete has functions of these names.
+new_map_options_dialog	?turn_duration_scrollbar_move@t_new_map_options_dialog@@AAEXPAVt_scrollbar@@H@Z	reworked		Complete's dialog has no scrollbar for the turn time.
+owned_creature_array	??0t_owned_creature_array@@QAE@XZ	reworked	t_creature_array_wrapper	t_creature_array_wrapper has the same four functions in Complete, get_adventure_frame has become longer.
+owned_creature_array	?get_adventure_frame@t_owned_creature_array@@UBEPAVt_adventure_frame@@XZ	reworked	t_creature_array_wrapper	t_creature_array_wrapper has the same four functions in Complete, get_adventure_frame has become longer.
+owned_creature_array	?get_map@t_owned_creature_array@@UBEPAVt_adventure_map@@XZ	reworked	t_creature_array_wrapper	t_creature_array_wrapper has the same four functions in Complete, get_adventure_frame has become longer.
+owned_creature_array	?get_owner_number@t_owned_creature_array@@UBEHXZ	reworked	t_creature_array_wrapper	t_creature_array_wrapper has the same four functions in Complete, get_adventure_frame has become longer.
+palette_creator	?create@t_palette_creator@@QAEXHH_N@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+palette_creator	?find@t_palette_creator@@IAEPAUt_color_count@@ABUt_pixel_24@@_N@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+palette_creator	?get_index@t_palette_creator@@QAEHABUt_pixel_24@@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+palette_creator	?set_reserved_colors@t_palette_creator@@IAEXH@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+pathfinding_subject	??0t_pathfinding_subject@@QAE@PAVt_adventure_map@@HH@Z	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
+pathfinding_subject	?get_map@t_pathfinding_subject@@UBEPAVt_adventure_map@@XZ	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
+pathfinding_subject	?get_max_movement@t_pathfinding_subject@@UBEH_N@Z	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
+pathfinding_subject	?get_movement@t_pathfinding_subject@@UBEH_N@Z	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
+pathfinding_subject	?get_owner_number@t_pathfinding_subject@@UBEHXZ	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
+pathfinding_subject	?get_position@t_pathfinding_subject@@UBE?AUt_adv_map_point@@XZ	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
+pathfinding_subject	?get_virtual_position@t_pathfinding_subject@@UBE_NAAUt_adv_map_point@@@Z	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
+pathfinding_subject	?set_position@t_pathfinding_subject@@QAEXABUt_adv_map_point@@@Z	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
+resurrection_spell	?resurrect@t_acid@?%c:\work\game\resurrection_spell.cpp@@MAEXV?$t_counted_ptr@Vt_combat_creature@@@@@Z	dropped		Virtual, but Complete's table of the class has the base's function, and LINK never merges two functions with an exception frame. Version 1.1 still has it.
+resurrection_spell	?resurrect@t_animate_dead@?%c:\work\game\resurrection_spell.cpp@@MAEXV?$t_counted_ptr@Vt_combat_creature@@@@@Z	dropped		Virtual, but Complete's table of the class has the base's function.
+run_combat	?run_combat_apply_remote_results@@YAXW4t_combat_result@@AAVt_creature_array@@1@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+run_combat	?run_combat_remote@@YA?AW4t_combat_result@@AAVt_combat_context@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
+script_combat	?execute@t_script_combat@@UBEXABUt_script_context_army@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_combat	?execute@t_script_combat@@UBEXABUt_script_context_global@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_combat	?execute@t_script_combat@@UBEXABUt_script_context_hero@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_combat	?execute@t_script_combat@@UBEXABUt_script_context_object@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_combat	?execute@t_script_combat@@UBEXABUt_script_context_town@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_conditional_action	?execute@t_script_conditional_action@@UBEXABUt_script_context_army@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_conditional_action	?execute@t_script_conditional_action@@UBEXABUt_script_context_global@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_conditional_action	?execute@t_script_conditional_action@@UBEXABUt_script_context_hero@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_conditional_action	?execute@t_script_conditional_action@@UBEXABUt_script_context_object@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_conditional_action	?execute@t_script_conditional_action@@UBEXABUt_script_context_town@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_display_text	?executed_subaction@t_script_display_text@@UBEXABVt_abstract_script_action@@@Z	reworked		A virtual function that no class of Complete has; the finished handler took its place.
+script_give_skill	?recursive_increase_skill@t_script_increase_skill@@ABEXPAVt_hero@@W4t_skill_type@@@Z	reworked	script_give_skill.cpp	A free function with t_skill_execution_context in Complete.
+script_question	?execute@t_script_question@@UBEXABUt_script_context_army@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_question	?execute@t_script_question@@UBEXABUt_script_context_global@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_question	?execute@t_script_question@@UBEXABUt_script_context_hero@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_question	?execute@t_script_question@@UBEXABUt_script_context_object@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+script_question	?execute@t_script_question@@UBEXABUt_script_context_town@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
+scrollbar	??0t_scrollbar@@QAE@Ut_screen_point@@HPAVt_window@@HH_NAAV?$t_cached_ptr@Vt_scrollbar_bitmaps@@@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+scrollbar	?click_down@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, and t_scrollbar_button for the repeats.
+scrollbar	?click_up@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, and t_scrollbar_button for the repeats.
+shared_file	??0t_resource_shared_file@@QAE@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0W4t_derived_file_systems@@@Z	dropped		t_resource_shared_file had a vftable in 2002; Complete has no type information of it.
+shared_file	??0t_resource_shared_file@@QAE@XZ	dropped		t_resource_shared_file had a vftable in 2002; Complete has no type information of it.
+shared_file	?close@t_resource_shared_file@@QAE_NXZ	dropped		t_resource_shared_file had a vftable in 2002; Complete has no type information of it.
+shared_file	?is_open@t_resource_shared_file@@QAE_NXZ	dropped		t_resource_shared_file had a vftable in 2002; Complete has no type information of it.
+shared_file	?open@t_resource_shared_file@@QAE_NPBD0W4t_derived_file_systems@@@Z	dropped		t_resource_shared_file had a vftable in 2002; Complete has no type information of it.
+signal	?wait_for_message@t_signal@@QAE_NH@Z	not determinable		WaitForSingleObject and a loop over the messages; four calls do not settle the rest.
+simple_adv_object_image	?set_frames@t_simple_adv_object_image_24@@QAE_NABVt_bitmap_group_24@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+simple_dialog	?yes_no_dialog@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Ut_screen_point@@@Z	reworked	yes_no_dialog	Complete tells it whether there is a default result, and which.
+sorted_clip_list	?check_for_duplicates@@YAXAAV?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@Z	not determinable		A check of the list that nothing in Complete calls.
+sorted_clip_list	?verify_tree@t_sorted_clip_list@@QAEXXZ	not determinable		A check of the list that nothing in Complete calls.
+sound	?check_stop@t_sound_player@?%c:\work\game\sound.cpp@@IAEXXZ	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
+sound	?create_events@t_sound_player@?%c:\work\game\sound.cpp@@IAEXH@Z	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
+sound	?fill_first_half_no_verify@t_sound_player@?%c:\work\game\sound.cpp@@IAEXXZ	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
+sound	?verify_fill_first_half@t_sound_player@?%c:\work\game\sound.cpp@@IAE_NXZ	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
+sound	?verify_fill_second_half@t_sound_player@?%c:\work\game\sound.cpp@@IAE_NXZ	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
+stationary_combat_object	?on_placed@t_stationary_combat_object@@UAEXXZ	dropped		Slot 28 of Complete's table (0x982c24) has the empty function of the base.
+string_table	??0t_string_table@@QAE@ABV0@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+strip_resource_name	?get_folder_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	not determinable		Eleven calls that do not tell what it cuts off.
+town	??0t_town@@QAE@XZ	not determinable		An overload that Complete does not call; our source has the other one.
+town	?display_growth_breakdown_window@t_town@@QAEXW4t_creature_type@@PAVt_window@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+town	?get_growth@t_town@@QBEHW4t_creature_type@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+windows_game	?handle_network_event@@YAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
+windows_game	?post_network_event@@YA_NPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
+windows_game	?set_hardware_cursor_visible@@YAX_N@Z	not determinable		Size and calls do not settle the body.
+windows_game	?shut_down@@YAXXZ	reworked	game_application.cpp:173	t_game_application::exit and its class do it in Complete.

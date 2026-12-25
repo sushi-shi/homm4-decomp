@@ -11,6 +11,7 @@
 #include "combat_obstacle_placer.h"
 #include "combat_spell_cell_target.h"
 #include "combat_spell_registration.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "spell_actor_animation.h"
 #include "va.h"
@@ -45,16 +46,21 @@ bool t_summon_obstacle::can_cast_here(t_map_point_2d const& cell, std::string* r
 	if (!m_battlefield.can_place(cell, get_footprint_size()))
 		return false;
 
-	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
-	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
+	t_combat_creature_list::iterator iterator;
+	t_combat_creature_list::iterator end;
 
-	for (; iterator != end; ++iterator)
+	iterator = m_battlefield.creatures_begin();
+	end = m_battlefield.creatures_end();
+	for (; iterator != end; iterator++)
 	{
 		if ((*iterator)->get_number() == 0)
 			continue;
 		if (m_caster->is_friendly(**iterator))
 			continue;
-		if ((*iterator)->get_edge_distance(cell) < 5)
+
+		int distance = (*iterator)->get_edge_distance(cell);
+
+		if (distance < 5)
 			break;
 	}
 	if (iterator == end)
@@ -90,9 +96,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 		if (!choice.data->model.can_be_summoned())
 			continue;
 
-		t_obstacle_type type = choice.data->model.get_type();
-
-		choice.weight = get_weighting(type).terrain[terrain];
+		choice.weight = get_weighting(choice.data->model.get_type()).terrain[terrain];
 		if (choice.weight <= 0)
 			continue;
 		total += choice.weight;
@@ -129,15 +133,15 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 // The most frequent terrain of a square of cells. The square grows until there is an ordinary terrain in it.
 static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size)
 {
+	int            total = 0;
 	t_map_point_2d point;
 	t_map_point_2d end;
 	int            counts[k_basic_terrain_count];
-	int            total = 0;
-	int            result;
-	int            i;
+	t_terrain_type result;
+	t_terrain_type i;
 
 	memset(counts, 0, sizeof(counts));
-	do
+	while (total == 0)
 	{
 		int limit;
 
@@ -157,26 +161,24 @@ static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point
 			{
 				t_terrain_type terrain = battlefield.get_cell(point).get_terrain_type();
 
-				if (terrain < k_basic_terrain_count)
-				{
-					counts[terrain]++;
-					total++;
-				}
+				if (terrain >= k_basic_terrain_count)
+					continue;
+				counts[terrain]++;
+				total++;
 			}
 		}
 		position.row--;
 		position.column--;
 		size += 2;
 	}
-	while (total == 0);
 
 	result = k_terrain_grass;
-	for (i = k_terrain_grass; i < k_basic_terrain_count; i++)
+	for (i = k_terrain_grass; i < k_basic_terrain_count; enum_incr(i))
 	{
 		if (counts[i] > counts[result])
 			result = i;
 	}
-	return t_terrain_type(result);
+	return result;
 }
 
 VA(0x0087ac00, 0x34)
@@ -273,7 +275,8 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 	t_handler                              handler;
 	static t_combat_actor_model_cache_set  models("spells.smoke");
 	t_map_point_2d                         corner;
-	int                                    half_size = (get_footprint_size() - 1) / 2;
+	int                                    size = get_footprint_size();
+	int                                    half_size = (size - 1) / 2;
 	t_combat_action_message message(*caster, get_action_text(false), k_combat_action_message_priority_2);
 	t_counted_ptr<t_spell_actor_animation> animation;
 
@@ -295,9 +298,13 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 VA(0x0087b630, 0x43)
 void t_summon_smoke::place_smoke()
 {
-	int            half_size = (get_footprint_size() - 1) / 2;
-	t_map_point_2d corner = m_target_cell - t_map_point_2d(half_size, half_size);
+	t_map_point_2d corner;
+	int            size = get_footprint_size();
+	int            half_size = (size - 1) / 2;
 
+	corner = m_target_cell;
+	corner.row -= half_size;
+	corner.column -= half_size;
 	m_battlefield.place_obstacle(m_model_cache, corner << 4);
 }
 }

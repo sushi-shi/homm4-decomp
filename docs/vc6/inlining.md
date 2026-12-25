@@ -20,6 +20,7 @@ decision from these rules and compares it with what the compiler did. Names in `
 `__forceinline` skips the budget. `inline`, a body in the class and a template do not: they only make the first pass keep the body
 whatever its cost. An ordinary function is kept below 175 (`inlineSaveLimit`), and then it is treated like an
 inline one.
+An example on each side in adventure_map: a cost of 173 was copied, 178 was a call.
 
 ## What follows from them
 
@@ -54,6 +55,11 @@ inline one.
 - **An `operator=` made by the compiler costs 42 when it assigns one base class, and 39 when it assigns one member.** One written
   by hand for a base (`base::operator=(other); return *this;`) costs 40. As 40 is free, the cost can tell a member from a base.
   Example: `t_handler_1`.
+
+- **A destructor made by the compiler costs 35 for one member and 16 more for each further one**; a base class adds 17. So one
+  with a single counted pointer is free, one with two is not.
+- **`t_base::f(x)` costs 2 more than `f(x)`** when the class does not have an `f` of its own. The code and the debug build are the
+  same. It matters at the limit of 40: `t_adventure_object::set_global_id` has 41 with the name of the base.
 
 - **An object in a branch that is never taken leaves a mark.** When a constant decides a branch, in the function itself or in
   a copy that was called with a constant, the second pass removes the code but keeps the exception state of each object in it.

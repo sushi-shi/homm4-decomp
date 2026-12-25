@@ -1,9 +1,9 @@
 // A cell of the place where a combat happens.
 //
-// Evidence: the constructor 0x00583880 sets the bits. update_obstacles (0x00583A40) sets has_brush for an object that
-// hinders the movement, is_quicksand and is_obscured, and is_blocked (0x00583D30) asks for is_forbidden first. The names of the
-// functions are those of the debug map: mark_gate (0x00577B00) has the one call of set_gate. Only has_no_grid is ours: the debug
-// map has no function for the bit that files hold from version 1 on. get_cell (0x00562C50) multiplies by the size.
+// Evidence: the constructor 0x00583880 sets the bits. update_obstacles (0x00583a40) sets has_brush for an object that
+// hinders the movement, is_quicksand and is_obscured, and is_blocked (0x00583d30) asks for is_forbidden first. The names of the
+// functions are those of the debug map: mark_gate (0x00577b00) has the one call of set_gate. Only has_no_grid is ours: the debug
+// map has no function for the bit that files hold from version 1 on. get_cell (0x00562c50) multiplies by the size.
 #ifndef BATTLEFIELD_CELL_H
 #define BATTLEFIELD_CELL_H
 
@@ -44,16 +44,16 @@ public:
 	}
 	bool has_brush() const
 	{
-		return m_has_brush;
+		return m_has_brush != 0;
 	}
 	bool is_obscured() const
 	{
-		return m_is_obscured;
+		return m_is_obscured != 0;
 	}
-	// The open gate of a castle lies here, as a bridge over the moat: the cell counts as grass. get_terrain_flags (0x006253E0) asks.
+	// The open gate of a castle lies here, as a bridge over the moat: the cell counts as grass. get_terrain_flags (0x006253e0) asks.
 	bool has_gate() const
 	{
-		return m_has_gate;
+		return m_has_gate != 0;
 	}
 	// The cell lies outside of a ship or a bridge, and the battlefield window leaves the grid out. Ours, see above.
 	bool has_no_grid() const
@@ -64,15 +64,15 @@ public:
 	bool is_blocked(t_combat_object_base const* object, t_combat_object_base const* other_object) const;
 	bool is_forbidden() const
 	{
-		return m_is_forbidden;
+		return m_is_forbidden != 0;
 	}
 	bool is_obstacle_allowed() const
 	{
-		return m_is_obstacle_allowed;
+		return m_is_obstacle_allowed != 0;
 	}
 	bool is_quicksand() const
 	{
-		return m_is_quicksand;
+		return m_is_quicksand != 0;
 	}
 	static unsigned short get_version(); // of the saved cells
 	bool read(std::streambuf& stream, unsigned short version);

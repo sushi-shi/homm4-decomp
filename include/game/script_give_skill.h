@@ -3,7 +3,7 @@
 #define SCRIPT_GIVE_SKILL_H
 
 #include "script_hero_action.h"
-#include "script_hero_adjustment.h"
+#include "script_hero_adjustment_action.h"
 #include "script_targeted_expression.h"
 #include "skill.h"
 

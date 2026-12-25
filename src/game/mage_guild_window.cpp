@@ -43,7 +43,7 @@ namespace
 DATA(0x00abe008)
 static t_bitmap_group_cache const k_mage_guild_bitmaps("dialog.mage_guild.book");
 DATA(0x00abe000)
-extern t_bitmap_group_cache       k_spell_frames("icons.spellbook_frames");
+extern t_bitmap_group_cache const k_frame_bitmaps("icons.spellbook_frames");
 
 // One for a screen 1024 pixels wide and one for a wider screen, of each type of town that has a mage guild.
 DATA(0x00abdfb0)
@@ -75,7 +75,7 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	m_page = 0;
 	m_town = town;
 	m_bitmaps = k_mage_guild_bitmaps.get();
-	m_frame_bitmaps = k_spell_frames.get();
+	m_frame_bitmaps = k_frame_bitmaps.get();
 
 	t_screen_point origin(0, 0);
 	t_screen_point position(0, 0);
@@ -560,7 +560,9 @@ void t_mage_guild_window::set_hero_list(t_creature_array const& creatures)
 	{
 		t_hero const* hero = creatures[i].get_hero();
 
-		if (hero != 0 && hero->knows_spell(m_spell))
+		if (hero == 0)
+			continue;
+		if (hero->knows_spell(m_spell))
 			m_heroes.push_back(hero);
 	}
 }
@@ -587,15 +589,16 @@ void t_mage_guild_window::scroll_hero_list(int index)
 		m_hero_windows[i].portrait->set_bitmap(hero->get_portrait(k_small_portrait_size, false), false);
 		m_hero_windows[i].text->set_text(replace_keywords(text, hero, m_spell, m_town->get_grail_data(), 0));
 	}
-	for (; i < k_hero_window_count; i++)
+	while (i < k_hero_window_count)
 	{
 		m_hero_windows[i].frame->set_visible(false);
 		m_hero_windows[i].portrait->set_visible(false);
 		m_hero_windows[i].text->set_visible(false);
+		i++;
 	}
 	m_last_hero_button->set_visible(index > 0);
 	m_next_hero_button->set_visible(index + k_hero_window_count < m_heroes.size());
-	if (m_heroes.empty())
+	if (m_heroes.size() == 0)
 	{
 		m_hero_windows[0].text->set_text(replace_keywords(k_text_no_knowledge, "%spell_name", name));
 		m_hero_windows[0].text->set_visible(true);

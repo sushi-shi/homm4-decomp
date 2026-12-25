@@ -1,0 +1,15 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+create_kingdom_trade_material_button(t_screen_point &, t_window *, int, std::string, const t_help_block &)	80cf119c07f0	names5	2002 declares origin before the bitmaps, put in
+create_kingdom_trade_player_button(t_screen_point &, t_window *, t_player_color, const t_help_block &)	ea55d03bb616	names5	2002 declares origin before the bitmaps, put in
+t_dialog_kingdom_trade::close_click(t_button *)	313bb20a90ea	names5	equal to 2002
+t_dialog_kingdom_trade::close_dialog()	0a7e42948af8	names5	not in 2002 with this signature; read, no helper is written out
+t_dialog_kingdom_trade::flag_clicked(t_button *, int)	8bdc83f8dbd0	names5	equal to 2002
+t_dialog_kingdom_trade::give_clicked(t_button *)	bf6cc18aeaef	names5	2002 has one of the last two calls less; the game has both
+t_dialog_kingdom_trade::init_dialog(const std::string &, const std::string &)	2d5ff0e75ccd	names5	2002 has the frame as a parameter, and other parts in another order; Complete made it anew. Read, no helper is written out
+t_dialog_kingdom_trade::material_clicked(t_button *, int)	cfc3c92b9135	names5	equal to 2002
+t_dialog_kingdom_trade::max_clicked(t_button *)	0021f9e810d7	names5	equal to 2002
+t_dialog_kingdom_trade::on_materials_changed()	4ebc7193c76c	names5	not in 2002 with this signature; read, no helper is written out
+t_dialog_kingdom_trade::scrollbar_move(t_scrollbar *, int)	7af495045e95	names5	2002 formats m_amount, not the parameter, put in
+t_dialog_kingdom_trade::show_material_amount()	38e72260d489	names5	equal to 2002
+t_dialog_kingdom_trade::t_dialog_kingdom_trade(t_window *)	9f41d9f0bbbd	names5	2002 has no listener base with bitmaps here (35 bytes less); Complete's code decides

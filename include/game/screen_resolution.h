@@ -9,6 +9,8 @@ struct t_graphics_mode
 	bool           is_available;
 };
 
-extern t_graphics_mode g_game_graphics_modes[3]; // 800 x 600, 1024 x 768, 1280 x 1024
+int const k_game_graphics_mode_count = 3;
+
+extern t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count]; // 800 x 600, 1024 x 768, 1280 x 1024
 
 #endif

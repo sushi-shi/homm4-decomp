@@ -1,6 +1,6 @@
 // Read and write the objects of a saved combat. An object that several others point to is stored once.
 //
-// Evidence: t_combat_creature::read (0x005F97A0) and write (0x005FA430) show the battlefield and the stream, the debug
+// Evidence: t_combat_creature::read (0x005f97a0) and write (0x005fa430) show the battlefield and the stream, the debug
 // map names get_battlefield and get_stream.
 #ifndef COMBAT_READER_H
 #define COMBAT_READER_H

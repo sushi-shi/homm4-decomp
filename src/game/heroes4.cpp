@@ -76,7 +76,7 @@ private:
 };
 
 DATA(0x00abd828)
-t_gray_window* s_window = 0;
+static t_gray_window* s_window = 0;
 
 } // namespace
 
@@ -84,10 +84,16 @@ VA(0x0073c170, 0x15d)
 void t_gray_window::paint(t_paint_surface& surface)
 {
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+	t_pixel_24                                       black;
 	t_screen_rect                                    rect = surface.get_rect();
-	unsigned short                                   color = convert_to_16_bit(t_pixel_24(0, 0, 0));
-	int                                              skip = bitmap->get_pitch() - rect.width() * sizeof(unsigned short);
-	unsigned short*                                  dest = bitmap->get_data_ptr();
+
+	black.red = 0;
+	black.green = 0;
+	black.blue = 0;
+
+	unsigned short  color = convert_to_16_bit(black);
+	int             skip = bitmap->get_pitch() - rect.width() * sizeof(unsigned short);
+	unsigned short* dest = bitmap->get_data_ptr();
 
 	for (int y = rect.height(); y > 0; y--)
 	{
@@ -137,17 +143,19 @@ unsigned long t_game::idle()
 	unsigned long delay = t_game_application::idle();
 	unsigned long next_delay = t_idle_processor::run();
 
-	return next_delay < delay ? next_delay : delay;
+	if (next_delay < delay)
+		return next_delay;
+	return delay;
 }
 
 DATA(0x00abd7b8) static t_external_string const k_text_access_cheat_menu("access_cheat_menu.cheats");
-DATA(0x00abd7a0) extern t_external_string const k_text_intro_movie("intro movie");
+DATA(0x00abd7a0) extern t_external_string const k_text_cinematic_voice_over("intro movie");
 DATA(0x00abd788) extern t_external_string const k_text_cinematic_sound_track("intro movie sound track");
 DATA(0x00abd770) extern t_external_string const k_text_storm_intro_movie("storm intro movie");
 DATA(0x00abd758) extern t_external_string const k_text_wow_intro_movie("wow intro movie");
 DATA(0x00abd740) static t_external_string const k_text_missing_components("missing_components");
 DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
-DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // not used
+DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // Dead in retail (never used)
 
 // Not exact: the original costs 86 to 100 tuples more, or has three calls less after the first text cache.
 VA(0x0073ce40, 0x10ab)
@@ -344,7 +352,7 @@ void t_game::initialize()
 			window->init_bink(window, "storm_intro", std::string(), k_text_storm_intro_movie,
 			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
 		else
-			window->init_bink(window, "intro", std::string(), k_text_intro_movie, k_cinematic_frame_prologue,
+			window->init_bink(window, "intro", std::string(), k_text_cinematic_voice_over, k_cinematic_frame_prologue,
 			                  selects_sound_track, sound_track);
 		window->run_modal(true);
 	}

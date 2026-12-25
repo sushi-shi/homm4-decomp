@@ -30,7 +30,8 @@ public:
 protected:
 	enum
 	{
-		k_creature_window_count = 6 // the last one is that of the creature portal
+		k_portal_window = 5, // the last one
+		k_creature_window_count
 	};
 
 	struct t_castle_creature_window
@@ -71,7 +72,7 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_button*                    m_creature_buttons[k_creature_window_count];
 	t_castle_creature_window     m_creature_windows[k_creature_window_count];
-	int                          m_unknown_314;
+	int                          m_unknown_314; // Dead in retail (never used): neither 2002 nor Complete names it
 	int                          m_discount; // in percent
 	t_cached_ptr<t_bitmap_group> m_material_icons;
 	t_player*                    m_player;

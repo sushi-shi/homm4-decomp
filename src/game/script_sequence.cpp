@@ -7,7 +7,7 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-VA(0x00833A60, 0x179)
+VA(0x00833a60, 0x179)
 t_script_sequence::t_script_sequence(t_script_sequence const& other)
 	: t_abstract_script_action(other)
 {
@@ -19,7 +19,7 @@ t_script_sequence::t_script_sequence(t_script_sequence const& other)
 		m_subactions.push_back(other.m_subactions[i]->clone());
 }
 
-VA(0x00833BE0, 0x1e6)
+VA(0x00833be0, 0x1e6)
 bool t_script_sequence::read_from_map(std::streambuf& stream, int version)
 {
 	int                                                   count = get<unsigned short>(stream);
@@ -37,7 +37,7 @@ bool t_script_sequence::read_from_map(std::streambuf& stream, int version)
 	return true;
 }
 
-VA(0x00833DD0, 0x1e6)
+VA(0x00833dd0, 0x1e6)
 bool t_script_sequence::read(std::streambuf& stream, int version)
 {
 	int                                                   count = get<unsigned short>(stream);
@@ -55,7 +55,7 @@ bool t_script_sequence::read(std::streambuf& stream, int version)
 	return true;
 }
 
-VA(0x00833FC0, 0x8d)
+VA(0x00833fc0, 0x8d)
 bool t_script_sequence::write(std::streambuf& stream) const
 {
 	if (!t_abstract_script_action::write(stream))
@@ -115,7 +115,7 @@ void t_script_sequence::execute(t_script_context_town const&             context
 	}
 }
 
-VA(0x008342D0, 0x134)
+VA(0x008342d0, 0x134)
 void t_script_sequence::execute(t_script_context_object const&           context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {

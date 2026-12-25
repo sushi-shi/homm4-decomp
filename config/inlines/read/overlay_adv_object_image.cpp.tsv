@@ -1,0 +1,30 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_overlay_adv_object_image::accept(t_adv_object_image_visitor &)	5d0f3bca2aeb	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image::accept(t_adv_object_image_visitor &) const	5d0f3bca2aeb	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image::clone() const	970d0be64f32	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image::draw_column_to(int, int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	d8c74de71508	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image::draw_column_to(int, int, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	08350635e56a	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image::t_overlay_adv_object_image()	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image::t_overlay_adv_object_image(const t_overlay_adv_object_image &)	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image::t_overlay_adv_object_image(const t_overlay_adv_object_image_24 &)	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image::t_overlay_adv_object_image(const t_simple_adv_object_image &)	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_24::accept(t_adv_object_image_visitor_24 &)	5d0f3bca2aeb	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_24::accept(t_adv_object_image_visitor_24 &) const	5d0f3bca2aeb	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_24::clone() const	d4a48996c0b0	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_24::clone_as_16() const	baca9070dcd3	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_24::read(std::streambuf &)	4e7d346edab2	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_24::read_version(std::streambuf &, int)	8ed36d85b0c6	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_24::t_overlay_adv_object_image_24()	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_24::t_overlay_adv_object_image_24(const t_overlay_adv_object_image_24 &)	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_24::t_overlay_adv_object_image_24(const t_simple_adv_object_image_24 &)	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_24::write(std::streambuf &) const	2725c9259647	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::get_column_depth_offset(int) const	fc3f445c1cc2	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::get_column_rect(int) const	f948c1e0232c	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::on_rect_changed(const t_screen_rect &, const t_screen_rect &)	5707c239da04	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::read_version(std::streambuf &, int, const t_screen_rect &)	f2817040cf19	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::set_column_depth_offset(int, int)	2d9a15eb890e	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::t_overlay_adv_object_image_base_base(const t_screen_rect &)	958f303f4f4b	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::write(std::streambuf &) const	599510637d2f	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage::draw_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	ac6ed6c4db2e	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage::draw_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	646d73091ba0	h4-combatwin	nothing proposed, nothing found; as in 2002

@@ -67,13 +67,15 @@ void t_play_combat_walk::begin_move()
 	t_direction         direction = static_cast<t_direction>(point.direction);
 	t_battlefield&      battlefield = m_battlefield;
 
-	m_animation_distance = m_walk_count * walk_distance + postwalk_distance + prewalk_distance;
+	m_animation_distance = prewalk_distance + m_walk_count * walk_distance + postwalk_distance;
 	battlefield.set_current_direction_and_action(m_creature, direction, k_combat_actor_action_prewalk, 0);
 	calculate_threshold(k_combat_actor_action_prewalk);
 
-	int distance = m_step / m_threshold;
+	m_remainder = m_step;
 
-	m_remainder = m_step % m_threshold;
+	int distance = m_remainder / m_threshold;
+
+	m_remainder %= m_threshold;
 	m_cell_distance = 16 - distance;
 	battlefield.move_object(m_creature, m_creature.get_position() + get_direction_offset(direction) * distance);
 }
@@ -170,7 +172,7 @@ void t_play_combat_walk::on_idle()
 				suspend_idle_processing();
 				animation_ended();
 				battlefield.check_gate_close();
-				assert(m_handler != 0);
+				assert(m_sound == 0);
 				m_handler(m_creature);
 				return;
 			}
@@ -178,8 +180,9 @@ void t_play_combat_walk::on_idle()
 		else
 		{
 			t_direction         direction = m_creature.get_current_direction();
-			t_combat_path_point point = m_path[m_path_index];
+			t_combat_path_point point;
 
+			point = m_path[m_path_index];
 			if (point.direction != direction)
 			{
 				m_battlefield.set_current_direction(m_creature, static_cast<t_direction>(point.direction));
@@ -207,14 +210,16 @@ void t_play_combat_walk::on_idle()
 				m_cell_distance += 16;
 				if (m_path_index < 0)
 				{
-					position = point << 4;
+					position = point;
+					position <<= 4;
 					break;
 				}
 				point = m_path[m_path_index];
 				if (point.direction != direction)
 				{
+					position = point;
+					position <<= 4;
 					m_cell_distance = 16;
-					position = point << 4;
 				}
 			}
 			m_battlefield.move_object(m_creature, position);
@@ -250,7 +255,7 @@ void t_play_combat_walk::on_idle()
 				t_map_point_2d position;
 
 				end_move();
-				position = m_path[0];
+				position = m_path.front();
 				position <<= 4;
 				battlefield.move_object(m_creature, position);
 				return;

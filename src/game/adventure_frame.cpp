@@ -73,6 +73,7 @@
 #include "main_menu.h"
 #include "memory_manager.h"
 #include "memory_window.h"
+#include "menu_commands.h"
 #include "mini_map_window.h"
 #include "mouse_event.h"
 #include "music.h"
@@ -123,30 +124,13 @@
 
 #include "va.h"
 
-// The menu items that are no cheats.
-enum t_menu_item
-{
-	k_menu_quit = 0x69,
-	k_menu_load_game = 0x8060,
-	k_menu_save_game,
-	k_menu_hide_animations = 0x807c,
-	k_menu_show_animations,
-	k_menu_new_scenario = 0x8081,
-	k_menu_dump_map = 0x8083,
-	k_menu_verify_strings
-};
-
 struct t_creature_cheat
 {
 	int             menu_item;
 	t_creature_type type;
 };
 
-extern t_bitmap_group_cache g_army_rings;
-extern t_animation_cache    g_sample_cursor;
-extern t_key_code           g_chat_key;
-
-void        disable_newer_creature_cheats();
+extern t_animation_cache g_sample_cursor;
 static void        choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window);
 static void        choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type primary_skill, t_window* window);
 static void        execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
@@ -210,7 +194,7 @@ static t_button_cache const k_thieves_guild_button("button.thieves_guild");
 DATA(0x00a99110)
 extern t_external_string const k_text_save("save.dialog");
 DATA(0x00a990f8)
-extern t_external_string const k_text_cancel("cancel");
+extern t_external_string const k_text_cancel_quit("cancel");
 DATA(0x00a990e0)
 extern t_external_string const k_text_quit("quit");
 DATA(0x00a990c8)
@@ -344,6 +328,10 @@ void set_visible_materials(t_material_display& display, bool only_gold)
 
 DATA(0x00a98c6c)
 t_counted_ptr<t_dialog_cheat> g_cheats_window;
+
+// Evidence: its place in .bss, in front of the flags of force_end_turn and process_messages.
+DATA(0x00a992c8)
+bool g_enter_down_was_pressed = false;
 }
 
 VA(0x004a32a0, 0xed)
@@ -624,6 +612,12 @@ DATA(0x00a98bb0)
 static t_external_string const k_text_options("options");
 DATA(0x00a98b98)
 extern t_external_string const k_text_quit_title("quit");
+
+// Dead in retail (never called).
+void t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window> window)
+{
+	m_non_permanent_windows.push_back(window);
+}
 
 VA(0x004a5910, 0x55)
 void t_adventure_frame::materials_cheat()
@@ -988,9 +982,9 @@ static t_external_string const k_text_confirm_restart("restart_game.misc");
 VA(0x004a8600, 0x1c1)
 void t_adventure_frame::restart_game()
 {
+	assert(m_map_window);
 	if (!yes_no_dialog(k_text_confirm_restart))
 		return;
-	assert(m_map_window);
 	replay_turn_finish();
 	if (!m_map_window->halt_movement())
 		return;
@@ -1349,7 +1343,7 @@ DATA(0x00a98a68)
 static t_external_string const k_text_dig_on_bridge("dig_on_bridge.dialog");
 
 DATA(0x00a50f88)
-static char const* const k_dig_holes[] = {
+static char const* k_dig_holes[] = {
 	"cracks-holes.hole01",
 	"cracks-holes.hole02",
 };
@@ -1825,7 +1819,7 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 					count = &occupied_count;
 				}
 			}
-			else if (is_blocked)
+			if (is_blocked)
 				continue;
 
 			bool can_create_army;
@@ -1848,16 +1842,17 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 					is_listed = true;
 				}
 				update_army(army.get());
-				finished = false;
 			}
 			else
 			{
 				has_waiting = true;
 				if (cannot_make_army)
+				{
 					is_blocked = true;
-				else
-					finished = false;
+					continue;
+				}
 			}
+			finished = false;
 		}
 	}
 }
@@ -2069,7 +2064,7 @@ void t_adventure_frame::process_arriving_caravans()
 }
 
 DATA(0x00a992c9)
-static bool s_is_forcing_end_turn;
+static bool s_is_forcing_end_turn = false;
 
 // When the time of the turn is up. A window that the player has open closes first, and the function comes again.
 VA(0x004b26f0, 0x22b)
@@ -2328,7 +2323,7 @@ VA(0x004b41b0, 0x23)
 void t_adventure_frame::end_turn_animation_finished(t_window* window)
 {
 	window->set_visible(false);
-	if (m_end_turn_button != 0)
+	if (m_end_turn_button)
 		m_end_turn_button->set_visible(true);
 }
 
@@ -2935,7 +2930,7 @@ void t_adventure_frame::quit()
 	set_help(save_button, help, "save_on_quit");
 	g_quit_dialog->add_button(save_button);
 
-	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_cancel);
+	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_cancel_quit);
 
 	g_quit_dialog->add_close_button(cancel_button, 0);
 	set_help(cancel_button, help, "cancel_quit");
@@ -3062,13 +3057,12 @@ static void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t
 	type_handler = add_2nd_argument(add_1st_argument(function_3_handler(choose_skill_level_cheat), army_and_hero), window);
 	for (skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 	{
-		if (hero->get_skill(skill) >= k_mastery_grandmaster)
-			continue;
-		if (get_primary_skill(skill) != primary_skill)
-			continue;
-		handler = add_argument(type_handler, skill);
-		menu->add_item(get_skill_name(skill), handler, "");
-		count++;
+		if (hero->get_skill(skill) < k_mastery_grandmaster && get_primary_skill(skill) == primary_skill)
+		{
+			handler = add_argument(type_handler, skill);
+			menu->add_item(get_skill_name(skill), handler, "");
+			count++;
+		}
 	}
 	if (count == 1)
 		handler();
@@ -3317,14 +3311,12 @@ t_army* t_adventure_frame::create_army(t_adventure_object* source, t_army* army,
 		return 0;
 	if (army == old_army)
 	{
-		t_creature_array& creatures = army->get_creatures();
-
-		if (creatures.empty())
+		if (army->get_creatures().empty())
 			return 0;
 
 		t_adv_map_point point;
 
-		if (!source->find_adjacent_space(point, creatures) && !source->find_nearby_space(point, creatures))
+		if (!source->find_adjacent_space(point, *army) && !source->find_nearby_space(point, *army))
 			return 0;
 		army = new t_army(old_army);
 		army->update_state();
@@ -3721,7 +3713,7 @@ bool t_adventure_frame::menu_click(int item)
 	case k_menu_save_game:
 		save_game();
 		return true;
-	case k_menu_new_scenario:
+	case k_menu_new_game:
 		new_scenario();
 		return true;
 	}
@@ -3747,11 +3739,11 @@ bool t_adventure_frame::menu_click(int item)
 			m_map->add_free_materials();
 			update_funds();
 			return true;
-		case k_menu_hide_animations:
+		case k_menu_suspend_animation:
 			set_show_adventure_animations(false);
 			m_map_window->enable_animation(false);
 			return true;
-		case k_menu_show_animations:
+		case k_menu_resume_animation:
 			set_show_adventure_animations(true);
 			m_map_window->enable_animation(true);
 			return true;
@@ -3787,10 +3779,10 @@ bool t_adventure_frame::menu_click(int item)
 			          true);
 			return true;
 		}
-		case k_menu_dump_map:
+		case k_menu_dump_entire_map_image:
 			dump_entire_map_image(*m_map, m_map_window->get_view_level());
 			return true;
-		case k_menu_verify_strings:
+		case k_menu_verify_external_strings:
 			verify_external_strings();
 			return true;
 		// Dead in retail (never used): the menu of the released game has other texts for these.
@@ -3837,7 +3829,7 @@ void t_adventure_frame::set_army_mode(bool army_mode)
 				m_army_window->set_army(0);
 			else
 			{
-				m_army_window->set_army(m_selected_army.get());
+				m_army_window->set_army(&m_selected_army->get_creatures());
 				m_creature_details.set_boat(m_selected_army->is_boat());
 				m_map->display_selection(m_selected_army.get());
 			}
@@ -3920,13 +3912,12 @@ void t_adventure_frame::mouse_move(t_mouse_event const& event)
 	if (get_mouse_position(this) != event.point)
 		return;
 	m_scroll_direction = get_scroll_direction(event.point, m_border_distance);
-	if (m_scroll_direction != k_direction_count)
-	{
-		m_mouse_scrolls = true;
-		if (!is_active())
-			resume_idle_processing();
-		on_idle();
-	}
+	if (m_scroll_direction == k_direction_count)
+		return;
+	m_mouse_scrolls = true;
+	if (!is_active())
+		resume_idle_processing();
+	on_idle();
 }
 
 VA(0x004be1f0, 0x4c)
@@ -3947,7 +3938,7 @@ void t_adventure_frame::on_idle()
 	}
 
 	int         border_distance = m_border_distance;
-	t_direction direction = t_direction(m_key_scroll_direction);
+	t_direction direction = m_key_scroll_direction;
 
 	if (m_mouse_scrolls && !m_keys_scroll)
 	{
@@ -3970,12 +3961,17 @@ void t_adventure_frame::on_idle()
 		set_cursor(m_scroll_cursor.window.get(), true);
 
 		// The directions of the map are turned by an eighth against those of the screen.
-		t_map_point_2d offset = get_direction_offset(t_direction((direction + 1) & 7));
+		direction = clockwise(direction, 1);
+
+		t_map_point_2d offset = get_direction_offset(direction);
+		t_screen_point delta;
 		t_screen_point position = m_map_window->get_view_pos();
 
 		if (border_distance < 5)
 			step *= 4;
-		m_map_window->move_view(position + t_screen_point(offset.column * step, offset.row * step));
+		delta.x = offset.column * step;
+		delta.y = offset.row * step;
+		m_map_window->move_view(position + delta);
 		m_key_scroll_direction = get_key_direction();
 	}
 	else
@@ -4018,9 +4014,9 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 		if (get_map()->is_valid(point))
 		{
 			t_adventure_path path;
-			t_adventure_map* map = get_map();
+			t_adventure_map*        map = get_map();
+			t_adventure_tile const& tile = (*map)[point];
 
-			(*map)[point];
 			if (map->is_ramp_open(position, direction))
 				point.on_bridge = !point.on_bridge;
 			get_path_finder()->get_path(point, path);
@@ -4034,12 +4030,6 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 	}
 	else
 		m_map_window->halt_movement();
-}
-
-namespace
-{
-	DATA(0x00a992c8)
-	bool g_enter_down_was_pressed;
 }
 
 VA(0x004be660, 0x149)
@@ -4116,45 +4106,47 @@ bool t_adventure_frame::key_down(t_key_event event)
 		return true;
 	}
 	if (event.check_key_event(k_key_f1, 0))
-		return false;
-	if (event.check_key_event(k_key_f4, 0))
+	{
+		// Nothing: the frame does not use the key.
+	}
+	else if (event.check_key_event(k_key_f4, 0))
 	{
 		toggle_fullscreen();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_new_scenario.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_new_scenario.c_str()[0], k_alt_modifier))
 	{
 		if (!get_network_manager()->is_active())
 			new_scenario();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_new_campaign.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_new_campaign.c_str()[0], k_alt_modifier))
 	{
 		if (!get_network_manager()->is_active())
 			new_campaign();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_load_game.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_load_game.c_str()[0], k_alt_modifier))
 	{
 		load_game();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_save_game.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_save_game.c_str()[0], k_alt_modifier))
 	{
 		save_game();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_options.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_options.c_str()[0], k_alt_modifier))
 	{
 		options();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_quit.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_quit.c_str()[0], k_alt_modifier))
 	{
 		quit();
 		return true;
 	}
-	if (event.check_key_event(k_key_escape, 0))
+	else if (event.check_key_event(k_key_escape, 0))
 	{
 		select_army(0);
 		select_town(0, true);
@@ -4162,90 +4154,90 @@ bool t_adventure_frame::key_down(t_key_event event)
 		m_map->clear_selection();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_marketplace.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_marketplace.c_str()[0], 0))
 	{
 		marketplace();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_thieves_guild.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_thieves_guild.c_str()[0], 0))
 	{
 		thieves_guild();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_kingdom_trade.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_kingdom_trade.c_str()[0], 0))
 	{
 		kingdom_trade();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_dig.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_dig.c_str()[0], 0))
 	{
 		dig();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_view_world.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_view_world.c_str()[0], 0))
 	{
 		view_world();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_replay_turn.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_replay_turn.c_str()[0], 0))
 	{
 		replay_turn();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_restart_game.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_restart_game.c_str()[0], k_alt_modifier))
 	{
 		if (!get_network_manager()->is_active())
 			restart_game();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_scenario_info.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_scenario_info.c_str()[0], 0))
 	{
 		scenario_info();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_view_caravan.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_view_caravan.c_str()[0], 0))
 	{
 		view_caravan();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_wake_army.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_wake_army.c_str()[0], 0))
 	{
 		sleep_selected_army(false);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_sleep_army.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_sleep_army.c_str()[0], 0))
 	{
 		sleep_selected_army(true);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_puzzle.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_puzzle.c_str()[0], 0))
 	{
 		puzzle_window();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_next_hero.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_next_hero.c_str()[0], 0))
 	{
 		if (m_army_list != 0)
 			m_army_list->move_selection_over_sleepers(1, true);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_next_town.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_next_town.c_str()[0], 0))
 	{
 		if (m_town_list != 0)
 			m_town_list->move_selection_and_select(1, true);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_quest_log.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_quest_log.c_str()[0], 0))
 	{
 		quest_log_window();
 		return true;
 	}
-	if (event.check_key_event(k_key_home, 0))
+	else if (event.check_key_event(k_key_home, 0))
 	{
 		center_view_on_selected_creature();
 		return true;
 	}
-	if (event.code == k_key_left || event.code == k_key_up || event.code == k_key_down || event.code == k_key_right
+	else if (event.code == k_key_left || event.code == k_key_up || event.code == k_key_down || event.code == k_key_right
 	    || event.code == k_keypad_1 || event.code == k_keypad_2 || event.code == k_keypad_3 || event.code == k_keypad_4
 	    || event.code == k_keypad_6 || event.code == k_keypad_7 || event.code == k_keypad_8 || event.code == k_keypad_9)
 	{
@@ -4258,9 +4250,9 @@ bool t_adventure_frame::key_down(t_key_event event)
 		return true;
 	}
 	// Dead in retail (never reached): the key has been looked for above.
-	if (event.check_key_event(k_key_home, 0))
+	else if (event.check_key_event(k_key_home, 0))
 		return true;
-	if (event.check_key_event(k_key_tab, 0))
+	else if (event.check_key_event(k_key_tab, 0))
 	{
 		if (g_cheats_window != 0 && g_cheats_window->is_open())
 			g_cheats_window->close(true);
@@ -4276,13 +4268,16 @@ bool t_adventure_frame::key_down(t_key_event event)
 VA(0x004bf690, 0x2e)
 bool t_adventure_frame::key_press(char character)
 {
-	if (character != '`')
-		return t_window::key_press(character);
-	if (memory_window_is_open())
-		close_memory_window();
-	else
-		show_memory_window();
-	return true;
+	switch (character)
+	{
+		case '`':
+			if (memory_window_is_open())
+				close_memory_window();
+			else
+				show_memory_window();
+			return true;
+	}
+	return t_window::key_press(character);
 }
 
 DATA(0x00a985f0)
@@ -4370,6 +4365,12 @@ void t_adventure_frame::thieves_guild()
 	window->run_modal(false);
 }
 
+// Dead in retail (never called): the menu asks for the window itself.
+void t_adventure_frame::quest_log_click(t_button* button)
+{
+	quest_log_window();
+}
+
 VA(0x004c0360, 0x8e)
 void t_adventure_frame::quest_log_window()
 {
@@ -4380,6 +4381,12 @@ void t_adventure_frame::quest_log_window()
 
 DATA(0x00a98578)
 static t_external_string const k_text_no_obelisks_visited("no_obelisks_visited.dialog");
+
+// Dead in retail (never called): the menu asks for the window itself.
+void t_adventure_frame::puzzle_window_click(t_button* button)
+{
+	puzzle_window();
+}
 
 VA(0x004c0500, 0x225)
 void t_adventure_frame::puzzle_window()
@@ -4516,17 +4523,19 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 
 // Evidence: process_queued_messages calls net_drop, get and hold_updates although it has room for copies, so it reaches them
 // through functions that it has inline. The map of 2002 has the names and parameters of the first two.
-void t_adventure_frame::net_async_disconnected(long reason)
+bool t_adventure_frame::net_async_disconnected(long reason)
 {
 	net_drop(0);
+	return true;
 }
 
-void t_adventure_frame::net_async_drop_player(unsigned long player_id)
+bool t_adventure_frame::net_async_drop_player(unsigned long player_id)
 {
 	if (player_id == get_network_manager()->get_local_player_id())
 		net_connection_lost();
 	else
 		net_drop_player(player_id);
+	return true;
 }
 
 void t_adventure_frame::net_hold_updates(t_network_message* message)
@@ -4678,7 +4687,7 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 }
 
 DATA(0x00a992ca)
-static bool s_processes_messages;
+static bool s_processes_messages = false;
 
 VA(0x004c1760, 0x120)
 void t_adventure_frame::process_queued_messages()
@@ -5128,38 +5137,44 @@ void t_adventure_frame::net_player_eliminated(t_counted_ptr<t_network_message> m
 	ok_dialog(text);
 }
 
+// Dead in retail (never called).
+t_mini_map_window* t_adventure_frame::get_mini_map_window()
+{
+	return m_mini_map;
+}
+
 VA(0x004c3d90, 0x10c)
 void t_adventure_frame::set_view_level(int level)
 {
 	if (m_map->get_num_levels() <= 1)
 	{
-		if (m_underground_button != 0)
+		if (m_underground_button)
 		{
 			m_underground_button->enable(false);
 			m_underground_button->set_visible(true);
 		}
-		if (m_surface_button != 0)
+		if (m_surface_button)
 			m_surface_button->set_visible(false);
 		return;
 	}
 	if (level == 1)
 	{
-		if (m_surface_button != 0)
+		if (m_surface_button)
 		{
 			m_surface_button->enable(true);
 			m_surface_button->set_visible(true);
 		}
-		if (m_underground_button != 0)
+		if (m_underground_button)
 			m_underground_button->set_visible(false);
 	}
 	else
 	{
-		if (m_underground_button != 0)
+		if (m_underground_button)
 		{
 			m_underground_button->enable(true);
 			m_underground_button->set_visible(true);
 		}
-		if (m_surface_button != 0)
+		if (m_surface_button)
 			m_surface_button->set_visible(false);
 	}
 	get_map_window()->set_view_level(level);
@@ -5576,7 +5591,9 @@ void t_adventure_frame::toggle_players_as_ai(bool enabled)
 		{
 			t_player& player = get_map()->get_player(i);
 
-			player.set_to_player(s_saved_players[i].is_computer, s_saved_players[i].is_local, s_saved_players[i].network_id);
+			t_saved_player& saved = s_saved_players[i];
+
+			player.set_to_player(saved.is_computer, saved.is_local, saved.network_id);
 		}
 	}
 }

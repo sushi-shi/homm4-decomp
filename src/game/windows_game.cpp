@@ -112,7 +112,9 @@ DATA(0x00a8775c)
 static int g_desktop_color_bits = 16;
 
 DATA(0x00a87760)
-t_graphics_mode g_game_graphics_modes[3] = { { 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false } };
+t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
+	{ 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false }
+};
 
 DATA(0x00ad24f8)
 static HANDLE g_mutex; // exists while the game runs, so that it cannot be started twice
@@ -129,6 +131,7 @@ HWND t_operating_system_interface::get_game_windows_handle()
 	return g_main_window;
 }
 
+// Dead in retail (never called).
 HINSTANCE t_operating_system_interface::get_game_windows_instance()
 {
 	return g_instance;
@@ -255,6 +258,7 @@ t_char_pressed_handler get_char_pressed_handler()
 	return g_char_pressed_handler;
 }
 
+// Dead in retail (never called).
 HWND get_main_window_handle()
 {
 	return g_main_window;
@@ -262,10 +266,10 @@ HWND get_main_window_handle()
 
 // What the windows are painted on: the back buffer if there is one.
 DATA(0x00ad24b8)
-IDirectDrawSurface7* g_paint_surface;
+static IDirectDrawSurface7* g_paint_surface;
 
 DATA(0x00ad24b0)
-t_screen_point g_paint_origin; // the point of the screen that the upper left corner of the surface shows
+static t_screen_point g_paint_origin; // the point of the screen that the upper left corner of the surface shows
 
 VA(0x008d0c70, 0x1fe)
 void paint_windows()
@@ -469,7 +473,7 @@ void process_message()
 	unsigned long time = g_windows_game->idle();
 
 	if (!processed)
-		DWORD result = MsgWaitForMultipleObjects(0, 0, FALSE, time, QS_ALLEVENTS); // not used
+		DWORD result = MsgWaitForMultipleObjects(0, 0, FALSE, time, QS_ALLEVENTS); // Dead in retail (never read)
 }
 
 VA(0x008d1440, 0x23)
@@ -817,23 +821,25 @@ static t_key_code_pair k_key_codes[] = {
 	{ VK_F12, k_key_f12 }
 };
 
+int const k_windows_key_count = 256;
+
 // Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So on the number pad
 // minus counts as the point, the point as the slash, and the slash as a key that does not exist.
 static t_key_code translate_key_code(int windows_key)
 {
 	DATA(0x00ad20ac)
-	static t_key_code key_codes[256];
+	static t_key_code key_codes[k_windows_key_count];
 	DATA(0x00ad2556)
 	static bool is_initialized = false;
 	int         i;
 
-	if (windows_key < 0 || windows_key >= 256)
+	if (windows_key < 0 || windows_key >= k_windows_key_count)
 		return k_key_none;
 	if (windows_key >= 32 && windows_key <= 127)
 		return static_cast<t_key_code>(windows_key);
 	if (!is_initialized)
 	{
-		for (i = 0; i < 256; i++)
+		for (i = 0; i < k_windows_key_count; i++)
 			key_codes[i] = k_key_none;
 		for (i = 0; i < ELEMENTS_OF(k_key_codes); i++)
 			key_codes[k_key_codes[i].windows_key] = k_key_codes[i].code;
@@ -1164,7 +1170,7 @@ static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* contex
 			int i;
 
 			set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
-			for (i = 0; i < 3; i++)
+			for (i = 0; i < k_game_graphics_mode_count; i++)
 			{
 				if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
 					g_game_graphics_modes[i].is_available = true;
@@ -1366,6 +1372,7 @@ bool in_full_screen_mode()
 	return g_full_screen;
 }
 
+// Dead in retail (never called).
 bool changing_resolutions()
 {
 	return g_changing_resolutions;

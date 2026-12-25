@@ -52,7 +52,7 @@ void t_adv_artifact_pile::activate_trigger(t_army* army, t_adv_map_point const& 
 {
 	if (army->t_creature_array::get_owner() != 0 && !army->get_owner()->is_computer())
 	{
-		if (m_artifacts.size() == 0)
+		if (m_artifacts.empty())
 			ok_dialog(get_text("empty"), get_dialog_bottom(point), get_name(), false);
 		else
 		{
@@ -78,14 +78,14 @@ void t_adv_artifact_pile::add_artifacts(t_artifact_list const& artifacts, t_play
 VA(0x00432f00, 0x24b)
 void t_adv_artifact_pile::add_player(t_player* player)
 {
-	if (player == 0)
-		return;
+	if (player != 0)
+	{
+		int team = player->get_team();
 
-	int team = player->get_team();
-
-	if (m_visible_to.size() <= team)
-		m_visible_to.resize(team + 1);
-	m_visible_to[team] = true;
+		if (m_visible_to.size() <= team)
+			m_visible_to.resize(team + 1);
+		m_visible_to[team] = true;
+	}
 }
 
 int t_adv_artifact_pile::get_version() const
@@ -166,7 +166,8 @@ bool t_adv_artifact_pile::is_good_creation_point(t_adv_map_point point, t_counte
 
 	for (int i = 0; i < count; i++)
 	{
-		t_adventure_object& object = map->get_adv_object(tile.get_intersecting_object_id(i));
+		int                 id = tile.get_intersecting_object_id(i);
+		t_adventure_object& object = map->get_adv_object(id);
 
 		if (object.get_position() == point)
 		{
@@ -188,6 +189,8 @@ VA(0x004338c0, 0x249)
 bool t_adv_artifact_pile::scan_for_good_creation_point(t_adventure_object const& object, t_creature_array const& army,
                                                        t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile)
 {
+	assert(object.is_on_map());
+
 	t_object_pile_scanner_data data;
 
 	data.found = false;
@@ -223,19 +226,18 @@ static void object_pile_scanner(t_adv_map_point const& point, bool& stop, t_obje
 			stop = true;
 			return;
 		}
-		if (!data.found_open)
+		if (data.found_open)
+			return;
+		if (data.map->is_open(point, *data.army))
 		{
-			if (data.map->is_open(point, *data.army))
-			{
-				data.found = true;
-				data.found_open = true;
-				data.point = point;
-			}
-			if (!data.found)
-			{
-				data.point = point;
-				data.found = true;
-			}
+			data.found = true;
+			data.found_open = true;
+			data.point = point;
+		}
+		if (!data.found)
+		{
+			data.point = point;
+			data.found = true;
 		}
 	}
 	else if (!data.found)

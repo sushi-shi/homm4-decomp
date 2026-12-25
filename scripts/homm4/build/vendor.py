@@ -1,7 +1,7 @@
 """homm4.build.vendor - the libraries of other makers that the game was linked with and that we do not have.
 
-    config/retail/vendor-imports.tsv   Bink and Miles: only the DLLs hold code
-        --> build/link/binkw32.lib, mss32.lib       import libraries, written here
+    config/retail/vendor-imports.tsv   DirectX 8, Bink and Miles: only the DLLs hold code
+        --> build/link/ddraw.lib, dsound.lib, binkw32.lib, mss32.lib       import libraries, written here
     config/retail/stand-ins.tsv        SmartHeap, one object of Miles, the DirectX 8 GUIDs
         --> build/link/haw32m.lib, mss32.lib, dxguid.lib
             cut out of the executable: STAND-INS, NOT RECONSTRUCTED
@@ -15,8 +15,14 @@ names that other objects use.
                                  v
     haw32m.obj   .text  .rdata  .data  .bss          _malloc, ??2@YAPAXI@Z, ...
 
-The import libraries have one object for each import, the old form (`lib /link50compat`): the Rich header of the
-executable counts 22 objects of LIB 6.00.8447 behind those of DirectX, and two libraries of the new form have four.
+An import library has two objects for its DLL, which LINK loads whenever it takes an import, and one member for each import: an
+object in the old form (`lib /link50compat`), only the names in the new one. The Rich header of the executable tells them apart:
+
+    22 objects of LIB 6.00.8447      Bink 2 + 13, Miles 2 + 4, and one more import of Miles that was dropped: the old form
+     5 objects of LIB 6.20.8755      DDRAW 2, DSOUND 2, and one of their two imports: one library has the old form
+
+Which of the two that is cannot be told: both make the same bytes. The table gives the old form to DDRAW,
+whose import has a name; that of DSOUND is an ordinal.
 """
 from __future__ import annotations
 
@@ -34,8 +40,6 @@ from homm4.core.project import SPEC, find_ci, toolchain
 
 IMPORTS = tables.RETAIL / "vendor-imports.tsv"
 STAND_INS = tables.RETAIL / "stand-ins.tsv"
-#: LIB 6.00.8447 as `@comp.id` writes it.
-LIB = (4, 8447)
 FLAGS = {".text": 0x60500020, ".rdata": 0x40400040, ".data": 0xC0400040, ".bss": 0xC0400080}
 WORD, SHORT = 0xC0300040, 0xC0200040
 
@@ -50,9 +54,13 @@ def comdat(section: coff.Section, number: int, selection: int, owner: int = 0) -
     return coff.Symbol(section.name, 0, number, 0, coff.STATIC, aux)
 
 
+def compiler(row: dict[str, str]) -> tuple[int, int] | None:
+    return None if row["compiler"] == "-" else tuple(map(int, row["compiler"].split("/")))
+
+
 def import_library(dll: str, rows: list[dict[str, str]]) -> list[tuple[str, bytes]]:
-    """The objects of a DLL's import library: descriptor, end of the descriptors, end of the thunks, one for each name."""
-    base = dll.rsplit(".", 1)[0]
+    """The members of a DLL's import library: descriptor, end of the descriptors, end of the thunks, one for each name."""
+    base, lib = dll.rsplit(".", 1)[0], compiler(rows[0])
     head = coff.Symbol(f"__IMPORT_DESCRIPTOR_{base}", 0, 1, 0, coff.EXTERNAL)
     names = [coff.Symbol(".idata$6", 0, 2, 0, coff.STATIC),
              *(coff.Symbol(f".idata${n}", 0xC0000040, 0, 0, coff.SECTION_CLASS) for n in (4, 5))]
@@ -62,12 +70,16 @@ def import_library(dll: str, rows: list[dict[str, str]]) -> list[tuple[str, byte
         coff.Relocation(offset, symbol, coff.DIR32NB) for offset, symbol in zip((12, 0, 16), names)])
     objects = [
         coff.Coff([descriptor, coff.Section(".idata$6", SHORT, text, len(text))],
-                  [*identity(LIB), head, coff.Symbol(".idata$2", 0xC0000040, 1, 0, coff.SECTION_CLASS), *names, *ends]),
+                  [*identity(lib), head, coff.Symbol(".idata$2", 0xC0000040, 1, 0, coff.SECTION_CLASS), *names, *ends]),
         coff.Coff([coff.Section(".idata$3", WORD, bytes(20), 20)],
-                  [*identity(LIB), coff.Symbol("__NULL_IMPORT_DESCRIPTOR", 0, 1, 0, coff.EXTERNAL)]),
+                  [*identity(lib), coff.Symbol("__NULL_IMPORT_DESCRIPTOR", 0, 1, 0, coff.EXTERNAL)]),
         coff.Coff([coff.Section(f".idata${n}", WORD, bytes(4), 4) for n in (5, 4)],
-                  [*identity(LIB), coff.Symbol(ends[1].name, 0, 1, 0, coff.EXTERNAL)])]
+                  [*identity(lib), coff.Symbol(ends[1].name, 0, 1, 0, coff.EXTERNAL)])]
+    files = [(dll, object_.write()) for object_ in objects]
     for row in sorted(rows, key=lambda row: row["name"]):
+        if row["form"] == "names":
+            files.append((dll, coff.short_import(dll, row["symbol"], row["name"], int(row["hint"]))))
+            continue
         entry = struct.pack("<H", int(row["hint"])) + row["name"].encode() + b"\0"
         entry += b"\0" * (len(entry) % 2)
         word = coff.Section(".idata$6", SHORT | coff.COMDAT, entry, len(entry))
@@ -75,11 +87,11 @@ def import_library(dll: str, rows: list[dict[str, str]]) -> list[tuple[str, byte
         thunk = coff.Section(".text", 0x60200020 | coff.COMDAT, b"\xff\x25\0\0\0\0", 6, [coff.Relocation(2, slot, coff.DIR32)])
         slots = [coff.Section(f".idata${n}", WORD | coff.COMDAT, bytes(4), 4, [coff.Relocation(0, name, coff.DIR32NB)])
                  for n in (5, 4)]
-        objects.append(coff.Coff([thunk, *slots, word], [
-            *identity(LIB), comdat(thunk, 1, 1), coff.Symbol(row["symbol"], 0, 1, coff.FUNCTION_TYPE, coff.EXTERNAL),
+        files.append((dll, coff.Coff([thunk, *slots, word], [
+            *identity(lib), comdat(thunk, 1, 1), coff.Symbol(row["symbol"], 0, 1, coff.FUNCTION_TYPE, coff.EXTERNAL),
             comdat(slots[0], 2, 1), slot, comdat(slots[1], 3, 5, 2), name,
-            coff.Symbol(head.name, 0, 0, 0, coff.EXTERNAL)]))
-    return [(dll, object_.write()) for object_ in objects]
+            coff.Symbol(head.name, 0, 0, 0, coff.EXTERNAL)]).write()))
+    return files
 
 
 @cache
@@ -161,9 +173,7 @@ def stand_in(rows: list[dict[str, str]], imports: dict[str, str]) -> bytes:
         for rva in sorted(public_names().keys() & range(start, end)):
             kind = coff.FUNCTION_TYPE if name == ".text" else 0
             symbols += [coff.Symbol(text, rva - start, number, kind, coff.EXTERNAL) for text in public_names()[rva]]
-    compiler = rows[0]["compiler"]
-    head = identity(None if compiler == "-" else tuple(map(int, compiler.split("/"))))
-    return coff.Coff(sections, [*head, *anchors, *symbols, *commons.values(), *outside.values()]).write()
+    return coff.Coff(sections, [*identity(compiler(rows[0])), *anchors, *symbols, *commons.values(), *outside.values()]).write()
 
 
 def libraries(folder: Path) -> dict[str, int]:
@@ -177,7 +187,7 @@ def libraries(folder: Path) -> dict[str, int]:
         own[row["library"]] += (int(row["end"], 16) - int(row["start"], 16)) * (row["section"] not in (".bss", "common"))
     symbols = {row["name"]: f"__imp_{row['symbol']}" for rows in imports.values() for row in rows}
     for dll, rows in imports.items():
-        files[dll.rsplit(".", 1)[0]] += import_library(dll, rows)
+        files[dll.rsplit(".", 1)[0].lower()] += import_library(dll, rows)
     for library, rows in stand_ins.items():
         files[library].append((f"{library}.obj", stand_in(rows, symbols)))
     for library, objects in files.items():

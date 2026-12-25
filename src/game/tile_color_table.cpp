@@ -1,6 +1,6 @@
 #include "precompiled.h"
 
-#include "tile_color_map.h"
+#include "tile_color_table.h"
 
 #include "convert_16_bit.h"
 #include "va.h"

@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_bitmap_layer_window::is_contained(t_screen_point) const	bfa493b1ca26	h4-combatwin	read beside 2002, no difference
+t_bitmap_layer_window::on_bitmap_changed()	b4f911769096	h4-combatwin	read beside 2002, no difference
+t_bitmap_layer_window::paint(t_paint_surface &)	46d0f1160579	h4-combatwin	read beside 2002, no difference
+t_bitmap_layer_window::set_bitmap(const t_bitmap_layer *, bool)	1581df826f31	h4-combatwin	read beside 2002, no difference
+t_bitmap_layer_window::set_bitmap(const t_bitmap_layer *, t_screen_point)	ce600cbe9eb7	h4-combatwin	read beside 2002, no difference
+t_bitmap_layer_window::t_bitmap_layer_window(const t_bitmap_layer *, t_screen_point, t_window *, bool)	9de76a93610d	h4-combatwin	read beside 2002, no difference

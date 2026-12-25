@@ -9,7 +9,6 @@
 #include "mouse_event.h"
 #include "paint_surface.h"
 #include "shared_ptr.h"
-#include "windows_game.h"
 
 #include "va.h"
 

@@ -43,7 +43,7 @@ protected:
 	t_handler_1<t_window*> m_end_handler;
 	std::string            m_name;
 	std::string            m_loop_name;
-	int                    m_unknown_160;
+	int                    m_unknown_160; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_screen_point         m_origin;
 	int                    m_volume;
 	bool                   m_is_first_film;

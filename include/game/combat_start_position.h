@@ -1,6 +1,6 @@
 // Where the stacks of an army stand when a combat begins.
 //
-// Evidence: the debug map has the name and the type. add_creatures (0x00846640) and place_army (0x0062DF10) read the table.
+// Evidence: the debug map has the name and the type. add_creatures (0x00846640) and place_army (0x0062df10) read the table.
 #ifndef COMBAT_START_POSITION_H
 #define COMBAT_START_POSITION_H
 

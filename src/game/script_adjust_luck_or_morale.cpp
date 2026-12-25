@@ -28,7 +28,7 @@ namespace
 	};
 }
 
-VA(0x0081ED00, 0x9d)
+VA(0x0081ed00, 0x9d)
 bool t_script_adjust_attribute::read_from_map(std::streambuf& stream, int version)
 {
 	if (!t_script_stack_adjustment_action<unsigned char>::read_from_map(stream, version))
@@ -37,7 +37,7 @@ bool t_script_adjust_attribute::read_from_map(std::streambuf& stream, int versio
 	return true;
 }
 
-VA(0x0081EDA0, 0x92)
+VA(0x0081eda0, 0x92)
 void t_script_adjust_attribute::add_icons(t_basic_dialog*                                  dialog,
                                           t_counted_ptr<t_script_action_execution_context> execution) const
 {
@@ -52,7 +52,7 @@ void t_script_adjust_attribute::add_icons(t_basic_dialog*                       
 	}
 }
 
-VA(0x0081EE40, 0x6a)
+VA(0x0081ee40, 0x6a)
 void t_script_adjust_attribute::make_adjustment(t_creature_stack* stack,
                                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -61,7 +61,7 @@ void t_script_adjust_attribute::make_adjustment(t_creature_stack* stack,
 		stack->add_bonus(m_attribute, get_adjustment());
 }
 
-VA(0x0081EEB0, 0x6f)
+VA(0x0081eeb0, 0x6f)
 void t_script_adjust_attribute::make_adjustment(t_creature_array* army,
                                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {

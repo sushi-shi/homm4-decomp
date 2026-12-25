@@ -30,13 +30,13 @@ void draw_terrain_details::draw_grid(t_quad<int> const& elevations, t_abstract_b
 
 	for (int x = start_x; x < stop_x; x++)
 	{
-		int y;
+		int y = x < pos.x + k_adventure_tile_width / 2
+		            ? (left_y - top_y) * (pos.x - x + k_adventure_tile_width / 2 - 1) / (k_adventure_tile_width / 2) + top_y
+		            : (right_y - top_y) * (x - pos.x - k_adventure_tile_width / 2) / (k_adventure_tile_width / 2) + top_y;
 
-		if (x < pos.x + k_adventure_tile_width / 2)
-			y = (left_y - top_y) * (pos.x - x + k_adventure_tile_width / 2 - 1) / (k_adventure_tile_width / 2) + top_y;
-		else
-			y = (right_y - top_y) * (x - pos.x - k_adventure_tile_width / 2) / (k_adventure_tile_width / 2) + top_y;
-		if (y >= draw_rect.top && y < draw_rect.bottom)
+		if (y < draw_rect.top)
+			continue;
+		if (y < draw_rect.bottom)
 			dest.advance_line(dest.get_data_ptr(), y)[x] = 0;
 	}
 }

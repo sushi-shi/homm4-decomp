@@ -786,7 +786,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 		return;
 	handler();
 
-	t_counted_ptr<t_army_mover>           mover; // never used
+	t_counted_ptr<t_army_mover>           mover; // Dead in retail (never used): the build of 2002 has it
 	t_counted_ptr<t_adventure_map_window> window = this;
 
 	m_enemy_army = enemy;
@@ -818,6 +818,12 @@ void t_adventure_map_window::move_enemy_army(t_army* army, t_adv_map_point const
 	m_adventure_map->clear_path();
 	m_adventure_map->clear_selection();
 	run_object_mover(new t_enemy_army_mover(this, army), false);
+}
+
+// Dead in retail (never called).
+t_army* t_adventure_map_window::get_attacking_army() const
+{
+	return m_enemy_army;
 }
 
 bool t_adventure_map_window::hidden_by_fog_of_war(t_adventure_object const& object) const

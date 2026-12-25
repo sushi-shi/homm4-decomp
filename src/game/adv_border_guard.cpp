@@ -150,14 +150,15 @@ void remove_chains(t_adventure_object& object)
 VA(0x0043a0c0, 0x40)
 bool t_adv_border_guard::write(std::streambuf& stream) const
 {
-	put<int>(stream, 0); // not used
+	put<int>(stream, 0); // nothing reads it
 	return true;
 }
 
 VA(0x0043a100, 0x38)
 bool t_adv_border_guard::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	get<int>(stream);
+	int unused = get<int>(stream);
+
 	return true;
 }
 

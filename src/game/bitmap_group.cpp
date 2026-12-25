@@ -24,7 +24,7 @@ class t_find_operator
 public:
 	bool operator()(t_shared_ptr<t_bitmap_layer> const& layer, char const* name)
 	{
-		return _strcmpi(layer->get_name().c_str(), name) < 0;
+		return stricmp(layer->get_name().c_str(), name) < 0;
 	}
 };
 
@@ -33,7 +33,7 @@ class t_sort_by_name
 public:
 	bool operator()(t_bitmap_layer_24 const& left, t_bitmap_layer_24 const& right)
 	{
-		return _strcmpi(left.get_name().c_str(), right.get_name().c_str()) < 0;
+		return stricmp(left.get_name().c_str(), right.get_name().c_str()) < 0;
 	}
 };
 
@@ -59,15 +59,20 @@ t_iterator binary_find(t_iterator first, int count, t_key key, t_compare is_less
 	}
 }
 
-// Dead in retail (never called).
+// Dead in retail (never called). Layers without a width do not count.
+//
+// Evidence: the debug build of 2002 has these calls at these distances; width() could also be height().
 t_screen_rect t_bitmap_group_24::get_rect() const
 {
 	const_iterator ptr = begin();
-	t_screen_rect  result = ptr->get_rect();
+	t_screen_rect  result(0, 0, 0, 0);
 
 	while (ptr != end())
 	{
-		result = get_extent(result, ptr->get_rect());
+		if (result.width() == 0)
+			result = ptr->get_rect();
+		else if (ptr->get_rect().width() != 0)
+			result = get_extent(result, ptr->get_rect());
 		ptr++;
 	}
 	return result;
@@ -186,7 +191,7 @@ t_bitmap_layer* t_bitmap_group::find(std::string const& name)
 
 	if (ptr == end())
 		return 0;
-	if (_strcmpi((*ptr)->get_name().c_str(), name.c_str()) == 0)
+	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
 		return ptr->get();
 	return 0;
 }
@@ -198,7 +203,7 @@ t_bitmap_layer const* t_bitmap_group::find(std::string const& name) const
 
 	if (ptr == end())
 		return 0;
-	if (_strcmpi((*ptr)->get_name().c_str(), name.c_str()) == 0)
+	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
 		return ptr->get();
 	return 0;
 }
@@ -210,7 +215,7 @@ t_bitmap_group::iterator t_bitmap_group::find_iterator(std::string const& name)
 
 	if (ptr == end())
 		return ptr;
-	if (_strcmpi((*ptr)->get_name().c_str(), name.c_str()) == 0)
+	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
 		return ptr;
 	return end();
 }
@@ -222,7 +227,7 @@ t_bitmap_group::const_iterator t_bitmap_group::find_iterator(std::string const& 
 
 	if (ptr == end())
 		return ptr;
-	if (_strcmpi((*ptr)->get_name().c_str(), name.c_str()) == 0)
+	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
 		return ptr;
 	return end();
 }

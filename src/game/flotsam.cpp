@@ -20,7 +20,7 @@
 namespace
 {
 	DATA(0x00aba898)
-	t_object_registration<t_flotsam> k_registration(k_adv_object_flotsam);
+	t_object_registration<t_flotsam> const k_registration(k_adv_object_flotsam);
 }
 
 VA(0x0071afe0, 0x16b)
@@ -28,7 +28,7 @@ t_flotsam::t_flotsam(t_stationary_adventure_object const& object)
 	: t_stationary_adventure_object(object)
 {
 	m_wood = random(5, 10);
-	m_gold = (10 - m_wood) * 100;
+	m_gold = 1000 - m_wood * 100;
 }
 
 VA(0x0071b1e0, 0x37a)

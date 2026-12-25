@@ -23,18 +23,19 @@ namespace
 	t_external_string const k_hot_key_view("view.hot_keys");
 	DATA(0x00ab8a18)
 	t_external_string const k_hot_key_arrived("arrived.hot_keys");
+
+	DATA(0x00ab8a00)
+	t_external_string const k_text_title("caravan_initial.title");
+	DATA(0x00ab89e8)
+	t_external_string const k_text_question("caravan_initial.text");
+	DATA(0x00ab89d0)
+	t_external_string const k_text_create("caravan_initial.create_text");
+	DATA(0x00ab89b8)
+	t_external_string const k_text_view("caravan_initial.view_text");
+	DATA(0x00ab89a0)
+	t_external_string const k_text_arrived("caravan_initial.arrived_text");
 }
 
-DATA(0x00ab8a00)
-static t_external_string const k_text_title("caravan_initial.title");
-DATA(0x00ab89e8)
-static t_external_string const k_text_question("caravan_initial.text");
-DATA(0x00ab89d0)
-static t_external_string const k_text_create("caravan_initial.create_text");
-DATA(0x00ab89b8)
-static t_external_string const k_text_view("caravan_initial.view_text");
-DATA(0x00ab89a0)
-static t_external_string const k_text_arrived("caravan_initial.arrived_text");
 DATA(0x00ab8998)
 static t_bitmap_group_cache k_initial_bitmaps("dialog.caravan_initial");
 

@@ -923,7 +923,7 @@ void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 		if (!m_map->is_game_over())
 			army->execute_script(k_army_event_lose_combat, this);
 	}
-	else if (defender_won(result))
+	else if (attacker_lost(result))
 	{
 		if (!m_map->is_game_over())
 			execute_script(k_army_event_win_combat, army);

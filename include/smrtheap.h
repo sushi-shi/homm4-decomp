@@ -13,11 +13,4 @@ extern "C"
 	unsigned long __stdcall MemPoolSize(MEM_POOL pool);
 }
 
-inline MEM_POOL get_default_memory_pool()
-{
-	if (MemDefaultPool == 0)
-		MemInitDefaultPool();
-	return MemDefaultPool;
-}
-
 #endif

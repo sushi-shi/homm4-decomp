@@ -786,7 +786,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 		return;
 	handler();
 
-	t_counted_ptr<t_army_mover>           mover; // never used
+	t_counted_ptr<t_army_mover>           mover; // Dead in retail (never used): the build of 2002 has it
 	t_counted_ptr<t_adventure_map_window> window = this;
 
 	m_enemy_army = enemy;

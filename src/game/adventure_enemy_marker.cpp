@@ -227,7 +227,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	};
 
 	t_adv_map_point                     points[k_direction_count];
-	t_adv_map_point                     new_position; // not used
+	t_adv_map_point                     new_position; // Dead in retail (never used): the build of 2002 has it
 	bool                                blocked[k_direction_count];
 	bool                                valid[k_direction_count];
 	t_adventure_path_data               data[k_size][k_size];

@@ -1,0 +1,27 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_abstract_script_action::add_icons(const t_abstract_script_action &, t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>)	fdb2f0ebbca8	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::clear_removal()	a63d0ec700f2	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::construct(std::streambuf &)	6386acde37e8	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::execute(const t_abstract_script_action &, const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &)	d4f83f63c828	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::execute(const t_abstract_script_action &, const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &)	d4f83f63c828	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::execute(const t_abstract_script_action &, const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &)	d4f83f63c828	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::execute(const t_abstract_script_action &, const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &)	d4f83f63c828	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::execute(const t_abstract_script_action &, const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &)	d4f83f63c828	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::execute(const t_script_context_army &) const	76d67a0ed212	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::execute(const t_script_context_global &) const	76d67a0ed212	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::execute(const t_script_context_hero &) const	76d67a0ed212	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::execute(const t_script_context_object &) const	76d67a0ed212	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::execute(const t_script_context_town &) const	76d67a0ed212	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::finish_execute(const t_abstract_script_action &, t_counted_ptr<t_script_action_execution_context>)	50237d70b7bd	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::finish_execute(t_counted_ptr<t_script_action_execution_context>) const	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::flag_for_removal()	2beeb3e2359b	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::get_version()	de70c9934b77	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::pending_removal()	34aa1bbe6bcd	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::read(std::streambuf &, int)	11664b9bcd20	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::reconstruct(std::streambuf &, int)	4c416a18d3da	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::reconstruct_from_map(std::streambuf &)	c0d875c5960a	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::reconstruct_from_map(std::streambuf &, int)	e75bdfe382df	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::t_factory::t_factory(t_script_action_type)	f27cc299359f	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::write(std::streambuf &) const	cccb5c98fe68	h4-combatwin	nothing proposed, nothing found; as in 2002

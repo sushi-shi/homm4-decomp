@@ -104,18 +104,23 @@ void t_fire_ring::execute(t_combat_creature& target)
 	{
 		cast_on(m_caster, *iterator, power, false);
 		if ((*iterator)->has_magic_mirror())
-			m_battlefield.add_action(new t_mirror_spell_action(*iterator, this, power), false);
+		{
+			t_mirror_spell_action* action = new t_mirror_spell_action(*iterator, this, power);
+
+			m_battlefield.add_action(action, false);
+		}
 	}
 
 	t_counted_ptr<t_unsaved_combat_actor> actor;
 	t_cached_ptr<t_combat_actor_model>    model;
+	t_map_point_2d                        center;
+	t_map_point_2d                        offset;
 
 	model = s_fire_ring_cache.get(m_battlefield.get_model_scale());
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_cast_spell, k_direction_northeast);
 
-	int            half_size = actor->get_half_footprint_size();
-	t_map_point_2d center;
-	int            radius;
+	int half_size = actor->get_half_footprint_size();
+	int radius;
 
 	if (m_creature == 0)
 	{
@@ -128,6 +133,8 @@ void t_fire_ring::execute(t_combat_creature& target)
 		radius = m_creature->get_half_footprint_size();
 	}
 	radius += half_size;
+	offset.row = half_size;
+	offset.column = half_size;
 
 	int                                    circumference = (int)(radius * k_pi * 2.0);
 	int                                    count = circumference / actor->get_footprint_size() >> 4;
@@ -142,7 +149,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 		position.row = (int)(sin(angle) * radius);
 		position.column = (int)(cos(angle) * radius);
 		position += center;
-		position -= t_map_point_2d(half_size, half_size);
+		position -= offset;
 		if (m_battlefield.off_map(*actor, position >> 4))
 			continue;
 		m_battlefield.place_object(actor, position);
@@ -247,7 +254,9 @@ t_combat_creature_list t_fire_ring::get_targets(t_map_point_2d const& position, 
 	t_combat_creature_list           targets;
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
-	int                              distance = size * 8 + 48;
+	int                              distance = size * 8;
+
+	distance += 48;
 
 	for (; iterator != end; iterator++)
 	{
@@ -277,7 +286,9 @@ t_combat_creature_list t_fire_ring::get_targets(t_combat_creature* center) const
 VA(0x00715ea0, 0x53)
 t_combat_creature_list t_fire_ring::get_targets(t_map_point_2d const& cell) const
 {
-	return get_targets(get_cell_center(cell), 0, 3);
+	t_map_point_2d position = get_cell_center(cell);
+
+	return get_targets(position, 0, 3);
 }
 
 VA(0x00715f00, 0x150)
@@ -289,7 +300,9 @@ void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_map_point_
 
 	targets.clear();
 
-	int distance = size * 8 + 48;
+	int distance = size * 8;
+
+	distance += 48;
 
 	for (; iterator != end; iterator++)
 	{
@@ -308,7 +321,9 @@ void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_map_point_
 VA(0x00716050, 0x4a)
 void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_map_point_2d const& cell, t_combat_creature_list& targets)
 {
-	get_basic_target_list(battlefield, get_cell_center(cell), 0, 3, targets);
+	t_map_point_2d position = get_cell_center(cell);
+
+	get_basic_target_list(battlefield, position, 0, 3, targets);
 }
 
 VA(0x007160a0, 0x5c)

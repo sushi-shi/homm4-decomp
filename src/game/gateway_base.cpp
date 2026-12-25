@@ -157,50 +157,51 @@ void t_exit_scanner::scan_callback(t_adv_map_point const& trigger_point, t_adv_m
 	{
 		t_army* army = m_map.get_adv_object(*object).get_army();
 
-		if (army == 0)
-			continue;
-		if (m_meet_own_army)
+		if (army != 0)
 		{
-			if (army->get_owner_number() == m_army->get_owner_number())
+			if (m_meet_own_army)
 			{
-				m_point = point;
-				m_blocking_army = army;
-				stop = true;
-				return;
+				if (army->get_owner_number() == m_army->get_owner_number())
+				{
+					m_point = point;
+					m_blocking_army = army;
+					stop = true;
+					return;
+				}
+				if ((m_blocking_army == 0 || m_is_poor_choice) && !same_team(army->get_owner(), m_army->get_owner()))
+				{
+					m_point = point;
+					m_blocking_army = army;
+					m_is_poor_choice = false;
+				}
+				else if (m_blocking_army == 0)
+				{
+					m_point = point;
+					m_blocking_army = army;
+					m_is_poor_choice = true;
+				}
 			}
-			if ((m_blocking_army == 0 || m_is_poor_choice) && !same_team(army->get_owner(), m_army->get_owner()))
+			else
 			{
-				m_point = point;
-				m_blocking_army = army;
-				m_is_poor_choice = false;
-			}
-			else if (m_blocking_army == 0)
-			{
-				m_point = point;
-				m_blocking_army = army;
-				m_is_poor_choice = true;
-			}
-		}
-		else
-		{
-			if (!same_team(army->get_owner(), m_army->get_owner()))
-			{
-				m_point = point;
-				m_blocking_army = army;
-				stop = true;
-				return;
-			}
-			if ((m_blocking_army == 0 || m_is_poor_choice) && army->get_owner_number() == m_army->get_owner_number())
-			{
-				m_point = point;
-				m_blocking_army = army;
-				m_is_poor_choice = false;
-			}
-			else if (m_blocking_army == 0)
-			{
-				m_point = point;
-				m_blocking_army = army;
-				m_is_poor_choice = true;
+				if (!same_team(army->get_owner(), m_army->get_owner()))
+				{
+					m_point = point;
+					m_blocking_army = army;
+					stop = true;
+					return;
+				}
+				if ((m_blocking_army == 0 || m_is_poor_choice) && army->get_owner_number() == m_army->get_owner_number())
+				{
+					m_point = point;
+					m_blocking_army = army;
+					m_is_poor_choice = false;
+				}
+				else if (m_blocking_army == 0)
+				{
+					m_point = point;
+					m_blocking_army = army;
+					m_is_poor_choice = true;
+				}
 			}
 		}
 	}

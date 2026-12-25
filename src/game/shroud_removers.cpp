@@ -183,6 +183,8 @@ void t_magi_hut::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 {
 	if (army == 0 || frame == 0)
 		return;
+	assert(!is_active());
+	assert(!m_is_eye_visible);
 	m_old_position = frame->get_map_window()->get_view_pos();
 	m_old_level = frame->get_map_window()->get_view_level();
 	m_is_first_eye = true;

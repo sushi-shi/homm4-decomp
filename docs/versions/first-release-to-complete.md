@@ -24,8 +24,8 @@ damage, and the wrapping of text in a window (`0x0055B530`, `0x008868A0`). All t
   and use the artifact that makes creatures cheaper when they defend a town.
 - **New:** 7 creatures, 4 abilities of creatures, 16 artifacts, 2 kinds of places on the map, 12 campaigns.
 - **The network game** was written anew.
-- **Old errors stayed.** 35 of the 64 functions that our [list of errors and cut features](../research/dead-code.md) names
-  are the same in the first release.
+- **Old errors stayed.** Of the 64 functions that the first [list of errors](../research/bugs.md) and [cut features](../research/dead-code.md)
+  named, 35 are the same in the first release.
 
 ## Rules of combat
 

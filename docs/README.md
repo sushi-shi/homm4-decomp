@@ -25,7 +25,8 @@ Start with [Quickstart](../README.md#quickstart) and
 
 ## What the code shows about the game
 
-- [Errors, cut features and hidden things](research/dead-code.md), for players
+- [Errors that one can meet](research/bugs.md), for players: what one sees, when, and how to try it
+- [Cut features, hidden things and cheats](research/dead-code.md)
 - [What the archives still remember](research/old-members.md): older texts, sounds and pictures between the present ones
 - [Limits of the engine](engine-limits.md): the most of everything, and what happens above it
 - [What came from Heroes III](research/ancestry.md), and what only looks like it

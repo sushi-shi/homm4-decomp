@@ -509,13 +509,11 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
-	// Evidence: in 2002 it was !is_land(point). In the game four of its callers have the tile in a local; those of
-	// is_land do not.
+	// Evidence: in 2002 it was !is_land(point). This body makes its callers in the game agree; only calculate_ferry_groups wants it
+	// dearer for the inliner (41 to 47 tuples, not 40).
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
-		t_adventure_tile const& tile = get_adv_tile(point);
-
-		return !tile.is_land();
+		return m_tiles.get(point).is_ocean();
 	}
 	bool is_cheater() const
 	{

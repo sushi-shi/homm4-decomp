@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Callable, NamedTuple
 
 from homm4.census.link_order import initializers
-from homm4.compile.cc import BASE
+from homm4.compile.cc import BASE, headers
 from homm4.core import coff, cpp_tokens, tables, tsv, wine
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
@@ -187,9 +187,11 @@ def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
     return [[f"{rva:#x}", f"{sizes[rva]:#x}", symbol.name, "init", "-", "-", "-"] for symbol, rva in pairs]
 
 
-def data_rows(object_: coff.Coff, files: set[Path]) -> list[list[object]]:
+def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[list[object]]:
     """DATA(address) above a variable: the object's symbol with that identifier.
-    A static of a function is called _?s_instance@?1??get@...: the name, then the function's."""
+    A static of a function is called _?s_instance@?1??get@...: the name, then the function's.
+    `files` have functions in the object. Of a header that is only `reached` every inline function may be expanded, and its
+    static is in the object all the same: there the function that the symbol names has to stand above the claim."""
     names, private = defaultdict(set), set()
     for symbol in object_.symbols:
         if symbol.storage in (coff.EXTERNAL, coff.STATIC) and symbol.type != coff.FUNCTION_TYPE:
@@ -199,7 +201,7 @@ def data_rows(object_: coff.Coff, files: set[Path]) -> list[list[object]]:
                 if symbol.storage == coff.STATIC:
                     private.add(symbol.name)
     rows = []
-    for path in sorted(files):
+    for path in sorted(files | reached):
         text = tokens(path)
         for at in text.of("DATA"):
             (_, address), = text.claims(at)[0]
@@ -209,10 +211,10 @@ def data_rows(object_: coff.Coff, files: set[Path]) -> list[list[object]]:
                     break
                 words.append(token)
             found = names.get(words[-1].text, set())
-            if len(found) > 1:              # statics of several functions: the function is the last one named above
+            if len(found) > 1 or path not in files: # statics of functions: the function is the last one named above
                 owners = {match[1]: symbol for symbol in found if (match := re.search(r"\?\?(\w+)@", symbol))}
                 named = [token.text for token in text.items[:at] if token.text in owners]
-                found = {owners[named[-1]]} if named else found
+                found = {owners[named[-1]]} if named else found if path in files else set()
             if len(found) > 1:              # t_traits<t_table>::prefix and t_traits<t_font>::prefix: the names in front of ::
                 classes = [token.text for token in words[:-1] if token.text.startswith("t_")]
                 found = {symbol for symbol in found if all(f"{name}@" in symbol for name in classes)} or found
@@ -255,7 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     if claimed != len(tokens(own).of("VA")):
         raise SystemExit(f"[claims] {own.relative_to(ROOT)} has {len(tokens(own).of('VA'))} VA lines, but only "
                          f"{claimed} stand directly above a function that the object holds")
-    rows += initializer_rows(unit, object_) + data_rows(object_, files)
+    rows += initializer_rows(unit, object_) + data_rows(object_, files, set(headers(own)))
     tsv.write(CLAIMS / f"{unit}.tsv", HEADER, rows)
     return 0
 

@@ -36,6 +36,26 @@ env = "HOMM4_CHT_EXE"
 option = "--cht-exe"
 image_base = 0x400000
 
+# The versions between: evidence for `homm4 mac`, which finds helper functions through a compiler that left their calls standing.
+[inputs.mac-2_2]
+name = "Mac 2.2.2 program (PowerPC)"
+optional = true
+path = "build/orig/mac-2.2/Heroes 4.pef"
+size = 8789817
+sha256 = "767959110bb5e3cc79c4fb97194a26fbdafe4174eae4ab581c7d4d8d6700a575"
+env = "HOMM4_MAC_PEF"
+option = "--mac-pef"
+
+[inputs.us-2_2]
+name = "English 2.2 executable"
+optional = true
+path = "build/orig/us-2.2/heroes4.exe"
+size = 6819840
+sha256 = "1deb844ce08a40373bf35a68cf03ac434062bd4dc5f083326bbdbf8a740370dd"
+env = "HOMM4_US22_EXE"
+option = "--us-2.2-exe"
+image_base = 0x400000
+
 # --------------------------------------------------------------- toolchain
 # scripts/create-toolchain-release.nix fetches the media and assembles one tree
 # for each compiler. config/units.toml chooses a compiler by its name here.

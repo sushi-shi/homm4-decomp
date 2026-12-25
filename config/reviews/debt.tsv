@@ -350,7 +350,6 @@ compiler expansion	include/game/counted_ptr.h	*	The code is the same with that o
 bare block	src/game/adventure_frame.cpp	{	The size has a place in the frame that a variable of the outer block never gets; the first message is destroyed before the map is written.
 device for the inliner	src/game/adv_temple.cpp	bool*has_unaffected*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/teleport_ability.cpp	t_battlefield&*battlefield*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*caster.belongs_to_defender();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/seminary_window.cpp	t_skill*skill;	Nobody reads it, but the debug build of 2002 constructs it, and with it the function is exact with both compilers.
 device for the inliner	src/game/army_info_window.cpp	int*bonus*=*0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/mage_guild_window.cpp	t_town_type*town_type*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.

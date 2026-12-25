@@ -59,6 +59,16 @@ std::string abbreviate_number(int number, int max_length)
 
 `DATA(address)` stands above its variable.
 
+Some texts of the program have the line of the source in them, the names of the timers above all. `#line N` gives it, directly
+above the statement that asks for it. Nothing stands between the two, no comment and no assert, or the number is another one:
+
+```cpp
+#line 501
+	PROFILE_BLOCK("mark enemies");
+```
+
+`homm4 claim-comments` looks at that too.
+
 ## Comments
 
 - `//` only, and at most 100 columns. `homm4 claim-comments` counts what is wider and `--fix` wraps it; drawings and tables keep

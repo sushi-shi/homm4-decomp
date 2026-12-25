@@ -23,8 +23,8 @@
                                      many of the places have the length and the calls of 2002 (there they were written out)
   None of these compiles more than the units that a target means; the other debug objects are those of the main branch.
 
-    src/ include/ --trees--> build/trees/ --\
-    config/inlines/*.tsv ---------------------+--> build/inlines.bin (rows, forms, uses) --> text
+    src/ include/ --trees--> build/shared/trees/ --\
+    config/inlines/*.tsv --------------------------+--> build/inlines.bin (rows, forms, uses) --> text
     the debug objects, symbols/shapes.tsv --calls.py--> the places of each function --/
     config/inlines/lost.tsv         what became of the inline functions that 2002 has first in a unit and ours lacked
     config/inlines/read/FILE.tsv    the ledger, one table for each source and header; a function that changed counts as not read

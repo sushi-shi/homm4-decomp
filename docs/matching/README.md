@@ -523,9 +523,13 @@ when `homm4 order` says `read order` for a member of a template, first ask where
 - **A constructor or destructor written outside of its class** is an ordinary function. It is compiled where it stands and
   brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
   `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example.
-- **A static function** is compiled in front of its first user if it is defined there, and the game nearly always does so. Of the 52
-  static functions that have a string of their own, and a caller that has one too, 49 stand above the caller and 3 below it
-  (`army_dialog_base`, `artifact_properties`, `adv_temple`).
+- **A static function** is compiled once compiled code refers to it. So its code stands behind its first user, wherever it is
+  defined, and its address does not tell where that is. Its strings and real numbers do: they are written while the source is
+  read. Of the 52 static functions that have one of their own, and a caller that has one too, 49 are defined above the caller
+  and 3 below it (`army_dialog_base`, `artifact_properties`, `adv_temple`). So do not turn helpers round to stand below their users.
+- **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In
+  `adventure_frame` `function_2_handler` in front of `function_3_handler` showed that the helpers of the skill cheat are defined
+  above `learn_skill_cheat`, although their code stands behind it.
 - **A registration** (`_$E...`) stands where its object is defined: mostly behind the last function of its class, not at the
   end of the unit.
 

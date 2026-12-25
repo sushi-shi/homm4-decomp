@@ -16,7 +16,7 @@
 #include "va.h"
 
 DATA(0x00abdd28)
-extern t_external_string const k_text_and("and.dialog");
+t_external_string const k_text_and("and.dialog");
 DATA(0x00abdd10)
 static t_external_string const k_text_the("the.dialog");
 

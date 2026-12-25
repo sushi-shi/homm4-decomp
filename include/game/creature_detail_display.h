@@ -20,6 +20,7 @@ class t_luck_icon_window;
 class t_morale_icon_window;
 
 extern t_external_string const k_text_hero_level; // with %level and %class_name
+extern t_external_string const k_text_movement;
 
 class t_creature_detail_display
 {

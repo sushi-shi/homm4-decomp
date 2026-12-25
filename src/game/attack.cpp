@@ -9,6 +9,8 @@
 #include "combat_creature.h"
 #include "combat_spell.h"
 #include "combat_spell_registration.h"
+#include "creature_stack.h"
+#include "damage_type.h"
 #include "delay_effect.h"
 #include "get_artifact_damage_modifier.h"
 #include "handler.h"

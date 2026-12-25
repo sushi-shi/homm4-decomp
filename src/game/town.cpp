@@ -1436,7 +1436,7 @@ VA(0x008961a0, 0x20f)
 void t_town::check_bonus_buildings(t_army* army, t_window* window, bool visit_garrison)
 {
 	if (get_map() != 0 && get_map()->get_map_window() != 0 && get_map()->get_map_window()->get_frame() != 0
-	    && get_map()->get_map_window()->get_frame()->get_replay_map() != 0)
+	    && !get_map()->get_map_window()->get_frame()->can_act())
 		return;
 	if (army != 0)
 	{
@@ -1880,6 +1880,8 @@ int t_town::get_growth(t_town_building building) const
 }
 
 // Dead in retail (never called).
+//
+// Evidence: size and calls of 2002, but which of has(), is_legal() and can_build() it asks does not show there: has() is our reading.
 int t_town::get_growth(t_creature_type creature) const
 {
 	t_creature_traits const& traits = get_traits(creature);

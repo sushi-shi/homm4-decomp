@@ -41,6 +41,9 @@
 DATA(0x00ac1400)
 extern t_external_string const k_player_income_text("player_income.text");
 
+static int const k_replay_shroud_block_size = 2000;
+static int const k_replay_terrain_block_size = 8000;
+
 // What a player starts with: the first table for the players, the second for the computer.
 DATA(0x0098e9e8)
 static int const k_initial_budget[2][k_difficulty_count][k_material_count] =
@@ -76,8 +79,8 @@ VA(0x007df650, 0x22d)
 t_player::t_player(t_adventure_map* map)
 	: m_map(map),
 	  m_is_computer(false),
-	  m_replay_shroud(2000),
-	  m_replay_terrain(8000),
+	  m_replay_shroud(k_replay_shroud_block_size),
+	  m_replay_terrain(k_replay_terrain_block_size),
 	  m_team(0)
 {
 	common_construct();
@@ -87,8 +90,8 @@ VA(0x007dfb10, 0x235)
 t_player::t_player(t_adventure_map* map, bool is_computer, int team)
 	: m_map(map),
 	  m_is_computer(is_computer),
-	  m_replay_shroud(2000),
-	  m_replay_terrain(8000),
+	  m_replay_shroud(k_replay_shroud_block_size),
+	  m_replay_terrain(k_replay_terrain_block_size),
 	  m_team(team)
 {
 	common_construct();
@@ -679,7 +682,8 @@ bool t_player::write(std::streambuf& stream) const
 }
 
 // Evidence: up to version 9 the debug build has the same calls and sizes. The Mac version (0x406420) tests in the same order.
-// The `else` in front of the test for the name is chosen, not proven: the compiler counts two steps more than without it.
+// The `else` in front of the test for the name is chosen, not proven: the code of Complete speaks for it, the
+// Chinese edition and 2002 fit both.
 VA(0x007e2600, 0x63d)
 bool t_player::read(std::streambuf& stream, int map_version)
 {

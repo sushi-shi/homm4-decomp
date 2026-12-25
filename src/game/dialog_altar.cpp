@@ -2,6 +2,7 @@
 
 #include "dialog_altar.h"
 
+#include "adv_altar.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
@@ -25,9 +26,6 @@
 #include "text_window.h"
 
 #include "va.h"
-
-
-t_skill_type hero_can_learn_more_skill(t_skill_type primary_skill, t_hero const* hero);
 
 t_bitmap_group_cache k_altars_bitmaps("dialog.altars");
 

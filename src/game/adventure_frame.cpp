@@ -3556,14 +3556,17 @@ std::string t_adventure_frame::get_cannot_act_text() const
 	return "";
 }
 
+// Evidence: the registers of the destructor, which has it inline, ask for the reference to the
+// traits.
 VA(0x004bbc10, 0x3d)
 void disable_newer_creature_cheats()
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		t_creature_type type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+		t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+		t_creature_traits const& traits = get_traits(type);
 
-		if (get_traits(type).expansion > get_installed_expansion())
+		if (traits.expansion > get_installed_expansion())
 			enable_menu_item(k_creature_cheats[i][0], false);
 	}
 }
@@ -5275,19 +5278,22 @@ void t_adventure_frame::evaluate_victory_condition()
 		{
 			t_player& player = m_map->get_player(i);
 
-			if (player.is_eliminated())
-				continue;
-			if (player.has_lost())
+			bool is_out = player.is_eliminated();
+
+			if (!is_out)
 			{
-				player.eliminate();
-				continue;
+				if (player.has_lost())
+					player.eliminate();
+				else
+				{
+					live_count++;
+					winner = i;
+					if (team == -1)
+						team = player.get_team();
+					else if (team != player.get_team())
+						return;
+				}
 			}
-			live_count++;
-			winner = i;
-			if (team == -1)
-				team = player.get_team();
-			else if (team != player.get_team())
-				return;
 		}
 		if (live_count == 0)
 			game_over(k_game_over_lost, -1, true);
@@ -5442,7 +5448,7 @@ void t_adventure_frame::evaluate_victory_condition()
 				if (live_count == 1)
 				{
 					if (!m_map->is_network())
-						game_over(k_game_over_won, get_map()->get_current_player().get_team(), true);
+						game_over(k_game_over_won, m_map->get_current_player().get_team(), true);
 					else
 						game_over(m_map->get_current_player().get_team() == team ? k_game_over_won : k_game_over_lost, team, true);
 					return;
@@ -5469,7 +5475,9 @@ void t_adventure_frame::evaluate_victory_condition()
 			}
 			else if (m_map->get_winning_team() != -1)
 			{
-				if (m_map->which_team_owns_all_towns() == -1)
+				int owner = m_map->which_team_owns_all_towns();
+
+				if (owner == -1)
 				{
 					if (m_map->get_local_player().get_team() == m_map->get_winning_team())
 						ok_dialog(k_text_victory_terminated, false);

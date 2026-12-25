@@ -505,6 +505,7 @@ rva	name	reason
 0x14670	?insert@?$vector@PAVt_map_renderer@@V?$allocator@PAVt_map_renderer@@@std@@@std@@QAEXPAPAVt_map_renderer@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@PAVt_mini_map_renderer@@V?$allocator@PAVt_mini_map_renderer@@@std@@@std@@QAEXPAPAVt_mini_map_renderer@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@PAVt_pixel_mask_viewer@@V?$allocator@PAVt_pixel_mask_viewer@@@std@@@std@@QAEXPAPAVt_pixel_mask_viewer@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
+0x14670	?insert@?$vector@PAVt_stationary_adventure_object@@V?$allocator@PAVt_stationary_adventure_object@@@std@@@std@@QAEXPAPAVt_stationary_adventure_object@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@PAVt_stationary_combat_object@@V?$allocator@PAVt_stationary_combat_object@@@std@@@std@@QAEXPAPAVt_stationary_combat_object@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@PAVt_text_window@@V?$allocator@PAVt_text_window@@@std@@@std@@QAEXPAPAVt_text_window@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in -
 0x14670	?insert@?$vector@PAVt_toggle_button@@V?$allocator@PAVt_toggle_button@@@std@@@std@@QAEXPAPAVt_toggle_button@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
@@ -838,6 +839,7 @@ rva	name	reason
 0x2e870	??1?$vector@PAVt_creature_stack@@V?$allocator@PAVt_creature_stack@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@PAVt_list_viewer@@V?$allocator@PAVt_list_viewer@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
+0x2e870	??1?$vector@PAVt_stationary_adventure_object@@V?$allocator@PAVt_stationary_adventure_object@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@PAVt_stationary_combat_object@@V?$allocator@PAVt_stationary_combat_object@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@PAVt_text_window@@V?$allocator@PAVt_text_window@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@PAVt_toggle_button@@V?$allocator@PAVt_toggle_button@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder

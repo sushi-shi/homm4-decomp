@@ -4,8 +4,6 @@
 #ifndef TILE_COLOR_MAP_H
 #define TILE_COLOR_MAP_H
 
-#include <vector>
-
 #include "counted_object.h"
 #include "isometric_map.h"
 
@@ -21,8 +19,5 @@ public:
 private:
 	int m_max_color;
 };
-
-// Makes so many colors that are easy to tell apart.
-void build_tile_color_table(int count, std::vector<unsigned short>& colors);
 
 #endif

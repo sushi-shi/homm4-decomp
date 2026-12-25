@@ -147,7 +147,7 @@ DATA(0x00abd770) extern t_external_string const k_text_storm_intro_movie("storm 
 DATA(0x00abd758) extern t_external_string const k_text_wow_intro_movie("wow intro movie");
 DATA(0x00abd740) static t_external_string const k_text_missing_components("missing_components");
 DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
-DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // not used
+DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // Dead in retail (never used)
 
 // Not exact: the original costs 86 to 100 tuples more, or has three calls less after the first text cache.
 VA(0x0073ce40, 0x10ab)

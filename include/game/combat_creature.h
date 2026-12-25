@@ -358,7 +358,10 @@ public:
 	{
 		return m_ai_retaliation_weight_reduction[ranged];
 	}
-	t_counted_ptr<t_spell_effect_window> get_spell_animation() const;
+	t_counted_ptr<t_spell_effect_window> get_spell_animation() const
+	{
+		return m_spell_animation;
+	}
 	int                                  get_spell_chance(t_combat_creature const& target, t_spell spell) const;
 	int                                  get_spell_damage(t_combat_creature const& target, t_spell spell) const;
 	int                                  get_spell_damage(t_combat_creature const& target, t_spell spell, int power) const;
@@ -570,7 +573,11 @@ public:
 		m_is_selected = selected;
 	}
 	void                           set_selection_shadow(bool enabled);
-	void                           set_spell_animation(t_counted_ptr<t_spell_effect_window> window);
+	void set_spell_animation(t_counted_ptr<t_spell_effect_window> window)
+	{
+		m_spell_animation = window;
+		change_active_spell_effect();
+	}
 	void                           set_underlay(bool underlay);
 	void                           set_wait_animation();
 	void                           set_waiting(bool waiting)

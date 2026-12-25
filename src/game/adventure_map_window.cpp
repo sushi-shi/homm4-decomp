@@ -146,6 +146,8 @@ void t_adventure_map_window::left_button_down(t_mouse_event const& event)
 	}
 }
 
+// Retail bug: the end of a drag counts as a click, too. The army gets a way to that cell, or a
+// spell that waits for its target is cast there or put away.
 VA(0x004f5c80, 0x3d3)
 void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 {

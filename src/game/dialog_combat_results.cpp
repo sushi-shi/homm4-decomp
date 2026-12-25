@@ -384,6 +384,8 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	}
 	if (m_in_town)
 	{
+		// The film shows what becomes of the town, not of the player: a beaten attacker sees the
+		// defense, too, and so do both if nobody is left.
 		if (attacker_won(m_result))
 			cinematic = k_cinematic_capture_town;
 		else

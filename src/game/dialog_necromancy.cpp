@@ -255,7 +255,7 @@ void receive_necromancy_results(t_window* window, t_adventure_map* map, std::str
 		if (get<bool>(stream))
 		{
 			healer = new t_hero;
-			resurrected = new t_creature_array_wrapper(map, player_number, 1000);
+			resurrected = new t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement);
 			if (!healer->read(stream) || !resurrected->read(stream))
 				return;
 			dialog->set_resurrection(healer.get(), *resurrected);
@@ -263,7 +263,7 @@ void receive_necromancy_results(t_window* window, t_adventure_map* map, std::str
 		if (get<bool>(stream))
 		{
 			necromancer = new t_hero;
-			undead = new t_creature_array_wrapper(map, player_number, 1000);
+			undead = new t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement);
 			if (!necromancer->read(stream) || !undead->read(stream))
 				return;
 			dialog->set_necromancy(necromancer.get(), &(*undead)[0]);

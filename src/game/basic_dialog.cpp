@@ -49,7 +49,7 @@ DATA(0x00aa0d28)
 extern t_bitmap_group_cache const k_frame_52("button.frame_52");
 
 DATA(0x00aa0d20)
-extern t_bitmap_group_cache const k_spell_frames("icons.spell_frames");
+extern t_bitmap_group_cache const k_spell_frames("icons.spell_frames"); // Dead in retail (never read)
 
 VA(0x00558050, 0x190)
 t_basic_dialog::t_basic_dialog(t_window* parent)

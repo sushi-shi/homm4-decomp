@@ -119,6 +119,7 @@ t_window* t_button::get_child(t_screen_point point, bool even_if_hidden)
 	return this;
 }
 
+// A button that is hidden still hears its key, unless a window around it is hidden, too.
 VA(0x005a0c00, 0x196)
 bool t_button::key_down(t_key_event event)
 {

@@ -49,7 +49,7 @@ namespace
 	}
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 std::vector<unsigned int> t_string_table::create_index_vector(t_table const& table)
 {
 	std::vector<unsigned int> result;
@@ -66,7 +66,7 @@ std::vector<unsigned int> t_string_table::create_index_vector(t_table const& tab
 	return result;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_string_table::t_string_table(t_string_table const& other)
 	: m_table(other.m_table), m_index(other.m_index)
 {
@@ -95,7 +95,7 @@ t_string_table::t_string_table(t_string_table const& other, std::string const& s
 	create_index_vector(m_table).swap(m_index);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 unsigned int const* t_string_table::do_find(std::string const& key) const
 {
 	std::vector<unsigned int>::const_iterator position
@@ -106,7 +106,7 @@ unsigned int const* t_string_table::do_find(std::string const& key) const
 	return position;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_string_table::import(t_table const& table)
 {
 	t_table new_table = table;
@@ -161,7 +161,7 @@ bool t_string_table::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_string_table::write(std::streambuf& stream) const
 {
 	if (!m_table.write(stream))
@@ -181,7 +181,7 @@ bool t_string_table::write(std::streambuf& stream) const
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_string_table& t_string_table::operator=(t_string_table const& other)
 {
 	t_string_table copy = other;

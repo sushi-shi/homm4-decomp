@@ -162,7 +162,7 @@ void t_dialog_full_army::create_full_army_window()
 	t_screen_rect  rect = m_bitmaps->find("garrison_rings")->get_rect();
 
 	position = rect.top_left();
-	position.y += 72;
+	position.y += 72; // the other creatures stand above it
 	m_army_window = new t_creature_array_window(position, m_army, t_creature_array_window::k_layout_lower, 0, this,
 	                                            m_frame, true);
 	m_army_window->set_split_can_be_interrupted(false);
@@ -365,8 +365,10 @@ void receive_full_army(t_adventure_frame* frame, t_adventure_map* map, t_network
 	{
 		int player_number = map->get_local_player_number();
 
-		t_counted_ptr<t_creature_array_wrapper> army = new t_creature_array_wrapper(map, player_number, 1000);
-		t_counted_ptr<t_creature_array_wrapper> creatures = new t_creature_array_wrapper(map, player_number, 1000);
+		t_counted_ptr<t_creature_array_wrapper> army
+			= new t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement);
+		t_counted_ptr<t_creature_array_wrapper> creatures
+			= new t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement);
 		bool                                    can_create = get<bool>(*message);
 
 		if (!army->read(*message) || !creatures->read(*message))

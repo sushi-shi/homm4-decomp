@@ -436,8 +436,9 @@ bool is_hero_portrait_available(int portrait_id)
 }
 
 // Evidence: in initialize_available_portraits the registers behind the comparison show that it is
-// an expanded function and not a direct call. Its name and place are ours: it may be an overload of
-// string_insensitive_compare for two char pointers.
+// an expanded function of the two names and not a direct call. Its name, its result (a bool that is
+// true for equal names gives the same code) and its place are ours: it may be an overload of
+// string_insensitive_compare for two char pointers. The Mac version (0x549740) calls stricmp there.
 inline int compare_names(char const* left, char const* right)
 {
 	return _strcmpi(left, right);
@@ -461,7 +462,7 @@ void initialize_available_portraits()
 			{
 				if (compare_names(k_gathering_storm_portraits[i], k_portraits[j].name) == 0)
 				{
-					g_available_portraits[j] = false;
+					g_available_portraits.reset(j);
 					break;
 				}
 			}
@@ -475,7 +476,7 @@ void initialize_available_portraits()
 			{
 				if (compare_names(k_winds_of_war_portraits[i], k_portraits[j].name) == 0)
 				{
-					g_available_portraits[j] = false;
+					g_available_portraits.reset(j);
 					break;
 				}
 			}

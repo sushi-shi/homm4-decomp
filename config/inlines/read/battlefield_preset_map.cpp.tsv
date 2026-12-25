@@ -1,5 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+t_alpha_iterator::t_alpha_iterator(const t_bitmap_layer_24 &, t_screen_rect)	5a77320b10fd	equal to 2002, 19 calls
 t_battlefield_preset_map::initialize_backdrop(const t_bitmap_layer_24 &)	04e90f5742ed	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_battlefield_preset_map::read(std::streambuf &)	8317d709fe74	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_battlefield_preset_map::t_battlefield_preset_map()	ff3264938309	read whole; the calls lie where 2002 has them, nothing of the database fits

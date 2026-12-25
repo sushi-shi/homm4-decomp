@@ -218,7 +218,7 @@ t_battlefield::preload_flinch(t_combat_creature &)	55f7487af907	end_combat: crea
 t_battlefield::preload_flinch(t_combat_creature &, t_direction)	b83eb374229f	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::raw_cell_hit_test(const t_point_2d<t_rational<int> > &, t_map_point_2d &) const	86b0baf49aea	2002 turns is_left behind the new distance: compiled so, one byte changes sides (5a 3c, 2002 5b 3b); Complete turns it in front (behind it 97.53); before: 2002 flips is_left behind the distance; not exact here, stays
 t_battlefield::read(std::streambuf &, t_combat_context *)	dc04b99194f4	compiled without the later versions, the test of the object, with the reader made behind the version and one number kept that Complete skips: equal; `count` has no initial value in 2002, with that a call changes here; the types of the numbers are those of the Mac program; before: compiled without the later versions, the test of the object, with the reader made behind the version and one number kept that Complete skips: equal; `count` has no initial value in 2002, with that a call changes here
-t_battlefield::remote_action_started(unsigned int)	4e7b82d986a2	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::remote_action_started(unsigned long)	4e7b82d986a2	the number of the action is an unsigned long, as in the Mac program; before: end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::remove(t_combat_creature *)	6b4391736fa3	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::remove_creature_label(t_abstract_combat_object *)	add95d3c3164	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::remove_drift_window(t_window *)	b246ac1f8740	end_combat: creature outside of the loops, armies and players as locals
@@ -285,8 +285,6 @@ t_battlefield::use_town_gate()	2965b93c82c2	compiled without the virtual get_con
 t_battlefield::wait_action()	8084cece30f5	Complete's own: m_action_is_announced = false; compiled so: equal
 t_battlefield::write(std::streambuf &) const	dbb7aa664ebf	compiled without the test for objects that are not stored, the second number and what follows the castle's objects: equal; the types of the numbers are those of the Mac program; the 6 bytes less in front of the two sizes are places of the frame, with and without the type at put; before: compiled without the test for objects that are not stored, the second number and what follows the castle's objects: equal
 t_battlefield::~t_battlefield()	99586e28834c	Complete has six members with destructors more (6 times 12h bytes), all other calls at their distances; compiled, clear() is equal without m_shading_creature
-t_combat_creature::get_spell_animation() const	827fe85f1838	end_combat: creature outside of the loops, armies and players as locals
-t_combat_creature::set_spell_animation(t_counted_ptr<t_spell_effect_window>)	cc9b0ae6e3df	end_combat: creature outside of the loops, armies and players as locals
 touches_gate(t_battlefield &, const t_map_point_2d &, const t_combat_footprint &)	1b673ed38f14	end_combat: creature outside of the loops, armies and players as locals
 write_cell_map(std::streambuf &, const t_isometric_map<t_battlefield_cell> &)	c3071f5d69bb	compiled without the version: equal
 write_vertex_map(std::streambuf &, const t_isometric_vertex_map<t_battlefield_cell_vertex> &)	1d11613ca8a6	end_combat: creature outside of the loops, armies and players as locals

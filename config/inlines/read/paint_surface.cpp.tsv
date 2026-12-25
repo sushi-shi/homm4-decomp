@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_paint_surface::draw_direct(const t_screen_point &, const t_dib_section<unsigned short> &, const t_screen_rect &)	0897037f83da	compiled with an early return for width <= 0 || height <= 0: equal; the game does not agree with it (99.69), so Complete changed it
+t_paint_surface::draw_direct(const t_screen_point &, const t_dib_section<unsigned short> &, const t_screen_rect &)	cb0deb676607	equal to 2002: return for width <= 0 || height <= 0, and an else for the rest; without the else the locals have other places in Complete; before: compiled with an early return for width <= 0 || height <= 0: equal; the game does not agree with it (99.69), so Complete changed it

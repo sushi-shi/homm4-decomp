@@ -13,7 +13,7 @@
 #include "skill_properties.h"
 #include "streambuf_operators.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 #include "va.h"
 
@@ -60,6 +60,7 @@ void send_learned_spells(t_player* player, t_hero* hero, t_skill const& skill, s
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -81,5 +82,6 @@ void receive_learned_spells(t_window* window, std::streambuf& stream)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

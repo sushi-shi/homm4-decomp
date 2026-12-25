@@ -35,7 +35,7 @@
 #include "va.h"
 
 #include <algorithm>
-#include <iostream>
+#include "debug_message.h"
 #include <limits>
 #include <string.h>
 
@@ -1408,6 +1408,7 @@ void t_player::net_send_funds()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -1423,6 +1424,7 @@ void receive_player_funds(t_adventure_frame* frame, t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 

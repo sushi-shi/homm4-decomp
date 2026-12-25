@@ -62,7 +62,7 @@ public:
 	}
 	t_screen_rect get_rect(char const* text) const
 	{
-		return t_screen_rect(0, 0, get_width(text), get_height());
+		return t_screen_rect(0, 0, get_width(text), m_height);
 	}
 	int  get_width(char const* text) const;
 	int  get_wrapped_height(char const* text, int width) const;

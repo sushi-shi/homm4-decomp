@@ -30,7 +30,7 @@
 
 #include "va.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 DATA(0x00ab8060)
 static t_button_cache k_frame("button.frame_44");
@@ -365,6 +365,7 @@ bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& 
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		return false;
 	}
 	return true;
@@ -415,5 +416,6 @@ void receive_booty(t_adventure_frame* frame, t_adventure_map* map, t_network_mes
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

@@ -155,6 +155,8 @@ t_screen_rect t_bink_wrapper::get_bink_rect() const
 	return result;
 }
 
+// Retail bug: a film that is played once ends two pictures early. Bink counts from 1, and FrameNum
+// is the picture that comes next, so the last two are never decoded.
 VA(0x0058d970, 0x8b)
 void t_bink_wrapper::step_bink()
 {

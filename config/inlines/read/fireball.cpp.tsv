@@ -22,7 +22,7 @@ name	hash	note
 -::t_cloud_of_despair::show_impact(t_map_point_2d, bool)	fae0772e475a	equal to 2002
 -::t_cloud_of_despair::t_cloud_of_despair(t_battlefield &, t_spell)	b4f911769096	equal to 2002
 -::t_fireball_releaser::add(const t_map_point_2d &)	45835da0e62b	equal to 2002
--::t_fireball_releaser::compute_origin(const t_map_point_3d &, const t_map_point_3d &) const	dbaf96e2e318	t_map_point_3d sum(0, 0, 0) put in; open are the 3 bytes in front of `cell >> 4`; the 4 in front of `sum += step` follow from them, they make the jump over the loop a long one
+-::t_fireball_releaser::compute_origin(const t_map_point_3d &, const t_map_point_3d &) const	dbaf96e2e318	t_map_point_3d sum(0, 0, 0) put in; open are the 3 bytes in front of `cell >> 4`; the 4 in front of `sum += step` follow from them, they make the jump over the loop a long one. Other names for cell and point, or one local more, do not bring them
 -::t_fireball_releaser::on_idle()	a6786ad9b718	equal to 2002
 -::t_fireball_releaser::set(t_armageddon *)	aa1d8aac2f1d	equal to 2002
 -::t_fireball_releaser::start()	ff60987b22ca	equal to 2002

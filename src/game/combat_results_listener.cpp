@@ -45,8 +45,9 @@ void t_combat_results_listener::wait_for_results()
 	}
 }
 
-// The attacker wins, and all that the defender has is lost.
-inline void t_combat_results_listener::set_default_results()
+// The defender, whose computer had the combat, is gone: the attacker wins, and all that the
+// defender has is lost.
+void t_combat_results_listener::set_default_results()
 {
 	if (m_results_applied)
 		return;

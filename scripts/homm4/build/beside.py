@@ -169,6 +169,7 @@ class Beside:
             self.names[rva] = {("-", f"__imp__{name}")}
         for rva, name in import_names(self.theirs):
             self.names[rva] = {("-", name)}
+        self.descriptors = {descriptor for descriptor, *_ in self.theirs.import_tables()}
         self.slots |= {lookup: (dll, name) for _, dll, entries in self.theirs.import_tables() for lookup, _, name, _ in entries}
         self.size = {function.rva: function.size for function in tables.functions()}
         self.starts, self.absolute = sorted(self.size), tables.relocs()
@@ -297,25 +298,28 @@ class Beside:
     def data(self, rva: int, here: int, a: bytes, b: bytes) -> tuple[int, Fields]:
         """The equal bytes. Where no object of ours says it, two different numbers that are addresses on both sides are a field."""
         fields, equal, sites = [], sum(a[at] == b[at] for at in range(len(a) & ~3, len(a))), self.mine.fields(here, len(a))
+        bases = (0, 0) if rva in self.descriptors else (self.theirs.base, self.ours.base)       # the loader adds the base to these
         for at in range(0, len(a) - 3, 4):
             (one,), (other,) = struct.unpack_from("<I", a, at), struct.unpack_from("<I", b, at)
-            if self.theirs.base + 0x1000 <= one < self.theirs.base + self.theirs.end and \
-                    self.ours.base + 0x1000 <= other < self.ours.base + self.ours.end and (
-                    at in sites if sites is not None else one != other or self.has_place(one - self.theirs.base)):
-                fields.append((one - self.theirs.base, other - self.ours.base))
+            place, ours = one - bases[0], other - bases[1]
+            if 0x1000 <= place < self.theirs.end and 0x1000 <= ours < self.ours.end and (
+                    at in sites if sites is not None else one != other or self.has_place(place)):
+                fields.append((place, ours))
                 equal += 4
             else:
                 equal += sum(a[at + n] == b[at + n] for n in range(4))
         return equal, fields
 
     def same_addresses(self, rva: int, here: int, size: int) -> Fields:
-        """Equal numbers that may be addresses, in data that no object of ours explains: they lead on, but `data` does not judge them."""
+        """Equal numbers that may be addresses, in data that no object of ours explains: they lead on, but `data` does not judge them.
+        Inside a section of an object only what has a name counts: the two short numbers 158 and 167 are no address 0xa7009e."""
         if self.theirs.in_text(rva) or self.mine.fields(here, size) is not None:
             return []
         a, b = self.theirs.read(rva, size & ~3), self.ours.read(here, size & ~3)
         numbers = (one - self.theirs.base for (one,), (other,) in zip(struct.iter_unpack("<I", a), struct.iter_unpack("<I", b))
                    if one == other)
-        return [(number, number) for number in numbers if 0x1000 <= number < min(self.theirs.end, self.ours.end)]
+        return [(number, number) for number in numbers if 0x1000 <= number < min(self.theirs.end, self.ours.end)
+                and (number in self.mine.names or self.mine.fields(number, 1) is None)]
 
     def has_place(self, rva: int) -> bool:
         return rva in self.known or rva in self.place

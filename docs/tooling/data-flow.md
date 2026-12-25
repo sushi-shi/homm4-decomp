@@ -103,6 +103,11 @@ the link is left out where it no longer fits the program, and more is unknown th
                                                                                           +--> link-diff --write -----> link_state.tsv
 ```
 
+`homm4 link-diff --causes` gives every byte that `--beside` does not find equal exactly one cause, and lists what is a mistake of ours:
+other contents, another length, a field that means something else. The rest is the choice among equal functions, the order of type
+information, or a thing without a name. It also counts what stands out of order, and names the exact functions whose cleanups do
+(`homm4.build.causes`). It reads the same files as `--beside` and `build/gen/funclets.tsv`.
+
 `homm4 link-diff --merged` lists the functions that LINK made one in the original and not in ours, or the other way round. It pairs
 the two images by the slots of their virtual tables, which also name the adjustors. LINK merges only functions whose checksums are
 equal ([the rule](../matching/README.md#what-the-choice-among-equal-functions-says)), so it says what the compiler put into each.

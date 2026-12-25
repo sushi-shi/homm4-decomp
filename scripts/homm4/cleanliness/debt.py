@@ -5,6 +5,7 @@
   homm4 debt --kept KIND[:DETAIL]    the places that a row of config/reviews/debt.tsv keeps, with its reason
   homm4 debt --stale                 the rows of that table that keep nothing any more
   homm4 debt --files                 the files with the most of it
+  homm4 debt --unread                the files that nobody has read whole, by config/reviews/files.tsv; the last line counts them
   homm4 debt --against FILE          the table beside one saved with --save FILE; --json prints it as JSON
   homm4 debt --write-readme          the table into docs/todos/reconstruction_debt.md
 
@@ -12,7 +13,7 @@ A count is a list to read, not a number of errors: a cast can be right, and a co
 had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
 detail as well, as in --sites. What moves the inliner in a function that is flagged or has a chosen form is kept by that comment.
 
-    build/shared/debt/ (scan.py), the texts, config/retail  -->  this table, docs/todos/reconstruction_debt.md
+    build/shared/debt/ (scan.py), the texts, config/retail, docs/cleanup/levers.md  -->  this table, docs/todos/reconstruction_debt.md
 """
 from __future__ import annotations
 
@@ -31,6 +32,7 @@ from homm4.core import tables, tsv
 from homm4.core.project import ROOT
 
 REVIEWS = ROOT / "config/reviews/debt.tsv"
+READ = ROOT / "config/reviews/files.tsv"
 PAGE = ROOT / "docs/todos/reconstruction_debt.md"
 #: Kind -> what it means. The order is that of the table.
 KINDS = {
@@ -93,7 +95,7 @@ def comments(name: str, text: str, sites: dict[str, list]) -> None:
             for number, line in enumerate(block, start + 1):
                 if ADDRESS.search(line) and not evidence:
                     sites["address in a comment"].append(("", name, number, line))
-                if SCORE.search(line) and not levers.FLAG.search(line):
+                if SCORE.search(levers.FLAG.sub("", line)):
                     sites["score in a comment"].append(("in evidence" if evidence else "", name, number, line))
         at = max(at, start + 1)
     for number, line in enumerate(lines, 1):
@@ -367,6 +369,18 @@ def page(sites: dict[str, list], kept: dict[str, list]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def unread() -> int:
+    """Print the sources and headers without a row in files.tsv. A row whose file is gone is an error."""
+    files = {str(path.relative_to(ROOT)) for path in scan.texts()}
+    rows = [row["file"] for row in tsv.read(READ)]
+    if wrong := sorted({file for file in rows if file not in files or rows.count(file) > 1}):
+        raise SystemExit(f"[debt] {READ.relative_to(ROOT)}: no such file, or two rows: {', '.join(wrong)}")
+    print("\n".join(sorted(files - set(rows))))
+    print("[debt] read whole: " + ", ".join(f"{sum(file.endswith(kind) for file in rows)} of {sum(file.endswith(kind) for file in files)} {what}"
+                                            for kind, what in ((".cpp", "sources"), (".h", "headers"))))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 debt", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*")
@@ -374,6 +388,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--kept", action="append", metavar="KIND[:DETAIL]")
     parser.add_argument("--stale", action="store_true")
     parser.add_argument("--files", action="store_true")
+    parser.add_argument("--unread", action="store_true")
     parser.add_argument("--errors", action="store_true", help="what clang could not read")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--save", type=Path)
@@ -382,6 +397,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if strangers := set(args.unit) - set(scan.units()):
         raise SystemExit(f"[debt] no source of the game: {', '.join(sorted(strangers))}")
+    if args.unread:
+        return unread()
     # What stands in two files shows only when both are read, so every unit is; the named ones choose the files.
     sites, errors = measure(list(scan.units()))
     kept, spent = reviewed(sites)

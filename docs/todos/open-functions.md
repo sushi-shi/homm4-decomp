@@ -13,7 +13,7 @@ compiler brings the original, `source` if none does.
 | `0x004a48d0` `t_adventure_frame::~t_adventure_frame` | `adventure_frame` | one | one register: ECX for the address of a member, ours takes EAX |
 | `0x004bd620` `t_adventure_frame::menu_click` | `adventure_frame` | source | the original costs 1 to 6 tuples more and joins the ends of the last two arms |
 | `0x004c4a50` `t_adventure_frame::evaluate_victory_condition` | `adventure_frame` | source | one place in the frame |
-| `0x006e48e0` `t_network_setup::process_message` | `dialog_network_setup` | source | the constructor of the failure is a call at the difficulty in the original, ours is copied: 132 to 176 of the budget too many. Three inline functions and two locals at the top fill it together and are exact, but nothing else speaks for the functions; the note at the function has the costs |
+| `0x006e48e0` `t_network_setup::process_message` | `dialog_network_setup` | source | the constructor of the failure is a call at the difficulty in the original, ours is copied: 132 to 176 of the budget too many. No helper that other units share can cost more. Several sums of inline functions of this class are exact, all with `set_alignment` and `add_player`, but nothing else speaks for them; the note at the function has the costs |
 | `0x00707a90` `draw_adventure_tile_4_bit_mask` | `draw_adventure_tile` | source | in the right half EBX stays free in the inner loop until a mask is loaded into it; ours gives it to the light. The note at the function says what has been tried; 133 pairs of such changes (order of the locals, spelling of the statement that draws, form of `do_apply_lighting`) are no nearer either, in the game and in the campaign editor |
 
 ## How a row is closed

@@ -9,14 +9,14 @@ the reason in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) and count
 
 |  | Kind | Open | Kept | What it is |
 | --- | --- | ---: | ---: | --- |
-| [ ] | flagged | 4 | 0 | a lever that makes its function exact and that nobody has recovered; each has a row in docs/cleanup/levers.md |
-| [ ] | chosen form | 18 | 0 | a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals |
+| [ ] | flagged | 1 | 0 | a lever that makes its function exact and that nobody has recovered; each has a row in docs/cleanup/levers.md |
+| [ ] | chosen form | 22 | 0 | a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals |
 | [ ] | proven name | 1 | 6 | a variable, class or assert of the debug build that no source has under this name |
 | [x] | 0 or 1 as bool | 0 | 0 | a number where a bool is wanted |
 | [x] | true or false as number | 0 | 89 | a bool where a number is wanted |
 | [x] | number for an enum | 0 | 1 | a case or a comparison with a bare number although the other side is an enum |
 | [x] | enum kept as int | 0 | 23 | an int that receives a value of an enum, and no other number |
-| [ ] | bare number | 1 | 2,476 | 3 or more, outside of constants, tables and enums |
+| [x] | bare number | 0 | 2,477 | 3 or more, outside of constants, tables and enums |
 | [x] | needless cast | 0 | 15 | to the type that the value has already, or a step of an enum without enum_add or enum_incr |
 | [x] | reinterpret_cast | 0 | 21 | that no function or field of Windows or of a library asks for; from void* a static_cast does it |
 | [x] | const_cast | 0 | 41 | takes `const` off |
@@ -38,7 +38,7 @@ the reason in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) and count
 | [x] | compiler expansion | 0 | 9 | written out although the compiler writes it |
 | [ ] | evidence | 1 | 0 | an Evidence paragraph longer than six lines |
 | [x] | address in a comment | 0 | 2 | outside of an Evidence paragraph |
-| [ ] | score in a comment | 3 | 0 | a percentage, or what makes a function exact |
-| [x] | warning of clang | 0 | 128 | a value that may be missing, a name that hides another, a case that falls through, and more of this sort |
-| [x] | said to be unused | 0 | 13 | a comment that calls something unused, without the heading Dead in retail |
+| [ ] | score in a comment | 4 | 0 | a percentage, or what makes a function exact |
+| [ ] | warning of clang | 1 | 128 | a value that may be missing, a name that hides another, a case that falls through, and more of this sort |
+| [ ] | said to be unused | 1 | 13 | a comment that calls something unused, without the heading Dead in retail |
 | [x] | dead code | 0 | 0 | a function without a claim and without that heading whose name stands nowhere else, or a heading in other words |

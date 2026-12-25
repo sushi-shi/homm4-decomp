@@ -4437,7 +4437,7 @@ void t_adventure_frame::puzzle_window()
 	bool      visited = false;
 	t_player* player = &m_map->get_local_player();
 
-	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+	for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 	{
 		if (m_map->get_required_obelisks(color) > 0 && player->get_obelisk_count(color) > 0)
 			visited = true;

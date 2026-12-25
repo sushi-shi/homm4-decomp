@@ -505,7 +505,7 @@ src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; k_team
 # 7: new_map_options_dialog to scrollbar
 include/game/new_map_options_dialog.h	3	0	-
 include/game/null_grail_data_source.h	1	0	-
-include/game/obelisk_color.h	0	0	two loops of adventure_frame begin with t_obelisk_color(0)
+include/game/obelisk_color.h	0	0	the loop of t_adventure_frame::dig begins with t_obelisk_color(0): not exact now, so left
 include/game/obelisk_data.h	2	0	-
 include/game/obelisk_marker.h	4	0	-
 include/game/obelisk_reward.h	0	0	-
@@ -540,6 +540,7 @@ include/game/placed_event_trigger.h	4	0	-
 include/game/play_combat_animation.h	4	0	-
 include/game/play_combat_flight.h	0	0	-
 include/game/play_combat_walk.h	0	0	-
+include/game/player.h	37	0	-
 include/game/player_color.h	0	0	-
 include/game/player_info_hider.h	3	0	-
 include/game/player_name_value.h	0	0	-
@@ -593,7 +594,7 @@ src/game/os_file.cpp	9	0	an error of the original
 src/game/overlay_adv_object_image.cpp	28	0	an error of the original
 src/game/override_input_handler.cpp	16	0	-
 src/game/ownable_event.cpp	20	0	-
-src/game/ownable_garrisonable_adv_object.cpp	39	0	two notes "Folded with" without Evidence
+src/game/ownable_garrisonable_adv_object.cpp	39	0	-
 src/game/owned_adv_object.cpp	11	0	-
 src/game/owned_scriptable_adv_object.cpp	9	0	-
 src/game/paint_surface.cpp	4	0	-
@@ -608,6 +609,7 @@ src/game/placed_event_trigger.cpp	15	0	-
 src/game/play_combat_animation.cpp	4	0	two calls of the constructor in 2002 are not known
 src/game/play_combat_flight.cpp	7	1	2002 has compute_next_waypoint in another form
 src/game/play_combat_walk.cpp	7	0	-
+src/game/player.cpp	98	0	ai_calculate_resource_demand takes the three options with the least value, without a note
 src/game/player_color.cpp	1	0	-
 src/game/player_scroll_window.cpp	4	0	-
 src/game/popup_window.cpp	15	0	-

@@ -602,7 +602,7 @@ void t_ownable_garrisonable_adv_object::on_end_turn()
 	t_owned_adv_object::on_end_turn();
 }
 
-// Folded with t_adv_dwelling::update_state.
+// Evidence: folded with t_adv_dwelling::update_state.
 void t_ownable_garrisonable_adv_object::update_state()
 {
 	t_owned_adv_object::update_state();
@@ -610,7 +610,7 @@ void t_ownable_garrisonable_adv_object::update_state()
 		m_map->record_update_event(this, false);
 }
 
-// Folded with t_creature_bank::on_event_record_start.
+// Evidence: folded with t_creature_bank::on_event_record_start.
 void t_ownable_garrisonable_adv_object::on_event_record_start()
 {
 	t_owned_adv_object::on_event_record_start();

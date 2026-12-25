@@ -3,6 +3,7 @@
 
 #include "combat_footprint.h"
 
+#include <assert.h>
 #include <map>
 
 #include "map_point_2d.h"
@@ -105,12 +106,20 @@ bool t_combat_footprint::overlaps(t_map_point_2d const& position, t_combat_footp
 		rect.bottom_right.row = size;
 	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
 	{
-		bool const* cells = (*this)[point.row];
+		bool const* cells = reinterpret_cast<bool const*>(m_cells.begin()) + point.row * m_size;
+
+		assert(point.row + position.row >= 0);
+		assert(point.row + position.row < other_size);
+
 		bool const* other_cells = other[point.row + position.row];
 
 		for (point.column = rect.left(); point.column < rect.right(); point.column++)
 		{
-			if (cells[point.column] && other_cells[point.column + position.column])
+			assert(point.column + position.column >= 0);
+			assert(point.column + position.column < other_size);
+			if (!cells[point.column])
+				continue;
+			if (other_cells[point.column + position.column])
 				return true;
 		}
 	}

@@ -17,7 +17,7 @@ from functools import cached_property
 from pathlib import Path
 
 from homm4 import model
-from homm4.build import build, configure
+from homm4.build import build
 from homm4.compare import normalize, report
 from homm4.compile import claims
 from homm4.core import coff, tables, tsv
@@ -156,7 +156,7 @@ class Function:
         self.unit, self.size = tables.unit_of(rva), index.functions[rva].size
         self.compiled = self.unit in sources()
         if refresh and self.compiled:
-            build.ninja(configure.configure([self.unit]), [self.unit])
+            build.make([self.unit])
             index.names = Index().names
         self.name = index.title(rva)
 

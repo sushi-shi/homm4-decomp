@@ -43,6 +43,7 @@ battlefield_preset_map	t_bitmap_layer::get_alpha_mask() const	replaced	the text 
 battlefield_preset_map	t_bitmap_layer::get_row(int) const	replaced	the text of 2002 that called it is gone in Complete
 battlefield_preset_map	t_paletted_layer::get_data() const	replaced	the text of 2002 that called it is gone in Complete
 battlefield_preset_map	t_owned_array<unsigned char>::reset(unsigned char *)	replaced	the text of 2002 that called it is gone in Complete
+creature_array_window	t_creature_array_window::changed()	replaced	Complete has it with an argument, as the handler has one
 creature_bank	t_player::gain(t_material_array const &)	replaced	gain is an ordinary function of player.cpp in Complete; on_combat_end calls it
 abstract_adv_actor	t_owned_ptr<?abstract_adv_actor::t_highlight_subimage>::swap(t_owned_ptr<?abstract_adv_actor::t_highlight_subimage> &)	put back	operator= of the counted pointer goes through swap
 abstract_adventure_map	t_vector_set<t_map_point_2d>::erase(t_map_point_2d const *)	open	four calls between the lights and the objects of apply_height_map(int, map) are not explained; nothing calls that function
@@ -71,7 +72,7 @@ adventure_map_window	t_army::ai_value() const	replaced	2002 let the enemy retrea
 adventure_object	t_adventure_map::float_object(int)	put back	set_floating calls them
 adventure_object	t_adventure_map::sink_object(int)	put back	set_floating calls them
 adventure_path_finder	t_adventure_enemy_marker::get_army() const	replaced	the text of 2002 that called it is gone in Complete
-army_dialog	t_creature_array_window::get_army() const	open	t_drag_drop_validate_data::window is probably t_creature_array_window const*, then this is the const getter of it. h4-menus has creature_array_window.h
+army_dialog	t_creature_array_window::get_army() const	put back	t_drag_drop_validate_data::window is a t_creature_array_window const*, its get_army() is this one
 army_mover	t_adventure_ai::get_boat_cost() const	there already	-
 battlefield	t_basic_isometric_map<t_isometric_vertex_map_base, t_battlefield_cell_vertex>::get(t_level_map_point_2d const &)	there already	-
 battlefield	t_quad<t_battlefield_cell_vertex &>::t_quad<t_battlefield_cell_vertex &>(t_battlefield_cell_vertex &, t_battlefield_cell_vertex &, t_battlefield_cell_vertex &, t_battlefield_cell_vertex &)	there already	both get_cell_vertex_quad
@@ -82,6 +83,9 @@ combat_ai	t_random_number_generator::operator()(double)	replaced	Complete asks t
 combat_creature	t_counted_const_ptr<t_combat_creature>::operator*() const	open	the variable or member of this type is not known
 combat_window	t_abstract_combat_object::get_battlefield_id() const	replaced	the id of the battlefield is gone in Complete
 dialog_caravan_creation	operator+(t_map_point_2d const &, t_adv_map_point const &)	there already	h4-spells
+dialog_caravan_creation	t_counted_ptr<t_pathfinding_subject>::scalar deleting dtor(unsigned int)	replaced	Complete has the class as t_creature_array_wrapper, the name in its type information
+dialog_caravan_creation	t_counted_ptr<t_pathfinding_subject>::t_counted_ptr<t_pathfinding_subject>(t_counted_ptr<t_pathfinding_subject> const &)	replaced	Complete has the class as t_creature_array_wrapper, the name in its type information
+dialog_caravan_creation	t_creature_array_window::set_change_handler(t_handler)	replaced	Complete has it as an ordinary function in creature_array_window.cpp
 external_string	list<t_external_string *>::_Acc::_Next(list<t_external_string *>::_Node *)	replaced	2002 kept all external strings in a list; in Complete the destructor does nothing with one
 external_string	list<t_external_string *>::_Acc::_Value(list<t_external_string *>::_Node *)	replaced	2002 kept all external strings in a list; in Complete the destructor does nothing with one
 external_string	list<t_external_string *>::_Acc::_Prev(list<t_external_string *>::_Node *)	replaced	2002 kept all external strings in a list; in Complete the destructor does nothing with one

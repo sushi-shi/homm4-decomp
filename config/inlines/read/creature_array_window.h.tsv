@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_creature_array_window::changed(t_creature_array_window_change_type)	17395de57cd1	names6	read against 2002: get_height, get_army, two asserts, the handler called directly twice; get_transfer_charge in swap and get_army in split_dialog refused; the constructor is open
+t_creature_array_window::changed(t_creature_array_window_change_type)	17395de57cd1	h4-spells	read against 2002: the argument is new in Complete, 4 bytes
 t_creature_array_window::get_allow_drags() const	03f556f95517	names6	read against 2002: get_height, get_army, two asserts, the handler called directly twice; get_transfer_charge in swap and get_army in split_dialog refused; the constructor is open
 t_creature_array_window::get_army()	a0261f8a3155	names6	read against 2002: get_height, get_army, two asserts, the handler called directly twice; get_transfer_charge in swap and get_army in split_dialog refused; the constructor is open
 t_creature_array_window::get_army() const	a0261f8a3155	names6	read against 2002: get_height, get_army, two asserts, the handler called directly twice; get_transfer_charge in swap and get_army in split_dialog refused; the constructor is open

@@ -2539,10 +2539,11 @@ t_creature_array* t_adventure_frame::get_selected_creatures() const
 	if (m_army_mode)
 	{
 		if (m_selected_army != 0)
-			return m_selected_army.get();
-		return 0;
+			return &m_selected_army->get_creatures();
 	}
-	return m_selected_town.get();
+	else if (m_selected_town != 0)
+		return &m_selected_town->get_garrison();
+	return 0;
 }
 
 // Evidence: the callers have the next two functions inline, so the linker dropped their own copies.
@@ -3292,19 +3293,18 @@ bool t_adventure_frame::attach_replay_adventure_map()
 VA(0x004bace0, 0xba)
 bool t_adventure_frame::attach_normal_adventure_map()
 {
-	if (m_is_replaying)
+	if (!m_is_replaying)
+		return true;
+	select_army(0);
+	select_town(0, true);
+	m_map = m_normal_map;
+	m_normal_map = 0;
+	initialize();
+	m_is_replaying = false;
+	if (m_replay_text != 0)
 	{
-		select_army(0);
-		select_town(0, true);
-		m_map = m_normal_map;
-		m_normal_map = 0;
-		initialize();
-		m_is_replaying = false;
-		if (m_replay_text != 0)
-		{
-			m_replay_text->close(true);
-			m_replay_text = 0;
-		}
+		m_replay_text->close(true);
+		m_replay_text = 0;
 	}
 	return true;
 }

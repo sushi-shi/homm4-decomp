@@ -1533,6 +1533,7 @@ void t_army_dialog_base::hide_potions(t_button* button)
 DATA(0x00a99bb8)
 static t_external_string const k_text_dismiss_creature("dismiss_creature.misc");
 
+// Open: exact with one more call without code behind is_ocean. The 2002 build does not show it.
 VA(0x005382e0, 0x282)
 void t_army_dialog_base::dismiss_creature(t_button* button)
 {

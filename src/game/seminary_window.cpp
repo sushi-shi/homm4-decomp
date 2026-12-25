@@ -420,6 +420,7 @@ void t_seminary_window::choose_skill(t_button* button, int index)
 	set_text();
 }
 
+// Open: exact with two calls without code before the new dialog. The 2002 build has two unknown calls there.
 VA(0x00840770, 0x385)
 void t_seminary_window::buy_clicked(t_button* button)
 {

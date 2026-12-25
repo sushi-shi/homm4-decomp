@@ -35,29 +35,29 @@ bool t_script_conditional_action::write(std::streambuf& stream) const
 VA(0x00824a70, 0x51)
 bool t_script_conditional_action::choose_branch(t_script_context_hero const& context) const
 {
-	return get_condition().evaluate(t_expression_context_hero(context));
+	return get_condition().evaluate(context);
 }
 
 VA(0x00824ad0, 0x5f)
 bool t_script_conditional_action::choose_branch(t_script_context_town const& context) const
 {
-	return get_condition().evaluate(t_expression_context_town(context));
+	return get_condition().evaluate(context);
 }
 
 VA(0x00824b30, 0x27)
 bool t_script_conditional_action::choose_branch(t_script_context_object const& context) const
 {
-	return get_condition().evaluate(t_expression_context_object(context));
+	return get_condition().evaluate(context);
 }
 
 VA(0x00824b60, 0x5b)
 bool t_script_conditional_action::choose_branch(t_script_context_army const& context) const
 {
-	return get_condition().evaluate(t_expression_context_army(context));
+	return get_condition().evaluate(context);
 }
 
 VA(0x00824bc0, 0x1a)
 bool t_script_conditional_action::choose_branch(t_script_context_global const& context) const
 {
-	return get_condition().evaluate(t_expression_context_global(context));
+	return get_condition().evaluate(context);
 }

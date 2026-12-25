@@ -22,11 +22,10 @@ t_micro_map_renderer::t_micro_map_renderer(t_abstract_adventure_map const& adven
 	set_view_level(level);
 	resize(size);
 
-	t_screen_rect  rect = get_extent(get_tile_rect(cells.top_left), get_tile_rect(cells.bottom_right - t_map_point_2d(1, 1)));
-	t_screen_rect  frame_rect = m_frame->get_rect();
-	t_screen_point distance = (rect.size() - frame_rect.size()) / 2;
+	t_screen_rect        rect = get_extent(get_tile_rect(cells.top_left), get_tile_rect(cells.bottom_right - t_map_point_2d(1, 1)));
+	t_screen_rect const& frame_rect = m_frame->get_rect();
 
-	m_frame_position = rect.top_left() + distance - frame_rect.top_left();
+	m_frame_position = rect.top_left() + (rect.size() - frame_rect.size()) / 2 - frame_rect.top_left();
 }
 
 VA(0x0079bb00, 0xef)
@@ -112,7 +111,10 @@ void t_micro_map_window::set_renderer(t_micro_map_renderer* new_renderer)
 	if (m_renderer != 0)
 	{
 		if (m_renderer->m_window != 0)
+		{
+			assert(m_renderer->m_window->m_renderer == m_renderer);
 			m_renderer->m_window->set_renderer(0);
+		}
 		m_renderer->m_window = this;
 		size = m_renderer->get_view_size();
 	}

@@ -171,8 +171,8 @@ namespace
 	}
 }
 
-// Chosen for the match, not proven: which texts are centered by set_center_horizontal. This build
-// and the Chinese one copy the calls that they do with two of the first six, not with one or three.
+// Chosen for the match, not proven: which texts are centered by set_center_horizontal. With two of
+// the first six, both builds of Complete expand the same calls as the game; not with one or three.
 //
 // Evidence: `const` at the four layers makes no code, but costs the 26 tuples that the usual
 // `x = layer->get_rect()` lacks. The debug build has the same calls, and only slots of locals

@@ -327,6 +327,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			break;
 
 		default:
+			assert(false);
 			return;
 	}
 	if (m_in_town)

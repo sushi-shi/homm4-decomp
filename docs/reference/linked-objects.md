@@ -71,40 +71,66 @@ What follows from the lines that are missing:
   `windows_game`, which stands in the map of 2002 and is called by nobody.
 - `FormatMessage` and `LocalFree` in the map of 2002 are no trace of this: the debug build called them in `register_window_class`,
   whose code in Complete has no room for them.
-- **SmartHeap named two of KERNEL32** in functions that were dropped, `HeapReAlloc` and one more: they stand in front of
-  `FindClose`, and the runtime's `sbheap`, which names `HeapReAlloc` with us, stands far behind.
+- **SmartHeap named two of KERNEL32** in functions that were dropped, `HeapReAlloc` and `GetCurrentProcessId`: they stand in front
+  of `FindClose`, and the runtime's `sbheap`, which names `HeapReAlloc` with us, stands far behind. Of all dropped functions of
+  the library only these two name an import that the program lacks.
 
 What of all this is a placeholder stands in [levers.md](../cleanup/levers.md#placeholders-of-the-link).
 
 ## SmartHeap's objects
 
-The Rich header counts 18. In the program their bytes stand in a row (0x8d98a0 to 0x8df7b0), without a mark between two objects, but the
-order of the functions says something.
-LINK goes through its list of open names and takes the object that has a name; what that object needs goes to the end of the list. The
-first C object names `SmartHeap_malloc`, then the game names, in this order, operator delete and new, `MemInitDefaultPool`,
-`MemDefaultPool`, `MemPoolShrink`, `MemPoolSize`, `free`, `malloc` and `calloc`:
+The Rich header counts 18. In the program their bytes stand in a row (0x8d98a0 to 0x8df7b0), without a mark between two objects.
+Other versions of the library say which functions stand in one object, and in which order. And the other editions of the game have
+the objects in other orders, where always the same pieces move, never a part of one.
+[config/retail/smartheap.tsv](../../config/retail/smartheap.tsv) has the functions, those that LINK dropped among them.
+
+| | object | .text | witness |
+|--:|---|---|---|
+| 1 | `shmaljmp` | none | `SmartHeap_malloc` and the table of the C functions; the map of 2002 calls it `shmalimp` |
+| 2 | `shnew` | 8d98a0 | operator new, equal in every byte |
+| 3 | `defpool` | 8d98c0 | `MemInitDefaultPool` |
+| 4 | `heap` | 8d9930 | `MemPoolShrink` is its first function, there and here |
+| 5 | `info` | 8db3d0 | `MemPoolSize`, then the walk through a pool |
+| 6 | `shmalloc` | 8dbc50 | `malloc` to `_heapset`: the same twelve in the same order |
+| 7 | not known | 8dbf00 | one function, what operator new calls. The older versions have it in `shnew` |
+| 8 | `syswin32` | 8dbf70 | seven functions are equal in every byte |
+| 9 | `pool` | 8dd250 | `MemPoolInit` is its first function |
+| 10 to 12 | `defsizfs`, `defpagsz`, `defflags` | none | one default each: 0xffff (0xa89014), 0 (0xad3110) and 0x8000 (0xa89018) |
+| 13 | `task` | 8dda40 | the context of a thread |
+| 14 | `error` | 8ddb70 | the names of the errors |
+| 15 | `region` | 8ddfe0 | pages; only newer versions have it |
+| 16 | `shnewhnd` | 8df1a0 | the handler of operator new |
+| 17 | `check` | 8df1e0 | the check of a block |
+| 18 | `iowinapi` | 8df720 | the message box |
+
+These are 15 with code and 3 with a default, so all 18. LINK goes through its list of open names and takes the object that has a
+name; what that object needs goes to the end of the list. That gives the same order:
 
 ```
- list      SmartHeap_malloc  delete, new  MemInitDefaultPool  MemPoolShrink       MemPoolSize        free          what these need, ...
- object    1                 2            3                   4                   5                  6 to 11       12 to 18
- .text     none              8d98a0       8d98c0              8d9930 to 8db3d0    8db3d0 to 8dbc50   8dbc50 ...    8dbf70 ... 8df7b0
+ the game names    SmartHeap_malloc  delete, new  MemInitDefaultPool  MemPoolShrink  MemPoolSize  free
+ object            1                 2            3                   4              5            6
+
+ of these need     shnew: 7          defpool: the locks 8, the pool 9, the three defaults 10 to 12          heap and info: 13 to 18
 ```
 
-- Nothing can stand between the objects of two neighbours of the list. So all from `MemPoolShrink` to `MemPoolSize` is one object, and all
-  from there to `malloc` another.
-- **The first object has only data**: `SmartHeap_malloc`, 1, and a table of twelve functions (0xa88f48). In the map of 2002
-  `shmalimp.obj` has the same twelve in the same order, from `__imp__malloc` to `__imp___heapmin`. That names seven functions that had
-  no name: `_expand`, `_heapadd`, `_heapchk`, `_heapset`, `_heapwalk`, `_heapused` and `_heapmin`.
-- **An object names what it needs function by function, the last new name of each first**, as our compiler does in C. The imports show
-  it: `OpenMutexA`, `MapViewOfFileEx`, `UnmapViewOfFile`, `MapViewOfFile`, `OpenFileMappingA` stand in KERNEL32's table, and the function
-  at 0x8dc400 calls them the other way round.
-- With this rule, and no other help, LINK takes our 18 objects in the order of the program, and the imports and the runtime come out in
-  the order of the program too. A small program linked with them has the original's bytes from 0x8d98a0 to 0x8df7b0.
-- **Where one ends is not known, the cuts are chosen**, but there is little room. Of all ways to cut between the functions that keep
-  this order, none that we found has more than 19 objects (400 searches from random starts, each ended at 19). So 18 means that almost
-  every object that can be one is one. In front of 0x8d98c0, 0x8d9930, 0x8dbda0, 0x8dbed0, 0x8dbef0, 0x8dbf00 and 0x8df720 all these 400
-  have a cut. The others can stand a few functions earlier or later; ours follow the data that functions share.
-- An object that left nothing in the program would count too. Then there would be fewer cuts.
+- `defpool` names a lock, `MemPoolSetBlockSizeFS` and the defaults of the block size, the page size and the flags, in this order.
+  It is the order of these objects in .data and .bss here.
+- **An object lists what it needs function by function, and in each function the name first whose last use is last**, so from
+  behind. All 15 objects of an older version that need more than one name do so. The imports show it, too: `OpenMutexA`,
+  `MapViewOfFileEx`, `UnmapViewOfFile`, `MapViewOfFile`, `OpenFileMappingA` stand in KERNEL32's table, and the function at
+  0x8dc400 calls them the other way round.
+- **The other editions agree.** The Russian 1.0 and the campaign editors of 1.0 and of Complete have three other orders. A small
+  program that names the entries in the order of each gets all three. The dropped functions belong to it: `task` stands in front of
+  `pool` in the Russian 1.0 only because `info` has `MemPoolNext`, which LINK dropped and which names the data of `task`.
+- **With this rule, and no other help, LINK takes the 18 objects in the order of the program.** A small program linked with them
+  has the original's bytes in .text from 0x8d98a0 to 0x8df7b0 and in .data from 0xa88f44 to 0xa893a0, and the same places in .bss.
+- **Each function has a section of its own**, and its compiler filled it up to 16 with 0x90, where LINK would have taken 0xCC.
+  LINK folded operator delete into `free` (0x8dbd90). In the Polish 3.0 the copy behind operator new stayed. So both are there,
+  and which one stays is a choice among equal functions, as with the game's own.
+- **The sections have no checksum.** `ret` alone stands at 0x8dda40 in SmartHeap (`_shi_notSMP`) and at 0x40f600 for the game, and
+  LINK did not merge them. It compares the checksums first, and an older library of the maker has none. So SmartHeap's functions
+  merge only among themselves. 0x8da5c0 is a third `ret`, which only a table of its own object names: a static function.
+- 0x8dde32 is no function: it is the block of `__finally` in 0x8ddb70. The 142 of the program are 141.
 
 ## What the libraries dropped
 
@@ -114,10 +140,10 @@ first C object names `SmartHeap_malloc`, then the game names, in this order, ope
   object of GameSpy above. We name `qsort`, which has three functions and which the published
   `darray.c` calls. The objects by compiler and the order of the runtime's objects are the original's with it, but they are with
   `strlwr`, too, which has one function.
-- **SmartHeap's stand-in lacks its dropped functions.** That there were some is a conclusion: something names each of the 142
-  functions in the program, and no code stands between them that nothing reaches. Objects that LINK takes as a whole would have
-  left some. How many is not known: the published interface of version 5.0 has 57 functions, and 42 of them are not in the
-  program, but a part of those stood in objects that LINK never took, and the inner functions are not in that count.
+- **SmartHeap's 44 dropped functions are placeholders** in our stand-in: sections with their length, their relocations and the
+  names that they are known to refer to, without code. LINK drops them again, but they stand in the list from which it chooses
+  among equal functions. 38 have their lengths from two builds of version 6.0, operator delete from the Polish 3.0, and five are
+  estimated; [config/retail/smartheap.tsv](../../config/retail/smartheap.tsv) says which.
 - **GameSpy and SmartHeap together lack about 222 functions**, 15 more or fewer. LINK looks for equal functions along a list, and its
   [choices](../matching/README.md#what-the-choice-among-equal-functions-says) show how long the list was: behind the middle the original has one block that is longer than ours by that number, with
   SmartHeap's 142 functions of the program already in place. The block holds GameSpy's functions and the ones that LINK dropped from

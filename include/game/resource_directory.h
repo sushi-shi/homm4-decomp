@@ -21,6 +21,9 @@ struct t_resource_entry
 
 // Evidence: only Complete has it, the debug build has one directory for the whole program. The
 // destructor (a copy stands at 0x005a9a40) fixes the kinds and the places of the members.
+// Complete has the instances of the vector of entries in front of those of resource_file_dir.h,
+// so this structure stands in a header. The debug build has them behind: there the three were
+// variables of resource_dir.cpp.
 struct t_resource_directory
 {
 	std::map<std::string, std::string, t_string_insensitive_less> m_aliases;

@@ -607,8 +607,8 @@ void t_adv_abandoned_mine::read_postplacement(t_adventure_map& map)
 	t_creature_array::read_postplacement(map);
 }
 
-// Evidence: folded with t_creature_bank::on_event_record_start.
-// The Mac program has it at this place (0x192b0).
+// Evidence: folded with t_creature_bank::on_event_record_start. The Mac version has it
+// at this place (0x192b0).
 void t_adv_abandoned_mine::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();
@@ -813,8 +813,8 @@ t_skill_mastery t_adv_abandoned_mine::get_anti_stealth_level() const
 	return t_creature_array::get_anti_stealth_level();
 }
 
-// Evidence: folded with t_quest_origin_site::update_state.
-// The Mac program has it at this place (0x18620).
+// Evidence: folded with t_quest_origin_site::update_state. The Mac version has it
+// at this place (0x18620).
 void t_adv_abandoned_mine::update_state()
 {
 	t_stationary_adventure_object::update_state();

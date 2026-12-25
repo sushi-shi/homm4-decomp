@@ -3,6 +3,6 @@ name	hash	note
 -::t_compare_creature_values::operator()(t_creature_type, t_creature_type) const	72dcf60592b6	equal to 2002: the two experiences stand in locals of their own; their names are ours, after the name of the class; before: same calls; 2002 has two places more in the frame (that gives the -1 in front) and 2 bytes more behind the second get_traits; two locals for the compared values would give 6. What it compares is not known
 calculate_scores(const t_adventure_map &, int, t_final_scores &)	2e5e849d7662	equal to 2002
 get_artifact_value(const t_artifact &, t_map_size)	8c7e650f4cba	equal to 2002
-get_rank_creature(int, int)	8d5d8d0efbac	Complete made the vector and asks for the expansion; 2002 has a static array (no _atexit) and three calls, the second or the first of them std::sort; an array filled with enum_incr gives 52 43 63 for 42 47 91, so the filling was another
+get_rank_creature(int, int)	8d5d8d0efbac	not looked at 2026-12-25 in the round for the forms of 2002; before: Complete made the vector and asks for the expansion; 2002 has a static array (no _atexit) and three calls, the second or the first of them std::sort; an array filled with enum_incr gives 52 43 63 for 42 47 91, so the filling was another
 tally_army(const t_creature_array &, t_player &, t_map_size, t_final_scores &)	872c37af05a6	equal to 2002
 tally_player_armies(t_player &, t_final_scores &, t_map_size)	69c85f6f5dbc	equal to 2002

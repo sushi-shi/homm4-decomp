@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_caravan::add_caravan_to_army(t_creature_array &)	de66b9fff2f0	compiled without the two record_update_event, which are Complete's: equal, 19 calls; consolidate() was there
+t_caravan::add_caravan_to_army(t_creature_array &)	de66b9fff2f0	compiled without the two record_update_event, which are Complete's: equal, 19 calls; consolidate() was there; before: consolidate() and record_update_event for a caravan that keeps something are Complete's; compiled without them: all 19 calls, left +3 in front of record_update_event and -4 behind it, not known (return of its result: -2)
 t_caravan::assign_id()	074ac31494e9	not in 2002: the id is new in Complete
 t_caravan::get_caravan_version()	ab15fc8439cf	read beside 2002, nothing lost
 t_caravan::get_map() const	05dbc36b26e0	read beside 2002, nothing lost

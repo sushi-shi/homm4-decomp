@@ -60,7 +60,7 @@ void t_area_spell::initiate_remote_casting()
 	net_send_spell(targets);
 }
 
-// Evidence: the Mac program has it at this place (0x347010).
+// Evidence: the Mac version has it at this place (0x347010).
 void t_area_spell::begin_remote_casting(t_combat_target_list const& targets)
 {
 	m_target = *targets.front().get_position();

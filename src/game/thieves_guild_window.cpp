@@ -322,8 +322,8 @@ void t_thieves_guild_window::ok_clicked(t_button* button)
 	close();
 }
 
-// Evidence: folded with t_scenario_info_window::close_dialog.
-// The Mac program has it at this place (0x4b0420).
+// Evidence: folded with t_scenario_info_window::close_dialog. The Mac version has it
+// at this place (0x4b0420).
 void t_thieves_guild_window::close_dialog()
 {
 	if (is_open())

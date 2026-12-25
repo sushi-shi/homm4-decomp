@@ -66,11 +66,13 @@ executable has between our pieces, for example another row of a table:
 
 The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
 LINK runs on Microsoft's MSVCRT.DLL, because its qsort decides the order of the imports and which of several equal functions stays.
-SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
+SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`, function by function with `smartheap.tsv`); it
+prints how many bytes that is:
 
 ```
  objdiff/base/  link-order.tsv --------------------------+
  gen/link_view.exe  relocs.tsv  stand-ins.tsv -+         |
+ smartheap.tsv --------------------------------+         |
  retail/imports/*.c --> CL --> LINK /IMPLIB ---+--> *.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
  src/game/gamespy_*.c, smart_heap*.c --> link/*.obj -----+                  |
@@ -246,8 +248,8 @@ from our debug objects, so `--write` refuses while a unit has none made from the
 follow the function when its signature or place changes; a note whose function is gone is printed. `inlines/lost.tsv` says what became
 of the inline functions that the debug build has first in a unit and ours lacked, `inlines/read/FILE.tsv` which functions somebody
 has read. `sema inlines UNIT --read` leaves a function alone that somebody has read and that is still the same; the function
-itself as the target, or `--again`, enters it anew. `homm4 inlines --repeats` looks for text that stands three times and has no
-helper.
+itself as the target, or `--again`, enters it anew and keeps the former note behind the new one (`; before: `); only `--replace` drops
+it, for a note that is settled or was wrong. `homm4 inlines --repeats` looks for text that stands three times and has no helper.
 
 ```
  src/  include/ ---------- trees, with libclang --> trees/UNIT.json --\

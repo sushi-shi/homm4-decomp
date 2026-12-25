@@ -257,8 +257,8 @@ void t_sanctuary::read_postplacement(t_adventure_map& map)
 	t_creature_array::read_postplacement(map);
 }
 
-// Evidence: folded with t_creature_bank::on_event_record_start.
-// The Mac program has it at this place (0x435290).
+// Evidence: folded with t_creature_bank::on_event_record_start. The Mac version has it
+// at this place (0x435290).
 void t_sanctuary::on_event_record_start()
 {
 	t_owned_adv_object::on_event_record_start();
@@ -297,8 +297,8 @@ void t_sanctuary::place(t_adventure_map& map, t_adv_map_point const& point)
 		get_owner()->add(this);
 }
 
-// Evidence: folded with t_adv_dwelling::update_state.
-// The Mac program has it at this place (0x4350e0).
+// Evidence: folded with t_adv_dwelling::update_state. The Mac version has it at
+// this place (0x4350e0).
 void t_sanctuary::update_state()
 {
 	t_owned_adv_object::update_state();

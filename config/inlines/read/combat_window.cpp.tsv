@@ -100,7 +100,7 @@ t_combat_window::process_action_messages()	49aac2f2247b	Complete's own, not in 2
 t_combat_window::process_message(t_counted_ptr<t_network_message>)	8aa1ee232259	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::process_retreat_messages()	003d69427661	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::process_start_messages()	953cdb2d68f1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions; exact with SP5, 4 tuples short with RTM
-t_combat_window::quit()	6df10b886964	not looked at on 25 December 2026; untried: the five calls as a test of the network session
+t_combat_window::quit()	6df10b886964	not looked at on 25 December 2026; untried: the five calls as a test of the network session; before: not looked at on 25 December 2025; untried: the five calls as a test of the network session; before: 2002 has five calls (18 30 41 48 60) in front of yes_no_dialog, a test that is not known; Complete does not have it, menu_click has expanded the rest; from yes_no_dialog on equal
 t_combat_window::remove_termination_listener(t_combat_termination_listener *)	b6af270a83ee	Complete's own, not in 2002; read beside the Mac 2.2.2, same loop
 t_combat_window::retreat_click(t_button *)	e535e9b85ca2	as in 2002 but for the network and the fourth argument of ok_dialog; compiled so: equal
 t_combat_window::save_game()	a6c9789e3d41	compiled without a result and with a t_saved_combat on the stack, &saved_combat for write_saved_game: all 14 calls; the rest are three bytes at each use of this and one long jump, because that object is larger today

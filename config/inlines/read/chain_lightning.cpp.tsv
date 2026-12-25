@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::t_chain_bolt::get_next_target()	c76d1b5b6d99	the random number that takes the ids of both creatures is Complete's (4 calls); the walk through the list has another form in 2002, with an iterator that is built before the roll: 1 call more there, its text not found
+-::t_chain_bolt::get_next_target()	c76d1b5b6d99	tried 25 December: all changes of one statement: nothing nearer. untried: the roll put into a number first, with an iterator of its own in front, compiled without Complete's four calls for the ids; before: the random number that takes the ids of both creatures is Complete's (4 calls); the walk through the list has another form in 2002, with an iterator that is built before the roll: 1 call more there, its text not found
 -::t_chain_bolt::impact()	141ec91558bc	equal to 2002
 -::t_chain_bolt::operator()(t_window *)	18c7e5771c72	equal to 2002
 -::t_chain_bolt::t_chain_bolt(t_battlefield &, t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, const t_combat_action_message &)	670ea45409d6	equal to 2002
@@ -8,6 +8,6 @@ ai_weight_recurse(t_battlefield &, const t_combat_creature &, t_combat_creature 
 bolt_impact(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_counted_ptr<t_chain_bolt>)	13a8bce8d8b4	equal to 2002
 get_next_target_list(t_battlefield &, const t_combat_creature *, const t_counted_ptr<t_combat_creature> &, const t_combat_creature_list &, t_combat_creature_list &)	005c91a95a9c	equal to 2002
 t_chain_lightning::ai_weight(const t_combat_creature &) const	fafe1efbaa74	equal to 2002
-t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	f7e56c7318bc	all calls equal; +3, a place of the frame beyond 0x80 in 2002; compiled: the 30 calls agree, left one difference of 3 bytes, a place in the frame
+t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	f7e56c7318bc	tried 25 December: all changes of one statement: nothing nearer. untried: the names of the locals by their places in the frame; before: all calls equal; +3, a place of the frame beyond 0x80 in 2002; compiled: the 30 calls agree, left one difference of 3 bytes, a place in the frame
 t_chain_lightning::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 t_chain_lightning::t_chain_lightning(t_battlefield &, t_spell)	b4f911769096	equal to 2002

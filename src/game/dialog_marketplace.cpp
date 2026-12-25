@@ -380,8 +380,8 @@ void t_dialog_marketplace::close_click(t_button* button)
 	close();
 }
 
-// Evidence: folded with t_dialog_choose_lord::close_dialog.
-// The Mac program has it at this place (0x318ef0).
+// Evidence: folded with t_dialog_choose_lord::close_dialog. The Mac version has it
+// at this place (0x318ef0).
 void t_dialog_marketplace::close_dialog()
 {
 	if (is_open())

@@ -114,7 +114,8 @@ namespace
 		return m_armies[is_defender];
 	}
 
-	// Evidence: the Mac program has create_army and the next six in this order (0x636980 to 0x636920).
+	// Evidence: the Mac version has create_army and the next six in this order
+	// (0x636980 to 0x636920).
 	t_combat_context_type t_combat_context_remote::get_type() const
 	{
 		return k_combat_context_remote;

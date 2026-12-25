@@ -221,9 +221,9 @@ t_mouse_window* t_spell_displacement::mouse_move(t_screen_point const& point, st
 		t_map_point_3d position = target->get_footprint_center();
 		t_screen_point center = m_battlefield.subcell_to_screen_point(position);
 		int            angle = get_map_angle(point, center);
-		int            direction = (angle * 16 + 180) / 360;
+		int            direction = (angle * k_cursor_count + 180) / 360;
 
-		cursor = get_cursor(direction % 16);
+		cursor = get_cursor(direction % k_cursor_count);
 	}
 	return cursor;
 }

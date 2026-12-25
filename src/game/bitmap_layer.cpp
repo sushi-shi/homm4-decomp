@@ -817,6 +817,9 @@ t_bitmap_layer* t_paletted_16_layer::adjust_saturation(int saturation) const
 	return result;
 }
 
+// Retail bug: an opaque layer that is cut to an uneven shape becomes one with a transparent color,
+// so its pixels of color 0 are holes. No combat object of the game has an opaque layer that is not
+// empty.
 VA(0x00593230, 0x843)
 t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
 {

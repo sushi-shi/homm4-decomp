@@ -6,16 +6,19 @@ output.
 
 | Crate | Runtime boundary | Purpose |
 | --- | --- | --- |
-| `homm4-read` | `no_std`, no allocation, no dependencies | Read the numbers, strings and isometric rows of which every file is made |
+| `homm4-read` | `no_std`, no allocation, no dependencies | Read and write the numbers, strings and isometric rows of which every file is made |
 | `homm4-h4r` | `no_std`, no allocation, only `homm4-read` | Read and write the directory of an archive, find its members, pack them as zlib 1.1.3 does |
-| `homm4-image` | `no_std`, no allocation, only `homm4-read` | Read and draw bitmaps, layers, animations, actors, map objects, tiles and fonts |
-| `homm4-resource` | `no_std`, no allocation, only `homm4-read` | Read the small kinds: tables, actors, battlefields, castles, obstacles, sounds, high scores |
-| `homm4-map` | `no_std`, no allocation, only `homm4-read` | Read campaigns and maps, and the two files of the campaign editor |
+| `homm4-image` | `no_std`, no allocation, only `homm4-read` | Read, write and draw bitmaps, layers, animations, actors, map objects, tiles and fonts |
+| `homm4-resource` | `no_std`, no allocation, only `homm4-read` | Read and write the small kinds: tables, actors, battlefields, castles, obstacles, sounds, high scores |
+| `homm4-map` | `no_std`, no allocation, only `homm4-read` | Read and write campaigns and maps, and the two files of the campaign editor; write scripts as text and back |
 | `homm4-oracle` | `std` | Open files, unpack gzip, run every reader over a folder, print members, draw PNG files |
 
 The format crates contain no `unsafe` code. Their readers borrow the bytes, stop at the last byte that the game reads, and
 return an error for everything that the game could not use. They were written from the code of the executable, not
 translated from the C++ of `src/`, so that a mistake in one does not hide in the other.
+
+The licence is [CC0 1.0](../LICENSE), but for the packer in `homm4-h4r`: `deflate.rs` and `block.rs` follow zlib 1.1.3 and keep
+its licence, whose text stands in both. The crate says `CC0-1.0 AND Zlib`.
 
 Two more things live here and are not part of the workspace: `parity/parity.cpp`, which runs the game's own readers over the
 same files, and `vc6/shim.c`, through which `homm4 vc6` watches the compiler's passes ([docs/vc6](../docs/vc6/README.md)).
@@ -43,10 +46,16 @@ target/release/homm4-oracle list DATA/text.h4r                               # t
 target/release/homm4-oracle show DATA/text.h4r table.skills.h4d              # a member as text
 target/release/homm4-oracle extract DATA/text.h4r table.skills.h4d skills.h4d
 target/release/homm4-oracle dump DATA/heroes4.h4r terrain.grass.1.1.h4d grass.png
+target/release/homm4-oracle scripts MAPS/Name.h4c > name.txt                 # the scripts of a campaign as text
+target/release/homm4-oracle compile name.txt New.h4c MAPS/Name.h4c           # the campaign with the scripts of a text
+target/release/homm4-oracle scripts --check DATA MAPS                        # every script as text and back
+target/release/homm4-oracle rebuild DATA MAPS                                # everything taken apart, put together and compared
 target/release/homm4-oracle unpack DATA/text.h4r text                        # an archive as a new folder
 target/release/homm4-oracle pack text New.h4r                                # the archive of such a folder
 target/release/homm4-oracle repack DATA MAPS                                 # everything packed again and compared
 ```
+
+[Scripts](../docs/formats/scripts.md) describes the text.
 
 ## Evidence boundary
 

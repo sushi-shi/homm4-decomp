@@ -13,9 +13,9 @@
 //! layer    distance(1)  width(2)  density(1)  items(4)  { entry weight(4) }...
 //! ```
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
-use crate::{counted, records, version16, Army, Body, Error, Items, Why};
+use crate::{counted, records, version16, write_all, write_counted, Army, Body, Error, Items, Why};
 
 /// The first entry version that says what kind its object is. Older ones leave it to the picture.
 const WITH_KIND: u16 = 3;
@@ -43,6 +43,16 @@ impl<'a> Palette<'a> {
         let count = reader.u16()?;
         Ok(Self { level, pages: records(reader, "page", count.into(), (), Page::read)? })
     }
+
+    /// Writes the file, with the version that has the level.
+    ///
+    /// # Errors
+    /// When there is not enough room.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(1)?;
+        writer.u8(self.level)?;
+        write_counted(writer, &self.pages, Page::write)
+    }
 }
 
 /// A page with several groups; `0x0042a220`.
@@ -58,6 +68,12 @@ impl<'a> Page<'a> {
     fn read(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
         version16(reader, "a page", 0)?;
         Ok(Self { name: reader.string16()?, groups: counted(reader, (), Group::read)? })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        writer.string16(self.name)?;
+        write_counted(writer, &self.groups, Group::write)
     }
 }
 
@@ -80,6 +96,12 @@ impl<'a> Group<'a> {
         }
         Ok(Self { name: reader.string16()?, entries: counted(reader, (), Boxed::read)? })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(WITH_KIND)?;
+        writer.string16(self.name)?;
+        write_counted(writer, &self.entries, Boxed::write)
+    }
 }
 
 /// An entry with its length in front.
@@ -97,6 +119,14 @@ impl<'a> Boxed<'a> {
         let length = reader.u16()?;
         let mut inside = reader.part(length.into())?;
         Ok(Self { body: entry(&mut inside)?, unread: inside.rest() })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let at = writer.at();
+        writer.u16(0)?;
+        self.body.write(writer)?;
+        writer.put(self.unread)?;
+        writer.count16_at(at, writer.at() - at - 2)
     }
 }
 
@@ -136,6 +166,17 @@ impl<'a> Brushes<'a> {
         let count = usize::try_from(reader.u32()?).unwrap_or(usize::MAX);
         Ok(Self { brushes: records(reader, "brush", count, (), Brush::read)? })
     }
+
+    /// Writes the file.
+    ///
+    /// # Errors
+    /// When there is not enough room.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.put(&[0; 8])?;
+        writer.u32(WITH_KIND.into())?;
+        writer.count32(self.brushes.len())?;
+        write_all(writer, &self.brushes, Brush::write)
+    }
 }
 
 /// A brush; `0x0060a710`.
@@ -164,6 +205,12 @@ impl<'a> Brush<'a> {
         let (name, description) = (reader.string16()?, reader.string16()?);
         Ok(Self { name, description, layers: counted(reader, (), Layer::read)? })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.string16(self.name)?;
+        writer.string16(self.description)?;
+        write_counted(writer, &self.layers, Layer::write)
+    }
 }
 
 /// A ring of the painted area; `0x0060cc50`. It is painted at `0x0060b7a0`.
@@ -184,6 +231,17 @@ impl<'a> Layer<'a> {
         let (distance, width, density) = (reader.u8()?, reader.u16()?, reader.u8()?);
         let count = usize::try_from(reader.u32()?).unwrap_or(usize::MAX);
         Ok(Self { distance, width, density, items: Items::read(reader, count, (), Item::read)? })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u8(self.distance)?;
+        writer.u16(self.width)?;
+        writer.u8(self.density)?;
+        writer.count32(self.items.len())?;
+        write_all(writer, &self.items, |Item { body, weight }, writer| {
+            body.write(writer)?;
+            writer.u32(*weight)
+        })
     }
 }
 

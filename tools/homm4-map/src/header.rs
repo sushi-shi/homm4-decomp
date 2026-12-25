@@ -1,21 +1,23 @@
 //! What a map says about itself: the text and numbers shown before a game begins.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
-use crate::{below, flag, optional, version16, Bits, Colour, Error, Items, Why};
+use crate::{
+    below, flag, optional, version16, write_all, write_optional, write_string16, Bits, Colour, Error, Items, Why,
+};
 
 /// The first part of a map.
 ///
 /// ```text
 /// version(2)  from 28: expansion(2)
-/// size(2)  levels(1)  number(4)
+/// size(2)  levels(1)  terrain seed(4)
 /// players(1)  { colour(1) human(1) unused(1) town kinds }...
 /// name  difficulty(1)  description
 /// team version(2)  teams(1)  { colours(1) }...
 /// flag(1) { text of the loss condition }  flag(1) { text of the victory condition }
-/// from 25: towns win(1)
+/// from 25: standard victory(1)
 /// from 24: flag(1) { cut scene before }  flag(1) { cut scene after }
-/// from 27: text  from 29: several people(1)
+/// from 27: carryover  from 29: several people(1)
 /// ```
 ///
 /// Follows `read` at `0x0077a420`.
@@ -30,8 +32,8 @@ pub struct MapHeader<'a> {
     pub size: u16,
     /// Levels of the map: 1, or 2 with an underworld.
     pub levels: u8,
-    /// The game keeps this number with the map and saves it; what for is unknown.
-    pub number: u32,
+    /// The start of the random numbers that choose the pictures of the ground.
+    pub terrain_seed: u32,
     /// One to six players, at least one of them open to a human.
     pub players: Items<'a, Player<'a>>,
     /// Name of the map.
@@ -46,15 +48,15 @@ pub struct MapHeader<'a> {
     pub loss_condition: Option<&'a [u8]>,
     /// How it is won; the usual words if the map has none.
     pub victory_condition: Option<&'a [u8]>,
-    /// Whether a team that owns all towns wins. Maps before version 25 always work like this.
-    pub towns_win: bool,
+    /// The standard victory condition: whether the last player left, or a team that owns all towns, wins. Maps before version
+    /// 25 always work like this.
+    pub standard_victory: bool,
     /// Shown before the map; from version 24.
     pub before: Option<CutScene<'a>>,
     /// Shown when it is won; from version 24.
     pub after: Option<CutScene<'a>>,
-    /// Text from version 27. In the campaigns of the game it says which heroes go on to the next map. Where the game
-    /// shows it is unknown.
-    pub text: &'a [u8],
+    /// What goes on to the next map, for the dialog of the campaign; from version 27.
+    pub carryover: &'a [u8],
     /// Whether the map is meant for several people; from version 29. It chooses the picture in the list of maps.
     pub multiplayer: bool,
 }
@@ -73,7 +75,7 @@ impl<'a> MapHeader<'a> {
         let expansion = if version >= 28 { reader.u16()? } else { 0 };
         let size = reader.u16()?;
         let levels = reader.u8()?;
-        let number = reader.u32()?;
+        let terrain_seed = reader.u32()?;
         let players = Self::players(reader)?;
         let name = reader.string16()?;
         let difficulty = below(reader, "a difficulty", 5)?;
@@ -81,20 +83,20 @@ impl<'a> MapHeader<'a> {
         let teams = Self::teams(reader, &players)?;
         let loss_condition = optional(reader, |reader| Ok(reader.string16()?))?;
         let victory_condition = optional(reader, |reader| Ok(reader.string16()?))?;
-        let towns_win = version < 25 || flag(reader)?;
+        let standard_victory = version < 25 || flag(reader)?;
         let (before, after) = if version >= 24 {
             (optional(reader, CutScene::read)?, optional(reader, CutScene::read)?)
         } else {
             (None, None)
         };
-        let text = if version >= 27 { reader.string16()? } else { b"" };
+        let carryover = if version >= 27 { reader.string16()? } else { b"" };
         let multiplayer = version >= 29 && flag(reader)?;
         Ok(Self {
             version,
             expansion,
             size,
             levels,
-            number,
+            terrain_seed,
             players,
             name,
             difficulty,
@@ -102,12 +104,46 @@ impl<'a> MapHeader<'a> {
             teams,
             loss_condition,
             victory_condition,
-            towns_win,
+            standard_victory,
             before,
             after,
-            text,
+            carryover,
             multiplayer,
         })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        if self.version >= 28 {
+            writer.u16(self.expansion)?;
+        }
+        writer.u16(self.size)?;
+        writer.u8(self.levels)?;
+        writer.u32(self.terrain_seed)?;
+        writer.count8(self.players.len())?;
+        write_all(writer, &self.players, Player::write)?;
+        writer.string16(self.name)?;
+        writer.u8(self.difficulty)?;
+        writer.string16(self.description)?;
+        writer.u16(0)?;
+        writer.count8(self.teams.len())?;
+        write_all(writer, &self.teams, |Team(colours), writer| writer.u8(*colours))?;
+        write_optional(writer, self.loss_condition.as_ref(), write_string16)?;
+        write_optional(writer, self.victory_condition.as_ref(), write_string16)?;
+        if self.version >= 25 {
+            writer.u8(self.standard_victory.into())?;
+        }
+        if self.version >= 24 {
+            write_optional(writer, self.before.as_ref(), CutScene::write)?;
+            write_optional(writer, self.after.as_ref(), CutScene::write)?;
+        }
+        if self.version >= 27 {
+            writer.string16(self.carryover)?;
+        }
+        if self.version >= 29 {
+            writer.u8(self.multiplayer.into())?;
+        }
+        Ok(())
     }
 
     /// A colour can be there twice: then the last one counts.
@@ -166,6 +202,16 @@ pub struct Player<'a> {
     pub towns: TownKinds<'a>,
 }
 
+impl Player<'_> {
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.colour.write8(writer)?;
+        writer.put(&[self.human.into(), self.unused])?;
+        let TownKinds(towns) = &self.towns;
+        writer.u8(0)?;
+        towns.write(writer)
+    }
+}
+
 /// A set of the six kinds of town.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TownKinds<'a>(pub Bits<'a>);
@@ -208,5 +254,10 @@ impl<'a> CutScene<'a> {
     pub(crate) fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         version16(reader, "a cut scene", 0)?;
         Ok(Self { text: reader.string16()?, picture: reader.string16()?, voice: reader.string16()? })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        [self.text, self.picture, self.voice].iter().try_for_each(|text| writer.string16(text))
     }
 }

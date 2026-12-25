@@ -528,6 +528,11 @@ bool t_adventure_object::uses_bridge_heights() const
 	return m_position.on_bridge;
 }
 
+// Marks what the object sees with its power to see hidden armies. In the square that it can attack
+// this power is one level higher.
+//
+// Distances are doubled, so that the middle of each object is a whole number: that of cell 3 is
+// 3 * 2 + 1 = 7, that of the cells 3 and 4 is 3 * 2 + 2 = 8.
 VA(0x004fa7b0, 0x3b4)
 void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
 {
@@ -796,6 +801,8 @@ t_skill_mastery t_adventure_object::get_anti_stealth_level() const
 	return k_mastery_none;
 }
 
+// The best scouting skill of the player's heroes that have the object in their range, and at least
+// master with the spell Visions. Objects of the own team are known fully.
 VA(0x004faf40, 0x2b9)
 t_skill_mastery t_adventure_object::get_information_level() const
 {

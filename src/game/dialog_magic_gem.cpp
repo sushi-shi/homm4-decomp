@@ -74,11 +74,7 @@ t_dialog_magic_gem::t_dialog_magic_gem(t_adventure_frame* frame)
 }
 
 // Evidence: without a type in front, as in dialog_mana_vortex: the debug build names it as a
-// function that returns int, but no value is returned. set_center_horizontal(true) as in the
-// other dialogs of this kind; set_justification has the same code in both builds, but with it
-// the inliner decides otherwise in five places. The offset of the hero window is one variable,
-// and the width of the ring has none: only so do the code of both builds and a register at
-// m_text in the debug build agree.
+// function that returns int, but no value is returned.
 VA(0x006c0250, 0x1320)
 t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type,
                                 t_stationary_adventure_object& object)
@@ -212,7 +208,7 @@ void t_dialog_magic_gem::cancel_click(t_button* button)
 	close();
 }
 
-// Folded with t_dialog_choose_lord::close_dialog.
+// Evidence: folded with t_dialog_choose_lord::close_dialog.
 void t_dialog_magic_gem::close_dialog()
 {
 	if (is_open())

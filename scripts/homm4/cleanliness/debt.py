@@ -13,7 +13,7 @@ A count is a list to read, not a number of errors: a cast can be right, and a co
 had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
 detail as well, as in --sites. What moves the inliner in a function that is flagged or has a chosen form is kept by that comment.
 
-    build/shared/debt/ (scan.py), the texts, config/retail, docs/cleanup/levers.md  -->  this table, docs/todos/reconstruction_debt.md
+    build/shared/debt/ (scan.py), the texts, config/retail, docs/cleanup/levers.md, the debug objects  -->  this table, docs/todos/reconstruction_debt.md
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from fnmatch import fnmatchcase
 from functools import cache
 from pathlib import Path
@@ -39,6 +40,7 @@ KINDS = {
     "flagged": "a lever that makes its function exact, or a body of ours for a lost one; each has a row in docs/cleanup/levers.md",
     "chosen form": "a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals",
     "proven name": "a variable, class or assert of the debug build that no source has under this name",
+    "call 2002 lacks": "an inline function that the debug build has first in a later object, or nowhere, and a sister of it here",
     "0 or 1 as bool": "a number where a bool is wanted",
     "true or false as number": "a bool where a number is wanted",
     "number for an enum": "a case or a comparison with a bare number although the other side is an enum",
@@ -70,6 +72,8 @@ KINDS = {
     "said to be unused": "a comment that calls something unused, without the heading Dead in retail",
     "dead code": "a function without a claim and without that heading whose name stands nowhere else, or a heading in other words",
 }
+#: Kind -> what finds its places. The packages behind this one fill it: homm4.sema.debt, which is the command.
+LATER: dict[str, Callable[[list[str]], list[tuple[str, str, int, str]]]] = {}
 #: What `homm4 build --fast` shows at once: kind -> details, or all of them. These forms cost units of the inliner's budget.
 WATCHED = {scan.DEVICE: (), "bare block": (), "true or false as number": ("compared",)}
 ADDRESS = re.compile(r"\b0x00[0-9a-f]{6}\b|\b0x[4-9a][0-9a-f]{5}\b", re.I)
@@ -310,6 +314,8 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     written(sites)
     twice(records, sites)
     proven(sites)
+    for kind, find in LATER.items():
+        sites[kind] += find(names)
     unclaimed(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):
         comments(str(path.relative_to(ROOT)), scan.texts()[path], sites)

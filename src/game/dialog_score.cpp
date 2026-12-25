@@ -82,6 +82,7 @@ DATA(0x00ab9e50)
 static t_external_string const k_text_gold_value("gold_value.score");
 DATA(0x00ab9e38)
 static t_external_string const k_text_army_value("army_value.score");
+// Dead in retail (never used).
 DATA(0x00ab9e20)
 static t_external_string const k_text_resource_value("resource_value.score");
 DATA(0x00ab9e08)

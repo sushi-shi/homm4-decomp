@@ -115,6 +115,7 @@ place without a review, and for a flagged lever without a row.
                                                       |
  symbols/variables.tsv  symbols/shapes.tsv            |
  reviews/debt.tsv  cleanup/levers.md ------------> debt ----> text
+ debug/UNIT.obj ---- sema first ----------------------/
 ```
 
 `build/shared/` is that of the checkout with the main branch, for all worktrees. The hash is that of everything the record comes from:

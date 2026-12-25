@@ -747,6 +747,9 @@ void t_armageddon::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point
 	t_combat_creature* creature = m_battlefield.get_creature(cell);
 	int                power = attacker->get_spell_power(m_spell);
 
+	// Evidence: place and length of the assertion are those of the debug build, the words
+	// are ours; a question for the parameter fits, two comparisons of the power would too.
+	assert(!mirrored);
 	if (creature != 0)
 		cast_on(attacker, creature, power, mirrored);
 	place_fireball(position, mirrored);

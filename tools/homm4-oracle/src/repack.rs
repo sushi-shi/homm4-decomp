@@ -8,9 +8,10 @@ use homm4_map::Campaign;
 use homm4_read::Reader;
 use rayon::prelude::*;
 
-use crate::archive::{latin1, Archive, Failure};
+use crate::archive::{directory, latin1, Archive, Failure};
 use crate::campaign;
 use crate::census::kind;
+use crate::layout::{parts, Part};
 use crate::loose::File;
 
 /// The data as one gzip file, with the bytes that the game would write.
@@ -91,6 +92,16 @@ pub fn run(archives: &[Archive], files: &[File]) -> Result<bool, Failure> {
         if inner.same + inner.failures.len() > 0 {
             fine &= inner.print(&archive.name(), "maps inside of them");
         }
+        let same = directory(&archive.entries())? == archive.directory_bytes();
+        let gaps =
+            parts(archive)?.into_iter().filter_map(|part| if let Part::Gap(size) = part { Some(size) } else { None });
+        let (count, size) = gaps.fold((0, 0), |(count, sum), size| (count + 1, sum + size));
+        println!(
+            "{}: directory written again: {}; {count} gaps with {size} bytes",
+            archive.name(),
+            if same { "the same" } else { "other bytes" }
+        );
+        fine &= same;
     }
     let loose = files.par_iter().map_init(packer, |packer, file| loose(packer, file)).collect::<Result<Vec<_>, _>>()?;
     if !files.is_empty() {
@@ -100,7 +111,9 @@ pub fn run(archives: &[Archive], files: &[File]) -> Result<bool, Failure> {
     Ok(fine)
 }
 
-fn packer() -> Box<Packer> {
+/// Memory for packing. It is made on the stack first: inlined, it would be in every frame of the parallel iterators.
+#[inline(never)]
+pub fn packer() -> Box<Packer> {
     Box::new(Packer::new())
 }
 
@@ -109,7 +122,7 @@ fn members(archive: &Archive) -> (Streams, Streams) {
     let mut entries = archive.entries();
     // Only campaigns and films are stored as they are, and a film has nothing that is packed.
     entries.retain(|entry| match entry.content {
-        Content::Alias(_) => false,
+        Content::Alias { .. } => false,
         Content::Gzip { .. } => true,
         Content::Stored(_) => kind(entry.name) == "game_maps",
     });

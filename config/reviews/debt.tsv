@@ -104,6 +104,7 @@ bare block	src/game/help_balloon.cpp	{	The balloon gives the bitmap of the surfa
 declared in a source	src/game/*	g_sample_cursor	Its owner heroes4, the start of the program, has no header, and two units use it.
 true or false as number	include/game/image_sequence.h	*(g_disable_* == true*	The game compares with 1 there, and with the plain condition the code of simple_adv_object_image and stationary_combat_object would be another.
 device for the inliner	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show it in is_valid_drag_drop: one more call of 11 bytes before that of get_data, and one more local in the frame.
+device for the inliner	src/game/dialog_magic_university.cpp	t_screen_point*point;	Nobody reads it, but the debug build of 2002 builds a second local there: with it the size and all calls are the same.
 bare number:file version	*	*	What a version of a file brought stands in the code behind the comparison; a name could only repeat the number.
 bare number:geometry	*	*	A place or a size on the screen or on the map: the name beside the number says what it measures. The sizes of a whole screen have a detail of their own and are counted.
 true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*	Two functions of the debug build of 2002 have their size only with it, and the third stands beside them.
@@ -111,6 +112,7 @@ true or false as number	src/game/town_window.cpp	*check_garrison_space(m_town, t
 said to be unused	*	*[Tt]he * is not used*	A parameter that the function does not read, or an enumerator.
 said to be unused	*/cache_base.*	*unused*	Objects of a cache that nobody holds now.
 said to be unused	src/game/compressed_filter.cpp	*read from the other stream and not used*	What is left over goes back to the stream.
+said to be unused	src/game/*	*The width of the * not used*	A call of the debug build of 2002 whose result it throws away.
 declared in a source	src/game/main_menu.cpp	k_text_*_movie	heroes4.cpp has no header.
 declared in a source	src/game/main_menu.cpp	k_text_cinematic_*	heroes4.cpp has no header.
 declared in a source	src/game/adventure_map_window.cpp	k_spell_cursor	With battlefield.h the debug object has 56 initializers and not the 46 of 2002, so the original did not include it there. The header that declared the name is not known.

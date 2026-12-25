@@ -132,7 +132,8 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 VA(0x00472d70, 0x3f2)
 static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_object_type const& type, t_basic_dialog* dialog)
 {
-	t_screen_rect rect;
+	t_screen_rect  rect;
+	t_screen_point center;
 
 	stack.add_bonus(k_stat_morale, amount, type);
 
@@ -141,10 +142,15 @@ static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_obje
 
 	icon->set_value(amount);
 
-	int           center = icon->get_width() / 2;
-	int           top = icon->get_height() + 5;
+	center.x = icon->get_width() / 2;
+	center.y = icon->get_height() + 5;
+
+	int const     k_text_width = 34;
+	int const     k_text_height = 18;
 	std::string   text;
-	t_screen_rect text_rect(center - 17, top, center + 17, top + 18);
+	t_screen_rect text_rect(-k_text_width / 2, 0, k_text_width / 2, k_text_height);
+
+	text_rect += center;
 
 	text = format_string("+%i", amount);
 
@@ -153,15 +159,15 @@ static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_obje
 
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_center_horizontal(true);
-	top = text_rect.bottom + 5;
+	center.y = text_rect.bottom + 5;
 
 	rect = t_screen_rect(0, 0, 52, 52);
 
 	t_creature_icon_window* portrait = new t_creature_icon_window(rect, window, &stack, false);
 
-	rect = t_screen_rect(0, 0, portrait->get_width(), portrait->get_height());
-	rect -= t_screen_point(rect.right / 2, 0);
-	rect += t_screen_point(center, top);
+	rect = portrait->get_client_rect();
+	rect -= t_screen_point(rect.width() / 2, 0);
+	rect += center;
 	portrait->move(rect, true);
 	window->set_size_from_children();
 	dialog->add_display_window(window, stack.get_name(false, -1));

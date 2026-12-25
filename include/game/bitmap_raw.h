@@ -3,6 +3,7 @@
 #define BITMAP_RAW_H
 
 #include "abstract_bitmap.h"
+#include "resource_traits.h"
 
 #include <streambuf>
 
@@ -17,6 +18,14 @@ public:
 	bool init(int width, int height, t_memory_bitmap<t_pixel_32>& bitmap);
 	bool read(std::streambuf& stream, t_progress_handler* handler);
 	bool write(std::streambuf& stream) const;
+};
+
+template <>
+class t_resource_traits<t_bitmap_raw_24>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 class t_bitmap_raw_16 : public t_memory_bitmap<unsigned short>

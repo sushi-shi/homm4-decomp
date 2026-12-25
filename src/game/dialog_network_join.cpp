@@ -202,16 +202,18 @@ namespace
 	}
 }
 
-DATA(0x00a6a830)
-static int g_next_server_id = 1;
-
+// Evidence: next_id stands between the texts of two functions, where VC6 writes a variable of an inline function. One of the file
+// would stand beside k_player_name_value.
 inline t_server_info::t_server_info()
 {
+	DATA(0x00a6a830)
+	static int next_id = 1;
+
 	players = 0;
 	ping = 0;
 	map_difficulty = 0;
-	id = g_next_server_id;
-	g_next_server_id++;
+	id = next_id;
+	next_id++;
 	has_password = false;
 }
 

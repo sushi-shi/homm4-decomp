@@ -22,8 +22,9 @@ int return_zero()
 // the data of memory_buffer and memory_window, to a function that is only `return 0`. .bss has
 // 4,104 bytes behind g_default_pool_initializer, and VC6 lays the variables of .bss in the
 // reverse order of their declarations. It drops a static that nothing uses, so the buffer is not
-// static here. Version 2.2 has both, with the same size, and the initializer of the pool; the
-// versions before have none of the three, nor has the debug build.
+// static here. A static buffer would stay as well if a function used it that the linker left out.
+// Version 2.2 has both, with the same size, and the initializer of the pool; the versions before
+// have none of the three, nor has the debug build.
 DATA(0x00a73248)
 static int (*g_unused_function)() = return_zero;
 DATA(0x00abe878)

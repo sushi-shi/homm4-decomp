@@ -1,16 +1,16 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-auto_arrange(t_creature_array &, const t_creature_array &)	26a8675410c9	h4-combatwin	only places of the locals and three short gaps differ, undecided
-get_preferred_texture(t_terrain_type)	7deade9cb006	h4-combatwin	20 bytes without a call in front of the memset in 2002, undecided
-hero_model_cheat(t_battlefield &, t_cheating_state)	f1da6fc0209c	h4-combatwin	hero in a local; the rest of the difference is a parameter of ok_dialog
-is_river(const t_adventure_map &, const t_level_map_point_2d &)	ebc3bc842ffa	h4-combatwin	three comparisons written out as in get_terrain, one test for each condition; is_water was not in 2002; as long as 2002
-t_combat_window::auto_combat_click(t_button *)	8440ef47be02	h4-combatwin	assert(m_battlefield); net_send_auto_combat is of Complete
-t_combat_window::display_creature_action(t_combat_action_message_displayer &, const t_combat_action_message &)	4dc4e9eeae39	h4-combatwin	no locals for the creature and the priority; two more calls on the messages in 2002, another version
-t_combat_window::end_displayed_creature_action(t_combat_action_message_displayer &)	cd6e78b4f47e	h4-combatwin	iterators in another order in 2002, undecided
-t_combat_window::force_combat_termination(t_combat_result)	56fd189abf05	h4-combatwin	another version in 2002, with the network
-t_combat_window::load_game()	575074543a27	h4-combatwin	one call more between the closes in 2002, no form of ours fits
-t_combat_window::net_send_auto_combat()	1e3fff9fdd55	h4-combatwin	other version of the network in 2002
-t_combat_window::net_send_begin_move(const t_map_point_2d &)	78fd1aae1f75	h4-combatwin	other version of the network in 2002
-t_combat_window::new_game()	7bb27096c0ac	h4-combatwin	one call more between the closes in 2002, no form of ours fits
-t_combat_window::retreat_click(t_button *)	a931d3e9eb63	h4-combatwin	2002 has no question to the player: another version
-t_combat_window::update_status_icons()	ca545e8bd36e	h4-combatwin	two calls more in 2002, undecided
+name	hash	note
+auto_arrange(t_creature_array &, const t_creature_array &)	26a8675410c9	only places of the locals and three short gaps differ, undecided
+get_preferred_texture(t_terrain_type)	7deade9cb006	20 bytes without a call in front of the memset in 2002, undecided
+hero_model_cheat(t_battlefield &, t_cheating_state)	f1da6fc0209c	hero in a local; the rest of the difference is a parameter of ok_dialog
+is_river(const t_adventure_map &, const t_level_map_point_2d &)	ebc3bc842ffa	three comparisons written out as in get_terrain, one test for each condition; is_water was not in 2002; as long as 2002
+t_combat_window::auto_combat_click(t_button *)	8440ef47be02	assert(m_battlefield); net_send_auto_combat is of Complete
+t_combat_window::display_creature_action(t_combat_action_message_displayer &, const t_combat_action_message &)	4dc4e9eeae39	no locals for the creature and the priority; two more calls on the messages in 2002, another version
+t_combat_window::end_displayed_creature_action(t_combat_action_message_displayer &)	cd6e78b4f47e	iterators in another order in 2002, undecided
+t_combat_window::force_combat_termination(t_combat_result)	56fd189abf05	another version in 2002, with the network
+t_combat_window::load_game()	575074543a27	one call more between the closes in 2002, no form of ours fits
+t_combat_window::net_send_auto_combat()	1e3fff9fdd55	other version of the network in 2002
+t_combat_window::net_send_begin_move(const t_map_point_2d &)	78fd1aae1f75	other version of the network in 2002
+t_combat_window::new_game()	7bb27096c0ac	one call more between the closes in 2002, no form of ours fits
+t_combat_window::retreat_click(t_button *)	a931d3e9eb63	2002 has no question to the player: another version
+t_combat_window::update_status_icons()	ca545e8bd36e	two calls more in 2002, undecided

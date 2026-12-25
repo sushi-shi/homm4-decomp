@@ -1,16 +1,16 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-copy_heroes(t_creature_array &, t_creature_array &)	ec71d3143e78	h4-leaf2	form of 2002
-t_seminary_window::buy_clicked(t_button *)	abde45c5d67b	h4-leaf2	open: 2002 has two calls without code in front of the refusal's dialog, not named
-t_seminary_window::choose_skill(t_button *, int)	9c80be0ad0ff	h4-leaf2	exact; 2002 begins with a virtual call that Complete does not have
-t_seminary_window::close_clicked(t_button *)	48e0dd101c95	h4-leaf2	size and calls equal to 2002
-t_seminary_window::create_background()	41aaa2cd3972	h4-leaf2	size and calls equal to 2002
-t_seminary_window::create_buttons()	4c293d1d25b4	h4-leaf2	size and calls equal to 2002
-t_seminary_window::create_rings()	8792941e0039	h4-leaf2	form of 2002 except for the arguments Complete added to the windows
-t_seminary_window::create_skill_buttons()	97a3f70e76d8	h4-leaf2	form of 2002
-t_seminary_window::create_skill_toggle_button(t_screen_rect, t_skill, t_window *, int)	5ac9f129568c	h4-leaf2	form of 2002
-t_seminary_window::enable_learn(bool)	504756045a1c	h4-leaf2	size and calls equal to 2002
-t_seminary_window::get_learnable_skill(t_hero &, t_skill)	abb3699a29a8	h4-leaf2	size and calls equal to 2002
-t_seminary_window::hero_selection_change(t_creature_array_window *, int)	8cfbaa7fdae6	h4-leaf2	form of 2002
-t_seminary_window::select_skills(t_hero &)	585a23cbb98b	h4-leaf2	form of 2002: the assert was lost
-t_seminary_window::set_text()	1cd1c154ed9a	h4-leaf2	size and calls equal to 2002
+name	hash	note
+copy_heroes(t_creature_array &, t_creature_array &)	ec71d3143e78	form of 2002
+t_seminary_window::buy_clicked(t_button *)	abde45c5d67b	open: 2002 has two calls without code in front of the refusal's dialog, not named
+t_seminary_window::choose_skill(t_button *, int)	9c80be0ad0ff	exact; 2002 begins with a virtual call that Complete does not have
+t_seminary_window::close_clicked(t_button *)	48e0dd101c95	size and calls equal to 2002
+t_seminary_window::create_background()	41aaa2cd3972	size and calls equal to 2002
+t_seminary_window::create_buttons()	4c293d1d25b4	size and calls equal to 2002
+t_seminary_window::create_rings()	8792941e0039	form of 2002 except for the arguments Complete added to the windows
+t_seminary_window::create_skill_buttons()	97a3f70e76d8	form of 2002
+t_seminary_window::create_skill_toggle_button(t_screen_rect, t_skill, t_window *, int)	5ac9f129568c	form of 2002
+t_seminary_window::enable_learn(bool)	504756045a1c	size and calls equal to 2002
+t_seminary_window::get_learnable_skill(t_hero &, t_skill)	abb3699a29a8	size and calls equal to 2002
+t_seminary_window::hero_selection_change(t_creature_array_window *, int)	8cfbaa7fdae6	form of 2002
+t_seminary_window::select_skills(t_hero &)	585a23cbb98b	form of 2002: the assert was lost
+t_seminary_window::set_text()	1cd1c154ed9a	size and calls equal to 2002

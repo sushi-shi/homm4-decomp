@@ -1,80 +1,80 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_clip_list::t_clip_list(t_screen_rect *, t_screen_rect *)	7ff42d479478	h4-inline	read beside 2002, nothing lost
-t_window::accept_drag(const t_mouse_event &)	47b1cbe31cdf	h4-inline	read beside 2002, nothing lost
-t_window::accept_drag(t_drag_object *, const t_mouse_event &)	4e2491c473a3	h4-inline	read beside 2002, nothing lost
-t_window::add_child(t_window *)	6675be6af578	h4-inline	read beside 2002, nothing lost
-t_window::begin_drag(t_drag_object *)	ad0dd6a67d64	h4-inline	read beside 2002, nothing lost
-t_window::cancel_drag()	05d1927d5a59	h4-inline	read beside 2002, nothing lost
-t_window::capture_mouse()	370094879863	h4-inline	read beside 2002, nothing lost
-t_window::clear_obscured_regions()	e74c9e1c9b89	h4-inline	read beside 2002, nothing lost
-t_window::close(bool)	69abf0d250fe	h4-inline	read beside 2002, nothing lost
-t_window::close_children()	3da146accca4	h4-inline	read beside 2002, nothing lost
-t_window::close_help_balloon()	1552b31054c8	h4-inline	read beside 2002, nothing lost
-t_window::close_system()	390319ea217e	h4-inline	read beside 2002, nothing lost
-t_window::close_window()	dee6b83a2485	h4-inline	read beside 2002, nothing lost
-t_window::drag_event(const t_mouse_event &)	9728d5f843b4	h4-inline	read beside 2002, nothing lost
-t_window::fit_to_parent_rect()	b031f894ee06	h4-inline	read beside 2002, nothing lost
-t_window::get_child(t_screen_point, bool)	ccad602a94be	h4-inline	read beside 2002, nothing lost
-t_window::get_cursor(bool) const	c25202642f55	h4-inline	read beside 2002, nothing lost
-t_window::get_drag_object()	2c7ae442fe2c	h4-inline	read beside 2002, nothing lost
-t_window::get_help_text(t_screen_point) const	4a3a9cd2194e	h4-inline	read beside 2002, nothing lost
-t_window::get_keyboard_focus()	1dda9dd8e430	h4-inline	read beside 2002, nothing lost
-t_window::get_main_window()	f95b5d70395b	h4-inline	read beside 2002, nothing lost
-t_window::get_modal_window()	c0f92bd825fe	h4-inline	read beside 2002, nothing lost
-t_window::get_mouse_window(t_screen_point)	b659b8d4a2eb	h4-inline	read beside 2002, nothing lost
-t_window::init(const t_screen_rect &)	dff23a8db16f	h4-inline	read beside 2002, nothing lost
-t_window::invalidate()	4f037620ae17	h4-inline	read beside 2002, nothing lost
-t_window::invalidate(const t_clip_list &)	ef6e13b429cc	h4-inline	read beside 2002, nothing lost
-t_window::invalidate(const t_screen_rect &)	98e5b64f705f	h4-inline	read beside 2002, nothing lost
-t_window::invalidate_main_window(const t_screen_rect &)	7dd54d72b148	h4-inline	read beside 2002, nothing lost
-t_window::invalidate_screen_region(const t_clip_list &, bool)	17a08b74fa85	h4-inline	read beside 2002, nothing lost
-t_window::is_child(const t_window *) const	b232ca2c6dea	h4-inline	read beside 2002, nothing lost
-t_window::is_contained(t_screen_point) const	5140a94e2ba2	h4-inline	read beside 2002, nothing lost
-t_window::key_down(t_key_event)	bbec89342611	h4-inline	read beside 2002, nothing lost
-t_window::key_press(char)	0f8367e62d3e	h4-inline	read beside 2002, nothing lost
-t_window::key_up(t_key_event)	df0a519cf5c8	h4-inline	read beside 2002, nothing lost
-t_window::left_button_down(const t_mouse_event &)	cdabea80a0d7	h4-inline	read beside 2002, nothing lost
-t_window::left_button_up(const t_mouse_event &)	a8de741ef43b	h4-inline	read beside 2002, nothing lost
-t_window::left_double_click(const t_mouse_event &)	100ee76c86af	h4-inline	read beside 2002, nothing lost
-t_window::menu_click(int)	18648c9aa29f	h4-inline	read beside 2002, nothing lost
-t_window::mouse_leaving(t_window *, t_window *, const t_mouse_event &)	350acc4225fe	h4-inline	read beside 2002, nothing lost
-t_window::mouse_move(const t_mouse_event &)	a723515223b7	h4-inline	read beside 2002, nothing lost
-t_window::move(const t_screen_rect &, bool)	561ded6cbdbf	h4-inline	read beside 2002, nothing lost
-t_window::move(t_screen_point)	70c83db63c61	h4-inline	read beside 2002, nothing lost
-t_window::move_before(t_window *)	93cf9a302f0e	h4-inline	read beside 2002, nothing lost
-t_window::move_before(t_window_list::iterator)	3f165a5281d9	h4-inline	read beside 2002, nothing lost
-t_window::move_screen_rect(const t_screen_rect &, bool)	59a646655205	h4-inline	read beside 2002, nothing lost
-t_window::move_to_back()	5a956e8f3cd8	h4-inline	read beside 2002, nothing lost
-t_window::move_to_front()	4c6887da9f5a	h4-inline	read beside 2002, nothing lost
-t_window::on_close()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_window::on_keyboard_focus_lost()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_window::on_size_change(const t_screen_rect &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_window::on_visibility_change()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_window::open(const t_screen_rect &, t_window *)	964e0ee48b4e	h4-inline	read beside 2002, nothing lost
-t_window::open_help_balloon(t_screen_point)	abc72e8385bd	h4-inline	read beside 2002, nothing lost
-t_window::paint(t_paint_surface &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_window::paint_changes(t_screen_rect &)	865d47f39296	h4-inline	read beside 2002, nothing lost
-t_window::paint_transparency(t_paint_surface &, t_window_list &)	952ec543e35c	h4-inline	read beside 2002, nothing lost
-t_window::paint_windows(t_screen_rect &)	93db94e90517	h4-inline	read beside 2002, nothing lost
-t_window::painting_needed()	c6bbdc7f912a	h4-inline	read beside 2002, nothing lost
-t_window::release_keyboard_focus()	f500e5bb55da	h4-inline	read beside 2002, nothing lost
-t_window::release_mouse()	3b689782816b	h4-inline	read beside 2002, nothing lost
-t_window::remove_child(t_window *)	effbc37458ce	h4-inline	read beside 2002, nothing lost
-t_window::remove_from_drawing()	d857da32f3e6	h4-inline	read beside 2002, nothing lost
-t_window::right_button_down(const t_mouse_event &)	29f61d5a0902	h4-inline	read beside 2002, nothing lost
-t_window::right_button_up(const t_mouse_event &)	878824caae86	h4-inline	read beside 2002, nothing lost
-t_window::right_double_click(const t_mouse_event &)	33b330f73fa2	h4-inline	read beside 2002, nothing lost
-t_window::run_modal(bool)	95318b99767e	h4-inline	read beside 2002, nothing lost
-t_window::set_child_cursor(t_mouse_window *)	59a40cf36df5	h4-inline	read beside 2002, nothing lost
-t_window::set_cursor(t_mouse_window *, bool)	86d8055431ee	h4-inline	read beside 2002, nothing lost
-t_window::set_drop_shadow(bool)	38bcc3fda9ab	h4-inline	read beside 2002, nothing lost
-t_window::set_keyboard_focus()	78ba919d34cf	h4-inline	read beside 2002, nothing lost
-t_window::set_size_from_children()	a43da03ccb3d	h4-inline	read beside 2002, nothing lost
-t_window::set_visible(bool)	637142f9942c	h4-inline	read beside 2002, nothing lost
-t_window::set_visible_regions(t_clip_list &, t_window_clip_list &, const t_screen_rect &)	816baacc8235	h4-inline	read beside 2002, nothing lost
-t_window::t_window(const t_screen_rect &, t_transparency, t_window *)	c315ddf32498	h4-inline	read beside 2002, nothing lost
-t_window::t_window(t_transparency, t_window *)	2a0a224bd971	h4-inline	read beside 2002, nothing lost
-t_window::update_size()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_window::update_transparency()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_window::~t_window()	abbe7632de87	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_clip_list::t_clip_list(t_screen_rect *, t_screen_rect *)	7ff42d479478	read beside 2002, nothing lost
+t_window::accept_drag(const t_mouse_event &)	47b1cbe31cdf	read beside 2002, nothing lost
+t_window::accept_drag(t_drag_object *, const t_mouse_event &)	4e2491c473a3	read beside 2002, nothing lost
+t_window::add_child(t_window *)	6675be6af578	read beside 2002, nothing lost
+t_window::begin_drag(t_drag_object *)	ad0dd6a67d64	read beside 2002, nothing lost
+t_window::cancel_drag()	05d1927d5a59	read beside 2002, nothing lost
+t_window::capture_mouse()	370094879863	read beside 2002, nothing lost
+t_window::clear_obscured_regions()	e74c9e1c9b89	read beside 2002, nothing lost
+t_window::close(bool)	69abf0d250fe	read beside 2002, nothing lost
+t_window::close_children()	3da146accca4	read beside 2002, nothing lost
+t_window::close_help_balloon()	1552b31054c8	read beside 2002, nothing lost
+t_window::close_system()	390319ea217e	read beside 2002, nothing lost
+t_window::close_window()	dee6b83a2485	read beside 2002, nothing lost
+t_window::drag_event(const t_mouse_event &)	9728d5f843b4	read beside 2002, nothing lost
+t_window::fit_to_parent_rect()	b031f894ee06	read beside 2002, nothing lost
+t_window::get_child(t_screen_point, bool)	ccad602a94be	read beside 2002, nothing lost
+t_window::get_cursor(bool) const	c25202642f55	read beside 2002, nothing lost
+t_window::get_drag_object()	2c7ae442fe2c	read beside 2002, nothing lost
+t_window::get_help_text(t_screen_point) const	4a3a9cd2194e	read beside 2002, nothing lost
+t_window::get_keyboard_focus()	1dda9dd8e430	read beside 2002, nothing lost
+t_window::get_main_window()	f95b5d70395b	read beside 2002, nothing lost
+t_window::get_modal_window()	c0f92bd825fe	read beside 2002, nothing lost
+t_window::get_mouse_window(t_screen_point)	b659b8d4a2eb	read beside 2002, nothing lost
+t_window::init(const t_screen_rect &)	dff23a8db16f	read beside 2002, nothing lost
+t_window::invalidate()	4f037620ae17	read beside 2002, nothing lost
+t_window::invalidate(const t_clip_list &)	ef6e13b429cc	read beside 2002, nothing lost
+t_window::invalidate(const t_screen_rect &)	98e5b64f705f	read beside 2002, nothing lost
+t_window::invalidate_main_window(const t_screen_rect &)	7dd54d72b148	read beside 2002, nothing lost
+t_window::invalidate_screen_region(const t_clip_list &, bool)	17a08b74fa85	read beside 2002, nothing lost
+t_window::is_child(const t_window *) const	b232ca2c6dea	read beside 2002, nothing lost
+t_window::is_contained(t_screen_point) const	5140a94e2ba2	read beside 2002, nothing lost
+t_window::key_down(t_key_event)	bbec89342611	read beside 2002, nothing lost
+t_window::key_press(char)	0f8367e62d3e	read beside 2002, nothing lost
+t_window::key_up(t_key_event)	df0a519cf5c8	read beside 2002, nothing lost
+t_window::left_button_down(const t_mouse_event &)	cdabea80a0d7	read beside 2002, nothing lost
+t_window::left_button_up(const t_mouse_event &)	a8de741ef43b	read beside 2002, nothing lost
+t_window::left_double_click(const t_mouse_event &)	100ee76c86af	read beside 2002, nothing lost
+t_window::menu_click(int)	18648c9aa29f	read beside 2002, nothing lost
+t_window::mouse_leaving(t_window *, t_window *, const t_mouse_event &)	350acc4225fe	read beside 2002, nothing lost
+t_window::mouse_move(const t_mouse_event &)	a723515223b7	read beside 2002, nothing lost
+t_window::move(const t_screen_rect &, bool)	561ded6cbdbf	read beside 2002, nothing lost
+t_window::move(t_screen_point)	70c83db63c61	read beside 2002, nothing lost
+t_window::move_before(t_window *)	93cf9a302f0e	read beside 2002, nothing lost
+t_window::move_before(t_window_list::iterator)	3f165a5281d9	read beside 2002, nothing lost
+t_window::move_screen_rect(const t_screen_rect &, bool)	59a646655205	read beside 2002, nothing lost
+t_window::move_to_back()	5a956e8f3cd8	read beside 2002, nothing lost
+t_window::move_to_front()	4c6887da9f5a	read beside 2002, nothing lost
+t_window::on_close()	b4f911769096	read beside 2002, nothing lost
+t_window::on_keyboard_focus_lost()	b4f911769096	read beside 2002, nothing lost
+t_window::on_size_change(const t_screen_rect &)	b4f911769096	read beside 2002, nothing lost
+t_window::on_visibility_change()	b4f911769096	read beside 2002, nothing lost
+t_window::open(const t_screen_rect &, t_window *)	964e0ee48b4e	read beside 2002, nothing lost
+t_window::open_help_balloon(t_screen_point)	abc72e8385bd	read beside 2002, nothing lost
+t_window::paint(t_paint_surface &)	b4f911769096	read beside 2002, nothing lost
+t_window::paint_changes(t_screen_rect &)	865d47f39296	read beside 2002, nothing lost
+t_window::paint_transparency(t_paint_surface &, t_window_list &)	952ec543e35c	read beside 2002, nothing lost
+t_window::paint_windows(t_screen_rect &)	93db94e90517	read beside 2002, nothing lost
+t_window::painting_needed()	c6bbdc7f912a	read beside 2002, nothing lost
+t_window::release_keyboard_focus()	f500e5bb55da	read beside 2002, nothing lost
+t_window::release_mouse()	3b689782816b	read beside 2002, nothing lost
+t_window::remove_child(t_window *)	effbc37458ce	read beside 2002, nothing lost
+t_window::remove_from_drawing()	d857da32f3e6	read beside 2002, nothing lost
+t_window::right_button_down(const t_mouse_event &)	29f61d5a0902	read beside 2002, nothing lost
+t_window::right_button_up(const t_mouse_event &)	878824caae86	read beside 2002, nothing lost
+t_window::right_double_click(const t_mouse_event &)	33b330f73fa2	read beside 2002, nothing lost
+t_window::run_modal(bool)	95318b99767e	read beside 2002, nothing lost
+t_window::set_child_cursor(t_mouse_window *)	59a40cf36df5	read beside 2002, nothing lost
+t_window::set_cursor(t_mouse_window *, bool)	86d8055431ee	read beside 2002, nothing lost
+t_window::set_drop_shadow(bool)	38bcc3fda9ab	read beside 2002, nothing lost
+t_window::set_keyboard_focus()	78ba919d34cf	read beside 2002, nothing lost
+t_window::set_size_from_children()	a43da03ccb3d	read beside 2002, nothing lost
+t_window::set_visible(bool)	637142f9942c	read beside 2002, nothing lost
+t_window::set_visible_regions(t_clip_list &, t_window_clip_list &, const t_screen_rect &)	816baacc8235	read beside 2002, nothing lost
+t_window::t_window(const t_screen_rect &, t_transparency, t_window *)	c315ddf32498	read beside 2002, nothing lost
+t_window::t_window(t_transparency, t_window *)	2a0a224bd971	read beside 2002, nothing lost
+t_window::update_size()	b4f911769096	read beside 2002, nothing lost
+t_window::update_transparency()	b4f911769096	read beside 2002, nothing lost
+t_window::~t_window()	abbe7632de87	read beside 2002, nothing lost

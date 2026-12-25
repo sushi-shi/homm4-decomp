@@ -1,51 +1,51 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-add_creatures(t_creature_array &, t_simulated_combat_creature_list &, bool, double, const t_abstract_grail_data_source &, int)	3cd5405fd9ba	names1	2002 has other arguments; read, nothing written out
-get_enchantment_value(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &, int, const bool *)	94d698d3f1a1	names1	equal to 2002
-get_spell_damage(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &)	bea944b5d4e5	names1	equal to 2002
-get_spell_damage(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &, int)	38454529ea74	names1	equal to 2002
-get_summoning_value(const t_simulated_combat_creature &, t_spell)	a5725133cff9	names1	equal to 2002
-t_simulated_combat::add(t_simulated_combat_creature *)	fc04444015e1	names1	equal to 2002
-t_simulated_combat::cast_damage(t_simulated_combat_creature &, t_spell, t_simulated_combat_creature &)	f19bebc3ac9e	names1	equal to 2002
-t_simulated_combat::cast_spell(t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *, t_simulated_combat_creature *)	fb928d3ee3b7	names1	equal to 2002
-t_simulated_combat::cast_summoning(t_simulated_combat_creature &, t_spell)	8232a3454554	names1	equal to 2002
-t_simulated_combat::choose_action(t_simulated_combat_creature &)	65633b59984c	names1	same calls; open: +3, -1, +2 around can_shoot
-t_simulated_combat::choose_damage_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&)	d2adccc5162b	names1	equal to 2002
-t_simulated_combat::choose_sacrifice_target(const t_simulated_combat_creature &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	f5835632d42f	names1	equal to 2002
-t_simulated_combat::choose_spell(const t_simulated_combat_creature &, t_spell &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	4b3d3cb06f80	names1	equal to 2002
-t_simulated_combat::choose_spell_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&)	70f5e8d0c617	names1	equal to 2002
-t_simulated_combat::choose_spell_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	b78ab683284a	names1	equal to 2002
-t_simulated_combat::finalize_combat(t_adventure_frame *, const bool *, t_counted_ptr<t_army> &)	cc9430e0bace	names1	2002 has fewer arguments; read, nothing written out
-t_simulated_combat::get_losses() const	f215dd2cc286	names1	equal to 2002
-t_simulated_combat::get_mass_spell_value(const t_simulated_combat_creature &, t_spell) const	8409f6dd8bea	names1	equal to 2002
-t_simulated_combat::get_spell_target_value(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &) const	9f73eddb2ff1	names1	equal to 2002
-t_simulated_combat::initialize()	3b927015e0e9	names1	equal to 2002
-t_simulated_combat::query_combat_value() const	3b24462eda02	names1	as long as in 2002; only the slots of the two counts differ (their names)
-t_simulated_combat::query_value_drop() const	550c30b28809	names1	equal to 2002
-t_simulated_combat::record_results(t_adventure_frame *)	787b64cf5ece	names1	m_keeps_artifacts is Complete's; open: two calls of 2002 without a name, one between begin and ++ of the first loop, one behind consolidate
-t_simulated_combat::report_results(t_adventure_frame *)	de91a56df6fa	names1	Complete's additions (555 bytes); the rest reads as in 2002
-t_simulated_combat::run()	c31c28d9a2f6	names1	equal to 2002
-t_simulated_combat::select_next_creature(bool)	96ee97efb0f7	names1	equal to 2002
-t_simulated_combat::set_effectiveness(bool, double)	21caecb69b1a	names1	equal to 2002
-t_simulated_combat::set_keeps_artifacts(bool)	107e813fd465	names1	Complete's own, not in 2002; read, nothing written out
-t_simulated_combat::t_simulated_combat(t_creature_array &, t_player *, int, t_creature_array &, t_player *, int, t_adventure_map &, const t_adv_map_point &, t_town *, const t_combat_escape_data &)	4c5f435243ea	names1	2002 has other arguments; read, nothing written out
-t_simulated_combat::t_simulated_combat(t_creature_array **, t_player **, t_town *, const t_adv_map_point &, bool, const t_abstract_grail_data_source &, int, const t_abstract_grail_data_source &, int, const t_combat_escape_data &)	926d80e6c183	names1	2002 has other arguments; read, nothing written out
-t_simulated_combat::update_attacking_force()	3419930eb0e4	names1	equal to 2002
-t_simulated_combat::~t_simulated_combat()	b4f911769096	names1	equal to 2002
-t_simulated_combat_creature::add_wounds(int, int)	21fd517eea4f	names1	equal to 2002
-t_simulated_combat_creature::can_retaliate(const t_simulated_combat_creature &) const	a0318c04b73a	names1	equal to 2002
-t_simulated_combat_creature::can_shoot() const	34ac2adc745a	names1	equal to 2002
-t_simulated_combat_creature::cast_spell_on(t_spell, t_simulated_combat_creature &)	c51f729645be	names1	equal to 2002
-t_simulated_combat_creature::do_attack(t_simulated_combat_creature &, bool, bool, int, int)	d2c9ff255c15	names1	equal to 2002
-t_simulated_combat_creature::do_melee(t_simulated_combat_creature &, int)	3a6afef991cf	names1	equal to 2002
-t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature &, int)	907b7da3e641	names1	equal to 2002
-t_simulated_combat_creature::get_damage(const t_simulated_combat_creature &) const	1f003955cc78	names1	same calls; 2002 fits 'if (distance > 0)' with the defense taken after the damage, the game's code has our order
-t_simulated_combat_creature::get_grail_data() const	a4207519606c	names1	equal to 2002
-t_simulated_combat_creature::heal(int)	ad7e1d9d43f1	names1	equal to 2002
-t_simulated_combat_creature::process_new_turn()	0428d12d5ea8	names1	equal to 2002
-t_simulated_combat_creature::resurrect(int)	6aa05b2615b3	names1	equal to 2002
-t_simulated_combat_creature::set_enchantment(t_spell, int, int)	4d346dd01d40	names1	equal to 2002
-t_simulated_combat_creature::set_spell(t_spell, const t_combat_action_message &, int, t_spell_source)	7800ee85255a	names1	equal to 2002
-t_simulated_combat_creature::set_spell(t_spell, int, t_spell_source)	34c6f593135e	names1	equal to 2002
-t_simulated_combat_creature::t_simulated_combat_creature(const t_combat_creature &)	f6ae8aba168f	names1	same calls; 2002 sets one int less
-t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack *, int, bool, double, const t_abstract_grail_data_source &, int)	b3331a0b97b6	names1	2002 has other arguments; read, nothing written out
+name	hash	note
+add_creatures(t_creature_array &, t_simulated_combat_creature_list &, bool, double, const t_abstract_grail_data_source &, int)	3cd5405fd9ba	2002 has other arguments; read, nothing written out
+get_enchantment_value(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &, int, const bool *)	94d698d3f1a1	equal to 2002
+get_spell_damage(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &)	bea944b5d4e5	equal to 2002
+get_spell_damage(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &, int)	38454529ea74	equal to 2002
+get_summoning_value(const t_simulated_combat_creature &, t_spell)	a5725133cff9	equal to 2002
+t_simulated_combat::add(t_simulated_combat_creature *)	fc04444015e1	equal to 2002
+t_simulated_combat::cast_damage(t_simulated_combat_creature &, t_spell, t_simulated_combat_creature &)	f19bebc3ac9e	equal to 2002
+t_simulated_combat::cast_spell(t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *, t_simulated_combat_creature *)	fb928d3ee3b7	equal to 2002
+t_simulated_combat::cast_summoning(t_simulated_combat_creature &, t_spell)	8232a3454554	equal to 2002
+t_simulated_combat::choose_action(t_simulated_combat_creature &)	65633b59984c	same calls; open: +3, -1, +2 around can_shoot
+t_simulated_combat::choose_damage_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&)	d2adccc5162b	equal to 2002
+t_simulated_combat::choose_sacrifice_target(const t_simulated_combat_creature &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	f5835632d42f	equal to 2002
+t_simulated_combat::choose_spell(const t_simulated_combat_creature &, t_spell &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	4b3d3cb06f80	equal to 2002
+t_simulated_combat::choose_spell_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&)	70f5e8d0c617	equal to 2002
+t_simulated_combat::choose_spell_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	b78ab683284a	equal to 2002
+t_simulated_combat::finalize_combat(t_adventure_frame *, const bool *, t_counted_ptr<t_army> &)	cc9430e0bace	2002 has fewer arguments; read, nothing written out
+t_simulated_combat::get_losses() const	f215dd2cc286	equal to 2002
+t_simulated_combat::get_mass_spell_value(const t_simulated_combat_creature &, t_spell) const	8409f6dd8bea	equal to 2002
+t_simulated_combat::get_spell_target_value(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &) const	9f73eddb2ff1	equal to 2002
+t_simulated_combat::initialize()	3b927015e0e9	equal to 2002
+t_simulated_combat::query_combat_value() const	3b24462eda02	as long as in 2002; only the slots of the two counts differ (their names)
+t_simulated_combat::query_value_drop() const	550c30b28809	equal to 2002
+t_simulated_combat::record_results(t_adventure_frame *)	787b64cf5ece	m_keeps_artifacts is Complete's; open: two calls of 2002 without a name, one between begin and ++ of the first loop, one behind consolidate
+t_simulated_combat::report_results(t_adventure_frame *)	de91a56df6fa	Complete's additions (555 bytes); the rest reads as in 2002
+t_simulated_combat::run()	c31c28d9a2f6	equal to 2002
+t_simulated_combat::select_next_creature(bool)	96ee97efb0f7	equal to 2002
+t_simulated_combat::set_effectiveness(bool, double)	21caecb69b1a	equal to 2002
+t_simulated_combat::set_keeps_artifacts(bool)	107e813fd465	Complete's own, not in 2002; read, nothing written out
+t_simulated_combat::t_simulated_combat(t_creature_array &, t_player *, int, t_creature_array &, t_player *, int, t_adventure_map &, const t_adv_map_point &, t_town *, const t_combat_escape_data &)	4c5f435243ea	2002 has other arguments; read, nothing written out
+t_simulated_combat::t_simulated_combat(t_creature_array **, t_player **, t_town *, const t_adv_map_point &, bool, const t_abstract_grail_data_source &, int, const t_abstract_grail_data_source &, int, const t_combat_escape_data &)	926d80e6c183	2002 has other arguments; read, nothing written out
+t_simulated_combat::update_attacking_force()	3419930eb0e4	equal to 2002
+t_simulated_combat::~t_simulated_combat()	b4f911769096	equal to 2002
+t_simulated_combat_creature::add_wounds(int, int)	21fd517eea4f	equal to 2002
+t_simulated_combat_creature::can_retaliate(const t_simulated_combat_creature &) const	a0318c04b73a	equal to 2002
+t_simulated_combat_creature::can_shoot() const	34ac2adc745a	equal to 2002
+t_simulated_combat_creature::cast_spell_on(t_spell, t_simulated_combat_creature &)	c51f729645be	equal to 2002
+t_simulated_combat_creature::do_attack(t_simulated_combat_creature &, bool, bool, int, int)	d2c9ff255c15	equal to 2002
+t_simulated_combat_creature::do_melee(t_simulated_combat_creature &, int)	3a6afef991cf	equal to 2002
+t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature &, int)	907b7da3e641	equal to 2002
+t_simulated_combat_creature::get_damage(const t_simulated_combat_creature &) const	1f003955cc78	same calls; 2002 fits 'if (distance > 0)' with the defense taken after the damage, the game's code has our order
+t_simulated_combat_creature::get_grail_data() const	a4207519606c	equal to 2002
+t_simulated_combat_creature::heal(int)	ad7e1d9d43f1	equal to 2002
+t_simulated_combat_creature::process_new_turn()	0428d12d5ea8	equal to 2002
+t_simulated_combat_creature::resurrect(int)	6aa05b2615b3	equal to 2002
+t_simulated_combat_creature::set_enchantment(t_spell, int, int)	4d346dd01d40	equal to 2002
+t_simulated_combat_creature::set_spell(t_spell, const t_combat_action_message &, int, t_spell_source)	7800ee85255a	equal to 2002
+t_simulated_combat_creature::set_spell(t_spell, int, t_spell_source)	34c6f593135e	equal to 2002
+t_simulated_combat_creature::t_simulated_combat_creature(const t_combat_creature &)	f6ae8aba168f	same calls; 2002 sets one int less
+t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack *, int, bool, double, const t_abstract_grail_data_source &, int)	b3331a0b97b6	2002 has other arguments; read, nothing written out

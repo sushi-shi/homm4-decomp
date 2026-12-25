@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_model_name(t_direction, t_direction, t_path_arrow_color)	402c722cf4a5	names5	2002 adds 8 before & 7, put in
-t_path_arrow::clone() const	08bfa92be125	names5	equal to 2002
-t_path_arrow::get_name() const	62225e3ef8ea	names5	equal to 2002
-t_path_arrow::is_event_recordable() const	471923a36e09	names5	equal to 2002
-t_path_arrow::t_path_arrow(t_direction, t_direction, t_path_arrow_color)	b4f911769096	names5	equal to 2002
+name	hash	note
+get_model_name(t_direction, t_direction, t_path_arrow_color)	402c722cf4a5	2002 adds 8 before & 7, put in
+t_path_arrow::clone() const	08bfa92be125	equal to 2002
+t_path_arrow::get_name() const	62225e3ef8ea	equal to 2002
+t_path_arrow::is_event_recordable() const	471923a36e09	equal to 2002
+t_path_arrow::t_path_arrow(t_direction, t_direction, t_path_arrow_color)	b4f911769096	equal to 2002

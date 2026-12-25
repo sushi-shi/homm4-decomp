@@ -1,24 +1,24 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_suggest_retreat_done_listener::get_result() const	fe967a394d29	names1	read beside 2002, nothing lost
--::t_suggest_retreat_done_listener::on_combat_terminated()	2c7e0d2594cf	names1	read beside 2002, nothing lost
--::t_suggest_retreat_done_listener::process_message(t_counted_ptr<t_network_message>)	13fd9ede8973	names1	read beside 2002, nothing lost
--::t_suggest_retreat_done_listener::t_suggest_retreat_done_listener(t_battlefield &, t_combat_window *)	f9deae31d5a6	names1	read beside 2002, nothing lost
--::t_suggest_retreat_done_listener::~t_suggest_retreat_done_listener()	889001fcf186	names1	read beside 2002, nothing lost
-ai_check_retreat(t_battlefield &)	26acba33c21c	names1	2002 sent the message to the network itself (6 calls more) and had an assert before can_surrender
-request_surrender(t_battlefield &, bool, bool &)	4d1ded55a9a1	names1	read beside 2002, nothing lost
-should_retreat(t_battlefield &, bool)	3b2e21add9f2	names1	read beside 2002, nothing lost
-suggest_retreat(t_battlefield &, bool)	92f94dcc4e10	names1	2002 asked a town for its name at both places (a virtual call without arguments that returns a string: the bytes fit exactly, t_abstract_town::get_name); Complete reads the kept town_names, so nothing is lost
-t_abstract_combat_ai_action::set_weight(double, int, int, int)	2f4e716c2819	names1	read beside 2002, nothing lost
-t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, bool, double)	fbf90c4978fc	names1	read beside 2002, nothing lost
-t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, bool, double, double)	1392fe28a636	names1	read beside 2002, nothing lost
-t_combat_ai::area_effect_point_is_better(const t_area_effect_point &, const t_area_effect_point &) const	e21908c2c2e5	names1	equal to 2002
-t_combat_ai::consider_action(t_abstract_combat_ai_action *)	1af1129cbe72	names1	equal to 2002
-t_combat_ai::generate_ranged()	3b129178e0c8	h4-leaf5	exact with both compilers; the large area and its shape are new in Complete, the Mac and 2002 lack them; the parentheses of insertion and range_iter are a choice by RTM's cost (h4-frame), 2002 cannot tell; before: read beside 2002, nothing lost
-t_combat_ai::generate_spell()	a6724e3657dd	names1	equal to 2002
-t_combat_ai::get_best_action()	1f71aa1df052	names1	read beside 2002, nothing lost
-t_combat_ai::get_best_of_list(t_action_list &)	020b7ca2557f	names1	equal to 2002
-t_combat_ai::get_zoc_change_weight(int, const t_combat_creature &, bool, int)	9be6ac4a87a7	names1	2002 has an assert on a number after get_total_hits, nothing else
-t_combat_ai::t_combat_ai(t_combat_creature &)	6c4ab2168297	names1	equal to 2002
-t_combat_ai::would_interfere(const t_combat_creature &, const t_combat_creature &, int, bool)	433e91caacd7	names1	equal to 2002
-threatens_enemies(const t_combat_creature &)	a9e3cd8565be	names1	equal to 2002
+name	hash	note
+-::t_suggest_retreat_done_listener::get_result() const	fe967a394d29	read beside 2002, nothing lost
+-::t_suggest_retreat_done_listener::on_combat_terminated()	2c7e0d2594cf	read beside 2002, nothing lost
+-::t_suggest_retreat_done_listener::process_message(t_counted_ptr<t_network_message>)	13fd9ede8973	read beside 2002, nothing lost
+-::t_suggest_retreat_done_listener::t_suggest_retreat_done_listener(t_battlefield &, t_combat_window *)	f9deae31d5a6	read beside 2002, nothing lost
+-::t_suggest_retreat_done_listener::~t_suggest_retreat_done_listener()	889001fcf186	read beside 2002, nothing lost
+ai_check_retreat(t_battlefield &)	26acba33c21c	2002 sent the message to the network itself (6 calls more) and had an assert before can_surrender
+request_surrender(t_battlefield &, bool, bool &)	4d1ded55a9a1	read beside 2002, nothing lost
+should_retreat(t_battlefield &, bool)	3b2e21add9f2	read beside 2002, nothing lost
+suggest_retreat(t_battlefield &, bool)	92f94dcc4e10	2002 asked a town for its name at both places (a virtual call without arguments that returns a string: the bytes fit exactly, t_abstract_town::get_name); Complete reads the kept town_names, so nothing is lost
+t_abstract_combat_ai_action::set_weight(double, int, int, int)	2f4e716c2819	read beside 2002, nothing lost
+t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, bool, double)	fbf90c4978fc	read beside 2002, nothing lost
+t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, bool, double, double)	1392fe28a636	read beside 2002, nothing lost
+t_combat_ai::area_effect_point_is_better(const t_area_effect_point &, const t_area_effect_point &) const	e21908c2c2e5	equal to 2002
+t_combat_ai::consider_action(t_abstract_combat_ai_action *)	1af1129cbe72	equal to 2002
+t_combat_ai::generate_ranged()	3b129178e0c8	exact with both compilers; the large area and its shape are new in Complete, the Mac and 2002 lack them; the parentheses of insertion and range_iter are a choice by RTM's cost, 2002 cannot tell; before: read beside 2002, nothing lost
+t_combat_ai::generate_spell()	a6724e3657dd	equal to 2002
+t_combat_ai::get_best_action()	1f71aa1df052	read beside 2002, nothing lost
+t_combat_ai::get_best_of_list(t_action_list &)	020b7ca2557f	equal to 2002
+t_combat_ai::get_zoc_change_weight(int, const t_combat_creature &, bool, int)	9be6ac4a87a7	2002 has an assert on a number after get_total_hits, nothing else
+t_combat_ai::t_combat_ai(t_combat_creature &)	6c4ab2168297	equal to 2002
+t_combat_ai::would_interfere(const t_combat_creature &, const t_combat_creature &, int, bool)	433e91caacd7	equal to 2002
+threatens_enemies(const t_combat_creature &)	a9e3cd8565be	equal to 2002

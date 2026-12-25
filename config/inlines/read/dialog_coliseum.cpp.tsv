@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_coliseum::cancel_clicked()	313bb20a90ea	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_dialog_coliseum::close_dialog()	6b2508d099e8	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_dialog_coliseum::hero_selection_change(t_creature_stack *)	318830ff4ac7	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_dialog_coliseum::ok_clicked()	0322817e201e	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame *, t_adv_coliseum *, const std::vector<t_coliseum_hero> &)	e1a9001ae33d	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+t_dialog_coliseum::cancel_clicked()	313bb20a90ea	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_coliseum::close_dialog()	6b2508d099e8	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_coliseum::hero_selection_change(t_creature_stack *)	318830ff4ac7	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_coliseum::ok_clicked()	0322817e201e	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame *, t_adv_coliseum *, const std::vector<t_coliseum_hero> &)	e1a9001ae33d	read whole; the calls lie where 2002 has them, nothing of the database fits

@@ -1,68 +1,68 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_find_nearby_space_scanner::find_nearby_space(t_adv_map_point &, t_adventure_path_finder &, const t_creature_array &)	0c8ef263ef92	names1	equal to 2002
--::t_find_nearby_space_scanner::pathfinder_callback(const t_adventure_path_point &, bool &)	199b7b85fa60	names1	equal to 2002
-find_adjacent_space_helper(const t_adv_map_point &, bool &, t_find_adjacent_space_helper_data &)	ff53da8bd644	names1	equal to 2002
-t_adventure_object::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	b4f911769096	names1	equal to 2002
-t_adventure_object::blocks_army(const t_creature_array &, t_path_search_type) const	471923a36e09	names1	equal to 2002
-t_adventure_object::clone() const	29d173bb468f	names1	equal to 2002
-t_adventure_object::destroy()	60bfff9fdac1	names1	equal to 2002
-t_adventure_object::find_adjacent_space(t_adv_map_point &, const t_creature_array &, bool, t_handler_2<const t_adv_map_point &, bool &>) const	25ed655a3cd4	names1	equal to 2002
-t_adventure_object::find_adjacent_space(t_adv_map_point &, const t_creature_array &, t_handler_2<const t_adv_map_point &, bool &>) const	37da63f788cc	names1	equal to 2002
-t_adventure_object::find_nearby_space(t_adv_map_point &, const t_creature_array &) const	7fb3d7637323	names1	same calls but one operator-> of the pathfinding subject; bigger frame in 2002; the rest is Complete's
-t_adventure_object::float_object()	cabc2894a6bc	names1	equal to 2002
-t_adventure_object::get_adventure_frame() const	cd8292183573	names1	equal to 2002
-t_adventure_object::get_adventure_object()	53dedd0ef0a7	names1	equal to 2002
-t_adventure_object::get_ai() const	b09659e01618	names1	equal to 2002
-t_adventure_object::get_anti_stealth_level() const	5d1427d42fc1	names1	equal to 2002
-t_adventure_object::get_attack_range() const	44f218f2509f	names1	equal to 2002
-t_adventure_object::get_balloon_help() const	043dd8d13d41	names1	equal to 2002
-t_adventure_object::get_cursor(const t_adventure_map_window &, const t_army *) const	7de0625b14c8	names1	equal to 2002
-t_adventure_object::get_icon_type() const	5d1427d42fc1	names1	equal to 2002
-t_adventure_object::get_information_level() const	b222cb088056	names1	equal to 2002
-t_adventure_object::get_map() const	67cfe3e02c13	names1	equal to 2002
-t_adventure_object::get_map_window() const	cacae5148b73	names1	equal to 2002
-t_adventure_object::get_scouting_range() const	44f218f2509f	names1	equal to 2002
-t_adventure_object::get_trigger_cell(t_adv_map_point &) const	ac51331f180e	names1	equal to 2002
-t_adventure_object::get_version() const	44f218f2509f	names1	equal to 2002
-t_adventure_object::hidden_by_fog_of_war(int) const	58504b01f8c2	names1	equal to 2002
-t_adventure_object::hidden_by_shroud(int) const	94e29d0ad015	names1	equal to 2002
-t_adventure_object::initialize(t_adventure_map &)	b4f911769096	names1	equal to 2002
-t_adventure_object::is_bridge() const	471923a36e09	names1	equal to 2002
-t_adventure_object::is_event_recordable() const	e2bfb3037911	names1	equal to 2002
-t_adventure_object::is_ramp() const	471923a36e09	names1	equal to 2002
-t_adventure_object::is_removable() const	471923a36e09	names1	equal to 2002
-t_adventure_object::is_triggered_by(const t_creature_array &) const	11664b9bcd20	names1	equal to 2002
-t_adventure_object::is_under_fog_of_war(int) const	8808d2f481cb	names1	equal to 2002
-t_adventure_object::is_under_shroud(int) const	48b73baf0476	names1	equal to 2002
-t_adventure_object::left_double_click(const t_mouse_event &, t_adventure_frame *)	b4f911769096	names1	equal to 2002
-t_adventure_object::mark_visibility(int, t_map_segment_overlay<t_tile_visibility_data> &) const	3dfb07674b44	names1	open: 2002 has two calls more in front of is_on_map (+54), their names are not known
-t_adventure_object::move(const t_adv_map_point &)	102856499641	names1	equal to 2002
-t_adventure_object::on_adventure_map_destruction()	26031084e739	names1	2002 has an empty body; the reset of m_map is Complete's
-t_adventure_object::on_begin_turn()	b4f911769096	names1	equal to 2002
-t_adventure_object::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	b4f911769096	names1	equal to 2002
-t_adventure_object::on_end_turn()	b4f911769096	names1	equal to 2002
-t_adventure_object::on_event_record_start()	b4f911769096	names1	Complete's own, not in 2002; read, nothing written out
-t_adventure_object::on_move_begin()	3605a04b457d	names1	equal to 2002
-t_adventure_object::on_move_end()	945048c3e653	names1	equal to 2002
-t_adventure_object::on_owner_changed(int, int)	ecf10c5fc57c	names1	equal to 2002
-t_adventure_object::on_removed()	6808415bcdd4	names1	equal to 2002
-t_adventure_object::on_scouting_range_changed(int, int)	6877e9368710	names1	equal to 2002
-t_adventure_object::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	b4f911769096	names1	equal to 2002
-t_adventure_object::place(t_adventure_map &, const t_adv_map_point &)	cd8daaa4d516	names1	equal to 2002
-t_adventure_object::preplacement(t_adventure_map &, int)	471923a36e09	names1	equal to 2002
-t_adventure_object::preprocess_new_day()	b4f911769096	names1	equal to 2002
-t_adventure_object::process_continuous_events(t_adventure_map &)	471923a36e09	names1	equal to 2002
-t_adventure_object::process_new_day()	b4f911769096	names1	equal to 2002
-t_adventure_object::process_timed_events(t_adventure_map &, bool)	471923a36e09	names1	equal to 2002
-t_adventure_object::process_triggerable_events(t_adventure_map &, const std::string &)	471923a36e09	names1	equal to 2002
-t_adventure_object::read_from_map(std::streambuf &, t_progress_handler *)	4cf4d073279d	names1	equal to 2002
-t_adventure_object::right_click(const t_mouse_event &, t_adventure_frame *)	b4f911769096	names1	equal to 2002
-t_adventure_object::scan_adjacent_spaces(t_handler_3<const t_adv_map_point &, const t_adv_map_point &, bool &>, t_adv_map_point &) const	a94e9fd2c686	names1	exact now with the point's own operator= and + ; 2002 has no table of offsets but get_direction_offset and enum_incr, and two default-constructed points more
-t_adventure_object::set_event_recordable(bool)	357d58371fc4	names1	equal to 2002
-t_adventure_object::sink_object()	f0d043f95d6d	names1	equal to 2002
-t_adventure_object::t_adventure_object()	6b955e0f3423	names1	equal to 2002
-t_adventure_object::trigger_event(t_army &)	471923a36e09	names1	equal to 2002
-t_adventure_object::update_state()	b4f911769096	names1	equal to 2002
-t_adventure_object::uses_bridge_heights() const	28fda7736269	names1	equal to 2002
-t_adventure_object::~t_adventure_object()	397a5785438e	names1	equal to 2002
+name	hash	note
+-::t_find_nearby_space_scanner::find_nearby_space(t_adv_map_point &, t_adventure_path_finder &, const t_creature_array &)	0c8ef263ef92	equal to 2002
+-::t_find_nearby_space_scanner::pathfinder_callback(const t_adventure_path_point &, bool &)	199b7b85fa60	equal to 2002
+find_adjacent_space_helper(const t_adv_map_point &, bool &, t_find_adjacent_space_helper_data &)	ff53da8bd644	equal to 2002
+t_adventure_object::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	b4f911769096	equal to 2002
+t_adventure_object::blocks_army(const t_creature_array &, t_path_search_type) const	471923a36e09	equal to 2002
+t_adventure_object::clone() const	29d173bb468f	equal to 2002
+t_adventure_object::destroy()	60bfff9fdac1	equal to 2002
+t_adventure_object::find_adjacent_space(t_adv_map_point &, const t_creature_array &, bool, t_handler_2<const t_adv_map_point &, bool &>) const	25ed655a3cd4	equal to 2002
+t_adventure_object::find_adjacent_space(t_adv_map_point &, const t_creature_array &, t_handler_2<const t_adv_map_point &, bool &>) const	37da63f788cc	equal to 2002
+t_adventure_object::find_nearby_space(t_adv_map_point &, const t_creature_array &) const	7fb3d7637323	same calls but one operator-> of the pathfinding subject; bigger frame in 2002; the rest is Complete's
+t_adventure_object::float_object()	cabc2894a6bc	equal to 2002
+t_adventure_object::get_adventure_frame() const	cd8292183573	equal to 2002
+t_adventure_object::get_adventure_object()	53dedd0ef0a7	equal to 2002
+t_adventure_object::get_ai() const	b09659e01618	equal to 2002
+t_adventure_object::get_anti_stealth_level() const	5d1427d42fc1	equal to 2002
+t_adventure_object::get_attack_range() const	44f218f2509f	equal to 2002
+t_adventure_object::get_balloon_help() const	043dd8d13d41	equal to 2002
+t_adventure_object::get_cursor(const t_adventure_map_window &, const t_army *) const	7de0625b14c8	equal to 2002
+t_adventure_object::get_icon_type() const	5d1427d42fc1	equal to 2002
+t_adventure_object::get_information_level() const	b222cb088056	equal to 2002
+t_adventure_object::get_map() const	67cfe3e02c13	equal to 2002
+t_adventure_object::get_map_window() const	cacae5148b73	equal to 2002
+t_adventure_object::get_scouting_range() const	44f218f2509f	equal to 2002
+t_adventure_object::get_trigger_cell(t_adv_map_point &) const	ac51331f180e	equal to 2002
+t_adventure_object::get_version() const	44f218f2509f	equal to 2002
+t_adventure_object::hidden_by_fog_of_war(int) const	58504b01f8c2	equal to 2002
+t_adventure_object::hidden_by_shroud(int) const	94e29d0ad015	equal to 2002
+t_adventure_object::initialize(t_adventure_map &)	b4f911769096	equal to 2002
+t_adventure_object::is_bridge() const	471923a36e09	equal to 2002
+t_adventure_object::is_event_recordable() const	e2bfb3037911	equal to 2002
+t_adventure_object::is_ramp() const	471923a36e09	equal to 2002
+t_adventure_object::is_removable() const	471923a36e09	equal to 2002
+t_adventure_object::is_triggered_by(const t_creature_array &) const	11664b9bcd20	equal to 2002
+t_adventure_object::is_under_fog_of_war(int) const	8808d2f481cb	equal to 2002
+t_adventure_object::is_under_shroud(int) const	48b73baf0476	equal to 2002
+t_adventure_object::left_double_click(const t_mouse_event &, t_adventure_frame *)	b4f911769096	equal to 2002
+t_adventure_object::mark_visibility(int, t_map_segment_overlay<t_tile_visibility_data> &) const	3dfb07674b44	open: 2002 has two calls more in front of is_on_map (+54), their names are not known
+t_adventure_object::move(const t_adv_map_point &)	102856499641	equal to 2002
+t_adventure_object::on_adventure_map_destruction()	26031084e739	2002 has an empty body; the reset of m_map is Complete's
+t_adventure_object::on_begin_turn()	b4f911769096	equal to 2002
+t_adventure_object::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	b4f911769096	equal to 2002
+t_adventure_object::on_end_turn()	b4f911769096	equal to 2002
+t_adventure_object::on_event_record_start()	b4f911769096	Complete's own, not in 2002; read, nothing written out
+t_adventure_object::on_move_begin()	3605a04b457d	equal to 2002
+t_adventure_object::on_move_end()	945048c3e653	equal to 2002
+t_adventure_object::on_owner_changed(int, int)	ecf10c5fc57c	equal to 2002
+t_adventure_object::on_removed()	6808415bcdd4	equal to 2002
+t_adventure_object::on_scouting_range_changed(int, int)	6877e9368710	equal to 2002
+t_adventure_object::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	b4f911769096	equal to 2002
+t_adventure_object::place(t_adventure_map &, const t_adv_map_point &)	cd8daaa4d516	equal to 2002
+t_adventure_object::preplacement(t_adventure_map &, int)	471923a36e09	equal to 2002
+t_adventure_object::preprocess_new_day()	b4f911769096	equal to 2002
+t_adventure_object::process_continuous_events(t_adventure_map &)	471923a36e09	equal to 2002
+t_adventure_object::process_new_day()	b4f911769096	equal to 2002
+t_adventure_object::process_timed_events(t_adventure_map &, bool)	471923a36e09	equal to 2002
+t_adventure_object::process_triggerable_events(t_adventure_map &, const std::string &)	471923a36e09	equal to 2002
+t_adventure_object::read_from_map(std::streambuf &, t_progress_handler *)	4cf4d073279d	equal to 2002
+t_adventure_object::right_click(const t_mouse_event &, t_adventure_frame *)	b4f911769096	equal to 2002
+t_adventure_object::scan_adjacent_spaces(t_handler_3<const t_adv_map_point &, const t_adv_map_point &, bool &>, t_adv_map_point &) const	a94e9fd2c686	exact now with the point's own operator= and + ; 2002 has no table of offsets but get_direction_offset and enum_incr, and two default-constructed points more
+t_adventure_object::set_event_recordable(bool)	357d58371fc4	equal to 2002
+t_adventure_object::sink_object()	f0d043f95d6d	equal to 2002
+t_adventure_object::t_adventure_object()	6b955e0f3423	equal to 2002
+t_adventure_object::trigger_event(t_army &)	471923a36e09	equal to 2002
+t_adventure_object::update_state()	b4f911769096	equal to 2002
+t_adventure_object::uses_bridge_heights() const	28fda7736269	equal to 2002
+t_adventure_object::~t_adventure_object()	397a5785438e	equal to 2002

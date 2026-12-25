@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_object::ai_activation_value_drop(const t_creature_array &) const	44f218f2509f	names1	equal to 2002
-t_adventure_object::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	44f218f2509f	names1	equal to 2002
-t_adventure_object::get_global_id() const	738b4cd1c9c3	names1	equal to 2002
-t_adventure_object::get_map_id() const	9fc2c18f52d7	names1	equal to 2002
-t_adventure_object::get_position() const	9b386d98d262	names1	equal to 2002
-t_adventure_object::is_floating() const	4b0dd7c6dcc5	names1	equal to 2002
-t_adventure_object::is_on_map() const	e24f3f2b917e	names1	equal to 2002
-t_adventure_object::read_postplacement(t_adventure_map &)	b4f911769096	names1	equal to 2002
-t_adventure_object::set_global_id(unsigned int)	0729d0117bfa	names1	equal to 2002
+name	hash	note
+t_adventure_object::ai_activation_value_drop(const t_creature_array &) const	44f218f2509f	equal to 2002
+t_adventure_object::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	44f218f2509f	equal to 2002
+t_adventure_object::get_global_id() const	738b4cd1c9c3	equal to 2002
+t_adventure_object::get_map_id() const	9fc2c18f52d7	equal to 2002
+t_adventure_object::get_position() const	9b386d98d262	equal to 2002
+t_adventure_object::is_floating() const	4b0dd7c6dcc5	equal to 2002
+t_adventure_object::is_on_map() const	e24f3f2b917e	equal to 2002
+t_adventure_object::read_postplacement(t_adventure_map &)	b4f911769096	equal to 2002
+t_adventure_object::set_global_id(unsigned int)	0729d0117bfa	equal to 2002

@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::to_base_map_format_version(int)	bae4695ca920	h4-combatwin	no proposal held; ai_value is older in 2002
-t_lighthouse::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	39e3302d29b3	h4-combatwin	no proposal held; ai_value is older in 2002
-t_lighthouse::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	52d45530bf99	h4-combatwin	no proposal held; ai_value is older in 2002
-t_lighthouse::place(t_adventure_map &, const t_adv_map_point &)	c22a72a3e8c9	h4-combatwin	no proposal held; ai_value is older in 2002
-t_lighthouse::read_from_map(std::streambuf &, t_progress_handler *)	b2f5bc3b2c18	h4-combatwin	no proposal held; ai_value is older in 2002
-t_lighthouse::set_owner(int)	21afddc4b0b8	h4-combatwin	no proposal held; ai_value is older in 2002
+name	hash	note
+-::to_base_map_format_version(int)	bae4695ca920	no proposal held; ai_value is older in 2002
+t_lighthouse::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	39e3302d29b3	no proposal held; ai_value is older in 2002
+t_lighthouse::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	52d45530bf99	no proposal held; ai_value is older in 2002
+t_lighthouse::place(t_adventure_map &, const t_adv_map_point &)	c22a72a3e8c9	no proposal held; ai_value is older in 2002
+t_lighthouse::read_from_map(std::streambuf &, t_progress_handler *)	b2f5bc3b2c18	no proposal held; ai_value is older in 2002
+t_lighthouse::set_owner(int)	21afddc4b0b8	no proposal held; ai_value is older in 2002

@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-elapsed_time(unsigned long)	9b6d6c076b38	h4-combatwin	read beside 2002, no difference
-elapsed_time(unsigned long, unsigned long)	6eb8b6933288	h4-combatwin	read beside 2002, no difference
+name	hash	note
+elapsed_time(unsigned long)	9b6d6c076b38	read beside 2002, no difference
+elapsed_time(unsigned long, unsigned long)	6eb8b6933288	read beside 2002, no difference

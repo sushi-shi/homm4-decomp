@@ -1,38 +1,38 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_map_window::adv_object_hit_test(const t_screen_point &) const	3db39cd4d9a9	names2	read beside 2002, nothing lost
-t_adventure_map_window::check_enemy_attack(t_army *, t_handler)	6c106d070351	names2	the retreat of 2002 is gone in Complete; +6 at the second path finder not explained
-t_adventure_map_window::clear_enemy_attack()	f6c187c6fdaf	names2	read beside 2002, nothing lost
-t_adventure_map_window::clear_spell_targeter()	7e27c0b2eb92	names2	read beside 2002, nothing lost
-t_adventure_map_window::create_back_buffer(const t_screen_point &)	751722921fb5	names2	read beside 2002, nothing lost
-t_adventure_map_window::drag(t_screen_point)	ac573c09e0be	names2	read beside 2002, nothing lost
-t_adventure_map_window::get_attacking_army() const	fd2472e0378a	names2	read beside 2002, nothing lost
-t_adventure_map_window::get_bridge_point(const t_screen_point &, t_adv_map_point &) const	efc6b958f77e	names2	read beside 2002, nothing lost
-t_adventure_map_window::get_help_text(t_screen_point) const	e3777278fd50	names2	equal to 2002 now: is_on_map above, team >= 0 first, the help text by reference
-t_adventure_map_window::get_move_cursor(const t_adventure_path_point &) const	41b324141f7c	names2	equal to 2002 now: get_map().is_land(point)
-t_adventure_map_window::get_new_cursor(t_screen_point) const	06028a91d7c2	names2	equal to 2002 now: order of the sum
-t_adventure_map_window::get_object(t_screen_point) const	effab413e679	names2	read beside 2002, nothing lost
-t_adventure_map_window::get_path_point(const t_adv_map_point &, t_adventure_path_point &) const	604a833d7ae5	names2	equal to 2002 now: one condition, the result first
-t_adventure_map_window::get_path_point(const t_screen_point &, t_adventure_path_point &) const	9147e184e425	names2	equal to 2002 now: one condition, the result first
-t_adventure_map_window::halt_movement()	6645e11709f5	names2	read beside 2002, nothing lost
-t_adventure_map_window::hidden_by_fog_of_war(const t_adventure_object &) const	e403f43b44f2	names2	read beside 2002, nothing lost
-t_adventure_map_window::is_visible(const t_level_map_point_2d &) const	fb699d2b2743	names2	read beside 2002, nothing lost
-t_adventure_map_window::is_visible(const t_screen_point &) const	70ce1eb69d63	names2	read beside 2002, nothing lost
-t_adventure_map_window::left_button_down(const t_mouse_event &)	f721d03690d8	names2	read beside 2002, nothing lost
-t_adventure_map_window::left_button_up(const t_mouse_event &)	4e1470dea8d8	names2	2002 asks the frame something before the drag, then drag and release_mouse, and has no can_act behind it; Complete's change
-t_adventure_map_window::left_double_click(const t_mouse_event &)	045d657a6c97	names2	Complete tests is_visible_to and get_next_step_cost; rest equal
-t_adventure_map_window::mouse_move(const t_mouse_event &)	f4c5e443de12	names2	equal to 2002 now: != and return
-t_adventure_map_window::move_enemy_army(t_army *, const t_adv_map_point &)	0707ec834b05	names2	read beside 2002, nothing lost
-t_adventure_map_window::on_close()	c65251d29238	names2	read beside 2002, nothing lost
-t_adventure_map_window::on_rects_dirtied(const std::vector<t_screen_rect> &)	632f93781392	names2	read beside 2002, nothing lost
-t_adventure_map_window::on_size_change(const t_screen_rect &)	436898c5f229	names2	read beside 2002, nothing lost
-t_adventure_map_window::on_view_moved(int, const t_screen_point &, const t_screen_point &)	29b1a6f9a07a	names2	read beside 2002, nothing lost
-t_adventure_map_window::paint(t_paint_surface &)	276fb3984717	names2	read beside 2002, nothing lost
-t_adventure_map_window::right_button_up(const t_mouse_event &)	d02a9bfc0285	names2	is_visible_to is Complete's; rest equal
-t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover>, bool)	1075667fd69d	names2	read beside 2002, nothing lost
-t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter>)	96efe67136e7	names2	read beside 2002, nothing lost
-t_adventure_map_window::t_adventure_map_window(const t_screen_rect &, t_adventure_frame *)	83f7dace8700	h4-townwin	the last window is a t_window*; exact with SP5 and RTM
-t_adventure_map_window::update_cursor()	119ff8fb7da6	names2	equal to 2002 now: the client rectangle in a local
-t_adventure_map_window::update_cursor(t_screen_point)	06c71230a517	names2	equal to 2002 now: the client rectangle in a local
-t_adventure_map_window::use_boat_cursors() const	771a13fe91bf	names2	read beside 2002, nothing lost
-t_adventure_map_window::~t_adventure_map_window()	6a7c217110b7	names2	read beside 2002, nothing lost
+name	hash	note
+t_adventure_map_window::adv_object_hit_test(const t_screen_point &) const	3db39cd4d9a9	read beside 2002, nothing lost
+t_adventure_map_window::check_enemy_attack(t_army *, t_handler)	6c106d070351	the retreat of 2002 is gone in Complete; +6 at the second path finder not explained
+t_adventure_map_window::clear_enemy_attack()	f6c187c6fdaf	read beside 2002, nothing lost
+t_adventure_map_window::clear_spell_targeter()	7e27c0b2eb92	read beside 2002, nothing lost
+t_adventure_map_window::create_back_buffer(const t_screen_point &)	751722921fb5	read beside 2002, nothing lost
+t_adventure_map_window::drag(t_screen_point)	ac573c09e0be	read beside 2002, nothing lost
+t_adventure_map_window::get_attacking_army() const	fd2472e0378a	read beside 2002, nothing lost
+t_adventure_map_window::get_bridge_point(const t_screen_point &, t_adv_map_point &) const	efc6b958f77e	read beside 2002, nothing lost
+t_adventure_map_window::get_help_text(t_screen_point) const	e3777278fd50	equal to 2002 now: is_on_map above, team >= 0 first, the help text by reference
+t_adventure_map_window::get_move_cursor(const t_adventure_path_point &) const	41b324141f7c	equal to 2002 now: get_map().is_land(point)
+t_adventure_map_window::get_new_cursor(t_screen_point) const	06028a91d7c2	equal to 2002 now: order of the sum
+t_adventure_map_window::get_object(t_screen_point) const	effab413e679	read beside 2002, nothing lost
+t_adventure_map_window::get_path_point(const t_adv_map_point &, t_adventure_path_point &) const	604a833d7ae5	equal to 2002 now: one condition, the result first
+t_adventure_map_window::get_path_point(const t_screen_point &, t_adventure_path_point &) const	9147e184e425	equal to 2002 now: one condition, the result first
+t_adventure_map_window::halt_movement()	6645e11709f5	read beside 2002, nothing lost
+t_adventure_map_window::hidden_by_fog_of_war(const t_adventure_object &) const	e403f43b44f2	read beside 2002, nothing lost
+t_adventure_map_window::is_visible(const t_level_map_point_2d &) const	fb699d2b2743	read beside 2002, nothing lost
+t_adventure_map_window::is_visible(const t_screen_point &) const	70ce1eb69d63	read beside 2002, nothing lost
+t_adventure_map_window::left_button_down(const t_mouse_event &)	f721d03690d8	read beside 2002, nothing lost
+t_adventure_map_window::left_button_up(const t_mouse_event &)	4e1470dea8d8	2002 asks the frame something before the drag, then drag and release_mouse, and has no can_act behind it; Complete's change
+t_adventure_map_window::left_double_click(const t_mouse_event &)	045d657a6c97	Complete tests is_visible_to and get_next_step_cost; rest equal
+t_adventure_map_window::mouse_move(const t_mouse_event &)	f4c5e443de12	equal to 2002 now: != and return
+t_adventure_map_window::move_enemy_army(t_army *, const t_adv_map_point &)	0707ec834b05	read beside 2002, nothing lost
+t_adventure_map_window::on_close()	c65251d29238	read beside 2002, nothing lost
+t_adventure_map_window::on_rects_dirtied(const std::vector<t_screen_rect> &)	632f93781392	read beside 2002, nothing lost
+t_adventure_map_window::on_size_change(const t_screen_rect &)	436898c5f229	read beside 2002, nothing lost
+t_adventure_map_window::on_view_moved(int, const t_screen_point &, const t_screen_point &)	29b1a6f9a07a	read beside 2002, nothing lost
+t_adventure_map_window::paint(t_paint_surface &)	276fb3984717	read beside 2002, nothing lost
+t_adventure_map_window::right_button_up(const t_mouse_event &)	d02a9bfc0285	is_visible_to is Complete's; rest equal
+t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover>, bool)	1075667fd69d	read beside 2002, nothing lost
+t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter>)	96efe67136e7	read beside 2002, nothing lost
+t_adventure_map_window::t_adventure_map_window(const t_screen_rect &, t_adventure_frame *)	83f7dace8700	the last window is a t_window*; exact with SP5 and RTM
+t_adventure_map_window::update_cursor()	119ff8fb7da6	equal to 2002 now: the client rectangle in a local
+t_adventure_map_window::update_cursor(t_screen_point)	06c71230a517	equal to 2002 now: the client rectangle in a local
+t_adventure_map_window::use_boat_cursors() const	771a13fe91bf	read beside 2002, nothing lost
+t_adventure_map_window::~t_adventure_map_window()	6a7c217110b7	read beside 2002, nothing lost

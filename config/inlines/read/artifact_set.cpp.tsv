@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_artifact_set::read(std::streambuf &, bool)	1cd4c199317d	names1	equal to 2002
-t_artifact_set::read(std::streambuf &, t_handler_2<t_artifact_type, bool &>)	d04b37145c14	names1	equal to 2002
-t_artifact_set::read_impl(std::streambuf &, int &)	32bfb331acda	names1	equal to 2002
-t_artifact_set::write(std::streambuf &) const	716ba3a6c63d	names1	equal to 2002
+name	hash	note
+t_artifact_set::read(std::streambuf &, bool)	1cd4c199317d	equal to 2002
+t_artifact_set::read(std::streambuf &, t_handler_2<t_artifact_type, bool &>)	d04b37145c14	equal to 2002
+t_artifact_set::read_impl(std::streambuf &, int &)	32bfb331acda	equal to 2002
+t_artifact_set::write(std::streambuf &) const	716ba3a6c63d	equal to 2002

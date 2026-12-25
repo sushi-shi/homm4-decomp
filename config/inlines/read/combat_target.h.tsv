@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_target::get_creature() const	9aece61d7164	h4-inline	read beside 2002, nothing lost
-t_combat_target::get_position() const	6be2822c0fa0	h4-inline	read beside 2002, nothing lost
-t_combat_target::get_type() const	a7bc1410be37	h4-inline	read beside 2002, nothing lost
-t_combat_target::t_combat_target()	d364afa5d35e	h4-inline	read beside 2002, nothing lost
-t_combat_target::t_combat_target(const t_map_point_2d &)	ac72708b6632	h4-inline	read beside 2002, nothing lost
-t_combat_target::t_combat_target(t_counted_ptr<t_combat_creature>)	543426b627f8	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_combat_target::get_creature() const	9aece61d7164	read beside 2002, nothing lost
+t_combat_target::get_position() const	6be2822c0fa0	read beside 2002, nothing lost
+t_combat_target::get_type() const	a7bc1410be37	read beside 2002, nothing lost
+t_combat_target::t_combat_target()	d364afa5d35e	read beside 2002, nothing lost
+t_combat_target::t_combat_target(const t_map_point_2d &)	ac72708b6632	read beside 2002, nothing lost
+t_combat_target::t_combat_target(t_counted_ptr<t_combat_creature>)	543426b627f8	read beside 2002, nothing lost

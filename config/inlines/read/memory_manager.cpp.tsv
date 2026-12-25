@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-discard_free_memory()	e60f5de0babc	names1	beside 2002; discard_free_memory left there without a pool
-get_allocated_memory()	fed05e78f852	names1	beside 2002; discard_free_memory left there without a pool
-get_total_physical_memory()	2a5a8fea2524	names1	beside 2002; discard_free_memory left there without a pool
-initialize_default_pool()	4848d8e5430d	names1	beside 2002; discard_free_memory left there without a pool
-set_fast_memory_debug()	b4f911769096	names1	beside 2002; discard_free_memory left there without a pool
-t_default_pool_closer::~t_default_pool_closer()	b4f911769096	names1	beside 2002; discard_free_memory left there without a pool
+name	hash	note
+discard_free_memory()	e60f5de0babc	beside 2002; discard_free_memory left there without a pool
+get_allocated_memory()	fed05e78f852	beside 2002; discard_free_memory left there without a pool
+get_total_physical_memory()	2a5a8fea2524	beside 2002; discard_free_memory left there without a pool
+initialize_default_pool()	4848d8e5430d	beside 2002; discard_free_memory left there without a pool
+set_fast_memory_debug()	b4f911769096	beside 2002; discard_free_memory left there without a pool
+t_default_pool_closer::~t_default_pool_closer()	b4f911769096	beside 2002; discard_free_memory left there without a pool

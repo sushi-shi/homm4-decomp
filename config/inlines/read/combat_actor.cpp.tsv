@@ -1,48 +1,48 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_actor::blocks_movement() const	471923a36e09	h4-inline	read beside 2002, nothing lost
-t_combat_actor::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	d4dbc4958ca9	h4-inline	read beside 2002, nothing lost
-t_combat_actor::draw_shadow_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	758813e8b2a3	h4-inline	read beside 2002, nothing lost
-t_combat_actor::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	dda9512b1e9a	h4-inline	read beside 2002, nothing lost
-t_combat_actor::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	f66526b05b32	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_body_center() const	9c9630bc373b	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_cache(t_combat_actor_action_id, t_direction) const	2b7447075920	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_footprint_size() const	c6a45154349f	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_frame_count() const	eb8bdcd23f24	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_frame_count(t_combat_actor_action_id) const	87b87503ccd9	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_frames_per_second() const	6fe25f5836ce	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_frames_per_second(t_combat_actor_action_id) const	b47b07b99029	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_height() const	4665a9041474	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_key_frame(t_combat_actor_action_id) const	c48a3e7a7748	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_missile_offset() const	78333014a107	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_model() const	51bc8ddc1d98	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_postwalk_distance() const	6155704a75da	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_prewalk_distance() const	40bb53645bfc	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_rect() const	d32745c82fcf	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_rect(unsigned long) const	d32745c82fcf	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_shadow_rect() const	d32745c82fcf	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_shadow_rect(unsigned long) const	97e6e7198909	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_spell_origin() const	2135554488ef	h4-inline	read beside 2002, nothing lost
-t_combat_actor::get_walk_distance() const	1be570a12b05	h4-inline	read beside 2002, nothing lost
-t_combat_actor::has_action(t_combat_actor_action_id, t_direction) const	caf82710563e	h4-inline	read beside 2002, nothing lost
-t_combat_actor::hit_test(unsigned long, const t_screen_point &) const	33139b8a6b82	h4-inline	read beside 2002, nothing lost
-t_combat_actor::initialize()	e5572242fbfc	h4-inline	read beside 2002, nothing lost
-t_combat_actor::is_animated() const	11664b9bcd20	h4-inline	read beside 2002, nothing lost
-t_combat_actor::is_permanent() const	471923a36e09	h4-inline	read beside 2002, nothing lost
-t_combat_actor::is_underlay() const	471923a36e09	h4-inline	read beside 2002, nothing lost
-t_combat_actor::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	h4-inline	read beside 2002, nothing lost
-t_combat_actor::read(t_combat_reader &)	ddf5d99ffcb2	h4-inline	read beside 2002, nothing lost
-t_combat_actor::set_animation(t_counted_idle_processor *)	c12e6221a786	h4-inline	read beside 2002, nothing lost
-t_combat_actor::set_color(int, int, int, int)	5cc91888eb85	h4-inline	read beside 2002, nothing lost
-t_combat_actor::set_current_action(t_combat_actor_action_id, int)	ae4ba2362cb9	h4-inline	read beside 2002, nothing lost
-t_combat_actor::set_current_direction(t_direction)	418b93350e12	h4-inline	read beside 2002, nothing lost
-t_combat_actor::set_current_frame_num(int)	4e484a62299c	h4-inline	read beside 2002, nothing lost
-t_combat_actor::set_model(t_cached_ptr<t_combat_actor_model>)	3395bad3c57f	h4-inline	read beside 2002, nothing lost
-t_combat_actor::set_saturation(int)	b277c028ffee	h4-inline	read beside 2002, nothing lost
-t_combat_actor::t_combat_actor(t_battlefield *)	c7030d4f749d	h4-inline	read beside 2002, nothing lost
-t_combat_actor::t_combat_actor(t_battlefield *, t_cached_ptr<t_combat_actor_model>, t_combat_actor_action_id, t_direction)	137bd4ae0543	h4-inline	read beside 2002, nothing lost
-t_combat_actor::write(t_combat_writer &) const	651523e93726	h4-inline	read beside 2002, nothing lost
-t_combat_actor::~t_combat_actor()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_unsaved_combat_actor::get_object_type() const	5ed34944049b	h4-inline	read beside 2002, nothing lost
-t_unsaved_combat_actor::read(t_combat_reader &)	471923a36e09	h4-inline	read beside 2002, nothing lost
-t_unsaved_combat_actor::write(t_combat_writer &) const	471923a36e09	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_combat_actor::blocks_movement() const	471923a36e09	read beside 2002, nothing lost
+t_combat_actor::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	d4dbc4958ca9	read beside 2002, nothing lost
+t_combat_actor::draw_shadow_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	758813e8b2a3	read beside 2002, nothing lost
+t_combat_actor::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	dda9512b1e9a	read beside 2002, nothing lost
+t_combat_actor::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	f66526b05b32	read beside 2002, nothing lost
+t_combat_actor::get_body_center() const	9c9630bc373b	read beside 2002, nothing lost
+t_combat_actor::get_cache(t_combat_actor_action_id, t_direction) const	2b7447075920	read beside 2002, nothing lost
+t_combat_actor::get_footprint_size() const	c6a45154349f	read beside 2002, nothing lost
+t_combat_actor::get_frame_count() const	eb8bdcd23f24	read beside 2002, nothing lost
+t_combat_actor::get_frame_count(t_combat_actor_action_id) const	87b87503ccd9	read beside 2002, nothing lost
+t_combat_actor::get_frames_per_second() const	6fe25f5836ce	read beside 2002, nothing lost
+t_combat_actor::get_frames_per_second(t_combat_actor_action_id) const	b47b07b99029	read beside 2002, nothing lost
+t_combat_actor::get_height() const	4665a9041474	read beside 2002, nothing lost
+t_combat_actor::get_key_frame(t_combat_actor_action_id) const	c48a3e7a7748	read beside 2002, nothing lost
+t_combat_actor::get_missile_offset() const	78333014a107	read beside 2002, nothing lost
+t_combat_actor::get_model() const	51bc8ddc1d98	read beside 2002, nothing lost
+t_combat_actor::get_postwalk_distance() const	6155704a75da	read beside 2002, nothing lost
+t_combat_actor::get_prewalk_distance() const	40bb53645bfc	read beside 2002, nothing lost
+t_combat_actor::get_rect() const	d32745c82fcf	read beside 2002, nothing lost
+t_combat_actor::get_rect(unsigned long) const	d32745c82fcf	read beside 2002, nothing lost
+t_combat_actor::get_shadow_rect() const	d32745c82fcf	read beside 2002, nothing lost
+t_combat_actor::get_shadow_rect(unsigned long) const	97e6e7198909	read beside 2002, nothing lost
+t_combat_actor::get_spell_origin() const	2135554488ef	read beside 2002, nothing lost
+t_combat_actor::get_walk_distance() const	1be570a12b05	read beside 2002, nothing lost
+t_combat_actor::has_action(t_combat_actor_action_id, t_direction) const	caf82710563e	read beside 2002, nothing lost
+t_combat_actor::hit_test(unsigned long, const t_screen_point &) const	33139b8a6b82	read beside 2002, nothing lost
+t_combat_actor::initialize()	e5572242fbfc	read beside 2002, nothing lost
+t_combat_actor::is_animated() const	11664b9bcd20	read beside 2002, nothing lost
+t_combat_actor::is_permanent() const	471923a36e09	read beside 2002, nothing lost
+t_combat_actor::is_underlay() const	471923a36e09	read beside 2002, nothing lost
+t_combat_actor::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	read beside 2002, nothing lost
+t_combat_actor::read(t_combat_reader &)	ddf5d99ffcb2	read beside 2002, nothing lost
+t_combat_actor::set_animation(t_counted_idle_processor *)	c12e6221a786	read beside 2002, nothing lost
+t_combat_actor::set_color(int, int, int, int)	5cc91888eb85	read beside 2002, nothing lost
+t_combat_actor::set_current_action(t_combat_actor_action_id, int)	ae4ba2362cb9	read beside 2002, nothing lost
+t_combat_actor::set_current_direction(t_direction)	418b93350e12	read beside 2002, nothing lost
+t_combat_actor::set_current_frame_num(int)	4e484a62299c	read beside 2002, nothing lost
+t_combat_actor::set_model(t_cached_ptr<t_combat_actor_model>)	3395bad3c57f	read beside 2002, nothing lost
+t_combat_actor::set_saturation(int)	b277c028ffee	read beside 2002, nothing lost
+t_combat_actor::t_combat_actor(t_battlefield *)	c7030d4f749d	read beside 2002, nothing lost
+t_combat_actor::t_combat_actor(t_battlefield *, t_cached_ptr<t_combat_actor_model>, t_combat_actor_action_id, t_direction)	137bd4ae0543	read beside 2002, nothing lost
+t_combat_actor::write(t_combat_writer &) const	651523e93726	read beside 2002, nothing lost
+t_combat_actor::~t_combat_actor()	b4f911769096	read beside 2002, nothing lost
+t_unsaved_combat_actor::get_object_type() const	5ed34944049b	read beside 2002, nothing lost
+t_unsaved_combat_actor::read(t_combat_reader &)	471923a36e09	read beside 2002, nothing lost
+t_unsaved_combat_actor::write(t_combat_writer &) const	471923a36e09	read beside 2002, nothing lost

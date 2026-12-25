@@ -1,21 +1,21 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_deflate_filter::close()	7f5f5b8dab57	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_deflate_filter::overflow(int)	d6d9a59146a4	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_deflate_filter::overflow_compress(int)	6605aa5d97de	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_deflate_filter::overflow_raw(int)	4237a64fae56	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_deflate_filter::put(unsigned long)	7c7c8c966fd2	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_deflate_filter::sync()	593b3016f459	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_deflate_filter::sync_compressed()	c30d65489f27	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_deflate_filter::sync_raw()	c8039818d6f9	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_deflate_filter::t_deflate_filter(std::streambuf &, long)	2b3974d390d4	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_deflate_filter::~t_deflate_filter()	33b2baf23521	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_inflate_filter::close()	116c4f3a4046	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_inflate_filter::get_char()	1df9093c9156	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_inflate_filter::put_back_char(char)	6faebede27cf	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_inflate_filter::t_data_error::t_data_error()	b4f911769096	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_inflate_filter::t_inflate_filter(std::streambuf &, long)	97dd880d0cfa	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_inflate_filter::underflow()	db930e53185e	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_inflate_filter::underflow_compress()	256565029718	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_inflate_filter::underflow_raw()	b20fa75b2c4a	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_inflate_filter::~t_inflate_filter()	a768c1f0530f	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+name	hash	note
+t_deflate_filter::close()	7f5f5b8dab57	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::overflow(int)	d6d9a59146a4	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::overflow_compress(int)	6605aa5d97de	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::overflow_raw(int)	4237a64fae56	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::put(unsigned long)	7c7c8c966fd2	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::sync()	593b3016f459	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::sync_compressed()	c30d65489f27	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::sync_raw()	c8039818d6f9	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::t_deflate_filter(std::streambuf &, long)	2b3974d390d4	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::~t_deflate_filter()	33b2baf23521	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::close()	116c4f3a4046	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::get_char()	1df9093c9156	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::put_back_char(char)	6faebede27cf	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::t_data_error::t_data_error()	b4f911769096	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::t_inflate_filter(std::streambuf &, long)	97dd880d0cfa	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::underflow()	db930e53185e	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::underflow_compress()	256565029718	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::underflow_raw()	b20fa75b2c4a	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::~t_inflate_filter()	a768c1f0530f	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided

@@ -1,26 +1,26 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_find_properties::operator()(const t_skill_properties &, const std::string &) const	e4800b93f08c	names2	read beside 2002, nothing lost
--::t_sort_properties::operator()(const t_skill_properties &, const t_skill_properties &) const	3dc7d0553e1c	names2	read beside 2002, nothing lost
-get_charm_surrender_percentage(t_skill_mastery)	52d41baca876	names2	read beside 2002, nothing lost
-get_diplomacy_surrender_percentage(t_skill_mastery)	116479a918d7	names2	read beside 2002, nothing lost
-get_help_text(const t_skill &)	fef60d346609	names2	read beside 2002, nothing lost
-get_keyword(const t_skill &)	1f1f9c87d2f8	names2	read beside 2002, nothing lost
-get_keyword(t_skill_type)	49fbf466f8e3	names2	read beside 2002, nothing lost
-get_mastery_keyword(t_skill_mastery)	e10cf68d291f	names2	read beside 2002, nothing lost
-get_name(const t_skill &)	a2843cb4c440	names2	read beside 2002, nothing lost
-get_name(t_skill_type)	9644f06243eb	names2	read beside 2002, nothing lost
-get_primary_skill(t_skill_type)	6fb834a2cf92	names2	read beside 2002, nothing lost
-get_requirements(const t_skill &)	38394717001a	names2	read beside 2002, nothing lost
-get_skill_alignment(t_skill_type)	f3c4bd35769c	names2	read beside 2002, nothing lost
-get_skill_icons(t_skill_type, int)	bc08c1346f89	names2	read beside 2002, nothing lost
-get_skill_type(const std::string &)	49fbf466f8e3	names2	read beside 2002, nothing lost
-is_magic_skill(t_skill_type)	eee80bc63e36	names2	read beside 2002, nothing lost
-is_primary_skill(t_skill_type)	3f0562d63518	names2	read beside 2002, nothing lost
-read_data()	83ca5bf8ecf4	names2	read beside 2002, nothing lost
-read_table()	3d9b806446e0	names2	equal to 2002 now: continue for an empty row
-set_magic_requirements(t_skill_type, const t_skill_type *)	4b0b7c5b9ef6	names2	read beside 2002, nothing lost
-set_properties(std::vector<t_skill_properties> &)	eaf328d77ba2	names2	read beside 2002, nothing lost
-set_requirements()	63d9eb864c73	names2	equal to 2002 now: the names k_... of the four tables put i and mastery beyond 0x80; no enum_incr; with the compiler of the Chinese edition 97.49: the constants 0 and 1 of the two local tables stand in EAX and ECX, there the other way round. Not the number of symbols (1 to 48 tried); no form of the loops, tables, assignments or of t_skill's constructor turns it with that compiler alone (about 90 forms)
-set_requirements(t_skill_type, t_skill_type, const t_skill_mastery *)	976f4c5d8180	names2	equal to 2002 now: the names k_... of the four tables put i and mastery beyond 0x80; no enum_incr
-set_secular_requirements(t_skill_type, const t_skill_type *)	50e1c859c794	names2	read beside 2002, nothing lost
+name	hash	note
+-::t_find_properties::operator()(const t_skill_properties &, const std::string &) const	e4800b93f08c	read beside 2002, nothing lost
+-::t_sort_properties::operator()(const t_skill_properties &, const t_skill_properties &) const	3dc7d0553e1c	read beside 2002, nothing lost
+get_charm_surrender_percentage(t_skill_mastery)	52d41baca876	read beside 2002, nothing lost
+get_diplomacy_surrender_percentage(t_skill_mastery)	116479a918d7	read beside 2002, nothing lost
+get_help_text(const t_skill &)	fef60d346609	read beside 2002, nothing lost
+get_keyword(const t_skill &)	1f1f9c87d2f8	read beside 2002, nothing lost
+get_keyword(t_skill_type)	49fbf466f8e3	read beside 2002, nothing lost
+get_mastery_keyword(t_skill_mastery)	e10cf68d291f	read beside 2002, nothing lost
+get_name(const t_skill &)	a2843cb4c440	read beside 2002, nothing lost
+get_name(t_skill_type)	9644f06243eb	read beside 2002, nothing lost
+get_primary_skill(t_skill_type)	6fb834a2cf92	read beside 2002, nothing lost
+get_requirements(const t_skill &)	38394717001a	read beside 2002, nothing lost
+get_skill_alignment(t_skill_type)	f3c4bd35769c	read beside 2002, nothing lost
+get_skill_icons(t_skill_type, int)	bc08c1346f89	read beside 2002, nothing lost
+get_skill_type(const std::string &)	49fbf466f8e3	read beside 2002, nothing lost
+is_magic_skill(t_skill_type)	eee80bc63e36	read beside 2002, nothing lost
+is_primary_skill(t_skill_type)	3f0562d63518	read beside 2002, nothing lost
+read_data()	83ca5bf8ecf4	read beside 2002, nothing lost
+read_table()	3d9b806446e0	equal to 2002 now: continue for an empty row
+set_magic_requirements(t_skill_type, const t_skill_type *)	4b0b7c5b9ef6	read beside 2002, nothing lost
+set_properties(std::vector<t_skill_properties> &)	eaf328d77ba2	read beside 2002, nothing lost
+set_requirements()	63d9eb864c73	equal to 2002 now: the names k_... of the four tables put i and mastery beyond 0x80; no enum_incr; with the compiler of the Chinese edition 97.49: the constants 0 and 1 of the two local tables stand in EAX and ECX, there the other way round. Not the number of symbols (1 to 48 tried); no form of the loops, tables, assignments or of t_skill's constructor turns it with that compiler alone (about 90 forms)
+set_requirements(t_skill_type, t_skill_type, const t_skill_mastery *)	976f4c5d8180	equal to 2002 now: the names k_... of the four tables put i and mastery beyond 0x80; no enum_incr
+set_secular_requirements(t_skill_type, const t_skill_type *)	50e1c859c794	read beside 2002, nothing lost

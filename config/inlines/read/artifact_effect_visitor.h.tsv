@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_artifact_effect_visitor::get_artifact() const	651548344bf5	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::set_artifact(const t_artifact *)	205d9663e7a7	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::t_artifact_effect_visitor()	ded4db175143	h4-combatwin	no difference to 2002
+name	hash	note
+t_artifact_effect_visitor::get_artifact() const	651548344bf5	no difference to 2002
+t_artifact_effect_visitor::set_artifact(const t_artifact *)	205d9663e7a7	no difference to 2002
+t_artifact_effect_visitor::t_artifact_effect_visitor()	ded4db175143	no difference to 2002

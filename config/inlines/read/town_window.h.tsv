@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_town_window::get_adventure_frame() const	894c3268282c	h4-townwin	Complete's listener, not in 2002
+name	hash	note
+t_town_window::get_adventure_frame() const	894c3268282c	Complete's listener, not in 2002

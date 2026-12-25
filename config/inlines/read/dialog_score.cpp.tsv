@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_score_dialog::add_text(const std::string &, const std::string &, int, bool, bool)	b1520def9c51	h4-inline	read beside 2002, nothing lost
-t_score_dialog::create_buttons()	951ef459f669	h4-inline	read beside 2002, nothing lost
-t_score_dialog::create_icons()	a66862a93c72	h4-inline	read beside 2002, nothing lost
-t_score_dialog::create_text()	2d068ae09c57	h4-inline	read beside 2002, nothing lost
-t_score_dialog::initialize()	c5bca5a48791	h4-inline	read beside 2002, nothing lost
-t_score_dialog::name_change(t_text_edit_window *)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_score_dialog::name_finished(t_text_edit_window *)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_score_dialog::ok_clicked(t_button *)	a22ef2c8c40c	h4-inline	read beside 2002, nothing lost
-t_score_dialog::t_score_dialog(t_window *, const t_adventure_map &, int)	458c85babe10	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_score_dialog::add_text(const std::string &, const std::string &, int, bool, bool)	b1520def9c51	read beside 2002, nothing lost
+t_score_dialog::create_buttons()	951ef459f669	read beside 2002, nothing lost
+t_score_dialog::create_icons()	a66862a93c72	read beside 2002, nothing lost
+t_score_dialog::create_text()	2d068ae09c57	read beside 2002, nothing lost
+t_score_dialog::initialize()	c5bca5a48791	read beside 2002, nothing lost
+t_score_dialog::name_change(t_text_edit_window *)	b4f911769096	read beside 2002, nothing lost
+t_score_dialog::name_finished(t_text_edit_window *)	b4f911769096	read beside 2002, nothing lost
+t_score_dialog::ok_clicked(t_button *)	a22ef2c8c40c	read beside 2002, nothing lost
+t_score_dialog::t_score_dialog(t_window *, const t_adventure_map &, int)	458c85babe10	read beside 2002, nothing lost

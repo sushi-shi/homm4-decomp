@@ -1,77 +1,77 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_campaign_file_name_getter::access(const std::string &)	2dcfe8f56db5	h4-menus	read whole beside the database, nothing lost
--::t_campaign_file_name_getter::operator()(const t_campaign_file_ref &)	269d8c22bea5	h4-menus	read whole beside the database, nothing lost
--::t_connection_result_holder::~t_connection_result_holder()	3f1d40ab41b1	h4-menus	read whole beside the database, nothing lost
--::t_item_locker::t_item_locker(t_main_menu::t_item *, int)	b232b15bdb7e	h4-menus	read whole beside the database, nothing lost
--::t_item_locker::~t_item_locker()	c194795291a6	h4-menus	read whole beside the database, nothing lost
--::t_menu_button::mouse_leaving(t_window *, t_window *, const t_mouse_event &)	d1d99f73a9b4	h4-menus	read whole beside the database, nothing lost
--::t_menu_button::mouse_move(const t_mouse_event &)	0b16ab5fad79	h4-menus	read whole beside the database, nothing lost
--::t_menu_button::t_menu_button(t_screen_point, int, t_main_menu *)	0a2a6154bf21	h4-menus	read whole beside the database, nothing lost
-check_carryin_data(t_campaign_file_header &)	25437783289e	h4-menus	read whole beside the database, nothing lost
-create_default_player_setup_vector(const t_map_header &)	70f7c6ef7fbf	h4-menus	read whole beside the database, nothing lost
-create_menu_button(t_cached_ptr<t_bitmap_group>, std::string, t_main_menu *, t_screen_point, int)	2e921be6a95f	h4-menus	read whole beside the database, nothing lost
-file_open_failure(const t_campaign_file_ref &)	879805b909d3	h4-menus	read whole beside the database, nothing lost
-find_player_setup(t_counted_ptr<t_adventure_map>, const t_player_setup *, t_player_color)	88d60ad52051	h4-menus	read whole beside the database, nothing lost
-launch_gamespy_arcade()	742305a91eb8	h4-menus	read whole beside the database, nothing lost
-launch_new_game(t_counted_ptr<t_adventure_map>)	c9c3b9020420	h4-menus	read whole beside the database, nothing lost
-launch_saved_game(t_counted_ptr<t_adventure_map>)	aecd83a2368c	h4-menus	read whole beside the database, nothing lost
-read_game_file(t_window *, t_campaign_file_header &, const t_campaign_file_ref &, int, t_difficulty, const t_player_setup *, int, t_counted_const_ptr<t_carryover_data>, bool, bool)	a8fb66749e0d	h4-menus	read whole beside the database, nothing lost
-read_network_game(t_window *, unsigned long, std::streambuf &, t_owned_ptr<t_memory_buffer> &)	de2b702804ec	h4-menus	read whole beside the database, nothing lost
-read_new_game(t_window *)	593489975072	h4-menus	read whole beside the database, nothing lost
-read_next_scenario(t_window *, t_adventure_map &, bool *)	331fd9684d5a	h4-menus	read whole beside the database, nothing lost
-read_restarted_game(t_window *, t_adventure_map *)	83b7c3ffba26	h4-menus	read whole beside the database, nothing lost
-read_saved_game(t_window *)	647a945d1d61	h4-menus	read whole beside the database, nothing lost
-read_saved_game_file(t_window *, const t_saved_game_header &, const std::string &, const t_network_player_map *)	98135b5bc1ac	h4-menus	read whole beside the database, nothing lost
-request_player_passwords(t_adventure_map *)	1db604ed634f	h4-menus	read whole beside the database, nothing lost
-set_loaded_game_players(t_counted_ptr<t_adventure_map>, const t_player_setup *)	a52984e90250	h4-menus	read whole beside the database, nothing lost
-set_local_player(unsigned long, t_counted_ptr<t_adventure_map>)	10f0908fb5b0	h4-menus	read whole beside the database, nothing lost
-set_new_game_players(t_counted_ptr<t_adventure_map>, const t_player_setup *)	ed51de0b07a5	h4-menus	read whole beside the database, nothing lost
-start_new_campaign(t_counted_ptr<t_adventure_map> &, t_expansion_version)	9714200a3f39	h4-menus	read whole beside the database, nothing lost
-t_main_menu::create_buttons(int)	2e17531e9672	h4-menus	read whole beside the database, nothing lost
-t_main_menu::create_group(const std::string &, const std::string &, const std::string &, t_item &, int, t_handler_1<t_button *>, std::string)	89121528057c	h4-menus	read whole beside the database, nothing lost
-t_main_menu::credits_clicked()	9f73ea507c89	h4-menus	read whole beside the database, nothing lost
-t_main_menu::high_score_clicked()	03a8388f5f9f	h4-menus	read whole beside the database, nothing lost
-t_main_menu::host_game(bool)	53b6d7f508a5	h4-menus	read whole beside the database, nothing lost
-t_main_menu::host_game_clicked()	26e632e24968	h4-menus	read whole beside the database, nothing lost
-t_main_menu::host_gamespy_clicked()	6d76427e95a1	h4-menus	read whole beside the database, nothing lost
-t_main_menu::host_lan_clicked()	809689aac6f5	h4-menus	read whole beside the database, nothing lost
-t_main_menu::host_tcpip_clicked()	6513f9c06480	h4-menus	read whole beside the database, nothing lost
-t_main_menu::join_game_clicked()	b3442adada66	h4-menus	read whole beside the database, nothing lost
-t_main_menu::key_down(t_key_event)	a1678517e721	h4-menus	read whole beside the database, nothing lost
-t_main_menu::key_press(char)	01de7cdbfd17	h4-menus	read whole beside the database, nothing lost
-t_main_menu::launch_game(t_counted_ptr<t_adventure_map>)	0a9eb77c4a4c	h4-menus	read whole beside the database, nothing lost
-t_main_menu::load_game_clicked(t_button *)	26ed014c01cd	h4-menus	read whole beside the database, nothing lost
-t_main_menu::menu_click(int)	b0b4468b7ab7	h4-menus	read whole beside the database, nothing lost
-t_main_menu::multiplayer_clicked(t_button *)	32336e782ece	h4-menus	read whole beside the database, nothing lost
-t_main_menu::net_async_connected(long)	33dfbac13d74	h4-menus	read whole beside the database, nothing lost
-t_main_menu::net_async_disconnected(long)	5e54f83d66cb	h4-menus	read whole beside the database, nothing lost
-t_main_menu::net_choose_password(t_network_message *)	b4217aa99dbb	h4-menus	read whole beside the database, nothing lost
-t_main_menu::net_enter_password(t_network_message *)	a18acdbbd2fb	h4-menus	net_async_disconnected(0) at the end gives the same code: open, not proven
-t_main_menu::net_host(bool)	67a61ab7d658	h4-menus	not exact: same calls, other order of the ends
-t_main_menu::net_join(const std::string &, const t_network_address &, const std::string &)	58d88882373f	h4-menus	not exact: five calls that the original does not copy
-t_main_menu::net_password_cancelled(t_network_message *)	ee053406abd3	h4-menus	net_async_disconnected(0) at the beginning is refuted: 96.15
-t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message>)	64ee817acffd	h4-menus	read whole beside the database, nothing lost
-t_main_menu::net_wrong_password(t_network_message *)	b258a4530c27	h4-menus	read whole beside the database, nothing lost
-t_main_menu::new_game_clicked(t_button *)	691e58bba4d3	h4-menus	read whole beside the database, nothing lost
-t_main_menu::on_size_change(const t_screen_rect &)	0acf5e291286	h4-menus	read whole beside the database, nothing lost
-t_main_menu::options_clicked(t_button *)	8098e97278a0	h4-menus	read whole beside the database, nothing lost
-t_main_menu::process_command_line(const t_game_application::t_argument_map &)	485bc42b7ec6	h4-menus	read whole beside the database, nothing lost
-t_main_menu::process_message(t_counted_ptr<t_network_message>)	b2e9dc33abec	h4-menus	read whole beside the database, nothing lost
-t_main_menu::quit_clicked(t_button *)	d4cbbf020f3e	h4-menus	read whole beside the database, nothing lost
-t_main_menu::replay_intro_clicked(t_expansion_version)	86b2d674df7a	h4-menus	read whole beside the database, nothing lost
-t_main_menu::select(int)	5cb11844b450	h4-menus	read whole beside the database, nothing lost
-t_main_menu::set_resolution(int)	cf700cca8fff	h4-menus	read whole beside the database, nothing lost
-t_main_menu::settings_clicked()	8151d2a97ba9	h4-menus	read whole beside the database, nothing lost
-t_main_menu::start_campaign(t_expansion_version)	7da7b8ef7e9b	h4-menus	read whole beside the database, nothing lost
-t_main_menu::start_new_game(bool)	b77356ae3845	h4-menus	read whole beside the database, nothing lost
-t_main_menu::start_scenario()	ab8ddb1c3f91	h4-menus	read whole beside the database, nothing lost
-t_main_menu::start_tutorial()	249540fc07e9	h4-menus	read whole beside the database, nothing lost
-t_main_menu::t_item::lock(bool)	e920f0dc14d9	h4-menus	read whole beside the database, nothing lost
-t_main_menu::t_item::set(t_button *, t_text_window *)	409af8abc7ce	h4-menus	read whole beside the database, nothing lost
-t_main_menu::t_item::set_selected(bool)	dfb0fde339e9	h4-menus	read whole beside the database, nothing lost
-t_main_menu::t_item::set_visible(bool)	3eefaa01c342	h4-menus	read whole beside the database, nothing lost
-t_main_menu::t_item::t_item()	daf56998ee5e	h4-menus	read whole beside the database, nothing lost
-t_main_menu::t_main_menu(t_window *)	2311087f7710	h4-menus	on_size_change(rect) gives the same code: open, not proven
-t_main_menu::~t_main_menu()	b4f911769096	h4-menus	read whole beside the database, nothing lost
-verify_external_strings()	bbf795ee821a	h4-menus	read whole beside the database, nothing lost
+name	hash	note
+-::t_campaign_file_name_getter::access(const std::string &)	2dcfe8f56db5	read whole beside the database, nothing lost
+-::t_campaign_file_name_getter::operator()(const t_campaign_file_ref &)	269d8c22bea5	read whole beside the database, nothing lost
+-::t_connection_result_holder::~t_connection_result_holder()	3f1d40ab41b1	read whole beside the database, nothing lost
+-::t_item_locker::t_item_locker(t_main_menu::t_item *, int)	b232b15bdb7e	read whole beside the database, nothing lost
+-::t_item_locker::~t_item_locker()	c194795291a6	read whole beside the database, nothing lost
+-::t_menu_button::mouse_leaving(t_window *, t_window *, const t_mouse_event &)	d1d99f73a9b4	read whole beside the database, nothing lost
+-::t_menu_button::mouse_move(const t_mouse_event &)	0b16ab5fad79	read whole beside the database, nothing lost
+-::t_menu_button::t_menu_button(t_screen_point, int, t_main_menu *)	0a2a6154bf21	read whole beside the database, nothing lost
+check_carryin_data(t_campaign_file_header &)	25437783289e	read whole beside the database, nothing lost
+create_default_player_setup_vector(const t_map_header &)	70f7c6ef7fbf	read whole beside the database, nothing lost
+create_menu_button(t_cached_ptr<t_bitmap_group>, std::string, t_main_menu *, t_screen_point, int)	2e921be6a95f	read whole beside the database, nothing lost
+file_open_failure(const t_campaign_file_ref &)	879805b909d3	read whole beside the database, nothing lost
+find_player_setup(t_counted_ptr<t_adventure_map>, const t_player_setup *, t_player_color)	88d60ad52051	read whole beside the database, nothing lost
+launch_gamespy_arcade()	742305a91eb8	read whole beside the database, nothing lost
+launch_new_game(t_counted_ptr<t_adventure_map>)	c9c3b9020420	read whole beside the database, nothing lost
+launch_saved_game(t_counted_ptr<t_adventure_map>)	aecd83a2368c	read whole beside the database, nothing lost
+read_game_file(t_window *, t_campaign_file_header &, const t_campaign_file_ref &, int, t_difficulty, const t_player_setup *, int, t_counted_const_ptr<t_carryover_data>, bool, bool)	a8fb66749e0d	read whole beside the database, nothing lost
+read_network_game(t_window *, unsigned long, std::streambuf &, t_owned_ptr<t_memory_buffer> &)	de2b702804ec	read whole beside the database, nothing lost
+read_new_game(t_window *)	593489975072	read whole beside the database, nothing lost
+read_next_scenario(t_window *, t_adventure_map &, bool *)	331fd9684d5a	read whole beside the database, nothing lost
+read_restarted_game(t_window *, t_adventure_map *)	83b7c3ffba26	read whole beside the database, nothing lost
+read_saved_game(t_window *)	647a945d1d61	read whole beside the database, nothing lost
+read_saved_game_file(t_window *, const t_saved_game_header &, const std::string &, const t_network_player_map *)	98135b5bc1ac	read whole beside the database, nothing lost
+request_player_passwords(t_adventure_map *)	1db604ed634f	read whole beside the database, nothing lost
+set_loaded_game_players(t_counted_ptr<t_adventure_map>, const t_player_setup *)	a52984e90250	read whole beside the database, nothing lost
+set_local_player(unsigned long, t_counted_ptr<t_adventure_map>)	10f0908fb5b0	read whole beside the database, nothing lost
+set_new_game_players(t_counted_ptr<t_adventure_map>, const t_player_setup *)	ed51de0b07a5	read whole beside the database, nothing lost
+start_new_campaign(t_counted_ptr<t_adventure_map> &, t_expansion_version)	9714200a3f39	read whole beside the database, nothing lost
+t_main_menu::create_buttons(int)	2e17531e9672	read whole beside the database, nothing lost
+t_main_menu::create_group(const std::string &, const std::string &, const std::string &, t_item &, int, t_handler_1<t_button *>, std::string)	89121528057c	read whole beside the database, nothing lost
+t_main_menu::credits_clicked()	9f73ea507c89	read whole beside the database, nothing lost
+t_main_menu::high_score_clicked()	03a8388f5f9f	read whole beside the database, nothing lost
+t_main_menu::host_game(bool)	53b6d7f508a5	read whole beside the database, nothing lost
+t_main_menu::host_game_clicked()	26e632e24968	read whole beside the database, nothing lost
+t_main_menu::host_gamespy_clicked()	6d76427e95a1	read whole beside the database, nothing lost
+t_main_menu::host_lan_clicked()	809689aac6f5	read whole beside the database, nothing lost
+t_main_menu::host_tcpip_clicked()	6513f9c06480	read whole beside the database, nothing lost
+t_main_menu::join_game_clicked()	b3442adada66	read whole beside the database, nothing lost
+t_main_menu::key_down(t_key_event)	a1678517e721	read whole beside the database, nothing lost
+t_main_menu::key_press(char)	01de7cdbfd17	read whole beside the database, nothing lost
+t_main_menu::launch_game(t_counted_ptr<t_adventure_map>)	0a9eb77c4a4c	read whole beside the database, nothing lost
+t_main_menu::load_game_clicked(t_button *)	26ed014c01cd	read whole beside the database, nothing lost
+t_main_menu::menu_click(int)	b0b4468b7ab7	read whole beside the database, nothing lost
+t_main_menu::multiplayer_clicked(t_button *)	32336e782ece	read whole beside the database, nothing lost
+t_main_menu::net_async_connected(long)	33dfbac13d74	read whole beside the database, nothing lost
+t_main_menu::net_async_disconnected(long)	5e54f83d66cb	read whole beside the database, nothing lost
+t_main_menu::net_choose_password(t_network_message *)	b4217aa99dbb	read whole beside the database, nothing lost
+t_main_menu::net_enter_password(t_network_message *)	a18acdbbd2fb	net_async_disconnected(0) at the end gives the same code: open, not proven
+t_main_menu::net_host(bool)	67a61ab7d658	not exact: same calls, other order of the ends
+t_main_menu::net_join(const std::string &, const t_network_address &, const std::string &)	58d88882373f	not exact: five calls that the original does not copy
+t_main_menu::net_password_cancelled(t_network_message *)	ee053406abd3	net_async_disconnected(0) at the beginning is refuted: 96.15
+t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message>)	64ee817acffd	read whole beside the database, nothing lost
+t_main_menu::net_wrong_password(t_network_message *)	b258a4530c27	read whole beside the database, nothing lost
+t_main_menu::new_game_clicked(t_button *)	691e58bba4d3	read whole beside the database, nothing lost
+t_main_menu::on_size_change(const t_screen_rect &)	0acf5e291286	read whole beside the database, nothing lost
+t_main_menu::options_clicked(t_button *)	8098e97278a0	read whole beside the database, nothing lost
+t_main_menu::process_command_line(const t_game_application::t_argument_map &)	485bc42b7ec6	read whole beside the database, nothing lost
+t_main_menu::process_message(t_counted_ptr<t_network_message>)	b2e9dc33abec	read whole beside the database, nothing lost
+t_main_menu::quit_clicked(t_button *)	d4cbbf020f3e	read whole beside the database, nothing lost
+t_main_menu::replay_intro_clicked(t_expansion_version)	86b2d674df7a	read whole beside the database, nothing lost
+t_main_menu::select(int)	5cb11844b450	read whole beside the database, nothing lost
+t_main_menu::set_resolution(int)	cf700cca8fff	read whole beside the database, nothing lost
+t_main_menu::settings_clicked()	8151d2a97ba9	read whole beside the database, nothing lost
+t_main_menu::start_campaign(t_expansion_version)	7da7b8ef7e9b	read whole beside the database, nothing lost
+t_main_menu::start_new_game(bool)	b77356ae3845	read whole beside the database, nothing lost
+t_main_menu::start_scenario()	ab8ddb1c3f91	read whole beside the database, nothing lost
+t_main_menu::start_tutorial()	249540fc07e9	read whole beside the database, nothing lost
+t_main_menu::t_item::lock(bool)	e920f0dc14d9	read whole beside the database, nothing lost
+t_main_menu::t_item::set(t_button *, t_text_window *)	409af8abc7ce	read whole beside the database, nothing lost
+t_main_menu::t_item::set_selected(bool)	dfb0fde339e9	read whole beside the database, nothing lost
+t_main_menu::t_item::set_visible(bool)	3eefaa01c342	read whole beside the database, nothing lost
+t_main_menu::t_item::t_item()	daf56998ee5e	read whole beside the database, nothing lost
+t_main_menu::t_main_menu(t_window *)	2311087f7710	on_size_change(rect) gives the same code: open, not proven
+t_main_menu::~t_main_menu()	b4f911769096	read whole beside the database, nothing lost
+verify_external_strings()	bbf795ee821a	read whole beside the database, nothing lost

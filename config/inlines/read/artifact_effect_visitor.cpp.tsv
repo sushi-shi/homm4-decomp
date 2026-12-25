@@ -1,18 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_artifact_effect_visitor::visit(t_artifact_effect &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_ability(t_artifact_prop::t_give_ability &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_aligned_bonus(t_artifact_prop::t_aligned_bonus_base &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_combat(t_artifact_prop::t_combat &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_growth(t_artifact_prop::t_creature_growth &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_income(t_artifact_prop::t_income &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_movement(t_artifact_prop::t_movement &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_skill(t_artifact_prop::t_skill_effect &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_spell(t_artifact_prop::t_single_spell &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_spell_attack(t_artifact_prop::t_spell_with_attack_base &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_spell_charges(t_artifact_prop::t_spell_charges_base &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_base &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	471923a36e09	h4-combatwin	no difference to 2002
-t_artifact_effect_visitor::~t_artifact_effect_visitor()	b4f911769096	h4-combatwin	no difference to 2002
+name	hash	note
+t_artifact_effect_visitor::visit(t_artifact_effect &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_ability(t_artifact_prop::t_give_ability &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_aligned_bonus(t_artifact_prop::t_aligned_bonus_base &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_combat(t_artifact_prop::t_combat &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_growth(t_artifact_prop::t_creature_growth &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_income(t_artifact_prop::t_income &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_movement(t_artifact_prop::t_movement &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_skill(t_artifact_prop::t_skill_effect &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_spell(t_artifact_prop::t_single_spell &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_spell_attack(t_artifact_prop::t_spell_with_attack_base &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_spell_charges(t_artifact_prop::t_spell_charges_base &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_base &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	471923a36e09	no difference to 2002
+t_artifact_effect_visitor::~t_artifact_effect_visitor()	b4f911769096	no difference to 2002

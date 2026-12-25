@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_reward_type_from_keyword(const std::string &)	f8c7f5a76231	names2	equal to 2002 in size and calls
+name	hash	note
+get_reward_type_from_keyword(const std::string &)	f8c7f5a76231	equal to 2002 in size and calls

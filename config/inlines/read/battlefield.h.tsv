@@ -1,54 +1,54 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_direction(const t_combat_object_base &, const t_combat_object_base &)	89321b6f0725	codecs2	end_combat: creature outside of the loops, armies and players as locals
-get_direction(const t_combat_object_base &, const t_map_point_2d &, const t_combat_object_base &)	3313f60e0f97	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::add_viewer(t_battlefield_window *)	36ed70af99d0	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::adjust_for_charging_bonus(int &, int)	45f964f98a35	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::castle_begin()	e4fbdf0d8155	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::castle_end()	620944c45755	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::cell_to_screen_point(const t_map_point_2d &) const	c9fa186f7145	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::creatures_begin()	368af796c76a	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::creatures_begin() const	368af796c76a	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::creatures_end()	c593cba8cee9	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::creatures_end() const	c593cba8cee9	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::enemy_adjacent(const t_combat_creature &) const	e99708519da9	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_armies()	54dec9743e1e	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_base_height() const	cdf47471b066	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_castle_level() const	da664e9b52b8	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_castle_row() const	484dc0ec7489	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_cell(const t_map_point_2d &)	ca9893858461	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_cell(const t_map_point_2d &) const	ca9893858461	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_cell_center(const t_map_point_2d &) const	142ad1ccdeac	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_cell_vertex(const t_map_point_2d &) const	1e70275c577b	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_cell_vertex_quad(const t_map_point_2d &) const	3b6fa7270dfd	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_data_cache() const	50685a7ec90b	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_escape_data() const	73bdc72bc4d6	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_gate() const	3819ffe2915c	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_help_text() const	7bd990c97d5a	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_magic_dampener_bonus(bool) const	0fcb859583bb	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_players()	4c690cdfaa1f	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_preferred_action() const	cc39bbb6ed54	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_random() const	6cbb9dd57777	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_retreat_checked(bool) const	9e1b0fa88aeb	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_row_end(int) const	99c79a80bb82	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_row_start(int) const	cba0fe57ae07	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_size() const	ab493b17b188	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_spell_cursor_animation() const	603615de617f	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_state() const	f6a634b8c067	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_window() const	7f1957a7a391	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::has_creature_dialog() const	5386a7732bb8	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::is_dialog_delay() const	32d7dcf48540	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::is_sea_battle() const	82e78902a688	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::is_valid(const t_map_point_2d &) const	e1435e635b55	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::move_object(t_abstract_combat_object &, const t_map_point_2d &)	eb736591e84f	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::objects_begin()	f6df6b9a88c7	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::objects_begin() const	f6df6b9a88c7	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::objects_end()	dc98480bd9dd	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::objects_end() const	dc98480bd9dd	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object>, const t_map_point_2d &)	e72c0f4af146	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::raw_cell_hit_test(const t_screen_point &, t_map_point_2d &) const	8465f1a93fe3	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::remove_viewer(t_battlefield_window *)	e0cb4aac81ec	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::set_retreat_checked(bool, bool)	491291c82884	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::set_spell(t_counted_ptr<t_combat_spell>)	46bbbb090a6d	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::stationary_objects_begin() const	e4fbdf0d8155	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::stationary_objects_end() const	620944c45755	codecs2	end_combat: creature outside of the loops, armies and players as locals
+name	hash	note
+get_direction(const t_combat_object_base &, const t_combat_object_base &)	89321b6f0725	end_combat: creature outside of the loops, armies and players as locals
+get_direction(const t_combat_object_base &, const t_map_point_2d &, const t_combat_object_base &)	3313f60e0f97	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::add_viewer(t_battlefield_window *)	36ed70af99d0	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::adjust_for_charging_bonus(int &, int)	45f964f98a35	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::castle_begin()	e4fbdf0d8155	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::castle_end()	620944c45755	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::cell_to_screen_point(const t_map_point_2d &) const	c9fa186f7145	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::creatures_begin()	368af796c76a	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::creatures_begin() const	368af796c76a	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::creatures_end()	c593cba8cee9	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::creatures_end() const	c593cba8cee9	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::enemy_adjacent(const t_combat_creature &) const	e99708519da9	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_armies()	54dec9743e1e	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_base_height() const	cdf47471b066	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_castle_level() const	da664e9b52b8	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_castle_row() const	484dc0ec7489	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_cell(const t_map_point_2d &)	ca9893858461	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_cell(const t_map_point_2d &) const	ca9893858461	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_cell_center(const t_map_point_2d &) const	142ad1ccdeac	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_cell_vertex(const t_map_point_2d &) const	1e70275c577b	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_cell_vertex_quad(const t_map_point_2d &) const	3b6fa7270dfd	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_data_cache() const	50685a7ec90b	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_escape_data() const	73bdc72bc4d6	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_gate() const	3819ffe2915c	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_help_text() const	7bd990c97d5a	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_magic_dampener_bonus(bool) const	0fcb859583bb	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_players()	4c690cdfaa1f	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_preferred_action() const	cc39bbb6ed54	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_random() const	6cbb9dd57777	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_retreat_checked(bool) const	9e1b0fa88aeb	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_row_end(int) const	99c79a80bb82	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_row_start(int) const	cba0fe57ae07	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_size() const	ab493b17b188	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_spell_cursor_animation() const	603615de617f	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_state() const	f6a634b8c067	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_window() const	7f1957a7a391	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::has_creature_dialog() const	5386a7732bb8	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::is_dialog_delay() const	32d7dcf48540	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::is_sea_battle() const	82e78902a688	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::is_valid(const t_map_point_2d &) const	e1435e635b55	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::move_object(t_abstract_combat_object &, const t_map_point_2d &)	eb736591e84f	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::objects_begin()	f6df6b9a88c7	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::objects_begin() const	f6df6b9a88c7	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::objects_end()	dc98480bd9dd	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::objects_end() const	dc98480bd9dd	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object>, const t_map_point_2d &)	e72c0f4af146	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::raw_cell_hit_test(const t_screen_point &, t_map_point_2d &) const	8465f1a93fe3	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::remove_viewer(t_battlefield_window *)	e0cb4aac81ec	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::set_retreat_checked(bool, bool)	491291c82884	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::set_spell(t_counted_ptr<t_combat_spell>)	46bbbb090a6d	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::stationary_objects_begin() const	e4fbdf0d8155	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::stationary_objects_end() const	620944c45755	end_combat: creature outside of the loops, armies and players as locals

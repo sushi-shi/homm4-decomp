@@ -1,54 +1,54 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_school_tester::operator()(t_spell) const	835d703697e4	names2	read beside 2002, nothing lost
--::t_school_tester::t_school_tester(t_town_type)	a01a966baca5	names2	read beside 2002, nothing lost
--::t_sort_spells::operator()(const t_spellbook_window_data &, const t_spellbook_window_data &) const	20ab46597c3b	names2	read beside 2002, nothing lost
--::t_spell_func::operator()(t_spell) const	36ab01f0ffba	names2	read beside 2002, nothing lost
--::t_spell_func::t_spell_func(bool (*)(t_spell))	d6324240f327	names2	read beside 2002, nothing lost
-get_cost_string(const t_spellbook_window_data &, int)	fbd2ad5ec77a	names2	read beside 2002, nothing lost
-get_spell_cost(const t_spellbook_window_data &, const t_abstract_creature &)	4a18d74e8f05	names2	read beside 2002, nothing lost
-get_spell_points(const t_spellbook_window_data &, const t_abstract_creature &)	97237f722011	names2	read beside 2002, nothing lost
-has_adventure(const t_abstract_creature *)	542b2cf01bb5	names2	read beside 2002, nothing lost
-has_blessings(const t_abstract_creature *)	afc71cfd6f23	names2	read beside 2002, nothing lost
-has_combat(const t_abstract_creature *)	c6488113f11d	names2	read beside 2002, nothing lost
-has_curses(const t_abstract_creature *)	134024354761	names2	read beside 2002, nothing lost
-has_damage(const t_abstract_creature *)	7293af6a6b4a	names2	read beside 2002, nothing lost
-has_spell_items(const t_abstract_creature *)	7caaadec0502	names2	equal to 2002 since a potion is asked with continue
-has_spells(const t_abstract_creature *, t_town_type)	a0691cbdb2e9	names2	read beside 2002, nothing lost
-has_summoning(const t_abstract_creature *)	5d0de9e264be	names2	read beside 2002, nothing lost
-t_spell_tester::operator()(t_spell) const	11664b9bcd20	names2	read beside 2002, nothing lost
-t_spellbook_detail_window::scroll_down(t_button *)	9cd288aee31e	names2	read beside 2002, nothing lost
-t_spellbook_detail_window::scroll_up(t_button *)	3c81fd69aeac	names2	read beside 2002, nothing lost
-t_spellbook_detail_window::set_spell(const t_spellbook_window_data &)	ea6336f903fc	names2	2002 passes replace_keywords one argument in another way; the rest are places in the frame
-t_spellbook_detail_window::set_text_windows()	3e1812dd3e4e	names2	read beside 2002, nothing lost
-t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point, const t_abstract_creature *, t_window *, t_spellbook_window *, const t_cached_grail_data_source &, t_window *, t_text_window *)	9033b5b09c9f	names2	icon_rect is made first and assigned later, as in 2002; there the size of the window is not made with t_screen_point(0, 0)
-t_spellbook_window::add_artifact(const t_artifact &, t_artifact_slot, int, const t_spell_tester &)	9086b7e24563	names2	2002 reads one entry more of m_spells in front of the comparison of the points; unknown what
-t_spellbook_window::add_artifacts(const t_spell_tester &)	515a93d40ea0	names2	read beside 2002, nothing lost
-t_spellbook_window::add_spells(const t_spell_tester &)	6aaa60ef7747	names2	read beside 2002, nothing lost
-t_spellbook_window::adventure_spells_click(t_button *)	fce29ff6c5f7	names2	read beside 2002, nothing lost
-t_spellbook_window::all_spells_click(t_button *)	83f19039cf43	names2	2002 has room for three locals more in the frame and no code for them
-t_spellbook_window::blessings_click(t_button *)	eeae0b6ce3e0	names2	read beside 2002, nothing lost
-t_spellbook_window::cast_spell_click(t_button *, const t_spellbook_window_data *)	3514fd5b6e8a	names2	read beside 2002, nothing lost
-t_spellbook_window::close_click(t_button *)	313bb20a90ea	names2	read beside 2002, nothing lost
-t_spellbook_window::close_dialog()	c99ad1c7b014	names2	not in 2002: belongs to the frame listener
-t_spellbook_window::combat_spells_click(t_button *)	182ae30bbfd0	names2	read beside 2002, nothing lost
-t_spellbook_window::create_buttons(t_screen_point)	42f8015d761e	names2	the calls are those of 2002; only the places of the locals in the frame differ
-t_spellbook_window::create_labels(t_screen_point)	bf5d8e33773f	names2	equal to 2002 since the window of the header is kept in a local
-t_spellbook_window::create_spell_icons(t_screen_point)	4ea34d34c9fa	names2	2002 has two locals more (see the comment) and no shift of the cost by two pixels; the other pieces are places in the frame
-t_spellbook_window::curses_click(t_button *)	b6bdb32acda4	names2	read beside 2002, nothing lost
-t_spellbook_window::cycle_spell_tabs(bool)	7090fb9b551a	names2	read beside 2002, nothing lost
-t_spellbook_window::damage_spells_click(t_button *)	fa87632cfefd	names2	read beside 2002, nothing lost
-t_spellbook_window::index_click(t_button *)	428cc07b7e23	names2	read beside 2002, nothing lost
-t_spellbook_window::items_click(t_button *)	5d176ec6f5eb	names2	read beside 2002, nothing lost
-t_spellbook_window::key_down(t_key_event)	e6c3f7cf0778	names2	read beside 2002, nothing lost
-t_spellbook_window::last_spell_click(t_button *)	6a57a091b158	names2	read beside 2002, nothing lost
-t_spellbook_window::next_spell_click(t_button *)	b138041fb0b4	names2	read beside 2002, nothing lost
-t_spellbook_window::school_click(t_button *, t_town_type)	b7114c29e4db	names2	read beside 2002, nothing lost
-t_spellbook_window::scroll_spells(int)	2f235cca4bd1	names2	see the comment on the sides of the wand
-t_spellbook_window::set_spell_type(const char *)	b4ac30fbd83c	names2	read beside 2002, nothing lost
-t_spellbook_window::spell_click(t_button *, int)	21d2c651b241	names2	read beside 2002, nothing lost
-t_spellbook_window::summoning_click(t_button *)	087a418169d7	names2	read beside 2002, nothing lost
-t_spellbook_window::t_spellbook_window(const t_abstract_creature *, t_window *, t_adventure_frame *, const t_cached_grail_data_source &, t_open_mode)	3ece88f0cb1a	names2	2002 had other parameters
-t_spellbook_window_data::t_spellbook_window_data(t_spell)	cbc6f1ed5162	names2	read beside 2002, nothing lost
-t_spellbook_window_data::t_spellbook_window_data(t_spell, int, int, int)	3166c133c81d	names2	read beside 2002, nothing lost
-t_spellbook_window_data::t_spellbook_window_data(t_spell, int, int, t_artifact_slot)	36e22ffb2cb1	names2	read beside 2002, nothing lost
+name	hash	note
+-::t_school_tester::operator()(t_spell) const	835d703697e4	read beside 2002, nothing lost
+-::t_school_tester::t_school_tester(t_town_type)	a01a966baca5	read beside 2002, nothing lost
+-::t_sort_spells::operator()(const t_spellbook_window_data &, const t_spellbook_window_data &) const	20ab46597c3b	read beside 2002, nothing lost
+-::t_spell_func::operator()(t_spell) const	36ab01f0ffba	read beside 2002, nothing lost
+-::t_spell_func::t_spell_func(bool (*)(t_spell))	d6324240f327	read beside 2002, nothing lost
+get_cost_string(const t_spellbook_window_data &, int)	fbd2ad5ec77a	read beside 2002, nothing lost
+get_spell_cost(const t_spellbook_window_data &, const t_abstract_creature &)	4a18d74e8f05	read beside 2002, nothing lost
+get_spell_points(const t_spellbook_window_data &, const t_abstract_creature &)	97237f722011	read beside 2002, nothing lost
+has_adventure(const t_abstract_creature *)	542b2cf01bb5	read beside 2002, nothing lost
+has_blessings(const t_abstract_creature *)	afc71cfd6f23	read beside 2002, nothing lost
+has_combat(const t_abstract_creature *)	c6488113f11d	read beside 2002, nothing lost
+has_curses(const t_abstract_creature *)	134024354761	read beside 2002, nothing lost
+has_damage(const t_abstract_creature *)	7293af6a6b4a	read beside 2002, nothing lost
+has_spell_items(const t_abstract_creature *)	7caaadec0502	equal to 2002 since a potion is asked with continue
+has_spells(const t_abstract_creature *, t_town_type)	a0691cbdb2e9	read beside 2002, nothing lost
+has_summoning(const t_abstract_creature *)	5d0de9e264be	read beside 2002, nothing lost
+t_spell_tester::operator()(t_spell) const	11664b9bcd20	read beside 2002, nothing lost
+t_spellbook_detail_window::scroll_down(t_button *)	9cd288aee31e	read beside 2002, nothing lost
+t_spellbook_detail_window::scroll_up(t_button *)	3c81fd69aeac	read beside 2002, nothing lost
+t_spellbook_detail_window::set_spell(const t_spellbook_window_data &)	ea6336f903fc	2002 passes replace_keywords one argument in another way; the rest are places in the frame
+t_spellbook_detail_window::set_text_windows()	3e1812dd3e4e	read beside 2002, nothing lost
+t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point, const t_abstract_creature *, t_window *, t_spellbook_window *, const t_cached_grail_data_source &, t_window *, t_text_window *)	9033b5b09c9f	icon_rect is made first and assigned later, as in 2002; there the size of the window is not made with t_screen_point(0, 0)
+t_spellbook_window::add_artifact(const t_artifact &, t_artifact_slot, int, const t_spell_tester &)	9086b7e24563	2002 reads one entry more of m_spells in front of the comparison of the points; unknown what
+t_spellbook_window::add_artifacts(const t_spell_tester &)	515a93d40ea0	read beside 2002, nothing lost
+t_spellbook_window::add_spells(const t_spell_tester &)	6aaa60ef7747	read beside 2002, nothing lost
+t_spellbook_window::adventure_spells_click(t_button *)	fce29ff6c5f7	read beside 2002, nothing lost
+t_spellbook_window::all_spells_click(t_button *)	83f19039cf43	2002 has room for three locals more in the frame and no code for them
+t_spellbook_window::blessings_click(t_button *)	eeae0b6ce3e0	read beside 2002, nothing lost
+t_spellbook_window::cast_spell_click(t_button *, const t_spellbook_window_data *)	3514fd5b6e8a	read beside 2002, nothing lost
+t_spellbook_window::close_click(t_button *)	313bb20a90ea	read beside 2002, nothing lost
+t_spellbook_window::close_dialog()	c99ad1c7b014	not in 2002: belongs to the frame listener
+t_spellbook_window::combat_spells_click(t_button *)	182ae30bbfd0	read beside 2002, nothing lost
+t_spellbook_window::create_buttons(t_screen_point)	42f8015d761e	the calls are those of 2002; only the places of the locals in the frame differ
+t_spellbook_window::create_labels(t_screen_point)	bf5d8e33773f	equal to 2002 since the window of the header is kept in a local
+t_spellbook_window::create_spell_icons(t_screen_point)	4ea34d34c9fa	2002 has two locals more (see the comment) and no shift of the cost by two pixels; the other pieces are places in the frame
+t_spellbook_window::curses_click(t_button *)	b6bdb32acda4	read beside 2002, nothing lost
+t_spellbook_window::cycle_spell_tabs(bool)	7090fb9b551a	read beside 2002, nothing lost
+t_spellbook_window::damage_spells_click(t_button *)	fa87632cfefd	read beside 2002, nothing lost
+t_spellbook_window::index_click(t_button *)	428cc07b7e23	read beside 2002, nothing lost
+t_spellbook_window::items_click(t_button *)	5d176ec6f5eb	read beside 2002, nothing lost
+t_spellbook_window::key_down(t_key_event)	e6c3f7cf0778	read beside 2002, nothing lost
+t_spellbook_window::last_spell_click(t_button *)	6a57a091b158	read beside 2002, nothing lost
+t_spellbook_window::next_spell_click(t_button *)	b138041fb0b4	read beside 2002, nothing lost
+t_spellbook_window::school_click(t_button *, t_town_type)	b7114c29e4db	read beside 2002, nothing lost
+t_spellbook_window::scroll_spells(int)	2f235cca4bd1	see the comment on the sides of the wand
+t_spellbook_window::set_spell_type(const char *)	b4ac30fbd83c	read beside 2002, nothing lost
+t_spellbook_window::spell_click(t_button *, int)	21d2c651b241	read beside 2002, nothing lost
+t_spellbook_window::summoning_click(t_button *)	087a418169d7	read beside 2002, nothing lost
+t_spellbook_window::t_spellbook_window(const t_abstract_creature *, t_window *, t_adventure_frame *, const t_cached_grail_data_source &, t_open_mode)	3ece88f0cb1a	2002 had other parameters
+t_spellbook_window_data::t_spellbook_window_data(t_spell)	cbc6f1ed5162	read beside 2002, nothing lost
+t_spellbook_window_data::t_spellbook_window_data(t_spell, int, int, int)	3166c133c81d	read beside 2002, nothing lost
+t_spellbook_window_data::t_spellbook_window_data(t_spell, int, int, t_artifact_slot)	36e22ffb2cb1	read beside 2002, nothing lost

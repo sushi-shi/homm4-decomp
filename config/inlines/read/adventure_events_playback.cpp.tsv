@@ -1,15 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_event_playback::adventure_event_finished(t_adventure_event_base *)	a6ae977ca885	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::can_be_paused() const	11664b9bcd20	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::can_be_stopped() const	11664b9bcd20	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::get_cannot_act_text() const	b676687ac39c	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::get_player_number() const	f518bce04666	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::is_playing() const	8b7bcdbc10f4	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::on_idle()	aa06d02ba79b	names2	2002 has one call less; Complete's pausing and stopping stand around it
-t_adventure_event_playback::pause()	c6a9240d3b79	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::play_event(t_adventure_event_base *)	457ad2943fff	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::resume()	a98062fa55b2	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::start()	a6a75a7c3430	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::stop()	748e14dd8313	names2	Complete's own, read: no helper is written out
-t_adventure_event_playback::t_adventure_event_playback(t_adventure_map *, t_handler)	722bcf768dde	names2	Complete's own, read: no helper is written out
+name	hash	note
+t_adventure_event_playback::adventure_event_finished(t_adventure_event_base *)	a6ae977ca885	Complete's own, read: no helper is written out
+t_adventure_event_playback::can_be_paused() const	11664b9bcd20	Complete's own, read: no helper is written out
+t_adventure_event_playback::can_be_stopped() const	11664b9bcd20	Complete's own, read: no helper is written out
+t_adventure_event_playback::get_cannot_act_text() const	b676687ac39c	Complete's own, read: no helper is written out
+t_adventure_event_playback::get_player_number() const	f518bce04666	Complete's own, read: no helper is written out
+t_adventure_event_playback::is_playing() const	8b7bcdbc10f4	Complete's own, read: no helper is written out
+t_adventure_event_playback::on_idle()	aa06d02ba79b	2002 has one call less; Complete's pausing and stopping stand around it
+t_adventure_event_playback::pause()	c6a9240d3b79	Complete's own, read: no helper is written out
+t_adventure_event_playback::play_event(t_adventure_event_base *)	457ad2943fff	Complete's own, read: no helper is written out
+t_adventure_event_playback::resume()	a98062fa55b2	Complete's own, read: no helper is written out
+t_adventure_event_playback::start()	a6a75a7c3430	Complete's own, read: no helper is written out
+t_adventure_event_playback::stop()	748e14dd8313	Complete's own, read: no helper is written out
+t_adventure_event_playback::t_adventure_event_playback(t_adventure_map *, t_handler)	722bcf768dde	Complete's own, read: no helper is written out

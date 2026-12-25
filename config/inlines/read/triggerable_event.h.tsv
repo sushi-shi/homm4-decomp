@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_triggerable_event::get_name() const	48320e9b1aa0	tidy1	equal to 2002
-t_triggerable_event::set_name(const std::string &)	caf2b72dae31	tidy1	equal to 2002
-t_triggerable_event::~t_triggerable_event()	b4f911769096	tidy1	equal to 2002
+name	hash	note
+t_triggerable_event::get_name() const	48320e9b1aa0	equal to 2002
+t_triggerable_event::set_name(const std::string &)	caf2b72dae31	equal to 2002
+t_triggerable_event::~t_triggerable_event()	b4f911769096	equal to 2002

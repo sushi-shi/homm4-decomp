@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_artifact_set::t_artifact_set()	b4f911769096	h4-combatwin	unknown in 2002, nothing lost
-t_artifact_set::t_artifact_set(const std::bitset<k_artifact_type_count> &)	b4f911769096	h4-combatwin	unknown in 2002, nothing lost
+name	hash	note
+t_artifact_set::t_artifact_set()	b4f911769096	unknown in 2002, nothing lost
+t_artifact_set::t_artifact_set(const std::bitset<k_artifact_type_count> &)	b4f911769096	unknown in 2002, nothing lost

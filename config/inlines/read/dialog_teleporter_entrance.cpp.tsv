@@ -1,20 +1,20 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_teleporter_entrance::close_click(t_button *)	685f043c4e79	names5	equal to 2002
-t_dialog_teleporter_entrance::close_dialog()	9b886de6effd	names5	not in 2002 with this signature; read, no helper is written out
-t_dialog_teleporter_entrance::get_selected_exit()	51251c20385f	names5	equal to 2002
-t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list, std::vector<std::string>, int, const std::string &, const std::string &)	4ab35c6971e9	names5	2002 has the frame as a parameter, another loop for the exits and no (0, 0) for the position; Complete's code decides. Read, no helper is written out
-t_dialog_teleporter_entrance::left_button_down(const t_mouse_event &)	b4f911769096	names5	equal to 2002
-t_dialog_teleporter_entrance::map_clicked(t_button *, int)	5203bc268c60	names5	equal to 2002
-t_dialog_teleporter_entrance::map_scrollbar_move(t_scrollbar *, int)	7cd184c80c9e	names5	equal to 2002
-t_dialog_teleporter_entrance::ok_click(t_button *)	0322817e201e	names5	equal to 2002
-t_dialog_teleporter_entrance::show_exits(int)	6815d26670da	names5	2002 keeps the marker's position in a local, put in. Left: 12 bytes at the start, 9 behind the loop and 10 at the end; nothing of it is in the game's code (perhaps the member at 0x128 that Complete never uses)
-t_dialog_teleporter_entrance::t_dialog_teleporter_entrance(t_adventure_frame *)	b4f911769096	names5	not in 2002 with this signature; read, no helper is written out
-t_mini_map_marker_window::center_view(t_screen_point)	9ea982f13a54	names5	equal to 2002
-t_mini_map_marker_window::create_back_buffer(const t_screen_point &)	4cdb8a12416c	names5	equal to 2002
-t_mini_map_marker_window::on_rect_dirtied(const t_screen_rect &)	602095182adb	names5	equal to 2002
-t_mini_map_marker_window::on_size_change(const t_screen_rect &)	055c6f681389	names5	equal to 2002
-t_mini_map_marker_window::on_view_level_changed(int)	b4f911769096	names5	equal to 2002
-t_mini_map_marker_window::on_view_resized(const t_screen_point &)	b4f911769096	names5	equal to 2002
-t_mini_map_marker_window::paint(t_paint_surface &)	6b06ac515bc0	names5	equal to 2002
-t_mini_map_marker_window::t_mini_map_marker_window(const t_abstract_adventure_map &, const t_screen_rect &, t_adventure_map_window *, t_window *)	3871898d57dc	names5	equal to 2002
+name	hash	note
+t_dialog_teleporter_entrance::close_click(t_button *)	685f043c4e79	equal to 2002
+t_dialog_teleporter_entrance::close_dialog()	9b886de6effd	not in 2002 with this signature; read, no helper is written out
+t_dialog_teleporter_entrance::get_selected_exit()	51251c20385f	equal to 2002
+t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list, std::vector<std::string>, int, const std::string &, const std::string &)	4ab35c6971e9	2002 has the frame as a parameter, another loop for the exits and no (0, 0) for the position; Complete's code decides. Read, no helper is written out
+t_dialog_teleporter_entrance::left_button_down(const t_mouse_event &)	b4f911769096	equal to 2002
+t_dialog_teleporter_entrance::map_clicked(t_button *, int)	5203bc268c60	equal to 2002
+t_dialog_teleporter_entrance::map_scrollbar_move(t_scrollbar *, int)	7cd184c80c9e	equal to 2002
+t_dialog_teleporter_entrance::ok_click(t_button *)	0322817e201e	equal to 2002
+t_dialog_teleporter_entrance::show_exits(int)	6815d26670da	2002 keeps the marker's position in a local, put in. Left: 12 bytes at the start, 9 behind the loop and 10 at the end; nothing of it is in the game's code (perhaps the member at 0x128 that Complete never uses)
+t_dialog_teleporter_entrance::t_dialog_teleporter_entrance(t_adventure_frame *)	b4f911769096	not in 2002 with this signature; read, no helper is written out
+t_mini_map_marker_window::center_view(t_screen_point)	9ea982f13a54	equal to 2002
+t_mini_map_marker_window::create_back_buffer(const t_screen_point &)	4cdb8a12416c	equal to 2002
+t_mini_map_marker_window::on_rect_dirtied(const t_screen_rect &)	602095182adb	equal to 2002
+t_mini_map_marker_window::on_size_change(const t_screen_rect &)	055c6f681389	equal to 2002
+t_mini_map_marker_window::on_view_level_changed(int)	b4f911769096	equal to 2002
+t_mini_map_marker_window::on_view_resized(const t_screen_point &)	b4f911769096	equal to 2002
+t_mini_map_marker_window::paint(t_paint_surface &)	6b06ac515bc0	equal to 2002
+t_mini_map_marker_window::t_mini_map_marker_window(const t_abstract_adventure_map &, const t_screen_rect &, t_adventure_map_window *, t_window *)	3871898d57dc	equal to 2002

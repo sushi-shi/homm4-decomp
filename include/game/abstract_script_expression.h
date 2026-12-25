@@ -33,28 +33,44 @@ public:
 
 	virtual t_counted_ptr<t_expression> clone() const = 0;
 	// An expression that needs no more than the map only has the last of these.
-	virtual t_result evaluate(t_expression_context_hero const& context) const
-	{
-		return evaluate(t_expression_context_global(context.adventure_map));
-	}
-	virtual t_result evaluate(t_expression_context_town const& context) const
-	{
-		return evaluate(t_expression_context_global(context.adventure_map));
-	}
-	virtual t_result evaluate(t_expression_context_object const& context) const
-	{
-		return evaluate(t_expression_context_global(context.adventure_map));
-	}
-	virtual t_result evaluate(t_expression_context_army const& context) const
-	{
-		return evaluate(t_expression_context_global(context.adventure_map));
-	}
+	virtual t_result evaluate(t_expression_context_hero const& context) const;
+	virtual t_result evaluate(t_expression_context_town const& context) const;
+	virtual t_result evaluate(t_expression_context_object const& context) const;
+	virtual t_result evaluate(t_expression_context_army const& context) const;
 	virtual t_result evaluate(t_expression_context_global const& context) const = 0;
 	virtual t_type   get_type() const = 0;
 	virtual bool     read(std::streambuf& stream, int version) = 0;
 	virtual bool     read_from_map(std::streambuf& stream, int version) = 0;
 	virtual bool     write(std::streambuf& stream) const = 0;
 };
+
+template <class t_expression, class t_type, class t_result>
+inline t_result t_abstract_script_expression_base<t_expression, t_type, t_result>::evaluate(
+	t_expression_context_hero const& context) const
+{
+	return evaluate(t_expression_context_global(context.adventure_map));
+}
+
+template <class t_expression, class t_type, class t_result>
+inline t_result t_abstract_script_expression_base<t_expression, t_type, t_result>::evaluate(
+	t_expression_context_town const& context) const
+{
+	return evaluate(t_expression_context_global(context.adventure_map));
+}
+
+template <class t_expression, class t_type, class t_result>
+inline t_result t_abstract_script_expression_base<t_expression, t_type, t_result>::evaluate(
+	t_expression_context_object const& context) const
+{
+	return evaluate(t_expression_context_global(context.adventure_map));
+}
+
+template <class t_expression, class t_type, class t_result>
+inline t_result t_abstract_script_expression_base<t_expression, t_type, t_result>::evaluate(
+	t_expression_context_army const& context) const
+{
+	return evaluate(t_expression_context_global(context.adventure_map));
+}
 
 template <class t_expression, class t_type, class t_result>
 inline bool t_abstract_script_expression_base<t_expression, t_type, t_result>::read(std::streambuf& stream, int version)

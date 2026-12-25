@@ -3025,6 +3025,7 @@ rva	name	reason
 0x3ed050	??R?$t_bound_handler_2@Vt_network_setup@@HPAVt_button@@@@UAEXHPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in -
 0x3ed050	??R?$t_bound_handler_2@Vt_network_setup@@HPAVt_text_edit_window@@@@UAEXHPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in -
 0x3ed050	??R?$t_bound_handler_2@Vt_network_setup@@PAVt_scrollbar@@H@@UAEXPAVt_scrollbar@@H@Z	equal bodies and references; the copy that was kept stands in -
+0x3efe30	?evaluate@?$t_abstract_script_expression_base@Vt_abstract_script_boolean_expression@@W4t_script_boolean_expression_type@@_N@@UBE_NABUt_expression_context_town@@@Z	equal bodies and references; both copies are in quest_site, and the one that was kept has the place of this one
 0x3f0ba0	??1?$t_abstract_script_expression_factory@Vt_abstract_script_boolean_expression@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$00@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$01@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site

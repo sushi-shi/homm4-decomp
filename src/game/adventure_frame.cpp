@@ -3690,16 +3690,18 @@ bool create_artifact_cheat(int command, t_artifact& artifact)
 }
 
 // Evidence: the debug map has the name; the only caller has it inline, so the
-// linker dropped its own copy.
+// linker dropped its own copy. The registers of the caller ask for the reference to the traits. The
+// debug build does not have the test of the expansion.
 bool create_creature_cheat(int command, t_creature_array& army)
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
 		if (k_creature_cheats[i][0] == command)
 		{
-			t_creature_type type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+			t_creature_traits const& traits = get_traits(type);
 
-			if (get_traits(type).expansion <= get_installed_expansion())
+			if (traits.expansion <= get_installed_expansion())
 				army.add(type, 20);
 			return true;
 		}
@@ -3707,8 +3709,8 @@ bool create_creature_cheat(int command, t_creature_array& army)
 	return false;
 }
 
-// Evidence: not exact: the original costs 1 to 6 tuples more and joins the ends
-// of the last two arms.
+// Evidence: the original costs 4 to 9 tuples more than with the call in the condition. The local
+// is_network is chosen and not proven: the debug build has one switch and no test of the network.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {
@@ -3731,7 +3733,10 @@ bool t_adventure_frame::menu_click(int item)
 		new_scenario();
 		return true;
 	}
-	if (!m_map->is_network())
+
+	bool is_network = m_map->is_network();
+
+	if (!is_network)
 	{
 		switch (item)
 		{

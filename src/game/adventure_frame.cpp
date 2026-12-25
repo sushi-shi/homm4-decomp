@@ -136,8 +136,6 @@
 #include "va.h"
 
 extern t_animation_cache g_sample_cursor;
-static void              execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
-static bool              possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
 
 // Dead in retail (never read).
 DATA(0x00a992a8)
@@ -3038,6 +3036,42 @@ static std::string get_skill_name(t_skill_type skill)
 	return name.substr(6); // without "Basic "
 }
 
+VA(0x004b8a20, 0x3cd)
+static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill)
+{
+	t_hero*            hero = army_and_hero.second;
+	std::string        text;
+	std::list<t_skill> skills; // that the hero has still to learn, the last one first
+	bool               first = true;
+
+	skills.push_back(skill);
+	while (!skills.empty())
+	{
+		skill = skills.back();
+		skills.pop_back();
+		if (hero->get_skill(skill.type) >= skill.mastery)
+			continue;
+
+		std::vector<t_skill> const& requirements = get_requirements(skill);
+
+		hero->learn_skill(skill, army_and_hero.first->get_owner());
+		for (std::vector<t_skill>::const_iterator i = requirements.begin(); i != requirements.end(); i++)
+		{
+			if (hero->get_skill(i->type) < i->mastery)
+				skills.push_back(*i);
+		}
+		if (!first)
+			text = ", " + text;
+		text = get_name(skill) + text;
+		first = false;
+	}
+	text = " learned " + text;
+	text = hero->get_name(false) + text;
+	ok_dialog(text);
+	hero->update_class(army_and_hero.first->get_owner());
+	army_and_hero.first->update_state();
+}
+
 VA(0x004b87a0, 0x280)
 static void choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window)
 {
@@ -3080,6 +3114,20 @@ static void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t
 		handler();
 	else
 		menu->open(get_mouse_position(window));
+}
+
+// Evidence: the debug map has the name; every caller has it inline, so the
+// linker dropped its own copy.
+static bool possible_skill_cheat(t_hero* hero, t_skill_type primary_skill)
+{
+	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_primary_skill_limit)
+		return false;
+	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
+	{
+		if (hero->get_skill(skill) < k_mastery_grandmaster && get_primary_skill(skill) == primary_skill)
+			return true;
+	}
+	return false;
 }
 
 VA(0x004b7440, 0xfe8)
@@ -3162,56 +3210,6 @@ void learn_skill_cheat(t_army* army, int slot, t_window* window)
 		handler();
 	else
 		menu->open(get_mouse_position(window));
-}
-
-VA(0x004b8a20, 0x3cd)
-static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill)
-{
-	t_hero*            hero = army_and_hero.second;
-	std::string        text;
-	std::list<t_skill> skills; // that the hero has still to learn, the last one first
-	bool               first = true;
-
-	skills.push_back(skill);
-	while (!skills.empty())
-	{
-		skill = skills.back();
-		skills.pop_back();
-		if (hero->get_skill(skill.type) >= skill.mastery)
-			continue;
-
-		std::vector<t_skill> const& requirements = get_requirements(skill);
-
-		hero->learn_skill(skill, army_and_hero.first->get_owner());
-		for (std::vector<t_skill>::const_iterator i = requirements.begin(); i != requirements.end(); i++)
-		{
-			if (hero->get_skill(i->type) < i->mastery)
-				skills.push_back(*i);
-		}
-		if (!first)
-			text = ", " + text;
-		text = get_name(skill) + text;
-		first = false;
-	}
-	text = " learned " + text;
-	text = hero->get_name(false) + text;
-	ok_dialog(text);
-	hero->update_class(army_and_hero.first->get_owner());
-	army_and_hero.first->update_state();
-}
-
-// Evidence: the debug map has the name; every caller has it inline, so the
-// linker dropped its own copy.
-static bool possible_skill_cheat(t_hero* hero, t_skill_type primary_skill)
-{
-	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_primary_skill_limit)
-		return false;
-	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
-	{
-		if (hero->get_skill(skill) < k_mastery_grandmaster && get_primary_skill(skill) == primary_skill)
-			return true;
-	}
-	return false;
 }
 
 // Evidence: the debug map has the name; the only caller has it inline, so the

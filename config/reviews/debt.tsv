@@ -728,7 +728,8 @@ bare number:in code	src/game/ai_value.cpp	*add_to_backpack(*, 32000);	Behind eve
 same enum twice:same words	include/game/combat_escape_data.h	t_escape_status *	The game has other numbers for the two: a town that is blocked is 3 for the gate and 4 for a retreat.
 same enum twice:same words	src/game/score_computer.cpp	t_artifact_points_column *	The columns of a table that has none for items and fragments, so the numbers are others.
 same enum twice:same words	src/game/tile_color_table.cpp	t_color_channel *	The three parts of a color; the pictures of a color on the map of the world only have the same words.
-bare number	src/game/adventure_map.cpp	*creature_counts[creature] * 4 < group_counts[group]*	A quarter: at first only creatures as which at least a quarter of the defeated armies of the group could come back.
 bare number:in code	src/game/battlefield.cpp	mouse_angle += 45;	An angle in degrees.
 bare number:in code	src/game/adventure_map.cpp	if (creature_counts* 4 < group_counts*	A quarter of the places, as the comment above the loop says.
 address in a comment	include/game/va.h	*A(0x*	An example of a claim.
+bare number:in code	src/game/combat_random_number_generator.cpp	*(1.0 / 0x7fff);	The greatest number that the generator makes.
+placeholder	include/game/hero.h	*k_gender_unknown*	The name in an assert of 2002: a hero of the map has no gender until the map is ready.

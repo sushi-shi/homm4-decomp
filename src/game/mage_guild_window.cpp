@@ -222,8 +222,9 @@ void t_mage_guild_window::create_labels()
 
 	for (level = 1; level <= k_spell_level_count; level++)
 	{
-		int index = level;
+		int index = 0;
 
+		index = level;
 		if (level == 3)
 			index = 1;
 		else if (level == 4)

@@ -2,7 +2,7 @@
 name	hash	note
 t_resource_file_dir::add(t_resource_dir_entry &)	2e1779317612	read beside 2002, nothing lost
 t_resource_file_dir::allocate(int)	a10b54aaf12d	2002 has a second condition with i-> in the loop and 7 and 3 bytes more further down; Complete's own code
-t_resource_file_dir::allocate(int, int)	d46c727fc25f	compiled with the second condition i->m_length < offset + length in the loop: 16 calls each; left: 3 bytes at insert and 2 at erase, not known
+t_resource_file_dir::allocate(int, int)	d46c727fc25f	compiled with the second condition i->m_length < offset + length in the loop: 16 calls each, Complete: 84; left: 3 bytes at insert and 2 at erase, not known
 t_resource_file_dir::clear()	2e55118e091d	read beside 2002, nothing lost
 t_resource_file_dir::dispose(int, int)	7acdb30550e3	read beside 2002, nothing lost
 t_resource_file_dir::read(std::streambuf &)	3402d434cbcc	read beside 2002, nothing lost

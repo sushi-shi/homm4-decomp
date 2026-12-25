@@ -29,7 +29,6 @@ namespace
 
 	int const k_cartographer_land_range = 24;
 	int const k_cartographer_water_range = 36;
-	int const k_eye_range = 9;
 	int const k_tower_range = 24;
 
 	DATA(0x00ac3c24)
@@ -253,6 +252,7 @@ bool t_magi_hut::visit_next_eye(t_tile_visibility visibility)
 	if (m_team >= 0)
 	{
 		t_vector_set<t_visibility_point> changes;
+		int const                        k_eye_range = 9;
 
 		if (m_is_first_eye)
 		{

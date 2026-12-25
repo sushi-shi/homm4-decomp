@@ -116,6 +116,7 @@ void set_default_configuration_key_name(std::string const& name)
 	g_default_key_name = name;
 }
 
+// Dead in retail (never called).
 bool get_config_value(char const* key_name, char const* name, int& value, bool for_user)
 {
 	t_registry_key key(for_user, key_name);
@@ -147,6 +148,7 @@ bool get_config_value(char const* name, std::string& value, bool for_user)
 	return key.get_string(name, value);
 }
 
+// Dead in retail (never called).
 void set_config_value(char const* key_name, char const* name, int value, bool for_user)
 {
 	t_registry_key key(for_user, key_name);
@@ -162,6 +164,7 @@ void set_config_value(char const* name, int value, bool for_user)
 	key.set_value(name, value);
 }
 
+// Dead in retail (never called).
 void set_config_value(char const* key_name, char const* name, std::string const& value, bool for_user)
 {
 	t_registry_key key(for_user, key_name);

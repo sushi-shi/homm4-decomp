@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-add_creatures(t_creature_array &, t_simulated_combat_creature_list &, bool, double, const t_abstract_grail_data_source &, int)	3cd5405fd9ba	2002 has other arguments; read, nothing written out
+add_creatures(t_creature_array &, t_simulated_combat_creature_list &, bool, double, const t_abstract_grail_data_source &, int)	3cd5405fd9ba	compiled with is_dead() || get_wounds() >= get_hit_points() in one question (2 bytes): equal, 16 calls; the last argument was the player in 2002, now the number of the magic dampener
 get_enchantment_value(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &, int, const bool *)	94d698d3f1a1	equal to 2002
 get_spell_damage(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &)	d1e4d019b894	equal to 2002
 get_spell_damage(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &, int)	38454529ea74	equal to 2002
@@ -15,12 +15,12 @@ t_simulated_combat::choose_sacrifice_target(const t_simulated_combat_creature &,
 t_simulated_combat::choose_spell(const t_simulated_combat_creature &, t_spell &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	4b3d3cb06f80	equal to 2002
 t_simulated_combat::choose_spell_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&)	70f5e8d0c617	equal to 2002
 t_simulated_combat::choose_spell_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	b78ab683284a	equal to 2002
-t_simulated_combat::finalize_combat(t_adventure_frame *, const bool *, t_counted_ptr<t_army> &)	cc9430e0bace	2002 has fewer arguments; read, nothing written out
+t_simulated_combat::finalize_combat(t_adventure_frame *, const bool *, t_counted_ptr<t_army> &)	cc9430e0bace	compiled without m_keeps_artifacts and m_escape_data as arguments of post_process_apply_combat_surrender, which are Complete's: equal, 5 calls
 t_simulated_combat::get_losses() const	f215dd2cc286	equal to 2002
 t_simulated_combat::get_mass_spell_value(const t_simulated_combat_creature &, t_spell) const	8409f6dd8bea	equal to 2002
 t_simulated_combat::get_spell_target_value(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &) const	ce913024f32c	equal to 2002
 t_simulated_combat::initialize()	3b927015e0e9	equal to 2002
-t_simulated_combat::query_combat_value() const	3b24462eda02	as long as in 2002; only the slots of the two counts differ (their names)
+t_simulated_combat::query_combat_value() const	3b24462eda02	compiled with other names for four locals (defender_count and new_defender_value nearer in the frame, attacker_count and old_defender_value farther): equal, 62 calls
 t_simulated_combat::query_value_drop() const	550c30b28809	equal to 2002
 t_simulated_combat::record_results(t_adventure_frame *)	787b64cf5ece	m_keeps_artifacts is Complete's (-c, and -3 for the shorter jump). Not explained: a call 11 bytes behind the begin() of the first loop whose result is assigned (5 bytes) and one behind the loop of consolidate with 22 bytes around it
 t_simulated_combat::report_results(t_adventure_frame *)	de91a56df6fa	compiled without the tests of the players, the computer's and the remote report: equal; report_combat_results took the town and the place there (its name in the debug build), Complete a bool for the town and the data of the escape
@@ -39,7 +39,7 @@ t_simulated_combat_creature::cast_spell_on(t_spell, t_simulated_combat_creature 
 t_simulated_combat_creature::do_attack(t_simulated_combat_creature &, bool, bool, int, int)	d2c9ff255c15	equal to 2002
 t_simulated_combat_creature::do_melee(t_simulated_combat_creature &, int)	3a6afef991cf	equal to 2002
 t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature &, int)	907b7da3e641	equal to 2002
-t_simulated_combat_creature::get_damage(const t_simulated_combat_creature &) const	1f003955cc78	same calls; 2002 fits 'if (distance > 0)' with the defense taken after the damage, the game's code has our order
+t_simulated_combat_creature::get_damage(const t_simulated_combat_creature &) const	1f003955cc78	compiled with damage *= m_offense * m_effectiveness * get_number();, the defense taken behind it and if (distance > 0): equal, 10 calls; the game's code has our order
 t_simulated_combat_creature::get_grail_data() const	a4207519606c	equal to 2002
 t_simulated_combat_creature::heal(int)	ad7e1d9d43f1	equal to 2002
 t_simulated_combat_creature::process_new_turn()	0428d12d5ea8	equal to 2002
@@ -47,5 +47,5 @@ t_simulated_combat_creature::resurrect(int)	6aa05b2615b3	equal to 2002
 t_simulated_combat_creature::set_enchantment(t_spell, int, int)	4d346dd01d40	equal to 2002
 t_simulated_combat_creature::set_spell(t_spell, const t_combat_action_message &, int, t_spell_source)	7800ee85255a	equal to 2002
 t_simulated_combat_creature::set_spell(t_spell, int, t_spell_source)	34c6f593135e	equal to 2002
-t_simulated_combat_creature::t_simulated_combat_creature(const t_combat_creature &)	f6ae8aba168f	same calls; 2002 sets one int less
+t_simulated_combat_creature::t_simulated_combat_creature(const t_combat_creature &)	f6ae8aba168f	compiled without m_first_casualty_time = -1 (m_lifespan has the same length, the trial does not tell which): equal, 14 calls
 t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack *, int, bool, double, const t_abstract_grail_data_source &, int)	b3331a0b97b6	equal to 2002

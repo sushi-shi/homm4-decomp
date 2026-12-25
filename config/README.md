@@ -17,7 +17,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `inlines/game.tsv` | the inline functions, helpers and short functions of the source and of the debug map, with their bodies | `homm4 inlines --write` |
 | `inlines/ORIGIN.tsv` | the inline functions and macros of a library, in the same columns | hand or a script |
 | `inlines/constants/ORIGIN.tsv` | the named numbers of a library: `name value home` | a script |
-| `inlines/lost.tsv` | what became of the inline functions that the debug build has first in a unit and ours lacked: `unit function state note` | hand |
+| `inlines/lost.tsv` | what became of the inline functions that the debug build has first in a unit and ours lacked, and three that only `.bss` shows: `unit function state note` | hand |
 | `inlines/read/FILE.tsv` | functions that somebody has read beside them: `name hash note` | `homm4 sema inlines --read` |
 | `reviews/bss-names.tsv` | variables whose name of ours does not fit their place in `.bss`, with the names that do, and what was tried: `unit key name scope window state names remark`; none is proven | hand |
 | `reviews/absent.tsv` | ordinary and static functions of the debug build that our source lacks: `unit name verdict ours reason` | hand |

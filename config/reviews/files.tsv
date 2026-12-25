@@ -567,7 +567,7 @@ src/game/conservatory_spell_counts.cpp	0	0	the names are ours
 include/game/constructor_failure.h	4	0	the two texts are ours
 include/game/continuous_event.h	1	0	-
 src/game/continuous_event.cpp	2	0	-
-include/game/convert_16_bit.h	10	0	one to three functions of the original that nobody calls are lost
+include/game/convert_16_bit.h	10	0	three functions of the original that nobody calls are lost: inlines/lost.tsv
 src/game/convert_16_bit.cpp	5	0	-
 include/game/copy_on_write_ptr.h	16	0	-
 include/game/counted_animation.h	0	0	-

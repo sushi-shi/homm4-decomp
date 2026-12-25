@@ -462,6 +462,15 @@ What the headers add in front of `<string>`, measured with those of our toolchai
 Our `precompiled.h` holds only what is proven. If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the
 state before it as the reason, a further header is one possible cause: it moves the places of the header's functions.
 
+## The folder of the headers
+
+The original headers stood beside the sources. The debug build of October 2002 has the texts of asserts in inline functions, and
+with them the path of the header as the compiler saw it: `C:\work\game\hero.h`, `C:\work\game\table.h` and 24 more
+header paths short enough for the map to show whole, all in the folder of the sources, `C:\work\game\hero.cpp`. The
+executable names the same folder in its unnamed namespaces. We keep `include/game` and `src/game` apart, but the compiler gets both
+as `C:\Work\game`: a folder of links that `homm4 cc` brings up to date before each compile. The dependencies name the real files.
+On 44 units (3,528 functions) no code changed by it, and the order of the type information is wrong as often as before.
+
 ## What the initializers say about the headers
 
 A constant with a constructor in a header, such as `static t_screen_point const k_tile_size(64, 32);`, gives every unit

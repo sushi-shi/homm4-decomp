@@ -110,16 +110,34 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
 
 ## Quick combat
 
-The combats between computer players go the same way, and so does what the computer expects of a combat.
+The combats between computer players go the same way, and so does what the computer expects of a combat. All that is different from a
+combat by hand, also where it is no error, is on [a page of its own](quick-combat.md).
 
 - **The walls of a town are worth nothing.** They make the defenders 1.25 to 2 times as strong in attack and in defense, but
   the game divides the damage by the defense of the one who strikes, where it should take that of the target. So the two cancel out,
-  whether the town has a fort, a citadel or a castle. For the same reason a hero with Tactics or a spell for the defense lowers the
-  damage of the own army and protects nobody. (read, `0x00845D90`, `0x008484B0`)
+  whether the town has a fort, a citadel or a castle. (read, `0x00845D90`, `0x008484B0`)
+- **The skill Defense and the spells that protect harm the own side**, for the same reason. With Grandmaster Defense the own
+  creatures do a third less damage, and nobody is protected. Heavenly Shield does the same to the friend who gets it.
+  Misfortune, Disrupting Ray and Acid make the enemy strike 1.5, 1.25 and 1.2 times as hard. Let the same two armies fight with
+  and without the skill. (read, `0x00845D90`, `0x00846000`)
 - **Armageddon, Plague, Holy Shout and Life Drain do nothing.** The hero pays the spell points and loses the turn, and nobody is hurt.
   Yet the game finds these spells good. Send a hero who knows one of them against more and weaker groups. (read, `0x00846F30`)
-- **Nobody casts Mass Healing or Divine Intervention.** The game counts every spell on all that is no blessing as harm, the healing of
-  one's own side too. (read, `0x00847F00`)
+- **Nobody casts a mass spell that works on one side only**: no Mass Bless, Mass Speed, Mass Slow or Mass Curse, 26 spells in all.
+  The game wants the own side to gain more for each hit point than the other. If the spell does not touch the other side, it
+  compares 0 with 0 and gives up. Mass Healing and Divine Intervention have a second reason: all that is no blessing counts as
+  harm. Give a hero one such spell and look at the spell points after the combat. (read, `0x00847F00`)
+- **Poison and Retribution strike three enemies at once.** The table of the spells has a 3 for the turns that they work, and the
+  game takes it for the number of creatures, as with Inferno. So Retribution, which should only answer a blow, is a weapon of
+  Life, and mages prefer Poison to Magic Fist when three enemies are left. (read, `0x00846CF0`, `0x008477C0`)
+- **The Phoenix does not rise, but raises others.** When it dies it stays dead. While it lives it casts Rebirth like a spell on
+  any friend who has lost somebody, 55 hit points for each phoenix. (read, `0x00847E10`)
+- **The Catapult shoots at half its strength from 40 rows on**, and the armies start 43 rows or more apart. By hand it has
+  no penalty at any distance. (read, `0x005EDCC0`, `0x00650DC0`)
+- **The boost of a fountain lasts for ever.** The Fountain of Strength, the Spring of Speed, the Fountain of Vigor and the Pool of
+  Power help until the next combat, but only a combat that is played ends it. With quick combat the hero keeps 25% more damage or
+  hit points or 3 more speed for the rest of the game. (read, `0x00441950`, `0x005EB4A0`)
+- **The Potion of Immortality does not work.** A hero who has drunk it on the map dies in quick combat like any other. The text
+  says that it can be used before a battle and brings the hero back at once. (read, `0x005EBED0`, `0x00845410`)
 - **Equally fast creatures do not take turns.** All those of one side strike before the first one of the other, and the defender begins.
   In a combat that is played the sides alternate, and the attacker begins. Let two equal armies fight both ways.
   (read, `0x00848A80`)

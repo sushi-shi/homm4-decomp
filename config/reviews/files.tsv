@@ -481,14 +481,14 @@ include/game/combat_context.h	9	0	-
 include/game/combat_context_adv_object.h	0	0	-
 include/game/combat_context_army.h	0	0	-
 src/game/combat_context_army.cpp	6	0	-
-include/game/battlefield.h	48	0	select_targets(position, radius), declared and nowhere defined or called, is gone; k_combat_random names of 1, 0x19 and 0x1a come with the purposes
-src/game/battlefield.cpp	296	4	new Retail bug: twice (begin_melee_retaliation, begin_ranged_retaliation); enemy_adjacent of 2002 is back; three `->` of the map on list iterators have no known place (sema shape --helpers); change_model takes the height of the old footprint
+include/game/battlefield.h	48	0	select_targets(position, radius), declared and nowhere defined or called, is gone; k_combat_random names of 1, 0x19 and 0x1a come with the purposes; read twice
+src/game/battlefield.cpp	296	4	new Retail bug: twice (begin_melee_retaliation, begin_ranged_retaliation); enemy_adjacent of 2002 is back; three `->` of the map on list iterators have no known place (sema shape --helpers); change_model takes the height of the old footprint; read twice
 
 # 4: combat_context_coliseum to default_artifacts
 include/game/combat_context_coliseum.h	0	0	the names of the members are ours
 src/game/combat_context_coliseum.cpp	11	2	-
-include/game/combat_creature.h	59	1	the attacker of the poison is const, as in 2002; one error of the original
-src/game/combat_creature.cpp	229	2	seven static functions stand in front of their callers; comments; one include is missing
+include/game/combat_creature.h	59	1	the attacker of the poison is const, as in 2002; one error of the original; read twice
+src/game/combat_creature.cpp	229	2	seven static functions stand in front of their callers; comments; one include is missing; read twice
 include/game/combat_creature_icon.h	0	0	-
 src/game/combat_creature_icon.cpp	4	0	-
 include/game/combat_creature_list.h	0	0	-
@@ -546,8 +546,8 @@ include/game/combat_spell_cell_target.h	0	0	-
 src/game/combat_spell_cell_target.cpp	8	0	-
 include/game/combat_spell_registration.h	3	0	-
 src/game/combat_spell_registration.cpp	4	0	-
-include/game/combat_spell_single_target.h	2	0	-
-src/game/combat_spell_single_target.cpp	220	0	-
+include/game/combat_spell_single_target.h	2	0	read twice
+src/game/combat_spell_single_target.cpp	220	0	read twice
 include/game/combat_start_position.h	0	0	-
 src/game/combat_start_position.cpp	0	0	-
 include/game/combat_target.h	6	0	-

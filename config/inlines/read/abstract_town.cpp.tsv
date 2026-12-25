@@ -19,7 +19,7 @@ t_abstract_town::get_towndwelling_count() const	b7d3aec93f0d	names2	read beside 
 t_abstract_town::gets_global_grail_effects(t_town_type) const	9144dce7febe	names2	read beside 2002, nothing lost
 t_abstract_town::initialize(t_adventure_map &)	8c978a41c6dd	names2	read beside 2002, nothing lost
 t_abstract_town::is_deleted_by_deletion_marker() const	471923a36e09	names2	read beside 2002, nothing lost
-t_abstract_town::on_adventure_map_destruction()	4743a5343b9c	names2	2002 two bytes more in front of the call of the base, unknown
+t_abstract_town::on_adventure_map_destruction()	4743a5343b9c	names2	2002 calls only clear_nobility_heroes(); the call of the base is new in Complete
 t_abstract_town::post_change()	e34f32a3210c	names2	read beside 2002, nothing lost
 t_abstract_town::preplacement(t_adventure_map &, int)	3b03dde43b62	names2	read beside 2002, nothing lost
 t_abstract_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	1a22e211f1b2	names2	read beside 2002, nothing lost

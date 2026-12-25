@@ -71,9 +71,9 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	t_window*       window;
 	int             i;
 
-	m_army = army;
 	m_page = 0;
 	m_town = town;
+	m_army = army;
 	m_bitmaps = k_mage_guild_bitmaps.get();
 	m_frame_bitmaps = k_frame_bitmaps.get();
 

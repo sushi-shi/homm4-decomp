@@ -18,8 +18,7 @@ public:
 		assert(arg >= 0);
 		if (arg >= size())
 			return std::string();
-		else
-			return begin()[arg];
+		return begin()[arg];
 	}
 };
 

@@ -540,9 +540,6 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
                                           t_counted_ptr<t_army>& new_army);
 
 // Brings the army that got away to its town, takes the prisoners, and shares out the artifacts.
-//
-// Not exact: the empty allocator of the text about the booty is copied through dl, in the game through cl. The turn of the registers is two
-// further there, counted from the load of loser_player.
 VA(0x007fd530, 0x918)
 void post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                          t_combat_result result, t_adv_map_point const& location, t_window* window, t_town* town,
@@ -637,12 +634,9 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	{
 		winner_army = armies[winner];
 		winner_player = players[winner];
-
-		t_combat_side loser = other_side(winner);
-
-		loser_army = armies[loser];
+		loser_army = armies[other_side(winner)];
+		loser_player = players[other_side(winner)];
 		is_real_army = are_real_armies[winner];
-		loser_player = players[loser];
 	}
 	if (!keeps_artifacts)
 		distribute_booty(window, winner_army, winner_player, loser_army, loser_player, is_real_army, location, army_location,

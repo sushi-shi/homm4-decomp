@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_dialog_options_base::sound_volume_changed() const	80aaf0546ae0	tidy0	came with m_sound_volume, which only Complete has

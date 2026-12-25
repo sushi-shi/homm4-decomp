@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_creature_info_window::t_creature_info_window(const t_screen_point &, const t_creature_array *, t_skill_mastery, t_layout, t_window *)	0ffaca3271ee	tidy0	2002 has three objects more that Complete does not: position(0, 0) behind portrait_rect (99.1 in the game), a second point before the names, one in the loop
+t_creature_info_window::update()	0b822456458e	tidy0	equal; only get_right_click_text has another place in the table of virtual functions

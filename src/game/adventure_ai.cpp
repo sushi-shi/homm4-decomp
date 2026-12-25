@@ -1046,6 +1046,7 @@ bool t_adventure_ai::get_next_army()
 VA(0x0047d340, 0x369)
 void t_adventure_ai::move_current_army()
 {
+	assert(m_army != 0);
 	if (m_has_alternate_destination)
 	{
 		if (m_is_logging)
@@ -1064,8 +1065,8 @@ void t_adventure_ai::move_current_army()
 
 	if (m_moving_last_army && !m_army_data->has_moved_once() || impending_defeat() || m_is_in_danger)
 	{
-		movement = std::numeric_limits<int>::max();
 		searches_all = true;
+		movement = std::numeric_limits<int>::max();
 	}
 	if (m_moving_last_army)
 		m_last_army = m_army;
@@ -1103,9 +1104,7 @@ void t_adventure_ai::move_current_army()
 				m_army_data->set_sleeping(true);
 			return;
 		}
-		if (m_army_data->is_sleeping())
-			break;
-		if (searches_all)
+		if (m_army_data->is_sleeping() || searches_all)
 			break;
 		if (i > 2 && m_army_data->has_moved_once())
 			break;
@@ -4259,6 +4258,7 @@ float value_of_reinforcement(t_town const* town, t_creature_array const& army, t
 
 	first.copy_extra_properties(army);
 	second.copy_extra_properties(other);
+	assert(town != 0);
 
 	t_ai_army_builder builder(town->get_map()->get_ai(), army, other, true);
 	float             value = builder.shuffle_armies();
@@ -4267,7 +4267,10 @@ float value_of_reinforcement(t_town const* town, t_creature_array const& army, t
 
 	t_creature_purchaser purchaser(*town, first, &second, true, true);
 
-	return value + purchaser.query_shopping_value();
+
+	float result = value + purchaser.query_shopping_value();
+
+	return result;
 }
 
 VA(0x004898f0, 0x88)

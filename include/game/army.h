@@ -152,6 +152,7 @@ public:
 	{
 		t_adventure_object::move(point);
 	}
+	void expend_embarkation_movement();
 	void set_boat_type(t_town_type type)
 	{
 		m_boat_type = type;
@@ -177,7 +178,6 @@ protected:
 	void add_to_owner_object_list();
 	void compute_initial_alignment_and_xp();
 	void do_charm(t_army* army, t_adventure_frame* frame);
-	void expend_embarkation_movement();
 	void init();
 	void remove_from_owner_army_list();
 	void remove_from_owner_graveyard_list();
@@ -199,7 +199,7 @@ private:
 	bool                                    m_in_combat;
 	t_town_type                             m_initial_alignment; // with this and the next three an army comes back
 	int                                     m_initial_creature_experience;
-	int                                     m_initial_growth;
+	int                                     m_initial_growth; // of the experience, in a day; saved, but nothing uses it
 	int                                     m_initial_hero_experience;
 	bool                                    m_is_graveyard : 1;
 	bool                                    m_in_owner_army_list : 1;

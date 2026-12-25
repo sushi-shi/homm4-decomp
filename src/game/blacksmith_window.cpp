@@ -22,6 +22,7 @@
 #include "format_string.h"
 #include "interface_help.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
 #include "text_window.h"
@@ -545,7 +546,7 @@ void t_blacksmith_window::show_current_creature()
 
 	if (stack == 0 || stack->get_number() == 0)
 		return;
-	m_portrait->set_bitmap(stack->get_portrait(82, false), false);
+	m_portrait->set_bitmap(stack->get_portrait(k_large_portrait_size, false), false);
 	m_portrait->set_help_balloon_text(stack->get_name(false, -1));
 }
 

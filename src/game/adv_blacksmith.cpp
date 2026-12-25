@@ -34,11 +34,11 @@ namespace
 	int const k_version = 2;
 
 	DATA(0x00a8ef24)
-	t_object_registration<t_adv_blacksmith> k_registration(k_adv_object_blacksmith);
+	t_object_registration<t_adv_blacksmith> const k_registration(k_adv_object_blacksmith);
 	DATA(0x00a8ef20)
-	t_object_registration<t_adv_conservatory> k_conservatory_registration(k_adv_object_conservatory);
+	t_object_registration<t_adv_conservatory> const k_conservatory_registration(k_adv_object_conservatory);
 	DATA(0x00a8ef1c)
-	t_object_registration<t_adv_random_conservatory> k_random_conservatory_registration(k_adv_object_random_conservatory);
+	t_object_registration<t_adv_random_conservatory> const k_random_conservatory_registration(k_adv_object_random_conservatory);
 }
 
 VA(0x00435760, 0x1da)

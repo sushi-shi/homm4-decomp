@@ -66,12 +66,11 @@ static int const k_max_level = 70;
 static int const k_oldest_map_version = 8;
 static int const k_archery_shots = 12;
 static int const k_last_backpack_place = 32000;
-static int const k_maximum_primary_skills = 5;
 
 DATA(0x00abaeb0)
-static t_level_map_point_2d const k_nowhere(-1, -1, -1);
+t_level_map_point_2d const t_hero::k_nobility_town_position_none(-1, -1, -1);
 DATA(0x00abaea0)
-static t_level_map_point_2d const k_not_read(-2, -3, -4); // the town of the hero is known already
+t_level_map_point_2d const t_hero::k_nobility_town_position_not_in_use(-2, -3, -4); // the town of the hero is known already
 
 // For the choice of a skill, while a player at another computer chooses.
 DATA(0x00abae88)
@@ -79,17 +78,17 @@ t_external_string const k_waiting_for_remote_player("waiting_for_remote_player")
 
 // By the mastery of the skill, from none.
 DATA(0x00988f70)
-static int const k_tactics_defense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
+extern int const k_tactics_defense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
 DATA(0x00988f88)
-static int const k_tactics_offense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
+extern int const k_tactics_offense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
 DATA(0x00988fa0)
-static int const k_tactics_speed_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
+extern int const k_tactics_speed[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
 DATA(0x00988fb8)
-static int const k_leadership_morale_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
+extern int const k_leadership_morale_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
 DATA(0x00988fd0)
-static int const k_tactics_move_bonus[k_skill_mastery_count + 1] = {0, 300, 450, 600, 750, 900};
+extern int const k_tactics_move_bonus[k_skill_mastery_count + 1] = {0, 300, 450, 600, 750, 900};
 DATA(0x00988fe8)
-static int const k_leadership_luck_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
+extern int const k_leadership_luck_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
 
 // The skills that give spell points.
 DATA(0x00989000)
@@ -295,7 +294,7 @@ void t_hero::initialize()
 	m_max_experience_flag = false;
 	m_nobility_town = 0;
 	m_nobility_town_id = 0;
-	m_nobility_town_location = k_not_read;
+	m_nobility_town_location = k_nobility_town_position_not_in_use;
 	m_nobility_priority = 0;
 	m_well_recharge_level = 0;
 	m_wounds = 0;
@@ -844,13 +843,13 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 
 	increase_existing_skills(*this, choices, map, chosen);
 	increase_existing_skills(*this, choices, map, chosen);
-	if (primary_skill_count == k_maximum_primary_skills)
+	if (primary_skill_count == k_primary_skill_limit)
 		increase_existing_skills(*this, choices, map, chosen);
 	if (choices.size() < 3 && !chosen[k_skill_toughness])
 	{
 		// Toughness comes back every third level.
 		if (m_skills[k_skill_toughness] < k_mastery_grandmaster
-		    && (primary_skill_count < k_maximum_primary_skills || get_skill(k_skill_toughness) > k_mastery_none)
+		    && (primary_skill_count < k_primary_skill_limit || get_skill(k_skill_toughness) > k_mastery_none)
 		    && m_level >= m_last_toughness_offer + 3 && allowed_skills.test(k_skill_toughness))
 		{
 			skill.type = k_skill_toughness;
@@ -870,7 +869,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 			total += m_skills[skill.type] + 1;
 		if (total / 6 < primary_skill_count)
 			increase_existing_skills(*this, choices, map, chosen);
-		else if (primary_skill_count < k_maximum_primary_skills)
+		else if (primary_skill_count < k_primary_skill_limit)
 		{
 			add_primary_skill(choices, map, chosen);
 			has_new_skill = true;
@@ -888,7 +887,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 			skill.mastery = t_skill_mastery(m_skills[skill.type] + 1);
 			if (skill.mastery == k_mastery_basic && !map.get_allowed_skills()[skill.type])
 				continue;
-			if (primary_skill_count >= k_maximum_primary_skills && skill.type < k_primary_skill_count
+			if (primary_skill_count >= k_primary_skill_limit && skill.type < k_primary_skill_count
 			    && skill.mastery == k_mastery_basic)
 				continue;
 			if (skill.mastery < k_skill_mastery_count && can_learn(skill))
@@ -910,7 +909,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 			skill.mastery = t_skill_mastery(m_skills[skill.type] + 1);
 			if (skill.mastery == k_mastery_basic && !map.get_allowed_skills()[skill.type])
 				continue;
-			if (primary_skill_count >= k_maximum_primary_skills && skill.type < k_primary_skill_count
+			if (primary_skill_count >= k_primary_skill_limit && skill.type < k_primary_skill_count
 			    && skill.mastery == k_mastery_basic)
 				continue;
 			if (skill.mastery < k_skill_mastery_count && can_learn(skill))
@@ -1442,7 +1441,7 @@ int t_hero::get_spell_power(t_spell spell, t_abstract_grail_data_source const& g
 	t_town_type alignment = get_spell_alignment(spell);
 	int         percentage = 20 * (m_skills[k_spell_power_skills[alignment]] + 1);
 
-	if (spell_is(spell, 0x2000, false))
+	if (spell_is(spell, k_spell_property_damage, false))
 		percentage += k_sorcery_bonus[m_skills[k_skill_sorcery] + 1];
 	percentage += get_artifact_spell_power_modifier(*this, spell);
 	percentage += grail_data.get_grail_spell_bonus(alignment);
@@ -1491,7 +1490,7 @@ void t_hero::learn_all_spells_cheat()
 {
 	for (t_spell i = t_spell(0); i < k_spell_count; enum_incr(i))
 	{
-		if (spell_is(i, 0x10000000, false))
+		if (spell_is(i, k_spell_property_teachable, false))
 			m_known_spells.set(i);
 	}
 }
@@ -1684,7 +1683,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 9)
 	{
 		m_nobility_town_id = 0;
-		m_nobility_town_location = k_nowhere;
+		m_nobility_town_location = k_nobility_town_position_none;
 	}
 	else if (version < 14)
 	{
@@ -1696,7 +1695,7 @@ bool t_hero::read(std::streambuf& stream)
 	else
 	{
 		m_nobility_town_id = read_adventure_global_id(stream);
-		m_nobility_town_location = k_nowhere;
+		m_nobility_town_location = k_nobility_town_position_none;
 	}
 	if (version < 11)
 		m_nobility_priority = 0;
@@ -2145,7 +2144,7 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
 {
 	if (m_skills[skill.type] >= skill.mastery)
 		return;
-	if (m_skills[get_primary_skill(skill.type)] == k_mastery_none && get_primary_skill_count() >= k_maximum_primary_skills)
+	if (m_skills[get_primary_skill(skill.type)] == k_mastery_none && get_primary_skill_count() >= k_primary_skill_limit)
 		return;
 
 	std::vector<t_automatic_spell_set> const& sets = get_automatic_spells();
@@ -2413,7 +2412,7 @@ int t_hero::get_tactics_offense_bonus(bool at_sea) const
 VA(0x007319b0, 0x3e)
 int t_hero::get_tactics_speed_bonus(bool at_sea) const
 {
-	return k_tactics_speed_bonus[get_tactics_skill(*this, k_skill_tactics, at_sea) + 1];
+	return k_tactics_speed[get_tactics_skill(*this, k_skill_tactics, at_sea) + 1];
 }
 
 VA(0x007319f0, 0x3e)
@@ -2785,7 +2784,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 		if (town != 0)
 			town->add_hero_to_nobility_list(this);
 	}
-	else if (!(m_nobility_town_location == k_nowhere))
+	else if (!(m_nobility_town_location == k_nobility_town_position_none))
 	{
 		// Older games have the place of the town.
 		t_level_map_point_2d location = m_nobility_town_location;
@@ -2808,7 +2807,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 	}
 	else
 		clear_nobility_town();
-	m_nobility_town_location = k_not_read;
+	m_nobility_town_location = k_nobility_town_position_not_in_use;
 	m_nobility_town_id = 0;
 	t_stack_with_backpack::read_postplacement(map);
 }
@@ -2826,7 +2825,7 @@ void t_hero::clear_nobility_town()
 VA(0x00732d70, 0x16b)
 void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 {
-	if (!(m_nobility_town_location == k_not_read) || m_nobility_town_id != 0)
+	if (!(m_nobility_town_location == k_nobility_town_position_not_in_use) || m_nobility_town_id != 0)
 		return;
 	if (town->get_owner_number() != army.get_owner_number())
 		return;
@@ -3018,6 +3017,12 @@ bool t_hero::mark_eluded(t_army const& army)
 	if (army.get_owner() != 0)
 		return false;
 	return m_eluded_armies.insert(army.get_global_id()).second;
+}
+
+// Dead in retail (never called): mark_eluded() tells the same.
+bool t_hero::was_eluded(t_army const& army) const
+{
+	return m_eluded_armies.count(army.get_global_id()) > 0;
 }
 
 VA(0x00733f20, 0x1b)

@@ -6,7 +6,8 @@
   homm4 debt --against FILE          the table beside one saved with --save FILE
 
 A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two files because the original
-had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted.
+had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
+detail as well, as in --sites.
 
     build/debt/UNIT.json (scan.py), the texts, config/retail  -->  this table
 """
@@ -15,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -209,7 +211,7 @@ def proven(sites: dict[str, list]) -> None:
 def devices(names: list[str]) -> list[str]:
     """One line for each of these units that has a place of WATCHED which nobody has reviewed. `homm4 build --fast` prints it."""
     headers = {path: unit for unit, paths in scan.owners().items() for path in paths}
-    rows, lines = [row for row in tsv.read(REVIEWS) if row["kind"] in WATCHED], []
+    rows, lines = tsv.read(REVIEWS), []
     for name in names:
         if name not in scan.units():
             continue
@@ -218,7 +220,7 @@ def devices(names: list[str]) -> list[str]:
         own = {str(path.relative_to(ROOT)) for path in (scan.units()[name], header)}
         found = [site for unit in sorted(read) for site in scan.read(unit)["sites"]
                  if site[2] in own and (site[1] in WATCHED.get(site[0], ()) or WATCHED.get(site[0]) == ())
-                 and not any(row["kind"] == site[0] and stays(row, site[2], site[4]) for row in rows)]
+                 and not any(stays(row, *site[:3], site[4]) for row in rows)]
         if found:
             groups = defaultdict(list)
             for kind, detail, file, line, _ in found:
@@ -242,20 +244,26 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     return {kind: sorted(set(sites[kind]), key=lambda site: site[1:3]) for kind in KINDS}, errors
 
 
-def stays(row: dict[str, str], file: str, text: str) -> bool:
-    return fnmatchcase(file, row["file"]) and fnmatchcase(text, row["text"])
+def stays(row: dict[str, str], kind: str, detail: str, file: str, text: str) -> bool:
+    return row["kind"] in (kind, f"{kind}:{detail}") and fnmatchcase(file, row["file"]) and fnmatchcase(text, row["text"])
 
 
-def reviewed(sites: dict[str, list]) -> dict[str, int]:
-    """Take out what config/reviews/debt.tsv keeps; how many of each kind. A row that keeps nothing is an error."""
-    kept = Counter()
+def reviewed(sites: dict[str, list]) -> tuple[dict[str, int], int]:
+    """Take out what config/reviews/debt.tsv keeps; how many of each kind, and how many rows keep nothing: the command then fails."""
+    kept, spent = Counter(), 0
     for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
-        left = [site for site in sites[row["kind"]] if not stays(row, site[1], site[3])]
-        if len(left) == len(sites[row["kind"]]):
-            raise SystemExit(f"[debt] {REVIEWS.relative_to(ROOT)} keeps nothing: {row['kind']} {row['file']} {row['text']}")
-        kept[row["kind"]] += len(sites[row["kind"]]) - len(left)
-        sites[row["kind"]] = left
-    return kept
+        kind = row["kind"].partition(":")[0]
+        if kind not in KINDS:
+            print(f"[debt] {REVIEWS.relative_to(ROOT)}: no kind {kind!r}: {row['file']} {row['text']}", file=sys.stderr)
+            spent += 1
+            continue
+        left = [site for site in sites[kind] if not stays(row, kind, site[0], site[1], site[3])]
+        if len(left) == len(sites[kind]):
+            print(f"[debt] {REVIEWS.relative_to(ROOT)} has a spent row: {row['kind']} {row['file']} {row['text']}", file=sys.stderr)
+            spent += 1
+        kept[kind] += len(sites[kind]) - len(left)
+        sites[kind] = left
+    return kept, spent
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -271,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"[debt] no source of the game: {', '.join(sorted(strangers))}")
     # What stands in two files shows only when both are read, so every unit is; the named ones choose the files.
     sites, errors = measure(list(scan.units()))
-    kept = reviewed(sites)
+    kept, spent = reviewed(sites)
     if args.unit:
         files = {str(path.relative_to(ROOT)) for name in args.unit for path in (scan.units()[name], ROOT / f"include/game/{name}.h")}
         sites = {kind: [site for site in found if site[1] in files] for kind, found in sites.items()}
@@ -289,7 +297,7 @@ def main(argv: list[str] | None = None) -> int:
         for file, count in Counter(site[1] for found in sites.values() for site in found).most_common(60):
             print(f"  {count:>5}  {file}")
     if args.sites or args.files:
-        return 0
+        return spent > 0
     counts = {kind: len(found) for kind, found in sites.items()}
     before = json.loads(args.against.read_text()) if args.against else {}
     print(f"  {'Kind':<28}{'Places':>7}{'Files':>7}" + (f"{'Before':>8}" if before else "") + f"{'Kept':>6}   Details")
@@ -301,7 +309,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  {'all':<28}{sum(counts.values()):>7}" + " " * 7 + (f"{sum(before.values()):>8}" if before else ""))
     if args.save:
         args.save.write_text(json.dumps(counts, indent=1) + "\n")
-    return 0
+    return spent > 0
 
 
 if __name__ == "__main__":

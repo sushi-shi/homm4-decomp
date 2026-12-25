@@ -1,0 +1,16 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_underlay_adv_object_image_base::get_subimage(int) const	aeb07c63a474	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_base::get_subimage_count() const	8b3316bdc822	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_base::t_underlay_adv_object_image_base<t_base, t_image, t_subimage>(const t_base &, const t_image &)	c7b82f5271ef	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_base::t_underlay_adv_object_image_base<t_base, t_image, t_subimage>(const t_image &)	eedd0330d8ee	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_base::t_underlay_adv_object_image_base<t_base, t_image, t_subimage>(const t_underlay_adv_object_image_base<t_base, t_image, t_subimage> &, const t_image &)	c7b82f5271ef	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_base::t_underlay_adv_object_image_base<t_base, t_image, t_subimage>(const t_underlay_adv_object_image_base<t_other_base, t_other_image, t_other_subimage> &, const t_image &)	c7b82f5271ef	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_subimage::t_underlay_adv_object_subimage(const t_underlay_adv_object_image &)	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_subimage_24::t_underlay_adv_object_subimage_24(const t_underlay_adv_object_image_24 &)	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_subimage_base::get_depth_offset() const	44f218f2509f	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_subimage_base::get_image() const	50b963bc8858	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_subimage_base::get_rect() const	4e77957f4999	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_subimage_base::get_rect(int) const	f676a831852e	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_subimage_base::is_underlay() const	11664b9bcd20	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_subimage_base::t_underlay_adv_object_subimage_base<t_base, t_image>(const t_image &)	71b81b453dca	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

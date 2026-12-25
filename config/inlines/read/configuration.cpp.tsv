@@ -1,0 +1,20 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_registry_key::get_int(const char *, int &) const	7cd8dcbbf219	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+-::t_registry_key::get_string(const char *, std::string &) const	a49a77ae2a8e	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+-::t_registry_key::open(HKEY, const char *)	c54bae1a3f86	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+-::t_registry_key::set_value(const char *, const char *)	99346754f81a	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+-::t_registry_key::set_value(const char *, int)	b2a4242a3dfd	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+-::t_registry_key::t_registry_key(HKEY, const char *)	ded629631b47	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+-::t_registry_key::t_registry_key(bool, const char *)	5897970ecdfc	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+-::t_registry_key::t_registry_key(const t_registry_key &, const char *)	8262e87f0a9d	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+-::t_registry_key::~t_registry_key()	109eca8f133e	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+get_config_value(const char *, const char *, int &, bool)	6f4d29046b87	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+get_config_value(const char *, const char *, std::string &, bool)	183fa34e6298	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+get_config_value(const char *, int &, bool)	c993a456b57d	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+get_config_value(const char *, std::string &, bool)	6814804f6da0	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_config_value(const char *, const char *, const std::string &, bool)	c506d6fa6abf	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_config_value(const char *, const char *, int, bool)	040b159ceb1f	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_config_value(const char *, const std::string &, bool)	03b77e13f7e7	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_config_value(const char *, int, bool)	055dd4a04d2b	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_default_configuration_key_name(const std::string &)	54084b0351b6	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

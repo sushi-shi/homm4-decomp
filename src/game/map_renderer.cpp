@@ -266,6 +266,8 @@ namespace
 namespace map_renderer_details
 {
 	// What all renderers of one map share.
+	//
+	// Evidence: 2002 proves the number and the place of the asserts in add_map_renderer and remove_map_renderer, the wording is ours.
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
@@ -360,12 +362,16 @@ namespace map_renderer_details
 	int t_internal_map_data::add_map_renderer(t_map_renderer* map_renderer, t_counted_ptr<t_tile_color_map>& tile_color_map)
 	{
 		tile_color_map = m_tile_color_map;
+		assert(map_renderer != 0);
+		assert(m_map_renderers.find(map_renderer) == m_map_renderers.end());
 		m_map_renderers.insert(map_renderer);
 		return m_map_renderers.size();
 	}
 
 	int t_internal_map_data::remove_map_renderer(t_map_renderer* map_renderer)
 	{
+		assert(map_renderer != 0);
+		assert(m_map_renderers.find(map_renderer) != m_map_renderers.end());
 		m_map_renderers.erase(map_renderer);
 		return m_map_renderers.size();
 	}

@@ -25,6 +25,7 @@ t_dialog_load_game::t_dialog_load_game(t_window* parent, bool is_network_game)
 	: t_dialog_file(k_bitmaps.get(), parent), m_is_network_game(is_network_game)
 {
 	t_screen_point      position;
+	t_screen_rect       rect; // Dead in retail (never used).
 	t_help_block const& help = get_help_block("load_game");
 
 	position = m_bitmaps->find("load_location")->get_rect().top_left() + m_offset;
@@ -35,6 +36,14 @@ t_dialog_load_game::t_dialog_load_game(t_window* parent, bool is_network_game)
 	set_help(m_load_button, help, "load");
 	create_title(k_text_load_game);
 	read_directory("games");
+}
+
+// Dead in retail (never called).
+std::string t_dialog_load_game::get_file_name() const
+{
+	if (m_selected_file >= m_files.size())
+		return "";
+	return m_files[m_selected_file].name;
 }
 
 VA(0x006bfda0, 0x110)

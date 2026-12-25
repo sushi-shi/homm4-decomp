@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_profile_marker::get_file_line() const	e4dc38c33e57	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_profile_marker::get_hits() const	7990ae9fe363	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_profile_marker::get_label() const	5dccac60d40c	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_profile_marker::get_time_total() const	3ee974302a21	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

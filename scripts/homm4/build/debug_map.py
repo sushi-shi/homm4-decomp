@@ -1,11 +1,13 @@
 """homm4 debug-map - the linker map of our debug build against the one of October 2002: a second target, although it is no executable.
 
     homm4 debug-map            one line for each unit that differs, then the sums
-    homm4 debug-map UNIT...    everything that differs, with both sides and the likely place in our source
+    homm4 debug-map UNIT...    everything that differs, with both sides and the likely place in our source; compiles the debug
+                               objects of these units first
+    homm4 debug-map --renew    in the checkout with the main branch, after a merge: compile every debug object that is out of date
 
     symbols/heroes4_debug.map --> config/symbols/shapes.tsv, places.tsv --+
                                                                           +--> what 2002 has and we do not, and the reverse
-    `homm4 link --debug` -------> build/link/debug.map, the objects ------+
+    `homm4 link --debug` -------> build/link/debug.map, the objects ------+      debug_link.py says whose objects it takes
 
 A debug build expands nothing, so every inline function that a source uses stands in the map with its name, under the first object of
 the link that needs it, and in the order of the first use:
@@ -32,7 +34,7 @@ the link that needs it, and in the order of the first use:
 
 The debug build is two months older than Complete. A difference is a mistake of ours only where the code of Complete does not
 contradict it: `exact` says that our function gives Complete's code already, and what Complete's tables and initializers confirm is
-only counted. It reads the map of the last link and compiles nothing.
+only counted. It links again only when one of the objects is another one than in the last link.
 """
 from __future__ import annotations
 
@@ -48,9 +50,11 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build.debug_link import FOLDER, MAP
+from homm4.build import build, configure, debug_link
+from homm4.build.debug_link import MAP
 from homm4.compare import order
-from homm4.core import coff, linker_map, tables, tsv
+from homm4.compile import cc
+from homm4.core import coff, hold, linker_map, tables, tsv
 from homm4.core.project import ROOT, sources
 from homm4.core.tables import Place, Shape
 
@@ -63,6 +67,7 @@ STRING = re.compile(r"\?\?_C@_0([A-P]+@|[0-9])[A-P]+@(.*)$")
 NUMBER = re.compile(r"(?<=\$S)\d+(?=@)")
 #: Free templates: their names hold no arguments, so two of them are no pair.
 LIBRARY = re.compile(r"\?\w+@std@@Y")
+FREE = re.compile(r"\?(\?\w)?\w*@(\?%[^@]*@)?@Y")
 INITIALIZER = re.compile(r"_\$E\d+$")
 #: Our headers stand in a folder of their own, the original ones beside the sources.
 HEADERS = re.compile(r"C:\\Work\\(?:include\\)?game\\", re.I)
@@ -154,10 +159,9 @@ def read_object(path: Path) -> Object:
 
 @cache
 def objects() -> dict[str, Object]:
-    folder = Path((FOLDER / "debug.folder").read_text().strip())
-    units = [unit for unit in sources() if (folder / f"{unit}.obj").is_file()]
+    paths = {choice.unit: Path(choice.path) for choice in debug_link.linked()}
     with ProcessPoolExecutor(8) as pool:
-        return dict(zip(units, pool.map(read_object, [folder / f"{unit}.obj" for unit in units], chunksize=8)))
+        return dict(zip(paths, pool.map(read_object, paths.values(), chunksize=8)))
 
 
 def shapes(text: str) -> list[Shape]:
@@ -257,6 +261,8 @@ class Maps:
         for shape in here.values():
             by_name[qualified(plain(shape.name))].append(shape)
         left = {k: shape for k, shape in here.items() if k not in there}
+        # read(stream, t_skill&) and read(stream, t_hero&): where one overload of a free function agrees, two others are no pair.
+        overloads = {qualified(plain(shape.name)) for k, shape in there.items() if k in here and FREE.match(shape.name)}
         lost = []
         for k, shape in there.items():
             ours = here.get(k)
@@ -274,7 +280,8 @@ class Maps:
         names = self.renamed(lost, left)
         for shape in lost:
             name = plain(shape.name)
-            twins = [] if LIBRARY.match(name) else [ours for ours in by_name[qualified(name)] if key(ours) in left]
+            twins = [ours for ours in by_name[qualified(name)] if key(ours) in left
+                     and not LIBRARY.match(name) and (qualified(name) not in overloads or spelling(name, plain(ours.name)))]
             twin = min(twins, key=lambda ours: (spelling(name, plain(ours.name)) is None, -alike(name, plain(ours.name)), ours.name), default=None)
             said = twin and (f"{shape.kind}, ours {twin.kind}" if name == plain(twin.name) else spelling(name, plain(twin.name)))
             k = names.get(key(shape))
@@ -509,16 +516,40 @@ def rising(numbers: list[int]) -> list[int]:
     return found[::-1]
 
 
+def make(units: list[str]) -> None:
+    """Bring the debug objects of these units up to date."""
+    build.ninja(configure.configure(units), [str((cc.DEBUG / f"{unit}.obj").relative_to(ROOT)) for unit in units])
+
+
+def renew() -> int:
+    """Bring the debug objects that all checkouts share up to date."""
+    if debug_link.main_checkout() != ROOT:
+        raise SystemExit(f"[debug-map] the common debug objects are those of {debug_link.main_checkout()}")
+    old = [unit for unit in sources() if not (cc.DEBUG / f"{unit}.obj").is_file() or not debug_link.current(cc.DEBUG, unit)]
+    if old:
+        make(old)
+    print(f"[debug-map] {len(old)} of {len(sources())} debug objects compiled")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 debug-map", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*", help="show what differs in it")
     parser.add_argument("--cause", choices=CAUSES, help="show everything of one cause")
+    parser.add_argument("--renew", action="store_true", help="compile the debug objects that all checkouts share")
     args = parser.parse_args(argv)
-    if not MAP.is_file():
-        raise SystemExit("[debug-map] there is no map: homm4 link --debug")
-    maps = Maps()
-    if strangers := [unit for unit in args.unit if unit not in maps.rank]:
+    if args.renew:
+        return renew()
+    if strangers := [unit for unit in args.unit if unit not in sources()]:
         raise SystemExit(f"[debug-map] config/units.toml has no unit {', '.join(strangers)}")
+    if len(args.unit) > hold.MANY:
+        raise SystemExit(f"[debug-map] {len(args.unit)} units: name at most {hold.MANY}")
+    if args.unit:
+        make(args.unit)
+    chosen = debug_link.choose()
+    if chosen != debug_link.linked() and (code := debug_link.run(chosen=chosen)):
+        return code
+    maps = Maps()
     maps.run()
     found = sorted(maps.found, key=lambda f: (maps.rank.get(f.unit, 0), CAUSES.index(f.cause)))
     if args.unit or args.cause:

@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adventure_treasure_map::create_back_buffer(const t_screen_point &)	be1a125ea1d4	names1	read beside 2002, nothing lost
+t_adventure_treasure_map::draw_grayscale()	68775a68a24e	names1	read beside 2002, nothing lost
+t_adventure_treasure_map::left_button_up(const t_mouse_event &)	b4f911769096	names1	read beside 2002, nothing lost
+t_adventure_treasure_map::on_close()	9df0bfedc407	names1	read beside 2002, nothing lost
+t_adventure_treasure_map::on_rects_dirtied(const std::vector<t_screen_rect> &)	d4b726eda098	names1	read beside 2002, nothing lost
+t_adventure_treasure_map::on_view_moved(int, const t_screen_point &, const t_screen_point &)	b4f911769096	names1	read beside 2002, nothing lost
+t_adventure_treasure_map::paint(t_paint_surface &)	8e01443d831a	names1	read beside 2002, nothing lost
+t_adventure_treasure_map::t_adventure_treasure_map(const t_screen_rect &, t_adventure_frame *, t_window *, t_level_map_point_2d)	7f0debaf0c5c	names1	read beside 2002, nothing lost

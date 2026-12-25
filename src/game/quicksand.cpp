@@ -76,6 +76,7 @@ void t_quicksand::on_placed()
 	int                       size = footprint.get_size();
 	t_map_point_2d            position = get_cell_position();
 	t_map_point_2d            offset;
+	t_map_point_2d            cell;
 	bool const*               is_covered = footprint.get();
 
 	for (offset.row = 0; offset.row < size; offset.row++)
@@ -83,7 +84,10 @@ void t_quicksand::on_placed()
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{
 			if (*is_covered++)
-				m_battlefield.get_cell(position + offset).set_quicksand(true);
+			{
+				cell = position + offset;
+				m_battlefield.get_cell(cell).set_quicksand(true);
+			}
 		}
 	}
 }
@@ -240,17 +244,17 @@ bool t_quicksand_spell::can_cast(t_map_point_2d const& point) const
 
 	t_battlefield_cell const& cell = m_battlefield.get_cell(point);
 
-	if (cell.is_quicksand())
-	{
-		t_combat_object_list const&          objects = cell.get_objects();
-		t_combat_object_list::const_iterator iterator = objects.begin();
-		t_combat_object_list::const_iterator end = objects.end();
+	if (!cell.is_quicksand())
+		return true;
 
-		for (; iterator != end; ++iterator)
-		{
-			if ((*iterator)->is_quicksand() && (*iterator)->get_cell_position() == point)
-				return false;
-		}
+	t_combat_object_list const&          objects = cell.get_objects();
+	t_combat_object_list::const_iterator iterator = objects.begin();
+	t_combat_object_list::const_iterator end = objects.end();
+
+	for (; iterator != end; iterator++)
+	{
+		if ((*iterator)->is_quicksand() && (*iterator)->get_cell_position() == point)
+			return false;
 	}
 	return true;
 }
@@ -267,13 +271,10 @@ void t_quicksand_spell::execute(t_combat_creature& caster)
 
 	pay_cost();
 	play_sound();
-	for (; iterator != end; ++iterator)
+	for (; iterator != end; iterator++)
 	{
 		quicksand = new t_quicksand(m_battlefield);
-		t_map_point_2d point;
-
-		point = *iterator << 4;
-		battlefield.place_object(quicksand, point);
+		battlefield.place_object(quicksand, *iterator << 4);
 		animation = new t_quicksand_creator(m_battlefield, *quicksand);
 		animation->display_action_message(message);
 		quicksand->set_animation(animation);
@@ -294,11 +295,12 @@ bool t_quicksand_spell::is_covered(t_map_point_2d const& cell) const
 
 	t_map_point_2d_list::const_iterator iterator = m_points.begin();
 	t_map_point_2d_list::const_iterator end = m_points.end();
+	t_map_point_2d                      offset;
 	int                                 size = m_quicksand->get_footprint_size();
 
-	for (; iterator != end; ++iterator)
+	for (; iterator != end; iterator++)
 	{
-		t_map_point_2d offset = cell - *iterator;
+		offset = cell - *iterator;
 
 		if (offset.column >= 0 && offset.row >= 0 && offset.column < size && offset.row < size)
 			return true;
@@ -327,8 +329,8 @@ int t_quicksand_spell::count_squares(t_map_point_2d const& cell) const
 // Takes away those that lie on the others as a whole.
 void t_quicksand_spell::eliminate_extra_points()
 {
-	t_map_point_2d_list::iterator iterator = m_points.begin();
 	t_map_point_2d_list::iterator current;
+	t_map_point_2d_list::iterator iterator = m_points.begin();
 	t_map_point_2d                point;
 
 	while (iterator != m_points.end())
@@ -358,10 +360,11 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 
 	t_map_point_2d last = m_points.back();
 	t_map_point_2d cell;
+	t_screen_point distance;
 
 	help_text = replace_spell_keywords(k_text_cast_here, *m_caster, m_spell, 0);
 
-	t_screen_point distance = point - m_last_point;
+	distance = point - m_last_point;
 	int            width = m_battlefield.get_model_scale() * 32.0;
 
 	if (abs(distance.x) < width && abs(distance.y) < width / 2
@@ -373,7 +376,7 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 
 	t_map_point_2d offset = cell - last;
 	t_map_point_2d current;
-	t_map_point_2d sum;
+	t_map_point_2d sum(0, 0);
 	int            steps = abs(offset.row);
 
 	if (steps < abs(offset.column))
@@ -442,26 +445,24 @@ bool t_quicksand_spell::left_click(t_screen_point const& point)
 VA(0x007f2f10, 0x11f)
 bool t_quicksand_spell::get_map_point(t_screen_point const& point, t_map_point_2d& cell) const
 {
-	if (m_battlefield.cell_hit_test(point, cell))
+	if (!m_battlefield.cell_hit_test(point, cell))
+		return false;
+
+	int size = m_quicksand->get_footprint_size();
+
+	cell.row -= (size - 1) / 2;
+	cell.column -= (size - 1) / 2;
+	if ((size & 1) == 0)
 	{
-		int size = m_quicksand->get_footprint_size();
-		int half_size = (size - 1) / 2;
+		t_map_point_3d center = m_battlefield.get_cell_center(cell);
+		t_screen_point center_point;
 
-		cell -= t_map_point_2d(half_size, half_size);
-		if ((size & 1) == 0)
+		center_point = m_battlefield.subcell_to_screen_point(center);
+		if (center_point.y < point.y)
 		{
-			t_map_point_3d center = m_battlefield.get_cell_center(cell);
-			t_screen_point center_point;
-
-			center_point = m_battlefield.subcell_to_screen_point(center);
-			if (center_point.y < point.y)
-			{
-				cell.column--;
-				cell.row--;
-			}
+			cell.column--;
+			cell.row--;
 		}
-		if (m_battlefield.is_valid(cell))
-			return true;
 	}
-	return false;
+	return m_battlefield.is_valid(cell);
 }

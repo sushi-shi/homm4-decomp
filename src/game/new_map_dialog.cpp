@@ -647,7 +647,7 @@ DATA(0x00ac03d8) extern t_external_string const k_text_cancel_button("cancel");
 DATA(0x00ac03c0) extern t_external_string const k_text_next("new_map_next.misc");
 DATA(0x00ac03a8) extern t_external_string const k_text_play_this_map("play_map");
 DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map"); // not used
-DATA(0x00ac0378) static t_external_string const k_text_cancel("cancel");         // not used
+DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");    // not used
 
 VA(0x007b2b30, 0x91c)
 t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)

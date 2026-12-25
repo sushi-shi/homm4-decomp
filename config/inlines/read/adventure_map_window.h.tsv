@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adventure_map_window::enemy_is_moving() const	17a051a603b2	names2	read beside 2002, nothing lost
+t_adventure_map_window::get_activate_cursor() const	3a8d9dcabfd2	names2	read beside 2002, nothing lost
+t_adventure_map_window::get_attack_cursor() const	67ba9d8e27ca	names2	read beside 2002, nothing lost
+t_adventure_map_window::get_move_cursor() const	9c75d51453eb	names2	equal to 2002 now: get_map().is_land(point)
+t_adventure_map_window::get_normal_cursor() const	f88a027a8a4d	names2	read beside 2002, nothing lost
+t_adventure_map_window::get_object_mover()	9127a430e23e	names2	read beside 2002, nothing lost
+t_adventure_map_window::get_transfer_cursor() const	313f6c15a1d8	names2	read beside 2002, nothing lost
+t_adventure_map_window::set_frame(t_adventure_frame *)	25850bda6b1d	names2	read beside 2002, nothing lost
+t_adventure_map_window_base::get_frame() const	778835f736d0	names2	read beside 2002, nothing lost

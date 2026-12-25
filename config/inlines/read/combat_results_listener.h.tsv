@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_results_listener::get_new_army_ptr() const	44b8bfbbd3ea	names2	Complete's own, read: no helper is written out
+t_combat_results_listener::get_result() const	e16702106a91	names2	Complete's own, read: no helper is written out

@@ -1,0 +1,15 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::get_active_idle_processor_ptrs()	f25250251741	names2	equal to 2002 in size and calls
+-::get_running_processors()	42bc1dfa1726	names2	equal to 2002 in size and calls
+t_idle_processor::insert()	9a52c5ea5e59	names2	equal to 2002 in size and calls
+t_idle_processor::remove()	0b5fce6667eb	names2	equal to 2002 in size and calls
+t_idle_processor::resume_idle_processing()	7185e50e61d6	names2	equal to 2002 in size and calls
+t_idle_processor::run()	0b33c3d4d489	names2	equal to 2002 in size and calls
+t_idle_processor::set_next_time(unsigned long)	5da9b533d62a	names2	equal to 2002 in size and calls
+t_idle_processor::suspend_idle_processing()	7e803fab5d7d	names2	equal to 2002 in size and calls
+t_idle_processor::t_idle_processor(const t_idle_processor &)	2e7d915db903	names2	equal to 2002 in size and calls
+t_idle_processor::t_idle_processor(unsigned long, unsigned long)	b02cffa60ccb	names2	equal to 2002 in size and calls
+t_idle_processor::~t_idle_processor()	db2d5af6e948	names2	equal to 2002 in size and calls
+t_idle_processor_no_delay::t_idle_processor_no_delay(const t_idle_processor &)	b4f911769096	names2	equal to 2002 in size and calls
+t_idle_processor_no_delay::t_idle_processor_no_delay(unsigned long)	a320b5e7642b	names2	equal to 2002 in size and calls

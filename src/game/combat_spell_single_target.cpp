@@ -3348,20 +3348,16 @@ void t_town_gate::execute(t_combat_creature& target)
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* creature = *iterator;
 
-		if (creature->belongs_to_defender() != target.get_controller())
-			continue;
-		if (creature->get_number() <= 0)
-			continue;
-		if (creature->is_summoned())
-			continue;
-		if (creature == m_caster)
-			continue;
-		battlefield.start_animation(*creature, m_spell, message);
-		creature->fade_out(message);
+		if (creature->belongs_to_defender() == target.get_controller() && creature->get_number() > 0
+		    && !creature->is_summoned() && creature != m_caster)
+		{
+			battlefield.start_animation(*creature, m_spell, message);
+			creature->fade_out(message);
+		}
 	}
 }
 

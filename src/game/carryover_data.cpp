@@ -369,6 +369,16 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 	return true;
 }
 
+t_carryover_artifact::t_carryover_artifact()
+	: m_player_color(k_player_gray)
+{
+}
+
+t_carryover_artifact::t_carryover_artifact(t_artifact const& artifact, t_player_color player_color)
+	: t_artifact(artifact), m_player_color(player_color)
+{
+}
+
 VA(0x005bb990, 0x4)
 t_player_color t_carryover_artifact::get_player_color() const
 {

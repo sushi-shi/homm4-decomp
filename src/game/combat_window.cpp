@@ -2554,15 +2554,14 @@ void t_combat_window::force_combat_termination(t_combat_result result)
 	m_result = result;
 	m_battlefield->end_combat();
 
-	t_termination_listener_list::iterator it = m_termination_listeners.begin();
+	t_termination_listener_list::iterator it;
 	t_termination_listener_list::iterator next;
 
-	while (it != m_termination_listeners.end())
+	for (it = m_termination_listeners.begin(); it != m_termination_listeners.end(); it = next)
 	{
 		next = it;
 		++next;
 		(*it)->on_combat_terminated();
-		it = next;
 	}
 }
 
@@ -2947,11 +2946,11 @@ void t_combat_window::net_send_action_started(unsigned int action_id)
 
 void t_combat_window::net_action_started(t_network_message* message)
 {
-	int action_id = get<int>(*message);
+	unsigned int action_id = get<unsigned int>(*message);
 
 	if (action_id == 1)
 		net_send_first_action_received();
-	else if (is_remote(m_battlefield->get_acting_creature()->get_controller()))
+	else if (!is_local(m_battlefield->get_acting_creature()->get_controller()))
 	{
 		long seed = get<long>(*message);
 

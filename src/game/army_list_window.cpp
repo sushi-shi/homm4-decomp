@@ -18,6 +18,8 @@
 
 #include <math.h>
 
+static int const k_max_movement = 1500;
+
 DATA(0x00a99ec0)
 t_bitmap_group_cache g_army_rings("adventure.army_rings");
 
@@ -32,21 +34,20 @@ t_army_list_window::t_army_list_window(t_screen_rect const& rect, t_window* pare
 	m_first_visible = 0;
 	m_selected = -1;
 
-	t_screen_rect         portrait_rect = m_bitmaps->find("portrait")->get_rect();
+	t_screen_point        portrait_point = m_bitmaps->find("portrait")->get_rect().top_left();
 	t_bitmap_layer const* background = m_bitmaps->find("empty_background");
 	t_bitmap_layer const* move_image = m_bitmaps->find("move_bar");
 	t_bitmap_layer const* strength_image = m_bitmaps->find("mana_bar");
 	t_bitmap_layer const* frame = m_bitmaps->find("army_frame");
 	t_bitmap_layer const* highlight = m_bitmaps->find("army_frame_highlight");
 	int                   height = rect.height();
-	int                   y = 0;
-	t_screen_rect         frame_rect = frame->get_rect();
-	int                   distance = frame_rect.height() - 4;
+	int                   distance = frame->get_rect().height() - 4;
+	t_screen_point        point(0, 0);
 
-	while (y + distance <= height)
+	while (point.y + distance <= height)
 	{
-		add_item(t_screen_point(0, y), move_image, strength_image, portrait_rect.top_left(), frame, highlight, background);
-		y += distance;
+		add_item(point, move_image, strength_image, portrait_point, frame, highlight, background);
+		point.y += distance;
 	}
 
 	int i;
@@ -236,13 +237,12 @@ void t_army_list_window::update()
 		else
 			item.background->set_visible(true);
 
-		int const max_movement = 1500;
-		int       movement = army->get_movement();
+		int movement = army->get_movement();
 
 		if (movement < army->get_next_step_cost())
 			movement = 0;
 		text = replace_keywords(help.get_name("army_ring_distance"), "%distance", format_string("%i", movement / 100));
-		set_bar_height(movement, max_movement, item.move_bar, item.move_image, item.move_window, text);
+		set_bar_height(movement, k_max_movement, item.move_bar, item.move_image, item.move_window, text);
 		item.move_image->set_right_click_text(help.get_help("army_ring_distance"));
 
 		int strength = army->get_creatures().get_experience_value();
@@ -281,13 +281,12 @@ void t_army_list_window::update()
 	set_highlight(m_selected);
 }
 
-void t_army_list_window::set_highlight(int selected)
+void t_army_list_window::set_highlight(int index)
 {
-	int index;
 	int i;
 
-	m_selected = selected;
-	index = selected - m_first_visible;
+	m_selected = index;
+	index = m_selected - m_first_visible;
 	for (i = 0; i < m_items.size(); i++)
 	{
 		t_item& item = m_items[i];
@@ -377,7 +376,7 @@ void t_army_list_window::move_selection_over_sleepers(int distance, bool wrap)
 VA(0x00542d60, 0xcf)
 t_army* t_army_list_window::move_selection(int distance, bool wrap)
 {
-	if (m_armies == 0 || m_armies->empty())
+	if (!m_armies || m_armies->empty())
 		return 0;
 
 	int index = m_selected + distance;

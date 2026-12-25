@@ -144,5 +144,4 @@ bare number:loop bound	src/game/convert_16_bit.cpp	for (i = 15; i >= 0; i--)	The
 bare number:loop bound	src/game/creature_stack.cpp	s_costs?i? = 100;	A step on ordinary ground; the table behind it has the others.
 bare number:loop bound	src/game/fireball.cpp	for (int i = 0; i < 4; i++)	To the north, the east, the south and the west.
 bare number:loop bound	src/game/hero_class_properties.cpp	costs?i? = 2000;	A price in gold; the others stand below it.
-bare number:loop bound	src/game/hero_events.cpp	for (int i = 0; i < 3; i++)	The size of the array that the function gets.
 bare number:loop bound	src/game/new_map_dialog.cpp	for (int column = 0; column < 7; column++)	A line for each column: the name and the six that can be hidden.

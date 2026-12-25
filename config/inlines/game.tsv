@@ -2206,7 +2206,7 @@ read	ordinary	game	src/game/transition_mask.cpp:160	2002	bool read(std::streambu
 read	inline	game	actor_sequence.h:47	2002	inline bool read(std::streambuf& stream, t_actor_sequence_24& sequence)	return sequence.read(stream);	-	actor_sequence_cache	-	-
 read	inline	game	adv_object_model.h:144	2002	inline bool read(std::streambuf& stream, t_adv_object_model_24& model)	return model.read(stream);	-	adv_object_model_cache	-	-
 read	inline	game	animation.h:80	2002	inline bool read(std::streambuf& stream, t_animation_24& animation)	return animation.read(stream);	27	abstract_adv_actor	-	-
-read	inline	game	bitmap_group_24.h:23	2002	inline bool read(std::streambuf& stream, t_bitmap_group_24& group)	return group.read(stream);	27	adventure_frame	-	-
+read	inline	game	bitmap_group.h:27	2002	inline bool read(std::streambuf& stream, t_bitmap_group_24& group)	return group.read(stream);	27	adventure_frame	-	-
 read	inline	game	campaign_file.h:27	2002	inline bool read(std::streambuf& stream, t_campaign_file& file)	return file.read(stream);	-	campaign_file_header	-	-
 read	inline	game	combat_castle.h:32	2002	inline bool read(std::streambuf& stream, t_combat_castle& castle)	return castle.read(stream);	25	battlefield	-	-
 read	inline	game	combat_header_table.h:47	2002	inline bool read(std::streambuf& stream, t_combat_header_table& table)	return table.read(stream);	-	combat_obstacle_placer	-	-

@@ -17,7 +17,7 @@
 #include "army.h"
 #include "army_dialog_base.h"
 #include "basic_dialog.h"
-#include "bitmap_group_24.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"

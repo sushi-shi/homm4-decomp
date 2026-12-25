@@ -4,7 +4,7 @@
 
 #include "abstract_resource_cache.h"
 #include "adventure_sounds.h"
-#include "bitmap_group_24.h"
+#include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
 #include "main_window.h"

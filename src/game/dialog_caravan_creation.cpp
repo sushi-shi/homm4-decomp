@@ -155,9 +155,9 @@ static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& 
 	return left_type < right_type;
 }
 
-// Open: the original stops copying two calls earlier, at find("to_town_released"). One inline call of 41 to 50 tuples more
-// somewhere in front of it, with 4 to 10 in the function itself, gives the calls of this build and of the Chinese one. It
-// leaves no code and is not in 1.x, so it cannot be named. US 2.2 has the same code as Complete.
+// Open: exact with the compiler of the Chinese build. This build stops copying one call earlier, at the find behind the last
+// text window: the calls copied in front of it are 19 to 25 tuples larger in the original. The order of the calls and the
+// statements agree with 2002 and with US 2.2. Two set_center_horizontal or an unread t_pixel_24 suit this build alone.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -620,7 +620,9 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 }
 
 // Takes the places out of the lists that do not belong to the player any more.
-// Not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator.
+// Not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator. The Mac has these
+// statements in this order. With a result for each arm (`next = i` or `next = i - 1`) and `i = next + 1` as the step 16
+// instructions differ, because the result has a register of its own. None of the forms tried with one iterator comes near.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()
 {

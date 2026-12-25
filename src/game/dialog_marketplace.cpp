@@ -202,13 +202,6 @@ void t_dialog_marketplace::show_player_material_amount()
 		set_text(m_player_texts[i], funds[i]);
 }
 
-VA(0x006c6760, 0x3c)
-void t_dialog_marketplace::on_materials_changed()
-{
-	if (is_open())
-		show_player_material_amount();
-}
-
 VA(0x006c5b70, 0xa5)
 void t_dialog_marketplace::player_material_clicked(t_button* button, int material)
 {
@@ -379,6 +372,13 @@ VA(0x006c6740, 0x15)
 void t_dialog_marketplace::max_clicked(t_button* button)
 {
 	m_scrollbar->set_position(m_maximum);
+}
+
+VA(0x006c6760, 0x3c)
+void t_dialog_marketplace::on_materials_changed()
+{
+	if (is_open())
+		show_player_material_amount();
 }
 
 void t_dialog_marketplace::close_click(t_button* button)

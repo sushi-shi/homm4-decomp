@@ -149,6 +149,12 @@ t_abstract_stationary_adv_object::t_abstract_stationary_adv_object(std::string c
 	set_model(model_name);
 }
 
+// Dead in retail (never called).
+t_abstract_stationary_adv_object::t_abstract_stationary_adv_object(t_resource_cache<t_adv_object_model> const& model)
+{
+	set_model(model);
+}
+
 VA(0x004120f0, 0xed)
 t_abstract_stationary_adv_object::~t_abstract_stationary_adv_object()
 {

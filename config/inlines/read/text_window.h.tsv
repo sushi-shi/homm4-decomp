@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_scrolling_text_window::set_elapsed_time(int)	c759db5f504c	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_scrolling_text_window::set_elapsed_time(int)	433496dbb7e9	h4-combatwin	read beside 2002, no difference
 t_scrolling_text_window::set_end_handler(t_handler_1<t_window *>)	1be100bd773a	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::get_font() const	d49fd7adb10c	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::get_row_count() const	bee009aaefcc	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002

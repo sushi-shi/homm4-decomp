@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "combat_object_model.h"
+#include "resource_traits.h"
 
 struct t_combat_header_obstacle_data
 {
@@ -42,6 +43,14 @@ private:
 	int m_year;
 	int m_hour;
 	int m_minute;
+};
+
+template <>
+class t_resource_traits<t_combat_header_table>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 inline bool read(std::streambuf& stream, t_combat_header_table& table)

@@ -15,6 +15,7 @@
 #include "hero_portrait.h"
 #include "interface_help.h"
 #include "material_names.h"
+#include "portrait_size.h"
 #include "random.h"
 #include "scrollbar.h"
 #include "skill_icon.h"
@@ -153,6 +154,13 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	init(window_rect);
 }
 
+VA(0x007465f0, 0x18)
+void t_hire_hero_dialog::close_dialog()
+{
+	if (is_open())
+		close(true);
+}
+
 VA(0x00746610, 0x7bc)
 void t_hire_hero_dialog::create_class_buttons()
 {
@@ -177,7 +185,7 @@ void t_hire_hero_dialog::create_class_buttons()
 		else
 			data.heroes.swap(women);
 		data.selected = random(data.heroes.size());
-		data.portrait = get_hero_portrait(data.heroes[data.selected].portrait_id, 52);
+		data.portrait = get_hero_portrait(data.heroes[data.selected].portrait_id, k_small_portrait_size);
 		rect = m_bitmaps->find(get_keyword(hero_class) + "_portrait")->get_rect();
 
 		t_button* button = new t_button(rect.top_left(), this);
@@ -255,8 +263,8 @@ void t_hire_hero_dialog::change_portrait()
 	t_cached_ptr<t_bitmap_layer> small_portrait;
 	t_cached_ptr<t_bitmap_layer> large_portrait;
 
-	small_portrait = get_hero_portrait(m_hero.portrait_id, 52);
-	large_portrait = get_hero_portrait(m_hero.portrait_id, 82);
+	small_portrait = get_hero_portrait(m_hero.portrait_id, k_small_portrait_size);
+	large_portrait = get_hero_portrait(m_hero.portrait_id, k_large_portrait_size);
 	data.window->set_bitmap(small_portrait, false);
 	m_portrait->set_bitmap(large_portrait, false);
 	data.portrait = small_portrait;
@@ -330,11 +338,4 @@ void t_hire_hero_dialog::sex_selected(t_button* button, bool is_male)
 	data.heroes = m_map.get_unused_heroes(m_hero.hero_class, is_male);
 	data.selected = random(data.heroes.size());
 	change_portrait();
-}
-
-VA(0x007465f0, 0x18)
-void t_hire_hero_dialog::close_dialog()
-{
-	if (is_open())
-		close(true);
 }

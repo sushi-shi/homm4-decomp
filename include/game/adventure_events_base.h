@@ -48,7 +48,7 @@ public:
 	virtual void update();
 
 	bool attach_event_to_cache(t_adventure_map* map);
-	int  get_player_number() const // whose turn it was
+	int  get_team_turn_on() // the number of the player whose turn it was
 	{
 		return m_player_number;
 	}

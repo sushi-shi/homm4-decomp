@@ -407,7 +407,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 			{
 				target->set_alpha(m_battlefield, 0);
 				creature->set_current_direction(target->get_current_direction());
-				creature->set_alpha(m_battlefield, 15);
+				creature->set_alpha(m_battlefield, k_opaque_alpha);
 			}
 			target->set_normal_alpha(0);
 		}
@@ -419,7 +419,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 	target->remove_bodies(bodies);
 	creature->resurrect(hits, true);
 	play_sound();
-	if (creature->get_alpha() < 15)
+	if (creature->get_alpha() < k_opaque_alpha)
 		creature->fade_in(message);
 	battlefield.set_spell(0);
 }
@@ -566,18 +566,17 @@ int t_raise_undead::get_health_power(t_combat_creature const& target) const
 
 int t_raise_undead::get_undead_number(t_combat_creature const* creature) const
 {
-	int number = m_caster->get_spell_power(m_spell, -1);
-	int hit_points = get_traits(get_summoned_creature(m_spell)).hit_points;
-	int bodies = creature->get_salvageable_bodies();
-	int hits = bodies * creature->get_hit_points();
+	int             number = m_caster->get_spell_power(m_spell, -1);
+	t_creature_type type = get_summoned_creature(m_spell);
+	int             hit_points = get_traits(type).hit_points;
+	int             bodies = creature->get_salvageable_bodies();
+	int             hits = creature->get_hit_points() * bodies;
 
 	if (number > bodies)
 		number = bodies;
-
-	int maximum = (hits + hit_points - 1) / hit_points;
-
-	if (number > maximum)
-		number = maximum;
+	bodies = (hits + hit_points - 1) / hit_points;
+	if (number > bodies)
+		number = bodies;
 	return number;
 }
 

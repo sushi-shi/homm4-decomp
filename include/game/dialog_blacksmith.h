@@ -32,8 +32,9 @@ public:
 	t_dialog_blacksmith(t_adventure_frame* frame);
 
 	// The second item is the special one; the items have the three others.
-	void init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
-	                 t_artifact const* special_item, std::string const& title);
+	// Without a result type in the original too, so that it returns int.
+	init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
+	            t_artifact const* special_item, std::string const& title);
 
 	virtual void close_dialog();
 	virtual void on_materials_changed(); // the materials of the player have changed

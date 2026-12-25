@@ -34,8 +34,8 @@ VA(0x0085e330, 0x2a)
 void set_bink_volume(int volume)
 {
 	g_bink_volume = volume;
-	if (g_bink_volume < -10000)
-		g_bink_volume = -10000;
+	if (g_bink_volume < k_silent)
+		g_bink_volume = k_silent;
 	else if (g_bink_volume > 0)
 		g_bink_volume = 0;
 }

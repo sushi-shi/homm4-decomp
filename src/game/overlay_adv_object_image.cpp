@@ -15,7 +15,7 @@ void t_overlay_adv_object_subimage::draw_to(int frame_num, t_screen_rect const& 
                                             t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
                                             int opacity) const
 {
-	get_image().draw_column_to(get_column(), frame_num, rect, bitmap, point, 15);
+	get_image().draw_column_to(get_column(), frame_num, rect, bitmap, point, k_opaque_alpha);
 }
 
 VA(0x007cc470, 0x4a)
@@ -295,5 +295,5 @@ void t_overlay_adv_object_image::draw_column_to(int column, int frame_num, t_abs
 
 	column_rect.left = column * k_column_width;
 	column_rect.right = column_rect.left + k_column_width;
-	draw_to(frame_num, column_rect, bitmap, point, 15);
+	draw_to(frame_num, column_rect, bitmap, point, k_opaque_alpha);
 }

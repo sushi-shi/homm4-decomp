@@ -20,6 +20,7 @@ from __future__ import annotations
 import marshal
 import re
 from collections import Counter, defaultdict
+from collections.abc import Collection
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import cache
@@ -111,8 +112,9 @@ class Debug:
         return f"2002: {self.more:+d}" if self.more else "2002: as long, other calls"
 
 
-def beside(unit: str) -> dict[tuple[str, int], Debug]:
-    """(file, line of the opening brace) -> the comparison. A file that has changed since the object was made is left out."""
+def beside(unit: str, files: Collection[str] | None = None) -> dict[tuple[str, int], Debug]:
+    """(file, line of the opening brace) -> the comparison, of the functions in these files or in all. A file that has changed since the
+    object was made is left out."""
     if (nearest := debug_link.nearest(unit)) is None:
         return {}
     object_, changed = shape.object_of(unit), nearest[1]
@@ -124,7 +126,7 @@ def beside(unit: str) -> dict[tuple[str, int], Debug]:
         if one.name in where and any(not name.startswith(("__chkesp", "??B", "??C", "??D")) for name in shape.within(one)):
             helpers[shape.within(one)].append(one.name)
     for row in shape.rows(unit):
-        if row.ours is None or row.name not in where:
+        if row.ours is None or row.name not in where or files is not None and where[row.name][0] not in files:
             continue
         lines, places, one_call = set(), [], []
         stretches = shape.apart(row)

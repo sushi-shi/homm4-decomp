@@ -1,5 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
+-::t_creature_select_array_window::t_creature_select_array_window(const t_screen_rect &, t_creature_array *, t_layout, t_skeleton_transformer_window *, std::vector<t_transformer_window_item> &, int)	1e03f82e2a14	h4-townwin	`if (portrait.get())` without `!= 0`: exact with SP5 and RTM; every length of 2002 agrees
+create_creature_button(t_button *, t_screen_point &, const std::string &, t_cached_ptr<t_bitmap_group>)	e91f7a6c66e9	h4-combatwin	read beside 2002, no difference
+t_skeleton_transformer_window::close_click(t_button *)	48e0dd101c95	h4-combatwin	read beside 2002, no difference
 t_skeleton_transformer_window::close_dialog()	aaaf3f749454	tidy0	Not in 2002: t_adventure_frame_listener is Complete's. No helper: is_open and close_click are calls already.
 t_skeleton_transformer_window::do_transform(t_creature_array *, int, std::vector<t_transformer_window_item> &)	d99f948e06aa	tidy0	2002 keeps no reference to the creature and does not carry its backpack over; both are Complete's. All else has the same calls and gaps, with the level in a local as there.
 t_skeleton_transformer_window::max_click(t_button *)	2a1bd83a4e32	tidy0	2002 counts to t_creature_array::k_size, the game to the size of the list (it is empty without an army).

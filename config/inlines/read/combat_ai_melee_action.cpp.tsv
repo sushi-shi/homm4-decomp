@@ -22,7 +22,7 @@ mark_path_cell(t_isometric_map<bool> &, const t_combat_creature &, const t_map_p
 nudge_creatures(const t_combat_creature &, const t_map_point_2d &)	bb1ddadc9283	h4-townwin	five bytes; not found
 nudge_creatures_on_path(const t_combat_creature &, const t_map_point_2d &)	c07e08ce0ec8	h4-townwin	read beside 2002, nothing lost
 t_combat_ai_melee_action::get_action_weight(const t_combat_ai &, bool)	28cc76ab3b65	h4-townwin	ten bytes shorter in 2002; not found
-t_combat_ai_melee_action::perform_action()	92adfce96952	h4-townwin	one call more in 2002 after get_data_cache; not found
+t_combat_ai_melee_action::perform_action()	9eafbfc651e5	h4-leaf5	2002 calls get_data_cache and hands the cache to one call more (a member of the action as its argument); both are gone in Complete: with the unused cache no form is exact with RTM. attack took a const& in 2002; before: one call more in 2002 after get_data_cache; not found
 t_combat_ai_melee_action::t_combat_ai_melee_action(t_battlefield &, t_counted_ptr<t_combat_creature>, const t_attack_angle &, bool)	9e5e565f0b19	h4-townwin	one call more in 2002 for the angle; not found
 t_combat_ai_melee_action::weigh_action(const t_combat_ai &)	716db7605a46	h4-townwin	the random number by creature is Complete's
 unblock_paths(t_combat_creature &)	0ff4cfadd4f1	h4-townwin	read beside 2002, nothing lost

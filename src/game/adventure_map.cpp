@@ -387,11 +387,9 @@ namespace
 	VA(0x004cb680, 0x2f6)
 	void distribute_artifacts(t_carryover_data& carryover_data, t_adventure_map& map, bool by_color)
 	{
-		t_artifact_set const& allowed = map.get_carry_in_artifacts();
+		carryover_data.take_artifacts_from_heroes(map.get_carry_in_artifacts());
 
-		carryover_data.take_artifacts_from_heroes(allowed);
-
-		std::vector<t_carryover_artifact> artifacts = carryover_data.retrieve_artifacts(allowed);
+		std::vector<t_carryover_artifact> artifacts = carryover_data.retrieve_artifacts(map.get_carry_in_artifacts());
 
 		if (artifacts.empty())
 			return;
@@ -409,7 +407,7 @@ namespace
 				continue;
 			is_done = true;
 
-			t_creature_stack_set stacks = build_creature_stack_set(map, player_number);
+			t_creature_stack_set const& stacks = build_creature_stack_set(map, player_number);
 
 			if (stacks.empty())
 				continue;
@@ -4534,30 +4532,30 @@ void t_adventure_map::process_placed_events(std::string const& name, t_army& arm
 	{
 		t_counted_ptr<t_global_placed_event>& event = m_placed_events[i];
 
-		if (string_insensitive_compare(event->get_name(), name) != 0
-		    || !event->ownership_test(&get_current_player()))
-			continue;
-		if (event->get_message().size() != 0)
-			get_map_window()->halt_movement();
-
-		t_adventure_frame* frame = army.get_adventure_frame();
-
-		event->execute_effects(*army.get_owner(), frame);
-		frame->update();
-
-		t_abstract_script_action const& script = event->get_script();
-
-		script.execute(t_script_context_army(this, &army.get_creatures(), army.get_owner(), 0, 0, &army.get_position(), object.get()));
-		if (is_game_over())
-			return;
-		frame->update();
-		post_execute_validate(&army);
-		if (t_abstract_script_action::pending_removal())
+		if (string_insensitive_compare(event->get_name(), name) == 0 && event->ownership_test(&get_current_player()))
 		{
-			t_abstract_script_action::clear_removal();
-			event = new t_global_placed_event;
+			if (event->get_message().size() != 0)
+				get_map_window()->halt_movement();
+
+			t_adventure_frame* frame = army.get_adventure_frame();
+
+			event->execute_effects(*army.get_owner(), frame);
+			frame->update();
+
+			t_abstract_script_action const& script = event->get_script();
+
+			script.execute(t_script_context_army(this, &army.get_creatures(), army.get_owner(), 0, 0, &army.get_position(), object.get()));
+			if (is_game_over())
+				return;
+			frame->update();
+			post_execute_validate(&army);
+			if (t_abstract_script_action::pending_removal())
+			{
+				t_abstract_script_action::clear_removal();
+				event = new t_global_placed_event;
+			}
+			process_continuous_events(frame);
 		}
-		process_continuous_events(frame);
 	}
 }
 
@@ -6195,7 +6193,9 @@ void t_adventure_map::remove_caravan(t_counted_ptr<t_caravan> caravan)
 	i = m_caravans.find(caravan);
 	while (i != m_caravans.end() && *i != caravan)
 		i++;
-	if (i != m_caravans.end())
+	if (i == m_caravans.end())
+		assert(false);
+	else
 		m_caravans.erase(i);
 	if (m_is_recording_events)
 	{

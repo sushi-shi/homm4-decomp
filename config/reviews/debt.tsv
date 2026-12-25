@@ -252,6 +252,7 @@ device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*o
 device for the inliner	src/game/sorted_clip_list.cpp	bool*is_equal*=*false;*	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
 device for the inliner	src/game/sorted_clip_list.cpp	int*next*=*count*1;*	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
 warning of clang:conditional-uninitialized	src/game/adv_move_booster.cpp	stack.add_timed_bonus(stat,*	Never happens: this object has five kinds, and the switch has a case for each.
+warning of clang:conditional-uninitialized	src/game/adventure_ai.cpp	execute_best_purchase(best_option, best_index, *	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	*resources_layer->*	Not read before it has a value: the same test stands in front of the place that sets it.
 warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	*gold_layer->*	Not read before it has a value: the same test stands in front of the place that sets it.
 warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	if (is_blocked)	Never happens: the first caravan sets it, because a town is never 0.
@@ -271,6 +272,9 @@ warning of clang:conditional-uninitialized	src/game/chain_lightning.cpp	*best_di
 warning of clang:uninitialized	src/game/combat_ai.cpp	remaining*	Retail bug, with a remark there.
 warning of clang:conditional-uninitialized	src/game/combat_ai_melee_action.cpp	*best_distance)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/combat_ai_move_action.cpp	*best_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/combat_creature.cpp	*best_time <= time)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/combat_creature.cpp	*difference > nearest_difference)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/combat_creature.cpp	*distance > nearest_distance)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/combat_obstruction_finder.cpp	*best_cost*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/combat_sounds.cpp	*combat_action);	Retail bug, with a remark there.
 warning of clang:conditional-uninitialized	src/game/combat_spell_single_target.cpp	value ?= chance;	Never happens: the function has returned for every other type.
@@ -325,6 +329,7 @@ warning of clang:integer-division	src/game/dialog_campaign.cpp	/ (data->*	The bi
 warning of clang:parentheses	src/game/ai_value.cpp	m_value += *	Retail bug, with a remark there.
 warning of clang:tautological-constant-out-of-range-compare	src/game/adventure_ai.cpp	*get_patrol_type() == -1*	Retail bug, with a remark there.
 warning of clang:enum-compare	src/game/hero.cpp	if (skill.type == k_mastery_basic)	Retail bug, with a remark there.
+warning of clang:implicit-fallthrough	src/game/adventure_ai.cpp	case k_building_fort:	May be meant: the next case adds to the result, so the computer counts for a City Hall what a fort is worth, too.
 warning of clang:implicit-fallthrough	src/game/windows_game.cpp	case WM_LBUTTONDBLCLK:	Retail bug, with a remark there.
 warning of clang:implicit-fallthrough	src/game/adventure_frame.cpp	case k_message_disconnected:	Meant so: the message that the game is over is kept as well.
 warning of clang:return-stack-address	src/game/artifact_keyword.cpp	*	The string dies, but its letters live on in the map. The source says so.

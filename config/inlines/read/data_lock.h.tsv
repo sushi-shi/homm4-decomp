@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_data_locker::t_data_locker(t_data_lock &)	4023ba5df08d	names1	size and calls equal 2002, or came with Complete
+t_data_locker::~t_data_locker()	3a1418cca922	names1	size and calls equal 2002, or came with Complete

@@ -9,6 +9,8 @@
 
 #include "va.h"
 
+static int const k_opaque_alpha = 15; // from this on the bitmap hides all that is behind it
+
 VA(0x0059ee20, 0xb6)
 t_blended_bitmap_window::t_blended_bitmap_window(t_bitmap_layer const* bitmap, t_screen_point point, t_window* parent,
                                                  bool use_layer_origin, int alpha)

@@ -60,7 +60,7 @@ t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_heade
 	t_screen_rect parent_rect;
 	t_screen_rect rect;
 
-	get_help_block("shared");
+	t_help_block const& shared_help_block = get_help_block("shared"); // Evidence: 2002 keeps the place and does not use it.
 
 	t_help_block const& help_block = get_help_block("file_open");
 	int                 i;
@@ -155,8 +155,13 @@ void t_new_map_options_dialog::set_human(int player, bool human)
 VA(0x007bfa20, 0x83)
 void t_new_map_options_dialog::human_checkbox_click(t_button* button, int player)
 {
-	if (button->is_pressed() == m_setups[player].is_human)
+	t_player_setup& setup = m_setups[player];
+
+	if (button->is_pressed() == setup.is_human)
 		return;
+
+	t_player_setup_controls& controls = m_controls[player]; // Evidence: 2002 computes the place and does not use it.
+
 	set_human(player, button->is_pressed());
 
 	int i;
@@ -291,10 +296,10 @@ void t_new_map_options_dialog::change_alignment(t_button* button, int player, in
 
 	do
 	{
-		enum_incr(alignment, change);
+		alignment = static_cast<t_town_type>(alignment + change);
 		if (alignment >= k_town_type_count)
 			alignment = k_town_none;
-		else if (alignment < k_town_none)
+		if (alignment < k_town_none)
 			alignment = k_town_might;
 	} while (alignment != k_town_none && alignment != setup.alignment && !m_header->alignments[color].test(alignment));
 	set_alignment(player, alignment);
@@ -346,7 +351,7 @@ static t_player_color get_first_color(t_map_header const& header, int team)
 	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
 		if (header.is_present[color] && header.team[color] == team)
-			break;
+			return color;
 	}
 	return color;
 }

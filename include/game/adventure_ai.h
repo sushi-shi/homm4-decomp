@@ -14,6 +14,7 @@
 #include "adventure_path.h"
 #include "adventure_path_finder.h"
 #include "adventure_tile.h"
+#include "ai_town_data_cache.h"
 #include "counted_ptr.h"
 #include "creature_array.h"
 #include "danger_map.h"

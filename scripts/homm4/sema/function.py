@@ -85,7 +85,8 @@ def selects(selector: str) -> Callable[[str], bool]:
         last = "?1"
     if scopes:
         own = f"?{last}" + ("" if last in ("?0", "?1") else "@")
-        starts = (own + "".join(f"{scope}@" for scope in reversed(scopes)) + "@", f"{own}?${scopes[-1]}@")
+        path = own + "".join(f"{scope}@" for scope in reversed(scopes))
+        starts = (f"{path}@", f"{path}?%", f"{own}?${scopes[-1]}@")      # ?%: the class stands in an unnamed namespace
     else:
         starts = (f"?{last}@", f"??${last}@", f"@{last}@", f"_{last}@")
     return lambda name: name in (selector, f"_{last}") or name.startswith(starts)

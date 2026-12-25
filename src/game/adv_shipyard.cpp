@@ -52,8 +52,8 @@ void t_adv_shipyard::build_ship(t_town_type type)
 	t_adv_map_point  position;
 	t_material_array cost;
 
-	cost[k_gold] = 1000;
-	cost[k_wood] = 10;
+	cost[k_gold] = k_ship_gold_cost;
+	cost[k_wood] = k_ship_wood_cost;
 	if (player.is_computer())
 	{
 		if (player.get_funds() < cost || !find_new_ship_position(position))

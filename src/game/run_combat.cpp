@@ -190,7 +190,8 @@ static inline bool is_human(t_player const* player)
 }
 
 // Evidence: the place of the three calls of use_quick_combat shows the order of the branches that ask for it. That each of them sets
-// has_to_ask leaves no trace in the code; without it the compiler no longer expands the destructor of the artifact list as in the game.
+// has_to_ask leaves no trace in the code; but Complete and the Chinese edition expand the destructor of the
+// artifact list, which the compiler does only so.
 VA(0x0080a080, 0xae0)
 void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick_combat)
 {
@@ -364,7 +365,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 			result = combat.get_result();
 
-			// Evidence: a second array beside the one at the start; with that one here the function is not exact.
+			// Evidence: a second array beside the one at the start, in Complete and in the Chinese edition.
 			t_creature_array* armies[2] = {attacker, defender};
 			t_player*         players[2] = {attacking_player, defending_player};
 

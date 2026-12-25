@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "artifact_effect_visitor.h"
+#include "artifact_prop.h"
 #include "artifact_prop_ability.h"
 #include "elements_of.h"
 #include "spell_properties.h"

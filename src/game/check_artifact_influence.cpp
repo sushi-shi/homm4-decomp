@@ -3,8 +3,8 @@
 #include "check_artifact_influence.h"
 
 #include "artifact.h"
-#include "artifact_effect.h"
 #include "artifact_effect_visitor.h"
+#include "artifact_prop.h"
 #include "artifact_prop_ability.h"
 #include "attack.h"
 #include "battlefield.h"

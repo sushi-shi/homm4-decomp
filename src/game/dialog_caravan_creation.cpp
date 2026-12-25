@@ -1123,12 +1123,11 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// FLAGGED FOR CLEANUP (accepted for 100%): the braces round the twelve single statements that set
-// the text of a purchase. They make no code and cost 24 tuples. What is known: the original costs
-// 17 to 57 more than the text without them, for it copies the destructor of the text for one
-// creature that cannot be reached. The program 1.0 allows up to 47 more, so what is missing may be
-// older than can_act(). Without can_act() the text is equal to the debug build in every byte, and
-// it makes the calls of 1.0. get() at the twelve texts would cost 48.
+// Chosen for the match, not proven: braces round both arms of each `if` with `else`. The original
+// costs 17 to 57 tuples more than the text without them, for it copies the destructor of the text
+// for one creature that cannot be reached. The braces cost 26 and make no code. The program 1.0
+// allows up to 47, so what is missing may be older than can_act(). Without can_act() the text is
+// equal to the debug build in every byte, and it makes the calls of 1.0.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {
@@ -1208,7 +1207,9 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				m_visiting_army->place(*m_map, point);
 			}
 			else
+			{
 				m_new_army = 0;
+			}
 		}
 
 		bool has_two_armies = m_visiting_army.get() != 0 && origin->get_owner_number() == player_number;

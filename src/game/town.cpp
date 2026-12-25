@@ -2931,10 +2931,9 @@ int t_town::get_version() const
 	return k_version;
 }
 
-// FLAGGED FOR CLEANUP (accepted for 100%): braces round the fifteen single statements that are arms
-// of an `if` with `else`. They make no code and cost 30 tuples. What is known: the original costs
-// 29 to 34 more than the text without them, in the first release too, whose text differs only by
-// the call of remove_mage_guilds(). The other functions of this file have no such braces.
+// Chosen for the match, not proven: braces round both arms of each `if` with `else`. The original
+// costs 29 to 34 tuples more than the text without them, in the first release too, whose text
+// differs only by the call of remove_mage_guilds(). The braces cost 30 and make no code.
 //
 // Evidence: too few by themselves are a `const` version (14), `count-- != 0` (10) and other integer
 // types (4). A call under `if (false)` is out: the debug build keeps it, and its calls and

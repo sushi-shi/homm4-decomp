@@ -8,6 +8,7 @@ t_deflate_filter::put(unsigned long)	7c7c8c966fd2	one call of deflate in the con
 t_deflate_filter::sync()	593b3016f459	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
 t_deflate_filter::sync_compressed()	c30d65489f27	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
 t_deflate_filter::sync_raw()	c8039818d6f9	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::t_deflate_filter(std::streambuf &, long)	8fde292a59a7	equal to 2002
 t_deflate_filter::~t_deflate_filter()	33b2baf23521	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
 t_inflate_filter::close()	116c4f3a4046	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
 t_inflate_filter::get_char()	1df9093c9156	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided

@@ -25,7 +25,13 @@
 #include "options.h"
 #include "va.h"
 
-static t_cached_ptr<t_combat_actor_model> get_quicksand_model(double scale);
+VA(0x007f1670, 0x11a)
+static t_cached_ptr<t_combat_actor_model> get_quicksand_model(double scale)
+{
+	static t_combat_actor_model_cache_set models("spells.quicksand");
+
+	return models.get(scale);
+}
 
 VA(0x007f1620, 0x4d)
 t_quicksand::t_quicksand(t_battlefield& battlefield)
@@ -33,14 +39,6 @@ t_quicksand::t_quicksand(t_battlefield& battlefield)
 	                 k_direction_northeast),
 	  m_battlefield(battlefield)
 {
-}
-
-VA(0x007f1670, 0x11a)
-static t_cached_ptr<t_combat_actor_model> get_quicksand_model(double scale)
-{
-	static t_combat_actor_model_cache_set models("spells.quicksand");
-
-	return models.get(scale);
 }
 
 bool t_quicksand::is_quicksand() const

@@ -1,5 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+-::do_adventure_map_dialogs(t_new_map_dialog *const &)	7fba8db81a58	compiled without missing_campaigns, check_carryin_data, the choice of a position, create_carryover_data and the last argument of read_game_file: equal
 -::get_map_header(const t_new_map_file_info &)	fca06ed93381	equal to 2002
 -::t_campaign_file_info::get_description() const	eb53763e7ef3	equal to 2002
 -::t_campaign_file_info::get_file_header_ptr()	f4e80db78cc2	equal to 2002
@@ -28,30 +29,29 @@ name	hash	note
 -::t_subfolder_info::t_subfolder_info(const std::string &)	e761f3a8242d	equal to 2002
 get_map_type_help_name(const t_map_header &)	8a481572e927	not in 2002 with this signature; read, no helper is written out
 move_column(t_window *, int, int, bool)	4aa270cbf7a0	equal to 2002
+t_new_map_dialog::begin(t_button *)	4193a3f6bfda	compiled without the test of the expansion and m_only_select: equal
 t_new_map_dialog::cancel(t_button *)	146806225c3a	equal to 2002
+t_new_map_dialog::create_controls()	98243dce0fd9	compiled with the number of maps for the map type and three flags more: equal if the loop over the lines uses i again; Complete needs its own variable
 t_new_map_dialog::create_toggle_button(const std::string &, t_screen_point, t_sort_order, t_window *)	9b3a70ed909e	equal to 2002
 t_new_map_dialog::file_clicked(int)	dcc2bd65fa0d	equal to 2002
+t_new_map_dialog::file_double_clicked(int)	af6cba48851b	compiled without the test of the expansion and m_only_select: equal
 t_new_map_dialog::file_scroll(t_scrollbar *, int)	916414cdd065	equal to 2002
 t_new_map_dialog::find_location(const std::string &) const	84337c284719	equal to 2002
 t_new_map_dialog::get_difficulty_icon(int) const	190991a0a11e	equal to 2002
+t_new_map_dialog::read_directory(const std::string &)	21e88965e252	compiled without m_last_sort_order: equal
 t_new_map_dialog::scenario_details(t_button *)	48edec2a7840	equal to 2002
+t_new_map_dialog::set_columns()	4c857ac93627	compiled with the columns of loss and victory: equal
 t_new_map_dialog::set_highlight(int)	7aab92d3d788	2002: early return behind enable(false), and the header kept in a local that nothing reads, put in
 t_new_map_dialog::set_top_line(int)	7a35ab16d983	2002: one int i for the old line, the loop and the new line, put in
+t_new_map_dialog::sort_maps(t_button *, t_sort_order)	77a49b96bf57	compiled with the orders loss, victory and number of maps, without the second click that turns the order round: equal
+t_new_map_dialog::t_new_map_dialog(t_window *, bool)	7e59edba131c	compiled without the pictures of the map types and m_sort_order: all calls equal; three places of temporaries lie farther than 0x80 (3 bytes each), so 2002 has 32 to 48 bytes more of locals that call nothing, not known which
 t_new_map_item::clicked(t_button *)	018f16441ae4	equal to 2002
 t_new_map_item::double_clicked(t_button *)	ce8c82cd3340	equal to 2002
 t_new_map_item::get_map_type_icon(const t_map_header &) const	c043d393d203	not in 2002 with this signature; read, no helper is written out
+t_new_map_item::init(t_screen_point, t_window *, t_button_group &, t_screen_rect, int, int, t_handler_1<int>, t_handler_1<int>, int)	4d1c5f6fbf7f	compiled with two texts for the number of maps and a help balloon for the name, without help and without the picture of the map type: equal
+t_new_map_item::set(const t_new_map_file_info &)	bfe919742900	compiled with the texts for the number of maps, without the picture of the map type and its help: equal
 t_new_map_item::set_columns(int, int, int, int, int, int, int, int)	2937cc25f5f0	Complete changed it: 2002 has other columns, see t_new_map_line::set_columns
 t_new_map_item::set_highlighted(bool)	aee2ad31610b	equal to 2002
 t_new_map_item::set_visible(bool)	26eb782bd83b	compiled without the window of the map type: equal
 t_new_map_item::t_new_map_item(t_new_map_dialog *, t_cached_ptr<t_bitmap_group>)	fc5d0025ad43	compiled without the icons of the map types: equal
 t_new_map_line::set_columns(int, int, int, int, int, int, int, int)	e770c4e55735	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
--::do_adventure_map_dialogs(t_new_map_dialog *const &)	fc46aca3966a	compiled without missing_campaigns, check_carryin_data, the choice of a position, create_carryover_data and the last argument of read_game_file: equal
-t_new_map_dialog::begin(t_button *)	4193a3f6bfda	compiled without the test of the expansion and m_only_select: equal
-t_new_map_dialog::create_controls()	98243dce0fd9	compiled with the number of maps for the map type and three flags more: equal if the loop over the lines uses i again; Complete needs its own variable
-t_new_map_dialog::file_double_clicked(int)	af6cba48851b	compiled without the test of the expansion and m_only_select: equal
-t_new_map_dialog::read_directory(const std::string &)	21e88965e252	compiled without m_last_sort_order: equal
-t_new_map_dialog::set_columns()	4c857ac93627	compiled with the columns of loss and victory: equal
-t_new_map_dialog::sort_maps(t_button *, t_sort_order)	77a49b96bf57	compiled with the orders loss, victory and number of maps, without the second click that turns the order round: equal
-t_new_map_dialog::t_new_map_dialog(t_window *, bool)	7e59edba131c	compiled without the pictures of the map types and m_sort_order: all calls equal; three places of temporaries lie farther than 0x80 (3 bytes each), so 2002 has 32 to 48 bytes more of locals that call nothing, not known which
-t_new_map_item::init(t_screen_point, t_window *, t_button_group &, t_screen_rect, int, int, t_handler_1<int>, t_handler_1<int>, int)	bf95d5495bda	compiled with two texts for the number of maps and a help balloon for the name, without help and without the picture of the map type: equal
-t_new_map_item::set(const t_new_map_file_info &)	bfe919742900	compiled with the texts for the number of maps, without the picture of the map type and its help: equal

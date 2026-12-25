@@ -82,8 +82,14 @@ void t_combat_random_number_generator::set_seed(long seed)
 	m_seeds.clear();
 }
 
+// Evidence: the two asserts and the name of div are those of
+// t_random_number_generator::operator()(double) in the debug map, whose callers ask this one now.
 VA(0x00603930, 0x29)
 double t_combat_random_number_generator::operator()(double maximum, int id_1, int id_2, int purpose)
 {
-	return maximum * ((*this)(id_1, id_2, purpose) * (1.0 / 0x7fff));
+	double div = (*this)(id_1, id_2, purpose) * (1.0 / 0x7fff);
+
+	assert(div >= 0.0);
+	assert(div <= 1.0);
+	return maximum * div;
 }

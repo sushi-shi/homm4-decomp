@@ -12,6 +12,7 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "key_code.h"
+#include "player_name_value.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
@@ -22,7 +23,6 @@
 
 #include <cstdlib>
 
-static char const* k_player_name_value = "Multiplayer_Player_Name";
 static char const* k_session_name_value = "Multiplayer_Session_Name";
 static char const* k_port_value = "Multiplayer_Port_Number";
 static char const* k_password_value = "Multiplayer_Password";

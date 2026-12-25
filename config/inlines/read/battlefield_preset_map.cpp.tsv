@@ -3,4 +3,5 @@ name	hash	note
 t_battlefield_preset_map::initialize_backdrop(const t_bitmap_layer_24 &)	04e90f5742ed	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_battlefield_preset_map::read(std::streambuf &)	8317d709fe74	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_battlefield_preset_map::t_battlefield_preset_map()	ff3264938309	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_battlefield_preset_map::write(std::streambuf &) const	ea553ae4355c	equal to 2002 in all calls, with k_version
 t_battlefield_preset_map::~t_battlefield_preset_map()	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits

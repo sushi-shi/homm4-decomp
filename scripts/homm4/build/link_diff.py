@@ -2,7 +2,9 @@
 
     homm4 link-diff            the two images as a whole, then one line for each unit of another length
     homm4 link-diff UNIT...    the functions that make its length
-    homm4 link-diff --write    config/link_state.tsv: how much of each section is the original, for README.md
+    homm4 link-diff --write    config/link_state.tsv: how much of each section is the original, for README.md, at the same offsets and
+                               with each function and variable laid beside the one of its name (homm4.build.beside)
+    homm4 link-diff --beside   the functions and variables that differ when each lies beside the one of its name
     homm4 link-diff --shifts N the first N places in .text where the distance to the original changes, and what stands there
 
 LINK copies the units one behind the other, so a unit that is too long or too short moves everything behind it, and a comparison
@@ -46,6 +48,7 @@ from difflib import SequenceMatcher
 from typing import NamedTuple
 
 from homm4 import model
+from homm4.build.beside import EQUAL, UNKNOWN, Beside
 from homm4.build.link import IMAGE
 from homm4.census.link_order import in_order
 from homm4.core import linker_map, tables, tsv
@@ -83,18 +86,21 @@ class Images:
         for row in tsv.read(model.OUTPUT):
             if row["kind"] in ("function", "fold"):
                 self.names[int(row["rva"], 16)].append((row["scope"], model.plain(row["name"])))
-        symbols = [symbol for symbol in linker_map.symbols(IMAGE.with_suffix(".map").read_text("latin-1"))
-                   if symbol.function and self.ours.in_text(symbol.rva)]
+        self.symbols = linker_map.symbols(IMAGE.with_suffix(".map").read_text("latin-1"))
+        symbols = [symbol for symbol in self.symbols if symbol.function and self.ours.in_text(symbol.rva)]
         self.titles = {symbol.rva: symbol.name for symbol in reversed(symbols)}
         self.folded = {rva for rva, count in Counter(symbol.rva for symbol in symbols).items() if count > 1}
         everywhere = {model.plain(symbol.name): symbol.rva for symbol in symbols}
         statics = {(symbol.object, model.plain(symbol.name)): symbol.rva for symbol in symbols}
         self.place: dict[int, int] = {}         # RVA in the executable -> in ours
+        self.back: dict[int, set[int]] = defaultdict(set)   # RVA in ours -> each one in the executable that shares a name
         for function in tables.functions():
             found = [rva for scope, name in self.names[function.rva] if not NUMBERED.match(name)
                      and (rva := everywhere.get(name) if scope == "-" else statics.get((scope, name))) is not None]
             if found:
                 self.place[function.rva] = found[0]
+                for rva in found:
+                    self.back[rva].add(function.rva)
         self.home = {symbol.rva: symbol.object for symbol in symbols}
         known = {unit.unit for unit in self.units}
         self.here, self.there = defaultdict(list), defaultdict(list)
@@ -237,6 +243,7 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*", help="show its functions")
     parser.add_argument("--shifts", type=int, metavar="N", help="the first N places where the image shifts")
+    parser.add_argument("--beside", action="store_true", help="what differs when each thing lies beside the one of its name")
     parser.add_argument("--write", action="store_true", help="write config/link_state.tsv")
     options = parser.parse_args(argv)
     named = options.unit
@@ -245,12 +252,18 @@ def main(argv: list[str] | None = None) -> int:
     if not IMAGE.is_file():
         raise SystemExit(f"[link-diff] {IMAGE.relative_to(ROOT)} does not exist: run `homm4 link`")
     if options.write:
-        state = link_state.measure(Pe(VIEW), Pe(IMAGE))
+        sections = {name: (row[EQUAL], row[UNKNOWN]) for name, row in Beside(Images()).measure().items() if name != ".rsrc"}
+        state = link_state.measure(Pe(VIEW), Pe(IMAGE), sections)
         link_state.write(state)
         for part in state.parts:
-            print(f"[link-diff] {part.name:<10} {part.same:>9,} of {part.bytes:>9,} bytes are the original's")
+            print(f"[link-diff] {part.name:<10} {part.same:>9,} of {part.bytes:>9,} bytes are the original's"
+                  + (f"; beside each other by name {part.beside:,}, unknown {part.unknown:,}" if part.beside else ""))
         return 0
     images = Images()
+    if options.beside:
+        for line in Beside(images).lines():
+            print(line)
+        return 0
     found = images.findings()
     if named:
         for unit in named:

@@ -181,7 +181,7 @@ namespace
 		return road_info;
 	}
 
-	inline t_texture_info const& get_road_texture_info(t_road_type type)
+	t_texture_info const& get_road_texture_info(t_road_type type)
 	{
 		DATA(0x00abfab4)
 		static t_road_texture_info_array& road_info_array = get_road_texture_info_array();

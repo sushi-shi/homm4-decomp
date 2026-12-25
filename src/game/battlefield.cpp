@@ -5940,8 +5940,11 @@ bool t_battlefield::write(std::streambuf& stream) const
 	put<unsigned short>(stream, t_abstract_combat_object::get_version());
 
 	t_combat_object_list::const_iterator object;
-	t_combat_object_list::const_iterator stop = m_objects.end();
-	int                                  count = m_objects.size();
+	t_combat_object_list::const_iterator stop;
+
+	stop = m_objects.end();
+
+	int count = m_objects.size();
 
 	for (object = m_objects.begin(); object != stop; ++object)
 	{

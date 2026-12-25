@@ -46,6 +46,9 @@
 #include "threat_footprint.h"
 #include "va.h"
 
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 static double get_damage_spell_value(t_battlefield& battlefield, bool defender, t_spell spell, int damage);
 static double get_estimated_enchantment_value(t_battlefield& battlefield, bool defender, t_spell spell);
 static double get_estimated_hand_of_death_value(t_combat_creature const& caster, t_spell spell);
@@ -670,8 +673,8 @@ double t_combat_creature::get_ai_tactics_value_per_hit() const
 			t_combat_creature const&    creature = *influence->creature;
 			double                      damage = (creature.get_damage_low() + creature.get_damage_high()) * 0.5 * creature.get_number();
 
-			offense *= damage;
-			defense *= damage * 0.2;
+			offense = damage * offense;
+			defense = damage * 0.2 * defense;
 			if (creature.get_controller() == get_controller())
 				value += offense + defense;
 			else
@@ -727,7 +730,7 @@ double t_combat_creature::get_ai_value(int damage) const
 		damage -= m_spell_effects[k_spell_life_drain].power;
 	if (damage < 0)
 		damage = 0;
-	damage += get_wounds();
+	damage += m_wounds;
 
 	int losses = damage / hit_points;
 
@@ -1382,6 +1385,8 @@ int t_combat_creature::get_ranged_damage(t_combat_creature const& target, int da
 
 	if (number <= 0)
 		return 0;
+	assert(damage_taken >= 0);
+	assert(previous_damage >= 0);
 
 	int            low = get_damage_low();
 	int            high = get_damage_high();
@@ -2411,7 +2416,7 @@ void t_combat_creature::clear_spell(t_spell spell, t_combat_action_message const
 	case k_spell_raise_vampires:
 		m_number = 0;
 		m_wounds = 0;
-		assert(!can_use_rebirth());
+		assert(message.is_displayable());
 		animate_death(false, message);
 		return;
 	case k_spell_frozen:
@@ -2754,6 +2759,7 @@ void t_combat_creature::resurrect(int hit_points, bool show)
 		hit_points = m_wounds;
 	m_wounds -= hit_points;
 	m_number += count;
+	assert(m_wounds < maximum);
 	hit_points += count * maximum;
 	if (hit_points > 0 && show)
 		m_battlefield.add_text(*this, format_string("+%i", hit_points), get_message_color(), k_message_icon_heal);
@@ -3745,7 +3751,9 @@ void t_combat_creature::change_active_spell_effect()
 	t_battlefield& battlefield = m_battlefield;
 	double         scale = battlefield.get_model_scale();
 
-	if (battlefield.get_window() == 0)
+	t_battlefield_window* window = battlefield.get_window();
+
+	if (window == 0)
 		return;
 	if (is_active(k_spell_berserk))
 		m_active_spell_animation = ::get_spell_animation(k_spell_berserk_effect, scale);
@@ -3805,6 +3813,7 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
 {
 	int attacks = get_attacks(false);
 
+	assert(angle.position != position);
 	if (retaliates)
 	{
 		t_attack_angle target_angle = angle;
@@ -3885,6 +3894,7 @@ int t_combat_creature::project_ranged_damage(t_combat_creature const& target, in
 			target_first = false;
 		}
 		retaliation_target = battlefield.get_ranged_target(target, *this);
+		assert(retaliation_target != 0);
 		attacks--;
 		result = get_ranged_damage(target, 0, 0);
 		if (attacker_first && !target_first)
@@ -4028,13 +4038,13 @@ double t_combat_creature::get_threat_type_weight(bool ranged) const
 			for (i = 0; i < 2; i++)
 			{
 				if (i == 1 && !battlefield.can_shoot(*creature))
-				{
 					damages[i] = 0;
-					continue;
+				else
+				{
+					damages[i] = damage * (creature->get_attacks(i != 0) + 1) / 2;
+					damages[i] = creature->adjust_attack_damage(damages[i], *this, i != 0, creature->get_combat_movement(),
+					                                            k_wall_bonus_none);
 				}
-				damages[i] = damage * (creature->get_attacks(i != 0) + 1) / 2;
-				damages[i] = creature->adjust_attack_damage(damages[i], *this, i != 0, creature->get_combat_movement(),
-				                                            k_wall_bonus_none);
 			}
 			if (damages[0] > damages[1])
 				m_ai_data->threat_type_weights[0] += damages[0];

@@ -9,7 +9,7 @@
 //     shift and mask of red, of green, of blue            convert_to_16_bit, as here
 //     g_blue_, g_green_, g_red_16_bit_mask_shifted        a function that we do not have
 //     g_alpha_16th_mask, then the 8th                     one or two that we do not have
-//     g_alpha_4th_mask, then half                         alpha_4 in front of alpha_8; here they stand the other way round
+//     g_alpha_4th_mask, then half                         alpha_4 in front of alpha_8; here behind
 //     g_red_blue_16_bit_mask and its shifted one          alpha_blend16, as here
 // Nobody calls the lost ones, so nothing says their names or what they returned.
 

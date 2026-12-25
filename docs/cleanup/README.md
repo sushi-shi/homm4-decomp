@@ -39,6 +39,8 @@ A place that was read and stays gets a row in [config/reviews/debt.tsv](../../co
 witness of 2002 or a rule of a library. "It is exact this way" is no reason alone. A row that covers nothing any more is
 reported as spent.
 
+Tabs, braces, the order of a file and the width of comments: [the form of the code](code-form.md).
+
 ## Two forms that both are original
 
 - **A null pointer** is `0`: [null pointer constants](null-constants.md).

@@ -412,7 +412,7 @@ VA(0x00640100, 0xbd)
 t_hero* t_creature_array::get_weakest_hero()
 {
 	t_hero* result = 0;
-	int     best_strength = -1;
+	int     lowest_strength = -1;
 
 	for (int i = 0; i < k_size; i++)
 	{
@@ -426,9 +426,9 @@ t_hero* t_creature_array::get_weakest_hero()
 
 			for (int j = 0; j < count; j++)
 				strength += skills[j].mastery + 1;
-			if (strength < best_strength || best_strength == -1)
+			if (strength < lowest_strength || lowest_strength == -1)
 			{
-				best_strength = strength;
+				lowest_strength = strength;
 				result = hero;
 			}
 		}
@@ -467,7 +467,7 @@ bool t_creature_array::is_graveyard() const
 }
 
 VA(0x00640220, 0x8a)
-void t_creature_array::process_new_day(bool in_town)
+void t_creature_array::process_new_day(bool creatures_grow)
 {
 	t_adventure_map* map = get_map();
 	t_player*        owner = get_owner();
@@ -480,7 +480,7 @@ void t_creature_array::process_new_day(bool in_town)
 	{
 		if (m_stacks[i]->get_number() == 0)
 			continue;
-		m_stacks[i]->process_new_day(owner, in_town, this, day);
+		m_stacks[i]->process_new_day(owner, creatures_grow, this, day);
 	}
 }
 
@@ -740,8 +740,7 @@ int t_creature_array::get_experience_value() const
 DATA(0x00aafc60)
 static t_external_string const k_max_level_reached_multiple("max_level_reached_multiple.misc");
 
-// Evidence: in the original the first loop keeps the hero in ESI and the weights in EDI, and the loop that collects the
-// heroes counts bytes instead of moving a pointer. The debug build passes the map, the player and the window to
+// Evidence: the debug build passes the map, the player and the window to
 // t_hero::add_experience, and calls the same functions in the same order as this source.
 VA(0x00641310, 0x511)
 void t_creature_array::add_experience(int experience, t_adventure_frame* frame, bool equally)
@@ -770,14 +769,14 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 
 	bool      any_at_limit = false;
 	t_player* owner = get_owner();
-	bool      at_limit[k_size];
 	int       gains[k_size];
 	t_hero*   heroes[k_size];
+	bool      at_limit[k_size];
 
 	for (i = 0; i < k_size; i++)
 	{
-		at_limit[i] = false;
 		gains[i] = 0;
+		at_limit[i] = false;
 		heroes[i] = (*this)[i].get_hero();
 	}
 
@@ -793,8 +792,8 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 			{
 				int gain = float(weights[i]) * experience / weight_left + 0.5;
 
-				experience -= gain;
 				gains[i] += gain;
+				experience -= gain;
 				weight_left -= weights[i];
 			}
 		}
@@ -810,9 +809,9 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 
 					if (new_experience > limit)
 					{
-						experience += new_experience - limit;
 						at_limit[i] = true;
 						any_at_limit = true;
+						experience += new_experience - limit;
 						gains[i] = limit - heroes[i]->get_experience();
 						total_weight -= weights[i];
 						again = true;
@@ -919,13 +918,13 @@ bool can_combine(t_creature_array const& left, t_creature_array const& right)
 }
 
 VA(0x00641a60, 0x4d)
-bool t_creature_array::preplacement(t_adventure_map& map, int player_number, t_player* player)
+bool t_creature_array::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
 	bool result = false;
 
 	for (int i = 0; i < k_size; i++)
 	{
-		if (m_stacks[i]->preplacement(map, player_number, player) || result)
+		if (m_stacks[i]->preplacement(map, pass, player) || result)
 			result = true;
 	}
 	return result;
@@ -1254,7 +1253,7 @@ float t_creature_array::ai_value_including_dead() const
 }
 
 VA(0x00642260, 0x60)
-float t_creature_array::ai_value_creatures(bool unknown) const
+float t_creature_array::ai_value_creatures(bool) const
 {
 	float modifier = ai_bonus_for_generalship_skills(this, false) + 1.0f;
 	float result = 0;

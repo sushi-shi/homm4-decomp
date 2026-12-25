@@ -237,7 +237,7 @@ void t_dialog_caravan_view::add_caravans_for_town(t_town* town, int excluded_pla
 	{
 		if ((*caravan)->get_owner_number() != excluded_player)
 			m_caravans.push_back((*caravan).get());
-		++caravan;
+		caravan++;
 	}
 }
 

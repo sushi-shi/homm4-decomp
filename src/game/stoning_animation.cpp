@@ -45,10 +45,10 @@ void t_stoning_animation::on_idle()
 		{
 			m_creature.set_color(0, 0, 256, 256);
 			m_battlefield.invalidate(m_creature);
-			m_creature.animate_death(true, m_message);
+			m_creature.animate_death(true, get_action_message());
 			return;
 		}
-		m_creature.animate_death(false, m_message);
+		m_creature.animate_death(false, get_action_message());
 		return;
 	}
 	saturation -= 16;

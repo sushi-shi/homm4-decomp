@@ -23,8 +23,12 @@
 #include "tile_size.h"
 #include "va.h"
 
-DATA(0x00ac1608)
-static t_bitmap_group_cache k_puzzle_background_bitmaps("dialog.puzzle");
+namespace
+{
+	DATA(0x00ac1608)
+	t_bitmap_group_cache k_puzzle_background_bitmaps("dialog.puzzle");
+}
+
 DATA(0x00ac15f0)
 static t_external_string const k_text_visited_obelisks("puzzle_visit.misc");
 DATA(0x00ac15d8)
@@ -35,7 +39,6 @@ DATA(0x00ac15a8)
 static t_external_string const k_text_obelisk("puzzle_obelisk.misc");
 
 static int const k_piece_count = 30;
-static int const k_opaque_alpha = 15;
 
 namespace
 {
@@ -198,13 +201,13 @@ void t_puzzle_window::display_artifact_location()
 
 		t_bitmap_layer const*    layer = m_piece_bitmaps->find(name);
 		t_blended_bitmap_window* window =
-			new t_blended_bitmap_window(layer, -rect.top_left(), m_treasure_map, true, k_opaque_alpha);
+			new t_blended_bitmap_window(layer, -rect.top_left(), m_treasure_map, true, t_blended_bitmap_window::k_opaque_alpha);
 
 		window->set_visible(true);
-		window->set_alpha(k_opaque_alpha);
+		window->set_alpha(t_blended_bitmap_window::k_opaque_alpha);
 		m_fading_pieces.push_back(window);
 	}
-	m_alpha = k_opaque_alpha;
+	m_alpha = t_blended_bitmap_window::k_opaque_alpha;
 }
 
 void t_puzzle_window::on_idle()
@@ -213,7 +216,7 @@ void t_puzzle_window::on_idle()
 
 	if (m_alpha > 0)
 	{
-		if (m_alpha == k_opaque_alpha)
+		if (m_alpha == t_blended_bitmap_window::k_opaque_alpha)
 			m_treasure_map->draw_grayscale();
 		m_alpha--;
 		for (i = 0; i < m_fading_pieces.size(); i++)

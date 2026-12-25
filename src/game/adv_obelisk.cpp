@@ -10,6 +10,7 @@
 #include "army.h"
 #include "basic_dialog.h"
 #include "creature_array.h"
+#include "enum_operators.h"
 #include "footprint.h"
 #include "music.h"
 #include "obelisk_marker.h"
@@ -184,9 +185,8 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 		{
 			for (offset.column = -extent; offset.column < size.column + extent; offset.column++)
 			{
-				int j;
-
-				for (j = 0; j < 8; j++)
+				// The direction is not used: every cell that fits is entered eight times.
+				for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 				{
 					point = centers[i] + offset;
 					if (!map->is_valid(point))
@@ -204,7 +204,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 
 					if (terrain == k_terrain_volcanic || terrain == k_terrain_lava)
 						continue;
-					if (tile.blocks_army(army->get_creatures(), *map, false, k_path_search_0))
+					if (tile.blocks_army(army->get_creatures(), *map, false, k_path_search_visible))
 						continue;
 
 					bool found = false;
@@ -212,24 +212,24 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 
 					while (k-- > 0)
 					{
-						int                            id = tile.get_intersecting_object_id(k);
+						int id = tile.get_intersecting_object_id(k);
 						t_stationary_adventure_object* object
 							= dynamic_cast<t_stationary_adventure_object*>(&map->get_adv_object(id));
 
-						if (object == 0)
-							continue;
-
-						t_qualified_adv_object_type type = object->get_type();
-						int                         subtype = object->get_major_subtype();
-
-						if (type.get() == k_adv_object_decorative && subtype == 6)
+						if (object != 0)
 						{
-							t_level_map_point_2d position = map->get_object_pos(id);
+							t_qualified_adv_object_type type = object->get_type();
+							int                         subtype = object->get_major_subtype();
 
-							decorations.push_back(object);
-							decoration_positions.push_back(position);
-							found = true;
-							break;
+							if (type.get() == k_adv_object_decorative && subtype == 6)
+							{
+								t_level_map_point_2d position = map->get_object_pos(id);
+
+								decorations.push_back(object);
+								decoration_positions.push_back(position);
+								found = true;
+								break;
+							}
 						}
 					}
 					if (!found)
@@ -264,7 +264,7 @@ void t_adv_obelisk::place(t_adventure_map& map, t_adv_map_point const& point)
 }
 
 VA(0x0044a430, 0x91)
-float t_adv_obelisk::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_obelisk::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (m_visited[army.get_owner_number()])
 		return 0;

@@ -2,9 +2,8 @@
 #ifndef CACHED_GRAIL_DATA_SOURCE_H
 #define CACHED_GRAIL_DATA_SOURCE_H
 
-#include <bitset>
-
 #include "abstract_grail_data_source.h"
+#include "town_type_set.h"
 
 class t_cached_grail_data_source : public t_abstract_grail_data_source
 {
@@ -18,9 +17,9 @@ public:
 	virtual bool gets_global_grail_effects(t_town_type town_type) const;
 
 private:
-	mutable std::bitset<k_town_type_count> m_values;
-	mutable std::bitset<k_town_type_count> m_is_cached;
-	t_abstract_grail_data_source const&    m_source;
+	mutable t_town_type_set             m_values;
+	mutable t_town_type_set             m_is_cached;
+	t_abstract_grail_data_source const& m_source;
 };
 
 #endif

@@ -18,6 +18,7 @@
 #include "keyword_replacer.h"
 #include "player.h"
 #include "player_color.h"
+#include "portrait_size.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
@@ -39,7 +40,7 @@ namespace
 }
 
 DATA(0x00a85e3c)
-static char const* const k_ring_names[] = { "vertical_top", "vertical_middle", "vertical_bottom" };
+static char const* k_ring_names[] = { "vertical_top", "vertical_middle", "vertical_bottom" };
 
 VA(0x008a68c0, 0x1337)
 t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* frame, t_window* parent)
@@ -200,7 +201,7 @@ void t_town_prison_window::update_frames(int first_prisoner)
 	{
 		t_hero* hero = m_prisoners[first_prisoner].hero;
 
-		m_portraits[i]->set_bitmap(hero->get_portrait(52, false), false);
+		m_portraits[i]->set_bitmap(hero->get_portrait(k_small_portrait_size, false), false);
 		m_portraits[i]->set_help_balloon_text(hero->get_name(false, -1));
 
 		std::string   name = format_string("hero_%i_flag", i + 1);
@@ -228,7 +229,7 @@ void t_town_prison_window::set_highlight(int frame)
 
 	t_hero* hero = m_prisoners[m_selected_prisoner].hero;
 
-	m_portrait->set_bitmap(hero->get_portrait(82, false), false);
+	m_portrait->set_bitmap(hero->get_portrait(k_large_portrait_size, false), false);
 	m_name->set_text(hero->get_name(false, -1));
 	m_class->set_text(hero->get_class_name());
 	m_class->set_right_click_text(hero->get_class_description());

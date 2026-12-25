@@ -46,9 +46,9 @@ extern t_external_string const k_text_infinity_abbreviation;
 extern t_external_string const k_text_not_applicable;
 
 DATA(0x00aa62d0)
-static t_bitmap_group_cache const k_castle_background_bitmaps("dialog.castle_screen");
+t_bitmap_group_cache              k_castle_background_bitmaps("dialog.castle_screen");
 DATA(0x00aa62c8)
-static t_bitmap_group_cache const k_icon_stats_27("icons.stats.27");
+t_bitmap_group_cache              k_icon_stats_27("icons.stats.27");
 DATA(0x00aa62b0)
 static t_external_string const    k_not_enough_resources("not_enough_resources.castle_window");
 DATA(0x00aa6298)
@@ -183,9 +183,10 @@ void t_castle_window::material_update()
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		if (m_material_texts[i] != 0)
-			m_material_texts[i]->set_text(
-				abbreviate_number(funds[i], *m_material_texts[i]->get_font(), m_material_texts[i]->get_width()));
+		if (m_material_texts[i] == 0)
+			continue;
+		m_material_texts[i]->set_text(
+			abbreviate_number(funds[i], *m_material_texts[i]->get_font(), m_material_texts[i]->get_width()));
 	}
 	m_town_window->update_materials();
 }

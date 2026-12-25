@@ -14,6 +14,7 @@
 #include "ownable_garrisonable_adv_object.h"
 #include "persistant_grail_data_source.h"
 #include "saved_combat.h"
+#include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
 #include "town.h"
 #include "va.h"
@@ -82,25 +83,6 @@ namespace
 		bool                         m_keeps_artifacts; // the answer of the other computer's context
 	};
 
-	inline t_adv_map_point read_position(std::streambuf& stream)
-	{
-		t_adv_map_point result;
-
-		result.row = get<long>(stream);
-		result.column = get<long>(stream);
-		result.level = get<long>(stream);
-		result.on_bridge = get<bool>(stream);
-		return result;
-	}
-
-	inline void write_position(std::streambuf& stream, t_adv_map_point const& position)
-	{
-		put<long>(stream, position.row);
-		put<long>(stream, position.column);
-		put<long>(stream, position.level);
-		put(stream, position.on_bridge);
-	}
-
 	// What the combat window has to know about the place.
 	enum t_combat_place
 	{
@@ -119,7 +101,7 @@ namespace
 
 	t_combat_context_type t_combat_context_remote::get_type() const
 	{
-		return k_combat_context_3;
+		return k_combat_context_remote;
 	}
 
 	void t_combat_context_remote::on_combat_end(t_combat_result result)
@@ -169,7 +151,7 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 	t_creature_array*                armies[2] = {context.get_attacker(), context.get_defender()};
 	int                              i;
 
-	write_position(*message, context.get_location());
+	*message << context.get_location();
 	put(*message, context.keeps_artifacts());
 	if (!escape_data.write(*message))
 		return false;
@@ -231,7 +213,10 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 	t_adventure_map*                       map = frame->get_map();
 	t_counted_ptr<t_combat_context_remote> context(new t_combat_context_remote);
 
-	context->set_location(read_position(stream));
+	t_adv_map_point location;
+
+	stream >> location;
+	context->set_location(location);
 	context->set_keeps_artifacts(get<bool>(stream));
 	if (!escape_data.read(stream))
 		return false;
@@ -275,6 +260,9 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		castle_level = k_town_image_village;
 		town_type = k_town_none;
 	}
+	// Retail bug: if the saved combat cannot be read below, this stays set until the next combat on this computer.
+	// Until then close_modal_dialog() always fails, and the messages of the other players wait in the queue. Only a
+	// damaged message can do that.
 	frame->set_in_combat(true);
 
 	bool has_saved_combat = get<bool>(stream);

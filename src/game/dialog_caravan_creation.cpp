@@ -156,7 +156,7 @@ static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& 
 	return left_type < right_type;
 }
 
-// Not exact: the original stops copying three calls earlier, at find("to_town_released"): it lacks about 85 tuples in front.
+// Not exact: the original stops copying two calls earlier, at find("to_town_released"): it lacks 48 to 108 tuples in front.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -266,11 +266,11 @@ bool t_dialog_caravan_creation::init_dialog()
 	set_help(picture, help, "town");
 	layer = m_bitmaps->find("target_town_map");
 
-	t_screen_rect       rect = layer->get_rect();
+	t_screen_rect       rect(layer->get_rect());
 	t_micro_map_window* map = new t_micro_map_window(rect.top_left(), background);
 
 	map->set_renderer(&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), rect.size(),
-	                                            g_town_list_marker.get(0)));
+	                                            g_town_marker.get(0)));
 	set_help(map, help, "mini_mini_map");
 	layer = m_bitmaps->find("target_town_frame");
 	new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
@@ -376,7 +376,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	                                                0, background, m_frame, true, true);
 	m_garrison_window->link_selection(m_caravan_window);
 
-	t_screen_point point = layer->get_rect().top_left();
+	t_screen_point point(layer->get_rect().top_left());
 
 	point.y += m_garrison_window->get_frame_height();
 	m_visiting_window = new t_creature_array_window(point, 0, t_creature_array_window::k_layout_lower, 0, background,
@@ -387,7 +387,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	                                              0, background, m_frame, true, true);
 	m_single_window->link_selection(m_caravan_window);
 
-	t_screen_point single_point = layer->get_rect().top_left();
+	t_screen_point single_point(layer->get_rect().top_left());
 
 	single_point.y += (m_garrison_window->get_frame_height() - m_single_window->get_frame_height()
 	                   + m_visiting_window->get_frame_height()) / 2;
@@ -406,22 +406,22 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_buy_portrait = new t_creature_icon_window(layer->get_rect(), background, 0, false);
 	layer = m_bitmaps->find("location_1");
 
-	t_screen_rect   location_rect = layer->get_rect();
+	t_screen_rect   location_rect(layer->get_rect());
 	t_bitmap_layer* name_background = m_bitmaps->find("location_1_name_background");
 	t_bitmap_layer* frame = m_bitmaps->find("location_1_frame");
 	t_bitmap_layer* highlighted_frame = m_bitmaps->find("location_1_frame_highlighted");
 
 	layer = m_bitmaps->find("location_1_picture");
 
-	t_screen_rect picture_rect = layer->get_rect();
+	t_screen_rect picture_rect(layer->get_rect());
 
 	layer = m_bitmaps->find("location_1_map");
 
-	t_screen_rect map_rect = layer->get_rect();
+	t_screen_rect map_rect(layer->get_rect());
 
 	layer = m_bitmaps->find("location_1_name");
 
-	t_screen_rect name_rect = layer->get_rect();
+	t_screen_rect name_rect(layer->get_rect());
 	int           count =
 		minimum<unsigned int>(k_visible_count, maximum(m_locations[k_to_town].size(), m_locations[k_from_town].size()));
 
@@ -433,14 +433,14 @@ bool t_dialog_caravan_creation::init_dialog()
 			position = location_rect.top_left();
 		else
 		{
-			std::string name = format_string("location_%d", i + 1);
+			std::string name(format_string("location_%d", i + 1));
 
 			layer = m_bitmaps->find(name);
 			position = layer->get_rect().top_left();
 		}
 
 		t_visible_location& visible = m_visible_locations[i];
-		t_screen_point      offset = position - location_rect.top_left();
+		t_screen_point      offset(position - location_rect.top_left());
 
 		visible.button = new t_button(frame->get_rect().top_left() + offset, background);
 		visible.button->set_click_handler(
@@ -458,7 +458,7 @@ bool t_dialog_caravan_creation::init_dialog()
 		visible.index = i;
 	}
 
-	t_screen_rect dialog_rect = m_bitmaps->get_rect();
+	t_screen_rect dialog_rect(m_bitmaps->get_rect());
 
 	dialog_rect += (m_town_window->get_client_rect().size() - dialog_rect.size()) / 2;
 	init(dialog_rect);
@@ -640,6 +640,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 			if (m_location_type == type && position > index)
 				position--;
 			m_locations[type].erase(i);
+			// Retail bug: the flag in m_unreachable_origins stays, so that the places behind it get the answer of the one before them.
 			if (type == k_to_town)
 				m_origin_path_finders.erase(m_origin_path_finders.begin() + index);
 			if (m_selection[type] > index || m_selection[type] >= m_locations[type].size())
@@ -981,7 +982,7 @@ bool t_dialog_caravan_creation::setup_pathfinder(t_adventure_object* origin, t_a
 
 	t_counted_ptr<t_creature_array_wrapper> army = m_path_armies.back();
 
-	return start_object_adjacent_pathfind(finder, *origin, *army, k_path_search_2,
+	return start_object_adjacent_pathfind(finder, *origin, *army, k_path_search_caravan,
 	                                      bound_handler(*army, &t_creature_array_wrapper::set_position));
 }
 
@@ -1060,13 +1061,13 @@ void t_dialog_caravan_creation::update_location(int index)
 	t_screen_point size = m_bitmaps->find("location_1_map")->get_rect().size();
 
 	m_visible_locations[index].map->set_renderer(
-		&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), size, g_town_list_marker.get(0)));
+		&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), size, g_town_marker.get(0)));
 	m_visible_locations[index].button->set_released_image(m_visible_locations[index].picture);
 	m_visible_locations[index].button->set_visible(true);
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-
+// Not exact: the original copies the destructor of the last text for several creatures: 17 to 57 tuples more in here.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {
@@ -1206,21 +1207,21 @@ void t_dialog_caravan_creation::update_text_and_creators()
 
 		result = get_travel_time_from_origin(m_selection[m_location_type], days);
 
-		int                     count = dwelling->get_population();
-		t_creature_type         type = dwelling->get_creature_type();
-		t_creature              creature(type, count);
+		int                     population = dwelling->get_population();
+		t_creature_type         creature_type = dwelling->get_creature_type();
+		t_creature              creature(creature_type, population);
 		t_hero_keyword_replacer replacer;
 		bool                    can_buy;
 
-		replacer.add_creature(count, type, false);
+		replacer.add_creature(population, creature_type, false);
 		replacer.add_keyword("%origin", dwelling->get_name());
 		replacer.add_keyword("%destination", destination->get_name());
-		replacer.add_keyword("%population", format_string("%d", count));
+		replacer.add_keyword("%population", format_string("%d", population));
 		switch (result)
 		{
 			case k_reachable:
 				replacer.add_keyword("%days", format_string("%d", days));
-				if (count <= 0)
+				if (population <= 0)
 				{
 					if (days == 1)
 						m_buy_text->set_text(replacer(k_text_buy_none_1_day));
@@ -1228,38 +1229,36 @@ void t_dialog_caravan_creation::update_text_and_creators()
 						m_buy_text->set_text(replacer(k_text_buy_none_multiple_days));
 					can_buy = false;
 				}
+				else if (population == 1)
+				{
+					if (days == 1)
+						m_buy_text->set_text(replacer(k_text_buy_one_1_day));
+					else
+						m_buy_text->set_text(replacer(k_text_buy_one_multiple_days));
+					can_buy = true;
+				}
 				else
 				{
-					if (count == 1)
-					{
-						if (days == 1)
-							m_buy_text->set_text(replacer(k_text_buy_one_1_day));
-						else
-							m_buy_text->set_text(replacer(k_text_buy_one_multiple_days));
-					}
+					if (days == 1)
+						m_buy_text->set_text(replacer(k_text_buy_multiple_1_day));
 					else
-					{
-						if (days == 1)
-							m_buy_text->set_text(replacer(k_text_buy_multiple_1_day));
-						else
-							m_buy_text->set_text(replacer(k_text_buy_multiple_multiple_days));
-					}
+						m_buy_text->set_text(replacer(k_text_buy_multiple_multiple_days));
 					can_buy = true;
 				}
 				break;
 			case k_blocked_by_enemy:
-				if (count <= 0)
+				if (population <= 0)
 					m_buy_text->set_text(replacer(k_text_buy_none_blocked_by_enemy));
-				else if (count == 1)
+				else if (population == 1)
 					m_buy_text->set_text(replacer(k_text_buy_one_blocked_by_enemy));
 				else
 					m_buy_text->set_text(replacer(k_text_buy_multiple_blocked_by_enemy));
 				can_buy = false;
 				break;
 			case k_unreachable:
-				if (count <= 0)
+				if (population <= 0)
 					m_buy_text->set_text(replacer(k_text_buy_none_permanently_blocked));
-				else if (count == 1)
+				else if (population == 1)
 					m_buy_text->set_text(replacer(k_text_buy_one_permanently_blocked));
 				else
 					m_buy_text->set_text(replacer(k_text_buy_multiple_permanently_blocked));

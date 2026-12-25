@@ -43,7 +43,7 @@ bool t_attackable_object::is_gate() const
 }
 
 VA(0x00555ef0, 0x1e3)
-int t_attackable_object::add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_spell,
+int t_attackable_object::add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_permanent,
                                     t_combat_action_message const& message)
 {
 	int hits_left = get_total_hits(false, k_spell_none) - m_new_damage;

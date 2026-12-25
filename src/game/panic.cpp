@@ -5,11 +5,11 @@
 #include <vector>
 
 #include "angle.h"
+#include "attack.h"
 #include "battlefield.h"
 #include "battlefield_metrics.h"
 #include "can_cast.h"
 #include "combat_action_message.h"
-#include "combat_action_text.h"
 #include "combat_path_finder.h"
 #include "handler.h"
 #include "keyword_replacer.h"
@@ -52,7 +52,8 @@ void t_panic_move::operator()(t_window* window)
 	battlefield.begin_move(*m_creature, m_path, destination, handler, m_message);
 }
 
-// The cell that lies away from the attacker and costs the most to reach, but no more than one turn. One of several is drawn.
+// The cell that lies away from the attacker and costs the most to reach, but no more than six straight steps, for every
+// creature. One of several is drawn.
 static bool find_panic_destination(t_battlefield& battlefield, t_combat_path_finder& path_finder, int angle,
                                    t_map_point_2d const& position, t_map_point_2d& destination, int creature_id, int attacker_id)
 {

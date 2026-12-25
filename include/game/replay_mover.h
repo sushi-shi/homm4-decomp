@@ -12,6 +12,7 @@ public:
 
 protected:
 	virtual void activate_trigger();
+	virtual void expend_movement(t_adv_map_point const& point, t_direction direction);
 	virtual void mark_eluded_armies();
 	virtual void on_end();
 	virtual void trigger_event();

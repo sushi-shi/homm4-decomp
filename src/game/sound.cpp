@@ -5,6 +5,7 @@
 #include <windows.h>
 
 #include <dsound.h>
+#include <assert.h>
 #include <math.h>
 #include <string.h>
 
@@ -133,7 +134,7 @@ namespace
 		t_sync_list                          m_sync_list;
 		IDirectSoundBuffer*                  m_buffer;
 		int                                  m_buffer_size;
-		bool                                 m_is_finished;  // the buffer holds only silence
+		bool                                 m_is_finished;  // the half that was filled last holds only silence
 		int                                  m_last_position; // where the sound ends in the buffer
 		unsigned long                        m_fade_time;
 		IDirectSoundNotify*                  m_notify;       // always 0
@@ -271,6 +272,7 @@ IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, i
 	DSBUFFERDESC        description;
 	IDirectSoundBuffer* buffer;
 
+	assert(m_direct_sound != 0);
 	memset(&description, 0, sizeof(description));
 	description.dwSize = sizeof(description);
 	description.dwFlags = flags;
@@ -387,6 +389,7 @@ namespace
 		: t_playing_sound(sound)
 	{
 		m_direct_sound = &get_direct_sound();
+		assert(m_direct_sound);
 		m_is_streamed = true;
 		m_is_finished = false;
 		m_buffer_size = m_sound.m_sound->get_samples_per_second() * m_sound.m_sound->get_channels()
@@ -527,6 +530,7 @@ namespace
 		if (!fade)
 		{
 			m_volume = volume;
+			assert(volume >= DSBVOLUME_MIN && volume <= DSBVOLUME_MAX);
 			m_buffer->SetVolume(volume);
 		}
 	}
@@ -590,7 +594,8 @@ namespace
 			if (!fade_in)
 			{
 				m_volume = volume;
-				m_buffer->SetVolume(volume);
+				assert(m_volume >= DSBVOLUME_MIN && m_volume <= DSBVOLUME_MAX);
+				m_buffer->SetVolume(m_volume);
 			}
 		}
 		else
@@ -601,6 +606,8 @@ namespace
 				m_volume = volume;
 			if (m_buffer == 0)
 				create_buffer();
+			assert(m_buffer != 0);
+			assert(m_volume >= DSBVOLUME_MIN && m_volume <= DSBVOLUME_MAX);
 			m_buffer->SetVolume(m_volume);
 
 			int flags = DSBPLAY_TERMINATEBY_PRIORITY;
@@ -643,6 +650,8 @@ namespace
 		unsigned long size_2;
 
 		m_buffer->Lock(start, size, &data_1, &size_1, &data_2, &size_2, 0);
+		assert(size_2 == 0);
+		assert(size_1 == size);
 		if (size > m_bytes_left)
 			size = m_bytes_left;
 		m_bytes_left -= size;

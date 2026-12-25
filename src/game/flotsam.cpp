@@ -41,6 +41,7 @@ void t_flotsam::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 	player->gain(k_wood, m_wood);
 	if (!army->get_owner()->is_computer())
 	{
+		t_screen_point   position; // Dead in retail (never used)
 		std::string      text;
 		t_material_array materials;
 		t_basic_dialog*  dialog = new t_basic_dialog(0);
@@ -83,7 +84,7 @@ bool t_flotsam::write(std::streambuf& stream) const
 }
 
 VA(0x0071b650, 0x2e)
-float t_flotsam::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_flotsam::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player*                player = army.get_owner();
 	t_material_values const& values = player->get_material_values();

@@ -324,10 +324,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	create_army_list_screen();
 	create_hero_list_screen();
 	create_town_list_screen();
-	hide_army_list_screen();
-	hide_hero_list_screen();
-	show_town_list_screen(0);
-	m_scrollbar->set_position(0);
+	town_list_click(0);
 }
 
 VA(0x00753b20, 0x286)
@@ -453,16 +450,20 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 
 	set_bar_height(value, 1500, bar, image, window);
 
+	// The bar shows how strong the army is, by the experience that it is worth, on a logarithmic scale from 100 to 18000.
 	value = army->get_creatures().get_experience_value();
 	value = (log(value) - log(100.0)) * 1000.0;
 	int maximum = (log(18000.0) - log(100.0)) * 1000.0;
 
-	layer = m_army_layout->find("mana_bar");
-	rect = layer->get_rect();
-	window = new t_window(rect, k_transparent, frame);
-	bar = new t_window(rect - rect.top_left(), k_invisible, window);
-	image = new t_bitmap_layer_window(layer, origin, bar, false);
-	set_bar_height(value, maximum, bar, image, window);
+	t_bitmap_layer const* experience_layer = m_army_layout->find("mana_bar");
+
+	rect = experience_layer->get_rect();
+
+	t_window* experience_window = new t_window(rect, k_transparent, frame);
+	t_window* experience_bar = new t_window(rect - rect.top_left(), k_invisible, experience_window);
+	t_window* experience_image = new t_bitmap_layer_window(experience_layer, origin, experience_bar, false);
+
+	set_bar_height(value, maximum, experience_bar, experience_image, experience_window);
 }
 
 VA(0x00754cd0, 0x1f3)
@@ -931,6 +932,8 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 		text = format_string("%i", hero->get_hit_points());
 	m_hit_points_text->set_text(text);
 	m_spell_points_text->set_text(format_string("%i", hero->get_spell_points()));
+	// Retail bug: shows what the hero is worth to an enemy, 100 for each level and 100 more, where the other windows show the
+	// experience.
 	m_experience_text->set_text(format_string("%i", hero->get_experience_value(-1)));
 
 	std::string help;
@@ -1041,7 +1044,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	t_micro_map_window* map_window = new t_micro_map_window(t_screen_point(0, 0), button);
 
 	map_window->set_renderer(
-		&image.get_map_renderer(*map, map->get_local_player().get_team(), rect.size(), g_town_list_marker.get(0)));
+		&image.get_map_renderer(*map, map->get_local_player().get_team(), rect.size(), g_town_marker.get(0)));
 	map_window->set_help_balloon_text(town->get_name());
 	button->set_released_image(map_window);
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::town_image_clicked), town));

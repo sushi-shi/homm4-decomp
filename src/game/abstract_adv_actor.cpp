@@ -13,11 +13,11 @@
 #include "tile_size.h"
 #include "va.h"
 
+DATA(0x00a8d748)
+static t_animation_cache g_highlight_animation("highlight_ring");
+
 namespace
 {
-
-DATA(0x00a8d748)
-t_animation_cache g_highlight_animation("highlight_ring");
 
 t_screen_point get_base_point(t_animation const& animation)
 {
@@ -182,15 +182,16 @@ t_impl::t_impl(t_impl const& other)
 // Dead in retail (never called).
 t_impl& t_impl::operator=(t_impl const& other)
 {
-	m_flag_color = other.m_flag_color;
+	t_owned_ptr<t_adv_object_flag>    flag;
+	t_owned_ptr<t_highlight_subimage> highlight;
+
 	if (other.m_flag.get() != 0)
-		m_flag.reset(new t_adv_object_flag(*other.m_flag));
-	else
-		m_flag.reset();
+		flag.reset(new t_adv_object_flag(*other.m_flag));
 	if (other.m_highlight.get() != 0)
-		m_highlight.reset(new t_highlight_subimage(*other.m_highlight));
-	else
-		m_highlight.reset();
+		highlight.reset(new t_highlight_subimage(*other.m_highlight));
+	m_flag_color = other.m_flag_color;
+	m_flag.swap(flag);
+	m_highlight.swap(highlight);
 	return *this;
 }
 
@@ -269,7 +270,7 @@ inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage c
 VA(0x00402f60, 0x175)
 void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
                                             t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point,
-                                            int unknown) const
+                                            int opacity) const
 {
 	t_impl const& impl = *m_impl;
 
@@ -277,19 +278,19 @@ void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_
 	{
 		if (subimage == 0)
 		{
-			draw_subimage_helper(*this, *impl.m_highlight, time, clip, destination, point, unknown);
+			draw_subimage_helper(*this, *impl.m_highlight, time, clip, destination, point, opacity);
 			return;
 		}
 		subimage--;
 	}
 	if (subimage == 0)
 	{
-		do_draw_to(time, clip, destination, point, unknown);
+		do_draw_to(time, clip, destination, point, opacity);
 		return;
 	}
 	assert(subimage == 1);
 	assert(impl.m_flag.get() != 0);
-	draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, unknown);
+	draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, opacity);
 }
 
 VA(0x004030e0, 0x104)

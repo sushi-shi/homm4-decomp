@@ -1,6 +1,7 @@
 """homm4 link - link our objects as the original was linked.
 
     homm4 link              LINK's unresolved symbols, sorted by cause
+    homm4 link --debug      the debug objects, for the map that `homm4 debug-map` compares: debug_link.py
     homm4 link --force      write the executable although symbols are missing (LINK /FORCE:UNRESOLVED): only to look at it
 
     objdiff/base/*.obj  in the order of link-order.tsv --+
@@ -54,7 +55,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from homm4 import model
-from homm4.build import vendor
+from homm4.build import debug_link, vendor
 from homm4.compile import cc
 from homm4.core import coff, resources, tables, tsv, wine
 from homm4.core.pe import Pe
@@ -65,6 +66,8 @@ FOLDER = ROOT / "build/link"
 IMAGE = FOLDER / "heroes4.exe"
 UNRESOLVED = FOLDER / "unresolved.tsv"
 SCRIPT = ROOT / "src/game/heroes4.rc"
+#: Seconds. LINK needs three minutes alone, and the machine is shared.
+LIMIT = 1800
 OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86",
            "/DEFAULTLIB:LIBCMT", "/DEFAULTLIB:OLDNAMES")
 LIBRARIES = ("wsock32", "kernel32", "user32", "gdi32", "winspool", "comdlg32", "advapi32", "shell32", "ole32", "oleaut32", "uuid",
@@ -158,13 +161,16 @@ def run(force: bool) -> tuple[int, str]:
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
     IMAGE.unlink(missing_ok=True)
     return wine.run([str(find_ci(tree / "bin", "link.exe")), "@heroes4.rsp"], cwd=FOLDER, outputs=[IMAGE],
-                    clock=Pe(VIEW).stamp, native=True, LIB=wine.windows(tree / "lib"))
+                    clock=Pe(VIEW).stamp, limit=LIMIT, native=True, LIB=wine.windows(tree / "lib"))
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 link", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--force", action="store_true", help="write the executable although symbols are missing")
+    parser.add_argument("--debug", nargs="?", const="", metavar="FOLDER", help="link the debug objects, those that this checkout lacks from FOLDER")
     args = parser.parse_args(argv)
+    if args.debug is not None:
+        return debug_link.run(Path(args.debug) if args.debug else None)
     if absent := [unit for unit in sources() if not (cc.BASE / f"{unit}.obj").is_file()]:
         raise SystemExit(f"[link] {len(absent)} units were never compiled: {' '.join(absent[:12])}")
     if old := stale():

@@ -6,14 +6,13 @@
 #include <string.h>
 
 #include "bitmap_group_cache.h"
-#include "bitmap_layer.h"
 #include "bitmap_pool.h"
 #include "installed_expansion.h"
+#include "portrait_size.h"
 #include "string_pair.h"
 #include "va.h"
 
 static int const k_hero_portrait_count = 312;
-static int const k_large_portrait_size = 82;
 
 // The number of the file and the name of the image in it.
 DATA(0x00989ad8)
@@ -355,34 +354,40 @@ static char const* k_winds_of_war_portraits[] =
 	"mysterio_the_magnificent",
 };
 
-DATA(0x00abd698)
-static t_bitmap_group_cache k_small_portrait_bitmaps[] =
+namespace
 {
-	t_bitmap_group_cache("portraits.life.52"),
-	t_bitmap_group_cache("portraits.order.52"),
-	t_bitmap_group_cache("portraits.death.52"),
-	t_bitmap_group_cache("portraits.chaos.52"),
-	t_bitmap_group_cache("portraits.nature.52"),
-	t_bitmap_group_cache("portraits.might.52")
-};
+	DATA(0x00abd698)
+	t_bitmap_group_cache g_bitmap_cache[] =
+	{
+		t_bitmap_group_cache("portraits.life.52"),
+		t_bitmap_group_cache("portraits.order.52"),
+		t_bitmap_group_cache("portraits.death.52"),
+		t_bitmap_group_cache("portraits.chaos.52"),
+		t_bitmap_group_cache("portraits.nature.52"),
+		t_bitmap_group_cache("portraits.might.52")
+	};
 
-DATA(0x00abd668)
-static t_bitmap_group_cache k_large_portrait_bitmaps[] =
-{
-	t_bitmap_group_cache("portraits.life.82"),
-	t_bitmap_group_cache("portraits.order.82"),
-	t_bitmap_group_cache("portraits.death.82"),
-	t_bitmap_group_cache("portraits.chaos.82"),
-	t_bitmap_group_cache("portraits.nature.82"),
-	t_bitmap_group_cache("portraits.might.82")
-};
+	DATA(0x00abd668)
+	t_bitmap_group_cache g_bitmap_82_cache[] =
+	{
+		t_bitmap_group_cache("portraits.life.82"),
+		t_bitmap_group_cache("portraits.order.82"),
+		t_bitmap_group_cache("portraits.death.82"),
+		t_bitmap_group_cache("portraits.chaos.82"),
+		t_bitmap_group_cache("portraits.nature.82"),
+		t_bitmap_group_cache("portraits.might.82")
+	};
+}
 
 DATA(0x00abd648)
-static t_bitmap_pool g_small_portraits(k_small_portrait_bitmaps, k_portraits, k_portraits + k_hero_portrait_count);
+static t_bitmap_pool g_small_portraits(g_bitmap_cache, k_portraits, k_portraits + k_hero_portrait_count);
 DATA(0x00abd628)
-static t_bitmap_pool g_large_portraits(k_large_portrait_bitmaps, k_portraits, k_portraits + k_hero_portrait_count);
+static t_bitmap_pool g_large_portraits(g_bitmap_82_cache, k_portraits, k_portraits + k_hero_portrait_count);
 DATA(0x00abd600)
 static std::bitset<k_hero_portrait_count> g_available_portraits;
+// Evidence: it lies in .bss in front of the variables of get_dead_portrait.
+DATA(0x00abd6c8)
+static bool g_available_portraits_are_known = false;
 
 VA(0x0073bac0, 0x10)
 int find_hero_portrait(std::string const& keyword)
@@ -407,10 +412,10 @@ int get_hero_portrait_count()
 VA(0x0073bb30, 0x10d)
 t_cached_ptr<t_bitmap_layer> get_dead_portrait(int size)
 {
+	DATA(0x00abd6cc)
+	static int portrait_id = 0;
 	DATA(0x00abd6d0)
 	static bool is_found = false;
-	DATA(0x00abd6cc)
-	static int portrait_id;
 
 	if (!is_found)
 	{
@@ -432,14 +437,12 @@ bool is_hero_portrait_available(int portrait_id)
 VA(0x0073bc90, 0x12a)
 void initialize_available_portraits()
 {
-	DATA(0x00abd6c8)
-	static bool is_initialized = false;
 	unsigned int i;
 	unsigned int j;
 
-	if (is_initialized)
+	if (g_available_portraits_are_known)
 		return;
-	is_initialized = true;
+	g_available_portraits_are_known = true;
 	g_available_portraits.set();
 	if (get_installed_expansion() < 1)
 	{

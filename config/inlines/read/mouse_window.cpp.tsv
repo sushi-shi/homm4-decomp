@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_mouse_window::add_child(t_window *)	4b243bc61394	names1	read beside 2002, nothing lost
+t_mouse_window::is_contained(t_screen_point) const	471923a36e09	names1	read beside 2002, nothing lost
+t_mouse_window::open()	87772531b449	names1	read beside 2002, nothing lost
+t_mouse_window::t_mouse_window(t_screen_point)	5b64c93835e5	names1	read beside 2002, nothing lost
+t_mouse_window::~t_mouse_window()	b4f911769096	names1	read beside 2002, nothing lost

@@ -20,6 +20,7 @@
 #include "abstract_adventure_tile.h"
 #include "adventure_map_view_cell.h"
 #include "adventure_object.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "cached_ptr.h"
@@ -264,6 +265,8 @@ namespace
 namespace map_renderer_details
 {
 	// What all renderers of one map share.
+	//
+	// Evidence: 2002 proves the number and the place of the asserts in add_map_renderer and remove_map_renderer, the wording is ours.
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
@@ -358,12 +361,16 @@ namespace map_renderer_details
 	int t_internal_map_data::add_map_renderer(t_map_renderer* map_renderer, t_counted_ptr<t_tile_color_map>& tile_color_map)
 	{
 		tile_color_map = m_tile_color_map;
+		assert(map_renderer != 0);
+		assert(m_map_renderers.find(map_renderer) == m_map_renderers.end());
 		m_map_renderers.insert(map_renderer);
 		return m_map_renderers.size();
 	}
 
 	int t_internal_map_data::remove_map_renderer(t_map_renderer* map_renderer)
 	{
+		assert(map_renderer != 0);
+		assert(m_map_renderers.find(map_renderer) != m_map_renderers.end());
 		m_map_renderers.erase(map_renderer);
 		return m_map_renderers.size();
 	}
@@ -410,6 +417,8 @@ namespace map_renderer_details
 
 	// Only the editor calls this. Stores the new heights of the border, and returns for each column of a margin how far its
 	// outermost point moved.
+	//
+	// Evidence: agrees with the editor's 0x5d2400 in every branch and call; the wording of the two asserts is ours.
 	void t_internal_map_data::on_terrain_changed_helper(int level, t_vector_set<t_map_point_2d> const& points,
 	                                                    std::map<int, int>& top_margin_changes,
 	                                                    std::map<int, int>& bottom_margin_changes)
@@ -3608,6 +3617,8 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids()
 }
 
 // Only the editor calls this.
+//
+// Evidence: agrees with the editor's 0x5da540; 2002 has one virtual call less in the condition.
 void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> const& height_changes)
 {
 	t_screen_rect                      view_rect(t_screen_point(0, 0), m_view_size);
@@ -3619,7 +3630,7 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> 
 		int                          object_id = (*iterator).first;
 		t_abstract_adv_object const& object = m_map.get_object(object_id);
 
-		// Bug of the original: the first object that does not move, or that the darkness hides, ends the loop.
+		// Retail bug (editor only): the first object that does not move, or that the darkness hides, ends the loop.
 		if (!object.animates() || is_under_fog_of_war(object_id))
 			return;
 

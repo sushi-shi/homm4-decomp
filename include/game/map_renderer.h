@@ -86,7 +86,7 @@ public:
 	                               t_vector_set<t_map_point_2d> const& points);
 	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
 	                               t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes);
-	static void on_visibility_changed(t_abstract_adventure_map const& adventure_map, int level, int team,
+	static void on_visibility_changed(t_abstract_adventure_map const& adventure_map, int team, int level,
 	                                  t_vector_set<t_visibility_point> const& visibility_points,
 	                                  t_vector_set<t_map_point_2d> const&     shroud_points);
 	static void refresh(t_abstract_adventure_map const& adventure_map);

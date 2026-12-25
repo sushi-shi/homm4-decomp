@@ -20,7 +20,7 @@ public:
 	}
 
 	virtual int  get_version() const;
-	virtual bool is_visible_to(int player_number) const;
+	virtual bool is_visible_to(int team) const;
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual bool trigger_event(t_army& army);
@@ -58,7 +58,7 @@ public:
 	                              t_adventure_frame* frame);
 	virtual bool blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual bool is_triggered_by(t_creature_array const& army) const;
-	virtual bool is_visible_to(int player_number) const;
+	virtual bool is_visible_to(int team) const;
 };
 
 #endif

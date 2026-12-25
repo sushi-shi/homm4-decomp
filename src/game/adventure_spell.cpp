@@ -567,7 +567,7 @@ bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spe
 	}
 	else
 	{
-		if (player->get_armies()->size() >= 8)
+		if (player->get_armies()->size() >= t_player::k_max_army_count)
 			return fail_to_cast_spell(k_text_too_many_armies, data);
 
 		t_counted_ptr<t_army> new_army = new t_army(&army);

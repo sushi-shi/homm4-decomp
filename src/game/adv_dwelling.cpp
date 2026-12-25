@@ -152,7 +152,7 @@ namespace
 		DATA(0x00a8ef98)
 		static std::vector<t_creature_type> creatures[k_creature_level_count];
 		DATA(0x00a8f000)
-		static bool is_initialized;
+		static bool is_initialized = false;
 
 		if (!is_initialized)
 		{
@@ -308,7 +308,7 @@ void t_adv_dwelling::process_new_day()
 namespace
 {
 	DATA(0x00a8ef80)
-	t_external_string k_text_no_room("no_room.dwelling");
+	t_external_string const k_text_no_room("no_room.dwelling");
 }
 
 VA(0x0043cf10, 0x987)
@@ -589,7 +589,7 @@ void t_adv_dwelling::place(t_adventure_map& map, t_adv_map_point const& point)
 }
 
 VA(0x0043ed90, 0x288)
-float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 
@@ -611,14 +611,15 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 
 			if (loss >= 0.95f)
 				return 0.0f;
-			value = -lost_value;
+			value -= lost_value;
 		}
 
-		int        count = get_traits(get_creature_type()).growth * k_population_unit / 2;
+		int        growth = get_traits(get_creature_type()).growth;
+		int        count = growth * k_population_unit / 2;
 		t_creature creature(get_creature_type(), count);
+		float      result = (creature.ai_value() + value) * scale;
 
-		scale = (creature.ai_value() + value) * scale;
-		return scale;
+		return result;
 	}
 	else
 	{

@@ -6,7 +6,7 @@
 
 class t_font;
 
-// The largest font that is not higher.
+// The largest font that is not higher, or the smallest one there is.
 t_cached_ptr<t_font> get_font(int height);
 
 #endif

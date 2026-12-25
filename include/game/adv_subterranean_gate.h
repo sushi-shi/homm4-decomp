@@ -16,7 +16,7 @@ public:
 	t_adv_subterranean_gate(std::string const& model_name);
 	virtual ~t_adv_subterranean_gate();
 
-	static void calculate_pairs(t_adventure_map* map); // each gate leads to the nearest one on the other level
+	static void calculate_pairs(t_adventure_map* map); // the nearest two belong together, then the nearest two of the rest
 
 	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                              t_adventure_frame* frame);

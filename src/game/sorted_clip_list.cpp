@@ -23,11 +23,11 @@ namespace
 	bool g_enable_flag = true;
 }
 
-DATA(0x00ac7064)
-int g_rects_seached = 0;
 // Dead in retail (never read).
 DATA(0x00ac7060)
 int g_node_searched = 0;
+DATA(0x00ac7064)
+int g_rects_seached = 0;
 
 int calcualte_quadtree_size(int levels)
 {

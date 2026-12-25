@@ -159,7 +159,8 @@ struct t_expression_context_army
 
 struct t_expression_context_hero
 {
-	// Retail bug: the location is not copied, so an expression for a hero has the cell 0, 0, 0.
+	// Retail bug: the location is not copied, so an expression for a hero has the cell 0, 0, 0. No
+	// expression asks for it.
 	t_expression_context_hero(t_script_context_hero const& context)
 	{
 		adventure_map = context.adventure_map;

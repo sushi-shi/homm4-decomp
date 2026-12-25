@@ -11,6 +11,7 @@
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
 #include "elements_of.h"
+#include "menu_commands.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"
 #include "owned_array.h"
@@ -44,56 +45,53 @@ struct t_key_code_pair
 	t_key_code code;
 };
 
-DATA(0x00ad2557)
-static bool g_ignore_input; // while the pending messages are cleared
-
-DATA(0x00ad2555)
-static bool g_left_button_is_down;
-
-DATA(0x00ad2554)
-static bool g_desktop_has_changed; // the surfaces have to be made again
-
-DATA(0x00ad2553)
-static bool g_was_inactive;
-
-DATA(0x00ad2552)
-static bool g_changing_resolutions;
-
-DATA(0x00ad2551)
-static bool g_full_screen;
-
-DATA(0x00ad2550)
-static bool g_paint_directly; // the pixels of the screen have 15 or 16 bits
-
-DATA(0x00ad254c)
-static IDirectDrawSurface7* g_back_buffer;
-
-DATA(0x00ad2548)
-static IDirectDrawSurface7* g_primary_surface;
-
-DATA(0x00ad2544)
-static IDirectDraw7* g_direct_draw;
-
-DATA(0x00ad2540)
-static IDirectDrawClipper* g_clipper;
-
-DATA(0x00ad253c)
-static bool g_mouse_is_captured;
-
-DATA(0x00ad2538)
-static int g_show_command;
-
-DATA(0x00ad2534)
-static HACCEL g_accelerators;
-
-DATA(0x00ad2530)
-static HWND g_main_window;
+DATA(0x00ad2528)
+static t_windows_game* g_windows_game = 0;
 
 DATA(0x00ad252c)
-static HINSTANCE g_instance;
+static HINSTANCE g_instance = 0;
 
-DATA(0x00ad2528)
-static t_windows_game* g_windows_game;
+DATA(0x00ad2530)
+static HWND g_main_window = 0;
+
+DATA(0x00ad2534)
+static HACCEL g_accelerators = 0;
+
+DATA(0x00ad2538)
+static int g_show_command = 0;
+
+DATA(0x00ad253c)
+static bool g_mouse_is_captured = false;
+
+DATA(0x00ad2540)
+static IDirectDrawClipper* g_clipper = 0;
+
+DATA(0x00ad2544)
+static IDirectDraw7* g_direct_draw = 0;
+
+DATA(0x00ad2548)
+static IDirectDrawSurface7* g_primary_surface = 0;
+
+DATA(0x00ad254c)
+static IDirectDrawSurface7* g_back_buffer = 0;
+
+DATA(0x00ad2550)
+static bool g_paint_directly = false; // the pixels of the screen have 15 or 16 bits
+
+DATA(0x00ad2551)
+static bool g_full_screen = false;
+
+DATA(0x00ad2552)
+static bool g_changing_resolutions = false;
+
+DATA(0x00ad2553)
+static bool g_was_inactive = false;
+
+DATA(0x00ad2554)
+static bool g_desktop_has_changed = false; // the surfaces have to be made again
+
+DATA(0x00ad2555)
+static bool g_left_button_is_down = false;
 
 DATA(0x00ad2518)
 static t_shared_ptr<t_dib_section<unsigned short> > g_paint_buffer;
@@ -114,7 +112,7 @@ DATA(0x00a8775c)
 static int g_desktop_color_bits = 16;
 
 DATA(0x00a87760)
-t_screen_resolution g_screen_resolutions[3] = { { 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false } };
+t_graphics_mode g_game_graphics_modes[3] = { { 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false } };
 
 DATA(0x00ad24f8)
 static HANDLE g_mutex; // exists while the game runs, so that it cannot be started twice
@@ -376,6 +374,9 @@ static bool process_one_windows_message()
 	return false;
 }
 
+// Evidence: the variable lies in .bss between those of translate_key_code and create_surfaces, so its definition does, too.
+extern bool g_ignore_input;
+
 VA(0x008d0f20, 0xc2)
 void clear_pending_messages()
 {
@@ -428,9 +429,6 @@ void enable_menu_item(int id, bool enabled)
 	else
 		EnableMenuItem(menu, id, MF_GRAYED);
 }
-
-int const k_menu_without_cheats = 133;
-int const k_menu_with_cheats = 109;
 
 VA(0x008d1270, 0x46)
 void load_cheat_menu()
@@ -819,8 +817,8 @@ static t_key_code_pair k_key_codes[] = {
 	{ VK_F12, k_key_f12 }
 };
 
-// Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So minus, point and
-// slash of the number pad come out as the codes 109 to 111 of Windows, which are point and slash here.
+// Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So on the number pad
+// minus counts as the point, the point as the slash, and the slash as a key that does not exist.
 static t_key_code translate_key_code(int windows_key)
 {
 	DATA(0x00ad20ac)
@@ -843,6 +841,9 @@ static t_key_code translate_key_code(int windows_key)
 	}
 	return key_codes[windows_key];
 }
+
+DATA(0x00ad2557)
+bool g_ignore_input = false; // while the pending messages are cleared
 
 VA(0x008d2440, 0xf9)
 static void get_game_keys()
@@ -934,8 +935,9 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			}
 			break;
 
-		// Retail bug: the break is missing. Each released key also counts as a double click of the left button, at the
-		// place that the flags of the key give.
+		// Retail bug: the break is missing, so each released key also counts as a double click of the left button. The place
+		// that the flags of the key give lies below the screen: only a window that holds the mouse, and t_override_input, get
+		// it.
 		case WM_KEYUP:
 		case WM_SYSKEYUP:
 		{
@@ -1164,8 +1166,8 @@ static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* contex
 			set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
 			for (i = 0; i < 3; i++)
 			{
-				if (mode->dwWidth == g_screen_resolutions[i].width && mode->dwHeight == g_screen_resolutions[i].height)
-					g_screen_resolutions[i].is_available = true;
+				if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
+					g_game_graphics_modes[i].is_available = true;
 			}
 		}
 	}

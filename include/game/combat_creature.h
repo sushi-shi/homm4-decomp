@@ -46,13 +46,15 @@ struct t_pixel_24;
 enum t_combat_cursor_mode;
 enum t_wall_bonus;
 
-// The names are guesses. get_combat_movement (0x005EFBA0) adds 15000 for 1 and allows at most 1200 for 2,
-// get_missile_type (0x005EFA50) knows only 2, and both give abilities.
+// The two models that a hero gets by a cheat. The first moves 15000 farther, the second at most 1200, and both have abilities.
+//
+// Evidence: hero_model_cheat (0x00632900) sets the state with get_adam_model and get_jack_model. get_combat_movement (0x005EFBA0)
+// has the numbers, and get_missile_type (0x005EFA50) knows only the second.
 enum t_cheating_state
 {
 	k_cheating_none,
-	k_cheating_1,
-	k_cheating_2
+	k_cheating_adam,
+	k_cheating_jack
 };
 
 class t_spell_list : public std::list<t_spell>
@@ -75,10 +77,10 @@ struct t_creature_influence_bonus
 	std::vector<t_spell>                   spells;
 	std::vector<t_artifact_spell_immunity> immunities;
 	bool                                   is_binding; // the target is held as long as the source stays: set_binding gives it
-	int                                    tactics_defense; // the numbers from here come from skills of the hero
+	int                                    tactics_defense; // the numbers from here come from skills of the hero, but for one
 	int                                    leadership_luck;
 	int                                    leadership_morale;
-	int                                    magic_resistance;
+	int                                    magic_resistance; // from artifacts
 	int                                    tactics_offense;
 	int                                    tactics_move;
 	int                                    tactics_speed;
@@ -143,7 +145,7 @@ public:
 	virtual float get_defense_bonus(bool ranged) const;
 
 	// of t_attackable_object
-	virtual int                             add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_spell,
+	virtual int                             add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_permanent,
 	                                                   t_combat_action_message const& message);
 	virtual void                            add_poison(int damage, t_combat_creature const& attacker);
 	virtual void                            apply_damage(t_battlefield& battlefield, bool show);
@@ -155,7 +157,7 @@ public:
 	virtual t_abstract_combat_object const* get_const_object() const;
 	virtual std::string                     get_object_name() const;
 	virtual t_combat_object_list            get_objects() const;
-	virtual int                             get_total_hits(bool permanent, t_spell spell) const;
+	virtual int                             get_total_hits(bool permanent, t_spell ignored_spell) const;
 	virtual bool                            is_alive() const;
 	virtual bool                            is_blocking_attack() const
 	{
@@ -192,7 +194,7 @@ public:
 	virtual bool                 is_elevated() const;
 	virtual bool                 is_underlay() const;
 	virtual void                 on_battlefield_destruction();
-	virtual void                 on_moved(bool teleported);
+	virtual void                 on_moved(bool cell_changed);
 	virtual void                 on_moving();
 	virtual void                 on_placed();
 	virtual void                 on_removed();
@@ -283,11 +285,11 @@ public:
 	t_combat_creature*       get_closest_melee_target() const;
 	double                   get_combat_value() const;
 	int                      get_damage(t_attackable_object const& target, bool ranged, int distance, t_wall_bonus wall_bonus) const;
-	double                   get_damage_decrease_ai_value(double factor) const;
-	double                   get_damage_decrease_ai_value(double factor, bool ranged) const;
+	double                   get_damage_decrease_ai_value(double amount) const;
+	double                   get_damage_decrease_ai_value(double amount, bool ranged) const;
 	int                      get_damage_high(t_spell added, t_spell removed) const;
-	double                   get_damage_increase_ai_value(double factor) const;
-	double                   get_damage_increase_ai_value(double factor, bool ranged) const;
+	double                   get_damage_increase_ai_value(double amount) const;
+	double                   get_damage_increase_ai_value(double amount, bool ranged) const;
 	int                      get_damage_low(t_spell added, t_spell removed) const;
 	t_spell                  get_default_spell() const;
 	double                   get_defense_decrease_ai_value(double factor, bool ranged) const;
@@ -345,7 +347,7 @@ public:
 	int                      get_morale() const;
 	int                      get_morale_without_spells() const;
 	int                      get_new_poison() const;
-	t_combat_path_finder&    get_path_finder(bool unknown) const;
+	t_combat_path_finder&    get_path_finder(bool ignores_targets) const;
 	bool                     get_plague_checked() const
 	{
 		return m_plague_checked;
@@ -432,7 +434,7 @@ public:
 		m_wounds -= amount;
 		return amount;
 	}
-	bool                     interferes(t_map_point_2d const& position, int size, t_combat_creature const& target,
+	bool                     interferes(t_map_point_2d const& center, int angle, t_combat_creature const& target,
 	                                    t_map_point_2d const& target_position) const;
 	bool                     interferes(t_combat_creature const& target) const;
 	bool                     is_busy() const;
@@ -461,9 +463,9 @@ public:
 	t_counted_ptr<t_playing_sound> play_sound(t_combat_actor_action_id action, bool loop) const;
 	void                     process_new_turn();
 	double                   project_interference_bonus(int damage) const;
-	int                      project_ranged_damage(t_combat_creature const& target, int& damage,
+	int                      project_ranged_damage(t_combat_creature const& target, int& retaliation_damage,
 	                                               t_combat_creature const*& retaliation_target) const;
-	void                     refresh_label_position(bool moved);
+	void                     refresh_label_position(bool avoids_others);
 	void                     remove_bodies(int count)
 	{
 		m_permanent_deaths += count;
@@ -471,7 +473,7 @@ public:
 	void                     remove_from_map();
 	void                     remove_from_tower();
 	void                     remove_martyr_client(t_counted_ptr<t_combat_creature> client);
-	void                     resurrect(int hits, bool permanent);
+	void                     resurrect(int hit_points, bool show);
 	bool                     robe_blocked_damage() const
 	{
 		return m_robe_blocked_damage;
@@ -481,7 +483,7 @@ public:
 		m_abilities[ability] = value;
 		m_own_abilities[ability] = value;
 	}
-	void                     set_active_shadow(bool visible);
+	void                     set_active_shadow(bool enabled);
 	void                     set_animation(t_counted_idle_processor* animation)
 	{
 		t_combat_actor::set_animation(animation);
@@ -582,7 +584,7 @@ public:
 	{
 		m_is_selected = selected;
 	}
-	void                     set_selection_shadow(bool visible);
+	void                     set_selection_shadow(bool enabled);
 	void                     set_spell_animation(t_counted_ptr<t_spell_effect_window> window);
 	void                     set_underlay(bool underlay);
 	void                     set_wait_animation();
@@ -635,7 +637,7 @@ private:
 	t_spell                                 m_default_spell;
 	bool                                    m_is_defending;
 	int                                     m_defense_bonus;
-	float                                   m_defense_skill_bonus[2]; // of the hero, for melee and for ranged attacks
+	float                                   m_defense_factors[2]; // of the stack when it came, for melee and for ranged attacks
 	bool                                    m_got_bad_luck;
 	bool                                    m_got_bad_morale;
 	bool                                    m_got_good_luck;
@@ -646,9 +648,9 @@ private:
 	bool                                    m_influence_set;
 	t_influence_list                        m_influences_given;
 	t_influence_list                        m_influences_received;
-	int                                     m_last_losses; // of resolve_damage
+	int                                     m_last_losses; // of the last damage: the guardian angel brings them back
 	int                                     m_guardian_robe;
-	bool                                    m_abilities[k_ability_count]; // of artifacts, its own and those of others
+	bool                                    m_abilities[k_ability_count]; // with those that the influence of others gives
 	bool                                    m_is_underlay;
 	t_counted_ptr<t_combat_label>           m_label;
 	int                                     m_luck_bonus;
@@ -656,16 +658,16 @@ private:
 	int                                     m_magic_resistance_bonus;
 	t_combat_creature_list                  m_martyr_clients;
 	t_counted_ptr<t_combat_creature>        m_martyr_protector;
-	int                                     m_morale; // that of the army
+	int                                     m_morale; // of the stack and its army when the creature came
 	int                                     m_morale_bonus;
 	int                                     m_morale_roll; // 0 to 9: good morale if the morale is higher
 	bool                                    m_morale_shown;
 	int                                     m_movement_bonus;
-	bool                                    m_new_damage_is_spell;
+	bool                                    m_new_damage_is_permanent;
 	int                                     m_new_poison;
 	t_counted_ptr<t_combat_creature>        m_new_poison_attacker;
 	int                                     m_normal_alpha;
-	bool                                    m_own_abilities[k_ability_count]; // of the artifacts of the hero
+	bool                                    m_own_abilities[k_ability_count]; // without the influence of others
 	int                                     m_offense_bonus;
 	bool                                    m_plague_checked;
 	bool                                    m_poison_checked;
@@ -677,7 +679,7 @@ private:
 	t_cached_ptr<t_sound>                   m_sounds[k_combat_actor_action_count];
 	t_counted_ptr<t_spell_effect_window>    m_spell_animation;
 	int                                     m_speed_bonus;
-	int                                     m_terrain_bonus; // of the defense, 25 on the native terrain
+	int                                     m_terrain_bonus; // of the defense, 25 in the brush of the native terrain
 	bool                                    m_waiting;
 };
 

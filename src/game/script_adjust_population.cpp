@@ -6,6 +6,7 @@
 #include "town.h"
 #include "va.h"
 
+// Retail bug: a decrease loses its sign in a saved game. After loading, -5 is 65531.
 VA(0x0081F680, 0x9b)
 bool t_script_adjust_population::read(std::streambuf& stream, int version)
 {

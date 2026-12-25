@@ -17,6 +17,7 @@
 #include "interface_help.h"
 #include "key_event.h"
 #include "keyword_replacer.h"
+#include "portrait_size.h"
 #include "simple_dialog.h"
 #include "skill.h"
 #include "skill_properties.h"
@@ -162,7 +163,7 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 		m_displays[i].button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_dialog_choose_lord::hero_clicked), i));
 		set_help(m_displays[i].button.get(), help, "portrait");
 		create_creature_button(m_displays[i].button.get(), k_creature_select_bitmaps.get().get(),
-		                       m_heroes[i]->get_portrait(52, false), "", false, &m_displays[i].portraits);
+		                       m_heroes[i]->get_portrait(k_small_portrait_size, false), "", false, &m_displays[i].portraits);
 		m_displays[i].name = new t_text_window(get_font(16), origin + name_rect, this, "", t_pixel_24(0, 0, 0),
 		                                 false, false);
 		m_displays[i].name->set_drop_shadow(false, t_pixel_24(0, 0, 0));
@@ -260,6 +261,7 @@ void t_dialog_choose_lord::update_all_displays()
 VA(0x0069e290, 0x57a)
 void t_dialog_choose_lord::update_display(int index)
 {
+	assert(index >= 0 && index < k_display_count);
 	if (m_displays[index].hero == -1)
 		return;
 	m_displays[index].town->set_visible(true);
@@ -282,7 +284,7 @@ void t_dialog_choose_lord::update_display(int index)
 	std::list<t_counted_ptr<t_bitmap_layer_cache_window> >::iterator portrait;
 
 	for (portrait = m_displays[index].portraits.begin(); portrait != m_displays[index].portraits.end(); portrait++)
-		(*portrait)->set_bitmap(hero->get_portrait(52, false), false);
+		(*portrait)->set_bitmap(hero->get_portrait(k_small_portrait_size, false), false);
 	m_displays[index].button->set_pressed(m_selected_hero == m_displays[index].hero);
 
 	t_help_block const&     help = get_help_block("choose_lord");

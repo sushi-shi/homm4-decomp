@@ -49,7 +49,7 @@ namespace
 	};
 
 	DATA(0x00a58038)
-	char const* const k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
+	char const* k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
 }
 
 // Artifacts that have a name, but are no part of the finished game.
@@ -138,6 +138,8 @@ static t_artifact_file read_file_id(std::string keyword)
 VA(0x005502a0, 0x575)
 static t_artifact_properties const& get_properties(t_artifact_type artifact)
 {
+	assert(artifact >= 0 && artifact < k_artifact_type_count);
+
 	DATA(0x00a9a618)
 	static t_artifact_properties s_properties[k_artifact_type_count];
 	DATA(0x00aa0b0c)
@@ -205,10 +207,10 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 
 			// Any mark in the last column allows it.
 			std::string  text = (*row)[10];
-			unsigned int position = 0;
+			unsigned int position;
 
-			while (position < text.size() && isspace(text[position]))
-				position++;
+			for (position = 0; position < text.size() && isspace(text[position]); position++)
+				;
 			properties.allowed_by_default = position < text.size();
 		}
 	}

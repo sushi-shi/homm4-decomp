@@ -13,7 +13,7 @@ struct t_network_host_info
 	t_network_address address;
 	bool              is_started; // nobody can join any more
 	std::string       map_description;
-	int               difficulty;
+	int               map_difficulty;
 	GUID              id;
 	std::string       map_name;
 	bool              has_password;

@@ -56,10 +56,17 @@
 
 extern t_external_string const k_text_hero_level;
 
+namespace
+{
+	// Dead in retail (never read).
+	DATA(0x00a54a44)
+	int k_max_army_windows = 5;
+}
+
 DATA(0x00a99e00)
 t_bitmap_group_cache g_army_layout("dialog.army.layout");
 DATA(0x00a99df0)
-static t_button_cache g_dismiss_button("button.dismiss");
+t_button_cache g_dismiss_button("button.dismiss");
 DATA(0x00a99de0)
 static t_button_cache g_move_down_button("button.move_down");
 DATA(0x00a99dd0)
@@ -69,7 +76,7 @@ static t_button_cache g_move_tombstone_up_button("button.move_tombstone_up");
 DATA(0x00a99da8)
 extern t_external_string const k_text_not_applicable("not_applicable.dialog");
 DATA(0x00a99da0)
-static t_bitmap_group_cache g_hide_potion_button("button.hide_potion");
+t_bitmap_group_cache g_hide_potion_button("button.hide_potion");
 DATA(0x00a99d88)
 static t_external_string const k_hotkey_cast_spell("cast_spell_army.hot_keys");
 DATA(0x00a99d70)
@@ -94,8 +101,6 @@ struct t_sorted_artifacts_index
 	int        index;
 };
 }
-
-static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero);
 
 // A button of the dialog's own bitmaps. The bitmaps lie relative to the point.
 VA(0x0052c210, 0x3be)
@@ -741,6 +746,39 @@ void t_army_dialog_base::close_click(t_button* button)
 	close(true);
 }
 
+VA(0x00535670, 0x247)
+static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero)
+{
+	DATA(0x00a99c30)
+	static t_bitmap_group_cache bitmaps[k_town_type_count][2][2];
+	DATA(0x00a99e10)
+	static bool is_initialized = false;
+
+	if (!is_initialized)
+	{
+		std::string name;
+
+		for (int type = 0; type < k_town_type_count; type++)
+		{
+			for (int is_male = 0; is_male < 2; is_male++)
+			{
+				for (int is_magic = 0; is_magic < 2; is_magic++)
+				{
+					name = "dialog.army."
+						   + get_type_keyword(static_cast<t_town_type>(type), is_male != 0, is_magic != 0);
+					bitmaps[type][is_male][is_magic] = t_bitmap_group_cache(name);
+				}
+			}
+		}
+		is_initialized = true;
+	}
+
+	bool is_male = hero->is_male();
+	bool is_magic = hero->uses_spellcaster_model();
+
+	return bitmaps[hero->get_alignment()][is_male][is_magic].get();
+}
+
 DATA(0x00a99c18)
 extern t_external_string const k_text_infinity_abbreviation("infinity_abbreviation.misc");
 
@@ -867,117 +905,89 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 		m_portrait_button->reset_hotkeys();
 		set_skill_icons(static_cast<t_hero const*>(0));
 		m_formation_buttons.set_visible(false);
-		return;
-	}
-	t_adventure_map*  map = m_frame->get_map();
-	int               player_number = map->get_local_player_number();
-	t_creature_stack& stack = (*army)[slot];
-
-	if (stack.get_number() == 0)
-		return;
-	if (army != m_selected_army || slot != m_selected_slot)
-		m_backpack_offset = 0;
-	m_selected_army = army;
-	m_selected_slot = slot;
-	m_selected_window = window;
-
-	t_hero const* hero = stack.get_hero();
-
-	for (it = m_hero_windows.begin(); it != m_hero_windows.end(); it++)
-		(*it)->set_visible(hero != 0);
-	for (it = m_creature_windows.begin(); it != m_creature_windows.end(); it++)
-		(*it)->set_visible(hero == 0);
-	if (hero != 0)
-	{
-		std::string text;
-
-		text = replace_keywords(k_text_hero_level, "%level", format_string("%i", hero->get_level()), "%class_name",
-		                        hero->get_class_name());
-		m_class_text->set_text(text);
-		m_class_text->set_right_click_text(hero->get_class_description());
-		set_skill_icons(hero);
-		m_name_text->set_text(stack.get_name(false, -1));
-		m_experience_text->set_text(abbreviate_number(hero->get_experience(), *m_experience_text->get_font(),
-		                                              m_experience_text->get_width()));
-
-		std::string help_text;
-
-		int needed_experience = hero->get_experience_needed_for_next_level();
-
-		if (needed_experience != 0)
-		{
-			help_text = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
-			                             format_string("%d", hero->get_experience_needed_for_next_level()));
-		}
-		else
-			help_text = get_element_help("shared", "show_experience_full");
-		m_experience_icon->set_right_click_text(help_text);
-		m_inventory_bitmaps = get_inventory_bitmap(hero);
-		m_hero_inventory->set_bitmap(m_inventory_bitmaps->find("background"), false);
-		m_hero_inventory->update_size();
-		m_portrait_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::biography_click));
-		m_portrait_button->set_right_click_text(hero->get_biography());
-		create_hero_artifact_icons();
-		m_portrait_button->add_hotkey(t_key_event(k_hotkey_biography.c_str()[0], 0));
 	}
 	else
 	{
-		t_creature const* creature = stack.get_creature();
+		t_adventure_map*  map = m_frame->get_map();
+		int               player_number = map->get_local_player_number();
+		t_creature_stack& stack = (*army)[slot];
 
-		set_skill_icons(creature->get_creature_type());
-		m_name_text->set_text(format_string("%i ", stack.get_number()) + stack.get_name(false, -1));
-		m_creature_text->set_text(creature->get_traits().help_text);
-		m_model_window->set(creature->get_creature_type());
-		m_experience_icon->set_right_click_text(get_element_help("shared", "creature_experience"));
-		if (stack.can_cast_spells())
-			m_spellbook_button->set_visible(true);
-		m_portrait_button->set_click_handler(0);
-		m_portrait_button->set_right_click_text(creature->get_traits().short_help_text);
-		m_portrait_button->reset_hotkeys();
-	}
-	if (m_dismiss_button.get() != 0)
-		m_dismiss_button->enable(!is_restricted(m_selected_army));
-	m_formation_buttons.set_visible(true);
-	m_formation_buttons.select(m_selected_army->get_formation());
-	m_formation_buttons.enable(!is_restricted(m_selected_army));
-	m_formation_buttons.enable(m_selected_army->get_formation(), true);
-	m_portrait_window->set_bitmap(stack.get_portrait(82, false), false);
-	m_portrait_window->set_help_balloon_text(stack.get_name(false, -1));
-	set_artifact_icons(stack);
-	update_statistics();
-}
-
-VA(0x00535670, 0x247)
-static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero)
-{
-	DATA(0x00a99c30)
-	static t_bitmap_group_cache bitmaps[k_town_type_count][2][2];
-	DATA(0x00a99e10)
-	static bool is_initialized = false;
-
-	if (!is_initialized)
-	{
-		std::string name;
-
-		for (int type = 0; type < k_town_type_count; type++)
+		if (stack.get_number() == 0)
+			return;
+		else
 		{
-			for (int is_male = 0; is_male < 2; is_male++)
+			if (army != m_selected_army || slot != m_selected_slot)
+				m_backpack_offset = 0;
+			m_selected_army = army;
+			m_selected_slot = slot;
+			m_selected_window = window;
+
+			t_hero const* hero = stack.get_hero();
+
+			for (it = m_hero_windows.begin(); it != m_hero_windows.end(); it++)
+				(*it)->set_visible(hero != 0);
+			for (it = m_creature_windows.begin(); it != m_creature_windows.end(); it++)
+				(*it)->set_visible(hero == 0);
+			if (hero != 0)
 			{
-				for (int is_magic = 0; is_magic < 2; is_magic++)
+				std::string text;
+
+				text = replace_keywords(k_text_hero_level, "%level", format_string("%i", hero->get_level()), "%class_name",
+				                        hero->get_class_name());
+				m_class_text->set_text(text);
+				m_class_text->set_right_click_text(hero->get_class_description());
+				set_skill_icons(hero);
+				m_name_text->set_text(stack.get_name(false, -1));
+				m_experience_text->set_text(abbreviate_number(hero->get_experience(), *m_experience_text->get_font(),
+				                                              m_experience_text->get_width()));
+
+				std::string help_text;
+
+				int needed_experience = hero->get_experience_needed_for_next_level();
+
+				if (needed_experience != 0)
 				{
-					name = "dialog.army."
-						   + get_type_keyword(static_cast<t_town_type>(type), is_male != 0, is_magic != 0);
-					bitmaps[type][is_male][is_magic] = t_bitmap_group_cache(name);
+					help_text = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
+					                             format_string("%d", hero->get_experience_needed_for_next_level()));
 				}
+				else
+					help_text = get_element_help("shared", "show_experience_full");
+				m_experience_icon->set_right_click_text(help_text);
+				m_inventory_bitmaps = get_inventory_bitmap(hero);
+				m_hero_inventory->set_bitmap(m_inventory_bitmaps->find("background"), false);
+				m_hero_inventory->update_size();
+				m_portrait_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::biography_click));
+				m_portrait_button->set_right_click_text(hero->get_biography());
+				create_hero_artifact_icons();
+				m_portrait_button->add_hotkey(t_key_event(k_hotkey_biography.c_str()[0], 0));
 			}
+			else
+			{
+				t_creature const* creature = stack.get_creature();
+
+				set_skill_icons(creature->get_creature_type());
+				m_name_text->set_text(format_string("%i ", stack.get_number()) + stack.get_name(false, -1));
+				m_creature_text->set_text(creature->get_traits().help_text);
+				m_model_window->set(creature->get_creature_type());
+				m_experience_icon->set_right_click_text(get_element_help("shared", "creature_experience"));
+				if (stack.can_cast_spells())
+					m_spellbook_button->set_visible(true);
+				m_portrait_button->set_click_handler(0);
+				m_portrait_button->set_right_click_text(creature->get_traits().short_help_text);
+				m_portrait_button->reset_hotkeys();
+			}
+			if (m_dismiss_button.get() != 0)
+				m_dismiss_button->enable(!is_restricted(m_selected_army));
+			m_formation_buttons.set_visible(true);
+			m_formation_buttons.select(m_selected_army->get_formation());
+			m_formation_buttons.enable(!is_restricted(m_selected_army));
+			m_formation_buttons.enable(m_selected_army->get_formation(), true);
+			m_portrait_window->set_bitmap(stack.get_portrait(82, false), false);
+			m_portrait_window->set_help_balloon_text(stack.get_name(false, -1));
+			set_artifact_icons(stack);
+			update_statistics();
 		}
-		is_initialized = true;
 	}
-
-	bool is_male = hero->is_male();
-	bool is_magic = hero->uses_spellcaster_model();
-
-	return bitmaps[hero->get_alignment()][is_male][is_magic].get();
 }
 
 DATA(0x00a99c00)
@@ -1521,6 +1531,7 @@ void t_army_dialog_base::hide_potions(t_button* button)
 DATA(0x00a99bb8)
 static t_external_string const k_text_dismiss_creature("dismiss_creature.misc");
 
+// Open: exact with one more call without code behind is_ocean. The 2002 build does not show it.
 VA(0x005382e0, 0x282)
 void t_army_dialog_base::dismiss_creature(t_button* button)
 {
@@ -1626,10 +1637,7 @@ VA(0x00538910, 0x24)
 void t_army_dialog_base::close_dialog()
 {
 	if (is_open())
-	{
-		close_creature_windows();
-		close(true);
-	}
+		close_click(0);
 }
 
 VA(0x00538940, 0x1f2)

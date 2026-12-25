@@ -180,7 +180,7 @@ void t_abstract_stationary_adv_object::draw_shadow_to(unsigned long time, t_abst
 VA(0x00412320, 0x87)
 void t_abstract_stationary_adv_object::draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
                                                         t_abstract_bitmap<unsigned short>& destination,
-                                                        t_screen_point const& point, int unknown) const
+                                                        t_screen_point const& point, int opacity) const
 {
 	int                          frame;
 	t_adv_object_subimage const& image = m_impl->get_subimage(subimage, time, frame);

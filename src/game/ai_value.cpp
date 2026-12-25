@@ -98,6 +98,7 @@ static int const   k_estates_values[k_skill_mastery_count] = { 700, 1050, 1400, 
 DATA(0x0097a8c0)
 static float const k_charm_maximums[k_skill_mastery_count] = { 60, 120, 180, 240, 300 };
 
+// The combat itself has 80 for basic.
 DATA(0x0097a8d4)
 static float const k_necromancy_maximums[k_skill_mastery_count] = { 40, 40, 120, 160, 200 };
 
@@ -863,7 +864,7 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 
 		if (hero == 0)
 			continue;
-		if (hero->get_primary_skill_count() >= 5)
+		if (hero->get_primary_skill_count() >= k_primary_skill_limit)
 			continue;
 		if (object != 0 && hero->has_visited(*object))
 			continue;
@@ -889,7 +890,7 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 	return result;
 }
 
-// What day it is decides how many strong monsters are left.
+// The later in the game, the more of the enemies are strong monsters: from a tenth to six tenths.
 float ai_get_slayer_value_multiplier(int day)
 {
 	float result = 0.1f;
@@ -1571,6 +1572,7 @@ bool t_artifact_value_visitor::visit_skill(t_artifact_prop::t_skill_effect& effe
 				{
 					int amount = effect.get_amount();
 
+					// Retail bug: these are the values of Resurrection and not k_charm_values.
 					m_value += m_army->ai_value() * k_resurrection_values[hero->get_skill(k_skill_nature) + 1] * (amount * 0.01f);
 				}
 				break;
@@ -1585,7 +1587,7 @@ bool t_artifact_value_visitor::visit_skill(t_artifact_prop::t_skill_effect& effe
 			}
 			break;
 		}
-		case k_artifact_effect_unknown_51:
+		case k_artifact_effect_skill_level:
 		{
 			t_skill_mastery mastery = hero->get_skill(effect.get_skill());
 
@@ -1914,8 +1916,8 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		t_hero* hero = best_stack->get_hero();
 
 		// Retail bug: it is always the first artifact that goes into the backpack.
-		if (hero == 0 || current.get_slot() == -1 || current.get_slot() == k_artifact_slot_potion || best_query.is_rejected
-		    || !hero->equip(current))
+		if (hero == 0 || current.get_slot() == k_artifact_slot_none || current.get_slot() == k_artifact_slot_potion
+		    || best_query.is_rejected || !hero->equip(current))
 			best_stack->add_to_backpack(artifact, 32000);
 		assert(loop_count++ < 100);
 	}

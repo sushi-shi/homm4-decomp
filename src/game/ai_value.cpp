@@ -1422,13 +1422,13 @@ public:
 	virtual bool visit_spell_cost(t_artifact_prop::t_spell_cost_base& effect);
 	virtual bool visit_spell_list(t_artifact_prop::t_spell_list_effect& effect);
 
-	void clear_value()
-	{
-		m_value = 0;
-	}
 	float get_value() const
 	{
 		return m_value;
+	}
+	void clear_value()
+	{
+		m_value = 0;
 	}
 
 protected:

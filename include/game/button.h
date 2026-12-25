@@ -70,9 +70,9 @@ public:
 	{
 		m_click_handler = handler;
 	}
-	void set_disabled_image(t_window* image)
+	void set_pressed_image(t_window* image)
 	{
-		m_disabled_image = image;
+		m_pressed_image = image;
 		update_size();
 		set_image();
 	}
@@ -98,9 +98,9 @@ public:
 		set_image();
 	}
 	void set_pressed(bool pressed);
-	void set_pressed_image(t_window* image)
+	void set_disabled_image(t_window* image)
 	{
-		m_pressed_image = image;
+		m_disabled_image = image;
 		update_size();
 		set_image();
 	}

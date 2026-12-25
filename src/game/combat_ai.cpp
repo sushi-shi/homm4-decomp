@@ -336,7 +336,7 @@ void t_combat_ai::consider_action(t_abstract_combat_ai_action* action)
 VA(0x005e0d80, 0x17b)
 t_counted_ptr<t_abstract_combat_ai_action> t_combat_ai::get_best_of_list(t_action_list& list)
 {
-	t_counted_ptr<t_abstract_combat_ai_action> best;
+	t_counted_ptr<t_abstract_combat_ai_action> best = 0;
 	t_action_list::iterator                    iter;
 
 	for (iter = list.begin(); iter != list.end(); iter++)
@@ -379,33 +379,33 @@ bool t_combat_ai::area_effect_point_is_better(t_area_effect_point const& left, t
 	{
 		if (*left_iter == *right_iter)
 		{
-			++left_iter;
-			++right_iter;
+			left_iter++;
+			right_iter++;
 		}
 		else if (*left_iter < *right_iter)
 		{
 			if ((*left_iter)->belongs_to_defender() == m_actor.get_controller())
 				return false;
-			++left_iter;
+			left_iter++;
 		}
 		else
 		{
 			if ((*right_iter)->belongs_to_defender() != m_actor.get_controller())
 				return false;
-			++right_iter;
+			right_iter++;
 		}
 	}
 	while (left_iter != left_end)
 	{
 		if ((*left_iter)->belongs_to_defender() == m_actor.get_controller())
 			return false;
-		++left_iter;
+		left_iter++;
 	}
 	while (right_iter != right_end)
 	{
 		if ((*right_iter)->belongs_to_defender() != m_actor.get_controller())
 			return false;
-		++right_iter;
+		right_iter++;
 	}
 	return true;
 }
@@ -428,15 +428,15 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 	center.column += target.get_half_footprint_size();
 	if (creature.is_friendly(target))
 		return 0.0;
-	if (!creature.is_alive())
+	if (!creature.is_alive() || creature.is_active(k_spell_frozen) || creature.is_active(k_spell_stun))
 		return 0.0;
-	if (creature.is_active(k_spell_frozen) || creature.is_active(k_spell_stun)
-	    || !ignore_blindness && creature.is_active(k_spell_blind))
+	if (!ignore_blindness && creature.is_active(k_spell_blind))
 		return 0.0;
 
 	int distance = creature.get_edge_subcell_distance(center);
+	int maximum_distance = ((creature.get_attack_range() + 1) << 4) + half_size;
 
-	if (distance > ((creature.get_attack_range() + 1) << 4) + half_size)
+	if (distance > maximum_distance)
 		return 0.0;
 
 	int creature_angle = get_angle(creature.get_footprint_center(), center);

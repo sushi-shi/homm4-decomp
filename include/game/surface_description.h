@@ -13,19 +13,19 @@ inline void clear(DDSURFACEDESC2& description)
 	description.dwSize = sizeof(description);
 }
 
-struct t_surface_description : public DDSURFACEDESC2
-{
-	t_surface_description()
-	{
-		clear(*this);
-	}
-};
-
 struct t_pixel_format : public DDPIXELFORMAT
 {
 	t_pixel_format()
 	{
 		dwSize = sizeof(DDPIXELFORMAT);
+	}
+};
+
+struct t_surface_description : public DDSURFACEDESC2
+{
+	t_surface_description()
+	{
+		clear(*this);
 	}
 };
 

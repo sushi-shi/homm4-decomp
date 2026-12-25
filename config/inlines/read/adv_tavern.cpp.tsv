@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_adv_tavern::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	8b0a97f70be7	the window and the frame are Complete's in the constructor of the dialog; compiled without them: all 78 calls, left 3 bytes at each use of `dialog`, which lies within 0x80 of the frame in 2002
+t_adv_tavern::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	8b0a97f70be7	not looked at again on 25 December; untried: nothing beyond the note; before: the window and the frame are Complete's in the constructor of the dialog; compiled without them: all 78 calls, left 3 bytes at each use of `dialog`, which lies within 0x80 of the frame in 2002
 t_adv_tavern::process_new_day()	a525ce7ac64f	equal to 2002
 t_adv_tavern::read(std::streambuf &, const t_qualified_adv_object_type &, int)	9437d28ac301	equal to 2002
 t_adv_tavern::t_adv_tavern(const std::string &)	f03ad082bb93	equal to 2002

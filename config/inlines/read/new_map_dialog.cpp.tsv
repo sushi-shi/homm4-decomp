@@ -44,7 +44,7 @@ t_new_map_dialog::set_columns()	4c857ac93627	compiled with the columns of loss a
 t_new_map_dialog::set_highlight(int)	7aab92d3d788	2002: early return behind enable(false), and the header kept in a local that nothing reads, put in
 t_new_map_dialog::set_top_line(int)	7a35ab16d983	2002: one int i for the old line, the loop and the new line, put in
 t_new_map_dialog::sort_maps(t_button *, t_sort_order)	77a49b96bf57	compiled with the orders loss, victory and number of maps, without the second click that turns the order round: equal
-t_new_map_dialog::t_new_map_dialog(t_window *, bool)	d60bb14d8103	compiled without the pictures of the map types and m_sort_order: all calls equal; three places of temporaries lie farther than 0x80 (3 bytes each), so 2002 has 32 to 48 bytes more of locals that call nothing, not known which
+t_new_map_dialog::t_new_map_dialog(t_window *, bool)	d60bb14d8103	tried 2026-12-25: not looked at in this round; untried: one variable less or more that is only declared: names.py tells which sizes fit (32 to 48 bytes); before: compiled without the pictures of the map types and m_sort_order: all calls equal; three places of temporaries lie farther than 0x80 (3 bytes each), so 2002 has 32 to 48 bytes more of locals that call nothing, not known which
 t_new_map_item::clicked(t_button *)	018f16441ae4	equal to 2002
 t_new_map_item::double_clicked(t_button *)	ce8c82cd3340	equal to 2002
 t_new_map_item::get_map_type_icon(const t_map_header &) const	c043d393d203	not in 2002, where all 7 other functions of the class are ordinary; exact without the word inline; before: not in 2002 with this signature; read, no helper is written out

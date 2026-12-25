@@ -84,13 +84,13 @@ float const k_defender_effectiveness = 1.15f;
 
 // Dead in retail (never used).
 DATA(0x00a981fc)
-float const k_forbidden_limit = k_forbidden_value * 0.5f;
+float const k_forbidden_limit = k_forbidden_value / 2.0f;
 DATA(0x00a981f8)
 int const k_unlimited_movement = std::numeric_limits<int>::max();
 DATA(0x00a981f0)
-double const k_half_pi = k_pi * 0.5;
+double const k_half_pi = k_pi / 2.0;
 DATA(0x00a981e8)
-double const k_quarter_pi = k_pi * 0.25;
+double const k_quarter_pi = k_pi / 4.0;
 DATA(0x00a981e0)
 double const k_three_quarters_pi = k_pi * 0.75;
 DATA(0x00a981d8)
@@ -1153,8 +1153,9 @@ void t_adventure_ai::move_current_army()
 			if (!m_has_explored)
 			{
 				t_adventure_tile const& tile = m_map.get_adv_tile(destination);
+				bool                    is_unexplored = tile.get_visibility(m_team) == k_tile_unexplored;
 
-				if (tile.get_visibility(m_team) == k_tile_unexplored)
+				if (is_unexplored)
 					m_has_explored = true;
 			}
 
@@ -1323,7 +1324,7 @@ float t_adventure_ai::calculate_value_of_location(t_adv_map_point const& point)
 
 	if (!m_urgent_destinations.empty()
 	    && std::find(m_urgent_destinations.begin(), m_urgent_destinations.end(), point) != m_urgent_destinations.end())
-		return data.value - data.move_cost * 0.0001f;
+		return data.value - data.move_cost / 10000.0f;
 
 	float danger = (*m_danger_map)[danger_index];
 	float total_danger = danger + data.danger;
@@ -2797,10 +2798,10 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 	switch (building)
 	{
 	case k_building_town_hall:
-		result = m_player->get_material_value(k_gold) * 1750;
+		result += m_player->get_material_value(k_gold) * 1750;
 		break;
 	case k_building_city_hall:
-		result = m_player->get_material_value(k_gold) * 3500;
+		result += m_player->get_material_value(k_gold) * 3500;
 		// no break: the City Hall gets the value of the walls, too
 	case k_building_fort:
 	case k_building_citadel:
@@ -2820,12 +2821,12 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 		int             count = get_traits(type).growth;
 		t_creature      creature(type, count);
 
-		result = creature.ai_value();
+		result += creature.ai_value();
 		break;
 	}
 	case k_building_treasury:
 		// Retail bug: the 1 should be taken from the power.
-		result = m_player->get_material_value(k_gold) * pow(1.1, 1.0 / 7.0) - 1.0;
+		result += m_player->get_material_value(k_gold) * pow(1.1, 1.0 / 7.0) - 1.0;
 		break;
 	}
 	return result;
@@ -3839,7 +3840,8 @@ t_int_array<k_town_type_count> const& t_adv_ai_data_cache::get_alignment_modifie
 {
 	typedef std::map<t_creature_array const*, t_int_array<k_town_type_count> > t_modifier_map;
 
-	t_modifier_map::value_type                value(army, t_int_array<k_town_type_count>());
+	t_int_array<k_town_type_count>            modifiers;
+	t_modifier_map::value_type                value(army, modifiers);
 	std::pair<t_modifier_map::iterator, bool> result = m_alignment_modifiers.insert(value);
 
 	if (result.second)
@@ -4444,52 +4446,55 @@ float t_creature_purchaser::do_best_purchase()
 }
 
 VA(0x00489230, 0x330)
-void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option>::iterator option, int index, int count, int day)
+void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option>::iterator iter, int index, int count, int day)
 {
-	if (index == -1)
-		return;
-	if (option->building_cost != 0)
+	if (index != -1)
 	{
-		m_has_built = true;
-		m_funds -= *option->building_cost;
-		m_building = option->building;
-	}
-	m_funds -= option->cost * count;
+		t_production_option& option = *iter;
 
-	t_counted_ptr<t_creature_stack> stack;
+		if (option.building_cost != 0)
+		{
+			m_has_built = true;
+			m_funds -= *option.building_cost;
+			m_building = option.building;
+		}
+		m_funds -= option.cost * count;
 
-	if (option->type != k_creature_none)
-	{
-		stack = new t_creature(option->type, count);
-		stack->process_new_day(0, false, 0, day);
+		t_counted_ptr<t_creature_stack> stack;
 
-		t_creature_stack& place = (*m_army)[index];
-		t_creature*       creature = place.get_creature();
+		if (option.type != k_creature_none)
+		{
+			stack = new t_creature(option.type, count);
+			stack->process_new_day(0, false, 0, day);
 
-		if (place.can_add(option->type) && creature != 0)
-			creature->add(*stack->get_creature());
+			t_creature_stack& place = (*m_army)[index];
+			t_creature*       creature = place.get_creature();
+
+			if (place.can_add(option.type) && creature != 0)
+				creature->add(*stack->get_creature());
+			else
+			{
+				m_army->swap(stack, index);
+				if (m_other.get() != 0)
+					m_other->add(stack, -1);
+			}
+			option.count -= count;
+			m_hired_creatures[option.type] += count;
+		}
 		else
 		{
+			m_hero = option.hero;
+			stack = m_hero;
+			stack->process_new_day(0, false, 0, day);
 			m_army->swap(stack, index);
 			if (m_other.get() != 0)
 				m_other->add(stack, -1);
 		}
-		option->count -= count;
-		m_hired_creatures[option->type] += count;
+		if (option.count == 0)
+			m_options.erase(iter);
+		else
+			option.total_value = option.value * option.count;
 	}
-	else
-	{
-		m_hero = option->hero;
-		stack = m_hero;
-		stack->process_new_day(0, false, 0, day);
-		m_army->swap(stack, index);
-		if (m_other.get() != 0)
-			m_other->add(stack, -1);
-	}
-	if (option->count == 0)
-		m_options.erase(option);
-	else
-		option->total_value = option->value * option->count;
 }
 
 VA(0x00489560, 0x390)

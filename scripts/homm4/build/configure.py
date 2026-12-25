@@ -103,7 +103,7 @@ def graph(units: list[str]) -> str:
               [object_, record, post_link.VIEW, tables.FUNCTIONS, tables.LINK_ORDER], unit)
     known = [unit for unit in project.sources() if unit in units or is_compiled(unit)]
     stage("model", [model.OUTPUT], [*(claims.CLAIMS / f"{unit}.tsv" for unit in known), post_link.VIEW, tables.FUNCTIONS,
-                                    tables.LINK_ORDER, tables.RUNTIME_MAP, tables.BY_HAND, tables.FOLDS,
+                                    tables.LINK_ORDER, tables.RUNTIME_MAP, tables.BY_HAND, tables.SMARTHEAP, tables.FOLDS,
                                     tables.SYMBOLS / "functions.tsv", tables.SYMBOLS / "data.tsv"])
     for unit in units:
         pair = [normalize.NORMALIZED / side / f"{unit}.obj" for side in ("base", "target")]

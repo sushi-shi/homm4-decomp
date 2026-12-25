@@ -287,22 +287,23 @@ void t_dialog_kingdom_trade::max_clicked(t_button* button)
 	m_scrollbar->set_position(m_maximum);
 }
 
-VA(0x006bebc0, 0x13)
-void t_dialog_kingdom_trade::on_materials_changed()
-{
-	if (is_open())
-		show_material_amount();
-}
-
 void t_dialog_kingdom_trade::close_click(t_button* button)
 {
 	m_modal_result = 0;
 	close();
 }
 
-// Evidence: folded with t_dialog_choose_lord::close_dialog.
+// Evidence: folded with t_dialog_choose_lord::close_dialog. The Mac version has it
+// at this place (0x310e00).
 void t_dialog_kingdom_trade::close_dialog()
 {
 	if (is_open())
 		close_click(0);
+}
+
+VA(0x006bebc0, 0x13)
+void t_dialog_kingdom_trade::on_materials_changed()
+{
+	if (is_open())
+		show_material_amount();
 }

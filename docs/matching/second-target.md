@@ -140,6 +140,7 @@ of October 2002 gives only their size and their calls. The editor is the one pro
 homm4 init --editor-exe FILE                       # once in a checkout: campaign_editor.exe, 4,513,792 bytes
 homm4 second-target --editor map_renderer          # the pairs of config/retail/editor-pairs.tsv, at most 12 units
 homm4 second-target --editor --find map_renderer   # and rows for functions that the table does not have yet
+homm4 second-target --editor --order map_renderer  # which of our functions stand in another place there
 ```
 
 The table has 65 functions of 20 units, and our source gives every byte of them outside of the fields. A pair is only
@@ -160,6 +161,34 @@ Whether 1.0 and 1.1 had the header is open: the four functions tried (`get_flag_
 **What it has shown.** `t_obstacle_brush_layer_map` has its name from the editor's type information, which also says that the map is a
 member of it and not a base. In `on_terrain_changed_helper` one line and one `else` were wrong, although the debug build agreed with the
 old text in the size and in all 80 calls: it does not tell `a - b + c` from `c - b + a`, nor an `else` behind a `return`.
+
+### The order of its functions
+
+The editor compiled 102 units of the game itself ([where they stand](../../config/retail/editor-units.tsv)). LINK keeps an inline
+function or a member of a template from the first object that has it, and the editor has other units in front. So it shows places
+that Complete does not, and with them the order in which a unit read its headers
+([the rules](README.md#where-the-bodies-of-a-template-stand)). `--order` compares: 1,854 of our functions are found, and on 25 December
+2026 three stood elsewhere with us.
+
+The debug map of 2 October 2002 shows an order too, but of a build that expands nothing and eleven weeks earlier. It puts all inline
+functions behind the others, so only two things can be compared:
+
+- **Ordinary functions.** 707 stand in both, with no exception in the same order.
+- **Whole class templates.** Of 392 pairs of neighbours 379 have the same order. The other 13 are members like the destructor of
+  `t_abstract_cache_data`, whose place follows the first user, and the first user is another one when calls are expanded. Our
+  objects have the editor's order in all 13.
+
+So where the map of 2002 proves an order of headers or classes, nothing in the editor speaks against it for Complete. What it settled:
+
+| header or unit | what stands first | who says it |
+|---|---|---|
+| `abstract_adventure_map.h` | the headers of its members in the order of 2002 | both |
+| `adv_object_type` | the constructor of a major subtype, then its `get_subtype_value` | both |
+| `bitmap_group_cache.h` | `t_bitmap_group_cache`, then `t_bitmap_group_cache_data` | both |
+| `creature_traits` | the table of texts, `vector<t_string_pair>`, then the class of a creature's spells | the editor |
+
+A unit in which nothing stands elsewhere is not proven by it: most headers complete no class template, and then every order gives the
+same object.
 
 ## All functions against three programs with `/Gr`
 
@@ -209,11 +238,22 @@ after July 2002, and with the old form our text gives both old games:
 | `t_area_spell::place_spell` 0x717e70, `t_battlefield::launch_missile` 0x56a190 | `k_combat_actor_action_walk` is 13, not 10 |
 
 One thing is open: in `activate_trigger` 1.1 calls `size()` twice in the other order than 1.0 and ours. That is in the library's
-`vector::operator=`, not in a text of ours, and up to 63 declarations in front do not turn it.
+`vector::operator=`, not in a text of ours, and up to 63 declarations in front do not turn it. The constructor of `t_skill_choice_dialog`
+0x84e780 has the same place: 1.1 and the Chinese edition ask for the other order there, 1.0 and Complete for ours. In front of it up to
+40,000 declarations turn nothing in the first two.
 
 The other two, `get_flag_animation` 0x44aa80 and `get_alignment_name` 0x8a8e70, are a tie between two places of the frame that only
 `/Gr` needs. The number of declarations in front of the function decides it: 32 of 64 numbers give the order of the old games for the
 first, 28 for the second. Complete's code is the same with all 64.
+
+The campaign editor has both functions and settles them, since it has `/Gr` too and was made from Complete's own source. Our
+`get_flag_animation` is equal there as it stands; the old games ask for 22 to 53 declarations more in front, the editor for 0 to 21 or
+54 to 63. So the text is right, and the headers in front of it changed. `get_town_type_name`, which has the text of `get_alignment_name`, asks
+for 16 to 51 in the editor, and `get_alignment_name` for 13 to 40 in the old games: here `town_properties` lacks some declarations of
+the original's.
+
+`set_requirements` 0x853f00 and `set_properties` 0x853850 have our code in Complete, in 1.0, in 1.1 and in the editor. Only the Chinese
+edition asks for more names in front, 7, 8 or 32, and it takes the same number for both.
 
 So look in this order:
 

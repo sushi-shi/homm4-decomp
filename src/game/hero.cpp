@@ -975,10 +975,10 @@ int t_hero::get_experience(int level)
 		int count = k_experience_table.size();
 		int last = k_experience_table[count - 1];
 		int difference = last - k_experience_table[count - 2];
-		int step = int(difference * -0.012); // negative, in hundreds
+		int step = int(difference * 0.012);
 
 		step *= 100;
-		k_experience_table.push_back(last - step);
+		k_experience_table.push_back(last + step);
 	}
 	return k_experience_table[level];
 }
@@ -1113,6 +1113,11 @@ static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> c
 // Retail bug: the health is kept in whole percent. A hero who comes out of a combat with less than
 // one percent of the hit points and gains a level there has none left: it is not dead, but takes
 // part in no combat until the next day.
+//
+// Retail bug: only a player who is asked gets the new class here. A hero of the computer keeps the
+// class it began with, whatever it learns, and so goes without the gift of the pair. It gets the
+// class at an altar, a school, a university or a hut, after a script of the map for its army, or
+// when it has passed an army unseen.
 VA(0x0072bca0, 0x700)
 void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventure_frame* frame, t_player* player)
 {
@@ -1428,7 +1433,7 @@ void t_hero::process_new_day(t_player* player, bool creatures_grow, t_creature_a
 	assert(m_nobility_town == 0 || m_nobility_town->is_hero_in_nobility_list(this));
 	if (m_is_dead)
 		return;
-	get_hit_points(); // Dead in retail (never used)
+	int hit_points = get_hit_points(); // Dead in retail (never used)
 	m_wounds = 0;
 	if (player != 0)
 	{
@@ -2321,14 +2326,12 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 				hero = get_default_hero(get_default_biography_id_from_portrait_id(m_portrait_id));
 			initialize(map, hero);
 		}
+		return false;
 	}
-	else
-	{
-		if (pass < 1)
-			return true;
-		if (pass == 1)
-			derandomize(map, player);
-	}
+	if (pass < 1)
+		return true;
+	if (pass == 1)
+		derandomize(map, player);
 	return false;
 }
 
@@ -2338,40 +2341,41 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 VA(0x00731260, 0x36b)
 void t_hero::derandomize(t_adventure_map& map, t_player* player)
 {
-	if (m_portrait_id >= 0)
-		return;
-	if (get_class() == k_hero_class_none)
+	if (m_portrait_id < 0)
 	{
-		if (player != 0)
+		if (get_class() == k_hero_class_none)
 		{
-			t_town_type alignment = player->get_alignment();
-
-			assert(alignment >= 0 && alignment < k_town_type_count);
-
-			std::vector<t_hero_class> classes;
-
-			for (t_hero_class i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
+			if (player != 0)
 			{
-				if (::get_alignment(i) == alignment)
-					classes.push_back(i);
+				t_town_type alignment = player->get_alignment();
+
+				assert(alignment >= 0 && alignment < k_town_type_count);
+
+				std::vector<t_hero_class> classes;
+
+				for (t_hero_class i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
+				{
+					if (::get_alignment(i) == alignment)
+						classes.push_back(i);
+				}
+				assert(!classes.empty());
+				set_class(classes[random(classes.size())]);
 			}
-			assert(!classes.empty());
-			set_class(classes[random(classes.size())]);
+			else
+				set_class(random(k_hero_class_basic_count));
 		}
-		else
-			set_class(random(k_hero_class_basic_count));
-	}
-	if (m_gender == k_gender_unknown)
-		m_gender = t_gender(random(2));
+		if (m_gender == k_gender_unknown)
+			m_gender = t_gender(random(2));
 
-	t_default_hero hero;
-	{
-		std::vector<t_default_hero> heroes;
+		t_default_hero hero;
+		{
+			std::vector<t_default_hero> heroes;
 
-		map.get_unused_heroes(get_class(), is_male()).swap(heroes);
-		hero = heroes[random(heroes.size())];
+			map.get_unused_heroes(get_class(), is_male()).swap(heroes);
+			hero = heroes[random(heroes.size())];
+		}
+		initialize(map, hero);
 	}
-	initialize(map, hero);
 }
 
 VA(0x007315d0, 0x2f7)

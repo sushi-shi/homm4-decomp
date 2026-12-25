@@ -2,6 +2,6 @@
 name	hash	note
 -::t_scaled_bitmap_group_cache_data::do_read(std::streambuf &, t_progress_handler *)	5dba0f9a6bd8	2002 declares result = 0 at the start, put in
 -::t_scaled_bitmap_group_cache_data::t_scaled_bitmap_group_cache_data(const std::string &, double)	a6322a8c6347	equal to 2002
-t_bitmap_group_cache::t_bitmap_group_cache(const std::string &, double)	e831b50df4e6	2002 has a local that nothing uses; compiled with one int more: all 8 calls, left 1 byte, another register
+t_bitmap_group_cache::t_bitmap_group_cache(const std::string &, double)	e831b50df4e6	equal to 2002: the base is made with 0, one push in front of its constructor; no unused local
 t_bitmap_group_cache_data::do_read(std::streambuf &, t_progress_handler *)	34118d42fa7b	equal to 2002
 t_bitmap_group_cache_data::get_prefix() const	509dcf3c111e	equal to 2002

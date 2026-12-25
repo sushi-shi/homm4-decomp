@@ -9,7 +9,8 @@ sizes, too: a variable that is missing or has another length leaves a gap or an 
 bytes to compare, and for what nothing refers to: a section that every object brings along (`.` above, often k_pi) goes into the gap
 between its neighbours, if it fills it to the byte.
 
-    fold        a virtual table has another of several equal functions
+    choice      a virtual table has another of several equal functions
+    order       the same with an adjustor, which LINK merged on one side only
     bit         the mark for a base that a class has twice, in ??_R3. One class of an object has it at most, and which one follows
                 from the addresses of the classes in the compiler, as the order of the type information does
                 (docs/matching/README.md, "What the order of code and data says")
@@ -29,7 +30,6 @@ from __future__ import annotations
 import struct
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
-from collections.abc import Iterator
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import NamedTuple
@@ -37,7 +37,7 @@ from typing import NamedTuple
 from homm4 import model
 from homm4.build import vendor
 from homm4.build.beside import EQUAL, Beside
-from homm4.compile import cc
+from homm4.compare.order import THUNK
 from homm4.core import coff
 
 SECTIONS = (".rdata", ".data", ".bss")
@@ -70,8 +70,8 @@ def round_up(value: int, align: int) -> int:
 
 
 class InOrder:
-    def __init__(self, beside: Beside, folder: Path, objects: Path = cc.BASE):
-        """`folder` is the one of the link, with the response file and the libraries that we make."""
+    def __init__(self, beside: Beside):
+        folder, objects = beside.images.folder, beside.images.objects
         self.beside, self.theirs, self.ours = beside, beside.theirs, beside.ours
         self.units = [Path(line.strip().replace("\\", "/")).stem for line in (folder / "heroes4.rsp").read_text().splitlines()
                       if line.strip().endswith(".obj")]
@@ -79,7 +79,7 @@ class InOrder:
         self.symbols = beside.images.symbols
         self.common: dict[str, Part] = {}
         self.read_libraries(folder)
-        self.parts = self.outermost()
+        self.parts = self.outermost(SECTIONS)
         self.starts = sorted(self.parts)
         self.back: dict[int, set[int]] = defaultdict(set)
         for there, here in beside.known.items():
@@ -89,16 +89,18 @@ class InOrder:
             self.functions[here].add(there)
         self.entries = sorted(self.functions)
         self.moved: dict[int, int] = {}                 # the RVA of a part in ours -> its place in the original
-        self.same: list[tuple[int, int, int]] = []      # what has no name and looks as ours: the RVA in ours, and from where to where there
+        # What has no name and looks as ours: the RVA in ours, and from where to where there. Then import tables in another order.
+        self.same: list[tuple[int, int, int]] = []
+        self.shuffled_tables: list[tuple[int, int, int]] = []
         self.mixed: dict[int, int] = {}                 # a part whose variables have another order there -> where the last one ends
         self.loose: dict[str, list[Part]] = defaultdict(list)
         self.place()
         self.read_objects(objects, folder)
         self.findings: list[Finding] = []
-        self.count: dict[str, Counter] = defaultdict(Counter)
         self.cut = [(part.start, part.end) for parts in vendor.stand_ins().values() for part in parts]
         self.shuffled = self.check_imports()
-        self.check(self.lay())
+        self.rows = self.lay()
+        self.check()
         self.report_left()
 
     def read_libraries(self, folder: Path) -> None:
@@ -125,12 +127,12 @@ class InOrder:
                 size = max(symbol.value, self.common[symbol.name].size if symbol.name in self.common else 0)
                 self.common[symbol.name] = Part(self.public[symbol.name], size, min(LARGEST, 1 << (size - 1).bit_length()), unit)
 
-    def outermost(self) -> dict[int, Part]:
+    def outermost(self, sections: tuple[str, ...]) -> dict[int, Part]:
         """The sections by address. A section that stands inside another one is a part of it, read twice."""
         found: dict[int, Part] = {}
         end = 0
         for rva, (unit, section) in sorted(self.beside.mine.sections.items(), key=lambda item: (item[0], -item[1][1].size)):
-            if section.size and self.where(self.ours, rva) in SECTIONS and rva + section.size > end:
+            if section.size and self.where(self.ours, rva) in sections and rva + section.size > end:
                 found[rva] = Part(rva, section.size, section.align, unit, name=section.name)
                 end = rva + section.size
         return found
@@ -263,19 +265,18 @@ class InOrder:
             ours[at:at + 4] = theirs[at:at + 4]
         return ours == theirs
 
-    def check(self, rows: list[tuple[int, Part]]) -> None:
+    def check(self) -> None:
         inside: dict[str, list[tuple[int, Part]]] = defaultdict(list)
-        for there, part in rows:
+        for there, part in self.rows:
             inside[self.theirs.section_at(there).name].append((there, part))
         for name, laid in inside.items():               # .bss begins on the last page of .data
             theirs, ours = self.theirs.section(name), self.ours.section(name)
             laid = [(theirs.rva, Part(ours.rva, 0, 1, "the start")), *laid, (theirs.end, Part(ours.end, 0, 1, "the end"))]
             for (there, part), (after, next_) in zip(laid, laid[1:]):
-                section = self.where(self.theirs, there)
-                self.count[section]["laid"] += part.size
-                if section != ".bss" and part.here >= 0:
+                if part.here >= 0 and self.where(self.theirs, there) != ".bss":
                     self.compare(there, part)
-                self.between(self.where(self.theirs, there + part.size) or section, there + part.size, after, part, next_)
+                end = there + part.size
+                self.between(self.where(self.theirs, end) or self.where(self.theirs, there), end, after, part, next_)
 
     def check_imports(self) -> set[str]:
         """The DLLs whose functions stand in another order."""
@@ -296,20 +297,14 @@ class InOrder:
         """What stands between two parts there."""
         wanted = round_up(end, next_.align)
         if any(low < after and end < high for low, high in self.cut):
-            self.count[section]["cut out"] += max(0, after - end)
-        elif wanted == after and (section == ".bss" or not any(self.theirs.read(end, after - end))):
-            self.count[section]["filler"] += after - end
-        elif (here := self.as_ours(end, after, part, next_, section)) is not None:
-            self.count[section]["as ours"] += after - end
+            return
+        if wanted == after and (section == ".bss" or not any(self.theirs.read(end, after - end))):
+            return
+        if (here := self.as_ours(end, after, part, next_, section)) is not None:
             self.same.append((here, end, after))
         elif self.shuffled and ".dll" in part.unit.lower() and next_.here - part.here - part.size == after - end:
-            # the address table, or the names behind it
-            ours = self.ours.read(part.here + part.size, after - end)
-            bad = sum(one != other for one, other in zip(self.theirs.read(end, after - end), ours))
-            self.count[section]["different"] += bad
-            self.count[section]["as ours"] += after - end - bad
+            self.shuffled_tables.append((part.here + part.size, end, after))        # the address table, or the names behind it
         else:
-            self.count[section]["gap"] += abs(after - wanted)
             text = f"{self.title(part)}, then {next_.unit} {self.title(next_)}"
             self.findings.append(Finding("gap", end, after - wanted, part.unit, text))
 
@@ -345,7 +340,7 @@ class InOrder:
 
     def compare(self, there: int, part: Part) -> None:
         theirs, ours, bad = self.theirs.read(there, part.size), bytearray(self.ours.read(part.here, part.size)), []
-        section, sites = self.where(self.theirs, there), self.beside.mine.fields(part.here, part.size) or ()
+        sites = self.beside.mine.fields(part.here, part.size) or ()
         bases = self.theirs.base, self.ours.base
         if part.name in IMPORTS:                        # nothing but RVAs, zeros and numbers of functions
             bases, sites = (0, 0), [at for at in range(0, part.size, 4) if any(ours[at:at + 4]) and not ours[at + 3] & 0x80]
@@ -355,22 +350,24 @@ class InOrder:
                 bad.append((at, field, own))
             ours[at:at + 4] = theirs[at:at + 4]
         for at, field, own in bad:
-            cause = "fold" if self.same_function(field, own) else "contents"
+            cause = self.same_function(field, own) or "contents"
             self.findings.append(Finding(cause, there + at, 4, part.unit, f"{self.title(part)}: {field + self.theirs.base:#x} there, "
                                          f"{self.beside.title(own)[:80]} here"))
         wrong = [at for at in range(part.size) if ours[at] != theirs[at]]
-        self.count[section]["different"] += len(wrong) + 4 * len(bad)
         if wrong:
             bit = self.title(part).startswith("??_R3") and wrong == [4] and ours[4] ^ theirs[4] == AMBIGUOUS
             at = wrong[0] & ~3
             self.findings.append(Finding("bit" if bit else "contents", there + wrong[0], len(wrong), part.unit, f"{self.title(part)}: "
                                          f"{theirs[at:at + 12].hex(' ', 4)} there, {ours[at:at + 12].hex(' ', 4)} here"))
 
-    def same_function(self, there: int, here: int) -> bool:
+    def same_function(self, there: int, here: int) -> str | None:
+        """The cause if two functions differ in nothing: LINK merged adjustors, or it kept another one of several."""
         if there not in self.beside.size or not self.ours.in_text(here):
-            return False
+            return None
         equal, fields = self.beside.compare(there, here, self.beside.size[there])
-        return equal > 0 and all(self.beside.verdict(*field) == EQUAL for field in fields)
+        if not equal or any(self.beside.verdict(*field) != EQUAL for field in fields):
+            return None
+        return "order" if THUNK.search(self.beside.title(here)) else "choice"
 
     def title(self, part: Part) -> str:
         """Its first name, which a virtual table has behind the pointer to its type information."""
@@ -379,12 +376,3 @@ class InOrder:
         labels = self.beside.labels
         at = bisect_left(labels, part.here)
         return self.beside.title(labels[at] if at < len(labels) and labels[at] < part.here + part.size else part.here)
-
-    def lines(self) -> Iterator[str]:
-        columns = ("laid", "filler", "as ours", "cut out", "gap", "different")
-        yield f"{'section':<10}" + "".join(f"{column:>12}" for column in columns)
-        for section in SECTIONS:
-            yield f"{section:<10}" + "".join(f"{self.count[section][column]:>12,}" for column in columns)
-        for finding in sorted(self.findings):
-            yield (f"  {finding.cause:<10}" + (f"{finding.there + self.theirs.base:#x}" if finding.there else f"{'-':<8}")
-                   + f"{finding.size:>6} {finding.unit}: {finding.text}")

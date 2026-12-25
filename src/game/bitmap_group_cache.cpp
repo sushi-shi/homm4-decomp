@@ -56,6 +56,7 @@ namespace
 
 VA(0x0058fa40, 0x151)
 t_bitmap_group_cache::t_bitmap_group_cache(std::string const& name, double scale)
+	: t_abstract_cache<t_bitmap_group>(0)
 {
 	if (scale == 1.0)
 		set(new t_bitmap_group_cache_data(name));

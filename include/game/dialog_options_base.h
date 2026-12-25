@@ -21,6 +21,7 @@ class t_dialog_options_base : public t_window
 public:
 	t_dialog_options_base(t_window* parent, t_cached_ptr<t_bitmap_group> bitmaps);
 
+	// Whether the scrollbar was moved, even if it stands where it was: the two numbers have different units.
 	bool sound_volume_changed() const
 	{
 		return m_old_sound_volume != m_sound_volume;
@@ -34,10 +35,12 @@ protected:
 	t_toggle_button* add_checkbox(std::string const& name, t_handler_1<t_button*> handler, bool pressed,
 	                              std::string const& text, t_help_block const* help = 0);
 	void             combat_speed_change(t_scrollbar* scrollbar, int position);
-	// A speed is a percentage, and each step of the scrollbar multiplies it by the square root of two.
+	// A speed is a percentage, and each step of the scrollbar multiplies it by the square root of two. "Linear" is the
+	// percentage here, not the position of the scrollbar.
 	int            convert_speed_from_linear(int speed);
 	int            convert_speed_to_linear(int position);
 	void           create_scrollbars();
+	// Takes every value for a speed. For the volumes set_text_value() replaces the text at once.
 	t_text_window* create_text_with_value(char const* name, std::string text, int value);
 	void           music_change(t_scrollbar* scrollbar, int position);
 	void           set_text_value(t_text_window* window, int value);
@@ -50,8 +53,8 @@ protected:
 	t_text_window*               m_music_text;
 	t_text_window*               m_sound_text;
 	int                          m_old_music_volume; // for "cancel"
-	int                          m_old_sound_volume;
-	int                          m_sound_volume;
+	int                          m_old_sound_volume; // in hundredths of a decibel
+	int                          m_sound_volume;     // the same until the scrollbar moves, then its position, 0 to 100
 };
 
 #endif

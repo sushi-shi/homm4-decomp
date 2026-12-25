@@ -31,8 +31,6 @@
 
 #include "va.h"
 
-extern t_external_string const k_text_resurrect_heroes;
-
 int const k_movement_per_day = 3000; // of a caravan
 
 DATA(0x00ab8978)

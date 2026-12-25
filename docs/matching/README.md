@@ -1,5 +1,7 @@
 # Matching one function
 
+(A function that is exact and may still be written otherwise than the original: [The second target](second-target.md).)
+
 This goes through one function from the machine code to a score of 100%. The function is
 `insert_commas` in the unit `abbreviate_number`, which writes 1234567 as 1,234,567.
 
@@ -508,9 +510,11 @@ in two rows (measured with small sources):
 2. classes with a member function defined outside of the class, together with function templates and the members of
    `std::_Tree`, in the order in which they are asked for.
 
-A static data member defined outside does not move a class to the second row. A `typedef`, a reference or a pointer does not
-complete a class; a member access, `sizeof`, a parameter by value in a definition or an inline function that uses it does. So
-when `homm4 order` says `read order` for a member of a template, first ask where its members are defined.
+In a class of the second row a constructor with its body in the class still stands in the first: `t_cached_ptr` has its
+copy constructor there, and its destructor in the second. A static data member defined outside does not move a class to
+the second row. A `typedef`, a reference or a pointer does not complete a class; a member access, `sizeof`, a parameter
+by value in a definition or an inline function that uses it does. So when `homm4 order` says `read order` for a member
+of a template, first ask where its members are defined.
 
 ## What the order of code and data says
 
@@ -528,6 +532,13 @@ when `homm4 order` says `read order` for a member of a template, first ask where
   defined, and its address does not tell where that is. Its strings and real numbers do: they are written while the source is
   read. Of the 52 static functions that have one of their own, and a caller that has one too, 49 are defined above the caller
   and 3 below it (`army_dialog_base`, `artifact_properties`, `adv_temple`). So do not turn helpers round to stand below their users.
+- **A destructor that the class does not declare** counts as written in the function that first needs it. A static function
+  whose code stands in front of it, behind the same user, is defined above that user: `~t_combat_obstacle_placer` behind
+  `draw_moat`.
+- **An inline function among the instances at the end of a unit**, far behind its first user, is a template: VC6 does not show the
+  arguments of a function template in the name. `greatest_common_divisor` is one.
+- **Two inline functions of a header in the reverse order** name the one that is defined behind its class.
+- **`bitset::test`** in the round of its first user is a call in the source, and in the next round it comes from `operator[]`.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In
   `adventure_frame` `function_2_handler` in front of `function_3_handler` showed that the helpers of the skill cheat are defined
   above `learn_skill_cheat`, although their code stands behind it.

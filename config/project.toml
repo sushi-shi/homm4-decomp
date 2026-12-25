@@ -25,6 +25,17 @@ env = "HOMM4_CHS_EXE"
 option = "--chs-exe"
 image_base = 0x400000
 
+# The same source, linked by the localizer of Taiwan with another compiler: `homm4 second-target`.
+[inputs.cht-3_0]
+name = "Traditional Chinese 3.0 executable"
+optional = true
+path = "build/orig/cht-3.0/heroes4.exe"
+size = 6942720
+sha256 = "22fcfd29774a3d307a29b7f591d75e6fb2868106902d5e0c41a322d8619d2c75"
+env = "HOMM4_CHT_EXE"
+option = "--cht-exe"
+image_base = 0x400000
+
 # --------------------------------------------------------------- toolchain
 # scripts/create-toolchain-release.nix fetches the media and assembles one tree
 # for each compiler. config/units.toml chooses a compiler by its name here.
@@ -71,3 +82,22 @@ probe = 8447
 # The runtime LINK.EXE loads: its qsort decides the order of the imports.
 [toolchain.linker_runtime.files]
 "runtime/MSVCRT.DLL" = "887eb5ce93edb7192ca3e9220f07f9ca0f94db02af5862ebcbdfcb852db99fd1"
+
+# --------------------------------------------------------- second toolchain
+# The compiler of [inputs.cht-3_0]: its Rich header counts 670 C++ objects of build 8168, Visual C++ 6.0 without a service pack.
+# `homm4 second-target` compiles our source with it and compares with that program; no score depends on it, and nothing else reads
+# this table. scripts/create-second-toolchain.nix lays these files over the msvc6-sp3 tree of [toolchain]: the headers of both are
+# the same, apart from DirectX. CL.EXE is the same file in both.
+#     nix build .#second-toolchain -o build/second-target/toolchain
+# archive.org takes the single files out of the disc image (item 1998-10-01-visual-studio-6.0-enterprise-edition-disc-1).
+# Item 2000-01-01-visual-studio-6.0-enterprise-edition-disc-1 has build 8141, which was before the release.
+[second_toolchain]
+name = "msvc6-rtm"
+probe = 8168
+headers = "msvc6-sp3"
+folder = "https://archive.org/download/1998-10-01-visual-studio-6.0-enterprise-edition-disc-1/VSE600EUN1.ISO/VC98%2FBIN%2F"
+
+[second_toolchain.files]
+"C1.DLL" = "ee14a2603a1339f95db2e396751f7e51b50e421731229fb2416a01f974689d80"
+"C1XX.DLL" = "4095e9e8de5ac4b13dbfe310abb8de711475b1a92c5f94375919947937f3237e"
+"C2.DLL" = "45187b0b6288240f73272a7c61e6329c50048a76e57db3bb87b6f0229e09e27d"

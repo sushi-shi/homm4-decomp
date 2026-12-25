@@ -53,7 +53,7 @@ void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point c
 	t_level_map_point_2d_list points;
 	std::vector<std::string>  names;
 	int                       i;
-	int                       selected = -1;
+	int                       selected = 0;
 
 	if (exits.empty())
 	{
@@ -69,7 +69,7 @@ void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point c
 	t_counted_ptr<t_dialog_teleporter_entrance> dialog;
 
 	dialog = new t_dialog_teleporter_entrance(frame);
-	dialog->init_dialog(points, names, 0, get_text("Name"), get_text("Initial"));
+	dialog->init_dialog(points, names, selected, get_text("Name"), get_text("Initial"));
 
 	t_sound_cache music = get_music_playing();
 

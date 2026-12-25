@@ -65,6 +65,9 @@ class t_creature_toggle_window : public t_creature_select_window
 {
 public:
 	t_creature_toggle_window(t_screen_point point, t_window* parent);
+
+protected:
+	void button_click(t_button* button, t_creature_stack* creature);
 };
 
 #endif

@@ -17,7 +17,7 @@
 #include "army_dialog_base.h"
 #include "army_info_window.h"
 #include "artifact_effect_visitor.h"
-#include "artifact_prop.h"
+#include "artifact_props.h"
 #include "basic_dialog.h"
 #include "battlefield_preset_map_cache.h"
 #include "battlefield_terrain_map.h"

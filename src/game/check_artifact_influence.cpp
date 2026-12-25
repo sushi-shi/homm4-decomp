@@ -4,8 +4,8 @@
 
 #include "artifact.h"
 #include "artifact_effect_visitor.h"
-#include "artifact_prop.h"
 #include "artifact_prop_ability.h"
+#include "artifact_props.h"
 #include "attack.h"
 #include "battlefield.h"
 #include "can_cast.h"

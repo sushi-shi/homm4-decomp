@@ -7,6 +7,7 @@
 #include <streambuf>
 
 #include "actor_model_definition.h"
+#include "battlefield_size.h"
 #include "combat_actor_action.h"
 #include "map_point_3d.h"
 #include "resource_traits.h"

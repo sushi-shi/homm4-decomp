@@ -5,6 +5,7 @@
 #define ADV_ACTOR_MODEL_H
 
 #include "actor_model.h"
+#include "actor_sequence.h"
 #include "adv_actor_model_definition.h"
 #include "footprint.h"
 #include "map_point_2d.h"

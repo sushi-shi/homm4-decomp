@@ -590,6 +590,17 @@ void t_main_menu::t_item::set_visible(bool is_visible)
 		m_text->set_visible(is_visible);
 }
 
+// Dead in retail (never called): does what a click on the button does. Only t_main_menu::click,
+// which is dead as well, calls it.
+//
+// Evidence: size and calls are those of the debug build. A class t_menu_animation there takes the
+// mouse button and has the length of a call of t_main_menu::click; the game has no such class.
+void t_main_menu::t_item::click()
+{
+	if (m_button != 0)
+		m_button->get_click_handler()(m_button);
+}
+
 void t_main_menu::t_item::lock(bool is_locked)
 {
 	m_is_locked = is_locked;
@@ -717,6 +728,18 @@ void t_main_menu::select(int index)
 {
 	for (int i = 0; i < k_item_count; i++)
 		m_items[i].set_selected(i == index);
+}
+
+// Dead in retail (never called): clicks a line of the menu.
+//
+// Evidence: size and calls are those of the debug build, with an assert behind the negative numbers.
+// Chosen for the match, not proven: what it asserts. `index == -1` has the same length.
+void t_main_menu::click(int index)
+{
+	if (index >= 0)
+		m_items[index].click();
+	else
+		assert(false);
 }
 
 VA(0x0076d9b0, 0x252)

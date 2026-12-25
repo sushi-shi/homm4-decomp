@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_timed_callback::on_idle()	631eeff36ee9	names2	calls stop(), whose two lines stood here in place; the game's bytes stay
+t_timed_callback::start(unsigned long, t_handler)	42a382566ac8	names2	new in Complete, read without 2002
+t_timed_callback::stop()	20caeb256bcd	names2	new in Complete, read without 2002
+t_timed_callback::t_timed_callback()	b4f911769096	names2	new in Complete, read without 2002

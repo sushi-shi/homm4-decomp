@@ -15,7 +15,7 @@ static int const k_step = 20;
 
 t_clickable_text::t_clickable_text(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
                                    t_pixel_24 const& color)
-	: t_text_window(font, rect, parent, text, color, false, false), m_click_handler(0)
+	: t_text_window(font, rect, parent, text, color), m_click_handler(0)
 {
 }
 
@@ -36,11 +36,11 @@ VA(0x00839ff0, 0x129)
 t_scroll_window::~t_scroll_window()
 {
 	if (m_background != 0)
-		m_background->close(true);
+		m_background->close();
 	if (m_text_window != 0)
-		m_text_window->close(true);
+		m_text_window->close();
 	if (m_right_end != 0)
-		m_right_end->close(true);
+		m_right_end->close();
 }
 
 VA(0x0083a140, 0x14d)
@@ -80,11 +80,11 @@ void t_scroll_window::init(t_screen_point const& point, t_window* parent, int cl
 	rect = m_bitmaps->find("text")->get_rect() - origin;
 	m_text_window = new t_clickable_text(get_font(rect.height() / 2), rect, m_background, "", t_pixel_24(0, 0, 0));
 	m_text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_text_window->set_center_horizontal(true);
+	m_text_window->set_center_horizontal();
 
 	t_bitmap_layer const* right_end = m_bitmaps->find("right");
 
-	m_right_end = new t_bitmap_layer_window(right_end, point, parent, true);
+	m_right_end = new t_bitmap_layer_window(right_end, point, parent);
 	m_right_end->move_to_front();
 }
 
@@ -133,7 +133,8 @@ void t_scroll_window::on_idle()
 	paint_windows();
 }
 
-// Evidence: this function and the next are folded with the ordinary ones at 0x0040f600, so none is an inline function.
+// Evidence: this function and the next are folded with the ordinary ones at 0x0040f600, so
+// none is an inline function.
 void t_scroll_window::on_closed()
 {
 }

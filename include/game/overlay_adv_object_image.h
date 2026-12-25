@@ -1,5 +1,6 @@
-// The picture of an object that stands on the ground. It is cut into columns as wide as half a tile. Each has a depth of
-// its own, so that an actor can stand in front of one end of a wall and behind the other.
+// The picture of an object that stands on the ground. It is cut into columns as wide as half
+// a tile. Each has a depth of its own, so that an actor can stand in front of one end of a
+// wall and behind the other.
 #ifndef OVERLAY_ADV_OBJECT_IMAGE_H
 #define OVERLAY_ADV_OBJECT_IMAGE_H
 
@@ -154,7 +155,8 @@ template <class t_base, class t_image, class t_subimage> class t_overlay_adv_obj
 	                                             t_overlay_adv_object_subimage>;
 
 public:
-	// This compiler takes no type of the base in the result of a function that is defined outside of the class.
+	// This compiler takes no type of the base in the result of a function that is
+	// defined outside of the class.
 	typedef typename t_base::t_abstract_subimage t_abstract_subimage;
 
 	t_overlay_adv_object_image_base(t_image const& image);

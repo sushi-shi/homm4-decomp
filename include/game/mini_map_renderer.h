@@ -1,7 +1,8 @@
-// Draws a small picture of one level of the adventure map into a buffer that its client owns, with a frame around the part
-// that the big view shows.
+// Draws a small picture of one level of the adventure map into a buffer that its client owns, with
+// a frame around the part that the big view shows.
 //
-// Evidence: the debug map has the names. The order of the virtual functions is that of the tables in the executable.
+// Evidence: the debug map has the names. The order of the virtual functions is that of the
+// tables in the executable.
 #ifndef MINI_MAP_RENDERER_H
 #define MINI_MAP_RENDERER_H
 

@@ -34,7 +34,8 @@ private:
 	IDirectDrawSurface7* m_surface; // 0 if Direct Draw made none
 };
 
-// Lets the upper left part of a surface be drawn on like a bitmap. The surface is locked for as long.
+// Lets the upper left part of a surface be drawn on like a bitmap. The surface
+// is locked for as long.
 class t_surface_adaptor_16 : public t_abstract_bitmap<unsigned short>
 {
 public:

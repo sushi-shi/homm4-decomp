@@ -1,4 +1,5 @@
-// What stands in front of the maps of a campaign file. A single map is a campaign file too, with one scenario.
+// What stands in front of the maps of a campaign file. A single map is a campaign
+// file too, with one scenario.
 #ifndef CAMPAIGN_FILE_HEADER_H
 #define CAMPAIGN_FILE_HEADER_H
 
@@ -31,8 +32,8 @@ public:
 	virtual void visit(t_single_scenario_campaign_file_header const& header);
 };
 
-// Evidence: the functions stand in the table of virtual functions in the order of the alphabet. The four about other
-// campaigns and the choice of a position are not in the debug build of 2002.
+// Evidence: the functions stand in the table of virtual functions in the order of the alphabet. The
+// four about other campaigns and the choice of a position are not in the debug build.
 class t_campaign_file_header : public t_counted_object, private t_uncopyable
 {
 public:

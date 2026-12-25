@@ -13,7 +13,8 @@ void t_button_group::add(t_toggle_button* button)
 	m_buttons.push_back(button);
 }
 
-// Releases the other buttons, then calls the handler that the button had before it was in the group.
+// Releases the other buttons, then calls the handler that the button had before
+// it was in the group.
 VA(0x005a2af0, 0x94)
 void t_button_group::clicked(t_button* button, t_handler_1<t_button*> handler)
 {

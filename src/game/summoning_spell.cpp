@@ -135,7 +135,7 @@ bool t_summoning_spell::begin_casting()
 {
 	t_combat_creature* caster = get_caster();
 	t_creature_type    type = get_summoned_creature(m_spell);
-	int                number = caster->get_spell_power(m_spell, -1);
+	int                number = caster->get_spell_power(m_spell);
 	t_battlefield&     battlefield = m_battlefield;
 
 	assert(type != k_creature_none);
@@ -164,9 +164,9 @@ bool t_summoning_spell::begin_casting()
 			m_battlefield.get_combat_window()->net_send_skip_creature_id();
 			if (!m_battlefield.is_computer_controlled(defender) && !m_battlefield.get_combat_window()->is_remote(defender))
 			{
-				std::string text = replace_keywords(k_text_no_room, "%creatures", stack->get_name(false, -1));
+				std::string text = replace_keywords(k_text_no_room, "%creatures", stack->get_name(false));
 
-				ok_dialog(text, false, "", false);
+				ok_dialog(text, false);
 			}
 			return false;
 		}
@@ -194,7 +194,7 @@ void t_summoning_spell::execute(t_combat_creature& caster)
 		m_creature->fade_in(message);
 	}
 	else
-		m_creature->resurrect(caster.get_spell_power(m_spell, -1) * m_creature->get_hit_points(), true);
+		m_creature->resurrect(caster.get_spell_power(m_spell) * m_creature->get_hit_points(), true);
 	play_sound();
 }
 
@@ -267,7 +267,7 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 	t_action_list      list;
 	t_combat_creature* caster = get_caster();
 	t_creature_type    type = get_summoned_creature(m_spell);
-	int                number = caster->get_spell_power(m_spell, -1);
+	int                number = caster->get_spell_power(m_spell);
 	t_battlefield&     battlefield = m_battlefield;
 
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
@@ -342,7 +342,7 @@ VA(0x0087ccb0, 0x2f4)
 double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 {
 	t_combat_creature* caster = get_caster();
-	int                power = caster->get_spell_power(m_spell, -1);
+	int                power = caster->get_spell_power(m_spell);
 	t_battlefield&     battlefield = m_battlefield;
 
 	if (target.get_hero() != 0)
@@ -372,7 +372,7 @@ double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 VA(0x0087cfb0, 0x91)
 double t_summon_phantom::get_cancel_weight(t_combat_creature const& target) const
 {
-	double value = target.get_ai_value(target.get_total_hits(false, k_spell_none));
+	double value = target.get_ai_value(target.get_total_hits());
 
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;

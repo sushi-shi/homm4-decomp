@@ -1,7 +1,7 @@
 // The row that shows how much of each material a player owns.
 //
-// Evidence: only the declaration, from the four functions of the unit (0x0078fda0) and the constructor of the window that
-// buys buildings (0x005a5d60).
+// Evidence: only the declaration, from the four functions of the unit (0x0078fda0) and the
+// constructor of the window that buys buildings (0x005a5d60).
 #ifndef MATERIAL_DISPLAY_H
 #define MATERIAL_DISPLAY_H
 
@@ -27,7 +27,8 @@ public:
 		m_visible_materials.set();
 	}
 
-	// The layers have the names of the materials, those of the places for the numbers end in "_number".
+	// The layers have the names of the materials, those of the places for the
+	// numbers end in "_number".
 	void init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* player, t_screen_point origin, t_window* parent);
 	void set_material_visible(t_material material, bool visible);
 	void set_player(t_player* player) // shown at the next update

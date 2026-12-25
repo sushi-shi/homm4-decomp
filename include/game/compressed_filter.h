@@ -1,5 +1,5 @@
-// Stream buffers that compress what is written to another one, and expand what is read from it. The compressed
-// form is that of a .gz file.
+// Stream buffers that compress what is written to another one, and expand what is read from it. The
+// compressed form is that of a .gz file.
 #ifndef COMPRESSED_FILTER_H
 #define COMPRESSED_FILTER_H
 

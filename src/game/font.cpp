@@ -208,7 +208,8 @@ bool t_font::read(std::streambuf& stream)
 {
 	int version = get<unsigned short>(stream);
 
-	// The old fonts have no number of the version: they begin with the first character and the height.
+	// The old fonts have no number of the version: they begin with the first
+	// character and the height.
 	if (version >= 0x100)
 	{
 		m_first_character = version & 0xff;
@@ -224,7 +225,8 @@ bool t_font::read(std::streambuf& stream)
 	m_base_line = stream.sbumpc();
 	m_character_count = stream.sbumpc();
 
-	// Retail bug: this frees an array as if it were one object. The game reads each font once, so that it never gets here.
+	// Retail bug: this frees an array as if it were one object. The game reads each font once, so
+	// that it never gets here.
 	if (m_characters != 0)
 		delete m_characters;
 	m_characters = new t_font_bitmap[m_character_count];
@@ -268,7 +270,7 @@ int t_font::wrap_text(t_string_vector& result, char const* text, int width) cons
 	t_font_bitmap const* character;
 
 	result.clear();
-	assert(width > 0); // the build of 2002 has an assertion here; its condition is ours
+	assert(width > 0); // the debug build has an assertion here; its condition is ours
 	while (*text != 0)
 	{
 		word = "";
@@ -390,7 +392,7 @@ int t_font::wrap_text(t_string_vector& result, char const* text, int width, int 
 {
 	int longest = longest_word_length(text);
 
-	assert(width > 0); // the build of 2002 has an assertion here; its condition is ours
+	assert(width > 0); // the debug build has an assertion here; its condition is ours
 
 	if (max_width < 0)
 		max_width = 0;

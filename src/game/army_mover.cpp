@@ -440,10 +440,11 @@ void t_army_mover::finish_path()
 		paint_windows();
 		if (m_has_trigger)
 		{
-#line 531
-			// Evidence: 2002 tests a bool of the first 0x80 bytes here; that it is this one is our reading.
+			// Evidence: the debug build tests a bool of the first 0x80 bytes here; that it is
+			// this one is our reading.
 			assert(!m_leaves_boat);
 
+#line 531
 			PROFILE_BLOCK("Activate trigger");
 
 			trigger_event();
@@ -756,10 +757,10 @@ void t_army_mover::report_stealth()
 			text = replacer(k_stealth_singular);
 		else
 			text = replacer(k_stealth_plural);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
-		dialog->open(false);
-		dialog->run_modal(false);
+		dialog->open();
+		dialog->run_modal();
 	}
 	m_army->check_hero_levels(true);
 	m_stealth_experience.clear();
@@ -905,10 +906,11 @@ void t_enemy_army_mover::mark_eluded_armies()
 {
 }
 
-// The army turns to the southwest or the southeast, whichever needs fewer steps of an eighth of a turn.
+// The army turns to the southwest or the southeast, whichever needs fewer steps
+// of an eighth of a turn.
 //
-// Retail bug: beyond half a turn the number is 4 - n where 8 - n is meant. It is negative, so an army that looks to the
-// southeast is turned to the southwest.
+// Retail bug: beyond half a turn the number is 4 - n where 8 - n is meant. It is negative, so an
+// army that looks to the southeast is turned to the southwest.
 VA(0x00547230, 0x90)
 void t_enemy_army_mover::on_end()
 {

@@ -341,8 +341,8 @@ std::vector<t_skill> const& get_starting_skills(t_hero_class hero_class)
 	return k_class_properties[hero_class].skills;
 }
 
-// Evidence: one instruction of the copied string has base and index the other way round, here and in
-// get_class_description. The debug build has the same shape as ours.
+// Evidence: one instruction of the copied string has base and index the other way round, here and
+// in get_class_description. The debug build has the same shape as ours.
 VA(0x00737750, 0x1da)
 std::string get_class_name(t_hero_class hero_class)
 {

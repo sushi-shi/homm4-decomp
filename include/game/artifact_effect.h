@@ -1,7 +1,8 @@
 // The effects of artifacts: one object for each thing that an artifact does.
 //
-// An effect says what kind it is, whom it serves and how strong it is. Kinds that need to know more have a class of
-// their own. A visitor goes through the effects of a hero and gets each one by its class.
+// An effect says what kind it is, whom it serves and how strong it is. Kinds that need to
+// know more have a class of their own. A visitor goes through the effects of a hero and
+// gets each one by its class.
 #ifndef ARTIFACT_EFFECT_H
 #define ARTIFACT_EFFECT_H
 

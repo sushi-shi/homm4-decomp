@@ -1,4 +1,5 @@
-// Artifacts that lie on the adventure map, and the objects of a map that become one when they are placed.
+// Artifacts that lie on the adventure map, and the objects of a map that become
+// one when they are placed.
 //
 // Evidence: the debug map has the class.
 #ifndef ADV_ARTIFACT_H

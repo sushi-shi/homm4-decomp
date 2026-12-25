@@ -38,8 +38,8 @@ bool t_script_adjust_hero_attribute::read_from_map(std::streambuf& stream, int v
 	return true;
 }
 
-// Retail bug: a saved game has the adjustment a second time, as one byte, and that one counts. So what is
-// more than 127 or less than -128 comes back wrong.
+// Retail bug: a saved game has the adjustment a second time, as one byte, and that one counts. So
+// what is more than 127 or less than -128 comes back wrong.
 VA(0x0081dba0, 0xe4)
 bool t_script_adjust_hero_attribute::read(std::streambuf& stream, int version)
 {

@@ -1,8 +1,8 @@
-// The names and the properties of all obstacles of the battlefields, in one file. So the game can choose
-// obstacles without a look into the file of each one.
+// The names and the properties of all obstacles of the battlefields, in one file. So the game can
+// choose obstacles without a look into the file of each one.
 //
-// Evidence: the debug map has the names of the classes, the functions and the constants. The names of the
-// members are ours.
+// Evidence: the debug map has the names of the classes, the functions and the constants. The names
+// of the members are ours.
 #ifndef COMBAT_HEADER_TABLE_H
 #define COMBAT_HEADER_TABLE_H
 

@@ -1,5 +1,5 @@
-// What a hero has learned at a university: the skill for each of the four places, no mastery where it has learned
-// nothing.
+// What a hero has learned at a university: the skill for each of the four places, no mastery
+// where it has learned nothing.
 //
 // Evidence: the size and the four skills come from t_hero::read(); the debug map has the names.
 #ifndef UNIVERSITY_DIPLOMA_H

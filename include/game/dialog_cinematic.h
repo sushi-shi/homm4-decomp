@@ -1,4 +1,5 @@
-// The window for the films before and after a campaign: a frame, the film in it, and a text that moves below.
+// The window for the films before and after a campaign: a frame, the film in it, and
+// a text that moves below.
 #ifndef DIALOG_CINEMATIC_H
 #define DIALOG_CINEMATIC_H
 

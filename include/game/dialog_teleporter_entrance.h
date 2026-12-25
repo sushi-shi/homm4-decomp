@@ -1,7 +1,7 @@
 // Lets the player choose the exit of a teleporter on small maps. Three exits are seen at a time.
 //
-// Evidence: the debug map has the names of the functions. In the debug build init_dialog has the frame of the adventure
-// screen as another first argument.
+// Evidence: the debug map has the names of the functions. In the debug build init_dialog has the
+// frame of the adventure screen as another first argument.
 #ifndef DIALOG_TELEPORTER_ENTRANCE_H
 #define DIALOG_TELEPORTER_ENTRANCE_H
 
@@ -44,7 +44,8 @@ protected:
 	void         ok_click(t_button* button);
 	void         show_exits(int first);
 
-	// Of each exit there is a level, a name and a place on the map; of each map there are the windows.
+	// Of each exit there is a level, a name and a place on the map; of each map
+	// there are the windows.
 	t_cached_ptr<t_bitmap_group>           m_bitmaps;
 	std::vector<int>                       m_levels;
 	t_bitmap_layer*                        m_marker_layer;
@@ -52,7 +53,7 @@ protected:
 	std::vector<t_text_window*>            m_name_windows;
 	std::vector<t_screen_point>            m_frame_positions; // where the frame goes when the map is chosen
 	std::vector<t_button*>                 m_buttons;
-	int                                    m_unknown_128; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                                    m_unknown_128; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_bitmap_layer*                        m_frame_layer;
 	t_window*                              m_frame_window; // around the chosen map
 	std::vector<t_mini_map_marker_window*> m_maps;

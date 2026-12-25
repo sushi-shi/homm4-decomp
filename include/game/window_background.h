@@ -14,7 +14,8 @@ public:
 	t_window_background(t_cached_ptr<t_dialog_box_bitmaps> const& bitmaps, t_window* parent);
 	t_window_background(t_cached_ptr<t_dialog_box_bitmaps> const& bitmaps, t_screen_rect const& rect, t_window* parent);
 
-	// The button closes the window with that result. Escape presses the button with the result 0 and enter the one with 1.
+	// The button closes the window with that result. Escape presses the button with the result 0
+	// and enter the one with 1.
 	void add_close_button(t_button* button, int result);
 	void close_click(t_button* button);
 	void close_click_result(t_button* button, int result);

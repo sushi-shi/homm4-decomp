@@ -449,9 +449,10 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 {
 	t_battlefield&                         battlefield = target.get_battlefield();
 	double                                 weight = 0.0;
-	int                                    hits = target.get_total_hits(false, k_spell_none);
+	int                                    hits = target.get_total_hits();
 
-	assert(hits > 0); // Evidence: 2002 has an assert on this number here; the condition is our reading.
+	// Evidence: the debug build has an assert on this number here; the condition is our reading.
+	assert(hits > 0);
 
 	t_combat_creature_list const&          creatures = battlefield.get_data_cache().get_creature_interferes_with_list(target);
 	t_combat_creature_list::const_iterator iter;
@@ -469,7 +470,7 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 			t_combat_creature const* other_creature = *other;
 
 			if (other_creature != &target)
-				remaining += other_creature->get_total_hits(false, k_spell_none);
+				remaining += other_creature->get_total_hits();
 		}
 
 		int total = remaining + hits;
@@ -582,7 +583,7 @@ bool ai_check_retreat(t_battlefield& battlefield)
 				{
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_no_retreat);
 
-					get_network_manager()->send(window->get_remote_opponent_player_id(), message, false, true);
+					get_network_manager()->send(window->get_remote_opponent_player_id(), message);
 				}
 			}
 			return result;

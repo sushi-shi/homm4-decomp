@@ -61,7 +61,7 @@ void cast_and_mirror(t_combat_creature* caster, t_combat_creature* target, t_spe
 	t_combat_action_message message(*caster, text, k_combat_action_message_priority_2);
 	bool                    is_mirrored = target->has_magic_mirror();
 	t_battlefield&          battlefield = caster->get_battlefield();
-	int                     power = caster->get_spell_power(spell, -1);
+	int                     power = caster->get_spell_power(spell);
 
 	if (battlefield.cast_spell(*caster, *target, spell, message, power) && is_mirrored && caster->get_number() > 0
 	    && can_affect(spell, *caster))

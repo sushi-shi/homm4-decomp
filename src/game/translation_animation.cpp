@@ -34,8 +34,8 @@ void t_translation_animation::on_idle()
 	m_battlefield.move_object(m_creature, position);
 	if (--m_steps_left <= 0)
 	{
-		// Evidence: the build of October 2002 has an assert here that asks t_attackable_object of the creature one thing; what it
-		// asks is ours.
+		// Evidence: the debug build has an assert here that asks t_attackable_object of the
+		// creature one thing; what it asks is ours.
 		assert(!m_creature.is_in_tower());
 		if (m_battlefield.get_tower(m_creature.get_cell_position(), m_creature.get_footprint()) != 0)
 			m_creature.place_in_tower();

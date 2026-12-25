@@ -1,8 +1,9 @@
 // What the computer player remembers of an army during its turn.
 //
-// Evidence: the constructor (inline in 0x0063f3c0), start_turn (inline in 0x00642380) and the assignment (inline in
-// 0x006424b0) have the members. The debug build has the names of the functions; which of the three flags is which, and
-// what the members called unknown are, is not known.
+// Evidence: the constructor (inline in 0x0063f3c0), start_turn (inline in 0x00642380) and
+// the assignment (inline in 0x006424b0) have the members. The debug build has the names
+// of the functions; which of the three flags is which, and what the members called
+// unknown are, is not known.
 #ifndef AI_ARMY_DATA_CACHE_H
 #define AI_ARMY_DATA_CACHE_H
 
@@ -108,7 +109,7 @@ private:
 	bool               m_has_moved_once;
 	t_town*            m_nearest_town;
 	int                m_nearest_town_distance;
-	bool               m_unknown_18; // Dead in retail (never read): always false; neither 2002 nor Complete names it
+	bool               m_unknown_18; // Dead in retail (never read): always false; neither the debug build nor Complete names it
 	t_adv_map_point    m_target;
 	int                m_target_move_cost;
 	float              m_target_value;

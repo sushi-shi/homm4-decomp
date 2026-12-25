@@ -1,4 +1,5 @@
-// What the game knows about each artifact: its texts, its picture, its price and where a hero wears it.
+// What the game knows about each artifact: its texts, its picture, its price and
+// where a hero wears it.
 #ifndef ARTIFACT_PROPERTIES_H
 #define ARTIFACT_PROPERTIES_H
 

@@ -1,5 +1,5 @@
-// A temple gives morale until the next combat: most to the creatures of its own alignment, less to those of the two that
-// are next to it.
+// A temple gives morale until the next combat: most to the creatures of its own alignment, less to
+// those of the two that are next to it.
 //
 // Evidence: the debug map has the class.
 #ifndef ADV_TEMPLE_H

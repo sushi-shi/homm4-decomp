@@ -13,8 +13,8 @@ namespace
 {
 	// How long a new model is shown longer than any other change.
 	//
-	// Evidence: the game reads m_has_new_model in execute_event and does the same with either value, so this is 0. The name is
-	// ours.
+	// Evidence: the game reads m_has_new_model in execute_event and does the same with either
+	// value, so this is 0. The name is ours.
 	int const k_new_model_duration = 0;
 }
 

@@ -49,12 +49,14 @@ static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned 
 	}
 }
 
-// Lays a shade over the cells of the map: draws them into a mask, and makes a layer of the rows of it that are not empty.
+// Lays a shade over the cells of the map: draws them into a mask, and makes a layer of the rows
+// of it that are not empty.
 //
-// Evidence: 94.7 %. The four edges are members of one rectangle: only then do the temporaries of the left and the right edge end
-// with their blocks, and the frame has the size and the places of the original, in Complete and in the Chinese program alike.
-// One exchange of registers is left, from the array of the data on: the original keeps no 0 in EBX through the loop over the
-// rows, so EBX holds row.left there and EDI the pointer of the data up to the return.
+// Evidence: 94.7 %. The four edges are members of one rectangle: only then do the temporaries of
+// the left and the right edge end with their blocks, and the frame has the size and the places of
+// the original, in Complete and in the Chinese edition alike. One exchange of registers is left,
+// from the array of the data on: the original keeps no 0 in EBX through the loop over the rows, so
+// EBX holds row.left there and EDI the pointer of the data up to the return.
 VA(0x005e7ad0, 0xa5d)
 void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battlefield& battlefield)
 {
@@ -141,7 +143,8 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 	int                           row_count = 0;
 	int                           offset = 0;
 
-	// Each row begins with its first pixel and ends with its last one. The empty rows above and below are not needed.
+	// Each row begins with its first pixel and ends with its last one. The empty rows above
+	// and below are not needed.
 	for (int y = 0; y < height; y++)
 	{
 		t_bitmap_row& row = rows[row_count];

@@ -30,7 +30,7 @@ private:
 }; // SIZE(t_script_conditional_action, 0x14)
 
 template <>
-class t_script_action<k_script_conditional_action> : public t_script_action_base<k_script_conditional_action, t_script_conditional_action>
+class t_script_action<k_script_conditional> : public t_script_action_base<k_script_conditional, t_script_conditional_action>
 {
 };
 

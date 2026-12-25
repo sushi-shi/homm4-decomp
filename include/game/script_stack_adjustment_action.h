@@ -33,7 +33,7 @@ inline void t_script_stack_adjustment_action<t_number>::execute(
 	t_script_context_hero const&                      context,
 	t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (get_target() == k_script_stack_target_hero)
+	if (get_target() == k_script_stack_target_this)
 	{
 		make_adjustment(context.hero, execution);
 		return;

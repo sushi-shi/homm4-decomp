@@ -272,8 +272,6 @@ class Leads:
                 elif known and (some := sorted(one for one in reach.inside if one in ours.source().functions and one != known
                                                and pairs.method(one) == pairs.method(known) and _scope(one) == _scope(known))):
                     reason = ("ours calls another overload or instance of it: a hint at a type", *some[:3])
-                    if ONE_VALUE.match(known):
-                        state, reason = UNTOLD, ("the Mac has one `get` and `put` for types of the same size; ours", *some[:3])
                 elif outer := self.through(name, [known] if known else likely.get(helper, ())):
                     reason = ("ours reaches it only through a function of another unit; an inline one?", outer)
                 elif not known and (some := self.plausible(helper, offered[helper])):

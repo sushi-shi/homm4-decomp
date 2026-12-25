@@ -33,6 +33,9 @@ the reason. Else the row says `version may differ` and stands at the end.
 The Mac has the other byte order. Where Windows writes a whole array with one `write(stream, &m_funds, sizeof(m_funds))`, the Mac needs
 `put` for each number. Network, sound and window code calls the Mac's system. Such rows are `cannot be told`, with that reason.
 
+Two more reasons are hints of another kind. "Another overload or instance" can mean that a type of ours is wrong. "Only through a function
+of another unit" means that ours does call it, but in a function that Visual C++ cannot copy there: perhaps an inline one of a header.
+
 ## Who decides
 
 Complete's own code first; then 2002, which copied nothing: one call at that place, or the inner ones; the Mac last. A function that has
@@ -63,5 +66,6 @@ The second line is a helper of ours that CodeWarrior copied, the third a call fo
 The Mac program has no names. `config/retail/mac-pairs.tsv` says which of its functions is which of ours, and `how` keeps the reason:
 the virtual tables of the same type (`table`), the order in the file with texts, numbers and calls (`unit`), the calls around it in
 functions that are known (`calls`), or somebody who read both (`read`). `homm4 mac pairs --write` remakes the table and keeps the rows
-`read`. A pair can be wrong: held back, 130 of 131 came out as the virtual tables have them. So look at `homm4 mac calls` first; if the
-rest of the function does not agree, the pair is the finding.
+`read`. A pair can be wrong. With 624 of the `table` pairs held back, the other steps found 191 of these functions again, 186 of them
+rightly; so about one in thirty of the `unit` and `calls` pairs may be wrong. Look at `homm4 mac calls` first; if the rest of the
+function does not agree, the pair is the finding.

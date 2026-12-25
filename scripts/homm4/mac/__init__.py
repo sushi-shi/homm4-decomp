@@ -36,6 +36,8 @@ copied nothing (`homm4 sema inlines`, `homm4 sema shape`), and the Mac last. Wha
     2002            what the debug build has at that place: the function is not in 2002; or so many calls where ours has so many, and so
                     many bytes more. It copied nothing, so a call that we lack makes its number larger; such rows and those that it
                     cannot judge come first. A place that is equal has no row
+    reason          why it cannot be told; or what else the call can hint at: a type of ours (another overload or instance is called), or
+                    a function that is inline in the original (ours reaches the call only through a function of another unit)
     same            the other calls and the texts of both functions agree
     us-2.2          1.000: Complete still has the code of 2.2
 

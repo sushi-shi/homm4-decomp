@@ -8392,4 +8392,5 @@ mac	rva	name	how
 0x1c5970	0x1a29a0	?add@t_button_group@@QAEXPAVt_toggle_button@@@Z	read
 0x56c7c0	0xf0f00	?get@@YAHAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
 0x56c830	0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABH@Z	read
-0xe22f0	0x6d240	?test@?$bitset@$0LM@@std@@QBE_NI@Z	read
+0x2b3f0	0x6d240	?test@?$bitset@$0LM@@std@@QBE_NI@Z	read
+0xe22f0	-	??A?$bitset@$0FG@@std@@QBE_NI@Z	read

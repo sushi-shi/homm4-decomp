@@ -25,4 +25,4 @@ t_quicksand_spell::is_covered(const t_map_point_2d &) const	304f94d39721	only th
 t_quicksand_spell::left_click(const t_screen_point &)	94b110f70c19	only the places of the members, 3 bytes at each use: the shader and its map in front of them are Complete's
 t_quicksand_spell::mouse_move(const t_screen_point &, std::string &)	bfa5d9085319	compiled without the shader, its map and its color, which are Complete's: equal
 t_quicksand_spell::t_quicksand_spell(t_battlefield &, t_spell)	ded22c20daca	compiled without m_shader, m_shader_map and m_color, which are Complete's: equal
-t_quicksand_spell::~t_quicksand_spell()	839a64e43ab5	the shader is Complete's: remove_object and the two destructors, all of the difference
+t_quicksand_spell::~t_quicksand_spell()	839a64e43ab5	the shader and the map of shaders are Complete's: remove_object with its test and the destructors of these two members are all of the difference

@@ -45,7 +45,7 @@ t_army_dialog_base::select_leader()	d49c005077a3	read whole; close_click(0) in c
 t_army_dialog_base::set_artifact_icons(t_creature_stack &)	8816805b94e4	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::set_skill_icons(const t_hero *)	9a1c2af98f48	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::set_skill_icons(t_creature_type)	6caef55c52ea	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
-t_army_dialog_base::spellbook_click(t_button *)	b8ab87ed5ca4	-10 the frame handed to the window (2002's constructor lacks it), and the test of can_act with its message (7 calls) are Complete's; all else equal
+t_army_dialog_base::spellbook_click(t_button *)	b8ab87ed5ca4	compiled without the question can_act: all 30 calls, left the 10 bytes that hand m_frame to t_spellbook_window, whose constructor of 2002 lacks it
 t_army_dialog_base::t_army_dialog_base(t_creature_array *, t_army *, t_adventure_frame *, int)	78b34fe0edb9	the assert of creatures came back from 2002 (21 bytes, a call; words ours). The rest is the listener, Complete's: its constructor (0x19), its table (16 bytes), m_frame = frame in the body there (+15); -1 is a register
 t_army_dialog_base::update_artifacts()	01ec48db7291	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::update_statistics()	33991d4d0dc6	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence

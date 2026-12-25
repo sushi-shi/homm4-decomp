@@ -52,8 +52,8 @@ t_creature_purchaser::calculate_dwelling_purchase_options(const t_adv_dwelling &
 t_creature_purchaser::calculate_tavern_options(const t_town &)	88c2cf2df05a	equal to 2002: -6 is the place of index, near there
 t_creature_purchaser::calculate_town_purchase_options(const t_town &)	d7d188b4db6a	2002 has no discount
 t_creature_purchaser::execute_best_purchase(std::vector<t_production_option>::iterator, int, int, int)	9a7a49efeef6	+5 in front of the first operator-= not explained (all else is equal to 2002; read beside the Mac 2.2.2, same tests and order)
-t_creature_purchaser::go_shopping(t_adv_dwelling &, t_creature_array &)	22869a0d41df	endless loop as in 2002 (2 bytes left); 2002 does not tell the armies
-t_creature_purchaser::go_shopping(t_town &, t_creature_array &, t_creature_array *, bool)	07a41f8bfade	endless loop as in 2002 (2 bytes left); 2002 does not tell the armies
+t_creature_purchaser::go_shopping(t_adv_dwelling &, t_creature_array &)	22869a0d41df	compiled without the two update_state and with *iter++ (one more function of the iterator that iter++ returns, seven bytes): all 14 calls; left 1 byte in front of the first call and 2 behind it, at the endless loop, not known
+t_creature_purchaser::go_shopping(t_town &, t_creature_array &, t_creature_array *, bool)	07a41f8bfade	the two update_state of the armies, the test of pay_later and apply_charges are Complete's; at the endless loop 2 bytes more behind do_best_purchase in 2002, not known
 t_creature_purchaser::query_shopping_value()	34038ca7add0	as long as 2002; the test of the endless loop stands at the end there
 t_creature_purchaser::t_creature_purchaser(const t_adv_dwelling &, const t_creature_array &)	ae625631346f	2002 has no discount
 t_creature_purchaser::t_creature_purchaser(const t_town &)	70865b466f5b	2002 has no discount

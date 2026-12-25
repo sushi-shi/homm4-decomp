@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_abstract_combat_creature::belongs_to_defender() const	985f48518815	read beside 2002, nothing lost
-t_abstract_combat_creature::can_remove(t_spell) const	4a1a479136c5	read beside 2002, nothing lost
-t_abstract_combat_creature::get_effect_power(t_spell) const	1e88b2feaa22	read beside 2002, nothing lost
-t_abstract_combat_creature::get_permanent_deaths() const	76f634f5bb30	read beside 2002, nothing lost
-t_abstract_combat_creature::get_salvageable_bodies() const	aabc2a9f41fb	read beside 2002, nothing lost
-t_abstract_combat_creature::has_moved() const	ef6bbd957adc	read beside 2002, nothing lost
-t_abstract_combat_creature::has_retaliated() const	a7bad42f88cb	read beside 2002, nothing lost
-t_abstract_combat_creature::is_active(t_spell) const	b1c5bdb013f0	read beside 2002, nothing lost
-t_abstract_combat_creature::is_summoned() const	c2c709bf6d7a	read beside 2002, nothing lost
-t_abstract_combat_creature::set_moved(bool)	2e9dad1075fe	read beside 2002, nothing lost
-t_abstract_combat_creature::set_retaliated(bool)	522507d78857	read beside 2002, nothing lost
-t_abstract_combat_creature::set_spell_points(int)	1b34edae4b52	read beside 2002, nothing lost
+t_abstract_combat_creature::belongs_to_defender() const	985f48518815	equal to 2002
+t_abstract_combat_creature::can_remove(t_spell) const	4a1a479136c5	one line on its members; nothing written out
+t_abstract_combat_creature::get_effect_power(t_spell) const	1e88b2feaa22	one line on its members; nothing written out
+t_abstract_combat_creature::get_permanent_deaths() const	76f634f5bb30	one line on its members; nothing written out
+t_abstract_combat_creature::get_salvageable_bodies() const	aabc2a9f41fb	one line on its members; nothing written out
+t_abstract_combat_creature::has_moved() const	ef6bbd957adc	one line on its members; nothing written out
+t_abstract_combat_creature::has_retaliated() const	a7bad42f88cb	one line on its members; nothing written out
+t_abstract_combat_creature::is_active(t_spell) const	b1c5bdb013f0	equal to 2002
+t_abstract_combat_creature::is_summoned() const	c2c709bf6d7a	equal to 2002
+t_abstract_combat_creature::set_moved(bool)	2e9dad1075fe	one line on its members; nothing written out
+t_abstract_combat_creature::set_retaliated(bool)	522507d78857	one line on its members; nothing written out
+t_abstract_combat_creature::set_spell_points(int)	1b34edae4b52	one line on its members; nothing written out

@@ -468,6 +468,35 @@ namespace t_artifact_prop
 		return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, points_per_round);
 	}
 
+	// Effects that a hero has only while wearing all the artifacts of a set. Complete is
+	// the first with such sets.
+	class t_combined_effect : public t_artifact_effect
+	{
+	public:
+		std::vector<t_artifact_type> const& get_artifacts() const
+		{
+			return m_artifacts;
+		}
+		int get_set() const
+		{
+			return m_set;
+		}
+
+		// What the hero gets from the effects of the set.
+		bool accept_effects(t_artifact_effect_visitor& visitor);
+
+		virtual bool accept(t_artifact_effect_visitor& visitor);
+		virtual bool read(std::streambuf& stream);
+		virtual bool write(std::streambuf& stream) const;
+
+		void init(int set, std::vector<t_artifact_type> artifacts, t_artifact_effect_list effects);
+
+	protected:
+		std::vector<t_artifact_type> m_artifacts;
+		t_artifact_effect_list       m_effects;
+		int                          m_set;
+	};
+
 	class t_spell_list_effect : public t_artifact_effect
 	{
 	public:
@@ -517,34 +546,6 @@ namespace t_artifact_prop
 		int m_percentage;
 	};
 
-	// Effects that a hero has only while wearing all the artifacts of a set. Complete is
-	// the first with such sets.
-	class t_combined_effect : public t_artifact_effect
-	{
-	public:
-		std::vector<t_artifact_type> const& get_artifacts() const
-		{
-			return m_artifacts;
-		}
-		int get_set() const
-		{
-			return m_set;
-		}
-
-		// What the hero gets from the effects of the set.
-		bool accept_effects(t_artifact_effect_visitor& visitor);
-
-		virtual bool accept(t_artifact_effect_visitor& visitor);
-		virtual bool read(std::streambuf& stream);
-		virtual bool write(std::streambuf& stream) const;
-
-		void init(int set, std::vector<t_artifact_type> artifacts, t_artifact_effect_list effects);
-
-	protected:
-		std::vector<t_artifact_type> m_artifacts;
-		t_artifact_effect_list       m_effects;
-		int                          m_set;
-	};
 }
 
 #endif

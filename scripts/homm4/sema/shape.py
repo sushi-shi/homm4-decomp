@@ -15,7 +15,7 @@ import difflib
 import re
 from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
 
@@ -62,15 +62,29 @@ class Row:
             return NEW
         if self.ours is None:
             return ABSENT
-        if self.ours.size not in self.debug.sizes:
+        ours = renumbered(self.ours, self.debug)
+        if ours.size not in self.debug.sizes:
             return SIZE
-        if tuple(at for at, _ in self.ours.calls) != self.debug.calls:
+        if tuple(at for at, _ in ours.calls) != self.debug.calls:
             return CALLS
         return EQUAL if self.used else UNUSED
 
     def text(self) -> str:
         ours = f"{self.ours.size:#x}" if self.ours else "-"
         return f"  {self.verdict:<21}{ours:>7}{room(self.debug) if self.debug else '-':>14}  {self.name}{self.note}"
+
+
+def renumbered(ours: Compiled, debug: Shape) -> Compiled:
+    """Ours with the line numbers of the debug build, as far as they show: an `assert` hands over its line,
+    and the push of a number above 127 takes 3 bytes more."""
+    if len(ours.calls) != len(debug.calls):
+        return ours
+    moved, shift = [], 0
+    for (at, name), there in zip(ours.calls, debug.calls):
+        if name == "__assert" and abs(there - at - shift) == 3:
+            shift = there - at
+        moved.append((at + shift, name))
+    return replace(ours, size=ours.size + shift, calls=tuple(moved))
 
 
 def room(shape: Shape) -> str:

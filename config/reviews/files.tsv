@@ -57,8 +57,8 @@ src/game/adv_actor_action.cpp	4	0
 include/game/adv_actor_action.h	0	0	
 src/game/adv_actor_model_definition.cpp	2	0	
 include/game/adv_actor_model_definition.h	3	0	
-src/game/adv_altar.cpp	12	0	
-include/game/adv_altar.h	0	0	
+src/game/adv_altar.cpp	12	0	read twice
+include/game/adv_altar.h	0	0	read twice
 src/game/adv_arena.cpp	4	0	
 include/game/adv_arena.h	0	0	
 src/game/adv_artifact.cpp	22	0	
@@ -250,8 +250,8 @@ src/game/animation.cpp	4	0	-
 include/game/animation_cache.h	3	0	-
 include/game/area_effect_point.h	8	0	-
 include/game/army_array.h	0	0	-
-include/game/army_dialog.h	0	0	-
-src/game/army_dialog.cpp	18	2	validate_graveyard_drag_drop differs from the debug build; an assert of ours could not hold
+include/game/army_dialog.h	0	0	read twice
+src/game/army_dialog.cpp	18	2	validate_graveyard_drag_drop differs from the debug build; an assert of ours could not hold; read twice
 include/game/army_dialog_garrison.h	0	0	-
 src/game/army_dialog_garrison.cpp	3	0	-
 include/game/army_info_window.h	0	0	read twice
@@ -389,8 +389,8 @@ include/game/button_group.h	1	0	-
 src/game/button_group.cpp	7	0	comments
 include/game/buy_building_detail.h	0	0	-
 src/game/buy_building_detail.cpp	5	0	-
-include/game/buy_building_window.h	0	0	-
-src/game/buy_building_window.cpp	8	0	comments, and the indentation of two switches
+include/game/buy_building_window.h	0	0	read twice
+src/game/buy_building_window.cpp	8	0	comments, and the indentation of two switches; read twice
 include/game/cache_base.h	2	0	-
 src/game/cache_base.cpp	9	0	-
 include/game/cached_grail_data_source.h	1	0	-
@@ -970,7 +970,7 @@ include/game/new_map_dialog.h	6	0	m_unknown_178 and m_unknown_194: no names for 
 src/game/new_map_dialog.cpp	55	0	set: exact only in MAX today; the constructor has 32 to 48 bytes of locals more in 2002; read twice
 
 # 7: new_map_options_dialog to scrollbar
-include/game/new_map_options_dialog.h	3	0	-
+include/game/new_map_options_dialog.h	3	0	read twice
 include/game/null_grail_data_source.h	1	0	-
 include/game/obelisk_color.h	0	0	-
 include/game/obelisk_data.h	2	0	-
@@ -1063,7 +1063,7 @@ include/game/screen_point.h	20	0	-
 include/game/screen_rect.h	27	0	-
 include/game/screen_resolution.h	0	0	-
 include/game/script_action_execution_context.h	1	0	-
-src/game/new_map_options_dialog.cpp	22	0	-
+src/game/new_map_options_dialog.cpp	22	0	read twice
 src/game/null_grail_data_source.cpp	2	0	-
 src/game/obelisk_data.cpp	6	1	-
 src/game/obelisk_marker.cpp	6	0	-
@@ -1252,8 +1252,8 @@ include/game/selection_marker.h	0	0	-
 src/game/selection_marker.cpp	5	0	-
 include/game/sequence_loader.h	0	0	-
 src/game/sequence_loader.cpp	4	0	-
-include/game/simulated_combat.h	17	0	-
-src/game/simulated_combat.cpp	49	3	record_results: the debug build has two calls more that are not explained
+include/game/simulated_combat.h	17	0	read twice
+src/game/simulated_combat.cpp	49	3	record_results: the debug build has two calls more that are not explained; read twice
 include/game/seminary_window.h	0	0	-
 src/game/seminary_window.cpp	16	0	read twice
 include/game/shared_array.h	13	0	-

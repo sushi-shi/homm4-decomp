@@ -508,7 +508,7 @@ std::string get_spell_keyword(t_spell spell)
 	return get_spell_map()[spell];
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_spell get_spell(std::string keyword)
 {
 	return get_spell_map()[keyword];

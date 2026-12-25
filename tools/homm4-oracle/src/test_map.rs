@@ -59,6 +59,8 @@ enum Part {
     Alone,
     /// The same with eight armies of red, the most that a player can have.
     EightArmies,
+    /// The same with a random minor artifact, and only the one with this number allowed.
+    Artifact(u8),
     /// The first map of a campaign: red wins on the first day.
     First,
     /// The second one: the best hero of the map before comes instead of the one who summons.
@@ -73,6 +75,12 @@ pub fn alone() -> Result<Vec<u8>, Failure> {
 /// The file with the map in which red has eight armies.
 pub fn eight_armies() -> Result<Vec<u8>, Failure> {
     file(&[Part::EightArmies])
+}
+
+/// The file with the map in which a random minor artifact lies. Only the one with this word of the game is allowed.
+pub fn artifact(word: &str) -> Result<Vec<u8>, Failure> {
+    let number = words::ARTIFACTS.number(word).ok_or_else(|| format!("{word}: no artifact"))?;
+    file(&[Part::Artifact(number)])
 }
 
 /// The file with a campaign of two maps.
@@ -95,8 +103,8 @@ fn file(parts: &[Part]) -> Result<Vec<u8>, Failure> {
             writer.u16(3)?;
             writer.string16(b"A A Test Campaign")?;
             writer.string16(b"Two small maps for tests.")?;
-            // No campaign has to be won before, none takes the heroes over, and there is no choice of a hero.
-            writer.put(&[0, 0])?;
+            // No campaign has to be won before, others may take the heroes over, and there is no choice of a hero.
+            writer.put(&[0, 1])?;
             writer.u16(1)?;
             writer.u8(0)?;
             writer.count16(maps.len())?;
@@ -131,8 +139,17 @@ fn map(writer: &mut Writer<'_>, part: Part) -> Done {
         // No highest level for heroes, and the usual importance.
         writer.put(&[colour, 0, 0])?;
     }
-    // The usual artifacts, heroes, skills and spells.
-    writer.put(&[0; 4])?;
+    if let Part::Artifact(only) = part {
+        writer.u8(1)?;
+        writer.u16(0)?;
+        writer.u16(232)?;
+        set(writer, 232, |artifact| artifact == u16::from(only))?;
+    } else {
+        // The usual artifacts.
+        writer.u8(0)?;
+    }
+    // The usual heroes, skills and spells.
+    writer.put(&[0; 3])?;
     for _direction in ["from the map before", "to the next one"] {
         writer.u16(0)?;
         writer.u16(232)?;
@@ -156,12 +173,14 @@ fn header(writer: &mut Writer<'_>, part: Part) -> Done {
     writer.u8(2)?;
     writer.put(&[RED, 1, 0, 0, 1 << number(words::TOWN_KINDS, "life")])?;
     writer.put(&[BLUE, 0, 0, 0, 1 << number(words::TOWN_KINDS, "chaos")])?;
-    writer.string16(match part {
-        Part::Alone => b"A A Test",
-        Part::EightArmies => b"A A Eight Armies",
-        Part::First => b"Test 1",
-        Part::Second => b"Test 2",
-    })?;
+    let name = match part {
+        Part::Alone => "A A Test",
+        Part::EightArmies => "A A Eight Armies",
+        Part::Artifact(only) => &format!("A A {}", words::ARTIFACTS.word(only)),
+        Part::First => "Test 1",
+        Part::Second => "Test 2",
+    };
+    writer.string16(name.as_bytes())?;
     writer.u8(0)?;
     writer.string16(b"A small map for tests: a siege, a combat at sea, a caravan, and a way below the ground.")?;
     writer.u16(0)?;
@@ -198,7 +217,7 @@ fn objects(writer: &mut Writer<'_>, part: Part) -> Done {
     writer.count32(match part {
         Part::Alone | Part::First => 13,
         Part::EightArmies => 18,
-        Part::Second => 14,
+        Part::Artifact(_) | Part::Second => 14,
     })?;
 
     let built = ["village hall", "town hall", "fort", "caravan", "tavern", "dwelling 1", "dwelling 2"];
@@ -262,6 +281,16 @@ fn objects(writer: &mut Writer<'_>, part: Part) -> Done {
     writer.u16(0)?;
     thing(writer, [33, 41, 1], "movement modifiers.Tunnel_Up", [(86, "subterranean_gate"), (1, "up"), (0, "")])?;
     writer.u16(0)?;
+
+    if let Part::Artifact(_) = part {
+        thing(
+            writer,
+            [36, 36, 0],
+            "artifacts.random artifact.Minor",
+            [(60, "random_artifact"), (2, "minor"), (0, "")],
+        )?;
+        writer.u16(0)?;
+    }
 
     // Only dwellings of the first level have no guards.
     let halflings = [(21, "creature_dwelling"), (29, "halfling_dwelling"), (0, "")];

@@ -537,8 +537,10 @@ t_adventure_ai::~t_adventure_ai()
 // The block also has a new local: with one of 4 bytes the first flush stands where it does there.
 // None of the five calls has a name.
 //
-// Evidence: the forms with all these places that were built cost more than 74 tuples here. Either
-// the debug build's block was another one, or the right form was not among them.
+// Evidence: of 1,794 forms measured, the cheapest set with all these places costs 72 to 74 tuples,
+// the upper end of what fits here, and every set with a virtual function of m_map 77 or more. So
+// Complete's block probably has less in it than the debug build's, whose places then do not tell
+// what stands here.
 //
 // Evidence: no object with a destructor is built there, for the exception table has no state
 // without an action. Functions that are empty in the release are out: beside five copies of them no
@@ -1017,6 +1019,28 @@ void t_adventure_ai::calculate_threat()
 	}
 }
 
+// Dead in retail (never called), and not finished: it looks for the armies that threaten a town
+// and those that have moved since, but does nothing with them.
+//
+// Evidence: size and all 14 calls are those of the debug build.
+void t_adventure_ai::update_invalidated_threat()
+{
+	t_town_list*          towns = m_player->get_towns();
+	t_town_list::iterator iter = towns->begin();
+	t_town_list::iterator end = towns->end();
+
+	iter = towns->begin();
+	while (iter != end)
+	{
+		t_counted_ptr<t_town>        town = *iter++;
+		t_ai_town_data_cache*        town_data = town->get_ai_town_data_cache();
+		std::list<t_creature_array*> threats;
+		std::list<t_creature_array*> moved;
+
+		town_data->get_threat_list(threats, &moved);
+	}
+}
+
 namespace
 {
 
@@ -1241,6 +1265,15 @@ t_army* t_adventure_ai::get_army()
 		return 0;
 	}
 	return army;
+}
+
+// Dead in retail (never called but by build_distance_map()).
+//
+// Evidence: size and calls are those of the debug build, one of them that of
+// numeric_limits<unsigned short>::max(), which nothing else in the file uses there.
+void t_adventure_ai::clear_distance_map()
+{
+	m_distance_map.assign(m_cell_count, std::numeric_limits<unsigned short>::max());
 }
 
 // Empties the danger map.
@@ -1519,6 +1552,49 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 		m_value_map[map_index] = value;
 		data.value = value;
 		destinations.push_back(point);
+	}
+}
+
+// Dead in retail (never called).
+//
+// Evidence: size and all calls are those of the debug build.
+void t_adventure_ai::build_distance_map()
+{
+	clear_distance_map();
+
+	t_army_array*          armies = m_player->get_armies();
+	t_army_array::iterator iter = armies->begin();
+	t_army_array::iterator end = armies->end();
+
+	while (iter != end)
+	{
+		clear_pending_messages();
+
+		t_army* army = *iter++;
+
+		if (army == m_army)
+			continue;
+		mark_army_on_distance_map(army);
+	}
+}
+
+// Dead in retail (never called but by build_distance_map()).
+//
+// Evidence: size and all calls are those of the debug build.
+void t_adventure_ai::mark_army_on_distance_map(t_army* army)
+{
+	typedef std::vector<t_adv_ai_data_cache::t_distance_point> t_point_list;
+
+	t_point_list const& points =
+		get_cache().get_distance_points(&m_map, army->get_position(), army->get_movement(), army);
+
+	for (t_point_list::const_iterator iter = points.begin(); iter != points.end(); ++iter)
+	{
+		t_adv_ai_data_cache::t_distance_point const& point = *iter;
+		unsigned short&                              distance = m_distance_map[point.index];
+
+		if (point.distance < distance)
+			distance = point.distance;
 	}
 }
 
@@ -1964,6 +2040,8 @@ void t_adventure_ai::calculate_land_coverage()
 	m_rough_coverage = rough_count / count;
 }
 
+// Retail bug: how much of the map is slow ground (m_rough_coverage) is neither saved nor worked out
+// again. After loading it is 0, and Pathfinding is worth nothing to the computer players.
 VA(0x00480cc0, 0xde)
 bool t_adventure_ai::read(std::streambuf& stream, int version)
 {
@@ -2013,7 +2091,7 @@ void t_adventure_ai::build_damage_spell_list()
 	}
 }
 
-// Dead in retail (never called).
+// Dead in retail (never called but by ai_get_best_spell(), which is dead as well).
 std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
 {
 	return m_damage_spells;
@@ -2023,6 +2101,48 @@ std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
 int t_adventure_ai::get_buildable_mage_guild_level() const
 {
 	return m_buildable_mage_guild_level;
+}
+
+// Dead in retail (never called).
+//
+// The level below the one that can be built next.
+//
+// Evidence: the size is that of the debug build, which has no call here.
+int t_adventure_ai::get_mage_guild_level() const
+{
+	return m_buildable_mage_guild_level > 0 ? m_buildable_mage_guild_level - 1 : 0;
+}
+
+// Dead in retail (never called): the best mage guild that a town of the player can build now, from
+// 1 to 5, or 0.
+//
+// Evidence: size and all calls are those of the debug build. can_build and has() give the same code
+// there, but with has() the file would have a function of the exceptions that Complete takes from
+// adventure_map. Chosen for the match, not proven: the numbers from which highest and level start,
+// and the line that sets the member to 0 in front of the loop; `if (count != 0)` around the loop is
+// as long.
+void t_adventure_ai::calculate_mage_guild_level()
+{
+	int          highest = -1;
+	t_town_list* towns = m_player->get_towns();
+
+	if (towns == 0)
+		return;
+
+	int count = towns->size();
+
+	m_buildable_mage_guild_level = 0;
+	for (int i = 0; i < count; i++)
+	{
+		t_counted_ptr<t_town> town = (*towns)[i];
+
+		for (int level = 4; level > highest; level--)
+		{
+			if (town->can_build(enum_add(k_building_mage_guild_1, level)))
+				highest = level;
+		}
+	}
+	m_buildable_mage_guild_level = highest + 1;
 }
 
 // The armies that belong to nobody.
@@ -3476,6 +3596,60 @@ float t_adv_ai_data_cache::get_ai_value(t_creature_stack const* stack)
 	return result.first->second;
 }
 
+// Dead in retail (never called but by get_distance_points()).
+//
+// Evidence: size and all 20 calls are those of the debug build. Chosen for the match, not proven:
+// the type of the search, which nothing else sets, and that the distance is move_cost.
+void t_adv_ai_data_cache::build_distance_points(t_adventure_map& map, t_distance_map_info& info,
+                                                t_adv_map_point const& position, int movement, t_creature_array* army)
+{
+	info.points.clear();
+	info.position = position;
+	info.movement = movement;
+
+	int                        max_movement = army->get_max_movement();
+	int                        max_distance = max_movement * 2;
+	std::list<t_adv_map_point> cells;
+	t_adventure_path_finder    finder(map);
+
+	finder.set_army(army);
+	finder.set_path_type(k_path_search_10);
+	finder.seed_position(cells, max_distance);
+	info.points.resize(cells.size());
+
+	int i = 0;
+
+	for (std::list<t_adv_map_point>::iterator iter = cells.begin(); iter != cells.end(); ++iter)
+	{
+		t_adv_map_point const&       cell = *iter;
+		t_adventure_path_data const& data = finder.get_data(cell);
+		t_distance_point&            point = info.points[i++];
+
+		point.index = get_map_index(map, cell);
+		point.distance = data.move_cost;
+	}
+}
+
+// Dead in retail (never called but by mark_army_on_distance_map()).
+//
+// Evidence: size and all 12 calls are those of the debug build.
+std::vector<t_adv_ai_data_cache::t_distance_point> const&
+t_adv_ai_data_cache::get_distance_points(t_adventure_map* map, t_adv_map_point const& position, int movement,
+                                         t_creature_array* army)
+{
+	typedef std::map<t_creature_array const*, t_distance_map_info> t_info_map;
+
+	t_info_map::value_type                value(army, t_distance_map_info());
+	std::pair<t_info_map::iterator, bool> result = m_distance_maps.insert(value);
+	t_distance_map_info&                  info = result.first->second;
+
+	if (result.second)
+		build_distance_points(*map, info, position, movement, army);
+	else if (info.position != position || info.movement != movement)
+		build_distance_points(*map, result.first->second, position, movement, army);
+	return result.first->second.points;
+}
+
 VA(0x00485cd0, 0x2d0)
 std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adventure_map* map, t_creature_array* army)
 {
@@ -4036,11 +4210,12 @@ void t_creature_purchaser::save_cost()
 VA(0x00488650, 0x169)
 void t_creature_purchaser::go_shopping(t_town& town, t_creature_array& army, t_creature_array* other, bool pay_later)
 {
-	while (true)
+	float value = 0;
+
+	do
 	{
-		if (do_best_purchase() <= 0)
-			break;
-	}
+		value = do_best_purchase();
+	} while (value > 0);
 	army.swap_creatures(*m_army);
 	if (other != 0)
 		other->swap_creatures(*m_other);
@@ -4087,11 +4262,12 @@ void t_creature_purchaser::apply_charges(t_town& town)
 VA(0x004888d0, 0x17f)
 void t_creature_purchaser::go_shopping(t_adv_dwelling& dwelling, t_creature_array& army)
 {
-	while (true)
+	float value = 0;
+
+	do
 	{
-		if (do_best_purchase() <= 0)
-			break;
-	}
+		value = do_best_purchase();
+	} while (value > 0);
 	army.swap_creatures(*m_army);
 	m_player->set_funds(m_funds);
 
@@ -4378,6 +4554,9 @@ float value_lost_in_combat(t_creature_array const* attacker, t_creature_array co
 	return combat.query_value_drop();
 }
 
+// It does not call set_combat_effectiveness as the two functions above do, so what
+// t_simulated_combat draws by chance stays: each side fights with 85 to 115 percent of its
+// strength, and a town has no advantage. With the same threat a town may hire creatures or not.
 VA(0x00489d00, 0x2b4)
 bool survives_combat_series(t_creature_array* army, std::list<t_creature_array*>* enemies, float& value)
 {

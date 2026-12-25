@@ -16,8 +16,8 @@
 //! homm4-oracle unpack  ARCHIVE FOLDER                  an archive as a new folder with a file for each member
 //! homm4-oracle pack    FOLDER ARCHIVE                  a new archive of such a folder
 //! homm4-oracle repack  FILE|FOLDER...                  everything packed again and compared with the old bytes
-//! homm4-oracle test-map [KIND] FILE.h4c                a new small map of ours for tests; KIND is --eight-armies, or
-//!                                                      --campaign for a file with two maps
+//! homm4-oracle test-map [KIND] FILE.h4c                a new small map of ours for tests; KIND is --eight-armies,
+//!                                                      --artifact WORD, or --campaign for a file with two maps
 //! homm4-oracle test-map --errors FOLDER                small maps of ours in which errors of the game show themselves
 //! ```
 //!
@@ -67,7 +67,7 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle unpack ARCHIVE FOLDER
        homm4-oracle pack FOLDER ARCHIVE
        homm4-oracle repack FILE|FOLDER...
-       homm4-oracle test-map [--campaign|--eight-armies] FILE.h4c
+       homm4-oracle test-map [--campaign|--eight-armies|--artifact WORD] FILE.h4c
        homm4-oracle test-map --errors FOLDER";
 
 fn main() -> ExitCode {
@@ -131,6 +131,7 @@ fn main() -> ExitCode {
         }
         ["test-map", "--campaign", new] => test_map::campaign().and_then(|file| save(new, &file)),
         ["test-map", "--eight-armies", new] => test_map::eight_armies().and_then(|file| save(new, &file)),
+        ["test-map", "--artifact", word, new] => test_map::artifact(word).and_then(|file| save(new, &file)),
         ["test-map", "--errors", folder] => test_map::errors::all().try_fold(true, |_, map| {
             let (name, file) = map?;
             save(&Path::new(folder).join(name).to_string_lossy(), &file)
@@ -197,7 +198,9 @@ impl Input {
 
     /// Whether the file is one of the game.
     fn add(&mut self, path: &Path) -> Result<bool, Failure> {
-        if path.extension().is_some_and(|end| end.eq_ignore_ascii_case("h4r")) {
+        let is_archive = path.extension().is_some_and(|end| end.eq_ignore_ascii_case("h4r"))
+            || path.file_name().is_some_and(|name| name.eq_ignore_ascii_case("carryover.dat"));
+        if is_archive {
             self.archives.push(Archive::open(path)?);
             return Ok(true);
         }

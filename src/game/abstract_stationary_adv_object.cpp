@@ -404,7 +404,7 @@ bool t_abstract_stationary_adv_object::needs_redrawing(unsigned long old_time, u
 VA(0x00412cf0, 0xca)
 void t_abstract_stationary_adv_object::set_model(std::string const& name)
 {
-	assert(strncmp(name.c_str(), k_prefix.c_str(), k_prefix.size()) == 0);
+	assert(strncmp(name.c_str(), k_prefix.c_str(), k_prefix.size()) != 0);
 	m_impl->set_model(get_adv_object_model_cache(name));
 }
 

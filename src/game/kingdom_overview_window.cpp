@@ -468,6 +468,14 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	set_bar_height(value, maximum, experience_bar, experience_image, experience_window);
 }
 
+void t_kingdom_overview_window::clear_army_list()
+{
+	m_army_list_window->close();
+	m_army_list_window = 0;
+	m_army_highlight = 0;
+	m_army_frames.clear();
+}
+
 // Retail bug: the frame around the selected army stays where it is when the list moves.
 VA(0x00754cd0, 0x1f3)
 void t_kingdom_overview_window::show_army_list_screen(int position)
@@ -1113,6 +1121,13 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	}
 	rect = m_town_layout->find("hire_rings")->get_rect();
 	window = new t_town_creature_window(rect.top_left(), creatures, frame);
+}
+
+void t_kingdom_overview_window::clear_town_list()
+{
+	m_town_list_window->close();
+	m_town_list_window = 0;
+	m_town_frames.clear();
 }
 
 VA(0x0075a1f0, 0x1f3)

@@ -152,7 +152,6 @@ VA(0x0052c5d0, 0x873)
 t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int selected_slot)
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), frame), t_adventure_frame_listener(frame)
 {
-	assert(creatures != 0);
 	m_bitmaps = g_army_layout.get();
 	m_creatures = creatures;
 	m_army = army;

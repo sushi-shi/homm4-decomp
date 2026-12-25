@@ -370,6 +370,8 @@ bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& 
 	return true;
 }
 
+// Retail bug: a hero who governs a town by Nobility loses it here. Nobody calls
+// read_postplacement(), which finds the town by its number, so the answer says that there is none.
 VA(0x00676a30, 0x44b)
 void receive_booty(t_adventure_frame* frame, t_adventure_map* map, t_network_message* message)
 {

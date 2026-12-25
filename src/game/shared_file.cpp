@@ -65,7 +65,7 @@ bool t_resource_shared_file::open(char const* name, char const* mode, t_derived_
 
 	bool result = m_file->open(name, mode);
 
-	if (result)
+	if (result == true)
 		m_name = name;
 	return result;
 }

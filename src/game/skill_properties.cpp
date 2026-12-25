@@ -346,7 +346,7 @@ static void read_data()
 	set_requirements();
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_town_type get_skill_alignment(t_skill_type skill)
 {
 	read_data();
@@ -360,7 +360,7 @@ t_skill_type get_primary_skill(t_skill_type skill)
 	return k_primary_skill[skill];
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 std::string get_keyword(t_skill const& skill)
 {
 	read_data();

@@ -3696,8 +3696,8 @@ mac	rva	name	how
 0x28bb30	0x264190	?get_parchment@@YA?AVt_artifact@@W4t_spell@@@Z	calls
 0x28bfa0	0x263920	?set_help_text@t_artifact@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	calls
 0x28c0c0	0x263d10	?get_scroll_artifact@@YA?AVt_artifact@@W4t_spell@@@Z	calls
-0x28c4d0	-	??1?$vector@V?$t_counted_ptr@Vt_artifact_effect@@@@V?$allocator@V?$t_counted_ptr@Vt_artifact_effect@@@@@std@@@std@@QAE@XZ	calls
-0x28c6b0	0x263640	?get_default_artifact@@YA?AVt_artifact@@W4t_artifact_type@@@Z	read
+0x28c4d0	0x263640	?get_default_artifact@@YA?AVt_artifact@@W4t_artifact_type@@@Z	read
+0x28c6b0	-	?get_effects@@YAABVt_artifact_effect_list@@W4t_artifact_type@@@Z	read
 0x28c820	0x259450	?get_definitions@@YAPBV?$t_artifact_trait@W4t_artifact_type@@@?%C:\Work\game\default_artifacts.cpp293284950@@AAH@Z	read
 0x2a4d90	0x261d10	?get_combined_effect@@YAPAVt_artifact_effect@@H@Z	calls
 0x2a5a30	0x261af0	?get_ability@@YAPAVt_artifact_effect@@W4t_creature_ability@@@Z	calls
@@ -7287,7 +7287,8 @@ mac	rva	name	how
 0x56c000	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABUt_map_point_2d@@@Z	calls
 0x56c0a0	-	?get@@YA?AUt_adv_map_point@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56c180	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABUt_adv_map_point@@@Z	calls
-0x56c240	-	?clear@?$vector@Ut_creature_pair@@V?$allocator@Ut_creature_pair@@@std@@@std@@QAEXXZ	calls
+0x56c240	-	?get@@YA?AUt_creature_pair@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
+0x56c2e0	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABUt_creature_pair@@@Z	read
 0x56c370	-	?get@@YA?AUt_screen_point@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56c420	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABUt_screen_point@@@Z	calls
 0x56c540	-	??Cconst_iterator@?$list@V?$t_counted_ptr@Vt_combat_creature@@@@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@std@@@std@@QBEPBV?$t_counted_ptr@Vt_combat_creature@@@@XZ	calls
@@ -7319,13 +7320,18 @@ mac	rva	name	how
 0x56d6f0	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_skill_mastery@@@Z	calls
 0x56d770	-	?get@@YA?AW4t_skill_type@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56d7e0	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_skill_type@@@Z	calls
+0x56d950	-	?get@@YA?AW4t_army_path_state@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
+0x56d9c0	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_army_path_state@@@Z	read
 0x56da40	-	?get@@YA?AW4t_adv_actor_action_id@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56dab0	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_adv_actor_action_id@@@Z	calls
+0x56db30	-	?get@@YA?AW4t_stat_type@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
+0x56dba0	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_stat_type@@@Z	read
 0x56dc20	-	?get@@YA?AW4t_creature_type@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56dc90	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_creature_type@@@Z	calls
 0x56dd10	-	?get@@YA?AW4t_town_type@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56dd80	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_town_type@@@Z	calls
 0x56de00	-	?get@@YA?AW4t_hero_class@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
+0x56de70	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_hero_class@@@Z	read
 0x56def0	-	?get@@YA?AW4t_ai_importance@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56df60	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_ai_importance@@@Z	calls
 0x56dfe0	-	?get@@YA?AW4t_material@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
@@ -7338,7 +7344,8 @@ mac	rva	name	how
 0x56e3a0	-	?get@@YA?AW4t_script_hero_target@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56e410	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_script_hero_target@@@Z	calls
 0x56e490	-	?get@@YA?AW4t_terrain_type@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
-0x56e500	-	?size@?$vector@Ut_guild_spell@@V?$allocator@Ut_guild_spell@@@std@@@std@@QBEIXZ	calls
+0x56e500	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_terrain_type@@@Z	read
+0x56e580	-	??5@YAAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV01@AAK@Z	read
 0x56e610	-	??6@YAAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV01@ABK@Z	calls
 0x56e6a0	-	??5@YAAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV01@AAG@Z	calls
 0x56e730	-	??5@YAAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV01@AAH@Z	calls
@@ -8268,7 +8275,7 @@ mac	rva	name	how
 0x635450	0x3a6a70	?receive_combat_results@@YA_NAAVt_combat_context@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAW4t_combat_result@@AAVt_artifact_list@@@Z	unit
 0x635790	0x3a6800	?send_combat_results@@YA_NKPAPAVt_creature_array@@PBV1@W4t_combat_result@@ABVt_artifact_list@@@Z	unit
 0x635a50	0x3a6000	?receive_combat_start@@YA_NPAVt_adventure_frame@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	unit
-0x636450	0x3a59c0	?send_combat_start@@YA_NKABVt_combat_context@@ABUt_combat_escape_data@@HPBVt_saved_combat@@@Z	unit
+0x636450	0x3a59c0	?send_combat_start@@YA_NKABVt_combat_context@@ABUt_combat_escape_data@@JPBVt_saved_combat@@@Z	unit
 0x636920	-	?on_combat_end@t_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@UAEXW4t_combat_result@@@Z	table
 0x636930	-	?write@t_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	table
 0x636940	-	?save_allowed@t_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@UBE_NXZ	table
@@ -8395,6 +8402,8 @@ mac	rva	name	how
 0x56cc90	0xf0ec0	?get@@YADAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
 0x56ca90	0x17fd40	?get@@YAGAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
 0x56cf10	0x126ac0	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AB_N@Z	read
+0x56cf70	-	?get@@YA?AW4t_network_message_type@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
+0x56cfe0	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_network_message_type@@@Z	read
 0x21bce0	0x1ff650	?read@t_combat_header_table@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
 0x56c9a0	0xf0f00	?get@@YAJAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
 0x56ca10	0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABJ@Z	read

@@ -7,8 +7,9 @@
 // Evidence: the variables below lie in the .bss of convert_16_bit.cpp in the reverse order of their
 // first use, and an inline function of this header is a use. The original had convert_to_16_bit, a
 // lost function (g_blue_, g_green_ and g_red_16_bit_mask_shifted), one or two more (first
-// g_alpha_16th_mask, then the 8th), alpha_4, alpha_8 and alpha_blend16. Nobody calls the lost ones:
-// nothing says their names or what they returned.
+// g_alpha_16th_mask, then the 8th), alpha_4, alpha_8 and alpha_blend16. The 2.2 of October 2002 and
+// the Polish and Chinese 3.0 have the same order. The lost ones are called nowhere: no program holds
+// a copy and the debug build lists none, so nothing says their names or what they returned.
 
 // Is told when the layout of the screen changes.
 class t_pixel_mask_viewer

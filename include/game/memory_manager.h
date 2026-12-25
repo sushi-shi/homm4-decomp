@@ -5,6 +5,6 @@
 void          discard_free_memory();
 unsigned long get_allocated_memory();
 unsigned long get_total_physical_memory();
-void          set_fast_memory_debug(); // does nothing in this build
+void          set_fast_memory_debug(); // does nothing
 
 #endif

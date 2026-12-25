@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 should_wait(const t_combat_creature &, const t_combat_creature &)	5c4b43a66409	read beside 2002, nothing lost
-t_combat_ai_ranged_single_action::get_attack_weight(const t_combat_creature &, const t_combat_creature &, int)	da2712254388	2002 calls one function more behind the test of damage (three arguments of 4, 4 and 2 bytes, taken from the stack by the caller, result not kept); Complete dropped it, that is why actor is not used
+t_combat_ai_ranged_single_action::get_attack_weight(const t_combat_creature &, const t_combat_creature &, int)	da2712254388	2002 calls an ordinary function with three arguments of 4, 4 and 2 bytes behind the test of damage, its result is not kept; Complete dropped it, that is why actor is not used. get_total_hits() tried, it is virtual and does not fit
 t_combat_ai_ranged_single_action::perform_action()	a14375a3f118	read beside 2002, nothing lost
 t_combat_ai_ranged_single_action::weigh_action(const t_combat_ai &)	f26d08002c23	the reduction by the data cache is Complete's; rest equal

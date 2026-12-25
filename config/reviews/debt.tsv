@@ -107,6 +107,7 @@ true or false as number	src/game/memory_buffer.cpp	*has_put_buffer == true*	The 
 true or false as number	src/game/network_manager.cpp	*position.second == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/dialog_network_setup.cpp	*is_present[[]i] == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/school_of_magic.cpp	*are_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
+true or false as number:compared	src/game/clip_list.cpp	*rect_overlap(* == true*	The debug build of 2002 has the comparison: its code is one byte longer than that of the plain condition, and equal to ours.
 true or false as number	src/game/sorted_clip_list.cpp	*== true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/war_institute.cpp	*are_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
 bare block	src/game/help_balloon.cpp	{	The balloon gives the bitmap of the surface back there, before the text draws itself.

@@ -19,7 +19,7 @@ t_sorted_clip_list::intersect_rect(t_quadtree_node &, const t_screen_rect &, std
 t_sorted_clip_list::merge_rects_with(t_screen_rect &, std::list<t_screen_rect> &)	15fc20fc6b8b	read beside 2002, nothing lost
 t_sorted_clip_list::offset(const t_screen_point &)	753020df60c5	read beside 2002, nothing lost
 t_sorted_clip_list::preallocate_quadtree_nodes(int, t_screen_rect)	c0cdd6ec608b	as 2002; it had two more unused locals there
-t_sorted_clip_list::preallocate_quadtree_nodes(t_screen_rect)	f6ff5be1ca5c	as 2002; it had two more unused locals there; compiled: the 6 calls agree, left one difference of 6 bytes, a place in the frame
+t_sorted_clip_list::preallocate_quadtree_nodes(t_screen_rect)	5ddafed794ee	equal to 2002: rows and columns are variables of their own beside height and width; before: as 2002; it had two more unused locals there; compiled: the 6 calls agree, left one difference of 6 bytes, a place in the frame
 t_sorted_clip_list::remove(const t_screen_rect &)	f49f087cd0e1	compiled with the sizes of m_new_rects and m_rects in two locals, the second never read, and without the tests of width and height: equal; Complete has the tests and not the locals (with them 76.84 in release)
 t_sorted_clip_list::resort_all()	3001ccf5df14	read beside 2002, nothing lost
 t_sorted_clip_list::split_rect(t_quadtree_node &, t_screen_rect &, std::list<t_screen_rect> &)	3ab8d6771aaa	read beside 2002, nothing lost

@@ -44,7 +44,9 @@ void t_paint_surface::draw_direct(t_screen_point const& point, t_dib_section<uns
 	t_screen_rect  dest_rect = rect + offset;
 
 	dest_rect = intersection(dest_rect, m_screen_rect - m_surface_origin);
-	if (dest_rect.width() > 0 && dest_rect.height() > 0)
+	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
+		return;
+	else
 	{
 		t_direct_device_context surface_dc(m_surface);
 		t_compatible_dc         bitmap_dc(surface_dc);

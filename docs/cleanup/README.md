@@ -50,6 +50,9 @@ is reported as spent.
 - [Control flow](control-flow.md): `goto`, bare blocks, loops, assignments in conditions
 - [Members](members.md): order, size, and those without a meaning
 - [Null pointer constants](null-constants.md)
+- [Default arguments](default-arguments.md)
+- [Warnings of the compilers](compiler-warnings.md)
+- [Names that are ours](name-review.md), and what proves the others
 
 ## Two forms that both are original
 

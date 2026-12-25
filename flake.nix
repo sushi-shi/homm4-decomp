@@ -106,6 +106,19 @@
         '';
       };
 
+      # The readers of tools/ with their tests and documentation: `nix flake check` builds them. They need nothing of the game.
+      homm4-rust-tools = nightly-rustPlatform.buildRustPackage {
+        pname = "homm4-rust-tools";
+        version = "0.1.0";
+        src = ./tools;
+        cargoLock.lockFile = ./tools/Cargo.lock;
+        cargoBuildFlags = [ "--workspace" "--all-targets" ];
+        cargoTestFlags = [ "--workspace" "--all-targets" ];
+        postCheck = ''
+          RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --offline
+        '';
+      };
+
       # The current directory's checkout wins over an inherited HOMM4_DIR.
       homm4-cli = pkgs.writeShellScriptBin "homm4" ''
         HOMM4_DIR="$(${pkgs.runtimeShell} ${./scripts/project-root.sh} --select)" || exit 1
@@ -153,9 +166,11 @@
       '';
     in {
       packages.${system} = {
-        inherit toolchains second-toolchain toolchain-release vostok-delinker objdiff objdiff-cli;
+        inherit toolchains second-toolchain toolchain-release vostok-delinker objdiff objdiff-cli homm4-rust-tools;
         default = toolchains;
       };
+
+      checks.${system}.rust-tools = homm4-rust-tools;
 
       devShells.${system} = {
         # Reading, disassembly, scores: no Wine.

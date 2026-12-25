@@ -341,7 +341,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	t_town_building building;
 	int             row;
 	t_window*       image;
-	t_window*       window;
+	t_window*       window; // the parent keeps each of them
 	t_screen_rect   text_rect = m_bitmaps->find("building_text")->get_rect();
 
 	for (i = 0; i < k_button_count; i++)

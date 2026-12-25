@@ -204,10 +204,6 @@ public:
 	{
 		return m_known_spells.test(spell);
 	}
-	std::bitset<k_spell_count> const& get_known_spells() const
-	{
-		return m_known_spells;
-	}
 	int get_level() const
 	{
 		return m_level;

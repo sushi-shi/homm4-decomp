@@ -11,7 +11,7 @@ t_adv_mire_effect::get_animation()	986f134d0ee1	nothing proposed, nothing found
 t_adv_mire_effect::t_adv_mire_effect(const t_army &)	b4f911769096	nothing proposed, nothing found
 t_adventure_animation_spell_effect::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	15337e8eee45	the offset of get_rect proposed as a helper: wrong, draw_to and get_rect have the length and the calls of 2002 as they are
 t_adventure_animation_spell_effect::get_rect() const	be9cd4b4136d	nothing proposed, nothing found
-t_adventure_animation_spell_effect::on_idle()	4217662d2a3d	2002 has 40 bytes more without another call: a test of m_done in front (17), more around the frame; Complete does not have the test
+t_adventure_animation_spell_effect::on_idle()	4217662d2a3d	the same calls in the same order; left are 40 bytes of the debug build without a call, not known: 17 in front of the first one (a test of a flag that returns, of m_done for example, has that length), 2 in front of on_move_begin, 7 behind it, 4 behind finish and 10 behind on_move_end. Complete has no trace of them
 t_adventure_animation_spell_effect::run_modal()	108063daf0f1	nothing proposed, nothing found
 t_adventure_animation_spell_effect::t_adventure_animation_spell_effect(const t_adventure_object &, bool, t_cached_ptr<t_animation>)	b82e93610875	nothing proposed, nothing found
 t_adventure_spell_effect::accept(t_abstract_adv_object_visitor &)	b4f911769096	nothing proposed, nothing found

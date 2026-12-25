@@ -3,9 +3,9 @@ name	hash	note
 are_campaigns_available(t_expansion_version)	02dbdc48960f	Complete's own, not in 2002; read, nothing written out
 get_grayed_splashscreen_cache(int, t_expansion_version)	c062da8d8b7f	Complete's own, not in 2002; read, nothing written out
 get_splashscreen_cache(int, t_expansion_version)	d5ceaa9379f5	Complete's own, not in 2002; read, nothing written out
-t_campaign_selection_dialog::cancel_clicked(t_button *)	48e0dd101c95	equal to 2002
-t_campaign_selection_dialog::create_buttons()	77adff839795	2002 had six functions, one for each campaign, and no versions; read, nothing written out
-t_campaign_selection_dialog::create_icons()	396a66b294b2	equal to 2002
-t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id)	1655191bef0f	2002 asserts the id and the new header (places and lengths), where Complete returns without a header; the carry-in test and the choice of a position are Complete's
-t_campaign_selection_dialog::initialize()	e32ccdcf1a95	2002 called an empty create_text at the end, Complete does not
+t_campaign_selection_dialog::cancel_clicked(t_button *)	b59a9b1054ba	equal to 2002
+t_campaign_selection_dialog::create_buttons()	33c65a174253	2002 had a loop with a switch of six branches, one handler and one picture for each campaign, and the place by the keyword with _campaign behind it: compiled so, equal to the debug build in size and calls. From there: origin and rect stand at the top. Everything with the versions, the files and the finished campaigns is of Complete; before: 2002 had six functions, one for each campaign, and no versions; read, nothing written out
+t_campaign_selection_dialog::create_icons()	cc0cd90ccd5b	equal to 2002
+t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id)	3ac37bc8df8a	compiled as in 2002: equal to the debug build in size and calls. There it returns bool, takes an int, looks for it in the table of the campaigns with an assertion in the loop (which 1.0 has too, without a use of the result), asserts get() of the new header, and the dialog lies in a block of its own; Complete has none of that: set_visible(true) stands in front of the destructor there, so the else is right; before: 2002 asserts the id and the new header (places and lengths), where Complete returns without a header; the carry-in test and the choice of a position are Complete's
+t_campaign_selection_dialog::initialize()	2d9197463ce0	2002 called an empty create_text at the end, Complete does not
 t_campaign_selection_dialog::t_campaign_selection_dialog(t_window *, t_expansion_version)	01216560a42e	2002 had no version argument; the rest is the same

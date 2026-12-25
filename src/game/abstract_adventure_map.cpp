@@ -5,9 +5,7 @@
 #include <algorithm>
 #include <assert.h>
 
-#include "abstract_adventure_tile.h"
-#include "adventure_map_view_cell.h"
-#include "adventure_object.h"
+#include "abstract_adv_object.h"
 #include "external_string.h"
 #include "adv_object_model.h"
 #include "isometric_map.h"
@@ -17,6 +15,13 @@
 #include "transition_mask.h"
 #include "transitions.h"
 #include "va.h"
+
+// What a new ground changes.
+struct t_abstract_adventure_map::t_apply_height_map_result
+{
+	t_vector_set<t_map_point_2d> points;         // the corners that have another height or another light now
+	std::map<int, int>           height_changes; // of the objects, by their number
+};
 
 // The objects are found by the part of the view that they are drawn in: the view is divided into
 // cells, and each cell has a list of the images in it, from the farthest to the nearest.

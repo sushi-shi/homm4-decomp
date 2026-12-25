@@ -18,9 +18,9 @@
 #include "artifact_spell_immunity.h"
 #include "attackable_object.h"
 #include "cached_ptr.h"
-#include "can_cast.h"
 #include "combat_actor.h"
 #include "combat_creature_list.h"
+#include "combat_cursor_mode.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "creature_ability.h"
@@ -45,7 +45,6 @@ class t_window;
 struct t_attack_angle;
 struct t_pixel_24;
 
-enum t_combat_cursor_mode;
 enum t_wall_bonus;
 
 // The two models that a hero gets by a cheat. The first moves 15000 farther, the second at most
@@ -136,6 +135,8 @@ struct t_combat_creature_ai_data
 
 int const k_haste_speed = 3; // what haste adds
 int const k_haste_movement = 900;
+int const k_breath_range = 9;    // in cells, beyond the range of its other attacks
+int const k_sanctuary_turns = 6; // that it lasts
 
 class t_combat_creature : public t_combat_actor,
 						  public t_abstract_combat_creature,
@@ -534,7 +535,7 @@ public:
 	void                     set_default_spell(t_spell spell)
 	{
 		m_default_spell = spell;
-		m_preferred_action = t_combat_cursor_mode(3);
+		m_preferred_action = k_combat_cursor_mode_spell;
 	}
 	void                     set_defending(bool defending)
 	{
@@ -609,11 +610,12 @@ private:
 
 	void add_influence(t_combat_creature* target, t_creature_influence_bonus const& bonus);
 	void begin_rebirth();
+	// Not in Complete, no source yet.
 	void clear_spells(t_town_type alignment, t_combat_action_message const& message);
 	// Whether the spell would be active with one spell more and one less.
 	bool consider_active(t_spell spell, t_spell added, t_spell removed) const
 	{
-		return added == spell || is_active(spell) && removed != spell;
+		return added == spell || (is_active(spell) && removed != spell);
 	}
 	virtual void do_update_original_army(t_creature_array** armies);
 	int  get_damage_done_limit(bool ranged) const;

@@ -145,6 +145,7 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 	}
 
 	t_screen_rect          portrait_rect = ring_bitmaps->find("portrait")->get_rect();
+	t_screen_point         origin(0, 0); // Dead in retail (never used)
 	t_screen_point         offset;
 	t_button*              button;
 	t_bitmap_layer_window* portrait;
@@ -198,7 +199,9 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 		t_player_color  color = player.get_color();
 		t_bitmap_layer* layer = m_banners->find(k_player_color_keyword[color]);
 
-		new t_bitmap_layer_window(layer, t_screen_point(0, 0), window);
+		t_bitmap_layer_window* flag = // Dead in retail (never read)
+			new t_bitmap_layer_window(layer, t_screen_point(0, 0), window);
+
 		m_flags.push_back(window);
 	}
 }
@@ -207,7 +210,7 @@ VA(0x008a8570, 0x21a)
 void t_town_prison_window::update_frames(int first_prisoner)
 {
 	t_screen_point   position;
-	t_adventure_map* map = m_frame->get_map();
+	t_adventure_map* map = m_frame->get_map(); // Dead in retail (never read)
 	int              i;
 	int              prisoner = first_prisoner;
 

@@ -1,9 +1,13 @@
 # Vendor dependencies
 
 `zlib-1.1.3/` is the part of the official zlib 1.1.3 release that the game was linked with: the files for deflate, inflate and
-the checksums, without `gzio.c` and the examples. They are unchanged. `config/units.toml` compiles them as C with
-Service Pack 3 and `/Gr`, which the executable proves. The official `zlib-1.1.3.tar.gz` has the SHA-256
+the checksums, without `gzio.c` and the examples. `config/units.toml` compiles them as C with Service Pack 3 and `/Gr`, which the
+executable proves. The official `zlib-1.1.3.tar.gz` has the SHA-256
 `cae5847bc0e1cf113d3f70d037400da3e47c2e2b7b1c96b0b08447a5fbb906f4`.
+
+One line of it is changed: `zconf.h` says that `ZEXPORT` is `__fastcall`. The library has that convention from `/Gr`, the game is
+compiled without `/Gr`, and it calls `@inflate@8`, so its declarations must say so. That the authors wrote it in this header is
+not proven. `orig/zconf.h` is the file of the release, and `zconf.h.patch` the difference.
 
 Bink and the Miles Sound System came with the game as DLLs. The folder has the version that the game used, and holds:
 
@@ -28,6 +32,7 @@ this project, CC0, covers only what is ours, so not these files.
 | Library | How the game uses it | What stands in for it here |
 | --- | --- | --- |
 | DirectPlay, DirectDraw, DirectSound | COM and DLLs | the DirectX 8.0 SDK, a part of the toolchain ([config/project.toml](../config/project.toml), `[toolchain.directx]`) |
+| GameSpy, query and reporting | linked in, all functions dropped | its terms forbid a copy; the 468 bytes of data are written from the program: `src/game/gamespy_*.c` |
 | Windows | DLLs | the headers and import libraries of the toolchain |
 | SmartHeap 6.01 | linked in | [include/smrtheap.h](../include/smrtheap.h), our own declarations of what the game calls |
 | GameSpy's query and reporting library | linked in, but never called: only its data is left | nothing; [config/retail/gaps.tsv](../config/retail/gaps.tsv) lists the ranges |

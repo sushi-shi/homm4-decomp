@@ -102,7 +102,7 @@ void t_adv_move_booster::get_bonus(t_creature_array const& army, int& amount, in
 	{
 		case 0:
 			amount = 500;
-			days = 7;
+			days = k_days_in_week;
 			break;
 		case 1:
 			amount = 1000;
@@ -128,8 +128,8 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 	int days;
 
 	get_bonus(army, amount, days);
-	if (days > 7)
-		days = 7;
+	if (days > k_days_in_week)
+		days = k_days_in_week;
 
 	bool has_effect = false;
 	int  i;
@@ -189,13 +189,13 @@ void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& poi
 
 		if (stack.get_number() == 0)
 			continue;
-		stack.add_timed_bonus(stat, 1, get_type(), 7);
+		stack.add_timed_bonus(stat, 1, get_type(), k_days_in_week);
 	}
 
 	t_player* player = army->get_owner();
 
 	if (player != 0 && !player->is_computer())
-		show_dialog(army, 200, 7, point);
+		show_dialog(army, 200, k_days_in_week, point);
 }
 
 VA(0x00448f80, 0x12c)
@@ -231,5 +231,5 @@ void t_adv_pathfinder::get_bonus(t_creature_array const& army, int& amount, int&
 	if (steps < 2)
 		steps = 2;
 	amount = (cost - 100) * steps;
-	days = 7;
+	days = k_days_in_week;
 }

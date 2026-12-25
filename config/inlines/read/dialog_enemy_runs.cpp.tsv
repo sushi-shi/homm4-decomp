@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_dialog_enemy_runs::fight_clicked(t_button *)	f6639e852a5f	equal to 2002
-t_dialog_enemy_runs::quick_combat_clicked(t_button *)	885d59817064	equal to 2002
-t_dialog_enemy_runs::run_clicked(t_button *)	e469104898c4	equal to 2002
-t_dialog_enemy_runs::t_dialog_enemy_runs(t_window *)	b149efaf7683	equal to 2002
+t_dialog_enemy_runs::fight_clicked(t_button *)	c5adb3529a0c	equal to 2002
+t_dialog_enemy_runs::quick_combat_clicked(t_button *)	799f0af03af3	equal to 2002
+t_dialog_enemy_runs::run_clicked(t_button *)	8b67f734a139	equal to 2002
+t_dialog_enemy_runs::t_dialog_enemy_runs(t_window *)	56ec00e4a115	equal to 2002

@@ -5,7 +5,6 @@
 
 #include "army_array.h"
 #include "bitmap_layer_cache_window.h"
-#include "bitmap_layer_window.h"
 #include "button.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -98,7 +97,7 @@ protected:
 	virtual void on_visibility_change();
 	void         select(t_button* button, int index);
 	void         set_first_visible(int index);
-	void         set_highlight(int selected); // among all armies
+	void         set_highlight(int index); // among all armies
 	void         set_scrollbar();
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;

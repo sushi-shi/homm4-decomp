@@ -301,15 +301,37 @@ What this decided about headers:
   `t_windows_game`. 27 units and about ten said so, against four that did.
 - 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
 
+**Complete decides, 2002 only proposes.** Before an include goes because of a number, build the unit and ask
+`homm4 order UNIT`: a line "missing" or "initializers" says that Complete's unit has the constants of that header.
+`script_conditional_action` had `adventure_map.h` so, which 2002 has not.
+
 When a number is wrong, look for the header whose numbers are missing or too many in several units, and for what those units have
 in common that the others lack. In one unit alone many headers explain a difference of 2.
 
 What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`, the statics of `resource_directory.h` and
-`cross_campaign_carryover.h`. One difference is not explained: `abstract_adventure_map.h` takes one number fewer in the debug
-build, although the debug map names everything that takes one in ours.
+`cross_campaign_carryover.h`.
+
+`abstract_adventure_map.h` had two causes at once, which hid each other. It only names `t_apply_height_map_result`, whose
+`std::map<int, int>` takes 2; the struct stands at the top of the source. And it includes `abstract_adventure_tile.h` and
+`adventure_map_view_cell.h` behind all others, 1 each. With both, 299 units have all numbers of 2002, with one of them 257 at
+most. When no single change explains a header, try pairs of which one takes numbers and the other gives some.
 
 The order can decide about code: `add_damage` at `0x00555ef0` is the original's only with a large header in front of
 `attackable_object.h`.
+
+## The order of the members of a template
+
+A debug object of 2002 has the members of a class template that its unit uses in the order of the class, whatever the order of
+the definitions behind it:
+
+1. first those whose body stands in the class,
+2. then those that are only declared there, in the order of their declarations; of several with one name the last declared
+   comes first.
+
+So the class can be put in order from many units at once. `t_owned_ptr` had its operators in front of `release`, `reset` and `swap`:
+30 pairs of 201 stood against 2002; with the right order none does. In `t_cached_ptr` the private functions come first. Both rules
+were found by moving one declaration at a time and reading our debug object again. A virtual function that the class itself
+adds cannot move, its place in the vftable is fixed.
 
 ## What .bss says
 
@@ -340,7 +362,8 @@ the names. A namespace has a table of its own with 256 places.
 
 `windows_game` is the last C++ object, and zlib the first library. The data between them belongs to nine objects of the C compiler
 of Visual C++ 6 with a service pack (build 8966). LINK dropped all their functions, since nobody calls them, but data that is no
-COMDAT stays when its object was loaded. So we have no code to match here, and our image lacks these bytes:
+COMDAT stays when its object was loaded. So we have no code to match here. The initialized data is written from the program's bytes, in
+`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. The `.bss` is a gap in our image:
 
 | address | bytes | what it is |
 |:---|---:|:---|
@@ -354,7 +377,7 @@ COMDAT stays when its object was loaded. So we have no code to match here, and o
 | `0x00ad2559` | up to 2,879 | `.bss` up to `0x00ad3098`, where the next library begins |
 
 The words, the server and the default structure with a pointer to it are those of GameSpy's Query & Reporting, a library that games
-of that time got as C source. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What the nine
+of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What the nine
 objects needed of Windows and of the runtime still shows in the import tables and in the order of LIBCMT's objects
 (`scripts/homm4/build/link.py`).
 
@@ -453,12 +476,21 @@ nothing else. So:
 | `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<bitset>`, `<algorithm>`, `<memory>`, `<functional>`, `<limits>`, `<fstream>`, `<sstream>`, `<streambuf>`, `<windows.h>`, `<ddraw.h>`, `<assert.h>`, `<math.h>`, `<stdio.h>` | cannot be told | in front of `<string>` or behind it, each leaves the `/Yc` object, all functions of the units with source and their order as they are (tried on the 37 units where a function of the header or the frame before a function matters). Over all 175 units with source at that time, `<windows.h>` in front of `<string>` or behind it, and up to 15,000 more declarations, changed no exact function |
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
 
-**It did not hold the Windows headers, as far as the functions tell.** Which of two calls of equal cost comes first depends on
-the number of symbols in front ([regalloc.md](../vc6/regalloc.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
-which numbers each function is the original's. In the units that still have open functions, 28 functions are witnesses
-([the table](../vc6/state-oracle.md#the-witnesses-for-the-number-of-symbols)). All but one hold with 0 to 3,190 symbols more than
-ours, and with no other number below 65,536. `<windows.h>` adds 40,955 to 45,758. The function that once asked for these
-headers, `set_abilities` at `0x00655f90`, only had another type of the loop variable.
+**It did not hold the Windows headers.** Which of two calls of equal cost comes first depends on the number of symbols in front
+([regalloc.md](../vc6/regalloc.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for which numbers each function is the
+original's ([the table](../vc6/state-oracle.md#the-witnesses-for-the-number-of-symbols)). Three larger common headers were tried on
+all units:
+
+| in the common header | exact functions that it breaks | functions that it makes exact |
+|:---|:---|:---|
+| `<windows.h>`, `<string>` | 15, such as `0x00555ef0`, `0x00631d80` and `0x00842f80` | none |
+| the same with `<ddraw.h>` and `<dsound.h>` of DirectX 8.0 and the containers | 13 of the 15 | none |
+| `<string>`, `<vector>`, `<list>`, `<map>`, `<set>`, `<algorithm>` | none | none |
+
+With `<windows.h>` in front `network_manager` does not compile either, since `<winsock2.h>` has to come first. The containers
+cannot be told. A function that seems to ask for more symbols in front lacks an include of its unit: `army.h` in
+`combat_spell_single_target` and `adventure_map_window.h` in `dialog_view_world.h` were found so, each with the numbers of 2002
+as the second witness.
 
 - One witness is no evidence: first try other forms of its source, and the order of the unit's own includes.
 - The standard headers at the front of `image_sequence.h` are not explained: with the headers of the game in front,
@@ -575,6 +607,10 @@ of a template, first ask where its members are defined.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In
   `adventure_frame` `function_2_handler` in front of `function_3_handler` showed that the helpers of the skill cheat are defined
   above `learn_skill_cheat`, although their code stands behind it.
+- **The debug build says more about the order than Complete**, because it keeps the functions that Complete expands everywhere:
+  `homm4 debug-map --cause order UNIT` shows which of them stand at another place in ours, and behind which function. In
+  `transition_calculator` it was the inline `get_type` of three classes that told where the others are defined. Where the two builds
+  disagree, Complete is right.
 - **A registration** (`_$E...`) stands where its object is defined: mostly behind the last function of its class, not at the
   end of the unit.
 

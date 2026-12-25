@@ -81,6 +81,8 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 	dialog->add_display_window(window, hero->get_name(false));
 }
 
+// Retail bug: the help says that the spell points rise to this share of the maximum. They rise by
+// it: a hero with half of his points has 85 percent of them after a Magic Well (35 percent).
 VA(0x00778dc0, 0xc33)
 void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                      t_adventure_frame* frame)

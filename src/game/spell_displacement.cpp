@@ -112,6 +112,8 @@ t_mouse_window* t_spell_displacement::get_cursor(int direction)
 int const k_max_displacement = 8; // cells
 
 // The last cell in that direction that has room for the creature.
+//
+// Retail bug: the text says 2 yards, that is 6 cells. This goes up to 8.
 VA(0x00860120, 0x17a)
 t_map_point_3d find_displacement_destination(t_combat_creature const& creature, t_map_point_2d direction)
 {

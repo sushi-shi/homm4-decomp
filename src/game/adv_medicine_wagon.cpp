@@ -101,6 +101,7 @@ void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const&
 	}
 }
 
+// The help text speaks of "a potion or two"; there are two or three.
 VA(0x004474e0, 0x1da)
 void t_adv_medicine_wagon::initialize(t_adventure_map& map)
 {

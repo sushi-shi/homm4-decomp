@@ -43,6 +43,7 @@
 #include "owned_ptr.h"
 #include "player.h"
 #include "player_color.h"
+#include "player_info_hider.h"
 #include "production_option.h"
 #include "profile.h"
 #include "progress_bar.h"
@@ -266,26 +267,6 @@ bool get_adjacent_space(t_adventure_map& map, t_adventure_object const* object, 
 }
 
 } // namespace
-
-// The next player must not see what the one before had.
-class t_player_info_hider
-{
-public:
-	t_player_info_hider(t_adventure_frame& frame)
-		: m_is_hiding(true), m_frame(frame)
-	{
-		m_frame.hide_player_info();
-	}
-	~t_player_info_hider()
-	{
-		if (m_is_hiding)
-			m_frame.show_player_info();
-	}
-
-private:
-	bool               m_is_hiding;
-	t_adventure_frame& m_frame;
-};
 
 VA(0x00479710, 0x279)
 void request_player(t_adventure_map& map, t_player const* player, bool always)

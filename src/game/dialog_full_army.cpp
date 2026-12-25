@@ -11,6 +11,7 @@
 #include "creature_array.h"
 #include "creature_array_window.h"
 #include "creature_array_wrapper.h"
+#include "dialog_garrison.h"
 #include "drag_creature.h"
 #include "external_string.h"
 #include "handler.h"
@@ -27,8 +28,6 @@
 #include "va.h"
 
 #include <iostream>
-
-extern t_bitmap_group_cache k_garrison_bitmaps;
 
 DATA(0x00ab91e0)
 static t_external_string const k_text_title("title.full_army");

@@ -3427,6 +3427,7 @@ rva	name	reason
 0x48c460	??0?$vector@W4t_creature_type@@V?$allocator@W4t_creature_type@@@std@@@std@@QAE@ABV01@@Z	equal bodies and references; the copy that was kept stands in threat_footprint
 0x48cac0	?add_child@t_popup_window@@MAEXPAVt_window@@@Z	equal bodies and references, also in mouse_window; the copy that was kept stands in timed_window
 0x4a0e00	?get_terrain_map@t_saved_combat@@QAEPAVt_battlefield_terrain_map@@XZ	equal bodies and references; the copy that was kept stands in town
+0x4a1620	??Citerator@?$_Tree@W4t_player_color@@U?$pair@$$CBW4t_player_color@@Ut_entry@t_password_challenge_listener@@@std@@U_Kfn@?$map@W4t_player_color@@Ut_entry@t_password_challenge_listener@@U?$less@W4t_player_color@@@std@@V?$allocator@Ut_entry@t_password_challenge_listener@@@5@@3@U?$less@W4t_player_color@@@3@V?$allocator@Ut_entry@t_password_challenge_listener@@@3@@std@@QBEPAU?$pair@$$CBW4t_player_color@@Ut_entry@t_password_challenge_listener@@@2@XZ	equal bodies and references; the copy that was kept stands in town
 0x4a1620	??Dconst_iterator@?$_Tree@KU?$pair@$$CBKUt_network_player_info@@@std@@U_Kfn@?$map@KUt_network_player_info@@U?$less@K@std@@V?$allocator@Ut_network_player_info@@@3@@2@U?$less@K@2@V?$allocator@Ut_network_player_info@@@2@@std@@QBEABU?$pair@$$CBKUt_network_player_info@@@2@XZ	equal bodies and references; the copy that was kept stands in -
 0x4a1620	??Dconst_iterator@?$_Tree@V?$t_counted_ptr@Vt_combat_creature@@@@V1@U_Kfn@?$set@V?$t_counted_ptr@Vt_combat_creature@@@@U?$less@V?$t_counted_ptr@Vt_combat_creature@@@@@std@@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@3@@std@@U?$less@V?$t_counted_ptr@Vt_combat_creature@@@@@4@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@4@@std@@QBEABV?$t_counted_ptr@Vt_combat_creature@@@@XZ	equal bodies and references; the copy that was kept stands in town
 0x4a1620	??Diterator@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@QBEAAV?$t_counted_ptr@Vt_caravan@@@@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
@@ -3625,7 +3626,7 @@ rva	name	reason
 0x4dbd90	_free	zcfree calls free and every destructor calls operator delete; both calls go here
 0x4e1740	__chkstk	one function with two names: chkstk.obj of the runtime defines both at its start
 0x4e2fe0	_stricmp	equal bodies and references; the copy that was kept stands in stricmp
+0x4e3150	_memicmp	equal bodies and references; the copy that was kept stands in memicmp
 0x4edd50	_strnicmp	equal bodies and references; the copy that was kept stands in strnicmp
-0x576698	??_C@_0L@LPCF@adv_object?$AA@	the same bytes as the prefix of the caches of adventure objects
 0x58edd4	??_7t_puzzle_window@@6Bt_window@@@	equal bodies and references; the copy that was kept stands in runtime
 0x58eeb0	??_7t_quest_log_window@@6Bt_window@@@	equal bodies and references; the copy that was kept stands in runtime

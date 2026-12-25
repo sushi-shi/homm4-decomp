@@ -1,7 +1,7 @@
 // The way of an army over the adventure map.
 //
-// Evidence: the functions of the unit adventure_path_finder that read and write a path, and the vftables 0x00978E00 and
-// 0x00978E68. write_path_data() (0x004FD680) has the bit fields of t_adventure_path_data; adventure_enemy_marker shows
+// Evidence: the functions of the unit adventure_path_finder that read and write a path, and the vftables 0x00978e00 and
+// 0x00978e68. write_path_data() (0x004fd680) has the bit fields of t_adventure_path_data; adventure_enemy_marker shows
 // what those about the enemies mean.
 #ifndef ADVENTURE_PATH_H
 #define ADVENTURE_PATH_H

@@ -4,10 +4,8 @@
 
 #include "adventure_frame.h"
 #include "adventure_map.h"
-#include "adventure_map_window.h"
 #include "adventure_sounds.h"
 #include "army.h"
-#include "basic_dialog.h"
 #include "creature_array.h"
 #include "dialog_mana_vortex.h"
 #include "external_string.h"

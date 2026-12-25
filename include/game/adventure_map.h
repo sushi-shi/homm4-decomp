@@ -1,7 +1,6 @@
 // The adventure map with everything on it, and the state of the game.
 //
-// Evidence: only the members that the units matched so far use are described. The debug map has the
-// names of the functions.
+// Evidence: the debug map has the names of the functions.
 #ifndef ADVENTURE_MAP_H
 #define ADVENTURE_MAP_H
 
@@ -200,6 +199,8 @@ public:
 	void                            add_deletion_marker(std::string const& name, t_adv_map_point const& point);
 	t_counted_ptr<t_carryover_data> build_carry_out_data(); // stores it first if that has not happened
 	t_counted_const_ptr<t_carryover_data> get_carry_in_data();
+	t_carryover_data const*         get_carry_out_data() const;
+	t_carryover_data*               get_carry_out_data();
 	int             get_new_single_use_id()
 	{
 		return m_next_single_use_id++;
@@ -345,9 +346,11 @@ public:
 	void                              add_magi_eye(t_adv_magi_eye& eye);
 	void                              add_gateway(t_counted_ptr<t_gateway> const& gateway);
 	void                              add_obelisk(t_adv_obelisk& obelisk);
+	std::vector<t_adv_obelisk>        get_obelisk_list(int color); // of all colors for -1
 	void                              add_shipyard(t_adv_shipyard& shipyard);
 	void                              add_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlpool);
 	std::vector<t_counted_ptr<t_adv_whirlpool> > get_whirlpools();
+	std::vector<t_counted_const_ptr<t_adv_whirlpool> > get_whirlpools() const;
 	void                              remove_shipyard(t_adv_shipyard& shipyard);
 	void                              remove_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlpool);
 
@@ -367,7 +370,9 @@ public:
 
 	void                              add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
 	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int type);
+	std::vector<t_counted_const_ptr<t_gateway> >       get_gateways(int type) const;
 	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int type);
+	std::vector<t_counted_const_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int type) const;
 	void                              remove_gateway(t_counted_ptr<t_gateway> const& gateway);
 	void                              remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
 	bool                              activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
@@ -375,6 +380,7 @@ public:
 	void assign_global_id(t_adventure_object* object, unsigned int const& global_id);
 	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
 	t_adventure_object_cache_manager* get_cache_manager();
+	void                              memory_cache_refrence_remove(unsigned int global_id);
 	t_hero*         create_hero(t_default_hero const& default_hero, t_town_type alignment) const;
 	unsigned int    get_new_global_adventure_id()
 	{
@@ -403,6 +409,9 @@ public:
 	void remove_object(unsigned int const& global_id);
 	void            remove(t_army* army);
 	void            remove(t_ownable_garrisonable_adv_object* garrison);
+	// How much the computer players want an artifact, with the spell of a parchment or a scroll.
+	t_ai_importance get_ai_importance_for_artifact(t_artifact const& artifact) const;
+	t_ai_importance get_ai_importance_for_artifact(t_artifact_type type, t_spell spell) const;
 	void            remove(t_town* town);
 	void            add_caravan(t_counted_ptr<t_caravan> caravan);
 	void            remove_caravan(t_counted_ptr<t_caravan> caravan);
@@ -417,6 +426,7 @@ public:
 	std::vector<t_counted_ptr<t_adv_subterranean_gate> > const& get_subterranean_gates();
 	void remove_subterranean_gate(t_counted_ptr<t_adv_subterranean_gate> const& gate);
 	void add_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry);
+	std::vector<t_counted_const_ptr<t_adv_ferry> > get_ferries() const;
 	// The ferries between which an army can travel.
 	std::vector<t_counted_const_ptr<t_adv_ferry> > get_ferries_in_group(t_counted_const_ptr<t_adv_ferry> ferry) const;
 	void                       remove_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry);
@@ -498,13 +508,11 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
-	// Evidence: in 2002 it was !is_land(point). In the game four of its callers have the tile in a local; those of
-	// is_land do not.
+	// Evidence: in 2002 it was !is_land(point). This body makes its callers in the game agree; only calculate_ferry_groups wants it
+	// dearer for the inliner (41 to 47 tuples, not 40).
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
-		t_adventure_tile const& tile = get_adv_tile(point);
-
-		return !tile.is_land();
+		return m_tiles.get(point).is_ocean();
 	}
 	bool is_cheater() const
 	{
@@ -751,6 +759,7 @@ protected:
 	void read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
 	               t_map_header const& header);
 	void mark_danger(); // for the selected army
+	void add_player(t_counted_ptr<t_player> player);
 	bool set_players(t_map_header const& header, t_player_setup const* setups);
 	virtual void stamp_object(int object_id);
 	void stamp_object_height(t_adventure_object const& object);

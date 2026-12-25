@@ -34,7 +34,7 @@ private:
 	int m_footprint_size;
 };
 
-VA(0x0060B880, 0x4)
+VA(0x0060b880, 0x4)
 int t_potential_creature::get_footprint_size() const
 {
 	return m_footprint_size;
@@ -47,14 +47,14 @@ bool t_potential_creature::is_creature() const
 
 } // namespace
 
-VA(0x0060B890, 0x28)
+VA(0x0060b890, 0x28)
 t_combat_obstruction_finder::t_combat_obstruction_finder(t_battlefield& battlefield, bool is_siege)
 	: t_combat_path_finder_base(battlefield.get_size()), m_battlefield(battlefield)
 {
 	m_is_siege = is_siege;
 }
 
-VA(0x0060B8C0, 0x1B7)
+VA(0x0060b8c0, 0x1b7)
 void t_combat_obstruction_finder::initialize()
 {
 	if (m_is_initialized)
@@ -102,7 +102,7 @@ void t_combat_obstruction_finder::initialize()
 	}
 }
 
-VA(0x0060BA80, 0x272)
+VA(0x0060ba80, 0x272)
 void t_combat_obstruction_finder::generate_paths()
 {
 	initialize();
@@ -149,7 +149,7 @@ void t_combat_obstruction_finder::generate_paths()
 	mark_reachable_points(get_combat_footprint(k_large_footprint_size));
 }
 
-VA(0x0060BD00, 0x165)
+VA(0x0060bd00, 0x165)
 t_map_point_2d t_combat_obstruction_finder::find_closest_point(t_map_point_2d const& point) const
 {
 	bool                      found = false;
@@ -197,7 +197,7 @@ t_map_point_2d t_combat_obstruction_finder::find_closest_point(t_map_point_2d co
 	return result;
 }
 
-VA(0x0060BE70, 0x173)
+VA(0x0060be70, 0x173)
 bool t_combat_obstruction_finder::find_obstruction(t_map_point_2d& result)
 {
 	t_potential_creature creature(2);
@@ -232,7 +232,7 @@ bool t_combat_obstruction_finder::find_obstruction(t_map_point_2d& result)
 	return false;
 }
 
-VA(0x0060C020, 0xDB)
+VA(0x0060c020, 0xdb)
 void t_combat_obstruction_finder::get_path(t_map_point_2d const& point, t_combat_path& path)
 {
 	generate_paths();
@@ -250,7 +250,7 @@ void t_combat_obstruction_finder::get_path(t_map_point_2d const& point, t_combat
 	}
 }
 
-VA(0x0060C100, 0x116)
+VA(0x0060c100, 0x116)
 void t_combat_obstruction_finder::seed(t_map_point_2d const& point)
 {
 	push_first_point(point);

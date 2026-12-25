@@ -400,18 +400,18 @@ static void read_traits()
 	enabled = get_installed_expansion() >= 1;
 	for (i = 0; i < k_gathering_storm_count; i++)
 	{
-		t_creature_traits& traits = k_creature_traits[k_gathering_storm_creatures[i]];
+		t_creature_traits& creature = k_creature_traits[k_gathering_storm_creatures[i]];
 
-		traits.enabled = enabled;
-		traits.expansion = 1;
+		creature.enabled = enabled;
+		creature.expansion = 1;
 	}
 	enabled = get_installed_expansion() >= 2;
 	for (i = 0; i < k_winds_of_war_count; i++)
 	{
-		t_creature_traits& traits = k_creature_traits[k_winds_of_war_creatures[i]];
+		t_creature_traits& creature = k_creature_traits[k_winds_of_war_creatures[i]];
 
-		traits.enabled = enabled;
-		traits.expansion = 2;
+		creature.enabled = enabled;
+		creature.expansion = 2;
 	}
 	set_creature_dwellings();
 	set_portraits();

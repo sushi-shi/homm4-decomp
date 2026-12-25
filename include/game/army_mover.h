@@ -1,7 +1,7 @@
 // Moves an army over the adventure map, one step whenever the program is idle.
 //
-// Evidence: the function table 0x0097B37C and those of the classes that are derived from it, and the constructor
-// (0x005437D0). The debug map has the names of the functions; the names of the members are ours.
+// Evidence: the function table 0x0097b37c and those of the classes that are derived from it, and the constructor
+// (0x005437d0). The debug map has the names of the functions; the names of the members are ours.
 #ifndef ARMY_MOVER_H
 #define ARMY_MOVER_H
 

@@ -42,7 +42,7 @@ std::string get_combat_actor_action_name(t_combat_actor_action_id action)
 VA(0x005d6180, 0x15e)
 t_combat_actor_action_id get_combat_action(std::string const& name)
 {
-	if (_strcmpi(name.c_str(), "stand") == 0)
+	if (stricmp(name.c_str(), "stand") == 0)
 		return k_combat_actor_action_base_frame;
 	return k_map[name];
 }

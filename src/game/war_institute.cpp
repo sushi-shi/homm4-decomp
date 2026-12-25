@@ -67,11 +67,9 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	if (army->get_owner_number() < 0)
 		return;
 
-	t_player* owner = army->get_owner();
-
-	if (owner->is_computer())
+	if (army->get_owner()->is_computer())
 	{
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			if (!player_can_afford(army, k_price))
 				return;

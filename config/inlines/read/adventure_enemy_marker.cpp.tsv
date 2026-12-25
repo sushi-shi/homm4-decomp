@@ -16,4 +16,4 @@ t_adventure_enemy_marker::mark_enemies(const t_adv_map_point &, int, int)	4e1110
 t_adventure_enemy_marker::mark_enemy(const t_army *, const t_adventure_path_finder_enemy_data_view &, t_skill_mastery)	3a58de9af98b	open function; 2002 has one call more and another frame, not found
 t_adventure_enemy_marker::set_army(t_creature_array *)	28b69a96b0a8	equal to 2002
 t_adventure_enemy_marker::set_path_type(t_path_search_type)	3accd3261f4c	equal to 2002
-t_adventure_enemy_marker::t_adventure_enemy_marker(t_adventure_map &)	82d9eea03bb8	2002 has a member with a constructor at the start of the class; Complete's object proves that it is gone
+t_adventure_enemy_marker::t_adventure_enemy_marker(t_adventure_map &)	82d9eea03bb8	2002 has a member with a constructor at the start of the class; Complete's object proves that it is gone; compiled so: equal

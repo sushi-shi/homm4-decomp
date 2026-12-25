@@ -2489,7 +2489,7 @@ bool t_town::update_model()
 	char const*        model_name = get_town_model_name(m_type, level, facing);
 	bool               result;
 
-	if (_strcmpi(model_name, get_model_name().c_str()) == 0)
+	if (stricmp(model_name, get_model_name().c_str()) == 0)
 		result = false;
 	else
 	{

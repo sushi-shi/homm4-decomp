@@ -57,9 +57,52 @@ t_war_institute::t_war_institute(t_skill_set const& allowed_skills, std::string 
 {
 }
 
-static void show_upgraded_hero_skill(t_hero* hero, t_skill skill, t_basic_dialog* dialog);
+// Adds the skill, its name and the hero below each other to the dialog.
+VA(0x008cae90, 0x423)
+static void show_upgraded_hero_skill(t_hero* hero, t_skill skill, t_basic_dialog* dialog)
+{
+	t_screen_rect  rect;
+	t_screen_point center;
+	t_window*      window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
+	t_window*      icon = new t_skill_icon(skill, t_screen_rect(0, 0, 40, 52), window);
 
-// Retail bug: the heroes of a computer player learn without paying.
+	center.x = icon->get_width() / 2;
+	center.y = icon->get_height();
+	center.y += 5;
+
+	t_string_vector      lines;
+	std::string          name = get_name(skill);
+	t_cached_ptr<t_font> font = get_font(16);
+
+	rect.left = 0;
+	rect.top = 0;
+	rect.right = font->wrap_text(lines, name.c_str(), 50, 100);
+	rect.bottom = lines.size() * font->get_height();
+	rect -= t_screen_point(rect.right / 2, 0);
+	rect += center;
+
+	t_text_window* text_window = new t_text_window(font, rect, window, name, t_pixel_24(0, 0, 0));
+
+	text_window->set_center_horizontal();
+	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
+	center.y += 45;
+
+	rect = t_screen_rect(0, 0, 52, 52);
+
+	t_window* portrait = new t_creature_icon_window(rect, window, hero, false);
+
+	rect = portrait->get_client_rect();
+	rect -= t_screen_point(rect.width() / 2, 0);
+	rect += center;
+	portrait->move(rect);
+	window->set_size_from_children();
+	dialog->add_display_window(window, hero->get_name(false));
+}
+
+// Retail bug: the heroes of a computer player learn without paying, the dead ones too.
+//
+// Retail bug: ai_value_to_hero() does not know which skills a map allows here. If a hero of a
+// computer player has none of them to improve, random() divides by 0.
 VA(0x008c9fd0, 0xeb8)
 void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                        t_adventure_frame* frame)
@@ -174,48 +217,6 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	dialog->open();
 	dialog->run_modal();
 	play_music(music);
-}
-
-// Adds the skill, its name and the hero below each other to the dialog.
-VA(0x008cae90, 0x423)
-static void show_upgraded_hero_skill(t_hero* hero, t_skill skill, t_basic_dialog* dialog)
-{
-	t_screen_rect  rect;
-	t_screen_point center;
-	t_window*      window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
-	t_window*      icon = new t_skill_icon(skill, t_screen_rect(0, 0, 40, 52), window);
-
-	center.x = icon->get_width() / 2;
-	center.y = icon->get_height();
-	center.y += 5;
-
-	t_string_vector      lines;
-	std::string          name = get_name(skill);
-	t_cached_ptr<t_font> font = get_font(16);
-
-	rect.left = 0;
-	rect.top = 0;
-	rect.right = font->wrap_text(lines, name.c_str(), 50, 100);
-	rect.bottom = lines.size() * font->get_height();
-	rect -= t_screen_point(rect.right / 2, 0);
-	rect += center;
-
-	t_text_window* text_window = new t_text_window(font, rect, window, name, t_pixel_24(0, 0, 0));
-
-	text_window->set_center_horizontal();
-	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	center.y += 45;
-
-	rect = t_screen_rect(0, 0, 52, 52);
-
-	t_window* portrait = new t_creature_icon_window(rect, window, hero, false);
-
-	rect = portrait->get_client_rect();
-	rect -= t_screen_point(rect.width() / 2, 0);
-	rect += center;
-	portrait->move(rect);
-	window->set_size_from_children();
-	dialog->add_display_window(window, hero->get_name(false));
 }
 
 VA(0x008cb2c0, 0x22f)

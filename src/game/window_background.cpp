@@ -16,7 +16,7 @@ t_window_background::t_window_background(t_cached_ptr<t_dialog_box_bitmaps> cons
 	construct();
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_window_background::t_window_background(t_cached_ptr<t_dialog_box_bitmaps> const& bitmaps, t_screen_rect const& rect,
                                          t_window* parent)
 	: t_window(k_invisible, parent)
@@ -226,7 +226,7 @@ void t_window_background::add_close_button(t_button* button, int result)
 		button->add_hotkey(t_key_event(k_key_enter));
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_window_background::close_click(t_button* button)
 {
 	close();

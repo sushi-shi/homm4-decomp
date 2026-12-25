@@ -719,9 +719,6 @@ bare number:in code	src/game/town.cpp	restored = 100;	A percentage.
 bare number:in code	src/game/town.cpp	maximum = *	A percentage.
 bare number:in code	src/game/town.cpp	while (i < 4 && possible_skills.any())	The four places of a school.
 bare number:in code	src/game/town.cpp	int *best_distance = 1000;	More than any distance on a map.
-bare number:in code	src/game/transition_calculator.cpp	*/ 16*	Half of the height of a tile, rounded up.
-bare number:in code	src/game/transition_calculator.cpp	*/ 32;	Half of the width of a tile, rounded away from the middle.
-bare number:in code	src/game/transition_calculator.cpp	if (mask_set >= 2 * k_mask_sets_per_group *	The third group.
 bare number:in code	src/game/transition_coordinates.cpp	*di*	A code is a number of four decimal digits, and a 4 in it stands for one of the last codes.
 bare number:in code	src/game/transition_mask.cpp	if (count < 0 || count > 1000)	A file with more is taken for a broken one.
 bare number:in code	src/game/turn_duration_timer.cpp	*seconds* / 1000;	From milliseconds to seconds.

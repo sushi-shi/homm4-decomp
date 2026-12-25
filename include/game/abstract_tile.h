@@ -187,7 +187,7 @@ public:
 		m_terrain_subtype = new_subtype;
 	}
 	void set_visibility(int team_num, t_tile_visibility visibility, t_skill_mastery anti_stealth);
-	// The vectors get the old transitions, or stay empty.
+	// Takes the transitions out of the vectors, which are empty afterwards.
 	void swap_transition_vectors(std::vector<t_terrain_transition>& terrain_transitions,
 	                             std::vector<t_road_transition>&    road_transitions);
 	bool write(std::streambuf& stream) const;

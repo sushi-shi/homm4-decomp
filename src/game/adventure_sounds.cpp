@@ -418,9 +418,9 @@ void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map
 			{
 				sound->get_sound_ptr()->stop(true);
 				i = active_sounds.erase(i);
+				continue;
 			}
-			else
-				++i;
+			++i;
 		}
 	}
 }

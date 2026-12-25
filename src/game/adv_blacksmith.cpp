@@ -369,7 +369,7 @@ void t_adv_conservatory::create_items_list()
 		spells[i].reset();
 	for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (get_spell_alignment(spell) == alignment && spell_is(spell, k_spell_property_teachable, false)
+		if (get_spell_alignment(spell) == alignment && is_teachable(spell)
 		    && m_allowed_spells.test(spell))
 			spells[get_spell_level(spell) - 1].set(spell);
 	}
@@ -405,11 +405,12 @@ void t_adv_conservatory::create_items_list()
 
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 			{
-				if (!choices.test(spell))
-					continue;
-				if (number == 0)
-					break;
-				number--;
+				if (choices.test(spell))
+				{
+					if (number == 0)
+						break;
+					number--;
+				}
 			}
 			count++;
 			add_item(item, spell);

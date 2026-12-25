@@ -205,7 +205,7 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 		if (version >= 1)
 		{
 			rock_terrain_type
-			    = validate_range(static_cast<t_rock_terrain_type>(get<unsigned char>(stream)), 0, k_rock_terrain_count);
+			    = validate_range(static_cast<t_rock_terrain_type>(get<unsigned char>(stream)), 0, k_rock_terrain_type_count);
 			has_rock_terrain_transition = get<unsigned char>(stream) != 0;
 		}
 		else

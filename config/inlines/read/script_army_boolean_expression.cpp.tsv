@@ -1,0 +1,21 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_army_has_alignment::do_evaluate(const t_creature_array *) const	eeffb9a76286	h4-combatwin	no difference to 2002
+t_script_army_has_alignment::evaluate(const t_expression_context_army &) const	a2c59c7943d1	h4-combatwin	no difference to 2002
+t_script_army_has_alignment::evaluate(const t_expression_context_global &) const	471923a36e09	h4-combatwin	no difference to 2002
+t_script_army_has_alignment::evaluate(const t_expression_context_hero &) const	76601166580f	h4-combatwin	no difference to 2002
+t_script_army_has_alignment::evaluate(const t_expression_context_object &) const	471923a36e09	h4-combatwin	no difference to 2002
+t_script_army_has_alignment::evaluate(const t_expression_context_town &) const	8815ae778c6d	h4-combatwin	no difference to 2002
+t_script_army_has_alignment::read(std::streambuf &, int)	9d4aa9dabc75	h4-combatwin	no difference to 2002
+t_script_army_has_alignment::read_from_map(std::streambuf &, int)	d0a9dfe14559	h4-combatwin	no difference to 2002
+t_script_army_has_alignment::write(std::streambuf &) const	70e01370a508	h4-combatwin	no difference to 2002
+t_script_army_has_hero::do_evaluate(const t_creature_array *) const	ae17b80706ed	h4-combatwin	no difference to 2002
+t_script_army_has_hero::evaluate(const t_expression_context_army &) const	e09e2351eca1	h4-combatwin	no difference to 2002
+t_script_army_has_hero::evaluate(const t_expression_context_global &) const	471923a36e09	h4-combatwin	no difference to 2002
+t_script_army_has_hero::evaluate(const t_expression_context_hero &) const	0780fcef576d	h4-combatwin	no difference to 2002
+t_script_army_has_hero::evaluate(const t_expression_context_object &) const	471923a36e09	h4-combatwin	no difference to 2002
+t_script_army_has_hero::evaluate(const t_expression_context_town &) const	f0f9c05e8d80	h4-combatwin	no difference to 2002
+t_script_army_has_hero::get_hero_name() const	1a94ce1e4c81	h4-combatwin	no difference to 2002
+t_script_army_has_hero::read(std::streambuf &, int)	d3cd6dfbb7c1	h4-combatwin	no difference to 2002
+t_script_army_has_hero::read_from_map(std::streambuf &, int)	82eeee6dd477	h4-combatwin	no difference to 2002
+t_script_army_has_hero::write(std::streambuf &) const	30e4a1bb0378	h4-combatwin	no difference to 2002

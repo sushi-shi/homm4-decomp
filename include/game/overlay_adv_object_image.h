@@ -156,9 +156,9 @@ public:
 	{
 		std::vector<t_subimage>::const_iterator subimage;
 
-		m_subimages.reserve(other.m_subimages.size());
-		for (subimage = other.m_subimages.begin(); subimage != other.m_subimages.end(); subimage++)
-			m_subimages.push_back(t_subimage(m_image, subimage->get_column()));
+		m_subimage_vector.reserve(other.m_subimage_vector.size());
+		for (subimage = other.m_subimage_vector.begin(); subimage != other.m_subimage_vector.end(); subimage++)
+			m_subimage_vector.push_back(t_subimage(m_image, subimage->get_column()));
 	}
 	t_overlay_adv_object_image_base(t_base const& other, t_image const& image)
 		: t_base(other), t_overlay_adv_object_image_base_base(other.get_rect()), m_image(image)
@@ -168,12 +168,12 @@ public:
 
 	virtual typename t_base::t_abstract_subimage const& get_subimage(int subimage_num) const
 	{
-		assert(subimage_num >= 0 && subimage_num < m_subimages.size());
-		return m_subimages[subimage_num];
+		assert(subimage_num >= 0 && subimage_num < m_subimage_vector.size());
+		return m_subimage_vector[subimage_num];
 	}
 	virtual int get_subimage_count() const
 	{
-		return m_subimages.size();
+		return m_subimage_vector.size();
 	}
 
 protected:
@@ -197,7 +197,7 @@ private:
 		subimages.reserve(right_column - left_column);
 		for (int column = left_column; column != right_column; column++)
 			subimages.push_back(t_subimage(m_image, column));
-		m_subimages.swap(subimages);
+		m_subimage_vector.swap(subimages);
 	}
 	virtual t_screen_rect get_image_rect() const
 	{
@@ -205,7 +205,7 @@ private:
 	}
 
 	t_image const&          m_image;
-	std::vector<t_subimage> m_subimages;
+	std::vector<t_subimage> m_subimage_vector;
 };
 
 class t_overlay_adv_object_image_24

@@ -12,6 +12,7 @@
 #include "adv_object_flag.h"
 #include "adv_object_model.h"
 #include "adv_object_model_cache.h"
+#include "resource_traits.h"
 #include "strip_resource_name.h"
 #include "tile_size.h"
 #include "va.h"
@@ -116,6 +117,22 @@ void t_impl::set_model(t_resource_cache<t_adv_object_model> const& model)
 	m_flag_subimage = m_model->get_image().get_subimage_count();
 	m_time_offset = pick_time_offset(new_model->get_frames_per_second(), new_model->get_image().get_frame_count());
 	m_flag.swap(flag);
+}
+
+// Dead in retail (never called).
+t_impl& t_impl::operator=(t_impl const& other)
+{
+	t_owned_ptr<t_adv_object_flag> flag;
+
+	if (other.m_flag.get() != 0)
+		flag.reset(new t_adv_object_flag(*other.m_flag));
+	m_model = other.m_model;
+	m_flag_subimage = other.m_flag_subimage;
+	m_model_name = other.m_model_name;
+	m_time_offset = other.m_time_offset;
+	m_flag_color = other.m_flag_color;
+	m_flag.swap(flag);
+	return *this;
 }
 
 } // namespace abstract_stationary_adv_object_details
@@ -235,7 +252,7 @@ t_adv_object_model const& t_abstract_stationary_adv_object::get_model() const
 
 namespace
 {
-	std::string const k_prefix = "adv_object";
+	std::string const k_prefix = t_resource_traits<t_adv_object_model_24>::prefix;
 	std::string const k_extension = ".h4d";
 }
 

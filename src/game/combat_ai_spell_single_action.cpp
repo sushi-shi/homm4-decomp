@@ -16,7 +16,8 @@ void t_combat_ai_spell_single_action::weigh_action(t_combat_ai const& ai)
 	if (has_been_weighed())
 		return;
 
-	t_combat_creature* caster = m_battlefield.get_acting_creature();
+	t_battlefield&     battlefield = m_battlefield;
+	t_combat_creature* caster = battlefield.get_acting_creature();
 
 	m_single_target_spell->set_target(m_target);
 	m_single_target_spell->set_caster(caster);

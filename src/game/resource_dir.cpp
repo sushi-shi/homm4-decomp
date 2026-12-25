@@ -17,10 +17,10 @@
 namespace
 {
 	DATA(0x00a78cb4)
-	char g_read_mode[] = "rb"; // not the string of add_resource_file
+	static char g_read_mode[] = "rb"; // not the string of add_resource_file
 
 	DATA(0x00ac1a00)
-	t_resource_directory g_directory;
+	static t_resource_directory g_directory;
 }
 
 // Null for a resource that does not exist or is not in a file.

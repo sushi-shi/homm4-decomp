@@ -77,8 +77,8 @@ namespace
 			biography.keyword = (*row)[0];
 			biography.portrait_id = find_hero_portrait(biography.keyword);
 			biography.name = (*row)[1];
-			biography.is_male = _strcmpi((*row)[2].c_str(), "male") == 0;
-			biography.is_generic = _strcmpi((*row)[3].c_str(), "generic") == 0;
+			biography.is_male = stricmp((*row)[2].c_str(), "male") == 0;
+			biography.is_generic = stricmp((*row)[3].c_str(), "generic") == 0;
 			biography.hero_class = get_hero_class((*row)[3]);
 			biography.text = (*row)[4];
 
@@ -132,10 +132,10 @@ t_default_hero_list::t_default_hero_list()
 
 	for (i = 0; i < g_default_heroes.size(); i++)
 	{
-		int portrait_id = g_default_heroes[i].portrait_id;
+		t_hero_biography const& biography = g_default_heroes[i];
 
-		if (portrait_id > maximum)
-			maximum = portrait_id;
+		if (biography.portrait_id > maximum)
+			maximum = biography.portrait_id;
 	}
 	m_portrait_use_counts.insert(m_portrait_use_counts.end(), maximum + 1, 0);
 	m_biography_use_counts.insert(m_biography_use_counts.end(), g_default_heroes.size(), 0);
@@ -373,9 +373,9 @@ bool hero_allowed_by_default(int portrait_id)
 {
 	read_table();
 
-	int biography_id = g_portrait_to_biography_id_table[portrait_id];
+	int biography_id = get_default_biography_id_from_portrait_id(portrait_id);
 
-	if (biography_id < 0 || biography_id >= g_default_heroes.size())
-		return false;
-	return g_default_heroes[biography_id].is_allowed;
+	if (biography_id >= 0 && biography_id < g_default_heroes.size())
+		return g_default_heroes[biography_id].is_allowed;
+	return false;
 }

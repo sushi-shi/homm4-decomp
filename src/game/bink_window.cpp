@@ -20,7 +20,7 @@ std::string get_bink_resource_name(std::string name)
 	char const* prefix = t_resource_traits<t_bink_wrapper>::prefix;
 	int         length = strlen(prefix);
 
-	if (_strnicmp(name.c_str(), prefix, length) != 0)
+	if (strnicmp(name.c_str(), prefix, length) != 0)
 		result = format_string("%s.%s.h4d", prefix, name.c_str());
 	else
 		result = name;

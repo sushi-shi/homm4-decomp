@@ -1,7 +1,7 @@
 // An obstacle or a part of a castle on the battlefield. It consists of the stationary objects for the segments of its model,
 // and moves their animation.
 //
-// Evidence: the constructor 0x00637A90 and read (0x00638360) give the layout, 0x60 bytes; the names of the functions are those
+// Evidence: the constructor 0x00637a90 and read (0x00638360) give the layout, 0x60 bytes; the names of the functions are those
 // of the debug build.
 #ifndef COMPOUND_OBJECT_H
 #define COMPOUND_OBJECT_H

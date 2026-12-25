@@ -1,7 +1,9 @@
 // The numbers of a creature or a hero that a bonus can change.
 //
 // Evidence: a stack keeps one bonus for each of 16 types (the constructor at 0x00650f40 clears them). The types with
-// a name are those that the scripts' actions and icons use; the names of the constants are ours.
+// a name are those that the scripts' actions and icons use; the names of the constants are ours. Nothing gives a bonus of
+// type 3 or 15 and nothing asks for one. The pictures of icons.stats (shots, melee and ranged attack and defense and
+// others) and the attributes of the campaign editor have no numbers, so that they do not tell which it was.
 #ifndef STAT_TYPE_H
 #define STAT_TYPE_H
 

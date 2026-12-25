@@ -795,7 +795,7 @@ t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_c
 		int column = 0;
 		int height = 1;
 
-		for (; column < 32; column += 2, height += 2)
+		for (; column < k_adventure_tile_width / 2; column += 2, height += 2)
 		{
 			for (int i = 0; i < 2; i++)
 			{
@@ -803,7 +803,7 @@ t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_c
 				offset += height;
 			}
 		}
-		for (height = 31; column < k_adventure_tile_width; column += 2, height -= 2)
+		for (height = k_adventure_tile_height - 1; column < k_adventure_tile_width; column += 2, height -= 2)
 		{
 			for (int i = 0; i < 2; i++)
 			{

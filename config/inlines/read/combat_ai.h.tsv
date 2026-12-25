@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_combat_ai::get_actor()	e4393cdf11cc	names1	read beside 2002, nothing lost
-t_combat_ai::get_actor() const	e4393cdf11cc	names1	read beside 2002, nothing lost
+t_combat_ai::get_actor()	e4393cdf11cc	names1	equal to 2002
+t_combat_ai::get_actor() const	e4393cdf11cc	names1	equal to 2002

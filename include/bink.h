@@ -44,7 +44,7 @@ struct BINKSUMMARY
 	unsigned int FrameRateDiv;
 	unsigned int TotalOpenTime;
 	unsigned int TotalFrames;
-	unsigned int m_unknown_24[22];
+	unsigned int OtherStatistics[22]; // the library fills them in, the game asks for none of them
 };
 
 typedef void*(__stdcall* BINKSNDSYSOPEN)(unsigned int parameter);

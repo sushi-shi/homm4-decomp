@@ -1,7 +1,7 @@
 // Plays the pictures of one action of a creature.
 //
-// Evidence: 0x007DCC40 to 0x007DCF60 and the inline functions 0x005F47F0, 0x00568BC0 and
-// 0x00568C40.
+// Evidence: 0x007dcc40 to 0x007dcf60 and the inline functions 0x005f47f0, 0x00568bc0 and
+// 0x00568c40.
 #ifndef PLAY_COMBAT_ANIMATION_H
 #define PLAY_COMBAT_ANIMATION_H
 

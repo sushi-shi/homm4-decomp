@@ -976,9 +976,9 @@ static t_external_string const k_text_confirm_restart("restart_game.misc");
 VA(0x004a8600, 0x1c1)
 void t_adventure_frame::restart_game()
 {
+	assert(m_map_window);
 	if (!yes_no_dialog(k_text_confirm_restart))
 		return;
-	assert(m_map_window);
 	replay_turn_finish();
 	if (!m_map_window->halt_movement())
 		return;
@@ -2316,7 +2316,7 @@ VA(0x004b41b0, 0x23)
 void t_adventure_frame::end_turn_animation_finished(t_window* window)
 {
 	window->set_visible(false);
-	if (m_end_turn_button != 0)
+	if (m_end_turn_button)
 		m_end_turn_button->set_visible(true);
 }
 
@@ -3050,13 +3050,12 @@ static void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t
 	type_handler = add_2nd_argument(add_1st_argument(function_3_handler(choose_skill_level_cheat), army_and_hero), window);
 	for (skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 	{
-		if (hero->get_skill(skill) >= k_mastery_grandmaster)
-			continue;
-		if (get_primary_skill(skill) != primary_skill)
-			continue;
-		handler = add_argument(type_handler, skill);
-		menu->add_item(get_skill_name(skill), handler, "");
-		count++;
+		if (hero->get_skill(skill) < k_mastery_grandmaster && get_primary_skill(skill) == primary_skill)
+		{
+			handler = add_argument(type_handler, skill);
+			menu->add_item(get_skill_name(skill), handler, "");
+			count++;
+		}
 	}
 	if (count == 1)
 		handler();
@@ -3305,14 +3304,12 @@ t_army* t_adventure_frame::create_army(t_adventure_object* source, t_army* army,
 		return 0;
 	if (army == old_army)
 	{
-		t_creature_array& creatures = army->get_creatures();
-
-		if (creatures.empty())
+		if (army->get_creatures().empty())
 			return 0;
 
 		t_adv_map_point point;
 
-		if (!source->find_adjacent_space(point, creatures) && !source->find_nearby_space(point, creatures))
+		if (!source->find_adjacent_space(point, *army) && !source->find_nearby_space(point, *army))
 			return 0;
 		army = new t_army(old_army);
 		army->update_state();
@@ -3825,7 +3822,7 @@ void t_adventure_frame::set_army_mode(bool army_mode)
 				m_army_window->set_army(0);
 			else
 			{
-				m_army_window->set_army(m_selected_army.get());
+				m_army_window->set_army(&m_selected_army->get_creatures());
 				m_creature_details.set_boat(m_selected_army->is_boat());
 				m_map->display_selection(m_selected_army.get());
 			}
@@ -3908,13 +3905,12 @@ void t_adventure_frame::mouse_move(t_mouse_event const& event)
 	if (get_mouse_position(this) != event.point)
 		return;
 	m_scroll_direction = get_scroll_direction(event.point, m_border_distance);
-	if (m_scroll_direction != k_direction_count)
-	{
-		m_mouse_scrolls = true;
-		if (!is_active())
-			resume_idle_processing();
-		on_idle();
-	}
+	if (m_scroll_direction == k_direction_count)
+		return;
+	m_mouse_scrolls = true;
+	if (!is_active())
+		resume_idle_processing();
+	on_idle();
 }
 
 VA(0x004be1f0, 0x4c)
@@ -3958,12 +3954,17 @@ void t_adventure_frame::on_idle()
 		set_cursor(m_scroll_cursor.window.get(), true);
 
 		// The directions of the map are turned by an eighth against those of the screen.
-		t_map_point_2d offset = get_direction_offset(t_direction((direction + 1) & 7));
+		direction = clockwise(direction, 1);
+
+		t_map_point_2d offset = get_direction_offset(direction);
+		t_screen_point delta;
 		t_screen_point position = m_map_window->get_view_pos();
 
 		if (border_distance < 5)
 			step *= 4;
-		m_map_window->move_view(position + t_screen_point(offset.column * step, offset.row * step));
+		delta.x = offset.column * step;
+		delta.y = offset.row * step;
+		m_map_window->move_view(position + delta);
 		m_key_scroll_direction = get_key_direction();
 	}
 	else
@@ -4006,9 +4007,9 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 		if (get_map()->is_valid(point))
 		{
 			t_adventure_path path;
-			t_adventure_map* map = get_map();
+			t_adventure_map*        map = get_map();
+			t_adventure_tile const& tile = (*map)[point];
 
-			(*map)[point];
 			if (map->is_ramp_open(position, direction))
 				point.on_bridge = !point.on_bridge;
 			get_path_finder()->get_path(point, path);
@@ -4264,13 +4265,16 @@ bool t_adventure_frame::key_down(t_key_event event)
 VA(0x004bf690, 0x2e)
 bool t_adventure_frame::key_press(char character)
 {
-	if (character != '`')
-		return t_window::key_press(character);
-	if (memory_window_is_open())
-		close_memory_window();
-	else
-		show_memory_window();
-	return true;
+	switch (character)
+	{
+		case '`':
+			if (memory_window_is_open())
+				close_memory_window();
+			else
+				show_memory_window();
+			return true;
+	}
+	return t_window::key_press(character);
 }
 
 DATA(0x00a985f0)
@@ -5121,33 +5125,33 @@ void t_adventure_frame::set_view_level(int level)
 {
 	if (m_map->get_num_levels() <= 1)
 	{
-		if (m_underground_button != 0)
+		if (m_underground_button)
 		{
 			m_underground_button->enable(false);
 			m_underground_button->set_visible(true);
 		}
-		if (m_surface_button != 0)
+		if (m_surface_button)
 			m_surface_button->set_visible(false);
 		return;
 	}
 	if (level == 1)
 	{
-		if (m_surface_button != 0)
+		if (m_surface_button)
 		{
 			m_surface_button->enable(true);
 			m_surface_button->set_visible(true);
 		}
-		if (m_underground_button != 0)
+		if (m_underground_button)
 			m_underground_button->set_visible(false);
 	}
 	else
 	{
-		if (m_underground_button != 0)
+		if (m_underground_button)
 		{
 			m_underground_button->enable(true);
 			m_underground_button->set_visible(true);
 		}
-		if (m_surface_button != 0)
+		if (m_surface_button)
 			m_surface_button->set_visible(false);
 	}
 	get_map_window()->set_view_level(level);

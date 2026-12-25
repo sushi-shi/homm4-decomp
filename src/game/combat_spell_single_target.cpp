@@ -10,6 +10,7 @@
 #include "combat_spell_registration.h"
 #include "combat_target.h"
 #include "creature_stack.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -215,7 +216,7 @@ t_spell const k_simple_spells[] = {k_spell_fire_resistance, k_spell_luck, k_spel
                                    k_spell_speed, k_spell_strength, k_spell_terrain_walk};
 
 t_combat_spell_registration<t_simple_single_target_spell> const k_simple_registration(k_simple_spells,
-                                                                                     sizeof(k_simple_spells) / sizeof(t_spell));
+                                                                                     ELEMENTS_OF(k_simple_spells));
 }
 
 namespace
@@ -2207,7 +2208,7 @@ public:
 t_spell const k_missile_spells[] = {k_spell_fire_bolt, k_spell_ice_bolt, k_spell_magic_arrow, k_spell_magic_fist};
 
 t_combat_spell_registration<t_missile_spell> const k_missile_registration(k_missile_spells,
-                                                                          sizeof(k_missile_spells) / sizeof(t_spell));
+                                                                          ELEMENTS_OF(k_missile_spells));
 }
 
 VA(0x0061a730, 0x18)
@@ -2364,7 +2365,7 @@ public:
 
 t_spell const k_damage_spells[] = {k_spell_holy_word, k_spell_implosion, k_spell_lightning, k_spell_disintegrate};
 
-t_combat_spell_registration<t_damage_spell> const k_damage_registration(k_damage_spells, sizeof(k_damage_spells) / sizeof(t_spell));
+t_combat_spell_registration<t_damage_spell> const k_damage_registration(k_damage_spells, ELEMENTS_OF(k_damage_spells));
 }
 
 t_damage_spell::t_damage_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
@@ -2485,8 +2486,8 @@ double get_poison_value(t_combat_creature const& target, int poison)
 		turns = hits / poison;
 		damage = hits;
 	}
-	if (turns >= sizeof(factors) / sizeof(double))
-		turns = sizeof(factors) / sizeof(double) - 1;
+	if (turns >= ELEMENTS_OF(factors))
+		turns = ELEMENTS_OF(factors) - 1;
 	return target.get_ai_value(damage) * factors[turns];
 }
 

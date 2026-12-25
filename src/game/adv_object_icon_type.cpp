@@ -3,6 +3,7 @@
 #include "adv_object_icon_type.h"
 
 #include "adv_object_type.h"
+#include "elements_of.h"
 #include "material.h"
 #include "va.h"
 
@@ -60,7 +61,7 @@ namespace
 		{
 			int i;
 
-			for (i = 0; i < sizeof(k_type_icons) / sizeof(k_type_icons[0]); i++)
+			for (i = 0; i < ELEMENTS_OF(k_type_icons); i++)
 				table[k_type_icons[i].type].icon_type = k_type_icons[i].icon_type;
 			table[k_adv_object_material_pile].subtype_icon_types = k_material_icons;
 			table[k_adv_object_mine].subtype_icon_types = k_mine_icons;

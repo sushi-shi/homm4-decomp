@@ -70,6 +70,7 @@
 #include "creature_array.h"
 #include "creature_traits.h"
 #include "dialog_combat_creature.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -2220,7 +2221,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 			m_state = k_combat_state_action;
 		return true;
 	}
-	for (int i = 0; i < sizeof(k_incapacitating_spells) / sizeof(k_incapacitating_spells[0]); i++)
+	for (int i = 0; i < ELEMENTS_OF(k_incapacitating_spells); i++)
 	{
 		if (creature->is_active(k_incapacitating_spells[i]))
 		{

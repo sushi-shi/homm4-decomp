@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <list>
 
+#include "elements_of.h"
 #include "enum_operators.h"
 
 #include "ai_combat_data_cache.h"
@@ -38,7 +39,7 @@ namespace
 typedef std::list<t_simulated_creature_index> t_simulated_creature_list;
 
 static t_spell const  k_area_effect_spells[] = { k_spell_fireball, k_spell_inferno, k_spell_fire_ring };
-static unsigned const k_area_effect_spell_count = sizeof(k_area_effect_spells) / sizeof(k_area_effect_spells[0]);
+static unsigned const k_area_effect_spell_count = ELEMENTS_OF(k_area_effect_spells);
 
 VA(0x0050b1b0, 0x1b9)
 t_ai_combat_data_cache::t_ai_combat_data_cache()

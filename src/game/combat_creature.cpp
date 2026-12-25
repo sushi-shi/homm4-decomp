@@ -30,6 +30,7 @@
 #include "creature_stack.h"
 #include "creature_traits.h"
 #include "delay_effect.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
@@ -4233,7 +4234,7 @@ bool t_combat_creature::has_nonmissile_damage_spells() const
 		k_spell_inferno, k_spell_kreegan_fire, k_spell_lightning
 	};
 
-	return ::can_cast_spells(*this, nonmissile_damage_spells, sizeof(nonmissile_damage_spells) / sizeof(nonmissile_damage_spells[0]));
+	return ::can_cast_spells(*this, nonmissile_damage_spells, ELEMENTS_OF(nonmissile_damage_spells));
 }
 
 VA(0x005f8ee0, 0x2d)
@@ -4247,7 +4248,7 @@ bool t_combat_creature::has_damage_spells() const
 		k_spell_lightning, k_spell_magic_arrow, k_spell_magic_fist
 	};
 
-	return ::can_cast_spells(*this, damage_spells, sizeof(damage_spells) / sizeof(damage_spells[0]));
+	return ::can_cast_spells(*this, damage_spells, ELEMENTS_OF(damage_spells));
 }
 
 VA(0x005f8f10, 0x2d)
@@ -4259,7 +4260,7 @@ bool t_combat_creature::has_missile_spells() const
 		k_spell_fire_bolt, k_spell_ice_bolt, k_spell_magic_arrow, k_spell_magic_fist
 	};
 
-	return ::can_cast_spells(*this, missile_spells, sizeof(missile_spells) / sizeof(missile_spells[0]));
+	return ::can_cast_spells(*this, missile_spells, ELEMENTS_OF(missile_spells));
 }
 
 // What it is worth to go farther in a turn: the nearest enemy is reached in fewer turns.

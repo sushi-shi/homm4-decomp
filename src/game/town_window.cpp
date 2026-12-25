@@ -43,6 +43,7 @@
 #include "dialog_choose_lord.h"
 #include "dialog_creature_portal.h"
 #include "dialog_mana_vortex.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
@@ -2426,7 +2427,7 @@ void t_town_window::check_for_grail()
 
 	armies[0] = &m_town->get_garrison();
 	armies[1] = m_army.get() != 0 ? &m_army->get_creatures() : 0;
-	for (i = 0; artifact == 0 && i < sizeof(armies) / sizeof(armies[0]); i++)
+	for (i = 0; artifact == 0 && i < ELEMENTS_OF(armies); i++)
 	{
 		if (armies[i] == 0)
 			continue;

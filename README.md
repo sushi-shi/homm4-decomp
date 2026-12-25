@@ -25,7 +25,7 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,565 |   99.99% | last measured score                            |
+| CUR   |          23,567 |   99.99% | last measured score                            |
 | MAX   |          23,570 |  100.00% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one

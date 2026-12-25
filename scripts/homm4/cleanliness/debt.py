@@ -216,7 +216,8 @@ def twice(records: dict[str, list], sites: dict[str, list]) -> None:
 
 
 def proven(sites: dict[str, list]) -> None:
-    """Names of the debug build of October 2002 that the source lacks. A thing can be gone from Complete."""
+    """Names of the debug build of October 2002 that the source lacks, without those that Complete changed for a reason that
+    config/reviews gives already: debug_map.tsv, absent.tsv."""
     code = {path: re.sub(r"//[^\n]*", "", text) for path, text in scan.texts().items()}
     words = {word for text in code.values() for word in re.findall(r"\w+", text)}
     flat = re.sub(r"\s+", "", " ".join(code.values()))
@@ -224,12 +225,17 @@ def proven(sites: dict[str, list]) -> None:
     # The tables name a unit after its object, and so its source. Some of our units have the name of a neighbor.
     source = {**scan.units(), **{path.stem: path for path in scan.units().values()}}
 
+    def changed(unit: str, name: str, cause: str = "") -> bool:
+        return any(change.covers(cause or change.cause, unit, name) for change in tables.changes())
+
     def add(detail: str, unit: str, text: str) -> None:
+        if detail != "type" and changed(unit, text.lower() if detail == "assert" else text, {"assert": "string"}.get(detail, detail)):
+            return
         if unit in own:
             path = source.get(unit)
             sites["proven name"].append((detail, str(path.relative_to(ROOT)) if path else f"({unit})", 0, text))
 
-    types = {}
+    types, open_ = {}, set()
     for row in tsv.read(tables.SYMBOLS / "variables.tsv"):
         if row["kind"] == "assert":
             if "assert(" + re.sub(r"\s+|\.\.\.$", "", row["name"]) not in flat:
@@ -245,9 +251,11 @@ def proven(sites: dict[str, list]) -> None:
         if row["kind"] != "assert":
             for name in re.findall(r"(?:[UV]|W4)(t_\w+)@", row["name"]):
                 types.setdefault(name, row["unit"])
+                if name not in words and name not in open_ and not changed(row["unit"], row["name"]):
+                    open_.add(name)
     for name, unit in types.items():
         # A unit without a function or a table lost all of them to the linker, and its types with them.
-        if name not in words and "{" in code.get(source.get(unit), ""):
+        if name in open_ and "{" in code.get(source.get(unit), ""):
             add("type", unit, name)
 
 

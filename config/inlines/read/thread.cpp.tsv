@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_thread::get_exit_code() const	85e9b7e01e76	codecs2	equal to 2002
+t_thread::is_running() const	3225e0fd30b3	codecs2	equal to 2002
+t_thread::start()	ab89d578fd18	codecs2	equal to 2002
+t_thread::stop(bool)	33da73aec1c7	codecs2	equal to 2002
+t_thread::stop_requested() const	e8dff9d3c4f7	codecs2	equal to 2002
+t_thread::t_thread()	021f97ef9a99	codecs2	equal to 2002
+t_thread::wait_to_end()	65649e4ab758	codecs2	equal to 2002
+t_thread::~t_thread()	d384141e494f	codecs2	equal to 2002
+thread_function(void *)	078b5ace1239	codecs2	equal to 2002

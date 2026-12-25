@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_town_type_set::operator=(const std::bitset<k_town_type_count> &)	1bf7582b20d4	codecs2	equal to 2002
+t_town_type_set::t_town_type_set()	b4f911769096	codecs2	equal to 2002

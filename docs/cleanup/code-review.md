@@ -43,6 +43,7 @@ what is left to judge is names, constants and comments. The others get the full 
 | `t_combat_escape_data` | Everybody reads its members but `report_combat_results`, which has three getters | Two of them are needed there: with the members `positions` and `town_names` in their place its two functions are not exact. Nothing shows a getter elsewhere, and no other build has the class |
 | `t_simulated_combat::record_results` | the debug build has two calls more: one in front of the loop that revives the heroes, one behind the loop with `consolidate()` | Complete has no trace of them, and nothing says which functions they were |
 | `k_map_needs_addition` in `hero_portrait.h` | Three sources read that header only for this text. Its sister `k_map_needs_second_addition` stands in `installed_expansion.h`, where it belongs too | `hero.cpp` would need one include more and the others one less |
+| `0x006ee140` `t_dialog_password::ok_clicked` | its last two statements are the body of `close_with_result(1)` | the call in their place is not exact: it takes the budget from the copy of the text in front of it. `cancel_clicked` is therefore written the same way, although there the call gives the same code |
 
 ## Errors of the original
 

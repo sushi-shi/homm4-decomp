@@ -2,7 +2,7 @@
 name	hash	note
 t_dialog_adv_spell_target::close_dialog()	2f1cac0663db	read beside 2002, nothing lost
 t_dialog_adv_spell_target::get_status_text(const t_hero *) const	8c08e7b44a56	read beside 2002, nothing lost
-t_dialog_adv_spell_target::init(const std::vector<t_hero *> &, t_spell)	57e63b60e55d	every distance that differs is +3 or -3: position lies far there and button near, the names of two locals; nothing lost; compiled: the 175 calls agree, left 14 differences, all multiples of 3, places in the frame
+t_dialog_adv_spell_target::init(const std::vector<t_hero *> &, t_spell)	92162abac8c9	position.x lay far, position.y near and button near in 2002: display_origin and dialog_button (ours, by their buckets) make it equal to the debug build in size and in all 175 calls; before: every distance that differs is +3 or -3: position lies far there and button near, the names of two locals; nothing lost; compiled: the 175 calls agree, left 14 differences, all multiples of 3, places in the frame
 t_dialog_adv_spell_target::select_hero(t_button *, t_hero *)	9dd92b6ccccd	equal to 2002 now: a block behind the condition, no early return; before: read beside 2002, nothing lost
 t_dialog_healing_target::get_status_text(const t_hero *) const	bfe66fb16266	read beside 2002, nothing lost
 t_dialog_mana_target::get_status_text(const t_hero *) const	9b86947830af	read beside 2002, nothing lost

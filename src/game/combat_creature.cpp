@@ -1427,6 +1427,7 @@ bool t_combat_creature::is_incapacitated() const
 VA(0x005ef290, 0x484)
 void t_combat_creature::resolve_damage()
 {
+	int                     damage = m_new_damage; // Evidence: 2002 reads a member into a local here; which one is our reading.
 	std::string             text = format_string("-%i", m_new_damage);
 	int                     poison = get_new_poison();
 	t_battlefield&          battlefield = m_battlefield;
@@ -1452,18 +1453,17 @@ void t_combat_creature::resolve_damage()
 		battlefield.add_text(*this, format_string("-%i", absorbed), get_message_color(), k_message_icon_absorbed);
 	}
 
-	int damage = m_new_damage;
-
+	damage = m_new_damage;
 	if (m_spell_effects[k_spell_life_drain].is_active)
 	{
-		if (m_spell_effects[k_spell_life_drain].power > damage)
+		if (m_spell_effects[k_spell_life_drain].power > m_new_damage)
 		{
+			m_spell_effects[k_spell_life_drain].power -= m_new_damage;
 			m_new_damage = 0;
-			m_spell_effects[k_spell_life_drain].power -= damage;
 		}
 		else
 		{
-			m_new_damage = damage - m_spell_effects[k_spell_life_drain].power;
+			m_new_damage -= m_spell_effects[k_spell_life_drain].power;
 			clear_spell(k_spell_life_drain, message);
 		}
 	}
@@ -1486,7 +1486,7 @@ void t_combat_creature::resolve_damage()
 	}
 	if (losses > m_number)
 		losses = m_number;
-	m_wounds -= get_hit_points() * losses;
+	m_wounds -= losses * get_hit_points();
 	m_number -= losses;
 	m_last_losses = losses;
 	if (m_new_damage_is_permanent)
@@ -1892,7 +1892,7 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 			power += m_spell_effects[k_spell_life_drain].power;
 		break;
 	case k_spell_mana:
-		m_spell_points += power;
+		increase_spell_points(power);
 		return;
 	case k_spell_misfortune:
 		clear_spell(k_spell_fortune, message);
@@ -2777,7 +2777,11 @@ bool t_combat_creature::check_flinch(t_combat_action_message const& message)
 	return true;
 }
 
-// Evidence: the function had 79 bytes more in October 2002, without a call; what they did is not known. The game has none of them.
+// Up to version 2.2 the bodies that the guardian angel can bring back did not count: with the spell active the number went down
+// again, by the power of the spell or by `count`, whichever is less. This version counts them all, so the angel finds no bodies of
+// creatures that were killed for good.
+//
+// Evidence: the code of July 2002 and of US 2.2 in both callers; its length is that of the 79 bytes the debug build of 2002 has more.
 void t_combat_creature::increase_permanent_death_count(int count)
 {
 	m_permanent_deaths += count;
@@ -2806,13 +2810,13 @@ void t_combat_creature::kill_permanently(int count, t_combat_action_message cons
 		count = m_number;
 	if (m_guardian_robe > 0)
 	{
-		if (!m_robe_blocked_damage)
-		{
-			t_combat_action_message robe_message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_2);
+		if (m_robe_blocked_damage)
+			return;
 
-			m_guardian_robe--;
-			battlefield.start_animation(*this, k_spell_robe_of_the_guardian, robe_message);
-		}
+		t_combat_action_message robe_message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_2);
+
+		m_guardian_robe--;
+		battlefield.start_animation(*this, k_spell_robe_of_the_guardian, robe_message);
 		return;
 	}
 	increase_permanent_death_count(count);
@@ -2988,6 +2992,9 @@ void t_sequence_actions::operator()(t_combat_creature& creature)
 }
 
 // The handler is called at the end of the animation, after the handler that is already there.
+//
+// Evidence: not exact, because one destructor of the parameter `handler` that nothing reaches is missing at the end, as a second exit
+// from the function would leave it; that alone makes it exact with both compilers, and 2002 shows no such exit.
 VA(0x005f4660, 0x186)
 void t_combat_creature::append_handler(t_handler_1<t_combat_creature&> handler)
 {

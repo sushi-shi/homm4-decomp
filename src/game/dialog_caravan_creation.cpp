@@ -620,7 +620,7 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 }
 
 // Takes the places out of the lists that do not belong to the player any more.
-// Not exact: here the iterator has a second copy that runs along for the target of erase.
+// Not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()
 {

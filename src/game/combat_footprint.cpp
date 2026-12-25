@@ -6,6 +6,7 @@
 #include <map>
 
 #include "map_point_2d.h"
+#include "map_rect_2d.h"
 #include "va.h"
 
 VA(0x005fc750, 0x17)
@@ -80,34 +81,33 @@ t_combat_footprint const& get_combat_footprint(int size)
 VA(0x005fcc40, 0xc7)
 bool t_combat_footprint::overlaps(t_map_point_2d const& position, t_combat_footprint const& other) const
 {
-	t_map_point_2d start;
-	t_map_point_2d end;
+	t_map_rect_2d  rect;
 	int            size = get_size();
 	int            other_size = other.get_size();
 	t_map_point_2d point;
 
-	start.column = -position.column;
-	if (start.column < 0)
-		start.column = 0;
-	end.column = other_size - position.column;
-	if (end.column > size)
-		end.column = size;
-	if (end.column <= start.column)
+	rect.top_left.column = -position.column;
+	if (rect.top_left.column < 0)
+		rect.top_left.column = 0;
+	rect.bottom_right.column = other_size - position.column;
+	if (rect.bottom_right.column > size)
+		rect.bottom_right.column = size;
+	if (rect.right() <= rect.left())
 		return false;
-	start.row = -position.row;
-	if (start.row < 0)
-		start.row = 0;
-	end.row = other_size - position.row;
-	if (end.row > size)
-		end.row = size;
-	for (point.row = start.row; point.row < end.row; point.row++)
+	rect.top_left.row = -position.row;
+	if (rect.top_left.row < 0)
+		rect.top_left.row = 0;
+	rect.bottom_right.row = other_size - position.row;
+	if (rect.bottom_right.row > size)
+		rect.bottom_right.row = size;
+	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
 	{
 		bool const* cells = (*this)[point.row];
-		bool const* other_cells = other[point.row + position.row] + position.column;
+		bool const* other_cells = other[point.row + position.row];
 
-		for (point.column = start.column; point.column < end.column; point.column++)
+		for (point.column = rect.left(); point.column < rect.right(); point.column++)
 		{
-			if (cells[point.column] && other_cells[point.column])
+			if (cells[point.column] && other_cells[point.column + position.column])
 				return true;
 		}
 	}

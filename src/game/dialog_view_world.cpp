@@ -1020,11 +1020,7 @@ public:
 	       int team);
 
 	void clamp_viewport_pos(t_screen_point& point, t_map_pane::t_zoom_level zoom_level) const;
-	void close_dialog()
-	{
-		if (m_dialog.is_open())
-			m_dialog.close();
-	}
+	void close_dialog();
 	void create_close_button(t_help_block const& help);
 	void create_legend();
 	void create_legend_icon(t_adv_object_icon_type type);
@@ -1082,6 +1078,12 @@ void t_view_world_dialog::t_impl::clamp_viewport_pos(t_screen_point& point, t_ma
 	t_screen_point size = m_map_pane->get_viewport_size(zoom_level);
 
 	clamp_map_viewport_pos(point, size, map_rect);
+}
+
+void t_view_world_dialog::t_impl::close_dialog()
+{
+	if (m_dialog.is_open())
+		m_dialog.close();
 }
 
 VA(0x00700700, 0x28b)

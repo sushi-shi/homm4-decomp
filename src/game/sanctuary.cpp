@@ -65,6 +65,8 @@ t_sanctuary::t_sanctuary(std::string const& model_name)
 
 static t_external_string const k_text_resurrects_heroes("sanctuary_resurrects_heroes.misc");
 
+// Retail bug: t_player::build_creature_stack_set() does not look into the sanctuaries. So whoever
+// is in one when a map of a campaign is won does not go along to the next, and is missing there.
 VA(0x0080b120, 0x4eb)
 void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
@@ -125,6 +127,9 @@ int t_sanctuary::get_version() const
 	return k_version;
 }
 
+// Retail bug: on a new day this also selects the army of another human player who cannot pay. In a
+// network game the computer that ended the day shows that army and its creatures during the turn of
+// the opponent.
 VA(0x0080b630, 0x187)
 void t_sanctuary::dump_visitors()
 {
@@ -173,6 +178,8 @@ void t_sanctuary::process_new_day()
 	}
 }
 
+// Retail bug: it does not ask can_act(). In the turn of another player of a network game it seems
+// to work, and with the next map from that player all is as before.
 VA(0x0080b890, 0x170)
 void t_sanctuary::left_double_click(t_mouse_event const& event, t_adventure_frame* frame)
 {

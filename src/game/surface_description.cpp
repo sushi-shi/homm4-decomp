@@ -38,7 +38,7 @@ void set_size(DDSURFACEDESC2& description, int width, int height)
 	description.dwWidth = width;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void set_surface(DDSURFACEDESC2& description, void* data_ptr, int width, int height, int pitch, DDPIXELFORMAT& format)
 {
 	set_bitmap_mode(description);

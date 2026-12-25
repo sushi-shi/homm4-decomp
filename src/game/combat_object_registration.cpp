@@ -25,7 +25,7 @@ static t_combat_object_factory_base** get_create_functions()
 	return s_create_functions;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_combat_object_factory_base const* get_combat_object_factory(t_combat_object_type type)
 {
 	return get_create_functions()[type];

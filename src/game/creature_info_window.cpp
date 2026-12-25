@@ -67,7 +67,7 @@ void t_portrait_window::left_button_down(t_mouse_event const& event)
 	select();
 }
 
-// Folded with left_button_down.
+// Evidence: folded with left_button_down.
 void t_portrait_window::left_button_up(t_mouse_event const& event)
 {
 	select();

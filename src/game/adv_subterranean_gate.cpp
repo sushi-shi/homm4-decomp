@@ -210,7 +210,7 @@ void t_adv_subterranean_gate::read_postplacement(t_adventure_map& map)
 		t_adventure_object* object = map.get_object_by_global_id(m_exit_id);
 
 		m_exit = dynamic_cast<t_adv_subterranean_gate*>(object);
-		assert(m_exit.get() == 0 || m_exit->m_exit.get() == this);
+		assert(m_exit.get() == 0 || m_exit->m_exit_id == get_global_id());
 	}
 }
 

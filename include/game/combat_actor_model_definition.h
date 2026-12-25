@@ -11,7 +11,8 @@
 #include "map_point_3d.h"
 #include "resource_traits.h"
 
-// Evidence: the largest footprint is not known; the debug build has a limit from 0 to 127.
+// Evidence: the 100 for the largest footprint is our guess. The size of the test in the debug build
+// shows only that the limit is not above 127.
 struct t_combat_actor_model_definition_traits
 {
 	typedef t_combat_actor_action_id t_action_id;

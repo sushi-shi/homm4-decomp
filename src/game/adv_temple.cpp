@@ -112,6 +112,9 @@ static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_obje
 	dialog->add_display_window(window, stack.get_name(false));
 }
 
+// Retail bug: undead and mechanical creatures of a fitting alignment get nothing and
+// are not refused either, so an army of skeletons reads at the Temple of Death that it
+// has prayed today already.
 VA(0x004727e0, 0x584)
 void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                     t_adventure_frame* frame)
@@ -308,11 +311,8 @@ bool t_random_temple::preplacement(t_adventure_map& map, int pass)
 	case t_linkage_data::k_link_not_ready:
 		return true;
 	default:
-		// k_link_random, the answer for every object without a link, comes here too, so a
-		// debug build stops at every ordinary random temple. That is odd, but the debug
-		// build does not decide it: `case k_link_random:` behind the assertion has the same
-		// size and the same calls.
 		assert(false);
+	case t_linkage_data::k_link_random:
 		m_alignment = random(k_town_might);
 		break;
 	}

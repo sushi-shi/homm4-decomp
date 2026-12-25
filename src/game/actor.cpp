@@ -205,7 +205,7 @@ bool t_actor::read(std::streambuf& stream, int version)
 {
 	if (version == 0)
 		get<int>(stream);
-	m_frame_time = get<unsigned long>(stream);
+	m_frame_time = get<int>(stream);
 	m_frame_delay = get<int>(stream);
 	m_frame_count = get<unsigned short>(stream);
 	m_frame = get<unsigned short>(stream);

@@ -63,6 +63,10 @@ t_carryover_hero::t_carryover_hero(std::string const& model_name)
 	            t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));
 }
 
+// Without a hero of this name, or without any hero left, the place stays empty and nobody says so.
+//
+// Retail bug: nobody calls record_hero_usage() for the hero, as initialize() does for those of a
+// map. So a hero from a tavern who came along can stand in a tavern of this map once more.
 VA(0x005bef90, 0x426)
 void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 {

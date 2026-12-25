@@ -246,7 +246,6 @@ bare number:in code	*	*[[][3-9][]]*	The place in a list whose places have no nam
 bare number:in code	*	*random(*	The limits of a roll, and the seed that tells it from the others.
 bare number:in code	*	*m_random)(*	The limits of a roll, and the seed that tells it from the others.
 bare number:in code	*	*cmp(*	The length of the text beside it.
-bare number:in code	*	*wrapper(*1000)*	The movement of creatures that stand in no army. Only a caravan has another.
 bare number:in code	*	put<unsigned short>(stream, [0-9]*);	The version of the file that is written.
 bare number:in code	*	case [0-9]*:*	The switch says what is compared.
 bare number:in code	*	return *[0-9]*;*	The name of the function says what the number is.
@@ -374,6 +373,8 @@ same constant twice	src/game/*	*k_max_tile_height *	The two files share no heade
 same constant twice	src/game/*	*k_basic_terrain_count *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
 same constant twice	src/game/*	*k_drop_shadow_size *	The four dialogs share no header that is known to hold it, and a new one would change what the compiler has seen.
 same constant twice	src/game/*	*k_team_view_nothing *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_view_cell_shift *	The adventure map and the battlefield have cells of their own; the two files of the map share adventure_map_view_cell.h, see docs/cleanup/code-review.md.
+same constant twice	src/game/*	*k_view_cell_size *	As k_view_cell_shift.
 same constant twice	src/game/*	*k_last_backpack_place *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
 same function twice	include/game/rational.h	as *	The debug build of 2002 has both names.
 same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_for_answer *	Two classes, each in the unnamed namespace of its file.
@@ -658,7 +659,6 @@ bare number:in code	src/game/skill_properties.cpp	if (size < [58]2)	The size in 
 bare number:in code	src/game/mage_guild_window.cpp	*if (level == [34])	The third and the fourth level have the pictures of the first and the second.
 bare number:in code	src/game/main_menu.cpp	window->init_text_only(*, 90000, *	A time in milliseconds.
 bare number:in code	src/game/main_menu.cpp	t_item_locker *locker(m_items, *	The comment above says what is wrong with the number.
-bare number:in code	src/game/map_renderer.cpp	static t_bitmap_1d<unsigned char> instance(32);	Half of the width of a tile.
 bare number:in code	src/game/map_renderer.cpp	object.draw_subimage_to(*, pos, 8);	About half of k_opaque_alpha: the object shines through what covers it.
 bare number:in code	src/game/mini_map_renderer.cpp	color = alpha_blend16(color, 0, 5);	The opacity of the shadow at the border of the unknown.
 bare number:in code	src/game/mine.cpp	m_cost[[]*	What a mine on the vein costs.

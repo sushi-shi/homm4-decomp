@@ -116,32 +116,6 @@ t_attack_angle_list const& t_ai_combat_data_cache::get_attack_angles(t_combat_cr
 	return insertion.first->second;
 }
 
-static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells, bool defender_casts_spells,
-                          t_simulated_creature_list& creatures);
-
-VA(0x0050bf30, 0x111)
-void t_ai_combat_data_cache::calculate_approximate_battle_length()
-{
-	t_simulated_creature_list creatures;
-
-	m_approximate_battle_length = predict_combat(*m_battlefield, true, true, creatures);
-
-	t_simulated_creature_list::iterator iter = creatures.begin();
-	t_simulated_creature_list::iterator end = creatures.end();
-
-	for (; iter != end; ++iter)
-	{
-		t_simulated_creature_index&  index = *iter;
-		t_combat_creature&           creature = *index.creature;
-		t_combat_creature_ai_data&   data = creature.get_ai_data();
-		t_simulated_combat_creature& simulated_creature = *index.simulated_creature;
-
-		data.approximate_first_casualty_time = simulated_creature.get_first_casualty_time();
-		data.approximate_lifespan = simulated_creature.get_lifespan();
-		data.approximate_losses = simulated_creature.get_original_number() - simulated_creature.get_number();
-	}
-}
-
 // Returns the turns that the combat takes.
 VA(0x0050c050, 0x22b)
 static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells, bool defender_casts_spells,
@@ -170,6 +144,29 @@ static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells
 	combat.enable_spellcasting(true, defender_casts_spells);
 	combat.run();
 	return combat.get_turns();
+}
+
+VA(0x0050bf30, 0x111)
+void t_ai_combat_data_cache::calculate_approximate_battle_length()
+{
+	t_simulated_creature_list creatures;
+
+	m_approximate_battle_length = predict_combat(*m_battlefield, true, true, creatures);
+
+	t_simulated_creature_list::iterator iter = creatures.begin();
+	t_simulated_creature_list::iterator end = creatures.end();
+
+	for (; iter != end; ++iter)
+	{
+		t_simulated_creature_index&  index = *iter;
+		t_combat_creature&           creature = *index.creature;
+		t_combat_creature_ai_data&   data = creature.get_ai_data();
+		t_simulated_combat_creature& simulated_creature = *index.simulated_creature;
+
+		data.approximate_first_casualty_time = simulated_creature.get_first_casualty_time();
+		data.approximate_lifespan = simulated_creature.get_lifespan();
+		data.approximate_losses = simulated_creature.get_original_number() - simulated_creature.get_number();
+	}
 }
 
 // The dead of both sides count, so the answer is yes as soon as anybody dies who was not summoned.
@@ -223,7 +220,52 @@ int t_ai_combat_data_cache::get_approximate_first_casualty_time(t_combat_creatur
 	return creature.get_ai_data().approximate_first_casualty_time;
 }
 
-static void trim(t_attack_angle_list& angles, int movement);
+// Keeps the angles that need the fewest turns, and no two that are nearly the same: of two that
+// differ by less than 12 degrees the one farther from the target stays.
+static void trim(t_attack_angle_list& angles, int movement)
+{
+	if (angles.size() < 2)
+		return;
+
+	int best_time = 100;
+	int i;
+
+	for (i = angles.size() - 1; i >= 0; i--)
+	{
+		t_attack_angle& angle = angles[i];
+		int             time = (angle.path_cost - 1) / movement;
+
+		if (time < best_time)
+			best_time = time;
+	}
+	for (i = angles.size() - 1; i >= 0; i--)
+	{
+		t_attack_angle& angle = angles[i];
+		int             time = (angle.path_cost - 1) / movement;
+
+		if (time > best_time)
+			angles.erase(angles.begin() + i);
+	}
+	for (i = angles.size() - 1; i >= 0; i--)
+	{
+		int next = (i + 1) % angles.size();
+
+		if (i == next)
+			continue;
+
+		t_attack_angle& angle = angles[i];
+		t_attack_angle& next_angle = angles[next];
+
+		double          difference = get_difference(angle.angle, next_angle.angle);
+
+		if (difference >= 12.0)
+			continue;
+		if (angle.distance < next_angle.distance)
+			angles.erase(angles.begin() + i);
+		else
+			angles.erase(angles.begin() + next);
+	}
+}
 
 // Finds the places from which the creature can strike the target, sorted by the direction in which
 // it looks there. All cells around each object of the target are tried, for a gate has several.
@@ -341,53 +383,6 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	}
 	std::sort(result.begin(), result.end());
 	trim(result, creature.get_combat_movement());
-}
-
-// Keeps the angles that need the fewest turns, and no two that are nearly the same: of two that
-// differ by less than 12 degrees the one farther from the target stays.
-static void trim(t_attack_angle_list& angles, int movement)
-{
-	if (angles.size() < 2)
-		return;
-
-	int best_time = 100;
-	int i;
-
-	for (i = angles.size() - 1; i >= 0; i--)
-	{
-		t_attack_angle& angle = angles[i];
-		int             time = (angle.path_cost - 1) / movement;
-
-		if (time < best_time)
-			best_time = time;
-	}
-	for (i = angles.size() - 1; i >= 0; i--)
-	{
-		t_attack_angle& angle = angles[i];
-		int             time = (angle.path_cost - 1) / movement;
-
-		if (time > best_time)
-			angles.erase(angles.begin() + i);
-	}
-	for (i = angles.size() - 1; i >= 0; i--)
-	{
-		int next = (i + 1) % angles.size();
-
-		if (i == next)
-			continue;
-
-		t_attack_angle& angle = angles[i];
-		t_attack_angle& next_angle = angles[next];
-
-		double          difference = get_difference(angle.angle, next_angle.angle);
-
-		if (difference >= 12.0)
-			continue;
-		if (angle.distance < next_angle.distance)
-			angles.erase(angles.begin() + i);
-		else
-			angles.erase(angles.begin() + next);
-	}
 }
 
 VA(0x0050cc90, 0x40)
@@ -717,78 +712,6 @@ double t_ai_combat_data_cache::get_retaliation_weight_reduction(t_combat_creatur
 	return creature.get_retaliation_weight_reduction(ranged);
 }
 
-static double get_lowest_melee_retaliation(t_battlefield& battlefield, t_combat_creature const& creature,
-                                           t_combat_creature_list& result, t_ai_combat_data_cache& cache);
-static double get_lowest_ranged_retaliation(t_battlefield& battlefield, t_combat_creature const& creature,
-                                            t_combat_creature_list& result);
-
-// Finds out for each creature of this side what its retaliation would cost the enemy that attacks
-// it next. If the acting creature attacks it first, it draws the retaliation and spares its friend
-// that, so the computer takes so much off the price of the attack. Below Intermediate it does not.
-VA(0x0050e730, 0x5e3)
-void t_ai_combat_data_cache::compute_retaliation_weight_reductions(bool defender, bool ranged)
-{
-	if (m_retaliation_weight_reductions_are_valid[defender][ranged])
-		return;
-	m_retaliation_weight_reductions_are_valid[defender][ranged] = true;
-
-	t_battlefield&                   battlefield = *m_battlefield;
-	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
-	t_combat_creature_list::iterator target;
-	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	t_combat_creature*               acting_creature = battlefield.get_acting_creature();
-
-	for (iter = battlefield.creatures_begin(); iter != end; ++iter)
-	{
-		t_combat_creature* creature = *iter;
-
-		if (creature->belongs_to_defender() == defender)
-			creature->set_retaliation_weight_reduction(ranged, 0.0);
-	}
-	if (battlefield.get_difficulty() < k_difficulty_intermediate)
-		return;
-	for (iter = battlefield.creatures_begin(); iter != end; ++iter)
-	{
-		t_combat_creature* creature = *iter;
-
-		if (creature->belongs_to_defender() == defender)
-			continue;
-		if (creature == acting_creature)
-			continue;
-		if (creature->get_number() == 0)
-			continue;
-		if (creature->is_incapacitated())
-			continue;
-		if (creature->is_active(k_spell_song_of_peace))
-			continue;
-
-		t_combat_creature_list targets;
-		double                 reduction;
-
-		if (ranged)
-		{
-			if (creature->has_nonmissile_damage_spells())
-				continue;
-			if (!creature->has_missile_spells() && !battlefield.can_shoot(*creature))
-				continue;
-			reduction = get_lowest_ranged_retaliation(*m_battlefield, *creature, targets);
-		}
-		else
-		{
-			if (creature->has_damage_spells() || battlefield.can_shoot(*creature))
-				continue;
-			reduction = get_lowest_melee_retaliation(battlefield, *creature, targets, *this);
-		}
-		for (target = targets.begin(); target != targets.end(); ++target)
-		{
-			t_combat_creature* target_creature = *target;
-
-			if (reduction > target_creature->get_retaliation_weight_reduction(ranged))
-				target_creature->set_retaliation_weight_reduction(ranged, reduction);
-		}
-	}
-}
-
 // Fills the list with the enemies that the creature can reach first, and returns what the weakest
 // retaliation among them would cost it.
 static double get_lowest_melee_retaliation(t_battlefield& battlefield, t_combat_creature const& creature,
@@ -886,26 +809,71 @@ static double get_lowest_ranged_retaliation(t_battlefield& battlefield, t_combat
 	return lowest_value;
 }
 
-static double get_lowest_value(t_isometric_map<double> const& map, t_combat_footprint const& footprint,
-                               t_map_point_2d const& position);
-
-// What it costs the acting creature to stand there, as a number that is 0 or less: the worst of the
-// cells that it covers, but no more than all it is worth.
-VA(0x0050ed50, 0x112)
-double t_ai_combat_data_cache::get_influence_weight(t_map_point_2d const& point)
+// Finds out for each creature of this side what its retaliation would cost the enemy that attacks
+// it next. If the acting creature attacks it first, it draws the retaliation and spares its friend
+// that, so the computer takes so much off the price of the attack. Below Intermediate it does not.
+VA(0x0050e730, 0x5e3)
+void t_ai_combat_data_cache::compute_retaliation_weight_reductions(bool defender, bool ranged)
 {
-	if (!m_influence_map_is_valid)
-		create_influence_map();
+	if (m_retaliation_weight_reductions_are_valid[defender][ranged])
+		return;
+	m_retaliation_weight_reductions_are_valid[defender][ranged] = true;
 
-	t_battlefield&     battlefield = *m_battlefield;
-	t_combat_creature* creature = battlefield.get_acting_creature();
-	int                hits = creature->get_total_hits();
-	double             value = creature->get_ai_value(hits);
-	double             result = get_lowest_value(m_influence_map, creature->get_footprint(), point);
+	t_battlefield&                   battlefield = *m_battlefield;
+	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
+	t_combat_creature_list::iterator target;
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	t_combat_creature*               acting_creature = battlefield.get_acting_creature();
 
-	if (result < -value)
-		result = -value;
-	return result;
+	for (iter = battlefield.creatures_begin(); iter != end; ++iter)
+	{
+		t_combat_creature* creature = *iter;
+
+		if (creature->belongs_to_defender() == defender)
+			creature->set_retaliation_weight_reduction(ranged, 0.0);
+	}
+	if (battlefield.get_difficulty() < k_difficulty_intermediate)
+		return;
+	for (iter = battlefield.creatures_begin(); iter != end; ++iter)
+	{
+		t_combat_creature* creature = *iter;
+
+		if (creature->belongs_to_defender() == defender)
+			continue;
+		if (creature == acting_creature)
+			continue;
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->is_incapacitated())
+			continue;
+		if (creature->is_active(k_spell_song_of_peace))
+			continue;
+
+		t_combat_creature_list targets;
+		double                 reduction;
+
+		if (ranged)
+		{
+			if (creature->has_nonmissile_damage_spells())
+				continue;
+			if (!creature->has_missile_spells() && !battlefield.can_shoot(*creature))
+				continue;
+			reduction = get_lowest_ranged_retaliation(*m_battlefield, *creature, targets);
+		}
+		else
+		{
+			if (creature->has_damage_spells() || battlefield.can_shoot(*creature))
+				continue;
+			reduction = get_lowest_melee_retaliation(battlefield, *creature, targets, *this);
+		}
+		for (target = targets.begin(); target != targets.end(); ++target)
+		{
+			t_combat_creature* target_creature = *target;
+
+			if (reduction > target_creature->get_retaliation_weight_reduction(ranged))
+				target_creature->set_retaliation_weight_reduction(ranged, reduction);
+		}
+	}
 }
 
 static double get_lowest_value(t_isometric_map<double> const& map, t_combat_footprint const& footprint,
@@ -932,46 +900,23 @@ static double get_lowest_value(t_isometric_map<double> const& map, t_combat_foot
 	return result;
 }
 
-static void mark_all_multi_headed_attacks(t_battlefield& battlefield, t_isometric_map<double>& map,
-                                          t_combat_creature const& creature, t_ai_combat_data_cache& cache);
-static void mark_area_effects(t_battlefield& battlefield, t_isometric_map<double>& map, t_combat_creature const& creature,
-                              t_ai_combat_data_cache& cache);
-static void mark_melee_ranges(t_battlefield& battlefield, t_isometric_map<double>& map, t_combat_creature const& creature,
-                              t_ai_combat_data_cache& cache);
-
-// Marks where the acting creature is in danger from the enemies. Below Advanced the map stays
-// empty, and the computer does not think of such things.
-VA(0x0050ee70, 0x324)
-void t_ai_combat_data_cache::create_influence_map()
+// What it costs the acting creature to stand there, as a number that is 0 or less: the worst of the
+// cells that it covers, but no more than all it is worth.
+VA(0x0050ed50, 0x112)
+double t_ai_combat_data_cache::get_influence_weight(t_map_point_2d const& point)
 {
-	if (m_influence_map_is_valid)
-		return;
+	if (!m_influence_map_is_valid)
+		create_influence_map();
 
 	t_battlefield&     battlefield = *m_battlefield;
 	t_combat_creature* creature = battlefield.get_acting_creature();
+	int                hits = creature->get_total_hits();
+	double             value = creature->get_ai_value(hits);
+	double             result = get_lowest_value(m_influence_map, creature->get_footprint(), point);
 
-	m_influence_map_is_valid = true;
-	if (m_influence_map.get_size() == 0)
-		m_influence_map.initialize(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0.0);
-
-	t_map_point_2d point;
-
-	point.row = m_influence_map.get_size();
-	while (point.row--)
-	{
-		point.column = m_influence_map.get_row_start(point.row);
-
-		int     count = m_influence_map.get_row_size(point.row);
-		double* cell = &m_influence_map.get(point);
-
-		while (count--)
-			*cell++ = 0.0;
-	}
-	if (battlefield.get_difficulty() < k_difficulty_advanced)
-		return;
-	mark_melee_ranges(*m_battlefield, m_influence_map, *creature, *this);
-	mark_area_effects(*m_battlefield, m_influence_map, *creature, *this);
-	mark_all_multi_headed_attacks(*m_battlefield, m_influence_map, *creature, *this);
+	if (result < -value)
+		result = -value;
+	return result;
 }
 
 // Takes from each cell that an enemy can attack in one turn what the creature would lose there
@@ -1035,52 +980,6 @@ static void mark_melee_ranges(t_battlefield& battlefield, t_isometric_map<double
 	}
 }
 
-static double get_area_effect_weight(t_battlefield& battlefield, t_combat_creature const& creature,
-                                     t_combat_creature const& target);
-static void   mark_circles(t_battlefield& battlefield, t_isometric_map<double>& map, t_combat_creature const& creature,
-                           double value, int radius, int minimum_radius);
-
-// Keeps the creature away from its friends if an enemy can hit both at once, by a shot or a spell
-// on an area or by breath that goes through its target.
-static void mark_area_effects(t_battlefield& battlefield, t_isometric_map<double>& map, t_combat_creature const& creature,
-                              t_ai_combat_data_cache& cache)
-{
-	t_combat_creature_list::const_iterator iter = battlefield.creatures_begin();
-	t_combat_creature_list::const_iterator end = battlefield.creatures_end();
-
-	for (; iter != end; ++iter)
-	{
-		t_combat_creature* enemy = *iter;
-
-		if (enemy->get_controller() == creature.get_controller())
-			continue;
-		if (!enemy->is_awake())
-			continue;
-		if (enemy->is_active(k_spell_song_of_peace))
-			continue;
-
-		double value = -get_area_effect_weight(battlefield, *enemy, creature);
-
-		if (value < 0.0)
-			mark_circles(battlefield, map, creature, value, 0, 6);
-		if (enemy->has_ability(k_ability_breath_attack))
-		{
-			int minimum_radius = k_breath_range - creature.get_footprint_size();
-			int radius = k_breath_range;
-
-			// Retail bug: breath does not hurt a creature with fire resistance, but the smallest
-			// radius stays as it is, so the creature keeps as far away as others or nearly so.
-			if (creature.has_ability(k_ability_fire_resistance))
-				radius = 0;
-
-			int damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
-
-			value = -creature.get_ai_value(damage);
-			mark_circles(battlefield, map, creature, value, radius, minimum_radius);
-		}
-	}
-}
-
 // The most that one attack on an area by the creature, a shot or a spell, takes from the target.
 VA(0x0050f520, 0xe2)
 static double get_area_effect_weight(t_battlefield& battlefield, t_combat_creature const& creature,
@@ -1117,8 +1016,35 @@ static double get_area_effect_weight(t_battlefield& battlefield, t_combat_creatu
 	return result;
 }
 
+VA(0x0050f830, 0xf2)
 static void mark_footprint(t_combat_footprint const& footprint, t_map_point_2d const& position, t_isometric_map<double>& map,
-                           t_isometric_map<bool>& is_marked, double value, double repeated_value);
+                           t_isometric_map<bool>& is_marked, double value, double repeated_value)
+{
+	int            size = footprint.get_size();
+	t_map_point_2d offset;
+	bool const*    cell = footprint.get();
+	t_map_point_2d point;
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*cell++)
+				continue;
+
+			point = position + offset;
+			if (!map.is_valid(point))
+				continue;
+			if (is_marked.get(point))
+				map.get(point) += repeated_value;
+			else
+			{
+				is_marked.get(point) = true;
+				map.get(point) += value;
+			}
+		}
+	}
+}
 
 // Adds the value, a loss, to the cells around each friend of the creature. The circle ends `radius`
 // less the size of the friend behind its edge, and at least `minimum_radius`, all in cells. For a
@@ -1159,43 +1085,10 @@ static void mark_circles(t_battlefield& battlefield, t_isometric_map<double>& ma
 	}
 }
 
-VA(0x0050f830, 0xf2)
-static void mark_footprint(t_combat_footprint const& footprint, t_map_point_2d const& position, t_isometric_map<double>& map,
-                           t_isometric_map<bool>& is_marked, double value, double repeated_value)
-{
-	int            size = footprint.get_size();
-	t_map_point_2d offset;
-	bool const*    cell = footprint.get();
-	t_map_point_2d point;
-
-	for (offset.row = 0; offset.row < size; offset.row++)
-	{
-		for (offset.column = 0; offset.column < size; offset.column++)
-		{
-			if (!*cell++)
-				continue;
-
-			point = position + offset;
-			if (!map.is_valid(point))
-				continue;
-			if (is_marked.get(point))
-				map.get(point) += repeated_value;
-			else
-			{
-				is_marked.get(point) = true;
-				map.get(point) += value;
-			}
-		}
-	}
-}
-
-static void mark_multi_headed_attacks(t_battlefield& battlefield, t_isometric_map<double>& map,
-                                      t_combat_creature const& creature, t_combat_creature const& enemy, double value,
-                                      t_ai_combat_data_cache& cache);
-
-VA(0x0050f930, 0x146)
-static void mark_all_multi_headed_attacks(t_battlefield& battlefield, t_isometric_map<double>& map,
-                                          t_combat_creature const& creature, t_ai_combat_data_cache& cache)
+// Keeps the creature away from its friends if an enemy can hit both at once, by a shot or a spell
+// on an area or by breath that goes through its target.
+static void mark_area_effects(t_battlefield& battlefield, t_isometric_map<double>& map, t_combat_creature const& creature,
+                              t_ai_combat_data_cache& cache)
 {
 	t_combat_creature_list::const_iterator iter = battlefield.creatures_begin();
 	t_combat_creature_list::const_iterator end = battlefield.creatures_end();
@@ -1210,13 +1103,25 @@ static void mark_all_multi_headed_attacks(t_battlefield& battlefield, t_isometri
 			continue;
 		if (enemy->is_active(k_spell_song_of_peace))
 			continue;
-		if (enemy->has_ability(k_ability_hydra_strike) || enemy->has_ability(k_ability_3_headed_attack)
-		    || enemy->has_ability(k_ability_arc_breath_attack))
-		{
-			int    damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
-			double value = -creature.get_ai_value(damage);
 
-			mark_multi_headed_attacks(battlefield, map, creature, *enemy, value, cache);
+		double value = -get_area_effect_weight(battlefield, *enemy, creature);
+
+		if (value < 0.0)
+			mark_circles(battlefield, map, creature, value, 0, 6);
+		if (enemy->has_ability(k_ability_breath_attack))
+		{
+			int minimum_radius = k_breath_range - creature.get_footprint_size();
+			int radius = k_breath_range;
+
+			// Retail bug: breath does not hurt a creature with fire resistance, but the smallest
+			// radius stays as it is, so the creature keeps as far away as others or nearly so.
+			if (creature.has_ability(k_ability_fire_resistance))
+				radius = 0;
+
+			int damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
+
+			value = -creature.get_ai_value(damage);
+			mark_circles(battlefield, map, creature, value, radius, minimum_radius);
 		}
 	}
 }
@@ -1274,3 +1179,67 @@ static void mark_multi_headed_attacks(t_battlefield& battlefield, t_isometric_ma
 		}
 	}
 }
+
+VA(0x0050f930, 0x146)
+static void mark_all_multi_headed_attacks(t_battlefield& battlefield, t_isometric_map<double>& map,
+                                          t_combat_creature const& creature, t_ai_combat_data_cache& cache)
+{
+	t_combat_creature_list::const_iterator iter = battlefield.creatures_begin();
+	t_combat_creature_list::const_iterator end = battlefield.creatures_end();
+
+	for (; iter != end; ++iter)
+	{
+		t_combat_creature* enemy = *iter;
+
+		if (enemy->get_controller() == creature.get_controller())
+			continue;
+		if (!enemy->is_awake())
+			continue;
+		if (enemy->is_active(k_spell_song_of_peace))
+			continue;
+		if (enemy->has_ability(k_ability_hydra_strike) || enemy->has_ability(k_ability_3_headed_attack)
+		    || enemy->has_ability(k_ability_arc_breath_attack))
+		{
+			int    damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
+			double value = -creature.get_ai_value(damage);
+
+			mark_multi_headed_attacks(battlefield, map, creature, *enemy, value, cache);
+		}
+	}
+}
+
+// Marks where the acting creature is in danger from the enemies. Below Advanced the map stays
+// empty, and the computer does not think of such things.
+VA(0x0050ee70, 0x324)
+void t_ai_combat_data_cache::create_influence_map()
+{
+	if (m_influence_map_is_valid)
+		return;
+
+	t_battlefield&     battlefield = *m_battlefield;
+	t_combat_creature* creature = battlefield.get_acting_creature();
+
+	m_influence_map_is_valid = true;
+	if (m_influence_map.get_size() == 0)
+		m_influence_map.initialize(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0.0);
+
+	t_map_point_2d point;
+
+	point.row = m_influence_map.get_size();
+	while (point.row--)
+	{
+		point.column = m_influence_map.get_row_start(point.row);
+
+		int     count = m_influence_map.get_row_size(point.row);
+		double* cell = &m_influence_map.get(point);
+
+		while (count--)
+			*cell++ = 0.0;
+	}
+	if (battlefield.get_difficulty() < k_difficulty_advanced)
+		return;
+	mark_melee_ranges(*m_battlefield, m_influence_map, *creature, *this);
+	mark_area_effects(*m_battlefield, m_influence_map, *creature, *this);
+	mark_all_multi_headed_attacks(*m_battlefield, m_influence_map, *creature, *this);
+}
+

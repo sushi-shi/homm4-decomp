@@ -16,7 +16,7 @@ struct t_combat_escape_data;
 enum t_combat_result;
 
 // False if the other computer does not answer.
-bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, int seed,
+bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, long seed,
                        t_saved_combat const* saved_combat);
 bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream); // and fights the combat
 

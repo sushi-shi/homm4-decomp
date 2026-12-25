@@ -999,6 +999,9 @@ void t_adventure_frame::restart_game()
 	start_new_game(map);
 }
 
+// Retail bug: nobody asks here whether the game is one in the network. The others get this map at
+// the end of the turn, also if it is one of other players, and then nobody of them has a turn
+// again.
 VA(0x004a87d0, 0x1d9)
 void t_adventure_frame::load_game()
 {
@@ -1064,6 +1067,8 @@ void t_adventure_frame::start_saved_game()
 	}
 }
 
+// Retail bug: net_map_delta asks whether the player whose turn it is belongs to the computer, this
+// does not. The human who gets the map begins the turn of a computer player.
 VA(0x004a8f10, 0x30c)
 void t_adventure_frame::net_map_replace(t_counted_ptr<t_network_message> message)
 {
@@ -1354,6 +1359,9 @@ static char const* k_dig_holes[] = {
 	"cracks-holes.hole02",
 };
 
+// Retail bug: only bridges are forbidden. A ship can dig, too, and loses the movement of the day.
+//
+// Retail bug: the list of the armies is not drawn anew and shows the old movement.
 VA(0x004ac160, 0x7d0)
 void t_adventure_frame::dig()
 {
@@ -1441,6 +1449,8 @@ void t_adventure_frame::dig()
 	}
 }
 
+// Retail bug: the key comes here also while the button is off, and nothing asks can_cast_spells().
+// So a creature without spells gets an empty book.
 VA(0x004ac930, 0x27a)
 void t_adventure_frame::spellbook_click(t_button* button)
 {
@@ -1641,6 +1651,7 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_turn_duration_timer = 0;
 		m_turn_duration_timer = new t_turn_duration_timer(this);
 	}
+	// Retail bug: the new list of armies is made only below, so it shows no army as selected.
 	select_army(m_selected_army.get());
 	m_army_window->select_leader();
 	rect = m_bitmaps->find("hero_list")->get_rect();
@@ -1917,37 +1928,44 @@ void t_adventure_frame::process_arriving_caravans_list_waiting_caravans(t_town_l
 }
 
 DATA(0x00a98a50)
-static t_external_string const k_text_arrived_occupied_singular("caravan.arrived_occupied_singular");
+static t_external_string const k_caravan_arrived_occupied_singular("caravan.arrived_occupied_singular");
 DATA(0x00a98a38)
-static t_external_string const k_text_arrived_occupied_plural_1_town("caravan.arrived_occupied_plural_1_town");
+static t_external_string const k_caravan_arrived_occupied_plural_1_town("caravan.arrived_occupied_plural_1_town");
 DATA(0x00a98a20)
-static t_external_string const k_text_arrived_occupied_plural("caravan.arrived_occupied_plural_multiple_towns");
+static t_external_string const k_caravan_arrived_occupied_plural_multiple_towns(
+	"caravan.arrived_occupied_plural_multiple_towns");
 DATA(0x00a98a08)
-static t_external_string const k_text_arrival_separator("caravan.arrival_separator");
+static t_external_string const k_caravan_arrival_separator("caravan.arrival_separator");
 DATA(0x00a989f0)
-static t_external_string const k_text_arrived_occupied_by_ally_singular("caravan.arrived_occupied_by_ally_singular");
+static t_external_string const k_caravan_arrived_occupied_by_ally_singular("caravan.arrived_occupied_by_ally_singular");
 DATA(0x00a989d8)
-static t_external_string const k_text_arrived_occupied_by_ally_plural_1_town("caravan.arrived_occupied_by_ally_plural_1_town");
+static t_external_string const k_caravan_arrived_occupied_by_ally_plural_1_town(
+	"caravan.arrived_occupied_by_ally_plural_1_town");
 DATA(0x00a989c0)
-static t_external_string const k_text_arrived_occupied_by_ally_plural("caravan.arrived_occupied_by_ally_plural_multiple_towns");
+static t_external_string const k_caravan_arrived_occupied_by_ally_plural_multiple_towns(
+	"caravan.arrived_occupied_by_ally_plural_multiple_towns");
 DATA(0x00a989a8)
-static t_external_string const k_text_arrived_full_dropped_singular("caravan.arrived_full_dropped_singular");
+static t_external_string const k_caravan_arrived_full_dropped_singular("caravan.arrived_full_dropped_singular");
 DATA(0x00a98990)
-static t_external_string const k_text_arrived_full_dropped_plural_1_town("caravan.arrived_full_dropped_plural_1_town");
+static t_external_string const k_caravan_arrived_full_dropped_plural_1_town(
+	"caravan.arrived_full_dropped_plural_1_town");
 DATA(0x00a98978)
-static t_external_string const k_text_arrived_full_dropped_plural("caravan.arrived_full_dropped_plural_multiple_towns");
+static t_external_string const k_caravan_arrived_full_dropped_plural_multiple_towns(
+	"caravan.arrived_full_dropped_plural_multiple_towns");
 DATA(0x00a98960)
-static t_external_string const k_text_arrived_full_singular("caravan.arrived_full_singular");
+static t_external_string const k_caravan_arrived_full_singular("caravan.arrived_full_singular");
 DATA(0x00a98948)
-static t_external_string const k_text_arrived_full_plural_1_town("caravan.arrived_full_plural_1_town");
+static t_external_string const k_caravan_arrived_full_plural_1_town("caravan.arrived_full_plural_1_town");
 DATA(0x00a98930)
-static t_external_string const k_text_arrived_full_plural("caravan.arrived_full_plural_multiple_towns");
+static t_external_string const k_caravan_arrived_full_plural_multiple_towns(
+	"caravan.arrived_full_plural_multiple_towns");
 DATA(0x00a98918)
-static t_external_string const k_text_failed_occupied_singular("caravan.failed_occupied_singular");
+static t_external_string const k_caravan_failed_occupied_singular("caravan.failed_occupied_singular");
 DATA(0x00a98900)
-static t_external_string const k_text_failed_occupied_plural_1_town("caravan.failed_occupied_plural_1_town");
+static t_external_string const k_caravan_failed_occupied_plural_1_town("caravan.failed_occupied_plural_1_town");
 DATA(0x00a988e8)
-static t_external_string const k_text_failed_occupied_plural("caravan.failed_occupied_plural_multiple_towns");
+static t_external_string const k_caravan_failed_occupied_plural_multiple_towns(
+	"caravan.failed_occupied_plural_multiple_towns");
 
 // Retail bug: no separator stands before the text about the caravans whose creatures had to stay
 // outside a full garrison.
@@ -1986,16 +2004,16 @@ void t_adventure_frame::process_arriving_caravans()
 				replacer.add_to_list("%town_list", i + 1, arrived_occupied_towns[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", arrived_occupied_count));
 			if (arrived_occupied_count == 1)
-				text += replacer(k_text_arrived_occupied_singular);
+				text += replacer(k_caravan_arrived_occupied_singular);
 			else if (arrived_occupied_towns.size() == 1)
-				text += replacer(k_text_arrived_occupied_plural_1_town);
+				text += replacer(k_caravan_arrived_occupied_plural_1_town);
 			else
-				text += replacer(k_text_arrived_occupied_plural);
+				text += replacer(k_caravan_arrived_occupied_plural_multiple_towns);
 		}
 		if (!failed_occupied_towns.empty())
 		{
 			if (!text.empty())
-				text += k_text_arrival_separator;
+				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
@@ -2003,11 +2021,11 @@ void t_adventure_frame::process_arriving_caravans()
 				replacer.add_to_list("%town_list", i + 1, failed_occupied_towns[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", failed_occupied_count));
 			if (failed_occupied_count == 1)
-				text += replacer(k_text_failed_occupied_singular);
+				text += replacer(k_caravan_failed_occupied_singular);
 			else if (failed_occupied_towns.size() == 1)
-				text += replacer(k_text_failed_occupied_plural_1_town);
+				text += replacer(k_caravan_failed_occupied_plural_1_town);
 			else
-				text += replacer(k_text_failed_occupied_plural);
+				text += replacer(k_caravan_failed_occupied_plural_multiple_towns);
 		}
 		if (!arrived_full_dropped_towns.empty())
 		{
@@ -2017,16 +2035,16 @@ void t_adventure_frame::process_arriving_caravans()
 				replacer.add_to_list("%town_list", i + 1, arrived_full_dropped_towns[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", arrived_full_dropped_count));
 			if (arrived_full_dropped_count == 1)
-				text += replacer(k_text_arrived_full_dropped_singular);
+				text += replacer(k_caravan_arrived_full_dropped_singular);
 			else if (arrived_full_dropped_towns.size() == 1)
-				text += replacer(k_text_arrived_full_dropped_plural_1_town);
+				text += replacer(k_caravan_arrived_full_dropped_plural_1_town);
 			else
-				text += replacer(k_text_arrived_full_dropped_plural);
+				text += replacer(k_caravan_arrived_full_dropped_plural_multiple_towns);
 		}
 		if (!arrived_full_towns.empty())
 		{
 			if (!text.empty())
-				text += k_text_arrival_separator;
+				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
@@ -2034,16 +2052,16 @@ void t_adventure_frame::process_arriving_caravans()
 				replacer.add_to_list("%town_list", i + 1, arrived_full_towns[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", arrived_full_count));
 			if (arrived_full_count == 1)
-				text += replacer(k_text_arrived_full_singular);
+				text += replacer(k_caravan_arrived_full_singular);
 			else if (arrived_full_towns.size() == 1)
-				text += replacer(k_text_arrived_full_plural_1_town);
+				text += replacer(k_caravan_arrived_full_plural_1_town);
 			else
-				text += replacer(k_text_arrived_full_plural);
+				text += replacer(k_caravan_arrived_full_plural_multiple_towns);
 		}
 		if (!arrived_ally_towns.empty())
 		{
 			if (!text.empty())
-				text += k_text_arrival_separator;
+				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
@@ -2051,11 +2069,11 @@ void t_adventure_frame::process_arriving_caravans()
 				replacer.add_to_list("%town_list", i + 1, arrived_ally_towns[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", arrived_ally_count));
 			if (arrived_ally_count == 1)
-				text += replacer(k_text_arrived_occupied_by_ally_singular);
+				text += replacer(k_caravan_arrived_occupied_by_ally_singular);
 			else if (arrived_ally_towns.size() == 1)
-				text += replacer(k_text_arrived_occupied_by_ally_plural_1_town);
+				text += replacer(k_caravan_arrived_occupied_by_ally_plural_1_town);
 			else
-				text += replacer(k_text_arrived_occupied_by_ally_plural);
+				text += replacer(k_caravan_arrived_occupied_by_ally_plural_multiple_towns);
 		}
 		if (!text.empty())
 			ok_dialog(text);
@@ -2073,6 +2091,9 @@ void t_adventure_frame::process_arriving_caravans()
 
 // When the time of the turn is up. A window that the player has open closes first, and
 // the function comes again.
+//
+// Retail bug: if an enemy attacks just then, end_turn_click() returns without ending the turn, and
+// nobody calls this again. The clock is stopped, so the player keeps the turn without a limit.
 VA(0x004b26f0, 0x22b)
 void t_adventure_frame::force_end_turn()
 {
@@ -2112,6 +2133,14 @@ void t_adventure_frame::force_end_turn()
 	end_turn_click(0);
 }
 
+// Retail bug: the button reacts to its key also while it is hidden. While the armies without
+// an owner move at the end of the day, the current player is still the last one of the day.
+// If that is a human, the key ends the turn once more: the next player begins, and then the
+// day ends for a second time.
+//
+// Retail bug: the music from before the turn comes back in any case, also when
+// do_end_turn() has begun that of the next player's first army or town, or that of the main
+// menu after the end of the game.
 VA(0x004b2930, 0x364)
 void t_adventure_frame::end_turn_click(t_button* button)
 {
@@ -2266,6 +2295,8 @@ void t_adventure_frame::show_local_player()
 	m_army_list->set_army_array(player.get_armies());
 }
 
+// Retail bug: the days are counted down after the last player of a day. Who plays before the player
+// with all towns has 3, 2 and 1 turns left and reads 2, 1 and 0.
 VA(0x004b3710, 0xa96)
 void t_adventure_frame::start_human_turn()
 {
@@ -2467,6 +2498,8 @@ static t_external_string const k_text_auto_save_last_turn("auto_save_last_turn.m
 DATA(0x00a987e8)
 static t_external_string const k_text_autosaving("autosaving.dialog");
 
+// Retail bug: a failed write throws, and nothing catches it here, as write_saved_game() does. A
+// full disk ends the game.
 VA(0x004b5060, 0x5c8)
 void t_adventure_frame::autosave_game()
 {
@@ -2515,6 +2548,8 @@ void t_adventure_frame::autosave_game()
 	refresh_path();
 }
 
+// Retail bug: another resolution makes a new window for the army, in which creatures can be dragged
+// also during the turn of another player.
 VA(0x004b5630, 0x327)
 void t_adventure_frame::options()
 {
@@ -2593,6 +2628,8 @@ t_creature_stack* t_adventure_frame::get_selected_creature() const
 	return &(*creatures)[slot];
 }
 
+// Retail bug: with a town selected it still asks for the army that was selected before. Without one
+// the spell button stays off for a hero in the garrison.
 VA(0x004b59a0, 0x2d4)
 void t_adventure_frame::update_buttons()
 {
@@ -2679,6 +2716,9 @@ t_army* t_adventure_frame::get_selected_army() const
 	return 0;
 }
 
+// Retail bug: with a town selected get_selected_army() is 0, so select_army(0) does nothing and the
+// army that was selected before stays. When a turn ends so in a hot seat game, a next player who
+// has a town but no army can move that army with the button and the arrow keys.
 VA(0x004b5eb0, 0x271)
 void t_adventure_frame::select_army(t_army* army)
 {
@@ -4060,6 +4100,8 @@ void t_adventure_frame::select_first_item()
 	}
 }
 
+// With a town selected the army that was selected before moves, and the town stays selected.
+// move_selected_army() selects the army first.
 VA(0x004be3e0, 0x27f)
 void t_adventure_frame::keyboard_move_army(t_direction direction)
 {
@@ -4743,6 +4785,9 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 	}
 }
 
+// Retail bug: that a player has left comes before what the same player sent earlier. Who ends the
+// turn and leaves while the others still watch it loses that turn: they go back to the map before
+// it, and the computer plays it again.
 VA(0x004c1760, 0x120)
 void t_adventure_frame::process_queued_messages()
 {
@@ -4878,6 +4923,9 @@ void t_adventure_frame::restore_map_image()
 	m_map->get_ai().start_game();
 }
 
+// Retail bug: in the turn of another player the game stands still after this. end_turn_click does
+// nothing for a computer player, and the current one has just become one; net_drop_player calls
+// do_end_turn(true).
 VA(0x004c2070, 0x363)
 void t_adventure_frame::net_connection_lost()
 {
@@ -4930,6 +4978,10 @@ void t_adventure_frame::net_connection_lost()
 
 // Evidence: the search tests in two steps. With `&&` only SP5 gives the code of the game; with
 // two ifs, or with `continue` for the computer, the compiler of the Chinese edition does, too.
+//
+// Retail bug: get_local_player_number gives the first player of this computer, and that can be one
+// of the computer's or one who is out of the game. If it stands before the human in the list, the
+// next human is the wrong one, nobody takes over the turn, and the game stands still.
 VA(0x004c23e0, 0x6a8)
 void t_adventure_frame::net_drop_player(unsigned long player_id)
 {
@@ -5065,7 +5117,7 @@ void t_adventure_frame::net_send_begin_turn(int player_number)
 // earlier statement, which a variable of the outer scope never does; a helper with the message as
 // argument gives other code.
 VA(0x004c2c40, 0x2ed)
-void t_adventure_frame::net_send_full_update(unsigned long player_id, bool starts_game)
+void t_adventure_frame::net_send_full_update(unsigned long player_id, bool returns_at_once)
 {
 	m_map->clear_path();
 	m_map->clear_selection();
@@ -5085,7 +5137,7 @@ void t_adventure_frame::net_send_full_update(unsigned long player_id, bool start
 		write(*message, m_map_image->get_buffer(), size);
 	}
 
-	bool is_sent = get_network_manager()->send(player_id, message, false, starts_game);
+	bool is_sent = get_network_manager()->send(player_id, message, false, returns_at_once);
 
 	if (!is_sent)
 		return;
@@ -5093,8 +5145,10 @@ void t_adventure_frame::net_send_full_update(unsigned long player_id, bool start
 	t_game_application::set_cursor_visible(true);
 }
 
+// Retail bug: if the message cannot be sent, the window stays open and the cursor hidden. The same
+// in net_send_full_update and game_over.
 VA(0x004c2f30, 0x39c)
-void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool starts_game)
+void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool returns_at_once)
 {
 	m_map->clear_path();
 	m_map->clear_selection();
@@ -5114,7 +5168,7 @@ void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool star
 	create_diff(*m_map_image, *image, *message);
 	m_map_image.swap(image);
 
-	bool is_sent = get_network_manager()->send(0, message, false, starts_game);
+	bool is_sent = get_network_manager()->send(0, message, false, returns_at_once);
 
 	if (!is_sent)
 		return;
@@ -5127,16 +5181,16 @@ void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool star
 
 // Evidence: the debug map has the name, there with the number alone; both callers have it inline,
 // so the linker dropped its own copy.
-void t_adventure_frame::net_handoff_turn(unsigned long player_id, bool starts_game)
+void t_adventure_frame::net_handoff_turn(unsigned long player_id, bool returns_at_once)
 {
 	show_player_scroll_window();
 	if (m_full_update_needed)
 	{
 		m_full_update_needed = false;
-		net_send_full_update(0, starts_game);
+		net_send_full_update(0, returns_at_once);
 	}
 	else
-		net_send_delta_update(player_id, starts_game);
+		net_send_delta_update(player_id, returns_at_once);
 }
 
 VA(0x004c32d0, 0x18b)
@@ -5502,6 +5556,10 @@ void t_adventure_frame::evaluate_victory_condition()
 					}
 					else if (m_map->get_winning_team() != -1)
 					{
+						// Retail bug: the text is for the team that had all towns ("Your opponent
+						// has taken steps to undermine your victory"). Here the one who took a town
+						// back reads it, and the other is told nothing. Below, for a computer
+						// player, the team is asked.
 						ok_dialog(k_text_victory_terminated, false);
 						m_map->set_winning_team(-1);
 					}
@@ -5824,6 +5882,8 @@ void t_adventure_frame::call_listeners(void (t_adventure_frame_listener::*functi
 	}
 }
 
+// Retail bug: the windows of the options and for saving are neither listeners nor plain dialogs.
+// They stay open, and the end of the turn waits for them.
 VA(0x004c68e0, 0x7f)
 bool t_adventure_frame::close_modal_dialog()
 {

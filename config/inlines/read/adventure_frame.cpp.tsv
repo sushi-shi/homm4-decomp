@@ -136,7 +136,7 @@ t_adventure_frame::run_army_dialog(t_army *, t_army *, int, bool, t_handler)	1a6
 t_adventure_frame::save_game()	0cf329bc759d	compiled without the test for can_act and with 0 for the saved combat: equal
 t_adventure_frame::save_handler()	d1470130ae6a	size and calls equal to 2002
 t_adventure_frame::scenario_info()	c551cf9193c3	size and calls equal to 2002
-t_adventure_frame::select_army(t_army *)	62c876d799bd	the point for the sounds is a reference and the map is get_map(), as in 2002; update_buttons is Complete's
+t_adventure_frame::select_army(t_army *)	62c876d799bd	Retail bug: select_army(0) does nothing while a town is selected; the army of the player before stays in a hot seat game
 t_adventure_frame::select_creature(t_creature_array_window *, int)	6e03f09ff4ad	size and calls equal to 2002
 t_adventure_frame::select_first_item()	6a24d4ff471c	the argument of select_town is Complete's; compiled so: equal
 t_adventure_frame::select_town(t_town *, bool)	957a59bc726f	the point for the sounds is a reference and the map is get_map(), as in 2002; the test of the second argument is Complete's; before: compared with 2002 and the Mac version: the point for the sounds has a name in Complete

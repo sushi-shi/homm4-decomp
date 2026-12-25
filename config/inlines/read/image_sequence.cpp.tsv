@@ -12,7 +12,7 @@ t_image_sequence::t_image_sequence(const t_image_sequence_24 &, double, const t_
 t_image_sequence_24::read(std::streambuf &)	488f87774248	equal to 2002
 t_image_sequence_24::read_version(std::streambuf &, int, std::string *)	594e0bc09001	equal to 2002
 t_image_sequence_24::set_frames(const t_bitmap_group_24 &)	707e7b0fbb2f	equal to 2002
-t_image_sequence_24::write(std::streambuf &) const	b687e27cf672	dead in retail; +4 behind the call of write(): twelve forms of the test do not have it
+t_image_sequence_24::write(std::streambuf &) const	665a54a95a6e	equal to 2002 since the frames and the offset are asked with get_frames() and get_offset(): the offset by value is the push that was missing, and the two unused points were these two calls; before: dead in retail; +4 behind the call of write(): twelve forms of the test do not have it
 t_image_sequence_base_base::caluate_frame_rect_lists()	b4f911769096	equal to 2002
 t_image_sequence_base_base::delete_frame(int)	87779331ddff	equal to 2002
 t_image_sequence_base_base::delete_shadow(int)	0da3d9522a44	equal to 2002

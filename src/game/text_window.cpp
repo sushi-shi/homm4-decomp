@@ -85,6 +85,10 @@ t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_window* parent, char 
 
 // A text that is too high gets a scroll bar, two buttons if the window is low, and nothing
 // if it is too low for them.
+//
+// Retail bug: a text that fits does not go back to its beginning. The rows that the text before it
+// was scrolled by stay in m_scroll_position, and paint takes them as pixels now: the new text
+// stands that many pixels too high.
 VA(0x00885ff0, 0x73f)
 void t_text_window::init_scrollbar()
 {

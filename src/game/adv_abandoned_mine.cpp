@@ -615,6 +615,8 @@ void t_adv_abandoned_mine::initialize(t_adventure_map& map)
 	map.cache_adventure_object_state(this);
 }
 
+// Retail bug: nothing takes this away when somebody takes the mine, and the new mine adds itself
+// again. So the bars for the income in the thieves' guild get shorter, until the game is loaded.
 VA(0x00426ce0, 0x38)
 void t_adv_abandoned_mine::place(t_adventure_map& map, t_adv_map_point const& point)
 {

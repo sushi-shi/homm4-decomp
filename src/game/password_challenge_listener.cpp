@@ -124,7 +124,7 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 				get_network_manager()->send(entry->second.network_id, answer);
 			}
 			return true;
-		case k_message_password_canceled:
+		case k_message_password_cancelled:
 			m_is_cancelled = true;
 			if (m_dialog != 0 && m_dialog->is_open())
 				m_dialog->close();

@@ -1374,3 +1374,5 @@ src/game/tile_color_table.cpp	3	0	-
 src/game/unit_3c87d0.cpp	0	0	-
 src/game/unit_4c9ac0.cpp	0	0	-
 include/game/vector_set.h	15	0	-
+include/game/combat_window.h	12	0	names marked as guesses in the header stay so; nothing shows a better one
+src/game/combat_window.cpp	119	0	auto_arrange: living_count is never different from own_stacks, what it was for is not known

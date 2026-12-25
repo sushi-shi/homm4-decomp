@@ -1,6 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_dialog_caravan_creation::buy_clicked(t_button *)	0d969c7bfe48	compiled without can_act(), m_frame for run_recruit_dialog and update_state(): equal but for the last argument of ok_dialog, 2 bytes twice
 t_dialog_caravan_creation::cancel()	2da87d08cee1	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40); ordinary like the other 27 functions of the class in 2002, the callers have the same code; before: without inline: no function falls and the order stays; both callers copy it
 t_dialog_caravan_creation::cancel_clicked(t_button *)	2c3f5e05b566	compiled without the last argument of yes_no_dialog: equal
 t_dialog_caravan_creation::cancel_split_mode()	2eef0993d412	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
@@ -9,7 +8,6 @@ t_dialog_caravan_creation::close_dialog()	8f83b31cd7c4	0x68d570: operator-> retu
 t_dialog_caravan_creation::from_town_clicked(t_button *)	aed67f60a92e	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::get_travel_time_from_origin(int, int &)	9ef352d57dfc	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::get_travel_time_to_destination(int, int &)	1b5b1eb2f7e4	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::init_dialog()	0719f37450cc	compiled without the two sorts, can_act() and m_frame for the four windows: all 739 calls, and only places of the frame are left (3 bytes a use): 2002 has text, picture, rect, picture_rect and name_rect farther than 0x80, map, point, location_rect, map_rect, offset and dialog_rect nearer; so some of our names of locals are not the original ones
 t_dialog_caravan_creation::key_down(t_key_event)	b42c1199a3c8	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::location_clicked(t_button *, int)	4831b128c4b3	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::move_caravan_clicked(t_button *)	393f6fe769d9	compiled without can_act() and its message: equal
@@ -35,3 +33,5 @@ t_dialog_caravan_creation::to_town_clicked(t_button *)	e4e570fb4d59	0x68d570: op
 t_dialog_caravan_creation::unselect()	f0184cc73ca5	compiled without the last argument of yes_no_dialog: equal
 t_dialog_caravan_creation::update_location(int)	cd0a3f9597b1	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::update_text_and_creators()	93471429b1d1	exact with the chosen braces; tried and not enough: eighteen spellings of the line with can_act(), of which two give its code; const at the four pointers costs 5; get() at the twelve texts would take a call from seven exact functions elsewhere. Compiled without can_act() in the argument of enable, which is Complete's: equal to 2002
+t_dialog_caravan_creation::buy_clicked(t_button *)	04e5c6fe2d4c	tried 2026-12-25: not looked at in this round; untried: ok_dialog without its last argument in both places (2 bytes each), which other units have as Complete's own; before: compiled without can_act(), m_frame for run_recruit_dialog and update_state(): equal but for the last argument of ok_dialog, 2 bytes twice
+t_dialog_caravan_creation::init_dialog()	a09b2cdf5da2	tried 2026-12-25: not looked at in this round; untried: a search over the names of all locals at once from the form of the note below (only places of 3 bytes are left); before: compiled without the two sorts, can_act() and m_frame for the four windows: all 739 calls, and only places of the frame are left (3 bytes a use): 2002 has text, picture, rect, picture_rect and name_rect farther than 0x80, map, point, location_rect, map_rect, offset and dialog_rect nearer; so some of our names of locals are not the original ones

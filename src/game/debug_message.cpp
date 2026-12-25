@@ -5,7 +5,6 @@
 #include "va.h"
 
 #include <fstream>
-#include <iostream>
 #include <windows.h>
 
 // Dead in retail (never called):

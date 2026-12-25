@@ -23,6 +23,7 @@ import argparse
 import hashlib
 import json
 import shutil
+import time
 from collections import Counter
 from collections.abc import Iterable
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
@@ -89,16 +90,25 @@ def texts(side: normalize.Ours | normalize.Theirs) -> list[str]:
     return [one.text if one.text[0] != "j" else one.text.split(" ")[0] for one in registers.instructions(bytes(data), side.fixups)]
 
 
+class Later(Exception):
+    """The time is over; what was compiled is kept."""
+
+
 class Bench:
     """One function between the saved streams of its unit and the original."""
 
-    def __init__(self, unit: predict.Unit, rva: int, given: tuple[Force, ...] = ()):
+    def __init__(self, unit: predict.Unit, rva: int, given: tuple[Force, ...] = (), until: float = float("inf")):
         """`given` is changed in every state, and nobody is told: so the search can be tried on an exact function."""
+        self.until = until
         self.unit, self.rva, self.given, self.others = unit, rva, given, []
         self.theirs, self.name = unit.sides.theirs[rva], unit.sides.pairs[rva].symbol.name
         self.wanted, self.runs = texts(self.theirs), 0
         self.folder = OUT / f"{rva + unit.index.image.base:#x}"
-        shutil.rmtree(self.folder, ignore_errors=True)
+        self.kept = self.folder / key(unit.unit)            # objects of a search that ran out of time
+        for old in self.folder.glob("*"):
+            if old != self.kept:
+                shutil.rmtree(old)
+        self.kept.mkdir(parents=True, exist_ok=True)
         self.streams, self.alone, self.useless = shim.capture(unit.unit), "", set()
         before = functions(unit.unit)[self.name]
         self.alone = "".join(f"{name}\tonly\n" for name in (before, self.name) if name)
@@ -114,8 +124,20 @@ class Bench:
             (folder / stream).symlink_to(self.streams / stream)
         given = self.given if given is None else given
         lines = "".join(f"{self.name}\t{one.kind}\t{one.a}\t{one.b}\n" for one in given + forces)
-        (folder / "force.txt").write_text(self.alone + lines or f"{self.name}\tnothing\n")
-        data = shim.compile_with(self.unit.unit, folder / "v.obj", VC6_FEED="il", VC6_FORCE="force.txt", **traces)
+        text = self.alone + lines or f"{self.name}\tnothing\n"
+        (folder / "force.txt").write_text(text)
+        made = self.kept / hashlib.sha256("\n".join([*traces.values(), text]).encode()).hexdigest()
+        if not (made / "v.obj").is_file():
+            if time.monotonic() > self.until:
+                raise Later
+            data = shim.compile_with(self.unit.unit, folder / "v.obj", VC6_FEED="il", VC6_FORCE="force.txt", **traces)
+            made.mkdir(exist_ok=True)
+            for name in traces.values():
+                shutil.copyfile(folder / name, made / name)
+            (made / "v.obj").write_bytes(data)              # last: it says that all is there
+        for name in traces.values():
+            shutil.copyfile(made / name, folder / name)
+        data = (made / "v.obj").read_bytes()
         ours = next((one for one in normalize.Ourselves(coff.Coff.parse(data, self.unit.unit)).functions
                      if one.symbol.name == self.name), None)
         state = State(forces, ours, folder=folder)
@@ -425,11 +447,11 @@ def still_open(unit: str, addresses: list[int]) -> dict[int, bool]:
     return {rva: not flow.same(sides.pairs[rva], sides.theirs[rva]) for rva in addresses if rva in sides.pairs}
 
 
-def examine(unit: str, rva: int, given: tuple[Force, ...] = ()) -> Verdict:
+def examine(unit: str, rva: int, until: float) -> Verdict:
     if unit not in _units:
         _units.clear()
         _units[unit] = predict.Unit(unit, Index())
-    return Bench(_units[unit], rva, given).search()
+    return Bench(_units[unit], rva, until=until).search()
 
 
 def text(rva: int, one: Verdict) -> str:
@@ -467,11 +489,16 @@ def run(args: argparse.Namespace) -> int:
         for done in [pool.submit(shim.capture, unit) for unit in units if unit in left.values()]:
             done.result()
         due = [(unit, rva) for rva, unit in left.items()]
-        running = {pool.submit(examine, unit, rva): (unit, rva) for unit, rva in sorted(due, key=lambda one: -size[one[0]])}
+        until = time.monotonic() + args.seconds
+        running = {pool.submit(examine, unit, rva, until): (unit, rva) for unit, rva in sorted(due, key=lambda one: -size[one[0]])}
         for done in as_completed(running):
             unit, rva = running[done]
             try:
                 verdict = done.result()
+            except Later:
+                print(f"{rva + base:#010x}  more     {unit}: run the command again", flush=True)
+                count["not finished"] += 1
+                continue
             except (Exception, SystemExit) as error:
                 print(f"{rva + base:#010x}  failed   {unit}: {type(error).__name__} {str(error)[:300]}", flush=True)
                 count["failed"] += 1

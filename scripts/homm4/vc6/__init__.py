@@ -62,6 +62,7 @@ def main(argv: list[str] | None = None) -> int:
     one = commands.add_parser("states", description=states.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     one.add_argument("target", nargs="+")
     one.add_argument("--jobs", type=int, default=states.JOBS)
+    one.add_argument("--seconds", type=float, default=float("inf"), help="stop then; the next run goes on from there")
     one.set_defaults(run=states.run)
 
     one = commands.add_parser("symbols", description=symbols.__doc__,

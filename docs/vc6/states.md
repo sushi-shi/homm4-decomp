@@ -45,7 +45,7 @@ the whole unit each time.
 The calls come first: the rules of the inline pass say which change gives those of the original. Then it tries each
 decision that `homm4 vc6 registers` sees to differ, keeps the few states that are nearest to the original, and goes on
 from them, up to ten decisions deep and 300 compiles. Results are kept in `build/vc6/states/`, by the unit's source and
-by the tool.
+by the tool. A large function takes minutes: with `--seconds 50` the command stops then, and the next one goes on from there.
 
 ## Limits
 

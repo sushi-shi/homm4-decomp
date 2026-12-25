@@ -219,9 +219,8 @@ namespace
 			assert(map.is_valid(*i));
 
 			t_adventure_tile const& tile = map.get_adv_tile(t_level_map_point_2d(*i, level));
-			t_tile_visibility       old_visibility = tile.get_visibility(team);
 
-			if (i->get_visibility() != old_visibility)
+			if (i->get_visibility() != tile.get_visibility(team))
 				result.insert(*i);
 		}
 		return result;
@@ -4403,7 +4402,7 @@ void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 	{
 		t_counted_ptr<t_global_timed_event>& event = m_timed_events[i];
 
-		if (event->is_active_on_day(m_day) && event->ownership_test(&get_current_player()))
+		if (event->is_active_on_day(get_day()) && event->ownership_test(&get_current_player()))
 		{
 			event->execute_effects(get_current_player(), frame);
 			frame->update();
@@ -5649,7 +5648,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 VA(0x004e2690, 0x117)
 bool t_adventure_map::use_replay_shroud()
 {
-	t_player&        player = *m_players[m_current_player];
+	t_player&        player = get_current_player();
 	t_memory_buffer& terrain = player.get_replay_terrain_buffer();
 	t_memory_buffer& shroud = player.get_replay_shroud_buffer();
 
@@ -6085,12 +6084,13 @@ void t_adventure_map::stop_event_record()
 // Evidence: the debug map has the name; the only caller has it inline, so the linker dropped its own copy.
 void t_adventure_map::rollback_replay_events(int player_number)
 {
-	int                                                               count = m_events.size();
 	std::list<t_counted_ptr<t_adventure_event_base> >::const_iterator event = m_events.end();
+	int                                                               count = m_events.size();
 
-	for (; count > 0; count--)
+	while (count > 0)
 	{
 		event--;
+		count--;
 		(*event)->undo_event(this, m_event_header);
 	}
 }

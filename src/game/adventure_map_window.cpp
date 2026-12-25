@@ -68,7 +68,7 @@ t_adventure_map_window::t_adventure_map_window(t_screen_rect const& rect, t_adve
 	m_spell_cursor = new t_mouse_window(t_screen_point(0, 0));
 	m_spell_cursor->set_visible(false);
 	m_spell_cursor->set_hot_spot(cursor_rect.size() / 2);
-	t_animated_window* window = new t_animated_window(m_spell_animation, t_screen_point(0, 0), 100, m_spell_cursor);
+	t_window* window = new t_animated_window(m_spell_animation, t_screen_point(0, 0), 100, m_spell_cursor);
 	init(rect);
 	t_map_renderer::move_view(t_screen_point(0, 0), t_screen_point(get_width(), get_height()));
 	update_cursor();

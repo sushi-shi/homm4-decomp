@@ -703,17 +703,16 @@ static t_artifact_effect* get_combined_effect(int set)
 
 // Adds the spells of an alignment.
 //
-// Evidence: none for this body. The compiler left no function of its own, so the body was chosen from about 15 only by
-// its cost, which decides what the five callers copy and what they call. The plain loop over t_spell is too short for it.
+// Evidence: the compiler left no function of its own. The Mac's five callers show where the loop starts (the value before
+// the first one, plus 1, kept on the stack as enum_add leaves it) and that both arguments are passed by value. The braces are
+// those of t_adventure_ai::build_damage_spell_list, the other loop of this shape. Without them the callers copy too much
+// with the compiler of the Chinese edition.
 static void add_spells(t_spell_list_effect* effect, t_town_type alignment)
 {
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = enum_add(k_spell_none, 1); spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell spell = t_spell(i);
-
-		if (get_spell_alignment(spell) != alignment)
-			continue;
-		effect->add(spell);
+		if (get_spell_alignment(spell) == alignment)
+			effect->add(spell);
 	}
 }
 

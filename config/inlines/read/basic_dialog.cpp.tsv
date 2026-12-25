@@ -7,7 +7,7 @@ arrange_with_size(t_window_list::iterator, t_window_list::iterator, t_screen_poi
 create_text_background(const t_screen_rect &, t_window *)	b6f44e1bac27	codecs2	equal to 2002
 find_extent(t_window_list::const_iterator, t_window_list::const_iterator)	f0ca66793ef8	codecs2	equal to 2002
 get_size(t_window_list::iterator, t_window_list::iterator)	a369112fcac8	codecs2	equal to 2002
-t_basic_dialog::add_artifact(const t_artifact &, int, bool)	3db79c1fea60	codecs2	equal to 2002
+t_basic_dialog::add_artifact(const t_artifact &, int, bool)	3db79c1fea60	h4-townwin	t_screen_point origin = t_screen_point(...); exact with SP5 and RTM
 t_basic_dialog::add_attack(int)	0969695d2271	codecs2	equal to 2002
 t_basic_dialog::add_button(t_button *)	ae4d82569fd7	codecs2	equal to 2002
 t_basic_dialog::add_cancel_button()	ec6ca63b7a57	codecs2	equal to 2002

@@ -1120,7 +1120,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	else
 	{
-		bool summary_only = get<char>(stream) != 0;
+		bool summary_only = get<unsigned char>(stream) != 0;
 
 		if (!(summary_only ? read_summary_from_map(stream) : t_creature_array::read_from_map(stream)))
 			return false;
@@ -1171,7 +1171,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	if (version < 9)
 		m_add_start_creatures = false;
 	else
-		m_add_start_creatures = get<char>(stream) != 0;
+		m_add_start_creatures = get<unsigned char>(stream) != 0;
 	m_trigger_location = m_position;
 	return true;
 }

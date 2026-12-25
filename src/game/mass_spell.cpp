@@ -743,7 +743,7 @@ double t_spell_mana_flare::get_cancel_weight(t_combat_creature const& target) co
 
 namespace
 {
-// The name of the class is that of the debug build, the game calls the spell Sacred Ground.
+// The game calls the spell Sacred Ground; the name of the class is that of the debug build.
 class t_spell_necromancy_ward : public t_mass_only_spell
 {
 public:

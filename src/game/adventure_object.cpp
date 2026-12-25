@@ -19,6 +19,7 @@
 #include "direction.h"
 #include "enum_operators.h"
 #include "footprint.h"
+#include "function_handler.h"
 #include "handler.h"
 #include "hero.h"
 #include "map_renderer.h"

@@ -44,7 +44,8 @@ namespace
 		{
 			k_layout_single, // a row that stands alone
 			k_layout_upper,  // the upper one of two rows
-			k_layout_lower
+			k_layout_lower,
+			k_layout_columns // two rings above each other in every column but the last
 		};
 
 		t_creature_select_array_window(t_screen_rect const& rect, t_creature_array* army, t_layout layout,
@@ -74,6 +75,7 @@ static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}},
 	{{0, 0}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 2}},
 	{{2, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 2}},
+	{{0, 0}, {2, 0}, {0, 1}, {2, 1}, {0, 1}, {2, 2}, {1, 2}},
 };
 
 DATA(0x00a8133c)

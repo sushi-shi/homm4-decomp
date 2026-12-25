@@ -88,6 +88,8 @@ void t_army_dialog::army_up_clicked(t_button* button)
 VA(0x00528c90, 0x1eb)
 void t_army_dialog::setup_temp_army()
 {
+	// Chosen for the match, not proven: the debug build tests one bool of the dialog here. Which of
+	// its two flags for the closing it is, is not known.
 	assert(!m_is_closing);
 	if (m_army != 0)
 		return;

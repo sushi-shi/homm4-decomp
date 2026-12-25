@@ -74,7 +74,7 @@ name	hash	note
 -::t_spell_aging::ai_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_aging::get_cancel_weight(const t_combat_creature &) const	64db30dcc664	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_aging::t_spell_aging(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_anti_magic::ai_weight(const t_combat_creature &) const	fb4d006e2f09	every distance of 2002, also the second iterator that nothing uses. Open only by the number of symbols in front: exact from 2,368 more on (homm4 vc6 symbols)
+-::t_spell_anti_magic::ai_weight(const t_combat_creature &) const	fb4d006e2f09	every distance of 2002, also the second iterator that nothing uses
 -::t_spell_anti_magic::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_anti_magic::get_spell_protection(const t_combat_creature &) const	2fd1febf651b	every distance of 2002: ++iterator, result behind the iterators
 -::t_spell_anti_magic::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	7c7de786acd5	every distance of 2002: the value per hit is called first

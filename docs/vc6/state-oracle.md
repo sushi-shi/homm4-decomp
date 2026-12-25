@@ -66,7 +66,7 @@ homm4 vc6 symbols --table adventure_ai adventure_map combat_creature combat_spel
 | `combat_creature` | `0x005f2c50` | `t_combat_creature::add_damage` | 50.269% | 0 to 19,165, 53,598 to 84,700, 84,702 |
 | `combat_creature` | `0x005f91a0` | `t_combat_creature::get_ai_speed_value` | 61.789% | 0 to 22,301, 48,350 to 87,836, 87,838 |
 | `combat_spell_single_target` | `0x006152e0` | `t_spell_aging::get_cancel_weight` | 99.984% | 0 to 33,950, 33,959 to 99,485, 99,487 and 2 more ranges |
-| `combat_spell_single_target` | `0x006156e0` | `t_spell_anti_magic::ai_weight` | 86.318% | 2,368 to 56,588, 56,590, 67,903 and 1 more ranges |
+| `combat_spell_single_target` | `0x006156e0` | `t_spell_anti_magic::ai_weight` | 86.878% | 0 to 50,709, 50,711, 63,832 and 1 more ranges |
 | `combat_spell_single_target` | `0x00617810` | `t_strength_spell::ai_weight` | 99.984% | 0 to 33,922, 33,931 to 99,457, 99,459 and 2 more ranges |
 | `combat_spell_single_target` | `0x006179e0` | `t_strength_spell::get_cancel_weight` | 99.984% | 0 to 33,925, 33,934 to 99,460, 99,462 and 2 more ranges |
 | `combat_spell_single_target` | `0x00617ef0` | `t_spell_fear::ai_weight` | 98.976% | 0 to 33,737, 34,250 to 99,272, 99,274 and 2 more ranges |
@@ -85,14 +85,17 @@ homm4 vc6 symbols --table adventure_ai adventure_map combat_creature combat_spel
 | `player` | `0x007e4940` | `calculate_battle_victory_points` | 99.808% | 0 to 49,855, 50,048 to 100,000 |
 | `seminary_window` | `0x0083d7f0` | `t_seminary_window::t_seminary_window` | 56.069% | 0 to 13,557, 36,582 to 79,092, 79,094 |
 
-**Together they hold for 2,368 to 3,190 symbols more.** The only other range, 67,903 to 68,727, is the same one 65,536 further: a
-hash has 16 bits.
+**Together they hold for 0 to 3,190 symbols more, but for `_Sort_0`.** So nothing asks for a further header in all units. The same
+range comes again 65,536 further, since a hash has 16 bits.
 
-- Each end rests on one function: the lower one on `t_spell_anti_magic::ai_weight`, whose text has every distance of the debug build
-  of 2002, the upper one on `t_adventure_tile::operator=`. Only one more asks for further symbols at all, `_Sort_0` of
-  `dialog_view_world` for 108. These two are open with our headers and exact with the symbols.
-- The number is what a unit lacks, whether in the precompiled header or in its own. The ends come from two units, so they make one
-  range only if the same header is missing in both.
+- **First the unit's own includes, then the common header.** `t_spell_anti_magic::ai_weight` asked for 2,368 or more until
+  `combat_spell_single_target` included `army.h`; with the upper end from another unit that looked like a narrow range. Two ends from
+  two units make a range only if the same header is missing in both.
+- `_Sort_0` of `dialog_view_world` asks for 106, or for 108 or more. What turns is the number of the unit's own
+  `t_compare_depth::get_depth`, so everything in front of it counts. `adventure_map_window.h` makes it the original's and changes
+  no other function, but so does every header with that many symbols: the unit uses nothing of it, and the numbers of 2002 name
+  none that is missing. It stays open until something else asks for the same header.
+- The upper end rests on `t_adventure_tile::operator=` alone.
 - `<windows.h>` adds 40,955 to 45,758. `adventure_map`, `combat_window`, `dialog_caravan_creation`, `dialog_view_world` and `player`
   include it themselves and say nothing about it. `combat_creature` does not: its `add_damage` rules it out, and
   `get_ai_melee_value_per_hit` does so also with the 8,237 of the DirectX headers and the containers on top.

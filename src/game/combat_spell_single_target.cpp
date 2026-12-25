@@ -354,8 +354,6 @@ double t_spell_anti_magic::get_spell_protection(t_combat_creature const& target)
 	return result;
 }
 
-// Evidence: the debug build of 2002 has every call of this text at the same byte. The code is the game's as soon as 2,368 more
-// symbols stand in front of the unit (`homm4 vc6 symbols`); with ours the compiler takes two operands in the other order.
 VA(0x006156e0, 0x34a)
 double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 {

@@ -24,7 +24,7 @@ namespace
 	// Evidence: in the debug build the members of this vector stand in front of those of the
 	// vectors in the classes below, while the initializer of active_sounds stands behind the names
 	// of the sounds. So a declaration here needs the complete class. Chosen, not
-	// proven: that t_managed_sound_iterator is this declaration.
+	// proven: that t_managed_sound_iterator is declared here.
 	typedef std::vector<t_counted_ptr<t_managed_sound> > t_managed_sound_list;
 	typedef t_managed_sound_list::iterator               t_managed_sound_iterator;
 
@@ -75,7 +75,7 @@ namespace
 		"miscellaneous.pick_up.06", "miscellaneous.teleport_in", "miscellaneous.teleport_out"
 	};
 
-	// Retail bug: the name of the sound of a magi has a space at the end.
+	// Retail bug: the name of the sound of a magi has a space at the end. Nothing asks for it.
 	DATA(0x00a996b0)
 	std::string dialog_sounds[k_dialog_sound_count] = {
 		"dialogue.abandoned_mine",   "dialogue.artifact",      "dialogue.creature_bank",  "dialogue.experience",
@@ -93,11 +93,33 @@ namespace
 	t_managed_sound_list active_sounds;
 }
 
-static std::string get_adv_keyword(t_qualified_adv_object_type const& type);
-static std::string get_major_keyword(t_qualified_adv_object_type const& type); // with the major subtype
+VA(0x005027a0, 0x144)
+static std::string get_adv_keyword(t_qualified_adv_object_type const& type)
+{
+	std::string                         result = "adv_object.";
+	t_adv_object_type_properties const& properties = get_adv_object_type_properties(type.get());
+
+	result += properties.get_keyword();
+	return result;
+}
+
+// With the major subtype.
+VA(0x00502620, 0x172)
+static std::string get_major_keyword(t_qualified_adv_object_type const& type)
+{
+	std::string                                  result = get_adv_keyword(type);
+	t_adv_object_type_properties const&          properties = get_adv_object_type_properties(type.get());
+	t_adv_object_major_subtype_properties const& major_properties = properties.get_subtype_properties(type.major_subtype());
+
+	result += '.';
+	result += major_properties.get_keyword();
+	return result;
+}
 
 namespace
 {
+	// Looks at 12 by 12 cells around the point, so none is too far away and a sound begins within 6
+	// cells. It ends only beyond k_sound_range.
 	VA(0x00501e60, 0x237)
 	void play_sounds_for_nearby_adventure_objects(t_level_map_point_2d point, t_adventure_map const& map)
 	{
@@ -203,28 +225,6 @@ t_cached_ptr<t_sound> t_major_type_sounds::get_major_sound(t_qualified_adv_objec
 		m_sound = default_sound;
 		result = default_sound.get();
 	}
-	return result;
-}
-
-VA(0x00502620, 0x172)
-static std::string get_major_keyword(t_qualified_adv_object_type const& type)
-{
-	std::string                                  result = get_adv_keyword(type);
-	t_adv_object_type_properties const&          properties = get_adv_object_type_properties(type.get());
-	t_adv_object_major_subtype_properties const& major_properties = properties.get_subtype_properties(type.major_subtype());
-
-	result += '.';
-	result += major_properties.get_keyword();
-	return result;
-}
-
-VA(0x005027a0, 0x144)
-static std::string get_adv_keyword(t_qualified_adv_object_type const& type)
-{
-	std::string                         result = "adv_object.";
-	t_adv_object_type_properties const& properties = get_adv_object_type_properties(type.get());
-
-	result += properties.get_keyword();
 	return result;
 }
 
@@ -368,7 +368,7 @@ t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& ow
 	{
 		t_counted_ptr<t_managed_sound> result = new t_managed_sound(owner, position, playing_sound);
 
-		update_sound(position, result, false);
+		update_sound(position, result.get(), false);
 		active_sounds.push_back(result);
 		return result;
 	}

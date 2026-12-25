@@ -269,6 +269,24 @@ impl<'a, const N: usize> Part<'a> for Unset<N> {
     }
 }
 
+/// A number that the game sets in some cases only. In the others it says as little as [`Unset`].
+#[derive(Clone, Copy, Debug)]
+pub struct Sometimes<T>(pub T);
+
+impl<'a, T: Part<'a>> Part<'a> for Sometimes<T> {
+    fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
+        T::read(reader, place).map(Self)
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.0.write(writer)
+    }
+
+    fn show(&self, view: &mut dyn View) {
+        view.value(Sort::Sometimes, &format_args!("{:?}", self.0));
+    }
+}
+
 /// Milliseconds since the computer was started, as `timeGetTime` tells them.
 #[derive(Clone, Copy, Debug)]
 pub struct Clock(pub u32);

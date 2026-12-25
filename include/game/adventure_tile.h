@@ -74,11 +74,17 @@ public:
 		m_shipyard_id = shipyard_id;
 	}
 	bool blocks_army(t_creature_array const& army, t_adventure_map const& map, bool on_bridge, t_path_search_type search_type) const;
+	// Chosen for the match, not proven: the `else`. Without it this function costs 45 and is copied
+	// into get_point_indices of the computer player, which has 47 left for it.
+	//
+	// Evidence: at 0x0047dca0 it stands where a call from get_point_indices puts it, so it costs 48
+	// or more. The `else` makes it 49 and leaves no trace in the code.
 	bool is_blocked(bool on_bridge) const
 	{
 		if (on_bridge)
 			return !has_bridge();
-		return m_block_count > 0;
+		else
+			return m_block_count > 0;
 	}
 	bool has_bridge() const
 	{

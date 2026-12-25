@@ -157,6 +157,7 @@ pub fn show(bytes: &[u8]) -> Result<String, Failure> {
             let sort = match sort {
                 Sort::Set => "",
                 Sort::Unset => " (not set)",
+                Sort::Sometimes => " (not always set)",
                 Sort::Clock => " (clock)",
             };
             writeln!(self.text, "{} = {value}{sort}", self.path.text).expect("a string takes everything");

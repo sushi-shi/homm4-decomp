@@ -94,7 +94,7 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 | --- | --- | --- |
 | A page for each kind of cleanup | 12 pages | [README.md](README.md) |
 | A project for Visual C++ 6 | `src/heroes4.dsw`. Its flags agree with ours; it has not been opened in the IDE yet | `homm4 projects` |
-| For players: errors and cut features | read in code and tables, hardly tried in the running game | [dead-code.md](../research/dead-code.md) |
+| For players: errors and cut features | read in code and tables; three of the errors seen in the running game | [bugs.md](../research/bugs.md), [dead-code.md](../research/dead-code.md) |
 | What comes from Heroes II | 22 functions, 8 KB of common code | [ancestry.md](../research/ancestry.md) |
 | Fixed limits | sizes of lists, and what a saved game cuts | [engine-limits.md](../engine-limits.md) |
 | Readers of the file formats that do not depend on the game's code | five, in Rust | [formats](../formats/README.md) |

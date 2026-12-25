@@ -2410,7 +2410,9 @@ void t_adventure_map::stamp_object(int object_id)
 
 // Retail bug: an object on a bridge does not block the ground when it is stamped, but the count of the ground is taken back
 // here nevertheless.
-// Retail bug: the counts of the open ends of a ramp on the far sides are raised once more here instead of taken back.
+// Retail bug: the counts of the open ends of a ramp on the far sides are raised once more here instead of taken back. The edge
+// stays open for ever. Nobody notices it while no ramp is there, because is_ramp_open asks for a ramp on one of the two cells
+// first; but if another ramp comes to the same edge, armies go up and down over it even where that ramp is closed.
 VA(0x004d6c40, 0x6b4)
 void t_adventure_map::unstamp_object(int object_id)
 {
@@ -3081,8 +3083,11 @@ void t_adventure_map::process_new_day()
 		if (!m_players[i]->is_computer())
 			team_is_human[m_players[i]->get_team()] = true;
 	}
-	// Retail bug: the "!" stands inside the brackets. Team 0 looks at team 1, and every other team looks at team 0, so the
-	// computer players get the income of a difficulty if that team has a human player, not if their own team has none.
+	// Retail bug: the "!" stands inside the brackets: team 0 looks at team 1, and every other team looks at team 0. Each day a
+	// computer player should have 0.75 to 2 times its income, by the difficulty, unless a human is in its team. That is what
+	// happens while the only humans are in team 0. If they are in team 1, only team 0 gets it, and if they are in a later team,
+	// nobody does: the computer players keep the plain income, too much on the easiest level and too little on the hard ones.
+	// With humans in both team 0 and team 1, the computer players in these two teams get it too.
 	for (i = 0; i < m_players.size(); i++)
 	{
 		if (team_is_human[!m_players[i]->get_team()])

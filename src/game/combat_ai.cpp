@@ -444,6 +444,12 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 	return get_difference(creature_angle, angle) * 2 <= creature.get_arc_threat();
 }
 
+// Retail bug: nothing sets `remaining` to 0 before it adds up the hit points. It starts as the
+// address of the target, a number in the millions, and next to that the hit points count for
+// nothing. So the weight comes out near 0, and the computer sees hardly any gain in freeing its
+// creatures from an enemy that interferes with them.
+//
+// Evidence: the variable has the place of the parameter `target` in the frame.
 VA(0x005e13f0, 0x140)
 double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& target, bool is_melee, int angle)
 {
@@ -456,7 +462,7 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 
 	t_combat_creature_list const&          creatures = battlefield.get_data_cache().get_creature_interferes_with_list(target);
 	t_combat_creature_list::const_iterator iter;
-	int                                    remaining; // Retail bug: nothing sets it to 0.
+	int                                    remaining; // not set, see above
 
 	for (iter = creatures.begin(); iter != creatures.end(); iter++)
 	{

@@ -2,7 +2,7 @@
 name	hash	note
 t_resource_shared_file::close()	f9623c3f8044	put back from 2002, every distance equal; not in Complete, which has no type information of the class
 t_resource_shared_file::is_open()	d0c9e541d407	put back from 2002, every distance equal; not in Complete, which has no type information of the class
-t_resource_shared_file::open(const char *, const char *, t_derived_file_systems)	1d12a8eb4740	put back from 2002, not in Complete; left: 1 byte in front of m_name = name, another register; compiled: the 10 calls agree, left one byte, another register
+t_resource_shared_file::open(const char *, const char *, t_derived_file_systems)	1d12a8eb4740	equal to 2002 since the result is compared with true
 t_resource_shared_file::t_resource_shared_file()	b4f911769096	put back from 2002, every distance equal; not in Complete, which has no type information of the class
 t_resource_shared_file::t_resource_shared_file(std::string, std::string, t_derived_file_systems)	b4f911769096	put back from 2002, every distance equal; not in Complete, which has no type information of the class
 t_shared_file::t_shared_file()	b4f911769096	equal to 2002

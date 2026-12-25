@@ -443,7 +443,7 @@ void t_clip_list::intersect(t_clip_list const& other)
 		other_rect = *other_position;
 		for (position = m_rects.begin(); position != m_rects.end(); position++)
 		{
-			if (rect_overlap(other_rect, *position))
+			if (rect_overlap(other_rect, *position) == true)
 			{
 				piece = intersection(other_rect, *position);
 				if (piece.width() > 0 && piece.height() > 0)
@@ -473,7 +473,7 @@ t_clip_list intersection(t_clip_list const& list, t_screen_rect const& rect)
 
 	for (; position != end; ++position)
 	{
-		if (rect_overlap(*position, rect))
+		if (rect_overlap(*position, rect) == true)
 			list.m_free_rects->push_back_use_free_list(result.m_rects, intersection(*position, rect));
 	}
 	result.update_extent();

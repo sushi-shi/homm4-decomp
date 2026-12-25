@@ -2,13 +2,13 @@
 name	hash	note
 contains(const t_screen_rect &, const t_clip_list &)	7ff7c29179f6	read beside 2002, nothing lost
 get_global_free_rect_list()	4817de7d18c9	read beside 2002, nothing lost
-intersection(const t_clip_list &, const t_screen_rect &)	0e0159e5c8a8	one byte of 2002 (a register), all calls equal; compiled: the 20 calls agree, left one byte, another register
+intersection(const t_clip_list &, const t_screen_rect &)	0e0159e5c8a8	equal to 2002 since rect_overlap is compared with true
 intersection_cached(t_clip_list &, t_clip_list &, const t_screen_rect &)	a8abb4c03092	equal to 2002 since a list is not cut with itself and the second test returns early; the 5 bytes at the end are the padding of the last function of the object; before: +13 in front is a frame of 8 words instead of 11, so three temporaries less; +5 at the end not explained; the game does not have the function
 rect_contains(const t_screen_rect &, const t_screen_rect &)	664a1869c967	read beside 2002, nothing lost
 rect_overlap(const t_screen_rect &, const t_screen_rect &)	140fce35510c	read beside 2002, nothing lost
 t_clip_list::clear()	15883d7f9930	read beside 2002, nothing lost
 t_clip_list::contains(const t_screen_rect &) const	76542d636ac2	read beside 2002, nothing lost
-t_clip_list::intersect(const t_clip_list &)	0a3245de54d2	one byte of 2002 (a register), all calls equal; compiled: the 41 calls agree, left one byte, another register
+t_clip_list::intersect(const t_clip_list &)	0a3245de54d2	equal to 2002 since rect_overlap is compared with true
 t_clip_list::intersect(const t_screen_rect &)	6aa5a4bc57f2	one byte of 2002 (a register), all calls equal
 t_clip_list::intersects(const t_screen_rect &) const	e6ce3476b3e2	read beside 2002, nothing lost
 t_clip_list::merge_rectangles()	5f77fa65ce95	read beside 2002, nothing lost

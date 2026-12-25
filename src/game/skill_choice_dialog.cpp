@@ -319,6 +319,9 @@ void t_skill_choice_dialog::choose_skill(t_button* button, int index)
 }
 
 // Another computer asks for the choice: its hero is in the message.
+//
+// Retail bug: the window works with a copy of the hero, and only the choice goes back. That Combat
+// was among the skills is forgotten with the copy, so it is offered again at the next level.
 VA(0x00851590, 0x282)
 void receive_skill_choice(t_network_message* message, t_window* parent, t_adventure_map* map)
 {

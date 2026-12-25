@@ -63,7 +63,8 @@ bool t_script_has_artifact::evaluate(t_expression_context_army const& context) c
 	return do_evaluate(army);
 }
 
-bool t_script_has_artifact::evaluate(t_expression_context_global const& context) const
+VA(0x0082c3b0, 0x35)
+bool t_script_has_artifact::evaluate(t_expression_context_object const& context) const
 {
 	if (m_is_player_target)
 	{
@@ -75,8 +76,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_global const& context)
 	return false;
 }
 
-VA(0x0082c3b0, 0x35)
-bool t_script_has_artifact::evaluate(t_expression_context_object const& context) const
+bool t_script_has_artifact::evaluate(t_expression_context_global const& context) const
 {
 	if (m_is_player_target)
 	{

@@ -75,6 +75,11 @@ Two kinds of rows hint at something else than a lost helper. `type`: ours calls 
 `get<int>` where the Mac has `get<unsigned long>`; the code of Complete is the same for both. And "only through a function of another
 unit": ours does call it, but in a function that Visual C++ cannot copy there, perhaps an inline one of a header.
 
+A function with the size and the calls of 2002 has no row, though 2002 does not say whom a call calls. If our source names the wrong one
+of two functions with equal code, Complete and 2002 agree with it, and only the Mac shows it: its call leads to a function without a pair
+whose code is that of a pair. `t_mini_map_renderer::on_moving_adv_object`, `t_abstract_adventure_map::on_object_sunk` and
+`t_stationary_adventure_object::get_model_type` came back that way. In our source nobody called them.
+
 ## Who decides
 
 Complete's own code first; then 2002, which copied nothing: one call at that place, or the inner ones; the Mac last. A function that has

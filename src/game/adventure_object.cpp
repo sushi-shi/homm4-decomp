@@ -207,7 +207,7 @@ void t_adventure_object::on_move_begin()
 	if (m_move_count++ > 0)
 		return;
 	t_map_renderer::on_moving_adv_object(*m_map, m_map_id);
-	t_mini_map_renderer::on_adv_object_moved(*m_map, m_map_id);
+	t_mini_map_renderer::on_moving_adv_object(*m_map, m_map_id);
 	float_object();
 }
 

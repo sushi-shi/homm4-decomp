@@ -918,7 +918,6 @@ void t_mini_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& a
 		map_data->on_adv_object_placed(object_id);
 }
 
-// Dead in retail (never called).
 void t_mini_map_renderer::on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id)
 {
 	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);

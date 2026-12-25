@@ -1281,6 +1281,7 @@ namespace
 
 		if (top_right_color == top_left_color && bottom_left_color == top_left_color && bottom_right_color == top_left_color)
 		{
+			assert(top_left_color != k_passability_color_none);
 			shade_adventure_tile(get_passability_color(top_left_color), dest, pos, clip_rect, heights);
 			return;
 		}

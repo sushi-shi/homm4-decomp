@@ -5,12 +5,18 @@ These notes follow the English Complete 3.0 for Windows.
 | Question | Where to start |
 | --- | --- |
 | Which mistakes does the original game make? | [Errors in the original game](bugs.md) |
+| How does the computer decide, and why does it leave a bank alone? | [How the computer plays, and what goes wrong](computer-players.md) |
+| What is different in quick combat? | [Quick combat, and what it leaves out](quick-combat.md) |
+| Which texts of skills, artifacts and spells are wrong? | [What the texts promise and what the game does](texts-and-effects.md) |
+| What does the screen keep from one player to the next? | [What stays when the turn passes](turn-change.md) |
 | What was planned and never came, and what is never shown? | [Cheats, hidden things and cut features](cut-features.md) |
 | Which older texts, sounds and pictures are left in the files? | [What the archives still remember](old-members.md) |
 | What did the add-ons change in the rules and the program? | [What changed since the first release](versions.md) |
 | Which code is older than Heroes IV? | [What Heroes IV took from Heroes III](heroes3.md) |
 | How large can a map, an army or a number be? | [Limits of the engine](engine-limits.md) |
 | Where does a map or a saved game keep something? | [File formats](formats/README.md) |
+| Which heroes and artifacts come into the next map of a campaign? | [From one scenario to the next](formats/campaigns.md) |
+| What do the computers of a network game send each other? | [Messages of the network game](formats/network.md) |
 | How close does this source come to the original file? | [Building the closest version to the original](exact-build.md) |
 
 The [project README](../README.md) covers building and running the game.

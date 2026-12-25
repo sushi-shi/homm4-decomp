@@ -184,7 +184,8 @@ of what Visual C++ writes into an object.
 The map of our debug build beside that of October 2002, `homm4 debug-map`. What Complete changed since then has its reason in
 `reviews/debug_map.tsv`, and a function that we lack its verdict in `reviews/absent.tsv`; the model asks the same tables before it
 reports a name that differs from homm4-symbols. `homm4 debug-map --numbers UNIT` compares only the numbers of the initializers and says
-which headers stand in front of the first one that differs.
+which headers stand in front of the first one that differs. `--cause callee` finds the wrong types that Complete cannot show, because
+the code is the same: a function with the length and the calls of 2002 cannot call something that 2002 has nowhere.
 
 ```
  debug/UNIT.obj, of here or of the main checkout --> link/debug.map --\

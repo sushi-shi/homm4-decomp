@@ -108,18 +108,19 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 	init(rect);
 }
 
+// Evidence: folded with t_dialog_choose_lord::close_dialog.
+// The Mac program has it at this place (0x619740).
+void t_dialog_coliseum::close_dialog()
+{
+	if (is_open())
+		cancel_clicked();
+}
+
 VA(0x006a1d90, 0xf)
 void t_dialog_coliseum::cancel_clicked()
 {
 	m_modal_result = 0;
 	close();
-}
-
-// Evidence: folded with t_dialog_choose_lord::close_dialog.
-void t_dialog_coliseum::close_dialog()
-{
-	if (is_open())
-		cancel_clicked();
 }
 
 VA(0x006a1da0, 0xf)

@@ -116,11 +116,16 @@ std::vector<t_combat_header_obstacle_data> const& get_obstacle_data()
 	return s_obstacles;
 }
 
+namespace
+{
+
 VA(0x006090b0, 0x13a)
 inline t_frequency_type get_frequency(std::string const& keyword)
 {
 	return k_frequency_keyword_map[keyword];
 }
+
+} // namespace
 
 static void read_terrain_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
 {
@@ -250,11 +255,6 @@ t_obstacle_weighting const& get_weighting(t_obstacle_type type)
 	}
 	return s_weights[type];
 }
-
-namespace
-{
-
-} // namespace
 
 VA(0x006092d0, 0x17b)
 t_combat_obstacle_placer::t_combat_obstacle_placer(t_battlefield& battlefield, bool is_siege, int castle_row)

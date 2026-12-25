@@ -94,7 +94,7 @@ VA(0x0060CAE0, 0x120)
 void t_combat_path_finder::tower_initialization()
 {
 	t_map_point_2d position;
-	t_battlefield& battlefield = m_creature->get_battlefield();
+	t_battlefield& battlefield = m_creature->get_battlefield(); // Dead in retail (never read).
 	int            size = m_creature->get_footprint_size();
 	t_map_rect_2d  rect;
 	t_map_point_2d step;

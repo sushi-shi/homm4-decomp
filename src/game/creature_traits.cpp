@@ -12,6 +12,7 @@
 #include "external_string.h"
 #include "installed_expansion.h"
 #include "pointer_cache.h"
+#include "portrait_size.h"
 #include "spell_properties.h"
 #include "string_pair.h"
 #include "table.h"
@@ -45,9 +46,6 @@ namespace
 		k_column_short_help_text,
 		k_column_help_text
 	};
-
-
-	int const k_large_portrait_size = 82;
 
 	class t_abilities : public std::vector<t_creature_ability>
 	{
@@ -166,11 +164,14 @@ namespace
 	};
 }
 
-DATA(0x00ab1f30)
-static t_creature_traits s_creature_traits[k_creature_count];
+namespace
+{
+	DATA(0x00ab1f30)
+	t_creature_traits k_creature_traits[k_creature_count];
 
-DATA(0x00ab1f28)
-static t_pointer_cache<t_table> g_creature_table("creatures");
+	DATA(0x00ab1f28)
+	t_pointer_cache<t_table> g_creature_table("creatures");
+}
 
 DATA(0x00ab1960)
 static t_abilities const k_abilities[] = {
@@ -257,6 +258,30 @@ static t_bitmap_group_cache const k_portraits_52("icons.creatures.52");
 DATA(0x00ab1950)
 static t_bitmap_group_cache const k_portraits_82("icons.creatures.82");
 
+// The keywords of the creatures are the names of their portraits.
+VA(0x00656250, 0x209)
+static std::vector<t_string_pair> const& get_definitions()
+{
+	DATA(0x00ab1938)
+	static std::vector<t_string_pair> s_definitions;
+	DATA(0x00ab5ff0)
+	static bool s_definitions_made = false;
+
+	t_string_pair pair;
+
+	if (s_definitions_made)
+		return s_definitions;
+	s_definitions_made = true;
+	pair.value = 0;
+	s_definitions.reserve(k_creature_count);
+	for (int i = 0; i < k_creature_count; i++)
+	{
+		pair.name = get_keyword(t_creature_type(i));
+		s_definitions.push_back(pair);
+	}
+	return s_definitions;
+}
+
 static void read_traits();
 static void set_abilities();
 static void set_creature_dwellings();
@@ -303,7 +328,7 @@ t_creature_traits const& get_traits(t_creature_type type)
 {
 	assert(type != k_creature_none);
 	read_traits();
-	return s_creature_traits[type];
+	return k_creature_traits[type];
 }
 
 VA(0x006555c0, 0x9cf)
@@ -366,7 +391,7 @@ static void read_traits()
 		traits.dwelling = k_building_none;
 		traits.enabled = true;
 		traits.expansion = 0;
-		s_creature_traits[type] = traits;
+		k_creature_traits[type] = traits;
 	}
 
 	bool         enabled;
@@ -375,7 +400,7 @@ static void read_traits()
 	enabled = get_installed_expansion() >= 1;
 	for (i = 0; i < k_gathering_storm_count; i++)
 	{
-		t_creature_traits& traits = s_creature_traits[k_gathering_storm_creatures[i]];
+		t_creature_traits& traits = k_creature_traits[k_gathering_storm_creatures[i]];
 
 		traits.enabled = enabled;
 		traits.expansion = 1;
@@ -383,7 +408,7 @@ static void read_traits()
 	enabled = get_installed_expansion() >= 2;
 	for (i = 0; i < k_winds_of_war_count; i++)
 	{
-		t_creature_traits& traits = s_creature_traits[k_winds_of_war_creatures[i]];
+		t_creature_traits& traits = k_creature_traits[k_winds_of_war_creatures[i]];
 
 		traits.enabled = enabled;
 		traits.expansion = 2;
@@ -404,7 +429,7 @@ static void set_abilities()
 
 		assert(type != k_creature_none);
 
-		t_creature_traits& traits = s_creature_traits[type];
+		t_creature_traits& traits = k_creature_traits[type];
 
 		traits.ability_list = k_abilities[i];
 		for (int j = 0; j < traits.ability_list.size(); j++)
@@ -420,7 +445,7 @@ static void set_creature_dwellings()
 		t_creature_type creature = k_dwelling_creatures[i].creature;
 
 		assert(creature != k_creature_none);
-		s_creature_traits[creature].dwelling = k_dwelling_creatures[i].dwelling;
+		k_creature_traits[creature].dwelling = k_dwelling_creatures[i].dwelling;
 	}
 }
 
@@ -430,31 +455,7 @@ VA(0x00656150, 0xf6)
 static void set_portraits()
 {
 	for (int i = 0; i < k_creature_count; i++)
-		s_creature_traits[i].portrait = get_portraits_52().find(get_keyword(t_creature_type(i)));
-}
-
-// The keywords of the creatures are the names of their portraits.
-VA(0x00656250, 0x209)
-static std::vector<t_string_pair> const& get_definitions()
-{
-	DATA(0x00ab1938)
-	static std::vector<t_string_pair> s_definitions;
-	DATA(0x00ab5ff0)
-	static bool s_definitions_made = false;
-
-	t_string_pair pair;
-
-	if (s_definitions_made)
-		return s_definitions;
-	s_definitions_made = true;
-	pair.value = 0;
-	s_definitions.reserve(k_creature_count);
-	for (int i = 0; i < k_creature_count; i++)
-	{
-		pair.name = get_keyword(t_creature_type(i));
-		s_definitions.push_back(pair);
-	}
-	return s_definitions;
+		k_creature_traits[i].portrait = get_portraits_52().find(get_keyword(t_creature_type(i)));
 }
 
 static t_bitmap_pool& get_portraits_52()
@@ -472,7 +473,7 @@ std::string get_creature_name(t_creature_type type, int count, bool with_article
 
 	read_traits();
 
-	t_creature_traits const& traits = s_creature_traits[type];
+	t_creature_traits const& traits = k_creature_traits[type];
 
 	if (with_article)
 	{
@@ -507,8 +508,8 @@ t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int siz
 {
 	read_traits();
 	if (size < k_large_portrait_size)
-		return get_portraits_52().get(s_creature_traits[type].portrait);
-	return get_portraits_82().get(s_creature_traits[type].portrait);
+		return get_portraits_52().get(k_creature_traits[type].portrait);
+	return get_portraits_82().get(k_creature_traits[type].portrait);
 }
 
 static t_bitmap_pool& get_portraits_82()
@@ -574,6 +575,12 @@ t_creature_spell_library::t_creature_spell_library()
 		if (m_default_spells[creature] == k_spell_none && is_single_target(spell))
 			m_default_spells[creature] = spell;
 	}
+}
+
+// Only the editor calls this.
+bool is_sea_creature(t_creature_type type)
+{
+	return type == k_creature_mermaid || type == k_creature_sea_monster;
 }
 
 static t_creature_spell_library const& get_creature_spells()

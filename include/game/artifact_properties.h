@@ -5,11 +5,13 @@
 #include <string>
 
 #include "artifact_type.h"
-#include "bitmap_layer.h"
 #include "cached_ptr.h"
 #include "spell.h"
 
+class t_bitmap_layer;
+
 bool                         allowed_by_default(t_artifact_type artifact); // may a random map have it
+std::string                  get_artifact_type_name(t_artifact_type artifact);
 int                          get_cost(t_artifact_type artifact);
 int                          get_expansion_version(t_artifact_type artifact); // 1: The Gathering Storm brought it
 std::string                  get_help_text(t_artifact_type artifact);

@@ -552,8 +552,6 @@ void t_fireball::show_impact(t_map_point_2d position, bool mirrored)
 	place_fireball(position, mirrored);
 }
 
-static double const k_pi = 3.141592653589793;
-
 namespace
 {
 class t_inferno : public t_fireball
@@ -611,7 +609,7 @@ public:
 	void start();
 
 protected:
-	// Where a missile that flies in this direction enters the map.
+	// Where a missile that comes from this side of the target enters the map.
 	t_map_point_3d compute_origin(t_map_point_3d const& target, t_map_point_3d const& offset) const;
 
 	t_armageddon*               m_spell;
@@ -880,7 +878,8 @@ void t_cloud_of_confusion::cast(t_counted_ptr<t_combat_creature> caster, t_map_p
 	impact(caster, get_cell_center(position), data);
 }
 
-t_combat_actor_model_cache_set s_cloud_cache("spells.cloud of confusion");
+DATA(0x00aba7e8)
+static t_combat_actor_model_cache_set s_cloud_cache("spells.cloud of confusion");
 
 VA(0x00719d10, 0x3f)
 void t_cloud_of_confusion::show_impact(t_map_point_2d position, bool mirrored)

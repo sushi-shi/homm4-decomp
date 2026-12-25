@@ -13,6 +13,7 @@
 #include "hero_keyword_replacer.h"
 #include "interface_help.h"
 #include "keyword_replacer.h"
+#include "portrait_size.h"
 #include "spell_icon.h"
 #include "spell_icon_window.h"
 #include "spell_properties.h"
@@ -445,7 +446,7 @@ void t_mage_guild_window::last_spell_click(t_button* button)
 }
 
 VA(0x00763890, 0xc1)
-bool t_sort_spells::operator()(t_spell left, t_spell right) const
+inline bool t_sort_spells::operator()(t_spell left, t_spell right) const
 {
 	return string_insensitive_compare(get_spell_name(left), get_spell_name(right)) < 0;
 }
@@ -583,7 +584,7 @@ void t_mage_guild_window::scroll_hero_list(int index)
 		m_hero_windows[i].frame->set_visible(true);
 		m_hero_windows[i].portrait->set_visible(true);
 		m_hero_windows[i].text->set_visible(true);
-		m_hero_windows[i].portrait->set_bitmap(hero->get_portrait(52, false), false);
+		m_hero_windows[i].portrait->set_bitmap(hero->get_portrait(k_small_portrait_size, false), false);
 		m_hero_windows[i].text->set_text(replace_keywords(text, hero, m_spell, m_town->get_grail_data(), 0));
 	}
 	for (; i < k_hero_window_count; i++)

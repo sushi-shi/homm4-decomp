@@ -53,8 +53,6 @@ namespace
 		int const* m_use_counts;
 	};
 
-	DATA(0x00ab7f70)
-	bool                          g_table_is_read;
 	DATA(0x00ab7f60)
 	std::vector<t_hero_biography> g_default_heroes;
 	DATA(0x00ab7f58)
@@ -113,10 +111,13 @@ namespace
 
 	inline void read_table()
 	{
-		if (!g_table_is_read)
+		DATA(0x00ab7f70)
+		static bool initialized = false;
+
+		if (!initialized)
 		{
 			read_table_helper();
-			g_table_is_read = true;
+			initialized = true;
 		}
 	}
 }
@@ -140,6 +141,7 @@ t_default_hero_list::t_default_hero_list()
 	m_biography_use_counts.insert(m_biography_use_counts.end(), g_default_heroes.size(), 0);
 }
 
+// The least used generic biography of the same sex. The table has to have one that is available: best has no value otherwise.
 VA(0x00667f10, 0x2c3)
 t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 {
@@ -298,6 +300,14 @@ bool t_default_hero_list::read(std::streambuf& stream)
 	return true;
 }
 
+// Only the editor calls this.
+std::string get_default_biography(int biography_id)
+{
+	read_table();
+	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
+	return g_default_heroes[biography_id].text;
+}
+
 VA(0x00668c00, 0x30)
 int get_default_biography_id_from_portrait_id(int portrait_id)
 {
@@ -326,12 +336,36 @@ t_default_hero get_default_hero(int biography_id)
 	return result;
 }
 
+// Only the editor calls this.
+t_hero_class get_default_hero_class(int biography_id)
+{
+	read_table();
+	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
+	return g_default_heroes[biography_id].hero_class;
+}
+
+// Only the editor calls this.
+bool get_default_is_male(int biography_id)
+{
+	read_table();
+	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
+	return g_default_heroes[biography_id].is_male;
+}
+
 VA(0x00668e90, 0x149)
 std::string get_default_name(int biography_id)
 {
 	read_table();
 	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
 	return g_default_heroes[biography_id].name;
+}
+
+// Dead in retail (never called).
+int get_default_portrait_id(int biography_id)
+{
+	read_table();
+	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
+	return g_default_heroes[biography_id].portrait_id;
 }
 
 VA(0x00668fe0, 0x61)

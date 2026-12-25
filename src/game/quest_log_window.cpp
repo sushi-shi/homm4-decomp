@@ -22,8 +22,12 @@
 #include "tile_size.h"
 #include "va.h"
 
-DATA(0x00ac1638)
-static t_bitmap_group_cache k_quest_log_bitmaps("dialog.quest_log");
+namespace
+{
+	DATA(0x00ac1638)
+	t_bitmap_group_cache k_quest_log_bitmaps("dialog.quest_log");
+}
+
 DATA(0x00ac1620)
 static t_external_string const k_text_quest_log("quest_log_title.misc");
 
@@ -180,7 +184,9 @@ void t_quest_log_window::create_quests_windows()
 	}
 	if (m_quests.size() > k_visible_quests)
 	{
-		int maximum = m_quests.size() - k_visible_quests;
+		int maximum = 0;
+
+		maximum = m_quests.size() - k_visible_quests;
 		rect = m_bitmaps->find("scrollbar")->get_rect();
 		m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
 		m_scrollbar->set_position(0);

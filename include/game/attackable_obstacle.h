@@ -1,4 +1,4 @@
-// An obstacle that can be broken: a wall or the gate of a castle.
+// An obstacle that can be broken: the gate of a castle or a summoned rock.
 //
 // Evidence: the constructor 0x00556240 gives the layout, read (0x00556720) the last two members; the names of the functions
 // are those of the debug build.
@@ -29,7 +29,7 @@ public:
 	virtual float                           get_defense_bonus(bool ranged) const;
 	virtual std::string                     get_object_name() const;
 	virtual t_combat_object_list            get_objects() const;
-	virtual int                             get_total_hits(bool permanent, t_spell spell) const;
+	virtual int                             get_total_hits(bool permanent, t_spell ignored_spell) const;
 	virtual bool                            is_alive() const;
 	virtual void                            place(t_battlefield& battlefield, t_map_point_2d const& position);
 	virtual bool                            read(t_combat_reader& reader);

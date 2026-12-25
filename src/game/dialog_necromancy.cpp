@@ -48,15 +48,17 @@ t_dialog_necromancy::t_dialog_necromancy(t_window* parent)
 VA(0x006c6dc0, 0x496)
 void t_dialog_necromancy::open()
 {
-	t_screen_rect rect;
-	t_screen_rect button_rect;
-	std::string   name;
+	t_screen_point position(0, 0); // Dead in retail (never read)
+	t_screen_rect  rect;
+	t_screen_rect  button_rect;
+	t_screen_rect  extent(0, 0, 0, 0); // Dead in retail (never read)
+	std::string    name;
 
 	if (m_necromancer != 0)
 		name = "necromancy";
 	if (m_healer != 0)
 	{
-		if (name.size() != 0)
+		if (!name.empty())
 			name += "_and_";
 		name += "resurrection";
 	}
@@ -67,6 +69,8 @@ void t_dialog_necromancy::open()
 		create_resurrection(rect.top_left());
 	if (m_necromancer != 0)
 		create_necromancy(-rect.top_left());
+
+	t_screen_rect text_rect; // Dead in retail (never used)
 
 	t_help_block const& help = get_help_block("shared");
 
@@ -133,11 +137,12 @@ void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string 
 }
 
 VA(0x006c7840, 0x580)
-void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string const& name, t_skill_type skill,
+void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string const& name, t_skill_type skill_type,
                                       t_hero const* hero, t_creature_stack const* creatures, std::string const& text)
 {
 	t_screen_rect rect;
 	t_screen_rect creature_rect;
+	t_screen_point position; // Dead in retail (never used)
 
 	creature_rect = m_bitmaps->find(name + "_creature")->get_rect() + origin;
 
@@ -161,7 +166,7 @@ void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string 
 
 	item_text = text;
 	item_text = replace_keywords(item_text, "%creatures", creature_text);
-	create_item(origin, name, skill, hero, item_text);
+	create_item(origin, name, skill_type, hero, item_text);
 }
 
 DATA(0x00ab9400)
@@ -178,6 +183,7 @@ static t_external_string const k_text_resurrection("resurrection.misc");
 VA(0x006c7fe0, 0x279)
 void t_dialog_necromancy::create_resurrection(t_screen_point const& origin)
 {
+	assert(m_healer != 0);
 	create_item(origin, "resurrection", k_skill_resurrection, m_healer, k_text_resurrection);
 
 	t_screen_rect rect;

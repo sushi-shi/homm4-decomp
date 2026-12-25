@@ -67,7 +67,7 @@ protected:
 	t_counted_ptr<t_window>               m_background;
 	t_difficulty                          m_difficulty;
 	t_cached_ptr<t_bitmap_group>          m_difficulty_icons;
-	t_counted_ptr<t_button>               m_difficulty_left_button;  // the buttons are unset for a single map
+	t_counted_ptr<t_button>               m_difficulty_left_button;  // both only in front of the first scenario of a campaign
 	t_counted_ptr<t_button>               m_difficulty_right_button;
 	t_text_window*                        m_difficulty_text;
 	t_counted_ptr<t_campaign_file_header> m_header;

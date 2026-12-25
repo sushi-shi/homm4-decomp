@@ -10,18 +10,21 @@ namespace
 {
 	DATA(0x00ac005c)
 	ASI_ERROR ASI_error;
-	DATA(0x00ac0048)
-	ASI_STREAM_ATTRIBUTE ASI_stream_attribute;
 	DATA(0x00ac0058)
 	ASI_STREAM_OPEN ASI_stream_open;
+	DATA(0x00ac0054)
+	ASI_STREAM_PROCESS ASI_stream_process;
 	DATA(0x00ac0050)
 	ASI_STREAM_SEEK ASI_stream_seek;
 	DATA(0x00ac004c)
 	ASI_STREAM_CLOSE ASI_stream_close;
-	DATA(0x00ac0054)
-	ASI_STREAM_PROCESS ASI_stream_process;
+	DATA(0x00ac0048)
+	ASI_STREAM_ATTRIBUTE ASI_stream_attribute;
 	DATA(0x00ac0044)
 	ASI_STREAM_SET_PREFERENCE ASI_stream_set_preference;
+
+	DATA(0x00ac0040)
+	HPROVIDER mp3_decoder;
 
 	DATA(0x00ac003c)
 	HATTRIB request_rate_function;
@@ -50,19 +53,27 @@ namespace
 		{ RIB_PREFERENCE, "Raw source channels", &request_channels_function, RIB_NONE },
 		{ RIB_PREFERENCE, "Layer", &request_layer_function, RIB_NONE },
 	};
-
-	DATA(0x00ac0040)
-	HPROVIDER mp3_decoder;
 }
 
-DATA(0x00ac0062)
-bool t_mp3_stream::g_Miles_is_initialized;
 DATA(0x00ac0061)
-bool t_mp3_stream::g_ASI_is_intitalized;
+bool t_mp3_stream::g_ASI_is_intitalized = false;
+DATA(0x00ac0062)
+bool t_mp3_stream::g_Miles_is_initialized = false;
 
 VA(0x007a3db0, 0x7)
 t_mp3_data::~t_mp3_data()
 {
+}
+
+// Dead in retail (never called): intitialize_asi_interface does it itself.
+void t_mp3_stream::initialize_miles()
+{
+	if (g_Miles_is_initialized == true)
+		return;
+	if (g_ASI_is_intitalized)
+		shutdown_asi_interface();
+	AIL_startup();
+	g_Miles_is_initialized = true;
 }
 
 bool t_mp3_stream::is_asi_active()
@@ -75,6 +86,22 @@ void t_mp3_stream::shutdown_asi_interface()
 {
 	g_ASI_is_intitalized = false;
 	AIL_shutdown();
+}
+
+// Dead in retail (never called): the decoder is started by intitialize_asi_interface.
+bool t_mp3_stream::is_miles_active()
+{
+	return g_Miles_is_initialized;
+}
+
+// Dead in retail (never called): shutdown_asi_interface shuts the library down.
+void t_mp3_stream::shutdown_miles()
+{
+	if (g_Miles_is_initialized == true)
+	{
+		AIL_shutdown();
+		g_Miles_is_initialized = false;
+	}
 }
 
 VA(0x007a3df0, 0x2b)

@@ -26,7 +26,6 @@
 
 namespace
 {
-	int const   k_maximum_primary_skills = 5;
 	int const   k_random_map_version = 1;
 	float const k_base_value = 100.0f;
 
@@ -53,7 +52,9 @@ t_skill_type hero_can_learn_more_skill(t_skill_type primary_skill, t_hero const*
 {
 	for (t_skill_type skill = k_skill_tactics; skill < k_skill_type_count; enum_incr(skill))
 	{
-		if (get_primary_skill(skill) != primary_skill)
+		t_skill_type primary = get_primary_skill(skill);
+
+		if (primary != primary_skill)
 			continue;
 
 		t_skill_mastery mastery = hero->get_skill(skill);
@@ -117,7 +118,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 		are_dead = false;
 		if (hero->get_skill(skill) == k_mastery_none)
 		{
-			if (hero->get_primary_skill_count() >= k_maximum_primary_skills)
+			if (hero->get_primary_skill_count() >= k_primary_skill_limit)
 			{
 				is_denied = true;
 				continue;
@@ -186,7 +187,7 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 
 		if (mastery == k_mastery_none)
 		{
-			if (!ai_wants_primary_skill(hero, m_skill, &army) || hero->get_primary_skill_count() >= k_maximum_primary_skills)
+			if (!ai_wants_primary_skill(hero, m_skill, &army) || hero->get_primary_skill_count() >= k_primary_skill_limit)
 				continue;
 
 			t_skill skill(m_skill, enum_add(mastery, 1));
@@ -240,7 +241,7 @@ bool t_adv_altar::write(std::streambuf& stream) const
 }
 
 VA(0x0042e160, 0x143)
-float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float best_value = 0.0f;
 	int   i;
@@ -256,7 +257,7 @@ float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& ar
 
 		if (mastery == k_mastery_none)
 		{
-			if (ai_wants_primary_skill(hero, m_skill, &army) && hero->get_primary_skill_count() < k_maximum_primary_skills)
+			if (ai_wants_primary_skill(hero, m_skill, &army) && hero->get_primary_skill_count() < k_primary_skill_limit)
 			{
 				t_skill skill(m_skill, enum_add(mastery, 1));
 				float   value = ai_value_of_skill_increase(hero, skill, &army, true) + k_base_value;
@@ -346,6 +347,7 @@ bool t_random_altar::preplacement(t_adventure_map& map, int pass)
 		case t_linkage_data::k_link_unknown:
 			return true;
 		default:
+			assert(false);
 			skills = ~std::bitset<k_primary_skill_count>();
 			break;
 	}
@@ -364,11 +366,12 @@ bool t_random_altar::preplacement(t_adventure_map& map, int pass)
 	m_skill = k_skill_tactics;
 	while (!choices[m_skill])
 		enum_incr(m_skill);
-	for (; count != 0; count--)
+	while (count != 0)
 	{
 		enum_incr(m_skill);
 		while (!choices[m_skill])
 			enum_incr(m_skill);
+		count--;
 	}
 	return false;
 }

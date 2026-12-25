@@ -274,7 +274,7 @@ bool t_beastmaster_hut::write(std::streambuf& stream) const
 }
 
 VA(0x0058c270, 0xe2)
-float t_beastmaster_hut::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_beastmaster_hut::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (m_visited_players[get_player_number(army)])
 	{

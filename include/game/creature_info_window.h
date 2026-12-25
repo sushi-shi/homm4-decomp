@@ -35,7 +35,8 @@ public:
 	{
 		return m_army;
 	}
-	t_creature_stack const* get_selected_army();
+	int                     get_frame_height() const;
+	t_creature_stack const* get_selected_army(); // the selected stack, or 0
 	void                    select_creature(int slot); // -1: none
 	void                    select_first();
 	void                    set_army(t_creature_array const* army);
@@ -58,7 +59,7 @@ private:
 	};
 
 	t_creature_array const*                   m_army;
-	t_counted_ptr<t_window>                   m_unknown_c8;
+	t_counted_ptr<t_window>                   m_frame; // Dead in retail (never set)
 	t_cached_ptr<t_bitmap_group>              m_unknown_cc;
 	t_cached_ptr<t_bitmap_group>              m_unknown_d4;
 	t_cached_ptr<t_bitmap_group>              m_ring_bitmaps;

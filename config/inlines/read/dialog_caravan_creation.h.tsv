@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_dialog_caravan_creation::t_location_ptr::t_location_ptr(t_counted_ptr<t_adv_dwelling>)	6f7c18307209	h4-spells	read whole; minimum and maximum are called where 2002 does
+t_dialog_caravan_creation::t_location_ptr::t_location_ptr(t_counted_ptr<t_town>)	1cbf4bc0aced	h4-spells	read whole; minimum and maximum are called where 2002 does

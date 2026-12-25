@@ -572,7 +572,7 @@ namespace
 
 			if (source_rect.left < 0)
 			{
-				left = -source_rect.left;
+				left -= source_rect.left;
 				source_rect.left = 0;
 			}
 			if (source_rect.bottom > size.y)
@@ -588,7 +588,7 @@ namespace
 				source_rect.right = size.x;
 			if (source_rect.top < 0)
 			{
-				top = -source_rect.top;
+				top -= source_rect.top;
 				source_rect.top = 0;
 			}
 			draw(*bitmap, t_screen_point(0, top), *m_buffer, source_rect);
@@ -600,12 +600,12 @@ namespace
 
 			if (source_rect.left < 0)
 			{
-				point.x = -source_rect.left;
+				point.x -= source_rect.left;
 				source_rect.left = 0;
 			}
 			if (source_rect.top < 0)
 			{
-				point.y = -source_rect.top;
+				point.y -= source_rect.top;
 				source_rect.top = 0;
 			}
 			draw(*bitmap, point, *m_buffer, source_rect);
@@ -676,13 +676,13 @@ namespace
 
 			assert(object.get_icon_type() != k_adv_object_icon_none);
 
-			t_adv_map_point position = object.get_position();
+			t_adv_map_point const& position = object.get_position();
 
 			info.level = position.level;
 			info.pos = m_adventure_map.get_screen_point(position);
 			info.pos.y -= m_adventure_map.get_object_height(*id);
 
-			t_map_point_2d size = object.get_footprint().get_size();
+			t_map_point_2d const& size = object.get_footprint().get_size();
 
 			info.pos.x += (size.column - size.row) * 64 / 4;
 			info.pos.y += (size.row + size.column) * 32 / 4;
@@ -705,7 +705,8 @@ namespace
 	void t_map_pane::drag(t_screen_point const& point)
 	{
 		t_scaled_adventure_map_drawer::t_scale map_scale = k_zoom_level_properties_array[m_zoom_level].scale;
-		t_screen_point viewport_pos = unscale(scale(m_viewport_pos, map_scale) + (m_drag_point - point), map_scale);
+		t_screen_point offset = m_drag_point - point;
+		t_screen_point viewport_pos = unscale(scale(m_viewport_pos, map_scale) + offset, map_scale);
 
 		m_drag_point = point;
 		m_move_handler(viewport_pos);
@@ -944,7 +945,7 @@ namespace
 	}
 
 	DATA(0x00aba3b8)
-	bool g_texts_are_loaded = false;
+	static bool g_texts_are_loaded = false;
 
 	VA(0x006ffff0, 0x24c)
 	std::string const& get_text(t_adv_object_icon_type type)
@@ -967,10 +968,9 @@ namespace
 	VA(0x00700260, 0x96)
 	void clamp_map_viewport_pos(t_screen_point& point, t_screen_point const& size, t_screen_rect const& map_rect)
 	{
-		int width = map_rect.width();
-		int height = map_rect.height();
+		t_screen_point map_size = map_rect.size();
 
-		if (size.x < width)
+		if (size.x < map_size.x)
 		{
 			if (point.x < map_rect.left)
 				point.x = map_rect.left;
@@ -978,8 +978,8 @@ namespace
 				point.x = map_rect.right - size.x;
 		}
 		else
-			point.x = map_rect.left + (width - size.x) / 2;
-		if (size.y < height)
+			point.x = map_rect.left + (map_size.x - size.x) / 2;
+		if (size.y < map_size.y)
 		{
 			if (point.y < map_rect.top)
 				point.y = map_rect.top;
@@ -987,7 +987,7 @@ namespace
 				point.y = map_rect.bottom - size.y;
 		}
 		else
-			point.y = map_rect.top + (height - size.y) / 2;
+			point.y = map_rect.top + (map_size.y - size.y) / 2;
 	}
 
 	char const* get_icon_layout_name(t_adv_object_icon_type type)
@@ -1113,7 +1113,7 @@ void t_view_world_dialog::t_impl::create_legend_icon(t_adv_object_icon_type type
 VA(0x00700ac0, 0x22e)
 void t_view_world_dialog::t_impl::create_legend_text(t_adv_object_icon_type type)
 {
-	std::string name = std::string(get_text_layout_name(type)) + "_text";
+	std::string const& name = std::string(get_text_layout_name(type)) + "_text";
 
 	assert(m_bitmaps->find(name) != 0);
 

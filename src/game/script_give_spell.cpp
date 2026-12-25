@@ -69,7 +69,7 @@ void t_script_give_spell::do_action(t_hero* hero, t_counted_ptr<t_script_action_
 {
 	if (hero == 0)
 		return;
-	if (hero->get_known_spells().test(get_spell()))
+	if (hero->in_spellbook(get_spell()))
 		return;
 
 	bool learned = hero->learn_spell(get_spell());

@@ -38,6 +38,7 @@ t_dialog_creature_portal::t_dialog_creature_portal(t_window* parent, t_adventure
 	m_discount = discount;
 
 	std::string                         name;
+	t_screen_point                      position;
 	t_handler_1<t_button*>              handler;
 	std::vector<t_creature_type> const& types = get_portal_creature_types();
 	int                                 i;
@@ -45,9 +46,9 @@ t_dialog_creature_portal::t_dialog_creature_portal(t_window* parent, t_adventure
 	for (i = 0; i < types.size(); i++)
 	{
 		name = format_string("ring_%i", i + 1);
+		position = m_bitmaps->find(name)->get_rect().top_left();
 
-		t_screen_rect    rect = m_bitmaps->find(name)->get_rect();
-		t_toggle_button* button = new t_toggle_button(rect.top_left(), this, true);
+		t_toggle_button* button = new t_toggle_button(position, this, true);
 
 		create_creature_button(button, m_button_bitmaps.get(), get_creature_portrait(types[i], 52), "", false, 0);
 		button->set_pressed(types[i] == town->get_portal_creature());

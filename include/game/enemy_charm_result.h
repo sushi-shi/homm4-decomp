@@ -1,4 +1,4 @@
-// Tells a player whose creatures or hero an enemy wanted to charm in a combat what came of it.
+// Tells a player which creatures an enemy hero has won over before a combat, by charm or by diplomacy.
 //
 // Evidence: the name of the header is ours; the unit stands in the order of the names between dump_entire_map_image and
 // enum_map.

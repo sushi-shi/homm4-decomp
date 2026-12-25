@@ -100,7 +100,7 @@ public:
 	virtual bool                 is_underlay() const = 0;
 	virtual bool                 obscures_vision() const;
 	virtual void                 on_battlefield_destruction();
-	virtual void                 on_moved(bool teleported);
+	virtual void                 on_moved(bool cell_changed);
 	virtual void                 on_moving();
 	virtual void                 on_placed();
 	virtual void                 on_removed();
@@ -118,7 +118,7 @@ public:
 	{
 		return m_alpha;
 	}
-	t_list::iterator get_list_position() const
+	t_list::iterator get_list_position()
 	{
 		return m_list_position;
 	}

@@ -84,7 +84,7 @@ public:
 		return m_hue_amount;
 	}
 	int            get_key_frame(t_combat_actor_action_id action) const;
-	t_map_point_3d get_missile_offset() const;
+	t_map_point_3d get_missile_offset() const; // where the missile starts on the battlefield; the model has the offset alone
 	t_combat_actor_model const& get_model() const;
 	int            get_postwalk_distance() const;
 	int            get_prewalk_distance() const;
@@ -137,10 +137,8 @@ public:
 	}
 
 	virtual t_combat_object_type get_object_type() const;
-
-protected:
-	virtual bool read(t_combat_reader& reader);
-	virtual bool write(t_combat_writer& writer) const;
+	virtual bool                 read(t_combat_reader& reader);
+	virtual bool                 write(t_combat_writer& writer) const;
 };
 
 #endif

@@ -41,8 +41,11 @@ static int const k_player_difficulty_percent[k_map_size_count][k_difficulty_coun
 	{ 100, 200, 300, 450, 600 }
 };
 
+namespace
+{
 DATA(0x00a7a2a8)
-static int k_map_difficulty_percent[k_difficulty_count] = { 50, 75, 100, 125, 150 };
+int k_map_difficulty_score_percentages[k_difficulty_count] = { 50, 75, 100, 125, 150 };
+}
 
 DATA(0x00991110)
 static int const k_maximum_town_score = 120;
@@ -296,9 +299,9 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 		value = 0;
 	scores.resource_value = value;
 	scores.wealth_score = std::_cpp_min(int(value * k_points_per_gold[map_size]), k_maximum_wealth_score);
-	scores.percent_explored = map.get_percent_explored(team);
-	scores.exploration_score = scores.percent_explored * 12.0f;
-	scores.map_difficulty_percent = k_map_difficulty_percent[map_difficulty];
+	scores.explored_fraction = map.get_percent_explored(team);
+	scores.exploration_score = scores.explored_fraction * 12.0f;
+	scores.map_difficulty_percent = k_map_difficulty_score_percentages[map_difficulty];
 
 	unsigned int period = map.get_day() / 7 / k_weeks_per_period[map_size];
 
@@ -319,7 +322,7 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	                     + scores.town_score;
 	if (scores.total_score < 0)
 		scores.total_score = 0;
-	scores.rank_creature = get_rank_creature(scores.total_score, 1000);
+	scores.rank_creature = get_rank_creature(scores.total_score, k_max_scenario_score);
 
 	if (map.is_cheater())
 	{

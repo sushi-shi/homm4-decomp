@@ -344,6 +344,8 @@ void t_spellbook_window::cast_spell_click(t_button* button, t_spellbook_window_d
 	close(true);
 }
 
+// Retail bug: neither test for k_tab_count is ever true, because the loops leave tab below it; i was probably meant. If no
+// other tab has spells, the handler of the present one runs once more.
 VA(0x0086ac70, 0x294)
 void t_spellbook_window::cycle_spell_tabs(bool backward)
 {
@@ -1135,6 +1137,8 @@ t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point point, t_abs
 	m_spell = k_spell_none;
 }
 
+// Retail bug: the same spell of an artifact counts as the same. So the page and its button can stay with the hero's own
+// spell when that of an artifact is chosen, and the other way round.
 VA(0x00870ba0, 0xcb2)
 void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 {

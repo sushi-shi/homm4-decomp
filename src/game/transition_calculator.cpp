@@ -94,8 +94,8 @@ int const k_tile_code_count = 256; // the other codes stand for corners
 int const k_corner_count = 4;
 
 // The numbers of the masks by the codes of the transitions.
-unsigned char g_corner_transitions[k_corner_count];
 std::vector<unsigned char> g_transition_ids[k_tile_code_count];
+unsigned char g_corner_transitions[k_corner_count];
 
 void initialize_transition_ids()
 {
@@ -122,12 +122,12 @@ void initialize_transition_ids()
 
 inline int select_water_to_land_set()
 {
-	return rand() % k_mask_sets_per_group + k_mask_sets_per_group;
+	return rand() % k_mask_sets_per_group;
 }
 
 inline int select_land_to_water_set()
 {
-	return rand() % k_mask_sets_per_group;
+	return rand() % k_mask_sets_per_group + k_mask_sets_per_group;
 }
 
 inline int select_land_set()
@@ -155,13 +155,13 @@ int choose_set(t_full_terrain_type center, t_full_terrain_type neighbor)
 	if (center.get_type() == neighbor.get_type())
 	{
 		if (center.get_subtype() < neighbor.get_subtype())
-			return select_water_to_land_set();
-		return select_land_to_water_set();
+			return select_land_to_water_set();
+		return select_water_to_land_set();
 	}
 	if (k_water_terrains[center])
-		return select_water_to_land_set();
-	if (k_water_terrains[neighbor])
 		return select_land_to_water_set();
+	if (k_water_terrains[neighbor])
+		return select_water_to_land_set();
 	return select_land_set();
 }
 
@@ -170,15 +170,15 @@ int choose_set(t_road_type center, t_road_type neighbor)
 	if (center == k_road_none || neighbor == k_road_none)
 		return select_road_set();
 	if (center < neighbor)
-		return select_water_to_land_set();
-	return select_land_to_water_set();
+		return select_land_to_water_set();
+	return select_water_to_land_set();
 }
 
 int choose_set(t_tile_visibility center, t_tile_visibility neighbor)
 {
 	if (center < neighbor)
-		return select_water_to_land_set();
-	return select_land_to_water_set();
+		return select_land_to_water_set();
+	return select_water_to_land_set();
 }
 
 // Moves a point outside of the map to the next cell of the map.

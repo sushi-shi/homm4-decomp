@@ -261,7 +261,7 @@ void t_network_setup::t_player_panel::create_windows(t_network_setup* setup, t_s
 	DATA(0x00ab9ac0)
 	static t_layout layout;
 	DATA(0x00ab9abc)
-	static bool layout_is_known = false;
+	static bool layout_is_known;
 
 	if (!layout_is_known)
 	{

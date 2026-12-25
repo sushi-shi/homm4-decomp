@@ -15,7 +15,7 @@ import difflib
 import re
 from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
 
@@ -62,15 +62,29 @@ class Row:
             return NEW
         if self.ours is None:
             return ABSENT
-        if self.ours.size not in self.debug.sizes:
+        ours = renumbered(self.ours, self.debug)
+        if ours.size not in self.debug.sizes:
             return SIZE
-        if tuple(at for at, _ in self.ours.calls) != self.debug.calls:
+        if tuple(at for at, _ in ours.calls) != self.debug.calls:
             return CALLS
         return EQUAL if self.used else UNUSED
 
     def text(self) -> str:
         ours = f"{self.ours.size:#x}" if self.ours else "-"
         return f"  {self.verdict:<21}{ours:>7}{room(self.debug) if self.debug else '-':>14}  {self.name}{self.note}"
+
+
+def renumbered(ours: Compiled, debug: Shape) -> Compiled:
+    """Ours with the line numbers of the debug build, as far as they show: an `assert` hands over its line,
+    and the push of a number above 127 takes 3 bytes more."""
+    if len(ours.calls) != len(debug.calls):
+        return ours
+    moved, shift = [], 0
+    for (at, name), there in zip(ours.calls, debug.calls):
+        if name == "__assert" and abs(there - at - shift) == 3:
+            shift = there - at
+        moved.append((at + shift, name))
+    return replace(ours, size=ours.size + shift, calls=tuple(moved))
 
 
 def room(shape: Shape) -> str:
@@ -298,6 +312,31 @@ def apart(row: Row) -> list[tuple[int, int, int]]:
     last, more = ours[-1], row.debug.sizes[-1] - debug[-1] - (row.ours.size - ours[-1])
     if not 0 <= more < len(row.debug.sizes):
         found.append((last, row.ours.size, more))
+    return found
+
+
+def within(function: Compiled) -> tuple[str, ...]:
+    """What a function calls, without the check of the stack at its end."""
+    calls = [name for _, name in function.calls]
+    if calls and calls[-1] == "__chkesp" and function.size - function.calls[-1][0] < 16:
+        calls.pop()
+    return tuple(calls)
+
+
+def written_out(row: Row, helpers: dict[tuple[str, ...], list[str]]) -> list[tuple[int, int, list[str]]]:
+    """Where 2002 has one call and ours all calls of a helper, in its order: the offsets of our first and last call, the helpers."""
+    if row.verdict not in (SIZE, CALLS):
+        return []
+    names = [name for _, name in row.ours.calls]
+    ours, debug = [0, *(at for at, _ in row.ours.calls)], [0, *row.debug.calls]
+    distances = [[end - start for start, end in zip(side, side[1:])] for side in (ours, debug)]
+    found = []
+    for tag, first, last, there, end in difflib.SequenceMatcher(None, *distances, autojunk=False).get_opcodes():
+        most = (last - first) - (end - there) + 1           # calls of a helper that makes the counts agree; fewer if ours has more besides
+        if tag != "equal":
+            found += [(ours[at + 1], ours[at + length], sorted(set(which) - {row.name}))
+                      for length in range(2, most + 1) for at in range(first, last - length + 1)
+                      if (which := helpers.get(tuple(names[at:at + length]))) and set(which) != {row.name}]
     return found
 
 

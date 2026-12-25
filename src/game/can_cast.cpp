@@ -868,7 +868,7 @@ std::string replace_spell_keywords(std::string const& text, t_combat_creature co
 }
 
 DATA(0x00aa5b88)
-static t_external_string const k_text_cannot_see("cannot_see.spells");
+extern t_external_string const k_text_cannot_see("cannot_see.spells");
 
 static bool can_see(t_combat_creature const& caster, t_spell spell, t_combat_creature const& target, std::string* help)
 {

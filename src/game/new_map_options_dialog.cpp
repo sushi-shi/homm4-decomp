@@ -24,7 +24,7 @@
 
 DATA(0x00ac08a0) t_bitmap_group_cache g_banners_38("icons.flags.38");
 DATA(0x00ac0898) static t_bitmap_group_cache const k_arrow_bitmaps("button.arrows");
-DATA(0x00ac0880) static t_external_string const k_text_back("back.shared");
+DATA(0x00ac0880) extern t_external_string const k_text_back_button("back.shared");
 DATA(0x00ac0868) static t_external_string const k_text_turn_length_1("new_map_turn_length_1.misc");
 DATA(0x00ac0850) static t_external_string const k_text_turn_length_2("new_map_turn_length_2.misc");
 DATA(0x00ac0838) static t_external_string const k_text_turn_length_3("new_map_turn_length_3.misc");
@@ -47,7 +47,7 @@ DATA(0x00ac0698) static t_external_string const k_text_turn_lengths[] = {
 DATA(0x00ac0690) static t_bitmap_group_cache const k_banners_16("icons.flags.16"); // not used
 DATA(0x00ac0688) static t_bitmap_group_cache const k_options_bitmaps("dialog.new_game_options");
 DATA(0x00ac0670) extern t_external_string const k_text_player("Player.new_game");
-DATA(0x00ac0658) static t_external_string const k_text_begin("begin");
+DATA(0x00ac0658) extern t_external_string const k_text_begin("begin");
 
 static int const k_drop_shadow_size = 5;
 static int const k_turn_duration_unlimited = 10;
@@ -81,7 +81,7 @@ t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_heade
 	t_help_block const& scenario_help_block = get_help_block("scenario_information");
 	t_button*           button;
 
-	button = new t_button(g_large_button.get(), find_location("back_button"), m_background.get(), k_text_back);
+	button = new t_button(g_large_button.get(), find_location("back_button"), m_background.get(), k_text_back_button);
 	button->set_click_handler(bound_handler(*this, &t_new_map_options_dialog::cancel));
 	set_help(button, scenario_help_block, "close");
 	button->add_hotkey(t_key_event(k_key_escape, 0));
@@ -105,10 +105,10 @@ t_screen_point t_new_map_options_dialog::find_location(std::string const& name) 
 VA(0x007bf5b0, 0x10)
 int t_new_map_options_dialog::get_turn_duration() const
 {
-	return get_turn_time_limit(m_turn_duration);
+	return get_turn_time_limit(m_turn_duration_index);
 }
 
-DATA(0x00ac0640) extern t_external_string const k_text_computer("Computer.new_game");
+DATA(0x00ac0640) extern t_external_string const k_text_computer_player("Computer.new_game");
 
 VA(0x007bf6d0, 0x341)
 void t_new_map_options_dialog::set_human(int player, bool human)
@@ -147,7 +147,7 @@ void t_new_map_options_dialog::set_human(int player, bool human)
 	else
 	{
 		m_names.push_back(controls.name_window->get_text());
-		setup.name = k_text_computer;
+		setup.name = k_text_computer_player;
 	}
 	controls.name_window->set_text(setup.name);
 }
@@ -231,14 +231,14 @@ void t_new_map_options_dialog::set_alignment(int player, t_town_type alignment)
 	banner->set_right_click_text(name);
 }
 
-DATA(0x00ac05c0) extern t_external_string const k_text_difficulty_names[k_difficulty_count] = {
+DATA(0x00ac05c0) extern t_external_string const k_difficult_balloon_help[k_difficulty_count] = {
 	t_external_string("new_map_difficulty_balloon_help_easy.misc"),
 	t_external_string("new_map_difficulty_balloon_help_normal.misc"),
 	t_external_string("new_map_difficulty_balloon_help_hard.misc"),
 	t_external_string("new_map_difficulty_balloon_help_expert.misc"),
 	t_external_string("new_map_difficulty_balloon_help_impossible.misc"),
 };
-DATA(0x00ac0558) extern t_external_string const k_text_difficulty_help[k_difficulty_count] = {
+DATA(0x00ac0558) extern t_external_string const k_difficulty_help[k_difficulty_count] = {
 	t_external_string("new_map_difficulty_help_easy.misc"),
 	t_external_string("new_map_difficulty_help_normal.misc"),
 	t_external_string("new_map_difficulty_help_hard.misc"),
@@ -250,10 +250,10 @@ VA(0x007c07e0, 0x183)
 void t_new_map_options_dialog::set_difficulty(t_difficulty difficulty)
 {
 	m_difficulty = difficulty;
-	m_difficulty_icon->set_frame(k_difficulty_icon_names[difficulty]);
-	m_difficulty_icon->set_help_balloon_text(k_text_difficulty_names[difficulty]);
-	m_difficulty_icon->set_right_click_text(k_text_difficulty_help[difficulty]);
-	m_difficulty_text->set_text(k_text_difficulty_names[difficulty]);
+	m_difficulty_icon->set_frame(k_difficulty_icon_names[m_difficulty]);
+	m_difficulty_icon->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
+	m_difficulty_icon->set_right_click_text(k_difficulty_help[difficulty]);
+	m_difficulty_text->set_text(k_difficult_balloon_help[difficulty]);
 	if (m_difficulty == k_difficulty_novice)
 		m_difficulty_left_button->enable(false);
 	else
@@ -405,7 +405,7 @@ void t_new_map_options_dialog::set_controls()
 {
 	std::string text;
 
-	m_name_text->set_text(m_header->description);
+	m_description_text->set_text(m_header->description);
 	text = k_text_loss_condition;
 	text += m_header->loss_condition;
 	text += "\n\n";
@@ -460,7 +460,7 @@ void t_new_map_options_dialog::set_controls()
 		else
 		{
 			setup.is_human = false;
-			setup.name = k_text_computer;
+			setup.name = k_text_computer_player;
 		}
 
 		if (m_header->alignments[color].count() == 1)
@@ -601,8 +601,8 @@ void t_new_map_options_dialog::create_controls()
 	m_difficulty_text->set_center_horizontal(true);
 	m_difficulty_text->set_center_vertical(true);
 	rect = m_bitmaps->find("map_description")->get_rect() + origin;
-	m_name_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false, false);
-	m_name_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	m_description_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false, false);
+	m_description_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	rect = m_bitmaps->find("victory_loss_condition")->get_rect() + origin;
 	m_condition_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false, false);
 	m_condition_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
@@ -610,7 +610,7 @@ void t_new_map_options_dialog::create_controls()
 	std::string name;
 	std::string text; // not used, but the original constructs it
 
-	m_turn_duration = k_turn_duration_unlimited;
+	m_turn_duration_index = k_turn_duration_unlimited;
 
 	t_screen_point player_box_point;
 

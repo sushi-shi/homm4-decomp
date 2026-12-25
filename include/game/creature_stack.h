@@ -90,9 +90,9 @@ public:
 	virtual float                                      get_defense_basic(bool ranged) const;
 	virtual float                                      get_defense_bonus(bool ranged) const;
 	virtual float                                      get_defense_reduction(bool ranged) const;
-	virtual int                                        get_experience_value(int level) const;
+	virtual int                                        get_experience_value(int count) const;
 	virtual int                                        get_hit_points() const;
-	virtual void                                       get_income(int days, t_material_array& result) const;
+	virtual void                                       get_income(int day, t_material_array& result) const;
 	virtual int                                        get_leadership_luck_bonus() const;
 	virtual int                                        get_leadership_morale_bonus() const;
 	virtual int                                        get_luck() const;
@@ -110,7 +110,7 @@ public:
 	virtual t_missile_type                             get_missile_type() const;
 	virtual std::string                                get_name(bool with_article, int count) const;
 	virtual int                                        get_number() const;
-	virtual t_cached_ptr<t_bitmap_layer>               get_portrait(int size, bool living) const;
+	virtual t_cached_ptr<t_bitmap_layer>               get_portrait(int size, bool as_living) const;
 	virtual int                                        get_shots() const;
 	virtual t_skill_mastery                            get_skill(t_skill_type skill) const;
 	virtual int                                        get_stoning_chance() const;
@@ -118,7 +118,7 @@ public:
 	virtual int                                        get_spell_cost(t_spell spell) const;
 	virtual int                                        get_spell_points() const;
 	virtual int                                        get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data,
-	                                                           int base) const;
+	                                                           int number) const;
 	virtual int                                        get_tactics_defense_bonus(bool at_sea) const;
 	virtual int                                        get_tactics_move_bonus(bool at_sea) const;
 	virtual int                                        get_tactics_offense_bonus(bool at_sea) const;
@@ -134,7 +134,8 @@ public:
 	virtual void                                       on_begin_turn(t_player* player, t_creature_array* army);
 	virtual void                                       on_end_turn(t_player* player, t_creature_array* army);
 	virtual bool                                       preplacement(t_adventure_map& map, int pass, t_player* player);
-	virtual void                                       process_new_day(t_player* player, bool in_town, t_creature_array* army, int day);
+	virtual void                                       process_new_day(t_player* player, bool creatures_grow, t_creature_array* army,
+	                                                                   int day);
 	virtual bool                                       read(std::streambuf& stream);
 	virtual bool                                       read_from_map(std::streambuf& stream);
 	virtual void                                       read_postplacement(t_adventure_map& map);
@@ -155,6 +156,7 @@ public:
 	void clear_temporary_bonuses();
 	void copy_bonuses(t_creature_stack const& other);
 	int  get_bonus(t_stat_type stat) const;
+	std::vector<t_temporary_bonus> const& get_bonus_array() const;
 	int  get_bonus_time(t_qualified_adv_object_type const& source) const; // 0 without a bonus from there
 	bool has_temporary_bonus(t_qualified_adv_object_type const& source) const;
 	bool has_timed_bonus(t_qualified_adv_object_type const& source) const;

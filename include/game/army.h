@@ -17,12 +17,13 @@
 
 class t_respawn_point;
 
-// What the scripts of an army can react to.
+// The standard events of an army in the campaign editor: Encountered, Defeated, Victorious. The names follow the keywords of its
+// texts (army_event_begin_combat_str).
 enum t_army_scriptable_event
 {
-	k_army_event_0, // both armies, before they fight
-	k_army_event_defeated,
-	k_army_event_victorious,
+	k_army_event_begin_combat, // for both armies, before they fight
+	k_army_event_lose_combat,
+	k_army_event_win_combat,
 
 	k_army_scriptable_event_count
 };
@@ -63,7 +64,7 @@ public:
 
 	virtual void                     activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                  t_adventure_frame* frame);
-	virtual float                    ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float                    ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual bool                     blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual bool                     can_be_hidden() const;
 	virtual void                     change_movement(int amount);
@@ -93,13 +94,13 @@ public:
 	virtual bool                     is_graveyard() const;
 	virtual bool                     is_removable() const;
 	virtual bool                     is_triggered_by(t_creature_array const& army) const;
-	virtual bool                     is_visible_to(int player_number) const;
+	virtual bool                     is_visible_to(int team) const;
 	virtual void                     on_begin_turn();
-	virtual void                     on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy,
+	virtual void                     on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses,
 	                                               t_adventure_frame* frame);
 	virtual void                     on_end_turn();
 	virtual void                     place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool                     preplacement(t_adventure_map& map, int player_number);
+	virtual bool                     preplacement(t_adventure_map& map, int pass);
 	virtual bool                     process_continuous_events(t_adventure_map& map);
 	virtual void                     process_new_day();
 	virtual bool                     process_timed_events(t_adventure_map& map, bool new_day);
@@ -151,6 +152,7 @@ public:
 	{
 		t_adventure_object::move(point);
 	}
+	void expend_embarkation_movement();
 	void set_boat_type(t_town_type type)
 	{
 		m_boat_type = type;
@@ -162,7 +164,7 @@ public:
 		m_sleeping = sleeping;
 	}
 	void take_events(t_events& events);
-	// The origin is where the army came from.
+	// The origin is where this army, not the other one, stood before the combat. It goes back there if it wins.
 	void touch_armies(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame,
 	                  t_adv_map_point const& origin);
 	void trigger_events(); // of the objects on the cell of the army
@@ -176,7 +178,6 @@ protected:
 	void add_to_owner_object_list();
 	void compute_initial_alignment_and_xp();
 	void do_charm(t_army* army, t_adventure_frame* frame);
-	void expend_embarkation_movement();
 	void init();
 	void remove_from_owner_army_list();
 	void remove_from_owner_graveyard_list();
@@ -198,7 +199,7 @@ private:
 	bool                                    m_in_combat;
 	t_town_type                             m_initial_alignment; // with this and the next three an army comes back
 	int                                     m_initial_creature_experience;
-	int                                     m_initial_growth;
+	int                                     m_initial_growth; // of the experience, in a day; saved, but nothing uses it
 	int                                     m_initial_hero_experience;
 	bool                                    m_is_graveyard : 1;
 	bool                                    m_in_owner_army_list : 1;

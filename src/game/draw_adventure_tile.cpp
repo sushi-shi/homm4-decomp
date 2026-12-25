@@ -326,6 +326,7 @@ namespace
 	}
 
 	// Draws through a mask of four bits; see draw_adventure_tile for how a column is stretched.
+	// Not exact: in the right half the original keeps g_green_16_bit_mask in EBX and the light in memory, here it is the reverse.
 	VA(0x00707a90, 0x18e0)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
@@ -731,7 +732,6 @@ namespace
 		}
 	}
 
-	// Mixes an opacity into another one, by the 4 bits of a mask; 15 covers it.
 	inline unsigned char alpha_half(unsigned char alpha)
 	{
 		return alpha >> 1;
@@ -747,6 +747,7 @@ namespace
 		return alpha >> 3;
 	}
 
+	// Mixes an opacity into another one, by the 4 bits of a mask; 15 covers it.
 	inline unsigned char alpha_blend_alpha(unsigned char background, unsigned char alpha, unsigned int opacity)
 	{
 		switch (opacity)
@@ -1111,7 +1112,8 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				}
 
 				// Retail bug: the rows count from the top of what is drawn, not from the position of the tile as in the right
-				// half. The pattern of two mixed lights shifts by a row when an odd number of rows is cut off.
+				// half. The pattern of two mixed lights shifts by a row when that top lies an odd number of rows
+				// from the position.
 				bool            is_odd_row = ((y - draw_rect.top) & 1) != 0;
 				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
 				int             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;

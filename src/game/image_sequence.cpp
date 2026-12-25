@@ -12,13 +12,13 @@
 #include "va.h"
 
 DATA(0x00abdca0)
-bool g_disable_base_frames_drawing;
+bool g_disable_base_frames_drawing = false;
 DATA(0x00abdca1)
-bool g_disable_base_shadow_drawing;
+bool g_disable_base_shadow_drawing = false;
 DATA(0x00abdca2)
-bool g_disable_shadow_drawing;
+bool g_disable_shadow_drawing = false;
 DATA(0x00abdca3)
-bool g_disable_frames_drwaing;
+bool g_disable_frames_drwaing = false;
 
 namespace
 {
@@ -87,6 +87,29 @@ bool parse_layer_name(char const* name, t_layer_info& info)
 	info.type = type;
 	info.frames.swap(frames);
 	return true;
+}
+
+// The name of a layer, as parse_layer_name reads it.
+//
+// Dead in retail (never called): only resync_frames uses it.
+//
+// Evidence: the calls of the debug build of October 2002, but its loop is 21 bytes longer.
+std::string build_layer_name(t_layer_info const& info)
+{
+	assert(info.type == k_layer_frame || info.type == k_layer_shadow);
+	assert(!info.frames.empty());
+
+	std::string                      result = info.type == k_layer_frame ? "frame" : "shadow";
+	std::vector<int>::const_iterator frame = info.frames.begin();
+	std::vector<int>::const_iterator end = info.frames.end();
+	char                             buffer[20];
+
+	for (; frame != end; frame++)
+	{
+		result += ' ';
+		result += _itoa(*frame + 1, buffer, 10);
+	}
+	return result;
 }
 
 void copy_frame_info_vector(std::vector<t_image_sequence_frame_info> const& source,
@@ -187,6 +210,183 @@ void compute_extents(t_group const& group, std::vector<t_image_sequence_frame_in
 VA(0x007491e0, 0xc1)
 t_image_sequence_base_base::~t_image_sequence_base_base()
 {
+}
+
+// Dead in retail (never called), like the five functions below. They change a sequence, which only an editor of images does.
+//
+// Evidence: delete_layer(), which only these need, is still in the table of virtual functions. The size and the calls of the six
+// are those of the debug build of October 2002.
+void t_image_sequence_base_base::delete_frame(int frame_num)
+{
+	int last;
+
+	assert(frame_num >= 0 && frame_num < get_frame_count());
+	last = m_frame_info.size() - 1;
+	for (; frame_num < last; frame_num++)
+		m_frame_info[frame_num].frame = m_frame_info[frame_num + 1].frame;
+	if (m_frame_info[last].shadow == empty_frame_index())
+		m_frame_info.pop_back();
+	else
+		m_frame_info[last].frame = empty_frame_index();
+	resync_frames();
+}
+
+void t_image_sequence_base_base::delete_shadow(int frame_num)
+{
+	int last;
+
+	assert(frame_num >= 0 && frame_num < get_frame_count());
+	last = m_frame_info.size() - 1;
+	for (; frame_num < last; frame_num++)
+		m_frame_info[frame_num].shadow = m_frame_info[frame_num + 1].shadow;
+	if (m_frame_info[last].frame == empty_frame_index())
+		m_frame_info.pop_back();
+	else
+		m_frame_info[last].shadow = empty_frame_index();
+	resync_frames();
+}
+
+void t_image_sequence_base_base::duplicate_frame(int frame_num)
+{
+	int i;
+
+	assert(frame_num >= 0 && frame_num < get_frame_count());
+	if (m_frame_info.back().frame != empty_frame_index())
+		m_frame_info.push_back(t_image_sequence_frame_info());
+	for (i = m_frame_info.size() - 1; i > frame_num; i--)
+		m_frame_info[i].frame = m_frame_info[i - 1].frame;
+	resync_frames();
+}
+
+void t_image_sequence_base_base::duplicate_shadow(int frame_num)
+{
+	int i;
+
+	assert(frame_num >= 0 && frame_num < get_frame_count());
+	if (m_frame_info.back().shadow != empty_frame_index())
+		m_frame_info.push_back(t_image_sequence_frame_info());
+	for (i = m_frame_info.size() - 1; i > frame_num; i--)
+		m_frame_info[i].shadow = m_frame_info[i - 1].shadow;
+	resync_frames();
+}
+
+void t_image_sequence_base_base::move_frame(int from, int to)
+{
+	int           i;
+	unsigned long frame;
+
+	assert(from >= 0 && from < get_frame_count());
+	assert(to >= 0 && to < get_frame_count());
+	if (from == to)
+		return;
+	frame = m_frame_info[from].frame;
+	i = from;
+	if (from < to)
+	{
+		for (; i < to; i++)
+			m_frame_info[i].frame = m_frame_info[i + 1].frame;
+	}
+	else
+	{
+		for (; i > to; i--)
+			m_frame_info[i].frame = m_frame_info[i - 1].frame;
+	}
+	m_frame_info[to].frame = frame;
+	resync_frames();
+}
+
+void t_image_sequence_base_base::move_shadow(int from, int to)
+{
+	int           i;
+	unsigned long shadow;
+
+	assert(from >= 0 && from < get_frame_count());
+	assert(to >= 0 && to < get_frame_count());
+	if (from == to)
+		return;
+	shadow = m_frame_info[from].shadow;
+	i = from;
+	if (from < to)
+	{
+		for (; i < to; i++)
+			m_frame_info[i].shadow = m_frame_info[i + 1].shadow;
+	}
+	else
+	{
+		for (; i > to; i--)
+			m_frame_info[i].shadow = m_frame_info[i - 1].shadow;
+	}
+	m_frame_info[to].shadow = shadow;
+	resync_frames();
+}
+
+// Finds out from the frames what each layer is. Layers that no frame uses go away, the others get their names again.
+//
+// Dead in retail (never called): the six functions above use it. Evidence: the first loop and the last one have the calls of the
+// debug build of October 2002; how the second one counts the numbers down is ours.
+void t_image_sequence_base_base::resync_frames()
+{
+	int                       layer_count = get_layer_count();
+	std::vector<t_layer_info> info(layer_count, t_layer_info());
+	int                       frame_count = m_frame_info.size();
+	int                       i;
+	int                       j;
+
+	for (i = 0; i < frame_count; i++)
+	{
+		t_image_sequence_frame_info& layers = m_frame_info[i];
+
+		if (layers.frame != empty_frame_index())
+		{
+			assert(layers.frame < layer_count);
+
+			t_layer_info& layer = info[layers.frame];
+
+			assert(layer.type == k_layer_none || layer.type == k_layer_frame);
+			layer.type = k_layer_frame;
+			layer.frames.push_back(i);
+		}
+		if (layers.shadow != empty_frame_index())
+		{
+			assert(layers.shadow < layer_count);
+
+			t_layer_info& layer = info[layers.shadow];
+
+			assert(layer.type == k_layer_none || layer.type == k_layer_shadow);
+			layer.type = k_layer_shadow;
+			layer.frames.push_back(i);
+		}
+	}
+	i = layer_count;
+	while (i > 0)
+	{
+		i--;
+
+		t_layer_info& layer = info[i];
+
+		if (layer.type == k_layer_none)
+		{
+			delete_layer(i);
+			info.erase(info.begin() + i);
+			layer_count--;
+			for (j = 0; j < frame_count; j++)
+			{
+				t_image_sequence_frame_info& layers = m_frame_info[j];
+
+				if (layers.frame != empty_frame_index() && layers.frame > i)
+					layers.frame--;
+				if (layers.shadow != empty_frame_index() && layers.shadow > i)
+					layers.shadow--;
+			}
+		}
+	}
+	for (i = 0; i < layer_count; i++)
+	{
+		t_bitmap_layer& layer = get_layer_base(i);
+		t_layer_info&   layer_info = info[i];
+
+		layer.set_name(build_layer_name(layer_info));
+	}
 }
 
 // Evidence: the inlining budget of the constructor at 0x00749ec0 holds a call that leaves no code. In the debug build,
@@ -346,8 +546,14 @@ bool t_image_sequence_24::write(std::streambuf& stream) const
 		put<unsigned short>(stream, m_sequence_type);
 		put<short>(stream, m_base_frame);
 		put<short>(stream, m_base_shadow);
+
+		t_screen_point size; // Dead in retail (never used)
+
 		if (!m_frames.write(stream))
 			return false;
+
+		t_screen_point offset; // Dead in retail (never used)
+
 		stream << m_offset;
 	}
 	catch (t_streambuf_write_failure const&)

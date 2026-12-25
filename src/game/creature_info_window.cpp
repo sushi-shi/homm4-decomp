@@ -8,6 +8,7 @@
 #include "creature_traits.h"
 #include "font.h"
 #include "format_string.h"
+#include "portrait_size.h"
 #include "standard_fonts.h"
 
 #include "va.h"
@@ -183,6 +184,12 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	update();
 }
 
+// Dead in retail (never called): nothing makes the frame any more.
+int t_creature_info_window::get_frame_height() const
+{
+	return m_frame->get_height();
+}
+
 VA(0x0064f380, 0x3a)
 t_creature_stack const* t_creature_info_window::get_selected_army()
 {
@@ -217,7 +224,7 @@ void t_creature_info_window::update()
 		t_hero const*               hero = stack.get_hero();
 		std::string                 help_text = stack.get_right_click_text();
 
-		portrait.m_portrait->set_bitmap(stack.get_portrait(52, false), false);
+		portrait.m_portrait->set_bitmap(stack.get_portrait(k_small_portrait_size, false), false);
 		if (hero != 0)
 		{
 			portrait.m_number_text->set_text("");

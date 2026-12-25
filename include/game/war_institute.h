@@ -15,18 +15,17 @@ public:
 	t_war_institute(std::string const& model_name);
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
+	virtual float ai_value_to_hero(t_hero const* hero, t_creature_array const* army) const;
 	virtual int   get_version() const;
 	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual bool  read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual void  right_click(t_mouse_event const& event, t_adventure_frame* frame);
+	virtual void  visit(t_hero* hero);
 	virtual bool  write(std::streambuf& stream) const;
 
 protected:
 	t_war_institute(t_skill_set const& allowed_skills, std::string const& model_name);
-
-	virtual float ai_value_to_hero(t_hero const* hero, t_creature_array const* army) const;
-	virtual void  visit(t_hero* hero);
 
 	std::vector<t_skill> get_upgradable_skills(t_hero* hero) const; // those the place prefers, if there are any
 	bool                 has_upgradable_skills(t_hero* hero) const;

@@ -18,6 +18,7 @@
 #include "dialog_combat_results.h"
 #include "dialog_full_army.h"
 #include "dialog_necromancy.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "hero.h"
 #include "keyword_replacer.h"
@@ -234,8 +235,9 @@ void strip_artifacts(t_creature_array& army, t_artifact_list& artifacts)
 	{
 		t_creature_stack& stack = army[i];
 
-		if (stack.get_number() != 0)
-			strip_of_artifacts(&stack, artifacts);
+		if (stack.get_number() == 0)
+			continue;
+		strip_of_artifacts(&stack, artifacts);
 	}
 }
 
@@ -245,14 +247,14 @@ static void strip_of_artifacts(t_creature_stack* stack, t_artifact_list& artifac
 	while (stack->get_backpack_count() != 0)
 		artifacts.push_back(stack->remove_backpack(0));
 
-	t_hero* hero = stack->get_hero();
-	int     slot;
+	t_hero*         hero = stack->get_hero();
+	t_artifact_slot slot;
 
 	if (hero == 0)
 		return;
-	for (slot = 0; slot < k_artifact_slot_count; slot++)
+	for (slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
 	{
-		t_artifact artifact = hero->remove(static_cast<t_artifact_slot>(slot));
+		t_artifact artifact = hero->remove(slot);
 
 		if (artifact.get_icon() != k_artifact_none)
 			artifacts.push_back(artifact);
@@ -389,24 +391,25 @@ static void kill_heroes(t_creature_array& army)
 	}
 }
 
-// Kills those who lost everything, and brings back the heroes of an army that reaches a town.
+// Kills the heroes of an army that lost everything. The heroes of an army that flees to a town come back to life, and
+// if the combat was in a town those of the winner too, or of the defender if both lost.
 //
-// Not exact: the game calls the conversion of k_text_retreat, ours copies it.
+// Not exact: the game calls the destructor of the last string of the last case, ours copies it.
 VA(0x007fcdb0, 0x780)
 void post_process_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses, t_combat_result result,
                                  t_window* window, t_town const* town, t_combat_escape_data const& escape_data)
 {
 	switch (result)
 	{
+	case k_combat_result_defender_defeated:
+		kill_heroes(*armies[1]);
+		break;
+	case k_combat_result_attacker_defeated:
+		kill_heroes(*armies[0]);
+		break;
 	case k_combat_result_both_lost:
 		kill_heroes(*armies[0]);
 		kill_heroes(*armies[1]);
-		break;
-	case k_combat_result_4:
-		kill_heroes(*armies[1]);
-		break;
-	case k_combat_result_0:
-		kill_heroes(*armies[0]);
 		break;
 	}
 
@@ -432,27 +435,27 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 	}
 	switch (result)
 	{
-	case k_combat_result_1:
+	case k_combat_result_attacker_retreated:
 		resurrects[0] = true;
 		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(0));
 		break;
-	case k_combat_result_2:
+	case k_combat_result_attacker_surrendered:
 		resurrects[0] = true;
 		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(2));
 		break;
-	case k_combat_result_3:
+	case k_combat_result_attacker_used_town_gate:
 		resurrects[0] = true;
 		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(4));
 		break;
-	case k_combat_result_5:
+	case k_combat_result_defender_retreated:
 		resurrects[1] = true;
 		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(1));
 		break;
-	case k_combat_result_6:
+	case k_combat_result_defender_surrendered:
 		resurrects[1] = true;
 		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(3));
 		break;
-	case k_combat_result_7:
+	case k_combat_result_defender_used_town_gate:
 		resurrects[1] = true;
 		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(5));
 		break;
@@ -572,40 +575,40 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 
 	switch (result)
 	{
-	case k_combat_result_1:
+	case k_combat_result_attacker_retreated:
 		point = escape_data.get_position(0);
 		town_id = escape_data.town_ids[0];
 		retreat_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
-	case k_combat_result_5:
+	case k_combat_result_defender_retreated:
 		point = escape_data.get_position(1);
 		town_id = escape_data.town_ids[1];
 		retreat_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
-	case k_combat_result_2:
+	case k_combat_result_attacker_surrendered:
 		point = escape_data.get_position(2);
 		town_id = escape_data.town_ids[2];
 		surrender_army(map, *armies[0], players[0], point, town_id, are_real_armies[0], new_army);
 		break;
-	case k_combat_result_6:
+	case k_combat_result_defender_surrendered:
 		point = escape_data.get_position(3);
 		town_id = escape_data.town_ids[3];
 		surrender_army(map, *armies[1], players[1], point, town_id, are_real_armies[1], new_army);
 		break;
-	case k_combat_result_3:
+	case k_combat_result_attacker_used_town_gate:
 		point = escape_data.get_position(4);
 		town_id = escape_data.town_ids[4];
 		surrender_army(map, *armies[0], players[0], point, town_id, are_real_armies[0], new_army);
 		break;
-	case k_combat_result_7:
+	case k_combat_result_defender_used_town_gate:
 		point = escape_data.get_position(5);
 		town_id = escape_data.town_ids[5];
 		surrender_army(map, *armies[1], players[1], point, town_id, are_real_armies[1], new_army);
 		break;
-	case k_combat_result_0:
+	case k_combat_result_attacker_defeated:
 		check_for_prisoners(*armies[1], players[1], *armies[0], players[0], location, town, artifacts, keeps_artifacts);
 		break;
-	case k_combat_result_4:
+	case k_combat_result_defender_defeated:
 		check_for_prisoners(*armies[0], players[0], *armies[1], players[1], location, town, artifacts, keeps_artifacts);
 		break;
 	case k_combat_result_both_lost:

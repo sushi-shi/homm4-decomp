@@ -20,31 +20,31 @@ static int g_army_animation_speed = k_default_army_speed;
 DATA(0x00a7564c)
 static int g_combat_animation_speed = k_default_combat_speed;
 DATA(0x00ac1178)
-static bool g_enable_auto_play;
+static bool g_enable_auto_play = false;
 DATA(0x00a75650)
 static bool g_enable_shroud = true;
 DATA(0x00a75654)
 static int g_enemy_animation_speed = k_default_enemy_speed;
 DATA(0x00a75658)
 static bool g_guard_move_preference = true;
-DATA(0x00ac117b)
-static bool g_quick_combat;
 DATA(0x00a75659)
 static bool g_show_adventure_animations = true;
 DATA(0x00a7565a)
 static bool g_show_adventure_coordinates = true;
 DATA(0x00ac1179)
-static bool g_show_cheat_menus;
+static bool g_show_cheat_menus = false;
 DATA(0x00a7565b)
 static bool g_show_combat_damage = true;
 DATA(0x00a7565c)
 static bool g_show_combat_deaths = true;
-DATA(0x00ac117c)
-static bool g_show_combat_grid;
-DATA(0x00ac117a)
-static bool g_show_combat_movement_shading;
 DATA(0x00a7565d)
 static bool g_show_enemy_moves = true;
+DATA(0x00ac117a)
+static bool g_show_combat_movement_shading = false;
+DATA(0x00ac117b)
+static bool g_quick_combat = false;
+DATA(0x00ac117c)
+static bool g_show_combat_grid = false;
 DATA(0x00a7565e)
 static bool g_show_other_combat_text = true;
 DATA(0x00a7565f)

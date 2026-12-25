@@ -65,8 +65,6 @@
 namespace
 {
 
-double const k_pi = 3.14159265358979323846;
-
 float const k_forbidden_value = -500000.0f; // is not used any more
 float const k_value_scale = 100.0f;         // the value of a place is that for each part of a day's move
 float const k_first_unexplored_value = 10000.0f; // of the cells that the player has not seen, for the first army that goes there
@@ -74,7 +72,8 @@ float const k_next_unexplored_value = 0.5f;
 float const k_safe_value = 1.0f; // of a cell where no enemy comes
 float const k_old_target_bonus = 1000.0f;
 float const k_hero_bonus = 2000.0f; // what hiring a hero is worth beside the value of the hero
-float const k_attacker_effectiveness = 0.85f; // in the simulated combats of which a human player is a part
+// In all simulated combats but those of a computer player against a neutral army the defender has the advantage.
+float const k_attacker_effectiveness = 0.85f;
 float const k_defender_effectiveness = 1.15f;
 
 DATA(0x00a981fc)
@@ -115,7 +114,8 @@ void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_s
 
 } // namespace
 
-// Computers fight better on their own; against neutral armies it depends on the difficulty how well a player does.
+// A computer player does more damage to neutral armies the higher the difficulty is. In all other combats, also in
+// those of two computer players, the defender has the advantage.
 VA(0x00479000, 0x180)
 static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker,
                                      t_creature_array const& defender)
@@ -535,7 +535,7 @@ struct t_creation_comparison
 
 VA(0x0047a640, 0x35e)
 t_adventure_ai::t_adventure_ai(t_adventure_map& map)
-	: m_army_count(-1), m_buildable_mage_guild_level(-1), m_threat_is_known(false), m_army(0), m_army_data(0), m_current_danger(0),
+	: m_army_count(-1), m_buildable_mage_guild_level(-1), m_bounties_are_counted(false), m_army(0), m_army_data(0), m_current_danger(0),
 	  m_is_in_danger(false), m_position_index(-1), m_army_value(0), m_team(-1), m_player(0), m_has_explored(false),
 	  m_has_alternate_destination(false), m_hero_count(0), m_land_coverage(0), m_unknown_168(-1), m_last_army(0),
 	  m_is_logging(false), m_map(map), m_move_number(0), m_path_finder(map), m_progress_handler(0), m_rough_coverage(0), m_spell_immunity_levels(0)
@@ -625,7 +625,7 @@ void t_adventure_ai::start_turn()
 	m_hero_count = 0;
 	m_last_army = 0;
 	m_has_single_threat = false;
-	m_threat_is_known = false;
+	m_bounties_are_counted = false;
 	m_has_explored = false;
 	m_player->ai_start_turn(m_map);
 	count_assets();
@@ -695,7 +695,7 @@ void t_adventure_ai::count_assets()
 	}
 }
 
-// Sends the garrisons out that have somewhere to go.
+// Hires new armies in the towns that have no garrison, if they would have somewhere to go. The best one comes first.
 VA(0x0047c170, 0x3a5)
 void t_adventure_ai::consider_army_creation()
 {
@@ -1355,7 +1355,7 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 	std::list<t_adv_map_point> safe_points;
 	std::list<t_adv_map_point> unexplored_points;
 
-	m_path_finder.set_path_type(k_path_search_7);
+	m_path_finder.set_path_type(k_path_search_destinations);
 	m_path_finder.set_army(m_army);
 	m_path_finder.set_danger_map(m_danger_map);
 	m_path_finder.seed_position(points, movement);
@@ -1504,7 +1504,7 @@ void t_adventure_ai::build_danger_map()
 
 		if (skip_danger_validation(army))
 			continue;
-		mark_army_on_danger_map(army, !m_threat_is_known);
+		mark_army_on_danger_map(army, !m_bounties_are_counted);
 	}
 
 	std::list<t_counted_ptr<t_town> >::iterator town_iter = m_map.get_towns_begin();
@@ -1518,7 +1518,7 @@ void t_adventure_ai::build_danger_map()
 
 		if (skip_danger_validation(garrison))
 			continue;
-		mark_army_on_danger_map(garrison, !m_threat_is_known);
+		mark_army_on_danger_map(garrison, !m_bounties_are_counted);
 	}
 
 	int player_count = m_map.get_player_count();
@@ -1542,10 +1542,10 @@ void t_adventure_ai::build_danger_map()
 
 			if (skip_danger_validation(garrison))
 				continue;
-			mark_army_on_danger_map(garrison, !m_threat_is_known);
+			mark_army_on_danger_map(garrison, !m_bounties_are_counted);
 		}
 	}
-	m_threat_is_known = true;
+	m_bounties_are_counted = true;
 }
 
 // Whether the army is no danger for the current one.
@@ -1593,7 +1593,7 @@ void t_adventure_ai::mark_shipyards()
 
 	t_player* player = m_player;
 
-	m_ship_value = (player->get_material_values() * m_ship_cost).get_sum();
+	m_ship_cost_value = (player->get_material_values() * m_ship_cost).get_sum();
 	if (player->get_funds() < m_ship_cost)
 		return;
 
@@ -1999,7 +1999,7 @@ void t_adventure_ai::do_neutral_player()
 		do
 			++iter;
 		while (iter != m_map.get_armies_end() && ((*iter)->get_owner() != 0 || (*iter)->is_graveyard()));
-		if (army->get_patrol_type() == k_patrol_radius)
+		if (army->get_patrol_type() == k_patrol_guard)
 		{
 			if (m_map.guards_can_move())
 				process_guarding_army(*army);
@@ -2105,7 +2105,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	t_adventure_path_finder    path_finder(m_map);
 
 	path_finder.set_army(&army);
-	path_finder.set_path_type(k_path_search_12);
+	path_finder.set_path_type(k_path_search_wandering);
 	path_finder.seed_position(points, movement);
 
 	t_adv_map_point                      start = army.get_position();
@@ -2333,7 +2333,7 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 	std::list<t_adv_map_point> points;
 
 	path_finder.set_army(&army);
-	path_finder.set_path_type(k_path_search_13);
+	path_finder.set_path_type(k_path_search_guarding);
 	path_finder.seed_position(points, army.get_movement() / 2);
 
 	bool                                 is_attacking = false;
@@ -2449,7 +2449,7 @@ void t_adventure_ai::set_current_path(t_adventure_path const& path)
 VA(0x00482bb0, 0x7)
 float t_adventure_ai::get_ship_construction_barrier() const
 {
-	return m_ship_value;
+	return m_ship_cost_value;
 }
 
 // Evidence: in 2002 the class has this function here and get_boat_cost() in the header. The game has none at this place: nothing
@@ -2660,11 +2660,11 @@ void t_adventure_ai::apply_value_of_building_prerequisites(t_town* town, float* 
 }
 
 VA(0x00483430, 0x162)
-bool t_adventure_ai::consider_alternate_destinations(bool enemies_changed)
+bool t_adventure_ai::consider_alternate_destinations(bool clear_paths)
 {
 	if (impending_defeat())
 		return false;
-	if (enemies_changed)
+	if (clear_paths)
 		m_path_finder.clear();
 	int   index = get_map_index(m_map, m_army->get_position());
 	float danger = (*m_danger_map)[index];
@@ -2682,7 +2682,9 @@ bool t_adventure_ai::consider_alternate_destinations(bool enemies_changed)
 }
 
 // Returns the number of steps, or -1 if the army should not go there.
-// Retail bug: the value is not set.
+// Retail bug: the value is not set. The caller finds the 600 of its limit for the movement in that place, as a float
+// a tiny number above zero. So every place that can be reached counts and the army takes the nearest one within three
+// steps.
 VA(0x004835a0, 0x1a8)
 int t_adventure_ai::calculate_value_of_alt_location(t_adv_map_point const& point, float& value)
 {
@@ -2792,6 +2794,9 @@ void t_adventure_ai::consider_caravans()
 }
 
 // Sends the garrisons, with what the towns can hire, to the town next to the army that moved last.
+//
+// Retail bug: the days are those of the army's way to its next town and not those of the caravan's way, which is at
+// least one and a half times as long. So the caravan arrives too early.
 VA(0x00483c40, 0x59e)
 void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 {
@@ -2825,7 +2830,7 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 
 		t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
 
-		if (!start_object_adjacent_pathfind(path_finder, *town, *subject, k_path_search_2,
+		if (!start_object_adjacent_pathfind(path_finder, *town, *subject, k_path_search_caravan,
 		                                    bound_handler(*subject, &t_creature_array_wrapper::set_position)))
 			continue;
 		path_finder.get_path(destination_point, path);
@@ -2860,7 +2865,7 @@ void t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwe
 	t_adventure_path_finder              path_finder(m_map);
 	t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
 
-	if (!start_object_adjacent_pathfind(path_finder, *dwelling, *subject, k_path_search_2,
+	if (!start_object_adjacent_pathfind(path_finder, *dwelling, *subject, k_path_search_caravan,
 	                                    bound_handler(*subject, &t_creature_array_wrapper::set_position)))
 		return;
 
@@ -2995,7 +3000,7 @@ bool t_adventure_ai::can_create_army() const
 	{
 		t_counted_ptr<t_army> army = *iter++;
 
-		if (army->get_patrol_type() != k_patrol_radius)
+		if (army->get_patrol_type() != k_patrol_guard)
 			count++;
 	}
 	switch (m_map.get_map_size_type())
@@ -3391,10 +3396,10 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 		t_adventure_path_finder path_finder(*map);
 
 		path_finder.set_army(army);
-		if (army->get_patrol_type() == k_patrol_radius)
-			path_finder.set_path_type(k_path_search_8);
+		if (army->get_patrol_type() == k_patrol_guard)
+			path_finder.set_path_type(k_path_search_guard_danger);
 		else
-			path_finder.set_path_type(k_path_search_9);
+			path_finder.set_path_type(k_path_search_danger);
 
 		PROFILE_BLOCK("t_adv_ai_data_cache::get_danger_points() generating points", 3740);
 
@@ -3428,7 +3433,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 		t_adventure_path_finder     path_finder(*map);
 
 		path_finder.set_army(&subject);
-		path_finder.set_path_type(k_path_search_15);
+		path_finder.set_path_type(k_path_search_value);
 
 		t_footprint const& footprint = object->get_footprint();
 		t_map_point_2d     size = footprint.get_size();
@@ -3455,8 +3460,8 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 							continue;
 						if (map->get_trigger_object(neighbor, t_direction((direction - 4) & 7), 0) == 0)
 							continue;
-						start.state = map->is_land(neighbor) ? k_army_path_state_0 : k_army_path_state_2;
-						path_finder.push(neighbor, start, 0, 0, 0, k_army_path_state_4);
+						start.state = map->is_land(neighbor) ? k_army_path_on_land : k_army_path_at_sea;
+						path_finder.push(neighbor, start, 0, 0, 0, k_army_path_keep_state);
 						result.first->second.push_back(neighbor);
 					}
 				}
@@ -3552,13 +3557,8 @@ float t_adv_ai_data_cache::value_lost_in_combat(t_creature_array const& attacker
 	return result.first->second;
 }
 
-namespace
-{
-
 DATA(0x00a4fee0)
-int const k_relationship_modifiers[] = { 0, -1, -2, -5 }; // by t_alignment_relationship
-
-} // namespace
+static int k_relationship_modifiers[] = { 0, -1, -2, -5 }; // by t_alignment_relationship
 
 // What the mixture of alignments in the army does to the morale of each.
 VA(0x00486820, 0x172)
@@ -3929,7 +3929,9 @@ void t_creature_purchaser::save_cost()
 		m_cost = m_player->get_funds() - m_funds;
 }
 
-// Retail bug: apply_charges pays before save_cost knows the cost, so what the computer buys in towns is free.
+// Retail bug: apply_charges pays before save_cost knows the cost. So what the computer buys at once in a town is free:
+// for a garrison, for an army that is there and for a town's caravan. What it buys with pay_later and in dwellings is
+// paid.
 VA(0x00488650, 0x169)
 void t_creature_purchaser::go_shopping(t_town& town, t_creature_array& army, t_creature_array* other, bool pay_later)
 {
@@ -4250,10 +4252,10 @@ float value_of_combat(t_creature_array const* attacker, t_creature_array const* 
 }
 
 VA(0x00489b40, 0x1bc)
-float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool attacker_stays)
+float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool at_attacker)
 {
 	t_creature_array*    armies[2] = { const_cast<t_creature_array*>(attacker), const_cast<t_creature_array*>(defender) };
-	t_adv_map_point      position = attacker_stays ? attacker->get_position() : defender->get_position();
+	t_adv_map_point      position = at_attacker ? attacker->get_position() : defender->get_position();
 	t_combat_escape_data escape_data;
 
 	escape_data.find_towns(armies[0]->get_map(), armies, position, 0, 0);

@@ -14,7 +14,7 @@ set_combat_effectiveness(t_simulated_combat &, const t_creature_array &, const t
 shuffle_armies(const t_adventure_ai &, t_creature_array &, t_creature_array &, bool &, bool)	a24c55f78253	2002 does not call swap_artifacts
 t_adv_ai_data_cache::get_alignment_modifier(const t_creature_array *, t_town_type)	8c9ba6d62363	named reference as in 2002
 t_adv_ai_data_cache::get_alignment_modifiers(const t_creature_array *)	17a49310fdcf	only places in the frame
-t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	cd00ac5b9b50	the list is named first, as in 2002; exact with both compilers
+t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	00f91de6dd3d	the list is named first, as in 2002; exact with both compilers
 t_adv_ai_data_cache::get_value_points(t_adventure_map *, const t_adventure_object *, t_player *)	afec01b51f37	2002 and the Chinese edition call get_direction_offset(); one condition as in 2002
 t_adv_ai_data_cache::value_lost_in_combat(const t_creature_array &, const t_creature_array &, bool)	b552f3e81ef6	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adv_ai_data_cache::value_of_combat(const t_creature_array &, const t_creature_array &)	d661b64859fa	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
@@ -48,7 +48,6 @@ t_creature_purchaser::apply_charges(t_town &)	eb878a45d484	*iter++ as in 2002
 t_creature_purchaser::calculate_dwelling_purchase_options(const t_adv_dwelling &)	bedb3b55c615	2002 has no discount
 t_creature_purchaser::calculate_tavern_options(const t_town &)	8f102384d1ef	random(0, 1) and the named index as in 2002
 t_creature_purchaser::calculate_town_purchase_options(const t_town &)	d7d188b4db6a	2002 has no discount
-t_creature_purchaser::execute_best_purchase(t_production_option *, int, int, int)	9a7a49efeef6	5 bytes more at the start of 2002, not found
 t_creature_purchaser::go_shopping(t_adv_dwelling &, t_creature_array &)	22869a0d41df	endless loop as in 2002 (2 bytes left); 2002 does not tell the armies
 t_creature_purchaser::go_shopping(t_town &, t_creature_array &, t_creature_array *, bool)	07a41f8bfade	endless loop as in 2002 (2 bytes left); 2002 does not tell the armies
 t_creature_purchaser::query_shopping_value()	34038ca7add0	as long as 2002; the test of the endless loop stands at the end there

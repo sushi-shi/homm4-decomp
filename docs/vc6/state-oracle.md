@@ -5,6 +5,13 @@ function becomes the original's. It says what kind of thing the source lacks. It
 finished: the same source gives the same decisions, on every machine and with SP4 as with SP5, so a decision that
 differs always has a reason in the text.
 
+**"More symbols in front" means first of all an include that the unit lacks, and the numbers of 2002 name it.** An example:
+`t_spell_anti_magic::ai_weight` calls two functions in an order that asked for 2,364 symbols more in front. The constants of its
+unit stood 3 numbers later in 2002 than ours ([what the numbers of `_$E` say](../matching/README.md#what-the-numbers-of-_e-say)).
+`army.h` in its alphabetical place gives the 3 numbers and the order of the two calls. So before a register or an order is
+looked at: does the unit have the numbers of 2002? If not, which header gives them, and does it give the function's code too? One
+witness alone fits many headers.
+
 ```
 0x00577ba0  one       29.41%  100.00%  battlefield                  t_battlefield::open_gate  (9 runs)
     site      a call of t_battlefield::mark_gate at line 6

@@ -57,6 +57,7 @@ namespace
 t_drop_target::t_drop_target(t_screen_rect const& rect, t_creature_array_window* window, int slot)
 	: t_window(rect, k_transparent, window)
 {
+	assert(window != 0);
 	m_window = window;
 	m_slot = slot;
 }
@@ -284,6 +285,8 @@ static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{ { 0, 0 }, { 2, 0 }, { 0, 1 }, { 2, 1 }, { 0, 1 }, { 2, 2 }, { 1, 2 } }
 };
 
+// Evidence: exact with SP5 only. 2002 uses row and column again in the loop, declares offset before it, has an unused
+// portrait_rect.top_left() and calls m_ring->get_width(); all of that together makes neither compiler agree.
 VA(0x006439c0, 0xf78)
 t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_creature_array* army, t_layout layout,
                                                  int transfer_cost, t_window* parent, t_adventure_frame* frame,

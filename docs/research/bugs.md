@@ -411,6 +411,9 @@ What each place gives, to whom and how often, is on [a page of its own](places.m
   The two texts of its own, with the maps of three decades at sea, are never shown. (read, `0x008425E0`)
 - **The Trading Post does not explain how to trade.** Where the marketplace of a town tells it, the window has its own name a second
   time. The maps have 154 of them, on 84 maps. (measured in the maps, `0x00474110`)
+- **"Unfortunately, you have no heroes in your army", and it is not your army.** If a computer player wins an abandoned mine and
+  all its heroes fall in the fight, you read the message that is meant for it. At a mine and at a town the game asks first whose
+  army it is. The maps have 143 abandoned mines, on 47 maps. (measured in the maps, `0x00424380`)
 - **A Quest Gate stays in the quest log for ever.** It comes in when it refuses you. Once you have done what it asks, the army
   walks through without a visit, and nothing takes it off the list. A right click goes on telling the task, and the quest does not
   count for the score. The maps of the game have 140 of these gates, on 61 maps. Try it on "Manifestations" with the Spider's Silk
@@ -651,6 +654,8 @@ All of this is since 2.0, the patch that brought the network game.
   from the other computer has everything as before. (read, `0x0080B890`, `0x008B8560`)
 - **"Raises 0" after a combat.** If the winner has Necromancy and Resurrection and only one of them brought something, the other
   one stands there with 0 creatures and an empty picture. (read, `0x006C8260`)
+- **If the end of your turn cannot be sent, the window of it stays, and the mouse pointer is gone.** That is when the connection
+  breaks in this moment. Nobody closes the window then. (read, `0x004C2F30`)
 - **Limited turns.** Three things give more time than the clock. The windows for the options and for saving hold the turn as long
   as they are open; all others are closed when the time is up. If an enemy attacks just then while the window of an event is open,
   the turn does not end any more until the player ends it. And each time the clock stops, for a dialog for example, the player
@@ -905,6 +910,10 @@ the makers gave to their events; the player does not see them. How to read the s
   `0x0046B310`)
 - **An event of an army belongs to the army**, and is gone when its creatures and heroes go elsewhere. What a hero is to
   bring about, above all "Defeated", has to be an event of the hero. (read, `0x005239C0`)
+- **A place that belongs to nobody has no timed events**, though the editor offers "nobody" for them. They run at the beginning of
+  the owner's turn, and nobody has none. In "Barbarians from Below" a town was to get 30 berserkers and 6 nomads each week until
+  somebody takes it, and it gets none. Triggerable and continuous events do run. (measured in the maps, `0x0089CE10`,
+  `0x007D5750`)
 - **A hero in a mine, a garrison or a sanctuary** has no timed, continuous and triggerable events until he or she comes out.
   In a town they go on. (read, `0x007D5750`, `0x007D5A10`, `0x007D5C50`)
 - **`player(...)`** is 0 for every player. To find out who did something, ask with `is_color` and set a variable for each color.

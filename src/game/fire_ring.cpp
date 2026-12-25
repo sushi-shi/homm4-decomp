@@ -86,6 +86,8 @@ bool t_fire_ring::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr
 
 static t_combat_actor_model_cache_set s_fire_ring_cache("spells.fire ring");
 
+// Retail bug: a creature with Magic Mirror throws the spell of its own hero back at the hero, as in
+// t_area_spell::execute.
 VA(0x00714dc0, 0x6b5)
 void t_fire_ring::execute(t_combat_creature& target)
 {
@@ -195,6 +197,8 @@ double t_fire_ring::get_cancel_weight(t_combat_creature const&) const
 	return 0.0;
 }
 
+// Retail bug: the caster does not keep the spell as its default spell, though the table allows it.
+// Fireball and most spells with a single target call set_default_spell().
 VA(0x00715820, 0x51)
 bool t_fire_ring::left_click(t_screen_point const& point)
 {

@@ -43,7 +43,8 @@ sentence is missing there or makes no sense, divide the comment here; the rules 
 one of our words or addresses is left, and when a link of a page leads nowhere.
 
 The pages of `docs/` are made from ours ([guide.py](../../scripts/homm4/clean/guide.py)), without addresses and witnesses, so that each
-fact is written once. The README, the page about the exact build, `flake.nix`, the CMake files and the tools of the branch are in
+fact is written once. A new section goes over by itself. The command stops when one of our pages or a section named in `PAGES` is gone, or
+when too few words of a page go over, and it names each page of ours that no page there is made from. The README, the page about the exact build, `flake.nix`, the CMake files and the tools of the branch are in
 [project/](../../scripts/homm4/clean/project).
 
 ## Libraries

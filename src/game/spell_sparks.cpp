@@ -210,6 +210,8 @@ void t_spell_sparks::cast(t_counted_ptr<t_combat_creature> caster, t_direction d
 	}
 }
 
+// Retail bug: a creature with Magic Mirror throws the spell of its own hero back at the hero, as in
+// t_area_spell::execute.
 VA(0x008670a0, 0x1c5)
 void t_spell_sparks::execute(t_combat_creature& target)
 {
@@ -234,6 +236,7 @@ void t_spell_sparks::execute(t_combat_creature& target)
 	}
 }
 
+// Dead in retail (never called).
 VA(0x00867270, 0x8)
 int t_spell_sparks::get_value(t_combat_creature*) const
 {

@@ -15,4 +15,3 @@ t_artifact::set_level(t_artifact_level)	17ea64ddf076	names1	read beside 2002; wh
 t_artifact::set_name(std::string)	8dad3a38e5ed	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
 t_artifact::set_name_with_article(std::string)	4ce10a125ec8	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
 t_artifact::set_pickup_text(const std::string &)	103f55d01130	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::t_artifact(const t_artifact &)	f261e390e0ce	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete

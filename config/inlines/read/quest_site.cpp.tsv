@@ -27,18 +27,14 @@ t_quest_origin_site::is_completed(const t_creature_array &) const	c47173064109	n
 t_quest_origin_site::on_complete(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	eff55cbde83e	names3	read beside 2002, nothing lost
 t_quest_origin_site::on_completed(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	b4f911769096	names3	read beside 2002, nothing lost
 t_quest_origin_site::on_event_record_start()	d6a91c728d1a	names3	read beside 2002, nothing lost
-t_quest_origin_site::on_initial_visit(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	29dc2a2c387b	names3	read beside 2002, nothing lost
-t_quest_origin_site::on_revisited(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	e10740f9d2b2	names3	read beside 2002, nothing lost
 t_quest_origin_site::place(t_adventure_map &, const t_adv_map_point &)	f30bda370b76	names3	the loop goes over t_player_color with enum_incr and asks m_visited[color], as 2002; the test of m_completed came after 2002
 t_quest_origin_site::read_data(std::streambuf &, int *)	2809855a6428	names3	read beside 2002, nothing lost
 t_quest_origin_site::read_from_map_impl(std::streambuf &, t_progress_handler *, int)	0318aad39ec9	names3	an assert of the version at the start as in 2002, equal now
-t_quest_origin_site::read_version(std::streambuf &, int, int *)	e57ee096aa38	names3	read beside 2002, nothing lost
 t_quest_origin_site::right_click(const t_mouse_event &, t_adventure_frame *)	676409be5938	names3	m_visited[color], not get_visited(color): two calls 7 bytes apart in 2002, equal now
 t_quest_origin_site::set_completed(t_player_color, bool)	65c63b3b1c87	names3	read beside 2002, nothing lost
 t_quest_origin_site::set_visited(t_player_color, bool)	74a6c844c537	names3	read beside 2002, nothing lost
 t_quest_origin_site::t_quest_origin_site(const t_stationary_adventure_object &)	fc1a2eabfcf2	names3	read beside 2002, nothing lost
 t_quest_origin_site::update_state()	40f2d0180c1f	names3	read beside 2002, nothing lost
-t_quest_origin_site::write_impl(std::streambuf &) const	ffd741dab435	names3	read beside 2002, nothing lost
 t_quest_site::get_completion_script() const	f0f93f988b92	names3	read beside 2002, nothing lost
 t_quest_site::on_complete(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	23de6a535292	names3	2002 called the virtual execute and had a call before and after pending_removal; not found
 t_quest_site::read_completion_script(std::streambuf &, int)	8ca9a531d7c5	names3	read beside 2002, nothing lost
@@ -49,7 +45,6 @@ t_quest_site::read_version(std::streambuf &, int, int *)	a4e8f766056f	names3	an 
 t_quest_site::t_quest_site(const t_stationary_adventure_object &)	f877890ba7b0	names3	read beside 2002, nothing lost
 t_quest_site::write_impl(std::streambuf &) const	5f7538719530	names3	read beside 2002, nothing lost
 t_seers_hut::get_version() const	89268d712640	names3	read beside 2002, nothing lost
-t_seers_hut::on_completed(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	06e4257cb3c1	names3	read beside 2002, nothing lost
 t_seers_hut::read(std::streambuf &, const t_qualified_adv_object_type &, int)	2bd8b93c0487	names3	an assert of the version at the start as in 2002, equal now
 t_seers_hut::read_from_map(std::streambuf &, t_progress_handler *)	a6e130707077	names3	read beside 2002, nothing lost
 t_seers_hut::write(std::streambuf &) const	0b71a872a4ef	names3	read beside 2002, nothing lost

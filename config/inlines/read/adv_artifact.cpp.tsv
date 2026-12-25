@@ -2,14 +2,11 @@
 name	hash	by	note
 get_artifact_model_name(t_artifact_type)	03bed5378c25	h4-inline	read beside 2002, nothing lost
 set_model_names(std::string *, const char *, const t_char_ptr_pair *, int)	61b70411855c	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	61c02fe332d9	h4-inline	read beside 2002, nothing lost
 t_adv_artifact::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	007e9c43ea18	h4-inline	read beside 2002, nothing lost
 t_adv_artifact::get_name() const	b4ee064996f4	h4-inline	read beside 2002, nothing lost
 t_adv_artifact::preplacement(t_adventure_map &, int)	77839f4eebf3	h4-inline	read beside 2002, nothing lost
 t_adv_artifact::read(std::streambuf &, const t_qualified_adv_object_type &, int)	ccd9c927dc4b	h4-inline	read beside 2002, nothing lost
 t_adv_artifact::right_click(const t_mouse_event &, t_adventure_frame *)	594b2d0b4d6c	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::t_adv_artifact(const std::string &, const t_qualified_adv_object_type &)	f2559d74d1b4	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::t_adv_artifact(t_artifact_type)	68794d5fdb10	h4-inline	read beside 2002, nothing lost
 t_adv_artifact::write(std::streambuf &) const	9d6eae113fa2	h4-inline	read beside 2002, nothing lost
 t_adv_spell_artifact::read_from_map(std::streambuf &, t_progress_handler *)	5902c5fe2bfc	names5	equal to 2002, with its assert on the parchment
 t_adv_spell_artifact::t_adv_spell_artifact(const std::string &, const t_qualified_adv_object_type &)	873aa48a8ad3	h4-inline	read beside 2002, nothing lost

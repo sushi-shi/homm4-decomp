@@ -9,20 +9,10 @@ t_combat_context::get_are_real_armies() const	583922973bda	h4-inline	read beside
 t_combat_context::keeps_artifacts() const	471923a36e09	h4-inline	read beside 2002, nothing lost
 t_combat_context::save_allowed() const	471923a36e09	h4-inline	read beside 2002, nothing lost
 t_combat_context::t_combat_context(t_creature_array *, t_creature_array *, const t_adv_map_point &, t_town *, const t_ownable_garrisonable_adv_object *)	2db143ce9bb2	h4-inline	read beside 2002, nothing lost
-t_combat_context::write(std::streambuf &) const	abcc25b33eb3	h4-inline	read beside 2002, nothing lost
 t_combat_context::~t_combat_context()	b4f911769096	h4-inline	read beside 2002, nothing lost
 t_combat_context_adv_object::get_type() const	44f218f2509f	h4-inline	read beside 2002, nothing lost
-t_combat_context_adv_object::on_combat_end(t_combat_result)	890279e5f2c6	h4-inline	read beside 2002, nothing lost
-t_combat_context_adv_object::read(std::streambuf &, t_adventure_map &, t_saved_combat &)	5503d4e28729	h4-inline	read beside 2002, nothing lost
 t_combat_context_adv_object::save_allowed() const	11664b9bcd20	h4-inline	read beside 2002, nothing lost
 t_combat_context_adv_object::t_combat_context_adv_object()	b4f911769096	h4-inline	read beside 2002, nothing lost
 t_combat_context_adv_object::t_combat_context_adv_object(t_army *, t_creature_array *, const t_adv_map_point &, t_town *, const t_ownable_garrisonable_adv_object *)	9af5628a889f	h4-inline	read beside 2002, nothing lost
-t_combat_context_adv_object::write(std::streambuf &) const	b1443e171e70	h4-inline	read beside 2002, nothing lost
 t_saved_combat::get_context() const	f1a20885d096	h4-inline	read beside 2002, nothing lost
-t_saved_combat::get_terrain_map()	0c051f921d51	h4-inline	read beside 2002, nothing lost
-t_saved_combat::launch(t_adventure_map *, t_adventure_frame *)	a23953cedba8	h4-inline	read beside 2002, nothing lost
-t_saved_combat::read(std::streambuf &, t_adventure_map *)	5ccdfd375316	h4-inline	read beside 2002, nothing lost
-t_saved_combat::t_saved_combat()	d4fea119d7e1	h4-inline	read beside 2002, nothing lost
-t_saved_combat::t_saved_combat(t_combat_window &)	989a0696426d	h4-inline	read beside 2002, nothing lost
 t_saved_combat::t_saved_combat(t_counted_ptr<t_combat_context>, const t_combat_escape_data &, int)	d7e1d4e24b28	h4-inline	read beside 2002, nothing lost
-t_saved_combat::write(std::streambuf &) const	29ad7d132abe	h4-inline	read beside 2002, nothing lost

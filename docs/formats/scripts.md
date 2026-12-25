@@ -66,8 +66,8 @@ The first lines of `tools/homm4-map/src/print.rs` have the whole form. A text fo
 campaign; the others stay as they are.
 
 Checked on 25 December 2026: 130 campaigns with 208 maps, 83,810 events and quests with 84,135 scripts. All of them give the
-same bytes. The campaigns built from the texts unpack to the same maps, byte for byte. Their packed bytes differ, because
-gzip packs in another way.
+same bytes. A campaign built from its own text is the same file again, byte for byte, in all 130: `compile` packs the maps
+[as the game does](archives.md).
 
 ## Words
 

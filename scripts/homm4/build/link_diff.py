@@ -5,7 +5,8 @@
     homm4 link-diff --write    config/link_state.tsv: how much of each section is the original, for README.md, at the same offsets and
                                with each function and variable laid beside the one of its name (homm4.build.beside)
     homm4 link-diff --beside   the functions and variables that differ when each lies beside the one of its name
-    homm4 link-diff --shifts N the first N places in .text where the distance to the original changes, and what stands there
+    homm4 link-diff --shifts N the first N places in .text where the distance to the original changes, why, and what each cause does
+                               to the whole section (homm4.build.steps); 0 for the sums alone, `--cause order` for one cause
 
 LINK copies the units one behind the other, so a unit that is too long or too short moves everything behind it, and a comparison
 byte by byte says little. The length of a unit is the sum of its functions, each up to the start of the next:
@@ -42,7 +43,6 @@ from __future__ import annotations
 
 import argparse
 import re
-from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from typing import NamedTuple
@@ -50,7 +50,9 @@ from typing import NamedTuple
 from homm4 import model
 from homm4.build import vendor
 from homm4.build.beside import EQUAL, UNKNOWN, Beside
-from homm4.build.link import CALLED, IMAGE
+from homm4.build.link import IMAGE
+from homm4.build.steps import CAUSES as STEP_CAUSES
+from homm4.build.steps import Walk
 from homm4.census.link_order import in_order
 from homm4.core import linker_map, tables, tsv
 from homm4.core.pe import Pe
@@ -208,53 +210,18 @@ def whole(images: Images) -> None:
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
     cut = sum(end - start for rows in vendor.cut_out().values() for start, end in rows)
     print(f"[link-diff] stand-ins, not recovered: {cut:,} bytes "
-          f"cut out of the original ({vendor.STAND_INS.name}); 1 object without code or data that names {', '.join(CALLED)}, for C files "
-          "of GameSpy that we do not have")
+          f"cut out of the original ({vendor.STAND_INS.name}); C files stand for GameSpy's library (docs/cleanup/levers.md)")
     for gap in tables.gaps():
         print(f"[link-diff] known gap: {gap.section} {gap.start + theirs.base:#x}, {gap.end - gap.start:,} bytes between "
               f"{gap.before} and {gap.after}: {gap.conclusion}")
-
-
-def shifts(images: Images, count: int) -> None:
-    """The first places where the distance between the images changes: two neighbours among the functions in order, and all between."""
-    there, here = images.both_lengths()
-    theirs, ours = sorted(there), sorted(here)
-    pairs, seen = [], set()
-    for rva in theirs:                          # equal functions have one place in ours: the first of them has it
-        if (place := images.place.get(rva)) in here and place not in seen:
-            pairs.append((rva, place))
-            seen.add(place)
-    steady = [pairs[index] for index in sorted(in_order([place for _, place in pairs]))]
-    moved = printed = 0
-    print(f"\n{'address':>10}{'change':>10}{'moved':>10}  what stands between the two functions in order")
-    for (rva, place), (after, after_place) in zip(steady, steady[1:]):
-        change = (after_place - place) - (after - rva)
-        moved += change
-        if not change:
-            continue
-        if printed == count:
-            print(f"[link-diff] more places follow behind {after + images.theirs.base:#x}")
-            return
-        printed += 1
-        print(f"{after + images.theirs.base:>#10x}{change:>+#10x}{moved:>+#10x}  {tables.unit_of(rva)}")
-        if there[rva] != here[place]:
-            print(f"  {'length':<10}{here[place] - there[rva]:>+#8x}  {rva + images.theirs.base:#x} {images.names[rva][0][1]}")
-        for other in theirs[bisect_right(theirs, rva):bisect_left(theirs, after)]:
-            name = images.names[other][0][1] if images.names[other] else "?"
-            at = images.place.get(other)
-            print(f"  {'only there':<10}{-there[other]:>+#8x}  {other + images.theirs.base:#x} {name}"
-                  + (": we have none" if at is None else f": ours stands in {images.home[at]}"))
-        for other in ours[bisect_right(ours, place):bisect_left(ours, after_place)]:
-            homes = [home for home, at in images.place.items() if at == other]
-            print(f"  {'only here':<10}{here[other]:>+#8x}  {images.titles[other]}"
-                  + (f": there in {tables.unit_of(homes[0])}, {homes[0] + images.theirs.base:#x}" if homes else ""))
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 link-diff", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*", help="show its functions")
-    parser.add_argument("--shifts", type=int, metavar="N", help="the first N places where the image shifts")
+    parser.add_argument("--shifts", type=int, metavar="N", help="the first N places where .text gets out of step, 0 for the sums alone")
+    parser.add_argument("--cause", action="append", choices=STEP_CAUSES, help="only steps of this cause, with --shifts")
     parser.add_argument("--beside", action="store_true", help="what differs when each thing lies beside the one of its name")
     parser.add_argument("--write", action="store_true", help="write config/link_state.tsv")
     options = parser.parse_args(argv)
@@ -287,8 +254,12 @@ def main(argv: list[str] | None = None) -> int:
                       + (f"\n  {'':<20} {row.text}" if row.text else ""))
         return 0
     whole(images)
-    if options.shifts:
-        shifts(images, options.shifts)
+    if options.shifts is not None:
+        walk = Walk(Beside(images))
+        for line in walk.list_steps(options.shifts, options.cause or STEP_CAUSES) if options.shifts else ():
+            print(line)
+        for line in walk.summary():
+            print(line)
         return 0
     print(f"\n{'unit':<34}{'address':>10}{'moved':>10}{'length':>10}  " + "".join(f"{cause:>12}" for cause in CAUSES))
     total, moved = Counter(), 0

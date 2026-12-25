@@ -13,16 +13,14 @@
 //! the others stay as they are.
 
 use std::collections::BTreeMap;
-use std::io::Write;
 use std::ops::Range;
 
-use flate2::write::GzEncoder;
-use flate2::Compression;
 use homm4_map::{Body, Campaign, Holder, Map, Object, Quoted, Scenarios, Source};
 use homm4_read::{Reader, Stored};
 
 use crate::archive::Failure;
 use crate::campaign::{packed, unpack};
+use crate::repack;
 
 type Sources<'a> = Vec<(Holder<'a>, Stored<'a, Source<'a>>)>;
 
@@ -132,7 +130,7 @@ fn change(map: &[u8], changes: &Changes) -> Vec<u8> {
     new
 }
 
-/// Puts maps into the file of a campaign; those that have not changed stay as they were packed.
+/// Puts maps into the file of a campaign, packed as the game packs them. Those that have not changed stay as they were.
 ///
 /// ```text
 /// one map    head | map
@@ -142,18 +140,10 @@ fn pack(file: &[u8], campaign: &Campaign<'_>, maps: Vec<Option<Vec<u8>>>) -> Res
     let old = packed(campaign);
     let lengths = if matches!(campaign.scenarios, Scenarios::One(_)) { 0 } else { 4 * old.len() };
     let head = file.len() - lengths - old.iter().map(|map| map.len()).sum::<usize>();
-    let maps: Vec<Vec<u8>> = old
-        .iter()
-        .zip(maps)
-        .map(|(old, new)| match new {
-            None => Ok(old.to_vec()),
-            Some(map) => {
-                let mut packed = GzEncoder::new(Vec::new(), Compression::best());
-                packed.write_all(&map).and_then(|()| packed.finish())
-            }
-        })
-        .collect::<Result<_, _>>()
-        .map_err(|error| error.to_string())?;
+    let mut packer = repack::packer();
+    let new =
+        old.iter().zip(maps).map(|(old, new)| new.map_or_else(|| old.to_vec(), |map| repack::pack(&mut packer, &map)));
+    let maps: Vec<Vec<u8>> = new.collect();
     let mut new = file[..head].to_vec();
     if lengths != 0 {
         for map in &maps {
@@ -212,7 +202,7 @@ pub struct Counts {
     maps: usize,
     events: usize,
     scripts: usize,
-    /// Events that do not come back as the same bytes, and why or where.
+    /// Events that do not come back as the same bytes, and why or where; and campaigns that do not.
     pub different: Vec<String>,
 }
 
@@ -232,7 +222,7 @@ impl std::fmt::Display for Counts {
     }
 }
 
-/// Turns every event and quest of a campaign into text and the text into bytes.
+/// Turns every event and quest of a campaign into text and the text into bytes, and then the whole campaign.
 pub fn check(name: &str, file: &[u8]) -> Result<Counts, Failure> {
     let mut counts = Counts::default();
     for (number, bytes) in unpack(&read(file)?)?.iter().enumerate() {
@@ -254,6 +244,9 @@ pub fn check(name: &str, file: &[u8]) -> Result<Counts, Failure> {
             };
             counts.different.push(format!("{name}, map {number}, {:#x}: {what}", source.at));
         }
+    }
+    if build(file, &show(file)?)? != file {
+        counts.different.push(format!("{name}: the campaign built from its text is another file"));
     }
     Ok(counts)
 }

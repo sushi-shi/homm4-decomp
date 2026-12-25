@@ -309,13 +309,13 @@ them.
   stronger one. It is switched off. `0x00485AE0`
 - **A report about a mine** that changes hands. The game still collects the old and the new owner for it, and then
   does nothing. `0x0079CDF0`
-- **Frozen rivers** on the battlefield. The choice between ice and water is made in 2002; Complete always draws water.
+- **Frozen rivers** on the battlefield. The function that finds ice is still there, but the game always draws water.
   `0x0062CE80`
 - **Date and time of a combat log**, as "3/14/2002 2:05 PM". `0x005FF3F0`
 
 ## Where it comes from
 
-- The errors are the comments with the heading `Retail bug:` in the source, 185 of them; `grep -rn "Retail bug:" src
+- The errors are the comments with the heading `Retail bug:` in the source, 210 of them; `grep -rn "Retail bug:" src
   include` lists all, also those that no player can notice. The code that never runs has the heading `Dead in retail`.
 - The texts are in `Data/text.h4r`, the tables `strings.Text` and `table.*`. A text counts as unused here if its name is
   not in `heroes4.exe` as a whole word and the program does not put it together from parts either. The editors use some

@@ -94,6 +94,12 @@ precompiled header stands in [the matching guide](../matching/README.md#the-prec
   itself keep theirs, and headers behind `<string>` do not move the functions of `<string>`.
 - The number is that of the precompiled header and of the headers of the unit together. A unit with incomplete headers is a
   poor witness.
+- The address of a static has such a number, too, and the compiler meets it through a table of 64 lists. A local static takes its
+  number where its function is defined. `t_adventure_map::choose_next_month_creature` has `get_respawn_as_land_creature`
+  copied into it and turns with the number of the two statics there: two loads change places. What stands between the two functions
+  does nothing, and in front of them any declaration counts, an inline function twice. It is the original's with 1 to 4, 20 to 22, 25 to
+  33, 38 or 46 to 56 more. `t_adventure_frame::dig` is with 11, 18 to 21, 31 to 35 or 37 to 63 more. With so many numbers that fit, such
+  a function does not say what is missing. It only confirms what something else shows.
 
 ## Groups
 

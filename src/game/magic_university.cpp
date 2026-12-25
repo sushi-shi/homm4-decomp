@@ -47,6 +47,10 @@ t_magic_university::t_magic_university(t_stationary_adventure_object const& obje
 {
 }
 
+// The computer buys at once: each of its heroes learns the skill that is worth most, then the next
+// one, until no skill is worth its price. A human player gets a window.
+//
+// Retail bug: the dead heroes of the computer learn too.
 VA(0x007660a0, 0x76a)
 void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                           t_adventure_frame* frame)
@@ -132,6 +136,9 @@ t_skill_set const& t_magic_university::get_default_available_skill_set()
 	return get_skill_set(false, true, true, false);
 }
 
+// Draws the four skills. Those that the author of the map prefers for this place come first,
+// allowed or not. The others are allowed by the place and by the map; when these run out, the place
+// alone decides, then the map alone, and at last its kind.
 VA(0x00766830, 0x244)
 void t_magic_university::set_available_skills()
 {
@@ -166,7 +173,8 @@ void t_magic_university::set_available_skills()
 	}
 }
 
-// The game shows one window for the whole army; the heroes are not looked at.
+// Retail bug: it gets the living heroes, but the window shows all heroes of the army. So a dead
+// hero can learn if a living one is there.
 void t_magic_university::select_heroes_dialog(std::vector<t_hero*> const& heroes, t_adventure_frame* frame,
                                               t_army* army)
 {
@@ -216,6 +224,8 @@ bool t_magic_university::read_from_map(std::streambuf& stream, t_progress_handle
 	return true;
 }
 
+// A hero with the Scouting skill who sees the place is as good as a visit: from then on the player
+// knows the four skills.
 VA(0x00766d80, 0x239)
 void t_magic_university::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
@@ -257,6 +267,8 @@ bool t_magic_university::write(std::streambuf& stream) const
 	return m_visited_players.write(stream);
 }
 
+// After a visit the four skills count. Before it, all secondary skills of magic count that a hero
+// can learn, so an unknown university looks better than a known one.
 VA(0x00767070, 0x8a)
 float t_magic_university::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
@@ -313,15 +325,15 @@ t_skill_type t_magic_university::get_best_compatible_skill(t_hero const* hero, t
 	{
 		t_skill_type skill = m_skills[i];
 
-		if (hero->get_skill(skill) != k_mastery_none || !hero->can_learn(t_skill(skill, k_mastery_basic)))
-			continue;
-
-		float value = ai_value_of_skill_increase_minus_cost(hero, t_skill(skill, k_mastery_basic), k_price, army, true);
-
-		if (value > best_value)
+		if (hero->get_skill(skill) == k_mastery_none && hero->can_learn(t_skill(skill, k_mastery_basic)))
 		{
-			best_value = value;
-			best_skill = skill;
+			float value = ai_value_of_skill_increase_minus_cost(hero, t_skill(skill, k_mastery_basic), k_price, army, true);
+
+			if (value > best_value)
+			{
+				best_value = value;
+				best_skill = skill;
+			}
 		}
 	}
 	return best_skill;

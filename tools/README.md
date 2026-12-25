@@ -6,10 +6,10 @@ output.
 
 | Crate | Runtime boundary | Purpose |
 | --- | --- | --- |
-| `homm4-read` | `no_std`, no allocation, no dependencies | Read the numbers, strings and isometric rows of which every file is made |
-| `homm4-h4r` | `no_std`, no allocation, only `homm4-read` | Read the directory of an archive and find its members |
-| `homm4-image` | `no_std`, no allocation, only `homm4-read` | Read and draw bitmaps, layers, animations, actors, map objects, tiles and fonts |
-| `homm4-resource` | `no_std`, no allocation, only `homm4-read` | Read the small kinds: tables, actors, battlefields, castles, obstacles, sounds, high scores |
+| `homm4-read` | `no_std`, no allocation, no dependencies | Read and write the numbers, strings and isometric rows of which every file is made |
+| `homm4-h4r` | `no_std`, no allocation, only `homm4-read` | Read and write the directory of an archive, find its members, pack them as zlib 1.1.3 does |
+| `homm4-image` | `no_std`, no allocation, only `homm4-read` | Read, write and draw bitmaps, layers, animations, actors, map objects, tiles and fonts |
+| `homm4-resource` | `no_std`, no allocation, only `homm4-read` | Read and write the small kinds: tables, actors, battlefields, castles, obstacles, sounds, high scores |
 | `homm4-map` | `no_std`, no allocation, only `homm4-read` | Read campaigns and maps, and the two files of the campaign editor; write scripts as text and back |
 | `homm4-oracle` | `std` | Open files, unpack gzip, run every reader over a folder, print members, draw PNG files |
 
@@ -46,6 +46,10 @@ target/release/homm4-oracle dump DATA/heroes4.h4r terrain.grass.1.1.h4d grass.pn
 target/release/homm4-oracle scripts MAPS/Name.h4c > name.txt                 # the scripts of a campaign as text
 target/release/homm4-oracle compile name.txt New.h4c MAPS/Name.h4c           # the campaign with the scripts of a text
 target/release/homm4-oracle scripts --check DATA MAPS                        # every script as text and back
+target/release/homm4-oracle rebuild DATA                                     # everything taken apart, put together and compared
+target/release/homm4-oracle unpack DATA/text.h4r text                        # an archive as a new folder
+target/release/homm4-oracle pack text New.h4r                                # the archive of such a folder
+target/release/homm4-oracle repack DATA MAPS                                 # everything packed again and compared
 ```
 
 [Scripts](../docs/formats/scripts.md) describes the text.

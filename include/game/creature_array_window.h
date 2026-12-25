@@ -149,7 +149,7 @@ public:
 	}
 	void swap(t_creature_array_window* other);
 	void toggle_highlight(int slot);
-	void update(bool dragging = false);
+	void update(bool dragging = false); // while dragging the slot keeps the selection, though it is empty
 
 protected:
 	virtual void on_close();
@@ -177,7 +177,7 @@ protected:
 		t_counted_ptr<t_text_window>               m_number;
 		t_bar_graph                                m_health;
 		t_bar_graph                                m_mana;
-		int                                        m_transfer_charge;
+		int                                        m_transfer_charge; // what it paid to come here, and gets back if it leaves
 	}; // SIZE(t_creature_windows, 0x3c)
 
 	// The windows of which only one can have a selection.
@@ -197,7 +197,7 @@ protected:
 	}; // SIZE(t_linked_windows, 0x14)
 	friend class t_linked_windows;
 
-	bool check_transfer_cost(t_creature_stack const& stack, int slot, int cost);
+	bool check_transfer_cost(t_creature_stack const& stack, int slot, int cost); // tells the player if the stack cannot pay
 	bool split_dialog(t_drag_creature* drag, int slot, int cost, int other_cost);
 
 	bool                                                 m_accepts_others; // creatures of other windows
@@ -205,21 +205,21 @@ protected:
 	bool                                                 m_allow_drags;
 	bool                                                 m_split_can_be_interrupted; // for the dialog that divides a stack
 	t_creature_array*                                    m_army;
-	int                                                  m_transfer_cost;
+	int                                                  m_transfer_cost; // movement that a creature pays to come into this army
 	t_handler                                            m_divide_mode_handler;
 	t_handler_1<t_creature_array_window_change_type>     m_change_handler;
 	t_counted_ptr<t_mouse_window>                        m_divide_cursor;
 	t_cached_ptr<t_bitmap_group>                         m_divide_cursor_bitmaps;
 	t_handler_2<t_creature_array_window*, int>           m_double_click_handler;
 	t_handler_2<t_drag_drop_validate_data const&, bool&> m_drag_validate_handler;
-	t_cached_ptr<t_bitmap_group>                         m_unknown_f4; // Dead in retail (never used): the constructor shows it, nothing names it
+	t_cached_ptr<t_bitmap_group>                         m_unknown_f4; // Dead in retail (never used): only the constructor shows it
 	bool                                                 m_in_divide_mode;
 	t_counted_ptr<t_linked_windows>                      m_linked_windows;
 	t_cached_ptr<t_bitmap_group>                         m_rings;
 	t_handler_2<t_creature_array_window*, int>           m_select_handler;
 	int                                                  m_selected_slot;
 	t_handler_1<t_split_min_max_data&>                   m_split_min_max_handler;
-	bool                                                 m_selects_many; // a click changes only its own slot
+	bool                                                 m_selects_many; // a click changes only its own slot; nobody sets it
 	t_creature_windows                                   m_windows[t_creature_array::k_size];
 }; // SIZE(t_creature_array_window, 0x2c0)
 

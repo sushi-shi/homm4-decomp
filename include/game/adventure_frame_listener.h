@@ -1,5 +1,6 @@
-// Something that has to know what happens to the adventure frame, such as a dialog that
-// closes when a turn ends.
+// Something that has to know what happens to the adventure frame, such as a dialog that closes when
+// the time of the player is over. The frame calls the virtual functions; all but on_frame_closed do
+// nothing here.
 #ifndef ADVENTURE_FRAME_LISTENER_H
 #define ADVENTURE_FRAME_LISTENER_H
 
@@ -17,7 +18,7 @@ public:
 	}
 	void stop_listening(); // takes itself off the list of the frame
 
-	virtual void close_dialog();
+	virtual void close_dialog(); // the time is up, or a message of another player has to be shown
 	virtual void on_frame_closed();
 	virtual void on_armies_changed();
 	virtual void on_materials_changed();

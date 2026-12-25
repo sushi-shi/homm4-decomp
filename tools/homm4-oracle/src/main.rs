@@ -12,6 +12,9 @@
 //! homm4-oracle scripts CAMPAIGN                        the scripts of a campaign as text
 //! homm4-oracle scripts --check FILE|FOLDER...          all scripts of all campaigns as text and back
 //! homm4-oracle compile TEXT FILE.h4c CAMPAIGN          a campaign with the scripts of a text
+//! homm4-oracle unpack  ARCHIVE FOLDER                  an archive as a new folder with a file for each member
+//! homm4-oracle pack    FOLDER ARCHIVE                  a new archive of such a folder
+//! homm4-oracle repack  FILE|FOLDER...                  everything packed again and compared with the old bytes
 //! ```
 //!
 //! FILE is an archive or a file that the game keeps outside of them. CAMPAIGN is such a file, `.h4c`, or ARCHIVE NAME of
@@ -22,10 +25,13 @@ mod campaign;
 mod census;
 mod dump;
 mod fields;
+mod folder;
+mod layout;
 mod loose;
 mod palette;
 mod read;
 mod rebuild;
+mod repack;
 mod scripts;
 mod show;
 
@@ -47,7 +53,10 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle fields KIND FIELDS FILE|FOLDER...
        homm4-oracle scripts FILE.h4c|ARCHIVE NAME
        homm4-oracle scripts --check FILE|FOLDER...
-       homm4-oracle compile TEXT FILE.h4c FILE.h4c|ARCHIVE NAME";
+       homm4-oracle compile TEXT FILE.h4c FILE.h4c|ARCHIVE NAME
+       homm4-oracle unpack ARCHIVE FOLDER
+       homm4-oracle pack FOLDER ARCHIVE
+       homm4-oracle repack FILE|FOLDER...";
 
 fn main() -> ExitCode {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
@@ -98,6 +107,14 @@ fn main() -> ExitCode {
             std::fs::write(new, file).map_err(|error| fail(new, error))?;
             Ok(true)
         }),
+        ["unpack", archive, folder] => folder::unpack(Path::new(archive), Path::new(folder)).map(|others| {
+            others.iter().for_each(|name| println!("{name}: pack will not give the bytes that the archive has now"));
+            true
+        }),
+        ["pack", folder, archive] => folder::pack(Path::new(folder), Path::new(archive)).map(|()| true),
+        ["repack", ref paths @ ..] if !paths.is_empty() => {
+            Input::open(paths).and_then(|input| repack::run(&input.archives, &input.files))
+        }
         _ => Err(USAGE.to_owned()),
     };
     match result {
@@ -169,7 +186,7 @@ fn list(archive: &Archive) {
     for entry in archive.entries() {
         let name = latin1(entry.name);
         match entry.content {
-            Content::Alias(target) => println!("{}\t{name}\talias of {}", archive.name(), latin1(target)),
+            Content::Alias { target, .. } => println!("{}\t{name}\talias of {}", archive.name(), latin1(target)),
             Content::Stored(extent) => println!("{}\t{name}\tstored\t{}", archive.name(), extent.size),
             Content::Gzip { extent, unpacked } => {
                 let unpacked = unpacked.map_or_else(|| "?".to_owned(), |size| size.to_string());

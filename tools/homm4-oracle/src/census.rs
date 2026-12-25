@@ -6,14 +6,11 @@ use rayon::prelude::*;
 
 use homm4_h4r::Entry;
 
-use crate::archive::{extent, latin1, Archive, Failure};
+use crate::archive::{latin1, Archive, Failure};
 use crate::loose::File;
 
 /// What is done with the bytes of a file of a kind: how many were used, or nothing if the kind cannot be handled.
 pub type Check = fn(&str, &[u8]) -> Option<Result<usize, Failure>>;
-
-/// Packed bytes held at once. Members are read one after the other, for the sake of hard disks, and checked in parallel.
-const BATCH: usize = 64 << 20;
 
 /// Outcome for one member or file.
 enum Outcome {
@@ -86,17 +83,8 @@ pub fn run(archives: &[Archive], files: &[File], only: Option<&str>, check: Chec
 fn outcomes<'a>(archive: &'a Archive, only: Option<&str>, check: Check) -> Vec<(Entry<'a>, Outcome)> {
     let mut entries = archive.entries();
     entries.retain(|entry| only.is_none_or(|only| kind(entry.name) == only));
-    entries.sort_by_key(|entry| extent(entry).map(|extent| extent.offset));
     let mut outcomes = Vec::with_capacity(entries.len());
-    let mut entries = entries.into_iter().peekable();
-    while entries.peek().is_some() {
-        let mut batch = Vec::new();
-        let mut size = 0;
-        while let Some(entry) = entries.next_if(|_| size < BATCH) {
-            let packed = archive.packed(&entry);
-            size += packed.as_ref().map_or(0, Vec::len);
-            batch.push((entry, packed));
-        }
+    for batch in archive.batches(entries) {
         outcomes.par_extend(batch.into_par_iter().map(|(entry, packed)| {
             let outcome = packed.map_or_else(Outcome::Failed, |packed| member(archive, &entry, packed, check));
             (entry, outcome)

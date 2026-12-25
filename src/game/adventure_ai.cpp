@@ -1986,7 +1986,7 @@ void t_adventure_ai::do_neutral_player()
 		do
 			++iter;
 		while (iter != m_map.get_armies_end() && ((*iter)->get_owner() != 0 || (*iter)->is_graveyard()));
-		if (army->get_patrol_type() == k_patrol_radius)
+		if (army->get_patrol_type() == k_patrol_guard)
 		{
 			if (m_map.guards_can_move())
 				process_guarding_army(*army);
@@ -2982,7 +2982,7 @@ bool t_adventure_ai::can_create_army() const
 	{
 		t_counted_ptr<t_army> army = *iter++;
 
-		if (army->get_patrol_type() != k_patrol_radius)
+		if (army->get_patrol_type() != k_patrol_guard)
 			count++;
 	}
 	switch (m_map.get_map_size_type())
@@ -3378,7 +3378,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 		t_adventure_path_finder path_finder(*map);
 
 		path_finder.set_army(army);
-		if (army->get_patrol_type() == k_patrol_radius)
+		if (army->get_patrol_type() == k_patrol_guard)
 			path_finder.set_path_type(k_path_search_8);
 		else
 			path_finder.set_path_type(k_path_search_9);

@@ -31,11 +31,12 @@ enum t_formation_type
 	k_formation_bridge
 };
 
-// What an army of the computer player does while it waits. A number from 0.
+// How an army patrols, above all one that nobody owns. The map has the choice of the campaign editor plus 1: Guard or Wander.
 enum t_patrol_type
 {
-	k_patrol_none,
-	k_patrol_radius // stays near the place where it was put
+	k_patrol_none,  // no choice: it wanders freely
+	k_patrol_guard, // attacks what comes near and goes back; the radius is 3, or 1 where guards cannot move, whatever the map says
+	k_patrol_wander // stays inside the radius that the map gives
 };
 
 class t_creature_array : virtual public t_adv_object_map_info, private t_uncopyable

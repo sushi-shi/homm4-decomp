@@ -1126,7 +1126,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		{
 			if (m_initial_color == k_player_gray)
 			{
-				set_patrol_type(k_patrol_radius);
+				set_patrol_type(k_patrol_guard);
 				set_patrol_radius(3);
 			}
 			else
@@ -1141,7 +1141,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 			set_patrol_radius(get<char>(stream));
 			if (get_patrol_radius() < 0)
 				set_patrol_type(k_patrol_none);
-			if (get_patrol_type() == k_patrol_radius)
+			if (get_patrol_type() == k_patrol_guard)
 				set_patrol_radius(3);
 		}
 	}
@@ -1211,7 +1211,7 @@ void t_army::destroy()
 VA(0x005242b0, 0xe6)
 bool t_army::preplacement(t_adventure_map& map, int player_number)
 {
-	if (!map.guards_can_move() && m_patrol_type == k_patrol_radius)
+	if (!map.guards_can_move() && m_patrol_type == k_patrol_guard)
 		set_patrol_radius(1);
 
 	t_player* player = map.get_player(m_initial_color);

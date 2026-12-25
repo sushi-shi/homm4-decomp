@@ -675,7 +675,7 @@ bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& poin
 		if (m_path_type != k_path_search_6)
 			return true;
 	}
-	else if (patrol_type == k_patrol_radius)
+	else if (patrol_type == k_patrol_guard)
 	{
 		if (point.level != m_start.level || point.step_count > m_area_radius)
 			return false;

@@ -93,7 +93,7 @@ public:
 	virtual bool                     is_graveyard() const;
 	virtual bool                     is_removable() const;
 	virtual bool                     is_triggered_by(t_creature_array const& army) const;
-	virtual bool                     is_visible_to(int player_number) const;
+	virtual bool                     is_visible_to(int team) const;
 	virtual void                     on_begin_turn();
 	virtual void                     on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy,
 	                                               t_adventure_frame* frame);

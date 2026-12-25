@@ -72,7 +72,7 @@ public:
 	virtual t_screen_rect      get_subimage_rect(int subimage, unsigned long time) const = 0;
 	virtual bool               hit_test(unsigned long time, t_screen_point const& point) const = 0;
 	virtual bool               is_decorative() const;
-	virtual bool               is_visible_to(int player_number) const;
+	virtual bool               is_visible_to(int team) const;
 	virtual bool               needs_redrawing(unsigned long old_time, unsigned long new_time) const = 0;
 	virtual bool               subimage_animates(int subimage) const = 0;
 	virtual bool               subimage_is_underlay(int subimage) const = 0;
@@ -191,7 +191,7 @@ public:
 	}
 	t_adventure_map_window* get_map_window() const; // 0 if the object is not on a map or nobody sees it
 	// Whether the player does not see the object now, or never saw it.
-	bool hidden_by_fog_of_war(int player_number) const;
+	bool hidden_by_fog_of_war(int team) const;
 	bool hidden_by_shroud(int team) const;
 	bool is_under_fog_of_war(int team) const; // the same without regard to the options and to the kind of object
 	bool is_under_shroud(int team) const;

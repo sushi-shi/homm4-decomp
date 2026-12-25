@@ -720,9 +720,9 @@ bool t_adventure_object::is_under_shroud(int team) const
 }
 
 VA(0x004fae90, 0x29)
-bool t_adventure_object::hidden_by_fog_of_war(int player_number) const
+bool t_adventure_object::hidden_by_fog_of_war(int team) const
 {
-	return player_number >= 0 && !is_visible_to(player_number);
+	return team >= 0 && !is_visible_to(team);
 }
 
 VA(0x004faec0, 0x69)

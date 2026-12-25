@@ -212,7 +212,7 @@ namespace
 
 	// The points whose visibility differs from that on the map.
 	VA(0x004cad20, 0x167)
-	t_map_point_set build_visibility_difference_set(t_adventure_map const& map, int player_number, int level,
+	t_map_point_set build_visibility_difference_set(t_adventure_map const& map, int team, int level,
 	                                                t_visibility_point_set const& points)
 	{
 		t_map_point_set                        result;
@@ -224,7 +224,7 @@ namespace
 			assert(map.is_valid(*i));
 
 			t_adventure_tile const& tile = map.get_adv_tile(t_level_map_point_2d(*i, level));
-			t_tile_visibility       old_visibility = tile.get_visibility(player_number);
+			t_tile_visibility       old_visibility = tile.get_visibility(team);
 
 			if (i->get_visibility() != old_visibility)
 				result.insert(*i);

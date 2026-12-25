@@ -1077,7 +1077,7 @@ src/game/ownable_garrisonable_adv_object.cpp	39	0	-
 src/game/owned_adv_object.cpp	11	0	-
 src/game/owned_scriptable_adv_object.cpp	9	0	-
 src/game/paint_surface.cpp	4	0	-
-src/game/palette_creator.cpp	0	0	-
+src/game/palette_creator.cpp	1	0	-
 src/game/panic.cpp	4	0	-
 src/game/password_challenge_listener.cpp	6	4	the loop of is_finished stands twice, as in the original
 src/game/password_entry_listener.cpp	7	2	the loop of is_finished stands twice, as in the original

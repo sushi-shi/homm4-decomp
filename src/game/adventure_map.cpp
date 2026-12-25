@@ -1973,7 +1973,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	read_heights(stream, handler);
 	mark_lava_rivers(*this);
 	if (header.version < 13)
-		static_cast<std::bitset<k_artifact_type_count>&>(m_used_artifacts) = get_bitset<k_artifact_type_count>(stream);
+		m_used_artifacts = get_bitset<k_artifact_type_count>(stream);
 	else if (!m_used_artifacts.read(stream, function_2_handler(handle_used_artifacts)))
 		return false;
 	if (!m_default_heroes.read(stream))

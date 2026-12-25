@@ -308,8 +308,8 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 {
 	try
 	{
-		t_network_message*               message = new t_network_message(k_message_combat_report);
-		t_counted_ptr<t_network_message> message_ptr = message;
+		t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_report);
+		t_network_message*               message = message_ptr;
 		int                              i;
 
 		for (i = 0; i < 2; i++)

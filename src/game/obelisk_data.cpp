@@ -1,4 +1,3 @@
-// What the obelisks of a color lead to: the reward, and how many of them a player has to visit.
 #include "precompiled.h"
 
 #include "obelisk_data.h"

@@ -301,7 +301,11 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 VA(0x0078d7a0, 0x21a)
 double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 {
-	if (get_approximate_losses(m_battlefield, target) < 1)
+	t_battlefield&          battlefield = m_battlefield;
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+	int                     losses = cache.get_approximate_losses(target);
+
+	if (losses < 1)
 		return 0.0;
 
 	int power = m_caster->get_spell_power(m_spell, -1);
@@ -318,10 +322,7 @@ double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 			wounds = 0;
 	}
 	if (power > wounds)
-	{
-		wounds = target.get_wounds();
-		power = wounds;
-	}
+		power = target.get_wounds();
 
 	double       value = target.get_ai_value_per_hit() * power;
 	t_spell_list spells;

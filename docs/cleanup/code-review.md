@@ -30,6 +30,7 @@ what is left to judge is names, constants and comments. The others get the full 
 
 | Function | Finding | Why it stays |
 | --- | --- | --- |
+| `combat_creature.cpp`, its includes | In the debug build the first variable of the file has the number 76, ours has 74: behind `battlefield_size.h` stands one header more that uses up two numbers | No call, type or constant of the unit points to a particular one |
 | `t_adventure_frame_listener`, the four empty functions | The Mac version has them between `on_frame_closed` and `stop_listening`, as `on_armies_changed`, `on_materials_changed`, `on_towns_changed`, `close_dialog`. Windows folds them, so its order says nothing | The debug map lacks the class and `homm4 order` finds no difference: only the Mac version speaks for the move |
 | `t_mini_map_renderer::t_impl::draw` | The local pointer `layer_map` is tested and used once, and the loop reads the member again. Nobody would take the trouble | Without it, or with it in the loop too, the function is not exact |
 | `k_team_view_nothing` in `map_renderer.cpp` and `mini_map_renderer.cpp` | The number is `k_max_players`: only `t_adventure_frame` gives it, under that name. Exact so in both | The two change in one commit, when `map_renderer.cpp` is free |

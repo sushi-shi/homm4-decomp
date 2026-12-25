@@ -20,6 +20,7 @@
 namespace
 {
 	int const k_map_version = 1;
+	int const k_version = 2;
 
 	t_object_registration<t_adv_sign> k_registration(k_adv_object_sign);
 
@@ -58,7 +59,7 @@ void t_adv_sign::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 
 int t_adv_sign::get_version() const
 {
-	return 2;
+	return k_version;
 }
 
 VA(0x0046ddb0, 0x69)

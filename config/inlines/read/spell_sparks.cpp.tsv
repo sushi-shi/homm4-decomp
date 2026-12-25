@@ -8,7 +8,7 @@ t_spell_sparks::begin_casting()	f02c6f0c6d52	equal to 2002
 t_spell_sparks::begin_remote_casting(const t_combat_target_list &)	1498068dfa10	not in 2002 with this signature; read, no helper is written out
 t_spell_sparks::cast(t_counted_ptr<t_combat_creature>, t_direction, int, const t_combat_creature_list &, bool)	ba3ea83d132f	2002 adds 8 to the direction before & 7; put in, the game's code is the same
 t_spell_sparks::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	11664b9bcd20	2002 adds 8 to the direction before & 7; put in, the game's code is the same
-t_spell_sparks::execute(t_combat_creature &)	3b937e0d1b3b	form of 2002: power and the iterators are declared where they are set; put in
+t_spell_sparks::execute(t_combat_creature &)	3b937e0d1b3b	form of 2002: power and the iterators are declared where they are set; put in; read twice: Retail bug, the mirror of a friend is not left out
 t_spell_sparks::execute_mirror_spell(t_counted_ptr<t_combat_creature>, int)	d5115dd7fe59	form of 2002: power and the iterators are declared where they are set; put in
 t_spell_sparks::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	equal to 2002
 t_spell_sparks::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002

@@ -23,7 +23,6 @@ Values are written to these, or stand in files, so something can still tell what
 | [t_combat_creature::m_unused_values](../../include/game/combat_creature.h) | two numbers, saved in files | the same |
 | [t_sound_header::m_unknown_c](../../include/game/sound.h) | 1 in every sound but `sound.castle.chaos.die`, which has 3 | the tool that made the sounds, or a reader in 1.0 |
 | [t_font::m_unknown_10](../../include/game/font.h) | grows with the height: 11 for 10, 40 for 36 | a comparison with the metrics of the fonts |
-| [t_hero::m_unknown_9c](../../include/game/hero.h) | always -1 | a reader in another version |
 | [t_area_effect_shape](../../include/game/area_effect_point.h), values 0 and 1 | nothing makes an area with them | a caller in another version |
 | [t_artifact_effect_type](../../include/game/artifact_effect_type.h), `k_artifact_effect_unknown_` | the table can make an effect of each number; no artifact has one | an artifact in the maps or campaigns of another version |
 

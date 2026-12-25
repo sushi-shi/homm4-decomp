@@ -3,7 +3,7 @@ name	hash	note
 -::t_armageddon::ai_cast_spell()	39d846ec25f9	equal to 2002
 -::t_armageddon::begin_casting()	2943e9f47822	compiled with ok_dialog without its last parameter, which is of Complete: equal
 -::t_armageddon::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	only in Complete, no helper fits
--::t_armageddon::execute(t_combat_creature &)	48ba72c49301	equal to 2002
+-::t_armageddon::execute(t_combat_creature &)	48ba72c49301	equal to 2002; read twice: Retail bug, pay_cost() is missing here and in 2002, the spell is free
 -::t_armageddon::generate_combat_ai_action_list(t_combat_ai &)	c3ac5c509ef7	equal to 2002
 -::t_armageddon::impact(t_counted_ptr<t_combat_creature>, t_map_point_2d, bool)	50361e6de035	equal to 2002 with the assertion behind the spell power, put in; its words are ours (a bool parameter fits, two comparisons of one local too)
 -::t_armageddon::initiate_remote_casting()	6b4c700ca9a6	only in Complete, no helper fits
@@ -42,7 +42,7 @@ t_area_spell::can_cast(const t_screen_point &) const	b04214c07f0f	equal to 2002
 t_area_spell::evaluate_overlap(const t_combat_creature &, const t_combat_creature &, t_ai_area_target_list &) const	d4d16199480c	equal to 2002
 t_area_spell::evaluate_target(const t_map_point_2d &, t_ai_area_target_list &) const	e38525b19252	equal to 2002
 t_area_spell::evaluate_targets(t_ai_area_target_list &) const	a89658c7c114	equal to 2002
-t_area_spell::execute(t_combat_creature &)	9159dda94280	equal to 2002
+t_area_spell::execute(t_combat_creature &)	9159dda94280	equal to 2002; read twice: Retail bug, the mirror of a friend is not left out
 t_area_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature>, int)	ea38b2121ed7	equal to 2002
 t_area_spell::generate_combat_ai_action_list(t_combat_ai &)	bc41813c2789	equal to 2002
 t_area_spell::get_map_point(const t_screen_point &, t_map_point_2d &) const	2b12d87bc1c2	equal to 2002

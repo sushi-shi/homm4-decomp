@@ -386,6 +386,9 @@ t_adv_vein::t_adv_vein(std::string const& model_name)
 	}
 }
 
+// Retail bug: the vein has added its income to the total of the map, and the new mine adds it once
+// more. So the bars of the thieves' guild are too short until the game is loaded again. An
+// abandoned mine that is cleared does the same.
 VA(0x0079dca0, 0x8f8)
 void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {

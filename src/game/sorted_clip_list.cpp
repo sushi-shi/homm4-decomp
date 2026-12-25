@@ -419,7 +419,8 @@ inline void t_sorted_clip_list::intersect(t_quadtree_node& node, t_screen_rect c
 	}
 }
 
-// Joins the other rectangles to the first one while one of them has an edge in common with it.
+// Goes once through the others and joins each one to the rectangle that has an
+// edge in common with it.
 inline void t_sorted_clip_list::merge_rects_with(t_screen_rect& rect, std::list<t_screen_rect>& rects)
 {
 	if (rects.empty())

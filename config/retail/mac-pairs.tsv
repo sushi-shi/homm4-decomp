@@ -2892,7 +2892,6 @@ mac	rva	name	how
 0x219e50	0x1fcd10	?get_footprint_overlap@@YAABVt_combat_footprint@@HH@Z	unit
 0x21a2d0	0x1fc9c0	?get_combat_footprint@@YAABVt_combat_footprint@@H@Z	calls
 0x21a700	0x1fc770	??0t_combat_footprint@@QAE@H@Z	calls
-0x21be10	0x1ff650	?read@t_combat_header_table@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	unit
 0x21bef0	0x1ff3f0	?fill_obstacle_array@t_combat_header_table@@QBEXAAV?$vector@Ut_combat_header_obstacle_data@@V?$allocator@Ut_combat_header_obstacle_data@@@std@@@std@@@Z	calls
 0x21c060	-	??_Gt_combat_header_table@@QAEPAXI@Z	calls
 0x21c140	-	?insert@t_combat_header_table@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_combat_object_model_base@@@Z	unit
@@ -7304,8 +7303,6 @@ mac	rva	name	how
 0x56cc10	0xec50	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABF@Z	calls
 0x56cd00	0xf0ec0	?get@@YAEAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
 0x56cd70	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABE@Z	read
-0x56cdd0	-	?get@@YADAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
-0x56ce40	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABD@Z	read
 0x56cea0	-	?get@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56d060	-	?get@@YA?AW4t_difficulty@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56d0d0	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABW4t_difficulty@@@Z	calls
@@ -8394,3 +8391,9 @@ mac	rva	name	how
 0x56c830	0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABH@Z	read
 0x2b3f0	0x6d240	?test@?$bitset@$0LM@@std@@QBE_NI@Z	read
 0xe22f0	-	??A?$bitset@$0FG@@std@@QBE_NI@Z	read
+0x56cdd0	-	?get@@YACAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
+0x56ce40	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABC@Z	read
+0x56cc90	0xf0ec0	?get@@YADAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
+0x56ca90	0x17fd40	?get@@YAGAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
+0x56cf10	0x126ac0	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AB_N@Z	read
+0x21bce0	0x1ff650	?read@t_combat_header_table@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read

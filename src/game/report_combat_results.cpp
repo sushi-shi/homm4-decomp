@@ -306,7 +306,7 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 
 		for (i = 0; i < 2; i++)
 		{
-			put<char>(*message, player_numbers[i]);
+			put<signed char>(*message, player_numbers[i]);
 
 			t_creature_array leader;
 
@@ -314,7 +314,7 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 			if (!armies[i]->write(*message) || !losses[i].write(*message) || !leader.write(*message))
 				return;
 		}
-		put<char>(*message, result);
+		put<signed char>(*message, result);
 		put<bool>(*message, town != 0);
 		if (!escape_data.write(*message))
 			return;
@@ -348,7 +348,7 @@ void receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::
 
 		for (i = 0; i < 2; i++)
 		{
-			int player_number = get<char>(stream);
+			int player_number = get<signed char>(stream);
 
 			army_ptrs[i] = new t_creature_array_wrapper(map, player_number, 1000);
 			armies[i] = army_ptrs[i];
@@ -360,7 +360,7 @@ void receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::
 			leaders[i] = &leader[0];
 		}
 
-		t_combat_result result = static_cast<t_combat_result>(get<char>(stream));
+		t_combat_result result = static_cast<t_combat_result>(get<signed char>(stream));
 		bool            in_town = get<bool>(stream);
 
 		if (!escape_data.read(stream))

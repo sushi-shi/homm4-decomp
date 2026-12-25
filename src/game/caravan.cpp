@@ -210,7 +210,7 @@ bool t_caravan::write(std::streambuf& stream) const
 	if (!t_creature_array::write(stream))
 		return false;
 	put<int>(stream, m_arrival_day);
-	put<char>(stream, m_owner_number);
+	put<unsigned char>(stream, m_owner_number);
 	write_adventure_global_id(stream, m_destination->get_global_id());
 	if (!write_string16(stream, m_origin_name))
 		return false;

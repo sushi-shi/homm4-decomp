@@ -87,8 +87,8 @@ inline int to_player_filtered_map_format_version(int)
 bool t_global_player_filtered_event::read(std::streambuf& stream, int version)
 {
 	m_players = get_bitset<k_max_players>(stream);
-	m_human_players = get<char>(stream) != 0;
-	m_computer_players = get<char>(stream) != 0;
+	m_human_players = get<signed char>(stream) != 0;
+	m_computer_players = get<signed char>(stream) != 0;
 	return true;
 }
 
@@ -109,8 +109,8 @@ bool t_global_player_filtered_event::read_from_map(std::streambuf& stream, int m
 bool t_global_player_filtered_event::write(std::streambuf& stream) const
 {
 	put_bitset(stream, m_players);
-	put<char>(stream, m_human_players);
-	put<char>(stream, m_computer_players);
+	put<signed char>(stream, m_human_players);
+	put<signed char>(stream, m_computer_players);
 	return true;
 }
 

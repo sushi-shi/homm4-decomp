@@ -17,6 +17,7 @@ from collections import Counter, defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from functools import cache
+from itertools import accumulate
 from pathlib import Path
 
 from homm4.build import build, configure, debug_link
@@ -97,13 +98,16 @@ def room(shape: Shape) -> str:
 
 def compiled(object_: coff.Coff) -> list[Compiled]:
     """The functions of an object, in its order."""
-    found = []
+    found, inside = [], defaultdict(list)
+    for symbol in object_.symbols:          # once for all: a debug object has a section for each of its thousand functions
+        inside[symbol.section].append(symbol)
     for number, section in enumerate(object_.sections, 1):
         if section.name != ".text":
             continue                        # .text$x holds the exception funclets
-        own = next(s for s in object_.symbols if s.section == number and s.name == section.name and s.aux)
+        own = next(s for s in inside[number] if s.name == section.name and s.aux)
         any_copy = section.flags & coff.COMDAT and own.aux[14] == 2         # IMAGE_COMDAT_SELECT_ANY
-        symbols = [s for s in object_.defined(number) if s.type == coff.FUNCTION_TYPE]
+        symbols = sorted((s for s in inside[number] if s.type == coff.FUNCTION_TYPE and s.storage in (coff.EXTERNAL, coff.STATIC, coff.LABEL)
+                          and s.name != section.name), key=lambda s: s.value)
         for symbol, end in zip(symbols, [*(s.value for s in symbols[1:]), section.size]):
             kind = ("inline" if any_copy else "init" if symbol.name.startswith("_$E")
                     else "static" if symbol.storage == coff.STATIC else "ordinary")
@@ -335,6 +339,7 @@ def aligned(here: Sequence[tuple[int, str]], there: Sequence[int]) -> list[tuple
     say what a function calls."""
     away = abs(len(here) - len(there)) + 12
     best, back = {(0, 0): 0.0}, {}
+    ours, theirs = [0, *accumulate(at for at, _ in here)], [0, *accumulate(there)]
     for i in range(len(here) + 1):
         for j in range(max(0, i - away), min(len(there), i + away) + 1):
             if (cost := best.get((i, j))) is None:
@@ -342,7 +347,7 @@ def aligned(here: Sequence[tuple[int, str]], there: Sequence[int]) -> list[tuple
             for a, b in STEPS:
                 if i + a > len(here) or j + b > len(there):
                     continue
-                more = abs(sum(there[j:j + b]) - sum(at for at, _ in here[i:i + a]))
+                more = abs(theirs[j + b] - theirs[j] - ours[i + a] + ours[i])
                 step = 0.0 if a == b and (not more or more == 3 and here[i][1] == "__assert") else 1 + 0.7 * (a + b - 2) + min(more, 60) / 30
                 if cost + step < best.get((i + a, j + b), 1e9):
                     best[i + a, j + b], back[i + a, j + b] = cost + step, (i, a, j, b)

@@ -708,6 +708,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--numbers", action="store_true", help="where the numbers of the initializers leave those of 2002")
     parser.add_argument("--renew", action="store_true", help="compile the debug objects that all checkouts share")
     parser.add_argument("--open", action="store_true", help="the functions with another form in 2002, with what was tried")
+    parser.add_argument("--clue", choices=list(clues.TEXT), help="with --open: only the open functions with this clue (homm4.sema.clues)")
     parser.add_argument("--write-readme", action="store_true", help="the same for the whole game, as docs/todos/debug-forms.md")
     parser.add_argument("--versions", action="store_true", help="config/retail/older-versions.tsv from the programs 1.1 and 2.2")
     args = parser.parse_args(argv)
@@ -727,7 +728,7 @@ def main(argv: list[str] | None = None) -> int:
     if len(args.unit) > hold.MANY:
         raise SystemExit(f"[debug-map] {len(args.unit)} units: name at most {hold.MANY}")
     if args.open:
-        return open_forms.show(args.unit)
+        return open_forms.show(args.unit, args.clue)
     if args.numbers:
         print("\n".join(line for unit in args.unit for line in debug_numbers.show(unit)))
         return 0

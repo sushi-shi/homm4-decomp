@@ -387,6 +387,22 @@ def apart(row: Row) -> list[Stretch]:
     return found
 
 
+def lines(row: Row) -> list[tuple[int, int]]:
+    """The assertions whose stretch is 3 bytes longer or shorter there, which `apart` leaves out: our call, and the bytes more."""
+    ours, debug = [at for at, _ in row.ours.calls], list(row.debug.calls)
+    if len(ours) != len(debug):
+        return []
+    return [(at, more) for (at, name), before, there, front in zip(row.ours.calls, [0, *ours], debug, [0, *debug])
+            if name == "__assert" and (more := there - front - at + before)]
+
+
+def code_of(row: Row) -> bytes:
+    """Our bytes of the function."""
+    object_ = object_of(row.unit)
+    own = next(s for s in object_.symbols if s.name == row.ours.name and s.section > 0)
+    return bytes(object_.sections[own.section - 1].data[own.value:own.value + row.ours.size])
+
+
 @cache
 def signatures() -> set[str]:
     """Name and class of the functions of the debug map, without instances of templates."""
@@ -395,9 +411,7 @@ def signatures() -> set[str]:
 
 def reasons(row: Row) -> dict[tuple[int, int], str]:
     """The stretches that 2002 has otherwise -> a rule of thumb that fits, or ""."""
-    object_, common = object_of(row.unit), debug_shapes()[1]
-    own = next(s for s in object_.symbols if s.name == row.ours.name and s.section > 0)
-    code = object_.sections[own.section - 1].data[own.value:own.value + row.ours.size]
+    code, common = code_of(row), debug_shapes()[1]
     changed = [(at, plain(name) not in common and plain(name).partition("@@")[0] in signatures()) for at, name in row.ours.calls]
     found = {}
     for one in apart(row):

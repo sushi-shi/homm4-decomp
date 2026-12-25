@@ -18,6 +18,7 @@ newest part of the note, in front of "; before: ", says how far it is:
     never       "not looked at", "-" or no note
     class       the compiler makes the function, a destructor, a copy or `=`. Its members and bases decide, so it has no row in the ledger;
                 a reason stands in config/reviews/debug_map.tsv
+    table       the compiler makes it for a variable with a constructor, `_$E12`: a table with other entries, as a rule. Only counted
 
 The debug build has the source of the 1.x versions. So where Complete has the code of 1.1 (July 2002), the text did not change, and the form of
 2002 is the one that our source should have. With 2.2 (October 2002) alone the add-on can have changed it, and without both Complete, too.
@@ -38,12 +39,12 @@ from homm4.compile import claims
 from homm4.core import shared, tables, tsv
 from homm4.core.project import ROOT
 from homm4.model import plain
-from homm4.sema import brief, inlines, shape, thumb
+from homm4.sema import brief, clues, inlines, shape, thumb
 from homm4.sema.function import Index
 
 PAGE = ROOT / "docs/todos/debug-forms.md"
 VERSIONS = ROOT / "config/retail/older-versions.tsv"
-EQUAL, CHANGED, TRIED, IDEAS, NEVER, CLASS = STATES = ("equal", "changed", "tried", "ideas", "never", "class")
+EQUAL, CHANGED, TRIED, IDEAS, NEVER, CLASS, TABLE = STATES = ("equal", "changed", "tried", "ideas", "never", "class", "table")
 MEANING = {IDEAS: "looked at, with an idea that nobody compiled", NEVER: "never looked at", TRIED: "tried out, no idea left"}
 BEFORE = "; before: "
 SOLVED = re.compile(r"(?:compiled|tried|written anew)\b.*?[:,] equal\b(?! but)|equal to the debug build in size and calls(?! but)|^equal to 2002 in size")
@@ -56,6 +57,7 @@ LIBRARY = re.compile(r"@std@@|^\?\?_|^_")
 #: A note that explains a difference by a local that nobody reads.
 LOCAL = re.compile(r"\blocals?\b|\bprologue\b|place in the frame")
 TRIAL = re.compile(r"\b(?:tried|compiled|written anew)\b", re.I)
+NOTHING = re.compile(r"tried [^:]*: nothing\b")
 
 
 class Form(NamedTuple):
@@ -68,8 +70,9 @@ class Form(NamedTuple):
     size: tuple[int, int]       # ours, 2002
     calls: tuple[int, int]
     more: int                   # bytes, in all places together
-    rule: str                   # the rule of thumb
-    made: bool                  # by the compiler
+    rule: str                   # the rule of thumb; "line" or "listener" if that alone is the difference
+    clues: tuple[str, ...]      # lengths with a known cause elsewhere (homm4.sema.clues)
+    made: str                   # by the compiler: CLASS, TABLE or ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -87,11 +90,11 @@ class Function:
 def state(note: str) -> str:
     """How far a function is that differs from 2002, by its note. The newest part decides that tells of a trial."""
     parts = [part for part in note.split(BEFORE) if part not in ("", "-")]
-    if not parts or parts[0].startswith("not looked at"):
-        return NEVER
-    if UNTRIED.search(parts[0]):
+    if parts and UNTRIED.search(parts[0]):
         return IDEAS
-    trial = next((part for part in parts if TRIAL.search(part) or SOLVED.search(part)), "")
+    if not (told := [part for part in parts if not part.startswith(("not looked at", "not compiled again"))]):
+        return NEVER
+    trial = next((part for part in told if (TRIAL.search(part) or SOLVED.search(part)) and not NOTHING.match(part)), "")
     return CHANGED if SOLVED.search(trial) and not LEFT.search(trial) else TRIED if trial else IDEAS
 
 
@@ -105,13 +108,13 @@ def forms(unit: str) -> list[Form]:
     if (nearest := debug_link.nearest(unit)) is None:
         return []
     object_, changed = nearest
-    key = shared.digest([scan.key(unit, shape.__file__, thumb.__file__).encode(), inspect.getsource(compared).encode(), shapes_key(),
+    key = shared.digest([scan.key(unit, shape.__file__, thumb.__file__, clues.__file__).encode(), inspect.getsource(compared).encode(), shapes_key(),
                          object_.with_name(object_.name + ".key").read_bytes(), " ".join(sorted(changed)).encode()])
     return [Form(*one) for one in shared.kept("forms", unit, key, lambda: compared(unit, changed))]
 
 
 def compared(unit: str, changed: set[str]) -> list[Form]:
-    """Without the initializers, whose names are numbers, and without the library."""
+    """All that a unit's object and 2002 have in common, without the library."""
     object_ = shape.object_of(unit)
     titles = {(one["file"], one["body"][2]): one["title"] for one in trees.read(unit)}
     where, written = {}, set()
@@ -122,15 +125,24 @@ def compared(unit: str, changed: set[str]) -> list[Form]:
             where[symbol.name] = path.name, "" if file in changed else titles.get((file, claims.brace(path, line)), "")
     found = []
     for row in shape.rows(unit):
-        if row.ours is None or row.debug is None or not row.used or row.ours.kind == "init":
+        if row.ours is None or row.debug is None or not row.used:
             continue
-        equal, made = row.verdict == shape.EQUAL, row.name not in written
-        if made and (equal or not MADE.match(row.name)) or row.name not in where and LIBRARY.search(row.name):
+        code = shape.code_of(row)
+        places = shape.apart(row)
+        lines = [] if row.verdict == shape.EQUAL else shape.lines(row)
+        equal = row.verdict == shape.EQUAL or not places and bool(lines) and all(clues.line_only(code, at, more) for at, more in lines)
+        made = TABLE if row.ours.kind == "init" else CLASS if row.name not in written else ""
+        if made and (equal or made == CLASS and not MADE.match(row.name)) or not made and row.name not in where and LIBRARY.search(row.name):
             continue
-        places = [] if equal else shape.apart(row)
-        rule = "" if equal else ", ".join(dict.fromkeys(why or "?" for why in shape.reasons(row).values())) or "?"
+        found_clues = tuple(dict.fromkeys(clue for one in places if (clue := clues.of(one, code, one is places[0]))))
+        if equal:
+            rule = "line" if lines else ""
+        elif clues.listener_alone(row, places):
+            rule = clues.LISTENER
+        else:
+            rule = ", ".join(dict.fromkeys(why or "?" for why in shape.reasons(row).values())) or "?"
         found.append(Form(unit, row.name, *where.get(row.name, ("", "")), equal, (row.ours.size, row.debug.sizes[-1]),
-                          (len(row.ours.calls), len(row.debug.calls)), sum(abs(one.more) for one in places), rule, made))
+                          (len(row.ours.calls), len(row.debug.calls)), sum(abs(one.more) for one in places), rule, found_clues, made))
     return found
 
 
@@ -176,10 +188,11 @@ def collect(units: list[str]) -> list[Function]:
     """Every function of these units that 2002 has too, once. An instance of a template that is equal is enough."""
     with ProcessPoolExecutor(scan.JOBS) as pool:
         every = [form for found in pool.map(forms, units, chunksize=4) for form in found]
-    spelling = brief.spelled(sorted({form.name for form in every if not form.title}))
+    spelling = brief.spelled(sorted({form.name for form in every if not form.title and form.made != TABLE}))
     best: dict[tuple[str, str], Form] = {}
     for form in every:
-        key = (form.file, form.title) if form.title else ("", spelling[form.name]) if form.made else place(form, spelling[form.name])
+        key = (("", f"{form.name} of {form.unit}") if form.made == TABLE else ("", spelling[form.name]) if form.made else
+               (form.file, form.title) if form.title else place(form, spelling[form.name]))
         old = best.get(key)
         if old is None or (form.equal, -form.more) > (old.equal, -old.more):
             best[key] = form
@@ -187,10 +200,13 @@ def collect(units: list[str]) -> list[Function]:
     for (file, title), form in best.items():
         if not file and form.equal:
             continue                    # an instance of a template that has several functions of this name
+        if form.rule == clues.LISTENER:
+            found.append(Function(form._replace(file=file), title, "the base t_adventure_frame_listener is of Complete", CHANGED))
+            continue
         if form.made:
             reason = next((change.reason for change in tables.changes() if any(change.covers(cause, form.unit, form.name)
                            for cause in ("calls", "size"))), "")
-            found.append(Function(form, title, reason, CHANGED if reason else CLASS))
+            found.append(Function(form, title, reason, CHANGED if reason else form.made))
             continue
         row = inlines.ledger(file).get(title) if file else None
         note = row["note"] if row else ""
@@ -238,11 +254,14 @@ def line(one: Function) -> str:
         if form.rule.startswith("constant") and LOCAL.search(one.newest) and "constant" not in one.newest else ""
     calls = f"{form.calls[0]} calls" if form.calls[0] == form.calls[1] else f"{form.calls[0]} calls, there {form.calls[1]}"
     return (f"{form.file or form.unit + ', file not known'}; {form.size[0]:#x} bytes, there {form.size[1]:#x}; {calls}; "
-            f"{form.rule}{doubt}; unchanged in: {unchanged(form)}")
+            f"{form.rule}{doubt}; {f'clue: {', '.join(form.clues)}; ' if form.clues else ''}unchanged in: {unchanged(form)}")
 
 
-def show(units: list[str]) -> int:
+def show(units: list[str], clue: str | None = None) -> int:
     known = by_unit(collect(units or list(scan.units())))
+    if clue:
+        known = {unit: hits for unit, own in known.items() if (hits := [one for one in own if one.state in MEANING and clue in one.form.clues])}
+        units = units or list(known)
     for unit in units or sorted(known, key=lambda unit: -sum(one.state not in (EQUAL, CHANGED) for one in known[unit])):
         own = known.get(unit, [])
         count = Counter(one.state for one in own)
@@ -259,9 +278,10 @@ def show(units: list[str]) -> int:
 def sums(known: dict[str, list[Function]]) -> str:
     count = Counter(one.state for own in known.values() for one in own)
     whole, rest = count.total(), sum(count[what] for what in MEANING)
-    return (f"{whole - count[CLASS]:,} functions that 2002 has too: {count[EQUAL]:,} equal, {count[CHANGED]:,} changed by Complete, {rest:,} open "
+    lines = sum(one.form.rule == "line" for own in known.values() for one in own)
+    return (f"{whole - count[CLASS] - count[TABLE]:,} functions that 2002 has too: {count[EQUAL]:,} equal ({lines} but for the line of an assertion), {count[CHANGED]:,} changed by Complete, {rest:,} open "
             f"({', '.join(f'{count[what]} {meaning}' for what, meaning in MEANING.items())}); "
-            f"{count[CLASS]} more are made by the compiler")
+            f"made by the compiler and otherwise: {count[CLASS]} for a class, {count[TABLE]} for a variable")
 
 
 def cell(text: str) -> str:
@@ -274,6 +294,7 @@ def write() -> int:
     rest = {unit: [one for one in own if one.state in MEANING] for unit, own in known.items()}
     rest = dict(sorted(((unit, own) for unit, own in rest.items() if own), key=lambda item: (-len(item[1]), item[0])))
     old = sum(debug_link.nearest(unit) is not None and bool(debug_link.nearest(unit)[1]) for unit in scan.units())
+    hits = Counter(clue for own in rest.values() for one in own for clue in one.form.clues)
     lines = [
         "<!-- Written by `homm4 debug-map --write-readme`; do not edit. -->", "# Forms of 2002", "",
         "The debug build of 28 October 2002 survives as a linker map: the size of each function and the places of its calls. A function of ours "
@@ -288,12 +309,16 @@ def write() -> int:
         f"| changed by Complete: compiled without the change, it was equal | {count[CHANGED]:,} |",
         *(f"| open: {meaning} | {count[what]:,} |" for what, meaning in MEANING.items()),
         f"| made by the compiler for a class that differs, [no reason written](#made-by-the-compiler) | {count[CLASS]:,} |",
+        f"| initializers of variables that differ, most often tables with other entries; not looked at one by one | {count[TABLE]:,} |",
         f"| of 2002, not in our source, and not explained | {len(missing):,} |", "",
         f"{old} debug objects were older than their sources when this was written." if old else "All debug objects were made from the sources as they are.",
         "", "\"Unchanged in\" names the older programs that have Complete's code of the function. The source of the debug build is that of the "
         "1.x versions. So a function that stands in 1.1 of July 2002, too, has not changed, and its difference is ours to find. If only 2.2 of "
         "October 2002 has it, the add-on can have changed it. \"offsets\": the same instructions, but a class has grown. \"no address\": Complete "
         "has no code of its own for it.", "",
+        "A clue is a length that had one cause wherever somebody found it; `homm4 debug-map --open --clue NAME` lists its functions:", "",
+        "| Clue | What to try first | Open functions |", "| --- | --- | ---: |",
+        *(f"| {name} | {text} | {hits[name]} |" for name, text in clues.TEXT.items()), "",
         "| Unit | Equal | Changed by Complete | Open | Ideas | Never | Tried |", "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for unit, own in rest.items():
         here = Counter(one.state for one in known[unit])

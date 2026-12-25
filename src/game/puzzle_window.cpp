@@ -118,7 +118,8 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 
 	bool has_obelisks = false;
 
-	for (t_obelisk_color button_color = static_cast<t_obelisk_color>(0); button_color < k_obelisk_color_count; enum_incr(button_color))
+	for (t_obelisk_color button_color = static_cast<t_obelisk_color>(0); button_color < k_obelisk_color_count;
+	     enum_incr(button_color))
 	{
 		if (m_map->get_required_obelisks(button_color) > 0)
 		{

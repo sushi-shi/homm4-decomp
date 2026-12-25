@@ -788,7 +788,10 @@ copy, and the function moved to its next user. In the original it is a call, so 
 - **Tables of virtual functions, strings and variables** do not turn. A wrong place there is a wrong place in the source.
 - **A constructor or destructor written outside of its class** is an ordinary function. It is compiled where it stands and
   brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
-  `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example.
+  `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example. So for a class with
+  virtual functions the place of the constructor is proven where `homm4 order` and `homm4 data` agree. Tried on three constructors
+  that the debug build does not have (`t_scrollbar_button`, `t_artifact_execution_context`, `t_add_creature_action_context`):
+  written behind the class, each sends two destructors to a wrong place, so all three stand in the class.
 - **A static function** is compiled once compiled code refers to it. So its code stands behind its first user, wherever it is
   defined, and its address does not tell where that is. **It is defined in front of its first user, without a declaration.** All 434
   static functions in the map of the debug build (106 units) stand where such a definition puts them, several of one user in the order

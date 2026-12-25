@@ -246,7 +246,20 @@ bool t_adv_object_model_base_base::is_trigger_cell(t_map_point_2d const& point) 
 	return false;
 }
 
-static bool read_bool_array(std::streambuf& stream, std::vector<bool>& bits);
+// Eight flags in a byte, the lowest bit first.
+VA(0x0044d6c0, 0x10c)
+static bool read_bool_array(std::streambuf& stream, std::vector<bool>& bits)
+{
+	std::vector<unsigned char> bytes;
+	int                        i;
+
+	bytes.resize((bits.size() + 7) >> 3);
+	if (read(stream, &bytes[0], bytes.size()) != bytes.size())
+		return false;
+	for (i = 0; i < bits.size(); i++)
+		bits[i] = (bytes[i >> 3] & (1 << (i & 7))) != 0;
+	return true;
+}
 
 // The members change even if the end of the file is missing.
 VA(0x0044cea0, 0x786)
@@ -369,23 +382,6 @@ void t_adv_object_model_base_base::resize(t_map_point_2d const& size)
 	m_vertex_heights.resize((size.row + 1) * (size.column + 1));
 }
 
-// Eight flags in a byte, the lowest bit first.
-VA(0x0044d6c0, 0x10c)
-static bool read_bool_array(std::streambuf& stream, std::vector<bool>& bits)
-{
-	std::vector<unsigned char> bytes;
-	int                        i;
-
-	bytes.resize((bits.size() + 7) >> 3);
-	if (read(stream, &bytes[0], bytes.size()) != bytes.size())
-		return false;
-	for (i = 0; i < bits.size(); i++)
-		bits[i] = (bytes[i >> 3] & (1 << (i & 7))) != 0;
-	return true;
-}
-
-static bool write_bool_array(std::streambuf& stream, std::vector<bool> const& bits);
-
 // Dead in retail (never called).
 bool t_adv_object_model_base_base::write(std::streambuf& stream) const
 {
@@ -403,6 +399,21 @@ bool t_adv_object_model_base_base::write(std::streambuf& stream) const
 	{
 		return false;
 	}
+	return true;
+}
+
+static bool write_bool_array(std::streambuf& stream, std::vector<bool> const& bits)
+{
+	std::vector<unsigned char> bytes((bits.size() + 7) >> 3, 0);
+	int                        i;
+
+	for (i = 0; i < bits.size(); i++)
+	{
+		if (bits[i])
+			bytes[i >> 3] |= 1 << (i & 7);
+	}
+	if (write(stream, &bytes[0], bytes.size()) != bytes.size())
+		return false;
 	return true;
 }
 
@@ -430,21 +441,6 @@ bool t_adv_object_model_base_base::write_footprint(std::streambuf& stream) const
 	{
 		return false;
 	}
-	return true;
-}
-
-static bool write_bool_array(std::streambuf& stream, std::vector<bool> const& bits)
-{
-	std::vector<unsigned char> bytes((bits.size() + 7) >> 3, 0);
-	int                        i;
-
-	for (i = 0; i < bits.size(); i++)
-	{
-		if (bits[i])
-			bytes[i >> 3] |= 1 << (i & 7);
-	}
-	if (write(stream, &bytes[0], bytes.size()) != bytes.size())
-		return false;
 	return true;
 }
 

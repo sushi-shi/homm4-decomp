@@ -145,7 +145,7 @@ def stand_in(rows: list[dict[str, str]], imports: dict[str, str]) -> bytes:
             name = public_names()[rva][0]
         else:
             return None
-        return outside.setdefault(name, coff.Symbol(name, 0, 0, 0, coff.EXTERNAL)), 0
+        return outside.setdefault(rva, coff.Symbol(name, 0, 0, 0, coff.EXTERNAL)), 0
 
     for section, (name, start, end) in zip(sections, ranges):
         data, found = bytearray(section.data), []
@@ -175,7 +175,9 @@ def stand_in(rows: list[dict[str, str]], imports: dict[str, str]) -> bytes:
         for rva in sorted(public_names().keys() & range(start, end)):
             kind = coff.FUNCTION_TYPE if name == ".text" else 0
             symbols += [coff.Symbol(text, rva - start, number, kind, coff.EXTERNAL) for text in public_names()[rva]]
-    return coff.Coff(sections, [*identity(compiler(rows[0])), *anchors, *symbols, *commons.values(), *outside.values()]).write()
+    # LINK loads what the object needs in the order of these symbols: that of the hints and of the runtime in the original.
+    needed = [outside[rva] for rva in sorted(outside, key=lambda rva: image.dword(rva) if rva in slots else rva)]
+    return coff.Coff(sections, [*identity(compiler(rows[0])), *anchors, *symbols, *commons.values(), *needed]).write()
 
 
 def libraries(folder: Path) -> dict[str, int]:

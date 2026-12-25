@@ -35,7 +35,7 @@ have written from the program's bytes. Six are missing, and with them 2,840 byte
 
 What they imported counts, too. LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those included that it drops later.
 The order of the original's import tables comes out for few sets of dropped imports, and one of them has the Rich header's sum:
-13 of WSOCK32, 3 of KERNEL32 behind CreateProcessA, one each of USER32, ole32 and mss32, and 7 that the libraries need. LIBCMT's
+13 of WSOCK32, 3 of KERNEL32, one each of USER32, ole32 and mss32, and 7 of KERNEL32 that only the libraries need. LIBCMT's
 strncpy, tolower, strchr and clock stand right in front of the entry point: these objects were the first to name them, as the last on
 the line. clock brings GetSystemTimeAsFileTime into the import table. So one more object stands behind the three. It holds only these
 four names, as a stand-in for what the dropped functions called: LINK takes the four out of LIBCMT where the original's did.

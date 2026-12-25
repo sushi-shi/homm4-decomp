@@ -415,6 +415,21 @@ loaded a round later, among those that only the runtime needs. The debug map has
 - `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in the debug build
   too. Our first user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
 
+## What the imports say
+
+LINK also loads the imports in the order in which our objects name them, those of dropped functions included. An object names what a
+function needs behind the function itself, the last one first, and what several functions need behind the first of them.
+
+- **In the executable** the hint of each import, the word in front of its name, stands in this order. `homm4 link-diff` says where ours
+  first differs. The three imports of the mutex are loaded in front of `GetModuleFileName`, although `WinMain` needs all four and that
+  one last: so `create_mutex` is an ordinary function in front of `WinMain`, not a static one.
+- **In the map of 2002** the jumps to the imports (`_ShowCursor@4`, from `USER32.dll`) stand behind the objects in this order. It was
+  linked without dropping anything, so the list is complete: an import that no function of ours names is a function we lack or have
+  written wrongly. `AIL_set_redist_directory` between `AIL_startup` and `AIL_shutdown` belongs to `initialize_miles`,
+  `MsgWaitForMultipleObjects` and `PeekMessage` in front of all others of `windows_game` to `t_signal::wait_for_message`.
+- **How many imports were dropped** follows from the order of the table itself: LINK sorts them by the name of their DLL with a `qsort`
+  that does not keep the order of equal entries, the dropped ones among them ([linked-objects.md](../reference/linked-objects.md)).
+
 ## What the choice among equal functions says
 
 Of several equal functions LINK keeps one, and the address of that one names its unit. Nothing in the function itself decides which

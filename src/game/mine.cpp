@@ -53,6 +53,7 @@ namespace
 VA(0x0079c250, 0xc)
 int get_mine_production(int material)
 {
+	assert(material >= 0 && material < k_material_count);
 	return k_production[material];
 }
 
@@ -107,8 +108,9 @@ VA(0x0079c7a0, 0x4c)
 void t_mine::process_new_day()
 {
 	t_ownable_garrisonable_adv_object::process_new_day();
-	if (get_owner_number() >= 0)
-		get_owner()->gain(get_material(), get_production());
+	if (get_owner_number() < 0)
+		return;
+	get_owner()->gain(get_material(), get_production());
 }
 
 VA(0x0079c7f0, 0x5fe)
@@ -266,8 +268,9 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 VA(0x0079d780, 0x30)
 void t_mine::left_double_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
-	if (m_map->get_local_player_number() == get_owner_number())
-		run_garrison_dialog(0);
+	if (m_map->get_local_player_number() != get_owner_number())
+		return;
+	run_garrison_dialog(0);
 }
 
 t_bitmap_cursor const& t_mine::get_cursor(t_adventure_map_window const& window, t_army const* army) const
@@ -299,10 +302,16 @@ void t_mine::destroy()
 VA(0x0079d840, 0x61)
 void t_mine::place(t_adventure_map& map, t_adv_map_point const& point)
 {
+	int income;
+
 	t_ownable_garrisonable_adv_object::place(map, point);
 	if (get_owner_number() >= 0)
 		get_owner()->add(this);
-	map.add_to_total_income(get_material() == k_gold ? k_gold_income : k_material_income);
+	if (get_material() == k_gold)
+		income = k_gold_income;
+	else
+		income = k_material_income;
+	map.add_to_total_income(income);
 }
 
 VA(0x0079d8b0, 0x3d)
@@ -343,13 +352,8 @@ float t_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 	if (army.get_living_hero_count() == 0)
 		return 0.0f;
 
-	int   production = get_production();
-	float scale = ai.scale_for_aggression(army.get_owner(), get_owner());
-
-	float value = player->get_material_value(get_material()) * scale;
-
-	value *= k_ai_mine_value_multiplier;
-	return value * production;
+	return player->get_material_value(get_material()) * get_mine_production(get_material())
+	       * ai.scale_for_aggression(army.get_owner(), get_owner()) * k_ai_mine_value_multiplier;
 }
 
 VA(0x0079da00, 0x66)

@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_persistant_grail_data_source::gets_global_grail_effects(t_town_type) const	cf4fb7d5d7c8	h4-combatwin	not in 2002
+t_persistant_grail_data_source::read(std::streambuf &)	15afaae303f2	h4-combatwin	not in 2002
+t_persistant_grail_data_source::t_persistant_grail_data_source(const t_abstract_grail_data_source &)	affac44c3763	h4-combatwin	not in 2002
+t_persistant_grail_data_source::write(std::streambuf &) const	b6041a9dbcbb	h4-combatwin	not in 2002

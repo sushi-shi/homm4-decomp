@@ -1,15 +1,17 @@
 #![no_std]
 #![forbid(unsafe_code)]
-//! Reads the numbers and strings that every Heroes IV file is made of.
+//! Reads and writes the numbers and strings that every Heroes IV file is made of.
 //!
 //! The game reads its files through `streambuf_operators.obj`: little-endian numbers, and strings with their
 //! length in front.
 
 mod isometric;
+mod writer;
 
 use core::fmt;
 
 pub use isometric::{Isometric, Row};
+pub use writer::{Full, Writer};
 
 /// The bytes end inside a value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -132,6 +134,20 @@ impl<'a> Reader<'a> {
         let start = *self;
         let length = self.u16()?;
         self.take(usize::from(length)).inspect_err(|_| *self = start)
+    }
+}
+
+/// A byte that says yes unless it is 0, where the files also have other numbers than 1 for yes.
+///
+/// `combat_object.obstacles.cactus.14` has 0x24 and 0x32. The game keeps the byte and only asks whether it is 0.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Flag(pub u8);
+
+impl Flag {
+    /// Whether it says yes.
+    #[must_use]
+    pub const fn is_set(self) -> bool {
+        self.0 != 0
     }
 }
 

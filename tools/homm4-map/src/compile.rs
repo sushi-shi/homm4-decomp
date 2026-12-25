@@ -5,6 +5,8 @@
 //! known behind the last one, an operator stands in front of its two parts, and the message and the schedule of an
 //! event lie behind its script.
 
+use homm4_read::{Full, Writer};
+
 use crate::object::QuestPart;
 use crate::print::{is_letter, Level, VERSION};
 use crate::source::Source;
@@ -37,11 +39,10 @@ impl Source<'_> {
     /// # Errors
     /// When the text is not one for an event or a quest of this sort, or there is not enough room.
     pub fn compile(&self, text: &str, room: &mut [u8]) -> Result<usize, Mistake> {
-        let mut compiler =
-            Compiler { text: Text { text, at: 0 }, out: Writer { room, at: 0 }, version: VERSION, depth: 0 };
+        let mut compiler = Compiler { text: Text { text, at: 0 }, out: Writer::new(room), version: VERSION, depth: 0 };
         compiler.source(self)?;
         match compiler.text.token()? {
-            (Token::End, _) => Ok(compiler.out.at),
+            (Token::End, _) => Ok(compiler.out.at()),
             _ => Err(compiler.text.expected("the end")),
         }
     }
@@ -192,46 +193,9 @@ impl Quoted<'_> {
     const EMPTY: Self = Self { at: 0, text: "" };
 }
 
-/// A slice that is filled from its start.
-struct Writer<'b> {
-    room: &'b mut [u8],
-    at: usize,
-}
-
-/// There is not enough room.
-struct Full;
-
 impl From<Full> for Mistake {
     fn from(Full: Full) -> Self {
         Self { at: 0, expected: "more room for the bytes" }
-    }
-}
-
-impl Writer<'_> {
-    fn put(&mut self, bytes: &[u8]) -> Result<(), Full> {
-        let end = self.at + bytes.len();
-        self.room.get_mut(self.at..end).ok_or(Full)?.copy_from_slice(bytes);
-        self.at = end;
-        Ok(())
-    }
-
-    /// Moves what was written from `at` on, and puts a word in front of it.
-    fn insert(&mut self, at: usize, word: &str) -> Result<(), Full> {
-        let (length, end) = (word.len() + 2, self.at);
-        if end + length > self.room.len() {
-            return Err(Full);
-        }
-        self.room.copy_within(at..end, at + length);
-        self.at = at;
-        self.word(word)?;
-        self.at = end + length;
-        Ok(())
-    }
-
-    /// A word of the game, which are all short.
-    fn word(&mut self, word: &str) -> Result<(), Full> {
-        self.put(&u16::try_from(word.len()).map_err(|_| Full)?.to_le_bytes())?;
-        self.put(word.as_bytes())
     }
 }
 
@@ -599,14 +563,13 @@ impl<'t> Compiler<'t, '_> {
 
     /// Reads things as long as `read` finds one, and puts their number in front of them.
     fn counted(&mut self, mut read: impl FnMut(&mut Self) -> Result<bool, Mistake>) -> Result<(), Mistake> {
-        let at = self.out.at;
+        let at = self.out.at();
         self.put(&[0; 2])?;
-        let mut count: u16 = 0;
+        let mut count = 0;
         while read(self)? {
-            count = count.checked_add(1).ok_or(self.text.expected("no more of these"))?;
+            count += 1;
         }
-        self.out.room[at..at + 2].copy_from_slice(&count.to_le_bytes());
-        Ok(())
+        self.out.count16_at(at, count).map_err(|Full| self.text.expected("no more of these"))
     }
 
     /// Goes behind the word here if the list has it.
@@ -764,7 +727,7 @@ impl<'t> Compiler<'t, '_> {
     }
 
     fn operators(&mut self, least: Level) -> Result<Sort, Mistake> {
-        let (start, at) = (self.text, self.out.at);
+        let (start, at) = (self.text, self.out.at());
         let mut left = self.operand()?;
         loop {
             let (token, end) = self.text.token()?;
@@ -775,7 +738,7 @@ impl<'t> Compiler<'t, '_> {
             let Some(&Operator { word, level, takes, gives }) = operator else { return Ok(left) };
             takes.check(left, start)?;
             self.text.at = end;
-            self.out.insert(at, word)?;
+            self.out.insert_string16(at, word.as_bytes())?;
             let [_, behind] = level.sides();
             self.expression(behind, takes)?;
             left = gives;
@@ -848,7 +811,7 @@ impl<'t> Compiler<'t, '_> {
 
     /// A text with its length in front.
     fn string(&mut self, Quoted { at, text }: Quoted<'_>) -> Result<(), Mistake> {
-        let start = self.out.at;
+        let start = self.out.at();
         self.put(&[0; 2])?;
         let mut rest = text;
         while !rest.is_empty() {
@@ -867,13 +830,12 @@ impl<'t> Compiler<'t, '_> {
             self.put(&[byte])?;
             rest = &rest[length..];
         }
-        let length = u16::try_from(self.out.at - start - 2).map_err(|_| Mistake { at, expected: "a shorter text" })?;
-        self.out.room[start..start + 2].copy_from_slice(&length.to_le_bytes());
-        Ok(())
+        let length = self.out.at() - start - 2;
+        self.out.count16_at(start, length).map_err(|Full| Mistake { at, expected: "a shorter text" })
     }
 
     fn word(&mut self, word: &str) -> Result<(), Mistake> {
-        Ok(self.out.word(word)?)
+        Ok(self.out.string16(word.as_bytes())?)
     }
 
     fn put(&mut self, bytes: &[u8]) -> Result<(), Mistake> {

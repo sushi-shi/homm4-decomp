@@ -1,6 +1,6 @@
 //! `bitmap_raw`: a picture of 24-bit pixels, for backgrounds.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::{refuse, Error, Point, Refusal, Surface};
 
@@ -44,6 +44,18 @@ impl<'a> RawBitmap<'a> {
             return refuse(reader, Refusal::OutsidePixels);
         }
         Ok(Self { unused, width, height, pixels: reader.take(size as usize)? })
+    }
+
+    /// Writes the picture as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u32(self.unused)?;
+        writer.u32(self.height)?;
+        writer.u32(self.width)?;
+        writer.count32(self.pixels.len())?;
+        writer.put(self.pixels)
     }
 
     /// The rows from the top; blue, green and red of each pixel.

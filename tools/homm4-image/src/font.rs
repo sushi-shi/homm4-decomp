@@ -1,6 +1,6 @@
 //! `font`: letters with a shadow.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::{Error, Opacity, Point, Refusal, Rgb, Surface};
 
@@ -81,6 +81,14 @@ impl<'a> Glyph<'a> {
         Ok(Self { width, height, leading, trailing, pixels: reader.take(size)?, is_packed: version != 0 })
     }
 
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u32(self.width)?;
+        writer.u32(self.height)?;
+        writer.i32(self.leading)?;
+        writer.i32(self.trailing)?;
+        writer.put(self.pixels)
+    }
+
     /// The rows from the top; for each pixel how much is seen of the letter and of its shadow.
     pub fn rows(&self) -> impl Iterator<Item = impl Iterator<Item = (Opacity, Opacity)> + 'a> + 'a {
         let is_packed = self.is_packed;
@@ -115,6 +123,18 @@ impl<'a> Font<'a> {
             Glyph::read(reader, version)?;
         }
         Ok(Self { version, first, height, unknown, base_line, count, glyphs })
+    }
+
+    /// Writes the font as it was read, but one of version 0 always in the short form, without the number of its version.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        if self.version != 0 || self.height == 0 {
+            writer.u16(self.version)?;
+        }
+        writer.put(&[self.first, self.height, self.unknown, self.base_line, self.count])?;
+        self.glyphs().try_for_each(|glyph| glyph.write(writer))
     }
 
     /// The letters in the order of their characters.

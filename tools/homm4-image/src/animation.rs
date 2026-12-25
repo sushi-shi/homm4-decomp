@@ -1,6 +1,6 @@
 //! `animation`: layers and the order in which they are shown.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::{refuse, Error, Layer, Layers, Point, Refusal};
 
@@ -27,8 +27,28 @@ pub struct Animation<'a> {
     pub delay: u16,
     /// The place in the picture that is put where the animation is played, as far as it is given. For what is not given
     /// `t_combat_creature::get_animation_position` takes the middle in x and the bottom in y.
-    pub base: (Option<i32>, Option<i32>),
+    pub base: (Coordinate, Coordinate),
     order: Order<'a>,
+}
+
+/// One number of the base point.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Coordinate {
+    /// It is given.
+    Given(i32),
+    /// It is not. The file has a number all the same, which means nothing.
+    Unused(i32),
+}
+
+impl Coordinate {
+    /// The number if it is given.
+    #[must_use]
+    pub const fn given(self) -> Option<i32> {
+        match self {
+            Self::Given(number) => Some(number),
+            Self::Unused(_) => None,
+        }
+    }
 }
 
 /// The layer of each frame.
@@ -48,7 +68,13 @@ impl<'a> Animation<'a> {
     pub fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         let layers = Layers::read(reader)?;
         let version = reader.u16()?;
-        let mut animation = Self { layers, version, delay: 0, base: (None, None), order: Order::Each(layers.len()) };
+        let mut animation = Self {
+            layers,
+            version,
+            delay: 0,
+            base: (Coordinate::Unused(0), Coordinate::Unused(0)),
+            order: Order::Each(layers.len()),
+        };
         if version > 10 {
             return Ok(animation);
         }
@@ -59,12 +85,38 @@ impl<'a> Animation<'a> {
         if version >= 2 {
             let [has_x, has_y] = reader.array()?;
             let Point { x, y } = Point::read(reader)?;
-            animation.base = ((has_x != 0).then_some(x), (has_y != 0).then_some(y));
+            let coordinate =
+                |given: u8, number| if given == 0 { Coordinate::Unused(number) } else { Coordinate::Given(number) };
+            animation.base = (coordinate(has_x, x), coordinate(has_y, y));
         }
         if animation.order().any(|layer| layer >= layers.len()) {
             return refuse(reader, Refusal::OutsideLayers);
         }
         Ok(animation)
+    }
+
+    /// Writes the animation as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.layers.write(writer)?;
+        writer.u16(self.version)?;
+        if self.version > 10 {
+            return Ok(());
+        }
+        writer.u16(self.delay)?;
+        let order = if let Order::Given(order) = self.order { order } else { &[] };
+        writer.count32(order.len() / 4)?;
+        writer.put(order)?;
+        if self.version >= 2 {
+            let base = [self.base.0, self.base.1];
+            writer.put(&base.map(|coordinate| coordinate.given().is_some().into()))?;
+            for Coordinate::Given(number) | Coordinate::Unused(number) in base {
+                writer.i32(number)?;
+            }
+        }
+        Ok(())
     }
 
     /// The layer that each frame shows, as its place in the order of the names.

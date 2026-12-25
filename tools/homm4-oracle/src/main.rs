@@ -5,6 +5,7 @@
 //! homm4-oracle extract ARCHIVE NAME FILE               one member, unpacked
 //! homm4-oracle dump    ARCHIVE NAME FILE.png           one member, drawn
 //! homm4-oracle census  [--kind KIND] FILE|FOLDER...    everything through the reader of its kind
+//! homm4-oracle rebuild [--kind KIND] FILE|FOLDER...    everything taken apart and put together again
 //! homm4-oracle show    ARCHIVE NAME                    a member as text
 //! homm4-oracle show    FILE                            a file outside the archives as text
 //! homm4-oracle fields  KIND FIELDS FILE|FOLDER...      what the readers find in all files of a kind
@@ -24,6 +25,7 @@ mod fields;
 mod loose;
 mod palette;
 mod read;
+mod rebuild;
 mod scripts;
 mod show;
 
@@ -39,6 +41,7 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle extract ARCHIVE NAME FILE
        homm4-oracle dump ARCHIVE NAME FILE.png
        homm4-oracle census [--kind KIND] FILE|FOLDER...
+       homm4-oracle rebuild [--kind KIND] FILE|FOLDER...
        homm4-oracle show ARCHIVE NAME
        homm4-oracle show FILE
        homm4-oracle fields KIND FIELDS FILE|FOLDER...
@@ -57,10 +60,16 @@ fn main() -> ExitCode {
         ["extract", path, name, file] => extract(Path::new(path), name, Path::new(file)).map(|()| true),
         ["dump", path, name, file] => dump(Path::new(path), name, Path::new(file)).map(|()| true),
         ["census", "--kind", kind, ref paths @ ..] if !paths.is_empty() => {
-            Input::open(paths).map(|input| census::run(&input.archives, &input.files, Some(kind)))
+            Input::open(paths).map(|input| census::run(&input.archives, &input.files, Some(kind), read::read))
         }
         ["census", ref paths @ ..] if !paths.is_empty() => {
-            Input::open(paths).map(|input| census::run(&input.archives, &input.files, None))
+            Input::open(paths).map(|input| census::run(&input.archives, &input.files, None, read::read))
+        }
+        ["rebuild", "--kind", kind, ref paths @ ..] if !paths.is_empty() => {
+            Input::open(paths).map(|input| census::run(&input.archives, &input.files, Some(kind), rebuild::rebuild))
+        }
+        ["rebuild", ref paths @ ..] if !paths.is_empty() => {
+            Input::open(paths).map(|input| census::run(&input.archives, &input.files, None, rebuild::rebuild))
         }
         ["show", path, name] => {
             member(Path::new(path), name).and_then(|bytes| show(&census::kind(name.as_bytes()), &bytes)).map(|()| true)

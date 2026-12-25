@@ -7,6 +7,16 @@ file	functions	changed	left
 # 2: adventure_frame to attackable_obstacle
 
 # 3: automatic_spells to combat_context_army
+include/game/automatic_spells.h	0	0	-
+src/game/automatic_spells.cpp	2	0	-
+include/game/banners.h	0	0	-
+include/game/basic_dialog.h	1	0	-
+src/game/basic_dialog.cpp	50	11	add_spell: 3 bytes of the frame differ from the debug build
+include/game/battlefield_cell.h	16	2	-
+src/game/battlefield_cell.cpp	18	1	-
+include/game/battlefield_metrics.h	0	0	-
+src/game/battlefield_metrics.cpp	3	1	-
+include/game/battlefield_size.h	2	0	-
 
 # 4: combat_context_coliseum to default_artifacts
 

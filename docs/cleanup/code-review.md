@@ -29,6 +29,8 @@ what is left to judge is names, constants and comments. The others get the full 
 
 | Function | Finding | Why it stays |
 | --- | --- | --- |
+| `t_basic_dialog::add_spell` | 3 bytes longer than in the debug build, all calls equal: one local lies nearer there | six forms with other names and places of `rect` and `origin` give the same length |
+| `t_combat_area_shader::set_area` | begins with the body of `clear()`, word for word | `clear(battlefield)` in its place is not exact: the owned pointer's `reset()` is then a call |
 
 ## Errors of the original
 

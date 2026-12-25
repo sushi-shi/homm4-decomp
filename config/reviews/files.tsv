@@ -192,7 +192,7 @@ include/game/animation_cache.h	3	0	-
 include/game/area_effect_point.h	8	0	-
 include/game/army_array.h	0	0	-
 include/game/army_dialog.h	0	0	-
-src/game/army_dialog.cpp	18	1	validate_graveyard_drag_drop differs from the debug build; an assert of ours could not hold
+src/game/army_dialog.cpp	18	2	validate_graveyard_drag_drop differs from the debug build; an assert of ours could not hold
 include/game/army_dialog_garrison.h	0	0	-
 src/game/army_dialog_garrison.cpp	3	0	-
 include/game/army_info_window.h	0	0	-
@@ -232,7 +232,7 @@ src/game/ai_value.cpp	100	2	ai_value_of_magic_skill_increase calls one function 
 include/game/army.h	10	0	-
 src/game/army.cpp	103	0	-
 include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
-src/game/army_dialog_base.cpp	54	0	-
+src/game/army_dialog_base.cpp	54	1	-
 include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess
 src/game/army_list_window.cpp	21	0	-
 include/game/artifact_props.h	57	0	-
@@ -1144,7 +1144,7 @@ src/game/script_simple_action.cpp	18	0	-
 src/game/script_simple_expression.cpp	7	0	the weeks of a month and the days are plain numbers, as everywhere
 src/game/script_specific_hero_boolean_expression.cpp	10	0	-
 src/game/script_target_type.cpp	4	0	-
-src/game/script_targeting.cpp	10	0	execute_hero_script has 16 calls, 2002 had 19
+src/game/script_targeting.cpp	10	1	execute_hero_script lacks three calls of 2002; the Mac version lacks them too
 src/game/script_trigger_event.cpp	8	0	-
 src/game/script_variable_expression.cpp	2	0	-
 src/game/script_victory.cpp	4	0	-

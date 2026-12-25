@@ -1640,6 +1640,14 @@ rva	kind	unit	name
 0x6257b0	data	-	__TI3?AV?$t_constructor_failure@Vt_network_address@@Vruntime_error@std@@@@
 0x626018	data	-	__TI3?AV?$t_constructor_failure@Vt_network_peer@@Vruntime_error@std@@@@
 0x6275c8	data	-	__TI3?AV?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@
+0x646000	data	-	___xc_a
+0x6495f8	data	-	___xc_z
+0x6495fc	data	-	___xi_a
+0x649614	data	-	___xi_z
+0x649618	data	-	___xp_a
+0x649620	data	-	___xp_z
+0x649624	data	-	___xt_a
+0x64962c	data	-	___xt_z
 0x64964c	data	-	??_C@_01KMAE@?0?$AA@
 0x64a188	data	-	??_C@_0BL@HMNC@invalid?5bitset?$DMN?$DO?5position?$AA@
 0x64c988	data	-	??_R0?AVt_read_failure_no_message@t_adventure_map@@@8

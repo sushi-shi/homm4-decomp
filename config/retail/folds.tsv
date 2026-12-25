@@ -931,6 +931,7 @@ rva	name	reason
 0x35290	?_Construct@std@@YAXPAEABE@Z	equal bodies and references; the copy that was kept stands in adv_artifact_pile
 0x35290	?_Construct@std@@YAXPAVt_battlefield_cell_vertex@@ABV2@@Z	equal bodies and references; the copy that was kept stands in adv_artifact_pile
 0x35290	?_Construct@std@@YAXPA_NAB_N@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
+0x35560	?is_actor@t_actor@@$4PPPPPPPM@A@BE_NXZ	equal bodies and references; the vftable of t_actor (0x0097152c) holds this copy
 0x35c80	?get_attack_range@t_army@@UBEHXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
 0x35c80	?get_castle_level@t_adv_garrison@@UBE?AW4t_town_image_level@@XZ	returns 2; the copy that was kept stands in adv_blacksmith
 0x35c80	?get_installed_expansion@@YAHXZ	equal bodies; the copy that was kept is a get_version of adv_blacksmith
@@ -2366,6 +2367,7 @@ rva	name	reason
 0x1a9840	?get_player_name@t_high_score_entry@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	equal bodies; the copy that was kept has another name
 0x1a9c10	??1?$t_pointer_cache@Vt_cross_campaign_carryover@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in campaign_file_header
 0x1ad4f0	??1t_campaign_file_ref_accessor@@IAE@XZ	the empty destructor of a class with virtual functions, equal to that of t_write_helper
+0x1b85d0	?get_adventure_object@t_adventure_object@@$4PPPPPPPM@CE@AEPAV1@XZ	equal bodies and references; the vftables of t_owned_scriptable_adv_object (0x009743d0) and four other classes hold this copy
 0x1bc550	??4t_carryover_artifact@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in carryover_data
 0x1bd400	?size@?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in carryover_data
 0x1bd430	?reserve@?$vector@V?$t_counted_ptr@Vt_global_continuous_event@@@@V?$allocator@V?$t_counted_ptr@Vt_global_continuous_event@@@@@std@@@std@@QAEXI@Z	equal bodies and references; the copy that was kept stands in carryover_data

@@ -22,7 +22,8 @@ expanded, an address, a virtual table, an exception funclet):
                      its user was a function that nobody called, which LINK dropped and our source lacks
     thunk            an adjustor of a virtual function. They end an object, in an order that depends on the addresses of
                      the classes in the compiler's memory. One more `extern int x;` in front, or a name of another
-                     length, gives another order: it says that something in front differs, and not what
+                     length, gives another order: it says that something in front differs, and not what. So a unit that
+                     differs in nothing else has nothing left to correct
     missing          the unit's interval has a function that our object lacks
     too early        our object needs an inline function out of line that the executable first has in a later unit
     folded           the same, but folds.tsv has the address: several functions share it, and which of the equal copies stays is
@@ -282,8 +283,9 @@ def main(argv: list[str] | None = None) -> int:
                       f"  {'':<15} {finding.text}")
         elif found:
             print(f"{unit:<34}{size:>10}" + "".join(f"{causes[cause] or '-':>16}" for cause in CAUSES))
-    print(f"[order] {len(results)} units, {sum(size for _, size, _ in results):,} functions; "
-          f"{sum(1 for *_, found in results if {finding.cause for finding in found} <= {'folded'})} units agree; "
+    causes = [{finding.cause for finding in found} - {"folded"} for *_, found in results]
+    print(f"[order] {len(results)} units, {sum(size for _, size, _ in results):,} functions; {causes.count(set())} units agree, "
+          f"{causes.count({'thunk'})} more differ only in their thunks, which is chance; "
           + ", ".join(f"{total[cause]} {cause}" for cause in CAUSES))
     return 0
 

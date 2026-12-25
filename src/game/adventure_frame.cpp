@@ -1334,7 +1334,7 @@ void t_adventure_frame::create_buttons()
 		m_hourglass_window = new t_animated_window(m_hourglass, position, 100, m_right_window);
 		m_hourglass_window->set_visible(false);
 		m_hourglass_window->enable_animation(false);
-		m_hourglass_window->set_range(0, m_hourglass->get_frame_count(), false);
+		m_hourglass_window->set_range(0, m_hourglass->size(), false);
 		m_hourglass_window->set_end_handler(bound_handler(*this, &t_adventure_frame::end_turn_animation_finished));
 	}
 }
@@ -3774,8 +3774,8 @@ bool t_adventure_frame::menu_click(int item)
 					set_team_view();
 				else
 					set_team_view(-1);
+				reset_pathfinder();
 			}
-			reset_pathfinder();
 			check_menu_item(k_cheat_shroud_fow, get_enable_shroud());
 			return true;
 		case k_cheat_win_scenario:

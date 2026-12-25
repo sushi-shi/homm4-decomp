@@ -9,6 +9,7 @@ class t_adventure_global_id_factory
 public:
 	t_adventure_global_id_factory();
 
+	unsigned int get_id_counter();
 	unsigned int get_new_id();
 	void         read(std::streambuf& stream);
 	void         set_id_counter(unsigned int const& counter);

@@ -289,6 +289,10 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, int], int]:
     kept, spent = Counter(), 0
     for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
         kind = row["kind"].partition(":")[0]
+        if kind not in KINDS:
+            print(f"[debt] {REVIEWS.relative_to(ROOT)}: no kind {kind!r}: {row['file']} {row['text']}", file=sys.stderr)
+            spent += 1
+            continue
         left = [site for site in sites[kind] if not stays(row, kind, site[0], site[1], site[3])]
         if len(left) == len(sites[kind]):
             print(f"[debt] {REVIEWS.relative_to(ROOT)} has a spent row: {row['kind']} {row['file']} {row['text']}", file=sys.stderr)

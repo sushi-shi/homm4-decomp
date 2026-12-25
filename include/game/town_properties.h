@@ -4,9 +4,10 @@
 
 #include <string>
 
-#include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "town_type.h"
+
+class t_bitmap_group;
 
 // The name of the alignment, "Life" for the towns of Life.
 std::string get_alignment_name(t_town_type type);

@@ -14,6 +14,10 @@ same constant twice	src/game/*	*k_bonus *	What different places of the map give.
 same constant twice	src/game/adventure_events_*	*k_block_size *	Each event has its own buffer.
 same constant twice	src/game/obstacle_type.cpp	*k_keyword_count *	The lengths of two tables, which happen to agree.
 same constant twice	src/game/weekly_generator.cpp	*k_days_in_week *	Two objects of the map count the days of the week for themselves.
+same constant twice	src/game/heroes4.cpp	*k_text_access_cheat_menu *	The game has the object twice: 0x00aa6390 in cheats, 0x00abd7b8 in heroes4.
+same constant twice	src/game/new_map_options_dialog.cpp	*k_text_win_condition *	The game has the object twice: 0x00ab9a00 in dialog_network_setup, 0x00ac0540 here.
+same constant twice	src/game/new_map_options_dialog.cpp	*k_text_name *	The game has the object twice: 0x00ab9958 in dialog_network_setup, 0x00ac0510 here.
+same constant twice	src/game/kingdom_overview_window.cpp	*k_ring_*	The size of a table that each of the two windows has for itself.
 bare block	src/game/adventure_events_base.cpp	{	The filter writes its rest when it is destroyed, and that has to come before pubsync and compact of the buffer.
 bare block	src/game/image_sequence.cpp	{	The offsetter moves the frames of the source back when it is destroyed.
 bare block	src/game/network_manager.cpp	{	The lock ends there, before the message goes to the processors.
@@ -89,7 +93,7 @@ declared in a source	src/game/dialog_combat_options.cpp	k_text_*	The header of i
 declared in a source	src/game/spellbook_window.cpp	k_arrow_button_bitmaps	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/adv_medicine_wagon.cpp	k_text_and	keyword_replacer has it, but adventure_frame has another text of that name and includes keyword_replacer.h.
 true or false as number	include/game/image_sequence.h	*(g_disable_* == true*	The game compares with 1 there, and with the plain condition the code of simple_adv_object_image and stationary_combat_object would be another.
-device for the inliner:only set	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show it in is_valid_drag_drop: one more call of 11 bytes before that of get_data, and one more local in the frame.
+device for the inliner	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show it in is_valid_drag_drop: one more call of 11 bytes before that of get_data, and one more local in the frame.
 bare number:file version	*	*	What a version of a file brought stands in the code behind the comparison; a name could only repeat the number.
 bare number:geometry	*	*	A place or a size on the screen or on the map: the name beside the number says what it measures. The sizes of a whole screen have a detail of their own and are counted.
 true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*	Two functions of the debug build of 2002 have their size only with it, and the third stands beside them.

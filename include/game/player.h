@@ -299,6 +299,7 @@ public:
 	float ai_get_artifact_value(t_artifact_level level) const;
 	int   ai_get_discretionary_amount(int material) const;
 	t_material_array const& ai_get_discretionary_funds() const;
+	void  ai_set_discretionary_amount(int material, int amount);
 	void  ai_set_discretionary_funds(t_material_array const& funds);
 	void  ai_spend_discretionary(t_material_array const& materials);
 	void  ai_start_turn(t_adventure_map& map);

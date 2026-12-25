@@ -8,7 +8,7 @@
 
 namespace
 {
-	// Dead in retail (never read).
+	// Dead in retail (never read): write() has it.
 	DATA(0x00a5a694)
 	int k_version = 1;
 }
@@ -34,7 +34,7 @@ t_battlefield_passablity_map::~t_battlefield_passablity_map()
 VA(0x00584400, 0x170)
 void t_battlefield_passablity_map::read(std::streambuf& stream, int version)
 {
-	int            unknown = ::get<int>(stream);
+	int            map_version = ::get<int>(stream);
 	int            size = ::get<int>(stream);
 	int            tile_height = ::get<int>(stream);
 	t_screen_point view_size;
@@ -52,5 +52,26 @@ void t_battlefield_passablity_map::read(std::streambuf& stream, int version)
 		int row_end = get_row_end(point.row);
 
 		::read(stream, &get(point), row_end - point.column);
+	}
+}
+
+// Dead in retail (never called).
+void t_battlefield_passablity_map::write(std::streambuf& stream, t_progress_handler* handler)
+{
+	put(stream, k_version);
+	put(stream, m_size);
+	put(stream, m_tile_height);
+	stream << m_view_size;
+
+	t_map_point_2d point;
+
+	point.row = get_size();
+	while (point.row-- != 0)
+	{
+		point.column = get_row_start(point.row);
+
+		int row_end = get_row_end(point.row);
+
+		::write(stream, &get(point), row_end - point.column);
 	}
 }

@@ -6,7 +6,6 @@
 #include <string.h>
 
 #include "bitmap_group_cache.h"
-#include "bitmap_layer.h"
 #include "bitmap_pool.h"
 #include "installed_expansion.h"
 #include "portrait_size.h"

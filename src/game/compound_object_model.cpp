@@ -24,7 +24,7 @@ t_screen_point get_base_point(t_map_point_3d const& point, double scale)
 	t_screen_point result;
 
 	result.x = point.column * 16 * scale - point.row * 16 * scale;
-	result.y = ((double)(point.row * 8) + (double)(point.column * 8)) * scale;
+	result.y = point.row * 8 * scale + point.column * 8 * scale;
 	result.y = result.y - point.height * scale;
 	return result;
 }
@@ -70,7 +70,9 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 	if (segment_size == m_footprint_size.row && segment_size == m_footprint_size.column || m_footprint_size.row == 0
 	    || m_footprint_size.column == 0)
 	{
-		m_segments.push_back(new t_object_segment(model, segment_size, t_map_point_2d(0, 0), model, frames));
+		t_object_segment* segment = new t_object_segment(model, segment_size, t_map_point_2d(0, 0), model, frames);
+
+		m_segments.push_back(segment);
 		return;
 	}
 

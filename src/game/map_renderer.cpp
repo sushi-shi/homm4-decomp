@@ -257,7 +257,7 @@ namespace
 		static t_bitmap_group_cache cache("shroud");
 
 		m_group = cache.get();
-		assert(m_group->front().get() != 0);
+		assert(!m_group->empty());
 	}
 }
 
@@ -296,28 +296,36 @@ namespace map_renderer_details
 		// The point of a column that lies nearest to the edge of the view.
 		int get_bottom_margin_column_height(int level, int column) const
 		{
-			int left_height = get_bottom_margin_point_height(level, column);
-			int right_height = get_bottom_margin_point_height(level, column + 1);
+			assert(level >= 0 && level < m_margin_point_heights.size());
+			assert(column >= 0 && column < m_adventure_map.get_size());
+
+			std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
+			int                                            left_height = point_heights[column].bottom;
+			int                                            right_height = point_heights[column + 1].bottom;
 
 			return left_height < right_height ? left_height : right_height;
 		}
 		int get_bottom_margin_point_height(int level, int point) const
 		{
 			assert(level >= 0 && level < m_margin_point_heights.size());
-			assert(point >= 0 && point < m_margin_point_heights[level].size());
+			assert(point >= 0 && point <= m_adventure_map.get_size());
 			return m_margin_point_heights[level][point].bottom;
 		}
 		int get_top_margin_column_height(int level, int column) const
 		{
-			int left_height = get_top_margin_point_height(level, column);
-			int right_height = get_top_margin_point_height(level, column + 1);
+			assert(level >= 0 && level < m_margin_point_heights.size());
+			assert(column >= 0 && column < m_adventure_map.get_size());
+
+			std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
+			int                                            left_height = point_heights[column].top;
+			int                                            right_height = point_heights[column + 1].top;
 
 			return left_height > right_height ? left_height : right_height;
 		}
 		int get_top_margin_point_height(int level, int point) const
 		{
 			assert(level >= 0 && level < m_margin_point_heights.size());
-			assert(point >= 0 && point < m_margin_point_heights[level].size());
+			assert(point >= 0 && point <= m_adventure_map.get_size());
 			return m_margin_point_heights[level][point].top;
 		}
 		t_abstract_adventure_map const& get_map() const
@@ -364,6 +372,8 @@ namespace map_renderer_details
 
 	int t_internal_map_data::remove_map_renderer(t_map_renderer* map_renderer)
 	{
+		assert(map_renderer != 0);
+		assert(m_map_renderers.find(map_renderer) != m_map_renderers.end());
 		m_map_renderers.erase(map_renderer);
 		return m_map_renderers.size();
 	}
@@ -606,6 +616,8 @@ namespace
 	void bit_blt(t_abstract_bitmap<t_pixel>& dest, t_screen_point dest_point, t_abstract_bitmap<t_pixel> const& source,
 	             t_screen_point source_point, t_screen_point size)
 	{
+		assert(&dest != &source);
+
 		clip(t_screen_point(dest.get_width(), dest.get_height()), t_screen_point(source.get_width(), source.get_height()), dest_point,
 		     source_point, size);
 		if (size.x <= 0 || size.y <= 0)
@@ -1240,18 +1252,20 @@ namespace
 				return;
 			}
 
-			std::vector<t_shroud_transition>::const_iterator transition = transitions.begin();
-			unsigned char            transition_alpha = get_visibility_alpha(transition->get_visibility());
-			t_transition_mask const& mask = g_transition_masks[transition->get_mask_set()][transition->get_id()];
+			std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
+			t_shroud_transition const& transition = *iterator;
+			unsigned char              transition_alpha = get_visibility_alpha(transition.get_visibility());
+			t_transition_mask const&   mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
 
 			fill_adventure_tile_alpha_mask(transition_alpha, alpha, dest, pos, clip_rect, heights, mask);
 
 			std::vector<t_shroud_transition>::const_iterator end = transitions.end();
 
-			for (++transition; transition != end; ++transition)
+			for (++iterator; iterator != end; ++iterator)
 			{
-				unsigned char            transition_alpha = get_visibility_alpha(transition->get_visibility());
-				t_transition_mask const& mask = g_transition_masks[transition->get_mask_set()][transition->get_id()];
+				t_shroud_transition const& transition = *iterator;
+				unsigned char              transition_alpha = get_visibility_alpha(transition.get_visibility());
+				t_transition_mask const&   mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
 
 				compose_adventure_tile_alpha_mask(transition_alpha, dest, pos, clip_rect, heights, mask);
 			}
@@ -2062,7 +2076,7 @@ void t_map_renderer::t_impl::dirty(t_screen_rect const& rect)
 
 	static std::vector<t_screen_rect> rects(1);
 
-	rects[0] = rect;
+	rects.front() = rect;
 	m_map_renderer.on_rects_dirtied(rects);
 }
 
@@ -3929,10 +3943,14 @@ int t_internal_map_data::get_bottom_margin_height(int level, int x) const
 	std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
 	int                                            left_height = point_heights[column].bottom;
 	int                                            right_height = point_heights[column + 1].bottom;
+	int                                            result = 0;
 
 	if (left_height >= right_height)
-		return (right_height - left_height) * offset / (k_adventure_tile_width / 2) + left_height;
-	return (left_height - right_height) * (k_adventure_tile_width / 2 - 1 - offset) / (k_adventure_tile_width / 2) + right_height;
+		result = (right_height - left_height) * offset / (k_adventure_tile_width / 2) + left_height;
+	else
+		result = (left_height - right_height) * (k_adventure_tile_width / 2 - 1 - offset) / (k_adventure_tile_width / 2)
+		         + right_height;
+	return result;
 }
 
 int t_internal_map_data::get_top_margin_height(int level, int x) const
@@ -3945,10 +3963,14 @@ int t_internal_map_data::get_top_margin_height(int level, int x) const
 	std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
 	int                                            left_height = point_heights[column].top;
 	int                                            right_height = point_heights[column + 1].top;
+	int                                            result = 0;
 
 	if (left_height <= right_height)
-		return (right_height - left_height) * offset / (k_adventure_tile_width / 2) + left_height;
-	return (left_height - right_height) * (k_adventure_tile_width / 2 - 1 - offset) / (k_adventure_tile_width / 2) + right_height;
+		result = (right_height - left_height) * offset / (k_adventure_tile_width / 2) + left_height;
+	else
+		result = (left_height - right_height) * (k_adventure_tile_width / 2 - 1 - offset) / (k_adventure_tile_width / 2)
+		         + right_height;
+	return result;
 }
 
 VA(0x00783c60, 0x1eb)
@@ -4432,8 +4454,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		return;
 	}
 
-	t_screen_point old_pos = impl->m_view_pos;
-	t_screen_point old_size = impl->m_view_size;
+	t_screen_point old_pos(impl->m_view_pos);
+	t_screen_point old_size(impl->m_view_size);
 
 	impl->m_view_pos = pos;
 	impl->m_view_size = size;
@@ -4757,7 +4779,7 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 	// From here on tile after tile below, until the point lies above the lower edge.
 	if (point.x >= tile_pos.x)
 	{
-		x = tile_pos.x - point.x + half_width - 1;
+		x = k_adventure_tile_width / 2 - 1 - point.x + tile_pos.x;
 		vertex_point.column++;
 	}
 	else

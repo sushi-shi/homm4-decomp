@@ -23,7 +23,6 @@
 #include "va.h"
 
 // How much of the enemy army belongs to the town, from 0 to 1.
-static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defender, t_town_type alignment);
 
 VA(0x006143d0, 0x1fc)
 bool t_combat_spell_single_target::begin_casting()
@@ -3735,23 +3734,6 @@ t_combat_spell* t_ward_factory::create(t_battlefield& battlefield, t_spell spell
 	return new t_spell_ward(battlefield, spell, m_alignment);
 }
 
-VA(0x0061f990, 0xfe)
-double t_spell_ward::ai_weight(t_combat_creature const& target) const
-{
-	if (target.belongs_to_defender() != m_caster->get_controller())
-		return 0.0;
-	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
-		return 0.0;
-	if (get_approximate_lifespan(m_battlefield, target) < 2)
-		return 0.0;
-
-	double value = target.get_defense_increase_ai_value(0.5, true) + target.get_defense_increase_ai_value(0.5, false);
-
-	value *= get_enemy_alignment_ratio(m_battlefield, target.belongs_to_defender(), m_alignment);
-	value += get_spell_protection(target);
-	return value;
-}
-
 VA(0x0061fa90, 0xed)
 static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defender, t_town_type alignment)
 {
@@ -3779,6 +3761,23 @@ static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defende
 	if (total > 0.0)
 		return matching / total;
 	return 0.0;
+}
+
+VA(0x0061f990, 0xfe)
+double t_spell_ward::ai_weight(t_combat_creature const& target) const
+{
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double value = target.get_defense_increase_ai_value(0.5, true) + target.get_defense_increase_ai_value(0.5, false);
+
+	value *= get_enemy_alignment_ratio(m_battlefield, target.belongs_to_defender(), m_alignment);
+	value += get_spell_protection(target);
+	return value;
 }
 
 VA(0x0061fb80, 0xd7)

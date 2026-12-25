@@ -330,6 +330,9 @@ bool t_area_spell::can_cast(t_screen_point const& point) const
 	return can_cast(position);
 }
 
+// Retail bug: nothing asks whose creature it is. So one with Magic Mirror throws the spell of its
+// own hero back at the hero. The spells with a single target ask
+// (t_combat_spell_single_target::cast_and_mirror).
 VA(0x00717470, 0x211)
 void t_area_spell::execute(t_combat_creature& target)
 {
@@ -403,6 +406,7 @@ void t_area_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature> target,
 	m_battlefield.set_spell(this);
 	cast(target, position, power, true);
 }
+
 // Dead in retail (never called).
 double t_area_spell::get_square_value(t_map_point_2d const& position) const
 {
@@ -708,6 +712,8 @@ void t_armageddon::initiate_remote_casting()
 	net_send_spell(t_combat_target_list());
 }
 
+// Retail bug: pay_cost() is missing, which every other spell calls here. So Armageddon costs no
+// spell points.
 VA(0x00718d60, 0x162)
 void t_armageddon::execute(t_combat_creature& target)
 {

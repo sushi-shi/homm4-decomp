@@ -45,6 +45,7 @@ inline bool operator==(t_level_map_point_2d const& left, t_level_map_point_2d co
 	return static_cast<t_map_point_2d const&>(left) == right && left.level == right.level;
 }
 
+// Dead in retail (never used): the debug build uses it in an assertion of t_hero::preplacement().
 inline bool operator!=(t_level_map_point_2d const& left, t_level_map_point_2d const& right)
 {
 	return !(left == right);

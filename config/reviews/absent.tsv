@@ -137,7 +137,6 @@ combat_ai	?no_heroes@@YA_NAAVt_battlefield@@_N@Z	not determinable		Size and call
 combat_creature	?clear_spells@t_combat_creature@@AAEXW4t_town_type@@ABVt_combat_action_message@@@Z	not determinable		Size and calls do not settle the body.
 combat_creature	?get_basic_damage_multiplier@@YANABVt_combat_creature@@_N@Z	not determinable		Size and calls do not settle the body.
 combat_creature	?increase_permanent_death_count@t_combat_creature@@AAEXH@Z	not determinable		No calls and 0x4f bytes more than an addition: a limit that is not known.
-combat_header_table	?get_date_string@t_combat_header_table@@QBEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		Size and calls do not settle the body.
 combat_object_visitor	??1t_combat_object_visitor@@UAE@XZ	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
 combat_object_visitor	?visit@t_combat_object_visitor@@UAEXAAVt_combat_actor@@@Z	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
 combat_object_visitor	?visit@t_combat_object_visitor@@UAEXAAVt_stationary_combat_object@@@Z	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
@@ -178,10 +177,6 @@ dialog_full_army	?close_click@t_dialog_full_army@@IAEXPAVt_button@@@Z	moved	dial
 dialog_full_army	?create_full_army_window@t_dialog_full_army@@IAEXXZ	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
 dialog_full_army	?init_dialog@t_dialog_full_army@@QAEXAAVt_creature_array@@0@Z	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
 dialog_options_base	?create_text@t_dialog_options_base@@IAEXPBDV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		Size and calls do not settle the body.
-dialog_resurrect	??0t_dialog_resurrect@@QAE@PAVt_window@@AAV?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@PAVt_player@@@Z	not determinable		Complete's link order still has the unit, but no code of it.
-dialog_resurrect	?buy_clicked@t_dialog_resurrect@@IAEXPAVt_button@@@Z	not determinable		Complete's link order still has the unit, but no code of it.
-dialog_resurrect	?close_clicked@t_dialog_resurrect@@IAEXPAVt_button@@@Z	not determinable		Complete's link order still has the unit, but no code of it.
-dialog_resurrect	?selection_change@t_dialog_resurrect@@IAEXPAVt_creature_select_window@@PAVt_creature_stack@@@Z	not determinable		Complete's link order still has the unit, but no code of it.
 dib_section	?construct_dib_section@@YAXHHIAAPAUHBITMAP__@@AAPAXAAH@Z	not determinable		The end agrees with 2002, 0x28 bytes of the header part are not explained.
 diff	??0t_diff@@QAE@XZ	not determinable		Complete's link order still has the unit, but no code of it.
 diff	??1t_diff@@UAE@XZ	not determinable		Complete's link order still has the unit, but no code of it.

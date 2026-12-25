@@ -2,6 +2,10 @@
 
 #include "new_map_dialog.h"
 
+// Evidence: the debug build has three numbers more in front of k_tile_size, as many as sound.h has
+// statics, so it stands in front of the others. What used it here is lost.
+#include "sound.h"
+
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "blend_window.h"

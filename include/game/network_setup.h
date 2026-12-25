@@ -22,6 +22,7 @@
 #include "screen_point.h"
 #include "screen_rect.h"
 #include "toggle_button.h"
+#include "town_type_set.h"
 #include "window.h"
 
 class t_bitmap_group_window;
@@ -64,7 +65,7 @@ public:
 		bool read(std::streambuf& stream);
 		void reset();
 		void select_alignment(int index);
-		void set_alignments(std::bitset<6> alignments);
+		void set_alignments(t_town_type_set alignments);
 		void set_can_be_human(bool can_be_human);
 		void set_color(t_player_color color);
 		void set_human_button_locked(bool locked);

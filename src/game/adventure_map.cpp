@@ -3179,7 +3179,7 @@ void t_adventure_map::choose_next_month_creature()
 
 	std::fill(creature_counts.begin(), creature_counts.end(), 0);
 
-	int group = 0;
+	int value = 0;
 
 	t_static_vector<int, k_group_count> group_experience;
 
@@ -3254,14 +3254,14 @@ void t_adventure_map::choose_next_month_creature()
 	std::list<t_creature_type> creatures;
 	int                        total = 0;
 
-	for (group = 0; group < k_group_count; group++)
+	for (int group = 0; group < k_group_count; group++)
 	{
 		if (possible_groups[group])
 			total += group_experience[group];
 	}
 	if (total > 0)
 	{
-		int value = random(total);
+		value = random(total);
 
 		for (group = 0; group < group_experience.size(); group++)
 		{

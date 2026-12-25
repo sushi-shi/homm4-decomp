@@ -1,4 +1,3 @@
-// A small part of the mini map in a frame.
 #include "precompiled.h"
 
 #include "micro_map_window.h"

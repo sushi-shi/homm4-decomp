@@ -597,7 +597,7 @@ void t_new_map_options_dialog::create_controls()
 	t_help_block const&     help_block = get_help_block("file_open");
 	t_counted_ptr<t_window> window; // Dead in retail (never used): the game constructs it
 	t_screen_rect           rect;
-	t_screen_point          point;
+	t_screen_point          point; // stays at 0, 0
 	t_text_window*          text_window;
 	t_bitmap_layer const*   layer;
 	t_window*               player_box; // the parent keeps it

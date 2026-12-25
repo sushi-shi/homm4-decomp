@@ -4866,6 +4866,8 @@ void t_adventure_frame::net_connection_lost()
 	}
 }
 
+// Evidence: the search tests in two steps. With `&&` the function is exact as well, but the compiler of the Chinese edition gives
+// 94.89; with two ifs, or with `continue` for the computer, it is exact with both.
 VA(0x004c23e0, 0x6a8)
 void t_adventure_frame::net_drop_player(unsigned long player_id)
 {
@@ -4877,10 +4879,13 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 
 	for (i = 0; i < count; i++)
 	{
-		if (!players[i]->is_computer() && players[i]->get_network_id() == player_id)
+		if (!players[i]->is_computer())
 		{
-			found = true;
-			break;
+			if (players[i]->get_network_id() == player_id)
+			{
+				found = true;
+				break;
+			}
 		}
 	}
 	if (!found)

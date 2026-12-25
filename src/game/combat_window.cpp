@@ -680,12 +680,12 @@ void t_combat_window::initialize()
 	{
 		m_is_message_processor = true;
 		get_network_manager()->add_message_processor(this);
-		if (defender != 0 && !defender->is_local())
+		if (defender && !defender->is_local())
 		{
 			m_remote_opponent_player_id = defender->get_network_id();
 			m_is_network_game = !defender->is_computer();
 		}
-		else if (attacker != 0 && !attacker->is_local())
+		else if (attacker && !attacker->is_local())
 		{
 			m_remote_opponent_player_id = attacker->get_network_id();
 			m_is_network_game = !attacker->is_computer();
@@ -721,11 +721,12 @@ void t_combat_window::initialize()
 	m_ready_creature = 0;
 
 	t_window*             background;
+	t_window*             border; // Dead in retail (never read)
 	t_bitmap_layer const* layer = m_layout->find("background");
 
 	background = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_layout->find("border");
-	new t_bitmap_layer_window(layer, point, this, true);
+	border = new t_bitmap_layer_window(layer, point, this, true);
 	create_buttons(background);
 	create_displays(background);
 	init(rect);

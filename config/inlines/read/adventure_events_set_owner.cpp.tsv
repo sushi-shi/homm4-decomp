@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adventure_event_set_owner::execute_event(t_adventure_map *, const t_saved_game_header &)	04b12e7ee6e4	h4-combatwin	read beside 2002, no difference
+t_adventure_event_set_owner::read(std::streambuf &, int)	d449c54ce144	h4-combatwin	read beside 2002, no difference
+t_adventure_event_set_owner::set_owner(t_adventure_object *, int)	fec6e0c7c29c	h4-combatwin	the army first, return without an object; as long as 2002
+t_adventure_event_set_owner::t_adventure_event_set_owner()	b7136484743b	h4-combatwin	read beside 2002, no difference
+t_adventure_event_set_owner::t_adventure_event_set_owner(t_army *, int)	6da640f12142	h4-combatwin	of an army: 7 bytes more in front of get_global_id in 2002, undecided
+t_adventure_event_set_owner::t_adventure_event_set_owner(t_owned_adv_object *, int)	23c8495bd532	h4-combatwin	read beside 2002, no difference
+t_adventure_event_set_owner::undo_event(t_adventure_map *, const t_saved_game_header &)	7340defc2f4b	h4-combatwin	read beside 2002, no difference
+t_adventure_event_set_owner::write(std::streambuf &)	d9d62421b8ef	h4-combatwin	read beside 2002, no difference

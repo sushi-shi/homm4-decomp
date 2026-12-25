@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+clear_music_cache()	c7261f00cca1	h4-combatwin	read beside 2002, no difference
+get_music_playing()	8cdfe60726d7	h4-combatwin	read beside 2002, no difference
+get_music_playing_pointer()	dcd3167696e1	h4-combatwin	read beside 2002, no difference
+get_music_volume()	cb38547d59f7	h4-combatwin	read beside 2002, no difference
+play_music(const t_sound_cache &)	9c6813923500	h4-combatwin	read beside 2002, no difference
+set_music(t_terrain_type)	272ca4377667	h4-combatwin	read beside 2002, no difference
+set_music_volume(int)	d6ef090c4cc0	h4-combatwin	play gets g_music_volume; as long as 2002
+stop_music()	b46491ef485f	h4-combatwin	read beside 2002, no difference

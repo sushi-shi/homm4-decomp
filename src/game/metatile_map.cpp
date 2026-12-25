@@ -428,6 +428,7 @@ t_metatile_map::t_tile_info::t_tile_info(t_tile_info const& other)
 {
 	if (m_metatile_point_count > 0)
 	{
+		assert(other.m_metatile_points.get() != 0);
 		m_metatile_points.reset(new t_point[m_metatile_point_count]);
 		std::copy(other.m_metatile_points.get(), other.m_metatile_points.get() + m_metatile_point_count,
 		          m_metatile_points.get());

@@ -398,7 +398,7 @@ public:
 
 	void cancel(); // by a key or by the mouse
 	void end(t_window* window);
-	t_screen_point const& get_bink_pos() const
+	t_screen_point const& get_bink_pos()
 	{
 		return m_origin;
 	}
@@ -2274,7 +2274,8 @@ void t_adventure_frame::start_human_turn()
 		refresh_path();
 		if (m_map->get_day() != 0 && m_map->get_day() % 28 == 0)
 		{
-			std::string text = replace_keywords(k_text_new_month, "%creature", get_traits(m_map->get_month_creature()).name);
+			std::string text
+				= replace_keywords(k_text_new_month, "%creature", get_traits(m_map->get_previous_month_creature()).name);
 
 			ok_dialog(text, true, k_text_new_month_title);
 		}

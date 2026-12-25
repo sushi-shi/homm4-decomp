@@ -101,7 +101,7 @@ void t_micro_map_window::set_renderer(t_micro_map_renderer* new_renderer)
 {
 	t_counted_ptr<t_micro_map_renderer> renderer = new_renderer;
 
-	if (renderer == m_renderer)
+	if (new_renderer == m_renderer)
 		return;
 	if (m_renderer != 0)
 		m_renderer->m_window = 0;

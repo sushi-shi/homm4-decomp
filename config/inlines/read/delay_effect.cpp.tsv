@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_delay_effect::operator()(t_window *)	b8647c136ca7	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_delay_effect::t_delay_effect(t_delayed_effect *)	ef394e74233c	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

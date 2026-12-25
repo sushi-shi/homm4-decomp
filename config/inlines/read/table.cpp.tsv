@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_table::get_column_count() const	faad26ad5c20	h4-spells	read whole; every call lies where 2002 has it
+t_table::read(std::streambuf &)	40329a76c970	h4-spells	read whole; every call lies where 2002 has it
+t_table::write(std::streambuf &) const	bca34332fd02	h4-spells	read whole; every call lies where 2002 has it

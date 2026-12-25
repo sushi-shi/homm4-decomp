@@ -3,6 +3,8 @@
 
 #include "obelisk_data.h"
 
+#include <limits>
+
 #include "default_obelisk_rewards.h"
 #include "obelisk_reward.h"
 #include "streambuf_operators.h"
@@ -23,7 +25,7 @@ t_obelisk_data::t_obelisk_data()
 
 void t_obelisk_data::clear_needed_count()
 {
-	m_needed_count = 65535;
+	m_needed_count = std::numeric_limits<unsigned short>::max();
 }
 
 VA(0x007c60a0, 0x29a)

@@ -11,6 +11,9 @@
 DATA(0x00aa7098)
 bool t_combat_object_model_root::m_combat_has_changed;
 
+// Dead in retail (never read).
+DATA(0x009829a0)
+char const t_resource_traits<t_combat_object_model_base>::prefix[] = "combat_object";
 DATA(0x009829b0)
 char const t_resource_traits<t_combat_object_model_24>::prefix[] = "combat_object";
 DATA(0x009829c0)

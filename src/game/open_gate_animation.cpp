@@ -18,6 +18,6 @@ t_open_gate_animation::t_open_gate_animation(t_combat_creature& creature, t_comb
 VA(0x007c8e10, 0x3b)
 void t_open_gate_animation::operator()()
 {
-	m_battlefield.begin_move(m_creature, m_path, m_destination, m_handler, m_message);
+	m_battlefield.begin_move(m_creature, m_path, m_destination, m_handler, get_action_message());
 	animation_ended();
 }

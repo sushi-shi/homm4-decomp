@@ -2136,7 +2136,8 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	int length = sqrt(delta.row + delta.column) + 0.5;
 
 	length -= get_footprint_size() << 3;
-	length += 8 - (object.get_footprint_size() << 3);
+	length -= object.get_footprint_size() << 3;
+	length += 8;
 	return length >> 4;
 }
 
@@ -2911,7 +2912,11 @@ int t_combat_creature::get_edge_subcell_distance(t_map_point_2d const& position)
 	t_map_point_2d delta;
 
 	delta = position - get_footprint_center();
-	return int(sqrt(double(delta.row * delta.row + delta.column * delta.column)) + 0.5) - (get_footprint_size() << 3);
+
+	int length = sqrt(delta.row * delta.row + delta.column * delta.column) + 0.5;
+
+	length -= get_footprint_size() << 3;
+	return length;
 }
 
 VA(0x005f45b0, 0x53)

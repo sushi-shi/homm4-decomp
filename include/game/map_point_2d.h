@@ -157,7 +157,7 @@ inline int distance_squared(t_map_point_2d const& distance)
 
 inline double distance(t_map_point_2d const& offset)
 {
-	return sqrt(double(distance_squared(offset)));
+	return sqrt(double(offset.row * offset.row + offset.column * offset.column));
 }
 
 inline int sign_of(int value)

@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adv_actor_model_definition::get_flag_offset() const	26455b483092	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_adv_actor_model_definition::set_flag_offset(const t_screen_point &)	f140dbe7e6d6	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_adv_actor_model_definition::t_adv_actor_model_definition()	534e6f5c3f66	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

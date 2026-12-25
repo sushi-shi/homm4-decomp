@@ -156,7 +156,7 @@ void t_combat_actor_display::on_idle()
 		set_action(k_combat_actor_action_postwalk);
 		return;
 	}
-	switch (random(10))
+	switch (random(0, 9))
 	{
 	case 0:
 		action = k_combat_actor_action_block;

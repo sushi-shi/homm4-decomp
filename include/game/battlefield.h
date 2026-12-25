@@ -741,8 +741,8 @@ protected:
 	int                                               m_morale_changes[2];
 	t_counted_ptr<t_combat_area_shader>               m_area_shader;
 	t_timed_callback                                  m_shading_callback;
-	long                                              m_next_battlefield_id;
-	long                                              m_next_stationary_object_id;
+	unsigned long                                     m_next_battlefield_id;
+	unsigned long                                     m_next_stationary_object_id;
 	t_bitmap_cursor                                   m_normal_cursor;
 	std::list<t_counted_ptr<t_abstract_combat_object> > m_objects; // those with a smaller depth stand behind
 	int                                               m_initial_hits[2];

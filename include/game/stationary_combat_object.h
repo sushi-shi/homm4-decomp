@@ -64,7 +64,7 @@ public:
 
 	bool            can_be_destroyed() const;
 	t_obstacle_type get_obstacle_type() const;
-	unsigned long get_id() const
+	long get_id() const
 	{
 		return m_id;
 	}

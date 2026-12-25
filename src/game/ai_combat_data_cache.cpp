@@ -999,8 +999,8 @@ static void mark_melee_ranges(t_battlefield& battlefield, t_isometric_map<double
 			{
 				if (data->is_attack_only)
 					*cell += value;
-				data++;
 				cell++;
+				data++;
 			}
 		}
 	}

@@ -290,7 +290,7 @@ fn ground(writer: &mut Writer<'_>) -> Done {
                 };
                 // Its first texture; no road, no rock, and no rock beside it.
                 writer.put(&[terrain as u8, 0, 0, 0, 0])?;
-                // Red sees everything above the ground all the time.
+                // At the start red sees everything above the ground.
                 let red = if level == 0 { 2 << (3 * RED) } else { 0 };
                 writer.u32(2 << 18 | red)?;
                 writer.put(&[0, 0])?;

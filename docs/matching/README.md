@@ -192,7 +192,8 @@ The command adds a word where the length of a difference fits such a cause:
 |---|---|
 | `the signature` | 2002 has the callee with other parameters: a push more or less, 1 to 7 bytes |
 | `the class` | the class was smaller there: 3 bytes for each offset of a member or a virtual function from 0x80 on |
-| `the frame` | the function had fewer or smaller locals, or others lie near EBP: 3 bytes for each mention |
+| `the frame` | the function had fewer or smaller locals, or others lie near EBP: 3 bytes for each mention. In front of the first call: [the prologue](#forms-of-2002) with another number of locals |
+| `the constant` | in front of the first call: one local more that is set to a number |
 | `the registers` | 1 or 2 bytes behind an earlier difference |
 
 ```
@@ -299,47 +300,81 @@ line.
 the code looks the same either way (only [the choice among equal functions](#what-the-choice-among-equal-functions-says) does not).
 It only says that we cannot write the body without guessing, and a guessed body does not go into the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
 
-## How far the reading beside the debug build has come
+## Forms of 2002
 
-1,355 functions of the source do not have the size and the call distances that the debug build has. All that the debug build has too
-have been read, and the ledger `config/inlines/read` has a note for each: a change of Complete, a variable at another place of the
-frame, or a difference that nobody could explain. At the end of 25 December 2026:
+A function that is exact in Complete and differs from the debug build of 2002 has a form that the developers did not write, or
+Complete changed it. [The page of open forms](../todos/debug-forms.md) says for each unit how many functions are equal, changed by
+Complete, and open, and for each open one what was compiled already. Read it before you try a form:
 
-| How the note came about | Functions |
-|:---|---:|
-| by trial | 1,097 |
-| only read | 15 |
-| the body is another one in Complete | 6 |
-| one local more that nothing reads, not compiled | 14 |
-| Complete wrote the part anew, only the cause is known | 18 |
-| the difference is not explained | 173 |
-| the debug build does not have the function | 32 |
+```sh
+homm4 debug-map --open sound                    # what is left in a unit, with the last note of each function
+homm4 debug-map --open                          # the number of open functions of each unit
+homm4 debug-map --write-readme                  # the page again, after notes or sources have changed
+```
 
-"By trial" means: a copy of the source without what the note names was compiled without optimization. Then either the size and all
-distances agreed with the debug build, or the note says how many bytes were left and where. The debug build gives sizes and distances,
-not the names of the called functions. So a trial shows that the note is enough to explain the difference. It does not show that the
-source of 2002 read like this.
+**The note.** Whoever looks at an open function leaves a note, also when nothing came out. The newest part stands first:
 
-The local that nothing reads shows as 3 bytes in the prologue or 7 where it is set; its name and its use are lost. In the 18 the
-whole part is another one: Complete wrote the network game, the retreat and two functions of the sound anew. The order of the
-calls shows that, but single bytes and calls of the old part have no name, and nothing of it belongs into the source.
+```sh
+homm4 sema inlines --read --again --note 'tried 2026-12-25: two locals more (+6), the loop from the back (one call too many);
+untried: the point as a temporary in the call' 't_x::f(int)'
+```
 
-Of the 173 unexplained ones 64 have been compiled in part, and their notes say what is left and what has been ruled out.
+| The newest part of the note | State |
+|---|---|
+| `tried DATE: without the question for the expansion: equal` | changed by Complete. A copy without the change was compiled and has the size and the calls of 2002 |
+| `tried DATE: ...; untried: ...`, or words without a trial | open, with an idea that nobody compiled |
+| `tried DATE: ...` | open, and no idea is left |
+| `not looked at`, `-`, or no note | open, and nobody looked |
 
-"Only read" means that nobody has compiled it. Do not add these numbers up as "explained". Earlier that day 50 of
-the notes were drawn by chance and compiled again by somebody who had written none of them:
+An idea without a trial is the most valuable line. "Only read" is no answer: of 25 notes that were only read, 4 were wrong and 4
+incomplete when somebody else compiled them; of 25 by trial, 1 and 4. A trial shows that the note is enough to explain the
+difference. It does not show that the source of 2002 read like this.
 
-| | complete | incomplete | wrong |
-|:---|---:|---:|---:|
-| 25 by trial | 20 | 4 | 1 |
-| 25 only read | 17 | 4 | 4 |
+**What can be wrong at all.** The last word of a row, "unchanged in", names the older programs that have Complete's code of the
+function (`config/retail/older-versions.tsv`). The source of the debug build is that of the 1.x versions. So a function that stands
+in 1.1 of July 2002 and in Complete with one code had one text in between, and its difference is ours to find. If only 2.2 has it,
+the change can have come with the add-on. "No address" means that Complete copies the function into every caller. Then several forms
+can be equal to 2002, and the callers decide between them: compile the whole unit.
 
-The 13 bad ones have been corrected. A wrong note had the right kind of difference as a rule and a wrong detail, such as a wrong
-number of members that are destroyed. As the sample is small, it only says roughly that one note of three or four that were only
-read is not quite right, and one of five by trial.
+**Four witnesses.** The size and the calls are not all that the map says.
 
-That is why nearly all of the 604 notes that had no trial then have been compiled since. In a share of 168 of them 103 notes were complete, 54 had to be
-corrected and 11 stay open.
+| Witness | What it decides | Command |
+|---|---|---|
+| the bytes between two calls | statements, locals, types, the order of two calls | `homm4 sema shape FUNCTION` |
+| the bytes in front of the first call | the number of locals, see below | the same; it says `the frame` or `the constant` |
+| the real constants | `x / 200.0f` or `x * 0.005f`. The release has a product for both, and both have one length in the debug build. But 2002 lists each number under the first object that needs it, so no object in front of that one has it | `homm4 debug-map --cause constant` |
+| the texts of inline functions | the words of an assertion, and which header holds it | `homm4 debug-map --cause string`, `--text` |
+
+And two judges for a form that is equal to 2002: Complete's code, and the Traditional Chinese program, which another compiler made from
+the same source (`homm4 second-target`).
+
+**The prologue.** It reserves the frame and fills it with 0xcc. Measured on our own debug objects:
+
+| Dwords of the frame | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 and more |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Bytes | 8 | 17 | 24 | 20 | 23 | 26 | 29 | 32 | 35 | 21, or 19 without a `this`; 6 more from 32 dwords on |
+
+A fourth dword makes the function 4 bytes shorter, and from the tenth on another local does not show there. So "3 bytes more in front
+of the first call" is a local that nothing reads if our frame has 4 to 8 dwords. With 3 dwords it cannot be one. There it is a
+constant, `int const k = 5;`, which takes 7 bytes and a dword: `compute_edge_light` had been noted as "one local more" and was equal
+with `int const k_light_range = k_maximum_light - k_minimum_light;`.
+
+**Forms that worked.** Each was found at a function that is now equal to 2002 and exact in Complete:
+
+| What differs | The form of 2002 | Found at |
+|---|---|---|
+| 6 bytes for each product of real numbers | several factors, `x * 1500.0f * 0.9f`. The release folds them into one | `t_adv_treasure_chest::ai_value` |
+| the calls of an expression with real numbers have another order | one expression in place of two statements. The optimizer calls the functions in another order than `/Od` | `t_lighthouse::ai_value` |
+| 7 bytes and a dword of the frame, no call | `int const k = 5;` in the function | `t_freeze_animation::on_idle` |
+| 2 bytes at a call without arguments | the object is a global one | `operator()` of `keyword_replacer` |
+| calls that leave no code in the release | a loop of assertions over a global object | the same |
+| 3 or 6 bytes in front of the first call, the rest is equal | a second variable where ours changes the first in its place | `get_depth` |
+| some bytes between a constructor and the call that takes the object | the object is a temporary in the call, `f(a, b, t_x(new t_y))` | constructor of `t_abstract_town` |
+| two distances of the same length at different calls | two declarations change places. Compare what stands at one distance, not what has one name | `t_minor_type_strings::get_string` |
+| several forms are equal | the caller that has a copy of the function decides | `number_needs_decimal` |
+
+If only the name of a constant differs in Complete after such a change, look into `config/retail/names.tsv`: we named the constant after
+our spelling, and the name is ours to change (`homm4 delink --unit` after it).
 
 ## The flags
 

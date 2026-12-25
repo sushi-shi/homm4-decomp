@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_owned_adv_object::get_owner_number() const	aeb71bab7162	names1	equal to 2002
+t_owned_adv_object::set_player_color(t_player_color)	c12ffb9adbfe	names1	equal to 2002
+t_owned_adv_object::t_owned_adv_object(const std::string &)	fd6b09ff06cf	names1	equal to 2002

@@ -1,0 +1,24 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_gate_sound_set::play(t_town_type) const	c9db04fa22af	names1	equal to 2002
+-::t_gate_sound_set::t_gate_sound_set(const std::string &)	10a9ddb10b38	names1	equal to 2002
+get_gate_cache(t_town_type, t_town_image_level, int, double)	692e75126f95	names1	equal to 2002
+t_castle_gate::apply_damage(t_battlefield &, bool)	550424184a28	names1	equal to 2002
+t_castle_gate::belongs_to(bool) const	bae4695ca920	names1	equal to 2002
+t_castle_gate::change_model(const t_combat_object_model_cache &)	7fc91060b1f0	names1	equal to 2002
+t_castle_gate::controlled_by(bool) const	bae4695ca920	names1	equal to 2002
+t_castle_gate::flinch(const t_combat_creature &, const t_combat_action_message &)	7a34064ee919	names1	equal to 2002
+t_castle_gate::get_object_name() const	5837a25523ae	names1	equal to 2002
+t_castle_gate::get_object_type() const	8d523b9e9bda	names1	equal to 2002
+t_castle_gate::get_open_rect() const	28c705c4d04b	names1	equal to 2002
+t_castle_gate::is_gate() const	11664b9bcd20	names1	equal to 2002
+t_castle_gate::is_open() const	eccb3caced90	names1	equal to 2002
+t_castle_gate::on_idle()	b62e4a84e032	names1	equal to 2002
+t_castle_gate::place(t_battlefield &, const t_map_point_2d &)	8b0f96f893ad	names1	equal to 2002
+t_castle_gate::read(t_combat_reader &)	d9a77203e5b7	names1	equal to 2002
+t_castle_gate::remove(t_battlefield &)	6649cc5bee74	names1	equal to 2002
+t_castle_gate::start_animation(t_battlefield &, t_gate_animation, t_handler)	2291f7599a04	names1	equal to 2002
+t_castle_gate::t_castle_gate(t_battlefield &)	da39986795ae	names1	equal to 2002; 2002 took the town, Complete the cache of models and the town type, and asks get_castle_level; read, nothing written out
+t_castle_gate::t_castle_gate(t_battlefield &, const t_combat_object_model_cache &, t_town_type)	5da1ac9202de	names1	2002 took the town, Complete the cache of models and the town type, and asks get_castle_level; read, nothing written out
+t_castle_gate::write(t_combat_writer &) const	b10033be61e6	names1	equal to 2002
+t_castle_gate::~t_castle_gate()	b4f911769096	names1	equal to 2002

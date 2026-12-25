@@ -263,7 +263,7 @@ void t_network_manager::receive(unsigned long player_id, void* data, unsigned lo
 		           size - 1);
 		if (g_network_log_enabled)
 		{
-			g_network_receive_log << format_string("Receiving unfragmented msg *%d* : (%d)-%d\n", get_time(), player_id,
+			g_network_receive_log << format_string("Receiving unfragmented msg *%d* : (%d) - %d\n", get_time(), player_id,
 			                                       size - 1).c_str();
 			g_network_receive_log.flush();
 		}
@@ -303,7 +303,7 @@ void t_network_manager::receive(unsigned long player_id, void* data, unsigned lo
 		partial_message.buffer->sputn(static_cast<char const*>(data), count);
 		if (g_network_log_enabled)
 		{
-			g_network_receive_log << format_string("Received bytes *%d*: (%d)-%d %d\n", get_time() / 100, player_id, count,
+			g_network_receive_log << format_string("Received bytes *%d*: (%d) - %d %d\n", get_time() / 100, player_id, count,
 			                                       partial_message.bytes_left).c_str();
 			g_network_receive_log.flush();
 		}

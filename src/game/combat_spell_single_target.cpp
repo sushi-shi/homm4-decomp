@@ -366,10 +366,10 @@ double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 		if (!is_physical(*spell) && target.can_remove(*spell))
 			spells.push_back(*spell);
 	}
-
 	// Retail bug: the spells that end are in the list `spells`, but the value of all active ones is taken.
-	double factor = get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
-	double value = get_cancel_value(m_battlefield, target, active_spells);
+	t_battlefield& spell_battlefield = m_battlefield;
+	double         factor = get_friendly_weighing_factor(spell_battlefield, m_caster->get_controller());
+	double value = get_cancel_value(m_battlefield, target, target.get_active_spells());
 
 	return value + get_spell_protection(target) * factor;
 }
@@ -2543,6 +2543,7 @@ double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_
 	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* enemy = *iterator;
+		t_ranged_result    result;
 
 		if (enemy->get_number() == 0)
 			continue;
@@ -2550,9 +2551,8 @@ double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_
 			continue;
 		if (enemy->is_active(k_spell_sanctuary))
 			continue;
-
-		t_map_point_2d     enemy_position = enemy->get_footprint_center(); // never used, as in t_battlefield::get_range_factor
-		t_ranged_result    result;
+		// Dead in retail (never read): the height.
+		int                height = enemy->get_footprint_center().height >> 4;
 		t_combat_creature* found = battlefield.get_ranged_target(target, enemy->get_footprint_center(), result, false, 0);
 
 		if (result == k_ranged_result_blocked || found != enemy)
@@ -2560,13 +2560,12 @@ double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_
 
 		int effect = creature.get_range_effect(target.get_edge_distance(*enemy), result == k_ranged_result_behind_wall);
 
-		if (is_first || effect < best_effect)
-		{
-			is_first = false;
-			best_effect = effect;
-			if (best_effect == 1)
-				break;
-		}
+		if (!is_first && effect >= best_effect)
+			continue;
+		is_first = false;
+		best_effect = effect;
+		if (best_effect == 1)
+			break;
 	}
 	if (is_first)
 		return 0.0;
@@ -3783,30 +3782,26 @@ double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
 {
 	t_battlefield&          battlefield = m_battlefield;
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
-	int                     losses = cache.get_approximate_losses(target);
 
-	if (losses < 1)
+	if (cache.get_approximate_losses(target) < 1)
 		return 0.0;
 	if (get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-	double damage = target.get_attacks(false) + 1;
-
-	damage *= target.get_offense(false);
-	damage *= target.get_number();
-	damage *= target.get_ai_melee_reduction();
-
-	double value = damage * average * 0.5;
+	double attacks = target.get_attacks(false) + 1;
+	double strength = attacks * target.get_offense(false);
+	double total_strength = strength * target.get_number();
+	double value = total_strength * target.get_ai_melee_reduction() * average * 0.5;
 	double new_value = value * 1.5;
-	double own_value = target.get_ai_value_per_hit() * target.get_number() * target.get_hit_points();
+	double own_value = double(target.get_number()) * target.get_hit_points() * target.get_ai_value_per_hit();
 
 	if (value < own_value)
 		value = own_value;
 	if (new_value < value)
 		return 0.0;
 
-	double                           gain = new_value - value;
+	double                           result = new_value - value;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	double                           total = 0.0;
@@ -3821,13 +3816,13 @@ double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
 		if (creature->belongs_to_defender() == target.belongs_to_defender())
 			continue;
 
-		double creature_value = creature->get_ai_value_per_hit() * creature->get_total_hits(false, k_spell_none);
+		double creature_value = creature->get_total_hits(false, k_spell_none) * creature->get_ai_value_per_hit();
 
 		total += creature_value;
 		if (!creature->has_ability(k_ability_death_protection) && creature->is_living_creature())
 			living += creature_value;
 	}
 	if (total > 0.0)
-		gain = living / total * gain;
-	return gain;
+		result = living / total * result;
+	return result;
 }

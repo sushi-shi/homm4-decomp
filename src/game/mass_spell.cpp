@@ -113,7 +113,7 @@ t_mass_spell_base::t_mass_spell_base(t_battlefield& battlefield, t_spell spell) 
 }
 
 DATA(0x00abe750)
-t_external_string const k_text_no_effect("no_effect.spells");
+t_external_string const k_text_no_effect("spell_no_effect.spells");
 
 VA(0x0078cb00, 0x2a0)
 bool t_mass_spell_base::begin_casting()

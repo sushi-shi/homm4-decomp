@@ -28,7 +28,7 @@
 int const k_frame_count = 7;
 
 DATA(0x00ad0238)
-extern t_external_string const k_text_class_level("class_level.misc");
+extern t_external_string const k_text_class_level("class_level.dialog");
 DATA(0x00ad0220)
 static t_external_string const k_text_title("town_prison_prison_title.misc");
 DATA(0x00ad0208)

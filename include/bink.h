@@ -77,4 +77,6 @@ extern "C"
 	__declspec(dllimport) int __stdcall   BinkWait(BINK* bink); // not 0 while it is too early for the next picture
 }
 
+#define BinkSoundUseDirectSound(lpDS) BinkSetSoundSystem(BinkOpenDirectSound, (unsigned int)lpDS)
+
 #endif

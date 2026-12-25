@@ -112,7 +112,7 @@ int t_abstract_combat_object::get_depth() const
 
 bool t_abstract_combat_object::blocks_movement() const
 {
-	return false;
+	return true;
 }
 
 bool t_abstract_combat_object::is_quicksand() const

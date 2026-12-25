@@ -33,6 +33,8 @@ public:
 	virtual void on_close();
 
 protected:
+	virtual bool children_handle_mouse(); // the scroll bars of the spells work while the popup is open
+
 	enum
 	{
 		k_skill_count = 5,

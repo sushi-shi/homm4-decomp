@@ -1716,3 +1716,15 @@ void t_army_dialog_base::on_armies_changed()
 			m_creature_window->update(false);
 	}
 }
+
+// Folded with t_army_dialog_base::on_armies_changed.
+void t_army_dialog_town::on_towns_changed()
+{
+	if (is_open())
+	{
+		if (m_army_window != 0)
+			m_army_window->update(false);
+		if (m_creature_window != 0)
+			m_creature_window->update(false);
+	}
+}

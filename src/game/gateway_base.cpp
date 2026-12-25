@@ -316,7 +316,5 @@ bool t_gateway_base::read_from_map(std::streambuf& stream, t_progress_handler* h
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 1)
-		return read_string16(stream, m_name);
-	return true;
+	return version < 1 || read_string16(stream, m_name);
 }

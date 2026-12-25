@@ -47,7 +47,7 @@ public:
 
 	virtual t_counted_ptr<t_abstract_script_action> clone() const = 0;
 	virtual t_script_action_type                    get_type() const = 0;
-	virtual bool                                    read(std::streambuf& stream, int version);
+	virtual bool                                    read(std::streambuf& stream, int version) = 0;
 	virtual bool                                    read_from_map(std::streambuf& stream, int version) = 0;
 	virtual bool                                    write(std::streambuf& stream) const = 0;
 

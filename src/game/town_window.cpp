@@ -1325,7 +1325,7 @@ static t_external_string const k_text_view_caravans("town_view_caravans.misc");
 DATA(0x00ad06c8)
 static t_external_string const k_text_handle_arriving_caravans("town_handle_arriving_caravans.misc");
 DATA(0x00ad06b0)
-static t_external_string const k_menu_build_all_buildings("town_build_all_buildings_cheat");
+static t_external_string const k_text_build_all_buildings("town_build_all_buildings_cheat");
 
 VA(0x008b2b60, 0x10d6)
 void t_town_window::town_menu(t_button* button)
@@ -1402,7 +1402,7 @@ void t_town_window::town_menu(t_button* button)
 	if (show_cheat_menus())
 	{
 		handler = bound_handler(*this, &t_town_window::build_all);
-		menu->add_item(k_menu_build_all_buildings, handler);
+		menu->add_item(k_text_build_all_buildings, handler);
 	}
 	menu->open(to_client(button->get_screen_rect()).top_left());
 }
@@ -1679,9 +1679,9 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 }
 
 DATA(0x00ad0698)
-static t_external_string const k_tavern_empty("town_tavern_empty.misc");
+static t_external_string const k_text_tavern_empty("town_tavern_empty.misc");
 DATA(0x00ad0680)
-static t_external_string const k_tavern_tomorrow("town_tavern_tomorrow.misc");
+static t_external_string const k_text_tavern_tomorrow("town_tavern_tomorrow.misc");
 DATA(0x00ad0668)
 static t_external_string const k_buy_heroes_not_owner("town.buy_heroes_not_owner");
 
@@ -1703,9 +1703,9 @@ void t_town_window::hire_hero(t_button* button)
 		std::string text;
 
 		if (m_town->get_tavern_delay() == 1)
-			text = k_tavern_tomorrow;
+			text = k_text_tavern_tomorrow;
 		else
-			text = k_tavern_empty;
+			text = k_text_tavern_empty;
 		text = replace_keywords(text, "%days", format_string("%i", m_town->get_tavern_delay()));
 		ok_dialog(text, true, "", true);
 		return;
@@ -1980,7 +1980,7 @@ void t_town_window::create_dwelling_icons()
 }
 
 DATA(0x00ad0650)
-static t_external_string const k_purchase_creature("purchase_creature.town");
+static t_external_string const k_text_purchase_creature("purchase_creature.town");
 
 VA(0x008b79f0, 0x2c2)
 static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population)
@@ -1993,7 +1993,7 @@ static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_t
 	std::string text;
 
 	text = format_string("%i", (growth + k_population_scale / 2) / k_population_scale);
-	text = replace_keywords(k_purchase_creature, "%creature_name", get_creature_name(icon.creature, 2, false, false),
+	text = replace_keywords(k_text_purchase_creature, "%creature_name", get_creature_name(icon.creature, 2, false, false),
 	                        "%growth", text);
 	icon.portrait->set_help_balloon_text(text);
 	icon.inset->set_visible(true);
@@ -2067,14 +2067,14 @@ void t_town_window::mage_guild(t_button* button)
 }
 
 DATA(0x00ad0620)
-static t_external_string const k_no_armies_for_blacksmith("no_armies_for_blacksmith.text");
+static t_external_string const k_text_no_armies_for_blacksmith("no_armies_for_blacksmith.text");
 
 VA(0x008b8060, 0x197)
 void t_town_window::blacksmith(t_button* button)
 {
 	if (m_garrison_window->get_army()->empty() && (m_army_window == 0 || m_army_window->get_army()->empty()))
 	{
-		ok_dialog(k_no_armies_for_blacksmith, false);
+		ok_dialog(k_text_no_armies_for_blacksmith, false);
 		return;
 	}
 
@@ -2188,13 +2188,13 @@ void t_town_window::university(t_button* button)
 }
 
 DATA(0x00ad05f0)
-static t_external_string const k_no_place_for_boat("town_no_place_for_boat.misc");
+static t_external_string const k_text_no_place_for_boat("town_no_place_for_boat.misc");
 DATA(0x00ad05d8)
-static t_external_string const k_no_money_for_boat("town_no_money_for_boat.misc");
+static t_external_string const k_text_no_money_for_boat("town_no_money_for_boat.misc");
 DATA(0x00ad05c0)
-static t_external_string const k_buy_boat("town_buy_boat.misc");
+static t_external_string const k_text_buy_boat("town_buy_boat.misc");
 DATA(0x00ad05a8)
-static t_external_string const k_ship_built("town_ship_built.misc");
+static t_external_string const k_text_ship_built("town_ship_built.misc");
 DATA(0x00ad0590)
 static t_external_string const k_cannot_build_boat_in_enemy("town_cannot_build_boat_in_enemy.misc");
 
@@ -2216,15 +2216,15 @@ void t_town_window::build_ship(t_button* button)
 	else if (!same_team(m_town->get_owner(), &player))
 		text = k_cannot_build_boat_in_enemy;
 	else if (!m_town->find_new_ship_position(point, false))
-		text = k_no_place_for_boat;
+		text = k_text_no_place_for_boat;
 	else
 	{
 		dialog->add_materials(cost, true);
 		if (player.get_funds() < cost)
-			text = k_no_money_for_boat;
+			text = k_text_no_money_for_boat;
 		else
 		{
-			text = k_buy_boat;
+			text = k_text_buy_boat;
 			dialog->add_cancel_button();
 			dialog->set_default_result(0);
 			can_buy = true;
@@ -2241,7 +2241,7 @@ void t_town_window::build_ship(t_button* button)
 	m_town->build_ship();
 	player.spend(cost);
 	m_material_display.update();
-	ok_dialog(k_ship_built, false);
+	ok_dialog(k_text_ship_built, false);
 }
 
 void t_town_window::update_creature_windows()
@@ -2286,21 +2286,21 @@ void t_town_window::describe_treasury(t_button* button)
 }
 
 DATA(0x00ad0560)
-static t_external_string const k_mana_vortex_no_heroes("mana_vortex.no_heroes.town");
+static t_external_string const k_town_mana_vortex_no_heroes("mana_vortex.no_heroes.town");
 DATA(0x00ad0548)
-static t_external_string const k_mana_vortex_already_used_plural("mana_vortex.already_used_plural.town");
+static t_external_string const k_town_mana_vortex_already_used_plural("mana_vortex.already_used_plural.town");
 DATA(0x00ad0530)
-static t_external_string const k_mana_vortex_already_used_singular("mana_vortex.already_used_singular.town");
+static t_external_string const k_town_mana_vortex_already_used_singular("mana_vortex.already_used_singular.town");
 DATA(0x00ad0518)
-static t_external_string const k_mana_vortex_already_full_plural("mana_vortex.already_full_plural.town");
+static t_external_string const k_town_mana_vortex_already_full_plural("mana_vortex.already_full_plural.town");
 DATA(0x00ad0500)
-static t_external_string const k_mana_vortex_already_full_singular("mana_vortex.already_full_singular.town");
+static t_external_string const k_town_mana_vortex_already_full_singular("mana_vortex.already_full_singular.town");
 DATA(0x00ad04e8)
-static t_external_string const k_mana_vortex_initial("mana_vortex.initial.town");
+static t_external_string const k_town_mana_vortex_initial("mana_vortex.initial.town");
 DATA(0x00ad04d0)
-static t_external_string const k_mana_vortex_accepted("mana_vortex.accepted.town");
+static t_external_string const k_town_mana_vortex_accepted("mana_vortex.accepted.town");
 DATA(0x00ad04b8)
-static t_external_string const k_mana_vortex_not_owner("mana_vortex.not_owner.town");
+static t_external_string const k_town_mana_vortex_not_owner("mana_vortex.not_owner.town");
 
 VA(0x008b9f40, 0x917)
 void t_town_window::mana_vortex(t_button* button)
@@ -2320,9 +2320,9 @@ void t_town_window::mana_vortex(t_button* button)
 		std::string text;
 
 		if (m_town->get_mana_vortex_delay() == 1)
-			text = k_mana_vortex_already_used_singular;
+			text = k_town_mana_vortex_already_used_singular;
 		else
-			text = k_mana_vortex_already_used_plural;
+			text = k_town_mana_vortex_already_used_plural;
 		text = replace_keywords(text, "%days_remaining", format_string("%d", m_town->get_mana_vortex_delay()));
 		ok_dialog(text);
 		return;
@@ -2334,7 +2334,7 @@ void t_town_window::mana_vortex(t_button* button)
 	}
 	if (!local_player_owns_town())
 	{
-		ok_dialog(k_mana_vortex_not_owner);
+		ok_dialog(k_town_mana_vortex_not_owner);
 		return;
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -2389,7 +2389,7 @@ void t_town_window::mana_vortex(t_button* button)
 	}
 	if (!has_heroes)
 	{
-		ok_dialog(k_mana_vortex_no_heroes);
+		ok_dialog(k_town_mana_vortex_no_heroes);
 		return;
 	}
 	if (!can_use)
@@ -2397,9 +2397,9 @@ void t_town_window::mana_vortex(t_button* button)
 		std::string text;
 
 		if (full_heroes.size() == 1)
-			text = k_mana_vortex_already_full_singular;
+			text = k_town_mana_vortex_already_full_singular;
 		else
-			text = k_mana_vortex_already_full_plural;
+			text = k_town_mana_vortex_already_full_plural;
 		text = replace_keywords(text, full_heroes);
 		ok_dialog(text);
 		return;
@@ -2408,8 +2408,8 @@ void t_town_window::mana_vortex(t_button* button)
 	t_counted_ptr<t_dialog_mana_vortex> window;
 
 	window = new t_dialog_mana_vortex(this, m_frame);
-	window->init_dialog(&garrison_creatures, m_army.get() != 0 ? &army_creatures : 0, traits.name, k_mana_vortex_initial,
-	                    k_mana_vortex_accepted);
+	window->init_dialog(&garrison_creatures, m_army.get() != 0 ? &army_creatures : 0, traits.name, k_town_mana_vortex_initial,
+	                    k_town_mana_vortex_accepted);
 	if (window->run_modal() != 0)
 	{
 		m_town->use_up_mana_vortex();

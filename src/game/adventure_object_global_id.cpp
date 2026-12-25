@@ -30,6 +30,12 @@ unsigned int t_adventure_global_id_factory::get_new_id()
 	return m_counter++;
 }
 
+// Dead in retail (never called).
+unsigned int t_adventure_global_id_factory::get_id_counter()
+{
+	return m_counter;
+}
+
 VA(0x004fb640, 0xb)
 void t_adventure_global_id_factory::set_id_counter(unsigned int const& counter)
 {

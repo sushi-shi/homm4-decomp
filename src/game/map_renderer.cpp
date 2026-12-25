@@ -20,6 +20,7 @@
 #include "abstract_adventure_tile.h"
 #include "adventure_map_view_cell.h"
 #include "adventure_object.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "cached_ptr.h"

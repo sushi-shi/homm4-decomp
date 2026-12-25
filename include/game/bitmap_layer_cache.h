@@ -7,8 +7,9 @@
 #include <string>
 
 #include "cached_ptr.h"
-#include "bitmap_group.h"
-#include "bitmap_layer.h"
+
+class t_bitmap_group;
+class t_bitmap_layer;
 
 class t_bitmap_layer_cache_data : public t_abstract_cache_data<t_bitmap_layer>
 {

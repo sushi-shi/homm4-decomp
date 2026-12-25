@@ -29,7 +29,7 @@ t_combat_path_finder::t_combat_path_finder(t_combat_creature const& creature, bo
 	m_creature = &creature;
 	m_ignores_targets = ignores_targets;
 	m_is_initialized = false;
-	if (creature.has_ability(k_ability_teleport))
+	if (m_creature->has_ability(k_ability_teleport))
 		m_ignores_obstacles = true;
 	else
 		m_ignores_obstacles = false;
@@ -113,13 +113,13 @@ void t_combat_path_finder::tower_initialization()
 	rect.top_left.column = position.column - size;
 	rect.top_left.row = position.row;
 	rect.bottom_right.column = position.column + tower_size + 1;
-	rect.bottom_right.row = position.row - size + tower_size + 1;
+	rect.bottom_right.row = position.row + tower_size - size + 1;
 	step.row = 1;
 	step.column = tower_size + size;
 	initialize_tower(rect, step);
 
 	rect.top_left.column = position.column;
-	rect.bottom_right.column = position.column - size + tower_size + 1;
+	rect.bottom_right.column = position.column + tower_size - size + 1;
 	rect.top_left.row = position.row - size;
 	rect.bottom_right.row = position.row + tower_size + 1;
 	step.row = tower_size + size;
@@ -269,30 +269,33 @@ void t_combat_path_finder::initialize()
 		int                 end = m_map.get_row_end(point.row);
 		t_combat_path_data* data = &m_map.get(point);
 
-		for (; point.column < end; data++, point.column++)
+		while (point.column < end)
 		{
 			if (data->is_tower)
-			{
 				data->move_cost = k_tower_cost;
-				continue;
-			}
-			data->move_cost = k_step_cost;
-			if (data->is_obstacle)
-				continue;
-
-			unsigned long bits = terrain_map.get(point);
-
-			if (!(bits & all_bits))
-				continue;
-			i = costs.size();
-			while (i--)
+			else
 			{
-				if (costs[i].bits & bits)
+				data->move_cost = k_step_cost;
+				if (!data->is_obstacle)
 				{
-					data->move_cost = costs[i].cost;
-					break;
+					unsigned long bits = terrain_map.get(point);
+
+					if (bits & all_bits)
+					{
+						i = costs.size();
+						while (i--)
+						{
+							if (costs[i].bits & bits)
+							{
+								data->move_cost = costs[i].cost;
+								break;
+							}
+						}
+					}
 				}
 			}
+			data++;
+			point.column++;
 		}
 	}
 	if (gate_is_marked)

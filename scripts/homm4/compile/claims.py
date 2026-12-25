@@ -155,31 +155,35 @@ def certain(ours: list, retail: list, same: Callable[[object, object], bool]) ->
     return [pairs[0] for _, pairs in sorted(places.items()) if len(pairs) == 1]
 
 
-def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
-    """The static initializers in their order. If ours are not as many as the executable's, a header or a variable is
-    missing or too many: then those are paired whose bytes leave no choice."""
+def initializer_pairs(unit: str, object_: coff.Coff, image: Pe) -> tuple[list[tuple[coff.Symbol, int]], int, int]:
+    """(ours, RVA) of the static initializers in their order, how many we have and how many the executable has. If that is not the
+    same, a header or a variable is missing or too many: then those are paired whose bytes leave no choice."""
     ours = [fixup.symbol for section in object_.sections if section.name == ".CRT$XCU"
             for fixup in sorted(section.relocations, key=lambda fixup: fixup.offset)]
-    image = Pe(VIEW)
     retail = [rva for rva in initializers(image) if tables.unit_of(rva) == unit]
-    sizes = {function.rva: function.size for function in tables.functions()}
     if len(ours) == len(retail):
-        pairs = list(zip(ours, retail))
-    else:
-        def equal(symbol: coff.Symbol, rva: int) -> bool:
-            section = object_.sections[symbol.section - 1]
-            code, theirs = bytearray(section.data[symbol.value:]), bytearray(image.read(rva, sizes[rva]))
-            if len(code) < len(theirs) or any(code[len(theirs):].strip(b"\x90\xcc")):
-                return False
-            for fixup in section.relocations:
-                at = fixup.offset - symbol.value
-                if 0 <= at < len(theirs):
-                    code[at:at + 4] = theirs[at:at + 4]
-            return code[:len(theirs)] == theirs
+        return list(zip(ours, retail)), len(ours), len(retail)
+    sizes = {function.rva: function.size for function in tables.functions()}
 
-        pairs = certain(ours, retail, equal)
-        print(f"[claims] {unit}: {len(ours)} static initializers, the executable has {len(retail)}: "
-              f"{len(pairs)} paired by their bytes")
+    def equal(symbol: coff.Symbol, rva: int) -> bool:
+        section = object_.sections[symbol.section - 1]
+        code, theirs = bytearray(section.data[symbol.value:]), bytearray(image.read(rva, sizes[rva]))
+        if len(code) < len(theirs) or any(code[len(theirs):].strip(b"\x90\xcc")):
+            return False
+        for fixup in section.relocations:
+            at = fixup.offset - symbol.value
+            if 0 <= at < len(theirs):
+                code[at:at + 4] = theirs[at:at + 4]
+        return code[:len(theirs)] == theirs
+
+    return certain(ours, retail, equal), len(ours), len(retail)
+
+
+def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
+    pairs, ours, retail = initializer_pairs(unit, object_, Pe(VIEW))
+    if ours != retail:
+        print(f"[claims] {unit}: {ours} static initializers, the executable has {retail}: {len(pairs)} paired by their bytes")
+    sizes = {function.rva: function.size for function in tables.functions()}
     return [[f"{rva:#x}", f"{sizes[rva]:#x}", symbol.name, "init", "-", "-", "-"] for symbol, rva in pairs]
 
 

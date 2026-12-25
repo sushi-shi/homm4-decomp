@@ -198,6 +198,7 @@ DATA(0x00abe510)
 t_external_string const k_text_loading("loading.dialog");
 DATA(0x00abe188)
 t_external_string const k_text_receiving("receiving.dialog");
+// Retail bug: the game has no text of this name, so the player reads the name.
 DATA(0x00abe0f8)
 t_external_string const k_text_general_failure("multiplayer_msg_general_failure");
 DATA(0x00abe1d0)
@@ -224,12 +225,14 @@ DATA(0x00abe110)
 t_external_string const k_text_establishing("multiplayer_msg_establishing");
 DATA(0x00abe128)
 t_external_string const k_text_failed_connection("multiplayer_msg_failed_connection");
+// Retail bug: the game has no text of this name, so the player reads the name.
 DATA(0x00abe450)
 t_external_string const k_text_no_connection("multiplayer_join_no_connection_selected");
 DATA(0x00abe250)
 t_external_string const k_text_failed_listening("multiplayer_host_failed_start_listening");
 DATA(0x00abe370)
 t_external_string const k_text_awaiting_state("multiplayer_awaiting_state");
+// Retail bug: the game has no text of this name, so the player reads the name.
 DATA(0x00abe298)
 t_external_string const k_text_creation_failure("multiplayer_creation_failure");
 DATA(0x00abe310)
@@ -1918,6 +1921,9 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 	}
 }
 
+// Retail bug: this runs inside the handling of a message, and until it returns no other one is
+// handled. If the game begins with a computer player of this computer who attacks a human
+// elsewhere, the answer never comes.
 VA(0x007748b0, 0x2f8)
 void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> message)
 {

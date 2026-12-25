@@ -1521,7 +1521,7 @@ t_skill_mastery t_creature_array::get_stealth_level() const
 	return result;
 }
 
-// Newer than the debug map, so its place is not known. Folded with
+// Evidence: newer than the debug map, so its place is not known. Folded with
 // t_combat_object_base::can_be_attacked.
 bool t_creature_array::select_on_map()
 {

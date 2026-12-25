@@ -363,7 +363,7 @@ private:
 	std::bitset<k_spell_count>                              m_book_spells; // of the books that the hero wears
 	t_counted_ptr<t_ownable_built_in_event>                 m_built_in_events[k_hero_scriptable_event_count];
 	std::vector<t_counted_ptr<t_ownable_continuous_event> > m_continuous_events;
-	std::string                                             m_model_name; // empty for the model of the town
+	std::string                                             m_model_name; // without a file of this name: like others of the town
 	std::string                                             m_ranged_model_name;
 	bool                                                    m_is_dead;
 	std::set<int>                                           m_eluded_armies;

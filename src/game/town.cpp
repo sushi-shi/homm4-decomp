@@ -1559,6 +1559,8 @@ static t_external_string const k_captured_town("town_captured_town.misc");
 
 // The town changes hands before the script for a lost combat runs, so the owner in it is the new
 // one. In a mine and a garrison the script runs first and sees the old one.
+//
+// Retail bug: in a hot seat game the one who takes the town reads the message for the loser, too.
 VA(0x00896830, 0x735)
 void t_town::captured(t_army* army, t_adventure_frame* frame)
 {
@@ -2719,12 +2721,11 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 
 			for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 			{
-				if (required_spells[spell] && get_spell_alignment(spell) == alignment && get_spell_level(spell) == level)
-				{
-					add_spell(spell, spells, chosen_spells, map);
-					if (--count == 0)
-						break;
-				}
+				if (!required_spells[spell] || get_spell_alignment(spell) != alignment || get_spell_level(spell) != level)
+					continue;
+				add_spell(spell, spells, chosen_spells, map);
+				if (--count == 0)
+					break;
 			}
 			assert(count >= 0);
 
@@ -3149,6 +3150,8 @@ void t_town::execute_script(t_town_scriptable_event event, t_army* army)
 	frame->update();
 }
 
+// Retail bug: the owner must be the player whose day begins, so the events for "no player" of a
+// town that nobody owns never run.
 VA(0x0089ce10, 0x396)
 bool t_town::process_timed_events(t_adventure_map& map, bool new_day)
 {
@@ -3412,6 +3415,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 	}
 }
 
+// Retail bug: the player whose turn it is gets the ship, which can be an ally of the owner.
 VA(0x0089dd60, 0x147)
 bool t_town::build_ship() const
 {
@@ -3864,9 +3868,9 @@ void t_town::on_end_turn()
 VA(0x008a1180, 0x77)
 float t_town::ai_activation_value_drop(t_creature_array const& army) const
 {
-	if (!same_team(get_owner(), army.get_owner()) && !empty())
-		return value_lost_in_combat(&army, this, true);
-	return 0;
+	if (same_team(get_owner(), army.get_owner()) || empty())
+		return 0;
+	return value_lost_in_combat(&army, this, true);
 }
 
 VA(0x008a1200, 0x25)

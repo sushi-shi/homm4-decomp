@@ -130,6 +130,7 @@ namespace
 	{
 		bool operator()(t_server_info const& left, t_server_info const& right) const
 		{
+			// Right only with the strcmp of Visual C++ 6, which returns -1, 0 or 1.
 			return strcmp(left.map_name.c_str(), right.map_name.c_str()) == -1;
 		}
 	};
@@ -154,6 +155,7 @@ namespace
 	{
 		bool operator()(t_server_info const& left, t_server_info const& right) const
 		{
+			// As with the names of the maps: any number below 0 is meant.
 			return strcmp(left.server_name.c_str(), right.server_name.c_str()) == -1;
 		}
 	};

@@ -11,6 +11,8 @@ t_network_message::t_network_message(void const* data, int size)
 	sputn(static_cast<char const*>(data), size);
 }
 
+// Retail bug: the number of the sender is not set. t_adventure_frame puts "disconnected" into the
+// list of whatever sender it finds here, and does not see it again.
 VA(0x007aa370, 0x98)
 t_network_message::t_network_message(int type)
 {

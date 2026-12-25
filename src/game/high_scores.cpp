@@ -276,7 +276,7 @@ bool t_high_scores::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_high_score_entry::t_high_score_entry(std::string const& days, std::string const& map_name, std::string const& player_name,
                                        t_creature_type portrait_type, std::string const& score)
 	: m_days(days), m_map_name(map_name), m_player_name(player_name), m_portrait_type(portrait_type), m_score(score),
@@ -443,6 +443,8 @@ namespace
 	t_external_string const k_text_read_problem("high_score_read_problem.misc");
 }
 
+// Retail bug: an empty or cut file makes get() throw, and nobody catches it: the game ends. A full
+// disk leaves such a file behind, see write_high_scores_file().
 VA(0x007433a0, 0x2ff)
 t_counted_ptr<t_high_scores> read_high_scores_file()
 {
@@ -461,6 +463,8 @@ t_counted_ptr<t_high_scores> read_high_scores_file()
 	return result;
 }
 
+// Retail bug: the file is emptied first, and the failure on a full disk happens in the destructor
+// of the packed stream, which swallows it. So nobody is told.
 VA(0x007436a0, 0x39d)
 bool write_high_scores_file(t_counted_ptr<t_high_scores> scores)
 {

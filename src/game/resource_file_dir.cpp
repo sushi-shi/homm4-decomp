@@ -188,7 +188,7 @@ int t_resource_file_dir::allocate(int length)
 	return -1;
 }
 
-// Gives a range back, and joins it with its neighbours.
+// Gives a range back, and joins it with its neighbors.
 VA(0x00801b00, 0xf9)
 void t_resource_file_dir::dispose(int offset, int length)
 {
@@ -267,7 +267,7 @@ bool t_resource_file_dir::write(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_resource_file_dir::remove(std::string const& name)
 {
 	std::vector<t_resource_dir_entry>::iterator i;
@@ -284,7 +284,7 @@ void t_resource_file_dir::remove(std::string const& name)
 	}
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_resource_file_dir::rename(std::string const& old_name, std::string const& new_name)
 {
 	std::vector<t_resource_dir_entry>::iterator i;

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 t_random_town::place(t_adventure_map &, const t_adv_map_point &)	8c84e68fd263	names1	equal to 2002
-t_random_town::preplacement(t_adventure_map &, int)	d4a1a4420814	names1	2002 is 27 longer with one call more behind get_alignment whose result goes to m_type (an ordinary function by its add esp); not found which
+t_random_town::preplacement(t_adventure_map &, int)	d4a1a4420814	names5	one call more behind get_alignment: 15 bytes before it, add esp behind it, its result goes to m_type; +2 before and +2 behind link_alignment_to_town_type; July is as Complete; not found
 t_random_town::read_from_map(std::streambuf &, t_progress_handler *)	1d11b0781749	names1	equal to 2002
 t_random_town::t_random_town(const std::string &)	3d5fd3ade622	names1	equal to 2002

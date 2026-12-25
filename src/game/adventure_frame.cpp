@@ -1819,7 +1819,7 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 					count = &occupied_count;
 				}
 			}
-			else if (is_blocked)
+			if (is_blocked)
 				continue;
 
 			bool can_create_army;
@@ -1842,16 +1842,17 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 					is_listed = true;
 				}
 				update_army(army.get());
-				finished = false;
 			}
 			else
 			{
 				has_waiting = true;
 				if (cannot_make_army)
+				{
 					is_blocked = true;
-				else
-					finished = false;
+					continue;
+				}
 			}
+			finished = false;
 		}
 	}
 }

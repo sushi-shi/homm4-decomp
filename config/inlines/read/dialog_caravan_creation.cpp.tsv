@@ -35,4 +35,4 @@ t_dialog_caravan_creation::t_location_ptr::operator->()	3db990006227	codecs2	0x6
 t_dialog_caravan_creation::to_town_clicked(t_button *)	e4e570fb4d59	codecs2	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::unselect()	f0184cc73ca5	codecs2	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::update_location(int)	4e19f760d557	codecs2	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::update_text_and_creators()	406800f1199e	codecs2	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
+t_dialog_caravan_creation::update_text_and_creators()	406800f1199e	h4-spells	read against 2002: all 323 calls stand at the same distances; the one difference is the argument of m_buy_button->enable, where Complete adds can_act()

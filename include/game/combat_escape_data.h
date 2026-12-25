@@ -66,7 +66,9 @@ struct t_combat_escape_data
 	{
 		return positions[index];
 	}
-	unsigned int get_town_id(int index) const
+	// Evidence: the reference is Complete's. Returned by value, post_process_apply_combat_surrender
+	// 0x007fd530 loads town_id before it copies the point.
+	unsigned int const& get_town_id(int index) const
 	{
 		return town_ids[index];
 	}

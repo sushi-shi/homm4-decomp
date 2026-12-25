@@ -395,20 +395,23 @@ namespace
 	                                            t_abstract_adventure_tile const& tile, int team, bool is_odd_column,
 	                                            bool is_odd_row)
 	{
+		unsigned short color;
+
 		if (tile.get_rock_terrain_type() == k_rock_none)
 		{
-			unsigned short color = get_terrain_color(adventure_map, point, tile, team);
-
-			return apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
+			color = get_terrain_color(adventure_map, point, tile, team);
+			color = apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
 		}
-		return 0;
+		else
+			color = 0;
+		return color;
 	}
 
 	bool transitions_to_unexplored(t_shroud_transition_map const& shroud_transition_map, t_level_map_point_2d const& point)
 	{
 		std::vector<t_shroud_transition> const&          transitions = shroud_transition_map.get_transitions(point);
-		std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
 		std::vector<t_shroud_transition>::const_iterator stop = transitions.end();
+		std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
 
 		for (; iterator != stop; ++iterator)
 			if (iterator->get_visibility() == k_tile_unexplored)
@@ -433,18 +436,18 @@ namespace
 		t_abstract_adventure_tile const& tile = adventure_map.get_tile(point);
 		unsigned short                   color;
 
-		if (team >= 0 && tile.get_visibility(team) == k_tile_unexplored)
+		if (team < 0 || tile.get_visibility(team) != k_tile_unexplored)
+		{
+			color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
+			if (shroud_transition_map != 0 && transitions_to_unexplored(*shroud_transition_map, point))
+				color = alpha_blend16(color, 0, 5);
+		}
+		else
 		{
 			color = 0;
 			if (shroud_transition_map != 0 && !shroud_transition_map->get_transitions(point).empty())
 				color = alpha_blend16(
 				    color, get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row), 5);
-		}
-		else
-		{
-			color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
-			if (shroud_transition_map != 0 && transitions_to_unexplored(*shroud_transition_map, point))
-				color = alpha_blend16(color, 0, 5);
 		}
 		return color;
 	}

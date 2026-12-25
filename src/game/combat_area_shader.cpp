@@ -230,6 +230,11 @@ int t_combat_area_shader::get_depth() const
 	return 10000;
 }
 
+bool t_combat_area_shader::blocks_movement() const
+{
+	return false;
+}
+
 int t_combat_area_shader::get_footprint_size() const
 {
 	return 0;

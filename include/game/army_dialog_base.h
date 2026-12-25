@@ -201,6 +201,8 @@ public:
 	t_army_dialog_town(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, t_creature_array* selected,
 	                   t_town* town, int slot);
 
+	virtual void on_towns_changed();
+
 protected:
 	virtual void get_artifact_pile_position(t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile);
 

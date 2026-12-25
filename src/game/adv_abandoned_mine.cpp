@@ -329,13 +329,14 @@ bool t_adv_abandoned_mine::write(std::streambuf& stream) const
 VA(0x00425a40, 0x1f7)
 bool t_adv_abandoned_mine::write_events(std::streambuf& stream) const
 {
-	int i;
-	int count;
+	t_garrison_scriptable_event event_type;
+	int                         i;
+	int                         count;
 
 	put<short>(stream, t_abstract_script_action::get_version());
-	for (i = 0; i < k_garrison_scriptable_event_count; i++)
+	for (event_type = k_garrison_event_attacked; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 	{
-		if (!m_built_in_events[i]->write(stream))
+		if (!m_built_in_events[event_type]->write(stream))
 			return false;
 	}
 	count = m_timed_events.size();
@@ -375,7 +376,7 @@ bool t_adv_abandoned_mine::read(std::streambuf& stream, t_qualified_adv_object_t
 		return false;
 	if (version == 1)
 	{
-		int material = get<int>(stream);
+		t_material material = get<t_material>(stream);
 
 		if (material != type.major_subtype())
 			return false;
@@ -626,15 +627,19 @@ void t_adv_abandoned_mine::process_new_day()
 VA(0x00426d40, 0x26b)
 void t_adv_abandoned_mine::execute_script(t_garrison_scriptable_event event, t_army* army)
 {
-	if (!m_built_in_events[event]->ownership_test(get_owner()))
+	assert(event >= 0 && event < k_garrison_scriptable_event_count && m_built_in_events[event] != 0);
+
+	t_counted_ptr<t_ownable_built_in_event>& trigger = m_built_in_events[event];
+
+	if (!trigger->ownership_test(get_owner()))
 		return;
 
 	t_adventure_frame* frame = get_adventure_frame();
 
-	m_built_in_events[event]->execute_effects(get_map()->get_current_player(), frame);
+	trigger->execute_effects(get_map()->get_current_player(), frame);
 	frame->update();
 
-	t_abstract_script_action const& script = m_built_in_events[event]->get_script();
+	t_abstract_script_action const& script = trigger->get_script();
 
 	script.execute(t_script_context_town(get_map(), 0, this, army, army->get_owner(), &army->get_position(), 0));
 	if (get_map()->is_game_over())
@@ -645,7 +650,7 @@ void t_adv_abandoned_mine::execute_script(t_garrison_scriptable_event event, t_a
 	if (t_abstract_script_action::pending_removal())
 	{
 		t_abstract_script_action::clear_removal();
-		m_built_in_events[event] = new t_ownable_built_in_event;
+		trigger = new t_ownable_built_in_event;
 	}
 	get_map()->process_continuous_events(frame);
 	frame->update();

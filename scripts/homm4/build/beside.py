@@ -14,7 +14,7 @@ A field is an address that LINK filled in, and it counts by what it means:
 
 A function counts with all its bytes, the filler behind it included, or not at all: one different field makes it different, one unknown
 field makes it unknown. Of data each group of four bytes counts for itself. What nothing equal leads to counts as different.
-The names of ours come from LINK's map and the objects it read, those of the original from build/gen/symbol_names.tsv. The import
+The names of ours come from LINK's map and the objects it read, those of the original from symbol_names.tsv. The import
 tables have theirs from the DLLs and functions that they name.
 """
 from __future__ import annotations
@@ -24,12 +24,10 @@ import struct
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Iterator
-from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
 from homm4.build import vendor
-from homm4.compile import cc
 from homm4.core import coff, tables, tsv
 from homm4.core.pe import Pe
 
@@ -80,7 +78,7 @@ class OurNames:
         b.obj    inline f | k_size          and it says nothing about the static variables of b.obj
     """
 
-    def __init__(self, images, objects: Path):
+    def __init__(self, images):
         self.image, self.names = images.ours, defaultdict(set)
         self.sites: list[int] = []                      # where LINK filled in an address, in the sections that are placed
         self.placed: list[tuple[int, int]] = []         # their ends
@@ -97,7 +95,7 @@ class OurNames:
             self.names[rva].add(("-", f"__imp__{name}"))
         for rva, name in import_names(self.image):
             self.names[rva].add(("-", name))
-        for path in sorted(objects.glob("[!.]*.obj")):         # a stopped compile leaves `.unit.PID.obj`
+        for path in sorted(images.objects.glob("[!.]*.obj")):         # a stopped compile leaves `.unit.PID.obj`
             self.follow(path.stem, coff.Coff.read(path), public, static)
         self.sites = sorted(set(self.sites))
         self.placed = sorted(set(self.placed))
@@ -159,12 +157,12 @@ class OurNames:
 
 
 class Beside:
-    def __init__(self, images, objects: Path = cc.BASE):
+    def __init__(self, images):
         """`images` is link_diff.Images: both programs, and the functions with a name on both sides."""
         self.images, self.theirs, self.ours = images, images.theirs, images.ours
-        self.mine = OurNames(images, objects)
+        self.mine = OurNames(images)
         self.names: dict[int, set[Name]] = defaultdict(set)
-        for row in tsv.read(model.OUTPUT):
+        for row in tsv.read(images.named):
             if row["kind"] == "data":
                 self.names[int(row["rva"], 16)].add((row["scope"], model.plain(row["name"])))
         self.slots = self.theirs.imports()              # the loader fills them: what the file has in them is no field of the program

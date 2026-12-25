@@ -4723,7 +4723,9 @@ void t_adventure_frame::net_game_over(t_counted_ptr<t_network_message> message)
 
 	*message >> is_result_only;
 
-	int team = get<int>(*message);
+	int team;
+
+	*message >> team;
 
 	t_player*                                      player = 0; // of this computer
 	unsigned long                                  player_id = get_network_manager()->get_local_player_id();

@@ -161,8 +161,15 @@ namespace
 static t_enum_map<t_hero_class> const& get_map();
 static void                            set_data();
 
-DATA(0x00abca58)
-static t_class_properties k_class_properties[k_hero_class_count];
+namespace
+{
+	// Dead in retail (never used):
+	DATA(0x00abd4d8)
+	char const* k_class_name[k_hero_class_count];
+
+	DATA(0x00abca58)
+	t_class_properties k_class_properties[k_hero_class_count];
+}
 
 VA(0x007369f0, 0x2b8)
 t_class_properties::t_class_properties(t_class_data const& data)
@@ -457,7 +464,7 @@ VA(0x007381a0, 0x31a)
 std::string get_combat_type_keyword(t_town_type alignment, t_hero_combat_model_type type, bool is_male)
 {
 	DATA(0x00a6e484)
-	static char const* const k_model_keyword[k_hero_model_count] = { "fighter", "archer", "mage" };
+	static char const* k_model_keyword[k_hero_model_count] = { "fighter", "archer", "mage" };
 
 	std::string result;
 

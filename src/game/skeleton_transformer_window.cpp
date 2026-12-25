@@ -76,7 +76,7 @@ static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 };
 
 DATA(0x00a8133c)
-static char const* const k_ring_names[3][3] = {
+static char const* k_ring_names[3][3] = {
 	{"top_left",    "top",    "top_right"   },
 	{"left",        "middle", "right"       },
 	{"bottom_left", "bottom", "bottom_right"},

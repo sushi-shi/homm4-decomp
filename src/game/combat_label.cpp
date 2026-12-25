@@ -253,13 +253,13 @@ bool t_combat_label::needs_redrawing(unsigned long old_time, unsigned long new_t
 }
 
 VA(0x00601840, 0x94)
-t_map_point_3d t_combat_label::compute_position(bool moved) const
+t_map_point_3d t_combat_label::compute_position(bool avoids_others) const
 {
 	t_map_point_3d       result = m_creature->get_footprint_center();
 	t_battlefield const& battlefield = m_creature->get_battlefield();
 
 	result.height += m_creature->get_height() + 52;
-	if (moved)
+	if (avoids_others)
 		result = battlefield.compute_label_position(this, result);
 	return result;
 }

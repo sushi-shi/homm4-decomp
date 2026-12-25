@@ -21,7 +21,8 @@ expanded, an address, a virtual table, an exception funclet):
     no user there    ours is static or inline, but nothing in front of it needs it in the executable: it was ordinary, or
                      its user was a function that nobody called, which LINK dropped and our source lacks
     thunk            an adjustor of a virtual function. They end an object, in an order that depends on the addresses of
-                     the classes in the compiler's memory
+                     the classes in the compiler's memory. One more `extern int x;` in front, or a name of another
+                     length, gives another order: it says that something in front differs, and not what
     missing          the unit's interval has a function that our object lacks
     too early        our object needs an inline function out of line that the executable first has in a later unit
     initializers     our object has another number of static initializers

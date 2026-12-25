@@ -24,7 +24,7 @@ public:
 
 	enum
 	{
-		k_population_unit = 14 // the growth of half a day is a whole number
+		k_population_unit = 14 // so a day adds growth / 14 creatures, half of what a dwelling in a town gets
 	};
 
 	t_creature_type get_creature_type() const
@@ -47,7 +47,7 @@ public:
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                               t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual float           ai_activation_value_drop(t_creature_array const& army) const;
 	virtual void            destroy();
 	virtual t_skill_mastery get_anti_stealth_level() const;
@@ -75,7 +75,7 @@ protected:
 
 private:
 	int          m_population;
-	t_bool_array m_visited; // by the players, who then know the creatures
+	t_bool_array m_visited; // the players who know the creatures: after a visit, or a right click with enough scouting
 };
 
 // Becomes a dwelling of the wanted level when the map starts.

@@ -13,7 +13,7 @@ class t_combat_context_army : public t_combat_context_adv_object
 {
 public:
 	t_combat_context_army(); // to be read
-	// `origin` is where the defender goes on to after it has won.
+	// `origin` is where the defender came from to attack: it goes back there after it has won.
 	t_combat_context_army(t_army* attacker, t_army* defender, t_adv_map_point const& origin);
 
 	virtual t_combat_context_type get_type() const;

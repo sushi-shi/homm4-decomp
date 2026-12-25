@@ -53,7 +53,7 @@ A packed map is a deflate stream. `read(streambuf &, t_map_header &, t_progress_
 | `uint8` | levels |
 | `uint32` | goes to `t_adventure_map::initialize`; most probably the seed of the terrain's pictures |
 | `uint8` n | players, 1 to 6 |
-| n × | `uint8` color, `bool` a human can play it, `bool` the computer can play it (skipped), then `uint8` version 0 and a byte of bits: the alignments to choose from |
+| n × | `uint8` color, `bool` a human can play it, a byte that the game skips (0 for nearly all colors, also for those that only the computer plays), then `uint8` version 0 and a byte of bits: the alignments to choose from |
 | text | name |
 | `uint8` | difficulty |
 | text | description |

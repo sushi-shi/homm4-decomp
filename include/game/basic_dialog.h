@@ -1,5 +1,4 @@
-// The base of the dialogs with a text, buttons and icons. This header has only the functions that the units matched
-// so far use.
+// The base of the dialogs with a text, buttons and icons.
 #ifndef BASIC_DIALOG_H
 #define BASIC_DIALOG_H
 

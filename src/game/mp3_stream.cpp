@@ -10,18 +10,21 @@ namespace
 {
 	DATA(0x00ac005c)
 	ASI_ERROR ASI_error;
-	DATA(0x00ac0048)
-	ASI_STREAM_ATTRIBUTE ASI_stream_attribute;
 	DATA(0x00ac0058)
 	ASI_STREAM_OPEN ASI_stream_open;
+	DATA(0x00ac0054)
+	ASI_STREAM_PROCESS ASI_stream_process;
 	DATA(0x00ac0050)
 	ASI_STREAM_SEEK ASI_stream_seek;
 	DATA(0x00ac004c)
 	ASI_STREAM_CLOSE ASI_stream_close;
-	DATA(0x00ac0054)
-	ASI_STREAM_PROCESS ASI_stream_process;
+	DATA(0x00ac0048)
+	ASI_STREAM_ATTRIBUTE ASI_stream_attribute;
 	DATA(0x00ac0044)
 	ASI_STREAM_SET_PREFERENCE ASI_stream_set_preference;
+
+	DATA(0x00ac0040)
+	HPROVIDER mp3_decoder;
 
 	DATA(0x00ac003c)
 	HATTRIB request_rate_function;
@@ -50,15 +53,12 @@ namespace
 		{ RIB_PREFERENCE, "Raw source channels", &request_channels_function, RIB_NONE },
 		{ RIB_PREFERENCE, "Layer", &request_layer_function, RIB_NONE },
 	};
-
-	DATA(0x00ac0040)
-	HPROVIDER mp3_decoder;
 }
 
-DATA(0x00ac0062)
-bool t_mp3_stream::g_Miles_is_initialized;
 DATA(0x00ac0061)
-bool t_mp3_stream::g_ASI_is_intitalized;
+bool t_mp3_stream::g_ASI_is_intitalized = false;
+DATA(0x00ac0062)
+bool t_mp3_stream::g_Miles_is_initialized = false;
 
 VA(0x007a3db0, 0x7)
 t_mp3_data::~t_mp3_data()
@@ -89,7 +89,7 @@ long __stdcall t_mp3_stream::stream_callback(unsigned long user, void* data, lon
 
 bool t_mp3_stream::intitialize_asi_interface()
 {
-	if (g_Miles_is_initialized)
+	if (g_Miles_is_initialized == true)
 	{
 		if (mp3_decoder == 0)
 			return false;

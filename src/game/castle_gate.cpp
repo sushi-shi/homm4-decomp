@@ -26,9 +26,7 @@ DATA(0x0097EC30)
 static int const k_maximum_damage[k_town_image_level_count] = {0, 50, 50, 50};
 
 DATA(0x00A5D880)
-static char const* const k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
-
-static t_external_string const k_text_gate("gate.misc");
+static char const* k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
 
 VA(0x005BF820, 0x17D)
 t_castle_gate::t_castle_gate(t_battlefield& battlefield)
@@ -327,6 +325,9 @@ void t_castle_gate::flinch(t_combat_creature const& attacker, t_combat_action_me
 	else
 		flinch_sounds.play(m_town_type);
 }
+
+DATA(0x00AA6148)
+static t_external_string const k_text_gate("gate.misc");
 
 VA(0x005C10F0, 0x14B)
 std::string t_castle_gate::get_object_name() const

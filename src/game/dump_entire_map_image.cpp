@@ -70,8 +70,8 @@ namespace
 
 	// Writes a bitmap file with 24 bits per pixel, the lowest row first.
 	//
-	// Retail bug: the format wants rows of a multiple of four bytes, and nothing fills them up. If the width of the map in
-	// pixels is no multiple of four, the picture comes out slanted.
+	// The format wants rows of a multiple of four bytes. Nothing fills them up, but the width of a map is always a multiple of
+	// 32 pixels.
 	VA(0x00711370, 0x14c)
 	void write_bitmap(std::streambuf& stream, t_abstract_bitmap<unsigned short> const& bitmap)
 	{

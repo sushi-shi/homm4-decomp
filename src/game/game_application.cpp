@@ -25,10 +25,10 @@ DATA(0x00a6db28)
 static bool g_cursor_is_visible = true;
 
 DATA(0x00abacbc)
-static t_game_application* g_application;
+static t_game_application* g_application = 0;
 
 DATA(0x00abacc0)
-static unsigned long g_help_balloon_time; // the last time that no help balloon was wanted
+static unsigned long g_help_balloon_time = 0; // the last time that no help balloon was wanted
 
 VA(0x0071d660, 0xb5)
 t_game_application::t_game_application()

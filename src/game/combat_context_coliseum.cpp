@@ -88,9 +88,9 @@ t_combat_context_type t_combat_context_coliseum::get_type() const
 }
 
 VA(0x005ea0d0, 0xe)
-bool t_combat_context_coliseum::allows_auto_arrange(bool unknown) const
+bool t_combat_context_coliseum::allows_auto_arrange(bool is_defender) const
 {
-	return !unknown;
+	return !is_defender;
 }
 
 // Folded with t_combat_object_base::is_permanent.

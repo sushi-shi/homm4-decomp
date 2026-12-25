@@ -61,28 +61,25 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 		return;
 	}
 
-	int i;
+	int     i;
+	t_hero* hero;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = creatures[i].get_hero();
-
+		hero = creatures[i].get_hero();
 		if (hero == 0)
 			continue;
 		has_hero = true;
 		if (hero->is_dead())
 			continue;
 		all_dead = false;
+		if (hero->get_spell_points() >= hero->get_maximum_spell_points() * 2)
+			continue;
+		can_gain = true;
 
-		int maximum = hero->get_maximum_spell_points() * 2;
+		t_counted_ptr<t_creature_stack> stack = hero;
 
-		if (hero->get_spell_points() < maximum)
-		{
-			t_counted_ptr<t_creature_stack> stack = hero;
-
-			can_gain = true;
-			heroes.swap(stack, i);
-		}
+		heroes.swap(stack, i);
 	}
 
 	std::string text;

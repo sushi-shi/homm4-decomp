@@ -64,14 +64,14 @@ public:
 	}
 	virtual bool is_cell_flat(t_map_point_2d const& point) const;
 	virtual bool is_cell_impassable(t_map_point_2d const& point) const;
-	virtual bool is_left_edge_blocked(t_map_point_2d const& point, bool flag) const;
+	virtual bool is_left_edge_blocked(t_map_point_2d const& point, bool on_ground) const;
 	virtual bool is_left_edge_trigger(t_map_point_2d const& point) const;
-	virtual bool is_right_edge_blocked(t_map_point_2d const& point, bool flag) const;
+	virtual bool is_right_edge_blocked(t_map_point_2d const& point, bool on_ground) const;
 	virtual bool is_right_edge_trigger(t_map_point_2d const& point) const;
 	virtual bool is_trigger_cell(t_map_point_2d const& point) const;
 	void         resize(t_map_point_2d const& size);
-	void         set_left_edge_blocked(t_map_point_2d const& point, bool flag, bool blocked);
-	void         set_right_edge_blocked(t_map_point_2d const& point, bool flag, bool blocked);
+	void         set_left_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked);
+	void         set_right_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked);
 	void         set_vertex_height(t_map_point_2d const& point, int height);
 
 protected:
@@ -80,8 +80,8 @@ protected:
 
 private:
 	bool are_any_cells_impassable_impl() const;
-	int  get_blocked_left_edge_index(t_map_point_2d const& point, bool flag) const;
-	int  get_blocked_right_edge_index(t_map_point_2d const& point, bool flag) const;
+	int  get_blocked_left_edge_index(t_map_point_2d const& point, bool on_ground) const;
+	int  get_blocked_right_edge_index(t_map_point_2d const& point, bool on_ground) const;
 	bool is_cell_impassable_impl(t_map_point_2d const& point) const;
 	bool is_left_edge_trigger_impl(t_map_point_2d const& point) const;
 	bool is_right_edge_trigger_impl(t_map_point_2d const& point) const;

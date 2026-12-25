@@ -39,7 +39,7 @@
 #include <string.h>
 
 DATA(0x00ac1400)
-static t_external_string const k_player_income_text("player_income.text");
+extern t_external_string const k_player_income_text("player_income.text");
 
 // What a player starts with: the first table for the players, the second for the computer.
 DATA(0x0098e9e8)
@@ -274,14 +274,17 @@ void t_player::add(t_mine* mine)
 	m_mines.insert(m_mines.begin(), mine);
 }
 
-static void add_creature_stacks_to_set(t_creature_array& army, t_player::t_creature_stack_set& stacks)
+namespace
 {
-	int i;
-
-	for (i = 0; i < t_creature_array::k_size; i++)
+	void add_creature_stacks_to_set(t_creature_array& army, t_player::t_creature_stack_set& stacks)
 	{
-		if (army[i].get_number() > 0)
-			stacks.insert(&army[i]);
+		int i;
+
+		for (i = 0; i < t_creature_array::k_size; i++)
+		{
+			if (army[i].get_number() > 0)
+				stacks.insert(&army[i]);
+		}
 	}
 }
 

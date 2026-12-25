@@ -30,7 +30,7 @@ struct t_combat_path_data
 	unsigned int is_off_map      : 1;
 	unsigned int is_tower        : 1;
 	unsigned int is_wall         : 1;
-	unsigned int is_attack_only  : 1; // near enough for an attack
+	unsigned int is_in_attack_reach : 1; // near enough for an attack of the turn, whether or not the creature can stop there
 	unsigned int attack_distance : 5;
 	int          direction       : 5; // of the last step
 

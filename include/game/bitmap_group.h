@@ -31,7 +31,7 @@ public:
 	// The same, or end().
 	iterator              find_iterator(std::string const& name);
 	const_iterator        find_iterator(std::string const& name) const;
-	// The greatest of the layers. An image whose layers do not cover each other has at least 1.
+	// The greatest of the layers. An image whose layers do not all have the same rectangle has at least 1.
 	int                   get_alpha_depth() const;
 	t_screen_rect         get_rect() const;
 	void                  offset(t_screen_point distance);

@@ -10,8 +10,8 @@
 #include "abstract_grail_data_source.h"
 #include "abstract_script_action.h"
 #include "abstract_town.h"
+#include "adv_actor_model.h"
 #include "adv_actor_model_cache.h"
-#include <iostream>
 #include "adventure_ai.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
@@ -57,6 +57,8 @@
 #include "town.h"
 #include "turn_duration_timer.h"
 #include "va.h"
+
+#include <iostream>
 
 static int const k_map_version = 10;
 static int const k_map_version_artifacts = 2;
@@ -137,9 +139,9 @@ static int const k_pathfinding_cost_reduction[k_skill_mastery_count + 1] = {0, 2
 DATA(0x00989170)
 static float const k_toughness_defense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
 DATA(0x00989188)
-static float const k_combat_defense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
+static float const k_combat_defense_reduction[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
 DATA(0x009891a0)
-static float const k_archery_defense[k_skill_mastery_count + 1] = {1, 1, 1.5, 2, 2, 2};
+static float const k_archery_defense_reduction[k_skill_mastery_count + 1] = {1, 1, 1.5, 2, 2, 2};
 DATA(0x009891b8)
 static float const k_combat_offense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 4};
 DATA(0x009891d0)
@@ -206,7 +208,7 @@ bool read_old_timed_event(std::streambuf& stream, int script_version, t_ownable_
 namespace
 {
 // Waits until a player at another computer has chosen a skill.
-class t_level_up_listener : public t_network_message_processor
+class t_level_up_listener : private t_network_message_processor
 {
 public:
 	t_level_up_listener(t_window* parent, t_adventure_frame* frame, unsigned long player_id);
@@ -400,15 +402,15 @@ void t_hero::set_class(t_hero_class new_class)
 }
 
 VA(0x00729970, 0x12e)
-std::string t_hero::get_name(bool capitalize, int count) const
+std::string t_hero::get_name(bool with_article, int count) const
 {
 	return m_name;
 }
 
 VA(0x00729aa0, 0x55)
-t_cached_ptr<t_bitmap_layer> t_hero::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_hero::get_portrait(int size, bool as_living) const
 {
-	if (!living && m_is_dead)
+	if (!as_living && m_is_dead)
 		return get_dead_portrait(size);
 	return get_hero_portrait(m_portrait_id, size);
 }
@@ -1063,7 +1065,8 @@ void t_hero::check_level(t_adventure_map const& map, t_adventure_frame* frame, t
 	check_level(map, frame, frame, player);
 }
 
-// The computer wants toughness and magic resistance as the hero grows; anything else is left to chance.
+// Chooses when nobody can be asked: for the computer, for the levels that a map gives any hero, and for a player who does not
+// answer. Combat (toughness here) and Magic Resistance come first as the hero grows; anything else is left to chance.
 static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> const& choices)
 {
 	int i;
@@ -1297,7 +1300,7 @@ std::string t_hero::get_reflexive_pronoun() const
 }
 
 VA(0x0072d6f0, 0x175)
-void t_hero::get_income(int days, t_material_array& result) const
+void t_hero::get_income(int day, t_material_array& result) const
 {
 	if (is_dead())
 		return;
@@ -1324,13 +1327,13 @@ void t_hero::get_income(int days, t_material_array& result) const
 		{
 			// The rest comes as one piece on some of the days, and not all materials come on the same day.
 			int period = 200 / remainder;
-			int day = days;
+			int shifted_day = day;
 
 			if (i <= 2)
-				day += (i - 1) * period / 2;
+				shifted_day += (i - 1) * period / 2;
 			else
-				day += (i - 3) * period / 4;
-			if (day * remainder / 200 > (day - 1) * remainder / 200)
+				shifted_day += (i - 3) * period / 4;
+			if (shifted_day * remainder / 200 > (shifted_day - 1) * remainder / 200)
 				result[i]++;
 		}
 	}
@@ -1385,9 +1388,9 @@ static t_creature_type choose_summoned_creature(t_creature_array& army, int leve
 }
 
 VA(0x0072da20, 0x114)
-void t_hero::process_new_day(t_player* player, bool in_town, t_creature_array* army, int day)
+void t_hero::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
 {
-	t_creature_stack::process_new_day(player, in_town, army, day);
+	t_creature_stack::process_new_day(player, creatures_grow, army, day);
 	if (m_is_dead)
 		return;
 	get_hit_points();
@@ -1434,7 +1437,7 @@ void t_hero::learn_spells(t_town const* town)
 }
 
 VA(0x0072db90, 0x7e)
-int t_hero::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const
+int t_hero::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
 	t_town_type alignment = get_spell_alignment(spell);
 	int         percentage = 20 * (m_skills[k_spell_power_skills[alignment]] + 1);
@@ -2069,7 +2072,7 @@ bool t_hero::write_events(std::streambuf& stream) const
 }
 
 VA(0x00730890, 0x13)
-int t_hero::get_experience_value(int level) const
+int t_hero::get_experience_value(int count) const
 {
 	return (m_level + 1) * 100;
 }
@@ -2562,8 +2565,8 @@ VA(0x00732060, 0x2a)
 float t_hero::get_defense_reduction(bool ranged) const
 {
 	if (ranged)
-		return k_archery_defense[get_skill(k_skill_archery) + 1];
-	return k_combat_defense[get_skill(k_skill_combat) + 1];
+		return k_archery_defense_reduction[get_skill(k_skill_archery) + 1];
+	return k_combat_defense_reduction[get_skill(k_skill_combat) + 1];
 }
 
 VA(0x00732090, 0x84)

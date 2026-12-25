@@ -100,7 +100,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 			count++;
 	}
 
-	int index = battlefield.get_random(creature->get_creature_id(), caster.get_creature_id(), 16) % count;
+	int index = battlefield.get_random()(count, creature->get_creature_id(), caster.get_creature_id(), 16);
 
 	for (iterator = points.begin(); iterator != points.end(); ++iterator)
 	{
@@ -150,7 +150,7 @@ bool t_summoning_spell::begin_casting()
 		m_creature = new t_combat_creature(m_battlefield, stack, -1, 0, scale, defender);
 		if (!place_summoned_creature(*caster, m_creature))
 		{
-			m_battlefield.get_combat_window()->net_cancel_spell();
+			m_battlefield.get_combat_window()->net_send_skip_creature_id();
 			if (!m_battlefield.is_computer_controlled(defender) && !m_battlefield.get_combat_window()->is_remote(defender))
 			{
 				std::string text = replace_keywords(k_text_no_room, "%creatures", stack->get_name(false, -1));

@@ -25,7 +25,7 @@ public:
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                               t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual int   get_version() const;
 	virtual void  place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);

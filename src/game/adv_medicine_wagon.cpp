@@ -136,7 +136,7 @@ bool t_adv_medicine_wagon::read(std::streambuf& stream, t_qualified_adv_object_t
 }
 
 VA(0x00447960, 0x3d)
-float t_adv_medicine_wagon::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_medicine_wagon::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	return maximum(army.get_owner()->ai_get_artifact_value(k_artifact_item) * 2, k_minimum_ai_value);
 }

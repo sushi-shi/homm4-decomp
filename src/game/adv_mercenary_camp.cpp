@@ -36,7 +36,7 @@ void t_adv_mercenary_camp::visit(t_hero* hero)
 }
 
 VA(0x004482e0, 0x61)
-float t_adv_mercenary_camp::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_mercenary_camp::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float value = 0;
 	int   i;

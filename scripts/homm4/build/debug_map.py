@@ -67,6 +67,7 @@ STRING = re.compile(r"\?\?_C@_0([A-P]+@|[0-9])[A-P]+@(.*)$")
 NUMBER = re.compile(r"(?<=\$S)\d+(?=@)")
 #: Free templates: their names hold no arguments, so two of them are no pair.
 LIBRARY = re.compile(r"\?\w+@std@@Y")
+FREE = re.compile(r"\?(\?\w)?\w*@(\?%[^@]*@)?@Y")
 INITIALIZER = re.compile(r"_\$E\d+$")
 #: Our headers stand in a folder of their own, the original ones beside the sources.
 HEADERS = re.compile(r"C:\\Work\\(?:include\\)?game\\", re.I)
@@ -260,6 +261,8 @@ class Maps:
         for shape in here.values():
             by_name[qualified(plain(shape.name))].append(shape)
         left = {k: shape for k, shape in here.items() if k not in there}
+        # read(stream, t_skill&) and read(stream, t_hero&): where one overload of a free function agrees, two others are no pair.
+        overloads = {qualified(plain(shape.name)) for k, shape in there.items() if k in here and FREE.match(shape.name)}
         lost = []
         for k, shape in there.items():
             ours = here.get(k)
@@ -277,7 +280,8 @@ class Maps:
         names = self.renamed(lost, left)
         for shape in lost:
             name = plain(shape.name)
-            twins = [] if LIBRARY.match(name) else [ours for ours in by_name[qualified(name)] if key(ours) in left]
+            twins = [ours for ours in by_name[qualified(name)] if key(ours) in left
+                     and not LIBRARY.match(name) and (qualified(name) not in overloads or spelling(name, plain(ours.name)))]
             twin = min(twins, key=lambda ours: (spelling(name, plain(ours.name)) is None, -alike(name, plain(ours.name)), ours.name), default=None)
             said = twin and (f"{shape.kind}, ours {twin.kind}" if name == plain(twin.name) else spelling(name, plain(twin.name)))
             k = names.get(key(shape))

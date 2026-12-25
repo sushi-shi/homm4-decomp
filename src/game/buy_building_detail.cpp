@@ -186,7 +186,7 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 	}
 }
 
-// Evidence: the Mac program has it at this place (0x1c6a50).
+// Evidence: the Mac version has it at this place (0x1c6a50).
 void t_buy_building_detail::close_dialog()
 {
 	if (is_open())

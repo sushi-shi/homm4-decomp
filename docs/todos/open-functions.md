@@ -9,7 +9,7 @@ compiler brings the original, `source` if none does.
 
 | Function | Unit | Decision | What is left |
 | --- | --- | --- | --- |
-| `0x0047b720` `t_adventure_ai::do_turn` | `adventure_ai` | | not examined. The unnamed function `0x0047bd00` behind it is no lost source: it ends the static mark of the `PROFILE_BLOCK` in `do_turn`, and nothing else refers to it |
+| `0x0047b720` `t_adventure_ai::do_turn` | `adventure_ai` | | every other statement agrees with 2002; the five calls of the debug build are in no release (1.0, 1.x, Complete, the Mac). Where they stand 62 to 74 tuples of cost and about 19 lines are missing here, so a block that a constant switches off is still in the source of Complete ([its three signs](../vc6/inliner.md)); with invented calls in such a block the function is exact. Which functions they are is not known. The unnamed function `0x0047bd00` behind it is no lost source: it ends the static mark of the `PROFILE_BLOCK` in `do_turn`, and nothing else refers to it |
 | `0x004a48d0` `t_adventure_frame::~t_adventure_frame` | `adventure_frame` | one | one register: ECX for the address of a member, ours takes EAX |
 | `0x004bd620` `t_adventure_frame::menu_click` | `adventure_frame` | source | the original costs 1 to 6 tuples more and joins the ends of the last two arms |
 | `0x004c4a50` `t_adventure_frame::evaluate_victory_condition` | `adventure_frame` | source | one place in the frame |

@@ -3,4 +3,4 @@ name	hash	note
 -::allied_split_handler(t_creature_array_window::t_split_min_max_data &, int)	0117a5985224	beside 2002; the replay map came with Complete
 -::validate_allied_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &, int)	7ac1ef2fa4e0	beside 2002; the replay map came with Complete
 clear_foreign_creature_array_window_controls(t_creature_array_window *)	84276f9ae7a6	beside 2002; the replay map came with Complete
-setup_foreign_creature_array_window_controls(t_adventure_map &, t_creature_array_window *)	cdf79f88ac9c	beside 2002; the replay map came with Complete
+setup_foreign_creature_array_window_controls(t_adventure_map &, t_creature_array_window *)	08b105213898	compiled without the question can_act() at the head, which came with the replay map of Complete: equal, 12 calls

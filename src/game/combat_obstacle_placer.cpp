@@ -642,7 +642,8 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	place_obstacle(choice.data->name, point);
 }
 
-// Not exact: the 2002 build adds t_map_point_2d(7, 7) to the corner, and calls four more functions after find_obstruction.
+// Not exact: VC6 copies more functions into the last part than in the original. The 2002 build has four more calls here,
+// from the finder on; Complete's code shows nothing of them, not even the zeros that another point would store.
 VA(0x0060A680, 0x469)
 void t_combat_obstacle_placer::execute()
 {

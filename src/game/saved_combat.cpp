@@ -55,7 +55,7 @@ t_saved_combat::t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat
 // Folded with t_potential_creature::get_footprint_size.
 t_combat_context* t_saved_combat::get_context() const
 {
-	return m_context.get();
+	return m_context;
 }
 
 DATA(0x00ac1c00)
@@ -117,7 +117,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 	else
 		m_seed = get<int>(stream);
 	m_battlefield = new t_battlefield(m_context->get_attacker(), m_context->get_defender(), m_escape_data, m_seed);
-	return m_battlefield->read(stream, m_context.get());
+	return m_battlefield->read(stream, m_context);
 }
 
 VA(0x0080dea0, 0xf2)
@@ -235,7 +235,7 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 // Folded with t_town::get_ai_town_data_cache.
 t_battlefield_terrain_map* t_saved_combat::get_terrain_map()
 {
-	return m_terrain_map.get();
+	return m_terrain_map;
 }
 
 VA(0x0080e6c0, 0xa0)

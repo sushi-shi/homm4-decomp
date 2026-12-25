@@ -207,7 +207,7 @@ VA(0x006791c0, 0x36)
 void t_scenario_dialog::begin_clicked(t_button* button)
 {
 	set_music_volume(g_old_music_volume);
-	if (m_voice_over.get() != 0)
+	if (m_voice_over)
 		m_voice_over->fade_out(true);
 	close(true);
 	m_modal_result = 1;
@@ -217,7 +217,7 @@ VA(0x00679200, 0x2f)
 void t_scenario_dialog::cancel_clicked(t_button* button)
 {
 	set_music_volume(g_old_music_volume);
-	if (m_voice_over.get() != 0)
+	if (m_voice_over)
 		m_voice_over->fade_out(true);
 	close(true);
 }
@@ -544,7 +544,7 @@ void t_scenario_dialog::pause_clicked(t_button* button)
 	{
 		if (!m_is_paused)
 		{
-			if (m_voice_over.get() != 0)
+			if (m_voice_over)
 				m_voice_over->stop(false);
 			if (m_voice_text->is_active())
 				m_voice_text->suspend_idle_processing();
@@ -557,7 +557,7 @@ void t_scenario_dialog::pause_clicked(t_button* button)
 	{
 		if (m_is_paused)
 		{
-			if (m_voice_over.get() != 0 && !m_voice_over->is_playing())
+			if (m_voice_over && !m_voice_over->is_playing())
 				m_voice_over->play(0, false, false);
 			if (!m_voice_text->is_active())
 				m_voice_text->resume_idle_processing();
@@ -577,7 +577,7 @@ void t_scenario_dialog::replay_clicked(t_button* button)
 		m_voice_text->set_elapsed_time(0);
 		if (!m_voice_text->is_active())
 			m_voice_text->resume_idle_processing();
-		if (m_voice_over.get() != 0)
+		if (m_voice_over)
 			m_voice_over->stop(true);
 		play_voice_over_sound();
 	}
@@ -588,7 +588,7 @@ void t_scenario_dialog::play_voice_over_sound()
 {
 	t_map_header const& map_header = m_header->get_map_header(m_scenario);
 
-	if (m_voice_over.get() != 0)
+	if (m_voice_over)
 		m_voice_over->stop(true);
 
 	std::string                        name = "voice_over.";

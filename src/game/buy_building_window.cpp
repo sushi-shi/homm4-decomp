@@ -241,7 +241,8 @@ t_buy_building_window::t_buy_building_window(t_town* town, t_window* parent, t_a
 VA(0x005a6670, 0x12c)
 void set_button_state(t_button_info* buttons, t_town const* town, t_button_map const* map, int count)
 {
-	int player_number = town->get_map()->get_local_player_number();
+	t_adventure_map* adventure_map = town->get_map();
+	int              player_number = adventure_map->get_local_player_number();
 
 	for (int i = 0; i < count; i++)
 	{
@@ -267,7 +268,9 @@ void set_button_state(t_button_info* buttons, t_town const* town, t_button_map c
 			state = k_state_not_possible;
 		else
 			state = k_state_available;
-		if (state < info.state || state == info.state && state != k_state_built)
+		if (state < info.state)
+			continue;
+		if (state == info.state && state != k_state_built)
 			continue;
 		info.state = state;
 		info.building = building;
@@ -306,14 +309,17 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	bars[k_state_not_owner] = bars[k_state_not_possible];
 	bars[k_state_available] = m_bitmaps->find("green bar");
 
-	int                   row_counts[k_button_rows] = { 0 };
+	int                   row_counts[k_button_rows];
 	int                   row_steps[k_button_rows];
 	int                   row_starts[k_button_rows];
 	t_bitmap_layer const* rows[k_button_rows];
 	int                   row;
 
 	for (row = 0; row < k_button_rows; row++)
+	{
+		row_counts[row] = 0;
 		rows[row] = m_bitmaps->find(format_string("row %i", row + 1));
+	}
 	for (i = 0; i < k_button_count; i++)
 	{
 		if (buttons[i].state != k_state_none)

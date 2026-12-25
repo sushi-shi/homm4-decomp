@@ -163,14 +163,18 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 	if (count == 0)
 		return;
 
+	int                 number;
+	t_screen_rect       rect;
+	t_screen_rect       icon_rect;
 	t_screen_rect       text_rect;
+	t_screen_point      offset;
 	std::string         text;
 	t_help_block const& help = get_help_block("material_display");
-	t_screen_rect       rect = m_bitmaps->find("resource_1")->get_rect();
-	t_screen_rect       icon_rect = m_material_icons->find(k_material_keyword[0])->get_rect();
-	t_screen_point      offset((rect.width() - icon_rect.width()) / 2, (rect.height() - icon_rect.height()) / 2);
-	int                 number = 1;
 
+	rect = m_bitmaps->find("resource_1")->get_rect();
+	icon_rect = m_material_icons->find(k_material_keyword[0])->get_rect();
+	offset = t_screen_point((rect.width() - icon_rect.width()) / 2, (rect.height() - icon_rect.height()) / 2);
+	number = 1;
 	for (i = 0; i < k_material_count; i++)
 	{
 		if (cost[i] > 0)

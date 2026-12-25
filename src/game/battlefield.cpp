@@ -64,6 +64,7 @@
 #include "combat_user_action.h"
 #include "combat_window.h"
 #include "compound_object.h"
+#include "compound_object_model.h"
 #include "convert_16_bit.h"
 #include "counted_animation.h"
 #include "creature.h"

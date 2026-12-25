@@ -6,6 +6,7 @@
 
 #include "counted_ptr.h"
 #include "memory_buffer.h"
+#include "resource_traits.h"
 
 // How the data is packed in carryover.dat, see compression.h.
 extern long const k_carryover_compression;
@@ -28,6 +29,14 @@ public:
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_data_buffer; // a t_carryover_data
 	bool                                   m_has_data;    // else it says only that the campaign was won
+};
+
+template <>
+class t_resource_traits<t_cross_campaign_carryover>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 inline bool read(std::streambuf& stream, t_cross_campaign_carryover& data)

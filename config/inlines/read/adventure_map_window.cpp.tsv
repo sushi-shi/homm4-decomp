@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_adventure_map_window::adv_object_hit_test(const t_screen_point &) const	3db39cd4d9a9	read beside 2002, nothing lost
-t_adventure_map_window::check_enemy_attack(t_army *, t_handler)	6c106d070351	compiled with `if (attempt_retreat(enemy, direction, this)) return;` behind enemy->get_position(): all calls of both equal but for four of 2002 between the two, 1d 14 10 14 bytes, not known; the position is copied into a local beyond 0x80 there (+3), and so are the temporaries of the second path finder (+6 +3 +6)
+t_adventure_map_window::check_enemy_attack(t_army *, t_handler)	f4f5f975c872	compiled with the retreat of the debug build, `if ((abs(enemy_position.row - position.row) > 1 || abs(enemy_position.column - position.column) > 1) && enemy->ai_value() * 5.0 <= army->ai_value() && attempt_retreat(enemy, direction, this)) return;`: equal, 0x755 bytes and 73 calls; the Mac program of 2.2 showed the condition. Complete keeps the local alone: exact with SP5 and RTM; before: compiled with `if (attempt_retreat(enemy, direction, this)) return;` behind enemy->get_position(): all calls of both equal but for four of 2002 between the two, 1d 14 10 14 bytes, not known; the position is copied into a local beyond 0x80 there (+3), and so are the temporaries of the second path finder (+6 +3 +6)
 t_adventure_map_window::clear_enemy_attack()	f6c187c6fdaf	read beside 2002, nothing lost
 t_adventure_map_window::clear_spell_targeter()	7e27c0b2eb92	read beside 2002, nothing lost
 t_adventure_map_window::create_back_buffer(const t_screen_point &)	751722921fb5	read beside 2002, nothing lost

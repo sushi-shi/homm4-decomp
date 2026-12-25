@@ -152,6 +152,11 @@ t_text_window* t_combat_results_dialog::add_text_creature_select(std::string con
 	return window;
 }
 
+void t_combat_results_dialog::ok_clicked(t_button* button)
+{
+	close();
+}
+
 VA(0x006aa320, 0x2f5)
 void t_combat_results_dialog::create_buttons()
 {
@@ -426,9 +431,4 @@ void t_combat_results_dialog::initialize(t_combat_escape_data const& escape_data
 	create_text(escape_data);
 	create_icons();
 	create_buttons();
-}
-
-void t_combat_results_dialog::ok_clicked(t_button* button)
-{
-	close();
 }

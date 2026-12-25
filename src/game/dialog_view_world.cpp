@@ -926,16 +926,16 @@ namespace
 		return m_back_buffer;
 	}
 
-	VA(0x006fffd0, 0x13)
-	void t_mini_map_pane::on_rect_dirtied(t_screen_rect const& rect)
-	{
-		invalidate(rect);
-	}
-
 	// The view goes to where the mouse is.
 	void t_mini_map_pane::drag(t_screen_point const& point)
 	{
 		m_move_handler(m_renderer->mini_to_view(point) - m_renderer->get_viewport_rect().size() / 2);
+	}
+
+	VA(0x006fffd0, 0x13)
+	void t_mini_map_pane::on_rect_dirtied(t_screen_rect const& rect)
+	{
+		invalidate(rect);
 	}
 
 	char const* get_text_layout_name(t_adv_object_icon_type type)
@@ -972,6 +972,20 @@ namespace
 		return texts[type];
 	}
 
+	char const* get_icon_layout_name(t_adv_object_icon_type type)
+	{
+		assert(type >= 0 && type < k_icon_type_count);
+
+		DATA(0x00987bb8)
+		static char const* const icon_layout_names[k_icon_type_count] = {
+			"alchemist's_lab", "armies", "artifacts", "dwellings", "crystal", "crystal_mine", "gem_mine", "gems",
+			"gold", "gold_mine", "mercury", "ore", "ore_mine", "sawmill", "gates", "sulfur", "sulfur_mine",
+			"teleporters", "towns", "wood",
+		};
+
+		return icon_layout_names[type];
+	}
+
 	// Keeps the view on the map, or in the middle of it if the map is smaller.
 	VA(0x00700260, 0x96)
 	void clamp_map_viewport_pos(t_screen_point& point, t_screen_point const& size, t_screen_rect const& map_rect)
@@ -996,20 +1010,6 @@ namespace
 		}
 		else
 			point.y = map_rect.top + (map_size.y - size.y) / 2;
-	}
-
-	char const* get_icon_layout_name(t_adv_object_icon_type type)
-	{
-		assert(type >= 0 && type < k_icon_type_count);
-
-		DATA(0x00987bb8)
-		static char const* const icon_layout_names[k_icon_type_count] = {
-			"alchemist's_lab", "armies", "artifacts", "dwellings", "crystal", "crystal_mine", "gem_mine", "gems",
-			"gold", "gold_mine", "mercury", "ore", "ore_mine", "sawmill", "gates", "sulfur", "sulfur_mine",
-			"teleporters", "towns", "wood",
-		};
-
-		return icon_layout_names[type];
 	}
 }
 

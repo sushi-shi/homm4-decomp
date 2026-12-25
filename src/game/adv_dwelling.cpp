@@ -250,6 +250,11 @@ bool t_adv_dwelling::read_from_map(std::streambuf& stream, t_progress_handler* h
 	return true;
 }
 
+int t_adv_dwelling::get_version() const
+{
+	return k_version;
+}
+
 VA(0x0043cae0, 0x26c)
 bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
@@ -282,11 +287,6 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	if (version < 5)
 		m_population = m_population * k_population_unit / k_old_population_unit;
 	return true;
-}
-
-int t_adv_dwelling::get_version() const
-{
-	return k_version;
 }
 
 // Retail bug: who has visited the dwelling is not saved, as it is for the blacksmith, the mine and

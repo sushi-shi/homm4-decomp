@@ -318,6 +318,11 @@ namespace
 	};
 }
 
+double const get_scale_factor()
+{
+	return get_main_window_rect().width() * k_scale_per_pixel;
+}
+
 VA(0x008ab0d0, 0x270)
 t_backdrop_caches::t_backdrop_caches(double scale)
 {
@@ -491,11 +496,6 @@ void t_visiting_army_selector::choose_visiting_army_helper(t_adv_map_point const
 			return;
 		}
 	}
-}
-
-double const get_scale_factor()
-{
-	return get_main_window_rect().width() * k_scale_per_pixel;
 }
 
 // The images for the size of the main window, which are made when a town is first shown with it.

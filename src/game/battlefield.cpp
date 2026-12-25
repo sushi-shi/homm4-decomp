@@ -195,25 +195,6 @@ t_attack_angle const* t_attack_angle_list::get_farthest() const
 	return result;
 }
 
-// The program has no copy of the four functions of this class.
-t_battlefield::t_end_damage_spell_data::t_end_damage_spell_data(t_combat_creature* creature, t_spell spell,
-                                                                t_combat_action_message const& message)
-	: m_creature(creature), m_spell(spell), m_message(message)
-{
-}
-t_combat_creature* t_battlefield::t_end_damage_spell_data::get_creature() const
-{
-	return m_creature;
-}
-t_spell t_battlefield::t_end_damage_spell_data::get_spell() const
-{
-	return m_spell;
-}
-t_combat_action_message const& t_battlefield::t_end_damage_spell_data::get_message() const
-{
-	return m_message;
-}
-
 VA(0x0055e210, 0x16c)
 t_battlefield::t_missile_strike_data::t_missile_strike_data(bool is_physical_attack, t_combat_action_message const& message)
 	: m_is_physical_attack(is_physical_attack), m_message(message)
@@ -228,6 +209,28 @@ bool t_battlefield::t_missile_strike_data::get_is_physical_attack() const
 
 VA(0x0055e390, 0x4)
 t_combat_action_message const& t_battlefield::t_missile_strike_data::get_message() const
+{
+	return m_message;
+}
+
+// The program has no copy of the four functions of this class.
+t_battlefield::t_end_damage_spell_data::t_end_damage_spell_data(t_combat_creature* creature, t_spell spell,
+                                                                t_combat_action_message const& message)
+	: m_creature(creature), m_spell(spell), m_message(message)
+{
+}
+
+t_combat_creature* t_battlefield::t_end_damage_spell_data::get_creature() const
+{
+	return m_creature;
+}
+
+t_spell t_battlefield::t_end_damage_spell_data::get_spell() const
+{
+	return m_spell;
+}
+
+t_combat_action_message const& t_battlefield::t_end_damage_spell_data::get_message() const
 {
 	return m_message;
 }
@@ -2112,52 +2115,6 @@ void t_battlefield::remote_action_started(unsigned int action_id)
 	}
 }
 
-// Starts the animation of every creature whose good morale lets it act earlier in this round.
-bool t_battlefield::show_good_morale()
-{
-	bool                             shown = false;
-	t_combat_creature_list::iterator position;
-
-	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
-	{
-		t_combat_creature* other = *position;
-
-		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
-			continue;
-		if (other->got_good_morale() && other->show_morale_animation())
-			shown = true;
-	}
-	return shown;
-}
-
-bool t_battlefield::show_bad_morale()
-{
-	bool                             shown = false;
-	t_combat_creature_list::iterator position;
-
-	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
-	{
-		t_combat_creature* other = *position;
-
-		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
-			continue;
-		if (other->show_morale_animation())
-			shown = true;
-	}
-	return shown;
-}
-
-void t_battlefield::update_retaliation()
-{
-	t_combat_creature_list::iterator position;
-	t_combat_creature_list::iterator stop;
-	int                              time = get_retaliation_time_stamp();
-
-	stop = m_creatures.end();
-	for (position = m_creatures.begin(); position != stop; ++position)
-		(*position)->update_retaliation(time);
-}
-
 DATA(0x00a58c68)
 static t_spell k_incapacitating_spells[]
 	= { k_spell_blind, k_spell_stun, k_spell_terror, k_spell_confusion, k_spell_summon_stinkbug };
@@ -3576,6 +3533,41 @@ t_combat_creature* t_battlefield::select_next_creature(bool defender)
 			result = creature;
 	}
 	return result;
+}
+
+// Starts the animation of every creature whose good morale lets it act earlier in this round.
+bool t_battlefield::show_good_morale()
+{
+	bool                             shown = false;
+	t_combat_creature_list::iterator position;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	{
+		t_combat_creature* other = *position;
+
+		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
+			continue;
+		if (other->got_good_morale() && other->show_morale_animation())
+			shown = true;
+	}
+	return shown;
+}
+
+bool t_battlefield::show_bad_morale()
+{
+	bool                             shown = false;
+	t_combat_creature_list::iterator position;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	{
+		t_combat_creature* other = *position;
+
+		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
+			continue;
+		if (other->show_morale_animation())
+			shown = true;
+	}
+	return shown;
 }
 
 // Lets the game go on for some time, in milliseconds.
@@ -5858,6 +5850,17 @@ VA(0x00577ef0, 0x8)
 int t_battlefield::get_retaliation_time_stamp() const
 {
 	return m_acting_creature->get_adjusted_speed();
+}
+
+void t_battlefield::update_retaliation()
+{
+	t_combat_creature_list::iterator position;
+	t_combat_creature_list::iterator stop;
+	int                              time = get_retaliation_time_stamp();
+
+	stop = m_creatures.end();
+	for (position = m_creatures.begin(); position != stop; ++position)
+		(*position)->update_retaliation(time);
 }
 
 VA(0x00577f00, 0x10)

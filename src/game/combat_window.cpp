@@ -762,6 +762,12 @@ void t_combat_window::start()
 	m_battlefield->update_state();
 }
 
+void t_combat_window::quit()
+{
+	if (yes_no_dialog(k_text_do_you_want_to_quit))
+		m_context->get_adventure_frame()->do_quit(0);
+}
+
 VA(0x0062be30, 0x7)
 t_battlefield_terrain_map* t_combat_window::get_terrain_map()
 {
@@ -2397,12 +2403,6 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 	}
 	creature->set_cheating(state);
 	battlefield.change_model(*creature, model);
-}
-
-void t_combat_window::quit()
-{
-	if (yes_no_dialog(k_text_do_you_want_to_quit))
-		m_context->get_adventure_frame()->do_quit(0);
 }
 
 VA(0x006326d0, 0x230)

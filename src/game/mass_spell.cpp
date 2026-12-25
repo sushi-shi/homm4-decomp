@@ -901,16 +901,16 @@ bool t_life_drain::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_pt
 	return true;
 }
 
-double t_life_drain::get_cancel_weight(t_combat_creature const&) const
-{
-	return 0.0;
-}
-
 // Dead in retail (never called).
 VA(0x0078ef50, 0x8)
 int t_life_drain::get_value(t_combat_creature*) const
 {
 	return 10;
+}
+
+double t_life_drain::get_cancel_weight(t_combat_creature const&) const
+{
+	return 0.0;
 }
 
 VA(0x0078ef60, 0x189)

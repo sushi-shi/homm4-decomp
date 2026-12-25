@@ -65,6 +65,20 @@ static int const k_initial_budget[2][k_difficulty_count][k_material_count] =
 	}
 };
 
+namespace
+{
+	void add_creature_stacks_to_set(t_creature_array& army, t_player::t_creature_stack_set& stacks)
+	{
+		int i;
+
+		for (i = 0; i < t_creature_array::k_size; i++)
+		{
+			if (army[i].get_number() > 0)
+				stacks.insert(&army[i]);
+		}
+	}
+}
+
 VA(0x007df600, 0x48)
 t_material_array get_initial_budget(t_difficulty difficulty)
 {
@@ -358,20 +372,6 @@ void t_player::add(t_mine* mine)
 		}
 	}
 	m_mines.insert(m_mines.begin(), mine);
-}
-
-namespace
-{
-	void add_creature_stacks_to_set(t_creature_array& army, t_player::t_creature_stack_set& stacks)
-	{
-		int i;
-
-		for (i = 0; i < t_creature_array::k_size; i++)
-		{
-			if (army[i].get_number() > 0)
-				stacks.insert(&army[i]);
-		}
-	}
 }
 
 VA(0x007e0d50, 0x298)
@@ -1258,12 +1258,6 @@ unsigned char t_player::get_building_delay() const
 	return 1;
 }
 
-VA(0x007e3940, 0x15)
-void t_player::ai_set_discretionary_funds(t_material_array const& funds)
-{
-	m_ai_discretionary_funds = funds;
-}
-
 t_material_array const& t_player::ai_get_discretionary_funds() const
 {
 	return m_ai_discretionary_funds;
@@ -1273,6 +1267,12 @@ t_material_array const& t_player::ai_get_discretionary_funds() const
 void t_player::ai_set_discretionary_amount(int material, int amount)
 {
 	m_ai_discretionary_funds[material] = amount;
+}
+
+VA(0x007e3940, 0x15)
+void t_player::ai_set_discretionary_funds(t_material_array const& funds)
+{
+	m_ai_discretionary_funds = funds;
 }
 
 VA(0x007e3960, 0xb)

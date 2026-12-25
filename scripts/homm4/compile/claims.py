@@ -88,6 +88,10 @@ class Tokens:
         text = self.text[self.items[start].start:self.items[end].end]
         return Definition(claims, self.lines[start], cpp_tokens.fingerprint(text))
 
+    def names(self, word: str, first: int, last: int) -> bool:
+        """Whether the word is a token on the lines `first` to `last`."""
+        return any(item.text == word for item in self.items[bisect_right(self.lines, first - 1):bisect_right(self.lines, last)])
+
     def closing(self, brace: int) -> int:
         depth = 0
         for at in range(brace, len(self.items)):
@@ -127,16 +131,23 @@ def functions(object_: coff.Coff) -> list[tuple[coff.Symbol, Path | None, int]]:
             waiting = symbol
         elif symbol.name == ".bf" and waiting is not None:
             number = int.from_bytes(symbol.aux[4:6], "little")
-            line = opening(file, number) if file else None
+            line = opening(file, number, waiting.name) if file else None
             found.append((waiting, file if line else None, line or number))
             waiting = None
     return found
 
 
-def opening(path: Path, number: int) -> int | None:
-    """The line of the opening brace to which the compiler gives this number, if a function begins there."""
+def opening(path: Path, number: int, symbol: str) -> int | None:
+    """The line of the opening brace to which the compiler gives this number, if a function begins there. Behind `#line` two functions
+    can open on lines with one number: then it is the one that has the name of the symbol."""
     lines = line_numbers.lines(path, number)
-    return lines[0] if len(lines) == 1 else next((line for line in lines if tokens(path).definition(line)), None)
+    if len(lines) == 1:
+        return lines[0]
+    text = tokens(path)
+    found = {line: definition for line in lines if (definition := text.definition(line))}
+    if len(found) > 1 and (name := re.match(r"\?(\w+)@", symbol)):
+        return next((line for line, definition in found.items() if text.names(name[1], definition.line, line)), next(iter(found)))
+    return next(iter(found), None)
 
 
 def brace(path: Path, line: int) -> int:

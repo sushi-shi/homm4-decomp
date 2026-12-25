@@ -6,7 +6,7 @@
 
     objdiff/base/*.obj  in the order of link-order.tsv --+
     zlib's objects ------------------------> zlib.lib ---+
-    vendor-imports.tsv, stand-ins.tsv -----> *.lib ------+--LINK 6.00--> build/link/heroes4.exe, heroes4.map
+    imports/, stand-ins.tsv --------------> *.lib ------+--LINK 6.00--> build/link/heroes4.exe, heroes4.map
     src/game/heroes4.rc --RC.EXE---------> heroes4.res --+               build/link/unresolved.tsv
     C_FILES of src/game --CL.EXE---------> *.obj --------+
     the libraries of Visual C++ and of DirectX 8.0 ------+

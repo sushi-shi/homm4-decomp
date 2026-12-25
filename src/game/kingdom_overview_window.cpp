@@ -324,10 +324,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	create_army_list_screen();
 	create_hero_list_screen();
 	create_town_list_screen();
-	hide_army_list_screen();
-	hide_hero_list_screen();
-	show_town_list_screen(0);
-	m_scrollbar->set_position(0);
+	town_list_click(0);
 }
 
 VA(0x00753b20, 0x286)

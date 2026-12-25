@@ -113,8 +113,9 @@ t_text_window* t_combat_results_dialog::add_text(std::string const& text, std::s
 	t_screen_rect        rect;
 	t_cached_ptr<t_font> font;
 	t_text_window*       window;
+	t_bitmap_layer*      layer = m_bitmaps->find(name);
 
-	rect = m_bitmaps->find(name)->get_rect();
+	rect = layer->get_rect();
 	if (is_font_height)
 		font = get_font(size);
 	else

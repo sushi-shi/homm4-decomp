@@ -150,7 +150,6 @@ mac	rva	name	how
 0xfae0	0x14d40	?read_old_timed_event@?%C:\Work\game\abstract_town.cpp60926082@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@HAAVt_ownable_timed_event@@@Z	calls
 0xfef0	-	?set@?$bitset@$0CE@@std@@QAEAAV12@XZ	calls
 0xff20	0x18a50	?set@?$bitset@$0CL@@std@@QAEAAV12@I_N@Z	calls
-0xff60	-	?has@t_abstract_town@@QBE_NW4t_town_building@@@Z	calls
 0xff90	-	??4?$vector@V?$t_counted_ptr@Vt_ownable_continuous_event@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_continuous_event@@@@@std@@@std@@QAEAAV01@ABV01@@Z	calls
 0x102d0	-	?erase@?$set@PAVt_hero@@U?$less@PAVt_hero@@@std@@V?$allocator@PAVt_hero@@@3@@std@@QAEIABQAVt_hero@@@Z	calls
 0x109c0	0x3e5270	?fill_n@std@@YAXPAEHABH@Z	calls
@@ -8391,3 +8390,5 @@ mac	rva	name	how
 0x641c90	-	??0?$map@KUt_network_player_info@@U?$less@K@std@@V?$allocator@Ut_network_player_info@@@3@@std@@QAE@ABU?$less@K@1@ABV?$allocator@Ut_network_player_info@@@1@@Z	calls
 0x641e80	0x258880	??0t_data_lock@@QAE@XZ	calls
 0x642dd0	-	??1?$t_owned_array@G@@QAE@XZ	calls
+0xff60	0x18b90	?test@?$bitset@$0CL@@std@@QBE_NI@Z	read
+0x5c66f0	0x46d9f0	?add_artifact@t_spellbook_window@@IAEXABVt_artifact@@W4t_artifact_slot@@HABVt_spell_tester@@@Z	read

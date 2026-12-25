@@ -1,6 +1,6 @@
 // The places of the quests: a gate that opens, a guard that goes away and the hut of a seer.
 //
-// Evidence: the debug map has the class.
+// Evidence: the debug map has the classes.
 #ifndef QUEST_SITE_H
 #define QUEST_SITE_H
 

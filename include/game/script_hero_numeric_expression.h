@@ -20,8 +20,8 @@ public:
 }; // SIZE(t_script_hero_experience_level, 0xc)
 
 template <>
-class t_script_numeric_expression<k_expression_hero_experience_level>
-	: public t_script_numeric_expression_base<k_expression_hero_experience_level, t_script_hero_experience_level>
+class t_script_numeric_expression<k_script_numeric_hero_experience_level>
+	: public t_script_numeric_expression_base<k_script_numeric_hero_experience_level, t_script_hero_experience_level>
 {
 };
 
@@ -52,8 +52,8 @@ private:
 }; // SIZE(t_script_hero_skill_mastery, 0x10)
 
 template <>
-class t_script_numeric_expression<k_expression_hero_skill_mastery>
-	: public t_script_numeric_expression_base<k_expression_hero_skill_mastery, t_script_hero_skill_mastery>
+class t_script_numeric_expression<k_script_numeric_hero_skill_mastery>
+	: public t_script_numeric_expression_base<k_script_numeric_hero_skill_mastery, t_script_hero_skill_mastery>
 {
 };
 

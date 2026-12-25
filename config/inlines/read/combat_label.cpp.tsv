@@ -1,8 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_combat_label::compute_position(bool) const	821428346969	compiled with 4 bytes more in t_abstract_combat_object, so that m_creature lies beyond 0x80: equal
+t_combat_label::compute_position(bool) const	0d6134c5a7a5	compiled with 4 bytes more in t_abstract_combat_object, so that m_creature lies beyond 0x80: equal
 t_combat_label::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	537a21ca5cc4	compiled with 4 bytes more in t_abstract_combat_object, so that m_creature lies beyond 0x80: equal
 t_combat_label::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	9f2e77d2998c	compiled with 4 bytes more in t_abstract_combat_object, so that m_creature lies beyond 0x80: equal
+t_combat_label::get_depth() const	18dd397c5fa8	read, only a number has got a name
 t_combat_label::on_placed()	01cace34a71a	compiled with 4 bytes more in t_abstract_combat_object, so that m_creature lies beyond 0x80: equal
 t_combat_label::on_removed()	98797d3415e8	compiled with 4 bytes more in t_abstract_combat_object, so that m_creature lies beyond 0x80: equal
 t_combat_label::read(t_combat_reader &)	9f5b2076d6d0	compiled with 4 bytes more in t_abstract_combat_object and without the version as an argument of read_data: equal

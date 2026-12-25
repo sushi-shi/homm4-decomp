@@ -95,7 +95,7 @@ namespace
 
 VA(0x007ed1b0, 0x1ff)
 t_quest_origin_site::t_quest_origin_site(t_stationary_adventure_object const& other)
-	: t_stationary_adventure_object(other), m_completion_condition(new t_script_boolean_expression<k_expression_false>),
+	: t_stationary_adventure_object(other), m_completion_condition(new t_script_boolean_expression<k_script_boolean_false>),
 	  m_triggered_script(new t_script_action<k_script_sequence>)
 {
 	m_visited.reset();
@@ -412,7 +412,7 @@ void t_quest_origin_site::update_state()
 		m_map->record_update_event(this, false);
 }
 
-// Folded with t_creature_bank::on_event_record_start.
+// Evidence: folded with t_creature_bank::on_event_record_start.
 void t_quest_origin_site::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();

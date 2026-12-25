@@ -106,6 +106,17 @@ the link is left out where it no longer fits the program, and more is unknown th
 `homm4 projects --write` puts the same sources, flags and libraries into `src/heroes4.dsw` and `src/game/heroes4.dsp`
 ([the Visual C++ 6 project files](../reference/vc6-projects.md)).
 
+`homm4 clean` writes [the source branch](clean-source.md), and `--verify` builds it with the tools that the branch itself has:
+
+```
+ src/  include/  vendor/  docs/ --+
+ the tables of the link ----------+--> clean ------------> build/clean/ --publish--> the branch source-complete-3.0
+ scripts/homm4/clean/project/ ----+                             |
+                                                          CMake, Ninja
+                                                                |
+ objdiff/base/*.obj  link/heroes4.exe ----> clean --verify <----+--> build/clean-exact/
+```
+
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
 place without a review, and for a flagged lever without a row.

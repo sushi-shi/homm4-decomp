@@ -8,9 +8,10 @@ use homm4_read::Reader;
 use homm4_resource::{
     AdvActor, Battlefield, Castle, CombatActor, HighScores, ObstacleTable, Sound, StringTable, Table,
 };
+use homm4_save::SavedGame;
 
 use crate::archive::{latin1, Failure};
-use crate::campaign;
+use crate::{campaign, saved};
 
 /// Reads one file of a kind and says how many bytes its reader used, or nothing if there is no reader.
 pub fn read(kind: &str, bytes: &[u8]) -> Option<Result<usize, Failure>> {
@@ -31,6 +32,9 @@ fn data(kind: &str, reader: &mut Reader<'_>) -> Option<Result<(), Failure>> {
         "h4c" => campaign::read(reader),
         "high_scores" => checked(HighScores::read(reader)),
         "palette" => palette(reader),
+        "saved_game" => {
+            SavedGame::read(reader).map_err(|error| error.to_string()).and_then(|game| saved::packages(&game))
+        }
         "sound" => checked(Sound::read(reader)),
         "strings" => checked(StringTable::read(reader)),
         "table" => checked(Table::read(reader)),

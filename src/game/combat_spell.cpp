@@ -124,7 +124,7 @@ static t_external_string const k_combat_action_spell_shackle_effect("combat_acti
 
 namespace
 {
-	// Gives a part of the spell points to the creature that cast the leech.
+	// Gives half of what a spell costs to the creature that cast Magic Leech on its caster.
 	class t_magic_leech_action : public t_handler_base
 	{
 	public:

@@ -3,20 +3,20 @@ name	hash	note
 -::get_frequency(const std::string &)	db8ee1dbd10b	equal to 2002; equal to 2002
 get_obstacle_data()	6404dd04a580	equal to 2002
 get_weighting(t_obstacle_type)	568c7da0e4d5	equal to 2002
-read_adjacent_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	f9a08644577d	equal to 2002
-read_overlap_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	183eec64ee54	equal to 2002
-read_terrain_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	15cef1cec0a8	equal to 2002
+read_adjacent_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	1ff45490297d	equal to 2002
+read_overlap_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	e58f19916096	equal to 2002
+read_terrain_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	2b30d49a94e6	equal to 2002
 read_weights(t_obstacle_weighting *)	ea8895391bc5	equal to 2002: section set at its declaration too, continue for a word that names no obstacle, type_columns as the name (its place in the frame); before: 2002's while with row++ at the end is back; what is left is the place of locals (other names there) and section, which 2002 sets at its declaration (99.56 for Complete)
 t_combat_obstacle_placer::clear_rect(const t_map_rect_2d &)	638249c846c2	equal to 2002
-t_combat_obstacle_placer::clear_start_positions()	0e5afc514200	equal to 2002
+t_combat_obstacle_placer::clear_start_positions()	0aa528d97923	equal to 2002
 t_combat_obstacle_placer::cut_path(const t_map_point_2d &, const t_map_point_2d &, int)	2082a2e29143	compiled with random(n) for the generator of the battlefield: equal
 t_combat_obstacle_placer::cut_path(int)	0e0242a963e5	compiled with random(n) for the generator of the battlefield: equal
-t_combat_obstacle_placer::cut_paths()	90255d687623	compiled with random(n) for the generator of the battlefield: equal
+t_combat_obstacle_placer::cut_paths()	a1a44eccc7d0	compiled with random(n) for the generator of the battlefield: equal
 t_combat_obstacle_placer::examine(const t_map_point_2d &)	94a221337688	2002 has one random generator for the program; compiled so: all 27 calls, left 3 bytes for each use of weights, maximum and weight, which stand in front of counts there; four other names for the array were tried
-t_combat_obstacle_placer::execute()	8df599cc489e	equal to 2002 in all 51 calls, with an assert in front of the question for the same point; left: 3 bytes, one of the points nobody uses lies near in the frame there
+t_combat_obstacle_placer::execute()	5b862d43a7d1	equal to 2002 in all 51 calls, with an assert in front of the question for the same point; left: 3 bytes, one of the points nobody uses lies near in the frame there
 t_combat_obstacle_placer::get_weight(const t_combat_object_model_base &, const t_map_point_2d &) const	b9002fb61d2e	equal to 2002; equal to 2002 since the two parts of the sum have their locals (+c), exact with both compilers
-t_combat_obstacle_placer::place_obstacle(const std::string &, const t_map_point_2d &)	86377b6f6205	in 2002 the frame is 4 numbers smaller, as with one data and one i for the three loops, but with one i get_weight falls to 85.55; +9 in the first loop not explained: data.chance = n has this length, Complete stores nothing there
+t_combat_obstacle_placer::place_obstacle(const std::string &, const t_map_point_2d &)	cbc5e29c14c9	in 2002 the frame is 4 numbers smaller, as with one data and one i for the three loops, but with one i get_weight falls to 85.55; +9 in the first loop not explained: data.chance = n has this length, Complete stores nothing there
 t_combat_obstacle_placer::push_points(const t_map_point_2d &, int)	4f31d01362ec	equal to 2002
 t_combat_obstacle_placer::push_points(const t_map_rect_2d &, int)	bd4ab1ec8502	equal to 2002
 t_combat_obstacle_placer::t_combat_obstacle_placer(t_battlefield &, bool, int)	0758f8159080	equal to 2002
-t_obstacle_placer_data::t_obstacle_placer_data()	478eeca24f25	equal to 2002
+t_obstacle_placer_data::t_obstacle_placer_data()	85651a411964	equal to 2002

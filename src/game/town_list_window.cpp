@@ -117,7 +117,6 @@ void t_town_list_window::inserted(int index)
 	set_scrollbar();
 }
 
-// The game calls assign for the last image of the erased element, ours expands it.
 VA(0x008a46c0, 0x11a)
 void t_town_list_window::removed(int index)
 {
@@ -205,7 +204,7 @@ void t_town_list_window::update()
 		t_item&                  item = m_items[i];
 		t_adv_object_list_image& image = m_images[i + m_first_visible];
 
-		position = town->get_position(); // nobody uses it
+		position = town->get_position(); // Dead in retail (never used)
 		image.set_town(town);
 		item.picture->set_bitmap(image.get_bitmap());
 		item.map->set_renderer(&image.get_map_renderer(*m_map, m_team, m_map_size, m_marker));

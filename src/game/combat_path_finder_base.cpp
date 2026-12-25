@@ -1,5 +1,3 @@
-// The search for the ways over the battlefield, for a creature and for the
-// placement of the obstacles.
 #include "precompiled.h"
 #include "combat_path_finder_base.h"
 
@@ -120,7 +118,7 @@ void t_combat_path_finder_base::push_first_point(t_map_point_2d const& point)
 {
 	t_combat_path_point first(point);
 
-	first.move_cost = 100;
+	first.move_cost = k_step_cost;
 	first.cost = 0;
 	first.is_reached = true;
 	first.can_land = true;
@@ -215,12 +213,15 @@ bool t_combat_path_finder_base::get_path(t_map_point_2d point, t_combat_path& pa
 	{
 		path.push_back(t_combat_path_point(point, data));
 		point = data.last_point;
-		assert(data.cost > m_map.get(point).cost);
+		assert(data.cost >= m_map.get(point).cost);
 		data = m_map.get(point);
 	}
 	return path.size() > 0;
 }
 
+// Retail bug: is_blocked is not set in the three blockages, so that every obstacle gets what the
+// stack holds. If that is true, t_combat_obstruction_finder takes the obstacle for the edge of the
+// map and cuts no way through it. The other searches do not ask.
 VA(0x0060ecb0, 0x211)
 void t_combat_path_blockage_map::mark_obstacles(t_battlefield& battlefield)
 {

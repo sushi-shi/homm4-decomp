@@ -272,10 +272,12 @@ source of 2002 read like this.
 
 The local that nothing reads shows as 3 bytes in the prologue or 7 where it is set; its name and its use are lost. In the 18 the
 whole part is another one: Complete wrote the network game, the retreat and two functions of the sound anew. The order of the
-calls shows that, but single bytes and calls of the old part have no name, and nothing of it belongs into the source. Of the 173 unexplained ones 69 have been compiled in part, and their notes say what is left and what has been ruled out.
+calls shows that, but single bytes and calls of the old part have no name, and nothing of it belongs into the source.
 
-"Only read" means that nobody has compiled it. Do not add these numbers up as "explained". Earlier that day 50
-of the notes were drawn by chance and compiled again by somebody who had written none of them:
+Of the 173 unexplained ones 69 have been compiled in part, and their notes say what is left and what has been ruled out.
+
+"Only read" means that nobody has compiled it. Do not add these numbers up as "explained". Earlier that day 50 of
+the notes were drawn by chance and compiled again by somebody who had written none of them:
 
 | | complete | incomplete | wrong |
 |:---|---:|---:|---:|

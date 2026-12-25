@@ -13,7 +13,7 @@ char const t_resource_traits<t_battlefield_preset_map>::extension[] = "bpm";
 
 namespace
 {
-	// Dead in retail (never read).
+	// Dead in retail (never read): write() has it.
 	DATA(0x00a5a784)
 	unsigned short k_bitmap_24_version = 1;
 }
@@ -43,5 +43,14 @@ bool t_battlefield_preset_map::read(std::streambuf& stream)
 
 	m_passability_map->read(stream, version);
 	m_bitmap_group.read(stream);
+	return true;
+}
+
+// Dead in retail (never called): it writes a version of two bytes, but read() takes one of four.
+bool t_battlefield_preset_map::write(std::streambuf& stream) const
+{
+	put(stream, k_bitmap_24_version);
+	m_passability_map->write(stream, 0);
+	m_bitmap_group.write(stream);
 	return true;
 }

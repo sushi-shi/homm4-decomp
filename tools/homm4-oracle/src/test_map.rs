@@ -29,6 +29,8 @@ use homm4_read::{Full, Writer};
 use crate::archive::Failure;
 use crate::{rebuild, repack};
 
+pub mod errors;
+
 /// Rows and columns, as the smallest maps of the game have them.
 const SIZE: u16 = 76;
 
@@ -141,7 +143,7 @@ fn map(writer: &mut Writer<'_>, part: Part) -> Done {
         writer.u16(0)?;
     }
     objects(writer, part)?;
-    ground(writer)
+    ground(writer, 2, terrain)
 }
 
 fn header(writer: &mut Writer<'_>, part: Part) -> Done {
@@ -273,21 +275,25 @@ fn objects(writer: &mut Writer<'_>, part: Part) -> Done {
     writer.string16(b"This is a test.")
 }
 
+fn terrain(level: u8, row: i32, column: i32) -> Terrain {
+    match (level, row, column) {
+        (1.., ..) => Terrain::Subterranean,
+        _ if row + column >= 88 => Terrain::Water,
+        _ if row + column < 70 && (0..=14).contains(&(column - row)) => Terrain::Volcanic,
+        // Another ground for the combat with nobody's army.
+        (_, 37..=39, 33..=35) => Terrain::Sand,
+        _ => Terrain::Grass,
+    }
+}
+
 /// Terrain without the soft borders between the kinds, all of it flat.
-fn ground(writer: &mut Writer<'_>) -> Done {
-    let shape = Shape::new(SIZE, 2).ok_or(Full)?;
+fn ground(writer: &mut Writer<'_>, levels: u8, terrain: impl Fn(u8, i32, i32) -> Terrain) -> Done {
+    let shape = Shape::new(SIZE, levels).ok_or(Full)?;
     for level in 0..shape.levels() {
         for row in 0..shape.size() {
             let cells = shape.cells(row);
             for column in cells.first..cells.end {
-                let terrain = match (level, row, column) {
-                    (1.., ..) => Terrain::Subterranean,
-                    _ if row + column >= 88 => Terrain::Water,
-                    _ if row + column < 70 && (0..=14).contains(&(column - row)) => Terrain::Volcanic,
-                    // Another ground for the combat with nobody's army.
-                    (_, 37..=39, 33..=35) => Terrain::Sand,
-                    _ => Terrain::Grass,
-                };
+                let terrain = terrain(level, row, column);
                 // Its first texture; no road, no rock, and no rock beside it.
                 writer.put(&[terrain as u8, 0, 0, 0, 0])?;
                 // At the start red sees everything above the ground.
@@ -331,23 +337,30 @@ fn town(writer: &mut Writer<'_>, row: i32, column: i32, town: &Town<'_>) -> Done
     };
     let kind = (number(words::TOWN_KINDS, kind).into(), kind);
     thing(writer, [row, column, 0], picture, [(95, "town"), kind, side])?;
-    writer.u16(4)?;
-    // Two sets of spells for the guild, as nearly all maps of the game have them.
-    spells(writer, |_| false)?;
-    spells(writer, |_| true)?;
+    town.write(writer)
+}
 
-    writer.u16(8)?;
-    writer.u8(town.owner)?;
-    writer.string16(town.name)?;
-    writer.u8(1)?;
-    stacks(writer, &[], town.garrison)?;
-    writer.u8(1)?;
-    let built: Vec<u16> = town.built.iter().map(|word| number(words::BUILDINGS, word).into()).collect();
-    set(writer, 43, |building| built.contains(&building))?;
-    set(writer, 43, |_| true)?;
-    no_events(writer, 4)?;
-    // The usual skills in its school, and the usual importance.
-    writer.put(&[0, 0])
+impl Town<'_> {
+    /// What follows the picture of the town and its place.
+    fn write(&self, writer: &mut Writer<'_>) -> Done {
+        writer.u16(4)?;
+        // Two sets of spells for the guild, as nearly all maps of the game have them.
+        spells(writer, |_| false)?;
+        spells(writer, |_| true)?;
+
+        writer.u16(8)?;
+        writer.u8(self.owner)?;
+        writer.string16(self.name)?;
+        writer.u8(1)?;
+        stacks(writer, &[], self.garrison)?;
+        writer.u8(1)?;
+        let built: Vec<u16> = self.built.iter().map(|word| number(words::BUILDINGS, word).into()).collect();
+        set(writer, 43, |building| built.contains(&building))?;
+        set(writer, 43, |_| true)?;
+        no_events(writer, 4)?;
+        // The usual skills in its school, and the usual importance.
+        writer.put(&[0, 0])
+    }
 }
 
 /// Where an army is.
@@ -369,13 +382,29 @@ fn army(
     heroes: &[Hero<'_>],
     creatures: &[(&str, i16)],
 ) -> Done {
+    army_start(writer, row, column, owner, heroes, creatures)?;
+    // Nobody's army stays near its place, the others are free.
+    writer.u8(0)?;
+    army_end(writer, place)
+}
+
+/// The first part of an army, up to how far it goes by itself.
+fn army_start(
+    writer: &mut Writer<'_>,
+    row: i32,
+    column: i32,
+    owner: u8,
+    heroes: &[Hero<'_>],
+    creatures: &[(&str, i16)],
+) -> Done {
     [row, column, 0].iter().try_for_each(|&number| writer.i32(number))?;
     writer.u8(1)?;
     writer.u16(9)?;
     writer.u8(owner)?;
-    stacks(writer, heroes, creatures)?;
-    // Nobody's army stays near its place, the others are free.
-    writer.u8(0)?;
+    stacks(writer, heroes, creatures)
+}
+
+fn army_end(writer: &mut Writer<'_>, place: Place) -> Done {
     no_events(writer, 3)?;
     writer.u8(match place {
         Place::Ship => number(words::TOWN_KINDS, "life"),

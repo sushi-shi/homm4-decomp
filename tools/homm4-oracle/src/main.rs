@@ -18,6 +18,7 @@
 //! homm4-oracle repack  FILE|FOLDER...                  everything packed again and compared with the old bytes
 //! homm4-oracle test-map [KIND] FILE.h4c                a new small map of ours for tests; KIND is --eight-armies, or
 //!                                                      --campaign for a file with two maps
+//! homm4-oracle test-map --errors FOLDER                small maps of ours in which errors of the game show themselves
 //! ```
 //!
 //! FILE is an archive or a file that the game keeps outside of them. CAMPAIGN is such a file, `.h4c`, or ARCHIVE NAME of
@@ -66,7 +67,8 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle unpack ARCHIVE FOLDER
        homm4-oracle pack FOLDER ARCHIVE
        homm4-oracle repack FILE|FOLDER...
-       homm4-oracle test-map [--campaign|--eight-armies] FILE.h4c";
+       homm4-oracle test-map [--campaign|--eight-armies] FILE.h4c
+       homm4-oracle test-map --errors FOLDER";
 
 fn main() -> ExitCode {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
@@ -129,6 +131,10 @@ fn main() -> ExitCode {
         }
         ["test-map", "--campaign", new] => test_map::campaign().and_then(|file| save(new, &file)),
         ["test-map", "--eight-armies", new] => test_map::eight_armies().and_then(|file| save(new, &file)),
+        ["test-map", "--errors", folder] => test_map::errors::all().try_fold(true, |_, map| {
+            let (name, file) = map?;
+            save(&Path::new(folder).join(name).to_string_lossy(), &file)
+        }),
         ["test-map", new] => test_map::alone().and_then(|file| save(new, &file)),
         _ => Err(USAGE.to_owned()),
     };

@@ -88,8 +88,9 @@ length is another one, with the cause:
  gen/symbol_names.tsv  functions.tsv ------------+--> link-diff ----> text
 ```
 
-`homm4 link-diff --shifts N` lists the first N places in .text where the distance to the original changes, with the functions that
-stand there in only one of the images.
+`homm4 link-diff --shifts N` walks through the whole of .text, the libraries and the cleanups of exceptions included. It lists the
+first N places where the distance to the original changes, each with its cause, and then what every cause does to the section: how
+much of it would stand at its address if that cause alone were gone. `--cause order` lists only the steps of one cause.
 
 `homm4 link-diff --beside` takes the places out of the comparison: each function and variable lies beside the one of its name, and an
 address in it is equal if both sides lead to the same name. It lists what differs then, and the variables of the original that have no

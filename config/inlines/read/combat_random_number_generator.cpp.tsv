@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_combat_random_number_generator::operator()(double, int, int, int)	759a22aa2538	read whole, natural and inferred; Complete's own, not in 2002; the two ids can also be a row and a column; before: Complete's own, not in 2002; read, nothing written out
+t_combat_random_number_generator::operator()(double, int, int, int)	e98cc0a29c29	read whole, natural and inferred; Complete's own, not in 2002, where 32767.0 stands in combat_ai.obj; compiled with / 32767.0, put in: exact; before: read whole, natural and inferred; Complete's own, not in 2002; the two ids can also be a row and a column; before: Complete's own, not in 2002; read, nothing written out
 t_combat_random_number_generator::operator()(int, int, int)	4174a351179d	read whole, natural and inferred: the count of the ids is unsigned, so neither the remainders nor the place need a cast, and the last loop is a while; exact with both compilers. ++m_counts[key] is not exact, so the pair of insert stays; before: not in 2002; read: the operators of t_random_number_generator, get_seed and set_seed are called, nothing written out
 t_combat_random_number_generator::set_seed(long)	375f6a720c44	Complete's own, not in 2002; read, nothing written out
 t_combat_random_number_generator::t_combat_random_number_generator(long, const t_battlefield *)	f2d35cdc50e6	Complete's own, not in 2002; read, nothing written out

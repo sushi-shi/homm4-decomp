@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "format_string.h"
 #include "scale_bitmap.h"
 #include "screen_point.h"
 #include "streambuf_operators.h"
@@ -93,7 +94,8 @@ bool parse_layer_name(char const* name, t_layer_info& info)
 //
 // Dead in retail (never called): only resync_frames uses it.
 //
-// Evidence: the calls of the debug build of October 2002, but its loop is 21 bytes longer.
+// Evidence: size and calls are those of the debug build of October 2002, and the Mac program still has "frame", "shadow" and
+// " %03i". Only the line number of the second assert is one byte there and four in 2002, so it stood behind line 127.
 std::string build_layer_name(t_layer_info const& info)
 {
 	assert(info.type == k_layer_frame || info.type == k_layer_shadow);
@@ -102,13 +104,9 @@ std::string build_layer_name(t_layer_info const& info)
 	std::string                      result = info.type == k_layer_frame ? "frame" : "shadow";
 	std::vector<int>::const_iterator frame = info.frames.begin();
 	std::vector<int>::const_iterator end = info.frames.end();
-	char                             buffer[20];
 
 	for (; frame != end; frame++)
-	{
-		result += ' ';
-		result += _itoa(*frame + 1, buffer, 10);
-	}
+		result += format_string(" %03i", *frame + 1);
 	return result;
 }
 

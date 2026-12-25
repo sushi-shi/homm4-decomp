@@ -128,7 +128,11 @@ static void set_codes(bool* flags, int const* codes, int count)
 {
 	memset(flags, 0, k_transition_code_count * sizeof(bool));
 	while (count--)
-		flags[translate_transition_code(codes[count])] = true;
+	{
+		int code = translate_transition_code(codes[count]);
+
+		flags[code] = true;
+	}
 }
 
 // Dead in retail (never called): the linker removed it, but its table is there.

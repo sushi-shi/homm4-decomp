@@ -13,6 +13,7 @@ class t_enum_map_base
 {
 public:
 	t_enum_map_base(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, int size);
+	t_enum_map_base(t_string_pair const* begin, t_string_pair const* end, int size);
 	~t_enum_map_base();
 
 protected:

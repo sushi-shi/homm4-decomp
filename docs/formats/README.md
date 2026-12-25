@@ -63,8 +63,8 @@ Two columns say what was measured, and the first does not imply the second:
 - **read**: the reader in C++ and the one in Rust find the same values in every member and stop at its last byte. Nothing was
   written.
 - **there and back**: a member is taken apart, put together again from its parts, and has the same bytes. `rebuild` does
-  it, without a difference in any member of a kind that says yes here. "No" says that nobody has tried it. The gzip around
-  the members comes back the same in every kind; see [archives](archives.md).
+  it, without a difference in any member of a kind that says yes here. The gzip around the members comes back the same in
+  every kind; see [archives](archives.md).
 
 The first word of a member's name is its kind. "Read by" is the function that takes the member's bytes; addresses are
 those of `heroes4.exe`. Members that are only another name for a member are not counted.
@@ -83,7 +83,7 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | yes | yes |
 | `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0; [layout](maps.md), [scripts](scripts.md) | `homm4-map` | 11 values of each header | yes |
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | yes | yes |
-| `bink` | 22 | `binkw32.dll` | outside the game | | |
+| `bink` | 22 | `binkw32.dll` | outside the game | | no: a film, which the game hands to the library as it is |
 | `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` | yes | yes |
 | `castle` | 19 | `t_combat_castle::read` 0x005e8b30 | `homm4-resource` | yes | yes |
 | `table` | 17 | `t_table::read` 0x0087d820 | `homm4-resource` | yes | yes |
@@ -100,7 +100,7 @@ Outside the archives:
 | `high_scores.dat` | `read_high_scores_file` 0x007433a0 | `homm4-resource` | yes | yes |
 | `*.aop` | the campaign editor, `campaign_editor.exe` 0x0042d5e0 | `homm4-map` | | yes |
 | `default.pbg` | the campaign editor, 0x0060d8d0 | `homm4-map` | | yes |
-| saved games | the `read` functions of the objects; [the first classes](saved-games.md) | | | no |
+| saved games | the `read` functions of the objects; [the first classes](saved-games.md) | | | no: only these classes are described, and Rust has no reader |
 
 heroes4.exe does not name the files of the editor.
 

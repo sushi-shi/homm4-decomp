@@ -115,7 +115,7 @@ t_adv_shrine::t_adv_shrine(std::string const& model_name, t_qualified_adv_object
 	m_spell = k_spell_none;
 }
 
-inline t_skill_type t_adv_shrine::get_skill_type() const
+t_skill_type t_adv_shrine::get_skill_type() const
 {
 	return static_cast<t_skill_type>(get_alignment() + k_skill_life);
 }

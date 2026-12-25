@@ -16,6 +16,7 @@
 #include "player_color.h"
 #include "screen_point.h"
 #include "stationary_adventure_object.h"
+#include "va.h"
 
 enum t_tile_visibility;
 
@@ -27,14 +28,25 @@ public:
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                               t_adventure_frame* frame);
 	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const;
-	virtual int   get_version() const;
+	virtual int   get_version() const
+	{
+		return 1;
+	}
 	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual bool  write(std::streambuf& stream) const;
 
 	virtual void do_logic(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
 	virtual void show_dialog(bool visited, t_adv_map_point const& point);
-	virtual bool get_visited(unsigned int team);
-	virtual void set_visited(unsigned int team);
+	VA(0x00842010, 0x34)
+	virtual bool get_visited(unsigned int team)
+	{
+		return m_visited.test(team);
+	}
+	VA(0x00842050, 0x34)
+	virtual void set_visited(unsigned int team)
+	{
+		m_visited.set(team);
+	}
 
 private:
 	std::bitset<k_max_players> m_visited; // by team

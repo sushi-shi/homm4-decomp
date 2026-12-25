@@ -12,7 +12,6 @@
 
 class t_basic_dialog;
 class t_external_string;
-class t_hero;
 
 extern t_external_string const k_text_dead_heroes_ineligible;
 extern t_external_string const k_text_visited;

@@ -17,7 +17,6 @@
 #include "danger_map.h"
 #include "handler.h"
 #include "path_search_type.h"
-#include "vector_set.h"
 
 class t_adventure_map;
 class t_adventure_object;

@@ -73,6 +73,7 @@ public:
 	{
 		return m_size;
 	}
+	// Dead in retail (never called).
 	int get_tile_height() const
 	{
 		return m_tile_height;

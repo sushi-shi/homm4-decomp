@@ -3,7 +3,9 @@
 // again goes the same way.
 //
 // Evidence: partial. The constructor 0x006035c0, operator() (0x00603690) and the calls. The debug
-// build does not have the class.
+// build does not have the class. The operators with a maximum are templates: their copies in
+// combat_window (0x006376a0, 0x006376c0) and in panic (0x007d8950) stand among the instances of
+// templates at the end of the unit, far behind the functions that call them.
 #ifndef COMBAT_RANDOM_NUMBER_GENERATOR_H
 #define COMBAT_RANDOM_NUMBER_GENERATOR_H
 
@@ -48,15 +50,13 @@ public:
 	t_combat_random_number_generator(long seed, t_battlefield const* battlefield);
 
 	int operator()(int creature_id_1, int creature_id_2, int purpose); // creature ids: 0 for none
-	int operator()(int maximum, int creature_id_1, int creature_id_2, int purpose)
+	template <class t_number>
+	t_number operator()(t_number maximum, int creature_id_1, int creature_id_2, int purpose)
 	{
 		return (*this)(creature_id_1, creature_id_2, purpose) % maximum;
 	}
-	unsigned int operator()(unsigned int maximum, int creature_id_1, int creature_id_2, int purpose)
-	{
-		return (*this)(creature_id_1, creature_id_2, purpose) % maximum;
-	}
-	int operator()(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose)
+	template <class t_number>
+	t_number operator()(t_number minimum, t_number maximum, int creature_id_1, int creature_id_2, int purpose)
 	{
 		return (*this)(creature_id_1, creature_id_2, purpose) % (maximum - minimum + 1) + minimum;
 	}

@@ -118,6 +118,25 @@ def arguments(warnings: tuple[str, ...] = ()) -> list[str]:
 LENT = re.compile(r"(\bt_cached_ptr<[\w ]+>)&(?= \w+[,)])")
 
 
+def kept(text: str, wanted: set[tuple[str, int]]) -> str:
+    """The text with the variables of loops that are used behind them, (name, line), in front of the loop, at the same length:
+
+        for (int i = 0; i < n; i++)     ->     int i = 0;for(; i < n; i++)
+    """
+    lines = [0, *(match.end() for match in re.finditer("\n", text))]
+    loops = set()
+    for name, line in wanted:
+        head = re.compile(rf"\bfor \(((?:[\w:]+(?:<[^;()]*>)?(?:::\w+)*[&*\s]+)+{re.escape(name)}\b[^;]*;)")
+        for loop in reversed(list(head.finditer(text, 0, lines[line - 1]))):
+            before = re.sub(r"[ \t]*//[^\n]*", "", text[:loop.start()][-2000:]).rstrip()
+            if before.endswith((";", "{", "}")):                                    # not the only statement of an `if`
+                loops.add((loop.start(), loop.end(), f"{loop[1]}for(;"))
+            break
+    for start, end, new in loops:
+        text = text[:start] + new + text[end:]
+    return text
+
+
 def surroundings() -> list[bytes]:
     """What a tree depends on beside the texts of the game: this file, clang, and all headers that are not the game's."""
     folders = [path for path in includes() if path != ROOT / "include/game"]
@@ -130,5 +149,16 @@ def surroundings() -> list[bytes]:
 def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = ()) -> cindex.TranslationUnit:
     """The tree of a source. `texts` are the files of the game that it can reach, or one that is not on the disk."""
     changed = {path: LENT.sub(r"\1 ", text) for path, text in texts.items() if path == source or LENT.search(text)}
-    return cindex.Index.create().parse(str(source), arguments(warnings),
-                                       [(str(path), text.encode("latin-1")) for path, text in changed.items()])
+
+    def read() -> cindex.TranslationUnit:
+        return cindex.Index.create().parse(str(source), arguments(warnings),
+                                           [(str(path), text.encode("latin-1")) for path, text in changed.items()])
+
+    unit = read()
+    # VC6 keeps the variable of a loop until the end of the block. clang does not, and drops every statement that uses it later.
+    later = {(match[1], found.location.line) for found in unit.diagnostics if found.location.file
+             and found.location.file.name == str(source) and (match := re.match(r"use of undeclared identifier '(\w+)'", found.spelling))}
+    if later and (text := kept(changed[source], later)) != changed[source]:
+        changed[source] = text
+        unit = read()
+    return unit

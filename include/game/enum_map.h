@@ -33,12 +33,9 @@ public:
 		m_default = default_value;
 	}
 
+	std::string operator[](t_enum value) const;
 	// The default if no value has that name. Case does not matter.
 	t_enum operator[](std::string name) const;
-	std::string operator[](t_enum value) const
-	{
-		return m_names[value];
-	}
 	bool find(std::string name, t_enum& value) const;
 
 private:
@@ -53,6 +50,12 @@ t_enum t_enum_map<t_enum>::operator[](std::string name) const
 	if (!find(name, value))
 		return m_default;
 	return value;
+}
+
+template <class t_enum>
+std::string t_enum_map<t_enum>::operator[](t_enum value) const
+{
+	return m_names[value];
 }
 
 template <class t_enum>

@@ -28,6 +28,7 @@
 #include "network_manager.h"
 #include "network_message.h"
 #include "network_peer.h"
+#include "player_name_value.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "sound.h"
@@ -37,9 +38,6 @@
 #include "text_edit_window.h"
 #include "text_window.h"
 #include "va.h"
-
-DATA(0x00a6a5c4)
-static char const* k_player_name_value = "Multiplayer_Player_Name";
 
 DATA(0x00ab97e8)
 static t_bitmap_group_cache const k_bitmaps("dialog.multiplayer.join");

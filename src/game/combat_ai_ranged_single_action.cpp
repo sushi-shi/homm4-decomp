@@ -46,7 +46,8 @@ double t_combat_ai_ranged_single_action::get_attack_weight(t_combat_creature con
 	if (damage == 0)
 		return 0.0;
 
-	double weight = target.get_ai_value(damage);
+	t_battlefield& battlefield = actor.get_battlefield(); // Dead in retail (never read)
+	double         weight = target.get_ai_value(damage);
 
 	weight += t_combat_ai::get_zoc_change_weight(damage, target, false, 0);
 	return weight;

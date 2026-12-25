@@ -121,7 +121,7 @@ public:
 	t_cached_ptr<t_bitmap_group> get_bitmaps() const;
 	t_difficulty                 get_difficulty() const;
 	bool                         get_guards_move() const;
-	t_player_setup const*        get_player_setup() const; // six of them, that of this computer in front
+	t_player_setup*              get_player_setup(); // six of them, that of this computer in front
 	int                          get_turn_time_limit() const;
 	bool                         is_password_checked() const;
 	virtual void                 on_close();

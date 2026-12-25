@@ -86,8 +86,10 @@ class Program:
     def _find(self) -> None:
         words = self.words
         starts = {there for at in range(len(words)) if (there := self.target(at)) is not None}
-        starts |= {place.offset for place in self.pef.pointers.values() if isinstance(place, Place) and place.section == CODE
-                   and place.offset < 4 * len(words)}
+        # a vector is a pointer to the function and the table of contents; the other pointers into the code are those of a `switch`
+        pointers, contents = self.pef.pointers, Place(DATA, self.pef.toc)
+        starts |= {place.offset for at, place in pointers.items() if isinstance(place, Place) and place.section == CODE
+                   and place.offset < 4 * len(words) and pointers.get(at + 4) == contents}
         for at, word in enumerate(words[:-5]):
             if word == RETURN:
                 after = at + 1

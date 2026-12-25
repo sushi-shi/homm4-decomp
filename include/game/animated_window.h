@@ -30,10 +30,12 @@ public:
 	{
 		return m_end_handler;
 	}
-	// The handler is called when an animation that is shown once has ended.
-	void set_end_handler(t_handler_1<t_window*> handler)
+	// Shows the frames from start up to the one before end.
+	void set_range(int start, int end, bool is_looping)
 	{
-		m_end_handler = handler;
+		m_start = start;
+		m_end = end;
+		m_is_looping = is_looping;
 	}
 	// frame is a place in the order of the frames, not the number of a layer.
 	void set_frame(int frame)
@@ -41,12 +43,10 @@ public:
 		m_frame_position = frame;
 		t_bitmap_group_window::set_frame(m_frame_order[frame]);
 	}
-	// Shows the frames from start up to the one before end.
-	void set_range(int start, int end, bool is_looping)
+	// The handler is called when an animation that is shown once has ended.
+	void set_end_handler(t_handler_1<t_window*> handler)
 	{
-		m_start = start;
-		m_end = end;
-		m_is_looping = is_looping;
+		m_end_handler = handler;
 	}
 
 protected:

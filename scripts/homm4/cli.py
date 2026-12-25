@@ -34,6 +34,7 @@ GROUPS = (
         ("claim-comments", "compile.claim_comments",   "order of comment, claims and definition",         "--fix: src/, include/"),
         ("order",          "compare.order",            "definition order against the executable",         "-"),
         ("data",           "compare.data",             "contents and order of our data",                  "-"),
+        ("sizes",          "compare.sizes",            "sizes of classes that the executable proves",     "--write: config/; --mark: include/"),
     )),
     ("Link", (
         ("link",           "build.link",               "link our objects as the original was linked",     "build/link/"),

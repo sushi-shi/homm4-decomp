@@ -162,11 +162,7 @@ t_army* find_enemy(t_adventure_map& map, t_adventure_enemy_marker const& marker,
 	{
 		t_army* enemy = map.get_adv_object(*number++).get_army();
 
-		if (enemy == 0)
-			continue;
-		if (enemy->is_graveyard())
-			continue;
-		if (enemy->is_triggered_by(army))
+		if (enemy != 0 && !enemy->is_graveyard() && enemy->is_triggered_by(army))
 			return enemy;
 	}
 	return 0;
@@ -368,7 +364,6 @@ t_adventure_object* t_adventure_path_finder::check_trigger(t_path_step& step) co
 	}
 	return step.trigger;
 }
-
 
 VA(0x004fea80, 0x474)
 bool t_adventure_path_finder::check_water(t_path_step& step)

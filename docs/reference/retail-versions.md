@@ -35,7 +35,8 @@ What they are good for:
   there, although it came from another machine.
 - **English 2.2**, the last one before Complete, has almost all of its classes and shows which code came with
   The Winds of War.
-- **1.0 and 1.1** show the game before the expansions. They are close to the branch of the debug build of October 2002, so
+- **1.0 and 1.1** show the game before the expansions. 1.0 comes from Complete's own compiler, with `/Gr`:
+  [how to use it](../matching/second-target.md#the-10-of-march-2002). They are close to the branch of the debug build of October 2002, so
   they tell apart what Complete changed and what we have wrong. `homm4 init --chs-exe` stages 1.1.
 - **The other localized versions** answer single questions, mostly whether a constant is the localizer's.
 

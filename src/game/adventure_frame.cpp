@@ -1355,6 +1355,8 @@ static char const* k_dig_holes[] = {
 };
 
 // Retail bug: only bridges are forbidden. A ship can dig, too, and loses the movement of the day.
+//
+// Retail bug: the list of the armies is not drawn anew and shows the old movement.
 VA(0x004ac160, 0x7d0)
 void t_adventure_frame::dig()
 {
@@ -2077,6 +2079,9 @@ void t_adventure_frame::process_arriving_caravans()
 
 // When the time of the turn is up. A window that the player has open closes first, and
 // the function comes again.
+//
+// Retail bug: if an enemy attacks just then, end_turn_click() returns without ending the turn, and
+// nobody calls this again. The clock is stopped, so the player keeps the turn without a limit.
 VA(0x004b26f0, 0x22b)
 void t_adventure_frame::force_end_turn()
 {
@@ -2116,6 +2121,14 @@ void t_adventure_frame::force_end_turn()
 	end_turn_click(0);
 }
 
+// Retail bug: the button reacts to its key also while it is hidden. While the armies without
+// an owner move at the end of the day, the current player is still the last one of the day.
+// If that is a human, the key ends the turn once more: the next player begins, and then the
+// day ends for a second time.
+//
+// Retail bug: the music from before the turn comes back in any case, also when
+// do_end_turn() has begun that of the next player's first army or town, or that of the main
+// menu after the end of the game.
 VA(0x004b2930, 0x364)
 void t_adventure_frame::end_turn_click(t_button* button)
 {
@@ -5519,6 +5532,10 @@ void t_adventure_frame::evaluate_victory_condition()
 					}
 					else if (m_map->get_winning_team() != -1)
 					{
+						// Retail bug: the text is for the team that had all towns ("Your opponent
+						// has taken steps to undermine your victory"). Here the one who took a town
+						// back reads it, and the other is told nothing. Below, for a computer
+						// player, the team is asked.
 						ok_dialog(k_text_victory_terminated, false);
 						m_map->set_winning_team(-1);
 					}
@@ -5841,6 +5858,8 @@ void t_adventure_frame::call_listeners(void (t_adventure_frame_listener::*functi
 	}
 }
 
+// Retail bug: the windows of the options and for saving are neither listeners nor plain dialogs.
+// They stay open, and the end of the turn waits for them.
 VA(0x004c68e0, 0x7f)
 bool t_adventure_frame::close_modal_dialog()
 {

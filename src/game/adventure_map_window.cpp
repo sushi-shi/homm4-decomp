@@ -858,9 +858,10 @@ void t_adventure_map_window::clear_spell_targeter()
 VA(0x004f8a90, 0xe4)
 void t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter> targeter)
 {
-	// Evidence: the debug build has a second assertion here, about a counted pointer among the
-	// members; which one is not known.
+	// Evidence: the second assertion of the debug build is about a counted pointer among the
+	// members; that it is the map is a guess, m_spell_cursor would fit too.
 	assert(targeter);
+	assert(m_adventure_map);
 	m_spell_targeter = targeter;
 	update_cursor();
 }

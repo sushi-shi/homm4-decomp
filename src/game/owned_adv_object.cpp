@@ -56,6 +56,7 @@ void t_owned_adv_object::initialize(t_adventure_map& map)
 	if (m_initial_color != k_player_gray)
 	{
 		m_owner = map.get_or_add_player_number(m_initial_color);
+		assert(m_owner >= 0);
 		m_initial_color = k_player_gray;
 	}
 	if (m_owner >= 0)

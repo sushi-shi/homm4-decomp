@@ -190,8 +190,8 @@ inline t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned lon
 
 // The host sends its setup to every player who joins, but not to itself.
 //
-// Evidence: the name is ours. Both compilers give the calls of the original with this function, not
-// with the test in its place.
+// Evidence: a guess, the name too. Both compilers give the calls of the original with this
+// function, not with the test in its place. The frame says the opposite, see process_message.
 inline bool t_network_setup::needs_setup(unsigned long id) const
 {
 	return m_is_host && id != get_network_manager()->get_local_player_id();
@@ -1050,6 +1050,14 @@ void t_network_setup::create_text()
 // Evidence: not exact, three places in the frame differ (6 bytes): those of the manager in
 // needs_setup, of the failure with the difficulty and of the turn limit. The Chinese edition
 // differs from its original in the same three.
+//
+// Every place agrees with the test of needs_setup written out here and the type of the message and
+// the difficulty each read into a local first. The Mac version has that test in this function too:
+// its manager lies among the unnamed objects of the function, not among those of its inline
+// functions. But then one call differs, the constructor of the failure with the difficulty. It is
+// copied, because 1101 of the budget are left there; at 971 or less it is a call. What takes the
+// other 130 is not found: small functions for the alignment, the password and a player who joins,
+// all three together, leave 978.
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {

@@ -49,7 +49,6 @@ bool t_adv_garrison::write(std::streambuf& stream) const
 	return t_ownable_garrisonable_adv_object::write(stream);
 }
 
-// Evidence: 96.45%. The original tests the army once for its creatures and its owner, ours twice.
 VA(0x004423f0, 0x320)
 void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {

@@ -82,8 +82,6 @@ t_spell_displacement::t_spell_displacement(t_battlefield& battlefield, t_spell s
 }
 
 // Retail bug: m_cursor_direction is never set, so each move of the mouse makes a new cursor.
-//
-// Not exact: the game calls operator- for the difference of the two windows, ours copies it.
 VA(0x0085fdc0, 0x2c2)
 t_mouse_window* t_spell_displacement::get_cursor(int direction)
 {

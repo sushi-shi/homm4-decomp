@@ -18,6 +18,8 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	DATA(0x00a8f078)
@@ -25,23 +27,25 @@ namespace
 
 	float value_of_gem(t_creature_stack const& stack, t_magic_gem_type type)
 	{
+		float         value = 0.0f;
 		t_hero const* hero = stack.get_hero();
 
-		if (hero != 0)
+		if (hero == 0)
+			return value;
+		switch (type)
 		{
-			switch (type)
-			{
-				case k_opal_of_magic:
-					return ai_value_of_additional_spell_points(hero, 6);
-				case k_sapphire_of_health:
-					return ai_value_of_additional_hit_points(hero, 12);
-				case k_ruby_of_offense:
-					return ai_value_of_additional_damage(&stack, 2, 4);
-				case k_emerald_of_speed:
-					return ai_value_of_additional_speed(&stack, 2);
-			}
+			case k_opal_of_magic:
+				return ai_value_of_additional_spell_points(hero, 6);
+			case k_sapphire_of_health:
+				return ai_value_of_additional_hit_points(hero, 12);
+			case k_ruby_of_offense:
+				return ai_value_of_additional_damage(&stack, 2, 4);
+			case k_emerald_of_speed:
+				return ai_value_of_additional_speed(&stack, 2);
+			default:
+				assert(false);
 		}
-		return 0.0f;
+		return value;
 	}
 }
 

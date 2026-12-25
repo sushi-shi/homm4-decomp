@@ -186,7 +186,7 @@ void t_spell_displacement::cast_and_mirror(t_counted_ptr<t_combat_creature> targ
 		handler = add_argument(add_1st_argument(bound_handler(*this, &t_spell_displacement::displace), target), message);
 		animation = new t_spell_actor_animation(m_battlefield, *actor, this, handler);
 		animation->display_action_message(message);
-		actor->set_animation(animation);
+		actor->set_animation(animation.get());
 	}
 }
 

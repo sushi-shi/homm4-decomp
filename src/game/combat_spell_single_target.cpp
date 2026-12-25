@@ -3241,10 +3241,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual bool   begin_casting();
-	virtual void   begin_remote_casting(std::list<t_combat_target> const& targets)
-	{
-		m_battlefield.begin_spell(0);
-	}
+	virtual void   begin_remote_casting(std::list<t_combat_target> const& targets);
 	virtual void   execute(t_combat_creature& target);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 	virtual void   initiate_remote_casting();
@@ -3323,6 +3320,12 @@ bool t_town_gate::begin_casting()
 	return false;
 }
 
+// Evidence: folded with t_self_target_spell::begin_remote_casting, an ordinary function, so this one is no inline function.
+void t_town_gate::begin_remote_casting(t_combat_target_list const& targets)
+{
+	m_battlefield.begin_spell(0);
+}
+
 VA(0x0061eaf0, 0xb2)
 void t_town_gate::initiate_remote_casting()
 {
@@ -3345,20 +3348,16 @@ void t_town_gate::execute(t_combat_creature& target)
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* creature = *iterator;
 
-		if (creature->belongs_to_defender() != target.get_controller())
-			continue;
-		if (creature->get_number() <= 0)
-			continue;
-		if (creature->is_summoned())
-			continue;
-		if (creature == m_caster)
-			continue;
-		battlefield.start_animation(*creature, m_spell, message);
-		creature->fade_out(message);
+		if (creature->belongs_to_defender() == target.get_controller() && creature->get_number() > 0
+		    && !creature->is_summoned() && creature != m_caster)
+		{
+			battlefield.start_animation(*creature, m_spell, message);
+			creature->fade_out(message);
+		}
 	}
 }
 

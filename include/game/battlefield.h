@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 
+#include "abstract_combat_object.h"
 #include "ai_combat_data_cache.h"
 #include "animation.h"
 #include "attack.h"
@@ -49,7 +50,6 @@
 #include "town_type.h"
 #include "uncopyable.h"
 
-class t_abstract_combat_object;
 class t_animation;
 class t_abstract_grail_data_source;
 class t_attack_angle_list;
@@ -74,7 +74,6 @@ class t_combat_non_blocking_message_displayer;
 class t_combat_object_model_cache;
 class t_combat_path;
 class t_combat_object_base;
-class t_combat_object_model_cache;
 class t_combat_spell;
 class t_combat_target;
 class t_combat_user_action;
@@ -95,7 +94,6 @@ struct t_map_point_2d;
 struct t_map_point_3d;
 struct t_pixel_24;
 struct t_screen_point;
-struct t_skill;
 
 // The little picture beside a text that rises from a creature.
 //
@@ -408,11 +406,11 @@ public:
 	// The gate, the towers and the walls.
 	t_stationary_combat_object_list::iterator castle_begin()
 	{
-		return m_stationary_objects.begin();
+		return m_castle_objects.begin();
 	}
 	t_stationary_combat_object_list::iterator castle_end()
 	{
-		return m_stationary_objects.end();
+		return m_castle_objects.end();
 	}
 	bool                                gate_is_blocked() const; // by a creature that stands in it
 	bool                                gate_is_open() const;
@@ -779,7 +777,7 @@ protected:
 	t_battlefield_window*                             m_window; // 0 if the player does not watch
 	bool                                              m_waits_for_remote_action;
 	t_bitmap_cursor                                   m_walk_cursor;
-	t_stationary_combat_object_list                   m_stationary_objects;
+	t_stationary_combat_object_list                   m_castle_objects;
 };
 
 int         get_area_attack_radius(t_combat_creature const& creature); // in cells

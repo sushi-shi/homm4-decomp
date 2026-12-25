@@ -1817,7 +1817,7 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 		std::map<t_town*, t_counted_ptr<t_army> >::iterator i = m_visiting_armies.find(town);
 
 		if (i != m_visiting_armies.end())
-			m_army = (*i).second;
+			m_army = i->second;
 		if (m_army == 0)
 		{
 			t_visiting_army_selector selector;
@@ -2594,7 +2594,7 @@ t_counted_ptr<t_army> t_town_window::get_trading_army(t_town* town)
 	std::map<t_town*, t_counted_ptr<t_army> >::iterator i = m_visiting_armies.find(town);
 
 	if (i != m_visiting_armies.end())
-		return (*i).second;
+		return i->second;
 
 	t_visiting_army_selector selector;
 	t_counted_ptr<t_army>    army = selector.choose_visiting_army(town);
@@ -2611,13 +2611,13 @@ void t_town_window::set_trading_army(t_town* town, t_counted_ptr<t_army> army)
 	{
 		std::map<t_town*, t_counted_ptr<t_army> >::iterator i = m_visiting_armies.lower_bound(town);
 
-		if (i != m_visiting_armies.end() && (*i).first == town && (*i).second == army)
+		if (i != m_visiting_armies.end() && i->first == town && i->second == army)
 			return;
 
 		std::map<t_town*, t_counted_ptr<t_army> >::value_type value(town, army);
 
 		i = m_visiting_armies.insert(i, value);
-		(*i).second = army;
+		i->second = army;
 	}
 }
 
@@ -2670,7 +2670,7 @@ void t_town_window::caravan_create()
 	std::map<t_town*, t_counted_ptr<t_army> >::iterator i = m_visiting_armies.find(m_town);
 
 	if (i != m_visiting_armies.end())
-		m_army = (*i).second;
+		m_army = i->second;
 	create_garrison_window();
 }
 
@@ -2830,8 +2830,8 @@ void t_town_window::trigger_temporary_army_events()
 		m_army->trigger_events();
 	for (i = m_visiting_armies.begin(); i != m_visiting_armies.end() && !m_town->get_map()->is_game_over(); i++)
 	{
-		if ((*i).second.get() != 0 && !(*i).second->empty())
-			(*i).second->trigger_events();
+		if (i->second.get() != 0 && !i->second->empty())
+			i->second->trigger_events();
 	}
 }
 

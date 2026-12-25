@@ -5,7 +5,7 @@
 class t_uncopyable
 {
 public:
-	t_uncopyable()
+	t_uncopyable() throw()
 	{
 	}
 

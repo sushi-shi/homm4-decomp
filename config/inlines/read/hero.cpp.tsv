@@ -11,7 +11,7 @@ name	hash	by	note
 -::t_level_up_listener::~t_level_up_listener()	36c24fd80132	names3	read beside 2002, nothing lost
 accept_combined_effects(t_artifact_set_map &, const t_artifact &, t_artifact_effect_visitor &)	32054daee3d6	names3	read beside 2002, nothing lost
 ai_choose_skill(const t_hero &, const std::vector<t_skill> &)	0c338bfe07c4	names3	read beside 2002, nothing lost
-choose_summoned_creature(t_creature_array &, int)	5d3fd3d93eeb	names3	2002 is one byte longer: probably the type in a local and continue, not equal so far
+choose_summoned_creature(t_creature_array &, int)	765e618174ad	h4-codecs	equal to 2002: the pointer to the creature goes along with the count, continue; before: 2002 is one byte longer: probably the type in a local and continue, not equal so far
 get_tactics_skill(const t_hero &, t_skill_type, bool)	ffad89dae46d	names3	read beside 2002, nothing lost
 increase_existing_skills(const t_hero &, std::vector<t_skill> &, const t_adventure_map &, bool *)	36b34b20e441	names3	read beside 2002, nothing lost
 read_skills_from_map(std::streambuf &, int, std::vector<t_skill> &)	040058e7057c	names3	read beside 2002, nothing lost
@@ -67,12 +67,12 @@ t_hero::get_experience_needed_for_next_level() const	1a7cdc35fd58	names3	read be
 t_hero::get_experience_value(int) const	3cc64f399eae	names3	read beside 2002, nothing lost
 t_hero::get_hit_points() const	81d488aba882	names3	read beside 2002, nothing lost
 t_hero::get_hit_points(int) const	53941bb43a3c	names3	read beside 2002, nothing lost
-t_hero::get_income(int, t_material_array &) const	3cbd467c4e6e	names3	as 2002 but for two bytes at the piece of the remainder
+t_hero::get_income(int, t_material_array &) const	dc4347c1417a	h4-codecs	equal to 2002: day + period * (i - 1) / 2 in both branches; before: as 2002 but for two bytes at the piece of the remainder
 t_hero::get_leadership_luck_bonus() const	2d10246150a5	names3	read beside 2002, nothing lost
 t_hero::get_leadership_morale_bonus() const	dd658f0fae54	names3	read beside 2002, nothing lost
 t_hero::get_level(int)	27e6a66ca9cc	names3	read beside 2002, nothing lost
 t_hero::get_luck() const	a4246152e318	names3	read beside 2002, nothing lost
-t_hero::get_magic_resistance(int, t_spell) const	ddaefd2e1f9a	names3	read beside 2002, nothing lost
+t_hero::get_magic_resistance(int, t_spell) const	6fac7f279225	h4-codecs	the variables mastery and artifact_resistance put in; 2002 asked a global object for the spell (a number) in front of the last sum, Complete does not; before: read beside 2002, nothing lost
 t_hero::get_maximum_spell_points() const	bee6e7eb0123	names3	read beside 2002, nothing lost
 t_hero::get_missile_type() const	05ab999cc6d9	names3	read beside 2002, nothing lost
 t_hero::get_morale(const t_creature_array &) const	fde947d823fa	names3	read beside 2002, nothing lost
@@ -123,7 +123,7 @@ t_hero::learn_spell(t_spell)	7b91dc684967	names3	read beside 2002, nothing lost
 t_hero::learn_spells(const t_town *)	f833a3618270	names3	read beside 2002, nothing lost
 t_hero::lower_nobility_priority()	6eb0ccbad69e	names3	read beside 2002, nothing lost
 t_hero::mark_eluded(const t_army &)	0c680194e219	names3	read beside 2002, nothing lost
-t_hero::preplacement(t_adventure_map &, int, t_player *)	dd06c2f3afad	names3	2002 has three calls more before the hero of the portrait, one compares two points
+t_hero::preplacement(t_adventure_map &, int, t_player *)	dd06c2f3afad	h4-codecs	2002 has an assertion in front of the question for pass 0: a method of the hero against a function of the portrait; its text is not known
 t_hero::process_continuous_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *)	48f0b3ad592b	names3	2002 has a copy of the pointer, so a removed event stayed; Complete has a reference; execute was virtual
 t_hero::process_new_day(t_player *, bool, t_creature_array *, int)	1b247e7b77c7	names3	as 2002 but for the distance of a local; the assertion of the governed town is back
 t_hero::process_timed_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *, bool)	c1e40339fd8b	names3	2002 has a copy of the pointer, so a removed event stayed; Complete has a reference; execute was virtual
@@ -163,7 +163,7 @@ t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_triggerable_
 t_hero::update_artifact_spells()	a1a320ff4d69	names3	read beside 2002, nothing lost
 t_hero::update_class()	b40c769eaa09	names3	read beside 2002, nothing lost
 t_hero::update_class(t_player *)	4500533a5288	names3	read beside 2002, nothing lost
-t_hero::visit_town(t_abstract_town *, const t_creature_array &)	8a8966d8d905	names3	2002 has one local more and another end, not found
+t_hero::visit_town(t_abstract_town *, const t_creature_array &)	a8e0deea1b99	h4-codecs	equal to 2002: one chain of else if that sets a flag, and get() for both questions about the town; before: 2002 has one local more and another end, not found
 t_hero::was_eluded(const t_army &) const	008701d9ea80	names3	read beside 2002, nothing lost
 t_hero::write(std::streambuf &) const	4e34ad507772	names3	as 2002 up to the names of the models
 t_hero::write_events(std::streambuf &) const	30d97984e880	names3	read beside 2002, nothing lost

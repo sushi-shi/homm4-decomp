@@ -37,7 +37,7 @@ Tables use RVAs. `VA()` and `DATA()` in the source use virtual addresses, which 
 ## A new import of names
 
 ```sh
-homm4 import-symbols /home/sheep/src/homm4-symbols --commit origin/master
+homm4 import-symbols ../homm4-symbols --commit origin/master
 homm4 link-order --write
 homm4 build
 ```

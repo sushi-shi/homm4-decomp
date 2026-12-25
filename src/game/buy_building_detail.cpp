@@ -142,12 +142,6 @@ void t_buy_building_detail::cancel(t_button* button)
 	close();
 }
 
-void t_buy_building_detail::close_dialog()
-{
-	if (is_open())
-		cancel(0);
-}
-
 VA(0x005a4c50, 0x658)
 void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 {
@@ -190,4 +184,11 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 		text_window->set_center_horizontal();
 		number++;
 	}
+}
+
+// Evidence: the Mac program has it at this place (0x1c6a50).
+void t_buy_building_detail::close_dialog()
+{
+	if (is_open())
+		cancel(0);
 }

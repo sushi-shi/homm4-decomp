@@ -103,13 +103,28 @@ namespace
 		m_was_cursor_visible = t_game_application::is_cursor_visible();
 	}
 
+	VA(0x007a5880, 0x130)
+	t_creature_array_wrapper_ptr t_combat_context_remote::create_army(bool is_defender, t_adventure_map* map, int player_number)
+	{
+		m_armies[is_defender] = new t_creature_array_wrapper_with_grail_data(map, player_number);
+		if (is_defender)
+			m_defender = m_armies[is_defender].get();
+		else
+			m_attacker = m_armies[0].get();
+		return m_armies[is_defender];
+	}
+
+	// Evidence: the Mac version has create_army and the next six in this order
+	// (0x636980 to 0x636920).
 	t_combat_context_type t_combat_context_remote::get_type() const
 	{
 		return k_combat_context_remote;
 	}
 
-	void t_combat_context_remote::on_combat_end(t_combat_result result)
+	VA(0x007a59b0, 0x7)
+	bool t_combat_context_remote::keeps_artifacts() const
 	{
+		return m_keeps_artifacts;
 	}
 
 	bool t_combat_context_remote::read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat)
@@ -127,21 +142,8 @@ namespace
 		return false;
 	}
 
-	VA(0x007a5880, 0x130)
-	t_creature_array_wrapper_ptr t_combat_context_remote::create_army(bool is_defender, t_adventure_map* map, int player_number)
+	void t_combat_context_remote::on_combat_end(t_combat_result result)
 	{
-		m_armies[is_defender] = new t_creature_array_wrapper_with_grail_data(map, player_number);
-		if (is_defender)
-			m_defender = m_armies[is_defender].get();
-		else
-			m_attacker = m_armies[0].get();
-		return m_armies[is_defender];
-	}
-
-	VA(0x007a59b0, 0x7)
-	bool t_combat_context_remote::keeps_artifacts() const
-	{
-		return m_keeps_artifacts;
 	}
 }
 

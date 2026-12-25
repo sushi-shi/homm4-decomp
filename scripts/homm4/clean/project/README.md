@@ -21,6 +21,9 @@ This branch is generated. To change something, see
 | [vendor](vendor) | zlib and the headers of Bink and Miles |
 
 - [Errors in the original game](docs/bugs.md)
+- [How a hero grows](docs/heroes.md)
+- [What the places on the map give](docs/places.md)
+- [What a town brings, and what it costs](docs/towns.md)
 - [How the computer plays, and what goes wrong](docs/computer-players.md)
 - [Quick combat, and what it leaves out](docs/quick-combat.md)
 - [What the texts promise and what the game does](docs/texts-and-effects.md)

@@ -3,12 +3,14 @@
 #ifndef BITMAP_GROUP_WINDOW_H
 #define BITMAP_GROUP_WINDOW_H
 
-#include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "screen_point.h"
 #include "window.h"
 
 #include <string>
+
+class t_bitmap_group;
+class t_bitmap_layer;
 
 class t_bitmap_group_window : public t_window
 {

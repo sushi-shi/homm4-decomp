@@ -8,6 +8,7 @@
 #include "creature_traits.h"
 #include "font.h"
 #include "format_string.h"
+#include "hero.h"
 #include "portrait_size.h"
 #include "standard_fonts.h"
 

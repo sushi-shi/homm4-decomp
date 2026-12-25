@@ -19,7 +19,6 @@
 #include "hero.h"
 #include "missile_type.h"
 #include "skill_type.h"
-#include "sound.h"
 #include "spell_properties.h"
 #include "spell_set.h"
 #include "streambuf_operators.h"

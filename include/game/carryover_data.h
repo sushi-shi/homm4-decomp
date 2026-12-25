@@ -19,14 +19,8 @@ class t_hero_carryover_data;
 class t_carryover_artifact : public t_artifact
 {
 public:
-	t_carryover_artifact()
-		: m_player_color(k_player_gray)
-	{
-	}
-	t_carryover_artifact(t_artifact const& artifact, t_player_color player_color = k_player_gray)
-		: t_artifact(artifact), m_player_color(player_color)
-	{
-	}
+	t_carryover_artifact();
+	t_carryover_artifact(t_artifact const& artifact, t_player_color player_color = k_player_gray);
 
 	t_player_color get_player_color() const;
 	bool           read(std::streambuf& stream);

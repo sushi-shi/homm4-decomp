@@ -17,6 +17,9 @@ The format crates contain no `unsafe` code. Their readers borrow the bytes, stop
 return an error for everything that the game could not use. They were written from the code of the executable, not
 translated from the C++ of `src/`, so that a mistake in one does not hide in the other.
 
+The licence is [CC0 1.0](../LICENSE), but for the packer in `homm4-h4r`: `deflate.rs` and `block.rs` follow zlib 1.1.3 and keep
+its licence, whose text stands in both. The crate says `CC0-1.0 AND Zlib`.
+
 Two more things live here and are not part of the workspace: `parity/parity.cpp`, which runs the game's own readers over the
 same files, and `vc6/shim.c`, through which `homm4 vc6` watches the compiler's passes ([docs/vc6](../docs/vc6/README.md)).
 

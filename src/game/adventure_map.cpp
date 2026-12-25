@@ -5745,12 +5745,12 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	m_event_header = header;
 	buffer.reset_for_read();
 
-	t_inflate_filter               filter(buffer);
+	t_inflate_filter               stream(buffer);
 	t_counted_ptr<t_adventure_map> map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed,
 	                                                         header.difficulty, header.turn_duration, m_guards_can_move,
 	                                                         header.expansion);
 
-	if (!map->read(filter, handler, 0))
+	if (!map->read(stream, handler, 0))
 		return 0;
 	map->set_event_header(m_event_header);
 	map->stop_event_record();

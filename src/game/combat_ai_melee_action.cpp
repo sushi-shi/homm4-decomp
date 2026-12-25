@@ -588,7 +588,8 @@ static double gate_destruction_value(t_battlefield& battlefield, bool defender)
 static bool contains_path(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position);
 static bool mark_all_paths(t_isometric_map<bool>& map, t_combat_creature const& creature);
 
-// Makes room for the friends who wait for it. Returns false if the creature stands in nobody's way.
+// Makes room for the friends who wait for it. Returns false if the creature stands in nobody's way,
+// or if every place that it can reach is in the way too.
 static bool unblock_paths(t_combat_creature& creature)
 {
 	t_battlefield&        battlefield = creature.get_battlefield();
@@ -909,7 +910,7 @@ static int get_move_time(int distance, t_combat_creature const& creature)
 	if (turns < 1)
 		turns = 1;
 	if (turns < 2 && creature.is_active(k_spell_song_of_peace))
-		turns = 2;
+		turns = 2; // Dead in retail (never reached): such a creature has no attack angles
 	return turns;
 }
 

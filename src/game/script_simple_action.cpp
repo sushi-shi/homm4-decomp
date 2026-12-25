@@ -15,13 +15,13 @@ bool t_script_simple_action::read(std::streambuf& stream, int version)
 	return true;
 }
 
-VA(0x00835F60, 0xd)
+VA(0x00835f60, 0xd)
 bool t_script_simple_action::write(std::streambuf& stream) const
 {
 	return t_abstract_script_action::write(stream);
 }
 
-VA(0x00835F70, 0x8)
+VA(0x00835f70, 0x8)
 void t_script_remove::execute(t_script_context_hero const& context,
                               t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -70,7 +70,7 @@ void t_script_remove_this_adv_object::execute(t_script_context_object const& con
 	assert(false);
 }
 
-VA(0x00835F80, 0x13)
+VA(0x00835f80, 0x13)
 void t_script_remove_this_adv_object::execute(t_script_context_army const& context,
                                               t_counted_ptr<t_script_action_execution_context>& execution) const
 {

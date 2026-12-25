@@ -1,6 +1,6 @@
 // The attack of a creature on another one in combat.
 //
-// Evidence: partial, only what t_battlefield needs. The unit attack has the functions; the constructor 0x00552BF0 shows the
+// Evidence: partial, only what t_battlefield needs. The unit attack has the functions; the constructor 0x00552bf0 shows the
 // layout, the names of the members are guesses.
 #ifndef ATTACK_H
 #define ATTACK_H

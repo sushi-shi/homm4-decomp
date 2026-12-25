@@ -121,40 +121,38 @@ t_abstract_cache<t_adv_actor_model>& get_adv_actor_model_cache(std::string const
 	return *position->second;
 }
 
-// The name that a model has after the aliases of the resources: without the prefix and the extension of its file, and as it is where
-// it is no alias.
+// The name behind an alias of the model file, or the name itself.
 //
-// Only the editor calls this.
+// Dead in retail (never called).
 std::string map_adv_actor_model_name(std::string const& name)
 {
-	static std::string prefix = "adv_actor";
-	static std::string extension = ".h4d";
-	static int         prefix_length = prefix.size();
-	static int         extension_length = extension.size();
+	static std::string const k_prefix = "adv_actor";
+	static std::string const k_extension = ".h4d";
+	static int const         k_prefix_size = k_prefix.size();
+	static int const         k_extension_size = k_extension.size();
 
-	std::string result = prefix;
+	std::string file_name(k_prefix);
 
-	result += '.';
-	result += name;
-	result += extension;
+	file_name += '.';
+	file_name += name;
+	file_name += k_extension;
 
-	t_resource_entry const* entry = find_resource(result);
+	t_resource_entry const* resource = find_resource(file_name);
 
-	if (entry == 0 || string_insensitive_compare(result, entry->m_name) == 0)
+	if (resource == 0 || string_insensitive_compare(file_name, resource->m_name) == 0)
 		return name;
-	result = entry->m_name;
+	file_name = resource->m_name;
 
-	int length = result.size();
+	int size = file_name.size();
 
-	if (result.size() <= prefix_length + extension_length + 1 || result.c_str()[prefix_length] != '.'
-	    || string_insensitive_compare(prefix, std::string(result, 0, prefix_length)) != 0
-	    || string_insensitive_compare(extension, std::string(result, length - extension_length, extension_length)) != 0)
+	if (file_name.size() <= k_prefix_size + k_extension_size + 1 || file_name.c_str()[k_prefix_size] != '.'
+	    || string_insensitive_compare(k_prefix, std::string(file_name, 0, k_prefix_size)) != 0
+	    || string_insensitive_compare(k_extension, std::string(file_name, size - k_extension_size, k_extension_size)) != 0)
 		return name;
-	result.erase(length - extension_length, extension_length);
-	result.erase(0, prefix_length + 1);
-	return result;
+	file_name.erase(size - k_extension_size, k_extension_size);
+	file_name.erase(0, k_prefix_size + 1);
+	return file_name;
 }
-
 
 VA(0x0042b1b0, 0x21)
 std::string get_adv_model_name(t_creature_type type)

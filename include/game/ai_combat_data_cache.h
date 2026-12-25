@@ -1,6 +1,6 @@
 // What the computer player computed about the present state of a combat.
 //
-// Evidence: the constructor 0x0050B1B0, clear_paths (0x0050BBC0) and new_action (0x0050BC10) have all members. The debug map has
+// Evidence: the constructor 0x0050b1b0, clear_paths (0x0050bbc0) and new_action (0x0050bc10) have all members. The debug map has
 // the names of the functions and of the types of the maps; the members are ours, those without a name are never read in this unit.
 #ifndef AI_COMBAT_DATA_CACHE_H
 #define AI_COMBAT_DATA_CACHE_H

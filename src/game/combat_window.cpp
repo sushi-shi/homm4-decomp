@@ -14,6 +14,8 @@
 #include "adventure_map_window.h"
 #include "adventure_sounds.h"
 #include "army.h"
+#include "army_dialog_base.h"
+#include "army_info_window.h"
 #include "artifact_effect.h"
 #include "artifact_effect_visitor.h"
 #include "basic_dialog.h"
@@ -28,6 +30,7 @@
 #include "chat_window.h"
 #include "cheat_commands.h"
 #include "combat_actor_model_cache.h"
+#include "combat_ai.h"
 #include "combat_creature.h"
 #include "combat_creature_icon.h"
 #include "combat_escape_data.h"
@@ -78,15 +81,6 @@
 #include "windows_game.h"
 
 #include <iostream>
-
-// Texts of other files.
-extern t_external_string const k_text_do_you_want_to_quit;
-extern t_external_string const k_text_infinity_abbreviation;
-extern t_external_string const k_text_not_applicable;
-extern t_external_string const k_text_shots;
-
-// Of combat_ai.cpp: asks the player whether the other side may surrender.
-bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forced);
 
 DATA(0x00aaeff8)
 static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");

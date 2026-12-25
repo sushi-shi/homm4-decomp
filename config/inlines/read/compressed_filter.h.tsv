@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_deflate_filter::get_input_buffer()	7307e3dbda7b	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_deflate_filter::get_output_buffer()	36be77d8ed86	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::get_input_buffer()	fb12956f8409	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::get_output_buffer()	55cc60e56bf4	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::must_get_char()	2d08f3e28d58	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
+t_inflate_filter::must_get_long()	1f441098f8fc	h4-combatwin	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided

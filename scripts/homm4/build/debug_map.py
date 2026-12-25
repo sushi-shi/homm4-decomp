@@ -34,7 +34,9 @@ the link that needs it, and in the order of the first use:
 
 The debug build is two months older than Complete. A difference is a mistake of ours only where the code of Complete does not
 contradict it: `exact` says that our function gives Complete's code already, and what Complete's tables and initializers confirm is
-only counted. It links again only when one of the objects is another one than in the last link.
+only counted. Where somebody has read Complete and found that it changed the thing, config/reviews/debug_map.tsv has a row with the
+reason (cause, then patterns for the unit and the name of 2002): these are only counted too, and `homm4 model` does not report the name.
+A row that covers nothing any more is called spent. It links again only when one of the objects is another one than in the last link.
 """
 from __future__ import annotations
 
@@ -68,6 +70,8 @@ NUMBER = re.compile(r"(?<=\$S)\d+(?=@)")
 #: Free templates: their names hold no arguments, so two of them are no pair.
 LIBRARY = re.compile(r"\?\w+@std@@Y")
 FREE = re.compile(r"\?(\?\w)?\w*@(\?%[^@]*@)?@Y")
+#: `@@`, then the access and the constness of a member: in front of it stands its class.
+MEMBER = re.compile(r"@@(?=[AIQEMU][AB]E)")
 INITIALIZER = re.compile(r"_\$E\d+$")
 #: Our headers stand in a folder of their own, the original ones beside the sources.
 HEADERS = re.compile(r"C:\\Work\\(?:include\\)?game\\", re.I)
@@ -197,6 +201,12 @@ def alike(there: str, here: str) -> float:
     return SequenceMatcher(None, there, here, autojunk=False).ratio()
 
 
+def is_overload(there: str, here: str) -> bool:
+    """Two functions of a library, or two constructors or operators of one template: another call, not another declaration."""
+    classes = [MEMBER.split(name, 1)[0] for name in (there, here)]
+    return bool(LIBRARY.match(there) or classes[0].endswith("@std") or re.match(r"\?\?\w\?\$", there) and classes[0] == classes[1])
+
+
 def spelling(there: str, here: str) -> str | None:
     """How two decorated names of one function differ, if the difference makes no code."""
     there, here = there[len(qualified(there)):], here[len(qualified(here)):]
@@ -243,6 +253,7 @@ class Maps:
         self.total: Counter = Counter()
         self.found: list[Finding] = []
         self.swaps: Counter = Counter()
+        self.spent: list[tables.Change] = []
 
     def add(self, cause: str, unit: str, name: str, text: str) -> None:
         self.found.append(Finding(cause, unit, name, text))
@@ -280,12 +291,14 @@ class Maps:
         names = self.renamed(lost, left)
         for shape in lost:
             name = plain(shape.name)
-            twins = [ours for ours in by_name[qualified(name)] if key(ours) in left
-                     and not LIBRARY.match(name) and (qualified(name) not in overloads or spelling(name, plain(ours.name)))]
+            twins = [ours for ours in by_name[qualified(name)] if key(ours) in left and not is_overload(name, plain(ours.name))
+                     and (qualified(name) not in overloads or spelling(name, plain(ours.name)))]
             twin = min(twins, key=lambda ours: (spelling(name, plain(ours.name)) is None, -alike(name, plain(ours.name)), ours.name), default=None)
-            said = twin and (f"{shape.kind}, ours {twin.kind}" if name == plain(twin.name) else spelling(name, plain(twin.name)))
             k = names.get(key(shape))
-            if twin and (said or k not in left):
+            if k in left and qualified(plain(here[k].name)) == qualified(name) and not LIBRARY.match(name):
+                twin = here[k]              # the same name at the same place
+            said = twin and (f"{shape.kind}, ours {twin.kind}" if name == plain(twin.name) else spelling(name, plain(twin.name)))
+            if twin and (said or k not in left or twin is here[k]):
                 left.pop(key(twin))
                 self.add("spelling" if said else "types", shape.unit, name, (said or f"ours: {plain(twin.name)}") + self.score(plain(twin.name)))
             elif k in left:
@@ -492,6 +505,18 @@ class Maps:
         self.data()
         self.strings()
         self.unnamed()
+        self.review()
+
+    def review(self) -> None:
+        """Take out what Complete changed. A row that covers nothing: somebody has taken the change back, or 2002's name is wrong."""
+        left, used = [], set()
+        for finding in self.found:
+            known = {change for change in tables.changes() if change.covers(*finding[:3])}
+            used |= known
+            if not known:
+                left.append(finding)
+        self.total["differences that Complete made, by the reasons in config/reviews/debug_map.tsv"] = len(self.found) - len(left)
+        self.found, self.spent = left, [change for change in tables.changes() if change not in used]
 
 
 def swap(there: str, here: str) -> tuple[str, str]:
@@ -567,6 +592,8 @@ def main(argv: list[str] | None = None) -> int:
     print("[debug-map] " + ", ".join(f"{sums[cause]} {cause}" for cause in CAUSES))
     for what, number_ in maps.total.items():
         print(f"[debug-map] {number_:>8,} {what}")
+    for change in maps.spent:
+        print(f"[debug-map] config/reviews/debug_map.tsv has a spent row: {change.cause} {change.unit} {change.name}")
     for (there, here), number_ in maps.swaps.most_common(12):
         print(f"[debug-map] {number_:>8} names with {there} there and {here} with us")
     return 0

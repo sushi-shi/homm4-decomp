@@ -72,7 +72,9 @@ public:
 	}
 	t_bitmap_cursor const& get_activate_cursor() const
 	{
-		return use_boat_cursors() ? m_boat_activate_cursor : m_activate_cursor;
+		if (use_boat_cursors())
+			return m_boat_activate_cursor;
+		return m_activate_cursor;
 	}
 	t_bitmap_cursor const& get_attack_cursor() const
 	{
@@ -81,7 +83,9 @@ public:
 	virtual std::string    get_help_text(t_screen_point point) const;
 	t_bitmap_cursor const& get_move_cursor() const
 	{
-		return use_boat_cursors() ? m_boat_move_cursor : m_move_cursor;
+		if (use_boat_cursors())
+			return m_boat_move_cursor;
+		return m_move_cursor;
 	}
 	t_bitmap_cursor const& get_normal_cursor() const
 	{

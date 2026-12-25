@@ -14,7 +14,9 @@ enum t_combat_side
 
 inline t_combat_side other_side(t_combat_side side)
 {
-	return side == k_combat_side_attacker ? k_combat_side_defender : k_combat_side_attacker;
+	if (side == k_combat_side_attacker)
+		return k_combat_side_defender;
+	return k_combat_side_attacker;
 }
 
 #endif

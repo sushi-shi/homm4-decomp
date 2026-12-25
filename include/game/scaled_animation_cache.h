@@ -11,7 +11,7 @@ class t_scaled_animation_cache_data : public t_conversion_cache_data<t_animation
 {
 public:
 	t_scaled_animation_cache_data(std::string const& name, double scale)
-		: t_conversion_cache_data<t_animation_24, t_animation>(name)
+		: t_conversion_cache_data<t_animation_24, t_animation>(name), m_origin(0, 0)
 	{
 		m_scale = scale;
 	}

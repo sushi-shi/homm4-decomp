@@ -21,6 +21,7 @@
 #include "cached_grail_data_source.h"
 #include "caravan.h"
 #include "caravan_set.h"
+#include "center_map_window.h"
 #include "convert_16_bit.h"
 #include "creature_array.h"
 #include "creature_array_window.h"
@@ -104,14 +105,8 @@ namespace
 		{"bottom_left", "bottom", "bottom_right"},
 	};
 
-	struct t_ring_position
-	{
-		int row;
-		int column;
-	};
-
 	DATA(0x0098a740)
-	t_ring_position const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
+	t_ring_place const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
 
 	int const k_ring_count = sizeof(k_ring_positions) / sizeof(k_ring_positions[0]);
 
@@ -172,29 +167,6 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	}
 	set_size_from_children();
 }
-
-// A small map that shows a place without the frame around the view.
-class t_center_map_window : public t_window, public t_mini_map_renderer
-{
-public:
-	t_center_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
-	                    t_adventure_map_window* adventure_map_window, t_window* parent);
-
-	virtual void paint(t_paint_surface& surface);
-
-protected:
-	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
-	virtual void                                             on_rect_dirtied(t_screen_rect const& rect);
-	virtual void                                             on_size_change(t_screen_rect const& rect);
-	virtual void                                             on_view_level_changed(int level);
-	virtual void                                             on_view_resized(t_screen_point const& size);
-
-	void center_view(t_screen_point point);
-
-	t_counted_ptr<t_adventure_map_window>        m_adventure_map_window;
-	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;
-	bool                                         m_is_dragging;
-};
 
 VA(0x00751e10, 0xcc)
 t_center_map_window::t_center_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,

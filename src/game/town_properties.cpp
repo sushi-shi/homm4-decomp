@@ -11,7 +11,7 @@ namespace
 	int const k_caravan_size = 140; // the smallest row that the larger pictures fit into
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 std::string get_town_type_name(t_town_type type)
 {
 	static std::string const s_town_type_names[k_town_type_count] = {

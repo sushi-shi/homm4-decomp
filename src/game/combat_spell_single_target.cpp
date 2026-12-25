@@ -9,6 +9,7 @@
 #include "combat_escape_data.h"
 #include "combat_spell_registration.h"
 #include "combat_target.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "keyword_replacer.h"
@@ -309,12 +310,12 @@ double t_spell_anti_magic::get_spell_protection(t_combat_creature const& caster,
 	double target_value = target.get_total_hits(false, k_spell_none) * target.get_ai_value_per_hit();
 	double chance = (100 - target.get_magic_resistance(caster, k_spell_none)) * 0.01;
 
-	for (int spell = 0; spell < k_spell_count; spell++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (!caster.can_cast(t_spell(spell)))
+		if (!caster.can_cast(spell))
 			continue;
 
-		double value = get_spell_protection_value(caster, target, t_spell(spell), target_value, chance);
+		double value = get_spell_protection_value(caster, target, spell, target_value, chance);
 
 		if (result < value)
 			result = value;
@@ -861,13 +862,13 @@ double t_spell_song_of_peace::get_value(t_combat_creature const& target) const
 
 	if (target.get_spell_points() > 0)
 	{
-		for (int spell = 0; spell < k_spell_count; spell++)
+		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		{
-			if (!target.can_cast(t_spell(spell)))
+			if (!target.can_cast(spell))
 				continue;
-			if (is_blessing(t_spell(spell)))
+			if (is_blessing(spell))
 				return 0.0;
-			if (is_summoning(t_spell(spell)))
+			if (is_summoning(spell))
 				return 0.0;
 			has_spell = true;
 		}
@@ -2769,12 +2770,11 @@ void t_exorcism::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int po
 	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 
 	m_battlefield.start_animation(*target, m_spell, message);
-	for (int spell = 0; spell < k_spell_count; spell++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (target->is_active(t_spell(spell)) && !is_physical(t_spell(spell)) && is_curse(t_spell(spell))
-		    && target->can_remove(t_spell(spell)))
+		if (target->is_active(spell) && !is_physical(spell) && is_curse(spell) && target->can_remove(spell))
 		{
-			target->clear_spell(t_spell(spell), message);
+			target->clear_spell(spell, message);
 		}
 	}
 }
@@ -3058,11 +3058,11 @@ int get_spell_cost_per_turn(t_combat_creature const& creature)
 {
 	int cost = 1;
 
-	for (int spell = 0; spell < k_spell_count; spell++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (creature.can_cast(t_spell(spell)))
+		if (creature.can_cast(spell))
 		{
-			int spell_cost = creature.get_spell_cost(t_spell(spell));
+			int spell_cost = creature.get_spell_cost(spell);
 
 			if (cost < spell_cost)
 				cost = spell_cost;
@@ -3754,14 +3754,14 @@ double t_spell_ward::get_spell_protection(t_combat_creature const& caster, t_com
 	double target_value = target.get_total_hits(false, k_spell_none) * target.get_ai_value_per_hit();
 	double chance = (100 - target.get_magic_resistance(caster, k_spell_none)) * 0.01;
 
-	for (int spell = 0; spell < k_spell_count; spell++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (!caster.can_cast(t_spell(spell)))
+		if (!caster.can_cast(spell))
 			continue;
 
-		double value = get_spell_protection_value(caster, target, t_spell(spell), target_value, chance);
+		double value = get_spell_protection_value(caster, target, spell, target_value, chance);
 
-		if (get_spell_alignment(t_spell(spell)) == m_alignment)
+		if (get_spell_alignment(spell) == m_alignment)
 		{
 			if (best_ward_value < value)
 				best_ward_value = value;

@@ -1,7 +1,7 @@
 // An action that waits until an animation has shown its key frame. t_delay_effect is the handler that the window of the
 // animation gets; it calls execute.
 //
-// Evidence: t_delay_effect (0x0066A990) and its call operator (0x0066AA60) show the pointer; the constructor of
+// Evidence: t_delay_effect (0x0066a990) and its call operator (0x0066aa60) show the pointer; the constructor of
 // t_delayed_effect (0x00554450) stands in the header and sets no member of its own.
 #ifndef DELAY_EFFECT_H
 #define DELAY_EFFECT_H

@@ -59,7 +59,7 @@ private:
 	};
 
 	t_creature_array const*                   m_army;
-	t_counted_ptr<t_window>                   m_frame; // Dead in retail (never set)
+	t_counted_ptr<t_window>                   m_frame; // Dead in retail (never used): only get_frame_height() reads it
 	t_cached_ptr<t_bitmap_group>              m_unknown_cc;
 	t_cached_ptr<t_bitmap_group>              m_unknown_d4;
 	t_cached_ptr<t_bitmap_group>              m_ring_bitmaps;

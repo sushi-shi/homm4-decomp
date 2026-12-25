@@ -191,9 +191,8 @@ bool t_ai_combat_data_cache::spellcasting_is_worthwhile(bool defender)
 			t_combat_creature&           creature = *index.creature;
 			t_simulated_combat_creature& simulated_creature = *index.simulated_creature;
 
-			if (creature.is_summoned())
-				continue;
-			m_spellcasting_losses[defender] += simulated_creature.get_original_number() - simulated_creature.get_number();
+			if (!creature.is_summoned())
+				m_spellcasting_losses[defender] += simulated_creature.get_original_number() - simulated_creature.get_number();
 		}
 	}
 	return m_spellcasting_losses[defender] > 0;
@@ -345,14 +344,18 @@ static void trim(t_attack_angle_list& angles, int movement)
 
 	for (i = angles.size() - 1; i >= 0; i--)
 	{
-		int time = (angles[i].path_cost - 1) / movement;
+		t_attack_angle& angle = angles[i];
+		int             time = (angle.path_cost - 1) / movement;
 
 		if (time < best_time)
 			best_time = time;
 	}
 	for (i = angles.size() - 1; i >= 0; i--)
 	{
-		if ((angles[i].path_cost - 1) / movement > best_time)
+		t_attack_angle& angle = angles[i];
+		int             time = (angle.path_cost - 1) / movement;
+
+		if (time > best_time)
 			angles.erase(angles.begin() + i);
 	}
 	for (i = angles.size() - 1; i >= 0; i--)
@@ -365,13 +368,14 @@ static void trim(t_attack_angle_list& angles, int movement)
 		t_attack_angle& angle = angles[i];
 		t_attack_angle& next_angle = angles[next];
 
-		if (get_difference(angle.angle, next_angle.angle) < 12.0)
-		{
-			if (angle.distance < next_angle.distance)
-				angles.erase(angles.begin() + i);
-			else
-				angles.erase(angles.begin() + next);
-		}
+		double          difference = get_difference(angle.angle, next_angle.angle);
+
+		if (difference >= 12.0)
+			continue;
+		if (angle.distance < next_angle.distance)
+			angles.erase(angles.begin() + i);
+		else
+			angles.erase(angles.begin() + next);
 	}
 }
 
@@ -629,7 +633,7 @@ void t_ai_combat_data_cache::generate_total_combat_values()
 
 	iter = m_battlefield->creatures_begin();
 	end = m_battlefield->creatures_end();
-	for (; iter != end; ++iter)
+	for (; iter != end; iter++)
 		m_total_combat_values[(*iter)->get_controller()] += (*iter)->get_combat_value();
 }
 
@@ -680,11 +684,11 @@ bool t_ai_combat_data_cache::get_attack_time(t_combat_creature const& creature, 
 {
 	t_attack_angle_list const& angles = get_attack_angles(creature, target, false);
 
-	if (angles.size() == 0)
+	if (angles.empty())
 		return false;
 
 	int            movement = creature.get_combat_movement();
-	t_attack_angle angle = angles[0];
+	t_attack_angle angle = angles.front();
 
 	time = (angle.path_cost + movement - 1) / movement;
 	if (time < 1)
@@ -792,9 +796,9 @@ static double get_lowest_melee_retaliation(t_battlefield& battlefield, t_combat_
 
 		if (!cache.get_attack_time(creature, *target, time))
 			continue;
-		if (result.size() != 0 && time > best_time)
+		if (!result.empty() && time > best_time)
 			continue;
-		if (result.size() == 0 || time < best_time)
+		if (result.empty() || time < best_time)
 		{
 			result.clear();
 			best_time = time;
@@ -806,7 +810,7 @@ static double get_lowest_melee_retaliation(t_battlefield& battlefield, t_combat_
 		{
 			t_attack_angle_list const& angles = cache.get_attack_angles(creature, *target, false);
 
-			if (angles.size() != 0)
+			if (!angles.empty())
 			{
 				t_attack_angle                  angle = *angles.get_farthest();
 				int                             distance = angle.path_cost;
@@ -819,7 +823,7 @@ static double get_lowest_melee_retaliation(t_battlefield& battlefield, t_combat_
 				value = creature.get_ai_value(effects[&creature]);
 			}
 		}
-		if (result.size() == 0 || value < lowest_value)
+		if (result.empty() || value < lowest_value)
 			lowest_value = value;
 		result.push_back(target);
 	}
@@ -858,7 +862,7 @@ static double get_lowest_ranged_retaliation(t_battlefield& battlefield, t_combat
 			creature.project_ranged_damage(*target, damage, damaged_creature);
 			value = damaged_creature->get_ai_value(damage);
 		}
-		if (result.size() == 0 || value < lowest_value)
+		if (result.empty() || value < lowest_value)
 			lowest_value = value;
 		result.push_back(target);
 	}
@@ -889,9 +893,9 @@ static double get_lowest_value(t_isometric_map<double> const& map, t_combat_foot
                                t_map_point_2d const& position)
 {
 	int            size = footprint.get_size();
+	t_map_point_2d offset;
 	bool const*    cell = footprint.get();
 	double         result = 0.0;
-	t_map_point_2d offset;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -1126,8 +1130,9 @@ static void mark_footprint(t_combat_footprint const& footprint, t_map_point_2d c
                            t_isometric_map<bool>& is_marked, double value, double repeated_value)
 {
 	int            size = footprint.get_size();
-	bool const*    cell = footprint.get();
 	t_map_point_2d offset;
+	bool const*    cell = footprint.get();
+	t_map_point_2d point;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -1136,8 +1141,7 @@ static void mark_footprint(t_combat_footprint const& footprint, t_map_point_2d c
 			if (!*cell++)
 				continue;
 
-			t_map_point_2d point = position + offset;
-
+			point = position + offset;
 			if (!map.is_valid(point))
 				continue;
 			if (is_marked.get(point))
@@ -1210,9 +1214,9 @@ static void mark_multi_headed_attacks(t_battlefield& battlefield, t_isometric_ma
 		if (friendly_creature == &creature)
 			continue;
 		angles = cache.get_attack_angles(enemy, *friendly_creature, false);
-		if (angles.size() == 0)
+		if (angles.empty())
 			continue;
-		if (angles[0].path_cost > movement)
+		if (angles.front().path_cost > movement)
 			continue;
 		for (int i = 0; i < angles.size(); i++)
 		{

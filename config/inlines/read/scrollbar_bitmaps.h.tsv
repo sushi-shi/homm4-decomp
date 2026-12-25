@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_scrollbar_bitmaps::get_background() const	5bbed436682e	h4-combatwin	read beside 2002, no difference
+t_scrollbar_bitmaps::get_down_pressed() const	6f2285bc9184	h4-combatwin	read beside 2002, no difference
+t_scrollbar_bitmaps::get_down_released() const	3869bdb06a08	h4-combatwin	read beside 2002, no difference
+t_scrollbar_bitmaps::get_thumb() const	65a589d6fcea	h4-combatwin	read beside 2002, no difference
+t_scrollbar_bitmaps::get_up_pressed() const	17f4df0b315a	h4-combatwin	read beside 2002, no difference
+t_scrollbar_bitmaps::get_up_released() const	7bac082eff4f	h4-combatwin	read beside 2002, no difference

@@ -39,7 +39,7 @@ void t_isometric_map_base_base::base_initialize(int size, int tile_height, t_scr
 	int bottom = m_view_size.y + top;
 	int first_start = top * 2 / tile_height - 1;
 	int last_end = (bottom * 2 + tile_height - 1) / tile_height;
-	int second_start = (left * 2 - tile_width + 1) / tile_width;
+	int second_start = (left * 2 + 1 - tile_width) / tile_width;
 	int second_end = (right * 2 + tile_width - 1) / tile_width + 1;
 
 	m_rows->resize(m_size);
@@ -87,7 +87,9 @@ void t_isometric_tile_map_base::initialize(t_screen_point const& view_size, int 
 VA(0x0074dfa0, 0x37)
 void t_isometric_vertex_map_base::initialize(int size, int tile_height)
 {
-	m_view_size.x = size * tile_height * 2 / 2;
+	int tile_width = tile_height * 2;
+
+	m_view_size.x = size * tile_width / 2;
 	m_view_size.y = size * tile_height / 2;
 	initialize(size, tile_height, m_view_size);
 }

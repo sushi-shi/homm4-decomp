@@ -609,7 +609,7 @@ public:
 	void start();
 
 protected:
-	// Where a missile that flies in this direction enters the map.
+	// Where a missile that comes from this side of the target enters the map.
 	t_map_point_3d compute_origin(t_map_point_3d const& target, t_map_point_3d const& offset) const;
 
 	t_armageddon*               m_spell;

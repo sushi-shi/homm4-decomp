@@ -273,7 +273,8 @@ namespace t_artifact_prop
 		int m_bonus[k_level_count];
 	};
 
-	// The artifact is a part of a better one, which a hero gets who has all the parts.
+	// The artifact is a part of a better one. Nothing in the game reads this, so all the parts together do not make the
+	// whole.
 	class t_fragment : public t_base<k_artifact_effect_fragment>
 	{
 	public:

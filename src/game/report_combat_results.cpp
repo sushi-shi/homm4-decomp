@@ -389,7 +389,8 @@ static void kill_heroes(t_creature_array& army)
 	}
 }
 
-// Kills those who lost everything, and brings back the heroes of an army that reaches a town.
+// Kills the heroes of an army that lost everything. The heroes of an army that flees to a town come back to life, and
+// if the combat was in a town those of the winner too, or of the defender if both lost.
 //
 // Not exact: the game calls the conversion of k_text_retreat, ours copies it.
 VA(0x007fcdb0, 0x780)

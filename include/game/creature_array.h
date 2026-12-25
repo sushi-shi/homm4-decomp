@@ -31,7 +31,7 @@ enum t_formation_type
 	k_formation_bridge
 };
 
-// How an army patrols, above all one that nobody owns. The map has the choice of the campaign editor plus 1: Guard or Wander.
+// What an army that no person leads does while it waits. A number from 0.
 enum t_patrol_type
 {
 	k_patrol_none,  // no choice: it wanders freely

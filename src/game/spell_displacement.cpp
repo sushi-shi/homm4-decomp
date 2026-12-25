@@ -19,7 +19,7 @@
 #include "translation_animation.h"
 #include "va.h"
 
-// Moves a creature by some cells, to the side of it that the player points at.
+// Pushes a creature some cells away from the side of it that the player points at.
 class t_spell_displacement : public t_combat_spell_single_target
 {
 public:

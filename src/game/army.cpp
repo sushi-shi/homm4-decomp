@@ -874,9 +874,9 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 			reinforce_army(get_map()->get_ai(), *this, *army);
 		else
 		{
-			bool changed;
+			bool is_left_stronger;
 
-			shuffle_armies(get_map()->get_ai(), *this, *army, changed, true);
+			shuffle_armies(get_map()->get_ai(), *this, *army, is_left_stronger, true);
 		}
 		return;
 	}
@@ -1089,7 +1089,7 @@ void t_army::take_events(t_events& events)
 	m_triggerable_events.swap(events.m_triggerable_events);
 }
 
-// Retail bug: the radius of the patrol that a map gives is lost, the army always gets 3.
+// The radius that a map gives does not count: an army with k_patrol_radius gets 3, and 1 if guards do not move.
 VA(0x00523a30, 0x525)
 bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -1991,9 +1991,9 @@ bool t_army::trigger_event(t_army& army)
 
 		if (player != 0 && player->is_computer() && player == get_owner())
 		{
-			bool changed;
+			bool is_left_stronger;
 
-			shuffle_armies(get_map()->get_ai(), army.get_creatures(), get_creatures(), changed, true);
+			shuffle_armies(get_map()->get_ai(), army.get_creatures(), get_creatures(), is_left_stronger, true);
 			return true;
 		}
 	}

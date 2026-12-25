@@ -281,7 +281,7 @@ void t_score_dialog::create_text()
 	text = format_string("%s %i\n%i", k_text_artifacts_collected.c_str(), m_scores.artifact_count, m_scores.artifact_score);
 	add_text(text, "artifacts_text", 2, false, true);
 
-	int percent = m_scores.percent_explored * 100.0f;
+	int percent = m_scores.explored_fraction * 100.0f;
 
 	text = format_string("%i %s\n%i", percent, k_text_explored.c_str(), m_scores.exploration_score);
 	add_text(text, "exploration_text", 2, false, true);

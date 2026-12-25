@@ -163,7 +163,7 @@ public:
 		m_sleeping = sleeping;
 	}
 	void take_events(t_events& events);
-	// The origin is where the army came from.
+	// The origin is where this army, not the other one, stood before the combat. It goes back there if it wins.
 	void touch_armies(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame,
 	                  t_adv_map_point const& origin);
 	void trigger_events(); // of the objects on the cell of the army

@@ -70,7 +70,7 @@ namespace
 		t_effect<t_artifact_effect, k_artifact_effect_unknown_48>::create,
 		t_effect<t_spell_with_attack_base, k_artifact_effect_spell_with_attack>::create,
 		t_effect<t_skill_effect, k_artifact_effect_skill>::create,
-		t_effect<t_skill_effect, k_artifact_effect_unknown_51>::create,
+		t_effect<t_skill_effect, k_artifact_effect_skill_level>::create,
 		t_effect<t_artifact_effect, k_artifact_effect_unknown_52>::create,
 		t_effect<t_artifact_effect, k_artifact_effect_unknown_53>::create,
 		t_effect<t_artifact_effect, k_artifact_effect_terrain>::create,

@@ -634,7 +634,7 @@ src/game/dialog_adv_spell_target.cpp	6	1	-
 include/game/dialog_altar.h	0	0	-
 src/game/dialog_altar.cpp	6	0	-
 include/game/dialog_beastmaster.h	1	0	-
-src/game/dialog_beastmaster.cpp	5	0	the hut gives no new class: an error of the original, noted at learn_clicked
+src/game/dialog_beastmaster.cpp	5	0	the Witch's Hut can make an Archmage too late: an error of the original, noted at learn_clicked
 include/game/dialog_blacksmith.h	0	0	-
 src/game/dialog_blacksmith.cpp	18	0	-
 include/game/dialog_booty.h	0	0	-

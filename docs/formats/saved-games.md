@@ -182,9 +182,10 @@ from there. Games with other random numbers differ in much more.
 
 ## What was checked
 
-146 saved games of version 58, no two the same, come back byte for byte, with all that is packed in them. They are from two
-maps, both 76 x 76 with one level and two players, and hold 31 kinds of objects; three were saved during one combat of two
-armies on land.
+164 saved games of version 58, no two the same, come back byte for byte, with all that is packed in them. 146 are from two
+maps of the game with one level, and hold 31 kinds of objects; three of these were saved during a combat of two armies. 18 are
+from [our map for tests](../tooling/test-map.md): two levels with a gate, ships, a combat on land with two heroes, one at sea,
+one for a castle, summoned creatures, a caravan under way, and the replay of its arrival.
 
-None of them has a caravan, a defeated hero, a campaign with a second map, a network game, a level below the ground, or a
-combat for a town. These parts, and every version before 58, follow the game's code alone.
+None of them has a defeated hero, a campaign with a second map, or a network game. These parts, and every version before 58,
+follow the game's code alone.

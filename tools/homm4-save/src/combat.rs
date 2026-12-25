@@ -1,8 +1,8 @@
 //! A combat that is still going on when the game is saved.
 //!
-//! Three saved games of one combat have shown this right: an army with a hero against another one on land, before and after
-//! the first moves. For the rest it follows the game's `read` and `write` alone: combats for an object or in a coliseum,
-//! castles and their gates, quicksand, ways out that are open, summoned creatures and the older versions.
+//! Saved games of four combats have shown this right: two on land, one of ships and mermaids, and one for a town with a
+//! castle and its gate, before and after the first moves and with summoned creatures. For the rest it follows the game's
+//! `read` and `write` alone: combats in a coliseum, quicksand, and the older versions.
 //!
 //! ```text
 //! version(2)  who fights where  ground  ways out  seed(4)  battlefield

@@ -33,9 +33,9 @@ public:
 		m_default = default_value;
 	}
 
+	std::string operator[](t_enum value) const;
 	// The default if no value has that name. Case does not matter.
 	t_enum operator[](std::string name) const;
-	std::string operator[](t_enum value) const;
 	bool find(std::string name, t_enum& value) const;
 
 private:

@@ -135,6 +135,7 @@ rva	kind	unit	name
 0x10a570	function	-	?accept@t_adventure_spell_effect@@$4PPPPPPPM@CM@AEXAAVt_abstract_adv_object_visitor@@@Z
 0x13fe70	function	-	??_G?$t_bound_handler_2@Vt_army_info_window@@PAVt_creature_info_window@@H@@UAEPAXI@Z
 0x13fe90	function	-	??1?$t_bound_handler_2@Vt_army_info_window@@PAVt_creature_info_window@@H@@UAE@XZ
+0x142ef0	function	-	?size@?$vector@Ut_item@t_army_list_window@@V?$allocator@Ut_item@t_army_list_window@@@std@@@std@@QBEIXZ
 0x1486c0	function	-	??_Gt_cost_visitor@?%C:\Work\game\artifact_cost.cpp898915957@@UAEPAXI@Z
 0x14dbc0	function	-	?create@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@SAPAVt_artifact_effect@@XZ
 0x14dbf0	function	-	?clone@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBEPAVt_artifact_effect@@XZ
@@ -855,7 +856,7 @@ rva	kind	unit	name
 0x570648	data	-	__real@8@00000000000000000000
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
-0x5709d0	data	abstract_tile	_k_pi
+0x5709c8	data	abstract_tile	_k_pi
 0x570a70	data	-	__real@8@c00ed556000000000000
 0x570a78	data	-	__real@8@3ffec000000000000000
 0x570a80	data	-	__real@8@40058000000000000000
@@ -951,7 +952,6 @@ rva	kind	unit	name
 0x574df0	data	-	??_8t_adv_garrison@@7B@
 0x574df8	data	-	??_8t_adv_garrison@@7Bt_adventure_object@@@
 0x574e04	data	-	??_8t_adv_garrison@@7Bt_abstract_stationary_adv_object@@@
-0x574e18	data	-	__real@4@400abb80000000000000
 0x574fb0	data	-	??_8t_adv_keymaster_tent@@7Bt_adventure_object@@@
 0x574fbc	data	-	??_8t_adv_keymaster_tent@@7Bt_abstract_stationary_adv_object@@@
 0x575158	data	-	??_8t_adv_mages_chest@@7Bt_adventure_object@@@
@@ -1639,6 +1639,14 @@ rva	kind	unit	name
 0x6257b0	data	-	__TI3?AV?$t_constructor_failure@Vt_network_address@@Vruntime_error@std@@@@
 0x626018	data	-	__TI3?AV?$t_constructor_failure@Vt_network_peer@@Vruntime_error@std@@@@
 0x6275c8	data	-	__TI3?AV?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@
+0x646000	data	-	___xc_a
+0x6495f8	data	-	___xc_z
+0x6495fc	data	-	___xi_a
+0x649614	data	-	___xi_z
+0x649618	data	-	___xp_a
+0x649620	data	-	___xp_z
+0x649624	data	-	___xt_a
+0x64962c	data	-	___xt_z
 0x64964c	data	-	??_C@_01KMAE@?0?$AA@
 0x64a188	data	-	??_C@_0BL@HMNC@invalid?5bitset?$DMN?$DO?5position?$AA@
 0x64c988	data	-	??_R0?AVt_read_failure_no_message@t_adventure_map@@@8

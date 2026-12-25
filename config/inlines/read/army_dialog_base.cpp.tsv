@@ -19,7 +19,7 @@ t_army_dialog_base::create_buttons()	94d73e01194f	equal to 2002, the point start
 t_army_dialog_base::create_creature_windows()	9d31f8d2e383	-13 twice: the frame handed to the window is Complete's; all else equal
 t_army_dialog_base::create_hero_artifact_icons()	5ea4084f76dd	equal to 2002; exact with the compiler of the Chinese edition too
 t_army_dialog_base::create_icons()	5a45a31c4948	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
-t_army_dialog_base::create_skill_icons()	8c30c8249aa9	equal to 2002: -3 is the place of a local
+t_army_dialog_base::create_skill_icons()	58012d57cc64	equal to 2002: -3 is the place of a local
 t_army_dialog_base::create_text_boxes()	dd7b21b6bfaf	equal to 2002; exact with the compiler of the Chinese edition too but for its fonts: 18 for name and class, the height less 3 for the experience
 t_army_dialog_base::create_toggle_button(const std::string &)	6ad4c264ff13	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::dismiss_creature(t_button *)	730997c14f05	-2: yes_no_dialog has one parameter more in Complete; all else equal

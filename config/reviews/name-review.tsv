@@ -1899,6 +1899,7 @@ enumerator	t_cheat_command::k_cheat_win_combat	include/game/cheat_commands.h	-
 enumerator	t_cheat_command::k_cheat_win_scenario	include/game/cheat_commands.h	-
 enumerator	t_cheat_command::k_cheat_wolves	include/game/cheat_commands.h	-
 enumerator	-::k_diameter_count	include/game/circle_calculator.h	-
+enumerator	-::k_max_offset	include/game/circle_calculator.h	-
 enumerator	-::k_offset_count	include/game/circle_calculator.h	-
 enumerator	t_combat_action_message_priority::k_combat_action_message_priority_0	include/game/combat_action_message.h	-
 enumerator	t_combat_action_message_priority::k_combat_action_message_priority_1	include/game/combat_action_message.h	-
@@ -2321,7 +2322,6 @@ enumerator	t_expansion_version::k_original_game	include/game/expansion_version.h
 enumerator	t_expansion_version::k_winds_of_war	include/game/expansion_version.h	text: winds_of_war
 enumerator	t_gender::k_gender_female	include/game/hero.h	text: female
 enumerator	t_gender::k_gender_male	include/game/hero.h	text: male
-enumerator	t_gender::k_gender_random	include/game/hero.h	text: random
 enumerator	t_hero_class::k_hero_class_archer	include/game/hero_class.h	text: archer
 enumerator	t_hero_class::k_hero_class_archmage	include/game/hero_class.h	text: archmage
 enumerator	t_hero_class::k_hero_class_assassin	include/game/hero_class.h	text: assassin
@@ -3695,6 +3695,7 @@ constant	k_menu_without_cheats	include/game/menu_commands.h	-
 constant	k_tiles_per_metatile	include/game/metatile_map.h	-
 constant	k_metatile_size	include/game/metatile_texture.h	-
 constant	k_metatile_texture_full_size	include/game/metatile_texture.h	-
+constant	k_player_name_value	include/game/player_name_value.h	-
 constant	k_large_portrait_size	include/game/portrait_size.h	-
 constant	k_small_portrait_size	include/game/portrait_size.h	-
 constant	k_free_rect_count	include/game/rect_list_cache.h	-
@@ -3796,6 +3797,7 @@ constant	-::k_model_names	src/game/adv_dwelling.cpp	-
 constant	-::k_old_population_unit	src/game/adv_dwelling.cpp	-
 constant	-::k_random_map_version	src/game/adv_dwelling.cpp	-
 constant	-::k_text_no_room	src/game/adv_dwelling.cpp	-
+constant	-::k_ai_value	src/game/adv_keymaster_tent.cpp	-
 constant	-::k_backpack_registration	src/game/adv_mages_chest.cpp	-
 constant	-::k_skeleton_registration	src/game/adv_mages_chest.cpp	-
 constant	-::k_survivor_registration	src/game/adv_mages_chest.cpp	-
@@ -4794,7 +4796,6 @@ constant	k_max_players	src/game/dialog_network_host_game.cpp	-
 constant	k_min_players	src/game/dialog_network_host_game.cpp	-
 constant	k_password_value	src/game/dialog_network_host_game.cpp	-
 constant	k_player_count_value	src/game/dialog_network_host_game.cpp	-
-constant	k_player_name_value	src/game/dialog_network_host_game.cpp	-
 constant	k_port_value	src/game/dialog_network_host_game.cpp	-
 constant	k_session_name_value	src/game/dialog_network_host_game.cpp	-
 constant	k_text_create	src/game/dialog_network_host_game.cpp	-
@@ -4811,7 +4812,6 @@ constant	k_bitmaps	src/game/dialog_network_join.cpp	-
 constant	k_difficulty_button	src/game/dialog_network_join.cpp	-
 constant	k_difficulty_icons	src/game/dialog_network_join.cpp	-
 constant	k_large_button	src/game/dialog_network_join.cpp	-
-constant	k_player_name_value	src/game/dialog_network_join.cpp	-
 constant	k_players_button	src/game/dialog_network_join.cpp	-
 constant	k_text_back	src/game/dialog_network_join.cpp	-
 constant	k_text_creation_failure	src/game/dialog_network_join.cpp	-
@@ -5171,7 +5171,6 @@ constant	k_gamespy_key	src/game/main_menu.cpp	-
 constant	k_intro_frames	src/game/main_menu.cpp	-
 constant	k_intro_names	src/game/main_menu.cpp	-
 constant	k_intro_texts	src/game/main_menu.cpp	-
-constant	k_player_name_value	src/game/main_menu.cpp	-
 constant	k_text_carryin_data_not_available	src/game/main_menu.cpp	-
 constant	k_text_password_entry_cancelled	src/game/main_menu.cpp	-
 constant	k_text_mana_leech	src/game/mana_leech.cpp	-
@@ -5868,7 +5867,6 @@ variable	g_product_version	src/game/windows_game.cpp	-
 variable	g_resolution	src/game/windows_game.cpp	-
 variable	g_show_command	src/game/windows_game.cpp	-
 variable	g_unicode_version_name	src/game/windows_game.cpp	-
-variable	g_unread_value	src/game/windows_game.cpp	-
 variable	g_was_inactive	src/game/windows_game.cpp	-
 variable	g_windows_game	src/game/windows_game.cpp	-
 member	t_abstract_adventure_map::m_impl	include/game/abstract_adventure_map.h	-
@@ -7207,8 +7205,8 @@ member	t_circle_calculator::m_next_point	include/game/circle_calculator.h	get_ne
 member	t_circle_calculator::m_point_count	include/game/circle_calculator.h	-
 member	t_circle_calculator::m_points	include/game/circle_calculator.h	-
 member	t_circle_calculator::m_stop_point	include/game/circle_calculator.h	-
-member	t_circle_calculator::t_offset::column	include/game/circle_calculator.h	-
-member	t_circle_calculator::t_offset::row	include/game/circle_calculator.h	-
+member	t_circle_calculator::t_offset::bigger	include/game/circle_calculator.h	-
+member	t_circle_calculator::t_offset::smaller	include/game/circle_calculator.h	-
 member	t_clickable_text::m_click_handler	include/game/clickable_text.h	-
 member	t_clip_list::m_extent	include/game/clip_list.h	get_extent
 member	t_clip_list::m_free_rects	include/game/clip_list.h	-

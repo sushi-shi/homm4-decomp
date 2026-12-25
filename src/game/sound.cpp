@@ -676,6 +676,9 @@ namespace
 
 			if (m_loop)
 			{
+				// Evidence: place and length of the assertion are those of the debug build,
+				// the words are ours.
+				assert(rest <= m_bytes_left);
 				m_stream->read(data, rest);
 				m_bytes_left -= rest;
 			}

@@ -10,47 +10,78 @@
 
 #include <assert.h>
 
-// The lines stand one below the other, the topmost first. A line may take more
-// bytes than its pixels need.
+// The lines stand one below the other, the topmost first. A line may take more bytes than its
+// pixels need.
+//
+// Evidence: the executable has the destructor in front of all other templates. The debug map has
+// the small members among the classes, in this order for each type of pixel, but get_rect, the
+// constructors and init among the function templates; the asserts stand in front of line 128 there.
 template <class t_pixel>
 class t_abstract_bitmap : private t_uncopyable
 {
 public:
-	// The pixel one line, or a number of lines, below the given one.
-	t_pixel const* advance_line(t_pixel const* ptr, int count) const;
-	t_pixel const* advance_line(t_pixel const* ptr) const;
-	t_pixel* advance_line(t_pixel* ptr, int count) const;
-	t_pixel* advance_line(t_pixel* ptr) const;
-
-	static t_pixel const* byte_increment(t_pixel const* ptr, int bytes);
-	static t_pixel* byte_increment(t_pixel* ptr, int bytes);
-
 	t_pixel* get_data_ptr()
 	{
 		return m_data_ptr;
 	}
+
 	t_pixel const* get_data_ptr() const
 	{
 		return m_data_ptr;
 	}
+
 	int get_height() const
 	{
 		return m_height;
 	}
+
 	// The bytes from one line to the next.
 	int get_pitch() const
 	{
 		return m_pitch;
 	}
-	t_screen_rect get_rect() const;
+
 	int get_width() const
 	{
 		return m_width;
 	}
-	// The executable has it in front of all other templates, so the body stands in the class.
+
+	// The pixel one line, or a number of lines, below the given one.
+	t_pixel* advance_line(t_pixel* ptr) const
+	{
+		return byte_increment(ptr, m_pitch);
+	}
+
+	t_pixel* advance_line(t_pixel* ptr, int count) const
+	{
+		return byte_increment(ptr, m_pitch * count);
+	}
+
+	t_pixel const* advance_line(t_pixel const* ptr) const
+	{
+		return byte_increment(ptr, m_pitch);
+	}
+
+	t_pixel const* advance_line(t_pixel const* ptr, int count) const
+	{
+		return byte_increment(ptr, m_pitch * count);
+	}
+
+	static t_pixel* byte_increment(t_pixel* ptr, int bytes)
+	{
+		return reinterpret_cast<t_pixel*>(reinterpret_cast<char*>(ptr) + bytes);
+	}
+
+	static t_pixel const* byte_increment(t_pixel const* ptr, int bytes)
+	{
+		return reinterpret_cast<t_pixel const*>(reinterpret_cast<char const*>(ptr) + bytes);
+	}
+
 	virtual ~t_abstract_bitmap() = 0
 	{
 	}
+
+	t_screen_rect get_rect() const;
 
 protected:
 	t_abstract_bitmap();
@@ -64,42 +95,6 @@ private:
 	int      m_pitch;
 	t_pixel* m_data_ptr;
 };
-
-template <class t_pixel>
-t_pixel* t_abstract_bitmap<t_pixel>::advance_line(t_pixel* ptr) const
-{
-	return byte_increment(ptr, m_pitch);
-}
-
-template <class t_pixel>
-t_pixel const* t_abstract_bitmap<t_pixel>::advance_line(t_pixel const* ptr) const
-{
-	return byte_increment(ptr, m_pitch);
-}
-
-template <class t_pixel>
-t_pixel* t_abstract_bitmap<t_pixel>::advance_line(t_pixel* ptr, int count) const
-{
-	return byte_increment(ptr, m_pitch * count);
-}
-
-template <class t_pixel>
-t_pixel const* t_abstract_bitmap<t_pixel>::advance_line(t_pixel const* ptr, int count) const
-{
-	return byte_increment(ptr, m_pitch * count);
-}
-
-template <class t_pixel>
-t_pixel* t_abstract_bitmap<t_pixel>::byte_increment(t_pixel* ptr, int bytes)
-{
-	return reinterpret_cast<t_pixel*>(reinterpret_cast<char*>(ptr) + bytes);
-}
-
-template <class t_pixel>
-t_pixel const* t_abstract_bitmap<t_pixel>::byte_increment(t_pixel const* ptr, int bytes)
-{
-	return reinterpret_cast<t_pixel const*>(reinterpret_cast<char const*>(ptr) + bytes);
-}
 
 template <class t_pixel>
 t_screen_rect t_abstract_bitmap<t_pixel>::get_rect() const

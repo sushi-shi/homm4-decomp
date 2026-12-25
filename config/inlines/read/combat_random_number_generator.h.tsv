@@ -1,7 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_combat_random_number_generator::get_seed() const	a570039aa109	Complete's own, not in 2002; read, nothing written out
-t_combat_random_number_generator::operator()(int, int, int, int)	19f679674616	Complete's own, not in 2002; read, nothing written out
-t_combat_random_number_generator::operator()(int, int, int, int, int)	47c66c57b2f8	Complete's own, not in 2002; read, nothing written out
-t_combat_random_number_generator::operator()(unsigned int, int, int, int)	19f679674616	Complete's own, not in 2002; read, nothing written out
+t_combat_random_number_generator::operator()(t_number, int, int, int)	19f679674616	the class is not in 2002; one line around the operator with three arguments
+t_combat_random_number_generator::operator()(t_number, t_number, int, int, int)	6122ec20cf23	the class is not in 2002; one line around the operator with three arguments
 t_combat_random_number_generator::t_key::t_key(unsigned int, unsigned int, int)	2b3bedc6e4c0	Complete's own, not in 2002; read, nothing written out

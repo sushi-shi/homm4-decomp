@@ -36,10 +36,11 @@ enum t_offense_type;
 extern t_external_string const k_max_level_reached;
 extern t_external_string const k_max_level_reached_title;
 
-// The names are ours.
+// Evidence: the debug map has the assert `m_gender != k_gender_unknown` in army.cpp, which calls
+// is_male(). The other names are ours.
 enum t_gender
 {
-	k_gender_random = -1, // until the map is ready
+	k_gender_unknown = -1, // until the map is ready
 	k_gender_female,
 	k_gender_male
 };
@@ -261,7 +262,7 @@ public:
 	bool has_visited(t_single_use_object const& object) const;
 	bool is_male() const
 	{
-		assert(m_gender != k_gender_random);
+		assert(m_gender != k_gender_unknown);
 		return m_gender == k_gender_male;
 	}
 	void learn_all_spells_cheat();

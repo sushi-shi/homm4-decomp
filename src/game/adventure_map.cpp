@@ -1318,6 +1318,8 @@ bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t
 void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
                                 t_map_header const& header)
 {
+	// Evidence: as in the readers of the events above.
+	assert(header.version >= 20);
 	tile.read(stream, get_tile_version_from_map_version(header.version));
 }
 
@@ -2543,7 +2545,7 @@ void t_adventure_map::unstamp_object(int object_id)
 }
 
 // Evidence: the debug build and the Chinese edition call get_direction_offset(direction); with that
-// call the function is exact there. The table in a static variable came later.
+// call it is their function. The table in a static variable came later.
 VA(0x004d7300, 0x278)
 t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& point, t_direction direction,
                                                         t_creature_array const* army) const
@@ -2666,7 +2668,7 @@ bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point
 }
 
 // Evidence: the debug build and the Chinese edition call get_direction_offset(direction); with that
-// call the function is exact there. The table in a static variable came later.
+// call it is their function. The table in a static variable came later.
 VA(0x004d79d0, 0x1fb)
 bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direction) const
 {
@@ -2691,7 +2693,7 @@ bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direc
 }
 
 // Evidence: the debug build and the Chinese edition call get_direction_offset(direction); with that
-// call the function is exact there. The table in a static variable came later.
+// call it is their function. The table in a static variable came later.
 VA(0x004d7bd0, 0x218)
 bool t_adventure_map::is_ramp_open(t_adv_map_point const& point, t_direction direction) const
 {
@@ -3277,7 +3279,7 @@ void t_adventure_map::choose_next_month_creature()
 		if (group >= group_experience.size())
 			group = k_town_might;
 		// The creatures of level 3 and 4 wait for the second month, and at first only
-		// the frequent ones count.
+		// those count that a quarter of the places of their group can have.
 		for (int pass = 0; creatures.empty() && pass < 2; pass++)
 		{
 			for (t_creature_type creature = t_creature_type(0); creature < k_creature_count; enum_incr(creature))
@@ -4606,7 +4608,7 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 // Retail bug: for a cell beside the edge of the map the tile is read all the same.
 //
 // Evidence: the debug build and the Chinese edition call get_direction_offset(direction); with that
-// call the function is exact there. The table in a static variable came later.
+// call it is their function. The table in a static variable came later.
 VA(0x004de5e0, 0x314)
 bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const
 {
@@ -4796,9 +4798,9 @@ void t_adventure_map::add_deletion_marker(std::string const& name, t_adv_map_poi
 		i->second.push_back(point);
 }
 
-// Evidence: that the list of points is const is chosen, not proven. The compiler of the Chinese
-// edition is exact only with it (83.38 without): it calls list::end once, and only the const one is
-// dear enough. The debug build looks the same either way.
+// Evidence: that the list of points is const is chosen, not proven. The function of the Chinese
+// edition calls list::end once, and for its compiler only the const one is dear enough. The debug
+// build looks the same either way.
 VA(0x004df4b0, 0x241)
 void t_adventure_map::remove_by_deletion_marker(std::string const& name)
 {
@@ -5171,8 +5173,8 @@ bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 }
 
 // Evidence: the type of `tile` is chosen, not proven. All six functions called on it are the base
-// class's, and the compiler of the Chinese edition is exact only with the base class (67.03 with
-// t_abstract_adventure_tile). The debug build looks the same either way.
+// class's, and with t_abstract_adventure_tile the compiler of the Chinese edition does not give its
+// code. The debug build looks the same either way.
 VA(0x004e0a60, 0x44e)
 void t_adventure_map::remove_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
                                         t_vector_set<t_visibility_point>& changes)

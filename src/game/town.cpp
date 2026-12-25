@@ -2,6 +2,7 @@
 
 #include "town.h"
 
+#include "abstract_adventure_map.h"
 #include "abstract_script_action.h"
 #include "adv_object_model.h"
 #include "adv_object_strings.h"
@@ -30,7 +31,6 @@
 #include "float_object.h"
 #include "format_string.h"
 #include "hero_keyword_replacer.h"
-#include "keyword_replacer.h"
 #include "map_rect_2d.h"
 #include "material_values.h"
 #include "music.h"
@@ -39,6 +39,7 @@
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "resurrect_heroes.h"
 #include "run_combat.h"
 #include "script_context.h"

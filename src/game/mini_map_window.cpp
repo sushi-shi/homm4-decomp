@@ -8,11 +8,11 @@
 #include "adventure_map_window.h"
 #include "adventure_tile.h"
 #include "convert_16_bit.h"
+#include "main_window.h"
 #include "mouse_event.h"
 #include "paint_surface.h"
 #include "shroud_transition_map.h"
 #include "va.h"
-#include "windows_game.h"
 
 // Dead in retail (never called).
 t_mini_map_window::t_mini_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,

@@ -25,6 +25,7 @@
 #include "player.h"
 #include "progress_handler.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "run_combat.h"
 #include "script_context.h"
 #include "script_targeting.h"

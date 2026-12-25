@@ -21,12 +21,12 @@
 #include "enum_operators.h"
 #include "external_string.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "music.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "player.h"
 #include "random_monster_experience.h"
+#include "replace_keywords.h"
 #include "resurrect_heroes.h"
 #include "streambuf_operators.h"
 #include "town.h"
@@ -842,19 +842,20 @@ void post_process_apply_combat_results(t_creature_array** armies, t_player** pla
 
 	if (map == 0)
 		map = armies[1]->get_map();
+
+	t_hero* hero = 0;
+
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (players[1] == 0 && defender_lost(result))
 		{
-			t_hero* hero = (*armies[1])[i].get_hero();
-
+			hero = (*armies[1])[i].get_hero();
 			if (hero != 0)
 				map->add_defeated_hero(hero);
 		}
 		if (players[0] == 0 && attacker_lost(result))
 		{
-			t_hero* hero = (*armies[0])[i].get_hero();
-
+			hero = (*armies[0])[i].get_hero();
 			if (hero != 0)
 				map->add_defeated_hero(hero);
 		}

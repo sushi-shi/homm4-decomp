@@ -4,15 +4,15 @@
 
 #include "artifact.h"
 #include "artifact_effect_visitor.h"
-#include "artifact_prop.h"
 #include "artifact_prop_ability.h"
+#include "artifact_props.h"
 #include "attack.h"
 #include "battlefield.h"
 #include "can_cast.h"
 #include "combat_creature.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "magic_mirror.h"
+#include "replace_keywords.h"
 #include "spell_properties.h"
 #include "va.h"
 

@@ -8,13 +8,13 @@
 #include "external_string.h"
 #include "font.h"
 #include "interface_help.h"
+#include "main_window.h"
 #include "options.h"
 #include "screen_resolution.h"
 #include "scrollbar.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "toggle_button.h"
-#include "windows_game.h"
 
 #include "va.h"
 

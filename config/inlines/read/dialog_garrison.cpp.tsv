@@ -5,10 +5,10 @@ t_dialog_garrison::check_drag_drop(const t_creature_array_window::t_drag_drop_va
 t_dialog_garrison::check_split(t_creature_array_window::t_split_min_max_data &)	8c363af32f3b	equal to 2002
 t_dialog_garrison::close_click(t_button *)	adc613b834ec	2002 shows a message before the merge, which Complete dropped; else equal
 t_dialog_garrison::close_dialog()	0bad06f8e586	Complete's own, not in 2002; read, nothing written out
-t_dialog_garrison::create_garrison_window()	c956c8d9700e	`if (p.get())` without `!= 0` in the whole file: exact with SP5 and RTM; 2002 has the same length for both
 t_dialog_garrison::creature_double_click(t_creature_array_window *, int)	c144e07ad4e6	equal to 2002
 t_dialog_garrison::init_dialog(t_army *, t_ownable_garrisonable_adv_object *, const std::string &, const std::string &)	91fc60cf7197	other arguments in 2002
 t_dialog_garrison::move_down_clicked(t_button *)	e28e9220e331	equal to 2002
 t_dialog_garrison::move_up_clicked(t_button *)	cbaac62400ec	2002 calls can_remove_garrison once, Complete twice
 t_dialog_garrison::split_clicked(t_button *)	cb6ac755caaa	equal to 2002
 t_dialog_garrison::t_dialog_garrison(t_adventure_frame *)	b4f911769096	other arguments in 2002
+t_dialog_garrison::create_garrison_window()	ec20d676164a	the army's window takes &m_army->get_creatures() as in 2002 (exact). The rest: m_frame as an argument (-13 twice) and can_act three times are Complete's, -4 is the length of a jump over them, 1 byte a register; +11 not explained: a condition or a statement more, without a call, between m_army_window.get() and select_first() at the end; before: `if (p.get())` without `!= 0` in the whole file: exact with SP5 and RTM; 2002 has the same length for both

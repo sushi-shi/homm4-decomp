@@ -7,13 +7,13 @@
 #include "bitmap_layer_window.h"
 #include "button_bitmaps.h"
 #include "font.h"
+#include "main_window.h"
 #include "mouse_event.h"
 #include "override_input_handler.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"
 #include "text_window.h"
-#include "windows_game.h"
 
 #include "va.h"
 

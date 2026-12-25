@@ -12,11 +12,11 @@
 #include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "standard_fonts.h"
 #include "text_window.h"
-#include "windows_game.h"
 
 #include "va.h"
 

@@ -28,14 +28,15 @@
 #include "format_string.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
+#include "main_window.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "network_message_processor.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {
@@ -449,6 +450,9 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 	t_battlefield&                         battlefield = target.get_battlefield();
 	double                                 weight = 0.0;
 	int                                    hits = target.get_total_hits(false, k_spell_none);
+
+	assert(hits > 0); // Evidence: 2002 has an assert on this number here; the condition is our reading.
+
 	t_combat_creature_list const&          creatures = battlefield.get_data_cache().get_creature_interferes_with_list(target);
 	t_combat_creature_list::const_iterator iter;
 	int                                    remaining; // Retail bug: nothing sets it to 0.

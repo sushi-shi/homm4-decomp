@@ -6,9 +6,9 @@
 #include "adventure_ai.h"
 #include "adventure_map.h"
 #include "artifact_effect_visitor.h"
-#include "artifact_prop.h"
 #include "artifact_prop_ability.h"
 #include "artifact_properties.h"
+#include "artifact_props.h"
 #include "building_traits.h"
 #include "creature_array.h"
 #include "creature_stack.h"
@@ -666,8 +666,8 @@ float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_a
 		float bonus = k_tactics_values[skill.type];
 
 		if (skill.mastery > k_mastery_basic)
-			bonus -= k_tactics_values[skill.mastery - 1];
-		result = army->ai_value_creatures(false) * bonus * 0.05f;
+			bonus -= k_tactics_values[enum_subtract(skill.mastery, 1)];
+		result = bonus * 0.05f * army->ai_value_creatures(false);
 		break;
 	}
 	case k_skill_leadership:

@@ -20,6 +20,7 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "main_menu.h"
+#include "main_window.h"
 #include "map_header.h"
 #include "new_game_details.h"
 #include "new_map_options_dialog.h"
@@ -319,7 +320,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 {
 	t_campaign_file_header& header = dialog->get_file_header();
 	std::string             file_name = dialog->get_file_name();
-	t_string_vector         missing_campaigns; // not used, but the original constructs it
+	t_string_vector         missing_campaigns; // Dead in retail (never used): the game constructs it
 
 	if (!check_carryin_data(header))
 		return 0;

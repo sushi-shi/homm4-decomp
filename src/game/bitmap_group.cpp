@@ -5,7 +5,6 @@
 #include <algorithm>
 #include <string.h>
 
-#include "bitmap_group_24.h"
 #include "progress_handler.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"

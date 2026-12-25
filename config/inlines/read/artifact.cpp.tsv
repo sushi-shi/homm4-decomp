@@ -3,3 +3,7 @@ name	hash	note
 t_artifact::get_slot() const	d0e19831879b	read beside 2002; what differs belongs to m_is_combined, which came with Complete
 t_artifact::has_effect(t_artifact_effect_type) const	8a0e62759864	read beside 2002; what differs belongs to m_is_combined, which came with Complete
 t_artifact::is_potion() const	9205263f6be1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::read(std::streambuf &)	4dc7a77873bf	m_is_combined of Complete accounts for all 56 bytes and the call: with the member and its line taken out for a test 0x22e, equal
+t_artifact::set_effects(const t_artifact_effect_list &)	e1c8d4fa76ef	the second statement and its call belong to m_is_combined of Complete
+t_artifact::t_artifact()	847150bac96e	2002 sets m_icon in the body and has no m_is_combined (0xb8, equal in a test); in Complete the icon in the body gives 91.0, so it moved to the initializers with the new member
+t_artifact::write(std::streambuf &) const	203c3239d817	m_is_combined of Complete accounts for all 20 bytes and the call: with the member and its line taken out for a test 0x1aa, equal

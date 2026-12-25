@@ -7,9 +7,9 @@
 #include "combat_escape_data.h"
 #include "creature_array.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simulated_combat.h"
 #include "town.h"
 

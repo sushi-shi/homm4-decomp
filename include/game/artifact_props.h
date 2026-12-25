@@ -2,9 +2,10 @@
 //
 // Evidence: the numbers of the initializers in the debug build. Units that have artifact.h have no std::set<t_spell>, which
 // t_spell_list_effect brings, while units that ask for these classes have it. So they stand in a header of their own, and t_base,
-// which artifact_prop_ability.h uses without them, does not. Its name is ours, after the namespace.
-#ifndef ARTIFACT_PROP_H
-#define ARTIFACT_PROP_H
+// which artifact_prop_ability.h uses without them, does not. The name is ours, after the namespace. In alphabetical order it stands
+// behind artifact_prop_ability.h, as in the game: there default_artifacts has the constructor of t_give_ability in front of t_combat::init.
+#ifndef ARTIFACT_PROPS_H
+#define ARTIFACT_PROPS_H
 
 #include <set>
 #include <streambuf>

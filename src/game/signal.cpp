@@ -30,7 +30,7 @@ void t_signal::set()
 	SetEvent(m_data->m_event);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_signal::wait()
 {
 	DWORD result = WaitForSingleObject(m_data->m_event, INFINITE);
@@ -48,10 +48,7 @@ bool t_signal::wait(int milliseconds)
 
 // Dead in retail (never called): false as well if a message of Windows comes first.
 //
-// Evidence: length and calls are those of the debug build, and in both programs the imports of
-// PeekMessage and MsgWaitForMultipleObjects are loaded in front of those of windows_game.cpp, as
-// this order of the two gives. Which constant the first return has and that the message stays in
-// the queue is a conclusion.
+// Evidence: the campaign editor of Complete has it, byte for byte (0x0062c5c0).
 bool t_signal::wait_for_message(int milliseconds)
 {
 	MSG message;
@@ -59,7 +56,7 @@ bool t_signal::wait_for_message(int milliseconds)
 	if (PeekMessage(&message, 0, 0, 0, PM_NOREMOVE))
 		return false;
 
-	DWORD result = MsgWaitForMultipleObjects(1, &m_data->m_event, FALSE, milliseconds, QS_ALLINPUT);
+	DWORD result = MsgWaitForMultipleObjects(1, &m_data->m_event, FALSE, milliseconds, QS_ALLEVENTS);
 
 	return result == WAIT_OBJECT_0;
 }

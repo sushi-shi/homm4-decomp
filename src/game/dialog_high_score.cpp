@@ -32,24 +32,24 @@ namespace
 	t_bitmap_group_cache g_layout_cache("dialog.high_score");
 	DATA(0x00ab92f8)
 	t_bitmap_group_cache g_difficulty_icons("icons.difficulty_60"); // Dead in retail (never used)
-}
 
-DATA(0x00ab92e0)
-static t_external_string const k_text_reset("reset.high_score");
-DATA(0x00ab92c8)
-static t_external_string const k_text_standard("standard.high_score");
-DATA(0x00ab92b0)
-static t_external_string const k_text_campaign("campaign.high_score");
-DATA(0x00ab9298)
-static t_external_string const k_text_next("next.high_score");
-DATA(0x00ab9280)
-static t_external_string const k_text_title("title.high_score");
-DATA(0x00ab9268)
-static t_external_string const k_text_score("score.high_score");
-DATA(0x00ab9250)
-static t_external_string const k_text_days("days.high_score");
-DATA(0x00ab9238)
-static t_external_string const k_text_confirm_reset("confirm_reset.high_score");
+	DATA(0x00ab92e0)
+	t_external_string const k_text_reset("reset.high_score");
+	DATA(0x00ab92c8)
+	t_external_string const k_text_standard("standard.high_score");
+	DATA(0x00ab92b0)
+	t_external_string const k_text_campaign("campaign.high_score");
+	DATA(0x00ab9298)
+	t_external_string const k_text_next("next.high_score");
+	DATA(0x00ab9280)
+	t_external_string const k_text_title("title.high_score");
+	DATA(0x00ab9268)
+	t_external_string const k_text_score("score.high_score");
+	DATA(0x00ab9250)
+	t_external_string const k_text_days("days.high_score");
+	DATA(0x00ab9238)
+	t_external_string const k_text_confirm_reset("confirm_reset.high_score");
+}
 
 class t_high_score_dialog::t_impl
 {

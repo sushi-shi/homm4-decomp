@@ -198,6 +198,7 @@ DATA(0x00abe510)
 t_external_string const k_text_loading("loading.dialog");
 DATA(0x00abe188)
 t_external_string const k_text_receiving("receiving.dialog");
+// Retail bug: the game has no text of this name, so the player reads the name.
 DATA(0x00abe0f8)
 t_external_string const k_text_general_failure("multiplayer_msg_general_failure");
 DATA(0x00abe1d0)
@@ -224,12 +225,14 @@ DATA(0x00abe110)
 t_external_string const k_text_establishing("multiplayer_msg_establishing");
 DATA(0x00abe128)
 t_external_string const k_text_failed_connection("multiplayer_msg_failed_connection");
+// Retail bug: the game has no text of this name, so the player reads the name.
 DATA(0x00abe450)
 t_external_string const k_text_no_connection("multiplayer_join_no_connection_selected");
 DATA(0x00abe250)
 t_external_string const k_text_failed_listening("multiplayer_host_failed_start_listening");
 DATA(0x00abe370)
 t_external_string const k_text_awaiting_state("multiplayer_awaiting_state");
+// Retail bug: the game has no text of this name, so the player reads the name.
 DATA(0x00abe298)
 t_external_string const k_text_creation_failure("multiplayer_creation_failure");
 DATA(0x00abe310)
@@ -243,9 +246,9 @@ t_external_string const k_text_replay_storm_intro("main_menu_replay_intro.storm_
 DATA(0x00abe218)
 t_external_string const k_text_replay_x2_intro("main_menu_replay_intro.x2_misc");
 DATA(0x00abe0e0)
-t_external_string const k_text_credits_item("main_menu_credits.misc");
+t_external_string const k_text_credits("main_menu_credits.misc");
 DATA(0x00abe340)
-t_external_string const k_text_credits("credits.main_menu");
+t_external_string const k_text_game_credits("credits.main_menu");
 DATA(0x00abe280)
 t_external_string const k_text_invalid_password("multiplayer_invalid_password");
 DATA(0x00abe200)
@@ -1737,7 +1740,7 @@ void t_main_menu::options_clicked(t_button* button)
 	if (expansion >= k_winds_of_war && cinematic_exists(k_intro_names[k_winds_of_war]))
 		menu->add_item(k_text_replay_x2_intro,
 		               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_winds_of_war));
-	menu->add_item(k_text_credits_item, bound_handler(*this, &t_main_menu::credits_clicked));
+	menu->add_item(k_text_credits, bound_handler(*this, &t_main_menu::credits_clicked));
 	menu->open(to_client(button->get_screen_rect()).top_left());
 }
 
@@ -1789,7 +1792,7 @@ void t_main_menu::credits_clicked()
 	t_cinematic_window*  window = new t_cinematic_window(this);
 	int                  i;
 
-	window->init_text_only(k_text_credits, rect, 90000, t_pixel_24(255, 255, 255), true, t_pixel_24(0, 0, 0));
+	window->init_text_only(k_text_game_credits, rect, 90000, t_pixel_24(255, 255, 255), true, t_pixel_24(0, 0, 0));
 	for (i = 0; i < k_item_count; i++)
 		m_items[i].set_visible(false);
 
@@ -1888,7 +1891,7 @@ void t_main_menu::net_wrong_password(t_network_message* message)
 VA(0x00774560, 0x346)
 bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 {
-	switch (get<int>(*message))
+	switch (get<t_network_message_type>(*message))
 	{
 	case k_message_connected:
 		net_async_connected(get<int>(*message));
@@ -1920,6 +1923,9 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 	}
 }
 
+// Retail bug: this runs inside the handling of a message, and until it returns no other one is
+// handled. If the game begins with a computer player of this computer who attacks a human
+// elsewhere, the answer never comes.
 VA(0x007748b0, 0x2f8)
 void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> message)
 {

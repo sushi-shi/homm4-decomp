@@ -114,6 +114,7 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 			int                  damage = creature.get_melee_damage(object, 0) * creature.get_attacks(false);
 
 			turns += (object.get_total_hits() - 1) / damage;
+			// With an obstacle in the way it counts as nine turns at most.
 			if (turns > 9)
 				turns = 9;
 			break;

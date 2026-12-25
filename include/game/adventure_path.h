@@ -14,7 +14,9 @@
 
 class t_creature_array;
 
-// How an army comes to a cell. The names of the constants are guesses.
+// How an army comes to a cell.
+//
+// Evidence: the names of the constants are guesses.
 enum t_army_path_state
 {
 	k_army_path_on_land,    // over land

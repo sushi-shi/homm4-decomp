@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::create_and_read(std::streambuf &, t_progress_handler *)	620e528832e3	equal now: an empty pointer by the constructor without an argument; +3 is the size of the header, over 0x7f in Complete; before: read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
--::read_signature_and_version(std::streambuf &, int &)	862f832f06d7	read beside 2002, no difference
+-::read_signature_and_version(std::streambuf &, int &)	862f832f06d7	the types of get and put are now those of the Mac's instances; nothing else changed; before: read beside 2002, no difference
 -::t_campaign_file_opener::access(const std::string &)	b60495181a9f	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 -::t_campaign_file_opener::access(t_standard_campaign_id)	d3bf2fecb62b	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 -::t_campaign_file_opener::get_resource_name(t_standard_campaign_id)	5db974f0e7a5	compiled without the campaigns of the two expansions and with assert(false) for the unknown ones: equal to 2002 in size and calls; the empty string for those is of Complete

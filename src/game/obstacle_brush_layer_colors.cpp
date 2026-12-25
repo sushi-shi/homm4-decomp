@@ -15,7 +15,8 @@ enum t_color_channel
 	k_color_channel_count
 };
 
-// From a dark green blue to a light one.
+// Red, green and blue. The first color itself is not used: layer i of `count` layers gets what lies
+// (i + 1) / count of the way to the last one.
 DATA(0x0098d940)
 static int const k_first_color[k_color_channel_count] = { 0, 99, 100 };
 DATA(0x0098d94c)

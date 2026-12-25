@@ -344,6 +344,16 @@ float ai_value_of_additional_spell_points(t_hero const* hero, int spell_points)
 	return (float(maximum + spell_points) / maximum - 1.0f) * value;
 }
 
+// Dead in retail (never called): what the function below computes, with the numbers of any creature.
+//
+// Evidence: size and both calls are those of the debug build, sqrt() with a quotient of two of the
+// parameters and then a product with the third. Chosen for the match, not proven: which of the three
+// is which, and the operators, as the other three would fit as well. They follow the function below.
+float ai_value_of_additional_hit_points(float additional_defense, float defense, float value)
+{
+	return sqrt(additional_defense / defense) * value;
+}
+
 VA(0x005195d0, 0x4c)
 float ai_value_of_additional_hit_points(t_creature_stack const* stack, int hit_points)
 {
@@ -1440,6 +1450,37 @@ float ai_value_of_spell(t_hero const* hero, t_spell spell, t_creature_array cons
 		return ai_value_of_summoning_spell(hero, spell);
 	}
 	return ai_value_of_generic_spell(hero, spell, army);
+}
+
+// Dead in retail (never called): the spell of the hero that does the most damage, and how much that
+// is. The computer player keeps the list of such spells for it.
+//
+// Evidence: size and all 9 calls are those of the debug build. Nothing else there uses the operator[]
+// of a constant std::vector<t_spell>, or t_adventure_ai::get_damage_spells().
+t_spell ai_get_best_spell(t_hero const* hero, t_creature_array const* army, int& value)
+{
+	float                       best_damage = 0;
+	t_spell                     best_spell = k_spell_none;
+	std::vector<t_spell> const& spells = army->get_map()->get_ai().get_damage_spells();
+	int                         count = spells.size();
+
+	for (int i = 0; i < count; i++)
+	{
+		t_spell spell = spells[i];
+
+		if (!hero->in_spellbook(spell))
+			continue;
+
+		float damage = ai_get_spell_damage(spell, hero);
+
+		if (damage > best_damage)
+		{
+			best_damage = damage;
+			best_spell = spell;
+		}
+	}
+	value = best_damage;
+	return best_spell;
 }
 
 VA(0x0051bd20, 0x245)

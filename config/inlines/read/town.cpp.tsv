@@ -69,7 +69,7 @@ t_outpost::t_outpost(const std::string &)	b4f911769096	read beside 2002, nothing
 t_town::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	6959fb44f8a5	read beside 2002, nothing lost
 t_town::add_prisoner(t_town_prisoner *)	bfdb3cc27aa2	read beside 2002, nothing lost
 t_town::adjust_population(int, int)	ad40641f78b5	read beside 2002, nothing lost
-t_town::ai_activation_value_drop(const t_creature_array &) const	91c835b00420	compiled with if (same_team(...) || empty()) return 0; in front of the return of the value: equal, 6 calls
+t_town::ai_activation_value_drop(const t_creature_array &) const	55cd771bec48	in the form of 2002 now: size and calls equal; before: compiled with if (same_team(...) || empty()) return 0; in front of the return of the value: equal, 6 calls
 t_town::ai_value(bool) const	3344f330d731	read beside 2002, nothing lost
 t_town::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	72a64fdf048a	read beside 2002, nothing lost
 t_town::apply_building_delay()	4d6de73a43a4	read beside 2002, nothing lost
@@ -84,7 +84,7 @@ t_town::captured(t_army *, t_adventure_frame *)	b85c42c94e44	compiled without th
 t_town::check_bonus_buildings(t_army *, t_window *, bool)	ecb51450dbaf	compiled without the test for can_act at the beginning: equal
 t_town::create_building(t_town_building)	b9da3145489b	compiled with a direct call of update_state, which is virtual in Complete: equal, 12 calls
 t_town::create_creatures(t_creature_type, int, int)	bfecdaf6d57c	compiled without the price in gold (the traits' cost is used directly): equal, with the assertion at the end, put in; its words are ours, it compares one local with 0
-t_town::create_spells(const std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	773b095ab875	compiled with the three questions the other way round and continue (if (!required_spells[spell] || ... != ... || ... != ...) continue;): equal, 28 calls; the two bytes are this jump, no place of a local
+t_town::create_spells(const std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	dad89a0e9ec6	in the form of 2002 now: size and calls equal; before: compiled with the three questions the other way round and continue (if (!required_spells[spell] || ... != ... || ... != ...) continue;): equal, 28 calls; the two bytes are this jump, no place of a local
 t_town::destroy()	0f4924fbf888	read beside 2002, nothing lost
 t_town::display_growth_breakdown_window(t_creature_type, t_window *)	2ffe01802404	equal to 2002
 t_town::display_growth_breakdown_window(t_town_building, t_window *)	2bdc12ff11ca	compiled without the plural name of the creature and without set_default_result: 113 calls each; what is left is the frame alone: nine places of 3 or 6 bytes, locals on the other side of 0x80
@@ -125,7 +125,7 @@ t_town::process_continuous_events(t_adventure_map &)	24fc169556f6	compiled witho
 t_town::process_new_day()	035f94a0aaf7	read beside 2002, nothing lost
 t_town::process_timed_events(t_adventure_map &, bool)	bc4127bd696d	compiled without the loop over the heroes, with get_adventure_frame() three times instead of the counted pointer, 0 as last argument of the context and a virtual execute: equal
 t_town::process_triggerable_events(t_adventure_map &, const std::string &)	fbd38e1e6e34	compiled without the loop over the heroes, with 0 as last argument of the context and a virtual execute: equal
-t_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	1920591272a5	every size and distance of 2002 but for remove_mage_guilds, and the statements of the Mac. 29 to 34 tuples are missing that leave no trace, already in the 1.0 (Complete alone: 27 to 46); 30 more make both programs equal once window.h stands in town.h. Of 35 natural headers only that one gives the order of the two size() and keeps the numbers of 2002
+t_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	1920591272a5	the types of get and put are now those of the Mac's instances; nothing else changed; before: every size and distance of 2002 but for remove_mage_guilds, and the statements of the Mac. 29 to 34 tuples are missing that leave no trace, already in the 1.0 (Complete alone: 27 to 46); 30 more make both programs equal once window.h stands in town.h. Of 35 natural headers only that one gives the order of the two size() and keeps the numbers of 2002
 t_town::read_from_map(std::streambuf &, t_progress_handler *)	a1d129a74256	read beside 2002, nothing lost
 t_town::read_postplacement(t_adventure_map &)	974666414b98	read beside 2002, nothing lost
 t_town::remove_mage_guilds()	ab1bdcec5fad	Complete's, not in 2002
@@ -145,8 +145,8 @@ t_town::update_spells()	7084965dfde2	equal to 2002
 t_town::update_state()	76fd24c04f85	read beside 2002, nothing lost
 t_town::use_portal(int, int)	b875447c1803	the price is Complete's: 2002 has no gold_cost here, 4 bytes at the call of create_creatures. Equal beside that, 4 calls: the assertion stands in front of the return, as in create_creatures; its place and length are proven, its words are ours
 t_town::use_up_mana_vortex()	5e4c67bedf8a	read beside 2002, nothing lost
+t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	e58458f30116	compiled with a constant in a local at the stables and another one in front of the loop over the creatures: equal, 68 calls; they are constants declared in the function or ints that start with a number, their names are not known
 t_town::visit_single_use(bool, t_army *, int, t_town_building, t_window *)	04a3f73d35d7	compiled with check_level without the frame (its virtual call goes too) and with two int locals more (15 bytes: the temporaries of new pass 0x80): equal, 109 calls
 t_town::warn_of_approaching_caravans()	2f5e50c5c7a3	compiled without the last argument of ok_dialog: equal
-t_town::write(std::streambuf &) const	f2599c7fa6ea	three asserts of 2002 put back, now equal
+t_town::write(std::streambuf &) const	f2599c7fa6ea	the types of get and put are now those of the Mac's instances; nothing else changed; before: three asserts of 2002 put back, now equal
 t_town::~t_town()	b4f911769096	read beside 2002, nothing lost
-t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	e58458f30116	compiled with a constant in a local at the stables and another one in front of the loop over the creatures: equal, 68 calls; they are constants declared in the function or ints that start with a number, their names are not known

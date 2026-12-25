@@ -81,14 +81,14 @@ no longer lets through; they are left out here.
 |---|---|
 | 4 × `uint16` n, events | the timed, triggerable, continuous and placed events |
 | 12 × | by color, what the obelisks give; see below |
-| n × | for each player: `uint8` color; `bool` whether heroes have a highest level; if so, `uint16` level; from 23 `uint8` importance for the computer players |
+| n × | for each player: `uint8` color; `bool` whether heroes have a highest level; if so, `uint16` level; from 23 `uint8` importance for the computer players, which nobody asks for |
 | `bool`, set | whether the artifacts allowed are not the usual ones; if so, `uint16` version, `uint16` number, bits |
 | `bool`, array | the same for heroes: `uint16` number, one byte each, by portrait |
 | `bool`, set | the same for skills: `uint8` version, bits |
 | `bool`, set | the same for spells: `uint16` number, at most 188, bits |
 | 2 × | versions 21 to 23, which had no scenes in the header: `bool`; if set, the scene |
 | 2 × set | from 22: sets of artifacts, as above: those that carry over from the maps before, and those that carry over to the next ones |
-| 3 × | from 23: importance for the computer of artifacts, of parchments by their spell and of scrolls by their spell: `uint16` version, `uint16` number, for each `uint16` which one, `uint8` importance, 1 high or 2 vital |
+| 3 × | from 23: importance for the computer of artifacts, of parchments by their spell and of scrolls by their spell: `uint16` version, `uint16` number, for each `uint16` which one, `uint8` importance, 1 high or 2 vital; nobody asks for them |
 | `int32` n | objects |
 | n × | object; see below |
 | | the cells, level by level and row by row; before version 26 in their form 3, from then on in form 4 |
@@ -145,7 +145,7 @@ After reading, lava closes its cells. The objects then get their turn in passes 
 | `int8` | from 4, unless the byte above is 0: how far; less than 0 for no patrol |
 | events | from 6: 3 built-in, then lists of timed, triggerable and continuous events |
 | `int8` | from 7: alignment of the ship, -1 on land |
-| `uint8` | from 8: importance for the computer player |
+| `uint8` | from 8: importance for the computer player: high and vital both mean that it does not divide the army among others |
 | `bool` | from 9: the army gets start creatures of its town |
 
 If the way of patrol is "within a radius", the game always sets the radius to 3.
@@ -171,7 +171,7 @@ If the way of patrol is "within a radius", the game always sets the radius to 3.
 | 14 × (`uint8`, artifact) | 1 if the slot has an artifact, then the artifact |
 | artifacts | backpack |
 | events | built-in, timed, triggerable and continuous |
-| `uint8` | from 9: importance for the computer player |
+| `uint8` | from 9: importance for the computer player, which nobody asks for |
 
 ## Town in a map
 
@@ -185,7 +185,7 @@ If the way of patrol is "within a radius", the game always sets the radius to 3.
 | `bool` | 1 if the buildings are set: then 6 bytes for those that stand and 6 bytes for those that may be built; otherwise a `bool` for a fort |
 | events | 4 built-in, then lists of timed, triggerable and continuous events |
 | `bool`, 2 × skill set | from 7: 1 if the skills of the school are set: then the skills it must teach and those it may not, each as `uint8` version and one bit for a skill |
-| `uint8` | from 8: importance for the computer player |
+| `uint8` | from 8: importance for the computer player, which nobody asks for |
 
 ## Mine or garrison in a map
 

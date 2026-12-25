@@ -1120,6 +1120,8 @@ void t_player::ai_calculate_resource_demand(int day)
 		}
 	}
 
+	// What is scarce is worth up to three times its usual value, what is
+	// plentiful never less than that.
 	t_material_array supply = get_funds() + get_income(day) * 2;
 
 	for (material = 0; material < k_material_count; material++)

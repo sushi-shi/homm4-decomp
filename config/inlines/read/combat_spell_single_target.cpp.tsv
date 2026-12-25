@@ -106,7 +106,7 @@ name	hash	note
 -::t_spell_cowardice::get_value(const t_combat_creature &) const	2845d983ef86	every distance of 2002: early returns of their own, ++iterator
 -::t_spell_cowardice::t_spell_cowardice(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_curse::ai_weight(const t_combat_creature &) const	edd9b8ac826e	every distance of 2002: early returns of their own, the chance is called last in the expression
--::t_spell_curse::get_cancel_weight(const t_combat_creature &) const	fb334eb32c2b	read with the distances of 2002; conditions that end the function are returns of their own
+-::t_spell_curse::get_cancel_weight(const t_combat_creature &) const	fb334eb32c2b	read twice: 0 while the creature is under the curse, as Bless; the sign is the wrong way round
 -::t_spell_curse::t_spell_curse(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_dispel::ai_weight(const t_combat_creature &) const	57ce93e85ba2	every distance of 2002: active_spells is named, ++spell
 -::t_spell_dispel::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own

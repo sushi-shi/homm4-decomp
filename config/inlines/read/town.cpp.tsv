@@ -111,13 +111,13 @@ t_town::is_enabled(t_town_building, bool) const	b87232ba846b	read beside 2002, n
 t_town::is_triggered_by(const t_creature_array &) const	bb3922cae740	read beside 2002, nothing lost
 t_town::kill_arrived_caravans(t_army *)	ee910efd37ed	equal to 2002 but for the message to the losers over the network (one block, 0x4c0 bytes), the fourth argument of ok_dialog (+2 and its string) and the locals on the other side of 0x80 (+3 each); before: the messages of the network are Complete's
 t_town::left_double_click(const t_mouse_event &, t_adventure_frame *)	c03525d1199b	assert of 2002 put back, now equal
-t_town::neutral_growth()	72b14f7c3fda	equal to 2002
+t_town::neutral_growth()	2820b084cd59	equal to 2002
 t_town::on_begin_turn()	d274928887f6	read beside 2002, nothing lost
 t_town::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	61111fd10d61	read beside 2002, nothing lost
 t_town::on_end_turn()	0478783be694	read beside 2002, nothing lost
 t_town::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	0264573c756e	equal to 2002
 t_town::place(t_adventure_map &, const t_adv_map_point &)	3a3ce7115762	read beside 2002, nothing lost
-t_town::preplacement(t_adventure_map &, int)	dea5de26ce78	read beside 2002, nothing lost
+t_town::preplacement(t_adventure_map &, int)	4cec3d22424d	read beside 2002, nothing lost
 t_town::preprocess_new_day()	9c19c82e1a54	equal to 2002
 t_town::process_continuous_events(t_adventure_map &)	24fc169556f6	the events of the heroes are Complete's
 t_town::process_new_day()	3e3f01ca9a37	read beside 2002, nothing lost
@@ -125,7 +125,7 @@ t_town::process_timed_events(t_adventure_map &, bool)	c935f02a8852	2002 calls ge
 t_town::process_triggerable_events(t_adventure_map &, const std::string &)	dd2819f19f2b	the events of the heroes are Complete's
 t_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	a1b3bce5c4c3	calls and sizes as in 2002 but for remove_mage_guilds; the 1.x program of July 2002 has the same gap: 29 to 34 tuples more in the function; types of get by the Mac; before: calls and sizes as in 2002 but for remove_mage_guilds; still 27 to 46 tuples short
 t_town::read_from_map(std::streambuf &, t_progress_handler *)	a1d129a74256	read beside 2002, nothing lost
-t_town::read_postplacement(t_adventure_map &)	c882a38ae699	read beside 2002, nothing lost
+t_town::read_postplacement(t_adventure_map &)	974666414b98	read beside 2002, nothing lost
 t_town::remove_mage_guilds()	ab1bdcec5fad	Complete's, not in 2002
 t_town::right_click(const t_mouse_event &, t_adventure_frame *)	00bf6376c0b1	Complete turns the town into another base for the window, 2002 does not
 t_town::select_on_map()	b5005117ec78	Complete's, not in 2002
@@ -143,8 +143,8 @@ t_town::update_spells()	7084965dfde2	equal to 2002
 t_town::update_state()	76fd24c04f85	read beside 2002, nothing lost
 t_town::use_portal(int, int)	b875447c1803	2002 has it without the discount (one int less)
 t_town::use_up_mana_vortex()	c228c94e927d	read beside 2002, nothing lost
-t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	902ad6585b31	2002 stores a constant in two locals more that nothing reads: 7 bytes in front of add_move_bonus, 7 in front of the loop over the creatures, and 3 + 6 because text and the new dialog move beyond 0x80; two local constants would fit, their names are not known
-t_town::visit_single_use(bool, t_army *, int, t_town_building, t_window *)	b6d86ff0e74c	the check of the levels takes the frame and the owner in Complete
+t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	169bb0d1f80c	2002 stores a constant in two locals more that nothing reads: 7 bytes in front of add_move_bonus, 7 in front of the loop over the creatures, and 3 + 6 because text and the new dialog move beyond 0x80; two local constants would fit, their names are not known
+t_town::visit_single_use(bool, t_army *, int, t_town_building, t_window *)	04a3f73d35d7	the check of the levels takes the frame and the owner in Complete
 t_town::warn_of_approaching_caravans()	2f5e50c5c7a3	equal to 2002 but for the fourth argument of ok_dialog (+2)
 t_town::write(std::streambuf &) const	f2599c7fa6ea	three asserts of 2002 put back, now equal
 t_town::~t_town()	b4f911769096	read beside 2002, nothing lost

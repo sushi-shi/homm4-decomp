@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_adv_trading_post::t_adv_trading_post(const std::string &)	b4f911769096	read beside 2002, nothing lost
-t_adv_trading_post::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	11862c1405a5	Complete: the second frame goes to the constructor of the dialog, in 2002 to init_dialog (by the names of 2002: t_window* and t_window*, t_adventure_frame*), -4 and +4; every other distance is equal; before: 2002 gives the second frame to init_dialog and not to the constructor; Complete's change
+t_adv_trading_post::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	ecf1442708a7	Complete: the second frame goes to the constructor of the dialog, in 2002 to init_dialog (by the names of 2002: t_window* and t_window*, t_adventure_frame*), -4 and +4; every other distance is equal; before: 2002 gives the second frame to init_dialog and not to the constructor; Complete's change

@@ -28,16 +28,16 @@ name	hash	note
 -::t_subfolder_info::get_victory_condition() const	533079be84eb	equal to 2002
 -::t_subfolder_info::t_subfolder_info(const std::string &)	e761f3a8242d	equal to 2002
 get_map_type_help_name(const t_map_header &)	8a481572e927	not in 2002 with this signature; read, no helper is written out
-move_column(t_window *, int, int, bool)	57c537286342	equal to 2002
+move_column(t_window *, int, int, bool)	4aa270cbf7a0	equal to 2002
 t_new_map_dialog::begin(t_button *)	a57970795398	as 2002 but for the test of the expansion, Complete's
-t_new_map_dialog::cancel(t_button *)	313bb20a90ea	equal to 2002
+t_new_map_dialog::cancel(t_button *)	146806225c3a	equal to 2002
 t_new_map_dialog::create_toggle_button(const std::string &, t_screen_point, t_sort_order, t_window *)	9b3a70ed909e	equal to 2002
 t_new_map_dialog::file_clicked(int)	dcc2bd65fa0d	equal to 2002
 t_new_map_dialog::file_double_clicked(int)	6db9f2e38c12	as 2002 but for the test of the expansion, Complete's
 t_new_map_dialog::file_scroll(t_scrollbar *, int)	916414cdd065	equal to 2002
 t_new_map_dialog::find_location(const std::string &) const	84337c284719	equal to 2002
 t_new_map_dialog::get_difficulty_icon(int) const	190991a0a11e	equal to 2002
-t_new_map_dialog::scenario_details(t_button *)	8855f36af9dd	equal to 2002
+t_new_map_dialog::scenario_details(t_button *)	48edec2a7840	equal to 2002
 t_new_map_dialog::set_columns()	aa2128af85fc	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type. The loop over the lines is the one of 2002, put in: one iterator, line++, window and left as locals
 t_new_map_dialog::set_highlight(int)	7aab92d3d788	2002: early return behind enable(false), and the header kept in a local that nothing reads, put in
 t_new_map_dialog::set_top_line(int)	7a35ab16d983	2002: one int i for the old line, the loop and the new line, put in
@@ -51,7 +51,7 @@ t_new_map_item::set_columns(int, int, int, int, int, int, int, int)	2937cc25f5f0
 t_new_map_item::set_highlighted(bool)	aee2ad31610b	equal to 2002
 t_new_map_item::set_visible(bool)	26eb782bd83b	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
 t_new_map_item::t_new_map_item(t_new_map_dialog *, t_cached_ptr<t_bitmap_group>)	fc5d0025ad43	Complete changed it: the constructor of 2002 takes only the dialog, not the icons
-t_new_map_line::set_columns(int, int, int, int, int, int, int, int)	39693ad05861	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
+t_new_map_line::set_columns(int, int, int, int, int, int, int, int)	e770c4e55735	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
 t_new_map_dialog::create_controls()	4490247a75fa	accounted for: eight columns to show there, six here (+26); the icons handed to t_new_map_item (-37, 1 call) are Complete's; -3 and -1 are a place and a register; before: 2002: the lines' origin is a point of its own, put in: 98.17 -> 98.33. Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type. Open: before the ninth set_help a little more was spent than here (assign: 69 of 69)
 t_new_map_dialog::read_directory(const std::string &)	aedec3145190	accounted for: m_last_sort_order = k_sort_order_count (16 bytes) is Complete's; -6, -3 and -9 are the locals handle and extension, near there; all 64 calls are equal
 t_new_map_item::set(const t_new_map_file_info &)	1647c9244113	accounted for: the difficulty and the map type with their help (31 calls) are Complete's columns, 2002 sets three texts instead (victory, loss, number of maps: 16 calls); the lines both have are equal; before: Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type

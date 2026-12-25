@@ -8,7 +8,7 @@ t_creature_array::add(const t_artifact &)	eea0e15d011c	equal to 2002
 t_creature_array::add(t_counted_ptr<t_creature_stack>, int)	2a9defd7a237	equal to 2002
 t_creature_array::add(t_creature_type, int, int)	b691ebca2d90	equal to 2002
 t_creature_array::add_bonus(t_stat_type, int)	e3341d690d04	equal to 2002: a named pointer; before: the test for an empty slot is Complete's; the call was virtual in 2002
-t_creature_array::add_experience(int, t_adventure_frame *, bool)	a78bab33404b	equal to 2002: six continues and a named weight; before: 2002 has other arguments; read, nothing written out
+t_creature_array::add_experience(int, t_adventure_frame *, bool)	7d60c22c9cca	equal to 2002: six continues and a named weight; before: 2002 has other arguments; read, nothing written out
 t_creature_array::add_move_bonus(int, const t_qualified_adv_object_type &, int)	d065f8ad54d2	equal to 2002
 t_creature_array::ai_get_most_powerful(float &, float &) const	20fc184ad4e7	equal to 2002
 t_creature_array::ai_start_turn()	387d9a1c27a9	equal to 2002

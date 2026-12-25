@@ -3,7 +3,7 @@ name	hash	note
 -::fail_to_cast_spell(const std::string &, const t_spellbook_window_data &)	90885a94577c	equal to 2002 but 2 bytes: ok_dialog's further argument is Complete's
 -::find_nearest_owned_boat(t_adventure_map &, int, const t_level_map_point_2d &)	5025b70c6c14	row * row + column * column as in 2002; there the comparison of the distances is 17 bytes longer
 -::pay_cost(t_creature_stack &, const t_spellbook_window_data &)	388500318b55	statements and asserts of 2002; the 3 bytes twice are the frame, which passes 0x7f with Complete's artifact, 4 bytes larger, and the 3 in front of the last assertion are its line, above 127 there
--::play_sound(t_spell)	a9f3b077daf2	equal to 2002
+-::play_sound(t_spell)	438677c34915	equal to 2002
 -::t_mire_targeter::apply(t_army &) const	b7fe3390388d	form of 2002; the dampener's bonus is Complete's: 2002 asks for it in front of get_creatures and in another way, all four places are that
 -::t_mire_targeter::cast_spell(t_adventure_map_window &, const t_screen_point &)	617a8edfc39f	equal to 2002
 -::t_mire_targeter::get_army_ptr(const t_adventure_map_window &, const t_screen_point &)	45a668f5940a	equal to 2002
@@ -13,12 +13,12 @@ name	hash	note
 t_adventure_frame::ai_cast_summon_boat(t_creature_array &, t_hero &, const t_adv_map_point &)	b37e8905b1fd	equal to 2002
 t_adventure_frame::cast_adventure_spell(t_creature_array &, int, const t_spellbook_window_data &, t_town *)	8b570217e273	Complete's own: the test for the dead (2 calls), the spells town gate and mire with a town, the result that is kept (2002 returns each call, 3 bytes less a case) and update_state at the end (4 calls)
 t_adventure_frame::cast_endurance(t_creature_array &, int, const t_spellbook_window_data &)	25a80dcee4a3	equal to 2002
-t_adventure_frame::cast_healing(t_creature_array &, int, const t_spellbook_window_data &)	38c3292b4d4d	the frame argument of the dialog is Complete's, else equal to 2002
-t_adventure_frame::cast_mana(t_creature_array &, int, const t_spellbook_window_data &)	7a758c5e72ab	the frame argument of the dialog is Complete's, else equal to 2002
+t_adventure_frame::cast_healing(t_creature_array &, int, const t_spellbook_window_data &)	ef0aaeb855be	the frame argument of the dialog is Complete's, else equal to 2002
+t_adventure_frame::cast_mana(t_creature_array &, int, const t_spellbook_window_data &)	1a9ac1922c00	the frame argument of the dialog is Complete's, else equal to 2002
 t_adventure_frame::cast_mass_healing(t_creature_array &, int, const t_spellbook_window_data &)	a06ff9b15d0f	equal to 2002
 t_adventure_frame::cast_mire(t_creature_array &, int, const t_spellbook_window_data &, t_town *)	246e86169eea	equal to 2002
 t_adventure_frame::cast_pathfinding(t_creature_array &, int, const t_spellbook_window_data &)	833a9f5fe822	equal to 2002
 t_adventure_frame::cast_summon_boat(t_creature_array &, int, const t_spellbook_window_data &)	804b475cebcc	equal to 2002
-t_adventure_frame::cast_targeted_adventure_spell(t_creature_array &, int, const t_spellbook_window_data &)	2d0bd53e03d5	the frame argument of the dialog is Complete's, else equal to 2002
+t_adventure_frame::cast_targeted_adventure_spell(t_creature_array &, int, const t_spellbook_window_data &)	763a1735e011	the frame argument of the dialog is Complete's, else equal to 2002
 t_adventure_frame::cast_town_gate(t_creature_array &, int, const t_spellbook_window_data &, t_town *)	e09e1ccb2a82	form of 2002; the counted stack (4 calls), set_owner with the number of the owner (3) and update_state (1) are Complete's, and the places are theirs
 t_adventure_frame::cast_visions(t_creature_array &, int, const t_spellbook_window_data &)	fcb3a896cbd0	equal to 2002

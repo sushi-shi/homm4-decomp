@@ -1,19 +1,19 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_recruit_dialog::add_ability_icons()	d8eb07a3486c	read beside 2002, nothing lost
-t_recruit_dialog::add_cost_icons(const std::string &, t_window_list &, std::vector<t_text_window *> &, const std::string &)	c9f8afe97f9d	2002 added rect.left and rect.top of the rectangle that nothing sets, Complete corrected it to icon_rects[place]; the rest are places of locals
-t_recruit_dialog::add_text(const std::string &, const std::string &, int)	351f2e75495b	string forms equal to 2002 now: the layer and the size are locals; the form with a number is Complete's own
-t_recruit_dialog::add_text(const std::string &, const std::string &, int, int)	ad70ef08a830	string forms equal to 2002 now: the layer and the size are locals; the form with a number is Complete's own
-t_recruit_dialog::add_text(int, const std::string &, int)	ba19133cff2b	string forms equal to 2002 now: the layer and the size are locals; the form with a number is Complete's own
-t_recruit_dialog::cancel_clicked(t_button *)	313bb20a90ea	read beside 2002, nothing lost
+t_recruit_dialog::add_cost_icons(const std::string &, t_window_list &, std::vector<t_text_window *> &, const std::string &)	83f700f00fda	2002 added rect.left and rect.top of the rectangle that nothing sets, Complete corrected it to icon_rects[place]; the rest are places of locals
+t_recruit_dialog::add_text(const std::string &, const std::string &, int)	e9938c48d794	string forms equal to 2002 now: the layer and the size are locals; the form with a number is Complete's own
+t_recruit_dialog::add_text(const std::string &, const std::string &, int, int)	c01b135dddd5	string forms equal to 2002 now: the layer and the size are locals; the form with a number is Complete's own
+t_recruit_dialog::add_text(int, const std::string &, int)	5ee7f87fb327	string forms equal to 2002 now: the layer and the size are locals; the form with a number is Complete's own
+t_recruit_dialog::cancel_clicked(t_button *)	146806225c3a	read beside 2002, nothing lost
 t_recruit_dialog::close_dialog()	41e30498de26	Complete's own
-t_recruit_dialog::create_buttons()	ae41ede2188a	equal to 2002 now: rect declared before help
-t_recruit_dialog::create_icons()	5132f74774de	equal to 2002 now: origin declared before help
+t_recruit_dialog::create_buttons()	a250c513c704	equal to 2002 now: rect declared before help
+t_recruit_dialog::create_icons()	e301a91a07dc	equal to 2002 now: origin declared before help
 t_recruit_dialog::maximum_clicked(t_button *)	33f00ed15004	read beside 2002, nothing lost
-t_recruit_dialog::purchase_clicked(t_button *)	4c5cc58a9ff6	read beside 2002, nothing lost
+t_recruit_dialog::purchase_clicked(t_button *)	7d86cd8377d6	read beside 2002, nothing lost
 t_recruit_dialog::set_ability_icons()	94d06d4f3e6d	read beside 2002, nothing lost
 t_recruit_dialog::set_cost_windows(std::vector<t_text_window *> &, const t_material_array &)	9bfbd41d2814	read beside 2002, nothing lost
-t_recruit_dialog::set_creature(t_creature_type, int, int)	0a1d1b20ee6c	read beside 2002, nothing lost
+t_recruit_dialog::set_creature(t_creature_type, int, int)	2f59f890f4df	read beside 2002, nothing lost
 t_recruit_dialog::set_stats()	0de405527887	read beside 2002, nothing lost
 t_recruit_dialog::slider_change(t_scrollbar *, int)	665b0a27cdfc	read beside 2002, nothing lost
 t_recruit_dialog::t_recruit_dialog(t_window *, t_adventure_frame *, t_creature_type, int, const t_material_array &, int)	4e744f695850	Complete's own two forms, both call initialize

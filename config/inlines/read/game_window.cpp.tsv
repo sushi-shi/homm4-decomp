@@ -5,16 +5,16 @@ t_window::accept_drag(const t_mouse_event &)	47b1cbe31cdf	read beside 2002, noth
 t_window::accept_drag(t_drag_object *, const t_mouse_event &)	4e2491c473a3	read beside 2002, nothing lost
 t_window::add_child(t_window *)	6675be6af578	read beside 2002, nothing lost
 t_window::begin_drag(t_drag_object *)	ad0dd6a67d64	read beside 2002, nothing lost
-t_window::cancel_drag()	05d1927d5a59	read beside 2002, nothing lost
+t_window::cancel_drag()	ab4dfe9c0ba4	read beside 2002, nothing lost
 t_window::capture_mouse()	370094879863	read beside 2002, nothing lost
 t_window::clear_obscured_regions()	e74c9e1c9b89	read beside 2002, nothing lost
 t_window::close(bool)	69abf0d250fe	read beside 2002, nothing lost
-t_window::close_children()	3da146accca4	read beside 2002, nothing lost
-t_window::close_help_balloon()	1552b31054c8	read beside 2002, nothing lost
+t_window::close_children()	965c3cd6dd34	read beside 2002, nothing lost
+t_window::close_help_balloon()	dc8df690c06a	read beside 2002, nothing lost
 t_window::close_system()	390319ea217e	read beside 2002, nothing lost
 t_window::close_window()	dee6b83a2485	read beside 2002, nothing lost
 t_window::drag_event(const t_mouse_event &)	9728d5f843b4	read beside 2002, nothing lost
-t_window::fit_to_parent_rect()	b031f894ee06	read beside 2002, nothing lost
+t_window::fit_to_parent_rect()	fb6f54af2d8f	read beside 2002, nothing lost
 t_window::get_child(t_screen_point, bool)	130d16b10f1b	equal to 2002: the iterator declared first; before: read beside 2002, nothing lost
 t_window::get_cursor(bool) const	c25202642f55	read beside 2002, nothing lost
 t_window::get_drag_object()	2c7ae442fe2c	read beside 2002, nothing lost
@@ -23,7 +23,7 @@ t_window::get_keyboard_focus()	1dda9dd8e430	read beside 2002, nothing lost
 t_window::get_main_window()	f95b5d70395b	read beside 2002, nothing lost
 t_window::get_modal_window()	c0f92bd825fe	read beside 2002, nothing lost
 t_window::get_mouse_window(t_screen_point)	b659b8d4a2eb	read beside 2002, nothing lost
-t_window::init(const t_screen_rect &)	dff23a8db16f	read beside 2002, nothing lost
+t_window::init(const t_screen_rect &)	912f04f43eaa	read beside 2002, nothing lost
 t_window::invalidate()	4f037620ae17	read beside 2002, nothing lost
 t_window::invalidate(const t_clip_list &)	ef6e13b429cc	read beside 2002, nothing lost
 t_window::invalidate(const t_screen_rect &)	98e5b64f705f	read beside 2002, nothing lost
@@ -44,7 +44,7 @@ t_window::move(const t_screen_rect &, bool)	561ded6cbdbf	read beside 2002, nothi
 t_window::move(t_screen_point)	70c83db63c61	read beside 2002, nothing lost
 t_window::move_before(t_window *)	93cf9a302f0e	read beside 2002, nothing lost
 t_window::move_before(t_window_list::iterator)	3f165a5281d9	read beside 2002, nothing lost
-t_window::move_screen_rect(const t_screen_rect &, bool)	e129b79d4497	equal to 2002: minimized_rect declared with its value; before: read beside 2002, nothing lost
+t_window::move_screen_rect(const t_screen_rect &, bool)	9555061dd079	equal to 2002: minimized_rect declared with its value; before: read beside 2002, nothing lost
 t_window::move_to_back()	5a956e8f3cd8	read beside 2002, nothing lost
 t_window::move_to_front()	4c6887da9f5a	read beside 2002, nothing lost
 t_window::on_close()	b4f911769096	read beside 2002, nothing lost

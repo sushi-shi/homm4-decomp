@@ -57,6 +57,8 @@ src/game/adv_actor_action.cpp	4	0
 include/game/adv_actor_action.h	0	0	
 src/game/adv_actor_model_definition.cpp	2	0	
 include/game/adv_actor_model_definition.h	3	0	
+src/game/adv_altar.cpp	12	0	
+include/game/adv_altar.h	0	0	
 src/game/adv_arena.cpp	4	0	
 include/game/adv_arena.h	0	0	
 src/game/adv_artifact.cpp	22	0	

@@ -93,14 +93,18 @@ bool t_script_has_artifact::do_evaluate(t_creature_stack const* stack) const
 	if (stack == 0)
 		return false;
 
-	for (int i = 0; i < stack->get_backpack_count(); i++)
+	int i;
+
+	for (i = 0; i < stack->get_backpack_count(); i++)
 	{
 		if (stack->get_backpack_slot(i).get_icon() == m_artifact.get_icon())
 			return true;
 	}
 	for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
 	{
-		if (stack->get_artifact(slot).get_icon() == m_artifact.get_icon())
+		t_artifact const& artifact = stack->get_artifact(slot);
+
+		if (artifact.get_icon() == m_artifact.get_icon())
 			return true;
 	}
 	return false;

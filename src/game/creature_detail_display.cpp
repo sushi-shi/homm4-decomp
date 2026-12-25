@@ -225,8 +225,11 @@ void t_creature_detail_display::set_skills(t_creature const& creature)
 
 	for (i = 0; i < traits.ability_list.size(); i++)
 		m_skill_icons[i]->set_ability(traits.ability_list[i]);
-	for (; i < k_skill_icon_count; i++)
+	while (i < k_skill_icon_count)
+	{
 		m_skill_icons[i]->set_skill(t_skill());
+		i++;
+	}
 }
 
 VA(0x0064d7e0, 0x19d)

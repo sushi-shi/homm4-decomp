@@ -312,6 +312,7 @@ void t_army_info_window::army_select(t_creature_info_window* window, int slot)
 		return;
 
 	t_creature_stack const* stack = m_creatures->get_selected_army();
+	t_creature_array const* army = m_creatures->get_army(); // Dead in retail (never used)
 	std::string             text;
 	t_hero const*           hero = stack->get_hero();
 
@@ -527,7 +528,8 @@ void t_army_info_window::show_stats()
 VA(0x0053fce0, 0xb0)
 void run_army_info_window(t_creature_array* army, t_adventure_frame* frame)
 {
-	t_skill_mastery                   information_level = army->get_adventure_object()->get_information_level();
+	t_adventure_object*               object = army->get_adventure_object();
+	t_skill_mastery                   information_level = object->get_information_level();
 	t_counted_ptr<t_army_info_window> window = new t_army_info_window(army, information_level, frame);
 
 	window->run_modal(false);

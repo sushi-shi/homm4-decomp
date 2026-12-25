@@ -16,11 +16,8 @@ public:
 	t_cross_campaign_carryover(bool has_data = true);
 	virtual ~t_cross_campaign_carryover();
 
-	t_counted_ptr<t_memory_buffer_counted> get_data_buffer()
-	{
-		return m_data_buffer;
-	}
-	bool has_data() const
+	t_counted_ptr<t_memory_buffer_counted> get_data_buffer();
+	bool                                   has_data() const
 	{
 		return m_has_data;
 	}

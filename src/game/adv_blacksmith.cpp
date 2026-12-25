@@ -369,9 +369,13 @@ void t_adv_conservatory::create_items_list()
 		spells[i].reset();
 	for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (get_spell_alignment(spell) == alignment && is_teachable(spell)
-		    && m_allowed_spells.test(spell))
-			spells[get_spell_level(spell) - 1].set(spell);
+		if (get_spell_alignment(spell) != alignment)
+			continue;
+		if (!is_teachable(spell))
+			continue;
+		if (!m_allowed_spells[spell])
+			continue;
+		spells[get_spell_level(spell) - 1].set(spell);
 	}
 	item = m_potions;
 	for (i = 0; i < k_level_count; i++)
@@ -388,7 +392,7 @@ void t_adv_conservatory::create_items_list()
 		{
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 			{
-				if (required.test(spell))
+				if (required[spell])
 				{
 					count++;
 					add_item(item, spell);

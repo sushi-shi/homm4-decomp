@@ -9,6 +9,8 @@ is in the original game, and the reconstructed source keeps it.
   code, and we have asked the data, too: the 176 maps of the game, its texts, tables and sounds, or saved games. They show the error
   itself, or how often it can happen. **(read)**: it stands in the code, and nobody has
   tried it yet. So an entry with "read" can still turn out to be harmless.
+- **since 2.0**, or another patch or add-on, beside the mark: it came with that one. Without such a word it was in the first release of
+  March 2002 already, and no patch corrected it. That holds for nearly all.
 - The number behind it, such as `0x00583A40`, is the function in `heroes4.exe` that does it.
 
 What was cut from the game, what is hidden in it, and the cheats are on [another page](dead-code.md). For some of the errors there are
@@ -41,7 +43,7 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
 - **A game saved during a fight in a coliseum cannot be loaded.** The game lets you save there, but the saved combat forgets its
   two armies. When you load it you read "File ... is bad.", and nothing brings that game back. Enter a Coliseum of Might or Magic
   with a hero, save in the options of the combat, load. The maps have 173 Coliseums, on 72 of the 176 maps. (measured in the maps,
-  `0x005EA8B0`, `0x0076FFE0`)
+  since The Gathering Storm, `0x005EA8B0`, `0x0076FFE0`)
 - **Crusaders, wolves and berserkers strike a stunned or frozen enemy only once.** The game waits for the answer to the first
   strike, and since the enemy cannot give one, the second strike is dropped. It is the same if the first strike itself stuns, and
   for a hero with Grandmaster Melee. Cast Stun on a big group and attack it with wolves. (read, `0x0056F290`)
@@ -138,11 +140,11 @@ the errors are above.
 | --- | --- |
 | Bless and Curse, Fortune and Misfortune, Mirth and Sorrow, Berserk and Song of Peace | the later one ends the other |
 | Haste or Speed, and Slow or Fatigue | each of one pair ends both of the other pair |
-| Hypnotize and Charm | the second one sets the creature free |
+| Hypnotize and Charm | the second one sets the creature free (since 2.0) |
 | Anti-Magic | ends all that can be dispelled, and then keeps every spell off, those of friends, too |
 | Necromancy Ward | ends raised creatures on whom it is cast, and nobody can be raised under it |
 | Healing | ends Poison, Plague and Stun; the text does not name Stun |
-| Martyr and Hypnotize | hypnotize the one who protects, and Martyr ends. Hypnotize the one who is protected, and it stays |
+| Martyr and Hypnotize | hypnotize the one who protects, and Martyr ends. Hypnotize the one who is protected, and it stays (since 2.0) |
 | Song of Peace, then Hypnotize | both stay |
 | Binding | keeps Displacement off, and not Teleport. It ends when the one who holds moves or binds somebody else (`0x0056BC30`), and not when he waits or defends; the text says that any action but an attack ends it |
 | Bind Flyer | Flight cannot be cast on its victim, who "already has this ability" |
@@ -176,7 +178,7 @@ combat by hand, also where it is no error, is on [a page of its own](quick-comba
 - **The Phoenix does not rise, but raises others.** When it dies it stays dead. While it lives it casts Rebirth like a spell on
   any friend who has lost somebody, 55 hit points for each phoenix. (read, `0x00847E10`)
 - **The Catapult shoots at half its strength from 40 rows on**, and the armies start 43 rows or more apart. By hand it has
-  no penalty at any distance. (read, `0x005EDCC0`, `0x00650DC0`)
+  no penalty at any distance. (read, since Winds of War, `0x005EDCC0`, `0x00650DC0`)
 - **The boost of a fountain lasts for ever.** The Fountain of Strength, the Spring of Speed, the Fountain of Vigor and the Pool of
   Power help until the next combat, but only a combat that is played ends it. With quick combat the hero keeps 25% more damage or
   hit points or 3 more speed for the rest of the game. The maps have 1,048 of these four, on 145 of the 176. (measured in the
@@ -236,7 +238,7 @@ How heroes grow, with the numbers, is told on [a page of its own](heroes.md).
   | Logbook of the Master Sailor | 25% more movement at sea; 20% for a hero with Seamanship | 50%, as with the Sextant; the 20% for all friends, with or without the skill | `0x00661B50` |
   | Mayhem Staff | 50% more for all spells of Chaos that do damage | for all but Fireball | `0x00661920` |
   | Necklace of Charm, Statesman's Medal | Basic Charm (15%), Basic Diplomacy (30%) for a hero without the skill | 5% and 10% | `0x00659450` |
-  | Ring of Flares | all spells cost 2 points | they cost 2 points less | `0x00663460` |
+  | Ring of Flares | all spells cost 2 points | they cost 2 points less (since The Gathering Storm) | `0x00663460` |
   | Ring of Speed | 2 more speed for all friends | not for the other heroes | `0x00659450` |
   | True Gryphonheart Blade | only a Gryphonheart can use it in battle | everybody can | `0x00659450` |
   | Wand of Fireballs | begins with 8 points | 6, so the second Fireball comes a round later | `0x00549D20` |
@@ -289,7 +291,8 @@ What a town brings, and what it costs, is told on [a page of its own](towns.md).
 
 - **[crash] The arrow down ends the game in a town that has no army beside it.** The button that moves the garrison into the army
   is hidden there, but it still hears its key. It takes a player with eight armies, or a town without a free place around it;
-  otherwise the window makes an empty army. Open the town and press the arrow down. (read, `0x008B0F80`)
+  otherwise the window makes an empty army. Open the town and press the arrow down. The first release asked first whether there is
+  an army, and did nothing. The patch for the network game put another question in front. (read, since 2.0, `0x008B0F80`)
 - **Creatures vanish when a group is divided between two armies.** Hold Shift, drag creatures onto the same kind in the other army and
   choose fewer than stood there. The difference should go back to the group you came from, but it goes to the slot opposite the
   target. If others stand there, it is lost. Seen in a town with 18 dwarves in the first slot of the garrison and an army that has
@@ -314,7 +317,7 @@ What a town brings, and what it costs, is told on [a page of its own](towns.md).
   is loaded. (read, `0x0088A0D0`, `0x0089A340`, `0x00426CE0`)
 - **Swapping two armies** swaps the creatures and not the formations. (read, `0x00641AB0`)
 - **Caravans.** If you lose a town while the dialog for a new caravan is open, the places behind it in the list keep the answer of the
-  one before them, whether they can be reached. (read, `0x0068D570`) When several messages about caravans arrive together,
+  one before them, whether they can be reached. (read, since 2.0, `0x0068D570`) When several messages about caravans arrive together,
   the one about full garrisons follows the one before without a gap. (read, `0x004B1010`)
 - **The window of a mage guild** shows or hides the level texts of its second page as if they were those of level 1 and 2. (read,
   `0x00764670`)
@@ -325,7 +328,7 @@ What a town brings, and what it costs, is told on [a page of its own](towns.md).
 - **The window with all creatures of a town says a growth that is one too low.** With a governor or another bonus the growth of a week
   is seldom a whole number. The window of the town rounds it, and this one cuts it off. A town of Life with a governor of Basic
   Nobility gets 9.9 pikemen: "10" in the town, "9" here. It is so for 119 of the 240 pairs of a dwelling and a level of Nobility. The
-  creatures that come are right. (read and computed, `0x005C5C00`, `0x008B79F0`)
+  creatures that come are right. (read and computed, since 2.0, `0x005C5C00`, `0x008B79F0`)
 - **The window for a caravan tells of armies that you cannot see.** It looks for the way around all hostile armies, also those in the
   fog. So "blocked by the enemy" where the map shows nobody, or more days than the way is long, means that somebody stands there. Look
   at a town of yours on the other side of ground that you have seen once and do not see now. (read, `0x0068DEE0`, `0x004FE640`)
@@ -496,7 +499,8 @@ How they think, what they count and what they forget is told on [a page of its o
   player: their own army does 0.85 of its damage and the guards 1.15. The combat itself takes guards for neutral creatures and
   gives the computer 1 to 1.5, by the difficulty. So on the hardest level the army hits 1.8 times as hard as they expect, and
   banks lie untouched beside strong armies. For dwellings, garrisons and abandoned mines they have it right. The maps have 1,925
-  banks, on 170 of the 176. (measured in the maps, `0x0064B7E0`, `0x0064B9B0`, `0x00479000`)
+  banks, on 170 of the 176. In the first release they had all fights wrong in this way. The patch brought the right numbers for
+  the other three and forgot the banks. (measured in the maps, since 2.0, `0x0064B7E0`, `0x0064B9B0`, `0x00479000`)
 - **The Brimstone Lodge, the Winter Lodge, the Desert Hut, the Barbarian's Camp and the Wet Log Inn** make only the ground easier
   for their armies. Yours also get 2 points of movement on the next six days. The maps have 367 of the five, on 109 maps.
   (measured in the maps, `0x00448EA0`)
@@ -562,6 +566,8 @@ people play.
 
 ## Network games
 
+All of this is since 2.0, the patch that brought the network game.
+
 - **Who loses the connection during the turn of another player is stuck.** The game says that it goes back to the last known state
   and that the computer takes over. Then it presses "End turn" for a player who has just become a computer player, and there the
   button does nothing. So nobody plays, and the hourglass stays. (read, `0x004C2070`, `0x004B2930`)
@@ -571,7 +577,8 @@ people play.
   hides the line for typing, and after 1280x1024 the whole window. (read, `0x005C9C50`, `0x005CB5B0`)
 - **[crash] The kingdom overview can end the game while others move.** It takes more than five armies: choose the first one, scroll
   until it is out of sight, and leave the window open until your armies change in the turn of another player. (read, `0x0075ACC0`)
-- **[crash] A new map that cannot be read ends the game of the host**, right behind the message about it. (read, `0x00772A20`)
+- **[crash] A new map that cannot be read ends the game of the host**, right behind the message about it. Among them is "Internal
+  Conflict", when it is one of the starts that [fail](#what-ends-the-game-or-keeps-it-from-starting). (read, `0x00772A20`)
 - **The others wait for ever if the saved game of the host cannot be read.** The host is back in the menu, and the connection stays.
   The others have a message without a button until the host begins something else. (read, `0x00772A20`)
 - **Some messages show their name in place of a text**: `multiplayer_creation_failure`, `multiplayer_msg_general_failure` and
@@ -707,9 +714,9 @@ people play.
 - **The kingdom overview.** The frame around the chosen army stays where it is when the list scrolls, and then marks another one.
   (read, `0x00754CD0`) Without heroes the list of heroes keeps the scrollbar of the list before it. (read, `0x007580F0`) For a hero
   it shows the damage of level 1, whatever the level is, and as experience 100 for each level and 100 more. (read, `0x00758310`)
-- **A new name in the table of the best results is kept only with the key Enter.** The button at the bottom drops it. And only for the
-  best result of all does the cursor stand in the name at once; for others one has to click on the name first.
-  (read, `0x006BB2F0`, `0x006B9B00`)
+- **A new name in the table of the best results is kept only with the key Enter.** The button at the bottom drops it. And only for
+  the best result of all does the cursor stand in the name at once; for others one has to click on the name first. Before that one
+  could not type a name there at all. (read, since 1.3, `0x006BB2F0`, `0x006B9B00`)
 - **After cheating the last dialog shows 0 points and the creature of the full score.** The table of the best results gets the same
   creature. (read, `0x0081AD30`)
 - **The score forgets the battles and quests from before the last loading.** They are not in the saved game, and are worth up to 72 and
@@ -772,7 +779,7 @@ people play.
   | --- | --- | --- |
   | needs 0 Oracles of a color | the first player who visits one of them ends the game | `0x007EA5B0` |
   | forbids all heroes of a class and sex | the tavern does it, for the computer players too | `0x00747750`, `0x00746610` |
-  | allows a conservatory fewer than two spells of the levels 1 to 4, or none of level 5 | the map does not start: "File ... is bad." | `0x00437830` |
+  | allows a conservatory fewer than two spells of the levels 1 to 4, or none of level 5 | the map does not start: "File ... is bad." (since The Gathering Storm) | `0x00437830` |
   | forbids Axe, Chain Mail, Crossbow and Leather, and allows a weapon that a Blacksmith sells | the start of the map hangs | `0x00436940` |
 
 - **A Blacksmith can sell a weapon that the map forbids.** For its weapon the game asks about another item. So one can get a
@@ -792,7 +799,7 @@ What goes along and what does not is in a table: [From one scenario to the next]
   not saved anything. An older saved game helps, but the map has to be won again. (read, `0x00771070`)
 - **A campaign won for the second time replaces the heroes of the first**, for The Gathering Storm and The Last Bastion. The game
   does not ask, whichever heroes were the better ones. It knows a campaign by its name alone, so one made by a player with the
-  same name counts as won and replaces them, too. (read, `0x005AA960`, `0x005AA580`)
+  same name counts as won and replaces them, too. (read, since The Gathering Storm, `0x005AA960`, `0x005AA580`)
 - **The Sandwalker Sandals get lost in "To Rule the World"** of Winds of War. "Rusted Desert" lets them go along, and "Frostrift River
   Pass", the map after it, does not let them in. (measured, `0x005BE8B0`)
 - **The text about what goes along is not complete.** On 18 maps of the campaigns artifacts go along that it does not name, in
@@ -812,10 +819,11 @@ What goes along and what does not is in a table: [From one scenario to the next]
 - **A hero from a tavern who comes along can be in the tavern once more.** The game keeps a list of who was used on a map, and
   forgets those who arrive. It can happen in "The True Blade" and "Glory of Days Past", which take the best heroes that you have.
   (read, `0x005BEF90`, `0x006681E0`)
-- **"The most powerful hero" can be a weaker one**, in campaigns made by players that take heroes from two other campaigns or let the
-  player choose the color. The two campaigns of the game of this kind name all their heroes. (read, `0x005BC000`, `0x005BD290`)
+- **"The most powerful hero" can be a weaker one**, in campaigns made by players that take heroes from two other campaigns or let
+  the player choose the color. The two campaigns of the game of this kind name all their heroes. (read, since The Gathering Storm,
+  for the choice of the color since Winds of War, `0x005BC000`, `0x005BD290`)
 - **The artifacts of heroes who stay behind are lost in campaigns with a choice of the color.** Elsewhere the best hero of the next
-  map gets them. (read, `0x005BC780`)
+  map gets them. (read, since Winds of War, `0x005BC780`)
 - **The spells of a Tome or a scroll are missing on the next map.** A hero who comes over with one in hand cannot cast them until he
   or she puts any artifact on or takes one off, or until you save and load. It takes a campaign that lets such an artifact come
   along, and none of the game's does; open the spell book on the first day. (read, `0x00728DB0`)
@@ -959,7 +967,8 @@ What follows may be meant as it is; nothing in the program says so or the contra
 - **A random relic can be the Grail**, 1 of 13 where the map changes nothing. No map of the game has a random relic. (measured in
   the maps, `0x004312E0`)
 - **Town Gate from a ship leaves no ship behind.** Who goes ashore finds the empty ship again, but after Town Gate it is gone.
-  (read, `0x005085E0`)
+  Before that patch the army stood in the town as a ship on land. The repair takes the whole ship away. (read, since 2.0,
+  `0x005085E0`)
 
 ## Where it comes from
 
@@ -967,5 +976,6 @@ What follows may be meant as it is; nothing in the program says so or the contra
   that no player can notice.
 - The scripts of the maps come from a text form of all of them that the tools of this project write; what is missing was found
   by comparing the names of events with those of the places, and those of variables, markers and colors with their uses.
-- Most of these errors are already in the [debug map](../matching/naming.md#what-we-call-the-witnesses) of October 2002, and many
-  [in the first release](../versions/first-release-to-complete.md).
+- How old they are comes from the programs of the first release, of 1.1 and of 2.2: we compared the functions. Nearly all of these
+  errors are older than the first add-on. What the patches corrected, and what they broke, stands [on the page about the
+  versions](../versions/first-release-to-complete.md).

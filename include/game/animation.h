@@ -37,13 +37,13 @@ public:
 	{
 		m_base_point = point;
 	}
-	void set_frame_delay(int delay)
-	{
-		m_frame_delay = delay;
-	}
 	void set_frame_order(std::vector<int> const& order)
 	{
 		m_frame_order = order;
+	}
+	void set_frame_delay(int delay)
+	{
+		m_frame_delay = delay;
 	}
 	void set_is_valid(bool x_is_valid, bool y_is_valid)
 	{

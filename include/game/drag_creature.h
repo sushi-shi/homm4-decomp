@@ -23,18 +23,18 @@ public:
 	{
 		return m_stack;
 	}
-	int get_slot() const
+	int get_transfer_charge() const
 	{
-		return m_slot;
+		return m_transfer_charge;
 	}
 	virtual t_window*        get_drag_source() const;
 	t_creature_array_window* get_source_window() const
 	{
 		return m_source;
 	}
-	int get_transfer_charge() const
+	int get_slot() const
 	{
-		return m_transfer_charge;
+		return m_slot;
 	}
 	void swap(t_counted_ptr<t_creature_stack>& stack, int transfer_charge);
 	bool use_split_dialog() const // the creatures are still in the army

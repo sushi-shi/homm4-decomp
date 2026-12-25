@@ -112,9 +112,9 @@ t_adv_path_sector::t_adv_path_sector()
 t_adv_path_map::t_adv_path_map(int size, int level_count)
 {
 	m_size = (size + t_adv_path_sector::k_size - 1) >> t_adv_path_sector::k_size_shift;
-	m_level_count = level_count;
+	m_levels = level_count;
 
-	int count = m_size * m_size * m_level_count * 2;
+	int count = m_size * m_size * m_levels * 2;
 
 	m_data.resize(count);
 }
@@ -124,7 +124,7 @@ void t_adv_path_map::clear()
 {
 	m_data.clear();
 
-	int count = m_size * m_size * m_level_count * 2;
+	int count = m_size * m_size * m_levels * 2;
 
 	assert(count > 0);
 	m_data.resize(count);

@@ -68,7 +68,9 @@ void t_isometric_map_base_base::base_initialize(int size, int tile_height, t_scr
 VA(0x0074df30, 0x37)
 void t_isometric_tile_map_base::initialize(int size, int tile_height)
 {
-	m_view_size.x = size * tile_height * 2 / 2;
+	int tile_width = tile_height * 2;
+
+	m_view_size.x = size * tile_width / 2;
 	m_view_size.y = size * tile_height / 2;
 	base_initialize(size, tile_height, m_view_size);
 }

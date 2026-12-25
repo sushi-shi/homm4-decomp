@@ -56,8 +56,9 @@ void t_adventure_event_remove::undo_event(t_adventure_map* map, t_saved_game_hea
 	{
 		t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 
-		if (object != 0)
-			t_adventure_event_functions::read_object_from_state_cache(object, m_state);
+		if (object == 0)
+			return;
+		t_adventure_event_functions::read_object_from_state_cache(object, m_state);
 	}
 }
 

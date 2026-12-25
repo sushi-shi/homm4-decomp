@@ -51,8 +51,13 @@ bool t_os_file::close()
 {
 	HANDLE handle = m_handle;
 
-	if (m_state == k_file_open && !CloseHandle(handle))
-		return false;
+	if (m_state == k_file_open)
+	{
+		BOOL result = CloseHandle(handle);
+
+		if (!result)
+			return false;
+	}
 	m_state = k_file_closed;
 	m_handle = INVALID_HANDLE_VALUE;
 	return true;

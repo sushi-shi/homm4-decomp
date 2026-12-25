@@ -449,7 +449,7 @@ void t_dialog_blacksmith::close_dialog()
 }
 
 VA(0x00674480, 0x14f)
-void t_dialog_blacksmith::unknown_10()
+void t_dialog_blacksmith::on_materials_changed()
 {
 	if (!is_open())
 		return;

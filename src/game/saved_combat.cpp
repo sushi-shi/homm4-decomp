@@ -41,7 +41,7 @@ t_saved_combat::t_saved_combat(t_combat_window& window)
 	m_context = window.get_context();
 	m_terrain_map = window.get_terrain_map();
 	m_escape_data = window.get_battlefield()->get_escape_data();
-	m_seed = m_battlefield->get_random_seed();
+	m_seed = m_battlefield->get_random().get_seed();
 	m_is_remote = false;
 }
 
@@ -310,6 +310,24 @@ bool t_combat_context::base_read(std::streambuf& stream, t_adventure_map& map, t
 	return base_read(stream, map, version, saved_combat);
 }
 
+// Folded with t_combat_object_base::can_be_attacked.
+bool t_combat_context::save_allowed() const
+{
+	return false;
+}
+
+// Folded with t_combat_object_base::can_be_attacked.
+bool t_combat_context::keeps_artifacts() const
+{
+	return false;
+}
+
+// Folded with t_adv_actor_model::is_trigger_cell.
+bool t_combat_context::allows_auto_arrange(bool unknown) const
+{
+	return true;
+}
+
 VA(0x0080ea00, 0xb5)
 bool t_combat_context::write(std::streambuf& stream) const
 {
@@ -333,6 +351,12 @@ t_combat_context_adv_object::t_combat_context_adv_object(t_army* attacker, t_cre
 	: t_combat_context(attacker, defender, location, town, garrison)
 {
 	m_army = attacker;
+}
+
+// Folded with t_abstract_combat_object::get_compound_object.
+t_combat_context_type t_combat_context_adv_object::get_type() const
+{
+	return k_combat_context_adv_object;
 }
 
 VA(0x0080ec70, 0xa3)
@@ -380,5 +404,11 @@ bool t_combat_context_adv_object::write(std::streambuf& stream) const
 		return false;
 	write_adventure_global_id(stream, m_army->get_adventure_object()->get_global_id());
 	write_adventure_global_id(stream, m_defender->get_adventure_object()->get_global_id());
+	return true;
+}
+
+// Folded with t_combat_object_base::is_permanent.
+bool t_combat_context_adv_object::save_allowed() const
+{
 	return true;
 }

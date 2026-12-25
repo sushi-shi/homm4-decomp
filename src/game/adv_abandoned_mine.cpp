@@ -171,7 +171,7 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 			t_hero_keyword_replacer replacer;
 
 			replacer.add_creatures(losses, true);
-			replacer.add("%material", material_text);
+			replacer.add_keyword("%material", material_text);
 			text = replacer(get_text("defeat"));
 		}
 		dialog = new t_basic_dialog(0);

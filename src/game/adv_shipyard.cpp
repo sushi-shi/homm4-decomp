@@ -237,7 +237,7 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 		for (position.column = rect.left(); position.column < rect.right(); position.column++)
 		{
 			if (map->can_place_new_boat(position, false))
-				finder.push(position, point, point.unknown_2c, 0, 0, k_army_path_state_2);
+				finder.push(position, point, point.movement_left, 0, 0, k_army_path_state_2);
 		}
 	}
 }
@@ -259,12 +259,12 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 
 		if (!find_new_ship_position(position))
 			return;
-		finder.push(position, point, point.unknown_2c, 0, get_ai()->get_ship_construction_barrier(), k_army_path_state_2);
+		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(), k_army_path_state_2);
 		return;
 	}
 	if (type != k_path_search_2)
 		return;
-	if (point.unknown_30 != 0)
+	if (point.state != 0)
 		return;
 
 	t_creature_array* army = finder.get_army();

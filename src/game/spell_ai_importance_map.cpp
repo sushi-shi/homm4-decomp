@@ -11,25 +11,30 @@ static unsigned short const k_spell_map_version = 0;
 VA(0x0085e790, 0x213)
 bool t_spell_ai_importance_map::read(std::streambuf& stream)
 {
-	if (get<unsigned short>(stream) > k_spell_map_version)
+	unsigned short version = get<unsigned short>(stream);
+
+	if (version > k_spell_map_version)
 		return false;
 
 	unsigned short count = get<unsigned short>(stream);
 
 	while (count != 0)
 	{
-		int spell = get<unsigned short>(stream);
+		t_spell spell = t_spell(get<unsigned short>(stream));
 
 		if (spell < 0 || spell >= k_spell_count)
 			return false;
 
-		int importance = get<unsigned char>(stream);
+		t_ai_importance importance = t_ai_importance(get<unsigned char>(stream));
 
 		if (importance < 0 || importance >= k_ai_importance_count)
 			return false;
 		if (importance == k_ai_importance_normal)
 			return false;
-		if (!insert(value_type(t_spell(spell), t_ai_importance(importance))).second)
+
+		std::pair<iterator, bool> result = insert(value_type(spell, importance));
+
+		if (!result.second)
 			return false;
 		count--;
 	}

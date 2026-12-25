@@ -109,7 +109,9 @@ namespace
 
 	t_creature_caches::t_creature_caches(double scale)
 	{
-		for (t_creature_type type = t_creature_type(0); type != k_creature_count; enum_incr(type))
+		t_creature_type type;
+
+		for (type = t_creature_type(0); type != k_creature_count; enum_incr(type))
 			m_caches[type] = t_combat_actor_model_cache(get_keyword(type), scale);
 	}
 }

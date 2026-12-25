@@ -44,7 +44,7 @@ public:
 protected:
 	virtual int compute_scouting_range() const;
 
-	bool m_paid[k_player_color_count]; // today, for each player
+	bool m_paid[k_max_players]; // today, for each player
 };
 
 // Its visitors leave by ship.

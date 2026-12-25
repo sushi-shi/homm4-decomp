@@ -138,12 +138,14 @@ float t_abstract_creature::get_damage_modifier(t_has_defense const& defender, bo
 	else
 		attack_factor *= reduction;
 
-	float result = attack_factor / (defense * defender.get_defense_bonus(ranged));
+	defense *= defender.get_defense_bonus(ranged);
+
+	float result = attack_factor / defense;
 
 	if (result < 0.05f)
-		return 0.05f;
+		result = 0.05f;
 	if (result > 20.0f)
-		return 20.0f;
+		result = 20.0f;
 	return result;
 }
 
@@ -1097,6 +1099,7 @@ void t_stack_with_backpack::on_end_turn(t_player* player, t_creature_array* army
 VA(0x00653ac0, 0x62)
 int t_stack_with_backpack::get_army_move_cost(t_terrain_type terrain) const
 {
+	assert(terrain >= 0 && terrain < k_terrain_count);
 	if (is_spell_active(k_spell_pathfinding))
 		return 100;
 	return t_creature_stack::get_army_move_cost(terrain);

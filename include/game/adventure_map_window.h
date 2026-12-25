@@ -51,7 +51,7 @@ protected:
 
 	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;
 	t_adventure_frame*                           m_frame;
-	t_counted_ptr<t_adventure_map>               m_map;
+	t_counted_ptr<t_adventure_map>               m_adventure_map;
 };
 
 class t_adventure_map_window : public t_adventure_map_window_base

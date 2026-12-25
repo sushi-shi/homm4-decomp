@@ -118,7 +118,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 
 	t_hero_keyword_replacer replacer;
 
-	replacer.add("%object_name", get_name());
+	replacer.add_keyword("%object_name", get_name());
 
 	t_hero_keyword_replacer guards_replacer;
 
@@ -234,9 +234,9 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 			std::string             text;
 			t_hero_keyword_replacer replacer;
 
-			replacer.add("%object_name", get_name());
-			replacer.add("%material", material_text);
-			replacer.add("%the_creatures", m_guards_text);
+			replacer.add_keyword("%object_name", get_name());
+			replacer.add_keyword("%material", material_text);
+			replacer.add_keyword("%the_creatures", m_guards_text);
 
 			text = replacer(get_text(after_combat ? "defeat" : "initial"));
 

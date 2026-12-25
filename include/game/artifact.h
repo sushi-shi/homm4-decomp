@@ -49,7 +49,7 @@ public:
 			return m_name_with_article;
 		return m_name;
 	}
-	t_artifact_slot get_slot() const; // -1 for no artifact
+	t_artifact_slot get_slot() const; // k_artifact_slot_none for no artifact
 
 	// False if the version or the artifact is unknown. Files from before the versions begin with the artifact.
 	bool read(std::streambuf& stream);

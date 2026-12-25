@@ -53,14 +53,14 @@ namespace
 		int const* m_use_counts;
 	};
 
+	DATA(0x00ab7f70)
+	bool                          g_table_is_read;
 	DATA(0x00ab7f60)
 	std::vector<t_hero_biography> g_biographies;
 	DATA(0x00ab7f58)
 	t_pointer_cache<t_table>      g_hero_table("heroes");
 	DATA(0x00ab7f48)
 	std::vector<int>              g_portrait_biographies; // the place in the table for each portrait, or -1
-	DATA(0x00ab7f70)
-	bool                          g_table_is_read;
 
 	VA(0x006675e0, 0x5af)
 	void read_table_helper()

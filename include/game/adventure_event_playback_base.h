@@ -24,9 +24,9 @@ public:
 	}
 	virtual std::string get_cannot_act_text() const = 0; // for a player who tries to act meanwhile
 	virtual int         get_player_number() const = 0;   // whose turn is shown
-	virtual bool        unknown_10() const = 0;
+	virtual bool        can_be_stopped() const = 0;
 	virtual bool        is_playing() const = 0;
-	virtual bool        unknown_18() const = 0;
+	virtual bool        can_be_paused() const = 0;
 	virtual void        start();
 	virtual void        stop();
 	virtual void        pause()

@@ -421,8 +421,8 @@ rva	kind	unit	name
 0x208d00	function	combat_obstacle_placer	_$E67
 0x208d10	function	combat_obstacle_placer	_$E66
 0x20aaf0	function	combat_obstacle_placer	_$E69
-0x2148e0	function	combat_spell_single_target	??0t_combat_target@@QAE@V?$t_counted_ptr@Vt_combat_creature@@@@@Z
-0x2240b0	function	combat_spell_single_target	??0t_combat_target@@QAE@ABV0@@Z
+0x2148e0	function	-	??0t_combat_target@@QAE@V?$t_counted_ptr@Vt_combat_creature@@@@@Z
+0x2240b0	function	-	??0t_combat_target@@QAE@ABV0@@Z
 0x227a10	function	combat_window	_$E17
 0x227a40	function	combat_window	_$E23
 0x229690	function	combat_window	??1t_normal_battlefield_creator@?%C:\Work\game\combat_window.cpp956028317@@UAE@XZ
@@ -1318,7 +1318,6 @@ rva	kind	unit	name
 0x5765e8	data	-	_k_creature_buildings
 0x57660c	data	-	_k_magic_buildings
 0x576628	data	-	_k_misc_buildings
-0x576698	data	-	?prefix@?$t_resource_traits@Vt_adv_object_model_24@@@@2QBDB
 0x5768bc	data	-	??_7t_adv_ocean_bottle@@6Bt_adv_object_map_info@@@
 0x5768fc	data	-	??_7t_adv_ocean_bottle@@6B@
 0x576a38	data	-	??_8t_adv_ocean_bottle@@7Bt_adventure_object@@@
@@ -1799,8 +1798,6 @@ rva	kind	unit	name
 0x587694	data	-	??_7?$t_bound_handler@Vt_dialog_password@@@@6Bt_counted_object@@@
 0x587754	data	-	??_7t_dialog_school_of_magic@@6Bt_adventure_frame_listener@@@
 0x587770	data	-	??_7t_dialog_school_of_magic@@6Bt_window@@@
-0x587820	data	-	?k_difficulty_icon_names@@3QBQBDB
-0x587834	data	-	?k_difficulty_help_names@@3QBQBDB
 0x587970	data	-	??_7t_dialog_teleporter_entrance@@6Bt_adventure_frame_listener@@@
 0x58798c	data	-	??_7t_dialog_teleporter_entrance@@6Bt_window@@@
 0x587a3c	data	-	??_7t_dialog_tree_of_knowledge@@6Bt_adventure_frame_listener@@@
@@ -2856,7 +2853,7 @@ rva	kind	unit	name
 0x6ae7b8	data	combat_spell_single_target	_k_damage_registration
 0x6ae7bc	data	combat_spell_single_target	_k_potion_missile_registration
 0x6ae7c0	data	combat_spell_single_target	_k_missile_registration
-0x6ae7c4	data	combat_spell_single_target	_k_short_hypnotism_registration
+0x6ae7c4	data	combat_spell_single_target	_k_short_hypnotize_registration
 0x6ae7c8	data	combat_spell_single_target	_k_hypnotize_registration
 0x6ae7cc	data	combat_spell_single_target	_k_order_slow_registration
 0x6ae7d0	data	combat_spell_single_target	_k_slow_registration

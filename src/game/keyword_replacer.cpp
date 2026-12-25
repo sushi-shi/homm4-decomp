@@ -219,7 +219,7 @@ std::string replace_keywords(std::string const& text, std::string const& keyword
 {
 	t_keyword_replacer replacer;
 
-	replacer.add(keyword, replacement);
+	replacer.add_keyword(keyword, replacement);
 	return replacer(text);
 }
 
@@ -229,8 +229,8 @@ std::string replace_keywords(std::string const& text, std::string const& keyword
 {
 	t_keyword_replacer replacer;
 
-	replacer.add(keyword_1, replacement_1);
-	replacer.add(keyword_2, replacement_2);
+	replacer.add_keyword(keyword_1, replacement_1);
+	replacer.add_keyword(keyword_2, replacement_2);
 	return replacer(text);
 }
 
@@ -241,9 +241,9 @@ std::string replace_keywords(std::string const& text, std::string const& keyword
 {
 	t_keyword_replacer replacer;
 
-	replacer.add(keyword_1, replacement_1);
-	replacer.add(keyword_2, replacement_2);
-	replacer.add(keyword_3, replacement_3);
+	replacer.add_keyword(keyword_1, replacement_1);
+	replacer.add_keyword(keyword_2, replacement_2);
+	replacer.add_keyword(keyword_3, replacement_3);
 	return replacer(text);
 }
 

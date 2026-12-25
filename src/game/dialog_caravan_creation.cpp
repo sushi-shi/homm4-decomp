@@ -619,8 +619,9 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 }
 
 // Takes the places out of the lists that do not belong to the player any more.
-// Not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator. The Mac has these
-// statements in this order. With a result for each arm (`next = i` or `next = i - 1`) and `i = next + 1` as the step 16
+//
+// Evidence: not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator. The Mac has
+// these statements in this order. With a result for each arm (`next = i` or `next = i - 1`) and `i = next + 1` as the step 16
 // instructions differ, because the result has a register of its own. None of the forms tried with one iterator comes near.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()

@@ -1796,12 +1796,15 @@ t_threat_footprint const& t_combat_creature::get_threat_footprint() const
 
 void t_combat_creature::clear_all_spells(t_combat_action_message const& message)
 {
-	t_spell_list::iterator it = m_active_spells.begin();
+	t_spell_list::iterator it;
+	t_spell_list::iterator current;
 
+	it = m_active_spells.begin();
 	while (it != m_active_spells.end())
 	{
-		t_spell_list::iterator current = it++;
-
+		current = it;
+		it++;
+		assert(is_active(*current));
 		if (!is_physical(*current) && can_remove(*current))
 			clear_spell(*current, message);
 	}
@@ -1810,15 +1813,17 @@ void t_combat_creature::clear_all_spells(t_combat_action_message const& message)
 static void cast_cancellation(t_combat_creature* creature, t_combat_action_message const& message)
 {
 	t_spell_list const&          spells = creature->get_active_spells();
-	t_spell_list::const_iterator it = spells.begin();
+	t_spell_list::const_iterator it;
+	t_spell_list::const_iterator current;
 
+	it = spells.begin();
 	while (it != spells.end())
 	{
-		t_spell_list::const_iterator current = it++;
-
-		if (is_physical(*current))
-			continue;
-		if (spell_is(*current, k_spell_property_summoning | k_spell_property_blessing, false) && creature->can_remove(*current))
+		current = it;
+		it++;
+		assert(creature->is_active(*current));
+		if (!is_physical(*current) && spell_is(*current, k_spell_property_summoning | k_spell_property_blessing, false)
+		    && creature->can_remove(*current))
 			creature->clear_spell(*current, message);
 	}
 }
@@ -2450,8 +2455,13 @@ void t_combat_creature::decrement_durations()
 		t_spell spell = *it;
 
 		++it;
-		if (m_spell_effects[spell].duration != 0 && --m_spell_effects[spell].duration <= 0)
-			clear_spell(spell, t_combat_action_message());
+		assert(is_active(spell));
+		if (m_spell_effects[spell].duration == 0)
+			continue;
+		m_spell_effects[spell].duration--;
+		if (m_spell_effects[spell].duration > 0)
+			continue;
+		clear_spell(spell, t_combat_action_message());
 	}
 }
 
@@ -2900,11 +2910,15 @@ void t_combat_creature::fade_out(t_handler handler, t_combat_action_message cons
 VA(0x005f41c0, 0x39)
 void t_combat_creature::set_alpha(t_battlefield& battlefield, int alpha)
 {
+	assert(alpha >= 0 && alpha <= k_opaque_alpha);
 	if (alpha == get_alpha())
 		return;
 	t_abstract_combat_object::set_alpha(m_battlefield, alpha);
-	if (m_label != 0)
-		m_label->set_alpha(m_battlefield, alpha);
+
+	t_combat_label* label = get_label();
+
+	if (label != 0)
+		label->set_alpha(m_battlefield, alpha);
 }
 
 static void set_shadow(bool enabled, char const* model_name, t_counted_ptr<t_abstract_combat_object>& shadow, t_combat_creature& creature);
@@ -3513,12 +3527,18 @@ void t_combat_creature::get_interfered_by_list(t_combat_creature_list& result, t
 VA(0x005f6a60, 0x5f)
 t_map_point_3d t_combat_creature::get_position_in_tower(t_stationary_combat_object* tower) const
 {
-	t_map_point_3d position = tower->get_position();
-	int            offset = tower->get_half_footprint_size() + 1;
+	t_map_point_3d position;
+	int            offset;
 
-	position += t_map_point_2d(offset, offset);
+	assert(tower != 0);
+	assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
+	position = tower->get_position();
+	offset = tower->get_half_footprint_size() + 1;
+	position.row += offset;
+	position.column += offset;
 	offset = get_half_footprint_size();
-	position -= t_map_point_2d(offset, offset);
+	position.row -= offset;
+	position.column -= offset;
 	position.height += tower->get_height();
 	return position;
 }
@@ -3530,6 +3550,9 @@ void t_combat_creature::place_in_tower(t_stationary_combat_object* tower)
 	t_map_point_3d position;
 	t_map_point_2d cell;
 
+	assert(tower != 0);
+	assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
+	assert(!m_is_elevated);
 	position = get_position_in_tower(tower);
 	m_is_elevated = true;
 	battlefield.move_object(*this, position);
@@ -3563,12 +3586,16 @@ void t_combat_creature::remove_from_tower()
 {
 	t_battlefield&              battlefield = m_battlefield;
 	t_map_point_2d              position = get_cell_position();
-	int                         half_size = get_footprint_size() >> 1;
+	int                         size = get_footprint_size();
 
-	position += t_map_point_2d(half_size, half_size);
+	position.row += size >> 1;
+	position.column += size >> 1;
 
 	t_stationary_combat_object* tower = battlefield.get_cell(position).get_obstacle();
 
+	assert(tower != 0);
+	assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
+	assert(m_is_elevated);
 	battlefield.unstamp(this, tower->get_footprint(), tower->get_cell_position());
 	battlefield.stamp(this, get_footprint(), get_cell_position());
 	m_is_elevated = false;
@@ -3587,7 +3614,11 @@ int t_combat_creature::get_depth() const
 	int size = get_footprint_size();
 
 	if (size > 4)
-		depth += (4 << 4) - (size << 4);
+	{
+		int excess = size - 4;
+
+		depth -= excess << 4;
+	}
 	if (m_is_elevated && is_underlay())
 		depth -= k_underlay_depth;
 	return depth;
@@ -3679,10 +3710,10 @@ int t_combat_creature::get_remaining_hitpoints() const
 	int hit_points = get_hit_points();
 
 	if (is_active(k_spell_celestial_armor))
-		hit_points += m_spell_effects[k_spell_celestial_armor].power;
+		hit_points += get_effect_power(k_spell_celestial_armor);
 	if (is_active(k_spell_life_drain))
-		hit_points += m_spell_effects[k_spell_life_drain].power;
-	return hit_points - m_wounds;
+		hit_points += get_effect_power(k_spell_life_drain);
+	return hit_points - get_wounds();
 }
 
 // Berserk and hypnotized creatures have an animation that goes on as long as the spell.

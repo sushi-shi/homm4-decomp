@@ -5412,6 +5412,7 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 }
 
 // The game has only the copy in read_shroud_transition_maps.
+//
 // Evidence: in 2002 the text of the function above stands in this loop; with it the size (0x155) and all 12 calls agree. The test reads the
 // member itself: a call of get_shroud_transition_map_ptr would be 8 bytes too long.
 void t_adventure_map::rebuild_shroud_transitions()

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_compound_object::enable_animation(bool)	bcede10c53b9	2002 has one byte more in front of is_active; other orders of the comparisons are shorter, no lost helper
+t_compound_object::enable_animation(bool)	3d59089aecaa	equal to 2002: m_is_animated == is_active(); exact with both; before: 2002 has one byte more in front of is_active; other orders of the comparisons are shorter, no lost helper
 t_compound_object::get_cell_rect() const	862ecfd9a689	read beside 2002, nothing lost
 t_compound_object::get_object_type() const	8b3316bdc822	read beside 2002, nothing lost
 t_compound_object::on_idle()	74e476b01f27	read beside 2002, nothing lost

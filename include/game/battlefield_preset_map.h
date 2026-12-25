@@ -7,7 +7,7 @@
 #include <streambuf>
 
 #include "battlefield_passablity_map.h"
-#include "bitmap_group_24.h"
+#include "bitmap_group.h"
 #include "counted_ptr.h"
 #include "resource_traits.h"
 

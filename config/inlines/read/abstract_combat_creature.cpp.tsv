@@ -1,59 +1,59 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-read_immunity_map(std::streambuf &, t_abstract_combat_creature::t_immunity_map &)	3ef639596d0e	read beside 2002, nothing lost
-t_abstract_combat_creature::add_immunity(const t_artifact_spell_immunity &)	67117e250f02	read beside 2002, nothing lost
-t_abstract_combat_creature::belongs_to(bool) const	1681e08c5f17	read beside 2002, nothing lost
-t_abstract_combat_creature::can_cast(t_spell) const	cd2d731439bc	read beside 2002, nothing lost
-t_abstract_combat_creature::controlled_by(bool) const	45dc3c93162c	read beside 2002, nothing lost
-t_abstract_combat_creature::do_update_original_army(t_creature_array **)	4d7540afe178	equal to 2002 now: assert on the number of a hero's stack, early return, a local for the losses
-t_abstract_combat_creature::get_alignment() const	5a772b4e3fba	read beside 2002, nothing lost
-t_abstract_combat_creature::get_artifact(t_artifact_slot) const	acd4b151dad0	read beside 2002, nothing lost
-t_abstract_combat_creature::get_backpack_count() const	d6d6b599e111	read beside 2002, nothing lost
-t_abstract_combat_creature::get_backpack_slot(int) const	cb5027ccfa33	read beside 2002, nothing lost
-t_abstract_combat_creature::get_combat_movement() const	2e75d4fb6395	read beside 2002, nothing lost
-t_abstract_combat_creature::get_const_hero() const	16dd099d6a10	read beside 2002, nothing lost
-t_abstract_combat_creature::get_controller() const	985f48518815	read beside 2002, nothing lost
-t_abstract_combat_creature::get_creature_stack() const	608612a7bd89	read beside 2002, nothing lost
-t_abstract_combat_creature::get_creature_type() const	f4c4a45fe866	read beside 2002, nothing lost
-t_abstract_combat_creature::get_damage_high() const	437a96b399ac	read beside 2002, nothing lost
-t_abstract_combat_creature::get_damage_low() const	3f35d779bf9e	read beside 2002, nothing lost
-t_abstract_combat_creature::get_defense_basic(bool) const	c354971f75e2	read beside 2002, nothing lost
-t_abstract_combat_creature::get_defense_bonus(bool) const	4079d554fbab	read beside 2002, nothing lost
-t_abstract_combat_creature::get_defense_reduction(bool) const	3dbfcdc436b2	read beside 2002, nothing lost
-t_abstract_combat_creature::get_experience_value(int) const	1dd43a099dfe	read beside 2002, nothing lost
-t_abstract_combat_creature::get_hit_points() const	affe4e44abd0	read beside 2002, nothing lost
-t_abstract_combat_creature::get_leadership_luck_bonus() const	cf321bd2e9a8	read beside 2002, nothing lost
-t_abstract_combat_creature::get_leadership_morale_bonus() const	e0111db87635	read beside 2002, nothing lost
-t_abstract_combat_creature::get_luck() const	83c6606c0bd5	read beside 2002, nothing lost
-t_abstract_combat_creature::get_magic_resistance(t_spell) const	4f3160f8b8af	read beside 2002, nothing lost
-t_abstract_combat_creature::get_maximum_spell_points() const	7655d46023b1	read beside 2002, nothing lost
-t_abstract_combat_creature::get_name(bool, int) const	83bb23b2dd83	read beside 2002, nothing lost
-t_abstract_combat_creature::get_number() const	dec037bdb52d	read beside 2002, nothing lost
-t_abstract_combat_creature::get_offense(bool) const	c6a496e52a73	read beside 2002, nothing lost
-t_abstract_combat_creature::get_original_number() const	931a142bc57a	read beside 2002, nothing lost
-t_abstract_combat_creature::get_portrait(int, bool) const	7e8f43dc41e3	read beside 2002, nothing lost
-t_abstract_combat_creature::get_shots() const	e06bf33f7c60	read beside 2002, nothing lost
-t_abstract_combat_creature::get_skill(t_skill_type) const	5e4ca9137fa0	read beside 2002, nothing lost
-t_abstract_combat_creature::get_speed() const	f6a4b8c9a8fd	read beside 2002, nothing lost
-t_abstract_combat_creature::get_spell_cost(t_spell) const	6ea387b3bb54	read beside 2002, nothing lost
-t_abstract_combat_creature::get_spell_points() const	6402e97ed08b	read beside 2002, nothing lost
-t_abstract_combat_creature::get_spell_power(t_spell, const t_abstract_grail_data_source &, int) const	dca7aca8cdc7	read beside 2002, nothing lost
-t_abstract_combat_creature::get_spell_power(t_spell, int) const	ed9bd93be009	read beside 2002, nothing lost
-t_abstract_combat_creature::has_ability(t_creature_ability) const	90db42cea715	read beside 2002, nothing lost
-t_abstract_combat_creature::has_artifact_immunity(t_spell, std::string *) const	ac1922934851	read beside 2002, nothing lost
-t_abstract_combat_creature::is_friendly(const t_abstract_target &) const	665de1d78561	read beside 2002, nothing lost
-t_abstract_combat_creature::is_hostile(const t_abstract_target &) const	37e99b1dcf34	read beside 2002, nothing lost
-t_abstract_combat_creature::knows_spell(t_spell) const	56181dfb238d	read beside 2002, nothing lost
-t_abstract_combat_creature::modify_spell_damage(const t_abstract_combat_creature *, int, t_spell) const	a42a5eaedf4d	2002 lacks the first test (ignore magic resistance), Complete added it; the rest is equal
-t_abstract_combat_creature::read(std::streambuf &)	72685317a0b7	read beside 2002, nothing lost
-t_abstract_combat_creature::record_losses(t_creature_array *) const	e8a3da22b64a	read beside 2002, nothing lost
-t_abstract_combat_creature::redistribute_artifacts(t_creature_array **, t_artifact_list &)	6e6e6c57471c	2002 had other statements between the assert and the call; ours is Complete's code
-t_abstract_combat_creature::remove_backpack(int)	78d3c27b89dc	read beside 2002, nothing lost
-t_abstract_combat_creature::t_abstract_combat_creature()	b214ce75ebe1	Complete's own form, read
-t_abstract_combat_creature::t_abstract_combat_creature(t_creature_stack *, int, bool, int)	683f47922491	Complete's own form, read
-t_abstract_combat_creature::update_original_army(t_creature_array **)	fc7fd6d15036	read beside 2002, nothing lost
-t_abstract_combat_creature::write(std::streambuf &) const	69ef8bada80a	read beside 2002, nothing lost
-t_abstract_target::belongs_to(bool) const	471923a36e09	read beside 2002, nothing lost
-t_abstract_target::controlled_by(bool) const	471923a36e09	read beside 2002, nothing lost
-t_abstract_target::is_active(t_spell) const	471923a36e09	read beside 2002, nothing lost
-write_immunity_map(std::streambuf &, const t_abstract_combat_creature::t_immunity_map &)	3380d1135d00	read beside 2002, nothing lost
+read_immunity_map(std::streambuf &, t_abstract_combat_creature::t_immunity_map &)	3ef639596d0e	equal to 2002
+t_abstract_combat_creature::add_immunity(const t_artifact_spell_immunity &)	67117e250f02	equal to 2002
+t_abstract_combat_creature::belongs_to(bool) const	1681e08c5f17	equal to 2002
+t_abstract_combat_creature::can_cast(t_spell) const	cd2d731439bc	equal to 2002
+t_abstract_combat_creature::controlled_by(bool) const	45dc3c93162c	equal to 2002
+t_abstract_combat_creature::do_update_original_army(t_creature_array **)	4d7540afe178	equal to 2002
+t_abstract_combat_creature::get_alignment() const	5a772b4e3fba	equal to 2002
+t_abstract_combat_creature::get_artifact(t_artifact_slot) const	acd4b151dad0	equal to 2002
+t_abstract_combat_creature::get_backpack_count() const	d6d6b599e111	equal to 2002
+t_abstract_combat_creature::get_backpack_slot(int) const	cb5027ccfa33	equal to 2002
+t_abstract_combat_creature::get_combat_movement() const	2e75d4fb6395	equal to 2002
+t_abstract_combat_creature::get_const_hero() const	16dd099d6a10	equal to 2002
+t_abstract_combat_creature::get_controller() const	985f48518815	equal to 2002
+t_abstract_combat_creature::get_creature_stack() const	608612a7bd89	equal to 2002
+t_abstract_combat_creature::get_creature_type() const	f4c4a45fe866	equal to 2002
+t_abstract_combat_creature::get_damage_high() const	437a96b399ac	equal to 2002
+t_abstract_combat_creature::get_damage_low() const	3f35d779bf9e	equal to 2002
+t_abstract_combat_creature::get_defense_basic(bool) const	c354971f75e2	equal to 2002
+t_abstract_combat_creature::get_defense_bonus(bool) const	4079d554fbab	equal to 2002
+t_abstract_combat_creature::get_defense_reduction(bool) const	3dbfcdc436b2	equal to 2002
+t_abstract_combat_creature::get_experience_value(int) const	1dd43a099dfe	equal to 2002
+t_abstract_combat_creature::get_hit_points() const	affe4e44abd0	equal to 2002
+t_abstract_combat_creature::get_leadership_luck_bonus() const	cf321bd2e9a8	equal to 2002
+t_abstract_combat_creature::get_leadership_morale_bonus() const	e0111db87635	equal to 2002
+t_abstract_combat_creature::get_luck() const	83c6606c0bd5	equal to 2002
+t_abstract_combat_creature::get_magic_resistance(t_spell) const	4f3160f8b8af	equal to 2002
+t_abstract_combat_creature::get_maximum_spell_points() const	7655d46023b1	equal to 2002
+t_abstract_combat_creature::get_name(bool, int) const	83bb23b2dd83	equal to 2002
+t_abstract_combat_creature::get_number() const	dec037bdb52d	equal to 2002
+t_abstract_combat_creature::get_offense(bool) const	c6a496e52a73	equal to 2002
+t_abstract_combat_creature::get_original_number() const	931a142bc57a	equal to 2002
+t_abstract_combat_creature::get_portrait(int, bool) const	7e8f43dc41e3	equal to 2002
+t_abstract_combat_creature::get_shots() const	e06bf33f7c60	equal to 2002
+t_abstract_combat_creature::get_skill(t_skill_type) const	5e4ca9137fa0	equal to 2002
+t_abstract_combat_creature::get_speed() const	f6a4b8c9a8fd	equal to 2002
+t_abstract_combat_creature::get_spell_cost(t_spell) const	6ea387b3bb54	equal to 2002
+t_abstract_combat_creature::get_spell_points() const	6402e97ed08b	equal to 2002
+t_abstract_combat_creature::get_spell_power(t_spell, const t_abstract_grail_data_source &, int) const	dca7aca8cdc7	equal to 2002
+t_abstract_combat_creature::get_spell_power(t_spell, int) const	ed9bd93be009	equal to 2002
+t_abstract_combat_creature::has_ability(t_creature_ability) const	90db42cea715	equal to 2002
+t_abstract_combat_creature::has_artifact_immunity(t_spell, std::string *) const	ac1922934851	equal to 2002
+t_abstract_combat_creature::is_friendly(const t_abstract_target &) const	665de1d78561	equal to 2002
+t_abstract_combat_creature::is_hostile(const t_abstract_target &) const	37e99b1dcf34	equal to 2002
+t_abstract_combat_creature::knows_spell(t_spell) const	56181dfb238d	equal to 2002
+t_abstract_combat_creature::modify_spell_damage(const t_abstract_combat_creature *, int, t_spell) const	f4542a30b51a	2002 lacks the first test (ignore magic resistance), Complete added it; the rest is equal
+t_abstract_combat_creature::read(std::streambuf &)	72685317a0b7	equal to 2002
+t_abstract_combat_creature::record_losses(t_creature_array *) const	e8a3da22b64a	equal to 2002
+t_abstract_combat_creature::redistribute_artifacts(t_creature_array **, t_artifact_list &)	6e6e6c57471c	2002 had other statements between the assert and the last call (three calls at 18, 18 and 2c for our b, 1a and 26), not explained; ours is Complete's code
+t_abstract_combat_creature::remove_backpack(int)	78d3c27b89dc	equal to 2002
+t_abstract_combat_creature::t_abstract_combat_creature()	b214ce75ebe1	equal to 2002
+t_abstract_combat_creature::t_abstract_combat_creature(t_creature_stack *, int, bool, int)	683f47922491	equal to 2002
+t_abstract_combat_creature::update_original_army(t_creature_array **)	fc7fd6d15036	equal to 2002
+t_abstract_combat_creature::write(std::streambuf &) const	69ef8bada80a	equal to 2002
+t_abstract_target::belongs_to(bool) const	471923a36e09	equal to 2002
+t_abstract_target::controlled_by(bool) const	471923a36e09	equal to 2002
+t_abstract_target::is_active(t_spell) const	471923a36e09	equal to 2002
+write_immunity_map(std::streambuf &, const t_abstract_combat_creature::t_immunity_map &)	3380d1135d00	equal to 2002

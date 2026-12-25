@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::t_sound_player::close_buffer()	75206b7eeabe	equal to 2002, or differs in one register
--::t_sound_player::create_buffer()	b707b1a2694b	2002 without m_buffer = 0, with create_events() and verify_fill_first_half(); 5 bytes in front of get_direct_sound not explained
+-::t_sound_player::create_buffer()	b707b1a2694b	assert(m_buffer != 0) put in; behind it 2002 calls create_events(m_buffer_size), which Complete has not, and it does not set m_state
 -::t_sound_player::fade_out(bool)	6f86fd7da0ad	equal to 2002, or differs in one register
--::t_sound_player::fill_buffer(int, int)	f9bae7ea0228	2002 has an assert more in front of the read for the rest of a loop; its text is not known
+-::t_sound_player::fill_buffer(int, int)	f9bae7ea0228	2002 has an assertion in front of the second m_stream->read (a condition of 15 bytes); its text is not known
 -::t_sound_player::fill_first_half()	e21e775ad183	2002 asked verify_fill_first_half() first, which is gone with the events; the test for the last position is new
 -::t_sound_player::fill_second_half()	1f4d312b37c8	2002 asked verify_fill_second_half() first, which is gone with the events; the test for the last position is new
 -::t_sound_player::get_balance() const	fbf0451f9b2b	equal to 2002, or differs in one register
@@ -16,7 +16,7 @@ name	hash	note
 -::t_sound_player::set_volume(int, bool)	2f9b71d48a7e	equal to 2002, or differs in one register
 -::t_sound_player::stop(bool)	a3a6d150d2c4	equal to 2002, or differs in one register
 -::t_sound_player::t_sound_player(const t_sound &)	e084ab33020d	equal to 2002, or differs in one register
--::t_sound_player::update()	6f52d6b18a05	2002 without the states of the halves; 7 bytes in front of elapsed_time not explained
+-::t_sound_player::update()	f170a6e33f88	Complete rewrote it: the states of the two halves and the question whether the sound still plays are new; 2002 has 7 bytes more in front of elapsed_time, as a variable set to a constant, not identified
 -::t_sound_player::~t_sound_player()	dd9d89d7e99f	equal to 2002, or differs in one register
 -::t_sound_thread::run()	db97583b428b	equal to 2002, or differs in one register
 -::t_sync_list::clear()	ce1ed405e115	equal to 2002, or differs in one register
@@ -28,6 +28,7 @@ get_linear_volume(int)	8f8c5191be21	equal to 2002, or differs in one register
 get_millibel_volume(int)	104a4771b580	equal to 2002, or differs in one register
 stop_all_sounds()	bbf3de504448	equal to 2002, or differs in one register
 t_direct_sound_object::add(t_sound_player *)	d5a79de80acd	equal to 2002, or differs in one register
+t_direct_sound_object::create_buffer(WAVEFORMATEX *, int, int)	8a1d657ccc29	one byte more behind the assertion, not identified
 t_direct_sound_object::get_data_lock()	4ad62668608f	equal to 2002, or differs in one register
 t_direct_sound_object::get_directsound_ptr()	96612ef3cf30	equal to 2002, or differs in one register
 t_direct_sound_object::get_miles_digitial_driver()	554550e2e81c	equal to 2002, or differs in one register

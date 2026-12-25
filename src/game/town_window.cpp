@@ -2060,11 +2060,11 @@ VA(0x008b8310, 0x229)
 void t_town_window::castle(t_button* button)
 {
 	bool has_dwelling = m_town->has(k_building_creature_portal);
-	int  i;
+	t_town_building building;
 
-	for (i = k_building_dwelling_1; i <= k_building_dwelling_8; i++)
+	for (building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
 	{
-		if (m_town->has(t_town_building(i)))
+		if (m_town->has(building))
 		{
 			has_dwelling = true;
 			break;

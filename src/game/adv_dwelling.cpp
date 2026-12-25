@@ -14,6 +14,7 @@
 #include "creature.h"
 #include "creature_purchaser.h"
 #include "creature_traits.h"
+#include "enum_operators.h"
 #include "estimate_outcome.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -156,8 +157,7 @@ namespace
 
 		if (!is_initialized)
 		{
-			for (t_creature_type type = k_creature_air_elemental; type < k_creature_count;
-			     type = static_cast<t_creature_type>(type + 1))
+			for (t_creature_type type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
 			{
 				if (create_model_name(type).empty())
 					continue;

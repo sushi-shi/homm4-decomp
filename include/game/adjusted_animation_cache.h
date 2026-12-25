@@ -33,10 +33,12 @@ public:
 		: t_abstract_cache<t_animation>(0)
 	{
 	}
-	t_adjusted_animation_cache(t_abstract_cache<t_animation> const& source, int brightness)
-		: t_abstract_cache<t_animation>(new t_adjusted_animation_cache_data(source, brightness))
-	{
-	}
+	t_adjusted_animation_cache(t_abstract_cache<t_animation> const& source, int brightness);
 }; // SIZE(t_adjusted_animation_cache, 0x8)
+
+inline t_adjusted_animation_cache::t_adjusted_animation_cache(t_abstract_cache<t_animation> const& source, int brightness)
+	: t_abstract_cache<t_animation>(new t_adjusted_animation_cache_data(source, brightness))
+{
+}
 
 #endif

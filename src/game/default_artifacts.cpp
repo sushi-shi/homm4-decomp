@@ -64,7 +64,7 @@ namespace
 		}
 
 	protected:
-		int                                  m_unknown; // nothing sets it
+		int                                  m_unknown; // Dead in retail (never used): neither 2002 nor Complete names it
 		t_counted_ptr<t_artifact_definition> m_definition;
 	};
 

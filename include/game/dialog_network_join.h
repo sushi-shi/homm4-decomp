@@ -96,8 +96,8 @@ private:
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
 	int                                  m_first_server; // the number of the one in the first row, from 1
 	t_text_window*                       m_description_window;
-	int                                  m_unknown_e0; // these two are neither set nor used
-	int                                  m_unknown_e4;
+	int                                  m_unknown_e0; // Dead in retail (never used): only the places of these two are known
+	int                                  m_unknown_e4; // Dead in retail (never used)
 	std::vector<t_bitmap_group_window*>  m_difficulty_windows;
 	bool                                 m_is_tcp_ip;
 	std::vector<int>                     m_server_ids; // of the rows, 0 in an empty one
@@ -107,7 +107,7 @@ private:
 	t_bitmap_layer_window*               m_password_background;
 	t_text_window*                       m_password_label;
 	t_text_edit_window*                  m_name_edit;
-	int                                  m_unknown_134; // is neither set nor used
+	int                                  m_unknown_134; // Dead in retail (never used): only its place is known
 	t_scrollbar*                         m_scrollbar;
 	int                                  m_selected_row; // 0 if the selected game is not visible
 	int                                  m_selected_id;

@@ -216,6 +216,16 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 				;
 			properties.allowed_by_default = position < text.size();
 		}
+#ifndef NDEBUG
+		// Evidence: the debug build has this loop with one assert on a bool and a number of the
+		// properties. That they are these two is our reading.
+		for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
+		{
+			t_artifact_properties& properties = s_properties[type];
+
+			assert(properties.is_cut || properties.level != k_artifact_level_count);
+		}
+#endif
 	}
 	return s_properties[artifact];
 }

@@ -764,7 +764,8 @@ void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_co
 VA(0x00562c80, 0x204)
 void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps)
 {
-	t_combat_context* context = m_combat_window->get_context();
+	t_combat_window*  window = get_combat_window();
+	t_combat_context* context = window->get_context();
 	t_adv_map_point   location = context->get_location();
 	bool              on_bridge = location.on_bridge;
 
@@ -1807,13 +1808,12 @@ void t_battlefield::add_damage_text(t_combat_creature const& creature, int damag
 	t_screen_point  size(0, 0);
 	int             duration = 300000 / get_combat_animation_speed();
 	t_timed_window* window = new t_timed_window(point, m_window, duration, drift, 100);
+	t_text_window*  text_window;
 
 	if (get_show_combat_damage())
 	{
 		text = format_string("-%i", damage);
-
-		t_text_window* text_window = new t_text_window(font, t_screen_point(0, 0), window, text, color);
-
+		text_window = new t_text_window(font, t_screen_point(0, 0), window, text, color);
 		size = text_window->get_screen_rect().size();
 		text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 		add_message_icon(*this, icon, text_window, window);
@@ -1821,9 +1821,7 @@ void t_battlefield::add_damage_text(t_combat_creature const& creature, int damag
 	if (losses > 0 && get_show_combat_deaths())
 	{
 		text = format_string("-%i", losses);
-
-		t_text_window* text_window = new t_text_window(font, size, window, text, color);
-
+		text_window = new t_text_window(font, size, window, text, color);
 		text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 		size.x -= text_window->get_width();
 		if (size.x < 0)
@@ -3664,9 +3662,12 @@ bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* 
 	t_screen_point                  center = subcell_to_screen_point(position);
 	int                             y = (center.y - point.y) / 2;
 	int                             x = center.x - point.x;
-	int                             mouse_angle = 45 - int(atan2(double(y), double(x)) * -180.0 / k_pi);
-	t_attack_angle                  candidate;
-	int                             best = 500;
+	int                             mouse_angle = int(atan2(double(y), double(x)) * 180.0 / k_pi);
+
+	mouse_angle += 45;
+
+	t_attack_angle candidate;
+	int            best = 500;
 
 	for (int i = 0; i < angles.size(); i++)
 	{
@@ -3741,6 +3742,7 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 	int                first_wall_step = 0;
 	bool               has_wall = false;
 	int                last_wall_step = 0;
+	t_combat_creature* target = 0;
 	t_combat_creature* found = 0;
 
 	int length = abs(distance.row);
@@ -3774,8 +3776,7 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 				result = k_ranged_result_obscured;
 		}
 
-		t_combat_creature* target = data.get_creature();
-
+		target = data.get_creature();
 		if (target == &creature)
 		{
 			own_step = i;
@@ -4373,9 +4374,21 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 VA(0x00572630, 0x6d)
 void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 {
-	bool attacker = !m_combat_window->is_remote(false) ? is_local : !is_local;
-	bool defender = !m_combat_window->is_remote(true) ? is_local : !is_local;
+	// Evidence: the debug build has an assertion here and one behind set_buttons(); the words of
+	// both are ours, a guess.
+	assert(m_combat_window);
 
+	bool attacker;
+	bool defender;
+
+	if (!m_combat_window->is_remote(false))
+		attacker = is_local;
+	else
+		attacker = !is_local;
+	if (!m_combat_window->is_remote(true))
+		defender = is_local;
+	else
+		defender = !is_local;
 	if (attacker)
 		m_auto_combat[0] = enabled;
 	if (defender)
@@ -4383,6 +4396,7 @@ void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 	set_buttons();
 	if (enabled)
 	{
+		assert(attacker || defender);
 		m_state = k_combat_state_turn_start;
 		choose_action();
 	}
@@ -4504,10 +4518,10 @@ void t_battlefield::end_combat()
 	t_combat_creature*               creature;
 	t_combat_context*                context = m_combat_window->get_context();
 	t_creature_array*                losses = context->get_losses();
+	t_player**                       players = get_players();
 	t_counted_ptr<t_creature_stack>  leaders[2];
 	bool                             keeps_artifacts = context->keeps_artifacts();
 	t_creature_array**               armies = get_armies();
-	t_player**                       players = get_players();
 
 	leaders[0] = &m_armies[0]->get_leader();
 	leaders[1] = &m_armies[1]->get_leader();
@@ -4534,8 +4548,8 @@ void t_battlefield::end_combat()
 	}
 	for (int i = 0; i < 2; i++)
 	{
-		if (m_players[i] == 0 || m_players[i]->is_computer())
-			armies[i]->consolidate();
+		if (players[i] == 0 || players[i]->is_computer())
+			m_armies[i]->consolidate();
 	}
 
 	t_combat_result result = m_combat_window->get_result();

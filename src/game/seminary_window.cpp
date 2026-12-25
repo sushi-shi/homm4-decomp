@@ -313,10 +313,10 @@ void t_seminary_window::enable_learn(bool enabled)
 	else
 		m_price = 0;
 	m_price_window->set_text(format_string("%i", m_price));
-	if (m_price <= m_funds && m_price != 0)
-		m_buy_button->enable(true);
-	else
+	if (m_price > m_funds || m_price == 0)
 		m_buy_button->enable(false);
+	else
+		m_buy_button->enable(true);
 }
 
 VA(0x0083fa40, 0xaf4)
@@ -420,6 +420,7 @@ void t_seminary_window::choose_skill(t_button* button, int index)
 	set_text();
 }
 
+// Open: exact with two calls without code before the new dialog. The 2002 build has two unknown calls there.
 VA(0x00840770, 0x385)
 void t_seminary_window::buy_clicked(t_button* button)
 {

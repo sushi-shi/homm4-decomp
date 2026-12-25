@@ -5,8 +5,9 @@ player meets it: combat first, the making of maps last. Each entry says what one
 is in the original game, and the reconstructed source keeps it.
 
 - **[crash]** stands in front of what ends the game, or makes it hang.
-- **(seen)** at the end: somebody has done it in the running original game. **(measured)**: nobody has tried it, but the data show it,
-  too: the 176 maps of the game, its texts, tables and sounds, or saved games. **(read)**: it stands in the code, and nobody has
+- **(seen)** at the end: somebody has done it in the running original game. **(measured)**: nobody has tried it. It stands in the
+  code, and we have asked the data, too: the 176 maps of the game, its texts, tables and sounds, or saved games. They show the error
+  itself, or how often it can happen. **(read)**: it stands in the code, and nobody has
   tried it yet. So an entry with "read" can still turn out to be harmless.
 - The number behind it, such as `0x00583A40`, is the function in `heroes4.exe` that does it.
 
@@ -37,9 +38,10 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
 
 ## Combat
 
-- **A game saved during a fight in a coliseum cannot be loaded.** The game lets you save there, but the saved combat forgets its two
-  armies. When you load it you read "File ... is bad.", and nothing brings that game back. Enter a Coliseum of Might or Magic with a
-  hero, save in the options of the combat, load. (read, `0x005EA8B0`, `0x0076FFE0`)
+- **A game saved during a fight in a coliseum cannot be loaded.** The game lets you save there, but the saved combat forgets its
+  two armies. When you load it you read "File ... is bad.", and nothing brings that game back. Enter a Coliseum of Might or Magic
+  with a hero, save in the options of the combat, load. The maps have 173 Coliseums, on 72 of the 176 maps. (measured in the maps,
+  `0x005EA8B0`, `0x0076FFE0`)
 - **Crusaders, wolves and berserkers strike a stunned or frozen enemy only once.** The game waits for the answer to the first
   strike, and since the enemy cannot give one, the second strike is dropped. It is the same if the first strike itself stuns, and
   for a hero with Grandmaster Melee. Cast Stun on a big group and attack it with wolves. (read, `0x0056F290`)
@@ -177,12 +179,15 @@ combat by hand, also where it is no error, is on [a page of its own](quick-comba
   no penalty at any distance. (read, `0x005EDCC0`, `0x00650DC0`)
 - **The boost of a fountain lasts for ever.** The Fountain of Strength, the Spring of Speed, the Fountain of Vigor and the Pool of
   Power help until the next combat, but only a combat that is played ends it. With quick combat the hero keeps 25% more damage or
-  hit points or 3 more speed for the rest of the game. (read, `0x00441950`, `0x005EB4A0`)
+  hit points or 3 more speed for the rest of the game. The maps have 1,048 of these four, on 145 of the 176. (measured in the
+  maps, `0x00441950`, `0x005EB4A0`)
 - **The Potion of Immortality does not work.** A hero who has drunk it on the map dies in quick combat like any other. The text
-  says that it can be used before a battle and brings the hero back at once. (read, `0x005EBED0`, `0x00845410`)
+  says that it can be used before a battle and brings the hero back at once. Twelve lie on "Final Showdown", the end of
+  The Gathering Storm. (measured in the maps, `0x005EBED0`, `0x00845410`)
 - **Equally fast creatures do not take turns.** All those of one side strike before the first one of the other, and the defender
-  begins. In a combat that is played the sides alternate, and the attacker begins. Let two equal armies fight both ways. (read,
-  `0x00848A80`)
+  begins. In a combat that is played the sides alternate, and the attacker begins. Let two equal armies fight both ways. It
+  happens often: 24 of the 74 kinds of creatures have the speed 6, and of all pairs of kinds one in six is equally fast. (measured
+  in the table of the creatures, `0x00848A80`)
 - **The Sword of Swiftness and the Bow of the Elf King give no further attack.** Quick combat asks only for creatures that strike or
   shoot twice by nature. Fight the same combat both ways. (read, `0x00847410`)
 - **Nobody casts Mass Curse or Defender.** Among all blessings and curses only these two lack the mark in the table of the spells
@@ -190,12 +195,13 @@ combat by hand, also where it is no error, is on [a page of its own](quick-comba
 
 ## Heroes, spells and artifacts
 
-- **The Beastmaster's Hut and the Witch's Hut give no new class.** A hero whose second primary skill comes from there keeps the old
-  class and its bonus until the next skill is learned. The altars and schools give the class at once, and so does the
-  hut to the heroes of a computer player. (read, `0x00670940`)
+- **A Witch's Hut can make an Archmage, and the hero does not become one.** Whoever has the class of two schools of magic and two
+  levels in other schools learns one more there, and that is enough. The hut does not look for the new class, so it comes only
+  with the next skill. The altars and the schools look at once, and so does the hut for the heroes of a computer player. The maps
+  have 145 of these huts, on 77 maps. (measured in the maps, `0x00670940`, `0x00737D30`)
 - **A dead hero can study.** The Magic University and the War University refuse an army whose heroes are all dead, but with one
-  living hero there the window offers the dead ones, too. Choose one, pay, and he or she has the skill.
-  (read, `0x007660A0`, `0x0083D7F0`)
+  living hero there the window offers the dead ones, too. Choose one, pay, and he or she has the skill. The maps have 257 of these
+  universities, on 113 maps. (measured in the maps, `0x007660A0`, `0x0083D7F0`)
 - **New levels.** The game draws one of the hero's primary skills for the next choice and then does not use the draw: the skill comes
   from all of them. And when Combat is offered for the first time, the game forgets that it is new, so there can be one new
   skill more among the three than was meant. (read, `0x0072B010`, `0x0072AA10`)
@@ -213,7 +219,8 @@ combat by hand, also where it is no error, is on [a page of its own](quick-comba
   win, and compare the numbers with those in the next battle. What the dead go on doing: they lower the morale of an army of
   another kind, also in combat, and their Scouting still finds hidden armies. (read, `0x0063D6E0`, `0x00651800`, `0x00651860`,
   `0x00640310`, `0x00642860`)
-- **Many artifacts do not do what their text says.** All 255 texts were compared. (read)
+- **Many artifacts do not do what their text says.** All 255 texts were compared. Of those in the table 169 lie on the maps, on 82
+  of them; others come by chance. (measured in the texts and the maps)
 
   | Artifact | Text | Game | Where |
   | --- | --- | --- | --- |
@@ -235,15 +242,17 @@ combat by hand, also where it is no error, is on [a page of its own](quick-comba
 
 - **The fountains promise too little.** The Fountain of Strength, the Fountain of Vigor and the Pool of Power say 20% more damage
   or hit points, and their spells give 25%. The Spring of Speed shows 2 and gives 3. And if the last hero of the army has drunk
-  before, the text says that nobody got anything, although the first one did. (read, `0x00441950`)
-- **The Buoy gives no luck, and the Idol of Fortune only one of its two gifts.** The help of both promises luck and morale. The Buoy
-  gives morale, the idol draws one of the two at each visit. (read, `0x0075E650`)
+  before, the text says that nobody got anything, although the first one did. The maps have 1,048 of these four, on 145 maps.
+  (measured in the maps, `0x00441950`)
+- **The Buoy gives no luck, and the Idol of Fortune only one of its two gifts.** The help of both promises luck and morale. The
+  Buoy gives morale, the idol draws one of the two at each visit. The maps have 231 Buoys and 92 idols, on 99 maps. (measured in
+  the maps, `0x0075E650`)
 - **Mass Healing on the map can be paid for nothing.** If only a dead hero of the army has wounds, nobody is healed, and the spell
   points are gone. The other healing spells leave the dead out. And Divine Intervention does not bring dead heroes back there, though
   its text says so. (read, `0x00507440`)
-- **A magic well says that it helps, and then does not**, if only a dead hero has room for more spell points. The same with
-  the other places that give them. Their help says that the points rise *to* 35% of the most that a hero can have, or 50, 65, 80, 100;
-  the game adds so much. (read, `0x00779A00`, `0x00778DC0`)
+- **A magic well says that it helps, and then does not**, if only a dead hero has room for more spell points. The same with the
+  other places that give them. Their help says that the points rise *to* 35% of the most that a hero can have, or 50, 65, 80, 100;
+  the game adds so much. The maps have 991 places of this kind, on 147 maps. (measured in the maps, `0x00779A00`, `0x00778DC0`)
 - **Stealth.** A hero with Advanced Stealth or better gains experience for each army that he or she passes unseen. Armies two
   squares to the south or two to the east are left out. (read, `0x00546300`)
 - **A lasting malus can disappear when two groups are joined.** The group that stays keeps its own, and that of the
@@ -329,42 +338,47 @@ All of it is read in the code; the tables agree with it.
 
 ## The map
 
-- **The X in the dialog of a One-Way Portal can send the army through it all the same.** The dialog shows three exits. If you
-  move the bar down and then close it with the X or Escape, the army stands at the exit in front of the first one shown. It takes a
+- **The X in the dialog of a One-Way Portal can send the army through it all the same.** The dialog shows three exits. If you move
+  the bar down and then close it with the X or Escape, the army stands at the exit in front of the first one shown. It takes a
   portal with four exits or more. Five maps have one: "Shadows in the Forest", "There's Gold in Them Thar Hills!", "Last Man
-  Standing", "The Dragon's Wrath", and "Together", the last map of the Nature campaign. (read, `0x006FA300`; the maps are measured)
+  Standing", "The Dragon's Wrath", and "Together", the last map of the Nature campaign. (measured in the maps, `0x006FA300`)
 - **Who leaves a Sea Sanctuary with no free water beside it loses the whole army**, heroes and all. The creatures are taken out
-  first and a place is sought afterwards. It also happens on a new day when the owner cannot pay the 200 gold. Enter with a ship, fill
-  the cells around it with others, and leave. The Sanctuary on land stays closed in this case. (read, `0x0080CEA0`)
+  first and a place is sought afterwards. It also happens on a new day when the owner cannot pay the 200 gold. Enter with a ship,
+  fill the cells around it with others, and leave. The Sanctuary on land stays closed in this case. The maps have 27 Sea
+  Sanctuaries, on 15 maps. (measured in the maps, `0x0080CEA0`)
 - **A plundered bank soon has its whole reward again, with almost nobody to guard it.** The game takes the creatures and the
   treasure away and forgets to take away what the reward is worth. After 28 days of rest the first new creature stands in front of
   all of it: at a Hideout one or a few bandits with at least 1,500 gold, where 40 stood at the start; at a Dragon City one black
-  dragon with more than 12,000 some weeks later. (read, `0x00649240`)
+  dragon with more than 12,000 some weeks later. The maps have 1,925 banks, on 170 of the 176. (measured in the maps,
+  `0x00649240`)
 - **A new Lair and a new Pyramid give less than they are worth.** The value of the guards is paid in artifacts first, and the rest
   in materials. For these two the table has no materials at the start, so the rest is lost: a Lair worth 4,060 gives artifacts for
-  2,500, and no gold. What a bank gains later is paid. (read and computed, `0x0064AF80`)
+  2,500, and no gold. What a bank gains later is paid. The maps have 191 of the two, on 102 maps. (measured in the maps, `0x0064AF80`)
 - **A bank with more artifacts than it may give** loses some of them. They should come back as others that are worth as much,
   and never do. (read, `0x00649F20`)
 - **After loading nobody remembers which dwellings they have seen.** A right click on one that you have visited tells how many
   creatures wait there: "You can recruit 23 halflings here." Save, load, right click again without a hero near it: "Halflings can be
   recruited from here." Your own dwellings are not forgotten. (seen, `0x0043CD50`)
-- **Wrong sounds.** The dialog of a Sign plays the sound of a shipyard, that of a Shipyard or Ferry the one of a shrine, and that of a
-  Shrine the one of a sign. (read, `0x0046DB80`, `0x005022A0`)
-- **Half of the mines fall silent.** Of the gold mines, for example, those that look to the same side as the first one you come near
-  are heard once and never again until you quit the game and start it again. Those that look to the other side are always heard. It
-  is the same with the other kinds. Go near a mine, go far away and come back. (read, `0x00502470`)
+- **Wrong sounds.** The dialog of a Sign plays the sound of a shipyard, that of a Shipyard or Ferry the one of a shrine, and that
+  of a Shrine the one of a sign. The maps have 1,473 of these places, on 162 maps. (measured in the maps, `0x0046DB80`,
+  `0x005022A0`)
+- **Half of the mines fall silent.** Of the gold mines, for example, those that look to the same side as the first one you come
+  near are heard once and never again until you quit the game and start it again. Those that look to the other side are always
+  heard. It is the same with the other kinds. Go near a mine, go far away and come back. On 168 of the 176 maps two or more mines
+  of one kind look to the same side. (measured in the maps, `0x00502470`)
 - **Four objects have a sound that nobody hears**, because its name is spelled in two ways: the Abandoned Gold Mine, the Abandoned
   Alchemist's Lab, the dwelling of the water elementals and the Sapphire of Defense. All others of the 180 sounds for places on the
   map are found. (measured in the names of the sounds, `0x00502620`)
-- **A Blacksmith on the map takes gold for nothing after a creature was dismissed there.** Double click a creature in the window of
-  the Blacksmith, dismiss it, close, and buy a potion: the creature still stands there and is selected, the gold is gone, and nobody
-  has the potion. In a town the window is drawn again. (read, `0x006741A0`, `0x00673DC0`)
+- **A Blacksmith on the map takes gold for nothing after a creature was dismissed there.** Double click a creature in the window
+  of the Blacksmith, dismiss it, close, and buy a potion: the creature still stands there and is selected, the gold is gone, and
+  nobody has the potion. In a town the window is drawn again. The maps have 158 Blacksmiths, on 91 maps. (measured in the maps,
+  `0x006741A0`, `0x00673DC0`)
 - **An army that you sent to sleep is awake after loading.** The key H for the next hero stops at it again, and the end of the turn
   warns of its movement. (seen, `0x005232E0`)
-- **A Quest Gate stays in the quest log for ever.** It comes in when it refuses you. Once you have done what it asks, the army walks
-  through without a visit, and nothing takes it off the list. A right click goes on telling the task, and the quest does not count
-  for the score. The maps of the game have 140 of these gates, on 61 maps. Try it on "Manifestations" with the Spider's Silk Arrow.
-  (read, `0x007EEE00`, `0x007EE670`, `0x007EE930`)
+- **A Quest Gate stays in the quest log for ever.** It comes in when it refuses you. Once you have done what it asks, the army
+  walks through without a visit, and nothing takes it off the list. A right click goes on telling the task, and the quest does not
+  count for the score. The maps of the game have 140 of these gates, on 61 maps. Try it on "Manifestations" with the Spider's Silk
+  Arrow. (measured in the maps, `0x007EEE00`, `0x007EE670`, `0x007EE930`)
 - **A ship can dig for the Grail.** It makes a hole in the sea, and the movement of the day is gone. (read, `0x004AC160`)
 - **Two ramps at one edge.** If a ramp disappears and another one comes to the same edge, armies can go up and down there also where
   that one is closed. (read, `0x004D6C40`)
@@ -372,19 +386,23 @@ All of it is read in the code; the tables agree with it.
   (read, `0x00547230`)
 - **Weekly places and windmills draw again after loading.** Whether a Woodcutter's Cottage, an Imp Pit and the like bring their
   material or 500 gold next week is drawn a week ahead and not saved. What a windmill has is saved, but drawn anew all the same.
-  The same saved game always draws the same: for another draw load it, save again and load that one. (read, `0x008CCD20`,
-  `0x00478720`)
+  The same saved game always draws the same: for another draw load it, save again and load that one. The maps have 1,239 of them,
+  on 153 maps. (measured in the maps, `0x008CCD20`, `0x00478720`)
 - **An event under an army happens once more after loading.** The army has forgotten that it was there. It takes an event that can
   happen more than once, one that gives gold for example: stand on it, save, load, open the window of the army and close it. It is
-  once for each loading, and the same with a Quest Gate. (read, `0x005265A0`, `0x00523640`, `0x00529E20`)
-- **A game saved in a combat that a wandering army began loses the beginning of the next day.** Such armies move when all players have
-  ended their turns. Save in the combat, load and win: the timed events of the new day never come, caravans are a day late, there
-  is no automatic save and no word about the new month, and all these armies move a second time. (read, `0x004E5D80`, `0x004B3710`)
-- **Creatures beside a random hero feel the difficulty twice.** Armies without a player are 1.5, 2 or 3 times as big on the three upper
-  levels. If the author of the map left the hero in such an army to chance, they become 2.25, 4 or 9 times as big, and on the easiest
-  level 0.44 instead of 0.67. It is so in armies, garrisons and towns on about 20 maps, among them "Diaspora", "The Pass", "Heart of
-  Winter" and "Zanfas' Challenge", and on some of the campaigns: in "An Unusual Betrayal" 400 bandits become 3,600. (read,
-  `0x0063E240`, `0x00730F00`, `0x00641A60`; the maps are measured)
+  once for each loading, and the same with a Quest Gate. The maps have 26 such events, on 17 maps. Nearly all bring a text or the
+  end of the map; in "First Contact" of The Gathering Storm the 150 bandits of the ambush come again, as they do when one steps
+  off and on again. (measured in the maps, `0x005265A0`, `0x00523640`, `0x00529E20`)
+- **A game saved in a combat that an army of nobody began loses the beginning of the next day.** These armies move when all
+  players have ended their turns: with "Mobile Guards" all that stand near one of your armies, and those that wander in any case.
+  Save in the combat, load and win: the timed events of the new day never come, caravans are a day late, there is no automatic
+  save and no word about the new month, and all these armies move a second time. The maps have 644 armies that wander, on 68 maps.
+  (measured in the maps, `0x004E5D80`, `0x004B3710`)
+- **Creatures beside a random hero feel the difficulty twice.** Armies without a player are 1.5, 2 or 3 times as big on the three
+  upper levels. If the author of the map left the hero in such an army to chance, they become 2.25, 4 or 9 times as big, and on
+  the easiest level 0.44 instead of 0.67. It is so in armies, garrisons and towns on about 20 maps, among them "Diaspora", "The
+  Pass", "Heart of Winter" and "Zanfas' Challenge", and on some of the campaigns: in "An Unusual Betrayal" 400 bandits become
+  3,600. (measured in the maps, `0x0063E240`, `0x00730F00`, `0x00641A60`)
 
 ## Computer players
 
@@ -422,16 +440,19 @@ How they think, what they count and what they forget is told on [a page of its o
   Memory, Helm of Seeing, Ring of Permanency. What they take from a defeated enemy goes another way, and the first hero wears it if
   there is room. In our saved games the centaurs of a computer player carry a Dwarven Shield about from the second week to the third,
   while the heroes beside them have no shield. (measured in 17 saved games of one map, `0x0051C270`, `0x0051CE80`, `0x007FB560`)
-- **An army passes by a School of Magic, a School of War or a Beastmaster's Hut because of one hero.** A hero who finds nothing there
-  makes the value for the whole army a division of 0 by 0. The army needs two heroes, one of whom has all the skills of the
-  place already. (read, `0x0051A6C0`)
-- **Their heroes can learn both skills of a School of Magic or a School of War**, and yours only one. (read, `0x00819560`)
+- **An army passes by a School of Magic, a School of War or a Beastmaster's Hut because of one hero.** A hero who finds nothing
+  there makes the value for the whole army a division of 0 by 0. The army needs two heroes, one of whom has all the skills of the
+  place already. The maps have 383 of the three, on 127 maps. (measured in the maps, `0x0051A6C0`)
+- **Their heroes can learn both skills of a School of Magic or a School of War**, and yours only one. The maps have 269 of the
+  two, on 116 maps. (measured in the maps, `0x00819560`)
 - **An army that has nothing better to do goes to the nearest place within three steps**, not to the most useful one. (read,
   `0x004835A0`)
-- **Most places that help a hero are worth nothing to them**, the Temples, the wells, the Tree of Knowledge and the Seer's Huts among
-  them. No army sets out for these; [here are all of them](computer-players.md#what-never-gets-a-value). (read, `0x0047E3E0`)
-- **A shrine that they have seen has no value for them**, though a hero may still learn the spell there. (read, `0x0046CC50`) A
-  hero's first Dream Teacher is worth nothing either. (read, `0x0046E4A0`)
+- **Most places that help a hero are worth nothing to them**, the Temples, the wells, the Tree of Knowledge and the Seer's Huts
+  among them. No army sets out for these; [here are all of them](computer-players.md#what-never-gets-a-value). The maps have more
+  than 3,500 of them, on 174 of the 176. (measured in the maps, `0x0047E3E0`)
+- **A shrine that they have seen has no value for them**, though a hero may still learn the spell there. The maps have 1,121
+  shrines, on 144 maps. (measured in the maps, `0x0046CC50`) A hero's first Dream Teacher is worth nothing either. (read,
+  `0x0046E4A0`)
 - **They rate many skills and artifacts wrongly.** The first level of Offense, Defense, Leadership and Summoning counts for nothing,
   and the next ones of Offense and Defense as a loss. For Advanced Necromancy they take the limit of Basic, and Nobility sees one
   creature for each dwelling, whatever its growth. For Mining they leave out the gems. An artifact that makes a spell stronger by 25
@@ -441,13 +462,13 @@ How they think, what they count and what they forget is told on [a page of its o
 - **They think that the guards of banks are much stronger than they are.** They reckon with them as with the army of another
   player: their own army does 0.85 of its damage and the guards 1.15. The combat itself takes guards for neutral creatures and
   gives the computer 1 to 1.5, by the difficulty. So on the hardest level the army hits 1.8 times as hard as they expect, and
-  banks lie untouched beside strong armies. For dwellings, garrisons and abandoned mines they have it right. (read, `0x0064B7E0`,
-  `0x0064B9B0`, `0x00479000`)
+  banks lie untouched beside strong armies. For dwellings, garrisons and abandoned mines they have it right. The maps have 1,925
+  banks, on 170 of the 176. (measured in the maps, `0x0064B7E0`, `0x0064B9B0`, `0x00479000`)
 - **The Brimstone Lodge, the Winter Lodge, the Desert Hut, the Barbarian's Camp and the Wet Log Inn** give their armies no
-  movement for the day, as they do yours. (read, `0x00448EA0`)
+  movement for the day, as they do yours. The maps have 367 of the five, on 109 maps. (measured in the maps, `0x00448EA0`)
 - **The Veteran's Guild and the Library are worth nothing to them, and their heroes learn nothing there.** The game asks what the
   Basic level of a skill would be worth, which the hero has already. That is 0 and less than the price, and the value for every
-  hero becomes a division of 0 by 0. (read, `0x0051A420`)
+  hero becomes a division of 0 by 0. The maps have 398 of the two, on 133 maps. (measured in the maps, `0x0051A420`)
 - **Their dead heroes learn**, at the universities, the schools and the huts, also when no living one is there.
   (read, `0x007660A0`, `0x00819560`, `0x0058AE80`)
 
@@ -477,7 +498,8 @@ An army of yours that fights by itself does as the computer does.
 
 ## Several people at one computer
 
-What the screen keeps from one player to the next is in [a table](turn-change.md).
+What the screen keeps from one player to the next is in [a table](turn-change.md). Of the 107 single maps 56 let two or more
+people play.
 
 - **After "Please have X take the hotseat" the screen still has the gold, the materials and both lists of the player before.**
   That is the message when a computer player attacks somebody who does not sit there. It lasts until the next turn of a human. Two
@@ -698,8 +720,8 @@ What the screen keeps from one player to the next is in [a table](turn-change.md
   Cut a file in `maps` to about 100 bytes. (read, `0x005AB3E0`)
 - **[crash] A folder `maps` that holds only folders.** "Next" stays on, though the first line is a folder. Move all maps into a
   folder inside of `maps`, open the window for a new scenario and press Enter. (read, `0x007B67A0`)
-- **[crash] What a map can ask for and the game cannot do.** No map of the game does any of this; that is measured. We do not know
-  which of it the map editor lets one write. (read)
+- **[crash] What a map can ask for and the game cannot do.** No map of the game does any of this. We do not know which of it the
+  map editor lets one write. (measured in the maps)
 
   | The map | What happens | Where |
   | --- | --- | --- |
@@ -817,51 +839,57 @@ the makers gave to their events; the player does not see them. How to read the s
 
 ### What makers of maps should know
 
-- **The attack on an army** (`combat`) always goes on with "If Defeated", also after a victory. What a victory should bring has
-  to stand there; a player who loses the fight then gets it, too. (read, `0x00824330`)
+- **The attack on an army** (`combat`) always goes on with "If Defeated", also after a victory. What a victory should bring has to
+  stand there; a player who loses the fight then gets it, too. 27 events on 17 maps have such a fight. (measured in the maps,
+  `0x00824330`)
 - **Who the owner is** depends on the event: in "Captured" of a town it is the new one, in that of a mine or a garrison the old
   one, and an event of a dwelling, a shipyard or an abandoned mine knows none, though the editor offers it. There is a
   [table of all events](../formats/scripts.md#what-an-event-knows). (read, `0x00896830`, `0x0079CDF0`, `0x0082FF50`)
 - **What the map forbids comes back where too little is left.** A Blacksmith needs 5 potions and 3 of Axe, Chain Mail, Crossbow,
-  Leather, Plate Mail, Shield and Telescope; a Conservatory 2 spells of its alignment for each of the levels 1 to 4 and one of level
-  5; a Shrine one of its alignment and level. If the map allows fewer, they take forbidden ones. (read, `0x00436940`,
-  `0x00437830`, `0x0046B310`)
+  Leather, Plate Mail, Shield and Telescope; a Conservatory 2 spells of its alignment for each of the levels 1 to 4 and one of
+  level 5; a Shrine one of its alignment and level. If the map allows fewer, they take forbidden ones. No map of the game goes so
+  far: we asked for all their Blacksmiths, Conservatories and shrines. (measured in the maps, `0x00436940`, `0x00437830`,
+  `0x0046B310`)
 - **An event of an army belongs to the army**, and is gone when its creatures and heroes go elsewhere. What a hero is to
   bring about, above all "Defeated", has to be an event of the hero. (read, `0x005239C0`)
 - **A hero in a mine, a garrison or a sanctuary** has no timed, continuous and triggerable events until he or she comes out.
   In a town they go on. (read, `0x007D5750`, `0x007D5A10`, `0x007D5C50`)
-- **`player(...)`** is 0 for every player. To find out who did something, ask with `is_color` and set a variable for each
-  color. (read, `0x00826190`)
+- **`player(...)`** is 0 for every player. To find out who did something, ask with `is_color` and set a variable for each color.
+  12 scripts on 6 maps use it. (measured in the maps, `0x00826190`)
 - **`disable_vc` and `enable_vc`** switch the usual victory, that of the last player left or of the owner of all towns, for all
   players at once, whichever player the action names. (read, `0x00837A70`, `0x00837A80`)
 - **The script of a hero for a lost combat** runs for every hero who fell, also if the side of the hero won. (read)
-- **An event of a dwelling does not know who owns it.** "Give materials to Owner" gives nothing there, "Lose: Owner" does nothing, and
-  a condition about the owner is one about nobody. It is the same for windmills, shipyards and lighthouses. Towns, mines and armies
-  are right. (read, `0x0082FF50`)
-- **"Change Owner" does nothing in the four standard events of a mine or a garrison**, Attacked, Captured, Victorious and Entered. In
-  their other events it works, and in a town it works in all. No map of the game tries it. (read, `0x007D5400`)
-- **A hero who starts in a random town does not govern it.** The hero goes on governing the mark that the map had in place of the town,
-  so Nobility brings no growth and the window shows no governor. Choose the hero as the governor by hand, and it is right. In
-  "Ice Age", "Knight's Gauntlet", "Sanral's Charge", "Siren's Song", "Sisters of Might and Magic" and "The Ultimate Mug of Ale"
-  players begin so, and the hero is drawn. (read, `0x00415630`, `0x00732D70`; the maps are measured)
-- **A random dwelling that belongs to a player from the start keeps its guards.** They let the owner in and fight everybody else. A
-  dwelling of a fixed kind has none then. One map of the game has such a dwelling, "Jester's Revenge". (read, `0x0043F4F0`,
-  `0x0043C9C0`)
+- **An event of a dwelling does not know who owns it.** "Give materials to Owner" gives nothing there, "Lose: Owner" does nothing,
+  and a condition about the owner is one about nobody. It is the same for windmills, shipyards and lighthouses. Towns, mines and
+  armies are right. 24 dwellings on "Who First" and "Black Jack" were to bring their owner 10,000 gold. Nothing calls these
+  events, and it would bring nothing if something did. (measured in the maps, `0x0082FF50`)
+- **"Change Owner" does nothing in the four standard events of a mine or a garrison**, Attacked, Captured, Victorious and Entered.
+  In their other events it works, and in a town it works in all. No map of the game tries it. (measured in the maps, `0x007D5400`)
+- **A hero who starts in a random town does not govern it.** The hero goes on governing the mark that the map had in place of the
+  town, so Nobility brings no growth and the window shows no governor. Choose the hero as the governor by hand, and it is right.
+  In "Ice Age", "Knight's Gauntlet", "Sanral's Charge", "Siren's Song", "Sisters of Might and Magic" and "The Ultimate Mug of Ale"
+  players begin so, and the hero is drawn. (measured in the maps, `0x00415630`, `0x00732D70`)
+- **A random dwelling that belongs to a player from the start keeps its guards.** They let the owner in and fight everybody else.
+  A dwelling of a fixed kind has none then. One map of the game has such a dwelling, "Jester's Revenge". (measured in the maps,
+  `0x0043F4F0`, `0x0043C9C0`)
 - **`-x` in a script** is not the negative number: it gives 1 for 0, and 0 for everything else. Write `0 - x`. No map of the game
-  uses it. (read, `0x0081FC20`)
-- **Division and remainder** do not give their result. `x / y` gives `y`, or 1 if the result is 0, and the remainder is
-  the same with its own result. They were to protect against a division by 0; the game still crashes there. Only "Who First" uses
-  one. (read, `0x0081FBE0`, `0x0081FC00`)
+  uses it. (measured in the maps, `0x0081FC20`)
+- **Division and remainder** do not give their result. `x / y` gives `y`, or 1 if the result is 0, and the remainder is the same
+  with its own result. They were to protect against a division by 0; the game still crashes there. Only "Who First" uses one.
+  (measured in the maps, `0x0081FBE0`, `0x0081FC00`)
 - **Actions that take something away** and are not carried out yet can turn round when the player saves and loads: a loss
   of 1 luck or morale becomes a gain of 255, and a loss of 5 creatures in a dwelling one of 65,531. (read, `0x0081F680`) For the
   attributes of a hero only changes from -128 to 127 survive it. (read, `0x0081DBA0`)
 - **A number of a script above 32,767 is another one after loading**, because the saved game has room for 16 bits. A script that
-  counts 100,000 gold goes on with -31,072. (read, `0x004DE900`)
+  counts 100,000 gold goes on with -31,072. No map of the game sets one; three begin with -32,767, which just fits. (measured in
+  the maps, `0x004DE900`)
 - **The treasure of the Oracles** never lies as far from its marker as the map allows, only half as far. In "Dannte" that is 14
-  cells to each side in place of 28. (read, `0x00449C60`)
+  cells to each side in place of 28. 17 of the 45 markers allow more than one cell, on 12 maps. (measured in the maps,
+  `0x00449C60`)
 - **"Remove this event" can remove another one.** The game keeps one mark for all events. If the script then goes on with
   something that sets off others, by triggering an event, a combat or a gift to another player, one of those is removed, and the
-  one that asked for it stays. At the very end of a script it is safe. No map of the game does it otherwise. (read, `0x00835F70`)
+  one that asked for it stays. At the very end of a script it is safe. No map of the game does it otherwise. (measured in the
+  maps, `0x00835F70`)
 - **How important a town, a hero, a player, an artifact or a spell is to the computer** has no effect. The editor lets you choose
   normal, high or vital, the game saves it, and nobody asks. Only that of an army counts: with high or vital, both alike, its
   creatures are not given to other armies. (read, `0x00484DA0`)
@@ -878,8 +906,8 @@ What follows may be meant as it is; nothing in the program says so or the contra
   list. So one can buy an artifact there that the maker of the map has switched off: the Potion of Immortality in "Never Look
   Back" (Chaos), the Potion of Mana in "A Necessary War" and "One Tribe" (Might), a Greatsword in "The Ultimate Mug of Ale".
   (measured in the maps, `0x0059ACC0`, `0x00436940`)
-- **A random relic can be the Grail**, 1 of 13 where the map changes nothing. No map of the game has a random relic. (read,
-  `0x004312E0`)
+- **A random relic can be the Grail**, 1 of 13 where the map changes nothing. No map of the game has a random relic. (measured in
+  the maps, `0x004312E0`)
 - **Town Gate from a ship leaves no ship behind.** Who goes ashore finds the empty ship again, but after Town Gate it is gone.
   (read, `0x005085E0`)
 

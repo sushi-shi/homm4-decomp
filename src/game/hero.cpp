@@ -408,9 +408,9 @@ std::string t_hero::get_name(bool with_article, int count) const
 }
 
 VA(0x00729aa0, 0x55)
-t_cached_ptr<t_bitmap_layer> t_hero::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_hero::get_portrait(int size, bool as_living) const
 {
-	if (!living && m_is_dead)
+	if (!as_living && m_is_dead)
 		return get_dead_portrait(size);
 	return get_hero_portrait(m_portrait_id, size);
 }
@@ -1437,7 +1437,7 @@ void t_hero::learn_spells(t_town const* town)
 }
 
 VA(0x0072db90, 0x7e)
-int t_hero::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const
+int t_hero::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
 	t_town_type alignment = get_spell_alignment(spell);
 	int         percentage = 20 * (m_skills[k_spell_power_skills[alignment]] + 1);

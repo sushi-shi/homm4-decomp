@@ -508,6 +508,8 @@ double t_spell_bless::get_cancel_weight(t_combat_creature const& target) const
 	if (get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
+	// Retail bug: the creature is under the bless already, so that its average is the high damage itself and nothing is
+	// left of the difference. The computer player sees no value in the end of the spell.
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
 	double decrease = stack->get_damage_high() - average;
 	double value = target.get_damage_decrease_ai_value(decrease);
@@ -1004,6 +1006,8 @@ double t_spell_curse::get_cancel_weight(t_combat_creature const& target) const
 	if (spellcasting_is_worthwhile(m_battlefield, false)
 	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
 	{
+		// Retail bug: the creature is under the curse already, so that its average is the low damage itself and nothing is
+		// left of the difference. The computer player sees no value in the end of the spell.
 		double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
 		double loss = average - stack->get_damage_low();
 		double value = target.get_damage_increase_ai_value(loss);
@@ -2583,7 +2587,7 @@ double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_
 		if (result == k_ranged_result_blocked || found != enemy)
 			continue;
 
-		int effect = creature.get_range_effect(target.get_edge_distance(*enemy), result == k_ranged_result_behind_wall);
+		int effect = creature.get_range_effect(target.get_edge_distance(*enemy), result == k_ranged_result_obscured);
 
 		if (!is_first && effect >= best_effect)
 			continue;
@@ -2661,7 +2665,7 @@ void t_bind_wounds::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int
 	int healed = target->heal(power);
 
 	if (healed > 0)
-		m_battlefield.add_text(*target, format_string("+%i", healed), target->get_message_color(), k_message_icon_resurrected);
+		m_battlefield.add_text(*target, format_string("+%i", healed), target->get_message_color(), k_message_icon_heal);
 }
 
 namespace
@@ -3769,6 +3773,8 @@ double t_spell_ward::get_spell_protection(t_combat_creature const& caster, t_com
 	}
 	if (best_other_value > best_ward_value)
 		return 0.0;
+	// Retail bug: the other value is not above that of the ward here, so that its half is always below it and the last line only
+	// ever gives 0.
 	if (best_other_value * 0.5 < best_ward_value)
 		return best_ward_value * 0.5;
 	return best_ward_value - best_other_value;

@@ -104,7 +104,7 @@ public:
 	virtual std::string                        get_name(bool with_article, int count) const;
 	virtual int                                get_number() const;
 	virtual float                              get_offense(bool ranged) const;
-	virtual t_cached_ptr<t_bitmap_layer>       get_portrait(int size, bool living) const;
+	virtual t_cached_ptr<t_bitmap_layer>       get_portrait(int size, bool as_living) const;
 	virtual std::string                        get_right_click_text() const;
 	virtual int                                get_shots() const;
 	virtual t_skill_mastery                    get_skill(t_skill_type skill) const;
@@ -113,7 +113,7 @@ public:
 	virtual int                                get_spell_cost(t_spell spell) const;
 	virtual int                                get_spell_points() const;
 	virtual int                                get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data,
-	                                                           int base) const;
+	                                                           int number) const;
 	virtual t_skill_mastery                    get_stealth_level() const;
 	virtual int                                get_stoning_chance() const;
 	virtual int                                get_tactics_defense_bonus(bool at_sea) const;
@@ -182,7 +182,7 @@ public:
 	void derandomize(t_adventure_map& map, t_player* player);
 	bool equip(t_artifact const& artifact);
 	bool equip(t_artifact const& artifact, t_artifact_slot slot);
-	void execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
+	void execute_script(t_hero_scriptable_event event_type, t_script_context_hero const& context);
 	std::string get_accusative_pronoun() const;
 	std::string get_biography() const
 	{

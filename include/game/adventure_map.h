@@ -364,8 +364,8 @@ public:
 	void                              set_obelisk_treasure_placed(t_obelisk_color color, bool placed);
 
 	void                              add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
-	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int color);
-	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int color);
+	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int type);
+	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int type);
 	void                              remove_gateway(t_counted_ptr<t_gateway> const& gateway);
 	void                              remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
 	bool                              activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
@@ -373,7 +373,7 @@ public:
 	void assign_global_id(t_adventure_object* object, unsigned int const& global_id);
 	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
 	t_adventure_object_cache_manager* get_cache_manager();
-	t_hero*         create_hero(t_default_hero const& hero, t_town_type alignment) const;
+	t_hero*         create_hero(t_default_hero const& default_hero, t_town_type alignment) const;
 	unsigned int    get_new_global_adventure_id()
 	{
 		return m_global_id_factory.get_new_id();
@@ -539,7 +539,7 @@ public:
 	{
 		m_used_artifacts.set(artifact);
 	}
-	t_artifact_type             get_random_artifact(t_artifact_type const* artifacts, int count);
+	t_artifact_type             get_random_artifact(t_artifact_type const* artifacts, int artifact_count);
 	int get_local_player_number() const
 	{
 		return m_local_player;
@@ -814,7 +814,7 @@ private:
 	bool                                  m_is_game_over;
 	char                                  m_unknown_23e[2];
 	std::list<t_counted_ptr<t_ownable_garrisonable_adv_object> > m_garrisons;
-	std::vector<std::vector<t_counted_ptr<t_gateway> > > m_gateways; // by color
+	std::vector<std::vector<t_counted_ptr<t_gateway> > > m_gateways; // by type
 	t_adventure_global_id_factory         m_global_id_factory;
 	t_global_id_map                       m_global_ids;
 	bool                                  m_guards_can_move;
@@ -870,7 +870,7 @@ private:
 	int                                   m_spell_counts[k_spell_count]; // how often a mage guild, a shrine or a parchment got it
 	bool                                  m_standard_victory_condition;
 	std::vector<t_counted_ptr<t_adv_subterranean_gate> > m_subterranean_gates;
-	std::vector<std::vector<t_counted_ptr<t_adv_teleporter_exit> > > m_teleporter_exits; // by color
+	std::vector<std::vector<t_counted_ptr<t_adv_teleporter_exit> > > m_teleporter_exits; // by type
 	t_timed_event_vector                  m_timed_events;
 	int                                   m_total_income; // in gold a day, of all towns and mines on the map, whoever owns them
 	t_town_list                           m_towns;

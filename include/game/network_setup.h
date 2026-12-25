@@ -184,7 +184,7 @@ private:
 	void           receive_position(t_counted_ptr<t_network_message> message);
 	void           receive_position_request(t_counted_ptr<t_network_message> message);
 	void           receive_ready(t_counted_ptr<t_network_message> message);
-	bool           receive_setup(t_counted_ptr<t_network_message> message);
+	bool           receive_setup(t_counted_ptr<t_network_message> message_ptr);
 	void           drop_player(unsigned long id);
 	void           remove_player(unsigned long id);
 	bool           send_setup(unsigned long id);

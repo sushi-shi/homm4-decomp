@@ -610,7 +610,7 @@ void t_battlefield_window::show_combat_grid(bool show)
 
 				t_battlefield_cell const& cell = m_battlefield->get_cell(point);
 
-				if (cell.has_gate())
+				if (cell.has_no_grid())
 					continue;
 
 				int index = (point.row + point.column) & 1;

@@ -137,8 +137,8 @@ namespace
 	struct t_terrain_texture
 	{
 		t_terrain_type terrain;
-		int            normal;
-		int            preferred;
+		int            normal;    // of most cells
+		int            preferred; // strewn over some of the cells
 	};
 }
 
@@ -1609,7 +1609,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 
 int const k_any_distance = 100; // more than the battlefield has
 
-// Moves a creature as far as it goes, count + 1 steps at the most. False if it stands where it was.
+// Moves a creature as far as it goes, count steps at the most. False if it stands where it was.
 VA(0x0062e750, 0xde)
 static bool shift_creature(t_battlefield& battlefield, t_combat_creature& creature, t_map_point_2d const& offset, int count)
 {
@@ -1913,11 +1913,11 @@ void t_combat_window::create_buttons(t_window* background)
 	m_wait_button->add_hotkey(t_key_event(k_wait_hot_keys.c_str()[0], 0));
 
 	point = m_layout->find("melee")->get_rect().top_left() - origin;
-	m_cursor_mode_buttons[k_combat_cursor_mode_melee_no_return] = new t_button(k_melee_button.get(), point, background, "");
-	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_melee_no_return], help, "melee_mode");
-	m_cursor_mode_buttons[k_combat_cursor_mode_melee] =
+	m_cursor_mode_buttons[k_combat_cursor_mode_melee] = new t_button(k_melee_button.get(), point, background, "");
+	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_melee], help, "melee_mode");
+	m_cursor_mode_buttons[k_combat_cursor_mode_strike_and_return] =
 		new t_button(k_strike_and_return_button.get(), point, background, "");
-	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_melee], help, "strike_and_return_mode");
+	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_strike_and_return], help, "strike_and_return_mode");
 	m_cursor_mode_buttons[k_combat_cursor_mode_ranged] = new t_button(k_shoot_button.get(), point, background, "");
 	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_ranged], help, "ranged_mode");
 	m_cursor_mode_buttons[k_combat_cursor_mode_move] = new t_button(k_move_button.get(), point, background, "");
@@ -2277,10 +2277,10 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 
 	switch (state)
 	{
-		case k_cheating_1:
+		case k_cheating_adam:
 			model = get_adam_model(battlefield.get_model_scale());
 			break;
-		case k_cheating_2:
+		case k_cheating_jack:
 			model = get_jack_model(battlefield.get_model_scale());
 			break;
 	}
@@ -2334,10 +2334,10 @@ bool t_combat_window::menu_click(int item)
 						return true;
 					}
 					case k_cheat_tatooed_white_trash:
-						hero_model_cheat(*m_battlefield, k_cheating_1);
+						hero_model_cheat(*m_battlefield, k_cheating_adam);
 						return true;
 					case k_cheat_old_man_jack:
-						hero_model_cheat(*m_battlefield, k_cheating_2);
+						hero_model_cheat(*m_battlefield, k_cheating_jack);
 						return true;
 				}
 			}
@@ -2580,7 +2580,7 @@ bool t_combat_window::key_down(t_key_event event)
 		return true;
 	}
 	if (event.check_key_event(k_key_f5, 0))
-		m_battlefield->set_cursor_mode(k_combat_cursor_mode_melee_no_return);
+		m_battlefield->set_cursor_mode(k_combat_cursor_mode_melee);
 	else if (event.check_key_event(k_key_f6, 0))
 		m_battlefield->set_cursor_mode(k_combat_cursor_mode_move);
 	else if (event.check_key_event(k_key_f7, 0))
@@ -2594,7 +2594,7 @@ bool t_combat_window::key_down(t_key_event event)
 			if (m_battlefield->can_shoot(*creature))
 				m_battlefield->set_cursor_mode(k_combat_cursor_mode_ranged);
 			else if (creature->has_ability(k_ability_strike_and_return))
-				m_battlefield->set_cursor_mode(k_combat_cursor_mode_melee);
+				m_battlefield->set_cursor_mode(k_combat_cursor_mode_strike_and_return);
 		}
 	}
 	else if (event.check_key_event(k_key_f9, 0))
@@ -2667,7 +2667,7 @@ void t_combat_window::message_processed()
 {
 	if (m_battlefield == 0)
 		return;
-	if (m_battlefield->get_state() == k_combat_state_automatic_turn)
+	if (m_battlefield->get_state() == k_combat_state_turn_start)
 		process_start_messages();
 	if (m_battlefield != 0 && m_battlefield->get_state() == k_combat_state_remote_turn)
 		process_action_messages();
@@ -2681,7 +2681,7 @@ void t_combat_window::process_start_messages()
 	{
 		t_counted_ptr<t_combat_window> self = this;
 
-		while (is_open() && m_battlefield->get_state() == k_combat_state_automatic_turn && m_messages.size() != 0)
+		while (is_open() && m_battlefield->get_state() == k_combat_state_turn_start && m_messages.size() != 0)
 		{
 			t_counted_ptr<t_network_message> message = m_messages.front();
 
@@ -3173,7 +3173,7 @@ void t_combat_window::net_surrender_requested(t_network_message* message)
 }
 
 VA(0x00636820, 0x21e)
-void t_combat_window::net_cancel_spell()
+void t_combat_window::net_send_skip_creature_id()
 {
 	try
 	{

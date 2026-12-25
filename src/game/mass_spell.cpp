@@ -911,7 +911,7 @@ void t_life_drain::receive_life(t_counted_ptr<t_combat_creature>, t_map_point_2d
 
 		if (rest > 0)
 			m_caster->set_spell(m_spell, message, rest, k_spell_source_cast);
-		battlefield.add_text(*m_caster, format_string("+%i", m_life), m_caster->get_message_color(), k_message_icon_resurrected);
+		battlefield.add_text(*m_caster, format_string("+%i", m_life), m_caster->get_message_color(), k_message_icon_heal);
 		m_life = 0;
 	}
 	battlefield.update_state();

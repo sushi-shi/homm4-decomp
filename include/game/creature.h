@@ -50,14 +50,14 @@ public:
 	virtual int                          get_number() const;
 	virtual float                        get_offense(bool ranged) const;
 	virtual float                        get_offense(bool ranged, t_creature_array const& army) const;
-	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool living) const;
+	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool as_living) const;
 	virtual std::string                  get_right_click_text() const;
 	virtual int                          get_shots() const;
 	virtual int                          get_speed() const;
 	virtual int                          get_speed(t_creature_array const& army) const;
 	virtual int                          get_spell_points() const;
 	virtual int                          get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data,
-	                                                     int base) const; // the number of creatures if base is negative
+	                                                     int number) const; // the number of creatures if number is negative
 	virtual t_skill_mastery              get_stealth_level() const;
 	virtual int                          get_stoning_chance() const;
 	virtual bool                         has_ability(t_creature_ability ability) const;

@@ -100,7 +100,7 @@ t_abstract_creature::~t_abstract_creature()
 }
 
 VA(0x00650dc0, 0x6d)
-int t_abstract_creature::get_range_effect(int range, bool behind_wall) const
+int t_abstract_creature::get_range_effect(int range, bool is_obscured) const
 {
 	int result;
 
@@ -119,7 +119,7 @@ int t_abstract_creature::get_range_effect(int range, bool behind_wall) const
 		result = 2;
 	else
 		result = 1;
-	if (behind_wall && !has_ability(k_ability_siege_machine))
+	if (is_obscured && !has_ability(k_ability_siege_machine))
 		result <<= 1;
 	return result;
 }
@@ -551,7 +551,7 @@ int t_creature_stack::get_spell_cost(t_spell spell) const
 }
 
 VA(0x00651760, 0x2b)
-int t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const
+int t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
 	int percentage = 100 + grail_data.get_grail_spell_bonus(get_spell_alignment(spell));
 
@@ -559,7 +559,7 @@ int t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_sourc
 }
 
 VA(0x00651790, 0x36)
-t_cached_ptr<t_bitmap_layer> t_creature_stack::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_creature_stack::get_portrait(int size, bool as_living) const
 {
 	return t_cached_ptr<t_bitmap_layer>();
 }

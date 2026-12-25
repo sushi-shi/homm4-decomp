@@ -110,7 +110,7 @@ public:
 	virtual t_missile_type                             get_missile_type() const;
 	virtual std::string                                get_name(bool with_article, int count) const;
 	virtual int                                        get_number() const;
-	virtual t_cached_ptr<t_bitmap_layer>               get_portrait(int size, bool living) const;
+	virtual t_cached_ptr<t_bitmap_layer>               get_portrait(int size, bool as_living) const;
 	virtual int                                        get_shots() const;
 	virtual t_skill_mastery                            get_skill(t_skill_type skill) const;
 	virtual int                                        get_stoning_chance() const;
@@ -118,7 +118,7 @@ public:
 	virtual int                                        get_spell_cost(t_spell spell) const;
 	virtual int                                        get_spell_points() const;
 	virtual int                                        get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data,
-	                                                           int base) const;
+	                                                           int number) const;
 	virtual int                                        get_tactics_defense_bonus(bool at_sea) const;
 	virtual int                                        get_tactics_move_bonus(bool at_sea) const;
 	virtual int                                        get_tactics_offense_bonus(bool at_sea) const;

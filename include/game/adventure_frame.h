@@ -198,7 +198,7 @@ protected:
 	bool        cast_town_gate(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town);
 	void        cheat_learn_skill();
 	void        create_adventure_map_window();
-	t_button*   create_button(char const* name, t_button_cache const& cache, t_screen_point point);
+	t_button*   create_button(char const* name, t_button_cache const& cache, t_screen_point origin);
 	void        create_buttons();
 	void        creature_array_changed(t_creature_array_window_change_type change);
 	void        creature_double_click(t_creature_array_window* window, int index);

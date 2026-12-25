@@ -39,7 +39,7 @@ struct t_obstacle_placer_data
 {
 	t_obstacle_placer_data();
 
-	bool           is_free; // nothing must stay free here
+	bool           allows_obstacles; // nothing must stay free here
 	bool           unknown_1;
 	bool           is_queued;
 	unsigned short chance; // of an obstacle, in thousandths

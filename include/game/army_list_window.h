@@ -5,7 +5,6 @@
 
 #include "army_array.h"
 #include "bitmap_layer_cache_window.h"
-#include "bitmap_layer_window.h"
 #include "button.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"

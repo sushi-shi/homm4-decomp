@@ -1,7 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 discard_1st_argument(t_handler_base_1<t_arg_2> *)	e8938d921351	new in Complete: coliseum and campaign selection
-function_1_handler(void (*)(t_arg_1))	dc5a8fc8fa2d	nobody calls it, 2002 has none; those with two and three arguments are equal
 t_discard_1st_handler_2::operator()(t_arg_1, t_arg_2)	fa02eb032491	new in Complete: coliseum and campaign selection
 t_discard_1st_handler_2::t_discard_1st_handler_2<t_arg_1, t_arg_2>(t_handler_base_1<t_arg_2> *)	38cc708a2fb1	new in Complete: coliseum and campaign selection
 t_function_handler_1::operator()(t_arg_1)	f192f93a1cb2	nobody calls it, 2002 has none; those with two and three arguments are equal

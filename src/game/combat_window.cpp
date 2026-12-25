@@ -270,13 +270,8 @@ namespace
 	class t_normal_battlefield_creator : public t_battlefield_creator
 	{
 	public:
-		t_normal_battlefield_creator(t_combat_window* window, t_combat_context* context, t_combat_escape_data const* escape_data)
-			: m_window(window), m_context(context), m_escape_data(escape_data)
-		{
-		}
-		virtual ~t_normal_battlefield_creator()
-		{
-		}
+		t_normal_battlefield_creator(t_combat_window* window, t_combat_context* context, t_combat_escape_data const* escape_data);
+		virtual ~t_normal_battlefield_creator();
 
 		virtual t_counted_ptr<t_battlefield> create(t_screen_point const& view_size, t_battlefield_terrain_map& map,
 		                                            std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
@@ -294,13 +289,7 @@ namespace
 	public:
 		t_remote_battlefield_creator(t_combat_window* window, t_combat_context* context, int const* dampener_bonuses,
 		                             t_combat_escape_data const* escape_data, t_town_image_level castle_level,
-		                             t_town_type town_type, bool is_garrison)
-			: m_context(context), m_window(window), m_is_garrison(is_garrison), m_escape_data(escape_data),
-			  m_town_type(town_type), m_castle_level(castle_level)
-		{
-			for (int i = 0; i < 2; i++)
-				m_dampener_bonuses[i] = dampener_bonuses[i];
-		}
+		                             t_town_type town_type, bool is_garrison);
 
 		virtual t_counted_ptr<t_battlefield> create(t_screen_point const& view_size, t_battlefield_terrain_map& map,
 		                                            std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
@@ -316,12 +305,34 @@ namespace
 		t_town_image_level          m_castle_level;
 	};
 
+	t_normal_battlefield_creator::t_normal_battlefield_creator(t_combat_window* window, t_combat_context* context,
+	                                                           t_combat_escape_data const* escape_data)
+		: m_window(window), m_context(context), m_escape_data(escape_data)
+	{
+	}
+
+	t_normal_battlefield_creator::~t_normal_battlefield_creator()
+	{
+	}
+
 	VA(0x006296c0, 0x8f)
 	t_counted_ptr<t_battlefield> t_normal_battlefield_creator::create(
 		t_screen_point const& view_size, t_battlefield_terrain_map& map,
 		std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle, int seed)
 	{
 		return new t_battlefield(*m_context, view_size, map, m_window, preset_maps, is_sea_battle, m_escape_data, seed);
+	}
+
+	t_remote_battlefield_creator::t_remote_battlefield_creator(t_combat_window* window, t_combat_context* context,
+	                                                           int const* dampener_bonuses,
+	                                                           t_combat_escape_data const* escape_data,
+	                                                           t_town_image_level castle_level, t_town_type town_type,
+	                                                           bool is_garrison)
+		: m_context(context), m_window(window), m_is_garrison(is_garrison), m_escape_data(escape_data),
+		  m_town_type(town_type), m_castle_level(castle_level)
+	{
+		for (int i = 0; i < 2; i++)
+			m_dampener_bonuses[i] = dampener_bonuses[i];
 	}
 
 	VA(0x00629770, 0x9f)
@@ -1201,10 +1212,46 @@ static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_
 	}
 }
 
-// Evidence: the logic is that of the executable, but its compiler had copied about 250 more of inlined functions between the
-// difference and the sum of the points. The loop is that of t_combat_obstacle_placer::cut_path. Where that one has a rectangle
-// that it clears, the debug build of 2002 has two calls that we lack: a constructor without arguments in front of the
-// push_back, and behind it a call with 16 bytes before it and 19 after it.
+// Dead in retail (never reached): draw_river asks only when it draws ice, and in Complete it always draws a river.
+// Whether a square of cells, as far as it lies on the map, is snow or ice throughout.
+//
+// Evidence: 2002 has the name, the signature and the call; the code is that of the Mac version 2.2.2.
+static bool is_all_snow(t_battlefield_terrain_map& map, t_map_point_2d const& point, int size)
+{
+	t_map_point_2d position;
+	t_map_point_2d end;
+
+	position.row = point.row;
+	end.row = position.row + size;
+	if (position.row < 0)
+		position.row = 0;
+	if (end.row > map.get_size())
+		end.row = map.get_size();
+	for (; position.row < end.row; position.row++)
+	{
+		position.column = point.column;
+		end.column = position.column + size;
+
+		int row_start = map.get_tile_row_start(position.row);
+
+		if (position.column < row_start)
+			position.column = row_start;
+
+		int row_end = map.get_tile_row_end(position.row);
+
+		if (end.column > row_end)
+			end.column = row_end;
+		for (; position.column < end.column; position.column++)
+		{
+			t_terrain_type terrain = map.get_tile(position).get_terrain();
+
+			if (terrain != k_terrain_snow && terrain != k_terrain_ice)
+				return false;
+		}
+	}
+	return true;
+}
+
 VA(0x0062d4d0, 0x283)
 static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& start, t_map_point_2d const& end,
                        t_combat_random_number_generator& random)
@@ -1226,6 +1273,8 @@ static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& sta
 		if (abs(offset.column) < 2 && abs(offset.row) < 2)
 		{
 			path.push_back(current);
+			if (terrain == k_terrain_ice && !is_all_snow(map, current, 2))
+				terrain = k_terrain_river;
 			current = target;
 			pending.pop_back();
 			continue;
@@ -1599,6 +1648,32 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 	}
 }
 
+namespace
+{
+	// Casts the spells that the artifacts of a hero cast at the beginning of a combat.
+	class t_cast_once_visitor : public t_artifact_effect_visitor
+	{
+	public:
+		VA(0x0062e5d0, 0x3d)
+		t_cast_once_visitor(t_counted_ptr<t_combat_creature> creature)
+			: m_creature(creature)
+		{
+		}
+
+		VA(0x0062e690, 0xbb)
+		virtual bool visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect)
+		{
+			t_combat_action_message message;
+
+			m_creature->set_spell(effect.get_spell(), message, effect.get_amount(), t_spell_source(0));
+			return false;
+		}
+
+	private:
+		t_counted_ptr<t_combat_creature> m_creature;
+	};
+}
+
 int const k_any_distance = 100; // more than the battlefield has
 
 // Moves a creature as far as it goes, count steps at the most. False if it stands where it was.
@@ -1686,36 +1761,6 @@ static void tighten_square_formation(t_battlefield& battlefield, t_combat_creatu
 	shift_toward(battlefield, creatures[6], creatures[3], k_any_distance);
 	shift_toward(battlefield, creatures[0], creatures[1], k_any_distance);
 	shift_toward(battlefield, creatures[4], creatures[5], k_any_distance);
-}
-
-namespace
-{
-	// Casts the spells that the artifacts of a hero cast at the beginning of a combat.
-	class t_cast_once_visitor : public t_artifact_effect_visitor
-	{
-	public:
-		t_cast_once_visitor(t_counted_ptr<t_combat_creature> creature);
-
-		virtual bool visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect);
-
-	private:
-		t_counted_ptr<t_combat_creature> m_creature;
-	};
-
-	VA(0x0062e5d0, 0x3d)
-	t_cast_once_visitor::t_cast_once_visitor(t_counted_ptr<t_combat_creature> creature)
-		: m_creature(creature)
-	{
-	}
-
-	VA(0x0062e690, 0xbb)
-	bool t_cast_once_visitor::visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect)
-	{
-		t_combat_action_message message;
-
-		m_creature->set_spell(effect.get_spell(), message, effect.get_amount(), t_spell_source(0));
-		return false;
-	}
 }
 
 VA(0x0062df10, 0x67e)

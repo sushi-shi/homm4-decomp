@@ -2486,13 +2486,13 @@ void t_adventure_frame::save_handler()
 }
 
 DATA(0x00a98830)
-static t_external_string const k_text_auto_save_failed("auto_save_failed.misc");
+static t_external_string const k_text_autosave_failure("auto_save_failed.misc");
 DATA(0x00a98818)
 static t_external_string const k_text_autosave_this_turn("auto_save_this_turn.misc");
 DATA(0x00a98800)
 static t_external_string const k_text_autosave_last_turn("auto_save_last_turn.misc");
 DATA(0x00a987e8)
-static t_external_string const k_text_autosaving("autosaving.dialog");
+static t_external_string const k_text_autosave_title("autosaving.dialog");
 
 // Retail bug: a failed write throws, and nothing catches it here, as write_saved_game() does. A
 // full disk ends the game.
@@ -2511,7 +2511,7 @@ void t_adventure_frame::autosave_game()
 		fclose(old_file);
 		if (::remove(last_turn.c_str()) != 0)
 		{
-			ok_dialog(k_text_auto_save_failed);
+			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
@@ -2521,19 +2521,19 @@ void t_adventure_frame::autosave_game()
 		fclose(old_file);
 		if (rename(this_turn.c_str(), last_turn.c_str()) != 0)
 		{
-			ok_dialog(k_text_auto_save_failed);
+			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
 	if (file.open(this_turn.c_str(), std::ios::out | std::ios::binary) == 0)
 	{
-		ok_dialog(k_text_auto_save_failed);
+		ok_dialog(k_text_autosave_failure);
 		return;
 	}
 	m_map->clear_path();
 	m_map->clear_selection();
 
-	t_progress_bar_dialog* progress = new t_progress_bar_dialog(this, k_text_autosaving);
+	t_progress_bar_dialog* progress = new t_progress_bar_dialog(this, k_text_autosave_title);
 	t_progress_handler*    handler = progress->get_handler();
 	t_deflate_filter       filter(file);
 

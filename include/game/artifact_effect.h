@@ -434,7 +434,7 @@ namespace t_artifact_prop
 		{
 			t_single_spell::init(spell, k_artifact_target_owner, charges);
 			m_points_per_round = points_per_round;
-			m_spell_points = get_max_spell_points();
+			reset_spell_points();
 		}
 		void use_spell_points(int amount)
 		{

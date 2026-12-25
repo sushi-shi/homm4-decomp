@@ -2780,7 +2780,6 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 	t_screen_rect  cells((rect.left + m_view_pos.x) >> 5, (rect.top + m_view_pos.y) >> 5, (rect.right + m_view_pos.x + 31) >> 5,
 	                     (rect.bottom + m_view_pos.y + 31) >> 5);
 	t_screen_point cell_point;
-	t_screen_rect  clip_rect;
 
 	for (cell_point.y = cells.top; cell_point.y < cells.bottom; cell_point.y++)
 	{
@@ -2790,9 +2789,9 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 
 			cell_pos -= m_view_pos;
 
-			t_screen_rect cell_rect(cell_pos, t_screen_point(32, 32));
+			t_screen_rect clip_rect(cell_pos, t_screen_point(32, 32));
 
-			clip_rect = intersection(cell_rect, rect);
+			clip_rect = intersection(clip_rect, rect);
 
 			t_adventure_map_view_cell const& cell = m_map.get_view_cell(m_view_level, cell_point);
 			t_adventure_map_view_cell::t_object_subimage_info const* subimage;

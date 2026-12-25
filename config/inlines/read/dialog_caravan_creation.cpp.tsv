@@ -18,7 +18,7 @@ t_dialog_caravan_creation::move_garrison_to_caravan_clicked(t_button *)	1f723161
 t_dialog_caravan_creation::move_single_to_caravan_clicked(t_button *)	58f8355d03f3	compiled without can_act() and its message: equal
 t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button *)	cbf874f10a3c	compiled without can_act() and its message: equal
 t_dialog_caravan_creation::ok_clicked(t_button *)	d6d5a7db9c51	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::on_towns_changed()	4973e0184ae2	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
+t_dialog_caravan_creation::on_towns_changed()	4973e0184ae2	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40); tried: a result for each arm (next = i or next = i - 1) and i = next + 1 as the step, 16 instructions differ, because the result has a register of its own; no form with one iterator comes near
 t_dialog_caravan_creation::remerge_caravan()	a87854471fd0	read against 2002 and the Mac: the last argument of ok_dialog is new in Complete
 t_dialog_caravan_creation::scroll(t_scrollbar *, int)	921644005c35	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::send_caravan(t_counted_ptr<t_caravan>)	1e3d0d0bc7a0	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
@@ -35,4 +35,4 @@ t_dialog_caravan_creation::t_location_ptr::operator->()	3db990006227	0x68d570: o
 t_dialog_caravan_creation::to_town_clicked(t_button *)	e4e570fb4d59	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::unselect()	f0184cc73ca5	read against 2002 and the Mac: the last argument of yes_no_dialog is new in Complete
 t_dialog_caravan_creation::update_location(int)	cd0a3f9597b1	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::update_text_and_creators()	93471429b1d1	read against 2002: all 323 calls stand at the same distances; the one difference is the argument of m_buy_button->enable, where Complete adds can_act()
+t_dialog_caravan_creation::update_text_and_creators()	93471429b1d1	read against 2002: all 323 calls stand at the same distances; the one difference is the argument of m_buy_button->enable, where Complete adds can_act(); the copied destructor needs 152 of the budget and gets 151, with both compilers, 17 to 57 tuples more in the function would do; without can_act() our text makes the calls of 1.0 too; tried: an if and an else that set a variable, all calls are right, but the value is made in al and not in eax

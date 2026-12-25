@@ -2062,6 +2062,7 @@ rva	name	reason
 0x12b4c0	??_E?$t_bound_handler_2@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in army_dialog
 0x12b4c0	??_E?$t_bound_handler_2@Vt_dialog_garrison@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in army_dialog
 0x12b4c0	??_E?$t_handler_base_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in army_dialog
+0x12b4c0	??_G?$t_handler_base_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAEPAXI@Z	equal bodies and references; both copies are in army_dialog, and the one that was kept has the place of this one
 0x1369a0	??1t_carryover_artifact@@QAE@XZ	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x137630	?get_click_handler@t_button@@QBE?AV?$t_handler_1@PAVt_button@@@@XZ	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x139170	?_Buynode@?$list@PAVt_adventure_frame_listener@@V?$allocator@PAVt_adventure_frame_listener@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base

@@ -701,6 +701,8 @@ namespace
 		return m_target_volume < m_volume || m_target_volume == DSBVOLUME_MIN;
 	}
 
+	int const k_fade_delay = 100; // between two steps of the volume
+
 	VA(0x0085cbc0, 0x417)
 	void t_sound_player::update()
 	{
@@ -708,9 +710,9 @@ namespace
 		t_counted_ptr<t_sound_player> self(this); // so that this object lives until the end of the function
 		int                           difference = m_target_volume - m_volume;
 
-		if (difference != 0 && elapsed_time(m_fade_time) >= 100)
+		if (difference != 0 && elapsed_time(m_fade_time) >= k_fade_delay)
 		{
-			m_fade_time += 100;
+			m_fade_time += k_fade_delay;
 
 			int step = (-m_volume >> 1) + 20;
 

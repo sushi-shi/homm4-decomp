@@ -36,6 +36,7 @@ class t_adv_spell_artifact : public t_adv_artifact
 {
 public:
 	t_adv_spell_artifact(std::string const& model_name, t_qualified_adv_object_type const& type);
+	t_adv_spell_artifact(t_artifact_type type, t_spell spell);
 
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 };

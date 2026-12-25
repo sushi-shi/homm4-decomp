@@ -440,7 +440,7 @@ t_reward_artifact_type get_artifact_type(t_artifact const& artifact, bool has_po
 	{
 		t_artifact_effect_list const& effects = artifact.get_effects();
 
-		switch (effects.front()->get_level())
+		switch ((*effects.front()).get_level())
 		{
 			case 1:
 				return k_reward_parchment_1;
@@ -458,7 +458,7 @@ t_reward_artifact_type get_artifact_type(t_artifact const& artifact, bool has_po
 	{
 		t_artifact_effect_list const& effects = artifact.get_effects();
 
-		switch (effects.front()->get_level())
+		switch ((*effects.front()).get_level())
 		{
 			case 1:
 				return k_reward_scroll_1;

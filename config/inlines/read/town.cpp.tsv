@@ -123,7 +123,7 @@ t_town::process_continuous_events(t_adventure_map &)	24fc169556f6	h4-townwin	the
 t_town::process_new_day()	3e3f01ca9a37	h4-townwin	read beside 2002, nothing lost
 t_town::process_timed_events(t_adventure_map &, bool)	9a7311e4cc59	h4-townwin	the events of the heroes and the test for the end of the game are Complete's
 t_town::process_triggerable_events(t_adventure_map &, const std::string &)	dd2819f19f2b	h4-townwin	the events of the heroes are Complete's
-t_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	bf8810650439	h4-townwin	calls and sizes as in 2002 but for remove_mage_guilds; still 27 to 46 tuples short
+t_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	a1b3bce5c4c3	h4-mapevents	calls and sizes as in 2002 but for remove_mage_guilds; the 1.x program of July 2002 has the same gap: 29 to 34 tuples more in the function; types of get by the Mac; before: calls and sizes as in 2002 but for remove_mage_guilds; still 27 to 46 tuples short
 t_town::read_from_map(std::streambuf &, t_progress_handler *)	a1d129a74256	h4-townwin	read beside 2002, nothing lost
 t_town::read_postplacement(t_adventure_map &)	c882a38ae699	h4-townwin	read beside 2002, nothing lost
 t_town::remove_mage_guilds()	ab1bdcec5fad	h4-townwin	Complete's, not in 2002

@@ -38,8 +38,8 @@ t_dialog_blacksmith::t_dialog_blacksmith(t_adventure_frame* frame)
 }
 
 VA(0x00670d90, 0x1429)
-void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
-                                      t_artifact const* special_item, std::string const& title)
+t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
+                                 t_artifact const* special_item, std::string const& title)
 {
 	t_screen_rect         rect;
 	t_screen_rect         parent_rect;

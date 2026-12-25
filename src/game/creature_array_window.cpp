@@ -919,8 +919,8 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 			cost = -drag->get_transfer_charge();
 		else
 			cost = get_transfer_cost(*stack, *source_army);
-		if (m_windows[slot].m_transfer_charge > 0)
-			other_cost = -m_windows[slot].m_transfer_charge;
+		if (get_transfer_charge(slot) > 0)
+			other_cost = -get_transfer_charge(slot);
 		else
 			other_cost = source->get_transfer_cost(dest, *m_army);
 	}

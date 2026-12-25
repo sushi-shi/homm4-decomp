@@ -559,7 +559,9 @@ void t_mage_guild_window::set_hero_list(t_creature_array const& creatures)
 	{
 		t_hero const* hero = creatures[i].get_hero();
 
-		if (hero != 0 && hero->knows_spell(m_spell))
+		if (hero == 0)
+			continue;
+		if (hero->knows_spell(m_spell))
 			m_heroes.push_back(hero);
 	}
 }
@@ -586,15 +588,16 @@ void t_mage_guild_window::scroll_hero_list(int index)
 		m_hero_windows[i].portrait->set_bitmap(hero->get_portrait(52, false), false);
 		m_hero_windows[i].text->set_text(replace_keywords(text, hero, m_spell, m_town->get_grail_data(), 0));
 	}
-	for (; i < k_hero_window_count; i++)
+	while (i < k_hero_window_count)
 	{
 		m_hero_windows[i].frame->set_visible(false);
 		m_hero_windows[i].portrait->set_visible(false);
 		m_hero_windows[i].text->set_visible(false);
+		i++;
 	}
 	m_last_hero_button->set_visible(index > 0);
 	m_next_hero_button->set_visible(index + k_hero_window_count < m_heroes.size());
-	if (m_heroes.empty())
+	if (m_heroes.size() == 0)
 	{
 		m_hero_windows[0].text->set_text(replace_keywords(k_text_no_knowledge, "%spell_name", name));
 		m_hero_windows[0].text->set_visible(true);

@@ -12,10 +12,7 @@ template <class t_type>
 class t_quad
 {
 public:
-	t_quad(t_type new_left, t_type new_top, t_type new_right, t_type new_bottom)
-		: left(new_left), top(new_top), right(new_right), bottom(new_bottom)
-	{
-	}
+	t_quad(t_type new_left, t_type new_top, t_type new_right, t_type new_bottom);
 	// This compiler takes the template only in front of the copy constructor.
 	template <class t_other>
 	t_quad(t_quad<t_other> const& other)
@@ -32,5 +29,11 @@ public:
 	t_type right;
 	t_type bottom;
 };
+
+template <class t_type>
+t_quad<t_type>::t_quad(t_type new_left, t_type new_top, t_type new_right, t_type new_bottom)
+	: left(new_left), top(new_top), right(new_right), bottom(new_bottom)
+{
+}
 
 #endif

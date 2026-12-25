@@ -1558,7 +1558,6 @@ struct t_enemy_point_filterer_data
 	bool*                     enemy_near; // is set if a cell was ruled out
 };
 
-// Evidence: 93.75%. Two instructions of the inlined get_existing_data() stand in another order.
 VA(0x007e43c0, 0x4e)
 void enemy_point_filterer(t_adv_map_point const& point, bool& is_blocked, t_enemy_point_filterer_data& data)
 {

@@ -138,16 +138,16 @@ public:
 	{
 		return m_footprint_size;
 	}
-	void set_footprint_columns(int size)
-	{
-		assert(size >= k_min_footprint_size && size <= k_max_footprint_size);
-		m_footprint_size.column = size;
-		set_combat_has_changed(true);
-	}
 	void set_footprint_rows(int size)
 	{
 		assert(size >= k_min_footprint_size && size <= k_max_footprint_size);
 		m_footprint_size.row = size;
+		set_combat_has_changed(true);
+	}
+	void set_footprint_columns(int size)
+	{
+		assert(size >= k_min_footprint_size && size <= k_max_footprint_size);
+		m_footprint_size.column = size;
 		set_combat_has_changed(true);
 	}
 

@@ -23,7 +23,7 @@ compiler brings the original, `source` if none does.
 | `0x00707a90` `draw_adventure_tile_4_bit_mask` | `draw_adventure_tile` | source | in the right half the mask and the light have each other's register |
 | `0x00737750` `get_class_name` | `hero_class_properties` | one | base and index of one address change places |
 | `0x00737af0` `get_class_description` | `hero_class_properties` | one | the same |
-| `0x0089bf40` `t_town::read` | `town` | one | the original costs 27 to 46 tuples more |
+| `0x0089bf40` `t_town::read` | `town` | one | 28 to 46 tuples that leave no trace in 2002 and on the Mac, and 922 to 9,161 symbols more in front of `town.h`; with both it is exact |
 
 ## How a row is closed
 

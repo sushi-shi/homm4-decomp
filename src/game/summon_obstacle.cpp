@@ -80,8 +80,9 @@ static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point
 
 // On dirt no rock has a weight: then nothing happens, and nothing is paid.
 //
-// Evidence: the local for the type is that of the debug build. The return for a total of 0 is
-// Complete's own; `!total` is chosen, not proven: with that local it is the form that is exact.
+// Evidence: the local for the type and the return for a total of 0 are those of the debug build.
+// `!total` is chosen, not proven: the debug build has the same code for `total == 0`, but only with
+// `!total` is the game's code exact.
 VA(0x0087a770, 0x48b)
 void t_summon_obstacle::execute(t_combat_creature& caster)
 {

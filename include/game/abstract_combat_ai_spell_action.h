@@ -1,10 +1,11 @@
 // The computer player's plan to cast a spell, and what the units with spells use
 // to weigh such a plan.
 //
-// Evidence: nothing reads m_unknown_28, and no caller gives a value for it. The debug map has the
-// second number of the constructor of t_combat_ai_spell_single_action, without a name.
-// In Complete the destructor of t_abstract_combat_ai_spell_action stands in front of get_caster of the spell
-// (0x005dfd60 to 0x005dfde0): it is written in the class, and this header does not include combat_spell.h.
+// Evidence: nothing reads m_unknown_28, and no caller gives a value for it. The debug map has
+// the second number of the constructor of t_combat_ai_spell_single_action, without a name. In
+// Complete the destructor of t_abstract_combat_ai_spell_action stands in front of get_caster
+// of the spell (0x005dfd60 to 0x005dfde0): it is written in the class, and this header does
+// not include combat_spell.h.
 #ifndef ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 #define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 

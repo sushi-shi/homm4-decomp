@@ -1,7 +1,8 @@
 // Runs over the cells of a circle, or of a ring, from the inside to the outside.
 //
 // Evidence: get_next_point (0x0050dec0) and the constructor 0x0050e080 of the ring. The debug map
-// has the names of the functions and tables, and the name of this file.
+// has the names of the functions and tables, and the name of this file. The names bigger, smaller
+// and k_max_offset stand in its asserts: length and checksum of the six texts fit only with them.
 #ifndef CIRCLE_CALCULATOR_H
 #define CIRCLE_CALCULATOR_H
 
@@ -22,13 +23,14 @@ public:
 protected:
 	enum
 	{
-		k_offset_count = 5356
+		k_offset_count = 5356,
+		k_max_offset = 102
 	};
 
-	struct t_offset // the smaller number is the second
+	struct t_offset
 	{
-		unsigned char row;
-		unsigned char column;
+		unsigned char bigger;
+		unsigned char smaller;
 	};
 
 	t_circle_calculator(t_map_point_2d const& center, short stop_point);
@@ -48,8 +50,8 @@ inline t_circle_calculator::t_circle_calculator(t_map_point_2d const& center)
 {
 	m_point_count = 0;
 	m_next_point = m_points;
-	assert(k_offsets[ELEMENTS_OF(k_offsets) - 1].row == 102);
-	assert(k_offsets[ELEMENTS_OF(k_offsets) - 1].column == 102);
+	assert(k_offsets[ELEMENTS_OF(k_offsets) - 1].smaller == k_max_offset);
+	assert(k_offsets[ELEMENTS_OF(k_offsets) - 1].bigger == k_max_offset);
 }
 
 inline t_circle_calculator::t_circle_calculator(t_map_point_2d const& center, short stop_point)
@@ -57,8 +59,8 @@ inline t_circle_calculator::t_circle_calculator(t_map_point_2d const& center, sh
 {
 	m_point_count = 0;
 	m_next_point = m_points;
-	assert(k_offsets[ELEMENTS_OF(k_offsets) - 1].row == 102);
-	assert(k_offsets[ELEMENTS_OF(k_offsets) - 1].column == 102);
+	assert(k_offsets[ELEMENTS_OF(k_offsets) - 1].smaller == k_max_offset);
+	assert(k_offsets[ELEMENTS_OF(k_offsets) - 1].bigger == k_max_offset);
 }
 
 inline bool t_circle_calculator::get_next_point(t_map_point_2d& point)
@@ -68,34 +70,34 @@ inline bool t_circle_calculator::get_next_point(t_map_point_2d& point)
 		m_cur_offset++;
 		if (m_cur_offset >= k_offsets + m_stop_point)
 			return false;
-		if (m_cur_offset->row == 0)
+		if (m_cur_offset->bigger == 0)
 		{
 			m_point_count = 1;
 			m_points[0] = m_center;
 		}
 		else
 		{
-			m_points[0] = m_center + t_map_point_2d(m_cur_offset->row, m_cur_offset->column);
-			m_points[1] = m_center + t_map_point_2d(-m_cur_offset->row, m_cur_offset->column);
-			if (m_cur_offset->row != m_cur_offset->column)
+			m_points[0] = m_center + t_map_point_2d(m_cur_offset->bigger, m_cur_offset->smaller);
+			m_points[1] = m_center + t_map_point_2d(-m_cur_offset->bigger, m_cur_offset->smaller);
+			if (m_cur_offset->bigger != m_cur_offset->smaller)
 			{
-				m_points[2] = m_center + t_map_point_2d(m_cur_offset->column, m_cur_offset->row);
-				m_points[3] = m_center + t_map_point_2d(m_cur_offset->column, -m_cur_offset->row);
-				if (m_cur_offset->column == 0)
+				m_points[2] = m_center + t_map_point_2d(m_cur_offset->smaller, m_cur_offset->bigger);
+				m_points[3] = m_center + t_map_point_2d(m_cur_offset->smaller, -m_cur_offset->bigger);
+				if (m_cur_offset->smaller == 0)
 					m_point_count = 4;
 				else
 				{
-					m_points[4] = m_center + t_map_point_2d(m_cur_offset->row, -m_cur_offset->column);
-					m_points[5] = m_center + t_map_point_2d(-m_cur_offset->row, -m_cur_offset->column);
-					m_points[6] = m_center + t_map_point_2d(-m_cur_offset->column, m_cur_offset->row);
-					m_points[7] = m_center + t_map_point_2d(-m_cur_offset->column, -m_cur_offset->row);
+					m_points[4] = m_center + t_map_point_2d(m_cur_offset->bigger, -m_cur_offset->smaller);
+					m_points[5] = m_center + t_map_point_2d(-m_cur_offset->bigger, -m_cur_offset->smaller);
+					m_points[6] = m_center + t_map_point_2d(-m_cur_offset->smaller, m_cur_offset->bigger);
+					m_points[7] = m_center + t_map_point_2d(-m_cur_offset->smaller, -m_cur_offset->bigger);
 					m_point_count = 8;
 				}
 			}
 			else
 			{
-				m_points[2] = m_center + t_map_point_2d(m_cur_offset->row, -m_cur_offset->column);
-				m_points[3] = m_center + t_map_point_2d(-m_cur_offset->row, -m_cur_offset->column);
+				m_points[2] = m_center + t_map_point_2d(m_cur_offset->bigger, -m_cur_offset->smaller);
+				m_points[3] = m_center + t_map_point_2d(-m_cur_offset->bigger, -m_cur_offset->smaller);
 				m_point_count = 4;
 			}
 		}
@@ -134,13 +136,16 @@ inline t_ring_calculator::t_ring_calculator(t_map_point_2d const& center, int in
 	m_cur_offset = k_offsets + k_start_points[inner_diameter] - 1;
 
 	assert(m_cur_offset == k_offsets - 1
-	       || sqrt(square<int>(m_cur_offset->row) + square<int>(m_cur_offset->column)) < inner_diameter / 2.0);
-	assert(sqrt(square<int>((m_cur_offset + 1)->row) + square<int>((m_cur_offset + 1)->column)) >= inner_diameter / 2.0);
-	assert(k_stop_points[outer_diameter] == ELEMENTS_OF(k_offsets)
-	       || sqrt(square<int>(k_offsets[m_stop_point].row) + square<int>(k_offsets[m_stop_point].column))
-	              > outer_diameter / 2.0);
-	assert(sqrt(square<int>(k_offsets[m_stop_point - 1].row) + square<int>(k_offsets[m_stop_point - 1].column))
-	       <= outer_diameter / 2.0);
+	       || sqrt(square((int)(m_cur_offset->bigger)) + square((int)(m_cur_offset->smaller)))
+	              < inner_diameter / 2.0);
+	assert(sqrt(square((int)((m_cur_offset + 1)->bigger)) + square((int)((m_cur_offset + 1)->smaller)))
+	       >= inner_diameter / 2.0);
+	assert(k_stop_points[outer_diameter] == 0
+	       || sqrt(square((int)(k_offsets[m_stop_point - 1].bigger))
+	                   + square((int)(k_offsets[m_stop_point - 1].smaller)))
+	              <= outer_diameter / 2.0);
+	assert(sqrt(square((int)(k_offsets[m_stop_point].bigger)) + square((int)(k_offsets[m_stop_point].smaller)))
+	       > outer_diameter / 2.0);
 }
 
 #endif

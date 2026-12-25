@@ -4,9 +4,9 @@
 // generate_ranged (0x005dff50) sets the range factor. The debug map has the names of the functions;
 // the first number has no name there. The numbers of the shapes come from the radius that
 // 0x0050d100 takes for them, and from the two that generate_ranged asks for. 0 and 1 have neither:
-// no caller asks for them, and 0x0050d100 asserts that nobody does.
-// The order of the functions in both builds says that the members are defined behind the class, that
-// map_point_3d.h is read before it and that the lists of its members have no constructors of their own.
+// no caller asks for them, and 0x0050d100 asserts that nobody does. The order of the functions in
+// both builds says that the members are defined behind the class, that map_point_3d.h is read
+// before it and that the lists of its members have no constructors of their own.
 #ifndef AREA_EFFECT_POINT_H
 #define AREA_EFFECT_POINT_H
 

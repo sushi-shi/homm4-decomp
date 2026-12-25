@@ -69,6 +69,6 @@ on our side means that ours makes the call in a helper, which CodeWarrior copied
 The Mac program has no names. `config/retail/mac-pairs.tsv` says which of its functions is which of ours, and `how` keeps the reason:
 the virtual tables of the same type (`table`), the order in the file with texts, numbers and calls (`unit`), the calls around it in
 functions that are known (`calls`), or somebody who read both (`read`). `homm4 mac pairs --write` remakes the table and keeps the rows
-`read`. A pair can be wrong. With 624 of the `table` pairs held back, the other steps found 191 of these functions again, 186 of them
-rightly; so about one in thirty of the `unit` and `calls` pairs may be wrong. Look at `homm4 mac calls` first; if the rest of the
+`read`. A pair can be wrong. With 631 of the `table` pairs held back, the other steps found 201 of these functions again, 198 of them
+rightly; so about one in seventy of the `unit` and `calls` pairs may be wrong. Look at `homm4 mac calls` first; if the rest of the
 function does not agree, the pair is the finding.

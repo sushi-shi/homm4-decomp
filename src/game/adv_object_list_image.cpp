@@ -11,6 +11,7 @@
 #include "elements_of.h"
 #include "footprint.h"
 #include "map_rect_2d.h"
+#include "micro_map_window.h"
 #include "screen_rect.h"
 #include "terrain.h"
 #include "town.h"

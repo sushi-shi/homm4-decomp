@@ -415,6 +415,9 @@ bool t_multi_scenario_campaign_file_header::is_multi_scenario() const
 	return true;
 }
 
+// Evidence: open. By the type information of five editions, t_abstract_cache of this data was named
+// shortly before its t_pointer_cache. A t_cached_ptr in front of `cache` does that, and so does a
+// function that returns one, but both change the code.
 VA(0x005a9850, 0x1eb)
 bool t_multi_scenario_campaign_file_header::has_been_completed() const
 {

@@ -70,7 +70,7 @@ public:
 protected:
 	virtual int compute_scouting_range() const;
 	void        execute_script(t_garrison_scriptable_event event, t_army* army);
-	void        place_gravestone(); // the garrison leaves as an army
+	void        place_gravestone(); // next to it, for the dead heroes who are left of a beaten garrison
 	bool        read(std::streambuf& stream, t_qualified_adv_object_type const& type);
 	bool        read_data_from_map(std::streambuf& stream, unsigned short version);
 	bool        read_version(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);

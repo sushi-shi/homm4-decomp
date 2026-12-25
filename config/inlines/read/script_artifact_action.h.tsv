@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_artifact_action::get_artifacts() const	62a0eb1ff8b9	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+name	hash	note
+t_script_artifact_action::get_artifacts() const	62a0eb1ff8b9	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

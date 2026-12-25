@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_player_color(t_script_player_target)	70bf09ca338c	h4-combatwin	read beside 2002, no difference
-read_script_target_from_map(std::streambuf &, int, t_script_army_target &)	fa4d2d4a7c53	h4-combatwin	read beside 2002, no difference
-read_script_target_from_map(std::streambuf &, int, t_script_hero_target &)	fa4d2d4a7c53	h4-combatwin	read beside 2002, no difference
-read_script_target_from_map(std::streambuf &, int, t_script_player_target &)	fa4d2d4a7c53	h4-combatwin	read beside 2002, no difference
-read_script_target_from_map(std::streambuf &, int, t_script_stack_target &)	fa4d2d4a7c53	h4-combatwin	read beside 2002, no difference
-read_script_target_from_map(std::streambuf &, t_script_army_target &)	8e36d2b7afb1	h4-combatwin	read beside 2002, no difference
-read_script_target_from_map(std::streambuf &, t_script_hero_target &)	933e95d5e339	h4-combatwin	read beside 2002, no difference
-read_script_target_from_map(std::streambuf &, t_script_player_target &)	81e4751c7add	h4-combatwin	read beside 2002, no difference
-read_script_target_from_map(std::streambuf &, t_script_stack_target &)	8db00d0e2ac1	h4-combatwin	read beside 2002, no difference
-t_read_script_target_from_map_helper::read(std::streambuf &, int, t_script_player_target &)	f2661c46347d	h4-combatwin	read beside 2002, no difference
-t_read_script_target_from_map_helper::read(std::streambuf &, int, t_target &)	c627c655b97d	h4-combatwin	read beside 2002, no difference
-translate(t_old_script_player_target)	d9d4ab4df3e9	h4-combatwin	read beside 2002, no difference
+name	hash	note
+get_player_color(t_script_player_target)	70bf09ca338c	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, int, t_script_army_target &)	fa4d2d4a7c53	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, int, t_script_hero_target &)	fa4d2d4a7c53	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, int, t_script_player_target &)	fa4d2d4a7c53	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, int, t_script_stack_target &)	fa4d2d4a7c53	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, t_script_army_target &)	8e36d2b7afb1	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, t_script_hero_target &)	933e95d5e339	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, t_script_player_target &)	81e4751c7add	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, t_script_stack_target &)	8db00d0e2ac1	read beside 2002, no difference
+t_read_script_target_from_map_helper::read(std::streambuf &, int, t_script_player_target &)	f2661c46347d	read beside 2002, no difference
+t_read_script_target_from_map_helper::read(std::streambuf &, int, t_target &)	c627c655b97d	read beside 2002, no difference
+translate(t_old_script_player_target)	d9d4ab4df3e9	read beside 2002, no difference

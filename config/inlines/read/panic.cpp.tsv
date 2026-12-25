@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_panic_move::operator()(t_window *)	c17584f8a6f2	names1	the message argument of begin_move is Complete's
--::t_panic_move::t_panic_move(t_combat_creature *, const t_combat_path &, const t_combat_action_message &)	00ff3cfd81bb	names1	equal to 2002
-find_panic_destination(t_battlefield &, t_combat_path_finder &, int, const t_map_point_2d &, t_map_point_2d &, const t_combat_creature &, const t_combat_creature &)	22f495097241	names1	2002 has no battlefield, creature and attacker as arguments; there a second default constructed point stands beside the first, which nothing uses in its calls; else equal
-t_combat_creature::begin_panic(const t_combat_creature &)	d890a1088afb	names1	message, attacker and get_cell_position are Complete's
+name	hash	note
+-::t_panic_move::operator()(t_window *)	c17584f8a6f2	the message argument of begin_move is Complete's
+-::t_panic_move::t_panic_move(t_combat_creature *, const t_combat_path &, const t_combat_action_message &)	00ff3cfd81bb	equal to 2002
+find_panic_destination(t_battlefield &, t_combat_path_finder &, int, const t_map_point_2d &, t_map_point_2d &, const t_combat_creature &, const t_combat_creature &)	22f495097241	2002 has no battlefield, creature and attacker as arguments; there a second default constructed point stands beside the first, which nothing uses in its calls; else equal
+t_combat_creature::begin_panic(const t_combat_creature &)	d890a1088afb	message, attacker and get_cell_position are Complete's

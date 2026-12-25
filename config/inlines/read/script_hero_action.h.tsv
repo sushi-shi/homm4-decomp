@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_hero_action::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	0ab5a40e670f	names2	2002 without the execution context, 4 bytes less at do_action; calls equal
-t_script_hero_action::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	names2	2002 without the execution context, 4 bytes less at do_action; calls equal
-t_script_hero_action::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	150faec06b23	names2	2002 without the execution context, 4 bytes less at do_action; calls equal
-t_script_hero_action::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	names2	2002 without the execution context, 4 bytes less at do_action; calls equal
-t_script_hero_action::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	777dd7922333	names2	2002 without the execution context, 4 bytes less at do_action; calls equal
+name	hash	note
+t_script_hero_action::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	0ab5a40e670f	2002 without the execution context, 4 bytes less at do_action; calls equal
+t_script_hero_action::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	2002 without the execution context, 4 bytes less at do_action; calls equal
+t_script_hero_action::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	150faec06b23	2002 without the execution context, 4 bytes less at do_action; calls equal
+t_script_hero_action::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	2002 without the execution context, 4 bytes less at do_action; calls equal
+t_script_hero_action::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	777dd7922333	2002 without the execution context, 4 bytes less at do_action; calls equal

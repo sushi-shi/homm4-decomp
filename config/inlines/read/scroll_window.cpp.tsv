@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_clickable_text::left_button_down(const t_mouse_event &)	deb7fb013d97	names1	Complete's own, not in 2002; read, nothing written out
-t_clickable_text::set_click_handler(t_handler)	8f8c8334c56c	names1	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::get_text_window() const	97727ec88c98	names1	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::init(const t_screen_point &, t_window *, int)	d48991887ea4	names1	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::on_idle()	8a5e639def49	names1	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::set_click_handler(t_handler)	6d9a80eca82e	names1	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::set_color(const t_pixel_24 &)	37dece0d4c8d	names1	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::set_text(const std::string &)	9b0bec72454e	names1	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::t_scroll_window()	142c0e751009	names1	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::~t_scroll_window()	c84125003270	names1	Complete's own, not in 2002; read, nothing written out
+name	hash	note
+t_clickable_text::left_button_down(const t_mouse_event &)	deb7fb013d97	Complete's own, not in 2002; read, nothing written out
+t_clickable_text::set_click_handler(t_handler)	8f8c8334c56c	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::get_text_window() const	97727ec88c98	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::init(const t_screen_point &, t_window *, int)	d48991887ea4	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::on_idle()	8a5e639def49	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::set_click_handler(t_handler)	6d9a80eca82e	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::set_color(const t_pixel_24 &)	37dece0d4c8d	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::set_text(const std::string &)	9b0bec72454e	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::t_scroll_window()	142c0e751009	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::~t_scroll_window()	c84125003270	Complete's own, not in 2002; read, nothing written out

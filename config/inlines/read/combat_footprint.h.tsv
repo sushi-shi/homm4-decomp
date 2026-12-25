@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_footprint::get() const	5c3bf65b85fd	h4-combatwin	nothing proposed, nothing found
-t_combat_footprint::get_size() const	3cacf9ce4cd0	h4-combatwin	nothing proposed, nothing found
-t_combat_footprint::operator[](int) const	164cd8992814	h4-combatwin	nothing proposed, nothing found
+name	hash	note
+t_combat_footprint::get() const	5c3bf65b85fd	nothing proposed, nothing found
+t_combat_footprint::get_size() const	3cacf9ce4cd0	nothing proposed, nothing found
+t_combat_footprint::operator[](int) const	164cd8992814	nothing proposed, nothing found

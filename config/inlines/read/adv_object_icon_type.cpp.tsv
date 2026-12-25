@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_adv_object_type_info::t_adv_object_type_info()	df3b846045a0	names5	equal to 2002
-get_icon_type(const t_qualified_adv_object_type &)	9da4e83c61ff	names5	equal to 2002
+name	hash	note
+-::t_adv_object_type_info::t_adv_object_type_info()	df3b846045a0	equal to 2002
+get_icon_type(const t_qualified_adv_object_type &)	9da4e83c61ff	equal to 2002

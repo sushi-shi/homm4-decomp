@@ -72,12 +72,11 @@ void t_combat_ai_move_action::perform_move(t_battlefield& battlefield, t_map_poi
 			continue;
 		if (path_point.cost > movement)
 			break;
-		if (first || weight >= best_weight)
-		{
-			first = false;
-			best_weight = weight;
-			best_point = path_point;
-		}
+		if (!first && weight < best_weight)
+			continue;
+		first = false;
+		best_weight = weight;
+		best_point = path_point;
 	}
 	if (first)
 		best_point = point;
@@ -118,7 +117,11 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_comb
 		{
 			t_combat_path_data const& data = path_finder.get_data(point);
 
-			if (!data.is_reached || data.is_obstacle || data.is_tower)
+			if (!data.is_reached)
+				continue;
+			if (data.is_obstacle)
+				continue;
+			if (data.is_tower)
 				continue;
 
 			int cost = data.cost;
@@ -191,7 +194,9 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_tower_action(t_comba
 
 		t_combat_path_data const& data = path_finder.get_data(point);
 
-		if (!data.is_reached || data.is_obstacle)
+		if (!data.is_reached)
+			continue;
+		if (data.is_obstacle)
 			continue;
 
 		int cost = data.cost;
@@ -244,7 +249,11 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_wall_action(t_combat
 		{
 			t_combat_path_data const& data = path_finder.get_data(point);
 
-			if (!data.is_reached || data.is_obstacle || data.is_tower)
+			if (!data.is_reached)
+				continue;
+			if (data.is_obstacle)
+				continue;
+			if (data.is_tower)
 				continue;
 
 			int cost = data.cost;

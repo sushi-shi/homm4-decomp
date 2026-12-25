@@ -8,6 +8,7 @@
 #include "bitmap_layer_window.h"
 #include "blacksmith_window.h"
 #include "button_cache.h"
+#include "caravan.h"
 #include "creature.h"
 #include "creature_traits.h"
 #include "external_string.h"
@@ -30,8 +31,6 @@
 #include <assert.h>
 
 #include "va.h"
-
-int const k_movement_per_day = 3000; // of a caravan
 
 DATA(0x00ab8978)
 static t_external_string const k_text_no_other_locations("caravan.no_other_locations");
@@ -817,7 +816,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 		return k_unreachable;
 	if (best->blocked_by_enemy)
 		return k_blocked_by_enemy;
-	days = (best->move_cost + k_movement_per_day - 1) / k_movement_per_day;
+	days = (best->move_cost + k_caravan_movement - 1) / k_caravan_movement;
 	if (days < 1)
 		days = 1;
 	return k_reachable;
@@ -854,7 +853,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 		return k_unreachable;
 	if (best->blocked_by_enemy)
 		return k_blocked_by_enemy;
-	days = (best->move_cost + k_movement_per_day - 1) / k_movement_per_day;
+	days = (best->move_cost + k_caravan_movement - 1) / k_caravan_movement;
 	if (days < 1)
 		days = 1;
 	return k_reachable;
@@ -1009,7 +1008,7 @@ VA(0x0068e990, 0x165)
 bool t_dialog_caravan_creation::setup_pathfinder(t_adventure_object* origin, t_adventure_path_finder& finder)
 {
 	m_path_armies.push_back(
-		new t_creature_array_wrapper(m_map, m_map->get_local_player_number(), k_movement_per_day));
+		new t_creature_array_wrapper(m_map, m_map->get_local_player_number(), k_caravan_movement));
 
 	t_counted_ptr<t_creature_array_wrapper> army = m_path_armies.back();
 

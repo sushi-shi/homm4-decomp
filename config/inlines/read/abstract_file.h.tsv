@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_abstract_file::is_open()	10ad28fe7971	names1	size and calls equal 2002, or came with Complete
-t_abstract_file::t_abstract_file()	68db7b5f1f49	names1	size and calls equal 2002, or came with Complete
-t_abstract_file::~t_abstract_file()	b4f911769096	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+t_abstract_file::is_open()	10ad28fe7971	size and calls equal 2002, or came with Complete
+t_abstract_file::t_abstract_file()	68db7b5f1f49	size and calls equal 2002, or came with Complete
+t_abstract_file::~t_abstract_file()	b4f911769096	size and calls equal 2002, or came with Complete

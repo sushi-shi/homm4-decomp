@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_external_string::c_str() const	99283461164b	names2	read beside 2002, nothing lost
-t_external_string::get() const	31e6bc83b129	names2	read beside 2002, nothing lost
-t_external_string::is_found() const	4258dabbacd6	names2	Complete's own
-t_external_string::operator const std::basic_string<char> &() const	259ce5a29725	names2	read beside 2002, nothing lost
+name	hash	note
+t_external_string::c_str() const	99283461164b	read beside 2002, nothing lost
+t_external_string::get() const	31e6bc83b129	read beside 2002, nothing lost
+t_external_string::is_found() const	4258dabbacd6	Complete's own
+t_external_string::operator const std::basic_string<char> &() const	259ce5a29725	read beside 2002, nothing lost

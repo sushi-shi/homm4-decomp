@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_metatile_map::t_abstract_tile_map::~t_abstract_tile_map()	b4f911769096	names1	2002 has no body for it (expanded or never needed there); read, trivial
-t_metatile_map::t_metatile_info::get_offset() const	d918d5f90008	names1	equal to 2002
-t_metatile_map::t_metatile_info::get_texture_num(t_road_type) const	def8cb29e7ef	names1	equal to 2002
-t_metatile_map::t_metatile_info::get_texture_num(t_terrain_type, int) const	08975f511104	names1	equal to 2002
-t_metatile_map::t_metatile_info::set_offset(const t_map_point_2d &)	0a73934197cd	names1	equal to 2002
-t_metatile_map::t_metatile_info::set_texture_num(t_road_type, int)	184d64272b91	names1	equal to 2002
-t_metatile_map::t_metatile_info::set_texture_num(t_terrain_type, int, int)	3b6f6353840b	names1	equal to 2002
-t_metatile_map::t_metatile_info::t_metatile_info()	b4f911769096	names1	2002 has no body for it (expanded or never needed there); read, trivial
-t_metatile_map::t_tile_info::get_intersecting_metatile_count() const	d131ee245358	names1	equal to 2002
-t_metatile_map::t_tile_info::get_intersecting_metatile_point(int) const	ecbd03357889	names1	equal to 2002
-t_metatile_map::t_tile_info::operator=(const t_tile_info &)	74d0f1915007	names1	equal to 2002
-t_metatile_map::t_tile_info::t_tile_info()	a873201976f9	names1	equal to 2002
+name	hash	note
+t_metatile_map::t_abstract_tile_map::~t_abstract_tile_map()	b4f911769096	2002 has no body for it (expanded or never needed there); read, trivial
+t_metatile_map::t_metatile_info::get_offset() const	d918d5f90008	equal to 2002
+t_metatile_map::t_metatile_info::get_texture_num(t_road_type) const	def8cb29e7ef	equal to 2002
+t_metatile_map::t_metatile_info::get_texture_num(t_terrain_type, int) const	08975f511104	equal to 2002
+t_metatile_map::t_metatile_info::set_offset(const t_map_point_2d &)	0a73934197cd	equal to 2002
+t_metatile_map::t_metatile_info::set_texture_num(t_road_type, int)	184d64272b91	equal to 2002
+t_metatile_map::t_metatile_info::set_texture_num(t_terrain_type, int, int)	3b6f6353840b	equal to 2002
+t_metatile_map::t_metatile_info::t_metatile_info()	b4f911769096	2002 has no body for it (expanded or never needed there); read, trivial
+t_metatile_map::t_tile_info::get_intersecting_metatile_count() const	d131ee245358	equal to 2002
+t_metatile_map::t_tile_info::get_intersecting_metatile_point(int) const	ecbd03357889	equal to 2002
+t_metatile_map::t_tile_info::operator=(const t_tile_info &)	74d0f1915007	equal to 2002
+t_metatile_map::t_tile_info::t_tile_info()	a873201976f9	equal to 2002

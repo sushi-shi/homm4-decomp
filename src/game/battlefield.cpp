@@ -4668,18 +4668,6 @@ bool t_battlefield::is_computer_controlled(bool defender) const
 	       || m_players[defender]->is_eliminated();
 }
 
-inline bool t_battlefield::is_remote_controlled(t_combat_creature const& creature) const
-{
-	if (is_computer_controlled(creature))
-		return false;
-
-	bool defender = creature.get_controller();
-
-	if (m_lost_remote_player[defender])
-		return false;
-	return !get_player(defender)->is_local();
-}
-
 VA(0x005737e0, 0xb2)
 bool t_battlefield::is_computer_controlled(t_combat_creature const& creature) const
 {
@@ -4693,6 +4681,18 @@ bool t_battlefield::is_computer_controlled(t_combat_creature const& creature) co
 	if (m_auto_combat[defender])
 		return true;
 	return is_computer_controlled(defender);
+}
+
+bool t_battlefield::is_remote_controlled(t_combat_creature const& creature) const
+{
+	if (is_computer_controlled(creature))
+		return false;
+
+	bool defender = creature.get_controller();
+
+	if (m_lost_remote_player[defender])
+		return false;
+	return !get_player(defender)->is_local();
 }
 
 VA(0x005738a0, 0x1d7)

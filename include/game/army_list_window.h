@@ -49,7 +49,7 @@ public:
 	virtual void removed(int index);
 	void         select_army(t_army* army);
 	void         set_army_array(t_army_array* armies);
-	void set_limit_handler(t_handler_1<int> handler)
+	void         set_limit_handler(t_handler_1<int> handler)
 	{
 		m_limit_handler = handler;
 	}

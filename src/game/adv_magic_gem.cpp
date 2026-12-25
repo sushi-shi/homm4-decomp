@@ -29,7 +29,6 @@ namespace
 	// as 2 to 4 points of damage; the hero gets 6 points of defense or of attack.
 	float value_of_gem(t_creature_stack const& stack, t_magic_gem_type type)
 	{
-		float         value = 0.0f;
 		t_hero const* hero = stack.get_const_hero();
 
 		if (hero == 0)
@@ -47,7 +46,7 @@ namespace
 			default:
 				assert(false);
 		}
-		return value;
+		return 0.0f;
 	}
 }
 

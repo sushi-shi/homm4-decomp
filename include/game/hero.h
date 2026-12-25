@@ -357,7 +357,7 @@ private:
 	int                                                     m_ai_spell_offense; // always 0 or -1, nothing computes it
 	int                                                     m_ai_importance;
 	t_town_type                                             m_alignment;
-	t_artifact                                              m_artifacts[k_artifact_slot_count]; // what the hero wears
+	t_artifact                                              m_artifacts[k_artifact_slot_hero_count]; // what the hero wears
 	std::string                                             m_biography;
 	int                                                     m_biography_id;
 	std::bitset<k_spell_count>                              m_book_spells; // of the books that the hero wears

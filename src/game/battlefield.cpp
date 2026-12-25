@@ -195,25 +195,6 @@ t_attack_angle const* t_attack_angle_list::get_farthest() const
 	return result;
 }
 
-// The program has no copy of the four functions of this class.
-t_battlefield::t_end_damage_spell_data::t_end_damage_spell_data(t_combat_creature* creature, t_spell spell,
-                                                                t_combat_action_message const& message)
-	: m_creature(creature), m_spell(spell), m_message(message)
-{
-}
-t_combat_creature* t_battlefield::t_end_damage_spell_data::get_creature() const
-{
-	return m_creature;
-}
-t_spell t_battlefield::t_end_damage_spell_data::get_spell() const
-{
-	return m_spell;
-}
-t_combat_action_message const& t_battlefield::t_end_damage_spell_data::get_message() const
-{
-	return m_message;
-}
-
 VA(0x0055e210, 0x16c)
 t_battlefield::t_missile_strike_data::t_missile_strike_data(bool is_physical_attack, t_combat_action_message const& message)
 	: m_is_physical_attack(is_physical_attack), m_message(message)
@@ -228,6 +209,28 @@ bool t_battlefield::t_missile_strike_data::get_is_physical_attack() const
 
 VA(0x0055e390, 0x4)
 t_combat_action_message const& t_battlefield::t_missile_strike_data::get_message() const
+{
+	return m_message;
+}
+
+// The program has no copy of the four functions of this class.
+t_battlefield::t_end_damage_spell_data::t_end_damage_spell_data(t_combat_creature* creature, t_spell spell,
+                                                                t_combat_action_message const& message)
+	: m_creature(creature), m_spell(spell), m_message(message)
+{
+}
+
+t_combat_creature* t_battlefield::t_end_damage_spell_data::get_creature() const
+{
+	return m_creature;
+}
+
+t_spell t_battlefield::t_end_damage_spell_data::get_spell() const
+{
+	return m_spell;
+}
+
+t_combat_action_message const& t_battlefield::t_end_damage_spell_data::get_message() const
 {
 	return m_message;
 }
@@ -1672,6 +1675,7 @@ bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d
 	return true;
 }
 
+// It also wants the cells one past the lower and the right edge to be on the map.
 VA(0x00565490, 0x149)
 bool t_battlefield::can_place(t_map_point_2d const& position, int size) const
 {
@@ -2043,6 +2047,9 @@ void t_battlefield::add_prompt(t_combat_creature& creature, std::string const& t
 DATA(0x00aa1048)
 static t_external_string const k_combat_action_regenerate_ability("combat_action.regenerate_ability");
 
+// Retail bug: the text of the ability says that all hit points come back. For the Troll with its 45
+// the 50 do that, for the Dark Champion with its 200 they do not. And with the ability the spell
+// Regeneration does nothing, even if it is the stronger one.
 VA(0x005679f0, 0x23d)
 bool t_battlefield::check_regeneration(t_combat_creature& creature)
 {
@@ -2110,52 +2117,6 @@ void t_battlefield::remote_action_started(unsigned int action_id)
 		choose_action();
 		set_buttons();
 	}
-}
-
-// Starts the animation of every creature whose good morale lets it act earlier in this round.
-bool t_battlefield::show_good_morale()
-{
-	bool                             shown = false;
-	t_combat_creature_list::iterator position;
-
-	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
-	{
-		t_combat_creature* other = *position;
-
-		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
-			continue;
-		if (other->got_good_morale() && other->show_morale_animation())
-			shown = true;
-	}
-	return shown;
-}
-
-bool t_battlefield::show_bad_morale()
-{
-	bool                             shown = false;
-	t_combat_creature_list::iterator position;
-
-	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
-	{
-		t_combat_creature* other = *position;
-
-		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
-			continue;
-		if (other->show_morale_animation())
-			shown = true;
-	}
-	return shown;
-}
-
-void t_battlefield::update_retaliation()
-{
-	t_combat_creature_list::iterator position;
-	t_combat_creature_list::iterator stop;
-	int                              time = get_retaliation_time_stamp();
-
-	stop = m_creatures.end();
-	for (position = m_creatures.begin(); position != stop; ++position)
-		(*position)->update_retaliation(time);
 }
 
 DATA(0x00a58c68)
@@ -3578,6 +3539,41 @@ t_combat_creature* t_battlefield::select_next_creature(bool defender)
 	return result;
 }
 
+// Starts the animation of every creature whose good morale lets it act earlier in this round.
+bool t_battlefield::show_good_morale()
+{
+	bool                             shown = false;
+	t_combat_creature_list::iterator position;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	{
+		t_combat_creature* other = *position;
+
+		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
+			continue;
+		if (other->got_good_morale() && other->show_morale_animation())
+			shown = true;
+	}
+	return shown;
+}
+
+bool t_battlefield::show_bad_morale()
+{
+	bool                             shown = false;
+	t_combat_creature_list::iterator position;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	{
+		t_combat_creature* other = *position;
+
+		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
+			continue;
+		if (other->show_morale_animation())
+			shown = true;
+	}
+	return shown;
+}
+
 // Lets the game go on for some time, in milliseconds.
 static void pause(unsigned long time)
 {
@@ -3628,6 +3624,7 @@ void t_battlefield::select_next_creature()
 		if (!((attacker_lives && (defender_lives || defender_has_summoned))
 		      || (defender_lives && (attacker_lives || attacker_has_summoned))))
 		{
+			// Who has used Town Gate counts as beaten, even if the creatures it summoned win.
 			if (m_used_town_gate[0])
 				m_combat_window->set_result(k_combat_result_attacker_used_town_gate);
 			else if (m_used_town_gate[1])
@@ -4431,8 +4428,8 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 VA(0x00572630, 0x6d)
 void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 {
-	// Evidence: the debug build has an assertion here and one behind set_buttons(); the words of
-	// both are ours, a guess.
+	// Evidence: the debug build has an assertion here; the words are ours, a guess. Its end is
+	// another one than here: it calls the window once more in front of choose_action().
 	assert(m_combat_window);
 
 	bool attacker;
@@ -4453,7 +4450,6 @@ void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 	set_buttons();
 	if (enabled)
 	{
-		assert(attacker || defender);
 		m_state = k_combat_state_turn_start;
 		choose_action();
 	}
@@ -4539,7 +4535,7 @@ typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artif
 VA(0x00573580, 0x6f)
 static void reset_wands(t_combat_creature& creature)
 {
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact const&                      artifact = creature.get_artifact(slot);
 		t_artifact_effect_list const&          effects = artifact.get_effects();
@@ -5185,7 +5181,10 @@ void t_battlefield::start_pre_action_animation(t_combat_creature& creature, t_sp
 {
 	t_handler_1<t_window*> handler;
 
-	assert(m_animation_count == 0);
+	// Chosen for the match, not proven: the debug build has an assertion here, as long as the test
+	// of one number. m_animation_count is not that number: a creature with bad morale flinches
+	// first, and two creatures can show their morale at the same time.
+	assert(m_state == k_combat_state_none);
 	handler = add_2nd_argument<t_window*, t_combat_creature&>(bound_handler(*this, &t_battlefield::end_pre_action_animation), creature);
 	m_combat_window->enable_all_buttons(false);
 	set_buttons();
@@ -5858,6 +5857,17 @@ VA(0x00577ef0, 0x8)
 int t_battlefield::get_retaliation_time_stamp() const
 {
 	return m_acting_creature->get_adjusted_speed();
+}
+
+void t_battlefield::update_retaliation()
+{
+	t_combat_creature_list::iterator position;
+	t_combat_creature_list::iterator stop;
+	int                              time = get_retaliation_time_stamp();
+
+	stop = m_creatures.end();
+	for (position = m_creatures.begin(); position != stop; ++position)
+		(*position)->update_retaliation(time);
 }
 
 VA(0x00577f00, 0x10)

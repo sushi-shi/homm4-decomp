@@ -97,6 +97,9 @@ t_suggest_retreat_done_listener::~t_suggest_retreat_done_listener()
 	m_window->remove_termination_listener(this);
 }
 
+// Retail bug: a player who leaves counts as the end of the combat. But the window lets the computer
+// play on for that side. choose_action() then returns without an action, and nobody calls it again:
+// the combat stands still.
 VA(0x005dfa90, 0x11e)
 bool t_suggest_retreat_done_listener::process_message(t_counted_ptr<t_network_message> message)
 {
@@ -712,6 +715,8 @@ bool ai_check_retreat(t_battlefield& battlefield)
 
 	if (!player->is_computer())
 	{
+		// Retail bug: once the other player has left the game, is_local() is true for that side
+		// too. The one who stayed is asked whether the enemy shall retreat, and "yes" lets it go.
 		if (window->is_local(defender))
 		{
 			bool result = suggest_retreat(battlefield, defender);

@@ -56,12 +56,21 @@ void t_gateway_base::initialize(t_adventure_map& map)
 {
 	t_stationary_adventure_object::initialize(map);
 	if (m_name.empty())
-		m_name = map.get_random_name(get_type());
+		m_name = map.get_random_name(get_model_type());
 }
 
 VA(0x00723560, 0x29)
 bool t_gateway_base::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
+	return version < 1 || read_string16(stream, m_name);
+}
+
+bool t_gateway_base::read_from_map(std::streambuf& stream, t_progress_handler* handler)
+{
+	int version = get<unsigned short>(stream);
+
+	if (version < 0 || version > k_map_version)
+		return false;
 	return version < 1 || read_string16(stream, m_name);
 }
 
@@ -318,13 +327,4 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 	army->trigger_events();
 	if (!map->is_game_over() && army->is_on_map())
 		map->activate_trigger(army, trigger_point, get_direction(get_angle(point - trigger_point)), frame);
-}
-
-bool t_gateway_base::read_from_map(std::streambuf& stream, t_progress_handler* handler)
-{
-	int version = get<unsigned short>(stream);
-
-	if (version < 0 || version > k_map_version)
-		return false;
-	return version < 1 || read_string16(stream, m_name);
 }

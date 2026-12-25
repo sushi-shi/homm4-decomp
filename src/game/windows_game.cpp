@@ -573,57 +573,6 @@ t_screen_point get_desktop_size()
 	return g_desktop_size;
 }
 
-static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param, LPARAM l_param);
-
-VA(0x008d2ab0, 0xa4)
-static ATOM register_window_class(HINSTANCE instance, char const* name, int icon, int menu)
-{
-	WNDCLASSEX window_class;
-	HCURSOR    cursor = static_cast<HCURSOR>(
-        LoadImage(instance, MAKEINTRESOURCE(132), IMAGE_CURSOR, 32, 32, LR_CREATEDIBSECTION));
-
-	if (cursor == 0)
-	{
-#ifdef _DEBUG
-		// The debug build tells what Windows says about the cursor. The texts are ours.
-		void* message;
-
-		FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, 0,
-		              GetLastError(), MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), reinterpret_cast<char*>(&message), 0, 0);
-
-		std::string text("LoadImage: ");
-
-		text += static_cast<char const*>(message);
-		text += "\n";
-		LocalFree(message);
-		DEBUG_MESSAGE(text.c_str());
-#endif
-		cursor = LoadCursor(0, IDC_ARROW);
-	}
-	window_class.cbSize = sizeof(window_class);
-	window_class.style = CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS;
-	window_class.lpfnWndProc = window_handler;
-	window_class.cbClsExtra = 0;
-	window_class.cbWndExtra = 0;
-	window_class.hInstance = instance;
-	window_class.hIcon = LoadIcon(instance, MAKEINTRESOURCE(icon));
-	window_class.hCursor = cursor;
-	window_class.hbrBackground = 0;
-	window_class.lpszMenuName = MAKEINTRESOURCE(menu);
-	window_class.lpszClassName = name;
-	window_class.hIconSm = 0;
-	return RegisterClassEx(&window_class);
-}
-
-void t_windows_game::create_window()
-{
-	register_window_class(g_instance, m_name.c_str(), m_icon, m_menu);
-	g_main_window = CreateWindow(m_name.c_str(), get_main_window_caption().c_str(),
-	                             WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, 0, 0,
-	                             g_instance, 0);
-	g_accelerators = LoadAccelerators(g_instance, reinterpret_cast<char const*>(m_menu));
-}
-
 static void handle_move(int x, int y)
 {
 	t_window* main_window = t_window::get_main_window();
@@ -1121,11 +1070,57 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 	return DefWindowProc(window, message, w_param, l_param);
 }
 
+VA(0x008d2ab0, 0xa4)
+static ATOM register_window_class(HINSTANCE instance, char const* name, int icon, int menu)
+{
+	WNDCLASSEX window_class;
+	HCURSOR    cursor = static_cast<HCURSOR>(
+        LoadImage(instance, MAKEINTRESOURCE(132), IMAGE_CURSOR, 32, 32, LR_CREATEDIBSECTION));
+
+	if (cursor == 0)
+	{
+#ifdef _DEBUG
+		// The debug build tells what Windows says about the cursor. The texts are ours.
+		void* message;
+
+		FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, 0,
+		              GetLastError(), MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), reinterpret_cast<char*>(&message), 0, 0);
+
+		std::string text("LoadImage: ");
+
+		text += static_cast<char const*>(message);
+		text += "\n";
+		LocalFree(message);
+		DEBUG_MESSAGE(text.c_str());
+#endif
+		cursor = LoadCursor(0, IDC_ARROW);
+	}
+	window_class.cbSize = sizeof(window_class);
+	window_class.style = CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS;
+	window_class.lpfnWndProc = window_handler;
+	window_class.cbClsExtra = 0;
+	window_class.cbWndExtra = 0;
+	window_class.hInstance = instance;
+	window_class.hIcon = LoadIcon(instance, MAKEINTRESOURCE(icon));
+	window_class.hCursor = cursor;
+	window_class.hbrBackground = 0;
+	window_class.lpszMenuName = MAKEINTRESOURCE(menu);
+	window_class.lpszClassName = name;
+	window_class.hIconSm = 0;
+	return RegisterClassEx(&window_class);
+}
+
+void t_windows_game::create_window()
+{
+	register_window_class(g_instance, m_name.c_str(), m_icon, m_menu);
+	g_main_window = CreateWindow(m_name.c_str(), get_main_window_caption().c_str(),
+	                             WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, 0, 0,
+	                             g_instance, 0);
+	g_accelerators = LoadAccelerators(g_instance, reinterpret_cast<char const*>(m_menu));
+}
+
 DATA(0x00ad20a8)
 static t_owned_ptr<t_direct_surface_16> g_direct_paint_buffer;
-
-static void set_pixel_masks(IDirectDraw7* direct_draw, IDirectDrawSurface7* surface);
-static void create_surfaces();
 
 // Returns false if the game runs already.
 //
@@ -1181,55 +1176,6 @@ static void read_product_version()
 	if (text == 0)
 		return;
 	g_product_version.assign(static_cast<char*>(text), length);
-}
-
-VA(0x008d2580, 0x3df)
-int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR command_line, int show_command)
-{
-	HRESULT result; // Dead in retail (never read)
-
-	timeBeginPeriod(1);
-	g_instance = instance;
-	g_show_command = show_command;
-	if (!create_mutex())
-		return 0;
-	if (g_windows_game == 0)
-		return 0;
-	g_windows_game->create_arguments_map(command_line);
-	read_product_version();
-	g_windows_game->create_window();
-	if (g_main_window == 0)
-		return 0;
-#ifdef _DEBUG
-	// The debug build lists the arguments of the command line. The texts are ours.
-	{
-		t_game_application::t_argument_map const&          arguments = t_game_application::get().get_command_line_arguments_map();
-		t_game_application::t_argument_map::const_iterator argument;
-
-		for (argument = arguments.begin(); argument != arguments.end(); ++argument)
-		{
-			if (argument->second.size() > 0)
-				DEBUG_MESSAGE(format_string("%s = %s\n", argument->first.c_str(), argument->second.c_str()).c_str());
-			else
-				DEBUG_MESSAGE(format_string("%s\n", argument->first.c_str()).c_str());
-		}
-	}
-#endif
-	result = DirectDrawCreateEx(0, reinterpret_cast<void**>(&g_direct_draw), IID_IDirectDraw7, 0);
-	if (g_direct_draw != 0)
-	{
-		g_direct_draw->SetCooperativeLevel(g_main_window, DDSCL_NORMAL);
-		g_full_screen = false;
-	}
-	create_surfaces();
-	set_pixel_masks(g_direct_draw, g_primary_surface);
-	g_direct_paint_buffer.reset(new t_direct_surface_16(k_paint_buffer_width, k_paint_buffer_height, g_direct_draw,
-	                                                    g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask));
-	g_paint_buffer = new t_dib_section<unsigned short>(k_paint_buffer_width, k_paint_buffer_height, g_red_16_bit_mask,
-	                                                   g_green_16_bit_mask, g_blue_16_bit_mask);
-	g_windows_game->run();
-	timeEndPeriod(1);
-	return 0;
 }
 
 // Notes which of the resolutions of the game exist, and what the pixels look like there.
@@ -1309,6 +1255,55 @@ static void create_surfaces()
 
 	g_primary_surface->GetPixelFormat(&surface_format);
 	g_paint_directly = surface_format.dwRGBBitCount == 16 || surface_format.dwRGBBitCount == 15;
+}
+
+VA(0x008d2580, 0x3df)
+int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR command_line, int show_command)
+{
+	HRESULT result; // Dead in retail (never read)
+
+	timeBeginPeriod(1);
+	g_instance = instance;
+	g_show_command = show_command;
+	if (!create_mutex())
+		return 0;
+	if (g_windows_game == 0)
+		return 0;
+	g_windows_game->create_arguments_map(command_line);
+	read_product_version();
+	g_windows_game->create_window();
+	if (g_main_window == 0)
+		return 0;
+#ifdef _DEBUG
+	// The debug build lists the arguments of the command line. The texts are ours.
+	{
+		t_game_application::t_argument_map const&          arguments = t_game_application::get().get_command_line_arguments_map();
+		t_game_application::t_argument_map::const_iterator argument;
+
+		for (argument = arguments.begin(); argument != arguments.end(); ++argument)
+		{
+			if (argument->second.size() > 0)
+				DEBUG_MESSAGE(format_string("%s = %s\n", argument->first.c_str(), argument->second.c_str()).c_str());
+			else
+				DEBUG_MESSAGE(format_string("%s\n", argument->first.c_str()).c_str());
+		}
+	}
+#endif
+	result = DirectDrawCreateEx(0, reinterpret_cast<void**>(&g_direct_draw), IID_IDirectDraw7, 0);
+	if (g_direct_draw != 0)
+	{
+		g_direct_draw->SetCooperativeLevel(g_main_window, DDSCL_NORMAL);
+		g_full_screen = false;
+	}
+	create_surfaces();
+	set_pixel_masks(g_direct_draw, g_primary_surface);
+	g_direct_paint_buffer.reset(new t_direct_surface_16(k_paint_buffer_width, k_paint_buffer_height, g_direct_draw,
+	                                                    g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask));
+	g_paint_buffer = new t_dib_section<unsigned short>(k_paint_buffer_width, k_paint_buffer_height, g_red_16_bit_mask,
+	                                                   g_green_16_bit_mask, g_blue_16_bit_mask);
+	g_windows_game->run();
+	timeEndPeriod(1);
+	return 0;
 }
 
 VA(0x008d2e20, 0x59)
@@ -1449,9 +1444,9 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 }
 
 // Dead in retail (never called): the game leaves by t_game_application::exit. Gives back the
-// surfaces, DirectDraw and COM. The debug build of 2002 took the window out of the full screen
-// first, with SetWindowLong(g_main_window, GWL_EXSTYLE, 0) as in set_resolution, and had no
-// CoUninitialize: its CoInitializeEx still stood in CommSession.
+// surfaces, DirectDraw and COM. The debug build took the window out of the full screen first, with
+// SetWindowLong(g_main_window, GWL_EXSTYLE, 0) as in set_resolution, and had no CoUninitialize: its
+// CoInitializeEx still stood in CommSession.
 //
 // Evidence: with that line and without CoUninitialize it has the size and the six calls of the
 // debug build at the same distances. In Complete the line is gone: LINK orders the imports by who

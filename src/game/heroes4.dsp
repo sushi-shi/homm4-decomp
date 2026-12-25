@@ -1823,7 +1823,7 @@ SOURCE=.\network_peer.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\network_session.cpp
+SOURCE=.\new_class_dialog.cpp
 # End Source File
 # Begin Source File
 

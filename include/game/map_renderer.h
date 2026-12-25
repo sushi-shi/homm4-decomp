@@ -124,8 +124,8 @@ public:
 	void                            move_view(t_screen_point const& pos);
 	void                            move_view(t_screen_point const& pos, t_screen_point const& size);
 	void                            refresh();
-	void                            set_team_view(int team);
 	void                            set_num_levels(int level_count);
+	void                            set_team_view(int team);
 	void                            set_view_grid(bool view_grid);
 	void                            set_view_level(int level);
 	void                            set_view_passability(bool view_passability);

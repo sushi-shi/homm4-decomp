@@ -10,6 +10,8 @@
 
 #include <iostream>
 
+// Retail bug: it counts one shot, also for a creature that shoots twice (the gargantuan), where
+// project_ranged_damage, which weighs the shot at a single target, counts all.
 VA(0x005e7050, 0x12e)
 void t_combat_ai_ranged_area_action::weigh_action(t_combat_ai const& ai)
 {

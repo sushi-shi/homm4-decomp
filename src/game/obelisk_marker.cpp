@@ -55,7 +55,7 @@ bool t_obelisk_marker::write(std::streambuf& stream) const
 	put<unsigned short>(stream, 0);
 	put<long>(stream, m_position.row);
 	put<long>(stream, m_position.column);
-	put<char>(stream, m_position.level);
+	put<unsigned char>(stream, m_position.level);
 	put<unsigned short>(stream, m_radius);
 	return true;
 }

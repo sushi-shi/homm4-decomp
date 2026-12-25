@@ -420,7 +420,8 @@ void t_window::remove_regions(t_clip_list& list, t_screen_rect const& rect) cons
 		(*child)->remove_regions(list, visible_rect);
 }
 
-// What set_visible_regions would find, without a change to the window.
+// Dead in retail (never called): what set_visible_regions would find, without a
+// change to the window.
 void t_window::get_visible_regions(t_clip_list& list, t_window_clip_list& windows, t_screen_rect const& rect) const
 {
 	if (!m_is_visible)

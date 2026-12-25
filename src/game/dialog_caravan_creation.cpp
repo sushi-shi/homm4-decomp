@@ -620,9 +620,7 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 // Takes the places out of the lists that do not belong to the player any more.
 //
 // Evidence: not exact: our loop keeps a second pointer for the target of erase, the game takes it
-// from the iterator. The Mac has these statements in this order. With a result for each arm
-// (`next = i` or `next = i - 1`) and `i = next + 1` as the step 16 instructions differ, because the
-// result has a register of its own. None of the forms tried with one iterator comes near.
+// from the iterator. The Mac version has these statements in this order.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()
 {
@@ -1107,12 +1105,10 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Evidence: not exact. The original copies the destructor of the last text for several creatures;
-// that needs 152 of the budget and gets 151 here, with both compilers (17 to 57 tuples more in the
-// function would do). All calls stand where they stand in the debug build but for the argument of
-// m_buy_button->enable. The program 1.0 has the same calls without can_act(), and without it our
-// text makes them too, so what is missing came with that condition or after it. With an if and an
-// else that set a variable all calls are right, but the value is made in al, not in eax.
+// Evidence: not exact: the original copies the destructor of the last text for several creatures.
+// All calls stand where they stand in the debug build but for the argument of m_buy_button->enable.
+// The program 1.0 has the same calls without can_act(), so what is missing came with that condition
+// or after it.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

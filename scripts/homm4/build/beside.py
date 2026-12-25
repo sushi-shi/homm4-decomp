@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
+from homm4.build import vendor
 from homm4.compile import cc
 from homm4.core import coff, tables, tsv
 
@@ -347,9 +348,13 @@ class Beside:
         return Piece(rva, here, size, bool(whole and not equal), own, by_verdict[EQUAL], by_verdict[UNKNOWN], doubts, wrong)
 
     def measure(self) -> dict[str, list[int]]:
-        """section -> its bytes in the file, by verdict"""
-        result = {section.name: [section.stored, 0, 0] for section in self.theirs.sections}
+        """section -> its bytes in the file, by verdict, without those that are cut out of the original"""
+        cut = vendor.cut_out()
+        result = {section.name: [section.stored - sum(end - start for start, end in cut[section.name]), 0, 0]
+                  for section in self.theirs.sections}
         for piece in self.pieces():
+            if any(start <= piece.rva < end for ranges in cut.values() for start, end in ranges):
+                continue
             row = result[self.theirs.section_at(piece.rva).name]
             row[EQUAL] += piece.equal
             row[UNKNOWN] += piece.unknown

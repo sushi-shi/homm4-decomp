@@ -57,6 +57,20 @@ t_dialog_options_base::t_dialog_options_base(t_window* parent, t_cached_ptr<t_bi
 	create_scrollbars();
 }
 
+// Dead in retail (never called): every text of the dialog has a value beside it.
+//
+// Evidence: equal to the debug build in size and in all 17 calls.
+void t_dialog_options_base::create_text(char const* name, std::string text)
+{
+	t_screen_rect  rect;
+	t_text_window* window;
+
+	rect = m_bitmaps->find(name)->get_rect();
+	window = new t_text_window(get_font(rect.height()), rect, m_background, text, t_pixel_24(0, 0, 0));
+	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	window->set_justification(k_justify_left);
+}
+
 VA(0x006eba70, 0x369)
 t_text_window* t_dialog_options_base::create_text_with_value(char const* name, std::string text, int value)
 {

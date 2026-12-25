@@ -40,6 +40,15 @@ FLAGS = {".text": 0x60500020, ".rdata": 0x40400040, ".data": 0xC0400040, ".bss":
 WORD, SHORT = 0xC0300040, 0xC0200040
 
 
+def cut_out() -> dict[str, list[tuple[int, int]]]:
+    """Section -> the ranges of the executable that are stand-ins in ours: nothing there is recovered, so no figure may count them."""
+    found = defaultdict(list)
+    for row in tsv.read(STAND_INS):
+        if row["section"] not in (".bss", "common"):
+            found[row["section"]].append((int(row["start"], 16), int(row["end"], 16)))
+    return found
+
+
 def identity(compiler: tuple[int, int] | None) -> list[coff.Symbol]:
     return [coff.Symbol("@comp.id", compiler[0] << 16 | compiler[1], -1, 0, coff.STATIC)] if compiler else []
 
@@ -136,7 +145,7 @@ def stand_in(rows: list[dict[str, str]], imports: dict[str, str]) -> bytes:
             name = public_names()[rva][0]
         else:
             return None
-        return outside.setdefault(name, coff.Symbol(name, 0, 0, 0, coff.EXTERNAL)), 0
+        return outside.setdefault(rva, coff.Symbol(name, 0, 0, 0, coff.EXTERNAL)), 0
 
     for section, (name, start, end) in zip(sections, ranges):
         data, found = bytearray(section.data), []
@@ -166,7 +175,9 @@ def stand_in(rows: list[dict[str, str]], imports: dict[str, str]) -> bytes:
         for rva in sorted(public_names().keys() & range(start, end)):
             kind = coff.FUNCTION_TYPE if name == ".text" else 0
             symbols += [coff.Symbol(text, rva - start, number, kind, coff.EXTERNAL) for text in public_names()[rva]]
-    return coff.Coff(sections, [*identity(compiler(rows[0])), *anchors, *symbols, *commons.values(), *outside.values()]).write()
+    # LINK loads what the object needs in the order of these symbols: that of the hints and of the runtime in the original.
+    needed = [outside[rva] for rva in sorted(outside, key=lambda rva: image.dword(rva) if rva in slots else rva)]
+    return coff.Coff(sections, [*identity(compiler(rows[0])), *anchors, *symbols, *commons.values(), *needed]).write()
 
 
 def libraries(folder: Path) -> dict[str, int]:

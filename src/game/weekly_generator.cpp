@@ -200,7 +200,7 @@ VA(0x008ccd20, 0x4d)
 bool t_weekly_generator::write(std::streambuf& stream) const
 {
 	t_owned_scriptable_adv_object::write(stream);
-	put<char>(stream, m_days_left);
+	put<unsigned char>(stream, m_days_left);
 	return true;
 }
 

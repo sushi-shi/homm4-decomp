@@ -8,7 +8,7 @@
 #include "handler.h"
 #include "idle_processor.h"
 
-class t_timed_callback : public t_idle_processor
+class t_timed_callback : private t_idle_processor
 {
 public:
 	t_timed_callback();

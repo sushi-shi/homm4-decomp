@@ -11,7 +11,7 @@
 DATA(0x009977c0)
 char const t_resource_traits<t_transition_set_array>::prefix[] = "transition";
 DATA(0x009977cc)
-char const t_resource_traits<t_transition_set_array>::extension[] = "spd";
+char const t_resource_traits<t_transition_set_array>::extension[] = "psd";
 
 DATA(0x009977d0)
 int const t_transition_mask::k_offsets[][64] = {

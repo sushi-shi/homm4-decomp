@@ -152,7 +152,7 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 		description.pBufferData = reinterpret_cast<BYTE*>(buffer.get());
 		if (g_network_log_enabled)
 		{
-			g_network_send_log << format_string("Sending unfragmented message *%d*: (%d)-%d\n", get_time() / 100, player_id,
+			g_network_send_log << format_string("Sending unfragmented message *%d*: (%d) - %d\n", get_time() / 100, player_id,
 			                                    description.dwBufferSize).c_str();
 			g_network_send_log.flush();
 		}

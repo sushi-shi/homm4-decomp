@@ -139,6 +139,7 @@ public:
 	virtual t_combat_object_type get_object_type() const;
 
 protected:
+	virtual bool read(t_combat_reader& reader);
 	virtual bool write(t_combat_writer& writer) const;
 };
 

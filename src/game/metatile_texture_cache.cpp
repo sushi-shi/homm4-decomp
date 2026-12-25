@@ -167,9 +167,9 @@ namespace
 		DATA(0x00abfad0) static t_texture_file_cache cobblestone_1("road.cobblestone.1");
 		DATA(0x00abfac0) static t_texture_file_cache cobblestone_2("road.cobblestone.2");
 
-		DATA(0x0098c91c) static t_texture_cache const* const gravel_caches[] = { &gravel_1, &gravel_2 };
-		DATA(0x0098c924) static t_texture_cache const* const dirt_caches[] = { &dirt_1, &dirt_2 };
-		DATA(0x0098c92c) static t_texture_cache const* const cobblestone_caches[] = { &cobblestone_1, &cobblestone_2 };
+		DATA(0x0098ca4c) static t_texture_cache const* const gravel_caches[] = { &gravel_1, &gravel_2 };
+		DATA(0x0098ca54) static t_texture_cache const* const dirt_caches[] = { &dirt_1, &dirt_2 };
+		DATA(0x0098ca5c) static t_texture_cache const* const cobblestone_caches[] = { &cobblestone_1, &cobblestone_2 };
 
 		DATA(0x0098ca68)
 		static t_texture_info const road_info[k_road_type_count - 1] = {

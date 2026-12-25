@@ -265,15 +265,15 @@ void t_combat_actor::set_color(int hue, int hue_amount, int saturation, int brig
 	m_hue = hue;
 	m_hue_delta = hue_amount;
 	m_brightness = brightness;
+	if (hue_amount == 0 && brightness == 256 && saturation == 256)
+	{
+		m_saturation = saturation;
+		m_adjusted_frame.reset();
+		return;
+	}
 	if (hue_amount == 0 && brightness == 256)
 	{
-		if (saturation == 256)
-		{
-			m_saturation = saturation;
-			m_adjusted_frame.reset();
-		}
-		else
-			set_saturation(saturation);
+		set_saturation(saturation);
 		return;
 	}
 	m_saturation = saturation;
@@ -297,7 +297,7 @@ void t_combat_actor::set_saturation(int saturation)
 		return;
 	}
 	m_saturation = saturation;
-	if (saturation == 256)
+	if (m_saturation == 256)
 	{
 		m_adjusted_frame.reset();
 		return;

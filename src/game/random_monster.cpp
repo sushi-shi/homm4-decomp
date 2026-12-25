@@ -108,7 +108,7 @@ bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_han
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 3 && get<bool>(stream))
+	if (version >= 3 && get<char>(stream))
 	{
 		m_patrol_type = static_cast<t_patrol_type>(get<char>(stream) + 1);
 		m_patrol_radius = get<char>(stream);

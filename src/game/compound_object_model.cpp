@@ -4,7 +4,6 @@
 
 #include "battlefield_size.h"
 #include "bitmap_group.h"
-#include "bitmap_group_24.h"
 #include "bitmap_layer.h"
 #include "rational.h"
 #include "scale_bitmap.h"

@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-get_brush_terrain_bit(t_terrain_type)	f7854ee5521c	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
-get_terrain_bit(t_terrain_type)	d773ec3ee5ae	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
-get_terrain_flags(t_battlefield &, const t_map_point_2d &, const t_combat_footprint &, const t_combat_creature *)	9471134da45c	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
-t_combat_terrain_map::refresh(const t_combat_creature *)	e38a1923a946	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
-t_combat_terrain_map::refresh(const t_map_rect_2d &, const t_combat_creature *)	a6e944e98894	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
-t_combat_terrain_map::set_points(const t_map_rect_2d &, const t_combat_creature *)	4dae0bcaf444	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
-t_combat_terrain_map::t_combat_terrain_map(int, t_battlefield &)	11aee51dbe9e	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
-t_terrain_bit_cost_array::compute(const t_combat_creature &)	2ea09192a035	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
+get_brush_terrain_bit(t_terrain_type)	f7854ee5521c	equal to 2002
+get_terrain_bit(t_terrain_type)	d773ec3ee5ae	equal to 2002
+get_terrain_flags(t_battlefield &, const t_map_point_2d &, const t_combat_footprint &, const t_combat_creature *)	621f3729d8d7	equal to 2002
+t_combat_terrain_map::refresh(const t_combat_creature *)	e38a1923a946	equal to 2002
+t_combat_terrain_map::refresh(const t_map_rect_2d &, const t_combat_creature *)	a6e944e98894	equal to 2002
+t_combat_terrain_map::set_points(const t_map_rect_2d &, const t_combat_creature *)	4dae0bcaf444	equal to 2002
+t_combat_terrain_map::t_combat_terrain_map(int, t_battlefield &)	11aee51dbe9e	equal to 2002
+t_terrain_bit_cost_array::compute(const t_combat_creature &)	2ea09192a035	equal to 2002

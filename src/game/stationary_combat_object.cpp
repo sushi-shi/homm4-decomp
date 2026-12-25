@@ -318,3 +318,13 @@ void t_stationary_combat_object::place_during_read(t_battlefield& battlefield)
 	else
 		battlefield.place_object(this, get_position());
 }
+
+// Folded with other empty functions.
+//
+// Evidence: the function stands in the debug map of 2002, last in the file, and in the table of the Mac program. Its three calls
+// there are a comparison of a counted pointer with 0, an assertion and the check of the stack. That it is m_segment is our reading:
+// m_compound_object is 0 for an object that stands alone.
+void t_stationary_combat_object::on_placed()
+{
+	assert(m_segment != 0);
+}

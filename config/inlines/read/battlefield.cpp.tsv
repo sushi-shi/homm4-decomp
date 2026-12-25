@@ -94,6 +94,7 @@ t_battlefield::get_area_range_target(t_combat_creature *, t_map_point_2d &, int)
 t_battlefield::get_area_targets(const t_map_point_2d &, const t_combat_creature &) const	f071a60cab7c	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_area_targets(const t_map_point_2d &, int, bool) const	4c133e45dec8	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_army(bool) const	bd559686296d	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_attack_angle(t_screen_point, t_attackable_object *, t_attack_angle &) const	16026188e5ca	open: 2002 has one constructor and 11 bytes more
 t_battlefield::get_attack_angles(const t_combat_creature &, const t_attackable_object &, t_attack_angle_list &) const	7fe68d33dbc1	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_blocked_cursor() const	3f142237b3bf	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_combat_window() const	9749219c3982	end_combat: creature outside of the loops, armies and players as locals
@@ -169,7 +170,6 @@ t_battlefield::sanctuary_ended(bool)	a014eda5e671	end_combat: creature outside o
 t_battlefield::select(t_combat_creature &, bool)	601ebffde344	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::select_next_creature(bool)	b438d3346935	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::select_target(t_combat_creature *)	857d91d1592d	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::select_targets(const t_combat_creature_list &)	bbdb95411b5b	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::select_targets(const t_map_point_2d &, const t_combat_creature &)	25d040d1273c	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_combat_window(t_combat_window *)	6aa24b2bac5b	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_creature_drawing_order(t_combat_creature &)	d5aab3900427	end_combat: creature outside of the loops, armies and players as locals
@@ -203,3 +203,88 @@ t_combat_creature::get_spell_animation() const	827fe85f1838	end_combat: creature
 t_combat_creature::set_spell_animation(t_counted_ptr<t_spell_effect_window>)	cc9b0ae6e3df	end_combat: creature outside of the loops, armies and players as locals
 touches_gate(t_battlefield &, const t_map_point_2d &, const t_combat_footprint &)	1b673ed38f14	end_combat: creature outside of the loops, armies and players as locals
 write_vertex_map(std::streambuf &, const t_isometric_vertex_map<t_battlefield_cell_vertex> &)	1d11613ca8a6	end_combat: creature outside of the loops, armies and players as locals
+-::t_delayed_spell_animation::operator()(t_window *)	4835729b9fe8	`= 0` for both handlers as in 2002
+find_castle_row(const t_combat_castle &, const std::vector<t_cached_ptr<t_compound_object_model> > &)	c419936ab6e6	asserts and locals as in 2002; `int result = 0` first would be 2002's, but costs initialize_map
+get_castle(const t_town *)	46e492d9a98c	2002 has one function for the town (24 calls), Complete splits off get_castle(level, type); 4 places inside not explained
+get_direction(const t_combat_object_base &, t_map_point_2d, const t_combat_object_base &, t_map_point_2d)	11fe83290ae1	size and offset reused as in 2002
+get_next_waypoint_index(const t_combat_path &, int)	e2d395fa1a29	reference to the point and assert(false) at the end as in 2002
+read_cell_map(std::streambuf &, t_isometric_map<t_battlefield_cell> &, int)	78b3a24422ea	the version field is Complete's; cell and count as in 2002
+t_battlefield::add_damage_text(const t_combat_creature &, int, int)	2ae6dfd7dcb6	open: 2002 has one int local = 0 more (+7); text handling equal
+t_battlefield::add_threat(t_combat_creature *)	3ae8ac21e98e	open: 2 bytes in front of the first loop, otherwise equal
+t_battlefield::begin_action(bool)	027d904c4ac4	Complete's own: m_action_is_announced = false
+t_battlefield::begin_area_effect_attack(t_combat_creature &, const t_map_point_3d &, bool)	4c34c865535e	open: 2 and 1 bytes at get_area_targets and add_attack; the rest equal
+t_battlefield::begin_attack(t_combat_creature &, bool)	a28dab9a266b	open: 2002 has two or three calls more; `returns` handling is Complete's
+t_battlefield::begin_melee_attack(t_combat_creature &, t_attackable_object &, bool, bool)	ba0e09695368	assert and flinch read; four calls more in Complete (two multi_attack branches); open: 9 bytes at get_direction
+t_battlefield::begin_melee_retaliation(bool)	7b948cc661cb	`returns` parameter is Complete's; the rest equal
+t_battlefield::begin_move(const t_map_point_2d &, t_handler_1<t_combat_creature &>)	eb17e08343eb	destination passed by reference in 2002, by value in Complete; the rest equal
+t_battlefield::begin_spell(const t_combat_creature *)	e490193e3933	remote casting is Complete's; open: 3 bytes at one handler
+t_battlefield::begin_spell(const t_combat_creature *, t_handler_1<t_combat_creature &>, t_handler_1<t_combat_creature &>, const t_combat_action_message &)	0af4d75e7cf1	asserts and handler members as in 2002
+t_battlefield::begin_spell(const t_map_point_2d &)	ecf0f6a7341e	remote casting is Complete's; 2002 also declares position first
+t_battlefield::can_retreat(bool, std::string *) const	5d1cb2440a66	another body in 2002 (no m_escape_data, texts put together here); read, not explained place by place
+t_battlefield::can_see(const t_combat_creature &, const t_combat_creature &) const	96a7ae728990	Complete's own test for the same creature
+t_battlefield::can_see_subcell(const t_combat_creature &, const t_map_point_2d &, t_ranged_result &) const	f12a1e5b9e96	equal but for Complete's extra argument
+t_battlefield::can_surrender(bool, std::string *) const	ddd0b637114b	another body in 2002 (no m_escape_data, texts put together here); read, not explained place by place
+t_battlefield::cancel_spell()	7374e66ef1cb	Complete's own: m_is_dialog_delay
+t_battlefield::check_resistance(const t_combat_creature &, t_combat_creature &, t_spell)	54e9d00f2cb9	2002 has 6 calls fewer: another version of the body, not explained place by place
+t_battlefield::choose_action()	ba1204650703	2002 has 10 calls fewer (no net_send_action_started, set_buttons, shading): another version, not explained place by place
+t_battlefield::choose_berserk_melee_action()	fad4c82aa115	reference to the angles and position++ as in 2002; 2002 has a global generator, m_random is Complete's
+t_battlefield::choose_berserk_ranged_action()	e5232c70a3fe	order of the locals, targets.size() twice and target as in 2002; generator is Complete's
+t_battlefield::clear()	4759bfac879c	Complete's own: m_shading_creature = 0 before the loop over the animations
+t_battlefield::creature_hit_test(const t_screen_point &) const	6632255e8530	open: 2002 has one int local = 0 more (+7)
+t_battlefield::defend()	6bc593a8bb58	Complete's own: m_action_is_announced = false
+t_battlefield::end_combat()	a623a9572a5b	2002 has 10 calls fewer: another version of the body (no m_escape_data); mostly 3 bytes for our larger frame, not explained place by place
+t_battlefield::end_melee_attack(int, bool)	62391921c0f4	locals of 2002; `returns` and bound arguments are Complete's
+t_battlefield::end_strike_and_return(t_combat_creature &, t_direction)	7bea03073433	2002 has 4 calls (get_current_direction, one setter, update_state); Complete's body turns the creature itself
+t_battlefield::find_summoned_creature(t_spell, t_creature_type, bool)	87d470c6aa1d	2002 has one call less at the end and 34 bytes less in the loop: another version, not explained place by place
+t_battlefield::get_berserk_targets(const t_combat_creature &, t_combat_creature_list &) const	3e679e6bbae1	nested if and the int local as in 2002
+t_battlefield::get_breath_targets(const t_combat_creature &, const t_attackable_object &, const t_map_point_2d &, const t_map_point_2d &, bool) const	f17bf92c7ee1	limit as (… + 18) * 8 like 2002; the inner tests for fire resistance and sanctuary are Complete's
+t_battlefield::get_castle_wall_bonus() const	b1d7690ffc81	`int level` as in 2002
+t_battlefield::get_melee_cursor(t_screen_point, t_attackable_object *, std::string &)	e0d30801c99b	assert(angle.angle >= 0) as in 2002; `% k_melee_cursor_count` of 2002 is not exact here; open: one cdecl call
+t_battlefield::get_new_cursor(t_screen_point)	a54b60b2ac65	2002 has 5 calls fewer (no is_network_game, no select_target); the rest equal but for 1 byte twice
+t_battlefield::get_placement_points(const t_map_point_2d &, t_combat_creature &, int)	12f32d152ff1	equal but for 1 byte at the destructor of the point list
+t_battlefield::get_range_factor(const t_combat_creature &, const t_combat_creature &) const	09092dd7e062	`int factor` as in 2002; the extra argument is Complete's
+t_battlefield::get_ranged_target(const t_combat_creature &, const t_combat_creature &) const	289215b53daa	equal but for Complete's extra argument
+t_battlefield::get_ranged_target(const t_combat_creature &, const t_map_point_2d &, t_ranged_result &, bool, const t_combat_creature *) const	b1f9164c42f8	open: one int local = 0; the last argument is Complete's
+t_battlefield::initialize_cell_map(const t_battlefield_terrain_map &)	654c58679d28	two iterators, start and position, and the level_map point as in 2002
+t_battlefield::is_computer_controlled(bool) const	f7b5d3dcaa6e	Complete's own: m_lost_remote_player
+t_battlefield::is_remote_controlled(const t_combat_creature &) const	b27ac933aa1a	Complete's own: m_lost_remote_player
+t_battlefield::left_button_down(const t_screen_point &)	1feb03bdc0a3	Complete's own: m_is_dialog_delay
+t_battlefield::left_click(const t_screen_point &)	b69dbea3fcba	Complete's own: m_is_dialog_delay; the rest equal
+t_battlefield::lost_remote_player(bool)	6a230afcd020	Complete's own: m_lost_remote_player
+t_battlefield::missile_impact(t_combat_creature &, t_direction, t_counted_ptr<t_combat_creature>, bool, t_combat_action_message)	b903651af17e	2002 calls set_current_direction without the test before it; test is Complete's
+t_battlefield::missile_strike(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_missile_strike_data)	a7802257d848	2002 has 17 calls fewer: another version of the body (catapult models, area effect), not explained place by place
+t_battlefield::move_to_attack(t_abstract_combat_object *, const t_map_point_2d &, bool)	698d586d8751	`returns` parameter is Complete's; the rest equal
+t_battlefield::multi_attack(t_combat_creature &, t_attackable_object &, bool, const t_combat_action_message &, bool)	cbf6bf65af0d	2002 has 4 calls fewer (no get_attack_range, no second get_multi_attack_targets): another version, not explained place by place
+t_battlefield::open_spellbook(t_window *)	bb9aa5e86a2f	2002 has 6 calls fewer (no get_context, get_adventure_frame, hide_movement_shading); frame below 128 bytes there; the rest equal
+t_battlefield::place_castle(const t_combat_castle &, const std::vector<t_combat_object_model_cache> &, t_town_type)	cc28a9a90837	open: 2002 has an int local = 0 before the test for the gate; gate made from the town in 2002; extra ctor argument is Complete's
+t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object>, const t_map_point_3d &)	5fa4ed0de19d	asserts get_position() == position and get_list_position() == 0 as in 2002 (operator== of t_map_point_3d is first emitted here)
+t_battlefield::place_obstacle(const t_combat_object_model_cache &, const t_map_point_2d &)	d4367d0e83a0	equal but for Complete's extra constructor argument
+t_battlefield::raw_cell_hit_test(const t_point_2d<t_rational<int> > &, t_map_point_2d &) const	4420c5726e3c	2002 flips is_left behind the distance; not exact here, stays
+t_battlefield::read(std::streambuf &, t_combat_context *)	5c1d9c7bc888	assert(m_animation_count == 0) as in 2002; t_combat_reader and most versions are Complete's
+t_battlefield::right_click(const t_screen_point &)	ee1a2a9e73ea	2002 has 6 calls fewer (no is_network_game, no shading test): another version of the body, not explained place by place
+t_battlefield::select_next_creature()	7b6bd6008189	creature = 0 and the asserts on m_delayed_actions/m_attacks.empty() as in 2002; open: 8 bytes before the first
+t_battlefield::select_targets(const t_combat_creature_list &)	9d4871049684	nested ifs, `current = position; position++` and target++ as in 2002; before: end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::set_acting(t_combat_creature *)	1f7b2e8ec854	asserts of 2002; hide_movement_shading and the last loops are Complete's; 2002 has one member call after choose_action
+t_battlefield::set_auto_combat(bool, bool)	dd5dc0e2b50e	another body in 2002 (14 calls against 7), not explained place by place
+t_battlefield::set_buttons()	3a2a017a291e	four places with other calls in 2002 (is_local, is_open); another version of the body, not explained place by place
+t_battlefield::set_current_action(t_combat_actor &, t_combat_actor_action_id, int)	d6fb7bb50d2c	assert(m_animation_count == 0) as in 2002, offset proves the member
+t_battlefield::set_current_direction(t_combat_actor &, t_direction)	cdecbfa524eb	assert(m_animation_count == 0) as in 2002
+t_battlefield::set_current_direction_and_action(t_combat_actor &, t_direction, t_combat_actor_action_id, int)	17d6e8d2a263	asserts of 2002; both parts through the two setters
+t_battlefield::set_cursor_frame(const t_map_point_2d &, t_bitmap_cursor &) const	a113fe7baa0e	another body in 2002 (17 calls against 6), not explained place by place
+t_battlefield::set_drawing_order(t_abstract_combat_object &)	3c3edda42506	2002 has place-- / place++ in the two loops; not exact here, Complete's own form stays
+t_battlefield::set_influences()	06fa6c05c26e	creatures_begin()/creatures_end() and position++ as in 2002
+t_battlefield::set_preset_passability_maps(const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &)	5b2db3cc9e36	locals and asserts read; 2002 has an older switch and t_combat_window* as a local, whole arms differ
+t_battlefield::show_multi_attack_targets(t_combat_creature &, t_attackable_object &, const t_screen_point &, bool)	df9d0d6eee05	order of the locals as in 2002; the range arguments are Complete's
+t_battlefield::stamp(t_abstract_combat_object *, const t_combat_footprint &, const t_map_point_2d &)	c3bc5f496fab	open: 2002 has one int local = 0 (+7), otherwise equal
+t_battlefield::start_animation(t_combat_creature &, t_spell, t_handler_1<t_window *>, const t_combat_action_message &)	c37028f696ce	Complete copies the handler before calling it; the rest equal
+t_battlefield::start_damage_spell(t_counted_ptr<t_combat_creature>, t_combat_creature &, int, t_spell, const t_combat_action_message &)	6fee8d12908e	2002 has one member call with an argument in front of apply_damage and a larger frame; unknown which
+t_battlefield::start_pre_action_animation(t_combat_creature &, t_spell, const t_combat_action_message &)	c938b06abf6a	assert and message as in 2002
+t_battlefield::unstamp(t_abstract_combat_object *, const t_combat_footprint &, const t_map_point_2d &)	28fbfd49ac62	open: 2002 has one int local = 0 (+7), otherwise equal; m_map.is_valid(cell) taken over
+t_battlefield::update_state()	99cd9f569821	switch arms and nested tests as in 2002; 4 bytes left at the end
+t_battlefield::use_town_gate()	98c9c444ed4f	open: 2002 has one iterator constructor fewer; the rest equal
+t_battlefield::wait_action()	8084cece30f5	Complete's own: m_action_is_announced = false
+t_battlefield::write(std::streambuf &) const	6caf4964945b	asserts on m_animation_count and m_state as in 2002; objects not yet saved are Complete's
+t_battlefield::~t_battlefield()	99586e28834c	Complete has five members with destructors more; clear() as in 2002
+write_cell_map(std::streambuf &, const t_isometric_map<t_battlefield_cell> &)	c3071f5d69bb	the version field is Complete's; cell and count as in 2002
+t_battlefield::check_ranged_retaliation(t_combat_creature *, t_combat_creature *)	a88dc46ce880	assert(victim != 0) as in 2002; 2002 asks has_ability(k_ability_area_effect), has_area_effect_attack is Complete's; open: one int local (+7)
+t_battlefield::end_ranged_attack(int)	19619817d899	assert of the area ability before add_action as in 2002 (there has_ability(k_ability_area_effect), has_area_effect_attack is Complete's); the rest equal

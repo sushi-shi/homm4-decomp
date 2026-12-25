@@ -444,14 +444,15 @@ t_counted_ptr<t_high_scores> read_high_scores_file()
 {
 	std::filebuf                 file;
 	std::string                  message; // Dead in retail (never used)
-	bool                         was_read = false; // Dead in retail (never read)
+	bool                         success = false;
 	t_counted_ptr<t_high_scores> result = new t_high_scores;
 
-	if (file.open(get_file_name().c_str(), std::ios_base::in | std::ios_base::binary) != 0)
+	success = file.open(get_file_name().c_str(), std::ios_base::in | std::ios_base::binary) != 0;
+	if (success)
 	{
 		t_inflate_filter stream(file);
 
-		was_read = result->read(stream);
+		success = result->read(stream);
 	}
 	return result;
 }

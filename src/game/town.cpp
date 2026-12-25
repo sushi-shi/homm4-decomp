@@ -1081,10 +1081,9 @@ std::string t_town::get_requirements_text(t_town_building building) const
 {
 	std::string result;
 	bool        found = false;
-	t_requires* requires = k_requirements[m_type][building];
 
-	if (requires != 0)
-		result = requires->get_text(this, found, building);
+	if (k_requirements[m_type][building] != 0)
+		result = k_requirements[m_type][building]->get_text(this, found, building);
 	if (result.empty())
 		result = k_all_requirements_met;
 	else if (found)
@@ -1132,39 +1131,36 @@ void t_town::set_terrain()
 	if (found)
 		position += point;
 
-	t_abstract_tile const& tile = m_map->get_tile(position);
+	t_abstract_tile const* tile = &m_map->get_tile(position);
 
-	m_terrain = tile.get_terrain();
+	m_terrain = tile->get_terrain();
 	if (m_terrain >= k_terrain_grass && m_terrain <= k_terrain_subterranean)
 		return;
 
-	t_level_map_point_2d corner = get_position();
 	t_map_point_2d       delta;
+	t_level_map_point_2d corner = get_position();
+	t_level_map_point_2d cell;
 	int                  best_distance = 1000;
 
 	for (delta.row = 0; delta.row < size.row; delta.row++)
 	{
 		for (delta.column = 0; delta.column < size.column; delta.column++)
 		{
-			t_level_map_point_2d cell = corner + delta;
-
+			cell = corner + delta;
 			if (!m_map->is_valid(cell))
 				continue;
 
-			t_abstract_tile const& tile = m_map->get_tile(cell);
-
-			if (tile.get_terrain() < k_terrain_grass || tile.get_terrain() > k_terrain_subterranean)
+			tile = &m_map->get_tile(cell);
+			if (tile->get_terrain() < k_terrain_grass || tile->get_terrain() > k_terrain_subterranean)
 				continue;
 
-			int column = position.column - cell.column;
-			int row = position.row - cell.row;
-			int distance = row * row + column * column;
+			int distance = (position.row - cell.row) * (position.row - cell.row)
+			               + (position.column - cell.column) * (position.column - cell.column);
 
-			if (distance <= best_distance)
-			{
-				m_terrain = tile.get_terrain();
-				best_distance = distance;
-			}
+			if (distance > best_distance)
+				continue;
+			m_terrain = tile->get_terrain();
+			best_distance = distance;
 		}
 	}
 }
@@ -1623,9 +1619,7 @@ void t_town::army_visits_town(t_army* army, t_adventure_frame* frame, bool scrip
 {
 	army->visit_town(this);
 	execute_script(k_town_event_visited, army);
-	if (get_map()->is_game_over())
-		return;
-	if (script_only)
+	if (get_map()->is_game_over() || script_only)
 		return;
 	if (army->get_owner() == 0)
 		return;
@@ -2081,7 +2075,10 @@ void t_town::preprocess_new_day()
 		{
 			if (!has(building))
 				continue;
-			m_population[building - k_building_dwelling_1] += get_growth(building) / 7;
+
+			int growth = get_growth(building) / 7;
+
+			m_population[building - k_building_dwelling_1] += growth;
 		}
 		if (has(k_building_treasury))
 		{
@@ -2089,9 +2086,10 @@ void t_town::preprocess_new_day()
 
 			gold = get_owner()->get_fractional_funds()[k_gold] + (gold << 8);
 
-			double income = gold * k_daily_interest;
+			float income = gold * k_daily_interest;
 
-			m_treasury_income = income + 0.5;
+			income += 0.5;
+			m_treasury_income = income;
 		}
 	}
 }
@@ -2115,54 +2113,55 @@ void t_town::neutral_growth()
 		if (!can_add(creature))
 			continue;
 
-		long& population = m_population[building - k_building_dwelling_1];
-		int  amount = (population * 2 / k_population_scale - get_creature_count(*this, creature)) / 3;
+		int count = get_creature_count(*this, creature);
+		int amount = (m_population[building - k_building_dwelling_1] * 2 / k_population_scale - count) / 3;
+
+		if (amount <= 0)
+			continue;
+		add(creature, amount, -1);
+		m_population[building - k_building_dwelling_1] -= amount * k_population_scale;
+	}
+	if (has(k_building_creature_portal))
+	{
+		std::vector<t_creature_type> const& types = get_portal_creature_types();
+
+		if (!can_add(m_portal_creature) || m_map->get_day() % 10 == 0)
+		{
+			int count = 0;
+			int i;
+
+			i = types.size();
+			while (i--)
+			{
+				if (can_add(types[i]))
+					count++;
+			}
+			if (count == 0)
+				return;
+			count = random(count);
+			i = types.size();
+			while (i--)
+			{
+				if (can_add(types[i]) && --count < 0)
+				{
+					m_portal_creature = types[i];
+					break;
+				}
+			}
+		}
+		if (!can_add(m_portal_creature))
+			return;
+
+		t_creature_traits const& traits = get_traits(m_portal_creature);
+		int                      count = get_creature_count(*this, m_portal_creature);
+		int                      available = m_portal_experience / traits.experience;
+		int                      amount = (available * 2 - count) / 3;
 
 		if (amount > 0)
 		{
-			add(creature, amount, -1);
-			population -= amount * k_population_scale;
+			m_portal_experience -= amount * traits.experience;
+			add(m_portal_creature, amount, -1);
 		}
-	}
-	if (!has(k_building_creature_portal))
-		return;
-
-	std::vector<t_creature_type> const& types = get_portal_creature_types();
-
-	if (!can_add(m_portal_creature) || m_map->get_day() % 10 == 0)
-	{
-		int count = 0;
-		int i;
-
-		i = types.size();
-		while (i--)
-		{
-			if (can_add(types[i]))
-				count++;
-		}
-		if (count == 0)
-			return;
-		count = random(count);
-		i = types.size();
-		while (i--)
-		{
-			if (can_add(types[i]) && --count < 0)
-			{
-				m_portal_creature = types[i];
-				break;
-			}
-		}
-	}
-	if (!can_add(m_portal_creature))
-		return;
-
-	t_creature_traits const& traits = get_traits(m_portal_creature);
-	int                      amount = (m_portal_experience / traits.experience * 2 - get_creature_count(*this, m_portal_creature)) / 3;
-
-	if (amount > 0)
-	{
-		m_portal_experience -= amount * traits.experience;
-		add(m_portal_creature, amount, -1);
 	}
 }
 
@@ -2173,8 +2172,11 @@ static int get_creature_count(t_creature_array const& army, t_creature_type type
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (army[i].get_number() != 0 && army[i].get_creature_type() == type)
-			result += army[i].get_number();
+		if (army[i].get_number() == 0)
+			continue;
+		if (army[i].get_creature_type() != type)
+			continue;
+		result += army[i].get_number();
 	}
 	return result;
 }
@@ -2764,16 +2766,18 @@ void t_town::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 VA(0x0089b780, 0x162)
 void t_town::update_spells()
 {
-	bool            has_library[k_town_type_count];
-	int             level;
-	int             i;
-	t_town_building building;
+	bool has_library[k_town_type_count];
+	int  level;
+	int  i;
 
-	if (m_type == k_town_might || m_temp_read_from_map_data.get() != 0)
+	if (m_type == k_town_might)
 		return;
+	if (m_temp_read_from_map_data.get() != 0)
+		return;
+	assert(!m_spells.empty());
 	for (level = k_max_spell_level; level > 0; level--)
 	{
-		if (has(enum_add(k_building_mage_guild_1, level - 1)))
+		if (has(static_cast<t_town_building>(k_building_mage_guild_1 + level - 1)))
 			break;
 	}
 	if (level == 0)
@@ -2784,14 +2788,16 @@ void t_town::update_spells()
 	has_library[m_type] = true;
 	for (i = 0; i < 2; i++)
 	{
-		building = enum_add(k_building_library_1, i);
-		if (has(building))
-			has_library[get_library_type(building)] = true;
+		if (has(static_cast<t_town_building>(k_building_library_1 + i)))
+			has_library[get_library_type(static_cast<t_town_building>(k_building_library_1 + i))] = true;
 	}
 	for (i = 0; i < m_spells.size(); i++)
 	{
-		if (get_spell_level(m_spells[i].spell) <= level && has_library[get_spell_alignment(m_spells[i].spell)])
-			m_spells[i].is_available = true;
+		if (get_spell_level(m_spells[i].spell) > level)
+			continue;
+		if (!has_library[get_spell_alignment(m_spells[i].spell)])
+			continue;
+		m_spells[i].is_available = true;
 	}
 }
 
@@ -3053,15 +3059,17 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 VA(0x0089cb80, 0x287)
 void t_town::execute_script(t_town_scriptable_event event, t_army* army)
 {
-	if (!m_built_in_events[event]->ownership_test(get_owner()))
+	t_counted_ptr<t_ownable_built_in_event>& built_in_event = m_built_in_events[event];
+
+	if (!built_in_event->ownership_test(get_owner()))
 		return;
 
 	t_adventure_frame* frame = get_adventure_frame();
 
-	m_built_in_events[event]->execute_effects(get_map()->get_current_player(), frame);
+	built_in_event->execute_effects(get_map()->get_current_player(), frame);
 	frame->update();
 
-	t_abstract_script_action const& script = m_built_in_events[event]->get_script();
+	t_abstract_script_action const& script = built_in_event->get_script();
 
 	script.execute(t_script_context_town(get_map(), this, this, army, army->get_owner(), &army->get_position(), this));
 	if (get_map()->is_game_over())
@@ -3072,7 +3080,7 @@ void t_town::execute_script(t_town_scriptable_event event, t_army* army)
 	if (t_abstract_script_action::pending_removal())
 	{
 		t_abstract_script_action::clear_removal();
-		m_built_in_events[event] = new t_ownable_built_in_event;
+		built_in_event = new t_ownable_built_in_event;
 	}
 	get_map()->process_continuous_events(frame);
 	if (get_map()->is_game_over())
@@ -3283,17 +3291,16 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 
 	if (type == k_path_search_destinations)
 	{
-		if (same_team(get_owner(), finder.get_army()->get_owner()))
-			return;
+		if (!same_team(get_owner(), finder.get_army()->get_owner()))
+		{
+			t_adventure_tile& tile = get_map()->get_adv_tile(point); // Dead in retail (never read): only get_map() is called
+			t_adv_map_point   position;
 
-		t_adventure_map* map = get_map(); // Dead in retail (never read): the game calls get_map() and drops the result
-		t_adv_map_point  position;
-
-		position.on_bridge = false;
-		if (!find_new_ship_position(position, false))
-			return;
-		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(),
-		            k_army_path_at_sea);
+			position.on_bridge = false;
+			if (find_new_ship_position(position, false))
+				finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(),
+				            k_army_path_at_sea);
+		}
 	}
 	else if (type == k_path_search_caravan)
 	{

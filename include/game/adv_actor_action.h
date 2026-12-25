@@ -4,6 +4,7 @@
 
 #include <string>
 
+// Evidence: the debug build of 2002 has none of the last three.
 enum t_adv_actor_action_id
 {
 	k_adv_actor_action_wait,

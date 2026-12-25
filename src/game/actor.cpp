@@ -87,7 +87,7 @@ void t_actor::draw_shadow_to(unsigned long time, t_screen_rect const& clip, t_ab
 	t_adv_actor_model const& model = get_model();
 
 	model.draw_shadow_to(m_action, m_direction, get_frame(time), clip - m_frame_offset, destination,
-	                           point + m_frame_offset, k_opaque_alpha);
+	                     point + m_frame_offset, k_opaque_alpha);
 }
 
 VA(0x0041aeb0, 0x72)
@@ -105,7 +105,7 @@ void t_actor::do_draw_to(unsigned long time, t_screen_rect const& clip, t_abstra
 	t_adv_actor_model const& model = get_model();
 
 	model.draw_to(m_action, m_direction, get_frame(time), clip - m_frame_offset, destination, point + m_frame_offset,
-	                    opacity);
+	              opacity);
 }
 
 VA(0x0041afd0, 0x67)
@@ -168,6 +168,7 @@ bool t_actor::do_needs_redrawing(unsigned long old_time, unsigned long new_time)
 	return get_frame(old_time) != get_frame(new_time);
 }
 
+// Only who waits moves by itself. The frames of the other actions come from set_frame.
 int t_actor::get_frame(unsigned long time) const
 {
 	if (m_action == k_adv_actor_action_wait)

@@ -1,8 +1,7 @@
 // A cell of the view of the adventure map, 32 pixels wide and high, with the
 // images that reach into it.
 //
-// Evidence: only what the readers of a cell need is described. The debug map has the names of
-// the functions and classes.
+// Evidence: the debug map has the names of the functions and of both classes.
 #ifndef ADVENTURE_MAP_VIEW_CELL_H
 #define ADVENTURE_MAP_VIEW_CELL_H
 

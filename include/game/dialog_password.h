@@ -24,7 +24,7 @@ public:
 		return m_password;
 	}
 
-	void close_with_result(int result);
+	void close_with_result(int result); // -1 when another player has given up
 
 private:
 	void cancel_clicked();

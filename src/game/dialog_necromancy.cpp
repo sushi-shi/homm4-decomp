@@ -63,7 +63,7 @@ void t_dialog_necromancy::open()
 	}
 
 	rect = m_bitmaps->find(name)->get_rect();
-	// The sign is missing here. It does no harm as long as the picture begins at 0, 0.
+	// The sign is missing here. It does no harm: both pictures with a resurrection begin at 0, 0.
 	if (m_healer != 0)
 		create_resurrection(rect.top_left());
 	if (m_necromancer != 0)

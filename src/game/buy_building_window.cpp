@@ -56,8 +56,8 @@ t_bitmap_group_cache* g_building_thumbnails[] =
 
 namespace
 {
-	// In the order of their importance: a button shows the last of its buildings
-	// that has the greatest one.
+	// In the order of their importance: a button shows the first of its buildings that has the
+	// greatest one, and of those that the town has the last.
 	enum t_button_state
 	{
 		k_state_none,
@@ -368,11 +368,11 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		window = new t_bitmap_layer_window(icon, icon_point, image);
 		switch (buttons[i].state)
 		{
-			case k_state_disabled:
-			case k_state_not_possible:
-			case k_state_too_expensive:
-				window = new t_bitmap_layer_window(cannot_build, -frame_point, image);
-				break;
+		case k_state_disabled:
+		case k_state_not_possible:
+		case k_state_too_expensive:
+			window = new t_bitmap_layer_window(cannot_build, -frame_point, image);
+			break;
 		}
 
 		t_bitmap_layer const* bar = bars[buttons[i].state - 1];
@@ -384,24 +384,24 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		text_window->set_center_vertical();
 		switch (buttons[i].state)
 		{
-			case k_state_built:
-				set_help(button, help, "gold_bar");
-				break;
-			case k_state_disabled:
-				set_help(button, help, "gray_bar");
-				break;
-			case k_state_not_possible:
-				set_help(button, help, "red_bar_x");
-				break;
-			case k_state_too_expensive:
-				set_help(button, help, "red_bar_$");
-				break;
-			case k_state_not_owner:
-				set_help(button, help, "red_bar_owner");
-				break;
-			default:
-				set_help(button, help, "green_bar");
-				break;
+		case k_state_built:
+			set_help(button, help, "gold_bar");
+			break;
+		case k_state_disabled:
+			set_help(button, help, "gray_bar");
+			break;
+		case k_state_not_possible:
+			set_help(button, help, "red_bar_x");
+			break;
+		case k_state_too_expensive:
+			set_help(button, help, "red_bar_$");
+			break;
+		case k_state_not_owner:
+			set_help(button, help, "red_bar_owner");
+			break;
+		default:
+			set_help(button, help, "green_bar");
+			break;
 		}
 		image->set_size_from_children();
 		button->set_released_image(image);

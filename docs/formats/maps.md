@@ -39,7 +39,7 @@ The choice of a position, `t_campaign_position_choice::read` 0x005AD6F0:
 | `bool` | whether there is a choice; if not, nothing follows |
 | text | the question |
 | `uint8` | number of positions |
-| 6 × | by color: `bool` whether it can be chosen; if so, `int32` portrait and, from 1, `bool` whether it has texts of its own; if so, biography and name |
+| 6 × | by color: `bool` whether it can be chosen; if so, `int32` portrait and, from 1, `bool` whether it has texts of its own; if so, name and biography |
 
 ## Header of a map
 
@@ -51,7 +51,7 @@ A packed map is a deflate stream. `read(streambuf &, t_map_header &, t_progress_
 | `uint16` | from 28: the addition to the game that the map needs |
 | `uint16` | size: rows, and columns |
 | `uint8` | levels |
-| `uint32` | goes to `t_adventure_map::initialize`; most probably the seed of the terrain's pictures |
+| `uint32` | the start of the random numbers that choose the terrain's pictures |
 | `uint8` n | players, 1 to 6 |
 | n × | `uint8` color, `bool` a human can play it, a byte that the game skips (0 for nearly all colors, also for those that only the computer plays), then `uint8` version 0 and a byte of bits: the alignments to choose from |
 | text | name |
@@ -62,10 +62,10 @@ A packed map is a deflate stream. `read(streambuf &, t_map_header &, t_progress_
 | n × `uint8` | bits: the colors of the team; each player is in exactly one |
 | `bool`, text | whether the map has its own text for defeat; if so, the text |
 | `bool`, text | the same for victory |
-| `bool` | from 25, else true: whether the player who has all towns wins |
+| `bool` | from 25, else true: the standard victory condition: the last player left or a team with all towns wins |
 | 2 × | from 24: `bool`; if set, the scene before or after the map |
 | text | from 27: what can be taken over to the next map |
-| `bool` | from 29: unknown; no reader of the header uses it |
+| `bool` | from 29: whether it is a map for several people; the list of maps shows another picture for it |
 
 At least one player must be open to humans. A scene is an `uint16` version 0, a text, the keyword of a picture and the
 keyword of a voice.
@@ -85,8 +85,8 @@ no longer lets through; they are left out here.
 | `bool`, set | the same for skills: `uint8` version, bits |
 | `bool`, set | the same for spells: `uint16` number, at most 188, bits |
 | 2 × | versions 21 to 23, which had no scenes in the header: `bool`; if set, the scene |
-| 2 × set | from 22: sets of artifacts, as above; the first are those that heroes of the map before give away |
-| 3 × | from 23: importance for the computer of artifacts, of spells and of a third kind: `uint16` version, `uint16` number, for each `uint16` which one, `uint8` importance |
+| 2 × set | from 22: sets of artifacts, as above: those that carry over from the maps before, and those that carry over to the next ones |
+| 3 × | from 23: importance for the computer of artifacts, of parchments by their spell and of scrolls by their spell: `uint16` version, `uint16` number, for each `uint16` which one, `uint8` importance, 1 high or 2 vital |
 | `int32` n | objects |
 | n × | object; see below |
 | | the cells, level by level and row by row; before version 26 in their form 3, from then on in form 4 |
@@ -96,6 +96,24 @@ What the obelisks of a color give, `t_obelisk_data::read_from_map`: `uint16` ver
 the usual one; `uint16` how many obelisks must be seen, 65535 for all; then, only if the list is not the usual one,
 `uint16` number and the rewards. A reward, `t_obelisk_reward::read_from_map` 0x007C7130: `uint16` version 0; the keyword
 `artifact` or `material`; then an artifact and an `uint32` number, or an `uint8` material and an `uint32` amount.
+
+The events and the scripts in them are described in [Scripts](scripts.md). An event of the map or of an object, each part of it
+in the order of the file:
+
+| Sort | Parts |
+|---|---|
+| built-in | `uint16` version 0, script, message, 7 × `int32` gifts, owners |
+| timed | version 0, script, message, gifts, text name, `uint16` first day, `uint16` interval or 0, players |
+| triggerable | version 0, script, message, gifts, text name; for an object the owners |
+| continuous | version 0, script, text name; for an object `bool` whether only in the owner's turn, and the owners |
+| placed | version 0 or 1, script, message, gifts, from 1 the players, text name of the places |
+
+Players and owners are two bytes of bits: the colors, with nobody as the seventh; and humans, computers. The game has no use for
+the names of timed and continuous events, which the campaign editor shows.
+
+A quest: texts for its name, the list of quests, the first visit and later ones; the script of a visit; `uint16` version and
+condition. A guard or a hut goes on with a text to ask, the script for the end, and for huts a text for later; in version 1 of
+a hut the last two are the other way round, and a guard of version 1 has no script for the end.
 
 An object, `read_objects` in the same unit:
 

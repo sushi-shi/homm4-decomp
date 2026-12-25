@@ -1,0 +1,11 @@
+/build/
+/retail/
+/result*
+/src/game/Debug/
+/src/game/Release/
+/src/zlib/Debug/
+/src/zlib/Release/
+*.ncb
+*.opt
+*.plg
+__pycache__/

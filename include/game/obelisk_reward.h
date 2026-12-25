@@ -1,5 +1,5 @@
-// What lies buried where the obelisks of a color lead. The army that digs at the
-// right place gets it.
+// What lies buried where the obelisks of a color lead: artifacts or a material. The army that
+// digs at the right place gets it.
 //
 // Evidence: the debug map has the names of the classes and of their functions. The
 // virtual functions stand in the tables of t_obelisk_reward_artifact and

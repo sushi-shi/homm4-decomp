@@ -4,6 +4,9 @@
 
 #include "va.h"
 
+// Retail bug: nobody stops the thread before. Only the destructor of t_thread does, when the queue,
+// the locks and the signal are gone already and the thread may still use them. It is nearly always
+// asleep in the signal then, so it goes well.
 VA(0x00840db0, 0x101)
 t_sequence_loader::~t_sequence_loader()
 {
@@ -33,6 +36,7 @@ unsigned long t_sequence_loader::run()
 {
 	while (!stop_requested())
 	{
+		// Ten times a second it looks whether it should stop.
 		if (m_signal.wait(100))
 		{
 			while (true)

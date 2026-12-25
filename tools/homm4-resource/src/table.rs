@@ -5,7 +5,7 @@
 //! strings   count(4)  row...  count(4)  number(4)...
 //! ```
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::{string16, Error, Items};
 
@@ -29,6 +29,18 @@ impl<'a> Table<'a> {
     pub fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         let count = reader.u32()?;
         Ok(Self { rows: Items::read(reader, count as usize, (), cells)? })
+    }
+
+    /// Writes the table as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.count32(self.rows.len())?;
+        self.rows.iter().try_for_each(|cells| {
+            writer.count16(cells.len())?;
+            cells.iter().try_for_each(|cell| writer.string16(cell))
+        })
     }
 }
 
@@ -61,6 +73,16 @@ impl<'a> StringTable<'a> {
         let count = reader.u32()?;
         let order = Items::read(reader, count as usize, table.rows.len(), row_number)?;
         Ok(Self { table, order })
+    }
+
+    /// Writes the string table as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.table.write(writer)?;
+        writer.count32(self.order.len())?;
+        self.order.iter().try_for_each(|row| writer.u32(row))
     }
 }
 

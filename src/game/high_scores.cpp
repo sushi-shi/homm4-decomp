@@ -130,6 +130,8 @@ namespace
 	VA(0x00741580, 0x1e6)
 	bool read_score_entry(std::streambuf& stream, t_high_score_entry* entry)
 	{
+		t_high_score_entry* result = entry; // Dead in retail (never read): the debug build has it
+
 		entry->set_portrait_type(get<t_creature_type>(stream));
 
 		std::string text;
@@ -416,7 +418,7 @@ bool t_high_scores::check_high_scores(std::string const& map_name, int days, int
 {
 	t_high_score_entry* entries = m_standard_entries;
 	int                 i;
-	int                 j;
+	int                 j = 0;
 
 	if (!is_standard)
 		entries = m_campaign_entries;
@@ -436,6 +438,7 @@ bool t_high_scores::check_high_scores(std::string const& map_name, int days, int
 
 namespace
 {
+	// Dead in retail (never used):
 	DATA(0x00abd838)
 	t_external_string const k_text_read_problem("high_score_read_problem.misc");
 }

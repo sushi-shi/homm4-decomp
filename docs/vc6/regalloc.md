@@ -94,6 +94,12 @@ precompiled header stands in [the matching guide](../matching/README.md#the-prec
   itself keep theirs, and headers behind `<string>` do not move the functions of `<string>`.
 - The number is that of the precompiled header and of the headers of the unit together. A unit with incomplete headers is a
   poor witness.
+- The address of a static has such a number, too, and the compiler meets it through a table of 64 lists. A local static takes its
+  number where its function is defined. `t_adventure_map::choose_next_month_creature` has `get_respawn_as_land_creature`
+  copied into it and turns with the number of the two statics there: two loads change places. What stands between the two functions
+  does nothing, and in front of them any declaration counts, an inline function twice. It is the original's with 1 to 4, 20 to 22, 25 to
+  33, 38 or 46 to 56 more. `t_adventure_frame::dig` is with 11, 18 to 21, 31 to 35 or 37 to 63 more. With so many numbers that fit, such
+  a function does not say what is missing. It only confirms what something else shows.
 
 ## Groups
 
@@ -131,7 +137,21 @@ that live at the same time and came before it. A value that is used as a byte ne
 value lives and three of these four are in use, the groups there that can do without lose all four (`byteRegisterKept`,
 `byteRegisterLeft`).
 
-If too many values live at one place, the compiler cuts one of them in two, and all begins again with the priorities.
+### After a cut
+
+If too many values live at one place, the compiler cuts one of them, often a constant: each stretch that uses it becomes a group,
+with a load in front. Then a new round begins. Blocks without a cut value keep what was worked out for them, the priorities too. Two
+places in the code show such a round:
+
+- **`p - 4` in the register of `p`.** For `t = p - c`, a `lea`, the group of `t` gets the - 1 for the register of `p` only if its
+  block is worked out again after `p` got one. So `p ? p - 4 : 0` ends as `add eax, -4` where a value was cut between the two choices,
+  and as `lea ecx, [eax-4]` where none was. The source is the same in both. In `t_adventure_frame::~t_adventure_frame` the group of
+  `t` and that of another address had the same priority. One local in a function that is copied into the next block turned them.
+- **The order of loads.** The loads in front of a block stand in the order of the group numbers. A cut takes the groups by ascending
+  number, and each new group takes the number that was released last. So the order often turns round. All lives of a variable get
+  their first numbers together, where the variable is first used: with one `int i` for two loops, the `i` of the second loop has a
+  lower number than a variable that is first used between them. `t_adventure_frame::evaluate_victory_condition` loads `text_count` before
+  `i` for that reason.
 
 ## Temporaries
 

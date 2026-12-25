@@ -28,7 +28,7 @@ namespace
 		t_hero_class hero_class;
 		std::string  text;
 		bool         is_allowed;   // on a map that does not say which heroes it allows
-		bool         is_available; // not if its addition is not installed
+		bool         is_available; // false for a hero of an expansion that is not installed
 		std::string  model_name;
 		std::string  ranged_model_name;
 	}; // SIZE(t_hero_biography, 0x60)
@@ -60,6 +60,9 @@ namespace
 	DATA(0x00ab7f48)
 	std::vector<int>              g_portrait_to_biography_id_table; // the place in the table for each portrait, or -1
 
+	// The table has a line of titles and then one for each hero: keyword, name, sex, class or
+	// "generic", biography, a mark if maps allow the hero by default, and the names of two models.
+	// Ten heroes have models. The others get the bare prefix here, and no file has that name.
 	VA(0x006675e0, 0x5af)
 	void read_table_helper()
 	{
@@ -191,6 +194,9 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 	return result;
 }
 
+// The heroes of this class and sex that the map has used least, among those that it allows. Once
+// every one of them has been used, they come again under the names of generic heroes, first those
+// that were used least.
 VA(0x006681e0, 0x6d9)
 std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_class, bool is_male) const
 {
@@ -244,7 +250,7 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 		return result;
 	}
 
-	// All of them have been used: other names for the same faces.
+	// Other names for the same faces.
 	std::vector<int> generic;
 	int              next;
 

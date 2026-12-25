@@ -47,6 +47,9 @@ t_dialog_caravan_arrivals::t_dialog_caravan_arrivals(t_town_window* town_window,
 {
 }
 
+// Three caravans at once, each with a button that moves its creatures into the garrison and, if an
+// army visits the town, one that moves them there.
+//
 // Evidence: `point` and `offset` stand inside the loop over the caravans: the debug build
 // constructs `point` once for each. One thing speaks against it: the Chinese edition copies
 // string::assign for "move_caravan_to_garrison_button", as our text does only with both in front

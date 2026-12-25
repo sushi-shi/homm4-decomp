@@ -118,7 +118,7 @@ events in the form of the map (0x007D7270).
 | `uint16` | version, 5 |
 | `int8` | number of the owner, as above |
 | creature array | from 1: the garrison; before 4 in its oldest form without a version, 4 in the next one |
-| events | from 2: `uint16` version of the scripts, then 4 built-in events (attacked, captured, defended, visited) and, each with a `uint16` count, the timed, triggerable and continuous events |
+| events | from 2: `uint16` version of the scripts, then 4 built-in events (attacked, taken, attack beaten back, visited; `begin_combat`, `lose_combat`, `win_combat`, `entered` in the campaign editor) and, each with a `uint16` count, the timed, triggerable and continuous events |
 | `bool` | from 3: the owner may take the garrison away; before that always |
 
 A garrison (`t_adv_garrison::read` 0x004423A0) has the version 6 of its own in front. Below 6 this part has no version:
@@ -147,7 +147,7 @@ In a map (`read_from_map` 0x007D3F60, `read_data_from_map` 0x007D3FB0):
 | `uint16`, characters | name |
 | `bool` | from 10: the map gave the name; before that, if the name is not empty |
 | `int32` | alignment |
-| events | from 5: from 6 `uint16` version of the scripts, then 4 built-in events (attacked, captured, defended, visited) and, each with a `uint16` count, the timed, triggerable and continuous events; older forms before 9 |
+| events | from 5: from 6 `uint16` version of the scripts, then 4 built-in events (attacked, taken, attack beaten back, visited; `begin_combat`, `lose_combat`, `win_combat`, `entered` in the campaign editor) and, each with a `uint16` count, the timed, triggerable and continuous events; older forms before 9 |
 | `uint8` | from 16: importance for the computer player |
 
 The game takes a town over although a part of it cannot be read: it does not look at the results.

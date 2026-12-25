@@ -176,6 +176,12 @@ combat_header_table. The type is another one, `signed char` here. The same argum
 that, look at Complete's code and at the functions the unit did use. Where the caller is not `equal`, or not in the debug map,
 Complete may really have a new statement there.
 
+Often a sister of the function is what the unit did use: another way out of a counted pointer (`p.get()`, the conversion, `p->`,
+`*p`), or the same function with or without `const`. Both calls are as long, so `equal` does not show it. `homm4 debt --sites
+"call 2002 lacks"` lists these places with the sisters. In `t_player::get_income_text`, `(*garrison).get()` could not be, since
+score_computer is the first object with it, and `operator*` comes first in player. `add_creature_array_income(**garrison, ...)`
+then gave the size and every call of the debug build. So try the sister before you change anything else in such a function.
+
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.
 
@@ -223,6 +229,9 @@ with `this` far from EBP. In `t_stack_with_backpack::read_from_map` these two ga
 class, which only returns true and leaves nothing in the release code but other decisions of the inliner.
 
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
+- It still proves the rest of a function that Complete changed. Take Complete's additions out of a copy and compare that one. For
+  `t_adventure_frame::evaluate_victory_condition` the copy has all 126 calls at their places, and it needs `is_out` in the first loop
+  and `owner` in the last branch for it.
 - A call that only the debug build has is not always debug text: `t_abstract_combat_creature::redistribute_artifacts` asks three
   virtual functions there, while the releases of March and July 2002 have Complete's code, which asks one.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
@@ -446,7 +455,8 @@ the names. A namespace has a table of its own with 256 places.
 Visual C++ 6 with a service pack (build 8966), probably seven of the nine that Complete has
 ([linked-objects.md](../reference/linked-objects.md)). LINK dropped all their functions, since nobody calls them, but data that is no
 COMDAT stays when its object was loaded. So we have no code to match here. The initialized data is written from the program's bytes, in
-`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. The `.bss` is a gap in our image:
+`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. Our `.bss` there is a placeholder
+([levers.md](../cleanup/levers.md#placeholders-of-the-link)):
 
 | address | bytes | what it is |
 |:---|---:|:---|
@@ -462,7 +472,7 @@ COMDAT stays when its object was loaded. So we have no code to match here. The i
 The words, the server and the default structure with a pointer to it are those of GameSpy's Query & Reporting, a library that games
 of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What these
 objects needed of Windows and of the runtime still shows in the import tables and in the order of LIBCMT's objects
-(`scripts/homm4/build/link.py`).
+([linked-objects.md](../reference/linked-objects.md)).
 
 ## What the order of the runtime's objects says
 
@@ -681,6 +691,15 @@ copy constructor there, and its destructor in the second. A static data member d
 the second row. A `typedef`, a reference or a pointer does not complete a class; a member access, `sizeof`, a parameter
 by value in a definition or an inline function that uses it does. So when `homm4 order` says `read order` for a member
 of a template, first ask where its members are defined.
+
+**A member that comes too late tells of a function that we do not have.** What functions outside of templates ask for comes in the
+first round, what only other members ask for in the second. When a member stands in the first round of the original and in our
+second, some function there called it, and none of ours does. The functions of the executable show it if it is one of them. If not,
+LINK dropped it, and only this place is left of it. `adventure_map` has `_Init` of the set of caravans in the first round. No
+function of the unit in the executable calls it, apart from a constructor of the set, which asks a round later. By trial the lost
+function copied a `t_caravan_set`: with a copy `_Init` comes to its place, while an empty set of its own, an assignment or a
+function without a set leave it. The debug build of 2002 has no such function, so its name and the rest of it are not
+known, and it is not in the source.
 
 ## What the order of code and data says
 

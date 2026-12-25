@@ -70,7 +70,7 @@ void t_bitmap_group_window::paint(t_paint_surface& surface)
 	m_bitmap->draw_to(rect, *bitmap, point);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_bitmap_group_window::set_bitmaps(t_cached_ptr<t_bitmap_group> const& bitmaps, int frame)
 {
 	bool           was_visible = is_visible();

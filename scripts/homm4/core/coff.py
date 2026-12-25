@@ -10,6 +10,7 @@ CODE, INITIALIZED, COMDAT = 0x20, 0x40, 0x1000
 DIR32, DIR32NB, SECTION, SECREL, REL32 = 6, 7, 10, 11, 20
 EXTERNAL, STATIC, LABEL, FUNCTION, FILE, SECTION_CLASS, WEAK = 2, 3, 6, 101, 103, 104, 105
 FUNCTION_TYPE = 0x20
+ALIAS = 3                   # of a weak symbol: LINK takes the other name and looks no further
 
 
 @dataclass(slots=True)

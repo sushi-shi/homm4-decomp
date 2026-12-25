@@ -13,7 +13,7 @@ get_class_name(t_hero_class)	a2ebd938d51b	read beside 2002, no difference
 get_class_weight(t_hero_class, const std::vector<t_skill> &)	31ff99fe9fa3	compiled with assert(skill < k_primary_skill_count) in place of the question and of count, and i - 1 for the penalty: equal; Complete has classes with other skills
 get_combat_type_keyword(t_town_type, t_hero_combat_model_type, bool)	41c4650d2289	read beside 2002, no difference
 get_hero_class(const std::string &)	b4019d3912d6	read beside 2002, no difference
-get_hero_hiring_cost(t_town_type, int *const)	434dd8f4cbc5	equal to 2002: the cost of the might heroes is an if with two assignments, not one with ? :; before: k_alignment_might has its own case; 12 bytes more in the loop of the might heroes in 2002, undecided
+get_hero_hiring_cost(t_town_type, int *const)	8c6b1f0dd88d	equal to 2002: the cost of the might heroes is an if with two assignments, not one with ? :; before: k_alignment_might has its own case; 12 bytes more in the loop of the might heroes in 2002, undecided
 get_keyword(t_hero_class)	8789cf48c9d5	read beside 2002, no difference
 get_keyword_list()	4fb3ee0c1266	read beside 2002, no difference
 get_map()	b73027abf9fc	read beside 2002, no difference

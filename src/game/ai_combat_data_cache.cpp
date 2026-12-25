@@ -244,6 +244,10 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	t_map_point_2d                 point;
 	t_map_point_2d                 half;
 	t_combat_object_list::iterator iter;
+	int                            distance;
+	int                            stop;
+	int                            half_object_size;
+	int                            maximum_distance;
 
 	if (target.is_gate())
 		range = 0;
@@ -260,10 +264,11 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	{
 		t_abstract_combat_object& object = **iter;
 		t_map_point_2d            position = object.get_cell_position();
-		t_map_point_2d            center = object.get_footprint_center();
-		int                       stop = object.get_footprint_size() + range * 2 + 1;
-		int                       half_object_size = object.get_half_footprint_size();
-		int                       maximum_distance = range * 16 + half_size + 8 + half_object_size;
+		t_map_point_2d            center(object.get_footprint_center());
+
+		stop = object.get_footprint_size() + range * 2 + 1;
+		half_object_size = object.get_half_footprint_size();
+		maximum_distance = range * 16 + half_size + 8 + half_object_size;
 
 		if (target.is_in_tower())
 		{
@@ -284,9 +289,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 			assert(tower->can_be_destroyed());
 			assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 			vector = center - point;
-
-			int distance = vector.row * vector.row + vector.column * vector.column;
-
+			distance = vector.row * vector.row + vector.column * vector.column;
 			distance = sqrt(double(distance)) + 0.5;
 			distance -= tower->get_half_footprint_size() - half_size;
 			if (distance <= maximum_distance)
@@ -315,9 +318,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 					continue;
 				vector = (point << 4) + half;
 				vector = center - vector;
-
-				int distance = vector.row * vector.row + vector.column * vector.column;
-
+				distance = vector.row * vector.row + vector.column * vector.column;
 				distance = sqrt(double(distance)) + 0.5;
 				if (distance > maximum_distance)
 					continue;

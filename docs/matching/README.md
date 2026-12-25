@@ -566,6 +566,10 @@ of a template, first ask where its members are defined.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In
   `adventure_frame` `function_2_handler` in front of `function_3_handler` showed that the helpers of the skill cheat are defined
   above `learn_skill_cheat`, although their code stands behind it.
+- **The debug build says more about the order than Complete**, because it keeps the functions that Complete expands everywhere:
+  `homm4 debug-map --cause order UNIT` shows which of them stand at another place in ours, and behind which function. In
+  `transition_calculator` it was the inline `get_type` of three classes that told where the others are defined. Where the two builds
+  disagree, Complete is right.
 - **A registration** (`_$E...`) stands where its object is defined: mostly behind the last function of its class, not at the
   end of the unit.
 

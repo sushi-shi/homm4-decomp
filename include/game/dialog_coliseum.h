@@ -1,4 +1,5 @@
-// The dialog of the coliseum, where one hero of the army is chosen to fight against the creature that is shown.
+// The dialog of the coliseum, where one hero of the army is chosen to fight against
+// the creature that is shown.
 #ifndef DIALOG_COLISEUM_H
 #define DIALOG_COLISEUM_H
 
@@ -31,7 +32,8 @@ class t_dialog_coliseum : public t_window, public t_adventure_frame_listener
 {
 public:
 	t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* coliseum, std::vector<t_coliseum_hero> const& heroes);
-	~t_dialog_coliseum() // written out; Evidence: 0x006a1cd0 sets the virtual tables, a generated one does not
+	// Evidence: 0x006a1cd0 sets the virtual tables, a generated one does not
+	~t_dialog_coliseum() // written out
 	{
 	}
 
@@ -51,7 +53,7 @@ protected:
 	t_adv_coliseum*              m_coliseum;
 	t_text_window*               m_creature_text;
 	t_creature_icon_window*      m_creature_window;
-	int                          m_unknown_e0; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                          m_unknown_e0; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_hero*                      m_hero;       // the selected one
 };
 

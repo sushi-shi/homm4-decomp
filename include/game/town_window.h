@@ -1,4 +1,5 @@
-// The window of a town: its picture, where a click on a building does what the building is for, and the armies in it.
+// The window of a town: its picture, where a click on a building does what the building is
+// for, and the armies in it.
 #ifndef TOWN_WINDOW_H
 #define TOWN_WINDOW_H
 

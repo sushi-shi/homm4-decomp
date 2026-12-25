@@ -19,8 +19,8 @@ public:
 	{
 	}
 
-	// A file can be older than some artifacts. The first function adds them or not, the second asks the handler,
-	// which writes its answer into its second argument.
+	// A file can be older than some artifacts. The first function adds them or not, the second asks
+	// the handler, which writes its answer into its second argument.
 	bool read(std::streambuf& stream, bool default_value);
 	bool read(std::streambuf& stream, t_handler_2<t_artifact_type, bool&> get_default);
 	bool write(std::streambuf& stream) const;

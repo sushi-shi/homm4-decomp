@@ -52,6 +52,7 @@ KINDS = {
     "goto": "a jump to a label",
     "bare block": "braces that belong to no statement",
     scan.DEVICE: "a form that costs units of its budget and that nobody writes for its own sake",
+    scan.REPEATED: "a call that writes out what the parameter has as its default; `homm4 defaults --fix` leaves it out",
     "assignment in a condition": "`if (x = f())`",
     "comma operator": "outside of the head of a for",
     "condition as statement": "c ? f() : g();",

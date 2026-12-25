@@ -294,8 +294,9 @@ t_cached_ptr<t_sound> get_adventure_sound(t_qualified_adv_object_type const& typ
 	return object_sounds.get_sound(type);
 }
 
-// Stops the music and turns the sounds down while another window is active, and undoes both afterwards. The two flags are
-// never cleared, which does no harm: the music is noted anew each time the game stops being active.
+// Stops the music and turns the sounds down while another window is active, and undoes both
+// afterwards. The two flags are never cleared, which does no harm: the music is noted anew each
+// time the game stops being active.
 VA(0x00503220, 0x217)
 void handle_adventure_sound_minimization(bool minimized)
 {
@@ -396,7 +397,8 @@ int update_sound(t_level_map_point_2d point, t_managed_sound* sound, bool at_onc
 	return distance;
 }
 
-// With an empty pointer in the list the loop here and the one in close_active_sounds would never end; nothing puts one in.
+// With an empty pointer in the list the loop here and the one in close_active_sounds would never
+// end; nothing puts one in.
 VA(0x005039f0, 0x1dc)
 void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map)
 {

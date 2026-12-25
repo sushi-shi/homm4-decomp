@@ -10,7 +10,8 @@
 DATA(0x009708ec)
 static int const k_grail_spell_bonus[] = { 50, 50, 50, 50, 25 };
 
-// Evidence: the debug build tests two bounds of town_type before the call. Which upper bound it names is not known.
+// Evidence: the debug build tests two bounds of town_type before the call. Which upper
+// bound it names is not known.
 VA(0x00410040, 0x20)
 int t_abstract_grail_data_source::get_grail_spell_bonus(t_town_type town_type) const
 {

@@ -1,4 +1,5 @@
-// The column of the towns of a player, with a small map around each. The adventure screen has a narrow one.
+// The column of the towns of a player, with a small map around each. The adventure
+// screen has a narrow one.
 #ifndef TOWN_LIST_WINDOW_H
 #define TOWN_LIST_WINDOW_H
 

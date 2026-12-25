@@ -76,29 +76,29 @@ t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact cons
 	t_screen_point point(0, 0);
 
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("background");
-	background = new t_bitmap_layer_window(layer, point, this, true);
+	background = new t_bitmap_layer_window(layer, point, this);
 	point = -layer->get_rect().top_left();
 	layer = m_bitmaps->find("border");
-	window = new t_bitmap_layer_window(layer, point, background, true);
+	window = new t_bitmap_layer_window(layer, point, background);
 
 	m_item_bitmaps = k_blacksmith_picture_bitmaps[k_town_type_count].get();
 	layer = m_item_bitmaps->find("bg_picture");
 	rect = m_bitmaps->find("picture")->get_rect();
-	window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
+	window = new t_bitmap_layer_window(layer, rect.top_left(), this);
 	layer = m_bitmaps->find("purchased_item_frame");
-	background = new t_bitmap_layer_window(layer, point, background, true);
+	background = new t_bitmap_layer_window(layer, point, background);
 
 	rect = m_bitmaps->find("title_banner")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, title, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, title, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 
 	for (i = 0; i < k_item_count; i++)
 		create_item_display(i == 1 ? *special_item : *items++, "item", window, &m_items[i], i);
@@ -110,13 +110,13 @@ t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact cons
 
 	rect = m_bitmaps->find("kingdom_gold_text")->get_rect();
 	m_gold_window = new t_text_window(get_font(16), rect, this, abbreviate_number(m_gold, rect.width()),
-	                                  t_pixel_24(0, 0, 0), false, false);
+	                                  t_pixel_24(0, 0, 0));
 	m_gold_window->set_justification(k_justify_center);
 	rect = m_bitmaps->find("total_spent_text")->get_rect();
 	m_total_cost_window = new t_text_window(get_font(22), rect, this, format_string("%i", m_total_cost),
-	                                        t_pixel_24(0, 0, 0), false, false);
+	                                        t_pixel_24(0, 0, 0));
 	m_total_cost_window->set_justification(k_justify_center);
-	m_total_cost_window->set_center_vertical(true);
+	m_total_cost_window->set_center_vertical();
 
 	t_screen_point      position;
 	t_help_block const& help = get_help_block("shared");
@@ -124,7 +124,7 @@ t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact cons
 	rect = m_bitmaps->find("close_button")->get_rect();
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_blacksmith::close_click));
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	set_help(button, help, "ok");
 
 	position = m_bitmaps->find("purchase_button_pressed")->get_rect().top_left();
@@ -132,7 +132,7 @@ t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact cons
 	m_buy_button->set_click_handler(bound_handler(*this, &t_dialog_blacksmith::buy_click));
 	m_buy_button->enable(false);
 	set_help(m_buy_button, help, "buy");
-	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	create_creature_windows();
 }
 
@@ -148,7 +148,7 @@ void t_dialog_blacksmith::create_creature_windows()
 	point.y += rect.height() / 2;
 	assert(m_army != 0);
 	m_creature_window = new t_creature_array_window(rect.top_left(), &m_army->get_creatures(), layout, 0, this, m_frame,
-	                                                true, true);
+	                                                true);
 	m_creature_window->set_select_handler(bound_handler(*this, &t_dialog_blacksmith::hero_select));
 	m_creature_window->set_double_click_handler(bound_handler(*this, &t_dialog_blacksmith::creature_double_click));
 	point.y -= m_creature_window->get_height() / 2;
@@ -156,11 +156,11 @@ void t_dialog_blacksmith::create_creature_windows()
 
 	m_portrait = 0;
 	rect = m_bitmaps->find("hero_portrait")->get_rect();
-	m_portrait = new t_bitmap_layer_window(0, rect.top_left(), this, true);
+	m_portrait = new t_bitmap_layer_window(0, rect.top_left(), this);
 
 	t_bitmap_layer const* layer = m_bitmaps->find("large_portrait_frame");
 
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	m_creature_window->select_first();
 	m_selected_slot = m_creature_window->get_selected_slot();
 }
@@ -209,7 +209,7 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* 
 	{
 		icon_rect = parent->to_screen(icon_rect);
 		icon_rect = item->m_button->to_client(icon_rect);
-		new t_bitmap_layer_window(icon.get(), icon_rect.top_left(), item->m_button, true);
+		new t_bitmap_layer_window(icon.get(), icon_rect.top_left(), item->m_button);
 	}
 
 	t_help_block const& help = get_help_block("blacksmith");
@@ -242,19 +242,18 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* 
 
 	rect = center_box->find("box")->get_rect();
 	rect += point;
-	window = new t_bitmap_layer_window(layer, rect.top_left(), parent, true);
+	window = new t_bitmap_layer_window(layer, rect.top_left(), parent);
 	item->m_count_window = new t_text_window(get_font(rect.height() * 2 / 3), rect, parent,
-	                                         format_string("%i", item->m_count), t_pixel_24(0, 0, 0), false, false);
-	item->m_count_window->set_center_horizontal(true);
-	item->m_count_window->set_center_vertical(true);
+	                                         format_string("%i", item->m_count), t_pixel_24(0, 0, 0));
+	item->m_count_window->set_center_horizontal();
+	item->m_count_window->set_center_vertical();
 
 	sprintf(name, "text_%s", item_name);
 	rect = m_item_bitmaps->find(name)->get_rect();
 	item->m_cost_window = new t_text_window(get_font(rect.height()), rect, parent,
-	                                        format_string("%i", get_artifact_cost(item->m_artifact)), t_pixel_24(0, 0, 0),
-	                                        false, false);
+	                                        format_string("%i", get_artifact_cost(item->m_artifact)), t_pixel_24(0, 0, 0));
 	item->m_cost_window->set_justification(k_justify_center);
-	item->m_cost_window->set_center_vertical(true);
+	item->m_cost_window->set_center_vertical();
 }
 
 VA(0x00673790, 0x17e)
@@ -320,7 +319,7 @@ void t_dialog_blacksmith::show_current_creature()
 	if (stack->get_number() == 0)
 		return;
 	m_portrait->set_bitmap(stack->get_portrait(k_large_portrait_size, false), false);
-	m_portrait->set_help_balloon_text(stack->get_name(false, -1));
+	m_portrait->set_help_balloon_text(stack->get_name(false));
 }
 
 t_creature_stack* t_dialog_blacksmith::get_selected_creature()
@@ -406,7 +405,7 @@ bool t_dialog_blacksmith::check_buy_button_disable()
 VA(0x00674190, 0x8)
 void t_dialog_blacksmith::enemy_attack_handler()
 {
-	close(true);
+	close();
 }
 
 VA(0x006741a0, 0x27a)
@@ -429,7 +428,7 @@ void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window,
 
 	if (army->empty())
 	{
-		close(true);
+		close();
 		m_frame->check_for_event_triggers();
 		return;
 	}
@@ -442,7 +441,7 @@ void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window,
 VA(0x00674420, 0x23)
 void t_dialog_blacksmith::close_click(t_button* button)
 {
-	close(true);
+	close();
 	if (m_army_was_shown)
 		m_frame->check_for_event_triggers();
 }

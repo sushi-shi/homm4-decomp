@@ -1,4 +1,5 @@
-// The window of the adventure screen that describes the scenario: its goals, its difficulty and the teams.
+// The window of the adventure screen that describes the scenario: its goals, its
+// difficulty and the teams.
 #ifndef SCENARIO_INFO_WINDOW_H
 #define SCENARIO_INFO_WINDOW_H
 
@@ -26,7 +27,8 @@ public:
 
 protected:
 	void back_click(t_button* button);
-	// Shows a text in the rectangle with that name. Without a size the font is as high as the rectangle.
+	// Shows a text in the rectangle with that name. Without a size the font is as
+	// high as the rectangle.
 	void set_text(char const* name, std::string text, int font_size, bool centered);
 	void show_team_flags(t_adventure_map* map);
 

@@ -1,7 +1,8 @@
 // Draws the ground: the terrains, the roads and the transitions between them.
 //
-// The adventure map and the battlefield have different classes for their tiles. So the functions are templates: a t_map has
-// get_metatile_map, get_screen_point, get_size, get_tile, get_tile_vertex_quad, get_view_size and is_valid.
+// The adventure map and the battlefield have different classes for their tiles. So the functions
+// are templates: a t_map has get_metatile_map, get_screen_point, get_size, get_tile,
+// get_tile_vertex_quad, get_view_size and is_valid.
 #ifndef DRAW_TERRAIN_H
 #define DRAW_TERRAIN_H
 
@@ -24,7 +25,8 @@
 #include "transitions.h"
 #include "va.h"
 
-// The greatest height of a corner. So much space the highest tiles of a map need above its upper edge.
+// The greatest height of a corner. So much space the highest tiles of a map need
+// above its upper edge.
 int const k_max_tile_height = 255;
 
 namespace draw_terrain_details
@@ -189,8 +191,9 @@ namespace draw_terrain_details
 		}
 	}
 
-	// The terrains of the neighbors that reach into the tile. A soft mask mixes its terrain with what lies below. If several
-	// metatiles show, they would be mixed one with the other; so they are put together first.
+	// The terrains of the neighbors that reach into the tile. A soft mask mixes its terrain with
+	// what lies below. If several metatiles show, they would be mixed one with the other; so
+	// they are put together first.
 	template <class t_map>
 	void draw_terrain_transitions(t_map map, t_level_map_point_2d const& point, t_abstract_tile const& tile,
 	                              t_quad<int> const& heights, t_quad<int> const& light,
@@ -247,8 +250,9 @@ namespace draw_terrain_details
 		}
 	}
 
-	// A road tile is mixed on its own: the road, what reaches into it from other roads, and without the pixels where the ground
-	// shows. A tile without a road has only the ends of the roads beside it.
+	// A road tile is mixed on its own: the road, what reaches into it from other roads,
+	// and without the pixels where the ground shows. A tile without a road has only the
+	// ends of the roads beside it.
 	template <class t_map>
 	void draw_road(t_map map, t_level_map_point_2d const& point, t_abstract_tile const& tile, t_quad<int> const& heights,
 	               t_quad<int> const& light, t_abstract_bitmap<unsigned short>& dest, t_screen_point const& pos,
@@ -420,8 +424,8 @@ namespace draw_terrain_details
 	};
 }
 
-// Calls the function for each tile that shows in a part of the view, row by row of the screen. The upper left corner of the
-// part lies at the point dest_pos of the picture.
+// Calls the function for each tile that shows in a part of the view, row by row of the screen. The
+// upper left corner of the part lies at the point dest_pos of the picture.
 //
 //      0   1   2         The rows of the screen are the diagonals of the map. The odd ones stand
 //    3   4   5   6       half a tile to the right; a high tile may show although its row lies

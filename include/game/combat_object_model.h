@@ -1,7 +1,9 @@
-// An obstacle of the battlefield as the files have it: what the battlefield has to know, and the pictures.
+// An obstacle of the battlefield as the files have it: what the battlefield has
+// to know, and the pictures.
 //
-// Evidence: the map has a virtual table of t_combat_object_model_24 for each of its two bases. The debug map has the names of the
-// classes and of the functions that read and change the members; the asserts of all of them name this file.
+// Evidence: the map has a virtual table of t_combat_object_model_24 for each of its two bases. The
+// debug map has the names of the classes and of the functions that read and change the members; the
+// asserts of all of them name this file.
 #ifndef COMBAT_OBJECT_MODEL_H
 #define COMBAT_OBJECT_MODEL_H
 

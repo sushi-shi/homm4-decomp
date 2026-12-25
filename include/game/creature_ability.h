@@ -1,6 +1,7 @@
 // What some creatures can do and others cannot.
 //
-// Evidence: the values and the names of the constants follow the table of keywords in creature_ability_properties.cpp.
+// Evidence: the values and the names of the constants follow the table of keywords in
+// creature_ability_properties.cpp.
 #ifndef CREATURE_ABILITY_H
 #define CREATURE_ABILITY_H
 

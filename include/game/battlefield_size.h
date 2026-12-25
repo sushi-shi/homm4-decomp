@@ -1,9 +1,11 @@
 // Sizes on the battlefield.
 //
-// Evidence: 84 units of the battlefield store these five pairs one after the other, behind k_tile_size. The
-// names are ours. get_edge_distance (0x005f44a0) shows the half cell. Nothing reads the other three. They are named after what
-// has these measures: the ground has tiles of 64 to 32 (the constructor of t_battlefield_terrain_map), each of them two cells
-// long and wide; raw_cell_hit_test takes 32 to 16 for a cell, and subcell_to_screen_point a height of 1 for its sixteenth.
+// Evidence: 84 units of the battlefield store these five pairs one after the other, behind
+// k_tile_size. The names are ours. get_edge_distance (0x005f44a0) shows the half cell.
+// Nothing reads the other three. They are named after what has these measures: the ground has
+// tiles of 64 to 32 (the constructor of t_battlefield_terrain_map), each of them two cells
+// long and wide; raw_cell_hit_test takes 32 to 16 for a cell, and subcell_to_screen_point a
+// height of 1 for its sixteenth.
 #ifndef BATTLEFIELD_SIZE_H
 #define BATTLEFIELD_SIZE_H
 

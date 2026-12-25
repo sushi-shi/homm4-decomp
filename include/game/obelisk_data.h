@@ -1,7 +1,7 @@
 // What the obelisks of one color lead to, and how many of them a player has to visit.
 //
-// Evidence: read_from_map (0x007c6340) and write of the class have the two members; the debug map has the names of the
-// functions, the names of the members are ours.
+// Evidence: read_from_map (0x007c6340) and write of the class have the two members; the debug map
+// has the names of the functions, the names of the members are ours.
 #ifndef OBELISK_DATA_H
 #define OBELISK_DATA_H
 

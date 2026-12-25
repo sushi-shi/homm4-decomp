@@ -31,7 +31,7 @@ t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 	else
 		rect = t_screen_rect(t_screen_point(70, 25), t_screen_point(230, 200));
 
-	m_window = new t_text_window(get_font(rect.height()), rect, frame->get_map_window(), "", t_pixel_24(0, 0, 0), false, false);
+	m_window = new t_text_window(get_font(rect.height()), rect, frame->get_map_window(), "", t_pixel_24(0, 0, 0));
 	m_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	update_text();
 }
@@ -41,7 +41,7 @@ t_turn_duration_timer::~t_turn_duration_timer()
 {
 	if (m_window != 0)
 	{
-		m_window->close(true);
+		m_window->close();
 		m_window = 0;
 	}
 }
@@ -62,8 +62,8 @@ void t_turn_duration_timer::on_idle()
 		on_time_expired();
 }
 
-// Retail bug: the time since the last count is taken away instead of added, so each stop gives a player this time twice, up to
-// half a second.
+// Retail bug: the time since the last count is taken away instead of added, so each stop gives a
+// player this time twice, up to half a second.
 VA(0x008c9330, 0x4e)
 void t_turn_duration_timer::suspend(bool is_suspended)
 {

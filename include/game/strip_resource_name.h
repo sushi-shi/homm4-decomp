@@ -1,4 +1,5 @@
-// Takes the name of a file in an archive apart: type.name.extension. With a folder in front, it is a path.
+// Takes the name of a file in an archive apart: type.name.extension. With a
+// folder in front, it is a path.
 #ifndef STRIP_RESOURCE_NAME_H
 #define STRIP_RESOURCE_NAME_H
 

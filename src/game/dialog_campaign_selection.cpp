@@ -127,7 +127,7 @@ t_bitmap_group_cache& get_grayed_splashscreen_cache(int campaign, t_expansion_ve
 
 VA(0x00680cf0, 0xa5)
 t_campaign_selection_dialog::t_campaign_selection_dialog(t_window* parent, t_expansion_version version)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0, true),
+	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0),
 	  m_difficulty(k_difficulty_intermediate),
 	  m_version(version),
 	  m_guards_can_move(true)
@@ -137,7 +137,7 @@ t_campaign_selection_dialog::t_campaign_selection_dialog(t_window* parent, t_exp
 
 void t_campaign_selection_dialog::cancel_clicked(t_button* button)
 {
-	close(true);
+	close();
 }
 
 VA(0x00680ec0, 0xb45)
@@ -152,7 +152,7 @@ void t_campaign_selection_dialog::create_buttons()
 	int                   i;
 
 	button->set_click_handler(bound_handler(*this, &t_campaign_selection_dialog::cancel_clicked));
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	set_help(button, shared_help, "cancel");
 
 	for (i = 0; i < k_campaign_count; i++)
@@ -173,7 +173,7 @@ void t_campaign_selection_dialog::create_buttons()
 			bound_handler(*this, &t_campaign_selection_dialog::do_campaign_dialog)), k_campaign_ids[m_version][i]));
 
 		t_screen_point origin(0, 0);
-		t_window*      window = new t_bitmap_layer_window(image, origin, button, true);
+		t_window*      window = new t_bitmap_layer_window(image, origin, button);
 
 		button->set_released_image(window);
 
@@ -203,7 +203,7 @@ void t_campaign_selection_dialog::create_buttons()
 			if (grayed_bitmaps != 0)
 			{
 				image = grayed_bitmaps->find("frame 001");
-				disabled_window = new t_bitmap_layer_window(image, origin, button, true);
+				disabled_window = new t_bitmap_layer_window(image, origin, button);
 				button->set_disabled_image(disabled_window);
 				button->enable(false);
 			}
@@ -228,14 +228,14 @@ void t_campaign_selection_dialog::create_icons()
 	t_screen_point        position(0, 0);
 	t_screen_rect         rect; // Dead in retail (never used)
 	t_bitmap_layer const* layer = m_bitmaps->find("frame");
-	t_window*             window = new t_bitmap_layer_window(layer, position, this, true);
+	t_window*             window = new t_bitmap_layer_window(layer, position, this);
 }
 
 DATA(0x00ab8358)
 static t_external_string const k_text_title("title.campaign_selection");
 
-// Evidence: the build of October 2002 calls create_text at the end, which was empty (0x12 bytes). The code of Complete
-// and of the Chinese edition shows that they have no such call.
+// Evidence: the debug build calls create_text at the end, which was empty (0x12 bytes). The code of
+// Complete and of the Chinese edition shows that they have no such call.
 VA(0x00681b20, 0x37c)
 void t_campaign_selection_dialog::initialize()
 {
@@ -250,17 +250,17 @@ void t_campaign_selection_dialog::initialize()
 	set_bitmap(layer, false);
 
 	rect += t_screen_point((get_parent()->get_width() - rect.width()) / 2, (get_parent()->get_height() - rect.height()) / 2);
-	move(rect, true);
+	move(rect);
 	set_drop_shadow(true);
 
 	layer = m_bitmaps->find("title");
 	rect = layer->get_rect();
 
 	t_text_window* text_window
-		= new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
+		= new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0));
 
-	text_window->set_center_horizontal(true);
-	text_window->set_center_vertical(true);
+	text_window->set_center_horizontal();
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	create_buttons();
 	create_icons();
@@ -278,7 +278,7 @@ void t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id id)
 
 	dialog = new t_multi_scenario_dialog(get_main_window(), m_file_header, 0, true, 0);
 	set_visible(false);
-	if (dialog->run_modal(false))
+	if (dialog->run_modal())
 	{
 		m_difficulty = dialog->get_difficulty();
 		m_guards_can_move = dialog->guards_can_move();
@@ -294,7 +294,7 @@ void t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id id)
 		else
 			create_default_player_setup_vector(m_file_header->get_map_header(0)).swap(m_player_setups);
 		m_modal_result = 1;
-		close(true);
+		close();
 	}
 	else
 		set_visible(true);

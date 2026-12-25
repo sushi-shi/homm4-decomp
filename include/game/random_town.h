@@ -1,6 +1,8 @@
-// A town of the map whose alignment is chosen when the game begins. It makes the town that then takes its place.
+// A town of the map whose alignment is chosen when the game begins. It makes the town
+// that then takes its place.
 //
-// Evidence: the names of the functions are those of the debug map; the names of the members are ours.
+// Evidence: the names of the functions are those of the debug map; the names of
+// the members are ours.
 #ifndef RANDOM_TOWN_H
 #define RANDOM_TOWN_H
 

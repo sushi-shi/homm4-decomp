@@ -59,34 +59,34 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 	m_bitmaps = k_bitmaps.get();
 
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("background");
-	background = new t_bitmap_layer_window(layer, origin, this, true);
+	background = new t_bitmap_layer_window(layer, origin, this);
 	origin = -layer->get_rect().top_left();
 
 	layer = materials->find("gold");
 	rect = m_bitmaps->find("gold_icon")->get_rect() + origin;
 	position = rect.top_left() + origin; // the origin is in rect already
 	position.x += abs(rect.width() / 2 - layer->get_width() / 2);
-	window = new t_bitmap_layer_window(layer, position, background, true);
+	window = new t_bitmap_layer_window(layer, position, background);
 
 	std::string text;
 
 	text = m_object->get_text("name");
 	rect = m_bitmaps->find("text_title")->get_rect();
-	text_window = new t_text_window(get_font(22), rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(22), rect, this, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text = m_object->get_text("initial");
 	rect = m_bitmaps->find("text_dialog")->get_rect() + origin;
-	text_window = new t_text_window(get_font(18), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(18), rect, background, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
@@ -101,7 +101,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 		}
 		else
 		{
-			m_hero_window->set_help_text(i, heroes[i]->get_name(false, -1));
+			m_hero_window->set_help_text(i, heroes[i]->get_name(false));
 			m_price += k_price;
 		}
 	}
@@ -110,7 +110,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 
 	rect = m_bitmaps->find("text_gold")->get_rect() + origin;
 	m_price_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_price),
-	                                   t_pixel_24(0, 0, 0), false, false);
+	                                   t_pixel_24(0, 0, 0));
 	m_price_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_price_window->set_justification(k_justify_center);
 
@@ -121,14 +121,14 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 	handler = bound_handler(*this, &t_dialog_war_institute::buy_clicked);
 	m_buy_button->set_click_handler(handler);
 	set_help(m_buy_button, help, "learn");
-	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 
 	position = m_bitmaps->find("close_button")->get_rect().top_left() + origin;
 	button = new t_button(g_ok_button.get(), position, background, "");
 	handler = bound_handler(*this, &t_dialog_war_institute::close_clicked);
 	button->set_click_handler(handler);
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	selection_change(0, 0);
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
@@ -171,13 +171,13 @@ void t_dialog_war_institute::buy_clicked(t_button* button)
 	if (m_selected_heroes.size() == 0)
 		return;
 	m_player->spend(k_gold, m_price);
-	close(true);
+	close();
 }
 
 void t_dialog_war_institute::close_clicked(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 // Evidence: folded with t_dialog_choose_lord::close_dialog.

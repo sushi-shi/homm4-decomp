@@ -63,7 +63,7 @@ namespace
 	VA(0x006675e0, 0x5af)
 	void read_table_helper()
 	{
-		t_cached_ptr<t_table>         table = g_hero_table.get(0);
+		t_cached_ptr<t_table>         table = g_hero_table.get();
 		t_table::const_iterator       row = table->begin();
 		t_hero_biography              biography;
 		std::vector<t_hero_biography> biographies;
@@ -140,8 +140,8 @@ t_default_hero_list::t_default_hero_list()
 	m_biography_count.insert(m_biography_count.end(), g_default_heroes.size(), 0);
 }
 
-// The least used generic biography of the same sex. The table has 100 for men and 95 for women; none names a portrait, so
-// all are available, and best always gets a value.
+// The least used generic biography of the same sex. The table has 100 for men and 95 for women;
+// none names a portrait, so all are available, and best always gets a value.
 VA(0x00667f10, 0x2c3)
 t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 {
@@ -191,9 +191,10 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 	return result;
 }
 
-// Evidence: differs in one address, [ecx+eax] for our [eax+ecx], in the third loop. The original has 56 to 819 numbered expressions
-// fewer in the whole function (one statement of the last loop is worth 64) or 205 to 968 more; the debug build of 2002 has all
-// of our statements, without the two names of models and is_available.
+// Evidence: differs in one address, [ecx+eax] for our [eax+ecx], in the third loop. The original
+// has 56 to 819 numbered expressions fewer in the whole function (one statement of the last loop is
+// worth 64) or 205 to 968 more; the debug build has all of our statements, without the two names of
+// models and is_available.
 VA(0x006681e0, 0x6d9)
 std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_class, bool is_male) const
 {

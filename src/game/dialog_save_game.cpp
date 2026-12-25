@@ -104,11 +104,11 @@ void t_dialog_save_game::finish()
 		std::string question;
 
 		question = replace_keywords(k_text_overwrite, "%file_name", text);
-		if (!yes_no_dialog(question, false))
+		if (!yes_no_dialog(question))
 			return;
 	}
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 void t_dialog_save_game::save_click(t_button* button)

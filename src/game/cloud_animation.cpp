@@ -15,7 +15,8 @@ t_cloud_animation::t_cloud_animation(t_battlefield& battlefield, t_combat_actor&
 {
 	set_delay(100000 / (actor.get_frames_per_second() * get_combat_animation_speed()));
 	m_battlefield.preload(actor, k_combat_actor_action_walk, k_direction_northeast);
-	// Retail bug: this asks for the walk, which every cloud has, and not for the postwalk that it loads.
+	// Retail bug: this asks for the walk, which every cloud has, and not for the
+	// postwalk that it loads.
 	if (actor.has_action(k_combat_actor_action_walk, k_direction_northeast))
 		m_battlefield.preload(actor, k_combat_actor_action_postwalk, k_direction_northeast);
 }
@@ -59,11 +60,11 @@ void t_cloud_animation::on_idle()
 						end_animation();
 						return;
 					}
-					m_battlefield.set_current_action(m_actor, k_combat_actor_action_postwalk, 0);
+					m_battlefield.set_current_action(m_actor, k_combat_actor_action_postwalk);
 					break;
 
 				case k_combat_actor_action_prewalk:
-					m_battlefield.set_current_action(m_actor, k_combat_actor_action_walk, 0);
+					m_battlefield.set_current_action(m_actor, k_combat_actor_action_walk);
 					break;
 
 				case k_combat_actor_action_postwalk:
@@ -85,7 +86,7 @@ t_cloud_animation* start_cloud_animation(t_combat_creature* creature, t_battlefi
 		new t_unsaved_combat_actor(&battlefield, model, k_combat_actor_action_prewalk, k_direction_northeast));
 
 	if (!actor->has_action(k_combat_actor_action_prewalk, k_direction_northeast))
-		actor->set_current_action(k_combat_actor_action_walk, 0);
+		actor->set_current_action(k_combat_actor_action_walk);
 
 	int half_size = actor->get_half_footprint_size();
 

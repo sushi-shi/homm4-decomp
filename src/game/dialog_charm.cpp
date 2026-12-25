@@ -77,16 +77,16 @@ t_dialog_charm::t_dialog_charm(t_creature_array const& diplomacy_creatures, t_cr
 	t_window*             background;
 
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this);
 	layer = m_bitmaps->find("background");
 	origin = layer->get_rect().top_left();
-	background = new t_bitmap_layer_window(layer, position, this, true);
+	background = new t_bitmap_layer_window(layer, position, this);
 	set_primary_text(background, origin, diplomacy_creatures, charmed_creatures);
 	if (has_title)
 	{
@@ -100,10 +100,10 @@ t_dialog_charm::t_dialog_charm(t_creature_array const& diplomacy_creatures, t_cr
 			text = k_text_diplomacy_title;
 
 		t_text_window* text_window =
-			new t_text_window(get_font(20), layer->get_rect(), this, text, t_pixel_24(0, 0, 0), false, false);
+			new t_text_window(get_font(20), layer->get_rect(), this, text, t_pixel_24(0, 0, 0));
 
-		text_window->set_center_horizontal(true);
-		text_window->set_center_vertical(true);
+		text_window->set_center_horizontal();
+		text_window->set_center_vertical();
 		text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 	}
 	if (!diplomacy_creatures.empty())
@@ -119,7 +119,7 @@ t_dialog_charm::t_dialog_charm(t_creature_array const& diplomacy_creatures, t_cr
 	handler = bound_handler(*this, &t_dialog_charm::close_clicked);
 	button->set_click_handler(handler);
 	button->set_help_balloon_text(k_help_close);
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 }
 
 VA(0x0069a530, 0x340)
@@ -149,8 +149,8 @@ void t_dialog_charm::set_primary_text(t_window* parent, t_screen_point const& or
 	text = replace_keywords(text, m_diplomacy_cost, k_gold);
 
 	rect = m_bitmaps->find("text")->get_rect() - origin;
-	text_window = new t_text_window(get_font(20), rect, parent, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_vertical(true);
+	text_window = new t_text_window(get_font(20), rect, parent, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 }
 
@@ -171,7 +171,7 @@ void t_dialog_charm::add_creatures(t_window* parent, t_screen_point const& origi
 			int index = window->get_count();
 
 			window->add(&creatures[i], false, false);
-			window->set_help_text(index, creatures[i].get_name(false, -1));
+			window->set_help_text(index, creatures[i].get_name(false));
 		}
 	}
 }
@@ -193,15 +193,15 @@ void t_dialog_charm::set_diplomacy(t_window* parent, t_screen_point const& origi
 	help = k_help_diplomacy;
 	help = replace_keywords(help, m_diplomacy_cost, k_gold);
 	layer = m_bitmaps->find("gold_background");
-	window = new t_bitmap_layer_window(layer, -origin, parent, true);
+	window = new t_bitmap_layer_window(layer, -origin, parent);
 	window->set_help_balloon_text(help);
 	layer = m_bitmaps->find("gold");
-	window = new t_bitmap_layer_window(layer, -origin, parent, true);
+	window = new t_bitmap_layer_window(layer, -origin, parent);
 	window->set_help_balloon_text(help);
 	rect = m_bitmaps->find("gold_text")->get_rect() - origin;
 	text = format_string("%i", m_diplomacy_cost);
-	text_window = new t_text_window(get_font(rect.height()), rect, parent, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(rect.height()), rect, parent, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("diplomacy")->get_rect() - origin;
 	skill.type = k_skill_diplomacy;
@@ -212,7 +212,7 @@ void t_dialog_charm::set_diplomacy(t_window* parent, t_screen_point const& origi
 	button = new t_button(k_buy_button.get(), rect.top_left(), parent, "");
 	handler = bound_handler(*this, &t_dialog_charm::buy_clicked);
 	button->set_click_handler(handler);
-	button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+	button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	if (has_charm)
 		button->set_help_balloon_text(k_help_buy_both);
 	else
@@ -247,25 +247,25 @@ void t_dialog_charm::set_charm(t_window* parent, t_screen_point const& origin, t
 		button->set_help_balloon_text(k_help_ok_charm_only);
 	else
 		button->set_help_balloon_text(k_help_ok);
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 }
 
 VA(0x0069b820, 0x11)
 void t_dialog_charm::buy_clicked(t_button* button)
 {
 	m_modal_result = k_result_buy;
-	close(true);
+	close();
 }
 
 void t_dialog_charm::close_clicked(t_button* button)
 {
 	m_modal_result = k_result_close;
-	close(true);
+	close();
 }
 
 VA(0x0069b840, 0x11)
 void t_dialog_charm::ok_clicked(t_button* button)
 {
 	m_modal_result = k_result_ok;
-	close(true);
+	close();
 }

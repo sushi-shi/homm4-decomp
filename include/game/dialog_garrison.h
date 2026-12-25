@@ -43,7 +43,7 @@ protected:
 	t_counted_ptr<t_ownable_garrisonable_adv_object> m_garrison;
 	t_counted_ptr<t_creature_array_window>           m_garrison_window;
 	bool                                             m_army_is_new; // it takes the creatures that leave the garrison
-	int                                              m_unknown_e0;  // Dead in retail (never used): neither 2002 nor Complete names it
+	int                                              m_unknown_e0;  // Dead in retail (never used): neither the debug build nor Complete names it
 	t_counted_ptr<t_button>                          m_split_button;
 	t_counted_ptr<t_army>                            m_army;
 	t_counted_ptr<t_creature_array_window>           m_army_window;

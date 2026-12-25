@@ -1,4 +1,5 @@
-// A campaign that is a resource of the game: the contents of a campaign file, as they stand in the archive.
+// A campaign that is a resource of the game: the contents of a campaign file, as
+// they stand in the archive.
 #ifndef CAMPAIGN_FILE_H
 #define CAMPAIGN_FILE_H
 

@@ -1,7 +1,7 @@
 // A thread that loads the animations of the actors before they are needed.
 //
-// Evidence: the constructor of t_battlefield (0x00560150) builds one in place and shows the layout; the names of the members
-// are ours.
+// Evidence: the constructor of t_battlefield (0x00560150) builds one in place and shows the layout;
+// the names of the members are ours.
 #ifndef SEQUENCE_LOADER_H
 #define SEQUENCE_LOADER_H
 

@@ -85,19 +85,19 @@ void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const&
 
 			if (level >= k_mastery_expert)
 				text += "  " + get_outcome_text(*this);
-			dialog->set_text(text, k_justify_center);
+			dialog->set_text(text);
 			dialog->add_creatures(*this, level < k_mastery_advanced);
 			dialog->add_cancel_button();
 			dialog->add_ok_button();
 			dialog->set_title(get_name());
 			dialog->set_default_result(0);
-			dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+			dialog->open(get_dialog_bottom(point));
 
 			t_sound_cache music = get_music_playing();
 
 			stop_music();
-			get_dialog_sound(k_dialog_sound_abandoned_mine)->play(get_sound_volume(), false, false);
-			if (dialog->run_modal(false) == 0)
+			get_dialog_sound(k_dialog_sound_abandoned_mine)->play(get_sound_volume());
+			if (dialog->run_modal() == 0)
 				return;
 			play_music(music);
 		}
@@ -150,7 +150,7 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 	if (army->get_living_hero_count() == 0)
 	{
 		mine->set_owner(-1);
-		ok_dialog(mine->get_text("no_heroes"), true, "", false);
+		ok_dialog(mine->get_text("no_heroes"));
 		return;
 	}
 	else
@@ -173,17 +173,17 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 			text = replacer(get_text("defeat"));
 		}
 		dialog = new t_basic_dialog(0);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->set_title(get_name());
 		dialog->add_ok_button();
 		dialog->add_material(get_material(), mine->get_production(), true, true);
-		dialog->open(get_dialog_bottom(army->get_position()), true, k_align_bottom, false);
+		dialog->open(get_dialog_bottom(army->get_position()));
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_abandoned_mine)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_abandoned_mine)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 }
@@ -231,17 +231,17 @@ void t_adv_abandoned_mine::default_garrison()
 		switch (random(1, 4))
 		{
 		case 1:
-			add(k_creature_skeleton, random(100, 120), -1);
-			add(k_creature_ghost, random(26, 34), -1);
+			add(k_creature_skeleton, random(100, 120));
+			add(k_creature_ghost, random(26, 34));
 			break;
 		case 2:
-			add(k_creature_troglodyte, random(325, 395), -1);
+			add(k_creature_troglodyte, random(325, 395));
 			break;
 		case 3:
-			add(k_creature_troll, random(40, 48), -1);
+			add(k_creature_troll, random(40, 48));
 			break;
 		case 4:
-			add(k_creature_gargoyle, random(58, 70), -1);
+			add(k_creature_gargoyle, random(58, 70));
 			break;
 		}
 		break;
@@ -249,14 +249,14 @@ void t_adv_abandoned_mine::default_garrison()
 		switch (random(1, 3))
 		{
 		case 1:
-			add(k_creature_skeleton, random(30, 40), -1);
-			add(k_creature_ghost, random(5, 7), -1);
+			add(k_creature_skeleton, random(30, 40));
+			add(k_creature_ghost, random(5, 7));
 			break;
 		case 2:
-			add(k_creature_bandit, random(55, 75), -1);
+			add(k_creature_bandit, random(55, 75));
 			break;
 		case 3:
-			add(k_creature_wolf, random(54, 64), -1);
+			add(k_creature_wolf, random(54, 64));
 			break;
 		}
 		break;
@@ -264,17 +264,17 @@ void t_adv_abandoned_mine::default_garrison()
 		switch (random(1, 4))
 		{
 		case 1:
-			add(k_creature_skeleton, random(30, 40), -1);
-			add(k_creature_ghost, random(5, 7), -1);
+			add(k_creature_skeleton, random(30, 40));
+			add(k_creature_ghost, random(5, 7));
 			break;
 		case 2:
-			add(k_creature_troglodyte, random(80, 100), -1);
+			add(k_creature_troglodyte, random(80, 100));
 			break;
 		case 3:
-			add(k_creature_troll, random(9, 12), -1);
+			add(k_creature_troll, random(9, 12));
 			break;
 		case 4:
-			add(k_creature_gargoyle, random(14, 18), -1);
+			add(k_creature_gargoyle, random(14, 18));
 			break;
 		}
 		break;
@@ -284,17 +284,17 @@ void t_adv_abandoned_mine::default_garrison()
 		switch (random(1, 4))
 		{
 		case 1:
-			add(k_creature_skeleton, random(54, 66), -1);
-			add(k_creature_ghost, random(12, 16), -1);
+			add(k_creature_skeleton, random(54, 66));
+			add(k_creature_ghost, random(12, 16));
 			break;
 		case 2:
-			add(k_creature_troglodyte, random(160, 200), -1);
+			add(k_creature_troglodyte, random(160, 200));
 			break;
 		case 3:
-			add(k_creature_troll, random(20, 24), -1);
+			add(k_creature_troll, random(20, 24));
 			break;
 		case 4:
-			add(k_creature_gargoyle, random(28, 36), -1);
+			add(k_creature_gargoyle, random(28, 36));
 			break;
 		}
 		break;
@@ -302,14 +302,14 @@ void t_adv_abandoned_mine::default_garrison()
 		switch (random(1, 3))
 		{
 		case 1:
-			add(k_creature_skeleton, random(54, 66), -1);
-			add(k_creature_ghost, random(12, 16), -1);
+			add(k_creature_skeleton, random(54, 66));
+			add(k_creature_ghost, random(12, 16));
 			break;
 		case 2:
-			add(k_creature_imp, random(225, 275), -1);
+			add(k_creature_imp, random(225, 275));
 			break;
 		case 3:
-			add(k_creature_orc, random(110, 140), -1);
+			add(k_creature_orc, random(110, 140));
 			break;
 		}
 		break;

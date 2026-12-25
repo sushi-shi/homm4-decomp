@@ -1,7 +1,8 @@
 // A tile of the adventure map with what the objects on it do to an army that wants to pass.
 //
-// Evidence: the functions of the units adventure_map and army that the compiler expanded; the debug map has the names.
-// The constructor is inline: the debug build has it in a section of its own, and t_adventure_map::initialize holds its copy.
+// Evidence: the functions of the units adventure_map and army that the compiler expanded; the debug
+// map has the names. The constructor is inline: the debug build has it in a section of its own, and
+// t_adventure_map::initialize holds its copy.
 #ifndef ADVENTURE_TILE_H
 #define ADVENTURE_TILE_H
 

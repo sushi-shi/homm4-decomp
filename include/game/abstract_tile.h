@@ -1,8 +1,8 @@
 // The ground of a tile of the adventure map: its terrain, the transitions to its neighbors and what
 // each team can see of it. And the corners of the tiles, which have the heights and the light.
 //
-// Evidence: the debug map has the names of the functions and classes. The bits of the transitions and of the terrain are
-// those that the drawing functions of map_renderer read.
+// Evidence: the debug map has the names of the functions and classes. The bits of the transitions
+// and of the terrain are those that the drawing functions of map_renderer read.
 #ifndef ABSTRACT_TILE_H
 #define ABSTRACT_TILE_H
 

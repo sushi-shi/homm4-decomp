@@ -1,8 +1,9 @@
-// What the computer hires with the funds of a player. It tries every offer on copies of the armies, takes the one that is
-// worth most for its price, and goes on until nothing is worth its price any more.
+// What the computer hires with the funds of a player. It tries every offer on copies of the
+// armies, takes the one that is worth most for its price, and goes on until nothing is
+// worth its price any more.
 //
-// Evidence: the debug map has the class and its functions, the three constructors (0x004874b0, 0x00487820, 0x004879e0) and
-// the destructor have all members. The names of the members are ours.
+// Evidence: the debug map has the class and its functions, the three constructors (0x004874b0,
+// 0x00487820, 0x004879e0) and the destructor have all members. The names of the members are ours.
 #ifndef CREATURE_PURCHASER_H
 #define CREATURE_PURCHASER_H
 

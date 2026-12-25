@@ -22,7 +22,8 @@ namespace
 	}
 }
 
-// The files of several objects may be links to one model, so the cache stands in the map under both names.
+// The files of several objects may be links to one model, so the cache stands in
+// the map under both names.
 VA(0x0044e2d0, 0x434)
 t_resource_cache<t_adv_object_model> get_adv_object_model_cache(std::string const& name)
 {

@@ -152,7 +152,7 @@ bool t_script_army_has_hero::do_evaluate(t_creature_array const* army) const
 	{
 		t_hero const* hero = (*army)[i].get_hero();
 
-		if (hero != 0 && string_insensitive_compare(hero->get_name(false, -1), get_hero_name()) == 0)
+		if (hero != 0 && string_insensitive_compare(hero->get_name(false), get_hero_name()) == 0)
 			return true;
 	}
 	return false;

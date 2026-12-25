@@ -129,7 +129,7 @@ VA(0x005b1ed0, 0x296)
 bool check_illusion(t_abstract_combat_creature const& caster, t_spell spell, t_abstract_combat_creature const& target,
                     std::string* help)
 {
-	int power = caster.get_spell_power(spell, -1);
+	int power = caster.get_spell_power(spell);
 	int hit_points = target.get_hit_points();
 	int count = (power + hit_points - 1) / hit_points;
 
@@ -148,7 +148,7 @@ bool check_illusion(t_abstract_combat_creature const& caster, t_spell spell, t_a
 		if (target.get_hero() == 0)
 			*help = format_string("%i ", count) + target.get_name(false, count);
 		else
-			*help = target.get_name(false, -1);
+			*help = target.get_name(false);
 		*help = replace_keywords(k_text_create_illusion, "%creatures", *help);
 	}
 	return true;
@@ -364,7 +364,7 @@ inline bool check_cancellation(t_abstract_combat_creature const& target, std::st
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
 		if (target.is_active(spell) && !is_physical(spell) && target.can_remove(spell)
-		    && spell_is(spell, k_spell_property_blessing | k_spell_property_summoning, false))
+		    && spell_is(spell, k_spell_property_blessing | k_spell_property_summoning))
 			return true;
 	}
 	set_help(help, target, k_text_no_blessings_has, k_text_no_blessings_have);
@@ -407,7 +407,8 @@ inline bool check_bodies(t_abstract_combat_creature const& target, std::string* 
 	return true;
 }
 
-// Retail bug: the answers for a creature without a wound are the wrong way round, a curse forbids the spell.
+// Retail bug: the answers for a creature without a wound are the wrong way round, a
+// curse forbids the spell.
 inline bool check_divine_intervention(t_abstract_combat_creature const& target)
 {
 	if (target.get_number() == 0)
@@ -530,7 +531,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 		if (caster != 0)
 		{
 			if (target.get_hit_points()
-			    > target.modify_spell_damage(caster, caster->get_spell_power(spell, -1), spell))
+			    > target.modify_spell_damage(caster, caster->get_spell_power(spell), spell))
 			{
 				set_help(help, k_text_banish_too_weak);
 				return false;
@@ -761,7 +762,7 @@ static bool check_existing(t_abstract_combat_creature const* caster, t_spell spe
 	{
 		if (effect == k_spell_acid && target.get_number() == 0)
 			return true;
-		if (caster != 0 && caster->get_spell_power(effect, -1) > target.get_effect_power(spell))
+		if (caster != 0 && caster->get_spell_power(effect) > target.get_effect_power(spell))
 			return true;
 		set_help(help, k_text_exists);
 		return false;
@@ -855,7 +856,7 @@ std::string replace_spell_keywords(std::string const& text, t_combat_creature co
                                    t_combat_creature const* target)
 {
 	t_keyword_replacer replacer;
-	std::string        caster_name = caster.get_name(true, -1);
+	std::string        caster_name = caster.get_name(true);
 	t_town_type        alignment = get_spell_alignment(spell);
 
 	replacer.add_keyword("%the_caster", caster_name);
@@ -865,10 +866,10 @@ std::string replace_spell_keywords(std::string const& text, t_combat_creature co
 	{
 		std::string target_name;
 
-		target_name = target->get_name(true, -1);
+		target_name = target->get_name(true);
 		replacer.add_keyword("%the_creatures", target_name);
 		replacer.add_keyword("%the_creature", target_name);
-		replacer.add_keyword("%creatures", target->get_name(false, -1));
+		replacer.add_keyword("%creatures", target->get_name(false));
 	}
 	replacer.add_keyword("%magic_type", get_alignment_name(alignment));
 	return replacer(text);

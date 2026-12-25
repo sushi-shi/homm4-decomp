@@ -1,7 +1,8 @@
 // The main window, where the mouse is in it and which keys are down.
 //
-// Evidence: the numbers of the initializers in the debug build. Units that call only these functions do not count the map of
-// t_game_application, on which windows_game.h depends. The name is ours.
+// Evidence: the numbers of the initializers in the debug build. Units that call only
+// these functions do not count the map of t_game_application, on which windows_game.h
+// depends. The name is ours.
 #ifndef MAIN_WINDOW_H
 #define MAIN_WINDOW_H
 

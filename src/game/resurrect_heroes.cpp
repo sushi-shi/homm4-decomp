@@ -40,9 +40,9 @@ void resurrect_heroes(t_creature_array& army, std::string const& text, t_window*
 	dialog = new t_basic_dialog(0);
 	message = replace_keywords(text, heroes);
 	for (i = 0; i < heroes.size(); i++)
-		dialog->add_creature_icon(*heroes[i], heroes[i]->get_name(false, -1), heroes[i]->get_name(false, -1));
-	dialog->set_text(message, k_justify_center);
+		dialog->add_creature_icon(*heroes[i], heroes[i]->get_name(false), heroes[i]->get_name(false));
+	dialog->set_text(message);
 	dialog->add_ok_button();
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }

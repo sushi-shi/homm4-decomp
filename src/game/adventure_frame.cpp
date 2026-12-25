@@ -194,7 +194,7 @@ static t_button_cache const k_thieves_guild_button("button.thieves_guild");
 DATA(0x00a99110)
 extern t_external_string const k_text_save("save.dialog");
 DATA(0x00a990f8)
-extern t_external_string const k_text_cancel("cancel");
+extern t_external_string const k_text_cancel_quit("cancel");
 DATA(0x00a990e0)
 extern t_external_string const k_text_quit("quit");
 DATA(0x00a990c8)
@@ -2929,7 +2929,7 @@ void t_adventure_frame::quit()
 	set_help(save_button, help, "save_on_quit");
 	g_quit_dialog->add_button(save_button);
 
-	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_cancel);
+	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_cancel_quit);
 
 	g_quit_dialog->add_close_button(cancel_button, 0);
 	set_help(cancel_button, help, "cancel_quit");
@@ -4520,17 +4520,19 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 
 // Evidence: process_queued_messages calls net_drop, get and hold_updates although it has room for copies, so it reaches them
 // through functions that it has inline. The map of 2002 has the names and parameters of the first two.
-void t_adventure_frame::net_async_disconnected(long reason)
+bool t_adventure_frame::net_async_disconnected(long reason)
 {
 	net_drop(0);
+	return true;
 }
 
-void t_adventure_frame::net_async_drop_player(unsigned long player_id)
+bool t_adventure_frame::net_async_drop_player(unsigned long player_id)
 {
 	if (player_id == get_network_manager()->get_local_player_id())
 		net_connection_lost();
 	else
 		net_drop_player(player_id);
+	return true;
 }
 
 void t_adventure_frame::net_hold_updates(t_network_message* message)

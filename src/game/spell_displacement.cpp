@@ -218,8 +218,12 @@ t_mouse_window* t_spell_displacement::mouse_move(t_screen_point const& point, st
 	cursor = m_battlefield.get_spell_cannot_cast_cursor();
 	if (::can_cast(*m_caster, m_spell, *target, &help_text))
 	{
-		t_screen_point center = m_battlefield.subcell_to_screen_point(target->get_footprint_center());
-		cursor = get_cursor((get_map_angle(point, center) * 16 + 180) / 360 % 16);
+		t_map_point_3d position = target->get_footprint_center();
+		t_screen_point center = m_battlefield.subcell_to_screen_point(position);
+		int            angle = get_map_angle(point, center);
+		int            direction = (angle * 16 + 180) / 360;
+
+		cursor = get_cursor(direction % 16);
 	}
 	return cursor;
 }
@@ -238,7 +242,7 @@ bool t_spell_displacement::left_click(t_screen_point const& point)
 	t_screen_point center = m_battlefield.subcell_to_screen_point(position);
 	int            angle = get_map_angle(point, center);
 
-	m_direction.row = cos(angle * k_pi / 180.0) * -10.0;
+	m_direction.row = -cos(angle * k_pi / 180.0) * 10.0;
 	m_direction.column = sin(angle * k_pi / 180.0) * 10.0;
 	m_target = target;
 	if (!m_is_from_artifact)

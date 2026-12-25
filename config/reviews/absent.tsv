@@ -101,7 +101,7 @@ dialog_full_army	?check_drag_drop@t_dialog_full_army@@IAEXABUt_drag_drop_validat
 dialog_full_army	?close_click@t_dialog_full_army@@IAEXPAVt_button@@@Z	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
 dialog_full_army	?create_full_army_window@t_dialog_full_army@@IAEXXZ	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
 dialog_full_army	?init_dialog@t_dialog_full_army@@QAEXAAVt_creature_array@@0@Z	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
-dib_section	?construct_dib_section@@YAXHHIAAPAUHBITMAP__@@AAPAXAAH@Z	not determinable		The calls and all behind CreateDIBSection agree with 2002. In front of it 40 bytes more than the fields of a BITMAPINFOHEADER need are not explained.
+dib_section	?construct_dib_section@@YAXHHIAAPAUHBITMAP__@@AAPAXAAH@Z	not determinable		The calls and the frame agree with a BITMAPINFOHEADER. In front of CreateDIBSection stand 40 bytes more than its fields need, and behind it 12 more than the pitch needs; more than one text fits them.
 drag_garrison	??0t_drag_garrison@@QAE@PBVt_bitmap_layer@@PAVt_garrison_button@@@Z	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
 drag_garrison	??1t_drag_garrison@@UAE@XZ	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
 drag_garrison	?accepted@t_drag_garrison@@UAEXPAVt_window@@@Z	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.

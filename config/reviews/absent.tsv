@@ -133,9 +133,6 @@ dialog_full_army	?close_click@t_dialog_full_army@@IAEXPAVt_button@@@Z	moved	dial
 dialog_full_army	?create_full_army_window@t_dialog_full_army@@IAEXXZ	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
 dialog_full_army	?init_dialog@t_dialog_full_army@@QAEXAAVt_creature_array@@0@Z	moved	dialog_full_army.cpp	Type information of Complete: the class stands in the unnamed namespace.
 dib_section	?construct_dib_section@@YAXHHIAAPAUHBITMAP__@@AAPAXAAH@Z	not determinable		The end agrees with 2002, 0x28 bytes of the header part are not explained.
-diff	??0t_diff@@QAE@XZ	not determinable		Complete's link order still has the unit, but no code of it.
-diff	??1t_diff@@UAE@XZ	not determinable		Complete's link order still has the unit, but no code of it.
-diff	?apply@t_diff@@QAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@00@Z	not determinable		Complete's link order still has the unit, but no code of it.
 drag_garrison	??0t_drag_garrison@@QAE@PBVt_bitmap_layer@@PAVt_garrison_button@@@Z	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
 drag_garrison	??1t_drag_garrison@@UAE@XZ	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
 drag_garrison	?accepted@t_drag_garrison@@UAEXPAVt_window@@@Z	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
@@ -226,11 +223,6 @@ scrollbar	?click_down@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released 
 scrollbar	?click_up@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, and t_scrollbar_button for the repeats.
 simple_adv_object_image	?set_frames@t_simple_adv_object_image_24@@QAE_NABVt_bitmap_group_24@@@Z	not determinable		Begins and ends like the overload with an offset, which our source has; the five calls between, that find out the offset, can be several things (0x59 to 0x87).
 simple_dialog	?yes_no_dialog@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Ut_screen_point@@@Z	reworked	yes_no_dialog	Complete tells it whether there is a default result, and which.
-sound	?check_stop@t_sound_player@?%c:\work\game\sound.cpp@@IAEXXZ	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
-sound	?create_events@t_sound_player@?%c:\work\game\sound.cpp@@IAEXH@Z	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
-sound	?fill_first_half_no_verify@t_sound_player@?%c:\work\game\sound.cpp@@IAEXXZ	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
-sound	?verify_fill_first_half@t_sound_player@?%c:\work\game\sound.cpp@@IAE_NXZ	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
-sound	?verify_fill_second_half@t_sound_player@?%c:\work\game\sound.cpp@@IAE_NXZ	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
 strip_resource_name	?get_folder_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	not determinable		Eleven calls that do not tell what it cuts off.
 town	??0t_town@@QAE@XZ	not determinable		t_abstract_town("castle-towns.order fort") by the texts of the Mac program, init(), then two calls (0x1df, 0x1f6) that can be several things.
 windows_game	?handle_network_event@@YAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
@@ -244,3 +236,11 @@ combat_path_finder	?contains_water@t_combat_path_finder@@IBE_NABUt_map_point_2d@
 creature_array_window	?set_disabled@t_creature_array_window@@QAEXH_N@Z	not determinable		The shape of set_highlight: set_visible for three windows of the slot with disabled, !disabled, disabled, none of them m_portrait. Which ones is open.
 dialog_combat_results	?get_destination_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVt_adventure_map@@PAVt_player@@ABUt_adv_map_point@@AAVt_creature_array@@PBVt_town@@@Z	reworked	combat_escape_data.h	create_text called it three times for the name of the town where an army goes. In Complete t_combat_escape_data::find_towns finds these towns before the dialog opens, and create_text reads their names.
 hero	?ai_start_turn@t_hero@@QAEXPBVt_creature_array@@@Z	not determinable		It stores a constant in one member and the result of a free function with one argument in another. get_player_number(*army) fits: of the functions with external linkage no other takes an army alone and returns a number. The members are perhaps m_ai_spell_offense and m_unknown_9c, which only the constructors set; which of them gets the constant is open.
+diff	??0t_diff@@QAE@XZ	reworked	create_diff	An empty class in 2002; Complete has create_diff and apply_diff in its place.
+diff	??1t_diff@@UAE@XZ	reworked	create_diff	An empty class in 2002; Complete has create_diff and apply_diff in its place.
+diff	?apply@t_diff@@QAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@00@Z	reworked	create_diff	An empty class in 2002; Complete has create_diff and apply_diff in its place.
+sound	?check_stop@t_sound_player@?%c:\work\game\sound.cpp@@IAEXXZ	reworked	update	Events of the sound buffer. Complete asks for the position in update(); m_notify and m_sync_list are left of them.
+sound	?create_events@t_sound_player@?%c:\work\game\sound.cpp@@IAEXH@Z	reworked	update	Events of the sound buffer. Complete asks for the position in update(); m_notify and m_sync_list are left of them.
+sound	?fill_first_half_no_verify@t_sound_player@?%c:\work\game\sound.cpp@@IAEXXZ	reworked	update	Events of the sound buffer. Complete asks for the position in update(); m_notify and m_sync_list are left of them.
+sound	?verify_fill_first_half@t_sound_player@?%c:\work\game\sound.cpp@@IAE_NXZ	reworked	update	Events of the sound buffer. Complete asks for the position in update(); m_notify and m_sync_list are left of them.
+sound	?verify_fill_second_half@t_sound_player@?%c:\work\game\sound.cpp@@IAE_NXZ	reworked	update	Events of the sound buffer. Complete asks for the position in update(); m_notify and m_sync_list are left of them.

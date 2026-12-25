@@ -408,9 +408,9 @@ std::string t_hero::get_name(bool capitalize, int count) const
 }
 
 VA(0x00729aa0, 0x55)
-t_cached_ptr<t_bitmap_layer> t_hero::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_hero::get_portrait(int size, bool as_living) const
 {
-	if (!living && m_is_dead)
+	if (!as_living && m_is_dead)
 		return get_dead_portrait(size);
 	return get_hero_portrait(m_portrait_id, size);
 }

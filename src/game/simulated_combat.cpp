@@ -1159,7 +1159,7 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 }
 
 VA(0x008489f0, 0x83)
-void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* are_real_armies, t_counted_ptr<t_army>& prisoners)
+void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* are_real_armies, t_counted_ptr<t_army>& new_army)
 {
 	for (int i = 0; i < 2; i++)
 	{
@@ -1167,7 +1167,7 @@ void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* a
 			(*m_armies[i])[j].clear_temporary_bonuses();
 	}
 	post_process_apply_combat_surrender(m_armies, m_players, m_losses, m_result, m_location, frame, m_town, m_artifacts,
-	                                    m_keeps_artifacts, are_real_armies, prisoners, m_escape_data);
+	                                    m_keeps_artifacts, are_real_armies, new_army, m_escape_data);
 }
 
 VA(0x00848a80, 0x76)

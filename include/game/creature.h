@@ -50,7 +50,7 @@ public:
 	virtual int                          get_number() const;
 	virtual float                        get_offense(bool ranged) const;
 	virtual float                        get_offense(bool ranged, t_creature_array const& army) const;
-	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool living) const;
+	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool as_living) const;
 	virtual std::string                  get_right_click_text() const;
 	virtual int                          get_shots() const;
 	virtual int                          get_speed() const;

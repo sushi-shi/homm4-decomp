@@ -4426,12 +4426,12 @@ void t_battlefield::end_combat()
 					(*armies[i])[place].clear_temporary_bonuses();
 			}
 
-			t_counted_ptr<t_army> prisoners;
+			t_counted_ptr<t_army> new_army;
 
 			post_process_apply_combat_surrender(armies, m_players, losses, result, location, context->get_adventure_frame(),
 			                                    context->get_town(), artifacts, keeps_artifacts, context->get_are_real_armies(),
-			                                    prisoners, *m_escape_data);
-			m_combat_window->set_new_army_ptr(prisoners);
+			                                    new_army, *m_escape_data);
+			m_combat_window->set_new_army_ptr(new_army);
 		}
 	}
 }
@@ -6209,7 +6209,7 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 		*text = replace_keywords(get_string(object_type, "retreat_override"), "%object_name", get_string(object_type, "name"));
 		break;
 	}
-	case k_escape_from_town:
+	case k_escape_from_town_or_to_neutral:
 		*text = k_text_no_retreat_from_town;
 		break;
 	case k_escape_town_blocked:
@@ -6285,7 +6285,7 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 		*text = replace_keywords(get_string(object_type, "surrender_override"), "%object_name", get_string(object_type, "name"));
 		break;
 	}
-	case k_escape_from_town:
+	case k_escape_from_town_or_to_neutral:
 		*text = k_text_no_surrender_to_neutral;
 		break;
 	case k_escape_town_blocked:

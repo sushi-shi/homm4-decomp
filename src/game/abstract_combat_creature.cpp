@@ -295,7 +295,7 @@ t_skill_mastery t_abstract_combat_creature::get_skill(t_skill_type skill) const
 
 // Shows the creature alive, also when it is dead.
 VA(0x0040cc50, 0x28)
-t_cached_ptr<t_bitmap_layer> t_abstract_combat_creature::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_abstract_combat_creature::get_portrait(int size, bool as_living) const
 {
 	return m_creature_stack->get_portrait(size, false);
 }

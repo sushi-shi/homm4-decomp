@@ -115,7 +115,7 @@ public:
 		return m_is_defender;
 	}
 	void load_game();
-	void net_cancel_spell(); // tells the other player that a spell has no effect; the name is a guess
+	void net_send_skip_creature_id(); // tells the other player that a spell has no effect; the name is a guess
 	bool net_request_surrender(); // true if the other player accepts
 	void net_send_retreat();
 	void new_game();

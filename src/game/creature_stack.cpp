@@ -559,7 +559,7 @@ int t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_sourc
 }
 
 VA(0x00651790, 0x36)
-t_cached_ptr<t_bitmap_layer> t_creature_stack::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_creature_stack::get_portrait(int size, bool as_living) const
 {
 	return t_cached_ptr<t_bitmap_layer>();
 }

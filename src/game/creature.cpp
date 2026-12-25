@@ -297,7 +297,7 @@ int t_creature::get_number() const
 }
 
 VA(0x0063dc10, 0x2a)
-t_cached_ptr<t_bitmap_layer> t_creature::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_creature::get_portrait(int size, bool as_living) const
 {
 	return get_creature_portrait(m_type, size);
 }

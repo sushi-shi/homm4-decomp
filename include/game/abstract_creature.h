@@ -60,7 +60,7 @@ public:
 	virtual int               get_maximum_spell_points() const = 0;
 	virtual int               get_number() const = 0;
 	virtual float             get_offense(bool ranged) const = 0;
-	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool living) const = 0;
+	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool as_living) const = 0;
 	virtual int                          get_shots() const = 0;
 	virtual t_skill_mastery              get_skill(t_skill_type skill) const = 0;
 	virtual int                          get_speed() const = 0;

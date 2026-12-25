@@ -364,8 +364,8 @@ public:
 	void                              set_obelisk_treasure_placed(t_obelisk_color color, bool placed);
 
 	void                              add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
-	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int color);
-	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int color);
+	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int type);
+	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int type);
 	void                              remove_gateway(t_counted_ptr<t_gateway> const& gateway);
 	void                              remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
 	bool                              activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,

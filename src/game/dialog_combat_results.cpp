@@ -141,11 +141,11 @@ void t_combat_results_dialog::create_buttons()
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 }
 
-static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creature const* creature, int size, bool living)
+static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creature const* creature, int size, bool as_living)
 {
 	t_cached_ptr<t_bitmap_layer> portrait;
 
-	portrait = creature->get_portrait(size, living);
+	portrait = creature->get_portrait(size, as_living);
 	window->set_bitmap(portrait, false);
 	window->set_help_balloon_text(creature->get_name(false, -1));
 }

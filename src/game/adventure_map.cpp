@@ -3887,20 +3887,20 @@ std::vector<t_counted_const_ptr<t_adv_ferry> > t_adventure_map::get_ferries_in_g
 }
 
 VA(0x004dc470, 0xa0)
-std::vector<t_counted_ptr<t_gateway> > t_adventure_map::get_gateways(int color)
+std::vector<t_counted_ptr<t_gateway> > t_adventure_map::get_gateways(int type)
 {
-	assert(color >= 0 && color < k_gateway_type_count);
-	if (color >= 0 && color < k_gateway_type_count)
-		return m_gateways[color];
+	assert(type >= 0 && type < k_gateway_type_count);
+	if (type >= 0 && type < k_gateway_type_count)
+		return m_gateways[type];
 	return std::vector<t_counted_ptr<t_gateway> >();
 }
 
 VA(0x004dc510, 0xa0)
-std::vector<t_counted_ptr<t_adv_teleporter_exit> > t_adventure_map::get_teleporter_exits(int color)
+std::vector<t_counted_ptr<t_adv_teleporter_exit> > t_adventure_map::get_teleporter_exits(int type)
 {
-	assert(color >= 0 && color < k_gateway_type_count);
-	if (color >= 0 && color < k_gateway_type_count)
-		return m_teleporter_exits[color];
+	assert(type >= 0 && type < k_gateway_type_count);
+	if (type >= 0 && type < k_gateway_type_count)
+		return m_teleporter_exits[type];
 	return std::vector<t_counted_ptr<t_adv_teleporter_exit> >();
 }
 

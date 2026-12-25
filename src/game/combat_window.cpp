@@ -3168,7 +3168,7 @@ void t_combat_window::net_surrender_requested(t_network_message* message)
 }
 
 VA(0x00636820, 0x21e)
-void t_combat_window::net_cancel_spell()
+void t_combat_window::net_send_skip_creature_id()
 {
 	try
 	{

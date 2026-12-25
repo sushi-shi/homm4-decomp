@@ -35,7 +35,7 @@ enum t_escape_status
 	k_escape_possible,
 	k_escape_not_available,
 	k_escape_object_prevents, // the object on the adventure map has a text of its own for it
-	k_escape_from_town,       // no retreat from a town, no surrender to neutral creatures
+	k_escape_from_town_or_to_neutral,       // no retreat from a town, no surrender to neutral creatures
 	k_escape_town_blocked,
 	k_escape_town_blocked_by_enemy,
 	k_escape_town_too_close,

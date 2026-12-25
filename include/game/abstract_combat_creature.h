@@ -83,7 +83,7 @@ public:
 	virtual std::string       get_name(bool with_article, int count) const;
 	virtual int               get_number() const;
 	virtual float             get_offense(bool ranged) const;
-	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool living) const;
+	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool as_living) const;
 	virtual int                          get_shots() const;
 	virtual t_skill_mastery              get_skill(t_skill_type skill) const;
 	virtual int                          get_speed() const;

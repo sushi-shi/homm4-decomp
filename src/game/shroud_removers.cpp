@@ -27,7 +27,7 @@ namespace
 {
 	float const k_ai_value = 750.0f;
 
-	int const k_cartographer_range = 36;
+	int const k_cartographer_water_range = 36;
 	int const k_eye_range = 9;
 	int const k_tower_range = 24;
 
@@ -131,7 +131,7 @@ void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_dire
 
 		if (owner != 0)
 		{
-			map->increase_visibility(owner->get_team(), point, size, k_cartographer_range, k_tile_explored, changes,
+			map->increase_visibility(owner->get_team(), point, size, k_cartographer_water_range, k_tile_explored, changes,
 			                         k_increase_visibility_water);
 			map->increase_visibility(owner->get_team(), point, size, k_tower_range, k_tile_explored, changes,
 			                         k_increase_visibility_land);

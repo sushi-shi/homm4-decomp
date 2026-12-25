@@ -57,8 +57,8 @@ void t_turn_duration_timer::on_idle()
 		on_time_expired();
 }
 
-// Retail bug: the time since the last count is taken away instead of added, so each stop gives a player up to a quarter of a
-// second.
+// Retail bug: the time since the last count is taken away instead of added, so each stop gives a player this time twice, up to
+// half a second.
 VA(0x008c9330, 0x4e)
 void t_turn_duration_timer::suspend(bool is_suspended)
 {

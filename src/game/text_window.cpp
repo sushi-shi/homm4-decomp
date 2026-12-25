@@ -381,10 +381,10 @@ t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font>& font, t_s
 {
 	m_end_handler = 0;
 	m_unknown_148 = 0;
-	m_row_time = m_time / m_scroll_range;
+	m_pixel_time = m_time / m_scroll_range;
 	m_elapsed_time = 0;
-	if (m_row_time > 50)
-		m_delay = m_row_time;
+	if (m_pixel_time > 50)
+		m_delay = m_pixel_time;
 	else
 		m_delay = 50;
 	set_delay(m_delay);
@@ -396,7 +396,7 @@ void t_scrolling_text_window::on_idle()
 	if (m_scroll_position <= m_scroll_range)
 	{
 		m_elapsed_time += m_delay;
-		if (m_elapsed_time >= m_row_time)
+		if (m_elapsed_time >= m_pixel_time)
 		{
 			m_elapsed_time = 0;
 			m_scroll_position++;

@@ -275,7 +275,8 @@ static t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> ma
 	return 0;
 }
 
-// The setups say who sits at which computer. The computer with the first human player moves those of the computer.
+// The setups say who sits at which computer. A computer player is moved by the machine of the last human player before it, or
+// by that of the first human if there is none before it.
 VA(0x0076b630, 0x1ce)
 void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
 {
@@ -878,13 +879,13 @@ void t_main_menu::start_tutorial()
 	t_counted_ptr<t_window> parent = get_parent();
 	std::string             path;
 
+	// Dead in retail (never read): the path. The tutorial comes from the archive of the game.
 	path = get_current_folder();
 	if (path[path.length() - 1] != '\\')
 		path += '\\';
 	path += "maps\\tutorial.h4c";
 
-	// Retail bug: the path is not used. The reference is that of the first campaign of the game.
-	t_campaign_file_ref                                   ref(static_cast<t_standard_campaign_id>(0));
+	t_campaign_file_ref                                   ref(k_standard_campaign_tutorial);
 	t_counted_ptr<t_single_scenario_campaign_file_header> header = create_single_scenario_campaign_file_header(ref, 0);
 
 	if (header == 0)
@@ -971,7 +972,7 @@ void t_main_menu::launch_game(t_counted_ptr<t_adventure_map> map)
 }
 
 VA(0x0076f7a0, 0x1a3)
-void t_main_menu::start_new_game(bool unknown)
+void t_main_menu::start_new_game(bool)
 {
 	t_counted_ptr<t_window>        parent = get_parent();
 	t_counted_ptr<t_adventure_map> map;
@@ -1675,16 +1676,16 @@ void t_main_menu::replay_intro_clicked(t_expansion_version version)
 	stop_music();
 
 	t_cinematic_window* window = new t_cinematic_window(t_window::get_main_window());
-	bool                has_sound_track = false;
+	bool                selects_sound_track = false;
 	int                 sound_track = 0;
 
 	if (k_text_cinematic_sound_track.c_str() != 0)
 	{
 		sound_track = atoi(k_text_cinematic_sound_track.c_str());
-		has_sound_track = true;
+		selects_sound_track = true;
 	}
 	window->init_bink(window, k_intro_names[version], std::string(), *k_intro_texts[version], k_intro_frames[version],
-	                  has_sound_track, sound_track);
+	                  selects_sound_track, sound_track);
 	window->run_modal(true);
 	set_visible(true);
 	play_music(music);

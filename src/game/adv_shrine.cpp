@@ -58,6 +58,7 @@ namespace
 		return result;
 	}
 
+	// If the map forbids all spells of the shrine, it teaches a forbidden one.
 	VA(0x0046b310, 0x1f6)
 	t_spell pick_spell(t_town_type alignment, int level, std::bitset<k_spell_count> const& allowed_spells, t_adventure_map& map)
 	{

@@ -112,6 +112,8 @@ static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_obje
 	dialog->add_display_window(window, stack.get_name(false));
 }
 
+// Retail bug: undead and mechanical creatures of a fitting alignment get nothing and are not refused
+// either, so an army of skeletons reads at the Temple of Death that it has prayed today already.
 VA(0x004727e0, 0x584)
 void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                     t_adventure_frame* frame)

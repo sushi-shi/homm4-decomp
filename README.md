@@ -92,6 +92,8 @@ The tools accept only these versions and check size and SHA-256, which are in
 | `heroes4.exe` | Complete 3.0, English, GOG, December 2002 | Visual C++ 6.0 SP5; zlib with SP3 |
 | `heroes4.exe` | Complete 3.0, Traditional Chinese. Optional: a [second target](docs/matching/second-target.md) from another compiler. | Visual C++ 6.0 without a service pack |
 | `heroes4.exe` | 1.1, Simplified Chinese. Optional. | Visual C++ 6.0 |
+| `heroes4.exe` | 2.2, English. Optional: tells `homm4 mac` what changed between the versions. | Visual C++ 6.0 SP5 |
+| `Heroes 4.pef` | 2.2.2 for the Mac, PowerPC. Optional: shows [helpers that it still calls](docs/matching/mac-program.md). | CodeWarrior |
 
 ## License
 

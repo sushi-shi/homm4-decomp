@@ -8,6 +8,7 @@ Start with [Getting started](../README.md#getting-started) and
 
 - [Matching one function](matching/README.md)
 - [The second target](matching/second-target.md), the same source from another compiler
+- [The Mac program](matching/mac-program.md), helpers that it still calls
 
 ## The compiler
 

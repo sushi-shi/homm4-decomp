@@ -201,7 +201,7 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 {
 	bool                    has_effect = false;
 	bool                    is_refused = true;
-	bool                    has_opponent = false;
+	bool                    has_unaffected = false;
 	t_creature_array const& creatures = army->get_creatures();
 	int                     i;
 
@@ -217,13 +217,13 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 				has_effect = true;
 		}
 		else
-			has_opponent = true;
+			has_unaffected = true;
 	}
 	if (is_refused)
 		return k_temple_negative;
 	if (!has_effect)
 		return k_temple_empty;
-	return has_opponent ? k_temple_some : k_temple_positive;
+	return has_unaffected ? k_temple_some : k_temple_positive;
 }
 
 VA(0x00473670, 0x23d)

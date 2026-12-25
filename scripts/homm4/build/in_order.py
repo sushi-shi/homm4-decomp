@@ -10,10 +10,14 @@ bytes to compare, and for what nothing refers to: a section that every object br
 between its neighbours, if it fills it to the byte.
 
     fold        a virtual table has another of several equal functions
-    bit         the mark for a base that a class has twice, in ??_R3. The compiler leaves it at one class of an object at most, and
-                another change of the headers moves it
+    bit         the mark for a base that a class has twice, in ??_R3. One class of an object has it at most, and which one follows
+                from the addresses of the classes in the compiler, as the order of the type information does
+                (docs/matching/README.md, "What the order of code and data says")
     mixed       the variables of one unit stand in another order in .bss, which follows from their names
     gap         there is more or less room between two sections than ours need
+    imports     LINK lists the functions of a DLL by the function of an object that uses them first: the functions from the last to the
+                first, and inside a function in the order of its code. Functions that LINK drops count, too, so this says something of
+                a function that the original does not have any more
     left over   a section of ours that has no place there: one unit brings a constant that it does not have in the original
     contents    everything else. It is a mistake of ours, also where the function itself is exact: the table of its exception
                 handlers shows the order of two equal cleanups, and so which of two branches the source has first
@@ -26,6 +30,7 @@ import struct
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Iterator
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import NamedTuple
 
@@ -92,6 +97,7 @@ class InOrder:
         self.findings: list[Finding] = []
         self.count: dict[str, Counter] = defaultdict(Counter)
         self.cut = [(part.start, part.end) for parts in vendor.stand_ins().values() for part in parts]
+        self.shuffled = self.check_imports()
         self.check(self.lay())
         self.report_left()
 
@@ -150,8 +156,8 @@ class InOrder:
             elif votes:
                 self.moved[here] = here + votes.most_common(1)[0][0]
             elif part.unit in self.rank and (section := self.where(self.ours, here)) != ".bss":
-                sites = self.beside.mine.fields(here, part.size) or ()
-                self.loose[section].append(part._replace(data=self.ours.read(here, part.size), fields=tuple((at, "") for at in sorted(sites))))
+                fields = tuple((at, "") for at in sorted(self.beside.mine.fields(here, part.size) or ()))
+                self.loose[section].append(part._replace(data=self.ours.read(here, part.size), fields=fields))
 
     def read_objects(self, objects: Path, folder: Path) -> None:
         """What LINK keeps of an object although nothing refers to it, and the common variables."""
@@ -212,7 +218,8 @@ class InOrder:
                     continue
                 if section != ".bss" and (round_up(end, part.align) != there or any(self.theirs.read(end, there - end))):
                     found = self.fill(section, taken[section], end, there, last.unit, part) or ()
-                    self.gaps.append((self.rank.get(last.unit, 0), self.rank.get(part.unit, 0), [self.loose[section][at].unit for _, at in found]))
+                    units = [self.loose[section][at].unit for _, at in found]
+                    self.gaps.append((self.rank.get(last.unit, 0), self.rank.get(part.unit, 0), units))
                     for place, at in found:
                         taken[section].add(at)
                         loose = self.loose[section][at]
@@ -270,6 +277,21 @@ class InOrder:
                     self.compare(there, part)
                 self.between(self.where(self.theirs, there + part.size) or section, there + part.size, after, part, next_)
 
+    def check_imports(self) -> set[str]:
+        """The DLLs whose functions stand in another order."""
+        shuffled = set()
+        for (_, dll, theirs), (_, _, ours) in zip(self.theirs.import_tables(), self.ours.import_tables()):
+            there, here = ([name for _, _, name, _ in entries] for entries in (theirs, ours))
+            blocks = SequenceMatcher(None, there, here, False).get_matching_blocks()
+            stay = {name for start, _, size in blocks for name in there[start:start + size]}
+            for at, name in enumerate(there):
+                if name not in stay:
+                    shuffled.add(dll)
+                    before = there[at - 1] if at else "nothing"
+                    place = "is missing" if name not in here else f"behind {here[here.index(name) - 1] if here[0] != name else 'nothing'}"
+                    self.findings.append(Finding("imports", theirs[at][1], 4, dll, f"{name} stands behind {before} there, {place} here"))
+        return shuffled
+
     def between(self, section: str, end: int, after: int, part: Part, next_: Part) -> None:
         """What stands between two parts there."""
         wanted = round_up(end, next_.align)
@@ -280,14 +302,22 @@ class InOrder:
         elif (here := self.as_ours(end, after, part, next_, section)) is not None:
             self.count[section]["as ours"] += after - end
             self.same.append((here, end, after))
+        elif self.shuffled and ".dll" in part.unit.lower() and next_.here - part.here - part.size == after - end:
+            # the address table, or the names behind it
+            ours = self.ours.read(part.here + part.size, after - end)
+            bad = sum(one != other for one, other in zip(self.theirs.read(end, after - end), ours))
+            self.count[section]["different"] += bad
+            self.count[section]["as ours"] += after - end - bad
         else:
             self.count[section]["gap"] += abs(after - wanted)
-            self.findings.append(Finding("gap", end, after - wanted, part.unit, f"{self.title(part)}, then {next_.unit} {self.title(next_)}"))
+            text = f"{self.title(part)}, then {next_.unit} {self.title(next_)}"
+            self.findings.append(Finding("gap", end, after - wanted, part.unit, text))
 
     def report_left(self) -> None:
         """Which of several units with the same constant has it too many cannot be told: it is one between two neighbours."""
         for section, part in self.left:
-            if any(self.agrees(part, place) for _, low, high in self.same for place in range(round_up(low, part.align), high - part.size + 1, part.align)):
+            places = (place for _, low, high in self.same for place in range(round_up(low, part.align), high - part.size + 1, part.align))
+            if any(self.agrees(part, place) for place in places):
                 continue
             others = [unit for low, high, units in self.gaps if low <= self.rank[part.unit] <= high for unit in units if unit != part.unit]
             self.findings.append(Finding("left over", 0, part.size, part.unit, f"{section} {part.data[:16].hex(' ', 4)}"
@@ -343,7 +373,12 @@ class InOrder:
         return equal > 0 and all(self.beside.verdict(*field) == EQUAL for field in fields)
 
     def title(self, part: Part) -> str:
-        return self.beside.title(part.here) if part.here >= 0 else part.data[:16].hex(" ", 4)
+        """Its first name, which a virtual table has behind the pointer to its type information."""
+        if part.here < 0:
+            return part.data[:16].hex(" ", 4)
+        labels = self.beside.labels
+        at = bisect_left(labels, part.here)
+        return self.beside.title(labels[at] if at < len(labels) and labels[at] < part.here + part.size else part.here)
 
     def lines(self) -> Iterator[str]:
         columns = ("laid", "filler", "as ours", "cut out", "gap", "different")

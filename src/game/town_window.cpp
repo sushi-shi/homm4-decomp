@@ -1144,6 +1144,8 @@ void t_town_window::creature_double_click(t_creature_array_window* window, int s
 VA(0x008b0f80, 0x62)
 void t_town_window::move_down_click(t_button* button)
 {
+	assert(m_garrison_window != 0);
+
 	t_army* army = m_army;
 	bool    is_foreign = army->get_owner_number() != m_frame->get_map()->get_local_player_number();
 
@@ -1154,6 +1156,8 @@ void t_town_window::move_down_click(t_button* button)
 VA(0x008b0ff0, 0x55)
 void t_town_window::move_up_click(t_button* button)
 {
+	assert(m_garrison_window != 0);
+
 	bool is_foreign = m_town->get_owner_number() != m_frame->get_map()->get_local_player_number();
 
 	if (m_army_window != 0)

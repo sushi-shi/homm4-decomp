@@ -6,11 +6,12 @@ t_seminary_window::choose_skill(t_button *, int)	99605a410ac6	equal to 2002 in s
 t_seminary_window::close_clicked(t_button *)	b59a9b1054ba	size and calls equal to 2002
 t_seminary_window::create_background()	a14a96426e15	size and calls equal to 2002
 t_seminary_window::create_buttons()	9ca177b4cef3	size and calls equal to 2002
-t_seminary_window::create_rings()	8792941e0039	form of 2002 except for the arguments Complete added to the windows
-t_seminary_window::create_skill_buttons()	97a3f70e76d8	form of 2002
-t_seminary_window::create_skill_toggle_button(t_screen_rect, t_skill, t_window *, int)	5ac9f129568c	form of 2002
 t_seminary_window::enable_learn(bool)	504756045a1c	size and calls equal to 2002
 t_seminary_window::get_learnable_skill(t_hero &, t_skill)	abb3699a29a8	size and calls equal to 2002
-t_seminary_window::hero_selection_change(t_creature_array_window *, int)	8cfbaa7fdae6	form of 2002
-t_seminary_window::select_skills(t_hero &)	585a23cbb98b	form of 2002: the assert was lost
 t_seminary_window::set_text()	1cd1c154ed9a	size and calls equal to 2002
+t_seminary_window::create_rings()	8792941e0039	compiled without Complete's frame argument of the two windows: equal
+t_seminary_window::create_skill_buttons()	97a3f70e76d8	compiled without Complete's listener: equal
+t_seminary_window::create_skill_toggle_button(t_screen_rect, t_skill, t_window *, int)	5ac9f129568c	compiled without Complete's listener: equal
+t_seminary_window::hero_selection_change(t_creature_array_window *, int)	8cfbaa7fdae6	compiled without Complete's listener: equal
+t_seminary_window::select_skills(t_hero &)	585a23cbb98b	compiled without Complete's listener: equal
+t_seminary_window::t_seminary_window(t_creature_array *, t_creature_array *, const t_stationary_adventure_object &, const std::string &, const std::vector<t_skill_type> &, t_window *, t_adventure_frame *)	b32afc83ad2b	compiled without Complete's listener: equal

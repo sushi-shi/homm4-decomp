@@ -62,7 +62,6 @@ t_town_window::create_garrison_window()	9812fcf1e304	compiled without Complete's
 t_town_window::creature_double_click(t_creature_array_window *, int)	03e220318530	one block under m_army.get() != 0 ||, as in 2002, put in; compiled without Complete's update_creature_windows() (2002 has its two ifs written out): all distances equal but one. Left, unexplained: +4 between the constructor and run_modal, no call; before: 2002 updates the two windows itself, five calls more; Complete has update_creature_windows()
 t_town_window::creature_portal_click(t_button *)	173ecb44b7c0	compiled without Complete's two tests, frame argument, discount and cost: equal; the player has a name as in buy_creatures, put in; before: the checks for the network and the frame argument of the dialogs are Complete's
 t_town_window::describe_building(t_button *, t_town_building)	b1231e8b32f9	2002 lacks Complete's check of the player or an argument, else the same
-t_town_window::describe_treasury(t_button *)	e0b362987e47	2002 lacks Complete's check of the player or an argument, else the same
 t_town_window::display_caravan_window()	baef69e20a69	compiled without Complete's arguments (town of the dialog, fourth of ok_dialog): equal
 t_town_window::display_growth_breakdown_window(t_button *, t_town_building)	08501bf011eb	read beside 2002, nothing lost
 t_town_window::divide_clicked(t_button *)	5c05e57065c1	read beside 2002, nothing lost
@@ -80,9 +79,6 @@ t_town_window::mage_guild(t_button *)	18b3f4d1cc6b	the window has a name again; 
 t_town_window::mana_vortex(t_button *)	bdba61b827f4	compiled without Complete's test of can_act(), the frame argument of the dialog and the fourth argument of ok_dialog, and with the owner's test in front of the delay: equal in all 107 distances. continue for a stack without a hero, put in. The frame of 2002 refutes the names garrison, army, has_garrison and dialog (one creature array near, the other and one bool far, the dialog near); the new names fit it, they are ours; before: the checks for the network and the frame argument of the dialogs are Complete's
 t_town_window::marketplace()	f08a4d4be4f1	update_materials() of 2002 put back, now equal
 t_town_window::menu_buy_building()	83632edcb90d	read beside 2002, nothing lost
-t_town_window::menu_click(int)	9202c3e7e80b	2002 lacks Complete's check of the player or an argument, else the same
-t_town_window::move_down_click(t_button *)	e0881de04939	2002 lacks Complete's check of the player or an argument, else the same
-t_town_window::move_up_click(t_button *)	b7e219b55289	2002 lacks Complete's check of the player or an argument, else the same
 t_town_window::on_close()	cf8a409b14d3	compiled without Complete's stop_listening(): equal; before: 7 bytes; not found
 t_town_window::on_materials_changed()	dee4c6799215	Complete's listener, not in 2002
 t_town_window::on_towns_changed()	5882e2618c16	Complete's listener, not in 2002
@@ -106,3 +102,7 @@ t_town_window::update_creature_windows()	0ec5e67736ba	read beside 2002, nothing 
 t_town_window::update_materials()	a22fda9c6652	read beside 2002, nothing lost
 t_town_window::update_nobility_display()	4d7881c34af7	read beside 2002, nothing lost
 t_town_window::~t_town_window()	d0edd704fba5	compiled without Complete's bases, chat window, close callback and the block for the cheats window: equal
+t_town_window::describe_treasury(t_button *)	b0b2675d63ce	compiled without Complete's set_default_result() and add_material(): equal; before: 2002 lacks Complete's check of the player or an argument, else the same
+t_town_window::menu_click(int)	9202c3e7e80b	compiled without Complete's question for the network game: equal
+t_town_window::move_down_click(t_button *)	e0881de04939	compiled without Complete's question for the owner, merge(m_garrison_window, true, true, true): equal; the assert in front is of 2002 and put in (that it asks for m_garrison_window is a guess, it is one of the counted pointers)
+t_town_window::move_up_click(t_button *)	b7e219b55289	compiled without Complete's question for the owner, merge(m_army_window, true, true, true): equal; the assert in front is of 2002 and put in (that it asks for m_garrison_window is a guess, it is one of the counted pointers)

@@ -92,6 +92,14 @@ int const k_map_version = 4;
 int const k_version = 19;
 int const k_max_spell_level = 5;
 int const k_start_portal_experience = 350;
+int const k_daily_portal_experience = 100;
+int const k_weekly_portal_experience = k_daily_portal_experience * k_days_in_week;
+
+// The gold of a day.
+int const k_village_hall_gold = 500;
+int const k_town_hall_gold = 750;
+int const k_city_hall_gold = 1000;
+int const k_grail_gold = 3000;
 
 // What a town is worth for the computer.
 DATA(0x00995d10)
@@ -1374,7 +1382,7 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 			}
 			if (building == k_building_stables)
 			{
-				if (arrays[index]->add_move_bonus(amount, type, 7) && show)
+				if (arrays[index]->add_move_bonus(amount, type, k_days_in_week) && show)
 					is_shown = true;
 				continue;
 			}
@@ -1854,7 +1862,7 @@ int t_town::get_growth(t_town_building building) const
 
 	if (building == k_building_creature_portal)
 	{
-		growth = 700 * k_population_scale / get_traits(m_portal_creature).experience;
+		growth = k_weekly_portal_experience * k_population_scale / get_traits(m_portal_creature).experience;
 		return growth;
 	}
 
@@ -1923,7 +1931,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	if (building == k_building_creature_portal)
 	{
 		creature = m_portal_creature;
-		base_growth = 700 * k_population_scale / get_traits(creature).experience;
+		base_growth = k_weekly_portal_experience * k_population_scale / get_traits(creature).experience;
 		needs_decimal = number_needs_decimal(base_growth);
 		nobility_growth = 0;
 		breeding_growth = 0;
@@ -2076,7 +2084,7 @@ void t_town::preprocess_new_day()
 			if (!has(building))
 				continue;
 
-			int growth = get_growth(building) / 7;
+			int growth = get_growth(building) / k_days_in_week;
 
 			m_population[building - k_building_dwelling_1] += growth;
 		}
@@ -2231,7 +2239,7 @@ void t_town::process_new_day()
 	give_spell_points(*this, restored, maximum);
 	aid_adjacent_armies(this, restored, maximum);
 	if (has(k_building_creature_portal))
-		m_portal_experience += 100;
+		m_portal_experience += k_daily_portal_experience;
 	if (get_owner_number() < 0)
 	{
 		neutral_growth();
@@ -2326,13 +2334,13 @@ int t_town::get_gold_production() const
 	int result;
 
 	if (has(k_building_city_hall))
-		result = 1000;
+		result = k_city_hall_gold;
 	else if (has(k_building_town_hall))
-		result = 750;
+		result = k_town_hall_gold;
 	else
-		result = 500;
+		result = k_village_hall_gold;
 	if (has(k_building_grail))
-		result += 3000;
+		result += k_grail_gold;
 	return result;
 }
 
@@ -2368,11 +2376,11 @@ void t_town::place(t_adventure_map& map, t_adv_map_point const& point)
 	while (is_enabled(hall) && hall <= k_building_city_hall)
 		enum_incr(hall);
 	if (hall == k_building_city_hall)
-		income = 1000;
+		income = k_city_hall_gold;
 	else if (hall == k_building_town_hall)
-		income = 750;
+		income = k_town_hall_gold;
 	else
-		income = 500;
+		income = k_village_hall_gold;
 	map.add_to_total_income(income);
 	map.add(this);
 }
@@ -2428,7 +2436,7 @@ void t_town::set_start_population()
 			m_population[building - k_building_dwelling_1] = get_traits(creature).growth * k_population_scale;
 		}
 	}
-	m_portal_experience = 700;
+	m_portal_experience = k_weekly_portal_experience;
 }
 
 VA(0x0089a710, 0x37b)
@@ -3401,7 +3409,7 @@ void t_town::read_postplacement(t_adventure_map& map)
 VA(0x0089e1a0, 0x8)
 void t_town::use_up_mana_vortex()
 {
-	m_mana_vortex_delay = 7;
+	m_mana_vortex_delay = k_days_in_week;
 }
 
 DATA(0x00acfa28)

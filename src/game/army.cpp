@@ -1736,7 +1736,7 @@ void t_army::compute_initial_alignment_and_xp()
 
 				t_creature_traits const& traits = get_traits(creature->get_creature_type());
 
-				m_initial_growth += traits.growth * traits.experience / 7;
+				m_initial_growth += traits.growth * traits.experience / k_days_in_week;
 			}
 		}
 	}

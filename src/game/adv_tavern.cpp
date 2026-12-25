@@ -97,7 +97,7 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 VA(0x00470df0, 0x1a)
 void t_adv_tavern::process_new_day()
 {
-	if (m_is_empty && m_day_count >= 7)
+	if (m_is_empty && m_day_count >= k_days_in_week)
 	{
 		m_is_empty = false;
 		m_day_count = 0;

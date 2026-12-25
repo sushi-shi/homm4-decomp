@@ -49,9 +49,6 @@
 
 namespace
 {
-	// The team that sees the darkness only, and none of what lies below.
-	int const k_team_view_nothing = 6;
-
 	class t_adventure_metatile_map : public t_metatile_map
 	{
 	public:
@@ -4082,7 +4079,7 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_team_view == 6)
+	if (impl.m_team_view == k_team_view_nothing)
 		return -1;
 	if (impl.m_team_view >= 0)
 	{

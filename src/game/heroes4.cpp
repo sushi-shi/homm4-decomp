@@ -106,7 +106,7 @@ void t_gray_window::paint(t_paint_surface& surface)
 
 VA(0x0073c2d0, 0xd6)
 t_game::t_game()
-	: t_windows_game("Heroes4", 107, 133)
+	: t_windows_game("Heroes4", 107, k_menu_without_cheats)
 {
 }
 

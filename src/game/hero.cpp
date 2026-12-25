@@ -69,7 +69,6 @@ static int const k_oldest_map_version = 8;
 static int const k_archery_shots = 12;
 static int const k_skill_choice_count = 3; // after a new level
 static int const k_mining_divisor = 200;   // of k_mining_income
-static int const k_last_backpack_place = 32000;
 
 DATA(0x00abaeb0)
 t_level_map_point_2d const t_hero::k_nobility_town_position_none(-1, -1, -1);

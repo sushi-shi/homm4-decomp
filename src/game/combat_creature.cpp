@@ -152,7 +152,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	{
 		m_default_spell = ::get_default_spell(type);
 		if (m_default_spell != k_spell_none && !is_curse(m_default_spell))
-			m_preferred_action = t_combat_cursor_mode(3);
+			m_preferred_action = k_combat_cursor_mode_spell;
 	}
 	else
 	{
@@ -1357,7 +1357,7 @@ void t_combat_creature::get_melee_effect(t_combat_creature const& target, int di
 				t_combat_creature_list                    creatures;
 
 				if (has_arc_breath)
-					objects = battlefield.get_multi_attack_targets(*this, target, angle, get_attack_range() + 9, true, false);
+					objects = battlefield.get_multi_attack_targets(*this, target, angle, get_attack_range() + k_breath_range, true, false);
 				else
 					objects = battlefield.get_multi_attack_targets(*this, target, angle, false, true);
 				for (it = objects.begin(); it != objects.end(); ++it)
@@ -1935,7 +1935,7 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 		duration = 1;
 		break;
 	case k_spell_sanctuary:
-		duration = 6;
+		duration = k_sanctuary_turns;
 		break;
 	}
 	if (duration > 0 && this == m_battlefield.get_acting_creature())
@@ -2411,7 +2411,7 @@ void t_combat_creature::clear_spell(t_spell spell, t_combat_action_message const
 		animate_death(false, message);
 		return;
 	case k_spell_frozen:
-		set_color(0, 0, 256, 256);
+		set_color(0, 0, k_normal_saturation, k_normal_brightness);
 		break;
 	case k_spell_magic_leech:
 		m_magic_leech_client = 0;
@@ -4514,7 +4514,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 		m_is_elevated = false;
 	// In an older game the sanctuary had no end.
 	if (version < 3 && m_spell_effects[k_spell_sanctuary].is_active && m_spell_effects[k_spell_sanctuary].duration <= 0)
-		m_spell_effects[k_spell_sanctuary].duration = 6;
+		m_spell_effects[k_spell_sanctuary].duration = k_sanctuary_turns;
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
 		if (m_spell_effects[spell].is_active)
@@ -4530,8 +4530,8 @@ bool t_combat_creature::read(t_combat_reader& reader)
 
 	m_hue = 0;
 	m_hue_delta = 0;
-	m_saturation = 256;
-	m_brightness = 256;
+	m_saturation = k_normal_saturation;
+	m_brightness = k_normal_brightness;
 	set_color(hue, hue_amount, saturation, brightness);
 	set_wait_animation();
 	return true;

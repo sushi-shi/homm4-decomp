@@ -14,11 +14,6 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-namespace
-{
-	int const k_last_backpack_place = 32000;
-}
-
 // The combat between the creatures of the script, which attack, and the army.
 class t_combat_context_script : public t_combat_context
 {

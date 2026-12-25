@@ -3185,7 +3185,7 @@ t_handler_1<t_combat_creature&> t_battlefield::multi_attack(t_combat_creature& c
 	angle.position = creature.get_cell_position();
 	angle.angle = get_angle(creature.get_footprint_center(), target.get_object()->get_footprint_center());
 	if (is_breath)
-		targets = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + 9, true, false);
+		targets = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + k_breath_range, true, false);
 	else
 		targets = get_multi_attack_targets(creature, target, angle, false, true);
 	for (position = targets.begin(); position != targets.end(); ++position)
@@ -3222,7 +3222,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	point = attacker.get_footprint_center(position);
 	start = point;
 	distance = target.get_object()->get_footprint_center(target_position) - point;
-	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size() + 18) * 8;
+	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size() + k_breath_range * 2) * 8;
 	sign = sign_of(distance);
 	distance = abs(distance);
 	length = distance.column;
@@ -3338,7 +3338,7 @@ void t_battlefield::show_multi_attack_targets(t_combat_creature& creature, t_att
 		return;
 	}
 	if (is_breath)
-		objects = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + 9, true, false);
+		objects = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + k_breath_range, true, false);
 	else
 		objects = get_multi_attack_targets(creature, target, angle, false, true);
 	for (position = objects.begin(); position != objects.end(); ++position)
@@ -5877,6 +5877,7 @@ t_combat_creature* t_battlefield::find_summoned_creature(t_spell spell, t_creatu
 }
 
 static int const k_battlefield_version = 6; // of the saved combat
+static int const k_turns_without_sanctuary = 3; // for the side whose last sanctuary has ended
 
 static bool read_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_cell>& map, int file_version)
 {
@@ -6041,7 +6042,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		{
 			if (has_sanctuary[i])
 			{
-				m_sanctuary_turns[i] = m_turn + 3;
+				m_sanctuary_turns[i] = m_turn + k_turns_without_sanctuary;
 				m_sanctuary_speeds[i] = INT_MAX;
 			}
 			else
@@ -6642,7 +6643,7 @@ void t_battlefield::update_movement_shading()
 VA(0x0057bf40, 0x32)
 void t_battlefield::sanctuary_cast(bool defender)
 {
-	m_sanctuary_turns[defender] = m_turn + 9;
+	m_sanctuary_turns[defender] = m_turn + (k_sanctuary_turns + k_turns_without_sanctuary);
 	m_sanctuary_speeds[defender] = m_acting_creature->get_adjusted_speed();
 }
 
@@ -6657,7 +6658,7 @@ void t_battlefield::sanctuary_ended(bool defender)
 			return;
 	}
 
-	int turn = m_turn + 3;
+	int turn = m_turn + k_turns_without_sanctuary;
 	int speed = m_acting_creature->get_adjusted_speed();
 
 	if (turn < m_sanctuary_turns[defender] || turn == m_sanctuary_turns[defender] && speed > m_sanctuary_speeds[defender])

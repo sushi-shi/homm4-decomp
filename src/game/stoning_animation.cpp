@@ -35,7 +35,7 @@ void t_stoning_animation::on_idle()
 		animation_ended();
 		if (m_creature.get_number() > 0)
 		{
-			m_creature.set_saturation(256);
+			m_creature.set_saturation(k_normal_saturation);
 			m_battlefield.invalidate(m_creature);
 			m_creature.set_wait_animation();
 			m_battlefield.update_state();
@@ -43,7 +43,7 @@ void t_stoning_animation::on_idle()
 		}
 		if (!m_creature.is_summoned() || m_creature.can_use_rebirth())
 		{
-			m_creature.set_color(0, 0, 256, 256);
+			m_creature.set_color(0, 0, k_normal_saturation, k_normal_brightness);
 			m_battlefield.invalidate(m_creature);
 			m_creature.animate_death(true, get_action_message());
 			return;
@@ -61,7 +61,7 @@ void t_stoning_animation::on_idle()
 	m_battlefield.invalidate(m_creature);
 }
 
-static int const k_frozen_brightness = 500; // in parts of 256, as the saturation
+static int const k_frozen_brightness = 500; // in parts of k_normal_brightness
 static int const k_frozen_saturation = 400;
 
 VA(0x008790a0, 0x141)
@@ -95,7 +95,7 @@ void t_freeze_animation::on_idle()
 	else if (hue_delta == 0)
 	{
 		saturation = 0;
-		brightness = 256;
+		brightness = k_normal_brightness;
 	}
 	brightness += 15;
 	if (brightness > k_frozen_brightness)

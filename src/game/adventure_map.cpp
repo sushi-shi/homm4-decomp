@@ -3296,7 +3296,7 @@ void t_adventure_map::choose_next_month_creature()
 				{
 					if (creature_counts[creature] * 4 < group_counts[group])
 						continue;
-					if (traits.level > 2 && day <= 28)
+					if (traits.level > 2 && day <= k_days_in_month)
 						continue;
 				}
 				else if (creature_counts[creature] == 0)

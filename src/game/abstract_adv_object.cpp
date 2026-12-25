@@ -1,6 +1,7 @@
 #include "precompiled.h"
 
 #include "adventure_object.h"
+#include "bitmap_layer.h"
 #include "va.h"
 
 VA(0x00404ba0, 0x7)
@@ -19,7 +20,7 @@ VA(0x00404bf0, 0x3d)
 void t_abstract_adv_object::draw_subimage_to(int subimage, unsigned long time, t_abstract_bitmap<unsigned short>& destination,
                                              t_screen_point const& point) const
 {
-	draw_subimage_to(subimage, time, get_subimage_rect(subimage, time), destination, point, 0xf);
+	draw_subimage_to(subimage, time, get_subimage_rect(subimage, time), destination, point, k_opaque_alpha);
 }
 
 VA(0x00404c30, 0x33)

@@ -21,6 +21,10 @@ class t_bitmap_layer;
 class t_combat_actor_model;
 class t_counted_idle_processor;
 
+// With these the colors are those of the model. Less is grayer or darker.
+int const k_normal_saturation = 256;
+int const k_normal_brightness = 256;
+
 class t_combat_actor : public t_abstract_combat_object
 {
 public:
@@ -113,7 +117,7 @@ protected:
 	virtual bool write(t_combat_writer& writer) const;
 
 	t_counted_ptr<t_counted_idle_processor> m_animation;
-	int                                     m_brightness; // 256 for the colors of the model
+	int                                     m_brightness; // k_normal_brightness for the colors of the model
 	t_combat_actor_action_id                m_current_action;
 	t_direction                             m_current_direction;
 	int                                     m_current_frame;
@@ -122,7 +126,7 @@ protected:
 	int                                     m_hue_delta; // 0 for the colors of the model
 	int                                     m_hue;
 	t_cached_ptr<t_combat_actor_model>      m_model;
-	int                                     m_saturation; // 256 for the colors of the model
+	int                                     m_saturation; // k_normal_saturation for the colors of the model
 	bool                                    m_is_shadow_enabled;
 };
 

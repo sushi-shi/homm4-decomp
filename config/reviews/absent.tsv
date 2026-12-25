@@ -47,7 +47,6 @@ adventure_ai	?get_distance_points@t_adv_ai_data_cache@@QAEABV?$vector@Ut_distanc
 adventure_ai	?get_mage_guild_level@t_adventure_ai@@QBEHXZ	not determinable	adventure_ai.h	m_buildable_mage_guild_level is still there with its -1, but nothing computes it.
 adventure_ai	?is_expendable_object@?%c:\work\game\adventure_ai.cpp@@YA_NPBVt_adventure_object@@@Z	not determinable		Its class or file is still there; size and calls do not settle the body.
 adventure_ai	?mark_army_on_distance_map@t_adventure_ai@@IAEXPAVt_army@@@Z	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
-adventure_ai	?swap_artifacts@t_ai_army_builder@@IAEXAAVt_creature_array@@0@Z	not determinable		Its class or file is still there; size and calls do not settle the body.
 adventure_ai	?update_invalidated_threat@t_adventure_ai@@IAEXXZ	not determinable		Its class or file is still there; size and calls do not settle the body.
 adventure_events_base	?get_team_turn_on@t_adventure_event_base@@QAEHXZ	reworked	set_playback	Complete's events know their playback.
 adventure_events_base	?set_handler@t_adventure_event_base@@QAEXABV?$t_handler_1@PAVt_adventure_event_base@@@@@Z	reworked	set_playback	Complete's events know their playback.

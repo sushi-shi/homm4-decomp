@@ -66,7 +66,7 @@ public:
 	virtual bool                         is_undead() const;
 	virtual bool                         knows_spell(t_spell spell) const;
 	virtual bool                         preplacement(t_adventure_map& map, int pass, t_player* player);
-	virtual void                         process_new_day(t_player* player, bool in_town, t_creature_array* army, int day);
+	virtual void                         process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day);
 	virtual bool                         read(std::streambuf& stream);
 	virtual bool                         read_from_map(std::streambuf& stream);
 	virtual void                         remove(int count);

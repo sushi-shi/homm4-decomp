@@ -1387,9 +1387,9 @@ static t_creature_type choose_summoned_creature(t_creature_array& army, int leve
 }
 
 VA(0x0072da20, 0x114)
-void t_hero::process_new_day(t_player* player, bool in_town, t_creature_array* army, int day)
+void t_hero::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
 {
-	t_creature_stack::process_new_day(player, in_town, army, day);
+	t_creature_stack::process_new_day(player, creatures_grow, army, day);
 	if (m_is_dead)
 		return;
 	get_hit_points();

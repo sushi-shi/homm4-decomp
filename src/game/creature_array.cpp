@@ -467,7 +467,7 @@ bool t_creature_array::is_graveyard() const
 }
 
 VA(0x00640220, 0x8a)
-void t_creature_array::process_new_day(bool in_town)
+void t_creature_array::process_new_day(bool creatures_grow)
 {
 	t_adventure_map* map = get_map();
 	t_player*        owner = get_owner();
@@ -480,7 +480,7 @@ void t_creature_array::process_new_day(bool in_town)
 	{
 		if (m_stacks[i]->get_number() == 0)
 			continue;
-		m_stacks[i]->process_new_day(owner, in_town, this, day);
+		m_stacks[i]->process_new_day(owner, creatures_grow, this, day);
 	}
 }
 

@@ -191,7 +191,7 @@ t_creature_stack::~t_creature_stack()
 }
 
 VA(0x00651070, 0xfe)
-void t_creature_stack::process_new_day(t_player* player, bool in_town, t_creature_array* army, int day)
+void t_creature_stack::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
 {
 	int i = m_timed_bonuses.size();
 

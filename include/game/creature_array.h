@@ -176,7 +176,7 @@ public:
 	void            on_begin_turn();
 	void            on_end_turn();
 	bool            preplacement(t_adventure_map& map, int player_number, t_player* player);
-	void            process_new_day(bool in_town);
+	void            process_new_day(bool creatures_grow);
 	bool            read(std::streambuf& stream);
 	bool            read_from_map(std::streambuf& stream);
 	void            read_postplacement(t_adventure_map& map);

@@ -114,6 +114,57 @@ src/game/adv_actor_model.cpp	15	0
 include/game/adv_actor_model.h	2	0	
 src/game/adv_actor_model_cache.cpp	15	0	
 include/game/adv_actor_model_cache.h	0	0	
+src/game/adv_object_model.cpp	33	4	the two functions for the flags of the footprint stand in front of their callers, as the executable has them; the versions have names
+include/game/adv_object_model.h	11	0	
+src/game/adv_object_model_cache.cpp	2	0	
+include/game/adv_object_model_cache.h	0	0	
+src/game/adv_object_strings.cpp	10	0	
+include/game/adv_object_strings.h	0	0	
+src/game/adv_object_type.cpp	64	0	
+include/game/adv_object_type.h	6	0	
+include/game/adv_object_type_properties.h	14	0	
+src/game/adv_ocean_bottle.cpp	2	0	
+include/game/adv_ocean_bottle.h	0	0	
+src/game/adv_prison.cpp	11	0	
+include/game/adv_prison.h	0	0	
+src/game/adv_sacred_fountain.cpp	3	0	
+include/game/adv_sacred_fountain.h	0	0	
+src/game/adv_sea_chest.cpp	7	0	the name of the artifact has no article
+include/game/adv_sea_chest.h	0	0	
+src/game/adv_shipyard.cpp	12	0	
+include/game/adv_shipyard.h	1	0	
+src/game/adv_shrine.cpp	19	0	
+include/game/adv_shrine.h	4	0	
+src/game/adv_sign.cpp	7	1	the version has a name
+include/game/adv_sign.h	0	0	
+src/game/adv_sphinx.cpp	5	0	
+include/game/adv_sphinx.h	0	0	
+src/game/adv_subterranean_gate.cpp	15	0	
+include/game/adv_subterranean_gate.h	0	0	
+src/game/adv_tavern.cpp	5	0	
+include/game/adv_tavern.h	0	0	
+src/game/adv_teleporter_entrance.cpp	3	0	
+include/game/adv_teleporter_entrance.h	1	0	
+src/game/adv_teleporter_exit.cpp	4	0	
+include/game/adv_teleporter_exit.h	1	0	
+src/game/adv_temple.cpp	11	0	show_bonus and get_result stand in front of their callers; the thunks are in the order of the executable now
+include/game/adv_temple.h	1	0	
+src/game/adv_trading_post.cpp	2	0	
+include/game/adv_trading_post.h	0	0	
+src/game/adv_training_grounds.cpp	4	0	
+include/game/adv_training_grounds.h	0	0	
+src/game/adv_treasure_chest.cpp	8	0	write stands in front of read, as in 2002
+include/game/adv_treasure_chest.h	1	0	
+src/game/adv_tree_of_knowledge.cpp	9	0	two texts that the table lacks
+include/game/adv_tree_of_knowledge.h	0	0	
+src/game/adv_whirlpool.cpp	5	0	
+include/game/adv_whirlpool.h	0	0	
+src/game/adv_windmill.cpp	15	0	the music that does not come back
+include/game/adv_windmill.h	0	0	
+src/game/adventure_enemy_marker.cpp	17	0	
+include/game/adventure_enemy_marker.h	16	0	
+src/game/adv_blacksmith.cpp	21	0	the test for "allowed" looks up the item instead of the weapon; the conservatory can divide by 0
+include/game/adv_blacksmith.h	2	0	
 
 # 2: adventure_frame to attackable_obstacle
 include/game/adventure_frame_listener.h	1	0	-

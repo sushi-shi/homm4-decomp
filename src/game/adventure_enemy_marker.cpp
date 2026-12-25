@@ -88,14 +88,14 @@ namespace
 	// The owner of the army has not seen the tile.
 	bool blocked_by_shroud(t_creature_array const& army, t_adventure_tile const& tile, t_path_search_type type)
 	{
-	if ((type != k_path_search_visible && type != k_path_search_caravan) || !get_enable_shroud())
-		return false;
+		if ((type != k_path_search_visible && type != k_path_search_caravan) || !get_enable_shroud())
+			return false;
 
-	t_player* owner = army.get_owner();
+		t_player* owner = army.get_owner();
 
-	return owner != 0 && tile.get_visibility(owner->get_team()) == k_tile_unexplored;
+		return owner != 0 && tile.get_visibility(owner->get_team()) == k_tile_unexplored;
+	}
 }
-} // namespace
 
 t_adv_path_sector::t_adv_path_sector()
 {

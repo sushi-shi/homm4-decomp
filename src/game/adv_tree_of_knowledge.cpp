@@ -34,6 +34,8 @@ t_adv_tree_of_knowledge::t_adv_tree_of_knowledge(std::string const& model_name)
 {
 }
 
+// Retail bug: an army without a hero reads that dead heroes are ineligible, for are_dead is true
+// for it too. The table has a text "no_heroes" that nobody asks for.
 VA(0x00475bd0, 0x775)
 void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                                t_adventure_frame* frame)
@@ -120,6 +122,8 @@ void t_adv_tree_of_knowledge::select_heroes_dialog(std::vector<t_hero*> const& h
 		text = replace_keywords(get_text("Initial"), k_gold_cost, k_gold);
 	else
 		text = replace_keywords(get_text("Initial"), k_gems_cost, k_gems);
+	// Retail bug: the table has no text "help.rejected" (it has "help_visited" and "help.empty"),
+	// so the help of a hero who cannot be chosen is empty.
 	dialog = new t_dialog_tree_of_knowledge(frame);
 	dialog->init_dialog(heroes, get_text("name"), text, get_text("help.rejected"), *this, army, m_cost_type);
 	dialog->run_modal();

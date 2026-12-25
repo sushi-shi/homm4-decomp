@@ -1,4 +1,4 @@
-// Each hero gets experience there, the more the more of them he has seen.
+// A hero gets experience there, and more in each further one. The game calls it Dream Teacher.
 //
 // Evidence: the debug map has the class.
 #ifndef ADV_SPHINX_H

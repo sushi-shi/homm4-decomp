@@ -378,11 +378,14 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 
 } // namespace
 
-DATA(0x00ac0448) static t_external_string const k_text_map_name("map_name");
+DATA(0x00ac0448)
+static t_external_string const k_text_map_name("map_name");
 
 // The names of the pictures, for the expansion that a map needs.
-DATA(0x00ac0418) static std::string const k_map_type_names[] = {"original", "expansion", "expansion_2"};
-DATA(0x00ac0408) static std::string const k_multiplayer_suffix = "_multiplayer";
+DATA(0x00ac0418)
+static std::string const k_map_type_names[] = {"original", "expansion", "expansion_2"};
+DATA(0x00ac0408)
+static std::string const k_multiplayer_suffix = "_multiplayer";
 
 VA(0x007b04b0, 0x1c5)
 std::string get_map_type_help_name(t_map_header const& header)
@@ -544,7 +547,8 @@ void t_new_map_item::set_columns(int name_width, int size_x, int players_x, int 
 	move_column(m_map_type_window.get(), map_type_x, column_width, true);
 }
 
-DATA(0x00ac03f0) extern t_external_string const k_text_parent_folder("parent_folder");
+DATA(0x00ac03f0)
+extern t_external_string const k_text_parent_folder("parent_folder");
 
 inline t_bitmap_layer const* t_new_map_item::get_map_type_icon(t_map_header const& header) const
 {
@@ -722,8 +726,10 @@ t_toggle_button* t_new_map_dialog::create_toggle_button(std::string const& name,
 static t_screen_point const k_title_margin(8, 4);
 static int const            k_title_height = k_title_margin.y + 44;
 
-DATA(0x00ac0358) static t_external_string const k_text_details("details");
-DATA(0x00ac0340) static t_external_string const k_text_details_help("details_help"); // Dead in retail (never read)
+DATA(0x00ac0358)
+static t_external_string const k_text_details("details");
+DATA(0x00ac0340)
+static t_external_string const k_text_details_help("details_help"); // Dead in retail (never read)
 
 VA(0x007b3ce0, 0x17d1)
 void t_new_map_dialog::create_controls()

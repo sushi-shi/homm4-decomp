@@ -402,6 +402,7 @@ bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellboo
 
 // Retail bug: dead heroes have wounds too and are not left out in front of the question whether
 // anybody is wounded. So with a dead hero and nobody else to heal the spell is paid for nothing.
+// Divine Intervention does not bring dead heroes back here, although its text says so.
 VA(0x00507440, 0x2b0)
 bool t_adventure_frame::cast_mass_healing(t_creature_array& army, int caster, t_spellbook_window_data const& data)
 {
@@ -547,7 +548,7 @@ DATA(0x00a999b0)
 static t_external_string const k_text_too_many_armies("too_many_armies.spells");
 
 // The army goes to the nearest town, if possible to one without an enemy near it. An army that
-// leaves a building becomes an army of its own on the map.
+// leaves a building becomes an army of its own on the map. The ship of an army at sea is gone.
 VA(0x005085e0, 0x7d5)
 bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town)
 {
@@ -642,6 +643,8 @@ bool t_adventure_frame::cast_pathfinding(t_creature_array& army, int caster, t_s
 	return true;
 }
 
+// Retail bug: whether the spell is active already is not asked, as it is for the other spells. Who
+// casts it again on the same day pays for nothing.
 bool t_adventure_frame::cast_visions(t_creature_array& army, int caster, t_spellbook_window_data const& data)
 {
 	assert(caster >= 0 && caster < t_creature_array::k_size);

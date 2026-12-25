@@ -158,6 +158,9 @@ void t_dialog_file::cancel_click(t_button* button)
 	close();
 }
 
+// Retail bug: while the selected file is in sight, each step of the scrollbar releases its button
+// and presses it again, and that selects the file anew. So the name that the player has typed for a
+// saved game is replaced by the one of the selected file (t_dialog_save_game::select_file).
 VA(0x006b0ca0, 0x454)
 void t_dialog_file::file_scroll(t_scrollbar* scrollbar, int position)
 {

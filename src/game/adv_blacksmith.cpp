@@ -412,6 +412,8 @@ void t_adv_conservatory::create_items_list()
 
 		while (count < k_conservatory_spell_counts[i])
 		{
+			// Retail bug: if the map allows fewer spells of a level than there are places,
+			// remaining is 0 and random(0) divides by 0.
 			int number = random(remaining);
 
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))

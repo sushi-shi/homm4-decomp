@@ -2500,11 +2500,20 @@ bool t_town::update_model()
 	return result;
 }
 
+void add_spell(t_spell spell, std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
+               t_adventure_map& map)
+{
+	t_guild_spell guild_spell;
+
+	assert(!chosen_spells[spell]);
+	guild_spell.spell = spell;
+	guild_spell.is_available = false;
+	spells.push_back(guild_spell);
+	chosen_spells[spell] = true;
+	map.increment_spell_count(spell);
+}
+
 static void get_spells_of_level(std::bitset<k_spell_count>& result, t_town_type alignment, int level);
-static void add_spell(t_spell spell, std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
-                      t_adventure_map& map);
-static void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& possible_spells,
-                             std::bitset<k_spell_count>& chosen_spells, t_adventure_map& map);
 static bool select_new_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
                              std::bitset<k_spell_count> const& possible_spells, t_adventure_map& map);
 static bool add_high_priority_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
@@ -2587,17 +2596,35 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 	m_spells.swap(spells);
 }
 
-static void add_spell(t_spell spell, std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
-                      t_adventure_map& map)
+VA(0x0089b490, 0xfd)
+inline void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& possible_spells,
+                             std::bitset<k_spell_count>& chosen_spells, t_adventure_map& map)
 {
-	t_guild_spell guild_spell;
+	unsigned int number = random(possible_spells.count());
+	t_spell      spell;
 
-	assert(!chosen_spells[spell]);
-	guild_spell.spell = spell;
-	guild_spell.is_available = false;
-	spells.push_back(guild_spell);
-	chosen_spells[spell] = true;
-	map.increment_spell_count(spell);
+	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (!possible_spells[spell])
+			continue;
+		if (number-- == 0)
+			break;
+	}
+	add_spell(spell, spells, chosen_spells, map);
+}
+
+VA(0x0089b590, 0x1a5)
+static bool select_new_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
+                             std::bitset<k_spell_count> const& possible_spells, t_adventure_map& map)
+{
+	std::bitset<k_spell_count> available_spells = possible_spells;
+
+	available_spells &= ~chosen_spells;
+	if (!available_spells.any())
+		return false;
+	available_spells = map.select_spells(available_spells);
+	add_random_spell(spells, available_spells, chosen_spells, map);
+	return true;
 }
 
 // One of the important spells, when the town has none of them yet.
@@ -2628,37 +2655,6 @@ static void get_spells_of_level(std::bitset<k_spell_count>& result, t_town_type 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		result[spell] = get_spell_alignment(spell) == alignment && get_spell_level(spell) == level
 		                && is_teachable(spell);
-}
-
-VA(0x0089b490, 0xfd)
-static void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& possible_spells,
-                             std::bitset<k_spell_count>& chosen_spells, t_adventure_map& map)
-{
-	unsigned int number = random(possible_spells.count());
-	t_spell      spell;
-
-	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-	{
-		if (!possible_spells[spell])
-			continue;
-		if (number-- == 0)
-			break;
-	}
-	add_spell(spell, spells, chosen_spells, map);
-}
-
-VA(0x0089b590, 0x1a5)
-static bool select_new_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
-                             std::bitset<k_spell_count> const& possible_spells, t_adventure_map& map)
-{
-	std::bitset<k_spell_count> available_spells = possible_spells;
-
-	available_spells &= ~chosen_spells;
-	if (!available_spells.any())
-		return false;
-	available_spells = map.select_spells(available_spells);
-	add_random_spell(spells, available_spells, chosen_spells, map);
-	return true;
 }
 
 VA(0x0089b740, 0x3c)

@@ -447,7 +447,7 @@ void initialize_available_portraits()
 		{
 			for (j = 0; j < k_hero_portrait_count; j++)
 			{
-				if (_stricmp(k_gathering_storm_portraits[i], k_portraits[j].name) == 0)
+				if (_strcmpi(k_gathering_storm_portraits[i], k_portraits[j].name) == 0)
 				{
 					g_available_portraits[j] = false;
 					break;
@@ -461,7 +461,7 @@ void initialize_available_portraits()
 		{
 			for (j = 0; j < k_hero_portrait_count; j++)
 			{
-				if (_stricmp(k_winds_of_war_portraits[i], k_portraits[j].name) == 0)
+				if (_strcmpi(k_winds_of_war_portraits[i], k_portraits[j].name) == 0)
 				{
 					g_available_portraits[j] = false;
 					break;

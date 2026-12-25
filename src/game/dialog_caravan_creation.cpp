@@ -156,19 +156,20 @@ static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& 
 	return left_type < right_type;
 }
 
-// Not exact: from the garrison on `layer` is in another register; the calls agree.
+// Not exact: the original stops copying three calls earlier, at find("to_town_released"): it lacks about 85 tuples in front.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
 	int       player_number = m_map->get_local_player_number();
 	t_player* player = &m_map->get_local_player();
-	t_army*   army = 0;
 	bool      is_allied = false;
 
 	if (m_town->get_owner_number() != player_number)
 	{
 		is_allied = true;
-		army = m_town_window->get_trading_army(m_town).get();
+
+		t_army* army = m_town_window->get_trading_army(m_town).get();
+
 		if (army == 0 || army->get_owner_number() != player_number)
 		{
 			ok_dialog(k_text_no_owned_troops, true, "", true);
@@ -254,7 +255,9 @@ bool t_dialog_caravan_creation::init_dialog()
 	text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text->set_justification(k_justify_center);
 	m_image.set_town(m_town);
-	g_town_list_bitmaps.get(0);
+
+	t_bitmap_group* town_bitmaps = g_town_list_bitmaps.get(0); // Dead in retail (never read)
+
 	layer = m_bitmaps->find("target_town_picture");
 
 	t_buffer_window* picture = new t_buffer_window(layer->get_rect().top_left(), background);
@@ -607,6 +610,7 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 }
 
 // Takes the places out of the lists that do not belong to the player any more.
+// Not exact: here the iterator has a second copy that runs along for the target of erase.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()
 {
@@ -618,8 +622,8 @@ void t_dialog_caravan_creation::on_towns_changed()
 		return;
 	}
 
-	int  position = m_visible_locations[0].index;
 	bool changed = false;
+	int  position = m_visible_locations[0].index;
 
 	for (int type = 0; type < k_location_type_count; type++)
 	{
@@ -627,7 +631,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 
 		for (i = m_locations[type].begin(); i != m_locations[type].end(); i++)
 		{
-			if (m_map->get_local_player_number() == (*i)->get_owner_number())
+			if ((*i)->get_owner_number() == m_map->get_local_player_number())
 				continue;
 
 			int index = i - m_locations[type].begin();
@@ -1195,7 +1199,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 	}
 	else
 	{
-		assert(!location.is_town);
+		assert(m_location_type == k_to_town);
 
 		t_adv_dwelling* dwelling = location.dwelling;
 		t_town*         destination = m_town;

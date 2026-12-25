@@ -62,9 +62,7 @@ protected:
 	virtual void mark_eluded_armies();
 	void         mark_eluded_army(t_army const& army);
 	virtual void on_end();
-	virtual void on_starting_new_square()
-	{
-	}
+	virtual void on_starting_new_square();
 	void         play_walking_sound();
 	void         prepare_move(int index);
 	void         report_stealth();
@@ -107,9 +105,7 @@ public:
 	virtual ~t_enemy_army_mover();
 
 protected:
-	virtual void expend_movement(int amount)
-	{
-	}
+	virtual void expend_movement(int amount);
 	virtual void mark_eluded_armies()
 	{
 	}

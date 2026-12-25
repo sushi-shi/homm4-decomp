@@ -157,3 +157,8 @@ void t_treasure_chest_window::gold_change(t_button* button)
 	else
 		m_modal_result = 1;
 }
+
+void t_treasure_chest_window::close_click(t_button* button)
+{
+	close(true);
+}

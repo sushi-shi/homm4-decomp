@@ -32,10 +32,7 @@ namespace
 	class t_devour_end : public t_handler_base_1<t_window*>
 	{
 	public:
-		t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, int count, t_combat_action_message const& message)
-			: m_battlefield(battlefield), m_creature(creature), m_message(message), m_count(count)
-		{
-		}
+		t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, int count, t_combat_action_message const& message);
 
 		virtual void operator()(t_window* window);
 
@@ -45,6 +42,12 @@ namespace
 		t_combat_action_message m_message;
 		int                     m_count;
 	};
+
+	t_devour_end::t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, int count,
+	                           t_combat_action_message const& message)
+		: m_battlefield(battlefield), m_creature(creature), m_message(message), m_count(count)
+	{
+	}
 
 	VA(0x00552430, 0x54)
 	void t_devour_end::operator()(t_window* window)
@@ -58,10 +61,7 @@ namespace
 	class t_devour : public t_handler_base
 	{
 	public:
-		t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, int count)
-			: m_attacker(attacker), m_battlefield(battlefield), m_target(target), m_count(count)
-		{
-		}
+		t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, int count);
 
 		virtual void operator()();
 
@@ -71,6 +71,11 @@ namespace
 		t_combat_creature& m_target;
 		int                m_count;
 	};
+
+	t_devour::t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, int count)
+		: m_attacker(attacker), m_battlefield(battlefield), m_target(target), m_count(count)
+	{
+	}
 
 	VA(0x00552490, 0x170)
 	void t_devour::operator()()
@@ -177,7 +182,7 @@ void t_attack::check_random_curse()
 		return;
 
 	int choice
-		= m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_curse) % count;
+		= m_battlefield->get_random()(count, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_curse);
 	std::list<t_spell>::iterator spell;
 
 	for (spell = candidates.begin(); spell != candidates.end(); spell++)
@@ -215,7 +220,8 @@ void t_attack::check_stone_gaze()
 	{
 		for (i = 0; i < 100; i++)
 		{
-			if (m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_stone_gaze) % 1000
+			if (m_battlefield->get_random()(1000, target->get_creature_id(), m_attacker->get_creature_id(),
+			                                  k_combat_random_stone_gaze)
 			    < chance)
 				count++;
 		}
@@ -225,7 +231,8 @@ void t_attack::check_stone_gaze()
 	{
 		for (i = 0; i < m_attacker_count; i++)
 		{
-			if (m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_stone_gaze) % 1000
+			if (m_battlefield->get_random()(1000, target->get_creature_id(), m_attacker->get_creature_id(),
+			                                  k_combat_random_stone_gaze)
 			    < chance)
 				count++;
 		}
@@ -344,7 +351,7 @@ void t_attack::resolve()
 		{
 			int hits = target->get_total_hits(false, k_spell_none) + m_damage;
 
-			if (m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_stun) % 100
+			if (m_battlefield->get_random()(100, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_stun)
 			    < m_damage * 100 / hits - 5)
 			{
 				t_combat_action_message message(*m_attacker, get_effect_text(k_spell_stun), k_combat_action_message_priority_2);
@@ -359,7 +366,8 @@ void t_attack::resolve()
 	if (m_attacker->has_ability(k_ability_aging))
 		cast_and_mirror(m_attacker, target, k_spell_aging, "");
 	if (m_attacker->has_ability(k_ability_blinding)
-	    && m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_blinding) % 100 < 30)
+	    && m_battlefield->get_random()(100, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_blinding)
+	           < 30)
 		cast_and_mirror(m_attacker, target, k_spell_blind, "");
 	if (m_attacker->has_ability(k_ability_curse))
 		cast_and_mirror(m_attacker, target, k_spell_curse, "");
@@ -373,7 +381,8 @@ void t_attack::resolve()
 		{
 			for (i = 0; i < 100; i++)
 			{
-				if (m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_devouring) % 10
+				if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
+				                                  k_combat_random_devouring)
 				    == 0)
 					count++;
 			}
@@ -384,7 +393,8 @@ void t_attack::resolve()
 		{
 			for (i = 0; i < m_attacker_count; i++)
 			{
-				if (m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_devouring) % 10
+				if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
+				                                  k_combat_random_devouring)
 				    == 0)
 					count++;
 			}
@@ -398,7 +408,8 @@ void t_attack::resolve()
 			m_battlefield->add_action(new t_devour(*m_battlefield, *m_attacker, *target, count), true);
 	}
 	if (m_attacker->has_ability(k_ability_hypnotize)
-	    && m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_hypnotize) % 10 < 3
+	    && m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
+	                                         k_combat_random_hypnotize) < 3
 	    && m_battlefield->check_resistance(*m_attacker, *target, k_spell_short_hypnotism))
 	{
 		t_combat_action_message message(*m_attacker, get_effect_text(k_spell_short_hypnotism), k_combat_action_message_priority_2);
@@ -446,7 +457,7 @@ static void check_freeze(t_battlefield& battlefield, t_counted_ptr<t_combat_crea
 		return;
 	if (!can_affect(k_spell_frozen, *target))
 		return;
-	if (battlefield.get_random(target->get_creature_id(), attacker->get_creature_id(), k_combat_random_freeze) % 100 >= 30)
+	if (battlefield.get_random()(100, target->get_creature_id(), attacker->get_creature_id(), k_combat_random_freeze) >= 30)
 		return;
 	if (!battlefield.check_resistance(*attacker, *target, k_spell_frozen))
 		return;

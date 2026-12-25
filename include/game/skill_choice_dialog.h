@@ -37,10 +37,7 @@ protected:
 	};
 
 	void choose_skill(t_button* button, int index);
-	void close_click(t_button* button)
-	{
-		close(true);
-	}
+	void close_click(t_button* button);
 	void set_skill(t_skill const& skill);
 	void set_skill_icons(t_skill_mastery const* skills);
 

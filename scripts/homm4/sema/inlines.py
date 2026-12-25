@@ -4,13 +4,16 @@
                                      function of it with the rows of the database that could stand in it, by line. The first line of
                                      a function says how it compares with 2002 and who has read it
       --least N                      rows of less weight are left out (3); a member, a call or a rare number counts 2, an operator 1
-      --equal                        also in functions that have the size and the calls of 2002: what they write out was so then
+      --equal                        also places in code that has the length and the calls of 2002: it was written out then, too
       --todo                         only functions that nobody has read as they are now
       --row                          the targets are rows: what they are, their forms, who calls them
       --read --by WHO [--note TEXT]  writes to the ledger that WHO has read these functions
   homm4 inlines --refresh            the database again, after a helper has changed or come in
   homm4 inlines --write              config/inlines/game.tsv from the source, the objects of the debug build and its map
-  homm4 inlines --places             the places of the whole game, counted and listed; with --least
+  homm4 inlines --places             the places of the whole game, counted and listed; with --least. It compiles nothing: a unit whose
+                                     debug object is missing or older than its source counts as unknown
+  homm4 inlines --repeats            the other direction: runs of statements that come three times or more and have no helper, with how
+                                     many of the places have the length and the calls of 2002 (there they were written out)
   homm4 inlines --progress           how many functions of each unit have been read
 
     src/ include/ --trees--> build/trees/ --\
@@ -18,8 +21,15 @@
     config/inlines/read/FILE.tsv    the ledger, one table for each source and header; a function that changed counts as not read
 
 A place is a question and not an answer. What decides, in this order: the distances of the calls in 2002 (`2002: +5` is a function
-that was five bytes longer there; `*` marks a line inside of a stretch that differs), then the budget of the inliner, then code that
-does a thing twice. A function with the size and the calls of 2002 had there what it has now.
+that was five bytes longer there; `*` marks a line between two calls that are not as far apart there: write the call and ask
+`homm4 sema shape FUNCTION`), then the budget of the inliner (does the function stay as it is with the call?), then code that does a
+thing twice.
+
+The map of 2002 holds every inline function that the game used then, since nothing was copied into its caller: it has `std::_cpp_min`
+and `std::_cpp_max`, and neither a clamp nor a lerp nor a rotation. So a helper that it does not have is a macro, or came with
+Complete. Values are held between two bounds in three different ways by functions that are exact, so that was no macro either.
+"repeated" names the other places of the same statements (after `homm4 inlines --repeats`). They may differ from 2002 for
+another reason: a called function that got a parameter, like `ok_dialog`, moves every place that calls it.
 """
 from __future__ import annotations
 
@@ -34,11 +44,12 @@ from dataclasses import dataclass
 from functools import cache
 
 from homm4.cleanliness import patterns, scan, trees
+from homm4.compare import normalize, report
 from homm4.compile import claims, cc
 from homm4.core import coff, cpp_tokens, tables, tsv
 from homm4.core.project import ROOT, sources
-from homm4.sema import brief, shape
-from homm4.sema.function import die, source_map
+from homm4.sema import brief, listing, shape
+from homm4.sema.function import Function, Index, die, source_map
 
 TABLES = ROOT / "config/inlines"
 GAME = TABLES / "game.tsv"
@@ -47,6 +58,7 @@ DATABASE = ROOT / "build/inlines.bin"
 HEADER = ["name", "kind", "origin", "home", "evidence", "signature", "body", "cost", "first", "uses", "note"]
 READ = ["name", "hash", "by", "note"]
 LEAST = 3.0
+BANNER = "Written by `homm4 inlines --write`: what a compiler may put into its caller, from our source and the map of 2002."
 
 
 @dataclass
@@ -68,7 +80,8 @@ class Row:
         return [getattr(self, name) for name in HEADER]
 
     def title(self) -> str:
-        return f"{self.name}  [{self.origin + ' ' if self.origin != 'game' else ''}{self.kind}, {self.evidence}, {self.uses} uses, {self.home}]"
+        cost = f"cost {self.cost}, " if self.cost != "-" else ""
+        return f"{self.name}  [{self.origin + ' ' if self.origin != 'game' else ''}{self.kind}, {self.evidence}, {cost}{self.uses} uses, {self.home}]"
 
     def gives_place(self) -> bool:
         """It returns a reference through which one can write."""
@@ -131,8 +144,7 @@ def game_rows(units: dict[str, list[dict]], known: dict[tuple[str, str], dict[st
 
 def count_calls(node: list, calls: Counter) -> None:
     if node[0] in ("call", "ctor", "fn"):
-        calls[f"{node[1]}::{patterns.last(node[1])}" if node[0] == "ctor" else node[1].partition("<")[0] if "operator" not in node[1]
-              else node[1]] += 1
+        calls[f"{node[1]}::{patterns.last(node[1])}" if node[0] == "ctor" else node[1].partition("{")[0]] += 1
     for child in node[3:]:
         count_calls(child, calls)
 
@@ -140,18 +152,19 @@ def count_calls(node: list, calls: Counter) -> None:
 def collected_rows() -> list[Row]:
     """The rows of the other tables, their bodies read by clang."""
     rows = [Row(*(row[name] for name in HEADER)) for path in sorted(TABLES.glob("*.tsv")) if path != GAME for row in tsv.read(path)]
-    lines = ["#include \"precompiled.h\"", "template<class T, class U, class V> struct t_rows {"]
+    lines = ["#include \"precompiled.h\""]                       # a struct for each: a row that clang cannot read spoils only itself
     for at, row in enumerate(rows):
         if row.body != "-":
             lines.append(f"#line {at + 1} \"row\"")
-            head = re.sub(r"[\w:~]+\s*(?=\()", f"row_{at} ", row.signature, count=1)
-            lines.append(f"static {head} {{ {row.body} }}")
-    lines.append("};")
+            head = re.sub(r"((?:\w+::)*operator\s*[^\s(]+|[\w:~]+)\s*(?=\()", f"row_{at} ", row.signature, count=1)
+            lines.append(f"template<class T, class U, class V> struct t_row_{at} {{ static {head} {{ {row.body} }} }};")
     source = ROOT / "build/rows.cpp"
-    found = trees.Trees(source, {"row": "row"}, "\n".join(lines) + "\n").found
+    found = trees.Trees(source, {str(source): "row"}, "\n".join(lines) + "\n").found
     for one in found:
         if match := re.search(r"row_(\d+)$", one["name"]):
             rows[int(match[1])].tree = one["body"]
+    if unread := [row.name for row in rows if row.body != "-" and not row.tree]:
+        print(f"[{len(unread)} rows of the other tables have a body that clang does not read: {' '.join(unread[:12])}]")
     return rows
 
 
@@ -196,7 +209,15 @@ def every_pattern(unit: str, least: float) -> patterns.Patterns:
     """The forms of every row that a call in this unit could put into its caller: a row of another source stands behind a call."""
     source = str(scan.units()[unit].relative_to(ROOT))
     rows = [row for row in database()["rows"] if row.tree and (not row.home.startswith("src/") or row.home.startswith(source + ":"))]
-    return patterns.Patterns([form for row in rows for form in patterns.forms(row, row.tree, row.gives_place(), row.constructs())], least)
+    # `if (x < 1) x = 1;` is not `x = max(x, 1);`, which stores in any case: 700 places of min and max that are none.
+    forms = [form for row in rows for form in patterns.forms(row, row.tree, row.gives_place(), row.constructs())
+             if row.origin == "game" or form.form != "assigned"]
+    return patterns.Patterns(forms, least)
+
+
+@cache
+def macro_names() -> re.Pattern:
+    return re.compile(rf"\b(?:{'|'.join(sorted({re.escape(row.name) for row in database()['rows'] if row.kind == 'macro'}))})\b")
 
 
 # a function against them ----------------------------------------------------------------------------------------------------------
@@ -207,6 +228,13 @@ class Debug:
     verdict: str
     more: int                       # bytes, there
     lines: frozenset[int]           # of our source, in stretches that are not as long there
+
+    def settles(self, line: int, end: int) -> bool:
+        """These lines have the length and the calls that they had in 2002: what they write out was written out then."""
+        return self.verdict == shape.EQUAL or self.verdict in (shape.SIZE, shape.CALLS) and not self.differs(line, end)
+
+    def differs(self, line: int, end: int) -> bool:
+        return any(line <= one <= end for one in self.lines)
 
     def text(self) -> str:
         if self.verdict == shape.EQUAL:
@@ -258,8 +286,11 @@ def hits(unit: str, function: dict, least: float) -> list[Hit]:
     """The rows that could stand in it, without those that it is itself, one for each place and form."""
     found = {}
     whole = patterns.strip_lines(function["body"])
+    text = scan.texts()[ROOT / function["file"]].splitlines()
     for place in every_pattern(unit, least).places(function["body"]):
-        owners = [row for row in place.pattern.owner if row.name != function["name"]]
+        here = "\n".join(text[place.line - 1:place.end])                              # clang shows a macro of the source written out
+        owners = [row for row in place.pattern.owner
+                  if row.name != function["name"] and not (row.kind == "macro" and macro_names().search(here))]
         if len(owners) < len(place.pattern.owner) and len(function["body"]) - 3 <= len(place.pattern.trees):
             continue                                                                # it is that helper, under another class
         if any(patterns.strip_lines(row.tree) == whole for row in owners):          # two helpers with one body
@@ -359,31 +390,95 @@ def comparisons(wanted: list[tuple[str, list[dict]]]) -> dict[tuple[str, int], D
     return {place: debug for unit in units for place, debug in beside(unit).items()}
 
 
+def lacking(unit: str) -> dict[tuple[str, int], list[str]]:
+    """(file, line) of a function that is not equal -> what the game's code has more often than ours, and the rows that would bring it."""
+    path = report.REPORT / f"{unit}.json"
+    if not path.is_file():
+        return {}
+    scores, found, index = report.functions(unit), {}, None
+    for claim in tsv.read(claims.CLAIMS / f"{unit}.tsv"):
+        score = scores.get(claim["name"], 100.0)
+        if claim["rva"] == "-" or claim["file"] == "-" or score == 100.0:
+            continue
+        index = index or Index()
+        one = Function(index, hex(int(claim["rva"], 16) + index.image.base), refresh=False)
+        more = features(one.target) - features(one.base)
+        found[claim["file"], int(claim["line"])] = [f"{score:.2f} at the last build here; " + ("the game's code has more:" if more else "same calls, offsets and numbers: what differs is order, registers or a name")]
+        spelled = brief.undecorated([name for name in more if name[0] in "?@_"])
+        for name, count in more.items():
+            called = without_arguments(re.sub(r"\b(class|struct|enum) ", "", brief.short(spelled[name]))) if name in spelled else name
+            rows = sorted({row.name for row in database()["rows"] if row.tree and called in calls_of(row)}) if name in spelled else []
+            rows = rows if len(rows) <= 12 else []                                  # operator-> says nothing
+            found[claim["file"], int(claim["line"])].append(
+                f"  {count} x {called}" + (f"   which {', '.join(rows)} would bring" if rows else ""))
+    return found
+
+
+def features(text: str) -> Counter:
+    """The calls, the offsets of members and the numbers of a disassembly. Offsets from the frame and small numbers say nothing."""
+    found = Counter()
+    for _, _, body, relocations in listing.reloc_rows(text):
+        name, _, operands = body.partition(" ")
+        if relocations:
+            found.update(symbol for _, _, symbol in relocations if name.startswith("call"))
+            continue
+        for register, offset in re.findall(r"\[(e\w\w)(?: \+ \w+(?:\*\d)?)? \+ (0x[0-9a-f]+|\d+)\]", operands):
+            if register not in ("ebp", "esp"):
+                found[f"offset {int(offset, 0):#x}"] += 1
+        if name in ("cmp", "push", "mov", "add", "sub", "and", "or", "imul", "test") and (match := re.search(r", (-?(?:0x[0-9a-f]+|\d+))$", operands)):
+            if abs(value := int(match[1], 0)) > 2 and "esp" not in operands:
+                found[f"number {value}"] += 1
+    return found
+
+
+@cache
+def calls_of_rows() -> dict[int, frozenset[str]]:
+    return {}
+
+
+def calls_of(row: Row) -> frozenset[str]:
+    known = calls_of_rows()
+    if id(row) not in known:
+        calls = Counter()
+        count_calls(row.tree, calls)
+        known[id(row)] = frozenset(calls)
+    return known[id(row)]
+
+
 # commands -------------------------------------------------------------------------------------------------------------------------
 
 def show(args: argparse.Namespace) -> int:
-    wanted = chosen(args.target)
+    wanted, shown = chosen(args.target), 0
     debug = comparisons(wanted)
     for file, functions in wanted:
         unit, seen, left = owner()[file], ledger(file), 0
+        open_ = lacking(unit)
         for one in functions:
             there, row = debug.get((one["file"], one["body"][2])), seen.get(one["title"])
             is_read = row is not None and row["hash"] == mark(one)
             if is_read and args.todo:
                 continue
             found, getters = hits(unit, one, args.least), reads(one)
-            if there and there.verdict == shape.EQUAL and not args.equal:
-                left += len(found)
-                found = getters = []
+            if there and not args.equal:
+                known = [hit for hit in found if there.settles(hit.line, hit.end)]
+                left += len(known)
+                found = [hit for hit in found if hit not in known]
+                getters = [one_ for one_ in getters if not there.settles(one_[0], one_[0])]
             state = f"read by {row['by']}: {row['note']}" if is_read else "changed since it was read" if row else "not read"
             print(f"{one['title']}  {one['file']}:{one['line']}  {there.text() if there else '2002: unknown'}  {state}")
+            for line in open_.get((one["file"], one["line"]), open_.get((one["file"], one["body"][2]), [])):
+                print(f"      {line}")
             text = scan.texts()[ROOT / one["file"]].split("\n")
+            shown += len(found)
             for hit in found:
-                star = "*" if there and any(hit.line <= line <= hit.end for line in there.lines) else " "
+                star = "*" if there and there.differs(hit.line, hit.end) else " "
                 print(f" {star}{hit.line:>5}{f'-{hit.end}' if hit.end != hit.line else '':<6} {hit.weight:4.1f} {hit.form:<10} "
                       f"{hit.owners[0].title()}{f' and {len(hit.owners) - 1} more' if len(hit.owners) > 1 else ''}"
                       f"{hit.owners[0].near(unit)}")
                 print(f"{'':>12} | {text[hit.line - 1].strip()}{'   also ' + ', '.join(hit.inside) if hit.inside else ''}")
+            for first, last, others in sorted(repeated().get(one["file"].rpartition("/")[2], [])):
+                if one["line"] <= first and last <= one["end"]:
+                    print(f"  {first:>5}-{last:<5}        repeated   the same statements: {others}")
             for line, member, getter in getters:
                 star = "*" if there and line in there.lines else " "
                 print(f" {star}{line:>5}       {'':4} getter     {getter} reads {patterns.last(member)}")
@@ -391,7 +486,11 @@ def show(args: argparse.Namespace) -> int:
             if file == f"{row.first}.cpp" and row.body == "-" and row.origin == "game" and row.tree is None:
                 print(f"first used here in 2002, and we have none: {row.signature}  [{row.kind}, {row.note.partition('; ')[2]}]")
         if left:
-            print(f"[{file}: {left} places stand in functions that are as in 2002; --equal shows them]")
+            print(f"[{file}: {left} places in code that is as long as in 2002, with the same calls, are not shown; --equal shows them]")
+    if shown:
+        print("[five of nine places were wrong in the first units. Fastest first: write the call and build the unit (`homm4 build --fast UNIT`); a "
+              "function\n that was equal and falls refutes it, unless the helper's own form is wrong. Then `homm4 sema shape FUNCTION`: the "
+              "call must bring the sizes of 2002\n nearer. One that stays equal in both is open and not proven: leave the source as it is.]")
     return 0
 
 
@@ -465,31 +564,82 @@ def progress(args: argparse.Namespace) -> int:
 
 def places_of(job: tuple[str, float]) -> list[tuple]:
     unit, least = job
-    debug, found = beside(unit), []
+    object_ = cc.DEBUG / f"{unit}.obj"
+    current = object_.is_file() and object_.stat().st_mtime >= scan.units()[unit].stat().st_mtime
+    debug, found = beside(unit) if current else {}, []
     for one in trees.read(unit):
         there = debug.get((one["file"], one["body"][2]))
-        for hit in hits(unit, one, least):
-            starred = bool(there) and any(hit.line <= line <= hit.end for line in there.lines)
-            found.append((unit, one["title"], one["file"], hit.line, hit.weight, hit.form, hit.owners[0].name, hit.owners[0].origin,
-                          hit.owners[0].kind, there.verdict if there else "-", starred))
-        for line, member, getter in reads(one):
-            found.append((unit, one["title"], one["file"], line, 2.0, "getter", getter, "game", "member", there.verdict if there else "-",
-                          bool(there) and line in there.lines))
+        places = [(hit.line, hit.end, hit.weight, hit.form, hit.owners[0]) for hit in hits(unit, one, least)]
+        places += [(line, line, 2.0, "getter", next(row for row in database()["rows"] if row.name == getter)) for line, _, getter in reads(one)]
+        for line, end, weight, form, row in places:
+            state = ("as in 2002" if there.settles(line, end) else "not as long in 2002" if there.differs(line, end) else "not in 2002") \
+                if there else "unknown"
+            found.append((unit, one["title"], one["file"], line, weight, form, row.name, row.origin, row.kind, row.evidence, state))
     return found
 
 
 def all_places(args: argparse.Namespace) -> int:
     database()
-    shape.make(list(scan.units()))
     with ProcessPoolExecutor(scan.JOBS) as pool:
         found = [place for part in pool.map(places_of, [(unit, args.least) for unit in scan.units()], chunksize=4) for place in part]
     path = ROOT / "build/inlines-places.tsv"
-    tsv.write(path, ["unit", "function", "file", "line", "weight", "form", "row", "origin", "kind", "2002", "stretch"], found)
-    for verdict, what in ((shape.EQUAL, "in functions as in 2002"), (None, "in the others"), (True, "of these inside of a stretch that differs")):
-        own = [one for one in found if (one[9] == verdict if verdict == shape.EQUAL else one[9] != shape.EQUAL and (verdict is None or one[10]))]
-        print(f"{len(own):>6} places in {len({(one[2], one[1]) for one in own}):>5} functions {what}: "
-              f"{sum(one[5] != 'getter' for one in own)} bodies, {sum(one[5] == 'getter' for one in own)} members read past their getter")
-    print(f"[{path.relative_to(ROOT)}]")
+    tsv.write(path, ["unit", "function", "file", "line", "weight", "form", "row", "origin", "kind", "evidence", "2002"], found)
+    print(f"{'places':>8}{'functions':>11}{'rows':>7}")
+    for state in ("as in 2002", "not as long in 2002", "not in 2002", "unknown"):
+        own = [one for one in found if one[10] == state]
+        print(f"{len(own):>8}{len({one[1:3] for one in own}):>11}{len({one[6] for one in own}):>7}  {state}")
+    print(f"[{len(found)} places, {path.relative_to(ROOT)}]")
+    return 0
+
+
+REPEATS = ROOT / "build/inlines-repeats.tsv"
+
+
+@cache
+def repeated() -> dict[str, list[tuple[int, int, str]]]:
+    """Name of a file -> the runs in it that 2002 does not show to be copied text: (first line, last line, where else)."""
+    found = defaultdict(list)
+    for row in tsv.read(REPEATS) if REPEATS.is_file() else []:
+        if row["as in 2002"] == "0":
+            for place in (places := row["where"].split()):
+                file, _, lines = place.partition(":")
+                first, _, last = lines.partition("-")
+                others = [one for one in places if one != place]
+                found[file].append((int(first), int(last), ", ".join(others[:5]) + (f" and {len(others) - 5} more" if len(others) > 5 else "")))
+    return found
+
+
+def repeats(args: argparse.Namespace) -> int:
+    """Runs of statements that stand in three or more places of two or more functions, longest and most frequent first."""
+    groups, state, seen = defaultdict(list), {}, set()
+    for unit, functions in trees.every(list(scan.units())).items():
+        object_ = cc.DEBUG / f"{unit}.obj"
+        debug = beside(unit) if object_.is_file() and object_.stat().st_mtime >= scan.units()[unit].stat().st_mtime else {}
+        for one in functions:
+            if (one["file"], one["line"]) in seen:
+                continue
+            seen.add((one["file"], one["line"]))
+            there = debug.get((one["file"], one["body"][2]))
+            for run in patterns.runs(one["body"]):
+                place = one["file"].rpartition("/")[2], run[0][2], patterns.lowest(run[-1])
+                groups[patterns.anonymous(run)].append((place, one["name"], sum(map(patterns.weight, run))))
+                state[place] = "unknown" if not there else "as in 2002" if there.settles(*place[1:]) else "not in 2002" \
+                    if there.verdict not in (shape.SIZE, shape.CALLS) else "not as long in 2002"
+    found, covered = [], set()
+    for places in sorted(groups.values(), key=lambda one: (-len(one) * one[0][2], one[0][0])):
+        if len(places) < 3 or len({name for _, name, _ in places}) < 2:
+            continue
+        lines = {(place[0], line) for place, _, _ in places for line in range(place[1], place[2] + 1)}
+        if len(lines & covered) > 0.6 * len(lines):
+            continue
+        covered |= lines
+        states = Counter(state[place] for place, _, _ in places)
+        found.append((len(places), len({place[0] for place, _, _ in places}), places[0][2], states["as in 2002"],
+                      states["not as long in 2002"], states["not in 2002"], states["unknown"],
+                      " ".join(f"{file}:{line}-{end}" for (file, line, end), _, _ in places)))
+    path = REPEATS
+    tsv.write(path, ["places", "files", "weight", "as in 2002", "not as long", "not in 2002", "unknown", "where"], found)
+    print(f"[{len(found)} runs; {sum(one[3] == one[0] for one in found)} are as in 2002 everywhere and so copied text or macros; {path.relative_to(ROOT)}]")
     return 0
 
 
@@ -533,6 +683,21 @@ def without_arguments(text: str) -> str:
     return name.replace("{", "<").replace("}", ">")
 
 
+def enter_costs(costs: dict[tuple[str, int], set[int]]) -> int:
+    """(name of the file, line of the opening brace) -> costs of a function there; a template has one for each instance."""
+    found = {}
+    for row in database()["rows"]:
+        if row.origin == "game" and row.tree:
+            if cost := costs.get((row.home.partition(":")[0].rpartition("/")[2].lower(), row.tree[2])):
+                found[row.name, row.signature] = str(min(cost)) if len(cost) == 1 else f"{min(cost)}-{max(cost)}"
+    rows = tsv.read(GAME)
+    for row in rows:
+        row["cost"] = found.get((row["name"], row["signature"]), row["cost"])
+    tsv.write(GAME, HEADER, [[row[name] for name in HEADER] for row in rows], BANNER)
+    refresh()
+    return sum(row["cost"] != "-" for row in rows)
+
+
 def write(args: argparse.Namespace) -> int:
     units = trees.every(list(scan.units()))
     with ProcessPoolExecutor(scan.JOBS) as pool:
@@ -555,7 +720,7 @@ def write(args: argparse.Namespace) -> int:
     rows += absent({row.name for row in rows}, [one for one in tables.shapes() if one.kind in ("inline", "static")
                                                 and shape.plain(one.name) not in paired])
     tsv.write(GAME, HEADER, [row.fields() for row in sorted(rows, key=lambda row: (row.name, row.signature, row.home))],
-              "Written by `homm4 inlines --write`: what a compiler may put into its caller, from our source and the map of 2002.")
+              BANNER)
     refresh()
     print(f"[{len(rows)} rows: {dict(Counter(row.kind for row in rows))}; {sum(row.evidence == '2002' for row in rows)} in the map of 2002]")
     return 0
@@ -581,7 +746,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 inlines", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--least", type=float, default=LEAST)
     what = parser.add_mutually_exclusive_group(required=True)
-    for name, run in (("--refresh", remake), ("--write", write), ("--places", all_places), ("--progress", progress)):
+    for name, run in (("--refresh", remake), ("--write", write), ("--places", all_places), ("--repeats", repeats),
+                      ("--progress", progress)):
         what.add_argument(name, dest="run", action="store_const", const=run)
     args = parser.parse_args(argv)
     return args.run(args)

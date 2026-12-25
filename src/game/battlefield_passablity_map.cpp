@@ -6,6 +6,13 @@
 #include "streambuf_screen_point.h"
 #include "va.h"
 
+namespace
+{
+	// Dead in retail (never read).
+	DATA(0x00a5a694)
+	int k_version = 1;
+}
+
 VA(0x00584310, 0x33)
 t_battlefield_passablity_map::t_battlefield_passablity_map()
 {

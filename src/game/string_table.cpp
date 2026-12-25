@@ -38,7 +38,7 @@ namespace
 	};
 
 	// A row without a key or with a comment for a key is no entry.
-	bool is_table_entry(t_string_vector const& row)
+	inline bool is_table_entry(t_string_vector const& row)
 	{
 		if (row.size() < 2)
 			return false;

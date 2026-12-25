@@ -2,6 +2,7 @@
 
 #include "combat_actor_action.h"
 
+#include "elements_of.h"
 #include "enum_map.h"
 #include "va.h"
 
@@ -26,7 +27,7 @@ namespace
 		{ k_combat_actor_action_wait, "wait" },
 		{ k_combat_actor_action_wait_and_base, "wait_and_base" },
 	};
-	int const k_definition_count = sizeof(k_definitions) / sizeof(k_definitions[0]);
+	int const k_definition_count = ELEMENTS_OF(k_definitions);
 
 	t_enum_map<t_combat_actor_action_id> k_map(k_definitions, k_definitions + k_definition_count,
 	                                           k_combat_actor_action_count, k_combat_actor_action_count);

@@ -37,10 +37,7 @@ protected:
 		t_adv_map_point position;
 	};
 
-	void close_clicked(t_button* button)
-	{
-		close(true);
-	}
+	void close_clicked(t_button* button);
 	void create_quests_windows();
 	void gather_data();
 	void mini_map_clicked(t_button* button, int index);

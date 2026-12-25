@@ -6,6 +6,7 @@
 
 #include "artifact_effect_visitor.h"
 #include "artifact_prop_ability.h"
+#include "elements_of.h"
 #include "spell_properties.h"
 #include "streambuf_operators.h"
 #include "va.h"
@@ -79,7 +80,7 @@ namespace
 		t_effect<t_cast_once_in_combat_base, k_artifact_effect_cast_once_in_combat>::create,
 		t_effect<t_combined_effect, k_artifact_effect_combined>::create,
 	};
-	int const k_creator_count = sizeof(k_create_funcs) / sizeof(k_create_funcs[0]);
+	int const k_creator_count = ELEMENTS_OF(k_create_funcs);
 
 	DATA(0x00a9a080)
 	t_creator k_create_table[k_artifact_effect_type_count];

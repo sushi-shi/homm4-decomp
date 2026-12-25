@@ -110,7 +110,7 @@ void t_scenario_dialog::set_difficulty(t_difficulty difficulty)
 	}
 	if (m_difficulty_right_button.get() != 0)
 	{
-		if (m_difficulty == k_difficulty_heroic)
+		if (m_difficulty == k_difficulty_champion)
 			m_difficulty_right_button->enable(false);
 		else
 			m_difficulty_right_button->enable(true);
@@ -754,7 +754,7 @@ void t_multi_scenario_dialog::player_difficulty_right_clicked(t_button* button)
 {
 	enum_incr(m_difficulty);
 	if (m_difficulty >= k_difficulty_count)
-		m_difficulty = k_difficulty_heroic;
+		m_difficulty = k_difficulty_champion;
 	set_difficulty(m_difficulty);
 	if (m_map != 0)
 		m_map->set_player_difficulty(m_difficulty);

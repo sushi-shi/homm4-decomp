@@ -368,6 +368,8 @@ What this decided about headers:
 - A function that only calls `replace_keywords` or `get_mouse_position` does not see the classes `t_keyword_replacer` and
   `t_windows_game`. 27 units and about ten said so, against four that did.
 - 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
+- `debug_message.h` reads `<iostream>`: the four sources that send such a message and its own source all have the initializers.
+- `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
 
 **Complete decides, 2002 only proposes.** Before an include goes because of a number, build the unit and ask
 `homm4 order UNIT`: a line "missing" or "initializers" says that Complete's unit has the constants of that header.

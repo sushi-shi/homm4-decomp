@@ -148,10 +148,10 @@ void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const
 			case k_difficulty_advanced:
 				effectiveness = 1.37f;
 				break;
-			case k_difficulty_champion:
+			case k_difficulty_expert:
 				effectiveness = 1.44f;
 				break;
-			case k_difficulty_heroic:
+			case k_difficulty_champion:
 				effectiveness = 1.5f;
 				break;
 		}

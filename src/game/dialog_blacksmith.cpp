@@ -348,7 +348,7 @@ VA(0x00673dc0, 0x2fc)
 void t_dialog_blacksmith::buy_click(t_button* button)
 {
 	t_creature_stack* stack = 0;
-	int               i;
+	int               i = 0;
 	int               j;
 
 	if (m_total_cost > m_gold)

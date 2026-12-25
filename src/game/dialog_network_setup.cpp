@@ -197,11 +197,6 @@ void t_network_setup::initialize(t_window* parent)
 	init(rect);
 }
 
-void t_network_setup::back_clicked(t_button* button)
-{
-	close();
-}
-
 // Those that are not ready have to go.
 VA(0x006dd7b0, 0x282)
 void t_network_setup::begin(t_button* button)
@@ -246,6 +241,12 @@ void t_network_setup::begin(t_button* button)
 		get_network_manager()->kick_player(unready_players[i]);
 	if (m_is_host)
 		get_network_manager()->send(0, new t_network_message(k_message_begin_game));
+	close();
+}
+
+// Evidence: the Mac program has it at this place (0x6058d0).
+void t_network_setup::back_clicked(t_button* button)
+{
 	close();
 }
 

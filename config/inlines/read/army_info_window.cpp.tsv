@@ -3,7 +3,7 @@ name	hash	note
 run_army_info_window(t_creature_array *, t_adventure_frame *)	ae0fb361374a	equal to 2002
 t_army_info_window::army_select(t_creature_info_window *, int)	d124d9f61a6e	equal to 2002
 t_army_info_window::close_click(t_button *)	b59a9b1054ba	equal to 2002
-t_army_info_window::close_dialog()	959e5ef06716	not in 2002, nothing to compare
+t_army_info_window::close_dialog()	959e5ef06716	not in 2002; it stands behind show_stats in the program for the Mac
 t_army_info_window::create_buttons()	0dbf00939c79	equal to 2002
 t_army_info_window::create_icons()	c7e05364a607	equal to 2002: one point for all positions, the rectangle from four numbers; before: +5, all calls equal; not found
 t_army_info_window::create_text_windows()	82e40ee56540	equal to 2002: two asserts, the neutral army first; !map because the budget wants 2 tuples less; before: 2002 has three calls more in front of get_local_player_number (0x1d 0x19 0x9 0xd); not found
@@ -12,4 +12,4 @@ t_army_info_window::open_garrison_click(t_button *)	0ff296de636b	compiled with t
 t_army_info_window::open_town_click(t_button *)	416559408442	compiled with t_adventure_frame* frame = m_army->get_adventure_frame() in place of the listener and its counted pointer, and without the test of the information level: equal
 t_army_info_window::show_skills()	2d04b1e2b9b0	get_const_creature is virtual in Complete (12 bytes), a direct call in 2002; compiled so: equal
 t_army_info_window::show_stats()	3d33dc038aab	equal to 2002: an unread int, set to a constant; before: +10; not found
-t_army_info_window::t_army_info_window(t_creature_array *, t_skill_mastery, t_window *)	262dd542f828	compiled without the listener and the owner of the army, which are Complete's: equal in all 47 calls
+t_army_info_window::t_army_info_window(t_creature_array *, t_skill_mastery, t_window *)	262dd542f828	compiled without the listener and the owner of the army, which are Complete's: equal in all 47 calls, and the destructor too

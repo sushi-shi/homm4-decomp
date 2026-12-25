@@ -43,7 +43,7 @@ public:
 
 protected:
 	virtual void calculate_town_purchase_options(t_town const& town);
-	virtual void execute_best_purchase(std::vector<t_production_option>::iterator option, int index, int count, int day);
+	virtual void execute_best_purchase(std::vector<t_production_option>::iterator iter, int index, int count, int day);
 
 	void  calculate_dwelling_purchase_options(t_adv_dwelling const& dwelling);
 	void  calculate_tavern_options(t_town const& town);

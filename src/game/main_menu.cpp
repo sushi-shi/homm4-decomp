@@ -23,7 +23,6 @@
 #include "campaign_file_ref.h"
 #include "compressed_filter.h"
 #include "configuration.h"
-#include "debug_message.h"
 #include "dialog_campaign.h"
 #include "dialog_campaign_selection.h"
 #include "dialog_cinematic.h"
@@ -78,6 +77,9 @@
 #include "text_window.h"
 #include "va.h"
 #include "windows_game.h"
+
+// Evidence: in the debug build <iostream> is read here, behind the last header with a number.
+#include "debug_message.h"
 
 extern t_animation_cache       g_sample_cursor;
 extern t_external_string const k_text_cinematic_sound_track; // a number, only where the films have several
@@ -253,9 +255,9 @@ DATA(0x00abe280)
 t_external_string const k_text_invalid_password("multiplayer_invalid_password");
 DATA(0x00abe200)
 t_external_string const k_text_old_version("multiplayer_load_old_version");
-}
 DATA(0x00abe0b0)
-static t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
+t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
+}
 
 VA(0x0076b570, 0xb6)
 t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups,

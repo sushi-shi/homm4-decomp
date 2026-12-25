@@ -2933,6 +2933,10 @@ SOURCE=..\..\include\game\adv_obelisk.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\adv_obelisk_marker.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\adv_object_deletion_marker.h
 # End Source File
 # Begin Source File
@@ -4902,6 +4906,10 @@ SOURCE=..\..\include\game\owned_scriptable_adv_object.h
 # Begin Source File
 
 SOURCE=..\..\include\game\paint_surface.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\palette_creator.h
 # End Source File
 # Begin Source File
 

@@ -127,8 +127,8 @@ bool t_overlay_adv_object_subimage_base<t_base, t_image>::is_underlay() const
 	return false;
 }
 
-// Evidence: the type information follows the order in which classes are first named. In all of seven
-// editions the 24-bit image comes shortly before the other one.
+// Evidence: the type information follows the order in which classes are first named. In all of
+// seven editions the 24-bit image comes shortly before the other one.
 class t_overlay_adv_object_image_24;
 class t_overlay_adv_object_image;
 

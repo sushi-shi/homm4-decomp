@@ -10,6 +10,7 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "pixel_24.h"
+#include "sound.h"
 #include "sound_cache.h"
 #include "sound_configurations.h"
 #include "stationary_combat_object.h"

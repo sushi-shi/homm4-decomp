@@ -2993,7 +2993,7 @@ void t_combat_window::net_drop_player(t_network_message* message)
 }
 
 VA(0x00634c80, 0x2eb)
-void t_combat_window::net_send_action_started(unsigned int action_id)
+void t_combat_window::net_send_action_started(unsigned long action_id)
 {
 	if (!m_is_network_game)
 		return;
@@ -3016,7 +3016,7 @@ void t_combat_window::net_send_action_started(unsigned int action_id)
 
 void t_combat_window::net_action_started(t_network_message* message)
 {
-	unsigned int action_id = get<unsigned int>(*message);
+	unsigned long action_id = get<unsigned long>(*message);
 
 	if (action_id == 1)
 		net_send_first_action_received();

@@ -441,14 +441,14 @@ bool t_adventure_object::find_nearby_space(t_adv_map_point& result, t_creature_a
 		return false;
 
 	t_adventure_path_finder                 finder(*m_map);
-	t_counted_ptr<t_creature_array_wrapper> subject
+	t_counted_ptr<t_creature_array_wrapper> army_clone
 		= new t_creature_array_wrapper(m_map, army.get_owner_number(), k_creature_array_wrapper_movement);
-	int                                     i;
+	int                                     index;
 
-	for (i = 0; i < t_creature_array::k_size; i++)
-		subject->add(army[i].clone(), -1);
-	if (!start_object_adjacent_pathfind(finder, *this, *subject, k_path_search_nearby_space,
-	                                    bound_handler(*subject, &t_creature_array_wrapper::set_position)))
+	for (index = 0; index < t_creature_array::k_size; index++)
+		army_clone->add(army[index].clone(), -1);
+	if (!start_object_adjacent_pathfind(finder, *this, *army_clone, k_path_search_nearby_space,
+	                                    bound_handler(*army_clone, &t_creature_array_wrapper::set_position)))
 		return false;
 
 	t_find_nearby_space_scanner scanner;

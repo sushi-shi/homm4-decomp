@@ -11,8 +11,8 @@
 // Dead in retail (never called): the count of a color. The search is that of binary_find() in
 // bitmap_group.cpp.
 //
-// Evidence: size and all 22 calls are those of the debug build. Chosen for the match, not proven: the
-// size of the table, and how the three parts of a color make the hash; sums would be as long.
+// Evidence: size and all 22 calls are those of the debug build. Chosen for the match, not proven:
+// the size of the table, and how the three parts of a color make the hash; sums would be as long.
 t_color_count* t_palette_creator::find(t_pixel_24 const& color, bool add)
 {
 	int key = (color.red << 16) | (color.green << 8) | color.blue;

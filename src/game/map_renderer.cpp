@@ -17,10 +17,10 @@
 #include <map>
 #include <string.h>
 
+#include "abstract_adv_object.h"
 #include "abstract_adventure_map.h"
 #include "abstract_adventure_tile.h"
 #include "adventure_map_view_cell.h"
-#include "adventure_object.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
@@ -2339,8 +2339,9 @@ void t_map_renderer::t_impl::draw_bottom_edge(t_screen_rect const& original_rect
 
 	int source_top = rect.top - view_rect.bottom;
 
-	// Chosen for the match, not proven: `end`, and `is_last` that is set to false twice. In 2002 this
-	// loop has the size of `for (;;)` and 10 bytes more in front of top_left(), in all four edges.
+	// Chosen for the match, not proven: `end`, and `is_last` that is set to false twice. In the
+	// debug build this loop has the size of `for (;;)` and 10 bytes more in front of
+	// top_left(), in all four edges.
 	for (;;)
 	{
 		int  end = rect.right;

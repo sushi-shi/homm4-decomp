@@ -56,7 +56,7 @@ give_spell_points(t_creature_array &, int, int)	5fee46c60590	read beside 2002, n
 init_requirements()	2b90179c2f08	read beside 2002, nothing lost
 is_legal(t_town_type, t_town_building)	7cdf600304f6	read beside 2002, nothing lost
 not(t_town_building)	2073ece92e1d	read beside 2002, nothing lost
-number_needs_decimal(int)	e7eba80d2e4c	2002 is 49 bytes longer without a call; the arithmetic there is not known, Complete and the Mac agree
+number_needs_decimal(int)	3edc10a402bb	equal to 2002 (0x70, no call) and exact with both compilers: three int const, one early return, one returned expression with &&. Tried: 600 forms, 36 of them are equal to 2002; of the four given to the release compiler only this one keeps display_growth_breakdown_window exact (the others 90 to 92); before: 2002 is 49 bytes longer without a call; the arithmetic there is not known, Complete and the Mac agree
 operator&&(t_counted_ptr<t_requires>, t_counted_ptr<t_requires>)	046ecdc2a088	read beside 2002, nothing lost
 operator||(t_counted_ptr<t_requires>, t_counted_ptr<t_requires>)	259dc3be49a0	read beside 2002, nothing lost
 receive_killed_caravans(t_network_message *)	4d22bb088259	network, not in 2002
@@ -64,7 +64,7 @@ receive_town_lost(t_network_message *)	63717e94d65a	network, not in 2002
 select_new_spell(std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	f5e3457aa975	read beside 2002, nothing lost
 t_outpost::get_version() const	8b3316bdc822	read beside 2002, nothing lost
 t_outpost::read(std::streambuf &, const t_qualified_adv_object_type &, int)	63b69948ec6f	read beside 2002, nothing lost
-t_outpost::read_from_map(std::streambuf &, t_progress_handler *)	737de48e4283	same calls; 2002 has one local more that is never set (3 bytes in the frame); compiled: the 4 calls agree, left one difference of 3 bytes, a place in the frame
+t_outpost::read_from_map(std::streambuf &, t_progress_handler *)	d29337c65bdd	equal to 2002: the version of the map is an int const of the function; its name is ours; before: same calls; 2002 has one local more that is never set (3 bytes in the frame); compiled: the 4 calls agree, left one difference of 3 bytes, a place in the frame
 t_outpost::t_outpost(const std::string &)	b4f911769096	read beside 2002, nothing lost
 t_town::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	6959fb44f8a5	read beside 2002, nothing lost
 t_town::add_prisoner(t_town_prisoner *)	bfdb3cc27aa2	read beside 2002, nothing lost
@@ -87,10 +87,10 @@ t_town::create_creatures(t_creature_type, int, int)	bfecdaf6d57c	compiled withou
 t_town::create_spells(const std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	dad89a0e9ec6	in the form of 2002 now: size and calls equal; before: compiled with the three questions the other way round and continue (if (!required_spells[spell] || ... != ... || ... != ...) continue;): equal, 28 calls; the two bytes are this jump, no place of a local
 t_town::destroy()	0f4924fbf888	read beside 2002, nothing lost
 t_town::display_growth_breakdown_window(t_creature_type, t_window *)	2ffe01802404	equal to 2002
-t_town::display_growth_breakdown_window(t_town_building, t_window *)	2bdc12ff11ca	compiled without the plural name of the creature and without set_default_result: 113 calls each; what is left is the frame alone: nine places of 3 or 6 bytes, locals on the other side of 0x80
+t_town::display_growth_breakdown_window(t_town_building, t_window *)	3b2e5778456c	2002 divides by k_population_scale (five times, put in, exact with both). tried 25 December: other names for the locals only by hand; untried: the names by their place in the frame (hash of the name), which changes nothing in the game; before: compiled without the plural name of the creature and without set_default_result: 113 calls each; what is left is the frame alone: nine places of 3 or 6 bytes, locals on the other side of 0x80
 t_town::execute_script(t_town_scriptable_event, t_army *)	13ee8f4d59fd	compiled with a virtual execute and 0 as the last argument of the context (the town in Complete; the Mac has 0 too): equal, 34 calls
 t_town::find_new_ship_position(t_adv_map_point &, bool) const	7d538c8ad5b0	compiled as it stands: equal
-t_town::free_prisoners()	29718fd2e856	compiled with a plain pointer to the adjacent armies (the owned pointer is Complete's): 104 calls each; seven locals lie on the other side of 0x80; left: +2 at the second replacer, -3 at get_adjacent_armies, +1 at the size behind it, -3 at can_add_hero of the army, +1 where the hero is given to the freed ones
+t_town::free_prisoners()	29718fd2e856	untried: the names of the seven locals by their place in the frame; it changes nothing in the game; compiled before: compiled with a plain pointer to the adjacent armies (the owned pointer is Complete's): 104 calls each; seven locals lie on the other side of 0x80; left: +2 at the second replacer, -3 at get_adjacent_armies, +1 at the size behind it, -3 at can_add_hero of the army, +1 where the hero is given to the freed ones
 t_town::get_adjacent_armies()	084c28843960	read beside 2002, nothing lost
 t_town::get_ai_town_data_cache() const	75dcd191b2ca	read beside 2002, nothing lost
 t_town::get_anti_stealth_level() const	37937863151d	read beside 2002, nothing lost
@@ -108,7 +108,7 @@ t_town::get_virtual_position(t_adv_map_point &) const	d7271d42c188	read beside 2
 t_town::has_built() const	4bf990f40ab1	read beside 2002, nothing lost
 t_town::hire_creatures(t_creature_type, int, int)	40b3cad95d8f	the price is Complete's: 2002 has no gold_cost here, 4 bytes at the call of create_creatures. Equal beside that, 4 calls: traits.dwelling stands in a local of its own, and the assertion of the two bounds stands behind the test of the alignment. Its place and length are proven, its words and the name of the local (building) are ours
 t_town::init()	70da4027a1bc	read beside 2002, nothing lost
-t_town::initialize(t_adventure_map &)	a0fcef163c47	remove_mage_guilds is Complete's (8 bytes); 2002 has seven calls more between the reset and update_spells, which Complete, the 1.1 of July 2002 and the Mac do not have; the first asks a member of the town at 0x80 or higher; the rest as in 2002
+t_town::initialize(t_adventure_map &)	a0fcef163c47	tried 25 December: the 1.x of January 2003 read (0x805b40): it has none of the seven calls of 2002 either. So they were a block of the debug build only, or were taken out before; untried: a check of the spells or skills in #ifdef _DEBUG; compiled before: remove_mage_guilds is Complete's (8 bytes); 2002 has seven calls more between the reset and update_spells, which Complete, the 1.1 of July 2002 and the Mac do not have; the first asks a member of the town at 0x80 or higher; the rest as in 2002
 t_town::is_enabled(t_town_building, bool) const	b87232ba846b	read beside 2002, nothing lost
 t_town::is_triggered_by(const t_creature_array &) const	bb3922cae740	read beside 2002, nothing lost
 t_town::kill_arrived_caravans(t_army *)	ac79b283c6df	compiled without the message to the losers over the network and the fourth argument of ok_dialog: equal
@@ -129,15 +129,15 @@ t_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	1920591
 t_town::read_from_map(std::streambuf &, t_progress_handler *)	a1d129a74256	read beside 2002, nothing lost
 t_town::read_postplacement(t_adventure_map &)	974666414b98	read beside 2002, nothing lost
 t_town::remove_mage_guilds()	ab1bdcec5fad	Complete's, not in 2002
-t_town::right_click(const t_mouse_event &, t_adventure_frame *)	00bf6376c0b1	2002 has another body without run_army_info_window: a member function with one argument, and its answer goes to a function of one argument; compiled so: equal, 3 calls. Which functions these are is not known
+t_town::right_click(const t_mouse_event &, t_adventure_frame *)	00bf6376c0b1	tried 25 December: searched in the 1.x of January 2003 for a short function with two calls whose first answer is the argument of the second: none; untried: the slot of the table of t_town in the 1.1; compiled before: 2002 has another body without run_army_info_window: a member function with one argument, and its answer goes to a function of one argument; compiled so: equal, 3 calls. Which functions these are is not known
 t_town::select_on_map()	b5005117ec78	Complete's, not in 2002
-t_town::set_owner(int)	434314184384	compiled without the test for a local player and its local for the map: 11 calls each; left: 3 bytes less at the virtual process_timed_events, whose place in the table lies below 0x80 in 2002
+t_town::set_owner(int)	434314184384	untried: which virtual functions in front of process_timed_events came with Complete; one or more must have, since its place in the table passes 0x80 only in Complete; compiled before: compiled without the test for a local player and its local for the map: 11 calls each; left: 3 bytes less at the virtual process_timed_events, whose place in the table lies below 0x80 in 2002
 t_town::set_start_buildings()	71dafff619f1	read beside 2002, nothing lost
 t_town::set_start_creatures()	01af88887d50	read beside 2002, nothing lost
 t_town::set_start_population()	3b4cd7946e8b	read beside 2002, nothing lost
 t_town::set_terrain()	6b5034956b7b	equal to 2002
 t_town::setup_school_skills(t_skill_set, t_skill_set, t_skill_set)	4deff522dd0b	read beside 2002, nothing lost
-t_town::t_town()	febae98264a1	never called; two calls more behind init() in 2002, unknown (see the comment); the name of the model is from the Mac's texts
+t_town::t_town()	febae98264a1	untried: two calls of 2002 behind init(), at 8 (a member without arguments, or an inline one) and 0x17; both can be one of the set_start_ functions; compiled before: never called; two calls more behind init() in 2002, unknown (see the comment); the name of the model is from the Mac's texts
 t_town::t_town(const std::string &, const t_qualified_adv_object_type &)	6748df84c755	read beside 2002, nothing lost
 t_town::t_town(t_abstract_town *)	febae98264a1	read beside 2002, nothing lost
 t_town::update_model()	05c9a0840508	compiled with return false for the same name, record_update_event with one argument in front of the end of the float object, and return true: equal; the result in a local is Complete's
@@ -145,7 +145,7 @@ t_town::update_spells()	7084965dfde2	equal to 2002
 t_town::update_state()	76fd24c04f85	read beside 2002, nothing lost
 t_town::use_portal(int, int)	b875447c1803	the price is Complete's: 2002 has no gold_cost here, 4 bytes at the call of create_creatures. Equal beside that, 4 calls: the assertion stands in front of the return, as in create_creatures; its place and length are proven, its words are ours
 t_town::use_up_mana_vortex()	5e4c67bedf8a	read beside 2002, nothing lost
-t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	e58458f30116	compiled with a constant in a local at the stables and another one in front of the loop over the creatures: equal, 68 calls; they are constants declared in the function or ints that start with a number, their names are not known
+t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	e58458f30116	tried 25 December: the 1.0, the 1.1 and the 1.x of January 2003 have no trace of the two constants; untried: a constant for the 7 days at the stables (k_days_in_week stands there now), which would explain the first of them; nothing explains the second; compiled before: compiled with a constant in a local at the stables and another one in front of the loop over the creatures: equal, 68 calls; they are constants declared in the function or ints that start with a number, their names are not known
 t_town::visit_single_use(bool, t_army *, int, t_town_building, t_window *)	04a3f73d35d7	compiled with check_level without the frame (its virtual call goes too) and with two int locals more (15 bytes: the temporaries of new pass 0x80): equal, 109 calls
 t_town::warn_of_approaching_caravans()	2f5e50c5c7a3	compiled without the last argument of ok_dialog: equal
 t_town::write(std::streambuf &) const	f2599c7fa6ea	the types of get and put are now those of the Mac's instances; nothing else changed; before: three asserts of 2002 put back, now equal

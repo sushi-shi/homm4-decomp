@@ -13,9 +13,9 @@
 VA(0x0051ed60, 0x3a)
 int get_angle(t_map_point_2d const& vector)
 {
-	int angle = atan2(double(vector.column), double(-vector.row)) * -180.0 / k_pi;
+	int angle = atan2(double(vector.column), double(-vector.row)) * 180.0 / k_pi;
 
-	return (360 - angle) % 360;
+	return (angle + 360) % 360;
 }
 
 // How far two directions are apart, 0 to 180.
@@ -63,8 +63,8 @@ VA(0x0051eed0, 0x5a)
 int get_map_angle(t_screen_point const& start, t_screen_point const& end)
 {
 	t_screen_point distance = end - start;
-	int            angle = atan2(double(distance.y / 2), double(distance.x)) * -180.0 / k_pi;
+	int            angle = atan2(double(distance.y / 2), double(distance.x)) * 180.0 / k_pi;
 
-	angle = 360 - angle;
+	angle += 360;
 	return (angle + 45) % 360;
 }

@@ -1,0 +1,209 @@
+# SmartHeap 6.01, function by function: what the 18 objects of its static library hold, kept by LINK or dropped.
+#
+# The static library of 6.01 is not at hand. The names come from the vendor's static library of 1996, from its DLLs of versions 5.0,
+# 6.00.3 and 6.01.3, from the debugging DLL HA312W32.DLL, and from the decompilation of LEGO Island, which was linked with an older
+# library. Names, lengths and counts only: nothing here is the vendor's code or text.
+#
+# object, unit   the number in stand-ins.tsv and the object's name; `-` where no library has such an object
+# position       in the object, the dropped ones counted in. 5.0 and 1996 keep the order that the program shows.
+# name           `-`: the vendor's name is not known
+# rva            `-`: LINK dropped the function. The length and the relocations of the others are in functions.tsv and relocs.tsv.
+# length         rounded up to 16, as all sections of 6.01 are
+# state          kept: `certain`, the same calls, the same parameters and the same place as in a library that has the name;
+#                      `probable`, the name moved to another object, or two functions of 6.01 stand for one of the library
+#                dropped: where the length and the relocations come from.
+#                      `certain`: another version of the game kept the function.
+#                      `6.01`: the DLL of 6.01.3. It is the build for several processors, which locks a pool with more code.
+#                      `6.00`: a function that locks a pool, by the DLL of 6.00.3, the common build. Of the ten functions of the program
+#                              that do so seven are as long as there, two are 5 and 10 bytes shorter, and MemPoolCheck is 95 shorter.
+#                      `3.12`, `1996`: HA312W32.DLL and the library of 1996. No DLL of 6.0 has these five; LINK drops from a DLL, too,
+#                              what nothing calls. There may be more of their kind in the library.
+#                @shi_sysReallocNear@8, _shi_closePoolInitMutex and _shi_isTaskRegistered are names of ours.
+# refers_to      what a dropped function names, in the order in which an object lists it: by the last use, from behind. An address
+#                is a variable of the program, or a function whose name is not known.
+object	unit	position	name	rva	length	relocs	state	refers_to
+2	shnew	1	??2@YAPAXI@Z	0x4d98a0	-	-	certain	-
+2	shnew	2	??3@YAXPAX@Z	-	16	1	certain	_MemFreePtr@4
+3	defpool	1	_MemInitDefaultPool@0	0x4d98c0	-	-	certain	-
+3	defpool	2	_MemFreeDefaultPool@0	-	64	6	1996	_MemPoolFree@4 __shi_leaveCriticalSection@0 0x6d3098 __shi_enterCriticalSection@0
+4	heap	1	_MemPoolShrink@4	0x4d9930	-	-	certain	-
+4	heap	2	@_shi_shrinkPool@4	0x4d99d0	-	-	certain	-
+4	heap	3	_MemPoolPreAllocate@12	0x4d9a80	-	-	certain	-
+4	heap	4	-	0x4d9b60	-	-	-	-
+4	heap	5	@_shi_initPageHeaders@4	0x4d9bc0	-	-	certain	-
+4	heap	6	@shi_allocPageHeader@4	0x4d9db0	-	-	certain	-
+4	heap	7	@shi_freePageHeader@8	0x4d9de0	-	-	certain	-
+4	heap	8	@_shi_newPage@16	0x4d9df0	-	-	certain	-
+4	heap	9	@_shi_deletePage@8	0x4da0d0	-	-	certain	-
+4	heap	10	@_shi_initPageExternal@8	0x4da250	-	-	certain	-
+4	heap	11	@_shi_allocExternal@12	0x4da270	-	-	certain	-
+4	heap	12	@_shi_freeExternal@4	0x4da320	-	-	certain	-
+4	heap	13	@_shi_initPageFS@12	0x4da340	-	-	certain	-
+4	heap	14	@_shi_initLinksFS@12	0x4da370	-	-	certain	-
+4	heap	15	_MemAllocFS@4	-	160	6	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 @_shi_allocFS@4 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 @_shi_invokeErrorHandler1@8
+4	heap	16	@_shi_allocFS@4	-	208	4	6.01	@_shi_newPage@16 @_shi_invokeErrorHandler1@8
+4	heap	17	_MemFreeFS@4	-	208	6	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 @_shi_deletePage@8 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 @_shi_invokeErrorHandler1@8
+4	heap	18	@_shi_freeFS@4	0x4da3d0	-	-	certain	-
+4	heap	19	@_shi_initPageVariable@8	0x4da410	-	-	certain	-
+4	heap	20	@shi_initPageSmall@8	0x4da4a0	-	-	probable	-
+4	heap	21	-	0x4da4b0	-	-	-	-
+4	heap	22	_MemAllocPtr@12	0x4da4f0	-	-	certain	-
+4	heap	23	@shi_allocSmall@12	-	400	3	6.01	@_shi_allocVar@12 @_shi_newPage@16 @shi_freeSmall@4
+4	heap	24	@shi_freeSmall@4	-	48	0	6.01	-
+4	heap	25	_MemPoolSetSmallBlockAllocator@8	-	80	3	6.00	_MemPoolSetSmallBlockSize@8 0x4da5d0 @shi_allocSmall@12
+4	heap	26	_MemPoolSetHighThreads@8	-	16	1	6.01	0x688fc0
+4	heap	27	-	0x4da5c0	-	-	-	-
+4	heap	28	-	0x4da5d0	-	-	-	-
+4	heap	29	-	0x4da760	-	-	-	-
+4	heap	30	@_shi_allocVar@12	0x4da790	-	-	certain	-
+4	heap	31	@_shi_allocBlock@12	0x4da8d0	-	-	certain	-
+4	heap	32	_MemFreePtr@4	0x4daaa0	-	-	certain	-
+4	heap	33	@_shi_freeVar@4	0x4dab70	-	-	certain	-
+4	heap	34	_MemReAllocPtr@12	0x4dac70	-	-	certain	-
+4	heap	35	@_shi_resizeAny@16	0x4dadb0	-	-	certain	-
+4	heap	36	@_shi_resizeExternal@16	0x4db050	-	-	certain	-
+4	heap	37	@_shi_resizeVar@8	0x4db150	-	-	certain	-
+4	heap	38	_MemSizePtr@4	0x4db320	-	-	certain	-
+5	info	1	_MemVersion@0	-	16	0	6.00	-
+5	info	2	_MemPoolSize@4	0x4db3d0	-	-	certain	-
+5	info	3	_MemPoolCount@4	-	160	6	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 @_shi_poolCount@4 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 @_shi_invokeErrorHandler1@8
+5	info	4	@_shi_poolCount@4	-	64	0	6.01	-
+5	info	5	_MemPoolWalk@8	0x4db400	-	-	certain	-
+5	info	6	@_shi_walkPool@16	0x4db4b0	-	-	certain	-
+5	info	7	@_shi_walkPoolExternal@8	0x4db620	-	-	certain	-
+5	info	8	@shi_walkPoolSmall@12	0x4db6b0	-	-	probable	-
+5	info	9	-	0x4db7d0	-	-	-	-
+5	info	10	@shi_isBlockInUseSmall@8	0x4db8e0	-	-	probable	-
+5	info	11	@_shi_walkPoolVar@8	0x4db940	-	-	certain	-
+5	info	12	@_shi_walkPoolFS@12	0x4dbaa0	-	-	certain	-
+5	info	13	@_shi_isBlockInUseFS@12	0x4dbba0	-	-	certain	-
+5	info	14	_MemPoolInfo@12	-	272	9	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 @_shi_setPoolInfo@8 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 @_shi_invokeErrorHandler1@8
+5	info	15	_MemPoolFirst@8	-	48	1	6.01	_MemPoolNext@8
+5	info	16	_MemPoolNext@8	-	304	12	6.00	@shi_leavePoolMutexShr@4 @_shi_setPoolInfo@8 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 0x6d4320 __imp__LeaveCriticalSection@4 0x689020 @_shi_getNextPool@4 __shi_createAndEnterMutex 0x6d30ec @_shi_invokeErrorHandler1@8
+5	info	17	@_shi_setPoolInfo@8	-	256	6	6.01	__imp__LeaveCriticalSection@4 0x6d4320 0x689020 __shi_createAndEnterMutex 0x6d30ec
+6	shmalloc	1	_malloc	0x4dbc50	-	-	certain	-
+6	shmalloc	2	_calloc	0x4dbcd0	-	-	certain	-
+6	shmalloc	3	_realloc	0x4dbd40	-	-	certain	-
+6	shmalloc	4	_free	0x4dbd90	-	-	certain	-
+6	shmalloc	5	__expand	0x4dbda0	-	-	certain	-
+6	shmalloc	6	__heapadd	0x4dbdd0	-	-	certain	-
+6	shmalloc	7	__heapwalk	0x4dbde0	-	-	certain	-
+6	shmalloc	8	__heapused	0x4dbe70	-	-	certain	-
+6	shmalloc	9	__heapmin	0x4dbea0	-	-	certain	-
+6	shmalloc	10	__msize	0x4dbec0	-	-	certain	-
+6	shmalloc	11	__heapchk	0x4dbed0	-	-	certain	-
+6	shmalloc	12	__heapset	0x4dbef0	-	-	certain	-
+7	-	1	?shi_New@@YAPAXKIPAU_SHI_Pool@@@Z	0x4dbf00	-	-	probable	-
+8	syswin32	1	@_shi_sysAllocNear@4	0x4dbf70	-	-	probable	-
+8	syswin32	2	@shi_sysReallocNear@8	-	48	4	6.01	__imp__HeapReAlloc@16 __imp__GetProcessHeap@0 @_shi_sysFreeNear@4 @_shi_sysAllocNear@4
+8	syswin32	3	@_shi_sysFreeNear@4	0x4dbf90	-	-	probable	-
+8	syswin32	4	-	0x4dbfb0	-	-	-	-
+8	syswin32	5	-	0x4dc100	-	-	-	-
+8	syswin32	6	-	0x4dc130	-	-	-	-
+8	syswin32	7	-	0x4dc1c0	-	-	-	-
+8	syswin32	8	-	0x4dc250	-	-	-	-
+8	syswin32	9	-	0x4dc310	-	-	-	-
+8	syswin32	10	@_shi_sysValidatePtr@12	0x4dc340	-	-	certain	-
+8	syswin32	11	@_shi_sysValidateFunction@4	0x4dc3e0	-	-	certain	-
+8	syswin32	12	@_shi_registerShared@16	0x4dc400	-	-	certain	-
+8	syswin32	13	@_shi_unregisterShared@8	0x4dc610	-	-	certain	-
+8	syswin32	14	@_shi_sysAllocNamedShared@32	0x4dc6a0	-	-	certain	-
+8	syswin32	15	-	0x4dc8d0	-	-	-	-
+8	syswin32	16	@shi_findSharedAddress@16	0x4dc920	-	-	certain	-
+8	syswin32	17	@shi_findAddrInProcess@20	0x4dcaf0	-	-	certain	-
+8	syswin32	18	@shi_putSharedPoolMapping@16	0x4dcb70	-	-	certain	-
+8	syswin32	19	@_shi_getNextPool@4	0x4dcb80	-	-	certain	-
+8	syswin32	20	@shi_delNextPool@4	0x4dcb90	-	-	certain	-
+8	syswin32	21	@shi_insertSharedPool@8	0x4dcbb0	-	-	certain	-
+8	syswin32	22	@shi_deleteSharedPool@4	0x4dccc0	-	-	certain	-
+8	syswin32	23	@shi_findSharedPool@4	0x4dcd80	-	-	certain	-
+8	syswin32	24	@_shi_getCurrentProcessID@0	-	16	1	1996	__imp__GetCurrentProcessId@0
+8	syswin32	25	@shi_createAndEnterMutexShr@12	0x4dcda0	-	-	certain	-
+8	syswin32	26	@shi_initPoolMutexShr@4	0x4dcde0	-	-	certain	-
+8	syswin32	27	@shi_genMutexName@8	0x4dce70	-	-	certain	-
+8	syswin32	28	@shi_termPoolMutexShr@4	0x4dceb0	-	-	certain	-
+8	syswin32	29	@shi_enterPoolMutexShr@4	0x4dced0	-	-	certain	-
+8	syswin32	30	@shi_leavePoolMutexShr@4	0x4dcf00	-	-	certain	-
+8	syswin32	31	__shi_enterCriticalSection@0	0x4dcf20	-	-	certain	-
+8	syswin32	32	__shi_leaveCriticalSection@0	0x4dcf40	-	-	certain	-
+8	syswin32	33	__shi_createAndEnterMutex	0x4dcf60	-	-	certain	-
+8	syswin32	34	_shi_enterPoolMutexSafely	0x4dcf90	-	-	certain	-
+8	syswin32	35	_shi_enterPoolInitMutexReader	0x4dd080	-	-	certain	-
+8	syswin32	36	_shi_leavePoolInitMutexReader	0x4dd110	-	-	certain	-
+8	syswin32	37	_shi_enterPoolInitMutexWriter	0x4dd140	-	-	probable	-
+8	syswin32	38	_shi_leavePoolInitMutexWriter	0x4dd210	-	-	probable	-
+8	syswin32	39	_shi_closePoolInitMutex	-	64	7	6.01	0x688fe8 __imp__DeleteCriticalSection@4 0x6d4340 0x6d30f8 __imp__CloseHandle@4
+8	syswin32	40	@_shi_getCurrentThreadID@0	0x4dd220	-	-	certain	-
+8	syswin32	41	_shi_isNT	0x4dd230	-	-	certain	-
+9	pool	1	_MemPoolInit@4	0x4dd250	-	-	certain	-
+9	pool	2	_MemPoolInitFS@12	-	48	1	6.01	@_shi_initPool@36
+9	pool	3	_MemPoolInitRegion@12	-	32	1	6.01	_MemPoolInitRegionEx@16
+9	pool	4	_MemPoolInitRegionEx@16	-	80	2	6.01	@_shi_initPool@36 @_shi_invokeErrorHandler1@8
+9	pool	5	_MemPoolInitNamedShared@12	-	48	1	6.01	@_shi_initPool@36
+9	pool	6	_MemPoolInitNamedSharedEx@28	-	64	1	6.01	@_shi_initPool@36
+9	pool	7	_MemPoolAttachShared@8	-	48	3	6.01	_shi_leavePoolInitMutexReader 0x4dd270 _shi_enterPoolInitMutexReader
+9	pool	8	-	0x4dd270	-	-	-	-
+9	pool	9	@_shi_initPool@36	0x4dd300	-	-	certain	-
+9	pool	10	_MemPoolSetPageSize@8	0x4dd650	-	-	certain	-
+9	pool	11	__shi_getThreadPool@0	-	16	1	6.01	_MemInitDefaultPool@0
+9	pool	12	@_shi_normalizePageSize@4	0x4dd720	-	-	certain	-
+9	pool	13	_MemPoolSetBlockSizeFS@8	0x4dd7a0	-	-	certain	-
+9	pool	14	_MemPoolSetSmallBlockSize@8	-	176	6	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 @_shi_invokeErrorHandler1@8 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4
+9	pool	15	_MemPoolSetFloor@8	-	176	5	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 @_shi_invokeErrorHandler1@8
+9	pool	16	_MemPoolSetGrowIncrement@8	-	160	5	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 @_shi_invokeErrorHandler1@8
+9	pool	17	_MemPoolSetFreeBytes@8	-	48	1	6.00	@_shi_invokeErrorHandler1@8
+9	pool	18	_MemPoolSetCeiling@8	-	192	5	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 @_shi_invokeErrorHandler1@8
+9	pool	19	_MemPoolFree@4	-	48	2	6.01	@_shi_poolFree@8 @_shi_invokeErrorHandler1@8
+9	pool	20	@_shi_poolFree@8	0x4dd890	-	-	certain	-
+9	pool	21	_MemPoolLock@4	-	96	3	6.00	__imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 @_shi_invokeErrorHandler1@8
+9	pool	22	_MemPoolUnlock@4	-	112	3	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 @_shi_invokeErrorHandler1@8
+13	task	1	_MemRegisterTask@0	-	96	11	6.01	0x689020 __imp__LeaveCriticalSection@4 0x6d4320 0x689028 0x689024 __shi_createAndEnterMutex 0x6d30ec
+13	task	2	_MemUnregisterTask@0	-	208	24	6.01	0x689020 _shi_closePoolInitMutex 0x6d30f0 0x6d4360 0x6d30fc __imp__CloseHandle@4 __imp__ReleaseMutex@4 0x6d30ec 0x6d4320 __imp__DeleteCriticalSection@4 __imp__LeaveCriticalSection@4 @_shi_expungeTaskRec@8 0x689028 __shi_createAndEnterMutex
+13	task	3	_shi_notSMP	0x4dda40	-	-	certain	-
+13	task	4	@_shi_expungeTaskRec@8	-	112	3	6.01	@_shi_getNextPool@4 @_shi_poolFree@8 @_shi_sysValidatePtr@12
+13	task	5	@_shi_taskRemovePool@4	0x4dda50	-	-	certain	-
+13	task	6	_shi_isTaskRegistered	-	16	1	3.12	0x689024
+13	task	7	@_shi_getCurrentThreadContext@8	0x4ddaf0	-	-	certain	-
+13	task	8	@_shi_deleteThreadContext@8	0x4ddb50	-	-	certain	-
+14	error	1	@_shi_invokeErrorHandler1@8	0x4ddb70	-	-	certain	-
+14	error	2	_MemDefaultErrorHandler@4	0x4dde40	-	-	certain	-
+14	error	3	@_shi_getString@4	0x4ddec0	-	-	probable	-
+14	error	4	_MemSetErrorHandler@4	-	112	11	6.01	__imp__LeaveCriticalSection@4 0x6d4320 0x689020 @_shi_sysValidateFunction@4 __shi_createAndEnterMutex 0x6d30ec
+14	error	5	@_shi_detectErrorRecursion@12	0x4ddee0	-	-	certain	-
+14	error	6	_MemErrorUnwind@0	0x4ddf90	-	-	certain	-
+15	region	1	_MemProcessSetGrowIncrement@4	-	32	1	6.01	0x689384
+15	region	2	_MemProcessSetFreeBytes@4	-	32	1	6.01	0x689388
+15	region	3	_MemProcessSetLargeBlockThreshold@4	-	32	1	6.01	0x68938c
+15	region	4	@_shi_sysAlloc@8	-	16	1	3.12	@_shi_sysAllocPool@12
+15	region	5	@_shi_sysAllocPool@12	0x4ddfe0	-	-	probable	-
+15	region	6	__shi_sysAllocPool1	0x4de060	-	-	probable	-
+15	region	7	@_shi_sysFree@4	0x4de2d0	-	-	probable	-
+15	region	8	@_shi_sysFreePool@8	0x4de2e0	-	-	probable	-
+15	region	9	@_shi_sysReallocPool@16	0x4de550	-	-	probable	-
+15	region	10	@_shi_sysResize@12	-	32	1	3.12	@_shi_sysResizePool@16
+15	region	11	@_shi_sysResizePool@16	0x4de5d0	-	-	probable	-
+15	region	12	@_shi_sysSize@4	0x4de8e0	-	-	probable	-
+15	region	13	-	0x4de8f0	-	-	-	-
+15	region	14	-	0x4de920	-	-	-	-
+15	region	15	-	0x4dea00	-	-	-	-
+15	region	16	-	0x4dea30	-	-	-	-
+15	region	17	-	0x4dea50	-	-	-	-
+15	region	18	-	0x4deae0	-	-	-	-
+15	region	19	-	0x4decf0	-	-	-	-
+15	region	20	-	0x4ded20	-	-	-	-
+15	region	21	-	0x4dee00	-	-	-	-
+15	region	22	-	0x4dee80	-	-	-	-
+15	region	23	-	0x4deed0	-	-	-	-
+15	region	24	-	0x4def50	-	-	-	-
+15	region	25	-	0x4defd0	-	-	-	-
+16	shnewhnd	1	_shi_call_new_handler_msc	0x4df1a0	-	-	certain	-
+17	check	1	_MemPoolCheck@4	0x4df1e0	-	-	certain	-
+17	check	2	-	0x4df280	-	-	-	-
+17	check	3	@_shi_validateFreeLists@4	0x4df2e0	-	-	certain	-
+17	check	4	@shi_validateFreeListPage@8	0x4df370	-	-	certain	-
+17	check	5	@shi_validateFreeListsSmall@4	0x4df3c0	-	-	probable	-
+17	check	6	-	0x4df410	-	-	-	-
+17	check	7	@_shi_validateFreeListVar@4	0x4df490	-	-	certain	-
+17	check	8	@_shi_validateFreeListFS@4	0x4df560	-	-	certain	-
+17	check	9	_MemCheckPtr@8	0x4df5a0	-	-	certain	-
+18	iowinapi	1	@_shi_sysReportError@16	0x4df720	-	-	certain	-

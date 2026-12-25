@@ -3,6 +3,7 @@
 #define MUSIC_H
 
 #include "counted_ptr.h"
+#include "sound.h"
 #include "sound_cache.h"
 
 enum t_terrain_type;

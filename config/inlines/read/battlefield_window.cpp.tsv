@@ -19,7 +19,7 @@ t_battlefield_window::invalidate_object(t_abstract_combat_object &)	51c784037f49
 t_battlefield_window::left_button_down(const t_mouse_event &)	f14a827610a4	size and calls equal to 2002
 t_battlefield_window::left_button_up(const t_mouse_event &)	b47ab2b08c7c	size and calls equal to 2002
 t_battlefield_window::mouse_move(const t_mouse_event &)	80664b4b9bf2	size and calls equal to 2002
-t_battlefield_window::paint(t_paint_surface &)	6d055dad6829	open since before; nothing lost beside 2002
+t_battlefield_window::paint(t_paint_surface &)	6d055dad6829	open; not looked at again on 25 December; untried: nothing beyond the note; before: open since before; nothing lost beside 2002
 t_battlefield_window::remove_underlays()	4ea017a2ad54	size and calls equal to 2002
 t_battlefield_window::right_button_up(const t_mouse_event &)	7f5c1df1404e	size and calls equal to 2002
 t_battlefield_window::show_combat_grid(bool)	78b65c57508f	2002 lacks it; read beside the Mac (0x1b1c80): the same calls in the same order; the point starts at 0, 0 there, exact here too, it stands so in the source now

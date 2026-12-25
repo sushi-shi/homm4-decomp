@@ -85,9 +85,9 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 
 	for (i = players.begin(); i != players.end(); ++i)
 	{
-		t_player*              player = *i;
-		t_army_array*          armies = player->get_armies();
-		t_army_array::iterator other;
+		t_player*                    player = *i;
+		t_army_array const*          armies = player->get_armies();
+		t_army_array::const_iterator other;
 
 		for (other = armies->begin(); other != armies->end(); ++other)
 		{

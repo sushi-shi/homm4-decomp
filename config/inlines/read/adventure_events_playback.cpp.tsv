@@ -1,14 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_adventure_event_playback::adventure_event_finished(t_adventure_event_base *)	ee82daf99591	the frame's update_after_event and the list of the map are Complete's; the rest agrees
+t_adventure_event_playback::adventure_event_finished(t_adventure_event_base *)	ee82daf99591	The class of 2002 written anew, with a reference to the list, the map and the player as members, no handler and no pause, compiled: equal; it returns for 0 and for another event, and runs the next event between suspend_idle_processing() and resume_idle_processing(), where Complete calls play_event
 t_adventure_event_playback::can_be_paused() const	11664b9bcd20	Complete's own, read: no helper is written out
 t_adventure_event_playback::can_be_stopped() const	11664b9bcd20	Complete's own, read: no helper is written out
 t_adventure_event_playback::get_cannot_act_text() const	b676687ac39c	Complete's own, read: no helper is written out
-t_adventure_event_playback::get_player_number() const	f518bce04666	Complete's own, read: no helper is written out
+t_adventure_event_playback::get_player_number() const	93b26ea19567	not in 2002; read: no helper written out
 t_adventure_event_playback::is_playing() const	8b7bcdbc10f4	Complete's own, read: no helper is written out
-t_adventure_event_playback::on_idle()	aa06d02ba79b	2002 has one call less; Complete's pausing and stopping stand around it
-t_adventure_event_playback::pause()	c6a9240d3b79	Complete's own, read: no helper is written out
+t_adventure_event_playback::on_idle()	0e51904d056a	The class of 2002 written anew, with a reference to the list, the map and the player as members, no handler and no pause, compiled: equal; at the end of the list it calls stop() and no handler; before: 2002 has one call less; Complete's pausing and stopping stand around it
+t_adventure_event_playback::pause()	4be86314f901	not in 2002; read: no helper written out
 t_adventure_event_playback::play_event(t_adventure_event_base *)	457ad2943fff	Complete's own, read: no helper is written out
-t_adventure_event_playback::resume()	a98062fa55b2	Complete's own, read: no helper is written out
-t_adventure_event_playback::start()	a6a75a7c3430	Complete keeps the list of the map in a local and sets two flags of its own (pause); in 2002 the list was a member that the constructor got
-t_adventure_event_playback::stop()	1b029627d1da	2002 compares m_event first and asks for the list afterwards, without the local; Complete holds the list in a local; nothing lost; before: Complete's own, read: no helper is written out
+t_adventure_event_playback::resume()	e4f87f7e0ab6	not in 2002; read: no helper written out
+t_adventure_event_playback::start()	a6a75a7c3430	The class of 2002 written anew, with a reference to the list, the map and the player as members, no handler and no pause, compiled: equal; without a map it returns, then (*m_event)->execute_event(m_map, m_map->get_event_header()) for the first event and resume_idle_processing()
+t_adventure_event_playback::stop()	1b029627d1da	The class of 2002 written anew, with a reference to the list, the map and the player as members, no handler and no pause, compiled: equal; cancel_event() for the event that is shown, m_event = m_events.end(), suspend_idle_processing()
+t_adventure_event_playback::t_adventure_event_playback(t_adventure_map *, t_handler)	722bcf768dde	The class of 2002 written anew, with a reference to the list, the map and the player as members, no handler and no pause, compiled: equal; the constructor takes the list and sets only that, attach(map) and set_player_turn(player) set the other two

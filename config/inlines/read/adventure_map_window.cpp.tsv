@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_adventure_map_window::adv_object_hit_test(const t_screen_point &) const	3db39cd4d9a9	read beside 2002, nothing lost
-t_adventure_map_window::check_enemy_attack(t_army *, t_handler)	6c106d070351	the retreat of 2002 is gone in Complete; +6 +3 +6 at the second path finder: its temporaries lie beyond 0x80 there, because of the variables of the retreat
+t_adventure_map_window::check_enemy_attack(t_army *, t_handler)	f4f5f975c872	compiled with the retreat of the debug build, `if ((abs(enemy_position.row - position.row) > 1 || abs(enemy_position.column - position.column) > 1) && enemy->ai_value() * 5.0 <= army->ai_value() && attempt_retreat(enemy, direction, this)) return;`: equal, 0x755 bytes and 73 calls; the Mac program of 2.2 showed the condition. Complete keeps the local alone: exact with SP5 and RTM; before: compiled with `if (attempt_retreat(enemy, direction, this)) return;` behind enemy->get_position(): all calls of both equal but for four of 2002 between the two, 1d 14 10 14 bytes, not known; the position is copied into a local beyond 0x80 there (+3), and so are the temporaries of the second path finder (+6 +3 +6)
 t_adventure_map_window::clear_enemy_attack()	f6c187c6fdaf	read beside 2002, nothing lost
 t_adventure_map_window::clear_spell_targeter()	7e27c0b2eb92	read beside 2002, nothing lost
 t_adventure_map_window::create_back_buffer(const t_screen_point &)	751722921fb5	read beside 2002, nothing lost
@@ -20,9 +20,9 @@ t_adventure_map_window::is_visible(const t_level_map_point_2d &) const	fb699d2b2
 t_adventure_map_window::is_visible(const t_screen_point &) const	70ce1eb69d63	read beside 2002, nothing lost
 t_adventure_map_window::left_button_down(const t_mouse_event &)	f721d03690d8	read beside 2002, nothing lost
 t_adventure_map_window::left_button_up(const t_mouse_event &)	4e1470dea8d8	2002 asks the frame something before the drag, then drag and release_mouse, and has no can_act behind it; Complete's change
-t_adventure_map_window::left_double_click(const t_mouse_event &)	045d657a6c97	Complete tests is_visible_to and get_next_step_cost; rest equal
+t_adventure_map_window::left_double_click(const t_mouse_event &)	a8eecc408f79	compiled without is_visible_to, which is Complete's: equal; the assertion between the two comparisons is the debug build's (18 bytes behind a call of the army that returns a number), its words are ours; before: compiled without is_visible_to and the test of the movement: equal up to the comparison with the destination but for +4 in front of get_view_level; behind the comparison 2002 has four calls, 14 18 e a bytes, not known, then left_double_click of the object
 t_adventure_map_window::mouse_move(const t_mouse_event &)	f4c5e443de12	equal to 2002 now: != and return
-t_adventure_map_window::move_enemy_army(t_army *, const t_adv_map_point &)	0707ec834b05	2002 set m_enemy_army in front of set_army, Complete sets it when a path is found: the 42 bytes are this statement moved
+t_adventure_map_window::move_enemy_army(t_army *, const t_adv_map_point &)	0707ec834b05	compiled with `m_enemy_army = army;` in front of set_army, not behind get_path: equal; Complete moved it
 t_adventure_map_window::on_close()	c65251d29238	read beside 2002, nothing lost
 t_adventure_map_window::on_rects_dirtied(const std::vector<t_screen_rect> &)	632f93781392	read beside 2002, nothing lost
 t_adventure_map_window::on_size_change(const t_screen_rect &)	436898c5f229	read beside 2002, nothing lost
@@ -30,7 +30,7 @@ t_adventure_map_window::on_view_moved(int, const t_screen_point &, const t_scree
 t_adventure_map_window::paint(t_paint_surface &)	276fb3984717	read beside 2002, nothing lost
 t_adventure_map_window::right_button_up(const t_mouse_event &)	d02a9bfc0285	is_visible_to is Complete's; rest equal
 t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover>, bool)	1075667fd69d	read beside 2002, nothing lost
-t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter>)	96efe67136e7	2002 has four calls more (a method of the window first, then two on a member); all gone in Complete
+t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter>)	96efe67136e7	2002 has two assertions in front of the assignment, assert(targeter) and one that turns a counted pointer of the members into a pointer (offset beyond 0x80), which member is not known; compiled with `!m_spell_targeter` for it: equal but for 5 bytes, the bool of operator!, so it is not that
 t_adventure_map_window::t_adventure_map_window(const t_screen_rect &, t_adventure_frame *)	83f7dace8700	the last window is a t_window*; exact with SP5 and RTM
 t_adventure_map_window::update_cursor()	119ff8fb7da6	equal to 2002 now: the client rectangle in a local
 t_adventure_map_window::update_cursor(t_screen_point)	10edda1a8182	equal to 2002 now: the client rectangle in a local

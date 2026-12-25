@@ -290,7 +290,7 @@ void t_hero::initialize()
 	m_class = k_hero_class_none;
 	m_is_dead = false;
 	m_portrait_id = -1;
-	m_gender = k_gender_random;
+	m_gender = k_gender_unknown;
 	m_last_toughness_offer = 0;
 	m_level = 1;
 	m_experience = 0;
@@ -635,7 +635,6 @@ bool t_hero::equip(t_artifact const& artifact, t_artifact_slot slot)
 	update_artifact_spells();
 	return true;
 }
-
 
 VA(0x0072a4f0, 0x1f7)
 bool t_hero::equip(t_artifact const& artifact)
@@ -1217,22 +1216,21 @@ int t_hero::get_experience_needed_for_next_level() const
 	return get_experience(m_level + 1) - m_experience;
 }
 
+// Evidence: the debug build lacks the function. There these statements stand in
+// t_dialog_tree_of_knowledge::buy_clicked, which has the same size and calls with them.
 VA(0x0072c420, 0x5f)
 int t_hero::add_experience_level()
 {
-	int level = m_level;
-	int experience = m_experience;
+	int level = get_level();
+	int experience = get_experience();
 	int base = get_experience(level);
 	int result;
 
 	if (base <= experience)
-	{
 		result = get_experience(level + 1) - base;
-		m_experience += result;
-		return result;
-	}
-	result = get_experience(level + 1) - experience;
-	m_experience += result;
+	else
+		result = get_experience(level + 1) - experience;
+	add_experience(result);
 	return result;
 }
 
@@ -1892,7 +1890,7 @@ bool t_hero::read_continuous_events_from_map(std::streambuf& stream, int version
 bool t_hero::read_gender_from_map(std::streambuf& stream)
 {
 	m_gender = t_gender(get<char>(stream));
-	return m_gender == k_gender_random || m_gender == k_gender_female || m_gender == k_gender_male;
+	return m_gender == k_gender_unknown || m_gender == k_gender_female || m_gender == k_gender_male;
 }
 
 bool t_hero::read_hero_class_from_map(std::streambuf& stream)
@@ -2332,7 +2330,7 @@ void t_hero::derandomize(t_adventure_map& map, t_player* player)
 		else
 			set_class(random(k_hero_class_basic_count));
 	}
-	if (m_gender == k_gender_random)
+	if (m_gender == k_gender_unknown)
 		m_gender = t_gender(random(2));
 
 	t_default_hero hero;

@@ -18,13 +18,13 @@ public:
 	{
 		return reinterpret_cast<bool const*>(m_cells.begin()) + row * m_size;
 	}
-	bool const* get() const
-	{
-		return reinterpret_cast<bool const*>(m_cells.begin());
-	}
 	int get_size() const
 	{
 		return m_size;
+	}
+	bool const* get() const
+	{
+		return reinterpret_cast<bool const*>(m_cells.begin());
 	}
 	// The position is that of this one, seen from the other.
 	bool overlaps(t_map_point_2d const& position, t_combat_footprint const& other) const;

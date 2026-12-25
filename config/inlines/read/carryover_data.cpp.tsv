@@ -20,7 +20,7 @@ t_carryover_artifact::write(std::streambuf &) const	a470e8d96cf8	0x5bcb20: refer
 t_carryover_data::add(const t_artifact &, t_player_color)	fa86541fc4cc	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::add(t_counted_ptr<t_hero_carryover_data>, t_player_color)	0f1db4097114	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::add_for_human(t_counted_ptr<t_hero_carryover_data>)	baccc1f215f3	0x5bcb20: reference to the element of m_artifacts
-t_carryover_data::append(std::streambuf &)	ac0987781fd8	2002's read: equal in every distance up to the scores (enum_incr over the players and push_back into m_artifacts at the place were lost); Complete's are the old artifacts in front of version 5 and that the scores are added; 2002 reads those into a vector of its own; before: 0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::append(std::streambuf &)	6d4d06fc4a16	2002's read: equal in every distance up to the scores (enum_incr over the players); the scores are Complete's, their count is a second local of that name in the block
 t_carryover_data::distribute_human_heroes()	2e619ca279c9	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::read(std::streambuf &)	0e94f52bc44f	compiled without the clearing in front, as the reader that is append() now, with a count and a vector "result" of its own for the scores, swapped with the member at the end: equal to 2002 in size and calls. Complete made append() of it, which adds to the members
 t_carryover_data::retrieve_artifacts(const t_artifact_set &)	8d013b2200f3	equal now: lost were enum_incr, std::copy with back_inserter and two continue; before: 0x5bcb20: reference to the element of m_artifacts

@@ -342,7 +342,7 @@ void t_army_dialog::drop_graveyard_artifacts()
 		t_adv_artifact_pile::drop_graveyard_artifacts(*m_main_army, player);
 	if (m_army != 0 && m_army->is_graveyard())
 		t_adv_artifact_pile::drop_graveyard_artifacts(*m_army, player);
-	for (t_army_map::iterator it = m_other_armies.begin(); it != m_other_armies.end(); ++it)
+	for (t_army_map::iterator it = m_other_armies.begin(); it != m_other_armies.end(); it++)
 	{
 		if (it->first.get() != 0 && it->first->is_graveyard())
 			t_adv_artifact_pile::drop_graveyard_artifacts(*it->first, player);

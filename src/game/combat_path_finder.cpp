@@ -286,7 +286,7 @@ void t_combat_path_finder::initialize()
 						i = costs.size();
 						while (i--)
 						{
-							if (costs[i].bits & bits)
+							if (bits & costs[i].bits)
 							{
 								data->move_cost = costs[i].cost;
 								break;
@@ -303,8 +303,8 @@ void t_combat_path_finder::initialize()
 		battlefield.mark_gate(false);
 }
 
-// Evidence: with get_direction_offset(direction) in place of the table, as in the debug build, the
-// function is exact in the Chinese edition too. The table came later.
+// Evidence: with get_direction_offset(direction) in place of the table, as in the debug build, it
+// is the function of the Chinese edition too. The table came later.
 VA(0x0060d610, 0x871)
 void t_combat_path_finder::generate_paths()
 {

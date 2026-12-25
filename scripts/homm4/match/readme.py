@@ -94,6 +94,13 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         *table("lrrrr", ("Section", "Identical bytes", "Identical", "Size in the file (original / ours)", "Size in memory (original / ours)"),
                *((f"`{p.name}`" if p.name.startswith(".") else p.name, f"{p.same:,} / {p.bytes:,}", share(p), pair(p.size, p.our_size),
                   pair(p.memory, p.our_memory) if p.memory else "") for p in state.parts)), "",
+        "The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it",
+        "is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address",
+        "counts as different with all its bytes. Unknown is what refers to something that has no name in the original, mostly in the",
+        "libraries. What nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.", "",
+        *table("lrrr", ("Section", "Equal", "Unknown", "Different"),
+               *((f"`{p.name}`", *(f"{count:,} ({percent(100.0 * count / size)}%)" for count in (p.beside, p.unknown, size - p.beside - p.unknown)))
+                 for p in state.parts if p.beside for size in [min(p.size, p.memory)])), "",
         "Known gaps: data of the original for which we have no variable, listed in",
         "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",
         *table("llrll", ("Address", "Section", "Bytes", "Between", "What it seems to be"),

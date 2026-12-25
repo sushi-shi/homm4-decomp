@@ -200,9 +200,8 @@ t_resource_entry const* find_resource(std::string name)
 VA(0x007ffff0, 0x18e)
 t_resource_entry const* find_resource(std::string name, t_resource_directory& directory)
 {
-	std::map<std::string, std::string, t_string_insensitive_less>::iterator alias;
+	std::map<std::string, std::string, t_string_insensitive_less>::const_iterator alias = directory.m_aliases.find(name);
 
-	alias = directory.m_aliases.find(name);
 	while (alias != directory.m_aliases.end())
 	{
 		name = alias->second;

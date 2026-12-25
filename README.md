@@ -13,10 +13,10 @@ authoritative. Supply your own executables.
 
 <!-- match-score:start -->
 
-**Windows `heroes4.exe`: 99.96% matched (MAX)**
+**Windows `heroes4.exe`: 99.97% matched (MAX)**
 
-- Functions exact: 23,551 / 23,570 (99.91%), 99.24% of the code by size
-- Linked executable: 9.49% of the file identical to the original at the same offsets (653,680 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
+- Functions exact: 23,553 / 23,570 (99.92%), 99.34% of the code by size
+- Linked executable: 11.21% of the file identical to the original at the same offsets (772,375 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
 
 <details><summary>Details</summary>
 
@@ -24,8 +24,8 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,549 |   99.96% | last measured score                            |
-| MAX   |          23,551 |   99.96% | best result for each function's current source |
+| CUR   |          23,544 |   99.97% | last measured score                            |
+| MAX   |          23,553 |   99.97% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
@@ -35,11 +35,22 @@ changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot b
 | Section    |     Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | ------------------: | --------: | ---------------------------------: | -------------------------------: |
 | headers    |       3,761 / 4,096 |    91.82% |                      4,096 / 4,096 |                                  |
-| `.text`    | 223,849 / 5,697,536 |     3.92% |              5,697,536 / 5,697,536 |  5,694,194 / 5,693,858 (differs) |
-| `.rdata`   |   372,048 / 876,544 |    42.44% |                  876,544 / 876,544 |      873,721 / 873,628 (differs) |
-| `.data`    |    50,339 / 294,912 |    17.06% |                  294,912 / 294,912 |      587,557 / 580,549 (differs) |
+| `.text`    | 268,209 / 5,697,536 |     4.70% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,034 (differs) |
+| `.rdata`   |   381,223 / 876,544 |    43.49% |                  876,544 / 876,544 |      873,721 / 873,628 (differs) |
+| `.data`    |   115,499 / 294,912 |    39.16% |                  294,912 / 294,912 |      587,557 / 580,581 (differs) |
 | `.rsrc`    |      3,683 / 12,288 |    29.97% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 653,680 / 6,885,376 |     9.49% |              6,885,376 / 6,885,376 |                                  |
+| whole file | 772,375 / 6,885,376 |    11.21% |              6,885,376 / 6,885,376 |                                  |
+
+The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
+is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
+counts as different with all its bytes. Unknown is what refers to something that has no name in the original, mostly in the
+libraries. What nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.
+
+| Section  |              Equal |         Unknown |      Different |
+| :------- | -----------------: | --------------: | -------------: |
+| `.text`  | 5,519,467 (96.93%) | 129,657 (2.27%) | 45,070 (0.79%) |
+| `.rdata` |   833,845 (95.43%) |  31,963 (3.65%) |  7,913 (0.90%) |
+| `.data`  |   268,735 (91.12%) |  16,360 (5.54%) |  9,817 (3.32%) |
 
 Known gaps: data of the original for which we have no variable, listed in
 [config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.
@@ -51,7 +62,7 @@ Known gaps: data of the original for which we have no variable, listed in
 
 | Module       | Units |      Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | -----------------------: | --------: |
-| `game`       |   643 | 23,493 / 23,512 (99.91%) |    99.96% |
+| `game`       |   643 | 23,495 / 23,512 (99.92%) |    99.97% |
 | `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):

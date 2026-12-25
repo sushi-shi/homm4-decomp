@@ -6,6 +6,7 @@
 #include <string.h>
 
 #include "combat_object_model.h"
+#include "compound_object_model.h"
 #include "resource_traits.h"
 #include "va.h"
 

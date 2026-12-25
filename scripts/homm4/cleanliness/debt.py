@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -171,8 +172,17 @@ def written(sites: dict[str, list]) -> None:
     sites["compiler expansion"] = [site for site in sites["compiler expansion"] if not original(site[0], site[3])]
 
 
+def words(values: str) -> set[str]:
+    """What the names of an enum say without the part that all of them begin with: k_army_event_win_combat -> win_combat."""
+    names = [name.split("_") for name, _ in json.loads(values)]
+    first = len(os.path.commonprefix(names)) if len(names) > 1 else 0
+    return {"_".join(name[first:]) for name in names} - {"", "none", "count"}
+
+
 def twice(records: dict[str, list], sites: dict[str, list]) -> None:
     ours = known()
+    types = {name for table in ("shapes.tsv", "variables.tsv") for row in tsv.read(tables.SYMBOLS / table)
+             for name in re.findall(r"W4(\w+)@", row["name"])}
 
     def original(row: tuple) -> bool:
         """The game or the debug build has this copy, so the original wrote it twice as well."""
@@ -195,6 +205,11 @@ def twice(records: dict[str, list], sites: dict[str, list]) -> None:
         for other in enums[at + 1:]:
             if len({name for name, _ in json.loads(one[1])} & {name for name, _ in json.loads(other[1])}) > 1:
                 add("same enum twice", "", [one, other])
+                continue
+            # Two names in the debug build are two types, whatever their values are called.
+            a, b = words(one[1]), words(other[1])
+            if len(a & b) >= max(3, 0.7 * min(len(a), len(b))) and not {row[0].split("::")[-1] for row in (one, other)} <= types:
+                add("same enum twice", "same words", [one, other])
     for group in several(records["constant"], lambda row: (row[0].split("::")[-1], row[1]) if "version" not in row[0] else None):
         if all(claimed(*row[2:]) for row in group):
             continue
@@ -216,7 +231,8 @@ def twice(records: dict[str, list], sites: dict[str, list]) -> None:
 
 
 def proven(sites: dict[str, list]) -> None:
-    """Names of the debug build of October 2002 that the source lacks. A thing can be gone from Complete."""
+    """Names of the debug build of October 2002 that the source lacks, without those that Complete changed for a reason that
+    config/reviews gives already: debug_map.tsv, absent.tsv."""
     code = {path: re.sub(r"//[^\n]*", "", text) for path, text in scan.texts().items()}
     words = {word for text in code.values() for word in re.findall(r"\w+", text)}
     flat = re.sub(r"\s+", "", " ".join(code.values()))
@@ -224,12 +240,17 @@ def proven(sites: dict[str, list]) -> None:
     # The tables name a unit after its object, and so its source. Some of our units have the name of a neighbor.
     source = {**scan.units(), **{path.stem: path for path in scan.units().values()}}
 
+    def changed(unit: str, name: str, cause: str = "") -> bool:
+        return any(change.covers(cause or change.cause, unit, name) for change in tables.changes())
+
     def add(detail: str, unit: str, text: str) -> None:
+        if detail != "type" and changed(unit, text.lower() if detail == "assert" else text, {"assert": "string"}.get(detail, detail)):
+            return
         if unit in own:
             path = source.get(unit)
             sites["proven name"].append((detail, str(path.relative_to(ROOT)) if path else f"({unit})", 0, text))
 
-    types = {}
+    types, open_ = {}, set()
     for row in tsv.read(tables.SYMBOLS / "variables.tsv"):
         if row["kind"] == "assert":
             if "assert(" + re.sub(r"\s+|\.\.\.$", "", row["name"]) not in flat:
@@ -245,9 +266,11 @@ def proven(sites: dict[str, list]) -> None:
         if row["kind"] != "assert":
             for name in re.findall(r"(?:[UV]|W4)(t_\w+)@", row["name"]):
                 types.setdefault(name, row["unit"])
+                if name not in words and name not in open_ and not changed(row["unit"], row["name"]):
+                    open_.add(name)
     for name, unit in types.items():
         # A unit without a function or a table lost all of them to the linker, and its types with them.
-        if name not in words and "{" in code.get(source.get(unit), ""):
+        if name in open_ and "{" in code.get(source.get(unit), ""):
             add("type", unit, name)
 
 

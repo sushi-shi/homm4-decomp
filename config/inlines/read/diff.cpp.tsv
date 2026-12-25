@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-apply_diff(const char *, t_memory_buffer &, std::streambuf &)	13e36e6922ad	Not in 2002: its diff.cpp has only an empty class t_diff with a virtual destructor, which nothing of the game's code shows. Read: memcmp, read and write are called, count_equal is the only helper.
+apply_diff(const char *, t_memory_buffer &, std::streambuf &)	c12c578ea637	not in 2002 (its diff.cpp has only an empty class t_diff with a virtual destructor). Read in the text of today: memcmp, read and write are called, count_equal is the only helper
 count_equal(const t_diff_state &)	af64f2d6cc5d	Not in 2002: its diff.cpp has only an empty class t_diff with a virtual destructor, which nothing of the game's code shows. Read: memcmp, read and write are called, count_equal is the only helper.
 create_diff(t_memory_buffer &, t_memory_buffer &, std::streambuf &)	6e987e872446	Not in 2002: its diff.cpp has only an empty class t_diff with a virtual destructor, which nothing of the game's code shows. Read: memcmp, read and write are called, count_equal is the only helper.
 find_match(const t_diff_state &, int &, int &)	e608884d1ac1	Not in 2002: its diff.cpp has only an empty class t_diff with a virtual destructor, which nothing of the game's code shows. Read: memcmp, read and write are called, count_equal is the only helper.

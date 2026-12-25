@@ -49,7 +49,6 @@ bool t_spell_ai_importance_map::write(std::streambuf& stream) const
 
 	const_iterator i;
 
-
 	for (i = begin(); i != end(); i++)
 	{
 		put<unsigned short>(stream, i->first);

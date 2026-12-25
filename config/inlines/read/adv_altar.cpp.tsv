@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 hero_can_learn_more_skill(t_skill_type, const t_hero *)	fd8557bdc962	equal to 2002
-t_adv_altar::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	98483f013e4e	2002 hands player and skill to init_dialog and asks this for the skill (one call, 0x1b); with the locals Complete falls to 64.9, so army->get_owner() and m_skill are Complete's; before: Complete: init_dialog has the owner as a parameter; 2002 takes the skill through a call (+8), an accessor that no list names
+t_adv_altar::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	98483f013e4e	compiled with a function of the altar for the skill, init_dialog without the player and yes_no_dialog without its third parameter, as in 2002: all 73 calls; left: skill, the second vector and this lie on other sides of 0x80 in the frame (-3, +9), which the names of the locals decide
 t_adv_altar::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	3b5cb941763b	equal to 2002
 t_adv_altar::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c95de60544ed	equal to 2002
 t_adv_altar::select_skill_for_computer(t_army &)	fa67fdc11304	learn_skill and update_class have a bool more in 2002 (+2 each); behind update_class one call more, 23 bytes in front of it and 10 behind it; the Mac has nothing there either, so Complete dropped it

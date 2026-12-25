@@ -951,7 +951,6 @@ rva	kind	unit	name
 0x574df0	data	-	??_8t_adv_garrison@@7B@
 0x574df8	data	-	??_8t_adv_garrison@@7Bt_adventure_object@@@
 0x574e04	data	-	??_8t_adv_garrison@@7Bt_abstract_stationary_adv_object@@@
-0x574e18	data	-	__real@4@400abb80000000000000
 0x574fb0	data	-	??_8t_adv_keymaster_tent@@7Bt_adventure_object@@@
 0x574fbc	data	-	??_8t_adv_keymaster_tent@@7Bt_abstract_stationary_adv_object@@@
 0x575158	data	-	??_8t_adv_mages_chest@@7Bt_adventure_object@@@

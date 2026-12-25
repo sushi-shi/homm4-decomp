@@ -72,6 +72,8 @@ private:
 
 	void clear_custom_text(t_player_color color);
 
+	static int const k_version;
+
 	bool          m_is_enabled;
 	std::string   m_text; // of the dialog
 	unsigned char m_maximum_count; // how many positions may be chosen

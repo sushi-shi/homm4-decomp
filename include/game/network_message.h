@@ -47,7 +47,7 @@ enum t_network_message_type
 	k_message_difficulty = 18,
 	k_message_position_request = 19,      // followed by the number of the line and a flag
 	k_message_guards_move = 20,           // followed by a flag
-	k_message_password = 21,              // followed by a flag
+	k_message_password_protection = 21,   // followed by a flag
 	k_message_begin_game = 22,
 	k_message_player_name = 23,           // followed by the name
 	k_message_choose_password = 24,       // followed by the color of the player
@@ -55,7 +55,7 @@ enum t_network_message_type
 	k_message_enter_password = 26,        // followed by the color of the player
 	k_message_password_entered = 27,      // followed by the color of the player and the password
 	k_message_wrong_password = 28,        // followed by the color of the player
-	k_message_password_canceled = 29,     // followed by the color of the player
+	k_message_password_cancelled = 29,    // followed by the color of the player
 	k_message_adventure_event = 30,
 	k_message_hold_updates = 31,          // followed by whether the updates are held
 	k_message_choose_skill = 32,

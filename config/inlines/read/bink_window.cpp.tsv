@@ -6,7 +6,7 @@ t_bink_window::cleanup()	6a99ab7e7417	equal to 2002
 t_bink_window::on_animation_end()	75009d37e923	equal to 2002
 t_bink_window::on_close()	8d7d22302078	equal to 2002
 t_bink_window::on_idle()	bb391f9b38de	2002 is 15 longer: one test of a bool member more in front of on_animation_end, which the game does not have
-t_bink_window::open(std::string, const t_screen_point &, int, bool, bool, int)	a1620cadce87	equal to 2002
+t_bink_window::open(std::string, const t_screen_point &, int, bool, bool, int)	d5d4c4fd6ac5	equal to 2002
 t_bink_window::paint(t_paint_surface &)	cdfeb622969f	equal to 2002
 t_bink_window::t_bink_window(t_screen_point, std::string, std::string, t_window *, int, bool, bool, int)	b0045c6019ec	equal to 2002
 t_bink_window::~t_bink_window()	8d7d22302078	equal to 2002

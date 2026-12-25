@@ -40,10 +40,10 @@ t_combat_actor::t_combat_actor(t_battlefield* battlefield, t_cached_ptr<t_combat
 // Dead in retail (never called): both constructors hold a copy.
 void t_combat_actor::initialize()
 {
-	m_brightness = 256;
+	m_brightness = k_normal_brightness;
 	m_hue = 0;
 	m_hue_delta = 0;
-	m_saturation = 256;
+	m_saturation = k_normal_saturation;
 	m_is_shadow_enabled = true;
 	m_current_frame = 0;
 }
@@ -265,13 +265,13 @@ void t_combat_actor::set_color(int hue, int hue_amount, int saturation, int brig
 	m_hue = hue;
 	m_hue_delta = hue_amount;
 	m_brightness = brightness;
-	if (hue_amount == 0 && brightness == 256 && saturation == 256)
+	if (hue_amount == 0 && brightness == k_normal_brightness && saturation == k_normal_saturation)
 	{
 		m_saturation = saturation;
 		m_adjusted_frame.reset();
 		return;
 	}
-	if (hue_amount == 0 && brightness == 256)
+	if (hue_amount == 0 && brightness == k_normal_brightness)
 	{
 		set_saturation(saturation);
 		return;
@@ -291,13 +291,13 @@ void t_combat_actor::set_saturation(int saturation)
 {
 	if (saturation == m_saturation)
 		return;
-	if (m_hue_delta != 0 || m_brightness != 256)
+	if (m_hue_delta != 0 || m_brightness != k_normal_brightness)
 	{
 		set_color(m_hue, m_hue_delta, saturation, m_brightness);
 		return;
 	}
 	m_saturation = saturation;
-	if (m_saturation == 256)
+	if (m_saturation == k_normal_saturation)
 	{
 		m_adjusted_frame.reset();
 		return;

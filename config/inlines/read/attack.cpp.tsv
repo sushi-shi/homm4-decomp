@@ -17,5 +17,5 @@ start_stone_gaze(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creatu
 t_attack::check_random_curse()	24fa31cbf4a4	form of 2002; -4 calls and all 35 bytes are Complete's random numbers, which take the ids of both creatures
 t_attack::check_stone_gaze()	dc269a7416b1	form of 2002; -8 calls and all 68 bytes are Complete's random numbers, which take the ids of both creatures (two rolls, 34 bytes each)
 t_attack::check_vampirism()	d40038fd469e	form of 2002
-t_attack::resolve()	ac834d0b87a9	form of 2002; -20 calls and 261 bytes are Complete's five rolls with the ids of both creatures, the other 39 are 13 locals that lie nearer to EBP for want of the ids (3 bytes each); before: open: every statement of 2002 is in; 42 to 170 tuples too cheap, only in Complete's five random blocks
+t_attack::resolve()	c976f4f5aff9	form of 2002; -20 calls and 261 bytes are Complete's five rolls with the ids of both creatures, the other 39 are 13 locals that lie nearer to EBP for want of the ids (3 bytes each); before: open: every statement of 2002 is in; 42 to 170 tuples too cheap, only in Complete's five random blocks
 t_attack::t_attack(t_battlefield &, t_combat_creature *, t_abstract_combat_object *, bool, int)	9e32c81342e0	size and calls equal to 2002

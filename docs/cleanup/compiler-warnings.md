@@ -9,7 +9,8 @@ homm4 debt --kept "warning of clang"       # the others, each with its verdict
 ```
 
 `homm4 debt` reads every source with clang and keeps the warnings that point to a mistake: a value that may be missing, a name
-that hides another, a case that runs into the next, a pointer to a string that is gone, conditions without parentheses. The
+that hides another, a case that runs into the next, a pointer to a string that is gone, conditions without parentheses. One
+check is ours, `integer-division`: a division of whole numbers whose result becomes a float, when the fraction is gone. The
 verdicts are the rows `warning of clang:NAME` in [config/reviews/debt.tsv](../../config/reviews/debt.tsv). A verdict belongs to
 the line it was given for. If the line changes, the place is open again.
 
@@ -29,6 +30,10 @@ value and hides the same name. The question left is what it does to a player:
 | `t_artifact_value_visitor::visit_ability` | `a * b ? x : y` takes the product for the condition |
 | `t_hero`, `t_adventure_ai` | A value is compared with one of another enum, and never agrees |
 | `windows_game`, `WM_KEYUP` | A released key counts as a double click as well |
+| `t_artifact_value_visitor::visit_growth` | The computer sees no worth in the parts of the Statue of Legion: 50 of 100 is 0 in whole numbers. No player sees it, because these artifacts were cut |
+| `t_artifact_value_visitor::visit_combat` | The same for every shield and for armor below 200, which it divides by 200 |
+| `t_artifact_value_visitor::visit_spell_list` | The same for every protection from spells: a part of the spells divided by all of them |
+| `t_player`, growth of the creatures | The computer does not count the bonus of a noble |
 
 Each has a remark `Retail bug:` in the source. The other variables that clang calls uninitialized are read only behind the
 test that set them (37 places), or in a case that cannot occur (20): the verdict then says why it cannot, such as the levels

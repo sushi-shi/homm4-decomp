@@ -1,6 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+t_adventure_event_playback_base::adventure_event_finished(t_adventure_event_base *)	b4f911769096	2002 has it in t_adventure_event_playback only; empty here, folded with the empty functions at 0x0040f610
+t_adventure_event_playback_base::pause()	b4f911769096	2002 lacks it; empty, folded with the empty functions at 0x0040f600
 t_adventure_event_playback_base::play_event(t_adventure_event_base *)	f8e31557bd43	read beside 2002, nothing lost
+t_adventure_event_playback_base::resume()	b4f911769096	2002 lacks it; empty, folded with the empty functions at 0x0040f600
 t_adventure_event_playback_base::start()	ff60987b22ca	read beside 2002, nothing lost
 t_adventure_event_playback_base::stop()	d2ae80e2334a	read beside 2002, nothing lost
 t_adventure_event_playback_base::t_adventure_event_playback_base(t_adventure_map *, t_handler)	dc788cebd867	read beside 2002, nothing lost

@@ -143,14 +143,17 @@ void t_campaign_selection_dialog::cancel_clicked(t_button* button)
 VA(0x00680ec0, 0xb45)
 void t_campaign_selection_dialog::create_buttons()
 {
+	t_screen_point        origin(0, 0);
+	t_screen_rect         rect;
 	t_bitmap_layer const* completed = m_bitmaps->find("Completed");
 	t_screen_point        completed_position(0, 0);
 	t_help_block const&   shared_help = get_help_block("shared");
 	t_help_block const&   help = get_help_block("campaign_selection");
-	t_screen_rect         rect = m_bitmaps->find("cancel_button")->get_rect();
-	t_button*             button = new t_button(g_cancel_button.get(), rect.top_left(), this, "");
+	t_button*             button;
 	int                   i;
 
+	rect = m_bitmaps->find("cancel_button")->get_rect();
+	button = new t_button(g_cancel_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_campaign_selection_dialog::cancel_clicked));
 	button->add_hotkey(t_key_event(k_key_escape));
 	set_help(button, shared_help, "cancel");
@@ -172,8 +175,7 @@ void t_campaign_selection_dialog::create_buttons()
 		button->set_click_handler(add_2nd_argument(discard_1st_argument<t_button*, t_standard_campaign_id>(
 			bound_handler(*this, &t_campaign_selection_dialog::do_campaign_dialog)), k_campaign_ids[m_version][i]));
 
-		t_screen_point origin(0, 0);
-		t_window*      window = new t_bitmap_layer_window(image, origin, button);
+		t_window* window = new t_bitmap_layer_window(image, origin, button);
 
 		button->set_released_image(window);
 

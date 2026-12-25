@@ -14,9 +14,6 @@
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "va.h"
-
-// The library is compiled with /Gr.
-#define ZEXPORT __fastcall
 #include "zlib.h"
 
 DATA(0x00ac01a8)
@@ -273,7 +270,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 
 	for (t_host_list::iterator position = m_hosts.begin(); position != m_hosts.end(); position++)
 	{
-		if (data != 0 && data->is_started || memcmp(&position->id, &description->guidInstance, sizeof(GUID)) == 0)
+		if ((data != 0 && data->is_started) || memcmp(&position->id, &description->guidInstance, sizeof(GUID)) == 0)
 		{
 			m_hosts.erase(position);
 			break;

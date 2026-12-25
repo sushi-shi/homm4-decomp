@@ -682,7 +682,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 		}
 		return;
 	}
-	if (town == 0 || winner.get_living_hero_count() == 0 && town->get_owner_number() != winner.get_owner_number())
+	if (town == 0 || (winner.get_living_hero_count() == 0 && town->get_owner_number() != winner.get_owner_number()))
 	{
 		if (winner_player == 0)
 			return;
@@ -742,7 +742,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 	bool is_winner_human = winner_player != 0 && !winner_player->is_computer();
 	bool is_loser_human = !loser_player->is_computer();
 
-	if (is_winner_human && winner_player->is_local() || is_loser_human && loser_player->is_local())
+	if ((is_winner_human && winner_player->is_local()) || (is_loser_human && loser_player->is_local()))
 		show_prisoner_message(heroes, town->get_name());
 	if (is_winner_human && !winner_player->is_local())
 		send_prisoner_message(winner_player, heroes, town->get_name());

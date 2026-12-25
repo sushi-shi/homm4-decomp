@@ -29,6 +29,8 @@ what is left to judge is names, constants and comments. The others get the full 
 
 | Function | Finding | Why it stays |
 | --- | --- | --- |
+| `t_adventure_frame_listener`, the four empty functions | The Mac version has them between `on_frame_closed` and `stop_listening`, as `on_armies_changed`, `on_materials_changed`, `on_towns_changed`, `close_dialog`. Windows folds them, so its order says nothing | This review does not move definitions |
+| `t_ai_combat_data_cache::generate_attack_angles` | The point `start` is never used, and two whole numbers beside it hold what it should | With `start.row` and `start.column` in the loops 98.42 |
 
 ## Errors of the original
 

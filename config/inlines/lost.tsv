@@ -33,7 +33,8 @@ adventure_frame	t_random_number_generator::get_seed() const	replaced	the text of
 adventure_map	t_random_number_generator::t_random_number_generator(long)	open	the place that had it is not known
 adventure_map	t_artifact::get_effects() const	put back	-
 adventure_map	t_artifact_prop::t_single_spell::get_spell() const	put back	-
-ai_combat_data_cache	t_area_effect_point::get_range_factor() const	open	2002 compares get_range_factor in t_area_effect_set_predicate first. The game does not (0x510c80), but insert 0x510a10 calls the predicate where ours is expanded: the predicate costs 116 to 156 tuples there, ours 55
+ai_combat_data_cache	t_counted_ptr<t_simulated_combat_creature>::operator t_simulated_combat_creature *() const	put back	predict_combat hands the counted pointer to add; 2002 has get() first in simulated_combat, so nothing calls it here
+ai_combat_data_cache	t_area_effect_point::get_range_factor() const	put back	t_area_effect_set_predicate compares the factor of the left point with itself, an error of the original: SP5 leaves it out, the Chinese edition keeps it
 ai_value	t_artifact_prop::t_income::get_bonus() const	replaced	the game passes the funds of the player to get_valued_funds in visit_income (Retail bug)
 army	t_hero::is_male() const	replaced	the text of 2002 that called it is gone in Complete
 army	t_hero::uses_spellcaster_model() const	replaced	the text of 2002 that called it is gone in Complete

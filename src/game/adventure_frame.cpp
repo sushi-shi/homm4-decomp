@@ -3774,8 +3774,8 @@ bool t_adventure_frame::menu_click(int item)
 					set_team_view();
 				else
 					set_team_view(-1);
+				reset_pathfinder();
 			}
-			reset_pathfinder();
 			check_menu_item(k_cheat_shroud_fow, get_enable_shroud());
 			return true;
 		case k_cheat_win_scenario:

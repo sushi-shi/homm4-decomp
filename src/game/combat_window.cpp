@@ -634,6 +634,8 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
 
+// Not exact: the function lacks 1 to 12 tuples of its own, so the list of termination listeners calls _Buynode and the list of
+// messages copies it, where the original does the reverse. One assert would do; 2002 has no such constructor to prove it.
 VA(0x0062b470, 0x223)
 t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses,
                                  t_combat_escape_data const* escape_data, t_town_image_level castle_level, t_town_type town_type,

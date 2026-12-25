@@ -806,7 +806,7 @@ void t_fireball_releaser::on_idle()
 VA(0x007196c0, 0x162)
 t_map_point_3d t_fireball_releaser::compute_origin(t_map_point_3d const& target, t_map_point_3d const& offset) const
 {
-	t_map_point_3d sum;
+	t_map_point_3d sum(0, 0, 0);
 	t_map_point_3d result = target;
 	t_map_point_2d cell;
 	t_map_point_3d step = offset << 4;

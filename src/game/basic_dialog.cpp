@@ -207,7 +207,7 @@ static void arrange_display_windows(t_window_list::iterator begin, t_window_list
 					if (caption != captions_begin)
 						--caption;
 					line_rect = rect;
-					arrange_display_window_line(begin, line_end, captions_begin, caption, line_rect, with_sizes);
+					width = arrange_display_window_line(begin, line_end, captions_begin, caption, line_rect, with_sizes);
 				}
 			}
 			break;

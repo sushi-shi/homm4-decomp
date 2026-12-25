@@ -5,14 +5,14 @@ name	hash	note
 -::t_armageddon::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	only in Complete, no helper fits
 -::t_armageddon::execute(t_combat_creature &)	48ba72c49301	equal to 2002
 -::t_armageddon::generate_combat_ai_action_list(t_combat_ai &)	c3ac5c509ef7	equal to 2002
--::t_armageddon::impact(t_counted_ptr<t_combat_creature>, t_map_point_2d, bool)	ad65c398e6a3	2002 has an assertion behind power, its condition (12 bytes) is not known
+-::t_armageddon::impact(t_counted_ptr<t_combat_creature>, t_map_point_2d, bool)	ad65c398e6a3	2002 has an assertion behind the spell power (0x23, 0x20: a condition of 12 bytes, as two comparisons with near variables or a bool parameter give it); its text is not known
 -::t_armageddon::initiate_remote_casting()	6b4c700ca9a6	only in Complete, no helper fits
 -::t_armageddon::t_armageddon(t_battlefield &, t_spell)	1da7d7e45f73	equal to 2002
 -::t_choking_gas::ai_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 -::t_choking_gas::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	b26413065521	equal to 2002
 -::t_choking_gas::show_impact(t_map_point_2d, bool)	3429bc25379a	equal to 2002
 -::t_choking_gas::t_choking_gas(t_battlefield &, t_spell)	b4f911769096	equal to 2002
--::t_cloud_of_confusion::ai_weight(const t_combat_creature &) const	51d92e3aff4f	the returns are 2002's; +6 at the end not found
+-::t_cloud_of_confusion::ai_weight(const t_combat_creature &) const	51d92e3aff4f	the result has one step of 6 bytes more in 2002, as a second constant to multiply with; a local for the value or the chance gives other distances and is not exact
 -::t_cloud_of_confusion::cast(t_counted_ptr<t_combat_creature>, t_map_point_2d, int, bool)	30017e2f7690	equal to 2002
 -::t_cloud_of_confusion::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	dbf4035e1e9a	equal to 2002
 -::t_cloud_of_confusion::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
@@ -22,7 +22,7 @@ name	hash	note
 -::t_cloud_of_despair::show_impact(t_map_point_2d, bool)	fae0772e475a	equal to 2002
 -::t_cloud_of_despair::t_cloud_of_despair(t_battlefield &, t_spell)	b4f911769096	equal to 2002
 -::t_fireball_releaser::add(const t_map_point_2d &)	45835da0e62b	equal to 2002
--::t_fireball_releaser::compute_origin(const t_map_point_3d &, const t_map_point_3d &) const	11b7e486312c	+13, all calls equal, a larger frame; not found
+-::t_fireball_releaser::compute_origin(const t_map_point_3d &, const t_map_point_3d &) const	dbaf96e2e318	t_map_point_3d sum(0, 0, 0) put in; +4 in front of `sum += step` and +3 in front of `cell >> 4` are open: a counter i = 1, one declared outside and a point outside the loop do not fit; before: +13, all calls equal, a larger frame; not found
 -::t_fireball_releaser::on_idle()	a6786ad9b718	equal to 2002
 -::t_fireball_releaser::set(t_armageddon *)	aa1d8aac2f1d	equal to 2002
 -::t_fireball_releaser::start()	ff60987b22ca	equal to 2002

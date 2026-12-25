@@ -2,7 +2,7 @@
 name	hash	note
 arrange(t_window_list::iterator, t_window_list::iterator, t_screen_point, t_screen_point, t_screen_rect &, t_vertical_alignment)	e90bda7f7f0b	equal to 2002
 arrange_display_window_line(t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_screen_rect &, bool)	889fc406757a	equal to 2002
-arrange_display_windows(t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_screen_rect &, bool, int)	f84f1d65497e	+4, all calls equal; not found
+arrange_display_windows(t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_screen_rect &, bool, int)	917e20f39a60	equal to 2002: the last call sets width too; before: +4, all calls equal; not found
 arrange_with_size(t_window_list::iterator, t_window_list::iterator, t_screen_point, const std::vector<int> &, t_screen_point, t_screen_rect &, t_vertical_alignment)	ae7b33ae6b2a	equal to 2002
 create_text_background(const t_screen_rect &, t_window *)	b6f44e1bac27	equal to 2002
 find_extent(t_window_list::const_iterator, t_window_list::const_iterator)	f0ca66793ef8	equal to 2002
@@ -19,7 +19,7 @@ t_basic_dialog::add_creature_icon(t_creature_type, const std::string &, const st
 t_basic_dialog::add_creatures(const t_creature_array &, bool)	16bfc19712e2	equal to 2002
 t_basic_dialog::add_damage(int, int, bool)	a14a765057a5	equal to 2002
 t_basic_dialog::add_defense(int)	02cbae7a3292	equal to 2002
-t_basic_dialog::add_display_window(t_window *, const std::string &)	4cad8694ebb4	2002 has one call more behind the constructor of rect (0x16 and 0x28 bytes); not found
+t_basic_dialog::add_display_window(t_window *, const std::string &)	4cad8694ebb4	2002 has a call more in front of wrap_text, not identified
 t_basic_dialog::add_experience(int)	7ebfc2e34b4a	equal to 2002
 t_basic_dialog::add_experience(int, t_hero *)	54ff521efc02	equal to 2002
 t_basic_dialog::add_experience_icon()	0030f938ec8d	equal to 2002
@@ -47,6 +47,6 @@ t_basic_dialog::set_color(t_pixel_24)	ab990f29bf43	equal to 2002
 t_basic_dialog::set_default_result(int)	56e5ae8fe881	only in Complete, no helper fits
 t_basic_dialog::set_drop_shadow(bool, t_pixel_24)	72ab0f7caaa3	equal to 2002
 t_basic_dialog::set_font(t_cached_ptr<t_font>)	fc7ab94b0b41	equal to 2002
-t_basic_dialog::set_text(const std::string &, t_justification)	09bfe16ec6c2	2002 has one local more behind rect: a member function without arguments, 4 bytes of result stored, never used (8 bytes for the call and 3 for the store, so no constructor); which one is not known
+t_basic_dialog::set_text(const std::string &, t_justification)	09bfe16ec6c2	2002 has a call of three bytes with a result of its own in front of the first get_main_window(), and does not use the result; perhaps get_parent()
 t_basic_dialog::set_title(const std::string &)	7770b72a36e8	equal to 2002
 t_basic_dialog::t_basic_dialog(t_window *)	be70d90386f8	Complete: the member of the default result; the order of the rest is 2002's

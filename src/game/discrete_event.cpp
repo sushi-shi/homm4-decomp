@@ -48,7 +48,7 @@ bool t_discrete_event::read(std::streambuf& stream, int version)
 	if (!t_script_event::read(stream, version) || !read_string16(stream, m_message))
 		return false;
 	for (t_material i = k_gold; i < k_material_count; enum_incr(i))
-		m_materials[i] = get<int>(stream);
+		m_materials[i] = get<long>(stream);
 	return true;
 }
 
@@ -59,7 +59,7 @@ bool t_discrete_event::read_from_map(std::streambuf& stream, int map_format_vers
 	    || !read_string16(stream, m_message))
 		return false;
 	for (t_material i = k_gold; i < k_material_count; enum_incr(i))
-		m_materials[i] = get<int>(stream);
+		m_materials[i] = get<long>(stream);
 	return true;
 }
 
@@ -69,6 +69,6 @@ bool t_discrete_event::write(std::streambuf& stream) const
 	if (!t_script_event::write(stream) || !write_string16(stream, m_message))
 		return false;
 	for (t_material i = k_gold; i < k_material_count; enum_incr(i))
-		put<int>(stream, m_materials[i]);
+		put<long>(stream, m_materials[i]);
 	return true;
 }

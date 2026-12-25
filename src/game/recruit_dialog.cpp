@@ -424,7 +424,7 @@ void t_recruit_dialog::set_cost_windows(std::vector<t_text_window*>& texts, t_ma
 DATA(0x00ac18f0)
 static t_external_string const k_text_recruit_creatures("recruit_creatures.recruit");
 DATA(0x00ac18d8)
-static t_external_string const k_text_cost_per("cost_per.recruit");
+static t_external_string const k_text_cost_per("cost_per.recruit"); // Dead in retail (never read)
 
 VA(0x007fa510, 0x8eb)
 void t_recruit_dialog::set_creature(t_creature_type type, int available, int cost)

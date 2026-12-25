@@ -2648,8 +2648,8 @@ rva	kind	unit	name
 0x6c0234	data	network_peer	__Wios_init
 0x6c0235	data	network_peer	__Ios_init
 0x6c0238	data	-	?_Nilrefs@?$_Tree@KU?$pair@$$CBKUt_network_player_info@@@std@@U_Kfn@?$map@KUt_network_player_info@@U?$less@K@std@@V?$allocator@Ut_network_player_info@@@3@@2@U?$less@K@2@V?$allocator@Ut_network_player_info@@@2@@std@@1IA
-0x6c0254	data	network_session	__Wios_init
-0x6c0255	data	network_session	__Ios_init
+0x6c0254	data	new_class_dialog	__Wios_init
+0x6c0255	data	new_class_dialog	__Ios_init
 0x6c036c	data	new_map_dialog	_k_title_height
 0x6c0370	data	new_map_dialog	_k_title_margin
 0x6c0490	data	new_map_dialog	_k_tile_size

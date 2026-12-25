@@ -162,16 +162,16 @@ private:
 	t_counted_ptr<t_button>                             m_move_single_button;
 	t_counted_ptr<t_button>                             m_move_visiting_button;
 	t_counted_ptr<t_button>                             m_unknown_1d8; // Dead in retail (never used): neither the debug build nor Complete names it
-	t_bool_array                                        m_unreachable_origins;
-	std::deque<t_shared_ptr<t_adventure_path_finder> >  m_origin_path_finders;
+	t_bool_array                                        m_unreachable_origins; // in step with m_locations[k_to_town]
+	std::deque<t_shared_ptr<t_adventure_path_finder> >  m_origin_path_finders; // in step with it, too
 	t_town_window*                                      m_town_window;
-	std::list<t_counted_ptr<t_creature_array_wrapper> > m_path_armies;
+	std::list<t_counted_ptr<t_creature_array_wrapper> > m_path_armies; // empty; one walks for each path finder
 	t_counted_ptr<t_scrollbar>                          m_scrollbar;
 	int                                                 m_selection[k_location_type_count];
 	t_counted_ptr<t_bitmap_layer_window>                m_single_ring_background;
 	t_counted_ptr<t_button>                             m_single_split_button;
 	t_counted_ptr<t_creature_array_window>              m_single_window;
-	t_counted_ptr<t_army>                               m_new_army; // for creatures that go out of the town
+	t_counted_ptr<t_army>                               m_new_army; // waits beside the town for creatures that leave it
 	t_counted_ptr<t_bitmap_layer_window>                m_text_background;
 	t_counted_ptr<t_text_window>                        m_text;
 	t_counted_ptr<t_button>                             m_to_town_button;

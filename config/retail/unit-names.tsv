@@ -1,4 +1,4 @@
-# Names of objects that no symbol gives: 46 objects only Complete has, one with nothing but tables, and five that
+# Names of objects that no symbol gives: objects only Complete has, one with nothing but tables, and some that
 # `homm4 link-order` would give their neighbour's name, because the initializer in them was named by its place in the debug map.
 # The objects were linked in the order of their names, so a name is wrong when the alphabet does not allow it.
 start	unit	why
@@ -41,6 +41,7 @@ start	unit	why
 0x3a7580	network_manager	what it defines; the alphabet allows it
 0x3aa290	network_message	what it defines; the alphabet allows it
 0x3aa4a0	network_peer	what it defines; the alphabet allows it
+0x3acf20	new_class_dialog	what it defines; the alphabet allows it. The debug build had network_session here, whose classes Complete dropped
 0x3c8510	obstacle_brush_layer_colors	what it defines; in the campaign editor it stands between obstacle_brush_customize_page and obstacle_brush_layer_window
 0x3c87d0	obstacle_brush_layer_map	t_obstacle_brush_layer_map: in the campaign editor the comparison of two such maps stands in this place
 0x3d89a0	password_challenge_listener	what it defines; the alphabet allows it

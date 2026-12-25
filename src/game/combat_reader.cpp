@@ -22,7 +22,7 @@ static t_combat_object_registration<t_compound_object>          g_compound_objec
 static t_combat_object_registration<t_quicksand>                g_quicksand_registration(k_combat_object_quicksand);
 static t_combat_object_registration<t_stationary_combat_object> g_stationary_registration(k_combat_object_stationary);
 
-// Folded with t_direct_sound_wrapper_base::~t_direct_sound_wrapper_base.
+// Evidence: folded with t_direct_sound_wrapper_base::~t_direct_sound_wrapper_base.
 t_combat_saveable_object::~t_combat_saveable_object()
 {
 }

@@ -37,7 +37,7 @@ t_sound_cache get_music_playing()
 	return g_playing_music.cache;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_counted_ptr<t_playing_sound> get_music_playing_pointer()
 {
 	return g_playing_music.sound;

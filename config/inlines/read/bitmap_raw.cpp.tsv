@@ -5,7 +5,7 @@ t_bitmap_raw_16::t_bitmap_raw_16()	b4f911769096	equal to 2002
 t_bitmap_raw_16::t_bitmap_raw_16(const t_bitmap_raw_24 &)	a243b914812e	equal to 2002
 t_bitmap_raw_16::~t_bitmap_raw_16()	b4f911769096	equal to 2002
 t_bitmap_raw_24::init(int, int, t_memory_bitmap<t_pixel_32> &)	854e8400197f	equal to 2002
-t_bitmap_raw_24::read(std::streambuf &, t_progress_handler *)	b5295cd65a95	equal to 2002
+t_bitmap_raw_24::read(std::streambuf &, t_progress_handler *)	8f036362c60b	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002
 t_bitmap_raw_24::t_bitmap_raw_24()	b4f911769096	equal to 2002
 t_bitmap_raw_24::write(std::streambuf &) const	2ca7cfc71575	equal to 2002
 t_bitmap_raw_24::~t_bitmap_raw_24()	b4f911769096	equal to 2002

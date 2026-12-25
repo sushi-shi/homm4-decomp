@@ -318,6 +318,11 @@ namespace
 	};
 }
 
+double const get_scale_factor()
+{
+	return get_main_window_rect().width() * k_scale_per_pixel;
+}
+
 VA(0x008ab0d0, 0x270)
 t_backdrop_caches::t_backdrop_caches(double scale)
 {
@@ -491,11 +496,6 @@ void t_visiting_army_selector::choose_visiting_army_helper(t_adv_map_point const
 			return;
 		}
 	}
-}
-
-double const get_scale_factor()
-{
-	return get_main_window_rect().width() * k_scale_per_pixel;
 }
 
 // The images for the size of the main window, which are made when a town is first shown with it.
@@ -2472,7 +2472,7 @@ void t_town_window::check_for_grail()
 					slot = k;
 				}
 			}
-			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == 0 && worn_slot < k_artifact_slot_count;
+			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == 0 && worn_slot < k_artifact_slot_hero_count;
 			     enum_incr(worn_slot))
 			{
 				t_artifact const& worn_artifact = stack.get_artifact(worn_slot);

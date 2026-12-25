@@ -1092,6 +1092,8 @@ bool t_army::read(std::streambuf& stream, int version)
 	return true;
 }
 
+// They belong to the army and not to its creatures and heroes. An army that goes into a town or a
+// sanctuary comes out as a new one, without events.
 VA(0x005239c0, 0x6c)
 void t_army::take_events(t_events& events)
 {

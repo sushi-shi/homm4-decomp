@@ -2,6 +2,9 @@
 #ifndef AI_IMPORTANCE_H
 #define AI_IMPORTANCE_H
 
+// Only is_fixed_army() asks for it, and only whether that of an army is k_ai_importance_normal. The
+// importance of towns, heroes, players, artifacts and spells is read and saved, and nobody asks.
+//
 // The names are those of the texts in the campaign editor (ai_importance_normal, _high, _vital).
 //
 // Evidence: the editor fills its list of the three with the numbers 0, 1, 2 in this order

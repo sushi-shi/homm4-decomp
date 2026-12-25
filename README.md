@@ -1,13 +1,16 @@
 # homm4-decomp
 
-> **Work in progress.** Nearly every function of `heroes4.exe` matches; the
-> remaining functions, the data and the link are being reconstructed.
+> **Work in progress.** Every function of `heroes4.exe` has been matched. The
+> finished file is not identical to the original yet.
 
 C++ reconstruction of **Heroes of Might and Magic IV Complete**
 (`heroes4.exe`, New World Computing, 2002), built with the original Visual C++
 6.0 SP5 toolchain under Wine. The linker map of a debug build of October 2002
 is the reference for names and source structure. Retail bytes are
 authoritative. Supply your own executables.
+
+**To read or build the game, use
+[`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0).**
 
 ## Match status
 
@@ -82,12 +85,10 @@ The scores of each function are in [config/match_baseline.tsv](config/match_base
 
 ## Branches
 
-```text
-decomp-complete-3.0 (you are here) --homm4 clean--> source-complete-3.0
-```
-
-- [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0#branches) — Complete 3.0 `heroes4.exe` (Dec 2002), VC6 SP5
-- [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) — the same program as ordinary C++ to read and build, without the decompilation's marks and tools. It is [generated](docs/tooling/clean-source.md) from this branch
+| Branch | Contents |
+| --- | --- |
+| `decomp-complete-3.0` | The reconstruction, its evidence and tools |
+| [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | The same source without the tools, [generated](docs/tooling/clean-source.md) from this branch |
 
 The other branches will follow those of
 [homm3-decomp](https://github.com/sushi-shi/homm3-decomp#branches): small
@@ -102,6 +103,11 @@ optional. Supply your own copies; sizes and SHA-256 hashes are pinned in
 - `heroes4.exe`: English Complete 3.0 from GOG (VC6 SP5, zlib with SP3, Dec 2002)
 - `heroes4.exe`: Traditional Chinese Complete 3.0 (VC6 without a service pack), a [second target](docs/matching/second-target.md)
 - `heroes4.exe`: Simplified Chinese 1.1 (VC6)
+=======
+- `heroes4.exe`: English 2.2 (VC6 SP5). It tells `homm4 mac` what changed between the versions
+- `Heroes 4.pef`: 2.2.2 for the Mac, PowerPC (CodeWarrior). It shows [helpers that it still calls](docs/matching/mac-program.md)
+- `campaign_editor.exe`: the editor of Complete 3.0 from GOG (VC6 SP5), which has
+  [functions that the game dropped](docs/matching/second-target.md#the-campaign-editor-of-complete)
 
 ## Quickstart
 
@@ -149,8 +155,6 @@ commands are those of homm3-decomp wherever both projects have them.
 - [File formats](docs/formats/README.md) and
   [how data flows through the tools](docs/tooling/data-flow.md)
 - Contributor rules and the full method are in [AGENTS.md](AGENTS.md)
-| `heroes4.exe` | 2.2, English. Optional: tells `homm4 mac` what changed between the versions. | Visual C++ 6.0 SP5 |
-| `Heroes 4.pef` | 2.2.2 for the Mac, PowerPC. Optional: shows [helpers that it still calls](docs/matching/mac-program.md). | CodeWarrior |
 
 ## License
 

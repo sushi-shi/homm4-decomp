@@ -58,6 +58,20 @@ env = "HOMM4_US22_EXE"
 option = "--us-2.2-exe"
 image_base = 0x400000
 
+# The same source as the game, compiled for the editor four days later: `homm4 second-target --editor`. flags_more and flags_less say
+# what the flags of a unit are there: homm4.sema.editor_target tells how that can be seen.
+[inputs.editor-3_0]
+name = "Campaign editor of Complete 3.0 (English GOG)"
+optional = true
+path = "build/orig/editor-3.0/campaign_editor.exe"
+size = 4513792
+sha256 = "5deed9f176cc039c2465bceb4f6b84fa3d023848831834987d545284a2ced56f"
+env = "HOMM4_EDITOR_EXE"
+option = "--editor-exe"
+image_base = 0x400000
+flags_more = ["/Gr"]
+flags_less = ["/Yu", "/Fp"]
+
 # --------------------------------------------------------------- toolchain
 # scripts/create-toolchain-release.nix takes the archives of the releases and lays out one tree
 # for each compiler. config/units.toml chooses a compiler by its name here.

@@ -77,10 +77,9 @@ static void add_alias(std::string name, std::string alias, t_resource_directory&
 }
 
 // Adds the files of a folder that hold one resource each. They do not take the place of
-// resources that are there already.
+// resources that are there already. The search is never closed.
 //
-// Retail bug: the search is never closed. A file that is no archive gets the
-// size of the one before it.
+// Retail bug: a file that is no archive gets the size of the one before it.
 VA(0x007ff070, 0x671)
 void add_resource_folder(char const* folder)
 {

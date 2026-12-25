@@ -14,7 +14,7 @@ enum t_town_type
 	k_town_nature,
 	k_town_might,
 	k_town_type_count,
-	k_town_neutral = k_town_type_count // of creatures that no town has
+	k_town_neutral = k_town_type_count // of creatures, hero classes and buildings that no town has
 };
 
 extern char const* const k_town_keyword[k_town_type_count];

@@ -180,8 +180,6 @@ void t_adventure_enemy_marker::initialize()
 	m_path_map.clear();
 }
 
-// Evidence: with get_direction_offset(direction) in place of the table, as in the debug build, the
-// function is exact in the Chinese edition too. The table came later.
 VA(0x00497810, 0x1d5)
 void t_adventure_enemy_marker::find_blocked_directions(t_adventure_path_point const& point, t_creature_array const& army,
                                                        bool at_sea, t_adv_map_point* points, bool* blocked, bool* valid)

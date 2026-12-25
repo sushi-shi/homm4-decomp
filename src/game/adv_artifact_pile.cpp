@@ -143,7 +143,7 @@ bool t_adv_artifact_pile::can_be_hidden() const
 VA(0x004336a0, 0xa2)
 bool t_adv_artifact_pile::write(std::streambuf& stream) const
 {
-	put<short>(stream, m_artifacts.size());
+	put<unsigned short>(stream, m_artifacts.size());
 	for (t_artifact_list::const_iterator artifact = m_artifacts.begin(); artifact != m_artifacts.end(); ++artifact)
 	{
 		if (!artifact->write(stream))

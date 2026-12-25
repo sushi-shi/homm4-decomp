@@ -30,6 +30,8 @@ protected:
 	// font or the number of rows that have to fit into the place.
 	t_text_window* add_text(std::string const& text, std::string const& name, int size, bool is_font_height,
 	                        bool center_vertical);
+	t_text_window* add_text_creature_select(std::string const& text, std::string const& name, int size,
+	                                        t_screen_point position, bool is_font_height);
 	void           create_buttons();
 	void           create_icons();
 	void           create_text(t_combat_escape_data const& escape_data);

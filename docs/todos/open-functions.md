@@ -20,10 +20,8 @@ compiler brings the original, `source` if none does.
 | `0x0068d570` `t_dialog_caravan_creation::on_towns_changed` | `dialog_caravan_creation` | | our loop keeps a second pointer for the target of `erase` |
 | `0x0068f1f0` `t_dialog_caravan_creation::update_text_and_creators` | `dialog_caravan_creation` | one | the original costs 17 to 57 tuples more |
 | `0x006e48e0` `t_network_setup::process_message` | `dialog_network_setup` | source | three places in the frame |
-| `0x00707a90` `draw_adventure_tile_4_bit_mask` | `draw_adventure_tile` | source | in the right half the mask and the light have each other's register |
-| `0x00737750` `get_class_name` | `hero_class_properties` | one | base and index of one address change places |
-| `0x00737af0` `get_class_description` | `hero_class_properties` | one | the same |
-| `0x0089bf40` `t_town::read` | `town` | one | the original costs 27 to 46 tuples more |
+| `0x00707a90` `draw_adventure_tile_4_bit_mask` | `draw_adventure_tile` | source | in the right half EBX stays free in the inner loop until a mask is loaded into it; ours gives it to the light. The note at the function says what has been tried |
+| `0x0089bf40` `t_town::read` | `town` | one | 28 to 46 tuples that leave no trace in 2002 and on the Mac, and 922 to 9,161 symbols more in front of `town.h`; with both it is exact |
 
 ## How a row is closed
 

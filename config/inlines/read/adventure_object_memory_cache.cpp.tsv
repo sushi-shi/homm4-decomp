@@ -10,7 +10,7 @@ t_adventure_object_cache_manager::remove(unsigned int)	8092cbcf2794	equal to 200
 t_adventure_object_cache_manager::t_adventure_object_cache_manager()	b4f911769096	equal to 2002
 t_adventure_object_cache_manager::update(t_adventure_object *)	5b0e236113a6	equal to 2002
 t_adventure_object_cache_manager::write(std::streambuf &)	792d35be9103	equal to 2002
-t_adventure_object_cache_manager::~t_adventure_object_cache_manager()	b4f911769096	open: 2002 has one call more in front of the map's destructor (0xf bytes before it, 0xd behind); Complete's code has nothing there
+t_adventure_object_cache_manager::~t_adventure_object_cache_manager()	b4f911769096	open: 2002 has a call in the body with 15 bytes of arguments and no condition, 3 bytes shorter behind it than a member's destructor; assert(false) is 6 bytes too long in front and 4 too short behind; Complete's code has nothing there
 t_adventure_object_memory_cache::decrement()	55aa7d8f0d29	equal to 2002
 t_adventure_object_memory_cache::get_data_buffer()	4f9b81ce06fc	equal to 2002
 t_adventure_object_memory_cache::increment()	d8949c8851dd	equal to 2002

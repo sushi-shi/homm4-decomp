@@ -40,5 +40,10 @@ What follows from the lines that are missing:
   initializers names, and `__alldiv` (0x8e1850), which nothing names. The first belongs to the object of `clock`, the second divides
   its result. They are one of the two objects in C and the one in assembler, and `__inittime` is the only user of the import
   `GetSystemTimeAsFileTime`, which ours lacks. 1.0 and 1.1 lack it too.
-- **18 further imports** are named by dropped functions only, so the import table does not have them.
-- In the code the missing objects cost only `__inittime` and `__alldiv`, 0x35 and 0xaa bytes. In the data they are the gap in .bss.
+- **19 further imports** are named by dropped functions only, so the import table does not have them: 13 of WSOCK32, 3 of KERNEL32, one
+  each of USER32, ole32 and mss32. Three are known: `GetExitCodeThread` (`t_thread::get_exit_code`), `ShowCursor`
+  (`set_hardware_cursor_visible`) and `AIL_set_redist_directory` (`t_mp3_stream::initialize_miles`). WSOCK32's 13 fit GameSpy: they
+  can all stand behind the nine of `network_manager`. The runtime names 7 more of KERNEL32, one more than with us.
+- In the code the missing objects cost only `__inittime` and `__alldiv`, 0x35 and 0xaa bytes. `homm4 link` gets these by an object that
+  names `strncpy`, `tolower`, `strchr` and `clock` and holds nothing else: LIBCMT's four objects stand together in front of the
+  program's start, so the missing objects were the first to name them. In the data they are the gap in .bss.

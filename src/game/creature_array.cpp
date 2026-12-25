@@ -546,7 +546,7 @@ bool t_creature_array::write(std::streambuf& stream) const
 
 		if (creature != 0)
 		{
-			put<char>(stream, 1);
+			put<unsigned char>(stream, 1);
 			creature->write(stream);
 			continue;
 		}
@@ -555,19 +555,19 @@ bool t_creature_array::write(std::streambuf& stream) const
 
 		if (hero != 0)
 		{
-			put<char>(stream, 2);
+			put<unsigned char>(stream, 2);
 			hero->write(stream);
 			continue;
 		}
-		put<char>(stream, 0);
+		put<unsigned char>(stream, 0);
 	}
 	put<long>(stream, m_initial_location.row);
 	put<long>(stream, m_initial_location.column);
-	put<char>(stream, m_initial_location.level);
-	put<char>(stream, m_initial_location.on_bridge);
-	put<char>(stream, m_patrol_type);
-	put<char>(stream, m_patrol_radius);
-	put<char>(stream, m_formation);
+	put<signed char>(stream, m_initial_location.level);
+	put<unsigned char>(stream, m_initial_location.on_bridge);
+	put<unsigned char>(stream, m_patrol_type);
+	put<unsigned char>(stream, m_patrol_radius);
+	put<signed char>(stream, m_formation);
 	put<t_ai_importance>(stream, m_importance);
 	return true;
 }
@@ -607,10 +607,10 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 	{
 		m_initial_location.row = get<int>(stream);
 		m_initial_location.column = get<int>(stream);
-		m_initial_location.level = get<char>(stream);
+		m_initial_location.level = get<signed char>(stream);
 		m_initial_location.on_bridge = get<unsigned char>(stream) != 0;
 		m_patrol_type = t_patrol_type(get<unsigned char>(stream));
-		m_patrol_radius = get<char>(stream);
+		m_patrol_radius = get<unsigned char>(stream);
 	}
 	else
 	{
@@ -622,7 +622,7 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 	if (version < 2)
 		m_formation = k_formation_loose;
 	else
-		m_formation = t_formation_type(get<char>(stream));
+		m_formation = t_formation_type(get<signed char>(stream));
 	if (version < 3)
 		m_importance = k_ai_importance_normal;
 	else
@@ -655,7 +655,7 @@ namespace
 	{
 		t_counted_ptr<t_creature_stack> result;
 
-		int kind = get<char>(stream);
+		int kind = get<signed char>(stream);
 
 		switch (kind)
 		{

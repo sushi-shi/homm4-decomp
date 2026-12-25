@@ -22,7 +22,7 @@ public:
 
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_caravan;
-	int                                    m_caravan_id;
+	unsigned long                          m_caravan_id;
 	unsigned short                         m_caravan_version;
 };
 

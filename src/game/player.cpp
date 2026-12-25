@@ -733,25 +733,25 @@ static int const k_version = 12;
 VA(0x007e21e0, 0x41f)
 bool t_player::write(std::streambuf& stream) const
 {
-	put<short>(stream, k_version);
+	put<unsigned short>(stream, k_version);
 	write_string16(stream, m_name);
-	put<char>(stream, m_color);
-	put<char>(stream, m_alignment);
+	put<unsigned char>(stream, m_color);
+	put<unsigned char>(stream, m_alignment);
 	put(stream, m_is_computer);
 	::write(stream, &m_funds, sizeof(m_funds));
-	put<char>(stream, m_team);
+	put<unsigned char>(stream, m_team);
 
 	int i;
 
 	for (i = 0; i < k_key_count; i++)
 		put(stream, m_keys[i]);
 	for (i = 0; i < k_obelisk_color_count; i++)
-		put<char>(stream, m_obelisk_counts[i]);
+		put<unsigned char>(stream, m_obelisk_counts[i]);
 	put(stream, m_has_max_level);
 	if (m_has_max_level)
 		put(stream, m_max_level);
 	put(stream, m_network_id);
-	put<char>(stream, m_ai_importance);
+	put<unsigned char>(stream, m_ai_importance);
 	put(stream, m_is_eliminated);
 	put(stream, m_force_elimination);
 	put_bitset(stream, m_seen_town_boosters);
@@ -1558,7 +1558,6 @@ struct t_enemy_point_filterer_data
 	bool*                     enemy_near; // is set if a cell was ruled out
 };
 
-// Evidence: 93.75%. Two instructions of the inlined get_existing_data() stand in another order.
 VA(0x007e43c0, 0x4e)
 void enemy_point_filterer(t_adv_map_point const& point, bool& is_blocked, t_enemy_point_filterer_data& data)
 {

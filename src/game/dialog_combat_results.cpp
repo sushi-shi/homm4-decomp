@@ -130,6 +130,31 @@ t_text_window* t_combat_results_dialog::add_text(std::string const& text, std::s
 	return window;
 }
 
+// Dead in retail (never called).
+//
+// Evidence: equal to the debug build in size and in all 20 calls. Two members of the rectangle
+// change by the position; that these are left and top, and that they grow, is ours.
+t_text_window* t_combat_results_dialog::add_text_creature_select(std::string const& text, std::string const& name, int size,
+                                                                 t_screen_point position, bool is_font_height)
+{
+	t_screen_rect        rect;
+	t_cached_ptr<t_font> font;
+	t_text_window*       window;
+	t_bitmap_layer*      layer = m_bitmaps->find(name);
+
+	rect = layer->get_rect();
+	rect.left += position.x;
+	rect.top += position.y;
+	if (is_font_height)
+		font = get_font(size);
+	else
+		font = get_font(rect.height() / size);
+	window = new t_text_window(font, rect, this, text, t_pixel_24(0, 0, 0));
+	window->set_justification(k_justify_center);
+	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	return window;
+}
+
 VA(0x006aa320, 0x2f5)
 void t_combat_results_dialog::create_buttons()
 {

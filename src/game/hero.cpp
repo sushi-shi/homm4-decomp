@@ -290,7 +290,7 @@ void t_hero::initialize()
 	m_class = k_hero_class_none;
 	m_is_dead = false;
 	m_portrait_id = -1;
-	m_gender = k_gender_random;
+	m_gender = k_gender_unknown;
 	m_last_toughness_offer = 0;
 	m_level = 1;
 	m_experience = 0;
@@ -860,7 +860,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 		// Toughness comes back every third level.
 		if (m_skills[k_skill_toughness] < k_mastery_grandmaster
 		    && (primary_skill_count < k_primary_skill_limit || get_skill(k_skill_toughness) > k_mastery_none)
-		    && m_level >= m_last_toughness_offer + 3 && allowed_skills.test(k_skill_toughness))
+		    && m_level >= m_last_toughness_offer + 3 && allowed_skills[k_skill_toughness])
 		{
 			skill.type = k_skill_toughness;
 			skill.mastery = t_skill_mastery(get_skill(k_skill_toughness) + 1);
@@ -1216,22 +1216,21 @@ int t_hero::get_experience_needed_for_next_level() const
 	return get_experience(m_level + 1) - m_experience;
 }
 
+// Evidence: the debug build lacks the function. There these statements stand in
+// t_dialog_tree_of_knowledge::buy_clicked, which has the same size and calls with them.
 VA(0x0072c420, 0x5f)
 int t_hero::add_experience_level()
 {
-	int level = m_level;
-	int experience = m_experience;
+	int level = get_level();
+	int experience = get_experience();
 	int base = get_experience(level);
 	int result;
 
 	if (base <= experience)
-	{
 		result = get_experience(level + 1) - base;
-		m_experience += result;
-		return result;
-	}
-	result = get_experience(level + 1) - experience;
-	m_experience += result;
+	else
+		result = get_experience(level + 1) - experience;
+	add_experience(result);
 	return result;
 }
 
@@ -1891,7 +1890,7 @@ bool t_hero::read_continuous_events_from_map(std::streambuf& stream, int version
 bool t_hero::read_gender_from_map(std::streambuf& stream)
 {
 	m_gender = t_gender(get<char>(stream));
-	return m_gender == k_gender_random || m_gender == k_gender_female || m_gender == k_gender_male;
+	return m_gender == k_gender_unknown || m_gender == k_gender_female || m_gender == k_gender_male;
 }
 
 bool t_hero::read_hero_class_from_map(std::streambuf& stream)
@@ -2285,6 +2284,10 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 		map.add_mapped_name(get_name(false), this);
 	if (m_portrait_id >= 0)
 	{
+		// Evidence: the assertion is that of the debug build: a function of the hero that gives
+		// a number, operator!= of two places on the map, which no other function of this unit
+		// needs, and a choice between 1 and 0. That it asks for the priority is a guess.
+		assert(get_nobility_priority() == (m_nobility_town_location != k_nobility_town_position_not_in_use ? 1 : 0));
 		if (pass == 0)
 		{
 			t_default_hero hero;
@@ -2331,7 +2334,7 @@ void t_hero::derandomize(t_adventure_map& map, t_player* player)
 		else
 			set_class(random(k_hero_class_basic_count));
 	}
-	if (m_gender == k_gender_random)
+	if (m_gender == k_gender_unknown)
 		m_gender = t_gender(random(2));
 
 	t_default_hero hero;

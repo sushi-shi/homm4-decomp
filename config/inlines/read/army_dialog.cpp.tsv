@@ -9,7 +9,7 @@ t_army_dialog::enemy_attack_handler()	0d13440419c0	size and calls equal to 2002
 t_army_dialog::get_artifact_pile_position(t_adv_map_point &, t_counted_ptr<t_adv_artifact_pile> &)	de54b73b20c6	size and calls equal to 2002
 t_army_dialog::get_transfer_costs(int &, int &) const	e080705d63a0	size and calls equal to 2002
 t_army_dialog::on_armies_changed()	98c751286c7d	Complete's own, read
-t_army_dialog::on_close()	6bddde9d2042	the artifacts of a graveyard and the guard are Complete's
+t_army_dialog::on_close()	6bddde9d2042	compiled without the guard, the artifacts of a graveyard and the test of m_frame: equal; all three are Complete's
 t_army_dialog::select_army(t_army *)	cf53fb72e8ad	size and calls equal to 2002
 t_army_dialog::set_enemy_attack_handler(t_handler)	34f19c07308f	size and calls equal to 2002
 t_army_dialog::setup_temp_army()	bf2120bb8f85	all accounted for: +3 is the line of the assert, 128 or later there; -2 is the overload of find_adjacent_space without at_sea, in the game the call has false
@@ -17,4 +17,4 @@ t_army_dialog::t_army_dialog(t_army *, t_army *, t_adventure_frame *, int)	2db94
 t_army_dialog::trigger_events()	031de7a85e51	form of 2002: the iterator stands before the loop, it++
 t_army_dialog::update_scroll_buttons(int)	c8217da317db	form of 2002: the assert of both buttons was lost
 t_army_dialog::validate_allied_graveyard_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &, t_handler_2<const t_creature_array_window::t_drag_drop_validate_data &, bool &>)	4cfdb4169a6c	exact; the test of the handler is Complete's
-t_army_dialog::validate_graveyard_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &)	80e73700169c	left: 2002 keeps the window of the grave too (four conversions at its distances) and takes the army of the target from a local window; the tests between are others, with one call more on the object and one on its data (0xb 1a d 1a 24 19 14), not known
+t_army_dialog::validate_graveyard_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &)	80e73700169c	left: 2002 keeps the window of the grave too (four conversions at its distances) and takes the army of the target from a local window; between them the lengths fit two comparisons of values that a function of the dragged object leads to, then is_valid = true with a return, then two comparisons of get_drag_source(); which functions they are is not known

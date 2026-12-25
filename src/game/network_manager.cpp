@@ -49,7 +49,6 @@ t_network_manager::~t_network_manager()
 	disconnect();
 }
 
-// Evidence: not exact, at the end the original loads `description` again, ours copies it from ECX.
 VA(0x007a7ae0, 0xbf)
 void t_network_manager::set_accepting_players(bool accepting_players)
 {
@@ -342,7 +341,7 @@ void t_network_manager::add_message(t_counted_ptr<t_network_message> message)
 VA(0x007a8b10, 0x2a0)
 void t_network_manager::on_idle()
 {
-	static bool                      s_is_running = false;
+	static bool                      s_is_running;
 	t_counted_ptr<t_network_manager> this_manager = this;
 	t_counted_ptr<t_network_message> message;
 

@@ -48,8 +48,8 @@ struct t_guild_spell
 	bool    is_available; // the guild has the level for it
 };
 
-// A hero of another player who lost a battle. The members have the order in which write
-// (0x0089bb60) finds them.
+// A hero of another player who lost a battle. The members have the order in which
+// t_town::write finds them.
 struct t_town_prisoner
 {
 	t_counted_ptr<t_hero> hero;
@@ -120,10 +120,6 @@ public:
 		return m_terrain;
 	}
 	std::vector<t_town_prisoner>& get_prisoner_list()
-	{
-		return m_prisoners;
-	}
-	std::vector<t_town_prisoner> const& get_prisoner_list() const
 	{
 		return m_prisoners;
 	}

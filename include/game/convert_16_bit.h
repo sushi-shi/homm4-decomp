@@ -4,15 +4,11 @@
 
 #include "pixel_24.h"
 
-// Evidence: convert_16_bit.cpp defines the variables below, and they lie in its .bss in the
-// reverse order of their first use. An inline function of this header is a use. The original
-// had these, from the top:
-//     shift and mask of red, of green, of blue            convert_to_16_bit, as here
-//     g_blue_, g_green_, g_red_16_bit_mask_shifted        a function that we do not have
-//     g_alpha_16th_mask, then the 8th                     one or two that we do not have
-//     g_alpha_4th_mask, then half                         alpha_4 in front of alpha_8; here behind
-//     g_red_blue_16_bit_mask and its shifted one          alpha_blend16, as here
-// Nobody calls the lost ones, so nothing says their names or what they returned.
+// Evidence: the variables below lie in the .bss of convert_16_bit.cpp in the reverse order of their
+// first use, and an inline function of this header is a use. The original had convert_to_16_bit, a
+// lost function (g_blue_, g_green_ and g_red_16_bit_mask_shifted), one or two more
+// (g_alpha_16th_mask, then the 8th), alpha_4 in front of alpha_8, which stands behind it here, and
+// alpha_blend16. Nobody calls the lost ones: nothing says their names or what they returned.
 
 // Is told when the layout of the screen changes.
 class t_pixel_mask_viewer

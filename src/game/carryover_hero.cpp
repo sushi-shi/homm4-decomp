@@ -118,13 +118,16 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 VA(0x005bf3c0, 0xd7)
 bool t_carryover_hero::preplacement(t_adventure_map& map, int pass)
 {
-	if (pass <= 0 && !m_name.empty())
-	{
-		t_carryover_data* data = map.build_carry_out_data().get();
+	if (pass > 0)
+		return false;
+	if (m_name.empty())
+		return false;
 
-		if (data != 0)
-			m_data = data->retrieve_named_hero(m_name);
-	}
+	t_carryover_data* data = map.build_carry_out_data().get();
+
+	if (data == 0)
+		return false;
+	m_data = data->retrieve_named_hero(m_name);
 	return false;
 }
 
@@ -145,10 +148,10 @@ bool t_carryover_hero::read_from_map(std::streambuf& stream, t_progress_handler*
 			return false;
 		if (version >= 2)
 		{
-			if (get<char>(stream))
+			if (get<signed char>(stream))
 			{
-				m_patrol_type = static_cast<t_patrol_type>(get<char>(stream) + 1);
-				m_patrol_radius = get<char>(stream);
+				m_patrol_type = static_cast<t_patrol_type>(get<signed char>(stream) + 1);
+				m_patrol_radius = get<signed char>(stream);
 			}
 			if (!read_hero_built_in_events_from_map(stream, m_built_in_events)
 			    || !read_hero_timed_events_from_map(stream, m_timed_events)

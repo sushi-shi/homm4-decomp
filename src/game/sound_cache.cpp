@@ -76,7 +76,7 @@ namespace
 		t_shared_ptr<std::streambuf> stream = m_file->get_stream(m_offset);
 		t_sound_header               header;
 
-		get<bool>(*stream);
+		get<unsigned char>(*stream);
 		header.read(*stream);
 		return new t_wave_disk_stream(stream);
 	}
@@ -149,9 +149,9 @@ namespace
 		t_shared_ptr<std::streambuf> stream = m_file->get_stream(m_offset);
 		t_sound_header               header;
 
-		get<bool>(*stream);
+		get<unsigned char>(*stream);
 		header.read(*stream);
-		get<int>(*stream);
+		get<unsigned long>(*stream);
 		return new t_mp3_stream(new t_mp3_data_stream(stream, m_size), *this);
 	}
 
@@ -165,7 +165,7 @@ namespace
 	{
 		if (!t_sound_header::read(stream))
 			return false;
-		m_compressed_size = get<int>(stream);
+		m_compressed_size = get<unsigned long>(stream);
 		return true;
 	}
 

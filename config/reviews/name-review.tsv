@@ -16,6 +16,11 @@ function	t_adventure_map::set_day	include/game/adventure_map.h	-
 function	t_adventure_map::set_turn_time	include/game/adventure_map.h	-
 function	t_animation_base::set_is_valid	include/game/animation.h	-
 function	t_artifact::is_combined	include/game/artifact.h	-
+function	t_artifact_prop::create_aligned_bonus	include/game/artifact_props.h	-
+function	t_artifact_prop::create_movement	include/game/artifact_props.h	-
+function	t_artifact_prop::create_skill	include/game/artifact_props.h	-
+function	t_artifact_prop::create_spell_charges	include/game/artifact_props.h	-
+function	t_artifact_prop::create_spell_with_attack	include/game/artifact_props.h	-
 function	t_artifact_prop::t_combined_effect::get_artifacts	include/game/artifact_props.h	-
 function	t_artifact_prop::t_combined_effect::get_set	include/game/artifact_props.h	-
 function	t_battlefield::get_escape_data	include/game/battlefield.h	-
@@ -77,7 +82,6 @@ function	t_handler_2::get	include/game/handler.h	-
 function	t_handler_3::get	include/game/handler.h	-
 function	t_hero_carryover_data::get_player_color	include/game/hero_carryover_data.h	-
 function	t_hero_carryover_data::set_player_color	include/game/hero_carryover_data.h	-
-function	t_hire_hero_dialog::get_cost	include/game/hire_hero_dialog.h	-
 function	t_kingdom_overview_window::clear_army_list	include/game/kingdom_overview_window.h	-
 function	t_kingdom_overview_window::clear_town_list	include/game/kingdom_overview_window.h	-
 function	t_network_manager::get_local_player_id	include/game/network_manager.h	-
@@ -89,12 +93,8 @@ function	t_password_entry_listener::is_canceled	include/game/password_entry_list
 function	t_player::can_be_human	include/game/player.h	-
 function	t_player::set_can_be_human	include/game/player.h	-
 function	t_player::set_computer	include/game/player.h	-
-function	t_player::set_is_computer	include/game/player.h	-
 function	t_player::set_to_local_computer	include/game/player.h	-
 function	t_player_info_hider::release	include/game/player_info_hider.h	-
-function	t_sanctuary::get_creatures	include/game/sanctuary.h	-
-function	t_saved_combat::get_escape_data	include/game/saved_combat.h	-
-function	t_saved_combat::get_seed	include/game/saved_combat.h	-
 function	t_saved_combat::is_remote	include/game/saved_combat.h	-
 function	to_radians	include/game/screen_point.h	-
 function	can_resist_if_enemy	include/game/spell_properties.h	-
@@ -105,7 +105,6 @@ function	t_text_window::get_scroll_range	include/game/text_window.h	-
 function	t_tile_color_map::get_max_color	include/game/tile_color_map.h	-
 function	t_toggle_button::set_locked	include/game/toggle_button.h	-
 function	t_town_window::get_adventure_frame	include/game/town_window.h	-
-function	t_transition_set::set_name	include/game/transition_mask.h	-
 function	t_abstract_adv_object::draw_to	src/game/abstract_adv_object.cpp	map
 function	-::t_object_info_array::append_new	src/game/abstract_adventure_map.cpp	map
 function	t_abstract_adventure_map::get_terrain_random_seed	src/game/abstract_adventure_map.cpp	map
@@ -697,7 +696,6 @@ function	terminate_network	src/game/main_menu.cpp	-
 function	-::draw_tile_color	src/game/map_renderer.cpp	-
 function	-::get_passability_color	src/game/map_renderer.cpp	-
 function	-::positive_modulo	src/game/map_renderer.cpp	-
-function	map_renderer_details::t_internal_map_data::get_map	src/game/map_renderer.cpp	-
 function	map_renderer_details::t_internal_map_data::set_num_levels	src/game/map_renderer.cpp	-
 function	t_map_renderer::get_map_point	src/game/map_renderer.cpp	-
 function	t_map_renderer::t_impl::draw_tile_colors	src/game/map_renderer.cpp	-
@@ -1899,7 +1897,11 @@ enumerator	t_cheat_command::k_cheat_win_combat	include/game/cheat_commands.h	-
 enumerator	t_cheat_command::k_cheat_win_scenario	include/game/cheat_commands.h	-
 enumerator	t_cheat_command::k_cheat_wolves	include/game/cheat_commands.h	-
 enumerator	-::k_diameter_count	include/game/circle_calculator.h	-
+enumerator	-::k_max_offset	include/game/circle_calculator.h	-
 enumerator	-::k_offset_count	include/game/circle_calculator.h	-
+enumerator	t_axis::k_axis_blue	include/game/color_cube.h	text: blue
+enumerator	t_axis::k_axis_green	include/game/color_cube.h	text: green
+enumerator	t_axis::k_axis_red	include/game/color_cube.h	text: red
 enumerator	t_combat_action_message_priority::k_combat_action_message_priority_0	include/game/combat_action_message.h	-
 enumerator	t_combat_action_message_priority::k_combat_action_message_priority_1	include/game/combat_action_message.h	-
 enumerator	t_combat_action_message_priority::k_combat_action_message_priority_2	include/game/combat_action_message.h	-
@@ -2321,7 +2323,6 @@ enumerator	t_expansion_version::k_original_game	include/game/expansion_version.h
 enumerator	t_expansion_version::k_winds_of_war	include/game/expansion_version.h	text: winds_of_war
 enumerator	t_gender::k_gender_female	include/game/hero.h	text: female
 enumerator	t_gender::k_gender_male	include/game/hero.h	text: male
-enumerator	t_gender::k_gender_random	include/game/hero.h	text: random
 enumerator	t_hero_class::k_hero_class_archer	include/game/hero_class.h	text: archer
 enumerator	t_hero_class::k_hero_class_archmage	include/game/hero_class.h	text: archmage
 enumerator	t_hero_class::k_hero_class_assassin	include/game/hero_class.h	text: assassin
@@ -3695,6 +3696,7 @@ constant	k_menu_without_cheats	include/game/menu_commands.h	-
 constant	k_tiles_per_metatile	include/game/metatile_map.h	-
 constant	k_metatile_size	include/game/metatile_texture.h	-
 constant	k_metatile_texture_full_size	include/game/metatile_texture.h	-
+constant	k_player_name_value	include/game/player_name_value.h	-
 constant	k_large_portrait_size	include/game/portrait_size.h	-
 constant	k_small_portrait_size	include/game/portrait_size.h	-
 constant	k_free_rect_count	include/game/rect_list_cache.h	-
@@ -3796,6 +3798,7 @@ constant	-::k_model_names	src/game/adv_dwelling.cpp	-
 constant	-::k_old_population_unit	src/game/adv_dwelling.cpp	-
 constant	-::k_random_map_version	src/game/adv_dwelling.cpp	-
 constant	-::k_text_no_room	src/game/adv_dwelling.cpp	-
+constant	-::k_ai_value	src/game/adv_keymaster_tent.cpp	-
 constant	-::k_backpack_registration	src/game/adv_mages_chest.cpp	-
 constant	-::k_skeleton_registration	src/game/adv_mages_chest.cpp	-
 constant	-::k_survivor_registration	src/game/adv_mages_chest.cpp	-
@@ -4794,7 +4797,6 @@ constant	k_max_players	src/game/dialog_network_host_game.cpp	-
 constant	k_min_players	src/game/dialog_network_host_game.cpp	-
 constant	k_password_value	src/game/dialog_network_host_game.cpp	-
 constant	k_player_count_value	src/game/dialog_network_host_game.cpp	-
-constant	k_player_name_value	src/game/dialog_network_host_game.cpp	-
 constant	k_port_value	src/game/dialog_network_host_game.cpp	-
 constant	k_session_name_value	src/game/dialog_network_host_game.cpp	-
 constant	k_text_create	src/game/dialog_network_host_game.cpp	-
@@ -4811,7 +4813,6 @@ constant	k_bitmaps	src/game/dialog_network_join.cpp	-
 constant	k_difficulty_button	src/game/dialog_network_join.cpp	-
 constant	k_difficulty_icons	src/game/dialog_network_join.cpp	-
 constant	k_large_button	src/game/dialog_network_join.cpp	-
-constant	k_player_name_value	src/game/dialog_network_join.cpp	-
 constant	k_players_button	src/game/dialog_network_join.cpp	-
 constant	k_text_back	src/game/dialog_network_join.cpp	-
 constant	k_text_creation_failure	src/game/dialog_network_join.cpp	-
@@ -5171,7 +5172,6 @@ constant	k_gamespy_key	src/game/main_menu.cpp	-
 constant	k_intro_frames	src/game/main_menu.cpp	-
 constant	k_intro_names	src/game/main_menu.cpp	-
 constant	k_intro_texts	src/game/main_menu.cpp	-
-constant	k_player_name_value	src/game/main_menu.cpp	-
 constant	k_text_carryin_data_not_available	src/game/main_menu.cpp	-
 constant	k_text_password_entry_cancelled	src/game/main_menu.cpp	-
 constant	k_text_mana_leech	src/game/mana_leech.cpp	-
@@ -5868,7 +5868,6 @@ variable	g_product_version	src/game/windows_game.cpp	-
 variable	g_resolution	src/game/windows_game.cpp	-
 variable	g_show_command	src/game/windows_game.cpp	-
 variable	g_unicode_version_name	src/game/windows_game.cpp	-
-variable	g_unread_value	src/game/windows_game.cpp	-
 variable	g_was_inactive	src/game/windows_game.cpp	-
 variable	g_windows_game	src/game/windows_game.cpp	-
 member	t_abstract_adventure_map::m_impl	include/game/abstract_adventure_map.h	-
@@ -7207,13 +7206,24 @@ member	t_circle_calculator::m_next_point	include/game/circle_calculator.h	get_ne
 member	t_circle_calculator::m_point_count	include/game/circle_calculator.h	-
 member	t_circle_calculator::m_points	include/game/circle_calculator.h	-
 member	t_circle_calculator::m_stop_point	include/game/circle_calculator.h	-
-member	t_circle_calculator::t_offset::column	include/game/circle_calculator.h	-
-member	t_circle_calculator::t_offset::row	include/game/circle_calculator.h	-
+member	t_circle_calculator::t_offset::bigger	include/game/circle_calculator.h	-
+member	t_circle_calculator::t_offset::smaller	include/game/circle_calculator.h	-
 member	t_clickable_text::m_click_handler	include/game/clickable_text.h	-
 member	t_clip_list::m_extent	include/game/clip_list.h	get_extent
 member	t_clip_list::m_free_rects	include/game/clip_list.h	-
 member	t_clip_list::m_rects	include/game/clip_list.h	-
 member	t_cloud_animation::m_actor	include/game/cloud_animation.h	-
+member	t_color_count::m_color	include/game/color_count.h	-
+member	t_color_count::m_count	include/game/color_count.h	-
+member	t_color_count::m_index	include/game/color_count.h	-
+member	t_color_cube::m_colors	include/game/color_cube.h	-
+member	t_color_cube::m_max_color	include/game/color_cube.h	-
+member	t_color_cube::m_min_color	include/game/color_cube.h	get_min_color
+member	t_color_cube::m_sum	include/game/color_cube.h	-
+member	t_color_sum::m_count	include/game/color_sum.h	get_count
+member	t_color_sum::m_squares	include/game/color_sum.h	-
+member	t_color_sum::m_sum	include/game/color_sum.h	-
+member	t_color_sum::m_variance	include/game/color_sum.h	get_variance
 member	t_combat_action_message::m_creature	include/game/combat_action_message.h	get_creature
 member	t_combat_action_message::m_priority	include/game/combat_action_message.h	get_priority
 member	t_combat_action_message::m_text	include/game/combat_action_message.h	get_text

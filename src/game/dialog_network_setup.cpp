@@ -21,6 +21,7 @@
 #include "network_peer.h"
 #include "network_player_info.h"
 #include "new_map_options_dialog.h"
+#include "player_name_value.h"
 #include "replace_keywords.h"
 #include "saved_game_header.h"
 #include "scrollbar.h"
@@ -1217,7 +1218,7 @@ void t_network_setup::update_player_list()
 			m_player_ids[i] = it->first;
 			i++;
 		}
-		++it;
+		it++;
 	}
 	for (i = players.size() - 1; i < k_other_player_count; i++)
 	{

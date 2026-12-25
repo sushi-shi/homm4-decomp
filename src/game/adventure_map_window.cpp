@@ -222,9 +222,14 @@ void t_adventure_map_window::left_double_click(t_mouse_event const& event)
 		if (tile_hit_test(event.point, point))
 		{
 			point.level = get_view_level();
-			if (!army->get_path().empty() && army->get_destination() == point
-			    && army->get_movement() >= army->get_next_step_cost())
-				return;
+			if (!army->get_path().empty() && army->get_destination() == point)
+			{
+				// Evidence: place and length of the assertion are those of the debug build, the
+				// words are ours; it asks the army for a number.
+				assert(army->get_next_step_cost() > 0);
+				if (army->get_movement() >= army->get_next_step_cost())
+					return;
+			}
 		}
 	}
 	if (object != 0 && object->is_visible_to(get_team_view()))
@@ -710,8 +715,8 @@ bool t_adventure_map_window::halt_movement()
 VA(0x004f8020, 0x1bd)
 void t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover> mover, bool can_cancel)
 {
-	t_counted_ptr<t_adventure_map_window> window = this; // both live until the army has arrived
-	t_counted_ptr<t_adventure_map>        map = m_adventure_map;
+	t_counted_ptr<t_window>        window = this; // both live until the army has arrived
+	t_counted_ptr<t_adventure_map> map = m_adventure_map;
 
 	clear_spell_targeter();
 	m_object_mover = mover;
@@ -763,9 +768,16 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	assert(enemy != 0);
 	if (enemy == 0)
 		return;
-	// Evidence: in the debug build the enemy could retreat here (attempt_retreat, then return); of
-	// that the game has only this call.
-	enemy->get_position();
+
+	t_level_map_point_2d enemy_position = enemy->get_position(); // Dead in retail (never read)
+
+	// In the debug build the enemy could retreat here:
+	//     if ((abs(enemy_position.row - position.row) > 1 || abs(enemy_position.column - position.column) > 1)
+	//         && enemy->ai_value() * 5.0 <= army->ai_value() && attempt_retreat(enemy, direction, this))
+	//         return;
+	//
+	// Evidence: with these lines all calls and the size equal those of the debug build. The Mac
+	// version of 2.2 still has them; of the game only the first call is left.
 	if (enemy->get_owner_number() >= 0)
 	{
 		int team;
@@ -846,6 +858,10 @@ void t_adventure_map_window::clear_spell_targeter()
 VA(0x004f8a90, 0xe4)
 void t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter> targeter)
 {
+	// Evidence: the second assertion of the debug build is about a counted pointer among the
+	// members; that it is the map is a guess, m_spell_cursor would fit too.
+	assert(targeter);
+	assert(m_adventure_map);
 	m_spell_targeter = targeter;
 	update_cursor();
 }

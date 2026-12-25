@@ -525,7 +525,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 // Evidence: the debug build constructs an object without arguments before anything else. That it is
 // a t_screen_point is chosen, not proven (a map point fits as well), and so is the variable for the
 // generator (one for the player in the first loop fits as well). `int i;` at the top is needed too:
-// declared in the first `for`, the function is not exact.
+// declared in the first `for`, it gives another code.
 VA(0x00561150, 0x64e)
 void t_battlefield::initialize(int seed)
 {
@@ -5734,14 +5734,10 @@ bool t_battlefield::gate_is_open() const
 	return m_gate->is_open();
 }
 
-// Evidence: exact, but it costs 174 where open_gate and check_gate_close need 175 or more to call
-// it instead of copying it, as the game does; the program of March the debug build calls it, too.
-// What is missing leaves no trace: twelve forms were measured that cost enough and keep the debug
-// build's size and calls. A closing `return;`, a closing `continue;` in the outer loop, a cast of
-// is_open or of the rectangle to the type it has: 175. Braces round the inner statement, an empty
-// block, a macro that expands to `((void)0)`: 176. `continue;` in the inner loop, a
-// t_map_point_3d: 177. `x = x + 1` for either counter: 179. A dead `if (0)`: 185. Nothing tells
-// them apart, so none stands here.
+// Evidence: in the game open_gate and check_gate_close call it, in version 1.0 of March the debug
+// build, too. Ours is copied into them: it costs 174 and would need 175. What is missing leaves no
+// trace: twelve forms, from a closing `return;` to a t_map_point_3d, cost enough and keep the size
+// and the calls of the debug build. Nothing tells them apart, so none stands here.
 VA(0x00577b00, 0x9b)
 void t_battlefield::mark_gate(bool is_open)
 {
@@ -5965,7 +5961,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	if (version < 0 || version > k_battlefield_version)
 		return false;
 	m_base_height = get<short>(stream);
-	m_castle_level = t_town_image_level(get<char>(stream));
+	m_castle_level = t_town_image_level(get<signed char>(stream));
 	m_castle_row = get<short>(stream);
 	if (version < 2)
 		m_castle_inside_row = m_castle_row - 3;
@@ -5975,12 +5971,12 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		return false;
 	if (!read_vertex_map(stream, m_vertices))
 		return false;
-	m_cursor_mode = t_combat_cursor_mode(get<char>(stream));
+	m_cursor_mode = t_combat_cursor_mode(get<signed char>(stream));
 	m_data_cache.new_action();
 	m_data_cache.clear_paths();
-	m_is_sea_battle = get<char>(stream) != 0;
+	m_is_sea_battle = get<signed char>(stream) != 0;
 	m_is_town_battle = context->get_town() != 0;
-	m_last_side_is_defender = get<char>(stream) != 0;
+	m_last_side_is_defender = get<signed char>(stream) != 0;
 	::read(stream, m_morale_changes, sizeof(m_morale_changes));
 	if (version >= 1)
 		::read(stream, m_retreat_checked, sizeof(m_retreat_checked));
@@ -5995,8 +5991,8 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	}
 	else
 	{
-		m_next_battlefield_id = get<long>(stream);
-		m_next_stationary_object_id = get<long>(stream);
+		m_next_battlefield_id = get<unsigned long>(stream);
+		m_next_stationary_object_id = get<unsigned long>(stream);
 		object_version = get<unsigned short>(stream);
 	}
 
@@ -6013,7 +6009,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		object->place_during_read(*this);
 	}
 	m_acting_creature = reader.read_creature();
-	count = get<unsigned int>(stream);
+	count = get<unsigned long>(stream);
 	while (count-- != 0)
 	{
 		t_attackable_obstacle* obstacle = reader.read_attackable_obstacle();
@@ -6031,7 +6027,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		m_selected_creatures.push_back(creature);
 	}
 	m_state = k_combat_state_none;
-	m_turn = get<int>(stream);
+	m_turn = get<unsigned long>(stream);
 	count = get<unsigned int>(stream);
 	m_castle_objects.clear();
 	while (count-- != 0)
@@ -6138,20 +6134,20 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	put<unsigned short>(stream, k_battlefield_version);
 	put<short>(stream, m_base_height);
-	put<char>(stream, m_castle_level);
+	put<signed char>(stream, m_castle_level);
 	put<short>(stream, m_castle_row);
 	put<unsigned short>(stream, m_castle_inside_row);
 	if (!write_cell_map(stream, m_map))
 		return false;
 	else if (!write_vertex_map(stream, m_vertices))
 		return false;
-	put<char>(stream, m_cursor_mode);
-	put<char>(stream, m_is_sea_battle);
-	put<char>(stream, m_last_side_is_defender);
+	put<signed char>(stream, m_cursor_mode);
+	put<signed char>(stream, m_is_sea_battle);
+	put<signed char>(stream, m_last_side_is_defender);
 	::write(stream, m_morale_changes, sizeof(m_morale_changes));
 	::write(stream, m_retreat_checked, sizeof(m_retreat_checked));
-	put<long>(stream, m_next_battlefield_id);
-	put<long>(stream, m_next_stationary_object_id);
+	put(stream, m_next_battlefield_id);
+	put(stream, m_next_stationary_object_id);
 	put<unsigned short>(stream, t_abstract_combat_object::get_version());
 
 	t_combat_object_list::const_iterator object;
@@ -6176,7 +6172,7 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	std::list<t_counted_ptr<t_attackable_obstacle> >::const_iterator obstacle = m_attackable_obstacles.begin();
 
-	put<int>(stream, m_attackable_obstacles.size());
+	put<unsigned long>(stream, m_attackable_obstacles.size());
 	for (; obstacle != m_attackable_obstacles.end(); ++obstacle)
 		writer.write(*obstacle);
 	writer.write(m_gate);
@@ -6185,12 +6181,12 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	t_combat_creature_list::const_iterator creature = m_selected_creatures.begin();
 
-	put<int>(stream, m_selected_creatures.size());
+	put<unsigned long>(stream, m_selected_creatures.size());
 	for (; creature != m_selected_creatures.end(); ++creature)
 		writer.write(*creature);
 	assert(m_state == k_combat_state_none);
-	put<long>(stream, m_turn);
-	put<int>(stream, m_castle_objects.size());
+	put<unsigned long>(stream, m_turn);
+	put<unsigned long>(stream, m_castle_objects.size());
 
 	t_stationary_combat_object_list::const_iterator stationary_object;
 
@@ -6212,10 +6208,10 @@ bool t_battlefield::get_acting_side() const
 	return m_acting_creature->get_controller();
 }
 
-static t_hero const* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill);
+static t_hero const* get_charm(t_battlefield& battlefield, bool defender, t_skill& skill);
 
 VA(0x00579780, 0x54)
-bool t_battlefield::can_force_surrender(bool defender, t_hero const*& hero, t_skill& skill) const
+bool t_battlefield::can_force_surrender(bool defender, t_hero const*& hero, t_skill& skill)
 {
 	t_skill enemy_skill;
 
@@ -6226,11 +6222,11 @@ bool t_battlefield::can_force_surrender(bool defender, t_hero const*& hero, t_sk
 
 // The hero with the best charm or diplomacy.
 VA(0x005797e0, 0xdd)
-static t_hero const* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill)
+static t_hero const* get_charm(t_battlefield& battlefield, bool defender, t_skill& skill)
 {
-	t_combat_creature_list::const_iterator stop = battlefield.creatures_end();
-	t_combat_creature_list::const_iterator position = battlefield.creatures_begin();
-	t_hero const*                          result = 0;
+	t_combat_creature_list::iterator stop = battlefield.creatures_end();
+	t_combat_creature_list::iterator position = battlefield.creatures_begin();
+	t_hero const*                    result = 0;
 
 	skill.mastery = k_mastery_none;
 	for (; position != stop; ++position)

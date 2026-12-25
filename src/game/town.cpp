@@ -1066,6 +1066,9 @@ int t_town::create_creatures(t_creature_type type, int count, int gold_cost)
 		creature->process_new_day(get_owner(), false, 0, 0);
 		add(creature, -1);
 	}
+	// Evidence: place and length of the assertion are those of the debug build, the words
+	// are ours; it compares one local with 0.
+	assert(count >= 0);
 	return count;
 }
 
@@ -3564,7 +3567,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 				if (!write_string16(*message, get_name()))
 					failed = true;
 				put(*message, killed_creatures);
-				put<short>(*message, heroes.size());
+				put<unsigned short>(*message, heroes.size());
 				for (hero = heroes.begin(); hero != heroes.end(); hero++)
 				{
 					if (!hero->hero->write(*message))

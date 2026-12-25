@@ -3,7 +3,7 @@ name	hash	note
 -::t_sound_player::close_buffer()	75206b7eeabe	equal to 2002, or differs in one register
 -::t_sound_player::create_buffer()	b707b1a2694b	compiled without m_state and with create_events(m_buffer_size) behind the assert: 21 of 22 distances equal. Left: 5 bytes between get_bits_per_sample and the call of create_buffer, where the numbers of the format are computed (other orders of the factors give 90 to 103 bytes for 97)
 -::t_sound_player::fade_out(bool)	6f86fd7da0ad	equal to 2002, or differs in one register
--::t_sound_player::fill_buffer(int, int)	f9bae7ea0228	2002 has an assertion in front of the second m_stream->read (a condition of 15 bytes); its text is not known
+-::t_sound_player::fill_buffer(int, int)	f9bae7ea0228	equal to 2002 with an assertion in front of the second m_stream->read, put in; its words are ours: two values compared, one of them a member
 -::t_sound_player::fill_first_half()	e21e775ad183	2002 asked verify_fill_first_half() first, which is gone with the events; the test for the last position is new
 -::t_sound_player::fill_second_half()	1f4d312b37c8	2002 asked verify_fill_second_half() first, which is gone with the events; the test for the last position is new
 -::t_sound_player::get_balance() const	fbf0451f9b2b	equal to 2002, or differs in one register

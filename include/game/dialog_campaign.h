@@ -55,6 +55,7 @@ protected:
 	void           create_text();
 	t_screen_point find_location(std::string const& name) const;
 	void           guard_clicked(t_button* button);
+	void           init_voice_over();
 	void           initialize();
 	void           pause_clicked(t_button* button);
 	void           play_voice_over_sound();

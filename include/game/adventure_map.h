@@ -177,10 +177,6 @@ public:
 	{
 		return m_caravans;
 	}
-	t_caravan_set const& get_caravans() const
-	{
-		return m_caravans;
-	}
 	t_default_hero  get_generic_hero(int portrait_id) const
 	{
 		return m_default_heroes.get_generic(portrait_id);
@@ -481,7 +477,7 @@ public:
 			return 0;
 		return result->second;
 	}
-	int get_new_caravan_id()
+	unsigned long get_new_caravan_id()
 	{
 		return m_next_caravan_id++;
 	}
@@ -519,13 +515,13 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
+	// Dead in retail (never called).
 	bool is_river(t_level_map_point_2d const& point) const
 	{
 		return get_adv_tile(point).is_river();
 	}
-	// Evidence: in the debug build it was !is_land(point). With this body the callers are exact but
-	// calculate_ferry_groups and, for a budget, t_army_mover::initialize. A named tile makes the
-	// first exact (not in the Chinese edition) and loses four others.
+	// Evidence: in the debug build it was !is_land(point). With this body all callers give the code
+	// of the game; with a named tile four of them do not.
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
 		return m_tiles.get(point).is_ocean();
@@ -875,7 +871,7 @@ private:
 	int                                   m_saved_game_version; // of the file that the map comes from; -1 for none
 	bool                                  m_can_choose_position;
 	bool                                  m_is_multi_scenario;
-	int                                   m_next_caravan_id;
+	unsigned long                         m_next_caravan_id;
 	t_creature_type                       m_next_month_creature; // the wandering armies of the next month
 	std::vector<t_adv_obelisk>            m_obelisks;
 	t_level_map_point_2d                  m_obelisk_artifact_positions[k_obelisk_color_count];

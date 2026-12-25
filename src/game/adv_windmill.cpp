@@ -47,11 +47,13 @@ t_adv_windmill::t_adv_windmill(std::string const& model_name)
 	reset();
 }
 
+// Dead in retail (never called).
 t_material t_adv_windmill::get_material() const
 {
 	return m_production.material;
 }
 
+// Dead in retail (never called).
 int t_adv_windmill::get_production()
 {
 	return m_production.amount;
@@ -202,9 +204,9 @@ bool t_adv_windmill::write(std::streambuf& stream) const
 {
 	if (!t_owned_scriptable_adv_object::write(stream))
 		return false;
-	put<char>(stream, m_production.material);
-	put<char>(stream, m_production.amount);
-	put<char>(stream, m_days_left);
+	put<unsigned char>(stream, m_production.material);
+	put<unsigned char>(stream, m_production.amount);
+	put<unsigned char>(stream, m_days_left);
 	return true;
 }
 

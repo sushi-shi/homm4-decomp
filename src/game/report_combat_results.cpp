@@ -119,8 +119,11 @@ t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, 
 	return hero;
 }
 
-DATA(0x0099039c)
-static int const k_necromancy_limits[] = {40, 80, 120, 160, 200}; // experience that a hero of the first level raises, by mastery
+// The experience that a hero of the first level raises, by mastery, from none on.
+//
+// Evidence: the code reads from the second number on, 0x0099039c.
+DATA(0x00990398)
+static int const k_necromancy_limits[] = {40, 40, 80, 120, 160, 200};
 
 DATA(0x00a78bf8)
 static t_creature_type k_necromancy_creatures[] = {k_creature_skeleton, k_creature_skeleton, k_creature_skeleton,
@@ -141,7 +144,7 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 
 	t_skill_mastery mastery = (*hero)->get_skill(k_skill_necromancy);
 	int             percentage = (*hero)->get_skill_power(k_skill_necromancy);
-	int             limit = k_necromancy_limits[mastery];
+	int             limit = k_necromancy_limits[mastery + 1];
 	int             i;
 
 	limit += limit * ((*hero)->get_level() - 1) / 10;
@@ -306,7 +309,7 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 
 		for (i = 0; i < 2; i++)
 		{
-			put<char>(*message, player_numbers[i]);
+			put<signed char>(*message, player_numbers[i]);
 
 			t_creature_array leader;
 
@@ -314,7 +317,7 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 			if (!armies[i]->write(*message) || !losses[i].write(*message) || !leader.write(*message))
 				return;
 		}
-		put<char>(*message, result);
+		put<signed char>(*message, result);
 		put<bool>(*message, town != 0);
 		if (!escape_data.write(*message))
 			return;
@@ -348,7 +351,7 @@ void receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::
 
 		for (i = 0; i < 2; i++)
 		{
-			int player_number = get<char>(stream);
+			int player_number = get<signed char>(stream);
 
 			army_ptrs[i] = new t_creature_array_wrapper(map, player_number, 1000);
 			armies[i] = army_ptrs[i];
@@ -360,7 +363,7 @@ void receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::
 			leaders[i] = &leader[0];
 		}
 
-		t_combat_result result = static_cast<t_combat_result>(get<char>(stream));
+		t_combat_result result = static_cast<t_combat_result>(get<signed char>(stream));
 		bool            in_town = get<bool>(stream);
 
 		if (!escape_data.read(stream))
@@ -467,13 +470,14 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 	}
 	for (t_combat_side side = k_combat_side_attacker; side < k_combat_side_count; enum_incr(side))
 	{
-		if (!resurrects[side])
-			continue;
-		resurrect_heroes(*armies[side], texts[side], window);
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		if (resurrects[side])
 		{
-			if (losses[side][i].get_hero() != 0)
-				losses[side].clear(i);
+			resurrect_heroes(*armies[side], texts[side], window);
+			for (int i = 0; i < t_creature_array::k_size; i++)
+			{
+				if (losses[side][i].get_hero() != 0)
+					losses[side].clear(i);
+			}
 		}
 	}
 }
@@ -682,7 +686,9 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 		}
 		return;
 	}
-	if (town == 0 || (winner.get_living_hero_count() == 0 && town->get_owner_number() != winner.get_owner_number()))
+	if (town != 0 && winner.get_living_hero_count() == 0 && town->get_owner_number() != winner.get_owner_number())
+		town = 0;
+	if (town == 0)
 	{
 		if (winner_player == 0)
 			return;
@@ -709,7 +715,8 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 	}
 
 	t_adventure_map* map = town->get_map();
-	int              player_number = map->get_player_number(loser_player->get_color());
+	t_player_color   color = loser_player->get_color();
+	int              player_number = map->get_player_number(color);
 	std::string      heroes;
 	bool             is_first = true;
 	bool             has_prisoners = false;
@@ -778,6 +785,7 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
                                           t_adv_map_point const& point, unsigned int const& town_id,
                                           t_counted_ptr<t_army>& new_army)
 {
+	assert(army != 0);
 	if (player == 0 || army->empty())
 		return;
 
@@ -786,7 +794,8 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
 
 	new_army = new t_army(army);
 
-	int player_number = map->get_player_number(player->get_color());
+	t_player_color color = player->get_color();
+	int            player_number = map->get_player_number(color);
 
 	new_army->set_owner(player_number);
 	new_army->place(*map, point);
@@ -909,7 +918,11 @@ static void post_combat_victor(t_creature_array& army, t_player* player, t_creat
 	else
 		merge(army, undead);
 	if (player != 0 && !player->is_computer())
-		experience = experience / get_monster_difficulty(army.get_map()->get_player_difficulty()) + 0.5;
+	{
+		t_adventure_map* map = army.get_map();
+
+		experience = experience / get_monster_difficulty(map->get_player_difficulty()) + 0.5;
+	}
 	army.add_experience(experience, frame, false);
 	if (town != 0)
 	{

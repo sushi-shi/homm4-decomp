@@ -76,7 +76,7 @@ bool t_adventure_events_create_caravan::read(std::streambuf& stream, int version
 {
 	if (!m_caravan->read(stream))
 		return false;
-	m_caravan_id = get<int>(stream);
+	m_caravan_id = get<unsigned long>(stream);
 	m_caravan_version = get<unsigned short>(stream);
 	return t_adventure_event_base::read(stream, version);
 }

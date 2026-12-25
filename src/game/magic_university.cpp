@@ -253,7 +253,7 @@ bool t_magic_university::write(std::streambuf& stream) const
 	int i;
 
 	for (i = 0; i < m_skills.size(); i++)
-		put<char>(stream, m_skills[i]);
+		put<unsigned char>(stream, m_skills[i]);
 	return m_visited_players.write(stream);
 }
 

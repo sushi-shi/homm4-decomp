@@ -5,15 +5,21 @@ name	hash	note
 -::t_dialog_sanctuary::enable_entry(bool)	ba9e59310411	read beside 2002, nothing lost
 -::t_dialog_sanctuary::set_text(const std::string &)	400f69114aa2	read beside 2002, nothing lost
 -::t_dialog_sanctuary::set_title(const std::string &)	9402d091a530	read beside 2002, nothing lost
+-::t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame *)	296ded1bf084	compiled without the base t_adventure_frame_listener: all 105 calls at the distances of 2002
+t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	cbf000440e3c	every distance of 2002: a t_screen_point(0, 0) is constructed behind the text, as in dialog_score and dialog_campaign
 t_sanctuary::compute_scouting_range() const	594a38fadee1	read beside 2002, nothing lost
+t_sanctuary::dump_visitors()	caca1940b42f	Complete added update_state at the end; the rest is equal
 t_sanctuary::get_anti_stealth_level() const	37937863151d	read beside 2002, nothing lost
 t_sanctuary::get_version() const	21669551f51c	read beside 2002, nothing lost
+t_sanctuary::initialize(t_adventure_map &)	f18df78e224f	Complete added cache_adventure_object_state; the rest is equal
 t_sanctuary::is_deleted_by_deletion_marker() const	471923a36e09	read beside 2002, nothing lost
 t_sanctuary::is_triggered_by(const t_creature_array &) const	bb3922cae740	read beside 2002, nothing lost
+t_sanctuary::left_double_click(const t_mouse_event &, t_adventure_frame *)	af11e7d419ce	compiled without the last argument of yes_no_dialog: equal
 t_sanctuary::on_begin_turn()	d274928887f6	read beside 2002, nothing lost
 t_sanctuary::on_end_turn()	0478783be694	read beside 2002, nothing lost
 t_sanctuary::on_event_record_start()	d6a91c728d1a	read beside 2002, nothing lost
 t_sanctuary::place(t_adventure_map &, const t_adv_map_point &)	03544ac17dfb	read beside 2002, nothing lost
+t_sanctuary::process_new_day()	5095425badd6	every distance of 2002: continue for no hero
 t_sanctuary::read(std::streambuf &, const t_qualified_adv_object_type &, int)	273cb84bb0b3	read beside 2002, nothing lost
 t_sanctuary::read_postplacement(t_adventure_map &)	5460b4c33b26	read beside 2002, nothing lost
 t_sanctuary::right_click(const t_mouse_event &, t_adventure_frame *)	310aeb0db3e0	read beside 2002, nothing lost
@@ -24,9 +30,3 @@ t_sanctuary::write(std::streambuf &) const	46e919c74686	read beside 2002, nothin
 t_sea_sanctuary::dump_visitors()	782835d97448	army->get_creatures().get_leader() as in 2002, equal now
 t_sea_sanctuary::is_triggered_by(const t_creature_array &) const	11664b9bcd20	read beside 2002, nothing lost
 t_sea_sanctuary::t_sea_sanctuary(const std::string &)	b4f911769096	read beside 2002, nothing lost
-t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	cbf000440e3c	every distance of 2002: a t_screen_point(0, 0) is constructed behind the text, as in dialog_score and dialog_campaign
--::t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame *)	296ded1bf084	compiled without the base t_adventure_frame_listener: all 105 calls at the distances of 2002
-t_sanctuary::dump_visitors()	caca1940b42f	Complete added update_state at the end; the rest is equal
-t_sanctuary::initialize(t_adventure_map &)	f18df78e224f	Complete added cache_adventure_object_state; the rest is equal
-t_sanctuary::left_double_click(const t_mouse_event &, t_adventure_frame *)	af11e7d419ce	2 bytes at yes_no_dialog, which has a parameter more in Complete; the rest is equal
-t_sanctuary::process_new_day()	5095425badd6	every distance of 2002: continue for no hero

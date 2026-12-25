@@ -189,6 +189,10 @@ namespace
 		return (color >> 4) & (g_alpha_16th_mask >> 4);
 	}
 
+	// Evidence: 28 or 29 tuples are missing here by the RTM code of draw_adventure_tile
+	// 0x70d2e0, which calls it and gets a copy in ours. They leave no trace:
+	// `long more` or `result = result & ...` together with other such forms fills them,
+	// so none of these is proven.
 	VA(0x00709820, 0x6f0)
 	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
 	{
@@ -335,8 +339,15 @@ namespace
 
 	// Draws through a mask of four bits; see draw_adventure_tile for how a column is stretched.
 	//
-	// Evidence: not exact: in the right half the original keeps g_green_16_bit_mask in EBX and the
-	// light in memory, here it is the reverse.
+	// Evidence: not exact with SP5, exact with RTM. In the right half the original has
+	// nothing in EBX until it loads g_green_16_bit_mask there, in front of the second switch
+	// of do_apply_lighting. Here the light has EBX. Kept out of it, the light only makes
+	// room for mask_shift, then for remainder, then for light_step, so one cause must keep
+	// EBX from all four. The number of symbols in front does not matter, nor does the price
+	// of do_apply_lighting. 23 orders of the four statements at the end of the inner loop
+	// and 75 spellings of the locals, conditions and expressions, each in both halves and in
+	// the right one alone, and 8 of the terms that only the right half has give the same
+	// code or are further away.
 	VA(0x00707a90, 0x18e0)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,

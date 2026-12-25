@@ -1697,18 +1697,20 @@ namespace
 		{
 		}
 
-		VA(0x0062e690, 0xbb)
-		virtual bool visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect)
-		{
-			t_combat_action_message message;
-
-			m_creature->set_spell(effect.get_spell(), message, effect.get_amount(), t_spell_source(0));
-			return false;
-		}
+		virtual bool visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect);
 
 	private:
 		t_counted_ptr<t_combat_creature> m_creature;
 	};
+
+	VA(0x0062e690, 0xbb)
+	inline bool t_cast_once_visitor::visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect)
+	{
+		t_combat_action_message message;
+
+		m_creature->set_spell(effect.get_spell(), message, effect.get_amount(), t_spell_source(0));
+		return false;
+	}
 }
 
 int const k_any_distance = 100; // more than the battlefield has
@@ -3162,7 +3164,7 @@ void t_combat_window::net_cast_spell(t_network_message* message)
 
 	if (from_artifact)
 	{
-		slot = t_artifact_slot(get<char>(*message));
+		slot = t_artifact_slot(get<signed char>(*message));
 		backpack_index = get<int>(*message);
 	}
 

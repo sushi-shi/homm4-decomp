@@ -3370,8 +3370,8 @@ bool t_ai_army_builder::is_target_stronger() const
 // empty function behind build_armies in shuffle_armies and in reinforce_army, and both have an
 // exception state without an action there: the list in a branch that is never taken. How it is
 // switched off is our reconstruction: the name, the body and the calls are proven, but of the
-// switch only its cost, 160 to 174, because both callers are exact there, with SP5 and with the
-// compiler of the Chinese edition. A variable gives 160, a constant 159 and a `return;` alone 148.
+// switch only its cost, 160 to 174: there both callers give the code of the game, with SP5 and with
+// the compiler of the Chinese edition. A variable gives 160, a constant 159, a `return;` alone 148.
 void t_ai_army_builder::swap_artifacts(t_creature_array& army, t_creature_array& other)
 {
 	bool is_enabled = false;
@@ -3514,7 +3514,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 							continue;
 						if (map->get_trigger_object(neighbor, t_direction((direction - 4) & 7), 0) == 0)
 							continue;
-						start.state = map->is_land(neighbor) ? k_army_path_on_land : k_army_path_at_sea;
+						start.state = map->is_ocean(neighbor) ? k_army_path_at_sea : k_army_path_on_land;
 						path_finder.push(neighbor, start, 0, 0, 0, k_army_path_keep_state);
 						result.first->second.push_back(neighbor);
 					}
@@ -3528,7 +3528,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 	return result.first->second;
 }
 
-// This one and the next are only expanded in retail.
+// Dead in retail (never called): only the stacks and the towns are asked for.
 float t_adv_ai_data_cache::get_ai_value(t_creature_array const* army)
 {
 	typedef std::map<t_creature_array const*, float> t_value_map;
@@ -3541,6 +3541,7 @@ float t_adv_ai_data_cache::get_ai_value(t_creature_array const* army)
 	return result.first->second;
 }
 
+// Only expanded in the game.
 float t_adv_ai_data_cache::get_ai_value(t_town const* town)
 {
 	typedef std::map<t_town const*, float> t_value_map;

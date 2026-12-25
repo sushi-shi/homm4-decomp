@@ -68,14 +68,15 @@ float t_academy::ai_value(t_adventure_ai const& ai, t_creature_array const& army
 {
 	float result = 0.0f;
 	int   i;
+	int   experience = k_experience;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero const* hero = army[i].get_const_hero();
+		t_creature_stack const& stack = army[i];
+		t_hero const*           hero = stack.get_const_hero();
 
-		if (hero == 0 || hero->has_visited(*this) || !hero->can_add_experience(army.get_owner()))
-			continue;
-		result += ai_value_of_xp(&army, k_experience);
+		if (hero != 0 && !hero->has_visited(*this) && hero->can_add_experience(army.get_owner()))
+			result += ai_value_of_xp(&army, experience);
 	}
 	return result;
 }

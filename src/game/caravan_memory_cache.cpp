@@ -110,7 +110,7 @@ t_caravan_memory_cache* t_caravan_cache_manager::get_memory_cache(t_caravan* car
 VA(0x005b8aa0, 0x163)
 void t_caravan_cache_manager::insert(t_caravan* caravan)
 {
-	unsigned int            id = caravan->get_id();
+	unsigned long           id = caravan->get_id();
 	t_cache_map::value_type value(id, new t_caravan_memory_cache);
 	t_caravan_memory_cache* cache = m_caches.insert(value).first->second;
 
@@ -140,11 +140,11 @@ bool t_caravan_cache_manager::read(std::streambuf& stream)
 	if (get<unsigned short>(stream) > k_version)
 		return false;
 
-	unsigned int count = get<unsigned int>(stream);
+	unsigned long count = get<unsigned long>(stream);
 
 	while (count != 0)
 	{
-		unsigned int                          id = get<unsigned int>(stream);
+		unsigned long                         id = get<unsigned long>(stream);
 		t_counted_ptr<t_caravan_memory_cache> cache = new t_caravan_memory_cache;
 
 		if (!cache->read(stream))
@@ -163,8 +163,8 @@ VA(0x005b9060, 0x195)
 bool t_caravan_cache_manager::write(std::streambuf& stream)
 {
 	put<unsigned short>(stream, k_version);
-	put<unsigned int>(stream, m_caches.size());
-	for (t_cache_map::iterator cache = m_caches.begin(); cache != m_caches.end(); cache++)
+	put<unsigned long>(stream, m_caches.size());
+	for (t_cache_map::const_iterator cache = m_caches.begin(); cache != m_caches.end(); cache++)
 	{
 		put(stream, cache->first);
 		if (!cache->second->write(stream))

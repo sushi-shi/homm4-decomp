@@ -44,7 +44,7 @@ name	hash	note
 add_high_priority_spell(std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	9ce1632eb677	read beside 2002, nothing lost
 add_pathing_destinations(const t_adventure_map *, int, const t_adventure_path_point &, t_adventure_path_finder &, const t_map_rect_2d &)	b1812969e481	read beside 2002, nothing lost
 add_random_spell(std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, std::bitset<k_spell_count> &, t_adventure_map &)	c3321bd83cdf	read beside 2002, nothing lost
-add_spell(t_spell, std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, t_adventure_map &)	ca8b5337fddc	2002 has a second assert with two calls before the first; not found
+add_spell(t_spell, std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, t_adventure_map &)	ca8b5337fddc	equal to 2002
 ai_distribute_value_to_requirements(t_town *, t_town_building, const float *, float *)	eede1ed7233f	read beside 2002, nothing lost
 aid_adjacent_armies(t_town *, int, int)	030834275cdf	2002 constructs one map point more; not found
 create_nearby_army_with_hero(t_army_array *, t_adventure_map *, t_town *, int, t_hero *)	6d0a1d609128	read beside 2002, nothing lost
@@ -64,7 +64,7 @@ receive_town_lost(t_network_message *)	63717e94d65a	network, not in 2002
 select_new_spell(std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	5a0114c5837b	read beside 2002, nothing lost
 t_outpost::get_version() const	8b3316bdc822	read beside 2002, nothing lost
 t_outpost::read(std::streambuf &, const t_qualified_adv_object_type &, int)	63b69948ec6f	read beside 2002, nothing lost
-t_outpost::read_from_map(std::streambuf &, t_progress_handler *)	737de48e4283	same calls; 2002 has one local more that is never set (3 bytes in the frame)
+t_outpost::read_from_map(std::streambuf &, t_progress_handler *)	737de48e4283	same calls; 2002 has one local more that is never set (3 bytes in the frame); compiled: the 4 calls agree, left one difference of 3 bytes, a place in the frame
 t_outpost::t_outpost(const std::string &)	b4f911769096	read beside 2002, nothing lost
 t_town::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	6959fb44f8a5	read beside 2002, nothing lost
 t_town::add_prisoner(t_town_prisoner *)	bfdb3cc27aa2	read beside 2002, nothing lost
@@ -83,7 +83,7 @@ t_town::can_buy(t_town_building) const	047f5b10f7e1	read beside 2002, nothing lo
 t_town::captured(t_army *, t_adventure_frame *)	b85c42c94e44	compiled without the message to the loser over the network and with a test of the new owner more (is_local, by fit): equal
 t_town::check_bonus_buildings(t_army *, t_window *, bool)	ecb51450dbaf	compiled without the test for can_act at the beginning: equal
 t_town::create_building(t_town_building)	b9da3145489b	equal to 2002 but for update_state, which is virtual in Complete: 15 bytes for the call and 2 for the saved register
-t_town::create_creatures(t_creature_type, int, int)	bfecdaf6d57c	compiled without the price in gold (the traits' cost is used directly) and with an assert on one local at the end: equal (the text of the assert is not known, count >= 0 fits)
+t_town::create_creatures(t_creature_type, int, int)	bfecdaf6d57c	compiled without the price in gold (the traits' cost is used directly): equal, with the assertion at the end, put in; its words are ours, it compares one local with 0
 t_town::create_spells(const std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	773b095ab875	same calls, two bytes: a local beyond 0x80
 t_town::destroy()	0f4924fbf888	read beside 2002, nothing lost
 t_town::display_growth_breakdown_window(t_town_building, t_window *)	2bdc12ff11ca	compiled without the plural name of the creature and without set_default_result: 113 calls each; what is left is the frame alone: nine places of 3 or 6 bytes, locals on the other side of 0x80
@@ -123,7 +123,7 @@ t_town::process_continuous_events(t_adventure_map &)	24fc169556f6	compiled witho
 t_town::process_new_day()	3e3f01ca9a37	read beside 2002, nothing lost
 t_town::process_timed_events(t_adventure_map &, bool)	bc4127bd696d	compiled without the loop over the heroes, with get_adventure_frame() three times instead of the counted pointer, 0 as last argument of the context and a virtual execute: equal
 t_town::process_triggerable_events(t_adventure_map &, const std::string &)	fbd38e1e6e34	compiled without the loop over the heroes, with 0 as last argument of the context and a virtual execute: equal
-t_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	a1b3bce5c4c3	calls and sizes as in 2002 but for remove_mage_guilds; the 1.x program of July 2002 has the same gap: 29 to 34 tuples more in the function; types of get by the Mac
+t_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	a1b3bce5c4c3	every size and distance of 2002 but for remove_mage_guilds, and the statements of the Mac; two things are missing. 28 to 46 tuples that leave no trace, already in March 2002. And 922 to 9,161 symbols in front of town.h: with the cost filled as a probe it is exact in that window only, and only what stands in front of vector<t_skill_type> counts (<limits> brings 791, <fstream> 170, <deque> 245, <sstream> 94)
 t_town::read_from_map(std::streambuf &, t_progress_handler *)	a1d129a74256	read beside 2002, nothing lost
 t_town::read_postplacement(t_adventure_map &)	974666414b98	read beside 2002, nothing lost
 t_town::remove_mage_guilds()	ab1bdcec5fad	Complete's, not in 2002
@@ -145,6 +145,6 @@ t_town::use_portal(int, int)	b875447c1803	2002 has it without the discount (one 
 t_town::use_up_mana_vortex()	c228c94e927d	read beside 2002, nothing lost
 t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	e58458f30116	2002 stores a constant in two locals more that nothing reads: 7 bytes in front of add_move_bonus, 7 in front of the loop over the creatures, and 3 + 6 because text and the new dialog move beyond 0x80; two local constants would fit, their names are not known
 t_town::visit_single_use(bool, t_army *, int, t_town_building, t_window *)	04a3f73d35d7	the check of the levels takes the frame and the owner in Complete
-t_town::warn_of_approaching_caravans()	2f5e50c5c7a3	equal to 2002 but for the fourth argument of ok_dialog (+2)
+t_town::warn_of_approaching_caravans()	2f5e50c5c7a3	compiled without the last argument of ok_dialog: equal
 t_town::write(std::streambuf &) const	f2599c7fa6ea	three asserts of 2002 put back, now equal
 t_town::~t_town()	b4f911769096	read beside 2002, nothing lost

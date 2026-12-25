@@ -104,7 +104,7 @@ void t_micro_map_window::set_renderer(t_micro_map_renderer* new_renderer)
 		return;
 	if (m_renderer != 0)
 		m_renderer->m_window = 0;
-	m_renderer = renderer;
+	m_renderer = new_renderer;
 
 	t_screen_point size;
 

@@ -196,6 +196,7 @@ name	hash	note
 -::t_strength_spell::t_strength_spell(t_battlefield &, t_spell, double, double)	7dbd1b5f161c	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_town_gate::ai_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_town_gate::begin_casting()	0ad05d811433	not compiled in 2002's form; left: behind the end of the first test 2002 has other calls (1c f 21 f 8 11, then begin_spell at 25) where Complete reads t_combat_escape_data; f and 21 fit a pointer that is tested for 0 and a virtual function of it; the four texts stand behind three tests (25 9, 1e 9, 19 9, c 9) and not in a switch, and ok_dialog has one argument less (-2 twice); its battlefield has find_nearest_town(bool, bool &, bool &) const, which Complete has not and which may be one of the calls, not proven
+-::t_town_gate::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	not in 2002 (network); one call
 -::t_town_gate::execute(t_combat_creature &)	28ace13ca101	one condition with && and ++iterator as 2002's distances want; exact with SP5 and RTM
 -::t_town_gate::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_town_gate::initiate_remote_casting()	6b4c700ca9a6	read with the distances of 2002; conditions that end the function are returns of their own
@@ -207,7 +208,7 @@ get_enemy_alignment_ratio(t_battlefield &, bool, t_town_type)	28b32a8b0b29	every
 get_poison_value(const t_combat_creature &, int)	15959753115b	every distance of 2002: the free spellcasting_is_worthwhile, no named defender
 get_spell_cost_per_turn(const t_combat_creature &)	9ed09929bbed	every distance of 2002: continue for a spell that the creature cannot cast
 get_spell_protection_value(const t_combat_creature &, const t_combat_creature &, t_spell, double, double)	5b83b4c7d2e5	every distance of 2002: value += in both tests of the curse
-t_combat_spell_single_target::begin_casting()	6761e41ce3a5	every distance of 2002 except the last ok_dialog (15 for 13: a parameter more in Complete); the assert on m_target and is_potion are from its distances
+t_combat_spell_single_target::begin_casting()	6761e41ce3a5	compiled without the last argument of ok_dialog: equal
 t_combat_spell_single_target::begin_remote_casting(const t_combat_target_list &)	4f9987ce8a51	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::can_cast(const t_screen_point &) const	1ab83ccc950f	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	a4066159e187	read with the distances of 2002; conditions that end the function are returns of their own

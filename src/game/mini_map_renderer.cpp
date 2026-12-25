@@ -591,7 +591,7 @@ void t_mini_map_renderer::t_impl::on_terrain_changed(t_vector_set<t_map_point_2d
 	for (++point; point != points.end(); ++point)
 		rect = get_extent(rect, m_renderer.get_tile_rect(*point));
 
-	t_screen_rect view_rect(0, 0, m_view_size.x, m_view_size.y);
+	t_screen_rect view_rect(t_screen_point(0, 0), m_view_size);
 
 	if (intersect(rect, view_rect))
 		dirty(intersection(rect, view_rect));
@@ -817,6 +817,7 @@ void t_mini_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& a
 		map_data->on_adv_object_placed(object_id);
 }
 
+// Dead in retail (never called).
 void t_mini_map_renderer::on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id)
 {
 	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
@@ -1025,6 +1026,7 @@ t_screen_rect t_mini_map_renderer::get_tile_rect(t_map_point_2d const& point) co
 	                         / (map_size * 2));
 }
 
+// Dead in retail (never called).
 t_screen_point t_mini_map_renderer::view_to_mini(t_screen_point const& point) const
 {
 	t_impl&        impl = *m_impl;
@@ -1052,6 +1054,7 @@ t_screen_point t_mini_map_renderer::mini_to_view(t_screen_point const& point) co
 	return t_screen_point(point.x * map_view_size.x / impl.m_view_size.x, point.y * map_view_size.y / impl.m_view_size.y);
 }
 
+// Dead in retail (never called).
 t_screen_rect t_mini_map_renderer::mini_to_view(t_screen_rect const& rect) const
 {
 	t_impl&        impl = *m_impl;

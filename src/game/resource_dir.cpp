@@ -74,26 +74,26 @@ void add_resource_folder(char const* folder)
 	t_resource_entry                                                entry;
 	std::map<std::string, int, t_string_insensitive_less>::iterator found;
 	long                                                            handle;
-	t_directory_changer                                             changer(folder);
-	_finddata_t                                                     find_data;
+	t_directory_changer                                             directory_changer(folder);
+	_finddata_t                                                     file_struct;
 
-	handle = _findfirst("*.h4d", &find_data);
+	handle = _findfirst("*.h4d", &file_struct);
 	if (handle != -1)
 	do
 	{
-		if (g_directory.m_aliases.count(find_data.name) > 0)
+		if (g_directory.m_aliases.count(file_struct.name) > 0)
 			continue;
-		found = g_directory.m_indices.find(find_data.name);
+		found = g_directory.m_indices.find(file_struct.name);
 		if (found != g_directory.m_indices.end())
 			continue;
-		if (find_data.attrib & _A_SUBDIR)
+		if (file_struct.attrib & _A_SUBDIR)
 			continue;
 
 		std::filebuf file;
 
-		if (!file.open(find_data.name, std::ios_base::in | std::ios_base::binary))
+		if (!file.open(file_struct.name, std::ios_base::in | std::ios_base::binary))
 			continue;
-		entry.m_name = find_data.name;
+		entry.m_name = file_struct.name;
 		entry.m_offset = 0;
 
 		t_resource_file_dir file_dir;
@@ -104,24 +104,24 @@ void add_resource_folder(char const* folder)
 				continue;
 			else if (!file_dir[0].m_alias.empty())
 			{
-				add_alias(file_dir[0].m_alias, find_data.name, g_directory);
+				add_alias(file_dir[0].m_alias, file_struct.name, g_directory);
 				continue;
 			}
 			else
 			{
 				entry.m_offset = file_dir[0].m_offset;
 				file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
-				entry.m_uncompressed_size = get<int>(file);
+				entry.m_uncompressed_size = get<unsigned long>(file);
 			}
 		}
-		entry.m_file = new t_external_resource(folder, find_data.name);
+		entry.m_file = new t_external_resource(folder, file_struct.name);
 
 		int index = g_directory.m_entries.size();
 
 		g_directory.m_entries.push_back(entry);
 		g_directory.m_indices.insert(std::make_pair(entry.m_name, index));
 	}
-	while (_findnext(handle, &find_data) == 0);
+	while (_findnext(handle, &file_struct) == 0);
 }
 
 VA(0x007ff720, 0x1ea)
@@ -200,9 +200,8 @@ t_resource_entry const* find_resource(std::string name)
 VA(0x007ffff0, 0x18e)
 t_resource_entry const* find_resource(std::string name, t_resource_directory& directory)
 {
-	std::map<std::string, std::string, t_string_insensitive_less>::iterator alias;
+	std::map<std::string, std::string, t_string_insensitive_less>::const_iterator alias = directory.m_aliases.find(name);
 
-	alias = directory.m_aliases.find(name);
 	while (alias != directory.m_aliases.end())
 	{
 		name = alias->second;

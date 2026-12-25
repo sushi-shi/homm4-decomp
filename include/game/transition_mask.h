@@ -76,10 +76,6 @@ public:
 	{
 		return m_name;
 	}
-	void set_name(std::string const& name)
-	{
-		m_name = name;
-	}
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

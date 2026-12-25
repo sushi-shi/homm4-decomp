@@ -429,6 +429,7 @@ void t_scenario_dialog::initialize()
 	set_music_volume(minimum(volume, g_old_music_volume));
 	play_music(k_main_menu_music);
 	play_voice_over_sound();
+	assert(m_header != 0);
 	if (m_is_prologue)
 		m_bitmaps = k_campaign_bitmaps.get();
 	else

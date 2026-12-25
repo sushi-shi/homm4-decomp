@@ -1,35 +1,40 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 compute_overall_distance(const t_adventure_path &, int)	449e65142111	read beside 2002, nothing lost
-t_army_mover::activate_trigger()	37cc110cd6cd	2002 begins with an assert of a bool or a member below 0x80: m_has_trigger
-t_army_mover::do_hidden_move()	626fdbd62c3a	the same calls as 2002, but one local more is near here
-t_army_mover::do_movement()	372fc1085fce	2002: get_frame came later; the test of the distances is 5 bytes shorter there
-t_army_mover::end_move()	406e5cb641c5	reset_pathfinder and clear_enemy_attack came after 2002
-t_army_mover::enter_new_square()	0c5393375b53	2002 had play_walking_sound written out here, and more
+t_army_mover::activate_trigger()	37cc110cd6cd	as 2002 but for m_window, which is a counted pointer since
+t_army_mover::cancel_move()	21dabd9b3f3e	as 2002 but for m_window, which is a counted pointer since
+t_army_mover::do_hidden_move()	fe1f0394eb71	equal to 2002
+t_army_mover::do_movement()	eab521ca7bf1	as 2002 but for m_window, a counted pointer since; the test of the distances is 5 bytes shorter there
+t_army_mover::end_move()	474c88a07b4d	as 2002 but for m_window; reset_pathfinder and clear_enemy_attack came after 2002
+t_army_mover::enter_new_square()	b13a81790fb8	July 2002 and the debug build have the sound of the steps written out here (0x534 for 0x2c0); from US 2.2 on play_walking_sound does it
 t_army_mover::expend_movement(int)	c9187372596b	read beside 2002, nothing lost
-t_army_mover::finish_path()	c1b5dd8c938a	2002 has eight calls more around the trigger and leave_boat; not found
+t_army_mover::finish_path()	66896c9aa374	equal to 2002, with four asserts
 t_army_mover::get_actual_destination() const	e778e5641b05	read beside 2002, nothing lost
-t_army_mover::initialize(t_adventure_map_window *, t_army *, bool, const t_adventure_path_finder *, bool)	64cc772ea371	every call and distance as in 2002; m_window is a counted pointer since
+t_army_mover::get_army() const	71508daf19de	equal to 2002
+t_army_mover::initialize(t_adventure_map_window *, t_army *, bool, const t_adventure_path_finder *, bool)	deb6908ff5f6	every call and distance as in 2002; m_window is a counted pointer since
 t_army_mover::is_done() const	b67f45241bf8	read beside 2002, nothing lost
 t_army_mover::is_multiple_turn_move() const	6a0a5ef12c1b	read beside 2002, nothing lost
-t_army_mover::mark_eluded_armies()	73b538c8abee	the same calls but one: 2002 has a call on the result of get_stealth_level or the point; not found
-t_army_mover::mark_eluded_army(const t_army &)	84ac33eb2536	the owner and the difficulty of the game came after 2002
+t_army_mover::mark_eluded_armies()	e8bc61b2c323	equal to 2002
+t_army_mover::mark_eluded_army(const t_army &)	a2cc8505ee3a	the owner and the difficulty of the game came after 2002
+t_army_mover::on_end()	c5a7948ed8a1	as 2002 but for m_window, which is a counted pointer since
 t_army_mover::on_idle()	23ff548b9e6f	read beside 2002, nothing lost
 t_army_mover::on_starting_new_square()	b4f911769096	read beside 2002, nothing lost
 t_army_mover::pause()	5703bc78f271	read beside 2002, nothing lost
 t_army_mover::play_walking_sound()	999f9926bf61	read beside 2002, nothing lost
-t_army_mover::prepare_move(int)	c4c02739547d	2002 has 20 bytes more before set_action, without a call; not found
+t_army_mover::prepare_move(int)	c4c02739547d	+20 in the sums between the first set of prewalk_length and set_action, no call; July and US 2.2 have the code of Complete; not found
 t_army_mover::report_stealth()	30cdf65e26e4	read beside 2002, nothing lost
 t_army_mover::start_new_square()	ba58c7076693	read beside 2002, nothing lost
 t_army_mover::t_army_mover()	b4f911769096	as 2002 but for m_window, which is a counted pointer since
 t_army_mover::t_army_mover(t_adventure_map_window *, t_army *, bool, const t_adventure_path_finder *)	5b7875878a37	as 2002 but for m_window, which is a counted pointer since
 t_army_mover::trigger_event()	5fe7ec3d9aa8	read beside 2002, nothing lost
 t_army_mover::unpause()	d9b586d40caa	read beside 2002, nothing lost
+t_army_mover::~t_army_mover()	b4f911769096	read beside 2002, nothing lost
 t_enemy_army_attack::activate_trigger()	ab86ad0bee27	the angle is a local in 2002; get_frame came later
-t_enemy_army_attack::on_end()	4c6550963fcc	is_graveyard and clear_enemy_attack came after 2002
+t_enemy_army_attack::on_end()	f57bb79ad877	is_graveyard and clear_enemy_attack came after 2002
 t_enemy_army_attack::t_enemy_army_attack(t_adventure_map_window *, t_army *, t_army *)	66a80c182b89	read beside 2002, nothing lost
 t_enemy_army_attack::~t_enemy_army_attack()	b4f911769096	read beside 2002, nothing lost
 t_enemy_army_mover::expend_movement(int)	b4f911769096	read beside 2002, nothing lost
+t_enemy_army_mover::mark_eluded_armies()	b4f911769096	not in 2002 with this signature; read, no helper is written out
 t_enemy_army_mover::on_end()	ec4bdc2f2e8f	our get_turn was invented: 2002 has the two differences written out, equal now
 t_enemy_army_mover::t_enemy_army_mover(t_adventure_map_window *, t_army *)	b4f911769096	read beside 2002, nothing lost
 t_enemy_army_mover::~t_enemy_army_mover()	b4f911769096	read beside 2002, nothing lost

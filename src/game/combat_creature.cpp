@@ -601,7 +601,7 @@ static double get_estimated_hand_of_death_value(t_combat_creature const& caster,
 		if (!can_affect(spell, *creature))
 			continue;
 
-		double hits = creature->get_hit_points() * power;
+		double hits = power * creature->get_hit_points();
 		double total_hits = creature->get_total_hits(false, k_spell_none);
 
 		if (hits > total_hits)
@@ -794,7 +794,7 @@ t_counted_ptr<t_playing_sound> t_combat_creature::play_sound(t_combat_actor_acti
 {
 	if (m_sounds[action] != 0)
 		return m_sounds[action]->play(get_sound_volume(), loop, false);
-	return 0;
+	return t_counted_ptr<t_playing_sound>();
 }
 
 bool t_combat_creature::is_ranged() const
@@ -1136,7 +1136,11 @@ int t_combat_creature::adjust_attack_damage(int damage, t_attackable_object cons
 	{
 		bool giantslayer = has_ability(k_ability_giantslayer);
 
-		if (ranged ? giantslayer || has_ability(k_ability_ranged_giantslayer) : giantslayer || has_ability(k_ability_melee_giantslayer))
+		if (ranged)
+			giantslayer = giantslayer || has_ability(k_ability_ranged_giantslayer);
+		else
+			giantslayer = giantslayer || has_ability(k_ability_melee_giantslayer);
+		if (giantslayer)
 			result *= 2;
 		else if (is_active(k_spell_slayer))
 			result += result >> 1;
@@ -2128,7 +2132,8 @@ void t_combat_creature::check_influences()
 	}
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		// Evidence: the debug build of 2002 has no reference here; the inlined calls of the game need one.
+		// Evidence: 2002 writes m_spell_effects[spell] each time (then all distances agree, and RTM is exact). SP5 copies the calls
+		// of the game only with the two references.
 		t_spell_effect& effect = m_spell_effects[spell];
 		bool&           is_influenced = effect.sources[k_spell_source_influence];
 
@@ -2416,7 +2421,7 @@ void t_combat_creature::clear_spell(t_spell spell, t_combat_action_message const
 	case k_spell_raise_vampires:
 		m_number = 0;
 		m_wounds = 0;
-		assert(message.is_displayable());
+		assert(is_summoned());
 		animate_death(false, message);
 		return;
 	case k_spell_frozen:
@@ -3811,7 +3816,9 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
                                                   t_attack_angle const& angle, t_map_point_2d const& position, bool retaliates,
                                                   bool attacker_first, bool target_first) const
 {
-	int attacks = get_attacks(false);
+	// Evidence: the 12 bytes of this reference stand here in 2002. Nothing uses it, here and in the next function.
+	t_battlefield& battlefield = m_battlefield;
+	int            attacks = get_attacks(false);
 
 	assert(angle.position != position);
 	if (retaliates)
@@ -3853,8 +3860,9 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
                                                   t_attack_angle const& angle, t_map_point_2d const& position,
                                                   bool retaliates) const
 {
-	bool attacker_first = false;
-	bool target_first = false;
+	t_battlefield& battlefield = m_battlefield;
+	bool           attacker_first = false;
+	bool           target_first = false;
 
 	if (retaliates)
 	{
@@ -3865,7 +3873,7 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
 			attacker_first = true;
 			target_first = false;
 		}
-		else if (!attacker_first && distance < 4)
+		if (!attacker_first && distance < 4)
 			target_first = false;
 	}
 	get_melee_exchange_effect(target, distance, result, angle, position, retaliates, attacker_first, target_first);

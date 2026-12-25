@@ -22,7 +22,6 @@
 #include "fire_ring.h"
 #include "minimum_maximum.h"
 #include "simulated_combat.h"
-#include "stationary_combat_object.h"
 #include "threat_footprint.h"
 #include "va.h"
 

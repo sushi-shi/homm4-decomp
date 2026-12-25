@@ -1,9 +1,9 @@
-# Named numbers of our dplay8.h, with the value that clang finds for them.
+# Named numbers of dplay8.h and dpaddr.h of DirectX 8.0, with the value that clang finds for them.
 name	value	home
-DPNA_DATATYPE_DWORD	0x2	dplay8.h
-DPNA_DATATYPE_STRING	0x1	dplay8.h
-DPNA_KEY_HOSTNAME	L"hostname"	dplay8.h
-DPNA_KEY_PORT	L"port"	dplay8.h
+DPNA_DATATYPE_DWORD	0x2	dpaddr.h
+DPNA_DATATYPE_STRING	0x1	dpaddr.h
+DPNA_KEY_HOSTNAME	L"hostname"	dpaddr.h
+DPNA_KEY_PORT	L"port"	dpaddr.h
 DPNCANCEL_ALL_OPERATIONS	0x8000	dplay8.h
 DPNCONNECT_OKTOQUERYFORADDRESSING	0x1	dplay8.h
 DPNENUMHOSTS_OKTOQUERYFORADDRESSING	0x1	dplay8.h

@@ -11,14 +11,13 @@ from __future__ import annotations
 import textwrap
 
 from homm4.mac import leads, ours, tree
-from homm4.sema import brief
 from homm4.sema.function import selects
 
 
 def chosen(target: str, reader: leads.Leads) -> list[str]:
     source = ours.source()
     if target in source.order:
-        some = [name for name, start in reader.pairing.taken.items() if source.functions[name].unit == target and not tree.LIBRARY.search(name)]
+        some = [name for name, start in reader.pairing.taken.items() if source.functions[name].unit == target and not tree.library(name)]
         return sorted(some, key=lambda name: source.functions[name].place)
     if target.lower().startswith("0x"):
         place = int(target, 16)
@@ -29,7 +28,7 @@ def chosen(target: str, reader: leads.Leads) -> list[str]:
     if not names:
         raise SystemExit(f"[mac] no function {target}")
     if not (paired := [name for name in names if name in reader.pairing.taken]):
-        raise SystemExit(f"[mac] {target} has no pair in the Mac program: {', '.join(brief.spelled(names).values())}")
+        raise SystemExit(f"[mac] {target} has no pair in the Mac program: {', '.join(leads.titles(names).values())}")
     return paired
 
 
@@ -62,12 +61,12 @@ def lines(name: str, reader: leads.Leads) -> list[tuple[str, str]]:
     def between(a: int, b: int, i: int, j: int) -> None:
         for index in range(a, b):
             called = keys[index][5:] if keys[index] and keys[index].startswith("call ") else None
-            note = ("reached, elsewhere" if called in inside else "-") if called and not tree.LIBRARY.search(called) else "-"
+            note = ("reached, elsewhere" if called in inside else "-") if called and not tree.library(called) else "-"
             found.append((label(index), note))
         at = i
         while at < j:
             if here[at].end <= j:
-                if not (here[at].name and tree.LIBRARY.search(here[at].name)):
+                if not (here[at].name and tree.library(here[at].name)):
                     found.append(("", path(at)))
                 at = here[at].end
             else:
@@ -87,14 +86,14 @@ def show(target: str) -> int:
     names = chosen(target, reader)
     rows = {name: lines(name, reader) for name in names}
     words = {word for some in rows.values() for row in some for side in row for word in side.split(" > ")} | set(names)
-    text = brief.spelled(sorted(word for word in words if word.startswith("?")))
+    text = leads.titles(word for word in words if word.startswith("?"))
     for name in names:
         start = reader.pairing.taken[name]
         place, beside = reader.address.get(name), reader.beside.get(name)
         alike = reader.version.get(place)
         print(f"\n{text.get(name, name)}")
         print(f"  {hex(place + 0x400000) if place is not None else 'no address'}; Mac {start:#x}, known by `{reader.pairing.how[start]}`; "
-              f"2002: {beside.text() if beside else '-'}; US 2.2: "
+              f"2002: {beside.verdict if beside else '-'}; US 2.2: "
               f"{'-' if alike is None else 'the same code' if alike == 1 else f'{alike:.2f} of the code'}")
         print(f"  {'Mac':<58}ours")
         for there, here in rows[name]:

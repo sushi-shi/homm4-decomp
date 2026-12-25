@@ -11,6 +11,7 @@
 #include "button.h"
 #include "button_cache.h"
 #include "buy_building_detail.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -193,12 +194,12 @@ namespace
 	DATA(0x0097e440)
 	t_button_map_list const k_town_buttons[k_town_type_count] =
 	{
-		{k_life_buttons,   sizeof(k_life_buttons) / sizeof(t_button_map)},
-		{k_order_buttons,  sizeof(k_order_buttons) / sizeof(t_button_map)},
-		{k_death_buttons,  sizeof(k_death_buttons) / sizeof(t_button_map)},
-		{k_chaos_buttons,  sizeof(k_chaos_buttons) / sizeof(t_button_map)},
-		{k_nature_buttons, sizeof(k_nature_buttons) / sizeof(t_button_map)},
-		{k_might_buttons,  sizeof(k_might_buttons) / sizeof(t_button_map)}
+		{k_life_buttons,   ELEMENTS_OF(k_life_buttons)},
+		{k_order_buttons,  ELEMENTS_OF(k_order_buttons)},
+		{k_death_buttons,  ELEMENTS_OF(k_death_buttons)},
+		{k_chaos_buttons,  ELEMENTS_OF(k_chaos_buttons)},
+		{k_nature_buttons, ELEMENTS_OF(k_nature_buttons)},
+		{k_might_buttons,  ELEMENTS_OF(k_might_buttons)}
 	};
 }
 
@@ -291,7 +292,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		buttons[i].building = k_building_none;
 		buttons[i].state = k_state_none;
 	}
-	set_button_state(buttons, m_town, k_common_buttons, sizeof(k_common_buttons) / sizeof(t_button_map));
+	set_button_state(buttons, m_town, k_common_buttons, ELEMENTS_OF(k_common_buttons));
 	set_button_state(buttons, m_town, k_town_buttons[town_type].data, k_town_buttons[town_type].size);
 
 	t_bitmap_layer const* frame = m_bitmaps->find("frame");

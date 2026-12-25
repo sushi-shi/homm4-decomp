@@ -9,7 +9,7 @@
 #include "adventure_map_view_cell.h"
 #include "adventure_object.h"
 #include "external_string.h"
-#include "footprint.h"
+#include "adv_object_model.h"
 #include "isometric_map.h"
 #include "static_vector.h"
 #include "tile_size.h"
@@ -525,15 +525,17 @@ t_abstract_adventure_map& t_abstract_adventure_map::operator=(t_abstract_adventu
 //
 // Dead in retail (never called).
 //
-// Evidence: the 2002 map has the function, and the distances of its calls gave the statements. Four calls between the lights and the
-// objects are not explained. The object of Complete still had it: the first copies of its helpers stand in this unit.
+// Evidence: the 2002 map has the function, and the distances of its calls gave the statements: size and calls are equal. The
+// object of Complete still had it: the first copies of its helpers stand in this unit.
 t_abstract_adventure_map::t_apply_height_map_result
 t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, int> const& heights)
 {
 	assert(level >= 0 && level < get_num_levels());
 
-	t_apply_height_map_result result;
-	t_vector_set<int>         object_ids;
+	t_apply_height_map_result     result;
+	t_vector_set<t_map_point_2d>& points = result.points;
+	std::map<int, int>&           height_changes = result.height_changes;
+	t_vector_set<int>             object_ids;
 
 	for (std::map<t_map_point_2d, int>::const_iterator i = heights.begin(); i != heights.end(); ++i)
 	{
@@ -544,12 +546,12 @@ t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, i
 		int height = i->second;
 
 		get_tile_vertex(t_level_map_point_2d(point, level)).set_height(height);
-		result.points.insert(point);
+		points.insert(point);
 		// The light of a corner comes from the heights to its left and to its right.
 		if (point.column > get_vertex_row_start(point.row))
-			result.points.insert(point + t_map_point_2d(0, -1));
+			points.insert(point + t_map_point_2d(0, -1));
 		if (point.column < get_vertex_row_end(point.row) - 1)
-			result.points.insert(point + t_map_point_2d(0, 1));
+			points.insert(point + t_map_point_2d(0, 1));
 
 		static t_map_point_2d const k_tile_offset[4]
 			= { t_map_point_2d(0, 0), t_map_point_2d(0, 1), t_map_point_2d(1, 0), t_map_point_2d(1, 1) };
@@ -569,18 +571,26 @@ t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, i
 		}
 	}
 
-	t_vector_set<t_map_point_2d>::iterator point = result.points.begin();
-	t_vector_set<t_map_point_2d>::iterator points_end = result.points.end();
+	t_vector_set<t_map_point_2d>::iterator point_iterator = points.begin();
 
-	for (; point != points_end; ++point)
+	while (point_iterator != points.end())
 	{
-		assert(is_vertex_valid(*point));
+		t_map_point_2d vertex_point = *point_iterator;
 
-		t_abstract_adventure_tile_vertex const& vertex = get_const_tile_vertex(t_level_map_point_2d(*point, level));
-		int                                     light = compute_vertex_light(t_level_map_point_2d(*point, level));
+		assert(is_vertex_valid(vertex_point));
+
+		t_abstract_adventure_tile_vertex const& vertex = get_const_tile_vertex(t_level_map_point_2d(vertex_point, level));
+		int                                     light = compute_vertex_light(t_level_map_point_2d(vertex_point, level));
 
 		if (light != vertex.get_light())
-			get_tile_vertex(t_level_map_point_2d(*point, level)).set_light(light);
+		{
+			get_tile_vertex(t_level_map_point_2d(vertex_point, level)).set_light(light);
+			++point_iterator;
+		}
+		else if (heights.find(vertex_point) == heights.end())
+			point_iterator = points.erase(point_iterator); // neither its height nor its light has changed
+		else
+			++point_iterator;
 	}
 
 	t_impl& impl = *m_impl;
@@ -597,7 +607,7 @@ t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, i
 			unstamp_object_image(*id);
 			impl.m_object_infos[*id].height = height;
 			stamp_object_image(*id);
-			result.height_changes.insert(std::make_pair(*id, height - old_height));
+			height_changes.insert(std::make_pair(*id, height - old_height));
 		}
 	}
 	return result;
@@ -849,7 +859,6 @@ void t_abstract_adventure_map::unstamp_object(int object_id)
 	}
 }
 
-VA(0x00406880, 0xd)
 void t_abstract_adventure_map::on_floating_object(int object_id)
 {
 	on_removing_object(object_id);
@@ -894,6 +903,7 @@ void t_abstract_adventure_map::on_object_sunk(int object_id)
 	on_object_placed(object_id);
 }
 
+VA(0x00406880, 0xd)
 void t_abstract_adventure_map::on_removing_object(int object_id)
 {
 	unstamp_object(object_id);

@@ -40,7 +40,7 @@ t_dialog_file::t_dialog_file(t_cached_ptr<t_bitmap_group> bitmaps, t_window* par
 	t_screen_rect         rect;
 	t_screen_rect         parent_rect = get_parent()->get_client_rect();
 	t_bitmap_layer const* layer;
-	t_window*             window;
+	t_window*             window; // the parent keeps each of them
 
 	m_bitmaps = bitmaps;
 	rect = m_bitmaps->get_rect();

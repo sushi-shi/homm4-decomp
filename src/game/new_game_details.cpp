@@ -6,7 +6,6 @@
 #include "bitmap_layer_window.h"
 #include "button_cache.h"
 #include "external_string.h"
-#include "font.h"
 #include "interface_help.h"
 #include "new_map_dialog.h"
 #include "options_dialog.h"

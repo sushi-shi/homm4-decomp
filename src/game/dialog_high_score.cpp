@@ -159,7 +159,7 @@ void t_high_score_dialog::t_impl::initialize()
 	t_line*                      line = 0;
 	t_window*                    parent = 0;
 	t_bitmap_layer_cache_window* portrait = 0;
-	t_window*                    window;
+	t_window*                    window; // the parent keeps it
 	int                          i;
 
 	first_position = m_layout->find("position_1")->get_rect().top_left();

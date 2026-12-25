@@ -43,9 +43,9 @@ recognises what evidence would contradict:
 4. Complete's bytes: they must stay exact, but they cannot tell a fitted form from
    the original one when both compile the same way.
 
-If 2002 shows a strange form, the developers wrote it: keep it. If nothing native
-decides, choose what a programmer of the time would naturally write, and mark it
-as chosen, not proven.
+If the debug build shows a strange form, the developers wrote it: keep it. If nothing
+native decides, choose what a programmer of the time would naturally write, and mark
+it as chosen, not proven.
 
 ## What the original developers would not have written
 
@@ -57,7 +57,7 @@ Treat each as a finding until evidence proves otherwise:
 - Declarations, constants or includes that are placed so that other functions
   compile differently.
 - A pasted body where a helper of the map fits, or a direct read of a member where
-  2002 has the call of a getter.
+  the debug build has the call of a getter.
 - Helpers that no code shows and the map does not have.
 - Names that say more than the code proves. An exact function with a wrong name is
   wrong: look at every writer and reader.

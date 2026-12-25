@@ -48,7 +48,7 @@ t_army::get_name() const	4dcc09690d8d	0x520b30: the names are built in place
 t_army::get_next_step_cost() const	8be1221959a2	0x520b30: the names are built in place
 t_army::get_owner_color() const	e168367e5e01	0x520b30: the names are built in place
 t_army::get_owner_number() const	1f667e41304c	0x520b30: the names are built in place
-t_army::get_player_color() const	e168367e5e01	2002 only hands on the result of one function; the initial color is Complete's
+t_army::get_player_color() const	e168367e5e01	compiled with return get_owner_color(): equal, and exact in the game too
 t_army::get_respawn_data() const	5c04f696c509	0x520b30: the names are built in place
 t_army::get_scouting_range() const	755c5a6d01a1	0x520b30: the names are built in place
 t_army::get_subimage_depth_offset(int) const	293a84fd343e	0x520b30: the names are built in place
@@ -99,7 +99,7 @@ t_army::trigger_event(t_army &)	112530839e3e	all calls equal, one local more the
 t_army::trigger_events()	89ad4b88b9bc	0x520b30: the names are built in place
 t_army::update_frame()	638177daa1b2	0x520b30: the names are built in place
 t_army::update_scouting_range()	17333cb064e1	0x520b30: the names are built in place
-t_army::update_state()	3edf7191b14c	2002 makes the model from the creature or the hero itself (seven calls) and returns where Complete reports the change; up to there equal
+t_army::update_state()	3edf7191b14c	compiled with `t_creature* creature = leader.get_creature()` in front of is_boat(), get_adv_model for the creature's type or for the hero's town, sex and model (hero in a local), return where nothing changes and the event at the end without its second argument: equal
 t_army::write_built_in_events(std::streambuf &) const	1168a4f22db5	0x520b30: the names are built in place
 t_army::write_object(std::streambuf &) const	0e1acf222928	0x520b30: the names are built in place
 t_army::~t_army()	b4f911769096	0x520b30: the names are built in place

@@ -984,63 +984,68 @@ void t_battlefield::initialize_cell_map(t_battlefield_terrain_map const& map)
 }
 
 // The map of the terrain has a vertex for every other one of the battlefield. Those between get the mean height.
+// Evidence: the variables are those of the 2002 build. With two ints for `position` every register fits, here one does not.
 VA(0x00563580, 0x2f0)
 void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& map)
 {
 	int            size = m_vertices.get_size();
 	t_map_point_2d point;
-	int            row;
-	int            column;
+	t_map_point_2d position;
+	int            height;
 
-	point.row = 0;
-	for (row = 0; row < size; row += 2, point.row++)
+	for (position.row = 0, point.row = 0; position.row < size; position.row += 2, point.row++)
 	{
-		int start = m_vertices.get_row_start(row);
-		int stop = m_vertices.get_row_end(row);
+		int start = m_vertices.get_row_start(position.row);
+		int stop = m_vertices.get_row_end(position.row);
 
-		column = start;
+		position.column = start;
 		if (start & 1)
-			column++;
-		for (point.column = column >> 1; column < stop; column += 2, point.column++)
-			m_vertices.get(t_map_point_2d(row, column)).set_height(map.get_tile_vertex(point).get_height());
-		column = start;
-		if (!(start & 1))
-			column++;
-		for (point.column = column >> 1; column < stop; column += 2, point.column++)
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
-			m_vertices.get(t_map_point_2d(row, column))
-				.set_height((map.get_tile_vertex(point).get_height()
-			                 + map.get_tile_vertex(t_map_point_2d(point.row, point.column + 1)).get_height() + 1)
-			                / 2);
+			height = map.get_tile_vertex(point).get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height(height);
+		}
+		position.column = start;
+		if (!(start & 1))
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
+		{
+			height = map.get_tile_vertex(point).get_height();
+
+			t_map_point_2d next(point.row, point.column + 1);
+
+			height += map.get_tile_vertex(next).get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 1) / 2);
 		}
 	}
-	point.row = 0;
-	for (row = 1; row < size; row += 2, point.row++)
+	for (position.row = 1, point.row = 0; position.row < size; position.row += 2, point.row++)
 	{
-		int start = m_vertices.get_row_start(row);
-		int stop = m_vertices.get_row_end(row);
+		int start = m_vertices.get_row_start(position.row);
+		int stop = m_vertices.get_row_end(position.row);
 
-		column = start;
+		position.column = start;
 		if (start & 1)
-			column++;
-		for (point.column = column >> 1; column < stop; column += 2, point.column++)
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
-			m_vertices.get(t_map_point_2d(row, column))
-				.set_height((map.get_tile_vertex(point).get_height()
-			                 + map.get_tile_vertex(t_map_point_2d(point.row + 1, point.column)).get_height() + 1)
-			                / 2);
+			height = map.get_tile_vertex(point).get_height();
+
+			t_map_point_2d next(point.row + 1, point.column);
+
+			height += map.get_tile_vertex(next).get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 1) / 2);
 		}
-		column = start;
+		position.column = start;
 		if (!(start & 1))
-			column++;
-		for (point.column = column >> 1; column < stop; column += 2, point.column++)
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
 			t_quad<t_battlefield_terrain_tile_vertex const&> vertices = map.get_tile_vertex_quad(point);
 
-			m_vertices.get(t_map_point_2d(row, column))
-				.set_height((vertices.left.get_height() + vertices.bottom.get_height() + vertices.right.get_height()
-			                 + vertices.top.get_height() + 2)
-			                / 4);
+			height = vertices.left.get_height() + vertices.bottom.get_height() + vertices.right.get_height()
+			         + vertices.top.get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 2) / 4);
 		}
 	}
 }
@@ -5537,7 +5542,6 @@ void t_battlefield::mark_gate(bool is_open)
 	t_map_rect_2d  rect;
 	t_map_point_2d cell;
 
-	assert(m_gate != 0);
 	rect = m_gate->get_open_rect();
 	for (cell.row = rect.top(); cell.row < rect.bottom(); cell.row++)
 	{
@@ -5938,8 +5942,11 @@ bool t_battlefield::write(std::streambuf& stream) const
 	put<unsigned short>(stream, t_abstract_combat_object::get_version());
 
 	t_combat_object_list::const_iterator object;
-	t_combat_object_list::const_iterator stop = m_objects.end();
-	int                                  count = m_objects.size();
+	t_combat_object_list::const_iterator stop;
+
+	stop = m_objects.end();
+
+	int count = m_objects.size();
 
 	for (object = m_objects.begin(); object != stop; ++object)
 	{

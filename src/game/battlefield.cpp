@@ -4668,7 +4668,7 @@ bool t_battlefield::is_computer_controlled(bool defender) const
 	       || m_players[defender]->is_eliminated();
 }
 
-inline bool t_battlefield::is_remote_controlled(t_combat_creature const& creature) const
+bool t_battlefield::is_remote_controlled(t_combat_creature const& creature) const
 {
 	if (is_computer_controlled(creature))
 		return false;

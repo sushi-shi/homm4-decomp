@@ -94,6 +94,15 @@ place without a review.
  reviews/debt.tsv -------------------------------> debt ----> text
 ```
 
+The map of our debug build beside that of October 2002, `homm4 debug-map`. What Complete changed since then has its reason in
+`reviews/debug_map.tsv`; the model asks the same table before it reports a name that differs from homm4-symbols.
+
+```
+ debug/UNIT.obj, of here or of the main checkout --> link/debug.map --\
+ symbols/shapes.tsv  symbols/places.tsv -------------------------------+--> debug-map ----> text
+ reviews/debug_map.tsv ------------------------------------------------/
+```
+
 The inline functions and macros, and where one of them is written out by hand, `homm4 sema inlines` (its `--help` says how to read a
 line). `inlines/game.tsv` is written by `homm4 inlines --write` from our source and the map of 2002; the other tables hold what the libraries give
 and were collected, in the same columns. `inlines/read/FILE.tsv` is the ledger of the functions that somebody has read beside them.

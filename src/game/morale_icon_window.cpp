@@ -15,7 +15,7 @@ DATA(0x00abfff0)
 extern t_bitmap_group_cache const k_morale_icons_34("icons.morale.34");
 
 DATA(0x00abffd8)
-static t_external_string const k_morale_text("morale.dialog");
+static t_external_string const k_text_morale("morale.dialog");
 DATA(0x00abffc0)
 static t_external_string const k_neutral_morale_text("neutral_morale.dialog");
 DATA(0x00abffa8)
@@ -47,7 +47,7 @@ void t_morale_icon_display::set_value(int morale)
 		morale = k_max_morale;
 	set_frame(format_string("%i morale", morale));
 	if (morale != 0)
-		text = format_string("%+i ", morale) + k_morale_text.get();
+		text = format_string("%+i ", morale) + k_text_morale.get();
 	else
 		text = k_neutral_morale_text;
 	set_help_balloon_text(text);

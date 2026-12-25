@@ -1053,9 +1053,9 @@ namespace
 	t_properties_array const& get_properties_array()
 	{
 		DATA(0x00a90778)
-		static t_properties_array const array;
+		static t_properties_array properties;
 
-		return array;
+		return properties;
 	}
 
 	// The table stands in the order of the names; one is out of place, so each row says its number.

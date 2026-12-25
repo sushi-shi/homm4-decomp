@@ -211,51 +211,51 @@ namespace
 		}
 		return result;
 	}
+
+	DATA(0x00aaef40)
+	t_battlefield_preset_map_cache const k_life_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_life));
+	DATA(0x00aaef38)
+	t_battlefield_preset_map_cache const k_order_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_order));
+	DATA(0x00aaef30)
+	t_battlefield_preset_map_cache const k_death_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_death));
+	DATA(0x00aaef28)
+	t_battlefield_preset_map_cache const k_chaos_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_chaos));
+	DATA(0x00aaef20)
+	t_battlefield_preset_map_cache const k_nature_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_nature));
+	DATA(0x00aaef18)
+	t_battlefield_preset_map_cache const k_might_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_might));
+
+	DATA(0x00aaef10)
+	t_battlefield_preset_map_cache const k_life_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_life));
+	DATA(0x00aaef08)
+	t_battlefield_preset_map_cache const k_order_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_order));
+	DATA(0x00aaef00)
+	t_battlefield_preset_map_cache const k_death_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_death));
+	DATA(0x00aaeef8)
+	t_battlefield_preset_map_cache const k_chaos_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_chaos));
+	DATA(0x00aaeef0)
+	t_battlefield_preset_map_cache const k_nature_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_nature));
+	DATA(0x00aaeee8)
+	t_battlefield_preset_map_cache const k_might_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_might));
+
+	DATA(0x00aaeee0)
+	t_battlefield_preset_map_cache const k_life_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_life));
+	DATA(0x00aaeed8)
+	t_battlefield_preset_map_cache const k_order_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_order));
+	DATA(0x00aaeed0)
+	t_battlefield_preset_map_cache const k_death_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_death));
+	DATA(0x00aaeec8)
+	t_battlefield_preset_map_cache const k_chaos_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_chaos));
+	DATA(0x00aaeec0)
+	t_battlefield_preset_map_cache const k_nature_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_nature));
+	DATA(0x00aaeeb8)
+	t_battlefield_preset_map_cache const k_might_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_might));
+
+	DATA(0x00aaeeb0)
+	t_battlefield_preset_map_cache const k_normal_bridge(create_bridge_resource_name(k_combat_normal_bridge));
+	DATA(0x00aaeea8)
+	t_battlefield_preset_map_cache const k_evil_bridge(create_bridge_resource_name(k_combat_evil_bridge));
 }
-
-DATA(0x00aaef40)
-static t_battlefield_preset_map_cache const k_life_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_life));
-DATA(0x00aaef38)
-static t_battlefield_preset_map_cache const k_order_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_order));
-DATA(0x00aaef30)
-static t_battlefield_preset_map_cache const k_death_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_death));
-DATA(0x00aaef28)
-static t_battlefield_preset_map_cache const k_chaos_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_chaos));
-DATA(0x00aaef20)
-static t_battlefield_preset_map_cache const k_nature_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_nature));
-DATA(0x00aaef18)
-static t_battlefield_preset_map_cache const k_might_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_might));
-
-DATA(0x00aaef10)
-static t_battlefield_preset_map_cache const k_life_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_life));
-DATA(0x00aaef08)
-static t_battlefield_preset_map_cache const k_order_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_order));
-DATA(0x00aaef00)
-static t_battlefield_preset_map_cache const k_death_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_death));
-DATA(0x00aaeef8)
-static t_battlefield_preset_map_cache const k_chaos_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_chaos));
-DATA(0x00aaeef0)
-static t_battlefield_preset_map_cache const k_nature_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_nature));
-DATA(0x00aaeee8)
-static t_battlefield_preset_map_cache const k_might_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_might));
-
-DATA(0x00aaeee0)
-static t_battlefield_preset_map_cache const k_life_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_life));
-DATA(0x00aaeed8)
-static t_battlefield_preset_map_cache const k_order_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_order));
-DATA(0x00aaeed0)
-static t_battlefield_preset_map_cache const k_death_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_death));
-DATA(0x00aaeec8)
-static t_battlefield_preset_map_cache const k_chaos_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_chaos));
-DATA(0x00aaeec0)
-static t_battlefield_preset_map_cache const k_nature_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_nature));
-DATA(0x00aaeeb8)
-static t_battlefield_preset_map_cache const k_might_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_might));
-
-DATA(0x00aaeeb0)
-static t_battlefield_preset_map_cache const k_normal_bridge(create_bridge_resource_name(k_combat_normal_bridge));
-DATA(0x00aaeea8)
-static t_battlefield_preset_map_cache const k_evil_bridge(create_bridge_resource_name(k_combat_evil_bridge));
 
 // Makes the battlefield, as soon as its terrain is known.
 class t_battlefield_creator
@@ -541,11 +541,11 @@ t_cached_ptr<t_battlefield_preset_map_in_game> get_battlefield_preset_map_resour
 }
 
 DATA(0x00aaee70)
-static t_bitmap_group_cache const k_layout_800("combat.0800");
+static t_bitmap_group_cache const k_bitmaps_800("combat.0800");
 DATA(0x00aaee68)
-static t_bitmap_group_cache const k_layout_1024("combat.1024");
+static t_bitmap_group_cache const k_bitmaps_1024("combat.1024");
 DATA(0x00aaee60)
-static t_bitmap_group_cache const k_layout_1280("combat.1280");
+static t_bitmap_group_cache const k_bitmaps_1280("combat.1280");
 
 // Dead in retail (never used)
 DATA(0x00aaee58)
@@ -718,13 +718,13 @@ void t_combat_window::initialize()
 	switch (rect.width())
 	{
 		case 800:
-			m_layout = k_layout_800.get();
+			m_layout = k_bitmaps_800.get();
 			break;
 		case 1024:
-			m_layout = k_layout_1024.get();
+			m_layout = k_bitmaps_1024.get();
 			break;
 		case 1280:
-			m_layout = k_layout_1280.get();
+			m_layout = k_bitmaps_1280.get();
 			break;
 	}
 	m_ready_creature = 0;

@@ -117,6 +117,7 @@
 #include "simple_dialog.h"
 #include "skill_choice_dialog.h"
 #include "skill_properties.h"
+#include "sound.h"
 #include "sound_configurations.h"
 #include "spellbook_window.h"
 #include "standard_fonts.h"
@@ -142,17 +143,17 @@ DATA(0x00a992a8)
 static std::string const k_no_text;
 
 DATA(0x00a992a0)
-static t_bitmap_group_cache const k_bitmaps_800("adventure.0800");
+static t_bitmap_group_cache g_adventure_interface_800("adventure.0800");
 DATA(0x00a99298)
-static t_bitmap_group_cache const k_bitmaps_1024("adventure.1024");
+static t_bitmap_group_cache g_adventure_interface_1024("adventure.1024");
 DATA(0x00a99290)
-static t_bitmap_group_cache const k_bitmaps_1280("adventure.1280");
+static t_bitmap_group_cache g_adventure_interface_1280("adventure.1280");
 DATA(0x00a99288)
 static t_bitmap_group_cache const k_scroll_cursor("cursor.scroll");
 DATA(0x00a99278)
-static t_button_cache const k_system_menu_button("button.system_menu");
+static t_button_cache g_system_menu_button("button.system_menu");
 DATA(0x00a99268)
-static t_button_cache const k_game_menu_button("button.game_menu");
+static t_button_cache g_game_menu_button("button.game_menu");
 DATA(0x00a99258)
 static t_button_cache const k_move_army_button("button.move_army");
 DATA(0x00a99248)
@@ -164,7 +165,7 @@ static t_button_cache const k_spell_button("button.spell");
 t_button_cache              g_surface_button("button.surface");
 t_button_cache              g_underground_button("button.underground");
 DATA(0x00a991f8)
-static t_button_cache const k_end_turn_button("button.end_turn");
+static t_button_cache g_end_turn_button("button.end_turn");
 DATA(0x00a991e8)
 static t_button_cache const k_army_list_button("button.army_list"); // Dead in retail (never read)
 DATA(0x00a991d8)
@@ -200,7 +201,7 @@ extern t_external_string const k_text_save("save.dialog");
 DATA(0x00a990f8)
 extern t_external_string const k_text_cancel_quit("cancel");
 DATA(0x00a990e0)
-extern t_external_string const k_text_quit("quit");
+extern t_external_string const k_text_quit_button("quit");
 DATA(0x00a990c8)
 static t_external_string const k_text_game_menu("game_menu"); // Dead in retail (never read)
 DATA(0x00a990b0)
@@ -226,12 +227,12 @@ static t_external_string const k_text_view_underground("view_underground.adventu
 DATA(0x00a99008)
 static t_external_string const k_text_player_turn("player_turn.adventure_frame");
 DATA(0x00a98ff0)
-static t_external_string const k_text_new_month("new_month.message");
+static t_external_string const k_new_month_message("new_month.message");
 DATA(0x00a98fd8)
-static t_external_string const k_text_new_month_title("new_month.title");
+static t_external_string const k_new_month_title("new_month.title");
 // Dead in retail (never read).
 DATA(0x00a98fc8)
-static t_animation_cache const k_sample_animated_cursor("sample_animated_cursor");
+static t_animation_cache g_animated_cursor("sample_animated_cursor");
 DATA(0x00a98fb8)
 static t_animation_cache const k_hourglass("hourglass.flip");
 // Dead in retail (never read).
@@ -245,9 +246,9 @@ static t_external_string const k_text_multiplayer_dropped_player_non_host("multi
 DATA(0x00a98f58)
 static t_external_string const k_text_multiplayer_dropped_player_host("multiplayer_dropped_player_host");
 DATA(0x00a98f50)
-static t_bitmap_group_cache const k_win_lose_bitmaps_1024("dialog.win_lose.epilogue_1024");
+static t_bitmap_group_cache g_win_lose_window_1024("dialog.win_lose.epilogue_1024");
 DATA(0x00a98f48)
-static t_bitmap_group_cache const k_win_lose_bitmaps_1280("dialog.win_lose.epilogue_1280");
+static t_bitmap_group_cache g_win_lose_window_1280("dialog.win_lose.epilogue_1280");
 DATA(0x00a98f30)
 static t_external_string const k_text_movement_left("movement_left.misc");
 DATA(0x00a98f18)
@@ -492,10 +493,10 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	switch (parent->get_width())
 	{
 	case 1024:
-		bitmaps = k_win_lose_bitmaps_1024.get();
+		bitmaps = g_win_lose_window_1024.get();
 		break;
 	case 1280:
-		bitmaps = k_win_lose_bitmaps_1280.get();
+		bitmaps = g_win_lose_window_1280.get();
 		break;
 	default:
 		return;
@@ -605,7 +606,7 @@ static t_external_string const k_text_main_menu("main_menu");
 DATA(0x00a98bb0)
 static t_external_string const k_text_options("options");
 DATA(0x00a98b98)
-extern t_external_string const k_text_quit_title("quit");
+extern t_external_string const k_text_quit("quit");
 
 // Dead in retail (never called).
 void t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window> window)
@@ -681,7 +682,7 @@ void t_adventure_frame::system_menu(t_button* button)
 		menu->add_item(k_text_restart_game, bound_handler(*this, &t_adventure_frame::restart_game));
 	menu->add_item(k_text_options, bound_handler(*this, &t_adventure_frame::options));
 	menu->add_item(k_text_main_menu, bound_handler(*this, &t_adventure_frame::main_menu));
-	menu->add_item(k_text_quit_title, bound_handler(*this, &t_adventure_frame::quit));
+	menu->add_item(k_text_quit, bound_handler(*this, &t_adventure_frame::quit));
 	if (show_cheat_menus())
 	{
 		menu->add_item("Free Materials", bound_handler(*this, &t_adventure_frame::materials_cheat));
@@ -925,7 +926,7 @@ void t_adventure_frame::retire()
 	if (!yes_no_dialog(text))
 		return;
 
-	t_counted_ptr<t_adventure_frame> frame = this;
+	t_counted_ptr<t_window> frame = this;
 	t_player_info_hider              hider(*this);
 
 	net_send_player_retired(m_map->get_current_player_number());
@@ -1030,7 +1031,7 @@ static t_external_string const k_text_saved_game_launch_failed("saved_game_launc
 VA(0x004a8ac0, 0x422)
 void t_adventure_frame::start_saved_game()
 {
-	t_counted_ptr<t_adventure_frame> frame = this;
+	t_counted_ptr<t_window> frame = this;
 
 	stop_music();
 	initialize();
@@ -1244,7 +1245,7 @@ void t_adventure_frame::create_buttons()
 
 	origin = to_client(m_right_window->get_screen_rect().top_left());
 	rect = m_bitmaps->find("system_menu_button")->get_rect();
-	button = new t_button(k_system_menu_button.get(), rect.top_left() - origin, m_right_window, "");
+	button = new t_button(g_system_menu_button.get(), rect.top_left() - origin, m_right_window, "");
 	set_help(button, help, "system_menu");
 	button->set_click_handler(bound_handler(*this, &t_adventure_frame::system_menu));
 	button->add_hotkey(t_key_event(k_hot_key_main_menu.c_str()[0], k_alt_modifier));
@@ -1252,7 +1253,7 @@ void t_adventure_frame::create_buttons()
 	if (layer != 0)
 	{
 		rect = layer->get_rect();
-		button = new t_button(k_game_menu_button.get(), rect.top_left() - origin, m_right_window, "");
+		button = new t_button(g_game_menu_button.get(), rect.top_left() - origin, m_right_window, "");
 		set_help(button, help, "game_menu");
 		button->set_click_handler(bound_handler(*this, &t_adventure_frame::game_menu));
 	}
@@ -1260,7 +1261,7 @@ void t_adventure_frame::create_buttons()
 	if (layer != 0)
 	{
 		rect = layer->get_rect();
-		button = new t_button(k_game_menu_button.get(), rect.top_left() - origin, m_right_window, "");
+		button = new t_button(g_game_menu_button.get(), rect.top_left() - origin, m_right_window, "");
 		set_help(button, help, "game_menu");
 		button->set_click_handler(bound_handler(*this, &t_adventure_frame::game_menu));
 	}
@@ -1326,7 +1327,7 @@ void t_adventure_frame::create_buttons()
 	if (layer != 0)
 	{
 		rect = layer->get_rect();
-		m_end_turn_button = new t_button(k_end_turn_button.get(), rect.top_left() - origin, m_right_window, "");
+		m_end_turn_button = new t_button(g_end_turn_button.get(), rect.top_left() - origin, m_right_window, "");
 		set_help(m_end_turn_button, help, "end_turn");
 		m_end_turn_button->set_click_handler(bound_handler(*this, &t_adventure_frame::end_turn_click));
 		m_end_turn_button->add_hotkey(t_key_event(k_hot_key_end_turn.c_str()[0]));
@@ -1439,7 +1440,7 @@ void t_adventure_frame::dig()
 	}
 	if (!m_map->is_game_over())
 	{
-		t_counted_ptr<t_adventure_frame> frame = this;
+		t_counted_ptr<t_window> frame = this;
 
 		m_map->process_continuous_events(this);
 	}
@@ -1512,13 +1513,13 @@ void t_adventure_frame::set_resolution(int resolution)
 	switch (resolution)
 	{
 	case 800:
-		m_bitmaps = k_bitmaps_800.get();
+		m_bitmaps = g_adventure_interface_800.get();
 		break;
 	case 1024:
-		m_bitmaps = k_bitmaps_1024.get();
+		m_bitmaps = g_adventure_interface_1024.get();
 		break;
 	case 1280:
-		m_bitmaps = k_bitmaps_1280.get();
+		m_bitmaps = g_adventure_interface_1280.get();
 		break;
 	}
 
@@ -2141,7 +2142,7 @@ VA(0x004b2930, 0x364)
 void t_adventure_frame::end_turn_click(t_button* button)
 {
 	t_counted_ptr<t_adventure_map>   map = m_map;
-	t_counted_ptr<t_adventure_frame> frame = this;
+	t_counted_ptr<t_window> frame = this;
 	t_player&                        player = get_map()->get_current_player();
 
 	if (!player.is_local() || player.is_computer())
@@ -2318,9 +2319,9 @@ void t_adventure_frame::start_human_turn()
 		if (m_map->get_day() != 0 && m_map->get_day() % 28 == 0)
 		{
 			std::string text
-				= replace_keywords(k_text_new_month, "%creature", get_traits(m_map->get_previous_month_creature()).name);
+				= replace_keywords(k_new_month_message, "%creature", get_traits(m_map->get_previous_month_creature()).name);
 
-			ok_dialog(text, true, k_text_new_month_title);
+			ok_dialog(text, true, k_new_month_title);
 		}
 	}
 
@@ -2486,13 +2487,13 @@ void t_adventure_frame::save_handler()
 }
 
 DATA(0x00a98830)
-static t_external_string const k_text_auto_save_failed("auto_save_failed.misc");
+static t_external_string const k_text_autosave_failure("auto_save_failed.misc");
 DATA(0x00a98818)
-static t_external_string const k_text_auto_save_this_turn("auto_save_this_turn.misc");
+static t_external_string const k_text_autosave_this_turn("auto_save_this_turn.misc");
 DATA(0x00a98800)
-static t_external_string const k_text_auto_save_last_turn("auto_save_last_turn.misc");
+static t_external_string const k_text_autosave_last_turn("auto_save_last_turn.misc");
 DATA(0x00a987e8)
-static t_external_string const k_text_autosaving("autosaving.dialog");
+static t_external_string const k_text_autosave_title("autosaving.dialog");
 
 // Retail bug: a failed write throws, and nothing catches it here, as write_saved_game() does. A
 // full disk ends the game.
@@ -2500,8 +2501,8 @@ VA(0x004b5060, 0x5c8)
 void t_adventure_frame::autosave_game()
 {
 	std::string  directory = "games/";
-	std::string  this_turn = directory + k_text_auto_save_this_turn.c_str();
-	std::string  last_turn = directory + k_text_auto_save_last_turn.c_str();
+	std::string  this_turn = directory + k_text_autosave_this_turn.c_str();
+	std::string  last_turn = directory + k_text_autosave_last_turn.c_str();
 	std::filebuf file;
 	FILE*        old_file;
 
@@ -2511,7 +2512,7 @@ void t_adventure_frame::autosave_game()
 		fclose(old_file);
 		if (::remove(last_turn.c_str()) != 0)
 		{
-			ok_dialog(k_text_auto_save_failed);
+			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
@@ -2521,19 +2522,19 @@ void t_adventure_frame::autosave_game()
 		fclose(old_file);
 		if (rename(this_turn.c_str(), last_turn.c_str()) != 0)
 		{
-			ok_dialog(k_text_auto_save_failed);
+			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
 	if (file.open(this_turn.c_str(), std::ios::out | std::ios::binary) == 0)
 	{
-		ok_dialog(k_text_auto_save_failed);
+		ok_dialog(k_text_autosave_failure);
 		return;
 	}
 	m_map->clear_path();
 	m_map->clear_selection();
 
-	t_progress_bar_dialog* progress = new t_progress_bar_dialog(this, k_text_autosaving);
+	t_progress_bar_dialog* progress = new t_progress_bar_dialog(this, k_text_autosave_title);
 	t_progress_handler*    handler = progress->get_handler();
 	t_deflate_filter       filter(file);
 
@@ -2985,7 +2986,7 @@ void t_adventure_frame::quit()
 
 	g_quit_dialog = new t_basic_dialog(0);
 
-	t_button* quit_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_quit);
+	t_button* quit_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_quit_button);
 
 	quit_button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_quit));
 	set_help(quit_button, help, "quit");
@@ -3001,7 +3002,7 @@ void t_adventure_frame::quit()
 
 	g_quit_dialog->add_close_button(cancel_button, 0);
 	set_help(cancel_button, help, "cancel_quit");
-	g_quit_dialog->set_title(k_text_quit_title);
+	g_quit_dialog->set_title(k_text_quit);
 	g_quit_dialog->open();
 	g_quit_dialog->run_modal();
 }
@@ -4378,7 +4379,7 @@ bool t_adventure_frame::key_press(char character)
 DATA(0x00a985f0)
 static t_external_string const k_text_kingdom_trade_title("title.kingdom_trade");
 DATA(0x00a985d8)
-static t_external_string const k_text_kingdom_trade_description("description.kingdom_trade");
+static t_external_string const k_text_kingdom_trade_intro("description.kingdom_trade");
 DATA(0x00a985c0)
 static t_external_string const k_text_kingdom_trade_no_allies("kingdom_trade_no_allies.misc");
 
@@ -4407,7 +4408,7 @@ void t_adventure_frame::kingdom_trade()
 	{
 		t_counted_ptr<t_dialog_kingdom_trade> dialog = new t_dialog_kingdom_trade(this);
 
-		dialog->init_dialog(k_text_kingdom_trade_title, k_text_kingdom_trade_description);
+		dialog->init_dialog(k_text_kingdom_trade_title, k_text_kingdom_trade_intro);
 		dialog->run_modal();
 		update_funds();
 		return;
@@ -4416,9 +4417,9 @@ void t_adventure_frame::kingdom_trade()
 }
 
 DATA(0x00a985a8)
-static t_external_string const k_text_market_place("market_place.misc");
+static t_external_string const k_text_marketplace_title("market_place.misc");
 DATA(0x00a98590)
-static t_external_string const k_text_market_place_intro("market_place_intro.misc");
+static t_external_string const k_text_marketplace_intro("market_place_intro.misc");
 
 VA(0x004bff30, 0x1e4)
 void t_adventure_frame::marketplace()
@@ -4433,7 +4434,7 @@ void t_adventure_frame::marketplace()
 
 	t_counted_ptr<t_dialog_marketplace> dialog = new t_dialog_marketplace(this, this);
 
-	dialog->init_dialog(this, k_text_market_place, k_text_market_place_intro, 3);
+	dialog->init_dialog(this, k_text_marketplace_title, k_text_marketplace_intro, 3);
 	dialog->run_modal();
 	update_funds();
 }
@@ -5329,7 +5330,7 @@ static t_external_string const k_teal_color("teal.adventure_map");
 DATA(0x00a984a0)
 static t_external_string const k_gray_color("gray.adventure_map");
 DATA(0x00a98488)
-static t_external_string const k_text_combat_and("and.combat");
+static t_external_string const k_and("and.combat");
 DATA(0x00a98470)
 static t_external_string const k_victory_initiated("victory_initiated.adventure_map");
 DATA(0x00a98458)
@@ -5441,7 +5442,7 @@ void t_adventure_frame::evaluate_victory_condition()
 				message = replace_keywords(message, "%name", name, "%color", color);
 				if (text_count++ > 0)
 				{
-					text += k_text_combat_and;
+					text += k_and;
 					text += '\n';
 				}
 				text += message;

@@ -3,19 +3,20 @@
 #define DIALOG_CARAVAN_ARRIVALS_H
 
 #include "adventure_frame_listener.h"
-#include "bitmap_group.h"
 #include "cached_ptr.h"
-#include "caravan.h"
 #include "counted_ptr.h"
-#include "creature_array_window.h"
-#include "town.h"
 #include "window.h"
 
 #include <vector>
 
 class t_adventure_map;
+class t_bitmap_group;
 class t_button;
+class t_caravan;
+class t_creature_array;
+class t_creature_array_window;
 class t_scrollbar;
+class t_town;
 class t_town_window;
 
 class t_dialog_caravan_arrivals : public t_window, public t_adventure_frame_listener

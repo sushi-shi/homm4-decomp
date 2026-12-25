@@ -29,9 +29,9 @@ static t_external_string const k_text_is_immune_to_cold("immune_to_cold.is.spell
 DATA(0x00aa6038)
 static t_external_string const k_text_are_immune_to_cold("immune_to_cold.are.spells");
 DATA(0x00aa6020)
-static t_external_string const k_text_immune_to_harm_is("immune_to_harm.is.spells");
+static t_external_string const k_text_is_immune_to_harmful("immune_to_harm.is.spells");
 DATA(0x00aa6008)
-static t_external_string const k_text_immune_to_harm_are("immune_to_harm.are.spells");
+static t_external_string const k_text_are_immune_to_harmful("immune_to_harm.are.spells");
 DATA(0x00aa5ff0)
 static t_external_string const k_text_is_immune_to_spell("immune_to_spell.is.spells");
 DATA(0x00aa5fd8)
@@ -741,7 +741,7 @@ static bool check_resistance(t_abstract_combat_creature const* caster, t_spell s
 	{
 		if (target.get_magic_resistance(spell) >= 100)
 		{
-			set_help(help, target, k_text_immune_to_harm_is, k_text_immune_to_harm_are);
+			set_help(help, target, k_text_is_immune_to_harmful, k_text_are_immune_to_harmful);
 			return false;
 		}
 	}

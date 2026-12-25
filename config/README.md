@@ -19,6 +19,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `inlines/constants/ORIGIN.tsv` | the named numbers of a library: `name value home` | a script |
 | `inlines/lost.tsv` | what became of the inline functions that the debug build has first in a unit and ours lacked: `unit function state note` | hand |
 | `inlines/read/FILE.tsv` | functions that somebody has read beside them: `name hash note` | `homm4 sema inlines --read` |
+| `reviews/bss-names.tsv` | variables whose name of ours does not fit their place in `.bss`, with the names that do, and what was tried: `unit key name scope window state names remark`; none is proven | hand |
 | `reviews/absent.tsv` | ordinary and static functions of the debug build that our source lacks: `unit name verdict ours reason` | hand |
 | `reviews/link-candidates.tsv` | functions that LINK may have seen and our objects lack or have as another kind: `question unit function size relocations place likely evidence`; [leads](../docs/todos/leads.md) | hand |
 | `reviews/debt.tsv` | places that `homm4 debt` finds and that stay, with the reason: `kind file text reason` | hand |

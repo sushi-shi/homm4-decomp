@@ -1001,11 +1001,11 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 }
 
 DATA(0x00a99c00)
-static t_external_string const k_text_nobility_no_town("nobility_string_no_town.misc");
+static t_external_string const k_nobility_string_no_town("nobility_string_no_town.misc");
 DATA(0x00a99be8)
-static t_external_string const k_text_nobility_ruling("nobility_string_ruling.misc");
+static t_external_string const k_nobility_string_ruling("nobility_string_ruling.misc");
 DATA(0x00a99bd0)
-static t_external_string const k_text_nobility_overruled("nobility_string_overruled.misc");
+static t_external_string const k_nobility_string_overruled("nobility_string_overruled.misc");
 
 // Every primary skill gets a row of its own, with its secondary skills behind it.
 VA(0x00535c20, 0x69d)
@@ -1055,7 +1055,7 @@ void t_army_dialog_base::set_skill_icons(t_hero const* hero)
 				t_counted_ptr<t_abstract_town> town = hero->get_nobility_town();
 
 				if (town.get() == 0)
-					text = k_text_nobility_no_town;
+					text = k_nobility_string_no_town;
 				else
 				{
 					replacer.add_keyword("%town_name", town->get_name());
@@ -1063,13 +1063,13 @@ void t_army_dialog_base::set_skill_icons(t_hero const* hero)
 					t_hero* best_hero = town->get_best_nobility_hero();
 
 					if (best_hero == 0)
-						text = k_text_nobility_no_town;
+						text = k_nobility_string_no_town;
 					else if (best_hero == hero)
-						text = k_text_nobility_ruling;
+						text = k_nobility_string_ruling;
 					else
 					{
 						replacer.add_keyword("%other_hero", best_hero->get_name(false));
-						text = k_text_nobility_overruled;
+						text = k_nobility_string_overruled;
 					}
 				}
 				text = ::get_help_text(t_skill(type, mastery)) + replacer(text);

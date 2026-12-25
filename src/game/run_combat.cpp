@@ -107,8 +107,8 @@ namespace
 	}
 }
 
-// It runs before the booty is shared out. So when a script wins the map here, what the loser carried
-// goes to nobody, and not along in a campaign.
+// It runs before the booty is shared out. So when a script wins the map here, what the loser
+// carried goes to nobody, and not along in a campaign.
 VA(0x00809c20, 0x1ce)
 void run_result_scripts(t_combat_context& context, t_creature_array const* losses, t_combat_result result)
 {
@@ -187,8 +187,9 @@ void on_combat_end(t_combat_context& context, t_combat_result result, t_counted_
 		defending_army->trigger_events();
 }
 
-// Retail bug: only a combat that is played asks for the defending player with request_player(). After a
-// quick combat of a hot seat game whoever sits there shares out the artifacts and chooses the skills.
+// Retail bug: only a combat that is played asks for the defending player with
+// request_player(). After a quick combat of a hot seat game whoever sits there shares out the
+// artifacts and chooses the skills.
 //
 // Evidence: the place of the three calls of use_quick_combat shows the order of the branches that
 // ask for it. That each of them sets has_to_ask leaves no trace in the code; but Complete and the

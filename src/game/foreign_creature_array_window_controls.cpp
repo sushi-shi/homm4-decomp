@@ -1,7 +1,7 @@
 #include "precompiled.h"
 #include "foreign_creature_array_window_controls.h"
-#include "adventure_frame.h"
 #include "adventure_map.h"
+#include "adventure_frame.h"
 #include "adventure_map_window.h"
 #include "creature_array_window.h"
 #include "creature_stack.h"

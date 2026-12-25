@@ -115,7 +115,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 			m_seed = random();
 	}
 	else
-		m_seed = get<int>(stream);
+		m_seed = get<long>(stream);
 	m_battlefield = new t_battlefield(m_context->get_attacker(), m_context->get_defender(), m_escape_data, m_seed);
 	return m_battlefield->read(stream, m_context);
 }
@@ -131,7 +131,7 @@ bool t_saved_combat::write(std::streambuf& stream) const
 		return false;
 	if (!m_escape_data.write(stream))
 		return false;
-	put<int>(stream, m_seed);
+	put(stream, m_seed);
 	return m_battlefield->write(stream);
 }
 

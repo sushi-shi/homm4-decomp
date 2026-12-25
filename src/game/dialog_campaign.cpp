@@ -502,7 +502,7 @@ void t_scenario_dialog::create_scenario_details_controls()
 	text += k_text_carryover;
 	text += ":   ";
 	text += map_header.carryover_description.c_str();
-	add_text(text, "map_description", k_label_font_size, true, false, m_scenario_details_window.get());
+	add_text(text, "map_description", k_label_font_size, true, false, m_scenario_details_window);
 }
 
 VA(0x0067c460, 0x21d)
@@ -512,7 +512,7 @@ void t_scenario_dialog::create_scenario_info_controls()
 
 	m_scenario_info_window = new t_window(get_client_rect(), k_invisible, this);
 	add_text(map_header.description.c_str(), "map_description", k_label_font_size, true, false,
-	         m_scenario_info_window.get());
+	         m_scenario_info_window);
 }
 
 VA(0x0067c680, 0x2f)
@@ -706,7 +706,7 @@ void t_multi_scenario_dialog::create_campaign_info_controls()
 
 	text = m_multi_header->get_description();
 
-	add_text(text, "map_description", k_label_font_size, true, false, m_campaign_info_window.get());
+	add_text(text, "map_description", k_label_font_size, true, false, m_campaign_info_window);
 }
 
 void t_multi_scenario_dialog::create_icons()

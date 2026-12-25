@@ -48,7 +48,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		header.expansion = 0;
 	header.size = get<unsigned short>(stream);
 	header.level_count = get<unsigned char>(stream);
-	header.terrain_random_seed = get<unsigned int>(stream);
+	header.terrain_random_seed = get<long>(stream);
 	std::fill_n(header.is_present, sizeof(header.is_present), false);
 	std::fill_n(header.can_be_human, sizeof(header.can_be_human), false);
 	header.player_count = get<unsigned char>(stream);

@@ -123,7 +123,7 @@ bool t_booty_answer_listener::process_message(t_counted_ptr<t_network_message> m
 
 // Which places are used for a number of artifacts.
 DATA(0x00985bd0)
-static bool const k_place_used[5][5] = {
+static bool const k_place_used[t_dialog_booty::k_max_display][t_dialog_booty::k_max_display] = {
 	{ false, false, true, false, false }, { false, true, false, true, false }, { false, true, true, true, false },
 	{ false, true, true, true, true },    { true, true, true, true, true }
 };

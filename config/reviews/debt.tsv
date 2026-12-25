@@ -684,7 +684,7 @@ bare number:in code	src/game/report_combat_results.cpp	limit += limit * (* - 1) 
 bare number:in code	src/game/report_combat_results.cpp	percentage += 10;	What the grail gives.
 bare number:in code	src/game/report_combat_results.cpp	*percentage* 100*	A percentage.
 bare number:in code	src/game/report_combat_results.cpp	army.expend_most_movement(310);	So much of its movement the army keeps.
-bare number:in code	src/game/resource_file_dir.cpp	unsigned long const* size = *	The length of an unpacked file stands in the last four bytes.
+bare number:in code	src/game/resource_file_dir.cpp	*data.begin() + data.size() - 4*	The length of an unpacked file stands in the last four bytes.
 bare number:in code	src/game/respawn_point.cpp	creature_experience = experience * 2 / 3;	On land the army gets two thirds.
 bare number:in code	src/game/score_computer.cpp	*period + 1 > 8)	The table above ends with the eighth period; from there on each takes five percent.
 bare number:in code	src/game/score_computer.cpp	*percent* 30*	A percentage.

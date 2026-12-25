@@ -1,8 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_resource_file_dir::add(t_resource_dir_entry &)	2e1779317612	read beside 2002, nothing lost
-t_resource_file_dir::allocate(int)	a10b54aaf12d	2002 has a second condition with i-> in the loop and 7 and 3 bytes more further down; Complete's own code
-t_resource_file_dir::allocate(int, int)	d46c727fc25f	compiled with the second condition i->m_length < offset + length in the loop: 16 calls each, Complete: 84; left: 3 bytes at insert and 2 at erase, not known
+t_resource_file_dir::allocate(int, int)	3d572feb3f95	compiled with the second condition i->m_length < offset + length in the loop, which Complete no longer has, and is_used_up == true in the last test: equal, 16 calls; without the == true one byte is left
 t_resource_file_dir::clear()	2e55118e091d	read beside 2002, nothing lost
 t_resource_file_dir::dispose(int, int)	7acdb30550e3	read beside 2002, nothing lost
 t_resource_file_dir::read(std::streambuf &)	3402d434cbcc	read beside 2002, nothing lost
@@ -10,6 +9,7 @@ t_resource_file_dir::remove(const std::string &)	10f63b23e9a5	equal to 2002 now:
 t_resource_file_dir::rename(const std::string &, const std::string &)	1fc4f051108d	read beside 2002, nothing lost
 t_resource_file_dir::t_resource_file_dir()	855bccdfdcbc	read beside 2002, nothing lost
 t_resource_file_dir::update(const t_resource_dir_entry &)	698caac6382a	read beside 2002, nothing lost
-t_resource_file_dir::write(std::streambuf &)	289daf76b91c	the form with the stream alone is equal to 2002 now (index); the one with an entry has the same assert as remove, and 2002 has four calls more (one more assert) behind write(stream), not found
-t_resource_file_dir::write(std::streambuf &, t_resource_dir_entry &, const std::string &)	ba7c2bcb4570	left: behind write(stream) 2002 has an assert on empty() of an alias (b, 1d) and three calls more (b, a, f), not known; all other calls equal
 tell(std::streambuf &)	b21c188f94c3	read beside 2002, nothing lost
+t_resource_file_dir::allocate(int)	a10b54aaf12d	equal to 2002
+t_resource_file_dir::write(std::streambuf &)	289daf76b91c	equal to 2002
+t_resource_file_dir::write(std::streambuf &, t_resource_dir_entry &, const std::string &)	81889e2689c9	equal to 2002, 40 calls: the assert on the alias and a pointer to the last four bytes that nothing reads, both behind write(stream)

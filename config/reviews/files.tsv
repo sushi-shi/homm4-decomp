@@ -830,7 +830,7 @@ src/game/new_map_dialog.cpp	55	0	set: exact only in MAX today; the constructor h
 # 7: new_map_options_dialog to scrollbar
 include/game/new_map_options_dialog.h	3	0	-
 include/game/null_grail_data_source.h	1	0	-
-include/game/obelisk_color.h	0	0	two loops of adventure_frame begin with t_obelisk_color(0)
+include/game/obelisk_color.h	0	0	the loop of t_adventure_frame::dig begins with t_obelisk_color(0): not exact now, so left
 include/game/obelisk_data.h	2	0	-
 include/game/obelisk_marker.h	4	0	-
 include/game/obelisk_reward.h	0	0	-
@@ -865,8 +865,45 @@ include/game/placed_event_trigger.h	4	0	-
 include/game/play_combat_animation.h	4	0	-
 include/game/play_combat_flight.h	0	0	-
 include/game/play_combat_walk.h	0	0	-
+include/game/player.h	37	0	-
+include/game/player_color.h	0	0	-
+include/game/player_info_hider.h	3	0	-
+include/game/player_name_value.h	0	0	-
+include/game/player_scroll_window.h	0	0	-
+include/game/player_setup.h	0	0	no alignment is k_town_none, not -1
+include/game/point_2d.h	1	0	-
+include/game/pointer_cache.h	7	0	-
+include/game/popup_window.h	0	0	-
+include/game/portrait_size.h	0	0	-
+include/game/precompiled.h	0	0	-
+include/game/production_option.h	3	0	-
+include/game/profile.h	4	0	-
+include/game/progress_bar.h	0	0	-
+include/game/progress_bar_dialog.h	0	0	-
+include/game/progress_handler.h	4	0	-
 include/game/puzzle_window.h	0	0	-
+include/game/quad.h	3	0	-
+include/game/quest_log_window.h	0	0	-
+include/game/quest_origin_site.h	4	0	-
+include/game/quest_site.h	4	0	-
+include/game/quicksand.h	0	0	-
+include/game/random.h	6	0	-
+include/game/random_monster.h	3	0	-
+include/game/random_monster_experience.h	0	0	-
+include/game/random_names.h	0	0	-
+include/game/random_town.h	0	0	-
+include/game/rational.h	15	0	-
+include/game/recruit_dialog.h	3	0	-
+include/game/rect_list_cache.h	4	0	-
+include/game/replace_keywords.h	0	0	-
+include/game/replay_mover.h	0	0	-
 include/game/report_combat_results.h	0	0	-
+include/game/resource_directory.h	0	0	-
+include/game/resource_file.h	0	0	-
+include/game/resource_file_dir.h	8	0	-
+include/game/resource_traits.h	0	0	-
+include/game/respawn_point.h	2	0	-
+include/game/resurrect_heroes.h	0	0	-
 src/game/new_map_options_dialog.cpp	22	0	-
 src/game/null_grail_data_source.cpp	2	0	-
 src/game/obelisk_data.cpp	6	1	-
@@ -882,7 +919,7 @@ src/game/os_file.cpp	9	0	an error of the original
 src/game/overlay_adv_object_image.cpp	28	0	an error of the original
 src/game/override_input_handler.cpp	16	0	-
 src/game/ownable_event.cpp	20	0	-
-src/game/ownable_garrisonable_adv_object.cpp	39	0	two notes "Folded with" without Evidence
+src/game/ownable_garrisonable_adv_object.cpp	39	0	-
 src/game/owned_adv_object.cpp	11	0	-
 src/game/owned_scriptable_adv_object.cpp	9	0	-
 src/game/paint_surface.cpp	4	0	-
@@ -897,7 +934,26 @@ src/game/placed_event_trigger.cpp	15	0	-
 src/game/play_combat_animation.cpp	4	0	two calls of the constructor in 2002 are not known
 src/game/play_combat_flight.cpp	7	1	2002 has compute_next_waypoint in another form
 src/game/play_combat_walk.cpp	7	0	-
+src/game/player.cpp	98	0	ai_calculate_resource_demand takes the three options with the least value, without a note
+src/game/player_color.cpp	1	0	-
+src/game/player_scroll_window.cpp	4	0	-
+src/game/popup_window.cpp	15	0	-
+src/game/precompiled.cpp	0	0	-
+src/game/profile.cpp	10	0	-
+src/game/progress_bar.cpp	2	0	the assignment of origin is chosen for the match: the debug build has origin(0, 0)
+src/game/progress_bar_dialog.cpp	2	0	-
+src/game/progress_handler.cpp	2	0	-
 src/game/puzzle_window.cpp	10	1	two errors of the original
+src/game/quest_log_window.cpp	8	0	-
+src/game/quest_site.cpp	53	0	-
+src/game/quicksand.cpp	26	0	-
+src/game/random.cpp	0	0	-
+src/game/random_monster.cpp	10	0	choose_creature stands in front of its caller, without a declaration
+src/game/random_monster_experience.cpp	3	0	-
+src/game/random_names.cpp	3	1	the constructor of t_type_string stands in its class
+src/game/random_town.cpp	4	0	-
+src/game/recruit_dialog.cpp	20	0	-
+src/game/replay_mover.cpp	7	0	-
 src/game/report_combat_results.cpp	23	1	-
 include/game/script_action_type.h	0	0	-
 include/game/script_adjust_cur_spell_points.h	0	0	-
@@ -1010,6 +1066,11 @@ src/game/script_victory.cpp	4	0	-
 src/game/scroll_menu.cpp	11	0	-
 src/game/scroll_window.cpp	13	0	-
 src/game/scrollbar.cpp	19	0	an error of the original; the name button_released is ours
+src/game/resource_dir.cpp	11	1	braces around the loop of add_resource_folder; add_alias stands in front of its callers
+src/game/resource_file.cpp	4	0	-
+src/game/resource_file_dir.cpp	13	2	write has the assert and the pointer of 2002; allocate fills one block for both pieces, as the sizes of 2002 say
+src/game/respawn_point.cpp	6	0	-
+src/game/resurrect_heroes.cpp	1	0	-
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-

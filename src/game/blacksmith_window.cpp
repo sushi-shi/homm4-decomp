@@ -256,6 +256,7 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 
 	t_screen_point point(0, 0);
 
+	// The image has none of these four layers any more, so the windows are empty.
 	layer = m_bitmaps->find("top");
 	window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("left");

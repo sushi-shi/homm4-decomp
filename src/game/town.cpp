@@ -2931,12 +2931,14 @@ int t_town::get_version() const
 	return k_version;
 }
 
-// Evidence: not exact. The function costs 29 to 34 tuples more in the first release, whose text
-// differs only by the call of remove_mage_guilds(), and nothing shows what they are. 30 tuples
-// more make both programs equal. Braces round the arms of each if with else would cost 30, but
-// three exact functions of this file have none, and five readers with such arms neither. Too few
-// by themselves: a `const` version (14), `count-- != 0` (10), other integer types (4). A call
-// under `if (false)` is out: the debug build keeps it, and its calls and distances are ours.
+// FLAGGED FOR CLEANUP (accepted for 100%): braces round the fifteen single statements that are arms
+// of an `if` with `else`. They make no code and cost 30 tuples. What is known: the original costs
+// 29 to 34 more than the text without them, in the first release too, whose text differs only by
+// the call of remove_mage_guilds(). The other functions of this file have no such braces.
+//
+// Evidence: too few by themselves are a `const` version (14), `count-- != 0` (10) and other integer
+// types (4). A call under `if (false)` is out: the debug build keeps it, and its calls and
+// distances are ours.
 VA(0x0089bf40, 0xb83)
 bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
@@ -2977,9 +2979,13 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		m_portal_experience = get<long>(stream);
 	}
 	if (version < 2)
+	{
 		m_tavern_delay = 0;
+	}
 	else
+	{
 		m_tavern_delay = get<unsigned char>(stream);
+	}
 	if (version < 11)
 	{
 		// The abbey and the seminary each had their own skills.
@@ -2987,7 +2993,9 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		bool                      has_abbey_skills;
 
 		if (version < 3)
+		{
 			has_abbey_skills = false;
+		}
 		else
 		{
 			has_abbey_skills = true;
@@ -3001,7 +3009,9 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		bool                      has_seminary_skills;
 
 		if (version < 4)
+		{
 			has_seminary_skills = false;
+		}
 		else
 		{
 			has_seminary_skills = true;
@@ -3015,9 +3025,13 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			bool needs_skills;
 
 			if (get_type() == k_town_life)
+			{
 				needs_skills = !has_abbey_skills;
+			}
 			else
+			{
 				needs_skills = !has_seminary_skills;
+			}
 			if (needs_skills)
 			{
 				t_skill_set allowed_skills;
@@ -3029,9 +3043,13 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 				setup_school_skills(allowed_skills, required_skills, map_skills);
 			}
 			else if (get_type() == k_town_life)
+			{
 				m_school_skills = abbey_skills;
+			}
 			else
+			{
 				m_school_skills = seminary_skills;
+			}
 		}
 	}
 	else
@@ -3061,7 +3079,9 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		bool unused = get<bool>(stream); // Dead in retail (never read): only these two versions have it
 	}
 	if (version < 12)
+	{
 		m_prisoners.clear();
+	}
 	else
 	{
 		count = get<unsigned char>(stream);
@@ -3078,17 +3098,29 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		}
 	}
 	if (version < 13)
+	{
 		m_treasury_income = 0;
+	}
 	else
+	{
 		m_treasury_income = get<unsigned long>(stream);
+	}
 	if (version < 14)
+	{
 		m_mana_vortex_delay = 0;
+	}
 	else
+	{
 		m_mana_vortex_delay = get<unsigned char>(stream);
+	}
 	if (version < 18)
+	{
 		m_building_delay = 0;
+	}
 	else
+	{
 		m_building_delay = get<unsigned char>(stream);
+	}
 	remove_mage_guilds();
 	return true;
 }

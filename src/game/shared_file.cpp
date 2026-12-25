@@ -52,7 +52,8 @@ t_resource_shared_file::t_resource_shared_file(std::string name, std::string mod
 
 bool t_resource_shared_file::open(char const* name, char const* mode, t_derived_file_systems file_system)
 {
-	switch (file_system)
+	m_file_system = file_system;
+	switch (m_file_system)
 	{
 	case k_os_file_system:
 		m_file.reset(new t_os_file);

@@ -236,6 +236,7 @@ spelling	adv_blacksmith	?create_items_list@t_adv_blacksmith@@*	Virtual in Comple
 spelling	adventure_events_playback	?*@t_adventure_event_playback@@*	Virtual in Complete, by its tables.
 spelling	adventure_map	??[_1]*t_saved_combat@@*	Virtual in Complete, by its tables.
 spelling	quest_site	?execute@t_abstract_script_action@@*	The tables of Complete have no places for the five short ones.
+spelling	adventure_ai	?swap_artifacts@t_ai_army_builder@*	shuffle_armies and reinforce_army call it, which stand outside of the class; those of 2002 do not.
 types	adventure_map	?sum_land_transitions@@*	Complete moved is_land with this helper to the abstract tile: 0x405350 stands among the functions of abstract_adventure_map.
 types	adventure_map	??0t_artifact_set@*	Complete has more artifacts: 248 instead of 232.
 name	script_adjust_hero_attribute	?k_factory@?$t_script_action_base@$0BP@*	2002 raised the attack here by mistake; the class name in Complete is t_script_hero_increase_defense (0xa7adeb).

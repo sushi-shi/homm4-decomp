@@ -8,7 +8,8 @@
 #include <string>
 
 #include "abstract_resource_cache.h"
-#include "compound_object_model.h"
+
+class t_compound_object_model;
 
 class t_combat_object_model_cache : public t_resource_cache<t_compound_object_model>
 {

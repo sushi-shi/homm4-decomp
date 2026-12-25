@@ -22,7 +22,8 @@ expanded, an address, a virtual table, an exception funclet):
                      its user was a function that nobody called, which LINK dropped and our source lacks
     thunk            an adjustor of a virtual function. They end an object, in an order that depends on the addresses of
                      the classes in the compiler's memory. One more `extern int x;` in front, or a name of another
-                     length, gives another order: it says that something in front differs, and not what
+                     length, gives another order: it says that something in front differs, and not what. So a unit that
+                     differs in nothing else has nothing left to correct
     missing          the unit's interval has a function that our object lacks
     too early        our object needs an inline function out of line that the executable first has in a later unit
     folded           the same, but folds.tsv has the address: several functions share it, and which of the equal copies stays is
@@ -191,7 +192,7 @@ def copy_in_place(rva: int, ours: list[Body], kept: set[int]) -> bool:
     at = {body.rva: place for place, body in enumerate(ours) if body.rva in kept and not body.folded}
     low = max((at[other] for other in kept if other < rva), default=-1)
     high = min((at[other] for other in kept if other > rva), default=len(ours))
-    return any(body.rva == rva and body.folded and low < place < high for place, body in enumerate(ours))
+    return any(body.rva == rva and low < place < high for place, body in enumerate(ours))
 
 
 def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list[Finding]:
@@ -199,7 +200,9 @@ def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list
     there, theirs = retail(), sorted(comparison.theirs)
     placed = [body for body in ours if body.rva in comparison.theirs and not body.folded]
     rank = {rva: at for at, rva in enumerate(sorted(body.rva for body in placed))}
-    kept, found = in_place(placed), []
+    # Of a function with another copy in this unit, either copy may be the one in the executable: it moves no other one.
+    several = {body.rva for body in ours if body.folded}
+    kept, found = in_place([body for body in placed if body.rva not in several]), []
 
     def title(rva: int | None) -> str:
         return "nothing" if rva is None else f"{rva + there.image.base:#x} {comparison.title(rva)}"
@@ -218,7 +221,7 @@ def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list
             elif body.rva not in kept and body.kind != "ordinary":
                 cause, text = "first user", f"there {title(user)}, here " + (
                     title(ours_user.rva) if known else f"{ours_user.name}, which the executable lacks" if ours_user else "nothing")
-        if body.rva not in kept and copy_in_place(body.rva, ours, kept):
+        if body.rva in several and copy_in_place(body.rva, ours, kept):
             before = body.rva
             continue
         if body.rva not in kept or cause == "no user there":
@@ -280,8 +283,9 @@ def main(argv: list[str] | None = None) -> int:
                       f"  {'':<15} {finding.text}")
         elif found:
             print(f"{unit:<34}{size:>10}" + "".join(f"{causes[cause] or '-':>16}" for cause in CAUSES))
-    print(f"[order] {len(results)} units, {sum(size for _, size, _ in results):,} functions; "
-          f"{sum(1 for *_, found in results if {finding.cause for finding in found} <= {'folded'})} units agree; "
+    causes = [{finding.cause for finding in found} - {"folded"} for *_, found in results]
+    print(f"[order] {len(results)} units, {sum(size for _, size, _ in results):,} functions; {causes.count(set())} units agree, "
+          f"{causes.count({'thunk'})} more differ only in their thunks, which is chance; "
           + ", ".join(f"{total[cause]} {cause}" for cause in CAUSES))
     return 0
 

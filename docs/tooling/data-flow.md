@@ -89,6 +89,17 @@ length is another one, with the cause:
 `homm4 link-diff --shifts N` lists the first N places in .text where the distance to the original changes, with the functions that
 stand there in only one of the images.
 
+`homm4 link-diff --beside` takes the places out of the comparison: each function and variable lies beside the one of its name, and an
+address in it is equal if both sides lead to the same name. It lists what differs then, and the variables of the original that have no
+name yet. It reads the objects that LINK read, too, because the map has no static variables. An object that was compiled again since
+the link is left out where it no longer fits the program, and more is unknown then: so ask right after the link.
+
+```
+ link/heroes4.exe  link/heroes4.map  objdiff/base/*.obj --> the names of ours ------------+
+ gen/link_view.exe  gen/symbol_names.tsv  functions.tsv  relocs.tsv --> the original's ---+--> link-diff --beside ----> text
+                                                                                          +--> link-diff --write -----> link_state.tsv
+```
+
 `homm4 projects --write` puts the same sources, flags and libraries into `src/heroes4.dsw` and `src/game/heroes4.dsp`
 ([the Visual C++ 6 project files](../reference/vc6-projects.md)).
 
@@ -109,6 +120,22 @@ a record that nobody has asked for in a week goes away. `homm4 inlines` keeps th
 
 `homm4 name-review` reads the declarations of the same scan and `config/symbols`, and writes the names that no witness has into
 `config/reviews/name-review.tsv`: [names that are ours](../cleanup/name-review.md).
+
+The sizes of the classes, `homm4 sizes`. The executable gives them in its type information, in front of each `new` and in the functions of
+arrays, vectors and lists; the names come from the type information or from our object, which calls the class by its own name where LINK
+has folded two functions. Only functions whose code is equal count, so there the sizes have to agree; what the comparison can find is a
+class that only the type information shows to be different, and a wrong name: the names in our tables of functions of `vector<T>` have to
+fit the number by which the code divides. Our side is the layout that clang gives the class in the scan of `homm4 debt`:
+
+```
+ gen/link_view.exe  gen/symbol_names.tsv --+
+ objdiff/base/ ---------------------------+--> sizes --> retail/class-sizes.tsv  text
+ shared/debt/UNIT.HASH.json --------------/
+```
+
+`homm4 sizes --mark include/game` writes the table into the headers, `}; // SIZE(t_army, 0x180)`, and `homm4 sizes` names the files whose
+marks are not those of the table. The mark is a comment and no macro: the definition of a macro in one header already changes the order
+of what Visual C++ writes into an object.
 
 The map of our debug build beside that of October 2002, `homm4 debug-map`. What Complete changed since then has its reason in
 `reviews/debug_map.tsv`, and a function that we lack its verdict in `reviews/absent.tsv`; the model asks the same tables before it

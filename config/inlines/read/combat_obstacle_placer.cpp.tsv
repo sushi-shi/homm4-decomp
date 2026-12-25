@@ -1,7 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::get_frequency(const std::string &)	db8ee1dbd10b	equal to 2002; equal to 2002
-get_obstacle_data()	6404dd04a580	equal to 2002
 get_weighting(t_obstacle_type)	568c7da0e4d5	equal to 2002
 read_adjacent_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	f9a08644577d	equal to 2002
 read_overlap_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	183eec64ee54	equal to 2002
@@ -20,3 +19,4 @@ t_combat_obstacle_placer::push_points(const t_map_point_2d &, int)	4f31d01362ec	
 t_combat_obstacle_placer::push_points(const t_map_rect_2d &, int)	bd4ab1ec8502	equal to 2002
 t_combat_obstacle_placer::t_combat_obstacle_placer(t_battlefield &, bool, int)	0758f8159080	equal to 2002
 t_obstacle_placer_data::t_obstacle_placer_data()	478eeca24f25	equal to 2002
+get_obstacle_data()	6404dd04a580	equal to 2002

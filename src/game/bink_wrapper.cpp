@@ -85,6 +85,14 @@ unsigned int t_bink_wrapper::get_total_time()
 	return summary.TotalFrames / summary.FrameRate * 1000;
 }
 
+// Dead in retail (never called).
+//
+// Evidence: the debug build has it without a call. That it returns true and not false is ours.
+bool t_bink_wrapper::read(std::streambuf& stream)
+{
+	return true;
+}
+
 VA(0x0058d7b0, 0x11)
 void t_bink_wrapper::pause()
 {

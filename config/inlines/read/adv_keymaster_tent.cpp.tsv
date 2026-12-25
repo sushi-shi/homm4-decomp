@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_adv_keymaster_tent::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	a1745d6835c7	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_adv_keymaster_tent::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	3ab5a8e2c865	-2 is the parameter of ok_dialog that came with Complete (3 there by its name in 2002); every other distance is equal
+t_adv_keymaster_tent::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	2b71878e2913	equal to 2002; the value is a constant of the file; before: read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_adv_keymaster_tent::get_balloon_help() const	c7fadd79ad3c	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_adv_keymaster_tent::t_adv_keymaster_tent(const std::string &, const t_qualified_adv_object_type &)	391a0e0a5c37	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_adv_keymaster_tent::visit(t_hero *)	b4f911769096	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_adv_keymaster_tent::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	3ab5a8e2c865	-2 is the parameter of ok_dialog that came with Complete (3 there by its name in 2002); every other distance is equal

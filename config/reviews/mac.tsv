@@ -1,0 +1,15 @@
+# What became of the rows of `homm4 mac leads` that somebody has read: docs/matching/mac-program.md. `helper` is our function, or the
+# offset in the Mac program where it has no pair.
+function	helper	state	note
+?check_enemy_attack@t_adventure_map_window@@QAEXPAVt_army@@Vt_handler@@@Z	0x5666c0	refused	part of the retreat that the debug build and 2.2 have there and Complete has not; the source tells it in a comment
+?check_enemy_attack@t_adventure_map_window@@QAEXPAVt_army@@Vt_handler@@@Z	?get@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@@QBEPBV?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@XZ	refused	part of the retreat that the debug build and 2.2 have there and Complete has not; the source tells it in a comment
+?check_enemy_attack@t_adventure_map_window@@QAEXPAVt_army@@Vt_handler@@@Z	?is_valid@t_abstract_adventure_map@@QBE_NABUt_level_map_point_2d@@@Z	refused	part of the retreat that the debug build and 2.2 have there and Complete has not; the source tells it in a comment
+?check_enemy_attack@t_adventure_map_window@@QAEXPAVt_army@@Vt_handler@@@Z	?blocks_army@t_adventure_tile@@QBE_NABVt_creature_array@@ABVt_adventure_map@@_NW4t_path_search_type@@@Z	refused	part of the retreat that the debug build and 2.2 have there and Complete has not; the source tells it in a comment
+?set_session_description@t_network_peer@@QBE_NABVt_network_application_description@@@Z	0x641110	refused	the Mac has its own network layer in place of DirectPlay
+?cancel_async_operation@t_network_peer@@QAE_NK@Z	0x641c80	refused	the Mac has its own network layer in place of DirectPlay
+?enumerate_hosts@t_network_manager@@QAE_NABVt_network_address@@@Z	??0?$t_counted_ptr@Vt_network_message@@@@QAE@PAVt_network_message@@@Z	refused	the Mac has its own network layer in place of DirectPlay: it queues a message itself
+?enumerate_hosts@t_network_manager@@QAE_NABVt_network_address@@@Z	??0t_network_message@@QAE@H@Z	refused	the Mac has its own network layer in place of DirectPlay: it queues a message itself
+?add_host@t_network_peer@@QAEXPBU_DPNMSG_ENUM_HOSTS_RESPONSE@@@Z	?get_address@t_network_address@@QBEPAUIDirectPlay8Address@@XZ	refused	the Mac has its own network layer in place of DirectPlay
+?make_adjustment@t_script_increase_experience@@EBEXPAVt_adventure_map@@PAVt_hero@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z	?get_map_window@t_adventure_map@@QBEPAVt_adventure_map_window@@XZ	refused	2.2 checks the level of the hero at once, as the debug build does; Complete does it in finish_execute, which calls get_map_window
+?run_combat@@YAXAAVt_combat_context@@_N1@Z	??0t_creature_array@@QAE@XZ	refused	ours has it: `t_creature_array losses[2]`, which Visual C++ constructs through a helper for arrays
+?get_value_points@t_adv_ai_data_cache@@QAEABV?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@PAVt_adventure_map@@PBVt_adventure_object@@PAVt_player@@@Z	?is_ocean@t_adventure_map@@QBE_NABUt_level_map_point_2d@@@Z	taken	the debug build has the same distance with is_ocean and not with is_land; exact

@@ -30,7 +30,6 @@ class t_spell_icon_window;
 class t_text_window;
 class t_town;
 
-extern t_pointer_cache<t_font> k_script_font;
 extern t_bitmap_group_cache const k_frame_bitmaps;
 extern t_button_cache          k_spellbook_index_button;
 extern t_external_string       k_text_cost;

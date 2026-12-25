@@ -75,3 +75,41 @@ well. What it leaves open the two compilers may decide: `layer`, `offset`, `firs
 and is exact with both. An assert that the debug build does not have is a dummy statement and stays out.
 
 The command does not compare the exception tables, and it passes over a field where nothing says what its place there is.
+
+## The 1.0 of March 2002
+
+A Russian 1.0, linked on 7 March 2002 with Complete's own compiler (build 8966). Size and hash stand in
+[retail-versions.md](../reference/retail-versions.md). It is no target, since the game changed for nine more months. But a
+difference between it and our code comes from the source or from the state that the source leaves behind, never from another
+compiler. So it answers a question that the Chinese edition cannot: is the text that we do not understand older than the add-ons?
+
+**What is different in it.** It was compiled with `/Gr`: a function that is no member takes its first two arguments in ECX and EDX.
+The other flags are the same as far as we have tried them. So compile the unit with its usual flags and `/Gr` as well, and
+compare the function with the program, addresses left out. Many members of classes stand at other offsets, and flags of a cell
+have other bits (0x20 for 0x40 in `mark_gate`).
+
+**Finding a function.** There is no map and no command. Begin with a function that has a string or a known caller: the functions
+of a unit follow each other in the same order as a rule, so the neighbours of one pair are the next pairs. Otherwise compare
+constants and the order of the calls.
+
+**Reading it.** Look only at the place that is open in Complete.
+
+| At the open place, 1.0 has | It means |
+|---|---|
+| the code of Complete | the text is from before March 2002. All that both share around the place comes from one source, so look for one small thing in it, not for a change of the add-ons |
+| our code | the text changed later. What differs near by in both programs shows the change |
+| something else | 1.0 is no witness for this place |
+
+A form is better proven if it gives the code of both programs. What it has decided so far:
+
+| Function | What 1.0 has | What it was |
+|---|---|---|
+| `t_battlefield::place_castle` 0x562620 | the code of Complete but for one argument | a helper adds the column before the row |
+| `t_battlefield::get_impeded_angles` 0x572370 | the code of Complete | `footprint_size` is shifted in place, there is no variable for the half |
+| `t_battlefield::initialize_cell_vertex_map` 0x563580 | the code of Complete | the parity is asked of `position.column`, not of `start` |
+| `t_combat_creature::append_handler` 0x5f4660 | the code of Complete, instruction for instruction | open; older than the add-ons |
+| `t_battlefield::open_gate`, `check_gate_close` | the calls of Complete | open; `mark_gate` was too large to be copied then, too |
+| `t_town::read` 0x89bf40 | the same gap in the budget | open; the missing text is older than the add-ons |
+
+**What it does not prove.** Where both programs agree, any text that gives this code will do for both, as with Complete alone. A
+form that only fills a gap in the budget stays unproven even if 1.0 has the same gap: for `mark_gate` twelve forms do.

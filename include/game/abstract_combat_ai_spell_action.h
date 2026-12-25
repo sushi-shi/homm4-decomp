@@ -1,8 +1,11 @@
 // The computer player's plan to cast a spell, and what the units with spells use
 // to weigh such a plan.
 //
-// Evidence: nothing reads m_unknown_28, and no caller gives a value for it. The debug map has the
-// second number of the constructor of t_combat_ai_spell_single_action, without a name.
+// Evidence: nothing reads m_unknown_28, and no caller gives a value for it. The debug map has
+// the second number of the constructor of t_combat_ai_spell_single_action, without a name. In
+// Complete the destructor of t_abstract_combat_ai_spell_action stands in front of get_caster
+// of the spell (0x005dfd60 to 0x005dfde0): it is written in the class, and this header does
+// not include combat_spell.h.
 #ifndef ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 #define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 
@@ -10,8 +13,9 @@
 #include "abstract_combat_creature.h"
 #include "ai_combat_data_cache.h"
 #include "battlefield.h"
-#include "combat_spell.h"
 #include "counted_ptr.h"
+
+class t_combat_spell;
 
 class t_abstract_combat_ai_spell_action : public t_abstract_combat_ai_action
 {
@@ -19,6 +23,9 @@ public:
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight);
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight,
 	                                  double unknown);
+	virtual ~t_abstract_combat_ai_spell_action()
+	{
+	}
 
 protected:
 	t_counted_ptr<t_combat_spell> m_spell;

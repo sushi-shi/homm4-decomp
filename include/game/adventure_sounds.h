@@ -81,9 +81,9 @@ public:
 		m_sound = sound;
 	}
 
-	int get_former_volume() const
+	void set_former_volume(int volume)
 	{
-		return m_former_volume;
+		m_former_volume = volume;
 	}
 	t_adventure_object const& get_owner() const
 	{
@@ -93,13 +93,13 @@ public:
 	{
 		return m_position;
 	}
+	int get_former_volume() const
+	{
+		return m_former_volume;
+	}
 	t_counted_ptr<t_playing_sound> get_sound_ptr()
 	{
 		return m_sound;
-	}
-	void set_former_volume(int volume)
-	{
-		m_former_volume = volume;
 	}
 	void set_position(t_level_map_point_2d const& position)
 	{

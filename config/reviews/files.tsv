@@ -682,7 +682,7 @@ src/game/script_simple_action.cpp	18	0	-
 src/game/script_simple_expression.cpp	7	0	the weeks of a month and the days are plain numbers, as everywhere
 src/game/script_specific_hero_boolean_expression.cpp	10	0	-
 src/game/script_target_type.cpp	4	0	-
-src/game/script_targeting.cpp	10	0	execute_hero_script has 16 calls, 2002 had 19
+src/game/script_targeting.cpp	10	1	execute_hero_script lacks three calls of 2002; the Mac version lacks them too
 src/game/script_trigger_event.cpp	8	0	-
 src/game/script_variable_expression.cpp	2	0	-
 src/game/script_victory.cpp	4	0	-

@@ -1739,8 +1739,8 @@ void t_adventure_frame::process_arriving_caravans_move_to_garrisons()
 	}
 }
 
-// Puts the creatures into the army beside the town, which is a new one if there is none yet. An army that has no room blocks
-// the other caravans to the town, too.
+// Puts the creatures into the army beside the town, which is a new one if there is none yet. If no new army can be
+// made, the other caravans to the town wait too; if the army there is full, only this one waits.
 static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town* town, int player_number,
                                t_counted_ptr<t_army>& army, bool can_create_army, bool& cannot_make_army,
                                std::list<t_counted_ptr<t_army> >& armies)
@@ -5291,7 +5291,7 @@ void t_adventure_frame::evaluate_victory_condition()
 					m_is_out_of_game[player_number] = true;
 					if (!player.is_computer())
 					{
-						// Another player at the computer takes the place of this one in the network.
+						// The computer of the next human player runs from now on what this computer ran.
 						if (player.is_local())
 						{
 							unsigned long player_id = player.get_network_id();

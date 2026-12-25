@@ -833,7 +833,6 @@ std::string const& t_network_join::get_password() const
 }
 
 // Adds the games that are not in the list yet.
-// Not exact: the original keeps the address of the listed session id on the stack.
 VA(0x006d5d80, 0x37e)
 void t_network_join::update_servers()
 {
@@ -858,7 +857,9 @@ void t_network_join::update_servers()
 
 		for (int i = 0; i < count; i++)
 		{
-			if (is_same_session(m_servers[i].session_id, host->id))
+			t_server_info const& listed = m_servers[i];
+
+			if (is_same_session(listed.session_id, host->id))
 			{
 				is_known = true;
 				break;

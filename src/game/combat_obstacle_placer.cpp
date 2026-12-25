@@ -204,19 +204,20 @@ static void read_weights(t_obstacle_weighting* weights)
 	t_cached_ptr<t_table>    table = cache.get();
 	t_table::iterator        row = table->begin();
 	std::string              keyword;
-	int                      section;
+	int                      section = k_section_terrain; // Dead in retail (redundant): set again below
 	int                      i;
 	t_obstacle_type          type;
-	int                      columns[k_obstacle_type_count];
+	int                      type_columns[k_obstacle_type_count];
 
 	for (i = 0; i < k_obstacle_type_count; i++)
-		columns[i] = -1;
+		type_columns[i] = -1;
 	for (i = 0; i < row->size(); i++)
 	{
 		keyword = (*row)[i];
 		type = get_obstacle_type(keyword);
-		if (type != k_obstacle_none)
-			columns[type] = i;
+		if (type == k_obstacle_none)
+			continue;
+		type_columns[type] = i;
 	}
 	section = k_section_terrain;
 	row++;
@@ -236,13 +237,13 @@ static void read_weights(t_obstacle_weighting* weights)
 		switch (section)
 		{
 			case k_section_terrain:
-				read_terrain_weights(*row, weights, columns);
+				read_terrain_weights(*row, weights, type_columns);
 				break;
 			case k_section_adjacent:
-				read_adjacent_weights(*row, weights, columns);
+				read_adjacent_weights(*row, weights, type_columns);
 				break;
 			case k_section_overlap:
-				read_overlap_weights(*row, weights, columns);
+				read_overlap_weights(*row, weights, type_columns);
 				break;
 		}
 		row++;

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::pick_material_amount(t_material)	05a4d2f93067	h4-codecs	equal to 2002: both assertions put in; before: read beside 2002, no difference
+-::pick_material_amount(t_material)	05a4d2f93067	equal to 2002: both assertions put in; before: read beside 2002, no difference
 t_material_pile::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	3b8d64464c1e	read beside 2002, no difference
 t_material_pile::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	036377cc582a	the result in a local; as long as 2002
 t_material_pile::read(std::streambuf &, const t_qualified_adv_object_type &, int)	58105a47cc91	read beside 2002, no difference

@@ -34,7 +34,9 @@ public:
 	unsigned int get_total_time(); // in milliseconds
 	bool         is_bink_open()
 	{
-		return m_bink != 0;
+		if (m_bink != 0)
+			return true;
+		return false;
 	}
 	bool is_finished_playing()
 	{

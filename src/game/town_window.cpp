@@ -585,7 +585,7 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 
 	close_active_sounds();
 	m_temporary_army = new t_army;
-	if (army == 0)
+	if (!army)
 	{
 		t_visiting_army_selector selector;
 

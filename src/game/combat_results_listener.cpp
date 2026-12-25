@@ -63,10 +63,9 @@ inline void t_combat_results_listener::set_default_results()
 	defender.swap_creatures(defender_losses);
 }
 
-// Open: exact when the second loop has another condition than the first. `i < sizeof(armies) / sizeof(armies[0])` as in
-// town_window, `i != 2` and `i <= 1` all give the game's code. Not in 1.x or in the 2002 build.
-// Evidence: is_over is a local. The order of two operands in the last loop needs one to three numbered expressions more or fewer in
-// front than `if (map->is_game_over())` gives; of 60 spellings only this one does it and agrees with the Mac version's loops.
+// Evidence: that is_over is a local is chosen by the code, no other build proves it (1.x and 2002 do not have the function). The order
+// of two operands in the last loop needs other numbers of the expressions in front than `if (map->is_game_over())` gives. `i != 2`,
+// `i <= 1` and sizeof in the last loop do it too, but the Mac version has `i < 2` with a signed i there; a variable for the 2 also fits.
 VA(0x00610780, 0x15e)
 void t_combat_results_listener::apply_results()
 {

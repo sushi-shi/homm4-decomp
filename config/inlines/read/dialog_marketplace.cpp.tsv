@@ -2,11 +2,8 @@
 name	hash	by	note
 create_marketplace_player_button(t_screen_point &, t_window *, int, std::string, const t_help_block &)	14541c5e0b6d	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
 set_text(t_text_window *, int)	a6c411e11124	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::buy_clicked(t_button *)	c1180f89c4ca	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
 t_dialog_marketplace::close_click(t_button *)	313bb20a90ea	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
 t_dialog_marketplace::close_dialog()	14c6cd899e38	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::init_dialog(t_window *, const std::string &, const std::string &, int)	c0fe3f33c1ef	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::market_material_clicked(t_button *, int)	b043be71eed9	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
 t_dialog_marketplace::max_clicked(t_button *)	ca8631c80667	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
 t_dialog_marketplace::on_materials_changed()	7fd2bfcf4e3a	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
 t_dialog_marketplace::player_material_clicked(t_button *, int)	c7d7086d4ae5	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
@@ -15,4 +12,3 @@ t_dialog_marketplace::scrollbar_move(t_scrollbar *, int)	a1f514f7fae2	h4-combatw
 t_dialog_marketplace::show_exchange_items()	d7decb020812	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
 t_dialog_marketplace::show_exchange_rates()	b50e8fcdf7f2	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
 t_dialog_marketplace::show_player_material_amount()	136b3fae6951	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::t_dialog_marketplace(t_window *, t_adventure_frame *)	1e156f872842	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own

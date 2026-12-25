@@ -5,7 +5,6 @@ name	hash	by	note
 -::read_terrain_type(std::streambuf &, int)	e417975bf1a4	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 -::read_visibility_data(std::streambuf &, int)	ecf7a2192bb4	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 -::validate_range(t_type, t_minimum, t_maximum)	b61c278d9a59	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-compute_edge_light(int, int)	c55c64657169	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 t_abstract_tile::compute_default_visibility_data()	1f34846c7afe	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 t_abstract_tile::get_anti_stealth(int) const	d15784cbd09f	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 t_abstract_tile::get_visibility(int) const	2a34ad82246d	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there

@@ -392,8 +392,9 @@ static void add_creature_array_income(t_creature_array const& army, t_material_a
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (army[i].get_number() != 0)
-			army[i].get_income(day, income);
+		if (army[i].get_number() == 0)
+			continue;
+		army[i].get_income(day, income);
 	}
 }
 
@@ -403,7 +404,8 @@ t_material_array t_player::get_income(int day) const
 	t_material_array income;
 	int              i;
 
-	income.set(0);
+	for (i = 0; i < k_material_count; i++)
+		income[i] = 0;
 	for (i = 0; i < m_mines.size(); i++)
 		income[m_mines[i]->get_major_subtype()] += m_mines[i]->get_production();
 
@@ -412,12 +414,22 @@ t_material_array t_player::get_income(int day) const
 	for (town = m_towns->begin(); town != m_towns->end(); town++)
 		income[k_gold] += (*town)->get_gold_production();
 	for (i = 0; i < m_armies->size(); i++)
-		add_creature_array_income((*m_armies)[i]->get_creatures(), income, day);
+	{
+		t_army*                 army = (*m_armies)[i].get();
+		t_creature_array const& creatures = army->get_creatures();
+
+		add_creature_array_income(creatures, income, day);
+	}
 
 	t_garrison_list::const_iterator garrison;
 
 	for (garrison = m_garrisons.begin(); garrison != m_garrisons.end(); garrison++)
-		add_creature_array_income((*garrison)->get_garrison(), income, day);
+	{
+		t_ownable_garrisonable_adv_object* object = (*garrison).get();
+		t_creature_array const&            creatures = *object;
+
+		add_creature_array_income(creatures, income, day);
+	}
 	return income;
 }
 
@@ -477,10 +489,9 @@ void t_player::get_income_text(int day, int material, std::string& text)
 VA(0x007e1a30, 0x40)
 bool t_player::gets_global_grail_effects(t_town_type town_type) const
 {
-	t_town_list::const_iterator i = m_towns->begin();
-	t_town_list::const_iterator end = m_towns->end();
+	t_town_list::const_iterator i;
 
-	for (; i != end; i++)
+	for (i = m_towns->begin(); i != m_towns->end(); i++)
 	{
 		if ((*i)->get_type() == town_type && (*i)->has(k_building_grail))
 			return true;
@@ -497,9 +508,8 @@ bool t_player::can_create_army() const
 VA(0x007e1aa0, 0x81)
 void t_player::remove(t_adv_dwelling* dwelling)
 {
-	std::list<t_counted_ptr<t_adv_dwelling> >::iterator i;
-
-	i = std::find(m_dwellings.begin(), m_dwellings.end(), t_counted_ptr<t_adv_dwelling>(dwelling));
+	std::list<t_counted_ptr<t_adv_dwelling> >::iterator i = std::find(m_dwellings.begin(), m_dwellings.end(),
+	                                                                  t_counted_ptr<t_adv_dwelling>(dwelling));
 	if (i == m_dwellings.end())
 	{
 		assert(false);
@@ -583,9 +593,8 @@ void t_player::remove(t_mine* mine)
 VA(0x007e1f70, 0x81)
 void t_player::remove_garrison(t_ownable_garrisonable_adv_object* garrison)
 {
-	t_garrison_list::iterator i;
-
-	i = std::find(m_garrisons.begin(), m_garrisons.end(), t_counted_ptr<t_ownable_garrisonable_adv_object>(garrison));
+	t_garrison_list::iterator i = std::find(m_garrisons.begin(), m_garrisons.end(),
+	                                        t_counted_ptr<t_ownable_garrisonable_adv_object>(garrison));
 	if (i == m_garrisons.end())
 	{
 		assert(false);
@@ -670,7 +679,8 @@ bool t_player::write(std::streambuf& stream) const
 }
 
 // Evidence: up to version 9 the debug build has the same calls and sizes. The Mac version (0x406420) tests in the same order.
-// The `else` in front of the test for the name is chosen, not proven: the compiler counts two steps more than without it.
+// The `else` in front of the test for the name is chosen, not proven: the code of Complete speaks for it, the
+// Chinese edition and 2002 fit both.
 VA(0x007e2600, 0x63d)
 bool t_player::read(std::streambuf& stream, int map_version)
 {
@@ -823,11 +833,10 @@ bool t_player::is_eliminated() const
 VA(0x007e2d30, 0x4b)
 int t_player::get_magic_dampener_bonus() const
 {
+	t_town_list::const_iterator i;
 	int                         result = 0;
-	t_town_list::const_iterator i = m_towns->begin();
-	t_town_list::const_iterator end = m_towns->end();
 
-	for (; i != end; i++)
+	for (i = m_towns->begin(); i != m_towns->end(); i++)
 	{
 		if ((*i)->has(k_building_magic_dampener))
 			result += (100 - result) / 10;
@@ -838,11 +847,10 @@ int t_player::get_magic_dampener_bonus() const
 VA(0x007e2d80, 0x2d)
 int t_player::get_necromancy_amplifier_bonus() const
 {
+	t_town_list::const_iterator i;
 	int                         result = 0;
-	t_town_list::const_iterator i = m_towns->begin();
-	t_town_list::const_iterator end = m_towns->end();
 
-	for (; i != end; i++)
+	for (i = m_towns->begin(); i != m_towns->end(); i++)
 	{
 		if ((*i)->has(k_building_necromancy_amplifier))
 			result += 10;
@@ -866,12 +874,21 @@ int t_player::get_total_army_experience() const
 	int i;
 
 	for (i = 0; i < m_armies->size(); i++)
-		result += (*m_armies)[i]->get_creatures().get_experience_value();
+	{
+		t_army*                 army = (*m_armies)[i].get();
+		t_creature_array const& creatures = army->get_creatures();
+
+		result += creatures.get_experience_value();
+	}
 
 	t_town_list::iterator town;
 
 	for (town = m_towns->begin(); town != m_towns->end(); town++)
-		result += (*town)->get_garrison().get_experience_value();
+	{
+		t_creature_array const& creatures = (*town)->get_garrison();
+
+		result += creatures.get_experience_value();
+	}
 
 	t_garrison_list::const_iterator garrison;
 
@@ -911,21 +928,21 @@ void t_player::ai_start_turn(t_adventure_map& map)
 
 		for (building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
 		{
-			if (!town.has(building))
-				continue;
+			if (town.has(building))
+			{
+				t_creature_type          creature = get_traits(type, building).creature;
+				t_creature_traits const& traits = get_traits(creature);
+				// Retail bug: the bonus is at most 50 percent, so the division gives 0 and the computer does not count a noble.
+				float                    factor = 1.0f + town.get_nobility_bonus() / 100;
 
-			t_creature_type          creature = get_traits(type, building).creature;
-			t_creature_traits const& traits = get_traits(creature);
-			// Retail bug: the bonus is at most 50 percent, so the division gives 0 and the computer does not count a noble.
-			float                    factor = 1.0f + town.get_nobility_bonus() / 100;
-
-			if (town.has(k_building_breeding_pit))
-				factor += 0.5;
-			if (town.has(k_building_grail) && town.get_type() == k_town_might)
-				factor += 1.0;
-			else if (has_might_grail)
-				factor += 0.25;
-			m_weekly_creature_growth[traits.level] += factor * (traits.growth * traits.experience);
+				if (town.has(k_building_breeding_pit))
+					factor += 0.5;
+				if (town.has(k_building_grail) && town.get_type() == k_town_might)
+					factor += 1.0;
+				else if (has_might_grail)
+					factor += 0.25;
+				m_weekly_creature_growth[traits.level] += factor * (traits.growth * traits.experience);
+			}
 		}
 	}
 	ai_calculate_artifact_values();
@@ -1041,8 +1058,12 @@ void t_player::ai_calculate_reserved_funds(int day)
 
 	get_production_options(this, options, 2);
 	end = options.end();
-	for (option = options.begin(); option != end; option++)
+	option = options.begin();
+	while (option != end)
+	{
 		m_ai_reserved_funds += option->cost * option->count;
+		option++;
+	}
 
 	t_material_array funds = m_funds;
 
@@ -1415,7 +1436,7 @@ VA(0x007e4290, 0xe2)
 void t_player::set_to_computer()
 {
 	clear_password();
-	set_local_flag(true);
+	m_is_local = true;
 	m_is_computer = true;
 }
 
@@ -1603,5 +1624,7 @@ int calculate_battle_victory_points(t_creature_array const& winner, t_creature_a
 		index = 4;
 	else
 		return 0;
+	assert(size < k_map_size_count);
+	assert(index < 5);
 	return k_victory_points[size][index];
 }

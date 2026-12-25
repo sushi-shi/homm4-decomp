@@ -130,16 +130,20 @@ void create_diff(t_memory_buffer& old_buffer, t_memory_buffer& new_buffer, std::
 	}
 }
 
+// Evidence: for (;;) or do ... while (true): only then the compiler repeats the first read at the end of the loop, as the game has it.
+// With while (true) it does not. The Mac version reads the type at the top of the loop, too, with the exception inside of the reading.
 VA(0x007050a0, 0x1e0)
 void apply_diff(char const* old_buffer, t_memory_buffer& result, std::streambuf& stream)
 {
 	int                 buffer_size = 0;
 	t_owned_array<char> buffer;
 	int                 position = 0;
-	unsigned char       type = 0;
 
-	while (read(stream, &type, sizeof(type)) == sizeof(type))
+	for (;;)
 	{
+		unsigned char type = 0;
+
+		stream >> type;
 		if (type == k_diff_same)
 		{
 			int count = 0;
@@ -169,7 +173,5 @@ void apply_diff(char const* old_buffer, t_memory_buffer& result, std::streambuf&
 		}
 		else
 			return;
-		type = 0;
 	}
-	throw t_streambuf_read_failure();
 }

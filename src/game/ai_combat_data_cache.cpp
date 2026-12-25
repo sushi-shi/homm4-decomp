@@ -657,7 +657,7 @@ t_combat_path_map const& t_ai_combat_data_cache::get_obstacle_map(int footprint_
 			blockage.is_obstacle = false;
 			blockage.is_tower = false;
 			blockage.is_wall = false;
-			m_blockage_map.reset(new t_combat_path_blockage_map(size, 16, k_battlefield_size, blockage));
+			m_blockage_map.reset(new t_combat_path_blockage_map(size, k_combat_tile_height, k_battlefield_size, blockage));
 			m_blockage_map->mark_obstacles(battlefield);
 		}
 		map.init_map(battlefield, *m_blockage_map, footprint);
@@ -932,7 +932,7 @@ void t_ai_combat_data_cache::create_influence_map()
 
 	m_influence_map_is_valid = true;
 	if (m_influence_map.get_size() == 0)
-		m_influence_map.initialize(battlefield.get_size(), 16, k_battlefield_size, 0.0);
+		m_influence_map.initialize(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0.0);
 
 	t_map_point_2d point;
 
@@ -1098,7 +1098,7 @@ static void mark_circles(t_battlefield& battlefield, t_isometric_map<double>& ma
 	t_combat_creature_list::const_iterator end = battlefield.creatures_end();
 	double                                 repeated_value = value * 0.1;
 	t_map_point_2d                         position;
-	t_isometric_map<bool>                  is_marked(battlefield.get_size(), 16, k_battlefield_size, false);
+	t_isometric_map<bool>                  is_marked(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);
 
 	for (; iter != end; ++iter)
 	{
@@ -1202,7 +1202,7 @@ static void mark_multi_headed_attacks(t_battlefield& battlefield, t_isometric_ma
 		= enemy.has_ability(k_ability_arc_breath_attack) + enemy.get_attack_range() != 0 ? 9 : 2;
 	int                   size = enemy.get_footprint_size() + range * 2;
 	t_attack_angle_list   angles;
-	t_isometric_map<bool> is_marked(battlefield.get_size(), 16, k_battlefield_size, false);
+	t_isometric_map<bool> is_marked(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);
 
 	for (; iter != end; ++iter)
 	{

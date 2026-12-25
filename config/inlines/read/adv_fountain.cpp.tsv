@@ -1,7 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
--::ai_additional_damage_value(const t_hero *)	3c3214a288a4	h4-inline	read beside 2002, nothing lost
 -::ai_additional_hit_point_value(const t_hero *)	2c43167bb8a7	h4-inline	read beside 2002, nothing lost
-t_adv_fountain::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	6146835ec4c8	h4-inline	read beside 2002, nothing lost
-t_adv_fountain::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	7a55285c83cf	h4-inline	read beside 2002, nothing lost
 t_adv_fountain::t_adv_fountain(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost

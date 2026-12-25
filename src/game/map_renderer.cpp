@@ -632,8 +632,9 @@ namespace
 		int            byte_count = size.x * sizeof(t_pixel);
 		t_pixel*       dest_line = dest.advance_line(dest.get_data_ptr(), dest_point.y) + dest_point.x;
 		t_pixel const* source_line = src.advance_line(src.get_data_ptr(), source_point.y) + source_point.x;
+		int            row;
 
-		for (int row = 0; row < size.y; row++)
+		for (row = 0; row < size.y; row++)
 		{
 			memcpy(dest_line, source_line, byte_count);
 			dest_line = dest.advance_line(dest_line);
@@ -3310,6 +3311,8 @@ void t_map_renderer::t_impl::on_adv_object_removed(t_abstract_adv_object const& 
 }
 
 // Draws again the objects that move, where they were and where they are now.
+// Evidence: the debug build of 2002 skips an image that need not be drawn with `continue`. How `pos` is initialized is one of
+// several forms that give the function the length (4 to 11 tuples more than with `=`) that the Chinese edition proves.
 VA(0x00782350, 0x4f9)
 void t_map_renderer::t_impl::on_idle()
 {
@@ -3328,7 +3331,7 @@ void t_map_renderer::t_impl::on_idle()
 
 		if (object.needs_redrawing(m_last_update_time, current_time))
 		{
-			t_screen_point pos = get_adv_object_screen_point(id);
+			t_screen_point pos(get_adv_object_screen_point(id));
 			t_screen_rect  rect = object.get_shadow_rect(m_last_update_time) + pos;
 
 			if (intersect(rect, view_rect))
@@ -3342,17 +3345,17 @@ void t_map_renderer::t_impl::on_idle()
 
 		for (int i = 0; i < subimage_count; i++)
 		{
-			if (object.subimage_needs_redrawing(i, m_last_update_time, current_time))
-			{
-				t_screen_point pos = get_adv_object_screen_point(id);
-				t_screen_rect  rect = object.get_subimage_rect(i, m_last_update_time) + pos;
+			if (!object.subimage_needs_redrawing(i, m_last_update_time, current_time))
+				continue;
 
-				if (intersect(rect, view_rect))
-					dirty(intersection(rect, view_rect));
-				rect = object.get_subimage_rect(i, current_time) + pos;
-				if (intersect(rect, view_rect))
-					dirty(intersection(rect, view_rect));
-			}
+			t_screen_point pos(get_adv_object_screen_point(id));
+			t_screen_rect  rect = object.get_subimage_rect(i, m_last_update_time) + pos;
+
+			if (intersect(rect, view_rect))
+				dirty(intersection(rect, view_rect));
+			rect = object.get_subimage_rect(i, current_time) + pos;
+			if (intersect(rect, view_rect))
+				dirty(intersection(rect, view_rect));
 		}
 	}
 	m_last_update_time = current_time;
@@ -4477,8 +4480,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		return;
 	}
 
-	t_screen_point old_pos(impl.m_view_pos);
-	t_screen_point old_size(impl.m_view_size);
+	t_screen_point old_pos = impl.m_view_pos;
+	t_screen_point old_size = impl.m_view_size;
 
 	impl.m_view_pos = pos;
 	impl.m_view_size = size;

@@ -144,10 +144,16 @@ with the event, this army, the garrison or the other army; a hero of an army can
 
 - `combat` goes on with its second action, "if defeated" in the editor, whoever wins: 0x00824330 always returns false. 17 of
   the 27 have something in the first one. For two Pandora's boxes, one in the Chaos campaign and one in "The Ultimate Mug of
-  Ale", that is the treasure, which nobody ever gets.
-- `player` is 0 for everybody. Quests that want the player who killed a monster take anyone after that.
+  Ale", that is the treasure, which nobody ever gets. Three maps have the victory in the second one, as if their
+  makers had known.
+- `player` is 0 for everybody (0x00826190). Quests that want the player who killed a monster take anyone after that: their
+  variable is -1 from the first day on, and 0 when the monster is dead.
+- `disable_vc` and `enable_vc` write one switch of the map, whichever player they name (0x00837A70, 0x00837A80).
 - `/` and `%` give the number behind them, or 1 where the true result is 0; `neg` gives 1 for 0 and 0 for all others
   (0x0081FBE0, 0x0081FC00, 0x0081FC20). The only use, `dow % 2 == 0`, is therefore never true.
+
+All of these are the same in the first release, in 2.2 and in Complete 3.0, by the instructions of the three programs. What
+players notice of them is in [Errors, cut features and hidden things](../research/dead-code.md).
 
 ## What can never run
 

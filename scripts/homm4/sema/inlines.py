@@ -58,6 +58,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import cache
+from pathlib import Path
 
 from homm4.build import debug_link
 from homm4.cleanliness import patterns, scan, trees
@@ -353,7 +354,15 @@ def chosen(targets: list[str]) -> list[tuple[str, list[dict]]]:
 
 
 def functions_named(target: str) -> list[tuple[str, list[dict]]]:
-    """(file, functions) of a function by its name, or by its title: `class::name(int) const` is one of several with the name."""
+    """(file, functions) of a function by its address, by its name, or by its title: `class::name(int) const` is one of several with
+    the name."""
+    if target.lower().startswith("0x"):
+        rva = Index().rva(target)
+        for row in tsv.read(claims.CLAIMS / f"{tables.unit_of(rva)}.tsv"):
+            if row["rva"] == f"{rva:#x}" and row["file"] != "-":
+                file = Path(row["file"]).name
+                return [(file, own)] if (own := [one for one in functions_of(file) if one["line"] == int(row["line"])]) else []
+        return []
     name = without_arguments(target)
     class_, _, member = name.rpartition("::")
     wanted, titled = "".join(target.split()), "".join(target.split()) != "".join(name.split())

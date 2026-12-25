@@ -1,3 +1,4 @@
+// The two spells that put something on the battlefield: rocks that grow, and a cloud of smoke.
 #include "precompiled.h"
 
 #include <list>

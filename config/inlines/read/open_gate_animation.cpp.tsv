@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_open_gate_animation::operator()()	37ff87d36c59	-4: Complete's begin_move takes the destination by value, 2002 by reference; the rest equal
+t_open_gate_animation::operator()()	37ff87d36c59	compiled with begin_move's destination as a reference, as its name in 2002 says: equal, 5 calls
 t_open_gate_animation::t_open_gate_animation(t_combat_creature &, t_combat_path &, const t_map_point_2d &, t_handler_1<t_combat_creature &>)	3d71c33f4c45	equal to 2002

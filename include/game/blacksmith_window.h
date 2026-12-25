@@ -11,11 +11,11 @@
 #include "button_cache.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
-#include "external_string.h"
 #include "window.h"
 
 #include <string>
 
+class t_external_string;
 class t_adventure_frame;
 class t_army;
 class t_bitmap_layer_window;

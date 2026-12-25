@@ -138,13 +138,13 @@ t_town::use_up_mana_vortex()	c228c94e927d	read beside 2002, nothing lost
 t_town::warn_of_approaching_caravans()	2f5e50c5c7a3	compiled without the last argument of ok_dialog: equal
 t_town::write(std::streambuf &) const	f2599c7fa6ea	three asserts of 2002 put back, now equal
 t_town::~t_town()	b4f911769096	read beside 2002, nothing lost
-t_town::ai_activation_value_drop(const t_creature_array &) const	91c835b00420	same calls and size; the two ways out stand in another order
-t_town::build_ship() const	06c78bc2c2f2	same calls but the virtual one
-t_town::create_building(t_town_building)	b9da3145489b	equal to 2002 but for update_state, which is virtual in Complete: 15 bytes for the call and 2 for the saved register
-t_town::create_spells(const std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	773b095ab875	same calls, two bytes: a local beyond 0x80
-t_town::execute_script(t_town_scriptable_event, t_army *)	13ee8f4d59fd	equal to 2002 but for two things: execute was virtual there (+12), and the last argument of the context, the town, was 0 as it still is in the Mac's (-2)
-t_town::hire_creatures(t_creature_type, int, int)	60c5f95237e8	2002 has it without the discount (one int less)
-t_town::right_click(const t_mouse_event &, t_adventure_frame *)	00bf6376c0b1	Complete turns the town into another base for the window, 2002 does not
-t_town::use_portal(int, int)	b875447c1803	2002 has it without the discount (one int less)
-t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	e58458f30116	2002 stores a constant in two locals more that nothing reads: 7 bytes in front of add_move_bonus, 7 in front of the loop over the creatures, and 3 + 6 because text and the new dialog move beyond 0x80; two local constants would fit, their names are not known
-t_town::visit_single_use(bool, t_army *, int, t_town_building, t_window *)	04a3f73d35d7	the check of the levels takes the frame and the owner in Complete
+t_town::ai_activation_value_drop(const t_creature_array &) const	91c835b00420	compiled with if (same_team(...) || empty()) return 0; in front of the return of the value: equal, 6 calls
+t_town::build_ship() const	06c78bc2c2f2	compiled with get_owner_number(), a virtual call, in place of get_map()->get_current_player_number(): equal, 17 calls
+t_town::create_building(t_town_building)	b9da3145489b	compiled with a direct call of update_state, which is virtual in Complete: equal, 12 calls
+t_town::create_spells(const std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	773b095ab875	compiled with the three questions the other way round and continue (if (!required_spells[spell] || ... != ... || ... != ...) continue;): equal, 28 calls; the two bytes are this jump, no place of a local
+t_town::execute_script(t_town_scriptable_event, t_army *)	13ee8f4d59fd	compiled with a virtual execute and 0 as the last argument of the context (the town in Complete; the Mac has 0 too): equal, 34 calls
+t_town::hire_creatures(t_creature_type, int, int)	60c5f95237e8	compiled without the price, with traits.dwelling in a local of its own (9 bytes) and with assert(dwelling >= 0 && dwelling < k_dwelling_count) behind the test of the alignment (the words are ours, a condition of 12 bytes): equal, 4 calls
+t_town::right_click(const t_mouse_event &, t_adventure_frame *)	00bf6376c0b1	2002 has another body without run_army_info_window: a member function with one argument, and its answer goes to a function of one argument; compiled so: equal, 3 calls. Which functions these are is not known
+t_town::use_portal(int, int)	b875447c1803	compiled without the price and with assert(count >= 0) in front of the return, as create_creatures has it: equal, 4 calls
+t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	e58458f30116	compiled with a constant in a local at the stables and another one in front of the loop over the creatures: equal, 68 calls; their names are not known
+t_town::visit_single_use(bool, t_army *, int, t_town_building, t_window *)	04a3f73d35d7	compiled with check_level without the frame (its virtual call goes too) and with two int locals more (15 bytes: the temporaries of new pass 0x80): equal, 109 calls

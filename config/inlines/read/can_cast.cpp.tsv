@@ -13,7 +13,7 @@ check_creature_type(t_spell, const t_abstract_combat_creature *, const t_abstrac
 check_dispel(const t_abstract_combat_creature &, std::string *)	9980b845bbd9	read beside 2002, nothing lost
 check_divine_intervention(const t_abstract_combat_creature &)	9d0103595fe0	equal to 2002: the loop stands inside the if on the wounds; before: same length, other order of the loop; not found
 check_drain_life(const t_abstract_combat_creature *, const t_abstract_combat_creature &)	d38083de50e5	equal to 2002: an if of its own for the caster itself; before: one byte; the return of a condition
-check_existing(const t_abstract_combat_creature *, t_spell, const t_abstract_combat_creature &, std::string *)	1ab49edb3198	as 2002, everything inside is_active; the 22 bytes are the two hypnotisms, Complete's; before: 22 bytes shorter in 2002; not found
+check_existing(const t_abstract_combat_creature *, t_spell, const t_abstract_combat_creature &, std::string *)	1ab49edb3198	as 2002, everything inside is_active; the 22 bytes are the two hypnotisms, Complete's; compiled so: equal
 check_exorcism(const t_abstract_combat_creature &, std::string *)	7ec27a226f3b	read beside 2002, nothing lost
 check_holy_water(const t_abstract_combat_creature *, const t_abstract_combat_creature &, std::string *)	749d0d728648	read beside 2002, nothing lost
 check_illusion(const t_abstract_combat_creature &, t_spell, const t_abstract_combat_creature &, std::string *)	0a3239507feb	read beside 2002, nothing lost

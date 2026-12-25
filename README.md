@@ -15,8 +15,8 @@ authoritative. Supply your own executables.
 
 **Windows `heroes4.exe`: 99.97% matched (MAX)**
 
-- Functions exact: 23,555 / 23,570 (99.93%), 99.36% of the code by size
-- Linked executable: 11.19% of the file identical to the original at the same offsets (770,987 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
+- Functions exact: 23,557 / 23,570 (99.94%), 99.44% of the code by size
+- Linked executable: 15.68% of the file identical to the original at the same offsets (1,080,312 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
 
 <details><summary>Details</summary>
 
@@ -24,22 +24,22 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,541 |   99.97% | last measured score                            |
-| MAX   |          23,555 |   99.97% | best result for each function's current source |
+| CUR   |          23,548 |   99.97% | last measured score                            |
+| MAX   |          23,557 |   99.97% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
 original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was
 changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot become equal.
 
-| Section    |     Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
-| :--------- | ------------------: | --------: | ---------------------------------: | -------------------------------: |
-| headers    |       3,761 / 4,096 |    91.82% |                      4,096 / 4,096 |                                  |
-| `.text`    | 267,319 / 5,697,536 |     4.69% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,034 (differs) |
-| `.rdata`   |   381,198 / 876,544 |    43.48% |                  876,544 / 876,544 |      873,721 / 873,628 (differs) |
-| `.data`    |   115,026 / 294,912 |    39.00% |                  294,912 / 294,912 |      587,557 / 580,581 (differs) |
-| `.rsrc`    |      3,683 / 12,288 |    29.97% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 770,987 / 6,885,376 |    11.19% |              6,885,376 / 6,885,376 |                                  |
+| Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
+| :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
+| headers    |         3,761 / 4,096 |    91.82% |                      4,096 / 4,096 |                                  |
+| `.text`    |   261,676 / 5,697,536 |     4.59% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,178 (differs) |
+| `.rdata`   |     757,794 / 876,544 |    86.45% |                  876,544 / 876,544 |      873,721 / 873,690 (differs) |
+| `.data`    |      53,398 / 294,912 |    18.10% |                  294,912 / 294,912 |      587,557 / 580,549 (differs) |
+| `.rsrc`    |        3,683 / 12,288 |    29.97% |                    12,288 / 12,288 |                  11,128 / 11,128 |
+| whole file | 1,080,312 / 6,885,376 |    15.68% |              6,885,376 / 6,885,376 |                                  |
 
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
@@ -52,21 +52,22 @@ only names four functions of the C runtime that missing C files of GameSpy calle
 
 | Section  |              Equal |         Unknown |      Different |      Stand-ins |
 | :------- | -----------------: | --------------: | -------------: | -------------: |
-| `.text`  | 5,516,086 (96.87%) | 108,649 (1.90%) | 45,102 (0.79%) | 24,357 (0.42%) |
-| `.rdata` |   833,201 (95.36%) |  32,455 (3.71%) |  7,917 (0.90%) |    148 (0.01%) |
-| `.data`  |   268,735 (91.12%) |  15,256 (5.17%) |  9,817 (3.32%) |  1,104 (0.37%) |
+| `.text`  | 5,507,776 (96.72%) | 113,069 (1.98%) | 48,992 (0.86%) | 24,357 (0.42%) |
+| `.rdata` |   833,417 (95.38%) |  32,050 (3.66%) |  8,106 (0.92%) |    148 (0.01%) |
+| `.data`  |   277,612 (94.13%) |  15,276 (5.17%) |    920 (0.31%) |  1,104 (0.37%) |
 
 Known gaps: data of the original for which we have no variable, listed in
 [config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.
 
-| Address    | Section | Bytes | Between                           | What it seems to be                                              |
-| :--------- | :------ | ----: | :-------------------------------- | :--------------------------------------------------------------- |
-| `0xabe880` | `.bss`  | 4,096 | `memory_manager`, `memory_window` | a variable of memory_manager.cpp, as old as its pool initializer |
-| `0xad255c` | `.bss`  | 2,876 | `windows_game`, `haw32m`          | the GameSpy library                                              |
+| Address    | Section | Bytes | Between                                     | What it seems to be                                                                          |
+| :--------- | :------ | ----: | :------------------------------------------ | :------------------------------------------------------------------------------------------- |
+| `0xa49630` | `.data` |     4 | `the runtime's tables`, `abbreviate_number` | an object without code in front of all others, or the first file includes SmartHeap's header |
+| `0xa81d80` | `.data` |     4 | `skill_set`, `sound`                        | a file between the two in the alphabet, or one of them includes SmartHeap's header           |
+| `0xad255c` | `.bss`  | 2,876 | `windows_game`, `haw32m`                    | the GameSpy library                                                                          |
 
 | Module       | Units |      Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | -----------------------: | --------: |
-| `game`       |   643 | 23,497 / 23,512 (99.93%) |    99.97% |
+| `game`       |   643 | 23,499 / 23,512 (99.94%) |    99.97% |
 | `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):

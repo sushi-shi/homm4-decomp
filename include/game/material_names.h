@@ -1,3 +1,4 @@
+// The names of gold, wood, ore and the other materials, as the player reads them.
 #ifndef MATERIAL_NAMES_H
 #define MATERIAL_NAMES_H
 

@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 copy_action(t_combat_actor_model_definition &, t_combat_actor_action_id, t_combat_actor_action_id)	7159a5a36b16	Complete's own, not in 2002; read, nothing written out
-read(std::streambuf &, t_combat_actor_model_definition &)	d6257624fa97	2002 is 32 shorter: the two calls of copy_action are Complete's
+read(std::streambuf &, t_combat_actor_model_definition &)	d6257624fa97	2002 is 32 shorter: the two calls of copy_action are Complete's; compiled so: equal
 write(std::streambuf &, const t_combat_actor_model_definition &)	caab8c4a7038	equal to 2002

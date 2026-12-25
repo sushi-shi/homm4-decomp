@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_new_game_details_dialog::add_item(const std::string &, bool *, const std::string &, t_bitmap_group *)	0f4a5143e024	set_help is of Complete; nothing else differs
+t_new_game_details_dialog::add_item(const std::string &, bool *, const std::string &, t_bitmap_group *)	0f4a5143e024	2002 has the help already, but only for the icon: compiled without set_help for the button and for the text, which are Complete's: equal, 60 calls
 t_new_game_details_dialog::button_clicked(t_button *, bool *)	fa0f531ec675	read beside 2002, no difference
 t_new_game_details_dialog::t_new_game_details_dialog(bool, bool, bool, bool, bool, bool, t_window *)	e40b77fd1650	read beside 2002, no difference

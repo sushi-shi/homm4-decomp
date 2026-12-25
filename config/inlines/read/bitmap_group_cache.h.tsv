@@ -1,3 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_bitmap_group_cache::t_bitmap_group_cache()	b4f911769096	equal to 2002
+t_bitmap_group_cache_data::t_bitmap_group_cache_data(const std::string &)	b4f911769096	equal to 2002

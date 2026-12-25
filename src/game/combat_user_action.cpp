@@ -425,12 +425,13 @@ static t_counted_ptr<t_combat_user_action> create_move_action(t_battlefield& bat
 
 	t_combat_creature*        creature = battlefield.get_acting_creature();
 	t_combat_path_finder&     path_finder = creature->get_path_finder(false);
-	t_combat_path_data const& data = path_finder.get_data(position);
+	t_combat_path_data const* data = &path_finder.get_data(position);
 
-	if (!data.can_land)
+	if (!data->can_land)
 		return 0;
-	position = data.landing_point;
-	if (path_finder.get_data(position).cost == 0)
+	position = data->landing_point;
+	data = &path_finder.get_data(position);
+	if (data->cost == 0)
 		return 0;
 	return new t_combat_user_action_move(point, position);
 }

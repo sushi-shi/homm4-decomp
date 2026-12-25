@@ -21,10 +21,10 @@ namespace
 	int const k_sound_range = 12; // in cells
 	int const k_minimized_volume = -9990;
 
-	// Evidence: in the debug build the members of this vector stand in front of those of the vectors
-	// in the classes below, while the initializer of active_sounds stands behind the names of the
-	// sounds. So a declaration here needs the complete class. That it is the type of the iterator is
-	// chosen, not proven.
+	// Evidence: in the debug build the members of this vector stand in front of those of the
+	// vectors in the classes below, while the initializer of active_sounds stands behind the names
+	// of the sounds. So a declaration here needs the complete class. That it is the type of the
+	// iterator is chosen, not proven.
 	typedef std::vector<t_counted_ptr<t_managed_sound> > t_managed_sound_list;
 	typedef t_managed_sound_list::iterator               t_managed_sound_iterator;
 

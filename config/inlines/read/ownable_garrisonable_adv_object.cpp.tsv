@@ -8,7 +8,7 @@ t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_event, t
 t_ownable_garrisonable_adv_object::get_anti_stealth_level() const	37937863151d	equal to 2002
 t_ownable_garrisonable_adv_object::get_ownable_garrison()	53dedd0ef0a7	equal to 2002
 t_ownable_garrisonable_adv_object::get_virtual_position(t_adv_map_point &) const	d8bac3dd7628	equal to 2002
-t_ownable_garrisonable_adv_object::initialize(t_adventure_map &)	91a4bb4e2cf5	cache_adventure_object_state is Complete's, else equal to 2002
+t_ownable_garrisonable_adv_object::initialize(t_adventure_map &)	91a4bb4e2cf5	compiled without cache_adventure_object_state and its test, which are Complete's: equal, 6 calls
 t_ownable_garrisonable_adv_object::is_deleted_by_deletion_marker() const	471923a36e09	equal to 2002
 t_ownable_garrisonable_adv_object::is_triggered_by(const t_creature_array &) const	bb3922cae740	equal to 2002
 t_ownable_garrisonable_adv_object::on_begin_turn()	d274928887f6	equal to 2002
@@ -32,7 +32,7 @@ t_ownable_garrisonable_adv_object::read_postplacement(t_adventure_map &)	5460b4c
 t_ownable_garrisonable_adv_object::read_timed_events_from_map(std::streambuf &, unsigned short)	d1a3b2a2a09b	equal to 2002
 t_ownable_garrisonable_adv_object::read_triggerable_events_from_map(std::streambuf &, unsigned short)	81a231fd9046	equal to 2002
 t_ownable_garrisonable_adv_object::read_version(std::streambuf &, const t_qualified_adv_object_type &, int)	a76b4b151350	equal to 2002
-t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army *)	25987f9332c0	the dialog of 2002 took one frame more; else equal, three calls of can_remove_garrison
+t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army *)	25987f9332c0	compiled with the frame as third argument of init_dialog, as its name in 2002 says: equal, 67 calls
 t_ownable_garrisonable_adv_object::select_on_map()	77c1a8bb385d	Complete's own, not in 2002; read, nothing written out
 t_ownable_garrisonable_adv_object::set_owner(int)	644789b1a374	equal to 2002
 t_ownable_garrisonable_adv_object::t_ownable_garrisonable_adv_object(const std::string &)	af9b6b8c16fd	equal to 2002

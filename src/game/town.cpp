@@ -2731,7 +2731,7 @@ static bool select_new_spell(std::vector<t_guild_spell>& spells, std::bitset<k_s
 	std::bitset<k_spell_count> available_spells = possible_spells;
 
 	available_spells &= ~chosen_spells;
-	if (!available_spells.any())
+	if (available_spells.none())
 		return false;
 	available_spells = map.select_spells(available_spells);
 	add_random_spell(spells, available_spells, chosen_spells, map);
@@ -2753,7 +2753,7 @@ static bool add_high_priority_spell(std::vector<t_guild_spell>& spells, std::bit
 			return false;
 		important_spells[spell] = true;
 	}
-	if (!important_spells.any())
+	if (important_spells.none())
 		return false;
 	add_random_spell(spells, important_spells, chosen_spells, map);
 	return true;

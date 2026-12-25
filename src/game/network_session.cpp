@@ -1,3 +1,4 @@
+// A hero gets a new class: shows it, and sends it to the player at another computer.
 #include "precompiled.h"
 
 #include "hero_messages.h"

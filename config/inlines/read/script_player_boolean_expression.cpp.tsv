@@ -9,7 +9,7 @@ t_script_player_is_alignment::do_evaluate(const t_adventure_map *, const t_playe
 t_script_player_is_alignment::read(std::streambuf &, int)	9983813f3ea8	equal to 2002
 t_script_player_is_alignment::read_from_map(std::streambuf &, int)	94c7afd194a1	equal to 2002
 t_script_player_is_alignment::write(std::streambuf &) const	c556d647a2e1	equal to 2002
-t_script_player_is_color::do_evaluate(const t_adventure_map *, const t_player *) const	a7f1929016c6	2002 has no test for a missing player: `return get_color() == player->get_color();`. Complete's code needs the local
+t_script_player_is_color::do_evaluate(const t_adventure_map *, const t_player *) const	a7f1929016c6	2002 does test for a missing player, but returns false: compiled with if (player == 0) return false; return get_color() == player->get_color();: equal, 3 calls. Complete compares with k_player_gray then
 t_script_player_is_color::read(std::streambuf &, int)	efff32d53d15	equal to 2002
 t_script_player_is_color::read_from_map(std::streambuf &, int)	3c7c4f65d782	equal to 2002
 t_script_player_is_color::write(std::streambuf &) const	570037ad8a41	equal to 2002

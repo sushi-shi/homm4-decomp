@@ -307,8 +307,6 @@ bool t_adventure_object::get_trigger_cell(t_adv_map_point& result) const
 	return false;
 }
 
-// Evidence: with get_direction_offset(direction) in place of the table, as in the debug build, it
-// is the function of the Chinese edition too. The table came later.
 VA(0x004f9be0, 0x2b6)
 bool t_adventure_object::scan_adjacent_spaces(t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> handler,
                                               t_adv_map_point& result) const

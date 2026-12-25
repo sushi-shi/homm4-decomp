@@ -44,7 +44,7 @@ int t_overlay_adv_object_image_base_base::get_column_depth_offset(int column) co
 	return m_column_depth_offsets[column];
 }
 
-// Dead in retail (never called): only the editor calls it.
+// Dead in retail (never called).
 void t_overlay_adv_object_image_base_base::set_column_depth_offset(int column, int depth_offset)
 {
 	column -= get_left_column();
@@ -104,7 +104,7 @@ bool t_overlay_adv_object_image_base_base::read_version(std::streambuf& stream, 
 	return true;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called).
 bool t_overlay_adv_object_image_base_base::write(std::streambuf& stream) const
 {
 	try
@@ -218,7 +218,7 @@ bool t_overlay_adv_object_image_24::read_version(std::streambuf& stream, int ver
 	    && t_overlay_adv_object_image_base_base::read_version(stream, version, get_extent(get_rect(), get_shadow_rect()));
 }
 
-// Only the editor calls this.
+// Dead in retail (never called).
 bool t_overlay_adv_object_image_24::write(std::streambuf& stream) const
 {
 	try

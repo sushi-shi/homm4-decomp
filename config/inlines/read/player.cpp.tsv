@@ -4,7 +4,7 @@ name	hash	note
 -::t_enemy_point_filterer_data::t_enemy_point_filterer_data(t_adventure_enemy_marker &, bool *)	634969c4cb13	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 add_creature_array_income(const t_creature_array &, t_material_array &, int)	6eda399909a2	equal to 2002 with continue for an empty stack, put in
 calculate_battle_victory_points(const t_creature_array &, const t_creature_array &, const t_creature_array &, const t_creature_array &, t_map_size)	e299b56436a7	equal to 2002 with two asserts of one comparison each in front of the return, put in; that they are about the two subscripts is ours
-find_nearest_town(t_adventure_map *, t_player *, const t_adv_map_point &, t_adv_map_point &, t_creature_array *, const t_town *, bool *, bool *, bool, int, bool *)	0c438d47b943	too_near is Complete's (2002 has no such parameter): the blocks of 0x18 and 0x12 bytes; all 39 calls; the rest are places beyond 0x80
+find_nearest_town(t_adventure_map *, t_player *, const t_adv_map_point &, t_adv_map_point &, t_creature_array *, const t_town *, bool *, bool *, bool, int, bool *)	0c438d47b943	compiled without too_near and with the names of i and best_town nearer in the frame: 34 of 39 distances. Left: two that are 1 byte longer (another register, from the question avoid_enemies on) and three that are places in the frame
 get_initial_budget(t_difficulty)	949cd715d08c	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 receive_player_funds(t_adventure_frame *, t_network_message *)	480d2e5ca69a	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_material_array::read(std::streambuf &)	e0fba129bf3d	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
@@ -36,7 +36,7 @@ t_player::clear_map()	41022a52425a	spend proven; record_replay_shroud in on_end_
 t_player::clear_max_level()	12659cf1ffd2	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::clear_password()	fd9c340cfe7d	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::common_construct()	4109b3986d9a	compiled without m_has_password, m_can_be_human and m_last_event_tick, and with the smaller class of the constructors: equal
-t_player::eliminate()	51d07394e814	clear_password is Complete's; the rest equal
+t_player::eliminate()	51d07394e814	compiled without clear_password(), which is Complete's: equal, no call
 t_player::force_elimination()	db1f6411e379	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::force_garrison_visits()	5d5b523430b1	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::fractional_gain(t_material, int)	c59740941033	compiled without net_send_funds: equal
@@ -47,7 +47,7 @@ t_player::get_armies() const	acfb8e5753f9	equal to 2002 as it stands, every call
 t_player::get_building_delay() const	8b3316bdc822	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::get_garrisons() const	f47acea627a9	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::get_income(int) const	96acc6281db6	the loop that clears, army, object and creatures as locals, as in get_income_text; all 33 calls; -6: the pointer to the garrison lies within 0x80 there; compiled: the 33 calls agree, left one difference of 6 bytes, a place in the frame
-t_player::get_income_text(int, int, std::string &)	c4fffbbfa3fd	all 85 calls; +3: creatures of a garrison lies beyond 0x80 there
+t_player::get_income_text(int, int, std::string &)	c4fffbbfa3fd	compiled with the garrison handed on without the local creatures (*object as the argument) and with 8 bytes of locals more that no code uses: equal, 85 calls; so it is object that lies beyond 0x80
 t_player::get_last_event_tick() const	2769dc545acf	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::get_magic_dampener_bonus() const	c1606d896029	equal to 2002: the plain loop over the towns, without a local for the end, put in
 t_player::get_material_value(int) const	89362404fae4	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
@@ -86,12 +86,12 @@ t_player::remove_graveyard(t_army *)	917e0cabc667	spend proven; record_replay_sh
 t_player::remove_lighthouse(t_lighthouse *)	f177c3b880ec	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::remove_object(t_adventure_object *)	c36e811ebbd2	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::remove_town(t_town *)	a5455d10fffb	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
-t_player::set_funds(const t_material_array &)	5511a51d0ebb	net_send_funds is Complete's; the rest equal
+t_player::set_funds(const t_material_array &)	5511a51d0ebb	compiled without net_send_funds(), which is Complete's: equal, no call
 t_player::set_key(int, bool)	e0996a7415be	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::set_password(const std::string &)	8006d081242c	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
-t_player::set_to_computer()	b447a962649f	clear_password is Complete's; 2002 sets the flag without a call, but with Complete's budget _Tidy stays a call only behind set_local_flag
-t_player::spend(const t_material_array &)	ebfef1e46a6e	net_send_funds is Complete's; the rest equal
-t_player::spend(t_material, int)	f6e85775bfb9	net_send_funds is Complete's; the rest equal
+t_player::set_to_computer()	b447a962649f	compiled without clear_password() and with m_is_local = true in place of set_local_flag(true): equal, no call. With Complete's budget _Tidy stays a call only behind set_local_flag
+t_player::spend(const t_material_array &)	ebfef1e46a6e	compiled without net_send_funds(), which is Complete's: equal, 2 calls
+t_player::spend(t_material, int)	f6e85775bfb9	compiled without net_send_funds(), which is Complete's: equal, 2 calls
 t_player::t_player(t_adventure_map *)	18bf394717d5	compiled without the base t_abstract_grail_data_source, the map (2002 has t_player() here), m_password and the two replay buffers, and with one member less in front of m_is_computer: equal, all 21 calls
 t_player::t_player(t_adventure_map *, bool, int)	a8697df5ebfc	compiled without the base t_abstract_grail_data_source, the map (2002 has t_player(bool, int) here), m_password and the two replay buffers, and with one member less in front of m_is_computer: equal, all 21 calls
 t_player::write(std::streambuf &) const	b20fa233c597	compiled without what follows m_seen_town_boosters and with m_color, m_is_computer, m_funds and m_team within 0x80 as in 2002: left 3 bytes for m_alignment's place and 1 byte at four calls, which register holds the member's address

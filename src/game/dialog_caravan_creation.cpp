@@ -1,15 +1,21 @@
 #include "precompiled.h"
 #include "dialog_caravan_creation.h"
+#include "adv_dwelling.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
+#include "army.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
 #include "blacksmith_window.h"
+#include "button.h"
 #include "button_cache.h"
 #include "caravan.h"
 #include "creature.h"
+#include "creature_array_window.h"
+#include "creature_icon_window.h"
 #include "creature_traits.h"
 #include "external_string.h"
 #include "font.h"
@@ -18,12 +24,16 @@
 #include "handler.h"
 #include "hero_keyword_replacer.h"
 #include "interface_help.h"
+#include "micro_map_window.h"
 #include "minimum_maximum.h"
 #include "player.h"
 #include "replace_keywords.h"
 #include "resurrect_heroes.h"
+#include "scrollbar.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
+#include "text_window.h"
+#include "town.h"
 #include "town_list.h"
 #include "town_list_bitmaps.h"
 #include "town_window.h"
@@ -125,34 +135,37 @@ t_dialog_caravan_creation::t_dialog_caravan_creation(t_adventure_map* map, t_tow
 {
 }
 
-// Towns before dwellings, those of one kind next to each other.
-VA(0x00688170, 0xac)
-static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& left,
-                               t_dialog_caravan_creation::t_location_ptr const& right)
+namespace
 {
-	if (left.is_town != right.is_town)
-		return left.is_town;
-	if (left.is_town)
-		return left.town->get_type() < right.town->get_type();
+	// Towns before dwellings, those of one kind next to each other.
+	VA(0x00688170, 0xac)
+	bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& left,
+	                        t_dialog_caravan_creation::t_location_ptr const& right)
+	{
+		if (left.is_town != right.is_town)
+			return left.is_town;
+		if (left.is_town)
+			return left.town->get_type() < right.town->get_type();
 
-	t_creature_type           left_type = static_cast<t_creature_type>(left.dwelling->get_major_subtype());
-	t_creature_type           right_type = static_cast<t_creature_type>(right.dwelling->get_major_subtype());
-	t_creature_traits const& left_traits = get_traits(left_type);
-	t_creature_traits const& right_traits = get_traits(right_type);
+		t_creature_type           left_type = static_cast<t_creature_type>(left.dwelling->get_major_subtype());
+		t_creature_type           right_type = static_cast<t_creature_type>(right.dwelling->get_major_subtype());
+		t_creature_traits const& left_traits = get_traits(left_type);
+		t_creature_traits const& right_traits = get_traits(right_type);
 
-	if (left_traits.alignment < right_traits.alignment)
-		return true;
-	if (left_traits.alignment > right_traits.alignment)
-		return false;
-	if (left_traits.level < right_traits.level)
-		return true;
-	if (left_traits.level > right_traits.level)
-		return false;
-	if (left_traits.experience < right_traits.experience)
-		return true;
-	if (left_traits.experience > right_traits.experience)
-		return false;
-	return left_type < right_type;
+		if (left_traits.alignment < right_traits.alignment)
+			return true;
+		if (left_traits.alignment > right_traits.alignment)
+			return false;
+		if (left_traits.level < right_traits.level)
+			return true;
+		if (left_traits.level > right_traits.level)
+			return false;
+		if (left_traits.experience < right_traits.experience)
+			return true;
+		if (left_traits.experience > right_traits.experience)
+			return false;
+		return left_type < right_type;
+	}
 }
 
 // Chosen, not proven: `location` declared in its loop, and set_center_horizontal at one of the

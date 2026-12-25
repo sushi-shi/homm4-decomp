@@ -195,8 +195,8 @@ static void tally_player_armies(t_player& player, t_final_scores& scores, t_map_
 	for (army = armies->begin(); army != armies->end(); army++)
 		tally_army(*army->get(), player, map_size, scores);
 
-	t_town_list*          towns = player.get_towns();
-	t_town_list::iterator town;
+	t_town_list const*          towns = player.get_towns();
+	t_town_list::const_iterator town;
 
 	assert(towns != 0);
 	for (town = towns->begin(); town != towns->end(); town++)

@@ -1871,6 +1871,23 @@ int t_town::get_growth(t_town_building building) const
 	return growth;
 }
 
+// Dead in retail (never called).
+int t_town::get_growth(t_creature_type creature) const
+{
+	t_creature_traits const& traits = get_traits(creature);
+
+	if (traits.alignment != m_type)
+		return 0;
+
+	t_town_building building = traits.dwelling;
+	int             dwelling = building - k_building_dwelling_1;
+
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
+	if (!has(building))
+		return 0;
+	return get_growth(building);
+}
+
 DATA(0x00acfaa0)
 static t_external_string const k_weekly_growth_title("town_weekly_growth_title.misc");
 DATA(0x00acfa88)
@@ -2015,6 +2032,21 @@ static bool number_needs_decimal(int population)
 	if (fraction < k_population_scale / 20 || fraction > k_population_scale - k_population_scale / 20)
 		return false;
 	return true;
+}
+
+// Dead in retail (never called).
+void t_town::display_growth_breakdown_window(t_creature_type type, t_window* window)
+{
+	t_creature_traits const& traits = get_traits(type);
+
+	if (traits.alignment != m_type)
+		return;
+
+	t_town_building building = traits.dwelling;
+	int             dwelling = building - k_building_dwelling_1;
+
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
+	display_growth_breakdown_window(building, window);
 }
 
 VA(0x00899930, 0x2d)
@@ -3435,7 +3467,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 				loser_is_local = true;
 		}
 	}
-	if (killed_creatures || heroes.size() != 0)
+	if (killed_creatures || !heroes.empty())
 	{
 		if (victor_is_local || loser_is_local)
 		{
@@ -3443,7 +3475,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 			t_hero_keyword_replacer replacer;
 
 			replacer.add_keyword("%town", get_name());
-			if (heroes.size() != 0)
+			if (!heroes.empty())
 			{
 				for (hero = heroes.begin(); hero != heroes.end(); hero++)
 					replacer.add_hero(hero->hero);

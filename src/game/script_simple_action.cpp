@@ -21,6 +21,33 @@ bool t_script_simple_action::write(std::streambuf& stream) const
 	return t_abstract_script_action::write(stream);
 }
 
+// Evidence: the five functions are folded with the ordinary ones at 0x00536a90, so none is an inline function. In 2002
+// t_abstract_script_action had them; in the executable they are pure there.
+void t_script_no_op::execute(t_script_context_hero const& context,
+                             t_counted_ptr<t_script_action_execution_context>& execution) const
+{
+}
+
+void t_script_no_op::execute(t_script_context_town const& context,
+                             t_counted_ptr<t_script_action_execution_context>& execution) const
+{
+}
+
+void t_script_no_op::execute(t_script_context_object const& context,
+                             t_counted_ptr<t_script_action_execution_context>& execution) const
+{
+}
+
+void t_script_no_op::execute(t_script_context_army const& context,
+                             t_counted_ptr<t_script_action_execution_context>& execution) const
+{
+}
+
+void t_script_no_op::execute(t_script_context_global const& context,
+                             t_counted_ptr<t_script_action_execution_context>& execution) const
+{
+}
+
 VA(0x00835f70, 0x8)
 void t_script_remove::execute(t_script_context_hero const& context,
                               t_counted_ptr<t_script_action_execution_context>& execution) const

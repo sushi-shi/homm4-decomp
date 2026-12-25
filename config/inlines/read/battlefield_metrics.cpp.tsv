@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 compute_view_size_id(const t_screen_point &)	ff5de9dab1c3	names3	read beside 2002, nothing lost
-get_battlefield_view_size(t_battlefield_view_size_id)	130db9f8a6e3	names3	read beside 2002, nothing lost
+get_battlefield_view_size(t_battlefield_view_size_id)	070be9e564cc	h4-townwin	the elements of the array are points: with RTM a temporary of the view size type was built for each; exact with SP5 and RTM
 t_battlefield_view_size::t_battlefield_view_size(const t_screen_point &)	a883f093c426	names3	read beside 2002, nothing lost

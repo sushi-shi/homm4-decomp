@@ -158,16 +158,16 @@ t_chat_window::~t_chat_window()
 	m_processor->remove_window(this);
 }
 
-// Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
-//
-// Evidence: only the inliner speaks for t_screen_point() instead of t_screen_point(0, 0).
+// Evidence: one of the four rectangles of get_layer_rect is written with brackets and not with `=`. The code of two compilers (Complete's
+// and the Chinese edition's) shows that, but not which one it is.
 VA(0x005c9c50, 0xa5f)
 void t_chat_window::initialize()
 {
-	t_help_block const&  help = get_help_block("multiplayer_chat");
-	t_screen_rect        rect;
-	t_screen_rect const* limits = &get_parent()->get_client_rect();
+	t_help_block const& help = get_help_block("multiplayer_chat");
+	t_screen_rect       rect;
+	t_screen_rect       limits;
 
+	limits = get_parent()->get_client_rect();
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
 
@@ -177,8 +177,8 @@ void t_chat_window::initialize()
 	if (get_config_value("chat_window_x", x, true) && get_config_value("chat_window_y", y, true))
 		rect += t_screen_point(x, y);
 	else
-		rect += t_screen_point((limits->width() - rect.width()) / 2, limits->height() - rect.height() - 10);
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(), this, true);
+		rect += t_screen_point((limits.width() - rect.width()) / 2, limits.height() - rect.height() - 10);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
 
 	t_pixel_24    color(0, 0, 0);
 	t_screen_rect output_rect = get_layer_rect("output");
@@ -204,7 +204,7 @@ void t_chat_window::initialize()
 	set_help(m_target_text, help, "chat_target");
 	set_target(0);
 
-	t_screen_rect    button_rect = get_layer_rect("change_target");
+	t_screen_rect    button_rect(get_layer_rect("change_target"));
 	t_hidden_button* button = new t_hidden_button(button_rect, this);
 
 	button->set_click_handler(bound_handler(*this, &t_chat_window::change_target_click));
@@ -250,8 +250,11 @@ void t_chat_window::change_target_click(t_window* window)
 
 		menu->add_item(k_text_everyone, add_argument(bound_handler(*this, &t_chat_window::set_target), 0ul), "");
 
-		t_network_peer::t_player_map::const_iterator player = players.begin();
-		t_network_peer::t_player_map::const_iterator end = players.end();
+		t_network_peer::t_player_map::const_iterator player;
+		t_network_peer::t_player_map::const_iterator end;
+
+		player = players.begin();
+		end = players.end();
 
 		while (player != end)
 		{
@@ -260,9 +263,14 @@ void t_chat_window::change_target_click(t_window* window)
 			if (!info.is_local)
 				menu->add_item(info.name,
 				               add_argument(bound_handler(*this, &t_chat_window::set_target), (*player).first), "");
-			player++;
+			++player;
 		}
-		menu->open(get_parent()->to_client(window->get_screen_rect().top_left()));
+
+		t_screen_point position;
+
+		position = window->get_screen_rect().top_left();
+		position = get_parent()->to_client(position);
+		menu->open(position);
 		menu->move_to_front();
 		peer->lock(false);
 	}

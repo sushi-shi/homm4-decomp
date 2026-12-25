@@ -27,6 +27,7 @@ VERBS = (
     ("order",          "compare.order",            "the functions of our objects in their order",    "-"),
     ("data",           "compare.data",             "contents and order of our data",                 "-"),
     ("debug-map",      "build.debug_map",          "the map of our debug build against that of 2002", "-"),
+    ("second-target",  "sema.second_target",       "our source with the compiler of the Chinese 3.0", "build/second-target/"),
     ("report",         "compare.report",           "score one unit with objdiff",                    "build/objdiff/report/"),
     ("census",         "census.run",               "function bounds and relocations",                "--write: config/retail/"),
     ("link-order",     "census.link_order",        "which unit owns which addresses",                "--write: config/retail/"),

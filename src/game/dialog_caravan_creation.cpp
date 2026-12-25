@@ -31,8 +31,6 @@
 
 #include "va.h"
 
-extern t_external_string const k_text_resurrect_heroes;
-
 int const k_movement_per_day = 3000; // of a caravan
 
 DATA(0x00ab8978)
@@ -157,7 +155,9 @@ static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& 
 	return left_type < right_type;
 }
 
-// Not exact: the original stops copying two calls earlier, at find("to_town_released"): it lacks 48 to 108 tuples in front.
+// Open: the original stops copying two calls earlier, at find("to_town_released"). One inline call of 41 to 50 tuples more
+// somewhere in front of it, with 4 to 10 in the function itself, gives the calls of this build and of the Chinese one. It
+// leaves no code and is not in 1.x, so it cannot be named. US 2.2 has the same code as Complete.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -1103,7 +1103,9 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Not exact: the original copies the destructor of the last text for several creatures: 17 to 57 tuples more in here.
+// Open: the original copies the destructor of the last text for several creatures. The function itself costs 17 to 57 tuples
+// more there, by this build and by the Chinese one. Only the argument of m_buy_button->enable is not in 1.x, and it is
+// one expression (its value is an int). Style alone would do it: braces round the single statements of the second half.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

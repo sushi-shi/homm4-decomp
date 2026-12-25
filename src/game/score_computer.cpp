@@ -195,8 +195,8 @@ static void tally_player_armies(t_player& player, t_final_scores& scores, t_map_
 	for (army = armies->begin(); army != armies->end(); army++)
 		tally_army(*army->get(), player, map_size, scores);
 
-	t_town_list*          towns = player.get_towns();
-	t_town_list::iterator town;
+	t_town_list const*          towns = player.get_towns();
+	t_town_list::const_iterator town;
 
 	assert(towns != 0);
 	for (town = towns->begin(); town != towns->end(); town++)
@@ -226,6 +226,9 @@ static void tally_player_armies(t_player& player, t_final_scores& scores, t_map_
 	scores.battle_score += player.get_battle_score();
 }
 
+// Evidence: the score of the towns is one expression, its product stands in a temporary in the game. 2002 has 6 bytes more there, one
+// value that is stored and read again: the count in a variable (the points in one, or the product as a long, give the same). With
+// the compiler of the Chinese edition one product, time_score * percent, still has its operands the other way round (99.71 %).
 VA(0x0081ad30, 0x5b7)
 void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scores)
 {
@@ -271,8 +274,9 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	}
 
 	scores.player_difficulty_percent = k_player_difficulty_percent[map_size][player_difficulty];
-	scores.town_score = scores.town_count * k_points_per_town[map_size];
-	scores.town_score = std::_cpp_min(scores.town_score, k_maximum_town_score);
+	int town_count = scores.town_count;
+
+	scores.town_score = std::_cpp_min(town_count * k_points_per_town[map_size], k_maximum_town_score);
 	scores.army_score = scores.total_army_value * k_points_per_army_value[map_size];
 	scores.army_score = std::_cpp_min(scores.army_score, k_maximum_army_score);
 	scores.quest_score = std::_cpp_min(scores.quests_completed * k_points_per_quest[map_size], k_maximum_quest_score);

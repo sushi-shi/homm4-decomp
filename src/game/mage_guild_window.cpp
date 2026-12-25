@@ -275,17 +275,15 @@ void t_mage_guild_window::create_hero_icons()
 	t_screen_rect   text_rect;
 	t_screen_point  origin;
 	t_screen_point  portrait_origin;
+	t_screen_rect   rect;
 	t_bitmap_layer* layer;
-	int             i;
 
 	layer = m_frame_bitmaps->find("hero_frame");
 	origin = layer->get_rect().top_left();
-
-	t_screen_rect rect = m_frame_bitmaps->find("hero_portrait")->get_rect();
-
+	rect = m_frame_bitmaps->find("hero_portrait")->get_rect();
 	portrait_origin = rect.top_left() - origin;
 	text_rect = m_frame_bitmaps->find("hero_text")->get_rect() - origin;
-	for (i = 0; i < k_hero_window_count; i++)
+	for (int i = 0; i < k_hero_window_count; i++)
 	{
 		rect = m_bitmaps->find(format_string("hero_frame_%i", i + 1))->get_rect();
 		m_hero_windows[i].portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(),
@@ -308,6 +306,7 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 	{{1, 0, 0}, {2, 0, 0}, {3, 0, 0}},
 };
 
+// Evidence: Heroes IV 1.x adds 6 to top and bottom of the name of a spell; Complete still adds a point, now (0, 0).
 VA(0x007628b0, 0xe87)
 void t_mage_guild_window::create_spell_icons()
 {
@@ -371,7 +370,7 @@ void t_mage_guild_window::create_spell_icons()
 		window = new t_bitmap_layer_window(layer, window_rect.top_left(), m_index_window, false);
 		window->set_visible(false);
 		m_spell_backgrounds[page].push_back(window);
-		text_window = new t_text_window(get_font(14), name_rect + rect.top_left(), m_index_window, get_spell_name(spell),
+		text_window = new t_text_window(get_font(14), name_rect + rect.top_left() + t_screen_point(0, 0), m_index_window, get_spell_name(spell),
 		                                t_pixel_24(0, 0, 0), false, false);
 		text_window->set_center_horizontal(true);
 		text_window->set_center_vertical(true);

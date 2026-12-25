@@ -682,10 +682,8 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 	if (charm_power > charm_resistance)
 		get_charmed_creatures(charmed_creatures, creatures, charm_power - charm_resistance, *charm_hero);
 	if (diplomacy_power > diplomacy_resistance)
-	{
 		get_diplomacy_creatures(diplomacy_creatures, creatures, *army, diplomacy_power - diplomacy_resistance,
 		                        *diplomacy_hero);
-	}
 	if (charmed_creatures.empty() && diplomacy_creatures.empty())
 		return;
 	if (player->is_computer())
@@ -701,10 +699,8 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 			for (i = 0; i < k_size; i++)
 			{
 				if (diplomacy_creatures[i].get_number() != 0)
-				{
 					cost += diplomacy_creatures[i].get_creature()->get_traits().cost[k_gold]
 						* diplomacy_creatures[i].get_number();
-				}
 			}
 			cost >>= 1;
 			if (player->ai_get_discretionary_amount(k_gold) > cost)
@@ -1120,7 +1116,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	else
 	{
-		bool summary_only = get<char>(stream) != 0;
+		bool summary_only = get<unsigned char>(stream) != 0;
 
 		if (!(summary_only ? read_summary_from_map(stream) : t_creature_array::read_from_map(stream)))
 			return false;
@@ -1171,7 +1167,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	if (version < 9)
 		m_add_start_creatures = false;
 	else
-		m_add_start_creatures = get<char>(stream) != 0;
+		m_add_start_creatures = get<unsigned char>(stream) != 0;
 	m_trigger_location = m_position;
 	return true;
 }

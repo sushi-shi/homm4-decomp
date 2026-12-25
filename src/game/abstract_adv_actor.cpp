@@ -25,9 +25,9 @@ t_screen_point get_base_point(t_animation const& animation)
 	t_screen_point result = animation.get_base_point();
 
 	if (!animation.x_is_valid())
-		result.x = rect.left + rect.width() / 2;
+		result.x = rect.left + (rect.right - rect.left) / 2;
 	if (!animation.y_is_valid())
-		result.y = rect.top + rect.height() / 2;
+		result.y = rect.top + (rect.bottom - rect.top) / 2;
 	return result;
 }
 
@@ -86,7 +86,7 @@ void t_highlight_subimage::draw_to(int frame_num, t_screen_rect const& rect, t_a
 	t_screen_point        offset = get_offset() - m_base_point;
 	t_screen_rect         clip_rect = rect - offset;
 	t_bitmap_layer const& layer = *m_animation->get_frame(frame_num);
-	t_screen_rect         layer_rect = layer.get_rect();
+	t_screen_rect const&  layer_rect = layer.get_rect();
 
 	if (!intersect(clip_rect, layer_rect))
 		return;
@@ -145,7 +145,9 @@ bool t_highlight_subimage::is_underlay() const
 VA(0x00402b60, 0x3c)
 unsigned long t_highlight_subimage::pick_time_offset() const
 {
-	return rand() % (m_animation->get_frame_count() * m_animation->get_frame_delay());
+	t_animation const& animation = *m_animation;
+
+	return rand() % (animation.get_frame_count() * animation.get_frame_delay());
 }
 
 } // namespace
@@ -581,18 +583,21 @@ void t_abstract_adv_actor::on_model_changed()
 {
 	t_impl const& impl = *m_impl.get_const();
 
-	if (impl.m_flag_color == k_player_gray)
-		return;
+	if (impl.m_flag_color != k_player_gray)
+	{
+		assert(impl.m_flag.get() != 0);
 
-	t_adv_actor_model const& model = get_model();
-	int                      depth = -model.get_footprint_size();
+		t_adv_actor_model const& model = get_model();
+		int                      depth = -model.get_footprint_size();
 
-	m_impl->m_flag.reset(new t_adv_object_flag(impl.m_flag_color, model.get_flag_offset(), depth));
+		m_impl->m_flag.reset(new t_adv_object_flag(impl.m_flag_color, model.get_flag_offset(), depth));
+	}
 }
 
 VA(0x00403fc0, 0x112)
 void t_abstract_adv_actor::set_flag_color(t_player_color color)
 {
+	assert(color >= 0 && color < k_player_color_count);
 	if (color == m_impl.get_const()->m_flag_color)
 		return;
 

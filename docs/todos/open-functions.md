@@ -21,7 +21,6 @@ compiler brings the original, `source` if none does.
 | `0x005f4660` `t_combat_creature::append_handler` | `combat_creature` | source | a destructor that nothing reaches at the end, as if the function had a second exit |
 | `0x0062b470` `t_combat_window::t_combat_window` | `combat_window` | | not examined |
 | `0x0062df10` `place_army` | `combat_window` | source | the constant 0 needs its register before `army[i]`; the debug build has one local with an empty constructor more |
-| `0x006439c0` `t_creature_array_window::t_creature_array_window` | `creature_array_window` | | not examined |
 | `0x006681e0` `t_default_hero_list::get_unused` | `default_heroes` | one | base and index of one address change places |
 | `0x0068d570` `t_dialog_caravan_creation::on_towns_changed` | `dialog_caravan_creation` | | our loop keeps a second pointer for the target of `erase` |
 | `0x0068f1f0` `t_dialog_caravan_creation::update_text_and_creators` | `dialog_caravan_creation` | one | the original costs 17 to 57 tuples more |

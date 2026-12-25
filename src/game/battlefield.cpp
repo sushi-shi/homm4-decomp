@@ -5734,12 +5734,13 @@ bool t_battlefield::gate_is_open() const
 	return m_gate->is_open();
 }
 
-// FLAGGED FOR CLEANUP (accepted for 100%): the braces of the inner loop, as in gate_is_blocked()
-// above. They cost 2 tuples. What is known: in the game open_gate and check_gate_close call this
-// function, in version 1.0 of March and in the debug build, too, so it costs 175 or more. Without
-// the braces it costs 174 and is copied into both. Twelve forms cost enough, from a closing
-// `return;` to a t_map_point_3d, and keep the size and the calls of the debug build. Nothing tells
-// them apart.
+// FLAGGED FOR CLEANUP (accepted for 100%): the braces of the inner loop. They cost 2 tuples. What
+// is known: in the game open_gate and check_gate_close call this function, in version 1.0 of March
+// and in the debug build, too, so it costs 175 or more. Without the braces it costs 174 and is
+// copied into both. Twelve forms cost enough, from a closing `return;` to a t_map_point_3d, and
+// keep the size and the calls of the debug build. Nothing tells them apart. The braces are not the
+// writer's habit: those of gate_is_blocked() stand round an `if`, and round the one simple
+// statement of a loop in initialize() the game cannot have had any.
 VA(0x00577b00, 0x9b)
 void t_battlefield::mark_gate(bool is_open)
 {

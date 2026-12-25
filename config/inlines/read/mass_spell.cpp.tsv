@@ -14,7 +14,7 @@ name	hash	note
 -::t_mass_spell_factory::create(t_battlefield &, t_spell) const	323ff204fa3f	read beside 2002, no difference
 -::t_mass_spell_factory::t_mass_spell_factory(t_spell)	b1e7dddef74f	read, nothing lost
 -::t_mass_spell_register::t_mass_spell_register(const t_spell_pair *, int)	108e7da93cdb	read beside 2002, no difference
--::t_spell_affects_all::ai_weight(const t_combat_creature &) const	4ccecf6c6931	2002 multiplies with the chance only if (is_curse(m_spell)); the game has no test
+-::t_spell_affects_all::ai_weight(const t_combat_creature &) const	4ccecf6c6931	compiled with if (is_curse(m_spell)) in front of the line with the chance: equal; Complete asks for every spell
 -::t_spell_affects_all::get_cancel_weight(const t_combat_creature &) const	8285b52affeb	read beside 2002, no difference
 -::t_spell_affects_all::t_spell_affects_all(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
 -::t_spell_divine_protection::ai_weight(const t_combat_creature &) const	e0d974215032	read beside 2002, no difference

@@ -9,8 +9,6 @@ compiler brings the original, `source` if none does.
 
 | Function | Unit | Decision | What is left |
 | --- | --- | --- | --- |
-| `0x004a48d0` `t_adventure_frame::~t_adventure_frame` | `adventure_frame` | one | one register: ECX for the address of a member, ours takes EAX |
-| `0x004c4a50` `t_adventure_frame::evaluate_victory_condition` | `adventure_frame` | source | one place in the frame |
 
 ## How a row is closed
 

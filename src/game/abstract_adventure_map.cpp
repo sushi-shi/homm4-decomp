@@ -17,13 +17,6 @@
 #include "transitions.h"
 #include "va.h"
 
-// What a new ground changes.
-struct t_abstract_adventure_map::t_apply_height_map_result
-{
-	t_vector_set<t_map_point_2d> points;         // the corners that have another height or another light now
-	std::map<int, int>           height_changes; // of the objects, by their number
-};
-
 DATA(0x00a8d7b0)
 static t_external_string const k_default_map_name("default_map_name.misc");
 

@@ -285,15 +285,15 @@ static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{ { 0, 0 }, { 2, 0 }, { 0, 1 }, { 2, 1 }, { 0, 1 }, { 2, 2 }, { 1, 2 } }
 };
 
-// Evidence: exact with SP5 only. 2002 uses row and column again in the loop, declares offset before it, has an unused
-// portrait_rect.top_left() and calls m_ring->get_width(); all of that together makes neither compiler agree.
+// Evidence: not exact. With m_ring->get_screen_rect().width() at the end, and offset, row and column declared in the loops,
+// SP5 makes the exact code; but 2002 calls get_width() and has the other three as they stand here.
 VA(0x006439c0, 0xf78)
 t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_creature_array* army, t_layout layout,
                                                  int transfer_cost, t_window* parent, t_adventure_frame* frame,
                                                  bool accepts_others, bool allow_drags)
 	: t_window(t_screen_rect(point.x, point.y, point.x, point.y), k_invisible, parent), m_army(army)
 {
-	m_rings = g_creature_rings.get(0);
+	m_rings = g_creature_rings.get();
 	m_transfer_cost = transfer_cost;
 	m_in_divide_mode = false;
 	m_selected_slot = -1;
@@ -309,10 +309,12 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	t_bitmap_layer const* rings[k_ring_rows][k_ring_columns];
 	t_bitmap_layer const* highlights[k_ring_rows][k_ring_columns];
 	t_bitmap_layer const* disabled[k_ring_rows][k_ring_columns];
+	int                   row;
+	int                   column;
 
-	for (int row = 0; row < k_ring_rows; row++)
+	for (row = 0; row < k_ring_rows; row++)
 	{
-		for (int column = 0; column < k_ring_columns; column++)
+		for (column = 0; column < k_ring_columns; column++)
 		{
 			name = k_ring_names[row][column];
 			rings[row][column] = m_rings->find(name);
@@ -325,6 +327,8 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	}
 
 	t_screen_rect         portrait_rect = m_rings->find("portrait")->get_rect();
+	t_screen_point        portrait_origin = portrait_rect.top_left(); // Dead in retail (never read)
+	t_screen_point        offset;
 	t_bitmap_layer const* inset = m_rings->find("inset");
 	t_bitmap_layer const* inset_text = m_rings->find("inset_text");
 	t_bitmap_layer const* mana_bar = m_rings->find("mana_bar");
@@ -340,41 +344,41 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	position.y = 0;
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
+		row = k_ring_places[layout][i].row;
+		column = k_ring_places[layout][i].column;
+
 		t_creature_windows&   window = m_windows[i];
-		int                   ring_row = k_ring_places[layout][i].row;
-		int                   ring_column = k_ring_places[layout][i].column;
-		t_bitmap_layer const* ring = rings[ring_row][ring_column];
+		t_bitmap_layer const* ring = rings[row][column];
 		t_window*             target;
 
-		t_screen_point offset = -ring->get_rect().top_left();
-
+		offset = -ring->get_rect().top_left();
 		target = new t_drop_target(portrait_rect + position + offset, this, i);
 
 		window.m_portrait =
 			new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), target, true);
 		window.m_ring = new t_bitmap_layer_window(ring, position + offset, this, true);
 		window.m_highlight =
-			new t_bitmap_layer_window(highlights[ring_row][ring_column], position + offset, this, true);
+			new t_bitmap_layer_window(highlights[row][column], position + offset, this, true);
 		window.m_highlight->set_visible(false);
 		window.m_disabled =
-			new t_bitmap_layer_window(disabled[ring_row][ring_column], position + offset, this, true);
+			new t_bitmap_layer_window(disabled[row][column], position + offset, this, true);
 		window.m_disabled->set_visible(false);
 		window.m_inset = new t_bitmap_layer_window(inset, position + offset, this, true);
 		window.m_inset->set_visible(false);
 		window.m_number =
 			new t_text_window(font, text_rect, window.m_inset, "", t_pixel_24(0, 0, 0), false, false);
-		window.m_number->set_justification(k_justify_center);
+		window.m_number->set_center_horizontal(true);
 		window.m_number->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		window.m_mana.create(mana_bar, mana_bar_border, -inset_origin, window.m_inset);
 		window.m_health.create(health_bar, health_bar_border, -inset_origin, window.m_inset);
 		window.m_transfer_charge = 0;
 		if (layout != k_layout_columns)
 			position.x += ring->get_width();
-		else if (ring_row == 0)
+		else if (row == 0)
 			position.y += ring->get_rect().height();
 		else
 		{
-			position.x += m_windows[i - 1].m_ring->get_screen_rect().width();
+			position.x += m_windows[i - 1].m_ring->get_width();
 			position.y -= rings[0][0]->get_rect().height();
 		}
 	}

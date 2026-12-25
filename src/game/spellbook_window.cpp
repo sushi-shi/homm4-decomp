@@ -1135,6 +1135,8 @@ t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point point, t_abs
 	m_spell = k_spell_none;
 }
 
+// Retail bug: the same spell of an artifact counts as the same. So the page and its button can stay with the hero's own
+// spell when that of an artifact is chosen, and the other way round.
 VA(0x00870ba0, 0xcb2)
 void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 {

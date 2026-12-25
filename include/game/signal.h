@@ -13,7 +13,7 @@ public:
 	void set();
 	bool wait();
 	bool wait(int milliseconds);
-	bool wait_for_message(int milliseconds); // not in Complete, no source yet
+	bool wait_for_message(int milliseconds);
 
 private:
 	struct t_data;

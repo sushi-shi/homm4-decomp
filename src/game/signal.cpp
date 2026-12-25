@@ -45,3 +45,21 @@ bool t_signal::wait(int milliseconds)
 
 	return result == WAIT_OBJECT_0;
 }
+
+// Dead in retail (never called): false as well if a message of Windows comes first.
+//
+// Evidence: length and calls are those of the debug build, and in both programs the imports of
+// PeekMessage and MsgWaitForMultipleObjects are loaded in front of those of windows_game.cpp, as
+// this order of the two gives. Which constant the first return has and that the message stays in
+// the queue is a conclusion.
+bool t_signal::wait_for_message(int milliseconds)
+{
+	MSG message;
+
+	if (PeekMessage(&message, 0, 0, 0, PM_NOREMOVE))
+		return false;
+
+	DWORD result = MsgWaitForMultipleObjects(1, &m_data->m_event, FALSE, milliseconds, QS_ALLINPUT);
+
+	return result == WAIT_OBJECT_0;
+}

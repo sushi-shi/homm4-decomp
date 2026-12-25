@@ -582,13 +582,17 @@ of a template, first ask where its members are defined.
 
 `homm4 order` and `homm4 data` compare it, once all units are compiled. What was behind the findings, in the order of their number:
 
-- **Type information** (`??_R0` to `??_R4`). The classes that one function needs are written in the order of a hash of
-  addresses in the compiler's memory. Such a group can turn with any edit above it, so it says nothing about the source. To
-  tell, compile the unit with some unused declarations in front, as an experiment only: pairs that turn are no finding,
-  pairs that never turn are one. Of the 61 units with wrong pairs, 37 had only pairs that turn. The attribute of `??_R3` turns with
-  it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5 ("ambiguous") and the others get 1.
-- **The destructors seen from a second base** (`??_E...@@W7AEPAXI@Z`, "thunk" in the output) turn in the same way: with 1, 7 and
-  40 unused declarations in front others were out of order each time, in all four units that were tried.
+- **Type information** (`??_R0` to `??_R4`) **and thunks** follow the addresses of the classes in the first pass's memory. At the end
+  of a unit the compiler walks the classes with virtual functions by `(address >> 2) & 0xfff`, upwards. The thunks stand in this order.
+  The symbols of the type information are created in it, too, and what one function needs is written with the last created first. This
+  held for all 1,155 neighbours in the type information of 369 units and for 1,030 neighbours among the thunks.
+  A class gets its address where it is first named, also by a forward declaration; a base in a template's list of bases comes after the
+  derived class. Everything stored before moves it: each name and its length, each path of a header, also those that INCLUDE makes the
+  compiler try in vain. The table has 16 KB, so two classes that are made more than some KB apart stand in either order. They say
+  nothing about the source: of the pairs further apart half are right. Of those closer than 1 KB 101 of 116 are, and a wrong one says
+  that the original named the two classes the other way round, unless a multiple of 16 KB lies between them.
+  The attribute of `??_R3` turns with it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5
+  ("ambiguous") and the others get 1.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
   one was a mistake: a string of a debug function whose text we had guessed.
 - **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In

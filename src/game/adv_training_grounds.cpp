@@ -15,7 +15,7 @@ namespace
 	int const k_bonus = 3;
 
 	DATA(0x00a97f60)
-	t_object_registration<t_adv_training_grounds> k_registration(k_adv_object_training_grounds);
+	t_object_registration<t_adv_training_grounds> const k_registration(k_adv_object_training_grounds);
 }
 
 VA(0x00474420, 0x157)

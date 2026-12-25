@@ -308,7 +308,7 @@ void t_adv_dwelling::process_new_day()
 namespace
 {
 	DATA(0x00a8ef80)
-	t_external_string k_text_no_room("no_room.dwelling");
+	t_external_string const k_text_no_room("no_room.dwelling");
 }
 
 VA(0x0043cf10, 0x987)

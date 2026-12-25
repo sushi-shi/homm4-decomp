@@ -29,7 +29,7 @@ namespace
 	int const k_charge_rates[] = { 35, 50, 65, 80, 100 };
 
 	DATA(0x00abe5a4)
-	t_object_registration<t_mana_source> k_registration(k_adv_object_mana_recharger);
+	t_object_registration<t_mana_source> const k_registration(k_adv_object_mana_recharger);
 }
 
 extern t_bitmap_group_cache    k_stat_icons_82;

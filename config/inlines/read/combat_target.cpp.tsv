@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_target::get_object() const	c778d6d3449f	h4-inline	read beside 2002, nothing lost
+t_combat_target::read(std::streambuf &, t_battlefield &)	cfa9ec7a1f72	h4-inline	read beside 2002, nothing lost
+t_combat_target::t_combat_target(t_abstract_combat_object *)	c1451869b097	h4-inline	read beside 2002, nothing lost
+t_combat_target::t_combat_target(t_combat_creature *)	ea801f2f2931	h4-inline	read beside 2002, nothing lost
+t_combat_target::write(std::streambuf &) const	512c1bb52d56	h4-inline	read beside 2002, nothing lost
+t_combat_target::~t_combat_target()	b4f911769096	h4-inline	read beside 2002, nothing lost

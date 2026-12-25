@@ -24,7 +24,7 @@ namespace
 	int const k_days_in_week = 7;
 
 	DATA(0x00a97f90)
-	t_object_registration<t_adv_windmill> k_registration(k_adv_object_windmill);
+	t_object_registration<t_adv_windmill> const k_registration(k_adv_object_windmill);
 
 	inline int to_base_save_format_version(int version)
 	{

@@ -14,7 +14,7 @@ namespace
 	int const k_bonus = 3;
 
 	DATA(0x00a97e88)
-	t_object_registration<t_adv_sacred_fountain> k_registration(k_adv_object_sacred_grove);
+	t_object_registration<t_adv_sacred_fountain> const k_registration(k_adv_object_sacred_grove);
 }
 
 VA(0x00468790, 0x157)

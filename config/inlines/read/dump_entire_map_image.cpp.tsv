@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_entire_map_bitmap_creater::create_back_buffer(const t_screen_point &)	d6c18638be69	h4-inline	read beside 2002, nothing lost
+-::t_entire_map_bitmap_creater::on_rects_dirtied(const std::vector<t_screen_rect> &)	022620429f40	h4-inline	read beside 2002, nothing lost
+-::t_entire_map_bitmap_creater::operator()(const t_abstract_adventure_map &, int)	7aff74c15bdb	h4-inline	read beside 2002, nothing lost
+-::write_bitmap(const t_abstract_bitmap<unsigned short> &)	146c903e0d3a	h4-inline	read beside 2002, nothing lost
+-::write_bitmap(std::streambuf &, const t_abstract_bitmap<unsigned short> &)	cf6519d9afca	h4-inline	read beside 2002, nothing lost
+dump_entire_map_image(const t_abstract_adventure_map &, int)	6e1438c138ca	h4-inline	read beside 2002, nothing lost

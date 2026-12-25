@@ -1089,7 +1089,7 @@ void t_army::take_events(t_events& events)
 	m_triggerable_events.swap(events.m_triggerable_events);
 }
 
-// The radius that a map gives does not count: an army with k_patrol_radius gets 3, and 1 if guards do not move.
+// The radius that a map gives does not count for an army that guards: it gets 3, and 1 if guards do not move.
 VA(0x00523a30, 0x525)
 bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {

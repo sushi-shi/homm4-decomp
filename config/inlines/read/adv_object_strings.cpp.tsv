@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_adv_object_strings::get_string(const t_qualified_adv_object_type &, std::string) const	03d3cfcf252f	h4-inline	read beside 2002, nothing lost
+-::t_adv_object_strings::t_adv_object_strings()	39218ce526b7	h4-inline	read beside 2002, nothing lost
+-::t_major_type_strings::add(const std::string &, const std::string &, const std::string &, const std::string &)	833a947d06bc	h4-inline	read beside 2002, nothing lost
+-::t_major_type_strings::get_string(const t_qualified_adv_object_type &, std::string) const	b6039a7924be	h4-inline	read beside 2002, nothing lost
+-::t_major_type_strings::t_major_type_strings(t_adv_object_type)	f3389aff9d52	h4-inline	read beside 2002, nothing lost
+-::t_minor_type_strings::add(const std::string &, const std::string &, const std::string &)	7787216dc665	h4-inline	read beside 2002, nothing lost
+-::t_minor_type_strings::get_string(const t_qualified_adv_object_type &, std::string) const	fe687adcc809	h4-inline	read beside 2002, nothing lost
+-::t_minor_type_strings::t_minor_type_strings(const t_adv_object_type_properties &, int)	2abad7f73c0f	h4-inline	read beside 2002, nothing lost
+get_name(const t_qualified_adv_object_type &)	278d701c3237	h4-inline	read beside 2002, nothing lost
+get_string(const t_qualified_adv_object_type &, std::string)	59f2a51cd2a0	h4-inline	read beside 2002, nothing lost

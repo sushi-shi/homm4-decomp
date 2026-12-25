@@ -138,9 +138,9 @@ static t_external_string const k_hotkeys_marketplace("marketplace.hot_keys");
 namespace
 {
 	DATA(0x00ad08b0)
-	t_counted_ptr<t_dialog_cheat> g_cheat_dialog;
+	t_counted_ptr<t_dialog_cheat> g_cheats_window;
 	DATA(0x00ad08a8)
-	t_sound_cache g_old_music; // that played before the town was opened
+	t_sound_cache g_current_music; // that played before the town was opened
 
 	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
 	int const    k_highlight_brightness = 384;   // in parts of 256
@@ -155,7 +155,7 @@ namespace
 			t_sound_cache("town.chaos"), t_sound_cache("town.nature"), t_sound_cache("town.might"),
 		};
 
-		g_old_music = get_music_playing();
+		g_current_music = get_music_playing();
 		assert(type >= 0 && type < k_town_type_count);
 		play_music(k_music[type]);
 	}
@@ -669,11 +669,11 @@ t_town_window::~t_town_window()
 {
 	get_network_manager()->remove_message_processor(this);
 	delete m_animator;
-	if (g_cheat_dialog != 0)
+	if (g_cheats_window != 0)
 	{
-		if (g_cheat_dialog->is_open())
-			g_cheat_dialog->close(true);
-		g_cheat_dialog = 0;
+		if (g_cheats_window->is_open())
+			g_cheats_window->close(true);
+		g_cheats_window = 0;
 	}
 }
 
@@ -2104,9 +2104,9 @@ VA(0x008b8630, 0x47)
 void t_town_window::on_close()
 {
 	stop_listening();
-	if (g_cheat_dialog && g_cheat_dialog->is_open())
-		g_cheat_dialog->close(true);
-	g_cheat_dialog = 0;
+	if (g_cheats_window && g_cheats_window->is_open())
+		g_cheats_window->close(true);
+	g_cheats_window = 0;
 }
 
 VA(0x008b8680, 0x11f)
@@ -2709,12 +2709,12 @@ bool t_town_window::key_down(t_key_event event)
 	}
 	if (event.check_key_event(k_key_tab, 0))
 	{
-		if (g_cheat_dialog != 0 && g_cheat_dialog->is_open())
-			g_cheat_dialog->close(true);
+		if (g_cheats_window != 0 && g_cheats_window->is_open())
+			g_cheats_window->close(true);
 		if (!m_frame->get_map()->is_network())
 		{
-			g_cheat_dialog = 0;
-			g_cheat_dialog = new t_dialog_cheat(this, m_frame->get_map());
+			g_cheats_window = 0;
+			g_cheats_window = new t_dialog_cheat(this, m_frame->get_map());
 		}
 		return true;
 	}

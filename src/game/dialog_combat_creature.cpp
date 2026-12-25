@@ -27,6 +27,7 @@
 #include "keyword_replacer.h"
 #include "luck_icon_window.h"
 #include "morale_icon_window.h"
+#include "portrait_size.h"
 #include "scrollbar.h"
 #include "spell_icon_window.h"
 #include "spell_properties.h"
@@ -86,7 +87,7 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 	t_bitmap_layer*              layer;
 
 	rect = m_bitmaps->find("portrait")->get_rect() - m_origin;
-	portrait = creature->get_portrait(82, false);
+	portrait = creature->get_portrait(k_large_portrait_size, false);
 	new t_bitmap_layer_cache_window(portrait, rect.top_left(), m_background, true);
 	layer = m_bitmaps->find("portrait_ring");
 	new t_bitmap_layer_window(layer, -m_origin, m_background, true);

@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_buffered_window_paint_surface::draw_direct(const t_screen_point &, const t_dib_section<unsigned short> &, const t_screen_rect &)	fd5a74e4ac8a	h4-inline	read beside 2002, nothing lost
+t_buffered_window_paint_surface::t_buffered_window_paint_surface(t_screen_point, IDirectDrawSurface7 *, t_screen_point, const t_screen_rect &, t_shared_ptr<t_dib_section<unsigned short> >)	b4f911769096	h4-inline	read beside 2002, nothing lost
+t_window_paint_surface::copy_buffer()	8c36f8469ebb	h4-inline	read beside 2002, nothing lost
+t_window_paint_surface::get_bitmap()	1a5bb3699e75	h4-inline	read beside 2002, nothing lost
+t_window_paint_surface::t_window_paint_surface(t_screen_point, IDirectDrawSurface7 *, t_screen_point, const t_screen_rect &, t_shared_ptr<t_dib_section<unsigned short> >)	f54a7db4bdcf	h4-inline	read beside 2002, nothing lost

@@ -152,7 +152,7 @@ def references(image: Pe, parts: list[Range]) -> dict[Range, list[list[tuple[int
 def stand_in(library: str, imports: dict[str, str]) -> list[bytes]:
     """The objects of a library, made from ranges of the executable."""
     image, parts = Pe(VIEW), stand_ins()[library]
-    refers, slots, functions = references(image, parts), image.imports(), {function.rva for function in tables.functions()}
+    refers, slots = references(image, parts), image.imports()
     home = {to: part for sites in refers.values() for group in sites for _, _, to in group for part in parts if to in part}
     asked = {to for part, sites in refers.items() for group in sites for _, _, to in group
              if to in home and home[to].object != part.object}

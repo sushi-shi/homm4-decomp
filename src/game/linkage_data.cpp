@@ -81,7 +81,7 @@ t_linkage_data::t_link_alignment t_linkage_data::get_link_alignment(t_adventure_
 
 	case k_link_town:
 		if (pass == 0)
-			return k_link_unknown;
+			return k_link_not_ready;
 
 		t_town* town = map.get_mapped_town(m_town_name);
 

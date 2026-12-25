@@ -129,7 +129,7 @@ public:
 	float                   get_ship_construction_barrier() const;
 	t_material_array const& get_ship_cost() const;
 	int                     get_spell_immunity_levels() const;
-	bool                    consider_alternate_destinations(bool unknown); // while an army moves
+	bool                    consider_alternate_destinations(bool clear_paths); // while an army moves
 	void                    do_neutral_player();
 	void                    do_turn(t_adventure_frame* frame);
 	void                    halt_movement();
@@ -179,7 +179,7 @@ protected:
 	void  count_assets();
 	void  end_turn();
 	void  find_potential_destinations(std::vector<t_adv_map_point>& destinations, int movement, bool keep_values);
-	bool  get_next_army(); // the most valuable that can still move
+	bool  get_next_army(); // the weakest that can still move
 	void  get_point_indices(t_adv_map_point const& point, int& danger_index, int& value_index); // for the two maps
 	float get_product_value(t_town* town, t_town_building building);
 	void  apply_value_of_building_prerequisites(t_town* town, float* values);
@@ -207,7 +207,7 @@ private:
 	int                               m_map_size;
 	t_material_array                  m_ship_cost;
 	int                               m_unknown_38;
-	bool                              m_threat_is_known; // the bounties are counted already
+	bool                              m_bounties_are_counted; // on the map of the danger, in this turn
 	t_creature_array*                 m_army;            // that is moved now
 	t_counted_ptr<t_adventure_object> m_army_object;     // keeps it alive
 	t_ai_army_data_cache*             m_army_data;
@@ -245,7 +245,7 @@ private:
 	float                             m_rough_coverage;
 	bool                              m_has_single_threat;
 	int                               m_spell_immunity_levels;
-	int                               m_ship_value;
+	int                               m_ship_cost_value;
 	bool                              m_town_is_threatened;
 	std::vector<float>                m_value_map; // by get_map_index()
 };
@@ -271,20 +271,22 @@ int get_map_index(t_adventure_map& map, t_adv_map_point const& point);
 std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army); // with the same stacks
 std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array(t_creature_array const& army);
 std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array_minus_hero(t_creature_array const& army); // with the same heroes
-// Gives the best creatures to one of the two armies; true if it can be done. The flag tells if anything has changed.
-bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& changed, bool unknown);
+// Gives the best creatures to one of the two armies; true if anything has changed. is_left_stronger tells that it was
+// the left one. With destroy_empty an army that has no creatures left is destroyed.
+bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& is_left_stronger,
+                     bool destroy_empty);
 // Moves creatures and artifacts into the first army.
 void  reinforce_army(t_adventure_ai const& ai, t_creature_array& army, t_creature_array& other);
 // Hires what the town has.
 void  supplement_army(t_town& town, t_creature_array& army, t_creature_array& other);
 // Whether the army wins against the others one after the other. The value is the part of it that it loses.
 bool  survives_combat_series(t_creature_array* army, std::list<t_creature_array*>* enemies, float& value);
-// What the second army is worth for the town if the first one is there too.
+// What the first army gains if it takes the best creatures of the second one and of those that the town has for hire.
 float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other);
 float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender);
 float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool unknown);
 
 // Asks the other players to pass the computer to this one.
-void request_player(t_adventure_map& map, t_player const* player, bool unknown);
+void request_player(t_adventure_map& map, t_player const* player, bool always);
 
 #endif

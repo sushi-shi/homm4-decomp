@@ -590,7 +590,7 @@ void t_inferno::show_impact(t_map_point_2d position, bool mirrored)
 	{
 		target = position + get_direction_offset(direction) * distance;
 		place_fireball(target, mirrored);
-		direction = (t_direction)((direction + 2) & 7);
+		direction = t_direction((direction + 2) & 7);
 	}
 }
 

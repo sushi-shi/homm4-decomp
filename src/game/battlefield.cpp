@@ -5787,7 +5787,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		return false;
 	if (!read_vertex_map(stream, m_vertices))
 		return false;
-	m_cursor_mode = (t_combat_cursor_mode)get<char>(stream);
+	m_cursor_mode = t_combat_cursor_mode(get<char>(stream));
 	m_data_cache.new_action();
 	m_data_cache.clear_paths();
 	m_is_sea_battle = get<char>(stream) != 0;

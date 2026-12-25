@@ -33,13 +33,17 @@ VA(0x0051edd0, 0x21)
 t_direction get_direction(int angle)
 {
 	assert(angle >= 0);
-	return t_direction((angle * 2 + 45) / 90 & 7);
+	angle *= 2;
+	angle += 45;
+	return t_direction(angle / 90 & 7);
 }
 
 VA(0x0051ee00, 0x6f)
 t_direction get_direction(t_map_point_2d const& start, t_map_point_2d const& end)
 {
-	return get_direction(get_angle(start, end));
+	int angle = get_angle(end - start);
+
+	return get_direction(angle);
 }
 
 VA(0x0051ee70, 0x55)
@@ -55,5 +59,6 @@ int get_map_angle(t_screen_point const& start, t_screen_point const& end)
 	t_screen_point distance = end - start;
 	int            angle = atan2(double(distance.y / 2), double(distance.x)) * -180.0 / k_pi;
 
-	return (405 - angle) % 360;
+	angle = 360 - angle;
+	return (angle + 45) % 360;
 }

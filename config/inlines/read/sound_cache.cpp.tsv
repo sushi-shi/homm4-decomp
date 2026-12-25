@@ -1,0 +1,20 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_mp3::get_extension() const	10fc5ea0a18a	names5	equal to 2002
+-::t_mp3::get_stream() const	cde950f2cf87	names5	equal to 2002
+-::t_mp3::is_mp3() const	11664b9bcd20	names5	equal to 2002
+-::t_mp3::read(std::streambuf &)	ba6d7aab5bb2	names5	equal to 2002
+-::t_mp3::t_mp3(t_counted_ptr<t_abstract_resource_file>, int)	83a8637a38af	names5	equal to 2002
+-::t_mp3_data_stream::read(void *, long)	8ea729a5d80f	names5	equal to 2002
+-::t_mp3_data_stream::t_mp3_data_stream(t_shared_ptr<std::streambuf>, int)	12dbefbaa1ae	names5	equal to 2002
+-::t_sound_cache_data::do_read(std::streambuf &, t_progress_handler *)	ad656afaa441	names5	equal to 2002
+-::t_sound_cache_data::get_prefix() const	509dcf3c111e	names5	equal to 2002
+-::t_sound_cache_data::t_sound_cache_data(const std::string &)	b4f911769096	names5	equal to 2002
+-::t_wave::get_extension() const	c3694ceabe47	names5	equal to 2002
+-::t_wave::get_stream() const	05508ae11e62	names5	equal to 2002
+-::t_wave::is_mp3() const	471923a36e09	names5	equal to 2002
+-::t_wave::read(std::streambuf &)	fa180316f38f	names5	equal to 2002
+-::t_wave::t_wave(t_counted_ptr<t_abstract_resource_file>, int)	dc403f4cf226	names5	equal to 2002
+-::t_wave_disk_stream::read(void *, unsigned long)	81c54085691a	names5	equal to 2002
+-::t_wave_disk_stream::t_wave_disk_stream(t_shared_ptr<std::streambuf>)	da5f7a5e7509	names5	equal to 2002
+t_sound_cache::t_sound_cache(const std::string &)	b4f911769096	names5	equal to 2002

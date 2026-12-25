@@ -24,7 +24,9 @@ static t_bitmap_group_cache const k_bitmaps("dialog.creature_portal");
 
 static int get_discount_price(t_creature_type type, int discount)
 {
-	return ((100 - discount) * get_traits(type).cost[k_gold] + 50) / 100;
+	int cost = get_traits(type).cost[k_gold];
+
+	return (cost * (100 - discount) + 50) / 100;
 }
 
 VA(0x006ad310, 0x4a8)

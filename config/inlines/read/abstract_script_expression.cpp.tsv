@@ -1,0 +1,17 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_expression_type_details::get_factory(t_type)	0a0ae72b69f6	names5	equal to 2002
+-::t_expression_type_details::has_missing_entries(const t_factory **)	1c0bb0916a95	names5	equal to 2002
+-::t_expression_type_details::reconstruct(std::streambuf &, int)	0c8b7d87338f	names5	equal to 2002
+-::t_expression_type_details::reconstruct_from_map(std::streambuf &)	197657d3993d	names5	equal to 2002
+-::t_expression_type_details::reconstruct_from_map(std::streambuf &, int)	0c8b7d87338f	names5	equal to 2002
+-::t_expression_type_details::register_factory(t_type, const t_factory &)	c8932ba4eb62	names5	equal to 2002
+t_abstract_script_boolean_expression::reconstruct(std::streambuf &, int)	a054fefe3d8b	names5	equal to 2002
+t_abstract_script_boolean_expression::reconstruct_from_map(std::streambuf &)	903a1a4dc0d9	names5	equal to 2002
+t_abstract_script_boolean_expression::reconstruct_from_map(std::streambuf &, int)	4620121f4a30	names5	equal to 2002
+t_abstract_script_boolean_expression::register_factory(t_script_boolean_expression_type, const t_factory &)	d57432cf8b78	names5	equal to 2002
+t_abstract_script_numeric_expression::reconstruct(std::streambuf &, int)	a054fefe3d8b	names5	equal to 2002
+t_abstract_script_numeric_expression::reconstruct_from_map(std::streambuf &)	903a1a4dc0d9	names5	equal to 2002
+t_abstract_script_numeric_expression::reconstruct_from_map(std::streambuf &, int)	4620121f4a30	names5	equal to 2002
+t_abstract_script_numeric_expression::register_factory(t_script_numeric_expression_type, const t_factory &)	d57432cf8b78	names5	equal to 2002
+t_script_expression_type_type_traits::get_type(const std::string &)	a3ec46e2bd00	names5	equal to 2002

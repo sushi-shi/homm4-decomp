@@ -80,8 +80,13 @@ t_text_window* t_recruit_dialog::add_text(std::string const& text, std::string c
 	t_screen_rect        rect;
 	t_cached_ptr<t_font> font;
 
-	rect = m_bitmaps->find(name)->get_rect();
-	font = get_font(rect.height() / lines);
+	t_bitmap_layer const* layer = m_bitmaps->find(name);
+
+	rect = layer->get_rect();
+
+	int size = rect.height() / lines;
+
+	font = get_font(size);
 
 	int height = font->get_height();
 
@@ -101,7 +106,9 @@ t_text_window* t_recruit_dialog::add_text(std::string const& text, std::string c
 	t_screen_rect        rect;
 	t_cached_ptr<t_font> font;
 
-	rect = m_bitmaps->find(name)->get_rect();
+	t_bitmap_layer const* layer = m_bitmaps->find(name);
+
+	rect = layer->get_rect();
 	font = get_font(rect.height() / lines);
 
 	t_text_window* window = new t_text_window(font, rect, this, text, t_pixel_24(0, 0, 0), false, false);
@@ -205,8 +212,8 @@ void t_recruit_dialog::cancel_clicked(t_button* button)
 VA(0x007f6fb0, 0x4f5)
 void t_recruit_dialog::create_buttons()
 {
-	t_help_block const& help = get_help_block("creature_purchase");
 	t_screen_rect       rect;
+	t_help_block const& help = get_help_block("creature_purchase");
 	t_button*           button;
 
 	rect = m_bitmaps->find("buy_button")->get_rect();
@@ -224,10 +231,10 @@ void t_recruit_dialog::create_buttons()
 VA(0x007f74b0, 0x11bc)
 void t_recruit_dialog::create_icons()
 {
+	t_screen_point        origin(0, 0);
 	t_help_block const&   help = get_help_block("shared");
 	t_bitmap_layer const* layer;
 	t_window*             window;
-	t_screen_point        origin(0, 0);
 
 	layer = m_bitmaps->find("damage");
 	window = new t_bitmap_layer_window(layer, origin, this, true);

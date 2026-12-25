@@ -23,7 +23,7 @@ same class twice	src/game/script_adjust_luck_or_morale.cpp	*t_adjust_attribute_e
 same class twice	src/game/dialog_combat_results.cpp	-::t_bink_info *	The debug build has both, each in the unnamed namespace of its file: ?bink_info_array@...@@3PAUt_bink_info@1@A.
 same enum twice	include/game/*_actor_model_definition.h	*	The two sets of traits for the template t_actor_model_definition, which reads the same names from each.
 same enum twice	src/game/spell_properties.cpp	*t_spell_column *	The columns of two tables; some have the same title.
-same enum twice	include/game/combat_object_model_base.h	*	The limits of an obstacle. Those in the pictures of the creatures have the same names, but belong to another file format.
+same enum twice	include/game/combat_object_model.h	*	The limits of an obstacle. Those in the pictures of the creatures have the same names, but belong to another file format.
 same enum twice	include/game/dialog_blacksmith.h	*	What the dialog shows and what the object of the map has: four items there, three and a weapon here.
 same enum twice	include/game/kingdom_overview_window.h	*	The rows and columns of skills in two windows, which happen to agree.
 same enum twice	src/game/skeleton_transformer_window.cpp	*::t_layout *	The debug build has a t_layout in each of the two classes: W4t_layout@01@ and W4t_layout@0@.
@@ -118,6 +118,7 @@ device for the inliner	src/game/creature_array_window.cpp	*source_slot*	The call
 bare number:file version	*	*	What a version of a file brought stands in the code behind the comparison; a name could only repeat the number.
 bare number:geometry	*	*	A place or a size on the screen or on the map: the name beside the number says what it measures. The sizes of a whole screen have a detail of their own and are counted.
 true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*	Two functions of the debug build of 2002 have their size only with it, and the third stands beside them.
+true or false as number	src/game/town_window.cpp	*check_garrison_space(m_town, type) == false*	Complete's code needs this form; 2002 cannot tell the two apart.
 said to be unused	*	*[Tt]he * is not used*	A parameter that the function does not read, or an enumerator.
 said to be unused	*/cache_base.*	*unused*	Objects of a cache that nobody holds now.
 said to be unused	src/game/compressed_filter.cpp	*read from the other stream and not used*	What is left over goes back to the stream.
@@ -208,3 +209,5 @@ enum kept as int	src/game/network_combat.cpp	int * = *->get_*	With the enums as 
 bare block	src/game/hero.cpp	{	derandomize destroys the list of unused heroes there, before initialize: 2002 has the call at the same place and no helper.
 bare block	src/game/army.cpp	{	set_owner takes the floating object back there, before on_owner_changed: 2002 has the call at the same place and no helper.
 bare block	src/game/abstract_adventure_map.cpp	{	init destroys each of its two row maps before it goes on: 2002 has the calls in the same order and no helper.
+bare block	src/game/town_window.cpp	{	The first dialog of the caravans is destroyed before the dialog that the player chose opens.
+bare block	src/game/campaign_file_header.cpp	{	The filter writes its rest into the buffer when it is destroyed, and that has to come before copy_buffer.

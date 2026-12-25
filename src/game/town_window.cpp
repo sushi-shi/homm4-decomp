@@ -581,7 +581,7 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	t_progress_handler*         handler;
 	t_bitmap_group_cache const* interface_cache;
 	t_bitmap_layer const*       layer;
-	t_window*                   border; // Evidence: the debug build of 2002 stores the window in a local.
+	t_bitmap_layer_window*      border; // Evidence: the debug build of 2002 stores the window in a local.
 
 	close_active_sounds();
 	m_temporary_army = new t_army;

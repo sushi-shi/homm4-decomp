@@ -86,11 +86,13 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			hero = (*creatures)[i].get_hero();
-			if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit || hero->get_skill(m_skill) >= k_mastery_basic
-			    || !ai_wants_primary_skill(hero, m_skill, army))
+			if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit || hero->get_skill(m_skill) >= k_mastery_basic)
 				continue;
-			hero->learn_skill(t_skill(m_skill, k_mastery_basic));
-			hero->update_class();
+			if (ai_wants_primary_skill(hero, m_skill, army))
+			{
+				hero->learn_skill(t_skill(m_skill, k_mastery_basic));
+				hero->update_class();
+			}
 		}
 		return;
 	}
@@ -154,9 +156,7 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 VA(0x0058ba90, 0x169)
 std::string t_beastmaster_hut::get_balloon_help() const
 {
-	int player = get_map()->get_local_player_number();
-
-	if (!m_visited_players[player])
+	if (!m_visited_players[get_map()->get_local_player_number()])
 		return get_name();
 	return replace_keywords(get_text("name_visited"), m_skill, k_mastery_basic);
 }
@@ -248,22 +248,22 @@ VA(0x0058c130, 0xf0)
 void t_beastmaster_hut::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_stationary_adventure_object::place(map, point);
-	if (m_skill != k_skill_none)
-		return;
-
-	t_skill_set skills = m_allowed_skills & map.get_allowed_skills();
-
-	if (skills.none())
+	if (m_skill == k_skill_none)
 	{
-		skills = m_allowed_skills;
+		t_skill_set skills = m_allowed_skills & map.get_allowed_skills();
+
 		if (skills.none())
 		{
-			skills = map.get_allowed_skills();
+			skills = m_allowed_skills;
 			if (skills.none())
-				skills = get_default_available_skill_set();
+			{
+				skills = map.get_allowed_skills();
+				if (skills.none())
+					skills = get_default_available_skill_set();
+			}
 		}
+		m_skill = select_skill_from_set(skills, m_preferred_skills);
 	}
-	m_skill = select_skill_from_set(skills, m_preferred_skills);
 }
 
 VA(0x0058c220, 0x4e)

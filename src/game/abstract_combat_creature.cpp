@@ -395,7 +395,7 @@ int t_abstract_combat_creature::modify_spell_damage(t_abstract_combat_creature c
 		resistance = get_magic_resistance(spell);
 	if (resistance >= 100)
 		return 0;
-	damage = ((100 - resistance) * damage + 99) / 100;
+	damage = (damage * (100 - resistance) + 99) / 100;
 	if (is_active(k_spell_evil_hour))
 		damage += damage >> 2;
 	return damage;
@@ -456,16 +456,20 @@ void t_abstract_combat_creature::do_update_original_army(t_creature_array** armi
 	{
 		hero->set_wounds(get_wounds());
 		hero->set_spell_points(get_spell_points());
+		assert(m_creature_stack->get_number() == 1);
 	}
-	if (m_number < number)
+	if (m_number >= number)
+		return;
+	if (hero != 0)
 	{
-		if (hero != 0)
-		{
-			hero->set_dead(true);
-			hero->set_wounds(hero->get_hit_points());
-		}
-		else
-			army.remove(number - m_number, m_original_place);
+		hero->set_dead(true);
+		hero->set_wounds(hero->get_hit_points());
+	}
+	else
+	{
+		int losses = number - m_number;
+
+		army.remove(losses, m_original_place);
 	}
 }
 

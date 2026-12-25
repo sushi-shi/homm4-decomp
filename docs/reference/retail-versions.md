@@ -1,0 +1,54 @@
+# Versions of the game
+
+The versions that this project has looked at, and what each of them is good for. The English Complete 3.0 of GOG stays the
+only target; everything else is evidence. The repository contains none of these programs. The three that the tools
+read are pinned in [config/project.toml](../../config/project.toml).
+
+"Compiler" is the build number that most of the game's objects have in the Rich header. 8168 is Visual C++ 6.0 as it was
+released, 8799 the back end of Service Pack 4, 8966 that of Service Pack 5. The dates are those of the link, in UTC.
+
+## Windows
+
+| Version | Size | SHA-256 | Linked | Compiler |
+| --- | ---: | --- | --- | --- |
+| **Complete 3.0, English, GOG** | 6,885,376 | `b7c2f6caeeba640b1c5f1d812b172938bb4dd4ec62e34ec93ad827bd1ffaec87` | 2002-12-24 | 8966 |
+| Complete 3.0, English, another copy of the same link | 7,877,205 | `2eb82f32ab744ad7c272e32a950adcef3f20d8ab27572023f1084fd6519f61f2` | 2002-12-24 | 8966 |
+| 3.0, Traditional Chinese | 6,942,720 | `22fcfd29774a3d307a29b7f591d75e6fb2868106902d5e0c41a322d8619d2c75` | 2003-12-21 | 8168 |
+| 3.0, Polish | | `c0c6bb46...` | 2003-03-19 | 8799 |
+| 2.2, English | 6,819,840 | `1deb844ce08a40373bf35a68cf03ac434062bd4dc5f083326bbdbf8a740370dd` | 2002-10-09 | 8966 |
+| 2.2, Simplified Chinese | | `18e65904...` | 2002-12-16 | 8799 |
+| 2.2, Traditional Chinese | 11,182,080 | `0c3e214e7d8a7098ece65145e352c96c1df325872b86dcb524c9f5679d439c9f` | 2003-09-24 | 8168 |
+| 1.x, Traditional Chinese | 6,078,464 | `e8c0ad0fac9e62bde8764761ec48bce387d0a92f1747eca9c6b79479b1f8d53f` | 2003-01-07 | 9044 |
+| 1.1, Simplified Chinese | 6,168,576 | `749411d9854988cbdf6e4a6d3d9b67fe9bb517cf95c32840e6eb6957bb7f3c18` | 2002-07-04 | 8966 |
+| 1.0, Russian | 6,144,000 | `fc3446f3abdb0f9f79e86440e462f5476c9e8d68b9891348f5316d093d182712` | 2002-03-07 | 8966 |
+
+What they are good for:
+
+- **Complete 3.0, GOG** is what we rebuild. Some of its bytes were changed after the link; `config/retail/post-link-edits.tsv`
+  has them, and `homm4 link-view` takes them back.
+- **The other copy** has the same code and data. The names of homm4-symbols were made for it and fit the GOG copy
+  address by address.
+- **Traditional Chinese 3.0** is the [second target](../matching/second-target.md): Complete's source with small changes of
+  the localizer, compiled by them with another compiler. Of our exact functions, nearly all are exact there too.
+- **Polish 3.0** is a third compile of the same source. A form that gives all three programs is more likely the
+  original one. It also shows that nothing in the code is chance: a function that we cannot match has the same code
+  there, although it came from another machine.
+- **English 2.2**, the last one before Complete, has almost all of its classes and shows which code came with
+  The Winds of War.
+- **1.0 and 1.1** show the game before the expansions. They are close to the branch of the debug build of October 2002, so
+  they tell apart what Complete changed and what we have wrong. `homm4 init --chs-exe` stages 1.1.
+- **The other localized versions** answer single questions, mostly whether a constant is the localizer's.
+
+## The debug build of October 2002
+
+There is no program, only its linker map: linked on 28 October 2002, 07:42:37 UTC, without optimization, with asserts. It
+belongs to the 1.x branch. 38 classes of the English 2.2 are not in it, among them the network code, the Coliseum and the
+passwords, so a function that it lacks is not always new in Complete. Its names, sizes, calls and texts are
+`config/symbols/`, and `homm4 sema shape` and `homm4 debug-map` compare our source with it.
+
+## Mac
+
+Version 2.2.2 of January 2003, one PowerPC program without symbols (PEF, 8,789,817 bytes, SHA-256
+`767959110bb5e3cc79c4fb97194a26fbdafe4174eae4ab581c7d4d8d6700a575`), compiled with CodeWarrior. It keeps the order of statements
+and other things that Visual C++ folds away; the [mac-evidence skill](../../.agents/skills/mac-evidence/SKILL.md) says which.
+It is no target, and no command here reads it.

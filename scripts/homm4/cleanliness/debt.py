@@ -4,12 +4,13 @@
   homm4 debt --sites KIND[:DETAIL]   the places, `file:line  detail  text`; may be given again
   homm4 debt --files                 the files with the most of it
   homm4 debt --against FILE          the table beside one saved with --save FILE
+  homm4 debt --write-readme          the table into docs/todos/reconstruction_debt.md
 
 A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two files because the original
 had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
 detail as well, as in --sites.
 
-    build/debt/UNIT.json (scan.py), the texts, config/retail  -->  this table
+    build/debt/UNIT.json (scan.py), the texts, config/retail  -->  this table, docs/todos/reconstruction_debt.md
 """
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ from homm4.core import tables, tsv
 from homm4.core.project import ROOT
 
 REVIEWS = ROOT / "config/reviews/debt.tsv"
+PAGE = ROOT / "docs/todos/reconstruction_debt.md"
 #: Kind -> what it means. The order is that of the table.
 KINDS = {
     "proven name": "a variable, class or assert of the debug build that no source has under this name",
@@ -36,7 +38,7 @@ KINDS = {
     "bare number": "3 or more, outside of constants, tables and enums",
     "needless cast": "to the type that the value has already, or a step of an enum without enum_add or enum_incr",
     "reinterpret_cast": "that no function or field of Windows or of a library asks for; from void* a static_cast does it",
-    "const_cast": "",
+    "const_cast": "takes `const` off",
     "C cast": "(type)x",
     "placeholder": "a declaration whose name says that its meaning is not known",
     "same class twice": "a class of this name with a body in several files",
@@ -45,10 +47,10 @@ KINDS = {
     "same table twice": "an initializer of four or more elements that stands somewhere else too",
     "same function twice": "a body of twelve or more tokens that stands somewhere else too",
     "declared in a source": "a function or variable of another file, declared outside of its header",
-    "goto": "",
+    "goto": "a jump to a label",
     "bare block": "braces that belong to no statement",
     scan.DEVICE: "a form that costs units of its budget and that nobody writes for its own sake",
-    "assignment in a condition": "",
+    "assignment in a condition": "`if (x = f())`",
     "comma operator": "outside of the head of a for",
     "condition as statement": "c ? f() : g();",
     "compiler expansion": "written out although the compiler writes it",
@@ -306,6 +308,19 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, int], int]:
     return kept, spent
 
 
+def page(sites: dict[str, list], kept: dict[str, int]) -> str:
+    lines = ["<!-- Written by `homm4 debt --write-readme`; do not edit. -->", "# Reconstruction debt", "",
+             "What a reconstruction leaves in the source and its authors would probably not have written, over `src/game` and",
+             "`include/game`. A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two",
+             "files because the original had it so. `homm4 debt --sites KIND` lists the places. What was read and stays has a row with",
+             "the reason in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) and counts as kept. The",
+             "[source cleanup](../cleanup/README.md) says how a place is closed.", "",
+             "|  | Kind | Open | Kept | What it is |", "| --- | --- | ---: | ---: | --- |"]
+    lines += [f"| [{' ' if found else 'x'}] | {kind} | {len(found):,} | {kept[kind]:,} | {KINDS[kind].replace('|', chr(92) + '|')} |"
+              for kind, found in sites.items()]
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 debt", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*")
@@ -314,12 +329,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--errors", action="store_true", help="what clang could not read")
     parser.add_argument("--save", type=Path)
     parser.add_argument("--against", type=Path)
+    parser.add_argument("--write-readme", action="store_true", help=f"write {PAGE.relative_to(ROOT)}")
     args = parser.parse_args(argv)
     if strangers := set(args.unit) - set(scan.units()):
         raise SystemExit(f"[debt] no source of the game: {', '.join(sorted(strangers))}")
     # What stands in two files shows only when both are read, so every unit is; the named ones choose the files.
     sites, errors = measure(list(scan.units()))
     kept, spent = reviewed(sites)
+    if args.write_readme:
+        if args.unit:
+            parser.error("--write-readme counts all units")
+        PAGE.parent.mkdir(parents=True, exist_ok=True)
+        tsv.write_if_changed(PAGE, page(sites, kept).encode())
+        print(f"[debt] {PAGE.relative_to(ROOT)}: {sum(map(len, sites.values()))} places open, {sum(kept.values())} kept")
+        return spent > 0
     if args.unit:
         files = {str(path.relative_to(ROOT)) for name in args.unit for path in (scan.units()[name], ROOT / f"include/game/{name}.h")}
         sites = {kind: [site for site in found if site[1] in files] for kind, found in sites.items()}

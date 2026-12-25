@@ -5427,7 +5427,10 @@ bool t_adventure_map::write_monthly_creatures(std::streambuf& stream) const
 	if (m_respawn_points.size() != 0)
 	{
 		put<unsigned short>(stream, t_respawn_point::get_version());
-		for (std::list<t_respawn_point>::const_iterator i = m_respawn_points.begin(); i != m_respawn_points.end(); i++)
+
+		std::list<t_respawn_point>::const_iterator i;
+
+		for (i = m_respawn_points.begin(); i != m_respawn_points.end(); i++)
 		{
 			if (!i->write(stream))
 				return false;
@@ -5905,7 +5908,7 @@ unsigned int t_adventure_map::get_event_tick() const
 // The game has only the copies in its callers.
 bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
 {
-	for (int color = 0; color < k_max_players; color++)
+	for (t_player_color color = t_player_color(0); color < k_player_color_count; enum_incr(color))
 	{
 		if (!write_string16(stream, m_loss_condition_strings[color]))
 			return false;
@@ -6020,7 +6023,10 @@ bool t_adventure_map::write_caravans(std::streambuf& stream) const
 	if (m_caravans.size() != 0)
 	{
 		put<unsigned short>(stream, t_caravan::get_caravan_version());
-		for (t_caravan_set::const_iterator i = m_caravans.begin(); i != m_caravans.end(); i++)
+
+		t_caravan_set::const_iterator i;
+
+		for (i = m_caravans.begin(); i != m_caravans.end(); i++)
 		{
 			if (!(*i)->write(stream))
 				return false;

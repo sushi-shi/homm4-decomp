@@ -54,17 +54,6 @@ private:
 	std::vector<t_metatile_data> m_metatile_data_vector;
 }; // SIZE(t_impl, 0x28)
 
-inline int t_metatile_map::t_impl::compute_metatile_index(t_level_map_point_2d const& metatile_point) const
-{
-	assert(metatile_point.level >= 0 && metatile_point.level < m_num_levels);
-	assert(metatile_point.row >= 0 && metatile_point.row < m_row_data_vector.size());
-
-	t_row_data const& row_data = m_row_data_vector[metatile_point.row];
-
-	assert(metatile_point.column >= row_data.start && metatile_point.column < row_data.end);
-	return metatile_point.level * m_metatiles_per_level + row_data.offset + metatile_point.column;
-}
-
 namespace
 {
 	// A metatile that covers a tile, or a part of it.
@@ -88,6 +77,17 @@ namespace
 			return left.ordinal > right.ordinal;
 		}
 	};
+}
+
+inline int t_metatile_map::t_impl::compute_metatile_index(t_level_map_point_2d const& metatile_point) const
+{
+	assert(metatile_point.level >= 0 && metatile_point.level < m_num_levels);
+	assert(metatile_point.row >= 0 && metatile_point.row < m_row_data_vector.size());
+
+	t_row_data const& row_data = m_row_data_vector[metatile_point.row];
+
+	assert(metatile_point.column >= row_data.start && metatile_point.column < row_data.end);
+	return metatile_point.level * m_metatiles_per_level + row_data.offset + metatile_point.column;
 }
 
 // Evidence: the debug build has three asserts, two behind get_row_bounds and one behind the loop.

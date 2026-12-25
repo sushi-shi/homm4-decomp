@@ -78,6 +78,10 @@ double t_summon_obstacle::get_cancel_weight(t_combat_creature const& target) con
 static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size);
 
 // On dirt no rock has a weight: then nothing happens, and nothing is paid.
+//
+// Evidence: the local for the type and the return for a total of 0 are those of the debug build.
+// `!total` is chosen, not proven: the debug build has the same code for `total == 0`, but only with
+// `!total` is the game's code exact.
 VA(0x0087a770, 0x48b)
 void t_summon_obstacle::execute(t_combat_creature& caster)
 {
@@ -88,6 +92,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 	t_terrain_type          terrain = get_nearby_terrain(m_battlefield, position, get_footprint_size());
 	t_obstacle_weight       choice;
+	t_obstacle_type         type;
 	int                     i;
 
 	for (i = 0; i < obstacles.size(); i++)
@@ -96,13 +101,14 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 		if (!choice.data->model.can_be_summoned())
 			continue;
 
-		choice.weight = get_weighting(choice.data->model.get_type()).terrain[terrain];
+		type = choice.data->model.get_type();
+		choice.weight = get_weighting(type).terrain[terrain];
 		if (choice.weight <= 0)
 			continue;
 		total += choice.weight;
 		choices.push_back(choice);
 	}
-	if (total == 0)
+	if (!total)
 		return;
 
 	// Retail bug: the roll begins at 0, and an obstacle is taken at 0 too. So the first one of the

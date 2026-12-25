@@ -5,6 +5,8 @@
 // the first number has no name there. The numbers of the shapes come from the radius that
 // 0x0050d100 takes for them, and from the two that generate_ranged asks for. 0 and 1 have neither:
 // no caller asks for them, and 0x0050d100 asserts that nobody does.
+// The order of the functions in both builds says that the members are defined behind the class, that
+// map_point_3d.h is read before it and that the lists of its members have no constructors of their own.
 #ifndef AREA_EFFECT_POINT_H
 #define AREA_EFFECT_POINT_H
 
@@ -12,6 +14,7 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "map_point_2d_list.h"
+#include "map_point_3d.h"
 #include "uncopyable.h"
 
 enum t_area_effect_shape
@@ -36,30 +39,12 @@ public:
 	{
 	}
 
-	void add_creature(t_counted_ptr<t_combat_creature> creature)
-	{
-		m_affected_list.insert(creature);
-	}
-	void add_point(t_map_point_2d const& point)
-	{
-		m_point_list.push_back(point);
-	}
-	t_combat_creature_set const& get_affected_list() const
-	{
-		return m_affected_list;
-	}
-	void set_range_factor(int factor)
-	{
-		m_range_factor = factor;
-	}
-	int get_range_factor() const
-	{
-		return m_range_factor;
-	}
-	t_map_point_2d_list const& get_point_list() const
-	{
-		return m_point_list;
-	}
+	void add_creature(t_counted_ptr<t_combat_creature> creature);
+	void add_point(t_map_point_2d const& point);
+	t_combat_creature_set const& get_affected_list() const;
+	void set_range_factor(int factor);
+	int get_range_factor() const;
+	t_map_point_2d_list const& get_point_list() const;
 
 private:
 	t_map_point_2d_list   m_point_list;
@@ -67,6 +52,36 @@ private:
 	int                   m_unknown_24; // Dead in retail (never read): always 0; neither the debug build nor Complete names it
 	int                   m_range_factor;
 };
+
+inline void t_area_effect_point::add_creature(t_counted_ptr<t_combat_creature> creature)
+{
+	m_affected_list.insert(creature);
+}
+
+inline void t_area_effect_point::add_point(t_map_point_2d const& point)
+{
+	m_point_list.push_back(point);
+}
+
+inline t_combat_creature_set const& t_area_effect_point::get_affected_list() const
+{
+	return m_affected_list;
+}
+
+inline void t_area_effect_point::set_range_factor(int factor)
+{
+	m_range_factor = factor;
+}
+
+inline int t_area_effect_point::get_range_factor() const
+{
+	return m_range_factor;
+}
+
+inline t_map_point_2d_list const& t_area_effect_point::get_point_list() const
+{
+	return m_point_list;
+}
 
 // Retail bug: different range factors were meant to decide first, but the left point is
 // compared with itself. So points that affect the same creatures are equal, whatever

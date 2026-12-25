@@ -403,7 +403,7 @@ public:
 		return m_origin;
 	}
 	t_bink_window& get_bink_window() const;
-	void init_bink(t_game_over_result result, t_window* parent, t_screen_point point, bool with_movie);
+	void init_bink(t_game_over_result result, t_window* parent, t_screen_point point, bool with_first_movie);
 
 private:
 	t_owned_ptr<t_override_input> m_input_handler;
@@ -416,8 +416,8 @@ private:
 struct t_win_lose_movie
 {
 	char const* name;
-	char const* sound_name;
-	bool        unknown;
+	char const* loop_name;
+	bool        loops;
 };
 
 t_bink_window& t_win_lose_window::get_bink_window() const
@@ -481,15 +481,15 @@ static t_win_lose_movie const k_win_lose_movies[] = {
 };
 
 VA(0x004a37c0, 0x58f)
-void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t_screen_point point, bool with_movie)
+void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t_screen_point point, bool with_first_movie)
 {
 	std::string name;
-	std::string sound_name;
+	std::string loop_name;
 
-	if (with_movie)
+	if (with_first_movie)
 		name = k_win_lose_movies[result].name;
-	sound_name = k_win_lose_movies[result].sound_name;
-	m_bink_window = new t_bink_window(point, name, sound_name, parent, 100, k_win_lose_movies[result].unknown, false, 0);
+	loop_name = k_win_lose_movies[result].loop_name;
+	m_bink_window = new t_bink_window(point, name, loop_name, parent, 100, k_win_lose_movies[result].loops, false, 0);
 
 	t_cached_ptr<t_bitmap_group> bitmaps;
 	t_bitmap_layer const*        layer;
@@ -542,7 +542,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	m_keys_scroll = false;
 	m_key_scroll_direction = k_direction_count;
 	m_scroll_direction = k_direction_count;
-	m_scroll_speed = 0;
+	m_border_distance = 0;
 	m_army_window = 0;
 	m_is_replaying = false;
 	m_in_combat = false;
@@ -550,7 +550,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	m_hourglass = k_hourglass.get();
 	m_updates_held = false;
 	m_update_needed = false;
-	m_unknown_1cc.reset();
+	m_is_out_of_game.reset();
 	if (map->is_network())
 	{
 		if (show_cheat_menus())
@@ -805,7 +805,7 @@ void t_adventure_frame::start_network_game(t_counted_ptr<t_adventure_map> map)
 	m_playback->start();
 	m_army_window->set_allow_drags(false);
 	m_is_replaying = true;
-	m_unknown_2c8 = false;
+	m_playback_is_paused = false;
 	show_player_scroll_window();
 	update();
 }
@@ -899,7 +899,7 @@ void t_adventure_frame::retire()
 	}
 
 	t_player& player = m_map->get_current_player();
-	bool      has_opponent = false;
+	bool      has_other_human = false;
 	bool      is_last_local_player = true;
 
 	for (int i = 0; i < m_map->get_player_count(); i++)
@@ -911,11 +911,11 @@ void t_adventure_frame::retire()
 
 		if (other.is_computer() || other.is_eliminated())
 			continue;
-		has_opponent = true;
+		has_other_human = true;
 		if (other.is_local())
 			is_last_local_player = false;
 	}
-	if (!has_opponent)
+	if (!has_other_human)
 	{
 		ok_dialog(k_text_retire_error_one_human);
 		return;
@@ -1055,7 +1055,7 @@ void t_adventure_frame::start_saved_game()
 		m_playback->start();
 		m_army_window->set_allow_drags(false);
 		m_is_replaying = true;
-		m_unknown_2c8 = false;
+		m_playback_is_paused = false;
 		show_player_scroll_window();
 		update();
 	}
@@ -1742,10 +1742,10 @@ void t_adventure_frame::process_arriving_caravans_move_to_garrisons()
 // Puts the creatures into the army beside the town, which is a new one if there is none yet. An army that has no room blocks
 // the other caravans to the town, too.
 static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town* town, int player_number,
-                               t_counted_ptr<t_army>& army, bool can_create_army, bool& is_blocked,
+                               t_counted_ptr<t_army>& army, bool can_create_army, bool& cannot_make_army,
                                std::list<t_counted_ptr<t_army> >& armies)
 {
-	is_blocked = false;
+	cannot_make_army = false;
 	if (army.get() == 0)
 	{
 		t_adv_map_point point;
@@ -1759,7 +1759,7 @@ static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town*
 		}
 		else
 		{
-			is_blocked = true;
+			cannot_make_army = true;
 			return false;
 		}
 	}
@@ -1824,14 +1824,14 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 				continue;
 
 			bool can_create_army;
-			bool no_space;
+			bool cannot_make_army;
 
 			if (town->get_owner_number() == player_number)
 				can_create_army = player.can_create_army();
 			else
 				can_create_army = true;
 
-			if (place_outside_town(*map, (*i).get(), town, player_number, army, can_create_army, no_space, armies))
+			if (place_outside_town(*map, (*i).get(), town, player_number, army, can_create_army, cannot_make_army, armies))
 			{
 				player.remove((*i).get());
 				map->remove_caravan(*i);
@@ -1848,7 +1848,7 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 			else
 			{
 				has_waiting = true;
-				if (no_space)
+				if (cannot_make_army)
 					is_blocked = true;
 				else
 					finished = false;
@@ -2193,7 +2193,7 @@ void t_adventure_frame::do_end_turn(bool is_resumed)
 			m_playback->start();
 			m_army_window->set_allow_drags(false);
 			m_is_replaying = true;
-			m_unknown_2c8 = false;
+			m_playback_is_paused = false;
 			update();
 			return;
 		}
@@ -3271,7 +3271,7 @@ bool t_adventure_frame::attach_replay_adventure_map()
 	m_map = m_replay_map;
 	initialize();
 	m_is_replaying = true;
-	m_unknown_2c8 = false;
+	m_playback_is_paused = false;
 
 	t_screen_rect rect(0, 0, 200, 200);
 	t_pixel_24    color(0, 0, 0);
@@ -3517,7 +3517,7 @@ void t_adventure_frame::pause_playback()
 	if (m_playback != 0)
 	{
 		m_playback->pause();
-		m_unknown_2c8 = true;
+		m_playback_is_paused = true;
 	}
 }
 
@@ -3526,7 +3526,7 @@ void t_adventure_frame::resume_playback()
 	if (m_playback != 0)
 	{
 		m_playback->resume();
-		m_unknown_2c8 = false;
+		m_playback_is_paused = false;
 	}
 }
 
@@ -3861,47 +3861,47 @@ void t_adventure_frame::set_in_combat(bool in_combat)
 }
 
 VA(0x004be060, 0xeb)
-t_direction t_adventure_frame::get_scroll_direction(t_screen_point const& point, int& speed) const
+t_direction t_adventure_frame::get_scroll_direction(t_screen_point const& point, int& border_distance) const
 {
 	int distance;
 
-	speed = point.x;
-	if (speed <= k_scroll_border)
+	border_distance = point.x;
+	if (border_distance <= k_scroll_border)
 	{
 		if (point.y <= k_scroll_border)
 		{
-			if (speed > point.y)
-				speed = point.y;
+			if (border_distance > point.y)
+				border_distance = point.y;
 			return k_direction_northwest;
 		}
 		distance = get_height() - point.y;
-		if (speed > distance)
-			speed = distance;
+		if (border_distance > distance)
+			border_distance = distance;
 		if (distance <= k_scroll_border)
 			return k_direction_southwest;
 		return k_direction_west;
 	}
-	speed = get_width() - point.x;
-	if (speed <= k_scroll_border)
+	border_distance = get_width() - point.x;
+	if (border_distance <= k_scroll_border)
 	{
 		if (point.y <= k_scroll_border)
 		{
-			if (point.y < speed)
-				speed = point.y;
+			if (point.y < border_distance)
+				border_distance = point.y;
 			return k_direction_northeast;
 		}
 		distance = get_height() - point.y;
-		if (speed > distance)
-			speed = distance;
+		if (border_distance > distance)
+			border_distance = distance;
 		if (distance <= k_scroll_border)
 			return k_direction_southeast;
 		return k_direction_east;
 	}
-	speed = point.y;
-	if (speed <= k_scroll_border)
+	border_distance = point.y;
+	if (border_distance <= k_scroll_border)
 		return k_direction_north;
-	speed = get_height() - point.y;
-	if (speed <= k_scroll_border)
+	border_distance = get_height() - point.y;
+	if (border_distance <= k_scroll_border)
 		return k_direction_south;
 	return k_direction_count;
 }
@@ -3913,7 +3913,7 @@ void t_adventure_frame::mouse_move(t_mouse_event const& event)
 		return;
 	if (get_mouse_position(this) != event.point)
 		return;
-	m_scroll_direction = get_scroll_direction(event.point, m_scroll_speed);
+	m_scroll_direction = get_scroll_direction(event.point, m_border_distance);
 	if (m_scroll_direction != k_direction_count)
 	{
 		m_mouse_scrolls = true;
@@ -3940,14 +3940,14 @@ void t_adventure_frame::on_idle()
 		return;
 	}
 
-	int         speed = m_scroll_speed;
+	int         border_distance = m_border_distance;
 	t_direction direction = t_direction(m_key_scroll_direction);
 
 	if (m_mouse_scrolls && !m_keys_scroll)
 	{
 		t_screen_point point = get_mouse_position(this);
 
-		direction = get_scroll_direction(point, speed);
+		direction = get_scroll_direction(point, border_distance);
 		if (!is_point_in_rect(point, get_client_rect()) || direction == k_direction_count)
 		{
 			m_mouse_scrolls = false;
@@ -3967,7 +3967,7 @@ void t_adventure_frame::on_idle()
 		t_map_point_2d offset = get_direction_offset(t_direction((direction + 1) & 7));
 		t_screen_point position = m_map_window->get_view_pos();
 
-		if (speed < 5)
+		if (border_distance < 5)
 			step *= 4;
 		m_map_window->move_view(position + t_screen_point(offset.column * step, offset.row * step));
 		m_key_scroll_direction = get_key_direction();
@@ -4069,7 +4069,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 	{
 		if (m_playback->can_be_paused() && event.check_key_event(' ', 0))
 		{
-			if (m_unknown_2c8)
+			if (m_playback_is_paused)
 				resume_playback();
 			else
 				pause_playback();
@@ -4416,7 +4416,7 @@ void t_adventure_frame::view_world()
 }
 
 DATA(0x009793f8)
-static unsigned long const k_any_computer = 0; // the messages of the connection itself
+static unsigned long const k_no_sender = 0; // the messages of the connection itself
 
 VA(0x004c0920, 0x524)
 bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message)
@@ -4438,7 +4438,7 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	case k_message_player_left:
 	{
 		std::pair<t_message_map::iterator, bool> result =
-		    m_messages.insert(t_message_map::value_type(k_any_computer, t_message_list()));
+		    m_messages.insert(t_message_map::value_type(k_no_sender, t_message_list()));
 
 		result.first->second.push_back(message);
 		return true;
@@ -4471,7 +4471,7 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 		int count = m_map->get_player_count();
 
 		for (int i = 0; i < count; i++)
-			m_unknown_1cc[i] = true;
+			m_is_out_of_game[i] = true;
 	}
 	case k_message_disconnected:
 	case k_message_begin_turn:
@@ -4573,7 +4573,7 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 			{
 				void (t_adventure_frame::*function)() = &t_adventure_frame::process_queued_messages;
 
-				m_unknown_2a0.start(0, bound_handler(*this, function));
+				m_message_callback.start(0, bound_handler(*this, function));
 				return;
 			}
 			break;
@@ -4682,7 +4682,7 @@ void t_adventure_frame::process_queued_messages()
 	t_flag_guard  guard(s_processes_messages);
 	unsigned long player_id;
 
-	process_queued_messages(k_any_computer);
+	process_queued_messages(k_no_sender);
 	do
 	{
 		player_id = m_map->get_current_player().get_network_id();
@@ -4806,7 +4806,7 @@ void t_adventure_frame::net_connection_lost()
 {
 	t_player& current_player = m_map->get_current_player();
 
-	if (m_unknown_1cc[m_map->get_current_player_number()])
+	if (m_is_out_of_game[m_map->get_current_player_number()])
 		return;
 
 	unsigned long player_id = get_network_manager()->get_local_player_id();
@@ -4862,9 +4862,9 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 	{
 		if (players[i]->is_computer() || players[i]->get_network_id() != player_id)
 			continue;
-		if (m_unknown_1cc[i])
+		if (m_is_out_of_game[i])
 			return;
-		m_unknown_1cc[i] = true;
+		m_is_out_of_game[i] = true;
 
 		t_player& current_player = m_map->get_current_player();
 
@@ -5091,7 +5091,7 @@ void t_adventure_frame::net_player_retired(t_network_message* message)
 			other.set_network_player_id(next_player.get_network_id());
 		}
 	}
-	m_unknown_1cc[player_number] = true;
+	m_is_out_of_game[player_number] = true;
 
 	std::string text = replace_keywords(k_text_player_retired_message, "%name", player.get_name(), "%color",
 	                                    get_player_color_name(player.get_color()));
@@ -5105,7 +5105,7 @@ void t_adventure_frame::net_player_eliminated(t_counted_ptr<t_network_message> m
 	int       player_number = get<unsigned char>(*message);
 	t_player& player = m_map->get_player(player_number);
 
-	m_unknown_1cc[player_number] = true;
+	m_is_out_of_game[player_number] = true;
 
 	// Retail bug: the name that the player has in the network is looked up, but the text gets the one of the map.
 	std::string name;
@@ -5288,7 +5288,7 @@ void t_adventure_frame::evaluate_victory_condition()
 
 					put<unsigned char>(*network_message, player_number);
 					get_network_manager()->send(0, network_message, false, true);
-					m_unknown_1cc[player_number] = true;
+					m_is_out_of_game[player_number] = true;
 					if (!player.is_computer())
 					{
 						// Another player at the computer takes the place of this one in the network.
@@ -5480,7 +5480,7 @@ void t_adventure_frame::game_over(t_game_over_result result, int team, bool noti
 		int count = m_map->get_player_count();
 
 		for (int i = 0; i < count; i++)
-			m_unknown_1cc[i] = true;
+			m_is_out_of_game[i] = true;
 		if (m_map->get_current_player().is_local())
 		{
 			t_progress_bar_dialog* dialog = new t_progress_bar_dialog(this, "");

@@ -33,6 +33,9 @@ A cell is 64 pixels wide and 32 high. Places are given in pixels from the middle
 | Sign | -192, 48 | A text |
 | Second town of blue, to the right | entered at 704, 16 and 736, 32 | Without it blue would be out of the game with its first town |
 
+To enter something, click the thing itself and not the cell in front of it, or the army only goes there. An army enters from
+the places in the table, and from no other side.
+
 On the first day red gets 200,000 gold and 100 of every other material. At the start red sees
 everything above the ground; where an army goes away, the land stays known, but what moves there is hidden.
 

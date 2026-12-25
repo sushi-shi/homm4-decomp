@@ -79,6 +79,9 @@ cmake -S . -B build -G Ninja \
 cmake --build build
 ```
 
+Linking comes last and can take some minutes without a word. Wine uses its
+normal folder, `~/.wine`, unless you set `WINEPREFIX`.
+
 On Windows, run this in a Visual C++ 6.0 command prompt with the DirectX SDK
 in front on `INCLUDE` and `LIB`, and leave out the two folders.
 

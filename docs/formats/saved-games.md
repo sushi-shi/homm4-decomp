@@ -143,8 +143,8 @@ the objects that it points to can come for the first time inside it:
 the fifth object    the sixth       the creature around it     the label again: only the number
 ```
 
-The numbers follow the order in which the objects are drawn, so they change when a creature moves. `show` and `compare` call
-the objects by the numbers that the battlefield has given them (`creature #3`, `stationary #458`), which stay.
+The order of the objects changes when a creature moves, and these numbers with it. `show` and `compare` call the objects by
+the numbers that the battlefield has given them (`creature #3`, `stationary #458`), which stay.
 
 A creature of an army has its side and place there, and not its own number; one that was summoned has kind and number.
 

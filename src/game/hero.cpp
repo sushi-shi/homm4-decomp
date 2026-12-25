@@ -69,9 +69,9 @@ static int const k_last_backpack_place = 32000;
 static int const k_maximum_primary_skills = 5;
 
 DATA(0x00abaeb0)
-static t_level_map_point_2d const k_nowhere(-1, -1, -1);
+t_level_map_point_2d const t_hero::k_nobility_town_position_none(-1, -1, -1);
 DATA(0x00abaea0)
-static t_level_map_point_2d const k_not_read(-2, -3, -4); // the town of the hero is known already
+t_level_map_point_2d const t_hero::k_nobility_town_position_not_in_use(-2, -3, -4); // the town of the hero is known already
 
 // For the choice of a skill, while a player at another computer chooses.
 DATA(0x00abae88)
@@ -295,7 +295,7 @@ void t_hero::initialize()
 	m_max_experience_flag = false;
 	m_nobility_town = 0;
 	m_nobility_town_id = 0;
-	m_nobility_town_location = k_not_read;
+	m_nobility_town_location = k_nobility_town_position_not_in_use;
 	m_nobility_priority = 0;
 	m_well_recharge_level = 0;
 	m_wounds = 0;
@@ -1684,7 +1684,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 9)
 	{
 		m_nobility_town_id = 0;
-		m_nobility_town_location = k_nowhere;
+		m_nobility_town_location = k_nobility_town_position_none;
 	}
 	else if (version < 14)
 	{
@@ -1696,7 +1696,7 @@ bool t_hero::read(std::streambuf& stream)
 	else
 	{
 		m_nobility_town_id = read_adventure_global_id(stream);
-		m_nobility_town_location = k_nowhere;
+		m_nobility_town_location = k_nobility_town_position_none;
 	}
 	if (version < 11)
 		m_nobility_priority = 0;
@@ -2785,7 +2785,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 		if (town != 0)
 			town->add_hero_to_nobility_list(this);
 	}
-	else if (!(m_nobility_town_location == k_nowhere))
+	else if (!(m_nobility_town_location == k_nobility_town_position_none))
 	{
 		// Older games have the place of the town.
 		t_level_map_point_2d location = m_nobility_town_location;
@@ -2808,7 +2808,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 	}
 	else
 		clear_nobility_town();
-	m_nobility_town_location = k_not_read;
+	m_nobility_town_location = k_nobility_town_position_not_in_use;
 	m_nobility_town_id = 0;
 	t_stack_with_backpack::read_postplacement(map);
 }
@@ -2826,7 +2826,7 @@ void t_hero::clear_nobility_town()
 VA(0x00732d70, 0x16b)
 void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 {
-	if (!(m_nobility_town_location == k_not_read) || m_nobility_town_id != 0)
+	if (!(m_nobility_town_location == k_nobility_town_position_not_in_use) || m_nobility_town_id != 0)
 		return;
 	if (town->get_owner_number() != army.get_owner_number())
 		return;

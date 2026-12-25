@@ -141,18 +141,19 @@ def count_calls(node: list, calls: Counter) -> None:
 def collected_rows() -> list[Row]:
     """The rows of the other tables, their bodies read by clang."""
     rows = [Row(*(row[name] for name in HEADER)) for path in sorted(TABLES.glob("*.tsv")) if path != GAME for row in tsv.read(path)]
-    lines = ["#include \"precompiled.h\"", "template<class T, class U, class V> struct t_rows {"]
+    lines = ["#include \"precompiled.h\""]                       # a struct for each: a row that clang cannot read spoils only itself
     for at, row in enumerate(rows):
         if row.body != "-":
             lines.append(f"#line {at + 1} \"row\"")
-            head = re.sub(r"[\w:~]+\s*(?=\()", f"row_{at} ", row.signature, count=1)
-            lines.append(f"static {head} {{ {row.body} }}")
-    lines.append("};")
+            head = re.sub(r"((?:\w+::)*operator\s*[^\s(]+|[\w:~]+)\s*(?=\()", f"row_{at} ", row.signature, count=1)
+            lines.append(f"template<class T, class U, class V> struct t_row_{at} {{ static {head} {{ {row.body} }} }};")
     source = ROOT / "build/rows.cpp"
-    found = trees.Trees(source, {"row": "row"}, "\n".join(lines) + "\n").found
+    found = trees.Trees(source, {str(source): "row"}, "\n".join(lines) + "\n").found
     for one in found:
         if match := re.search(r"row_(\d+)$", one["name"]):
             rows[int(match[1])].tree = one["body"]
+    if unread := [row.name for row in rows if row.body != "-" and not row.tree]:
+        print(f"[{len(unread)} rows of the other tables have a body that clang does not read: {' '.join(unread[:12])}]")
     return rows
 
 
@@ -197,7 +198,15 @@ def every_pattern(unit: str, least: float) -> patterns.Patterns:
     """The forms of every row that a call in this unit could put into its caller: a row of another source stands behind a call."""
     source = str(scan.units()[unit].relative_to(ROOT))
     rows = [row for row in database()["rows"] if row.tree and (not row.home.startswith("src/") or row.home.startswith(source + ":"))]
-    return patterns.Patterns([form for row in rows for form in patterns.forms(row, row.tree, row.gives_place(), row.constructs())], least)
+    # `if (x < 1) x = 1;` is not `x = max(x, 1);`, which stores in any case: 700 places of min and max that are none.
+    forms = [form for row in rows for form in patterns.forms(row, row.tree, row.gives_place(), row.constructs())
+             if row.origin == "game" or form.form != "assigned"]
+    return patterns.Patterns(forms, least)
+
+
+@cache
+def macro_names() -> re.Pattern:
+    return re.compile(rf"\b(?:{'|'.join(sorted({re.escape(row.name) for row in database()['rows'] if row.kind == 'macro'}))})\b")
 
 
 # a function against them ----------------------------------------------------------------------------------------------------------
@@ -266,8 +275,11 @@ def hits(unit: str, function: dict, least: float) -> list[Hit]:
     """The rows that could stand in it, without those that it is itself, one for each place and form."""
     found = {}
     whole = patterns.strip_lines(function["body"])
+    text = scan.texts()[ROOT / function["file"]].splitlines()
     for place in every_pattern(unit, least).places(function["body"]):
-        owners = [row for row in place.pattern.owner if row.name != function["name"]]
+        here = "\n".join(text[place.line - 1:place.end])                              # clang shows a macro of the source written out
+        owners = [row for row in place.pattern.owner
+                  if row.name != function["name"] and not (row.kind == "macro" and macro_names().search(here))]
         if len(owners) < len(place.pattern.owner) and len(function["body"]) - 3 <= len(place.pattern.trees):
             continue                                                                # it is that helper, under another class
         if any(patterns.strip_lines(row.tree) == whole for row in owners):          # two helpers with one body

@@ -1229,7 +1229,9 @@ void t_army_dialog_base::biography_click(t_button* button)
 VA(0x00536ed0, 0x212)
 bool t_army_dialog_base::menu_click(int command)
 {
-	if (m_selected_army == 0 || m_selected_slot < 0)
+	if (m_selected_army == 0)
+		return false;
+	if (m_selected_slot < 0)
 		return false;
 	if (m_frame->get_map()->is_network())
 		return false;

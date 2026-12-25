@@ -340,15 +340,9 @@ namespace
 
 	// Draws through a mask of four bits; see draw_adventure_tile for how a column is stretched.
 	//
-	// Evidence: not exact with SP5, exact with RTM. In the right half the original has
-	// nothing in EBX until it loads g_green_16_bit_mask there, in front of the second switch
-	// of do_apply_lighting. Here the light has EBX. Kept out of it, the light only makes
-	// room for mask_shift, then for remainder, then for light_step, so one cause must keep
-	// EBX from all four. The number of symbols in front does not matter, nor does the price
-	// of do_apply_lighting. 23 orders of the four statements at the end of the inner loop
-	// and 75 spellings of the locals, conditions and expressions, each in both halves and in
-	// the right one alone, and 8 of the terms that only the right half has give the same
-	// code or are further away.
+	// Evidence: not exact: in the right half the original has nothing in EBX until it loads
+	// g_green_16_bit_mask there, in front of the second switch of do_apply_lighting. Here the
+	// light has EBX. The compiler of the Chinese edition gives the same code as its program.
 	VA(0x00707a90, 0x18e0)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,

@@ -10,6 +10,7 @@ public:
 	t_dialog_load_game(t_window* parent, bool is_network_game);
 
 	// With the folder and the extension.
+	std::string                get_file_name() const;
 	std::string                get_full_name() const;
 	t_saved_game_header const& get_header() const;
 

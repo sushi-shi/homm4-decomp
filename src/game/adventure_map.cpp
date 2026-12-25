@@ -1709,8 +1709,8 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put_bitset(stream, m_obelisk_completed);
 	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
-		put<int>(stream, m_obelisk_artifact_positions[color].row);
-		put<int>(stream, m_obelisk_artifact_positions[color].column);
+		put<long>(stream, m_obelisk_artifact_positions[color].row);
+		put<long>(stream, m_obelisk_artifact_positions[color].column);
 		put<char>(stream, m_obelisk_artifact_positions[color].level);
 	}
 	put(stream, m_turn_duration);
@@ -1722,10 +1722,9 @@ bool t_adventure_map::write_defeated_heroes(std::streambuf& stream) const
 {
 	put<short>(stream, m_defeated_heroes.size());
 
-	std::vector<t_counted_ptr<t_hero> >::const_iterator i;
+	std::vector<t_counted_ptr<t_hero> >::const_iterator i = m_defeated_heroes.begin();
 	std::vector<t_counted_ptr<t_hero> >::const_iterator end = m_defeated_heroes.end();
 
-	i = m_defeated_heroes.begin();
 	while (i != end)
 	{
 		if (!(*i++)->write(stream))

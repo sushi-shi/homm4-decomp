@@ -242,7 +242,7 @@ void t_abstract_stationary_adv_object::draw_to(unsigned long time, t_abstract_bi
 VA(0x00412540, 0x7)
 t_footprint const& t_abstract_stationary_adv_object::get_footprint() const
 {
-	return *m_impl->m_model;
+	return get_model();
 }
 
 t_adv_object_model const& t_abstract_stationary_adv_object::get_model() const
@@ -310,7 +310,9 @@ t_screen_rect t_abstract_stationary_adv_object::get_shadow_rect(unsigned long ti
 VA(0x00412aa0, 0x18)
 int t_abstract_stationary_adv_object::get_subimage_count() const
 {
-	return m_impl->get_subimage_count();
+	t_impl const& impl = *m_impl;
+
+	return impl.m_flag_subimage + (impl.m_flag.get() != 0);
 }
 
 VA(0x00412ac0, 0x33)
@@ -353,7 +355,7 @@ bool t_abstract_stationary_adv_object::hit_test(unsigned long time, t_screen_poi
 VA(0x00412c60, 0x10)
 bool t_abstract_stationary_adv_object::is_decorative() const
 {
-	return m_impl->m_model->get_qualified_type().get() == k_adv_object_decorative;
+	return get_model().get_qualified_type().get() == k_adv_object_decorative;
 }
 
 VA(0x00412c70, 0x74)
@@ -424,6 +426,8 @@ t_abstract_stationary_adv_object& t_abstract_stationary_adv_object::operator=(t_
 VA(0x00412f40, 0xe5)
 void t_abstract_stationary_adv_object::set_flag_color(t_player_color color)
 {
+	// Evidence: places and lengths of both are those of the debug build, the words are ours.
+	assert(color >= 0 && color < k_player_color_count);
 	if (color == m_impl.get_const()->m_flag_color)
 		return;
 
@@ -431,9 +435,13 @@ void t_abstract_stationary_adv_object::set_flag_color(t_player_color color)
 
 	if (impl.m_flag.get() == 0)
 		impl.m_flag = create_flag_subimage(*impl.m_model, color);
-	else if (color != k_player_gray)
-		impl.m_flag->set_color(color);
 	else
-		impl.m_flag.reset();
+	{
+		assert(impl.m_model->has_flag());
+		if (color != k_player_gray)
+			impl.m_flag->set_color(color);
+		else
+			impl.m_flag.reset();
+	}
 	impl.m_flag_color = color;
 }

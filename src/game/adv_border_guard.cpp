@@ -157,7 +157,8 @@ bool t_adv_border_guard::write(std::streambuf& stream) const
 VA(0x0043a100, 0x38)
 bool t_adv_border_guard::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	get<int>(stream);
+	int unused = get<int>(stream);
+
 	return true;
 }
 

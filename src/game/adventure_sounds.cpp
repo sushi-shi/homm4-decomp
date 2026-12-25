@@ -21,6 +21,13 @@ namespace
 	int const k_sound_range = 12; // in cells
 	int const k_minimized_volume = -9990;
 
+	// Evidence: in the debug build the members of this vector stand in front of those of the vectors
+	// in the classes below, while the initializer of active_sounds stands behind the names of the
+	// sounds. So a declaration here needs the complete class. That it is the type of the iterator is
+	// chosen, not proven.
+	typedef std::vector<t_counted_ptr<t_managed_sound> > t_managed_sound_list;
+	typedef t_managed_sound_list::iterator               t_managed_sound_iterator;
+
 	// The sounds of a major subtype: its own and those of its minor subtypes.
 	class t_major_type_sounds
 	{
@@ -81,8 +88,6 @@ namespace
 		"dialogue.treasure_chest",   "dialogue.university",    "dialogue.view_world",     "miscellaneous.button",
 		"combat.start",              "cyclops.melee"
 	};
-
-	typedef std::vector<t_counted_ptr<t_managed_sound> > t_managed_sound_list;
 
 	DATA(0x00a996a0)
 	t_managed_sound_list active_sounds;
@@ -319,7 +324,7 @@ void handle_adventure_sound_minimization(bool minimized)
 		music = get_music_playing();
 		stop_music();
 	}
-	for (t_managed_sound_list::iterator i = active_sounds.begin(); i != active_sounds.end(); ++i)
+	for (t_managed_sound_iterator i = active_sounds.begin(); i != active_sounds.end(); ++i)
 	{
 		t_managed_sound* sound = *i;
 
@@ -336,7 +341,7 @@ void handle_adventure_sound_minimization(bool minimized)
 VA(0x00503470, 0x8e)
 void stop_owner_sound(t_adventure_object const* object)
 {
-	for (t_managed_sound_list::iterator i = active_sounds.begin(); i != active_sounds.end(); ++i)
+	for (t_managed_sound_iterator i = active_sounds.begin(); i != active_sounds.end(); ++i)
 	{
 		t_managed_sound* sound = *i;
 
@@ -349,7 +354,7 @@ VA(0x00503500, 0x278)
 t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& owner, t_cached_ptr<t_sound> sound,
                                                     t_level_map_point_2d const& position, int volume, bool fade_in)
 {
-	for (t_managed_sound_list::iterator i = active_sounds.begin(); i != active_sounds.end(); ++i)
+	for (t_managed_sound_iterator i = active_sounds.begin(); i != active_sounds.end(); ++i)
 	{
 		t_managed_sound* active_sound = *i;
 
@@ -404,7 +409,7 @@ void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map
 {
 	play_sounds_for_nearby_adventure_objects(point, map);
 
-	t_managed_sound_list::iterator i = active_sounds.begin();
+	t_managed_sound_iterator i = active_sounds.begin();
 
 	while (i != active_sounds.end())
 	{
@@ -429,7 +434,7 @@ void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map
 VA(0x00503bd0, 0x10d)
 void close_active_sounds()
 {
-	t_managed_sound_list::iterator i = active_sounds.begin();
+	t_managed_sound_iterator i = active_sounds.begin();
 
 	while (i != active_sounds.end())
 	{

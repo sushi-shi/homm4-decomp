@@ -13,6 +13,7 @@
 
 #include "adventure_enemy_marker.h"
 #include "adventure_path.h"
+#include "ai_town_data_cache.h"
 #include "counted_ptr.h"
 #include "danger_map.h"
 #include "handler.h"

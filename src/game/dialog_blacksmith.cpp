@@ -24,6 +24,7 @@
 #include "portrait_size.h"
 #include "standard_fonts.h"
 #include "text_window.h"
+#include "town.h"
 #include "town_type.h"
 
 #include "va.h"

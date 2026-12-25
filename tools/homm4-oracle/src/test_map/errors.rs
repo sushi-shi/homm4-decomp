@@ -49,6 +49,7 @@ const SPRING: Picture = ("Mana Rechargers.magic spring", [(40, "mana_recharger")
 /// Entered from the row behind.
 const PORTAL: Picture = ("movement modifiers.Teleporters.In.Green", [(90, "teleporter_entrance"), (0, "1"), NONE]);
 const EXIT: Picture = ("movement modifiers.Teleporters.Out.Green", [(91, "teleporter_exit"), (0, "1"), NONE]);
+const FOUNTAIN: Picture = ("power ups.Fountain of Strength", [(31, "fountain"), (0, "fountain_of_strength"), NONE]);
 const TRIGGER: Picture = ("Editor.Event Trigger", [(25, "event_trigger"), NONE, NONE]);
 /// 2 x 2 cells, of which those of the second column are free.
 const WINDMILL: Picture = ("mine.Weekly.windmill", [(103, "windmill"), NONE, NONE]);
@@ -395,7 +396,7 @@ const OCCULTIST: &[(&str, &str)] = &[("death", "expert"), ("black", "expert"), (
 /// The game takes spells against all only when more groups of the enemy are hit than own ones.
 const FIVE: &[(&str, i16)] = &[("squire", 24); 5];
 
-static SCENES: [Scene; 20] = [
+static SCENES: [Scene; 23] = [
     Scene {
         name: "Life Magic",
         about: "Visit the box beside the first army, then the other box with the second army.",
@@ -760,6 +761,61 @@ static SCENES: [Scene; 20] = [
             },
             FAR,
             troop((34, 34), BLUE, &[], &[("orc", 60), ("bandit", 60)]),
+        ],
+        ..Scene::PLAIN
+    },
+    Scene {
+        name: "Fountain",
+        about: "Quick combat. Visit the fountain, win against both groups, and look at the damage of the hero.",
+        things: &[
+            NEAR,
+            FAR,
+            troop(
+                (34, 34),
+                RED,
+                &[hero("Fighter", &[("toughness", "advanced"), ("combat", "advanced")], &[])],
+                &[("crusader", 40)],
+            ),
+            Thing::Plain { at: (33, 36), picture: FOUNTAIN },
+            troop((37, 36), NOBODY, &[], &[("peasant", 10)]),
+            troop((37, 41), NOBODY, &[], &[("peasant", 10)]),
+        ],
+        ..Scene::PLAIN
+    },
+    Scene {
+        name: "Retribution",
+        about: "Quick combat. A hero alone, who knows only Retribution, against three groups of 100 peasants.",
+        things: &[
+            NEAR,
+            FAR,
+            troop(
+                (34, 34),
+                RED,
+                &[hero(
+                    "Avenger",
+                    &[("life", "grandmaster"), ("healing", "grandmaster"), ("spirit", "grandmaster")],
+                    &["holy retribution"],
+                )],
+                &[],
+            ),
+            troop((34, 37), NOBODY, &[], &[("peasant", 100); 3]),
+        ],
+        ..Scene::PLAIN
+    },
+    Scene {
+        name: "Immortality",
+        about: "Quick combat. Drink the potion on the map, then lose against the crusaders.",
+        things: &[
+            NEAR,
+            FAR,
+            troop(
+                (34, 34),
+                RED,
+                // The game shows this artifact as Potion of Immortality.
+                &[Hero { backpack: &["potion_of_precognition"], ..hero("Immortal", &[("tactics", "basic")], &[]) }],
+                &[("squire", 1)],
+            ),
+            troop((34, 37), NOBODY, &[], &[("crusader", 100)]),
         ],
         ..Scene::PLAIN
     },

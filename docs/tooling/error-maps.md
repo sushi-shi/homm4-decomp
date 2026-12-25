@@ -1,8 +1,8 @@
 # Maps that show errors of the game
 
-Twenty small maps in which errors from [the list for players](../research/bugs.md) show themselves on the first or second day.
-`homm4-oracle` writes them all; `tools/homm4-oracle/src/test_map/errors.rs` has everything that is in them, with the scripts in
-[our text form](../formats/scripts.md). They are ours and hold nothing of the game's data but the names of pictures.
+Twenty-three small maps in which errors from [the list for players](../research/bugs.md) show themselves on the first or second
+day. `homm4-oracle` writes them all; `tools/homm4-oracle/src/test_map/errors.rs` has everything that is in them, with the scripts
+in [our text form](../formats/scripts.md). They are ours and hold nothing of the game's data but the names of pictures.
 
 ```sh
 cd tools
@@ -56,6 +56,24 @@ others.
 - Wrong: the first hero has all spell points afterwards. The second one has fewer, which shows that the combat was long enough.
 - Wrong: the third hero has paid for Plague, and the losses are no lower than those of the fourth, who has no spell.
 - Saved: `....spell_points` of the heroes, `....number` of the squires. Quick combat has no random numbers.
+
+**21 Fountain.** A hero with 40 crusaders, a Fountain of Strength at 96, 16, and 10 peasants each at -32, 80 and 128, 160.
+- Switch quick combat on. Look at the damage in the window of the hero, visit the fountain, beat both groups, and look again.
+- Wrong: the damage is still 25% higher after both combats. Right: the fountain helps in one combat. To compare: load, and fight
+  the first group yourself; then the gift is gone.
+- Saved: `....shared.active_spells[strength]` of the hero.
+
+**22 Retribution.** A hero alone, with 60 spell points and no other spell than Retribution, against three groups of 100 peasants
+at 96, 48.
+- Switch quick combat on and attack.
+- Wrong: all three groups lose the same with each spell, though the spell should only answer blows. Right: only the group that
+  strikes the hero loses more than the hero's own blows take.
+- Saved, if the hero falls: `....number` of the three groups. If the hero wins, the spell points: 3 for each spell.
+
+**23 Immortality.** A hero with a Potion of Immortality and a squire, against 100 crusaders at 96, 48.
+- Switch quick combat on, open the window of the hero, drink the potion, and attack.
+- Wrong: the hero is dead or a prisoner. To compare: load, and fight yourself; the hero comes back once in the combat.
+- Saved, before the combat: `....shared.active_spells[immortality]` of the hero.
 
 ## Towns
 

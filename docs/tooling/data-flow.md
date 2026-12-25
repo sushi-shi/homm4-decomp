@@ -108,16 +108,21 @@ other contents, another length, a field that means something else. The rest is t
 information, or a thing without a name. It also counts what stands out of order, and names the exact functions whose cleanups do
 (`homm4.build.causes`). It reads the same files as `--beside` and `build/gen/funclets.tsv`.
 
-`homm4 link-diff --in-order` tells before the last link what the right order would not repair in the data. It lays every section of our
-objects and of the libraries at the address that its names have in the original, common variables too, and translates the addresses in
-it (`homm4.build.in_order`). What is not equal then, and each gap or overlap between two sections, has a cause of its own. .bss has no
-bytes to compare, but a variable that is missing or too small leaves a gap there. It reads the objects that went into the link, so ask
-right after it.
+`homm4 link-diff --laid` says how many bytes of the file are really wrong. It lays every section of our objects and of the libraries at
+the address that its names have in the original, translates the addresses in it, puts LINK's filler between them, and compares the whole
+file, header and resources included (`homm4.build.laid`; the data in `homm4.build.in_order`). What is not equal then does not come from
+the order, and it has a cause: a function that is not exact, another of several equal functions, a mark in the type information, the
+order of the imports. .bss has no bytes to compare, but a variable that is missing or too small leaves a gap there. It also says where
+each byte of the file comes from, because what is cut out of the original for a stand-in proves nothing. The one number stands last.
 
 ```
- link/heroes4.exe  link/heroes4.map  link/heroes4.rsp  objdiff/base/*.obj  *.lib --> sections, sizes, alignments ---+
- gen/link_view.exe  gen/symbol_names.tsv --> the addresses of their names, the bytes --------------------------------+--> --in-order --> text
+ link\/heroes4.exe  .map  .rsp  objdiff\/base\/*.obj  *.lib --> sections, sizes, alignments, header, resources ---+
+ gen\/link_view.exe  gen\/symbol_names.tsv --> the addresses of their names, the bytes ---------------------------+--> --laid --> text
 ```
+
+All these questions can be asked of an image that was kept: `--image FOLDER`, with the program, its map, response file and resources, the
+libraries, the objects in `base`, those that we make for the libraries beside the program, and `symbol_names.tsv`. Objects that are newer
+than the image are named first.
 
 `homm4 link-diff --merged` lists the functions that LINK made one in the original and not in ours, or the other way round. It pairs
 the two images by the slots of their virtual tables, which also name the adjustors. LINK merges only functions whose checksums are

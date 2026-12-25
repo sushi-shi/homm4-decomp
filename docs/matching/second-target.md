@@ -116,3 +116,23 @@ A form is better proven if it gives the code of both programs. What it has decid
 
 **What it does not prove.** Where both programs agree, any text that gives this code will do for both, as with Complete alone. A
 form that only fills a gap in the budget stays unproven even if 1.0 has the same gap: for `mark_gate` twelve forms do.
+
+## All functions against three programs with `/Gr`
+
+There is no map editor beside the campaign editor: one program edits both. But 1.0 (March 2002) and the Simplified Chinese 1.1
+(July 2002) are the whole game, compiled with `/Gr` like the campaign editor of Complete (December 2002), and all three with
+Complete's own compiler. On 25 December 2026 all units were compiled with `/Gr` and every function was searched in the three,
+addresses left out. Of 22,016 functions that are exact in Complete (thunks not counted) 16,903 stand byte for byte in at least
+one of them: 6,371 in the editor, 10,532 more in the two old games only. 1,050 more differ from the old games in nothing but
+offsets of members and constants. Many of them are initializers, short, or from templates. Of the 4,360 ordinary functions of
+100 bytes and more, 2,029 stand there byte for byte and 658 but for offsets. **What it shows:** other flags mean other
+registers, another order and another budget for copies, so a text that is exact only by chance falls here. It found one:
+`is_transparent` stood in front of `count` in `draw_adventure_tile` 0x0070a4d0. One more is left: in `draw_adventure_tile`
+0x0070a280 all three programs load two registers in another order than ours. A function that is open in Complete and differs in
+the same place here has a fault in its text, as `get_class_name` 0x00737750 had. If only one program differs, it is the state of
+the compiler as a rule: in about twenty functions 1.1 has another order of a few loads or other registers where 1.0 has our
+code. **What it cannot show:** 951 functions have other code in the old games and 2,363 have none that we could find, since the
+text changed up to Complete (`t_default_hero_list::get_generic` 0x00667f10: in 1.0, at 0x00633700, the heroes have no names of
+models yet, and the editor does not have the function); 733 are too short to be searched. For these Complete stays the only
+witness of the machine code. And texts that are the same for the compiler under both flags stay the same here: names, braces,
+`i++` or `++i` are not proven.

@@ -125,9 +125,7 @@ types	dialog_high_score	?show_scores@t_impl@t_high_score_dialog@*	0x6bb620 takes
 types	dialog_kingdom_trade	?init_dialog@t_dialog_kingdom_trade@*	0x6bc6a0 takes as many bytes of arguments as ours, by its ret.
 types	dialog_load_game	??0t_dialog_load_game@*	0x6bf890 takes as many bytes of arguments as ours, by its ret.
 types	dialog_magic_gem	??0t_dialog_magic_gem@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
-types	dialog_magic_gem	?init_dialog@t_dialog_magic_gem@*	0x6c0250 returns nothing: eax is what the last call left.
 types	dialog_mana_vortex	??0t_dialog_mana_vortex@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
-types	dialog_mana_vortex	?init_dialog@t_dialog_mana_vortex@*	0x6c1d90 returns nothing: eax is what the last call left.
 types	dialog_marketplace	??0t_dialog_marketplace@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
 types	dialog_marketplace	?init_dialog@t_dialog_marketplace@*	0x6c3b40 takes as many bytes of arguments as ours, by its ret.
 types	dialog_options_base	?add_checkbox@t_dialog_options_base@*	0x6ecb80 takes as many bytes of arguments as ours, by its ret.

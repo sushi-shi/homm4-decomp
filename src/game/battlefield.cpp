@@ -484,7 +484,7 @@ void t_battlefield::initialize(int seed)
 {
 	m_data_cache.initialize(*this);
 	m_random.reset(new t_combat_random_number_generator(seed, this));
-	m_has_acted = false;
+	m_action_is_announced = false;
 	m_waits_for_remote_action = false;
 	m_is_dialog_delay = false;
 	for (int i = 0; i < 2; i++)
@@ -501,7 +501,7 @@ void t_battlefield::initialize(int seed)
 	m_castle_row = 0;
 	m_castle_level = k_town_image_village;
 	m_cursor_mode = k_combat_cursor_mode_ranged;
-	m_next_side_is_defender = true;
+	m_last_side_is_defender = true;
 	m_window = 0;
 	m_turn = 0;
 	m_combat_window = 0;
@@ -1955,7 +1955,7 @@ bool t_battlefield::check_regeneration(t_combat_creature& creature)
 		amount = creature.get_wounds();
 	creature.set_regenerated(true);
 	creature.heal(amount);
-	add_text(creature, format_string("+%i", amount), creature.get_message_color(), k_message_icon_resurrected);
+	add_text(creature, format_string("+%i", amount), creature.get_message_color(), k_message_icon_heal);
 	return true;
 }
 
@@ -1980,7 +1980,7 @@ void t_battlefield::remote_action_started(unsigned int action_id)
 
 	if (action_id > m_remote_action_id)
 		m_remote_action_id = action_id;
-	if (m_state == k_combat_state_automatic_turn && m_remote_action_id >= m_action_id && m_waits_for_remote_action)
+	if (m_state == k_combat_state_turn_start && m_remote_action_id >= m_action_id && m_waits_for_remote_action)
 	{
 		m_waits_for_remote_action = false;
 		if (m_creature_dialog != 0 && m_acting_creature != 0 && is_computer_controlled(*m_acting_creature))
@@ -2122,10 +2122,10 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 	}
 	if (creature->has_ability(k_ability_mana_leech) && begin_mana_leech(*this))
 		return true;
-	m_state = k_combat_state_automatic_turn;
+	m_state = k_combat_state_turn_start;
 	m_cursor_mode = creature->get_preferred_action();
 	creature->set_melee_action(0);
-	m_next_side_is_defender = creature->get_controller();
+	m_last_side_is_defender = creature->get_controller();
 
 	t_combat_label* label = creature->get_label();
 
@@ -2280,7 +2280,7 @@ void t_battlefield::begin_action(bool ends_sanctuary)
 	t_combat_creature_list::iterator position = m_selected_creatures.begin();
 
 	m_state = k_combat_state_action;
-	m_has_acted = false;
+	m_action_is_announced = false;
 	if (ends_sanctuary)
 		m_acting_creature->clear_spell(k_spell_sanctuary, t_combat_action_message());
 	set_buttons();
@@ -2924,7 +2924,7 @@ VA(0x0056c9d0, 0x1d4)
 void t_battlefield::right_click(t_screen_point const& point)
 {
 	if (m_state != k_combat_state_player_turn && m_state != k_combat_state_remote_turn
-	    && (!m_combat_window->is_network_game() || m_state != k_combat_state_automatic_turn || !m_waits_for_remote_action))
+	    && (!m_combat_window->is_network_game() || m_state != k_combat_state_turn_start || !m_waits_for_remote_action))
 		return;
 	if (m_is_dialog_delay)
 		return;
@@ -2950,7 +2950,7 @@ void t_battlefield::creature_dialog_closed()
 	m_creature_dialog = 0;
 	if (m_state == k_combat_state_remote_turn)
 		m_combat_window->process_action_messages();
-	else if (m_state == k_combat_state_automatic_turn)
+	else if (m_state == k_combat_state_turn_start)
 		choose_action();
 }
 
@@ -3293,7 +3293,7 @@ void t_battlefield::end_melee_attack(int attacks, bool returns)
 	t_combat_creature*   creature = m_acting_creature;
 	t_attackable_object* target = m_target->get_attackable_object();
 
-	if (target->has_ability(k_ability_panic) && m_attack_has_ended)
+	if (target->has_ability(k_ability_panic) && m_target_has_struck)
 	{
 		t_combat_creature* target_creature = dynamic_cast<t_combat_creature*>(target);
 
@@ -3335,7 +3335,7 @@ void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 	t_handler_1<t_combat_creature&> handler; // never used
 	int                             attacks = creature.get_attacks(false);
 
-	m_attack_has_ended = false;
+	m_target_has_struck = false;
 	add_action(m_resolve_attacks_handler, false);
 	target->check_blocking();
 	if (!target->can_retaliate(creature, false, 1))
@@ -3363,7 +3363,7 @@ void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 	{
 		target_creature.set_retaliated(!target_creature.has_ability(k_ability_unlimited_retaliation));
 		add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks - 1), false);
-		m_attack_has_ended = true;
+		m_target_has_struck = true;
 		begin_melee_attack(creature, target_creature, false, false);
 		begin_melee_attack(target_creature, creature, false, true);
 	}
@@ -3374,7 +3374,7 @@ void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 	}
 	else
 	{
-		m_attack_has_ended = true;
+		m_target_has_struck = true;
 		target_creature.set_retaliated(!target_creature.has_ability(k_ability_unlimited_retaliation));
 		add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks), false);
 		begin_melee_attack(target_creature, creature, true, true);
@@ -3390,7 +3390,7 @@ void t_battlefield::begin_melee_retaliation(bool returns)
 
 	if (target.is_awake())
 	{
-		m_attack_has_ended = true;
+		m_target_has_struck = true;
 		target.set_retaliated(!target.has_ability(k_ability_unlimited_retaliation));
 		add_action(m_resolve_attacks_handler, false);
 		add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks), false);
@@ -3491,13 +3491,13 @@ void t_battlefield::select_next_creature()
 			end_combat();
 			return;
 		}
-		creature = select_next_creature(m_next_side_is_defender);
+		creature = select_next_creature(m_last_side_is_defender);
 		if (creature == 0)
 		{
 			m_turn++;
 			for (position = m_creatures.begin(); position != m_creatures.end(); position++)
 				(*position)->process_new_turn();
-			creature = select_next_creature(m_next_side_is_defender);
+			creature = select_next_creature(m_last_side_is_defender);
 		}
 	} while (!set_acting(creature));
 }
@@ -3623,7 +3623,7 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 				last_wall_step = i;
 			}
 			else if (result == k_ranged_result_clear)
-				result = k_ranged_result_behind_wall;
+				result = k_ranged_result_obscured;
 		}
 
 		t_combat_creature* target = data.get_creature();
@@ -3655,7 +3655,7 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 				if (first_wall_step - previous_step > 4)
 					result = k_ranged_result_blocked;
 				else if (result == k_ranged_result_clear)
-					result = k_ranged_result_behind_wall;
+					result = k_ranged_result_obscured;
 			}
 			else if (own_step - last_wall_step > 4)
 			{
@@ -3667,7 +3667,7 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 		{
 			found = target;
 			if (target->is_in_tower())
-				result = k_ranged_result_behind_wall;
+				result = k_ranged_result_obscured;
 		}
 	}
 	if (has_wall && found == 0 && distance.row < 0)
@@ -3823,7 +3823,7 @@ int t_battlefield::get_range_factor(t_combat_creature const& creature, t_combat_
 
 	if (result == k_ranged_result_blocked || found != &target)
 		return 0;
-	return creature.get_range_effect(creature.get_edge_distance(target), result == k_ranged_result_behind_wall);
+	return creature.get_range_effect(creature.get_edge_distance(target), result == k_ranged_result_obscured);
 }
 
 DATA(0x00aa0f50)
@@ -4017,7 +4017,7 @@ t_mouse_window* t_battlefield::get_new_cursor(t_screen_point point)
 	if (m_acting_creature == 0)
 		return result;
 	if (m_state != k_combat_state_player_turn && m_state != k_combat_state_remote_turn
-	    && !(m_combat_window->is_network_game() && m_state == k_combat_state_automatic_turn && m_waits_for_remote_action))
+	    && !(m_combat_window->is_network_game() && m_state == k_combat_state_turn_start && m_waits_for_remote_action))
 		return result;
 	if (m_is_dialog_delay)
 		return result;
@@ -4228,7 +4228,7 @@ void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 	set_buttons();
 	if (enabled)
 	{
-		m_state = k_combat_state_automatic_turn;
+		m_state = k_combat_state_turn_start;
 		choose_action();
 	}
 }
@@ -4286,7 +4286,7 @@ void t_battlefield::defend()
 	t_combat_action_message message(*m_acting_creature, k_text_defend, k_combat_action_message_priority_0);
 
 	m_message_displayer->display_action_message(message, 1500);
-	m_has_acted = false;
+	m_action_is_announced = false;
 	m_acting_creature->set_defending(true);
 	m_state = k_combat_state_action;
 	update_state();
@@ -4301,7 +4301,7 @@ void t_battlefield::wait_action()
 	t_combat_action_message message(*m_acting_creature, k_text_wait, k_combat_action_message_priority_0);
 
 	m_message_displayer->display_action_message(message, 1500);
-	m_has_acted = false;
+	m_action_is_announced = false;
 	m_acting_creature->set_waiting(true);
 	m_state = k_combat_state_none;
 	select_next_creature();
@@ -4594,22 +4594,22 @@ void t_battlefield::choose_berserk_ranged_action()
 VA(0x00573ef0, 0x451)
 void t_battlefield::choose_action()
 {
-	if (m_state != k_combat_state_automatic_turn || m_animation_count > 0)
+	if (m_state != k_combat_state_turn_start || m_animation_count > 0)
 		return;
 	hide_movement_shading();
 
 	t_combat_window* combat_window = m_combat_window;
 
 	if (!combat_window->is_network_game()
-	    || (!combat_window->is_remote(m_acting_creature->get_controller()) && !m_has_acted && m_action_id != 0))
+	    || (!combat_window->is_remote(m_acting_creature->get_controller()) && !m_action_is_announced && m_action_id != 0))
 		m_random->set_seed(random());
 	if (combat_window->is_network_game())
 	{
-		if (!m_has_acted)
+		if (!m_action_is_announced)
 		{
 			m_action_id++;
 			combat_window->net_send_action_started(m_action_id);
-			m_has_acted = true;
+			m_action_is_announced = true;
 		}
 		if (m_remote_action_id < m_action_id)
 			combat_window->process_start_messages();
@@ -4665,9 +4665,9 @@ VA(0x00574350, 0x32)
 void t_battlefield::lost_remote_player(bool defender)
 {
 	m_lost_remote_player[defender] = true;
-	if (m_state == k_combat_state_remote_turn || m_state == k_combat_state_automatic_turn)
+	if (m_state == k_combat_state_remote_turn || m_state == k_combat_state_turn_start)
 	{
-		m_state = k_combat_state_automatic_turn;
+		m_state = k_combat_state_turn_start;
 		choose_action();
 	}
 }
@@ -5768,7 +5768,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	m_data_cache.clear_paths();
 	m_is_sea_battle = get<char>(stream) != 0;
 	m_is_town_battle = context->get_town() != 0;
-	m_next_side_is_defender = get<char>(stream) != 0;
+	m_last_side_is_defender = get<char>(stream) != 0;
 	stream.sgetn((char*)m_morale_changes, sizeof(m_morale_changes));
 	if (version >= 1)
 		stream.sgetn((char*)m_retreat_checked, sizeof(m_retreat_checked));
@@ -5934,7 +5934,7 @@ bool t_battlefield::write(std::streambuf& stream) const
 		return false;
 	put<char>(stream, m_cursor_mode);
 	put<char>(stream, m_is_sea_battle);
-	put<char>(stream, m_next_side_is_defender);
+	put<char>(stream, m_last_side_is_defender);
 	stream.sputn((char const*)m_morale_changes, sizeof(m_morale_changes));
 	stream.sputn((char const*)m_retreat_checked, sizeof(m_retreat_checked));
 	put<long>(stream, m_next_battlefield_id);

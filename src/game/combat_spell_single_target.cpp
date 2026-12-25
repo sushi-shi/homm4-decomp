@@ -2558,7 +2558,7 @@ double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_
 		if (result == k_ranged_result_blocked || found != enemy)
 			continue;
 
-		int effect = creature.get_range_effect(target.get_edge_distance(*enemy), result == k_ranged_result_behind_wall);
+		int effect = creature.get_range_effect(target.get_edge_distance(*enemy), result == k_ranged_result_obscured);
 
 		if (!is_first && effect >= best_effect)
 			continue;
@@ -2634,7 +2634,7 @@ void t_bind_wounds::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int
 	int healed = target->heal(power);
 
 	if (healed > 0)
-		m_battlefield.add_text(*target, format_string("+%i", healed), target->get_message_color(), k_message_icon_resurrected);
+		m_battlefield.add_text(*target, format_string("+%i", healed), target->get_message_color(), k_message_icon_heal);
 }
 
 namespace

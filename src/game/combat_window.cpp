@@ -2662,7 +2662,7 @@ void t_combat_window::message_processed()
 {
 	if (m_battlefield == 0)
 		return;
-	if (m_battlefield->get_state() == k_combat_state_automatic_turn)
+	if (m_battlefield->get_state() == k_combat_state_turn_start)
 		process_start_messages();
 	if (m_battlefield != 0 && m_battlefield->get_state() == k_combat_state_remote_turn)
 		process_action_messages();
@@ -2676,7 +2676,7 @@ void t_combat_window::process_start_messages()
 	{
 		t_counted_ptr<t_combat_window> self = this;
 
-		while (is_open() && m_battlefield->get_state() == k_combat_state_automatic_turn && m_messages.size() != 0)
+		while (is_open() && m_battlefield->get_state() == k_combat_state_turn_start && m_messages.size() != 0)
 		{
 			t_counted_ptr<t_network_message> message = m_messages.front();
 

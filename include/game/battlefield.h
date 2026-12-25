@@ -106,7 +106,7 @@ enum t_message_icon
 	k_message_icon_none = -1,
 	k_message_icon_damage,
 	k_message_icon_killed,
-	k_message_icon_resurrected,
+	k_message_icon_heal,
 	k_message_icon_stoned,
 	k_message_icon_guardian_angel,
 	k_message_icon_spell_points,
@@ -128,7 +128,7 @@ enum t_wall_bonus
 enum t_ranged_result
 {
 	k_ranged_result_clear,
-	k_ranged_result_behind_wall,
+	k_ranged_result_obscured,
 	k_ranged_result_blocked
 };
 
@@ -137,7 +137,7 @@ enum t_ranged_result
 enum t_combat_state
 {
 	k_combat_state_none,
-	k_combat_state_automatic_turn,
+	k_combat_state_turn_start,
 	k_combat_state_player_turn,
 	k_combat_state_remote_turn, // on the other computer
 	k_combat_state_computer_turn,
@@ -723,7 +723,7 @@ protected:
 	mutable t_ai_combat_data_cache                    m_data_cache;
 	t_counted_ptr<t_combat_spell>                     m_default_spell;
 	t_owned_ptr<t_combat_non_blocking_message_displayer> m_message_displayer;
-	bool                                              m_attack_has_ended;
+	bool                                              m_target_has_struck;
 	bool                                              m_is_dialog_delay;
 	t_timed_callback                                  m_dialog_delay_callback;
 	int                                               m_distance;
@@ -734,7 +734,7 @@ protected:
 	t_bitmap_cursor                                   m_fly_cursor;
 	t_counted_ptr<t_castle_gate>                      m_gate;
 	t_owned_ptr<t_cached_grail_data_source>           m_grail_data[2];
-	bool                                              m_has_acted;
+	bool                                              m_action_is_announced;
 	std::string                                       m_help_text;
 	t_counted_ptr<t_window>                           m_creature_dialog;
 	t_bitmap_cursor                                   m_info_cursor;
@@ -743,7 +743,7 @@ protected:
 	unsigned int                                      m_remote_action_id;
 	unsigned int                                      m_action_id;
 	t_counted_ptr<t_combat_creature>                  m_last_moused_creature;
-	bool                                              m_next_side_is_defender;
+	bool                                              m_last_side_is_defender;
 	t_owned_ptr<t_combat_random_number_generator>     m_random;
 	int                                               m_magic_dampener_bonus[2]; // in percent, for the attacker and the defender
 	t_bitmap_cursor                                   m_melee_cursors[k_melee_cursor_count];

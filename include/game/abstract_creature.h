@@ -78,7 +78,7 @@ public:
 		return get_damage_modifier(target, ranged, get_offense(ranged));
 	}
 	float get_damage_modifier(t_has_defense const& defender, bool ranged, float attack_factor) const;
-	int   get_range_effect(int range, bool behind_wall) const;
+	int   get_range_effect(int range, bool is_obscured) const;
 
 	t_hero* get_hero() // 0 for creatures
 	{

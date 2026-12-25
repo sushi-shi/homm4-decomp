@@ -100,7 +100,7 @@ t_abstract_creature::~t_abstract_creature()
 }
 
 VA(0x00650dc0, 0x6d)
-int t_abstract_creature::get_range_effect(int range, bool behind_wall) const
+int t_abstract_creature::get_range_effect(int range, bool is_obscured) const
 {
 	int result;
 
@@ -119,7 +119,7 @@ int t_abstract_creature::get_range_effect(int range, bool behind_wall) const
 		result = 2;
 	else
 		result = 1;
-	if (behind_wall && !has_ability(k_ability_siege_machine))
+	if (is_obscured && !has_ability(k_ability_siege_machine))
 		result <<= 1;
 	return result;
 }

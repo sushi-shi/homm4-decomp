@@ -2700,7 +2700,7 @@ void t_combat_creature::resurrect(int hit_points, bool show)
 	m_number += count;
 	hit_points += count * maximum;
 	if (hit_points > 0 && show)
-		m_battlefield.add_text(*this, format_string("+%i", hit_points), get_message_color(), k_message_icon_resurrected);
+		m_battlefield.add_text(*this, format_string("+%i", hit_points), get_message_color(), k_message_icon_heal);
 	if (m_label->get_list_position() == 0)
 		m_battlefield.place_object(t_counted_ptr<t_abstract_combat_object>(m_label), m_label->get_position());
 	m_battlefield.invalidate(*m_label);

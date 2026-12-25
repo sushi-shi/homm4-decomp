@@ -2,6 +2,6 @@
 name	hash	note
 -::get_pixel_mask_viewer_ptrs()	5a8307fe9d63	equal to 2002
 count_mask_bits16(int)	84276033de8f	equal to 2002
-set_pixel_masks(unsigned short, unsigned short, unsigned short)	146bc336d59a	2002 sets three variables more here that Complete only defines: g_inverse_green_16_bit_mask_shifted (its statement fits) and the two shifts. The shift is one expression as there (put in). Left with all three: 11 bytes in front of the viewers, 1 in front of the first count, 3 behind the last, not known; before: another structure in 2002, Complete's code decides
+set_pixel_masks(unsigned short, unsigned short, unsigned short)	146bc336d59a	read 25 December: a release of January 2003 makes the same 21 stores as Complete and none to the three variables, so setting them is of 2002 alone; it counts bits only twice, Complete three times (num_blue is not there); untried: the two shifts set from the second and the third count, where Complete adds them up and drops num_blue; before: 2002 sets three variables more here that Complete only defines: g_inverse_green_16_bit_mask_shifted (its statement fits) and the two shifts. The shift is one expression as there (put in). Left with all three: 11 bytes in front of the viewers, 1 in front of the first count, 3 behind the last, not known; before: another structure in 2002, Complete's code decides
 t_pixel_mask_viewer::t_pixel_mask_viewer()	dd6e97fb470c	equal to 2002
 t_pixel_mask_viewer::~t_pixel_mask_viewer()	a6c7dc5bff32	equal to 2002

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_adv_mages_chest::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	85d22146f540	untried: other names for the locals by their place in the frame; it changes nothing in the game; compiled before: the unread window is icon_window (beyond the text in the frame). Equal to 2002 (0x55e) when m_is_combined is taken out of t_artifact for a test; compiled: the 58 calls agree, left 8 differences, all multiples of 3, places in the frame
+t_adv_mages_chest::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	85d22146f540	not looked at again on 25 December; untried: only places of locals in the frame differ: compute which locals lie near and far in 2002, then try their names and scopes; before: the unread window is icon_window (beyond the text in the frame). Equal to 2002 (0x55e) when m_is_combined is taken out of t_artifact for a test; compiled: the 58 calls agree, left 8 differences, all multiples of 3, places in the frame
 t_adv_mages_chest::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	ca877ee98864	read beside 2002, nothing lost
 t_adv_mages_chest::initialize(t_adventure_map &)	0e96bcaeb4f1	read beside 2002, nothing lost
 t_adv_mages_chest::read(std::streambuf &, const t_qualified_adv_object_type &, int)	8ff036938e48	read beside 2002, nothing lost

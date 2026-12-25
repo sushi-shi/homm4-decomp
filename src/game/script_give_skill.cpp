@@ -28,21 +28,23 @@ namespace
 		{
 			m_skills.push_back(skill);
 		}
-		void raise_skill(t_skill_type type, t_skill_mastery mastery)
-		{
-			for (std::list<t_skill>::iterator i = m_skills.begin(); i != m_skills.end(); i++)
-				if (i->type == type)
-				{
-					if (i->mastery < mastery)
-						i->mastery = mastery;
-					return;
-				}
-			m_skills.push_front(t_skill(type, mastery));
-		}
+		void raise_skill(t_skill_type type, t_skill_mastery mastery);
 
 	private:
 		std::list<t_skill> m_skills;
 	}; // SIZE(t_skill_execution_context, 0x14)
+
+	void t_skill_execution_context::raise_skill(t_skill_type type, t_skill_mastery mastery)
+	{
+		for (std::list<t_skill>::iterator i = m_skills.begin(); i != m_skills.end(); i++)
+			if (i->type == type)
+			{
+				if (i->mastery < mastery)
+					i->mastery = mastery;
+				return;
+			}
+		m_skills.push_front(t_skill(type, mastery));
+	}
 }
 
 bool t_script_give_skill::read_from_map(std::streambuf& stream, int version)

@@ -550,7 +550,7 @@ void t_new_map_item::set_columns(int name_width, int size_x, int players_x, int 
 DATA(0x00ac03f0)
 extern t_external_string const k_text_parent_folder("parent_folder");
 
-inline t_bitmap_layer const* t_new_map_item::get_map_type_icon(t_map_header const& header) const
+t_bitmap_layer const* t_new_map_item::get_map_type_icon(t_map_header const& header) const
 {
 	std::string name = k_map_type_names[header.expansion];
 

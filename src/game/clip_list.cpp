@@ -481,8 +481,13 @@ t_clip_list intersection(t_clip_list const& list, t_screen_rect const& rect)
 }
 
 // Dead in retail (never called): the same for a list that is already there.
+//
+// Evidence: it has all 25 calls of the debug build at the same distances. That the first test, 13
+// bytes without a call, asks whether both are one list is ours.
 void intersection_cached(t_clip_list& result, t_clip_list& list, t_screen_rect const& rect)
 {
+	if (&result == &list)
+		return;
 	result.clear();
 	if (rect_contains(rect, list.m_extent))
 	{
@@ -492,20 +497,20 @@ void intersection_cached(t_clip_list& result, t_clip_list& list, t_screen_rect c
 			result.m_free_rects->push_back_use_free_list(result.m_rects, *position);
 		return;
 	}
-	if (rect_overlap(rect, list.m_extent))
+	if (!rect_overlap(rect, list.m_extent))
+		return;
+
+	std::list<t_screen_rect>::const_iterator position = list.m_rects.begin();
+	std::list<t_screen_rect>::const_iterator end = list.m_rects.end();
+
+	for (; position != end; ++position)
 	{
-		std::list<t_screen_rect>::const_iterator position = list.m_rects.begin();
-		std::list<t_screen_rect>::const_iterator end = list.m_rects.end();
-
-		for (; position != end; ++position)
+		if (rect_overlap(*position, rect))
 		{
-			if (rect_overlap(*position, rect))
-			{
-				t_screen_rect overlap = intersection(*position, rect);
+			t_screen_rect overlap = intersection(*position, rect);
 
-				list.m_free_rects->push_back_use_free_list(result.m_rects, overlap);
-			}
+			list.m_free_rects->push_back_use_free_list(result.m_rects, overlap);
 		}
-		result.update_extent();
 	}
+	result.update_extent();
 }

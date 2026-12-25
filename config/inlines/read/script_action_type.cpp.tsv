@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::build_script_context_mask(const t_script_context *, unsigned int)	97765f78dd20	names1	read beside 2002, nothing lost
+-::get_keyword_table()	ba13a0260f82	names1	read beside 2002, nothing lost
+-::get_type_map()	4264cd7216ae	names1	read beside 2002, nothing lost
+available(t_script_action_type, t_script_context)	2b5f12811a58	names1	read beside 2002, nothing lost
+get_keyword(t_script_action_type)	a6fb09f7a36b	names1	read beside 2002, nothing lost
+get_script_action_type(const std::string &)	8e2ecba0fad6	names1	read beside 2002, nothing lost

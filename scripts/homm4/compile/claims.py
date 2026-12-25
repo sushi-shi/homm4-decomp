@@ -209,6 +209,9 @@ def data_rows(object_: coff.Coff, files: set[Path]) -> list[list[object]]:
                 owners = {match[1]: symbol for symbol in found if (match := re.search(r"\?\?(\w+)@", symbol))}
                 named = [token.text for token in text.items[:at] if token.text in owners]
                 found = {owners[named[-1]]} if named else found
+            if len(found) > 1:              # t_traits<t_table>::prefix and t_traits<t_font>::prefix: the names in front of ::
+                classes = [token.text for token in words[:-1] if token.text.startswith("t_")]
+                found = {symbol for symbol in found if all(f"{name}@" in symbol for name in classes)} or found
             where = f"{path.relative_to(ROOT)}:{text.lines[at]}"
             if len(found) > 1:
                 raise SystemExit(f"[claims] {where}: {words[-1].text} is several symbols: {', '.join(sorted(found))}")

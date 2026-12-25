@@ -206,9 +206,9 @@ public:
 	}
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
-	t_creature_type get_month_creature() const
+	t_creature_type get_previous_month_creature() // the one that came with the present month
 	{
-		return m_month_creature;
+		return m_previous_month_creature;
 	}
 	t_creature_type get_next_month_creature()
 	{
@@ -675,6 +675,14 @@ protected:
 	void rebuild_shroud_transitions(int team);
 	bool write_shroud_transition_maps(std::streambuf& stream) const;
 	void do_new_month();
+	void float_object(int object_id)
+	{
+		on_floating_object(object_id);
+	}
+	void sink_object(int object_id)
+	{
+		on_object_placed(object_id);
+	}
 	void calculate_ferry_groups() const; // again, after a ferry has been added or removed
 	void calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry, t_level_map_point_2d_list& points, t_bool_array& tested,
 	                                      int group_number, std::vector<t_counted_const_ptr<t_adv_ferry> >& group,
@@ -858,7 +866,7 @@ private:
 	t_placed_event_vector                 m_placed_events;
 	std::vector<t_counted_ptr<t_player> > m_players;
 	t_difficulty                          m_difficulty;
-	t_creature_type                       m_month_creature; // the wandering armies of this month
+	t_creature_type                       m_previous_month_creature; // the wandering armies of this month
 	t_scenario_cut_scene_info             m_prologue;
 	bool                                  m_is_recording_events;
 	t_counted_ptr<t_caravan_cache_manager> m_caravan_caches;
@@ -893,7 +901,7 @@ private:
 
 inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const
 {
-	return minimum<int>(m_obelisk_counts[color], m_obelisk_data[color].get_needed_count());
+	return minimum(m_obelisk_counts[color], static_cast<int>(m_obelisk_data[color].get_needed_count()));
 }
 
 // The cells that may be within the scouting range of the center, which is in halves of a cell, inside a map of map_size.

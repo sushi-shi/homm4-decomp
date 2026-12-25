@@ -1603,13 +1603,13 @@ void t_army::update_scouting_range()
 {
 	int new_range = compute_scouting_range();
 
-	if (new_range != m_scouting_range)
-	{
-		int old_range = m_scouting_range;
+	if (new_range == m_scouting_range)
+		return;
 
-		m_scouting_range = new_range;
-		on_scouting_range_changed(new_range, old_range);
-	}
+	int old_range = m_scouting_range;
+
+	m_scouting_range = new_range;
+	on_scouting_range_changed(new_range, old_range);
 }
 
 VA(0x005255d0, 0x132)

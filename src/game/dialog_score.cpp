@@ -17,6 +17,7 @@
 #include "interface_help.h"
 #include "key_event.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
 #include "text_edit_window.h"
@@ -196,13 +197,13 @@ void t_score_dialog::create_icons()
 	window = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
 	if (m_scores.strongest_hero != 0)
 	{
-		portrait = m_scores.strongest_hero->get_portrait(52, true);
+		portrait = m_scores.strongest_hero->get_portrait(k_small_portrait_size, true);
 		window->set_bitmap(portrait, false);
 		window->set_help_balloon_text(m_scores.strongest_hero->get_name(false, -1));
 	}
 	layer = m_bitmaps->find("rank_icon");
 	window = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
-	portrait = get_creature_portrait(m_scores.rank_creature, 52);
+	portrait = get_creature_portrait(m_scores.rank_creature, k_small_portrait_size);
 	window->set_bitmap(portrait, false);
 	layer = m_bitmaps->find("hero_frame");
 	layer_window = new t_bitmap_layer_window(layer, origin, this, true);

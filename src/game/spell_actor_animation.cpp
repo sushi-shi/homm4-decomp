@@ -35,8 +35,7 @@ void t_spell_actor_animation::on_idle()
 	m_battlefield.set_current_frame_num(m_actor, frame);
 	if (frame >= m_actor.get_key_frame(m_actor.get_current_action()))
 	{
-		if (m_handler != 0)
-			(*m_handler)();
+		m_handler();
 		m_handler = 0;
 	}
 }

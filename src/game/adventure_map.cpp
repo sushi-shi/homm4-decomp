@@ -614,7 +614,7 @@ float t_adventure_map::get_percent_explored(int team) const
 			while (point.column-- > m_tiles.get_row_start(point.row))
 			{
 				tile_count++;
-				if (m_tiles.get(point).get_visibility(team) != 0)
+				if (m_tiles.get(point).get_visibility(team) != k_tile_unexplored)
 					explored_count++;
 			}
 		}
@@ -995,7 +995,7 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 VA(0x004cf9a0, 0xe4)
 static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
 {
-	if (setup.alignment != -1)
+	if (setup.alignment != k_town_none)
 	{
 		player.set_alignment(setup.alignment);
 		return;
@@ -1758,7 +1758,9 @@ bool t_adventure_map::write_adventure_object(std::streambuf& stream, t_saved_gam
 VA(0x004d3760, 0xb3)
 bool t_adventure_map::write_replay_events(std::streambuf& stream) const
 {
-	put<int>(stream, m_events.size());
+	unsigned int count = m_events.size();
+
+	put<int>(stream, count);
 
 	std::list<t_counted_ptr<t_adventure_event_base> >::const_iterator event;
 
@@ -3009,9 +3011,10 @@ static void adjust_ai_income(t_player& player, t_difficulty difficulty, int day)
 		double amount = income[material] * (multiplier - 1.0);
 		int    change = amount;
 		int    days = amount * 7.0 - change * 7.0 + 0.5; // of the week that bring one more
-		int    day_of_week = (day - material + 6) % 7;
 
-		if (day_of_week < days)
+		// The day goes on from material to material, so that they do not all bring one more on the same days.
+		day = (day - material + 6) % 7;
+		if (day < days)
 			change++;
 		if (-change > player.get_funds()[material])
 			change = -player.get_funds()[material];
@@ -3261,7 +3264,7 @@ void t_adventure_map::choose_next_month_creature()
 				creatures.push_back(creature);
 		}
 	}
-	m_month_creature = m_next_month_creature;
+	m_previous_month_creature = m_next_month_creature;
 
 	std::list<t_creature_type>::iterator result = creatures.begin();
 
@@ -4925,22 +4928,17 @@ bool t_adventure_map::read_carryover_artifacts(std::streambuf& stream, int versi
 // The game has only the copies in its callers.
 bool t_adventure_map::write_carryover_artifacts(std::streambuf& stream) const
 {
-	if (!m_carry_in_artifacts.write(stream))
-		return false;
-	if (!m_carry_out_artifacts.write(stream))
-		return false;
-	return true;
+	return m_carry_in_artifacts.write(stream) && m_carry_out_artifacts.write(stream);
 }
 
 // The game has only the copies in its callers.
 bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
 {
-	if (m_carry_in_data != 0)
+	if (m_carry_in_data.get() != 0)
 	{
+		assert(m_carry_out_data.get() != 0);
 		put<bool>(stream, true);
-		if (!m_carry_in_data->write(stream))
-			return false;
-		if (!m_carry_out_data->write(stream))
+		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
 			return false;
 	}
 	else
@@ -5404,7 +5402,7 @@ bool t_adventure_map::read_monthly_creatures(std::streambuf& stream, int version
 		choose_next_month_creature();
 	else
 	{
-		m_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
+		m_previous_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
 		m_next_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
 
 		int count = get<unsigned short>(stream);
@@ -5423,13 +5421,16 @@ bool t_adventure_map::read_monthly_creatures(std::streambuf& stream, int version
 VA(0x004e2460, 0x126)
 bool t_adventure_map::write_monthly_creatures(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, m_month_creature);
+	put<unsigned short>(stream, m_previous_month_creature);
 	put<unsigned short>(stream, m_next_month_creature);
 	put<unsigned short>(stream, m_respawn_points.size());
 	if (m_respawn_points.size() != 0)
 	{
 		put<unsigned short>(stream, t_respawn_point::get_version());
-		for (std::list<t_respawn_point>::const_iterator i = m_respawn_points.begin(); i != m_respawn_points.end(); i++)
+
+		std::list<t_respawn_point>::const_iterator i;
+
+		for (i = m_respawn_points.begin(); i != m_respawn_points.end(); i++)
 		{
 			if (!i->write(stream))
 				return false;
@@ -5445,7 +5446,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	{
 		terrain.clear_buffer();
 
-		t_deflate_filter filter(terrain, 3);
+		t_deflate_filter filter(terrain, k_default_compression);
 
 		write_terrain_map(filter);
 		filter.pubsync();
@@ -5453,7 +5454,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	{
 		shroud.clear_buffer();
 
-		t_deflate_filter filter(shroud, 3);
+		t_deflate_filter filter(shroud, k_default_compression);
 
 		write_shroud_transition_maps(filter);
 		filter.pubsync();
@@ -5474,12 +5475,12 @@ bool t_adventure_map::use_replay_shroud()
 		return false;
 	terrain.reset_for_read();
 
-	t_inflate_filter terrain_filter(terrain, 3);
+	t_inflate_filter terrain_filter(terrain, k_default_compression);
 
 	read_terrain_map(terrain_filter, m_event_header.version);
 	shroud.reset_for_read();
 
-	t_inflate_filter shroud_filter(shroud, 3);
+	t_inflate_filter shroud_filter(shroud, k_default_compression);
 
 	read_shroud_transition_maps(shroud_filter, m_event_header.version);
 	return true;
@@ -5492,7 +5493,7 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	t_memory_buffer buffer;
 
 	{
-		t_deflate_filter filter(buffer, 3);
+		t_deflate_filter filter(buffer, k_default_compression);
 
 		write(filter, handler, 0);
 		filter.pubsync();
@@ -5502,14 +5503,14 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	buffer.reset_for_read();
 
 	t_saved_game_header header;
-	t_inflate_filter    header_filter(buffer, 3);
+	t_inflate_filter    header_filter(buffer, k_default_compression);
 
 	if (!::read(header_filter, header, handler))
 		return 0;
 	m_event_header = header;
 	buffer.reset_for_read();
 
-	t_inflate_filter               filter(buffer, 3);
+	t_inflate_filter               filter(buffer, k_default_compression);
 	t_counted_ptr<t_adventure_map> map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed,
 	                                                         header.difficulty, header.turn_duration, m_guards_can_move,
 	                                                         header.expansion);
@@ -5907,7 +5908,7 @@ unsigned int t_adventure_map::get_event_tick() const
 // The game has only the copies in its callers.
 bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
 {
-	for (int color = 0; color < k_max_players; color++)
+	for (t_player_color color = t_player_color(0); color < k_player_color_count; enum_incr(color))
 	{
 		if (!write_string16(stream, m_loss_condition_strings[color]))
 			return false;
@@ -6022,7 +6023,10 @@ bool t_adventure_map::write_caravans(std::streambuf& stream) const
 	if (m_caravans.size() != 0)
 	{
 		put<unsigned short>(stream, t_caravan::get_caravan_version());
-		for (t_caravan_set::const_iterator i = m_caravans.begin(); i != m_caravans.end(); i++)
+
+		t_caravan_set::const_iterator i;
+
+		for (i = m_caravans.begin(); i != m_caravans.end(); i++)
 		{
 			if (!(*i)->write(stream))
 				return false;
@@ -6049,13 +6053,7 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 // The game has only the copies in its callers.
 bool t_adventure_map::write_ai_importance_maps(std::streambuf& stream) const
 {
-	if (!m_artifact_importance.write(stream))
-		return false;
-	if (!m_parchment_importance.write(stream))
-		return false;
-	if (!m_scroll_importance.write(stream))
-		return false;
-	return true;
+	return m_artifact_importance.write(stream) && m_parchment_importance.write(stream) && m_scroll_importance.write(stream);
 }
 
 // The game has only the copies in its callers.
@@ -6077,11 +6075,7 @@ bool t_adventure_map::read_cut_scene_info(std::streambuf& stream, int version)
 // The game has only the copies in its callers.
 bool t_adventure_map::write_cut_scene_info(std::streambuf& stream) const
 {
-	if (!m_prologue.write(stream))
-		return false;
-	if (!m_epilogue.write(stream))
-		return false;
-	return true;
+	return m_prologue.write(stream) && m_epilogue.write(stream);
 }
 
 VA(0x004e5430, 0x33)

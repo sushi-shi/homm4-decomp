@@ -225,6 +225,7 @@ int t_ai_combat_data_cache::get_approximate_first_casualty_time(t_combat_creatur
 
 static void trim(t_attack_angle_list& angles, int movement);
 
+// Not exact: only registers are left, `result` and `target` have each other's.
 VA(0x0050c4e0, 0x781)
 void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
                                                     t_combat_path_finder& path_finder, t_attack_angle_list& result)
@@ -237,13 +238,17 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 	t_battlefield&                 battlefield = *m_battlefield;
 	int                            range = creature.get_attack_range();
-	t_combat_object_list           objects = target.get_objects();
+	t_combat_object_list           objects(target.get_objects());
 	t_attack_angle                 angle;
 	t_map_point_2d                 vector;
 	t_map_point_2d                 offset;
 	t_map_point_2d                 point;
 	t_map_point_2d                 half;
 	t_combat_object_list::iterator iter;
+	int                            distance;
+	int                            stop;
+	int                            half_object_size;
+	int                            maximum_distance;
 
 	if (target.is_gate())
 		range = 0;
@@ -260,10 +265,11 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	{
 		t_abstract_combat_object& object = **iter;
 		t_map_point_2d            position = object.get_cell_position();
-		t_map_point_2d            center = object.get_footprint_center();
-		int                       stop = object.get_footprint_size() + range * 2 + 1;
-		int                       half_object_size = object.get_half_footprint_size();
-		int                       maximum_distance = range * 16 + half_size + 8 + half_object_size;
+		t_map_point_2d            center(object.get_footprint_center());
+
+		stop = object.get_footprint_size() + range * 2 + 1;
+		half_object_size = object.get_half_footprint_size();
+		maximum_distance = range * 16 + half_size + 8 + half_object_size;
 
 		if (target.is_in_tower())
 		{
@@ -284,9 +290,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 			assert(tower->can_be_destroyed());
 			assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 			vector = center - point;
-
-			int distance = vector.row * vector.row + vector.column * vector.column;
-
+			distance = vector.row * vector.row + vector.column * vector.column;
 			distance = sqrt(double(distance)) + 0.5;
 			distance -= tower->get_half_footprint_size() - half_size;
 			if (distance <= maximum_distance)
@@ -315,9 +319,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 					continue;
 				vector = (point << 4) + half;
 				vector = center - vector;
-
-				int distance = vector.row * vector.row + vector.column * vector.column;
-
+				distance = vector.row * vector.row + vector.column * vector.column;
 				distance = sqrt(double(distance)) + 0.5;
 				if (distance > maximum_distance)
 					continue;

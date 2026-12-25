@@ -3209,7 +3209,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 	}
 	else if (type == k_path_search_caravan)
 	{
-		if (point.state != 0)
+		if (point.state != k_army_path_on_land)
 			return;
 		if (!same_team(finder.get_army()->get_owner(), get_owner()))
 			return;

@@ -9,7 +9,7 @@ t_simulated_combat::add(t_simulated_combat_creature *)	fc04444015e1	equal to 200
 t_simulated_combat::cast_damage(t_simulated_combat_creature &, t_spell, t_simulated_combat_creature &)	f19bebc3ac9e	equal to 2002
 t_simulated_combat::cast_spell(t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *, t_simulated_combat_creature *)	38e605efd036	equal to 2002
 t_simulated_combat::cast_summoning(t_simulated_combat_creature &, t_spell)	d53d020e940b	equal to 2002
-t_simulated_combat::choose_action(t_simulated_combat_creature &)	65633b59984c	tried 25 December 2026: nothing compiled, by counting only; untried: can_shoot as an int beside the bool, or a second flag that is cleared with it
+t_simulated_combat::choose_action(t_simulated_combat_creature &)	65633b59984c	not looked at again on 25 December 2026; untried: can_shoot as an int; before: tried 25 December 2026: nothing compiled, by counting only; untried: can_shoot as an int beside the bool, or a second flag that is cleared with it
 t_simulated_combat::choose_damage_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&)	d2adccc5162b	equal to 2002
 t_simulated_combat::choose_sacrifice_target(const t_simulated_combat_creature &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	f5835632d42f	equal to 2002
 t_simulated_combat::choose_spell(const t_simulated_combat_creature &, t_spell &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	4b3d3cb06f80	equal to 2002

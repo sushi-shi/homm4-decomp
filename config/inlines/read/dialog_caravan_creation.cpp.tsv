@@ -28,7 +28,7 @@ t_dialog_caravan_creation::set_selection(int)	a552a38608e0	0x68d570: operator-> 
 t_dialog_caravan_creation::setup_pathfinder(t_adventure_object *, t_adventure_path_finder &)	f07c9921f14d	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::show_location(int, bool)	0854fd33f8c4	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::split_clicked(t_button *)	fd4779de09e4	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::t_dialog_caravan_creation(t_adventure_map *, t_town_window *, t_adventure_frame *, t_town *)	09ac91210d52	compiled without the frame as an argument and without the listener base: equal
+t_dialog_caravan_creation::t_dialog_caravan_creation(t_adventure_map *, t_town_window *, t_adventure_frame *, t_town *)	09ac91210d52	the destructor, too, without the listener base: equal (compiled 25 December 2026); before: compiled without the frame as an argument and without the listener base: equal
 t_dialog_caravan_creation::t_location_ptr::operator t_adventure_object *()	3db990006227	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::t_location_ptr::operator->()	3db990006227	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::to_town_clicked(t_button *)	e4e570fb4d59	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)

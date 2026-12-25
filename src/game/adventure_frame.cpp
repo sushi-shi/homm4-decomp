@@ -1725,20 +1725,20 @@ void t_adventure_frame::process_arriving_caravans_move_to_garrisons()
 
 	for (i = caravans.begin(); i != caravans.end(); i++)
 	{
+		assert(!(*i)->empty());
 		if (!(*i)->has_arrived())
 			continue;
 
 		t_town* town = (*i)->get_destination().get();
 
-		if (town->get_owner_number() != player_number)
-			continue;
-		if (!(*i)->add_caravan_to_army(*town))
-			continue;
-		player.remove((*i).get());
-		map->remove_caravan(*i);
-		town->t_creature_array::visit_town(town);
-		town->check_bonus_buildings(0, 0, true);
-		town->update_state();
+		if (town->get_owner_number() == player_number && (*i)->add_caravan_to_army(*town))
+		{
+			player.remove((*i).get());
+			map->remove_caravan(*i);
+			town->t_creature_array::visit_town(town);
+			town->check_bonus_buildings(0, 0, true);
+			town->update_state();
+		}
 	}
 }
 
@@ -1748,6 +1748,8 @@ static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town*
                                t_counted_ptr<t_army>& army, bool can_create_army, bool& cannot_make_army,
                                std::list<t_counted_ptr<t_army> >& armies)
 {
+	bool result = false;
+
 	cannot_make_army = false;
 	if (army.get() == 0)
 	{
@@ -1759,21 +1761,18 @@ static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town*
 			army->set_owner(player_number);
 			army->place(map, point);
 			armies.push_back(army);
+			assert(caravan->empty());
+			result = true;
 		}
 		else
-		{
 			cannot_make_army = true;
-			return false;
-		}
 	}
-	else
+	else if (can_combine(*caravan, *army))
 	{
-		if (!can_combine(*caravan, *army))
-			return false;
-		if (!caravan->add_caravan_to_army(*army))
-			return false;
+		result = caravan->add_caravan_to_army(*army);
+		assert(result);
 	}
-	return true;
+	return result;
 }
 
 VA(0x004af740, 0x50b)
@@ -1804,6 +1803,7 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 		finished = true;
 		for (i = caravans.begin(); i != caravans.end(); i++)
 		{
+			assert(!(*i)->empty());
 			if (!(*i)->has_arrived())
 				continue;
 			if (town != (*i)->get_destination().get())
@@ -1881,13 +1881,14 @@ void t_adventure_frame::process_arriving_caravans_list_waiting_caravans(t_town_l
 	occupied_count = 0;
 	for (i = caravans.begin(); i != caravans.end(); i++)
 	{
+		assert(!(*i)->empty());
 		if (!(*i)->has_arrived())
 			continue;
 		if (town != (*i)->get_destination().get())
 		{
 			town = (*i)->get_destination().get();
 			is_listed = false;
-			if (town->get_owner_number() == player_number)
+			if (player_number == town->get_owner_number())
 			{
 				towns = &full_towns;
 				count = &full_count;
@@ -2121,6 +2122,7 @@ void t_adventure_frame::end_turn_click(t_button* button)
 	if (army_movement_reminder() && player.is_local() && !player.is_computer())
 	{
 		t_army_array* armies = player.get_armies();
+		bool          has_movement = false;
 
 		for (int i = 0; i < armies->size(); i++)
 		{
@@ -2129,13 +2131,14 @@ void t_adventure_frame::end_turn_click(t_button* button)
 			if (!army->get_sleeping() && army->get_movement() > 0
 			    && army->get_movement() >= army->get_next_step_cost())
 			{
-				if (!yes_no_dialog(k_text_movement_left, false, false))
-					return;
+				has_movement = true;
 				break;
 			}
 		}
+		if (has_movement && !yes_no_dialog(k_text_movement_left, false, false))
+			return;
 	}
-	if (m_end_turn_button != 0)
+	if (m_end_turn_button)
 		m_end_turn_button->set_visible(false);
 	m_hourglass_window->set_visible(true);
 	m_hourglass_window->set_frame(0);
@@ -3320,7 +3323,10 @@ t_army* t_adventure_frame::create_army(t_adventure_object* source, t_army* army,
 		t_adv_map_point point;
 
 		if (!source->find_adjacent_space(point, *army) && !source->find_nearby_space(point, *army))
+		{
+			assert(false);
 			return 0;
+		}
 		army = new t_army(old_army);
 		army->update_state();
 		army->place(*m_map, point);
@@ -4218,7 +4224,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 	}
 	if (event.check_key_event(k_hotkeys_next_hero.c_str()[0], 0))
 	{
-		if (m_army_list != 0)
+		if (m_army_list)
 			m_army_list->move_selection_over_sleepers(1, true);
 		return true;
 	}

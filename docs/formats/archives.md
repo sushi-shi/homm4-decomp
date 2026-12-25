@@ -62,16 +62,17 @@ tool must have closed the gaps and kept the order; how it did that is not known.
 - `storm.h4r`: three older directories, with 103, 123 and 124 members, and two older sounds, whole:
   `sound.Evil Sorceress.Flinch.h4d` with 224,013 bytes (now 35,343) and `sound.gargantuan.Melee.h4d` with 341,347 (now 58,777). The
   third names a member that is gone, `sound.dark champion.Cast_Spell.h4d`.
-- `text.h4r`: an older directory; whole: an older `strings.campaign_editor.dialogs.h4d` and `strings.intro voice over text.h4d`, a table of
-  98,570 bytes that begins with "General string table for Heroes 4", and one of 22,890 bytes.
+- `text.h4r`: an older directory; whole: the older `strings.campaign_editor.dialogs.h4d` and
+  `strings.intro voice over text.h4d` that it names, a table of 98,570 bytes that begins with "General string table for
+  Heroes 4", and one of 22,890 bytes.
 - `updates.h4r`: one whole member of 7,859 bytes and the rest of others.
 
 The other bytes begin in the middle of something older, whose beginning was written over.
 
 ### One late member
 
-`adv_object.rocks.Grass.20.h4d` in `heroes4.h4r` has the time 27 July 2018 and no folder. All other members of that archive are of
-June 2002 or older. Who changed it, and what, is not known.
+`adv_object.rocks.Grass.20.h4d` in `heroes4.h4r` has the time 27 July 2018 and no folder. All other members of that archive are
+older than June 2002. Who changed it, and what, is not known.
 
 ## A folder for an archive
 

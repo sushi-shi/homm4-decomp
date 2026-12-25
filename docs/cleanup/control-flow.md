@@ -43,6 +43,7 @@ homm4 debt --sites "comma operator"
 homm4 debt --sites "compiler expansion"
 ```
 
-On 25 December 2026: 4 `goto`, all in `draw_adventure_tile`, where they go on with the next column of a tile;
-2 bare blocks in `adventure_frame` (22 stay); 12 assignments in conditions, 8 of them where `adventure_frame` places its
-buttons and 3 around zlib; 5 commas; 8 expansions of the compiler (2 stay).
+On 25 December 2026 one assignment in a condition was open. What stays: 4 `goto`, all in `draw_adventure_tile`, where they leave
+two blocks and still count the light for the next column, which `continue` would not; 24 bare blocks; 3 assignments and 4
+commas around zlib and in a macro of Miles; 9 expansions of the compiler, which the debug build has written out.
+[Reconstruction debt](../todos/reconstruction_debt.md) has the numbers of the last round.

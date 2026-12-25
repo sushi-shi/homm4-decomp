@@ -3586,6 +3586,26 @@ void t_adventure_frame::replay_turn_finish()
 	}
 }
 
+// Evidence: the debug map has the name; the only caller has it inline, so the
+// linker dropped its own copy. The registers of the caller ask for the reference to the traits. The
+// debug build does not have the test of the expansion.
+bool create_creature_cheat(int command, t_creature_array& army)
+{
+	for (int i = 0; i < k_creature_cheat_count; i++)
+	{
+		if (k_creature_cheats[i][0] == command)
+		{
+			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+			t_creature_traits const& traits = get_traits(type);
+
+			if (traits.expansion <= get_installed_expansion())
+				army.add(type, 20);
+			return true;
+		}
+	}
+	return false;
+}
+
 // Evidence: key_down tests m_playback once more before both calls.
 void t_adventure_frame::pause_playback()
 {
@@ -3753,26 +3773,6 @@ bool create_artifact_cheat(int command, t_artifact& artifact)
 	case k_cheat_sword_of_the_gods:
 		artifact = get_default_artifact(k_artifact_sword_of_the_gods);
 		return true;
-	}
-	return false;
-}
-
-// Evidence: the debug map has the name; the only caller has it inline, so the
-// linker dropped its own copy. The registers of the caller ask for the reference to the traits. The
-// debug build does not have the test of the expansion.
-bool create_creature_cheat(int command, t_creature_array& army)
-{
-	for (int i = 0; i < k_creature_cheat_count; i++)
-	{
-		if (k_creature_cheats[i][0] == command)
-		{
-			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
-			t_creature_traits const& traits = get_traits(type);
-
-			if (traits.expansion <= get_installed_expansion())
-				army.add(type, 20);
-			return true;
-		}
 	}
 	return false;
 }

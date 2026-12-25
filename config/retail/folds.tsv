@@ -3624,6 +3624,5 @@ rva	name	reason
 0x4e1740	__chkstk	one function with two names: chkstk.obj of the runtime defines both at its start
 0x4e2fe0	_stricmp	equal bodies and references; the copy that was kept stands in stricmp
 0x4edd50	_strnicmp	equal bodies and references; the copy that was kept stands in strnicmp
-0x576698	??_C@_0L@LPCF@adv_object?$AA@	the same bytes as the prefix of the caches of adventure objects
 0x58edd4	??_7t_puzzle_window@@6Bt_window@@@	equal bodies and references; the copy that was kept stands in runtime
 0x58eeb0	??_7t_quest_log_window@@6Bt_window@@@	equal bodies and references; the copy that was kept stands in runtime

@@ -153,12 +153,12 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 			has_survivor = true;
 		else if (!has_hero && !has_survivor && i == amounts.size() - 1)
 			loss = amounts[i].amount - 1;
-		for (j = 0; j < t_creature_array::k_size; j++)
+		j = 0;
+		while (j < t_creature_array::k_size && loss != 0)
 		{
-			if (loss == 0)
-				break;
+			j++;
 
-			int               slot = j;
+			int               slot = j - 1;
 			t_creature const* creature = creatures[slot].get_const_creature();
 
 			if (creature == 0)

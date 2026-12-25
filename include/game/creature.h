@@ -57,7 +57,7 @@ public:
 	virtual int                          get_speed(t_creature_array const& army) const;
 	virtual int                          get_spell_points() const;
 	virtual int                          get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data,
-	                                                     int number) const; // the number of creatures if number is negative
+	                                                     int number) const; // a negative number stands for that of the stack
 	virtual t_skill_mastery              get_stealth_level() const;
 	virtual int                          get_stoning_chance() const;
 	virtual bool                         has_ability(t_creature_ability ability) const;

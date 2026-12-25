@@ -19,7 +19,7 @@ the link that needs it, and in the order of the first use:
                   namespace: this makes no code, and 2002 proves the spelling
     types         other parameters or another result: a mistake of ours, or a change of Complete
     name          the same code at the same place under another name: the name of 2002 is the original one
-    missing       we have no such function anywhere: a lost helper, or one that Complete no longer has
+    missing       no object of ours has it: a lost helper, one in our headers that nobody calls, or one that Complete dropped
     use           we have it, but only 2002 needs it in this unit: a lost call
     too early     we need it here, and 2002 first in a later unit: a call that the original did not have
     extra         2002 has no such function: new in Complete, or ours alone

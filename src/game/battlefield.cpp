@@ -2207,7 +2207,7 @@ void t_battlefield::begin_ranged_attack(t_combat_creature& creature, t_map_point
 	handler = add_2nd_argument(add_3rd_argument(bound_handler(*this, &t_battlefield::create_missile), is_retaliation), target);
 	animation->set_key_frame_handler(handler);
 	animation->set_end_handler(m_end_animation_handler);
-	creature.t_combat_actor::set_animation(animation);
+	creature.set_animation(animation);
 	creature.expend_shot();
 	m_data_cache.clear_paths();
 }
@@ -2786,7 +2786,7 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 
 			animation = new t_teleport_ability(creature, end, handler);
 			animation->display_action_message(message);
-			creature.t_combat_actor::set_animation(animation);
+			creature.set_animation(animation);
 			return true;
 		}
 
@@ -2794,7 +2794,7 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 
 		animation = new t_play_combat_flight(creature, end, handler);
 		animation->display_action_message(message);
-		creature.t_combat_actor::set_animation(animation);
+		creature.set_animation(animation);
 		return true;
 	}
 	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_prewalk, t_direction(path.back().direction)));
@@ -2815,7 +2815,7 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 
 	animation = new t_play_combat_walk(creature, path, handler);
 	animation->display_action_message(message);
-	creature.t_combat_actor::set_animation(animation);
+	creature.set_animation(animation);
 	return true;
 }
 
@@ -3228,6 +3228,8 @@ static t_external_string const k_text_melee_attack("combat_action.melee_attack")
 DATA(0x00aa0f80)
 static t_external_string const k_text_melee_retaliation("combat_action.melee_retaliation");
 
+// Evidence: the debug build of October 2002 has an assert between the message and the direction: the 24 bytes in front of the call
+// are those of a bool, a line, a file and a text. What it tests is not known: the condition is ours.
 VA(0x0056e680, 0x498)
 void t_battlefield::begin_melee_attack(t_combat_creature& creature, t_attackable_object& target, bool can_flinch, bool is_retaliation)
 {
@@ -3235,8 +3237,11 @@ void t_battlefield::begin_melee_attack(t_combat_creature& creature, t_attackable
 	t_handler_1<t_combat_creature&>        handler;
 	t_combat_action_message                message(creature, is_retaliation ? k_text_melee_retaliation : k_text_melee_attack,
 	                                               k_combat_action_message_priority_1);
-	t_direction                            direction = get_direction(creature, *target.get_object());
-	t_combat_actor_action_id               action;
+
+	assert(creature.is_alive());
+
+	t_direction              direction = get_direction(creature, *target.get_object());
+	t_combat_actor_action_id action;
 
 	if (crosses_wall(creature, target) != k_wall_bonus_none
 	    || target.is_in_tower())
@@ -3247,7 +3252,7 @@ void t_battlefield::begin_melee_attack(t_combat_creature& creature, t_attackable
 	m_data_cache.clear_paths();
 	animation = new t_play_combat_animation(creature, direction, action, true);
 	animation->display_action_message(message);
-	creature.t_combat_actor::set_animation(animation);
+	creature.set_animation(animation);
 	animation->set_end_handler(m_end_animation_handler);
 	if (creature.has_ability(k_ability_arc_breath_attack))
 		handler = multi_attack(creature, target, can_flinch, message, true);
@@ -4170,8 +4175,8 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 
 	center = position << 4;
 	half_size = footprint_size << 3;
-	center.row += half_size;
 	center.column += half_size;
+	center.row += half_size;
 	if (!creature.has_ability(k_ability_ignore_zones_of_control))
 	{
 		for (offset.row = 0; offset.row < size; offset.row++)
@@ -4350,7 +4355,7 @@ void t_battlefield::end_combat()
 	t_creature_array*                losses = context->get_losses();
 	t_counted_ptr<t_creature_stack>  leaders[2];
 	bool                             keeps_artifacts = context->keeps_artifacts();
-	t_creature_array**               armies = m_armies;
+	t_creature_array**               armies = get_armies();
 	int                              i;
 
 	leaders[0] = &m_armies[0]->get_leader();
@@ -4723,7 +4728,7 @@ void t_battlefield::begin_throw_potion(t_direction direction)
 	animation->set_key_frame_handler(handler);
 	animation->set_end_handler(m_end_animation_handler);
 	animation->display_action_message(message);
-	m_acting_creature->t_combat_actor::set_animation(animation);
+	m_acting_creature->set_animation(animation);
 	begin_action(true);
 }
 
@@ -4739,7 +4744,7 @@ void t_battlefield::begin_spell(t_direction direction, t_handler_1<t_combat_crea
 	animation->set_key_frame_handler(handler);
 	animation->set_end_handler(end_handler);
 	animation->display_action_message(message);
-	m_acting_creature->t_combat_actor::set_animation(animation);
+	m_acting_creature->set_animation(animation);
 }
 
 static t_direction get_spell_direction(t_combat_creature const* caster, t_combat_creature const* target);

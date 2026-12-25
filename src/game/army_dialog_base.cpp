@@ -1645,7 +1645,8 @@ bool t_army_dialog_base::is_restricted(bool army) const
 	if (!m_frame->can_act())
 		return true;
 
-	int player_number = m_frame->get_map()->get_local_player_number();
+	t_adventure_map* map = m_frame->get_map();
+	int              player_number = map->get_local_player_number();
 
 	if (army)
 		return m_army != 0 && m_army->get_owner_number() != player_number;

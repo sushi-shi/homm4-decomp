@@ -15,9 +15,15 @@
 //!
 //! Follows `t_resource_file_dir::read` at `0x00801450`, which accepts versions 2 to 5.
 
+mod block;
+mod deflate;
+mod gzip;
+
 use core::fmt;
 
 use homm4_read::Reader;
+
+pub use gzip::{room, NoRoom, Packer};
 
 /// Bytes of the header.
 pub const HEADER_SIZE: usize = 8;

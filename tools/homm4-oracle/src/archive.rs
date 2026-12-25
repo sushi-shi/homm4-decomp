@@ -11,6 +11,9 @@ use homm4_h4r::{Content, Directory, Entry, Extent, Header, HEADER_SIZE};
 /// A failure with the archive and member it belongs to.
 pub type Failure = String;
 
+/// Packed bytes held at once.
+const BATCH: usize = 64 << 20;
+
 /// An open archive.
 pub struct Archive {
     path: PathBuf,
@@ -79,6 +82,26 @@ impl Archive {
             Ok(()) => Ok(bytes),
             Err(error) => Err(format!("{} {}: {error}", self.name(), latin1(entry.name))),
         }
+    }
+
+    /// The members as they stand in the archive, in parts that fit into memory. They are read one after the other, for the
+    /// sake of hard disks; the caller can work on those of a part in parallel.
+    pub fn batches<'a>(
+        &'a self,
+        mut entries: Vec<Entry<'a>>,
+    ) -> impl Iterator<Item = Vec<(Entry<'a>, Result<Vec<u8>, Failure>)>> + 'a {
+        entries.sort_by_key(|entry| extent(entry).map(|extent| extent.offset));
+        let mut entries = entries.into_iter().peekable();
+        std::iter::from_fn(move || {
+            let mut batch = Vec::new();
+            let mut size = 0;
+            while let Some(entry) = entries.next_if(|_| size < BATCH) {
+                let packed = self.packed(&entry);
+                size += packed.as_ref().map_or(0, Vec::len);
+                batch.push((entry, packed));
+            }
+            (!batch.is_empty()).then_some(batch)
+        })
     }
 
     /// Unpacks what [`Self::packed`] read; nothing for an alias.

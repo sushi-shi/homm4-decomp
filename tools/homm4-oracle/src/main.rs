@@ -8,6 +8,7 @@
 //! homm4-oracle show    ARCHIVE NAME                    a member as text
 //! homm4-oracle show    FILE                            a file outside the archives as text
 //! homm4-oracle fields  KIND FIELDS FILE|FOLDER...      what the readers find in all files of a kind
+//! homm4-oracle repack  FILE|FOLDER...                  everything packed again and compared with the old bytes
 //! ```
 //!
 //! FILE is an archive or a file that the game keeps outside of them.
@@ -20,6 +21,7 @@ mod fields;
 mod loose;
 mod palette;
 mod read;
+mod repack;
 mod show;
 
 use std::path::{Path, PathBuf};
@@ -35,7 +37,8 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle census [--kind KIND] FILE|FOLDER...
        homm4-oracle show ARCHIVE NAME
        homm4-oracle show FILE
-       homm4-oracle fields KIND FIELDS FILE|FOLDER...";
+       homm4-oracle fields KIND FIELDS FILE|FOLDER...
+       homm4-oracle repack FILE|FOLDER...";
 
 fn main() -> ExitCode {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
@@ -66,6 +69,9 @@ fn main() -> ExitCode {
                 sources.iter().for_each(|source| println!("{}", source.display()));
                 !sources.is_empty()
             }),
+        ["repack", ref paths @ ..] if !paths.is_empty() => {
+            Input::open(paths).and_then(|input| repack::run(&input.archives, &input.files))
+        }
         _ => Err(USAGE.to_owned()),
     };
     match result {

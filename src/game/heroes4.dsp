@@ -5065,6 +5065,10 @@ SOURCE=..\..\include\game\random_names.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\random_number_generator.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\random_town.h
 # End Source File
 # Begin Source File

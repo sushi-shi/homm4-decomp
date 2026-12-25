@@ -1,3 +1,7 @@
 # Developer Studio project files are CRLF; the IDE rejects any other form.
 *.dsp -text
 *.dsw -text
+
+# The headers of the vendors stay byte for byte as they were published, with CRLF line ends.
+vendor/bink-1.0j/** -text
+vendor/miles-6.1c/** -text

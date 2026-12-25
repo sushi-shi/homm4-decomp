@@ -13,6 +13,7 @@
 #include "combat_creature_list.h"
 #include "combat_spell_registration.h"
 #include "combat_spell_single_target.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -61,7 +62,7 @@ t_spell_pair const k_mass_spells[] =
 	{ k_spell_mass_spiritual_fervor, k_spell_spiritual_fervor },
 	{ k_spell_mass_weakness, k_spell_weakness }
 };
-int const k_mass_spell_count = sizeof(k_mass_spells) / sizeof(k_mass_spells[0]);
+int const k_mass_spell_count = ELEMENTS_OF(k_mass_spells);
 
 class t_mass_spell_factory : public t_spell_factory_base
 {

@@ -2,7 +2,6 @@
 #include "precompiled.h"
 #include "combat_creature_icon.h"
 
-#include "battlefield.h"
 #include "combat_window.h"
 #include "dialog_combat_creature.h"
 #include "va.h"

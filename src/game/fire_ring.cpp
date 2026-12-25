@@ -232,7 +232,7 @@ t_mouse_window* t_fire_ring::mouse_move(t_screen_point const& point, std::string
 	t_counted_ptr<t_combat_creature> creature;
 	t_combat_creature_list           targets;
 	t_map_point_2d                   cell;
-	t_mouse_window*                  cursor = m_battlefield.get_blocked_cursor();
+	t_mouse_window*                  cursor = m_battlefield.get_blocked_cursor(); // Dead in retail (never read)
 
 	if (!can_cast(point, creature, cell, targets, &help_text))
 	{

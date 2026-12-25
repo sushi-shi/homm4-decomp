@@ -68,6 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     one = commands.add_parser("symbols", description=symbols.__doc__,
                               formatter_class=argparse.RawDescriptionHelpFormatter)
     one.add_argument("unit", nargs="*")
+    one.add_argument("--table", action="store_true", help="the witnesses as the table of docs/vc6/state-oracle.md")
     one.set_defaults(run=symbols.run)
 
     one = commands.add_parser("cb")

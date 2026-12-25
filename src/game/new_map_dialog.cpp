@@ -210,7 +210,7 @@ public:
 		int result = string_insensitive_compare(left->get_name(), right->get_name());
 
 		return result < 0
-		       || result == 0 && string_insensitive_compare(left->get_file_name(), right->get_file_name()) < 0;
+		       || (result == 0 && string_insensitive_compare(left->get_file_name(), right->get_file_name()) < 0);
 	}
 };
 
@@ -225,7 +225,7 @@ public:
 		int left_value = get_map_header(*left).human_team_count;
 		int right_value = get_map_header(*right).human_team_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -240,7 +240,7 @@ public:
 		int left_value = get_map_header(*left).difficulty;
 		int right_value = get_map_header(*right).difficulty;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -255,7 +255,7 @@ public:
 		int left_value = get_map_header(*left).human_player_count;
 		int right_value = get_map_header(*right).human_player_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -270,7 +270,7 @@ public:
 		int left_value = get_map_header(*left).player_count;
 		int right_value = get_map_header(*right).player_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -285,7 +285,7 @@ public:
 		int left_value = get_map_header(*left).size;
 		int right_value = get_map_header(*right).size;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -311,7 +311,7 @@ public:
 		bool left_value = left_header.is_multiplayer;
 		bool right_value = right_header.is_multiplayer;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -385,7 +385,7 @@ DATA(0x00ac0418) static std::string const k_map_type_names[] = {"original", "exp
 DATA(0x00ac0408) static std::string const k_multiplayer_suffix = "_multiplayer";
 
 VA(0x007b04b0, 0x1c5)
-static std::string get_map_type_help_name(t_map_header const& header)
+std::string get_map_type_help_name(t_map_header const& header)
 {
 	std::string name = "map_type_";
 
@@ -649,8 +649,8 @@ void t_new_map_item::set_visible(bool visible)
 DATA(0x00ac03d8) extern t_external_string const k_text_cancel_button("cancel");
 DATA(0x00ac03c0) extern t_external_string const k_text_next("new_map_next.misc");
 DATA(0x00ac03a8) extern t_external_string const k_text_play_this_map("play_map");
-DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map"); // not used
-DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");    // not used
+DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map"); // Dead in retail (never read)
+DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");    // Dead in retail (never read)
 
 VA(0x007b2b30, 0x91c)
 t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
@@ -718,12 +718,12 @@ t_toggle_button* t_new_map_dialog::create_toggle_button(std::string const& name,
 	return button;
 }
 
-// Not used: their constructors show them.
+// Dead in retail (never read): the game constructs them.
 static t_screen_point const k_title_margin(8, 4);
 static int const            k_title_height = k_title_margin.y + 44;
 
 DATA(0x00ac0358) static t_external_string const k_text_details("details");
-DATA(0x00ac0340) static t_external_string const k_text_details_help("details_help"); // not used
+DATA(0x00ac0340) static t_external_string const k_text_details_help("details_help"); // Dead in retail (never read)
 
 VA(0x007b3ce0, 0x17d1)
 void t_new_map_dialog::create_controls()
@@ -813,6 +813,7 @@ void t_new_map_dialog::create_controls()
 	set_help(m_allies_button.get(), help_block, "allied");
 	m_map_type_button = create_toggle_button("map_type", button_origin, k_sort_map_type, m_grid.get());
 	set_help(m_map_type_button.get(), help_block, "map_type");
+	// the parent keeps it
 	t_window* window = new t_bitmap_layer_window(m_bitmaps->find("description_box"), origin, m_background.get(), true);
 	rect = m_bitmaps->find("description")->get_rect() + origin;
 	m_description_window = new t_text_window(get_font(16), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false,

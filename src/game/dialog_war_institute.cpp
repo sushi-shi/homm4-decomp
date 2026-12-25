@@ -45,7 +45,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 	t_screen_point               position;
 	t_bitmap_layer const*        layer;
 	t_window*                    background;
-	t_window*                    window;
+	t_window*                    window; // the parent keeps each of them
 	t_text_window*               text_window;
 	t_button*                    button;
 	std::vector<t_hero*>         rejected_heroes; // Dead in retail (never used)

@@ -16,7 +16,7 @@ t_animation* t_scaled_animation_cache_data::do_read(std::streambuf& stream, t_pr
 	if (animation.read(stream, handler))
 	{
 		// Evidence: the call is in both builds, and nothing uses its result.
-		t_screen_rect  window_rect = get_main_window_rect();
+		t_screen_rect  window_rect = get_main_window_rect(); // Dead in retail (never read)
 		t_screen_point origin = m_origin;
 
 		if (animation.size() > 0)

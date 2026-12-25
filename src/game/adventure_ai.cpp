@@ -130,7 +130,7 @@ void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const
 	t_adventure_map* map = attacker.get_map();
 
 	if (!attacker_is_human && !defender_is_human
-	    && (attacking_player == 0 && defending_player != 0 || attacking_player != 0 && defending_player == 0))
+	    && ((attacking_player == 0 && defending_player != 0) || (attacking_player != 0 && defending_player == 0)))
 	{
 		float effectiveness = 0;
 
@@ -914,8 +914,8 @@ void t_adventure_ai::calculate_threat()
 
 		// Retail bug: the last condition is never true, because it compares the kind of the patrol and not its radius.
 		if (army.get() == m_army
-		    || owner != 0 && (owner->get_team() == m_player->get_team() || owner->is_eliminated())
-		    || army->empty() || army->is_graveyard() || owner == 0 && army->get_patrol_type() == -1)
+		    || (owner != 0 && (owner->get_team() == m_player->get_team() || owner->is_eliminated()))
+		    || army->empty() || army->is_graveyard() || (owner == 0 && army->get_patrol_type() == -1))
 			continue;
 
 		std::list<t_adv_map_point> const& points = get_cache().get_danger_points(&m_map, army);
@@ -1064,7 +1064,7 @@ void t_adventure_ai::move_current_army()
 	int  movement = m_army->get_movement();
 	bool searches_all = false;
 
-	if (m_moving_last_army && !m_army_data->has_moved_once() || impending_defeat() || m_is_in_danger)
+	if ((m_moving_last_army && !m_army_data->has_moved_once()) || impending_defeat() || m_is_in_danger)
 	{
 		searches_all = true;
 		movement = std::numeric_limits<int>::max();
@@ -1370,7 +1370,7 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 		bool                    is_dangerous = total_danger > 0.95f;
 		bool                    is_trigger = tile.is_trigger(point.on_bridge);
 
-		if (!is_trigger && (seeks_safety && !is_dangerous || m_is_in_danger && danger < 1.0f) && !m_has_single_threat)
+		if (!is_trigger && ((seeks_safety && !is_dangerous) || (m_is_in_danger && danger < 1.0f)) && !m_has_single_threat)
 		{
 			safe_points.push_back(point);
 			continue;
@@ -1408,7 +1408,7 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 		{
 			t_ai_town_data_cache* town_data = town->get_ai_town_data_cache();
 
-			if (impending_defeat() || town_data->is_threatened() && town_data->get_value_drop() >= 0.95f)
+			if (impending_defeat() || (town_data->is_threatened() && town_data->get_value_drop() >= 0.95f))
 			{
 				m_urgent_destinations.push_back(point);
 				destinations.push_back(point);
@@ -1619,7 +1619,7 @@ void t_adventure_ai::mark_shipyards()
 		bool                  has_shipyard = town->has(k_building_shipyard);
 
 		if (has_shipyard
-		    || town->can_build(k_building_shipyard) && town->is_enabled(k_building_shipyard) && !town->has_built())
+		    || (town->can_build(k_building_shipyard) && town->is_enabled(k_building_shipyard) && !town->has_built()))
 		{
 			t_building_traits const& traits = get_traits(town->get_type(), k_building_shipyard);
 			t_material_array         cost = m_ship_cost;
@@ -1835,7 +1835,7 @@ float t_adventure_ai::scale_for_aggression(t_player const* player, t_player cons
 VA(0x00480990, 0x36)
 float t_adventure_ai::scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const
 {
-	if (attacker != 0 && defender != 0 && attacker->get_team() == defender->get_team() || attacker == 0 && defender == 0)
+	if ((attacker != 0 && defender != 0 && attacker->get_team() == defender->get_team()) || (attacker == 0 && defender == 0))
 		return 0;
 	return 1;
 }
@@ -1990,7 +1990,7 @@ void t_adventure_ai::do_neutral_player()
 		do
 			++iter;
 		while (iter != m_map.get_armies_end() && ((*iter)->get_owner() != 0 || (*iter)->is_graveyard()));
-		int patrol_type = army->get_patrol_type();
+		t_patrol_type patrol_type = army->get_patrol_type();
 
 		if (patrol_type == k_patrol_guard)
 		{
@@ -2356,7 +2356,7 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 
 			if (enemy != 0)
 			{
-				if (enemy->is_boat() && enemy->empty() || enemy->is_graveyard() || !should_neutral_army_attack(army, *enemy))
+				if ((enemy->is_boat() && enemy->empty()) || enemy->is_graveyard() || !should_neutral_army_attack(army, *enemy))
 					continue;
 				if (enemy->get_stealth_level() > army.get_anti_stealth_level())
 					continue;
@@ -2381,8 +2381,8 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 
 				t_creature_array* garrison = object->get_creature_array();
 
-				if (garrison != 0 && army.get_living_hero_count() != 0 && !garrison->empty()
-				        && !should_neutral_army_attack(army, *garrison)
+				if ((garrison != 0 && army.get_living_hero_count() != 0 && !garrison->empty()
+				        && !should_neutral_army_attack(army, *garrison))
 				    || path_finder.get_existing_data(point).enemy_near)
 					continue;
 				if (dynamic_cast<t_owned_adv_object*>(object) != 0)
@@ -3300,7 +3300,7 @@ bool t_ai_army_builder::find_best_swap(int& weak_index, int& strong_index)
 
 			int new_hero_count = m_strong_army.get_living_hero_count();
 
-			if (old_hero_count < new_hero_count && new_hero_count > 2 || new_hero_count == 0 && old_hero_count != 0)
+			if ((old_hero_count < new_hero_count && new_hero_count > 2) || (new_hero_count == 0 && old_hero_count != 0))
 			{
 				m_strong_army.swap(stack, i);
 				continue;
@@ -3912,7 +3912,7 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 	if (hero_count >= max_hero_count)
 		return;
 	if (town.get_tavern_delay() == 0
-	    && (m_army->can_add_hero() || m_other.get() != 0 && m_other->can_add_hero()))
+	    && (m_army->can_add_hero() || (m_other.get() != 0 && m_other->can_add_hero())))
 	{
 		for (int i = 0; i < t_creature_array::k_size; i++)
 		{
@@ -4085,7 +4085,7 @@ float t_creature_purchaser::do_best_purchase()
 			continue;
 		}
 
-		t_material_array total_cost = option.cost * option.count;
+		t_material_array total_cost = option.cost * option.count; // Dead in retail (never read)
 
 		if (option.building_cost != 0 && m_has_built)
 		{
@@ -4135,7 +4135,7 @@ float t_creature_purchaser::do_best_purchase()
 				bool              can_add = place.can_add(option.type);
 
 				// What stands there goes to the other army.
-				if (is_empty || !can_add && m_other.get() != 0 && m_other->can_add(place.get_creature_type()))
+				if (is_empty || (!can_add && m_other.get() != 0 && m_other->can_add(place.get_creature_type())))
 				{
 					if (is_empty)
 					{

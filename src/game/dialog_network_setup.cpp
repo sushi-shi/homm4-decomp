@@ -277,6 +277,7 @@ void t_network_setup::begin(t_button* button)
 	peer->lock(true);
 
 	t_network_peer::t_player_map const&          players = peer->get_players();
+	// Dead in retail (never read):
 	unsigned long                                local_id = get_network_manager()->get_local_player_id();
 	t_network_peer::t_player_map::const_iterator it = players.begin();
 	t_network_peer::t_player_map::const_iterator end = players.end();

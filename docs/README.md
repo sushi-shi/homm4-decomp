@@ -22,11 +22,17 @@ Start with [Quickstart](../README.md#quickstart) and
 
 - [Source cleanup](cleanup/README.md)
 
+## What the code shows about the game
+
+- [Errors, cut features and hidden things](research/dead-code.md), for players
+- [Limits of the engine](engine-limits.md): the most of everything, and what happens above it
+
 ## Tooling and reference
 
 - [Data flow](tooling/data-flow.md) through the tools
 - [The tables in `config`](../config/README.md)
 - [Versions of the game](reference/retail-versions.md)
+- [Objects by compiler](reference/linked-objects.md): which libraries our link still lacks
 - [Vendor dependencies](../vendor/README.md)
 
 ## Outstanding work

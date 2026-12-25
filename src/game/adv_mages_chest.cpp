@@ -38,7 +38,7 @@ VA(0x00443e20, 0x685)
 void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                          t_adventure_frame* frame)
 {
-	t_player*  player = army->get_owner();
+	t_player*  player = army->get_owner(); // Dead in retail (never read)
 	t_artifact artifact;
 
 	artifact = get_default_artifact(m_artifact);

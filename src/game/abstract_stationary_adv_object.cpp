@@ -178,7 +178,7 @@ bool t_abstract_stationary_adv_object::animates() const
 	t_impl const& impl = *m_impl;
 
 	return impl.m_model->get_image().get_frame_count() > 1
-	    || impl.m_flag.get() != 0 && impl.m_flag->get_frame_count() > 1;
+	    || (impl.m_flag.get() != 0 && impl.m_flag->get_frame_count() > 1);
 }
 
 VA(0x00412260, 0x5c)

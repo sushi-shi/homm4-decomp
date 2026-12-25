@@ -192,7 +192,9 @@ impl Input {
 
     /// Whether the file is one of the game.
     fn add(&mut self, path: &Path) -> Result<bool, Failure> {
-        if path.extension().is_some_and(|end| end.eq_ignore_ascii_case("h4r")) {
+        let is_archive = path.extension().is_some_and(|end| end.eq_ignore_ascii_case("h4r"))
+            || path.file_name().is_some_and(|name| name.eq_ignore_ascii_case("carryover.dat"));
+        if is_archive {
             self.archives.push(Archive::open(path)?);
             return Ok(true);
         }

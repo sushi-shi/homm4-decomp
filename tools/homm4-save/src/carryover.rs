@@ -3,9 +3,13 @@
 //! No file with it was there to try this on: it follows the game's `read` and `write` alone.
 
 use homm4_map::{Colour, Mastery, Skill};
+use homm4_read::Reader;
 
 use crate::part::record;
-use crate::{Artifact, As, Each, HeroClass, Listed, Maybe, Of, Owner, Slot, SpellSet, Stat, Text, TownKind, Versioned};
+use crate::{
+    Artifact, As, Buffer, CampaignState, Each, Error, Frame, HeroClass, Listed, Maybe, Of, Optional, Owner, Part,
+    Place, Slot, SpellSet, Stat, Text, TownKind, Versioned,
+};
 
 /// Heroes that wait for the next map, with their number in front.
 ///
@@ -29,6 +33,27 @@ record! {
         human_heroes: Pool<'a> [2..],
         /// One for each map that is won.
         scores: Listed<'a, u16, Score> [3..],
+    }
+}
+
+record! {
+    /// What a finished campaign leaves for others: a member of the archive `data/carryover.dat`, with the name of the
+    /// campaign; `t_cross_campaign_carryover::read` at `0x006586d0`, `write` at `0x00658790`.
+    ///
+    /// A campaign that lets nobody take its heroes says only that it is won.
+    pub struct FinishedCampaign<'a>: "a finished campaign", 1 {
+        old_carryover: Buffer<'a, CampaignState> [..1],
+        carryover: Optional<Buffer<'a, CampaignState>> [1..],
+    }
+}
+
+impl<'a> Versioned<FinishedCampaign<'a>> {
+    /// Reads a member of the archive.
+    ///
+    /// # Errors
+    /// When the game could not have written it.
+    pub fn from_member(reader: &mut Reader<'a>) -> Result<Self, Error> {
+        Self::read(reader, Place::top(Frame::default()))
     }
 }
 

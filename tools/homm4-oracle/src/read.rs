@@ -8,7 +8,7 @@ use homm4_read::Reader;
 use homm4_resource::{
     AdvActor, Battlefield, Castle, CombatActor, HighScores, ObstacleTable, Sound, StringTable, Table,
 };
-use homm4_save::SavedGame;
+use homm4_save::{FinishedCampaign, Part, SavedGame, Versioned};
 
 use crate::archive::{latin1, Failure};
 use crate::{campaign, saved};
@@ -28,13 +28,16 @@ fn data(kind: &str, reader: &mut Reader<'_>) -> Option<Result<(), Failure>> {
         "castle" => checked(Castle::read(reader)),
         "combat_actor" => checked(CombatActor::read(reader)),
         "combat_header_table_cache" => checked(ObstacleTable::read(reader)),
+        "cross_campaign_carryover" => Versioned::<FinishedCampaign>::from_member(reader)
+            .map_err(|error| error.to_string())
+            .and_then(|campaign| saved::packages(|view| campaign.show(view))),
         "game_maps" => campaign::member(reader).and_then(|file| campaign::read(&mut Reader::new(&file))),
         "h4c" => campaign::read(reader),
         "high_scores" => checked(HighScores::read(reader)),
         "palette" => palette(reader),
-        "saved_game" => {
-            SavedGame::read(reader).map_err(|error| error.to_string()).and_then(|game| saved::packages(&game))
-        }
+        "saved_game" => SavedGame::read(reader)
+            .map_err(|error| error.to_string())
+            .and_then(|game| saved::packages(|view| game.show(view))),
         "sound" => checked(Sound::read(reader)),
         "strings" => checked(StringTable::read(reader)),
         "table" => checked(Table::read(reader)),

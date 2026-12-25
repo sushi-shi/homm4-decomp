@@ -75,19 +75,17 @@ void t_adventure_event_mover::preprocess_path(t_adventure_path const& path, t_le
 
 	for (i = 0; i < size; i++)
 	{
-		t_adv_map_point const* point = &path[i];
-
-		if (*point == position)
+		if (path[i] == position)
 			index = i;
 	}
 
 	t_adventure_path::const_iterator step = path.end();
 
-	for (i = size; i > 0;)
+	while (size > 0)
 	{
-		i--;
+		size--;
 		step--;
-		if (i <= index)
+		if (size <= index)
 			m_path.push_back(*step);
 	}
 }
@@ -95,16 +93,15 @@ void t_adventure_event_mover::preprocess_path(t_adventure_path const& path, t_le
 VA(0x0049af20, 0x64)
 void t_adventure_event_mover::update()
 {
-	if (!m_is_finished)
+	if (m_is_finished)
+		return;
+	if (m_mover != 0 && m_mover->is_done() == true)
 	{
-		if (m_mover != 0 && m_mover->is_done() == true)
-		{
-			m_mover = 0;
-			m_end_time = get_time();
-		}
-		if (m_end_time < get_time() && m_mover == 0)
-			finished();
+		m_mover = 0;
+		m_end_time = get_time();
 	}
+	if (m_end_time < get_time() && m_mover == 0)
+		finished();
 }
 
 VA(0x0049af90, 0x224)
@@ -126,7 +123,7 @@ bool t_adventure_event_mover::read(std::streambuf& stream, int version)
 		static_cast<t_level_map_point_2d>(m_start) = start;
 		static_cast<t_level_map_point_2d>(m_destination) = destination;
 	}
-	m_first_direction = get<int>(stream);
+	m_first_direction = get<t_direction>(stream);
 	m_direction = get<t_direction>(stream);
 	if (version >= 42)
 		m_path.read(stream);

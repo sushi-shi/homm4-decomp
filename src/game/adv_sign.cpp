@@ -32,7 +32,7 @@ t_adv_sign::t_adv_sign(std::string const& model_name)
 {
 }
 
-// Retail bug: the sound is that of the shipyard. The table of sounds has one for the sign too.
+// Retail bug: the sound that is heard is that of the shipyard, see t_dialog_sound_type.
 VA(0x0046db80, 0x230)
 void t_adv_sign::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                   t_adventure_frame* frame)

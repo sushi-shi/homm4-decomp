@@ -3,6 +3,7 @@
 #include "dialog_choose_lord.h"
 
 #include <algorithm>
+#include <assert.h>
 
 #include "abstract_town.h"
 #include "bitmap_group_cache.h"
@@ -263,8 +264,10 @@ VA(0x0069e290, 0x57a)
 void t_dialog_choose_lord::update_display(int index)
 {
 	assert(index >= 0 && index < k_display_count);
+	assert(m_displays[index].hero == -1 || index < m_heroes.size());
 	if (m_displays[index].hero == -1)
 		return;
+	assert(m_displays[index].hero < m_heroes.size());
 	m_displays[index].town->set_visible(true);
 	m_displays[index].name->set_visible(true);
 	m_displays[index].skill->set_visible(true);

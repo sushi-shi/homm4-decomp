@@ -1,6 +1,4 @@
 // Something that has to know what happens to the adventure frame, such as a dialog that closes when a turn ends.
-//
-// Evidence: partial, from the constructor (0x004ca8f0) and the function table (0x00979aa4).
 #ifndef ADVENTURE_FRAME_LISTENER_H
 #define ADVENTURE_FRAME_LISTENER_H
 

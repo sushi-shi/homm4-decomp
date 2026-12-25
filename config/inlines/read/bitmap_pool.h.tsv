@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_bitmap_pool::get_cache(int) const	1d37f25120d1	names5	equal to 2002

@@ -1050,6 +1050,10 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 				}
 				else
 				{
+					// Evidence: the calls that the release code copies need this constructor. The debug build of 2002 does
+					// not have it: there the declaration below sets the variable.
+					t_map_point_2d other_pos;
+
 					while (position != view_cell.object_subimage_begin())
 					{
 						int                          other_id = position[-1].object_id;
@@ -1059,8 +1063,9 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 						if (other.subimage_is_underlay(other_subimage))
 							break;
 
-						t_map_point_2d other_pos = get_object_pos(other_id);
-						int            other_depth
+						other_pos = get_object_pos(other_id);
+
+						int other_depth
 						    = -(other_pos.row + other_pos.column) + other.get_subimage_depth_offset(other_subimage);
 
 						if (subimage_depth < other_depth

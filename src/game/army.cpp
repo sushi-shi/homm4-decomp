@@ -135,7 +135,7 @@ void t_army::init()
 	m_in_owner_object_list = false;
 	m_scouting_range = 0;
 	m_ai_wander_direction = -1;
-	m_initial_importance = (t_ai_importance)0;
+	m_initial_importance = k_ai_importance_normal;
 	m_sleeping = false;
 	m_add_start_creatures = false;
 	std::fill(m_built_in_events, m_built_in_events + k_army_scriptable_event_count,
@@ -1034,7 +1034,7 @@ bool t_army::read(std::streambuf& stream, int version)
 	if (version < 2)
 		m_boat_type = k_town_none;
 	else
-		m_boat_type = (t_town_type)get<char>(stream);
+		m_boat_type = t_town_type(get<char>(stream));
 	if (version < 5)
 	{
 		if (!read_version(stream, 0))
@@ -1068,7 +1068,7 @@ bool t_army::read(std::streambuf& stream, int version)
 	}
 	if (version >= 5)
 	{
-		m_initial_alignment = (t_town_type)get<char>(stream);
+		m_initial_alignment = t_town_type(get<char>(stream));
 		m_initial_creature_experience = get<int>(stream);
 		m_initial_growth = get<int>(stream);
 		m_initial_hero_experience = get<int>(stream);
@@ -1078,9 +1078,9 @@ bool t_army::read(std::streambuf& stream, int version)
 	if (version >= 6)
 		m_ai_wander_direction = get<char>(stream);
 	if (version < 8)
-		m_initial_importance = (t_ai_importance)0;
+		m_initial_importance = k_ai_importance_normal;
 	else
-		m_initial_importance = (t_ai_importance)get<unsigned char>(stream);
+		m_initial_importance = t_ai_importance(get<unsigned char>(stream));
 	m_trigger_location = m_position;
 	return true;
 }
@@ -1106,7 +1106,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		return false;
 	if (version >= 2)
 	{
-		m_initial_color = (t_player_color)get<unsigned char>(stream);
+		m_initial_color = t_player_color(get<unsigned char>(stream));
 		if (m_initial_color < 0 || m_initial_color >= k_player_color_count)
 			return false;
 	}
@@ -1129,7 +1129,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	{
 		if (version < 5 || get<char>(stream) != 0)
 		{
-			set_patrol_type((t_patrol_type)(get<char>(stream) + 1));
+			set_patrol_type(t_patrol_type(get<char>(stream) + 1));
 			set_patrol_radius(get<char>(stream));
 			if (get_patrol_radius() < 0)
 				set_patrol_type(k_patrol_none);
@@ -1157,16 +1157,16 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	if (version >= 7)
 	{
-		m_boat_type = (t_town_type)get<char>(stream);
+		m_boat_type = t_town_type(get<char>(stream));
 		if (m_boat_type != k_town_none && (m_boat_type < 0 || m_boat_type >= k_town_type_count))
 			return false;
 	}
 	else
 		m_boat_type = k_town_none;
 	if (version < 8)
-		m_initial_importance = (t_ai_importance)0;
+		m_initial_importance = k_ai_importance_normal;
 	else
-		m_initial_importance = (t_ai_importance)get<unsigned char>(stream);
+		m_initial_importance = t_ai_importance(get<unsigned char>(stream));
 	set_importance(m_initial_importance);
 	if (version < 9)
 		m_add_start_creatures = false;
@@ -1783,7 +1783,7 @@ void t_army::compute_initial_alignment_and_xp()
 		if (experience[i] > best)
 		{
 			best = experience[i];
-			m_initial_alignment = (t_town_type)i;
+			m_initial_alignment = t_town_type(i);
 		}
 	}
 }

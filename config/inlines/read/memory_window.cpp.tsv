@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_memory_window::on_idle()	46328eb98a3b	codecs2	equal to 2002
+-::t_memory_window::t_memory_window()	7bcfd6945616	codecs2	equal to 2002
+close_memory_window()	3cc7dde3214b	codecs2	equal to 2002
+memory_window_is_open()	9de71b007d2a	codecs2	equal to 2002
+move_memory_window_to_front()	98da0c5aad49	codecs2	equal to 2002
+show_memory_window()	e15243520aa2	codecs2	Complete: asks show_cheat_menus

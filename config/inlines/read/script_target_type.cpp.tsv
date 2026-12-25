@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+is_valid(t_script_context, t_script_army_target)	00574749121e	h4-combatwin	read beside 2002, no difference
+is_valid(t_script_context, t_script_hero_target)	4df232b6c5d9	h4-combatwin	read beside 2002, no difference
+is_valid(t_script_context, t_script_player_target)	552f22074a20	h4-combatwin	read beside 2002, no difference
+is_valid(t_script_context, t_script_stack_target)	6daeb3e396bc	h4-combatwin	read beside 2002, no difference

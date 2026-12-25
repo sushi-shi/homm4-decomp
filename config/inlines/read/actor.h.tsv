@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_actor::get_action() const	7c04e82ed8d0	codecs2	equal to 2002
+t_actor::get_direction() const	80edcb3fc170	codecs2	equal to 2002
+t_actor::get_frame() const	7a94fc4b1123	codecs2	equal to 2002
+t_actor::get_frame_count() const	9f80cca7b013	codecs2	equal to 2002
+t_actor::get_frame_delay() const	ad511675a22d	codecs2	equal to 2002

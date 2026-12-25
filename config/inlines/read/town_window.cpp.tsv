@@ -15,7 +15,7 @@ name	hash	by	note
 -::t_layout_cache::t_layout_cache(const std::string &, double)	4e2318cc2b2f	h4-townwin	read beside 2002, nothing lost
 -::t_layout_cache_data::do_read(std::streambuf &, t_progress_handler *)	124ebc25dd04	h4-townwin	read beside 2002, nothing lost
 -::t_layout_cache_data::get_unscaled_origin(const std::string &) const	031a9cb5ed2e	h4-townwin	read beside 2002, nothing lost
--::t_layout_cache_data::t_find_origin::operator()(const t_layer_origin &, const std::string &)	289372f25b2a	h4-townwin	read beside 2002, nothing lost
+-::t_layout_cache_data::t_find_origin::operator()(const t_layer_origin &, const std::string &)	d4a5bd92def1	h4-townwin	read beside 2002, nothing lost
 -::t_layout_cache_data::t_layout_cache_data(const std::string &, double)	7e0867da3e78	h4-townwin	read beside 2002, nothing lost
 -::t_town_animation_array::get_cache(t_town_type, t_town_building) const	e56966a4ccae	h4-townwin	read beside 2002, nothing lost
 -::t_town_animation_array::get_highlight(t_town_type, t_town_building) const	97afc123db13	h4-townwin	read beside 2002, nothing lost
@@ -23,7 +23,7 @@ name	hash	by	note
 -::t_town_animation_array::t_town_animation_array(double)	0acf5fdc0db0	h4-townwin	read beside 2002, nothing lost
 -::t_visiting_army_selector::choose_visiting_army(t_town *)	5e284c8e9154	h4-townwin	read beside 2002, nothing lost
 -::t_visiting_army_selector::choose_visiting_army_helper(const t_adv_map_point &, const t_adv_map_point &, bool &)	f9cfc86673e3	h4-townwin	read beside 2002, nothing lost
-add_creature_icon(t_town_window::t_dwelling_icon &, t_creature_type, int, int)	43ad5ceaa0a4	h4-townwin	three bytes
+add_creature_icon(t_town_window::t_dwelling_icon &, t_creature_type, int, int)	07523b41a8a0	h4-townwin	three bytes
 check_garrison_space(t_town *, t_creature_type)	2219e1784d85	h4-townwin	two bytes
 create_animation_window(t_abstract_cache<t_animation> *, t_button *, t_bitmap_layer_window *, t_screen_point)	549de147e2b9	h4-townwin	2002 stores the three new windows and has one call more before the background; Complete's code has neither
 get_animation(t_town_type, t_town_building)	871e93a8b654	h4-townwin	read beside 2002, nothing lost
@@ -52,10 +52,10 @@ t_town_window::close_dialog()	5984130f60df	h4-townwin	Complete's listener, not i
 t_town_window::close_garrison_window()	f9697d8ffd1c	h4-townwin	read beside 2002, nothing lost
 t_town_window::close_with_dialogs()	0b77ad429e41	h4-townwin	Complete's listener, not in 2002
 t_town_window::create_army()	02477218ea76	h4-townwin	read beside 2002, nothing lost
-t_town_window::create_building_image(t_town_building, int)	229a452b3051	h4-townwin	read beside 2002, nothing lost
+t_town_window::create_building_image(t_town_building, int)	52120fd680ff	h4-townwin	read beside 2002, nothing lost
 t_town_window::create_building_windows()	07d35f0f592e	h4-townwin	the listener block is Complete's; 84.53, wants 7 to 18 tuples more
 t_town_window::create_buildings()	0ffc67008345	h4-townwin	read beside 2002, nothing lost
-t_town_window::create_buttons()	6b01c3699f02	h4-townwin	shape of 2002; 99.07, wants 13 to 78 tuples fewer
+t_town_window::create_buttons()	6b01c3699f02	h4-townwin	shape of 2002; exact since m_background is a t_window*
 t_town_window::create_creature_detail()	0edc913e84cc	h4-townwin	read beside 2002, nothing lost
 t_town_window::create_dwelling_icons()	0a8aa8a26b6e	h4-townwin	read beside 2002, nothing lost
 t_town_window::create_garrison_window()	fc97fae9c626	h4-townwin	the checks for the network and the frame argument of the dialogs are Complete's
@@ -68,7 +68,7 @@ t_town_window::display_growth_breakdown_window(t_button *, t_town_building)	0850
 t_town_window::divide_clicked(t_button *)	5c05e57065c1	h4-townwin	read beside 2002, nothing lost
 t_town_window::do_fade()	daea98293029	h4-townwin	read beside 2002, nothing lost
 t_town_window::enter_town()	635628175228	h4-townwin	read beside 2002, nothing lost
-t_town_window::fade_in(t_town_building, bool)	c0426a41d29b	h4-townwin	read beside 2002, nothing lost
+t_town_window::fade_in(t_town_building, bool)	4d34cf7f7ce2	h4-townwin	read beside 2002, nothing lost
 t_town_window::get_interface_origin() const	18394f41acd9	h4-townwin	read beside 2002, nothing lost
 t_town_window::get_load_time(t_town *)	879fff6fbbb7	h4-townwin	read beside 2002, nothing lost
 t_town_window::get_recruitment_discount() const	d68114505ef5	h4-townwin	read beside 2002, nothing lost
@@ -98,11 +98,11 @@ t_town_window::setup_temp_army()	396949894747	h4-townwin	four bytes; not found
 t_town_window::show_icon_detail(t_button *)	1bd1a0a7b8a6	h4-townwin	read beside 2002, nothing lost
 t_town_window::show_text_detail(t_button *)	91234d86574f	h4-townwin	read beside 2002, nothing lost
 t_town_window::skeleton_transformer(t_button *)	84302b4375c6	h4-townwin	read beside 2002, nothing lost
-t_town_window::t_town_window(t_town *, t_army *, t_adventure_frame *)	c479d3d71c10	h4-townwin	2002 stores the frame where Complete has the listener; 99.50, wants 8 to 47 tuples fewer
+t_town_window::t_town_window(t_town *, t_army *, t_adventure_frame *)	c479d3d71c10	h4-townwin	2002 stores the frame where Complete has the listener; exact since m_background is a t_window* and border a t_bitmap_layer_window*
 t_town_window::town_menu(t_button *)	945c63ce3924	h4-townwin	read beside 2002, nothing lost
 t_town_window::trigger_temporary_army_events()	845176de1947	h4-townwin	2002 is 12 bytes longer; not found
 t_town_window::university(t_button *)	6e3962fde288	h4-townwin	2002 lacks Complete's check of the player or an argument, else the same
 t_town_window::update_creature_windows()	06b2d1105fd5	h4-townwin	read beside 2002, nothing lost
 t_town_window::update_materials()	a22fda9c6652	h4-townwin	read beside 2002, nothing lost
-t_town_window::update_nobility_display()	77204501cfbe	h4-townwin	read beside 2002, nothing lost
+t_town_window::update_nobility_display()	4d7881c34af7	h4-townwin	read beside 2002, nothing lost
 t_town_window::~t_town_window()	a22f2445022c	h4-townwin	the checks for the network and the frame argument of the dialogs are Complete's

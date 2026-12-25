@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_isometric_map_base_base::base_initialize(int, int, const t_screen_point &)	1079e6352055	h4-combatwin	left * 2 + 1 - tile_width; as long as 2002
+t_isometric_map_base_base::get_map_point(const t_screen_point &) const	f96693f1a07f	h4-combatwin	read beside 2002, no difference
+t_isometric_map_base_base::get_screen_point(const t_map_point_2d &) const	216c869d9ab3	h4-combatwin	read beside 2002, no difference
+t_isometric_map_base_base::t_isometric_map_base_base()	7696a72737c3	h4-combatwin	read beside 2002, no difference
+t_isometric_tile_map_base::initialize(const t_screen_point &, int)	6a86647f7bdb	h4-combatwin	read beside 2002, no difference
+t_isometric_tile_map_base::initialize(int, int)	dcbb5890325b	h4-combatwin	read beside 2002, no difference
+t_isometric_vertex_map_base::initialize(const t_screen_point &, int)	ce82745cc1a9	h4-combatwin	tile_width in a local; as long as 2002
+t_isometric_vertex_map_base::initialize(int, int)	6743c4fa62c7	h4-combatwin	tile_width in a local; as long as 2002
+t_isometric_vertex_map_base::initialize(int, int, const t_screen_point &)	9531d829acfa	h4-combatwin	tile_width in a local; as long as 2002

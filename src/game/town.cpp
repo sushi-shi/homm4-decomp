@@ -91,9 +91,6 @@ int const k_version = 19;
 int const k_max_spell_level = 5;
 int const k_start_portal_experience = 350;
 
-DATA(0x00996028)
-double const k_creatures_per_population = 1.0 / k_population_scale;
-
 // What a town is worth for the computer.
 DATA(0x00995d10)
 float const k_ai_town_value = 1000000;
@@ -103,6 +100,10 @@ DATA(0x00995d18)
 double const k_weekly_interest = 0.1;
 DATA(0x00acffe8)
 double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / 7.0) - 1.0;
+
+// The part of their spell points that a visit gives back to the heroes, in percent, by the level of the mage guild.
+DATA(0x00995d20)
+int const k_mage_guild_spell_points[k_max_spell_level + 1] = { 0, 35, 50, 65, 80, 100 };
 
 // The towns whose magic each library teaches.
 DATA(0x00995d38)
@@ -959,7 +960,7 @@ void t_town::create_building(t_town_building building)
 
 	t_building_traits const& traits = get_traits(m_type, building);
 
-	if (traits.creature == -1)
+	if (traits.creature == k_creature_none)
 		return;
 
 	t_creature_traits const& creature_traits = get_traits(traits.creature);
@@ -1473,10 +1474,6 @@ void t_town::check_bonus_buildings(t_army* army, t_window* window, bool visit_ga
 		gain_spell_points(*this, *this);
 }
 
-// The part of their spell points that a visit gives back to the heroes, in percent, by the level of the mage guild.
-DATA(0x00995d20)
-static int const k_mage_guild_spell_points[k_max_spell_level + 1] = { 0, 35, 50, 65, 80, 100 };
-
 VA(0x008963b0, 0xc3)
 static void gain_spell_points(t_creature_array& army, t_town const& town)
 {
@@ -1966,12 +1963,12 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	t_creature_traits traits = get_traits(creature);
 
 	title = replace_keywords(k_weekly_growth_title, "%Creature", traits.name);
-	text = replace_keywords(k_base_growth, "%growth", format_string(format, base_growth * k_creatures_per_population));
+	text = replace_keywords(k_base_growth, "%growth", format_string(format, base_growth * (1.0 / k_population_scale)));
 	if (nobility_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_nobility_growth, "%growth",
-		                         format_string(format, nobility_growth * k_creatures_per_population), "%skill_name",
+		                         format_string(format, nobility_growth * (1.0 / k_population_scale)), "%skill_name",
 		                         ::get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))), "%hero_name",
 		                         hero->get_name(false, -1));
 	}
@@ -1981,17 +1978,17 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 
 		text += "\n";
 		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, breeding_growth * k_creatures_per_population), "%Building",
+		                         format_string(format, breeding_growth * (1.0 / k_population_scale)), "%Building",
 		                         building_traits.name);
 	}
 	if (grail_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, grail_growth * k_creatures_per_population), "%Building", grail_name);
+		                         format_string(format, grail_growth * (1.0 / k_population_scale)), "%Building", grail_name);
 	}
 
-	double number = total_growth * k_creatures_per_population;
+	double number = total_growth * (1.0 / k_population_scale);
 
 	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures",
 	                         number > 1.0 ? traits.plural_name : traits.name);

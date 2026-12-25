@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_material_display::set_player(t_player *)	1470f38c622b	tidy1	equal to 2002
+t_material_display::t_material_display()	87cf7a5ca4dd	tidy1	equal to 2002

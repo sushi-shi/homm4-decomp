@@ -42,6 +42,8 @@ namespace
 DATA(0x00a85e3c)
 static char const* k_ring_names[] = { "vertical_top", "vertical_middle", "vertical_bottom" };
 
+int const k_ring_count = sizeof(k_ring_names) / sizeof(k_ring_names[0]);
+
 VA(0x008a68c0, 0x1337)
 t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* frame, t_window* parent)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame), m_town(town)
@@ -127,11 +129,11 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 {
 	t_cached_ptr<t_bitmap_group> ring_bitmaps = g_creature_rings.get(0);
 	std::string                  name;
-	t_bitmap_layer*              rings[3];
-	t_bitmap_layer*              highlights[3];
+	t_bitmap_layer*              rings[k_ring_count];
+	t_bitmap_layer*              highlights[k_ring_count];
 	int                          i;
 
-	for (i = 0; i < 3; i++)
+	for (i = 0; i < k_ring_count; i++)
 	{
 		name = k_ring_names[i];
 		rings[i] = ring_bitmaps->find(name);
@@ -204,10 +206,10 @@ void t_town_prison_window::update_frames(int first_prisoner)
 		m_portraits[i]->set_bitmap(hero->get_portrait(k_small_portrait_size, false), false);
 		m_portraits[i]->set_help_balloon_text(hero->get_name(false, -1));
 
-		std::string   name = format_string("hero_%i_flag", i + 1);
-		t_screen_rect rect = m_bitmaps->find(name)->get_rect();
+		std::string    name = format_string("hero_%i_flag", i + 1);
+		t_screen_point position = m_bitmaps->find(name)->get_rect().top_left();
 
-		m_flags[first_prisoner]->move(rect.top_left());
+		m_flags[first_prisoner]->move(position);
 		m_flags[first_prisoner]->set_visible(true);
 		first_prisoner++;
 	}

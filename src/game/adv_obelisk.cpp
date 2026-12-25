@@ -185,7 +185,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 		{
 			for (offset.column = -extent; offset.column < size.column + extent; offset.column++)
 			{
-				// The direction is not used: every cell that fits is entered eight times.
+				// Retail bug: the direction is not used, so every cell that fits is entered eight times.
 				for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 				{
 					point = centers[i] + offset;

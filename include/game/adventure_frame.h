@@ -28,6 +28,7 @@
 #include "mouse_window.h"
 #include "network_message_processor.h"
 #include "owned_ptr.h"
+#include "player_color.h"
 #include "player_scroll_window.h"
 #include "scrollbar.h"
 #include "shared_ptr.h"
@@ -135,6 +136,7 @@ public:
 	void                    marketplace();
 	virtual bool            menu_click(int item);
 	virtual void            mouse_move(t_mouse_event const& event);
+	bool                    net_async_drop_player(unsigned long player_id);
 	void                    net_handoff_turn(unsigned long player_id, bool starts_game); // to the computer of the next player
 	void                    net_send_begin_turn(int player_number);
 	void                    net_send_delta_update(unsigned long player_id, bool starts_game);
@@ -222,8 +224,7 @@ protected:
 	void        load_game();
 	void        materials_cheat();
 	void        net_adventure_event(t_counted_ptr<t_network_message> message);
-	void        net_async_disconnected(long reason);
-	void        net_async_drop_player(unsigned long player_id);
+	bool        net_async_disconnected(long reason);
 	void        net_connection_lost();
 	void        net_drop(char const* text);
 	void        net_drop_player(unsigned long player_id);
@@ -303,14 +304,14 @@ private:
 	bool                                      m_is_replaying;
 	t_cached_ptr<t_bitmap_group>              m_bitmaps;        // of the frame, for the resolution
 	t_window_list                             m_non_permanent_windows; // made again for each resolution
-	int                                       m_key_scroll_direction;
-	std::bitset<6>                            m_is_out_of_game; // eliminated, retired or gone: no second report of a lost connection
+	t_direction                               m_key_scroll_direction;
+	std::bitset<k_max_players>                m_is_out_of_game; // eliminated, retired or gone: no second report of a lost connection
 	t_listener_list                           m_listeners;
 	t_counted_ptr<t_button>                   m_marketplace_button;
 	t_material_display                        m_materials;
 	t_material_display                        m_gold;           // with 800 points
 	t_counted_ptr<t_mini_map_window>          m_mini_map;
-	int                                       m_scroll_direction;
+	t_direction                               m_scroll_direction;
 	t_counted_ptr<t_button>                   m_move_army_button;
 	t_counted_ptr<t_mouse_window>             m_sample_cursor;
 	t_counted_ptr<t_button>                   m_overview_button;

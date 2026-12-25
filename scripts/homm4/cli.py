@@ -1,50 +1,66 @@
 """homm4 - the commands of the matching decompilation of Heroes of Might and Magic IV.
 
-One table gives the commands, their modules and what they write. Every module
-has its own `--help`.
+One table gives the commands, their modules and what they write (the last
+column). Every module has its own `--help`.
 """
 from __future__ import annotations
 
 import importlib
 import sys
 
-VERBS = (
+GROUPS = (
     # name             module                      help                                              writes
-    ("init",           "init.toolchain",           "stage the executable, make the Wine prefix",     "build/"),
-    ("build",          "build.build",              "compile, compare and print scores",              "build/"),
-    ("sema",           "sema",                     "read and compare functions: diff, disasm, ...",  "build/"),
-    ("inlines",        "sema.inlines",             "the database for `homm4 sema inlines`",           "build/; --write: config/"),
-    ("status",         "match.status",             "scores; `update` banks them",                    "build/; update: config/, docs/"),
-    ("configure",      "build.configure",          "write build.ninja from config/units.toml",       "build.ninja"),
-    ("link",           "build.link",               "link our objects as the original was linked",    "build/link/"),
-    ("link-diff",      "build.link_diff",          "our image against the original",                 "-"),
-    ("link-view",      "core.post_link",           "undo the edits made after linking",              "build/gen/"),
-    ("delink",         "delink.targets",           "cut the executable into one object per unit",    "build/objdiff/raw/"),
-    ("cc",             "compile.cc",               "compile one unit",                               "build/objdiff/base/"),
-    ("claims",         "compile.claims",           "which compiled function claims which address",    "build/gen/claims/"),
-    ("model",          "model",                    "join the source's claims and the imported names", "build/gen/"),
-    ("normalize",      "compare.normalize",        "give both objects of a unit the same names",      "build/objdiff/"),
-    ("order",          "compare.order",            "the functions of our objects in their order",    "-"),
-    ("data",           "compare.data",             "contents and order of our data",                 "-"),
-    ("debug-map",      "build.debug_map",          "the map of our debug build against that of 2002", "-"),
-    ("second-target",  "sema.second_target",       "our source with the compiler of the Chinese 3.0", "build/second-target/"),
-    ("report",         "compare.report",           "score one unit with objdiff",                    "build/objdiff/report/"),
-    ("census",         "census.run",               "function bounds and relocations",                "--write: config/retail/"),
-    ("link-order",     "census.link_order",        "which unit owns which addresses",                "--write: config/retail/"),
-    ("import-symbols", "census.import_symbols",    "names from homm4-symbols at a commit",           "config/symbols/"),
-    ("claim-comments", "compile.claim_comments",   "order of comment, claims and definition",        "--fix: src/, include/"),
-    ("debt",           "cleanliness.debt",         "what a reconstruction leaves in the source",     "build/debt/"),
-    ("parity",         "parity",                   "the game's readers against those in Rust",       "build/parity/"),
-    ("vc6",            "vc6",                      "look into the compiler: places, il, cb, ...",     "build/vc6/"),
-    ("worktree",       "worktree",                 "make or remove a checkout for one line of work", "another checkout"),
+    ("Setup", (
+        ("init",           "init.toolchain",           "one-time local setup: executables, toolchain",    "build/"),
+        ("configure",      "build.configure",          "regenerate build.ninja from config/units.toml",   "build.ninja"),
+        ("worktree",       "worktree",                 "create or remove a linked worktree",              "another checkout"),
+    )),
+    ("Matching", (
+        ("build",          "build.build",              "compile, compare and report scores",              "build/"),
+        ("sema",           "sema",                     "read-only navigation: diff, disasm, xref, ...",   "build/"),
+        ("vc6",            "vc6",                      "compiler model: predict-inline, states, cb, ...", "build/vc6/"),
+        ("status",         "match.status",             "scoreboard and ledger; `update` banks them",      "build/; update: config/, docs/"),
+        ("second-target",  "sema.second_target",       "our source with the compiler of the Chinese 3.0", "build/second-target/"),
+        ("debug-map",      "build.debug_map",          "the map of our debug build against that of 2002", "-"),
+    )),
+    ("Source review", (
+        ("inlines",        "sema.inlines",             "the database for `homm4 sema inlines`",           "build/; --write: config/"),
+        ("debt",           "cleanliness.debt",         "reconstruction debt, one row for each kind",      "build/debt/; --write-readme: docs/"),
+        ("claim-comments", "compile.claim_comments",   "order of comment, claims and definition",         "--fix: src/, include/"),
+        ("order",          "compare.order",            "definition order against the executable",         "-"),
+        ("data",           "compare.data",             "contents and order of our data",                  "-"),
+    )),
+    ("Link", (
+        ("link",           "build.link",               "link our objects as the original was linked",     "build/link/"),
+        ("link-diff",      "build.link_diff",          "our image against the original",                  "-"),
+        ("link-view",      "core.post_link",           "undo the edits made after linking",               "build/gen/"),
+    )),
+    ("Steps of a build", (
+        ("cc",             "compile.cc",               "compile one unit",                                "build/objdiff/base/"),
+        ("claims",         "compile.claims",           "source macros -> claims of one unit",             "build/gen/claims/"),
+        ("model",          "model",                    "the one label join of claims and imported names", "build/gen/"),
+        ("delink",         "delink.targets",           "cut the executable into one object per unit",     "build/objdiff/raw/"),
+        ("normalize",      "compare.normalize",        "give both objects of a unit the same names",      "build/objdiff/"),
+        ("report",         "compare.report",           "score one unit with objdiff",                     "build/objdiff/report/"),
+    )),
+    ("Tables and files of the game", (
+        ("census",         "census.run",               "function bounds and relocations",                 "--write: config/retail/"),
+        ("link-order",     "census.link_order",        "which unit owns which addresses",                 "--write: config/retail/"),
+        ("import-symbols", "census.import_symbols",    "names from homm4-symbols at a commit",            "config/symbols/"),
+        ("parity",         "parity",                   "the game's readers against those in Rust",        "build/parity/"),
+    )),
 )
+MODULES = {name: module for _, verbs in GROUPS for name, module, _, _ in verbs}
+#: What homm3-decomp calls the same thing.
+ALIASES = {("labels",): ["claims"], ("verify", "link-diff"): ["link-diff"]}
 
 
 def usage() -> str:
-    lines = [__doc__.strip(), "", "usage: homm4 COMMAND [ARGUMENTS]", ""]
-    for name, _, text, writes in VERBS:
-        lines.append(f"  {name:<16}{text:<52}{writes}")
-    return "\n".join(lines)
+    lines = [__doc__.strip(), "", "usage: homm4 COMMAND [ARGUMENTS]"]
+    for title, verbs in GROUPS:
+        lines += ["", f"{title}:"] + [f"  {name:<16}{text:<52}{writes}" for name, _, text, writes in verbs]
+    also = ", ".join(f"`{' '.join(theirs)}` = `{' '.join(ours)}`" for theirs, ours in ALIASES.items())
+    return "\n".join([*lines, "", f"Names of homm3-decomp for the same: {also}."])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -52,7 +68,10 @@ def main(argv: list[str] | None = None) -> int:
     if not argv or argv[0] in ("-h", "--help", "help"):
         print(usage())
         return 0
-    module = next((module for name, module, _, _ in VERBS if name == argv[0]), None)
+    for theirs, ours in ALIASES.items():
+        if tuple(argv[:len(theirs)]) == theirs:
+            argv = ours + argv[len(theirs):]
+    module = MODULES.get(argv[0])
     if module is None:
         print(f"homm4: no command {argv[0]!r}; `homm4 --help` lists them", file=sys.stderr)
         return 2

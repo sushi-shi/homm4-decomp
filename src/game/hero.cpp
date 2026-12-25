@@ -1342,12 +1342,12 @@ void t_hero::get_income(int day, t_material_array& result) const
 
 			// The rest comes as one piece on some of the days, and not all materials come on the same day.
 			int period = k_mining_divisor / remainder;
-			int shifted_day = day;
+			int shifted_day;
 
 			if (i <= k_ore)
-				shifted_day += (i - 1) * period / 2;
+				shifted_day = day + period * (i - 1) / 2;
 			else
-				shifted_day += (i - 3) * period / 4;
+				shifted_day = day + period * (i - 3) / 4;
 			if (shifted_day * remainder / k_mining_divisor > (shifted_day - 1) * remainder / k_mining_divisor)
 				result[i]++;
 		}
@@ -1392,10 +1392,11 @@ static t_creature_type choose_summoned_creature(t_creature_array& army, int leve
 	std::vector<t_creature_type> choices;
 	int                          count = k_summoned_creature_counts[level];
 
-	for (int i = 0; i < count; i++)
+	for (int i = 0; i < count; i++, creature++)
 	{
-		if (army.can_add(creature[i]))
-			choices.push_back(creature[i]);
+		if (!army.can_add(*creature))
+			continue;
+		choices.push_back(*creature);
 	}
 	if (choices.size() == 0)
 		return k_creature_none;
@@ -2863,24 +2864,29 @@ void t_hero::clear_nobility_town()
 VA(0x00732d70, 0x16b)
 void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 {
+	bool should_move;
+
 	if (!(m_nobility_town_location == k_nobility_town_position_not_in_use) || m_nobility_town_id != 0)
-		return;
-	if (town->get_owner_number() != army.get_owner_number())
-		return;
-	if (m_nobility_town != 0)
+		should_move = false;
+	else if (town->get_owner_number() != army.get_owner_number())
+		should_move = false;
+	else if (m_nobility_town.get() == 0)
+		should_move = true;
+	else if (m_nobility_town.get() == town)
+		should_move = false;
+	else if (m_nobility_town->get_best_nobility_hero() == this)
+		should_move = false;
+	else if (town->get_best_nobility_hero() == 0)
+		should_move = true;
+	else if (town->get_best_nobility_hero()->get_skill_power(k_skill_nobility) >= get_skill_power(k_skill_nobility))
+		should_move = false;
+	else
+		should_move = true;
+	if (should_move)
 	{
-		if (m_nobility_town.get() == town)
-			return;
-		if (m_nobility_town->get_best_nobility_hero() == this)
-			return;
-		if (town->get_best_nobility_hero() != 0)
-		{
-			if (town->get_best_nobility_hero()->get_skill_power(k_skill_nobility) >= get_skill_power(k_skill_nobility))
-				return;
-		}
+		set_nobility_town(town);
+		lower_nobility_priority();
 	}
-	set_nobility_town(town);
-	lower_nobility_priority();
 }
 
 VA(0x00732ee0, 0x59)
@@ -2934,9 +2940,11 @@ t_counted_ptr<t_creature_stack> t_hero::clone() const
 VA(0x00733850, 0x64)
 int t_hero::get_magic_resistance(int percentage, t_spell spell) const
 {
-	int result = k_magic_resistance[get_skill(k_skill_resistance) + 1];
+	t_skill_mastery mastery = get_skill(k_skill_resistance);
+	int             result = k_magic_resistance[mastery + 1];
+	int             artifact_resistance = get_artifact_magic_resistance(*this);
 
-	result += (100 - result) * get_artifact_magic_resistance(*this) / 100;
+	result += (100 - result) * artifact_resistance / 100;
 	return result + (100 - result) * percentage / 100;
 }
 

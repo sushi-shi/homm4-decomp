@@ -126,7 +126,9 @@ t_text_window* t_score_dialog::add_text(std::string const& text, std::string con
 	t_cached_ptr<t_font> font;
 	t_text_window*       window;
 
-	rect = m_bitmaps->find(name)->get_rect();
+	t_bitmap_layer const* layer = m_bitmaps->find(name);
+
+	rect = layer->get_rect();
 	if (is_font_size)
 		font = get_font(line_count);
 	else

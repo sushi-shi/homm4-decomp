@@ -63,7 +63,9 @@ def main(argv: list[str] | None = None) -> int:
 
     one = commands.add_parser("disasm")
     one.add_argument("target")
-    one.add_argument("--base", "--candidate", action="store_true")
+    side = one.add_mutually_exclusive_group()
+    side.add_argument("--base", "--candidate", action="store_true")
+    side.add_argument("--target", dest="retail", action="store_true", help="the executable's side, as without an option")
     one.add_argument("--range", metavar="START:END")
     for name in ("--source", "--blocks", "--verbose", "--no-build"):
         one.add_argument(name, action="store_true")
@@ -82,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
 
     one = commands.add_parser("xref")
     one.add_argument("target")
-    one.add_argument("--callees", action="store_true")
+    one.add_argument("--callees", "--calls", action="store_true")
     one.set_defaults(run=read.xref)
 
     one = commands.add_parser("rva")

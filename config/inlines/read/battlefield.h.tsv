@@ -19,7 +19,6 @@ t_battlefield::get_cell(const t_map_point_2d &)	ca9893858461	end_combat: creatur
 t_battlefield::get_cell(const t_map_point_2d &) const	ca9893858461	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_cell_center(const t_map_point_2d &) const	142ad1ccdeac	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_cell_vertex(const t_map_point_2d &) const	1e70275c577b	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_cell_vertex_quad(const t_map_point_2d &) const	3b6fa7270dfd	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_data_cache() const	50685a7ec90b	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_escape_data() const	73bdc72bc4d6	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_gate() const	3819ffe2915c	end_combat: creature outside of the loops, armies and players as locals
@@ -49,5 +48,4 @@ t_battlefield::raw_cell_hit_test(const t_screen_point &, t_map_point_2d &) const
 t_battlefield::remove_viewer(t_battlefield_window *)	e0cb4aac81ec	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_retreat_checked(bool, bool)	491291c82884	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_spell(t_counted_ptr<t_combat_spell>)	46bbbb090a6d	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::stationary_objects_begin() const	e4fbdf0d8155	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::stationary_objects_end() const	620944c45755	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::cell_to_screen_point(const t_map_point_2d &) const	c9fa186f7145	another body in 2002 (10 calls against 5), not explained

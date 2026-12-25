@@ -486,6 +486,11 @@ public:
 	{
 		return *m_random;
 	}
+	// So that both computers of a network game throw the same numbers.
+	void set_random_seed(long seed)
+	{
+		m_random->set_seed(seed);
+	}
 	int                                 get_range_factor(t_combat_creature const& creature, t_combat_creature const& target) const;
 	// Who is hit if the creature shoots at the target.
 	t_combat_creature*                  get_ranged_target(t_combat_creature const& creature, t_combat_creature const& target) const;

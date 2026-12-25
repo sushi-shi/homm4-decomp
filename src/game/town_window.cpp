@@ -1407,16 +1407,16 @@ void t_town_window::marketplace()
 // Shows the animation in the button of a building, instead of old_window if the animation does not lie within it. Returns
 // the window of the building.
 // Evidence: the debug build of 2002 stores each of the three new windows and has no room for a variable for the second layer
-// beside `layer`; so written, its size and all its distances are ours. With the compiler of the Chinese edition two registers are
-// exchanged (98.76 %); with `layer` declared in front of `first_layer` they are not, but 2002 has them in this order.
+// beside `layer`; so written, its size and all its distances are ours. It cannot show whether `layer` or `first_layer` comes first
+// (both are operator-> or operator* and then a call with 0); the code of the Chinese edition does: `layer`.
 VA(0x008b4640, 0x433)
 static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t_button* button,
                                          t_bitmap_layer_window* old_window, t_screen_point origin)
 {
 	t_cached_ptr<t_animation> animation = cache->get();
-	t_bitmap_layer const&     first_layer = (*animation)[0];
-	t_screen_point            offset; // Evidence: the debug build of 2002 constructs it; nothing reads it.
 	t_bitmap_layer const*     layer = animation->get_frame(0);
+	t_screen_point            offset; // Evidence: the debug build of 2002 constructs it; nothing reads it.
+	t_bitmap_layer const&     first_layer = (*animation)[0];
 	t_screen_rect             animation_rect = animation->get_rect();
 	t_window*                 window = old_window;
 	t_bitmap_layer_window*    layer_window;

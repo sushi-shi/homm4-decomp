@@ -72,3 +72,66 @@ include/game/spell_actor_animation.h	0	0	-
 src/game/spell_actor_animation.cpp	2	0	-
 include/game/spell_ai_importance_map.h	0	0	-
 src/game/spell_ai_importance_map.cpp	2	0	-
+include/game/spell_artifact_cost.h	0	0	-
+src/game/spell_artifact_cost.cpp	3	0	-
+src/game/spell_displacement.cpp	12	1	get_cursor: one call without arguments of the new window in 2002 is not known
+include/game/spell_effect_window.h	0	0	-
+src/game/spell_effect_window.cpp	6	0	-
+include/game/spell_icon.h	0	0	-
+src/game/spell_icon.cpp	3	0	-
+include/game/spell_icon_window.h	1	0	-
+src/game/spell_icon_window.cpp	3	0	-
+include/game/spell_properties.h	29	0	-
+src/game/spell_properties.cpp	22	0	get_ai_type calls the constructor of t_enum_map, the game expands it
+include/game/spell_set.h	0	0	-
+src/game/spell_set.cpp	3	0	-
+include/game/spell_sparks.h	0	0	-
+src/game/spell_sparks.cpp	18	0	-
+include/game/spellbook_window.h	1	0	-
+src/game/spellbook_window.cpp	52	0	add_artifact: one byte of the debug build is not explained
+include/game/split_creatures_dialog.h	2	0	-
+src/game/split_creatures_dialog.cpp	4	0	-
+include/game/square.h	1	0	-
+include/game/standard_c_file.h	0	0	-
+src/game/standard_c_file.cpp	9	0	-
+include/game/standard_campaign_id.h	0	0	-
+src/game/standard_campaign_id.cpp	2	0	-
+include/game/standard_fonts.h	0	0	-
+src/game/standard_fonts.cpp	2	0	-
+include/game/stat_type.h	0	0	-
+include/game/static_vector.h	12	0	-
+include/game/stationary_adventure_object.h	1	0	-
+src/game/stationary_adventure_object.cpp	16	0	-
+include/game/stationary_combat_object.h	4	0	-
+src/game/stationary_combat_object.cpp	36	0	place_during_read: four calls more in 2002 are not known
+include/game/steal_enchantment.h	0	0	-
+src/game/steal_enchantment.cpp	10	0	-
+include/game/stoning_animation.h	0	0	-
+src/game/stoning_animation.cpp	4	0	t_freeze_animation::on_idle: 35 bytes more in 2002 are not explained
+include/game/streambuf_adv_map_point.h	4	0	-
+include/game/streambuf_bitset.h	2	0	-
+include/game/streambuf_map_point_2d.h	2	0	-
+include/game/streambuf_operators.h	18	0	-
+src/game/streambuf_operators.cpp	3	0	-
+include/game/string_insensitive_compare.h	2	0	-
+src/game/string_insensitive_compare.cpp	3	0	-
+include/game/string_pair.h	0	0	-
+include/game/string_table.h	11	0	-
+src/game/string_table.cpp	13	0	-
+include/game/string_vector.h	0	0	-
+src/game/string_vector.cpp	4	0	-
+include/game/strip_resource_name.h	0	0	-
+src/game/strip_resource_name.cpp	8	1	-
+src/game/summon_obstacle.cpp	15	0	-
+include/game/summoning_spell.h	1	0	-
+src/game/summoning_spell.cpp	14	0	get_summoning_value: one or two locals more in 2002 are not known
+include/game/surface_description.h	3	0	-
+src/game/surface_description.cpp	6	0	-
+include/game/table.h	2	0	-
+src/game/table.cpp	3	0	-
+include/game/teleport_ability.h	0	0	-
+src/game/teleport_ability.cpp	2	0	-
+src/game/teleport_spell.cpp	10	0	-
+include/game/terrain.h	1	0	-
+src/game/terrain.cpp	14	0	-
+include/game/terrain_type.h	1	0	-

@@ -499,7 +499,7 @@ bare number:in code	src/game/play_combat_flight.cpp	*walk_distance* 80*	The spel
 bare number:in code	src/game/move_missile.cpp	m_rise -= 4;	The path of the missile is a parabola.
 bare number:in code	src/game/network_combat.cpp	*bonus* 100*	A percentage.
 bare number:in code	src/game/quicksand.cpp	m_shader->set_alpha(m_battlefield, 13);	The opacity of the shader.
-bare number:in code	src/game/spell_displacement.cpp	*direction*16*	The cursor has sixteen directions.
+bare number:in code	src/game/spell_displacement.cpp	*+ 180) / 360*	An angle in degrees, rounded to the nearest direction.
 bare number:in code	src/game/spell_sparks.cpp	int *arc = 180;	An angle in degrees.
 bare number:in code	src/game/spell_sparks.cpp	int *range = 3;*	The comment says what it is.
 bare number:in code	src/game/threat_footprint.cpp	if (is_threatened && arc < 360)	An angle in degrees.

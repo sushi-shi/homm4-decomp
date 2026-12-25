@@ -107,9 +107,13 @@ namespace
 		t_map_data_map&          map_data_map = *get_map_data_map_ptr();
 		t_map_data_map::iterator map_data = map_data_map.find(&adventure_map);
 
+		t_internal_map_data* result;
+
 		if (map_data != map_data_map.end())
-			return (*map_data).second.get();
-		return 0;
+			result = (*map_data).second.get();
+		else
+			result = 0;
+		return result;
 	}
 
 	// The colors of each terrain: one, or two for the two kinds of ground.
@@ -690,12 +694,12 @@ t_screen_rect t_mini_map_renderer::t_impl::get_object_extent(int object_id) cons
 
 void t_mini_map_renderer::t_impl::invalidate_object(int object_id)
 {
-	t_level_map_point_2d point = m_map.get_object_pos(object_id);
+	t_level_map_point_2d const& point = m_map.get_object_pos(object_id);
 
 	if (point.level != m_view_level)
 		return;
 
-	t_screen_rect view_rect(0, 0, m_view_size.x, m_view_size.y);
+	t_screen_rect view_rect(t_screen_point(0, 0), m_view_size);
 	t_screen_rect rect = get_object_extent(object_id);
 
 	if (intersect(rect, view_rect))
@@ -876,6 +880,8 @@ t_screen_rect const& t_mini_map_renderer::get_viewport_rect() const
 VA(0x007a0d30, 0x13e)
 void t_mini_map_renderer::resize(t_screen_point const& size)
 {
+	assert(size.x >= 0 && size.y >= 0);
+
 	t_impl& impl = *m_impl;
 
 	if (size == impl.m_view_size)
@@ -885,6 +891,7 @@ void t_mini_map_renderer::resize(t_screen_point const& size)
 	if (impl.m_view_size.x > 0 && impl.m_view_size.y > 0)
 	{
 		impl.m_back_buffer = create_back_buffer(impl.m_view_size);
+		assert(impl.m_back_buffer->get_width() == impl.m_view_size.x && impl.m_back_buffer->get_height() == impl.m_view_size.y);
 		impl.dirty(t_screen_rect(0, 0, impl.m_view_size.x, impl.m_view_size.y));
 	}
 	else
@@ -896,10 +903,11 @@ void t_mini_map_renderer::set_team_view(int team)
 {
 	t_impl& impl = *m_impl;
 
-	if (team == impl.m_team_view)
-		return;
-	impl.m_team_view = team;
-	impl.refresh();
+	if (team != impl.m_team_view)
+	{
+		impl.m_team_view = team;
+		impl.refresh();
+	}
 }
 
 VA(0x007a0ec0, 0x59)
@@ -907,10 +915,11 @@ void t_mini_map_renderer::set_view_level(int level)
 {
 	t_impl& impl = *m_impl;
 
+	assert(level >= 0 && level < impl.m_map.get_num_levels());
 	if (level == impl.m_view_level)
 		return;
 	impl.m_view_level = level;
-	on_view_level_changed(level);
+	on_view_level_changed(impl.m_view_level);
 	if (impl.m_view_size.x > 0 && impl.m_view_size.y > 0)
 		impl.dirty(t_screen_rect(0, 0, impl.m_view_size.x, impl.m_view_size.y));
 }
@@ -943,7 +952,7 @@ VA(0x007a1120, 0x8c)
 void t_mini_map_renderer::update(t_screen_rect const& rect)
 {
 	t_impl&                                  impl = *m_impl;
-	t_clip_list                              clip_list = intersection(impl.m_dirty_list, rect);
+	t_clip_list const&                       clip_list = intersection(impl.m_dirty_list, rect);
 	std::list<t_screen_rect>::const_iterator iterator = clip_list.begin();
 	std::list<t_screen_rect>::const_iterator stop = clip_list.end();
 
@@ -955,25 +964,37 @@ void t_mini_map_renderer::update(t_screen_rect const& rect)
 VA(0x007a11b0, 0x25)
 t_shared_ptr<t_abstract_bitmap<unsigned short> > t_mini_map_renderer::create_back_buffer(t_screen_point const& size)
 {
-	return m_impl->m_client->create_back_buffer(size);
+	t_mini_map_renderer_client* client = m_impl->m_client;
+
+	assert(client != 0);
+	return client->create_back_buffer(size);
 }
 
 VA(0x007a11e0, 0x13)
 void t_mini_map_renderer::on_rect_dirtied(t_screen_rect const& rect)
 {
-	m_impl->m_client->on_rect_dirtied(rect);
+	t_mini_map_renderer_client* client = m_impl->m_client;
+
+	assert(client != 0);
+	client->on_rect_dirtied(rect);
 }
 
 VA(0x007a1200, 0x13)
 void t_mini_map_renderer::on_view_level_changed(int level)
 {
-	m_impl->m_client->on_view_level_changed(level);
+	t_mini_map_renderer_client* client = m_impl->m_client;
+
+	assert(client != 0);
+	client->on_view_level_changed(level);
 }
 
 VA(0x007a1220, 0x13)
 void t_mini_map_renderer::on_view_resized(t_screen_point const& size)
 {
-	m_impl->m_client->on_view_resized(size);
+	t_mini_map_renderer_client* client = m_impl->m_client;
+
+	assert(client != 0);
+	client->on_view_resized(size);
 }
 
 VA(0x007a1240, 0x98)
@@ -982,10 +1003,11 @@ t_screen_rect t_mini_map_renderer::get_tile_rect(t_map_point_2d const& point) co
 	t_impl& impl = *m_impl;
 	int     map_size = impl.m_map.get_size();
 
-	return t_screen_rect(((point.column - point.row - 1) * 2 + map_size) * impl.m_view_size.x / (map_size * 2),
+	return t_screen_rect(((point.column - (point.row + 1)) * 2 + map_size) * impl.m_view_size.x / (map_size * 2),
 	                     ((point.row + point.column) * 2 - map_size) * impl.m_view_size.y / (map_size * 2),
-	                     (((point.column - point.row + 1) * 2 + map_size) * impl.m_view_size.x + map_size * 2 - 1) / (map_size * 2),
-	                     (((point.row + point.column + 2) * 2 - map_size) * impl.m_view_size.y + map_size * 2 - 1) / (map_size * 2));
+	                     ((((point.column + 1) - point.row) * 2 + map_size) * impl.m_view_size.x + map_size * 2 - 1) / (map_size * 2),
+	                     ((((point.row + 1) + (point.column + 1)) * 2 - map_size) * impl.m_view_size.y + map_size * 2 - 1)
+	                         / (map_size * 2));
 }
 
 t_screen_point t_mini_map_renderer::view_to_mini(t_screen_point const& point) const

@@ -23,7 +23,8 @@ t_play_combat_flight::t_play_combat_flight(t_combat_creature& creature, t_map_po
 	  m_end(end)
 {
 	t_battlefield& battlefield = m_battlefield;
-	t_direction    direction = get_direction(get_angle(creature.get_position(), m_end));
+	int            angle = get_angle(creature.get_position(), m_end);
+	t_direction    direction = get_direction(angle);
 
 	if (m_creature.has_action(k_combat_actor_action_base_frame))
 		battlefield.set_current_direction_and_action(m_creature, direction, k_combat_actor_action_base_frame, 0);
@@ -45,7 +46,7 @@ t_play_combat_flight::~t_play_combat_flight()
 VA(0x007dd800, 0xc2)
 t_map_point_3d t_play_combat_flight::advance()
 {
-	t_map_point_3d result;
+	t_map_point_3d result(0, 0, 0);
 
 	m_remainder += m_distance;
 	if (m_remainder.column >= m_steps)
@@ -184,9 +185,9 @@ void t_play_combat_flight::compute_next_waypoint()
 		{
 			m_distance.height = (height - start.height) * m_steps / (i + 1);
 			m_sign.height = sign_of(m_distance.height);
+			m_distance.height = abs(m_distance.height);
 			position.height = height;
 			waypoint_step = i + 1;
-			m_distance.height = abs(m_distance.height);
 			m_waypoint = position;
 			m_obstacle = 0;
 		}
@@ -341,10 +342,11 @@ t_abstract_combat_object* t_play_combat_flight::get_tallest_object(t_map_point_2
 {
 	t_combat_footprint const& footprint = m_creature.get_footprint();
 	int                       size = footprint.get_size();
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
 	bool const*               covered = footprint.get();
 	t_abstract_combat_object* result = 0;
 	int                       result_height;
-	t_map_point_2d            offset;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -353,13 +355,17 @@ t_abstract_combat_object* t_play_combat_flight::get_tallest_object(t_map_point_2
 			if (!*covered++)
 				continue;
 
-			t_battlefield_cell const&            cell = m_battlefield.get_cell(position + offset);
+			point = position + offset;
+
+			t_battlefield_cell const&            cell = m_battlefield.get_cell(point);
 			t_combat_object_list::const_iterator iterator = cell.get_objects().begin();
 			t_combat_object_list::const_iterator end = cell.get_objects().end();
 
 			for (; iterator != end; iterator++)
 			{
-				if (iterator->get() == &m_creature || (*iterator)->is_underlay())
+				if (iterator->get() == &m_creature)
+					continue;
+				if ((*iterator)->is_underlay())
 					continue;
 
 				int height = (*iterator)->get_height() + (*iterator)->get_position().height;

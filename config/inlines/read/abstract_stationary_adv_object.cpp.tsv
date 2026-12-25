@@ -1,0 +1,44 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::create_flag_subimage(const t_adv_object_model &, t_player_color)	52de36c3c87c	names1	equal to 2002
+-::pick_time_offset(int, int)	70f040fc3594	names1	equal to 2002
+abstract_stationary_adv_object_details::t_impl::compute_frame(unsigned long) const	eed6f844eaa2	names1	equal to 2002
+abstract_stationary_adv_object_details::t_impl::get_subimage(int) const	b4378473000f	names1	equal to 2002
+abstract_stationary_adv_object_details::t_impl::get_subimage(int, unsigned long, int &) const	fa4333efb29c	names1	equal to 2002
+abstract_stationary_adv_object_details::t_impl::operator=(const t_impl &)	32e187ca0528	names1	equal to 2002
+abstract_stationary_adv_object_details::t_impl::set_model(const t_resource_cache<t_adv_object_model> &)	1cf1457fe4c7	names1	equal to 2002
+abstract_stationary_adv_object_details::t_impl::t_impl()	561358eba0b8	names1	equal to 2002
+abstract_stationary_adv_object_details::t_impl::t_impl(const t_impl &)	990a1d7681f2	names1	equal to 2002
+t_abstract_stationary_adv_object::accept(t_abstract_adv_object_visitor &)	f0926c090244	names1	equal to 2002
+t_abstract_stationary_adv_object::accept(t_abstract_adv_object_visitor &) const	f0926c090244	names1	equal to 2002
+t_abstract_stationary_adv_object::animates() const	fb01fcb5b898	names1	equal to 2002
+t_abstract_stationary_adv_object::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	d66725afa4f4	names1	equal to 2002
+t_abstract_stationary_adv_object::draw_shadow_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	5f1feb24959e	names1	equal to 2002
+t_abstract_stationary_adv_object::draw_subimage_to(int, unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	9f65447b8df7	names1	equal to 2002
+t_abstract_stationary_adv_object::draw_subimage_to(int, unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	749bd2c25866	names1	equal to 2002
+t_abstract_stationary_adv_object::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	82df38f53bc0	names1	equal to 2002
+t_abstract_stationary_adv_object::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	5393a5b9cd10	names1	equal to 2002
+t_abstract_stationary_adv_object::get_footprint() const	5707ecb2e65f	names1	equal to 2002
+t_abstract_stationary_adv_object::get_model() const	8c883f44f9ba	names1	equal to 2002
+t_abstract_stationary_adv_object::get_model_name() const	2f4f338f8022	names1	equal to 2002
+t_abstract_stationary_adv_object::get_rect() const	edfec53b154a	names1	equal to 2002
+t_abstract_stationary_adv_object::get_rect(unsigned long) const	6e18ca827c5f	names1	equal to 2002
+t_abstract_stationary_adv_object::get_shadow_rect() const	250b08fab3b6	names1	equal to 2002
+t_abstract_stationary_adv_object::get_shadow_rect(unsigned long) const	3148c4755beb	names1	equal to 2002
+t_abstract_stationary_adv_object::get_subimage_count() const	da04754cad95	names1	equal to 2002
+t_abstract_stationary_adv_object::get_subimage_depth_offset(int) const	2b69bebb52de	names1	equal to 2002
+t_abstract_stationary_adv_object::get_subimage_rect(int) const	9d2da33c9e62	names1	equal to 2002
+t_abstract_stationary_adv_object::get_subimage_rect(int, unsigned long) const	a2ef389d6d8e	names1	equal to 2002
+t_abstract_stationary_adv_object::hit_test(unsigned long, const t_screen_point &) const	5810765d35f2	names1	equal to 2002
+t_abstract_stationary_adv_object::is_decorative() const	461ec1d378a9	names1	equal to 2002
+t_abstract_stationary_adv_object::needs_redrawing(unsigned long, unsigned long) const	c1019ea57f16	names1	equal to 2002
+t_abstract_stationary_adv_object::operator=(const t_abstract_stationary_adv_object &)	a4dea635a9a0	names1	equal to 2002
+t_abstract_stationary_adv_object::set_flag_color(t_player_color)	dc5340886b39	names1	equal to 2002
+t_abstract_stationary_adv_object::set_model(const std::string &)	9b44b7423113	names1	equal to 2002
+t_abstract_stationary_adv_object::set_model(const t_resource_cache<t_adv_object_model> &)	c36d85ff8e2b	names1	equal to 2002
+t_abstract_stationary_adv_object::subimage_animates(int) const	b638e4f91a3d	names1	equal to 2002
+t_abstract_stationary_adv_object::subimage_is_underlay(int) const	dce7b2dfafa3	names1	equal to 2002
+t_abstract_stationary_adv_object::subimage_needs_redrawing(int, unsigned long, unsigned long) const	9bdeb403ed5c	names1	equal to 2002
+t_abstract_stationary_adv_object::t_abstract_stationary_adv_object(const std::string &)	99c69f478afc	names1	equal to 2002
+t_abstract_stationary_adv_object::t_abstract_stationary_adv_object(const t_abstract_stationary_adv_object &)	9fde8cbf9787	names1	equal to 2002
+t_abstract_stationary_adv_object::~t_abstract_stationary_adv_object()	b4f911769096	names1	equal to 2002

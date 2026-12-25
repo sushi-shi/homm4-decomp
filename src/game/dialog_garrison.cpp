@@ -31,6 +31,9 @@
 #include <algorithm>
 #include <iostream>
 
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 DATA(0x00ab9210)
 static t_external_string const k_hotkey_split("split_creatures.hot_keys");
 DATA(0x00ab9208)
@@ -92,9 +95,8 @@ void t_dialog_garrison::create_garrison_window()
 	int                               player_number = map->get_local_player_number();
 	t_counted_ptr<t_button>           move_up_button;
 	t_counted_ptr<t_button>           move_down_button;
-	t_screen_point                    position(0, 0);
+	t_screen_point                    position;
 	t_screen_rect                     rect = m_bitmaps->find("garrison_rings")->get_rect();
-	t_screen_rect                     button_rect;
 	t_creature_array_window::t_layout layout;
 
 	position = rect.top_left();
@@ -123,7 +125,9 @@ void t_dialog_garrison::create_garrison_window()
 		                                            m_frame, true, true);
 		m_army_window->set_double_click_handler(bound_handler(*this, &t_dialog_garrison::creature_double_click));
 		layout = t_creature_array_window::k_layout_upper;
-		button_rect = m_bitmaps->find("split_button")->get_rect();
+
+		t_screen_rect button_rect = m_bitmaps->find("split_button")->get_rect();
+
 		m_split_button = new t_toggle_button(g_divide_button.get(), button_rect.top_left(), this, false, "");
 		m_split_button->add_hotkey(t_key_event(k_hotkey_split.c_str()[0], 0));
 		button_rect = m_bitmaps->find("move_up")->get_rect();
@@ -141,7 +145,9 @@ void t_dialog_garrison::create_garrison_window()
 		if (layer != 0)
 			new t_bitmap_layer_window(layer, origin, this, true);
 		layout = t_creature_array_window::k_layout_single;
-		button_rect = m_bitmaps->find("single_split_button")->get_rect();
+
+		t_screen_rect button_rect = m_bitmaps->find("single_split_button")->get_rect();
+
 		m_split_button = new t_toggle_button(g_divide_single_button.get(), button_rect.top_left(), this, false, "");
 	}
 	m_split_button->set_click_handler(bound_handler(*this, &t_dialog_garrison::split_clicked));
@@ -154,33 +160,31 @@ void t_dialog_garrison::create_garrison_window()
 	{
 		m_garrison_window->link_selection(m_army_window);
 		army_owner = m_army->get_owner_number();
+		assert(army_owner == player_number);
 	}
-	if (m_garrison->get_owner_number() == player_number && army_owner == player_number && m_frame->can_act())
-	{
-		if (!m_garrison->can_remove_garrison())
-		{
-			if (m_army.get() != 0)
-			{
-				m_army_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_garrison::check_drag_drop));
-				m_army_window->set_split_min_max_handler(bound_handler(*this, &t_dialog_garrison::check_split));
-			}
-			m_garrison_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_garrison::check_drag_drop));
-			m_garrison_window->set_split_min_max_handler(bound_handler(*this, &t_dialog_garrison::check_split));
-			if (move_down_button != 0)
-				move_down_button->enable(false);
-		}
-	}
-	else
+	if (m_garrison->get_owner_number() != player_number || army_owner != player_number || !m_frame->can_act())
 	{
 		setup_foreign_creature_array_window_controls(*map, m_garrison_window);
 		if (m_army.get() != 0)
 			setup_foreign_creature_array_window_controls(*map, m_army_window);
-		if (move_down_button != 0)
+		if (move_down_button.get() != 0)
 			move_down_button->enable(m_garrison->get_owner_number() == player_number && m_frame->can_act());
-		if (move_up_button != 0)
+		if (move_up_button.get() != 0)
 			move_up_button->enable(army_owner == player_number && m_frame->can_act());
 	}
-	if (m_army_window != 0 && !m_army_is_new)
+	else if (!m_garrison->can_remove_garrison())
+	{
+		if (m_army.get() != 0)
+		{
+			m_army_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_garrison::check_drag_drop));
+			m_army_window->set_split_min_max_handler(bound_handler(*this, &t_dialog_garrison::check_split));
+		}
+		m_garrison_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_garrison::check_drag_drop));
+		m_garrison_window->set_split_min_max_handler(bound_handler(*this, &t_dialog_garrison::check_split));
+		if (move_down_button.get() != 0)
+			move_down_button->enable(false);
+	}
+	if (m_army_window.get() != 0 && !m_army_is_new)
 		m_army_window->select_first();
 	else
 		m_garrison_window->select_first();
@@ -243,30 +247,36 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 {
 	t_drag_creature* drag = dynamic_cast<t_drag_creature*>(data.object);
 
-	if (drag == 0 || drag->get_source_window() == data.window)
+	if (drag != 0)
 	{
+		if (drag->get_source_window() == data.window)
+		{
+			is_valid = true;
+			return;
+		}
+		if (drag->get_drag_source() == m_garrison_window)
+		{
+			is_valid = false;
+			return;
+		}
+		assert(drag->get_source_window() == m_army_window);
+		if (drag->get_data()->get_hero() != 0)
+		{
+			is_valid = false;
+			return;
+		}
+
+		t_creature_stack& stack = (*data.window->get_army())[data.slot];
+
+		if (stack.get_number() > 0 && stack.get_creature_type() != drag->get_data()->get_creature_type())
+		{
+			is_valid = false;
+			return;
+		}
 		is_valid = true;
 		return;
 	}
-	if (drag->get_drag_source() == m_garrison_window)
-	{
-		is_valid = false;
-		return;
-	}
-	assert(drag->get_data() != 0);
-	if (drag->get_data()->get_hero() != 0)
-	{
-		is_valid = false;
-		return;
-	}
-
-	t_creature_stack& stack = (*data.window->get_army())[data.slot];
-
-	if (stack.get_number() > 0 && stack.get_creature_type() != drag->get_data()->get_creature_type())
-	{
-		is_valid = false;
-		return;
-	}
+	assert(drag != 0);
 	is_valid = true;
 }
 
@@ -287,14 +297,20 @@ void t_dialog_garrison::creature_double_click(t_creature_array_window* window, i
 
 	dialog->run_modal(false);
 	m_garrison_window->update(false);
-	if (m_army_window != 0)
+	if (m_army_window.get() != 0)
 		m_army_window->update(false);
 }
 
 VA(0x006b8910, 0x63)
 void t_dialog_garrison::move_down_clicked(t_button* button)
 {
-	int player_number = m_garrison->get_map()->get_local_player_number();
+	t_adventure_map* map = m_garrison->get_map();
+	int              player_number = map->get_local_player_number();
+
+	assert(m_garrison->can_remove_garrison());
+	assert(m_garrison->get_owner_number() == player_number);
+	assert(m_army != 0);
+
 	int owner = m_army->get_owner_number();
 
 	m_army_window->merge(m_garrison_window, true, owner == player_number, owner == player_number);
@@ -303,8 +319,9 @@ void t_dialog_garrison::move_down_clicked(t_button* button)
 VA(0x006b8980, 0x81)
 void t_dialog_garrison::move_up_clicked(t_button* button)
 {
-	int player_number = m_garrison->get_map()->get_local_player_number();
-	int owner = m_garrison->get_owner_number();
+	t_adventure_map* map = m_garrison->get_map();
+	int              player_number = map->get_local_player_number();
+	int              owner = m_garrison->get_owner_number();
 
 	m_garrison_window->merge(m_army_window, true, m_garrison->can_remove_garrison() && owner == player_number,
 	                         m_garrison->can_remove_garrison() && owner == player_number);

@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_town_list_window::set_double_click_handler(t_handler_1<t_town *>)	1ae1662cb74f	names1	equal to 2002
+t_town_list_window::set_select_handler(t_handler_1<t_town *>)	cd7a42304765	names1	equal to 2002

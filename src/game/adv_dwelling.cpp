@@ -35,6 +35,11 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
+#include <assert.h>
+
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 namespace
 {
 	int const k_map_version = 2;
@@ -133,6 +138,7 @@ namespace
 	VA(0x0043bf70, 0x108)
 	std::string create_model_name(t_creature_type type)
 	{
+		assert(type < k_creature_count);
 		if (*k_model_names[type] == '\0')
 			return std::string();
 		return std::string("creature generators.") + k_model_names[type];
@@ -150,6 +156,8 @@ namespace
 	VA(0x0043c080, 0x141)
 	t_creature_type pick_creature_type(int level)
 	{
+		assert(level > 0 && level <= k_creature_level_count);
+
 		DATA(0x00a8ef98)
 		static std::vector<t_creature_type> creatures[k_creature_level_count];
 		DATA(0x00a8f000)
@@ -166,13 +174,18 @@ namespace
 
 				if (get_dwelling_expansion(type) > get_installed_expansion())
 					continue;
-				creatures[get_traits(type).level - 1].push_back(type);
+
+				int creature_level = get_traits(type).level;
+
+				assert(creature_level > 0 && creature_level <= k_creature_level_count);
+				creatures[creature_level - 1].push_back(type);
 			}
 			is_initialized = true;
 		}
 
 		std::vector<t_creature_type> const& choices = creatures[level - 1];
 
+		assert(!choices.empty());
 		return choices[random(choices.size())];
 	}
 
@@ -250,13 +263,18 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	}
 	if (version < 4)
 	{
-		get<short>(stream);
-		get<int>(stream);
+		int creature_type = get<short>(stream);
+		int creature_count = get<int>(stream);
+
 		if (get_owner_number() < 0)
 			set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
 	}
 	else if (version < 6)
-		t_creature_array::read_version(stream, get<char>(stream));
+	{
+		int army_version = get<char>(stream);
+
+		t_creature_array::read_version(stream, army_version);
+	}
 	else
 		t_creature_array::read(stream);
 	m_population = get<int>(stream);
@@ -302,7 +320,11 @@ void t_adv_dwelling::process_new_day()
 	if (get_owner_number() < 0)
 		t_creature_array::process_new_day(true);
 	else
-		grow(get_traits(get_creature_type()).growth);
+	{
+		int growth = get_traits(get_creature_type()).growth;
+
+		grow(growth);
+	}
 }
 
 namespace
@@ -577,7 +599,9 @@ void t_adv_dwelling::destroy()
 VA(0x0043ecd0, 0x61)
 bool t_adv_dwelling::preplacement(t_adventure_map& map, int pass)
 {
-	return t_creature_array::preplacement(map, pass, map.get_player(get_player_color()));
+	t_player* player = map.get_player(get_player_color());
+
+	return t_creature_array::preplacement(map, pass, player);
 }
 
 VA(0x0043ed40, 0x44)
@@ -698,11 +722,16 @@ bool t_random_adv_dwelling::preplacement(t_adventure_map& map, int pass)
 
 	if (alignment == t_linkage_data::k_link_not_ready)
 		return true;
-	do
+
+	bool found = false;
+
+	while (!found)
 	{
 		m_creature_type = pick_creature_type(get_creature_level());
-	} while ((alignment != t_linkage_data::k_link_random
-	          && get_traits(m_creature_type).alignment != t_linkage_data::link_alignment_to_town_type(alignment))
-	         || get_dwelling_expansion(m_creature_type) > map.get_expansion_version());
+		if ((alignment == t_linkage_data::k_link_random
+		     || get_traits(m_creature_type).alignment == t_linkage_data::link_alignment_to_town_type(alignment))
+		    && get_dwelling_expansion(m_creature_type) <= map.get_expansion_version())
+			found = true;
+	}
 	return false;
 }

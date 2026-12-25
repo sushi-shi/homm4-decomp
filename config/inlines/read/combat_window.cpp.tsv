@@ -4,12 +4,12 @@ name	hash	by	note
 -::create_ship_resource_name(t_combat_type, t_town_type)	ea37cede700d	names1	equal to 2002
 -::t_cast_once_visitor::t_cast_once_visitor(t_counted_ptr<t_combat_creature>)	2d942f2e78fd	names1	Complete's own, not in 2002; read, nothing written out
 -::t_cast_once_visitor::visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base &)	12819a817e1e	names1	Complete's own, not in 2002; read, nothing written out
--::t_normal_battlefield_creator::create(const t_screen_point &, t_battlefield_terrain_map &, const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, bool, int)	8e13da7bd5af	names1	Complete's own, not in 2002; read, nothing written out
--::t_normal_battlefield_creator::t_normal_battlefield_creator(t_combat_window *, t_combat_context *, const t_combat_escape_data *)	e8166d832a4c	names1	Complete's own, not in 2002; read, nothing written out
--::t_normal_battlefield_creator::~t_normal_battlefield_creator()	b4f911769096	names1	Complete's own, not in 2002; read, nothing written out
--::t_remote_battlefield_creator::create(const t_screen_point &, t_battlefield_terrain_map &, const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, bool, int)	7cb7b55b6898	names1	Complete's own, not in 2002; read, nothing written out
--::t_remote_battlefield_creator::t_remote_battlefield_creator(t_combat_window *, t_combat_context *, const int *, const t_combat_escape_data *, t_town_image_level, t_town_type, bool)	81c356fbc77f	names1	Complete's own, not in 2002; read, nothing written out
--::t_remote_battlefield_creator::~t_remote_battlefield_creator()	b4f911769096	names1	Complete's own, not in 2002; read, nothing written out
+-::t_normal_battlefield_creator::create(const t_screen_point &, t_battlefield_terrain_map &, const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, bool, int)	8e13da7bd5af	names1	Complete's own, not in 2002; create read beside the Mac 2.2.2, same arguments
+-::t_normal_battlefield_creator::t_normal_battlefield_creator(t_combat_window *, t_combat_context *, const t_combat_escape_data *)	e8166d832a4c	names1	Complete's own, not in 2002; create read beside the Mac 2.2.2, same arguments
+-::t_normal_battlefield_creator::~t_normal_battlefield_creator()	b4f911769096	names1	Complete's own, not in 2002; create read beside the Mac 2.2.2, same arguments
+-::t_remote_battlefield_creator::create(const t_screen_point &, t_battlefield_terrain_map &, const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, bool, int)	7cb7b55b6898	names1	Complete's own, not in 2002; create read beside the Mac 2.2.2, same arguments
+-::t_remote_battlefield_creator::t_remote_battlefield_creator(t_combat_window *, t_combat_context *, const int *, const t_combat_escape_data *, t_town_image_level, t_town_type, bool)	81c356fbc77f	names1	Complete's own, not in 2002; create read beside the Mac 2.2.2, same arguments
+-::t_remote_battlefield_creator::~t_remote_battlefield_creator()	b4f911769096	names1	Complete's own, not in 2002; create read beside the Mac 2.2.2, same arguments
 -::t_surrender_request_listener::is_accepted() const	a6c7988b451e	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 -::t_surrender_request_listener::process_message(t_counted_ptr<t_network_message>)	41d79c325abf	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 -::t_surrender_request_listener::t_surrender_request_listener(unsigned long)	67428e269c12	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions

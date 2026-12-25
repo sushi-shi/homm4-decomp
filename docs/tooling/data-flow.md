@@ -103,8 +103,29 @@ the link is left out where it no longer fits the program, and more is unknown th
                                                                                           +--> link-diff --write -----> link_state.tsv
 ```
 
+`homm4 link-diff --merged` lists the functions that LINK made one in the original and not in ours, or the other way round. It pairs
+the two images by the slots of their virtual tables, which also name the adjustors. LINK merges only functions whose checksums are
+equal ([the rule](../matching/README.md#what-the-choice-among-equal-functions-says)), so it says what the compiler put into each.
+It reads the objects, too: ask right after the link.
+
+```
+ link/heroes4.exe  link/heroes4.map  gen/link_view.exe --> the slots of the tables ---+
+ gen/symbol_names.tsv  objdiff/base/*.obj --> names and checksums --------------------+--> link-diff --merged ----> text
+```
+
 `homm4 projects --write` puts the same sources, flags and libraries into `src/heroes4.dsw` and `src/game/heroes4.dsp`
 ([the Visual C++ 6 project files](../reference/vc6-projects.md)).
+
+`homm4 clean` writes [the source branch](clean-source.md), and `--verify` builds it with the tools that the branch itself has:
+
+```
+ src/  include/  vendor/  docs/ --+
+ the tables of the link ----------+--> clean ------------> build/clean/ --publish--> the branch source-complete-3.0
+ scripts/homm4/clean/project/ ----+                             |
+                                                          CMake, Ninja
+                                                                |
+ objdiff/base/*.obj  link/heroes4.exe ----> clean --verify <----+--> build/clean-exact/
+```
 
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a

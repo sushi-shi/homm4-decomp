@@ -1,6 +1,7 @@
 // An animation that the battlefield waits for before the next creature acts.
 //
-// Evidence: partial. animation_ended (0x0063c5e0).
+// Evidence: the names of the class and of its functions are those of the debug build, m_has_ended
+// is ours.
 #ifndef COUNTED_ANIMATION_H
 #define COUNTED_ANIMATION_H
 

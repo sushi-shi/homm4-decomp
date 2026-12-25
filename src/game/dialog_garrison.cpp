@@ -14,6 +14,7 @@
 #include "creature_array.h"
 #include "creature_array_window.h"
 #include "creature_stack.h"
+#include "debug_message.h"
 #include "drag_creature.h"
 #include "external_string.h"
 #include "foreign_creature_array_window_controls.h"
@@ -221,7 +222,11 @@ void t_dialog_garrison::close_click(t_button* button)
 					return;
 			}
 			else
+			{
+				// The text is ours.
+				DEBUG_MESSAGE("no space for the army beside the garrison\n");
 				m_garrison_window->merge(m_army_window, true, true, true);
+			}
 		}
 		m_frame->update_army(m_army);
 	}

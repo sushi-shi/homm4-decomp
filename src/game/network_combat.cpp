@@ -81,7 +81,7 @@ namespace
 	};
 
 	t_creature_array_wrapper_with_grail_data::t_creature_array_wrapper_with_grail_data(t_adventure_map* map, int player_number)
-		: t_creature_array_wrapper(map, player_number, 1000)
+		: t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement)
 	{
 		m_grail_data = 0;
 	}
@@ -344,7 +344,7 @@ bool receive_combat_results(t_combat_context& context, std::streambuf& stream, t
 
 	for (int i = 0; i < 2; i++)
 	{
-		army = new t_creature_array_wrapper(map, armies[i]->get_owner_number(), 1000);
+		army = new t_creature_array_wrapper(map, armies[i]->get_owner_number(), k_creature_array_wrapper_movement);
 		if (!army->read(stream) || !losses[i].read(stream))
 			return false;
 		armies[i]->swap_creatures(*army);

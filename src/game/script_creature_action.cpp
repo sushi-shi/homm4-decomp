@@ -39,6 +39,8 @@ namespace
 		bool                            m_has_army;
 	}; // SIZE(t_add_creature_action_context, 0x10)
 
+	// Evidence: its own copy (0x008254b0) stands behind that of the destructor. A function in the
+	// class would stand in front of it.
 	inline void t_add_creature_action_context::set_army(t_counted_ptr<t_counted_object> army)
 	{
 		m_army = army;
@@ -218,6 +220,7 @@ void t_script_take_creatures::do_action(t_creature_array*                       
 			}
 		}
 	}
+	// Nobody loses an army this way: one creature stays.
 	if (army->empty() || !army->is_alive())
 	{
 		army->add(get_creature_type(), 1);

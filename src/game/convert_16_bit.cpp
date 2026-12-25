@@ -63,7 +63,18 @@ namespace
 	}
 }
 
-static int count_mask_bits16(int mask);
+static int count_mask_bits16(int mask)
+{
+	int result = 0;
+
+	for (int i = 0; i < 16; i++)
+	{
+		if (mask & 1)
+			result++;
+		mask >>= 1;
+	}
+	return result;
+}
 
 VA(0x0063be00, 0x23f)
 void set_pixel_masks(unsigned short red_mask, unsigned short green_mask, unsigned short blue_mask)
@@ -122,19 +133,6 @@ void set_pixel_masks(unsigned short red_mask, unsigned short green_mask, unsigne
 
 	g_green_red_blue_16_bit_mask = (g_green_16_bit_mask << shift) | g_red_blue_16_bit_mask;
 	g_green_red_blue_16_bit_mask_shifted = g_green_red_blue_16_bit_mask << 4;
-}
-
-static int count_mask_bits16(int mask)
-{
-	int result = 0;
-
-	for (int i = 0; i < 16; i++)
-	{
-		if (mask & 1)
-			result++;
-		mask >>= 1;
-	}
-	return result;
 }
 
 VA(0x0063c050, 0xab)

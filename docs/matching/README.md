@@ -162,6 +162,23 @@ With as many calls on both sides, the command compares each stretch between two 
   +40e to +5e8, the call of ?push_back@...: 15 bytes more there, 0x1e9 for 0x1da
 ```
 
+**A rule of thumb for each place.** The debug build is older, and many of its differences are not in the statement where they show.
+The command adds a word where the length of a difference fits such a cause:
+
+| Word | What the length fits |
+|---|---|
+| `the signature` | 2002 has the callee with other parameters: a push more or less, 1 to 7 bytes |
+| `the class` | the class was smaller there: 3 bytes for each offset of a member or a virtual function from 0x80 on |
+| `the frame` | the function had fewer or smaller locals, or others lie near EBP: 3 bytes for each mention |
+| `the registers` | 1 or 2 bytes behind an earlier difference |
+
+```
+  +17d to +18b, the call of ?get_screen_rect@...: 3 bytes fewer there, 0xb for 0xe (rule of thumb: the frame)
+```
+
+In the list of a unit a function has the mark `[rule of thumb: ...]` if a word fits every place. The word is a guess from the length and
+no proof. `the frame` can still be a wrong name of a local, or one local too many. Look at the places without a word first.
+
 **The first user.** The debug map lists an inline function, or an instance of a template, under the first object of the link
 that holds it. So no unit that was linked before that one used it. `homm4 sema first` lists every place where ours does:
 
@@ -181,6 +198,7 @@ Often a sister of the function is what the unit did use: another way out of a co
 "call 2002 lacks"` lists these places with the sisters. In `t_player::get_income_text`, `(*garrison).get()` could not be, since
 score_computer is the first object with it, and `operator*` comes first in player. `add_creature_array_income(**garrison, ...)`
 then gave the size and every call of the debug build. So try the sister before you change anything else in such a function.
+A file that has changed since its debug object was made is not in the list; `homm4 cc --debug UNIT` renews the object.
 
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.
@@ -529,6 +547,21 @@ groups with every copy in LINK's order:
   did. The two static `get_icons` of `luck_icon_window` and `morale_icon_window` are one in Complete and in ours. So a function whose
   address in the executable is that of an ordinary one was ordinary, too. At the 547 addresses of Complete where several functions of
   ours belong, they are of one kind.
+- **What must agree**: the length, the number of relocations, the flags of the section, the kind (1 ordinary, 2 inline, and 0 for a
+  static function, which is why those merge only with their like), the checksum that the compiler wrote, each relocation, the bytes.
+  Two relocations agree if both name functions that are one by now. A label in the function itself agrees with nothing, so a function
+  with a jump table is never merged. LINK goes through the list twice, the second time only if the first merged something: a
+  function whose targets are merged behind it in the list follows then.
+- **The checksum can keep equal functions apart** (LINK.EXE `0x0043427c` compares it before the bytes). It is the CheckSum of the
+  section's symbol, a CRC-32 that starts at 0 and is not inverted at the end. The compiler sums up all that it writes while the
+  section is open, and that can be more than the section:
+
+      bytes of f                              the usual sum
+      bytes of f, "?next_target@@UBEXXZ\0"    the function behind f mentions a name that the object did not have yet
+
+  A name of more than 8 characters goes into the table of long names, and f is still open then. This gives 2,511 of the 2,513
+  functions of ours whose sum is not that of their bytes; nearly all of them are adjustors. With all these conditions the calculation
+  gives every group of our thirteenth image, 852 of 852. In the eleventh it gives 853 of 853, and 779 without kind and checksum.
 - **Functions that LINK drops are in the list, too.** Without the 1,182 that it drops from our image the same calculation gives 377
   of 881 groups, and pure chance 320. So a function that nobody calls does leave a trace in the executable: its size and its
   number of relocations have part in every choice, though not in a way that names it.
@@ -672,6 +705,9 @@ same, but the initializers of static members of templates tell the two apart. Me
 - At the end of a unit the compiler works in rounds. It compiles the functions of templates that the code before
   needed, and each round ends with one initializer that constructs all statics these functions named. What they
   need themselves waits for the next round.
+- It is enough that a function names the member, by a call, an address or a virtual table. Nobody has to call that function:
+  an inline function of a header that no unit uses and a function that LINK drops count, too (measured with small additions to
+  three units). So such a place proves that a function was there, and neither its name nor its file.
 - A body inside its class is compiled before the first round, with everything it needs. Its statics get an initializer
   of their own in front of all others.
 - `<string>` names `ctype<wchar_t>::id` in the first round. So `ctype` comes first in an initializer only if no template
@@ -695,13 +731,35 @@ by value in a definition or an inline function that uses it does. So when `homm4
 of a template, first ask where its members are defined.
 
 **A member that comes too late tells of a function that we do not have.** What functions outside of templates ask for comes in the
-first round, what only other members ask for in the second. When a member stands in the first round of the original and in our
-second, some function there called it, and none of ours does. The functions of the executable show it if it is one of them. If not,
-LINK dropped it, and only this place is left of it. `adventure_map` has `_Init` of the set of caravans in the first round. No
-function of the unit in the executable calls it, apart from a constructor of the set, which asks a round later. By trial the lost
-function copied a `t_caravan_set`: with a copy `_Init` comes to its place, while an empty set of its own, an assignment or a
-function without a set leave it. The debug build of 2002 has no such function, so its name and the rest of it are not
-known, and it is not in the source.
+first round, what only a function template or a member of the second row asks for comes a round later. When a member stands in the
+first round of the original and in our second, something there asked for it that we lack. This need not be a function that LINK dropped.
+The compiler's first pass reads the body of every function, and decides the rounds by it. So an inline or static function that
+nobody calls is enough: it makes no code, but the members it names are compiled in the first round. A declaration alone is not.
+No executable and no map can show such a function, not even that of a debug build.
+
+Before you conclude this, look at two simpler reasons. LINK may have kept another copy of the same bytes (`config/retail/folds.tsv`;
+the virtual tables of both classes show it). Or a copy that LINK dropped here, because an earlier unit has it, expanded less than ours.
+
+Three members stand elsewhere for this reason. The functions are not in the source, because only one thing about each is known:
+
+| unit | member | what the function does |
+|---|---|---|
+| `adventure_map` | `_Init` of the set of caravans, 0x4e7d20 | copies a `t_caravan_set`. An assignment or an empty set is not enough |
+| `adv_blacksmith` | `bitset<188>::set`, 0x4381e0, behind `operator&=` | has `&=` between two sets of spells. `&` is not enough |
+| `combat_ai` | `t_combat_spell::get_caster`, 0x5dfde0 | needs the destructor of `t_abstract_combat_ai_spell_action` |
+
+Two more units show such a function, and it is in the source of neither. `combat_ai` has the destructor of
+`t_abstract_combat_ai_spell_action` too early for our text: an inline constructor of that class was there, with parameters that
+nothing tells. In `adv_blacksmith` some function wrote `&=` for two sets of spells.
+
+**`no user there` can also be our copy of a dropped function.** `homm4 order` names a function in front that needs the body here. If
+LINK dropped that function, no address shows whether the original had a call there or a copy, but the place of the body does.
+`homm4 vc6 cb --calls UNIT FUNCTION` lists the decisions in it with what was left for each. In `adventure_ai` the only user of
+`t_adventure_tile::is_blocked` is `get_point_indices`, which is dropped. Our call had 47 left and cost 45, so it became a
+copy, and the function moved to its next user. In the original it is a call, so it costs 48 or more there.
+
+**A virtual function that only adjustors name** stands behind the first of its own adjustors, and that order is chance (below).
+`get_owner_number` and `get_position` in `abstract_town` are out of order for this reason alone.
 
 ## What the order of code and data says
 
@@ -711,6 +769,11 @@ known, and it is not in the source.
   of a unit the compiler walks the classes with virtual functions by `(address >> 2) & 0xfff`, upwards. The thunks stand in this order.
   The symbols of the type information are created in it, too, and what one function needs is written with the last created first. This
   held for all 1,155 neighbours in the type information of 369 units and for 1,030 neighbours among the thunks.
+  The first block of thunks that jumps to a function of a base brings its name into the object, and gets
+  [the sums](#what-the-choice-among-equal-functions-says) that keep it apart from equal thunks elsewhere; the later blocks do not. So a
+  group of merged thunks tells the order of the blocks, also of those that LINK took from an earlier object and that do not show in
+  this unit. In the original `castle_gate` the block of `t_attackable_obstacle` stood in front of that of `t_castle_gate`, and in
+  `adv_artifact_pile` and `placed_event_trigger` that of `t_stationary_adventure_object` in front of those of the unit's own classes.
   A class gets its address where it is first named, also by a forward declaration; a base in a template's list of bases comes after the
   derived class. Everything stored before moves it: each name and its length, each path of a header, also those that INCLUDE makes the
   compiler try in vain. The table has 16 KB, so two classes that are made more than some KB apart stand in either order. They say
@@ -782,7 +845,8 @@ known, and it is not in the source.
 - **`bitset::operator&=`** stands in the round of its first user if ordinary code calls it, and a round later if only `&` does.
   `set(n, b)` stands in the first of the two whether the source writes `set(n)`, `[n] = b` or `reset(n)`. So `set` in front of
   `&=`, where the original has it behind, means that some ordinary code of the unit wrote `&=`. `adv_blacksmith` is open here:
-  its one user of both has `&` by its code, and no other function shows a `&=`.
+  its one user of both has `&` by its code (`&=` at either place gives 89 to 95), and no other function shows a `&=`. The two names
+  differ in one letter: `??_4` is `operator&=`, and `??4` is `operator=`.
 - **`_Inc` of a `const_iterator`** of `std::set` or `std::map` a round too early means `++it` where the original has `it++`. An
   `iterator::operator++(int)` behind it, and none of ours, means that the loop has the other of the two iterators.
 - **`_Tree::_Init`** stands a round behind the constructor that it belongs to. Beside it, some ordinary code or an inline function of

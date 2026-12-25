@@ -571,9 +571,9 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 		attacker_map = get_battlefield_preset_map_resource_single(attacker_boat_type);
 	else if (attacker_boat_type == k_town_none && defender_boat_type != k_town_none)
 		defender_map = get_battlefield_preset_map_resource_single(defender_boat_type);
-	if (defender_map)
+	if (defender_map.get() != 0)
 		preset_maps.push_back(defender_map);
-	if (attacker_map)
+	if (attacker_map.get() != 0)
 		preset_maps.push_back(attacker_map);
 	if (preset_maps.size() != 0)
 		return;
@@ -583,7 +583,7 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 	if (location.on_bridge)
 	{
 		bridge_map = get_battlefield_preset_map_resource_bridge(k_combat_normal_bridge);
-		if (bridge_map)
+		if (bridge_map.get() != 0)
 			preset_maps.push_back(bridge_map);
 	}
 }
@@ -597,6 +597,10 @@ static void update_active_spell_effects(t_battlefield& battlefield)
 		(*it)->change_active_spell_effect();
 }
 
+// Goes on with a saved combat.
+//
+// Retail bug: nobody calls set_influences here, as place_combatants does for a new combat. What
+// goes wrong until the creatures have moved again stands at t_combat_creature::read.
 VA(0x0062ab90, 0x36a)
 t_combat_window::t_combat_window(t_saved_combat& saved_combat, t_window* parent)
 	: t_window(k_opaque, parent)
@@ -1566,43 +1570,43 @@ static bool back_row_creature(t_creature_stack const& stack)
 VA(0x0062da90, 0x466)
 static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 {
-	t_creature_array stacks(&army);
-	int              counts[2];
+	t_creature_array old_army(&army);
+	int              row_stack_counts[2];
 	int              i;
 	int              slot;
 	bool             back_row;
 	int              number;
 
 	for (i = 0; i < 2; i++)
-		counts[i] = 0;
-	stacks.consolidate();
+		row_stack_counts[i] = 0;
+	old_army.consolidate();
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (stacks[i].get_number() == 0)
+		if (old_army[i].get_number() == 0)
 			continue;
 
 		int place;
 
-		back_row = back_row_creature(stacks[i]);
+		back_row = back_row_creature(old_army[i]);
 
-		counts[back_row]++;
+		row_stack_counts[back_row]++;
 		for (place = 0; place < t_creature_array::k_size; place++)
 		{
 			slot = k_arrange_order[back_row][place];
-			if (army[slot].can_add(stacks[i]))
+			if (army[slot].can_add(old_army[i]))
 				break;
 		}
-		army.add(&stacks[i], slot);
+		army.add(&old_army[i], slot);
 	}
 
 	int living_count = 0;
-	int count = 0;
+	int own_stacks = 0;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (army[i].get_number() == 0)
 			continue;
-		count++;
+		own_stacks++;
 		if (army[i].get_number() > 0)
 			living_count++;
 	}
@@ -1615,7 +1619,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 			enemy_count++;
 	}
 
-	int extra_count = enemy_count - count;
+	int extra_count = enemy_count - own_stacks;
 
 	if (extra_count <= 0)
 		return;
@@ -1658,7 +1662,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 			if (part_count > army[i].get_number())
 				part_count = army[i].get_number();
 
-			int max_count = row_size / counts[back_row];
+			int max_count = row_size / row_stack_counts[back_row];
 
 			if (part_count > max_count)
 				part_count = max_count;
@@ -1681,7 +1685,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 			}
 		}
 		is_handled[i] = true;
-		counts[back_row]--;
+		row_stack_counts[back_row]--;
 	}
 }
 

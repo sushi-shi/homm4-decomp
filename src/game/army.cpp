@@ -1102,7 +1102,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	if (version >= 2)
 	{
 		m_initial_color = (t_player_color)get<unsigned char>(stream);
-		if (m_initial_color < 0 || m_initial_color >= k_player_color_count + 1)
+		if (m_initial_color < 0 || m_initial_color >= k_player_color_count)
 			return false;
 	}
 	else

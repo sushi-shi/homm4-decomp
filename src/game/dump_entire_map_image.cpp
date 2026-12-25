@@ -18,7 +18,7 @@
 namespace
 {
 	// The map renderer draws into a buffer of the size of the whole map, which is taken away from it afterwards.
-	class t_entire_map_bitmap_creater : public t_map_renderer_client
+	class t_entire_map_bitmap_creater : private t_map_renderer_client
 	{
 	public:
 		std::auto_ptr<t_abstract_bitmap<unsigned short> > operator()(t_abstract_adventure_map const& map, int level);

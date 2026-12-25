@@ -7,6 +7,7 @@
 #include "combat_action_message.h"
 #include "combat_creature.h"
 #include "combat_creature_list.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
@@ -179,9 +180,9 @@ static t_combat_creature* find_leech_recipient(t_battlefield& battlefield, t_com
 VA(0x007774e0, 0x2b)
 static bool knows_any_spells(t_combat_creature const& creature)
 {
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (creature.knows_spell(static_cast<t_spell>(i)))
+		if (creature.knows_spell(spell))
 			return true;
 	}
 	return false;

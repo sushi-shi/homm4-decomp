@@ -256,14 +256,14 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char c
 VA(0x00673790, 0x17e)
 void t_dialog_blacksmith::item_clicked_up(t_button* button, t_blacksmith_item_struct* item)
 {
-	if (item->m_count >= 9999)
-		return;
+	if (item->m_count < 9999)
+	{
+		int cost = get_artifact_cost(item->m_artifact);
 
-	int cost = get_artifact_cost(item->m_artifact);
-
-	item->m_count++;
-	add_to_total_cost(cost);
-	item->m_count_window->set_text(format_string("%i", item->m_count));
+		item->m_count++;
+		add_to_total_cost(cost);
+		item->m_count_window->set_text(format_string("%i", item->m_count));
+	}
 }
 
 VA(0x00673940, 0x179)
@@ -271,11 +271,12 @@ void t_dialog_blacksmith::item_clicked_down(t_button* button, t_blacksmith_item_
 {
 	int cost = get_artifact_cost(item->m_artifact);
 
-	if (item->m_count <= 0)
-		return;
-	item->m_count--;
-	subtract_from_total_cost(cost);
-	item->m_count_window->set_text(format_string("%i", item->m_count));
+	if (item->m_count > 0)
+	{
+		item->m_count--;
+		subtract_from_total_cost(cost);
+		item->m_count_window->set_text(format_string("%i", item->m_count));
+	}
 }
 
 void t_dialog_blacksmith::add_to_total_cost(int amount)
@@ -295,7 +296,10 @@ void t_dialog_blacksmith::subtract_from_total_cost(int amount)
 VA(0x00673ac0, 0x101)
 void t_dialog_blacksmith::hero_select(t_creature_array_window* window, int slot)
 {
-	m_selected_slot = m_creature_window->get_selected_slot();
+	int selected_slot = -1;
+
+	selected_slot = m_creature_window->get_selected_slot();
+	m_selected_slot = selected_slot;
 	show_current_creature();
 	m_buy_button->enable(true);
 	check_buy_button_disable();
@@ -304,9 +308,12 @@ void t_dialog_blacksmith::hero_select(t_creature_array_window* window, int slot)
 VA(0x00673bd0, 0x1e4)
 void t_dialog_blacksmith::show_current_creature()
 {
-	t_creature_stack* stack = get_selected_creature();
+	t_creature_stack* stack = 0;
 
-	if (stack == 0 || stack->get_number() == 0)
+	stack = get_selected_creature();
+	if (stack == 0)
+		return;
+	if (stack->get_number() == 0)
 		return;
 	m_portrait->set_bitmap(stack->get_portrait(82, false), false);
 	m_portrait->set_help_balloon_text(stack->get_name(false, -1));
@@ -314,11 +321,13 @@ void t_dialog_blacksmith::show_current_creature()
 
 t_creature_stack* t_dialog_blacksmith::get_selected_creature()
 {
+	t_creature_stack* stack = 0;
 	t_creature_array* army = m_creature_window->get_army();
 
 	if (m_creature_window->get_selected_slot() < 0)
 		return 0;
-	return &(*army)[m_creature_window->get_selected_slot()];
+	stack = &(*army)[m_creature_window->get_selected_slot()];
+	return stack;
 }
 
 VA(0x00673dc0, 0x2fc)
@@ -409,7 +418,9 @@ void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window,
 	}
 	m_army_was_shown = true;
 	m_selected_slot = m_creature_window->get_selected_slot();
-	if (m_creature_window->get_army()->empty())
+	t_creature_array* army = m_creature_window->get_army();
+
+	if (army->empty())
 	{
 		close(true);
 		m_frame->check_for_event_triggers();
@@ -438,7 +449,7 @@ void t_dialog_blacksmith::close_dialog()
 }
 
 VA(0x00674480, 0x14f)
-void t_dialog_blacksmith::unknown_10()
+void t_dialog_blacksmith::on_materials_changed()
 {
 	if (!is_open())
 		return;

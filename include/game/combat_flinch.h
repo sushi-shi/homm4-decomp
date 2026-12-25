@@ -32,7 +32,7 @@ protected:
 	struct t_flincher
 	{
 		t_counted_ptr<t_abstract_combat_object> m_object;
-		bool                                    m_only_check_robe; // the name is a guess
+		bool                                    m_only_check_robe; // Evidence: the name is a guess
 	};
 	typedef std::list<t_flincher> t_flincher_list;
 

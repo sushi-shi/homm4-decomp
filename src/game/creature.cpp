@@ -123,13 +123,13 @@ bool t_creature::can_add(t_creature_stack const& stack) const
 VA(0x0063d660, 0x13)
 int t_creature::get_damage_high() const
 {
-	return ::get_traits(m_type).damage_high;
+	return get_traits().damage_high;
 }
 
 VA(0x0063d680, 0x54)
 float t_creature::get_offense(bool ranged) const
 {
-	float result = ::get_traits(m_type).offense;
+	float result = get_traits().offense;
 
 	if (!ranged && has_ability(k_ability_ranged) && !has_ability(k_ability_normal_melee))
 		return result * 0.5;
@@ -145,13 +145,13 @@ float t_creature::get_offense(bool ranged, t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero != 0)
-		{
-			int bonus = hero->get_tactics_offense_bonus(army.is_boat()) + get_artifact_creature_attack_bonus(*hero);
+		if (hero == 0)
+			continue;
 
-			if (best_bonus < bonus)
-				best_bonus = bonus;
-		}
+		int bonus = get_artifact_creature_attack_bonus(*hero) + hero->get_tactics_offense_bonus(army.is_boat());
+
+		if (best_bonus < bonus)
+			best_bonus = bonus;
 	}
 	return get_offense(ranged) * (best_bonus + 100) * 0.01;
 }
@@ -159,7 +159,7 @@ float t_creature::get_offense(bool ranged, t_creature_array const& army) const
 VA(0x0063d790, 0x12)
 float t_creature::get_defense_basic(bool ranged) const
 {
-	return ::get_traits(m_type).defense;
+	return get_traits().defense;
 }
 
 VA(0x0063d7b0, 0x52)
@@ -183,14 +183,13 @@ float t_creature::get_defense(bool ranged, t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero != 0)
-		{
-			int bonus =
-			    hero->get_tactics_defense_bonus(army.is_boat()) + get_artifact_creature_defense_bonus(*hero, ranged);
+		if (hero == 0)
+			continue;
 
-			if (best_bonus < bonus)
-				best_bonus = bonus;
-		}
+		int bonus = get_artifact_creature_defense_bonus(*hero, ranged) + hero->get_tactics_defense_bonus(army.is_boat());
+
+		if (best_bonus < bonus)
+			best_bonus = bonus;
 	}
 	return get_defense_bonus(ranged) * get_defense_basic(ranged) * (best_bonus + 100) * 0.01;
 }
@@ -204,7 +203,7 @@ float t_creature::get_defense_reduction(bool ranged) const
 VA(0x0063d900, 0x13)
 int t_creature::get_damage_low() const
 {
-	return ::get_traits(m_type).damage_low;
+	return get_traits().damage_low;
 }
 
 VA(0x0063d920, 0x28)
@@ -212,7 +211,7 @@ int t_creature::get_experience_value(int count) const
 {
 	if (count < 0)
 		count = m_number;
-	return ::get_traits(m_type).experience * count;
+	return get_traits().experience * count;
 }
 
 t_creature const* t_creature::get_const_creature() const
@@ -223,7 +222,7 @@ t_creature const* t_creature::get_const_creature() const
 VA(0x0063d950, 0x13)
 int t_creature::get_hit_points() const
 {
-	return ::get_traits(m_type).hit_points;
+	return get_traits().hit_points;
 }
 
 VA(0x0063d970, 0x3a)
@@ -251,11 +250,12 @@ int t_creature::get_move_cost(t_terrain_type terrain) const
 {
 	int result = t_creature_stack::get_move_cost(terrain);
 
-	if (!is_native_terrain(terrain) || result <= 100)
-		return result;
-	result -= 50;
-	if (result < 100)
-		return 100;
+	if (is_native_terrain(terrain) && result > 100)
+	{
+		result -= 50;
+		if (result < 100)
+			result = 100;
+	}
 	return result;
 }
 
@@ -273,7 +273,7 @@ bool t_creature::is_active() const
 VA(0x0063da80, 0x1c)
 int t_creature::get_combat_movement() const
 {
-	return ::get_traits(m_type).combat_movement * 100;
+	return get_traits().combat_movement * 100;
 }
 
 VA(0x0063daa0, 0x11a)
@@ -283,11 +283,11 @@ std::string t_creature::get_army_name() const
 }
 
 VA(0x0063dbc0, 0x3b)
-std::string t_creature::get_name(bool unknown, int count) const
+std::string t_creature::get_name(bool with_article, int count) const
 {
 	if (count < 0)
 		count = m_number;
-	return get_creature_name(m_type, count, unknown, false);
+	return get_creature_name(m_type, count, with_article, false);
 }
 
 VA(0x0063dc00, 0x7)
@@ -305,13 +305,13 @@ t_cached_ptr<t_bitmap_layer> t_creature::get_portrait(int size, bool living) con
 VA(0x0063dc40, 0x13)
 int t_creature::get_shots() const
 {
-	return ::get_traits(m_type).shots;
+	return get_traits().shots;
 }
 
 VA(0x0063dc60, 0x13)
 int t_creature::get_speed() const
 {
-	return ::get_traits(m_type).speed;
+	return get_traits().speed;
 }
 
 VA(0x0063dc80, 0x94)
@@ -323,14 +323,14 @@ int t_creature::get_speed(t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero != 0)
-		{
-			int bonus = hero->get_tactics_speed_bonus(army.is_boat())
-			            + get_artifact_speed_modifier(*hero, k_artifact_target_friendly_creatures);
+		if (hero == 0)
+			continue;
 
-			if (best_bonus < bonus)
-				best_bonus = bonus;
-		}
+		int bonus = get_artifact_speed_modifier(*hero, k_artifact_target_friendly_creatures)
+		            + hero->get_tactics_speed_bonus(army.is_boat());
+
+		if (best_bonus < bonus)
+			best_bonus = bonus;
 	}
 	return get_speed() + best_bonus;
 }
@@ -338,19 +338,19 @@ int t_creature::get_speed(t_creature_array const& army) const
 VA(0x0063dd20, 0x13)
 int t_creature::get_maximum_spell_points() const
 {
-	return ::get_traits(m_type).spell_points;
+	return get_traits().spell_points;
 }
 
 int t_creature::get_spell_points() const
 {
-	return ::get_traits(m_type).spell_points;
+	return get_traits().spell_points;
 }
 
 VA(0x0063dd40, 0x15)
 void t_creature::remove(int count)
 {
-	assert(count <= m_number);
 	m_number -= count;
+	assert(m_number >= 0);
 }
 
 VA(0x0063dd60, 0x10)
@@ -375,9 +375,9 @@ int t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source cons
 
 	if (spell == k_spell_rebirth)
 		return get_basic_spell_power(spell, 0, m_number * percentage);
-	if (!spell_is(spell, k_spell_property_damage | k_spell_property_summoning, false) && spell != k_spell_resurrection)
-		return get_basic_spell_power(spell, 0, percentage);
-	return get_basic_spell_power(spell, 0, ::get_traits(m_type).spell_power * percentage * base / 100);
+	if (spell_is(spell, k_spell_property_damage | k_spell_property_summoning, false) || spell == k_spell_resurrection)
+		return get_basic_spell_power(spell, 0, get_traits().spell_power * percentage * base / 100);
+	return get_basic_spell_power(spell, 0, percentage);
 }
 
 VA(0x0063de50, 0x13)
@@ -469,7 +469,8 @@ bool t_creature::read_from_map(std::streambuf& stream)
 	{
 		t_creature_traits const& traits = ::get_traits(type);
 
-		number = (get_random_monster_experience(traits.level) << 8) / traits.experience;
+		number = get_random_monster_experience(traits.level) << 8;
+		number /= traits.experience;
 		if (number < 256)
 			number = 256;
 		m_fraction = number & 0xff;
@@ -483,20 +484,20 @@ bool t_creature::read_from_map(std::streambuf& stream)
 }
 
 VA(0x0063e240, 0x80)
-bool t_creature::preplacement(t_adventure_map& map, int player_number, t_player* player)
+bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
-	if (t_creature_stack::preplacement(map, player_number, player))
+	if (t_creature_stack::preplacement(map, pass, player))
 		return true;
-	if (player == 0)
-	{
-		int number = (m_number << 8) + m_fraction;
+	if (player != 0)
+		return false;
 
-		number = number * get_monster_difficulty(map.get_player_difficulty());
-		if (number < 256)
-			number = 256;
-		m_number = number >> 8;
-		m_fraction = number & 0xff;
-	}
+	int number = (m_number << 8) + m_fraction;
+
+	number = number * get_monster_difficulty(map.get_player_difficulty());
+	if (number < 256)
+		number = 256;
+	m_number = number >> 8;
+	m_fraction = number & 0xff;
 	return false;
 }
 
@@ -513,9 +514,7 @@ void t_creature::process_new_day(t_player* player, bool in_town, t_creature_arra
 	t_creature_stack::process_new_day(player, in_town, army, day);
 	if (m_type == k_creature_peasant && player != 0)
 		player->gain(k_gold, get_number());
-	if (player != 0)
-		return;
-	if (!in_town)
+	if (player != 0 || !in_town)
 		return;
 
 	int growth = (m_number << 8) / 10;
@@ -534,7 +533,10 @@ int t_creature::get_stoning_chance() const
 	DATA(0x00984600)
 	static int const k_chances[] = { 250, 100, 50, 20 };
 
-	return k_chances[::get_traits(m_type).level - 1];
+	int level = get_traits().level;
+
+	assert(level >= 1 && level <= 4);
+	return k_chances[level - 1];
 }
 
 int t_creature::compute_scouting_range() const
@@ -569,17 +571,19 @@ int t_creature::get_magic_resistance(int percentage, t_spell spell) const
 VA(0x0063e7b0, 0x16)
 t_skill_mastery t_creature::get_anti_stealth_level() const
 {
-	return t_skill_mastery(::get_traits(m_type).level - 2);
+	return t_skill_mastery(get_traits().level - 2);
 }
 
 VA(0x0063e7d0, 0x22)
 t_skill_mastery t_creature::get_stealth_level() const
 {
-	return get_traits().has_ability(k_ability_stealth) ? k_mastery_advanced : k_mastery_none;
+	if (get_traits().has_ability(k_ability_stealth))
+		return k_mastery_advanced;
+	return k_mastery_none;
 }
 
 VA(0x0063e800, 0x13b)
 std::string t_creature::get_right_click_text() const
 {
-	return ::get_traits(m_type).help_text;
+	return get_traits().help_text;
 }

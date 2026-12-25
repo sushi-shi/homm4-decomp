@@ -16,7 +16,7 @@ t_network_player_map::t_network_player_map(t_player_setup const* setups)
 {
 	unsigned long local_id = get_network_manager()->get_local_player_id();
 
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 	{
 		if (setups[i].network_id == 0 || setups[i].network_id == local_id)
 			continue;

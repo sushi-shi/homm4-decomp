@@ -2,6 +2,9 @@
 //
 // Pointers that nobody gave a value share one object of the default value, which is made for the
 // first of them and deleted when the program ends.
+//
+// Evidence: the debug build of 2002 uses get() const, get_const, operator* and operator-> at once and
+// the other members in a later round, so only the first ones stood in the class.
 #ifndef COPY_ON_WRITE_PTR_H
 #define COPY_ON_WRITE_PTR_H
 
@@ -56,15 +59,32 @@ public:
 
 	t_copy_on_write_ptr& operator=(t_copy_on_write_ptr const& other);
 
-	// These give this pointer a value of its own first.
+	t_type const* get() const
+	{
+		return &m_body->value;
+	}
+	t_type const* get_const() const
+	{
+		return get();
+	}
+	// The members that are not constant give this pointer a value of its own first.
 	t_type* get();
-	t_type& operator*();
-	t_type* operator->();
-
-	t_type const* get() const;
-	t_type const* get_const() const;
-	t_type const& operator*() const;
-	t_type const* operator->() const;
+	t_type& operator*()
+	{
+		return *get();
+	}
+	t_type const& operator*() const
+	{
+		return *get();
+	}
+	t_type* operator->()
+	{
+		return get();
+	}
+	t_type const* operator->() const
+	{
+		return get();
+	}
 
 private:
 	typedef copy_on_write_ptr_details::t_body<t_type> t_body;
@@ -117,42 +137,6 @@ inline t_type* t_copy_on_write_ptr<t_type>::get()
 	if (m_body->count > 1)
 		split();
 	return &m_body->value;
-}
-
-template <class t_type>
-inline t_type& t_copy_on_write_ptr<t_type>::operator*()
-{
-	return *get();
-}
-
-template <class t_type>
-inline t_type* t_copy_on_write_ptr<t_type>::operator->()
-{
-	return get();
-}
-
-template <class t_type>
-inline t_type const* t_copy_on_write_ptr<t_type>::get() const
-{
-	return &m_body->value;
-}
-
-template <class t_type>
-inline t_type const* t_copy_on_write_ptr<t_type>::get_const() const
-{
-	return get();
-}
-
-template <class t_type>
-inline t_type const& t_copy_on_write_ptr<t_type>::operator*() const
-{
-	return *get();
-}
-
-template <class t_type>
-inline t_type const* t_copy_on_write_ptr<t_type>::operator->() const
-{
-	return get();
 }
 
 template <class t_type>

@@ -104,13 +104,13 @@ private:
 
 	unsigned char          m_terrain_type        : 5;
 	unsigned char          m_terrain_subtype     : 3;
-	unsigned char          m_has_brush           : 1;
-	unsigned char          m_is_quicksand        : 1;
-	unsigned char          m_is_forbidden        : 1;
-	unsigned char          m_has_gate            : 1;
-	unsigned char          m_is_obstacle_allowed : 1;
-	unsigned char          m_is_obscured         : 1;
-	unsigned char          m_is_bridge           : 1;
+	bool                   m_has_brush           : 1;
+	bool                   m_is_quicksand        : 1;
+	bool                   m_is_forbidden        : 1;
+	bool                   m_has_gate            : 1;
+	bool                   m_is_obstacle_allowed : 1;
+	bool                   m_is_obscured         : 1;
+	bool                   m_is_bridge           : 1;
 	t_combat_object_list   m_objects;
 	t_combat_creature_list m_threats; // the creatures that can strike who stands here
 };

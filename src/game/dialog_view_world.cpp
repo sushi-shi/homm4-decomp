@@ -149,10 +149,10 @@ namespace
 
 	t_icon_layer_id t_flagged_icon_window::get_flag_layer_id(t_player_color color)
 	{
-		assert(color >= 0 && color <= k_player_color_count);
+		assert(color >= 0 && color < k_player_color_count);
 
 		DATA(0x00987af0)
-		static t_icon_layer_id const flag_layer_ids[k_player_color_count + 1] = {
+		static t_icon_layer_id const flag_layer_ids[k_player_color_count] = {
 			k_icon_layer_red,    k_icon_layer_blue, k_icon_layer_green, k_icon_layer_orange,
 			k_icon_layer_purple, k_icon_layer_teal, k_icon_layer_grey,
 		};
@@ -187,6 +187,7 @@ namespace
 	t_icon_window_factory<t_icon_window>::t_icon_window_factory(t_icon_layer_id layer_id)
 		: m_layer_id(layer_id)
 	{
+		assert(layer_id >= 0 && layer_id < k_icon_layer_count);
 	}
 
 	template <class t_icon_window>

@@ -57,7 +57,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 
 	t_keyword_replacer replacer;
 
-	replacer.add("%town", m_town->get_name());
+	replacer.add_keyword("%town", m_town->get_name());
 
 	t_caravan_set const&          caravans = player.get_caravans();
 	t_caravan_set::const_iterator caravan;

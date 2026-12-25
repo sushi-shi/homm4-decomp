@@ -103,7 +103,7 @@ VA(0x00547e60, 0x15)
 t_artifact_slot t_artifact::get_slot() const
 {
 	if (m_icon == k_artifact_none)
-		return t_artifact_slot(-1);
+		return k_artifact_slot_none;
 	return ::get_slot(m_icon);
 }
 

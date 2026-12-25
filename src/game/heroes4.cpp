@@ -147,6 +147,7 @@ DATA(0x00abd740) static t_external_string const k_text_missing_components("missi
 DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
 DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // not used
 
+// Not exact: the original costs 91 to 105 tuples more, or has three calls less after the first text cache.
 VA(0x0073ce40, 0x10ab)
 void t_game::initialize()
 {

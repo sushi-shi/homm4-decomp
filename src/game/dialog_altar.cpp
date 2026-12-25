@@ -26,7 +26,6 @@
 
 #include "va.h"
 
-static int const k_maximum_primary_skills = 5;
 
 t_skill_type hero_can_learn_more_skill(t_skill_type primary_skill, t_hero const* hero);
 
@@ -72,7 +71,7 @@ void t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* p
 		if (heroes[i]->can_learn(primary_skill) && hero_can_learn_more_skill(primary_skill.type, heroes[i]) != k_skill_none)
 			m_hero_window->enable(i, true);
 		else if (!heroes[i]->can_learn(primary_skill)
-		         && heroes[i]->get_primary_skill_count() < k_maximum_primary_skills)
+		         && heroes[i]->get_primary_skill_count() < k_primary_skill_limit)
 			m_hero_window->enable(i, true);
 		else
 			m_hero_window->enable(i, false);
@@ -188,7 +187,8 @@ void t_dialog_altar::close_click(t_button* button)
 			index++;
 			continue;
 		}
-		skills.erase(skills.begin() + index);
+		else
+			skills.erase(skills.begin() + index);
 	}
 	if (skills.empty())
 		skills = all_skills;

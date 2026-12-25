@@ -170,7 +170,7 @@ bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool has_sound_tra
 	m_direct_sound = &get_directsound_wrapper();
 	if (is_sound_system_set == 0)
 	{
-		BinkSetSoundSystem(BinkOpenDirectSound, reinterpret_cast<unsigned int>(m_direct_sound->get_directsound_ptr()));
+		BinkSoundUseDirectSound(m_direct_sound->get_directsound_ptr());
 		is_sound_system_set = 1;
 	}
 	if (has_sound_track)

@@ -37,7 +37,7 @@ public:
 	virtual void set_visited(unsigned int team);
 
 private:
-	std::bitset<k_player_color_count> m_visited; // by team
+	std::bitset<k_max_players> m_visited; // by team
 };
 
 class t_cartographer : public t_shroud_remover

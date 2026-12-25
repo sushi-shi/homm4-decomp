@@ -11,6 +11,7 @@
 
 int const k_battlefield_width = 1180;
 int const k_battlefield_height = 1024;
+int const k_combat_tile_height = 16;
 
 static t_screen_point const k_battlefield_size(k_battlefield_width, k_battlefield_height);
 static t_screen_point const k_unknown_battlefield_size_1(64, 32);

@@ -5,6 +5,7 @@
 #ifndef COMBAT_OBJECT_MODEL_BASE_H
 #define COMBAT_OBJECT_MODEL_BASE_H
 
+#include <assert.h>
 #include <streambuf>
 
 #include "map_point_2d.h"
@@ -13,6 +14,14 @@
 class t_combat_object_model_root
 {
 public:
+	enum
+	{
+		k_min_height = 0,
+		k_max_height = 255,
+		k_min_frames_per_second = 1,
+		k_max_frames_per_second = 100
+	};
+
 	t_combat_object_model_root()
 		: m_height(0), m_frames_per_second(10), m_ticks_per_frame(100), m_is_underlay(false)
 	{
@@ -72,13 +81,15 @@ public:
 	void set_frames_per_second(int new_frames_per_second)
 	{
 		set_combat_has_changed(true);
+		assert(new_frames_per_second >= k_min_frames_per_second && new_frames_per_second <= k_max_frames_per_second);
 		m_frames_per_second = new_frames_per_second;
 		m_ticks_per_frame = 1000 / new_frames_per_second;
 	}
-	void set_height(int height)
+	void set_height(int new_height)
 	{
 		set_combat_has_changed(true);
-		m_height = height;
+		assert(new_height >= k_min_height && new_height <= k_max_height);
+		m_height = new_height;
 	}
 	void set_is_underlay(bool is_underlay)
 	{
@@ -104,6 +115,12 @@ protected:
 class t_combat_object_model_base : public t_combat_object_model_root
 {
 public:
+	enum
+	{
+		k_min_footprint_size = 0,
+		k_max_footprint_size = 100
+	};
+
 	t_combat_object_model_base()
 		: m_footprint_size(0, 0)
 	{
@@ -120,11 +137,13 @@ public:
 	}
 	void set_footprint_columns(int size)
 	{
+		assert(size >= k_min_footprint_size && size <= k_max_footprint_size);
 		m_footprint_size.column = size;
 		set_combat_has_changed(true);
 	}
 	void set_footprint_rows(int size)
 	{
+		assert(size >= k_min_footprint_size && size <= k_max_footprint_size);
 		m_footprint_size.row = size;
 		set_combat_has_changed(true);
 	}

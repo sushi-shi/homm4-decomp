@@ -46,23 +46,25 @@ void give_hero_gem_bonus(t_hero* hero, t_magic_gem_type type, t_basic_dialog* di
 	{
 	case k_opal_of_magic:
 		add_to_spell_points(hero, 6);
-		if (dialog)
+		if (dialog != 0)
 			dialog->add_spell_points(6);
 		break;
 	case k_sapphire_of_health:
 		hero->add_bonus(k_stat_defense, 6);
-		if (dialog)
+		if (dialog != 0)
 			dialog->add_defense(6);
 		break;
 	case k_ruby_of_offense:
 		hero->add_bonus(k_stat_attack, 6);
-		if (dialog)
+		if (dialog != 0)
 			dialog->add_attack(3);
 		break;
 	case k_emerald_of_speed:
 		hero->add_bonus(k_stat_speed, 2);
-		if (dialog)
+		if (dialog != 0)
 			dialog->add_speed(2);
+		break;
+	default:
 		break;
 	}
 }

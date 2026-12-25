@@ -150,9 +150,9 @@ private:
 
 	enum
 	{
-		k_last_panel = k_player_color_count, // the first one is not used
+		k_last_panel = k_max_players, // the first one is not used
 		k_panel_count,
-		k_other_player_count = k_player_color_count - 1
+		k_other_player_count = k_max_players - 1
 	};
 
 	void           add_chat_line(std::string const& line);
@@ -229,7 +229,7 @@ private:
 	std::vector<t_text_window*>          m_player_windows; // the names of the other players
 	std::vector<unsigned long>           m_player_ids;
 	std::string                          m_unknown_19c; // is not used
-	t_player_setup                       m_player_setup[k_player_color_count];
+	t_player_setup                       m_player_setup[k_max_players];
 	bool                                 m_shows_address; // of this computer, for those that shall join
 	int                                  m_turn_limit;    // the number in the list
 	t_text_window*                       m_turn_limit_window;

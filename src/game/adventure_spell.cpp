@@ -65,7 +65,7 @@ t_army* find_nearest_owned_boat(t_adventure_map& map, int player_number, t_level
 			continue;
 
 		t_adv_map_point offset = army->get_position() - point;
-		int             distance = offset.row * offset.row + offset.column * offset.column;
+		int             distance = distance_squared(offset);
 		int             level_distance = offset.level >= 0 ? offset.level : -offset.level;
 
 		if (result == 0 || level_distance < best_level_distance
@@ -545,7 +545,8 @@ bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spe
 		{
 			if (is_blocked)
 				return fail_to_cast_spell(k_text_spells_town_blocked, data);
-			return fail_to_cast_spell(k_text_spells_no_town, data);
+			else
+				return fail_to_cast_spell(k_text_spells_no_town, data);
 		}
 	}
 

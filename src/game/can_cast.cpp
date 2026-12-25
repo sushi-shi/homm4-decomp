@@ -851,19 +851,19 @@ std::string replace_spell_keywords(std::string const& text, t_combat_creature co
 	std::string        caster_name = caster.get_name(true, -1);
 	t_town_type        alignment = get_spell_alignment(spell);
 
-	replacer.add("%the_caster", caster_name);
-	replacer.add("%the_casters", caster_name);
-	replacer.add("%spell_name", get_spell_name(spell));
+	replacer.add_keyword("%the_caster", caster_name);
+	replacer.add_keyword("%the_casters", caster_name);
+	replacer.add_keyword("%spell_name", get_spell_name(spell));
 	if (target != 0)
 	{
 		std::string target_name;
 
 		target_name = target->get_name(true, -1);
-		replacer.add("%the_creatures", target_name);
-		replacer.add("%the_creature", target_name);
-		replacer.add("%creatures", target->get_name(false, -1));
+		replacer.add_keyword("%the_creatures", target_name);
+		replacer.add_keyword("%the_creature", target_name);
+		replacer.add_keyword("%creatures", target->get_name(false, -1));
 	}
-	replacer.add("%magic_type", get_alignment_name(alignment));
+	replacer.add_keyword("%magic_type", get_alignment_name(alignment));
 	return replacer(text);
 }
 

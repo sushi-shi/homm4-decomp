@@ -77,8 +77,8 @@ t_adventure_map_window::t_adventure_map_window(t_screen_rect const& rect, t_adve
 VA(0x004f5160, 0x281)
 t_adventure_map_window::~t_adventure_map_window()
 {
-	if (m_map != 0)
-		m_map->attach(0);
+	if (m_adventure_map != 0)
+		m_adventure_map->attach(0);
 }
 
 VA(0x004f53f0, 0x8d)
@@ -193,7 +193,7 @@ void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 		return;
 	}
 	army->set_path(path);
-	m_map->display_path(path, army->get_movement());
+	m_adventure_map->display_path(path, army->get_movement());
 	m_frame->update_buttons();
 }
 
@@ -255,7 +255,7 @@ void t_adventure_map_window::right_button_up(t_mouse_event const& event)
 		text = k_off_the_map;
 	else
 	{
-		t_adventure_tile const& tile = m_map->get_adv_tile(point);
+		t_adventure_tile const& tile = m_adventure_map->get_adv_tile(point);
 
 		if (tile.get_visibility(get_team_view()) == k_tile_unexplored)
 			text = k_unexplored_text;
@@ -273,7 +273,7 @@ VA(0x004f6780, 0x13c)
 t_bitmap_cursor const& t_adventure_map_window::get_move_cursor(t_adventure_path_point const& point) const
 {
 	t_army*             army = m_frame->get_selected_army();
-	t_adventure_object* object = m_map->get_trigger_object(point.previous, point.direction, army);
+	t_adventure_object* object = m_adventure_map->get_trigger_object(point.previous, point.direction, army);
 
 	if (object != 0 && !hidden_by_fog_of_war(*object))
 		return object->get_cursor(*this, army);
@@ -373,7 +373,7 @@ bool t_adventure_map_window::get_bridge_point(t_screen_point const& point, t_adv
 	if (id == -1)
 		return false;
 
-	t_adventure_object const& object = m_map->get_adv_object(id);
+	t_adventure_object const& object = m_adventure_map->get_adv_object(id);
 	t_adv_map_point           position = object.get_position();
 
 	if (!object.is_bridge() && !position.on_bridge)
@@ -394,7 +394,7 @@ bool t_adventure_map_window::get_bridge_point(t_screen_point const& point, t_adv
 		else
 			next.row++;
 
-		int x = m_map->get_screen_point(next).x;
+		int x = m_adventure_map->get_screen_point(next).x;
 
 		x -= get_view_pos().x;
 		if (size.column > 1)
@@ -418,21 +418,21 @@ bool t_adventure_map_window::get_path_point(t_adv_map_point const& point, t_adve
 
 	if (army == 0)
 		return false;
-	if (!m_map->is_valid(point))
+	if (!m_adventure_map->is_valid(point))
 		return false;
-	if (m_map->is_blocked(point) && !m_map->is_trigger(point))
+	if (m_adventure_map->is_blocked(point) && !m_adventure_map->is_trigger(point))
 		return false;
-	if (!army->is_boat() && !point.on_bridge && m_map->is_ocean(point) && !m_map->is_trigger(point))
+	if (!army->is_boat() && !point.on_bridge && m_adventure_map->is_ocean(point) && !m_adventure_map->is_trigger(point))
 		return false;
 
 	t_adventure_path_finder*     path_finder = m_frame->get_path_finder();
 	t_adventure_path_data const* data = &path_finder->get_data(point);
 	t_adv_map_point              destination = point;
 
-	if (data->visible_enemy_near && !m_map->is_trigger(point))
+	if (data->visible_enemy_near && !m_adventure_map->is_trigger(point))
 	{
 		t_direction         direction = data->visible_enemy_direction;
-		t_adventure_object* object = m_map->get_trigger_object(point, direction, army);
+		t_adventure_object* object = m_adventure_map->get_trigger_object(point, direction, army);
 		t_army*             enemy = dynamic_cast<t_army*>(object);
 
 		if (enemy != 0)
@@ -460,7 +460,7 @@ int t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) con
 	if (!tile_hit_test(point, map_point))
 		return -1;
 
-	t_adventure_tile const& tile = m_map->get_adv_tile(map_point);
+	t_adventure_tile const& tile = m_adventure_map->get_adv_tile(map_point);
 
 	if (tile.get_visibility(get_team_view()) == k_tile_unexplored)
 		return -1;
@@ -471,7 +471,7 @@ int t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) con
 	for (int i = 0; i < count; i++)
 	{
 		int                       id = tile.get_intersecting_object_id(i);
-		t_adventure_object const& object = m_map->get_adv_object(id);
+		t_adventure_object const& object = m_adventure_map->get_adv_object(id);
 
 		if (object.get_trigger_cell(trigger_cell) && !object.get_position().on_bridge)
 			return id;
@@ -502,7 +502,7 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 	if (id == -1)
 		return false;
 
-	t_adventure_object& object = m_map->get_adv_object(id);
+	t_adventure_object& object = m_adventure_map->get_adv_object(id);
 	t_map_point_2d      start = object.get_position();
 	t_map_point_2d      end = start + object.get_footprint().get_size();
 
@@ -511,7 +511,7 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 	if (start.column < 0)
 		start.column = 0;
 
-	int size = m_map->get_size();
+	int size = m_adventure_map->get_size();
 
 	if (end.row > size)
 		end.row = size;
@@ -523,18 +523,18 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 	map_point.on_bridge = false;
 	for (map_point.row = start.row; map_point.row < end.row; map_point.row++)
 	{
-		int first = m_map->get_row_start(map_point.row);
+		int first = m_adventure_map->get_row_start(map_point.row);
 
 		if (first < start.column)
 			first = start.column;
 
-		int last = m_map->get_row_end(map_point.row);
+		int last = m_adventure_map->get_row_end(map_point.row);
 
 		if (last > end.column)
 			last = end.column;
 		for (map_point.column = first; map_point.column < last; map_point.column++)
 		{
-			if (m_map->get_trigger_object(map_point, army) != &object)
+			if (m_adventure_map->get_trigger_object(map_point, army) != &object)
 				continue;
 
 			t_adventure_path_point path_point;
@@ -557,7 +557,7 @@ t_adventure_object* t_adventure_map_window::get_object(t_screen_point point) con
 
 	if (get_path_point(point, path_point))
 	{
-		t_adventure_object* object = m_map->get_trigger_object(path_point.previous, path_point.direction,
+		t_adventure_object* object = m_adventure_map->get_trigger_object(path_point.previous, path_point.direction,
 		                                                       m_frame->get_selected_army());
 
 		if (object != 0 && !hidden_by_fog_of_war(*object))
@@ -568,7 +568,7 @@ t_adventure_object* t_adventure_map_window::get_object(t_screen_point point) con
 
 	if (id == -1)
 		return 0;
-	return &m_map->get_adv_object(id);
+	return &m_adventure_map->get_adv_object(id);
 }
 
 VA(0x004f7700, 0xb1)
@@ -602,9 +602,9 @@ bool t_adventure_map_window::is_visible(t_screen_point const& point) const
 VA(0x004f77c0, 0x7d)
 bool t_adventure_map_window::is_visible(t_level_map_point_2d const& point) const
 {
-	t_screen_point screen_point = m_map->get_screen_point(point);
+	t_screen_point screen_point = m_adventure_map->get_screen_point(point);
 
-	screen_point.y -= m_map->get_tile_vertex(point).get_height();
+	screen_point.y -= m_adventure_map->get_tile_vertex(point).get_height();
 	return is_visible(screen_point);
 }
 
@@ -638,7 +638,7 @@ std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 			is_explored = true;
 		else
 		{
-			t_abstract_adventure_tile const& tile = m_map->get_tile(map_point);
+			t_abstract_adventure_tile const& tile = m_adventure_map->get_tile(map_point);
 
 			if (tile.get_visibility(team) != k_tile_unexplored)
 				is_explored = true;
@@ -667,7 +667,7 @@ std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 		if (show_coordinates)
 			result = coordinates;
 
-		t_adventure_tile const& tile = m_map->get_adv_tile(map_point);
+		t_adventure_tile const& tile = m_adventure_map->get_adv_tile(map_point);
 
 		if (tile.get_road_type() != k_road_none)
 			result += get_road_type_name(tile.get_road_type());
@@ -682,10 +682,10 @@ std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 VA(0x004f7ed0, 0x74)
 void t_adventure_map_window::on_close()
 {
-	if (m_map != 0)
-		m_map->attach(0);
+	if (m_adventure_map != 0)
+		m_adventure_map->attach(0);
 	m_object_mover = 0;
-	m_map = 0;
+	m_adventure_map = 0;
 	enable_animation(false);
 }
 
@@ -710,7 +710,7 @@ VA(0x004f8020, 0x1bd)
 void t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover> mover, bool can_cancel)
 {
 	t_counted_ptr<t_adventure_map_window> window = this; // both live until the army has arrived
-	t_counted_ptr<t_adventure_map>        map = m_map;
+	t_counted_ptr<t_adventure_map>        map = m_adventure_map;
 
 	clear_spell_targeter();
 	m_object_mover = mover;
@@ -749,7 +749,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 		path_finder = frame_path_finder;
 	else
 	{
-		new_path_finder.reset(new t_adventure_path_finder(*m_map));
+		new_path_finder.reset(new t_adventure_path_finder(*m_adventure_map));
 		path_finder = new_path_finder.get();
 		path_finder->set_army(army);
 	}
@@ -757,7 +757,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 		return;
 
 	t_direction direction;
-	t_army*     enemy = find_enemy(*m_map, *path_finder, position, *army, &direction);
+	t_army*     enemy = find_enemy(*m_adventure_map, *path_finder, position, *army, &direction);
 
 	assert(enemy != 0);
 	if (enemy == 0)
@@ -770,7 +770,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 
 	t_adventure_path path;
 
-	new_path_finder.reset(new t_adventure_path_finder(*m_map));
+	new_path_finder.reset(new t_adventure_path_finder(*m_adventure_map));
 	path_finder = new_path_finder.get();
 	path_finder->set_army(enemy);
 	path_finder->set_path_type(k_path_search_1);
@@ -783,8 +783,8 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 
 	m_enemy_army = enemy;
 	enemy->set_path(path);
-	m_map->clear_path();
-	m_map->clear_selection();
+	m_adventure_map->clear_path();
+	m_adventure_map->clear_selection();
 	enemy->set_in_combat(true);
 	run_object_mover(new t_enemy_army_attack(this, enemy, army), false);
 }
@@ -799,7 +799,7 @@ VA(0x004f8740, 0x2ac)
 void t_adventure_map_window::move_enemy_army(t_army* army, t_adv_map_point const& point)
 {
 	t_adventure_path        path;
-	t_adventure_path_finder path_finder(*m_map);
+	t_adventure_path_finder path_finder(*m_adventure_map);
 
 	path_finder.set_army(army);
 	path_finder.set_path_type(k_path_search_1);
@@ -807,8 +807,8 @@ void t_adventure_map_window::move_enemy_army(t_army* army, t_adv_map_point const
 		return;
 	m_enemy_army = army;
 	army->set_path(path);
-	m_map->clear_path();
-	m_map->clear_selection();
+	m_adventure_map->clear_path();
+	m_adventure_map->clear_selection();
 	run_object_mover(new t_enemy_army_mover(this, army), false);
 }
 

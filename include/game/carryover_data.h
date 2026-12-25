@@ -2,6 +2,7 @@
 #ifndef CARRYOVER_DATA_H
 #define CARRYOVER_DATA_H
 
+#include <assert.h>
 #include <streambuf>
 #include <vector>
 
@@ -63,9 +64,10 @@ public:
 	}
 	bool append(std::streambuf& stream); // adds what another campaign has kept
 	void distribute_human_heroes();
-	t_scenario_score get_scenario_score(int map_number) const
+	t_scenario_score get_scenario_score(int scenario_num) const
 	{
-		return m_scenario_scores[map_number];
+		assert(scenario_num >= 0 && scenario_num < m_scenario_scores.size());
+		return m_scenario_scores[scenario_num];
 	}
 	std::vector<t_carryover_artifact> retrieve_artifacts(t_artifact_set const& artifacts);
 	// The hero is no longer there afterwards; 0 if there is none.
@@ -89,14 +91,14 @@ private:
 		for (i = 0; i < k_artifact_type_count; i++)
 			m_artifacts[i].clear();
 		m_scenario_scores.clear();
-		for (i = 0; i < k_player_color_count; i++)
+		for (i = 0; i < k_max_players; i++)
 			m_heroes[i].clear();
 		m_human_heroes.clear();
 	}
 	bool write(std::streambuf& stream, bool with_scores) const;
 
 	std::vector<t_carryover_artifact>                   m_artifacts[k_artifact_type_count];
-	std::vector< t_counted_ptr<t_hero_carryover_data> > m_heroes[k_player_color_count];
+	std::vector< t_counted_ptr<t_hero_carryover_data> > m_heroes[k_max_players];
 	std::vector< t_counted_ptr<t_hero_carryover_data> > m_human_heroes;
 	std::vector<t_scenario_score>                       m_scenario_scores;
 };

@@ -1,0 +1,584 @@
+# Macros and inline functions of Windows (windows.h, windowsx.h, mmsystem.h, objbase.h). Collected from the headers.
+# Left out: what is only another name for a function (IsMinimized, DeletePen, Edit_Enable), the forms for wide characters, and
+# the controls and libraries that the game does not link (commctrl.h, commdlg.h, shellapi.h, oleauto.h).
+# A cast leaves nothing in a tree: `(WORD)(l)`, `(int)(short)(WORD)(lp)` or `(HWND)(lp)` cannot be found there, only read.
+name	kind	origin	home	evidence	signature	body	cost	first	uses	note
+Button_GetCheck	macro	win32	windowsx.h	vendor	int Button_GetCheck(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), BM_GETCHECK, 0L, 0L));	-	-	-	-
+Button_GetState	macro	win32	windowsx.h	vendor	int Button_GetState(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), BM_GETSTATE, 0L, 0L));	-	-	-	-
+Button_SetCheck	macro	win32	windowsx.h	vendor	void Button_SetCheck(HWND hwndCtl, int check)	((void)SendMessageA((hwndCtl), BM_SETCHECK, (WPARAM)(int)(check), 0L));	-	-	-	-
+Button_SetState	macro	win32	windowsx.h	vendor	UINT Button_SetState(HWND hwndCtl, int state)	return ((UINT)(DWORD)SendMessageA((hwndCtl), BM_SETSTATE, (WPARAM)(int)(state), 0L));	-	-	-	-
+Button_SetStyle	macro	win32	windowsx.h	vendor	void Button_SetStyle(HWND hwndCtl, UINT style, BOOL fRedraw)	((void)SendMessageA((hwndCtl), BM_SETSTYLE, (WPARAM)((WORD)(style)), (LPARAM)((LONG)(((WORD)(((fRedraw) ? TRUE : FALSE))) | ((DWORD)((WORD)(0))) << 16))));	-	-	-	-
+CBPCLIPDATA	macro	win32	wtypes.h	vendor	unsigned long CBPCLIPDATA(CLIPDATA const& clipdata)	return ( (clipdata).cbSize - sizeof((clipdata).ulClipFmt) );	-	-	-	-
+CMYK	macro	win32	wingdi.h	vendor	COLORREF CMYK(BYTE c, BYTE m, BYTE y, BYTE k)	return ((COLORREF)((((BYTE)(k)|((WORD)((BYTE)(y))<<8))|(((DWORD)(BYTE)(m))<<16))|(((DWORD)(BYTE)(c))<<24)));	-	-	-	-
+CONTAINING_RECORD	macro	win32	winnt.h	vendor	void CONTAINING_RECORD(address, type, field)	-	-	-	-	a type and a member as arguments: (type*)((PCHAR)address - (UINT_PTR)&((type*)0)->field)
+C_ASSERT	macro	win32	winnt.h	vendor	void C_ASSERT(e)	-	-	-	-	a declaration: typedef char __C_ASSERT__[(e) ? 1 : -1]
+CheckDefDlgRecursion	macro	win32	windowsx.h	vendor	BOOL CheckDefDlgRecursion(BOOL* pfRecursion)	if (*(pfRecursion)) { *(pfRecursion) = FALSE; return FALSE; }	-	-	-	-
+ComboBox_AddItemData	macro	win32	windowsx.h	vendor	int ComboBox_AddItemData(HWND hwndCtl, LPARAM data)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_ADDSTRING, 0L, (LPARAM)(data)));	-	-	-	-
+ComboBox_AddString	macro	win32	windowsx.h	vendor	int ComboBox_AddString(HWND hwndCtl, LPCTSTR lpsz)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_ADDSTRING, 0L, (LPARAM)(LPCTSTR)(lpsz)));	-	-	-	-
+ComboBox_DeleteString	macro	win32	windowsx.h	vendor	int ComboBox_DeleteString(HWND hwndCtl, int index)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_DELETESTRING, (WPARAM)(int)(index), 0L));	-	-	-	-
+ComboBox_Dir	macro	win32	windowsx.h	vendor	int ComboBox_Dir(HWND hwndCtl, UINT attrs, LPCTSTR lpszFileSpec)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_DIR, (WPARAM)(UINT)(attrs), (LPARAM)(LPCTSTR)(lpszFileSpec)));	-	-	-	-
+ComboBox_FindItemData	macro	win32	windowsx.h	vendor	int ComboBox_FindItemData(HWND hwndCtl, int indexStart, LPARAM data)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_FINDSTRING, (WPARAM)(int)(indexStart), (LPARAM)(data)));	-	-	-	-
+ComboBox_FindString	macro	win32	windowsx.h	vendor	int ComboBox_FindString(HWND hwndCtl, int indexStart, LPCTSTR lpszFind)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_FINDSTRING, (WPARAM)(int)(indexStart), (LPARAM)(LPCTSTR)(lpszFind)));	-	-	-	-
+ComboBox_FindStringExact	macro	win32	windowsx.h	vendor	int ComboBox_FindStringExact(HWND hwndCtl, int indexStart, LPCTSTR lpszFind)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_FINDSTRINGEXACT, (WPARAM)(int)(indexStart), (LPARAM)(LPCTSTR)(lpszFind)));	-	-	-	-
+ComboBox_GetCount	macro	win32	windowsx.h	vendor	int ComboBox_GetCount(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_GETCOUNT, 0L, 0L));	-	-	-	-
+ComboBox_GetCurSel	macro	win32	windowsx.h	vendor	int ComboBox_GetCurSel(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_GETCURSEL, 0L, 0L));	-	-	-	-
+ComboBox_GetDroppedControlRect	macro	win32	windowsx.h	vendor	void ComboBox_GetDroppedControlRect(HWND hwndCtl, RECT* lprc)	((void)SendMessageA((hwndCtl), CB_GETDROPPEDCONTROLRECT, 0L, (LPARAM)(RECT *)(lprc)));	-	-	-	-
+ComboBox_GetDroppedState	macro	win32	windowsx.h	vendor	BOOL ComboBox_GetDroppedState(HWND hwndCtl)	return ((BOOL)(DWORD)SendMessageA((hwndCtl), CB_GETDROPPEDSTATE, 0L, 0L));	-	-	-	-
+ComboBox_GetEditSel	macro	win32	windowsx.h	vendor	DWORD ComboBox_GetEditSel(HWND hwndCtl)	return ((DWORD)SendMessageA((hwndCtl), CB_GETEDITSEL, 0L, 0L));	-	-	-	-
+ComboBox_GetExtendedUI	macro	win32	windowsx.h	vendor	UINT ComboBox_GetExtendedUI(HWND hwndCtl)	return ((UINT)(DWORD)SendMessageA((hwndCtl), CB_GETEXTENDEDUI, 0L, 0L));	-	-	-	-
+ComboBox_GetItemData	macro	win32	windowsx.h	vendor	LRESULT ComboBox_GetItemData(HWND hwndCtl, int index)	return ((LRESULT)(DWORD)SendMessageA((hwndCtl), CB_GETITEMDATA, (WPARAM)(int)(index), 0L));	-	-	-	-
+ComboBox_GetItemHeight	macro	win32	windowsx.h	vendor	int ComboBox_GetItemHeight(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_GETITEMHEIGHT, 0L, 0L));	-	-	-	-
+ComboBox_GetLBText	macro	win32	windowsx.h	vendor	int ComboBox_GetLBText(HWND hwndCtl, int index, LPTSTR lpszBuffer)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_GETLBTEXT, (WPARAM)(int)(index), (LPARAM)(LPCTSTR)(lpszBuffer)));	-	-	-	-
+ComboBox_GetLBTextLen	macro	win32	windowsx.h	vendor	int ComboBox_GetLBTextLen(HWND hwndCtl, int index)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_GETLBTEXTLEN, (WPARAM)(int)(index), 0L));	-	-	-	-
+ComboBox_InsertItemData	macro	win32	windowsx.h	vendor	int ComboBox_InsertItemData(HWND hwndCtl, int index, LPARAM data)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_INSERTSTRING, (WPARAM)(int)(index), (LPARAM)(data)));	-	-	-	-
+ComboBox_InsertString	macro	win32	windowsx.h	vendor	int ComboBox_InsertString(HWND hwndCtl, int index, LPCTSTR lpsz)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_INSERTSTRING, (WPARAM)(int)(index), (LPARAM)(LPCTSTR)(lpsz)));	-	-	-	-
+ComboBox_LimitText	macro	win32	windowsx.h	vendor	int ComboBox_LimitText(HWND hwndCtl, int cchLimit)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_LIMITTEXT, (WPARAM)(int)(cchLimit), 0L));	-	-	-	-
+ComboBox_ResetContent	macro	win32	windowsx.h	vendor	int ComboBox_ResetContent(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_RESETCONTENT, 0L, 0L));	-	-	-	-
+ComboBox_SelectItemData	macro	win32	windowsx.h	vendor	int ComboBox_SelectItemData(HWND hwndCtl, int indexStart, LPARAM data)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_SELECTSTRING, (WPARAM)(int)(indexStart), (LPARAM)(data)));	-	-	-	-
+ComboBox_SelectString	macro	win32	windowsx.h	vendor	int ComboBox_SelectString(HWND hwndCtl, int indexStart, LPCTSTR lpszSelect)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_SELECTSTRING, (WPARAM)(int)(indexStart), (LPARAM)(LPCTSTR)(lpszSelect)));	-	-	-	-
+ComboBox_SetCurSel	macro	win32	windowsx.h	vendor	int ComboBox_SetCurSel(HWND hwndCtl, int index)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_SETCURSEL, (WPARAM)(int)(index), 0L));	-	-	-	-
+ComboBox_SetEditSel	macro	win32	windowsx.h	vendor	int ComboBox_SetEditSel(HWND hwndCtl, int ichStart, int ichEnd)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_SETEDITSEL, 0L, (LPARAM)((LONG)(((WORD)((ichStart))) | ((DWORD)((WORD)((ichEnd)))) << 16))));	-	-	-	-
+ComboBox_SetExtendedUI	macro	win32	windowsx.h	vendor	int ComboBox_SetExtendedUI(HWND hwndCtl, UINT flags)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_SETEXTENDEDUI, (WPARAM)(UINT)(flags), 0L));	-	-	-	-
+ComboBox_SetItemData	macro	win32	windowsx.h	vendor	int ComboBox_SetItemData(HWND hwndCtl, int index, LPARAM data)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_SETITEMDATA, (WPARAM)(int)(index), (LPARAM)(data)));	-	-	-	-
+ComboBox_SetItemHeight	macro	win32	windowsx.h	vendor	int ComboBox_SetItemHeight(HWND hwndCtl, int index, int cyItem)	return ((int)(DWORD)SendMessageA((hwndCtl), CB_SETITEMHEIGHT, (WPARAM)(int)(index), (LPARAM)(int)cyItem));	-	-	-	-
+ComboBox_ShowDropdown	macro	win32	windowsx.h	vendor	BOOL ComboBox_ShowDropdown(HWND hwndCtl, BOOL fShow)	return ((BOOL)(DWORD)SendMessageA((hwndCtl), CB_SHOWDROPDOWN, (WPARAM)(BOOL)(fShow), 0L));	-	-	-	-
+CopyRgn	macro	win32	windowsx.h	vendor	int CopyRgn(HRGN hrgnDst, HRGN hrgnSrc)	return CombineRgn(hrgnDst, hrgnSrc, 0, RGN_COPY);	-	-	-	-
+CreateDialog	macro	win32	winuser.h	vendor	HWND CreateDialog(HINSTANCE hInstance, LPCSTR lpName, HWND hWndParent, DLGPROC lpDialogFunc)	return CreateDialogParamA(hInstance, lpName, hWndParent, lpDialogFunc, 0L);	-	-	-	-
+CreateDialogIndirect	macro	win32	winuser.h	vendor	HWND CreateDialogIndirect(HINSTANCE hInstance, LPCDLGTEMPLATEA lpTemplate, HWND hWndParent, DLGPROC lpDialogFunc)	return CreateDialogIndirectParamA(hInstance, lpTemplate, hWndParent, lpDialogFunc, 0L);	-	-	-	-
+CreateWindow	macro	win32	winuser.h	vendor	HWND CreateWindow(LPCSTR lpClassName, LPCSTR lpWindowName, DWORD dwStyle, int x, int y, int nWidth, int nHeight, HWND hWndParent, HMENU hMenu, HINSTANCE hInstance, LPVOID lpParam)	return CreateWindowExA(0L, lpClassName, lpWindowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam);	-	-	-	-
+DECIMAL_SETZERO	macro	win32	wtypes.h	vendor	void DECIMAL_SETZERO(DECIMAL& dec)	{(dec).Lo64 = 0; (dec).Hi32 = 0; (dec).signscale = 0;}	-	-	-	-
+DECLARE_HANDLE	macro	win32	winnt.h	vendor	void DECLARE_HANDLE(name)	-	-	-	-	no function can stand for it: struct name##__ { int unused; }; typedef struct name##__ *name
+DIBINDEX	macro	win32	mmsystem.h	vendor	LONG DIBINDEX(int n)	return ((LONG)(((WORD)((n))) | ((DWORD)((WORD)(0x10FF))) << 16));	-	-	-	-
+DefDlgProcEx	macro	win32	windowsx.h	vendor	LRESULT DefDlgProcEx(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam, BOOL* pfRecursion)	return (*(pfRecursion) = TRUE, DefDlgProcA(hwnd, msg, wParam, lParam));	-	-	-	-
+DefineHandleTable	macro	win32	winbase.h	vendor	void DefineHandleTable(int w)	((w),TRUE);	-	-	-	-
+DialogBox	macro	win32	winuser.h	vendor	int DialogBox(HINSTANCE hInstance, LPCSTR lpTemplate, HWND hWndParent, DLGPROC lpDialogFunc)	return DialogBoxParamA(hInstance, lpTemplate, hWndParent, lpDialogFunc, 0L);	-	-	-	-
+DialogBoxIndirect	macro	win32	winuser.h	vendor	int DialogBoxIndirect(HINSTANCE hInstance, LPCDLGTEMPLATEA lpTemplate, HWND hWndParent, DLGPROC lpDialogFunc)	return DialogBoxIndirectParamA(hInstance, lpTemplate, hWndParent, lpDialogFunc, 0L);	-	-	-	-
+Edit_CanUndo	macro	win32	windowsx.h	vendor	BOOL Edit_CanUndo(HWND hwndCtl)	return ((BOOL)(DWORD)SendMessageA((hwndCtl), EM_CANUNDO, 0L, 0L));	-	-	-	-
+Edit_EmptyUndoBuffer	macro	win32	windowsx.h	vendor	void Edit_EmptyUndoBuffer(HWND hwndCtl)	((void)SendMessageA((hwndCtl), EM_EMPTYUNDOBUFFER, 0L, 0L));	-	-	-	-
+Edit_FmtLines	macro	win32	windowsx.h	vendor	BOOL Edit_FmtLines(HWND hwndCtl, BOOL fAddEOL)	return ((BOOL)(DWORD)SendMessageA((hwndCtl), EM_FMTLINES, (WPARAM)(BOOL)(fAddEOL), 0L));	-	-	-	-
+Edit_GetFirstVisibleLine	macro	win32	windowsx.h	vendor	int Edit_GetFirstVisibleLine(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), EM_GETFIRSTVISIBLELINE, 0L, 0L));	-	-	-	-
+Edit_GetHandle	macro	win32	windowsx.h	vendor	HLOCAL Edit_GetHandle(HWND hwndCtl)	return ((HLOCAL)(UINT)(DWORD)SendMessageA((hwndCtl), EM_GETHANDLE, 0L, 0L));	-	-	-	-
+Edit_GetLine	macro	win32	windowsx.h	vendor	WORD Edit_GetLine(HWND hwndCtl, int line, LPTSTR lpch, int cchMax)	return ((*((int *)(lpch)) = (cchMax)), ((int)(DWORD)SendMessageA((hwndCtl), EM_GETLINE, (WPARAM)(int)(line), (LPARAM)(LPTSTR)(lpch))));	-	-	-	-
+Edit_GetLineCount	macro	win32	windowsx.h	vendor	int Edit_GetLineCount(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), EM_GETLINECOUNT, 0L, 0L));	-	-	-	-
+Edit_GetModify	macro	win32	windowsx.h	vendor	BOOL Edit_GetModify(HWND hwndCtl)	return ((BOOL)(DWORD)SendMessageA((hwndCtl), EM_GETMODIFY, 0L, 0L));	-	-	-	-
+Edit_GetPasswordChar	macro	win32	windowsx.h	vendor	TCHAR Edit_GetPasswordChar(HWND hwndCtl)	return ((TCHAR)(DWORD)SendMessageA((hwndCtl), EM_GETPASSWORDCHAR, 0L, 0L));	-	-	-	-
+Edit_GetRect	macro	win32	windowsx.h	vendor	void Edit_GetRect(HWND hwndCtl, RECT* lprc)	((void)SendMessageA((hwndCtl), EM_GETRECT, 0L, (LPARAM)(RECT *)(lprc)));	-	-	-	-
+Edit_GetSel	macro	win32	windowsx.h	vendor	DWORD Edit_GetSel(HWND hwndCtl)	return ((DWORD)SendMessageA((hwndCtl), EM_GETSEL, 0L, 0L));	-	-	-	-
+Edit_GetWordBreakProc	macro	win32	windowsx.h	vendor	EDITWORDBREAKPROC Edit_GetWordBreakProc(HWND hwndCtl)	return ((EDITWORDBREAKPROC)SendMessageA((hwndCtl), EM_GETWORDBREAKPROC, 0L, 0L));	-	-	-	-
+Edit_LimitText	macro	win32	windowsx.h	vendor	void Edit_LimitText(HWND hwndCtl, int cchMax)	((void)SendMessageA((hwndCtl), EM_LIMITTEXT, (WPARAM)(cchMax), 0L));	-	-	-	-
+Edit_LineFromChar	macro	win32	windowsx.h	vendor	int Edit_LineFromChar(HWND hwndCtl, int ich)	return ((int)(DWORD)SendMessageA((hwndCtl), EM_LINEFROMCHAR, (WPARAM)(int)(ich), 0L));	-	-	-	-
+Edit_LineIndex	macro	win32	windowsx.h	vendor	int Edit_LineIndex(HWND hwndCtl, int line)	return ((int)(DWORD)SendMessageA((hwndCtl), EM_LINEINDEX, (WPARAM)(int)(line), 0L));	-	-	-	-
+Edit_LineLength	macro	win32	windowsx.h	vendor	int Edit_LineLength(HWND hwndCtl, int line)	return ((int)(DWORD)SendMessageA((hwndCtl), EM_LINELENGTH, (WPARAM)(int)(line), 0L));	-	-	-	-
+Edit_ReplaceSel	macro	win32	windowsx.h	vendor	void Edit_ReplaceSel(HWND hwndCtl, LPCTSTR lpszReplace)	((void)SendMessageA((hwndCtl), EM_REPLACESEL, 0L, (LPARAM)(LPCTSTR)(lpszReplace)));	-	-	-	-
+Edit_Scroll	macro	win32	windowsx.h	vendor	void Edit_Scroll(HWND hwndCtl, int dv, int dh)	((void)SendMessageA((hwndCtl), EM_LINESCROLL, (WPARAM)(dh), (LPARAM)(dv)));	-	-	-	-
+Edit_ScrollCaret	macro	win32	windowsx.h	vendor	BOOL Edit_ScrollCaret(HWND hwndCtl)	return ((BOOL)(DWORD)SendMessageA((hwndCtl), EM_SCROLLCARET, 0, 0L));	-	-	-	-
+Edit_SetHandle	macro	win32	windowsx.h	vendor	void Edit_SetHandle(HWND hwndCtl, HLOCAL h)	((void)SendMessageA((hwndCtl), EM_SETHANDLE, (WPARAM)(UINT)(HLOCAL)(h), 0L));	-	-	-	-
+Edit_SetModify	macro	win32	windowsx.h	vendor	void Edit_SetModify(HWND hwndCtl, BOOL fModified)	((void)SendMessageA((hwndCtl), EM_SETMODIFY, (WPARAM)(UINT)(fModified), 0L));	-	-	-	-
+Edit_SetPasswordChar	macro	win32	windowsx.h	vendor	void Edit_SetPasswordChar(HWND hwndCtl, TCHAR ch)	((void)SendMessageA((hwndCtl), EM_SETPASSWORDCHAR, (WPARAM)(UINT)(ch), 0L));	-	-	-	-
+Edit_SetReadOnly	macro	win32	windowsx.h	vendor	BOOL Edit_SetReadOnly(HWND hwndCtl, BOOL fReadOnly)	return ((BOOL)(DWORD)SendMessageA((hwndCtl), EM_SETREADONLY, (WPARAM)(BOOL)(fReadOnly), 0L));	-	-	-	-
+Edit_SetRect	macro	win32	windowsx.h	vendor	void Edit_SetRect(HWND hwndCtl, RECT* lprc)	((void)SendMessageA((hwndCtl), EM_SETRECT, 0L, (LPARAM)(const RECT *)(lprc)));	-	-	-	-
+Edit_SetRectNoPaint	macro	win32	windowsx.h	vendor	void Edit_SetRectNoPaint(HWND hwndCtl, RECT* lprc)	((void)SendMessageA((hwndCtl), EM_SETRECTNP, 0L, (LPARAM)(const RECT *)(lprc)));	-	-	-	-
+Edit_SetSel	macro	win32	windowsx.h	vendor	void Edit_SetSel(HWND hwndCtl, int ichStart, int ichEnd)	((void)SendMessageA((hwndCtl), EM_SETSEL, (ichStart), (ichEnd)));	-	-	-	-
+Edit_SetTabStops	macro	win32	windowsx.h	vendor	void Edit_SetTabStops(HWND hwndCtl, int cTabs, int* lpTabs)	((void)SendMessageA((hwndCtl), EM_SETTABSTOPS, (WPARAM)(int)(cTabs), (LPARAM)(const int *)(lpTabs)));	-	-	-	-
+Edit_SetWordBreakProc	macro	win32	windowsx.h	vendor	void Edit_SetWordBreakProc(HWND hwndCtl, EDITWORDBREAKPROC lpfnWordBreak)	((void)SendMessageA((hwndCtl), EM_SETWORDBREAKPROC, 0L, (LPARAM)(EDITWORDBREAKPROC)(lpfnWordBreak)));	-	-	-	-
+Edit_Undo	macro	win32	windowsx.h	vendor	BOOL Edit_Undo(HWND hwndCtl)	return ((BOOL)(DWORD)SendMessageA((hwndCtl), EM_UNDO, 0L, 0L));	-	-	-	-
+ExitWindows	macro	win32	winuser.h	vendor	BOOL ExitWindows(DWORD reserved, UINT code)	return ExitWindowsEx(EWX_LOGOFF, 0xFFFFFFFF);	-	-	-	-
+FAILED	macro	win32	winerror.h	vendor	bool FAILED(HRESULT Status)	return ((HRESULT)(Status)<0);	-	-	-	-
+FIELD_OFFSET	macro	win32	winnt.h	vendor	void FIELD_OFFSET(type, field)	-	-	-	-	a type and a member as arguments: (LONG)&((type*)0)->field
+FORWARD_WM_ACTIVATE	macro	win32	windowsx.h	vendor	void FORWARD_WM_ACTIVATE(HWND hwnd, int state, HWND hwndActDeact, BOOL fMinimized, T fn)	(void)(fn)((hwnd), WM_ACTIVATE, (WPARAM)((LONG)(((WORD)((state))) | ((DWORD)((WORD)((fMinimized)))) << 16)), (LPARAM)(HWND)(hwndActDeact));	-	-	-	-
+FORWARD_WM_ACTIVATEAPP	macro	win32	windowsx.h	vendor	void FORWARD_WM_ACTIVATEAPP(HWND hwnd, BOOL fActivate, DWORD dwThreadId, T fn)	(void)(fn)((hwnd), WM_ACTIVATEAPP, (WPARAM)(BOOL)(fActivate), (LPARAM)(dwThreadId));	-	-	-	-
+FORWARD_WM_ASKCBFORMATNAME	macro	win32	windowsx.h	vendor	void FORWARD_WM_ASKCBFORMATNAME(HWND hwnd, int cchMax, LPTSTR rgchName, T fn)	(void)(fn)((hwnd), WM_ASKCBFORMATNAME, (WPARAM)(int)(cchMax), (LPARAM)(rgchName));	-	-	-	-
+FORWARD_WM_CANCELMODE	macro	win32	windowsx.h	vendor	void FORWARD_WM_CANCELMODE(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_CANCELMODE, 0L, 0L);	-	-	-	-
+FORWARD_WM_CHANGECBCHAIN	macro	win32	windowsx.h	vendor	void FORWARD_WM_CHANGECBCHAIN(HWND hwnd, HWND hwndRemove, HWND hwndNext, T fn)	(void)(fn)((hwnd), WM_CHANGECBCHAIN, (WPARAM)(HWND)(hwndRemove), (LPARAM)(HWND)(hwndNext));	-	-	-	-
+FORWARD_WM_CHAR	macro	win32	windowsx.h	vendor	void FORWARD_WM_CHAR(HWND hwnd, TCHAR ch, int cRepeat, T fn)	(void)(fn)((hwnd), WM_CHAR, (WPARAM)(TCHAR)(ch), (LPARAM)((LONG)(((WORD)((cRepeat))) | ((DWORD)((WORD)(0))) << 16)));	-	-	-	-
+FORWARD_WM_CHARTOITEM	macro	win32	windowsx.h	vendor	int FORWARD_WM_CHARTOITEM(HWND hwnd, TCHAR ch, HWND hwndListBox, int iCaret, T fn)	return (int)(DWORD)(fn)((hwnd), WM_CHARTOITEM, (WPARAM)((LONG)(((WORD)((UINT)(ch))) | ((DWORD)((WORD)((UINT)(iCaret)))) << 16)), (LPARAM)(hwndListBox));	-	-	-	-
+FORWARD_WM_CHILDACTIVATE	macro	win32	windowsx.h	vendor	void FORWARD_WM_CHILDACTIVATE(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_CHILDACTIVATE, 0L, 0L);	-	-	-	-
+FORWARD_WM_CLEAR	macro	win32	windowsx.h	vendor	void FORWARD_WM_CLEAR(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_CLEAR, 0L, 0L);	-	-	-	-
+FORWARD_WM_CLOSE	macro	win32	windowsx.h	vendor	void FORWARD_WM_CLOSE(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_CLOSE, 0L, 0L);	-	-	-	-
+FORWARD_WM_COMMAND	macro	win32	windowsx.h	vendor	void FORWARD_WM_COMMAND(HWND hwnd, int id, HWND hwndCtl, UINT codeNotify, T fn)	(void)(fn)((hwnd), WM_COMMAND, (WPARAM)((LONG)(((WORD)((UINT)(id))) | ((DWORD)((WORD)((UINT)(codeNotify)))) << 16)), (LPARAM)(HWND)(hwndCtl));	-	-	-	-
+FORWARD_WM_COMMNOTIFY	macro	win32	windowsx.h	vendor	void FORWARD_WM_COMMNOTIFY(HWND hwnd, int cid, UINT flags, T fn)	(void)(fn)((hwnd), WM_COMMNOTIFY, (WPARAM)(cid), (LPARAM)((LONG)(((WORD)((flags))) | ((DWORD)((WORD)(0))) << 16)));	-	-	-	-
+FORWARD_WM_COMPACTING	macro	win32	windowsx.h	vendor	void FORWARD_WM_COMPACTING(HWND hwnd, int compactRatio, T fn)	(void)(fn)((hwnd), WM_COMPACTING, (WPARAM)(UINT)(compactRatio), 0L);	-	-	-	-
+FORWARD_WM_COMPAREITEM	macro	win32	windowsx.h	vendor	int FORWARD_WM_COMPAREITEM(HWND hwnd, COMPAREITEMSTRUCT* lpCompareItem, T fn)	return (int)(DWORD)(fn)((hwnd), WM_COMPAREITEM, (WPARAM)(((const COMPAREITEMSTRUCT *)(lpCompareItem))->CtlID), (LPARAM)(const COMPAREITEMSTRUCT *)(lpCompareItem));	-	-	-	-
+FORWARD_WM_CONTEXTMENU	macro	win32	windowsx.h	vendor	void FORWARD_WM_CONTEXTMENU(HWND hwnd, HWND hwndContext, int xPos, int yPos, T fn)	(void)(fn)((hwnd), WM_CONTEXTMENU, (WPARAM)(HWND)(hwndContext), (LPARAM)((LONG)(((WORD)((UINT)(xPos))) | ((DWORD)((WORD)((UINT)(yPos)))) << 16)));	-	-	-	-
+FORWARD_WM_COPY	macro	win32	windowsx.h	vendor	void FORWARD_WM_COPY(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_COPY, 0L, 0L);	-	-	-	-
+FORWARD_WM_CREATE	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_CREATE(HWND hwnd, CREATESTRUCT* lpCreateStruct, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_CREATE, 0L, (LPARAM)(LPCREATESTRUCT)(lpCreateStruct));	-	-	-	-
+FORWARD_WM_CTLCOLORBTN	macro	win32	windowsx.h	vendor	HBRUSH FORWARD_WM_CTLCOLORBTN(HWND hwnd, HDC hdc, HWND hwndChild, T fn)	return (HBRUSH)(UINT)(DWORD)(fn)((hwnd), WM_CTLCOLORBTN, (WPARAM)(HDC)(hdc), (LPARAM)(HWND)(hwndChild));	-	-	-	-
+FORWARD_WM_CTLCOLORDLG	macro	win32	windowsx.h	vendor	HBRUSH FORWARD_WM_CTLCOLORDLG(HWND hwnd, HDC hdc, HWND hwndChild, T fn)	return (HBRUSH)(UINT)(DWORD)(fn)((hwnd), WM_CTLCOLORDLG, (WPARAM)(HDC)(hdc), (LPARAM)(HWND)(hwndChild));	-	-	-	-
+FORWARD_WM_CTLCOLOREDIT	macro	win32	windowsx.h	vendor	HBRUSH FORWARD_WM_CTLCOLOREDIT(HWND hwnd, HDC hdc, HWND hwndChild, T fn)	return (HBRUSH)(UINT)(DWORD)(fn)((hwnd), WM_CTLCOLOREDIT, (WPARAM)(HDC)(hdc), (LPARAM)(HWND)(hwndChild));	-	-	-	-
+FORWARD_WM_CTLCOLORLISTBOX	macro	win32	windowsx.h	vendor	HBRUSH FORWARD_WM_CTLCOLORLISTBOX(HWND hwnd, HDC hdc, HWND hwndChild, T fn)	return (HBRUSH)(UINT)(DWORD)(fn)((hwnd), WM_CTLCOLORLISTBOX, (WPARAM)(HDC)(hdc), (LPARAM)(HWND)(hwndChild));	-	-	-	-
+FORWARD_WM_CTLCOLORMSGBOX	macro	win32	windowsx.h	vendor	HBRUSH FORWARD_WM_CTLCOLORMSGBOX(HWND hwnd, HDC hdc, HWND hwndChild, T fn)	return (HBRUSH)(UINT)(DWORD)(fn)((hwnd), WM_CTLCOLORMSGBOX, (WPARAM)(HDC)(hdc), (LPARAM)(HWND)(hwndChild));	-	-	-	-
+FORWARD_WM_CTLCOLORSCROLLBAR	macro	win32	windowsx.h	vendor	HBRUSH FORWARD_WM_CTLCOLORSCROLLBAR(HWND hwnd, HDC hdc, HWND hwndChild, T fn)	return (HBRUSH)(UINT)(DWORD)(fn)((hwnd), WM_CTLCOLORSCROLLBAR, (WPARAM)(HDC)(hdc), (LPARAM)(HWND)(hwndChild));	-	-	-	-
+FORWARD_WM_CTLCOLORSTATIC	macro	win32	windowsx.h	vendor	HBRUSH FORWARD_WM_CTLCOLORSTATIC(HWND hwnd, HDC hdc, HWND hwndChild, T fn)	return (HBRUSH)(UINT)(DWORD)(fn)((hwnd), WM_CTLCOLORSTATIC, (WPARAM)(HDC)(hdc), (LPARAM)(HWND)(hwndChild));	-	-	-	-
+FORWARD_WM_CUT	macro	win32	windowsx.h	vendor	void FORWARD_WM_CUT(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_CUT, 0L, 0L);	-	-	-	-
+FORWARD_WM_DEADCHAR	macro	win32	windowsx.h	vendor	void FORWARD_WM_DEADCHAR(HWND hwnd, TCHAR ch, int cRepeat, T fn)	(void)(fn)((hwnd), WM_DEADCHAR, (WPARAM)(TCHAR)(ch), (LPARAM)((LONG)(((WORD)((cRepeat))) | ((DWORD)((WORD)(0))) << 16)));	-	-	-	-
+FORWARD_WM_DELETEITEM	macro	win32	windowsx.h	vendor	void FORWARD_WM_DELETEITEM(HWND hwnd, DELETEITEMSTRUCT* lpDeleteItem, T fn)	(void)(fn)((hwnd), WM_DELETEITEM, (WPARAM)(((const DELETEITEMSTRUCT *)(lpDeleteItem))->CtlID), (LPARAM)(const DELETEITEMSTRUCT *)(lpDeleteItem));	-	-	-	-
+FORWARD_WM_DESTROY	macro	win32	windowsx.h	vendor	void FORWARD_WM_DESTROY(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_DESTROY, 0L, 0L);	-	-	-	-
+FORWARD_WM_DESTROYCLIPBOARD	macro	win32	windowsx.h	vendor	void FORWARD_WM_DESTROYCLIPBOARD(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_DESTROYCLIPBOARD, 0L, 0L);	-	-	-	-
+FORWARD_WM_DEVICECHANGE	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_DEVICECHANGE(HWND hwnd, UINT uEvent, DWORD dwEventData, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_DEVICECHANGE, (WPARAM)(UINT)(uEvent), (LPARAM)(DWORD)(dwEventData));	-	-	-	-
+FORWARD_WM_DEVMODECHANGE	macro	win32	windowsx.h	vendor	void FORWARD_WM_DEVMODECHANGE(HWND hwnd, LPCTSTR lpszDeviceName, T fn)	(void)(fn)((hwnd), WM_DEVMODECHANGE, 0L, (LPARAM)(LPCTSTR)(lpszDeviceName));	-	-	-	-
+FORWARD_WM_DISPLAYCHANGE	macro	win32	windowsx.h	vendor	void FORWARD_WM_DISPLAYCHANGE(HWND hwnd, UINT bitsPerPixel, int cxScreen, int cyScreen, T fn)	(void)(fn)((hwnd), WM_DISPLAYCHANGE, (WPARAM)(UINT)(bitsPerPixel), (LPARAM)(LPARAM)((LONG)(((WORD)((UINT)(cxScreen))) | ((DWORD)((WORD)((UINT)(cyScreen)))) << 16)));	-	-	-	-
+FORWARD_WM_DRAWCLIPBOARD	macro	win32	windowsx.h	vendor	void FORWARD_WM_DRAWCLIPBOARD(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_DRAWCLIPBOARD, 0L, 0L);	-	-	-	-
+FORWARD_WM_DRAWITEM	macro	win32	windowsx.h	vendor	void FORWARD_WM_DRAWITEM(HWND hwnd, DRAWITEMSTRUCT* lpDrawItem, T fn)	(void)(fn)((hwnd), WM_DRAWITEM, (WPARAM)(((const DRAWITEMSTRUCT *)lpDrawItem)->CtlID), (LPARAM)(const DRAWITEMSTRUCT *)(lpDrawItem));	-	-	-	-
+FORWARD_WM_DROPFILES	macro	win32	windowsx.h	vendor	void FORWARD_WM_DROPFILES(HWND hwnd, HDROP hdrop, T fn)	(void)(fn)((hwnd), WM_DROPFILES, (WPARAM)(HDROP)(hdrop), 0L);	-	-	-	-
+FORWARD_WM_ENABLE	macro	win32	windowsx.h	vendor	void FORWARD_WM_ENABLE(HWND hwnd, BOOL fEnable, T fn)	(void)(fn)((hwnd), WM_ENABLE, (WPARAM)(BOOL)(fEnable), 0L);	-	-	-	-
+FORWARD_WM_ENDSESSION	macro	win32	windowsx.h	vendor	void FORWARD_WM_ENDSESSION(HWND hwnd, BOOL fEnding, T fn)	(void)(fn)((hwnd), WM_ENDSESSION, (WPARAM)(BOOL)(fEnding), 0L);	-	-	-	-
+FORWARD_WM_ENTERIDLE	macro	win32	windowsx.h	vendor	void FORWARD_WM_ENTERIDLE(HWND hwnd, UINT source, HWND hwndSource, T fn)	(void)(fn)((hwnd), WM_ENTERIDLE, (WPARAM)(UINT)(source), (LPARAM)(HWND)(hwndSource));	-	-	-	-
+FORWARD_WM_ERASEBKGND	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_ERASEBKGND(HWND hwnd, HDC hdc, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_ERASEBKGND, (WPARAM)(HDC)(hdc), 0L);	-	-	-	-
+FORWARD_WM_FONTCHANGE	macro	win32	windowsx.h	vendor	void FORWARD_WM_FONTCHANGE(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_FONTCHANGE, 0L, 0L);	-	-	-	-
+FORWARD_WM_GETDLGCODE	macro	win32	windowsx.h	vendor	UINT FORWARD_WM_GETDLGCODE(HWND hwnd, LPMSG lpmsg, T fn)	return (UINT)(DWORD)(fn)((hwnd), WM_GETDLGCODE, (lpmsg ? lpmsg->wParam : 0), (LPARAM)(LPMSG)(lpmsg));	-	-	-	-
+FORWARD_WM_GETFONT	macro	win32	windowsx.h	vendor	HFONT FORWARD_WM_GETFONT(HWND hwnd, T fn)	return (HFONT)(UINT)(DWORD)(fn)((hwnd), WM_GETFONT, 0L, 0L);	-	-	-	-
+FORWARD_WM_GETMINMAXINFO	macro	win32	windowsx.h	vendor	void FORWARD_WM_GETMINMAXINFO(HWND hwnd, MINMAXINFO* lpMinMaxInfo, T fn)	(void)(fn)((hwnd), WM_GETMINMAXINFO, 0L, (LPARAM)(LPMINMAXINFO)(lpMinMaxInfo));	-	-	-	-
+FORWARD_WM_GETTEXT	macro	win32	windowsx.h	vendor	int FORWARD_WM_GETTEXT(HWND hwnd, int cchTextMax, LPCTSTR lpszText, T fn)	return (int)(DWORD)(fn)((hwnd), WM_GETTEXT, (WPARAM)(int)(cchTextMax), (LPARAM)(LPTSTR)(lpszText));	-	-	-	-
+FORWARD_WM_GETTEXTLENGTH	macro	win32	windowsx.h	vendor	int FORWARD_WM_GETTEXTLENGTH(HWND hwnd, T fn)	return (int)(DWORD)(fn)((hwnd), WM_GETTEXTLENGTH, 0L, 0L);	-	-	-	-
+FORWARD_WM_HSCROLL	macro	win32	windowsx.h	vendor	void FORWARD_WM_HSCROLL(HWND hwnd, HWND hwndCtl, UINT code, int pos, T fn)	(void)(fn)((hwnd), WM_HSCROLL, (WPARAM)((LONG)(((WORD)((UINT)(int)(code))) | ((DWORD)((WORD)((UINT)(int)(pos)))) << 16)), (LPARAM)(UINT)(hwndCtl));	-	-	-	-
+FORWARD_WM_HSCROLLCLIPBOARD	macro	win32	windowsx.h	vendor	void FORWARD_WM_HSCROLLCLIPBOARD(HWND hwnd, HWND hwndCBViewer, UINT code, int pos, T fn)	(void)(fn)((hwnd), WM_HSCROLLCLIPBOARD, (WPARAM)(HWND)(hwndCBViewer), (LPARAM)((LONG)(((WORD)((code))) | ((DWORD)((WORD)((pos)))) << 16)));	-	-	-	-
+FORWARD_WM_ICONERASEBKGND	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_ICONERASEBKGND(HWND hwnd, HDC hdc, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_ICONERASEBKGND, (WPARAM)(HDC)(hdc), 0L);	-	-	-	-
+FORWARD_WM_INITDIALOG	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_INITDIALOG(HWND hwnd, HWND hwndFocus, LPARAM lParam, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_INITDIALOG, (WPARAM)(HWND)(hwndFocus), (lParam));	-	-	-	-
+FORWARD_WM_INITMENU	macro	win32	windowsx.h	vendor	void FORWARD_WM_INITMENU(HWND hwnd, HMENU hMenu, T fn)	(void)(fn)((hwnd), WM_INITMENU, (WPARAM)(HMENU)(hMenu), 0L);	-	-	-	-
+FORWARD_WM_INITMENUPOPUP	macro	win32	windowsx.h	vendor	void FORWARD_WM_INITMENUPOPUP(HWND hwnd, HMENU hMenu, int item, BOOL fSystemMenu, T fn)	(void)(fn)((hwnd), WM_INITMENUPOPUP, (WPARAM)(HMENU)(hMenu), (LPARAM)((LONG)(((WORD)((item))) | ((DWORD)((WORD)((fSystemMenu)))) << 16)));	-	-	-	-
+FORWARD_WM_KEYDOWN	macro	win32	windowsx.h	vendor	void FORWARD_WM_KEYDOWN(HWND hwnd, UINT vk, int cRepeat, UINT flags, T fn)	(void)(fn)((hwnd), WM_KEYDOWN, (WPARAM)(UINT)(vk), (LPARAM)((LONG)(((WORD)((cRepeat))) | ((DWORD)((WORD)((flags)))) << 16)));	-	-	-	-
+FORWARD_WM_KEYUP	macro	win32	windowsx.h	vendor	void FORWARD_WM_KEYUP(HWND hwnd, UINT vk, int cRepeat, UINT flags, T fn)	(void)(fn)((hwnd), WM_KEYUP, (WPARAM)(UINT)(vk), (LPARAM)((LONG)(((WORD)((cRepeat))) | ((DWORD)((WORD)((flags)))) << 16)));	-	-	-	-
+FORWARD_WM_KILLFOCUS	macro	win32	windowsx.h	vendor	void FORWARD_WM_KILLFOCUS(HWND hwnd, HWND hwndNewFocus, T fn)	(void)(fn)((hwnd), WM_KILLFOCUS, (WPARAM)(HWND)(hwndNewFocus), 0L);	-	-	-	-
+FORWARD_WM_LBUTTONDOWN	macro	win32	windowsx.h	vendor	void FORWARD_WM_LBUTTONDOWN(HWND hwnd, BOOL fDoubleClick, int x, int y, UINT keyFlags, T fn)	(void)(fn)((hwnd), (fDoubleClick) ? WM_LBUTTONDBLCLK : WM_LBUTTONDOWN, (WPARAM)(UINT)(keyFlags), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_LBUTTONUP	macro	win32	windowsx.h	vendor	void FORWARD_WM_LBUTTONUP(HWND hwnd, int x, int y, UINT keyFlags, T fn)	(void)(fn)((hwnd), WM_LBUTTONUP, (WPARAM)(UINT)(keyFlags), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_MBUTTONDOWN	macro	win32	windowsx.h	vendor	void FORWARD_WM_MBUTTONDOWN(HWND hwnd, BOOL fDoubleClick, int x, int y, UINT keyFlags, T fn)	(void)(fn)((hwnd), (fDoubleClick) ? WM_MBUTTONDBLCLK : WM_MBUTTONDOWN, (WPARAM)(UINT)(keyFlags), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_MBUTTONUP	macro	win32	windowsx.h	vendor	void FORWARD_WM_MBUTTONUP(HWND hwnd, int x, int y, UINT keyFlags, T fn)	(void)(fn)((hwnd), WM_MBUTTONUP, (WPARAM)(UINT)(keyFlags), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_MDIACTIVATE	macro	win32	windowsx.h	vendor	void FORWARD_WM_MDIACTIVATE(HWND hwnd, BOOL fActive, HWND hwndActivate, HWND hwndDeactivate, T fn)	(void)(fn)(hwnd, WM_MDIACTIVATE, (WPARAM)(hwndDeactivate), (LPARAM)(hwndActivate));	-	-	-	-
+FORWARD_WM_MDICASCADE	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_MDICASCADE(HWND hwnd, UINT cmd, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_MDICASCADE, (WPARAM)(cmd), 0L);	-	-	-	-
+FORWARD_WM_MDICREATE	macro	win32	windowsx.h	vendor	HWND FORWARD_WM_MDICREATE(HWND hwnd, MDICREATESTRUCT* lpmcs, T fn)	return (HWND)(UINT)(DWORD)(fn)((hwnd), WM_MDICREATE, 0L, (LPARAM)(LPMDICREATESTRUCT)(lpmcs));	-	-	-	-
+FORWARD_WM_MDIDESTROY	macro	win32	windowsx.h	vendor	void FORWARD_WM_MDIDESTROY(HWND hwnd, HWND hwndDestroy, T fn)	(void)(fn)((hwnd), WM_MDIDESTROY, (WPARAM)(hwndDestroy), 0L);	-	-	-	-
+FORWARD_WM_MDIGETACTIVE	macro	win32	windowsx.h	vendor	HWND FORWARD_WM_MDIGETACTIVE(HWND hwnd, T fn)	return (HWND)(UINT)(DWORD)(fn)((hwnd), WM_MDIGETACTIVE, 0L, 0L);	-	-	-	-
+FORWARD_WM_MDIICONARRANGE	macro	win32	windowsx.h	vendor	void FORWARD_WM_MDIICONARRANGE(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_MDIICONARRANGE, 0L, 0L);	-	-	-	-
+FORWARD_WM_MDIMAXIMIZE	macro	win32	windowsx.h	vendor	void FORWARD_WM_MDIMAXIMIZE(HWND hwnd, HWND hwndMaximize, T fn)	(void)(fn)((hwnd), WM_MDIMAXIMIZE, (WPARAM)(hwndMaximize), 0L);	-	-	-	-
+FORWARD_WM_MDINEXT	macro	win32	windowsx.h	vendor	HWND FORWARD_WM_MDINEXT(HWND hwnd, HWND hwndCur, BOOL fPrev, T fn)	return (HWND)(UINT)(DWORD)(fn)((hwnd), WM_MDINEXT, (WPARAM)(hwndCur), (LPARAM)(fPrev));	-	-	-	-
+FORWARD_WM_MDIRESTORE	macro	win32	windowsx.h	vendor	void FORWARD_WM_MDIRESTORE(HWND hwnd, HWND hwndRestore, T fn)	(void)(fn)((hwnd), WM_MDIRESTORE, (WPARAM)(hwndRestore), 0L);	-	-	-	-
+FORWARD_WM_MDISETMENU	macro	win32	windowsx.h	vendor	HMENU FORWARD_WM_MDISETMENU(HWND hwnd, BOOL fRefresh, HMENU hmenuFrame, HMENU hmenuWindow, T fn)	return (HMENU)(UINT)(DWORD)(fn)((hwnd), WM_MDISETMENU, (WPARAM)((fRefresh) ? (hmenuFrame) : 0), (LPARAM)(hmenuWindow));	-	-	-	-
+FORWARD_WM_MDITILE	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_MDITILE(HWND hwnd, UINT cmd, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_MDITILE, (WPARAM)(cmd), 0L);	-	-	-	-
+FORWARD_WM_MEASUREITEM	macro	win32	windowsx.h	vendor	void FORWARD_WM_MEASUREITEM(HWND hwnd, MEASUREITEMSTRUCT* lpMeasureItem, T fn)	(void)(fn)((hwnd), WM_MEASUREITEM, (WPARAM)(((MEASUREITEMSTRUCT *)lpMeasureItem)->CtlID), (LPARAM)(MEASUREITEMSTRUCT *)(lpMeasureItem));	-	-	-	-
+FORWARD_WM_MENUCHAR	macro	win32	windowsx.h	vendor	DWORD FORWARD_WM_MENUCHAR(HWND hwnd, TCHAR ch, UINT flags, HMENU hmenu, T fn)	return (DWORD)(fn)((hwnd), WM_MENUCHAR, (WPARAM)((LONG)(((WORD)(flags)) | ((DWORD)((WORD)((WORD)(ch)))) << 16)), (LPARAM)(HMENU)(hmenu));	-	-	-	-
+FORWARD_WM_MENUSELECT	macro	win32	windowsx.h	vendor	void FORWARD_WM_MENUSELECT(HWND hwnd, HMENU hmenu, int item, HMENU hmenuPopup, UINT flags, T fn)	(void)(fn)((hwnd), WM_MENUSELECT, (WPARAM)((LONG)(((WORD)((item))) | ((DWORD)((WORD)((flags)))) << 16)), (LPARAM)(HMENU)((hmenu) ? (hmenu) : (hmenuPopup)));	-	-	-	-
+FORWARD_WM_MOUSEACTIVATE	macro	win32	windowsx.h	vendor	int FORWARD_WM_MOUSEACTIVATE(HWND hwnd, HWND hwndTopLevel, int codeHitTest, UINT msg, T fn)	return (int)(DWORD)(fn)((hwnd), WM_MOUSEACTIVATE, (WPARAM)(HWND)(hwndTopLevel), (LPARAM)((LONG)(((WORD)((codeHitTest))) | ((DWORD)((WORD)((msg)))) << 16)));	-	-	-	-
+FORWARD_WM_MOUSEMOVE	macro	win32	windowsx.h	vendor	void FORWARD_WM_MOUSEMOVE(HWND hwnd, int x, int y, UINT keyFlags, T fn)	(void)(fn)((hwnd), WM_MOUSEMOVE, (WPARAM)(UINT)(keyFlags), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_MOVE	macro	win32	windowsx.h	vendor	void FORWARD_WM_MOVE(HWND hwnd, int x, int y, T fn)	(void)(fn)((hwnd), WM_MOVE, 0L, (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_NCACTIVATE	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_NCACTIVATE(HWND hwnd, BOOL fActive, HWND hwndActDeact, BOOL fMinimized, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_NCACTIVATE, (WPARAM)(BOOL)(fActive), 0L);	-	-	-	-
+FORWARD_WM_NCCALCSIZE	macro	win32	windowsx.h	vendor	UINT FORWARD_WM_NCCALCSIZE(HWND hwnd, BOOL fCalcValidRects, NCCALCSIZE_PARAMS* lpcsp, T fn)	return (UINT)(DWORD)(fn)((hwnd), WM_NCCALCSIZE, 0L, (LPARAM)(NCCALCSIZE_PARAMS *)(lpcsp));	-	-	-	-
+FORWARD_WM_NCCREATE	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_NCCREATE(HWND hwnd, CREATESTRUCT* lpCreateStruct, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_NCCREATE, 0L, (LPARAM)(LPCREATESTRUCT)(lpCreateStruct));	-	-	-	-
+FORWARD_WM_NCDESTROY	macro	win32	windowsx.h	vendor	void FORWARD_WM_NCDESTROY(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_NCDESTROY, 0L, 0L);	-	-	-	-
+FORWARD_WM_NCHITTEST	macro	win32	windowsx.h	vendor	UINT FORWARD_WM_NCHITTEST(HWND hwnd, int x, int y, T fn)	return (UINT)(DWORD)(fn)((hwnd), WM_NCHITTEST, 0L, (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_NCLBUTTONDOWN	macro	win32	windowsx.h	vendor	void FORWARD_WM_NCLBUTTONDOWN(HWND hwnd, BOOL fDoubleClick, int x, int y, int codeHitTest, T fn)	(void)(fn)((hwnd), (fDoubleClick) ? WM_NCLBUTTONDBLCLK : WM_NCLBUTTONDOWN, (WPARAM)(UINT)(codeHitTest), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_NCLBUTTONUP	macro	win32	windowsx.h	vendor	void FORWARD_WM_NCLBUTTONUP(HWND hwnd, int x, int y, int codeHitTest, T fn)	(void)(fn)((hwnd), WM_NCLBUTTONUP, (WPARAM)(UINT)(codeHitTest), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_NCMBUTTONDOWN	macro	win32	windowsx.h	vendor	void FORWARD_WM_NCMBUTTONDOWN(HWND hwnd, BOOL fDoubleClick, int x, int y, int codeHitTest, T fn)	(void)(fn)((hwnd), (fDoubleClick) ? WM_NCMBUTTONDBLCLK : WM_NCMBUTTONDOWN, (WPARAM)(UINT)(codeHitTest), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)) );	-	-	-	-
+FORWARD_WM_NCMBUTTONUP	macro	win32	windowsx.h	vendor	void FORWARD_WM_NCMBUTTONUP(HWND hwnd, int x, int y, int codeHitTest, T fn)	(void)(fn)((hwnd), WM_NCMBUTTONUP, (WPARAM)(UINT)(codeHitTest), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)) );	-	-	-	-
+FORWARD_WM_NCMOUSEMOVE	macro	win32	windowsx.h	vendor	void FORWARD_WM_NCMOUSEMOVE(HWND hwnd, int x, int y, int codeHitTest, T fn)	(void)(fn)((hwnd), WM_NCMOUSEMOVE, (WPARAM)(UINT)(codeHitTest), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_NCPAINT	macro	win32	windowsx.h	vendor	void FORWARD_WM_NCPAINT(HWND hwnd, HRGN hrgn, T fn)	(void)(fn)((hwnd), WM_NCPAINT, (WPARAM)(HRGN)(hrgn), 0L);	-	-	-	-
+FORWARD_WM_NCRBUTTONDOWN	macro	win32	windowsx.h	vendor	void FORWARD_WM_NCRBUTTONDOWN(HWND hwnd, BOOL fDoubleClick, int x, int y, int codeHitTest, T fn)	(void)(fn)((hwnd), (fDoubleClick) ? WM_NCRBUTTONDBLCLK : WM_NCRBUTTONDOWN, (WPARAM)(UINT)(codeHitTest), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)) );	-	-	-	-
+FORWARD_WM_NCRBUTTONUP	macro	win32	windowsx.h	vendor	void FORWARD_WM_NCRBUTTONUP(HWND hwnd, int x, int y, int codeHitTest, T fn)	(void)(fn)((hwnd), WM_NCRBUTTONUP, (WPARAM)(UINT)(codeHitTest), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)) );	-	-	-	-
+FORWARD_WM_NEXTDLGCTL	macro	win32	windowsx.h	vendor	HWND FORWARD_WM_NEXTDLGCTL(HWND hwnd, HWND hwndSetFocus, BOOL fNext, T fn)	return (HWND)(UINT)(DWORD)(fn)((hwnd), WM_NEXTDLGCTL, (WPARAM)(HWND)(hwndSetFocus), (LPARAM)(fNext));	-	-	-	-
+FORWARD_WM_PAINT	macro	win32	windowsx.h	vendor	void FORWARD_WM_PAINT(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_PAINT, 0L, 0L);	-	-	-	-
+FORWARD_WM_PAINTCLIPBOARD	macro	win32	windowsx.h	vendor	void FORWARD_WM_PAINTCLIPBOARD(HWND hwnd, HWND hwndCBViewer, PAINTSTRUCT* lpPaintStruct, T fn)	(void)(fn)((hwnd), WM_PAINTCLIPBOARD, (WPARAM)(HWND)(hwndCBViewer), (LPARAM)(LPPAINTSTRUCT)(lpPaintStruct));	-	-	-	-
+FORWARD_WM_PALETTECHANGED	macro	win32	windowsx.h	vendor	void FORWARD_WM_PALETTECHANGED(HWND hwnd, HWND hwndPaletteChange, T fn)	(void)(fn)((hwnd), WM_PALETTECHANGED, (WPARAM)(HWND)(hwndPaletteChange), 0L);	-	-	-	-
+FORWARD_WM_PALETTEISCHANGING	macro	win32	windowsx.h	vendor	void FORWARD_WM_PALETTEISCHANGING(HWND hwnd, HWND hwndPaletteChange, T fn)	(void)(fn)((hwnd), WM_PALETTEISCHANGING, (WPARAM)(HWND)(hwndPaletteChange), 0L);	-	-	-	-
+FORWARD_WM_PARENTNOTIFY	macro	win32	windowsx.h	vendor	void FORWARD_WM_PARENTNOTIFY(HWND hwnd, UINT msg, HWND hwndChild, int idChild, T fn)	(void)(fn)((hwnd), WM_PARENTNOTIFY, (WPARAM)((LONG)(((WORD)(msg)) | ((DWORD)((WORD)(idChild))) << 16)), (LPARAM)(hwndChild));	-	-	-	-
+FORWARD_WM_PASTE	macro	win32	windowsx.h	vendor	void FORWARD_WM_PASTE(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_PASTE, 0L, 0L);	-	-	-	-
+FORWARD_WM_POWER	macro	win32	windowsx.h	vendor	void FORWARD_WM_POWER(HWND hwnd, UINT code, T fn)	(void)(fn)((hwnd), WM_POWER, (WPARAM)(int)(code), 0L);	-	-	-	-
+FORWARD_WM_QUERYDRAGICON	macro	win32	windowsx.h	vendor	HICON FORWARD_WM_QUERYDRAGICON(HWND hwnd, T fn)	return (HICON)(UINT)(DWORD)(fn)((hwnd), WM_QUERYDRAGICON, 0L, 0L);	-	-	-	-
+FORWARD_WM_QUERYENDSESSION	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_QUERYENDSESSION(HWND hwnd, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_QUERYENDSESSION, 0L, 0L);	-	-	-	-
+FORWARD_WM_QUERYNEWPALETTE	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_QUERYNEWPALETTE(HWND hwnd, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_QUERYNEWPALETTE, 0L, 0L);	-	-	-	-
+FORWARD_WM_QUERYOPEN	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_QUERYOPEN(HWND hwnd, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_QUERYOPEN, 0L, 0L);	-	-	-	-
+FORWARD_WM_QUEUESYNC	macro	win32	windowsx.h	vendor	void FORWARD_WM_QUEUESYNC(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_QUEUESYNC, 0L, 0L);	-	-	-	-
+FORWARD_WM_QUIT	macro	win32	windowsx.h	vendor	void FORWARD_WM_QUIT(HWND hwnd, int exitCode, T fn)	(void)(fn)((hwnd), WM_QUIT, (WPARAM)(exitCode), 0L);	-	-	-	-
+FORWARD_WM_RBUTTONDOWN	macro	win32	windowsx.h	vendor	void FORWARD_WM_RBUTTONDOWN(HWND hwnd, BOOL fDoubleClick, int x, int y, UINT keyFlags, T fn)	(void)(fn)((hwnd), (fDoubleClick) ? WM_RBUTTONDBLCLK : WM_RBUTTONDOWN, (WPARAM)(UINT)(keyFlags), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_RBUTTONUP	macro	win32	windowsx.h	vendor	void FORWARD_WM_RBUTTONUP(HWND hwnd, int x, int y, UINT keyFlags, T fn)	(void)(fn)((hwnd), WM_RBUTTONUP, (WPARAM)(UINT)(keyFlags), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_RENDERALLFORMATS	macro	win32	windowsx.h	vendor	void FORWARD_WM_RENDERALLFORMATS(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_RENDERALLFORMATS, 0L, 0L);	-	-	-	-
+FORWARD_WM_RENDERFORMAT	macro	win32	windowsx.h	vendor	HANDLE FORWARD_WM_RENDERFORMAT(HWND hwnd, UINT fmt, T fn)	return (HANDLE)(UINT)(DWORD)(fn)((hwnd), WM_RENDERFORMAT, (WPARAM)(UINT)(fmt), 0L);	-	-	-	-
+FORWARD_WM_SETCURSOR	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_SETCURSOR(HWND hwnd, HWND hwndCursor, int codeHitTest, UINT msg, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_SETCURSOR, (WPARAM)(HWND)(hwndCursor), (LPARAM)((LONG)(((WORD)((codeHitTest))) | ((DWORD)((WORD)((msg)))) << 16)));	-	-	-	-
+FORWARD_WM_SETFOCUS	macro	win32	windowsx.h	vendor	void FORWARD_WM_SETFOCUS(HWND hwnd, HWND hwndOldFocus, T fn)	(void)(fn)((hwnd), WM_SETFOCUS, (WPARAM)(HWND)(hwndOldFocus), 0L);	-	-	-	-
+FORWARD_WM_SETFONT	macro	win32	windowsx.h	vendor	void FORWARD_WM_SETFONT(HWND hwnd, HFONT hfont, BOOL fRedraw, T fn)	(void)(fn)((hwnd), WM_SETFONT, (WPARAM)(HFONT)(hfont), (LPARAM)(BOOL)(fRedraw));	-	-	-	-
+FORWARD_WM_SETREDRAW	macro	win32	windowsx.h	vendor	void FORWARD_WM_SETREDRAW(HWND hwnd, BOOL fRedraw, T fn)	(void)(fn)((hwnd), WM_SETREDRAW, (WPARAM)(BOOL)(fRedraw), 0L);	-	-	-	-
+FORWARD_WM_SETTEXT	macro	win32	windowsx.h	vendor	void FORWARD_WM_SETTEXT(HWND hwnd, LPCTSTR lpszText, T fn)	(void)(fn)((hwnd), WM_SETTEXT, 0L, (LPARAM)(LPCTSTR)(lpszText));	-	-	-	-
+FORWARD_WM_SHOWWINDOW	macro	win32	windowsx.h	vendor	void FORWARD_WM_SHOWWINDOW(HWND hwnd, BOOL fShow, UINT status, T fn)	(void)(fn)((hwnd), WM_SHOWWINDOW, (WPARAM)(BOOL)(fShow), (LPARAM)(UINT)(status));	-	-	-	-
+FORWARD_WM_SIZE	macro	win32	windowsx.h	vendor	void FORWARD_WM_SIZE(HWND hwnd, int state, int cx, int cy, T fn)	(void)(fn)((hwnd), WM_SIZE, (WPARAM)(UINT)(state), (LPARAM)((LONG)(((WORD)((cx))) | ((DWORD)((WORD)((cy)))) << 16)));	-	-	-	-
+FORWARD_WM_SIZECLIPBOARD	macro	win32	windowsx.h	vendor	void FORWARD_WM_SIZECLIPBOARD(HWND hwnd, HWND hwndCBViewer, RECT* lprc, T fn)	(void)(fn)((hwnd), WM_SIZECLIPBOARD, (WPARAM)(HWND)(hwndCBViewer), (LPARAM)(LPRECT)(lprc));	-	-	-	-
+FORWARD_WM_SPOOLERSTATUS	macro	win32	windowsx.h	vendor	void FORWARD_WM_SPOOLERSTATUS(HWND hwnd, UINT status, int cJobInQueue, T fn)	(void)(fn)((hwnd), WM_SPOOLERSTATUS, (WPARAM)(status), (LPARAM)((LONG)(((WORD)((cJobInQueue))) | ((DWORD)((WORD)(0))) << 16)));	-	-	-	-
+FORWARD_WM_SYSCHAR	macro	win32	windowsx.h	vendor	void FORWARD_WM_SYSCHAR(HWND hwnd, TCHAR ch, int cRepeat, T fn)	(void)(fn)((hwnd), WM_SYSCHAR, (WPARAM)(TCHAR)(ch), (LPARAM)((LONG)(((WORD)((cRepeat))) | ((DWORD)((WORD)(0))) << 16)));	-	-	-	-
+FORWARD_WM_SYSCOLORCHANGE	macro	win32	windowsx.h	vendor	void FORWARD_WM_SYSCOLORCHANGE(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_SYSCOLORCHANGE, 0L, 0L);	-	-	-	-
+FORWARD_WM_SYSCOMMAND	macro	win32	windowsx.h	vendor	void FORWARD_WM_SYSCOMMAND(HWND hwnd, UINT cmd, int x, int y, T fn)	(void)(fn)((hwnd), WM_SYSCOMMAND, (WPARAM)(UINT)(cmd), (LPARAM)((LONG)(((WORD)((x))) | ((DWORD)((WORD)((y)))) << 16)));	-	-	-	-
+FORWARD_WM_SYSDEADCHAR	macro	win32	windowsx.h	vendor	void FORWARD_WM_SYSDEADCHAR(HWND hwnd, TCHAR ch, int cRepeat, T fn)	(void)(fn)((hwnd), WM_SYSDEADCHAR, (WPARAM)(TCHAR)(ch), (LPARAM)((LONG)(((WORD)((cRepeat))) | ((DWORD)((WORD)(0))) << 16)));	-	-	-	-
+FORWARD_WM_SYSKEYDOWN	macro	win32	windowsx.h	vendor	void FORWARD_WM_SYSKEYDOWN(HWND hwnd, UINT vk, int cRepeat, UINT flags, T fn)	(void)(fn)((hwnd), WM_SYSKEYDOWN, (WPARAM)(UINT)(vk), (LPARAM)((LONG)(((WORD)((cRepeat))) | ((DWORD)((WORD)((flags)))) << 16)));	-	-	-	-
+FORWARD_WM_SYSKEYUP	macro	win32	windowsx.h	vendor	void FORWARD_WM_SYSKEYUP(HWND hwnd, UINT vk, int cRepeat, UINT flags, T fn)	(void)(fn)((hwnd), WM_SYSKEYUP, (WPARAM)(UINT)(vk), (LPARAM)((LONG)(((WORD)((cRepeat))) | ((DWORD)((WORD)((flags)))) << 16)));	-	-	-	-
+FORWARD_WM_SYSTEMERROR	macro	win32	windowsx.h	vendor	LRESULT FORWARD_WM_SYSTEMERROR(HWND hwnd, int errCode, T fn)	return 0L;	-	-	-	-
+FORWARD_WM_TIMECHANGE	macro	win32	windowsx.h	vendor	void FORWARD_WM_TIMECHANGE(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_TIMECHANGE, 0L, 0L);	-	-	-	-
+FORWARD_WM_TIMER	macro	win32	windowsx.h	vendor	void FORWARD_WM_TIMER(HWND hwnd, int id, T fn)	(void)(fn)((hwnd), WM_TIMER, (WPARAM)(UINT)(id), 0L);	-	-	-	-
+FORWARD_WM_UNDO	macro	win32	windowsx.h	vendor	void FORWARD_WM_UNDO(HWND hwnd, T fn)	(void)(fn)((hwnd), WM_UNDO, 0L, 0L);	-	-	-	-
+FORWARD_WM_VKEYTOITEM	macro	win32	windowsx.h	vendor	int FORWARD_WM_VKEYTOITEM(HWND hwnd, UINT vk, HWND hwndListBox, int iCaret, T fn)	return (int)(DWORD)(fn)((hwnd), WM_VKEYTOITEM, (WPARAM)((LONG)(((WORD)((vk))) | ((DWORD)((WORD)((iCaret)))) << 16)), (LPARAM)(hwndListBox));	-	-	-	-
+FORWARD_WM_VSCROLL	macro	win32	windowsx.h	vendor	void FORWARD_WM_VSCROLL(HWND hwnd, HWND hwndCtl, UINT code, int pos, T fn)	(void)(fn)((hwnd), WM_VSCROLL, (WPARAM)((LONG)(((WORD)((UINT)(int)(code))) | ((DWORD)((WORD)((UINT)(int)(pos)))) << 16)), (LPARAM)(HWND)(hwndCtl));	-	-	-	-
+FORWARD_WM_VSCROLLCLIPBOARD	macro	win32	windowsx.h	vendor	void FORWARD_WM_VSCROLLCLIPBOARD(HWND hwnd, HWND hwndCBViewer, UINT code, int pos, T fn)	(void)(fn)((hwnd), WM_VSCROLLCLIPBOARD, (WPARAM)(HWND)(hwndCBViewer), (LPARAM)((LONG)(((WORD)((code))) | ((DWORD)((WORD)((pos)))) << 16)));	-	-	-	-
+FORWARD_WM_WINDOWPOSCHANGED	macro	win32	windowsx.h	vendor	void FORWARD_WM_WINDOWPOSCHANGED(HWND hwnd, WINDOWPOS* lpwpos, T fn)	(void)(fn)((hwnd), WM_WINDOWPOSCHANGED, 0L, (LPARAM)(const LPWINDOWPOS)(lpwpos));	-	-	-	-
+FORWARD_WM_WINDOWPOSCHANGING	macro	win32	windowsx.h	vendor	BOOL FORWARD_WM_WINDOWPOSCHANGING(HWND hwnd, WINDOWPOS* lpwpos, T fn)	return (BOOL)(DWORD)(fn)((hwnd), WM_WINDOWPOSCHANGING, 0L, (LPARAM)(LPWINDOWPOS)(lpwpos));	-	-	-	-
+FORWARD_WM_WININICHANGE	macro	win32	windowsx.h	vendor	void FORWARD_WM_WININICHANGE(HWND hwnd, LPCTSTR lpszSectionName, T fn)	(void)(fn)((hwnd), WM_WININICHANGE, 0L, (LPARAM)(LPCTSTR)(lpszSectionName));	-	-	-	-
+GET_EM_LINESCROLL_MPS	macro	win32	windowsx.h	vendor	void GET_EM_LINESCROLL_MPS(vert, horz)	-	-	-	-	two arguments of a call: (WPARAM)horz, (LONG)vert
+GET_EM_SETSEL_END	macro	win32	windowsx.h	vendor	LRESULT GET_EM_SETSEL_END(WPARAM wp, LPARAM lp)	return (lp);	-	-	-	-
+GET_EM_SETSEL_MPS	macro	win32	windowsx.h	vendor	void GET_EM_SETSEL_MPS(iStart, iEnd)	-	-	-	-	two arguments of a call: (WPARAM)(iStart), (LONG)(iEnd)
+GET_EM_SETSEL_START	macro	win32	windowsx.h	vendor	INT GET_EM_SETSEL_START(WPARAM wp, LPARAM lp)	return (INT)(wp);	-	-	-	-
+GET_WM_ACTIVATE_FMINIMIZED	macro	win32	windowsx.h	vendor	BOOL GET_WM_ACTIVATE_FMINIMIZED(WPARAM wp, LPARAM lp)	return (BOOL)((WORD)(((DWORD)(wp) >> 16) & 0xFFFF));	-	-	-	-
+GET_WM_ACTIVATE_HWND	macro	win32	windowsx.h	vendor	HWND GET_WM_ACTIVATE_HWND(WPARAM wp, LPARAM lp)	return (HWND)(lp);	-	-	-	-
+GET_WM_ACTIVATE_MPS	macro	win32	windowsx.h	vendor	void GET_WM_ACTIVATE_MPS(s, fmin, hwnd)	-	-	-	-	two arguments of a call: (WPARAM)MAKELONG((s), (fmin)), (LONG)(hwnd)
+GET_WM_ACTIVATE_STATE	macro	win32	windowsx.h	vendor	WORD GET_WM_ACTIVATE_STATE(WPARAM wp, LPARAM lp)	return ((WORD)(wp));	-	-	-	-
+GET_WM_CHANGECBCHAIN_HWNDNEXT	macro	win32	windowsx.h	vendor	HWND GET_WM_CHANGECBCHAIN_HWNDNEXT(WPARAM wp, LPARAM lp)	return (HWND)(lp);	-	-	-	-
+GET_WM_CHARTOITEM_CHAR	macro	win32	windowsx.h	vendor	TCHAR GET_WM_CHARTOITEM_CHAR(WPARAM wp, LPARAM lp)	return (TCHAR)((WORD)(wp));	-	-	-	-
+GET_WM_CHARTOITEM_HWND	macro	win32	windowsx.h	vendor	HWND GET_WM_CHARTOITEM_HWND(WPARAM wp, LPARAM lp)	return (HWND)(lp);	-	-	-	-
+GET_WM_CHARTOITEM_MPS	macro	win32	windowsx.h	vendor	void GET_WM_CHARTOITEM_MPS(ch, pos, hwnd)	-	-	-	-	two arguments of a call: (WPARAM)MAKELONG((pos), (ch)), (LONG)(hwnd)
+GET_WM_CHARTOITEM_POS	macro	win32	windowsx.h	vendor	WORD GET_WM_CHARTOITEM_POS(WPARAM wp, LPARAM lp)	return ((WORD)(((DWORD)(wp) >> 16) & 0xFFFF));	-	-	-	-
+GET_WM_COMMAND_CMD	macro	win32	windowsx.h	vendor	WORD GET_WM_COMMAND_CMD(WPARAM wp, LPARAM lp)	return ((WORD)(((DWORD)(wp) >> 16) & 0xFFFF));	-	-	-	-
+GET_WM_COMMAND_HWND	macro	win32	windowsx.h	vendor	HWND GET_WM_COMMAND_HWND(WPARAM wp, LPARAM lp)	return (HWND)(lp);	-	-	-	-
+GET_WM_COMMAND_ID	macro	win32	windowsx.h	vendor	WORD GET_WM_COMMAND_ID(WPARAM wp, LPARAM lp)	return ((WORD)(wp));	-	-	-	-
+GET_WM_COMMAND_MPS	macro	win32	windowsx.h	vendor	void GET_WM_COMMAND_MPS(id, hwnd, cmd)	-	-	-	-	two arguments of a call: (WPARAM)MAKELONG(id, cmd), (LONG)(hwnd)
+GET_WM_CTLCOLOR_HDC	macro	win32	windowsx.h	vendor	HDC GET_WM_CTLCOLOR_HDC(WPARAM wp, LPARAM lp, UINT msg)	return (HDC)(wp);	-	-	-	-
+GET_WM_CTLCOLOR_HWND	macro	win32	windowsx.h	vendor	HWND GET_WM_CTLCOLOR_HWND(WPARAM wp, LPARAM lp, UINT msg)	return (HWND)(lp);	-	-	-	-
+GET_WM_CTLCOLOR_MPS	macro	win32	windowsx.h	vendor	void GET_WM_CTLCOLOR_MPS(hdc, hwnd, type)	-	-	-	-	two arguments of a call: (WPARAM)(hdc), (LONG)(hwnd)
+GET_WM_CTLCOLOR_MSG	macro	win32	windowsx.h	vendor	WORD GET_WM_CTLCOLOR_MSG(UINT type)	return (WORD)(WM_CTLCOLORMSGBOX+(type));	-	-	-	-
+GET_WM_CTLCOLOR_TYPE	macro	win32	windowsx.h	vendor	WORD GET_WM_CTLCOLOR_TYPE(WPARAM wp, LPARAM lp, UINT msg)	return (WORD)(msg - WM_CTLCOLORMSGBOX);	-	-	-	-
+GET_WM_HSCROLL_CODE	macro	win32	windowsx.h	vendor	WORD GET_WM_HSCROLL_CODE(WPARAM wp, LPARAM lp)	return ((WORD)(wp));	-	-	-	-
+GET_WM_HSCROLL_HWND	macro	win32	windowsx.h	vendor	HWND GET_WM_HSCROLL_HWND(WPARAM wp, LPARAM lp)	return (HWND)(lp);	-	-	-	-
+GET_WM_HSCROLL_MPS	macro	win32	windowsx.h	vendor	void GET_WM_HSCROLL_MPS(code, pos, hwnd)	-	-	-	-	two arguments of a call: (WPARAM)MAKELONG(code, pos), (LONG)(hwnd)
+GET_WM_HSCROLL_POS	macro	win32	windowsx.h	vendor	WORD GET_WM_HSCROLL_POS(WPARAM wp, LPARAM lp)	return ((WORD)(((DWORD)(wp) >> 16) & 0xFFFF));	-	-	-	-
+GET_WM_MDIACTIVATE_FACTIVATE	macro	win32	windowsx.h	vendor	bool GET_WM_MDIACTIVATE_FACTIVATE(HWND hwnd, WPARAM wp, LPARAM lp)	return (lp == (LONG)hwnd);	-	-	-	-
+GET_WM_MDIACTIVATE_HWNDACTIVATE	macro	win32	windowsx.h	vendor	HWND GET_WM_MDIACTIVATE_HWNDACTIVATE(WPARAM wp, LPARAM lp)	return (HWND)(lp);	-	-	-	-
+GET_WM_MDIACTIVATE_HWNDDEACT	macro	win32	windowsx.h	vendor	HWND GET_WM_MDIACTIVATE_HWNDDEACT(WPARAM wp, LPARAM lp)	return (HWND)(wp);	-	-	-	-
+GET_WM_MDIACTIVATE_MPS	macro	win32	windowsx.h	vendor	void GET_WM_MDIACTIVATE_MPS(f, hwndD, hwndA)	-	-	-	-	two arguments of a call: (WPARAM)(hwndA), 0
+GET_WM_MDISETMENU_MPS	macro	win32	windowsx.h	vendor	void GET_WM_MDISETMENU_MPS(hmenuF, hmenuW)	-	-	-	-	two arguments of a call: (WPARAM)hmenuF, (LONG)hmenuW
+GET_WM_MENUCHAR_CHAR	macro	win32	windowsx.h	vendor	TCHAR GET_WM_MENUCHAR_CHAR(WPARAM wp, LPARAM lp)	return (TCHAR)((WORD)(wp));	-	-	-	-
+GET_WM_MENUCHAR_FMENU	macro	win32	windowsx.h	vendor	BOOL GET_WM_MENUCHAR_FMENU(WPARAM wp, LPARAM lp)	return (BOOL)((WORD)(((DWORD)(wp) >> 16) & 0xFFFF));	-	-	-	-
+GET_WM_MENUCHAR_HMENU	macro	win32	windowsx.h	vendor	HMENU GET_WM_MENUCHAR_HMENU(WPARAM wp, LPARAM lp)	return (HMENU)(lp);	-	-	-	-
+GET_WM_MENUCHAR_MPS	macro	win32	windowsx.h	vendor	void GET_WM_MENUCHAR_MPS(ch, hmenu, f)	-	-	-	-	two arguments of a call: (WPARAM)MAKELONG(ch, f), (LONG)(hmenu)
+GET_WM_MENUSELECT_CMD	macro	win32	windowsx.h	vendor	WORD GET_WM_MENUSELECT_CMD(WPARAM wp, LPARAM lp)	return ((WORD)(wp));	-	-	-	-
+GET_WM_MENUSELECT_FLAGS	macro	win32	windowsx.h	vendor	UINT GET_WM_MENUSELECT_FLAGS(WPARAM wp, LPARAM lp)	return (UINT)(int)(short)((WORD)(((DWORD)(wp) >> 16) & 0xFFFF));	-	-	-	-
+GET_WM_MENUSELECT_HMENU	macro	win32	windowsx.h	vendor	HMENU GET_WM_MENUSELECT_HMENU(WPARAM wp, LPARAM lp)	return (HMENU)(lp);	-	-	-	-
+GET_WM_MENUSELECT_MPS	macro	win32	windowsx.h	vendor	void GET_WM_MENUSELECT_MPS(cmd, f, hmenu)	-	-	-	-	two arguments of a call: (WPARAM)MAKELONG(cmd, f), (LONG)(hmenu)
+GET_WM_PARENTNOTIFY2_MPS	macro	win32	windowsx.h	vendor	void GET_WM_PARENTNOTIFY2_MPS(msg, x, y)	-	-	-	-	two arguments of a call: (WPARAM)MAKELONG(0, msg), MAKELONG(x, y)
+GET_WM_PARENTNOTIFY_HWNDCHILD	macro	win32	windowsx.h	vendor	HWND GET_WM_PARENTNOTIFY_HWNDCHILD(WPARAM wp, LPARAM lp)	return (HWND)(lp);	-	-	-	-
+GET_WM_PARENTNOTIFY_ID	macro	win32	windowsx.h	vendor	WORD GET_WM_PARENTNOTIFY_ID(WPARAM wp, LPARAM lp)	return ((WORD)(((DWORD)(wp) >> 16) & 0xFFFF));	-	-	-	-
+GET_WM_PARENTNOTIFY_MPS	macro	win32	windowsx.h	vendor	void GET_WM_PARENTNOTIFY_MPS(msg, id, hwnd)	-	-	-	-	two arguments of a call: (WPARAM)MAKELONG(id, msg), (LONG)(hwnd)
+GET_WM_PARENTNOTIFY_MSG	macro	win32	windowsx.h	vendor	WORD GET_WM_PARENTNOTIFY_MSG(WPARAM wp, LPARAM lp)	return ((WORD)(wp));	-	-	-	-
+GET_WM_PARENTNOTIFY_X	macro	win32	windowsx.h	vendor	int GET_WM_PARENTNOTIFY_X(WPARAM wp, LPARAM lp)	return (int)(short)((WORD)(lp));	-	-	-	-
+GET_WM_PARENTNOTIFY_Y	macro	win32	windowsx.h	vendor	int GET_WM_PARENTNOTIFY_Y(WPARAM wp, LPARAM lp)	return (int)(short)((WORD)(((DWORD)(lp) >> 16) & 0xFFFF));	-	-	-	-
+GET_WM_VKEYTOITEM_CODE	macro	win32	windowsx.h	vendor	int GET_WM_VKEYTOITEM_CODE(WPARAM wp, LPARAM lp)	return (int)(short)((WORD)(wp));	-	-	-	-
+GET_WM_VKEYTOITEM_HWND	macro	win32	windowsx.h	vendor	HWND GET_WM_VKEYTOITEM_HWND(WPARAM wp, LPARAM lp)	return (HWND)(lp);	-	-	-	-
+GET_WM_VKEYTOITEM_ITEM	macro	win32	windowsx.h	vendor	WORD GET_WM_VKEYTOITEM_ITEM(WPARAM wp, LPARAM lp)	return ((WORD)(((DWORD)(wp) >> 16) & 0xFFFF));	-	-	-	-
+GET_WM_VKEYTOITEM_MPS	macro	win32	windowsx.h	vendor	void GET_WM_VKEYTOITEM_MPS(code, item, hwnd)	-	-	-	-	two arguments of a call: (WPARAM)MAKELONG(item, code), (LONG)(hwnd)
+GET_WM_VSCROLL_CODE	macro	win32	windowsx.h	vendor	WORD GET_WM_VSCROLL_CODE(WPARAM wp, LPARAM lp)	return ((WORD)(wp));	-	-	-	-
+GET_WM_VSCROLL_HWND	macro	win32	windowsx.h	vendor	HWND GET_WM_VSCROLL_HWND(WPARAM wp, LPARAM lp)	return (HWND)(lp);	-	-	-	-
+GET_WM_VSCROLL_MPS	macro	win32	windowsx.h	vendor	void GET_WM_VSCROLL_MPS(code, pos, hwnd)	-	-	-	-	two arguments of a call: (WPARAM)MAKELONG(code, pos), (LONG)(hwnd)
+GET_WM_VSCROLL_POS	macro	win32	windowsx.h	vendor	WORD GET_WM_VSCROLL_POS(WPARAM wp, LPARAM lp)	return ((WORD)(((DWORD)(wp) >> 16) & 0xFFFF));	-	-	-	-
+GET_X_LPARAM	macro	win32	windowsx.h	vendor	int GET_X_LPARAM(LPARAM lp)	return ((int)(short)((WORD)(lp)));	-	-	-	-
+GET_Y_LPARAM	macro	win32	windowsx.h	vendor	int GET_Y_LPARAM(LPARAM lp)	return ((int)(short)((WORD)(((DWORD)(lp) >> 16) & 0xFFFF)));	-	-	-	-
+GetBValue	macro	win32	wingdi.h	vendor	BYTE GetBValue(COLORREF rgb)	return ((BYTE)((rgb)>>16));	-	-	-	-
+GetCValue	macro	win32	wingdi.h	vendor	BYTE GetCValue(COLORREF cmyk)	return ((BYTE)((cmyk)>>24));	-	-	-	-
+GetCurrentFiber	inline	win32	winnt.h	vendor	PVOID GetCurrentFiber(void)	-	-	-	-	-
+GetCurrentTime	macro	win32	winbase.h	vendor	DWORD GetCurrentTime()	return GetTickCount();	-	-	-	-
+GetFiberData	inline	win32	winnt.h	vendor	PVOID GetFiberData(void)	-	-	-	-	-
+GetFirstSibling	macro	win32	windowsx.h	vendor	HWND GetFirstSibling(HWND hwnd)	return GetWindow(hwnd, GW_HWNDFIRST);	-	-	-	-
+GetGValue	macro	win32	wingdi.h	vendor	BYTE GetGValue(COLORREF rgb)	return ((BYTE)(((WORD)(rgb)) >> 8));	-	-	-	-
+GetInstanceModule	macro	win32	windowsx.h	vendor	HMODULE GetInstanceModule(HINSTANCE hInstance)	return (HMODULE)(hInstance);	-	-	-	-
+GetKValue	macro	win32	wingdi.h	vendor	BYTE GetKValue(COLORREF cmyk)	return ((BYTE)(cmyk));	-	-	-	-
+GetLastSibling	macro	win32	windowsx.h	vendor	HWND GetLastSibling(HWND hwnd)	return GetWindow(hwnd, GW_HWNDLAST);	-	-	-	-
+GetMValue	macro	win32	wingdi.h	vendor	BYTE GetMValue(COLORREF cmyk)	return ((BYTE)((cmyk)>>16));	-	-	-	-
+GetNextSibling	macro	win32	windowsx.h	vendor	HWND GetNextSibling(HWND hwnd)	return GetWindow(hwnd, GW_HWNDNEXT);	-	-	-	-
+GetPrevSibling	macro	win32	windowsx.h	vendor	HWND GetPrevSibling(HWND hwnd)	return GetWindow(hwnd, GW_HWNDPREV);	-	-	-	-
+GetRValue	macro	win32	wingdi.h	vendor	BYTE GetRValue(COLORREF rgb)	return ((BYTE)(rgb));	-	-	-	-
+GetWindowExStyle	macro	win32	windowsx.h	vendor	DWORD GetWindowExStyle(HWND hwnd)	return ((DWORD)GetWindowLongA(hwnd, GWL_EXSTYLE));	-	-	-	-
+GetWindowFont	macro	win32	windowsx.h	vendor	HFONT GetWindowFont(HWND hwnd)	return (HFONT)(UINT)(DWORD)(SNDMSG)(((hwnd)), WM_GETFONT, 0L, 0L);	-	-	-	-
+GetWindowInstance	macro	win32	windowsx.h	vendor	HMODULE GetWindowInstance(HWND hwnd)	return ((HMODULE)GetWindowLongA(hwnd, GWL_HINSTANCE));	-	-	-	-
+GetWindowOwner	macro	win32	windowsx.h	vendor	HWND GetWindowOwner(HWND hwnd)	return GetWindow(hwnd, GW_OWNER);	-	-	-	-
+GetWindowStyle	macro	win32	windowsx.h	vendor	DWORD GetWindowStyle(HWND hwnd)	return ((DWORD)GetWindowLongA(hwnd, GWL_STYLE));	-	-	-	-
+GetWindowTask	macro	win32	winuser.h	vendor	HANDLE GetWindowTask(HWND hWnd)	return ((HANDLE)GetWindowThreadProcessId(hWnd, NULL));	-	-	-	-
+GetYValue	macro	win32	wingdi.h	vendor	BYTE GetYValue(COLORREF cmyk)	return ((BYTE)((cmyk)>> 8));	-	-	-	-
+GlobalAllocPtr	macro	win32	windowsx.h	vendor	void* GlobalAllocPtr(UINT flags, DWORD cb)	return (GlobalLock(GlobalAlloc((flags), (cb))));	-	-	-	-
+GlobalDiscard	macro	win32	winbase.h	vendor	HGLOBAL GlobalDiscard(HGLOBAL h)	return GlobalReAlloc( (h), 0, GMEM_MOVEABLE );	-	-	-	-
+GlobalFreePtr	macro	win32	windowsx.h	vendor	BOOL GlobalFreePtr(void* lp)	return (GlobalUnlock(((HGLOBAL)GlobalHandle(lp))), (BOOL)GlobalFree(((HGLOBAL)GlobalHandle(lp))));	-	-	-	-
+GlobalLockPtr	macro	win32	windowsx.h	vendor	BOOL GlobalLockPtr(void* lp)	return ((BOOL)GlobalLock(((HGLOBAL)GlobalHandle(lp))));	-	-	-	-
+GlobalPtrHandle	macro	win32	windowsx.h	vendor	HGLOBAL GlobalPtrHandle(void* lp)	return ((HGLOBAL)GlobalHandle(lp));	-	-	-	-
+GlobalReAllocPtr	macro	win32	windowsx.h	vendor	void* GlobalReAllocPtr(void* lp, DWORD cbNew, UINT flags)	return (GlobalUnlock(((HGLOBAL)GlobalHandle(lp))), GlobalLock(GlobalReAlloc(((HGLOBAL)GlobalHandle(lp)) , (cbNew), (flags))));	-	-	-	-
+GlobalUnlockPtr	macro	win32	windowsx.h	vendor	BOOL GlobalUnlockPtr(void* lp)	return GlobalUnlock(((HGLOBAL)GlobalHandle(lp)));	-	-	-	-
+HANDLE_MSG	macro	win32	windowsx.h	vendor	void HANDLE_MSG(hwnd, message, fn)	-	-	-	-	## in it: case (message): return HANDLE_##message((hwnd), (wParam), (lParam), (fn))
+HANDLE_WM_ACTIVATE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_ACTIVATE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)((WORD)(wParam)), (HWND)(lParam), (BOOL)((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_ACTIVATEAPP	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_ACTIVATEAPP(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (BOOL)(wParam), (DWORD)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_ASKCBFORMATNAME	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_ASKCBFORMATNAME(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(wParam), (LPTSTR)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_CANCELMODE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CANCELMODE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_CHANGECBCHAIN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CHANGECBCHAIN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam), (HWND)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_CHAR	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CHAR(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (TCHAR)(wParam), (int)(short)((WORD)(lParam))), 0L);	-	-	-	-
+HANDLE_WM_CHARTOITEM	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CHARTOITEM(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(int)(fn)((hwnd), (UINT)((WORD)(wParam)), (HWND)(lParam), (int)(short)((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF)));	-	-	-	-
+HANDLE_WM_CHILDACTIVATE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CHILDACTIVATE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_CLEAR	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CLEAR(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_CLOSE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CLOSE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_COMMAND	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_COMMAND(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(((WORD)(wParam))), (HWND)(lParam), (UINT)((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_COMMNOTIFY	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_COMMNOTIFY(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(wParam), (UINT)((WORD)(lParam))), 0L);	-	-	-	-
+HANDLE_WM_COMPACTING	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_COMPACTING(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_COMPAREITEM	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_COMPAREITEM(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(int)(fn)((hwnd), (const COMPAREITEMSTRUCT *)(lParam));	-	-	-	-
+HANDLE_WM_CONTEXTMENU	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CONTEXTMENU(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam), (UINT)((WORD)(lParam)), (UINT)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_COPY	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_COPY(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_CREATE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CREATE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (LPCREATESTRUCT)(lParam)) ? 0L : (LRESULT)-1L);	-	-	-	-
+HANDLE_WM_CTLCOLORBTN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CTLCOLORBTN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(HBRUSH)(fn)((hwnd), (HDC)(wParam), (HWND)(lParam), CTLCOLOR_BTN);	-	-	-	-
+HANDLE_WM_CTLCOLORDLG	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CTLCOLORDLG(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(HBRUSH)(fn)((hwnd), (HDC)(wParam), (HWND)(lParam), CTLCOLOR_DLG);	-	-	-	-
+HANDLE_WM_CTLCOLOREDIT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CTLCOLOREDIT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(HBRUSH)(fn)((hwnd), (HDC)(wParam), (HWND)(lParam), CTLCOLOR_EDIT);	-	-	-	-
+HANDLE_WM_CTLCOLORLISTBOX	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CTLCOLORLISTBOX(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(HBRUSH)(fn)((hwnd), (HDC)(wParam), (HWND)(lParam), CTLCOLOR_LISTBOX);	-	-	-	-
+HANDLE_WM_CTLCOLORMSGBOX	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CTLCOLORMSGBOX(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(HBRUSH)(fn)((hwnd), (HDC)(wParam), (HWND)(lParam), CTLCOLOR_MSGBOX);	-	-	-	-
+HANDLE_WM_CTLCOLORSCROLLBAR	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CTLCOLORSCROLLBAR(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(HBRUSH)(fn)((hwnd), (HDC)(wParam), (HWND)(lParam), CTLCOLOR_SCROLLBAR);	-	-	-	-
+HANDLE_WM_CTLCOLORSTATIC	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CTLCOLORSTATIC(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(HBRUSH)(fn)((hwnd), (HDC)(wParam), (HWND)(lParam), CTLCOLOR_STATIC);	-	-	-	-
+HANDLE_WM_CUT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_CUT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_DEADCHAR	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_DEADCHAR(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (TCHAR)(wParam), (int)(short)((WORD)(lParam))), 0L);	-	-	-	-
+HANDLE_WM_DELETEITEM	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_DELETEITEM(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (const DELETEITEMSTRUCT *)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_DESTROY	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_DESTROY(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_DESTROYCLIPBOARD	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_DESTROYCLIPBOARD(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_DEVICECHANGE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_DEVICECHANGE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(BOOL)(fn)((hwnd), (UINT)(wParam), (DWORD)(wParam));	-	-	-	-
+HANDLE_WM_DEVMODECHANGE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_DEVMODECHANGE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (LPCTSTR)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_DISPLAYCHANGE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_DISPLAYCHANGE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam), (UINT)((WORD)(lParam)), (UINT)((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_DRAWCLIPBOARD	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_DRAWCLIPBOARD(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_DRAWITEM	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_DRAWITEM(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (const DRAWITEMSTRUCT *)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_DROPFILES	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_DROPFILES(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HDROP)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_ENABLE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_ENABLE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (BOOL)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_ENDSESSION	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_ENDSESSION(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (BOOL)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_ENTERIDLE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_ENTERIDLE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam), (HWND)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_ERASEBKGND	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_ERASEBKGND(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(BOOL)(fn)((hwnd), (HDC)(wParam));	-	-	-	-
+HANDLE_WM_FONTCHANGE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_FONTCHANGE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_GETDLGCODE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_GETDLGCODE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(fn)(hwnd, (LPMSG)(lParam));	-	-	-	-
+HANDLE_WM_GETFONT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_GETFONT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(HFONT)(fn)(hwnd);	-	-	-	-
+HANDLE_WM_GETMINMAXINFO	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_GETMINMAXINFO(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (LPMINMAXINFO)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_GETTEXT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_GETTEXT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(int)(fn)((hwnd), (int)(wParam), (LPTSTR)(lParam));	-	-	-	-
+HANDLE_WM_GETTEXTLENGTH	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_GETTEXTLENGTH(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(int)(fn)(hwnd);	-	-	-	-
+HANDLE_WM_HSCROLL	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_HSCROLL(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(lParam), (UINT)(((WORD)(wParam))), (int)(short)((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_HSCROLLCLIPBOARD	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_HSCROLLCLIPBOARD(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam), (UINT)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_ICONERASEBKGND	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_ICONERASEBKGND(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(BOOL)(fn)((hwnd), (HDC)(wParam));	-	-	-	-
+HANDLE_WM_INITDIALOG	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_INITDIALOG(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(BOOL)(fn)((hwnd), (HWND)(wParam), lParam);	-	-	-	-
+HANDLE_WM_INITMENU	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_INITMENU(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HMENU)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_INITMENUPOPUP	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_INITMENUPOPUP(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HMENU)(wParam), (UINT)((WORD)(lParam)), (BOOL)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_KEYDOWN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_KEYDOWN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam), TRUE, (int)(short)((WORD)(lParam)), (UINT)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_KEYUP	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_KEYUP(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam), FALSE, (int)(short)((WORD)(lParam)), (UINT)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_KILLFOCUS	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_KILLFOCUS(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_LBUTTONDBLCLK	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_LBUTTONDBLCLK(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), TRUE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_LBUTTONDOWN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_LBUTTONDOWN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), FALSE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_LBUTTONUP	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_LBUTTONUP(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_MBUTTONDBLCLK	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MBUTTONDBLCLK(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), TRUE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_MBUTTONDOWN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MBUTTONDOWN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), FALSE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_MBUTTONUP	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MBUTTONUP(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_MDIACTIVATE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDIACTIVATE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (BOOL)(lParam == (LPARAM)hwnd), (HWND)(lParam), (HWND)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_MDICASCADE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDICASCADE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(fn)((hwnd), (UINT)(wParam));	-	-	-	-
+HANDLE_WM_MDICREATE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDICREATE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(fn)((hwnd), (LPMDICREATESTRUCT)(lParam));	-	-	-	-
+HANDLE_WM_MDIDESTROY	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDIDESTROY(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_MDIGETACTIVE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDIGETACTIVE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(fn)(hwnd);	-	-	-	-
+HANDLE_WM_MDIICONARRANGE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDIICONARRANGE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_MDIMAXIMIZE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDIMAXIMIZE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_MDINEXT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDINEXT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(HWND)(fn)((hwnd), (HWND)(wParam), (BOOL)lParam);	-	-	-	-
+HANDLE_WM_MDIRESTORE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDIRESTORE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_MDISETMENU	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDISETMENU(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(fn)((hwnd), (BOOL)(wParam), (HMENU)(wParam), (HMENU)(lParam));	-	-	-	-
+HANDLE_WM_MDITILE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MDITILE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(fn)((hwnd), (UINT)(wParam));	-	-	-	-
+HANDLE_WM_MEASUREITEM	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MEASUREITEM(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (MEASUREITEMSTRUCT *)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_MENUCHAR	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MENUCHAR(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(fn)((hwnd), (UINT)(((WORD)(wParam))), (UINT)((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF)), (HMENU)(lParam));	-	-	-	-
+HANDLE_WM_MENUSELECT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MENUSELECT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HMENU)(lParam), (((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF)) & MF_POPUP) ? 0L : (int)(((WORD)(wParam))), (((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF)) & MF_POPUP) ? GetSubMenu((HMENU)lParam, ((WORD)(wParam))) : 0L, (UINT)(((short)((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF)) == -1) ? 0xFFFFFFFF : ((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF)))), 0L);	-	-	-	-
+HANDLE_WM_MOUSEACTIVATE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MOUSEACTIVATE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(int)(fn)((hwnd), (HWND)(wParam), (UINT)((WORD)(lParam)), (UINT)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)));	-	-	-	-
+HANDLE_WM_MOUSEMOVE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MOUSEMOVE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_MOVE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_MOVE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_NCACTIVATE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCACTIVATE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(BOOL)(fn)((hwnd), (BOOL)(wParam), 0L, 0L);	-	-	-	-
+HANDLE_WM_NCCALCSIZE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCCALCSIZE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(fn)((hwnd), (BOOL)(0), (NCCALCSIZE_PARAMS *)(lParam));	-	-	-	-
+HANDLE_WM_NCCREATE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCCREATE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(BOOL)(fn)((hwnd), (LPCREATESTRUCT)(lParam));	-	-	-	-
+HANDLE_WM_NCDESTROY	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCDESTROY(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_NCHITTEST	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCHITTEST(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(fn)((hwnd), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)));	-	-	-	-
+HANDLE_WM_NCLBUTTONDBLCLK	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCLBUTTONDBLCLK(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), TRUE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NCLBUTTONDOWN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCLBUTTONDOWN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), FALSE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NCLBUTTONUP	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCLBUTTONUP(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NCMBUTTONDBLCLK	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCMBUTTONDBLCLK(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), TRUE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NCMBUTTONDOWN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCMBUTTONDOWN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), FALSE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NCMBUTTONUP	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCMBUTTONUP(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NCMOUSEMOVE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCMOUSEMOVE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NCPAINT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCPAINT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HRGN)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NCRBUTTONDBLCLK	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCRBUTTONDBLCLK(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), TRUE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NCRBUTTONDOWN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCRBUTTONDOWN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), FALSE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NCRBUTTONUP	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NCRBUTTONUP(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_NEXTDLGCTL	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_NEXTDLGCTL(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(HWND)(fn)((hwnd), (HWND)(wParam), (BOOL)(lParam));	-	-	-	-
+HANDLE_WM_PAINT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_PAINT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_PAINTCLIPBOARD	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_PAINTCLIPBOARD(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam), (const LPPAINTSTRUCT)GlobalLock((HGLOBAL)(lParam))), GlobalUnlock((HGLOBAL)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_PALETTECHANGED	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_PALETTECHANGED(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_PALETTEISCHANGING	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_PALETTEISCHANGING(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_PARENTNOTIFY	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_PARENTNOTIFY(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)((WORD)(wParam)), (HWND)(lParam), (UINT)((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_PASTE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_PASTE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_POWER	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_POWER(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_QUERYDRAGICON	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_QUERYDRAGICON(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(fn)(hwnd);	-	-	-	-
+HANDLE_WM_QUERYENDSESSION	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_QUERYENDSESSION(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)((LONG)(((WORD)((BOOL)(fn)(hwnd))) | ((DWORD)((WORD)(0L))) << 16));	-	-	-	-
+HANDLE_WM_QUERYNEWPALETTE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_QUERYNEWPALETTE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)((LONG)(((WORD)((BOOL)(fn)(hwnd))) | ((DWORD)((WORD)(0L))) << 16));	-	-	-	-
+HANDLE_WM_QUERYOPEN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_QUERYOPEN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)((LONG)(((WORD)((BOOL)(fn)(hwnd))) | ((DWORD)((WORD)(0L))) << 16));	-	-	-	-
+HANDLE_WM_QUEUESYNC	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_QUEUESYNC(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_QUIT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_QUIT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_RBUTTONDBLCLK	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_RBUTTONDBLCLK(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), TRUE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_RBUTTONDOWN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_RBUTTONDOWN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), FALSE, (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_RBUTTONUP	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_RBUTTONUP(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_RENDERALLFORMATS	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_RENDERALLFORMATS(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_RENDERFORMAT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_RENDERFORMAT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(UINT)(HANDLE)(fn)((hwnd), (UINT)(wParam));	-	-	-	-
+HANDLE_WM_SETCURSOR	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SETCURSOR(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(BOOL)(fn)((hwnd), (HWND)(wParam), (UINT)((WORD)(lParam)), (UINT)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF)));	-	-	-	-
+HANDLE_WM_SETFOCUS	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SETFOCUS(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_SETFONT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SETFONT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HFONT)(wParam), (BOOL)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_SETREDRAW	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SETREDRAW(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (BOOL)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_SETTEXT	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SETTEXT(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (LPCTSTR)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_SHOWWINDOW	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SHOWWINDOW(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (BOOL)(wParam), (UINT)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_SIZE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SIZE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_SIZECLIPBOARD	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SIZECLIPBOARD(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam), (const LPRECT)GlobalLock((HGLOBAL)(lParam))), GlobalUnlock((HGLOBAL)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_SPOOLERSTATUS	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SPOOLERSTATUS(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam), (int)(short)((WORD)(lParam))), 0L);	-	-	-	-
+HANDLE_WM_SYSCHAR	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SYSCHAR(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (TCHAR)(wParam), (int)(short)((WORD)(lParam))), 0L);	-	-	-	-
+HANDLE_WM_SYSCOLORCHANGE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SYSCOLORCHANGE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_SYSCOMMAND	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SYSCOMMAND(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam), (int)(short)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_SYSDEADCHAR	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SYSDEADCHAR(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (TCHAR)(wParam), (int)(short)((WORD)(lParam))), 0L);	-	-	-	-
+HANDLE_WM_SYSKEYDOWN	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SYSKEYDOWN(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam), TRUE, (int)(short)((WORD)(lParam)), (UINT)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_SYSKEYUP	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SYSKEYUP(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam), FALSE, (int)(short)((WORD)(lParam)), (UINT)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_SYSTEMERROR	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_SYSTEMERROR(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return 0L;	-	-	-	-
+HANDLE_WM_TIMECHANGE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_TIMECHANGE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_TIMER	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_TIMER(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (UINT)(wParam)), 0L);	-	-	-	-
+HANDLE_WM_UNDO	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_UNDO(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)(hwnd), 0L);	-	-	-	-
+HANDLE_WM_VKEYTOITEM	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_VKEYTOITEM(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(int)(fn)((hwnd), (UINT)((WORD)(wParam)), (HWND)(lParam), (int)(short)((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF)));	-	-	-	-
+HANDLE_WM_VSCROLL	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_VSCROLL(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(lParam), (UINT)(((WORD)(wParam))), (int)(short)((WORD)(((DWORD)(wParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_VSCROLLCLIPBOARD	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_VSCROLLCLIPBOARD(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (HWND)(wParam), (UINT)((WORD)(lParam)), (int)(short)((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF))), 0L);	-	-	-	-
+HANDLE_WM_WINDOWPOSCHANGED	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_WINDOWPOSCHANGED(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (const LPWINDOWPOS)(lParam)), 0L);	-	-	-	-
+HANDLE_WM_WINDOWPOSCHANGING	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_WINDOWPOSCHANGING(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return (LRESULT)(DWORD)(BOOL)(fn)((hwnd), (LPWINDOWPOS)(lParam));	-	-	-	-
+HANDLE_WM_WININICHANGE	macro	win32	windowsx.h	vendor	LRESULT HANDLE_WM_WININICHANGE(HWND hwnd, WPARAM wParam, LPARAM lParam, T fn)	return ((fn)((hwnd), (LPCTSTR)(lParam)), 0L);	-	-	-	-
+HEAP_MAKE_TAG_FLAGS	macro	win32	winnt.h	vendor	DWORD HEAP_MAKE_TAG_FLAGS(DWORD b, DWORD o)	return ((DWORD)((b) + ((o) << 18)));	-	-	-	-
+HIBYTE	macro	win32	windef.h	vendor	BYTE HIBYTE(WORD w)	return ((BYTE)(((WORD)(w) >> 8) & 0xFF));	-	-	-	-
+HIBYTE	macro	win32	windef.h	vendor	BYTE HIBYTE(WORD w)	return w >> 8;	-	-	-	another form of HIBYTE, by hand
+HIWORD	macro	win32	windef.h	vendor	WORD HIWORD(DWORD l)	return ((WORD)(((DWORD)(l) >> 16) & 0xFFFF));	-	-	-	-
+HIWORD	macro	win32	windef.h	vendor	WORD HIWORD(DWORD l)	return l >> 16;	-	-	-	another form of HIWORD, by hand
+HRESULT_CODE	macro	win32	winerror.h	vendor	long HRESULT_CODE(HRESULT hr)	return ((hr) & 0xFFFF);	-	-	-	-
+HRESULT_FACILITY	macro	win32	winerror.h	vendor	long HRESULT_FACILITY(HRESULT hr)	return (((hr) >> 16) & 0x1fff);	-	-	-	-
+HRESULT_FROM_NT	macro	win32	winerror.h	vendor	HRESULT HRESULT_FROM_NT(long x)	return ((HRESULT) ((x) | FACILITY_NT_BIT));	-	-	-	-
+HRESULT_FROM_WIN32	macro	win32	winerror.h	vendor	HRESULT HRESULT_FROM_WIN32(DWORD x)	return (x ? ((HRESULT) (((x) & 0x0000FFFF) | (FACILITY_WIN32 << 16) | 0x80000000)) : 0 );	-	-	-	-
+HRESULT_SEVERITY	macro	win32	winerror.h	vendor	long HRESULT_SEVERITY(HRESULT hr)	return (((hr) >> 31) & 0x1);	-	-	-	-
+HasOverlappedIoCompleted	macro	win32	winbase.h	vendor	bool HasOverlappedIoCompleted(OVERLAPPED* lpOverlapped)	return ((lpOverlapped)->Internal != STATUS_PENDING);	-	-	-	-
+IS_ERROR	macro	win32	winerror.h	vendor	bool IS_ERROR(HRESULT Status)	return ((unsigned long)(Status) >> 31 == SEVERITY_ERROR);	-	-	-	-
+IUnknown::QueryInterface	template	win32	unknwn.h	vendor	template <class Q> HRESULT IUnknown::QueryInterface(Q** pp)	-	-	-	-	-
+InsetRect	macro	win32	windowsx.h	vendor	BOOL InsetRect(RECT* lprc, int dx, int dy)	return InflateRect((lprc), -(dx), -(dy));	-	-	-	-
+Int32x32To64	macro	win32	winnt.h	vendor	LONGLONG Int32x32To64(LONG a, LONG b)	return (LONGLONG)((LONGLONG)(LONG)(a) * (LONG)(b));	-	-	-	-
+Int64ShllMod32	inline	win32	winnt.h	vendor	ULONGLONG Int64ShllMod32 (ULONGLONG Value, DWORD ShiftCount)	-	-	-	-	-
+Int64ShraMod32	inline	win32	winnt.h	vendor	LONGLONG Int64ShraMod32 (LONGLONG Value, DWORD ShiftCount)	-	-	-	-	-
+Int64ShrlMod32	inline	win32	winnt.h	vendor	ULONGLONG Int64ShrlMod32 (ULONGLONG Value, DWORD ShiftCount)	-	-	-	-	-
+IntersectRgn	macro	win32	windowsx.h	vendor	int IntersectRgn(HRGN hrgnResult, HRGN hrgnA, HRGN hrgnB)	return CombineRgn(hrgnResult, hrgnA, hrgnB, RGN_AND);	-	-	-	-
+IsEqualGUID	inline	win32	objbase.h	vendor	BOOL IsEqualGUID(REFGUID rguid1, REFGUID rguid2)	return !memcmp(&rguid1, &rguid2, sizeof(GUID));	-	-	-	-
+IsLButtonDown	macro	win32	windowsx.h	vendor	bool IsLButtonDown()	return (GetKeyState(VK_LBUTTON) < 0);	-	-	-	-
+IsMButtonDown	macro	win32	windowsx.h	vendor	bool IsMButtonDown()	return (GetKeyState(VK_MBUTTON) < 0);	-	-	-	-
+IsRButtonDown	macro	win32	windowsx.h	vendor	bool IsRButtonDown()	return (GetKeyState(VK_RBUTTON) < 0);	-	-	-	-
+IsRestored	macro	win32	windowsx.h	vendor	DWORD IsRestored(HWND hwnd)	return ((((DWORD)GetWindowLongA(hwnd, GWL_STYLE)) & (WS_MINIMIZE | WS_MAXIMIZE)) == 0L);	-	-	-	-
+LANGIDFROMLCID	macro	win32	winnt.h	vendor	WORD LANGIDFROMLCID(DWORD lcid)	return ((WORD )(lcid));	-	-	-	-
+LISet32	macro	win32	objbase.h	vendor	void LISet32(LARGE_INTEGER& li, long v)	((li).HighPart = (v) < 0 ? -1 : 0, (li).LowPart = (v));	-	-	-	-
+LOBYTE	macro	win32	windef.h	vendor	BYTE LOBYTE(WORD w)	return ((BYTE)(w));	-	-	-	-
+LOBYTE	macro	win32	windef.h	vendor	BYTE LOBYTE(WORD w)	return w & 0xff;	-	-	-	another form of LOBYTE, by hand
+LOWORD	macro	win32	windef.h	vendor	WORD LOWORD(DWORD l)	return ((WORD)(l));	-	-	-	-
+LOWORD	macro	win32	windef.h	vendor	WORD LOWORD(DWORD l)	return l & 0xffff;	-	-	-	another form of LOWORD, by hand: a cast alone cannot be found in a tree
+ListBox_AddItemData	macro	win32	windowsx.h	vendor	int ListBox_AddItemData(HWND hwndCtl, LPARAM data)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_ADDSTRING, 0L, (LPARAM)(data)));	-	-	-	-
+ListBox_AddString	macro	win32	windowsx.h	vendor	int ListBox_AddString(HWND hwndCtl, LPCTSTR lpsz)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_ADDSTRING, 0L, (LPARAM)(LPCTSTR)(lpsz)));	-	-	-	-
+ListBox_DeleteString	macro	win32	windowsx.h	vendor	int ListBox_DeleteString(HWND hwndCtl, int index)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_DELETESTRING, (WPARAM)(int)(index), 0L));	-	-	-	-
+ListBox_Dir	macro	win32	windowsx.h	vendor	int ListBox_Dir(HWND hwndCtl, UINT attrs, LPCTSTR lpszFileSpec)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_DIR, (WPARAM)(UINT)(attrs), (LPARAM)(LPCTSTR)(lpszFileSpec)));	-	-	-	-
+ListBox_FindItemData	macro	win32	windowsx.h	vendor	int ListBox_FindItemData(HWND hwndCtl, int indexStart, LPARAM data)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_FINDSTRING, (WPARAM)(int)(indexStart), (LPARAM)(data)));	-	-	-	-
+ListBox_FindString	macro	win32	windowsx.h	vendor	int ListBox_FindString(HWND hwndCtl, int indexStart, LPCTSTR lpszFind)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_FINDSTRING, (WPARAM)(int)(indexStart), (LPARAM)(LPCTSTR)(lpszFind)));	-	-	-	-
+ListBox_FindStringExact	macro	win32	windowsx.h	vendor	int ListBox_FindStringExact(HWND hwndCtl, int indexStart, LPCTSTR lpszFind)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_FINDSTRINGEXACT, (WPARAM)(int)(indexStart), (LPARAM)(LPCTSTR)(lpszFind)));	-	-	-	-
+ListBox_GetCaretIndex	macro	win32	windowsx.h	vendor	int ListBox_GetCaretIndex(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETCARETINDEX, 0L, 0L));	-	-	-	-
+ListBox_GetCount	macro	win32	windowsx.h	vendor	int ListBox_GetCount(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETCOUNT, 0L, 0L));	-	-	-	-
+ListBox_GetCurSel	macro	win32	windowsx.h	vendor	int ListBox_GetCurSel(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETCURSEL, 0L, 0L));	-	-	-	-
+ListBox_GetHorizontalExtent	macro	win32	windowsx.h	vendor	int ListBox_GetHorizontalExtent(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETHORIZONTALEXTENT, 0L, 0L));	-	-	-	-
+ListBox_GetItemData	macro	win32	windowsx.h	vendor	LRESULT ListBox_GetItemData(HWND hwndCtl, int index)	return ((LRESULT)(DWORD)SendMessageA((hwndCtl), LB_GETITEMDATA, (WPARAM)(int)(index), 0L));	-	-	-	-
+ListBox_GetItemHeight	macro	win32	windowsx.h	vendor	int ListBox_GetItemHeight(HWND hwndCtl, int index)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETITEMHEIGHT, (WPARAM)(int)(index), 0L));	-	-	-	-
+ListBox_GetItemRect	macro	win32	windowsx.h	vendor	int ListBox_GetItemRect(HWND hwndCtl, int index, RECT* lprc)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETITEMRECT, (WPARAM)(int)(index), (LPARAM)(RECT *)(lprc)));	-	-	-	-
+ListBox_GetSel	macro	win32	windowsx.h	vendor	int ListBox_GetSel(HWND hwndCtl, int index)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETSEL, (WPARAM)(int)(index), 0L));	-	-	-	-
+ListBox_GetSelCount	macro	win32	windowsx.h	vendor	int ListBox_GetSelCount(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETSELCOUNT, 0L, 0L));	-	-	-	-
+ListBox_GetSelItems	macro	win32	windowsx.h	vendor	int ListBox_GetSelItems(HWND hwndCtl, int cItems, int* lpItems)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETSELITEMS, (WPARAM)(int)(cItems), (LPARAM)(int *)(lpItems)));	-	-	-	-
+ListBox_GetText	macro	win32	windowsx.h	vendor	int ListBox_GetText(HWND hwndCtl, int index, LPTSTR lpszBuffer)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETTEXT, (WPARAM)(int)(index), (LPARAM)(LPCTSTR)(lpszBuffer)));	-	-	-	-
+ListBox_GetTextLen	macro	win32	windowsx.h	vendor	int ListBox_GetTextLen(HWND hwndCtl, int index)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETTEXTLEN, (WPARAM)(int)(index), 0L));	-	-	-	-
+ListBox_GetTopIndex	macro	win32	windowsx.h	vendor	int ListBox_GetTopIndex(HWND hwndCtl)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_GETTOPINDEX, 0L, 0L));	-	-	-	-
+ListBox_InsertItemData	macro	win32	windowsx.h	vendor	int ListBox_InsertItemData(HWND hwndCtl, int index, LPARAM data)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_INSERTSTRING, (WPARAM)(int)(index), (LPARAM)(data)));	-	-	-	-
+ListBox_InsertString	macro	win32	windowsx.h	vendor	int ListBox_InsertString(HWND hwndCtl, int index, LPCTSTR lpsz)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_INSERTSTRING, (WPARAM)(int)(index), (LPARAM)(LPCTSTR)(lpsz)));	-	-	-	-
+ListBox_ResetContent	macro	win32	windowsx.h	vendor	BOOL ListBox_ResetContent(HWND hwndCtl)	return ((BOOL)(DWORD)SendMessageA((hwndCtl), LB_RESETCONTENT, 0L, 0L));	-	-	-	-
+ListBox_SelItemRange	macro	win32	windowsx.h	vendor	int ListBox_SelItemRange(HWND hwndCtl, BOOL fSelect, int first, int last)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_SELITEMRANGE, (WPARAM)(BOOL)(fSelect), (LPARAM)((LONG)(((WORD)((first))) | ((DWORD)((WORD)((last)))) << 16))));	-	-	-	-
+ListBox_SelectItemData	macro	win32	windowsx.h	vendor	int ListBox_SelectItemData(HWND hwndCtl, int indexStart, LPARAM data)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_SELECTSTRING, (WPARAM)(int)(indexStart), (LPARAM)(data)));	-	-	-	-
+ListBox_SelectString	macro	win32	windowsx.h	vendor	int ListBox_SelectString(HWND hwndCtl, int indexStart, LPCTSTR lpszFind)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_SELECTSTRING, (WPARAM)(int)(indexStart), (LPARAM)(LPCTSTR)(lpszFind)));	-	-	-	-
+ListBox_SetCaretIndex	macro	win32	windowsx.h	vendor	int ListBox_SetCaretIndex(HWND hwndCtl, int index)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_SETCARETINDEX, (WPARAM)(int)(index), 0L));	-	-	-	-
+ListBox_SetColumnWidth	macro	win32	windowsx.h	vendor	void ListBox_SetColumnWidth(HWND hwndCtl, int cxColumn)	((void)SendMessageA((hwndCtl), LB_SETCOLUMNWIDTH, (WPARAM)(int)(cxColumn), 0L));	-	-	-	-
+ListBox_SetCurSel	macro	win32	windowsx.h	vendor	int ListBox_SetCurSel(HWND hwndCtl, int index)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_SETCURSEL, (WPARAM)(int)(index), 0L));	-	-	-	-
+ListBox_SetHorizontalExtent	macro	win32	windowsx.h	vendor	void ListBox_SetHorizontalExtent(HWND hwndCtl, int cxExtent)	((void)SendMessageA((hwndCtl), LB_SETHORIZONTALEXTENT, (WPARAM)(int)(cxExtent), 0L));	-	-	-	-
+ListBox_SetItemData	macro	win32	windowsx.h	vendor	int ListBox_SetItemData(HWND hwndCtl, int index, LPARAM data)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_SETITEMDATA, (WPARAM)(int)(index), (LPARAM)(data)));	-	-	-	-
+ListBox_SetItemHeight	macro	win32	windowsx.h	vendor	int ListBox_SetItemHeight(HWND hwndCtl, int index, int cy)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_SETITEMHEIGHT, (WPARAM)(int)(index), (LPARAM)((LONG)(((WORD)((cy))) | ((DWORD)((WORD)(0))) << 16))));	-	-	-	-
+ListBox_SetSel	macro	win32	windowsx.h	vendor	int ListBox_SetSel(HWND hwndCtl, BOOL fSelect, int index)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_SETSEL, (WPARAM)(BOOL)(fSelect), (LPARAM)(index)));	-	-	-	-
+ListBox_SetTabStops	macro	win32	windowsx.h	vendor	BOOL ListBox_SetTabStops(HWND hwndCtl, int cTabs, int* lpTabs)	return ((BOOL)(DWORD)SendMessageA((hwndCtl), LB_SETTABSTOPS, (WPARAM)(int)(cTabs), (LPARAM)(int *)(lpTabs)));	-	-	-	-
+ListBox_SetTopIndex	macro	win32	windowsx.h	vendor	int ListBox_SetTopIndex(HWND hwndCtl, int indexTop)	return ((int)(DWORD)SendMessageA((hwndCtl), LB_SETTOPINDEX, (WPARAM)(int)(indexTop), 0L));	-	-	-	-
+LocalDiscard	macro	win32	winbase.h	vendor	HLOCAL LocalDiscard(HLOCAL h)	return LocalReAlloc( (h), 0, LMEM_MOVEABLE );	-	-	-	-
+MAKEFOURCC	macro	win32	mmsystem.h	vendor	DWORD MAKEFOURCC(char ch0, char ch1, char ch2, char ch3)	return ((DWORD)(BYTE)(ch0) | ((DWORD)(BYTE)(ch1) << 8) | ((DWORD)(BYTE)(ch2) << 16) | ((DWORD)(BYTE)(ch3) << 24 ));	-	-	-	-
+MAKEINTATOM	macro	win32	winbase.h	vendor	LPTSTR MAKEINTATOM(int i)	return (LPTSTR)((DWORD)((WORD)(i)));	-	-	-	-
+MAKEINTRESOURCE	macro	win32	winuser.h	vendor	LPSTR MAKEINTRESOURCE(int i)	return (LPSTR)((DWORD)((WORD)(i)));	-	-	-	-
+MAKELANGID	macro	win32	winnt.h	vendor	WORD MAKELANGID(WORD p, WORD s)	return ((((WORD )(s)) << 10) | (WORD )(p));	-	-	-	-
+MAKELCID	macro	win32	winnt.h	vendor	DWORD MAKELCID(WORD lgid, WORD srtid)	return ((DWORD)((((DWORD)((WORD )(srtid))) << 16) | ((DWORD)((WORD )(lgid)))));	-	-	-	-
+MAKELONG	macro	win32	windef.h	vendor	LONG MAKELONG(WORD a, WORD b)	return ((LONG)(((WORD)(a)) | ((DWORD)((WORD)(b))) << 16));	-	-	-	-
+MAKELONG	macro	win32	windef.h	vendor	LONG MAKELONG(WORD a, WORD b)	return a + (b << 16);	-	-	-	another form of MAKELONG, by hand
+MAKELPARAM	macro	win32	winuser.h	vendor	LPARAM MAKELPARAM(WORD l, WORD h)	return (LPARAM)((LONG)(((WORD)(l)) | ((DWORD)((WORD)(h))) << 16));	-	-	-	-
+MAKELRESULT	macro	win32	winuser.h	vendor	LRESULT MAKELRESULT(WORD l, WORD h)	return (LRESULT)((LONG)(((WORD)(l)) | ((DWORD)((WORD)(h))) << 16));	-	-	-	-
+MAKEPOINTS	macro	win32	wingdi.h	vendor	POINTS MAKEPOINTS(DWORD& l)	return (*((POINTS *)&(l)));	-	-	-	-
+MAKEROP4	macro	win32	wingdi.h	vendor	DWORD MAKEROP4(DWORD fore, DWORD back)	return (DWORD)((((back) << 8) & 0xFF000000) | (fore));	-	-	-	-
+MAKESORTLCID	macro	win32	winnt.h	vendor	DWORD MAKESORTLCID(WORD lgid, WORD srtid, WORD ver)	return ((DWORD)((((DWORD)((((DWORD)((WORD )(srtid))) << 16) | ((DWORD)((WORD )(lgid)))))) | (((DWORD)((WORD )(ver))) << 20)));	-	-	-	-
+MAKEWORD	macro	win32	windef.h	vendor	WORD MAKEWORD(BYTE a, BYTE b)	return ((WORD)(((BYTE)(a)) | ((WORD)((BYTE)(b))) << 8));	-	-	-	-
+MAKEWPARAM	macro	win32	winuser.h	vendor	WPARAM MAKEWPARAM(WORD l, WORD h)	return (WPARAM)((LONG)(((WORD)(l)) | ((DWORD)((WORD)(h))) << 16));	-	-	-	-
+MAKE_HRESULT	macro	win32	winerror.h	vendor	HRESULT MAKE_HRESULT(unsigned long sev, unsigned long fac, unsigned long code)	return ((HRESULT) (((unsigned long)(sev)<<31) | ((unsigned long)(fac)<<16) | ((unsigned long)(code))) );	-	-	-	-
+MAKE_SCODE	macro	win32	winerror.h	vendor	SCODE MAKE_SCODE(unsigned long sev, unsigned long fac, unsigned long code)	return ((SCODE) (((unsigned long)(sev)<<31) | ((unsigned long)(fac)<<16) | ((unsigned long)(code))) );	-	-	-	-
+MCI_HMS_HOUR	macro	win32	mmsystem.h	vendor	BYTE MCI_HMS_HOUR(DWORD hms)	return ((BYTE)(hms));	-	-	-	-
+MCI_HMS_MINUTE	macro	win32	mmsystem.h	vendor	BYTE MCI_HMS_MINUTE(DWORD hms)	return ((BYTE)(((WORD)(hms)) >> 8));	-	-	-	-
+MCI_HMS_SECOND	macro	win32	mmsystem.h	vendor	BYTE MCI_HMS_SECOND(DWORD hms)	return ((BYTE)((hms)>>16));	-	-	-	-
+MCI_MAKE_HMS	macro	win32	mmsystem.h	vendor	DWORD MCI_MAKE_HMS(BYTE h, BYTE m, BYTE s)	return ((DWORD)(((BYTE)(h) | ((WORD)(m)<<8)) | (((DWORD)(BYTE)(s))<<16)));	-	-	-	-
+MCI_MAKE_MSF	macro	win32	mmsystem.h	vendor	DWORD MCI_MAKE_MSF(BYTE m, BYTE s, BYTE f)	return ((DWORD)(((BYTE)(m) | ((WORD)(s)<<8)) | (((DWORD)(BYTE)(f))<<16)));	-	-	-	-
+MCI_MAKE_TMSF	macro	win32	mmsystem.h	vendor	DWORD MCI_MAKE_TMSF(BYTE t, BYTE m, BYTE s, BYTE f)	return ((DWORD)(((BYTE)(t) | ((WORD)(m)<<8)) | (((DWORD)(BYTE)(s) | ((WORD)(f)<<8))<<16)));	-	-	-	-
+MCI_MSF_FRAME	macro	win32	mmsystem.h	vendor	BYTE MCI_MSF_FRAME(DWORD msf)	return ((BYTE)((msf)>>16));	-	-	-	-
+MCI_MSF_MINUTE	macro	win32	mmsystem.h	vendor	BYTE MCI_MSF_MINUTE(DWORD msf)	return ((BYTE)(msf));	-	-	-	-
+MCI_MSF_SECOND	macro	win32	mmsystem.h	vendor	BYTE MCI_MSF_SECOND(DWORD msf)	return ((BYTE)(((WORD)(msf)) >> 8));	-	-	-	-
+MCI_TMSF_FRAME	macro	win32	mmsystem.h	vendor	BYTE MCI_TMSF_FRAME(DWORD tmsf)	return ((BYTE)((tmsf)>>24));	-	-	-	-
+MCI_TMSF_MINUTE	macro	win32	mmsystem.h	vendor	BYTE MCI_TMSF_MINUTE(DWORD tmsf)	return ((BYTE)(((WORD)(tmsf)) >> 8));	-	-	-	-
+MCI_TMSF_SECOND	macro	win32	mmsystem.h	vendor	BYTE MCI_TMSF_SECOND(DWORD tmsf)	return ((BYTE)((tmsf)>>16));	-	-	-	-
+MCI_TMSF_TRACK	macro	win32	mmsystem.h	vendor	BYTE MCI_TMSF_TRACK(DWORD tmsf)	return ((BYTE)(tmsf));	-	-	-	-
+MEVT_EVENTPARM	macro	win32	mmsystem.h	vendor	DWORD MEVT_EVENTPARM(DWORD x)	return ((DWORD)((x)&0x00FFFFFFL));	-	-	-	-
+MEVT_EVENTTYPE	macro	win32	mmsystem.h	vendor	BYTE MEVT_EVENTTYPE(DWORD x)	return ((BYTE)(((x)>>24)&0xFF));	-	-	-	-
+MapWindowRect	macro	win32	windowsx.h	vendor	LRESULT MapWindowRect(HWND hwndFrom, HWND hwndTo, RECT* lprc)	return MapWindowPoints((hwndFrom), (hwndTo), (POINT *)(lprc), 2);	-	-	-	-
+OLESTR	macro	win32	wtypes.h	vendor	void OLESTR(str)	-	-	-	-	no function can stand for it: L##str
+PALETTEINDEX	macro	win32	wingdi.h	vendor	COLORREF PALETTEINDEX(int i)	return ((COLORREF)(0x01000000 | (DWORD)(WORD)(i)));	-	-	-	-
+PALETTERGB	macro	win32	wingdi.h	vendor	COLORREF PALETTERGB(BYTE r, BYTE g, BYTE b)	return (0x02000000 | ((COLORREF)(((BYTE)(r)|((WORD)((BYTE)(g))<<8))|(((DWORD)(BYTE)(b))<<16))));	-	-	-	-
+POINTSTOPOINT	macro	win32	winuser.h	vendor	void POINTSTOPOINT(POINT& pt, POINTS& pts)	{ (pt).x = (LONG)(SHORT)((WORD)(*(LONG*)&pts)); (pt).y = (LONG)(SHORT)((WORD)(((DWORD)(*(LONG*)&pts) >> 16) & 0xFFFF)); }	-	-	-	-
+POINTTOPOINTS	macro	win32	winuser.h	vendor	LONG POINTTOPOINTS(POINT const& pt)	return (((LONG)(((WORD)((short)((pt).x))) | ((DWORD)((WORD)((short)((pt).y)))) << 16)));	-	-	-	-
+PRIMARYLANGID	macro	win32	winnt.h	vendor	WORD PRIMARYLANGID(WORD lgid)	return ((WORD )(lgid) & 0x3ff);	-	-	-	-
+PROPSETHDR_OSVER_KIND	macro	win32	objidl.h	vendor	WORD PROPSETHDR_OSVER_KIND(DWORD dwOSVer)	return ((WORD)(((DWORD)((dwOSVer)) >> 16) & 0xFFFF));	-	-	-	-
+PROPSETHDR_OSVER_MAJOR	macro	win32	objidl.h	vendor	BYTE PROPSETHDR_OSVER_MAJOR(DWORD dwOSVer)	return ((BYTE)(((WORD)((dwOSVer)))));	-	-	-	-
+PROPSETHDR_OSVER_MINOR	macro	win32	objidl.h	vendor	BYTE PROPSETHDR_OSVER_MINOR(DWORD dwOSVer)	return ((BYTE)(((WORD)(((WORD)((dwOSVer)))) >> 8) & 0xFF));	-	-	-	-
+RGB	macro	win32	wingdi.h	vendor	COLORREF RGB(BYTE r, BYTE g, BYTE b)	return ((COLORREF)(((BYTE)(r)|((WORD)((BYTE)(g))<<8))|(((DWORD)(BYTE)(b))<<16)));	-	-	-	-
+RtlEqualMemory	macro	win32	winnt.h	vendor	int RtlEqualMemory(void const* Destination, void const* Source, unsigned int Length)	return (!memcmp((Destination),(Source),(Length)));	-	-	-	-
+RtlFillMemory	macro	win32	winnt.h	vendor	void RtlFillMemory(void* Destination, unsigned int Length, int Fill)	memset((Destination),(Fill),(Length));	-	-	-	-
+RtlZeroMemory	macro	win32	winnt.h	vendor	void RtlZeroMemory(void* Destination, unsigned int Length)	memset((Destination),0,(Length));	-	-	-	-
+SCODE_CODE	macro	win32	winerror.h	vendor	long SCODE_CODE(SCODE sc)	return ((sc) & 0xFFFF);	-	-	-	-
+SCODE_FACILITY	macro	win32	winerror.h	vendor	long SCODE_FACILITY(SCODE sc)	return (((sc) >> 16) & 0x1fff);	-	-	-	-
+SCODE_SEVERITY	macro	win32	winerror.h	vendor	long SCODE_SEVERITY(SCODE sc)	return (((sc) >> 31) & 0x1);	-	-	-	-
+SORTIDFROMLCID	macro	win32	winnt.h	vendor	WORD SORTIDFROMLCID(DWORD lcid)	return ((WORD )((((DWORD)(lcid)) >> 16) & 0xf));	-	-	-	-
+SORTVERSIONFROMLCID	macro	win32	winnt.h	vendor	WORD SORTVERSIONFROMLCID(DWORD lcid)	return ((WORD )((((DWORD)(lcid)) >> 20) & 0xf));	-	-	-	-
+SUBLANGID	macro	win32	winnt.h	vendor	WORD SUBLANGID(WORD lgid)	return ((WORD )(lgid) >> 10);	-	-	-	-
+SUCCEEDED	macro	win32	winerror.h	vendor	bool SUCCEEDED(HRESULT Status)	return ((HRESULT)(Status) >= 0);	-	-	-	-
+ScrollBar_Enable	macro	win32	windowsx.h	vendor	int ScrollBar_Enable(HWND hwndCtl, UINT flags)	return EnableScrollBar((hwndCtl), SB_CTL, (flags));	-	-	-	-
+ScrollBar_GetPos	macro	win32	windowsx.h	vendor	int ScrollBar_GetPos(HWND hwndCtl)	return GetScrollPos((hwndCtl), SB_CTL);	-	-	-	-
+ScrollBar_GetRange	macro	win32	windowsx.h	vendor	BOOL ScrollBar_GetRange(HWND hwndCtl, int* lpposMin, int* lpposMax)	return GetScrollRange((hwndCtl), SB_CTL, (lpposMin), (lpposMax));	-	-	-	-
+ScrollBar_SetPos	macro	win32	windowsx.h	vendor	int ScrollBar_SetPos(HWND hwndCtl, int pos, BOOL fRedraw)	return SetScrollPos((hwndCtl), SB_CTL, (pos), (fRedraw));	-	-	-	-
+ScrollBar_SetRange	macro	win32	windowsx.h	vendor	BOOL ScrollBar_SetRange(HWND hwndCtl, int posMin, int posMax, BOOL fRedraw)	return SetScrollRange((hwndCtl), SB_CTL, (posMin), (posMax), (fRedraw));	-	-	-	-
+ScrollBar_Show	macro	win32	windowsx.h	vendor	BOOL ScrollBar_Show(HWND hwndCtl, BOOL fShow)	return ShowWindow((hwndCtl), (fShow) ? SW_SHOWNORMAL : SW_HIDE);	-	-	-	-
+SetDlgMsgResult	macro	win32	windowsx.h	vendor	BOOL SetDlgMsgResult(HWND hwnd, UINT msg, LRESULT result)	return (( (msg) == WM_CTLCOLORMSGBOX || (msg) == WM_CTLCOLOREDIT || (msg) == WM_CTLCOLORLISTBOX || (msg) == WM_CTLCOLORBTN || (msg) == WM_CTLCOLORDLG || (msg) == WM_CTLCOLORSCROLLBAR || (msg) == WM_CTLCOLORSTATIC || (msg) == WM_COMPAREITEM || (msg) == WM_VKEYTOITEM || (msg) == WM_CHARTOITEM || (msg) == WM_QUERYDRAGICON || (msg) == WM_INITDIALOG ) ? (BOOL)(result) : (SetWindowLongA((hwnd), DWL_MSGRESULT, (LPARAM)(LRESULT)(result)), TRUE));	-	-	-	-
+SetWindowFont	macro	win32	windowsx.h	vendor	void SetWindowFont(HWND hwnd, HFONT hfont, BOOL fRedraw)	(void)(SNDMSG)(((hwnd)), WM_SETFONT, (WPARAM)(HFONT)((hfont)), (LPARAM)(BOOL)((fRedraw)));	-	-	-	-
+SetWindowRedraw	macro	win32	windowsx.h	vendor	void SetWindowRedraw(HWND hwnd, BOOL fRedraw)	((void)SendMessageA(hwnd, WM_SETREDRAW, (WPARAM)(BOOL)(fRedraw), 0L));	-	-	-	-
+Static_GetIcon	macro	win32	windowsx.h	vendor	HICON Static_GetIcon(HWND hwndCtl, HICON hIcon)	return ((HICON)(UINT)(DWORD)SendMessageA((hwndCtl), STM_GETICON, 0L, 0L));	-	-	-	-
+Static_SetIcon	macro	win32	windowsx.h	vendor	HICON Static_SetIcon(HWND hwndCtl, HICON hIcon)	return ((HICON)(UINT)(DWORD)SendMessageA((hwndCtl), STM_SETICON, (WPARAM)(HICON)(hIcon), 0L));	-	-	-	-
+SubclassDialog	macro	win32	windowsx.h	vendor	DLGPROC SubclassDialog(HWND hwndDlg, WNDPROC lpfn)	return ((DLGPROC)SetWindowLongA(hwndDlg, DWL_DLGPROC, (LPARAM)(DLGPROC)(lpfn)));	-	-	-	-
+SubclassWindow	macro	win32	windowsx.h	vendor	WNDPROC SubclassWindow(HWND hwnd, WNDPROC lpfn)	return ((WNDPROC)SetWindowLongA((hwnd), GWL_WNDPROC, (LPARAM)(WNDPROC)(lpfn)));	-	-	-	-
+SubtractRgn	macro	win32	windowsx.h	vendor	int SubtractRgn(HRGN hrgnResult, HRGN hrgnA, HRGN hrgnB)	return CombineRgn(hrgnResult, hrgnA, hrgnB, RGN_DIFF);	-	-	-	-
+UInt32x32To64	macro	win32	winnt.h	vendor	ULONGLONG UInt32x32To64(DWORD a, DWORD b)	return (ULONGLONG)((ULONGLONG)(DWORD)(a) * (DWORD)(b));	-	-	-	-
+ULISet32	macro	win32	objbase.h	vendor	void ULISet32(ULARGE_INTEGER& li, unsigned long v)	((li).HighPart = 0, (li).LowPart = (v));	-	-	-	-
+UnionRgn	macro	win32	windowsx.h	vendor	int UnionRgn(HRGN hrgnResult, HRGN hrgnA, HRGN hrgnB)	return CombineRgn(hrgnResult, hrgnA, hrgnB, RGN_OR);	-	-	-	-
+UnlockResource	macro	win32	winbase.h	vendor	int UnlockResource(HGLOBAL hResData)	return ((hResData), 0);	-	-	-	-
+XorRgn	macro	win32	windowsx.h	vendor	int XorRgn(HRGN hrgnResult, HRGN hrgnA, HRGN hrgnB)	return CombineRgn(hrgnResult, hrgnA, hrgnB, RGN_XOR);	-	-	-	-
+ZeroMemory	macro	win32	winbase.h	vendor	void ZeroMemory(T& destination, unsigned int length)	memset(&destination, 0, sizeof(destination));	-	-	-	as it is used for a structure; another form of RtlZeroMemory
+max	macro	win32	windef.h	vendor	T max(T a, T b)	return (((a) > (b)) ? (a) : (b));	-	-	-	-
+min	macro	win32	windef.h	vendor	T min(T a, T b)	return (((a) < (b)) ? (a) : (b));	-	-	-	-
+mmioFOURCC	macro	win32	mmsystem.h	vendor	DWORD mmioFOURCC(char ch0, char ch1, char ch2, char ch3)	return ((DWORD)(BYTE)(ch0) | ((DWORD)(BYTE)(ch1) << 8) | ((DWORD)(BYTE)(ch2) << 16) | ((DWORD)(BYTE)(ch3) << 24 ));	-	-	-	-
+operator!=	inline	win32	objbase.h	vendor	BOOL operator!=(const GUID& guidOne, const GUID& guidOther)	return !(guidOne == guidOther);	-	-	-	-
+operator==	inline	win32	objbase.h	vendor	BOOL operator==(const GUID& guidOne, const GUID& guidOther)	-	-	-	-	-
+sndAlias	macro	win32	mmsystem.h	vendor	DWORD sndAlias(char ch0, char ch1)	return (SND_ALIAS_START + (DWORD)(BYTE)(ch0) | ((DWORD)(BYTE)(ch1) << 8));	-	-	-	-

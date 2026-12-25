@@ -152,7 +152,7 @@ void t_network_setup::t_player_panel::initialize_frame_names()
 {
 	if (!g_frame_names_ready)
 	{
-		g_color_frames.resize(k_player_color_count + 1);
+		g_color_frames.resize(k_player_color_count);
 		g_color_frames[k_player_red] = "Red";
 		g_color_frames[k_player_blue] = "Blue";
 		g_color_frames[k_player_green] = "Green";
@@ -439,7 +439,7 @@ void t_network_setup::t_player_panel::set_name(std::string name)
 VA(0x006eab20, 0x3e)
 void t_network_setup::t_player_panel::set_color(t_player_color color)
 {
-	if (color < k_player_color_count + 1)
+	if (color < k_player_color_count)
 	{
 		initialize_frame_names();
 		m_color = color;

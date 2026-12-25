@@ -23,7 +23,6 @@
 #include "va.h"
 
 extern t_external_string const k_hotkey_buy;
-extern t_button_cache const    k_learn_button;
 
 static int const k_price = 2000;
 
@@ -74,7 +73,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 
 	layer = materials->find("gold");
 	rect = m_bitmaps->find("gold_icon")->get_rect() + origin;
-	position = rect.top_left() + origin;
+	position = rect.top_left() + origin; // the origin is in rect already
 	position.x += abs(rect.width() / 2 - layer->get_width() / 2);
 	window = new t_bitmap_layer_window(layer, position, background, true);
 

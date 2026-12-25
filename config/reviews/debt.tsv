@@ -51,3 +51,10 @@ true or false as number	src/game/school_of_magic.cpp	*are_dead == true*	The game
 true or false as number	src/game/sorted_clip_list.cpp	*== true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/war_institute.cpp	*are_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
 bare block	src/game/help_balloon.cpp	{	The balloon gives the bitmap of the surface back there, before the text draws itself.
+declared in a source	src/game/basic_dialog.cpp	k_text_day	With the header of its owner the thunks of the object leave the order of the executable, so the original did not include it there.
+declared in a source	src/game/dialog_altar.cpp	hero_can_learn_more_skill	With the header of its owner the thunks of the object leave the order of the executable, so the original did not include it there.
+declared in a source	src/game/basic_dialog.cpp	k_text_movement	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
+declared in a source	src/game/dialog_combat_options.cpp	k_text_*	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
+declared in a source	src/game/spellbook_window.cpp	k_arrow_button_bitmaps	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
+declared in a source	src/game/adv_medicine_wagon.cpp	k_text_and	keyword_replacer has it, but adventure_frame has another text of that name and includes keyword_replacer.h.
+true or false as number	include/game/image_sequence.h	*(g_disable_* == true*	The game compares with 1 there, and with the plain condition the code of simple_adv_object_image and stationary_combat_object would be another.

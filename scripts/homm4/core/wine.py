@@ -9,13 +9,17 @@ Rules, each paid for in homm3-decomp:
 - every program runs in UTC: LINK's time() converts through the server's zone;
 - under load Wine sometimes loses a run without a word: success without the
   file, or failure without text. Only such a run is repeated;
+- LINK sorts with the qsort of its C runtime, so it runs on Microsoft's MSVCRT.DLL (`native`);
+  the compilers keep Wine's own;
 - no window, no sound: the machine is somebody's desktop.
 """
 from __future__ import annotations
 
 import fcntl
+import filecmp
 import os
 import re
+import shutil
 import signal
 import subprocess
 import tempfile
@@ -26,6 +30,8 @@ from pathlib import Path
 from homm4.core.project import ROOT, SPEC, find_ci, includes, toolchain
 
 PREFIX = ROOT / "build/wineprefix"
+#: The C runtime of the 32-bit programs in the prefix.
+RUNTIME = PREFIX / "drive_c/windows/syswow64/msvcrt.dll"
 SILENT = {
     "DISPLAY": "",
     "WAYLAND_DISPLAY": "",
@@ -88,9 +94,25 @@ def boot() -> None:
             _once(["wine", "cmd", "/c", "exit"], ROOT, environment(), 120)
 
 
+def install_runtime() -> dict[str, str]:
+    """Put Microsoft's MSVCRT.DLL into the prefix; the environment in which a program loads it. All others load Wine's own.
+    The file is replaced and never written: `homm4 worktree` links it between the checkouts."""
+    name, = SPEC["toolchain"]["linker_runtime"]["files"]
+    native = Path(os.environ["HOMM4_TOOLCHAINS"]) / name
+    if not filecmp.cmp(native, RUNTIME, shallow=False):
+        server("-k")                # it opens the file when it starts
+        new = RUNTIME.with_name(".msvcrt.new")
+        shutil.copyfile(native, new)
+        new.replace(RUNTIME)
+    # `b` is for the 64-bit program that starts ours.
+    return {"WINEDLLOVERRIDES": SILENT["WINEDLLOVERRIDES"] + ";msvcrt=n,b"}
+
+
 def run(program: list[str], *, cwd: Path, outputs: list[Path] = (), clock: int | None = None,
-        limit: float = 300, **extra: str) -> tuple[int, str]:
+        limit: float = 300, native: bool = False, **extra: str) -> tuple[int, str]:
     """Run `wine PROGRAM`; its exit code and text. Success means every output exists."""
+    if native:
+        extra |= install_runtime()
     boot()
     for _attempt in range(3):
         code, text = _once(["wine", *program], cwd, environment(clock, **extra), limit)

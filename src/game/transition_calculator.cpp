@@ -358,16 +358,16 @@ struct t_terrain_transition_traits : public t_terrain_transition_traits_base
 
 	static t_full_terrain_type get_evaluation_type(int evaluation_num)
 	{
-		static std::vector<t_full_terrain_type> const& types = get_terrain_evaluation_type_vector();
+		static std::vector<t_full_terrain_type> const& k_type_vector = get_terrain_evaluation_type_vector();
 
-		assert(evaluation_num >= 0 && evaluation_num < types.size());
-		return types[evaluation_num];
+		assert(evaluation_num >= 0 && evaluation_num < k_type_vector.size());
+		return k_type_vector[evaluation_num];
 	}
 	static int get_evaluation_type_count()
 	{
-		static std::vector<t_full_terrain_type> const& types = get_terrain_evaluation_type_vector();
+		static std::vector<t_full_terrain_type> const& k_type_vector = get_terrain_evaluation_type_vector();
 
-		return types.size();
+		return k_type_vector.size();
 	}
 	static t_full_terrain_type get_type(t_abstract_tile const* tile)
 	{
@@ -514,10 +514,10 @@ inline int get_edge_priority(t_road_type type)
 	return k_road_type_count - 1 - type;
 }
 
-inline int get_edge_priority(t_tile_visibility type)
+inline int get_edge_priority(t_tile_visibility visibility)
 {
-	assert(type >= 0 && type < k_tile_visibility_count);
-	return type;
+	assert(visibility >= 0 && visibility < k_tile_visibility_count);
+	return visibility;
 }
 
 VA(0x008c2320, 0x16)
@@ -532,10 +532,10 @@ inline int get_diagonal_priority(t_road_type type)
 	return type;
 }
 
-inline int get_diagonal_priority(t_tile_visibility type)
+inline int get_diagonal_priority(t_tile_visibility visibility)
 {
-	assert(type >= 0 && type < k_tile_visibility_count);
-	return k_tile_visibility_count - 1 - type;
+	assert(visibility >= 0 && visibility < k_tile_visibility_count);
+	return k_tile_visibility_count - 1 - visibility;
 }
 
 // The sets of masks in a group differ only in the shape of the edge.

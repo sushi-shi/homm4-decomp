@@ -35,7 +35,7 @@ namespace draw_terrain_details
 		DATA(0x0097d224)
 		static bool const k_is_overlapped[k_terrain_count] = {
 			true,  true,  true,  true,  true, true, true, true, true, true, true, true,
-			false, false, false, true,  true, true, false
+			false, false, false, true,  true, true, true
 		};
 
 		assert(terrain >= 0 && terrain < k_terrain_count);

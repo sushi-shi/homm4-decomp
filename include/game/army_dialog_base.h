@@ -53,7 +53,7 @@ public:
 	virtual void close_dialog();
 	virtual bool menu_click(int command);
 	virtual void restore(t_drag_artifact_source* window);
-	virtual void unknown_c();
+	virtual void on_armies_changed();
 	virtual void update_artifacts();
 	void         update_statistics();
 
@@ -200,6 +200,8 @@ class t_army_dialog_town : public t_army_dialog_base
 public:
 	t_army_dialog_town(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, t_creature_array* selected,
 	                   t_town* town, int slot);
+
+	virtual void on_towns_changed();
 
 protected:
 	virtual void get_artifact_pile_position(t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile);

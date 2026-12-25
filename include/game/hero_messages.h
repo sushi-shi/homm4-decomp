@@ -1,5 +1,6 @@
 // What a player hears about a hero that has learned something. A player at another computer gets it as a message.
-// The names are ours.
+//
+// Evidence: the names are ours.
 #ifndef HERO_MESSAGES_H
 #define HERO_MESSAGES_H
 

@@ -24,7 +24,6 @@
 
 static int const k_ring_row_height = 72;
 
-extern t_bitmap_group_cache k_stat_icons_82;
 
 t_bitmap_group_cache k_mana_vortex_bitmaps("dialog.mana_vortex");
 
@@ -127,7 +126,7 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 	int                      best_slot;
 	int                      best_gain = std::numeric_limits<int>::min();
 
-	for (int i = 0; i < 7; i++)
+	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = (*army)[i].get_hero();
 

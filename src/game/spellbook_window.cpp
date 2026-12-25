@@ -331,10 +331,8 @@ void t_spellbook_window::close_click(t_button* button)
 // Folded with t_dialog_choose_lord::close_dialog.
 void t_spellbook_window::close_dialog()
 {
-	if (!is_open())
-		return;
-	m_modal_result = 0;
-	close(true);
+	if (is_open())
+		close_click(0);
 }
 
 VA(0x0086ac40, 0x2a)
@@ -879,7 +877,9 @@ void t_spellbook_window::school_click(t_button* button, t_town_type school)
 {
 	if (!button->is_pressed())
 		return;
-	add_spells(t_school_tester(school));
+	t_school_tester tester(school);
+
+	add_spells(tester);
 	set_spell_type(k_town_keyword[school]);
 }
 

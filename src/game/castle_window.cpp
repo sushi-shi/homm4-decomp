@@ -152,7 +152,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		text_name = format_string("text_%s", g_material_keywords[i]);
+		text_name = format_string("text_%s", k_material_keyword[i]);
 		rect = m_bitmaps->find(text_name)->get_rect();
 		m_material_texts[i] = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 		m_material_texts[i]->set_justification(k_justify_center);
@@ -389,7 +389,7 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 		if (cost == 0)
 			continue;
 
-		t_bitmap_layer* layer = m_material_icons->find(g_material_keywords[material]);
+		t_bitmap_layer* layer = m_material_icons->find(k_material_keyword[material]);
 
 		window.m_cost_icons[count]->set_bitmap(layer, false);
 		window.m_cost_texts[count]->set_text(format_string("%i", cost));

@@ -108,15 +108,20 @@ def tokens(path: Path) -> Tokens:
     return Tokens(path)
 
 
+@cache
+def places() -> dict[str, Path]:
+    """The project's files by the name that the compiler gives them."""
+    return {wine.drive(path).lower(): path for folder in (ROOT / "src/game", ROOT / "include", ROOT / "vendor")
+            for path in folder.rglob("*") if path.is_file()}
+
+
 def functions(object_: coff.Coff) -> list[tuple[coff.Symbol, Path | None, int]]:
     """(symbol, project file or None, line of the opening brace) of each function."""
-    places = {wine.drive(path).lower(): path for folder in (ROOT / "src/game", ROOT / "include", ROOT / "vendor")
-              for path in folder.rglob("*") if path.is_file()}
     file, waiting, found = None, None, []
     for symbol in object_.symbols:
         if symbol.storage == coff.FILE:
             name = symbol.aux.rstrip(b"\0").decode("latin-1")
-            file = places.get(name.lower())
+            file = places().get(name.lower())
         elif symbol.type == coff.FUNCTION_TYPE and symbol.section > 0:
             waiting = symbol
         elif symbol.name == ".bf" and waiting is not None:

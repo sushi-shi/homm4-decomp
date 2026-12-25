@@ -40,6 +40,8 @@ public:
 double get_cancel_value(t_battlefield& battlefield, t_combat_creature const& creature, t_spell_list const& spells);
 double get_damage_spell_weight(t_combat_creature const& caster, t_combat_creature const& target, t_spell spell);
 
+// How much the computer cares for its own creatures: at least 0.2, more the stronger the enemy is. Above three times the
+// friendly value it is 0, not 3, and the computer casts nothing on its own side.
 inline double get_friendly_weighing_factor(double friendly_value, double enemy_value)
 {
 	if (friendly_value == 0.0)

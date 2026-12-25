@@ -19,7 +19,7 @@ t_adventure_event_mover::t_adventure_event_mover()
 }
 
 VA(0x0049ab40, 0x263)
-t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path const& path, bool unknown,
+t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path const& path, bool only_today,
                                                  t_adv_map_point start)
 	: t_adventure_event_base(k_adventure_event_mover)
 {
@@ -34,7 +34,7 @@ t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path 
 		m_direction = army->get_direction();
 		m_last_direction = m_path[m_path.size() - 1].direction;
 	}
-	m_unknown_34 = unknown;
+	m_only_today = only_today;
 }
 
 VA(0x0049ade0, 0x28)
@@ -50,11 +50,10 @@ void t_adventure_event_mover::execute_event(t_adventure_map* map, t_saved_game_h
 	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 	t_army*             army = dynamic_cast<t_army*>(object);
 
-	if (army != 0)
-	{
-		army->set_path(m_path);
-		m_mover = new t_replay_mover(map->get_map_window(), army, m_path, m_unknown_34);
-	}
+	if (army == 0)
+		return;
+	army->set_path(m_path);
+	m_mover = new t_replay_mover(map->get_map_window(), army, m_path, m_only_today);
 }
 
 VA(0x0049aee0, 0x3b)
@@ -63,8 +62,9 @@ void t_adventure_event_mover::undo_event(t_adventure_map* map, t_saved_game_head
 	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 	t_army*             army = dynamic_cast<t_army*>(object);
 
-	if (army != 0)
-		army->teleport(m_start);
+	if (army == 0)
+		return;
+	army->teleport(m_start);
 }
 
 void t_adventure_event_mover::preprocess_path(t_adventure_path const& path, t_level_map_point_2d position)

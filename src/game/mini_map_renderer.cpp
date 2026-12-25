@@ -13,6 +13,8 @@
 
 #include "mini_map_renderer.h"
 
+#include <assert.h>
+
 #include <algorithm>
 #include <map>
 
@@ -194,9 +196,9 @@ namespace
 		build_color_table();
 	}
 
-	t_pixel_24 const (&get_player_color_source_table())[k_player_color_count + 1]
+	t_pixel_24 const (&get_player_color_source_table())[k_player_color_count]
 	{
-		static t_pixel_24 const color_table[k_player_color_count + 1] =
+		static t_pixel_24 const color_table[k_player_color_count] =
 		{
 			t_pixel_24(0xe6, 0x3c, 0x3c),
 			t_pixel_24(0x16, 0x33, 0xe0),
@@ -214,17 +216,17 @@ namespace
 	class t_player_color_table_maintainer : public t_pixel_mask_viewer
 	{
 	public:
-		t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count + 1]);
+		t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count]);
 
 	private:
 		void         build_color_table();
 		virtual void on_pixel_masks_changed();
 
-		unsigned short (&m_color_table)[k_player_color_count + 1];
+		unsigned short (&m_color_table)[k_player_color_count];
 	};
 
 	VA(0x0079f560, 0x193)
-	t_player_color_table_maintainer::t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count + 1])
+	t_player_color_table_maintainer::t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count])
 		: m_color_table(color_table)
 	{
 		build_color_table();
@@ -232,10 +234,10 @@ namespace
 
 	void t_player_color_table_maintainer::build_color_table()
 	{
-		static t_pixel_24 const (&source_table)[k_player_color_count + 1] = get_player_color_source_table();
+		static t_pixel_24 const (&source_table)[k_player_color_count] = get_player_color_source_table();
 		t_player_color color;
 
-		for (color = k_player_red; color < k_player_color_count + 1; enum_incr(color))
+		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
 			m_color_table[color] = convert_to_16_bit(source_table[color]);
 	}
 
@@ -245,8 +247,11 @@ namespace
 		build_color_table();
 	}
 
-	inline unsigned short get_terrain_color(t_terrain_type terrain, int subtype)
+	inline unsigned short get_terrain_color(t_terrain_type type, int subtype)
 	{
+		assert(type >= 0 && type < k_terrain_count);
+		assert(subtype >= 0 && subtype < get_terrain_subtype_count(type));
+
 		static unsigned short water_colors[2];
 		static unsigned short grass_colors[2];
 		static unsigned short rough_colors[2];
@@ -292,13 +297,15 @@ namespace
 		};
 		static t_terrain_color_table_maintainer const k_maintainer(terrain_color_table);
 
-		return terrain_color_table[terrain][subtype];
+		return terrain_color_table[type][subtype];
 	}
 
 	inline unsigned short get_player_color(t_player_color color)
 	{
+		assert(color >= 0 && color < k_player_color_count);
+
 		DATA(0x00ad3dc0)
-		static unsigned short player_color_table[k_player_color_count + 1];
+		static unsigned short player_color_table[k_player_color_count];
 		static t_player_color_table_maintainer const k_maintainer(player_color_table);
 
 		return player_color_table[color];

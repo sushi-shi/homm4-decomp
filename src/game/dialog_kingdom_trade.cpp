@@ -58,7 +58,7 @@ static t_button* create_kingdom_trade_material_button(t_screen_point& point, t_w
 	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
 	t_screen_point               origin(0, 0);
 	t_button*                    button = new t_button(point, parent);
-	t_bitmap_layer*              layer = icons->find(g_material_keywords[material]);
+	t_bitmap_layer*              layer = icons->find(k_material_keyword[material]);
 	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button, true);
 
 	set_help(window, help, keyword);
@@ -110,10 +110,10 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		name = format_string("%s_icon", g_material_keywords[i]);
+		name = format_string("%s_icon", k_material_keyword[i]);
 		rect = m_bitmaps->find(name)->get_rect();
 		m_material_buttons[i] =
-			create_kingdom_trade_material_button(rect.top_left(), background, i, g_material_keywords[i], help);
+			create_kingdom_trade_material_button(rect.top_left(), background, i, k_material_keyword[i], help);
 		m_material_buttons[i]->set_click_handler(
 			add_2nd_argument(bound_handler(*this, &t_dialog_kingdom_trade::material_clicked), i));
 		m_material_positions.push_back(rect.top_left() - icon_offset);
@@ -194,7 +194,7 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		text_name = format_string("%s_text", g_material_keywords[i]);
+		text_name = format_string("%s_text", k_material_keyword[i]);
 		rect = m_bitmaps->find(text_name)->get_rect();
 		m_material_texts[i] = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 		m_material_texts[i]->set_justification(k_justify_center);
@@ -227,7 +227,7 @@ void t_dialog_kingdom_trade::show_material_amount()
 	m_scrollbar->set_limits(0, m_maximum);
 	m_amount_text->set_text(format_string("%d", m_amount));
 
-	t_bitmap_layer* layer = icons->find(g_material_keywords[m_material]);
+	t_bitmap_layer* layer = icons->find(k_material_keyword[m_material]);
 
 	m_give_icon->set_bitmap(layer, true);
 }
@@ -284,7 +284,7 @@ void t_dialog_kingdom_trade::max_clicked(t_button* button)
 }
 
 VA(0x006bebc0, 0x13)
-void t_dialog_kingdom_trade::unknown_10()
+void t_dialog_kingdom_trade::on_materials_changed()
 {
 	if (is_open())
 		show_material_amount();

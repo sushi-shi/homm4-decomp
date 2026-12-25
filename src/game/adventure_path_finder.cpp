@@ -66,7 +66,7 @@ namespace
 		put<int>(stream, data.enemy_direction);
 		put<int>(stream, data.visible_enemy_direction);
 		put(stream, data.previous);
-		put(stream, data.unknown_30);
+		put(stream, data.state);
 		put(stream, data.barrier);
 		put(stream, data.danger);
 		put(stream, data.value);
@@ -81,7 +81,7 @@ namespace
 		put<unsigned int>(stream, data.visible_enemy_distance);
 		put(stream, data.adjusted_move_cost);
 		put(stream, data.move_cost);
-		put(stream, data.unknown_2c);
+		put(stream, data.movement_left);
 		put<unsigned int>(stream, data.step_count);
 		return true;
 	}
@@ -94,7 +94,7 @@ namespace
 		data.enemy_direction = (t_direction)get<int>(stream);
 		data.visible_enemy_direction = (t_direction)get<int>(stream);
 		data.previous = get<t_adv_map_point>(stream);
-		data.unknown_30 = get<t_army_path_state>(stream);
+		data.state = get<t_army_path_state>(stream);
 		data.barrier = get<float>(stream);
 		data.danger = get<float>(stream);
 		data.value = get<float>(stream);
@@ -110,7 +110,7 @@ namespace
 		data.visible_enemy_distance = get<unsigned int>(stream);
 		data.adjusted_move_cost = get<unsigned int>(stream);
 		data.move_cost = get<unsigned int>(stream);
-		data.unknown_2c = get<unsigned int>(stream);
+		data.movement_left = get<unsigned int>(stream);
 		data.step_count = get<unsigned int>(stream);
 		return true;
 	}
@@ -249,8 +249,8 @@ void t_adventure_path_finder::initialize()
 	point.previous.column = -1;
 	point.previous.level = -1;
 	point.move_cost = 0;
-	point.unknown_30 = at_sea ? k_army_path_state_2 : k_army_path_state_0;
-	point.unknown_2c = movement[at_sea];
+	point.state = at_sea ? k_army_path_state_2 : k_army_path_state_0;
+	point.movement_left = movement[at_sea];
 	point.adjusted_move_cost = 0;
 	point.enemy = 0;
 	point.danger = 0;
@@ -372,7 +372,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 {
 	static t_map_point_2d const* offsets = get_direction_offsets();
 
-	if (step.from.unknown_30 == k_army_path_state_2)
+	if (step.from.state == k_army_path_state_2)
 	{
 		if (m_map->is_land(step.to))
 		{
@@ -393,7 +393,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 			if (m_path_type != k_path_search_0 && m_path_type != k_path_search_1 && m_path_type != k_path_search_9
 			    && m_path_type != k_path_search_8 && m_path_type != k_path_search_6 && m_path_type != k_path_search_12
 			    && m_path_type != k_path_search_13)
-				step.to.unknown_30 = k_army_path_state_0;
+				step.to.state = k_army_path_state_0;
 			return true;
 		}
 		// A ship does not go between two cells of land.
@@ -429,7 +429,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 		{
 			if (m_path_type != k_path_search_0 && m_path_type != k_path_search_1 && m_path_type != k_path_search_12
 			    && m_path_type != k_path_search_13)
-				step.to.unknown_30 = k_army_path_state_2;
+				step.to.state = k_army_path_state_2;
 			return true;
 		}
 	}
@@ -448,7 +448,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 
 		step.to.barrier = ai.get_ship_construction_barrier();
 	}
-	step.to.unknown_30 = k_army_path_state_2;
+	step.to.state = k_army_path_state_2;
 	return true;
 }
 
@@ -472,22 +472,22 @@ bool t_adventure_path_finder::check_danger(t_path_step& step) const
 
 	step.to.is_dangerous = danger > 0;
 	if (step.from.is_dangerous == false && step.to.is_dangerous == true)
-		step.to.unknown_2c = m_max_movement[step.to.unknown_30 == k_army_path_state_2];
+		step.to.movement_left = m_max_movement[step.to.state == k_army_path_state_2];
 	if (check_trigger(step) != 0)
 		step.to.danger += step.trigger->ai_activation_value_drop(*m_army);
-	if (step.to.move_cost >= step.from.unknown_2c)
+	if (step.to.move_cost >= step.from.movement_left)
 	{
-		if (step.to.is_dangerous && (step.trigger == 0 || step.from.unknown_30 != step.to.unknown_30))
+		if (step.to.is_dangerous && (step.trigger == 0 || step.from.state != step.to.state))
 			step.to.danger += danger;
-		step.to.unknown_2c = m_max_movement[step.to.unknown_30 == k_army_path_state_2];
+		step.to.movement_left = m_max_movement[step.to.state == k_army_path_state_2];
 	}
 	else
 	{
-		step.to.unknown_2c = step.from.unknown_2c - step.to.move_cost;
-		if (step.from.unknown_2c <= 400 && step.to.is_dangerous)
+		step.to.movement_left = step.from.movement_left - step.to.move_cost;
+		if (step.from.movement_left <= 400 && step.to.is_dangerous)
 		{
 			step.to.danger += danger;
-			step.to.unknown_2c = m_max_movement[step.to.unknown_30 == k_army_path_state_2];
+			step.to.movement_left = m_max_movement[step.to.state == k_army_path_state_2];
 		}
 	}
 	step.to.adjusted_move_cost += k_barrier_weight * step.to.barrier;
@@ -559,7 +559,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		assert(step.from.adjusted_move_cost == data.adjusted_move_cost);
 		step.from = t_adventure_path_point(step.from, data);
 		if (!is_simple && m_path_type != k_path_search_12 && m_path_type != k_path_search_13)
-			at_sea = step.from.unknown_30 == k_army_path_state_2;
+			at_sea = step.from.state == k_army_path_state_2;
 		if (at_sea == (step.from.on_bridge || m_map->is_land(step.from)))
 			continue;
 
@@ -598,7 +598,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			step.to.is_dangerous = false;
 			step.to.barrier = 0;
 			step.to.adjusted_move_cost = 0;
-			step.to.unknown_30 = step.from.unknown_30;
+			step.to.state = step.from.state;
 			if (!check_water(step))
 				continue;
 			if (step.to.on_bridge)
@@ -618,17 +618,17 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			}
 			if (step.direction & 1)
 				step.to.move_cost += step.to.move_cost / 2;
-			if (step.to.unknown_30 != step.from.unknown_30)
-				step.to.move_cost = step.from.unknown_2c;
+			if (step.to.state != step.from.state)
+				step.to.move_cost = step.from.movement_left;
 			if (m_path_type == k_path_search_7)
 			{
 				if (!check_danger(step))
 					continue;
 			}
-			else if (step.to.move_cost >= step.from.unknown_2c)
-				step.to.unknown_2c = m_max_movement[step.to.unknown_30 == k_army_path_state_2];
+			else if (step.to.move_cost >= step.from.movement_left)
+				step.to.movement_left = m_max_movement[step.to.state == k_army_path_state_2];
 			else
-				step.to.unknown_2c = step.from.unknown_2c - step.to.move_cost;
+				step.to.movement_left = step.from.movement_left - step.to.move_cost;
 			step.to.adjusted_move_cost += step.to.move_cost;
 			step.to.adjusted_move_cost += step.from.adjusted_move_cost;
 			step.to.is_reached = true;
@@ -789,7 +789,7 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 	step.to = t_adventure_path_point(place, point);
 	step.from = point;
 	if (state == k_army_path_state_4)
-		state = point.unknown_30;
+		state = point.state;
 	else if (state == k_army_path_state_5)
 		state = m_map->is_ocean(place) ? k_army_path_state_2 : k_army_path_state_0;
 
@@ -802,15 +802,15 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 	step.to.was_visited = true;
 	step.to.previous = point;
 	step.to.direction = get_direction(get_angle(place - point));
-	step.to.unknown_30 = state;
+	step.to.state = state;
 	step.to.step_count = point.step_count + 1;
 	step.direction = step.to.direction;
 	step.trigger_is_known = true;
 	step.trigger = 0;
-	if (move_cost >= point.unknown_2c)
-		step.to.unknown_2c = m_army->get_max_movement(state == k_army_path_state_2);
+	if (move_cost >= point.movement_left)
+		step.to.movement_left = m_army->get_max_movement(state == k_army_path_state_2);
 	else
-		step.to.unknown_2c = point.unknown_2c - move_cost;
+		step.to.movement_left = point.movement_left - move_cost;
 	if (m_path_type == k_path_search_7)
 	{
 		t_creature_array* enemy = find_enemy(*m_map, *this, step.to, *m_army, 0);
@@ -931,8 +931,8 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 			point.danger = old_point.danger;
 			point.previous = old_point.previous;
 			point.move_cost = old_point.move_cost;
-			point.unknown_2c = old_point.unknown_2c;
-			point.unknown_30 = old_point.unknown_30;
+			point.movement_left = old_point.unknown_2c;
+			point.state = old_point.unknown_30;
 			point.value = old_point.value;
 			point.step_count = 0;
 			push_back(point);

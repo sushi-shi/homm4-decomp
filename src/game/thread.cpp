@@ -13,7 +13,7 @@ struct t_thread::t_data
 };
 
 VA(0x0088ad80, 0xc)
-unsigned long __stdcall thread_function(void* argument)
+DWORD WINAPI thread_function(void* argument)
 {
 	t_thread* thread = static_cast<t_thread*>(argument);
 

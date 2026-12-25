@@ -239,9 +239,8 @@ VA(0x0046c550, 0x235)
 std::string t_adv_shrine::get_balloon_help() const
 {
 	std::string text = get_text("name");
-	int         player = get_map()->get_local_player_number();
 
-	if (m_visited[player])
+	if (m_visited[get_map()->get_local_player_number()])
 		text = get_text("name_visited");
 	return replace_text(text);
 }
@@ -257,8 +256,9 @@ void t_adv_shrine::initialize(t_adventure_map& map)
 VA(0x0046c7d0, 0x47e)
 void t_adv_shrine::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
-	std::string text;
-	int         player = get_map()->get_local_player_number();
+	std::string      text;
+	t_adventure_map* map = get_map();
+	int              player = map->get_local_player_number();
 
 	if (get_information_level() >= k_mastery_basic)
 		m_visited[player] = true;
@@ -295,17 +295,15 @@ VA(0x0046cc50, 0x134)
 float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	float value = 0;
-	int   player = get_player_number(army);
-	int   i;
-
-	if (m_visited[player])
+	if (m_visited[get_player_number(army)])
 	{
-		// Retail bug: this sum is lost, so the computer sees no value in a shrine whose spell it knows.
+		// Retail bug: this sum is lost, so a computer player sees no value in a shrine that it has visited, even if a hero
+		// could still learn the spell there.
 		float value = 0;
 
-		for (i = 0; i < t_creature_array::k_size; i++)
+		for (int i = 0; i < t_creature_array::k_size; i++)
 		{
-			t_hero const* hero = army[i].get_hero();
+			t_hero const* hero = army[i].get_const_hero();
 
 			if (hero != 0 && !hero->in_spellbook(m_spell))
 				value += ai_value_of_spell(hero, m_spell, &army, false);
@@ -313,12 +311,13 @@ float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 	}
 	else
 	{
-		for (i = 0; i < t_creature_array::k_size; i++)
+		for (int i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_hero const* hero = army[i].get_const_hero();
 
-			if (hero != 0)
-				value += ai_value_of_generic_spell(hero, &army, get_alignment(), get_spell_level());
+			if (hero == 0)
+				continue;
+			value += ai_value_of_generic_spell(hero, &army, get_alignment(), get_spell_level());
 		}
 	}
 	return value;

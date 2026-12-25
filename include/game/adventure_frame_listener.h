@@ -22,13 +22,13 @@ public:
 	{
 	}
 	virtual void on_frame_closed();
-	virtual void unknown_c()
+	virtual void on_armies_changed()
 	{
 	}
-	virtual void unknown_10()
+	virtual void on_materials_changed()
 	{
 	}
-	virtual void unknown_14()
+	virtual void on_towns_changed()
 	{
 	}
 

@@ -51,8 +51,8 @@ void t_combat_ai_ranged_area_action::perform_action()
 	for (iter = points.begin(); iter != points.end(); iter++)
 	{
 		count++;
-		if (battlefield.get_random((*iter).row ^ (*iter).column, battlefield.get_acting_creature()->get_creature_id(),
-		                           k_combat_random_ai_point) % count == 0)
+		if (battlefield.get_random()(count, (*iter).column ^ (*iter).row,
+		                             battlefield.get_acting_creature()->get_creature_id(), k_combat_random_ai_point) == 0)
 			point = *iter;
 	}
 	battlefield.begin_ranged_attack(point);

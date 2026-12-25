@@ -75,8 +75,8 @@ public:
 	void                  update_nobility_display();
 
 	virtual void close_dialog();
-	virtual void unknown_10(); // the materials have changed
-	virtual void unknown_14(); // the towns have changed
+	virtual void on_materials_changed(); // the materials have changed
+	virtual void on_towns_changed();     // the towns have changed
 
 protected:
 	enum

@@ -128,6 +128,7 @@ t_adventure_object_cache_manager::t_adventure_object_cache_manager()
 VA(0x004fbdd0, 0x120)
 t_adventure_object_cache_manager::~t_adventure_object_cache_manager()
 {
+	unsigned int count = m_caches.size(); // Dead in retail (never read)
 }
 
 VA(0x004fbef0, 0xad)

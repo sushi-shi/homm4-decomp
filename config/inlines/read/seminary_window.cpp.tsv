@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 copy_heroes(t_creature_array &, t_creature_array &)	ec71d3143e78	form of 2002
-t_seminary_window::buy_clicked(t_button *)	a98076ca2103	equal to 2002 but for where learn_skill gets the player; exact since choose_skill has its unused local
+t_seminary_window::buy_clicked(t_button *)	a98076ca2103	compiled without the question can_act, the last argument of ok_dialog and with a bool as the last parameter of learn_skill: equal
 t_seminary_window::choose_skill(t_button *, int)	99605a410ac6	equal to 2002 in size and calls with the unused local in front
 t_seminary_window::close_clicked(t_button *)	b59a9b1054ba	size and calls equal to 2002
 t_seminary_window::close_dialog()	7387517a31b8	is_open() and close_clicked(0); not in 2002

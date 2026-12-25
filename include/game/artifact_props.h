@@ -123,37 +123,18 @@ namespace t_artifact_prop
 		int         m_bonus_3;
 	};
 
-	class t_movement : public t_artifact_effect
+	// Five kinds have a function that makes one of them. Nothing in the game calls these functions.
+	//
+	// Evidence: the instances of t_effect for these five kinds come in front of all others, in the
+	// order of the classes in this header, in artifact_effect and default_artifacts, in the game
+	// and in the debug build. So the header constructs them. That it does so in such functions,
+	// and their names, is chosen, not proven.
+	inline t_artifact_effect* create_aligned_bonus(
+		t_town_type alignment, int amount, int bonus_2, int bonus_3, t_artifact_target target)
 	{
-	public:
-		t_movement()
-		{
-		}
-
-		virtual bool accept(t_artifact_effect_visitor& visitor);
-		virtual bool read(std::streambuf& stream);
-		virtual bool write(std::streambuf& stream) const;
-
-		bool affects_land() const
-		{
-			return m_land;
-		}
-		bool affects_sea() const
-		{
-			return m_sea;
-		}
-
-	protected:
-		void init(int amount, bool land, bool sea)
-		{
-			m_amount = amount;
-			m_land = land;
-			m_sea = sea;
-		}
-
-		bool m_land;
-		bool m_sea;
-	};
+		return new t_effect<t_aligned_bonus_base, k_artifact_effect_aligned_bonus>(
+			alignment, amount, bonus_2, bonus_3, target);
+	}
 
 	// The kinds of attacks that an effect changes.
 	class t_attack
@@ -322,6 +303,43 @@ namespace t_artifact_prop
 		t_material_array m_bonus;
 	};
 
+	class t_movement : public t_artifact_effect
+	{
+	public:
+		t_movement()
+		{
+		}
+
+		virtual bool accept(t_artifact_effect_visitor& visitor);
+		virtual bool read(std::streambuf& stream);
+		virtual bool write(std::streambuf& stream) const;
+
+		bool affects_land() const
+		{
+			return m_land;
+		}
+		bool affects_sea() const
+		{
+			return m_sea;
+		}
+
+	protected:
+		void init(int amount, bool land, bool sea)
+		{
+			m_amount = amount;
+			m_land = land;
+			m_sea = sea;
+		}
+
+		bool m_land;
+		bool m_sea;
+	};
+
+	inline t_artifact_effect* create_movement(int amount, bool land, bool sea)
+	{
+		return new t_effect<t_movement, k_artifact_effect_movement>(amount, land, sea);
+	}
+
 	class t_single_spell : public t_artifact_effect
 	{
 	public:
@@ -373,6 +391,33 @@ namespace t_artifact_prop
 		t_skill_type m_skill;
 	};
 
+	inline t_artifact_effect* create_skill(t_skill_type skill, int amount)
+	{
+		return new t_effect<t_skill_effect, k_artifact_effect_skill>(skill, amount);
+	}
+
+	// Each hit also casts the spell. The amount is the chance.
+	class t_spell_with_attack_base : public t_single_spell, public t_attack
+	{
+	public:
+		virtual bool accept(t_artifact_effect_visitor& visitor);
+		virtual bool read(std::streambuf& stream);
+		virtual bool write(std::streambuf& stream) const;
+
+		void init(t_spell spell, bool melee, bool ranged, int amount)
+		{
+			t_single_spell::init(spell, k_artifact_target_owner, amount);
+			m_melee = melee;
+			m_ranged = ranged;
+		}
+	};
+
+	inline t_artifact_effect* create_spell_with_attack(t_spell spell, bool melee, bool ranged, int amount)
+	{
+		return new t_effect<t_spell_with_attack_base, k_artifact_effect_spell_with_attack>(
+			spell, melee, ranged, amount);
+	}
+
 	// Spell points of its own for one spell. The amount is how often it can be cast
 	// when the artifact is full.
 	class t_spell_charges_base : public t_single_spell
@@ -416,6 +461,40 @@ namespace t_artifact_prop
 	protected:
 		int m_spell_points;
 		int m_points_per_round; // 0: nothing comes back during the combat
+	};
+
+	inline t_artifact_effect* create_spell_charges(t_spell spell, int charges, int points_per_round)
+	{
+		return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, points_per_round);
+	}
+
+	// Effects that a hero has only while wearing all the artifacts of a set. Complete is
+	// the first with such sets.
+	class t_combined_effect : public t_artifact_effect
+	{
+	public:
+		std::vector<t_artifact_type> const& get_artifacts() const
+		{
+			return m_artifacts;
+		}
+		int get_set() const
+		{
+			return m_set;
+		}
+
+		// What the hero gets from the effects of the set.
+		bool accept_effects(t_artifact_effect_visitor& visitor);
+
+		virtual bool accept(t_artifact_effect_visitor& visitor);
+		virtual bool read(std::streambuf& stream);
+		virtual bool write(std::streambuf& stream) const;
+
+		void init(int set, std::vector<t_artifact_type> artifacts, t_artifact_effect_list effects);
+
+	protected:
+		std::vector<t_artifact_type> m_artifacts;
+		t_artifact_effect_list       m_effects;
+		int                          m_set;
 	};
 
 	class t_spell_list_effect : public t_artifact_effect
@@ -467,50 +546,6 @@ namespace t_artifact_prop
 		int m_percentage;
 	};
 
-	// Each hit also casts the spell. The amount is the chance.
-	class t_spell_with_attack_base : public t_single_spell, public t_attack
-	{
-	public:
-		virtual bool accept(t_artifact_effect_visitor& visitor);
-		virtual bool read(std::streambuf& stream);
-		virtual bool write(std::streambuf& stream) const;
-
-		void init(t_spell spell, bool melee, bool ranged, int amount)
-		{
-			t_single_spell::init(spell, k_artifact_target_owner, amount);
-			m_melee = melee;
-			m_ranged = ranged;
-		}
-	};
-
-	// Effects that a hero has only while wearing all the artifacts of a set. Complete is
-	// the first with such sets.
-	class t_combined_effect : public t_artifact_effect
-	{
-	public:
-		std::vector<t_artifact_type> const& get_artifacts() const
-		{
-			return m_artifacts;
-		}
-		int get_set() const
-		{
-			return m_set;
-		}
-
-		// What the hero gets from the effects of the set.
-		bool accept_effects(t_artifact_effect_visitor& visitor);
-
-		virtual bool accept(t_artifact_effect_visitor& visitor);
-		virtual bool read(std::streambuf& stream);
-		virtual bool write(std::streambuf& stream) const;
-
-		void init(int set, std::vector<t_artifact_type> artifacts, t_artifact_effect_list effects);
-
-	protected:
-		std::vector<t_artifact_type> m_artifacts;
-		t_artifact_effect_list       m_effects;
-		int                          m_set;
-	};
 }
 
 #endif

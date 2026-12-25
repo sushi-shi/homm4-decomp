@@ -1,3 +1,4 @@
+// printf into a std::string. A text ends after 1,023 characters.
 #ifndef FORMAT_STRING_H
 #define FORMAT_STRING_H
 

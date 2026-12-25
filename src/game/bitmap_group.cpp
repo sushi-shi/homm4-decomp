@@ -219,7 +219,7 @@ t_bitmap_group::iterator t_bitmap_group::find_iterator(std::string const& name)
 	return end();
 }
 
-// Folded with the one above.
+// Dead in retail (never called).
 t_bitmap_group::const_iterator t_bitmap_group::find_iterator(std::string const& name) const
 {
 	const_iterator ptr = binary_find(begin(), size(), name.c_str(), t_find_operator());

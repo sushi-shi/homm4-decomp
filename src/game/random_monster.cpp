@@ -108,10 +108,10 @@ bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_han
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 3 && get<char>(stream))
+	if (version >= 3 && get<signed char>(stream))
 	{
-		m_patrol_type = static_cast<t_patrol_type>(get<char>(stream) + 1);
-		m_patrol_radius = get<char>(stream);
+		m_patrol_type = static_cast<t_patrol_type>(get<signed char>(stream) + 1);
+		m_patrol_radius = get<signed char>(stream);
 	}
 	else
 		m_patrol_type = k_patrol_guard;
@@ -128,10 +128,10 @@ bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_han
 		m_linkage_data.reset();
 	if (version >= 4)
 	{
-		m_minimum_strength = get<int>(stream);
+		m_minimum_strength = get<unsigned long>(stream);
 		if (m_minimum_strength < 0)
 			return false;
-		m_maximum_strength = get<int>(stream);
+		m_maximum_strength = get<unsigned long>(stream);
 		if (m_maximum_strength < m_minimum_strength || (m_minimum_strength > 0) != (m_maximum_strength > 0))
 			return false;
 	}

@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_split_creatures_dialog::get_amount() const	cf131c2fbc1c	read beside 2002, nothing lost
-t_split_creatures_dialog::set_can_be_interrupted(bool)	b98e65aa3b14	read beside 2002, nothing lost
+t_split_creatures_dialog::set_can_be_interrupted(bool)	b98e65aa3b14	Complete's own: a plain setter for what the windows of an army hand on; 2002 has no function with it

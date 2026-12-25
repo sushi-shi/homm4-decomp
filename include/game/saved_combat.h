@@ -29,14 +29,6 @@ public:
 		return m_battlefield;
 	}
 	t_combat_context* get_context() const;
-	t_combat_escape_data const& get_escape_data() const
-	{
-		return m_escape_data;
-	}
-	int get_seed() const
-	{
-		return m_seed;
-	}
 	t_battlefield_terrain_map* get_terrain_map();
 	bool is_remote() const
 	{
@@ -48,7 +40,7 @@ public:
 
 private:
 	t_counted_ptr<t_battlefield>             m_battlefield;
-	int                                      m_seed; // of the random numbers
+	long                                     m_seed; // of the random numbers
 	t_counted_ptr<t_combat_context>          m_context;
 	bool                                     m_is_remote; // the adventure map of the combat is at another computer
 	t_combat_escape_data                     m_escape_data;

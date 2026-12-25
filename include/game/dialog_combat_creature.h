@@ -49,6 +49,7 @@ protected:
 	void create_stats_text(t_combat_creature const* creature);
 	// The name is that of the layer that gives the place of the text. The font has the height of
 	// the layer if `height` is 0.
+	void create_text(char const* name, std::string const& text, t_justification justification);
 	void create_text_window(char const* name, std::string const& text, int height, t_justification justification,
 	                        std::string const& help);
 	void show_blessed_spells(t_scrollbar* scrollbar, int row);

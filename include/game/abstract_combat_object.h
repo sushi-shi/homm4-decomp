@@ -6,12 +6,13 @@
 #ifndef ABSTRACT_COMBAT_OBJECT_H
 #define ABSTRACT_COMBAT_OBJECT_H
 
-#include <list>
 #include <streambuf>
 
 #include "battlefield_size.h"
+#include "combat_object_list.h"
 #include "combat_saveable_object.h"
 #include "counted_ptr.h"
+#include "handler.h"
 #include "map_point_3d.h"
 #include "screen_point.h"
 #include "screen_rect.h"
@@ -22,7 +23,6 @@ class t_combat_action_message;
 class t_combat_footprint;
 class t_combat_object_fader;
 class t_compound_object;
-class t_handler;
 struct t_map_rect_2d;
 
 template <class t_pixel>
@@ -72,8 +72,6 @@ class t_abstract_combat_object : public t_combat_saveable_object, public t_comba
 public:
 	static unsigned short get_version();
 
-	typedef std::list<t_counted_ptr<t_abstract_combat_object> > t_list;
-
 	t_abstract_combat_object(t_battlefield* battlefield);
 
 	virtual bool                 blocks_movement() const;
@@ -120,7 +118,7 @@ public:
 	{
 		return m_alpha;
 	}
-	t_list::iterator get_list_position()
+	t_combat_object_list::iterator get_list_position()
 	{
 		return m_list_position;
 	}
@@ -153,7 +151,7 @@ public:
 		return m_is_on_draw_list;
 	}
 	void move(t_battlefield& battlefield, t_map_point_3d const& position);
-	void set_list_position(t_list::iterator position)
+	void set_list_position(t_combat_object_list::iterator position)
 	{
 		m_list_position = position;
 	}
@@ -184,7 +182,7 @@ protected:
 private:
 	int                                  m_alpha; // 0 to 15
 	t_counted_ptr<t_combat_object_fader> m_fader;
-	t_list::iterator                     m_list_position; // among the objects of the battlefield; 0 while it is not there
+	t_combat_object_list::iterator       m_list_position; // among the objects of the battlefield; 0 while it is not there
 	int                                  m_maximum_alpha; // 15, goes into a saved game behind the alpha
 	bool                                 m_is_on_draw_list;
 	t_screen_point                       m_screen_position;

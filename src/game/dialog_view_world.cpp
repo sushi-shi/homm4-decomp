@@ -853,6 +853,7 @@ namespace
 		m_renderer->resize(rect.size());
 	}
 
+	// Dead in retail (never called).
 	int t_mini_map_pane::get_view_level() const
 	{
 		return m_renderer->get_view_level();

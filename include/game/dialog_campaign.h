@@ -7,7 +7,6 @@
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "difficulty.h"
-#include "sound.h"
 #include "window.h"
 
 #include <string>
@@ -18,6 +17,7 @@ class t_button;
 class t_campaign_file_header;
 class t_external_string;
 class t_multi_scenario_campaign_file_header;
+class t_playing_sound;
 class t_scrolling_text_window;
 class t_text_window;
 class t_toggle_button;
@@ -55,6 +55,7 @@ protected:
 	void           create_text();
 	t_screen_point find_location(std::string const& name) const;
 	void           guard_clicked(t_button* button);
+	void           init_voice_over();
 	void           initialize();
 	void           pause_clicked(t_button* button);
 	void           play_voice_over_sound();

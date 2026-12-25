@@ -10,6 +10,11 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "sound.h"
+// Nothing here names a t_sound_cache.
+//
+// Evidence: in the debug build t_abstract_cache<t_sound> is complete before
+// t_counted_ptr<t_playing_sound>, which t_managed_sound has.
+#include "sound_cache.h"
 
 class t_adventure_map;
 class t_adventure_object;

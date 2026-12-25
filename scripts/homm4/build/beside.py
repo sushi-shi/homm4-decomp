@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
+from homm4.build import vendor
 from homm4.compile import cc
 from homm4.core import coff, tables, tsv
 
@@ -163,6 +164,7 @@ class Beside:
         while self.settle():
             for start, size in self.regions():
                 self.vote(self.compare(start, self.known[start], size)[1])
+                self.vote(self.same_addresses(start, self.known[start], size))
         best: dict[int, int] = {}                       # of two addresses there with one place here, the one with more fields has it
         for rva, here in self.known.items():
             if here not in best or self.votes[rva][here] > self.votes[best[here]][here]:
@@ -228,6 +230,8 @@ class Beside:
             ends = [self.theirs.section_at(rva).end - rva, self.ours.section_at(here).end - here]
             if after is not None:
                 ends.append(after - rva)
+            if rva < (edge := (there := self.theirs.section_at(rva)).rva + there.stored):
+                ends.append(edge - rva)                                 # .bss begins there, which no figure counts
             if (at := bisect_right(self.labels, here)) < len(self.labels):
                 ends.append(self.labels[at] - here)
             if self.theirs.in_text(rva) and (at := bisect_right(self.starts, rva)) < len(self.starts):
@@ -276,6 +280,15 @@ class Beside:
             else:
                 equal += sum(a[at + n] == b[at + n] for n in range(4))
         return equal, fields
+
+    def same_addresses(self, rva: int, here: int, size: int) -> Fields:
+        """Equal numbers that may be addresses, in data that no object of ours explains: they lead on, but `data` does not judge them."""
+        if self.theirs.in_text(rva) or self.mine.fields(here, size) is not None:
+            return []
+        a, b = self.theirs.read(rva, size & ~3), self.ours.read(here, size & ~3)
+        numbers = (one - self.theirs.base for (one,), (other,) in zip(struct.iter_unpack("<I", a), struct.iter_unpack("<I", b))
+                   if one == other)
+        return [(number, number) for number in numbers if 0x1000 <= number < min(self.theirs.end, self.ours.end)]
 
     def has_place(self, rva: int) -> bool:
         return rva in self.known or rva in self.place
@@ -347,9 +360,13 @@ class Beside:
         return Piece(rva, here, size, bool(whole and not equal), own, by_verdict[EQUAL], by_verdict[UNKNOWN], doubts, wrong)
 
     def measure(self) -> dict[str, list[int]]:
-        """section -> its bytes in the file, by verdict"""
-        result = {section.name: [section.stored, 0, 0] for section in self.theirs.sections}
+        """section -> its bytes in the file, by verdict, without those that are cut out of the original"""
+        cut = vendor.cut_out()
+        result = {section.name: [section.stored - sum(end - start for start, end in cut[section.name]), 0, 0]
+                  for section in self.theirs.sections}
         for piece in self.pieces():
+            if any(start <= piece.rva < end for ranges in cut.values() for start, end in ranges):
+                continue
             row = result[self.theirs.section_at(piece.rva).name]
             row[EQUAL] += piece.equal
             row[UNKNOWN] += piece.unknown

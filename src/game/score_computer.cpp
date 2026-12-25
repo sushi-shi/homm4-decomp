@@ -230,7 +230,7 @@ static void tally_player_armies(t_player& player, t_final_scores& scores, t_map_
 // game. The debug build has 6 bytes more there, one value that is stored and read again: the
 // count in a variable (the points in one, or the product as a long, give the same). With the
 // compiler of the Chinese edition one product, time_score * percent, still has its operands the
-// other way round (99.71 %).
+// other way round.
 VA(0x0081ad30, 0x5b7)
 void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scores)
 {

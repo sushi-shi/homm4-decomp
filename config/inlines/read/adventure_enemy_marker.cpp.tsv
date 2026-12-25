@@ -7,7 +7,7 @@ name	hash	note
 -::t_visible_enemy_data_view::compare_point(const t_adventure_path_data &, const t_adventure_path_data &) const	1c5a911fb9e3	equal to 2002
 -::t_visible_enemy_data_view::set_point(t_adventure_path_data &, const t_adventure_path_data &) const	8871e9a35718	equal to 2002
 t_adv_path_map::clear()	a29c5afc6b11	equal to 2002
-t_adv_path_map::get_sector(const t_adv_map_point &, bool) const	33efc7f17c28	-1 (a register), all calls equal
+t_adv_path_map::get_sector(const t_adv_map_point &, bool) const	33efc7f17c28	-1 (a register), all calls equal; compiled: the 17 calls agree, left one byte, another register
 t_adv_path_map::t_adv_path_map(int, int)	bb5582ab4d3d	equal to 2002
 t_adv_path_sector::t_adv_path_sector()	a8b4e6ce34ed	equal to 2002
 t_adventure_enemy_marker::find_blocked_directions(const t_adventure_path_point &, const t_creature_array &, bool, t_adv_map_point *, bool *, bool *)	baf7ed900ed7	compiled with get_direction_offset(direction) for the table and with points[direction] = new_point a second time in front of the question for the ramp: all calls at their distances but for one byte, a register; the table is Complete's, and Complete stores the point once
@@ -16,4 +16,4 @@ t_adventure_enemy_marker::mark_enemies(const t_adv_map_point &, int, int)	4e1110
 t_adventure_enemy_marker::mark_enemy(const t_army *, const t_adventure_path_finder_enemy_data_view &, t_skill_mastery)	3a58de9af98b	open function; 2002 has one call more and another frame, not found
 t_adventure_enemy_marker::set_army(t_creature_array *)	28b69a96b0a8	equal to 2002
 t_adventure_enemy_marker::set_path_type(t_path_search_type)	3accd3261f4c	equal to 2002
-t_adventure_enemy_marker::t_adventure_enemy_marker(t_adventure_map &)	82d9eea03bb8	2002 has a member with a constructor at the start of the class; Complete's object proves that it is gone
+t_adventure_enemy_marker::t_adventure_enemy_marker(t_adventure_map &)	82d9eea03bb8	2002 has a member with a constructor at the start of the class; Complete's object proves that it is gone; compiled so: equal

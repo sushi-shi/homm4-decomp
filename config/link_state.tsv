@@ -4,10 +4,11 @@
 # size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss.
 # beside  equal bytes when each function and variable lies beside the one of its name; unknown: they refer to something without a name.
 #         0 for what holds neither.
-part	same	bytes	size	our_size	memory	our_memory	beside	unknown
-headers	3761	4096	4096	4096	0	0	0	0
-.text	268209	5697536	5697536	5697536	5694194	5694034	5519467	129657
-.rdata	381223	876544	876544	876544	873721	873628	833845	31963
-.data	115499	294912	294912	294912	587557	580581	268735	16360
-.rsrc	3683	12288	12288	12288	11128	11128	0	0
-whole file	772375	6885376	6885376	6885376	0	0	0	0
+# cut     bytes that `homm4 link` cuts out of the original, because we have neither source nor library. Counted nowhere else.
+part	same	bytes	size	our_size	memory	our_memory	beside	unknown	cut
+headers	3761	4096	4096	4096	0	0	0	0	0
+.text	261676	5697536	5697536	5697536	5694194	5694178	5507776	113069	24357
+.rdata	757794	876544	876544	876544	873721	873690	833417	32050	148
+.data	53398	294912	294912	294912	587557	580549	277612	15276	1104
+.rsrc	3683	12288	12288	12288	11128	11128	0	0	0
+whole file	1080312	6885376	6885376	6885376	0	0	0	0	25609

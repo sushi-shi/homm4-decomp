@@ -11,8 +11,8 @@ public:
 	// How many of them are not zero.
 	int get_count() const;
 	int get_sum() const;
-	int operator[](int index) const;
 	int& operator[](int index);
+	int operator[](int index) const;
 	int const* get() const;
 
 	t_int_array& operator+=(t_int_array const& other);

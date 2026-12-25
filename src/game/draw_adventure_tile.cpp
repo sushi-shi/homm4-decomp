@@ -65,7 +65,8 @@ namespace
 		g_inverted_low_bit_mask = ~g_low_bit_mask;
 	}
 
-	DATA(0x00aba5ec) t_local_pixel_mask_viewer g_pixel_mask_viewer;
+	DATA(0x00aba5ec)
+	t_local_pixel_mask_viewer g_pixel_mask_viewer;
 
 	VA(0x00707550, 0x28d)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
@@ -189,6 +190,10 @@ namespace
 		return (color >> 4) & (g_alpha_16th_mask >> 4);
 	}
 
+	// Evidence: 28 or 29 tuples are missing here by the RTM code of draw_adventure_tile
+	// 0x70d2e0, which calls it and gets a copy in ours. They leave no trace:
+	// `long more` or `result = result & ...` together with other such forms fills them,
+	// so none of these is proven.
 	VA(0x00709820, 0x6f0)
 	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
 	{
@@ -335,8 +340,9 @@ namespace
 
 	// Draws through a mask of four bits; see draw_adventure_tile for how a column is stretched.
 	//
-	// Evidence: not exact: in the right half the original keeps g_green_16_bit_mask in EBX and the
-	// light in memory, here it is the reverse.
+	// Evidence: not exact: in the right half the original has nothing in EBX until it loads
+	// g_green_16_bit_mask there, in front of the second switch of do_apply_lighting. Here the
+	// light has EBX. The compiler of the Chinese edition gives the same code as its program.
 	VA(0x00707a90, 0x18e0)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
@@ -808,8 +814,10 @@ namespace
 VA(0x00709740, 0x6e)
 t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_column_offset_array()
 {
-	DATA(0x00a6ccd8) static bool is_first_call = true;
-	DATA(0x00aba4ec) static int  column_offsets[k_adventure_tile_width];
+	DATA(0x00a6ccd8)
+	static bool is_first_call = true;
+	DATA(0x00aba4ec)
+	static int column_offsets[k_adventure_tile_width];
 
 	if (is_first_call)
 	{
@@ -1102,10 +1110,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				int texture_height = 32 - start_row * 2 - 1;
 
 				unsigned char const* source_ptr = source.get_column_ptr(column);
-				bool                 is_transparent = true;
 				int                  light_step = (bottom_light - top_light) / height;
 				int                  pixel_light = top_light;
 				int                  count = *source_ptr++;
+				bool                 is_transparent = true;
 				int                  y;
 				int                  remainder;
 
@@ -1230,10 +1238,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				int texture_height = 32 - start_row * 2 - 1;
 
 				unsigned char const* source_ptr = source.get_column_ptr(column + 32);
-				bool                 is_transparent = true;
 				int                  light_step = (bottom_light - top_light) / height;
 				int                  pixel_light = top_light;
 				int                  count = *source_ptr++;
+				bool                 is_transparent = true;
 				int                  y;
 				int                  remainder;
 

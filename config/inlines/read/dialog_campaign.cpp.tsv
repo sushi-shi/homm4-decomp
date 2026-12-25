@@ -22,14 +22,14 @@ t_scenario_dialog::create_buttons()	6c01e438db73	equal to 2002 now: origin(0, 0)
 t_scenario_dialog::create_icons()	9a51062ce0b8	compiled without is_available and without the disabled button: equal, after image_id got its value in an if and an else (as there) in place of a question mark; Complete is exact with that when the tests of layer are if (layer), which costs less than layer != 0 and is the same code; before: point(0, 0); is_available and the disabled button are Complete's additions
 t_scenario_dialog::create_scenario_details_controls()	ceab5732ef2b	equal to 2002 now: origin(0, 0)
 t_scenario_dialog::create_scenario_info_controls()	24711466548f	read beside 2002, nothing lost
-t_scenario_dialog::create_text()	4a052ccb1a0e	origin(0, 0); m_has_voice_over and its two times are Complete's addition: 2002 always takes m_voice_over_time * 1000
+t_scenario_dialog::create_text()	4a052ccb1a0e	compiled without m_has_voice_over, the time of the text as m_voice_over_time * 1000 in the call: equal
 t_scenario_dialog::find_location(const std::string &) const	2f1657c1ee3a	read beside 2002, nothing lost
-t_scenario_dialog::guard_clicked(t_button *)	6890f71914c3	as in 2002 now, without a local; set_guard_move_preference is Complete's addition
-t_scenario_dialog::initialize()	1d2918cac300	assert(m_header != 0) put in; now only play_music is more than in 2002, and 2002 may call init_voice_over() where Complete calls play_voice_over_sound(); before: 2002 has no play_music, and assert(counted pointer != 0) behind play_voice_over_sound, by its size m_voice_over; Complete may lack the sound, so it is not in our source
+t_scenario_dialog::guard_clicked(t_button *)	6890f71914c3	compiled without set_guard_move_preference, which is Complete's: equal
+t_scenario_dialog::initialize()	1d2918cac300	compiled without play_music, one call at its end: equal. The call without arguments can be init_voice_over() or play_voice_over_sound(), the length is the same
 t_scenario_dialog::pause_clicked(t_button *)	4d2b25355b47	compiled without the tests of m_is_paused and set_pressed: the voice over is handled as there (9 of 14 distances equal), but the text is stopped and started without is_active, and one call without a name follows in each branch (19 bytes behind it, a member function of a member with a flag); before: 2002 has no questions whether the text is active or the sound plays: Complete adds them
-t_scenario_dialog::play_voice_over_sound()	eefcfa64cc0b	compiled without the question is_available(id) and without the two lines for m_has_voice_over, which are Complete's: equal, 32 calls; 2002 has get_resource_name too
-t_scenario_dialog::replay_clicked(t_button *)	90cc561e85c0	2002 has no question whether the text is active: Complete's; before: the is_active test and the scroll position are Complete's addition
+t_scenario_dialog::play_voice_over_sound()	eefcfa64cc0b	compiled without is_available(id) and without the two assignments of m_has_voice_over: equal
+t_scenario_dialog::replay_clicked(t_button *)	11d4cc103e07	compiled without the question whether the text is active, which is Complete's: equal to 2002, now with the early return as there
 t_scenario_dialog::scenario_details_clicked(t_button *)	36c4521ba50f	read beside 2002, nothing lost
 t_scenario_dialog::scenario_info_clicked(t_button *)	1868d2801da0	read beside 2002, nothing lost
 t_scenario_dialog::set_difficulty(t_difficulty)	2f996ea6551c	read beside 2002, nothing lost
-t_scenario_dialog::t_scenario_dialog(t_window *, t_counted_ptr<t_campaign_file_header>, int, bool, t_adventure_map *)	ade0412ee750	2002 sets one bool member less (10 bytes): Complete added a member
+t_scenario_dialog::t_scenario_dialog(t_window *, t_counted_ptr<t_campaign_file_header>, int, bool, t_adventure_map *)	ade0412ee750	compiled without m_is_paused(false), Complete's member: equal

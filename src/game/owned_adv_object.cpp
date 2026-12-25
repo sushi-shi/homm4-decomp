@@ -38,14 +38,14 @@ void t_owned_adv_object::set_owner(int player_number)
 
 bool t_owned_adv_object::write(std::streambuf& stream) const
 {
-	put<char>(stream, m_owner);
+	put<signed char>(stream, m_owner);
 	return true;
 }
 
 VA(0x007d6c70, 0x4c)
 bool t_owned_adv_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	set_owner(get<char>(stream));
+	set_owner(get<signed char>(stream));
 	return true;
 }
 

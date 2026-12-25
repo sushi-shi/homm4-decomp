@@ -58,8 +58,7 @@ void t_cinematic_window::cancel()
 VA(0x0069fb10, 0x3d)
 void t_cinematic_window::end(t_window* window)
 {
-	m_input.reset();
-	close();
+	cancel();
 	m_modal_result = 1;
 }
 

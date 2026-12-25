@@ -31,7 +31,7 @@ t_combat_saveable_object::~t_combat_saveable_object()
 VA(0x0060f4f0, 0x17e)
 t_combat_saveable_object* t_combat_reader::read_object()
 {
-	int                       index = get<long>(m_stream);
+	int                       index = get<unsigned long>(m_stream);
 	int                       type;
 	t_combat_saveable_object* result;
 
@@ -107,7 +107,7 @@ bool t_combat_writer::write(t_combat_saveable_object const* object)
 {
 	if (object == 0)
 	{
-		put<long>(m_stream, 0);
+		put<unsigned long>(m_stream, 0);
 		return true;
 	}
 
@@ -120,10 +120,10 @@ bool t_combat_writer::write(t_combat_saveable_object const* object)
 		int index = m_objects.size() + 1;
 
 		m_objects.insert(std::make_pair(pointer, index));
-		put<long>(m_stream, index);
+		put<unsigned long>(m_stream, index);
 		put<short>(m_stream, object->get_object_type());
 		return object->write(*this);
 	}
-	put<long>(m_stream, position->second);
+	put<unsigned long>(m_stream, position->second);
 	return true;
 }

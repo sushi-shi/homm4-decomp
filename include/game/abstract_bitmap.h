@@ -13,9 +13,10 @@
 // The lines stand one below the other, the topmost first. A line may take more bytes than its
 // pixels need.
 //
-// Evidence: the executable has the destructor in front of all other templates. The debug map has
-// the small members among the classes, in this order for each type of pixel, but get_rect, the
-// constructors and init among the function templates; the asserts stand in front of line 128 there.
+// Evidence: the debug map has the small members among the classes, in this order for each type of
+// pixel, but the destructor, get_rect, the constructors and init among the templates behind them;
+// the asserts stand in front of line 128 there. In map_renderer the executable has the destructor
+// for 8 bits behind the insert() of a t_vector_set, which is defined behind its class, too.
 template <class t_pixel>
 class t_abstract_bitmap : private t_uncopyable
 {
@@ -77,9 +78,7 @@ public:
 		return reinterpret_cast<t_pixel const*>(reinterpret_cast<char const*>(ptr) + bytes);
 	}
 
-	virtual ~t_abstract_bitmap() = 0
-	{
-	}
+	virtual ~t_abstract_bitmap() = 0;
 
 	t_screen_rect get_rect() const;
 
@@ -95,6 +94,11 @@ private:
 	int      m_pitch;
 	t_pixel* m_data_ptr;
 };
+
+template <class t_pixel>
+t_abstract_bitmap<t_pixel>::~t_abstract_bitmap()
+{
+}
 
 template <class t_pixel>
 t_screen_rect t_abstract_bitmap<t_pixel>::get_rect() const

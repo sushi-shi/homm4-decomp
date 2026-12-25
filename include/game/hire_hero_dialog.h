@@ -32,10 +32,6 @@ public:
 	                   t_adventure_frame* frame);
 
 	virtual void close_dialog();
-	int          get_cost() const
-	{
-		return m_hero_data[m_hero.hero_class].cost;
-	}
 	t_default_hero const& get_data() const
 	{
 		return m_hero;

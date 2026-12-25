@@ -1486,7 +1486,7 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 	draw_river(map, start, end, random);
 }
 
-// Evidence: exact with SP5 and RTM. The debug build calls the same four getters of the context at
+// Evidence: the debug build calls the same four getters of the context at
 // the start (47 7 14 7 14 7 14 7) and makes the size with get_parent(), get_client_rect() and
 // bottom_right() (13 7 7). That the two between the map and the place are the armies is a guess:
 // its get_preset_maps takes them. The seed is a `long`, as for the generator: the Mac version reads
@@ -3164,7 +3164,7 @@ void t_combat_window::net_cast_spell(t_network_message* message)
 
 	if (from_artifact)
 	{
-		slot = t_artifact_slot(get<char>(*message));
+		slot = t_artifact_slot(get<signed char>(*message));
 		backpack_index = get<int>(*message);
 	}
 

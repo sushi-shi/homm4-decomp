@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_game_application::close_help_balloon()	b5483d2aa226	equal to 2002
-t_game_application::create_arguments_map(const std::string &)	5e43c8d9296f	2002 knows no quotation marks: behind the = it does not skip white space either and reads the value up to the next white space or =. Compiled so: equal, 16 calls
+t_game_application::create_arguments_map(const std::string &)	5e43c8d9296f	compiled without the value in quotation marks and without the loop over spaces in front of the value: equal; both are Complete's
 t_game_application::exit(int)	05a3cebf0539	compiled without destroy_network_manager(), which is Complete's: equal, 11 calls
 t_game_application::get()	732bd7063c45	equal to 2002
 t_game_application::idle()	fdac316cf599	equal to 2002

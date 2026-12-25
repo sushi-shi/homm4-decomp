@@ -52,6 +52,7 @@ t_stationary_combat_object::~t_stationary_combat_object()
 {
 }
 
+// Dead in retail (never called): only an assert asks.
 bool t_stationary_combat_object::can_be_destroyed() const
 {
 	return m_segment->can_be_destroyed();
@@ -286,7 +287,7 @@ bool t_stationary_combat_object::read(t_combat_reader& reader)
 	if (version < 1)
 		m_id = m_battlefield.get_new_stationary_object_id();
 	else
-		m_id = get<int>(stream);
+		m_id = get<unsigned long>(stream);
 	return true;
 }
 
@@ -306,7 +307,7 @@ bool t_stationary_combat_object::write(t_combat_writer& writer) const
 		name = strip_type_and_extension(name);
 	write_string16(stream, name);
 	writer.write(m_compound_object);
-	put<int>(stream, m_id);
+	put(stream, m_id);
 	return true;
 }
 

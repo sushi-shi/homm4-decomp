@@ -55,9 +55,11 @@ expressions or symbols more or fewer in front of them turn them round. Three cas
   command asks for 1,454 symbols more; by trial with empty declarations it took 1,452. The standard headers of
   `image_sequence.h` stood behind those of the game; in front of them they add 1,754. Anything else that adds as many in front
   does the same, such as a larger precompiled header.
-- `get_class_name` and `get_class_description` end with `[ecx + eax]` for `[eax + ecx]`: a loaded pointer and a length. The
-  original has one distinct expression more in front of them, or three fewer. No spelling of the loop, the index, the copy or the
-  locals that was tried moves the number the right way.
+- `get_class_name` and `get_class_description` ended with `[ecx + eax]` for `[eax + ecx]`: a loaded pointer and a length. The
+  original has one distinct expression more in front of them, or three fewer. Nothing in front of the function counts, neither
+  declarations nor headers nor other functions. It was in `set_data`, which is copied into both: `k_class_properties[c] = data`
+  converts the entry in the assignment, where ours had a local object for it. `set_data` itself has the same code either way, in
+  the debug build, too. So look into the functions that are copied, also into those that are exact.
 
 **The numbers are not only a sum over what stands in front.**
 
@@ -75,6 +77,7 @@ What a spelling costs in distinct expressions, measured in several functions:
 | a second loop with a variable of its own | +2 to +9 |
 | `i != 2` or `i <= 1` beside `i < 2` | +1 to +3 |
 | a condition on a local whose value is known | +1 |
+| `a = b` with a conversion by a constructor for `T t(b); a = t;` | +1 or -3 |
 | `== true` | -1 |
 | `do ... while` for `for` | -1 |
 | a pointer for an index | -2 |

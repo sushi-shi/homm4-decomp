@@ -152,7 +152,7 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	{
 		m_name_text->set_text(format_string("%i %s", stack.get_number(), stack.get_name(false).c_str()));
 		m_name_text->set_right_click_text(get_traits(stack.get_creature_type()).help_text);
-		set_skills(*stack.get_const_creature());
+		set_skills(*stack.get_creature());
 	}
 	else
 	{
@@ -215,7 +215,10 @@ t_text_window* t_creature_detail_display::create_text(std::string name, std::str
 
 	if (window != 0)
 		window->set_right_justified(true);
-	create_text(label_name, label, height);
+
+	// Dead in retail (never read). The name is ours.
+	t_text_window* label_window = create_text(label_name, label, height);
+
 	return window;
 }
 

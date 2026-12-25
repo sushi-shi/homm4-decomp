@@ -130,6 +130,7 @@ homm4 sema shape abbreviate_number              # every function of a unit, thos
 homm4 sema shape get_grail_spell_bonus          # one function: where it differs, with our source lines
 homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances. The first time it compiles every unit with one
 homm4 sema shape --helpers adv_shrine           # inline functions that its first user no longer calls, and shorter functions
+homm4 sema first                                # inline functions that a unit of ours uses before their first user of 2002
 ```
 
 Use it when a unit is written, also when all its functions are exact, and for each new class or template in a header. It
@@ -160,6 +161,20 @@ With as many calls on both sides, the command compares each stretch between two 
 ```
   +40e to +5e8, the call of ?push_back@...: 15 bytes more there, 0x1e9 for 0x1da
 ```
+
+**The first user.** The debug map lists an inline function, or an instance of a template, under the first object of the link
+that holds it. So no unit that was linked before that one used it. `homm4 sema first` lists every place where ours does:
+
+```
+equal                 char get(streambuf &)
+    first in combat_header_table; ours in army: t_army::read(streambuf &, int)
+```
+
+`t_army::read` has the size and the calls of the debug build, and yet it cannot read a `char`: army is linked long before
+combat_header_table. The type is another one, `signed char` here. The same argument finds `get()` where the original had
+`operator->`, a helper of a later version, and a container of another type. It excludes and does not say what stood there. For
+that, look at Complete's code and at the functions the unit did use. Where the caller is not `equal`, or not in the debug map,
+Complete may really have a new statement there.
 
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.
@@ -208,6 +223,8 @@ with `this` far from EBP. In `t_stack_with_backpack::read_from_map` these two ga
 class, which only returns true and leaves nothing in the release code but other decisions of the inliner.
 
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
+- A call that only the debug build has is not always debug text: `t_abstract_combat_creature::redistribute_artifacts` asks three
+  virtual functions there, while the releases of March and July 2002 have Complete's code, which asks one.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
 - The size of an inline function and of the last function of a unit is known to 16 bytes only.
 - An `assert` hands over its line number, which takes 3 bytes more from line 128 on. `homm4 sema shape` accepts these 3 bytes.
@@ -231,6 +248,38 @@ line.
 `not determinable` says nothing about whether Complete's source still had the function. The linker leaves out what nobody calls, so
 the code looks the same either way (only [the choice among equal functions](#what-the-choice-among-equal-functions-says) does not).
 It only says that we cannot write the body without guessing, and a guessed body does not go into the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
+
+## How far the reading beside the debug build has come
+
+1,342 functions of the source do not have the size and the call distances that the debug build has. All of them have been read, and
+the ledger `config/inlines/read` has a note for each: a change of Complete, a variable at another place of the frame, or a
+difference that nobody could explain. On 25 December 2026:
+
+| How the note came about | Functions |
+|:---|---:|
+| by trial | 737 |
+| only read | 405 |
+| the body is another one in Complete | 6 |
+| the difference is not explained | 173 |
+| still in work | 17 |
+| the debug build does not have the function | 4 |
+
+"By trial" means: a copy of the source without what the note names was compiled without optimization. Then either the size and all
+distances agreed with the debug build, or the note says how many bytes were left and where. The debug build gives sizes and distances,
+not the names of the called functions. So a trial shows that the note is enough to explain the difference. It does not show that the
+source of 2002 read like this.
+
+"Only read" means that nobody has compiled it. Do not add the two numbers up as "explained". 50 of the notes were drawn by chance
+and compiled again by somebody who had written none of them:
+
+| | complete | incomplete | wrong |
+|:---|---:|---:|---:|
+| 25 by trial | 20 | 4 | 1 |
+| 25 only read | 17 | 4 | 4 |
+
+The 13 bad ones have been corrected. A wrong note had the right kind of difference as a rule and a wrong detail, such as a wrong
+number of members that are destroyed. As the sample is small, it only says roughly that one note of three or four that were only
+read is not quite right, and one of five by trial.
 
 ## The flags
 
@@ -315,6 +364,11 @@ What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`
 `std::map<int, int>` takes 2; the struct stands at the top of the source. And it includes `abstract_adventure_tile.h` and
 `adventure_map_view_cell.h` behind all others, 1 each. With both, 299 units have all numbers of 2002, with one of them 257 at
 most. When no single change explains a header, try pairs of which one takes numbers and the other gives some.
+
+A header can also reach a unit in two ways, and then taking away one of them shows nothing. `town.h` came with `player.h` through
+`caravan_set.h` and through `town_list.h`; both only name `t_town`. Taking away one gave no unit its numbers, taking away both gave them to 12.
+By the include lists 320 of 539 units have all numbers of 2002 now. Most of what is left are differences of single units, for which
+several headers would do.
 
 The order can decide about code: `add_damage` at `0x00555ef0` is the original's only with a large header in front of
 `attackable_object.h`.
@@ -413,7 +467,23 @@ loaded a round later, among those that only the runtime needs. The debug map has
   the game calls them. `color_cube` and `color_sum` lie there, whose functions reckon with `__int64` in the debug build and were
   dropped.
 - `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in the debug build
-  too. Our first user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
+  too. Our first user is `standard_c_file`. Among the functions that we lack there, only `t_bink_wrapper::write` could read a file:
+  it opens the film with `"rb"`, and LINK dropped it.
+
+## What the imports say
+
+LINK also loads the imports in the order in which our objects name them, those of dropped functions included. An object names what a
+function needs behind the function itself, the last one first, and what several functions need behind the first of them.
+
+- **In the executable** the hint of each import, the word in front of its name, stands in this order. `homm4 link-diff` says where ours
+  first differs. The three imports of the mutex are loaded in front of `GetModuleFileName`, although `WinMain` needs all four and that
+  one last: so `create_mutex` is an ordinary function in front of `WinMain`, not a static one.
+- **In the map of 2002** the jumps to the imports (`_ShowCursor@4`, from `USER32.dll`) stand behind the objects in this order. It was
+  linked without dropping anything, so the list is complete: an import that no function of ours names is a function we lack or have
+  written wrongly. `AIL_set_redist_directory` between `AIL_startup` and `AIL_shutdown` belongs to `initialize_miles`,
+  `MsgWaitForMultipleObjects` and `PeekMessage` in front of all others of `windows_game` to `t_signal::wait_for_message`.
+- **How many imports were dropped** follows from the order of the table itself: LINK sorts them by the name of their DLL with a `qsort`
+  that does not keep the order of equal entries, the dropped ones among them ([linked-objects.md](../reference/linked-objects.md)).
 
 ## What the choice among equal functions says
 
@@ -582,13 +652,17 @@ of a template, first ask where its members are defined.
 
 `homm4 order` and `homm4 data` compare it, once all units are compiled. What was behind the findings, in the order of their number:
 
-- **Type information** (`??_R0` to `??_R4`). The classes that one function needs are written in the order of a hash of
-  addresses in the compiler's memory. Such a group can turn with any edit above it, so it says nothing about the source. To
-  tell, compile the unit with some unused declarations in front, as an experiment only: pairs that turn are no finding,
-  pairs that never turn are one. Of the 61 units with wrong pairs, 37 had only pairs that turn. The attribute of `??_R3` turns with
-  it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5 ("ambiguous") and the others get 1.
-- **The destructors seen from a second base** (`??_E...@@W7AEPAXI@Z`, "thunk" in the output) turn in the same way: with 1, 7 and
-  40 unused declarations in front others were out of order each time, in all four units that were tried.
+- **Type information** (`??_R0` to `??_R4`) **and thunks** follow the addresses of the classes in the first pass's memory. At the end
+  of a unit the compiler walks the classes with virtual functions by `(address >> 2) & 0xfff`, upwards. The thunks stand in this order.
+  The symbols of the type information are created in it, too, and what one function needs is written with the last created first. This
+  held for all 1,155 neighbours in the type information of 369 units and for 1,030 neighbours among the thunks.
+  A class gets its address where it is first named, also by a forward declaration; a base in a template's list of bases comes after the
+  derived class. Everything stored before moves it: each name and its length, each path of a header, also those that INCLUDE makes the
+  compiler try in vain. The table has 16 KB, so two classes that are made more than some KB apart stand in either order. They say
+  nothing about the source: of the pairs further apart half are right. Of those closer than 1 KB 101 of 116 are, and a wrong one says
+  that the original named the two classes the other way round, unless a multiple of 16 KB lies between them.
+  The attribute of `??_R3` turns with it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5
+  ("ambiguous") and the others get 1.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
   one was a mistake: a string of a debug function whose text we had guessed.
 - **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In
@@ -619,6 +693,18 @@ of a template, first ask where its members are defined.
 - **Two instances with equal bodies**: LINK keeps some functions of the one and some of the other. If each of the two groups is in
   order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
 - **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
+- **A written `~t_class() {}` in the class** puts the destructor and `??_G` at the place of the class in its header; without it they
+  stand behind the first function that needs them. The base of the inflating buffer has one. The place alone does not prove it where the
+  class has virtual functions: a written destructor stores the table of its class first, so read the bytes. That store was missing in
+  `t_abstract_combat_ai_spell_action`; there an inline function of the class needs the destructor.
+- **`N/N at MAX 100` is not the current score.** A function that falls through a header keeps its MAX. After a change of a header read
+  `matched_functions` of the units in `build/objdiff/report/`, or `homm4 status functions --unit UNIT --below 100 --cur`.
+- **A constructor of its own in the debug map** proves no constructor in the source where the class derives from a `std::list` or a
+  `std::set`: the compiler makes one with the same calls. Its place tells which it is (the lists of `combat_creature_list.h`).
+- **A template that comes too late with us** can be asked for by a header that our unit reads too late. An inline function of an ordinary
+  class or of a full specialization asks when the compiler reads it, also when nobody calls it. The constructor of
+  `t_dib_section<unsigned short>` asks for that of `t_abstract_bitmap`, so its place shows that `battlefield_window.h` brings
+  `dib_section.h`. Look for such a header before you move a body into its class or out of it.
 - **`template class ...;`** writes the members in the order in which the class declares them, and the overloads of one name in the
   reverse order. Where they are defined does not matter (measured with a small source). `t_actor_model` is the example.
 - **`std::vector<...>::iterator` in a declaration** completes the vector, a pointer to the element does not, and both have the same

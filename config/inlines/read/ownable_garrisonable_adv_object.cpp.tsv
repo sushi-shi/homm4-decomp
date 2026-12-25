@@ -17,10 +17,10 @@ t_ownable_garrisonable_adv_object::on_event_record_start()	d6a91c728d1a	Complete
 t_ownable_garrisonable_adv_object::place(t_adventure_map &, const t_adv_map_point &)	18ac0fd04670	equal to 2002
 t_ownable_garrisonable_adv_object::place_gravestone()	80afe1ed8a03	equal to 2002
 t_ownable_garrisonable_adv_object::preplacement(t_adventure_map &, int)	e6f8ffa3769c	equal to 2002
-t_ownable_garrisonable_adv_object::process_continuous_events(t_adventure_map &)	684817c51661	equal to 2002 but the call of execute, which was virtual there
+t_ownable_garrisonable_adv_object::process_continuous_events(t_adventure_map &)	684817c51661	compiled with a virtual execute: equal
 t_ownable_garrisonable_adv_object::process_new_day()	4d55ec152efd	equal to 2002
-t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map &, bool)	ebaf8a5bbf01	equal to 2002 but the call of execute, which was virtual there
-t_ownable_garrisonable_adv_object::process_triggerable_events(t_adventure_map &, const std::string &)	9403ef3edbe9	equal to 2002 but the call of execute, which was virtual there
+t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map &, bool)	ebaf8a5bbf01	compiled with a virtual execute: equal
+t_ownable_garrisonable_adv_object::process_triggerable_events(t_adventure_map &, const std::string &)	9403ef3edbe9	compiled with a virtual execute: equal
 t_ownable_garrisonable_adv_object::read(std::streambuf &, const t_qualified_adv_object_type &)	0fca943eae1c	equal to 2002
 t_ownable_garrisonable_adv_object::read_built_in_events_from_map(std::streambuf &, unsigned short)	b31e1bbf471b	equal to 2002
 t_ownable_garrisonable_adv_object::read_continuous_events_from_map(std::streambuf &, unsigned short)	e9700692e19c	equal to 2002

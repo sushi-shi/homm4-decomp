@@ -3,6 +3,7 @@ name	hash	note
 -::to_base_class_map_format_version(int)	bae4695ca920	equal to 2002
 add_pathing_destinations(const t_adventure_map *, int, const t_adventure_path_point &, t_adventure_path_finder &, const t_map_rect_2d &)	b3406a4652ab	equal to 2002
 find_new_ship_position(const t_adventure_map *, t_adv_map_point &, const t_map_rect_2d &)	c688c71449c4	equal to 2002
+t_adv_shipyard::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	66e02240ab47	compiled without the last argument of ok_dialog: equal
 t_adv_shipyard::build_ship(t_town_type)	3a9f14a6f6a8	compiled with *get_owner() for the player, get_owner_number() for the ship and without the default result: equal; before: Complete: the default result of the dialog, ok_dialog with one parameter more
 t_adv_shipyard::find_new_ship_position(t_adv_map_point &) const	2ae3c71414bf	equal to 2002
 t_adv_shipyard::left_double_click(const t_mouse_event &, t_adventure_frame *)	858ed95d66d5	compiled without can_act, with two tests in one condition (the current player against the local one and against get_owner_number()) and get_owner()->get_alignment(): equal
@@ -11,4 +12,3 @@ t_adv_shipyard::pathing_destination_query(const t_adventure_path_point &, t_adve
 t_adv_shipyard::preplacement(t_adventure_map &, int)	ad250179dd97	equal to 2002
 t_adv_shipyard::read_from_map(std::streambuf &, t_progress_handler *)	24bb44d51085	equal to 2002
 t_adv_shipyard::read_postplacement(t_adventure_map &)	a9cd6ffe35ee	equal to 2002
-t_adv_shipyard::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	66e02240ab47	Complete: ok_dialog has one parameter more; the rest is equal to 2002

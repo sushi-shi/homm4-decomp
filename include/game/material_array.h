@@ -46,11 +46,6 @@ public:
 	{
 		return !(*this <= other);
 	}
-	// True if it is at least as much for every material.
-	bool operator>=(t_material_array const& other) const
-	{
-		return !(*this < other);
-	}
 
 	// How many times other can be paid with this.
 	int operator/(t_material_array const& other) const

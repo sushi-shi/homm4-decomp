@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "counted_object.h"
+#include "isometric_map.h"
 
 class t_danger_map : public std::vector<float>, public t_counted_object
 {

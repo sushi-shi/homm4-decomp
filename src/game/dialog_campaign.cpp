@@ -242,7 +242,7 @@ void t_scenario_dialog::create_buttons()
 
 	if (m_is_prologue)
 	{
-		button = new t_button(g_large_button.get(), find_location("back"), this, k_text_cancel_button);
+		button = new t_button(g_large_button.get(), find_location("back"), this, k_text_cancel);
 		button->set_click_handler(bound_handler(*this, &t_scenario_dialog::cancel_clicked));
 		button->add_hotkey(t_key_event(k_key_escape));
 		set_help(button, shared_help, "cancel");
@@ -430,9 +430,7 @@ void t_scenario_dialog::initialize()
 		volume = k_silent;
 	set_music_volume(minimum(volume, g_old_music_volume));
 	play_music(k_main_menu_music);
-	// The debug build called init_voice_over() here, which did nothing but call
-	// one method of the dialog.
-	play_voice_over_sound();
+	init_voice_over();
 	assert(m_header != 0);
 	if (m_is_prologue)
 		m_bitmaps = k_campaign_bitmaps.get();
@@ -504,7 +502,7 @@ void t_scenario_dialog::create_scenario_details_controls()
 	text += k_text_carryover;
 	text += ":   ";
 	text += map_header.carryover_description.c_str();
-	add_text(text, "map_description", k_label_font_size, true, false, m_scenario_details_window.get());
+	add_text(text, "map_description", k_label_font_size, true, false, m_scenario_details_window);
 }
 
 VA(0x0067c460, 0x21d)
@@ -514,7 +512,7 @@ void t_scenario_dialog::create_scenario_info_controls()
 
 	m_scenario_info_window = new t_window(get_client_rect(), k_invisible, this);
 	add_text(map_header.description.c_str(), "map_description", k_label_font_size, true, false,
-	         m_scenario_info_window.get());
+	         m_scenario_info_window);
 }
 
 VA(0x0067c680, 0x2f)
@@ -533,6 +531,13 @@ void t_scenario_dialog::scenario_details_clicked(t_button* button)
 		return;
 	m_scenario_info_window->set_visible(false);
 	m_scenario_details_window->set_visible(true);
+}
+
+// Evidence: the debug build has this function and calls it in initialize(). In Complete it is
+// written out there, which shows what it calls.
+void t_scenario_dialog::init_voice_over()
+{
+	play_voice_over_sound();
 }
 
 VA(0x0067c6e0, 0xb4)
@@ -570,16 +575,15 @@ void t_scenario_dialog::pause_clicked(t_button* button)
 VA(0x0067c7a0, 0x61)
 void t_scenario_dialog::replay_clicked(t_button* button)
 {
-	if (!m_is_pause_pressed)
-	{
-		m_voice_text->set_scroll_position(20);
-		m_voice_text->set_elapsed_time(0);
-		if (!m_voice_text->is_active())
-			m_voice_text->resume_idle_processing();
-		if (m_voice_over)
-			m_voice_over->stop(true);
-		play_voice_over_sound();
-	}
+	if (m_is_pause_pressed)
+		return;
+	m_voice_text->set_scroll_position(20);
+	m_voice_text->set_elapsed_time(0);
+	if (!m_voice_text->is_active())
+		m_voice_text->resume_idle_processing();
+	if (m_voice_over)
+		m_voice_over->stop(true);
+	play_voice_over_sound();
 }
 
 VA(0x0067c810, 0x26d)
@@ -702,7 +706,7 @@ void t_multi_scenario_dialog::create_campaign_info_controls()
 
 	text = m_multi_header->get_description();
 
-	add_text(text, "map_description", k_label_font_size, true, false, m_campaign_info_window.get());
+	add_text(text, "map_description", k_label_font_size, true, false, m_campaign_info_window);
 }
 
 void t_multi_scenario_dialog::create_icons()

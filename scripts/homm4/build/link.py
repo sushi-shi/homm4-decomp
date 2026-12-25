@@ -9,6 +9,7 @@
     vendor-imports.tsv, stand-ins.tsv -----> *.lib ------+--LINK 6.00--> build/link/heroes4.exe, heroes4.map
     src/game/heroes4.rc --RC.EXE---------> heroes4.res --+               build/link/unresolved.tsv
     src/game/gamespy_*.c --CL.EXE--------> *.obj --------+
+    CALLED ------------------------------> called.obj ---+
     the libraries of Visual C++ and of DirectX 8.0 ------+
 
 It takes the objects of the last build and says how many are older than their sources. The resource script and three small C files
@@ -34,9 +35,10 @@ have written from the program's bytes. Six are missing, and with them 2,840 byte
 
 What they imported counts, too. LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those included that it drops later.
 The order of the original's import tables comes out for few sets of dropped imports, and one of them has the Rich header's sum:
-13 of WSOCK32, 3 of KERNEL32 behind CreateProcessA, one each of USER32, ole32 and mss32, and 7 that the libraries need. LIBCMT's
+13 of WSOCK32, 3 of KERNEL32, one each of USER32, ole32 and mss32, and 7 of KERNEL32 that only the libraries need. LIBCMT's
 strncpy, tolower, strchr and clock stand right in front of the entry point: these objects were the first to name them, as the last on
-the line. clock brings GetSystemTimeAsFileTime into the import table.
+the line. clock brings GetSystemTimeAsFileTime into the import table. So one more object stands behind the three. It holds only these
+four names, as a stand-in for what the dropped functions called: LINK takes the four out of LIBCMT where the original's did.
 
     cause of an unresolved symbol
     wrong name     we have the function or variable with another type or as a static, and the map of 2002 does not know this name
@@ -65,6 +67,8 @@ UNRESOLVED = FOLDER / "unresolved.tsv"
 SCRIPT = ROOT / "src/game/heroes4.rc"
 #: Files of GameSpy's library in C, in the order of their data. LINK kept nothing else of them.
 DATA_ONLY = ("gamespy_query", "gamespy_md5", "gamespy_platform")
+#: What functions of the C objects called that LINK dropped, in the order in which LIBCMT's objects stand.
+CALLED = ("_strncpy", "_tolower", "_strchr", "_clock")
 #: Seconds. LINK needs three minutes alone, and the machine is shared.
 LIMIT = 1800
 OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86",
@@ -153,6 +157,13 @@ def compile_data(name: str) -> str:
     return out.name
 
 
+def called() -> str:
+    """An object without code or data that asks for the names of CALLED."""
+    out = FOLDER / "called.obj"
+    out.write_bytes(coff.Coff([], [coff.Symbol(name, 0, 0, coff.FUNCTION_TYPE, coff.EXTERNAL) for name in CALLED]).write())
+    return out.name
+
+
 def run(force: bool) -> tuple[int, str]:
     """Write the libraries and the command, and start LINK: its exit code and what it said."""
     order = [unit for unit in tables.link_order() if unit.unit in sources()]
@@ -165,7 +176,7 @@ def run(force: bool) -> tuple[int, str]:
     libraries = vendor.command(LIBRARIES, {"zlib", *own})
     lines = [*OPTIONS, *(["/FORCE:UNRESOLVED"] if force else []), f"/OUT:{IMAGE.name}", f"/MAP:{IMAGE.stem}.map",
              *(f"..\\objdiff\\base\\{unit.unit}.obj" for unit in order if unit.lib != "zlib"), *map(compile_data, DATA_ONLY),
-             compile_script().name, *libraries]
+             called(), compile_script().name, *libraries]
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
     IMAGE.unlink(missing_ok=True)
     return wine.run([str(find_ci(tree / "bin", "link.exe")), "@heroes4.rsp"], cwd=FOLDER, outputs=[IMAGE],

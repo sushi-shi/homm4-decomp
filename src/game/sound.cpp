@@ -46,6 +46,20 @@ namespace
 {
 	class t_sound_player;
 
+	// Handlers to call when an event of Windows is set.
+	class t_sync_list
+	{
+	public:
+		~t_sync_list();
+
+		void clear();
+		void on_idle();
+
+	protected:
+		std::vector<HANDLE>    m_events;
+		std::vector<t_handler> m_handlers;
+	};
+
 	// Looks after the sounds that play, four times a second.
 	class t_sound_thread : public t_thread
 	{
@@ -91,20 +105,6 @@ static t_direct_sound_object& get_direct_sound();
 
 namespace
 {
-	// Handlers to call when an event of Windows is set.
-	class t_sync_list
-	{
-	public:
-		~t_sync_list();
-
-		void clear();
-		void on_idle();
-
-	protected:
-		std::vector<HANDLE>    m_events;
-		std::vector<t_handler> m_handlers;
-	};
-
 	// A sound with its buffer of DirectSound. A long sound plays its buffer in a loop: while one
 	// half plays, the thread fills the other.
 	class t_sound_player : public t_playing_sound
@@ -338,8 +338,8 @@ bool t_sound_header::read(std::streambuf& stream)
 		return false;
 	m_bits_per_sample = get<unsigned char>(stream);
 	m_channels = get<unsigned char>(stream);
-	m_samples_per_second = get<int>(stream);
-	m_size = get<int>(stream);
+	m_samples_per_second = get<unsigned long>(stream);
+	m_size = get<unsigned long>(stream);
 	m_unknown_c = get<unsigned short>(stream);
 	return true;
 }

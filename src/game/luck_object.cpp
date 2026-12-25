@@ -51,18 +51,24 @@ namespace
 	class t_register_object : public t_object_registration_base
 	{
 	public:
-		t_register_object(int bonus, t_adv_object_type type)
-			: t_object_registration_base(type, &m_factory), m_factory(bonus)
-		{
-		}
-		t_register_object(int bonus, t_adv_object_type type, int major_subtype)
-			: t_object_registration_base(type, major_subtype, &m_factory), m_factory(bonus)
-		{
-		}
+		t_register_object(int bonus, t_adv_object_type type);
+		t_register_object(int bonus, t_adv_object_type type, int major_subtype);
 
 	private:
 		t_bonus_factory<t_object> m_factory;
 	};
+
+	template <class t_object>
+	t_register_object<t_object>::t_register_object(int bonus, t_adv_object_type type)
+		: t_object_registration_base(type, &m_factory), m_factory(bonus)
+	{
+	}
+
+	template <class t_object>
+	t_register_object<t_object>::t_register_object(int bonus, t_adv_object_type type, int major_subtype)
+		: t_object_registration_base(type, major_subtype, &m_factory), m_factory(bonus)
+	{
+	}
 
 	DATA(0x00abdee0)
 	t_register_object<t_luck_object> const k_oyster_registration(1, k_adv_object_oyster);

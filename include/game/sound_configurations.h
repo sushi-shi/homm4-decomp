@@ -1,3 +1,4 @@
+// How loud the sounds and the films are.
 #ifndef SOUND_CONFIGURATIONS_H
 #define SOUND_CONFIGURATIONS_H
 

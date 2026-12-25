@@ -2,10 +2,12 @@
 // to weigh such a plan.
 //
 // Evidence: nothing reads m_unknown_28, and no caller gives a value for it. The debug map has
-// the second number of the constructor of t_combat_ai_spell_single_action, without a name. In
-// Complete the destructor of t_abstract_combat_ai_spell_action stands in front of get_caster
-// of the spell (0x005dfd60 to 0x005dfde0): it is written in the class, and this header does
-// not include combat_spell.h.
+// the second number of the constructor of t_combat_ai_spell_single_action, without a name. The
+// classes write no destructor: 0x005dfd80, 0x00716fd0 and 0x00615160 store no table of their
+// own. In Complete that of t_abstract_combat_ai_spell_action stands in front of get_caster of
+// the spell (0x005dfde0), with us behind it. So one more inline function of the class needs the
+// destructor, one that no unit keeps, and it is read in front of combat_spell.h. An inline
+// constructor that nobody calls gives this order; nothing says what it was.
 #ifndef ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 #define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 
@@ -23,9 +25,6 @@ public:
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight);
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight,
 	                                  double unknown);
-	virtual ~t_abstract_combat_ai_spell_action()
-	{
-	}
 
 protected:
 	t_counted_ptr<t_combat_spell> m_spell;
@@ -84,11 +83,6 @@ inline bool spellcasting_is_worthwhile(t_battlefield& battlefield, bool defender
 inline int get_approximate_lifespan(t_battlefield& battlefield, t_combat_creature const& creature)
 {
 	return battlefield.get_data_cache().get_approximate_lifespan(creature);
-}
-
-inline int get_approximate_losses(t_battlefield& battlefield, t_combat_creature const& creature)
-{
-	return battlefield.get_data_cache().get_approximate_losses(creature);
 }
 
 inline int get_approximate_battle_length(t_battlefield& battlefield)

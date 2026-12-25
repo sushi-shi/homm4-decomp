@@ -28,7 +28,7 @@ namespace
 		k_image_type_count
 	};
 
-	// Only the editor uses this.
+	// Dead in retail (never used).
 	class t_adv_object_image_writer : public t_adv_object_image_visitor_24
 	{
 	public:
@@ -55,7 +55,7 @@ void t_adv_object_image_writer::visit(t_underlay_adv_object_image_24 const& imag
 {
 	try
 	{
-		put<char>(*m_stream, k_underlay_image);
+		put<signed char>(*m_stream, k_underlay_image);
 		m_result = image.write(*m_stream);
 	}
 	catch (t_streambuf_write_failure const&)
@@ -67,7 +67,7 @@ void t_adv_object_image_writer::visit(t_overlay_adv_object_image_24 const& image
 {
 	try
 	{
-		put<char>(*m_stream, k_overlay_image);
+		put<signed char>(*m_stream, k_overlay_image);
 		m_result = image.write(*m_stream);
 	}
 	catch (t_streambuf_write_failure const&)
@@ -82,7 +82,7 @@ namespace
 	VA(0x0044cab0, 0x1fc)
 	std::auto_ptr<t_adv_object_image_24> reconstruct_adv_object_image(std::streambuf& stream, int version)
 	{
-		int type = get<char>(stream);
+		int type = get<signed char>(stream);
 
 		if (type < 0 || type >= k_image_type_count)
 			return std::auto_ptr<t_adv_object_image_24>(0);
@@ -349,7 +349,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 	return true;
 }
 
-// Dead in retail (never called): only the editor calls it. All cells are passable afterwards.
+// Dead in retail (never called). All cells are passable afterwards.
 void t_adv_object_model_base_base::resize(t_map_point_2d const& size)
 {
 	assert(size.row > 0 && size.column > 0);
@@ -386,7 +386,7 @@ static bool read_bool_array(std::streambuf& stream, std::vector<bool>& bits)
 
 static bool write_bool_array(std::streambuf& stream, std::vector<bool> const& bits);
 
-// Dead in retail (never called): only the editor calls it.
+// Dead in retail (never called).
 bool t_adv_object_model_base_base::write(std::streambuf& stream) const
 {
 	try
@@ -460,13 +460,13 @@ bool t_adv_object_model_base_base::is_right_edge_blocked(t_map_point_2d const& p
 	return m_right_edges_blocked[get_blocked_right_edge_index(point, on_ground)];
 }
 
-// Dead in retail (never called): only the editor calls it.
+// Dead in retail (never called).
 void t_adv_object_model_base_base::set_left_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked)
 {
 	m_left_edges_blocked[get_blocked_left_edge_index(point, on_ground)] = blocked;
 }
 
-// Dead in retail (never called): only the editor calls it.
+// Dead in retail (never called).
 void t_adv_object_model_base_base::set_right_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked)
 {
 	m_right_edges_blocked[get_blocked_right_edge_index(point, on_ground)] = blocked;
@@ -478,7 +478,7 @@ int t_adv_object_model_base_base::get_vertex_height(t_map_point_2d const& point)
 	return m_vertex_heights[point.row * (m_size.column + 1) + point.column];
 }
 
-// Dead in retail (never called): only the editor calls it.
+// Dead in retail (never called).
 void t_adv_object_model_base_base::set_vertex_height(t_map_point_2d const& point, int height)
 {
 	m_vertex_heights[point.row * (m_size.column + 1) + point.column] = height;
@@ -508,7 +508,7 @@ bool t_adv_object_model_24::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called): only the editor calls it.
+// Dead in retail (never called).
 bool t_adv_object_model_24::write(std::streambuf& stream) const
 {
 	try

@@ -35,8 +35,8 @@ public:
 		return *this;
 	}
 	// Evidence: the calls of 575 exact functions want a cost of exactly 58 for the inliner. The
-	// debug build proves the local, the order and that nothing else is called. Of 35 forms only the
-	// cast fits both; without it the cost is 57.
+	// debug build proves the local, the order and that nothing else is called. Only the cast
+	// fits both; without it the cost is 57.
 	t_counted_ptr_base& operator=(t_counted_ptr_base const& other)
 	{
 		t_counted_object* object = const_cast<t_counted_object*>(other.m_object);
@@ -94,10 +94,11 @@ public:
 	}
 	t_counted_ptr(t_counted_ptr const& other);
 
+	t_type* get() const;
+
 	t_counted_ptr& operator=(t_type* object);
 	t_counted_ptr& operator=(t_counted_ptr const& other);
 
-	t_type* get() const;
 	operator t_type*() const;
 	t_type* operator->() const;
 	t_type& operator*() const;
@@ -171,14 +172,15 @@ public:
 	t_counted_const_ptr(t_counted_ptr<t_type> const& other);
 	t_counted_const_ptr(t_counted_const_ptr const& other);
 
+	t_type const* get() const;
+
 	t_counted_const_ptr& operator=(t_type const* object);
 	t_counted_const_ptr& operator=(t_counted_ptr<t_type> const& other);
 	t_counted_const_ptr& operator=(t_counted_const_ptr const& other);
 
-	t_type const* get() const;
-	t_type const& operator*() const;
-	t_type const* operator->() const;
 	operator t_type const*() const;
+	t_type const* operator->() const;
+	t_type const& operator*() const;
 };
 
 template <class t_type>

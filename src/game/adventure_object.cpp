@@ -307,8 +307,6 @@ bool t_adventure_object::get_trigger_cell(t_adv_map_point& result) const
 	return false;
 }
 
-// Evidence: with get_direction_offset(direction) in place of the table, as in the debug build, it
-// is the function of the Chinese edition too. The table came later.
 VA(0x004f9be0, 0x2b6)
 bool t_adventure_object::scan_adjacent_spaces(t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> handler,
                                               t_adv_map_point& result) const
@@ -727,6 +725,7 @@ bool t_adventure_object::process_triggerable_events(t_adventure_map& map, std::s
 	return false;
 }
 
+// Dead in retail (never called).
 bool t_adventure_object::is_under_fog_of_war(int team) const
 {
 	return is_on_map() && ::is_under_fog_of_war(*m_map, team, m_position, get_footprint().get_size());

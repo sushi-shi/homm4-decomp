@@ -36,7 +36,6 @@ same constant twice	src/game/*	*k_bonus *	What different places of the map give.
 same constant twice	src/game/adventure_events_*	*k_block_size *	Each event has its own buffer.
 same constant twice	src/game/obstacle_type.cpp	*k_keyword_count *	The lengths of two tables, which happen to agree.
 same constant twice	src/game/heroes4.cpp	*k_text_access_cheat_menu *	The game has the object twice: 0x00aa6390 in cheats, 0x00abd7b8 in heroes4.
-same constant twice	src/game/new_map_options_dialog.cpp	*k_text_win_condition *	The game has the object twice: 0x00ab9a00 in dialog_network_setup, 0x00ac0540 here.
 same constant twice	src/game/new_map_options_dialog.cpp	*k_text_name *	The game has the object twice: 0x00ab9958 in dialog_network_setup, 0x00ac0510 here.
 same table twice	src/game/combat_spell_single_target.cpp	-::k_missile_spells *	One table for the test of a creature, in its function, and one that registers the spells.
 same table twice	src/game/script_*_type.cpp	available::*	The game has the table of contexts five times, one for each place.
@@ -181,6 +180,7 @@ bare number:array size	src/game/player.cpp	static int const k_victory_points*?5?
 bare number:array size	src/game/recruit_dialog.cpp	t_screen_rect *_rects?3?;	The bitmaps have three places for materials, _1 to _3, asked for right there.
 bare number:array size	src/game/spell_properties.cpp	static int const k_counts?2??5? = *	For the own alignment and a neighbour, the five levels that the assert behind it names.
 bare number:array size	src/game/transition_coordinates.cpp	int const k_transition_coordinates???3? = {	Column, row and code of each picture.
+bare number:array size	include/game/color_*.h	*?3?*	Red, green and blue, or the axis of each. The debug build names the type t_axis, but none of its values and no count.
 bare number:loop bound	src/game/transition_coordinates.cpp	for (int i = 0; i < 4; i++)	A code is a number of four digits.
 bare number:loop bound	src/game/adventure_ai.cpp	for (int i = 0; i < 5; i++)	So many times the army looks for a destination, farther away each time.
 bare number:loop bound	src/game/*	for (int i = 0; i < 16; i++)	The bits of a mask of 16 bits.
@@ -369,6 +369,7 @@ same constant twice	src/game/*	*k_last_backpack_place *	The two files share no h
 same function twice	include/game/rational.h	as *	The debug build of 2002 has both names.
 same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_for_answer *	Two classes, each in the unnamed namespace of its file.
 same function twice	src/game/dialog_network_join.cpp	*t_simple_hidden_button::is_contained *	Two classes, each in the unnamed namespace of its file.
+same function twice	src/game/default_artifacts.cpp	get_*	The original has get_movement, get_spell_charges and get_skill as static functions here, and they call only new and the constructor. The functions of artifact_props.h stand for what constructs these effects in the header, as the order of the instances shows; their form is chosen.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*bottom_rect*	The debug build of 2002 constructs it: without it one call is missing there.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*right_rect*	The debug build of 2002 constructs it: without it one call is missing there.
 said to be unused	src/game/new_map_options_dialog.cpp	*five unused ones are ours*	Each of them says so for itself below.
@@ -728,7 +729,10 @@ bare number:in code	src/game/ai_value.cpp	*add_to_backpack(*, 32000);	Behind eve
 same enum twice:same words	include/game/combat_escape_data.h	t_escape_status *	The game has other numbers for the two: a town that is blocked is 3 for the gate and 4 for a retreat.
 same enum twice:same words	src/game/score_computer.cpp	t_artifact_points_column *	The columns of a table that has none for items and fragments, so the numbers are others.
 same enum twice:same words	src/game/tile_color_table.cpp	t_color_channel *	The three parts of a color; the pictures of a color on the map of the world only have the same words.
-bare number	src/game/adventure_map.cpp	*creature_counts[creature] * 4 < group_counts[group]*	A quarter: at first only creatures as which at least a quarter of the defeated armies of the group could come back.
 bare number:in code	src/game/battlefield.cpp	mouse_angle += 45;	An angle in degrees.
 bare number:in code	src/game/adventure_map.cpp	if (creature_counts* 4 < group_counts*	A quarter of the places, as the comment above the loop says.
 address in a comment	include/game/va.h	*A(0x*	An example of a claim.
+bare number:in code	src/game/combat_random_number_generator.cpp	*(1.0 / 0x7fff);	The greatest number that the generator makes.
+placeholder	include/game/hero.h	*k_gender_unknown*	The name in an assert of 2002: a hero of the map has no gender until the map is ready.
+declared in a source	src/game/spellbook_window.cpp	k_script_font	The debug map has the name in mage_guild_window. Declared in the header of that window it asks for the cache of the font before the handlers, and in the program the handlers come first.
+warning of clang:shadow	src/game/abstract_tile.cpp	*k_pi = *	The program has both copies, and the function reads its own.

@@ -188,7 +188,7 @@ void t_actor::turn_to(t_direction direction)
 VA(0x0041b310, 0x17d)
 bool t_actor::write_object(std::streambuf& stream) const
 {
-	put<char>(stream, 1); // the version
+	put<bool>(stream, true); // an army
 	put(stream, m_frame_time);
 	put(stream, m_frame_delay);
 	put<unsigned short>(stream, m_frame_count);

@@ -7,5 +7,5 @@ t_score_dialog::create_text()	23f262bef93f	+7 unexplained: one mov of a constant
 t_score_dialog::initialize()	c1f6168f3334	compiled with get_screen_rect() for m_parent->get_screen_rect(), twice: equal, 44 calls. 1.x of July 2002 and US 2.2 ask the parent as Complete does
 t_score_dialog::name_change(t_text_edit_window *)	b4f911769096	read beside 2002, nothing lost
 t_score_dialog::name_finished(t_text_edit_window *)	b4f911769096	read beside 2002, nothing lost
-t_score_dialog::ok_clicked(t_button *)	19b43c802293	accounted for: the last argument of ok_dialog is Complete's (2 bytes)
+t_score_dialog::ok_clicked(t_button *)	19b43c802293	compiled without the last argument of ok_dialog: equal
 t_score_dialog::t_score_dialog(t_window *, const t_adventure_map &, int)	458c85babe10	read beside 2002, nothing lost

@@ -35,7 +35,7 @@ get_layout_array()	0fd738443631	read beside 2002, nothing lost
 get_layout_cache(t_town_type)	9c95614ba8a4	read beside 2002, nothing lost
 get_scale_factor()	08f4c337d1a3	read beside 2002, nothing lost
 t_town_window::add_animation(t_town_building)	b45367e935d7	read beside 2002, nothing lost
-t_town_window::blacksmith(t_button *)	939a76159001	2002 lacks Complete's check of the player or an argument, else the same
+t_town_window::blacksmith(t_button *)	939a76159001	compiled without the last argument of ok_dialog: equal
 t_town_window::build_all()	f4989079aa97	2002 has another loop: compiled without Complete's test, with while (i < count) { if (can_build(i)) create_building(i); i++ } and if (m_town_list != 0) in front of its update: all distances equal but two (-1 in front, +4 at the end). Left, unexplained: the names of its last two calls (0x14 and 0xe behind update_nobility_display; the first fits a virtual call without arguments)
 t_town_window::build_ship(t_button *)	b4c17e0cc0bd	compiled without Complete's two tests in front, set_default_result() and the fourth argument of ok_dialog, and with *m_town->get_owner() as the player: equal; can_buy stands in front of the point, put in; before: the checks for the network and the frame argument of the dialogs are Complete's
 t_town_window::buy_building(t_button *)	ddcf092946e2	compiled without the frame as an argument of the window, which is Complete's: equal, 31 calls; there is no question of the player
@@ -44,7 +44,7 @@ t_town_window::cancel_divide_mode()	5e22a16cae05	read beside 2002, nothing lost
 t_town_window::caravan_create()	bd851f8ad1dd	compiled without Complete's frame argument of the dialog: equal; before: 11 bytes; not found
 t_town_window::caravan_handle_arrivals()	b2b45d353380	compiled with 2002's constructor (window, map&) and init_dialog(town&, army), without Complete's: equal
 t_town_window::caravan_view()	c1e3309cec2a	compiled without Complete's frame argument (2002 takes the map by reference): equal
-t_town_window::castle(t_button *)	f2a1fdd0a40d	the loop over the buildings of 2002 put back; one argument of ok_dialog is Complete's
+t_town_window::castle(t_button *)	f2a1fdd0a40d	compiled without the last argument of ok_dialog: equal
 t_town_window::check_for_grail()	8ae948ee9e46	compiled without Complete's can_act() and set_default_result(): equal; armies[0] = m_town, if/else, one condition with || and a block for the artifact, put in; before: compiled without Complete's can_act() and set_default_result(), and with armies[0] = m_town: equal; if/else, one condition with || and a block for the artifact, put in; before: the loop over the slots and the assert of 2002 put back; the check of the player and open() are Complete's
 t_town_window::choose_lord()	f9f4ad6cafd5	compiled without Complete's test of can_act(): equal; armies[0] = m_town, if/else for the second army and one condition with ||, put in; before: compiled without Complete's test of can_act(), and with armies[0] = m_town: equal; if/else for the second army and one condition with ||, put in; before: the checks for the network and the frame argument of the dialogs are Complete's
 t_town_window::close_click(t_button *)	bb77b0d2367d	read beside 2002, nothing lost

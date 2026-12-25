@@ -57,8 +57,9 @@ void t_dialog_garrison::init_dialog(t_army* army, t_ownable_garrisonable_adv_obj
 	m_bitmaps = k_garrison_bitmaps.get();
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
+	// Dead in retail (never read). The name is ours.
+	t_window* background = new t_bitmap_layer_window(layer, origin, this);
 
-	new t_bitmap_layer_window(layer, origin, this);
 	create_garrison_window();
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 
@@ -283,9 +284,9 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 VA(0x006b8770, 0xb3)
 void t_dialog_garrison::check_split(t_creature_array_window::t_split_min_max_data& data)
 {
-	if (data.source == m_garrison.get() && !m_garrison->can_remove_garrison())
+	if (data.source == m_garrison && !m_garrison->can_remove_garrison())
 		*data.source_minimum = maximum(1, (*data.source)[data.source_slot].get_number());
-	if (data.dest == m_garrison.get() && !m_garrison->can_remove_garrison())
+	if (data.dest == m_garrison && !m_garrison->can_remove_garrison())
 		*data.dest_minimum = maximum(1, (*data.dest)[data.dest_slot].get_number());
 }
 

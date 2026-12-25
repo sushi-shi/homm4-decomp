@@ -43,6 +43,7 @@
 #include "spell.h"
 #include "spell_ai_importance_map.h"
 #include "string_insensitive_compare.h"
+#include "town.h"
 #include "uncopyable.h"
 #include "vector_set.h"
 
@@ -174,10 +175,6 @@ public:
 		return m_allowed_spells;
 	}
 	t_caravan_set& get_caravans()
-	{
-		return m_caravans;
-	}
-	t_caravan_set const& get_caravans() const
 	{
 		return m_caravans;
 	}
@@ -481,7 +478,7 @@ public:
 			return 0;
 		return result->second;
 	}
-	int get_new_caravan_id()
+	unsigned long get_new_caravan_id()
 	{
 		return m_next_caravan_id++;
 	}
@@ -519,6 +516,7 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
+	// Dead in retail (never called).
 	bool is_river(t_level_map_point_2d const& point) const
 	{
 		return get_adv_tile(point).is_river();
@@ -874,7 +872,7 @@ private:
 	int                                   m_saved_game_version; // of the file that the map comes from; -1 for none
 	bool                                  m_can_choose_position;
 	bool                                  m_is_multi_scenario;
-	int                                   m_next_caravan_id;
+	unsigned long                         m_next_caravan_id;
 	t_creature_type                       m_next_month_creature; // the wandering armies of the next month
 	std::vector<t_adv_obelisk>            m_obelisks;
 	t_level_map_point_2d                  m_obelisk_artifact_positions[k_obelisk_color_count];

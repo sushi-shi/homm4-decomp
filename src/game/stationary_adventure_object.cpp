@@ -107,7 +107,7 @@ int t_stationary_adventure_object::get_subimage_depth_offset(int subimage) const
 VA(0x00876240, 0x11f)
 bool t_stationary_adventure_object::write_object(std::streambuf& stream) const
 {
-	put<char>(stream, 0);
+	put<bool>(stream, false); // no army
 	write_string16(stream, get_model_name());
 	::write(stream, get_type());
 	return write(stream);

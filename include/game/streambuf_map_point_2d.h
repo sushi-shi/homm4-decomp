@@ -1,3 +1,4 @@
+// How a file holds a point: the row and the column, four bytes each.
 #ifndef STREAMBUF_MAP_POINT_2D_H
 #define STREAMBUF_MAP_POINT_2D_H
 

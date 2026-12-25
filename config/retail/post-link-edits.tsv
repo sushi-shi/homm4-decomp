@@ -7,7 +7,7 @@
 # same link) holds the `link` bytes: the call site at 0x4d3750, and four
 # caves in the padding between functions.
 # In the header it stored a checksum and a load configuration that binds the
-# game to the first processor. No other build of the game has them. It also wrote .rsrc anew, sorted and with a manifest: only the two
+# game to the first processor. No other build of the game has them. It also wrote .rsrc anew, sorted and with a manifest: only the three
 # lengths are here, LINK writes the rest from src/game/heroes4.rc. The disc copy still has LINK's length in the directory; SafeDisc
 # added 0x46 bytes to that of the section, as in Heroes III.
 #
@@ -21,6 +21,7 @@
 # behind the last byte LINK wrote to .text, and the section's length, which
 # counts it. No call or address refers to it.
 kind	rva	size	retail	link	what
+gog	0x138	4	00101200	00901600	length of the initialized data; the sections add up to LINK's
 gog	0x170	4	ce3d6900	00000000	checksum
 gog	0x1a4	4	582d0000	782b0000	length of the resources
 gog	0x1e0	8	b002000040000000	0000000000000000	place of the load configuration

@@ -10,8 +10,8 @@ name	hash	by	note
 -::t_cache_data::t_cache_data(const std::string &)	2e05b55cff15	names1	equal to 2002
 adv_actor_model_cache_details::t_initializer::t_initializer()	6a41c59a8183	names1	equal to 2002
 get_adv_actor_model_cache(const std::string &)	65720ff0b84b	names1	equal to 2002
-get_adv_model(t_creature_type)	3b07484452bd	names1	equal to 2002; assert of 2002
-get_adv_model(t_town_type, bool, bool)	59015c1e1529	names1	equal to 2002; assert of 2002
-get_adv_model_name(t_creature_type)	c039c51f61b1	names1	equal to 2002; assert of 2002
-get_adv_model_name(t_town_type, bool, bool)	b11649d6a31b	names1	equal to 2002; assert of 2002
+get_adv_model(t_creature_type)	3b07484452bd	names1	equal to 2002
+get_adv_model(t_town_type, bool, bool)	59015c1e1529	names1	equal to 2002
+get_adv_model_name(t_creature_type)	c039c51f61b1	names1	equal to 2002
+get_adv_model_name(t_town_type, bool, bool)	b11649d6a31b	names1	equal to 2002
 map_adv_actor_model_name(const std::string &)	e311ab4e80e8	names1	equal to 2002

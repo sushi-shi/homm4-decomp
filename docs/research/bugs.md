@@ -535,6 +535,9 @@ An army of yours that fights by itself does as the computer does.
 - **They keep much too far from a friend that stands beside your Hydra or Cerberus.** Brackets are missing, and the computer counts
   with 9 cells for every attack with several heads, where it reaches 4. It is too near beside a Megadragon, whose breath reaches 11.
   From the level Advanced on. (read, `0x0050FA80`)
+- **They see only one victim of a Hydra, a Cerberus or a Megadragon.** From the second level of difficulty on they should count
+  all whom a blow hits, and for a Black Dragon they do. For these three the others are put on a second list that nobody reads. So
+  their Hydra goes to one better enemy rather than between three weaker ones. (read, `0x005EEBF0`)
 - **They leave a big group with a Guardian Angel alone.** What the angel can bring back is taken off the losses without an end at 0,
   so a small hit counts as worse than none. Cast Guardian Angel on many creatures and let a weak group of the computer choose.
   (read, `0x005ED1D0`)

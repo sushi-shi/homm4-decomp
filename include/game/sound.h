@@ -70,7 +70,7 @@ public:
 	}
 
 	// Returns 0 if the game has no sound.
-	t_counted_ptr<t_playing_sound> play(int volume, bool loop, bool fade_in) const;
+	t_counted_ptr<t_playing_sound> play(int volume, bool loop = false, bool fade_in = false) const;
 
 	t_counted_ptr<t_abstract_sound> m_sound;
 };

@@ -30,7 +30,7 @@ class t_text_window : public t_window
 {
 public:
 	t_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
-	              t_pixel_24 const& color, bool scrolls_by_itself, bool start_at_bottom);
+	              t_pixel_24 const& color, bool scrolls_by_itself = false, bool start_at_bottom = false);
 	t_text_window(t_cached_ptr<t_font>& font, t_screen_point point, t_window* parent, std::string const& text,
 	              t_pixel_24 const& color);
 
@@ -53,14 +53,14 @@ public:
 	int          get_text_height() const;
 	virtual void on_size_change(t_screen_rect const& rect);
 	virtual void paint(t_paint_surface& surface);
-	void         set_center_horizontal(bool center)
+	void         set_center_horizontal(bool center = true)
 	{
 		if (center)
 			m_justification = k_justify_center;
 		else
 			m_justification = k_justify_left;
 	}
-	void set_center_vertical(bool center)
+	void set_center_vertical(bool center = true)
 	{
 		m_center_vertical = center;
 	}

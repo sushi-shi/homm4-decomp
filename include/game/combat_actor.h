@@ -101,7 +101,7 @@ public:
 	}
 	void           set_animation(t_counted_idle_processor* animation);
 	void           set_color(int hue, int hue_amount, int saturation, int brightness);
-	void           set_current_action(t_combat_actor_action_id action, int frame);
+	void           set_current_action(t_combat_actor_action_id action, int frame = 0);
 	void           set_current_direction(t_direction direction);
 	void           set_current_frame_num(int frame);
 	void           set_model(t_cached_ptr<t_combat_actor_model> model);

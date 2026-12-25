@@ -60,7 +60,8 @@ public:
 	void kick_player(unsigned long player_id);
 	void remove_message_processor(t_network_message_processor* processor);
 	// A message goes in one piece, or in pieces that DirectPlay can send at once.
-	bool send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece, bool returns_at_once);
+	bool send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece = false,
+	          bool returns_at_once = true);
 	void set_accepting_players(bool accepting_players);
 	void set_max_payload(int max_payload)
 	{

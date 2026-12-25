@@ -22,7 +22,7 @@ public:
 	t_scroll_menu(t_window* parent);
 	~t_scroll_menu();
 
-	void         add_item(std::string const& text, t_handler handler, std::string const& help_text);
+	void         add_item(std::string const& text, t_handler handler, std::string const& help_text = "");
 	void         animate();
 	virtual void left_button_down(t_mouse_event const& event);
 	virtual void left_button_up(t_mouse_event const& event);

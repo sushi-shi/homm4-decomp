@@ -38,7 +38,7 @@ public:
 	static void                           cancel_drag();
 	bool                                  accept_drag(t_mouse_event const& event);
 	bool                                  capture_mouse();
-	void                                  close(bool for_children);
+	void                                  close(bool for_children = true);
 	static void                           close_help_balloon();
 	static void                           close_system();
 	virtual void                          drag_event(t_mouse_event const& event);
@@ -82,7 +82,7 @@ public:
 	virtual void                          mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
 	virtual void                          mouse_move(t_mouse_event const& event);
 	void                                  move(t_screen_point point);
-	void                                  move(t_screen_rect const& rect, bool move_children);
+	void                                  move(t_screen_rect const& rect, bool move_children = true);
 	void                                  move_before(t_window* window);
 	void                                  move_before(t_window_list::iterator position);
 	void                                  move_screen_rect(t_screen_rect const& rect, bool move_children);
@@ -102,8 +102,8 @@ public:
 	virtual void                          right_button_down(t_mouse_event const& event);
 	virtual void                          right_button_up(t_mouse_event const& event);
 	virtual void                          right_double_click(t_mouse_event const& event);
-	int                                   run_modal(bool keep_handlers);
-	void                                  set_cursor(t_mouse_window* cursor, bool for_children);
+	int                                   run_modal(bool keep_handlers = false);
+	void                                  set_cursor(t_mouse_window* cursor, bool for_children = true);
 	void                                  set_drop_shadow(bool enabled);
 	void                                  set_help_balloon_text(std::string const& text);
 	void                                  set_keyboard_focus();

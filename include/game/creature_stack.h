@@ -108,7 +108,7 @@ public:
 	virtual int                                        get_speed(t_creature_array const& army) const;
 	virtual t_skill_mastery                            get_stealth_level() const;
 	virtual t_missile_type                             get_missile_type() const;
-	virtual std::string                                get_name(bool with_article, int count) const;
+	virtual std::string                                get_name(bool with_article, int count = -1) const;
 	virtual int                                        get_number() const;
 	virtual t_cached_ptr<t_bitmap_layer>               get_portrait(int size, bool as_living) const;
 	virtual int                                        get_shots() const;

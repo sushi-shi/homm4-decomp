@@ -51,7 +51,7 @@ public:
 	virtual int               get_experience_value(int count) const = 0;
 	virtual int               get_hit_points() const = 0;
 	virtual int               get_luck() const = 0;
-	virtual std::string       get_name(bool with_article, int count) const = 0;
+	virtual std::string       get_name(bool with_article, int count = -1) const = 0;
 	virtual int               get_maximum_spell_points() const = 0;
 	virtual int               get_number() const = 0;
 	virtual float             get_offense(bool ranged) const = 0;

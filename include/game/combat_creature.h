@@ -161,7 +161,7 @@ public:
 	virtual t_abstract_combat_object const* get_const_object() const;
 	virtual std::string                     get_object_name() const;
 	virtual t_combat_object_list            get_objects() const;
-	virtual int                             get_total_hits(bool permanent, t_spell ignored_spell) const;
+	virtual int                             get_total_hits(bool permanent = false, t_spell ignored_spell = k_spell_none) const;
 	virtual bool                            is_alive() const;
 	virtual bool                            is_blocking_attack() const
 	{

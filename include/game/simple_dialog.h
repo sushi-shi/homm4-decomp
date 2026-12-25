@@ -8,7 +8,8 @@
 class t_window;
 
 // Shows a text until the player accepts it. The dialog opens in the middle of the main window or at the mouse.
-void ok_dialog(std::string const& text, t_screen_point point, std::string const& title, bool has_default_result);
+void ok_dialog(std::string const& text, t_screen_point point, std::string const& title = "",
+               bool has_default_result = false);
 void ok_dialog(std::string const& text, bool centered = true, std::string const& title = "",
                bool has_default_result = false);
 

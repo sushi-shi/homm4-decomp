@@ -150,7 +150,7 @@ t_trait_base t_trait_base::operator<<(t_trait_base const& other)
 void add_spells(t_spell_list_effect* effect, int properties)
 {
 	for (t_spell spell = t_spell(0); spell != k_spell_count; enum_incr(spell))
-		if (spell_is(spell, properties, false))
+		if (spell_is(spell, properties))
 			effect->add(spell);
 }
 
@@ -213,7 +213,7 @@ static t_artifact_trait<t_artifact_type> get_shield(int amount)
 
 // The spell works on the target in each combat.
 VA(0x0065f220, 0x34)
-static t_artifact_effect* get_spell_effect(t_spell spell, t_artifact_target target, int amount)
+static t_artifact_effect* get_spell_effect(t_spell spell, t_artifact_target target, int amount = 0)
 {
 	return new t_effect<t_single_spell, k_artifact_effect_spell>(spell, target, amount);
 }
@@ -231,13 +231,13 @@ static t_artifact_effect* get_cast_once_in_combat(t_spell spell, t_artifact_targ
 VA(0x0065f2a0, 0x162)
 static t_trait_base get_magic_armor(t_spell spell)
 {
-	return t_trait_base() << get_armor(200) << get_spell_effect(spell, k_artifact_target_owner, 0);
+	return t_trait_base() << get_armor(200) << get_spell_effect(spell, k_artifact_target_owner);
 }
 
 VA(0x0065f4d0, 0x154)
 static t_trait_base get_magic_shield(t_spell spell)
 {
-	return t_trait_base() << get_shield(30) << get_spell_effect(spell, k_artifact_target_friendly_creatures, 0);
+	return t_trait_base() << get_shield(30) << get_spell_effect(spell, k_artifact_target_friendly_creatures);
 }
 
 // More creatures of all levels.
@@ -691,14 +691,14 @@ static t_artifact_effect* get_combined_effect(int set)
 		artifacts.push_back(k_artifact_necklace_of_balance);
 		artifacts.push_back(k_artifact_flame_of_chaos);
 		artifacts.push_back(k_artifact_ice_scales);
-		trait << get_spell_effect(k_spell_magic_mirror, k_artifact_target_owner, 0);
+		trait << get_spell_effect(k_spell_magic_mirror, k_artifact_target_owner);
 		break;
 	case 2:
 		artifacts.push_back(k_artifact_tiger_armor);
 		artifacts.push_back(k_artifact_tiger_helm);
 		artifacts.push_back(k_artifact_frost_hammer);
 		trait << get_ability(k_ability_regeneration);
-		trait << get_spell_effect(k_spell_dragon_strength, k_artifact_target_owner, 0);
+		trait << get_spell_effect(k_spell_dragon_strength, k_artifact_target_owner);
 		break;
 	case 3:
 		artifacts.push_back(k_artifact_harmonic_chainmail);
@@ -749,7 +749,7 @@ static t_artifact_trait<t_artifact_type> get_cloak_of_darkness()
 
 	add_spells(effect, k_town_death);
 	result << effect;
-	result << get_spell_effect(k_spell_protection_from_life, k_artifact_target_owner, 0);
+	result << get_spell_effect(k_spell_protection_from_life, k_artifact_target_owner);
 	result << get_combined_effect(0);
 	return result;
 }
@@ -766,7 +766,7 @@ static t_artifact_trait<t_artifact_type> get_ring_of_light()
 
 	add_spells(effect, k_town_life);
 	result << effect;
-	result << get_spell_effect(k_spell_protection_from_death, k_artifact_target_owner, 0);
+	result << get_spell_effect(k_spell_protection_from_death, k_artifact_target_owner);
 	result << get_combined_effect(0);
 	return result;
 }
@@ -801,7 +801,7 @@ static t_artifact_trait<t_artifact_type> get_frost_hammer()
 	t_artifact_trait<t_artifact_type> result;
 
 	result << get_weapon(true, false, 250);
-	result << get_spell_effect(k_spell_freeze, k_artifact_target_owner, 0);
+	result << get_spell_effect(k_spell_freeze, k_artifact_target_owner);
 	result << get_combined_effect(2);
 	return result;
 }
@@ -841,8 +841,8 @@ static t_artifact_trait<t_artifact_type> get_flame_of_chaos()
 
 	add_spells(effect, k_town_chaos);
 	result << effect;
-	result << get_spell_effect(k_spell_protection_from_order, k_artifact_target_owner, 0);
-	result << get_spell_effect(k_spell_cold_resistance, k_artifact_target_owner, 0);
+	result << get_spell_effect(k_spell_protection_from_order, k_artifact_target_owner);
+	result << get_spell_effect(k_spell_cold_resistance, k_artifact_target_owner);
 	result << get_combined_effect(1);
 	return result;
 }
@@ -856,8 +856,8 @@ static t_artifact_trait<t_artifact_type> get_ice_scales()
 
 	add_spells(effect, k_town_order);
 	result << effect;
-	result << get_spell_effect(k_spell_protection_from_chaos, k_artifact_target_owner, 0);
-	result << get_spell_effect(k_spell_fire_resistance, k_artifact_target_owner, 0);
+	result << get_spell_effect(k_spell_protection_from_chaos, k_artifact_target_owner);
+	result << get_spell_effect(k_spell_fire_resistance, k_artifact_target_owner);
 	result << get_combined_effect(1);
 	return result;
 }
@@ -906,7 +906,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_adamantine_armor, get_armor(500)),
 		t_artifact_trait<t_artifact_type>(k_artifact_adamantine_shield, get_shield(50)),
 		t_artifact_trait<t_artifact_type>(k_artifact_amulet_of_fear,
-			get_spell_effect(k_spell_fear, k_artifact_target_owner, 0)),
+			get_spell_effect(k_spell_fear, k_artifact_target_owner)),
 		t_artifact_trait<t_artifact_type>(k_artifact_amulet_of_the_undertaker, get_skill(k_skill_necromancy, 10)),
 		t_artifact_trait<t_artifact_type>(k_artifact_ankh_of_life, get_skill(k_skill_resurrection, 10)),
 		t_artifact_trait<t_artifact_type>(k_artifact_apprentices_handbook, get_spell_book(1)),
@@ -929,7 +929,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 			<< get_weapon(true, true, 50),
 		t_artifact_trait<t_artifact_type>(k_artifact_binding_liquid, get_spell_charges(k_spell_bind_flyer, 1, 0)),
 		t_artifact_trait<t_artifact_type>(k_artifact_boots_of_levitation,
-			get_spell_effect(k_spell_water_walk, k_artifact_target_owner, 0)),
+			get_spell_effect(k_spell_water_walk, k_artifact_target_owner)),
 		t_artifact_trait<t_artifact_type>(k_artifact_boots_of_speed, get_movement(50, true, false)),
 		t_artifact_trait<t_artifact_type>(k_artifact_bow_of_the_white_stag, get_weapon(false, true, 500))
 			<< get_ability(k_ability_ranged),
@@ -973,9 +973,9 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 			<< get_sword(30, 30),
 		t_artifact_trait<t_artifact_type>(k_artifact_demonary, get_demonary(100)),
 		t_artifact_trait<t_artifact_type>(k_artifact_dragon_scale_armor, get_armor(250))
-			<< get_spell_effect(k_spell_fire_resistance, k_artifact_target_owner, 0),
+			<< get_spell_effect(k_spell_fire_resistance, k_artifact_target_owner),
 		t_artifact_trait<t_artifact_type>(k_artifact_dragon_scale_shield, get_shield(25))
-			<< get_spell_effect(k_spell_fire_resistance, k_artifact_target_friendly_creatures, 0),
+			<< get_spell_effect(k_spell_fire_resistance, k_artifact_target_friendly_creatures),
 		t_artifact_trait<t_artifact_type>(k_artifact_druids_chain, get_skill(k_skill_summoning, 1)),
 		t_artifact_trait<t_artifact_type>(k_artifact_dwarven_hammer, get_weapon(true, false, 100)),
 		t_artifact_trait<t_artifact_type>(k_artifact_dwarven_shield, get_shield(20)),
@@ -985,8 +985,8 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_equestrians_gloves, get_movement(25, true, false)),
 		t_artifact_trait<t_artifact_type>(k_artifact_fireproof_boots, get_terrain(k_terrain_volcanic)),
 		t_artifact_trait<t_artifact_type>(k_artifact_fizbin_of_misfortune,
-			get_spell_effect(k_spell_misfortune, k_artifact_target_enemy_creatures, 0))
-			<< get_spell_effect(k_spell_misfortune, k_artifact_target_enemy_heroes, 0),
+			get_spell_effect(k_spell_misfortune, k_artifact_target_enemy_creatures))
+			<< get_spell_effect(k_spell_misfortune, k_artifact_target_enemy_heroes),
 		t_artifact_trait<t_artifact_type>(k_artifact_flaming_arrow, get_ability(k_ability_area_effect)),
 		t_artifact_trait<t_artifact_type>(k_artifact_flaming_sword, get_sword(30, 30))
 			<< get_magic_weapon(40, 4, 1, true, false, k_damage_fire),
@@ -1043,7 +1043,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_mind_shield, get_mind_shield()),
 		t_artifact_trait<t_artifact_type>(k_artifact_minotaurs_battleax, get_weapon(true, false, 500)),
 		t_artifact_trait<t_artifact_type>(k_artifact_mirror_of_spell_turning,
-			get_spell_effect(k_spell_magic_mirror, k_artifact_target_owner, 0)),
+			get_spell_effect(k_spell_magic_mirror, k_artifact_target_owner)),
 		t_artifact_trait<t_artifact_type>(k_artifact_monks_mace, get_damage(30)),
 		t_artifact_trait<t_artifact_type>(k_artifact_mullichs_helm_of_leadership, get_morale(2))
 			<< get_speed(k_artifact_target_friendly_creatures, 1),
@@ -1208,7 +1208,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_frost_hammer, get_frost_hammer()),
 		t_artifact_trait<t_artifact_type>(k_artifact_harmonic_chainmail,
 			get_defense(true, true, k_artifact_target_owner, 150))
-			<< get_spell_effect(k_spell_spiritual_fervor, k_artifact_target_owner, 0)
+			<< get_spell_effect(k_spell_spiritual_fervor, k_artifact_target_owner)
 			<< get_combined_effect(3),
 		t_artifact_trait<t_artifact_type>(k_artifact_necklace_of_muses, get_mana(15, 5) << get_combined_effect(3)),
 		t_artifact_trait<t_artifact_type>(k_artifact_aiffes_mandolin, get_aiffes_mandolin()),
@@ -1216,7 +1216,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_flame_of_chaos, get_flame_of_chaos()),
 		t_artifact_trait<t_artifact_type>(k_artifact_ice_scales, get_ice_scales()),
 		t_artifact_trait<t_artifact_type>(k_artifact_archmages_hat, get_mana(10, 2))
-			<< get_spell_effect(k_spell_blur, k_artifact_target_owner, 0)
+			<< get_spell_effect(k_spell_blur, k_artifact_target_owner)
 			<< get_combined_effect(4),
 		t_artifact_trait<t_artifact_type>(k_artifact_staff_of_disruption, get_staff_of_disruption()),
 		t_artifact_trait<t_artifact_type>(k_artifact_wayfaring_boots, get_mana(10, 0))
@@ -1231,7 +1231,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 			<< get_combined_effect(4),
 		t_artifact_trait<t_artifact_type>(k_artifact_ring_of_flares, get_ring_of_flares()),
 		t_artifact_trait<t_artifact_type>(k_artifact_angelfeather_cloak, get_mana(10, 0))
-			<< get_spell_effect(k_spell_flight, k_artifact_target_owner, 0)
+			<< get_spell_effect(k_spell_flight, k_artifact_target_owner)
 			<< get_cast_once_in_combat(k_spell_celestial_armor, k_artifact_target_owner, 300)
 			<< get_combined_effect(4)};
 
@@ -1464,10 +1464,10 @@ static t_artifact_trait<t_hero_class> const* get_class_definitions(int& count)
 		t_artifact_trait<t_hero_class>(k_hero_class_field_marshal, get_damage(10)),
 		t_artifact_trait<t_hero_class>(k_hero_class_lord_commander, get_morale(2)),
 		t_artifact_trait<t_hero_class>(k_hero_class_crusader,
-			get_spell_effect(k_spell_spiritual_fervor, k_artifact_target_owner, 0)),
+			get_spell_effect(k_spell_spiritual_fervor, k_artifact_target_owner)),
 		t_artifact_trait<t_hero_class>(k_hero_class_illusionist, get_illusionist_ability()),
 		t_artifact_trait<t_hero_class>(k_hero_class_reaver,
-			get_spell_effect(k_spell_bloodlust, k_artifact_target_owner, 0)),
+			get_spell_effect(k_spell_bloodlust, k_artifact_target_owner)),
 		t_artifact_trait<t_hero_class>(k_hero_class_pyromancer, get_ability(k_ability_fire_shield)),
 		t_artifact_trait<t_hero_class>(k_hero_class_warden, get_defense(10)),
 		t_artifact_trait<t_hero_class>(k_hero_class_archmage, get_archmage_ability()),
@@ -1477,17 +1477,17 @@ static t_artifact_trait<t_hero_class> const* get_class_definitions(int& count)
 		t_artifact_trait<t_hero_class>(k_hero_class_paladin, get_ability(k_ability_death_protection)),
 		t_artifact_trait<t_hero_class>(k_hero_class_battle_mage, get_battle_mage_ability()),
 		t_artifact_trait<t_hero_class>(k_hero_class_assassin,
-			get_spell_effect(k_spell_haste, k_artifact_target_owner, 0)),
+			get_spell_effect(k_spell_haste, k_artifact_target_owner)),
 		t_artifact_trait<t_hero_class>(k_hero_class_fireguard, get_ability(k_ability_fire_resistance)),
 		t_artifact_trait<t_hero_class>(k_hero_class_green_knight, get_beastmaster_ability()),
 		t_artifact_trait<t_hero_class>(k_hero_class_guildmaster, get_ability(k_ability_stunning)),
 		t_artifact_trait<t_hero_class>(k_hero_class_prophet,
-			get_spell_effect(k_spell_holy_armor, k_artifact_target_owner, 0)),
+			get_spell_effect(k_spell_holy_armor, k_artifact_target_owner)),
 		t_artifact_trait<t_hero_class>(k_hero_class_seer, get_scouting(2)),
 		t_artifact_trait<t_hero_class>(k_hero_class_ninja, get_ability(k_ability_poison)),
 		t_artifact_trait<t_hero_class>(k_hero_class_fire_diviner, get_fire_diviner_ability()),
 		t_artifact_trait<t_hero_class>(k_hero_class_bard,
-			get_spell_effect(k_spell_fortune, k_artifact_target_owner, 0)),
+			get_spell_effect(k_spell_fortune, k_artifact_target_owner)),
 		t_artifact_trait<t_hero_class>(k_hero_class_cardinal, get_skill(k_skill_resurrection, 5)),
 		t_artifact_trait<t_hero_class>(k_hero_class_wizard_king,
 			get_spell_attack(k_spell_misfortune, true, true, 100)),
@@ -1499,7 +1499,7 @@ static t_artifact_trait<t_hero_class> const* get_class_definitions(int& count)
 		t_artifact_trait<t_hero_class>(k_hero_class_heretic, get_ability(k_ability_ignore_wards)),
 		t_artifact_trait<t_hero_class>(k_hero_class_summoner, get_skill(k_skill_summoning, 1)),
 		t_artifact_trait<t_hero_class>(k_hero_class_shadow_mage,
-			get_spell_effect(k_spell_blur, k_artifact_target_owner, 0)),
+			get_spell_effect(k_spell_blur, k_artifact_target_owner)),
 		t_artifact_trait<t_hero_class>(k_hero_class_wizard, get_spell_cost_effect(k_artifact_target_owner, -2, 0)),
 		t_artifact_trait<t_hero_class>(k_hero_class_enchanter, get_enchanter_ability()),
 		t_artifact_trait<t_hero_class>(k_hero_class_lich, get_ability(k_ability_aging)),

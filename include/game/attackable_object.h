@@ -40,7 +40,7 @@ public:
 	virtual t_abstract_combat_object const* get_const_object() const = 0;
 	virtual std::string                     get_object_name() const = 0;
 	virtual t_combat_object_list            get_objects() const = 0;
-	virtual int                             get_total_hits(bool permanent, t_spell ignored_spell) const = 0;
+	virtual int                             get_total_hits(bool permanent = false, t_spell ignored_spell = k_spell_none) const = 0;
 	virtual bool                            has_ability(t_creature_ability ability) const;
 	virtual bool                            is_alive() const = 0;
 	virtual bool                            is_blocking_attack() const;

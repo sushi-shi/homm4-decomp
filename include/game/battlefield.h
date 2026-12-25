@@ -302,7 +302,7 @@ public:
 	void                                set_auto_combat(bool is_local, bool enabled);
 	void                                set_buttons();
 	void                                set_combat_window(t_combat_window* window);
-	void                                set_current_action(t_combat_actor& actor, t_combat_actor_action_id action, int frame);
+	void                                set_current_action(t_combat_actor& actor, t_combat_actor_action_id action, int frame = 0);
 	void                                set_current_direction(t_combat_actor& actor, t_direction direction);
 	void                                set_current_direction_and_action(t_combat_actor& actor, t_direction direction,
 	                                                                     t_combat_actor_action_id action, int frame);

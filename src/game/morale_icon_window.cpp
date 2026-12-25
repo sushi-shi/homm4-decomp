@@ -44,10 +44,10 @@ void t_morale_icon_display::set_value(int morale)
 {
 	std::string text;
 
-	if (morale < -10)
-		morale = -10;
-	else if (morale > 10)
-		morale = 10;
+	if (morale < -k_max_morale)
+		morale = -k_max_morale;
+	else if (morale > k_max_morale)
+		morale = k_max_morale;
 	set_frame(format_string("%i morale", morale));
 	if (morale != 0)
 		text = format_string("%+i ", morale) + k_morale_text.get();

@@ -208,6 +208,8 @@ unsigned short t_battlefield_cell::get_version()
 	return 1;
 }
 
+// Evidence: the asserts are those of the debug build of 2002, whose code is equal to this but for the version. Which two of
+// is_obscured, has_gate and is_obstacle_allowed the third and fourth ask for does not show there: these two are our reading.
 VA(0x00583d90, 0x142)
 bool t_battlefield_cell::read(std::streambuf& stream, unsigned short version)
 {
@@ -215,11 +217,16 @@ bool t_battlefield_cell::read(std::streambuf& stream, unsigned short version)
 		return false;
 	m_terrain_type = get<unsigned char>(stream);
 	m_terrain_subtype = get<unsigned char>(stream);
-	m_is_forbidden = get<unsigned char>(stream) != 0;
+	m_is_forbidden = get<char>(stream) != 0;
 	if (version >= 1)
-		m_has_no_grid = get<unsigned char>(stream) != 0;
+		m_has_no_grid = get<char>(stream) != 0;
 	else
 		m_has_no_grid = false;
+	assert(!m_has_brush);
+	assert(!m_is_quicksand);
+	assert(!m_is_obscured);
+	assert(!m_has_gate);
+	assert(m_objects.empty());
 	return true;
 }
 

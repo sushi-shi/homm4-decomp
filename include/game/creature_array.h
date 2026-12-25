@@ -10,7 +10,6 @@
 #include <streambuf>
 
 #include "adv_object_map_info.h"
-#include "ai_army_data_cache.h"
 #include "ai_importance.h"
 #include "counted_ptr.h"
 #include "creature_stack.h"
@@ -18,6 +17,7 @@
 #include "uncopyable.h"
 
 class t_abstract_town;
+class t_ai_army_data_cache;
 
 // How the army stands at the begin of a battle. The names are those of the buttons in the dialog of the army.
 enum t_formation_type

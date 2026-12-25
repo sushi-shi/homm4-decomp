@@ -2,6 +2,8 @@
 
 #include "adv_artifact.h"
 
+#include <assert.h>
+
 #include "adv_object_model.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
@@ -455,7 +457,23 @@ t_adv_spell_artifact::t_adv_spell_artifact(std::string const& model_name, t_qual
 	if (type.major_subtype() == k_artifact_scroll)
 		m_artifact = get_scroll_artifact(k_spell_bless);
 	else
+	{
+		assert(type.major_subtype() == k_artifact_parchment);
 		m_artifact = get_parchment(k_spell_bless);
+	}
+}
+
+// Dead in retail (never called).
+t_adv_spell_artifact::t_adv_spell_artifact(t_artifact_type type, t_spell spell)
+	: t_adv_artifact(type)
+{
+	if (type == k_artifact_scroll)
+		m_artifact = get_scroll_artifact(spell);
+	else
+	{
+		assert(type == k_artifact_parchment);
+		m_artifact = get_parchment(spell);
+	}
 }
 
 VA(0x00430e10, 0x2fb)
@@ -465,14 +483,17 @@ bool t_adv_spell_artifact::read_from_map(std::streambuf& stream, t_progress_hand
 
 	if (version > 1)
 		return false;
-	if (version != 0)
-	{
-		t_spell spell = static_cast<t_spell>(get<int>(stream));
+	if (version == 0)
+		return true;
 
-		if (get_type().major_subtype() == k_artifact_scroll)
-			m_artifact = get_scroll_artifact(spell);
-		else
-			m_artifact = get_parchment(spell);
+	t_spell spell = static_cast<t_spell>(get<int>(stream));
+
+	if (get_type().major_subtype() == k_artifact_scroll)
+		m_artifact = get_scroll_artifact(spell);
+	else
+	{
+		assert(get_type().major_subtype() == k_artifact_parchment);
+		m_artifact = get_parchment(spell);
 	}
 	return true;
 }

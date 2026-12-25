@@ -290,6 +290,7 @@ namespace
 		t_remote_battlefield_creator(t_combat_window* window, t_combat_context* context, int const* dampener_bonuses,
 		                             t_combat_escape_data const* escape_data, t_town_image_level castle_level,
 		                             t_town_type town_type, bool is_garrison);
+		virtual ~t_remote_battlefield_creator();
 
 		virtual t_counted_ptr<t_battlefield> create(t_screen_point const& view_size, t_battlefield_terrain_map& map,
 		                                            std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
@@ -335,6 +336,11 @@ namespace
 			m_dampener_bonuses[i] = dampener_bonuses[i];
 	}
 
+	// Evidence: LINK merged it with that of t_normal_battlefield_creator, as it does only with two ordinary functions.
+	t_remote_battlefield_creator::~t_remote_battlefield_creator()
+	{
+	}
+
 	VA(0x00629770, 0x9f)
 	t_counted_ptr<t_battlefield> t_remote_battlefield_creator::create(
 		t_screen_point const& view_size, t_battlefield_terrain_map& map,
@@ -361,7 +367,7 @@ namespace
 		{
 			get_network_manager()->add_message_processor(this);
 		}
-		virtual ~t_surrender_request_listener();
+		~t_surrender_request_listener();
 
 		virtual bool process_message(t_counted_ptr<t_network_message> message);
 

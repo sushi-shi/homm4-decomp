@@ -12,7 +12,7 @@ build/debug/. Only `homm4 sema shape` reads it.
 VC6 orders the functions of an object by heap addresses, which move with the
 length of every path it is given, and writes the source's path and the time
 into the names of unnamed namespaces. So it sees fixed paths, C:\\Work\\game\\x.cpp
-(links of the Wine prefix, made by `homm4 init`), and a clock that stands still.
+and C:\\Work\\game\\x.h (links of the Wine prefix), and a clock that stands still.
 """
 from __future__ import annotations
 
@@ -76,9 +76,9 @@ def program(compiler: str) -> Path:
 
 
 def search(compiler: str) -> str:
-    """INCLUDE. The original headers stood beside the sources and so came first: the game has a signal.h, as the
-    C library does."""
-    return ";".join(map(wine.drive, [*includes(), toolchain(compiler) / "include"]))
+    """INCLUDE. The game's headers are not in it: they stand beside the sources, where `#include "x.h"` looks first."""
+    folders = [folder for folder in includes() if folder not in wine.GAME_FOLDERS]
+    return ";".join(map(wine.drive, [*folders, toolchain(compiler) / "include"]))
 
 
 def inputs(unit: str) -> list[Path]:
@@ -113,6 +113,7 @@ def wanted(unit: str, flags: list[str]) -> str:
 def compile_to(out: Path, unit: str, flags: list[str], cl: Path | None = None, **extra: str) -> list[str]:
     """Compile a unit to `out`, without a time stamp, and return the warnings. `cl` is the CL of a copied toolchain."""
     row = sources()[unit]
+    wine.gather()
     if (header := header_of(flags, "/Yu")) and out.parent != BASE:
         # The compiler gets the same short path in every folder.
         (out.parent / header.name).unlink(missing_ok=True)

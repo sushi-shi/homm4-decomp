@@ -30,6 +30,10 @@ from pathlib import Path
 from homm4.core.project import ROOT, SPEC, find_ci, includes, toolchain
 
 PREFIX = ROOT / "build/wineprefix"
+#: The folder on drive C: that the game was compiled in, and the two folders of ours that it was: the original
+#: headers stood beside the sources (docs/matching/README.md, "The folder of the headers").
+GAME = "Work/game"
+GAME_FOLDERS = (ROOT / "src/game", ROOT / "include/game")
 #: The C runtime of the 32-bit programs in the prefix.
 RUNTIME = PREFIX / "drive_c/windows/syswow64/msvcrt.dll"
 SILENT = {
@@ -54,18 +58,49 @@ def windows(path: Path) -> str:
 @cache
 def links() -> dict[str, Path]:
     """Folder on drive C: -> what `homm4 init` links there. The compiler sees only
-    these names: the length of every path it is given moves its heap, and with it
-    the order of the functions it writes."""
-    table = {"Work/game": ROOT / "src/game", "Work/include": ROOT / "include", "Work/vendor": ROOT / "vendor"}
+    these names and `GAME`: the length of every path it is given moves its heap, and
+    with it the order of the functions it writes."""
+    table = {"Work/include": ROOT / "include", "Work/vendor": ROOT / "vendor"}
     for compiler in SPEC["toolchain"]["compilers"]:
         home = "Program Files/Microsoft Visual Studio" if compiler == SPEC["toolchain"]["default"] else compiler
         table[f"{home}/VC98/Include"] = toolchain(compiler) / "include"
     return table
 
 
+def places() -> list[tuple[str, Path]]:
+    """(folder on drive C:, folder of ours) of everything the compiler sees. `GAME` stands there twice."""
+    return [*((GAME, folder) for folder in GAME_FOLDERS), *links().items()]
+
+
+def gather() -> None:
+    """Bring `GAME` up to date: a folder with a link to each source and each header of the game. Several compiles use it at
+    once, so one at a time looks at our folders and changes only what differs; a link that is right is never touched."""
+    folder = PREFIX / "drive_c" / GAME
+    with (PREFIX / "game.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        wanted: dict[str, str] = {}
+        for ours in GAME_FOLDERS:
+            for name in os.listdir(ours):
+                if name in wanted and os.path.lexists(wanted[name]):     # not one that moves just now
+                    raise SystemExit(f"[wine] C:\\Work\\game can hold only one {name}: {wanted[name]} and {ours / name}")
+                wanted[name] = f"{ours}/{name}"
+        if folder.is_symlink():     # a prefix from the time when it was a link to src/game
+            folder.unlink()
+        folder.mkdir(parents=True, exist_ok=True)
+        there = {name: os.readlink(f"{folder}/{name}") for name in os.listdir(folder)}
+        for name in there.keys() - wanted.keys():
+            (folder / name).unlink()
+        for name, target in wanted.items():
+            if there.get(name) != target:
+                fresh = folder / ".new"
+                fresh.unlink(missing_ok=True)
+                fresh.symlink_to(target)
+                fresh.replace(folder / name)
+
+
 def drive(path: Path) -> str:
-    """The C: name of a file or folder below one of the links."""
-    for name, place in links().items():
+    """The C: name of a file or folder below one of the places."""
+    for name, place in places():
         if path.is_relative_to(place):
             return "\\".join(["C:", *name.split("/"), *path.relative_to(place).parts])
     raise SystemExit(f"[wine] {path} has no name on drive C:")

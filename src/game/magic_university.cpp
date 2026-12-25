@@ -279,7 +279,7 @@ float t_magic_university::sum_available_skill_values(t_creature_array const& arm
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero const* hero = army[i].get_hero();
+		t_hero const* hero = army[i].get_const_hero();
 
 		if (hero == 0)
 			continue;

@@ -55,7 +55,10 @@ t_screen_rect const& t_adv_object_flag::get_flag_extent()
 		for (enum_incr(color); color < k_player_color_count; enum_incr(color))
 		{
 			animation = get_flag_animation(color);
-			extent = ::get_extent(extent, animation->get_rect() - get_base_point(*animation));
+
+			t_screen_rect rect = animation->get_rect() - get_base_point(*animation);
+
+			extent = ::get_extent(extent, rect);
 		}
 		g_flag_extent_is_known = true;
 	}

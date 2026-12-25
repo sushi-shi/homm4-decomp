@@ -51,7 +51,7 @@ t_window::on_close()	b4f911769096	read beside 2002, nothing lost
 t_window::on_keyboard_focus_lost()	b4f911769096	read beside 2002, nothing lost
 t_window::on_size_change(const t_screen_rect &)	b4f911769096	read beside 2002, nothing lost
 t_window::on_visibility_change()	b4f911769096	read beside 2002, nothing lost
-t_window::open(const t_screen_rect &, t_window *)	964e0ee48b4e	2002 calls _assert without a condition in front of the first return (a constant text?) and has 7 bytes more in front of is_open; the text is not known
+t_window::open(const t_screen_rect &, t_window *)	964e0ee48b4e	in the branch of the first is_open() 2002 calls something with three arguments (12 bytes) and returns, no condition in front of it (assert(false) is 6 more, a negated text 9 more), and has 4 bytes of locals more (+7); not found
 t_window::open_help_balloon(t_screen_point)	abc72e8385bd	read beside 2002, nothing lost
 t_window::paint(t_paint_surface &)	b4f911769096	read beside 2002, nothing lost
 t_window::paint_changes(t_screen_rect &)	865d47f39296	read beside 2002, nothing lost

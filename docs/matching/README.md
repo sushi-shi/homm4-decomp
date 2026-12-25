@@ -124,9 +124,9 @@ functions with 65,880 calls:
 
 | The pair | What the Mac shows | Other than ours |
 | --- | --- | --- |
-| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions: 38 changed, 6 in units in work |
-| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write`, changed; `t_adventure_frame::game_over` |
-| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three; two changed, `t_adventure_frame::dig` is not exact with it |
+| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions, all changed |
+| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write` and `t_adventure_frame::game_over`, both changed |
+| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three, all changed. `t_adventure_frame::dig` also turns with the number of symbols in front of it |
 | the same, if the second base class only hands on to one table: `get_creature()`, `get_attack_range()` | nothing | |
 | `get()`, the conversion, `->` and `*` of a counted or cached pointer | nothing: both compilers copy them, one load is left | |
 | a const and a plain getter, or a twin in the base class, each with its own address | which one is called | none |
@@ -409,8 +409,38 @@ What this decided about headers:
 - A function that only calls `replace_keywords` or `get_mouse_position` does not see the classes `t_keyword_replacer` and
   `t_windows_game`. 27 units and about ten said so, against four that did.
 - 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
-- `debug_message.h` reads `<iostream>`: the four sources that send such a message and its own source all have the initializers.
+- `debug_message.h` reads `<iostream>`: every source that sends such a message and its own source have the initializers.
+- In the debug build `adv_object_model.h` itself had `<iostream>`, as its first include. All 14 units that include it have the
+  initializers there, and with the line all 14 have as many as in the debug build. Every header that it reads is also read by units
+  without them. `adv_mages_chest` and `adv_medicine_wagon` included it, too, by the same numbers. `adv_border_gate`,
+  `adv_border_guard` and `adv_keymaster_tent` read `<iostream>` between `army.h` and the end of `basic_dialog.h`, and `mine` and
+  `town` later than their `adv_object_model.h` stands with us: which header brought it there is not known.
 - `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
+
+### `<iostream>` without a use
+
+Nothing in our text prints to a stream of `<iostream>`. Where the initializers are, the header is left over from something that
+the release dropped, or that somebody had taken out:
+
+| units | what explains the header |
+|:---|:---|
+| the 18 with a `catch (std::exception& error)` | most likely a message with the exception in it. All 43 handlers for `std::exception` have a place on the stack for the object. The compiler gives one only to a named object (measured; without a name it writes 0), but only the handler in `t_battlefield::end_combat` reads it. That one still builds the text "send_remote_combat_completed threw exception " and what the exception says, and nothing reads the text |
+| `windows_game`, `sorted_clip_list`, `main_menu`, `mage_guild_window`, `dialog_garrison` | their messages: the debug build has the three calls of each |
+| `adventure_frame` | `net_async_disconnected`: the debug build has the three calls of one message more than ours |
+| `campaign_file`, `campaign_file_header` | not explained. The debug build reads it in front of the header of the class |
+| `combat_ai_defend_action`, `combat_ai_move_action`, `combat_ai_ranged_area_action`, `combat_ai_ranged_single_action`, `combat_ai_spell_single_action`, `combat_ai_wait_action` | not explained. The debug build reads it behind all others, in each of the six under the same number, 59 |
+| `blacksmith_window`, `dialog_score`, `heroes4`, `high_scores`, `score_computer`, `stationary_combat_object` | not explained |
+| `combat_grid_colors`, `cross_campaign_carryover`, `network_peer`, `turn_duration_timer` | not explained. Only Complete has it, so the debug build cannot say |
+
+In the units that are not explained no function of the debug build has the calls of a message. The 39 units
+whose calls look like it were compared function by function, too: outside the network code all of them are ordinary calls.
+
+The functions of `combat_window` and `adventure_frame` that send to the other computer are longer in the debug build and send two
+messages each, but they are older code: that build has no `t_network_message` and no `t_network_manager`, it sent a
+`CommMsgBuffer` through `t_network_session`. They say nothing about the text of Complete.
+
+Most other headers of the library would not show if nothing used them. Only those with static objects leave initializers, such as
+`<iostream>`, `<locale>` and `<fstream>` (see the table of `precompiled.h` below).
 
 **Complete decides, 2002 only proposes.** Before an include goes because of a number, build the unit and ask
 `homm4 order UNIT`: a line "missing" or "initializers" says that Complete's unit has the constants of that header.
@@ -707,14 +737,20 @@ thing that shows its code:
 | nothing | 5 |
 
 Of the last five, two are in the debug map with other parameters (`add_map_renderer` and `add_renderer`, which Complete has expanded)
-and two in another class (`is_river` and `calculate_purchase_options`). Only `t_cross_campaign_carryover::load_carryover_file` is
-ours alone. The ten with another size are never called: `t_town::t_town()`, `t_bink_wrapper::write`, `shut_down`,
-`write_footprint`, `set_bitmaps`, the constructor of `t_adventure_event_set_owner` for an army, and `create`, `write`, `open` and
-`add` of `t_transition_mask`, `t_image_sequence_24`, `t_resource_shared_file` and `t_subtype_table`.
+and two in another class: `is_river` is the counterpart of `is_land`, which is exact and has the same size and calls there, and
+`calculate_purchase_options` has its size and all 15 calls with the plain numbers of artifacts that the class had in 2002. Only
+`t_cross_campaign_carryover::load_carryover_file` is ours alone. The ten with another size are never called: `t_town::t_town()`,
+`t_bink_wrapper::write`, `shut_down`, `write_footprint`, `set_bitmaps`, the constructor of `t_adventure_event_set_owner` for an army,
+and `create`, `write`, `open` and `add` of `t_transition_mask`, `t_image_sequence_24`, `t_resource_shared_file` and `t_subtype_table`.
+
+**The import tables tell of dropped functions, too.** LINK lists the functions of a DLL by the function of an object that uses them
+first: the functions from the last to the first, and inside a function in the order of its code. A dropped function counts. So a call
+of Windows, DirectX, Bink or Miles in a function that the game does not have can be disproved: the debug build's `shut_down` begins
+with `SetWindowLong`, but in Complete that name stands with those of `set_resolution`, which is behind it.
 
 A call in our unoptimized object is no proof that a function was expanded: `draw_map` calls `draw_passability` behind a condition
 that is always false, and the game has nothing of it. What the function refers to has to stand in the optimized caller, too. The
-campaign editor shows 57 functions that no version of the game has ([how](second-target.md#the-campaign-editor-of-complete)).
+campaign editor shows 65 functions that no version of the game has ([how](second-target.md#the-campaign-editor-of-complete)).
 
 ## The precompiled header
 
@@ -911,8 +947,13 @@ copy, and the function moved to its next user. In the original it is a call, so 
   `t_abstract_cache<T>` or `t_pointer_cache<T>`, where the cache is a local variable (`adv_object_strings`, `campaign_file_header`,
   `combat_obstacle_placer`, `heroes4`); `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or
   `t_memory_bitmap<t_pixel_24>` in `bitmap_raw`.
-  The attribute of `??_R3` turns with it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5
-  ("ambiguous") and the others get 1.
+  The attribute of `??_R3` turns with it: where classes have `t_uncopyable` twice among their bases, at most one of a unit gets 5
+  ("ambiguous") and the others get 1. Among `t_abstract_resource_cache_data<T>` and the classes derived from it that is the first one
+  of the walk, whether it is written or not: 36 units have the 5 there, and in 6 no class has it, since one that is not written comes
+  first (often `t_bitmap_group_cache_data`). So the 5 says of the original which class had the lowest place, also between functions,
+  where the order says nothing: in `adv_actor_model_cache` and `scrollbar` all type information stands in the right order, and the 5 is
+  at another class. For the windows with two such bases (`t_window` and `t_map_renderer`) this is not so: in 4 of 7 units a class that
+  is not written stands lower, and the one that is written has the 5 all the same. All of them are right.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
   one was a mistake: a string of a debug function whose text we had guessed.
 - **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In

@@ -108,6 +108,17 @@ other contents, another length, a field that means something else. The rest is t
 information, or a thing without a name. It also counts what stands out of order, and names the exact functions whose cleanups do
 (`homm4.build.causes`). It reads the same files as `--beside` and `build/gen/funclets.tsv`.
 
+`homm4 link-diff --in-order` tells before the last link what the right order would not repair in the data. It lays every section of our
+objects and of the libraries at the address that its names have in the original, common variables too, and translates the addresses in
+it (`homm4.build.in_order`). What is not equal then, and each gap or overlap between two sections, has a cause of its own. .bss has no
+bytes to compare, but a variable that is missing or too small leaves a gap there. It reads the objects that went into the link, so ask
+right after it.
+
+```
+ link/heroes4.exe  link/heroes4.map  link/heroes4.rsp  objdiff/base/*.obj  *.lib --> sections, sizes, alignments ---+
+ gen/link_view.exe  gen/symbol_names.tsv --> the addresses of their names, the bytes --------------------------------+--> --in-order --> text
+```
+
 `homm4 link-diff --merged` lists the functions that LINK made one in the original and not in ours, or the other way round. It pairs
 the two images by the slots of their virtual tables, which also name the adjustors. LINK merges only functions whose checksums are
 equal ([the rule](../matching/README.md#what-the-choice-among-equal-functions-says)), so it says what the compiler put into each.

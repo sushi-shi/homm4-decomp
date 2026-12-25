@@ -9,7 +9,6 @@ compiler brings the original, `source` if none does.
 
 | Function | Unit | Decision | What is left |
 | --- | --- | --- | --- |
-| `0x006962a0` `t_dialog_caravan_view::init_dialog` | `dialog_caravan_view` | | not examined |
 
 ## How a row is closed
 

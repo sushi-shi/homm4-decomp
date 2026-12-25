@@ -111,7 +111,9 @@ first C object names `SmartHeap_malloc`, then the game names, in this order, ope
 - **zlib is complete.** Its 13 objects have 71 functions, each in a section of its own, and none of the map of 2002 is missing.
   LINK dropped 13 of them, in the original and with us.
 - **The runtime** comes in whole objects from the same libraries, so its dropped functions are there, too. Open is only the one
-  object of GameSpy above: `qsort` would be three functions, `strlwr` one.
+  object of GameSpy above. We name `qsort`, which has three functions and which the published
+  `darray.c` calls. The objects by compiler and the order of the runtime's objects are the original's with it, but they are with
+  `strlwr`, too, which has one function.
 - **SmartHeap's stand-in lacks its dropped functions.** That there were some is a conclusion: something names each of the 142
   functions in the program, and no code stands between them that nothing reaches. Objects that LINK takes as a whole would have
   left some. How many is not known: the published interface of version 5.0 has 57 functions, and 42 of them are not in the

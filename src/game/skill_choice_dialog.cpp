@@ -33,7 +33,7 @@
 #include "toggle_button.h"
 #include "va.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 DATA(0x00ac3d78)
 static t_bitmap_group_cache k_skill_choice_bitmaps("dialog.choose_skill");
@@ -348,5 +348,6 @@ void receive_skill_choice(t_network_message* message, t_window* parent, t_advent
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

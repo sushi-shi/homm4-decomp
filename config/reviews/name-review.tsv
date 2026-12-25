@@ -2598,10 +2598,10 @@ enumerator	t_network_message_type::k_message_move_to_attack	include/game/network
 enumerator	t_network_message_type::k_message_necromancy_results	include/game/network_message.h	-
 enumerator	t_network_message_type::k_message_new_class	include/game/network_message.h	-
 enumerator	t_network_message_type::k_message_no_retreat	include/game/network_message.h	-
-enumerator	t_network_message_type::k_message_password	include/game/network_message.h	text: password
-enumerator	t_network_message_type::k_message_password_canceled	include/game/network_message.h	-
+enumerator	t_network_message_type::k_message_password_cancelled	include/game/network_message.h	-
 enumerator	t_network_message_type::k_message_password_chosen	include/game/network_message.h	-
 enumerator	t_network_message_type::k_message_password_entered	include/game/network_message.h	-
+enumerator	t_network_message_type::k_message_password_protection	include/game/network_message.h	-
 enumerator	t_network_message_type::k_message_player_eliminated	include/game/network_message.h	-
 enumerator	t_network_message_type::k_message_player_funds	include/game/network_message.h	-
 enumerator	t_network_message_type::k_message_player_joined	include/game/network_message.h	-
@@ -2701,6 +2701,7 @@ enumerator	t_garrison_scriptable_event::k_garrison_event_entered	include/game/ow
 enumerator	t_garrison_scriptable_event::k_garrison_event_lose_combat	include/game/ownable_garrisonable_adv_object.h	-
 enumerator	t_garrison_scriptable_event::k_garrison_event_win_combat	include/game/ownable_garrisonable_adv_object.h	-
 enumerator	t_garrison_scriptable_event::k_garrison_scriptable_event_count	include/game/ownable_garrisonable_adv_object.h	-
+enumerator	-::k_table_size	include/game/palette_creator.h	-
 enumerator	t_path_arrow_color::k_path_arrow_color_count	include/game/path_arrow.h	-
 enumerator	t_path_arrow_color::k_path_arrow_green	include/game/path_arrow.h	text: green
 enumerator	t_path_arrow_color::k_path_arrow_red	include/game/path_arrow.h	text: red
@@ -5594,8 +5595,6 @@ constant	k_font_name	src/game/standard_fonts.cpp	-
 constant	k_stationary_object_version	src/game/stationary_combat_object.cpp	-
 constant	-::k_steal_all_registration	src/game/steal_enchantment.cpp	-
 constant	k_text_steal_enchantment	src/game/steal_enchantment.cpp	-
-constant	k_frozen_brightness	src/game/stoning_animation.cpp	-
-constant	k_frozen_saturation	src/game/stoning_animation.cpp	-
 constant	-::k_smoke_registration	src/game/summon_obstacle.cpp	-
 constant	k_rock_growth_registration	src/game/summon_obstacle.cpp	-
 constant	k_text_too_close	src/game/summon_obstacle.cpp	-
@@ -5960,6 +5959,8 @@ variable	g_unicode_version_name	src/game/windows_game.cpp	-
 variable	g_was_inactive	src/game/windows_game.cpp	-
 variable	g_windows_game	src/game/windows_game.cpp	-
 member	t_abstract_adventure_map::m_impl	include/game/abstract_adventure_map.h	-
+member	t_abstract_adventure_map::t_apply_height_map_result::height_changes	include/game/abstract_adventure_map.h	-
+member	t_abstract_adventure_map::t_apply_height_map_result::points	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_map::t_params::num_levels	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_map::t_params::terrain_random_seed	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_tile::m_intersecting_object_ids	include/game/abstract_adventure_tile.h	-
@@ -7836,6 +7837,7 @@ member	t_creature_stack::m_timed_bonuses	include/game/creature_stack.h	-
 member	t_stack_with_backpack::m_active_spells	include/game/creature_stack.h	-
 member	t_stack_with_backpack::m_backpack	include/game/creature_stack.h	-
 member	t_temporary_bonus::amount	include/game/creature_stack.h	-
+member	t_temporary_bonus::source	include/game/creature_stack.h	-
 member	t_temporary_bonus::stat	include/game/creature_stack.h	-
 member	t_timed_bonus::time	include/game/creature_stack.h	-
 member	t_creature_traits::abilities	include/game/creature_traits.h	-
@@ -9109,6 +9111,8 @@ member	t_paint_surface::m_screen_rect	include/game/paint_surface.h	get_screen_re
 member	t_paint_surface::m_surface	include/game/paint_surface.h	-
 member	t_paint_surface::m_surface_origin	include/game/paint_surface.h	-
 member	t_paint_surface::m_window_origin	include/game/paint_surface.h	get_window_origin
+member	t_palette_creator::m_colors	include/game/palette_creator.h	-
+member	t_palette_creator::m_table	include/game/palette_creator.h	-
 member	t_password_challenge_listener::m_dialog	include/game/password_challenge_listener.h	-
 member	t_password_challenge_listener::m_entries	include/game/password_challenge_listener.h	-
 member	t_password_challenge_listener::m_is_cancelled	include/game/password_challenge_listener.h	-
@@ -9379,6 +9383,7 @@ member	t_saved_game_header::level_count	include/game/saved_game_header.h	-
 member	t_saved_game_header::loss_condition	include/game/saved_game_header.h	-
 member	t_saved_game_header::map_difficulty	include/game/saved_game_header.h	-
 member	t_saved_game_header::map_name	include/game/saved_game_header.h	-
+member	t_saved_game_header::random_seed	include/game/saved_game_header.h	-
 member	t_saved_game_header::scenario_number	include/game/saved_game_header.h	-
 member	t_saved_game_header::size	include/game/saved_game_header.h	-
 member	t_saved_game_header::teams	include/game/saved_game_header.h	-
@@ -10070,8 +10075,6 @@ member	-::t_object_info::height	src/game/abstract_adventure_map.cpp	-
 member	-::t_object_info::placement_num	src/game/abstract_adventure_map.cpp	-
 member	-::t_object_info_array::m_count	src/game/abstract_adventure_map.cpp	get_count
 member	-::t_object_info_array::m_infos	src/game/abstract_adventure_map.cpp	-
-member	t_abstract_adventure_map::t_apply_height_map_result::height_changes	src/game/abstract_adventure_map.cpp	-
-member	t_abstract_adventure_map::t_apply_height_map_result::points	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::m_next_placement_num	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::m_object_infos	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::m_properties	src/game/abstract_adventure_map.cpp	-

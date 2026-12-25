@@ -819,7 +819,7 @@ int get_linear_volume(int volume)
 		return 0;
 	if (volume >= DSBVOLUME_MAX)
 		return 100;
-	return exp(volume * k_log_2 * 0.001) * 100.0;
+	return exp(volume * k_log_2 / 1000.0) * 100.0;
 }
 
 VA(0x0085d210, 0xab)

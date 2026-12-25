@@ -41,7 +41,6 @@
 #include "creature_detail_display.h"
 #include "creature_traits.h"
 #include "day_scroll_window.h"
-#include "debug_message.h"
 #include "default_artifacts.h"
 #include "dialog_booty.h"
 #include "dialog_campaign_score.h"
@@ -131,6 +130,8 @@
 #include "town_window.h"
 #include "turn_duration_timer.h"
 #include "windows_game.h"
+
+#include "debug_message.h"
 
 #include "va.h"
 
@@ -3585,6 +3586,26 @@ void t_adventure_frame::replay_turn_finish()
 	}
 }
 
+// Evidence: the debug map has the name; the only caller has it inline, so the
+// linker dropped its own copy. The registers of the caller ask for the reference to the traits. The
+// debug build does not have the test of the expansion.
+bool create_creature_cheat(int command, t_creature_array& army)
+{
+	for (int i = 0; i < k_creature_cheat_count; i++)
+	{
+		if (k_creature_cheats[i][0] == command)
+		{
+			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+			t_creature_traits const& traits = get_traits(type);
+
+			if (traits.expansion <= get_installed_expansion())
+				army.add(type, 20);
+			return true;
+		}
+	}
+	return false;
+}
+
 // Evidence: key_down tests m_playback once more before both calls.
 void t_adventure_frame::pause_playback()
 {
@@ -3752,26 +3773,6 @@ bool create_artifact_cheat(int command, t_artifact& artifact)
 	case k_cheat_sword_of_the_gods:
 		artifact = get_default_artifact(k_artifact_sword_of_the_gods);
 		return true;
-	}
-	return false;
-}
-
-// Evidence: the debug map has the name; the only caller has it inline, so the
-// linker dropped its own copy. The registers of the caller ask for the reference to the traits. The
-// debug build does not have the test of the expansion.
-bool create_creature_cheat(int command, t_creature_array& army)
-{
-	for (int i = 0; i < k_creature_cheat_count; i++)
-	{
-		if (k_creature_cheats[i][0] == command)
-		{
-			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
-			t_creature_traits const& traits = get_traits(type);
-
-			if (traits.expansion <= get_installed_expansion())
-				army.add(type, 20);
-			return true;
-		}
 	}
 	return false;
 }
@@ -4395,7 +4396,7 @@ void t_adventure_frame::kingdom_trade()
 
 	for (int i = 0; i < m_map->get_player_count(); i++)
 	{
-		t_player& player = m_map->get_player(i);
+		t_player& player = *m_map->get_players()[i];
 
 		if (is_ally(&m_map->get_local_player(), &player))
 		{
@@ -5722,29 +5723,30 @@ void t_adventure_frame::toggle_players_as_ai(bool enabled)
 {
 	std::vector<t_counted_ptr<t_player> > const& players = m_map->get_players();
 	int                                          i;
+	t_player*                                    player;
 
 	if (enabled)
 	{
 		for (i = 0; i < players.size(); i++)
 		{
-			t_player& player = get_map()->get_player(i);
+			player = &get_map()->get_player(i);
 
-			s_saved_players[i].is_computer = player.is_computer();
-			s_saved_players[i].is_local = player.is_local();
-			s_saved_players[i].network_id = player.get_network_id();
-			player.set_local_flag(true);
-			player.set_computer(true);
+			s_saved_players[i].is_computer = player->is_computer();
+			s_saved_players[i].is_local = player->is_local();
+			s_saved_players[i].network_id = player->get_network_id();
+			player->set_local_flag(true);
+			player->set_computer(true);
 		}
 	}
 	else
 	{
 		for (i = 0; i < players.size(); i++)
 		{
-			t_player& player = get_map()->get_player(i);
+			player = &get_map()->get_player(i);
 
 			t_saved_player& saved = s_saved_players[i];
 
-			player.set_to_player(saved.is_computer, saved.is_local, saved.network_id);
+			player->set_to_player(saved.is_computer, saved.is_local, saved.network_id);
 		}
 	}
 }

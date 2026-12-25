@@ -17,6 +17,7 @@
 #include "random.h"
 #include "replace_keywords.h"
 #include "simple_dialog.h"
+#include "sound.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"
 #include "streambuf_operators.h"

@@ -30,7 +30,7 @@
 
 #include "va.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 namespace
 {
@@ -101,6 +101,7 @@ namespace
 		}
 		catch (std::exception& error)
 		{
+			DEBUG_MESSAGE(error.what());
 		}
 		return false;
 	}
@@ -412,5 +413,6 @@ void send_quick_combat_response(t_network_message* question)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

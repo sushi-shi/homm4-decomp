@@ -3,18 +3,307 @@
 file	functions	changed	left
 
 # 1: abbreviate_number to adventure_events_visiblity
+src/game/abbreviate_number.cpp	3	0	
+include/game/abbreviate_number.h	0	0	
+src/game/abstract_adv_object.cpp	10	0	
+include/game/abstract_adv_object.h	0	0	
+src/game/abstract_adventure_map.cpp	83	5	stamp_object_image: other_object_pos stands in front of the loop, against the debug build
+include/game/abstract_adventure_map.h	5	0	
+src/game/abstract_bitmap.cpp	6	0	
+include/game/abstract_bitmap.h	20	0	
+src/game/abstract_adv_actor.cpp	48	1	
+include/game/abstract_adv_object_visitor.h	1	0	
+include/game/abstract_adventure_tile.h	3	0	
+include/game/abstract_combat_ai_action.h	5	0	
+src/game/abstract_combat_ai_spell_action.cpp	4	0	
+include/game/abstract_combat_ai_spell_action.h	6	0	
+src/game/abstract_combat_object.cpp	37	0	
+include/game/abstract_combat_object.h	18	0	
+include/game/abstract_creature.h	3	0	
+src/game/abstract_file.cpp	0	0	
+include/game/abstract_file.h	3	0	
+src/game/abstract_grail_data_source.cpp	1	0	
+include/game/abstract_grail_data_source.h	1	0	
+src/game/abstract_resource_cache.cpp	6	0	
+include/game/abstract_resource_cache.h	16	0	
+include/game/abstract_resource_file.h	1	0	
+src/game/abstract_script_action.cpp	25	0	
+include/game/abstract_script_action.h	6	0	
+src/game/abstract_script_expression.cpp	14	0	
+include/game/abstract_script_expression.h	16	0	
+src/game/abstract_stationary_adv_object.cpp	44	1	
+include/game/abstract_stationary_adv_object.h	0	0	
+include/game/abstract_target.h	2	0	
+src/game/abstract_tile.cpp	14	0	
+include/game/abstract_tile.h	39	0	
+src/game/abstract_town.cpp	44	0	
+include/game/abstract_town.h	7	0	
+src/game/academy.cpp	5	0	
+include/game/academy.h	0	0	
+src/game/actor.cpp	25	0	
+include/game/actor.h	5	0	
+include/game/actor_model.h	0	0	
+include/game/actor_model_definition.h	23	0	
+include/game/actor_model_impl.h	24	0	
+src/game/actor_sequence.cpp	12	0	
+include/game/actor_sequence.h	3	0	
+src/game/actor_sequence_cache.cpp	17	0	
+include/game/actor_sequence_cache.h	0	0	
+src/game/adjusted_animation_cache.cpp	5	0	
+include/game/adjusted_animation_cache.h	2	0	
+src/game/adjusted_bitmap_cache.cpp	5	0	
+include/game/adjusted_bitmap_cache.h	2	0	
+src/game/adv_actor_action.cpp	4	0	
+include/game/adv_actor_action.h	0	0	
+src/game/adv_actor_model.cpp	15	0	
+include/game/adv_actor_model.h	2	0	
+src/game/adv_actor_model_cache.cpp	15	0	
+include/game/adv_actor_model_cache.h	0	0	
 
 # 2: adventure_frame to attackable_obstacle
+include/game/adventure_frame_listener.h	1	0	-
+src/game/adventure_frame_listener.cpp	8	0	the Mac version has the four empty functions in front of stop_listening
+include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads
+src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses
+include/game/ai_town_data_cache.h	6	0	-
+src/game/ai_town_data_cache.cpp	2	0	-
+include/game/attackable_obstacle.h	1	0	-
+src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
 
 # 3: automatic_spells to combat_context_army
+include/game/automatic_spells.h	0	0	-
+src/game/automatic_spells.cpp	2	0	-
+include/game/banners.h	0	0	-
+include/game/basic_dialog.h	1	0	comments
+src/game/basic_dialog.cpp	50	2	two definitions moved, comments; add_spell: 3 bytes longer in our debug build
+include/game/battlefield_cell.h	16	0	comments
+src/game/battlefield_cell.cpp	18	0	comments
+include/game/battlefield_metrics.h	0	0	-
+src/game/battlefield_metrics.cpp	3	0	comments
+include/game/battlefield_size.h	2	0	-
+include/game/combat_area_shader.h	0	0	comments
+src/game/combat_area_shader.cpp	27	0	comments; set_area begins with the body of clear()
+include/game/combat_area_shader_map.h	5	0	-
+src/game/combat_area_shader_map.cpp	2	0	-
+include/game/battlefield_passablity_map.h	0	0	-
+src/game/battlefield_passablity_map.cpp	5	0	-
+include/game/battlefield_preset_map.h	0	0	-
+src/game/battlefield_preset_map.cpp	5	0	-
+include/game/battlefield_preset_map_cache.h	1	0	-
+src/game/battlefield_preset_map_cache.cpp	4	0	-
+include/game/battlefield_preset_map_in_game.h	0	0	-
+src/game/battlefield_preset_map_in_game.cpp	5	0	-
+include/game/battlefield_terrain_map.h	1	0	-
+src/game/battlefield_terrain_map.cpp	37	0	comments
+include/game/battlefield_window.h	3	0	comments
+src/game/battlefield_window.cpp	28	0	comments
+include/game/beastmaster_hut.h	0	0	-
+src/game/beastmaster_hut.cpp	14	0	comments
+include/game/bink_window.h	2	0	-
+src/game/bink_window.cpp	10	0	-
+include/game/bink_wrapper.h	4	0	-
+src/game/bink_wrapper.cpp	18	0	comments; the body of t_bink_wrapper::write is a placeholder (docs/cleanup/levers.md)
+include/game/bitmap_cursor.h	0	0	-
+src/game/bitmap_cursor.cpp	2	0	-
+include/game/bitmap_group.h	5	0	-
+src/game/bitmap_group.cpp	16	0	comments
+include/game/bitmap_group_cache.h	2	0	-
+src/game/bitmap_group_cache.cpp	5	0	-
+include/game/bitmap_group_window.h	1	0	-
+src/game/bitmap_group_window.cpp	9	0	comments
+include/game/bitmap_layer.h	18	0	comments
+src/game/bitmap_layer.cpp	55	0	comments; draw with blocks: two locals of the debug build are not known
+include/game/bitmap_layer_cache.h	3	0	comments
+src/game/bitmap_layer_cache.cpp	4	0	-
+include/game/bitmap_layer_cache_window.h	0	0	-
+src/game/bitmap_layer_cache_window.cpp	3	0	comments
+include/game/bitmap_layer_window.h	1	0	-
+src/game/bitmap_layer_window.cpp	6	0	-
+include/game/bitmap_pool.h	1	0	comments
+src/game/bitmap_pool.cpp	9	0	-
+include/game/bitmap_raw.h	0	0	-
+src/game/bitmap_raw.cpp	9	0	-
+include/game/bitmap_raw_cache.h	1	0	-
+src/game/bitmap_raw_cache.cpp	4	0	-
+include/game/bitmap_raw_window.h	0	0	comments
+src/game/bitmap_raw_window.cpp	6	0	comments
+include/game/blacksmith_window.h	0	0	-
+src/game/blacksmith_window.cpp	20	0	comments; one needless extern gone
+include/game/blend_window.h	0	0	-
+src/game/blend_window.cpp	2	0	-
+include/game/blended_bitmap_window.h	1	0	-
+src/game/blended_bitmap_window.cpp	4	0	-
+include/game/bool_array.h	3	0	comments
+src/game/bool_array.cpp	2	0	comments
+include/game/buffer_window.h	0	0	-
+src/game/buffer_window.cpp	10	0	-
+include/game/building_traits.h	0	0	-
+src/game/building_traits.cpp	9	0	comments
+include/game/button.h	15	0	comments
+src/game/button.cpp	22	0	comments
+include/game/button_bitmaps.h	10	0	-
+src/game/button_bitmaps.cpp	1	0	-
+include/game/button_cache.h	1	0	-
+include/game/button_group.h	1	0	-
+src/game/button_group.cpp	7	0	comments
+include/game/buy_building_detail.h	0	0	-
+src/game/buy_building_detail.cpp	5	0	-
+include/game/buy_building_window.h	0	0	-
+src/game/buy_building_window.cpp	8	0	comments, and the indentation of two switches
+include/game/cache_base.h	2	0	-
+src/game/cache_base.cpp	9	0	-
+include/game/cached_grail_data_source.h	1	0	-
+src/game/cached_grail_data_source.cpp	1	0	-
+include/game/cached_ptr.h	25	0	-
+include/game/campaign_file.h	1	0	-
+src/game/campaign_file.cpp	8	0	comments
 
 # 4: combat_context_coliseum to default_artifacts
+include/game/combat_escape_data.h	3	1	public members, and getters that only report_combat_results uses
+src/game/combat_escape_data.cpp	4	1	-
+include/game/combat_random_number_generator.h	4	3	the names of the purposes are ours, from the calls
+src/game/combat_random_number_generator.cpp	5	3	-
+include/game/combat_results_listener.h	2	0	-
+src/game/combat_results_listener.cpp	7	1	apply_results has a local that only the bytes ask for
+include/game/creature_array_window.h	15	0	the names of the layouts and of the kinds of change are ours
+src/game/creature_array_window.cpp	47	0	-
 
 # 5: default_heroes to help_balloon
+include/game/default_heroes.h	4	0	-
+src/game/default_heroes.cpp	17	0	-
+include/game/default_obelisk_rewards.h	0	0	-
+src/game/default_obelisk_rewards.cpp	0	0	-
+include/game/delay_effect.h	0	0	-
+src/game/delay_effect.cpp	2	0	-
+include/game/device_context.h	10	0	-
+include/game/dialog_adv_spell_target.h	5	0	-
+src/game/dialog_adv_spell_target.cpp	6	1	-
+include/game/dialog_altar.h	0	0	-
+src/game/dialog_altar.cpp	6	0	-
+include/game/dialog_beastmaster.h	1	0	-
+src/game/dialog_beastmaster.cpp	5	0	the hut gives no new class: an error of the original, noted at learn_clicked
+include/game/dialog_blacksmith.h	0	0	-
+src/game/dialog_blacksmith.cpp	18	0	-
+include/game/dialog_booty.h	0	0	-
+src/game/dialog_booty.cpp	18	0	-
+include/game/dialog_box.h	0	0	-
+src/game/dialog_box.cpp	6	0	-
+include/game/dialog_box_bitmaps.h	9	0	-
+src/game/dialog_box_bitmaps.cpp	1	0	-
+include/game/dialog_box_cache.h	1	0	-
+include/game/dialog_campaign.h	2	0	-
+src/game/dialog_campaign.cpp	34	0	-
+include/game/dialog_campaign_score.h	0	0	-
+src/game/dialog_campaign_score.cpp	6	0	-
+include/game/dialog_campaign_selection.h	5	0	three members that nothing uses have no name
+src/game/dialog_campaign_selection.cpp	9	0	-
+include/game/dialog_caravan_arrivals.h	0	0	-
+src/game/dialog_caravan_arrivals.cpp	9	0	the place of `point` and `offset` in init_dialog: the Chinese edition speaks against that of the debug build
+include/game/dialog_caravan_initial.h	0	0	-
+src/game/dialog_caravan_initial.cpp	3	0	-
+include/game/dialog_caravan_view.h	0	0	-
+src/game/dialog_caravan_view.cpp	8	0	-
+include/game/dialog_charm.h	1	0	-
+src/game/dialog_charm.cpp	8	0	-
+include/game/dialog_cheat.h	0	0	-
+include/game/dialog_choose_lord.h	0	0	-
+src/game/dialog_choose_lord.cpp	10	0	-
+include/game/dialog_cinematic.h	0	0	-
+src/game/dialog_cinematic.cpp	6	0	-
+include/game/dialog_coliseum.h	2	0	a member that nothing uses has no name
+src/game/dialog_coliseum.cpp	5	0	-
+include/game/dialog_combat_creature.h	0	0	-
+src/game/dialog_combat_creature.cpp	12	0	create_stats_text: two calls of the debug build are not known, Complete has none
+include/game/dialog_combat_options.h	0	0	-
+src/game/dialog_combat_options.cpp	8	0	-
+include/game/dialog_combat_results.h	0	0	-
+src/game/dialog_combat_results.cpp	11	0	-
+include/game/dialog_creature_portal.h	0	0	-
+src/game/dialog_creature_portal.cpp	3	0	-
+include/game/dialog_enemy_runs.h	2	0	-
+src/game/dialog_enemy_runs.cpp	4	0	-
+include/game/dialog_password.h	1	0	-
+src/game/dialog_password.cpp	5	1	ok_clicked writes close_with_result out
+include/game/fireball.h	0	0	-
+src/game/fireball.cpp	63	0	3 bytes of t_fireball_releaser::compute_origin in the debug build have no explanation
 
 # 6: hero to new_map_dialog
+include/game/hero_carryover_data.h	32	0	
+include/game/hero_class.h	0	0	
+include/game/hero_class_properties.h	0	0	
+src/game/hero_class_properties.cpp	22	1	get_best_class: 1 byte behind an assert differs from 2002, not known
+include/game/hero_events.h	0	0	
+src/game/hero_events.cpp	5	0	
+include/game/hero_keyword_replacer.h	1	0	
+src/game/hero_keyword_replacer.cpp	13	0	
+include/game/hero_messages.h	0	0	
+include/game/hero_portrait.h	0	0	k_map_needs_addition belongs beside k_map_needs_second_addition in installed_expansion.h; hero.cpp would have to include it
+src/game/hero_portrait.cpp	7	0	compare_names: our name; the registers prove an expanded function of the two names
+include/game/hero_scriptable_event.h	0	0	
+include/game/high_scores.h	3	0	
+src/game/high_scores.cpp	26	2	
+include/game/hire_hero_dialog.h	1	0	
+src/game/hire_hero_dialog.cpp	9	0	sex_selected: 2002 has one statement more, not known
+include/game/host_game.h	0	0	
+include/game/hue_pixel.h	1	0	
+src/game/hue_pixel.cpp	6	3	
+include/game/idle_processor.h	5	0	
+src/game/idle_processor.cpp	13	0	
+include/game/image_sequence.h	37	0	
+src/game/image_sequence.cpp	22	0	write: 4 bytes more in 2002; nothing calls it
+include/game/implicit_cast.h	1	0	
+include/game/installed_expansion.h	0	0	
+include/game/int_array.h	10	0	
+include/game/interface_help.h	2	0	
+src/game/interface_help.cpp	10	0	
+include/game/isometric_map.h	39	0	
+src/game/isometric_map.cpp	9	0	
+include/game/key_code.h	0	0	
+include/game/key_event.h	0	0	
+include/game/keyword_replacer.h	2	0	
+src/game/keyword_replacer.cpp	18	0	
+include/game/kingdom_overview_window.h	2	0	
+src/game/kingdom_overview_window.cpp	46	0	hero_portrait_clicked and close_click: 2002 has calls more that are not known
+include/game/lighthouse.h	1	0	
+src/game/lighthouse.cpp	6	0	
+include/game/magic_university.h	0	0	
+src/game/magic_university.cpp	17	1	activate_trigger and get_best_compatible_skill: the debug build has locals that nobody reads
+include/game/martyr.h	0	0	
+src/game/martyr.cpp	12	0	
+include/game/mini_map_renderer.h	1	0	
+src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; k_team_view_nothing is k_max_players
 
 # 7: new_map_options_dialog to scrollbar
+include/game/new_map_options_dialog.h	3	0	-
+include/game/null_grail_data_source.h	1	0	-
+include/game/obelisk_color.h	0	0	loops that begin with t_obelisk_color(0) in adventure_map and adventure_frame
+include/game/obelisk_data.h	2	0	-
+include/game/obelisk_marker.h	4	0	-
+include/game/obelisk_reward.h	0	0	-
+include/game/obelisk_reward_type.h	0	0	-
+include/game/object_registration.h	6	0	-
+include/game/obstacle_type.h	0	0	-
+include/game/offense_type.h	0	0	-
+include/game/old_terrain_type.h	1	0	-
+include/game/open_gate_animation.h	0	0	-
+include/game/operating_system_interface.h	0	0	-
+include/game/password_challenge_listener.h	0	0	-
+include/game/password_entry_listener.h	0	0	-
+include/game/puzzle_window.h	0	0	-
+include/game/report_combat_results.h	0	0	-
+src/game/new_map_options_dialog.cpp	22	0	-
+src/game/null_grail_data_source.cpp	2	0	-
+src/game/obelisk_data.cpp	6	1	-
+src/game/obelisk_marker.cpp	6	0	-
+src/game/obelisk_reward.cpp	19	0	-
+src/game/obelisk_reward_type.cpp	1	1	-
+src/game/object_registration.cpp	19	0	2002 has t_subtype_table::add two bytes shorter
+src/game/obstacle_type.cpp	2	0	-
+src/game/open_gate_animation.cpp	2	0	-
+src/game/password_challenge_listener.cpp	6	4	the loop of is_finished stands twice, as in the original
+src/game/password_entry_listener.cpp	7	2	the loop of is_finished stands twice, as in the original
+src/game/puzzle_window.cpp	10	1	two errors of the original
+src/game/report_combat_results.cpp	23	1	-
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-

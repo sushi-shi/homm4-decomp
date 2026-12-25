@@ -27,7 +27,8 @@ static std::string insert_commas(int number)
 	return result;
 }
 
-// Shortens the number until its text has at most max_length characters.
+// Shortens the number until its text has at most max_length characters: 1234567 is tried as
+// 1,234,567, 1,234.5k, 1,234k and 1.2M, and 1M is the end. What is cut off is not rounded.
 VA(0x00401000, 0x446)
 std::string abbreviate_number(int number, int max_length)
 {

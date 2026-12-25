@@ -58,7 +58,7 @@ public:
 	}
 
 	virtual void paint(t_paint_surface& surface);
-};
+}; // SIZE(t_gray_window, 0xc4)
 
 class t_game : public t_windows_game
 {

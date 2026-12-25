@@ -1,4 +1,3 @@
-// The dialog after a battle: who has won, what both sides have lost, and a film of it.
 #include "precompiled.h"
 
 #include "dialog_combat_results.h"
@@ -239,7 +238,7 @@ static t_external_string const k_text_enemy_surrenders("enemy_surrenders.combat"
 DATA(0x00ab90a8)
 static t_external_string const k_text_enemy_retreats("enemy_retreats.combat");
 DATA(0x00ab9090)
-static t_external_string const k_text_enemy_captures_town("enemy_captures_town.combat");
+static t_external_string const k_text_enemy_captures_town("enemy_captures_town.combat"); // Dead in retail (never used)
 DATA(0x00ab9078)
 static t_external_string const k_text_enemy_heroes_gate("enemy_heroes_gate.combat");
 DATA(0x00ab9060)

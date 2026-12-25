@@ -3,9 +3,9 @@ name = "homm4-h4r"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+license = "CC0-1.0 AND Zlib"
 publish.workspace = true
-description = "Reader for the index of Heroes IV resource archives (.h4r)"
+description = "Reader for the index of Heroes IV resource archives (.h4r), and the packing of their members"
 
 [dependencies]
 homm4-read.workspace = true

@@ -63,6 +63,7 @@ double get_damage_spell_weight(t_combat_creature const& caster, t_combat_creatur
 		value = -value;
 	if (target.has_magic_mirror() && can_affect(target, spell, caster))
 	{
+		// The mirror casts the spell back with half of its power.
 		damage = caster.modify_spell_damage(&caster, power / 2, spell);
 		if (damage > caster.get_total_hits())
 			damage = caster.get_total_hits();

@@ -34,13 +34,9 @@ private:
 
 	typedef std::map<t_player_color, t_entry> t_entry_map;
 
-	bool is_canceled() const
-	{
-		return m_is_canceled;
-	}
 	bool is_finished();
 
-	bool                          m_is_canceled;
+	bool                          m_is_cancelled;
 	t_entry_map                   m_entries;
 	t_counted_ptr<t_basic_dialog> m_dialog;
 };

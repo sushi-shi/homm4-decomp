@@ -32,14 +32,19 @@
 #include "shroud_transition_map.h"
 #include "terrain.h"
 #include "tile_color_map.h"
+#include "tile_color_table.h"
 #include "va.h"
 
 namespace mini_map_renderer_details
 {
 	// What all renderers of one map share.
+	//
+	// Evidence: 2002 proves the number and the place of the asserts in add_renderer and remove_renderer, the wording is ours.
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
+		// Evidence: 2002 has it as an ordinary function in front of add_renderer. Complete, which added the third member, is
+		// inline here: with the ordinary one the state of the unwinding is stored before the members and not behind them.
 		t_internal_map_data(t_abstract_adventure_map const& adventure_map) : m_map(adventure_map)
 		{
 		}
@@ -63,11 +68,13 @@ namespace mini_map_renderer_details
 	void t_internal_map_data::add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map)
 	{
 		tile_color_map = m_tile_color_map;
+		assert(m_renderers.find(renderer) == m_renderers.end());
 		m_renderers.insert(renderer);
 	}
 
 	int t_internal_map_data::remove_renderer(t_mini_map_renderer* renderer)
 	{
+		assert(m_renderers.find(renderer) != m_renderers.end());
 		m_renderers.erase(renderer);
 		return m_renderers.size();
 	}
@@ -388,20 +395,23 @@ namespace
 	                                            t_abstract_adventure_tile const& tile, int team, bool is_odd_column,
 	                                            bool is_odd_row)
 	{
+		unsigned short color;
+
 		if (tile.get_rock_terrain_type() == k_rock_none)
 		{
-			unsigned short color = get_terrain_color(adventure_map, point, tile, team);
-
-			return apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
+			color = get_terrain_color(adventure_map, point, tile, team);
+			color = apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
 		}
-		return 0;
+		else
+			color = 0;
+		return color;
 	}
 
 	bool transitions_to_unexplored(t_shroud_transition_map const& shroud_transition_map, t_level_map_point_2d const& point)
 	{
 		std::vector<t_shroud_transition> const&          transitions = shroud_transition_map.get_transitions(point);
-		std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
 		std::vector<t_shroud_transition>::const_iterator stop = transitions.end();
+		std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
 
 		for (; iterator != stop; ++iterator)
 			if (iterator->get_visibility() == k_tile_unexplored)
@@ -426,18 +436,18 @@ namespace
 		t_abstract_adventure_tile const& tile = adventure_map.get_tile(point);
 		unsigned short                   color;
 
-		if (team >= 0 && tile.get_visibility(team) == k_tile_unexplored)
+		if (team < 0 || tile.get_visibility(team) != k_tile_unexplored)
+		{
+			color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
+			if (shroud_transition_map != 0 && transitions_to_unexplored(*shroud_transition_map, point))
+				color = alpha_blend16(color, 0, 5);
+		}
+		else
 		{
 			color = 0;
 			if (shroud_transition_map != 0 && !shroud_transition_map->get_transitions(point).empty())
 				color = alpha_blend16(
 				    color, get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row), 5);
-		}
-		else
-		{
-			color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
-			if (shroud_transition_map != 0 && transitions_to_unexplored(*shroud_transition_map, point))
-				color = alpha_blend16(color, 0, 5);
 		}
 		return color;
 	}
@@ -611,18 +621,18 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 			build_tile_color_table(m_tile_color_map->get_max_color() + 1, tile_colors);
 
 		int                  map_size = m_map.get_size();
+		int                  view_area = m_view_size.x * m_view_size.y;
 		int                  down_step = m_view_size.x * map_size;
 		int                  right_step = m_view_size.y * map_size;
-		int                  view_area = m_view_size.x * m_view_size.y;
 		unsigned short*      line = m_back_buffer->advance_line(m_back_buffer->get_data_ptr(), rect.top) + rect.left;
 		t_screen_point       point;
-		t_map_point_2d       line_start((rect.top * m_view_size.x - rect.left * m_view_size.y + view_area) * map_size,
-		                                (rect.top * m_view_size.x + rect.left * m_view_size.y) * map_size);
+		t_map_point_2d       line_start(map_size * (rect.top * m_view_size.x - rect.left * m_view_size.y + view_area),
+		                                map_size * (rect.top * m_view_size.x + rect.left * m_view_size.y));
 
 		for (point.y = rect.top; point.y < rect.bottom; point.y++)
 		{
-			unsigned short* dest = line;
 			t_map_point_2d  start = line_start;
+			unsigned short* dest = line;
 
 			for (point.x = rect.left; point.x < rect.right; point.x++)
 			{
@@ -630,11 +640,11 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 
 				*dest++ = get_color(m_map, shroud_transition_map, m_tile_color_map.get(), tile_colors, m_team_view, map_point,
 				                    (point.x & 1) != 0, (point.y & 1) != 0);
-				start.row -= right_step;
 				start.column += right_step;
+				start.row -= right_step;
 			}
-			line_start.row += down_step;
 			line_start.column += down_step;
+			line_start.row += down_step;
 			line = m_back_buffer->advance_line(line);
 		}
 
@@ -867,80 +877,80 @@ t_screen_rect const& t_mini_map_renderer::get_viewport_rect() const
 VA(0x007a0d30, 0x13e)
 void t_mini_map_renderer::resize(t_screen_point const& size)
 {
-	t_impl* impl = m_impl.get();
+	t_impl& impl = *m_impl;
 
-	if (size == impl->m_view_size)
+	if (size == impl.m_view_size)
 		return;
-	impl->m_view_size = size;
-	on_view_resized(impl->m_view_size);
-	if (impl->m_view_size.x > 0 && impl->m_view_size.y > 0)
+	impl.m_view_size = size;
+	on_view_resized(impl.m_view_size);
+	if (impl.m_view_size.x > 0 && impl.m_view_size.y > 0)
 	{
-		impl->m_back_buffer = create_back_buffer(impl->m_view_size);
-		impl->dirty(t_screen_rect(0, 0, impl->m_view_size.x, impl->m_view_size.y));
+		impl.m_back_buffer = create_back_buffer(impl.m_view_size);
+		impl.dirty(t_screen_rect(0, 0, impl.m_view_size.x, impl.m_view_size.y));
 	}
 	else
-		impl->m_back_buffer = 0;
+		impl.m_back_buffer = 0;
 }
 
 VA(0x007a0e70, 0x4b)
 void t_mini_map_renderer::set_team_view(int team)
 {
-	t_impl* impl = m_impl.get();
+	t_impl& impl = *m_impl;
 
-	if (team == impl->m_team_view)
+	if (team == impl.m_team_view)
 		return;
-	impl->m_team_view = team;
-	impl->refresh();
+	impl.m_team_view = team;
+	impl.refresh();
 }
 
 VA(0x007a0ec0, 0x59)
 void t_mini_map_renderer::set_view_level(int level)
 {
-	t_impl* impl = m_impl.get();
+	t_impl& impl = *m_impl;
 
-	if (level == impl->m_view_level)
+	if (level == impl.m_view_level)
 		return;
-	impl->m_view_level = level;
+	impl.m_view_level = level;
 	on_view_level_changed(level);
-	if (impl->m_view_size.x > 0 && impl->m_view_size.y > 0)
-		impl->dirty(t_screen_rect(0, 0, impl->m_view_size.x, impl->m_view_size.y));
+	if (impl.m_view_size.x > 0 && impl.m_view_size.y > 0)
+		impl.dirty(t_screen_rect(0, 0, impl.m_view_size.x, impl.m_view_size.y));
 }
 
 // The rectangle is in points of the big view.
 VA(0x007a0f20, 0x200)
 void t_mini_map_renderer::set_viewport_rect(t_screen_rect const& rect)
 {
-	t_impl* impl = m_impl.get();
+	t_impl& impl = *m_impl;
 
-	if (rect == impl->m_viewport_rect)
+	if (rect == impl.m_viewport_rect)
 		return;
 
-	t_screen_rect old_rect = view_to_mini(impl->m_viewport_rect);
+	t_screen_rect old_rect = view_to_mini(impl.m_viewport_rect);
 	t_screen_rect new_rect = view_to_mini(rect);
 
-	impl->m_viewport_rect = rect;
+	impl.m_viewport_rect = rect;
 	if (new_rect != old_rect)
 	{
-		t_screen_rect view_rect(t_screen_point(0, 0), impl->m_view_size);
+		t_screen_rect view_rect(t_screen_point(0, 0), impl.m_view_size);
 		t_clip_list   clip_list;
 
 		invalidate_viewport_rect(old_rect, view_rect, clip_list);
 		invalidate_viewport_rect(new_rect, view_rect, clip_list);
-		impl->dirty(clip_list);
+		impl.dirty(clip_list);
 	}
 }
 
 VA(0x007a1120, 0x8c)
 void t_mini_map_renderer::update(t_screen_rect const& rect)
 {
-	t_impl*                                  impl = m_impl.get();
-	t_clip_list                              clip_list = intersection(impl->m_dirty_list, rect);
+	t_impl&                                  impl = *m_impl;
+	t_clip_list                              clip_list = intersection(impl.m_dirty_list, rect);
 	std::list<t_screen_rect>::const_iterator iterator = clip_list.begin();
 	std::list<t_screen_rect>::const_iterator stop = clip_list.end();
 
 	for (; iterator != stop; ++iterator)
-		impl->draw(*iterator);
-	impl->m_dirty_list -= rect;
+		impl.draw(*iterator);
+	impl.m_dirty_list -= rect;
 }
 
 VA(0x007a11b0, 0x25)
@@ -970,48 +980,48 @@ void t_mini_map_renderer::on_view_resized(t_screen_point const& size)
 VA(0x007a1240, 0x98)
 t_screen_rect t_mini_map_renderer::get_tile_rect(t_map_point_2d const& point) const
 {
-	t_impl* impl = m_impl.get();
-	int     map_size = impl->m_map.get_size();
+	t_impl& impl = *m_impl;
+	int     map_size = impl.m_map.get_size();
 
-	return t_screen_rect(((point.column - point.row - 1) * 2 + map_size) * impl->m_view_size.x / (map_size * 2),
-	                     ((point.row + point.column) * 2 - map_size) * impl->m_view_size.y / (map_size * 2),
-	                     (((point.column - point.row + 1) * 2 + map_size) * impl->m_view_size.x + map_size * 2 - 1) / (map_size * 2),
-	                     (((point.row + point.column + 2) * 2 - map_size) * impl->m_view_size.y + map_size * 2 - 1) / (map_size * 2));
+	return t_screen_rect(((point.column - point.row - 1) * 2 + map_size) * impl.m_view_size.x / (map_size * 2),
+	                     ((point.row + point.column) * 2 - map_size) * impl.m_view_size.y / (map_size * 2),
+	                     (((point.column - point.row + 1) * 2 + map_size) * impl.m_view_size.x + map_size * 2 - 1) / (map_size * 2),
+	                     (((point.row + point.column + 2) * 2 - map_size) * impl.m_view_size.y + map_size * 2 - 1) / (map_size * 2));
 }
 
 t_screen_point t_mini_map_renderer::view_to_mini(t_screen_point const& point) const
 {
-	t_impl*        impl = m_impl.get();
-	t_screen_point map_view_size = impl->m_map.get_view_size();
+	t_impl&        impl = *m_impl;
+	t_screen_point map_view_size = impl.m_map.get_view_size();
 
-	return t_screen_point(point.x * impl->m_view_size.x / map_view_size.x, point.y * impl->m_view_size.y / map_view_size.y);
+	return t_screen_point(point.x * impl.m_view_size.x / map_view_size.x, point.y * impl.m_view_size.y / map_view_size.y);
 }
 
 t_screen_rect t_mini_map_renderer::view_to_mini(t_screen_rect const& rect) const
 {
-	t_impl*        impl = m_impl.get();
-	t_screen_point map_view_size = impl->m_map.get_view_size();
+	t_impl&        impl = *m_impl;
+	t_screen_point map_view_size = impl.m_map.get_view_size();
 
-	return t_screen_rect(rect.left * impl->m_view_size.x / map_view_size.x, rect.top * impl->m_view_size.y / map_view_size.y,
-	                     rect.right * impl->m_view_size.x / map_view_size.x,
-	                     rect.bottom * impl->m_view_size.y / map_view_size.y);
+	return t_screen_rect(rect.left * impl.m_view_size.x / map_view_size.x, rect.top * impl.m_view_size.y / map_view_size.y,
+	                     rect.right * impl.m_view_size.x / map_view_size.x,
+	                     rect.bottom * impl.m_view_size.y / map_view_size.y);
 }
 
 VA(0x007a12e0, 0x45)
 t_screen_point t_mini_map_renderer::mini_to_view(t_screen_point const& point) const
 {
-	t_impl*        impl = m_impl.get();
-	t_screen_point map_view_size = impl->m_map.get_view_size();
+	t_impl&        impl = *m_impl;
+	t_screen_point map_view_size = impl.m_map.get_view_size();
 
-	return t_screen_point(point.x * map_view_size.x / impl->m_view_size.x, point.y * map_view_size.y / impl->m_view_size.y);
+	return t_screen_point(point.x * map_view_size.x / impl.m_view_size.x, point.y * map_view_size.y / impl.m_view_size.y);
 }
 
 t_screen_rect t_mini_map_renderer::mini_to_view(t_screen_rect const& rect) const
 {
-	t_impl*        impl = m_impl.get();
-	t_screen_point map_view_size = impl->m_map.get_view_size();
+	t_impl&        impl = *m_impl;
+	t_screen_point map_view_size = impl.m_map.get_view_size();
 
-	return t_screen_rect(rect.left * map_view_size.x / impl->m_view_size.x, rect.top * map_view_size.y / impl->m_view_size.y,
-	                     rect.right * map_view_size.x / impl->m_view_size.x,
-	                     rect.bottom * map_view_size.y / impl->m_view_size.y);
+	return t_screen_rect(rect.left * map_view_size.x / impl.m_view_size.x, rect.top * map_view_size.y / impl.m_view_size.y,
+	                     rect.right * map_view_size.x / impl.m_view_size.x,
+	                     rect.bottom * map_view_size.y / impl.m_view_size.y);
 }

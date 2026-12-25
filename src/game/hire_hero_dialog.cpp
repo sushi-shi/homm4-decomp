@@ -4,6 +4,7 @@
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
 #include "button_cache.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -23,8 +24,6 @@
 #include "town_properties.h"
 
 #include "va.h"
-
-extern t_external_string const k_hotkey_buy;
 
 DATA(0x00abdc80)
 static t_bitmap_group_cache    k_hire_hero_bitmaps("dialog.hire_hero");
@@ -215,17 +214,17 @@ void t_hire_hero_dialog::class_selected(t_button* button, t_hero_class hero_clas
 	m_cost_window->set_text(format_string("%i", data.cost));
 	m_buy_button->enable(m_gold >= data.cost);
 
-	t_screen_point point = m_bitmaps->find(get_keyword(hero_class) + "_portrait")->get_rect().top_left();
+	t_screen_rect rect = m_bitmaps->find(get_keyword(hero_class) + "_portrait")->get_rect();
 
 	if (is_spellcaster(hero_class))
 	{
-		m_magic_highlight->move(point - m_highlight_offset);
+		m_magic_highlight->move(rect.top_left() - m_highlight_offset);
 		m_magic_highlight->set_visible(true);
 		m_might_highlight->set_visible(false);
 	}
 	else
 	{
-		m_might_highlight->move(point - m_highlight_offset);
+		m_might_highlight->move(rect.top_left() - m_highlight_offset);
 		m_might_highlight->set_visible(true);
 		m_magic_highlight->set_visible(false);
 	}
@@ -239,8 +238,11 @@ void t_hire_hero_dialog::class_selected(t_button* button, t_hero_class hero_clas
 		m_skill_icons[i]->set_skill(skills[i]);
 		m_skill_icons[i]->set_visible(true);
 	}
-	for (; i < k_skill_count; i++)
+	while (i < k_skill_count)
+	{
 		m_skill_icons[i]->set_visible(false);
+		i++;
+	}
 }
 
 VA(0x00747160, 0x2c2)

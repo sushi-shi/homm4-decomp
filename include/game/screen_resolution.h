@@ -2,13 +2,15 @@
 #ifndef SCREEN_RESOLUTION_H
 #define SCREEN_RESOLUTION_H
 
-struct t_screen_resolution
+struct t_graphics_mode
 {
 	unsigned short width;
 	unsigned short height;
 	bool           is_available;
 };
 
-extern t_screen_resolution g_screen_resolutions[3]; // 800 x 600, 1024 x 768, 1280 x 1024
+int const k_game_graphics_mode_count = 3;
+
+extern t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count]; // 800 x 600, 1024 x 768, 1280 x 1024
 
 #endif

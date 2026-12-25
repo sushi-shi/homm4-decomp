@@ -1203,7 +1203,6 @@ t_adv_object_type_properties::t_adv_object_type_properties(t_adv_object_type typ
 		m_subtype_map[subtypes[i].get_keyword()] = i;
 }
 
-VA(0x00465aa0, 0x5c)
 int t_adv_object_major_subtype_properties::get_subtype_value(std::string const& keyword) const
 {
 	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
@@ -1213,6 +1212,7 @@ int t_adv_object_major_subtype_properties::get_subtype_value(std::string const& 
 	return (*entry).second;
 }
 
+VA(0x00465aa0, 0x5c)
 int t_adv_object_type_properties::get_subtype_value(std::string const& keyword) const
 {
 	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);

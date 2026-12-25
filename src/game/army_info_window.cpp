@@ -34,21 +34,17 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "town.h"
+#include "town_prison_window.h"
 #include "town_properties.h"
 #include "va.h"
 
 #include <string>
 #include <vector>
 
-extern t_bitmap_group_cache    g_army_layout;
-extern t_external_string const k_text_class_level;
-extern t_external_string const k_text_infinity_abbreviation;
-extern t_external_string const k_text_not_applicable;
-
 DATA(0x00a99e70)
 extern t_external_string const k_text_shots("shots.dialog");
 DATA(0x00a99e68)
-static t_bitmap_group_cache k_army_info_bitmaps("dialog.army_right_click");
+t_bitmap_group_cache           k_army_info_bitmaps("dialog.army_right_click");
 
 VA(0x0053a1c0, 0x41d)
 t_army_info_window::t_army_info_window(t_creature_array* army, t_skill_mastery information_level, t_window* parent)
@@ -312,6 +308,7 @@ void t_army_info_window::army_select(t_creature_info_window* window, int slot)
 		return;
 
 	t_creature_stack const* stack = m_creatures->get_selected_army();
+	t_creature_array const* army = m_creatures->get_army(); // Dead in retail (never used)
 	std::string             text;
 	t_hero const*           hero = stack->get_hero();
 
@@ -527,7 +524,8 @@ void t_army_info_window::show_stats()
 VA(0x0053fce0, 0xb0)
 void run_army_info_window(t_creature_array* army, t_adventure_frame* frame)
 {
-	t_skill_mastery                   information_level = army->get_adventure_object()->get_information_level();
+	t_adventure_object*               object = army->get_adventure_object();
+	t_skill_mastery                   information_level = object->get_information_level();
 	t_counted_ptr<t_army_info_window> window = new t_army_info_window(army, information_level, frame);
 
 	window->run_modal(false);

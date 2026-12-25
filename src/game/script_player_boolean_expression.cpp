@@ -12,7 +12,7 @@
 #include "town.h"
 #include "va.h"
 
-VA(0x00830E40, 0x33)
+VA(0x00830e40, 0x33)
 bool t_script_player_boolean_expression::evaluate(t_expression_context_hero const& context) const
 {
 	assert(context.adventure_map != 0);
@@ -22,7 +22,7 @@ bool t_script_player_boolean_expression::evaluate(t_expression_context_hero cons
 	return do_evaluate(context.adventure_map, player);
 }
 
-VA(0x00830E80, 0x4b)
+VA(0x00830e80, 0x4b)
 bool t_script_player_boolean_expression::evaluate(t_expression_context_town const& context) const
 {
 	assert(context.adventure_map != 0);
@@ -34,7 +34,7 @@ bool t_script_player_boolean_expression::evaluate(t_expression_context_town cons
 	return do_evaluate(context.adventure_map, player);
 }
 
-VA(0x00830ED0, 0x2d)
+VA(0x00830ed0, 0x2d)
 bool t_script_player_boolean_expression::evaluate(t_expression_context_object const& context) const
 {
 	assert(context.adventure_map != 0);
@@ -44,7 +44,7 @@ bool t_script_player_boolean_expression::evaluate(t_expression_context_object co
 	return do_evaluate(context.adventure_map, player);
 }
 
-VA(0x00830F00, 0x33)
+VA(0x00830f00, 0x33)
 bool t_script_player_boolean_expression::evaluate(t_expression_context_army const& context) const
 {
 	assert(context.adventure_map != 0);
@@ -63,7 +63,7 @@ bool t_script_player_boolean_expression::evaluate(t_expression_context_global co
 	return do_evaluate(context.adventure_map, player);
 }
 
-VA(0x00830F40, 0x16)
+VA(0x00830f40, 0x16)
 bool t_script_player_is_computer::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
 	if (player == 0)
@@ -71,7 +71,7 @@ bool t_script_player_is_computer::do_evaluate(t_adventure_map const* map, t_play
 	return player->is_computer();
 }
 
-VA(0x00830F60, 0x1f)
+VA(0x00830f60, 0x1f)
 bool t_script_player_is_human::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
 	if (player == 0)
@@ -79,7 +79,7 @@ bool t_script_player_is_human::do_evaluate(t_adventure_map const* map, t_player 
 	return !player->is_computer();
 }
 
-VA(0x00830F80, 0x15)
+VA(0x00830f80, 0x15)
 bool t_script_player_is_eliminated::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
 	if (player == 0)
@@ -87,7 +87,7 @@ bool t_script_player_is_eliminated::do_evaluate(t_adventure_map const* map, t_pl
 	return player->is_eliminated();
 }
 
-VA(0x00830FA0, 0x21)
+VA(0x00830fa0, 0x21)
 bool t_script_player_is_alignment::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
 	if (player == 0)
@@ -95,7 +95,7 @@ bool t_script_player_is_alignment::do_evaluate(t_adventure_map const* map, t_pla
 	return player->get_alignment() == get_alignment();
 }
 
-VA(0x00830FD0, 0xef)
+VA(0x00830fd0, 0xef)
 bool t_script_player_is_alignment::read_from_map(std::streambuf& stream, int version)
 {
 	if (!t_script_player_boolean_expression::read_from_map(stream, version))
@@ -104,7 +104,7 @@ bool t_script_player_is_alignment::read_from_map(std::streambuf& stream, int ver
 	return m_alignment >= 0 && m_alignment < k_town_type_count;
 }
 
-VA(0x008310C0, 0x8f)
+VA(0x008310c0, 0x8f)
 bool t_script_player_is_alignment::read(std::streambuf& stream, int version)
 {
 	if (!t_script_player_boolean_expression::read(stream, version))
@@ -158,7 +158,8 @@ bool t_script_player_is_color::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x008313D0, 0x9e)
+// Only the heroes of the armies count, not those in towns, garrisons and caravans.
+VA(0x008313d0, 0x9e)
 bool t_script_player_owns_hero::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
 	if (player == 0)
@@ -214,7 +215,7 @@ bool t_script_player_owns_hero::write(std::streambuf& stream) const
 	return write_string16(stream, m_hero_name);
 }
 
-VA(0x008314D0, 0x44)
+VA(0x008314d0, 0x44)
 bool t_script_player_owns_town::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
 	if (player == 0)

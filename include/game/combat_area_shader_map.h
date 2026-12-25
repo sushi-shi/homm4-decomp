@@ -1,6 +1,6 @@
 // The cells of the battlefield that get a color, such as those that a creature can reach.
 //
-// Evidence: a class of Complete, which the debug map does not have; all names are ours. The constructor 0x005E8940 fills all
+// Evidence: a class of Complete, which the debug map does not have; all names are ours. The constructor 0x005e8940 fills all
 // cells with 0, and begins the colors with one that stands for none.
 #ifndef COMBAT_AREA_SHADER_MAP_H
 #define COMBAT_AREA_SHADER_MAP_H

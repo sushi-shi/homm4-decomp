@@ -7,6 +7,7 @@
 #include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
 #include "button.h"
 #include "button_cache.h"
 #include "creature_array_window.h"
@@ -29,14 +30,10 @@
 
 #include "va.h"
 
-extern t_external_string const k_hotkey_buy;
-extern t_button_cache const    k_learn_button;
-
-static int const k_maximum_primary_skills = 5;
 static int const k_price = 2000;
 
 DATA(0x00ac3ba8)
-static t_bitmap_group_cache const k_magic_university_bitmaps("dialog.magic_university");
+extern t_bitmap_group_cache const k_magic_university_bitmaps("dialog.magic_university");
 DATA(0x00ac3b90)
 static t_external_string const    k_text_name("seminary_name.misc");
 DATA(0x00ac3b78)
@@ -50,8 +47,9 @@ static void copy_heroes(t_creature_array& destination, t_creature_array& source)
 	{
 		t_hero* hero = source[i].get_hero();
 
-		if (hero != 0)
-			destination.add(hero, -1);
+		if (hero == 0)
+			continue;
+		destination.add(hero, -1);
 	}
 }
 
@@ -75,7 +73,7 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 		if (m_army_heroes.empty())
 			copy_heroes(m_army_heroes, *other_army);
 		else
-			copy_heroes(m_town_heroes, *other_army);
+			copy_heroes(m_other_heroes, *other_army);
 	}
 	create_background();
 	create_rings();
@@ -102,14 +100,19 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 VA(0x0083e140, 0x1ab)
 void t_seminary_window::create_skill_buttons()
 {
-	t_screen_point origin = -to_client(m_background->get_screen_rect().top_left());
+	t_screen_point origin;
+	t_skill        skill;
 
+	origin = m_background->get_screen_rect().top_left();
+	origin = -to_client(origin);
 	m_skill_button_group.clear();
 	for (int i = 0; i < k_skill_count; i++)
 	{
-		t_skill       skill = m_skills[i];
-		t_screen_rect rect = m_bitmaps->find(format_string("icon_%i", i + 1))->get_rect() + origin;
+		skill = m_skills[i];
 
+		t_screen_rect rect;
+
+		rect = m_bitmaps->find(format_string("icon_%i", i + 1))->get_rect() + origin;
 		create_skill_toggle_button(rect, skill, m_background, i);
 	}
 }
@@ -120,7 +123,7 @@ t_skill t_seminary_window::get_learnable_skill(t_hero& hero, t_skill skill)
 	t_skill_type primary_skill = get_primary_skill(skill.type);
 
 	if (hero.get_skill(primary_skill) == k_mastery_none
-	    && hero.get_primary_skill_count() == k_maximum_primary_skills)
+	    && hero.get_primary_skill_count() == k_primary_skill_limit)
 		return skill;
 	while (!hero.can_learn(skill) && hero.get_skill(skill.type) < skill.mastery)
 	{
@@ -158,13 +161,15 @@ void t_seminary_window::select_skills(t_hero& hero)
 {
 	int i;
 
+	assert(m_skill_types.size() == k_skill_count);
 	for (i = 0; i < k_skill_count; i++)
 	{
 		m_skills[i].type = m_skill_types[i];
 		m_skills[i].mastery = k_mastery_basic;
 	}
 
-	t_university_diploma const* diploma = hero.get_diploma(m_object->get_global_id());
+	int                         university = m_object->get_global_id();
+	t_university_diploma const* diploma = hero.get_diploma(university);
 
 	if (diploma != 0)
 	{
@@ -209,37 +214,39 @@ void t_seminary_window::create_rings()
 {
 	t_screen_point        origin;
 	t_bitmap_layer const* layer;
+	t_window*             window;
 
 	origin = -m_background->get_screen_rect().top_left();
 	origin = to_client(origin);
 
-	t_screen_rect rect = m_bitmaps->find("hero_ring_portraits")->get_rect() + origin;
+	t_screen_rect rect;
 
-	if (m_town_heroes.empty())
+	rect = m_bitmaps->find("hero_ring_portraits")->get_rect() + origin;
+	if (m_other_heroes.empty())
 	{
 		layer = m_bitmaps->find("single_ring_background");
-		new t_bitmap_layer_window(layer, origin, m_background, true);
+		window = new t_bitmap_layer_window(layer, origin, m_background, true);
 		m_army_window = new t_creature_array_window(layer->get_rect().top_left() + origin, &m_army_heroes,
 		                                            t_creature_array_window::k_layout_single, 0, m_background, m_frame, false,
 		                                            false);
-		m_town_army_window = 0;
+		m_other_army_window = 0;
 	}
 	else
 	{
 		t_screen_point point;
 
 		layer = m_bitmaps->find("double_ring_background");
-		new t_bitmap_layer_window(layer, origin, m_background, true);
+		window = new t_bitmap_layer_window(layer, origin, m_background, true);
 		point = rect.top_left();
 		m_army_window = new t_creature_array_window(point, &m_army_heroes, t_creature_array_window::k_layout_upper, 0,
 		                                            m_background, m_frame, false, false);
 		point.y += m_army_window->get_frame_height();
-		m_town_army_window = new t_creature_array_window(point, &m_town_heroes, t_creature_array_window::k_layout_lower, 0,
+		m_other_army_window = new t_creature_array_window(point, &m_other_heroes, t_creature_array_window::k_layout_lower, 0,
 		                                                 m_background, 0, false, true);
-		m_town_army_window->set_select_handler(bound_handler(*this, &t_seminary_window::hero_selection_change));
-		m_town_army_window->set_allow_drags(false);
-		m_town_army_window->move_before(m_army_window);
-		m_town_army_window->link_selection(m_army_window);
+		m_other_army_window->set_select_handler(bound_handler(*this, &t_seminary_window::hero_selection_change));
+		m_other_army_window->set_allow_drags(false);
+		m_other_army_window->move_before(m_army_window);
+		m_other_army_window->link_selection(m_army_window);
 	}
 	m_army_window->set_select_handler(bound_handler(*this, &t_seminary_window::hero_selection_change));
 	m_army_window->set_allow_drags(false);
@@ -313,10 +320,10 @@ void t_seminary_window::enable_learn(bool enabled)
 	else
 		m_price = 0;
 	m_price_window->set_text(format_string("%i", m_price));
-	if (m_price <= m_funds && m_price != 0)
-		m_buy_button->enable(true);
-	else
+	if (m_price > m_funds || m_price == 0)
 		m_buy_button->enable(false);
+	else
+		m_buy_button->enable(true);
 }
 
 VA(0x0083fa40, 0xaf4)
@@ -350,7 +357,7 @@ void t_seminary_window::set_text()
 			enable_learn(false);
 		}
 		else if (m_hero->get_skill(get_primary_skill(skill.type)) == k_mastery_none
-		         && m_hero->get_primary_skill_count() == k_maximum_primary_skills)
+		         && m_hero->get_primary_skill_count() == k_primary_skill_limit)
 		{
 			text = m_object->get_text("university_brain_full");
 			enable_learn(false);
@@ -389,7 +396,7 @@ void t_seminary_window::create_skill_toggle_button(t_screen_rect rect, t_skill s
 	create_skill_button(button, skill, m_skill_frames, false);
 	handler = add_2nd_argument(bound_handler(*this, &t_seminary_window::choose_skill), index);
 	button->set_click_handler(handler);
-	if (m_skill_buttons[index] != 0)
+	if (m_skill_buttons[index])
 		m_skill_buttons[index]->close(true);
 	m_skill_buttons[index] = button;
 	m_skill_button_group.add(button);
@@ -400,7 +407,10 @@ void t_seminary_window::hero_selection_change(t_creature_array_window* window, i
 {
 	if (index < 0)
 		return;
-	m_hero = (*window->get_army())[index].get_hero();
+
+	t_creature_array* army = window->get_army();
+
+	m_hero = (*army)[index].get_hero();
 	select_skills(*m_hero);
 	create_skill_buttons();
 	choose_skill(0, m_skill_index);
@@ -420,6 +430,7 @@ void t_seminary_window::choose_skill(t_button* button, int index)
 	set_text();
 }
 
+// Open: exact with two calls without code before the new dialog. The 2002 build has two unknown calls there.
 VA(0x00840770, 0x385)
 void t_seminary_window::buy_clicked(t_button* button)
 {

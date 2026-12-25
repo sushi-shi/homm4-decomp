@@ -7,8 +7,8 @@
 #include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "army.h"
-#include "basic_dialog.h"
 #include "creature_array.h"
+#include "enum_operators.h"
 #include "mouse_event.h"
 #include "music.h"
 #include "object_registration.h"
@@ -26,6 +26,7 @@
 
 namespace
 {
+	int const k_site_map_version = 1;
 	int const k_site_version = 3;
 
 	namespace quest_gate_details
@@ -43,6 +44,7 @@ namespace
 
 	namespace quest_site_details
 	{
+		int const k_map_version = 2;
 		int const k_version = 3;
 
 		inline int to_base_map_format_version(int version)
@@ -101,13 +103,13 @@ t_quest_origin_site::t_quest_origin_site(t_stationary_adventure_object const& ot
 
 t_abstract_script_boolean_expression const& t_quest_origin_site::get_completion_condition() const
 {
-	assert(m_completion_condition != 0);
+	assert(m_completion_condition.get() != 0);
 	return *m_completion_condition;
 }
 
 t_abstract_script_action const& t_quest_origin_site::get_triggered_script() const
 {
-	assert(m_triggered_script != 0);
+	assert(m_triggered_script.get() != 0);
 	return *m_triggered_script;
 }
 
@@ -175,6 +177,7 @@ bool t_quest_origin_site::read_data(std::streambuf& stream, int* script_version)
 VA(0x007ed980, 0x1af)
 bool t_quest_origin_site::read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, int version)
 {
+	assert(version >= 0 && version <= k_site_map_version);
 	if (version < 1)
 		return true;
 	if (!read_string16(stream, m_site_name) || !read_string16(stream, m_quest_log_entry)
@@ -236,13 +239,13 @@ void t_quest_origin_site::place(t_adventure_map& map, t_adv_map_point const& poi
 {
 	t_stationary_adventure_object::place(map, point);
 
-	int i;
+	t_player_color i;
 
-	for (i = 0; i < k_max_players; i++)
+	for (i = k_player_red; i < k_max_players; enum_incr(i))
 	{
-		if (m_visited.test(i) && !m_completed.test(i))
+		if (m_visited[i] && !m_completed[i])
 		{
-			t_player* player = map.get_player(static_cast<t_player_color>(i));
+			t_player* player = map.get_player(i);
 
 			if (player != 0)
 				player->add(this);
@@ -286,7 +289,7 @@ void t_quest_origin_site::right_click(t_mouse_event const& event, t_adventure_fr
 	t_player_color  color = get_map()->get_local_player().get_color();
 	t_skill_mastery level = get_information_level();
 
-	if (!get_visited(color) && level < k_mastery_basic)
+	if (!m_visited[color] && level < k_mastery_basic)
 		show_popup_text(get_text("help"), event.screen_point);
 	else if (!m_completed[color])
 		show_popup_text(get_quest_log_entry(), event.screen_point);
@@ -420,6 +423,7 @@ int t_quest_gate::get_version() const
 VA(0x007eebe0, 0x8a)
 bool t_quest_gate::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
+	assert(version >= 0 && version <= quest_gate_details::k_version);
 	if (version < 1)
 		return read_version(stream, 0, 0);
 	if (version < 2)
@@ -446,9 +450,9 @@ bool t_quest_gate::write(std::streambuf& stream) const
 VA(0x007eecf0, 0x103)
 bool t_quest_gate::blocks_army(t_creature_array const& army, t_path_search_type search_type) const
 {
-	if (search_type == k_path_search_5)
+	if (search_type == k_path_search_open)
 		return true;
-	if (army.empty() && search_type == k_path_search_0)
+	if (army.empty() && search_type == k_path_search_visible)
 		return true;
 	return !is_completed(army);
 }
@@ -485,7 +489,7 @@ t_quest_site::t_quest_site(t_stationary_adventure_object const& other)
 
 t_abstract_script_action const& t_quest_site::get_completion_script() const
 {
-	assert(m_completion_script != 0);
+	assert(m_completion_script.get() != 0);
 	return *m_completion_script;
 }
 
@@ -516,6 +520,7 @@ bool t_quest_site::read_version(std::streambuf& stream, int version, int* script
 {
 	int new_script_version;
 
+	assert(version >= 0 && version <= quest_site_details::k_version);
 	if (version < 0 || version > quest_site_details::k_version)
 		return false;
 	if (version < 1)
@@ -547,6 +552,7 @@ bool t_quest_site::read_data(std::streambuf& stream, int* script_version)
 
 bool t_quest_site::read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, int version)
 {
+	assert(version >= 0 && version <= quest_site_details::k_map_version);
 	if (!t_quest_origin_site::read_from_map_impl(stream, handler, quest_site_details::to_base_map_format_version(version)))
 		return false;
 	if (version < 1)
@@ -588,6 +594,7 @@ int t_quest_guard::get_version() const
 VA(0x007ef770, 0x6c)
 bool t_quest_guard::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
+	assert(version >= 0 && version <= quest_guard_details::k_version);
 	if (version < 3)
 		return read_version(stream, version, 0);
 	return read_data(stream, 0);
@@ -630,6 +637,7 @@ bool t_seers_hut::read(std::streambuf& stream, t_qualified_adv_object_type const
 {
 	int script_version;
 
+	assert(version >= 0 && version <= seers_hut_details::k_version);
 	if (version < 3)
 	{
 		if (!read_version(stream, version, &script_version))

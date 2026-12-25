@@ -28,7 +28,7 @@ namespace
 	};
 
 	DATA(0x00a8f018)
-	t_object_registration<t_adv_fountain> k_registration(k_adv_object_fountain);
+	t_object_registration<t_adv_fountain> const k_registration(k_adv_object_fountain);
 
 	float ai_additional_hit_point_value(t_hero const* hero)
 	{
@@ -39,8 +39,8 @@ namespace
 		return ai_value_of_additional_hit_points(hero, amount);
 	}
 
-	// Retail bug: the flag for a shooter is taken for the level of the hero. So all heroes are worth the same, and all
-	// of them are taken for shooters.
+	// Retail bug: 1 and 0 were meant as "shooter" and "not", but get_damage_low takes the level. So every hero counts with
+	// the damage of the first level, and always as a shooter.
 	float ai_additional_damage_value(t_hero const* hero)
 	{
 		float ranged = hero->get_damage_low(1) * 0.2;
@@ -83,44 +83,44 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 		has_heroes = true;
 		switch (type)
 		{
-			case k_fountain_of_strength:
-				is_new = !hero->is_spell_active(k_spell_strength);
-				hero->set_spell(k_spell_strength, true);
-				if (is_new && !has_icons)
-				{
-					dialog->add_damage(20, 20, true);
-					has_icons = true;
-				}
-				break;
-			case k_spring_of_speed:
-				is_new = !hero->is_spell_active(k_spell_speed);
-				hero->set_spell(k_spell_speed, true);
-				if (is_new && !has_icons)
-				{
-					dialog->add_speed(2);
-					has_icons = true;
-				}
-				break;
-			case k_fountain_of_vigor:
-				is_new = !hero->is_spell_active(k_spell_health_boost);
-				hero->set_spell(k_spell_health_boost, true);
-				if (is_new && !has_icons)
-				{
-					dialog->add_hit_points(20, true);
-					has_icons = true;
-				}
-				break;
-			case k_pool_of_power:
-				is_new = !hero->is_spell_active(k_spell_strength) || !hero->is_spell_active(k_spell_health_boost);
-				hero->set_spell(k_spell_strength, true);
-				hero->set_spell(k_spell_health_boost, true);
-				if (is_new && !has_icons)
-				{
-					dialog->add_damage(20, 20, true);
-					dialog->add_hit_points(20, true);
-					has_icons = true;
-				}
-				break;
+		case k_fountain_of_strength:
+			is_new = !hero->is_spell_active(k_spell_strength);
+			hero->set_spell(k_spell_strength, true);
+			if (is_new && !has_icons)
+			{
+				dialog->add_damage(20, 20, true);
+				has_icons = true;
+			}
+			break;
+		case k_spring_of_speed:
+			is_new = !hero->is_spell_active(k_spell_speed);
+			hero->set_spell(k_spell_speed, true);
+			if (is_new && !has_icons)
+			{
+				dialog->add_speed(2);
+				has_icons = true;
+			}
+			break;
+		case k_fountain_of_vigor:
+			is_new = !hero->is_spell_active(k_spell_health_boost);
+			hero->set_spell(k_spell_health_boost, true);
+			if (is_new && !has_icons)
+			{
+				dialog->add_hit_points(20, true);
+				has_icons = true;
+			}
+			break;
+		case k_pool_of_power:
+			is_new = !hero->is_spell_active(k_spell_strength) || !hero->is_spell_active(k_spell_health_boost);
+			hero->set_spell(k_spell_strength, true);
+			hero->set_spell(k_spell_health_boost, true);
+			if (is_new && !has_icons)
+			{
+				dialog->add_damage(20, 20, true);
+				dialog->add_hit_points(20, true);
+				has_icons = true;
+			}
+			break;
 		}
 	}
 	if (army->get_owner()->is_computer())
@@ -146,7 +146,7 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 }
 
 VA(0x00442000, 0x2a8)
-float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	int   type = get_type().major_subtype();
 	float result = 0.0f;
@@ -160,26 +160,26 @@ float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const&
 			continue;
 		switch (type)
 		{
-			case k_fountain_of_strength:
-				if (!hero->is_spell_active(k_spell_strength))
-					result += ai_additional_damage_value(hero);
-				break;
-			case k_spring_of_speed:
-				if (!hero->is_spell_active(k_spell_speed))
-					result += ai_value_of_additional_speed(hero, 2);
-				break;
-			case k_fountain_of_vigor:
-				if (!hero->is_spell_active(k_spell_health_boost))
-					result += ai_additional_hit_point_value(hero);
-				break;
-			case k_pool_of_power:
-				if (!hero->is_spell_active(k_spell_strength))
-					result += ai_additional_damage_value(hero);
-				if (!hero->is_spell_active(k_spell_health_boost))
-					result += ai_additional_hit_point_value(hero);
-				break;
-			default:
-				assert(false);
+		case k_fountain_of_strength:
+			if (!hero->is_spell_active(k_spell_strength))
+				result += ai_additional_damage_value(hero);
+			break;
+		case k_spring_of_speed:
+			if (!hero->is_spell_active(k_spell_speed))
+				result += ai_value_of_additional_speed(hero, 2);
+			break;
+		case k_fountain_of_vigor:
+			if (!hero->is_spell_active(k_spell_health_boost))
+				result += ai_additional_hit_point_value(hero);
+			break;
+		case k_pool_of_power:
+			if (!hero->is_spell_active(k_spell_strength))
+				result += ai_additional_damage_value(hero);
+			if (!hero->is_spell_active(k_spell_health_boost))
+				result += ai_additional_hit_point_value(hero);
+			break;
+		default:
+			assert(false);
 		}
 	}
 	return result;

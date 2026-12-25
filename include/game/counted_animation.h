@@ -1,6 +1,6 @@
 // An animation that the battlefield waits for before the next creature acts.
 //
-// Evidence: partial. animation_ended (0x0063C5E0).
+// Evidence: partial. animation_ended (0x0063c5e0).
 #ifndef COUNTED_ANIMATION_H
 #define COUNTED_ANIMATION_H
 

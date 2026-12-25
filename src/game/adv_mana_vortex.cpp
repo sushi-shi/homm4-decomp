@@ -4,10 +4,8 @@
 
 #include "adventure_frame.h"
 #include "adventure_map.h"
-#include "adventure_map_window.h"
 #include "adventure_sounds.h"
 #include "army.h"
-#include "basic_dialog.h"
 #include "creature_array.h"
 #include "dialog_mana_vortex.h"
 #include "external_string.h"
@@ -61,28 +59,25 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 		return;
 	}
 
-	int i;
+	int     i;
+	t_hero* hero;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = creatures[i].get_hero();
-
+		hero = creatures[i].get_hero();
 		if (hero == 0)
 			continue;
 		has_hero = true;
 		if (hero->is_dead())
 			continue;
 		all_dead = false;
+		if (hero->get_spell_points() >= hero->get_maximum_spell_points() * 2)
+			continue;
+		can_gain = true;
 
-		int maximum = hero->get_maximum_spell_points() * 2;
+		t_counted_ptr<t_creature_stack> stack = hero;
 
-		if (hero->get_spell_points() < maximum)
-		{
-			t_counted_ptr<t_creature_stack> stack = hero;
-
-			can_gain = true;
-			heroes.swap(stack, i);
-		}
+		heroes.swap(stack, i);
 	}
 
 	std::string text;
@@ -138,8 +133,9 @@ int t_adv_mana_vortex::get_version() const
 VA(0x004466a0, 0x52)
 bool t_adv_mana_vortex::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	if (version >= 1)
-		m_days_left = get<unsigned char>(stream);
+	if (version < 1)
+		return true;
+	m_days_left = get<unsigned char>(stream);
 	return true;
 }
 

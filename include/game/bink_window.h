@@ -16,7 +16,7 @@ class t_bink_window : public t_idle_processor, public t_window
 {
 public:
 	t_bink_window(t_screen_point origin, std::string name, std::string loop_name, t_window* parent, int volume,
-	              bool loops, bool has_sound_track, int sound_track);
+	              bool loops, bool selects_sound_track, int sound_track);
 	virtual ~t_bink_window();
 
 	t_bink_wrapper* get_bink_wrapper()
@@ -25,7 +25,7 @@ public:
 	}
 	void         cleanup();
 	virtual void on_close();
-	bool         open(std::string resource_name, t_screen_point const& origin, int volume, bool loops, bool has_sound_track,
+	bool         open(std::string resource_name, t_screen_point const& origin, int volume, bool loops, bool selects_sound_track,
 	                  int sound_track);
 	virtual void paint(t_paint_surface& surface);
 	// The handler is called at the end of the film.
@@ -43,7 +43,7 @@ protected:
 	t_handler_1<t_window*> m_end_handler;
 	std::string            m_name;
 	std::string            m_loop_name;
-	int                    m_unknown_160;
+	int                    m_unknown_160; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_screen_point         m_origin;
 	int                    m_volume;
 	bool                   m_is_first_film;

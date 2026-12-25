@@ -37,7 +37,7 @@ t_screen_point get_base_point(t_animation const& animation)
 }
 
 DATA(0x00a8f15d)
-bool g_flag_extent_is_known = false;
+static bool g_flag_extent_is_known = false;
 
 } // namespace
 
@@ -52,7 +52,7 @@ t_screen_rect const& t_adv_object_flag::get_flag_extent()
 		t_cached_ptr<t_animation> animation = get_flag_animation(color);
 
 		extent = animation->get_rect() - get_base_point(*animation);
-		for (color = k_player_blue; color < k_player_color_count; enum_incr(color))
+		for (enum_incr(color); color < k_player_color_count; enum_incr(color))
 		{
 			animation = get_flag_animation(color);
 			extent = ::get_extent(extent, animation->get_rect() - get_base_point(*animation));

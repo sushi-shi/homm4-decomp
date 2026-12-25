@@ -19,11 +19,11 @@
 #include "va.h"
 
 DATA(0x00ad2048)
-static t_external_string const k_text_gold("gold");
+t_external_string                 k_text_gold("gold");
 DATA(0x00ad2040)
 static t_bitmap_group_cache const k_treasure_chest_bitmaps("dialog.treasure_chest");
 
-static int const k_gold_for_experience = 500; // the experience is so much less than the gold
+static int const k_gold_minus_experience = 500; // the experience is so much less than the gold
 
 VA(0x008c7260, 0x8d6)
 t_treasure_chest_window::t_treasure_chest_window(t_window* parent, t_adv_treasure_chest* chest)
@@ -93,9 +93,8 @@ void t_treasure_chest_window::create_buttons(t_screen_point origin)
 	set_help(m_experience_button, shared_help, "experience");
 	m_buttons.add(m_experience_button);
 
-	// Retail bug: the gold is pressed, but the result is that of the experience until the player clicks.
 	m_buttons.select(0);
-	m_modal_result = 1;
+	m_modal_result = 1; // without effect: run_modal sets it to 0 again, which is the gold, the pressed button
 }
 
 VA(0x008c81e0, 0xa95)
@@ -133,7 +132,7 @@ void t_treasure_chest_window::create_labels(t_screen_point origin)
 	layer = m_bitmaps->find("experience_label");
 	rect = layer->get_rect();
 	text = m_chest->get_text("experience");
-	amount = format_string("%i", m_chest->get_gold() - k_gold_for_experience);
+	amount = format_string("%i", m_chest->get_gold() - k_gold_minus_experience);
 	text = replace_keywords(text, "%experience", amount);
 	text_window = new t_text_window(get_font(14), rect, this, text, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));

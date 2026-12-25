@@ -36,15 +36,15 @@ struct t_blacksmith_item_struct
 	}
 
 	t_text_window*          m_cost_window;
-	t_counted_ptr<t_window> m_unknown_4;
+	t_counted_ptr<t_window> m_unknown_4; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_button*               m_down_button;
 	t_artifact              m_artifact;
 	t_button*               m_button; // the picture of the artifact: it buys one more
 	t_text_window*          m_count_window;
-	t_counted_ptr<t_window> m_unknown_70;
+	t_counted_ptr<t_window> m_unknown_70; // Dead in retail (never used): neither 2002 nor Complete names it
 	int                     m_count;
-	t_counted_ptr<t_window> m_unknown_78;
-	int                     m_unknown_7c;
+	t_counted_ptr<t_window> m_unknown_78; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                     m_unknown_7c; // Dead in retail (never used): neither 2002 nor Complete names it
 	bool                    m_is_used;
 	t_button*               m_up_button;
 };
@@ -112,12 +112,12 @@ protected:
 };
 
 // The dialog of the blacksmith on the map uses them, too.
-extern t_external_string const    k_hotkey_buy;
-extern t_button_cache const       k_l_arrow;
-extern t_button_cache const       k_r_arrow;
-extern t_bitmap_group_cache const k_center_box;
-extern t_bitmap_group_cache const k_layout;
-extern t_bitmap_group_cache const k_town_bitmaps[]; // the last one is not that of a town
+extern t_external_string const k_hotkey_buy;
+extern t_button_cache          k_l_arrow;
+extern t_button_cache          k_r_arrow;
+extern t_bitmap_group_cache    k_center_box;
+extern t_bitmap_group_cache    k_blacksmith_background_bitmaps;
+extern t_bitmap_group_cache    k_blacksmith_picture_bitmaps[]; // the last one is not that of a town
 
 // The images of the button are the layers whose names begin with the name.
 t_button* create_blacksmith_button(std::string const& name, t_cached_ptr<t_bitmap_group> bitmaps, t_window* parent);

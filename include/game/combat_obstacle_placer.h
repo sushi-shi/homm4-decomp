@@ -1,7 +1,7 @@
 // Chooses the obstacles of a battlefield.
 //
 // Evidence: the names of the types and functions are those of the debug build, those of the members are ours. The
-// constructor 0x006092D0, examine (0x0060A3B0) and place_obstacle (0x00609F50) show the layouts.
+// constructor 0x006092d0, examine (0x0060a3b0) and place_obstacle (0x00609f50) show the layouts.
 #ifndef COMBAT_OBSTACLE_PLACER_H
 #define COMBAT_OBSTACLE_PLACER_H
 
@@ -37,18 +37,10 @@ struct t_obstacle_weight
 
 struct t_obstacle_placer_data
 {
-	t_obstacle_placer_data()
-	{
-		unknown_1 = false;
-		is_queued = false;
-		is_free = true;
-		chance = 20;
-		memset(adjacent, 0, sizeof(adjacent));
-		memset(overlap, 0, sizeof(overlap));
-	}
+	t_obstacle_placer_data();
 
-	bool           is_free; // nothing must stay free here
-	bool           unknown_1;
+	bool           allows_obstacles; // nothing must stay free here
+	bool           unknown_1;        // Dead in retail (never read): always false; neither 2002 nor Complete names it
 	bool           is_queued;
 	unsigned short chance; // of an obstacle, in thousandths
 	int            adjacent[k_obstacle_type_count]; // what the obstacles nearby add to the weight of each kind

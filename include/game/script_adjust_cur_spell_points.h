@@ -2,7 +2,7 @@
 #ifndef SCRIPT_ADJUST_CUR_SPELL_POINTS_H
 #define SCRIPT_ADJUST_CUR_SPELL_POINTS_H
 
-#include "script_hero_adjustment.h"
+#include "script_hero_adjustment_action.h"
 
 class t_script_decrease_cur_spell_points : public t_script_hero_adjustment_action<unsigned short>
 {

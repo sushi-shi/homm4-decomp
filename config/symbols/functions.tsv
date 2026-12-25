@@ -1,8 +1,8 @@
-# Written by `homm4 import-symbols` from homm4-symbols at 6d4c2c9f691e2f73f799f77c9f96986566201a16.
+# Written by `homm4 import-symbols` from homm4-symbols at 2e2e36b6060c6cd24fb37b5fe409154678c8775c.
 # Do not edit: correct a name there and import again.
 #
 # 52903566c8c9d670  maps/complete-3.0/target.json
-# 74608e7d43c0acc2  maps/complete-3.0/names.tsv
+# 4dfe631c37dcb5ea  maps/complete-3.0/names.tsv
 # da670fe38f1b9361  symbols/symbols.tsv
 # 3b538da0544a3ca3  symbols/objs.tsv
 # 2a381c93fba35f38  symbols/dyninit.tsv
@@ -113,7 +113,7 @@ rva	tier	kind	unit	name
 0x4b40	B	thunk	-	?hit_test@t_abstract_adv_actor@@UBE_NKABUt_screen_point@@@Z$jump
 0x4b50	B	thunk	-	?needs_redrawing@t_abstract_adv_actor@@UBE_NKK@Z$jump
 0x4b60	B	thunk	-	?subimage_animates@t_abstract_adv_actor@@UBE_NH@Z$jump
-0x4b70	A	thunk	-	?belongs_to@t_abstract_target@@UBE_N_N@Z$jump
+0x4b70	A	inline	abstract_adv_actor	?subimage_is_underlay@t_abstract_adv_actor@@$4PPPPPPPM@A@BE_NH@Z
 0x4b80	B	thunk	-	?subimage_needs_redrawing@t_abstract_adv_actor@@UBE_NHKK@Z$jump
 0x4b90	A	thunk	-	?visible_through_obstacles@t_abstract_adv_actor@@UBE_NH@Z$jump
 0x4ba0	B	ordinary	abstract_adv_object	??1t_abstract_adv_object@@UAE@XZ
@@ -303,7 +303,7 @@ rva	tier	kind	unit	name
 0xc380	B	inline	abstract_combat_creature	??_H@YGXPAXIHP6EX0@Z@Z
 0xc3b0	A	inline	abstract_combat_creature	??_Gt_has_defense@@UAEPAXI@Z
 0xc3d0	B	inline	abstract_combat_creature	??_Et_abstract_creature@@UAEPAXI@Z
-0xc400	B	ordinary	abstract_combat_creature	??0t_abstract_combat_creature@@QAE@PAVt_creature_stack@@H_NPBVt_player@@@Z
+0xc400	B	ordinary	-	__thiscall t_abstract_combat_creature::t_abstract_combat_creature(class t_creature_stack *, int, bool, int)
 0xc620	B	ordinary	abstract_combat_creature	?add_immunity@t_abstract_combat_creature@@QAEXABUt_artifact_spell_immunity@@@Z
 0xc780	A	ordinary	abstract_combat_creature	?belongs_to@t_abstract_combat_creature@@UBE_N_N@Z
 0xc7a0	B	ordinary	abstract_combat_creature	?controlled_by@t_abstract_combat_creature@@UBE_N_N@Z
@@ -445,7 +445,7 @@ rva	tier	kind	unit	name
 0xffc0	B	init	abstract_combat_object	abstract_combat_object$tinit
 0xffe0	A	inline	abstract_combat_object	??_E?$t_add_handler@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@@W7AEPAXI@Z
 0xfff0	A	inline	abstract_combat_object	??_Et_abstract_combat_object@@W7AEPAXI@Z
-0x10000	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x10000	A	inline	abstract_combat_object	??_Et_handler_base@@W7AEPAXI@Z
 0x10010	A	inline	abstract_combat_object	??_E?$t_bound_handler_1@Vt_battlefield@@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@@W7AEPAXI@Z
 0x10020	C	init	abstract_file	abstract_file$tinit
 0x10040	C	ordinary	abstract_grail_data_source	?get_grail_spell_bonus@t_abstract_grail_data_source@@QBEHW4t_town_type@@@Z
@@ -517,7 +517,7 @@ rva	tier	kind	unit	name
 0x12430	B	ordinary	abstract_stationary_adv_object	?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z
 0x124c0	B	ordinary	abstract_stationary_adv_object	?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z
 0x12540	B	ordinary	abstract_stationary_adv_object	?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ
-0x12550	B	ordinary	mini_map_renderer	?get_adventure_map@t_mini_map_renderer@@QBEABVt_abstract_adventure_map@@XZ
+0x12550	A	ordinary	abstract_stationary_adv_object	?get_model@t_abstract_stationary_adv_object@@QBEABVt_adv_object_model@@XZ
 0x12560	C	init	abstract_stationary_adv_object	abstract_stationary_adv_object#4$init
 0x125f0	C	init	abstract_stationary_adv_object	abstract_stationary_adv_object#4$dtor
 0x12640	C	init	abstract_stationary_adv_object	abstract_stationary_adv_object#5$init
@@ -692,7 +692,7 @@ rva	tier	kind	unit	name
 0x19950	A	inline	abstract_town	?fill@std@@YAXPAV?$t_counted_ptr@Vt_ownable_continuous_event@@@@0ABV2@@Z
 0x199a0	B	init	abstract_town	abstract_town$tinit1
 0x199c0	B	init	abstract_town	abstract_town$tinit2
-0x19a20	C	init	-	std::codecvt<char,char,int>::id$dtor
+0x19a20	A	inline	abstract_town	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@$E
 0x19a70	B	thunk	-	??_Gt_owned_adv_object@@UAEPAXI@Z$adjustor0x8
 0x19a80	B	thunk	-	??_Gt_owned_adv_object@@UAEPAXI@Z$jump
 0x19a90	B	thunk	-	?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z$jump
@@ -776,7 +776,7 @@ rva	tier	kind	unit	name
 0x19f90	B	thunk	-	?get_adventure_frame@t_adventure_object@@UBEPAVt_adventure_frame@@XZ$jump
 0x19fa0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$jump
 0x19fb0	B	thunk	-	?get_castle_level@t_abstract_town@@UBE?AW4t_town_image_level@@XZ$jump
-0x19fc0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$adjustor0x88
+0x19fc0	A	inline	abstract_town	?get_creature_array@t_creature_array@@WII@AEPAV1@XZ
 0x19fd0	B	thunk	-	?get_map@t_adventure_object@@UBEPAVt_adventure_map@@XZ$jump
 0x19fe0	B	thunk	-	?get_owner_number@t_owned_adv_object@@UBEHXZ$jump
 0x19ff0	A	thunk	-	?get_position@t_adventure_object@@UBE?AUt_adv_map_point@@XZ$jump
@@ -888,7 +888,7 @@ rva	tier	kind	unit	name
 0x1bb00	B	thunk	-	?hit_test@t_abstract_adv_actor@@UBE_NKABUt_screen_point@@@Z$jump
 0x1bb10	B	thunk	-	?needs_redrawing@t_abstract_adv_actor@@UBE_NKK@Z$jump
 0x1bb20	B	thunk	-	?subimage_animates@t_abstract_adv_actor@@UBE_NH@Z$jump
-0x1bb30	A	thunk	-	?belongs_to@t_abstract_target@@UBE_N_N@Z$jump
+0x1bb30	A	inline	actor	?subimage_is_underlay@t_abstract_adv_actor@@$4PPPPPPPM@GI@BE_NH@Z
 0x1bb40	B	thunk	-	?subimage_needs_redrawing@t_abstract_adv_actor@@UBE_NHKK@Z$jump
 0x1bb50	B	inline	actor	?uses_bridge_heights@t_adventure_object@@WCI@BE_NXZ
 0x1bb60	A	thunk	-	?visible_through_obstacles@t_abstract_adv_actor@@UBE_NH@Z$jump
@@ -915,7 +915,7 @@ rva	tier	kind	unit	name
 0x1c6d0	B	inline	actor_sequence	?insert@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@@Z
 0x1c920	A	inline	actor_sequence	?erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@QAE?AViterator@12@V312@@Z
 0x1cd50	B	inline	actor_sequence	?erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@QAE?AViterator@12@V312@0@Z
-0x1ce30	B	inline	adv_object_type	?find@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@std@@QBE?AVconst_iterator@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z
+0x1ce30	A	inline	actor_sequence	?find@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@QAE?AViterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z
 0x1cec0	A	inline	actor_sequence	?_Inc@const_iterator@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@QAEXXZ
 0x1cf10	B	inline	actor_sequence	?_Destroy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@0@Z
 0x1cf60	B	inline	actor_sequence	?_Ucopy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@PBV32@0PAV32@@Z
@@ -1156,7 +1156,7 @@ rva	tier	kind	unit	name
 0x28370	B	thunk	-	?get_ai@t_adventure_object@@UBEPBVt_adventure_ai@@XZ$jump
 0x28380	B	thunk	-	?get_adventure_frame@t_adventure_object@@UBEPAVt_adventure_frame@@XZ$jump
 0x28390	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$jump
-0x283a0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$adjustor0x58
+0x283a0	A	inline	adv_abandoned_mine	?get_creature_array@t_creature_array@@WFI@AEPAV1@XZ
 0x283b0	B	thunk	-	?get_map@t_adventure_object@@UBEPAVt_adventure_map@@XZ$jump
 0x283c0	A	thunk	-	?get_position@t_adventure_object@@UBE?AUt_adv_map_point@@XZ$jump
 0x283d0	A	inline	adv_actor_action	?get_adv_actor_action_properties@?%C:\work\game\adv_actor_action.cpp260878588@@YAABUt_adv_actor_action_properties@1@W4t_adv_actor_action_id@@@Z
@@ -1510,7 +1510,7 @@ rva	tier	kind	unit	name
 0x35430	A	inline	adv_artifact_pile	??_G?$t_handler_base_2@ABUt_adv_map_point@@AA_N@@UAEPAXI@Z
 0x35450	B	init	adv_artifact_pile	adv_artifact_pile$tinit1
 0x35470	B	init	adv_artifact_pile	adv_artifact_pile$tinit2
-0x354d0	A	thunk	-	??_G?$t_bound_handler_3@Vt_adjacent_point_pusher@?%C:\work\game\adventure_path_finder.cpp3256320800@@ABUt_adv_map_point@@ABU3@AA_N@@UAEPAXI@Z$adjustor0x8
+0x354d0	A	inline	adv_artifact_pile	??_E?$t_handler_base_3@ABUt_adv_map_point@@ABU1@AA_N@@W7AEPAXI@Z
 0x354e0	A	thunk	-	??_G?$t_handler_base_2@ABUt_adv_map_point@@AA_N@@UAEPAXI@Z$adjustor0x8
 0x354f0	A	thunk	-	??_G?$t_function_handler_3@P6AXABUt_adv_map_point@@AA_NAAUt_object_pile_scanner_data@?%C:\work\game\adv_artifact_pile.cpp154613377@@@ZABU1@AA_NAAU23@@@UAEPAXI@Z$adjustor0x8
 0x35500	A	inline	adv_artifact_pile	??_E?$t_add_3rd_handler_2@ABUt_adv_map_point@@AA_NAAUt_object_pile_scanner_data@?%C:\work\game\adv_artifact_pile.cpp154613377@@@@W7AEPAXI@Z
@@ -1519,7 +1519,7 @@ rva	tier	kind	unit	name
 0x35530	B	thunk	-	?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z$jump
 0x35540	B	thunk	-	?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z$jump
 0x35550	B	thunk	-	?animates@t_abstract_stationary_adv_object@@UBE_NXZ$jump
-0x35560	A	thunk	-	?is_permanent@t_combat_object_base@@UBE_NXZ$jump
+0x35560	A	inline	adv_artifact_pile	?can_be_hidden@t_adv_artifact_pile@@$4PPPPPPPM@A@BE_NXZ
 0x35570	B	thunk	-	?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump
 0x35580	B	thunk	-	?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump
 0x35590	B	thunk	-	?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump
@@ -1557,7 +1557,7 @@ rva	tier	kind	unit	name
 0x36100	B	ordinary	-	virtual bool __thiscall t_adv_blacksmith_base::write(class std::basic_streambuf<char, struct std::char_traits<char>> &) const
 0x36180	B	ordinary	-	virtual void __thiscall t_adv_blacksmith_base::right_click(struct t_mouse_event const &, class t_adventure_frame *)
 0x36630	B	inline	adv_blacksmith	??1t_artifact_value_query@@QAE@XZ
-0x36750	B	ordinary	adv_blacksmith	?ai_value@t_adv_blacksmith@@UBEMABVt_adventure_ai@@ABVt_creature_array@@H@Z
+0x36750	B	ordinary	-	virtual float __thiscall t_adv_blacksmith_base::ai_value(class t_adventure_ai const &, class t_creature_array const &, int) const
 0x36760	A	ordinary	adv_blacksmith	??0t_adv_blacksmith@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x36830	A	inline	adv_blacksmith	??_Et_adv_blacksmith@@UAEPAXI@Z
 0x36870	A	inline	adv_blacksmith	??1t_adv_blacksmith@@UAE@XZ
@@ -1867,7 +1867,7 @@ rva	tier	kind	unit	name
 0x3fbc0	B	thunk	-	?get_ai@t_adventure_object@@UBEPBVt_adventure_ai@@XZ$jump
 0x3fbd0	B	thunk	-	?get_adventure_frame@t_adventure_object@@UBEPAVt_adventure_frame@@XZ$jump
 0x3fbe0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$jump
-0x3fbf0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$adjustor0x1c
+0x3fbf0	A	inline	adv_dwelling	?get_creature_array@t_creature_array@@WBM@AEPAV1@XZ
 0x3fc00	B	thunk	-	?get_map@t_adventure_object@@UBEPAVt_adventure_map@@XZ$jump
 0x3fc10	B	thunk	-	?get_owner_number@t_owned_adv_object@@UBEHXZ$jump
 0x3fc20	A	thunk	-	?get_position@t_adventure_object@@UBE?AUt_adv_map_point@@XZ$jump
@@ -1998,8 +1998,8 @@ rva	tier	kind	unit	name
 0x43070	B	inline	adv_garrison	?compute_scouting_range@t_ownable_garrisonable_adv_object@@OFE@BEHXZ
 0x43080	B	thunk	-	??_Et_adv_garrison@@UAEPAXI@Z$jump
 0x43090	B	thunk	-	?get_player_color@t_owned_adv_object@@UBE?AW4t_player_color@@XZ$jump
-0x430a0	B	thunk	-	virtual int __thiscall t_adv_blacksmith_base::get_version(void) const$jump
-0x430b0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$adjustor0x4c
+0x430a0	A	inline	adv_garrison	?get_castle_level@t_adv_garrison@@$4PPPPPPPM@A@BE?AW4t_town_image_level@@XZ
+0x430b0	A	inline	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
 0x430c0	A	thunk	-	?get_ownable_garrison@t_ownable_garrisonable_adv_object@@UAEPAV1@XZ$jump
 0x430d0	B	thunk	-	?get_owner_number@t_owned_adv_object@@UBEHXZ$jump
 0x430e0	B	thunk	-	?get_virtual_position@t_ownable_garrisonable_adv_object@@UBE_NAAUt_adv_map_point@@@Z$jump
@@ -2059,7 +2059,7 @@ rva	tier	kind	unit	name
 0x44790	C	init	adv_mages_chest	adv_mages_chest#6$init
 0x447b0	B	ordinary	adv_mages_chest	?initialize@t_adv_travelers_backpack@@UAEXAAVt_adventure_map@@@Z
 0x447d0	C	init	adv_mages_chest	adv_mages_chest#7$init
-0x447f0	B	ordinary	adv_mages_chest	?initialize@t_adv_shipwreck_survivor@@UAEXAAVt_adventure_map@@@Z
+0x447f0	A	ordinary	adv_mages_chest	?initialize@t_adv_skeleton@@UAEXAAVt_adventure_map@@@Z
 0x44810	B	inline	adv_mages_chest	?create@?$t_object_factory@Vt_adv_mages_chest@@@@UBEPAVt_stationary_adventure_object@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_qualified_adv_object_type@@@Z
 0x44880	A	inline	adv_mages_chest	?create@?$t_object_factory@Vt_adv_shipwreck_survivor@@@@UBEPAVt_stationary_adventure_object@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_qualified_adv_object_type@@@Z
 0x44970	A	inline	adv_mages_chest	??_Et_adv_shipwreck_survivor@@UAEPAXI@Z
@@ -2529,7 +2529,7 @@ rva	tier	kind	unit	name
 0x65620	B	ordinary	adv_object_type	??0t_adv_object_major_subtype_properties@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HPBVt_adv_object_minor_subtype_properties@@@Z
 0x657a0	B	ordinary	adv_object_type	??0t_adv_object_type_properties@@QAE@XZ
 0x65920	B	ordinary	adv_object_type	??0t_adv_object_type_properties@@QAE@W4t_adv_object_type@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HPBVt_adv_object_major_subtype_properties@@@Z
-0x65aa0	B	ordinary	adv_object_type	?get_subtype_value@t_adv_object_major_subtype_properties@@QBEHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x65aa0	A	ordinary	adv_object_type	?get_subtype_value@t_adv_object_type_properties@@QBEHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x65b00	B	ordinary	adv_object_type	?get_adv_object_type_properties@@YAABVt_adv_object_type_properties@@W4t_adv_object_type@@@Z
 0x65b60	A	ordinary	adv_object_type	??0t_properties_map@?%C:\work\game\adv_object_type.cpp2954027972@@QAE@XZ
 0x65c70	A	ordinary	adv_object_type	?get_adv_object_type@@YA?AW4t_adv_object_type@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
@@ -2937,7 +2937,7 @@ rva	tier	kind	unit	name
 0x75b30	B	inline	adv_tree_of_knowledge	??_Gt_adv_tree_of_knowledge@@UAEPAXI@Z
 0x75b60	B	inline	adv_tree_of_knowledge	??1t_adv_tree_of_knowledge@@UAE@XZ
 0x75bd0	B	ordinary	adv_tree_of_knowledge	?activate_trigger@t_adv_tree_of_knowledge@@UAEXPAVt_army@@ABUt_adv_map_point@@W4t_direction@@PAVt_adventure_frame@@@Z
-0x76350	B	ordinary	adv_tree_of_knowledge	?select_heroes_dialog@t_adv_tree_of_knowledge@@MAEXABV?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@Ut_level_map_point_2d@@PAVt_window@@PAVt_army@@@Z
+0x76350	B	ordinary	-	virtual void __thiscall t_adv_tree_of_knowledge::select_heroes_dialog(class std::vector<class t_hero *, class std::allocator<class t_hero *>> const &, struct t_level_map_point_2d, class t_adventure_frame *, class t_army *)
 0x76de0	B	ordinary	adv_tree_of_knowledge	?initialize@t_adv_tree_of_knowledge@@UAEXAAVt_adventure_map@@@Z
 0x76df0	B	ordinary	adv_tree_of_knowledge	?set_cost_type@t_adv_tree_of_knowledge@@MAEXXZ
 0x76e30	B	ordinary	adv_tree_of_knowledge	?read@t_adv_tree_of_knowledge@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z
@@ -3030,7 +3030,7 @@ rva	tier	kind	unit	name
 0x794c0	C	init	adventure_ai	adventure_ai#10$ctor
 0x795a0	C	init	adventure_ai	adventure_ai#10$dtor
 0x795b0	A	ordinary	adventure_ai	?get_adjacent_space@?%C:\work\game\adventure_ai.cpp790921422@@YA_NAAVt_adventure_map@@PBVt_adventure_object@@AAUt_adv_map_point@@@Z
-0x79710	B	ordinary	adventure_ai	?request_player@@YAXAAVt_adventure_map@@PBVt_player@@@Z
+0x79710	B	ordinary	-	void __cdecl request_player(class t_adventure_map &, class t_player const *, bool)
 0x79990	A	inline	adventure_ai	??1t_player_info_hider@@QAE@XZ
 0x799a0	B	inline	adventure_ai	??_Gt_value_pathfinding_subject@@UAEPAXI@Z
 0x799d0	B	ordinary	adventure_ai	?get_map@t_value_pathfinding_subject@@UBEPAVt_adventure_map@@XZ
@@ -3449,11 +3449,11 @@ rva	tier	kind	unit	name
 0x97210	B	thunk	-	??_Gt_ai_army_mover@@UAEPAXI@Z$adjustor0x1c
 0x97220	B	inline	adventure_ai	??_Et_town_list@@W7AEPAXI@Z
 0x97230	B	thunk	-	?get_ai@t_ai_army@@UBEPBVt_adventure_ai@@XZ$jump
-0x97240	B	thunk	-	virtual class t_adventure_map * __thiscall t_creature_array_wrapper::get_map(void) const$jump
+0x97240	A	inline	adventure_ai	?get_map@t_ai_army@@$4PPPPPPPM@A@BEPAVt_adventure_map@@XZ
 0x97250	B	thunk	-	?get_owner_number@t_ai_army@@UBEHXZ$jump
-0x97260	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$jump
+0x97260	A	inline	adventure_ai	?get_creature_array@t_creature_array@@$4PPPPPPPM@M@AEPAV1@XZ
 0x97270	B	thunk	-	?get_map@t_value_pathfinding_subject@@UBEPAVt_adventure_map@@XZ$jump
-0x97280	B	thunk	-	virtual int __thiscall t_creature_array_wrapper::get_owner_number(void) const$jump
+0x97280	A	inline	adventure_ai	?get_owner_number@t_value_pathfinding_subject@@$4PPPPPPPM@A@BEHXZ
 0x97290	A	thunk	-	?get_position@t_value_pathfinding_subject@@UBE?AUt_adv_map_point@@XZ$jump
 0x972a0	C	inline	adventure_ai	??_E?$t_bound_handler_1@Vt_pathfinding_subject@@ABUt_adv_map_point@@@@W7AEPAXI@Z
 0x972b0	A	thunk	-	??_G?$t_bound_handler_3@Vt_adjacent_point_pusher@?%C:\work\game\adventure_path_finder.cpp3256320800@@ABUt_adv_map_point@@ABU3@AA_N@@UAEPAXI@Z$adjustor0x8
@@ -3527,8 +3527,8 @@ rva	tier	kind	unit	name
 0x9a360	B	-	-	virtual __thiscall t_adventure_events_destroy_caravan::~t_adventure_events_destroy_caravan(void)
 0x9a3e0	B	-	-	virtual void __thiscall t_adventure_events_destroy_caravan::execute_event(class t_adventure_map *, struct t_saved_game_header const &)
 0x9a4c0	B	-	-	virtual void __thiscall t_adventure_events_destroy_caravan::undo_event(class t_adventure_map *, struct t_saved_game_header const &)
-0x9a5c0	B	-	-	virtual bool __thiscall t_adventure_events_create_caravan::read(class std::basic_streambuf<char, struct std::char_traits<char>> &, int)
-0x9a670	B	-	-	virtual bool __thiscall t_adventure_events_create_caravan::write(class std::basic_streambuf<char, struct std::char_traits<char>> &)
+0x9a5c0	B	-	-	virtual bool __thiscall t_adventure_events_destroy_caravan::read(class std::basic_streambuf<char, struct std::char_traits<char>> &, int)
+0x9a670	B	-	-	virtual bool __thiscall t_adventure_events_destroy_caravan::write(class std::basic_streambuf<char, struct std::char_traits<char>> &)
 0x9a700	C	init	adventure_events_base	adventure_events_base$tinit1
 0x9a720	C	init	-	$tinit2
 0x9a780	B	thunk	-	virtual void * __thiscall t_adventure_events_destroy_caravan::`vector deleting dtor'(unsigned int)$adjustor0x8
@@ -3660,7 +3660,7 @@ rva	tier	kind	unit	name
 0x9ddb0	A	ordinary	adventure_events_update	?undo_event@t_adventure_event_update@@UAEXPAVt_adventure_map@@ABUt_saved_game_header@@@Z
 0x9ddf0	C	-	-	bool __thiscall t_adventure_event_update::is_unchanged(void) const
 0x9de60	A	ordinary	adventure_events_update	?read@t_adventure_event_update@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
-0x9df90	B	ordinary	adventure_events_remove	?write@t_adventure_event_remove@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+0x9df90	A	ordinary	adventure_events_update	?write@t_adventure_event_update@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x9e100	C	init	-	$tinit1
 0x9e120	C	init	-	$tinit2
 0x9e180	A	inline	adventure_events_update	??_Et_adventure_event_update@@W7AEPAXI@Z
@@ -4154,7 +4154,7 @@ rva	tier	kind	unit	name
 0xb69d0	B	ordinary	adventure_frame	?update_army@t_adventure_frame@@QAEXXZ
 0xb6a20	A	ordinary	adventure_frame	?update_armies@t_adventure_frame@@QAEXXZ
 0xb6a60	A	ordinary	adventure_frame	?update_towns@t_adventure_frame@@QAEXXZ
-0xb6aa0	C	-	-	void __thiscall t_adventure_frame::update_materials(void)
+0xb6aa0	A	inline	adv_blacksmith	?update_funds@t_adventure_frame@@QAEXXZ
 0xb6ae0	C	init	adventure_frame	adventure_frame#120$init
 0xb6b00	C	init	adventure_frame	adventure_frame#120$ctor
 0xb6be0	C	init	adventure_frame	adventure_frame#120$dtor
@@ -4488,32 +4488,32 @@ rva	tier	kind	unit	name
 0xca720	A	thunk	-	??_G?$t_add_handler@W4t_skill_type@@@@UAEPAXI@Z$adjustor0x8
 0xca730	A	thunk	-	??_G?$t_add_1st_handler_2@U?$pair@PAVt_army@@PAVt_hero@@@std@@W4t_skill_type@@PAVt_window@@@@UAEPAXI@Z$adjustor0x8
 0xca740	A	thunk	-	??_G?$t_add_1st_handler_1@U?$pair@PAVt_army@@PAVt_hero@@@std@@Ut_skill@@@@UAEPAXI@Z$adjustor0x8
-0xca750	A	inline	town_window	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_town@@@@W7AEPAXI@Z
-0xca760	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0xca750	A	inline	adventure_frame	??_E?$t_handler_base_1@PAVt_town@@@@W7AEPAXI@Z
+0xca760	A	inline	adventure_frame	??_E?$t_bound_handler@Vt_win_lose_window@@@@W7AEPAXI@Z
 0xca770	A	thunk	-	??_G?$t_discard_handler_1@PAVt_button@@@@UAEPAXI@Z$adjustor0x8
 0xca780	B	thunk	-	virtual void * __thiscall t_handler_base_1<enum t_creature_array_window_change_type>::`vector deleting dtor'(unsigned int)$adjustor0x8
 0xca790	A	thunk	-	??_G?$t_add_handler@Ut_skill@@@@UAEPAXI@Z$adjustor0x8
-0xca7a0	A	thunk	-	??_G?$t_bound_handler_1@Vt_battlefield@@PAVt_window@@@@UAEPAXI@Z$adjustor0x8
+0xca7a0	A	inline	adventure_frame	??_E?$t_bound_handler_1@Vt_win_lose_window@@PAVt_window@@@@W7AEPAXI@Z
 0xca7b0	A	thunk	-	??_G?$t_abstract_resource_cache_data@Vt_button_bitmaps@@@@UAEPAXI@Z$adjustor0x10
 0xca7c0	A	thunk	-	??_G?$t_function_handler_2@P6AXU?$pair@PAVt_army@@PAVt_hero@@@std@@Ut_skill@@@ZU12@U3@@@UAEPAXI@Z$adjustor0x8
 0xca7d0	B	thunk	-	virtual void * __thiscall t_add_2nd_handler_1<class t_town *, bool>::`vector deleting dtor'(unsigned int)$adjustor0x8
 0xca7e0	A	thunk	-	??_G?$t_handler_base_1@Ut_skill@@@@UAEPAXI@Z$adjustor0x8
-0xca7f0	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
-0xca800	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0xca7f0	A	inline	adventure_frame	??_E?$t_function_handler@P6AXXZ@@W7AEPAXI@Z
+0xca800	A	inline	adventure_frame	??_E?$t_bound_handler@Vt_adventure_frame@@@@W7AEPAXI@Z
 0xca810	A	inline	adventure_frame	??_E?$t_conversion_cache_data@Vt_bitmap_group_24@@Vt_button_bitmaps@@@@WBA@AEPAXI@Z
-0xca820	A	inline	town_window	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_town@@@@W7AEPAXI@Z
-0xca830	A	thunk	-	??_G?$t_bound_handler_1@Vt_battlefield@@PAVt_window@@@@UAEPAXI@Z$adjustor0x8
+0xca820	A	inline	adventure_frame	??_E?$t_bound_handler_1@Vt_adventure_frame@@PAVt_town@@@@W7AEPAXI@Z
+0xca830	A	inline	adventure_frame	??_E?$t_bound_handler_1@Vt_adventure_frame@@PAVt_window@@@@W7AEPAXI@Z
 0xca840	B	thunk	-	virtual void * __thiscall t_bound_handler_1<class t_main_menu, enum t_expansion_version>::`scalar deleting dtor'(unsigned int)$adjustor0x8
 0xca850	A	thunk	-	??_G?$t_handler_base_1@W4t_skill_type@@@@UAEPAXI@Z$adjustor0x8
-0xca860	A	inline	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0xca860	A	inline	adventure_frame	??_E?$t_bound_handler_2@Vt_adventure_frame@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0xca870	B	inline	adventure_frame	??_Et_adventure_frame@@WME@AEPAXI@Z
 0xca880	A	thunk	-	??_G?$t_handler_base_2@W4t_skill_type@@PAVt_window@@@@UAEPAXI@Z$adjustor0x8
 0xca890	B	thunk	-	virtual void * __thiscall t_add_handler<enum t_expansion_version>::`vector deleting dtor'(unsigned int)$adjustor0x8
-0xca8a0	A	thunk	-	??_G?$t_bound_handler_1@Vt_adv_whirlpool@@PAVt_army@@@@UAEPAXI@Z$adjustor0x8
+0xca8a0	A	inline	adventure_frame	??_E?$t_bound_handler_1@Vt_adventure_frame@@PAVt_army@@@@W7AEPAXI@Z
 0xca8b0	A	inline	adventure_frame	??_E?$t_add_2nd_handler_1@W4t_skill_type@@PAVt_window@@@@W7AEPAXI@Z
 0xca8c0	A	inline	adventure_frame	??_E?$t_function_handler_3@P6AXU?$pair@PAVt_army@@PAVt_hero@@@std@@W4t_skill_type@@PAVt_window@@@ZU12@W43@PAV4@@@W7AEPAXI@Z
-0xca8d0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0xca8e0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0xca8d0	A	inline	adventure_frame	??_E?$t_handler_base_1@PAVt_button@@@@W7AEPAXI@Z
+0xca8e0	A	inline	adventure_frame	??_E?$t_bound_handler_1@Vt_adventure_frame@@PAVt_button@@@@W7AEPAXI@Z
 0xca8f0	B	-	-	__thiscall t_adventure_frame_listener::t_adventure_frame_listener(class t_adventure_frame *)
 0xca910	B	-	-	virtual void * __thiscall t_adventure_frame_listener::`vector deleting dtor'(unsigned int)
 0xca940	B	-	-	virtual __thiscall t_adventure_frame_listener::~t_adventure_frame_listener(void)
@@ -4537,7 +4537,7 @@ rva	tier	kind	unit	name
 0xcb0d0	B	ordinary	adventure_map	?strip_extra_artifacts@?%C:\work\game\adventure_map.cpp481619946@@YAXAAVt_hero_carryover_data@@ABVt_artifact_set@@@Z
 0xcb370	B	inline	abstract_town	??0out_of_range@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
 0xcb4e0	B	ordinary	adventure_map	?build_creature_stack_set@?%C:\work\game\adventure_map.cpp481619946@@YA?AV?$t_vector_set@PAVt_creature_stack@@U?$less@PAVt_creature_stack@@@std@@V?$allocator@PAVt_creature_stack@@@3@@@ABVt_adventure_map@@H@Z
-0xcb680	B	ordinary	adventure_map	?distribute_artifacts@?%C:\work\game\adventure_map.cpp481619946@@YAXAAVt_carryover_data@@AAVt_adventure_map@@@Z
+0xcb680	B	ordinary	-	void __cdecl ?%C:\work\game\adventure_map.cpp481619946::distribute_artifacts(class t_carryover_data &, class t_adventure_map &, bool)
 0xcb980	B	ordinary	adventure_map	?mark_lava_rivers@?%C:\work\game\adventure_map.cpp481619946@@YAXAAVt_adventure_map@@@Z
 0xcbb90	A	ordinary	adventure_map	?get_visibility_rect@@YA?AUt_map_rect_2d@@ABUt_map_point_2d@@HH@Z
 0xcbc10	B	ordinary	adventure_map	?blocks_army@t_adventure_tile@@QBE_NABVt_creature_array@@ABVt_adventure_map@@_NW4t_path_search_type@@@Z
@@ -4602,7 +4602,7 @@ rva	tier	kind	unit	name
 0xd1fc0	B	inline	adventure_map	??0t_scenario_cut_scene_info@@QAE@XZ
 0xd1ff0	B	inline	adventure_map	??1t_map_header@@QAE@XZ
 0xd2160	A	ordinary	adventure_map	?clear_saved_combat@t_adventure_map@@QAEXXZ
-0xd2190	A	ordinary	adventure_map	?write@t_adventure_map@@QAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@PAVt_saved_combat@@@Z
+0xd2190	B	ordinary	-	void __thiscall t_adventure_map::write(class std::basic_streambuf<char, struct std::char_traits<char>> &, class t_progress_handler *, class t_counted_ptr<class t_saved_combat>)
 0xd3370	A	ordinary	adventure_map	?read_defeated_heroes@t_adventure_map@@IAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
 0xd35f0	B	ordinary	adventure_map	?write_adventure_object@t_adventure_map@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABUt_saved_game_header@@PAVt_adventure_object@@@Z
 0xd3760	B	ordinary	adventure_map	?write_replay_events@t_adventure_map@@IBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
@@ -4819,7 +4819,7 @@ rva	tier	kind	unit	name
 0xe75d0	B	inline	adventure_map	??1?$vector@Vt_bool_array@@V?$allocator@Vt_bool_array@@@std@@@std@@QAE@XZ
 0xe7610	B	inline	adventure_map	??1?$t_basic_isometric_map@Vt_isometric_vertex_map_base@@Vt_adventure_tile_vertex@@@@IAE@XZ
 0xe7690	A	inline	adventure_map	??4reference@?$bitset@$05@std@@QAEAAV012@_N@Z
-0xe7700	A	inline	army_dialog_base	??1?$vector@Ut_sorted_artifacts_index@?%C:\work\game\army_dialog_base.cpp707231695@@V?$allocator@Ut_sorted_artifacts_index@?%C:\work\game\army_dialog_base.cpp707231695@@@std@@@std@@QAE@XZ
+0xe7700	C	-	-	__thiscall std::vector<class t_carryover_artifact, class std::allocator<class t_carryover_artifact>>::~vector<class t_carryover_artifact, class std::allocator<class t_carryover_artifact>>(void)
 0xe7740	B	inline	-	class std::bitset<74> & __thiscall std::bitset<74>::set(unsigned int, bool)
 0xe77a0	B	inline	-	class std::bitset<74> __thiscall std::bitset<74>::operator~(void) const
 0xe7800	A	inline	adventure_map	??1?$_Tree@Ut_level_map_point_2d@@U?$pair@$$CBUt_level_map_point_2d@@PBVt_adv_ferry@@@std@@U_Kfn@?$multimap@Ut_level_map_point_2d@@PBVt_adv_ferry@@U?$less@Ut_level_map_point_2d@@@std@@V?$allocator@PBVt_adv_ferry@@@4@@3@U?$less@Ut_level_map_point_2d@@@3@V?$allocator@PBVt_adv_ferry@@@3@@std@@QAE@XZ
@@ -5068,7 +5068,7 @@ rva	tier	kind	unit	name
 0xf42b0	A	inline	adventure_map	?_Ufill@?$vector@V?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@V?$allocator@V?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@@std@@@std@@IAEXPAV?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@IABV3@@Z
 0xf42e0	B	inline	abstract_adventure_map	?_Lower_bound@std@@YAPBUt_map_point_2d@@PBU2@0ABU2@U?$less@Ut_map_point_2d@@@1@PAH@Z
 0xf4340	A	inline	adventure_map	?_Lower_bound@std@@YAPBVt_visibility_point@@PBV2@0ABV2@U?$less@Vt_visibility_point@@@1@PAH@Z
-0xf43b0	B	inline	adventure_map	??_E?$t_bound_handler_1@Vt_adventure_map@@PAVt_adventure_event_base@@@@W7AEPAXI@Z
+0xf43b0	A	inline	adventure_map	??_Et_adventure_map@@W7AEPAXI@Z
 0xf43c0	A	thunk	-	??_G?$t_function_handler_2@P6AXW4t_artifact_type@@AA_N@ZW41@AA_N@@UAEPAXI@Z$adjustor0x8
 0xf43d0	C	init	adventure_map_window	adventure_map_window#1$init
 0xf43f0	C	init	adventure_map_window	adventure_map_window#2$init
@@ -5158,7 +5158,7 @@ rva	tier	kind	unit	name
 0xf8d90	B	init	adventure_map_window	adventure_map_window$tinit1
 0xf8db0	B	init	adventure_map_window	adventure_map_window$tinit2
 0xf8e10	C	inline	adventure_map_window	??_Et_adventure_map_window@@WMI@AEPAXI@Z
-0xf8e20	B	inline	battlefield	??_E?$t_bound_handler@Vt_battlefield@@@@W7AEPAXI@Z
+0xf8e20	A	inline	adventure_map_window	??_E?$t_bound_handler@Vt_army_mover@@@@W7AEPAXI@Z
 0xf8e30	C	init	adventure_map_window_base	adventure_map_window_base#1$init
 0xf8e50	B	ordinary	adventure_map_window_base	??0t_adventure_map_window_base@@QAE@ABUt_screen_rect@@PAVt_adventure_frame@@PAVt_window@@@Z
 0xf8f00	B	inline	adventure_map_window_base	??_Gt_adventure_map_window_base@@UAEPAXI@Z
@@ -5316,7 +5316,7 @@ rva	tier	kind	unit	name
 0x1016a0	A	inline	adventure_path_finder	?_Pop_heap@std@@YAXPAUt_adventure_path_point@@00U2@Vt_compare_adjusted_move_cost@@PAH@Z
 0x101720	B	init	adventure_path_finder	adventure_path_finder$tinit2
 0x101780	A	inline	adventure_path_finder	?_Adjust_heap@std@@YAXPAUt_adventure_path_point@@HHU2@Vt_compare_adjusted_move_cost@@@Z
-0x101890	B	inline	gateway_base	??_E?$t_bound_handler_3@Vt_exit_scanner@?%C:\work\game\gateway_base.cpp516916105@@ABUt_adv_map_point@@ABU3@AA_N@@W7AEPAXI@Z
+0x101890	A	inline	adventure_path_finder	??_E?$t_bound_handler_3@Vt_adjacent_point_pusher@?%C:\work\game\adventure_path_finder.cpp3256320800@@ABUt_adv_map_point@@ABU3@AA_N@@W7AEPAXI@Z
 0x1018a0	C	init	adventure_sounds	adventure_sounds#1$init
 0x1018c0	C	init	adventure_sounds	adventure_sounds#2$init
 0x101a80	C	init	adventure_sounds	adventure_sounds#2$dtor
@@ -5479,17 +5479,17 @@ rva	tier	kind	unit	name
 0x10a410	B	inline	adventure_spell_effect	??_Et_adventure_spell_effect@@W7AEPAXI@Z
 0x10a420	B	inline	adventure_spell_effect	??_Et_adventure_spell_effect@@WEA@AEPAXI@Z
 0x10a430	B	thunk	-	??_Et_adventure_spell_effect@@UAEPAXI@Z$jump
-0x10a440	A	thunk	-	?on_moved@t_abstract_combat_object@@UAEX_N@Z$jump
-0x10a450	A	thunk	-	?can_be_attacked@t_combat_object_base@@UBE_NXZ$jump
+0x10a440	A	inline	adventure_spell_effect	?accept@t_adventure_spell_effect@@$4PPPPPPPM@A@BEXAAVt_abstract_adv_object_visitor@@@Z
+0x10a450	A	inline	adventure_spell_effect	?animates@t_adventure_spell_effect@@$4PPPPPPPM@A@BE_NXZ
 0x10a460	A	thunk	-	?draw_shadow_to@t_adventure_spell_effect@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump
 0x10a470	B	thunk	-	?draw_subimage_to@t_adventure_spell_effect@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z$jump
 0x10a480	B	thunk	-	?get_footprint@t_adventure_spell_effect@@UBEABVt_footprint@@XZ$jump
 0x10a490	B	thunk	-	?get_subimage_rect@t_adventure_spell_effect@@UBE?AUt_screen_rect@@H@Z$jump
 0x10a4a0	B	thunk	-	?get_shadow_rect@t_adventure_spell_effect@@UBE?AUt_screen_rect@@K@Z$jump
-0x10a4b0	A	thunk	-	?get_version@t_adv_prison@@UBEHXZ$jump
+0x10a4b0	A	inline	adventure_spell_effect	?get_subimage_count@t_adventure_spell_effect@@$4PPPPPPPM@A@BEHXZ
 0x10a4c0	A	thunk	-	?get_subimage_depth_offset@t_adventure_spell_effect@@UBEHH@Z$jump
 0x10a4d0	A	thunk	-	?get_subimage_rect@t_adventure_spell_effect@@UBE?AUt_screen_rect@@HK@Z$jump
-0x10a4e0	B	thunk	-	?set_spell@t_creature_stack@@UAE_NW4t_spell@@_N@Z$jump
+0x10a4e0	A	inline	adventure_spell_effect	?hit_test@t_adventure_spell_effect@@$4PPPPPPPM@A@BE_NKABUt_screen_point@@@Z
 0x10a4f0	B	thunk	-	?subimage_animates@t_adventure_spell_effect@@UBE_NH@Z$jump
 0x10a500	B	thunk	-	?subimage_is_underlay@t_adventure_spell_effect@@UBE_NH@Z$jump
 0x10a510	B	thunk	-	?subimage_needs_redrawing@t_adventure_spell_effect@@UBE_NHKK@Z$jump
@@ -5498,21 +5498,21 @@ rva	tier	kind	unit	name
 0x10a540	A	thunk	-	??_Gt_adv_magic_resistance_effect@@UAEPAXI@Z$adjustor0x40
 0x10a550	A	thunk	-	??_Gt_adv_magic_resistance_effect@@UAEPAXI@Z$adjustor0x50
 0x10a560	A	thunk	-	??_Gt_adv_magic_resistance_effect@@UAEPAXI@Z$jump
-0x10a570	A	thunk	-	?on_moved@t_abstract_combat_object@@UAEX_N@Z$jump
-0x10a580	A	thunk	-	?can_be_attacked@t_combat_object_base@@UBE_NXZ$jump
-0x10a590	A	thunk	-	?clone@t_adventure_object@@UBE?AV?$auto_ptr@Vt_abstract_adv_object@@@std@@XZ$jump
+0x10a570	A	inline	adventure_spell_effect	?accept@t_adventure_spell_effect@@$4PPPPPPPM@CM@BEXAAVt_abstract_adv_object_visitor@@@Z
+0x10a580	A	inline	adventure_spell_effect	?animates@t_adventure_spell_effect@@$4PPPPPPPM@CM@BE_NXZ
+0x10a590	A	inline	adventure_spell_effect	?clone@t_adventure_spell_effect@@$4PPPPPPPM@CM@BE?AV?$auto_ptr@Vt_abstract_adv_object@@@std@@XZ
 0x10a5a0	A	thunk	-	?draw_shadow_to@t_adventure_spell_effect@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump
 0x10a5b0	B	thunk	-	?draw_subimage_to@t_adventure_spell_effect@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z$jump
 0x10a5c0	B	thunk	-	?draw_to@t_adventure_animation_spell_effect@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump
 0x10a5d0	B	thunk	-	?get_footprint@t_adventure_spell_effect@@UBEABVt_footprint@@XZ$jump
 0x10a5e0	B	thunk	-	?get_rect@t_adventure_animation_spell_effect@@UBE?AUt_screen_rect@@XZ$jump
 0x10a5f0	B	thunk	-	?get_shadow_rect@t_adventure_spell_effect@@UBE?AUt_screen_rect@@K@Z$jump
-0x10a600	A	thunk	-	?get_shadow_rect@t_placed_event_trigger@@UBE?AUt_screen_rect@@XZ$jump
-0x10a610	A	thunk	-	?get_version@t_adv_prison@@UBEHXZ$jump
+0x10a600	A	inline	adventure_spell_effect	?get_shadow_rect@t_adventure_spell_effect@@$4PPPPPPPM@CM@BE?AUt_screen_rect@@XZ
+0x10a610	A	inline	adventure_spell_effect	?get_subimage_count@t_adventure_spell_effect@@$4PPPPPPPM@CM@BEHXZ
 0x10a620	A	thunk	-	?get_subimage_depth_offset@t_adventure_spell_effect@@UBEHH@Z$jump
 0x10a630	A	thunk	-	?get_subimage_rect@t_adventure_spell_effect@@UBE?AUt_screen_rect@@HK@Z$jump
 0x10a640	B	thunk	-	?get_subimage_rect@t_adventure_spell_effect@@UBE?AUt_screen_rect@@H@Z$jump
-0x10a650	B	thunk	-	?set_spell@t_creature_stack@@UAE_NW4t_spell@@_N@Z$jump
+0x10a650	A	inline	adventure_spell_effect	?hit_test@t_adventure_spell_effect@@$4PPPPPPPM@CM@BE_NKABUt_screen_point@@@Z
 0x10a660	B	thunk	-	?subimage_animates@t_adventure_spell_effect@@UBE_NH@Z$jump
 0x10a670	B	thunk	-	?subimage_is_underlay@t_adventure_spell_effect@@UBE_NH@Z$jump
 0x10a680	B	thunk	-	?subimage_needs_redrawing@t_adventure_spell_effect@@UBE_NHKK@Z$jump
@@ -5828,7 +5828,7 @@ rva	tier	kind	unit	name
 0x11e1c0	B	inline	ai_value	??0?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@QAE@ABV01@@Z
 0x11e2c0	B	inline	ai_value	??1?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@QAE@XZ
 0x11e3a0	B	inline	ai_value	?erase@?$vector@Vt_artifact@@V?$allocator@Vt_artifact@@@std@@@std@@QAEPAVt_artifact@@PAV3@@Z
-0x11e470	B	inline	battlefield_terrain_map	?_Ucopy@?$vector@Vt_battlefield_terrain_tile_vertex@@V?$allocator@Vt_battlefield_terrain_tile_vertex@@@std@@@std@@IAEPAVt_battlefield_terrain_tile_vertex@@PBV3@0PAV3@@Z
+0x11e470	A	inline	ai_value	?_Ucopy@?$vector@W4t_artifact_slot@@V?$allocator@W4t_artifact_slot@@@std@@@std@@IAEPAW4t_artifact_slot@@PBW43@0PAW43@@Z
 0x11e4a0	B	inline	ai_value	?erase@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@QAE?AViterator@12@V312@0@Z
 0x11e570	B	inline	ai_value	?_Copy@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@IAEXABV12@@Z
 0x11e660	B	inline	ai_value	?_Init@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@IAEXXZ
@@ -5837,7 +5837,7 @@ rva	tier	kind	unit	name
 0x11eb90	A	inline	ai_value	?_Erase@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@IAEXPAU_Node@12@@Z
 0x11ebd0	A	inline	ai_value	?_Min@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@KAPAU_Node@12@PAU312@@Z
 0x11ebf0	B	inline	ai_value	?_Inc@const_iterator@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@QAEXXZ
-0x11ec40	B	inline	battlefield_terrain_map	?_Ufill@?$vector@Vt_battlefield_terrain_tile_vertex@@V?$allocator@Vt_battlefield_terrain_tile_vertex@@@std@@@std@@IAEXPAVt_battlefield_terrain_tile_vertex@@IABV3@@Z
+0x11ec40	A	inline	ai_value	?_Ufill@?$vector@W4t_artifact_slot@@V?$allocator@W4t_artifact_slot@@@std@@@std@@IAEXPAW4t_artifact_slot@@IABW43@@Z
 0x11ec70	B	init	ai_value	ai_value$tinit1
 0x11ec90	B	init	ai_value	ai_value$tinit2
 0x11ecf0	B	ordinary	alignment_relationship	?get_alignment_relationship@@YA?AW4t_alignment_relationship@@W4t_town_type@@0@Z
@@ -5970,7 +5970,7 @@ rva	tier	kind	unit	name
 0x127ac0	B	thunk	-	?accept@t_abstract_adv_actor@@UBEXAAVt_abstract_adv_object_visitor@@@Z$jump
 0x127ad0	A	thunk	-	?accept@t_abstract_adv_actor@@UAEXAAVt_abstract_adv_object_visitor@@@Z$jump
 0x127ae0	A	thunk	-	?animates@t_abstract_adv_actor@@UBE_NXZ$jump
-0x127af0	A	thunk	-	?is_permanent@t_combat_object_base@@UBE_NXZ$jump
+0x127af0	A	inline	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
 0x127b00	A	inline	army	?clone@t_adventure_object@@WBCE@BE?AV?$auto_ptr@Vt_abstract_adv_object@@@std@@XZ
 0x127b10	B	thunk	-	?draw_shadow_to@t_actor@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump
 0x127b20	B	thunk	-	?draw_shadow_to@t_actor@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump
@@ -5997,15 +5997,15 @@ rva	tier	kind	unit	name
 0x127c70	B	inline	army	?uses_bridge_heights@t_adventure_object@@WBCE@BE_NXZ
 0x127c80	A	thunk	-	?visible_through_obstacles@t_abstract_adv_actor@@UBE_NH@Z$jump
 0x127c90	B	thunk	-	?get_ai@t_adventure_object@@UBEPBVt_adventure_ai@@XZ$jump
-0x127ca0	B	thunk	-	?get_army@t_army@@UAEPAV1@XZ$jump
+0x127ca0	A	inline	army	?get_army@t_army@@$4PPPPPPPM@A@BEPBV1@XZ
 0x127cb0	B	thunk	-	?get_army@t_army@@UAEPAV1@XZ$jump
 0x127cc0	B	thunk	-	?get_adventure_frame@t_adventure_object@@UBEPAVt_adventure_frame@@XZ$jump
 0x127cd0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$jump
-0x127ce0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$adjustor0xbc
+0x127ce0	A	inline	army	?get_creature_array@t_creature_array@@WLM@AEPAV1@XZ
 0x127cf0	B	thunk	-	?get_map@t_adventure_object@@UBEPAVt_adventure_map@@XZ$jump
 0x127d00	B	thunk	-	?get_owner_number@t_army@@UBEHXZ$jump
 0x127d10	A	thunk	-	?get_position@t_adventure_object@@UBE?AUt_adv_map_point@@XZ$jump
-0x127d20	A	thunk	-	?is_permanent@t_combat_object_base@@UBE_NXZ$jump
+0x127d20	A	inline	army	?is_actor@t_actor@@$4PPPPPPPM@PM@BE_NXZ
 0x127d30	B	thunk	-	?is_boat@t_army@@UBE_NXZ$jump
 0x127d40	C	init	army_dialog	army_dialog#1$init
 0x127d60	C	init	army_dialog	army_dialog#2$init
@@ -6079,12 +6079,12 @@ rva	tier	kind	unit	name
 0x12b590	B	init	army_dialog	army_dialog$tinit2
 0x12b5f0	A	inline	army_dialog	??_Et_army_dialog@@WMI@AEPAXI@Z
 0x12b600	A	thunk	-	??_Et_army_dialog@@UAEPAXI@Z$adjustor0xcc
-0x12b610	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x12b610	A	inline	army_dialog	??_E?$t_bound_handler_1@Vt_army_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x12b620	A	inline	army_dialog	??_E?$t_bound_handler_3@Vt_army_dialog@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_NV?$t_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@@@W7AEPAXI@Z
-0x12b630	A	thunk	-	??_G?$t_bound_handler_1@Vt_adv_whirlpool@@PAVt_army@@@@UAEPAXI@Z$adjustor0x8
-0x12b640	A	inline	battlefield	??_E?$t_bound_handler_1@Vt_battlefield@@H@@W7AEPAXI@Z
-0x12b650	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
-0x12b660	A	inline	army_dialog	??_E?$t_bound_handler_2@Vt_army_dialog@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@W7AEPAXI@Z
+0x12b630	A	inline	army_dialog	??_E?$t_bound_handler_1@Vt_army_dialog@@PAVt_army@@@@W7AEPAXI@Z
+0x12b640	A	inline	army_dialog	??_E?$t_bound_handler_1@Vt_army_dialog@@H@@W7AEPAXI@Z
+0x12b650	A	inline	army_dialog	??_E?$t_bound_handler@Vt_army_dialog@@@@W7AEPAXI@Z
+0x12b660	A	inline	army_dialog	??_E?$t_handler_base_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@W7AEPAXI@Z
 0x12b670	A	thunk	-	??_G?$t_add_3rd_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_NV?$t_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@@@UAEPAXI@Z$adjustor0x8
 0x12b680	A	inline	army_dialog	??_E?$t_bound_handler_2@Vt_army_dialog@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@W7AEPAXI@Z
 0x12b690	C	init	army_dialog_base	army_dialog_base#1$init
@@ -6216,12 +6216,12 @@ rva	tier	kind	unit	name
 0x1397c0	B	init	army_dialog_base	army_dialog_base$tinit2
 0x139820	A	thunk	-	??_Gt_army_dialog_base@@UAEPAXI@Z$adjustor0xc8
 0x139830	A	thunk	-	??_Gt_army_dialog_base@@UAEPAXI@Z$adjustor0xcc
-0x139840	C	inline	dialog_blacksmith	??_E?$t_bound_handler_2@Vt_dialog_blacksmith@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
-0x139850	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x139860	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x139840	A	inline	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x139850	A	inline	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x139860	A	inline	army_dialog_base	??_E?$t_bound_handler@Vt_army_dialog_base@@@@W7AEPAXI@Z
 0x139870	A	inline	army_dialog_base	??_Et_army_dialog_town@@WMI@AEPAXI@Z
 0x139880	A	thunk	-	??_Et_army_dialog_town@@UAEPAXI@Z$adjustor0xcc
-0x139890	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x139890	A	inline	army_dialog_base	??_E?$t_bound_handler_1@Vt_army_dialog_base@@PAVt_button@@@@W7AEPAXI@Z
 0x1398a0	B	ordinary	army_dialog_garrison	??0t_army_dialog_garrison@@QAE@PAVt_ownable_garrisonable_adv_object@@PAVt_army@@PAVt_adventure_frame@@PAVt_creature_array@@H@Z
 0x1399b0	B	inline	army_dialog_garrison	??_Gt_army_dialog_garrison@@UAEPAXI@Z
 0x1399d0	B	inline	army_dialog_garrison	??1t_army_dialog_garrison@@UAE@XZ
@@ -6267,8 +6267,8 @@ rva	tier	kind	unit	name
 0x13fe90	A	inline	army_info_window	??1?$t_handler_base_2@PAVt_creature_info_window@@H@@UAE@XZ
 0x13fec0	B	init	army_info_window	army_info_window$tinit1
 0x13fee0	B	init	army_info_window	army_info_window$tinit2
-0x13ff40	A	thunk	-	??_G?$t_handler_base_2@PAVt_creature_info_window@@H@@UAEPAXI@Z$adjustor0x8
-0x13ff50	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x13ff40	A	inline	army_info_window	??_E?$t_bound_handler_2@Vt_army_info_window@@PAVt_creature_info_window@@H@@W7AEPAXI@Z
+0x13ff50	A	inline	army_info_window	??_E?$t_bound_handler_1@Vt_army_info_window@@PAVt_button@@@@W7AEPAXI@Z
 0x13ff60	B	thunk	-	??_Gt_army_info_window@@UAEPAXI@Z$adjustor0xc4
 0x13ff70	B	ordinary	army_list	??1t_list_viewer@@UAE@XZ
 0x13ff80	B	inline	army_list	??_Et_list_viewer@@UAEPAXI@Z
@@ -6320,8 +6320,8 @@ rva	tier	kind	unit	name
 0x143750	B	init	army_list_window	army_list_window$tinit
 0x143770	B	thunk	-	??_G?$t_add_2nd_handler_1@PAVt_button@@H@@UAEPAXI@Z$adjustor0x8
 0x143780	B	thunk	-	??_Gt_army_list_window@@UAEPAXI@Z$adjustor0xc4
-0x143790	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x1437a0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x143790	A	inline	army_list_window	??_E?$t_bound_handler_2@Vt_army_list_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x1437a0	A	inline	army_list_window	??_E?$t_bound_handler_2@Vt_army_list_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x1437b0	C	init	army_mover	army_mover#1$init
 0x1437d0	B	ordinary	army_mover	??0t_army_mover@@QAE@PAVt_adventure_map_window@@PAVt_army@@_NPBVt_adventure_path_finder@@@Z
 0x1438f0	A	inline	army_mover	??_Gt_army_mover@@UAEPAXI@Z
@@ -6430,9 +6430,9 @@ rva	tier	kind	unit	name
 0x149a70	B	ordinary	artifact_effect	?write@t_income@t_artifact_prop@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x149b30	A	ordinary	artifact_effect	?accept@t_single_spell@t_artifact_prop@@UAE_NAAVt_artifact_effect_visitor@@@Z
 0x149b40	A	ordinary	artifact_effect	?get_level@t_single_spell@t_artifact_prop@@UBEHXZ
-0x149b50	B	ordinary	artifact_effect	?read@t_single_spell@t_artifact_prop@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+0x149b50	A	ordinary	artifact_effect	?read@t_skill_effect@t_artifact_prop@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x149c30	A	ordinary	artifact_effect	?accept@t_skill_effect@t_artifact_prop@@UAE_NAAVt_artifact_effect_visitor@@@Z
-0x149c40	B	ordinary	artifact_effect	?write@t_single_spell@t_artifact_prop@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+0x149c40	A	ordinary	artifact_effect	?write@t_skill_effect@t_artifact_prop@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x149d20	B	ordinary	artifact_effect	?get_max_spell_points@t_spell_charges_base@t_artifact_prop@@QBEHXZ
 0x149d50	B	ordinary	artifact_effect	?read@t_spell_charges_base@t_artifact_prop@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x149e80	B	ordinary	artifact_effect	?accept@t_spell_charges_base@t_artifact_prop@@UAE_NAAVt_artifact_effect_visitor@@@Z
@@ -6810,20 +6810,20 @@ rva	tier	kind	unit	name
 0x155cf0	B	init	attack	attack$tinit
 0x155d10	A	inline	attack	??_E?$t_function_handler_3@P6AXV?$t_counted_ptr@Vt_combat_creature@@@@0H@ZV1@V1@H@@W7AEPAXI@Z
 0x155d20	A	inline	attack	??_E?$t_add_1st_handler_1@V?$t_counted_ptr@Vt_combat_creature@@@@V1@@@W7AEPAXI@Z
-0x155d30	A	thunk	-	??_G?$t_bound_handler_1@Vt_battlefield@@PAVt_window@@@@UAEPAXI@Z$adjustor0x8
+0x155d30	A	inline	attack	??_Et_vampirism@?%C:\work\game\attack.cpp918729843@@W7AEPAXI@Z
 0x155d40	A	inline	attack	??_Et_fire_shield@?%C:\work\game\attack.cpp918729843@@W7AEPAXI@Z
-0x155d50	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x155d50	A	inline	attack	??_Et_delayed_effect@@W7AEPAXI@Z
 0x155d60	A	thunk	-	??_G?$t_add_handler@H@@UAEPAXI@Z$adjustor0x8
 0x155d70	A	inline	attack	??_E?$t_add_handler@V?$t_counted_ptr@Vt_combat_creature@@@@@@W7AEPAXI@Z
-0x155d80	A	thunk	-	??_G?$t_bound_handler_1@Vt_resurrection_spell@@V?$t_counted_ptr@Vt_combat_creature@@@@@@UAEPAXI@Z$adjustor0x8
-0x155d90	A	inline	combat_spell	??_E?$t_function_handler_2@P6AXV?$t_counted_ptr@Vt_combat_creature@@@@H@ZV1@H@@W7AEPAXI@Z
+0x155d80	A	inline	attack	??_E?$t_handler_base_1@V?$t_counted_ptr@Vt_combat_creature@@@@@@W7AEPAXI@Z
+0x155d90	A	inline	attack	??_E?$t_handler_base_2@V?$t_counted_ptr@Vt_combat_creature@@@@H@@W7AEPAXI@Z
 0x155da0	A	inline	attack	??_E?$t_add_1st_handler_2@V?$t_counted_ptr@Vt_combat_creature@@@@V1@H@@W7AEPAXI@Z
 0x155db0	A	inline	attack	??_E?$t_function_handler_2@P6AXV?$t_counted_ptr@Vt_combat_creature@@@@0@ZV1@V1@@@W7AEPAXI@Z
 0x155dc0	A	thunk	-	??_G?$t_add_1st_handler_1@V?$t_counted_ptr@Vt_combat_creature@@@@H@@UAEPAXI@Z$adjustor0x8
 0x155dd0	A	inline	attack	??_Et_devour_end@?%C:\work\game\attack.cpp918729843@@W7AEPAXI@Z
-0x155de0	A	inline	battlefield	??_E?$t_bound_handler_1@Vt_battlefield@@H@@W7AEPAXI@Z
-0x155df0	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
-0x155e00	A	thunk	-	??_G?$t_bound_handler_1@Vt_battlefield@@PAVt_window@@@@UAEPAXI@Z$adjustor0x8
+0x155de0	A	inline	army_dialog	??_E?$t_handler_base_1@H@@W7AEPAXI@Z
+0x155df0	A	inline	attack	??_Et_devour@?%C:\work\game\attack.cpp918729843@@W7AEPAXI@Z
+0x155e00	A	inline	adventure_frame	??_E?$t_handler_base_1@PAVt_window@@@@W7AEPAXI@Z
 0x155e10	C	init	attackable_object	attackable_object#1$init
 0x155e30	C	init	attackable_object	attackable_object#2$init
 0x155e50	C	init	attackable_object	attackable_object#3$init
@@ -6987,7 +6987,7 @@ rva	tier	kind	unit	name
 0x15df30	B	inline	basic_dialog	??0?$t_abstract_resource_cache_data@Vt_dialog_box_bitmaps@@@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x15dfb0	A	inline	basic_dialog	??_E?$t_abstract_resource_cache_data@Vt_dialog_box_bitmaps@@@@WBA@AEPAXI@Z
 0x15dfc0	A	inline	basic_dialog	??_E?$t_conversion_cache_data@Vt_bitmap_group_24@@Vt_dialog_box_bitmaps@@@@WBA@AEPAXI@Z
-0x15dfd0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x15dfd0	A	inline	basic_dialog	??_E?$t_bound_handler_2@Vt_basic_dialog@@PAVt_button@@H@@W7AEPAXI@Z
 0x15dfe0	C	init	battlefield	battlefield#1$init
 0x15e000	C	init	battlefield	battlefield#2$init
 0x15e020	C	init	battlefield	battlefield#3$init
@@ -7351,7 +7351,7 @@ rva	tier	kind	unit	name
 0x1768d0	B	-	-	t_combat_creature_list __thiscall t_battlefield::get_area_targets(t_map_point_2d const &, t_combat_creature const &) const
 0x1769b0	B	ordinary	-	t_combat_creature_list __thiscall t_battlefield::get_area_targets(t_map_point_2d const &, int, bool) const
 0x176bd0	B	ordinary	battlefield	?select_targets@t_battlefield@@QAEXABVt_combat_creature_list@@@Z
-0x176ca0	B	ordinary	battlefield	?select_targets@t_battlefield@@QAEXABUt_map_point_2d@@H@Z
+0x176ca0	B	ordinary	-	void __thiscall t_battlefield::select_targets(struct t_map_point_2d const &, class t_combat_creature const &)
 0x176e80	B	ordinary	battlefield	?select_target@t_battlefield@@QAEXPAVt_combat_creature@@@Z
 0x176fa0	B	ordinary	battlefield	?get_resurrection_targets@t_battlefield@@QBE?AVt_combat_creature_list@@ABUt_screen_point@@_NW4t_spell@@@Z
 0x177170	B	ordinary	battlefield	?get_placement_points@t_battlefield@@QAE?AVt_map_point_2d_list@@ABUt_map_point_2d@@AAVt_combat_creature@@H@Z
@@ -7690,13 +7690,13 @@ rva	tier	kind	unit	name
 0x1836c0	A	thunk	-	??_G?$t_add_handler@W4t_combat_cursor_mode@@@@UAEPAXI@Z$adjustor0x8
 0x1836d0	B	thunk	-	virtual void * __thiscall t_bound_handler_2<class t_battlefield, int, bool>::`vector deleting dtor'(unsigned int)$adjustor0x8
 0x1836e0	B	thunk	-	virtual void * __thiscall t_add_handler<bool>::`vector deleting dtor'(unsigned int)$adjustor0x8
-0x1836f0	A	inline	battlefield	??_E?$t_bound_handler_1@Vt_combat_spell@@AAVt_combat_creature@@@@W7AEPAXI@Z
-0x183700	A	inline	battlefield	??_E?$t_bound_handler_1@Vt_combat_spell@@AAVt_combat_creature@@@@W7AEPAXI@Z
+0x1836f0	A	inline	battlefield	??_E?$t_bound_handler_1@Vt_battlefield@@AAVt_combat_creature@@@@W7AEPAXI@Z
+0x183700	A	inline	battlefield	??_E?$t_handler_base_1@AAVt_combat_creature@@@@W7AEPAXI@Z
 0x183710	A	thunk	-	??_G?$t_bound_handler_1@Vt_battlefield@@PAVt_window@@@@UAEPAXI@Z$adjustor0x8
 0x183720	A	inline	battlefield	??_E?$t_bound_handler_2@Vt_battlefield@@PAVt_window@@Vt_end_damage_spell_data@1@@@W7AEPAXI@Z
 0x183730	B	thunk	-	virtual void * __thiscall t_bound_handler_2<class t_battlefield, class t_combat_creature &, bool>::`vector deleting dtor'(unsigned int)$adjustor0x8
 0x183740	B	thunk	-	??_Gt_battlefield@@UAEPAXI@Z$adjustor0x8
-0x183750	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x183750	A	inline	battlefield	??_E?$t_bound_handler@Vt_battlefield@@@@W7AEPAXI@Z
 0x183760	A	thunk	-	??_G?$t_bound_handler_3@Vt_battlefield@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_missile_strike_data@1@@@UAEPAXI@Z$adjustor0x8
 0x183770	A	inline	battlefield	??_E?$t_add_3rd_handler_2@AAVt_combat_creature@@Ut_map_point_3d@@_N@@W7AEPAXI@Z
 0x183780	B	thunk	-	??_G?$t_handler_base_2@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@@UAEPAXI@Z$adjustor0x8
@@ -7943,7 +7943,7 @@ rva	tier	kind	unit	name
 0x18d7b0	B	ordinary	bink_wrapper	?pause@t_bink_wrapper@@QAEXXZ
 0x18d7d0	B	ordinary	bink_wrapper	?set_bink_resource_name@t_bink_wrapper@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x18d920	B	ordinary	bink_wrapper	?get_bink_rect@t_bink_wrapper@@QBE?AUt_screen_rect@@XZ
-0x18d970	B	ordinary	bink_wrapper	?next_frame@t_bink_wrapper@@IAEXXZ
+0x18d970	A	ordinary	bink_wrapper	?step_bink@t_bink_wrapper@@QAEXXZ
 0x18da00	B	ordinary	bink_wrapper	?get_dirty_screen_rects@t_bink_wrapper@@QBEXAAV?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@Z
 0x18dad0	A	ordinary	bink_wrapper	?open_bink_stream@t_bink_wrapper@@QAE_N_NH0H@Z
 0x18de30	B	ordinary	bink_wrapper	?cleanup@t_bink_wrapper@@QAEXXZ
@@ -8179,8 +8179,8 @@ rva	tier	kind	unit	name
 0x19eb10	B	init	blacksmith_window	blacksmith_window$tinit2
 0x19eb70	B	thunk	-	??_Et_blacksmith_window@@UAEPAXI@Z$adjustor0xc4
 0x19eb80	A	thunk	-	??_G?$t_add_2nd_handler_1@PAVt_button@@PAUt_blacksmith_item_struct@@@@UAEPAXI@Z$adjustor0x8
-0x19eb90	A	inline	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
-0x19eba0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x19eb90	A	inline	blacksmith_window	??_E?$t_bound_handler_2@Vt_blacksmith_window@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x19eba0	A	inline	blacksmith_window	??_E?$t_bound_handler_1@Vt_blacksmith_window@@PAVt_button@@@@W7AEPAXI@Z
 0x19ebb0	A	inline	blacksmith_window	??_E?$t_bound_handler_2@Vt_blacksmith_window@@PAVt_button@@PAUt_blacksmith_item_struct@@@@W7AEPAXI@Z
 0x19ebc0	B	ordinary	blend_window	??0t_blend_window@@QAE@Ut_pixel_24@@EABUt_screen_rect@@PAVt_window@@@Z
 0x19ec80	B	ordinary	blend_window	?paint@t_blend_window@@UAEXAAVt_paint_surface@@@Z
@@ -8293,7 +8293,7 @@ rva	tier	kind	unit	name
 0x1a52b0	A	inline	buy_building_detail	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_buy_building_detail@@P82@AEXPAVt_button@@@Z@Z
 0x1a5310	B	init	buy_building_detail	buy_building_detail$tinit1
 0x1a5330	B	init	buy_building_detail	buy_building_detail$tinit2
-0x1a5390	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x1a5390	A	inline	buy_building_detail	??_E?$t_bound_handler_1@Vt_buy_building_detail@@PAVt_button@@@@W7AEPAXI@Z
 0x1a53a0	B	thunk	-	??_Et_buy_building_detail@@UAEPAXI@Z$adjustor0xc4
 0x1a53b0	C	init	buy_building_window	buy_building_window#1$init
 0x1a53d0	C	init	buy_building_window	buy_building_window#2$init
@@ -8339,8 +8339,8 @@ rva	tier	kind	unit	name
 0x1a7dc0	B	init	buy_building_window	buy_building_window$tinit1
 0x1a7de0	B	init	buy_building_window	buy_building_window$tinit2
 0x1a7e40	A	thunk	-	??_Gt_buy_building_window@@UAEPAXI@Z$adjustor0xc4
-0x1a7e50	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x1a7e60	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x1a7e50	A	inline	buy_building_window	??_E?$t_bound_handler_1@Vt_buy_building_window@@PAVt_button@@@@W7AEPAXI@Z
+0x1a7e60	A	inline	buy_building_window	??_E?$t_bound_handler_2@Vt_buy_building_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x1a7e70	C	init	cache_base	cache_base#1$init
 0x1a7ea0	B	ordinary	cache_base	??1t_cache_base_list@@QAE@XZ
 0x1a7f60	B	ordinary	cache_base	??0t_cache_base@@QAE@XZ
@@ -8403,7 +8403,7 @@ rva	tier	kind	unit	name
 0x1a97d0	B	ordinary	campaign_file_header	?get_map_data_end@t_multi_scenario_campaign_file_header@@UBE?AV?$fpos@H@std@@H@Z
 0x1a9800	B	ordinary	campaign_file_header	?get_map_data_start@t_multi_scenario_campaign_file_header@@UBE?AV?$fpos@H@std@@H@Z
 0x1a9820	B	ordinary	campaign_file_header	?get_map_header@t_multi_scenario_campaign_file_header@@UBEABVt_map_header@@H@Z
-0x1a9840	B	ordinary	player	?ai_get_discretionary_funds@t_player@@QBEABVt_material_array@@XZ
+0x1a9840	A	ordinary	campaign_file_header	?get_description@t_multi_scenario_campaign_file_header@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
 0x1a9850	C	-	-	virtual bool __thiscall t_multi_scenario_campaign_file_header::has_been_completed(void) const
 0x1a9a40	C	-	-	__thiscall t_resource_directory::~t_resource_directory(void)
 0x1a9c10	B	-	-	virtual __thiscall t_abstract_cache<class t_cross_campaign_carryover>::~t_abstract_cache<class t_cross_campaign_carryover>(void)
@@ -8477,7 +8477,7 @@ rva	tier	kind	unit	name
 0x1ad200	B	ordinary	campaign_file_ref	??0t_campaign_file_ref@@QAE@W4t_standard_campaign_id@@@Z
 0x1ad240	B	ordinary	campaign_file_ref	?read@t_campaign_file_ref@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x1ad490	B	ordinary	campaign_file_ref	?write@t_campaign_file_ref@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
-0x1ad4f0	B	inline	campaign_file_header	??1t_campaign_file_ref_accessor@@IAE@XZ
+0x1ad4f0	A	inline	campaign_file_ref	??1t_write_helper@?%C:\work\game\campaign_file_ref.cpp80829193@@QAE@XZ
 0x1ad500	C	init	-	xcu0833$tinit
 0x1ad520	C	-	-	__thiscall t_campaign_position_choice::t_campaign_position_choice(void)
 0x1ad6c0	C	-	-	__thiscall t_campaign_position_choice::t_position::t_position(void)
@@ -8861,7 +8861,7 @@ rva	tier	kind	unit	name
 0x1bf9a0	B	inline	castle_gate	??_Et_castle_gate@@UAEPAXI@Z
 0x1bf9d0	B	ordinary	castle_gate	??1t_castle_gate@@UAE@XZ
 0x1bfb70	B	ordinary	castle_gate	??0t_gate_sound_set@?%C:\work\game\castle_gate.cpp295528584@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
-0x1bfe60	B	ordinary	castle_gate	??0t_castle_gate@@QAE@AAVt_battlefield@@ABVt_combat_object_model_cache@@PBVt_town@@@Z
+0x1bfe60	B	ordinary	-	__thiscall t_castle_gate::t_castle_gate(class t_battlefield &, class t_combat_object_model_cache const &, enum t_town_type)
 0x1bff70	B	ordinary	castle_gate	?apply_damage@t_castle_gate@@UAEXAAVt_battlefield@@_N@Z
 0x1c0140	A	static	castle_gate	?get_gate_cache@@YA?AVt_combat_object_model_cache@@W4t_town_type@@W4t_town_image_level@@HN@Z
 0x1c0490	B	ordinary	castle_gate	?start_animation@t_castle_gate@@QAEXAAVt_battlefield@@W4t_gate_animation@@Vt_handler@@@Z
@@ -8889,7 +8889,7 @@ rva	tier	kind	unit	name
 0x1c12c0	B	inline	castle_gate	??_Et_castle_gate@@W7AEPAXI@Z
 0x1c12d0	B	thunk	-	?belongs_to@t_castle_gate@@UBE_N_N@Z$jump
 0x1c12e0	B	thunk	-	??_Et_castle_gate@@UAEPAXI@Z$jump
-0x1c12f0	B	thunk	-	?get_defense_reduction@t_creature@@UBEM_N@Z$jump
+0x1c12f0	A	inline	castle_gate	?get_defense_basic@t_attackable_obstacle@@$4PPPPPPPM@CA@BEM_N@Z
 0x1c1300	C	init	castle_window	castle_window#1$init
 0x1c1320	C	init	castle_window	k_castle_background_bitmaps$init
 0x1c1340	C	init	castle_window	k_castle_background_bitmaps$ctor
@@ -8917,7 +8917,7 @@ rva	tier	kind	unit	name
 0x1c2fd0	B	inline	castle_window	??0t_castle_creature_window@t_castle_window@@QAE@XZ
 0x1c2ff0	B	inline	castle_window	??1t_castle_creature_window@t_castle_window@@QAE@XZ
 0x1c3010	A	inline	castle_window	??1t_castle_window@@UAE@XZ
-0x1c3120	A	ordinary	castle_window	?create_creature_window@t_castle_window@@IAEXAAUt_screen_rect@@W4t_creature_type@@HW4t_town_type@@H@Z
+0x1c3120	B	ordinary	-	void __thiscall t_castle_window::create_creature_window(struct t_screen_rect &, enum t_creature_type, enum t_town_building, int, int)
 0x1c5c00	B	ordinary	-	void __thiscall t_castle_window::update_creature_stats(t_castle_window::t_castle_creature_window &, enum t_creature_type, enum t_town_building)
 0x1c6380	B	ordinary	castle_window	?recruit_creatures@t_castle_window@@IAEXPAVt_button@@H@Z
 0x1c68a0	B	inline	adv_temple	?set_center_horizontal@t_text_window@@QAEX_N@Z
@@ -8928,8 +8928,8 @@ rva	tier	kind	unit	name
 0x1c7780	A	inline	castle_window	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_castle_window@@P82@AEXPAVt_button@@@Z@Z
 0x1c77e0	B	init	castle_window	castle_window$tinit1
 0x1c7800	B	init	castle_window	castle_window$tinit2
-0x1c7860	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x1c7870	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x1c7860	A	inline	castle_window	??_E?$t_bound_handler_1@Vt_castle_window@@PAVt_button@@@@W7AEPAXI@Z
+0x1c7870	A	inline	castle_window	??_E?$t_bound_handler_2@Vt_castle_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x1c7880	B	thunk	-	??_Gt_castle_window@@UAEPAXI@Z$adjustor0xc4
 0x1c7890	C	init	chain_lightning	chain_lightning#1$init
 0x1c78b0	C	init	chain_lightning	chain_lightning#2$init
@@ -8982,7 +8982,7 @@ rva	tier	kind	unit	name
 0x1c9280	C	-	-	void __thiscall ?%C:\Work\game\chat_window.cpp631729958::t_hidden_button::set_click_handler(class t_handler_1<class t_window *>)
 0x1c9300	B	-	-	virtual void * __thiscall ?%C:\Work\game\chat_window.cpp631729958::t_hidden_button::`vector deleting dtor'(unsigned int)
 0x1c9320	B	-	-	virtual __thiscall ?%C:\Work\game\chat_window.cpp631729958::t_hidden_button::~t_hidden_button(void)
-0x1c9380	B	ordinary	game_window	?is_contained@t_window@@UBE_NUt_screen_point@@@Z
+0x1c9380	B	-	-	virtual bool __thiscall ?%C:\Work\game\chat_window.cpp631729958::t_hidden_button::is_contained(struct t_screen_point) const
 0x1c93d0	B	-	-	virtual void __thiscall ?%C:\Work\game\chat_window.cpp631729958::t_hidden_button::left_button_down(struct t_mouse_event const &)
 0x1c94c0	B	-	-	virtual void __thiscall ?%C:\Work\game\chat_window.cpp631729958::t_hidden_button::left_button_up(struct t_mouse_event const &)
 0x1c94f0	A	inline	help_balloon	?set_scroll_position@t_text_window@@UAEXH@Z
@@ -9165,7 +9165,7 @@ rva	tier	kind	unit	name
 0x1cfd90	A	inline	cheats	?bound_handler@@YA?AV?$t_handler_1@PAVt_text_edit_window@@@@AAVt_dialog_cheat@@P82@AEXPAVt_text_edit_window@@@Z@Z
 0x1cfdf0	B	init	cheats	cheats$tinit1
 0x1cfe10	B	init	cheats	cheats$tinit2
-0x1cfe70	B	inline	hire_hero_dialog	??_E?$t_bound_handler_1@Vt_hire_hero_dialog@@PAVt_text_edit_window@@@@W7AEPAXI@Z
+0x1cfe70	A	inline	cheats	??_E?$t_bound_handler_1@Vt_dialog_cheat@@PAVt_text_edit_window@@@@W7AEPAXI@Z
 0x1cfe80	C	init	check_artifact_influence	check_artifact_influence#1$init
 0x1cfea0	C	init	check_artifact_influence	check_artifact_influence#2$init
 0x1cfec0	C	init	check_artifact_influence	check_artifact_influence#3$init
@@ -9226,7 +9226,7 @@ rva	tier	kind	unit	name
 0x1d3820	B	inline	actor_sequence	?insert@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@ABUt_screen_rect@@@Z
 0x1d3890	B	inline	clip_list	?insert@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXViterator@12@IABUt_screen_rect@@@Z
 0x1d3900	B	inline	battlefield	?_Splice@?$list@V?$t_counted_ptr@Vt_abstract_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@std@@@std@@IAEXViterator@12@AAV12@00@Z
-0x1d3940	B	inline	clip_list	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAHUbidirectional_iterator_tag@1@@Z
+0x1d3940	A	inline	clip_list	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAH@Z
 0x1d3960	C	init	-	clip_list$tinit
 0x1d3980	C	init	check_artifact_influence	check_artifact_influence#1$init
 0x1d39a0	C	init	check_artifact_influence	check_artifact_influence#2$init
@@ -9268,7 +9268,7 @@ rva	tier	kind	unit	name
 0x1d4a40	B	ordinary	combat_action_message	?get_priority@t_combat_action_message@@QBE?AW4t_combat_action_message_priority@@XZ
 0x1d4a50	B	ordinary	combat_action_message	?is_displayable@t_combat_action_message@@QBE_NXZ
 0x1d4a70	B	ordinary	combat_action_message	?set_creature@t_combat_action_message@@QAEXABVt_combat_creature@@@Z
-0x1d4aa0	B	ordinary	main_menu	?access@t_campaign_file_name_getter@?%C:\work\game\main_menu.cpp2842113061@@EAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x1d4aa0	A	ordinary	combat_action_message	?set_text@t_combat_action_message@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x1d4be0	B	ordinary	combat_action_message	?set_priority@t_combat_action_message@@QAEXW4t_combat_action_message_priority@@@Z
 0x1d4bf0	B	init	combat_action_message	combat_action_message$tinit
 0x1d4c10	C	init	combat_action_message_displayer	combat_action_message_displayer#1$init
@@ -9581,7 +9581,7 @@ rva	tier	kind	unit	name
 0x1e1cb0	C	-	-	bool __cdecl request_surrender(class t_battlefield &, bool, bool &)
 0x1e2060	A	ordinary	combat_ai	?ai_check_retreat@@YA_NAAVt_battlefield@@@Z
 0x1e2730	B	inline	combat_ai	?get_total_combat_value@t_ai_combat_data_cache@@QAEN_N@Z
-0x1e2760	C	-	-	unsigned long __thiscall t_combat_window::get_remote_player_id(void) const
+0x1e2760	A	inline	battlefield	?get_remote_opponent_player_id@t_combat_window@@QBEKXZ
 0x1e2770	B	inline	ai_combat_data_cache	??1?$_Tree@V?$t_counted_ptr@Vt_area_effect_point@@@@V1@U_Kfn@?$set@V?$t_counted_ptr@Vt_area_effect_point@@@@Vt_area_effect_set_predicate@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@std@@@std@@Vt_area_effect_set_predicate@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@4@@std@@QAE@XZ
 0x1e2860	B	inline	combat_ai	??1?$_Tree@HU?$pair@$$CBHV?$t_counted_ptr@Vt_area_effect_point@@@@@std@@U_Kfn@?$map@HV?$t_counted_ptr@Vt_area_effect_point@@@@U?$less@H@std@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@3@@2@U?$less@H@2@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@2@@std@@QAE@XZ
 0x1e2950	B	inline	ai_combat_data_cache	??0?$_Tree@V?$t_counted_ptr@Vt_area_effect_point@@@@V1@U_Kfn@?$set@V?$t_counted_ptr@Vt_area_effect_point@@@@Vt_area_effect_set_predicate@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@std@@@std@@Vt_area_effect_set_predicate@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@4@@std@@QAE@ABVt_area_effect_set_predicate@@_NABV?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@1@@Z
@@ -10039,7 +10039,7 @@ rva	tier	kind	unit	name
 0x1fbf40	B	inline	combat_creature	??1?$t_add_2nd_handler_1@PAVt_window@@H@@UAE@XZ
 0x1fbfb0	B	inline	battlefield	??0?$t_abstract_cache@Vt_compound_object_model@@@@QAE@XZ
 0x1fbfc0	B	init	combat_creature	combat_creature$tinit
-0x1fbfe0	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x1fbfe0	A	inline	combat_creature	??_E?$t_bound_handler@Vt_combat_creature@@@@W7AEPAXI@Z
 0x1fbff0	B	inline	combat_creature	??_E?$t_bound_handler_2@Vt_combat_creature@@PAVt_window@@H@@W7AEPAXI@Z
 0x1fc000	A	thunk	-	??_Gt_sequence_actions@?%C:\work\game\combat_creature.cpp2283518238@@UAEPAXI@Z$adjustor0x8
 0x1fc010	B	inline	combat_creature	??_Et_combat_creature@@W7AEPAXI@Z
@@ -10063,7 +10063,7 @@ rva	tier	kind	unit	name
 0x1fc1c0	B	inline	combat_creature_icon	??1t_combat_creature_icon@@UAE@XZ
 0x1fc280	B	inline	combat_creature_icon	??1t_creature_icon_window@@UAE@XZ
 0x1fc320	A	ordinary	combat_creature_icon	?right_button_up@t_combat_creature_icon@@UAEXABUt_mouse_event@@@Z
-0x1fc420	B	inline	battlefield	?get_end_handler@t_animated_window@@QBE?AV?$t_handler_1@PAVt_window@@@@XZ
+0x1fc420	A	inline	saved_combat	?get_battlefield@t_combat_window@@QAE?AV?$t_counted_ptr@Vt_battlefield@@@@XZ
 0x1fc440	B	ordinary	combat_creature_icon	?set_creature@t_combat_creature_icon@@QAEXPBVt_combat_creature@@_N@Z
 0x1fc4a0	B	ordinary	combat_creature_icon	?clear_creature@t_combat_creature_icon@@QAEXXZ
 0x1fc4d0	B	init	combat_creature_icon	combat_creature_icon$tinit
@@ -11372,8 +11372,8 @@ rva	tier	kind	unit	name
 0x237920	A	inline	combat_window	?_Construct@std@@YAXPAUt_elevation_rect@?%C:\work\game\combat_window.cpp115404648@@ABU23@@Z
 0x237940	B	init	combat_window	combat_window$tinit1
 0x237960	B	init	combat_window	combat_window$tinit2
-0x2379c0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x2379d0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2379c0	A	inline	combat_window	??_E?$t_bound_handler_1@Vt_combat_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2379d0	A	inline	combat_window	??_E?$t_bound_handler_1@Vt_battlefield@@PAVt_button@@@@W7AEPAXI@Z
 0x2379e0	C	init	compound_object	compound_object#1$init
 0x237a00	C	init	compound_object	compound_object#2$init
 0x237a20	C	init	compound_object	compound_object#3$init
@@ -11530,7 +11530,7 @@ rva	tier	kind	unit	name
 0x23e3c0	B	ordinary	creature	?clone@t_creature@@UBE?AV?$t_counted_ptr@Vt_creature_stack@@@@XZ
 0x23e520	B	inline	creature	??0t_creature_stack@@QAE@ABV0@@Z
 0x23e6d0	B	inline	creature	??_Et_creature_stack@@UAEPAXI@Z
-0x23e700	A	ordinary	creature	?get_magic_resistance@t_creature@@UBEHPBVt_player@@W4t_spell@@@Z
+0x23e700	B	ordinary	-	virtual int __thiscall t_creature::get_magic_resistance(int, enum t_spell) const
 0x23e7b0	A	ordinary	creature	?get_anti_stealth_level@t_creature@@UBE?AW4t_skill_mastery@@XZ
 0x23e7d0	B	ordinary	creature	?get_stealth_level@t_creature@@UBE?AW4t_skill_mastery@@XZ
 0x23e800	B	ordinary	creature	?get_right_click_text@t_creature@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
@@ -11538,13 +11538,13 @@ rva	tier	kind	unit	name
 0x23ea20	C	init	creature	creature$tinit1
 0x23ea40	B	init	creature	creature$tinit2
 0x23eaa0	B	thunk	-	??_Et_creature_stack@@UAEPAXI@Z$jump
-0x23eab0	B	thunk	-	?get_defense_reduction@t_creature@@UBEM_N@Z$jump
-0x23eac0	B	thunk	-	?get_defense_reduction@t_creature@@UBEM_N@Z$jump
+0x23eab0	A	inline	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
+0x23eac0	A	inline	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23ead0	B	thunk	-	??_Gt_creature@@UAEPAXI@Z$jump
 0x23eae0	A	thunk	-	?get_defense_basic@t_creature@@UBEM_N@Z$jump
 0x23eaf0	B	thunk	-	?get_defense_bonus@t_creature@@UBEM_N@Z$jump
 0x23eb00	B	thunk	-	??_Gt_stack_with_backpack@@UAEPAXI@Z$jump
-0x23eb10	B	thunk	-	?get_defense_reduction@t_creature@@UBEM_N@Z$jump
+0x23eb10	A	inline	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
 0x23eb20	C	init	creature_ability_properties	creature_ability_properties#1$init
 0x23eb50	C	init	creature_ability_properties	creature_ability_properties#1$dtor
 0x23eb60	C	init	creature_ability_properties	creature_ability_properties#2$init
@@ -11608,7 +11608,7 @@ rva	tier	kind	unit	name
 0x241210	C	init	creature_array	creature_array#2$ctor
 0x2412f0	C	init	creature_array	creature_array#2$atexit
 0x241300	C	init	creature_array	creature_array#2$dtor
-0x241310	B	ordinary	creature_array	?add_experience@t_creature_array@@QAEXHPAVt_window@@_N@Z
+0x241310	B	ordinary	-	void __thiscall t_creature_array::add_experience(int, class t_adventure_frame *, bool)
 0x241830	B	ordinary	creature_array	?consolidate@t_creature_array@@QAEXXZ
 0x241970	B	ordinary	creature_array	?can_combine@@YA_NABVt_creature_array@@0@Z
 0x241a60	B	ordinary	creature_array	?preplacement@t_creature_array@@QAE_NAAVt_adventure_map@@HPAVt_player@@@Z
@@ -11677,7 +11677,7 @@ rva	tier	kind	unit	name
 0x243920	B	ordinary	creature_array_window	?unselect_all_linked@t_linked_windows@t_creature_array_window@@QAEXPAV2@@Z
 0x2439c0	B	ordinary	-	__thiscall t_creature_array_window::t_creature_array_window(struct t_screen_point const &, class t_creature_array *, enum t_creature_array_window::t_layout, int, class t_window *, class t_adventure_frame *, bool, bool)
 0x244940	B	inline	creature_array_window	??_Et_creature_array_window@@UAEPAXI@Z
-0x244960	B	inline	new_map_dialog	??0t_new_map_line@@QAE@XZ
+0x244960	A	inline	creature_array_window	??0t_creature_windows@t_creature_array_window@@QAE@XZ
 0x244980	B	inline	creature_array_window	??1t_creature_windows@t_creature_array_window@@QAE@XZ
 0x244a60	A	ordinary	creature_array_window	??1t_creature_array_window@@UAE@XZ
 0x244cb0	B	ordinary	creature_array_window	?get_frame_height@t_creature_array_window@@QBEHXZ
@@ -11729,7 +11729,7 @@ rva	tier	kind	unit	name
 0x247f30	B	ordinary	-	virtual int __thiscall t_creature_array_wrapper::get_owner_number(void) const
 0x247f40	B	ordinary	-	virtual struct t_adv_map_point __thiscall t_creature_array_wrapper::get_position(void) const
 0x247f70	B	ordinary	-	virtual bool __thiscall t_creature_array_wrapper::get_virtual_position(struct t_adv_map_point &) const
-0x247fa0	B	ordinary	pathfinding_subject	?set_position@t_pathfinding_subject@@QAEXABUt_adv_map_point@@@Z
+0x247fa0	B	ordinary	-	void __thiscall t_creature_array_wrapper::set_position(struct t_adv_map_point const &)
 0x247fc0	C	init	creature_array_window	creature_array_window$tinit
 0x247fe0	C	init	-	xcu1515$tinit
 0x248040	B	thunk	-	virtual void * __thiscall t_creature_array_wrapper::`scalar deleting dtor'(unsigned int)$adjustor0x48
@@ -11799,7 +11799,7 @@ rva	tier	kind	unit	name
 0x24bea0	B	thunk	-	?get_ai@t_adventure_object@@UBEPBVt_adventure_ai@@XZ$jump
 0x24beb0	B	thunk	-	?get_adventure_frame@t_adventure_object@@UBEPAVt_adventure_frame@@XZ$jump
 0x24bec0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$jump
-0x24bed0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$adjustor0x60
+0x24bed0	A	inline	creature_bank	?get_creature_array@t_creature_array@@WGA@AEPAV1@XZ
 0x24bee0	B	thunk	-	?get_map@t_adventure_object@@UBEPAVt_adventure_map@@XZ$jump
 0x24bef0	A	thunk	-	?get_position@t_adventure_object@@UBE?AUt_adv_map_point@@XZ$jump
 0x24bf00	C	init	creature_bank_type	k_bank_map$init
@@ -11924,7 +11924,7 @@ rva	tier	kind	unit	name
 0x252450	B	ordinary	creature_stack	?ai_value@t_creature_stack@@UBEMPBVt_creature_array@@@Z
 0x2524f0	B	ordinary	creature_stack	?clone@t_creature_stack@@UBE?AV?$t_counted_ptr@Vt_creature_stack@@@@XZ
 0x252640	B	ordinary	creature_stack	?set_spell@t_creature_stack@@UAE_NW4t_spell@@_N@Z
-0x252650	A	ordinary	creature_stack	?get_magic_resistance@t_creature_stack@@UBEHPBVt_player@@W4t_spell@@@Z
+0x252650	B	ordinary	-	virtual int __thiscall t_creature_stack::get_magic_resistance(int, enum t_spell) const
 0x252660	B	ordinary	creature_stack	?copy_bonuses@t_creature_stack@@QAEXABV1@@Z
 0x252850	B	ordinary	creature_stack	?add@t_stack_with_backpack@@UAE_NABVt_artifact@@_N@Z
 0x252a50	A	ordinary	creature_stack	?add_to_backpack@t_stack_with_backpack@@UAE_NABVt_artifact@@H@Z
@@ -12277,7 +12277,7 @@ rva	tier	kind	unit	name
 0x26eb20	B	init	dialog_altar	dialog_altar$tinit1
 0x26eb40	B	init	dialog_altar	dialog_altar$tinit2
 0x26eba0	B	thunk	-	??_Et_dialog_altar@@UAEPAXI@Z$adjustor0xc4
-0x26ebb0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x26ebb0	A	inline	dialog_altar	??_E?$t_bound_handler_1@Vt_dialog_altar@@PAVt_button@@@@W7AEPAXI@Z
 0x26ebc0	A	inline	dialog_altar	??_E?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x26ebd0	C	init	dialog_beastmaster	dialog_beastmaster#1$init
 0x26ebf0	C	init	dialog_beastmaster	dialog_beastmaster#1$ctor
@@ -12292,7 +12292,7 @@ rva	tier	kind	unit	name
 0x26ef20	C	init	dialog_beastmaster	k_learn_button$dtor
 0x26ef30	C	init	dialog_beastmaster	k_close_button$init
 0x26ef50	C	init	dialog_beastmaster	k_close_button$dtor
-0x26ef60	B	ordinary	dialog_beastmaster	??0t_dialog_beastmaster@@QAE@ABV?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@W4t_skill_type@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@PAVt_window@@ABVt_stationary_adventure_object@@@Z
+0x26ef60	B	ordinary	-	__thiscall t_dialog_beastmaster::t_dialog_beastmaster(class std::vector<class t_hero *, class std::allocator<class t_hero *>> const &, enum t_skill_type, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &, class t_adventure_frame *, class t_stationary_adventure_object const &)
 0x270820	B	inline	dialog_beastmaster	??_Gt_dialog_beastmaster@@UAEPAXI@Z
 0x270840	B	inline	dialog_beastmaster	??1t_dialog_beastmaster@@UAE@XZ
 0x270940	B	ordinary	dialog_beastmaster	?learn_clicked@t_dialog_beastmaster@@IAEXPAVt_button@@@Z
@@ -12300,10 +12300,10 @@ rva	tier	kind	unit	name
 0x270a70	A	inline	dialog_beastmaster	?bound_handler@@YA?AV?$t_handler_2@PAVt_creature_select_window@@PAVt_creature_stack@@@@AAVt_dialog_beastmaster@@P82@AEXPAVt_creature_select_window@@PAVt_creature_stack@@@Z@Z
 0x270ad0	A	inline	dialog_beastmaster	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_beastmaster@@P82@AEXPAVt_button@@@Z@Z
 0x270b30	B	init	dialog_beastmaster	dialog_beastmaster$tinit
-0x270b50	A	inline	dialog_altar	??_E?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
-0x270b60	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x270b50	A	inline	dialog_beastmaster	??_E?$t_bound_handler_2@Vt_dialog_beastmaster@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x270b60	A	inline	dialog_beastmaster	??_E?$t_bound_handler_1@Vt_dialog_beastmaster@@PAVt_button@@@@W7AEPAXI@Z
 0x270b70	B	thunk	-	??_Gt_dialog_beastmaster@@UAEPAXI@Z$adjustor0xc4
-0x270b80	B	ordinary	dialog_blacksmith	??0t_dialog_blacksmith@@QAE@PAVt_window@@@Z
+0x270b80	B	ordinary	-	__thiscall t_dialog_blacksmith::t_dialog_blacksmith(class t_adventure_frame *)
 0x270c40	B	inline	dialog_blacksmith	??_Gt_dialog_blacksmith@@UAEPAXI@Z
 0x270c60	B	inline	dialog_blacksmith	??1t_dialog_blacksmith@@UAE@XZ
 0x270d90	B	ordinary	-	int __thiscall t_dialog_blacksmith::init_dialog(t_window *, t_army *, t_artifact *, t_artifact *, t_artifact *, string const &)
@@ -12326,11 +12326,11 @@ rva	tier	kind	unit	name
 0x274690	A	inline	dialog_blacksmith	?bound_handler@@YA?AV?$t_handler_2@PAVt_button@@PAUt_blacksmith_item_struct@@@@AAVt_dialog_blacksmith@@P82@AEXPAVt_button@@PAUt_blacksmith_item_struct@@@Z@Z
 0x2746f0	A	inline	dialog_blacksmith	?bound_handler@@YA?AVt_handler@@AAVt_dialog_blacksmith@@P82@AEXXZ@Z
 0x274750	B	init	dialog_blacksmith	dialog_blacksmith$tinit
-0x274770	C	inline	dialog_blacksmith	??_E?$t_bound_handler_2@Vt_dialog_blacksmith@@PAVt_button@@PAUt_blacksmith_item_struct@@@@W7AEPAXI@Z
-0x274780	A	inline	blacksmith_window	??_E?$t_bound_handler_2@Vt_blacksmith_window@@PAVt_button@@PAUt_blacksmith_item_struct@@@@W7AEPAXI@Z
-0x274790	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x274770	A	inline	dialog_blacksmith	??_E?$t_bound_handler@Vt_dialog_blacksmith@@@@W7AEPAXI@Z
+0x274780	A	inline	dialog_blacksmith	??_E?$t_bound_handler_2@Vt_dialog_blacksmith@@PAVt_button@@PAUt_blacksmith_item_struct@@@@W7AEPAXI@Z
+0x274790	A	inline	dialog_blacksmith	??_E?$t_bound_handler_1@Vt_dialog_blacksmith@@PAVt_button@@@@W7AEPAXI@Z
 0x2747a0	B	thunk	-	??_Gt_dialog_blacksmith@@UAEPAXI@Z$adjustor0xc4
-0x2747b0	A	inline	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x2747b0	A	inline	dialog_blacksmith	??_E?$t_bound_handler_2@Vt_dialog_blacksmith@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0x2747c0	C	init	-	xcu1574$init
 0x2747e0	C	init	-	xcu1575$init
 0x274800	C	init	-	xcu1575$dtor
@@ -12359,7 +12359,7 @@ rva	tier	kind	unit	name
 0x276190	A	ordinary	dialog_booty	?update_booty_display@t_dialog_booty@@IAEXXZ
 0x276450	B	ordinary	dialog_booty	?begin_artifact_drag@t_dialog_booty@@UAEXPAVt_drag_artifact_source@@@Z
 0x276520	B	ordinary	dialog_booty	?restore@t_dialog_booty@@UAEXPAVt_drag_artifact_source@@@Z
-0x276540	A	thunk	-	?update_booty_display@t_dialog_booty@@IAEXXZ$jump
+0x276540	A	ordinary	dialog_booty	?update_artifacts@t_dialog_booty@@UAEXXZ
 0x276550	B	ordinary	dialog_booty	?artifact_accepted@t_dialog_booty@@UAEXPAVt_drag_artifact_source@@PAVt_window@@@Z
 0x276660	C	-	-	bool __cdecl send_booty(t_player *, t_creature_array &, t_artifact_list &, t_adventure_frame *)
 0x276a20	A	inline	adventure_frame	?get_network_id@t_player@@QBEKXZ
@@ -12367,7 +12367,7 @@ rva	tier	kind	unit	name
 0x276e80	A	inline	dialog_booty	?bound_handler@@YA?AVt_handler@@AAVt_dialog_booty@@P82@AEXXZ@Z
 0x276ee0	B	init	dialog_booty	dialog_booty$tinit
 0x276f00	C	init	-	xcu1580$tinit
-0x276f60	B	inline	battlefield	??_E?$t_bound_handler@Vt_battlefield@@@@W7AEPAXI@Z
+0x276f60	A	inline	dialog_booty	??_E?$t_bound_handler@Vt_dialog_booty@@@@W7AEPAXI@Z
 0x276f70	B	inline	dialog_booty	??_Et_dialog_booty@@WME@AEPAXI@Z
 0x276f80	C	init	dialog_box	dialog_box#1$init
 0x276fa0	C	init	dialog_box	dialog_box#1$dtor
@@ -12467,8 +12467,8 @@ rva	tier	kind	unit	name
 0x27d950	B	init	dialog_campaign	dialog_campaign$tinit2
 0x27d9b0	A	inline	dialog_campaign	??_9@$BGI@AE
 0x27d9c0	A	inline	dialog_campaign	??_9@$BGM@AE
-0x27d9d0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x27d9e0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x27d9d0	A	inline	dialog_campaign	??_E?$t_bound_handler_1@Vt_scenario_dialog@@PAVt_button@@@@W7AEPAXI@Z
+0x27d9e0	A	inline	dialog_campaign	??_E?$t_bound_handler_1@Vt_multi_scenario_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x27d9f0	C	init	dialog_campaign_score	dialog_campaign_score#1$init
 0x27da10	C	init	dialog_campaign_score	dialog_campaign_score#2$init
 0x27da30	C	init	dialog_campaign_score	dialog_campaign_score#2$ctor
@@ -12499,8 +12499,8 @@ rva	tier	kind	unit	name
 0x280370	B	inline	dialog_campaign_score	?_Construct@std@@YAXPAUt_line_data@t_dialog_campaign_score@@ABU23@@Z
 0x2804c0	B	init	dialog_campaign_score	dialog_campaign_score$tinit1
 0x2804e0	B	init	dialog_campaign_score	dialog_campaign_score$tinit2
-0x280540	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x280550	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x280540	A	inline	dialog_campaign_score	??_E?$t_bound_handler_2@Vt_dialog_campaign_score@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x280550	A	inline	dialog_campaign_score	??_E?$t_bound_handler_1@Vt_dialog_campaign_score@@PAVt_button@@@@W7AEPAXI@Z
 0x280560	C	init	dialog_campaign_selection	dialog_campaign_selection#1$init
 0x280580	C	init	-	$init
 0x2805a0	C	init	-	$ctor
@@ -12538,7 +12538,7 @@ rva	tier	kind	unit	name
 0x282580	B	-	-	virtual __thiscall t_add_2nd_handler_1<class t_button *, enum t_standard_campaign_id>::~t_add_2nd_handler_1<class t_button *, enum t_standard_campaign_id>(void)
 0x2825f0	B	init	dialog_campaign_selection	dialog_campaign_selection$tinit1
 0x282610	B	init	dialog_campaign_selection	dialog_campaign_selection$tinit2
-0x282670	C	inline	battlefield	??_E?$t_bound_handler@Vt_battlefield@@@@W7AEPAXI@Z
+0x282670	A	inline	dialog_campaign_selection	??_E?$t_bound_handler_1@Vt_campaign_selection_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x282680	B	thunk	-	virtual void * __thiscall t_bound_handler_1<class t_campaign_selection_dialog, enum t_standard_campaign_id>::`vector deleting dtor'(unsigned int)$adjustor0x8
 0x282690	B	thunk	-	virtual void * __thiscall t_add_2nd_handler_1<class t_button *, enum t_standard_campaign_id>::`vector deleting dtor'(unsigned int)$adjustor0x8
 0x2826a0	B	thunk	-	virtual void * __thiscall t_handler_base_2<class t_button *, enum t_standard_campaign_id>::`vector deleting dtor'(unsigned int)$adjustor0x8
@@ -12578,11 +12578,11 @@ rva	tier	kind	unit	name
 0x2852a0	A	inline	dialog_caravan_arrivals	?bound_handler@@YA?AV?$t_handler_1@H@@AAVt_dialog_caravan_arrivals@@P82@AEXH@Z@Z
 0x285300	B	init	dialog_caravan_arrivals	dialog_caravan_arrivals$tinit1
 0x285320	B	init	dialog_caravan_arrivals	dialog_caravan_arrivals$tinit2
-0x285380	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x285390	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x285380	A	inline	dialog_caravan_arrivals	??_E?$t_bound_handler_2@Vt_dialog_caravan_arrivals@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x285390	A	inline	dialog_caravan_arrivals	??_E?$t_bound_handler_1@Vt_dialog_caravan_arrivals@@PAVt_button@@@@W7AEPAXI@Z
 0x2853a0	B	thunk	-	??_Et_dialog_caravan_arrivals@@UAEPAXI@Z$adjustor0xc4
-0x2853b0	C	inline	battlefield	??_E?$t_bound_handler_1@Vt_battlefield@@H@@W7AEPAXI@Z
-0x2853c0	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x2853b0	A	inline	dialog_caravan_arrivals	??_E?$t_bound_handler_1@Vt_dialog_caravan_arrivals@@H@@W7AEPAXI@Z
+0x2853c0	A	inline	dialog_caravan_arrivals	??_E?$t_bound_handler@Vt_dialog_caravan_arrivals@@@@W7AEPAXI@Z
 0x2853d0	C	init	dialog_caravan_creation	dialog_caravan_creation#1$init
 0x2853f0	C	init	dialog_caravan_creation	dialog_caravan_creation#2$init
 0x285410	C	init	dialog_caravan_creation	dialog_caravan_creation#2$ctor
@@ -12778,11 +12778,11 @@ rva	tier	kind	unit	name
 0x292e60	B	-	-	class std::_Temp_iterator<struct t_dialog_caravan_creation::t_location_ptr> __cdecl std::merge(struct t_dialog_caravan_creation::t_location_ptr *, struct t_dialog_caravan_creation::t_location_ptr *, struct t_dialog_caravan_creation::t_location_ptr *, struct t_dialog_caravan_creation::t_location_ptr *, class std::_Temp_iterator<struct t_dialog_caravan_creation::t_location_ptr>, bool (__cdecl *)(struct t_dialog_caravan_creation::t_location_ptr const &, struct t_dialog_caravan_creation::t_location_ptr const &))
 0x292f80	B	-	-	struct t_dialog_caravan_creation::t_location_ptr * __cdecl std::_Lower_bound(struct t_dialog_caravan_creation::t_location_ptr *, struct t_dialog_caravan_creation::t_location_ptr *, struct t_dialog_caravan_creation::t_location_ptr const &, bool (__cdecl *)(struct t_dialog_caravan_creation::t_location_ptr const &, struct t_dialog_caravan_creation::t_location_ptr const &), int *)
 0x292fe0	B	-	-	void __cdecl std::rotate(struct t_dialog_caravan_creation::t_location_ptr *, struct t_dialog_caravan_creation::t_location_ptr *, struct t_dialog_caravan_creation::t_location_ptr *)
-0x2930b0	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x2930b0	A	inline	dialog_caravan_creation	??_E?$t_bound_handler_2@Vt_dialog_caravan_creation@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x2930c0	B	thunk	-	??_Gt_dialog_caravan_creation@@UAEPAXI@Z$adjustor0xc4
-0x2930d0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
-0x2930e0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x2930f0	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x2930d0	A	inline	dialog_caravan_creation	??_E?$t_bound_handler_2@Vt_dialog_caravan_creation@@PAVt_button@@H@@W7AEPAXI@Z
+0x2930e0	A	inline	dialog_caravan_creation	??_E?$t_bound_handler_1@Vt_dialog_caravan_creation@@PAVt_button@@@@W7AEPAXI@Z
+0x2930f0	A	inline	dialog_caravan_creation	??_E?$t_bound_handler@Vt_dialog_caravan_creation@@@@W7AEPAXI@Z
 0x293100	C	init	dialog_caravan_initial	dialog_caravan_initial#1$init
 0x293120	C	init	dialog_caravan_initial	dialog_caravan_initial#1$ctor
 0x293200	C	init	dialog_caravan_initial	dialog_caravan_initial#1$dtor
@@ -12895,8 +12895,8 @@ rva	tier	kind	unit	name
 0x298c50	A	thunk	-	??_Et_dialog_caravan_view@@UAEPAXI@Z$adjustor0xc4
 0x298c60	A	inline	dialog_caravan_view	??_E?$t_bound_handler_3@Vt_dialog_caravan_view@@PAVt_creature_info_window@@HH@@W7AEPAXI@Z
 0x298c70	A	thunk	-	??_G?$t_handler_base_2@PAVt_creature_info_window@@H@@UAEPAXI@Z$adjustor0x8
-0x298c80	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x298c90	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x298c80	A	inline	dialog_caravan_view	??_E?$t_bound_handler_2@Vt_dialog_caravan_view@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x298c90	A	inline	dialog_caravan_view	??_E?$t_bound_handler_1@Vt_dialog_caravan_view@@PAVt_button@@@@W7AEPAXI@Z
 0x298ca0	C	init	dialog_charm	dialog_charm#1$init
 0x298cc0	C	init	dialog_charm	dialog_charm#1$ctor
 0x298da0	C	init	dialog_charm	dialog_charm#1$dtor
@@ -12947,7 +12947,7 @@ rva	tier	kind	unit	name
 0x29b840	A	ordinary	dialog_charm	?ok_clicked@t_dialog_charm@@IAEXPAVt_button@@@Z
 0x29b860	A	inline	dialog_charm	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_charm@@P82@AEXPAVt_button@@@Z@Z
 0x29b8c0	B	init	dialog_charm	dialog_charm$tinit
-0x29b8e0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x29b8e0	A	inline	dialog_charm	??_E?$t_bound_handler_1@Vt_dialog_charm@@PAVt_button@@@@W7AEPAXI@Z
 0x29b8f0	C	init	dialog_choose_lord	k_choose_lord_title$init
 0x29b910	B	init	dialog_choose_lord	k_choose_lord_title$ctor
 0x29b9f0	C	init	dialog_choose_lord	k_choose_lord_title$dtor
@@ -12980,10 +12980,10 @@ rva	tier	kind	unit	name
 0x29ec20	B	inline	dialog_choose_lord	??Rt_nobility_sorting_predicate@?%C:\work\game\dialog_choose_lord.cpp288463346@@QAE_NPAVt_hero@@0@Z
 0x29ed40	B	init	dialog_choose_lord	dialog_choose_lord$tinit
 0x29ed60	A	inline	dialog_choose_lord	?_Sort@std@@YAXPAPAVt_hero@@0Vt_nobility_sorting_predicate@?%C:\work\game\dialog_choose_lord.cpp288463346@@0@Z
-0x29eec0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x29eec0	A	inline	dialog_choose_lord	??_E?$t_bound_handler_2@Vt_dialog_choose_lord@@PAVt_button@@H@@W7AEPAXI@Z
 0x29eed0	B	thunk	-	??_Gt_dialog_choose_lord@@UAEPAXI@Z$adjustor0xc4
-0x29eee0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x29eef0	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x29eee0	A	inline	dialog_choose_lord	??_E?$t_bound_handler_1@Vt_dialog_choose_lord@@PAVt_button@@@@W7AEPAXI@Z
+0x29eef0	A	inline	dialog_choose_lord	??_E?$t_bound_handler_2@Vt_dialog_choose_lord@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x29ef00	C	init	dialog_cinematic	dialog_cinematic#1$init
 0x29ef20	C	init	dialog_cinematic	dialog_cinematic#2$init
 0x29ef40	C	init	dialog_cinematic	dialog_cinematic#2$ctor
@@ -13017,7 +13017,7 @@ rva	tier	kind	unit	name
 0x29fa50	B	inline	dialog_cinematic	??1t_cinematic_window@@UAE@XZ
 0x29fad0	B	ordinary	dialog_cinematic	?cancel@t_cinematic_window@@QAEXXZ
 0x29fb10	B	ordinary	dialog_cinematic	?end@t_cinematic_window@@QAEXPAVt_window@@@Z
-0x29fb50	A	ordinary	dialog_cinematic	?init_bink@t_cinematic_window@@QAEXPAVt_window@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@11_N2H@Z
+0x29fb50	B	ordinary	-	void __thiscall t_cinematic_window::init_bink(class t_window *, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, enum t_cinematic_frame, bool, int)
 0x2a0430	B	ordinary	dialog_cinematic	?init_text_only@t_cinematic_window@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABUt_screen_rect@@HABUt_pixel_24@@_N2@Z
 0x2a05f0	B	inline	dialog_cinematic	?set_end_handler@t_scrolling_text_window@@QAEXV?$t_handler_1@PAVt_window@@@@@Z
 0x2a0670	C	-	-	bool __cdecl cinematic_exists(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)
@@ -13026,8 +13026,8 @@ rva	tier	kind	unit	name
 0x2a0820	A	inline	dialog_cinematic	?bound_handler@@YA?AV?$t_handler_1@PAVt_window@@@@AAVt_cinematic_window@@P82@AEXPAVt_window@@@Z@Z
 0x2a0880	B	init	dialog_cinematic	dialog_cinematic$tinit1
 0x2a08a0	B	init	dialog_cinematic	dialog_cinematic$tinit2
-0x2a0900	B	inline	battlefield	??_E?$t_bound_handler@Vt_battlefield@@@@W7AEPAXI@Z
-0x2a0910	A	thunk	-	??_G?$t_bound_handler_1@Vt_battlefield@@PAVt_window@@@@UAEPAXI@Z$adjustor0x8
+0x2a0900	A	inline	dialog_cinematic	??_E?$t_bound_handler@Vt_cinematic_window@@@@W7AEPAXI@Z
+0x2a0910	A	inline	dialog_cinematic	??_E?$t_bound_handler_1@Vt_cinematic_window@@PAVt_window@@@@W7AEPAXI@Z
 0x2a0920	C	init	-	xcu1721$init
 0x2a0940	C	init	-	xcu1721$ctor
 0x2a0a20	C	init	-	xcu1721$dtor
@@ -13049,7 +13049,7 @@ rva	tier	kind	unit	name
 0x2a21e0	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
 0x2a21f0	B	thunk	-	virtual void * __thiscall t_discard_1st_handler_2<class t_creature_select_window *, class t_creature_stack *>::`vector deleting dtor'(unsigned int)$adjustor0x8
 0x2a2200	B	thunk	-	virtual void * __thiscall t_bound_handler_1<class t_dialog_coliseum, class t_creature_stack *>::`vector deleting dtor'(unsigned int)$adjustor0x8
-0x2a2210	A	inline	dialog_altar	??_E?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x2a2210	A	inline	dialog_altar	??_E?$t_handler_base_2@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2a2220	B	thunk	-	virtual void * __thiscall t_dialog_coliseum::`vector deleting dtor'(unsigned int)$adjustor0xc4
 0x2a2230	C	init	dialog_combat_creature	dialog_combat_creature#1$init
 0x2a2250	C	init	dialog_combat_creature	dialog_combat_creature#2$init
@@ -13089,8 +13089,8 @@ rva	tier	kind	unit	name
 0x2a7310	A	inline	dialog_combat_creature	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_combat_creature@@P82@AEXPAVt_button@@@Z@Z
 0x2a7370	A	inline	dialog_combat_creature	?bound_handler@@YA?AV?$t_handler_2@PAVt_scrollbar@@H@@AAVt_dialog_combat_creature@@P82@AEXPAVt_scrollbar@@H@Z@Z
 0x2a73d0	B	init	dialog_combat_creature	dialog_combat_creature$tinit
-0x2a73f0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x2a7400	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x2a73f0	A	inline	dialog_combat_creature	??_E?$t_bound_handler_1@Vt_dialog_combat_creature@@PAVt_button@@@@W7AEPAXI@Z
+0x2a7400	A	inline	dialog_combat_creature	??_E?$t_bound_handler_2@Vt_dialog_combat_creature@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x2a7410	C	init	dialog_combat_options	dialog_combat_options#1$init
 0x2a7430	C	init	dialog_combat_options	dialog_combat_options#1$ctor
 0x2a7510	C	init	dialog_combat_options	dialog_combat_options#1$dtor
@@ -13145,7 +13145,7 @@ rva	tier	kind	unit	name
 0x2a9950	B	-	-	virtual __thiscall t_add_1st_handler_1<class t_basic_dialog *, class t_button *>::~t_add_1st_handler_1<class t_basic_dialog *, class t_button *>(void)
 0x2a99c0	B	init	dialog_combat_options	dialog_combat_options$tinit
 0x2a99e0	B	thunk	-	virtual void * __thiscall t_add_1st_handler_1<class t_basic_dialog *, class t_button *>::`vector deleting dtor'(unsigned int)$adjustor0x8
-0x2a99f0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2a99f0	A	inline	dialog_combat_options	??_E?$t_bound_handler_1@Vt_dialog_combat_options@@PAVt_button@@@@W7AEPAXI@Z
 0x2a9a00	B	thunk	-	virtual void * __thiscall t_bound_handler_2<class t_dialog_combat_options, class t_basic_dialog *, class t_button *>::`vector deleting dtor'(unsigned int)$adjustor0x8
 0x2a9a10	C	init	dialog_combat_results	dialog_combat_results#1$init
 0x2a9a30	C	init	dialog_combat_results	dialog_combat_results#2$init
@@ -13222,7 +13222,7 @@ rva	tier	kind	unit	name
 0x2ad110	A	inline	dialog_combat_results	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_combat_results_dialog@@P82@AEXPAVt_button@@@Z@Z
 0x2ad170	B	init	dialog_combat_results	dialog_combat_results$tinit1
 0x2ad190	B	init	dialog_combat_results	dialog_combat_results$tinit2
-0x2ad1f0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2ad1f0	A	inline	dialog_combat_results	??_E?$t_bound_handler_1@Vt_combat_results_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2ad200	C	init	dialog_creature_portal	dialog_creature_portal#1$init
 0x2ad220	C	init	dialog_creature_portal	dialog_creature_portal#1$ctor
 0x2ad300	C	init	dialog_creature_portal	dialog_creature_portal#1$dtor
@@ -13265,7 +13265,7 @@ rva	tier	kind	unit	name
 0x2aee20	B	ordinary	dialog_enemy_runs	?quick_combat_clicked@t_dialog_enemy_runs@@IAEXPAVt_button@@@Z
 0x2aee40	A	inline	dialog_enemy_runs	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_enemy_runs@@P82@AEXPAVt_button@@@Z@Z
 0x2aeea0	B	init	dialog_enemy_runs	dialog_enemy_runs$tinit
-0x2aeec0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2aeec0	A	inline	dialog_enemy_runs	??_E?$t_bound_handler_1@Vt_dialog_enemy_runs@@PAVt_button@@@@W7AEPAXI@Z
 0x2aeed0	C	init	dialog_file	dialog_file#1$init
 0x2aeef0	B	init	dialog_file	k_text_read_failed$init
 0x2aef10	B	init	dialog_file	k_text_read_failed$ctor
@@ -13312,9 +13312,9 @@ rva	tier	kind	unit	name
 0x2b4190	B	init	dialog_file	dialog_file$tinit2
 0x2b41f0	B	inline	dialog_file	?_Median@std@@YA?AUt_file_dialog_data@@U2@00@Z
 0x2b4520	B	inline	dialog_file	?_Unguarded_partition@std@@YAPAUt_file_dialog_data@@PAU2@0U2@@Z
-0x2b4790	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x2b47a0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x2b47b0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x2b4790	A	inline	dialog_file	??_E?$t_bound_handler_2@Vt_dialog_file@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x2b47a0	A	inline	dialog_file	??_E?$t_bound_handler_1@Vt_dialog_file@@PAVt_button@@@@W7AEPAXI@Z
+0x2b47b0	A	inline	dialog_file	??_E?$t_bound_handler_2@Vt_dialog_file@@PAVt_button@@H@@W7AEPAXI@Z
 0x2b47c0	C	init	-	xcu1783$init
 0x2b47e0	C	init	-	xcu1784$init
 0x2b4800	C	init	-	xcu1784$dtor
@@ -13384,12 +13384,12 @@ rva	tier	kind	unit	name
 0x2b8da0	A	inline	dialog_garrison	??1?$t_handler_base_1@AAUt_split_min_max_data@t_creature_array_window@@@@UAE@XZ
 0x2b8dd0	B	init	dialog_garrison	dialog_garrison$tinit1
 0x2b8df0	B	init	dialog_garrison	dialog_garrison$tinit2
-0x2b8e50	A	inline	army_dialog	??_E?$t_bound_handler_2@Vt_army_dialog@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@W7AEPAXI@Z
-0x2b8e60	A	thunk	-	??_G?$t_handler_base_1@AAUt_split_min_max_data@t_creature_array_window@@@@UAEPAXI@Z$adjustor0x8
-0x2b8e70	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2b8e50	A	inline	dialog_garrison	??_E?$t_bound_handler_2@Vt_dialog_garrison@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@W7AEPAXI@Z
+0x2b8e60	A	inline	dialog_garrison	??_E?$t_bound_handler_1@Vt_dialog_garrison@@AAUt_split_min_max_data@t_creature_array_window@@@@W7AEPAXI@Z
+0x2b8e70	A	inline	dialog_garrison	??_E?$t_bound_handler_1@Vt_dialog_garrison@@PAVt_button@@@@W7AEPAXI@Z
 0x2b8e80	B	thunk	-	??_Et_dialog_garrison@@UAEPAXI@Z$adjustor0xc4
-0x2b8e90	A	inline	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
-0x2b8ea0	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x2b8e90	A	inline	dialog_garrison	??_E?$t_bound_handler_2@Vt_dialog_garrison@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x2b8ea0	A	inline	dialog_garrison	??_E?$t_bound_handler@Vt_dialog_garrison@@@@W7AEPAXI@Z
 0x2b8eb0	C	init	dialog_high_score	dialog_high_score#1$init
 0x2b8ed0	C	init	dialog_high_score	g_layout_cache$init
 0x2b8ef0	C	init	dialog_high_score	g_layout_cache$ctor
@@ -13442,8 +13442,8 @@ rva	tier	kind	unit	name
 0x2bc1b0	A	inline	dialog_high_score	??R?$t_bound_handler_2@Vt_impl@t_high_score_dialog@@PAVt_scrollbar@@H@@UAEXPAVt_scrollbar@@H@Z
 0x2bc1d0	B	init	dialog_high_score	dialog_high_score$tinit1
 0x2bc1f0	B	init	dialog_high_score	dialog_high_score$tinit2
-0x2bc250	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x2bc260	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x2bc250	A	inline	dialog_high_score	??_E?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_button@@@@W7AEPAXI@Z
+0x2bc260	A	inline	dialog_high_score	??_E?$t_bound_handler_2@Vt_impl@t_high_score_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x2bc270	A	inline	hire_hero_dialog	??_E?$t_bound_handler_1@Vt_hire_hero_dialog@@PAVt_text_edit_window@@@@W7AEPAXI@Z
 0x2bc280	C	init	dialog_kingdom_trade	dialog_kingdom_trade#1$init
 0x2bc2a0	C	init	dialog_kingdom_trade	k_kingdom_trade_bitmaps$init
@@ -13471,10 +13471,10 @@ rva	tier	kind	unit	name
 0x2beca0	A	inline	dialog_kingdom_trade	?bound_handler@@YA?AV?$t_handler_2@PAVt_scrollbar@@H@@AAVt_dialog_kingdom_trade@@P82@AEXPAVt_scrollbar@@H@Z@Z
 0x2bed00	B	init	dialog_kingdom_trade	dialog_kingdom_trade$tinit1
 0x2bed20	B	init	dialog_kingdom_trade	dialog_kingdom_trade$tinit2
-0x2bed80	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x2bed90	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x2bed80	A	inline	dialog_kingdom_trade	??_E?$t_bound_handler_1@Vt_dialog_kingdom_trade@@PAVt_button@@@@W7AEPAXI@Z
+0x2bed90	A	inline	dialog_kingdom_trade	??_E?$t_bound_handler_2@Vt_dialog_kingdom_trade@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x2beda0	B	thunk	-	??_Et_dialog_kingdom_trade@@UAEPAXI@Z$adjustor0xc4
-0x2bedb0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x2bedb0	A	inline	dialog_kingdom_trade	??_E?$t_bound_handler_2@Vt_dialog_kingdom_trade@@PAVt_button@@H@@W7AEPAXI@Z
 0x2bedc0	C	init	-	xcu1816$init
 0x2bede0	C	init	-	xcu1816$dtor
 0x2bedf0	C	init	-	xcu1817$init
@@ -13504,21 +13504,21 @@ rva	tier	kind	unit	name
 0x2bff00	A	ordinary	dialog_load_game	?load_click@t_dialog_load_game@@IAEXPAVt_button@@@Z
 0x2bff10	A	inline	dialog_load_game	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_load_game@@P82@AEXPAVt_button@@@Z@Z
 0x2bff70	B	init	dialog_load_game	dialog_load_game$tinit
-0x2bff90	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2bff90	A	inline	dialog_load_game	??_E?$t_bound_handler_1@Vt_dialog_load_game@@PAVt_button@@@@W7AEPAXI@Z
 0x2bffa0	B	ordinary	dialog_magic_gem	?add_to_spell_points@@YAXPAVt_hero@@H@Z
 0x2bffe0	A	ordinary	dialog_magic_gem	?give_hero_gem_bonus@@YAXPAVt_hero@@W4t_magic_gem_type@@PAVt_basic_dialog@@@Z
-0x2c00b0	A	ordinary	dialog_magic_gem	??0t_dialog_magic_gem@@QAE@PAVt_window@@@Z
+0x2c00b0	B	ordinary	-	__thiscall t_dialog_magic_gem::t_dialog_magic_gem(class t_adventure_frame *)
 0x2c0140	B	inline	dialog_magic_gem	??_Gt_dialog_magic_gem@@UAEPAXI@Z
 0x2c0160	B	inline	dialog_magic_gem	??1t_dialog_magic_gem@@UAE@XZ
-0x2c0250	B	ordinary	dialog_magic_gem	?init_dialog@t_dialog_magic_gem@@QAEHABV?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@W4t_magic_gem_type@@AAVt_stationary_adventure_object@@@Z
+0x2c0250	B	ordinary	-	void __thiscall t_dialog_magic_gem::init_dialog(class std::vector<class t_hero *, class std::allocator<class t_hero *>> const &, enum t_magic_gem_type, class t_stationary_adventure_object &)
 0x2c1570	A	ordinary	dialog_magic_gem	?hero_selection_change@t_dialog_magic_gem@@IAEXPAVt_creature_select_window@@PAVt_creature_stack@@@Z
 0x2c15e0	B	ordinary	dialog_magic_gem	?close_click@t_dialog_magic_gem@@IAEXPAVt_button@@@Z
 0x2c1700	A	inline	dialog_magic_gem	?bound_handler@@YA?AV?$t_handler_2@PAVt_creature_select_window@@PAVt_creature_stack@@@@AAVt_dialog_magic_gem@@P82@AEXPAVt_creature_select_window@@PAVt_creature_stack@@@Z@Z
 0x2c1760	A	inline	dialog_magic_gem	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_magic_gem@@P82@AEXPAVt_button@@@Z@Z
 0x2c17c0	B	init	dialog_magic_gem	dialog_magic_gem$tinit
-0x2c17e0	A	inline	dialog_altar	??_E?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x2c17e0	A	inline	dialog_magic_gem	??_E?$t_bound_handler_2@Vt_dialog_magic_gem@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2c17f0	B	thunk	-	??_Gt_dialog_magic_gem@@UAEPAXI@Z$adjustor0xc4
-0x2c1800	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2c1800	A	inline	dialog_magic_gem	??_E?$t_bound_handler_1@Vt_dialog_magic_gem@@PAVt_button@@@@W7AEPAXI@Z
 0x2c1810	A	ordinary	dialog_magic_university	?display_skill@@YAXABUt_skill@@PAVt_window@@ABV?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@4@@Z
 0x2c1a70	B	init	dialog_magic_university	dialog_magic_university$tinit
 0x2c1a90	B	init	dialog_mana_vortex	k_mana_vortex_bitmaps$init
@@ -13527,7 +13527,7 @@ rva	tier	kind	unit	name
 0x2c1ba0	B	ordinary	-	__thiscall t_dialog_mana_vortex::t_dialog_mana_vortex(t_window *, t_adventure_frame *)
 0x2c1c50	B	inline	dialog_mana_vortex	??_Et_dialog_mana_vortex@@UAEPAXI@Z
 0x2c1c70	B	inline	dialog_mana_vortex	??1t_dialog_mana_vortex@@UAE@XZ
-0x2c1d90	B	ordinary	dialog_mana_vortex	?init_dialog@t_dialog_mana_vortex@@QAEHPAVt_creature_array@@0ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@11@Z
+0x2c1d90	B	ordinary	-	void __thiscall t_dialog_mana_vortex::init_dialog(class t_creature_array *, class t_creature_array *, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &)
 0x2c31b0	B	ordinary	dialog_mana_vortex	?close_click@t_dialog_mana_vortex@@IAEXPAVt_button@@@Z
 0x2c3320	C	init	dialog_mana_vortex	dialog_mana_vortex#2$init
 0x2c3340	C	init	dialog_mana_vortex	dialog_mana_vortex#2$ctor
@@ -13536,9 +13536,9 @@ rva	tier	kind	unit	name
 0x2c3700	A	inline	dialog_mana_vortex	?bound_handler@@YA?AV?$t_handler_2@PAVt_creature_array_window@@H@@AAVt_dialog_mana_vortex@@P82@AEXPAVt_creature_array_window@@H@Z@Z
 0x2c3760	A	inline	dialog_mana_vortex	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_mana_vortex@@P82@AEXPAVt_button@@@Z@Z
 0x2c37c0	B	init	dialog_mana_vortex	dialog_mana_vortex$tinit
-0x2c37e0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2c37e0	A	inline	dialog_mana_vortex	??_E?$t_bound_handler_1@Vt_dialog_mana_vortex@@PAVt_button@@@@W7AEPAXI@Z
 0x2c37f0	B	thunk	-	??_Et_dialog_mana_vortex@@UAEPAXI@Z$adjustor0xc4
-0x2c3800	A	inline	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x2c3800	A	inline	dialog_mana_vortex	??_E?$t_bound_handler_2@Vt_dialog_mana_vortex@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0x2c3810	C	init	dialog_marketplace	dialog_marketplace#1$init
 0x2c3830	B	init	dialog_marketplace	k_marketplace_bitmaps$init
 0x2c3850	B	init	dialog_marketplace	k_marketplace_bitmaps$ctor
@@ -13566,10 +13566,10 @@ rva	tier	kind	unit	name
 0x2c6860	A	inline	dialog_marketplace	?bound_handler@@YA?AV?$t_handler_2@PAVt_scrollbar@@H@@AAVt_dialog_marketplace@@P82@AEXPAVt_scrollbar@@H@Z@Z
 0x2c68c0	B	init	dialog_marketplace	dialog_marketplace$tinit1
 0x2c68e0	B	init	dialog_marketplace	dialog_marketplace$tinit2
-0x2c6940	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x2c6940	A	inline	dialog_marketplace	??_E?$t_bound_handler_2@Vt_dialog_marketplace@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x2c6950	B	thunk	-	??_Et_dialog_marketplace@@UAEPAXI@Z$adjustor0xc4
-0x2c6960	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
-0x2c6970	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2c6960	A	inline	dialog_marketplace	??_E?$t_bound_handler_2@Vt_dialog_marketplace@@PAVt_button@@H@@W7AEPAXI@Z
+0x2c6970	A	inline	dialog_marketplace	??_E?$t_bound_handler_1@Vt_dialog_marketplace@@PAVt_button@@@@W7AEPAXI@Z
 0x2c6980	C	init	dialog_marketplace	dialog_marketplace#1$init
 0x2c69a0	C	init	-	xcu1835$init
 0x2c69c0	C	init	-	xcu1835$dtor
@@ -13965,9 +13965,9 @@ rva	tier	kind	unit	name
 0x2e5510	C	-	-	t_player_setup const * __thiscall t_network_setup::get_player_setup(void) const
 0x2e5520	C	-	-	bool __thiscall t_network_setup::get_guards_move(void) const
 0x2e5530	C	-	-	int __thiscall t_network_setup::get_turn_time_limit(void) const
-0x2e5540	B	ordinary	adventure_frame	?get_map_window@t_adventure_frame@@QBEPAVt_adventure_map_window@@XZ
-0x2e5550	C	-	-	void __thiscall t_network_setup::send_setup(unsigned long)
-0x2e58f0	C	-	-	void __thiscall t_network_setup::receive_setup(t_counted_ptr<t_network_message>)
+0x2e5540	C	-	-	enum t_difficulty __thiscall t_network_setup::get_difficulty(void) const
+0x2e5550	C	-	-	bool __thiscall t_network_setup::send_setup(unsigned long)
+0x2e58f0	C	-	-	bool __thiscall t_network_setup::receive_setup(class t_counted_ptr<class t_network_message>)
 0x2e5d10	C	-	-	void __thiscall t_network_setup::receive_position_request(t_counted_ptr<t_network_message>)
 0x2e6040	C	-	-	void __thiscall t_network_setup::receive_position(t_counted_ptr<t_network_message>)
 0x2e6300	C	-	-	void __thiscall t_network_setup::receive_ready(t_counted_ptr<t_network_message>)
@@ -13975,7 +13975,6 @@ rva	tier	kind	unit	name
 0x2e6490	C	-	-	t_cached_ptr<t_bitmap_group> __thiscall t_network_setup::get_bitmaps(void) const
 0x2e6520	B	inline	memory_buffer	??1?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
 0x2e6580	C	-	-	__thiscall std::vector<t_network_setup::t_player_panel>::~vector<t_network_setup::t_player_panel>(void)
-0x2e65c0	A	inline	actor_sequence	??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
 0x2e6600	C	-	-	__thiscall std::_Tree<unsigned long, struct std::pair<unsigned long const, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::map<unsigned long, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct std::less<unsigned long>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>::_Kfn, struct std::less<unsigned long>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>::~_Tree<unsigned long, struct std::pair<unsigned long const, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::map<unsigned long, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct std::less<unsigned long>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>::_Kfn, struct std::less<unsigned long>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>(void)
 0x2e66f0	B	inline	memory_buffer	?insert@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AViterator@12@V312@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z
 0x2e6750	A	inline	memory_buffer	?erase@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z
@@ -14013,7 +14012,7 @@ rva	tier	kind	unit	name
 0x2e7d00	C	-	-	void __cdecl std::_Sort(t_network_setup::t_player_position *, t_network_setup::t_player_position *, t_network_setup::t_sort_by_team, t_network_setup::t_player_position *)
 0x2e7e20	C	-	-	void __cdecl std::_Unguarded_insert(t_network_setup::t_player_position *, t_network_setup::t_player_position, t_network_setup::t_sort_by_team)
 0x2e7e60	C	-	-	void __cdecl std::_Insertion_sort_1(t_network_setup::t_player_position *, t_network_setup::t_player_position *, t_network_setup::t_sort_by_team, t_network_setup::t_player_position *)
-0x2e7ee0	A	inline	hire_hero_dialog	??_E?$t_bound_handler_1@Vt_hire_hero_dialog@@PAVt_text_edit_window@@@@W7AEPAXI@Z
+0x2e7ee0	A	inline	cheats	??_E?$t_handler_base_1@PAVt_text_edit_window@@@@W7AEPAXI@Z
 0x2e7ef0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
 0x2e7f00	B	thunk	-	virtual void * __thiscall t_add_1st_handler_1<int, t_text_edit_window *>::`vector deleting dtor'(unsigned int)$adjustor0x8
 0x2e7f10	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
@@ -14102,8 +14101,8 @@ rva	tier	kind	unit	name
 0x2ecec0	A	inline	dialog_options_base	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_options_base@@P82@AEXPAVt_button@@@Z@Z
 0x2ecf20	A	inline	dialog_options_base	?bound_handler@@YA?AV?$t_handler_2@PAVt_scrollbar@@H@@AAVt_dialog_options_base@@P82@AEXPAVt_scrollbar@@H@Z@Z
 0x2ecf80	B	init	dialog_options_base	dialog_options_base$tinit
-0x2ecfa0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x2ecfb0	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x2ecfa0	A	inline	dialog_options_base	??_E?$t_bound_handler_1@Vt_dialog_options_base@@PAVt_button@@@@W7AEPAXI@Z
+0x2ecfb0	A	inline	dialog_options_base	??_E?$t_bound_handler_2@Vt_dialog_options_base@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x2ecfc0	C	init	-	$init
 0x2ecfe0	C	init	-	$ctor
 0x2ed0c0	C	init	-	$dtor
@@ -14153,8 +14152,8 @@ rva	tier	kind	unit	name
 0x2efa10	A	inline	dialog_save_game	?bound_handler@@YA?AV?$t_handler_1@PAVt_text_edit_window@@@@AAVt_dialog_save_game@@P82@AEXPAVt_text_edit_window@@@Z@Z
 0x2efa70	B	inline	dialog_file	??_Gt_file_dialog_data@@QAEPAXI@Z
 0x2efa90	B	init	dialog_save_game	dialog_save_game$tinit
-0x2efad0	B	inline	hire_hero_dialog	??_E?$t_bound_handler_1@Vt_hire_hero_dialog@@PAVt_text_edit_window@@@@W7AEPAXI@Z
-0x2efae0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2efad0	A	inline	dialog_save_game	??_E?$t_bound_handler_1@Vt_dialog_save_game@@PAVt_text_edit_window@@@@W7AEPAXI@Z
+0x2efae0	A	inline	dialog_save_game	??_E?$t_bound_handler_1@Vt_dialog_save_game@@PAVt_button@@@@W7AEPAXI@Z
 0x2efaf0	C	init	dialog_school_of_magic	dialog_school_of_magic#1$init
 0x2efb10	C	init	dialog_school_of_magic	dialog_school_of_magic#1$ctor
 0x2efbf0	C	init	dialog_school_of_magic	dialog_school_of_magic#1$dtor
@@ -14170,9 +14169,9 @@ rva	tier	kind	unit	name
 0x2f27b0	A	inline	dialog_school_of_magic	?bound_handler@@YA?AV?$t_handler_2@PAVt_creature_select_window@@PAVt_creature_stack@@@@AAVt_dialog_school_of_magic@@P82@AEXPAVt_creature_select_window@@PAVt_creature_stack@@@Z@Z
 0x2f2810	A	inline	dialog_school_of_magic	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_school_of_magic@@P82@AEXPAVt_button@@@Z@Z
 0x2f2870	B	init	dialog_school_of_magic	dialog_school_of_magic$tinit
-0x2f2890	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
-0x2f28a0	A	inline	dialog_altar	??_E?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
-0x2f28b0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2f2890	A	inline	dialog_school_of_magic	??_E?$t_bound_handler_2@Vt_dialog_school_of_magic@@PAVt_button@@H@@W7AEPAXI@Z
+0x2f28a0	A	inline	dialog_school_of_magic	??_E?$t_bound_handler_2@Vt_dialog_school_of_magic@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x2f28b0	A	inline	dialog_school_of_magic	??_E?$t_bound_handler_1@Vt_dialog_school_of_magic@@PAVt_button@@@@W7AEPAXI@Z
 0x2f28c0	B	thunk	-	??_Gt_dialog_school_of_magic@@UAEPAXI@Z$adjustor0xc4
 0x2f28d0	C	init	dialog_score	dialog_score#1$init
 0x2f28f0	C	init	dialog_score	dialog_score#2$init
@@ -14295,8 +14294,8 @@ rva	tier	kind	unit	name
 0x2f7fd0	A	inline	dialog_score	??1?$t_bound_handler_1@Vt_score_dialog@@PAVt_text_edit_window@@@@UAE@XZ
 0x2f8000	B	init	dialog_score	dialog_score$tinit1
 0x2f8020	B	init	dialog_score	dialog_score$tinit2
-0x2f8080	A	inline	hire_hero_dialog	??_E?$t_bound_handler_1@Vt_hire_hero_dialog@@PAVt_text_edit_window@@@@W7AEPAXI@Z
-0x2f8090	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2f8080	A	inline	dialog_score	??_E?$t_bound_handler_1@Vt_score_dialog@@PAVt_text_edit_window@@@@W7AEPAXI@Z
+0x2f8090	A	inline	dialog_score	??_E?$t_bound_handler_1@Vt_score_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2f80a0	C	init	dialog_teleporter_entrance	dialog_teleporter_entrance#1$init
 0x2f80c0	C	init	dialog_teleporter_entrance	k_teleporter_bitmaps$init
 0x2f80e0	C	init	dialog_teleporter_entrance	k_teleporter_bitmaps$ctor
@@ -14326,11 +14325,11 @@ rva	tier	kind	unit	name
 0x2fa4d0	A	inline	actor_sequence	?copy@std@@YAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@PBV21@0PAV21@@Z
 0x2fa630	B	init	dialog_teleporter_entrance	dialog_teleporter_entrance$tinit1
 0x2fa650	B	init	dialog_teleporter_entrance	dialog_teleporter_entrance$tinit2
-0x2fa6b0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2fa6b0	A	inline	dialog_teleporter_entrance	??_E?$t_bound_handler_1@Vt_dialog_teleporter_entrance@@PAVt_button@@@@W7AEPAXI@Z
 0x2fa6c0	A	thunk	-	??_Gt_mini_map_marker_window@@UAEPAXI@Z$adjustor0xc8
 0x2fa6d0	B	thunk	-	??_Et_dialog_teleporter_entrance@@UAEPAXI@Z$adjustor0xc4
-0x2fa6e0	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x2fa6f0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x2fa6e0	A	inline	dialog_teleporter_entrance	??_E?$t_bound_handler_2@Vt_dialog_teleporter_entrance@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x2fa6f0	A	inline	dialog_teleporter_entrance	??_E?$t_bound_handler_2@Vt_dialog_teleporter_entrance@@PAVt_button@@H@@W7AEPAXI@Z
 0x2fa700	C	init	dialog_tree_of_knowledge	dialog_tree_of_knowledge#1$init
 0x2fa720	C	init	dialog_tree_of_knowledge	dialog_tree_of_knowledge#1$ctor
 0x2fa800	C	init	dialog_tree_of_knowledge	dialog_tree_of_knowledge#1$dtor
@@ -14352,8 +14351,8 @@ rva	tier	kind	unit	name
 0x2fcd50	A	inline	dialog_tree_of_knowledge	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_tree_of_knowledge@@P82@AEXPAVt_button@@@Z@Z
 0x2fcdb0	A	inline	dialog_tree_of_knowledge	??1?$t_bound_handler_2@Vt_dialog_tree_of_knowledge@@PAVt_creature_select_window@@PAVt_creature_stack@@@@UAE@XZ
 0x2fcde0	B	init	dialog_tree_of_knowledge	dialog_tree_of_knowledge$tinit
-0x2fce00	A	inline	dialog_altar	??_E?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
-0x2fce10	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x2fce00	A	inline	dialog_tree_of_knowledge	??_E?$t_bound_handler_2@Vt_dialog_tree_of_knowledge@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x2fce10	A	inline	dialog_tree_of_knowledge	??_E?$t_bound_handler_1@Vt_dialog_tree_of_knowledge@@PAVt_button@@@@W7AEPAXI@Z
 0x2fce20	B	thunk	-	??_Et_dialog_tree_of_knowledge@@UAEPAXI@Z$adjustor0xc4
 0x2fce30	C	init	dialog_view_world	dialog_view_world#1$init
 0x2fce50	C	init	dialog_view_world	g_layout_cache$init
@@ -14467,7 +14466,7 @@ rva	tier	kind	unit	name
 0x302d80	B	init	dialog_view_world	dialog_view_world$tinit2
 0x302de0	A	thunk	-	??_G?$t_bound_handler_1@Vt_impl@t_view_world_dialog@@ABUt_screen_point@@@@UAEPAXI@Z$adjustor0x8
 0x302df0	A	inline	dialog_view_world	??_E?$t_bound_handler_2@Vt_impl@t_view_world_dialog@@PAVt_button@@W4t_zoom_level@t_map_pane@?%C:\work\game\dialog_view_world.cpp2665922054@@@@W7AEPAXI@Z
-0x302e00	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x302e00	A	inline	dialog_view_world	??_E?$t_bound_handler_1@Vt_impl@t_view_world_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x302e10	B	thunk	-	??_Et_view_world_dialog@@UAEPAXI@Z$adjustor0xc8
 0x302e20	A	inline	dialog_view_world	??_E?$t_add_2nd_handler_1@PAVt_button@@W4t_zoom_level@t_map_pane@?%C:\work\game\dialog_view_world.cpp2665922054@@@@W7AEPAXI@Z
 0x302e30	C	init	dialog_war_institute	dialog_war_institute#1$init
@@ -14486,9 +14485,9 @@ rva	tier	kind	unit	name
 0x304ae0	A	inline	dialog_war_institute	?bound_handler@@YA?AV?$t_handler_2@PAVt_creature_select_window@@PAVt_creature_stack@@@@AAVt_dialog_war_institute@@P82@AEXPAVt_creature_select_window@@PAVt_creature_stack@@@Z@Z
 0x304b40	A	inline	dialog_war_institute	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_war_institute@@P82@AEXPAVt_button@@@Z@Z
 0x304ba0	B	init	dialog_war_institute	dialog_war_institute$tinit
-0x304bc0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x304bc0	A	inline	dialog_war_institute	??_E?$t_bound_handler_1@Vt_dialog_war_institute@@PAVt_button@@@@W7AEPAXI@Z
 0x304bd0	B	thunk	-	??_Gt_dialog_war_institute@@UAEPAXI@Z$adjustor0xc4
-0x304be0	A	inline	dialog_altar	??_E?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x304be0	A	inline	dialog_war_institute	??_E?$t_bound_handler_2@Vt_dialog_war_institute@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x304bf0	B	ordinary	dib_section	?construct_dib_section16@@YAXHHHHHAAPAUHBITMAP__@@AAPAXAAH@Z
 0x304cb0	C	init	dib_section	dib_section$tinit
 0x304cd0	C	-	-	static bool __cdecl find_match(t_diff_state const &, int &, int &)
@@ -14784,7 +14783,7 @@ rva	tier	kind	unit	name
 0x31ae10	B	inline	fireball	??R?$t_handler_3@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Ut_impact_data@t_area_spell@@@@QBEXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Ut_impact_data@t_area_spell@@@Z
 0x31aeb0	B	inline	fireball	??R?$t_handler_3@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@_N@@QBEXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@_N@Z
 0x31af50	B	init	fireball	fireball$tinit
-0x31af70	A	inline	resurrection_spell	??_E?$t_bound_handler_3@Vt_acid@?%C:\work\game\resurrection_spell.cpp84171935@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@_N@@W7AEPAXI@Z
+0x31af70	A	inline	fireball	??_E?$t_bound_handler_3@Vt_armageddon@?%C:\work\game\fireball.cpp1980031579@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@_N@@W7AEPAXI@Z
 0x31af80	A	thunk	-	??_G?$t_add_3rd_handler_2@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Ut_impact_data@t_area_spell@@@@UAEPAXI@Z$adjustor0x8
 0x31af90	B	inline	fireball	??_Et_fireball_releaser@?%C:\work\game\fireball.cpp1980031579@@WCA@AEPAXI@Z
 0x31afa0	A	thunk	-	??_G?$t_bound_handler_3@Vt_area_spell@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Ut_impact_data@1@@@UAEPAXI@Z$adjustor0x8
@@ -15321,7 +15320,7 @@ rva	tier	kind	unit	name
 0x336710	B	-	-	void __thiscall std::_Tree<int, struct std::pair<int const, class std::vector<enum t_artifact_type, class std::allocator<enum t_artifact_type>>>, struct std::map<int, class std::vector<enum t_artifact_type, class std::allocator<enum t_artifact_type>>, struct std::less<int>, class std::allocator<class std::vector<enum t_artifact_type, class std::allocator<enum t_artifact_type>>>>::_Kfn, struct std::less<int>, class std::allocator<class std::vector<enum t_artifact_type, class std::allocator<enum t_artifact_type>>>>::const_iterator::_Inc(void)
 0x336760	B	-	-	enum t_artifact_type * __cdecl std::find(enum t_artifact_type *, enum t_artifact_type *, enum t_artifact_type const &)
 0x336780	B	-	-	void __cdecl std::_Construct(struct std::pair<int const, class std::vector<enum t_artifact_type, class std::allocator<enum t_artifact_type>>> *, struct std::pair<int const, class std::vector<enum t_artifact_type, class std::allocator<enum t_artifact_type>>> const &)
-0x336820	B	inline	abstract_adventure_map	??_G?$t_body@V?$vector@Ut_object_info@?%C:\work\game\abstract_adventure_map.cpp23622840@@V?$allocator@Ut_object_info@?%C:\work\game\abstract_adventure_map.cpp23622840@@@std@@@std@@@copy_on_write_ptr_details@@QAEPAXI@Z
+0x336820	B	-	-	void * __thiscall std::pair<int const, class std::vector<enum t_artifact_type, class std::allocator<enum t_artifact_type>>>::`scalar deleting dtor'(unsigned int)
 0x336840	B	init	hero	hero$tinit1
 0x336860	B	init	hero	hero$tinit2
 0x3368c0	B	thunk	-	??_Et_hero@@UAEPAXI@Z$jump
@@ -15925,13 +15924,13 @@ rva	tier	kind	unit	name
 0x35b900	B	init	kingdom_overview_window	kingdom_overview_window$tinit1
 0x35b920	B	init	kingdom_overview_window	kingdom_overview_window$tinit2
 0x35b980	A	inline	kingdom_overview_window	??_E?$t_add_2nd_handler_1@PAVt_button@@PAVt_army@@@@W7AEPAXI@Z
-0x35b990	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x35b9a0	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x35b990	A	inline	kingdom_overview_window	??_E?$t_bound_handler_1@Vt_kingdom_overview_window@@PAVt_button@@@@W7AEPAXI@Z
+0x35b9a0	A	inline	kingdom_overview_window	??_E?$t_bound_handler_2@Vt_kingdom_overview_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x35b9b0	A	thunk	-	??_G?$t_bound_handler_3@Vt_kingdom_overview_window@@PAVt_button@@PAVt_army@@H@@UAEPAXI@Z$adjustor0x8
 0x35b9c0	B	thunk	-	??_Et_kingdom_overview_window@@UAEPAXI@Z$adjustor0xc4
-0x35b9d0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x35b9d0	A	inline	kingdom_overview_window	??_E?$t_bound_handler_2@Vt_kingdom_overview_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x35b9e0	A	thunk	-	??_G?$t_bound_handler_2@Vt_kingdom_overview_window@@PAVt_button@@PAVt_town@@@@UAEPAXI@Z$adjustor0x8
-0x35b9f0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x35b9f0	A	inline	army_list_window	??_E?$t_handler_base_2@PAVt_button@@H@@W7AEPAXI@Z
 0x35ba00	A	thunk	-	??_G?$t_bound_handler_2@Vt_kingdom_overview_window@@PAVt_button@@PAVt_army@@@@UAEPAXI@Z$adjustor0x8
 0x35ba10	A	inline	kingdom_overview_window	??_E?$t_add_2nd_handler_2@PAVt_button@@PAVt_army@@H@@W7AEPAXI@Z
 0x35ba20	B	inline	kingdom_overview_window	??_Et_center_map_window@@WMI@AEPAXI@Z
@@ -16037,7 +16036,7 @@ rva	tier	kind	unit	name
 0x35e010	B	ordinary	luck_object	?get_balloon_help@t_luck_object@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
 0x35e240	B	ordinary	luck_object	?read@t_luck_object@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z
 0x35e2b0	B	ordinary	luck_object	?right_click@t_luck_object@@UAEXABUt_mouse_event@@PAVt_adventure_frame@@@Z
-0x35e510	B	ordinary	owned_adv_object	?write@t_owned_adv_object@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+0x35e510	A	ordinary	luck_object	?write@t_luck_object@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x35e550	B	ordinary	luck_object	?add_bonus@t_morale_object@@MAEXAAVt_creature_stack@@@Z
 0x35e570	B	ordinary	luck_object	?add_icons@t_morale_object@@MAEXPAVt_basic_dialog@@@Z
 0x35e580	B	ordinary	luck_object	?ai_value@t_morale_object@@UBEMABVt_adventure_ai@@ABVt_creature_array@@H@Z
@@ -16153,7 +16152,7 @@ rva	tier	kind	unit	name
 0x3652b0	B	inline	mage_guild_window	?_Median@std@@YA?AW4t_spell@@W42@00Vt_sort_spells@?%C:\work\game\mage_guild_window.cpp211987213@@@Z
 0x365320	B	inline	mage_guild_window	?_Unguarded_partition@std@@YAPAW4t_spell@@PAW42@0W42@Vt_sort_spells@?%C:\work\game\mage_guild_window.cpp211987213@@@Z
 0x3653a0	B	thunk	-	??_Gt_mage_guild_window@@UAEPAXI@Z$adjustor0xc4
-0x3653b0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x3653b0	A	inline	mage_guild_window	??_E?$t_bound_handler_1@Vt_mage_guild_window@@PAVt_button@@@@W7AEPAXI@Z
 0x3653c0	A	inline	mage_guild_window	??_E?$t_bound_handler_2@Vt_mage_guild_window@@PAVt_button@@W4t_spell@@@@W7AEPAXI@Z
 0x3653d0	A	thunk	-	??_G?$t_add_2nd_handler_1@PAVt_button@@W4t_spell@@@@UAEPAXI@Z$adjustor0x8
 0x3653e0	A	inline	mage_guild_window	??_E?$t_ptr_cache_data@Vt_font@@@@WBA@AEPAXI@Z
@@ -16516,10 +16515,10 @@ rva	tier	kind	unit	name
 0x376790	B	-	-	virtual void * __thiscall t_bound_handler_1<class t_main_menu, enum t_expansion_version>::`scalar deleting dtor'(unsigned int)
 0x3767b0	B	-	-	virtual __thiscall t_bound_handler_1<class t_main_menu, enum t_expansion_version>::~t_bound_handler_1<class t_main_menu, enum t_expansion_version>(void)
 0x3767e0	A	inline	battlefield	?assign@?$t_cached_ptr@Vt_compound_object_model@@@@AAEXPAVt_compound_object_model@@ABVt_cached_ptr_base@@@Z
-0x376870	B	inline	main_menu	??R?$t_bound_handler@Vt_main_menu@@@@UAEXXZ
+0x376870	B	init	main_menu	main_menu$tinit1
 0x3768b0	B	init	main_menu	main_menu$tinit2
-0x376910	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x376920	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x376910	A	inline	main_menu	??_E?$t_bound_handler_1@Vt_main_menu@@PAVt_button@@@@W7AEPAXI@Z
+0x376920	A	inline	main_menu	??_E?$t_bound_handler@Vt_main_menu@@@@W7AEPAXI@Z
 0x376930	B	thunk	-	virtual void * __thiscall t_bound_handler_1<class t_main_menu, enum t_expansion_version>::`scalar deleting dtor'(unsigned int)$adjustor0x8
 0x376940	C	init	mana_leech	mana_leech#1$init
 0x376960	C	init	mana_leech	mana_leech#2$init
@@ -16577,7 +16576,7 @@ rva	tier	kind	unit	name
 0x3788f0	B	inline	mana_leech	??R?$t_handler_3@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@@QBEXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@Z
 0x378a30	B	inline	mana_leech	??R?$t_handler_3@AAVt_combat_creature@@PAV1@Vt_combat_action_message@@@@QBEXAAVt_combat_creature@@PAV1@Vt_combat_action_message@@@Z
 0x378b40	B	init	mana_leech	mana_leech$tinit
-0x378b60	A	thunk	-	??_G?$t_function_handler_3@P6AXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@ZV1@U2@V3@@@UAEPAXI@Z$adjustor0x8
+0x378b60	A	inline	mass_spell	??_E?$t_bound_handler_3@Vt_life_drain@?%C:\work\game\mass_spell.cpp2055018784@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@@W7AEPAXI@Z
 0x378b70	A	inline	mana_leech	??_E?$t_add_3rd_handler_2@AAVt_combat_creature@@PAV1@Vt_combat_action_message@@@@W7AEPAXI@Z
 0x378b80	A	inline	mana_leech	??_E?$t_function_handler_3@P6AXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@H@ZV1@U2@H@@W7AEPAXI@Z
 0x378b90	A	thunk	-	??_G?$t_handler_base_2@AAVt_combat_creature@@PAV1@@@UAEPAXI@Z$adjustor0x8
@@ -16618,9 +16617,9 @@ rva	tier	kind	unit	name
 0x37ada0	B	ordinary	map_renderer	??0t_shroud_bitmap@?%C:\work\game\map_renderer.cpp259823810@@QAE@XZ
 0x37af50	B	inline	map_renderer	??_Et_shroud_bitmap@?%C:\work\game\map_renderer.cpp259823810@@UAEPAXI@Z
 0x37af70	B	inline	map_renderer	??1t_shroud_bitmap@?%C:\work\game\map_renderer.cpp259823810@@UAE@XZ
-0x37afd0	B	ordinary	map_renderer	?on_pixel_masks_changed@t_shroud_bitmap@?%C:\work\game\map_renderer.cpp259823810@@EAEXXZ
+0x37afd0	A	ordinary	map_renderer	?init@t_shroud_bitmap@?%C:\work\game\map_renderer.cpp259823810@@AAEXXZ
 0x37b190	B	init	map_renderer	_$E40
-0x37b1a0	B	thunk	-	?on_pixel_masks_changed@t_shroud_bitmap@?%C:\work\game\map_renderer.cpp259823810@@EAEXXZ$jump
+0x37b1a0	A	ordinary	map_renderer	?on_pixel_masks_changed@t_shroud_bitmap@?%C:\work\game\map_renderer.cpp259823810@@EAEXXZ
 0x37b1b0	B	ordinary	map_renderer	??0t_border_frame_layers@?%C:\work\game\map_renderer.cpp259823810@@QAE@XZ
 0x37b440	A	init	map_renderer	_$E43
 0x37b450	A	init	map_renderer	_$E45
@@ -16927,9 +16926,9 @@ rva	tier	kind	unit	name
 0x38fba0	A	inline	mass_spell	?bound_handler@@YA?AV?$t_handler_3@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@@AAVt_life_drain@?%C:\work\game\mass_spell.cpp2055018784@@P823@AEXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@Z@Z
 0x38fc00	A	inline	mass_spell	?_Construct@std@@YAXPAVt_mass_spell_factory@?%C:\work\game\mass_spell.cpp2055018784@@ABV23@@Z
 0x38fc20	B	inline	mass_spell	??R?$t_bound_handler_3@Vt_life_drain@?%C:\work\game\mass_spell.cpp2055018784@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@@UAEXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@Z
-0x38fd50	A	inline	mana_leech	??_G?$t_function_handler_3@P6AXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@ZV1@U2@V3@@@UAEPAXI@Z
+0x38fd50	A	inline	mass_spell	??_E?$t_bound_handler_3@Vt_life_drain@?%C:\work\game\mass_spell.cpp2055018784@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@@UAEPAXI@Z
 0x38fd70	B	init	mass_spell	mass_spell$tinit
-0x38fd90	A	thunk	-	??_G?$t_function_handler_3@P6AXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@ZV1@U2@V3@@@UAEPAXI@Z$adjustor0x8
+0x38fd90	A	inline	mass_spell	??_E?$t_bound_handler_3@Vt_life_drain@?%C:\work\game\mass_spell.cpp2055018784@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@@W7AEPAXI@Z
 0x38fda0	B	ordinary	material_display	?init@t_material_display@@QAEXV?$t_cached_ptr@Vt_bitmap_group@@@@PAVt_player@@Ut_screen_point@@PAVt_window@@@Z
 0x390350	B	ordinary	material_display	?set_material_visible@t_material_display@@QAEXW4t_material@@_N@Z
 0x3903e0	B	ordinary	material_display	?set_visible@t_material_display@@QAEX_N@Z
@@ -17269,7 +17268,7 @@ rva	tier	kind	unit	name
 0x39ea00	B	thunk	-	?get_ai@t_adventure_object@@UBEPBVt_adventure_ai@@XZ$jump
 0x39ea10	B	thunk	-	?get_adventure_frame@t_adventure_object@@UBEPAVt_adventure_frame@@XZ$jump
 0x39ea20	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$jump
-0x39ea30	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$adjustor0x5c
+0x39ea30	A	inline	mine	?get_creature_array@t_creature_array@@WFM@AEPAV1@XZ
 0x39ea40	B	thunk	-	?get_map@t_adventure_object@@UBEPAVt_adventure_map@@XZ$jump
 0x39ea50	A	thunk	-	?get_ownable_garrison@t_ownable_garrisonable_adv_object@@UAEPAV1@XZ$jump
 0x39ea60	B	thunk	-	?get_owner_number@t_owned_adv_object@@UBEHXZ$jump
@@ -17311,7 +17310,7 @@ rva	tier	kind	unit	name
 0x39fa20	A	inline	mini_map_renderer	?k_maintainer@?1??get_terrain_color@?%C:\work\game\mini_map_renderer.cpp1970229622@@YAGW4t_terrain_type@@H@Z@$AVt_terrain_color_table_maintainer@1@B
 0x39fa30	A	inline	mini_map_renderer	?k_maintainer@?1??get_player_color@?%C:\work\game\mini_map_renderer.cpp1970229622@@YAGW4t_player_color@@@Z@$AVt_player_color_table_maintainer@1@B
 0x39fa40	B	ordinary	mini_map_renderer	?draw_rect@?%C:\work\game\mini_map_renderer.cpp1970229622@@YAXABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@G0@Z
-0x39fca0	A	ordinary	mini_map_renderer	?get_color@?%C:\work\game\mini_map_renderer.cpp1970229622@@YAGABVt_abstract_adventure_map@@PBVt_shroud_transition_map@@HABUt_level_map_point_2d@@_N3@Z
+0x39fca0	B	ordinary	-	unsigned short __cdecl ?%C:\work\game\mini_map_renderer.cpp1970229622::get_color(class t_abstract_adventure_map const &, class t_shroud_transition_map const *, class t_tile_color_map const *, class std::vector<unsigned short, class std::allocator<unsigned short>> const &, int, struct t_level_map_point_2d const &, bool, bool)
 0x39fee0	B	ordinary	mini_map_renderer	?invalidate_viewport_rect@?%C:\work\game\mini_map_renderer.cpp1970229622@@YAXUt_screen_rect@@ABU2@AAVt_clip_list@@@Z
 0x3a0120	B	ordinary	mini_map_renderer	??0t_impl@t_mini_map_renderer@@QAE@AAV1@PAVt_mini_map_renderer_client@@ABVt_abstract_adventure_map@@H@Z
 0x3a0350	C	-	-	void __thiscall t_mini_map_renderer::t_impl::on_terrain_changed(t_vector_set<t_map_point_2d> const &)
@@ -17602,7 +17601,7 @@ rva	tier	kind	unit	name
 0x3abe60	C	-	-	struct std::map<unsigned long, struct t_network_player_info, struct std::less<unsigned long>, class std::allocator<struct t_network_player_info>> const & __thiscall t_network_peer::get_players(void) const
 0x3abe70	C	-	-	class std::auto_ptr<class t_network_session_description> __thiscall t_network_peer::get_session_description(void) const
 0x3abf70	C	-	-	void __thiscall t_network_peer::destroy_peer(unsigned long)
-0x3abf90	B	ordinary	adventure_object_memory_cache	?set_global_id_for_memory_cache@t_adventure_object_memory_cache_refrence@@QAEXI@Z
+0x3abf90	C	-	-	void __thiscall t_network_peer::set_host_player_id(unsigned long)
 0x3abfa0	C	-	-	__thiscall std::auto_ptr<class t_network_session_description>::~auto_ptr<class t_network_session_description>(void)
 0x3abfc0	C	-	-	struct std::list<struct t_network_host_info, class std::allocator<struct t_network_host_info>>::_Node * __thiscall std::list<struct t_network_host_info, class std::allocator<struct t_network_host_info>>::_Buynode(struct std::list<struct t_network_host_info, class std::allocator<struct t_network_host_info>>::_Node *, struct std::list<struct t_network_host_info, class std::allocator<struct t_network_host_info>>::_Node *)
 0x3abff0	C	-	-	struct std::pair<class std::_Tree<unsigned long, struct std::pair<unsigned long const, struct t_network_player_info>, struct std::map<unsigned long, struct t_network_player_info, struct std::less<unsigned long>, class std::allocator<struct t_network_player_info>>::_Kfn, struct std::less<unsigned long>, class std::allocator<struct t_network_player_info>>::iterator, bool> __thiscall std::_Tree<unsigned long, struct std::pair<unsigned long const, struct t_network_player_info>, struct std::map<unsigned long, struct t_network_player_info, struct std::less<unsigned long>, class std::allocator<struct t_network_player_info>>::_Kfn, struct std::less<unsigned long>, class std::allocator<struct t_network_player_info>>::insert(struct std::pair<unsigned long const, struct t_network_player_info> const &)
@@ -17837,10 +17836,10 @@ rva	tier	kind	unit	name
 0x3bcf90	C	-	-	class t_counted_ptr<class t_new_map_file_info> __cdecl std::_Median(class t_counted_ptr<class t_new_map_file_info>, class t_counted_ptr<class t_new_map_file_info>, class t_counted_ptr<class t_new_map_file_info>, class ?%C:\work\game\new_map_dialog.cpp2285926596::t_sort_map_type)
 0x3bd310	C	-	-	class t_counted_ptr<class t_new_map_file_info> * __cdecl std::_Unguarded_partition(class t_counted_ptr<class t_new_map_file_info> *, class t_counted_ptr<class t_new_map_file_info> *, class t_counted_ptr<class t_new_map_file_info>, class ?%C:\work\game\new_map_dialog.cpp2285926596::t_sort_map_type)
 0x3bd590	B	inline	new_map_dialog	??_E?$t_add_2nd_handler_1@PAVt_button@@W4t_sort_order@t_new_map_dialog@@@@W7AEPAXI@Z
-0x3bd5a0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x3bd5b0	A	inline	battlefield	??_E?$t_bound_handler_1@Vt_battlefield@@H@@W7AEPAXI@Z
-0x3bd5c0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x3bd5d0	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x3bd5a0	A	inline	new_map_dialog	??_E?$t_bound_handler_1@Vt_new_map_item@@PAVt_button@@@@W7AEPAXI@Z
+0x3bd5b0	A	inline	new_map_dialog	??_E?$t_bound_handler_1@Vt_new_map_dialog@@H@@W7AEPAXI@Z
+0x3bd5c0	A	inline	new_map_dialog	??_E?$t_bound_handler_1@Vt_new_map_dialog@@PAVt_button@@@@W7AEPAXI@Z
+0x3bd5d0	A	inline	new_map_dialog	??_E?$t_bound_handler_2@Vt_new_map_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x3bd5e0	A	thunk	-	??_G?$t_bound_handler_2@Vt_new_map_dialog@@PAVt_button@@W4t_sort_order@1@@@UAEPAXI@Z$adjustor0x8
 0x3bd5f0	C	init	new_map_options_dialog	g_banners_38$init
 0x3bd610	C	init	new_map_options_dialog	g_banners_38$ctor
@@ -17969,8 +17968,8 @@ rva	tier	kind	unit	name
 0x3c59f0	A	inline	new_map_options_dialog	?_Unguarded_insert@std@@YAXPAUt_player_setup@@U2@Vt_compare_setups@?%C:\work\game\new_map_options_dialog.cpp119397878@@@Z
 0x3c5b90	B	inline	new_map_options_dialog	?_Median@std@@YA?AUt_player_setup@@U2@00Vt_compare_setups@?%C:\work\game\new_map_options_dialog.cpp119397878@@@Z
 0x3c5d60	B	inline	new_map_options_dialog	?_Unguarded_partition@std@@YAPAUt_player_setup@@PAU2@0U2@Vt_compare_setups@?%C:\work\game\new_map_options_dialog.cpp119397878@@@Z
-0x3c5ed0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x3c5ee0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x3c5ed0	A	inline	new_map_options_dialog	??_E?$t_bound_handler_1@Vt_new_map_options_dialog@@PAVt_button@@@@W7AEPAXI@Z
+0x3c5ee0	A	inline	new_map_options_dialog	??_E?$t_bound_handler_2@Vt_new_map_options_dialog@@PAVt_button@@H@@W7AEPAXI@Z
 0x3c5ef0	A	thunk	-	??_G?$t_bound_handler_3@Vt_new_map_options_dialog@@PAVt_button@@HH@@UAEPAXI@Z$adjustor0x8
 0x3c5f00	A	thunk	-	??_G?$t_add_2nd_handler_2@PAVt_button@@HH@@UAEPAXI@Z$adjustor0x8
 0x3c5f10	A	ordinary	null_grail_data_source	?get@t_null_grail_data_source@@SAAAV1@XZ
@@ -18159,9 +18158,9 @@ rva	tier	kind	unit	name
 0x3cbf50	A	inline	options_dialog	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_options_dialog@@P82@AEXPAVt_button@@@Z@Z
 0x3cbfb0	A	inline	options_dialog	?bound_handler@@YA?AV?$t_handler_2@PAVt_scrollbar@@H@@AAVt_options_dialog@@P82@AEXPAVt_scrollbar@@H@Z@Z
 0x3cc010	B	init	options_dialog	options_dialog$tinit
-0x3cc030	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x3cc040	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x3cc050	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x3cc030	A	inline	options_dialog	??_E?$t_bound_handler_1@Vt_options_dialog@@PAVt_button@@@@W7AEPAXI@Z
+0x3cc040	A	inline	options_dialog	??_E?$t_bound_handler_2@Vt_options_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x3cc050	A	inline	options_dialog	??_E?$t_bound_handler_2@Vt_options_dialog@@PAVt_button@@H@@W7AEPAXI@Z
 0x3cc060	B	ordinary	os_file	??0t_os_file@@QAE@XZ
 0x3cc090	B	inline	os_file	??_Gt_os_file@@UAEPAXI@Z
 0x3cc0b0	B	ordinary	os_file	??1t_os_file@@UAE@XZ
@@ -18516,7 +18515,7 @@ rva	tier	kind	unit	name
 0x3dcb20	A	thunk	-	??_Gt_placed_event_trigger@@UAEPAXI@Z$jump
 0x3dcb30	A	thunk	-	?get_shadow_rect@t_placed_event_trigger@@UBE?AUt_screen_rect@@K@Z$jump
 0x3dcb40	A	thunk	-	?get_shadow_rect@t_placed_event_trigger@@UBE?AUt_screen_rect@@XZ$jump
-0x3dcb50	A	thunk	-	?get_compound_object@t_abstract_combat_object@@UBEPAVt_compound_object@@XZ$jump
+0x3dcb50	A	inline	placed_event_trigger	?get_subimage_count@t_placed_event_trigger@@$4PPPPPPPM@A@BEHXZ
 0x3dcb60	A	thunk	-	??_Gt_adv_object_pandoras_box@@UAEPAXI@Z$adjustor0x8
 0x3dcb70	A	thunk	-	??_Gt_adv_object_pandoras_box@@UAEPAXI@Z$jump
 0x3dcb80	B	thunk	-	?is_visible_to@t_adv_object_pandoras_box@@UBE_NH@Z$jump
@@ -18797,7 +18796,7 @@ rva	tier	kind	unit	name
 0x3eabe0	B	inline	puzzle_window	??1?$t_add_2nd_handler_1@PAVt_button@@W4t_obelisk_color@@@@UAE@XZ
 0x3eac50	B	init	puzzle_window	puzzle_window$tinit1
 0x3eac70	B	init	puzzle_window	puzzle_window$tinit2
-0x3eacd0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x3eacd0	A	inline	puzzle_window	??_E?$t_bound_handler_1@Vt_puzzle_window@@PAVt_button@@@@W7AEPAXI@Z
 0x3eace0	B	thunk	-	??_Gt_puzzle_window@@UAEPAXI@Z$adjustor0xc4
 0x3eacf0	A	thunk	-	??_G?$t_bound_handler_2@Vt_puzzle_window@@PAVt_button@@W4t_obelisk_color@@@@UAEPAXI@Z$adjustor0x8
 0x3ead00	A	inline	puzzle_window	??_E?$t_add_2nd_handler_1@PAVt_button@@W4t_obelisk_color@@@@W7AEPAXI@Z
@@ -18824,10 +18823,10 @@ rva	tier	kind	unit	name
 0x3ed050	A	inline	quest_log_window	??R?$t_bound_handler_2@Vt_quest_log_window@@PAVt_button@@H@@UAEXPAVt_button@@H@Z
 0x3ed070	B	init	quest_log_window	quest_log_window$tinit1
 0x3ed090	B	init	quest_log_window	quest_log_window$tinit2
-0x3ed0f0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x3ed0f0	A	inline	quest_log_window	??_E?$t_bound_handler_2@Vt_quest_log_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x3ed100	B	thunk	-	??_Et_quest_log_window@@UAEPAXI@Z$adjustor0xc4
-0x3ed110	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x3ed120	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x3ed110	A	inline	quest_log_window	??_E?$t_bound_handler_2@Vt_quest_log_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x3ed120	A	inline	quest_log_window	??_E?$t_bound_handler_1@Vt_quest_log_window@@PAVt_button@@@@W7AEPAXI@Z
 0x3ed130	C	init	quest_site	quest_site#1$init
 0x3ed150	C	init	quest_site	g_quest_gate_registration$init
 0x3ed170	C	init	quest_site	g_quest_guard_registration$init
@@ -19042,8 +19041,8 @@ rva	tier	kind	unit	name
 0x3f3250	C	init	random_monster	random_monster#1$init
 0x3f3270	C	init	random_monster	k_registration$init
 0x3f3290	C	init	random_monster	k_level_registration$init
-0x3f32b0	B	ordinary	random_monster	?add_random_helpers@@YAXPAVt_army@@_NH@Z
-0x3f3380	B	static	random_monster	?choose_creature@@YA?AW4t_creature_type@@W4t_town_type@@_NHW41@HH@Z
+0x3f32b0	B	ordinary	-	void __cdecl add_random_helpers(class t_army *, bool, int, int)
+0x3f3380	B	static	-	enum t_creature_type __cdecl choose_creature(enum t_town_type, bool, int, enum t_creature_type, int, int, int)
 0x3f3460	B	ordinary	random_monster	??0t_random_monster_base@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x3f35b0	B	inline	random_monster	??_Gt_random_monster_base@@UAEPAXI@Z
 0x3f35f0	B	inline	random_monster	??1t_random_monster_base@@UAE@XZ
@@ -19206,8 +19205,8 @@ rva	tier	kind	unit	name
 0x3fb090	A	inline	recruit_dialog	?bound_handler@@YA?AV?$t_handler_2@PAVt_scrollbar@@H@@AAVt_recruit_dialog@@P82@AEXPAVt_scrollbar@@H@Z@Z
 0x3fb0f0	B	init	recruit_dialog	recruit_dialog$tinit
 0x3fb110	B	thunk	-	??_Gt_recruit_dialog@@UAEPAXI@Z$adjustor0xc8
-0x3fb120	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x3fb130	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x3fb120	A	inline	recruit_dialog	??_E?$t_bound_handler_2@Vt_recruit_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x3fb130	A	inline	recruit_dialog	??_E?$t_bound_handler_1@Vt_recruit_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x3fb140	C	init	replay_mover	replay_mover#1$init
 0x3fb160	B	ordinary	replay_mover	??0t_replay_mover@@QAE@PAVt_adventure_map_window@@PAVt_army@@ABVt_adventure_path@@_N@Z
 0x3fb410	B	inline	replay_mover	??_Gt_replay_mover@@UAEPAXI@Z
@@ -19264,7 +19263,7 @@ rva	tier	kind	unit	name
 0x3ff070	B	ordinary	resource_dir	?add_resource_folder@@YAXPBD@Z
 0x3ff6f0	B	inline	resource_dir	?get_length@t_resource_dir_entry@@QBEHXZ
 0x3ff700	B	inline	resource_dir	??At_resource_file_dir@@QAEAAUt_resource_dir_entry@@H@Z
-0x3ff720	B	static	resource_dir	?add_alias@@YAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+0x3ff720	B	static	-	void __cdecl add_alias(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct t_resource_directory &)
 0x3ff910	A	ordinary	resource_dir	?add_resource_file@@YA_NPBD@Z
 0x3ff930	C	-	-	bool __cdecl add_resource_file(char const *, struct t_resource_directory &)
 0x3fff60	A	ordinary	resource_dir	?find_resource@@YAPBUt_resource_entry@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
@@ -19518,12 +19517,12 @@ rva	tier	kind	unit	name
 0x40d1c0	B	init	sanctuary	sanctuary$tinit1
 0x40d1e0	B	init	sanctuary	sanctuary$tinit2
 0x40d240	B	thunk	-	??_Gt_dialog_sanctuary@?%C:\work\game\sanctuary.cpp190720989@@UAEPAXI@Z$adjustor0xc4
-0x40d250	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x40d250	A	inline	sanctuary	??_E?$t_bound_handler_2@Vt_dialog_sanctuary@?%C:\work\game\sanctuary.cpp190720989@@PAVt_button@@H@@W7AEPAXI@Z
 0x40d260	A	thunk	-	??_Gt_sanctuary@@UAEPAXI@Z$adjustor0x8
 0x40d270	A	thunk	-	??_Gt_sanctuary@@UAEPAXI@Z$adjustor0x54
 0x40d280	A	thunk	-	??_Gt_sanctuary@@UAEPAXI@Z$jump
 0x40d290	B	thunk	-	?get_player_color@t_owned_adv_object@@UBE?AW4t_player_color@@XZ$jump
-0x40d2a0	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$adjustor0x10
+0x40d2a0	A	inline	sanctuary	?get_creature_array@t_creature_array@@WBA@AEPAV1@XZ
 0x40d2b0	B	thunk	-	?get_owner_number@t_owned_adv_object@@UBEHXZ$jump
 0x40d2c0	A	inline	sanctuary	??_Et_sea_sanctuary@@W7AEPAXI@Z
 0x40d2d0	A	inline	sanctuary	??_Et_sea_sanctuary@@WFE@AEPAXI@Z
@@ -19571,7 +19570,7 @@ rva	tier	kind	unit	name
 0x40f0c0	A	ordinary	scale_bitmap	?scale_bitmap_layer@@YAPAVt_bitmap_layer@@ABVt_bitmap_layer_24@@N@Z
 0x40f8b0	B	static	scale_bitmap	?draw_scan_line@@YAXABVt_bitmap_layer_24@@HPAUt_int_pixel@?%C:\work\game\scale_bitmap.cpp1096131748@@HH@Z
 0x40fb10	B	static	scale_bitmap	?convert_line@@YAXPBUt_int_pixel@?%C:\work\game\scale_bitmap.cpp1096131748@@PAGPAEHHH@Z
-0x40fee0	B	inline	scale_bitmap	?convert_pixel@@YAGPBUt_int_pixel@?%C:\work\game\scale_bitmap.cpp1096131748@@@Z
+0x40fee0	A	inline	battlefield_window	?convert_to_16_bit@@YAGABUt_pixel_24@@@Z
 0x40ff30	A	ordinary	scale_bitmap	?scale_group@@YAXABVt_bitmap_group_24@@AAVt_bitmap_group@@N@Z
 0x410080	B	inline	adjusted_animation_cache	?push_back@t_bitmap_group@@QAEXPAVt_bitmap_layer@@@Z
 0x410130	B	inline	scale_bitmap	?clear@?$vector@Ut_bitmap_row@@V?$allocator@Ut_bitmap_row@@@std@@@std@@QAEXXZ
@@ -19661,7 +19660,7 @@ rva	tier	kind	unit	name
 0x4191e0	A	inline	scenario_info_window	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_scenario_info_window@@P82@AEXPAVt_button@@@Z@Z
 0x419240	B	init	scenario_info_window	scenario_info_window$tinit1
 0x419260	B	init	scenario_info_window	scenario_info_window$tinit2
-0x4192c0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x4192c0	A	inline	scenario_info_window	??_E?$t_bound_handler_1@Vt_scenario_info_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4192d0	B	thunk	-	??_Gt_scenario_info_window@@UAEPAXI@Z$adjustor0xc4
 0x4192e0	C	init	school_of_magic	school_of_magic#1$init
 0x419300	C	init	school_of_magic	k_registration$init
@@ -19784,7 +19783,7 @@ rva	tier	kind	unit	name
 0x41ea20	A	inline	script_adjust_hero_attribute	??1?$t_script_action@$08@@UAE@XZ
 0x41ea30	B	inline	script_adjust_hero_attribute	??0?$t_script_action_factory@$0BP@@@QAE@XZ
 0x41ea50	B	inline	script_adjust_hero_attribute	?create@?$t_script_action_factory@$0BP@@@UBE?AV?$t_counted_ptr@Vt_abstract_script_action@@@@XZ
-0x41eab0	B	inline	script_adjust_hero_attribute	?clone@?$t_script_action_base@$0BP@Vt_script_hero_increase_attack@@@@UBE?AV?$t_counted_ptr@Vt_abstract_script_action@@@@XZ
+0x41eab0	B	inline	-	virtual class t_counted_ptr<class t_abstract_script_action> __thiscall t_script_action_base<31, class t_script_hero_increase_defense>::clone(void) const
 0x41eb20	B	inline	script_adjust_hero_attribute	??0?$t_script_action_factory@$0CA@@@QAE@XZ
 0x41eb40	B	inline	script_adjust_hero_attribute	?create@?$t_script_action_factory@$0CA@@@UBE?AV?$t_counted_ptr@Vt_abstract_script_action@@@@XZ
 0x41eba0	B	inline	script_adjust_hero_attribute	?clone@?$t_script_action_base@$0CA@Vt_script_hero_increase_max_spell_points@@@@UBE?AV?$t_counted_ptr@Vt_abstract_script_action@@@@XZ
@@ -20154,8 +20153,8 @@ rva	tier	kind	unit	name
 0x42aea0	A	ordinary	script_give_skill	?evaluate@t_script_can_give_skill@@UBE_NABUt_expression_context_hero@@@Z
 0x42aee0	A	ordinary	script_give_skill	?evaluate@t_script_can_give_skill@@UBE_NABUt_expression_context_town@@@Z
 0x42af20	A	ordinary	script_give_skill	?evaluate@t_script_can_give_skill@@UBE_NABUt_expression_context_army@@@Z
-0x42af60	B	ordinary	script_give_skill	?read_from_map@t_script_give_skill@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
-0x42b050	B	ordinary	script_give_skill	?read@t_script_give_skill@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
+0x42af60	A	ordinary	script_give_skill	?read_from_map@t_script_can_give_skill@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
+0x42b050	A	ordinary	script_give_skill	?read@t_script_can_give_skill@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
 0x42b130	B	ordinary	script_give_skill	?write@t_script_can_give_skill@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x42b230	B	ordinary	script_give_skill	?read_from_map@t_script_increase_skill@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
 0x42b310	B	ordinary	script_give_skill	?read@t_script_increase_skill@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
@@ -20751,7 +20750,7 @@ rva	tier	kind	unit	name
 0x43c900	A	inline	scrollbar	??1?$t_abstract_resource_cache_data@Vt_scrollbar_bitmaps@@@@UAE@XZ
 0x43c9e0	B	inline	scrollbar	??0?$t_abstract_resource_cache_data@Vt_scrollbar_bitmaps@@@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x43ca60	B	thunk	-	??_Gt_scrollbar@@UAEPAXI@Z$adjustor0xc4
-0x43ca70	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x43ca70	A	inline	scrollbar	??_E?$t_bound_handler_1@Vt_scrollbar@@PAVt_button@@@@W7AEPAXI@Z
 0x43ca80	A	inline	scrollbar	??_E?$t_abstract_resource_cache_data@Vt_scrollbar_bitmaps@@@@WBA@AEPAXI@Z
 0x43ca90	A	inline	scrollbar	??_E?$t_conversion_cache_data@Vt_bitmap_group_24@@Vt_scrollbar_bitmaps@@@@WBA@AEPAXI@Z
 0x43caa0	B	ordinary	scrollbar_bitmaps	??0t_scrollbar_bitmaps@@QAE@ABVt_bitmap_group_24@@@Z
@@ -20806,9 +20805,9 @@ rva	tier	kind	unit	name
 0x440cf0	B	init	seminary_window	seminary_window$tinit1
 0x440d10	B	init	seminary_window	seminary_window$tinit2
 0x440d70	B	thunk	-	??_Gt_seminary_window@@UAEPAXI@Z$adjustor0xc4
-0x440d80	A	inline	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
-0x440d90	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x440da0	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x440d80	A	inline	seminary_window	??_E?$t_bound_handler_2@Vt_seminary_window@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x440d90	A	inline	seminary_window	??_E?$t_bound_handler_1@Vt_seminary_window@@PAVt_button@@@@W7AEPAXI@Z
+0x440da0	A	inline	seminary_window	??_E?$t_bound_handler_2@Vt_seminary_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x440db0	B	ordinary	sequence_loader	??1t_sequence_loader@@UAE@XZ
 0x440ec0	B	ordinary	sequence_loader	?add@t_sequence_loader@@QAEXABV?$t_abstract_cache@Vt_actor_sequence@@@@@Z
 0x440f90	B	ordinary	sequence_loader	?clear@t_sequence_loader@@QAEXXZ
@@ -20827,7 +20826,7 @@ rva	tier	kind	unit	name
 0x4417e0	B	ordinary	shared_file	?seekoff@t_shared_file_buffer@@MAE?AV?$fpos@H@std@@JW4seekdir@ios_base@3@H@Z
 0x441880	B	ordinary	shared_file	?seekpos@t_shared_file_buffer@@MAE?AV?$fpos@H@std@@V23@H@Z
 0x441960	B	ordinary	shared_file	?underflow@t_shared_file_buffer@@MAEHXZ
-0x441a00	B	inline	metatile_map	??1?$t_owned_array@Ut_point@t_tile_info@t_metatile_map@@@@QAE@XZ
+0x441a00	A	inline	shared_file	??1?$t_owned_ptr@D@@QAE@XZ
 0x441a10	B	init	shared_file	shared_file$tinit
 0x441a30	C	init	shroud_removers	shroud_removers#1$init
 0x441a50	C	init	shroud_removers	shroud_removers#2$init
@@ -20856,7 +20855,7 @@ rva	tier	kind	unit	name
 0x442260	B	ordinary	shroud_removers	??0t_cartographer@@QAE@ABVt_stationary_adventure_object@@@Z
 0x442320	B	inline	shroud_removers	??_Gt_cartographer@@UAEPAXI@Z
 0x442350	B	inline	shroud_removers	??1t_cartographer@@UAE@XZ
-0x4423b0	B	ordinary	shroud_removers	?activate_trigger@t_tower@@UAEXPAVt_army@@ABUt_adv_map_point@@W4t_direction@@PAVt_adventure_frame@@@Z
+0x4423b0	A	ordinary	shroud_removers	?activate_trigger@t_cartographer@@UAEXPAVt_army@@ABUt_adv_map_point@@W4t_direction@@PAVt_adventure_frame@@@Z
 0x442450	B	ordinary	shroud_removers	?do_logic@t_cartographer@@UAEXPAVt_army@@ABUt_adv_map_point@@W4t_direction@@PAVt_adventure_frame@@@Z
 0x4425e0	B	ordinary	shroud_removers	?show_dialog@t_cartographer@@UAEX_NABUt_adv_map_point@@@Z
 0x442990	B	ordinary	shroud_removers	??0t_magi_hut@@QAE@ABVt_stationary_adventure_object@@@Z
@@ -20921,7 +20920,7 @@ rva	tier	kind	unit	name
 0x4453c0	C	init	simulated_combat	simulated_combat#4$init
 0x4453e0	C	init	simulated_combat	simulated_combat#5$init
 0x4453f0	C	init	simulated_combat	simulated_combat#6$init
-0x445410	B	ordinary	simulated_combat	??0t_simulated_combat_creature@@QAE@PAVt_creature_stack@@H_NNABVt_abstract_grail_data_source@@PBVt_player@@@Z
+0x445410	B	ordinary	-	__thiscall t_simulated_combat_creature::t_simulated_combat_creature(class t_creature_stack *, int, bool, double, class t_abstract_grail_data_source const &, int)
 0x445580	B	inline	simulated_combat	??_Gt_simulated_combat_creature@@UAEPAXI@Z
 0x4455b0	B	inline	simulated_combat	??1t_simulated_combat_creature@@UAE@XZ
 0x4456b0	B	ordinary	simulated_combat	??0t_simulated_combat_creature@@QAE@ABVt_combat_creature@@@Z
@@ -20935,7 +20934,7 @@ rva	tier	kind	unit	name
 0x445f40	B	ordinary	simulated_combat	?set_spell@t_simulated_combat_creature@@QAEXW4t_spell@@HW4t_spell_source@@@Z
 0x446000	A	ordinary	simulated_combat	?set_spell@t_simulated_combat_creature@@UAEXW4t_spell@@ABVt_combat_action_message@@HW4t_spell_source@@@Z
 0x4462f0	B	ordinary	-	__thiscall t_simulated_combat::t_simulated_combat(t_creature_array &, t_player *, int, t_creature_array &, t_player *, int, t_adventure_map &, t_adv_map_point const &, t_town *, t_combat_town_info const &)
-0x446640	B	static	simulated_combat	?add_creatures@@YAXAAVt_creature_array@@AAVt_simulated_combat_creature_list@@_NNABVt_abstract_grail_data_source@@PBVt_player@@@Z
+0x446640	B	static	-	void __cdecl add_creatures(class t_creature_array &, class t_simulated_combat_creature_list &, bool, double, class t_abstract_grail_data_source const &, int)
 0x4467f0	B	inline	adventure_map	??1t_town_list@t_adventure_map@@QAE@XZ
 0x446850	B	ordinary	-	__thiscall t_simulated_combat::t_simulated_combat(t_creature_array **, t_player **, t_town *, t_adv_map_point const &, bool, t_abstract_grail_data_source const &, int, t_abstract_grail_data_source const &, int, t_combat_town_info const &)
 0x446af0	B	ordinary	simulated_combat	??1t_simulated_combat@@QAE@XZ
@@ -21028,7 +21027,7 @@ rva	tier	kind	unit	name
 0x44d4d0	B	init	skeleton_transformer_window	skeleton_transformer_window$tinit1
 0x44d4f0	B	init	skeleton_transformer_window	skeleton_transformer_window$tinit2
 0x44d550	B	thunk	-	??_Gt_skeleton_transformer_window@@UAEPAXI@Z$adjustor0xc4
-0x44d560	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x44d560	A	inline	skeleton_transformer_window	??_E?$t_bound_handler_1@Vt_skeleton_transformer_window@@PAVt_button@@@@W7AEPAXI@Z
 0x44d570	C	-	-	bool __cdecl read(std::streambuf &, t_skill &)
 0x44d5f0	C	-	-	bool __cdecl write(std::streambuf &, t_skill const &)
 0x44d670	C	init	-	skeleton_transformer_window$tinit
@@ -21064,8 +21063,8 @@ rva	tier	kind	unit	name
 0x451880	A	inline	skill_choice_dialog	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_skill_choice_dialog@@P82@AEXPAVt_button@@@Z@Z
 0x4518e0	B	init	skill_choice_dialog	skill_choice_dialog$tinit
 0x451900	C	init	-	xcu2968$tinit
-0x451960	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
-0x451970	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x451960	A	inline	skill_choice_dialog	??_E?$t_bound_handler_2@Vt_skill_choice_dialog@@PAVt_button@@H@@W7AEPAXI@Z
+0x451970	A	inline	skill_choice_dialog	??_E?$t_bound_handler_1@Vt_skill_choice_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x451980	B	ordinary	skill_icon	??0t_skill_icon@@QAE@ABUt_screen_rect@@PAVt_window@@@Z
 0x451a90	B	inline	skill_icon	??_Et_skill_icon@@UAEPAXI@Z
 0x451ab0	B	inline	skill_icon	??1t_skill_icon@@UAE@XZ
@@ -21116,7 +21115,7 @@ rva	tier	kind	unit	name
 0x4564e0	B	inline	skill_properties	??1?$vector@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@V?$allocator@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@@std@@@std@@QAE@XZ
 0x456520	B	inline	skill_properties	?insert@?$vector@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@V?$allocator@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@@std@@@std@@QAEPAUt_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@PAU34@ABU34@@Z
 0x4566b0	B	inline	skill_properties	?_Destroy@?$vector@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@V?$allocator@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@@std@@@std@@IAEXPAUt_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@0@Z
-0x4566e0	B	inline	default_heroes	?size@?$vector@Ut_hero_biography@?%C:\work\game\default_heroes.cpp148814803@@V?$allocator@Ut_hero_biography@?%C:\work\game\default_heroes.cpp148814803@@@std@@@std@@QBEIXZ
+0x4566e0	A	inline	skill_properties	?size@?$vector@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@V?$allocator@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@@std@@@std@@QBEIXZ
 0x456700	B	inline	skill_properties	?_Ucopy@?$vector@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@V?$allocator@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@@std@@@std@@IAEPAUt_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@PBU34@0PAU34@@Z
 0x456740	B	inline	skill_properties	?_Ufill@?$vector@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@V?$allocator@Ut_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@@std@@@std@@IAEXPAUt_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@IABU34@@Z
 0x456770	B	inline	skill_properties	??A?$t_enum_map@W4t_skill_type@@@@QBE?AW4t_skill_type@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
@@ -21463,7 +21462,7 @@ rva	tier	kind	unit	name
 0x467ca0	A	inline	spell_sparks	?bound_handler@@YA?AV?$t_handler_1@AAVt_combat_creature@@@@AAVt_spell_sparks@@P82@AEXAAVt_combat_creature@@@Z@Z
 0x467d00	B	init	spell_sparks	spell_sparks$tinit
 0x467d20	B	inline	spell_sparks	??_Et_sparks_damage@?%C:\work\game\spell_sparks.cpp280399481@@W7AEPAXI@Z
-0x467d30	A	inline	battlefield	??_E?$t_bound_handler_1@Vt_combat_spell@@AAVt_combat_creature@@@@W7AEPAXI@Z
+0x467d30	A	inline	spell_sparks	??_E?$t_bound_handler_1@Vt_spell_sparks@@AAVt_combat_creature@@@@W7AEPAXI@Z
 0x467d40	C	init	spellbook_window	spellbook_window#1$init
 0x467d60	C	init	spellbook_window	spellbook_window#1$dtor
 0x467d70	C	init	spellbook_window	spellbook_window#2$init
@@ -21590,11 +21589,11 @@ rva	tier	kind	unit	name
 0x472bb0	B	inline	spellbook_window	?_Unguarded_partition@std@@YAPAUt_spellbook_window_data@@PAU2@0U2@Vt_sort_spells@?%C:\work\game\spellbook_window.cpp3053824401@@@Z
 0x472c50	A	inline	spellbook_window	??_E?$t_add_2nd_handler_1@PAVt_button@@PBUt_spellbook_window_data@@@@W7AEPAXI@Z
 0x472c60	B	thunk	-	??_Et_spellbook_window@@UAEPAXI@Z$adjustor0xc4
-0x472c70	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x472c80	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x472c70	A	inline	spellbook_window	??_E?$t_bound_handler_1@Vt_spellbook_window@@PAVt_button@@@@W7AEPAXI@Z
+0x472c80	A	inline	spellbook_window	??_E?$t_bound_handler_2@Vt_spellbook_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x472c90	A	thunk	-	??_G?$t_bound_handler_2@Vt_spellbook_window@@PAVt_button@@W4t_town_type@@@@UAEPAXI@Z$adjustor0x8
 0x472ca0	A	inline	spellbook_window	??_E?$t_bound_handler_2@Vt_spellbook_window@@PAVt_button@@PBUt_spellbook_window_data@@@@W7AEPAXI@Z
-0x472cb0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x472cb0	A	inline	spellbook_window	??_E?$t_bound_handler_1@Vt_spellbook_detail_window@@PAVt_button@@@@W7AEPAXI@Z
 0x472cc0	A	thunk	-	??_G?$t_add_2nd_handler_1@PAVt_button@@W4t_town_type@@@@UAEPAXI@Z$adjustor0x8
 0x472cd0	C	init	split_creatures_dialog	split_creatures_dialog#1$init
 0x472cf0	C	init	split_creatures_dialog	split_creatures_dialog#1$ctor
@@ -21602,7 +21601,7 @@ rva	tier	kind	unit	name
 0x472de0	C	init	-	$init
 0x472e00	C	init	-	$ctor
 0x472ee0	C	init	-	$dtor
-0x472ef0	B	ordinary	split_creatures_dialog	??0t_split_creatures_dialog@@QAE@W4t_creature_type@@HHPAVt_window@@HH@Z
+0x472ef0	B	ordinary	-	__thiscall t_split_creatures_dialog::t_split_creatures_dialog(enum t_creature_type, int, int, class t_adventure_frame *, int, int)
 0x473d40	B	inline	split_creatures_dialog	??_Et_split_creatures_dialog@@UAEPAXI@Z
 0x473d60	B	inline	split_creatures_dialog	??1t_split_creatures_dialog@@UAE@XZ
 0x473eb0	B	ordinary	split_creatures_dialog	?add_text@t_split_creatures_dialog@@IAEPAVt_text_window@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
@@ -21611,7 +21610,7 @@ rva	tier	kind	unit	name
 0x4741f0	A	inline	split_creatures_dialog	?bound_handler@@YA?AV?$t_handler_2@PAVt_scrollbar@@H@@AAVt_split_creatures_dialog@@P82@AEXPAVt_scrollbar@@H@Z@Z
 0x474250	B	init	split_creatures_dialog	split_creatures_dialog$tinit
 0x474270	B	thunk	-	??_Et_split_creatures_dialog@@UAEPAXI@Z$adjustor0xf8
-0x474280	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x474280	A	inline	split_creatures_dialog	??_E?$t_bound_handler_2@Vt_split_creatures_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x474290	B	ordinary	standard_c_file	??0t_standard_c_file@@QAE@XZ
 0x4742c0	B	inline	standard_c_file	??_Gt_standard_c_file@@UAEPAXI@Z
 0x4742e0	B	ordinary	standard_c_file	??1t_standard_c_file@@UAE@XZ
@@ -21834,8 +21833,8 @@ rva	tier	kind	unit	name
 0x47b7b0	A	inline	summon_obstacle	?bound_handler@@YA?AVt_handler@@AAVt_summon_smoke@?%C:\work\game\summon_obstacle.cpp2839725687@@P823@AEXXZ@Z
 0x47b810	B	inline	summon_obstacle	??R?$t_bound_handler_2@Vt_summon_smoke@?%C:\work\game\summon_obstacle.cpp2839725687@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@@UAEXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@Z
 0x47b890	C	init	summon_obstacle	summon_obstacle$tinit
-0x47b8b0	B	inline	battlefield	??_E?$t_bound_handler@Vt_battlefield@@@@W7AEPAXI@Z
-0x47b8c0	B	thunk	-	??_G?$t_handler_base_2@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@@UAEPAXI@Z$adjustor0x8
+0x47b8b0	A	inline	summon_obstacle	??_E?$t_bound_handler@Vt_summon_smoke@?%C:\work\game\summon_obstacle.cpp2839725687@@@@W7AEPAXI@Z
+0x47b8c0	A	inline	summon_obstacle	??_E?$t_bound_handler_2@Vt_summon_smoke@?%C:\work\game\summon_obstacle.cpp2839725687@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@@W7AEPAXI@Z
 0x47b8d0	C	init	summoning_spell	summoning_spell#1$init
 0x47b8f0	C	init	summoning_spell	summoning_spell#2$init
 0x47b910	C	init	summoning_spell	summoning_spell#3$init
@@ -21920,7 +21919,7 @@ rva	tier	kind	unit	name
 0x47f580	A	inline	teleport_spell	?bound_handler@@YA?AVt_handler@@AAVt_teleport_spell@@P82@AEXXZ@Z
 0x47f5e0	A	inline	teleport_spell	??R?$t_bound_handler@Vt_teleport_spell@@@@UAEXXZ
 0x47f5f0	C	init	teleport_spell	teleport_spell$tinit
-0x47f610	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x47f610	A	inline	teleport_spell	??_E?$t_bound_handler@Vt_teleport_spell@@@@W7AEPAXI@Z
 0x47f620	C	init	terrain	terrain#1$init
 0x47f640	C	init	terrain	terrain#1$ctor
 0x47f720	C	init	terrain	terrain#1$dtor
@@ -22207,8 +22206,8 @@ rva	tier	kind	unit	name
 0x487410	A	inline	text_window	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_text_window@@P82@AEXPAVt_button@@@Z@Z
 0x487470	B	init	text_window	text_window$tinit
 0x487490	B	inline	text_window	??_Et_scrolling_text_window@@WBCA@AEPAXI@Z
-0x4874a0	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x4874b0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x4874a0	A	inline	text_window	??_E?$t_bound_handler_2@Vt_text_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x4874b0	A	inline	text_window	??_E?$t_bound_handler_1@Vt_text_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4874c0	C	init	thieves_guild_window	thieves_guild_window#1$init
 0x4874e0	C	init	thieves_guild_window	k_thieves_guild_bitmaps$init
 0x487500	C	init	thieves_guild_window	k_thieves_guild_bitmaps$ctor
@@ -22240,7 +22239,7 @@ rva	tier	kind	unit	name
 0x48ac80	A	inline	thieves_guild_window	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_thieves_guild_window@@P82@AEXPAVt_button@@@Z@Z
 0x48ace0	B	init	thieves_guild_window	thieves_guild_window$tinit1
 0x48ad00	B	init	thieves_guild_window	thieves_guild_window$tinit2
-0x48ad60	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x48ad60	A	inline	thieves_guild_window	??_E?$t_bound_handler_1@Vt_thieves_guild_window@@PAVt_button@@@@W7AEPAXI@Z
 0x48ad70	B	thunk	-	??_Et_thieves_guild_window@@UAEPAXI@Z$adjustor0xc4
 0x48ad80	A	ordinary	thread	?thread_function@@YGKPAX@Z
 0x48ad90	B	ordinary	thread	??0t_thread@@QAE@XZ
@@ -22618,7 +22617,7 @@ rva	tier	kind	unit	name
 0x4a3150	B	thunk	-	?get_adventure_frame@t_adventure_object@@UBEPAVt_adventure_frame@@XZ$jump
 0x4a3160	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$jump
 0x4a3170	B	thunk	-	?get_castle_level@t_abstract_town@@UBE?AW4t_town_image_level@@XZ$jump
-0x4a3180	B	thunk	-	?get_adventure_object@t_adventure_object@@UAEPAV1@XZ$adjustor0x108
+0x4a3180	A	inline	town	?get_creature_array@t_creature_array@@WBAI@AEPAV1@XZ
 0x4a3190	B	thunk	-	?get_map@t_adventure_object@@UBEPAVt_adventure_map@@XZ$jump
 0x4a31a0	B	thunk	-	?get_owner_number@t_owned_adv_object@@UBEHXZ$jump
 0x4a31b0	A	thunk	-	?get_position@t_adventure_object@@UBE?AUt_adv_map_point@@XZ$jump
@@ -22683,8 +22682,8 @@ rva	tier	kind	unit	name
 0x4a63b0	B	init	town_list_window	town_list_window$tinit1
 0x4a63d0	B	init	town_list_window	town_list_window$tinit2
 0x4a6430	B	thunk	-	??_Gt_town_list_window@@UAEPAXI@Z$adjustor0xc4
-0x4a6440	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
-0x4a6450	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x4a6440	A	inline	town_list_window	??_E?$t_bound_handler_2@Vt_town_list_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x4a6450	A	inline	town_list_window	??_E?$t_bound_handler_2@Vt_town_list_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4a6460	C	init	town_prison_window	town_prison_window#1$init
 0x4a6480	C	init	town_prison_window	k_text_class_level$init
 0x4a64a0	C	init	town_prison_window	k_text_class_level$ctor
@@ -22719,7 +22718,7 @@ rva	tier	kind	unit	name
 0x4a8e30	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4a8e40	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4a8e50	B	thunk	-	??_Et_town_prison_window@@UAEPAXI@Z$adjustor0xc4
-0x4a8e60	A	thunk	-	??_G?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z$adjustor0x8
+0x4a8e60	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x4a8e70	B	ordinary	town_properties	?get_alignment_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z
 0x4a9290	A	init	town_properties	_$E17
 0x4a92b0	A	ordinary	town_properties	?get_town_thumbnail@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@W4t_town_type@@H@Z
@@ -23131,13 +23130,13 @@ rva	tier	kind	unit	name
 0x4c1650	B	thunk	-	??_Et_town_window@@UAEPAXI@Z$adjustor0xc8
 0x4c1660	A	inline	town_window	??_E?$t_add_handler@PAVt_button@@@@W7AEPAXI@Z
 0x4c1670	A	inline	town_window	??_Et_layout_cache_data@?%C:\work\game\town_window.cpp204632565@@WBA@AEPAXI@Z
-0x4c1680	A	inline	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x4c1680	A	inline	town_window	??_E?$t_bound_handler_2@Vt_creature_detail_display@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0x4c1690	A	thunk	-	??_G?$t_bound_handler_2@Vt_town_window@@PAVt_button@@W4t_town_building@@@@UAEPAXI@Z$adjustor0x8
-0x4c16a0	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
-0x4c16b0	A	thunk	-	??_G?$t_bound_handler_3@Vt_adjacent_point_pusher@?%C:\work\game\adventure_path_finder.cpp3256320800@@ABUt_adv_map_point@@ABU3@AA_N@@UAEPAXI@Z$adjustor0x8
-0x4c16c0	A	thunk	-	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z$adjustor0x8
+0x4c16a0	A	inline	town_window	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_button@@@@W7AEPAXI@Z
+0x4c16b0	A	inline	town_window	??_E?$t_bound_handler_3@Vt_visiting_army_selector@?%C:\work\game\town_window.cpp204632565@@ABUt_adv_map_point@@ABU3@AA_N@@W7AEPAXI@Z
+0x4c16c0	A	inline	town_window	??_E?$t_bound_handler@Vt_town_window@@@@W7AEPAXI@Z
 0x4c16d0	A	inline	town_window	??_E?$t_add_2nd_handler_1@PAVt_button@@W4t_town_building@@@@W7AEPAXI@Z
-0x4c16e0	A	inline	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x4c16e0	A	inline	town_window	??_E?$t_bound_handler_2@Vt_town_window@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0x4c16f0	A	inline	town_window	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_town@@@@W7AEPAXI@Z
 0x4c1700	A	inline	town_window	??_E?$t_bound_handler_2@Vt_town_window@@PAVt_button@@W4t_creature_type@@@@W7AEPAXI@Z
 0x4c1710	C	init	transition_calculator	transition_calculator#1$init
@@ -23239,9 +23238,9 @@ rva	tier	kind	unit	name
 0x4c6530	B	inline	transitions	??1?$t_cached_ptr@Vt_transition_set_array@@@@QAE@XZ
 0x4c65b0	B	inline	transitions	??_E?$t_abstract_cache@Vt_transition_set_array@@@@UAEPAXI@Z
 0x4c65d0	B	inline	transitions	??1?$t_abstract_cache_data@Vt_transition_set_array@@@@UAE@XZ
-0x4c6620	B	inline	combat_obstacle_placer	?do_get@?$t_abstract_resource_cache_data@Vt_combat_header_table@@@@MAEPAVt_combat_header_table@@PAVt_progress_handler@@@Z
+0x4c6620	A	inline	transitions	?do_get@?$t_abstract_resource_cache_data@Vt_transition_set_array@@@@MAEPAVt_transition_set_array@@PAVt_progress_handler@@@Z
 0x4c6650	B	inline	transitions	?release_memory@?$t_abstract_resource_cache_data@Vt_transition_set_array@@@@MAEXXZ
-0x4c6680	B	inline	combat_obstacle_placer	?read@?$t_abstract_resource_cache_data@Vt_combat_header_table@@@@MAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z
+0x4c6680	A	inline	transitions	?read@?$t_abstract_resource_cache_data@Vt_transition_set_array@@@@MAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z
 0x4c66b0	B	inline	transitions	?get_prefix@?$t_ptr_cache_data@Vt_transition_set_array@@@@EBEPBDXZ
 0x4c66c0	B	inline	transitions	?do_read@?$t_ptr_cache_data@Vt_transition_set_array@@@@EAEPAVt_transition_set_array@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z
 0x4c6790	B	init	transitions	transitions$tinit1
@@ -23286,7 +23285,7 @@ rva	tier	kind	unit	name
 0x4c8cb0	A	ordinary	treasure_chest_window	?gold_change@t_treasure_chest_window@@IAEXPAVt_button@@@Z
 0x4c8ce0	A	inline	treasure_chest_window	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_treasure_chest_window@@P82@AEXPAVt_button@@@Z@Z
 0x4c8d40	B	init	treasure_chest_window	treasure_chest_window$tinit
-0x4c8d60	A	inline	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
+0x4c8d60	A	inline	treasure_chest_window	??_E?$t_bound_handler_1@Vt_treasure_chest_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4c8d70	B	ordinary	triggerable_event	?read@t_triggerable_event@@IAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
 0x4c8db0	B	ordinary	triggerable_event	?read_from_map@t_triggerable_event@@IAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
 0x4c8df0	B	ordinary	triggerable_event	?write@t_triggerable_event@@IBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
@@ -23339,7 +23338,7 @@ rva	tier	kind	unit	name
 0x4cae90	A	static	war_institute	?show_upgraded_hero_skill@@YAXPAVt_hero@@Ut_skill@@PAVt_basic_dialog@@@Z
 0x4cb2c0	B	ordinary	war_institute	?right_click@t_war_institute@@UAEXABUt_mouse_event@@PAVt_adventure_frame@@@Z
 0x4cb4f0	B	ordinary	war_institute	?get_upgradable_skills@t_war_institute@@IBE?AV?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@PAVt_hero@@@Z
-0x4cb6f0	B	ordinary	war_institute	?select_heroes_dialog@t_war_institute@@MAE?AV?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@ABV23@0PAVt_window@@PAVt_army@@@Z
+0x4cb6f0	B	ordinary	-	virtual class std::vector<class t_hero *, class std::allocator<class t_hero *>> __thiscall t_war_institute::select_heroes_dialog(class std::vector<class t_hero *, class std::allocator<class t_hero *>> const &, class std::vector<class t_hero *, class std::allocator<class t_hero *>> const &, class t_adventure_frame *, class t_army *)
 0x4cb7d0	B	ordinary	war_institute	?read@t_war_institute@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z
 0x4cb860	B	ordinary	war_institute	?read_from_map@t_war_institute@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z
 0x4cb8e0	B	ordinary	war_institute	?write@t_war_institute@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
@@ -23370,7 +23369,7 @@ rva	tier	kind	unit	name
 0x4ccca0	B	ordinary	weekly_generator	?set_owner@t_weekly_generator@@UAEXH@Z
 0x4cccb0	B	ordinary	weekly_generator	?read@t_weekly_generator@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z
 0x4ccd20	B	ordinary	weekly_generator	?write@t_weekly_generator@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
-0x4ccd70	B	ordinary	weekly_generator	?read_from_map@t_random_weekly_generator@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z
+0x4ccd70	A	ordinary	weekly_generator	?read_from_map@t_weekly_generator@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z
 0x4ccde0	B	ordinary	weekly_generator	?ai_value@t_weekly_generator@@UBEMABVt_adventure_ai@@ABVt_creature_array@@H@Z
 0x4cce50	B	ordinary	weekly_generator	??0t_random_weekly_generator@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x4ccfc0	B	inline	weekly_generator	??_Gt_random_weekly_generator@@UAEPAXI@Z
@@ -23392,7 +23391,7 @@ rva	tier	kind	unit	name
 0x4ce5f0	B	ordinary	window_background	?open_around@t_window_background@@QAEXABUt_screen_rect@@@Z
 0x4ce6d0	A	inline	window_background	?bound_handler@@YA?AV?$t_handler_2@PAVt_button@@H@@AAVt_window_background@@P82@AEXPAVt_button@@H@Z@Z
 0x4ce730	B	init	window_background	window_background$tinit
-0x4ce750	A	inline	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x4ce750	A	inline	window_background	??_E?$t_bound_handler_2@Vt_window_background@@PAVt_button@@H@@W7AEPAXI@Z
 0x4ce760	B	ordinary	window_clip_list	??0t_window_clip_list@@QAE@XZ
 0x4ce7a0	B	ordinary	window_clip_list	?clear@t_window_clip_list@@QAEXXZ
 0x4ce800	B	ordinary	window_clip_list	?update_extent@t_window_clip_list@@IAEXXZ

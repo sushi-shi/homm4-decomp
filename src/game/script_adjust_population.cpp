@@ -6,7 +6,8 @@
 #include "town.h"
 #include "va.h"
 
-VA(0x0081F680, 0x9b)
+// Retail bug: a decrease loses its sign in a saved game. After loading, -5 is 65531.
+VA(0x0081f680, 0x9b)
 bool t_script_adjust_population::read(std::streambuf& stream, int version)
 {
 	if (!t_abstract_script_action::read(stream, version))
@@ -16,7 +17,7 @@ bool t_script_adjust_population::read(std::streambuf& stream, int version)
 	return true;
 }
 
-VA(0x0081F720, 0x9a)
+VA(0x0081f720, 0x9a)
 bool t_script_adjust_population::read_from_map(std::streambuf& stream, int version)
 {
 	m_dwelling_number = get<unsigned char>(stream);
@@ -26,7 +27,7 @@ bool t_script_adjust_population::read_from_map(std::streambuf& stream, int versi
 	return true;
 }
 
-VA(0x0081F7C0, 0x8c)
+VA(0x0081f7c0, 0x8c)
 bool t_script_adjust_population::write(std::streambuf& stream) const
 {
 	if (!t_abstract_script_action::write(stream))
@@ -42,7 +43,7 @@ void t_script_adjust_population::execute(t_script_context_hero const& context,
 	assert(false);
 }
 
-VA(0x0081F850, 0x1d)
+VA(0x0081f850, 0x1d)
 void t_script_adjust_population::execute(t_script_context_town const& context,
                                          t_counted_ptr<t_script_action_execution_context>& execution) const
 {

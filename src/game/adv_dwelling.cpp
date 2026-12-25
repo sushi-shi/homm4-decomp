@@ -14,6 +14,7 @@
 #include "creature.h"
 #include "creature_purchaser.h"
 #include "creature_traits.h"
+#include "enum_operators.h"
 #include "estimate_outcome.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -122,7 +123,7 @@ namespace
 	};
 
 	DATA(0x00a4cc28)
-	int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
+	static int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
 
 	DATA(0x00a8eff0)
 	t_register_with_type<t_adv_dwelling> g_dwelling_registration(k_adv_object_creature_dwelling);
@@ -152,12 +153,11 @@ namespace
 		DATA(0x00a8ef98)
 		static std::vector<t_creature_type> creatures[k_creature_level_count];
 		DATA(0x00a8f000)
-		static bool is_initialized;
+		static bool is_initialized = false;
 
 		if (!is_initialized)
 		{
-			for (t_creature_type type = k_creature_air_elemental; type < k_creature_count;
-			     type = static_cast<t_creature_type>(type + 1))
+			for (t_creature_type type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
 			{
 				if (create_model_name(type).empty())
 					continue;
@@ -176,12 +176,12 @@ namespace
 		return choices[random(choices.size())];
 	}
 
-	int to_base_class_map_format_version(int version)
+	inline int to_base_class_map_format_version(int version)
 	{
 		return version;
 	}
 
-	int to_base_class_save_format_version(int version)
+	inline int to_base_class_save_format_version(int version)
 	{
 		if (version == 0)
 			return 0;
@@ -190,7 +190,7 @@ namespace
 		return 2;
 	}
 
-	int random_to_base_class_map_format_version(int version)
+	inline int random_to_base_class_map_format_version(int version)
 	{
 		if (version == 0)
 			return 0;
@@ -280,7 +280,7 @@ bool t_adv_dwelling::write(std::streambuf& stream) const
 	return true;
 }
 
-inline void t_adv_dwelling::set_initial_values(t_creature_type type)
+void t_adv_dwelling::set_initial_values(t_creature_type type)
 {
 	t_creature_traits const& traits = get_traits(type);
 	int                      experience = g_guard_experience[traits.level - 1];
@@ -291,7 +291,7 @@ inline void t_adv_dwelling::set_initial_values(t_creature_type type)
 	m_population = traits.growth * k_population_unit;
 }
 
-inline void t_adv_dwelling::grow(int population)
+void t_adv_dwelling::grow(int population)
 {
 	m_population += population;
 }
@@ -308,7 +308,7 @@ void t_adv_dwelling::process_new_day()
 namespace
 {
 	DATA(0x00a8ef80)
-	t_external_string k_text_no_room("no_room.dwelling");
+	t_external_string const k_text_no_room("no_room.dwelling");
 }
 
 VA(0x0043cf10, 0x987)
@@ -589,7 +589,7 @@ void t_adv_dwelling::place(t_adventure_map& map, t_adv_map_point const& point)
 }
 
 VA(0x0043ed90, 0x288)
-float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 
@@ -611,14 +611,15 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 
 			if (loss >= 0.95f)
 				return 0.0f;
-			value = -lost_value;
+			value -= lost_value;
 		}
 
-		int        count = get_traits(get_creature_type()).growth * k_population_unit / 2;
+		int        growth = get_traits(get_creature_type()).growth;
+		int        count = growth * k_population_unit / 2;
 		t_creature creature(get_creature_type(), count);
+		float      result = (creature.ai_value() + value) * scale;
 
-		scale = (creature.ai_value() + value) * scale;
-		return scale;
+		return result;
 	}
 	else
 	{

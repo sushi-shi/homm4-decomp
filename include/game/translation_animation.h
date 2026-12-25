@@ -1,6 +1,6 @@
 // Moves a creature to another place in a straight line without the pictures of a walk.
 //
-// Evidence: 0x008C6CB0 and 0x008C6E80.
+// Evidence: 0x008c6cb0 and 0x008c6e80.
 #ifndef TRANSLATION_ANIMATION_H
 #define TRANSLATION_ANIMATION_H
 

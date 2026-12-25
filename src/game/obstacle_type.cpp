@@ -4,6 +4,7 @@
 
 #include "elements_of.h"
 #include "enum_map.h"
+#include "screen_point.h" // Evidence: the game has a copy of k_pi here. Another header may have brought it.
 #include "va.h"
 
 namespace
@@ -52,7 +53,7 @@ namespace
 	int const k_keyword_count = ELEMENTS_OF(k_keywords);
 
 	t_enum_map<t_obstacle_type> k_keyword_map(k_keywords, k_keywords + k_keyword_count, k_obstacle_type_count,
-	                                          t_obstacle_type(-1));
+	                                          k_obstacle_none);
 }
 
 VA(0x007c8830, 0x13a)

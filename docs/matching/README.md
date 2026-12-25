@@ -199,9 +199,27 @@ class, which only returns true and leaves nothing in the release code but other 
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
 - The size of an inline function and of the last function of a unit is known to 16 bytes only.
-- An `assert` hands over its line number, which takes 3 bytes more from line 128 on. So the line can matter.
+- An `assert` hands over its line number, which takes 3 bytes more from line 128 on. `homm4 sema shape` accepts these 3 bytes.
 - Initializers are compared in order, because their numbers move with every header. Where the debug build lacks the two
   of `<string>`, the command says so: the common header is younger.
+
+### Functions of 2002 that our source lacks
+
+`config/reviews/absent.tsv` lists the ordinary and static functions of the debug build that our source does not have, or has under
+another name, one line for each. The inline functions are in `config/inlines/lost.tsv`. A function that comes back into the source loses its
+line.
+
+| Verdict | Meaning |
+|---|---|
+| `renamed`, `moved` | Complete has it, under the name or in the class or file of the column `ours` |
+| `reworked` | what it did is done by `ours` in Complete, in another way |
+| `dropped` | its unit, its class or what it worked on is not in Complete: the link order, the type information or a vftable shows it |
+| `not determinable` | nothing in Complete calls it, and its size and calls in 2002 do not settle what it contained |
+| `open` | not finished |
+
+`not determinable` says nothing about whether Complete's source still had the function. The linker leaves out what nobody calls, so
+the executable looks the same either way. It only says that we cannot write the body without guessing, and a guessed body does not go into
+the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
 
 ## The flags
 
@@ -261,16 +279,87 @@ So `_$E20` and `_$E21` in `abbreviate_number` mean that one of its headers decla
 one `map` or `set`. The number checks our headers against the original ones, unit by unit. It says nothing about the
 code: all functions of `abbreviate_number` match without them.
 
+## What .bss says
+
+An object that reads the precompiled header with `/Yu` lists its uninitialized variables so:
+
+1. In the reverse order of their first use or definition. An `extern` alone counts for nothing; a use in an inline function of
+   a header counts. The body of a static function counts where it is defined, although its code stands behind its first user.
+2. Behind them those that the source sets to zero (`= 0`, `= false`), in the order of their definitions. A flag at the end of
+   its unit was written with `= false`.
+3. The static variable of an `inline` function is a common symbol: LINK puts all of them behind the units, from `0x00ad3a78` on.
+   So the address of a function's static variable says whether the function was `inline`.
+
+Without `/Yu`, also with `/Yc` or `/YX`, the first group has the order of a table with 1,024 places that is sorted by a hash of
+the names. A namespace has a table of its own with 256 places.
+
+## What the section of a constant says
+
+`homm4 data UNIT` names the variables that stand elsewhere in the executable. In `.rdata` and `.data` the cause was one of these:
+
+- **An array in `.data` is not constant**: `char const* k_names[]`, not `char const* const k_names[]`.
+- **A string of a unit in `.rdata`** is an array, `char const k_file_name[] = "entire_map.bmp"`; a literal lies in `.data`.
+- **A real number behind the virtual tables** is a literal of its own: the source has `x * k_scale` with an `int const k_scale`, or
+  the constant is local to the function. A `double const` of the file lies with the other variables of the unit.
+- **The variables of a unit** lie in the order of their definitions, and the compiler puts an array of structures at a multiple of
+  eight, but an array of `int` at a multiple of four.
+
+## What stands between windows_game and zlib
+
+`windows_game` is the last C++ object, and zlib the first library. The data between them belongs to nine objects of the C compiler
+of Visual C++ 6 with a service pack (build 8966). LINK dropped all their functions, since nobody calls them, but data that is no
+COMDAT stays when its object was loaded. So we have no code to match here, and our image lacks these bytes:
+
+| address | bytes | what it is |
+|:---|---:|:---|
+| `0x00a87938` | 36 | nine `char*`: `""`, `basic`, `info`, `rules`, `players`, `status`, `packets`, `echo`, `secure`, the words of a query |
+| `0x00a87960` | 240 | a structure that begins with two `INVALID_SOCKET`; the rest is zero |
+| `0x00a87a50` | 4 | the pointer to it |
+| `0x00a87a54` | 64 | `char[64]`, `"master.gamespy.com"` |
+| `0x00a87a94` | 48 | six of the words, the last one first; `basic` and `players` are strings of the game, `""` lies at `0x00a8d738` |
+| `0x00a87ac4` | 64 | `80 00 00 ...`, the padding of MD5 |
+| `0x00a87b04` | 4 | an `int`, 1 |
+| `0x00ad2559` | up to 2,879 | `.bss` up to `0x00ad3098`, where the next library begins |
+
+The words, the server and the default structure with a pointer to it are those of GameSpy's Query & Reporting, a library that games
+of that time got as C source. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What the nine
+objects needed of Windows and of the runtime still shows in the import tables and in the order of LIBCMT's objects
+(`scripts/homm4/build/link.py`).
+
+## What the order of the runtime's objects says
+
+LINK takes an object out of LIBCMT when it comes to the first symbol that needs it, and it goes through the symbols in the order in
+which our objects brought them. So the place of a runtime object in `.text` names the unit that used it first, also for functions
+that were dropped later. A name without the underscore, like `stricmp`, is found in OLDNAMES first, and its object is loaded a
+round later, among those that only the runtime needs. The map of 2002 has such a name as a second one at the same address.
+
+- **`stricmp`, `strnicmp`, `chdir`, `getcwd` and `memicmp` were written so**: the map of 2002 has all five. No unit of 2002 used
+  `_stricmp`, `_strcmpi` or `_strnicmp`: both objects stand behind the start of the program there.
+- `stricmp.obj` stands between `strtol.obj` (`get_application_guid`) and `wcslen.obj` (`network_peer`) in Complete. There
+  `hero_portrait` compares names in a function that 2002 does not have, so that one was written with `_strcmpi` or `_stricmp`.
+- `memicmp.obj` stands behind `strstr.obj` (`os_file`), so `string_insensitive_compare` has `_memicmp` and `image_sequence` has
+  `memicmp`.
+- `lldiv.obj` and `llmul.obj` stand between `time.obj` (`campaign_file_header`) and `ieeemisc.obj` (`combat_ai`), and nothing in the
+  game calls them. `color_cube` and `color_sum` lie there, whose functions reckon with `__int64` in 2002 and were dropped.
+- `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in 2002 too. Our
+  first user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
+
 ## The precompiled header
 
 **That there was one.**
 
-- Uninitialized statics. With `/Yu` they stand in memory in the reverse order of their declarations; without it, also with
-  `/Yc` or `/YX`, in the order of a table that is sorted by a hash of the names. 124 units of the original have three or more
-  statics that an initializer fills: in 119 the addresses fall from first to last, in 5 one of them stands apart, and none
-  has the order of the table. In the units with source the order fits better with `/Yu` in 31, without it in one, which has
-  two statics.
+- Uninitialized variables: with `/Yu` they have [an order](#what-bss-says) that no object without it has. 285 units of the
+  original have two or more variables that an initializer fills, and 280 of them have this order. In
+  `combat_area_shader_map`, `dialog_network_setup` and `transitions` one variable stands apart. `main_menu` and
+  `dialog_booty` have the order of an object without `/Yu`.
 - The copy constructor at `0x0063afa0` differs without it ([flow.md](../vc6/flow.md) says why).
+
+**Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
+and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
+56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and all 52 constants
+at the front of the file stand together: an anonymous namespace has a table of its own, with 256 places. By the hash of the
+names 32 of the 52 are in order; other patterns than `k_text_...` give 10 to 15, and so do random names. In these units a
+variable's address therefore tests its name.
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:
@@ -377,7 +466,7 @@ All `script_*` units are exact. What decided about their code again and again:
 - A callee that stands earlier in the unit and is known not to throw takes exception states away from its callers.
 - Overloads of a virtual function that stand side by side are laid out in reverse order.
 - A static function defined behind its user is compiled behind it.
-- Statics inside of functions lie in `.bss` in the order of their declarations.
+- Statics inside of functions lie in `.bss` as [all variables](#what-bss-says) do.
 - The operands of a comparison and the declarations of locals keep the order of the source.
 
 ## What the units of heroes, armies, towns and maps showed

@@ -192,7 +192,7 @@ bool t_magic_university::read(std::streambuf& stream, t_qualified_adv_object_typ
 		return true;
 	}
 	if (version < 2)
-		int count = get<int>(stream); // not used
+		int count = get<int>(stream); // Dead in retail (never read)
 	for (i = 0; i < k_skill_count; i++)
 		m_skills.push_back(static_cast<t_skill_type>(get<unsigned char>(stream)));
 	return m_visited_players.read(stream);
@@ -258,7 +258,7 @@ bool t_magic_university::write(std::streambuf& stream) const
 }
 
 VA(0x00767070, 0x8a)
-float t_magic_university::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_magic_university::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;
@@ -340,7 +340,7 @@ t_skill_set const& t_war_college::get_default_available_skill_set()
 }
 
 VA(0x00767450, 0x8a)
-float t_war_college::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_war_college::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;

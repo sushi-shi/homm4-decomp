@@ -9,6 +9,7 @@
 #include "bitmap_layer_window.h"
 #include "button.h"
 #include "button_cache.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
@@ -117,7 +118,8 @@ static inline bool is_local_player(unsigned long id)
 }
 
 // Returns the next color that takes part, or -1.
-// Retail bug: the last color that is looked at does not exist.
+// Retail bug: it goes up to k_player_gray, for which is_present has no place, and reads the byte behind the array. The
+// callers stop after as many colors as take part, so they never get that far.
 static inline int find_next_color(bool const* is_present, int color)
 {
 	if (color >= k_player_color_count)
@@ -459,7 +461,7 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 		m_panels[i].set_visible(false);
 	for (i = 0; i < k_turn_limit_count; i++)
 	{
-		if (k_turn_times[i] == header.turn_duration_index)
+		if (k_turn_times[i] == header.turn_duration)
 		{
 			set_turn_limit(i);
 			break;
@@ -699,7 +701,7 @@ void t_network_setup::increase_difficulty(t_button* button)
 {
 	m_easier_button->enable(true);
 	if (m_difficulty != k_difficulty_count - 1)
-		m_difficulty = t_difficulty(m_difficulty + 1);
+		enum_incr(m_difficulty);
 	set_difficulty(m_difficulty);
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_difficulty);
@@ -714,15 +716,15 @@ VA(0x006e1100, 0x187)
 void t_network_setup::decrease_difficulty(t_button* button)
 {
 	m_harder_button->enable(true);
-	if (m_difficulty != 0)
-		m_difficulty = t_difficulty(m_difficulty - 1);
+	if (m_difficulty != k_difficulty_novice)
+		enum_decr(m_difficulty);
 	set_difficulty(m_difficulty);
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_difficulty);
 
 	put(*message, m_difficulty);
 	get_network_manager()->send(0, message, false, true);
-	if (m_difficulty == 0)
+	if (m_difficulty == k_difficulty_novice)
 		m_easier_button->enable(false);
 }
 
@@ -868,7 +870,7 @@ void t_network_setup::set_turn_limit(int index)
 {
 	if (index < 0 || index >= k_turn_limit_count)
 		return;
-	m_turn_limit = index;
+	m_turn_limit_index = index;
 
 	int         minutes = k_turn_minutes[index];
 	std::string text;
@@ -881,7 +883,7 @@ void t_network_setup::set_turn_limit(int index)
 		text = k_text_no_time_limit;
 	m_turn_limit_window->set_text(text);
 	if (m_turn_limit_scrollbar != 0)
-		m_turn_limit_scrollbar->set_position(m_turn_limit);
+		m_turn_limit_scrollbar->set_position(m_turn_limit_index);
 }
 
 VA(0x006e25f0, 0x288)
@@ -889,11 +891,11 @@ void t_network_setup::set_difficulty(t_difficulty difficulty)
 {
 	m_difficulty = difficulty;
 	m_difficulty_icon->set_frame(k_difficulty_icon_names[difficulty]);
-	m_difficulty_text->set_text(k_text_difficulty_names[m_difficulty]);
-	m_difficulty_icon->set_help_balloon_text(k_text_difficulty_names[difficulty]);
-	m_difficulty_icon->set_right_click_text(k_text_difficulty_help[difficulty]);
-	m_difficulty_text->set_help_balloon_text(k_text_difficulty_names[difficulty]);
-	m_difficulty_text->set_right_click_text(k_text_difficulty_help[difficulty]);
+	m_difficulty_text->set_text(k_difficult_balloon_help[m_difficulty]);
+	m_difficulty_icon->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
+	m_difficulty_icon->set_right_click_text(k_difficulty_help[difficulty]);
+	m_difficulty_text->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
+	m_difficulty_text->set_right_click_text(k_difficulty_help[difficulty]);
 }
 
 VA(0x006e2880, 0x38b)
@@ -974,7 +976,7 @@ VA(0x006e3220, 0x16b6)
 void t_network_setup::create_text()
 {
 	t_help_block const&     help = get_help_block("multiplayer_setup");
-	t_counted_ptr<t_window> unused; // not used
+	t_counted_ptr<t_window> unused; // Dead in retail (never used): the game sets it to zero
 	t_screen_rect           rect;
 	t_text_window*          window;
 
@@ -1015,7 +1017,7 @@ void t_network_setup::create_text()
 	set_guards_move(false);
 	rect = m_bitmaps->find("Difficulty_Text")->get_rect() + m_offset;
 	m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background,
-	                                      k_text_difficulty_names[m_difficulty], t_pixel_24(0, 0, 0), false, false);
+	                                      k_difficult_balloon_help[m_difficulty], t_pixel_24(0, 0, 0), false, false);
 	m_difficulty_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_difficulty_text->set_center_horizontal(true);
 	m_difficulty_text->set_center_vertical(true);
@@ -1251,7 +1253,7 @@ bool t_network_setup::get_guards_move() const
 VA(0x006e5530, 0xe)
 int t_network_setup::get_turn_time_limit() const
 {
-	return k_turn_times[m_turn_limit];
+	return k_turn_times[m_turn_limit_index];
 }
 
 VA(0x006e5540, 0x7)
@@ -1271,7 +1273,7 @@ bool t_network_setup::send_setup(unsigned long id)
 	put(*message, m_difficulty);
 	put(*message, m_host_id);
 	put(*message, m_guards_move);
-	put(*message, m_turn_limit);
+	put(*message, m_turn_limit_index);
 	put(*message, m_password_button->is_pressed());
 	put(*message, m_is_saved_game);
 	put(*message, m_player_count);
@@ -1288,7 +1290,7 @@ VA(0x006e58f0, 0x418)
 bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr)
 {
 	t_network_message* message = message_ptr;
-	bool               has_password;
+	bool               is_password_protected;
 
 	m_local_panel = 0;
 	if (!read_string16(*message, m_map_name))
@@ -1305,10 +1307,10 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 	*message >> m_host_id;
 	*message >> m_guards_move;
 	set_guards_move(m_guards_move);
-	*message >> m_turn_limit;
-	set_turn_limit(m_turn_limit);
-	*message >> has_password;
-	m_password_button->set_pressed(has_password);
+	*message >> m_turn_limit_index;
+	set_turn_limit(m_turn_limit_index);
+	*message >> is_password_protected;
+	m_password_button->set_pressed(is_password_protected);
 	*message >> m_is_saved_game;
 	create_game_type_icon();
 	*message >> m_player_count;

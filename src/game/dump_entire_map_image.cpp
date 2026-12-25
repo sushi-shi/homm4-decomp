@@ -31,7 +31,9 @@ namespace
 		t_map_renderer*                                m_map_renderer;
 	};
 
-	int const k_top_margin = 255; // The picture begins this far above the map, because high ground is drawn there.
+	DATA(0x00988218)
+	char const k_file_name[] = "entire_map.bmp";
+	int const  k_top_margin = 255; // The picture begins this far above the map, because high ground is drawn there.
 
 	VA(0x00711120, 0x11f)
 	std::auto_ptr<t_abstract_bitmap<unsigned short> >
@@ -70,8 +72,8 @@ namespace
 
 	// Writes a bitmap file with 24 bits per pixel, the lowest row first.
 	//
-	// Retail bug: the format wants rows of a multiple of four bytes, and nothing fills them up. If the width of the map in
-	// pixels is no multiple of four, the picture comes out slanted.
+	// The format wants rows of a multiple of four bytes. Nothing fills them up, but the width of a map is always a multiple of
+	// 32 pixels.
 	VA(0x00711370, 0x14c)
 	void write_bitmap(std::streambuf& stream, t_abstract_bitmap<unsigned short> const& bitmap)
 	{
@@ -116,7 +118,7 @@ namespace
 	{
 		std::filebuf file;
 
-		if (file.open("entire_map.bmp", std::ios::out | std::ios::binary) != 0)
+		if (file.open(k_file_name, std::ios::out | std::ios::binary) != 0)
 			write_bitmap(file, bitmap);
 	}
 }

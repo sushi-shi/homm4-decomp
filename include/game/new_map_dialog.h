@@ -77,10 +77,7 @@ public:
 	void set(t_new_map_file_info const& info);
 	void set_columns(int name_width, int size_x, int players_x, int humans_x, int allies_x, int difficulty_x, int map_type_x,
 	                 int column_width);
-	void set_highlighted(bool highlighted)
-	{
-		m_button->set_pressed(highlighted);
-	}
+	void set_highlighted(bool highlighted);
 	void set_visible(bool visible);
 
 protected:
@@ -170,13 +167,13 @@ protected:
 	t_counted_ptr<t_toggle_button>                    m_players_button;
 	t_screen_rect                                     m_line_rect; // of the first line, in the grid
 	std::vector<t_new_map_item>                       m_items;     // the lines that are shown
-	t_counted_ptr<t_window>                           m_unknown_15c; // not used: only the constructor sets it to 0
+	t_counted_ptr<t_window>                           m_unknown_15c; // Dead in retail (never read): the constructor clears it, nothing names it
 	t_counted_ptr<t_toggle_button>                    m_name_button;
 	t_counted_ptr<t_toggle_button>                    m_map_type_button;
 	t_cached_ptr<t_bitmap_group>                      m_map_type_icons;
 	bool                                              m_only_select;
 	t_counted_ptr<t_text_window>                      m_description_window;
-	t_counted_ptr<t_window>                           m_unknown_178;   // not used: only the constructor sets it to 0
+	t_counted_ptr<t_window>                           m_unknown_178;   // Dead in retail (never read): the constructor clears it, nothing names it
 	int                                               m_selected_item; // among the files
 	bool                                              m_show_allies;
 	bool                                              m_show_difficulty;
@@ -187,9 +184,9 @@ protected:
 	t_counted_ptr<t_toggle_button>                    m_size_button;
 	t_sort_order                                      m_sort_order;      // after a folder has been read
 	t_sort_order                                      m_last_sort_order; // a second click on it turns the order round
-	t_button_group                                    m_unknown_194; // not used: shown by the constructor and the destructor
+	t_button_group                                    m_unknown_194;     // Dead in retail (never used): the constructor shows it, nothing names it
 	t_window_list                                     m_vertical_lines;
-	t_counted_ptr<t_window>                           m_unknown_1b0; // not used: only the constructor sets it to 0
+	t_counted_ptr<t_window>                           m_unknown_1b0; // Dead in retail (never read): the constructor clears it, nothing names it
 	int                                               m_top_line;
 };
 

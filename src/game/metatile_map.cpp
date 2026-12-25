@@ -89,6 +89,8 @@ namespace
 	};
 }
 
+// Evidence: the debug build has three asserts, two behind get_row_bounds and one behind the loop. Their places and lengths fit,
+// the words are ours.
 VA(0x00794c80, 0x32b)
 t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 	: m_metatiles_per_level(0)
@@ -112,6 +114,8 @@ t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 			int stop;
 
 			tile_map.get_row_bounds(tile_row, start, stop);
+			assert(start >= 0 && stop >= 0 && stop <= row_count * k_tiles_per_metatile);
+			assert(start < stop);
 
 			int metatile_start = start / k_tiles_per_metatile;
 			int metatile_stop = (stop + k_tiles_per_metatile - 1) / k_tiles_per_metatile;
@@ -121,6 +125,7 @@ t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 			if (metatile_stop > row_data.end)
 				row_data.end = metatile_stop;
 		}
+		assert(row_data.start < row_data.end);
 		row_data.offset = m_metatiles_per_level - row_data.start;
 		m_metatiles_per_level += row_data.end - row_data.start;
 	}
@@ -157,11 +162,18 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 			int subtype_count = get_terrain_subtype_count(terrain);
 
 			for (int subtype = 0; subtype < subtype_count; subtype++)
-				metatile_info.set_texture_num(terrain, subtype,
-				                              random_number_generator() % get_metatile_texture_count(terrain, subtype));
+			{
+				int texture_num = random_number_generator() % get_metatile_texture_count(terrain, subtype);
+
+				metatile_info.set_texture_num(terrain, subtype, texture_num);
+			}
 		}
 		for (t_road_type road_type = k_road_gravel; road_type < k_road_type_count; enum_incr(road_type))
-			metatile_info.set_texture_num(road_type, random_number_generator() % get_metatile_texture_count(road_type));
+		{
+			int texture_num = random_number_generator() % get_metatile_texture_count(road_type);
+
+			metatile_info.set_texture_num(road_type, texture_num);
+		}
 		metatile_info.set_offset(t_map_point_2d(random_number_generator() % 3, random_number_generator() % 3));
 	}
 
@@ -428,6 +440,7 @@ t_metatile_map::t_tile_info::t_tile_info(t_tile_info const& other)
 {
 	if (m_metatile_point_count > 0)
 	{
+		assert(other.m_metatile_points.get() != 0);
 		m_metatile_points.reset(new t_point[m_metatile_point_count]);
 		std::copy(other.m_metatile_points.get(), other.m_metatile_points.get() + m_metatile_point_count,
 		          m_metatile_points.get());

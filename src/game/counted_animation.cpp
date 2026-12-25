@@ -5,7 +5,7 @@
 #include "battlefield.h"
 #include "va.h"
 
-VA(0x0063C4F0, 0x53)
+VA(0x0063c4f0, 0x53)
 t_counted_animation::t_counted_animation(t_battlefield& battlefield)
 	: t_combat_action_message_displayer(battlefield)
 {
@@ -13,13 +13,13 @@ t_counted_animation::t_counted_animation(t_battlefield& battlefield)
 	m_battlefield.animation_started(this);
 }
 
-VA(0x0063C570, 0x64)
+VA(0x0063c570, 0x64)
 t_counted_animation::~t_counted_animation()
 {
 	animation_ended();
 }
 
-VA(0x0063C5E0, 0x1E)
+VA(0x0063c5e0, 0x1e)
 void t_counted_animation::animation_ended()
 {
 	erase_action_message();

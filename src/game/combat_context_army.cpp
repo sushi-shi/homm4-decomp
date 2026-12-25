@@ -29,14 +29,14 @@ t_combat_context_type t_combat_context_army::get_type() const
 	return k_combat_context_army;
 }
 
-// The mover of the army that has won does not exist any more in a restored combat, so that a new one brings it on its way.
+// The mover of the army that has won does not exist any more in a restored combat, so that a new one brings it back.
 VA(0x005e9720, 0x109)
 void t_combat_context_army::on_combat_end(t_combat_result result)
 {
 	t_combat_context_adv_object::on_combat_end(result);
 	if (!m_is_restored)
 		return;
-	if (result < k_combat_result_0 || !defender_won(result))
+	if (result < k_combat_result_attacker_defeated || !defender_won(result))
 		return;
 	if (m_defending_army->get_position() == m_origin)
 		return;

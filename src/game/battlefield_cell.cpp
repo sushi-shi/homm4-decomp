@@ -4,7 +4,6 @@
 #include "battlefield_cell.h"
 
 #include "abstract_tile.h"
-#include "attackable_object.h"
 #include "battlefield_size.h"
 #include "combat_creature.h"
 #include "stationary_combat_object.h"
@@ -20,10 +19,10 @@ t_battlefield_cell::t_battlefield_cell()
 	m_has_brush = false;
 	m_is_quicksand = false;
 	m_is_forbidden = false;
-	m_has_gate = false;
+	m_has_no_grid = false;
 	m_is_obstacle_allowed = true;
 	m_is_obscured = false;
-	m_is_bridge = false;
+	m_has_gate = false;
 }
 
 VA(0x00583910, 0xd9)
@@ -209,9 +208,9 @@ bool t_battlefield_cell::read(std::streambuf& stream, unsigned short version)
 	m_terrain_subtype = get<unsigned char>(stream);
 	m_is_forbidden = get<unsigned char>(stream) != 0;
 	if (version >= 1)
-		m_has_gate = get<unsigned char>(stream) != 0;
+		m_has_no_grid = get<unsigned char>(stream) != 0;
 	else
-		m_has_gate = false;
+		m_has_no_grid = false;
 	return true;
 }
 
@@ -221,7 +220,7 @@ bool t_battlefield_cell::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_terrain_type);
 	put<unsigned char>(stream, m_terrain_subtype);
 	put<bool>(stream, m_is_forbidden);
-	put<bool>(stream, m_has_gate);
+	put<bool>(stream, m_has_no_grid);
 	return true;
 }
 

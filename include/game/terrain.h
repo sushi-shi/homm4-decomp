@@ -17,13 +17,13 @@ enum t_road_type
 	k_road_type_count
 };
 
-// Returns the terrain that a kind of terrain is a variant of.
+// The kinds of rock below the ground.
 enum t_rock_terrain_type
 {
 	k_rock_none,
 	k_rock_cave,
 	k_rock_stone,
-	k_rock_terrain_count
+	k_rock_terrain_type_count
 };
 
 extern char const* const k_terrain_keyword[k_terrain_count];
@@ -39,7 +39,7 @@ std::string const& get_road_type_name(t_road_type type);
 std::string const& get_rock_terrain_type_description(t_rock_terrain_type type);
 std::string const& get_rock_terrain_type_name(t_rock_terrain_type type);
 
-// Most terrains exist in a poor and a rich variant.
+// The first nine terrains have two variants, for example dry and lush grass, or snow and ice.
 inline int get_terrain_subtype_count(t_terrain_type terrain)
 {
 	DATA(0x009709d8)

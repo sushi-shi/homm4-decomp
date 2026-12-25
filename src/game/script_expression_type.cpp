@@ -2,15 +2,34 @@
 
 #include "script_expression_type.h"
 
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "string_insensitive_compare.h"
 #include "va.h"
 
 #include <assert.h>
+#include <bitset>
 #include <map>
 
 namespace
 {
+
+// One bit for each context of a list. Only available() uses it.
+std::bitset<k_script_context_count> build_script_context_mask(t_script_context const* contexts, unsigned int count)
+{
+	std::bitset<k_script_context_count> mask;
+
+	while (count > 0)
+	{
+		t_script_context context = *contexts++;
+
+		assert(context >= 0 && context < k_script_context_count);
+		assert(!mask.test(context));
+		mask.set(context);
+		count--;
+	}
+	return mask;
+}
 
 // The words in the order of the enumerations.
 typedef std::string const t_numeric_keyword_table[k_script_numeric_expression_type_count];
@@ -126,7 +145,7 @@ t_boolean_type_map const& get_boolean_type_map()
 	return s_boolean_type_map;
 }
 
-} // namespace
+}
 
 VA(0x00828da0, 0x2e)
 std::string const& get_keyword(t_script_numeric_expression_type type)
@@ -151,6 +170,46 @@ t_script_numeric_expression_type get_script_numeric_expression_type(std::string 
 	return type->second;
 }
 
+// Dead in retail (never called).
+bool available(t_script_numeric_expression_type type, t_script_context context)
+{
+	assert(type >= 0 && type < k_script_numeric_expression_type_count);
+
+	switch (type)
+	{
+	case k_expression_creatures_in_army:
+	case k_expression_hero_experience_level:
+	case k_expression_hero_skill_mastery:
+	case k_expression_total_creatures_in_army:
+	case k_expression_total_heroes_in_army:
+	{
+		static t_script_context const k_contexts[] =
+		{
+			k_script_context_hero,
+			k_script_context_hero_and_enemy,
+			k_script_context_town,
+			k_script_context_town_and_enemy,
+			k_script_context_town_and_visitor,
+			k_script_context_adv_object,
+			k_script_context_visitor_7,
+			k_script_context_visitor_8,
+			k_script_context_visitor_9,
+			k_script_context_army,
+			k_script_context_army_and_enemy,
+			k_script_context_garrison,
+			k_script_context_garrison_and_enemy,
+			k_script_context_garrison_and_visitor,
+		};
+		static std::bitset<k_script_context_count> const k_contexts_mask =
+		    build_script_context_mask(k_contexts, ELEMENTS_OF(k_contexts));
+
+		return k_contexts_mask[context];
+	}
+	default:
+		return true;
+	}
+}
+
 VA(0x00828e50, 0x2e)
 std::string const& get_keyword(t_script_boolean_expression_type type)
 {
@@ -172,4 +231,42 @@ t_script_boolean_expression_type get_script_boolean_expression_type(std::string 
 	if (type == s_boolean_map.end())
 		return static_cast<t_script_boolean_expression_type>(-1);
 	return type->second;
+}
+
+// Dead in retail (never called).
+bool available(t_script_boolean_expression_type type, t_script_context context)
+{
+	assert(type >= 0 && type < k_script_boolean_expression_type_count);
+
+	switch (type)
+	{
+	case k_expression_army_has_alignment:
+	case k_expression_army_has_hero:
+	case k_expression_can_give_skill:
+	{
+		static t_script_context const k_contexts[] =
+		{
+			k_script_context_hero,
+			k_script_context_hero_and_enemy,
+			k_script_context_town,
+			k_script_context_town_and_enemy,
+			k_script_context_town_and_visitor,
+			k_script_context_adv_object,
+			k_script_context_visitor_7,
+			k_script_context_visitor_8,
+			k_script_context_visitor_9,
+			k_script_context_army,
+			k_script_context_army_and_enemy,
+			k_script_context_garrison,
+			k_script_context_garrison_and_enemy,
+			k_script_context_garrison_and_visitor,
+		};
+		static std::bitset<k_script_context_count> const k_contexts_mask =
+		    build_script_context_mask(k_contexts, ELEMENTS_OF(k_contexts));
+
+		return k_contexts_mask[context];
+	}
+	default:
+		return true;
+	}
 }

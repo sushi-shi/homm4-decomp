@@ -10,7 +10,7 @@
 namespace
 {
 	DATA(0x00a97f34)
-	t_object_registration<t_adv_teleporter_exit> k_registration(k_adv_object_teleporter_exit);
+	t_object_registration<t_adv_teleporter_exit> const k_registration(k_adv_object_teleporter_exit);
 }
 
 VA(0x00471e40, 0x15e)

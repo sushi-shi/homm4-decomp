@@ -27,7 +27,8 @@ class t_impl
 public:
 	t_impl();
 	t_impl(t_impl const& other);
-	~t_impl();
+
+	t_impl& operator=(t_impl const& other);
 
 	int                          compute_frame(unsigned long time) const;
 	// The flag comes after the subimages of the model.
@@ -70,7 +71,7 @@ public:
 	                            t_screen_point const& point) const;
 	virtual void draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
 	virtual void draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
-	                              t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point, int unknown) const;
+	                              t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point, int opacity) const;
 	virtual void draw_subimage_to(int subimage, unsigned long time, t_abstract_bitmap<unsigned short>& destination,
 	                              t_screen_point const& point) const;
 	virtual void draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,

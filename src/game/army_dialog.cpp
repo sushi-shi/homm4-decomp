@@ -22,6 +22,13 @@
 
 #include <map>
 
+namespace
+{
+	// Dead in retail (never read).
+	DATA(0x00a54400)
+	int k_max_army_windows = 5;
+}
+
 // Dead in retail (never used).
 DATA(0x00a99b88)
 static t_external_string const k_text_army_right_click("army_right_click_text.misc");
@@ -81,13 +88,10 @@ void t_army_dialog::army_up_clicked(t_button* button)
 VA(0x00528c90, 0x1eb)
 void t_army_dialog::setup_temp_army()
 {
+	assert(m_army == 0);
 	if (m_army != 0)
 		return;
-	if (m_main_army->get_owner() == 0)
-		return;
-	if (!m_main_army->get_owner()->can_create_army())
-		return;
-	if (m_main_army->is_graveyard())
+	if (m_main_army->get_owner() == 0 || !m_main_army->get_owner()->can_create_army() || m_main_army->is_graveyard())
 		return;
 
 	t_adv_map_point position;
@@ -101,7 +105,8 @@ void t_army_dialog::setup_temp_army()
 	m_temp_army_position = position;
 }
 
-// The cost of a step from each army to the other one, half as much again if the step is diagonal.
+// The cost of a step onto the cell of each army, for the creatures that come to it; half as much again if the step is
+// diagonal.
 VA(0x00528e80, 0x1c8)
 void t_army_dialog::get_transfer_costs(int& creature_cost, int& army_cost) const
 {
@@ -281,7 +286,7 @@ void t_army_dialog::check_for_allied_and_graveyard()
 	{
 		if (has_graveyard)
 		{
-			if (m_army_window != 0)
+			if (m_army_window)
 			{
 				t_handler_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&> handler =
 					m_army_window->get_drag_validate_handler();
@@ -289,7 +294,7 @@ void t_army_dialog::check_for_allied_and_graveyard()
 				m_army_window->set_drag_validate_handler(add_3rd_argument(
 					bound_handler(*this, &t_army_dialog::validate_allied_graveyard_drag_drop), handler));
 			}
-			if (m_creature_window != 0)
+			if (m_creature_window)
 			{
 				t_handler_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&> handler =
 					m_creature_window->get_drag_validate_handler();
@@ -301,10 +306,10 @@ void t_army_dialog::check_for_allied_and_graveyard()
 	}
 	else if (has_graveyard)
 	{
-		if (m_army_window != 0)
+		if (m_army_window)
 			m_army_window->set_drag_validate_handler(
 				bound_handler(*this, &t_army_dialog::validate_graveyard_drag_drop));
-		if (m_creature_window != 0)
+		if (m_creature_window)
 			m_creature_window->set_drag_validate_handler(
 				bound_handler(*this, &t_army_dialog::validate_graveyard_drag_drop));
 	}
@@ -323,6 +328,7 @@ void t_army_dialog::get_artifact_pile_position(t_adv_map_point& point, t_counted
 VA(0x00529bf0, 0x32)
 void t_army_dialog::update_scroll_buttons(int limits)
 {
+	assert(m_army_up_button && m_army_down_button);
 	m_army_up_button->set_visible(!(limits & 1));
 	m_army_down_button->set_visible(!(limits & 2));
 }
@@ -362,8 +368,9 @@ VA(0x00529e20, 0x159)
 void t_army_dialog::trigger_events()
 {
 	t_counted_ptr<t_adventure_map> map(m_frame->get_map());
+	t_army_map::iterator           it;
 
-	for (t_army_map::iterator it = m_other_armies.begin(); it != m_other_armies.end(); ++it)
+	for (it = m_other_armies.begin(); it != m_other_armies.end(); it++)
 	{
 		if (it->first.get() != 0)
 			it->first->trigger_events();

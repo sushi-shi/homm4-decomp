@@ -21,6 +21,7 @@
 #include "cached_grail_data_source.h"
 #include "caravan.h"
 #include "caravan_set.h"
+#include "center_map_window.h"
 #include "convert_16_bit.h"
 #include "creature_array.h"
 #include "creature_array_window.h"
@@ -104,14 +105,8 @@ namespace
 		{"bottom_left", "bottom", "bottom_right"},
 	};
 
-	struct t_ring_position
-	{
-		int row;
-		int column;
-	};
-
 	DATA(0x0098a740)
-	t_ring_position const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
+	t_ring_place const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
 
 	int const k_ring_count = sizeof(k_ring_positions) / sizeof(k_ring_positions[0]);
 
@@ -173,27 +168,6 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	set_size_from_children();
 }
 
-// A small map that shows a place without the frame around the view.
-class t_center_map_window : public t_window, public t_mini_map_renderer
-{
-public:
-	t_center_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
-	                    t_adventure_map_window* adventure_map_window, t_window* parent);
-
-	virtual void paint(t_paint_surface& surface);
-
-protected:
-	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
-	virtual void                                             on_rect_dirtied(t_screen_rect const& rect);
-	virtual void                                             on_size_change(t_screen_rect const& rect);
-	virtual void                                             on_view_level_changed(int level);
-	virtual void                                             on_view_resized(t_screen_point const& size);
-
-	t_counted_ptr<t_adventure_map_window>        m_adventure_map_window;
-	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;
-	bool                                         m_is_dragging;
-};
-
 VA(0x00751e10, 0xcc)
 t_center_map_window::t_center_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
                                          t_adventure_map_window* adventure_map_window, t_window* parent)
@@ -234,6 +208,20 @@ void t_center_map_window::on_view_level_changed(int level)
 
 void t_center_map_window::on_view_resized(t_screen_point const& size)
 {
+}
+
+// Dead in retail (never called).
+void t_center_map_window::center_view(t_screen_point point)
+{
+	if (!m_is_dragging)
+		return;
+
+	t_screen_point map_view_size = get_adventure_map().get_view_size();
+	t_screen_point mini_view_size = get_view_size();
+
+	point.x = point.x * map_view_size.x / mini_view_size.x;
+	point.y = point.y * map_view_size.y / mini_view_size.y;
+	m_adventure_map_window->center_view(point);
 }
 
 VA(0x00752180, 0x1739)
@@ -324,10 +312,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	create_army_list_screen();
 	create_hero_list_screen();
 	create_town_list_screen();
-	hide_army_list_screen();
-	hide_hero_list_screen();
-	show_town_list_screen(0);
-	m_scrollbar->set_position(0);
+	town_list_click(0);
 }
 
 VA(0x00753b20, 0x286)
@@ -343,10 +328,15 @@ void t_kingdom_overview_window::create_army_list_screen()
 	m_first_visible_army = 0;
 	m_selected_army = 0;
 
-	t_army_array& armies = *m_player->get_armies();
+	t_army_array&  armies = *m_player->get_armies();
+	t_screen_point point(0, 0);
 
 	for (i = 0; i < armies.size(); i++)
-		create_army_frame(armies[i], i);
+	{
+		t_army* army = armies[i];
+
+		create_army_frame(army, i);
+	}
 	layer = m_army_layout->find("army_frame_highlight");
 	m_army_highlight = new t_bitmap_layer_window(layer, t_screen_point(0, 0),
 	                                             m_army_list_window, true);
@@ -437,7 +427,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	t_hero*           hero = leader.get_hero();
 	t_screen_rect     rect;
 	t_screen_point    origin(0, 0);
-	t_screen_point    position; // never used
+	t_screen_point    position; // Dead in retail (never used): the build of 2002 has it
 	int               value = army->get_movement();
 
 	if (value < army->get_next_step_cost())
@@ -453,16 +443,20 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 
 	set_bar_height(value, 1500, bar, image, window);
 
+	// The bar shows how strong the army is, by the experience that it is worth, on a logarithmic scale from 100 to 18000.
 	value = army->get_creatures().get_experience_value();
 	value = (log(value) - log(100.0)) * 1000.0;
 	int maximum = (log(18000.0) - log(100.0)) * 1000.0;
 
-	layer = m_army_layout->find("mana_bar");
-	rect = layer->get_rect();
-	window = new t_window(rect, k_transparent, frame);
-	bar = new t_window(rect - rect.top_left(), k_invisible, window);
-	image = new t_bitmap_layer_window(layer, origin, bar, false);
-	set_bar_height(value, maximum, bar, image, window);
+	t_bitmap_layer const* experience_layer = m_army_layout->find("mana_bar");
+
+	rect = experience_layer->get_rect();
+
+	t_window* experience_window = new t_window(rect, k_transparent, frame);
+	t_window* experience_bar = new t_window(rect - rect.top_left(), k_invisible, experience_window);
+	t_window* experience_image = new t_bitmap_layer_window(experience_layer, origin, experience_bar, false);
+
+	set_bar_height(value, maximum, experience_bar, experience_image, experience_window);
 }
 
 VA(0x00754cd0, 0x1f3)
@@ -503,6 +497,11 @@ void t_kingdom_overview_window::show_army_list_screen(int position)
 	}
 	else
 		m_scrollbar->set_visible(false);
+}
+
+void t_kingdom_overview_window::hide_army_list_screen()
+{
+	m_army_list_window->set_visible(false);
 }
 
 VA(0x00754ed0, 0xd)
@@ -589,11 +588,12 @@ void t_kingdom_overview_window::create_hero_list_screen()
 	button->set_click_handler(bound_handler(*this, &t_kingdom_overview_window::hero_spellbook_clicked));
 	set_help(button, help, "spellbook");
 
-	t_army_array& armies = *m_player->get_armies();
-	int           index = 0;
-	int           i;
-	int           slot;
-	t_hero*       hero;
+	t_army_array&  armies = *m_player->get_armies();
+	t_screen_point point(0, 0);
+	int            index = 0;
+	int            i;
+	int            slot;
+	t_hero*        hero;
 
 	for (i = 0; i < armies.size(); i++)
 	{
@@ -926,6 +926,8 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 		text = format_string("%i", hero->get_hit_points());
 	m_hit_points_text->set_text(text);
 	m_spell_points_text->set_text(format_string("%i", hero->get_spell_points()));
+	// Retail bug: shows what the hero is worth to an enemy, 100 for each level and 100 more, where the other windows show the
+	// experience.
 	m_experience_text->set_text(format_string("%i", hero->get_experience_value(-1)));
 
 	std::string help;
@@ -963,6 +965,11 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 	m_morale_window->set_value(morale);
 }
 
+void t_kingdom_overview_window::hide_hero_list_screen()
+{
+	m_hero_list_window->set_visible(false);
+}
+
 VA(0x00758bd0, 0xd)
 void t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar* scrollbar, int position)
 {
@@ -972,8 +979,9 @@ void t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar* scrollbar,
 VA(0x00758be0, 0x1c9)
 void t_kingdom_overview_window::create_town_list_screen()
 {
-	t_screen_rect rect = m_layout->find("views")->get_rect();
-	int           i;
+	t_screen_rect  rect = m_layout->find("views")->get_rect();
+	t_screen_point point(0, 0);
+	int            i;
 
 	m_town_layout = k_town_list_bitmaps.get();
 	m_town_list_window = new t_window(rect, k_invisible, this);
@@ -983,7 +991,11 @@ void t_kingdom_overview_window::create_town_list_screen()
 	t_town_list& towns = *m_player->get_towns();
 
 	for (i = 0; i < towns.size(); i++)
-		create_town_frame(towns[i]);
+	{
+		t_town* town = towns[i];
+
+		create_town_frame(town);
+	}
 }
 
 VA(0x00758db0, 0x1431)
@@ -1031,7 +1043,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	t_micro_map_window* map_window = new t_micro_map_window(t_screen_point(0, 0), button);
 
 	map_window->set_renderer(
-		&image.get_map_renderer(*map, map->get_local_player().get_team(), rect.size(), g_town_list_marker.get(0)));
+		&image.get_map_renderer(*map, map->get_local_player().get_team(), rect.size(), g_town_marker.get(0)));
 	map_window->set_help_balloon_text(town->get_name());
 	button->set_released_image(map_window);
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::town_image_clicked), town));
@@ -1062,7 +1074,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	layer = m_town_layout->find("ring_background");
 	window = new t_bitmap_layer_window(layer, origin, frame, true);
 
-	t_creature_array& garrison = town->get_garrison(); // never used
+	t_creature_array& garrison = town->get_garrison(); // Dead in retail (never read): the build of 2002 has it
 
 	rect = m_town_layout->find("garrison_rings")->get_rect();
 
@@ -1139,6 +1151,11 @@ void t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar* scrollbar,
 	show_town_list_screen(position);
 }
 
+void t_kingdom_overview_window::hide_town_list_screen()
+{
+	m_town_list_window->set_visible(false);
+}
+
 VA(0x0075a400, 0x37)
 void t_kingdom_overview_window::hero_list_click(t_button* button)
 {
@@ -1179,9 +1196,7 @@ void t_kingdom_overview_window::hero_spellbook_clicked(t_button* button)
 {
 	t_hero* hero = m_heroes[m_selected_hero];
 
-	if (hero == 0)
-		return;
-	if (!hero->can_cast_spells())
+	if (hero == 0 || !hero->can_cast_spells())
 		return;
 
 	t_counted_ptr<t_spellbook_window> window;

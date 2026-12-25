@@ -5,7 +5,6 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
-#include "button_bitmaps.h"
 #include "button_cache.h"
 #include "combat_model_window.h"
 #include "creature_traits.h"
@@ -36,7 +35,7 @@ t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int sou
 	m_total = source_count + dest_count;
 	m_dest_minimum = dest_minimum;
 	m_dest_maximum = m_total - source_minimum;
-	m_unknown_100 = false;
+	m_can_be_interrupted = false;
 	if (m_dest_maximum < m_dest_minimum)
 		m_dest_maximum = m_dest_minimum;
 	m_bitmaps = k_bitmaps.get();
@@ -131,7 +130,7 @@ void t_split_creatures_dialog::slider_change(t_scrollbar* scrollbar, int positio
 VA(0x008741c0, 0x29)
 void t_split_creatures_dialog::close_dialog()
 {
-	if (is_open() && m_unknown_100)
+	if (is_open() && m_can_be_interrupted)
 	{
 		m_modal_result = 0;
 		close(true);

@@ -1,7 +1,7 @@
 // Everything that stands on a battlefield: creatures, walls, obstacles, shadows and labels.
 //
-// Evidence: partial. The virtual functions stand in the order of the tables 0x009707DC and 0x009707F4, with the names of the
-// debug map; the members come from the constructor 0x0040F200 and from set_shadow_displacement, move, set_screen_position,
+// Evidence: partial. The virtual functions stand in the order of the tables 0x009707dc and 0x009707f4, with the names of the
+// debug map; the members come from the constructor 0x0040f200 and from set_shadow_displacement, move, set_screen_position,
 // fade_out and set_alpha behind it.
 #ifndef ABSTRACT_COMBAT_OBJECT_H
 #define ABSTRACT_COMBAT_OBJECT_H
@@ -100,7 +100,7 @@ public:
 	virtual bool                 is_underlay() const = 0;
 	virtual bool                 obscures_vision() const;
 	virtual void                 on_battlefield_destruction();
-	virtual void                 on_moved(bool teleported);
+	virtual void                 on_moved(bool cell_changed);
 	virtual void                 on_moving();
 	virtual void                 on_placed();
 	virtual void                 on_removed();
@@ -118,7 +118,7 @@ public:
 	{
 		return m_alpha;
 	}
-	t_list::iterator get_list_position() const
+	t_list::iterator get_list_position()
 	{
 		return m_list_position;
 	}

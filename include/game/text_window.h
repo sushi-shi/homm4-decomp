@@ -132,7 +132,7 @@ public:
 	}
 	void set_elapsed_time(int time)
 	{
-		m_unknown_148 = time;
+		m_elapsed_time = time;
 	}
 
 protected:
@@ -141,9 +141,9 @@ protected:
 	int                    m_delay;
 	int                    m_time;
 	t_handler_1<t_window*> m_end_handler;
-	int                    m_unknown_148;
-	int                    m_row_time;
-	int                    m_elapsed_time; // since the text has moved
+	int                    m_elapsed_time;       // nothing reads it
+	int                    m_pixel_time;         // the text moves by one pixel after this
+	int                    m_pixel_elapsed_time; // since the text has moved
 };
 
 #endif

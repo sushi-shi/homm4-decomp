@@ -26,6 +26,8 @@ protected:
 	virtual void                                             on_view_level_changed(int level);
 	virtual void                                             on_view_resized(t_screen_point const& size);
 
+	void center_view(t_screen_point point);
+
 private:
 	t_counted_ptr<t_adventure_map_window>        m_adventure_map_window;
 	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;

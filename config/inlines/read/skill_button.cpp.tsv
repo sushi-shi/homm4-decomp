@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+create_frame_button(t_button *, const t_cached_ptr<t_bitmap_group> &, const t_cached_ptr<t_bitmap_group> &, const std::string &)	517723fc6b3c	names1	equal to 2002
+create_framed_skill(const t_skill &, const t_screen_point &, const t_cached_ptr<t_bitmap_group> &, t_window *)	0305720a9521	names1	equal to 2002
+create_skill_button(t_button *, const t_skill &, const t_cached_ptr<t_bitmap_group> &, bool)	e78117542e03	names1	equal to 2002

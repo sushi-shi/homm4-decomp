@@ -13,8 +13,6 @@
 
 int get_mine_production(int material); // of a day
 
-extern int const k_ai_mine_value_multiplier; // the days of production that count for the computer player
-
 class t_mine : public t_ownable_garrisonable_adv_object
 {
 public:
@@ -30,13 +28,13 @@ public:
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
 	virtual float ai_activation_value_drop(t_creature_array const& army) const;
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual void  destroy();
 	virtual t_bitmap_cursor const& get_cursor(t_adventure_map_window const& window, t_army const* army) const;
 	virtual int                    get_version() const;
 	virtual void                   initialize(t_adventure_map& map);
 	virtual void                   left_double_click(t_mouse_event const& event, t_adventure_frame* frame);
-	virtual void on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame);
+	virtual void on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame);
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual void process_new_day();
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
@@ -56,7 +54,7 @@ public:
 	t_adv_vein(std::string const& model_name);
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual void  place(t_adventure_map& map, t_adv_map_point const& point);
 
 private:

@@ -19,7 +19,7 @@
 #include "translation_animation.h"
 #include "va.h"
 
-// Moves a creature by some cells, to the side of it that the player points at.
+// Pushes a creature some cells away from the side of it that the player points at.
 class t_spell_displacement : public t_combat_spell_single_target
 {
 public:
@@ -35,11 +35,16 @@ public:
 	virtual bool            left_click(t_screen_point const& point);
 
 protected:
+	enum
+	{
+		k_cursor_count = 16
+	};
+
 	void            displace(t_counted_ptr<t_combat_creature> target, t_combat_action_message message);
 	t_mouse_window* get_cursor(int direction);
 
 	t_map_point_2d                m_direction; // 10 long
-	t_cached_ptr<t_bitmap_group>  m_cursors[16];
+	t_cached_ptr<t_bitmap_group>  m_cursors[k_cursor_count];
 	t_counted_ptr<t_mouse_window> m_cursor;
 	int                           m_cursor_direction;
 };
@@ -48,7 +53,7 @@ DATA(0x00ac71b0)
 static t_combat_spell_registration<t_spell_displacement> const k_displacement_registration(k_spell_displacement);
 
 DATA(0x00ac7130)
-static t_bitmap_group_cache const k_arrow_cursors[16] = {
+static t_bitmap_group_cache const k_arrow_cursors[] = {
 	t_bitmap_group_cache("cursor.combat.arrow.northeast"),
 	t_bitmap_group_cache("cursor.combat.arrow.east_northeast"),
 	t_bitmap_group_cache("cursor.combat.arrow.east"),
@@ -74,13 +79,11 @@ t_spell_displacement::t_spell_displacement(t_battlefield& battlefield, t_spell s
 	int i;
 
 	m_cursor_direction = -1;
-	for (i = 0; i < 16; i++)
+	for (i = 0; i < k_cursor_count; i++)
 		m_cursors[i] = k_arrow_cursors[i].get();
 }
 
 // Retail bug: m_cursor_direction is never set, so each move of the mouse makes a new cursor.
-//
-// Not exact: the game calls operator- for the difference of the two windows, ours copies it.
 VA(0x0085fdc0, 0x2c2)
 t_mouse_window* t_spell_displacement::get_cursor(int direction)
 {
@@ -106,7 +109,9 @@ t_mouse_window* t_spell_displacement::get_cursor(int direction)
 	return cursor.window;
 }
 
-// The last cell in that direction that has room for the creature, at most 8 cells away.
+int const k_max_displacement = 8; // cells
+
+// The last cell in that direction that has room for the creature.
 VA(0x00860120, 0x17a)
 t_map_point_3d find_displacement_destination(t_combat_creature const& creature, t_map_point_2d direction)
 {
@@ -124,12 +129,12 @@ t_map_point_3d find_displacement_destination(t_combat_creature const& creature, 
 	steps <<= 4;
 	direction <<= 4;
 	result = start;
-	for (i = 0; i < 8; i++)
+	for (i = 0; i < k_max_displacement; i++)
 	{
 		sum += direction;
 
 		offset = sum / steps;
-		if (offset.row * offset.row + offset.column * offset.column > 64)
+		if (offset.row * offset.row + offset.column * offset.column > k_max_displacement * k_max_displacement)
 			break;
 		cell = start + offset;
 		if (!battlefield.can_place(creature, cell))

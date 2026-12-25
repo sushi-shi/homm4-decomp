@@ -1,7 +1,7 @@
 // What a click on the battlefield does, by the choice of the player.
 //
-// Evidence: the type has a known name, those of the values are guesses. get_combat_user_action (0x00626FB0) tries the action of
-// the mode first; t_combat_user_action_melee (0x006261B0) does not return after 2.
+// Evidence: the type has a known name, those of the values are guesses. get_combat_user_action (0x00626fb0) tries the action of
+// the mode first; t_combat_user_action_melee (0x006261b0) does not return after 2.
 #ifndef COMBAT_CURSOR_MODE_H
 #define COMBAT_CURSOR_MODE_H
 
@@ -9,8 +9,8 @@ enum t_combat_cursor_mode
 {
 	k_combat_cursor_mode_none = -1,
 	k_combat_cursor_mode_ranged,
+	k_combat_cursor_mode_strike_and_return,
 	k_combat_cursor_mode_melee,
-	k_combat_cursor_mode_melee_no_return,
 	k_combat_cursor_mode_spell,
 	k_combat_cursor_mode_move,
 

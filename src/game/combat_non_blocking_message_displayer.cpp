@@ -1,4 +1,3 @@
-// Shows a message in the combat window for some time, while the combat goes on.
 #include "precompiled.h"
 #include "combat_non_blocking_message_displayer.h"
 
@@ -16,6 +15,8 @@ t_combat_non_blocking_message_displayer::t_combat_non_blocking_message_displayer
 VA(0x006065b0, 0x77)
 void t_combat_non_blocking_message_displayer::display_action_message(t_combat_action_message const& message, unsigned long duration)
 {
+	// Retail bug: a message of higher priority than the shown one is refused, not one of lower priority. The two messages that come
+	// here, defend and wait, have the same priority, so that it does no harm.
 	if (m_is_active && get_action_message().get_priority() < message.get_priority())
 		return;
 	t_combat_action_message_displayer::display_action_message(message);

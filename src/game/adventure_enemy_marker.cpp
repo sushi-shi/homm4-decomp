@@ -88,19 +88,15 @@ namespace
 	// The owner of the army has not seen the tile.
 	bool blocked_by_shroud(t_creature_array const& army, t_adventure_tile const& tile, t_path_search_type type)
 	{
-		if (type != k_path_search_0 && type != k_path_search_2)
-			return false;
-		if (!get_enable_shroud())
-			return false;
-
-		t_player* owner = army.get_owner();
-
-		if (owner == 0)
-			return false;
-		if (tile.get_visibility(owner->get_team()) == k_tile_unexplored)
-			return true;
+	if (type != k_path_search_visible && type != k_path_search_caravan)
 		return false;
-	}
+	if (!get_enable_shroud())
+		return false;
+
+	t_player* owner = army.get_owner();
+
+	return owner != 0 && tile.get_visibility(owner->get_team()) == k_tile_unexplored;
+}
 } // namespace
 
 t_adv_path_sector::t_adv_path_sector()
@@ -116,6 +112,7 @@ t_adv_path_map::t_adv_path_map(int size, int level_count)
 
 	int count = m_size * m_size * m_levels * 2;
 
+	assert(count > 0); // the build of 2002 has an assertion here; its condition is ours
 	m_data.resize(count);
 }
 
@@ -134,16 +131,19 @@ void t_adv_path_map::clear()
 VA(0x00497550, 0x180)
 t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool mark_enemies) const
 {
-	t_counted_ptr<t_adv_path_sector>& sector = m_data[calculate_data_index(point)];
+	int                               index = calculate_data_index(point);
+	t_counted_ptr<t_adv_path_sector>& sector = m_data[index];
 
-	if (sector == 0)
+	if (sector.get() == 0)
 		sector = new t_adv_path_sector;
 	if (mark_enemies && !sector->enemies_are_marked())
 	{
 		t_adv_map_point start = point;
 
-		start.row = (start.row & ~(t_adv_path_sector::k_size - 1)) - 2;
-		start.column = (start.column & ~(t_adv_path_sector::k_size - 1)) - 2;
+		start.row &= ~(t_adv_path_sector::k_size - 1);
+		start.row -= 2;
+		start.column &= ~(t_adv_path_sector::k_size - 1);
+		start.column -= 2;
 		sector->set_enemies_marked(true);
 
 		// The enemies on a bridge and those below it are marked together.
@@ -151,7 +151,9 @@ t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool
 
 		other.on_bridge = !point.on_bridge;
 
-		t_adv_path_sector* other_sector = m_data[calculate_data_index(other)];
+		index = calculate_data_index(other);
+
+		t_adv_path_sector* other_sector = m_data[index];
 
 		if (other_sector == 0 || !other_sector->enemies_are_marked())
 			m_parent->mark_enemies(start, t_adv_path_sector::k_size + 4, t_adv_path_sector::k_size + 4);
@@ -165,14 +167,16 @@ t_adventure_enemy_marker::t_adventure_enemy_marker(t_adventure_map& map)
 {
 	m_map = &map;
 	m_initialized = false;
-	m_path_type = k_path_search_0;
+	m_path_type = k_path_search_visible;
 	m_path_map.set_parent(this);
 }
 
 VA(0x004977f0, 0x19)
 void t_adventure_enemy_marker::initialize()
 {
-	if (m_initialized || m_army == 0)
+	if (m_initialized)
+		return;
+	if (m_army == 0)
 		return;
 	m_initialized = true;
 	m_path_map.clear();
@@ -227,7 +231,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	};
 
 	t_adv_map_point                     points[k_direction_count];
-	t_adv_map_point                     new_position; // not used
+	t_adv_map_point                     new_position; // Dead in retail (never used): the build of 2002 has it
 	bool                                blocked[k_direction_count];
 	bool                                valid[k_direction_count];
 	t_adventure_path_data               data[k_size][k_size];
@@ -339,10 +343,10 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 VA(0x00498460, 0x3a0)
 void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
 {
-	if (m_path_type == k_path_search_1 || m_path_type == k_path_search_5 || m_path_type == k_path_search_6
-	    || m_path_type == k_path_search_14)
+	if (m_path_type == k_path_search_enemy_attack || m_path_type == k_path_search_open
+	    || m_path_type == k_path_search_shown_danger || m_path_type == k_path_search_14)
 		return;
-	if (m_path_type == k_path_search_8 || m_path_type == k_path_search_9)
+	if (m_path_type == k_path_search_guard_danger || m_path_type == k_path_search_danger)
 	{
 		if (m_army->get_army() != 0)
 		{

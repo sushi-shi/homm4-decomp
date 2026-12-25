@@ -6,9 +6,11 @@
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
+#include "army_dialog_base.h"
 #include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
 #include "building_traits.h"
 #include "button.h"
 #include "button_cache.h"
@@ -41,14 +43,10 @@
 #include "va.h"
 
 
-extern t_external_string const k_hotkey_buy;
-extern t_external_string const k_text_infinity_abbreviation;
-extern t_external_string const k_text_not_applicable;
-
 DATA(0x00aa62d0)
-static t_bitmap_group_cache const k_castle_background_bitmaps("dialog.castle_screen");
+t_bitmap_group_cache              k_castle_background_bitmaps("dialog.castle_screen");
 DATA(0x00aa62c8)
-static t_bitmap_group_cache const k_icon_stats_27("icons.stats.27");
+t_bitmap_group_cache              k_icon_stats_27("icons.stats.27");
 DATA(0x00aa62b0)
 static t_external_string const    k_not_enough_resources("not_enough_resources.castle_window");
 DATA(0x00aa6298)
@@ -70,6 +68,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	t_bitmap_layer*  layer;
 	t_button*        button;
 	int              i;
+	t_town_building  building;
 
 	m_town_window = town_window;
 	m_town = town;
@@ -105,12 +104,12 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	t_screen_point  creature_origin = -creature_layer->get_rect().top_left();
 	int             index = 0;
 
-	for (i = k_building_dwelling_1; i <= k_building_dwelling_8; i++)
+	for (building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
 	{
-		if (!m_town->has(t_town_building(i)))
+		if (!m_town->has(building))
 			continue;
 
-		t_building_traits const& traits = get_traits(town_type, t_town_building(i));
+		t_building_traits const& traits = get_traits(town_type, building);
 
 		if (index < 3)
 			name = format_string("monster_%d", index + 1);
@@ -120,7 +119,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 			name = format_string("monster_%d_of_5", index + 1);
 		rect = m_bitmaps->find(name)->get_rect();
 		new t_bitmap_layer_window(creature_layer, rect.top_left() + creature_origin, this, true);
-		create_creature_window(rect, traits.creature, t_town_building(i), m_town->get_population(traits.creature), index);
+		create_creature_window(rect, traits.creature, building, m_town->get_population(traits.creature), index);
 		m_creature_count++;
 		m_creature_buttons[index]->set_click_handler(add_2nd_argument(bound_handler(*this, &t_castle_window::recruit_creatures),
 		                                                              index));
@@ -183,9 +182,10 @@ void t_castle_window::material_update()
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		if (m_material_texts[i] != 0)
-			m_material_texts[i]->set_text(
-				abbreviate_number(funds[i], *m_material_texts[i]->get_font(), m_material_texts[i]->get_width()));
+		if (m_material_texts[i] == 0)
+			continue;
+		m_material_texts[i]->set_text(
+			abbreviate_number(funds[i], *m_material_texts[i]->get_font(), m_material_texts[i]->get_width()));
 	}
 	m_town_window->update_materials();
 }

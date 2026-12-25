@@ -89,6 +89,7 @@ public:
 	bool                    cast_adventure_spell(t_creature_array& army, int caster, t_spellbook_window_data const& data,
 	                                             t_town* town);
 	void                    call_listeners(void (t_adventure_frame_listener::*function)());
+	void                    add_to_non_permanent_windows_list(t_counted_ptr<t_window> window);
 	void                    center_view_on_selected_creature();
 	void                    check_for_event_triggers();
 	bool                    close_modal_dialog(); // true if there is none
@@ -108,6 +109,7 @@ public:
 	int                     get_displayed_player_number() const;
 	t_adventure_map*        get_map() const;
 	t_adventure_map_window* get_map_window() const;
+	t_mini_map_window*      get_mini_map_window();
 	t_adventure_path_finder* get_path_finder() const
 	{
 		return m_path_finder.get();
@@ -149,6 +151,8 @@ public:
 	void                    process_queued_messages();
 	void                    process_queued_messages(unsigned long player_id);
 	void                    puzzle_window();
+	void                    puzzle_window_click(t_button* button);
+	void                    quest_log_click(t_button* button);
 	void                    quest_log_window();
 	void                    refresh_path();
 	void                    remove_listener(t_adventure_frame_listener* listener);
@@ -198,7 +202,7 @@ protected:
 	bool        cast_town_gate(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town);
 	void        cheat_learn_skill();
 	void        create_adventure_map_window();
-	t_button*   create_button(char const* name, t_button_cache const& cache, t_screen_point point);
+	t_button*   create_button(char const* name, t_button_cache const& cache, t_screen_point origin);
 	void        create_buttons();
 	void        creature_array_changed(t_creature_array_window_change_type change);
 	void        creature_double_click(t_creature_array_window* window, int index);
@@ -207,7 +211,7 @@ protected:
 	void        end_turn_click(t_button* button);
 	void        free_experience();
 	void        game_menu(t_button* button);
-	t_direction get_scroll_direction(t_screen_point const& point, int& speed) const;
+	t_direction get_scroll_direction(t_screen_point const& point, int& border_distance) const;
 	void        gold_bar_clicked(t_button* button);
 	void        initialize();
 	void        kingdom_overview();
@@ -273,7 +277,7 @@ private:
 	typedef std::list<t_counted_ptr<t_bitmap_layer_cache_window> >                        t_layer_window_list;
 
 	t_counted_ptr<t_adventure_map>            m_map;            // the one that is shown
-	t_counted_ptr<t_counted_object>           m_unknown_e8;     // never set
+	t_counted_ptr<t_counted_object>           m_unknown_e8;     // Dead in retail (never read): nothing sets or names it
 	t_counted_ptr<t_adventure_map>            m_normal_map;     // the state of the game while m_map is the one of the replay
 	t_counted_ptr<t_adventure_map>            m_replay_map;     // the state before the turns that are shown again
 	t_counted_ptr<t_adventure_map_window>     m_map_window;
@@ -284,9 +288,9 @@ private:
 	t_counted_ptr<t_chat_processor>           m_chat_processor;
 	t_counted_ptr<t_chat_window>              m_chat_window;
 	t_creature_detail_display                 m_creature_details;
-	int                                       m_unknown_168;    // never used
+	int                                       m_unknown_168; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_day_scroll_window>        m_day_window;
-	int                                       m_scroll_speed;
+	int                                       m_border_distance;
 	bool                                      m_shroud_turned_on; // by this object, for a network game
 	t_cached_ptr<t_animation>                 m_hourglass;
 	t_counted_ptr<t_animated_window>          m_hourglass_window;
@@ -300,7 +304,7 @@ private:
 	t_cached_ptr<t_bitmap_group>              m_bitmaps;        // of the frame, for the resolution
 	t_window_list                             m_non_permanent_windows; // made again for each resolution
 	int                                       m_key_scroll_direction;
-	std::bitset<6>                            m_unknown_1cc;
+	std::bitset<6>                            m_is_out_of_game; // eliminated, retired or gone: no second report of a lost connection
 	t_listener_list                           m_listeners;
 	t_counted_ptr<t_button>                   m_marketplace_button;
 	t_material_display                        m_materials;
@@ -314,10 +318,10 @@ private:
 	t_message_map                             m_messages;       // that wait, by the number of the sender
 	bool                                      m_update_needed;  // something has changed while the updates were held
 	t_counted_ptr<t_player_scroll_window>     m_player_window;
-	t_timed_callback                          m_unknown_2a0;
+	t_timed_callback                          m_message_callback;
 	bool                                      m_cheat_menu_removed;
 	t_counted_ptr<t_button>                   m_resources_bar;
-	bool                                      m_unknown_2c8;
+	bool                                      m_playback_is_paused;
 	t_counted_ptr<t_text_window>              m_replay_text;    // says that the game replays a turn
 	t_counted_ptr<t_window>                   m_right_window;   // the parent of the controls
 	t_counted_ptr<t_army>                     m_selected_army;
@@ -336,7 +340,7 @@ private:
 	int                                       m_team_view;
 	t_town_list_window*                       m_town_list;
 	t_counted_ptr<t_scrollbar>                m_town_scrollbar;
-	char                                      m_unknown_31c[8];
+	char                                      m_unknown_31c[8]; // Dead in retail (never used): beside the timer that took the place of the clock of 2002
 	t_counted_ptr<t_turn_duration_timer>      m_turn_duration_timer;
 	t_counted_ptr<t_button>                   m_underground_button;
 	t_game_over_result                        m_game_over_result;

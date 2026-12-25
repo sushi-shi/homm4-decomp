@@ -26,7 +26,7 @@ public:
 	// If only one can be selected at a time, a click on it does not take the selection back.
 	t_creature_select_window(t_screen_point point, bool select_one, t_window* parent);
 
-	void add(t_creature_stack const* creature, bool released_only, bool living);
+	void add(t_creature_stack const* creature, bool released_only, bool as_living);
 	void enable(int index, bool enabled);
 	int  get_count() const
 	{
@@ -56,7 +56,7 @@ protected:
 	t_button_group                                            m_button_group;
 	std::vector<t_creature_stack*>                            m_creatures;
 	t_handler_2<t_creature_select_window*, t_creature_stack*> m_handler;
-	std::vector<t_counted_ptr<t_window> >                     m_unknown_100; // only the way of its elements is known
+	std::vector<t_counted_ptr<t_window> >                     m_unknown_100; // Dead in retail (never used): the destructor shows it, nothing names it
 	bool                                                      m_select_one;
 };
 

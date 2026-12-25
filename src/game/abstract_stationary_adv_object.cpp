@@ -12,6 +12,7 @@
 #include "adv_object_flag.h"
 #include "adv_object_model.h"
 #include "adv_object_model_cache.h"
+#include "resource_traits.h"
 #include "strip_resource_name.h"
 #include "tile_size.h"
 #include "va.h"
@@ -76,10 +77,6 @@ t_impl::t_impl(t_impl const& other)
 		m_flag.reset(new t_adv_object_flag(*other.m_flag));
 }
 
-t_impl::~t_impl()
-{
-}
-
 int t_impl::compute_frame(unsigned long time) const
 {
 	t_adv_object_model const& model = *m_model;
@@ -122,6 +119,22 @@ void t_impl::set_model(t_resource_cache<t_adv_object_model> const& model)
 	m_flag.swap(flag);
 }
 
+// Dead in retail (never called).
+t_impl& t_impl::operator=(t_impl const& other)
+{
+	t_owned_ptr<t_adv_object_flag> flag;
+
+	if (other.m_flag.get() != 0)
+		flag.reset(new t_adv_object_flag(*other.m_flag));
+	m_model = other.m_model;
+	m_flag_subimage = other.m_flag_subimage;
+	m_model_name = other.m_model_name;
+	m_time_offset = other.m_time_offset;
+	m_flag_color = other.m_flag_color;
+	m_flag.swap(flag);
+	return *this;
+}
+
 } // namespace abstract_stationary_adv_object_details
 
 VA(0x00411f00, 0x4b)
@@ -133,7 +146,7 @@ t_abstract_stationary_adv_object::t_abstract_stationary_adv_object(t_abstract_st
 VA(0x00411f50, 0x194)
 t_abstract_stationary_adv_object::t_abstract_stationary_adv_object(std::string const& model_name)
 {
-	set_model(get_adv_object_model_cache(model_name));
+	set_model(model_name);
 }
 
 VA(0x004120f0, 0xed)
@@ -184,7 +197,7 @@ void t_abstract_stationary_adv_object::draw_shadow_to(unsigned long time, t_abst
 VA(0x00412320, 0x87)
 void t_abstract_stationary_adv_object::draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
                                                         t_abstract_bitmap<unsigned short>& destination,
-                                                        t_screen_point const& point, int unknown) const
+                                                        t_screen_point const& point, int opacity) const
 {
 	int                          frame;
 	t_adv_object_subimage const& image = m_impl->get_subimage(subimage, time, frame);
@@ -239,7 +252,7 @@ t_adv_object_model const& t_abstract_stationary_adv_object::get_model() const
 
 namespace
 {
-	std::string const k_prefix = "adv_object";
+	std::string const k_prefix = t_resource_traits<t_adv_object_model_24>::prefix;
 	std::string const k_extension = ".h4d";
 }
 

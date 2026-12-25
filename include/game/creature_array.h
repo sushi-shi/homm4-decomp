@@ -1,7 +1,7 @@
 // The seven stacks of an army or a garrison.
 //
 // Evidence: the type information of the executable has the bases, and the order of the virtual functions is that of
-// their table. The constructors, read_version (0x00640680) and write (0x006403B0) have the members.
+// their table. The constructors, read_version (0x00640680) and write (0x006403b0) have the members.
 #ifndef CREATURE_ARRAY_H
 #define CREATURE_ARRAY_H
 
@@ -31,11 +31,12 @@ enum t_formation_type
 	k_formation_bridge
 };
 
-// What an army of the computer player does while it waits. A number from 0.
+// What an army that no person leads does while it waits. A number from 0.
 enum t_patrol_type
 {
-	k_patrol_none,
-	k_patrol_radius // stays near the place where it was put
+	k_patrol_none,  // no choice: it wanders freely
+	k_patrol_guard, // attacks what comes near and goes back; the radius is 3, or 1 where guards cannot move, whatever the map says
+	k_patrol_wander // stays inside the radius that the map gives
 };
 
 class t_creature_array : virtual public t_adv_object_map_info, private t_uncopyable
@@ -175,8 +176,8 @@ public:
 	void            move_creatures_from(t_creature_array& other);
 	void            on_begin_turn();
 	void            on_end_turn();
-	bool            preplacement(t_adventure_map& map, int player_number, t_player* player);
-	void            process_new_day(bool in_town);
+	bool            preplacement(t_adventure_map& map, int pass, t_player* player);
+	void            process_new_day(bool creatures_grow);
 	bool            read(std::streambuf& stream);
 	bool            read_from_map(std::streambuf& stream);
 	void            read_postplacement(t_adventure_map& map);
@@ -207,7 +208,7 @@ public:
 	t_creature_stack const* ai_get_most_powerful(float& best, float& total) const;
 	void                    ai_start_turn();
 	float                   ai_value() const;
-	float                   ai_value_creatures(bool unknown) const;
+	float                   ai_value_creatures(bool) const;
 	float                   ai_value_including_dead() const;
 
 	t_creature_stack& operator[](int index)

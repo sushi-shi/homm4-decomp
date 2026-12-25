@@ -188,9 +188,8 @@ namespace
 	{
 		char signature[k_signature_length];
 
-		if (stream.sgetn(signature, sizeof(signature)) != sizeof(signature))
-			return false;
-		if (memcmp(signature, k_signature, sizeof(signature)) != 0)
+		if (::read(stream, signature, sizeof(signature)) != sizeof(signature)
+		    || memcmp(signature, k_signature, sizeof(signature)) != 0)
 			return false;
 		version = get<int>(stream);
 		return version >= k_minimum_version && version <= k_current_version;
@@ -507,7 +506,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	return true;
 }
 
-// Lists the campaigns that must be won before this one.
+// Whether all campaigns that this one needs have been won. "missing" gets the others.
 VA(0x005aa330, 0x249)
 bool t_multi_scenario_campaign_file_header::has_required_campaigns(t_string_vector& missing) const
 {
@@ -641,8 +640,13 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 			t_deflate_filter           filter(buffer, k_carryover_compression);
 			t_cross_campaign_carryover carryover(m_can_carry_out);
 
-			if (m_can_carry_out && !data->write_without_scores(*carryover.get_data_buffer()))
-				throw t_streambuf_read_failure();
+			if (m_can_carry_out)
+			{
+				t_counted_ptr<t_memory_buffer_counted> data_buffer = carryover.get_data_buffer();
+
+				if (!data->write_without_scores(*data_buffer))
+					throw t_streambuf_read_failure();
+			}
 			if (!carryover.write(filter))
 				throw t_streambuf_read_failure();
 		}

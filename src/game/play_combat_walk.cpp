@@ -170,6 +170,7 @@ void t_play_combat_walk::on_idle()
 				suspend_idle_processing();
 				animation_ended();
 				battlefield.check_gate_close();
+				assert(m_handler != 0);
 				m_handler(m_creature);
 				return;
 			}

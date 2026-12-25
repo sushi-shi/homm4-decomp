@@ -13,7 +13,7 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-VA(0x0082FB90, 0x87)
+VA(0x0082fb90, 0x87)
 bool t_script_material_action::read(std::streambuf& stream, int version)
 {
 	if (!t_script_targeted_action<t_script_player_target>::read(stream, version))
@@ -23,7 +23,7 @@ bool t_script_material_action::read(std::streambuf& stream, int version)
 	return true;
 }
 
-VA(0x0082FC20, 0x94)
+VA(0x0082fc20, 0x94)
 bool t_script_material_action::write(std::streambuf& stream) const
 {
 	if (!t_script_targeted_action<t_script_player_target>::write(stream))
@@ -33,14 +33,14 @@ bool t_script_material_action::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x0082FCC0, 0x5c)
+VA(0x0082fcc0, 0x5c)
 void t_script_material_action::add_icons(t_basic_dialog*                                  dialog,
                                          t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	dialog->add_materials(m_materials, true);
 }
 
-VA(0x0082FD20, 0xc5)
+VA(0x0082fd20, 0xc5)
 bool t_script_take_material::read_from_map(std::streambuf& stream, int version)
 {
 	if (!t_script_material_action::read_from_map(stream, version))
@@ -50,7 +50,7 @@ bool t_script_take_material::read_from_map(std::streambuf& stream, int version)
 	return true;
 }
 
-VA(0x0082FDF0, 0xc3)
+VA(0x0082fdf0, 0xc3)
 bool t_script_give_material::read_from_map(std::streambuf& stream, int version)
 {
 	if (!t_script_material_action::read_from_map(stream, version))
@@ -60,7 +60,7 @@ bool t_script_give_material::read_from_map(std::streambuf& stream, int version)
 	return true;
 }
 
-VA(0x0082FEC0, 0x34)
+VA(0x0082fec0, 0x34)
 void t_script_material_action::execute(t_script_context_hero const& context,
                                        t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -70,7 +70,7 @@ void t_script_material_action::execute(t_script_context_hero const& context,
 		player->gain(m_materials);
 }
 
-VA(0x0082FF00, 0x4f)
+VA(0x0082ff00, 0x4f)
 void t_script_material_action::execute(t_script_context_town const& context,
                                        t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -81,7 +81,7 @@ void t_script_material_action::execute(t_script_context_town const& context,
 		player->gain(m_materials);
 }
 
-VA(0x0082FF50, 0x2f)
+VA(0x0082ff50, 0x2f)
 void t_script_material_action::execute(t_script_context_object const& context,
                                        t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -91,7 +91,7 @@ void t_script_material_action::execute(t_script_context_object const& context,
 		player->gain(m_materials);
 }
 
-VA(0x0082FF80, 0x34)
+VA(0x0082ff80, 0x34)
 void t_script_material_action::execute(t_script_context_army const& context,
                                        t_counted_ptr<t_script_action_execution_context>& execution) const
 {

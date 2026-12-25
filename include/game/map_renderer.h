@@ -31,12 +31,8 @@ class t_map_renderer_client
 {
 public:
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size) = 0;
-	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects)
-	{
-	}
-	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
-	{
-	}
+	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
+	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size);
 
 protected:
 	~t_map_renderer_client()
@@ -90,7 +86,7 @@ public:
 	                               t_vector_set<t_map_point_2d> const& points);
 	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
 	                               t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes);
-	static void on_visibility_changed(t_abstract_adventure_map const& adventure_map, int level, int team,
+	static void on_visibility_changed(t_abstract_adventure_map const& adventure_map, int team, int level,
 	                                  t_vector_set<t_visibility_point> const& visibility_points,
 	                                  t_vector_set<t_map_point_2d> const&     shroud_points);
 	static void refresh(t_abstract_adventure_map const& adventure_map);

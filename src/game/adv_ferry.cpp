@@ -117,7 +117,7 @@ void t_adv_ferry::pathing_destination_query(t_adventure_path_point const& point,
 			if ((*ferry)->find_adjacent_space(space, *finder.get_army()))
 			{
 				space.on_bridge = false;
-				finder.push(space, point, 0, 0, 0, k_army_path_state_4);
+				finder.push(space, point, 0, 0, 0, k_army_path_keep_state);
 			}
 		}
 	}

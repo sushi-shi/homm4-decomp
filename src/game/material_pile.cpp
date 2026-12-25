@@ -26,7 +26,7 @@
 namespace
 {
 	DATA(0x00a7309c)
-	char const* k_model_names[k_material_count] =
+	static char const* k_model_names[k_material_count] =
 	{
 		"resources.gold",
 		"resources.wood",
@@ -64,9 +64,9 @@ namespace
 	}
 
 	DATA(0x00abe860)
-	t_object_registration<t_material_pile> k_registration(k_adv_object_material_pile);
+	t_object_registration<t_material_pile> const k_registration(k_adv_object_material_pile);
 	DATA(0x00abe85c)
-	t_object_registration<t_random_material_pile> k_random_registration(k_adv_object_random_material_pile);
+	t_object_registration<t_random_material_pile> const k_random_registration(k_adv_object_random_material_pile);
 }
 
 VA(0x00790fc0, 0x25c)
@@ -133,7 +133,7 @@ void t_material_pile::right_click(t_mouse_event const& event, t_adventure_frame*
 }
 
 VA(0x00791ac0, 0x28)
-float t_material_pile::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+float t_material_pile::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player const* player = army.get_owner();
 

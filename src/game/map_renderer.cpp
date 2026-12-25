@@ -20,6 +20,7 @@
 #include "abstract_adventure_tile.h"
 #include "adventure_map_view_cell.h"
 #include "adventure_object.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "cached_ptr.h"
@@ -38,6 +39,7 @@
 #include "shroud_transition_map.h"
 #include "sorted_clip_list.h"
 #include "tile_color_map.h"
+#include "tile_color_table.h"
 #include "tile_size.h"
 #include "transitions.h"
 #include "uncopyable.h"
@@ -264,6 +266,8 @@ namespace
 namespace map_renderer_details
 {
 	// What all renderers of one map share.
+	//
+	// Evidence: 2002 proves the number and the place of the asserts in add_map_renderer and remove_map_renderer, the wording is ours.
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
@@ -366,6 +370,8 @@ namespace map_renderer_details
 	int t_internal_map_data::add_map_renderer(t_map_renderer* map_renderer, t_counted_ptr<t_tile_color_map>& tile_color_map)
 	{
 		tile_color_map = m_tile_color_map;
+		assert(map_renderer != 0);
+		assert(m_map_renderers.find(map_renderer) == m_map_renderers.end());
 		m_map_renderers.insert(map_renderer);
 		return m_map_renderers.size();
 	}
@@ -635,7 +641,7 @@ namespace
 		}
 	}
 
-	t_shroud_bitmap const& get_shroud_texture()
+	inline t_shroud_bitmap const& get_shroud_texture()
 	{
 		static t_shroud_bitmap instance;
 
@@ -1119,7 +1125,7 @@ namespace
 		g_water_color = convert_to_16_bit(0, 0, 255);
 	}
 
-	inline unsigned short get_passability_color(int color)
+	inline unsigned short get_passability_color(t_passability_color color)
 	{
 		switch (color)
 		{
@@ -1145,13 +1151,13 @@ namespace
 
 		compute_tile_passability_info(adventure_map, point, info);
 
-		int color = info.is_impassable ? k_passability_color_impassable
-		          : info.is_water      ? k_passability_color_water
-		                               : k_passability_color_none;
-		int top_left_color = info.top_left_edge_trigger ? k_passability_color_trigger : color;
-		int top_right_color = info.top_right_edge_trigger ? k_passability_color_trigger : color;
-		int bottom_left_color = info.bottom_left_edge_trigger ? k_passability_color_trigger : color;
-		int bottom_right_color = info.bottom_right_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color color = info.is_impassable ? k_passability_color_impassable
+		                          : info.is_water      ? k_passability_color_water
+		                                               : k_passability_color_none;
+		t_passability_color top_left_color = info.top_left_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color top_right_color = info.top_right_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color bottom_left_color = info.bottom_left_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color bottom_right_color = info.bottom_right_edge_trigger ? k_passability_color_trigger : color;
 
 		if (top_left_color == k_passability_color_none && top_right_color == k_passability_color_none
 		    && bottom_left_color == k_passability_color_none && bottom_right_color == k_passability_color_none)
@@ -1510,7 +1516,7 @@ namespace
 		}
 	};
 
-	t_bitmap_1d<unsigned char>& get_margin_column_shroud_mask()
+	inline t_bitmap_1d<unsigned char>& get_margin_column_shroud_mask()
 	{
 		static t_bitmap_1d<unsigned char> instance(32);
 
@@ -1584,10 +1590,7 @@ public:
 		}
 
 		void operator()(t_draw_terrain_map_adapter, t_level_map_point_2d const& point, t_screen_point const& pos,
-		                t_screen_rect const& clip_rect) const
-		{
-			draw_tile_shroud_mask(m_map, m_team, point, m_dest, pos, clip_rect);
-		}
+		                t_screen_rect const& clip_rect) const;
 
 	private:
 		t_abstract_bitmap<unsigned char>& m_dest;
@@ -1753,6 +1756,22 @@ public:
 	t_margin_texture_layers                            m_margin_texture;
 	t_counted_ptr<t_tile_color_map>                    m_tile_color_map;
 };
+
+void t_map_renderer_client::on_rects_dirtied(std::vector<t_screen_rect> const& rects)
+{
+}
+
+void t_map_renderer_client::on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
+{
+}
+
+void t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::operator()(t_draw_terrain_map_adapter,
+                                                                      t_level_map_point_2d const& point,
+                                                                      t_screen_point const&       pos,
+                                                                      t_screen_rect const&        clip_rect) const
+{
+	draw_tile_shroud_mask(m_map, m_team, point, m_dest, pos, clip_rect);
+}
 
 VA(0x0077d840, 0x38b)
 t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_client* client,
@@ -2044,7 +2063,7 @@ t_vector_set<t_map_point_2d> t_map_renderer::t_impl::build_map_rect_point_set(t_
 	return result;
 }
 
-void t_map_renderer::t_impl::enable_animation(bool enable)
+inline void t_map_renderer::t_impl::enable_animation(bool enable)
 {
 	if (enable == m_is_animation_enabled)
 		return;
@@ -2761,7 +2780,6 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 	t_screen_rect  cells((rect.left + m_view_pos.x) >> 5, (rect.top + m_view_pos.y) >> 5, (rect.right + m_view_pos.x + 31) >> 5,
 	                     (rect.bottom + m_view_pos.y + 31) >> 5);
 	t_screen_point cell_point;
-	t_screen_rect  clip_rect;
 
 	for (cell_point.y = cells.top; cell_point.y < cells.bottom; cell_point.y++)
 	{
@@ -2771,9 +2789,9 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 
 			cell_pos -= m_view_pos;
 
-			t_screen_rect cell_rect(cell_pos, t_screen_point(32, 32));
+			t_screen_rect clip_rect(cell_pos, t_screen_point(32, 32));
 
-			clip_rect = intersection(cell_rect, rect);
+			clip_rect = intersection(clip_rect, rect);
 
 			t_adventure_map_view_cell const& cell = m_map.get_view_cell(m_view_level, cell_point);
 			t_adventure_map_view_cell::t_object_subimage_info const* subimage;
@@ -4142,7 +4160,7 @@ void t_map_renderer::set_team_view(int team)
 		impl->m_team_view = team;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 t_screen_rect t_map_renderer::get_adv_object_extent(int object_id) const
 {
 	t_impl const*                impl = m_impl.get();
@@ -4158,7 +4176,7 @@ t_abstract_adventure_map const& t_map_renderer::get_adventure_map() const
 	return m_impl->m_map;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_map_renderer::get_view_grid() const
 {
 	return m_impl->m_view_grid;
@@ -4170,7 +4188,7 @@ int t_map_renderer::get_view_level() const
 	return m_impl->m_view_level;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_map_renderer::get_view_passability() const
 {
 	return m_impl->m_view_passability;
@@ -4191,7 +4209,7 @@ t_screen_point t_map_renderer::get_view_size() const
 namespace
 {
 	VA(0x00784450, 0xc6)
-	t_internal_map_data* get_internal_map_data_ptr(t_abstract_adventure_map const& adventure_map)
+	inline t_internal_map_data* get_internal_map_data_ptr(t_abstract_adventure_map const& adventure_map)
 	{
 		t_counted_ptr<t_internal_map_data_map> internal_map_list = get_internal_map_list();
 		t_internal_map_data_map::const_iterator internal_map = internal_map_list->find(&adventure_map);
@@ -4651,7 +4669,7 @@ void t_map_renderer::refresh()
 	on_rects_dirtied(rects);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::set_view_grid(bool view_grid)
 {
 	t_impl* impl = m_impl.get();
@@ -4677,7 +4695,7 @@ void t_map_renderer::set_view_level(int level)
 	refresh();
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::set_view_passability(bool view_passability)
 {
 	t_impl* impl = m_impl.get();
@@ -4688,18 +4706,21 @@ void t_map_renderer::set_view_passability(bool view_passability)
 	refresh();
 }
 
-// Only the editor calls this. Each tile has 16 by 16 subtiles, and the low bits of the result tell the subtile. The point is
-// looked up on a level tile:
+// Dead in retail (never called): only the editor calls it.
+//
+// Each tile has 16 by 16 subtiles, and the low bits of the result tell the subtile. The point is looked up on a level tile:
 //
 //        /\            top edge of the tile at the column of the point, where the heights of its corners put it
 //       /| \
 //       \| /           y, from there to the lower edge
 //        \/
 //
+// Evidence: the distances of the calls in 2002 give the order of the points at the start and the operators at the end. There are also
+// two asserts, one in front of `subtile_pos` and one behind `subtile_point`, whose text is not known.
 bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const
 {
-	int const k_subtile_shift = 4;
-	int const k_subtile_count = 1 << k_subtile_shift;
+	static int const k_subtile_shift = 4;
+	static int const k_subtile_count = 1 << k_subtile_shift;
 
 	t_impl const*  impl = m_impl.get();
 	t_map_point_2d tile_point;
@@ -4709,9 +4730,7 @@ bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2
 
 	t_quad<t_abstract_adventure_tile_vertex const&> vertices
 		= impl->m_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, impl->m_view_level));
-	t_screen_point pos = point + impl->m_view_pos;
-
-	pos -= impl->m_map.get_screen_point(tile_point);
+	t_screen_point pos = point + impl->m_view_pos - impl->m_map.get_screen_point(tile_point);
 
 	int top_y = -vertices.top.get_height();
 	int bottom_y = k_adventure_tile_height - vertices.bottom.get_height();
@@ -4735,13 +4754,11 @@ bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2
 	int       tile_bottom_y = (bottom_y - side_y) * (half_width - 1 - side_x) / half_width + side_y;
 	int       y = (pos.y - tile_top_y) * (k_adventure_tile_height - 1 - level_top_y * 2) / (tile_bottom_y - tile_top_y);
 
-	t_map_point_2d subtile_point = convert_screen_point_to_map(t_screen_point(pos.x + half_width, y + level_top_y),
-	                                                           k_adventure_tile_height / k_subtile_count, k_tile_size,
-	                                                           k_subtile_count);
+	t_screen_point subtile_pos(pos.x + half_width, y + level_top_y);
+	t_map_point_2d subtile_point = convert_screen_point_to_map(subtile_pos, k_adventure_tile_height / k_subtile_count,
+	                                                           k_tile_size, k_subtile_count);
 
-	map_point = tile_point;
-	map_point <<= k_subtile_shift;
-	map_point |= subtile_point;
+	map_point = (tile_point << k_subtile_shift) | subtile_point;
 	return true;
 }
 
@@ -4809,16 +4826,15 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 		side_y = next_side_y;
 		if (point.x >= tile_pos.x)
 		{
-			tile_pos.x += half_width;
 			tile_point.column++;
-			tile_pos.y += k_adventure_tile_height / 2;
+			tile_pos.x += half_width;
 		}
 		else
 		{
-			tile_pos.x -= half_width;
 			tile_point.row++;
-			tile_pos.y += k_adventure_tile_height / 2;
+			tile_pos.x -= half_width;
 		}
+		tile_pos.y += k_adventure_tile_height / 2;
 	}
 }
 

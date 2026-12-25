@@ -1,8 +1,8 @@
 // Which ways out of a combat the two sides have, and to which towns they lead.
 //
 // Evidence: partial, and no name is known; homm4-symbols calls the class t_combat_town_info. t_battlefield holds a pointer to
-// it at 0x470, can_retreat (0x0057A5B0), can_surrender (0x0057B1F0) and the town gate (0x0061E6A0) read it. The constructor
-// 0x007E66D0 and the assignment in t_saved_combat (0x0080D540) give the layout.
+// it at 0x470, can_retreat (0x0057a5b0), can_surrender (0x0057b1f0) and the town gate (0x0061e6a0) read it. The constructor
+// 0x007e66d0 and the assignment in t_saved_combat (0x0080d540) give the layout.
 #ifndef COMBAT_ESCAPE_DATA_H
 #define COMBAT_ESCAPE_DATA_H
 
@@ -35,7 +35,7 @@ enum t_escape_status
 	k_escape_possible,
 	k_escape_not_available,
 	k_escape_object_prevents, // the object on the adventure map has a text of its own for it
-	k_escape_from_town,       // no retreat from a town, no surrender to neutral creatures
+	k_escape_from_town_or_to_neutral, // no retreat from a town, no surrender to neutral creatures
 	k_escape_town_blocked,
 	k_escape_town_blocked_by_enemy,
 	k_escape_town_too_close,
@@ -55,12 +55,17 @@ struct t_combat_escape_data
 	{
 		return positions[index];
 	}
+	unsigned int const& get_town_id(int index) const
+	{
+		return town_ids[index];
+	}
 	std::string const& get_town_name(int index) const
 	{
 		return town_names[index];
 	}
 
-	t_adv_map_point             positions[6]; // of the towns: for a retreat of each side, for a surrender and for the town gate
+	// Beside the towns, where the army goes: for a retreat of each side, for a surrender and for the town gate.
+	t_adv_map_point             positions[6];
 	t_qualified_adv_object_type object_type;  // of the place of the combat
 	int                         gold[2]; // of the attacker and the defender
 	t_escape_status             retreat_status[2];

@@ -53,6 +53,8 @@ namespace
 
 		t_cached_ptr<t_sound> get_sound(t_qualified_adv_object_type const& type)
 		{
+			t_adv_object_type object_type = type.get(); // Dead in retail (never read)
+
 			return m_sounds[type.get()].get_sound(type);
 		}
 
@@ -416,9 +418,9 @@ void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map
 			{
 				sound->get_sound_ptr()->stop(true);
 				i = active_sounds.erase(i);
+				continue;
 			}
-			else
-				++i;
+			++i;
 		}
 	}
 }

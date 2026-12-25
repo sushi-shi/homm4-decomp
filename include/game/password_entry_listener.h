@@ -23,7 +23,7 @@ public:
 	void         add_player(t_player* player, t_player_color color);
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 	void         remove_player(t_player_color color);
-	bool         wait_for_passwords(); // false if somebody has cancelled
+	bool         wait_for_passwords(); // false if the player at this computer has cancelled
 
 private:
 	struct t_entry
@@ -34,8 +34,6 @@ private:
 
 	typedef std::map<t_player_color, t_entry> t_entry_map;
 
-	void cancel();
-	void close_dialog();
 	bool is_canceled() const
 	{
 		return m_is_cancelled;

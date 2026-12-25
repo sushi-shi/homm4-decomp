@@ -24,7 +24,7 @@
 namespace
 {
 	DATA(0x00a97f24)
-	t_object_registration<t_adv_teleporter_entrance> k_registration(k_adv_object_teleporter_entrance);
+	t_object_registration<t_adv_teleporter_entrance> const k_registration(k_adv_object_teleporter_entrance);
 }
 
 VA(0x00471060, 0x15e)
@@ -97,7 +97,7 @@ void t_adv_teleporter_entrance::pathing_destination_query(t_adventure_path_point
 		if (exits[i]->find_adjacent_space(space, *finder.get_army()))
 		{
 			space.on_bridge = false;
-			finder.push(space, point, 0, 0, 0, k_army_path_state_4);
+			finder.push(space, point, 0, 0, 0, k_army_path_keep_state);
 		}
 	}
 }

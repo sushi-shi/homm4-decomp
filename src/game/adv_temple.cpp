@@ -30,16 +30,16 @@
 
 #include <assert.h>
 
+enum t_temple_result
+{
+	k_temple_negative, // nobody can pray here
+	k_temple_empty,    // all have done it
+	k_temple_some,     // the army also has creatures that cannot
+	k_temple_positive
+};
+
 namespace
 {
-	enum t_temple_result
-	{
-		k_temple_negative, // nobody can pray here
-		k_temple_empty,    // all have done it
-		k_temple_some,     // the army also has creatures that cannot
-		k_temple_positive
-	};
-
 	int const k_random_map_version = 1;
 
 	DATA(0x00a4f9a4)
@@ -94,14 +94,14 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		{
 			switch (relationship)
 			{
-				case k_alignment_same:
-					show_bonus(creatures[i], 2, get_type(), dialog);
-					has_effect = true;
-					break;
-				case k_alignment_adjacent:
-					show_bonus(creatures[i], 1, get_type(), dialog);
-					has_effect = true;
-					break;
+			case k_alignment_same:
+				show_bonus(creatures[i], 2, get_type(), dialog);
+				has_effect = true;
+				break;
+			case k_alignment_adjacent:
+				show_bonus(creatures[i], 1, get_type(), dialog);
+				has_effect = true;
+				break;
 			}
 		}
 		if (relationship <= k_alignment_adjacent)
@@ -179,18 +179,18 @@ void t_adv_temple::right_click(t_mouse_event const& event, t_adventure_frame* fr
 	{
 		switch (get_result(army, get_alignment(), get_type()))
 		{
-			case k_temple_negative:
-				text = get_text("help.pray.negative");
-				break;
-			case k_temple_empty:
-				text = get_text("help.pray.empty");
-				break;
-			case k_temple_some:
-				text = get_text("help.pray.some");
-				break;
-			default:
-				text = get_text("help.pray.positive");
-				break;
+		case k_temple_negative:
+			text = get_text("help.pray.negative");
+			break;
+		case k_temple_empty:
+			text = get_text("help.pray.empty");
+			break;
+		case k_temple_some:
+			text = get_text("help.pray.some");
+			break;
+		default:
+			text = get_text("help.pray.positive");
+			break;
 		}
 	}
 	show_popup_text(text, event.screen_point);
@@ -201,7 +201,7 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 {
 	bool                    has_effect = false;
 	bool                    is_refused = true;
-	bool                    has_opponent = false;
+	bool                    has_unaffected = false;
 	t_creature_array const& creatures = army->get_creatures();
 	int                     i;
 
@@ -217,13 +217,13 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 				has_effect = true;
 		}
 		else
-			has_opponent = true;
+			has_unaffected = true;
 	}
 	if (is_refused)
 		return k_temple_negative;
 	if (!has_effect)
 		return k_temple_empty;
-	return has_opponent ? k_temple_some : k_temple_positive;
+	return has_unaffected ? k_temple_some : k_temple_positive;
 }
 
 VA(0x00473670, 0x23d)
@@ -276,27 +276,30 @@ bool t_random_temple::preplacement(t_adventure_map& map, int pass)
 		return true;
 	switch (m_linkage_data.get_link_alignment(map, pass))
 	{
-		case t_linkage_data::k_link_life:
-			m_alignment = k_town_life;
-			break;
-		case t_linkage_data::k_link_order:
-			m_alignment = k_town_order;
-			break;
-		case t_linkage_data::k_link_death:
-			m_alignment = k_town_death;
-			break;
-		case t_linkage_data::k_link_chaos:
-			m_alignment = k_town_chaos;
-			break;
-		case t_linkage_data::k_link_nature:
-			m_alignment = k_town_nature;
-			break;
-		case t_linkage_data::k_link_unknown:
-			return true;
-		default:
-			assert(false);
-			m_alignment = random(k_town_might);
-			break;
+	case t_linkage_data::k_link_life:
+		m_alignment = k_town_life;
+		return false;
+	case t_linkage_data::k_link_order:
+		m_alignment = k_town_order;
+		return false;
+	case t_linkage_data::k_link_death:
+		m_alignment = k_town_death;
+		return false;
+	case t_linkage_data::k_link_chaos:
+		m_alignment = k_town_chaos;
+		return false;
+	case t_linkage_data::k_link_nature:
+		m_alignment = k_town_nature;
+		return false;
+	case t_linkage_data::k_link_unknown:
+		return true;
+	default:
+		// k_link_random, the answer for every object without a link, comes here too, so a debug build stops at every
+		// ordinary random temple. That is odd, but the build of 2002 does not decide it: `case k_link_random:` behind
+		// the assertion has the same size and the same calls.
+		assert(false);
+		m_alignment = random(k_town_might);
+		break;
 	}
 	return false;
 }

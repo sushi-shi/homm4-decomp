@@ -1,6 +1,6 @@
 // The objects that flinch and take their damage when the key frame of an attack is shown.
 //
-// Evidence: add (0x005FC5A0), the call operator (0x005FC6A0) and the destructor (0x0056D540) show all members.
+// Evidence: add (0x005fc5a0), the call operator (0x005fc6a0) and the destructor (0x0056d540) show all members.
 #ifndef COMBAT_FLINCH_H
 #define COMBAT_FLINCH_H
 
@@ -18,10 +18,10 @@ class t_combat_flinch : public t_handler_base_1<t_combat_creature&>
 {
 public:
 	t_combat_flinch(t_combat_creature& attacker, t_attackable_object& target, t_combat_action_message const& message,
-	                bool is_retaliation)
+	                bool only_check_robe)
 		: m_attacker(attacker), m_message(message)
 	{
-		add(target, is_retaliation);
+		add(target, only_check_robe);
 	}
 
 	void add(t_attackable_object& target, bool only_check_robe);

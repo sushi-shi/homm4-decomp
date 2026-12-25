@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import re
 import struct
+from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import cache
@@ -25,7 +26,7 @@ from pathlib import Path
 from homm4.compile import cc
 from homm4.core import tsv, wine
 from homm4.core.project import sources
-from homm4.sema import function
+from homm4.sema import function, inlines
 from homm4.vc6 import places, shim
 
 INFO, OPEN, FUNCTION, END_OF_UNIT = 0x4F, 0x53, 0x26, 0x4D      # opcodes
@@ -404,4 +405,19 @@ def show_costs(args: argparse.Namespace) -> int:
         if args.lines:
             for file, line, group in by_line(unit, body):
                 print(f"{len(group):>12}  {file.rsplit(chr(92), 1)[-1]}:{line} | {code_line(file, line)}")
+    return 0
+
+
+def enter_costs(args: argparse.Namespace) -> int:
+    """The costs of the inline functions that these units see, into the table of `homm4 inlines`."""
+    if len(args.unit) > 12:
+        raise SystemExit("[vc6] at most 12 units at once: the largest ones see nearly every header")
+    found = defaultdict(set)
+    for name in args.unit:
+        unit = of(name)
+        for body in unit.bodies:
+            if body.stored and (lines := by_line(unit, body)):
+                file, line, _ = lines[0]
+                found[file.replace("\\", "/").rpartition("/")[2].lower(), line].add(body.stored)
+    print(f"[{inlines.enter_costs(found)} rows have a cost]")
     return 0

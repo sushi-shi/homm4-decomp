@@ -135,7 +135,7 @@ void t_abstract_combat_object::set_shadow_displacement(int displacement, t_battl
 	t_map_point_3d position = m_position;
 
 	m_shadow_displacement = displacement;
-	position.height -= displacement;
+	position.height -= m_shadow_displacement;
 	m_shadow_screen_point = battlefield.subcell_to_screen_point(position);
 }
 
@@ -168,7 +168,7 @@ void t_abstract_combat_object::on_moving()
 }
 
 VA(0x0040f610, 0x3)
-void t_abstract_combat_object::on_moved(bool teleported)
+void t_abstract_combat_object::on_moved(bool cell_changed)
 {
 }
 
@@ -231,10 +231,11 @@ void t_abstract_combat_object::clear_fader()
 VA(0x0040f9e0, 0x22)
 void t_abstract_combat_object::set_alpha(t_battlefield& battlefield, int alpha)
 {
-	if (alpha == m_alpha)
+	assert(alpha >= 0 && alpha <= 15);
+	if (alpha == get_alpha())
 		return;
 	m_alpha = alpha;
-	if (m_list_position != t_list::iterator(0))
+	if (get_list_position() != 0)
 		battlefield.invalidate(*this);
 }
 
@@ -262,7 +263,7 @@ bool t_abstract_combat_object::read_data(std::streambuf& stream, unsigned short 
 		return false;
 	m_alpha = get<unsigned char>(stream);
 	if (version == 0)
-		get<int>(stream);
+		get<long>(stream);
 	m_maximum_alpha = get<unsigned char>(stream);
 	::read(stream, &m_position, sizeof(m_position));
 	return true;

@@ -1,7 +1,7 @@
 // What the computer hires with the funds of a player. It tries every offer on copies of the armies, takes the one that is
 // worth most for its price, and goes on until nothing is worth its price any more.
 //
-// Evidence: the debug map has the class and its functions, the three constructors (0x004874B0, 0x00487820, 0x004879E0) and
+// Evidence: the debug map has the class and its functions, the three constructors (0x004874b0, 0x00487820, 0x004879e0) and
 // the destructor have all members. The names of the members are ours.
 #ifndef CREATURE_PURCHASER_H
 #define CREATURE_PURCHASER_H
@@ -35,10 +35,7 @@ public:
 	virtual ~t_creature_purchaser();
 
 	void                    apply_charges(t_town& town);
-	t_material_array const& get_cost() const
-	{
-		return m_cost;
-	}
+	t_material_array const& get_cost() const;
 	void  go_shopping(t_town& town, t_creature_array& army, t_creature_array* other, bool pay_later);
 	void  go_shopping(t_adv_dwelling& dwelling, t_creature_array& army);
 	float query_shopping_value(); // what the best purchases are worth

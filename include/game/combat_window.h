@@ -115,7 +115,9 @@ public:
 		return m_is_defender;
 	}
 	void load_game();
-	void net_cancel_spell(); // tells the other player that a spell has no effect; the name is a guess
+	// For a summoned creature that found no room: the other computer leaves out a number for creatures too, so that both go on with
+	// the same ones. Our name, after the message.
+	void net_send_skip_creature_id();
 	bool net_request_surrender(); // true if the other player accepts
 	void net_send_retreat();
 	void new_game();
@@ -145,6 +147,11 @@ public:
 	void show_cancel_spell_button(bool is_shown);
 
 private:
+	enum
+	{
+		k_spell_icon_count = 4
+	};
+
 	typedef std::list<t_combat_action_message_displayer*>  t_displayer_list;
 	typedef std::list<t_counted_ptr<t_network_message> >   t_message_list;
 	typedef std::list<t_combat_termination_listener*>      t_termination_listener_list;
@@ -158,6 +165,7 @@ private:
 	void create_displays(t_window* background);
 	void defend_click(t_button* button);
 	void initialize();
+	void melee_click(t_button* button);
 	void net_action_started(t_network_message* message);
 	void net_auto_combat_off(t_network_message* message);
 	void net_begin_move(t_network_message* message);
@@ -179,7 +187,7 @@ private:
 	t_displayer_list                         m_displayers; // that want m_message to be shown
 	t_combat_action_message                  m_message;
 	t_text_window*                           m_action_text;
-	t_spell_icon_window*                     m_spell_icons[4];
+	t_spell_icon_window*                     m_spell_icons[k_spell_icon_count];
 	t_toggle_button*                         m_auto_combat_button;
 	t_counted_ptr<t_battlefield>             m_battlefield;
 	t_battlefield_window*                    m_battlefield_window;

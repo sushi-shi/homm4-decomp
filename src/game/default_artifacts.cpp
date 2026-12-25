@@ -64,7 +64,7 @@ namespace
 		}
 
 	protected:
-		int                                  m_unknown; // nothing sets it
+		int                                  m_unknown; // Dead in retail (never used): neither 2002 nor Complete names it
 		t_counted_ptr<t_artifact_definition> m_definition;
 	};
 
@@ -225,7 +225,7 @@ static t_artifact_effect* get_statue(int amount)
 {
 	t_creature_growth* effect = new t_creature_growth;
 
-	for (int level = 0; level < 4; level++)
+	for (int level = 0; level < t_creature_growth::k_level_count; level++)
 		effect->set_bonus(level, amount);
 	return effect;
 }
@@ -372,9 +372,9 @@ static t_artifact_effect* get_magic_weapon(int amount, int additional_bonus, int
 }
 
 VA(0x006602d0, 0x73)
-static t_artifact_effect* get_spell_charges(t_spell spell, int charges, int recharge_days)
+static t_artifact_effect* get_spell_charges(t_spell spell, int charges, int points_per_round)
 {
-	return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, recharge_days);
+	return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, points_per_round);
 }
 
 VA(0x00660350, 0x6f)
@@ -740,7 +740,7 @@ static t_artifact_trait<t_artifact_type> get_ring_of_light()
 {
 	t_artifact_trait<t_artifact_type> result;
 
-	result << get_magic_weapon(10, 0, 1, true, true, k_damage_unknown_0);
+	result << get_magic_weapon(10, 0, 1, true, true, k_damage_normal);
 
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_power>(k_artifact_target_owner, 25);
@@ -770,7 +770,7 @@ static t_artifact_trait<t_artifact_type> get_tiger_helm()
 	t_artifact_trait<t_artifact_type> result;
 
 	result << get_defense(true, true, k_artifact_target_owner, 50);
-	result << get_magic_weapon(5, 0, 1, true, true, k_damage_unknown_0);
+	result << get_magic_weapon(5, 0, 1, true, true, k_damage_normal);
 	result << get_ability(k_ability_first_strike_immunity);
 	result << get_combined_effect(2);
 	return result;
@@ -1262,6 +1262,8 @@ t_artifact get_default_artifact(t_artifact_type type)
 	return result;
 }
 
+// spell_name comes from a copy of the name that dies in the same line, here and in get_parchment(). It stays good because the
+// copy shares its letters with the string in the table of the spells.
 VA(0x00663d10, 0x472)
 t_artifact get_scroll_artifact(t_spell spell)
 {

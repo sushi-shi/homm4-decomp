@@ -35,10 +35,9 @@ bool t_random_town::read_from_map(std::streambuf& stream, t_progress_handler* ha
 		return false;
 	if (version >= 7)
 	{
-		if (!m_linkage_data.read_from_map(stream))
-			return false;
-		if (!read_map_data(stream, handler, m_has_custom_garrison, m_has_custom_buildings, m_has_custom_school_skills,
-		                   m_allowed_skills, m_required_skills))
+		if (!m_linkage_data.read_from_map(stream)
+		    || !read_map_data(stream, handler, m_has_custom_garrison, m_has_custom_buildings, m_has_custom_school_skills,
+		                      m_allowed_skills, m_required_skills))
 			return false;
 	}
 	else
@@ -63,14 +62,19 @@ bool t_random_town::preplacement(t_adventure_map& map, int pass)
 		else if (get_player_color() == k_player_gray)
 			m_type = random(k_town_type_count);
 		else
-			m_type = map.get_player(map.get_player_number(get_player_color())).get_alignment();
+		{
+			int player_number = map.get_player_number(get_player_color());
+
+			m_type = map.get_player(player_number).get_alignment();
+		}
 
 		t_town_image_level level = get_castle_level();
 		t_two_way_facing   facing = static_cast<t_two_way_facing>(get_major_subtype());
+		char const*        name = get_town_model_name(m_type, level, facing);
 
-		set_model(get_town_model_name(m_type, level, facing));
+		set_model(name);
 		m_town = new t_town(this);
-		m_town->create_spells(k_no_spells, k_all_spells, map);
+		m_town->create_spells(k_town_default_required_spells, k_town_default_potential_spells, map);
 		if (!m_has_custom_buildings)
 			m_town->set_start_buildings();
 		if (!m_has_custom_garrison)

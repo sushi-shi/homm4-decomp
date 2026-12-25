@@ -1,7 +1,6 @@
 // The part of the adventure map that only knows tiles and the places and images of objects.
 //
-// Evidence: only what the units matched so far need is described. The debug map has the names. The order of the virtual
-// functions is that of the tables 0x009705dc and 0x00979aec.
+// Evidence: the debug map has the names. The order of the virtual functions is that of the tables 0x009705dc and 0x00979aec.
 #ifndef ABSTRACT_ADVENTURE_MAP_H
 #define ABSTRACT_ADVENTURE_MAP_H
 
@@ -115,11 +114,11 @@ protected:
 	friend class t_adventure_object;
 
 	void init(t_params const& params);
-	void on_floating_object(int object_id); // it is drawn above the ground from now on
+	void on_floating_object(int object_id); // it is taken off the tiles while it is moved or changed
 	void on_moving_object(int object_id);
 	void on_object_moved(int object_id);
 	void on_object_placed(int object_id);
-	void on_object_sunk(int object_id); // it is drawn on the ground again
+	void on_object_sunk(int object_id); // it is on the tiles again
 	void on_removing_object(int object_id);
 	void set_map_description(std::string const& description);
 	void set_map_difficulty(t_difficulty difficulty);
@@ -153,7 +152,7 @@ inline t_screen_point get_screen_point(t_abstract_adventure_map const& map, t_ab
 	return result;
 }
 
-// Whether a team sees nothing of an object, or saw it once but does not see it now.
+// Fog of war: the team sees none of these tiles now. Shroud: it has never seen one of them.
 bool is_under_fog_of_war(t_abstract_adventure_map const& adventure_map, int team, int object_id);
 bool is_under_shroud(t_abstract_adventure_map const& adventure_map, int team, int object_id);
 bool is_under_fog_of_war(t_abstract_adventure_map const& adventure_map, int team, t_level_map_point_2d const& point,

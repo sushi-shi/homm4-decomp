@@ -26,9 +26,7 @@ DATA(0x0097EC30)
 static int const k_maximum_damage[k_town_image_level_count] = {0, 50, 50, 50};
 
 DATA(0x00A5D880)
-static char const* const k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
-
-static t_external_string const k_text_gate("gate.misc");
+static char const* k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
 
 VA(0x005BF820, 0x17D)
 t_castle_gate::t_castle_gate(t_battlefield& battlefield)
@@ -98,11 +96,13 @@ t_castle_gate::t_castle_gate(t_battlefield& battlefield, t_combat_object_model_c
 	m_animation = k_gate_animation_none;
 }
 
+// Evidence: the debug build has an assert in front of the name, as long as one of two limits; the words are ours.
 VA(0x005C0140, 0x348)
 static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_image_level level, int state, double scale)
 {
 	std::string name;
 
+	assert(state >= 0 && state < 3);
 	if (town_type == k_town_none)
 		name = "garrison.gate.";
 	else
@@ -141,7 +141,7 @@ void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 		return;
 	change_model(get_gate_cache(m_town_type, m_level, state, battlefield.get_model_scale()));
 	if (state == 0)
-		start_animation(battlefield, k_gate_animation_destroy, 0);
+		start_animation(battlefield, k_gate_animation_destroy, t_handler());
 }
 
 VA(0x005C0490, 0x1E9)
@@ -250,7 +250,10 @@ bool t_castle_gate::is_open() const
 {
 	if (m_wounds >= m_hit_points)
 		return true;
-	return m_segments[0]->get_frame() == m_model->get_frame_count() - 1;
+
+	int frame = m_segments[0]->get_frame();
+
+	return frame == m_model->get_frame_count() - 1;
 }
 
 bool t_castle_gate::is_gate() const
@@ -275,7 +278,7 @@ bool t_castle_gate::read(t_combat_reader& reader)
 		return false;
 	m_level = t_town_image_level(get<signed char>(stream));
 	m_town_type = t_town_type(get<signed char>(stream));
-	stream.sgetn((char*)&m_place_position, sizeof(m_place_position));
+	::read(stream, &m_place_position, sizeof(m_place_position));
 	m_hit_points = k_hit_points[m_level];
 	return true;
 }
@@ -290,7 +293,7 @@ bool t_castle_gate::write(t_combat_writer& writer) const
 		return false;
 	put<signed char>(stream, m_level);
 	put<signed char>(stream, m_town_type);
-	stream.sputn((char const*)&m_place_position, sizeof(m_place_position));
+	::write(stream, &m_place_position, sizeof(m_place_position));
 	return true;
 }
 
@@ -304,13 +307,15 @@ void t_castle_gate::remove(t_battlefield& battlefield)
 
 	t_counted_ptr<t_compound_object> reference(this);
 	t_segment_list                   segments;
-	t_segment_list::iterator         it;
 	int                              i;
 
 	for (i = 0; i < m_segments.size(); i++)
 		segments.push_back(m_segments[i]);
 	t_attackable_obstacle::remove(battlefield);
-	for (it = segments.begin(); it != segments.end(); it++)
+
+	t_segment_list::iterator it;
+
+	for (it = segments.begin(); it != segments.end(); ++it)
 		battlefield.remove_gate(*it);
 }
 
@@ -327,6 +332,9 @@ void t_castle_gate::flinch(t_combat_creature const& attacker, t_combat_action_me
 	else
 		flinch_sounds.play(m_town_type);
 }
+
+DATA(0x00AA6148)
+static t_external_string const k_text_gate("gate.misc");
 
 VA(0x005C10F0, 0x14B)
 std::string t_castle_gate::get_object_name() const

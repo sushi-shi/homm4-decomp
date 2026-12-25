@@ -18,6 +18,7 @@
 #include "map_header.h"
 #include "minimum_maximum.h"
 #include "music.h"
+#include "new_map_dialog.h"
 #include "new_map_options_dialog.h"
 #include "options.h"
 #include "owned_ptr.h"
@@ -30,9 +31,6 @@
 #include "toggle_button.h"
 
 #include "va.h"
-
-extern t_external_string const k_text_cancel_button;
-extern t_external_string const k_text_next;
 
 namespace
 {
@@ -103,9 +101,9 @@ VA(0x00678590, 0x184)
 void t_scenario_dialog::set_difficulty(t_difficulty difficulty)
 {
 	m_difficulty_icon->set_frame(k_difficulty_icon_names[difficulty]);
-	m_difficulty_icon->set_help_balloon_text(k_text_difficulty_names[difficulty]);
-	m_difficulty_icon->set_right_click_text(k_text_difficulty_help[difficulty]);
-	m_difficulty_text->set_text(k_text_difficulty_names[difficulty]);
+	m_difficulty_icon->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
+	m_difficulty_icon->set_right_click_text(k_difficulty_help[difficulty]);
+	m_difficulty_text->set_text(k_difficult_balloon_help[difficulty]);
 	if (m_difficulty_left_button.get() != 0)
 	{
 		if (m_difficulty == k_difficulty_novice)
@@ -500,7 +498,7 @@ void t_scenario_dialog::create_scenario_details_controls()
 	text += "\n";
 	text += k_text_map_difficulty;
 	text += ":   ";
-	text += k_text_difficulty_names[map_header.difficulty].c_str();
+	text += k_difficult_balloon_help[map_header.difficulty].c_str();
 	text += "\n";
 	text += k_text_carryover;
 	text += ":   ";

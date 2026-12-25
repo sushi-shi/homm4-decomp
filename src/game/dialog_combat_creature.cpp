@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+#include "army_dialog_base.h"
+#include "army_info_window.h"
 #include "battlefield.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
@@ -27,17 +29,14 @@
 #include "keyword_replacer.h"
 #include "luck_icon_window.h"
 #include "morale_icon_window.h"
+#include "portrait_size.h"
 #include "scrollbar.h"
 #include "spell_icon_window.h"
 #include "spell_properties.h"
 #include "standard_fonts.h"
+#include "town_prison_window.h"
 #include "town_properties.h"
 #include "va.h"
-
-extern t_external_string const k_text_class_level;
-extern t_external_string const k_text_infinity_abbreviation;
-extern t_external_string const k_text_not_applicable;
-extern t_external_string const k_text_shots;
 
 DATA(0x00ab8e20)
 static t_bitmap_group_cache const k_bitmaps("dialog.combat.creature");
@@ -86,7 +85,7 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 	t_bitmap_layer*              layer;
 
 	rect = m_bitmaps->find("portrait")->get_rect() - m_origin;
-	portrait = creature->get_portrait(82, false);
+	portrait = creature->get_portrait(k_large_portrait_size, false);
 	new t_bitmap_layer_cache_window(portrait, rect.top_left(), m_background, true);
 	layer = m_bitmaps->find("portrait_ring");
 	new t_bitmap_layer_window(layer, -m_origin, m_background, true);

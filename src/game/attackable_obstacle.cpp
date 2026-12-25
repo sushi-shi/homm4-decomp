@@ -1,4 +1,4 @@
-// The walls and gates that can be broken in a combat.
+// The gate of a castle and the summoned rocks, which can be broken in a combat.
 #include "precompiled.h"
 #include "attackable_obstacle.h"
 
@@ -21,7 +21,7 @@ t_attackable_obstacle::t_attackable_obstacle(t_combat_object_model_cache const& 
 }
 
 VA(0x00556550, 0x17)
-int t_attackable_obstacle::get_total_hits(bool permanent, t_spell spell) const
+int t_attackable_obstacle::get_total_hits(bool permanent, t_spell ignored_spell) const
 {
 	return m_hit_points - m_wounds;
 }
@@ -107,9 +107,11 @@ void t_attackable_obstacle::place(t_battlefield& battlefield, t_map_point_2d con
 	center.row = cell.row + (size.row >> 1);
 	for (i = 0; i < m_segments.size(); i++)
 	{
-		if (m_segments[i]->get_cell_position() == center)
+		cell = m_segments[i]->get_cell_position();
+		if (cell == center)
 			break;
 	}
+	assert(i < m_segments.size());
 	m_center_segment = m_segments[i];
 	battlefield.added(this);
 }

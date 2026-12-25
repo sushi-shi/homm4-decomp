@@ -6,6 +6,6 @@
 #include "bitmap_layer_cache.h"
 
 extern t_bitmap_group_cache g_town_list_bitmaps;
-extern t_bitmap_layer_cache g_town_list_marker; // around the town on the small map
+extern t_bitmap_layer_cache g_town_marker; // around the town on the small map
 
 #endif

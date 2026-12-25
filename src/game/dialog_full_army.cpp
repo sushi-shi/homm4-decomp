@@ -11,6 +11,7 @@
 #include "creature_array.h"
 #include "creature_array_window.h"
 #include "creature_array_wrapper.h"
+#include "dialog_garrison.h"
 #include "drag_creature.h"
 #include "external_string.h"
 #include "handler.h"
@@ -27,8 +28,6 @@
 #include "va.h"
 
 #include <iostream>
-
-extern t_bitmap_group_cache k_garrison_bitmaps;
 
 DATA(0x00ab91e0)
 static t_external_string const k_text_title("title.full_army");
@@ -68,7 +67,7 @@ private:
 	t_adventure_frame*           m_frame;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	bool                         m_can_create_army;
-	int                          m_unknown_d4;
+	int                          m_unknown_d4; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_creature_array*            m_army;
 	t_creature_array_window*     m_army_window;
 	bool                         m_is_remote;
@@ -161,17 +160,18 @@ void t_dialog_full_army::create_full_army_window()
 	position.y += 72;
 	m_army_window = new t_creature_array_window(position, m_army, t_creature_array_window::k_layout_lower, 0, this,
 	                                            m_frame, true, true);
-	m_army_window->set_unknown_cd(false);
+	m_army_window->set_split_can_be_interrupted(false);
 	m_creature_window = new t_creature_array_window(rect.top_left(), m_creatures,
 	                                                t_creature_array_window::k_layout_upper, 0, this, m_frame, true, true);
-	m_creature_window->set_unknown_cd(false);
+	m_creature_window->set_split_can_be_interrupted(false);
 	m_army_window->link_selection(m_creature_window);
 	m_creature_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_full_army::check_drag_drop));
 	m_army_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_full_army::check_drag_drop));
 	m_army_window->select_first();
 }
 
-// A hero can only move inside a row while no new army can be made.
+// While no new army can be made, no hero can leave the army for the row of those that found no place, also not in exchange; the
+// other way is open.
 VA(0x006b5640, 0xbd)
 void t_dialog_full_army::check_drag_drop(t_creature_array_window::t_drag_drop_validate_data const& data, bool& valid)
 {

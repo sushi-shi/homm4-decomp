@@ -18,6 +18,7 @@
 #include "format_string.h"
 #include "handler.h"
 #include "key_event.h"
+#include "portrait_size.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"
@@ -29,12 +30,6 @@
 
 namespace
 {
-	struct t_ring_place
-	{
-		int row;
-		int column;
-	};
-
 	// One row of rings. A t_creature_array_window has the same layouts.
 	class t_creature_select_array_window : public t_window
 	{
@@ -43,7 +38,8 @@ namespace
 		{
 			k_layout_single, // a row that stands alone
 			k_layout_upper,  // the upper one of two rows
-			k_layout_lower
+			k_layout_lower,
+			k_layout_columns // two rings above each other in every column but the last
 		};
 
 		t_creature_select_array_window(t_screen_rect const& rect, t_creature_array* army, t_layout layout,
@@ -73,10 +69,11 @@ static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}},
 	{{0, 0}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 2}},
 	{{2, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 2}},
+	{{0, 0}, {2, 0}, {0, 1}, {2, 1}, {0, 1}, {2, 2}, {1, 2}},
 };
 
 DATA(0x00a8133c)
-static char const* const k_ring_names[3][3] = {
+static char const* k_ring_names[3][3] = {
 	{"top_left",    "top",    "top_right"   },
 	{"left",        "middle", "right"       },
 	{"bottom_left", "bottom", "bottom_right"},
@@ -137,7 +134,7 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 		t_creature_stack*            creature = &(*army)[i];
 		// Retail bug: the list gets a copy, and nothing deletes this one.
 		t_transformer_window_item*   item = new t_transformer_window_item;
-		t_cached_ptr<t_bitmap_layer> portrait = creature->get_portrait(52, false);
+		t_cached_ptr<t_bitmap_layer> portrait = creature->get_portrait(k_small_portrait_size, false);
 		t_toggle_button*             button = new t_toggle_button(point, this, false);
 
 		int row = k_ring_places[layout][i].row;
@@ -314,7 +311,7 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 
 		for (int i = 0; i < creature->get_backpack_count(); i++)
 			new_creature.add(creature->get_backpack_slot(i), true);
-		items[index].portrait->set_bitmap(get_creature_portrait(new_type, 52), false);
+		items[index].portrait->set_bitmap(get_creature_portrait(new_type, k_small_portrait_size), false);
 		items[index].button->set_help_balloon_text(get_creature_name(new_type, new_number, false, false));
 		items[index].button->enable(false);
 		items[index].number->set_text(format_string("%d", new_number));

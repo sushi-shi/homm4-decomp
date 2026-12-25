@@ -16,7 +16,7 @@ namespace
 {
 
 unsigned long const k_minimum_delay = 20;
-unsigned long const k_maximum_wait = 10;
+unsigned long const k_wait_without_processors = 10;
 
 VA(0x00748740, 0xb7)
 t_counted_ptr<t_idle_list> get_active_idle_processor_ptrs()
@@ -36,7 +36,7 @@ t_counted_ptr<t_idle_list> get_running_processors()
 	return s_running_processors;
 }
 
-} // namespace
+}
 
 VA(0x00748970, 0x190)
 unsigned long t_idle_processor::run()
@@ -44,7 +44,7 @@ unsigned long t_idle_processor::run()
 	t_idle_list& active_processors = *get_active_idle_processor_ptrs();
 
 	if (active_processors.empty())
-		return k_maximum_wait;
+		return k_wait_without_processors;
 
 	unsigned long     time = get_time();
 	t_idle_processor* processor = active_processors.front();

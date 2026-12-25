@@ -65,6 +65,7 @@ protected:
 	void           create_text();
 	void           initialize(t_creature_type type, int available, t_material_array const& funds,
 	                          t_cached_ptr<t_bitmap_group> bitmaps, int cost);
+	void           maximum_clicked(t_button* button);
 	void           purchase_clicked(t_button* button);
 	void           set_ability_icons();
 	void           set_cost_windows(std::vector<t_text_window*>& texts, t_material_array const& cost);
@@ -97,9 +98,9 @@ protected:
 	t_text_window*               m_movement_text;
 	t_text_window*               m_attack_text;
 	t_text_window*               m_defense_text;
-	int                          m_unknown_1a0[3];
+	int                          m_unknown_1a0[3]; // Dead in retail (never used): neither 2002 nor Complete names them
 	t_text_window*               m_speed_text;
-	t_counted_ptr<t_window>      m_unknown_1b0[4];
+	t_counted_ptr<t_window>      m_unknown_1b0[4]; // Dead in retail (never used): the constructor shows them, nothing names them
 };
 
 #endif

@@ -1,6 +1,6 @@
 // The place where a wandering army appears again some time after its defeat.
 //
-// Evidence: the constructor (0x00802CE0) fills all the members.
+// Evidence: the constructor (0x00802ce0) fills all the members.
 #ifndef RESPAWN_POINT_H
 #define RESPAWN_POINT_H
 
@@ -36,7 +36,7 @@ public:
 private:
 	t_town_type     m_alignment;
 	int             m_creature_experience; // 700 at most, and so is the sum with that of the heroes
-	int             m_growth;              // of the experience, in a week
+	int             m_growth;              // of the experience, in a day; saved, but nothing uses it
 	int             m_hero_experience;
 	bool            m_on_water;
 	unsigned char   m_patrol_radius;

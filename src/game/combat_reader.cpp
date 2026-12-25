@@ -8,6 +8,7 @@
 #include "combat_label.h"
 #include "combat_object_registration.h"
 #include "compound_object.h"
+#include "compound_object_model.h"
 #include "quicksand.h"
 #include "stationary_combat_object.h"
 #include "streambuf_operators.h"
@@ -87,6 +88,12 @@ VA(0x0060f710, 0x1d)
 t_castle_gate* t_combat_reader::read_gate()
 {
 	return dynamic_cast<t_castle_gate*>(read_object());
+}
+
+// Dead in retail (never called).
+t_object_segment* t_combat_reader::read_segment()
+{
+	return dynamic_cast<t_object_segment*>(read_object());
 }
 
 VA(0x0060f730, 0x1d)

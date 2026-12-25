@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_army_dialog_base::get_selected_army() const	aa7cb01a13f3	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_base::get_selected_slot() const	0be04d749980	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_base::get_selected_stack()	e04f8c340ea7	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_base::is_restricted(const t_creature_array *) const	a67bf8e01672	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence

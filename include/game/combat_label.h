@@ -1,7 +1,7 @@
 // The little window with the number of a stack, beside the creature.
 //
-// Evidence: the constructor 0x006003D0 and set_creature (0x00600520) give the layout, the size is that of operator new in
-// 0x005EB4A0; the names of the functions are those of the debug build.
+// Evidence: the constructor 0x006003d0 and set_creature (0x00600520) give the layout, the size is that of operator new in
+// 0x005eb4a0; the names of the functions are those of the debug build.
 #ifndef COMBAT_LABEL_H
 #define COMBAT_LABEL_H
 
@@ -49,7 +49,7 @@ public:
 	virtual bool                 read(t_combat_reader& reader);
 	virtual bool                 write(t_combat_writer& writer) const;
 
-	t_map_point_3d compute_position(bool moved) const;
+	t_map_point_3d compute_position(bool avoids_others) const;
 	void           set_selected(bool selected)
 	{
 		m_is_selected = selected;

@@ -8,7 +8,6 @@
 #include "paint_surface.h"
 #include "path_arrow.h"
 #include "tile_size.h"
-#include "windows_game.h"
 
 #include "va.h"
 
@@ -37,7 +36,7 @@ void t_adventure_treasure_map::draw_grayscale()
 	t_screen_rect                                    rect = m_back_buffer->get_rect();
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > source = m_back_buffer;
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > dest = m_gray_buffer;
-	int                                              pitch = source->get_pitch() - rect.width() * sizeof(unsigned short);
+	int                                              skip = source->get_pitch() - rect.width() * sizeof(unsigned short);
 	unsigned short const*                            source_ptr = source->get_data_ptr();
 	unsigned short*                                  dest_ptr = dest->get_data_ptr();
 
@@ -54,8 +53,8 @@ void t_adventure_treasure_map::draw_grayscale()
 			dest_ptr++;
 			source_ptr++;
 		}
-		source_ptr = source->byte_increment(source_ptr, pitch);
-		dest_ptr = dest->byte_increment(dest_ptr, pitch);
+		source_ptr = source->byte_increment(source_ptr, skip);
+		dest_ptr = dest->byte_increment(dest_ptr, skip);
 	}
 }
 

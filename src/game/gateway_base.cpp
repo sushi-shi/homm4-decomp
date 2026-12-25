@@ -12,10 +12,8 @@
 #include "adventure_sounds.h"
 #include "angle.h"
 #include "army.h"
-#include "direction.h"
 #include "external_string.h"
 #include "keyword_replacer.h"
-#include "music.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "player.h"
@@ -116,7 +114,7 @@ namespace
 class t_exit_scanner
 {
 public:
-	t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_base const& exit, bool attack_own_army);
+	t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_base const& exit, bool meet_own_army);
 
 	t_army* get_blocking_army(t_adv_map_point& point);
 
@@ -124,16 +122,16 @@ private:
 	void scan_callback(t_adv_map_point const& trigger_point, t_adv_map_point const& point, bool& stop);
 
 	t_army*               m_blocking_army;
-	bool                  m_is_poor_choice; // one that the army may not attack, or only if there is no other
+	bool                  m_is_poor_choice; // that of an ally, which counts only if there is no other
 	t_gateway_base const& m_exit;
 	t_adventure_map&      m_map;
 	t_army*               m_army;
-	bool                  m_attack_own_army;
+	bool                  m_meet_own_army;
 	t_adv_map_point       m_point;
 };
 
-t_exit_scanner::t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_base const& exit, bool attack_own_army)
-	: m_blocking_army(0), m_is_poor_choice(false), m_exit(exit), m_map(map), m_army(army), m_attack_own_army(attack_own_army)
+t_exit_scanner::t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_base const& exit, bool meet_own_army)
+	: m_blocking_army(0), m_is_poor_choice(false), m_exit(exit), m_map(map), m_army(army), m_meet_own_army(meet_own_army)
 {
 }
 
@@ -157,50 +155,51 @@ void t_exit_scanner::scan_callback(t_adv_map_point const& trigger_point, t_adv_m
 	{
 		t_army* army = m_map.get_adv_object(*object).get_army();
 
-		if (army == 0)
-			continue;
-		if (m_attack_own_army)
+		if (army != 0)
 		{
-			if (army->get_owner_number() == m_army->get_owner_number())
+			if (m_meet_own_army)
 			{
-				m_point = point;
-				m_blocking_army = army;
-				stop = true;
-				return;
+				if (army->get_owner_number() == m_army->get_owner_number())
+				{
+					m_point = point;
+					m_blocking_army = army;
+					stop = true;
+					return;
+				}
+				if ((m_blocking_army == 0 || m_is_poor_choice) && !same_team(army->get_owner(), m_army->get_owner()))
+				{
+					m_point = point;
+					m_blocking_army = army;
+					m_is_poor_choice = false;
+				}
+				else if (m_blocking_army == 0)
+				{
+					m_point = point;
+					m_blocking_army = army;
+					m_is_poor_choice = true;
+				}
 			}
-			if ((m_blocking_army == 0 || m_is_poor_choice) && !same_team(army->get_owner(), m_army->get_owner()))
+			else
 			{
-				m_point = point;
-				m_blocking_army = army;
-				m_is_poor_choice = false;
-			}
-			else if (m_blocking_army == 0)
-			{
-				m_point = point;
-				m_blocking_army = army;
-				m_is_poor_choice = true;
-			}
-		}
-		else
-		{
-			if (!same_team(army->get_owner(), m_army->get_owner()))
-			{
-				m_point = point;
-				m_blocking_army = army;
-				stop = true;
-				return;
-			}
-			if ((m_blocking_army == 0 || m_is_poor_choice) && army->get_owner_number() == m_army->get_owner_number())
-			{
-				m_point = point;
-				m_blocking_army = army;
-				m_is_poor_choice = false;
-			}
-			else if (m_blocking_army == 0)
-			{
-				m_point = point;
-				m_blocking_army = army;
-				m_is_poor_choice = true;
+				if (!same_team(army->get_owner(), m_army->get_owner()))
+				{
+					m_point = point;
+					m_blocking_army = army;
+					stop = true;
+					return;
+				}
+				if ((m_blocking_army == 0 || m_is_poor_choice) && army->get_owner_number() == m_army->get_owner_number())
+				{
+					m_point = point;
+					m_blocking_army = army;
+					m_is_poor_choice = false;
+				}
+				else if (m_blocking_army == 0)
+				{
+					m_point = point;
+					m_blocking_army = army;
+					m_is_poor_choice = true;
+				}
 			}
 		}
 	}
@@ -208,7 +207,7 @@ void t_exit_scanner::scan_callback(t_adv_map_point const& trigger_point, t_adv_m
 } // namespace
 
 VA(0x00723e70, 0x10fe)
-void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_adventure_frame* frame, bool attack_own_army,
+void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_adventure_frame* frame, bool meet_own_army,
                                    std::string const& text, t_handler_1<t_army*> handler)
 {
 	t_adv_map_point point;
@@ -225,7 +224,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 	}
 	if (!exit.find_adjacent_space(point, *army))
 	{
-		t_exit_scanner scanner(*map, army, exit, attack_own_army);
+		t_exit_scanner scanner(*map, army, exit, meet_own_army);
 		t_army*        blocking_army = scanner.get_blocking_army(trigger_point);
 
 		if (blocking_army == 0)
@@ -244,7 +243,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 				frame->get_map_window()->center_view(blocking_army->get_position());
 				paint_windows();
 			}
-			if (!attack_own_army && same_team(army->get_owner(), blocking_army->get_owner()))
+			if (!meet_own_army && same_team(army->get_owner(), blocking_army->get_owner()))
 			{
 				if (army->get_owner() != 0 && !army->get_owner()->is_computer())
 				{

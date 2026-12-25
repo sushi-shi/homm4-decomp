@@ -17,10 +17,10 @@
 namespace
 {
 	DATA(0x00a78cb4)
-	char g_read_mode[] = "rb"; // not the string of add_resource_file
+	static char g_read_mode[] = "rb"; // not the string of add_resource_file
 
 	DATA(0x00ac1a00)
-	t_resource_directory g_directory;
+	static t_resource_directory g_directory;
 }
 
 // Null for a resource that does not exist or is not in a file.
@@ -55,11 +55,17 @@ int find_resource_offset(std::string name)
 	return entry->m_offset;
 }
 
+// Dead in retail (never called): the archives stay open until the program ends.
+void close_resource_directory()
+{
+	g_directory.m_entries.clear();
+}
+
 static void add_alias(std::string name, std::string alias, t_resource_directory& directory);
 
 // Adds the files of a folder that hold one resource each. They do not take the place of resources that are there already.
 //
-// Retail bug: the search is never closed.
+// Retail bug: the search is never closed. A file that is no archive gets the size of the one before it.
 VA(0x007ff070, 0x671)
 void add_resource_folder(char const* folder)
 {
@@ -103,7 +109,7 @@ void add_resource_folder(char const* folder)
 			{
 				entry.m_offset = file_dir[0].m_offset;
 				file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
-				entry.m_length = get<int>(file);
+				entry.m_uncompressed_size = get<int>(file);
 			}
 		}
 		entry.m_file = new t_external_resource(folder, find_data.name);
@@ -150,6 +156,7 @@ bool add_resource_file(char const* file_name, t_resource_directory& directory)
 	t_resource_entry                                                entry;
 	std::map<std::string, int, t_string_insensitive_less>::iterator found;
 	int                                                             i;
+	int                                                             index;
 
 	if (!file_dir.read(*stream))
 		return false;
@@ -170,10 +177,9 @@ bool add_resource_file(char const* file_name, t_resource_directory& directory)
 		entry.m_offset = file_dir[i].m_offset;
 		entry.m_file = new t_resource_file(file);
 		stream->pubseekpos(entry.m_offset + file_dir[i].get_length() - 4);
-		entry.m_length = file_dir[i].get_uncompressed_size();
+		entry.m_uncompressed_size = file_dir[i].get_uncompressed_size();
 
-		int index = directory.m_entries.size();
-
+		index = directory.m_entries.size();
 		directory.m_entries.push_back(entry);
 		directory.m_indices.insert(std::make_pair(entry.m_name, index));
 	}
@@ -203,4 +209,16 @@ t_resource_entry const* find_resource(std::string name, t_resource_directory con
 	if (index == directory.m_indices.end())
 		return 0;
 	return &directory.m_entries[index->second];
+}
+
+// Dead in retail (never called): only the editor calls it.
+t_resource_entry const* get_resource(int index)
+{
+	return &g_directory.m_entries[index];
+}
+
+// Dead in retail (never called): only the editor calls it.
+int get_resource_count()
+{
+	return g_directory.m_entries.size();
 }

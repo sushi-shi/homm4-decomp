@@ -1,7 +1,7 @@
 // What stands on the adventure map, belongs to a player and can hold a garrison: a mine or a garrison.
 //
-// Evidence: all its functions; the constructor (0x007D3B30) sets every member, and write_events
-// (0x007D4FD0) names the lists of events. The names of the scriptable events follow from the callers of execute_script.
+// Evidence: all its functions; the constructor (0x007d3b30) sets every member, and write_events
+// (0x007d4fd0) names the lists of events. The names of the scriptable events follow from the callers of execute_script.
 #ifndef OWNABLE_GARRISONABLE_ADV_OBJECT_H
 #define OWNABLE_GARRISONABLE_ADV_OBJECT_H
 
@@ -55,7 +55,7 @@ public:
 	virtual void                               on_end_turn();
 	virtual void                               on_event_record_start();
 	virtual void                               place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool                               preplacement(t_adventure_map& map, int player_number);
+	virtual bool                               preplacement(t_adventure_map& map, int pass);
 	virtual bool                               process_continuous_events(t_adventure_map& map);
 	virtual void                               process_new_day();
 	virtual bool                               process_timed_events(t_adventure_map& map, bool new_day);
@@ -70,7 +70,7 @@ public:
 protected:
 	virtual int compute_scouting_range() const;
 	void        execute_script(t_garrison_scriptable_event event, t_army* army);
-	void        place_gravestone(); // the garrison leaves as an army
+	void        place_gravestone(); // next to it, for the dead heroes who are left of a beaten garrison
 	bool        read(std::streambuf& stream, t_qualified_adv_object_type const& type);
 	bool        read_data_from_map(std::streambuf& stream, unsigned short version);
 	bool        read_version(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);

@@ -29,8 +29,8 @@ public:
 	~t_sorted_clip_list();
 
 	void clear(t_screen_rect const& rect);
-	void insert(t_screen_rect const& rect, bool unknown);
-	void insert(std::list<t_screen_rect> const& rects, bool unknown);
+	void insert(t_screen_rect const& rect, bool);
+	void insert(std::list<t_screen_rect> const& rects, bool);
 	void intersect(t_screen_rect const& rect);
 	void intersect(t_screen_rect const& rect, std::list<t_screen_rect>& result);
 	void offset(t_screen_point const& distance);
@@ -56,7 +56,7 @@ protected:
 	void split_rect(t_quadtree_node& node, t_screen_rect& hole, std::list<t_screen_rect>& pieces);
 	void split_tree_against_rect(t_quadtree_node& node, t_screen_rect& hole, std::list<t_screen_rect>& pieces, int level);
 
-	t_screen_rect                    m_unknown_0;
+	t_screen_rect                    m_unknown_0; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_rect_list_cache> m_free_rects;
 	unsigned int                     m_intersect_limit; // a larger area is not searched with the tree
 	unsigned int                     m_insert_limit;

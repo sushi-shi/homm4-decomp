@@ -28,8 +28,10 @@
 
 class t_adv_artifact_pile;
 class t_adventure_frame;
+class t_bitmap_group_cache;
 class t_bitmap_layer_cache_window;
 class t_combat_model_window;
+class t_external_string;
 class t_hero;
 class t_luck_icon_window;
 class t_morale_icon_window;
@@ -87,23 +89,13 @@ protected:
 	{
 		return m_selected_slot;
 	}
-	t_stack_with_backpack* get_selected_stack()
-	{
-		if (m_selected_army == 0)
-			return 0;
-		if (m_selected_slot < 0)
-			return 0;
-		return dynamic_cast<t_stack_with_backpack*>(&(*m_selected_army)[m_selected_slot]);
-	}
+	t_stack_with_backpack* get_selected_stack();
 	virtual void get_transfer_costs(int& creature_cost, int& army_cost) const;
 	void         handle_selected_stack_removal();
 	void         hide_potions(t_button* button);
 	void         highlight_artifact_slots();
 	virtual bool is_restricted(bool army) const; // the army or the other creatures
-	bool         is_restricted(t_creature_array const* creatures) const
-	{
-		return is_restricted(creatures == m_army);
-	}
+	bool         is_restricted(t_creature_array const* creatures) const;
 	virtual bool key_down(t_key_event event);
 	void         move_down_clicked(t_button* button);
 	void         move_up_clicked(t_button* button);
@@ -126,18 +118,18 @@ protected:
 	t_army*                                m_army;
 	t_counted_ptr<t_creature_array_window> m_army_window;
 	t_counted_ptr<t_bitmap_layer_window>   m_shots_icon;
-	std::vector<int>                       m_unknown_e0;
+	std::vector<int>                       m_unknown_e0; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_creature_array_window> m_creature_window;
-	std::vector<int>                       m_unknown_f4;
-	std::vector<int>                       m_unknown_104;
+	std::vector<int>                       m_unknown_f4;  // Dead in retail (never used): neither 2002 nor Complete names it
+	std::vector<int>                       m_unknown_104; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_drag_artifact_source*                m_artifact_windows[k_artifact_slot_count];
 	t_drag_artifact_source*                m_backpack_windows[k_backpack_size];
-	t_counted_ptr<t_window>                m_unknown_174;
-	t_counted_ptr<t_window>                m_unknown_178;
+	t_counted_ptr<t_window>                m_unknown_174; // Dead in retail (never used): neither 2002 nor Complete names it
+	t_counted_ptr<t_window>                m_unknown_178; // Dead in retail (never used): neither 2002 nor Complete names it
 	int                                    m_backpack_offset;
 	t_scrollbar*                           m_scrollbar;
 	bool                                   m_potions_are_hidden; // they stand behind the other artifacts
-	t_counted_ptr<t_window>                m_unknown_188;
+	t_counted_ptr<t_window>                m_unknown_188;        // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_text_window>           m_class_text;
 	t_combat_model_window*                 m_model_window;
 	t_creature_array*                      m_creatures;
@@ -185,7 +177,7 @@ protected:
 	t_creature_array_window*               m_selected_window;
 	int                                    m_selected_slot;
 	t_counted_ptr<t_text_window>           m_shots_text;
-	t_counted_ptr<t_window>                m_unknown_2a0;
+	t_counted_ptr<t_window>                m_unknown_2a0; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_skill_icon>            m_skill_icons[k_skill_rows][k_skill_columns];
 	t_counted_ptr<t_text_window>           m_speed_text;
 	t_counted_ptr<t_text_window>           m_spell_points_text;
@@ -208,5 +200,9 @@ protected:
 
 	t_town* m_town;
 };
+
+extern t_bitmap_group_cache    g_army_layout;
+extern t_external_string const k_text_infinity_abbreviation;
+extern t_external_string const k_text_not_applicable;
 
 #endif

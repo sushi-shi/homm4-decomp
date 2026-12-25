@@ -1,6 +1,6 @@
 // A stack of creatures of one kind.
 //
-// Evidence: the constructors, the copy constructor (inline in clone, 0x0063E3C0) and t_creature::read (0x0063E000) have the
+// Evidence: the constructors, the copy constructor (inline in clone, 0x0063e3c0) and t_creature::read (0x0063e000) have the
 // members.
 #ifndef CREATURE_H
 #define CREATURE_H
@@ -40,7 +40,7 @@ public:
 	virtual float                        get_defense_reduction(bool ranged) const;
 	virtual int                          get_experience_value(int count) const; // of the whole stack if count is negative
 	virtual int                          get_hit_points() const;
-	virtual void                         get_income(int days, t_material_array& result) const;
+	virtual void                         get_income(int day, t_material_array& result) const;
 	virtual int                          get_magic_resistance(int percentage, t_spell spell) const;
 	virtual int                          get_maximum_spell_points() const;
 	virtual t_missile_type               get_missile_type() const;
@@ -50,14 +50,14 @@ public:
 	virtual int                          get_number() const;
 	virtual float                        get_offense(bool ranged) const;
 	virtual float                        get_offense(bool ranged, t_creature_array const& army) const;
-	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool living) const;
+	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool as_living) const;
 	virtual std::string                  get_right_click_text() const;
 	virtual int                          get_shots() const;
 	virtual int                          get_speed() const;
 	virtual int                          get_speed(t_creature_array const& army) const;
 	virtual int                          get_spell_points() const;
 	virtual int                          get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data,
-	                                                     int base) const; // the number of creatures if base is negative
+	                                                     int number) const; // a negative number stands for that of the stack
 	virtual t_skill_mastery              get_stealth_level() const;
 	virtual int                          get_stoning_chance() const;
 	virtual bool                         has_ability(t_creature_ability ability) const;
@@ -66,7 +66,7 @@ public:
 	virtual bool                         is_undead() const;
 	virtual bool                         knows_spell(t_spell spell) const;
 	virtual bool                         preplacement(t_adventure_map& map, int pass, t_player* player);
-	virtual void                         process_new_day(t_player* player, bool in_town, t_creature_array* army, int day);
+	virtual void                         process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day);
 	virtual bool                         read(std::streambuf& stream);
 	virtual bool                         read_from_map(std::streambuf& stream);
 	virtual void                         remove(int count);

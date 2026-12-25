@@ -237,7 +237,7 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 		for (position.column = rect.left(); position.column < rect.right(); position.column++)
 		{
 			if (map->can_place_new_boat(position, false))
-				finder.push(position, point, point.movement_left, 0, 0, k_army_path_state_2);
+				finder.push(position, point, point.movement_left, 0, 0, k_army_path_at_sea);
 		}
 	}
 }
@@ -247,11 +247,14 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 {
 	t_path_search_type type = finder.get_path_type();
 
-	if (type == k_path_search_7)
+	if (type == k_path_search_destinations)
 	{
 		if (same_team(get_owner(), finder.get_army()->get_owner()))
 			return;
-		if (finder.get_army()->get_living_hero_count() == 0)
+
+		t_creature_array const* army = finder.get_army();
+
+		if (army->get_living_hero_count() == 0)
 			return;
 
 		t_adventure_map* map = get_map();
@@ -259,12 +262,12 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 
 		if (!find_new_ship_position(position))
 			return;
-		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(), k_army_path_state_2);
+		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(), k_army_path_at_sea);
 		return;
 	}
-	if (type != k_path_search_2)
+	if (type != k_path_search_caravan)
 		return;
-	if (point.state != 0)
+	if (point.state != k_army_path_on_land)
 		return;
 
 	t_creature_array* army = finder.get_army();

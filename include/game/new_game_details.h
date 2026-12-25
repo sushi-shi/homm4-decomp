@@ -26,7 +26,7 @@ public:
 	{
 		return m_show_human_players;
 	}
-	bool number_of_maps_checked() const
+	bool number_of_maps_checked() const // in spite of the name: the box for the type of the maps
 	{
 		return m_show_map_type;
 	}
@@ -47,7 +47,7 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_icons;
 	bool                         m_show_size;
 	bool                         m_show_difficulty;
-	bool                         m_unknown_102;
+	bool                         m_unknown_102; // Dead in retail (never used): perhaps the older "Number of Maps", which is not proven
 	bool                         m_show_map_type;
 	bool                         m_show_players;
 	bool                         m_show_human_players;

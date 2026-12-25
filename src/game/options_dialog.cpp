@@ -3,7 +3,6 @@
 #include "options_dialog.h"
 
 #include "bitmap_group_cache.h"
-#include "bitmap_layer_window.h"
 #include "button.h"
 #include "configuration.h"
 #include "external_string.h"
@@ -47,6 +46,7 @@ t_options_dialog::t_options_dialog(t_window* parent)
 	: t_dialog_options_base(parent, k_options_bitmaps.get())
 {
 	t_screen_rect  rect;
+	t_screen_point position(0, 0); // Dead in retail (never read)
 	t_text_window* window;
 
 	m_resolution = t_window::get_main_window()->get_width();
@@ -87,19 +87,19 @@ void t_options_dialog::create_checkboxes()
 	button = add_checkbox("800", handler, m_resolution == 800, "800 x 600");
 	m_resolution_buttons.add(button);
 	set_help(button, help, "800_600");
-	button->enable(g_screen_resolutions[0].is_available);
+	button->enable(g_game_graphics_modes[0].is_available);
 
 	handler = add_2nd_argument(bound_handler(*this, &t_options_dialog::resolution_clicked), 1024);
 	button = add_checkbox("1024", handler, m_resolution == 1024, "1024 x 768");
 	m_resolution_buttons.add(button);
 	set_help(button, help, "1024_768");
-	button->enable(g_screen_resolutions[1].is_available);
+	button->enable(g_game_graphics_modes[1].is_available);
 
 	handler = add_2nd_argument(bound_handler(*this, &t_options_dialog::resolution_clicked), 1280);
 	button = add_checkbox("1280", handler, m_resolution == 1280, "1280 x 1024");
 	set_help(button, help, "1280_1024");
 	m_resolution_buttons.add(button);
-	button->enable(g_screen_resolutions[2].is_available);
+	button->enable(g_game_graphics_modes[2].is_available);
 
 	m_full_screen = in_full_screen_mode();
 	handler = bound_handler(*this, &t_options_dialog::full_screen_clicked);

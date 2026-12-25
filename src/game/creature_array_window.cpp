@@ -3,6 +3,7 @@
 #include "abbreviate_number.h"
 #include "adventure_frame.h"
 #include "artifact.h"
+#include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
@@ -17,6 +18,7 @@
 #include "hero.h"
 #include "keyword_replacer.h"
 #include "mouse_event.h"
+#include "portrait_size.h"
 #include "simple_dialog.h"
 #include "split_creatures_dialog.h"
 #include "standard_fonts.h"
@@ -128,9 +130,8 @@ void t_drop_target::mouse_move(t_mouse_event const& event)
 {
 	t_drag_creature* creature = dynamic_cast<t_drag_creature*>(get_drag_object());
 
-	if (creature == 0 || !m_window->is_valid_drag_drop(creature, m_slot))
-		return;
-	m_window->set_highlight(m_slot, true);
+	if (creature != 0 && m_window->is_valid_drag_drop(creature, m_slot))
+		m_window->set_highlight(m_slot, true);
 }
 
 VA(0x00643460, 0x6f)
@@ -138,9 +139,8 @@ void t_drop_target::mouse_leaving(t_window* old_window, t_window* new_window, t_
 {
 	t_drag_creature* creature = dynamic_cast<t_drag_creature*>(get_drag_object());
 
-	if (creature == 0 || !m_window->is_valid_drag_drop(creature, m_slot))
-		return;
-	m_window->set_highlight(m_slot, false);
+	if (creature != 0 && m_window->is_valid_drag_drop(creature, m_slot))
+		m_window->set_highlight(m_slot, false);
 }
 
 VA(0x006434d0, 0x29d)
@@ -250,13 +250,14 @@ void t_creature_array_window::t_bar_graph::set(int value, int maximum)
 		maximum = 1;
 		value = 0;
 	}
-	else if (value < 0)
+	if (value < 0)
 		value = 0;
 	if (value > maximum)
 		value = maximum;
 
-	int width = m_bar->get_bitmap()->get_width() * value / maximum;
+	int width = m_bar->get_bitmap()->get_width();
 
+	width = width * value / maximum;
 	rect = m_bar->get_screen_rect();
 	rect.right = rect.left + width;
 	m_bar->move_screen_rect(rect, true);
@@ -269,16 +270,10 @@ void t_creature_array_window::t_bar_graph::set_visible(bool visible)
 }
 
 DATA(0x00a64428)
-static char const* const k_ring_names[3][3] = {
+static char const* k_ring_names[3][3] = {
 	{ "top_left", "top", "top_right" },
 	{ "left", "middle", "right" },
 	{ "bottom_left", "bottom", "bottom_right" }
-};
-
-struct t_ring_place
-{
-	int row;
-	int column;
 };
 
 DATA(0x00984b50)
@@ -302,7 +297,7 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	m_accepts_others = accepts_others;
 	m_allow_drags = allow_drags;
 	m_selects_many = false;
-	m_unknown_cd = true;
+	m_split_can_be_interrupted = true;
 	m_frame = frame;
 	m_linked_windows = new t_linked_windows(this);
 
@@ -388,7 +383,7 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 VA(0x00644a60, 0x24e)
 t_creature_array_window::~t_creature_array_window()
 {
-	if (m_linked_windows != 0)
+	if (m_linked_windows.get() != 0)
 		m_linked_windows->on_destroy_window(this);
 }
 
@@ -401,11 +396,8 @@ void t_creature_array_window::on_close()
 VA(0x00644cb0, 0x15)
 int t_creature_array_window::get_frame_height() const
 {
-	return m_windows[0].m_ring->get_screen_rect().height();
+	return m_windows[0].m_ring->get_height();
 }
-
-extern t_external_string const k_text_hit_points;
-extern t_external_string const k_text_spell_points;
 
 VA(0x00644cd0, 0x9fc)
 void t_creature_array_window::update(bool dragging)
@@ -434,7 +426,7 @@ void t_creature_array_window::update(bool dragging)
 		t_creature_stack&   stack = (*m_army)[i];
 		std::string         help = stack.get_right_click_text();
 
-		window.m_portrait->set_bitmap(stack.get_portrait(52, false), false);
+		window.m_portrait->set_bitmap(stack.get_portrait(k_small_portrait_size, false), false);
 		if (stack.get_number() == 0)
 		{
 			window.m_inset->set_visible(false);
@@ -505,23 +497,21 @@ void t_creature_array_window::update(bool dragging)
 VA(0x006456d0, 0x32)
 void t_creature_array_window::cancel_divide_mode()
 {
-	if (m_in_divide_mode)
-	{
-		m_in_divide_mode = false;
-		m_divide_mode_handler();
-		update(false);
-	}
+	if (!m_in_divide_mode)
+		return;
+	m_in_divide_mode = false;
+	m_divide_mode_handler();
+	update(false);
 }
 
 VA(0x00645710, 0x4f)
 void t_creature_array_window::set_divide_mode(t_handler const& handler)
 {
-	if (!m_in_divide_mode)
-	{
-		m_in_divide_mode = true;
-		m_divide_mode_handler = handler;
-		update(false);
-	}
+	if (m_in_divide_mode)
+		return;
+	m_in_divide_mode = true;
+	m_divide_mode_handler = handler;
+	update(false);
 }
 
 VA(0x00645760, 0x33)
@@ -549,6 +539,17 @@ void t_creature_array_window::toggle_highlight(int slot)
 
 	windows.m_ring->set_visible(highlighted);
 	windows.m_highlight->set_visible(!highlighted);
+}
+
+// Dead in retail (never called).
+bool t_creature_array_window::is_slot_highlighted(int slot)
+{
+	if (slot < 0 || slot > t_creature_array::k_size)
+		return false;
+
+	t_creature_windows& windows = m_windows[slot];
+
+	return windows.m_highlight->is_visible();
 }
 
 VA(0x00645800, 0x160)
@@ -638,7 +639,7 @@ bool t_creature_array_window::select_next()
 		m_selected_slot = 0;
 
 	int i;
-	int slot;
+	int slot = 0;
 
 	for (i = 1; i < t_creature_array::k_size; i++)
 	{
@@ -664,7 +665,7 @@ bool t_creature_array_window::select_prev()
 		m_selected_slot = 0;
 
 	int i;
-	int slot;
+	int slot = 0;
 
 	for (i = 1; i < t_creature_array::k_size; i++)
 	{
@@ -710,21 +711,24 @@ static t_external_string const k_text_needs_movement_many("needs_movement.do.dia
 VA(0x00646380, 0x2f1)
 bool t_creature_array_window::check_transfer_cost(t_creature_stack const& stack, int slot, int cost)
 {
-	if (stack.is_dead() || stack.get_raw_adventure_movement_left() >= cost)
+	if (stack.is_dead())
 		return true;
+	if (stack.get_raw_adventure_movement_left() < cost)
+	{
+		std::string text;
+		std::string name;
 
-	std::string text;
-	std::string name;
-
-	if (stack.get_number() == 1)
-		text = k_text_needs_movement_one;
-	else
-		text = k_text_needs_movement_many;
-	name = stack.get_name(true, -1);
-	text = replace_keywords(text, "%the_creature", name, "%the_creatures", name);
-	show_popup_text(text, m_windows[slot].m_portrait);
-	set_highlight(slot, false);
-	return false;
+		if (stack.get_number() == 1)
+			text = k_text_needs_movement_one;
+		else
+			text = k_text_needs_movement_many;
+		name = stack.get_name(true, -1);
+		text = replace_keywords(text, "%the_creature", name, "%the_creatures", name);
+		show_popup_text(text, m_windows[slot].m_portrait);
+		set_highlight(slot, false);
+		return false;
+	}
+	return true;
 }
 
 VA(0x00646680, 0x170)
@@ -765,7 +769,7 @@ void t_creature_array_window::add(t_counted_ptr<t_creature_stack> stack, int slo
 		}
 	}
 	m_army->add(stack, slot);
-	changed(k_creature_array_change_added);
+	m_change_handler(k_creature_array_change_added);
 }
 
 VA(0x006467f0, 0x43a)
@@ -797,7 +801,7 @@ bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int 
 	dialog = new t_split_creatures_dialog(type, stack.get_number(), dest.get_number(), m_frame, source_minimum,
 	                                      dest_minimum);
 	dialog->set_cursor(get_cursor(false), true);
-	dialog->set_unknown_100(m_unknown_cd);
+	dialog->set_can_be_interrupted(m_split_can_be_interrupted);
 	if (!dialog->run_modal(false))
 		return false;
 
@@ -858,9 +862,12 @@ bool t_creature_array_window::is_valid_drag_drop(t_drag_artifact* drag, int slot
 
 void t_creature_array_window::accept_artifact_drag(t_drag_artifact* drag, int slot)
 {
-	t_artifact artifact = drag->get_artifact();
+	assert(is_valid_drag_drop(drag, slot));
 
-	(*m_army)[slot].add(artifact, true);
+	t_artifact        artifact = drag->get_artifact();
+	t_creature_stack& stack = (*m_army)[slot];
+
+	stack.add(artifact, true);
 	drag->accepted(this);
 	m_change_handler(k_creature_array_change_artifact);
 }
@@ -869,6 +876,7 @@ VA(0x00646c50, 0xe5)
 bool t_creature_array_window::is_valid_drag_drop(t_drag_creature* drag, int slot)
 {
 	t_creature_array_window*        source = drag->get_source_window();
+	int                             source_slot = drag->get_slot();
 	t_counted_ptr<t_creature_stack> stack = drag->get_data();
 
 	if (source != this && !m_accepts_others)
@@ -887,6 +895,8 @@ bool t_creature_array_window::is_valid_drag_drop(t_drag_creature* drag, int slot
 VA(0x00646d40, 0x538)
 void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int slot)
 {
+	assert(is_valid_drag_drop(drag, slot));
+
 	t_creature_array_window* source = drag->get_source_window();
 	int                      source_slot = drag->get_slot();
 
@@ -897,7 +907,7 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 	int                             other_cost = 0;
 	t_creature_stack&               dest = (*m_army)[slot];
 	t_counted_ptr<t_creature_stack> stack;
-	t_creature_array*               source_army = source->m_army;
+	t_creature_array*               source_army = source->get_army();
 
 	if (drag->use_split_dialog())
 		stack = &(*source_army)[source_slot];
@@ -959,7 +969,7 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 	set_highlight(slot, false);
 	select_creature(slot);
 	update(false);
-	changed(k_creature_array_change_dropped);
+	m_change_handler(k_creature_array_change_dropped);
 }
 
 VA(0x00647280, 0x3d6)
@@ -1039,8 +1049,8 @@ int t_creature_array_window::get_transfer_cost(t_creature_stack const& stack, t_
 VA(0x00647660, 0x442)
 void t_creature_array_window::swap(t_creature_array_window* other)
 {
-	t_creature_array& army = *m_army;
 	t_creature_array& other_army = *other->m_army;
+	t_creature_array& army = *m_army;
 	int               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)

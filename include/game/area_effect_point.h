@@ -2,7 +2,8 @@
 //
 // Evidence: the constructor is expanded in generate_base_area_effect_point_set (0x0050D100), generate_ranged (0x005DFF50) sets
 // the range factor. The debug map has the names of the functions; the first number has no name there. The numbers of the shapes
-// come from the radius that 0x0050D100 takes for them, and from the two that generate_ranged asks for.
+// come from the radius that 0x0050D100 takes for them, and from the two that generate_ranged asks for. 0 and 1 have neither: no
+// caller asks for them, and 0x0050D100 asserts that nobody does.
 #ifndef AREA_EFFECT_POINT_H
 #define AREA_EFFECT_POINT_H
 
@@ -10,6 +11,7 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "map_point_2d_list.h"
+#include "uncopyable.h"
 
 enum t_area_effect_shape
 {
@@ -24,11 +26,8 @@ enum t_area_effect_shape
 	k_num_area_effect_shapes
 };
 
-// Not yet right: in the original it is also a t_uncopyable, privately.
-//
-// Evidence: the type information (0x009A5550) has both bases. With the second one our constructor costs the inliner 129; 0x0050D100 and
-// 0x005DFF50 expand everything only when it costs 119 or less. So another part of it is dearer than in the original.
-class t_area_effect_point : public t_counted_object
+// Evidence: the type information of Complete (0x009A5550) and the debug build have both bases.
+class t_area_effect_point : public t_counted_object, private t_uncopyable
 {
 public:
 	t_area_effect_point()
@@ -64,11 +63,14 @@ public:
 private:
 	t_map_point_2d_list   m_point_list;
 	t_combat_creature_set m_affected_list;
-	int                   m_unknown_24;
+	int                   m_unknown_24; // Dead in retail (never read): always 0; neither 2002 nor Complete names it
 	int                   m_range_factor;
 };
 
 // Points that affect the same creatures are equal.
+//
+// Evidence: in 2002 different range factors decided first. The game has no code for that, but insert (0x00510A10) wants 20 tuples
+// or more for something here that leaves none.
 class t_area_effect_set_predicate
 {
 public:

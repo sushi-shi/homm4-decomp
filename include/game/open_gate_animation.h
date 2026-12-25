@@ -1,6 +1,6 @@
 // Lets a creature go on when the gate of the castle has opened.
 //
-// Evidence: 0x007C8C20 and 0x007C8E10.
+// Evidence: 0x007c8c20 and 0x007c8e10.
 #ifndef OPEN_GATE_ANIMATION_H
 #define OPEN_GATE_ANIMATION_H
 

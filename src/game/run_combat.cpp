@@ -132,12 +132,12 @@ void run_result_scripts(t_combat_context& context, t_creature_array const* losse
 
 		defending_player->inc_battle_score(score);
 	}
-	execute_hero_script(k_hero_event_killed, attacker_context, losses);
-	execute_hero_script(k_hero_event_killed, defender_context, losses);
+	execute_hero_script(k_hero_event_lose_combat, attacker_context, losses);
+	execute_hero_script(k_hero_event_lose_combat, defender_context, losses);
 	if (attacker_won(result))
-		execute_hero_script(k_hero_event_battle_won, attacker_context, losses);
+		execute_hero_script(k_hero_event_win_combat, attacker_context, losses);
 	else if (defender_won(result))
-		execute_hero_script(k_hero_event_battle_won, defender_context, losses);
+		execute_hero_script(k_hero_event_win_combat, defender_context, losses);
 }
 
 VA(0x00809df0, 0x28d)
@@ -208,8 +208,8 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	t_script_context_hero            attacker_context(map, 0, attacker, attacking_player, defender, defending_player, &location);
 	t_script_context_hero            defender_context(map, 0, defender, defending_player, attacker, attacking_player, &location);
 
-	execute_hero_script(k_hero_event_unknown_0, attacker_context, 0);
-	execute_hero_script(k_hero_event_unknown_0, defender_context, 0);
+	execute_hero_script(k_hero_event_begin_combat, attacker_context, 0);
+	execute_hero_script(k_hero_event_begin_combat, defender_context, 0);
 
 	bool is_attacker_human = is_human(attacking_player);
 	bool is_defender_human = is_human(defending_player);
@@ -233,7 +233,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 	if (defender->empty() || defender_gives_up)
 	{
-		result = k_combat_result_4;
+		result = k_combat_result_defender_defeated;
 
 		t_creature_array losses[2];
 
@@ -325,7 +325,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 			if (!is_attacker_human && !is_defender_human
 			    && (attacking_player == 0 && defending_player != 0 || attacking_player != 0 && defending_player == 0))
 			{
-				// The computer players are better than the monsters, so that they do not lose too much time with them.
+				// A computer player does more damage to neutral armies the higher the difficulty is.
 				float effectiveness = 0.0f;
 
 				switch (map->get_player_difficulty())
@@ -364,6 +364,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 			result = combat.get_result();
 
+			// Evidence: a second array beside the one at the start; with that one here the function is not exact.
 			t_creature_array* armies[2] = {attacker, defender};
 			t_player*         players[2] = {attacking_player, defending_player};
 

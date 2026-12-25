@@ -25,7 +25,7 @@
 namespace
 {
 	DATA(0x00a8f048)
-	t_object_registration<t_adv_mages_chest> k_registration(k_adv_object_treasure, 1);
+	t_object_registration<t_adv_mages_chest> const k_registration(k_adv_object_treasure, 1);
 }
 
 VA(0x00443c70, 0x111)
@@ -112,7 +112,7 @@ void t_adv_mages_chest::right_click(t_mouse_event const& event, t_adventure_fram
 }
 
 VA(0x00444700, 0x1f)
-float t_adv_mages_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_mages_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	return army.get_owner()->ai_get_artifact_value(k_artifact_minor);
 }
@@ -120,7 +120,7 @@ float t_adv_mages_chest::ai_value(t_adventure_ai const& ai, t_creature_array con
 namespace
 {
 	DATA(0x00a8f044)
-	t_object_registration<t_adv_shipwreck_survivor> k_survivor_registration(k_adv_object_shipwreck_survivor);
+	t_object_registration<t_adv_shipwreck_survivor> const k_survivor_registration(k_adv_object_shipwreck_survivor);
 }
 
 int t_adv_shipwreck_survivor::get_version() const
@@ -139,7 +139,7 @@ bool t_adv_shipwreck_survivor::read(std::streambuf& stream, t_qualified_adv_obje
 namespace
 {
 	DATA(0x00a8f040)
-	t_object_registration<t_adv_travelers_backpack> k_backpack_registration(k_adv_object_treasure, 0);
+	t_object_registration<t_adv_travelers_backpack> const k_backpack_registration(k_adv_object_treasure, 0);
 }
 
 VA(0x004447b0, 0x15)
@@ -151,15 +151,15 @@ void t_adv_travelers_backpack::initialize(t_adventure_map& map)
 namespace
 {
 	DATA(0x00a8f03c)
-	t_object_registration<t_adv_skeleton> k_skeleton_registration(k_adv_object_corpse);
+	t_object_registration<t_adv_skeleton> const k_skeleton_registration(k_adv_object_corpse);
 }
 
-VA(0x004447f0, 0x15)
 void t_adv_shipwreck_survivor::initialize(t_adventure_map& map)
 {
 	m_artifact = map.get_random_artifact(k_artifact_treasure);
 }
 
+VA(0x004447f0, 0x15)
 void t_adv_skeleton::initialize(t_adventure_map& map)
 {
 	m_artifact = map.get_random_artifact(k_artifact_treasure);

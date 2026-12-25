@@ -1,6 +1,6 @@
 // What a combat needs from the place where it began, and what the place learns about its end.
 //
-// Evidence: the constructor 0x0080E6C0 stores the armies, the garrison, the place and the town, and builds the two armies of
+// Evidence: the constructor 0x0080e6c0 stores the armies, the garrison, the place and the town, and builds the two armies of
 // the losses. The table of virtual functions of t_combat_context_army is in the order of the
 // alphabet. allows_auto_arrange and keeps_artifacts are names of homm4-symbols.
 #ifndef COMBAT_CONTEXT_H
@@ -25,7 +25,7 @@ enum t_combat_context_type
 	k_combat_context_adv_object,
 	k_combat_context_army,
 	k_combat_context_2,
-	k_combat_context_3,
+	k_combat_context_remote,
 	k_combat_context_script,
 	k_combat_context_coliseum
 };

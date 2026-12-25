@@ -11,6 +11,9 @@
 DATA(0x00aa7098)
 bool t_combat_object_model_root::m_combat_has_changed;
 
+// Dead in retail (never read).
+DATA(0x009829a0)
+char const t_resource_traits<t_combat_object_model_base>::prefix[] = "combat_object";
 DATA(0x009829b0)
 char const t_resource_traits<t_combat_object_model_24>::prefix[] = "combat_object";
 DATA(0x009829c0)
@@ -76,11 +79,11 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 
 			// The number alone would be wrong after a change of the enumeration.
 			read_string16(stream, keyword);
-			if (_strcmpi(get_obstacle_keyword(m_type).c_str(), keyword.c_str()) != 0)
+			if (stricmp(get_obstacle_keyword(m_type).c_str(), keyword.c_str()) != 0)
 			{
 				t_obstacle_type type = get_obstacle_type(keyword);
 
-				if (type != -1)
+				if (type != k_obstacle_none)
 					m_type = type;
 			}
 		}

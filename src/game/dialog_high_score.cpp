@@ -14,6 +14,7 @@
 #include "high_scores.h"
 #include "interface_help.h"
 #include "key_event.h"
+#include "portrait_size.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
@@ -24,14 +25,13 @@
 
 static int const k_entry_count = 10;
 static int const k_line_count = 5;
-static int const k_portrait_size = 52;
 
 namespace
 {
 	DATA(0x00ab9300)
 	t_bitmap_group_cache g_layout_cache("dialog.high_score");
 	DATA(0x00ab92f8)
-	t_bitmap_group_cache g_difficulty_icons("icons.difficulty_60"); // not used
+	t_bitmap_group_cache g_difficulty_icons("icons.difficulty_60"); // Dead in retail (never used)
 }
 
 DATA(0x00ab92e0)
@@ -95,7 +95,7 @@ private:
 	bool                         m_show_standard;
 	t_window*                    m_standard_window;
 	t_line                       m_standard_lines[k_line_count];
-	std::vector<t_text_window*>  m_text_windows; // not used
+	std::vector<t_text_window*>  m_text_windows; // Dead in retail (never used)
 };
 
 VA(0x006b9970, 0x18c)
@@ -317,7 +317,7 @@ void t_high_score_dialog::t_impl::show_scores(bool edit_name)
 	m_campaign_window->set_visible(!m_show_standard);
 	m_standard_button->enable(!m_show_standard);
 	m_campaign_button->enable(m_show_standard);
-	first_position = m_layout->find("position_1")->get_rect().top_left(); // not used
+	first_position = m_layout->find("position_1")->get_rect().top_left(); // Dead in retail (never read)
 	for (int i = m_position, index = 0; i <= m_position + k_line_count - 1; index++, i++)
 	{
 		t_line*                   line;
@@ -335,7 +335,7 @@ void t_high_score_dialog::t_impl::show_scores(bool edit_name)
 		}
 		if (entry->get_portrait_type() != k_creature_none)
 		{
-			portrait = get_creature_portrait(entry->get_portrait_type(), k_portrait_size);
+			portrait = get_creature_portrait(entry->get_portrait_type(), k_small_portrait_size);
 			line->portrait->set_bitmap(portrait, false);
 		}
 		line->rank->set_text(format_string("%d", i + 1));

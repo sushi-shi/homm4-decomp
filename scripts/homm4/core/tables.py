@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from bisect import bisect_right
 from dataclasses import dataclass
+from fnmatch import fnmatchcase
 from functools import cache
 
 from homm4.core import tsv
@@ -17,6 +18,7 @@ UNIT_NAMES = RETAIL / "unit-names.tsv"
 FOLDS = RETAIL / "folds.tsv"
 BY_HAND = RETAIL / "names.tsv"
 SYMBOLS = ROOT / "config/symbols"
+CHANGED = ROOT / "config/reviews/debug_map.tsv"
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +53,33 @@ class Shape:
     sizes: range        # what its size can be: the map gives the room, which may end with padding
     name: str
     calls: tuple[int, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Place:
+    """Data with a name in the debug build."""
+    unit: str           # the first object that holds it
+    section: str
+    at: int
+    size: int           # up to the next name
+    name: str
+
+
+@dataclass(frozen=True, slots=True)
+class Change:
+    """What Complete does otherwise than the debug build, for a reason that somebody has read."""
+    cause: str          # as `homm4 debug-map` calls it
+    unit: str           # this one and the next are patterns
+    name: str           # the name of 2002
+    reason: str
+
+    def covers(self, cause: str, unit: str, name: str) -> bool:
+        return cause == self.cause and fnmatchcase(unit, self.unit) and fnmatchcase(name, self.name)
+
+
+@cache
+def changes() -> list[Change]:
+    return [Change(row["cause"], row["unit"], row["name"], row["reason"]) for row in tsv.read(CHANGED)]
 
 
 @cache
@@ -110,6 +139,13 @@ def shapes() -> list[Shape]:
         found.append(Shape(row["unit"], row["kind"], range(room - 15 if last else room, room + 1), row["name"],
                            tuple(int(at, 16) for at in row["calls"].split() if at != "-")))
     return found
+
+
+@cache
+def places() -> list[Place]:
+    """The data with a name of the debug build, by address."""
+    return [Place(row["unit"], row["section"], int(row["at"], 16), int(row["size"], 16), row["name"])
+            for row in tsv.read(SYMBOLS / "places.tsv")]
 
 
 @cache

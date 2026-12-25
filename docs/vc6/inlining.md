@@ -20,6 +20,7 @@ decision from these rules and compares it with what the compiler did. Names in `
 `__forceinline` skips the budget. `inline`, a body in the class and a template do not: they only make the first pass keep the body
 whatever its cost. An ordinary function is kept below 175 (`inlineSaveLimit`), and then it is treated like an
 inline one.
+An example on each side in adventure_map: a cost of 173 was copied, 178 was a call.
 
 ## What follows from them
 
@@ -55,6 +56,11 @@ inline one.
   by hand for a base (`base::operator=(other); return *this;`) costs 40. As 40 is free, the cost can tell a member from a base.
   Example: `t_handler_1`.
 
+- **A destructor made by the compiler costs 35 for one member and 16 more for each further one**; a base class adds 17. So one
+  with a single counted pointer is free, one with two is not.
+- **`t_base::f(x)` costs 2 more than `f(x)`** when the class does not have an `f` of its own. The code and the debug build are the
+  same. It matters at the limit of 40: `t_adventure_object::set_global_id` has 41 with the name of the base.
+
 - **An object in a branch that is never taken leaves a mark.** When a constant decides a branch, in the function itself or in
   a copy that was called with a constant, the second pass removes the code but keeps the exception state of each object in it.
   Such a state has no action in the unwind map. An object with an empty destructor still has one.
@@ -84,6 +90,20 @@ reason to write what nobody would write.
 | `int a` | 0 | `int const a` | +2 |
 | end of a `void` function | 0 | with `return;` | +1 |
 | a pointer as it is | 0 | converted to a base class | +3 |
+
+What a macro leaves costs too, although it makes no code (compiled with SP5's first pass). So "one pair of braces would fit" can
+always be read as "one `assert` would fit", and the assert is the likelier one: the game has hundreds, and `mark_gate` 0x00577b00
+and `create_buttons` 0x0083eeb0 were solved by one. In the debug build an assert is a call of `__assert`, so a function that
+agrees with it there lacks none that was written before October 2002.
+
+| Form | Cost |
+|---|---:|
+| a pair of braces round a statement or as the body of an `if` or a loop | +2 |
+| an `assert`, which is `((void)0);` in the game; `{}` as a statement | +2 |
+| a second semicolon, a local without a value | 0 |
+| `(void)x;` | +5 |
+| `do { ... } while (0)`, `if (true) { ... }` | +9 |
+| `if (0) f(x);` | +14 |
 
 `++i`, `i++` and `i += 1` cost the same, and so do two variables in one declaration or in two, and a value in the
 declaration or in a statement behind it.

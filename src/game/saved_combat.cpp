@@ -85,7 +85,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 			context = new t_combat_context_coliseum;
 			break;
 		case k_combat_context_2:
-		case k_combat_context_3:
+		case k_combat_context_remote:
 		case k_combat_context_script:
 			return false;
 		default:
@@ -297,7 +297,7 @@ bool t_combat_context::base_read(std::streambuf& stream, t_adventure_map& map, i
 		m_was_cursor_visible = true;
 	else
 		m_was_cursor_visible = get<unsigned char>(stream) != 0;
-	stream.sgetn((char*)&m_location, sizeof(m_location));
+	::read(stream, &m_location, sizeof(m_location));
 	return true;
 }
 
@@ -324,7 +324,7 @@ bool t_combat_context::keeps_artifacts() const
 }
 
 // Folded with t_adv_actor_model::is_trigger_cell.
-bool t_combat_context::allows_auto_arrange(bool unknown) const
+bool t_combat_context::allows_auto_arrange(bool is_defender) const
 {
 	return true;
 }
@@ -336,7 +336,7 @@ bool t_combat_context::write(std::streambuf& stream) const
 	write_adventure_global_id(stream, m_garrison == 0 ? 0 : m_garrison->get_global_id());
 	write_adventure_global_id(stream, m_town == 0 ? 0 : m_town->get_global_id());
 	put<unsigned char>(stream, m_was_cursor_visible);
-	stream.sputn((char const*)&m_location, sizeof(m_location));
+	::write(stream, &m_location, sizeof(m_location));
 	return true;
 }
 

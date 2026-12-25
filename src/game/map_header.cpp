@@ -60,7 +60,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 			return false;
 		header.is_present[color] = true;
 		header.can_be_human[color] = get<unsigned char>(stream) != 0;
-		get<unsigned char>(stream); // whether the computer can play it
+		get<unsigned char>(stream); // skipped; 0 for nearly all colors, also for those that only the computer plays
 		header.alignments[color].read(stream);
 		if (header.can_be_human[color])
 			header.human_player_count++;

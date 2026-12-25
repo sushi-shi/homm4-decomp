@@ -87,6 +87,8 @@ namespace
 	                                                                          k_fountain_of_fortune_subtype);
 	DATA(0x00abdeb8)
 	t_register_object<t_luck_object> const k_rainbow_registration(2, k_adv_object_rainbow);
+	// Retail bug: the texts of the Buoy and of the Idol of Fortune promise luck and morale. The
+	// Buoy gives morale alone, and the idol one of the two.
 	DATA(0x00abdeb0)
 	t_register_object<t_morale_object> const k_buoy_registration(1, k_adv_object_buoy);
 	DATA(0x00abdea8)

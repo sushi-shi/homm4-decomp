@@ -1983,9 +1983,9 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	std::string       text;
 	std::string       label;
 	char const*       format = needs_decimal ? "%.1lf" : "%.0lf";
-	t_creature_traits traits = get_traits(creature);
+	t_creature_traits creature_traits = get_traits(creature);
 
-	title = replace_keywords(k_weekly_growth_title, "%Creature", traits.name);
+	title = replace_keywords(k_weekly_growth_title, "%Creature", creature_traits.name);
 	text = replace_keywords(k_base_growth, "%growth", format_string(format, base_growth * (1.0 / k_population_scale)));
 	if (nobility_growth != 0)
 	{
@@ -2014,7 +2014,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	double number = total_growth * (1.0 / k_population_scale);
 
 	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures",
-	                         number > 1.0 ? traits.plural_name : traits.name);
+	                         number > 1.0 ? creature_traits.plural_name : creature_traits.name);
 
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(window);
 
@@ -3105,29 +3105,29 @@ bool t_town::process_timed_events(t_adventure_map& map, bool new_day)
 		if (event->is_active_on_day(map.get_day()) && &map.get_current_player() == get_owner()
 		    && event->ownership_test(get_owner()))
 		{
-			if (!new_day && event->has_executed())
-				continue;
-
-			t_counted_ptr<t_adventure_frame> frame = get_adventure_frame();
-
-			result = true;
-			event->set_execution_flag();
-			event->execute_effects(map.get_current_player(), frame);
-			if (frame)
-				frame->update();
-
-			t_abstract_script_action const& script = event->get_script();
-
-			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
-			if (map.is_game_over())
-				return false;
-			if (frame)
-				frame->update();
-			post_execute_validate(this);
-			if (t_abstract_script_action::pending_removal())
+			if (new_day || !event->has_executed())
 			{
-				t_abstract_script_action::clear_removal();
-				event = new t_ownable_timed_event;
+				t_counted_ptr<t_adventure_frame> frame = get_adventure_frame();
+
+				result = true;
+				event->set_execution_flag();
+				event->execute_effects(map.get_current_player(), frame);
+				if (frame)
+					frame->update();
+
+				t_abstract_script_action const& script = event->get_script();
+
+				script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
+				if (map.is_game_over())
+					return false;
+				if (frame)
+					frame->update();
+				post_execute_validate(this);
+				if (t_abstract_script_action::pending_removal())
+				{
+					t_abstract_script_action::clear_removal();
+					event = new t_ownable_timed_event;
+				}
 			}
 		}
 		else if (new_day)
@@ -3196,25 +3196,24 @@ bool t_town::process_triggerable_events(t_adventure_map& map, std::string const&
 	{
 		t_counted_ptr<t_ownable_triggerable_event>& event = m_triggerable_events[i];
 
-		if (string_insensitive_compare(event->get_name(), name) != 0)
-			continue;
-		if (!event->ownership_test(get_owner()))
-			continue;
-		result = true;
-		event->execute_effects(map.get_current_player(), get_adventure_frame());
-		get_adventure_frame()->update();
-
-		t_abstract_script_action const& script = event->get_script();
-
-		script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
-		if (map.is_game_over())
-			return false;
-		get_adventure_frame()->update();
-		post_execute_validate(this);
-		if (t_abstract_script_action::pending_removal())
+		if (string_insensitive_compare(event->get_name(), name) == 0 && event->ownership_test(get_owner()))
 		{
-			t_abstract_script_action::clear_removal();
-			event = new t_ownable_triggerable_event;
+			result = true;
+			event->execute_effects(map.get_current_player(), get_adventure_frame());
+			get_adventure_frame()->update();
+
+			t_abstract_script_action const& script = event->get_script();
+
+			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
+			if (map.is_game_over())
+				return false;
+			get_adventure_frame()->update();
+			post_execute_validate(this);
+			if (t_abstract_script_action::pending_removal())
+			{
+				t_abstract_script_action::clear_removal();
+				event = new t_ownable_triggerable_event;
+			}
 		}
 	}
 	for (i = 0; i < k_size; i++)
@@ -3242,14 +3241,14 @@ bool t_town::find_new_ship_position(t_adv_map_point& result, bool ignore_objects
 	result.on_bridge = false;
 	rect.top_left.row = position.row + size.row;
 	rect.top_left.column = position.column - 3;
-	rect.bottom_right.row = rect.top() + 3;
+	rect.bottom_right.row = rect.top_left.row + 3;
 	rect.bottom_right.column = position.column + size.column + 3;
 	if (::find_new_ship_position(m_map, result, rect, ignore_objects))
 		return true;
 	rect.top_left.row = position.row - 3;
 	rect.top_left.column = position.column + size.column;
 	rect.bottom_right.row = position.row + size.row;
-	rect.bottom_right.column = rect.left() + 3;
+	rect.bottom_right.column = rect.top_left.column + 3;
 	if (::find_new_ship_position(m_map, result, rect, ignore_objects))
 		return true;
 	rect.top_left.row = position.row;
@@ -3262,7 +3261,9 @@ bool t_town::find_new_ship_position(t_adv_map_point& result, bool ignore_objects
 	rect.top_left.column = position.column - 3;
 	rect.bottom_right.row = position.row;
 	rect.bottom_right.column = position.column + size.column;
-	return ::find_new_ship_position(m_map, result, rect, ignore_objects);
+	if (::find_new_ship_position(m_map, result, rect, ignore_objects))
+		return true;
+	return false;
 }
 
 static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& result, t_map_rect_2d const& rect,
@@ -3566,9 +3567,10 @@ void t_town::kill_arrived_caravans(t_army* army)
 	{
 		t_adv_map_point position = army->get_position();
 
-		hero->hero->execute_script(k_hero_event_lose_combat,
-		                           t_script_context_hero(map.get(), hero->hero, hero->caravan.get(), hero->caravan->get_owner(),
-		                                                 army, get_owner(), &position));
+		t_script_context_hero context(map.get(), hero->hero, hero->caravan.get(), hero->caravan->get_owner(), army, get_owner(),
+		                              &position);
+
+		hero->hero->execute_script(k_hero_event_lose_combat, context);
 		if (map->is_game_over())
 			return;
 	}

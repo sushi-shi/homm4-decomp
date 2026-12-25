@@ -53,8 +53,9 @@ The order of the functions is compared without a link, by `homm4 order`:
  objdiff/raw/  link-order.tsv -------------------> order ----> text
 ```
 
-The data, by `homm4 data`: contents and order of .rdata, .data and .bss. The addresses come from the pairs of exact functions
-and from the pointers in the data itself:
+The data, by `homm4 data`: contents, section and order of .rdata, .data and .bss, and the records of `throw`. The addresses come
+from the pairs of exact functions and from the pointers in the data itself. It names every pointer that it cannot check, and what the
+executable has between our pieces, for example another row of a table:
 
 ```
  objdiff/base/  gen/symbol_names.tsv ------------+

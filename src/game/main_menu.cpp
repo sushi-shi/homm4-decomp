@@ -430,7 +430,6 @@ void launch_gamespy_arcade()
 	t_game_application::exit(0);
 }
 
-// Not exact: the last destructor of `missing` gets 40 too little, so that we call the destructor of a text there.
 VA(0x0076c110, 0x2ad)
 bool check_carryin_data(t_campaign_file_header& header)
 {
@@ -446,8 +445,7 @@ bool check_carryin_data(t_campaign_file_header& header)
 		ok_dialog(replacer(k_text_carryin_data_not_available), true, "", false);
 		return false;
 	}
-	else
-		return true;
+	return true;
 }
 
 // One person plays, with the first color that a person can have.
@@ -1235,7 +1233,6 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	                      map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
 }
 
-// Not exact: the address of the epilogue is taken earlier in the original.
 VA(0x00771070, 0x6d1)
 t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished)
 {
@@ -1251,8 +1248,8 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 		return 0;
 	}
 
-	t_scenario_cut_scene_info const& info = header->get_map_header(map.get_map_number()).epilogue;
-	std::string                      epilogue = info.get_text();
+	t_map_header const& map_header = header->get_map_header(map.get_map_number());
+	std::string         epilogue = map_header.epilogue.get_text();
 
 	if (epilogue.size() != 0)
 	{

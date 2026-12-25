@@ -10,15 +10,16 @@ is in the original game, and the reconstructed source keeps it.
   tried it yet. So an entry with "read" can still turn out to be harmless.
 - The number behind it, such as `0x00583A40`, is the function in `heroes4.exe` that does it.
 
-What was cut from the game, what is hidden in it, and the cheats are on [another page](dead-code.md).
+What was cut from the game, what is hidden in it, and the cheats are on [another page](dead-code.md). For some of the errors there are
+[small maps of ours](../tooling/error-maps.md) on which they show themselves on the first or second day.
 
 ## The short version
 
 - **[crash] A game saved during a fight in a coliseum cannot be loaded.**
 - **[crash] "Pause" and "Replay" in front of a scenario without a prologue** end the game. Seen in play.
 - **Creatures vanish when a group is divided between two armies.** Seen in play.
-- **In quick combat the walls of a town are worth nothing**, and Armageddon, Plague, Holy Shout and Life Drain cost spell points and
-  do nothing.
+- **In quick combat the walls of a town are worth nothing**, the skill Defense weakens the own side, nobody casts Mass Bless or Mass
+  Slow, and Armageddon, Plague, Holy Shout and Life Drain cost spell points and do nothing.
 - **Divine Intervention answers the wrong way round** for a creature that has no wound: with a curse on it the spell leaves it out,
   without a curse it takes it.
 - **A One-Way Portal can take you where you did not choose**, and a Sea Sanctuary can swallow a whole army.
@@ -122,6 +123,9 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
   `0x00550ED0`)
 - **An enemy who surrenders gets the text for one who runs away**: "Your enemy quickly flees from your sight." The right one, "The
   enemy surrenders and pays you %amount gold.", is in the data and is never shown. (read, `0x006AC080`)
+- **A creature in the open gate of a citadel or a castle fights as if it stood in the moat**: 25% less attack and 20% less defense. The
+  game looks at the ground alone, and under the lowered bridge that is the moat. Let a defender stop in the gate, and compare the
+  damage that the cursor promises with that one step farther inside. (read, `0x005F1CC0`, `0x005EE170`, `0x005F1ED0`)
 
 ### Which spell ends which
 
@@ -317,6 +321,11 @@ All of it is read in the code; the tables agree with it.
   (read, `0x0069DEE0`)
 - **"You know of no route from A to B" names the two towns the wrong way round.** The three texts beside it have it right. Choose a
   caravan from a town on an island. (measured in the texts, `0x0068F1F0`)
+- **Your own town opens while a computer player moves**, by a double click on the map or in the list, and you can buy there. The keys
+  are locked then, the clicks are not, and only the pointer is hidden. If the computer player is an ally, a ship that you build is paid
+  by the ally and belongs to it. (read, `0x00894E00`, `0x004BE7B0`, `0x008B8F10`, `0x0089DD60`)
+- **A hero freed from the prison of a town is not seen in the garrison** until something else changes there or the town is opened
+  again. (read, `0x008B8680`)
 
 ## The map
 
@@ -339,8 +348,6 @@ All of it is read in the code; the tables agree with it.
 - **After loading nobody remembers which dwellings they have seen.** A right click on one that you have visited tells how many
   creatures wait there: "You can recruit 23 halflings here." Save, load, right click again without a hero near it: "Halflings can be
   recruited from here." Your own dwellings are not forgotten. (seen, `0x0043CD50`)
-- **The weekly places draw again after loading.** Whether a Woodcutter's Cottage, an Imp Pit and the like bring their material or 500
-  gold next week is drawn a week ahead and not saved. So one can load until it suits. (read, `0x008CCD20`)
 - **Wrong sounds.** The dialog of a Sign plays the sound of a shipyard, that of a Shipyard or Ferry the one of a shrine, and that of a
   Shrine the one of a sign. (read, `0x0046DB80`, `0x005022A0`)
 - **Half of the mines fall silent.** Of the gold mines, for example, those that look to the same side as the first one you come near
@@ -363,6 +370,21 @@ All of it is read in the code; the tables agree with it.
   that one is closed. (read, `0x004D6C40`)
 - **Armies of the computer turn the wrong way** at the end of their move: one that looks to the southeast is turned to the southwest.
   (read, `0x00547230`)
+- **Weekly places and windmills draw again after loading.** Whether a Woodcutter's Cottage, an Imp Pit and the like bring their
+  material or 500 gold next week is drawn a week ahead and not saved. What a windmill has is saved, but drawn anew all the same.
+  The same saved game always draws the same: for another draw load it, save again and load that one. (read, `0x008CCD20`,
+  `0x00478720`)
+- **An event under an army happens once more after loading.** The army has forgotten that it was there. It takes an event that can
+  happen more than once, one that gives gold for example: stand on it, save, load, open the window of the army and close it. It is
+  once for each loading, and the same with a Quest Gate. (read, `0x005265A0`, `0x00523640`, `0x00529E20`)
+- **A game saved in a combat that a wandering army began loses the beginning of the next day.** Such armies move when all players have
+  ended their turns. Save in the combat, load and win: the timed events of the new day never come, caravans are a day late, there
+  is no automatic save and no word about the new month, and all these armies move a second time. (read, `0x004E5D80`, `0x004B3710`)
+- **Creatures beside a random hero feel the difficulty twice.** Armies without a player are 1.5, 2 or 3 times as big on the three upper
+  levels. If the author of the map left the hero in such an army to chance, they become 2.25, 4 or 9 times as big, and on the easiest
+  level 0.44 instead of 0.67. It is so in armies, garrisons and towns on about 20 maps, among them "Diaspora", "The Pass", "Heart of
+  Winter" and "Zanfas' Challenge", and on some of the campaigns: in "An Unusual Betrayal" 400 bandits become 3,600. (read,
+  `0x0063E240`, `0x00730F00`, `0x00641A60`; the maps are measured)
 
 ## Computer players
 
@@ -453,6 +475,28 @@ An army of yours that fights by itself does as the computer does.
 - **For Divine Intervention they do not count the hit points of a dead hero** if the spell is stronger than needed. (read,
   `0x0078D7A0`)
 
+## Several people at one computer
+
+What the screen keeps from one player to the next is in [a table](turn-change.md).
+
+- **After "Please have X take the hotseat" the screen still has the gold, the materials and both lists of the player before.**
+  That is the message when a computer player attacks somebody who does not sit there. It lasts until the next turn of a human. Two
+  people and a computer player that attacks the one who did not play last: fight the combat and look to the right. (read,
+  `0x00479710`)
+- **With quick combat the wrong player chooses.** If somebody is attacked who does not sit there, nobody is called. Whoever is there
+  shares out the other's booty, sends creatures away if the army is too full, and chooses the skill for a new level. (read,
+  `0x0080A080`, `0x0072BCA0`)
+- **The loser can be shown as the winner.** If only one player is left, the one whose turn
+  it is wins. Two people, no computer players, no towns: attack with the last army and lose. (read, `0x004C4A50`)
+- **A player without an army can move the army of the player before.** Red chooses an army that can still walk, then a
+  town, and ends the turn. Blue has a town and no army: the arrow keys, Enter and the button move Red's army. With one player, too, the
+  arrow keys move the army that was chosen before the town. (read, `0x004B5EB0`, `0x004BE3E0`, `0x004A9D10`)
+- **Who takes a town reads the message for the one who lost it**: "The enemy has taken the town of X.", and then "You have captured X."
+  The loser learns nothing. (read, `0x00896830`)
+- **"Your opponent has taken steps to undermine your victory. A town has been reclaimed!" goes to the wrong one.** The player who
+  took the town back reads it, and the one whose victory is gone does not. One player has all towns, "Victory is at hand!", and
+  the other takes one back. It is the same in a network game. (read, `0x004C4A50`)
+
 ## Network games
 
 - **Who loses the connection during the turn of another player is stuck.** The game says that it goes back to the last known state
@@ -462,7 +506,6 @@ An army of yours that fights by itself does as the computer does.
   the player who ended the last turn jumps to that army, and the window shows its creatures. (read, `0x0080B630`, `0x0080CEA0`)
 - **The window for the chat can open outside the screen.** It keeps its place when the screen gets smaller: after 1024x768, 800x600
   hides the line for typing, and after 1280x1024 the whole window. (read, `0x005C9C50`, `0x005CB5B0`)
-
 - **[crash] The kingdom overview can end the game while others move.** It takes more than five armies: choose the first one, scroll
   until it is out of sight, and leave the window open until your armies change in the turn of another player. (read, `0x0075ACC0`)
 - **[crash] A new map that cannot be read ends the game of the host**, right behind the message about it. (read, `0x00772A20`)
@@ -494,16 +537,64 @@ An army of yours that fights by itself does as the computer does.
 - **Two quick clicks before a network game give one player two colors**, if the connection is slow. The host cannot begin until
   the player has set both to "Ready". (read, `0x006E5D10`)
 - **Enter in the empty chat field** before a network game sends an empty line to everybody. (read, `0x006E2F00`)
-- **Limited turns.** Each time the clock stops, for a dialog for example, the player gets up to half a second for nothing.
-  (read, `0x008C9330`)
 - **The message that a player has been eliminated** has the name that the map gives the player, not the one that the player chose.
   (read, `0x004C3A50`)
 - **The game can stop when a player retires.** The other computer has to receive the map before it shows the message about it. If
   somebody closes that message first, the map is put away and never read, and the turn goes to nobody. Take a big map and be quick.
   (read, `0x004C0920`)
+- **[crash] The map is exchanged under an open window.** It takes three people. When one leaves in his or her own turn, the others
+  get a whole new map at the end of the next turn, also while they have a town, the kingdom overview or the marketplace open.
+  These go on with a town that is gone. Red leaves, blue plays on, and green has a town open while blue ends the turn. (read,
+  `0x004C0920`, `0x004A8F10`, `0x008BD3B0`)
+- **[crash] A line of chat at the wrong moment ends the game of the host.** It takes a guest who sends one just when the host clicks on
+  "Begin Game!". Then it arrives in the running game, which expects one byte more than the window before it sends. It is a matter of
+  a moment. (read, `0x005CBC10`)
+- **A combat stands still for ever if the opponent leaves at the question about retreat.** The defender fights with automatic
+  combat, is about to lose, is asked, and ends the game with the question open. The attacker can only quit, too. (read,
+  `0x005DFA90`, `0x00573EF0`)
+- **After the opponent has left, you are asked whether the enemy shall retreat or surrender.** "Yes" lets the enemy go. Attack a weaker
+  army of somebody who then ends the game, and go on until it is losing. (read, `0x005E2060`)
+- **With three people the game can stand still when a second one leaves.** To see who plays on, each computer looks at its first
+  player, and that can be a computer player or one who has lost. Red, blue and green: blue leaves, later red leaves in the own
+  turn, and green waits for ever. (read, `0x004C23E0`)
+- **Who ends a turn and leaves at once loses it.** The others hear "has left" before they have seen the turn to its end. They go
+  back to the map before it, and the computer plays the turn anew. (read, `0x004C1760`)
+- **Everything that a saved game forgets is forgotten with each turn.** The map comes to your computer in the form of a saved
+  game. So the score counts the battles and quests of the last turn alone, sleeping armies are awake, dwellings that you have
+  visited do not tell what they have, and windmills and weekly places draw anew. There is [a
+  list](../formats/saved-games.md#what-a-saved-game-forgets). (read, `0x004A8F10`, `0x004A9230`)
+- **A governor who shares out booty or gets too many creatures loses the town.** The army goes to the other computer and back, and the
+  town does not come along, so the growth from Nobility is gone until you choose the hero again. It takes a hero with Nobility who is
+  attacked in the turn of another player and wins. (read, `0x00676A30`, `0x006B6250`, `0x00732AA0`)
+- **"Load Game" works in the middle of a network game**, and nobody else is asked. An older state of the same game goes to the
+  others at the end of the turn. With any other game none of them ever has a turn again. (read, `0x004A87D0`, `0x006321F0`)
+- **A loaded game can stand still at once if somebody is missing.** The computer plays for the one who does not come. If it is
+  that player's turn and it attacks somebody at another computer, the answer to the question about quick combat never arrives. It
+  takes three people. (read, `0x007748B0`)
+- **A human can get the turn of a computer player**, when the last other human leaves in the own turn and a computer player is the
+  first one of the game. (read, `0x004A8F10`)
+- **The information about the scenario shows the goals of the opponent** while it is the opponent's turn. (read, `0x00817A20`)
+- **The Sanctuary and the Undead Transformer can be used in the turn of another player**, and it is all for nothing: the next map
+  from the other computer has everything as before. (read, `0x0080B890`, `0x008B8560`)
+- **"Raises 0" after a combat.** If the winner has Necromancy and Resurrection and only one of them brought something, the other
+  one stands there with 0 creatures and an empty picture. (read, `0x006C8260`)
+- **Limited turns.** Three things give more time than the clock. The windows for the options and for saving hold the turn as long
+  as they are open; all others are closed when the time is up. If an enemy attacks just then while the window of an event is open,
+  the turn does not end any more until the player ends it. And each time the clock stops, for a dialog for example, the player
+  gets up to half a second. (read, `0x004C68E0`, `0x004B26F0`, `0x004B2930`, `0x008C9330`)
+- **Small things before the game begins.** Long lines of chat go out of sight at the lower edge. (read, `0x006E2DA0`) Who takes another
+  name keeps the old one in the lists for whispering and for sending somebody away. (read, `0x007ABBF0`) If the host cancels the choice
+  of a password, the guests are back in the menu without a word. (read, `0x00772A20`) And in a saved game one can choose the
+  place of a player who has lost already, and only watch then. (read, `0x006DE060`)
 
 ## Windows and controls
 
+- **[crash] Without a sound device the game ends with an error when you quit.** The music that could not begin stands in a list
+  all the same, and at the end the game wants to stop it. Everything before it works. Switch off all devices for sound in Windows,
+  start the game and quit. (seen, `0x007A4260`, `0x007A4390`)
+- **[crash] An empty file of the best results ends the game**, with the button for them in the main menu and at the end of each
+  finished game, until somebody deletes the file `high_scores.dat`. A full disk leaves such a file behind, without a message.
+  (read, `0x007433A0`, `0x006F51D0`, `0x007436A0`)
 - **On the number pad "14" becomes "41".** In a field for text the keys 4 and 6 of the number pad also move the caret. Type a name
   or an address with a 4 there, with Num Lock on. (seen, `0x00885060`)
 - **Letters with accents and umlauts cannot be typed**, in no field: names of heroes and saved games, chat. (read, `0x00885230`)
@@ -513,6 +604,12 @@ An army of yours that fights by itself does as the computer does.
 - **Pulling the map with the mouse ends as a click.** Choose an army, press the button on the map, move the mouse and let go: the army
   gets a way to the place under the mouse, or goes, if that was its goal already. A spell that waits for its target is cast there, or
   put away if that is no target for it. (read, `0x004F5C80`)
+- **A double click on an army in the kingdom overview gives it a new way.** The window closes at the second press, and letting go
+  is a click on the map behind it. The way that the army had is lost, and if the game does not show ways, it walks at once. Give
+  an army a long way, open the overview and double click on its leader. (read, `0x0075AAE0`, `0x0075AC00`, `0x004F5C80`)
+- **The key E can end the day twice.** While wandering armies move in sight at the end of the day, the button is hidden, but its
+  key still works. The next player then begins too early, and the day after that begins at once. It takes a human as the last
+  player of the map. (read, `0x005A0C00`, `0x004B2930`)
 - **The key C opens an empty spell book** for creatures that cannot cast spells. The button is off then, the key is not. (read,
   `0x004BE7B0`, `0x004AC930`)
 - **The lists of armies and towns on the map.** Choose a town, or press Escape, and the list of the armies jumps to its top. Page
@@ -570,11 +667,6 @@ An army of yours that fights by itself does as the computer does.
 - **[crash] The automatic save ends the game if the disk is full**, when the game is large enough for that message: here nobody catches
   the error. It comes at the beginning of each turn, and the older of the two automatic saves has just been deleted. (read,
   `0x004B5060`)
-- **In a game of several people at one computer the loser can be shown as the winner.** If only one player is left, the one whose turn
-  it is wins. Two people, no computer players, no towns: attack with the last army and lose. (read, `0x004C4A50`)
-- **In such a game a player without an army can move the army of the player before.** Red chooses an army that can still walk, then a
-  town, and ends the turn. Blue has a town and no army: the arrow keys, Enter and the button move Red's army. With one player, too, the
-  arrow keys move the army that was chosen before the town. (read, `0x004B5EB0`, `0x004BE3E0`, `0x004A9D10`)
 - **In the window of a treasure chest the choice shines like a button under the mouse**, and a button under the mouse does not change.
   (read, `0x0084DBA0`)
 - **Main menu.** While the options are open the line above them is lit, and while the game asks whether to quit, none is.
@@ -584,6 +676,8 @@ An army of yours that fights by itself does as the computer does.
   And after you choose another hero in the tavern while you type the name, Backspace does nothing at first. (read, `0x00885FF0`,
   `0x00679E60`, `0x00885750`)
 - **The last two pictures of a film are never shown.** That is a tenth of a second. (read, `0x0058D970`)
+- **The wrong music after the end of a turn.** The music from before comes back over that of the new turn, and over that of the
+  main menu after a defeat. End the turn in a town while the first army of the list stands on snow. (read, `0x004B2930`)
 
 ## Maps and campaigns
 
@@ -627,25 +721,25 @@ What goes along and what does not is in a table: [From one scenario to the next]
   34 maps of the campaigns have one and are followed by a map that takes heroes; on 27 of them the victory does not ask where
   the heroes are. The worst case is "Life and Death" of the Death campaign: let Gauldoth rest and another army defeat Malvich, and
   "The Unholy Breath" begins without a hero, an army or a town. (measured, `0x007E0D50`)
-- **"Cancel" in the window of the next map throws the victory away.** The game goes to the main menu without a question and has not saved
-  anything. An older saved game helps, but the map has to be won again. (read, `0x00771070`)
-- **A campaign won for the second time replaces the heroes of the first**, for The Gathering Storm and The Last Bastion. The game does not
-  ask, whichever heroes were the better ones. It knows a campaign by its name alone, so one made by a player with the same name counts
-  as won and replaces them, too. (read, `0x005AA960`, `0x005AA580`)
+- **"Cancel" in the window of the next map throws the victory away.** The game goes to the main menu without a question and has
+  not saved anything. An older saved game helps, but the map has to be won again. (read, `0x00771070`)
+- **A campaign won for the second time replaces the heroes of the first**, for The Gathering Storm and The Last Bastion. The game
+  does not ask, whichever heroes were the better ones. It knows a campaign by its name alone, so one made by a player with the
+  same name counts as won and replaces them, too. (read, `0x005AA960`, `0x005AA580`)
 - **The Sandwalker Sandals get lost in "To Rule the World"** of Winds of War. "Rusted Desert" lets them go along, and "Frostrift River
   Pass", the map after it, does not let them in. (measured, `0x005BE8B0`)
-- **The text about what goes along is not complete.** On 18 maps of the campaigns artifacts go along that it does not name, in Winds of War
-  above all: Erutan's Emerald Longbow, Mysterio's Hideous Mask, Tarkin's Flaming Sword. They are
-  [in a list](../formats/campaigns.md#the-delivered-campaigns). (measured)
-- **The artifacts of an enemy who comes along are yours.** Pete Girly stands against you in "Bay of Maids" of the Chaos campaign. Whatever of
-  the Giant Slayer, the Steadfast Shield and the Swamp Boots Pete wore on the map before, your best hero has at the start. (measured,
-  `0x005BEF90`)
+- **The text about what goes along is not complete.** On 18 maps of the campaigns artifacts go along that it does not name, in
+  Winds of War above all: Erutan's Emerald Longbow, Mysterio's Hideous Mask, Tarkin's Flaming Sword. They are [in a
+  list](../formats/campaigns.md#the-delivered-campaigns). (measured)
+- **The artifacts of an enemy who comes along are yours.** Pete Girly stands against you in "Bay of Maids" of the Chaos campaign.
+  Whatever of the Giant Slayer, the Steadfast Shield and the Swamp Boots Pete wore on the map before, your best hero has at the
+  start. (measured, `0x005BEF90`)
 - **Artifacts that go along are lost if you begin without a hero and without a creature.** It takes a campaign
   made by players, or heroes left in a Sanctuary. (read, `0x004CB680`)
-- **A hero above the highest level of a map pays for it on the map after that.** He or she keeps level and skills at first, but loses the
-  experience above the limit with the next fight, to the other heroes of the army. The map after that works the level out anew: lower, with
-  all the skills, and more of them to come. In the campaigns of the game the highest level never falls. (read, `0x00641310`,
-  `0x00728DB0`)
+- **A hero above the highest level of a map pays for it on the map after that.** He or she keeps level and skills at first, but
+  loses the experience above the limit with the next fight, to the other heroes of the army. The map after that works the level
+  out anew: lower, with all the skills, and more of them to come. In the campaigns of the game the highest level never falls.
+  (read, `0x00641310`, `0x00728DB0`)
 - **The booty of the last fight does not go along** if the defeat of a hero wins the map: the game is over before it is shared out. In
   the campaigns of the game no such hero has anything that goes along. (measured, `0x00809C20`)
 - **A hero from a tavern who comes along can be in the tavern once more.** The game keeps a list of who was used on a map, and
@@ -765,6 +859,15 @@ the makers gave to their events; the player does not see them. How to read the s
   counts 100,000 gold goes on with -31,072. (read, `0x004DE900`)
 - **The treasure of the Oracles** never lies as far from its marker as the map allows, only half as far. In "Dannte" that is 14
   cells to each side in place of 28. (read, `0x00449C60`)
+- **"Remove this event" can remove another one.** The game keeps one mark for all events. If the script then goes on with
+  something that sets off others, by triggering an event, a combat or a gift to another player, one of those is removed, and the
+  one that asked for it stays. At the very end of a script it is safe. No map of the game does it otherwise. (read, `0x00835F70`)
+- **How important a town, a hero, a player, an artifact or a spell is to the computer** has no effect. The editor lets you choose
+  normal, high or vital, the game saves it, and nobody asks. Only that of an army counts: with high or vital, both alike, its
+  creatures are not given to other armies. (read, `0x00484DA0`)
+- **[crash] An event that takes away the last army of a player**, if it happens when the window of the Blacksmith is closed. It
+  takes an army on an event after loading (see "An event under an army"), and a double click on a creature at the Blacksmith. Very
+  rare. (read, `0x004B6600`)
 
 ### Open questions
 

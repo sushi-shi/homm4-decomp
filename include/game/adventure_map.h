@@ -251,7 +251,7 @@ public:
 	bool            is_multiplayer() const;
 	bool            is_network() const;
 	void            clear_saved_combat();
-	t_counted_ptr<t_saved_combat> get_saved_combat() const
+	t_counted_ptr<t_saved_combat> get_saved_combat()
 	{
 		return m_saved_combat;
 	}

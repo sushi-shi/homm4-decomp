@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_score_dialog::add_text(const std::string &, const std::string &, int, bool, bool)	b1520def9c51	h4-inline	read beside 2002, nothing lost
+t_score_dialog::add_text(const std::string &, const std::string &, int, bool, bool)	2ecaf00431a3	h4-menus	equal to 2002 now: the layer is a local; before: read beside 2002, nothing lost
 t_score_dialog::create_buttons()	951ef459f669	h4-inline	read beside 2002, nothing lost
 t_score_dialog::create_icons()	a66862a93c72	h4-inline	read beside 2002, nothing lost
-t_score_dialog::create_text()	2d068ae09c57	h4-inline	read beside 2002, nothing lost
-t_score_dialog::initialize()	c5bca5a48791	h4-inline	read beside 2002, nothing lost
+t_score_dialog::create_text()	59afd38183ac	h4-menus	+7 not explained, no call: 2002 stores one more constant in a near local beside left (or in a member of rect) in front of the size of the text; Complete shows nothing of it; the rest is equal; before: read beside 2002, nothing lost
+t_score_dialog::initialize()	a19191425add	h4-menus	accounted for but for one call: +12 a call of this with two small constants behind the caches (set_bitmap(0, false) would have these bytes), Complete has none; -3 twice: 2002 asks a global pointer or itself for the rectangle, Complete the parent; +13 and +3 places in the frame; before: read beside 2002, nothing lost
 t_score_dialog::name_change(t_text_edit_window *)	b4f911769096	h4-inline	read beside 2002, nothing lost
 t_score_dialog::name_finished(t_text_edit_window *)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_score_dialog::ok_clicked(t_button *)	a22ef2c8c40c	h4-inline	read beside 2002, nothing lost
+t_score_dialog::ok_clicked(t_button *)	a22ef2c8c40c	h4-menus	accounted for: the last argument of ok_dialog is Complete's (2 bytes)
 t_score_dialog::t_score_dialog(t_window *, const t_adventure_map &, int)	458c85babe10	h4-inline	read beside 2002, nothing lost

@@ -10,4 +10,4 @@ t_dialog_combat_creature::create_text_window(const char *, const std::string &, 
 t_dialog_combat_creature::on_close()	4b5f4d1b2e6a	names2	not in 2002
 t_dialog_combat_creature::show_blessed_spells(t_scrollbar *, int)	2b026f561746	names2	equal to 2002: row is multiplied itself, the empty icons stand in a while
 t_dialog_combat_creature::show_cursed_spells(t_scrollbar *, int)	365e0cc51d4f	names2	equal to 2002: row is multiplied itself, the empty icons stand in a while
-t_dialog_combat_creature::t_dialog_combat_creature(const t_combat_creature *, t_counted_ptr<t_battlefield>, const t_screen_point &, t_window *, const t_screen_rect &)	a66feffa4ca5	names2	2002 had other parameters
+t_dialog_combat_creature::t_dialog_combat_creature(const t_combat_creature *, t_counted_ptr<t_battlefield>, const t_screen_point &, t_window *, const t_screen_rect &)	65a1a38054ec	h4-menus	accounted for: the battlefield (parameter and member m_battlefield, 2 calls) is Complete's, one byte is the register of an address behind it; the body is equal; before: 2002 had other parameters

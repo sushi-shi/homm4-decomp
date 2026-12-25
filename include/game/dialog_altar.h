@@ -24,6 +24,7 @@ class t_dialog_altar : public t_window, public t_adventure_frame_listener
 public:
 	t_dialog_altar(t_adventure_frame* frame);
 
+	// Without a result type in the original too, so that it returns int.
 	init_dialog(std::vector<t_hero*> const& heroes, t_player* player, t_skill_type skill,
 	            t_stationary_adventure_object* altar);
 

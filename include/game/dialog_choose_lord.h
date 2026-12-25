@@ -12,7 +12,6 @@
 #include "counted_ptr.h"
 #include "scrollbar.h"
 #include "text_window.h"
-#include "toggle_button.h"
 #include "window.h"
 
 class t_abstract_town;

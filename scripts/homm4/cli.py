@@ -22,6 +22,7 @@ GROUPS = (
         ("status",         "match.status",             "scoreboard and ledger; `update` banks them",      "build/; update: config/, docs/"),
         ("second-target",  "sema.second_target",       "our source with the compiler of the Chinese 3.0", "build/second-target/"),
         ("debug-map",      "build.debug_map",          "the map of our debug build against that of 2002", "-"),
+        ("mac",            "mac",                      "helpers that the Mac program still calls",        "build/mac/; pairs --write: config/"),
     )),
     ("Source review", (
         ("inlines",        "sema.inlines",             "the database for `homm4 sema inlines`",           "build/; --write: config/"),

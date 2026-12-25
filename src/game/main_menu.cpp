@@ -1915,7 +1915,7 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 	case k_message_wrong_password:
 		net_wrong_password(message.get());
 		return true;
-	case k_message_password_canceled:
+	case k_message_password_cancelled:
 		net_password_cancelled(message.get());
 		return true;
 	default:
@@ -1985,7 +1985,7 @@ void t_main_menu::net_enter_password(t_network_message* message)
 
 	if (result == 0)
 	{
-		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_canceled);
+		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_cancelled);
 
 		put(*answer, static_cast<unsigned char>(color));
 		get_network_manager()->send(0, answer);

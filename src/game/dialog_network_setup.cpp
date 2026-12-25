@@ -689,7 +689,7 @@ void t_network_setup::guards_clicked(t_button* button)
 VA(0x006e13f0, 0x138)
 void t_network_setup::password_clicked(t_button* button)
 {
-	t_counted_ptr<t_network_message> message = new t_network_message(k_message_password);
+	t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_protection);
 
 	put(*message, button->is_pressed());
 	get_network_manager()->send(0, message);
@@ -1131,7 +1131,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		set_guards_move(get<bool>(*message));
 		return true;
 
-	case k_message_password:
+	case k_message_password_protection:
 		m_password_button->set_pressed(get<bool>(*message));
 		return true;
 

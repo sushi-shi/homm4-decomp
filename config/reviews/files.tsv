@@ -114,10 +114,8 @@ src/game/adv_actor_model.cpp	15	0
 include/game/adv_actor_model.h	2	0	
 src/game/adv_actor_model_cache.cpp	15	0	
 include/game/adv_actor_model_cache.h	0	0	
-include/game/adventure_ai.h	4	0	
-src/game/adventure_ai.cpp	162	14	do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
 include/game/adventure_ai.h	4	0	read twice
-src/game/adventure_ai.cpp	162	13	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
+src/game/adventure_ai.cpp	162	14	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
 src/game/adv_object_model.cpp	33	4	the two functions for the flags of the footprint stand in front of their callers, as the executable has them; the versions have names
 include/game/adv_object_model.h	11	0	
 src/game/adv_object_model_cache.cpp	2	0	
@@ -218,8 +216,8 @@ include/game/adventure_map.h	86	0
 src/game/adventure_map.cpp	286	1	choose_next_month_creature is not exact. Against the debug build stay: one place in the frame of get_or_add_player_number, 6 bytes in get_random_potion, two calls in attach_event_to_adventure_map; what Complete arranged anew is not worked out
 include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads
 src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses
-include/game/ai_town_data_cache.h	6	0	-
-src/game/ai_town_data_cache.cpp	2	0	-
+include/game/ai_town_data_cache.h	6	0	read twice
+src/game/ai_town_data_cache.cpp	2	0	read twice
 include/game/attackable_obstacle.h	1	0	-
 src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
 include/game/adventure_map_view_cell.h	12	0	-
@@ -242,15 +240,9 @@ include/game/adventure_spell_targeter.h	0	0	-
 include/game/adventure_tile.h	31	0	-
 include/game/adventure_treasure_map.h	0	0	-
 src/game/adventure_treasure_map.cpp	8	0	-
-include/game/ai_army_builder.h	0	0	-
-include/game/ai_army_data_cache.h	16	0	three members that nothing in Complete reads
 include/game/ai_army_builder.h	0	0	read twice
 include/game/ai_army_data_cache.h	16	0	read twice; three members that nothing in Complete reads
-include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads
-src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses
 include/game/ai_importance.h	0	0	-
-include/game/ai_town_data_cache.h	6	0	read twice
-src/game/ai_town_data_cache.cpp	2	0	read twice
 include/game/alignment_relationship.h	0	0	-
 src/game/alignment_relationship.cpp	1	0	-
 include/game/angle.h	1	0	-
@@ -303,14 +295,9 @@ src/game/ai_value.cpp	100	2	read twice; ai_value_of_magic_skill_increase calls o
 include/game/army.h	10	0	-
 src/game/army.cpp	103	0	-
 include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names; read twice
-src/game/army_dialog_base.cpp	54	0	read twice
-include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
-src/game/army_dialog_base.cpp	54	1	-
+src/game/army_dialog_base.cpp	54	1	read twice
 include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess; read twice
 src/game/army_list_window.cpp	21	0	read twice
-src/game/army_dialog_base.cpp	54	1	read twice
-include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess
-src/game/army_list_window.cpp	21	0	-
 include/game/artifact_props.h	57	0	-
 include/game/attack.h	0	0	-
 src/game/attack.cpp	19	0	resolve names the ids of the creatures in front of three rolls and not of the fourth
@@ -555,8 +542,6 @@ src/game/combat_spell_cell_target.cpp	8	0	-
 include/game/combat_spell_registration.h	3	0	-
 src/game/combat_spell_registration.cpp	4	0	-
 include/game/combat_spell_single_target.h	2	0	read twice
-src/game/combat_spell_single_target.cpp	220	0	read twice
-include/game/combat_spell_single_target.h	2	0	-
 src/game/combat_spell_single_target.cpp	220	0	read twice
 include/game/combat_start_position.h	0	0	-
 src/game/combat_start_position.cpp	0	0	-
@@ -1251,11 +1236,9 @@ src/game/scenario_cut_scene_id.cpp	10	0	-
 src/game/scenario_cut_scene_info.cpp	6	0	-
 src/game/scenario_info_window.cpp	5	0	-
 src/game/school_of_magic.cpp	16	0	read twice
-src/game/score_computer.cpp	6	0	-
+src/game/score_computer.cpp	6	0	read twice
 include/game/map_renderer.h	4	0	-
 src/game/map_renderer.cpp	230	0	draw_tile_passability: an assertion of 2002 that costs another function; two lines chosen against the debug build
-src/game/school_of_magic.cpp	16	0	-
-src/game/score_computer.cpp	6	0	read twice
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-
@@ -1268,8 +1251,6 @@ include/game/sequence_loader.h	0	0	-
 src/game/sequence_loader.cpp	4	0	-
 include/game/simulated_combat.h	17	0	read twice
 src/game/simulated_combat.cpp	49	3	record_results: the debug build has two calls more that are not explained; read twice
-include/game/simulated_combat.h	17	0	read twice
-src/game/simulated_combat.cpp	49	3	read twice; record_results: the debug build has two calls more that are not explained
 include/game/seminary_window.h	0	0	-
 src/game/seminary_window.cpp	16	0	read twice
 include/game/shared_array.h	13	0	-
@@ -1305,8 +1286,7 @@ include/game/skill_type.h	0	0	-
 include/game/sorted_clip_list.h	0	0	-
 src/game/sorted_clip_list.cpp	30	0	read twice
 include/game/sound.h	6	0	-
-src/game/sound.cpp	45	0	create_buffer, play and update: a few bytes or a call of the debug build are not explained; read twice
-src/game/sound.cpp	45	1	create_buffer, play and update: a few bytes or a call of the debug build are not explained
+src/game/sound.cpp	45	1	create_buffer, play and update: a few bytes or a call of the debug build are not explained; read twice
 include/game/sound_cache.h	1	0	-
 src/game/sound_cache.cpp	18	0	-
 include/game/sound_configurations.h	0	0	-
@@ -1407,8 +1387,6 @@ include/game/town_list.h	0	0	-
 include/game/town_list_bitmaps.h	0	0	-
 include/game/town_list_window.h	2	0	read twice
 src/game/town_list_window.cpp	19	0	update(): 2002 has 30 bytes more between its calls; not known; read twice
-include/game/town_list_window.h	2	0	-
-src/game/town_list_window.cpp	19	0	update(): 2002 has 30 bytes more between its calls; not known
 include/game/town_prison_window.h	0	0	a member that nothing uses has no name
 src/game/town_prison_window.cpp	8	0	-
 include/game/town_properties.h	0	0	-

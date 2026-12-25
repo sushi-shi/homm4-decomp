@@ -1501,7 +1501,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	header.scenario_number = m_map_number;
 	header.is_multi_scenario = m_is_multi_scenario;
 	header.terrain_random_seed = m_terrain_random_seed;
-	header.id = random.get_seed();
+	header.random_seed = random.get_seed();
 	header.size = m_tiles.get_size();
 	header.map_name = get_map_name();
 	header.map_difficulty = get_map_difficulty();
@@ -1914,7 +1914,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 
 				if (!dialog->run_modal())
 				{
-					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_canceled);
+					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_cancelled);
 
 					put<unsigned char>(*message, color);
 					get_network_manager()->send(0, message);
@@ -1950,7 +1950,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_map_number = header.scenario_number;
 	m_is_multi_scenario = header.is_multi_scenario;
 	m_terrain_random_seed = header.terrain_random_seed;
-	random = t_random_number_generator(header.id);
+	random = t_random_number_generator(header.random_seed);
 	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration, header.expansion);
 	m_saved_game_version = header.version;
 	set_map_name(header.map_name);

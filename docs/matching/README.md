@@ -732,6 +732,10 @@ of a template, first ask where its members are defined.
 - **Two inline functions of a header in the reverse order** name the one that is defined behind its class.
 - **`bitset::test`** in the round of its first user is a call in the source, and in the next round it comes from `operator[]`.
   In the same way `any` a round too early means that the source asks `none()` (`town`).
+- **`bitset::operator&=`** stands in the round of its first user if ordinary code calls it, and a round later if only `&` does.
+  `set(n, b)` stands in the first of the two whether the source writes `set(n)`, `[n] = b` or `reset(n)`. So `set` in front of
+  `&=`, where the original has it behind, means that some ordinary code of the unit wrote `&=`. `adv_blacksmith` is open here:
+  its one user of both has `&` by its code, and no other function shows a `&=`.
 - **`_Inc` of a `const_iterator`** of `std::set` or `std::map` a round too early means `++it` where the original has `it++`. An
   `iterator::operator++(int)` behind it, and none of ours, means that the loop has the other of the two iterators.
 - **`_Tree::_Init`** stands a round behind the constructor that it belongs to. Beside it, some ordinary code or an inline function of

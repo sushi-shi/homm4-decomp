@@ -120,7 +120,7 @@ def block(rows: dict[int, Row], state: link_state.State | None) -> str:
     for unit in tables.link_order():
         units[unit.lib] += 1
     line, sections = linked(state)
-    flagged = len(levers.rows())
+    flagged = sum(row.exact for row in levers.rows())
     return "\n".join([
         START, "",
         f"**Windows `heroes4.exe`: {percent(whole.weighted['max'])}% matched (MAX)**", "",

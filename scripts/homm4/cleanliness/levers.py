@@ -35,6 +35,7 @@ class Row(NamedTuple):
     address: int | None
     name: str               # what the first column names, without the class in front
     unit: str
+    exact: int              # so many functions are exact by it: those with an address in the third column, or the one under the flag
 
     def covers(self, flag: Flag) -> bool:
         if flag.address is not None:
@@ -71,8 +72,9 @@ def inside(file: str, line: int) -> bool:
 def rows() -> list[Row]:
     found = []
     for line in PAGE.read_text().split("\n"):
-        if match := re.match(r"\| (?:`(0x[0-9a-fA-F]+)` )?`([^`]+)` \| `(\w+)` \|", line):
-            found.append(Row(int(match[1], 16) if match[1] else None, match[2].rpartition("::")[2], match[3]))
+        if match := re.match(r"\| (?:`(0x[0-9a-fA-F]+)` )?`([^`]+)` \| `(\w+)` \| ([^|]*)", line):
+            others = set(re.findall(r"`(0x[0-9a-fA-F]{8})`", match[4]))
+            found.append(Row(int(match[1], 16) if match[1] else None, match[2].rpartition("::")[2], match[3], len(others) or 1))
     return found
 
 

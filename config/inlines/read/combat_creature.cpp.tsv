@@ -1,226 +1,225 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_pain_mirror_action::execute(t_window *)	8b03655dc8c9	codecs2	equal to 2002
--::t_pain_mirror_action::operator()()	a216be1e35a0	codecs2	equal to 2002
--::t_pain_mirror_action::t_pain_mirror_action(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	2b92b707bcc0	codecs2	equal to 2002
--::t_sequence_actions::operator()(t_combat_creature &)	79d714e4fe14	codecs2	equal to 2002
--::t_sequence_actions::t_sequence_actions(t_handler_1<t_combat_creature &>, t_handler_1<t_combat_creature &>)	21c515694bf8	codecs2	equal to 2002
-adjust_projected_damage(const t_combat_creature &, int, const t_attackable_object &, int, int)	6921cbaf1607	codecs2	equal to 2002
-can_cast_spells(const t_combat_creature &, const t_spell *, int)	ae84a86a4d99	codecs2	equal to 2002
-cast_cancellation(t_combat_creature *, const t_combat_action_message &)	ffeda2744b1e	codecs2	5 calls only in 2002; 7 places differ
-check_brush_bonus(const t_combat_creature &)	c9c4ef832218	codecs2	equal to 2002
-check_water(const t_combat_creature &)	8da3bf343b46	codecs2	equal to 2002
-get_action(const t_combat_creature &, const t_combat_creature &, t_direction &)	51eabfab9d98	codecs2	all calls equal; +19 bytes at 5 places, read beside 2002, reason not found
-get_damage_bonus(const t_combat_creature &, int, bool)	c09ef5940beb	codecs2	equal to 2002
-get_damage_spell_value(t_battlefield &, bool, t_spell, int)	f8386387afb6	codecs2	equal to 2002
-get_estimated_enchantment_value(t_battlefield &, bool, t_spell)	b73961161d0f	codecs2	equal to 2002
-get_estimated_hand_of_death_value(const t_combat_creature &, t_spell)	6bc61a34a3da	codecs2	all calls equal; +2 bytes at 1 place, read beside 2002, reason not found
-get_estimated_healing_value(const t_combat_creature &, t_spell, bool)	6d18a69d73d8	codecs2	equal to 2002
-get_total_weight(const t_combat_creature::t_effect_map &, bool)	92bfc622429f	codecs2	equal to 2002
-read_abilities(std::streambuf &, bool *)	8e9a01083cd3	codecs2	equal to 2002
-recharge_wands(t_combat_creature &)	0ece15159a5b	codecs2	1 call only in Complete (is_summoned, enum_incr); 2 places differ
-set_shadow(bool, const char *, t_counted_ptr<t_abstract_combat_object> &, t_combat_creature &)	6d0b1b87be02	codecs2	all calls equal; -2 bytes at 1 place, read beside 2002, reason not found
-t_abstract_combat_creature::t_spell_effect::t_spell_effect()	b6290ddeab9a	codecs2	equal to 2002
-t_combat_creature::add_creatures(int)	912b7a549717	codecs2	2002 asserts here (+2), the condition is not known; the rest is equal but for 0 distances
-t_combat_creature::add_damage(int, t_combat_creature *, bool, bool, const t_combat_action_message &)	cf9f8904c718	codecs2	3 calls only in Complete (get_creature_id, get_battlefield, get_random); 1 call only in 2002; 5 places differ
-t_combat_creature::add_influence(t_combat_creature *, const t_creature_influence_bonus &)	a8d230611057	codecs2	equal to 2002
-t_combat_creature::add_martyr_client(t_counted_ptr<t_combat_creature>)	f4e5c4704c84	codecs2	equal to 2002
-t_combat_creature::add_poison(int, const t_combat_creature &)	0c43a2b80027	codecs2	equal to 2002
-t_combat_creature::adjust_attack_damage(int, const t_attackable_object &, bool, int, t_wall_bonus) const	30049d0690c6	codecs2	2 calls only in Complete; 3 places differ
-t_combat_creature::animate_death(bool, const t_combat_action_message &)	61204ac527a4	codecs2	equal to 2002
-t_combat_creature::append_handler(t_handler_1<t_combat_creature &>)	7878805f011e	codecs2	equal to 2002
-t_combat_creature::apply_damage(t_battlefield &, bool)	6abbfdd09c86	codecs2	equal to 2002
-t_combat_creature::begin_rebirth()	734439ac7454	codecs2	1 call only in Complete (get_salvageable_bodies); 1 place differs
-t_combat_creature::blocks_movement() const	283a2e3ca49a	codecs2	equal to 2002
-t_combat_creature::can_be_attacked() const	283a2e3ca49a	codecs2	equal to 2002
-t_combat_creature::can_retaliate(const t_combat_creature &, bool, int) const	ff62dc1e5798	codecs2	equal to 2002
-t_combat_creature::can_use_rebirth() const	a92e275e7a01	codecs2	1 call only in Complete (can_affect); 1 place differs
-t_combat_creature::change_active_spell_effect()	444157a1dbca	codecs2	all calls equal; +5 bytes at 1 place, read beside 2002, reason not found
-t_combat_creature::change_spell_points(int)	eaa6225218e8	codecs2	equal to 2002
-t_combat_creature::check_blocking()	0d2d85453cf7	codecs2	3 calls only in Complete (get_battlefield, get_random); 2 places differ
-t_combat_creature::check_cowardice(const t_combat_creature &) const	9812c0661081	codecs2	equal to 2002
-t_combat_creature::check_flinch(const t_combat_action_message &)	7f9da4e2ad6c	codecs2	equal to 2002
-t_combat_creature::check_guardian_robe()	258a12de7535	codecs2	equal to 2002
-t_combat_creature::check_influence(t_combat_creature *)	32742cae948b	codecs2	equal to 2002
-t_combat_creature::check_influences()	ff6738e841a1	codecs2	all calls equal; +59 bytes at 4 places, read beside 2002, reason not found
-t_combat_creature::check_morale()	2a358a1d3215	codecs2	3 calls only in Complete (get_battlefield, get_random); 2 places differ
-t_combat_creature::clear_ai_variables()	0e265e981c49	codecs2	equal to 2002
-t_combat_creature::clear_all_spells(const t_combat_action_message &)	b2c6cd8a4c7f	codecs2	5 calls only in 2002; 5 places differ
-t_combat_creature::clear_bindings()	d0605a3c86f7	codecs2	equal to 2002
-t_combat_creature::clear_influence()	4a5bc5ef66f3	codecs2	equal to 2002
-t_combat_creature::clear_martyr_clients()	b7489315c1db	codecs2	equal to 2002
-t_combat_creature::clear_spell(t_spell, const t_combat_action_message &)	009fc7c8e5a0	codecs2	4 calls only in Complete (change_active_spell_effect, clear_martyr_clients, belongs_to_defender, sanctuary_ended); 2 calls only in 2002; 4 places differ
-t_combat_creature::decrement_durations()	262e202f61f1	codecs2	2002 asserts here (+2), the condition is not known; the rest is equal but for 2 distances
-t_combat_creature::do_update_original_army(t_creature_array **)	f4172f8d0c09	codecs2	equal to 2002
-t_combat_creature::fade_in(const t_combat_action_message &)	fa132d7708a5	codecs2	equal to 2002
-t_combat_creature::fade_out(const t_combat_action_message &)	70058588446c	codecs2	equal to 2002
-t_combat_creature::fade_out(t_handler, const t_combat_action_message &)	02ba1bac9034	codecs2	equal to 2002
-t_combat_creature::flinch(const t_combat_creature &, const t_combat_action_message &)	139dd021677f	codecs2	equal to 2002
-t_combat_creature::get_adjusted_number(int) const	4810a2ff7a2b	codecs2	all calls equal; -4 bytes at 1 place, read beside 2002, reason not found
-t_combat_creature::get_adjusted_speed() const	c3119dc45303	codecs2	equal to 2002
-t_combat_creature::get_ai_estimated_value(t_spell) const	d61f4bef2ffe	codecs2	equal to 2002
-t_combat_creature::get_ai_melee_reduction() const	7fed10b7ea9a	codecs2	equal to 2002
-t_combat_creature::get_ai_melee_value_per_hit() const	a1275f6281e7	codecs2	equal to 2002
-t_combat_creature::get_ai_move_value(int) const	285444a55368	codecs2	3 calls only in Complete (get_attacks); 1 call only in 2002; 6 places differ
-t_combat_creature::get_ai_ranged_reduction() const	b8f87a23e2ec	codecs2	all calls equal; +5 bytes at 1 place, read beside 2002, reason not found
-t_combat_creature::get_ai_ranged_value_per_hit() const	0e6d90563d4e	codecs2	equal to 2002
-t_combat_creature::get_ai_speed_value(int, int) const	8c2a368b94db	codecs2	equal to 2002
-t_combat_creature::get_ai_spellcasting_value_per_hit() const	b4677ecc3976	codecs2	equal to 2002
-t_combat_creature::get_ai_tactics_value_per_hit() const	a6100e168aad	codecs2	all calls equal; only places of the frame differ (3 bytes each)
-t_combat_creature::get_ai_value(int) const	64e824f15b47	codecs2	1 call only in Complete (get_wounds); 1 place differs
-t_combat_creature::get_ai_value_per_action() const	9fa581d3ae87	codecs2	equal to 2002
-t_combat_creature::get_ai_value_per_hit() const	826133f7cdb0	codecs2	equal to 2002
-t_combat_creature::get_animation_action() const	4d6ea9eccc36	codecs2	equal to 2002
-t_combat_creature::get_animation_position(const t_animation *) const	c0a4c7de9316	codecs2	equal to 2002
-t_combat_creature::get_arc_attack() const	e076b69db5b7	codecs2	1 call only in Complete; 1 place differs
-t_combat_creature::get_arc_threat() const	bf058f6e93f7	codecs2	equal to 2002
-t_combat_creature::get_attack_range() const	a882e8b145e3	codecs2	equal to 2002
-t_combat_creature::get_attackable_object()	53dedd0ef0a7	codecs2	equal to 2002
-t_combat_creature::get_attacks(bool) const	4188983afa72	codecs2	2 calls only in Complete; 2 places differ
-t_combat_creature::get_base_luck() const	83c6606c0bd5	codecs2	equal to 2002
-t_combat_creature::get_closest_melee_target() const	6a9c5a0cfdf9	codecs2	equal to 2002
-t_combat_creature::get_combat_movement() const	d38f008c5ecb	codecs2	equal to 2002
-t_combat_creature::get_combat_value() const	62d8a77fedc5	codecs2	equal to 2002
-t_combat_creature::get_const_object() const	53dedd0ef0a7	codecs2	equal to 2002
-t_combat_creature::get_controller() const	7409e32b1a09	codecs2	equal to 2002
-t_combat_creature::get_damage(const t_attackable_object &, bool, int, t_wall_bonus) const	4dcac0900362	codecs2	7 calls only in Complete (___RTDynamicCast, get_creature_id, get_battlefield, get_random); 4 places differ
-t_combat_creature::get_damage_decrease_ai_value(double) const	ef481693cc6e	codecs2	equal to 2002
-t_combat_creature::get_damage_decrease_ai_value(double, bool) const	0b5af201d02c	codecs2	2 calls only in Complete (get_ai_ranged_reduction); 2 places differ
-t_combat_creature::get_damage_done_limit(bool) const	845f5757a149	codecs2	equal to 2002
-t_combat_creature::get_damage_high() const	501c109a5fd1	codecs2	equal to 2002
-t_combat_creature::get_damage_high(t_spell, t_spell) const	1a2fdf2cdcb0	codecs2	equal to 2002
-t_combat_creature::get_damage_increase_ai_value(double) const	6f4cb3b325bf	codecs2	equal to 2002
-t_combat_creature::get_damage_increase_ai_value(double, bool) const	044263097dd9	codecs2	equal to 2002
-t_combat_creature::get_damage_low() const	5d6ab6e9ccc6	codecs2	equal to 2002
-t_combat_creature::get_damage_low(t_spell, t_spell) const	c68aa0cfacc8	codecs2	equal to 2002
-t_combat_creature::get_damage_taken_limit(bool) const	6ea289c39425	codecs2	equal to 2002
-t_combat_creature::get_default_spell() const	9082bcbe0509	codecs2	equal to 2002
-t_combat_creature::get_defense_bonus(bool) const	94e41423fe38	codecs2	equal to 2002
-t_combat_creature::get_defense_decrease_ai_value(double, bool) const	d5c423ac2b52	codecs2	all calls equal; +13 bytes at 5 places, read beside 2002, reason not found
-t_combat_creature::get_defense_increase_ai_value(double, bool) const	7977fd014999	codecs2	equal to 2002
-t_combat_creature::get_depth() const	bd76ee6ce15d	codecs2	all calls equal; -2 bytes at 2 places, read beside 2002, reason not found
-t_combat_creature::get_edge_distance(const t_combat_object_base &, const t_map_point_2d &) const	86644837a078	codecs2	equal to 2002
-t_combat_creature::get_edge_distance(const t_map_point_2d &) const	e5da84338b84	codecs2	equal to 2002
-t_combat_creature::get_edge_subcell_distance(const t_map_point_2d &) const	2942e9be801d	codecs2	equal to 2002
-t_combat_creature::get_grail_data() const	db4e61507599	codecs2	equal to 2002
-t_combat_creature::get_hit_points() const	0be55755f604	codecs2	equal to 2002
-t_combat_creature::get_hit_points(t_spell) const	8c7a31b01ab3	codecs2	equal to 2002
-t_combat_creature::get_impact_point(const t_map_point_2d &, const t_map_point_2d &) const	9c2124ac0f7c	codecs2	equal to 2002
-t_combat_creature::get_interfere_with_list(t_combat_creature_list &, const t_map_point_2d &, t_direction) const	81f717a6a5d0	codecs2	equal to 2002
-t_combat_creature::get_interfered_by_list(t_combat_creature_list &, const t_map_point_2d &) const	b24336a4a042	codecs2	equal to 2002
-t_combat_creature::get_interference_bonus() const	c792f00cd173	codecs2	equal to 2002
-t_combat_creature::get_label() const	1bfa8e376df8	codecs2	equal to 2002
-t_combat_creature::get_luck() const	d05fb12f5c60	codecs2	equal to 2002
-t_combat_creature::get_luck_without_spells() const	373ebd6582f9	codecs2	equal to 2002
-t_combat_creature::get_magic_resistance(const t_combat_creature &, t_spell) const	8c5ee9987b09	codecs2	equal to 2002
-t_combat_creature::get_magic_resistance(t_spell) const	b8827434d211	codecs2	equal to 2002
-t_combat_creature::get_melee_damage(const t_attackable_object &, int) const	1989f8ec8aeb	codecs2	equal to 2002
-t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &) const	390f840a6c1a	names3	equal to 2002: (low + high) * number / 2
-t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &) const	ae6c9e45d0ee	names3	the call only in 2002 is an unused iterator end = creatures.end(); exact with SP5 and RTM; get_attack_range and the second get_multi_attack_targets are Complete's
-t_combat_creature::get_melee_exchange_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &, bool) const	884235023e41	codecs2	all calls equal; +14 bytes at 2 places, read beside 2002, reason not found
-t_combat_creature::get_melee_exchange_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &, bool, bool, bool) const	763e8803251f	codecs2	2 calls only in 2002; 2 places differ
-t_combat_creature::get_message_color() const	6e06a3906b4d	codecs2	equal to 2002
-t_combat_creature::get_missile_type() const	1fe6dcc700aa	codecs2	equal to 2002
-t_combat_creature::get_morale() const	135a62c20ccf	codecs2	equal to 2002
-t_combat_creature::get_morale_without_spells() const	ac52c7a55cd9	codecs2	equal to 2002
-t_combat_creature::get_new_poison() const	0cad6102e9e3	codecs2	equal to 2002
-t_combat_creature::get_normal_alpha() const	fc6573c2f9b1	codecs2	equal to 2002
-t_combat_creature::get_object_name() const	c9183957be6b	codecs2	equal to 2002
-t_combat_creature::get_object_type() const	a2b55715b357	codecs2	equal to 2002
-t_combat_creature::get_objects() const	aca461374298	codecs2	equal to 2002
-t_combat_creature::get_offense(bool) const	693d0c1a4c0d	codecs2	equal to 2002
-t_combat_creature::get_path_finder(bool) const	bf690b19727a	codecs2	equal to 2002
-t_combat_creature::get_position_in_tower(t_stationary_combat_object *) const	4c8b0fd448f3	codecs2	1 call only in Complete; 1 call only in 2002; 6 places differ
-t_combat_creature::get_ranged_damage(const t_combat_creature &, int, int) const	aa27f0689bf8	codecs2	2 calls only in 2002; 2 places differ
-t_combat_creature::get_remaining_hitpoints() const	9301514befb1	codecs2	3 calls only in 2002; 2 places differ
-t_combat_creature::get_speed() const	8f41c1e60647	codecs2	equal to 2002
-t_combat_creature::get_spell_chance(const t_combat_creature &, t_spell) const	2cb37571993f	codecs2	4 calls only in Complete (can_resist, can_resist_if_enemy); 4 places differ
-t_combat_creature::get_spell_cost(t_spell) const	7fc6ae9313a9	codecs2	equal to 2002
-t_combat_creature::get_spell_damage(const t_combat_creature &, t_spell) const	4ae4f702303f	codecs2	equal to 2002
-t_combat_creature::get_spell_damage(const t_combat_creature &, t_spell, int) const	33ef6058a686	codecs2	equal to 2002
-t_combat_creature::get_stoning_chance(const t_combat_creature &) const	476b508d26e5	codecs2	equal to 2002
-t_combat_creature::get_tactics_defense_bonus() const	1b31d16db71f	codecs2	equal to 2002
-t_combat_creature::get_tactics_move_bonus() const	35c581ebfa24	codecs2	equal to 2002
-t_combat_creature::get_tactics_offense_bonus() const	7f5d924bcf28	codecs2	equal to 2002
-t_combat_creature::get_tactics_speed_bonus() const	0640b15c6697	codecs2	equal to 2002
-t_combat_creature::get_threat_footprint() const	b6ba77a27230	codecs2	equal to 2002
-t_combat_creature::get_threat_type_weight(bool) const	bcdb4161a92b	codecs2	all calls equal; only places of the frame differ (3 bytes each)
-t_combat_creature::get_total_damage_high(const t_attackable_object &, bool, int, t_wall_bonus) const	4433765a923b	codecs2	equal to 2002
-t_combat_creature::get_total_damage_low(const t_attackable_object &, bool, int, t_wall_bonus) const	6420761512aa	codecs2	equal to 2002
-t_combat_creature::get_total_hits(bool, t_spell) const	e85ce5e2a977	codecs2	equal to 2002
-t_combat_creature::get_tower() const	dd82be6f0b75	codecs2	equal to 2002
-t_combat_creature::get_wait_direction(t_direction, const t_map_point_2d &) const	849b65eda7d2	names3	equal to 2002 (result set by if/else, one angle for both uses); exact with SP5 and RTM
-t_combat_creature::got_bad_morale() const	ce06cf10e75f	codecs2	equal to 2002
-t_combat_creature::got_good_morale() const	8875a69aaf9c	codecs2	equal to 2002
-t_combat_creature::has_ability(t_creature_ability) const	471041461cc3	codecs2	all calls equal; -30 bytes at 2 places, read beside 2002, reason not found
-t_combat_creature::has_area_effect_attack() const	e827006c63b5	codecs2	only in Complete, no helper fits
-t_combat_creature::has_damage_spells() const	498026ec6de8	codecs2	equal to 2002
-t_combat_creature::has_missile_spells() const	b43315539e72	codecs2	equal to 2002
-t_combat_creature::has_nonmissile_damage_spells() const	2a88a1188138	codecs2	equal to 2002
-t_combat_creature::initialize()	1c7fce8b8ee3	codecs2	all calls equal; -13 bytes at 1 place, read beside 2002, reason not found
-t_combat_creature::interferes(const t_combat_creature &) const	288ab2f5b107	codecs2	equal to 2002
-t_combat_creature::interferes(const t_map_point_2d &, int, const t_combat_creature &, const t_map_point_2d &) const	1e283d4d8fc8	codecs2	equal to 2002
-t_combat_creature::is_alive() const	283a2e3ca49a	codecs2	equal to 2002
-t_combat_creature::is_busy() const	9b170e3063cb	codecs2	equal to 2002
-t_combat_creature::is_creature() const	11664b9bcd20	codecs2	equal to 2002
-t_combat_creature::is_elevated() const	64e23c144bb2	codecs2	equal to 2002
-t_combat_creature::is_giant() const	c471e625ef9f	codecs2	equal to 2002
-t_combat_creature::is_incapacitated() const	31b96b591ce7	codecs2	equal to 2002
-t_combat_creature::is_native_terrain(t_terrain_type) const	afea86c142f0	codecs2	equal to 2002
-t_combat_creature::is_ranged() const	8e8b22bc379d	codecs2	equal to 2002
-t_combat_creature::is_underlay() const	7e663e65185c	codecs2	equal to 2002
-t_combat_creature::kill(int)	4b7feeb5dc51	codecs2	equal to 2002
-t_combat_creature::kill_permanently(int, const t_combat_action_message &)	ad023f94e96e	codecs2	1 call only in 2002; 3 places differ
-t_combat_creature::moves_before(const t_combat_creature &, bool) const	b01f7cf866cd	codecs2	equal to 2002
-t_combat_creature::on_battlefield_destruction()	b27dc66eacce	codecs2	all calls equal; -2 bytes at 1 place, read beside 2002, reason not found
-t_combat_creature::on_moved(bool)	da271ea4be7b	codecs2	equal to 2002
-t_combat_creature::on_moving()	5f19b19544cb	codecs2	equal to 2002
-t_combat_creature::on_placed()	5dcea2e3ecc7	codecs2	equal to 2002
-t_combat_creature::on_removed()	367db3640599	codecs2	equal to 2002
-t_combat_creature::on_turned()	8ac6535e1a2a	codecs2	equal to 2002
-t_combat_creature::on_turning()	5f19b19544cb	codecs2	equal to 2002
-t_combat_creature::place_in_tower()	c262366a1593	codecs2	equal to 2002
-t_combat_creature::place_in_tower(t_stationary_combat_object *)	9cc04f971696	codecs2	4 calls only in 2002; 2 places differ
-t_combat_creature::play_sound(t_combat_actor_action_id, bool) const	1fd5b43ce284	codecs2	all calls equal; -2 bytes at 1 place, read beside 2002, reason not found
-t_combat_creature::pre_action_flinch(const t_combat_action_message &)	93e9d2b0d608	codecs2	equal to 2002
-t_combat_creature::preload_flinch(const t_combat_creature &)	96fb3c2a6eb4	codecs2	equal to 2002
-t_combat_creature::process_new_turn()	2b24cecf4a36	codecs2	2 calls only in Complete (recharge_wands, get_creature_id, get_battlefield, get_random); 4 places differ
-t_combat_creature::project_interference_bonus(int) const	303347b0e6c3	codecs2	equal to 2002
-t_combat_creature::project_ranged_damage(const t_combat_creature &, int &, const t_combat_creature *&) const	1bf6f77b3536	codecs2	2002 asserts here (+1), the condition is not known; the rest is equal but for 5 distances
-t_combat_creature::read(t_combat_reader &)	3dfc584a5422	codecs2	3 calls only in 2002; 9 places differ
-t_combat_creature::refresh_label_position(bool)	2f324a44fe02	codecs2	equal to 2002
-t_combat_creature::remove_from_map()	667765811ee0	codecs2	equal to 2002
-t_combat_creature::remove_from_tower()	37207580fc4f	codecs2	1 call only in Complete (t_map_point_2d); 3 calls only in 2002; 3 places differ
-t_combat_creature::remove_martyr_client(t_counted_ptr<t_combat_creature>)	b178b2d0cea6	codecs2	equal to 2002
-t_combat_creature::resolve_damage()	63f7e973e94b	codecs2	1 call only in 2002; 3 places differ
-t_combat_creature::resurrect(int, bool)	4b137a7b379b	codecs2	2002 asserts here (+1), the condition is not known; the rest is equal but for 0 distances
-t_combat_creature::set_active_shadow(bool)	3510371edf5d	codecs2	equal to 2002
-t_combat_creature::set_alpha(t_battlefield &, int)	cc289192fb0a	codecs2	1 call only in Complete; 1 call only in 2002; 3 places differ
-t_combat_creature::set_animation(t_combat_actor_action_id, t_direction)	9d3d0862d62d	codecs2	equal to 2002
-t_combat_creature::set_animation(t_combat_actor_action_id, t_direction, const t_combat_action_message &)	7f334a2ef2f1	codecs2	2002 asserts here (+2), the condition is not known; the rest is equal but for 0 distances
-t_combat_creature::set_animation(t_combat_actor_action_id, t_direction, t_handler_1<t_combat_creature &>)	1e0d0c4eeadd	codecs2	equal to 2002
-t_combat_creature::set_animation(t_combat_actor_action_id, t_direction, t_handler_1<t_combat_creature &>, const t_combat_action_message &)	e0f068bc6a24	codecs2	equal to 2002
-t_combat_creature::set_binding(t_combat_creature &, const t_combat_action_message &)	3ca6be835cf0	codecs2	equal to 2002
-t_combat_creature::set_influence()	35e00dccf52a	codecs2	equal to 2002
-t_combat_creature::set_label(t_combat_label *)	b8c2a637994c	codecs2	equal to 2002
-t_combat_creature::set_martyr_protector(t_counted_ptr<t_combat_creature>)	361fdb8636b4	codecs2	equal to 2002
-t_combat_creature::set_retaliated(bool)	ab07caaabe29	codecs2	equal to 2002
-t_combat_creature::set_selection_shadow(bool)	38e6b17cc99a	codecs2	equal to 2002
-t_combat_creature::set_sounds()	7c0f4977619a	codecs2	equal to 2002
-t_combat_creature::set_spell(t_spell, const t_combat_action_message &, int, t_spell_source)	8160680b2e9a	codecs2	2 calls only in Complete (clear_spell, clear_martyr_clients); 1 call only in 2002; 6 places differ
-t_combat_creature::set_underlay(bool)	d396e0353910	codecs2	equal to 2002
-t_combat_creature::set_wait_animation()	819abe529c92	codecs2	equal to 2002
-t_combat_creature::show_angels(t_window *, int)	93834552bdf3	codecs2	equal to 2002
-t_combat_creature::show_morale_animation()	26f4988f479c	codecs2	equal to 2002
-t_combat_creature::show_resurrection(const t_combat_action_message &)	8ff98d21511d	codecs2	2 calls only in 2002; 1 place differs
-t_combat_creature::t_combat_creature(t_battlefield &)	af7a8151b28f	codecs2	equal to 2002
-t_combat_creature::t_combat_creature(t_battlefield &, t_creature_stack *, int, const t_creature_array *, double, bool)	7f25cbac55bb	codecs2	only in Complete, no helper fits
-t_combat_creature::transfer_spells(t_creature_stack *)	f644ef874dde	codecs2	all calls equal; -2 bytes at 1 place, read beside 2002, reason not found
-t_combat_creature::update_retaliation(int)	79e7b7c051e7	codecs2	equal to 2002
-t_combat_creature::use_guardian_angel()	217a25129f99	codecs2	equal to 2002
-t_combat_creature::write(t_combat_writer &) const	501eccbec1c0	codecs2	1 call only in Complete (write_abilities, put); 2 calls only in 2002; 5 places differ
-t_combat_creature_ai_data::clear()	d2b1a8edcf0e	codecs2	equal to 2002
-t_combat_creature_ai_data::t_combat_creature_ai_data()	260165dd344e	codecs2	equal to 2002
-t_creature_influence::t_creature_influence(const t_creature_influence_bonus &, t_combat_creature *)	c518177f4d3b	codecs2	equal to 2002
-t_creature_influence_bonus::t_creature_influence_bonus()	e63fe44e3b78	codecs2	equal to 2002
-write_abilities(std::streambuf &, const bool *)	7ecf7fdd21bd	codecs2	equal to 2002
+name	hash	note
+-::t_pain_mirror_action::execute(t_window *)	8b03655dc8c9	equal to 2002
+-::t_pain_mirror_action::operator()()	a216be1e35a0	equal to 2002
+-::t_pain_mirror_action::t_pain_mirror_action(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	2b92b707bcc0	equal to 2002
+-::t_sequence_actions::operator()(t_combat_creature &)	79d714e4fe14	equal to 2002
+-::t_sequence_actions::t_sequence_actions(t_handler_1<t_combat_creature &>, t_handler_1<t_combat_creature &>)	21c515694bf8	equal to 2002
+adjust_projected_damage(const t_combat_creature &, int, const t_attackable_object &, int, int)	6921cbaf1607	equal to 2002
+can_cast_spells(const t_combat_creature &, const t_spell *, int)	ae84a86a4d99	equal to 2002
+cast_cancellation(t_combat_creature *, const t_combat_action_message &)	ffeda2744b1e	5 calls only in 2002; 7 places differ
+check_brush_bonus(const t_combat_creature &)	c9c4ef832218	equal to 2002
+check_water(const t_combat_creature &)	8da3bf343b46	equal to 2002
+get_action(const t_combat_creature &, const t_combat_creature &, t_direction &)	51eabfab9d98	all calls equal; +19 bytes at 5 places, read beside 2002, reason not found
+get_damage_bonus(const t_combat_creature &, int, bool)	c09ef5940beb	equal to 2002
+get_damage_spell_value(t_battlefield &, bool, t_spell, int)	f8386387afb6	equal to 2002
+get_estimated_enchantment_value(t_battlefield &, bool, t_spell)	b73961161d0f	equal to 2002
+get_estimated_hand_of_death_value(const t_combat_creature &, t_spell)	6bc61a34a3da	all calls equal; +2 bytes at 1 place, read beside 2002, reason not found
+get_estimated_healing_value(const t_combat_creature &, t_spell, bool)	6d18a69d73d8	equal to 2002
+get_total_weight(const t_combat_creature::t_effect_map &, bool)	92bfc622429f	equal to 2002
+read_abilities(std::streambuf &, bool *)	8e9a01083cd3	equal to 2002
+recharge_wands(t_combat_creature &)	0ece15159a5b	1 call only in Complete (is_summoned, enum_incr); 2 places differ
+set_shadow(bool, const char *, t_counted_ptr<t_abstract_combat_object> &, t_combat_creature &)	6d0b1b87be02	all calls equal; -2 bytes at 1 place, read beside 2002, reason not found
+t_abstract_combat_creature::t_spell_effect::t_spell_effect()	b6290ddeab9a	equal to 2002
+t_combat_creature::add_creatures(int)	912b7a549717	2002 asserts here (+2), the condition is not known; the rest is equal but for 0 distances
+t_combat_creature::add_damage(int, t_combat_creature *, bool, bool, const t_combat_action_message &)	cf9f8904c718	3 calls only in Complete (get_creature_id, get_battlefield, get_random); 1 call only in 2002; 5 places differ
+t_combat_creature::add_influence(t_combat_creature *, const t_creature_influence_bonus &)	a8d230611057	equal to 2002
+t_combat_creature::add_martyr_client(t_counted_ptr<t_combat_creature>)	f4e5c4704c84	equal to 2002
+t_combat_creature::add_poison(int, const t_combat_creature &)	0c43a2b80027	equal to 2002
+t_combat_creature::adjust_attack_damage(int, const t_attackable_object &, bool, int, t_wall_bonus) const	30049d0690c6	2 calls only in Complete; 3 places differ
+t_combat_creature::animate_death(bool, const t_combat_action_message &)	61204ac527a4	equal to 2002
+t_combat_creature::append_handler(t_handler_1<t_combat_creature &>)	7878805f011e	one free call more behind handler = new ... gives all decisions with both compilers; 2002 agrees with the source as it is, so none is proven
+t_combat_creature::apply_damage(t_battlefield &, bool)	6abbfdd09c86	equal to 2002
+t_combat_creature::begin_rebirth()	734439ac7454	1 call only in Complete (get_salvageable_bodies); 1 place differs
+t_combat_creature::blocks_movement() const	283a2e3ca49a	equal to 2002
+t_combat_creature::can_be_attacked() const	283a2e3ca49a	equal to 2002
+t_combat_creature::can_retaliate(const t_combat_creature &, bool, int) const	ff62dc1e5798	equal to 2002
+t_combat_creature::can_use_rebirth() const	a92e275e7a01	1 call only in Complete (can_affect); 1 place differs
+t_combat_creature::change_active_spell_effect()	444157a1dbca	all calls equal; +5 bytes at 1 place, read beside 2002, reason not found
+t_combat_creature::change_spell_points(int)	eaa6225218e8	equal to 2002
+t_combat_creature::check_blocking()	0d2d85453cf7	3 calls only in Complete (get_battlefield, get_random); 2 places differ
+t_combat_creature::check_cowardice(const t_combat_creature &) const	9812c0661081	equal to 2002
+t_combat_creature::check_flinch(const t_combat_action_message &)	7f9da4e2ad6c	equal to 2002
+t_combat_creature::check_guardian_robe()	258a12de7535	equal to 2002
+t_combat_creature::check_influence(t_combat_creature *)	32742cae948b	equal to 2002
+t_combat_creature::check_influences()	ff6738e841a1	all calls equal; +59 bytes at 4 places, read beside 2002, reason not found
+t_combat_creature::check_morale()	2a358a1d3215	3 calls only in Complete (get_battlefield, get_random); 2 places differ
+t_combat_creature::clear_ai_variables()	0e265e981c49	equal to 2002
+t_combat_creature::clear_all_spells(const t_combat_action_message &)	b2c6cd8a4c7f	5 calls only in 2002; 5 places differ
+t_combat_creature::clear_bindings()	d0605a3c86f7	equal to 2002
+t_combat_creature::clear_influence()	4a5bc5ef66f3	equal to 2002
+t_combat_creature::clear_martyr_clients()	b7489315c1db	equal to 2002
+t_combat_creature::clear_spell(t_spell, const t_combat_action_message &)	009fc7c8e5a0	4 calls only in Complete (change_active_spell_effect, clear_martyr_clients, belongs_to_defender, sanctuary_ended); 2 calls only in 2002; 4 places differ
+t_combat_creature::decrement_durations()	262e202f61f1	2002 asserts here (+2), the condition is not known; the rest is equal but for 2 distances
+t_combat_creature::do_update_original_army(t_creature_array **)	f4172f8d0c09	equal to 2002
+t_combat_creature::fade_in(const t_combat_action_message &)	fa132d7708a5	equal to 2002
+t_combat_creature::fade_out(const t_combat_action_message &)	70058588446c	equal to 2002
+t_combat_creature::fade_out(t_handler, const t_combat_action_message &)	02ba1bac9034	equal to 2002
+t_combat_creature::flinch(const t_combat_creature &, const t_combat_action_message &)	139dd021677f	equal to 2002
+t_combat_creature::get_adjusted_number(int) const	4810a2ff7a2b	all calls equal; -4 bytes at 1 place, read beside 2002, reason not found
+t_combat_creature::get_adjusted_speed() const	c3119dc45303	equal to 2002
+t_combat_creature::get_ai_estimated_value(t_spell) const	d61f4bef2ffe	equal to 2002
+t_combat_creature::get_ai_melee_reduction() const	7fed10b7ea9a	equal to 2002
+t_combat_creature::get_ai_melee_value_per_hit() const	a1275f6281e7	equal to 2002
+t_combat_creature::get_ai_move_value(int) const	285444a55368	3 calls only in Complete (get_attacks); 1 call only in 2002; 6 places differ
+t_combat_creature::get_ai_ranged_reduction() const	b8f87a23e2ec	all calls equal; +5 bytes at 1 place, read beside 2002, reason not found
+t_combat_creature::get_ai_ranged_value_per_hit() const	0e6d90563d4e	equal to 2002
+t_combat_creature::get_ai_speed_value(int, int) const	8c2a368b94db	equal to 2002
+t_combat_creature::get_ai_spellcasting_value_per_hit() const	b4677ecc3976	equal to 2002
+t_combat_creature::get_ai_tactics_value_per_hit() const	a6100e168aad	all calls equal; only places of the frame differ (3 bytes each)
+t_combat_creature::get_ai_value(int) const	64e824f15b47	1 call only in Complete (get_wounds); 1 place differs
+t_combat_creature::get_ai_value_per_action() const	9fa581d3ae87	equal to 2002
+t_combat_creature::get_ai_value_per_hit() const	826133f7cdb0	equal to 2002
+t_combat_creature::get_animation_action() const	4d6ea9eccc36	equal to 2002
+t_combat_creature::get_animation_position(const t_animation *) const	c0a4c7de9316	equal to 2002
+t_combat_creature::get_arc_attack() const	e076b69db5b7	1 call only in Complete; 1 place differs
+t_combat_creature::get_arc_threat() const	bf058f6e93f7	equal to 2002
+t_combat_creature::get_attack_range() const	a882e8b145e3	equal to 2002
+t_combat_creature::get_attackable_object()	53dedd0ef0a7	equal to 2002
+t_combat_creature::get_attacks(bool) const	4188983afa72	2 calls only in Complete; 2 places differ
+t_combat_creature::get_base_luck() const	83c6606c0bd5	equal to 2002
+t_combat_creature::get_closest_melee_target() const	6a9c5a0cfdf9	equal to 2002
+t_combat_creature::get_combat_movement() const	d38f008c5ecb	equal to 2002
+t_combat_creature::get_combat_value() const	62d8a77fedc5	equal to 2002
+t_combat_creature::get_const_object() const	53dedd0ef0a7	equal to 2002
+t_combat_creature::get_controller() const	7409e32b1a09	equal to 2002
+t_combat_creature::get_damage(const t_attackable_object &, bool, int, t_wall_bonus) const	4dcac0900362	7 calls only in Complete (___RTDynamicCast, get_creature_id, get_battlefield, get_random); 4 places differ
+t_combat_creature::get_damage_decrease_ai_value(double) const	ef481693cc6e	equal to 2002
+t_combat_creature::get_damage_decrease_ai_value(double, bool) const	0b5af201d02c	2 calls only in Complete (get_ai_ranged_reduction); 2 places differ
+t_combat_creature::get_damage_done_limit(bool) const	845f5757a149	equal to 2002
+t_combat_creature::get_damage_high() const	501c109a5fd1	equal to 2002
+t_combat_creature::get_damage_high(t_spell, t_spell) const	1a2fdf2cdcb0	equal to 2002
+t_combat_creature::get_damage_increase_ai_value(double) const	6f4cb3b325bf	equal to 2002
+t_combat_creature::get_damage_increase_ai_value(double, bool) const	044263097dd9	equal to 2002
+t_combat_creature::get_damage_low() const	5d6ab6e9ccc6	equal to 2002
+t_combat_creature::get_damage_low(t_spell, t_spell) const	c68aa0cfacc8	equal to 2002
+t_combat_creature::get_damage_taken_limit(bool) const	6ea289c39425	equal to 2002
+t_combat_creature::get_default_spell() const	9082bcbe0509	equal to 2002
+t_combat_creature::get_defense_bonus(bool) const	94e41423fe38	equal to 2002
+t_combat_creature::get_defense_decrease_ai_value(double, bool) const	d5c423ac2b52	all calls equal; +13 bytes at 5 places, read beside 2002, reason not found
+t_combat_creature::get_defense_increase_ai_value(double, bool) const	7977fd014999	equal to 2002
+t_combat_creature::get_depth() const	bd76ee6ce15d	all calls equal; -2 bytes at 2 places, read beside 2002, reason not found
+t_combat_creature::get_edge_distance(const t_combat_object_base &, const t_map_point_2d &) const	86644837a078	equal to 2002
+t_combat_creature::get_edge_distance(const t_map_point_2d &) const	e5da84338b84	equal to 2002
+t_combat_creature::get_edge_subcell_distance(const t_map_point_2d &) const	2942e9be801d	equal to 2002
+t_combat_creature::get_grail_data() const	db4e61507599	equal to 2002
+t_combat_creature::get_hit_points() const	0be55755f604	equal to 2002
+t_combat_creature::get_hit_points(t_spell) const	8c7a31b01ab3	equal to 2002
+t_combat_creature::get_impact_point(const t_map_point_2d &, const t_map_point_2d &) const	9c2124ac0f7c	equal to 2002
+t_combat_creature::get_interfere_with_list(t_combat_creature_list &, const t_map_point_2d &, t_direction) const	81f717a6a5d0	equal to 2002
+t_combat_creature::get_interfered_by_list(t_combat_creature_list &, const t_map_point_2d &) const	b24336a4a042	equal to 2002
+t_combat_creature::get_interference_bonus() const	c792f00cd173	equal to 2002
+t_combat_creature::get_label() const	1bfa8e376df8	equal to 2002
+t_combat_creature::get_luck() const	d05fb12f5c60	equal to 2002
+t_combat_creature::get_luck_without_spells() const	373ebd6582f9	equal to 2002
+t_combat_creature::get_magic_resistance(const t_combat_creature &, t_spell) const	8c5ee9987b09	equal to 2002
+t_combat_creature::get_magic_resistance(t_spell) const	b8827434d211	equal to 2002
+t_combat_creature::get_melee_damage(const t_attackable_object &, int) const	1989f8ec8aeb	equal to 2002
+t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &) const	390f840a6c1a	equal to 2002: (low + high) * number / 2
+t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &) const	ae6c9e45d0ee	the call only in 2002 is an unused iterator end = creatures.end(); exact with SP5 and RTM; get_attack_range and the second get_multi_attack_targets are Complete's
+t_combat_creature::get_melee_exchange_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &, bool) const	884235023e41	all calls equal; +14 bytes at 2 places, read beside 2002, reason not found
+t_combat_creature::get_melee_exchange_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &, bool, bool, bool) const	763e8803251f	2 calls only in 2002; 2 places differ
+t_combat_creature::get_message_color() const	6e06a3906b4d	equal to 2002
+t_combat_creature::get_missile_type() const	1fe6dcc700aa	equal to 2002
+t_combat_creature::get_morale() const	135a62c20ccf	equal to 2002
+t_combat_creature::get_morale_without_spells() const	ac52c7a55cd9	equal to 2002
+t_combat_creature::get_new_poison() const	0cad6102e9e3	equal to 2002
+t_combat_creature::get_normal_alpha() const	fc6573c2f9b1	equal to 2002
+t_combat_creature::get_object_name() const	c9183957be6b	equal to 2002
+t_combat_creature::get_object_type() const	a2b55715b357	equal to 2002
+t_combat_creature::get_objects() const	aca461374298	equal to 2002
+t_combat_creature::get_offense(bool) const	693d0c1a4c0d	equal to 2002
+t_combat_creature::get_path_finder(bool) const	bf690b19727a	equal to 2002
+t_combat_creature::get_position_in_tower(t_stationary_combat_object *) const	4c8b0fd448f3	1 call only in Complete; 1 call only in 2002; 6 places differ
+t_combat_creature::get_ranged_damage(const t_combat_creature &, int, int) const	aa27f0689bf8	2 calls only in 2002; 2 places differ
+t_combat_creature::get_remaining_hitpoints() const	9301514befb1	3 calls only in 2002; 2 places differ
+t_combat_creature::get_speed() const	8f41c1e60647	equal to 2002
+t_combat_creature::get_spell_chance(const t_combat_creature &, t_spell) const	2cb37571993f	4 calls only in Complete (can_resist, can_resist_if_enemy); 4 places differ
+t_combat_creature::get_spell_cost(t_spell) const	7fc6ae9313a9	equal to 2002
+t_combat_creature::get_spell_damage(const t_combat_creature &, t_spell) const	4ae4f702303f	equal to 2002
+t_combat_creature::get_spell_damage(const t_combat_creature &, t_spell, int) const	33ef6058a686	equal to 2002
+t_combat_creature::get_stoning_chance(const t_combat_creature &) const	476b508d26e5	equal to 2002
+t_combat_creature::get_tactics_defense_bonus() const	1b31d16db71f	equal to 2002
+t_combat_creature::get_tactics_move_bonus() const	35c581ebfa24	equal to 2002
+t_combat_creature::get_tactics_offense_bonus() const	7f5d924bcf28	equal to 2002
+t_combat_creature::get_tactics_speed_bonus() const	0640b15c6697	equal to 2002
+t_combat_creature::get_threat_footprint() const	b6ba77a27230	equal to 2002
+t_combat_creature::get_threat_type_weight(bool) const	bcdb4161a92b	all calls equal; only places of the frame differ (3 bytes each)
+t_combat_creature::get_total_damage_high(const t_attackable_object &, bool, int, t_wall_bonus) const	4433765a923b	equal to 2002
+t_combat_creature::get_total_damage_low(const t_attackable_object &, bool, int, t_wall_bonus) const	6420761512aa	equal to 2002
+t_combat_creature::get_total_hits(bool, t_spell) const	e85ce5e2a977	equal to 2002
+t_combat_creature::get_tower() const	dd82be6f0b75	equal to 2002
+t_combat_creature::get_wait_direction(t_direction, const t_map_point_2d &) const	849b65eda7d2	equal to 2002 (result set by if/else, one angle for both uses); exact with SP5 and RTM
+t_combat_creature::got_bad_morale() const	ce06cf10e75f	equal to 2002
+t_combat_creature::got_good_morale() const	8875a69aaf9c	equal to 2002
+t_combat_creature::has_ability(t_creature_ability) const	471041461cc3	all calls equal; -30 bytes at 2 places, read beside 2002, reason not found
+t_combat_creature::has_area_effect_attack() const	e827006c63b5	only in Complete, no helper fits
+t_combat_creature::has_damage_spells() const	498026ec6de8	equal to 2002
+t_combat_creature::has_missile_spells() const	b43315539e72	equal to 2002
+t_combat_creature::has_nonmissile_damage_spells() const	2a88a1188138	equal to 2002
+t_combat_creature::initialize()	1c7fce8b8ee3	all calls equal; -13 bytes at 1 place, read beside 2002, reason not found
+t_combat_creature::interferes(const t_combat_creature &) const	288ab2f5b107	equal to 2002
+t_combat_creature::interferes(const t_map_point_2d &, int, const t_combat_creature &, const t_map_point_2d &) const	1e283d4d8fc8	equal to 2002
+t_combat_creature::is_alive() const	283a2e3ca49a	equal to 2002
+t_combat_creature::is_busy() const	9b170e3063cb	equal to 2002
+t_combat_creature::is_creature() const	11664b9bcd20	equal to 2002
+t_combat_creature::is_elevated() const	64e23c144bb2	equal to 2002
+t_combat_creature::is_giant() const	c471e625ef9f	equal to 2002
+t_combat_creature::is_incapacitated() const	31b96b591ce7	equal to 2002
+t_combat_creature::is_native_terrain(t_terrain_type) const	afea86c142f0	equal to 2002
+t_combat_creature::is_ranged() const	8e8b22bc379d	equal to 2002
+t_combat_creature::is_underlay() const	7e663e65185c	equal to 2002
+t_combat_creature::kill(int)	4b7feeb5dc51	equal to 2002
+t_combat_creature::kill_permanently(int, const t_combat_action_message &)	ad023f94e96e	1 call only in 2002; 3 places differ
+t_combat_creature::moves_before(const t_combat_creature &, bool) const	b01f7cf866cd	equal to 2002
+t_combat_creature::on_battlefield_destruction()	b27dc66eacce	all calls equal; -2 bytes at 1 place, read beside 2002, reason not found
+t_combat_creature::on_moved(bool)	da271ea4be7b	equal to 2002
+t_combat_creature::on_moving()	5f19b19544cb	equal to 2002
+t_combat_creature::on_placed()	5dcea2e3ecc7	equal to 2002
+t_combat_creature::on_removed()	367db3640599	equal to 2002
+t_combat_creature::on_turned()	8ac6535e1a2a	equal to 2002
+t_combat_creature::on_turning()	5f19b19544cb	equal to 2002
+t_combat_creature::place_in_tower()	c262366a1593	equal to 2002
+t_combat_creature::place_in_tower(t_stationary_combat_object *)	9cc04f971696	4 calls only in 2002; 2 places differ
+t_combat_creature::play_sound(t_combat_actor_action_id, bool) const	1fd5b43ce284	all calls equal; -2 bytes at 1 place, read beside 2002, reason not found
+t_combat_creature::pre_action_flinch(const t_combat_action_message &)	93e9d2b0d608	equal to 2002
+t_combat_creature::preload_flinch(const t_combat_creature &)	96fb3c2a6eb4	equal to 2002
+t_combat_creature::process_new_turn()	2b24cecf4a36	2 calls only in Complete (recharge_wands, get_creature_id, get_battlefield, get_random); 4 places differ
+t_combat_creature::project_interference_bonus(int) const	303347b0e6c3	equal to 2002
+t_combat_creature::project_ranged_damage(const t_combat_creature &, int &, const t_combat_creature *&) const	1bf6f77b3536	2002 asserts here (+1), the condition is not known; the rest is equal but for 5 distances
+t_combat_creature::read(t_combat_reader &)	3dfc584a5422	3 calls only in 2002; 9 places differ
+t_combat_creature::refresh_label_position(bool)	2f324a44fe02	equal to 2002
+t_combat_creature::remove_from_map()	667765811ee0	equal to 2002
+t_combat_creature::remove_from_tower()	37207580fc4f	1 call only in Complete (t_map_point_2d); 3 calls only in 2002; 3 places differ
+t_combat_creature::remove_martyr_client(t_counted_ptr<t_combat_creature>)	b178b2d0cea6	equal to 2002
+t_combat_creature::resolve_damage()	63f7e973e94b	1 call only in 2002; 3 places differ
+t_combat_creature::resurrect(int, bool)	4b137a7b379b	2002 asserts here (+1), the condition is not known; the rest is equal but for 0 distances
+t_combat_creature::set_active_shadow(bool)	3510371edf5d	equal to 2002
+t_combat_creature::set_alpha(t_battlefield &, int)	cc289192fb0a	1 call only in Complete; 1 call only in 2002; 3 places differ
+t_combat_creature::set_animation(t_combat_actor_action_id, t_direction)	9d3d0862d62d	equal to 2002
+t_combat_creature::set_animation(t_combat_actor_action_id, t_direction, const t_combat_action_message &)	7f334a2ef2f1	2002 asserts here (+2), the condition is not known; the rest is equal but for 0 distances
+t_combat_creature::set_animation(t_combat_actor_action_id, t_direction, t_handler_1<t_combat_creature &>)	1e0d0c4eeadd	equal to 2002
+t_combat_creature::set_animation(t_combat_actor_action_id, t_direction, t_handler_1<t_combat_creature &>, const t_combat_action_message &)	e0f068bc6a24	equal to 2002
+t_combat_creature::set_binding(t_combat_creature &, const t_combat_action_message &)	3ca6be835cf0	equal to 2002
+t_combat_creature::set_influence()	35e00dccf52a	equal to 2002
+t_combat_creature::set_label(t_combat_label *)	b8c2a637994c	equal to 2002
+t_combat_creature::set_martyr_protector(t_counted_ptr<t_combat_creature>)	361fdb8636b4	equal to 2002
+t_combat_creature::set_retaliated(bool)	ab07caaabe29	equal to 2002
+t_combat_creature::set_selection_shadow(bool)	38e6b17cc99a	equal to 2002
+t_combat_creature::set_sounds()	7c0f4977619a	equal to 2002
+t_combat_creature::set_spell(t_spell, const t_combat_action_message &, int, t_spell_source)	8160680b2e9a	2 calls only in Complete (clear_spell, clear_martyr_clients); 1 call only in 2002; 6 places differ
+t_combat_creature::set_underlay(bool)	d396e0353910	equal to 2002
+t_combat_creature::set_wait_animation()	819abe529c92	equal to 2002
+t_combat_creature::show_angels(t_window *, int)	93834552bdf3	equal to 2002
+t_combat_creature::show_morale_animation()	26f4988f479c	equal to 2002
+t_combat_creature::show_resurrection(const t_combat_action_message &)	8ff98d21511d	2 calls only in 2002; 1 place differs
+t_combat_creature::t_combat_creature(t_battlefield &)	af7a8151b28f	equal to 2002
+t_combat_creature::transfer_spells(t_creature_stack *)	f644ef874dde	all calls equal; -2 bytes at 1 place, read beside 2002, reason not found
+t_combat_creature::update_retaliation(int)	79e7b7c051e7	equal to 2002
+t_combat_creature::use_guardian_angel()	217a25129f99	equal to 2002
+t_combat_creature::write(t_combat_writer &) const	501eccbec1c0	1 call only in Complete (write_abilities, put); 2 calls only in 2002; 5 places differ
+t_combat_creature_ai_data::clear()	d2b1a8edcf0e	equal to 2002
+t_combat_creature_ai_data::t_combat_creature_ai_data()	260165dd344e	equal to 2002
+t_creature_influence::t_creature_influence(const t_creature_influence_bonus &, t_combat_creature *)	c518177f4d3b	equal to 2002
+t_creature_influence_bonus::t_creature_influence_bonus()	e63fe44e3b78	equal to 2002
+write_abilities(std::streambuf &, const bool *)	7ecf7fdd21bd	equal to 2002

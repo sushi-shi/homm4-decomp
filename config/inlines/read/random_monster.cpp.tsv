@@ -1,12 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-add_random_helpers(t_army *, bool, int, int)	b5ec2d294524	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-choose_creature(t_town_type, bool, int, t_creature_type, int, int, int)	cbc73af64350	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-t_random_monster::get_default_experience_range(int &, int &) const	761d4c656f95	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-t_random_monster::get_valid_creatue_levels(int &, int &) const	da0f3c070143	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-t_random_monster_base::place(t_adventure_map &, const t_adv_map_point &)	611b77197dd0	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-t_random_monster_base::preplacement(t_adventure_map &, int)	6c83da7ebb24	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-t_random_monster_base::read_from_map(std::streambuf &, t_progress_handler *)	b8e494752fdd	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-t_random_monster_base::t_random_monster_base(const std::string &)	7502f2c6ded3	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-t_random_random_monster::get_default_experience_range(int &, int &) const	b0aa58a81365	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-t_random_random_monster::get_valid_creatue_levels(int &, int &) const	d775c5ce0c34	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
+name	hash	note
+t_random_monster::get_default_experience_range(int &, int &) const	761d4c656f95	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
+t_random_monster::get_valid_creatue_levels(int &, int &) const	da0f3c070143	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
+t_random_monster_base::preplacement(t_adventure_map &, int)	6c83da7ebb24	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
+t_random_monster_base::t_random_monster_base(const std::string &)	7502f2c6ded3	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
+t_random_random_monster::get_default_experience_range(int &, int &) const	b0aa58a81365	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
+t_random_random_monster::get_valid_creatue_levels(int &, int &) const	d775c5ce0c34	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class

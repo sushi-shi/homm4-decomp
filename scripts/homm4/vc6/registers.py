@@ -11,7 +11,7 @@ this value. The compiler decides in this order, and each decision only knows tho
     frame         places of the values that have no register
 
 So the first difference in this order is the one to look at. Operands are named only where a hash decides about them.
-docs/vc6/registers.md has the rules.
+docs/vc6/regalloc.md has the rules.
 """
 from __future__ import annotations
 

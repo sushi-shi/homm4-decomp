@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_os_file::close()	873e7c6eaba6	h4-spells	read whole; nothing of the database fits
-t_os_file::filesize()	5907f8b0c192	h4-spells	read whole; nothing of the database fits
-t_os_file::get_file_handle()	30aff5e60f2d	h4-spells	read whole; nothing of the database fits
-t_os_file::open(const char *, const char *)	30d042eaf9e5	h4-spells	read whole; nothing of the database fits
-t_os_file::read(void *, unsigned long, unsigned long)	478297ee273e	h4-spells	read whole; nothing of the database fits
-t_os_file::seek(long, int)	cb4e946fa2fe	h4-spells	read whole; nothing of the database fits
-t_os_file::t_os_file()	745f791585dc	h4-spells	read whole; nothing of the database fits
-t_os_file::write(const void *, unsigned long, unsigned long)	bde750ac2a04	h4-spells	read whole; nothing of the database fits
-t_os_file::~t_os_file()	d3c97fea5da4	h4-spells	read whole; nothing of the database fits
+name	hash	note
+t_os_file::close()	873e7c6eaba6	read whole; nothing of the database fits
+t_os_file::filesize()	5907f8b0c192	read whole; nothing of the database fits
+t_os_file::get_file_handle()	30aff5e60f2d	read whole; nothing of the database fits
+t_os_file::open(const char *, const char *)	30d042eaf9e5	read whole; nothing of the database fits
+t_os_file::read(void *, unsigned long, unsigned long)	478297ee273e	read whole; nothing of the database fits
+t_os_file::seek(long, int)	cb4e946fa2fe	read whole; nothing of the database fits
+t_os_file::t_os_file()	745f791585dc	read whole; nothing of the database fits
+t_os_file::write(const void *, unsigned long, unsigned long)	bde750ac2a04	read whole; nothing of the database fits
+t_os_file::~t_os_file()	d3c97fea5da4	read whole; nothing of the database fits

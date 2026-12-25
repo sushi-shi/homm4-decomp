@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_ai::get_boat_cost() const	e22f4457acd6	h4-mapevents	one member returned; read
+name	hash	note
+t_adventure_ai::get_boat_cost() const	e22f4457acd6	one member returned; read

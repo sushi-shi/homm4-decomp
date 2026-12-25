@@ -286,13 +286,21 @@ bool const* t_combat_context::get_are_real_armies() const
 VA(0x0080e850, 0x136)
 bool t_combat_context::base_read(std::streambuf& stream, t_adventure_map& map, int version, t_saved_combat& saved_combat)
 {
-	unsigned int id = read_adventure_global_id(stream);
+	unsigned int        id;
+	t_adventure_object* object;
 
-	if (!saved_combat.is_remote())
-		m_garrison = dynamic_cast<t_ownable_garrisonable_adv_object*>(map.get_object_by_global_id(id));
 	id = read_adventure_global_id(stream);
 	if (!saved_combat.is_remote())
-		m_town = dynamic_cast<t_town*>(map.get_object_by_global_id(id));
+	{
+		object = map.get_object_by_global_id(id);
+		m_garrison = dynamic_cast<t_ownable_garrisonable_adv_object*>(object);
+	}
+	id = read_adventure_global_id(stream);
+	if (!saved_combat.is_remote())
+	{
+		object = map.get_object_by_global_id(id);
+		m_town = dynamic_cast<t_town*>(object);
+	}
 	if (version < 1)
 		m_was_cursor_visible = true;
 	else
@@ -332,9 +340,19 @@ bool t_combat_context::allows_auto_arrange(bool is_defender) const
 VA(0x0080ea00, 0xb5)
 bool t_combat_context::write(std::streambuf& stream) const
 {
+	unsigned int id;
+
 	put<unsigned short>(stream, 1);
-	write_adventure_global_id(stream, m_garrison == 0 ? 0 : m_garrison->get_global_id());
-	write_adventure_global_id(stream, m_town == 0 ? 0 : m_town->get_global_id());
+	if (m_garrison == 0)
+		id = 0;
+	else
+		id = m_garrison->get_global_id();
+	write_adventure_global_id(stream, id);
+	if (m_town == 0)
+		id = 0;
+	else
+		id = m_town->get_global_id();
+	write_adventure_global_id(stream, id);
 	put<unsigned char>(stream, m_was_cursor_visible);
 	::write(stream, &m_location, sizeof(m_location));
 	return true;
@@ -363,8 +381,8 @@ t_combat_context_type t_combat_context_adv_object::get_type() const
 VA(0x0080ec70, 0xa3)
 void t_combat_context_adv_object::on_combat_end(t_combat_result result)
 {
-	t_adventure_object* object = get_defender()->get_adventure_object();
-	t_adventure_frame*  frame = get_defender()->get_adventure_frame();
+	t_adventure_object* object = m_defender->get_adventure_object();
+	t_adventure_frame*  frame = m_defender->get_adventure_frame();
 
 	object->on_combat_end(m_army.get(), result, m_losses, frame);
 	get_adventure_map()->post_trigger(m_army.get(), object, frame);
@@ -373,8 +391,9 @@ void t_combat_context_adv_object::on_combat_end(t_combat_result result)
 VA(0x0080ed20, 0x1d5)
 bool t_combat_context_adv_object::read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat)
 {
-	int          version = get<unsigned short>(stream);
-	unsigned int id;
+	int                 version = get<unsigned short>(stream);
+	unsigned int        id;
+	t_adventure_object* object;
 
 	if (version < 0 || version > 1)
 		return false;
@@ -388,12 +407,16 @@ bool t_combat_context_adv_object::read(std::streambuf& stream, t_adventure_map& 
 	id = read_adventure_global_id(stream);
 	if (!saved_combat.is_remote())
 	{
-		m_army = dynamic_cast<t_army*>(map.get_object_by_global_id(id));
+		object = map.get_object_by_global_id(id);
+		m_army = dynamic_cast<t_army*>(object);
 		m_attacker = m_army.get();
 	}
 	id = read_adventure_global_id(stream);
 	if (!saved_combat.is_remote())
-		m_defender = dynamic_cast<t_creature_array*>(map.get_object_by_global_id(id));
+	{
+		object = map.get_object_by_global_id(id);
+		m_defender = dynamic_cast<t_creature_array*>(object);
+	}
 	return true;
 }
 
@@ -403,8 +426,11 @@ bool t_combat_context_adv_object::write(std::streambuf& stream) const
 	put<unsigned short>(stream, 1);
 	if (!t_combat_context::write(stream))
 		return false;
-	write_adventure_global_id(stream, m_army->get_adventure_object()->get_global_id());
-	write_adventure_global_id(stream, m_defender->get_adventure_object()->get_global_id());
+	unsigned int id = m_army->get_adventure_object()->get_global_id();
+
+	write_adventure_global_id(stream, id);
+	id = m_defender->get_adventure_object()->get_global_id();
+	write_adventure_global_id(stream, id);
 	return true;
 }
 

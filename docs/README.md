@@ -1,0 +1,46 @@
+# Documentation
+
+Start with [Getting started](../README.md#getting-started) and
+[Working on a function](../README.md#working-on-a-function). The
+[match scores](scores.md) are on a page of their own.
+
+## Matching
+
+- [Matching one function](matching/README.md)
+- [The second target](matching/second-target.md), the same source from another compiler
+- [Naming conventions](matching/naming.md)
+- [VC6 compiler reference](vc6/README.md): the [inliner](vc6/inliner.md), [control flow](vc6/control-flow.md),
+  [registers](vc6/regalloc.md) and the [state oracle](vc6/state-oracle.md)
+
+## Formats and oracles
+
+- [File formats](formats/README.md), [maps](formats/maps.md) and [saved games](formats/saved-games.md)
+- [The resource oracle](../tools/README.md) in Rust
+
+## Reconstruction
+
+- [Source cleanup](cleanup/README.md)
+
+## Tooling and reference
+
+- [Data flow](tooling/data-flow.md) through the tools
+- [The tables in `config`](../config/README.md)
+- [Versions of the game](reference/retail-versions.md)
+- [Vendor dependencies](../vendor/README.md)
+
+## Outstanding work
+
+- [Open functions](todos/open-functions.md)
+- [Reconstruction debt](todos/reconstruction_debt.md)
+- [Unresolved data fields](todos/unresolved-data-fields.md)
+
+## Where things are
+
+| Folder | Contents |
+| --- | --- |
+| [src/game](../src/game), [include/game](../include/game) | The game |
+| [vendor](../vendor/README.md) | zlib 1.1.3, the library that the game contains and that has public source |
+| [config](../config/README.md) | Facts about the program, names, compiler flags and scores |
+| [scripts/homm4](../scripts/homm4) | The tools |
+| [tools](../tools/README.md) | Readers of the game's files in Rust, and the compiler tools |
+| [flake.nix](../flake.nix), [nix](../nix) | The compilers and other programs, with our patches |

@@ -14,6 +14,7 @@
 #include "creature_array.h"
 #include "ownable_event.h"
 #include "town_type.h"
+#include "uncopyable.h"
 
 class t_respawn_point;
 
@@ -36,7 +37,7 @@ public:
 	typedef std::vector<t_counted_ptr<t_ownable_triggerable_event> > t_triggerable_event_vector;
 
 	// The events as a map has them.
-	class t_events
+	class t_events : private t_uncopyable
 	{
 		friend class t_army;
 

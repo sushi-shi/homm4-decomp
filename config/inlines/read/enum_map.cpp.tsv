@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_enum_map_base::t_enum_map_base(const t_char_ptr_pair *, const t_char_ptr_pair *, int)	3f333d44de96	names5	equal to 2002, loop and asserts
-t_enum_map_base::t_enum_map_base(const t_string_pair *, const t_string_pair *, int)	c83c4f63c4fc	names5	equal to 2002, loop and asserts
-t_enum_map_base::~t_enum_map_base()	b4f911769096	tidy1	equal to 2002
+name	hash	note
+t_enum_map_base::t_enum_map_base(const t_char_ptr_pair *, const t_char_ptr_pair *, int)	3f333d44de96	equal to 2002, loop and asserts
+t_enum_map_base::t_enum_map_base(const t_string_pair *, const t_string_pair *, int)	c83c4f63c4fc	equal to 2002, loop and asserts
+t_enum_map_base::~t_enum_map_base()	b4f911769096	equal to 2002

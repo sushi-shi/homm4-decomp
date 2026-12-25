@@ -1,5 +1,6 @@
 #include "precompiled.h"
 
+#include "main_window.h"
 #include "window.h"
 
 #include "blend_window.h"

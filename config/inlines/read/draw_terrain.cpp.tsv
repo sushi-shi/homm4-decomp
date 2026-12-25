@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-draw_terrain_details::draw_grid(const t_quad<int> &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, const t_screen_rect &)	fb9387ecaa57	names5	form of 2002: `int y = ... ? ... : ...;` and `continue` for the rows above, put in
+name	hash	note
+draw_terrain_details::draw_grid(const t_quad<int> &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, const t_screen_rect &)	fb9387ecaa57	form of 2002: `int y = ... ? ... : ...;` and `continue` for the rows above, put in

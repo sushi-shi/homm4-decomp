@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_creature_select_window::get_count() const	0a88b66455ad	names5	equal to 2002
-t_creature_select_window::get_creature(int) const	8b0b6bb04cb3	names5	equal to 2002
-t_creature_select_window::set_handler(t_handler_2<t_creature_select_window *, t_creature_stack *>)	d316bf533eec	names5	equal to 2002
+name	hash	note
+t_creature_select_window::get_count() const	0a88b66455ad	equal to 2002
+t_creature_select_window::get_creature(int) const	8b0b6bb04cb3	equal to 2002
+t_creature_select_window::set_handler(t_handler_2<t_creature_select_window *, t_creature_stack *>)	d316bf533eec	equal to 2002

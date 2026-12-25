@@ -1,55 +1,97 @@
 # homm4-decomp
 
-This repository reconstructs the C++ source of Heroes of Might and Magic IV Complete from the released Windows
-program. Each function is compiled with the original compiler, Microsoft Visual C++ 6.0, and compared with the
-English GOG release byte for byte. [Current scores](docs/scores.md)
+This repository reconstructs the C++ source of Heroes of Might and Magic IV
+Complete 3.0 from the released Windows program. Each function is compiled with
+the original compiler and compared with the English GOG release, byte for byte.
 
-It works like [homm3-decomp](https://github.com/sushi-shi/homm3-decomp) and uses the same commands.
+The reconstruction is not finished, and it does not build a game that runs yet.
+Nearly every function has source: 99.00% of the game's own code, by size, has
+compiled to the original bytes (25 December 2026). Some of these functions
+differ again at the moment, because what this compiler writes also depends on
+the rest of the file. The [scores by file](docs/scores.md) are older than that.
 
-You need your own copy of the game. The repository contains no game files.
+You need your own copy of the original program. The repository contains no game
+files.
+
+## Branches
+
+| Branch | Contents |
+| --- | --- |
+| `decomp-complete-3.0` | The reconstruction, its evidence and tools |
+
+The other branches will follow those of
+[homm3-decomp](https://github.com/sushi-shi/homm3-decomp#branches): the same
+source without the tools, small improvements to it, and ports to other systems.
 
 ## Getting started
 
-You need [Nix](https://nixos.org/download) with flakes enabled and `heroes4.exe` of the English GOG release
-(6,885,376 bytes).
+You need [Nix](https://nixos.org/download) with flakes enabled and this file:
+
+| Variable | File |
+| --- | --- |
+| `HOMM4_EXE` | `heroes4.exe` from the English GOG release (6,885,376 bytes) |
 
 ```sh
 nix develop .#build
-homm4 init --exe /path/to/heroes4.exe
-homm4 build
+export HOMM4_EXE=/path/to/heroes4.exe
+homm4 init
+homm4 build --fast abbreviate_number
 ```
 
-`homm4 init` checks the executable, makes a Wine prefix and compiles a small file with both compilers. `homm4 build`
-compiles every unit that has source, compares it with the game and prints the scores. Everything it writes is in
-`build/`, which Git ignores.
+The first `nix develop` downloads the original compilers and builds the other
+tools. `homm4 init` checks the program, sets up Wine and tries both compilers.
+`homm4 build --fast` compiles a source file, compares it with the original and
+prints its score. The first time it also compiles the files that this one refers
+to, for their names. Everything it writes is in `build/`, which Git ignores.
 
-For now `homm4 build` without `--fast` refuses to start, like the tests and the other checks: first we match as many
-functions as possible ([AGENTS.md](AGENTS.md#the-order-of-the-work)). A fresh checkout needs that first build once:
-`HOMM4_ALLOW_CHECKS=1 homm4 build`.
+`homm4 build` alone compiles all source files. It refuses to start for now, like
+the other checks of the whole tree: [matching comes first](AGENTS.md#the-order-of-the-work).
 
 ## Working on a function
 
+Functions have a claim such as `VA(0x00401450)` with the address of the
+original. To compare one with the original, look at what is known about it,
+change the source and rebuild its file:
+
 ```sh
-homm4 sema find abbreviate                  # its address
-homm4 sema read 0x00401450                  # the original machine code in short form; `disasm` for all of it
-homm4 sema c 0x00401450                     # Ghidra's C of it
+homm4 sema find abbreviate                  # addresses by name
+homm4 sema read 0x00401450                  # the original machine code in short form
+homm4 sema shape abbreviate_number          # the same file in the debug build of 2002
 homm4 build --fast abbreviate_number        # compile src/game/abbreviate_number.cpp and score it
 homm4 sema diff 0x00401450 --summary        # what still differs
-homm4 status functions --non-exact          # what is not finished
 ```
 
-[Matching one function](docs/matching/README.md) goes through an example. The rules are in [AGENTS.md](AGENTS.md).
+`homm4 status functions --non-exact` lists what is not finished. For files that
+you have not built it shows the scores of the last full build.
+[Matching one function](docs/matching/README.md) goes through an example, and
+the full method is in [AGENTS.md](AGENTS.md). The commands are those of
+homm3-decomp wherever both projects have them.
 
-## Where things are
+## Documentation
 
-| Folder | Contents |
-| --- | --- |
-| `src/game`, `include/game` | the reconstructed source |
-| `vendor` | library sources that the game contains |
-| `config` | facts about the executable, imported names, compiler flags, scores: [config/README.md](config/README.md) |
-| `scripts/homm4` | the tools: [how data flows through them](docs/tooling/data-flow.md) |
-| `tools/` | readers of the [file formats](docs/formats/README.md) in Rust |
-| `docs` | documentation |
-| `nix`, `flake.nix` | the compilers and other programs |
+- [All pages](docs/README.md)
+- [Match scores](docs/scores.md)
+- [Functions that are still open](docs/todos/open-functions.md)
+- [Fields whose purpose is unknown](docs/todos/unresolved-data-fields.md#open-fields)
 
-Function names come from the linker map of a debug build of October 2002, through the homm4-symbols project.
+## Pinned executables
+
+The tools accept only these versions and check size and SHA-256, which are in
+[config/project.toml](config/project.toml).
+
+| File | Version | Compiler |
+| --- | --- | --- |
+| `heroes4.exe` | Complete 3.0, English, GOG, December 2002 | Visual C++ 6.0 SP5; zlib with SP3 |
+| `heroes4.exe` | Complete 3.0, Traditional Chinese. Optional: a [second target](docs/matching/second-target.md) from another compiler. | Visual C++ 6.0 without a service pack |
+| `heroes4.exe` | 1.1, Simplified Chinese. Optional. | Visual C++ 6.0 |
+
+## License
+
+The project's own source and tools are [CC0 1.0](LICENSE). Files with their
+own notices, such as those in `vendor/`, keep their terms. The original
+programs, the compilers and the game's data are not covered.
+
+## Thanks
+
+Most function names come from the linker map of a debug build of October 2002,
+through [homm4-symbols](https://github.com/sushi-shi/homm4-symbols).

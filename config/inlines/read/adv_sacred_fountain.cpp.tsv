@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_sacred_fountain::add_icons(t_basic_dialog *, const std::string &, const std::vector<t_hero *> &)	ba4dc1e43bce	names5	equal to 2002
-t_adv_sacred_fountain::t_adv_sacred_fountain(const std::string &)	b4f911769096	names5	equal to 2002
-t_adv_sacred_fountain::visit(t_hero *)	b17b5d911216	names5	equal to 2002
+name	hash	note
+t_adv_sacred_fountain::add_icons(t_basic_dialog *, const std::string &, const std::vector<t_hero *> &)	ba4dc1e43bce	equal to 2002
+t_adv_sacred_fountain::t_adv_sacred_fountain(const std::string &)	b4f911769096	equal to 2002
+t_adv_sacred_fountain::visit(t_hero *)	b17b5d911216	equal to 2002

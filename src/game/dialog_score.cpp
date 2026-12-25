@@ -11,6 +11,7 @@
 #include "dialog_high_score.h"
 #include "difficulty.h"
 #include "external_string.h"
+#include "font.h"
 #include "format_string.h"
 #include "hero.h"
 #include "high_scores.h"

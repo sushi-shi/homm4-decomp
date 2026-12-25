@@ -1,4 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_kingdom_overview_window::clear_army_list()	4c67a23c0a5a	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::clear_town_list()	eb9601436c2e	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+name	hash	note
+t_kingdom_overview_window::clear_army_list()	4c67a23c0a5a	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::clear_town_list()	eb9601436c2e	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::hide_army_list_screen()	3f2366235495	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::hide_hero_list_screen()	83dc50a9ecc3	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::hide_town_list_screen()	1819520480cc	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002

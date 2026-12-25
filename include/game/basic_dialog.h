@@ -9,7 +9,6 @@
 #include "counted_ptr.h"
 #include "creature_type.h"
 #include "dialog_box.h"
-#include "font.h"
 #include "material.h"
 #include "pixel_24.h"
 #include "spell.h"
@@ -23,6 +22,7 @@ class t_bitmap_group_cache;
 class t_creature_array;
 class t_creature_stack;
 class t_external_string;
+class t_font;
 class t_hero;
 class t_material_array;
 struct t_skill;

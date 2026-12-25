@@ -5,9 +5,9 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
-#include "keyword_replacer.h"
 #include "network_manager.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "va.h"
 
 DATA(0x00ac14b0)

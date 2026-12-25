@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_chat_processor::add_window(t_chat_window *)	46fa43169ae3	tidy0	Not in 2002. Read beside the headers: getters, t_screen_rect, the config and sound calls are the helpers already; nothing pasted found.
-t_chat_processor::get_text() const	ed0c1ed77111	tidy0	Not in 2002. Read beside the headers: getters, t_screen_rect, the config and sound calls are the helpers already; nothing pasted found.
-t_chat_processor::remove_window(t_chat_window *)	71384de8f6d3	tidy0	Not in 2002. Read beside the headers: getters, t_screen_rect, the config and sound calls are the helpers already; nothing pasted found.
+name	hash	note
+t_chat_processor::add_window(t_chat_window *)	46fa43169ae3	Not in 2002. Read beside the headers: getters, t_screen_rect, the config and sound calls are the helpers already; nothing pasted found.
+t_chat_processor::get_text() const	ed0c1ed77111	Not in 2002. Read beside the headers: getters, t_screen_rect, the config and sound calls are the helpers already; nothing pasted found.
+t_chat_processor::remove_window(t_chat_window *)	71384de8f6d3	Not in 2002. Read beside the headers: getters, t_screen_rect, the config and sound calls are the helpers already; nothing pasted found.

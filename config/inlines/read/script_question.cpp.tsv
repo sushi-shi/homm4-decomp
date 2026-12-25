@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_question::choose_branch(const t_script_context_army &) const	5cce2b9291bc	names1	2002 had execute in its place; read: five nearly equal bodies, but 2002 has five too
-t_script_question::choose_branch(const t_script_context_global &) const	b4c797e6624e	names1	2002 had execute in its place; read: five nearly equal bodies, but 2002 has five too
-t_script_question::choose_branch(const t_script_context_hero &) const	fd4434ac79dd	names1	2002 had execute in its place; read: five nearly equal bodies, but 2002 has five too
-t_script_question::choose_branch(const t_script_context_object &) const	3db28e20e875	names1	2002 had execute in its place; read: five nearly equal bodies, but 2002 has five too
-t_script_question::choose_branch(const t_script_context_town &) const	726483290467	names1	2002 had execute in its place; read: five nearly equal bodies, but 2002 has five too
-t_script_question::read(std::streambuf &, int)	c0252f9c8a73	names1	equal to 2002
-t_script_question::read_from_map(std::streambuf &, int)	4fa44ae50074	names1	equal to 2002
-t_script_question::write(std::streambuf &) const	e6ccf603f2f9	names1	equal to 2002
+name	hash	note
+t_script_question::choose_branch(const t_script_context_army &) const	5cce2b9291bc	2002 had execute in its place; read: five nearly equal bodies, but 2002 has five too
+t_script_question::choose_branch(const t_script_context_global &) const	b4c797e6624e	2002 had execute in its place; read: five nearly equal bodies, but 2002 has five too
+t_script_question::choose_branch(const t_script_context_hero &) const	fd4434ac79dd	2002 had execute in its place; read: five nearly equal bodies, but 2002 has five too
+t_script_question::choose_branch(const t_script_context_object &) const	3db28e20e875	2002 had execute in its place; read: five nearly equal bodies, but 2002 has five too
+t_script_question::choose_branch(const t_script_context_town &) const	726483290467	2002 had execute in its place; read: five nearly equal bodies, but 2002 has five too
+t_script_question::read(std::streambuf &, int)	c0252f9c8a73	equal to 2002
+t_script_question::read_from_map(std::streambuf &, int)	4fa44ae50074	equal to 2002
+t_script_question::write(std::streambuf &) const	e6ccf603f2f9	equal to 2002

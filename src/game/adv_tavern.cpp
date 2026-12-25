@@ -2,6 +2,7 @@
 
 #include "adv_tavern.h"
 
+#include "adv_object_model.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"

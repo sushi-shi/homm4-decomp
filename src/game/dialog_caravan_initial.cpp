@@ -25,15 +25,15 @@ namespace
 	t_external_string const k_hot_key_arrived("arrived.hot_keys");
 
 	DATA(0x00ab8a00)
-	t_external_string const k_text_title("caravan_initial.title");
+	t_external_string const k_caravan_initial_title("caravan_initial.title");
 	DATA(0x00ab89e8)
-	t_external_string const k_text_question("caravan_initial.text");
+	t_external_string const k_caravan_initial_text("caravan_initial.text");
 	DATA(0x00ab89d0)
-	t_external_string const k_text_create("caravan_initial.create_text");
+	t_external_string const k_caravan_initial_create_text("caravan_initial.create_text");
 	DATA(0x00ab89b8)
-	t_external_string const k_text_view("caravan_initial.view_text");
+	t_external_string const k_caravan_initial_view_text("caravan_initial.view_text");
 	DATA(0x00ab89a0)
-	t_external_string const k_text_arrived("caravan_initial.arrived_text");
+	t_external_string const k_caravan_initial_arrived_text("caravan_initial.arrived_text");
 }
 
 DATA(0x00ab8998)
@@ -54,23 +54,23 @@ t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t
 	t_text_window*  text_window;
 
 	layer = m_bitmaps->find("title");
-	text_window = new t_text_window(get_font(20), layer->get_rect(), background, k_text_title, t_pixel_24(0, 0, 0));
+	text_window = new t_text_window(get_font(20), layer->get_rect(), background, k_caravan_initial_title, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("text");
-	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_question, t_pixel_24(0, 0, 0));
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_caravan_initial_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("create_text");
-	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_create, t_pixel_24(0, 0, 0));
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_caravan_initial_create_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("view_text");
-	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_view, t_pixel_24(0, 0, 0));
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_caravan_initial_view_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("arrived_text");
-	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_arrived, t_pixel_24(0, 0, 0));
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_caravan_initial_arrived_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 

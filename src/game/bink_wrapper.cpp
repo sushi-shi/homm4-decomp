@@ -3,12 +3,14 @@
 #include "bink_wrapper.h"
 
 #include <bink.h>
+#include <stdio.h>
 
 #include "convert_16_bit.h"
 #include "resource_directory.h"
 #include "resource_traits.h"
 #include "sound.h"
 #include "sound_configurations.h"
+#include "streambuf_operators.h"
 #include "va.h"
 
 DATA(0x0097d618)
@@ -91,6 +93,31 @@ unsigned int t_bink_wrapper::get_total_time()
 bool t_bink_wrapper::read(std::streambuf& stream)
 {
 	return true;
+}
+
+// Dead in retail (never called): a film is played from the resource file and never written into one.
+//
+// FLAGGED FOR CLEANUP (a placeholder): the body is ours. Known are the name, the size in the debug
+// build, which this body does not reach, the text "rb", which Complete has among the data of this
+// source, and that it is the first function to name ftell and fread (docs/cleanup/levers.md).
+bool t_bink_wrapper::write(std::streambuf& stream) const
+{
+	FILE* file = fopen(m_resource_name.c_str(), "rb");
+
+	if (file == 0)
+		return false;
+	fseek(file, 0, SEEK_END);
+
+	int   size = ftell(file);
+	char* data = new char[size];
+
+	fseek(file, 0, SEEK_SET);
+
+	bool result = fread(data, 1, size, file) == size && ::write(stream, data, size) == size;
+
+	delete[] data;
+	fclose(file);
+	return result;
 }
 
 VA(0x0058d7b0, 0x11)

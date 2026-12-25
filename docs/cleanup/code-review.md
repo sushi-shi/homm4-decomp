@@ -39,6 +39,8 @@ what is left to judge is names, constants and comments. The others get the full 
 | `send_combat_report` `0x007fc5b0`, `send_prisoner_message` `0x007fe3b0` | `if (!send(...)) return;` as the last statement | the original has it so: the Mac version tests the result of `send` there too, and its frame shows no function that both would copy |
 | `t_basic_dialog::add_spell` | 3 bytes longer than in the debug build, all calls equal: one local lies nearer there | six forms with other names and places of `rect` and `origin` give the same length |
 | `t_combat_area_shader::set_area` | begins with the body of `clear()`, word for word | `clear(battlefield)` in its place is not exact: the owned pointer's `reset()` is then a call |
+| `t_combat_results_listener::apply_results` | `bool is_over` is a local for one test. `battlefield.cpp` and `run_combat.cpp` ask `if (!map->is_game_over())` | The plain test exchanges two operands in the last loop, also with the rest inside of the `if` as there |
+| `t_combat_escape_data` | Everybody reads its members but `report_combat_results`, which has three getters | Two of them are needed there: with the members `positions` and `town_names` in their place its two functions are not exact. Nothing shows a getter elsewhere, and no other build has the class |
 
 ## Errors of the original
 

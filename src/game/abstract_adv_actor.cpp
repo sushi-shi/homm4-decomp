@@ -182,15 +182,16 @@ t_impl::t_impl(t_impl const& other)
 // Dead in retail (never called).
 t_impl& t_impl::operator=(t_impl const& other)
 {
-	m_flag_color = other.m_flag_color;
+	t_owned_ptr<t_adv_object_flag>    flag;
+	t_owned_ptr<t_highlight_subimage> highlight;
+
 	if (other.m_flag.get() != 0)
-		m_flag.reset(new t_adv_object_flag(*other.m_flag));
-	else
-		m_flag.reset();
+		flag.reset(new t_adv_object_flag(*other.m_flag));
 	if (other.m_highlight.get() != 0)
-		m_highlight.reset(new t_highlight_subimage(*other.m_highlight));
-	else
-		m_highlight.reset();
+		highlight.reset(new t_highlight_subimage(*other.m_highlight));
+	m_flag_color = other.m_flag_color;
+	m_flag.swap(flag);
+	m_highlight.swap(highlight);
 	return *this;
 }
 

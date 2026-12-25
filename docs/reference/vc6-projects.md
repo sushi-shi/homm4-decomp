@@ -41,8 +41,8 @@ homm4 projects --write    # write them, after a change of units.toml, of the inc
 
 - zlib is no project here but a library, as in the original link: another version of the compiler made it, and both builds took
   the same objects. SmartHeap, Bink and Miles were libraries, too.
-- Nine objects of a C compiler, of which the linker kept only data: probably seven of GameSpy and two that name SmartHeap
-  ([linked-objects.md](linked-objects.md)).
+- The nine C files, of which the linker keeps only data: two that name SmartHeap, and seven placeholders for GameSpy's library
+  ([linked-objects.md](linked-objects.md)). `homm4 link` compiles them.
 - `heroes4.ico` and the cursors of `heroes4.rc`. `homm4 link` takes them out of your executable.
 
 The files have been compared with the tables, source by source and flag by flag. They have not been opened in Developer Studio

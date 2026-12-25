@@ -1595,7 +1595,7 @@ void t_battlefield::set_buttons()
 	if (m_cursor_mode == k_combat_cursor_mode_spell && m_acting_creature->get_spell_points() == 0)
 		m_cursor_mode = k_combat_cursor_mode_ranged;
 	if (m_cursor_mode == k_combat_cursor_mode_ranged && !can_shoot(*m_acting_creature))
-		m_cursor_mode = k_combat_cursor_mode_melee_no_return;
+		m_cursor_mode = k_combat_cursor_mode_melee;
 	m_combat_window->set_cursor_mode(m_cursor_mode);
 	if (m_spell == 0)
 	{
@@ -1641,12 +1641,12 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 	handler = bound_handler(*this, &t_battlefield::set_cursor_mode);
 	if (m_acting_creature->get_spell_points() > 0)
 		menu->add_item(k_text_mode_cast_spell, add_argument(handler, k_combat_cursor_mode_spell), "");
-	menu->add_item(k_text_mode_melee, add_argument(handler, k_combat_cursor_mode_melee_no_return), "");
+	menu->add_item(k_text_mode_melee, add_argument(handler, k_combat_cursor_mode_melee), "");
 	menu->add_item(k_text_mode_move, add_argument(handler, k_combat_cursor_mode_move), "");
 	if (can_shoot(*m_acting_creature))
 		menu->add_item(k_text_mode_ranged, add_argument(handler, k_combat_cursor_mode_ranged), "");
 	if (m_acting_creature->has_ability(k_ability_strike_and_return))
-		menu->add_item(k_text_mode_strike_and_return, add_argument(handler, k_combat_cursor_mode_melee), "");
+		menu->add_item(k_text_mode_strike_and_return, add_argument(handler, k_combat_cursor_mode_strike_and_return), "");
 	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
 }
 

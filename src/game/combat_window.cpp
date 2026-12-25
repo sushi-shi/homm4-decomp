@@ -1908,11 +1908,11 @@ void t_combat_window::create_buttons(t_window* background)
 	m_wait_button->add_hotkey(t_key_event(k_wait_hot_keys.c_str()[0], 0));
 
 	point = m_layout->find("melee")->get_rect().top_left() - origin;
-	m_cursor_mode_buttons[k_combat_cursor_mode_melee_no_return] = new t_button(k_melee_button.get(), point, background, "");
-	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_melee_no_return], help, "melee_mode");
-	m_cursor_mode_buttons[k_combat_cursor_mode_melee] =
+	m_cursor_mode_buttons[k_combat_cursor_mode_melee] = new t_button(k_melee_button.get(), point, background, "");
+	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_melee], help, "melee_mode");
+	m_cursor_mode_buttons[k_combat_cursor_mode_strike_and_return] =
 		new t_button(k_strike_and_return_button.get(), point, background, "");
-	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_melee], help, "strike_and_return_mode");
+	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_strike_and_return], help, "strike_and_return_mode");
 	m_cursor_mode_buttons[k_combat_cursor_mode_ranged] = new t_button(k_shoot_button.get(), point, background, "");
 	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_ranged], help, "ranged_mode");
 	m_cursor_mode_buttons[k_combat_cursor_mode_move] = new t_button(k_move_button.get(), point, background, "");
@@ -2575,7 +2575,7 @@ bool t_combat_window::key_down(t_key_event event)
 		return true;
 	}
 	if (event.check_key_event(k_key_f5, 0))
-		m_battlefield->set_cursor_mode(k_combat_cursor_mode_melee_no_return);
+		m_battlefield->set_cursor_mode(k_combat_cursor_mode_melee);
 	else if (event.check_key_event(k_key_f6, 0))
 		m_battlefield->set_cursor_mode(k_combat_cursor_mode_move);
 	else if (event.check_key_event(k_key_f7, 0))
@@ -2589,7 +2589,7 @@ bool t_combat_window::key_down(t_key_event event)
 			if (m_battlefield->can_shoot(*creature))
 				m_battlefield->set_cursor_mode(k_combat_cursor_mode_ranged);
 			else if (creature->has_ability(k_ability_strike_and_return))
-				m_battlefield->set_cursor_mode(k_combat_cursor_mode_melee);
+				m_battlefield->set_cursor_mode(k_combat_cursor_mode_strike_and_return);
 		}
 	}
 	else if (event.check_key_event(k_key_f9, 0))

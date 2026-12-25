@@ -28,7 +28,7 @@ t_adv_dwelling::run_recruit_dialog(t_window *, t_adventure_frame *, t_creature_a
 t_adv_dwelling::set_initial_values(t_creature_type)	aa2ff3fdd304	names1	equal to 2002
 t_adv_dwelling::set_owner(int)	94ef8d135aec	names1	equal to 2002
 t_adv_dwelling::t_adv_dwelling(const std::string &, const t_qualified_adv_object_type &)	f21494e95859	names1	the test of the expansion and the dialog are Complete's
-t_adv_dwelling::t_adv_dwelling(t_creature_type, t_player_color)	b653579baa72	names1	equal to 2002; the test of the expansion and the dialog are Complete's
+t_adv_dwelling::t_adv_dwelling(t_creature_type, t_player_color)	b653579baa72	names1	equal to 2002
 t_adv_dwelling::update_state()	9d7c26c9c3f0	names1	Complete's own, not in 2002; read, nothing written out
 t_adv_dwelling::visit(t_army *, t_adventure_frame *)	1f7f27e0c6d6	names1	ok_dialog's and run_recruit_dialog's further arguments are Complete's
 t_adv_dwelling::write(std::streambuf &) const	bd81126416b6	names1	equal to 2002

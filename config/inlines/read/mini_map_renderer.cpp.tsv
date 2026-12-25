@@ -4,7 +4,7 @@ name	hash	by	note
 -::get_color(const t_abstract_adventure_map &, const t_shroud_transition_map *, const t_tile_color_map *, const std::vector<unsigned short> &, int, const t_level_map_point_2d &, bool, bool)	4631b461448e	names1	the tile colors are Complete's, else the statements of 2002
 -::get_lit_terrain_color(const t_abstract_adventure_map &, const t_level_map_point_2d &, const t_abstract_adventure_tile &, int, bool, bool)	0bd556a11460	names1	equal to 2002
 -::get_map_data_map_ptr()	d1222caade44	names1	equal to 2002
--::get_map_data_ptr(const t_abstract_adventure_map &)	5df1f5f9b5f1	names1	equal to 2002; statements of 2002
+-::get_map_data_ptr(const t_abstract_adventure_map &)	5df1f5f9b5f1	names1	equal to 2002
 -::get_player_color(t_player_color)	d3fe7b077b72	names1	equal to 2002
 -::get_player_color_source_table()	91949c655860	names1	equal to 2002 in size and calls (only its decorated name differs)
 -::get_terrain_color(const t_abstract_adventure_map &, const t_map_point_2d &, const t_abstract_adventure_tile &, int)	a191637f5d82	names1	equal to 2002
@@ -19,13 +19,13 @@ name	hash	by	note
 -::t_terrain_color_table_maintainer::t_terrain_color_table_maintainer(unsigned short *(&)[19])	99a860ce81d1	names1	equal to 2002
 -::transitions_to_unexplored(const t_shroud_transition_map &, const t_level_map_point_2d &)	9a4a8229ac53	names1	equal to 2002
 mini_map_renderer_details::t_internal_map_data::add_renderer(t_mini_map_renderer *, t_counted_ptr<t_tile_color_map> &)	c7d52edecd98	names1	the color map is Complete's, else equal to 2002
-mini_map_renderer_details::t_internal_map_data::on_adv_object_moved(int)	0e4b0d356d33	names1	equal to 2002; the color map is Complete's, else equal to 2002
-mini_map_renderer_details::t_internal_map_data::on_adv_object_placed(int)	c6ce7da8a0a0	names1	equal to 2002; the color map is Complete's, else equal to 2002
-mini_map_renderer_details::t_internal_map_data::on_moving_adv_object(int)	32c36952b1af	names1	equal to 2002; the color map is Complete's, else equal to 2002
-mini_map_renderer_details::t_internal_map_data::on_removing_adv_object(int)	ba39e0ab7c46	names1	equal to 2002; the color map is Complete's, else equal to 2002
-mini_map_renderer_details::t_internal_map_data::on_visibility_changed(int, int, const t_vector_set<t_map_point_2d> &)	2bc6b31dc0c1	names1	equal to 2002; the color map is Complete's, else equal to 2002
-mini_map_renderer_details::t_internal_map_data::refresh()	24aec2f6ea1c	names1	equal to 2002; the color map is Complete's, else equal to 2002
-mini_map_renderer_details::t_internal_map_data::remove_renderer(t_mini_map_renderer *)	514bff73830c	names1	equal to 2002; the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_adv_object_moved(int)	0e4b0d356d33	names1	equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_adv_object_placed(int)	c6ce7da8a0a0	names1	equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_moving_adv_object(int)	32c36952b1af	names1	equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_removing_adv_object(int)	ba39e0ab7c46	names1	equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_visibility_changed(int, int, const t_vector_set<t_map_point_2d> &)	2bc6b31dc0c1	names1	equal to 2002
+mini_map_renderer_details::t_internal_map_data::refresh()	24aec2f6ea1c	names1	equal to 2002
+mini_map_renderer_details::t_internal_map_data::remove_renderer(t_mini_map_renderer *)	514bff73830c	names1	equal to 2002
 mini_map_renderer_details::t_internal_map_data::t_internal_map_data(const t_abstract_adventure_map &)	fea1708472cd	names1	the color map is Complete's, else equal to 2002
 t_mini_map_renderer::create_back_buffer(const t_screen_point &)	285165291342	names1	equal to 2002
 t_mini_map_renderer::get_adventure_map() const	4347db9a1a4c	names1	equal to 2002

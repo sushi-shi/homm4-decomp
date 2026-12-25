@@ -13,6 +13,42 @@ file	functions	changed	left
 # 5: default_heroes to help_balloon
 
 # 6: hero to new_map_dialog
+include/game/hero_carryover_data.h	32	0	
+include/game/hero_class.h	0	0	
+include/game/hero_class_properties.h	0	0	
+src/game/hero_class_properties.cpp	22	1	get_best_class: 1 byte behind an assert differs from 2002, not known
+include/game/hero_events.h	0	0	
+src/game/hero_events.cpp	5	0	
+include/game/hero_keyword_replacer.h	1	0	
+src/game/hero_keyword_replacer.cpp	13	0	
+include/game/hero_messages.h	0	0	
+include/game/hero_portrait.h	0	0	k_map_needs_addition belongs beside k_map_needs_second_addition in installed_expansion.h; hero.cpp would have to include it
+src/game/hero_portrait.cpp	7	0	compare_names: our name; the registers prove an expanded function of the two names
+include/game/hero_scriptable_event.h	0	0	
+include/game/high_scores.h	3	0	
+src/game/high_scores.cpp	26	2	
+include/game/hire_hero_dialog.h	1	0	
+src/game/hire_hero_dialog.cpp	9	0	sex_selected: 2002 has one statement more, not known
+include/game/host_game.h	0	0	
+include/game/hue_pixel.h	1	0	
+src/game/hue_pixel.cpp	6	3	
+include/game/idle_processor.h	5	0	
+src/game/idle_processor.cpp	13	0	
+include/game/image_sequence.h	37	0	
+src/game/image_sequence.cpp	22	0	write: 4 bytes more in 2002; nothing calls it
+include/game/implicit_cast.h	1	0	
+include/game/installed_expansion.h	0	0	
+include/game/int_array.h	10	0	
+include/game/interface_help.h	2	0	
+src/game/interface_help.cpp	10	0	
+include/game/isometric_map.h	39	0	
+src/game/isometric_map.cpp	9	0	
+include/game/key_code.h	0	0	
+include/game/key_event.h	0	0	
+include/game/keyword_replacer.h	2	0	
+src/game/keyword_replacer.cpp	18	0	
+include/game/kingdom_overview_window.h	2	0	
+src/game/kingdom_overview_window.cpp	46	0	hero_portrait_clicked and close_click: 2002 has calls more that are not known
 include/game/lighthouse.h	1	0	
 src/game/lighthouse.cpp	6	0	
 include/game/magic_university.h	0	0	

@@ -31,6 +31,7 @@ what is left to judge is names, constants and comments. The others get the full 
 | --- | --- | --- |
 | `t_mini_map_renderer::t_impl::draw` | The local pointer `tile_color_map` is tested and used once, and the loop reads the member again. Nobody would take the trouble | Without it, or with it in the loop too, the function is not exact |
 | `k_team_view_nothing` in `map_renderer.cpp` and `mini_map_renderer.cpp` | The number is `k_max_players`: only `t_adventure_frame` gives it, under that name. Exact so in both | The two change in one commit, when `map_renderer.cpp` is free |
+| `k_map_needs_addition` in `hero_portrait.h` | Three sources read that header only for this text. Its sister `k_map_needs_second_addition` stands in `installed_expansion.h`, where it belongs too | `hero.cpp` would need one include more and the others one less |
 
 ## Errors of the original
 

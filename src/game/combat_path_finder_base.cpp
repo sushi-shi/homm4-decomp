@@ -15,14 +15,14 @@
 #include "va.h"
 
 
-VA(0x0060E230, 0x148)
+VA(0x0060e230, 0x148)
 t_combat_path_map::t_combat_path_map(int size)
 {
 	initialize(size, k_combat_tile_height, k_battlefield_size, t_combat_path_data());
 	m_footprint_size = 0;
 }
 
-VA(0x0060E380, 0x117)
+VA(0x0060e380, 0x117)
 void t_combat_path_map::init_map(t_battlefield const& battlefield, t_combat_path_blockage_map const& blockage_map,
                                  t_combat_footprint const& footprint)
 {
@@ -61,7 +61,7 @@ void t_combat_path_map::init_map(t_battlefield const& battlefield, t_combat_path
 	}
 }
 
-VA(0x0060E4A0, 0x152)
+VA(0x0060e4a0, 0x152)
 void t_combat_path_map::mark_obstacle(t_combat_object_base const& object, t_combat_path_blockage const& blockage)
 {
 	int size = object.get_footprint_size();
@@ -108,14 +108,14 @@ void t_combat_path_map::mark_obstacle(t_combat_object_base const& object, t_comb
 	}
 }
 
-VA(0x0060E600, 0x191)
+VA(0x0060e600, 0x191)
 t_combat_path_finder_base::t_combat_path_finder_base(int size)
 	: m_map(size)
 {
 	m_is_initialized = false;
 }
 
-VA(0x0060E7A0, 0x152)
+VA(0x0060e7a0, 0x152)
 void t_combat_path_finder_base::push_first_point(t_map_point_2d const& point)
 {
 	t_combat_path_point first(point);
@@ -139,7 +139,7 @@ void t_combat_path_finder_base::push_first_point(t_map_point_2d const& point)
 	m_map.get(first) = first;
 }
 
-VA(0x0060E900, 0xEB)
+VA(0x0060e900, 0xeb)
 void t_combat_path_finder_base::push(t_combat_path_point const& point)
 {
 	t_combat_path_data& data = m_map.get(t_level_map_point_2d(point, 0));
@@ -150,7 +150,7 @@ void t_combat_path_finder_base::push(t_combat_path_point const& point)
 	data = point;
 }
 
-VA(0x0060E9F0, 0x170)
+VA(0x0060e9f0, 0x170)
 void t_combat_path_finder_base::mark_reachable_points(t_combat_footprint const& footprint)
 {
 	t_map_point_2d point;
@@ -201,7 +201,7 @@ void t_combat_path_finder_base::mark_reachable_points(t_combat_footprint const& 
 	}
 }
 
-VA(0x0060EB60, 0x143)
+VA(0x0060eb60, 0x143)
 bool t_combat_path_finder_base::get_path(t_map_point_2d point, t_combat_path& path)
 {
 	generate_paths();
@@ -220,7 +220,7 @@ bool t_combat_path_finder_base::get_path(t_map_point_2d point, t_combat_path& pa
 	return path.size() > 0;
 }
 
-VA(0x0060ECB0, 0x211)
+VA(0x0060ecb0, 0x211)
 void t_combat_path_blockage_map::mark_obstacles(t_battlefield& battlefield)
 {
 	t_combat_object_list::const_iterator stop = battlefield.objects_end();
@@ -289,7 +289,7 @@ void t_combat_path_blockage_map::mark_obstacles(t_battlefield& battlefield)
 	}
 }
 
-VA(0x0060EED0, 0xC4)
+VA(0x0060eed0, 0xc4)
 t_combat_path_blockage t_combat_path_blockage_map::can_place(t_map_point_2d const& point, t_combat_footprint const& footprint) const
 {
 	t_combat_path_blockage result;
@@ -332,7 +332,7 @@ t_combat_path_blockage t_combat_path_blockage_map::can_place(t_map_point_2d cons
 	return result;
 }
 
-VA(0x0060EFA0, 0xA0)
+VA(0x0060efa0, 0xa0)
 void t_combat_path_blockage_map::mark(t_map_point_2d const& point, t_combat_footprint const& footprint,
                                       t_combat_path_blockage blockage)
 {

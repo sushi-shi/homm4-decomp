@@ -1,7 +1,7 @@
 // The search for the ways over the battlefield: a cell after the other, the cheapest first.
 //
-// Evidence: the classes and functions have the names of the debug build. The constructors 0x0060E230 and 0x0060E600 and
-// push_first_point (0x0060E7A0) give the layouts; the names of the members and bits are ours.
+// Evidence: the classes and functions have the names of the debug build. The constructors 0x0060e230 and 0x0060e600 and
+// push_first_point (0x0060e7a0) give the layouts; the names of the members and bits are ours.
 #ifndef COMBAT_PATH_FINDER_BASE_H
 #define COMBAT_PATH_FINDER_BASE_H
 

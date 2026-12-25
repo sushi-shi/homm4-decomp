@@ -1,7 +1,7 @@
 // Lays colors over cells of the battlefield: over the ground, and below the creatures.
 //
-// Evidence: a class of Complete, which the debug map does not have; all names are ours. The constructor 0x005E79A0 and the
-// virtual functions at 0x009822AC.
+// Evidence: a class of Complete, which the debug map does not have; all names are ours. The constructor 0x005e79a0 and the
+// virtual functions at 0x009822ac.
 #ifndef COMBAT_AREA_SHADER_H
 #define COMBAT_AREA_SHADER_H
 

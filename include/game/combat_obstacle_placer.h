@@ -1,7 +1,7 @@
 // Chooses the obstacles of a battlefield.
 //
 // Evidence: the names of the types and functions are those of the debug build, those of the members are ours. The
-// constructor 0x006092D0, examine (0x0060A3B0) and place_obstacle (0x00609F50) show the layouts.
+// constructor 0x006092d0, examine (0x0060a3b0) and place_obstacle (0x00609f50) show the layouts.
 #ifndef COMBAT_OBSTACLE_PLACER_H
 #define COMBAT_OBSTACLE_PLACER_H
 

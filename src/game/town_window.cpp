@@ -1564,10 +1564,12 @@ void t_town_window::do_fade()
 {
 	bool                                animation_added = false; // one in each step, because it takes time
 	std::set<t_town_building>::iterator iterator = m_appearing_buildings.begin();
+	t_town_building                     building;
 
 	while (iterator != m_appearing_buildings.end())
 	{
-		t_town_building          building = *iterator++;
+		building = *iterator++;
+
 		t_blended_bitmap_window* image = m_building_images[building];
 
 		if (image->get_alpha() < 15)
@@ -1588,7 +1590,8 @@ void t_town_window::do_fade()
 	iterator = m_vanishing_buildings.begin();
 	while (iterator != m_vanishing_buildings.end())
 	{
-		t_town_building          building = *iterator++;
+		building = *iterator++;
+
 		t_blended_bitmap_window* image = m_building_images[building];
 		t_blended_bitmap_window* shadow;
 

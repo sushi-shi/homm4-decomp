@@ -63,7 +63,8 @@ that refuse to start.
 - If the logic of a body is unproven, compare its behaviour with the retail code before you blame the
   compiler.
 - The [match](.agents/skills/match/SKILL.md) skill goes through the loop step by step, and
-  [Matching one function](docs/matching/README.md) through an example.
+  [Matching one function](docs/matching/README.md) through an example. For a function that is stuck
+  there is [holista](.agents/skills/holista/SKILL.md): a second reader who has not heard the conclusions.
 
 ## Experiment lifetime
 

@@ -332,28 +332,28 @@ bool t_adv_abandoned_mine::write_events(std::streambuf& stream) const
 	int                         i;
 	int                         count;
 
-	put<short>(stream, t_abstract_script_action::get_version());
+	put<unsigned short>(stream, t_abstract_script_action::get_version());
 	for (event_type = k_garrison_event_attacked; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 	{
 		if (!m_built_in_events[event_type]->write(stream))
 			return false;
 	}
 	count = m_timed_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_timed_events[i]->write(stream))
 			return false;
 	}
 	count = m_triggerable_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_triggerable_events[i]->write(stream))
 			return false;
 	}
 	count = m_continuous_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_continuous_events[i]->write(stream))
@@ -393,7 +393,7 @@ bool t_adv_abandoned_mine::read(std::streambuf& stream, t_qualified_adv_object_t
 	else if (!t_creature_array::read(stream))
 		return false;
 	if (version == 0)
-		get<char>(stream);
+		get<unsigned char>(stream);
 	else if (!m_visited.read(stream))
 		return false;
 	return read_events(stream, version);

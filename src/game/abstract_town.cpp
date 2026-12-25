@@ -285,7 +285,7 @@ bool t_abstract_town::write(std::streambuf& stream) const
 	put(stream, m_name_is_custom);
 	put(stream, m_type);
 	write_events(stream);
-	put<char>(stream, m_ai_importance);
+	put<unsigned char>(stream, m_ai_importance);
 	return true;
 }
 
@@ -440,28 +440,28 @@ bool t_abstract_town::write_events(std::streambuf& stream) const
 	t_town_scriptable_event event_type;
 	int                     count;
 
-	put<short>(stream, t_abstract_script_action::get_version());
+	put<unsigned short>(stream, t_abstract_script_action::get_version());
 	for (event_type = k_town_event_attacked; event_type < k_town_scriptable_event_count; enum_incr(event_type))
 	{
 		if (!m_built_in_events[event_type]->write(stream))
 			return false;
 	}
 	count = m_timed_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_timed_events[i]->write(stream))
 			return false;
 	}
 	count = m_triggerable_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_triggerable_events[i]->write(stream))
 			return false;
 	}
 	count = m_continuous_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_continuous_events[i]->write(stream))

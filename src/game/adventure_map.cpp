@@ -1164,7 +1164,7 @@ bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_m
 			number++;
 		if (number >= m_players.size())
 			return false;
-		if (get<bool>(stream))
+		if (get<unsigned char>(stream))
 			m_players[number]->set_max_level(get<unsigned short>(stream));
 		else
 			m_players[number]->clear_max_level();
@@ -5813,8 +5813,8 @@ void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, 
 
 // The same for the events of the caravans, which are not objects of the map.
 //
-// Evidence: every caller has it inline, so the linker dropped its own copy; the name is
-// that of the function above.
+// Evidence: every caller has it inline, so the linker dropped its own copy; the name is that of the
+// function above. The words of its assertion are ours: add_caravan is only exact with one.
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base* event)
 {
 	assert(event != 0);
@@ -6612,6 +6612,10 @@ void t_adventure_map::set_next_player(t_adventure_frame* frame)
 	set_current_player(player_number);
 }
 
+// Retail bug: if an army without an owner began the saved combat, the next day begins here, but
+// nobody does for the next player what do_end_turn() does. A human gets no start_human_turn(): the
+// timed events of that day, the caravans, the messages, the limit of the turn and the automatic
+// save are lost. See t_saved_combat::launch.
 VA(0x004e5d80, 0x98)
 void t_adventure_map::resume_turn(t_adventure_frame* frame)
 {

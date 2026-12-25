@@ -211,7 +211,7 @@ private:
 	int                                     m_owner_number;
 	t_adventure_path                        m_path;
 	t_adv_map_point                         m_destination;
-	int                                     m_partial_movement; // what the army has spent on the next step
+	int                                     m_partial_movement; // 0 at all times, and not saved
 	t_player_color                          m_initial_color; // the owner that the map gives, until the players have numbers
 	int                                     m_scouting_range;
 	bool                                    m_sleeping;

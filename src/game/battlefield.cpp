@@ -1675,6 +1675,7 @@ bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d
 	return true;
 }
 
+// It also wants the cells one past the lower and the right edge to be on the map.
 VA(0x00565490, 0x149)
 bool t_battlefield::can_place(t_map_point_2d const& position, int size) const
 {
@@ -2046,6 +2047,9 @@ void t_battlefield::add_prompt(t_combat_creature& creature, std::string const& t
 DATA(0x00aa1048)
 static t_external_string const k_combat_action_regenerate_ability("combat_action.regenerate_ability");
 
+// Retail bug: the text of the ability says that all hit points come back. For the Troll with its 45
+// the 50 do that, for the Dark Champion with its 200 they do not. And with the ability the spell
+// Regeneration does nothing, even if it is the stronger one.
 VA(0x005679f0, 0x23d)
 bool t_battlefield::check_regeneration(t_combat_creature& creature)
 {
@@ -3620,6 +3624,7 @@ void t_battlefield::select_next_creature()
 		if (!((attacker_lives && (defender_lives || defender_has_summoned))
 		      || (defender_lives && (attacker_lives || attacker_has_summoned))))
 		{
+			// Who has used Town Gate counts as beaten, even if the creatures it summoned win.
 			if (m_used_town_gate[0])
 				m_combat_window->set_result(k_combat_result_attacker_used_town_gate);
 			else if (m_used_town_gate[1])
@@ -4423,8 +4428,8 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 VA(0x00572630, 0x6d)
 void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 {
-	// Evidence: the debug build has an assertion here and one behind set_buttons(); the words of
-	// both are ours, a guess.
+	// Evidence: the debug build has an assertion here; the words are ours, a guess. Its end is
+	// another one than here: it calls the window once more in front of choose_action().
 	assert(m_combat_window);
 
 	bool attacker;
@@ -4445,7 +4450,6 @@ void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 	set_buttons();
 	if (enabled)
 	{
-		assert(attacker || defender);
 		m_state = k_combat_state_turn_start;
 		choose_action();
 	}
@@ -5177,7 +5181,10 @@ void t_battlefield::start_pre_action_animation(t_combat_creature& creature, t_sp
 {
 	t_handler_1<t_window*> handler;
 
-	assert(m_animation_count == 0);
+	// Chosen for the match, not proven: the debug build has an assertion here, as long as the test
+	// of one number. m_animation_count is not that number: a creature with bad morale flinches
+	// first, and two creatures can show their morale at the same time.
+	assert(m_state == k_combat_state_none);
 	handler = add_2nd_argument<t_window*, t_combat_creature&>(bound_handler(*this, &t_battlefield::end_pre_action_animation), creature);
 	m_combat_window->enable_all_buttons(false);
 	set_buttons();

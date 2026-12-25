@@ -181,7 +181,7 @@ void t_combat_terrain_map::set_points(t_map_rect_2d const& rect, t_combat_creatu
 	}
 }
 
-// The size of the creature is asked for and hardly used: the map is always one for creatures of this size.
+// The size of the creature is asked for and never used: the map is always one for creatures of this size.
 VA(0x006256e0, 0x63)
 void t_combat_terrain_map::refresh(t_combat_creature const* creature)
 {

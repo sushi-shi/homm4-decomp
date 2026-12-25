@@ -58,9 +58,13 @@ private:
 	t_bool_array     m_allowed_portraits;
 };
 
+std::string    get_default_biography(int biography_id);
 int            get_default_biography_id_from_portrait_id(int portrait_id);
 t_default_hero get_default_hero(int biography_id);
+t_hero_class   get_default_hero_class(int biography_id);
+bool           get_default_is_male(int biography_id);
 std::string    get_default_name(int biography_id);
+int            get_default_portrait_id(int biography_id);
 bool           hero_allowed_by_default(int portrait_id);
 
 #endif

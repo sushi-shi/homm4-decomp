@@ -1,0 +1,17 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_simple_adv_object_image::t_simple_adv_object_image()	b4f911769096	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image::t_simple_adv_object_image(const t_simple_adv_object_image_24 &)	b4f911769096	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::get_frame_count() const	3e3cffccd7d6	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::get_offset() const	3e3cffccd7d6	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::get_rect() const	3e3cffccd7d6	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::get_rect(int) const	af6c14b74387	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::get_sequence_type() const	3e3cffccd7d6	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::get_shadow_rect() const	3e3cffccd7d6	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::get_shadow_rect(int) const	af6c14b74387	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::hit_test(int, const t_screen_point &) const	0d2ab9ce8b47	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::on_rect_changed(const t_screen_rect &, const t_screen_rect &)	b4f911769096	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::t_simple_adv_object_image_base<t_base, t_derived, t_sequence>()	b4f911769096	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::t_simple_adv_object_image_base<t_base, t_derived, t_sequence>(const t_simple_adv_object_image_base<t_base, t_derived, t_sequence> &)	918cf52f463a	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::t_simple_adv_object_image_base<t_base, t_derived, t_sequence>(const t_simple_adv_object_image_base<t_other_base, t_other_derived, t_other_sequence> &)	a801a76905bf	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_base::toggle_base_frame_draw(bool)	0deb68719995	h4-inline	read beside 2002, nothing lost

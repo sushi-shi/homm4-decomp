@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_creature_array_wrapper::get_adventure_frame() const	c3d78d1bdd94	h4-inline	read beside 2002, nothing lost
+t_creature_array_wrapper::get_map() const	ee6e25613da2	h4-inline	read beside 2002, nothing lost
+t_creature_array_wrapper::get_max_movement(bool) const	335528e8bc0b	h4-inline	read beside 2002, nothing lost
+t_creature_array_wrapper::get_movement(bool) const	335528e8bc0b	h4-inline	read beside 2002, nothing lost
+t_creature_array_wrapper::get_owner_number() const	af61eeb37231	h4-inline	read beside 2002, nothing lost
+t_creature_array_wrapper::get_position() const	bab5d92c97b0	h4-inline	read beside 2002, nothing lost
+t_creature_array_wrapper::get_virtual_position(t_adv_map_point &) const	72c050592259	h4-inline	read beside 2002, nothing lost
+t_creature_array_wrapper::set_position(const t_adv_map_point &)	010a50647b8b	h4-inline	read beside 2002, nothing lost
+t_creature_array_wrapper::t_creature_array_wrapper(t_adventure_map *, int, int)	3c68662ccec6	h4-inline	read beside 2002, nothing lost

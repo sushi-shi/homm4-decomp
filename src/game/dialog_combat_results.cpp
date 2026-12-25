@@ -42,11 +42,11 @@ enum t_combat_cinematic_result
 	k_cinematic_count
 };
 
-struct t_combat_cinematic
+struct t_bink_info
 {
-	char const* intro; // shown once
-	char const* loop;  // and then this again and again
-	bool        has_sound;
+	char const* name;      // shown once
+	char const* loop_name; // and then this
+	bool        loops;
 };
 }
 
@@ -55,8 +55,10 @@ static std::string format_hero_list(t_creature_array const& army, std::string co
 DATA(0x00ab9100)
 static t_bitmap_group_cache const k_bitmaps("dialog.combat_results");
 
+namespace
+{
 DATA(0x00a68868)
-static t_combat_cinematic const k_cinematics[k_cinematic_count] = {
+t_bink_info bink_info_array[k_cinematic_count] = {
 	{ "capture_town_intro", "capture_town_loop", true },
 	{ "lose_battle_intro", "lose_battle_loop", true },
 	{ "capture_town_intro", "capture_town_loop", true },
@@ -68,8 +70,6 @@ static t_combat_cinematic const k_cinematics[k_cinematic_count] = {
 	{ "lose_battle_intro", "lose_battle_loop", true },
 };
 
-namespace
-{
 VA(0x006a9b40, 0x1d7)
 void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* window, t_screen_point origin, bool has_intro)
 {
@@ -77,9 +77,9 @@ void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* w
 	std::string loop_name;
 
 	if (has_intro)
-		intro_name = k_cinematics[result].intro;
-	loop_name = k_cinematics[result].loop;
-	new t_bink_window(origin, intro_name, loop_name, window, 100, k_cinematics[result].has_sound, false, 0);
+		intro_name = bink_info_array[result].name;
+	loop_name = bink_info_array[result].loop_name;
+	new t_bink_window(origin, intro_name, loop_name, window, 100, bink_info_array[result].loops, false, 0);
 }
 }
 

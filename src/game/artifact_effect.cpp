@@ -373,7 +373,6 @@ bool t_income::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x00549b50, 0xe0)
 bool t_single_spell::read(std::streambuf& stream)
 {
 	if (!t_artifact_effect::read(stream))
@@ -388,7 +387,6 @@ bool t_single_spell::accept(t_artifact_effect_visitor& visitor)
 	return visitor.visit_spell(*this);
 }
 
-VA(0x00549c40, 0xdc)
 bool t_single_spell::write(std::streambuf& stream) const
 {
 	if (!t_artifact_effect::write(stream))
@@ -410,6 +408,7 @@ bool t_cast_once_in_combat_base::accept(t_artifact_effect_visitor& visitor)
 	return visitor.visit_cast_once(*this);
 }
 
+VA(0x00549b50, 0xe0)
 bool t_skill_effect::read(std::streambuf& stream)
 {
 	if (!t_artifact_effect::read(stream))
@@ -424,6 +423,7 @@ bool t_skill_effect::accept(t_artifact_effect_visitor& visitor)
 	return visitor.visit_skill(*this);
 }
 
+VA(0x00549c40, 0xdc)
 bool t_skill_effect::write(std::streambuf& stream) const
 {
 	if (!t_artifact_effect::write(stream))

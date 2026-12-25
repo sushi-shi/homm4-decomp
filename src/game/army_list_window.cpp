@@ -12,6 +12,7 @@
 #include "hero.h"
 #include "interface_help.h"
 #include "keyword_replacer.h"
+#include "portrait_size.h"
 #include "town_properties.h"
 #include "va.h"
 
@@ -213,7 +214,7 @@ void t_army_list_window::update()
 		t_item&           item = m_items[i];
 
 		item.army = army;
-		item.portrait->set_bitmap(leader.get_portrait(52, false), false);
+		item.portrait->set_bitmap(leader.get_portrait(k_small_portrait_size, false), false);
 		item.portrait->set_help_balloon_text(leader.get_name(false, -1));
 
 		t_hero const* hero = leader.get_hero();

@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+get_icons(int)	f8a50ffa8f0b	h4-inline	set_creature calls update
+t_luck_icon_display::set_value(int)	a4da93c5e22e	h4-inline	set_creature calls update
+t_luck_icon_display::t_luck_icon_display(const t_screen_rect &, t_window *, int)	ad7eac9b47e4	h4-inline	set_creature calls update
+t_luck_icon_window::set_creature(const t_creature_stack *)	ef9954eaa988	h4-inline	set_creature calls update
+t_luck_icon_window::update()	1a2c52392925	h4-inline	set_creature calls update

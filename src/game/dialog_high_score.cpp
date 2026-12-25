@@ -14,6 +14,7 @@
 #include "high_scores.h"
 #include "interface_help.h"
 #include "key_event.h"
+#include "portrait_size.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
@@ -24,7 +25,6 @@
 
 static int const k_entry_count = 10;
 static int const k_line_count = 5;
-static int const k_portrait_size = 52;
 
 namespace
 {
@@ -335,7 +335,7 @@ void t_high_score_dialog::t_impl::show_scores(bool edit_name)
 		}
 		if (entry->get_portrait_type() != k_creature_none)
 		{
-			portrait = get_creature_portrait(entry->get_portrait_type(), k_portrait_size);
+			portrait = get_creature_portrait(entry->get_portrait_type(), k_small_portrait_size);
 			line->portrait->set_bitmap(portrait, false);
 		}
 		line->rank->set_text(format_string("%d", i + 1));

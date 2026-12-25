@@ -119,7 +119,7 @@ public:
 	t_skill_mastery          get_anti_stealth(int team_num) const;
 	t_road_transition const& get_road_transition(int transition_num) const
 	{
-		assert(transition_num >= 0 && transition_num < get_road_transition_count());
+		assert(transition_num >= 0 && transition_num < m_transition_info->road_transitions.size());
 		return m_transition_info->road_transitions[transition_num];
 	}
 	int get_road_transition_count() const
@@ -148,7 +148,7 @@ public:
 	}
 	t_terrain_transition const& get_terrain_transition(int transition_num) const
 	{
-		assert(transition_num >= 0 && transition_num < get_terrain_transition_count());
+		assert(transition_num >= 0 && transition_num < m_transition_info->terrain_transitions.size());
 		return m_transition_info->terrain_transitions[transition_num];
 	}
 	int get_terrain_transition_count() const
@@ -194,7 +194,7 @@ public:
 	// The rock covers only a part of the tile.
 	bool has_rock_terrain_transition() const
 	{
-		return m_has_rock_terrain_transition;
+		return m_has_rock_terrain_transition != 0;
 	}
 
 protected:

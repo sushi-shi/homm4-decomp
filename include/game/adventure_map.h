@@ -749,11 +749,11 @@ protected:
 	void store_carry_out_data();
 	virtual void unstamp_object(int object_id);
 
-private:
 	friend class t_adventure_object;
 
 	int place_object(t_adventure_object* object, t_adv_map_point point); // returns its number
 
+private:
 	class t_town_list : public std::list<t_counted_ptr<t_town> >
 	{
 	};

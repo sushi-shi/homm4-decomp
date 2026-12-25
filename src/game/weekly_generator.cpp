@@ -53,6 +53,11 @@ namespace
 	{
 		return version;
 	}
+
+	inline int random_to_base_class_map_format_version(int version)
+	{
+		return version;
+	}
 }
 
 VA(0x008cbd10, 0x1c9)
@@ -138,7 +143,7 @@ void t_weekly_generator::right_click(t_mouse_event const& event, t_adventure_fra
 	std::string text = get_text("help");
 
 	text = replace_keywords(text, "%object_name", get_name());
-	text = replace_keywords(text, get_production(m_production.material), get_material());
+	text = replace_keywords(text, get_production(), get_material());
 	show_popup_text(text, event.screen_point);
 }
 
@@ -248,7 +253,7 @@ bool t_random_weekly_generator::read_from_map(std::streambuf& stream, t_progress
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (!t_owned_scriptable_adv_object::read_from_map(stream, handler, to_base_class_map_format_version(version)))
+	if (!t_owned_scriptable_adv_object::read_from_map(stream, handler, random_to_base_class_map_format_version(version)))
 		return false;
 	return true;
 }

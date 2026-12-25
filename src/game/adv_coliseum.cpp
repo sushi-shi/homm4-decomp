@@ -30,7 +30,7 @@ extern t_external_string const k_map_needs_addition("gathering_storm_required_er
 namespace
 {
 	DATA(0x00a8ef54)
-	t_object_registration<t_adv_coliseum> k_registration(k_adv_object_coliseum);
+	t_object_registration<t_adv_coliseum> const k_registration(k_adv_object_coliseum);
 }
 
 VA(0x0043a660, 0x1ca)

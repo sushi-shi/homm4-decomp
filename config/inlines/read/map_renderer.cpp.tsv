@@ -152,7 +152,7 @@ t_map_renderer::t_impl::draw_bottom_margin_column_shroud_mask(int, const t_scree
 t_map_renderer::t_impl::draw_bottom_right_edge(const t_screen_rect &, const t_screen_rect &)	42929debc49f	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::draw_edges_and_adjust_rect(t_screen_rect &)	9efeff989060	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::draw_left_edge(const t_screen_rect &, const t_screen_rect &)	bef15f148dbc	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
-t_map_renderer::t_impl::draw_map(const t_screen_rect &)	488b54375a80	h4-townwin	assert at the top, place and length as in 2002, which member is ours; behind it 2002 has two calls more that are not known (0xc and 0x20 apart)
+t_map_renderer::t_impl::draw_map(const t_screen_rect &)	488b54375a80	leaf5	the two calls of 2002 behind the first assert are assert(is_normalized(original_rect)); draw_tile_colors is Complete's
 t_map_renderer::t_impl::draw_map_margins(const t_screen_rect &)	0c628485589e	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::draw_objects(const t_screen_rect &)	a9cbf972b062	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::draw_passability(const t_screen_rect &)	68c7a7c4e2b8	leaf5	read with the distances of 2002; what differs and could be read from them is in the source

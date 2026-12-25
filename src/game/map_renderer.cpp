@@ -2772,6 +2772,7 @@ VA(0x0077fb20, 0x138)
 void t_map_renderer::t_impl::draw_map(t_screen_rect const& original_rect)
 {
 	assert(m_back_buffer.get() != 0); // the build of 2002 has an assertion of a member's pointer here; which one is ours
+	assert(is_normalized(original_rect));
 	if (original_rect.width() <= 0 || original_rect.height() <= 0)
 		return;
 

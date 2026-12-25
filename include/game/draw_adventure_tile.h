@@ -41,7 +41,8 @@ private:
 	{
 		assert(column >= 0 && column < k_adventure_tile_width);
 
-		DATA(0x00ad3fe4) static t_column_offset_array& column_offset_array = get_column_offset_array();
+		DATA(0x00ad3fe4)
+		static t_column_offset_array& column_offset_array = get_column_offset_array();
 
 		return column_offset_array[column];
 	}

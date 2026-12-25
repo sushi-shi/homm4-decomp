@@ -65,7 +65,8 @@ namespace
 		g_inverted_low_bit_mask = ~g_low_bit_mask;
 	}
 
-	DATA(0x00aba5ec) t_local_pixel_mask_viewer g_pixel_mask_viewer;
+	DATA(0x00aba5ec)
+	t_local_pixel_mask_viewer g_pixel_mask_viewer;
 
 	VA(0x00707550, 0x28d)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
@@ -819,8 +820,10 @@ namespace
 VA(0x00709740, 0x6e)
 t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_column_offset_array()
 {
-	DATA(0x00a6ccd8) static bool is_first_call = true;
-	DATA(0x00aba4ec) static int  column_offsets[k_adventure_tile_width];
+	DATA(0x00a6ccd8)
+	static bool is_first_call = true;
+	DATA(0x00aba4ec)
+	static int column_offsets[k_adventure_tile_width];
 
 	if (is_first_call)
 	{

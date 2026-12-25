@@ -1,7 +1,8 @@
-"""homm4.build.open_forms - the functions that the debug build of 2002 has in another form, and what was tried with each.
+"""homm4 sema open - the functions that the debug build of 2002 has in another form, and what was tried with each.
 
-    homm4 debug-map --open [UNIT...]     what is left, in these units or in all, with the last note of each function
-    homm4 debug-map --write-readme       the same as docs/todos/debug-forms.md
+    homm4 sema open [UNIT...]            what is left, in these units or in all, with the last note of each function
+    homm4 sema open --clue NAME          only the open functions with a length that had a known cause elsewhere (homm4.sema.clues)
+    homm4 sema open --write-readme       the same as docs/todos/debug-forms.md
     homm4 debug-map --versions           writes config/retail/older-versions.tsv (homm4.census.older)
 
     the debug objects, symbols/shapes.tsv --shape.py--> equal, or other calls or another size --+
@@ -25,6 +26,7 @@ The debug build has the source of the 1.x versions. So where Complete has the co
 """
 from __future__ import annotations
 
+import argparse
 import inspect
 import re
 from collections import Counter, defaultdict
@@ -40,7 +42,7 @@ from homm4.core import shared, tables, tsv
 from homm4.core.project import ROOT
 from homm4.model import plain
 from homm4.sema import brief, clues, inlines, shape, thumb
-from homm4.sema.function import Index
+from homm4.sema.function import Index, die
 
 PAGE = ROOT / "docs/todos/debug-forms.md"
 VERSIONS = ROOT / "config/retail/older-versions.tsv"
@@ -257,7 +259,7 @@ def line(one: Function) -> str:
             f"{form.rule}{doubt}; {f'clue: {', '.join(form.clues)}; ' if form.clues else ''}unchanged in: {unchanged(form)}")
 
 
-def show(units: list[str], clue: str | None = None) -> int:
+def show(units: list[str], clue: str | None) -> int:
     known = by_unit(collect(units or list(scan.units())))
     if clue:
         known = {unit: hits for unit, own in known.items() if (hits := [one for one in own if one.state in MEANING and clue in one.form.clues])}
@@ -296,14 +298,14 @@ def write() -> int:
     old = sum(debug_link.nearest(unit) is not None and bool(debug_link.nearest(unit)[1]) for unit in scan.units())
     hits = Counter(clue for own in rest.values() for one in own for clue in one.form.clues)
     lines = [
-        "<!-- Written by `homm4 debug-map --write-readme`; do not edit. -->", "# Forms of 2002", "",
+        "<!-- Written by `homm4 sema open --write-readme`; do not edit. -->", "# Forms of 2002", "",
         "The debug build of 28 October 2002 survives as a linker map: the size of each function and the places of its calls. A function of ours "
         "that differs there has a form that the developers did not write, or Complete changed it. This page is the memory of that work: what "
         "is left, and what was compiled already with which result, so that nobody compiles the same form again. "
         "[How to read the map and which forms worked](../matching/README.md#forms-of-2002).", "",
         "The notes come from the ledger, `config/inlines/read/FILE.tsv`. Write one with "
         "`homm4 sema inlines --read --again --note 'tried DATE: the forms, with what each gave; untried: the next idea' FUNCTION`, "
-        "and this page again with the command above. `homm4 debug-map --open UNIT` shows one unit with its objects as they are.", "",
+        "and this page again with the command above. `homm4 sema open UNIT` shows one unit with its objects as they are.", "",
         "| Functions that 2002 has too | |", "| --- | ---: |",
         f"| equal to 2002: the size and every call | {count[EQUAL]:,} |",
         f"| changed by Complete: compiled without the change, it was equal | {count[CHANGED]:,} |",
@@ -316,7 +318,7 @@ def write() -> int:
         "1.x versions. So a function that stands in 1.1 of July 2002, too, has not changed, and its difference is ours to find. If only 2.2 of "
         "October 2002 has it, the add-on can have changed it. \"offsets\": the same instructions, but a class has grown. \"no address\": Complete "
         "has no code of its own for it.", "",
-        "A clue is a length that had one cause wherever somebody found it; `homm4 debug-map --open --clue NAME` lists its functions:", "",
+        "A clue is a length that had one cause wherever somebody found it; `homm4 sema open --clue NAME` lists its functions:", "",
         "| Clue | What to try first | Open functions |", "| --- | --- | ---: |",
         *(f"| {name} | {text} | {hits[name]} |" for name, text in clues.TEXT.items()), "",
         "| Unit | Equal | Changed by Complete | Open | Ideas | Never | Tried |", "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
@@ -336,5 +338,18 @@ def write() -> int:
                   *(f"| `{one.title}` | {one.form.unit} | {one.form.calls[0]} | {one.form.calls[1]} | {one.form.size[0]} | {one.form.size[1]} |"
                     for one in made)]
     changed = tsv.write_if_changed(PAGE, ("\n".join(lines) + "\n").encode())
-    print(f"[debug-map] {PAGE.relative_to(ROOT)} {'written' if changed else 'is up to date'}: {sums(known)}")
+    print(f"[open] {PAGE.relative_to(ROOT)} {'written' if changed else 'is up to date'}: {sums(known)}")
     return 0
+
+
+def run(args: argparse.Namespace) -> int:
+    if strangers := [unit for unit in args.unit if unit not in scan.units()]:
+        die(f"config/units.toml has no unit {', '.join(strangers)}")
+    return write() if args.write_readme else show(args.unit, args.clue)
+
+
+def options(parser: argparse.ArgumentParser) -> None:
+    parser.set_defaults(run=run)
+    parser.add_argument("unit", nargs="*")
+    parser.add_argument("--clue", choices=list(clues.TEXT), help="only the open functions with this clue")
+    parser.add_argument("--write-readme", action="store_true", help="write docs/todos/debug-forms.md")

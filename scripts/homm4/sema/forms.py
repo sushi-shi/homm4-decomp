@@ -16,7 +16,7 @@ compile of its own.
 
 A form that is equal to 2002 is then put in place of the function, and the unit is compiled as for Complete: "exact" if no function of the
 unit loses its code. For a function that Complete copies into its callers these decide. Nothing in src/ and include/ changes, but nothing else
-may compile in this checkout meanwhile. The result belongs into the ledger, also when no form fits: `homm4 debug-map --open`.
+may compile in this checkout meanwhile. The result belongs into the ledger, also when no form fits: `homm4 sema open`.
 """
 from __future__ import annotations
 

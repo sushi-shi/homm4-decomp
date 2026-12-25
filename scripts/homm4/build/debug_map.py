@@ -7,10 +7,9 @@
                                length and a checksum of the whole, which proves the rest of a guess
     homm4 debug-map --numbers UNIT...
                                which headers stood in front of which, by the numbers of the initializers (debug_numbers.py)
-    homm4 debug-map --open [UNIT...]
-                               the functions that 2002 has in another form, and what was tried with each (open_forms.py);
-                               --write-readme writes the same as docs/todos/debug-forms.md, --versions the table of what Complete
-                               has with the code of the two older programs
+    homm4 debug-map --versions
+                               writes config/retail/older-versions.tsv: what Complete has with the code of the two older programs.
+                               `homm4 sema open` needs it: the functions that 2002 has in another form, and what was tried with each
     homm4 debug-map --renew    in the checkout with the main branch, after a merge: compile every debug object that is out of date
 
     symbols/heroes4_debug.map --> config/symbols/shapes.tsv, places.tsv --+
@@ -74,7 +73,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import build, configure, debug_constants, debug_link, debug_numbers, open_forms
+from homm4.build import build, configure, debug_constants, debug_link, debug_numbers
 from homm4.build.debug_link import MAP
 from homm4.census import older
 from homm4.compare import order
@@ -707,17 +706,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--text", metavar="TEXT", help="whether 2002 has this text in an inline function, by its length and checksum")
     parser.add_argument("--numbers", action="store_true", help="where the numbers of the initializers leave those of 2002")
     parser.add_argument("--renew", action="store_true", help="compile the debug objects that all checkouts share")
-    parser.add_argument("--open", action="store_true", help="the functions with another form in 2002, with what was tried")
-    parser.add_argument("--clue", choices=list(clues.TEXT), help="with --open: only the open functions with this clue (homm4.sema.clues)")
-    parser.add_argument("--write-readme", action="store_true", help="the same for the whole game, as docs/todos/debug-forms.md")
     parser.add_argument("--versions", action="store_true", help="config/retail/older-versions.tsv from the programs 1.1 and 2.2")
     args = parser.parse_args(argv)
     if args.renew:
         return renew()
     if args.versions:
         return older.write()
-    if args.write_readme:
-        return open_forms.write()
     if args.text:
         known = {match[1]: place for place in tables.places() if (match := STRING.match(place.name))}
         found = [known[sums(way)] for way in ways(args.text) if sums(way) in known]
@@ -727,8 +721,6 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"[debug-map] config/units.toml has no unit {', '.join(strangers)}")
     if len(args.unit) > hold.MANY:
         raise SystemExit(f"[debug-map] {len(args.unit)} units: name at most {hold.MANY}")
-    if args.open:
-        return open_forms.show(args.unit, args.clue)
     if args.numbers:
         print("\n".join(line for unit in args.unit for line in debug_numbers.show(unit)))
         return 0

@@ -187,7 +187,8 @@ The combats between computer players go the same way, and so does what the compu
   (read, `0x006A5060`)
 - **The bars for the income at the thieves' guild show hardly more than the gold.** Wood, ore and the others are divided by their worth
   in gold where they should be multiplied, so 4 wood a day count 0 and not 500. The whole of the map, which the bars are measured by,
-  counts a town that can still get a city hall as a village. (read, `0x0088A0D0`, `0x0089A340`)
+  counts a town that can still get a city hall as a village, and an abandoned mine that somebody has taken twice, until the game
+  is loaded. (read, `0x0088A0D0`, `0x0089A340`, `0x00426CE0`)
 - **Swapping two armies** swaps the creatures and not the formations. (read, `0x00641AB0`)
 - **Caravans.** If you lose a town while the dialog for a new caravan is open, the places behind it in the list keep the answer of the
   one before them, whether they can be reached. (read, `0x0068D570`) When several messages about caravans arrive together,
@@ -273,6 +274,11 @@ The combats between computer players go the same way, and so does what the compu
 - **Their heroes can learn both skills of a School of Magic or a School of War**, and yours only one. (read, `0x00819560`)
 - **An army that has nothing better to do goes to the nearest place within three steps**, not to the most useful one. (read,
   `0x004835A0`)
+- **Most places that help a hero are worth nothing to them**, and they only go where they see a value: the Temples, the Tree of
+  Knowledge, the Magic Well and all others that give spell points, the Sacred Fountain, the Coliseums, the Blacksmith, the Conservatories,
+  the Tavern, the Trading Post and the Sanctuaries on the map, the Eye of the Magi, Pandora's Boxes, Seer's Huts, and artifacts
+  that somebody left on the ground. The Temple, the wells, the Coliseum and the quests even have a part for the visit of a computer
+  player. (read, `0x00415270`, `0x00436750`, `0x0047E3E0`)
 - **A shrine that they have seen has no value for them**, though a hero may still learn the spell there. (read, `0x0046CC50`) A
   hero's first Dream Teacher is worth nothing either. (read, `0x0046E4A0`)
 - **They rate many skills and artifacts wrongly.** The first level of Offense, Defense, Leadership and Summoning counts for nothing,
@@ -495,6 +501,10 @@ makers gave to their events; the player does not see them. How to read the scrip
 - **Who the owner is** depends on the event: in "Captured" of a town it is the new one, in that of a mine or a garrison the old
   one, and an event of a dwelling, a shipyard or an abandoned mine knows none, though the editor offers it. There is a
   [table of all events](../formats/scripts.md#what-an-event-knows). (read, `0x00896830`, `0x0079CDF0`, `0x0082FF50`)
+- **What the map forbids comes back where too little is left.** A Blacksmith needs 5 potions and 3 of Axe, Chain Mail, Crossbow,
+  Leather, Plate Mail, Shield and Telescope; a Conservatory 2 spells of its alignment for each of the levels 1 to 4 and one of level
+  5; a Shrine one of its alignment and level. If the map allows fewer, they take forbidden ones. (read, `0x00436940`,
+  `0x00437830`, `0x0046B310`)
 - **An event of an army belongs to the army**, and is gone when its creatures and heroes go elsewhere. What a hero is to
   bring about, above all "Defeated", has to be an event of the hero. (read, `0x005239C0`)
 - **A hero in a mine, a garrison or a sanctuary** has no timed, continuous and triggerable events until he or she comes out.

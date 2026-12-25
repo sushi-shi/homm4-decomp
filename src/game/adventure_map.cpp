@@ -1379,31 +1379,35 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 	t_object_position_list::iterator end = objects.end();
 	t_object_position_list::iterator object;
-	std::list<t_adventure_object*>   waiting;
 
-	for (object = objects.begin(); object != end; ++object)
+	// Evidence: the list of 2002 is destroyed here, before the objects are placed, and that build expands no helper.
 	{
-		if (object->object->preplacement(*this, 0))
-			waiting.push_back(object->object.get());
-	}
+		std::list<t_adventure_object*> waiting;
 
-	int pass = 1;
-
-	while (!waiting.empty())
-	{
-		std::list<t_adventure_object*>::iterator current = waiting.begin();
-		std::list<t_adventure_object*>::iterator waiting_end = waiting.end();
-
-		while (current != waiting_end)
+		for (object = objects.begin(); object != end; ++object)
 		{
-			t_adventure_object* waiting_object = *current;
-
-			if (!waiting_object->preplacement(*this, pass))
-				current = waiting.erase(current);
-			else
-				++current;
+			if (object->object->preplacement(*this, 0))
+				waiting.push_back(object->object.get());
 		}
-		pass++;
+
+		int pass = 1;
+
+		while (!waiting.empty())
+		{
+			std::list<t_adventure_object*>::iterator current = waiting.begin();
+			std::list<t_adventure_object*>::iterator waiting_end = waiting.end();
+
+			while (current != waiting_end)
+			{
+				t_adventure_object* waiting_object = *current;
+
+				if (!waiting_object->preplacement(*this, pass))
+					current = waiting.erase(current);
+				else
+					++current;
+			}
+			pass++;
+		}
 	}
 
 	for (object = objects.begin(); object != end; ++object)

@@ -2159,7 +2159,9 @@ bool t_adventure_map::read_replay_events(std::streambuf& stream, int version)
 
 	for (int i = 0; i < count; i++)
 	{
-		switch (get<int>(stream))
+		int type = get<int>(stream);
+
+		switch (type)
 		{
 		case k_adventure_event_mover:
 			event = new t_adventure_event_mover;
@@ -2537,7 +2539,8 @@ void t_adventure_map::unstamp_object(int object_id)
 	}
 }
 
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004d7300, 0x278)
 t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& point, t_direction direction,
                                                         t_creature_array const* army) const
@@ -2659,7 +2662,8 @@ bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point
 	return false;
 }
 
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004d79d0, 0x1fb)
 bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direction) const
 {
@@ -2683,7 +2687,8 @@ bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direc
 	return m_tiles.get(new_point).is_edge_blocked(direction == k_direction_southwest, new_point.on_bridge);
 }
 
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004d7bd0, 0x218)
 bool t_adventure_map::is_ramp_open(t_adv_map_point const& point, t_direction direction) const
 {
@@ -4579,7 +4584,8 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 // A boat needs land beside it, and a way from there over the water.
 // Retail bug: for a cell beside the edge of the map the tile is read all the same.
 //
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004de5e0, 0x314)
 bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const
 {

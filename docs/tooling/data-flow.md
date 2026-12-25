@@ -89,6 +89,17 @@ length is another one, with the cause:
 `homm4 link-diff --shifts N` lists the first N places in .text where the distance to the original changes, with the functions that
 stand there in only one of the images.
 
+`homm4 link-diff --beside` takes the places out of the comparison: each function and variable lies beside the one of its name, and an
+address in it is equal if both sides lead to the same name. It lists what differs then, and the variables of the original that have no
+name yet. It reads the objects that LINK read, too, because the map has no static variables. An object that was compiled again since
+the link is left out where it no longer fits the program, and more is unknown then: so ask right after the link.
+
+```
+ link/heroes4.exe  link/heroes4.map  objdiff/base/*.obj --> the names of ours ------------+
+ gen/link_view.exe  gen/symbol_names.tsv  functions.tsv  relocs.tsv --> the original's ---+--> link-diff --beside ----> text
+                                                                                          +--> link-diff --write -----> link_state.tsv
+```
+
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
 place without a review.

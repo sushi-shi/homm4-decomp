@@ -16,11 +16,13 @@ from homm4.core.pe import Pe
 from homm4.core.project import ROOT
 
 STATE = ROOT / "config/link_state.tsv"
-HEADER = ["part", "same", "bytes", "size", "our_size", "memory", "our_memory"]
+HEADER = ["part", "same", "bytes", "size", "our_size", "memory", "our_memory", "beside", "unknown"]
 BANNER = """Written by `homm4 link-diff --write`; do not edit. The linked program against the original, at the same file offsets.
 linked: {date}
 same    equal bytes, of `bytes`
-size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss."""
+size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss.
+beside  equal bytes when each function and variable lies beside the one of its name; unknown: they refer to something without a name.
+        0 for what holds neither."""
 
 
 class Part(NamedTuple):
@@ -31,6 +33,8 @@ class Part(NamedTuple):
     our_size: int
     memory: int
     our_memory: int
+    beside: int = 0
+    unknown: int = 0
 
 
 class State(NamedTuple):
@@ -38,10 +42,11 @@ class State(NamedTuple):
     parts: list[Part]       # the headers, the sections, the whole file
 
 
-def measure(there: Pe, here: Pe) -> State:
+def measure(there: Pe, here: Pe, beside: dict[str, tuple[int, int]]) -> State:
+    """`beside`: section -> its bytes that are equal, and those that are unknown, when the two lie beside each other by name."""
     def part(name: str, start: int, size: int, our_size: int, memory: int = 0, our_memory: int = 0) -> Part:
         a, b = there.data[start:start + size], here.data[start:start + size]
-        return Part(name, sum(x == y for x, y in zip(a, b)), len(a), size, our_size, memory, our_memory)
+        return Part(name, sum(x == y for x, y in zip(a, b)), len(a), size, our_size, memory, our_memory, *beside.get(name, (0, 0)))
 
     first, ours = min(s.raw for s in there.sections if s.raw_size), {s.name: s for s in here.sections}
     parts = [part("headers", 0, first, min(s.raw for s in here.sections if s.raw_size))]

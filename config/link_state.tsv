@@ -2,10 +2,12 @@
 # linked: 2026-12-25
 # same    equal bytes, of `bytes`
 # size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss.
-part	same	bytes	size	our_size	memory	our_memory
-headers	3761	4096	4096	4096	0	0
-.text	223849	5697536	5697536	5697536	5694194	5693858
-.rdata	372048	876544	876544	876544	873721	873628
-.data	50339	294912	294912	294912	587557	580549
-.rsrc	3683	12288	12288	12288	11128	11128
-whole file	653680	6885376	6885376	6885376	0	0
+# beside  equal bytes when each function and variable lies beside the one of its name; unknown: they refer to something without a name.
+#         0 for what holds neither.
+part	same	bytes	size	our_size	memory	our_memory	beside	unknown
+headers	3761	4096	4096	4096	0	0	0	0
+.text	223849	5697536	5697536	5697536	5694194	5693858	5508894	130583
+.rdata	372048	876544	876544	876544	873721	873628	833087	32002
+.data	50339	294912	294912	294912	587557	580549	271031	16368
+.rsrc	3683	12288	12288	12288	11128	11128	0	0
+whole file	653680	6885376	6885376	6885376	0	0	0	0

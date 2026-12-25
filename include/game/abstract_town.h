@@ -80,7 +80,7 @@ public:
 	}
 	bool has(t_town_building building) const
 	{
-		return m_buildings.test(building);
+		return m_buildings[building];
 	}
 	bool is_legal(t_town_building building) const
 	{

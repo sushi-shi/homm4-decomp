@@ -577,7 +577,7 @@ t_creature_spell_library::t_creature_spell_library()
 	}
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool is_sea_creature(t_creature_type type)
 {
 	return type == k_creature_mermaid || type == k_creature_sea_monster;

@@ -284,7 +284,7 @@ void t_dialog_caravan_view::update_visible(int index)
 		return;
 
 	t_caravan const* caravan = m_caravans[number];
-	int              owner_number = caravan->get_owner_number(); // not used
+	int              owner_number = caravan->get_owner_number(); // Dead in retail (never read)
 	t_player*        owner = caravan->get_owner();
 	t_bitmap_layer*  layer = m_banners->find(k_player_color_keyword[owner->get_color()]);
 

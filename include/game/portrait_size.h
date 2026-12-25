@@ -1,6 +1,7 @@
 // The two sizes of the portraits of heroes and creatures, in pixels.
 //
-// Evidence: the names of the file and the constants are ours. The bitmaps are in "icons.creatures.52" and "icons.creatures.82".
+// Evidence: the names of the file and the constants are ours, and so is their place. The bitmaps are in "icons.creatures.52"
+// and "icons.creatures.82".
 #ifndef PORTRAIT_SIZE_H
 #define PORTRAIT_SIZE_H
 

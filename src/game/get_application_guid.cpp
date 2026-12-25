@@ -6,7 +6,6 @@
 #include <string>
 #include <windows.h>
 
-#include "installed_expansion.h"
 #include "va.h"
 #include "windows_game.h"
 
@@ -34,11 +33,4 @@ GUID const& get_application_guid()
 		is_initialized = true;
 	}
 	return guid;
-}
-
-// Evidence: folded with t_adv_blacksmith_base::get_version. Nothing names the unit of this
-// function. It is none of those that call it, as they would expand it.
-int get_installed_expansion()
-{
-	return 2;
 }

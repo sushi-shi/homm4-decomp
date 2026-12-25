@@ -428,8 +428,12 @@ t_ai_progress_bar::t_ai_progress_bar(t_window* parent, char const* bar_name, cha
 
 	t_screen_rect rect = get_parent()->get_client_rect();
 
-	open(t_screen_point(rect.right, rect.bottom), rect, true, k_align_center, false);
-	move(t_screen_point((rect.width() - get_width()) / 2, rect.height() - get_height()));
+	t_screen_point point(rect.width(), rect.height());
+
+	open(point, rect, true, k_align_center, false);
+	point.x = (rect.width() - get_width()) / 2;
+	point.y = rect.height() - get_height();
+	move(point);
 }
 
 t_progress_handler* t_ai_progress_bar::get_handler()
@@ -440,7 +444,7 @@ t_progress_handler* t_ai_progress_bar::get_handler()
 VA(0x0047a2d0, 0x42)
 int get_map_index(t_adventure_map& map, t_adv_map_point const& point)
 {
-	return ((map.get_num_levels() * point.on_bridge + point.level) * map.get_size() + point.row) * map.get_size() + point.column;
+	return ((point.on_bridge * map.get_num_levels() + point.level) * map.get_size() + point.row) * map.get_size() + point.column;
 }
 
 VA(0x0047a320, 0x91)
@@ -519,7 +523,7 @@ VA(0x0047a640, 0x35e)
 t_adventure_ai::t_adventure_ai(t_adventure_map& map)
 	: m_army_count(-1), m_buildable_mage_guild_level(-1), m_bounties_are_counted(false), m_army(0), m_army_data(0), m_current_danger(0),
 	  m_is_in_danger(false), m_position_index(-1), m_army_value(0), m_team(-1), m_player(0), m_has_explored(false),
-	  m_has_alternate_destination(false), m_hero_count(0), m_land_coverage(0), m_unknown_168(-1), m_last_army(0),
+	  m_has_alternate_destination(false), m_mover(0), m_hero_count(0), m_land_coverage(0), m_unknown_168(-1), m_last_army(0),
 	  m_is_logging(false), m_map(map), m_move_number(0), m_path_finder(map), m_progress_handler(0), m_rough_coverage(0), m_spell_immunity_levels(0)
 {
 	m_map_size = m_map.get_size();
@@ -1141,11 +1145,7 @@ void t_adventure_ai::process_garrisoned_army()
 	{
 		t_ai_army new_army(town->get_map(), town->get_owner());
 
-		{
-			t_creature_purchaser purchaser(*town, town->get_garrison(), &new_army, true, true);
-
-			purchaser.go_shopping(*town, town->get_garrison(), &new_army, false);
-		}
+		supplement_army(*town, town->get_garrison(), new_army);
 		if (!new_army.empty())
 		{
 			t_counted_ptr<t_army> army = new t_army(&new_army);
@@ -1743,7 +1743,8 @@ void t_adventure_ai::log_path(int trimmed_step)
 	for (int i = 0; i < count; i++)
 	{
 		t_adventure_path_point const& step = m_path[i];
-		float                         danger = (*m_danger_map)[get_map_index(m_map, step)];
+		int                           index = get_map_index(m_map, step);
+		float                         danger = (*m_danger_map)[index];
 
 		m_log << format_string("[(%d,%d,%d) MC:%u AMC:%u MR:%u DV:%.2f MDV:%.2f)] ", step.row, step.column, step.level,
 		                       step.move_cost, step.adjusted_move_cost, step.movement_left, danger, step.danger);
@@ -1986,7 +1987,9 @@ void t_adventure_ai::do_neutral_player()
 		do
 			++iter;
 		while (iter != m_map.get_armies_end() && ((*iter)->get_owner() != 0 || (*iter)->is_graveyard()));
-		if (army->get_patrol_type() == k_patrol_guard)
+		int patrol_type = army->get_patrol_type();
+
+		if (patrol_type == k_patrol_guard)
 		{
 			if (m_map.guards_can_move())
 				process_guarding_army(*army);
@@ -2568,8 +2571,8 @@ void t_adventure_ai::consider_building_options()
 VA(0x004831b0, 0x99)
 void t_adventure_ai::convert_town_values_to_scaling_factors(int count, std::vector<float>& values)
 {
-	float maximum = 0;
 	float minimum = std::numeric_limits<float>::max();
+	float maximum = 0;
 	int   i;
 
 	for (i = 0; i < count; i++)
@@ -2663,11 +2666,14 @@ bool t_adventure_ai::consider_alternate_destinations(bool clear_paths)
 
 	float value = 0;
 
-	if (!choose_alternate_destination(m_alternate_destination, value)
-	    || m_army_data->get_target() == m_alternate_destination)
-		return false;
-	m_has_alternate_destination = true;
-	return true;
+	if (choose_alternate_destination(m_alternate_destination, value))
+	{
+		if (m_army_data->get_target() == m_alternate_destination)
+			return false;
+		m_has_alternate_destination = true;
+		return true;
+	}
+	return false;
 }
 
 // Returns the number of steps, or -1 if the army should not go there.
@@ -2720,11 +2726,7 @@ bool t_adventure_ai::choose_alternate_destination(t_adv_map_point& destination, 
 		float new_value;
 		int   step_count = calculate_value_of_alt_location(destinations[i], new_value);
 
-		if (step_count == -1)
-			continue;
-		if (step_count >= best_step_count)
-			continue;
-		if (new_value <= 0)
+		if (step_count == -1 || step_count >= best_step_count || new_value <= 0)
 			continue;
 		best_step_count = step_count;
 		value = new_value;
@@ -2879,7 +2881,7 @@ void t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwe
 			best_cost = data.move_cost;
 		}
 	}
-	if (!best_town)
+	if (best_town.get() == 0)
 		return;
 
 	t_creature_traits const& traits = get_traits(dwelling->get_creature_type());
@@ -2923,7 +2925,8 @@ bool t_adventure_ai::impending_defeat() const
 		}
 		else
 		{
-			t_ai_town_data_cache* town_data = m_player->get_towns()->front()->get_ai_town_data_cache();
+			t_town*               town = m_player->get_towns()->front();
+			t_ai_town_data_cache* town_data = town->get_ai_town_data_cache();
 
 			if (town_data->is_threatened() && town_data->get_value_drop() >= 1.0f)
 				return true;
@@ -3413,7 +3416,8 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 
 	if (result.second)
 	{
-		t_adventure_path_finder path_finder(*map);
+		std::list<t_adv_map_point>& points = result.first->second;
+		t_adventure_path_finder     path_finder(*map);
 
 		path_finder.set_army(army);
 		if (army->get_patrol_type() == k_patrol_guard)
@@ -3423,7 +3427,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 
 		PROFILE_BLOCK("t_adv_ai_data_cache::get_danger_points() generating points", 3740);
 
-		path_finder.seed_position(result.first->second, army->get_max_movement() + 400);
+		path_finder.seed_position(points, army->get_max_movement() + 400);
 	}
 	return result.first->second;
 }
@@ -3474,9 +3478,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 					for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 					{
 						neighbor = t_adv_map_point(origin + cell + offsets[direction], false);
-						if (!map->is_valid(neighbor))
-							continue;
-						if (!map->is_open(neighbor, subject))
+						if (!map->is_valid(neighbor) || !map->is_open(neighbor, subject))
 							continue;
 						if (map->get_trigger_object(neighbor, t_direction((direction - 4) & 7), 0) == 0)
 							continue;
@@ -3631,7 +3633,9 @@ t_int_array<k_town_type_count> const& t_adv_ai_data_cache::get_alignment_modifie
 VA(0x004869a0, 0x14)
 int t_adv_ai_data_cache::get_alignment_modifier(t_creature_array const* army, t_town_type alignment)
 {
-	return get_alignment_modifiers(army)[alignment];
+	t_int_array<k_town_type_count> const& modifiers = get_alignment_modifiers(army);
+
+	return modifiers[alignment];
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -3924,8 +3928,9 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 				continue;
 
 			std::vector<t_default_hero> heroes =
-				random(2) == 0 ? m_map->get_unused_heroes(hero_class, true) : m_map->get_unused_heroes(hero_class, false);
-			t_default_hero const& default_hero = heroes[random(0, heroes.size() - 1)];
+				random(0, 1) == 0 ? m_map->get_unused_heroes(hero_class, true) : m_map->get_unused_heroes(hero_class, false);
+			int                   index = random(0, heroes.size() - 1);
+			t_default_hero const& default_hero = heroes[index];
 			t_counted_ptr<t_hero> hero = m_map->create_hero(default_hero, get_alignment(hero_class));
 			t_production_option   option;
 
@@ -3958,9 +3963,11 @@ void t_creature_purchaser::save_cost()
 VA(0x00488650, 0x169)
 void t_creature_purchaser::go_shopping(t_town& town, t_creature_array& army, t_creature_array* other, bool pay_later)
 {
-	do
+	while (true)
 	{
-	} while (do_best_purchase() > 0);
+		if (do_best_purchase() <= 0)
+			break;
+	}
 	army.swap_creatures(*m_army);
 	if (other != 0)
 		other->swap_creatures(*m_other);
@@ -4000,16 +4007,18 @@ void t_creature_purchaser::apply_charges(t_town& town)
 	while (iter != end)
 	{
 		town.adjust_population(get_traits(iter->first).dwelling - k_building_dwelling_1, -iter->second);
-		iter++;
+		*iter++;
 	}
 }
 
 VA(0x004888d0, 0x17f)
 void t_creature_purchaser::go_shopping(t_adv_dwelling& dwelling, t_creature_array& army)
 {
-	do
+	while (true)
 	{
-	} while (do_best_purchase() > 0);
+		if (do_best_purchase() <= 0)
+			break;
+	}
 	army.swap_creatures(*m_army);
 	m_player->set_funds(m_funds);
 

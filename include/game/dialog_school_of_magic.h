@@ -27,8 +27,9 @@ class t_dialog_school_of_magic : public t_window, public t_adventure_frame_liste
 public:
 	t_dialog_school_of_magic(t_adventure_frame* frame);
 
-	void init_dialog(std::vector<t_hero*> const& heroes, t_single_use_object const& object, t_army* army,
-	                 t_skill_type first_skill, t_skill_type second_skill);
+	// Without a result type in the original too, so that it returns int.
+	init_dialog(std::vector<t_hero*> const& heroes, t_single_use_object const& object, t_army* army,
+	            t_skill_type first_skill, t_skill_type second_skill);
 
 	virtual void close_dialog();
 

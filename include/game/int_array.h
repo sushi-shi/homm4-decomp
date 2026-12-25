@@ -87,11 +87,13 @@ t_int_array<t_size>& t_int_array<t_size>::operator+=(t_int_array const& other)
 	return *this;
 }
 
+// Evidence: the pointer to the other array comes first here, unlike in operator+=: calculate_scores (0x0081ad30) takes the address of
+// its own array only after the call that makes the other one, with both compilers.
 template <int t_size>
 t_int_array<t_size>& t_int_array<t_size>::operator-=(t_int_array const& other)
 {
-	int*       ptr = m_data;
 	int const* other_ptr = other.m_data;
+	int*       ptr = m_data;
 	int        count = t_size;
 
 	while (count--)

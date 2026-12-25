@@ -240,6 +240,7 @@ static std::vector<t_artifact_type> get_potion_vector()
 	return result;
 }
 
+// If the map allows fewer than five potions or three items, the rest are forbidden ones.
 VA(0x00436940, 0x6f4)
 void t_adv_blacksmith::create_items_list()
 {

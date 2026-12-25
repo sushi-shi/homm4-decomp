@@ -817,7 +817,7 @@ void t_spellbook_window::add_artifacts(t_spell_tester const& tester)
 
 	while (i--)
 		if (m_creature->get_backpack_slot(i).is_potion())
-			add_artifact(m_creature->get_backpack_slot(i), t_artifact_slot(-1), i, tester);
+			add_artifact(m_creature->get_backpack_slot(i), k_artifact_slot_none, i, tester);
 }
 
 VA(0x0086df70, 0x6d)
@@ -1102,7 +1102,7 @@ t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point point, t_abs
                                                      t_window* parent, t_spellbook_window* spellbook,
                                                      t_cached_grail_data_source const& grail_data,
                                                      t_window* name_background, t_text_window* name)
-	: t_window(t_screen_rect(point, t_screen_point(0, 0)), k_invisible, parent), m_grail_data(grail_data)
+	: t_window(t_screen_rect(point.x, point.y, point.x, point.y), k_invisible, parent), m_grail_data(grail_data)
 {
 	t_screen_rect rect;
 	t_screen_rect icon_rect;

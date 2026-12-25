@@ -14,9 +14,9 @@ include/game/abstract_bitmap.h	20	0
 src/game/abstract_adv_actor.cpp	48	1	
 include/game/abstract_adv_object_visitor.h	1	0	
 include/game/abstract_adventure_tile.h	3	0	
-include/game/abstract_combat_ai_action.h	5	0	
-src/game/abstract_combat_ai_spell_action.cpp	4	0	
-include/game/abstract_combat_ai_spell_action.h	6	0	
+include/game/abstract_combat_ai_action.h	5	0	read twice
+src/game/abstract_combat_ai_spell_action.cpp	4	0	read twice
+include/game/abstract_combat_ai_spell_action.h	6	0	read twice
 src/game/abstract_combat_object.cpp	37	0	
 include/game/abstract_combat_object.h	18	0	
 include/game/abstract_creature.h	3	0	
@@ -85,7 +85,7 @@ src/game/adv_mages_chest.cpp	12	0
 include/game/adv_mages_chest.h	3	0	
 src/game/adv_magi_eye.cpp	1	0	
 include/game/adv_magi_eye.h	1	0	
-src/game/adv_magic_gem.cpp	6	0	
+src/game/adv_magic_gem.cpp	6	1	
 include/game/adv_magic_gem.h	0	0	
 src/game/adv_mana_vortex.cpp	6	0	
 include/game/adv_mana_vortex.h	0	0	
@@ -116,6 +116,8 @@ src/game/adv_actor_model_cache.cpp	15	0
 include/game/adv_actor_model_cache.h	0	0	
 include/game/adventure_ai.h	4	0	
 src/game/adventure_ai.cpp	162	14	do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
+include/game/adventure_ai.h	4	0	read twice
+src/game/adventure_ai.cpp	162	13	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
 src/game/adv_object_model.cpp	33	4	the two functions for the flags of the footprint stand in front of their callers, as the executable has them; the versions have names
 include/game/adv_object_model.h	11	0	
 src/game/adv_object_model_cache.cpp	2	0	
@@ -163,8 +165,8 @@ src/game/adv_whirlpool.cpp	5	0
 include/game/adv_whirlpool.h	0	0	
 src/game/adv_windmill.cpp	15	0	
 include/game/adv_windmill.h	0	0	
-src/game/adventure_enemy_marker.cpp	17	0	
-include/game/adventure_enemy_marker.h	16	0	
+src/game/adventure_enemy_marker.cpp	17	0	read twice
+include/game/adventure_enemy_marker.h	16	0	read twice
 src/game/adv_blacksmith.cpp	21	0	the test for "allowed" looks up the item instead of the weapon; the conservatory can divide by 0
 include/game/adv_blacksmith.h	2	0	
 src/game/adv_abandoned_mine.cpp	33	0	"no heroes" also for computer players; timed events never run without an owner
@@ -242,7 +244,13 @@ include/game/adventure_treasure_map.h	0	0	-
 src/game/adventure_treasure_map.cpp	8	0	-
 include/game/ai_army_builder.h	0	0	-
 include/game/ai_army_data_cache.h	16	0	three members that nothing in Complete reads
+include/game/ai_army_builder.h	0	0	read twice
+include/game/ai_army_data_cache.h	16	0	read twice; three members that nothing in Complete reads
+include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads
+src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses
 include/game/ai_importance.h	0	0	-
+include/game/ai_town_data_cache.h	6	0	read twice
+src/game/ai_town_data_cache.cpp	2	0	read twice
 include/game/alignment_relationship.h	0	0	-
 src/game/alignment_relationship.cpp	1	0	-
 include/game/angle.h	1	0	-
@@ -265,8 +273,8 @@ include/game/army_mover.h	0	0	a member that nothing sets and nothing names
 src/game/army_mover.cpp	38	1	which bool the second assert of finish_path tests; enter_new_square had the sound of the steps written out in 2002
 include/game/artifact.h	15	0	-
 src/game/artifact.cpp	7	0	-
-include/game/artifact_ai_importance_map.h	0	0	-
-src/game/artifact_ai_importance_map.cpp	2	0	-
+include/game/artifact_ai_importance_map.h	0	0	read twice
+src/game/artifact_ai_importance_map.cpp	2	0	read twice
 include/game/artifact_cost.h	0	0	-
 src/game/artifact_cost.cpp	4	0	-
 include/game/artifact_effect.h	5	0	read twice
@@ -458,22 +466,22 @@ include/game/combat_actor_model_cache.h	0	0	-
 src/game/combat_actor_model_cache.cpp	25	0	-
 include/game/combat_actor_model_definition.h	7	0	-
 src/game/combat_actor_model_definition.cpp	3	0	-
-include/game/combat_ai.h	2	0	-
-src/game/combat_ai.cpp	23	0	read only, somebody else held it; layout: the namespace is not indented
-include/game/combat_ai_defend_action.h	1	0	-
-src/game/combat_ai_defend_action.cpp	2	0	-
-include/game/combat_ai_melee_action.h	3	0	-
-src/game/combat_ai_melee_action.cpp	26	0	new Retail bug: the angle to a target that cannot be reached is always 0 (constructor)
-include/game/combat_ai_move_action.h	1	0	-
-src/game/combat_ai_move_action.cpp	8	0	-
-include/game/combat_ai_ranged_area_action.h	1	0	-
-src/game/combat_ai_ranged_area_action.cpp	2	0	-
-include/game/combat_ai_ranged_single_action.h	1	0	-
-src/game/combat_ai_ranged_single_action.cpp	4	0	-
-include/game/combat_ai_spell_single_action.h	1	0	-
-src/game/combat_ai_spell_single_action.cpp	2	0	-
-include/game/combat_ai_wait_action.h	1	0	-
-src/game/combat_ai_wait_action.cpp	2	0	-
+include/game/combat_ai.h	2	0	read twice
+src/game/combat_ai.cpp	23	0	read twice; read only, somebody else held it; layout: the namespace is not indented
+include/game/combat_ai_defend_action.h	1	0	read twice
+src/game/combat_ai_defend_action.cpp	2	0	read twice
+include/game/combat_ai_melee_action.h	3	0	read twice
+src/game/combat_ai_melee_action.cpp	26	0	read twice; new Retail bug: the angle to a target that cannot be reached is always 0 (constructor)
+include/game/combat_ai_move_action.h	1	0	read twice
+src/game/combat_ai_move_action.cpp	8	0	read twice
+include/game/combat_ai_ranged_area_action.h	1	0	read twice
+src/game/combat_ai_ranged_area_action.cpp	2	0	read twice
+include/game/combat_ai_ranged_single_action.h	1	0	read twice
+src/game/combat_ai_ranged_single_action.cpp	4	0	read twice
+include/game/combat_ai_spell_single_action.h	1	0	read twice
+src/game/combat_ai_spell_single_action.cpp	2	0	read twice
+include/game/combat_ai_wait_action.h	1	0	read twice
+src/game/combat_ai_wait_action.cpp	2	0	read twice
 include/game/combat_castle.h	2	0	-
 src/game/combat_castle.cpp	2	0	-
 include/game/combat_context.h	9	0	-
@@ -1060,7 +1068,7 @@ include/game/scenario_cut_scene_id.h	0	0	-
 include/game/scenario_cut_scene_info.h	4	0	-
 include/game/scenario_info_window.h	0	0	-
 include/game/school_of_magic.h	0	0	-
-include/game/score_computer.h	0	0	-
+include/game/score_computer.h	0	0	read twice
 include/game/screen_point.h	20	0	-
 include/game/screen_rect.h	27	0	-
 include/game/screen_resolution.h	0	0	-
@@ -1246,6 +1254,8 @@ src/game/school_of_magic.cpp	16	0	read twice
 src/game/score_computer.cpp	6	0	-
 include/game/map_renderer.h	4	0	-
 src/game/map_renderer.cpp	230	0	draw_tile_passability: an assertion of 2002 that costs another function; two lines chosen against the debug build
+src/game/school_of_magic.cpp	16	0	-
+src/game/score_computer.cpp	6	0	read twice
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-
@@ -1258,6 +1268,8 @@ include/game/sequence_loader.h	0	0	-
 src/game/sequence_loader.cpp	4	0	-
 include/game/simulated_combat.h	17	0	read twice
 src/game/simulated_combat.cpp	49	3	record_results: the debug build has two calls more that are not explained; read twice
+include/game/simulated_combat.h	17	0	read twice
+src/game/simulated_combat.cpp	49	3	read twice; record_results: the debug build has two calls more that are not explained
 include/game/seminary_window.h	0	0	-
 src/game/seminary_window.cpp	16	0	read twice
 include/game/shared_array.h	13	0	-
@@ -1294,6 +1306,7 @@ include/game/sorted_clip_list.h	0	0	-
 src/game/sorted_clip_list.cpp	30	0	read twice
 include/game/sound.h	6	0	-
 src/game/sound.cpp	45	0	create_buffer, play and update: a few bytes or a call of the debug build are not explained; read twice
+src/game/sound.cpp	45	1	create_buffer, play and update: a few bytes or a call of the debug build are not explained
 include/game/sound_cache.h	1	0	-
 src/game/sound_cache.cpp	18	0	-
 include/game/sound_configurations.h	0	0	-
@@ -1301,8 +1314,8 @@ src/game/sound_configurations.cpp	4	0	-
 include/game/spell.h	0	0	-
 include/game/spell_actor_animation.h	0	0	-
 src/game/spell_actor_animation.cpp	2	0	-
-include/game/spell_ai_importance_map.h	0	0	-
-src/game/spell_ai_importance_map.cpp	2	0	-
+include/game/spell_ai_importance_map.h	0	0	read twice
+src/game/spell_ai_importance_map.cpp	2	0	read twice
 include/game/spell_artifact_cost.h	0	0	-
 src/game/spell_artifact_cost.cpp	3	0	-
 src/game/spell_displacement.cpp	12	2	get_cursor: one call without arguments of the new window in 2002 is not known

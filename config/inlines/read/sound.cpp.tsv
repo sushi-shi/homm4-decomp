@@ -4,18 +4,23 @@ name	hash	note
 -::t_sound_player::create_buffer()	b707b1a2694b	compiled without m_state and with create_events(m_buffer_size) behind the assert: 21 of 22 distances equal. Left: 5 bytes between get_bits_per_sample and the call of create_buffer, where the numbers of the format are computed (other orders of the factors give 90 to 103 bytes for 97)
 -::t_sound_player::fade_out(bool)	6f86fd7da0ad	equal to 2002, or differs in one register
 -::t_sound_player::fill_buffer(int, int)	f9bae7ea0228	equal to 2002 with an assertion in front of the second m_stream->read, put in; its words are ours: two values compared, one of them a member
+-::t_sound_player::fill_first_half()	e21e775ad183	compiled with if (!verify_fill_first_half()) return; at the beginning and without the second question m_is_finished, which is Complete's; the test for the last position is in 2002 too: equal, 9 calls
+-::t_sound_player::fill_second_half()	1f4d312b37c8	compiled with if (!verify_fill_second_half()) return; at the beginning and without the second question m_is_finished, which is Complete's; the test for the last position is in 2002 too: equal, 9 calls
 -::t_sound_player::get_balance() const	fbf0451f9b2b	equal to 2002, or differs in one register
 -::t_sound_player::get_type() const	a4c18f7d6601	equal to 2002, or differs in one register
 -::t_sound_player::get_volume() const	9b0205f34b5a	compiled with another body that has the length of 2002: 0 when nothing plays, then DirectSound is asked for the volume, and one of two constants is the result, depending on a comparison with a large constant: equal. Which constants is not known; the game keeps the volume itself
 -::t_sound_player::is_fading_out() const	049b17760ce1	equal to 2002, or differs in one register
 -::t_sound_player::on_stop()	1c8e4c33c2d0	equal to 2002, or differs in one register
+-::t_sound_player::play(int, bool, bool)	ebd55c31c8f4	compiled with one call more behind create_buffer, of a member function without argument if a member near the start of the class is not 0 (the events, as m_notify): equal, 18 calls
 -::t_sound_player::set_balance(int)	c576bed8a427	equal to 2002, or differs in one register
 -::t_sound_player::set_volume(int, bool)	2f9b71d48a7e	equal to 2002, or differs in one register
 -::t_sound_player::stop(bool)	a3a6d150d2c4	equal to 2002, or differs in one register
 -::t_sound_player::t_sound_player(const t_sound &)	e084ab33020d	equal to 2002, or differs in one register
+-::t_sound_player::update()	f170a6e33f88	compiled without the switch over the two halves and without the question whether the sound still plays, with an unsigned long local set to 0 and one call through a pointer in front of m_sync_list.on_idle(): 14 calls as in 2002, but 7 bytes less in front of SetVolume and 3 more behind it; what the local and the call are is not known
 -::t_sound_player::~t_sound_player()	dd9d89d7e99f	equal to 2002, or differs in one register
 -::t_sound_thread::run()	db97583b428b	equal to 2002, or differs in one register
 -::t_sync_list::clear()	ce1ed405e115	equal to 2002, or differs in one register
+-::t_sync_list::on_idle()	98c4a05cf335	the answer of WaitForSingleObject stands in an unsigned long local, as in 2002: equal, 7 calls, and update() stays exact (with an int local it does not); before: compiled with the answer of WaitForSingleObject in an int local: equal, 7 calls; update() proves that the game has not
 -::t_sync_list::~t_sync_list()	c7dd13f26c1c	equal to 2002, or differs in one register
 get_direct_sound()	c446b2a08548	equal to 2002, or differs in one register
 get_directsound_wrapper()	2ecbf9aa0a19	equal to 2002, or differs in one register
@@ -40,8 +45,3 @@ t_playing_sound::t_playing_sound(const t_sound &)	fe5132099ab8	equal to 2002, or
 t_sound::play(int, bool, bool) const	80d6f85efcfe	equal to 2002, or differs in one register
 t_sound_header::read(std::streambuf &)	25402bee083a	equal to 2002, or differs in one register
 t_sound_header::t_sound_header()	2287c80f7917	equal to 2002, or differs in one register
--::t_sound_player::fill_first_half()	e21e775ad183	compiled with if (!verify_fill_first_half()) return; at the beginning and without the second question m_is_finished, which is Complete's; the test for the last position is in 2002 too: equal, 9 calls
--::t_sound_player::fill_second_half()	1f4d312b37c8	compiled with if (!verify_fill_second_half()) return; at the beginning and without the second question m_is_finished, which is Complete's; the test for the last position is in 2002 too: equal, 9 calls
--::t_sound_player::play(int, bool, bool)	ebd55c31c8f4	compiled with one call more behind create_buffer, of a member function without argument if a member near the start of the class is not 0 (the events, as m_notify): equal, 18 calls
--::t_sound_player::update()	f170a6e33f88	compiled without the switch over the two halves and without the question whether the sound still plays, with an unsigned long local set to 0 and one call through a pointer in front of m_sync_list.on_idle(): 14 calls as in 2002, but 7 bytes less in front of SetVolume and 3 more behind it; what the local and the call are is not known
--::t_sync_list::on_idle()	b64c659db32d	compiled with the answer of WaitForSingleObject in an int local: equal, 7 calls; update() proves that the game has not

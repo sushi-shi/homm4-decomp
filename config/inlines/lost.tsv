@@ -37,7 +37,7 @@ ai_combat_data_cache	t_area_effect_point::get_range_factor() const	open	2002 com
 ai_value	t_artifact_prop::t_income::get_bonus() const	replaced	the game passes the funds of the player to get_valued_funds in visit_income (Retail bug)
 army	t_hero::is_male() const	replaced	the text of 2002 that called it is gone in Complete
 army	t_hero::uses_spellcaster_model() const	replaced	the text of 2002 that called it is gone in Complete
-battlefield	t_combat_context::get_garrison() const	replaced	the constructor of 2002 asked for the garrison; Complete asks the army of the defender for the level of its castle
+battlefield	t_combat_context::get_garrison() const	replaced	probably in the constructor (0x8cd in 2002, other calls after get_attacker); Complete asks the army of the defender for the level of its castle
 battlefield_preset_map	t_bitmap_layer::get_alpha_depth() const	replaced	the text of 2002 that called it is gone in Complete
 battlefield_preset_map	t_bitmap_layer::get_alpha_mask() const	replaced	the text of 2002 that called it is gone in Complete
 battlefield_preset_map	t_bitmap_layer::get_row(int) const	replaced	the text of 2002 that called it is gone in Complete

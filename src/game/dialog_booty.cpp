@@ -370,8 +370,8 @@ bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& 
 	return true;
 }
 
-// Retail bug: a hero who governs a town by Nobility is no longer its governor after this. The number
-// of the town is read, but nobody looks for the town, and so the answer goes back without it.
+// Retail bug: a hero who governs a town by Nobility is no longer its governor after this. The
+// number of the town is read, but nobody looks for the town, so the answer goes back without it.
 //
 // Evidence: only t_hero::read_postplacement (0x00732aa0) makes the town out of its number.
 VA(0x00676a30, 0x44b)

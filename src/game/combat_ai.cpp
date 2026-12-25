@@ -715,8 +715,8 @@ bool ai_check_retreat(t_battlefield& battlefield)
 
 	if (!player->is_computer())
 	{
-		// Retail bug: once the other player has left the game, is_local() is true for that side too.
-		// The one who stayed is asked whether the enemy shall retreat, and "yes" lets it go.
+		// Retail bug: once the other player has left the game, is_local() is true for that side
+		// too. The one who stayed is asked whether the enemy shall retreat, and "yes" lets it go.
 		if (window->is_local(defender))
 		{
 			bool result = suggest_retreat(battlefield, defender);

@@ -194,6 +194,12 @@ def whole(images: Images) -> None:
           f"{sum(names == tables_[1].get(dll) for dll, names in tables_[0].items())} of {len(tables_[0])}"
           + "".join(f"; only {side}: {' '.join(sorted({name for _, name in set(a) - set(b)}))}"
                     for side, a, b in (("there", *lists), ("here", *reversed(lists))) if set(a) - set(b)))
+    loaded = [[name for _, name in image.loaded_imports()] for image in (theirs, ours)]
+    common = set(loaded[0]) & set(loaded[1])
+    shared = [[name for name in names if name in common] for names in loaded]
+    if first := next((at for at, pair in enumerate(zip(*shared)) if pair[0] != pair[1]), None):
+        print(f"[link-diff] imports in the order of loading: behind {shared[0][first - 1]} follows {shared[0][first]} there, "
+              f"{shared[1][first]} here")
     rich = [{(product, build): count for product, build, count in image.rich()} for image in (theirs, ours)]
     print("[link-diff] objects by compiler: " + (", ".join(
         f"{product}/{build} {rich[0].get((product, build), 0)} there {rich[1].get((product, build), 0)} here"

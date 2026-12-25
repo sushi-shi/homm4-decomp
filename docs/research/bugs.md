@@ -336,6 +336,8 @@ All of it is read in the code; the tables agree with it.
 
 ## The map
 
+What each place gives, to whom and how often is on [a page of its own](places.md).
+
 - **The X in the dialog of a One-Way Portal can send the army through it all the same.** The dialog shows three exits. If you
   move the bar down and then close it with the X or Escape, the army stands at the exit in front of the first one shown. It takes a
   portal with four exits or more. Five maps have one: "Shadows in the Forest", "There's Gold in Them Thar Hills!", "Last Man
@@ -355,6 +357,19 @@ All of it is read in the code; the tables agree with it.
 - **After loading nobody remembers which dwellings they have seen.** A right click on one that you have visited tells how many
   creatures wait there: "You can recruit 23 halflings here." Save, load, right click again without a hero near it: "Halflings can be
   recruited from here." Your own dwellings are not forgotten. (seen, `0x0043CD50`)
+- **A tavern on the map often has the next hero already in the morning.** The text says that it "generally takes another seven days",
+  but the week begins when a hero comes, and not when you hire. Go to a tavern in the second week or later, hire, wait one night and
+  hire again. In a town the week begins with the hiring. The maps of the game have 50 such taverns, on 33 maps. (read, `0x00470DF0`)
+- **The lodges show 2 points of movement and give none on that day.** The Brimstone Lodge, the Winter Lodge, the Desert Hut, the
+  Barbarian's Camp and the Wet Log Inn note their gift for the ground first, and then the game takes the army for one that has been
+  there today. The points come with the next six mornings. Look at the movement before and after. (read, `0x00448EA0`, `0x00641FC0`)
+- **"(no benefit)" at the Stables is not true on another day.** Who comes back has the full 7 days again, 28 at a Rally Flag. Only the
+  points of the day are not given twice, though the dialog shows them. (read, `0x00448950`, `0x00641FC0`)
+- **The Cartographer says that you climbed on it**: "Your legs feel like rubber after climbing all the way to the top of this
+  Cartographer, but look at that view!" It is the text of the towers. Its own is in the game, and nothing shows it. (read,
+  `0x008425E0`)
+- **A Sea Sanctuary does not say what it costs**: 200 gold a day, as on land, where the text tells it. (read, `0x0080B120`)
+- **The Trading Post shows its name where the marketplace explains how to trade.** (read, `0x00474110`)
 - **Wrong sounds.** The dialog of a Sign plays the sound of a shipyard, that of a Shipyard or Ferry the one of a shrine, and that of a
   Shrine the one of a sign. (read, `0x0046DB80`, `0x005022A0`)
 - **Half of the mines fall silent.** Of the gold mines, for example, those that look to the same side as the first one you come near
@@ -450,8 +465,10 @@ How they think, what they count and what they forget is told on [a page of its o
   gives the computer 1 to 1.5, by the difficulty. So on the hardest level the army hits 1.8 times as hard as they expect, and
   banks lie untouched beside strong armies. For dwellings, garrisons and abandoned mines they have it right. (read, `0x0064B7E0`,
   `0x0064B9B0`, `0x00479000`)
-- **The Brimstone Lodge, the Winter Lodge, the Desert Hut, the Barbarian's Camp and the Wet Log Inn** give their armies no
-  movement for the day, as they do yours. (read, `0x00448EA0`)
+- **The Brimstone Lodge, the Winter Lodge, the Desert Hut, the Barbarian's Camp and the Wet Log Inn** give their armies only the way
+  over bad ground. Yours get 2 points of movement on each of the next six days, too. (read, `0x00448EA0`)
+- **They take a Witch's Hut for a Beastmaster's Hut** until they know its skill, and count what skills of might are worth to their
+  army. (read, `0x0058C270`)
 - **The Veteran's Guild and the Library are worth nothing to them, and their heroes learn nothing there.** The game asks what the
   Basic level of a skill would be worth, which the hero has already. That is 0 and less than the price, and the value for every
   hero becomes a division of 0 by 0. (read, `0x0051A420`)

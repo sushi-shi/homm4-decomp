@@ -50,7 +50,6 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 	t_window*                    background_window = new t_bitmap_layer_window(background, t_screen_point(0, 0), this);
 	m_bitmaps = k_bitmaps.get();
 
-
 	t_bitmap_layer const*    layer = bitmaps->find("title");
 	t_screen_rect            text_rect = layer->get_rect();
 	std::string              text;

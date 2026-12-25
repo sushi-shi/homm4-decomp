@@ -6676,7 +6676,6 @@ void t_battlefield::sanctuary_ended(bool defender)
 	}
 }
 
-
 VA(0x0057c020, 0x43)
 bool t_battlefield::is_sanctuary_blocked(bool defender) const
 {

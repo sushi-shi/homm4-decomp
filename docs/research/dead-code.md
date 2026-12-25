@@ -50,6 +50,8 @@ developers.
 - **Fountains and springs.** Whether the text says that nobody got anything depends on the last hero of the army alone.
   The Fountain of Strength, the Fountain of Vigor and the Pool of Power promise 20% more damage or hit points; their
   spells give 25%. `0x00441950`
+- **Logbook of the Master Sailor.** The text promises 25% more movement at sea, the hero gets 50%, as with the Sextant.
+  `0x00661B50`
 - **Creature banks.** If a bank would give more artifacts than fit, the surplus is taken away and should come back as
   others. It never does. `0x00649F20`
 - **The announcement of a week** that brings gold can name the wrong thing, such as "1000 wood" for 1000 gold.
@@ -123,8 +125,6 @@ The computer player rates everything in gold, and some of the sums are wrong.
 - It does not count what Nobility adds to the growth of its creatures. `0x007E2EE0`
 - A shrine that it has seen has no value for it, though a hero may still learn the spell there. `0x0046CC50` The first
   sphinx of a hero is worth nothing either. `0x0046E4A0`
-- The Compass and the Logbook of the Master Sailor help only at sea, but it rates them by how much of the map is land.
-  `0x0051C550`
 - It walks to every artifact, but it does not put on most shields and light armor. It rates them with a division of whole
   numbers, and all with less than 200 percent come out as nothing: Shield, Dwarven, Steadfast, Lion's and Adamantine Shield,
   Leather, Chain Mail, Plate Mail, Elven Chain Mail, Ring of Protection. They go into a backpack. `0x0051C270` The same
@@ -133,7 +133,8 @@ The computer player rates everything in gold, and some of the sums are wrong.
   room. `0x007FB560`
 - It never exchanges an artifact for a better one that it finds. The hero keeps the old one, and the better one lies in the
   backpack, twice. If a second hero of the army has room for the old one, both wear it afterwards. `0x0051DBF0`
-- The Sextant and the Logbook help at sea, but it rates them by how much land the map has. `0x0051C550`
+- The Sextant and the Logbook of the Master Sailor help only at sea, but it rates them by how much land the map has.
+  `0x0051C550`
 - In combat it always does what it rates best. A random part of up to 15 percent should make it less predictable, but a
   test for "no value yet" takes every value for none, and the part is always 0. `0x005DFBC0` This is read in the code, not
   seen in the running game.

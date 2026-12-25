@@ -375,6 +375,48 @@ namespace map_renderer_details
 		return m_map_renderers.size();
 	}
 
+	// How far the ground reaches into the lower margin at the given place, between
+	// two points of the border.
+	int t_internal_map_data::get_bottom_margin_height(int level, int x) const
+	{
+		assert(level >= 0 && level < m_adventure_map.get_num_levels());
+		assert(x >= 0 && x < m_adventure_map.get_size() * (k_adventure_tile_width / 2));
+
+		int                                            column = x / (k_adventure_tile_width / 2);
+		int                                            offset = x % (k_adventure_tile_width / 2);
+		std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
+		int                                            left_height = point_heights[column].bottom;
+		int                                            right_height = point_heights[column + 1].bottom;
+		int                                            result = 0;
+
+		if (left_height >= right_height)
+			result = (right_height - left_height) * offset / (k_adventure_tile_width / 2) + left_height;
+		else
+			result = (left_height - right_height) * (k_adventure_tile_width / 2 - 1 - offset) / (k_adventure_tile_width / 2)
+			         + right_height;
+		return result;
+	}
+
+	int t_internal_map_data::get_top_margin_height(int level, int x) const
+	{
+		assert(level >= 0 && level < m_adventure_map.get_num_levels());
+		assert(x >= 0 && x < m_adventure_map.get_size() * (k_adventure_tile_width / 2));
+
+		int                                            column = x / (k_adventure_tile_width / 2);
+		int                                            offset = x % (k_adventure_tile_width / 2);
+		std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
+		int                                            left_height = point_heights[column].top;
+		int                                            right_height = point_heights[column + 1].top;
+		int                                            result = 0;
+
+		if (left_height <= right_height)
+			result = (right_height - left_height) * offset / (k_adventure_tile_width / 2) + left_height;
+		else
+			result = (left_height - right_height) * (k_adventure_tile_width / 2 - 1 - offset) / (k_adventure_tile_width / 2)
+			         + right_height;
+		return result;
+	}
+
 	int t_internal_map_data::remove_map_renderer(t_map_renderer* map_renderer)
 	{
 		assert(map_renderer != 0);
@@ -3209,16 +3251,16 @@ t_screen_point t_map_renderer::t_impl::get_adv_object_screen_point(int object_id
 	return point;
 }
 
-unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id) const
+unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id, t_abstract_adv_object const& object) const
 {
-	if (m_animating_object_ids.find(object_id) == m_animating_object_ids.end())
+	if (!object.animates() || m_animating_object_ids.find(object_id) == m_animating_object_ids.end())
 		return 0;
 	return m_last_update_time;
 }
 
-unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id, t_abstract_adv_object const& object) const
+unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id) const
 {
-	if (!object.animates() || m_animating_object_ids.find(object_id) == m_animating_object_ids.end())
+	if (m_animating_object_ids.find(object_id) == m_animating_object_ids.end())
 		return 0;
 	return m_last_update_time;
 }
@@ -4064,48 +4106,6 @@ void t_internal_map_data::refresh()
 
 	for (iterator = m_map_renderers.begin(); iterator != m_map_renderers.end(); ++iterator)
 		(*iterator)->refresh();
-}
-
-// How far the ground reaches into the lower margin at the given place, between
-// two points of the border.
-int t_internal_map_data::get_bottom_margin_height(int level, int x) const
-{
-	assert(level >= 0 && level < m_adventure_map.get_num_levels());
-	assert(x >= 0 && x < m_adventure_map.get_size() * (k_adventure_tile_width / 2));
-
-	int                                            column = x / (k_adventure_tile_width / 2);
-	int                                            offset = x % (k_adventure_tile_width / 2);
-	std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
-	int                                            left_height = point_heights[column].bottom;
-	int                                            right_height = point_heights[column + 1].bottom;
-	int                                            result = 0;
-
-	if (left_height >= right_height)
-		result = (right_height - left_height) * offset / (k_adventure_tile_width / 2) + left_height;
-	else
-		result = (left_height - right_height) * (k_adventure_tile_width / 2 - 1 - offset) / (k_adventure_tile_width / 2)
-		         + right_height;
-	return result;
-}
-
-int t_internal_map_data::get_top_margin_height(int level, int x) const
-{
-	assert(level >= 0 && level < m_adventure_map.get_num_levels());
-	assert(x >= 0 && x < m_adventure_map.get_size() * (k_adventure_tile_width / 2));
-
-	int                                            column = x / (k_adventure_tile_width / 2);
-	int                                            offset = x % (k_adventure_tile_width / 2);
-	std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
-	int                                            left_height = point_heights[column].top;
-	int                                            right_height = point_heights[column + 1].top;
-	int                                            result = 0;
-
-	if (left_height <= right_height)
-		result = (right_height - left_height) * offset / (k_adventure_tile_width / 2) + left_height;
-	else
-		result = (left_height - right_height) * (k_adventure_tile_width / 2 - 1 - offset) / (k_adventure_tile_width / 2)
-		         + right_height;
-	return result;
 }
 
 VA(0x00783c60, 0x1eb)

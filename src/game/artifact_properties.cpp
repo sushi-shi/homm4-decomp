@@ -287,7 +287,7 @@ std::string get_name(t_artifact_type artifact, bool with_article)
 	return get_properties(artifact).name;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 std::string get_artifact_type_name(t_artifact_type artifact)
 {
 	assert(!is_cut(artifact));

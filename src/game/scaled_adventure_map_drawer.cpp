@@ -176,12 +176,14 @@ void t_scaled_adventure_map_drawer::operator()(t_scale scale, t_screen_rect cons
 	impl.map_renderer.move_view(t_screen_point(0, 0), t_screen_point(0, 0));
 }
 
+// Dead in retail (never called).
 int get_factor(t_scaled_adventure_map_drawer::t_scale scale)
 {
 	assert(scale >= 0 && scale < t_scaled_adventure_map_drawer::k_scale_count);
 	return k_scale_info[scale].factor;
 }
 
+// Dead in retail (never called).
 int get_shift(t_scaled_adventure_map_drawer::t_scale scale)
 {
 	assert(scale >= 0 && scale < t_scaled_adventure_map_drawer::k_scale_count);

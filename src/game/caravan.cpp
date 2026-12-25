@@ -75,7 +75,7 @@ bool t_caravan::add_caravan_to_army(t_creature_array& army)
 }
 
 VA(0x005b7e80, 0x5)
-unsigned short __stdcall t_caravan::get_caravan_version()
+unsigned short t_caravan::get_caravan_version()
 {
 	return k_caravan_version;
 }

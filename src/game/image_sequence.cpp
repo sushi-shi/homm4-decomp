@@ -212,7 +212,7 @@ t_image_sequence_base_base::~t_image_sequence_base_base()
 {
 }
 
-// Dead in retail (never called), like the five functions below. They change a sequence, which only an editor of images does.
+// Dead in retail (never called): only an editor of images changes a sequence.
 //
 // Evidence: delete_layer(), which only these need, is still in the table of virtual functions. The size and the calls of the six
 // are those of the debug build of October 2002.
@@ -231,6 +231,7 @@ void t_image_sequence_base_base::delete_frame(int frame_num)
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::delete_shadow(int frame_num)
 {
 	int last;
@@ -246,6 +247,7 @@ void t_image_sequence_base_base::delete_shadow(int frame_num)
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::duplicate_frame(int frame_num)
 {
 	int i;
@@ -258,6 +260,7 @@ void t_image_sequence_base_base::duplicate_frame(int frame_num)
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::duplicate_shadow(int frame_num)
 {
 	int i;
@@ -270,6 +273,7 @@ void t_image_sequence_base_base::duplicate_shadow(int frame_num)
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::move_frame(int from, int to)
 {
 	int           i;
@@ -295,6 +299,7 @@ void t_image_sequence_base_base::move_frame(int from, int to)
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::move_shadow(int from, int to)
 {
 	int           i;

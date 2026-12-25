@@ -147,13 +147,15 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	t_map_point_2d                              size;
 	t_map_point_2d                              offset;
 	t_obelisk_color                             color = static_cast<t_obelisk_color>(get_major_subtype());
-	std::vector<t_level_map_point_2d>           centers;
+	std::vector<t_level_map_point_2d>           search_locations;
 	std::vector<t_level_map_point_2d>           candidates;
 	std::vector<t_stationary_adventure_object*> decorations;
-	std::vector<t_level_map_point_2d>           decoration_positions;
+	std::vector<t_level_map_point_2d>           object_positions;
 	std::vector<int>                            radii;
 	std::list<t_obelisk_marker>                 markers = map->get_obelisk_marker_list(color);
 	int                                         i;
+	int                                         extent;
+	t_direction                                 direction;
 	int                                         radius;
 
 	if (markers.size() != 0)
@@ -163,7 +165,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 		while (marker != markers.end())
 		{
 			center = marker->get_location();
-			centers.push_back(center);
+			search_locations.push_back(center);
 			radius = marker->get_radius();
 			radii.push_back(radius);
 			marker++;
@@ -174,12 +176,12 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	{
 		size = get_footprint().get_size();
 		center = map->get_object_pos(m_map_id);
-		centers.push_back(center);
+		search_locations.push_back(center);
 		radii.push_back(k_default_radius);
 	}
-	for (i = 0; i < centers.size(); i++)
+	for (i = 0; i < search_locations.size(); i++)
 	{
-		int extent = (radii[i] + 0.5) * 0.5;
+		extent = (radii[i] + 0.5) * 0.5;
 
 		for (offset.row = -extent; offset.row < size.row + extent; offset.row++)
 		{
@@ -187,20 +189,20 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 			{
 				// Retail bug: the direction is not used, so every cell that fits is
 				// entered eight times.
-				for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
+				for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 				{
-					point = centers[i] + offset;
+					point = search_locations[i] + offset;
 					if (!map->is_valid(point))
 						continue;
 					if (!map->is_land(point))
 						continue;
 
-					t_map_point_2d difference = point - centers[i];
+					t_map_point_2d difference = point - search_locations[i];
 
 					if (distance(difference) > radii[i])
 						continue;
 
-					t_adventure_tile& tile = map->get_adv_tile(t_level_map_point_2d(point, centers[i].level));
+					t_adventure_tile& tile = map->get_adv_tile(t_level_map_point_2d(point, search_locations[i].level));
 					t_terrain_type    terrain = tile.get_terrain();
 
 					if (terrain == k_terrain_volcanic || terrain == k_terrain_lava)
@@ -227,7 +229,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 								t_level_map_point_2d position = map->get_object_pos(id);
 
 								decorations.push_back(object);
-								decoration_positions.push_back(position);
+								object_positions.push_back(position);
 								found = true;
 								break;
 							}
@@ -246,15 +248,15 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 			int index = random(decorations.size());
 
 			decorations[index]->destroy();
-			candidates.push_back(decoration_positions[index]);
+			candidates.push_back(object_positions[index]);
 		}
 		else
 			candidates.push_back(army->get_position());
 	}
 
-	int index = random(candidates.size());
+	int chosen_index = random(candidates.size());
 
-	map->set_obelisk_artifact_position(color, t_level_map_point_2d(candidates[index], candidates[index].level));
+	map->set_obelisk_artifact_position(color, t_level_map_point_2d(candidates[chosen_index], candidates[chosen_index].level));
 }
 
 VA(0x0044a410, 0x20)

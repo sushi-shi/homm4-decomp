@@ -14,6 +14,7 @@
 #include "basic_dialog.h"
 #include "building_traits.h"
 #include "creature.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "get_artifact_damage_modifier.h"
@@ -1584,15 +1585,15 @@ void add_start_creature(t_creature_array& army, t_town_type town, t_town_buildin
 
 	if (traits.has_ability(k_ability_ranged))
 	{
-		slot = choose_slot(army, type, k_ranged_slots, 3);
+		slot = choose_slot(army, type, k_ranged_slots, ELEMENTS_OF(k_ranged_slots));
 		if (slot < 0)
-			slot = choose_slot(army, type, k_melee_slots, 4);
+			slot = choose_slot(army, type, k_melee_slots, ELEMENTS_OF(k_melee_slots));
 	}
 	else
 	{
-		slot = choose_slot(army, type, k_melee_slots, 4);
+		slot = choose_slot(army, type, k_melee_slots, ELEMENTS_OF(k_melee_slots));
 		if (slot < 0)
-			slot = choose_slot(army, type, k_ranged_slots, 3);
+			slot = choose_slot(army, type, k_ranged_slots, ELEMENTS_OF(k_ranged_slots));
 	}
 	if (slot >= 0)
 		army.add(type, count, slot);

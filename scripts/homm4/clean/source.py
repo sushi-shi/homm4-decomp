@@ -21,6 +21,7 @@ from homm4.build import vendor
 from homm4.clean import build_files, comments, exact_lines, guide
 from homm4.core import tsv
 from homm4.core.project import ROOT
+from homm4.match import ledger, link_state, readme
 
 OUT = ROOT / "build/clean"
 PROJECT = Path(__file__).parent / "project"
@@ -98,15 +99,44 @@ def check(name: str, text: str) -> list[str]:
 
 
 def links(tree: dict[str, bytes]) -> list[str]:
-    """The links of the pages that lead nowhere."""
+    """The links of the pages that lead nowhere, also those to a heading."""
+    pages = {name: re.sub(r"^```.*?^```", "", data.decode(), flags=re.S | re.M) for name, data in tree.items()
+             if name.endswith(".md") and not name.startswith("vendor/")}
+    places = {name: {anchor(title) for title in re.findall(r"^#+ (.+)$", text, re.M)} for name, text in pages.items()}
     found = []
-    for name, data in tree.items():
-        if name.endswith(".md") and not name.startswith("vendor/"):
-            for target in re.findall(r"\]\(([^)#\s]+)", re.sub(r"```.*?```", "", data.decode(), flags=re.S)):
-                full = os.path.normpath(os.path.join(os.path.dirname(name), target))
-                if "://" not in target and full not in tree and not any(other.startswith(f"{full}/") for other in tree):
-                    found.append(f"{name}: there is no {target}")
+    for name, text in pages.items():
+        for target, place in re.findall(r"\]\(([^)#\s]*)(?:#([^)\s]+))?\)", text):
+            full = os.path.normpath(os.path.join(os.path.dirname(name), target)) if target else name
+            if "://" in target:
+                continue
+            if full not in tree and not any(other.startswith(f"{full}/") for other in tree):
+                found.append(f"{name}: there is no {target}")
+            elif place and full in places and place not in places[full]:
+                found.append(f"{name}: {full} has no heading #{place}")
     return found
+
+
+def anchor(title: str) -> str:
+    """What GitHub calls a heading in a link."""
+    return re.sub(r"[^\w\- ]", "", re.sub(r"\]\([^)]*\)", "", title).lower()).replace(" ", "-")
+
+
+#: What the pages say as long as it is so -> whether it still is.
+UNFINISHED = {
+    "Nearly every function": lambda: any(not readme.exact(row.cur) for row in ledger.read().values()),
+    "**A few functions**": lambda: any(not readme.exact(row.cur) for row in ledger.read().values()),
+    "is not identical to it yet": lambda: (state := link_state.read()) is None or state.parts[-1].same < state.parts[-1].bytes,
+    "`heroes4.exe` yet": lambda: (state := link_state.read()) is None or state.parts[-1].same < state.parts[-1].bytes,
+}
+
+
+def outdated(tree: dict[str, bytes]) -> list[str]:
+    """Sentences about the state of the work that our own figures refute. The pages have no figures: tools/compare.py measures them."""
+    pages = {name: tree[name].decode() for name in ("README.md", "docs/exact-build.md")}
+    if missing := [words for words in UNFINISHED if not any(words in text for text in pages.values())]:
+        return [f"UNFINISHED in clean/source.py: no page says {words}" for words in missing]
+    return [f"{name}: \"{words}\" is no longer so" for name, text in pages.items() for words, holds in UNFINISHED.items()
+            if words in text and not holds()]
 
 
 def sync(tree: dict[str, bytes]) -> None:
@@ -141,7 +171,7 @@ def generate() -> Count:
     for name, text in guide.pages().items():
         wrong += check(name, text)
         tree[name] = text.encode()
-    if wrong := wrong + links(tree):
+    if wrong := wrong + links(tree) + outdated(tree):
         raise SystemExit("[clean] this does not belong in the source branch:\n  " + "\n  ".join(wrong))
     sync(tree)
     return count

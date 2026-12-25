@@ -10,6 +10,7 @@
 #include "external_string.h"
 #include "replace_keywords.h"
 #include "town.h"
+#include "town_list.h"
 #include "town_list_bitmaps.h"
 #include "va.h"
 

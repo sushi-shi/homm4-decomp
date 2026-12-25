@@ -630,6 +630,14 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
   front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
+- **Turn the places as a control.** A search over 98 groups of variables (a unit's, a function's, a table's), with the plain forms of
+  the key and one free word, found 8 groups that chance would give less than once in a hundred searches. With all places turned by a
+  random amount, so that no true name can fit, six runs found none. Between one in a hundred and one in ten there were 4 groups, and
+  1.5 in a turned run: such a form needs another witness. One of the 8 fell later, when its neighbours narrowed the gap.
+- **The names must stand in order among each other, too.** The gap of each one does not test that. The eight texts of the mana vortex in
+  `town_window` are `k_town_mana_vortex_<key>`, and together with nine others in `k_text_<key>` they stand in one rising row.
+- [`config/reviews/bss-names.tsv`](../../config/reviews/bss-names.tsv) lists the variables that no form explains, with the names that
+  would fit and what was tried.
 - **Try both tables.** The hot keys gave nothing modulo 1,024 and 25 of 26 modulo 256: that a group is in order only in the smaller
   table proves the unnamed namespace, also where our source had `static`.
 

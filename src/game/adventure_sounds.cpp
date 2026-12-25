@@ -11,6 +11,7 @@
 #include "enum_operators.h"
 #include "main_window.h"
 #include "music.h"
+#include "sound.h"
 #include "sound_cache.h"
 #include "sound_configurations.h"
 #include "stationary_adventure_object.h"

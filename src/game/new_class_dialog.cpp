@@ -15,6 +15,7 @@
 #include "music.h"
 #include "network_manager.h"
 #include "replace_keywords.h"
+#include "sound.h"
 #include "sound_configurations.h"
 #include "va.h"
 

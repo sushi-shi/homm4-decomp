@@ -2,7 +2,7 @@
 name	hash	note
 t_deflate_filter::close()	7f5f5b8dab57	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
 t_deflate_filter::overflow(int)	d6d9a59146a4	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
-t_deflate_filter::overflow_compress(int)	6605aa5d97de	+1: another register at the last setp, all else equal; compiled: the 17 calls agree, left one byte, another register
+t_deflate_filter::overflow_compress(int)	6605aa5d97de	tried 25 December: +1, another register at the last setp, all else equal; eight forms of the setp (indexed, turned, with this, unsigned, in braces, two arguments, behind the character, with a comma) give 0 or a wrong length; untried: another form of the loop with deflate in front of it, which decides the registers, or a loop that leaves with break
 t_deflate_filter::overflow_raw(int)	4237a64fae56	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
 t_deflate_filter::put(unsigned long)	7c7c8c966fd2	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided
 t_deflate_filter::sync()	593b3016f459	one call of deflate in the condition of the loops; the constructor is 35 bytes longer in 2002, undecided

@@ -3,6 +3,14 @@
 file	functions	changed	left
 
 # 1: abbreviate_number to adventure_events_visiblity
+src/game/abbreviate_number.cpp	3	0	
+include/game/abbreviate_number.h	0	0	
+src/game/abstract_adv_object.cpp	10	0	
+include/game/abstract_adv_object.h	0	0	
+src/game/abstract_adventure_map.cpp	83	4	stamp_object_image: other_object_pos stands in front of the loop, against the debug build
+include/game/abstract_adventure_map.h	5	0	
+src/game/abstract_bitmap.cpp	6	0	
+include/game/abstract_bitmap.h	20	0	
 
 # 2: adventure_frame to attackable_obstacle
 

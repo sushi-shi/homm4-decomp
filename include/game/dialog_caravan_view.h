@@ -5,20 +5,20 @@
 
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
-#include "bitmap_layer_window.h"
 #include "cached_ptr.h"
-#include "caravan.h"
 #include "counted_ptr.h"
-#include "creature_info_window.h"
-#include "text_window.h"
-#include "town.h"
 #include "window.h"
 
 #include <vector>
 
 class t_adventure_map;
+class t_bitmap_layer_window;
 class t_button;
+class t_caravan;
+class t_creature_info_window;
 class t_scrollbar;
+class t_text_window;
+class t_town;
 
 class t_dialog_caravan_view : public t_window, public t_adventure_frame_listener
 {

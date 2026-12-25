@@ -336,6 +336,8 @@ void t_network_setup::set_map_header(t_map_header const& header)
 	set_panel_handlers();
 }
 
+// Retail bug: nobody asks whether the player has been eliminated in the saved game. Who takes that
+// line can only watch.
 VA(0x006de060, 0x3e8)
 void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 {
@@ -931,6 +933,8 @@ void t_network_setup::kick_player(int index)
 	drop_player(m_player_ids[index]);
 }
 
+// Retail bug: it counts messages and not rows. Long ones take several rows, and the newest can
+// stand below the edge of the window.
 VA(0x006e2da0, 0x15d)
 void t_network_setup::add_chat_line(std::string const& line)
 {

@@ -59,9 +59,9 @@ adventure_frame	t_adventure_map::get_previous_month_creature()	put back	-
 adventure_frame	t_owned_ptr<t_saved_combat>::get() const	replaced	the text of 2002 that called it is gone in Complete
 adventure_map	t_artifact_set::t_artifact_set(bitset<232> const &)	open	the place that had it is not known
 adventure_map	t_carryover_data::get_scenario_score_count() const	put back	-
-adventure_map	t_owned_ptr<t_saved_combat>::t_owned_ptr<t_saved_combat>(t_saved_combat *)	open	the place that had it is not known
-adventure_map	t_owned_ptr<t_saved_combat>::reset(t_saved_combat *)	open	the place that had it is not known
-adventure_map	t_owned_ptr<t_saved_combat>::operator->() const	open	the place that had it is not known
+adventure_map	t_owned_ptr<t_saved_combat>::t_owned_ptr<t_saved_combat>(t_saved_combat *)	replaced	Complete counts m_saved_combat down (clear_saved_combat, 0x4d2160), it is a t_counted_ptr
+adventure_map	t_owned_ptr<t_saved_combat>::reset(t_saved_combat *)	replaced	Complete counts m_saved_combat down (clear_saved_combat, 0x4d2160), it is a t_counted_ptr
+adventure_map	t_owned_ptr<t_saved_combat>::operator->() const	replaced	Complete counts m_saved_combat down (clear_saved_combat, 0x4d2160), it is a t_counted_ptr
 adventure_map	t_owned_ptr<t_shroud_transition_map>::operator*() const	put back	-
 adventure_map	t_basic_isometric_map<t_isometric_vertex_map_base, t_adventure_tile_vertex>::is_valid(t_level_map_point_2d const &) const	put back	-
 adventure_map	t_abstract_function_1<void, t_adventure_event_base *>::t_abstract_function_1<void, t_adventure_event_base *>()	open	the place that had it is not known

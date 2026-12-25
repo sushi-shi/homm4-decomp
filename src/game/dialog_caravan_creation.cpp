@@ -486,7 +486,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	return true;
 }
 
-// Evidence: both callers have it inline. The name is ours.
+// The name is a guess. Every caller expands it.
 void t_dialog_caravan_creation::cancel()
 {
 	if (!m_caravan.empty() && !remerge_caravan())

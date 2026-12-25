@@ -36,8 +36,8 @@ haw32m	14	.text	0x4ddb70	0x4ddfe0	-	errors
 haw32m	14	.rdata	0x599630	0x599680	-	an exception table and texts
 haw32m	14	.data	0x689104	0x689368	-	the names of the errors
 haw32m	15	.text	0x4ddfe0	0x4df1a0	-	pages
-haw32m	15	.data	0x689368	0x689394	-	-
-haw32m	15	.bss	0x6d3114	0x6d3120	-	-
+haw32m	15	.data	0x689368	0x6893a0	-	nothing refers to the last 12 bytes; every version with SmartHeap has them in front of the runtime, the others lack them
+haw32m	15	.bss	0x6d3114	0x6d3124	-	nothing refers to the last 4 bytes; the runtime begins at the next one
 haw32m	16	.text	0x4df1a0	0x4df1e0	-	-
 haw32m	17	.text	0x4df1e0	0x4df720	-	-
 haw32m	18	.text	0x4df720	0x4df7b0	-	the message box

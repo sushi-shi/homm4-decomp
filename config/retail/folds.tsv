@@ -50,6 +50,7 @@ rva	name	reason
 0x5950	??1?$t_isometric_vertex_map@E@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0x5950	??1?$t_isometric_vertex_map@H@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0x5950	??1?$t_isometric_vertex_map@Vt_battlefield_cell_vertex@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
+0x6790	?on_object_sunk@t_abstract_adventure_map@@IAEXH@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0x6880	?on_floating_object@t_abstract_adventure_map@@IAEXH@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0x74b0	??0?$t_quad@ABVt_battlefield_cell_vertex@@@@QAE@ABVt_battlefield_cell_vertex@@000@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
 0x74b0	??0t_map_rect_2d@@QAE@HHHH@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
@@ -2877,6 +2878,7 @@ rva	name	reason
 0x39f700	??1t_passability_color_maintainer@?%C:\Work\game\map_renderer.cpp1786729068@@UAE@XZ	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x39f700	??1t_terrain_color_table_maintainer@?%C:\Work\game\mini_map_renderer.cpp1461324839@@UAE@XZ	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x3a0990	?on_adv_object_placed@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@H@Z	equal bodies and references; the copy that was kept stands in mini_map_renderer
+0x3a0990	?on_moving_adv_object@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@H@Z	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x3a0990	?on_removing_adv_object@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@H@Z	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x3a1330	??0?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@QAE@ABU?$less@PAVt_pixel_mask_viewer@@@std@@ABV?$allocator@PAVt_pixel_mask_viewer@@@2@@Z	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x3a1ee0	?make_pair@std@@YA?AU?$pair@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@1@ABQBVt_abstract_adventure_map@@ABV?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@Z	equal bodies and references; the copy that was kept stands in mini_map_renderer
@@ -3418,6 +3420,7 @@ rva	name	reason
 0x4655e0	??0?$t_enum_map@W4t_skill_type@@@@QAE@PBUt_char_ptr_pair@@0W4t_skill_type@@1@Z	equal bodies and references; the copy that was kept stands in spell_properties
 0x472160	?_Ucopy@?$vector@Ut_combat_path_data@@V?$allocator@Ut_combat_path_data@@@std@@@std@@IAEPAUt_combat_path_data@@PBU3@0PAU3@@Z	equal bodies and references; the copy that was kept stands in spellbook_window
 0x472530	?_Construct@std@@YAXPAUt_spellbook_window_data@@ABU2@@Z	equal bodies and references; the copy that was kept stands in adventure_ai
+0x475ca0	?get_model_type@t_stationary_adventure_object@@QBEABVt_qualified_adv_object_type@@XZ	equal bodies and references; the copy that was kept stands in stationary_adventure_object
 0x4798f0	?erase@?$vector@HV?$allocator@H@std@@@std@@QAEPAHPAH0@Z	equal bodies and references; the copy that was kept stands in string_table
 0x4798f0	?erase@?$vector@IV?$allocator@I@std@@@std@@QAEPAIPAI0@Z	equal bodies and references; the copy that was kept stands in string_table
 0x4798f0	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z	equal bodies and references; the copy that was kept stands in sound

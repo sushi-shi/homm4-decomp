@@ -640,7 +640,7 @@ void t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army* army)
 
 	if (army == 0)
 	{
-		assert(get_map()->get_current_player_number() == get_owner_number());
+		assert(get_map()->get_local_player_number() == get_owner_number());
 		if (can_remove_garrison())
 			message = get_text("view_garrison");
 		else

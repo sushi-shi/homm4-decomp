@@ -914,7 +914,6 @@ void t_abstract_adventure_map::on_object_placed(int object_id)
 	stamp_object(object_id);
 }
 
-// Dead in retail (never called).
 void t_abstract_adventure_map::on_object_sunk(int object_id)
 {
 	on_object_placed(object_id);

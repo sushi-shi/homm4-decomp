@@ -82,7 +82,7 @@
 #include "toggle_button.h"
 #include "va.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug
 // build, the words are ours.
@@ -2832,6 +2832,7 @@ void t_combat_window::process_start_messages()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -2918,6 +2919,7 @@ void t_combat_window::process_action_messages()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -2956,6 +2958,7 @@ void t_combat_window::process_retreat_messages()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3006,6 +3009,7 @@ void t_combat_window::net_send_action_started(unsigned int action_id)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3039,6 +3043,7 @@ void t_combat_window::net_send_first_action_received()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3065,6 +3070,7 @@ void t_combat_window::net_send_begin_move(t_map_point_2d const& position)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3095,6 +3101,7 @@ void t_combat_window::net_send_begin_ranged_attack(t_combat_target const& target
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3130,6 +3137,7 @@ void t_combat_window::net_send_move_to_attack(t_combat_target const& target, t_m
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3170,6 +3178,7 @@ void t_combat_window::net_send_auto_combat()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3236,6 +3245,7 @@ void t_combat_window::net_send_retreat()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3278,6 +3288,7 @@ bool t_combat_window::net_request_surrender()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 	return true;
@@ -3321,6 +3332,7 @@ void t_combat_window::net_send_skip_creature_id()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }

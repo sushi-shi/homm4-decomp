@@ -21,6 +21,11 @@ the function in `heroes4.exe`. What matters to a player is on [the page of the e
 Of the schools, the portals, the quests and the Mana Vortex on the map only the numbers were compared. A text that is only vague ("some",
 "a chance") is left out if the code does something of that kind.
 
+**Older versions as witnesses.** None of these descriptions was changed between 2.2.2 and Complete. The text of 1.1 promised 5% for the
+Statesman's Medal and 10 wood for the Sulfur Vein. So the authors found the first error and corrected the text, but not the same one of
+the Ankh of Life; and the message of the Sulfur Vein became wrong by a correction. Six artifacts were corrected in the program instead:
+[the tables and texts](../versions/first-release-to-complete.md#the-tables-and-texts).
+
 One point of attack or defense in a text is a tenth in the code. A yard of the battlefield is three cells, so a cell is a foot. A point of
 movement is 100 on the map and 300 in combat.
 

@@ -1636,7 +1636,7 @@ bool t_hero::read(std::streambuf& stream)
 		m_uses_spellcaster_model = get<bool>(stream);
 	else
 		m_uses_spellcaster_model = is_spellcaster(get_class());
-	m_experience = get<int>(stream);
+	m_experience = get<unsigned long>(stream);
 	m_gender = get<bool>(stream) ? k_gender_male : k_gender_female;
 	m_level = get<unsigned short>(stream);
 	if (!read_string16(stream, m_name))
@@ -1650,10 +1650,10 @@ bool t_hero::read(std::streambuf& stream)
 
 		while (count--)
 		{
-			int university = get<int>(stream);
+			int university = get<unsigned long>(stream);
 
 			::read(stream, &diploma, sizeof(diploma));
-			m_diplomas.insert(t_university_diploma_array::value_type(university, diploma));
+			m_diplomas.insert(std::make_pair(university, diploma));
 		}
 	}
 	if (version == 0)
@@ -1679,17 +1679,17 @@ bool t_hero::read(std::streambuf& stream)
 		m_wounds = get<unsigned short>(stream);
 	}
 
-	int visited_count = get<int>(stream);
+	int visited_count = get<unsigned long>(stream);
 
 	m_visited.resize(visited_count);
 	::read(stream, m_visited.begin(), m_visited.size());
 	if (version >= 19)
 	{
-		int count = get<int>(stream);
+		int count = get<unsigned long>(stream);
 
 		m_eluded_armies.clear();
 		while (count--)
-			m_eluded_armies.insert(get<int>(stream));
+			m_eluded_armies.insert(get<unsigned long>(stream));
 	}
 	m_well_recharge_level = get<unsigned char>(stream);
 	m_sphinx_count = get<unsigned char>(stream);
@@ -1709,9 +1709,9 @@ bool t_hero::read(std::streambuf& stream)
 	else if (version < 14)
 	{
 		m_nobility_town_id = 0;
-		m_nobility_town_location.row = get<int>(stream);
-		m_nobility_town_location.column = get<int>(stream);
-		m_nobility_town_location.level = get<int>(stream);
+		m_nobility_town_location.row = get<long>(stream);
+		m_nobility_town_location.column = get<long>(stream);
+		m_nobility_town_location.level = get<long>(stream);
 	}
 	else
 	{
@@ -1721,7 +1721,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 11)
 		m_nobility_priority = 0;
 	else
-		m_nobility_priority = get<int>(stream);
+		m_nobility_priority = get<long>(stream);
 	if (version < 12)
 		m_last_toughness_offer = 0;
 	else
@@ -1740,7 +1740,7 @@ bool t_hero::read(std::streambuf& stream)
 	{
 		if (m_biography_id > -1)
 		{
-			t_default_hero hero = get_default_hero(m_biography_id);
+			t_default_hero const& hero = get_default_hero(m_biography_id);
 
 			m_ranged_model_name = hero.ranged_model_name;
 			m_model_name = hero.model_name;

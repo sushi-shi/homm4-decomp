@@ -97,7 +97,8 @@ place without a review.
 The inline functions and macros, and where one of them is written out by hand, `homm4 sema inlines` (its `--help` says how to read a
 line). The debug build of 2002 is the strong witness and stands first: a function with its size and calls is settled, and where it has a
 call more, the functions that fit its distance are named. Code that only looks like a helper is proposed for functions that 2002 does not
-have. `homm4 inlines --progress` counts both kinds and what is left to read.
+have. `homm4 inlines --progress` counts both kinds and what is left to read. A function whose parameters changed after
+2002 is compared with the one function of 2002 that has its name and class (`other parameters there`).
 
 `inlines/game.tsv` is written by `homm4 inlines --write` from our source and the map of 2002, its column `cost` by `homm4 vc6 costs`; the
 other tables hold what the libraries give and were collected, in the same columns. `inlines/lost.tsv` says what became of the inline

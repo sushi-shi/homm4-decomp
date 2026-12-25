@@ -23,6 +23,9 @@
 
 #include <assert.h>
 
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 namespace
 {
 int const k_map_version = 2;
@@ -411,7 +414,6 @@ int t_ownable_garrisonable_adv_object::compute_scouting_range() const
 	return result;
 }
 
-// Evidence: 97.22%. The registers of `this`, `event` and `map` are exchanged; everything else is equal.
 VA(0x007d5400, 0x342)
 void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_event event, t_army* army)
 {
@@ -432,7 +434,7 @@ void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_eve
 
 	t_abstract_script_action const& script = trigger->get_script();
 
-	script.execute(t_script_context_town(map.get(), this, this, army, army->get_owner(), &army->get_position(), 0));
+	script.execute(t_script_context_town(map.get(), 0, this, army, army->get_owner(), &army->get_position(), 0));
 	if (map->is_game_over())
 		return;
 	frame->update();

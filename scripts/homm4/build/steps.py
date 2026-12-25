@@ -130,9 +130,24 @@ class Walk:
         return next(at for rva in sorted(self.beside.place) if rva >= END for at in [self.beside.place[rva]])
 
     def keep_steady(self) -> list[tuple[Item, Item]]:
+        """The longest row in the same order on both sides. Where two things changed places either could be the one that moved:
+
+            there   | f | merged |          `f` is steady and `merged` moved, since LINK's choice can put it anywhere
+            here    | merged | f |
+        """
         there, here = ({item.rva: item for item in items} for items in (self.there, self.here))
         pairs = [(there[rva], here[at]) for rva, at in sorted(self.pairs.items()) if rva in there and at in here]
-        return [pairs[index] for index in sorted(in_order([ours.rva for _, ours in pairs]))]
+        fixed = [pair for pair in pairs if self.cause(pair[0]) not in ("fold", "thunk")]
+        fixed = [fixed[index] for index in sorted(in_order([ours.rva for _, ours in fixed]))]
+        ends, between = [ours.rva for _, ours in fixed], defaultdict(list)
+        starts = [theirs.rva for theirs, _ in fixed]
+        for theirs, ours in pairs:
+            at = bisect_left(starts, theirs.rva)
+            if (at == len(starts) or starts[at] != theirs.rva) and bisect_left(ends, ours.rva) == at:
+                between[at].append((theirs, ours))
+        for rows in between.values():
+            fixed += (rows[index] for index in in_order([ours.rva for _, ours in rows]))
+        return sorted(fixed)
 
     @cached_property
     def steps(self) -> list[Step]:
@@ -143,7 +158,7 @@ class Walk:
         for (theirs, ours), (after, our_after) in zip(self.steady, self.steady[1:]):
             parts = [self.length(theirs, ours)] if theirs.span != ours.span else []
             for item in self.there[bisect_right(lists[0], theirs.rva):bisect_left(lists[0], after.rva)]:
-                parts.append(Part(self.cause(item, self.pairs.get(item.rva)), -item.span, item, None))
+                parts.append(Part(self.cause(item), -item.span, item, None))
             for item in self.here[bisect_right(lists[1], ours.rva):bisect_left(lists[1], our_after.rva)]:
                 parts.append(Part(self.our_cause(item, back.get(item.rva)), item.span, None, item))
             if parts:
@@ -154,7 +169,7 @@ class Walk:
         cause = "library" if theirs.function >= END else "filler" if theirs.size == ours.size else "length"
         return Part(cause, ours.span - theirs.span, theirs, ours)
 
-    def cause(self, item: Item, at: int | None) -> str:
+    def cause(self, item: Item) -> str:
         """Why something of the original stands at another place in ours, or not at all."""
         function, images = item.function, self.images
         ours = self.beside.place.get(function)
@@ -173,7 +188,7 @@ class Walk:
         back = self.images.back.get(item.function) or [rva for rva in [there] if rva is not None]
         if not back:
             return "library" if item.function >= self.library else "fold" if self.jumps_to_merged(item) else "ours only"
-        return self.cause(item._replace(function=min(back)), item.rva)
+        return self.cause(item._replace(function=min(back)))
 
 
     def jumps_to_merged(self, item: Item) -> bool:

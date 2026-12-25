@@ -702,8 +702,8 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 	t_adventure_map* map = town->get_map();
 	int              player_number = map->get_player_number(loser_player->get_color());
 	std::string      heroes;
-	bool             has_prisoners = false;
 	bool             is_first = true;
+	bool             has_prisoners = false;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

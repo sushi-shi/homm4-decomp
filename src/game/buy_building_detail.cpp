@@ -47,15 +47,12 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 	t_cached_ptr<t_bitmap_group> bitmaps = k_bitmaps.get();
 	t_screen_rect                rect = bitmaps->find("background")->get_rect();
 	t_help_block const&          help = get_help_block("town_hall");
-	t_bitmap_layer const*        layer;
-	t_window*                    window;
-
-	layer = bitmaps->find("background");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	t_bitmap_layer const*        background = bitmaps->find("background");
+	t_window*                    background_window = new t_bitmap_layer_window(background, t_screen_point(0, 0), this, true);
 	m_bitmaps = k_bitmaps.get();
 
-	layer = bitmaps->find("title");
 
+	t_bitmap_layer const*    layer = bitmaps->find("title");
 	t_screen_rect            text_rect = layer->get_rect();
 	std::string              text;
 	t_building_traits const& traits = get_traits(town->get_type(), building);
@@ -76,7 +73,8 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 	t_bitmap_layer const* icon = m_building_icons->find(traits.layer_name);
 
 	position = t_screen_point((layer->get_width() - icon->get_width()) / 2, (layer->get_height() - icon->get_height()) / 2);
-	window = new t_bitmap_layer_window(icon, layer->get_rect().top_left() + position, this, true);
+
+	t_window* window = new t_bitmap_layer_window(icon, layer->get_rect().top_left() + position, this, true);
 
 	text_rect = bitmaps->find("structure_name")->get_rect();
 	text_window = new t_text_window(get_font(14), text_rect, this, traits.name.c_str(), t_pixel_24(0, 0, 0), false, false);

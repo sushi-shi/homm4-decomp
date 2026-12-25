@@ -89,7 +89,7 @@ long __stdcall t_mp3_stream::stream_callback(unsigned long user, void* data, lon
 
 bool t_mp3_stream::intitialize_asi_interface()
 {
-	if (g_Miles_is_initialized)
+	if (g_Miles_is_initialized == true)
 	{
 		if (mp3_decoder == 0)
 			return false;

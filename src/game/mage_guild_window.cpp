@@ -271,7 +271,6 @@ void t_mage_guild_window::create_detail_page()
 VA(0x00762350, 0x559)
 void t_mage_guild_window::create_hero_icons()
 {
-	t_screen_rect   rect;
 	t_screen_rect   text_rect;
 	t_screen_point  origin;
 	t_screen_point  portrait_origin;
@@ -279,9 +278,10 @@ void t_mage_guild_window::create_hero_icons()
 	int             i;
 
 	layer = m_frame_bitmaps->find("hero_frame");
-	rect = layer->get_rect();
-	origin = rect.top_left();
-	rect = m_frame_bitmaps->find("hero_portrait")->get_rect();
+	origin = layer->get_rect().top_left();
+
+	t_screen_rect rect = m_frame_bitmaps->find("hero_portrait")->get_rect();
+
 	portrait_origin = rect.top_left() - origin;
 	text_rect = m_frame_bitmaps->find("hero_text")->get_rect() - origin;
 	for (i = 0; i < k_hero_window_count; i++)

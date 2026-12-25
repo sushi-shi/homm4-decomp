@@ -14,9 +14,10 @@ once the whole executable matches, the work goes on here, and a row goes away wh
 | Function | Unit | What the lever is | What is known |
 | --- | --- | --- | --- |
 | `0x0089bf40` `t_town::read` | `town` | braces round the fifteen single statements that are arms of an `if` with `else`: 30 tuples | the original costs 29 to 34 tuples more than without them, in the first release (1.0) too. The debug build has our calls and distances, so what is missing leaves no trace there either. `erase` of the prisoners, `0x008a17e0`, comes with it |
-| `0x00577b00` `t_battlefield::mark_gate` | `battlefield` | the braces of the inner loop, as in `gate_is_blocked`: 2 tuples. `open_gate` `0x00577ba0` and `check_gate_close` `0x00577c30` are exact by it | both callers call it in every release and in the debug build, so it costs 175 or more; the text without the braces costs 174. Twelve forms are enough, and nothing tells them apart |
-| `0x005f4660` `t_combat_creature::append_handler` | `combat_creature` | the closing `return;` | at the end of the original stands a second destructor of the parameter `handler` that nothing reaches, in version 1.0 too, as if the function had a second exit |
+| `0x00577b00` `t_battlefield::mark_gate` | `battlefield` | the braces of the inner loop: 2 tuples. `open_gate` `0x00577ba0` and `check_gate_close` `0x00577c30` are exact by it | both callers call it in every release and in the debug build, so it costs 175 or more; the text without the braces costs 174. Twelve forms are enough, and nothing tells them apart. No function that it calls can be the reason: its cost counts its own text only, and the debug map proves the names, results and parameters of all ten. The braces are no habit: `gate_is_blocked` has them round an `if` and is exact without them, and `initialize` `0x00561150` falls to 95.90 with them round the one simple statement of a loop |
+| `0x005f4660` `t_combat_creature::append_handler` | `combat_creature` | the closing `return;` | at the end of the original stands a second destructor of the parameter `handler` that nothing reaches, in version 1.0 too, as if the function had a second exit. No function copied into it can be the reason: the exact functions leave none of their costs the room that is needed. It is no habit: 50 exact functions would change their calls with a closing `return;` |
 | `0x0068f1f0` `t_dialog_caravan_creation::update_text_and_creators` | `dialog_caravan_creation` | braces round the twelve single statements that set the text of a purchase: 24 tuples | the original costs 17 to 57 tuples more than without them, and the first release bears up to 47. Without `can_act()` the text is equal to the debug build in every byte |
+<<<<<<< HEAD
 
 ## Placeholders of the link
 
@@ -36,3 +37,7 @@ chosen.
 | the same | 1,820 bytes of `.bss` | the rest of the 2,876 | that one file has them |
 | `gamespy_rest_2.c` to `gamespy_rest_4.c` | nothing | the Rich header counts nine C objects: two for SmartHeap, three with data, and four more | all else |
 | `DROPPED` in `scripts/homm4/build/vendor.py` | `HeapReAlloc`, `HeapSize`, named by the stand-in for SmartHeap | two names of KERNEL32 stood in front of `FindClose`, brought by a library. `HeapReAlloc` is one, since the runtime names it only later | `HeapSize` is chosen |
+||||||| 36610465
+=======
+| `0x0047b720` `t_adventure_ai::do_turn` | `adventure_ai` | a block under `if (false)` in front of `start_turn()`, with five calls that only have the right cost: about 67 tuples. The end of the static mark, `0x0047bd00`, comes with it | the original costs 62 to 74 tuples and has 19 lines more there. The debug build has four calls more behind the first `m_log.flush()` and one behind the second. None of them has a name |
+>>>>>>> lane/spells

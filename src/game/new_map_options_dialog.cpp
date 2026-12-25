@@ -673,7 +673,7 @@ void t_new_map_options_dialog::create_controls()
 		bound_handler(*this, &t_new_map_options_dialog::options_increase_difficulty));
 	set_help(m_difficulty_right_button.get(), campaign_help_block, "player_difficulty_right");
 
-	// The debug build constructs fourteen rectangles and points here. Its frame has room near the
+	// Evidence: the debug build constructs fourteen rectangles and points here. Its frame has room near the
 	// front for the two unused ones only as points; the names of the five unused ones are ours.
 	t_screen_rect                name_rect;
 	t_screen_rect                name_text_rect;        // Dead in retail (never used)

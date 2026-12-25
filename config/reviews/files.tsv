@@ -323,6 +323,10 @@ include/game/combat_results_listener.h	2	0	-
 src/game/combat_results_listener.cpp	7	1	apply_results has a local that only the bytes ask for
 include/game/creature_array_window.h	15	0	the names of the layouts and of the kinds of change are ours
 src/game/creature_array_window.cpp	47	0	-
+include/game/creature_bank.h	0	0	-
+src/game/creature_bank.cpp	25	0	two errors of the original; set_reward is a byte longer than in 2002
+include/game/creature_traits.h	2	0	-
+src/game/creature_traits.cpp	24	0	2002 has is_ownable, whose two creatures nothing names
 
 # 5: default_heroes to help_balloon
 include/game/default_heroes.h	4	0	-

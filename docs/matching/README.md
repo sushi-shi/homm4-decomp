@@ -707,14 +707,20 @@ thing that shows its code:
 | nothing | 5 |
 
 Of the last five, two are in the debug map with other parameters (`add_map_renderer` and `add_renderer`, which Complete has expanded)
-and two in another class (`is_river` and `calculate_purchase_options`). Only `t_cross_campaign_carryover::load_carryover_file` is
-ours alone. The ten with another size are never called: `t_town::t_town()`, `t_bink_wrapper::write`, `shut_down`,
-`write_footprint`, `set_bitmaps`, the constructor of `t_adventure_event_set_owner` for an army, and `create`, `write`, `open` and
-`add` of `t_transition_mask`, `t_image_sequence_24`, `t_resource_shared_file` and `t_subtype_table`.
+and two in another class: `is_river` is the counterpart of `is_land`, which is exact and has the same size and calls there, and
+`calculate_purchase_options` has its size and all 15 calls with the plain numbers of artifacts that the class had in 2002. Only
+`t_cross_campaign_carryover::load_carryover_file` is ours alone. The ten with another size are never called: `t_town::t_town()`,
+`t_bink_wrapper::write`, `shut_down`, `write_footprint`, `set_bitmaps`, the constructor of `t_adventure_event_set_owner` for an army,
+and `create`, `write`, `open` and `add` of `t_transition_mask`, `t_image_sequence_24`, `t_resource_shared_file` and `t_subtype_table`.
+
+**The import tables tell of dropped functions, too.** LINK lists the functions of a DLL by the function of an object that uses them
+first: the functions from the last to the first, and inside a function in the order of its code. A dropped function counts. So a call
+of Windows, DirectX, Bink or Miles in a function that the game does not have can be disproved: the debug build's `shut_down` begins
+with `SetWindowLong`, but in Complete that name stands with those of `set_resolution`, which is behind it.
 
 A call in our unoptimized object is no proof that a function was expanded: `draw_map` calls `draw_passability` behind a condition
 that is always false, and the game has nothing of it. What the function refers to has to stand in the optimized caller, too. The
-campaign editor shows 57 functions that no version of the game has ([how](second-target.md#the-campaign-editor-of-complete)).
+campaign editor shows 65 functions that no version of the game has ([how](second-target.md#the-campaign-editor-of-complete)).
 
 ## The precompiled header
 
@@ -903,8 +909,11 @@ copy, and the function moved to its next user. In the original it is a call, so 
   editions agree in half. A pair that always stands the same way is close there, and one that turns is far apart. In `abstract_town.h`
   `t_ownable_continuous_event` was named behind the timed and the triggerable event, in `campaign_file_header.h`
   `t_campaign_file_header` in front of `t_single_scenario_campaign_file_header`.
-  The attribute of `??_R3` turns with it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5
-  ("ambiguous") and the others get 1.
+  The attribute of `??_R3` turns with it: where classes have `t_uncopyable` twice among their bases, the first one of the walk gets
+  5 ("ambiguous") and the others get 1. This held for all 36 units that write two or more such classes and have the 5. Where none
+  has it, the first one of the walk is a class that is not written, as in all 6 such units (often `t_bitmap_group_cache_data`). So
+  the 5 says of the original which class had the lowest place, also between functions, where the order says nothing: in
+  `adv_actor_model_cache` and `scrollbar` all type information stands in the right order, and the 5 is at another class.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
   one was a mistake: a string of a debug function whose text we had guessed.
 - **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In

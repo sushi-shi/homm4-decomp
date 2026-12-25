@@ -38,4 +38,6 @@ chosen.
 | the same | `strlwr` | one alias of `OLDNAMES.LIB` and one object of LIBCMT that left nothing in the program, both only since GameSpy came in | chosen |
 | the same | 1,820 bytes of `.bss` | the rest of the 2,876 | that one file has them |
 | `gamespy_rest_2.c` to `gamespy_rest_4.c` | nothing | the Rich header counts nine C objects: two for SmartHeap, three with data, and four more | all else |
-| `DROPPED` in `scripts/homm4/build/vendor.py` | `HeapReAlloc`, `HeapSize`, named by the stand-in for SmartHeap | two names of KERNEL32 stood in front of `FindClose`, brought by a library. `HeapReAlloc` is one, since the runtime names it only later | `HeapSize` is chosen |
+| `stand-ins.tsv` | SmartHeap's stand-in as 18 objects | the number, by the Rich header, and that LINK takes these 18 in the order of the program ([linked-objects.md](../reference/linked-objects.md#smartheaps-objects)) | where one ends: the cuts are chosen |
+| `FOLDED` in `vendor.py` | operator delete is an alias of `free` in the object of operator new | they are one function in the program, and the map of 2002 has operator delete beside operator new | that it was an equal function, which LINK folded |
+| `DROPPED` in `vendor.py` | `HeapReAlloc`, `HeapSize`, named by the stand-in for SmartHeap | two names of KERNEL32 stood in front of `FindClose`, brought by a library. `HeapReAlloc` is one, since the runtime names it only later | `HeapSize` is chosen |

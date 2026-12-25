@@ -19,7 +19,7 @@ compiled a part of it with Visual C++ 6.0 as it was released.
 | 11/8047 | 27 | | 27 | 27 | 27 | | the runtime in C++; 1.1 has it among 11/8168 |
 | 14/7299 | 35 | 35 | 35 | 35 | 35 | | the runtime in assembler |
 | 12/7291 | 5 | 5 | 6 | 6 | 6 | | a second name of a runtime function, as all of `OLDNAMES.LIB` |
-| 0/0 | 18 | 18 | 18 | 18 | 1 | 17 | without a compiler: SmartHeap, which is one object in ours |
+| 0/0 | 18 | 18 | 18 | 18 | 18 | | without a compiler: SmartHeap |
 | 1/0 | 176 | 186 | 204 | 204 | 204 | | one for each imported function |
 | 4/8447 | 22 | 22 | 22 | 22 | 22 | | the import libraries of Bink and Miles |
 | 19/8034 | 13 | 13 | 17 | 17 | 17 | | the import libraries of Windows |
@@ -27,7 +27,7 @@ compiled a part of it with Visual C++ 6.0 as it was released.
 | 29/8830 | 1 | 1 | 1 | 1 | 1 | | the identifiers of DirectX 8 |
 | 48/9044 | 1 | 1 | 1 | 1 | 1 | | one object of Miles |
 | 6/1735, 6/1720 | 1 | 1 | 1 | 1 | 1 | | the resources |
-| together | 1,062 | 1,072 | 1,149 | 1,156 | 1,139 | 17 | |
+| together | 1,062 | 1,072 | 1,149 | 1,156 | 1,156 | | |
 
 What follows from the lines that are missing:
 
@@ -63,8 +63,37 @@ What follows from the lines that are missing:
 
 What of all this is a placeholder stands in [levers.md](../cleanup/levers.md#placeholders-of-the-link).
 
+## SmartHeap's objects
+
+The Rich header counts 18. In the program their bytes stand in a row (0x8d98a0 to 0x8df7b0), without a mark between two objects, but the
+order of the functions says something.
+LINK goes through its list of open names and takes the object that has a name; what that object needs goes to the end of the list. The
+first C object names `SmartHeap_malloc`, then the game names, in this order, operator delete and new, `MemInitDefaultPool`,
+`MemDefaultPool`, `MemPoolShrink`, `MemPoolSize`, `free`, `malloc` and `calloc`:
+
+```
+ list      SmartHeap_malloc  delete, new  MemInitDefaultPool  MemPoolShrink       MemPoolSize        free          what these need, ...
+ object    1                 2            3                   4                   5                  6 to 11       12 to 18
+ .text     none              8d98a0       8d98c0              8d9930 to 8db3d0    8db3d0 to 8dbc50   8dbc50 ...    8dbf70 ... 8df7b0
+```
+
+- Nothing can stand between the objects of two neighbours of the list. So all from `MemPoolShrink` to `MemPoolSize` is one object, and all
+  from there to `malloc` another.
+- **The first object has only data**: `SmartHeap_malloc`, 1, and a table of twelve functions (0xa88f48). In the map of 2002
+  `shmalimp.obj` has the same twelve in the same order, from `__imp__malloc` to `__imp___heapmin`. That names seven functions that had
+  no name: `_expand`, `_heapadd`, `_heapchk`, `_heapset`, `_heapwalk`, `_heapused` and `_heapmin`.
+- **An object names what it needs function by function, the last new name of each first**, as our compiler does in C. The imports show
+  it: `OpenMutexA`, `MapViewOfFileEx`, `UnmapViewOfFile`, `MapViewOfFile`, `OpenFileMappingA` stand in KERNEL32's table, and the function
+  at 0x8dc400 calls them the other way round.
+- With this rule, and no other help, LINK takes our 18 objects in the order of the program, and the imports and the runtime come out in
+  the order of the program too. A small program linked with them has the original's bytes from 0x8d98a0 to 0x8df7b0.
+- **Where one ends is not known, the cuts are chosen**, but there is little room. Of all ways to cut between the functions that keep
+  this order, none that we found has more than 19 objects (400 searches from random starts, each ended at 19). So 18 means that almost
+  every object that can be one is one. In front of 0x8d98c0, 0x8d9930, 0x8dbda0, 0x8dbed0, 0x8dbef0, 0x8dbf00 and 0x8df720 all these 400
+  have a cut. The others can stand a few functions earlier or later; ours follow the data that functions share.
+- An object that left nothing in the program would count too. Then there would be fewer cuts.
+
 ## The header
 
 The checksum of the Rich header is made of the stub and of the counts. It decides how many zeros follow, and so where the PE
-header stands: 0x118 in the original. With the counts above it is the original's, 0xac559d62. The line 0/0 does not go into it. So
-as long as SmartHeap is one object, one byte differs: that count.
+header stands: 0x118 in the original. With the counts above it is the original's, 0xac559d62. The line 0/0 does not go into it.

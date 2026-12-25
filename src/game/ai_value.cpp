@@ -492,7 +492,7 @@ float ai_value_of_related_skills(t_skill skill, t_hero const* hero, t_creature_a
 float ai_value_of_tactics_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
 	float change = k_tactics_values[mastery] - k_tactics_values[mastery - 1];
-	float speed_value = army->ai_value() * change * ai_bonus_for_speed(1);
+	float speed_value = army->ai_value() * 0.01f * change;
 	// Retail bug: only the defense is divided.
 	float bonus = (hero->get_skill(k_skill_offense) + (hero->get_skill(k_skill_defense) + 2) / 20
 	               + ai_bonus_for_morale(hero->get_skill(k_skill_leadership) + 1))
@@ -1212,7 +1212,11 @@ float ai_value_of_curse_spell(t_hero const* hero, t_spell spell, t_creature_arra
 	case k_spell_curse:
 		return half_value * 0.09f;
 	case k_spell_despair:
-		return half_value * (k_value_of_morale / 5.0f) * 1.15f;
+	{
+		int morale = 2;
+
+		return half_value * (k_value_of_morale * (morale / 10.0f)) * 1.15f;
+	}
 	case k_spell_evil_hour:
 		return ai_value_of_evil_hour(hero, army, value);
 	case k_spell_choking_gas:

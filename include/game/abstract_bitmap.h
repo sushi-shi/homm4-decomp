@@ -16,27 +16,41 @@ template <class t_pixel>
 class t_abstract_bitmap : private t_uncopyable
 {
 public:
+	// The pixel one line, or a number of lines, below the given one.
+	t_pixel const* advance_line(t_pixel const* ptr, int count) const;
+	t_pixel const* advance_line(t_pixel const* ptr) const;
+	t_pixel* advance_line(t_pixel* ptr, int count) const;
+	t_pixel* advance_line(t_pixel* ptr) const;
+
+	static t_pixel const* byte_increment(t_pixel const* ptr, int bytes);
+	static t_pixel* byte_increment(t_pixel* ptr, int bytes);
+
+	t_pixel* get_data_ptr()
+	{
+		return m_data_ptr;
+	}
+	t_pixel const* get_data_ptr() const
+	{
+		return m_data_ptr;
+	}
+	int get_height() const
+	{
+		return m_height;
+	}
+	// The bytes from one line to the next.
+	int get_pitch() const
+	{
+		return m_pitch;
+	}
+	t_screen_rect get_rect() const;
+	int get_width() const
+	{
+		return m_width;
+	}
 	// The executable has it in front of all other templates, so the body stands in the class.
 	virtual ~t_abstract_bitmap() = 0
 	{
 	}
-
-	// The pixel one line, or a number of lines, below the given one.
-	t_pixel* advance_line(t_pixel* ptr) const;
-	t_pixel const* advance_line(t_pixel const* ptr) const;
-	t_pixel* advance_line(t_pixel* ptr, int count) const;
-	t_pixel const* advance_line(t_pixel const* ptr, int count) const;
-
-	static t_pixel* byte_increment(t_pixel* ptr, int bytes);
-	static t_pixel const* byte_increment(t_pixel const* ptr, int bytes);
-
-	t_pixel* get_data_ptr();
-	t_pixel const* get_data_ptr() const;
-	int get_height() const;
-	// The bytes from one line to the next.
-	int get_pitch() const;
-	t_screen_rect get_rect() const;
-	int get_width() const;
 
 protected:
 	t_abstract_bitmap();
@@ -88,39 +102,9 @@ t_pixel const* t_abstract_bitmap<t_pixel>::byte_increment(t_pixel const* ptr, in
 }
 
 template <class t_pixel>
-t_pixel* t_abstract_bitmap<t_pixel>::get_data_ptr()
-{
-	return m_data_ptr;
-}
-
-template <class t_pixel>
-t_pixel const* t_abstract_bitmap<t_pixel>::get_data_ptr() const
-{
-	return m_data_ptr;
-}
-
-template <class t_pixel>
-int t_abstract_bitmap<t_pixel>::get_height() const
-{
-	return m_height;
-}
-
-template <class t_pixel>
-int t_abstract_bitmap<t_pixel>::get_pitch() const
-{
-	return m_pitch;
-}
-
-template <class t_pixel>
 t_screen_rect t_abstract_bitmap<t_pixel>::get_rect() const
 {
 	return t_screen_rect(0, 0, m_width, m_height);
-}
-
-template <class t_pixel>
-int t_abstract_bitmap<t_pixel>::get_width() const
-{
-	return m_width;
 }
 
 template <class t_pixel>

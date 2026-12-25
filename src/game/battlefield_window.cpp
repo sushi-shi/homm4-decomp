@@ -602,7 +602,7 @@ void t_battlefield_window::show_combat_grid(bool show)
 				color_numbers[i] = map.add_color(colors.colors[i].color);
 		}
 
-		t_map_point_2d point;
+		t_map_point_2d point(0, 0);
 
 		for (point.row = 0; point.row < size; point.row++)
 		{

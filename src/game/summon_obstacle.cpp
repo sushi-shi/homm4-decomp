@@ -125,7 +125,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, hit_points);
 
 	obstacle->place(m_battlefield, position << 4);
-	obstacle->fade_in(m_battlefield, 15, message);
+	obstacle->fade_in(m_battlefield, k_opaque_alpha, message);
 	pay_cost();
 	play_sound();
 }

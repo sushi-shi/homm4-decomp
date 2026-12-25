@@ -218,6 +218,7 @@ public:
 	bool                                can_retreat(bool defender, std::string* text) const;
 	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position,
 	                                                 t_ranged_result& result) const;
+	bool                                can_see_subcell(t_combat_creature const& creature, t_map_point_2d const& position) const;
 	bool                                can_see_subcell(t_combat_creature const& creature, t_map_point_2d const& position,
 	                                                    t_ranged_result& result) const;
 	bool                                can_surrender(bool defender, std::string* text) const;
@@ -249,6 +250,7 @@ public:
 	int                                 get_area_range_factor(t_combat_creature* creature, t_map_point_2d& target, int size) const;
 	bool                                get_area_range_target(t_combat_creature* creature, t_map_point_2d& target, int size) const;
 	bool                                get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const;
+	void                                get_attack_angles(t_attackable_object const& target, t_attack_angle_list& result) const;
 	void                                get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
 	                                                      t_attack_angle_list& result) const;
 	t_map_point_3d                      get_cell_center(t_map_point_2d const& position) const
@@ -262,20 +264,8 @@ public:
 	{
 		return m_vertices.get(t_level_map_point_2d(position, 0));
 	}
-	t_quad<t_battlefield_cell_vertex const&> get_cell_vertex_quad(t_map_point_2d const& position) const
-	{
-		t_level_map_point_2d point(position, 0);
-
-		t_battlefield_cell_vertex const& top = m_vertices.get(point);
-		point.row++;
-		t_battlefield_cell_vertex const& left = m_vertices.get(point);
-		point.column++;
-		t_battlefield_cell_vertex const& bottom = m_vertices.get(point);
-		point.row--;
-		t_battlefield_cell_vertex const& right = m_vertices.get(point);
-
-		return t_quad<t_battlefield_cell_vertex const&>(left, top, right, bottom);
-	}
+	t_quad<t_battlefield_cell_vertex&>  get_cell_vertex_quad(t_map_point_2d const& position);
+	t_quad<t_battlefield_cell_vertex const&> get_cell_vertex_quad(t_map_point_2d const& position) const;
 	t_combat_spell*                     get_default_spell() const;
 	long                                get_last_battlefield_id() const;
 	t_mouse_window*                     get_info_cursor() const;
@@ -346,12 +336,17 @@ public:
 	t_combat_creature*                  creature_hit_test(t_screen_point const& point) const;
 	bool                                cell_hit_test(t_screen_point const& point, t_map_point_2d& cell) const;
 	t_map_point_3d                      compute_label_position(t_abstract_combat_object const* label, t_map_point_3d const& position) const;
+	int                                 compute_terrain_height_under_object(t_abstract_combat_object const& object) const;
 	int                                 compute_terrain_height_under_object(t_abstract_combat_object const& object,
 	                                                                        t_map_point_2d const& position) const;
 	t_combat_creature*                  find_summoned_creature(t_spell spell, t_creature_type type, bool defender);
 	t_mouse_window*                     get_blocked_cursor() const;
 	t_combat_creature_list              get_creatures_with_casualties(t_screen_point const& point, bool attackers, bool defenders) const;
 	t_combat_creature_list              get_resurrection_targets(t_screen_point const& point, bool defender, t_spell spell) const;
+	std::list<t_counted_ptr<t_abstract_combat_object> >::iterator
+	                                    object_hit_test(unsigned long time, t_screen_point const& point);
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator
+	                                    object_hit_test(unsigned long time, t_screen_point const& point) const;
 	bool                                object_hit_test(t_abstract_combat_object const& object, unsigned long time,
 	                                                    t_screen_point const& point) const;
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
@@ -374,6 +369,8 @@ public:
 		m_window = window;
 	}
 	void                                add_creature_label(t_abstract_combat_object* label);
+	bool                                can_place(t_combat_object_base const& object, t_map_point_2d const& position,
+	                                              t_abstract_combat_object const* ignored) const;
 	bool                                can_place(t_combat_object_base const& object, t_map_point_2d const& position) const;
 	bool                                can_see(t_combat_creature const& creature, t_combat_creature const& target) const;
 	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position) const;

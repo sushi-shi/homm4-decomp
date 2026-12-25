@@ -26,6 +26,7 @@ public:
 	{
 		return !is_land();
 	}
+	bool is_river() const;
 	int  get_intersecting_object_count() const
 	{
 		return m_intersecting_object_ids->size();

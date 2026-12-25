@@ -8,6 +8,7 @@
 
 #include "adventure_frame.h"
 #include "adventure_map.h"
+#include "ai_army_data_cache.h"
 #include "ai_value.h"
 #include "alignment_relationship.h"
 #include "basic_dialog.h"

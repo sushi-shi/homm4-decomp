@@ -10,7 +10,6 @@
 
 class t_hero;
 class t_player;
-class t_town;
 
 struct t_production_option
 {

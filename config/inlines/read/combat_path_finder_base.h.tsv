@@ -1,0 +1,13 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+operator>(const t_combat_path_data &, const t_combat_path_data &)	b09faf8897c3	names5	equal to 2002
+t_combat_path_blockage_map::t_combat_path_blockage_map(int, int, const t_screen_point &, const t_combat_path_blockage &)	b4f911769096	names5	equal to 2002
+t_combat_path_finder_base::clear_map(const t_battlefield &, const t_combat_path_blockage_map &, const t_combat_footprint &)	3c4a0fc45c32	names5	equal to 2002
+t_combat_path_finder_base::get_data(const t_map_point_2d &)	52b955b70b1b	names5	equal to 2002
+t_combat_path_finder_base::get_row_end(int) const	3d08cc5383ff	names5	equal to 2002
+t_combat_path_finder_base::get_row_start(int) const	53eb6e75b07e	names5	equal to 2002
+t_combat_path_finder_base::get_size() const	c757eeb14944	names5	equal to 2002
+t_combat_path_point::t_combat_path_point()	b4f911769096	names5	read beside 2002
+t_combat_path_point::t_combat_path_point(const t_map_point_2d &)	b4f911769096	names5	equal to 2002
+t_combat_path_point::t_combat_path_point(const t_map_point_2d &, const t_combat_path_data &)	b4f911769096	names5	equal to 2002
+t_combat_path_queue::clear()	364974f170ea	names5	equal to 2002

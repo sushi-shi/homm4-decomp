@@ -145,7 +145,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 					break;
 				}
 			}
-			else if (is_computer && !m_has_trigger && !map.is_land(point) && !m_is_multiple_turn_move)
+			else if (is_computer && !m_has_trigger && map.is_ocean(point) && !m_is_multiple_turn_move)
 			{
 				t_adventure_tile const& tile = map[point];
 				t_hero*                 caster = 0;
@@ -241,6 +241,12 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 VA(0x00544500, 0x128)
 t_army_mover::~t_army_mover()
 {
+}
+
+// Dead in retail (never called).
+t_army* t_army_mover::get_army() const
+{
+	return m_army;
 }
 
 VA(0x00544630, 0xe4)

@@ -74,7 +74,7 @@ t_material_pile::t_material_pile(t_material material)
 	: t_stationary_adventure_object(k_model_names[material])
 {
 	m_contents.material = material;
-	m_contents.amount = pick_material_amount(material);
+	m_contents.amount = pick_material_amount(m_contents.material);
 }
 
 VA(0x007912b0, 0x214)
@@ -137,7 +137,9 @@ float t_material_pile::ai_value(t_adventure_ai const& ai, t_creature_array const
 {
 	t_player const* player = army.get_owner();
 
-	return player->get_material_value(m_contents.material) * m_contents.amount;
+	float           result = player->get_material_value(m_contents.material) * m_contents.amount;
+
+	return result;
 }
 
 VA(0x00791af0, 0x16)

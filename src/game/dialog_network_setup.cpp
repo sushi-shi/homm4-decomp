@@ -1043,7 +1043,8 @@ void t_network_setup::create_text()
 	set_help(m_turn_limit_window, help, "turn_time");
 }
 
-// Not exact: about 115 is spent too little in front of the message for the difficulty, so four releases differ.
+// Evidence: not exact. With the difficulty the original calls the constructor of the failure and the release, ours has copies; behind
+// it both have copies. The inliner does that when it spends 124 to 172 more at one of the four messages that are passed on in front.
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {

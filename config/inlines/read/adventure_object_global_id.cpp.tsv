@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+read_adventure_global_id(std::streambuf &)	610c780bb9f2	names5	equal to 2002
+t_adventure_global_id_factory::get_id_counter()	bd4f8275a4fb	names5	equal to 2002
+t_adventure_global_id_factory::get_new_id()	6e9e96a75b09	names5	equal to 2002
+t_adventure_global_id_factory::read(std::streambuf &)	7edd89c88917	names5	equal to 2002
+t_adventure_global_id_factory::set_id_counter(const unsigned int &)	33f6f335d9c3	names5	equal to 2002
+t_adventure_global_id_factory::t_adventure_global_id_factory()	92bc959c776f	names5	equal to 2002
+t_adventure_global_id_factory::write(std::streambuf &)	22fbeb4a3f94	names5	equal to 2002
+write_adventure_global_id(std::streambuf &, unsigned int)	e8b98535e51a	names5	equal to 2002

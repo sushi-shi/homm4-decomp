@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_options_dialog::get_resolution() const	0e064d28002e	h4-combatwin	read beside 2002, no difference
+t_options_dialog::get_screen_mode() const	b098019d8a71	h4-combatwin	read beside 2002, no difference

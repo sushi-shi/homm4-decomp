@@ -1,0 +1,13 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_reader::read_abstract_object()	1f535cdeb7bb	tidy1	equal to 2002
+t_combat_reader::read_attackable_obstacle()	1f535cdeb7bb	tidy1	equal to 2002
+t_combat_reader::read_compound_object()	1f535cdeb7bb	tidy1	equal to 2002
+t_combat_reader::read_creature()	1f535cdeb7bb	tidy1	equal to 2002
+t_combat_reader::read_gate()	1f535cdeb7bb	tidy1	equal to 2002
+t_combat_reader::read_label()	1f535cdeb7bb	tidy1	equal to 2002
+t_combat_reader::read_object()	66f00f200f48	tidy1	open: -1 at the type in front of create_combat_object; five forms tried
+t_combat_reader::read_segment()	1f535cdeb7bb	tidy1	equal to 2002
+t_combat_reader::read_stationary_object()	1f535cdeb7bb	tidy1	equal to 2002
+t_combat_saveable_object::~t_combat_saveable_object()	b4f911769096	tidy1	equal to 2002
+t_combat_writer::write(const t_combat_saveable_object *)	f33950476286	tidy1	equal to 2002

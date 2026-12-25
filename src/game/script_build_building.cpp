@@ -42,8 +42,12 @@ void t_script_build_building::execute(t_script_context_town const& context,
 {
 	t_town* town = context.object != 0 ? context.object->get_town() : context.town;
 
-	if (town != 0)
-		town->create_building(get_building());
+	if (town == 0)
+	{
+		assert(false);
+		return;
+	}
+	town->create_building(get_building());
 }
 
 void t_script_build_building::execute(t_script_context_object const& context,

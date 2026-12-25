@@ -79,14 +79,6 @@ t_terrain_type const k_evaluation_order[k_terrain_count] = {
 	k_terrain_special_chaos,  k_terrain_special_nature, k_terrain_special_combat
 };
 
-// Of two terrains the one with the higher number reaches into the other one.
-DATA(0x00996884)
-int const k_edge_priority[k_terrain_count] = { 4, 6, 7, 5, 8, 9, 10, 11, 12, 1, 2, 3, 13, 14, 15, 16, 17, 18, 19 };
-
-// The one with the higher number is not cut in two where the tiles of a square belong to two terrains crosswise.
-DATA(0x009968d0)
-int const k_diagonal_priority[k_terrain_count] = { 1, 3, 4, 2, 5, 6, 7, 8, 9, 17, 18, 19, 10, 11, 12, 13, 14, 15, 16 };
-
 // The variants of the masks in a set begin with these numbers.
 int const k_mask_sets_per_group = 5;
 
@@ -502,9 +494,16 @@ t_shroud_tile t_shroud_transition_traits::get_tile(t_shroud_map const& map, t_le
 	return t_shroud_tile(&map.map.get_const_tile(neighbor), team);
 }
 
+// Of two terrains the one with the higher number reaches into the other one.
 VA(0x008c2300, 0x16)
 inline int get_edge_priority(t_full_terrain_type type)
 {
+	DATA(0x00996884)
+	static int const k_edge_priority[k_terrain_count] =
+	{
+		4, 6, 7, 5, 8, 9, 10, 11, 12, 1, 2, 3, 13, 14, 15, 16, 17, 18, 19
+	};
+
 	return k_edge_priority[type] * 3 - type.get_subtype() - 1;
 }
 
@@ -520,9 +519,16 @@ inline int get_edge_priority(t_tile_visibility visibility)
 	return visibility;
 }
 
+// The one with the higher number is not cut in two where the tiles of a square belong to two terrains crosswise.
 VA(0x008c2320, 0x16)
 inline int get_diagonal_priority(t_full_terrain_type type)
 {
+	DATA(0x009968d0)
+	static int const k_diagonal_priority[k_terrain_count] =
+	{
+		1, 3, 4, 2, 5, 6, 7, 8, 9, 17, 18, 19, 10, 11, 12, 13, 14, 15, 16
+	};
+
 	return k_diagonal_priority[type] * 3 - type.get_subtype() - 1;
 }
 

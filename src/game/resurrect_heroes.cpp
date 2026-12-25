@@ -29,7 +29,7 @@ void resurrect_heroes(t_creature_array& army, std::string const& text, t_window*
 		hero->set_wounds(0);
 		heroes.push_back(hero);
 	}
-	if (heroes.size() == 0)
+	if (heroes.empty())
 		return;
 	if (army.get_owner() == 0 || army.get_owner()->is_computer() || window == 0 || !army.get_owner()->is_local())
 		return;

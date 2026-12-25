@@ -10,7 +10,6 @@
 #include <vector>
 
 #include "combat_object_model.h"
-#include "combat_object_model_base.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "image_sequence.h"

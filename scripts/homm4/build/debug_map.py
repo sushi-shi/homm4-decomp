@@ -38,6 +38,7 @@ The debug build is two months older than Complete. A difference is a mistake of 
 contradict it: `exact` says that our function gives Complete's code already, and what Complete's tables and initializers confirm is
 only counted. Where somebody has read Complete and found that it changed the thing, config/reviews/debug_map.tsv has a row with the
 reason (cause, then patterns for the unit and the name of 2002): these are only counted too, and `homm4 model` does not report the name.
+config/reviews/absent.tsv does the same for the functions that we lack; those with the verdict `open` are still shown.
 A row that covers nothing any more is called spent. It links again only when one of the objects is another one than in the last link.
 """
 from __future__ import annotations
@@ -49,6 +50,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
+from fnmatch import filter as matching
 from functools import cache, reduce
 from operator import xor
 from pathlib import Path
@@ -389,7 +391,8 @@ class Maps:
         ends = sorted(place[ours.root[other]] for other in (before, behind) if other and ours.root[other] in place)
         near = {ours.order[i] for i in range(ends[0], ends[-1] + 1)} if ends else set()
         near |= {other for other in inline[max(0, at - 12):at] if other in place}
-        more = [other for other in ours.order if other in near and len(self.calls_there.get(other, ())) > len(self.calls_here.get(other, ()))]
+        more = [other for other in ours.order if other in near and other in self.calls_here
+                and len(self.calls_there.get(other, ())) > len(self.calls_here[other])]
         text = "; ".join(f"{word} {other}, which {ours.root[other]} needs first" for word, other in (("behind", before), ("in front of", behind)) if other)
         return more, text
 
@@ -553,8 +556,10 @@ class Maps:
             used |= known
             if not known:
                 left.append(finding)
-        self.total["differences that Complete made, by the reasons in config/reviews/debug_map.tsv"] = len(self.found) - len(left)
-        self.found, self.spent = left, [change for change in tables.changes() if change not in used]
+        self.total["differences that Complete made, by the reasons in config/reviews: debug_map.tsv and absent.tsv"] = len(self.found) - len(left)
+        # absent.tsv also has the functions of three units that Complete has not at all.
+        self.found, self.spent = left, [change for change in tables.changes()
+                                        if change not in used and matching(sources(), change.unit)]
 
 
 def swap(there: str, here: str) -> tuple[str, str]:
@@ -637,7 +642,7 @@ def main(argv: list[str] | None = None) -> int:
     for what, number_ in maps.total.items():
         print(f"[debug-map] {number_:>8,} {what}")
     for change in maps.spent:
-        print(f"[debug-map] config/reviews/debug_map.tsv has a spent row: {change.cause} {change.unit} {change.name}")
+        print(f"[debug-map] config/reviews has a spent row: {change.cause} {change.unit} {change.name}")
     for (there, here), number_ in maps.swaps.most_common(12):
         print(f"[debug-map] {number_:>8} names with {there} there and {here} with us")
     return 0

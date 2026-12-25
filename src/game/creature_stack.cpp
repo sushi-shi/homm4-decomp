@@ -437,7 +437,7 @@ int t_creature_stack::ai_get_total_offense() const
 VA(0x00651520, 0x77)
 int t_creature_stack::ai_get_total_defense(bool ranged) const
 {
-	return get_defense_basic(ranged) * get_defense_bonus(ranged) * get_number() * get_hit_points();
+	return get_hit_points() * get_defense_basic(ranged) * get_defense_bonus(ranged) * get_number();
 }
 
 VA(0x006515a0, 0x20)
@@ -865,7 +865,9 @@ float t_creature_stack::ai_value(t_creature_array const* army) const
 VA(0x006524f0, 0x148)
 t_counted_ptr<t_creature_stack> t_creature_stack::clone() const
 {
-	return new t_creature_stack(*this);
+	t_creature_stack* result = new t_creature_stack(*this);
+
+	return result;
 }
 
 // Dead in retail (never called).
@@ -979,9 +981,9 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
 		::read(stream, m_bonuses, 8 * sizeof(int));
 	}
 	if (version < 18)
-		m_raw_adventure_movement_left = get<int>(stream);
+		set_raw_adventure_movement(get<int>(stream));
 	else
-		m_raw_adventure_movement_left = get<float>(stream);
+		set_raw_adventure_movement(get<float>(stream));
 
 	int count = get<unsigned short>(stream);
 

@@ -206,10 +206,10 @@ void t_town_prison_window::update_frames(int first_prisoner)
 		m_portraits[i]->set_bitmap(hero->get_portrait(k_small_portrait_size, false), false);
 		m_portraits[i]->set_help_balloon_text(hero->get_name(false, -1));
 
-		std::string   name = format_string("hero_%i_flag", i + 1);
-		t_screen_rect rect = m_bitmaps->find(name)->get_rect();
+		std::string    name = format_string("hero_%i_flag", i + 1);
+		t_screen_point position = m_bitmaps->find(name)->get_rect().top_left();
 
-		m_flags[first_prisoner]->move(rect.top_left());
+		m_flags[first_prisoner]->move(position);
 		m_flags[first_prisoner]->set_visible(true);
 		first_prisoner++;
 	}

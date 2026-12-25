@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_creature_stack::add_bonus(t_stat_type, int)	e1f634de31da	names2	read beside 2002, nothing lost
+t_creature_stack::ai_start_turn()	b4f911769096	names2	read beside 2002, nothing lost
+t_creature_stack::change_raw_adventure_movement(float)	41d81be3e86c	names2	read beside 2002, nothing lost
+t_creature_stack::get_creature()	d86515e17c4f	names2	read beside 2002, nothing lost
+t_creature_stack::get_creature() const	d86515e17c4f	names2	read beside 2002, nothing lost
+t_creature_stack::get_raw_adventure_movement_left() const	037e68e9ef73	names2	read beside 2002, nothing lost
+t_creature_stack::set_raw_adventure_movement(float)	9084815f01fa	names2	read beside 2002, nothing lost
+t_stack_with_backpack::get_backpack_count() const	7f804a7495d1	names2	read beside 2002, nothing lost
+t_stack_with_backpack::get_backpack_slot(int) const	9e741a40c3db	names2	read beside 2002, nothing lost

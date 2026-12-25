@@ -124,9 +124,9 @@ functions with 65,880 calls:
 
 | The pair | What the Mac shows | Other than ours |
 | --- | --- | --- |
-| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions: 38 changed, 6 in units in work |
-| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write`, changed; `t_adventure_frame::game_over` |
-| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three; two changed, `t_adventure_frame::dig` is not exact with it |
+| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions, all changed |
+| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write` and `t_adventure_frame::game_over`, both changed |
+| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three, all changed. `t_adventure_frame::dig` also turns with the number of symbols in front of it |
 | the same, if the second base class only hands on to one table: `get_creature()`, `get_attack_range()` | nothing | |
 | `get()`, the conversion, `->` and `*` of a counted or cached pointer | nothing: both compilers copy them, one load is left | |
 | a const and a plain getter, or a twin in the base class, each with its own address | which one is called | none |

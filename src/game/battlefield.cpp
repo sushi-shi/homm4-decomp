@@ -2103,7 +2103,7 @@ void t_battlefield::animation_ended(t_counted_animation* animation)
 }
 
 VA(0x00567d00, 0x1ed)
-void t_battlefield::remote_action_started(unsigned int action_id)
+void t_battlefield::remote_action_started(unsigned long action_id)
 {
 	t_counted_ptr<t_battlefield> reference = this;
 

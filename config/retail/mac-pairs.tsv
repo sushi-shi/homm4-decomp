@@ -2092,7 +2092,7 @@ mac	rva	name	how
 0x18efa0	0x168680	?get_direction@@YA?AW4t_direction@@ABVt_combat_object_base@@Ut_map_point_2d@@01@Z	unit
 0x18f060	0x167ef0	?set_acting@t_battlefield@@IAE_NPAVt_combat_creature@@@Z	unit
 0x18fa00	-	??4?$t_counted_ptr@Vt_combat_ai_melee_action@@@@QAEAAV0@ABV0@@Z	calls
-0x18fb20	0x167d00	?remote_action_started@t_battlefield@@QAEXI@Z	calls
+0x18fb20	0x167d00	?remote_action_started@t_battlefield@@QAEXK@Z	calls
 0x18fdd0	0x167ca0	?animation_ended@t_battlefield@@QAEXPAVt_counted_animation@@@Z	calls
 0x18fe20	0x167c30	?animation_started@t_battlefield@@QAEXPAVt_counted_animation@@@Z	calls
 0x18fe70	0x1679f0	?check_regeneration@t_battlefield@@IAE_NAAVt_combat_creature@@@Z	unit
@@ -3324,7 +3324,7 @@ mac	rva	name	how
 0x250f10	0x2353f0	?net_send_begin_ranged_attack@t_combat_window@@QAEXABVt_combat_target@@@Z	calls
 0x251190	0x235190	?net_send_begin_move@t_combat_window@@QAEXABUt_map_point_2d@@@Z	unit
 0x2513c0	0x234f70	?net_send_first_action_received@t_combat_window@@AAEXXZ	unit
-0x2515e0	0x234c80	?net_send_action_started@t_combat_window@@QAEXI@Z	unit
+0x2515e0	0x234c80	?net_send_action_started@t_combat_window@@QAEXK@Z	unit
 0x2518a0	0x234a10	?net_drop_player@t_combat_window@@AAEXPAVt_network_message@@@Z	unit
 0x251a70	0x234610	?process_retreat_messages@t_combat_window@@QAEXXZ	unit
 0x251d80	0x234140	?process_action_messages@t_combat_window@@QAEXXZ	unit

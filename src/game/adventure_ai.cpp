@@ -536,6 +536,9 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
+// Something is missing here that leaves no code in the release: the 2002 debug build has four more calls between the
+// first flush and start_turn, and one more between the last flush and close. With code of that size (62 to 78 tuples)
+// in both places the compiler makes the same decisions as the original. What the calls are is not known.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {
@@ -3699,8 +3702,9 @@ void get_production_options(t_player* player, std::vector<t_production_option>& 
 	}
 }
 
-// Not exact, like reinforce_army: after build_armies the original has one more inlined call, which leaves no code and has
-// an object in a branch that is never taken. The 2002 build does not have it.
+// Not exact, like reinforce_army: behind each copy of build_armies the original has a state without an action in its
+// exception table: an object with a destructor in a branch that is never taken, as in vector::swap for unequal allocators.
+// US 2.2 has these states, the releases of 1.x have not. The debug build of October 2002, which is a 1.x, has our calls.
 VA(0x00486f80, 0x2e7)
 bool shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& is_left_stronger,
                     bool destroy_empty)

@@ -189,6 +189,8 @@ float ai_get_spell_damage(t_spell spell, t_hero const* hero)
 	return get_basic_spell_power(spell, hero->get_level(), (bonus + 1.0f) * 100.0f);
 }
 
+// Evidence: the debug build of 2002 has no local in any of the functions on the way, and the game multiplies by 0.01 in
+// front of the table of tactics: without the parentheses the constant comes last in ai_bonus_for_generalship_skills.
 float ai_bonus_for_speed(int speed)
 {
 	return (speed * 0.01f);
@@ -1121,7 +1123,7 @@ float ai_value_of_generic_mass_healing_spell(t_hero const* hero, t_spell spell, 
 	{
 		t_creature_stack const& stack = (*army)[i];
 		int                     hit_points = stack.get_hit_points();
-		int                     healing;
+		int                     healing; // Dead in retail (never used)
 
 		if (amount < hit_points)
 			healing = amount;

@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <limits>
 
+#include "difficulty.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "progress_handler.h"

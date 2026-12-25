@@ -8,7 +8,6 @@
 #include "combat_result.h"
 #include "counted_ptr.h"
 #include "creature_stack.h"
-#include "sound.h"
 
 #include <string>
 

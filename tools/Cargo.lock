@@ -111,6 +111,7 @@ dependencies = [
  "homm4-map",
  "homm4-read",
  "homm4-resource",
+ "homm4-save",
  "png",
  "rayon",
 ]
@@ -123,6 +124,14 @@ version = "0.1.0"
 name = "homm4-resource"
 version = "0.1.0"
 dependencies = [
+ "homm4-read",
+]
+
+[[package]]
+name = "homm4-save"
+version = "0.1.0"
+dependencies = [
+ "homm4-map",
  "homm4-read",
 ]
 

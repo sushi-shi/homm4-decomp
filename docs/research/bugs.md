@@ -386,6 +386,24 @@ What a town brings, and what it costs, is told on [a page of its own](towns.md).
   `0x006741A0`, `0x00673DC0`)
 - **An army that you sent to sleep is awake after loading.** The key H for the next hero stops at it again, and the end of the turn
   warns of its movement. (seen, `0x005232E0`)
+- **The lodges show 2 points of movement and give none on that day.** The game writes down first that the army was there, for the
+  easier ground, and then takes it for one that has had its points. They come with the next six mornings. It is so at the
+  Brimstone Lodge, the Winter Lodge, the Desert Hut, the Barbarian's Camp and the Wet Log Inn; the Stables give theirs at once.
+  Look at the movement of the army before and after the visit. The maps have 367 of the five, on 109 maps. (measured in the maps,
+  `0x00448EA0`, `0x00641FC0`)
+- **The Stables say "no benefit" and do help.** As long as anything is left of the last visit, the map shows that. But a visit on
+  a later day begins the seven days anew. Its dialog shows 5 points, and they come from the next morning on. The Rally Flag with
+  its 28 days does the same. The maps have 281 Stables and 66 flags. (measured in the maps, `0x00641FC0`, `0x00651E90`)
+- **A tavern on the map often has a new hero on the very next morning.** Its week also runs while a hero waits there, and hiring
+  does not begin it anew. The text speaks of another seven days, and in a town it is so. Go to a tavern in the second week or
+  later, hire, wait for one night and look again. The maps have 50 taverns, on 33 maps. (measured in the maps, `0x00470DF0`,
+  `0x004705E0`)
+- **A Sea Sanctuary does not say what it costs.** It takes 200 gold a day like the one on land, whose text tells so. Enter with a ship
+  and look at your gold. The maps have 27, on 15 maps. (measured in the maps, `0x0080B120`)
+- **The Mana Vortex tells the wrong player: "You have already used the Mana Vortex."** It is closed to everybody for a week,
+  whoever used it. Two players visit it one after the other. The maps have 86, on 55 maps. (measured in the maps, `0x00445BF0`)
+- **At the Cartographer's Tower you read the text of the lookout towers**: your legs feel like rubber after climbing to the top.
+  The two texts of its own, with the maps of three decades at sea, are never shown. (read, `0x008425E0`)
 - **A Quest Gate stays in the quest log for ever.** It comes in when it refuses you. Once you have done what it asks, the army
   walks through without a visit, and nothing takes it off the list. A right click goes on telling the task, and the quest does not
   count for the score. The maps of the game have 140 of these gates, on 61 maps. Try it on "Manifestations" with the Spider's Silk
@@ -475,8 +493,12 @@ How they think, what they count and what they forget is told on [a page of its o
   gives the computer 1 to 1.5, by the difficulty. So on the hardest level the army hits 1.8 times as hard as they expect, and
   banks lie untouched beside strong armies. For dwellings, garrisons and abandoned mines they have it right. The maps have 1,925
   banks, on 170 of the 176. (measured in the maps, `0x0064B7E0`, `0x0064B9B0`, `0x00479000`)
-- **The Brimstone Lodge, the Winter Lodge, the Desert Hut, the Barbarian's Camp and the Wet Log Inn** give their armies no
-  movement for the day, as they do yours. The maps have 367 of the five, on 109 maps. (measured in the maps, `0x00448EA0`)
+- **The Brimstone Lodge, the Winter Lodge, the Desert Hut, the Barbarian's Camp and the Wet Log Inn** make only the ground easier
+  for their armies. Yours also get 2 points of movement on the next six days. The maps have 367 of the five, on 109 maps.
+  (measured in the maps, `0x00448EA0`)
+- **They take the Witch's Hut for a Beastmaster's Hut.** Until they know which skill a hut teaches, they count what the skills without
+  magic would be worth to them. So armies without magic go to a hut that teaches magic, and mages pass it by. The maps have 145 Witch's
+  Huts, on 77 maps. (measured in the maps, `0x0058C270`)
 - **The Veteran's Guild and the Library are worth nothing to them, and their heroes learn nothing there.** The game asks what the
   Basic level of a skill would be worth, which the hero has already. That is 0 and less than the price, and the value for every
   hero becomes a division of 0 by 0. The maps have 398 of the two, on 133 maps. (measured in the maps, `0x0051A420`)

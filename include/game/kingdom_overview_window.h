@@ -51,20 +51,9 @@ protected:
 	void army_leader_double_clicked(t_button* button, t_army* army);
 	void army_list_click(t_button* button);
 	void army_list_scrollbar_move(t_scrollbar* scrollbar, int position);
-	void clear_army_list()
-	{
-		m_army_list_window->close();
-		m_army_list_window = 0;
-		m_army_highlight = 0;
-		m_army_frames.clear();
-	}
+	void clear_army_list();
 	void clear_hero_list();
-	void clear_town_list()
-	{
-		m_town_list_window->close();
-		m_town_list_window = 0;
-		m_town_frames.clear();
-	}
+	void clear_town_list();
 	void close_click(t_button* button);
 	void create_army_frame(t_army* army, int index);
 	void create_army_leader_frame(t_window* frame, t_army* army);

@@ -2,7 +2,7 @@
 name	hash	note
 -::t_skill_execution_context::add_skill(t_skill)	d7fb462eb7a4	only in Complete, no helper fits
 -::t_skill_execution_context::get_skills() const	578a3c3ba07d	only in Complete, no helper fits
--::t_skill_execution_context::raise_skill(t_skill_type, t_skill_mastery)	2261c110f382	only in Complete, no helper fits
+-::t_skill_execution_context::raise_skill(t_skill_type, t_skill_mastery)	2261c110f382	only in Complete, no helper fits; behind the class: of the functions of 151 to 250 bytes in classes of a source file, not virtual, 32 of 34 are ordinary in 2002, and exact both ways
 recursive_increase_skill(t_hero *, t_skill_type, t_skill_execution_context *)	55719ca3e020	2002 kept a static std::list<t_skill> of the file in place of the context; it was a member there, and learn_skill had a bool more. Compiled with that, enum_incr as here now, and only the first of the list compared: equal. The search through the list is Complete's
 t_script_can_give_skill::do_evaluate(const t_hero *) const	b46e08dbba64	equal to 2002
 t_script_can_give_skill::evaluate(const t_expression_context_army &) const	0fe735160723	equal to 2002

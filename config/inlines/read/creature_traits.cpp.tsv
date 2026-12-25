@@ -1,0 +1,26 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_abilities::get_type() const	852b50b2365e	codecs2	0x655f90: int counter against sizeof
+-::t_abilities::t_abilities(t_creature_type, t_creature_ability)	e4fb8faf2e99	codecs2	0x655f90: int counter against sizeof
+-::t_abilities::t_abilities(t_creature_type, t_creature_ability, t_creature_ability)	fff4460f405b	codecs2	0x655f90: int counter against sizeof
+-::t_abilities::t_abilities(t_creature_type, t_creature_ability, t_creature_ability, t_creature_ability)	15591d95a247	codecs2	0x655f90: int counter against sizeof
+-::t_abilities::t_abilities(t_creature_type, t_creature_ability, t_creature_ability, t_creature_ability, t_creature_ability)	ff9679145800	codecs2	0x655f90: int counter against sizeof
+-::t_creature_spell_library::get_default_spell(t_creature_type) const	f16398bf8dbf	codecs2	0x655f90: int counter against sizeof
+-::t_creature_spell_library::knows(t_creature_type, t_spell) const	88afc0b7a669	codecs2	0x655f90: int counter against sizeof
+-::t_creature_spell_library::t_creature_spell_library()	846694bc3859	codecs2	0x655f90: int counter against sizeof
+get_army_size_name(int, t_article_type)	767f2d1ac218	codecs2	0x655f90: int counter against sizeof
+get_creature_name(t_creature_type, int, bool, bool)	49e80f3cde25	codecs2	0x655f90: int counter against sizeof
+get_creature_portrait(t_creature_type, int)	2442c2fa8c79	codecs2	0x655f90: int counter against sizeof
+get_creature_spells()	6c1ff74b452d	codecs2	0x655f90: int counter against sizeof
+get_default_spell(t_creature_type)	ab11c9236803	codecs2	0x655f90: int counter against sizeof
+get_definitions()	240948cf137c	codecs2	0x655f90: int counter against sizeof
+get_missile_type(t_creature_type)	e7fd811a6d92	codecs2	0x655f90: int counter against sizeof
+get_portraits_52()	cf9cb1308455	codecs2	0x655f90: int counter against sizeof
+get_portraits_82()	af6fd51c4729	codecs2	0x655f90: int counter against sizeof
+get_traits(t_creature_type)	bbea3bc34c8b	codecs2	0x655f90: int counter against sizeof
+is_sea_creature(t_creature_type)	a5818e1d1fd1	codecs2	0x655f90: int counter against sizeof
+knows_spell(t_creature_type, t_spell)	9402fc836618	codecs2	0x655f90: int counter against sizeof
+read_traits()	2eee6e00a96e	codecs2	0x655f90: int counter against sizeof
+set_abilities()	80bb85b1f67f	codecs2	0x655f90: int counter against sizeof
+set_creature_dwellings()	8388b55dad9a	codecs2	0x655f90: int counter against sizeof
+set_portraits()	98aea1becc3d	codecs2	0x655f90: int counter against sizeof

@@ -680,8 +680,8 @@ void t_new_map_options_dialog::create_controls()
 	set_help(m_difficulty_right_button.get(), campaign_help_block, "player_difficulty_right");
 
 	// Evidence: the debug build constructs fourteen rectangles and points here. Its frame
-	// has room near the front for the two unused ones only as points; the names of the
-	// five unused ones are ours.
+	// has room near the front for name_point and team_point only as points; the names of
+	// the five unused ones are ours.
 	t_screen_rect                name_rect;
 	t_screen_rect                name_text_rect;        // Dead in retail (never used)
 	t_screen_rect                color_rect;

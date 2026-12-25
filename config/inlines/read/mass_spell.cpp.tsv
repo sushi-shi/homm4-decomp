@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::t_divine_intervention::ai_weight(const t_combat_creature &) const	255b030d2e66	read beside 2002, no difference
+-::t_divine_intervention::ai_weight(const t_combat_creature &) const	2be15bdb2c41	read beside 2002, no difference
 -::t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	0638668873aa	read beside 2002, no difference
 -::t_divine_intervention::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read beside 2002, no difference
 -::t_divine_intervention::t_divine_intervention(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
@@ -22,14 +22,14 @@ name	hash	note
 -::t_spell_divine_protection::t_spell_divine_protection(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
 -::t_spell_evil_hour::get_value(const t_combat_creature &) const	2e1c783b8928	read beside 2002, no difference
 -::t_spell_evil_hour::t_spell_evil_hour(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
--::t_spell_mana_flare::ai_weight(const t_combat_creature &) const	b2573dd3e103	read beside 2002, no difference
--::t_spell_mana_flare::get_cancel_weight(const t_combat_creature &) const	3dfc84bb7ca5	read beside 2002, no difference
+-::t_spell_mana_flare::ai_weight(const t_combat_creature &) const	7fa657a9526a	read beside 2002, no difference
+-::t_spell_mana_flare::get_cancel_weight(const t_combat_creature &) const	1d007d323d29	read beside 2002, no difference
 -::t_spell_mana_flare::t_spell_mana_flare(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
 -::t_spell_necromancy_ward::ai_weight(const t_combat_creature &) const	6a1fc54fe4fd	read beside 2002, no difference
 -::t_spell_necromancy_ward::get_cancel_weight(const t_combat_creature &) const	1ac621aa2330	read beside 2002, no difference
--::t_spell_necromancy_ward::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	68e2eb641548	read beside 2002, no difference
+-::t_spell_necromancy_ward::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	af0ec34a89b3	read beside 2002, no difference
 -::t_spell_necromancy_ward::t_spell_necromancy_ward(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
--::t_spell_plague::ai_weight(const t_combat_creature &) const	0ed364156a56	read beside 2002, no difference
+-::t_spell_plague::ai_weight(const t_combat_creature &) const	925b8b7e76d0	read beside 2002, no difference
 -::t_spell_plague::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	13c2049ad18e	read beside 2002, no difference
 -::t_spell_plague::get_cancel_weight(const t_combat_creature &) const	7d26a9b44219	read beside 2002, no difference
 -::t_spell_plague::t_spell_plague(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
@@ -48,8 +48,8 @@ t_mass_spell::spell_can_affect(const t_combat_creature &, const t_combat_creatur
 t_mass_spell::t_mass_spell(t_battlefield &, t_spell, t_spell)	b70f445cfef1	read beside 2002, no difference
 t_mass_spell_base::begin_casting()	031390a4e13f	2002: -2 = ok_dialog has one parameter less there
 t_mass_spell_base::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	Complete's own, read
-t_mass_spell_base::execute(t_combat_creature &)	010b3583216e	read beside 2002, no difference
-t_mass_spell_base::generate_combat_ai_action_list(t_combat_ai &)	42598c6720be	read beside 2002, no difference
+t_mass_spell_base::execute(t_combat_creature &)	12bcbd25829e	read beside 2002, no difference
+t_mass_spell_base::generate_combat_ai_action_list(t_combat_ai &)	c3df9fa0751d	read beside 2002, no difference
 t_mass_spell_base::initiate_remote_casting()	6b4c700ca9a6	Complete's own, read
 t_mass_spell_base::spell_can_affect(const t_combat_creature &, const t_combat_creature &) const	6017245992f9	read beside 2002, no difference
 t_mass_spell_base::t_mass_spell_base(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference

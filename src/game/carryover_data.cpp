@@ -476,7 +476,8 @@ bool t_carryover_data::append(std::streambuf& stream)
 		return false;
 	if (version >= 3)
 	{
-		count = get<unsigned short>(stream);
+		int count = get<unsigned short>(stream);
+
 		m_scenario_scores.reserve(m_scenario_scores.size() + count);
 		while (count > 0)
 		{

@@ -157,7 +157,9 @@ bool t_actor::do_hit_test(unsigned long time, t_screen_point const& point) const
 {
 	t_adv_actor_model const& model = get_model();
 
-	return model.hit_test(m_action, m_direction, get_frame(time), point - m_frame_offset);
+	t_screen_point position = point - m_frame_offset;
+
+	return model.hit_test(m_action, m_direction, get_frame(time), position);
 }
 
 VA(0x0041b280, 0x57)

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_attackable_object::add_damage(int, t_combat_creature *, bool, bool, const t_combat_action_message &)	00ea2be75e4f	equal to 2002
+t_attackable_object::add_damage(int, t_combat_creature *, bool, bool, const t_combat_action_message &)	23f240850b85	equal to 2002
 t_attackable_object::add_poison(int, const t_combat_creature &)	b4f911769096	equal to 2002
 t_attackable_object::begin_panic(const t_combat_creature &)	471923a36e09	equal to 2002
 t_attackable_object::can_retaliate(const t_combat_creature &, bool, int) const	471923a36e09	equal to 2002

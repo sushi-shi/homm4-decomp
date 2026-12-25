@@ -66,6 +66,7 @@ namespace
 		t_cached_ptr<t_table>         table = g_hero_table.get();
 		t_table::const_iterator       row = table->begin();
 		t_hero_biography              biography;
+		int                           i;
 		std::vector<t_hero_biography> biographies;
 		std::vector<int>              portrait_biographies(get_hero_portrait_count(), -1);
 		std::string                   prefix = "hero.";
@@ -83,7 +84,6 @@ namespace
 			biography.text = (*row)[4];
 
 			std::string allowed = (*row)[5];
-			int         i;
 
 			for (i = 0; i < allowed.size() && isspace(allowed[i]); i++)
 				;
@@ -145,7 +145,7 @@ t_default_hero_list::t_default_hero_list()
 VA(0x00667f10, 0x2c3)
 t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 {
-	assert(portrait_id >= 0 && portrait_id < g_portrait_to_biography_id_table.size());
+	assert(g_portrait_to_biography_id_table[portrait_id] != -1);
 
 	int                     original_id = g_portrait_to_biography_id_table[portrait_id];
 	t_hero_biography const& original = g_default_heroes[original_id];
@@ -191,10 +191,6 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 	return result;
 }
 
-// Evidence: differs in one address, [ecx+eax] for our [eax+ecx], in the third loop. The original
-// has 56 to 819 numbered expressions fewer in the whole function (one statement of the last loop is
-// worth 64) or 205 to 968 more; the debug build has all of our statements, without the two names of
-// models and is_available.
 VA(0x006681e0, 0x6d9)
 std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_class, bool is_male) const
 {
@@ -202,45 +198,44 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 	t_default_hero              hero;
 	int                         minimum = INT_MAX;
 	int                         i;
+	t_hero_biography const*     biography;
 
 	for (i = 0; i < g_default_heroes.size(); i++)
 	{
-		t_hero_biography const& biography = g_default_heroes[i];
+		biography = &g_default_heroes[i];
+		if (biography->hero_class != hero_class || biography->is_male != is_male || biography->is_generic)
+			continue;
+		if (!biography->is_available)
+			continue;
+		if (biography->portrait_id < 0)
+			continue;
+		if (biography->portrait_id < m_allowed_portraits.size() && !m_allowed_portraits[biography->portrait_id])
+			continue;
 
-		if (biography.hero_class != hero_class || biography.is_male != is_male || biography.is_generic)
-			continue;
-		if (!biography.is_available)
-			continue;
-		if (biography.portrait_id < 0)
-			continue;
-		if (biography.portrait_id < m_allowed_portraits.size() && !m_allowed_portraits[biography.portrait_id])
-			continue;
-
-		if (m_portrait_count[biography.portrait_id] < minimum)
-			minimum = m_portrait_count[biography.portrait_id];
+		if (m_portrait_count[biography->portrait_id] < minimum)
+			minimum = m_portrait_count[biography->portrait_id];
 	}
 	for (i = 0; i < g_default_heroes.size(); i++)
 	{
-		t_hero_biography const& biography = g_default_heroes[i];
-
-		if (biography.hero_class != hero_class || biography.is_male != is_male || biography.is_generic)
+		biography = &g_default_heroes[i];
+		if (biography->hero_class != hero_class || biography->is_male != is_male || biography->is_generic)
 			continue;
-		if (!biography.is_available)
+		if (!biography->is_available)
 			continue;
-		if (biography.portrait_id < 0)
+		if (biography->portrait_id < 0)
 			continue;
-		if (biography.portrait_id < m_allowed_portraits.size() && !m_allowed_portraits[biography.portrait_id])
+		if (biography->portrait_id < m_allowed_portraits.size() && !m_allowed_portraits[biography->portrait_id])
 			continue;
-		if (m_portrait_count[biography.portrait_id] > minimum)
+		if (m_portrait_count[biography->portrait_id] > minimum)
 			continue;
-		hero.portrait_id = biography.portrait_id;
-		hero.hero_class = biography.hero_class;
-		hero.is_male = biography.is_male;
+		hero.portrait_id = biography->portrait_id;
+		hero.hero_class = biography->hero_class;
+		hero.is_male = biography->is_male;
 		hero.biography_id = i;
-		hero.name = biography.name;
-		hero.biography = biography.text;
-		hero.ranged_model_name = biography.ranged_model_name;
-		hero.model_name = biography.model_name;
+		hero.name = biography->name;
+		hero.biography = biography->text;
+		hero.ranged_model_name = biography->ranged_model_name;
+		hero.model_name = biography->model_name;
 		result.push_back(hero);
 	}
 	if (minimum == 0)
@@ -255,14 +250,13 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 
 	for (i = 0; i < g_default_heroes.size(); i++)
 	{
-		t_hero_biography const& biography = g_default_heroes[i];
-
-		if (biography.is_male != is_male || !biography.is_generic)
+		biography = &g_default_heroes[i];
+		if (biography->is_male != is_male || !biography->is_generic)
 			continue;
-		if (!biography.is_available)
+		if (!biography->is_available)
 			continue;
-		if (biography.portrait_id >= 0 && biography.portrait_id < m_allowed_portraits.size()
-		    && !m_allowed_portraits[biography.portrait_id])
+		if (biography->portrait_id >= 0 && biography->portrait_id < m_allowed_portraits.size()
+		    && !m_allowed_portraits[biography->portrait_id])
 			continue;
 		generic.push_back(i);
 	}
@@ -270,13 +264,12 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 	next = 0;
 	for (i = 0; i < result.size(); i++)
 	{
-		t_hero_biography const& biography = g_default_heroes[generic[next]];
-
+		biography = &g_default_heroes[generic[next]];
 		result[i].biography_id = generic[next];
-		result[i].name = biography.name;
-		result[i].biography = biography.text;
-		result[i].ranged_model_name = biography.ranged_model_name;
-		result[i].model_name = biography.model_name;
+		result[i].name = biography->name;
+		result[i].biography = biography->text;
+		result[i].ranged_model_name = biography->ranged_model_name;
+		result[i].model_name = biography->model_name;
 		next++;
 		if (next == generic.size())
 			next = 0;

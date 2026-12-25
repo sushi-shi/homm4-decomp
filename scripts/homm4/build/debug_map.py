@@ -30,6 +30,9 @@ the link that needs it, and in the order of the first use:
     too early     we need it here, and 2002 first in a later unit: a call that the original did not have
     extra         2002 has no such function: new in Complete, or ours alone
     calls, size   the same function with other calls, or only with another length: `homm4 sema shape UNIT` shows where
+    order         both need it first in this unit, but it is defined at another place: of what a function needs, the compiler takes the
+                  definition that comes first in the text. For a member of a class template that is the place where the class is
+                  completed first, so it tells the order of members and includes
     initializers  another number of `_$E` than Complete has: other variables with constructors, or other headers
     variable      a variable of 2002 that we lack or name otherwise, one of ours that 2002 lacks, or another section
     table         a virtual table with more or fewer entries than Complete's, or one that Complete lacks
@@ -67,8 +70,8 @@ from homm4.core import coff, hold, linker_map, tables, tsv
 from homm4.core.project import ROOT, sources
 from homm4.core.tables import Place, Shape
 
-CAUSES = ("spelling", "types", "name", "missing", "use", "too early", "extra", "calls", "size", "initializers",
-          "variable", "table", "string", "unnamed")
+CAUSES = ("spelling", "types", "name", "missing", "use", "too early", "extra", "calls", "size", "order",
+          "initializers", "variable", "table", "string", "unnamed")
 QUALIFIED = re.compile(r"(?:\?\?_?[0-9A-Z]|\?).*?@@")
 UNNAMED = re.compile(r"\?%c:\\[^@]*@")
 STRING = re.compile(r"\?\?_C@_0(([A-P]+@|[0-9])(?:[A-P]*@|[0-9]))(.*)$")
@@ -416,6 +419,33 @@ class Maps:
             user = ours.user.get(name, "a virtual table") if ours else "?"
             self.add("too early", here.unit, name, f"needed by {user}{self.score(user)}; in 2002 first in {there.unit}")
 
+    def order(self) -> None:
+        """The functions of a unit that leave the longest common order, those that moved together as one finding."""
+        ours = defaultdict(list)
+        for shape in self.here:
+            if shape.kind != "init":
+                ours[shape.unit].append(plain(shape.name))
+        for unit in objects():
+            here, place = ours[unit], {name: at for at, name in enumerate(ours[unit])}
+            there = [plain(shape.name) for shape in self.by_unit[unit] if plain(shape.name) in place]
+            kept = set(rising([place[name] for name in there]))
+            self.total["functions in the order of 2002"] += len(kept)
+            self.total["functions at another place of their unit"] += len(there) - len(kept)
+            moved: list[list[int]] = []
+            for at, name in enumerate(there):
+                if at in kept:
+                    continue
+                if moved and moved[-1][-1] == at - 1 and place[there[at - 1]] < place[name]:
+                    moved[-1].append(at)
+                else:
+                    moved.append([at])
+            for first, *more in moved:
+                name = there[first]
+                before = there[first - 1] if first else "nothing"
+                here_before = here[place[name] - 1] if place[name] else "nothing"
+                self.add("order", unit, name, (f"and the {len(more)} behind it; " if more else "")
+                         + f"there behind {before}, ours behind {here_before}")
+
     def initializers(self) -> None:
         """An entry of .CRT$XCU is one variable. The functions behind it look alike in all units, so ours tell which are entries in 2002."""
         entries, there = set(), Counter()
@@ -544,6 +574,7 @@ class Maps:
         self.follows = {a.name: b.name for a, b in zip(self.places, self.places[1:])}
         self.follows_here = {a.name: b.name for a, b in zip(self.our_places, self.our_places[1:])}
         self.functions()
+        self.order()
         self.initializers()
         self.data()
         self.strings()

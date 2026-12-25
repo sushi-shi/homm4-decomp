@@ -5,7 +5,7 @@ t_actor::do_draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsi
 t_actor::do_draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	73459e12571d	equal to 2002
 t_actor::do_get_rect() const	e9cb0a322ff9	equal to 2002
 t_actor::do_get_rect(unsigned long) const	3069272b7b88	equal to 2002
-t_actor::do_hit_test(unsigned long, const t_screen_point &) const	353a91dce166	equal to 2002 but for a member offset
+t_actor::do_hit_test(unsigned long, const t_screen_point &) const	a597ae82ba29	equal to 2002: the point has a name; before: equal to 2002 but for a member offset
 t_actor::do_needs_redrawing(unsigned long, unsigned long) const	36341b52b7c3	equal to 2002
 t_actor::do_visible_through_obstacles() const	11664b9bcd20	equal to 2002
 t_actor::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	f9891e9099be	equal to 2002

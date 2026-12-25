@@ -5,7 +5,7 @@ name	hash	note
 -::t_armageddon::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	only in Complete, no helper fits
 -::t_armageddon::execute(t_combat_creature &)	48ba72c49301	equal to 2002
 -::t_armageddon::generate_combat_ai_action_list(t_combat_ai &)	c3ac5c509ef7	equal to 2002
--::t_armageddon::impact(t_counted_ptr<t_combat_creature>, t_map_point_2d, bool)	ad65c398e6a3	2002 has an assertion behind the spell power (0x23, 0x20: a condition of 12 bytes, as two comparisons with near variables or a bool parameter give it); its text is not known
+-::t_armageddon::impact(t_counted_ptr<t_combat_creature>, t_map_point_2d, bool)	50361e6de035	2002 has an assertion behind the spell power (0x23, 0x20: a condition of 12 bytes, as two comparisons with near variables or a bool parameter give it); its text is not known
 -::t_armageddon::initiate_remote_casting()	6b4c700ca9a6	only in Complete, no helper fits
 -::t_armageddon::t_armageddon(t_battlefield &, t_spell)	1da7d7e45f73	equal to 2002
 -::t_choking_gas::ai_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
@@ -42,7 +42,7 @@ t_area_spell::can_cast(const t_screen_point &) const	b04214c07f0f	equal to 2002
 t_area_spell::evaluate_overlap(const t_combat_creature &, const t_combat_creature &, t_ai_area_target_list &) const	d4d16199480c	equal to 2002
 t_area_spell::evaluate_target(const t_map_point_2d &, t_ai_area_target_list &) const	e38525b19252	equal to 2002
 t_area_spell::evaluate_targets(t_ai_area_target_list &) const	a89658c7c114	equal to 2002
-t_area_spell::execute(t_combat_creature &)	03334f5d242d	equal to 2002
+t_area_spell::execute(t_combat_creature &)	9159dda94280	equal to 2002
 t_area_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature>, int)	ea38b2121ed7	equal to 2002
 t_area_spell::generate_combat_ai_action_list(t_combat_ai &)	bc41813c2789	equal to 2002
 t_area_spell::get_map_point(const t_screen_point &, t_map_point_2d &) const	2b12d87bc1c2	equal to 2002
@@ -53,7 +53,7 @@ t_area_spell::initiate_remote_casting()	0e6f6632b6d7	only in Complete, no helper
 t_area_spell::launch(t_missile_type, t_counted_ptr<t_combat_creature>, t_map_point_2d, int, bool)	c11c17cc0ffc	Complete: get_ranged_target has one parameter more; the rest is equal to 2002
 t_area_spell::left_click(const t_screen_point &)	605a1e009f5f	equal to 2002
 t_area_spell::mouse_move(const t_screen_point &, std::string &)	f3c71e9c0dab	equal to 2002
-t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model>, t_map_point_2d, bool)	f192d589ba3d	equal to 2002
+t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model>, t_map_point_2d, bool)	c5732e830943	equal to 2002
 t_area_spell::t_area_spell(t_battlefield &, t_spell)	b4f911769096	equal to 2002
 t_fireball::ai_weight(const t_combat_creature &) const	9844223c0c68	equal to 2002
 t_fireball::cast(t_counted_ptr<t_combat_creature>, t_map_point_2d, int, bool)	68bf5244df0a	equal to 2002

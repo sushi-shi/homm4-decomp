@@ -701,9 +701,10 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 		{
 			for (i = 0; i < k_size; i++)
 			{
-				if (diplomacy_creatures[i].get_number() != 0)
-					cost += diplomacy_creatures[i].get_creature()->get_traits().cost[k_gold]
-						* diplomacy_creatures[i].get_number();
+				if (diplomacy_creatures[i].get_number() == 0)
+					continue;
+				cost += diplomacy_creatures[i].get_creature()->get_traits().cost[k_gold]
+					* diplomacy_creatures[i].get_number();
 			}
 			cost >>= 1;
 			if (player->ai_get_discretionary_amount(k_gold) > cost)
@@ -753,7 +754,10 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 
 	dialog = new t_dialog_charm(diplomacy_creatures, charmed_creatures, diplomacy_mastery, charm_mastery,
 	                            player->get_funds()[k_gold], frame);
-	switch (dialog->run_modal())
+
+	int result = dialog->run_modal();
+
+	switch (result)
 	{
 		case t_dialog_charm::k_result_close:
 			return;
@@ -993,11 +997,7 @@ t_player_color t_army::get_owner_color() const
 VA(0x005232a0, 0x29)
 t_player_color t_army::get_player_color() const
 {
-	t_player* owner = get_owner();
-
-	if (owner != 0)
-		return owner->get_color();
-	return m_initial_color;
+	return get_owner_color();
 }
 
 VA(0x005232d0, 0x6)
@@ -1741,7 +1741,7 @@ void t_army::compute_initial_alignment_and_xp()
 
 				t_creature_traits const& traits = get_traits(creature->get_creature_type());
 
-				m_initial_growth += traits.growth * traits.experience / 7;
+				m_initial_growth += traits.growth * traits.experience / k_days_in_week;
 			}
 		}
 	}

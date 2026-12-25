@@ -33,5 +33,6 @@ git grep -nE "m_(unknown|unused)_" include src
 homm4 sema shape ADDRESS        # the calls of the debug build: getters that name a member
 ```
 
-On 25 December 2026: 4 open placeholders, all in `t_adventure_map` and most likely only alignment; 145 stay, most of them
-effects of artifacts and kinds of damage that the game counts and never uses.
+On 25 December 2026 no place was open. 145 names without a meaning stay, most of them effects of artifacts and kinds of damage
+that the game counts and never uses.
+[Reconstruction debt](../todos/reconstruction_debt.md) has the numbers of the last round.

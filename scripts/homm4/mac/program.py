@@ -67,6 +67,7 @@ class Program:
         self.glue: dict[int, str] = {}
         self.functions: dict[int, Function] = {}
         self._find()
+        self.thunks = self._thunks()
         self.virtual = self._dispatcher()
         for function in self.functions.values():
             self._read(function)
@@ -129,6 +130,13 @@ class Program:
                 row = []
         return best
 
+    def system(self, start: int, depth: int = 2) -> bool:
+        """Whether the function calls the Mac's system, itself or in what it calls."""
+        own = {name.name for name in self.pef.imports if not name.library.startswith(("MSL", "ZShared"))}
+        events = self.functions[start].events
+        return (any(event.kind == "import" and event.what in own for event in events)
+                or depth > 0 and any(event.kind == "call" and self.system(event.what, depth - 1) for event in events))
+
     def unit(self, start: int) -> int:
         """The number of the unit that holds the function; units without an initializer count with the next one."""
         return bisect_left(self.initializers, start)
@@ -141,7 +149,20 @@ class Program:
     def vector(self, offset: int) -> int | None:
         """The function of a transition vector."""
         place = self.pef.pointers.get(offset)
-        return place.offset if isinstance(place, Place) and place.section == CODE else None
+        return self.thunks.get(place.offset, place.offset) if isinstance(place, Place) and place.section == CODE else None
+
+    def _thunks(self) -> dict[int, int]:
+        """What a table of a second base holds: `addi r3,r3,-OFFSET` and a jump to the function. Not a function of the source."""
+        found = {}
+        for start, function in self.functions.items():
+            first, jump = self.words[start // 4:start // 4 + 2] if function.size == 8 else (0, 0)
+            if first >> 16 == 0x3863 and jump >> 26 == 18 and not jump & 3:
+                there = start + 4 + signed(jump & 0x3FFFFFC, 26)
+                if there in self.functions:
+                    found[start] = there
+        for start in found:
+            del self.functions[start]
+        return found
 
     @cache
     def tables(self) -> dict[int, Table]:
@@ -196,7 +217,7 @@ class Program:
                 elif there in self.glue:
                     events.append(Event("import", self.glue[there], here))
                 elif there is not None:
-                    events.append(Event("call", there, here))
+                    events.append(Event("call", self.thunks.get(there, there), here))
                 for register in (0, *range(3, 13)):
                     forget(register)
                 slot = None

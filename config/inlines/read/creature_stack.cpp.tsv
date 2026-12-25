@@ -34,7 +34,7 @@ t_creature_stack::get_anti_stealth_level() const	5d1427d42fc1	read beside 2002, 
 t_creature_stack::get_army_move_bonus(bool) const	2561bc672c9e	read beside 2002, nothing lost
 t_creature_stack::get_army_move_cost(t_terrain_type) const	73af01112cdd	read beside 2002, nothing lost
 t_creature_stack::get_army_move_multiplier(bool) const	d6d3ea2e4fc6	read beside 2002, nothing lost
-t_creature_stack::get_army_name() const	8b8d35b70a4d	read beside 2002, nothing lost
+t_creature_stack::get_army_name() const	c8aee20af2b1	read beside 2002, nothing lost
 t_creature_stack::get_artifact(t_artifact_slot) const	47a8d9aa2099	read beside 2002, nothing lost
 t_creature_stack::get_backpack_count() const	44f218f2509f	read beside 2002, nothing lost
 t_creature_stack::get_backpack_slot(int) const	47a8d9aa2099	read beside 2002, nothing lost

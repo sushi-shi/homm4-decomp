@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::play_sound(t_spell)	a9f3b077daf2	read beside 2002, no difference
+-::play_sound(t_spell)	438677c34915	read beside 2002, no difference
 t_adventure_event_spells_effect::execute_event(t_adventure_map *, const t_saved_game_header &)	6b7bad4e52c4	read beside 2002, no difference
 t_adventure_event_spells_effect::read(std::streambuf &, int)	82491217251d	read beside 2002, no difference
 t_adventure_event_spells_effect::t_adventure_event_spells_effect()	7ee5bcbbab32	read beside 2002, no difference

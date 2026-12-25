@@ -31,7 +31,6 @@ same constant twice	src/game/*	*k_price *	The prices of different buildings.
 same constant twice	src/game/*	*k_bonus *	What different places of the map give.
 same constant twice	src/game/adventure_events_*	*k_block_size *	Each event has its own buffer.
 same constant twice	src/game/obstacle_type.cpp	*k_keyword_count *	The lengths of two tables, which happen to agree.
-same constant twice	src/game/weekly_generator.cpp	*k_days_in_week *	Two objects of the map count the days of the week for themselves.
 same constant twice	src/game/heroes4.cpp	*k_text_access_cheat_menu *	The game has the object twice: 0x00aa6390 in cheats, 0x00abd7b8 in heroes4.
 same constant twice	src/game/new_map_options_dialog.cpp	*k_text_win_condition *	The game has the object twice: 0x00ab9a00 in dialog_network_setup, 0x00ac0540 here.
 same constant twice	src/game/new_map_options_dialog.cpp	*k_text_name *	The game has the object twice: 0x00ab9958 in dialog_network_setup, 0x00ac0510 here.
@@ -193,11 +192,6 @@ bare block	src/game/abstract_adventure_map.cpp	{	init destroys each of its two r
 bare block	src/game/town_window.cpp	{	The first dialog of the caravans is destroyed before the dialog that the player chose opens.
 bare block	src/game/campaign_file_header.cpp	{	The filter writes its rest into the buffer when it is destroyed, and that has to come before copy_buffer.
 bare block	src/game/adventure_map.cpp	{	The filters write their rest, and the list of waiting objects ends, before the next statement: 2002 has the destructors at the same places and no helper.
-device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	int*gold = m_player->get_funds()[[]k_gold];	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	int*total_cost = 0;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 bare number:font size	*	*get_font(*	The name of the function says what the number is. Equal sizes had no common name: the Chinese edition changed single ones, 16 to 18 in dialog_booty, mage_guild_window and new_map_dialog, 16 to 14 in dialog_marketplace. A size that stands in a file for three places of one kind has a name there.
 bare number:color	*	*t_pixel_24*(*	The three numbers are the color, and what it is for stands beside them, most often set_drop_shadow. The code makes it at each place, so there was no object with a name.
 bare number:screen size	*	*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
@@ -350,7 +344,6 @@ compiler expansion	include/game/counted_ptr.h	*	The code is the same with that o
 bare block	src/game/adventure_frame.cpp	{	The size has a place in the frame that a variable of the outer block never gets; the first message is destroyed before the map is written.
 device for the inliner	src/game/adv_temple.cpp	bool*has_unaffected*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/teleport_ability.cpp	t_battlefield&*battlefield*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*caster.belongs_to_defender();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/seminary_window.cpp	t_skill*skill;	Nobody reads it, but the debug build of 2002 constructs it, and with it the function is exact with both compilers.
 device for the inliner	src/game/army_info_window.cpp	int*bonus*=*0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/mage_guild_window.cpp	t_town_type*town_type*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -369,5 +362,358 @@ same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_fo
 same function twice	src/game/dialog_network_join.cpp	*t_simple_hidden_button::is_contained *	Two classes, each in the unnamed namespace of its file.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*bottom_rect*	The debug build of 2002 constructs it: without it one call is missing there.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*right_rect*	The debug build of 2002 constructs it: without it one call is missing there.
-device for the inliner	src/game/window_background.cpp	t_screen_rect*layer_rect;	The debug build of 2002 constructs it: without it one call is missing there.
 said to be unused	src/game/new_map_options_dialog.cpp	*five unused ones are ours*	Each of them says so for itself below.
+device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	int*gold = m_player->get_funds()[[]k_gold];*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	int*total_cost = 0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+warning of clang:integer-division	src/game/ai_value.cpp	*	Retail bug, with a remark there.
+warning of clang:integer-division	src/game/player.cpp	*get_nobility_bonus() / 100;	Retail bug, with a remark there.
+warning of clang:integer-division	src/game/angle.cpp	*distance.y / 2*	Half a pixel is lost, which no player can see.
+warning of clang:integer-division	src/game/combat_model_window.cpp	position.y = *	Half a pixel is lost, which no player can see.
+warning of clang:integer-division	src/game/dialog_campaign.cpp	/ (data->*	The bits of a second make whole bytes.
+device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*caster.belongs_to_defender();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/window_background.cpp	t_screen_rect*layer_rect;*	The debug build of 2002 constructs it: without it one call is missing there.
+assignment in a condition	src/game/ai_value.cpp	*(at_sea = effect.affects_sea())*	So it stays without a value where affects_land() is false. That is what the game does, and the remark there says what comes of it.
+bare number:in code	*	*convert_to_16_bit(*	A color: red, green and blue of 0 to 255.
+bare number:in code	*	*t_blend_window(t_pixel_24(0, 0, 200), *	The color and the opacity of the bar on a chosen line.
+bare number:in code	*	m_gold = [0-9]*;	What the roll in the case above gives.
+bare number:in code	*	*strtol(*, 10);	The base of the number.
+bare number:in code	*	*get_spell_icon(*, 180)*	The size of the largest pictures of the spells.
+bare number:in code	*	*t_blended_bitmap_window(*, true, 4);	The opacity of the pale picture behind the text.
+bare number:in code	*	set_delay([0-9]*);*	A time in milliseconds.
+bare number:in code	*	*_callback.start([0-9]*	A time in milliseconds.
+bare number:in code	*	pause([0-9]*);	A time in milliseconds.
+bare number:in code	*	*display_action_message(message, 1500);	A time in milliseconds.
+bare number:in code	*	*m_frame_delay(100)*	A time in milliseconds.
+bare number:in code	*	m_frame_delay = 100;	A time in milliseconds.
+bare number:in code	*	*m_frames_per_second(10)*	The name says what the number is; the file of the model can give another.
+bare number:in code	*	*pubseekpos(* - 4*);	The length of an unpacked file stands in the last four bytes.
+bare number:in code	*	*new t_memory_buffer_counted(200)*	The bytes that the buffer grows by.
+bare number:in code	*	*(count + 7) / 8;	The bytes that so many bits need.
+bare number:in code	*	*(bit_count + 7) / 8;	The bytes that so many bits need.
+bare number:in code	*	*scouting_range * scouting_range * 4;	The square of the range, in halves of a cell.
+bare number:in code	*	*magic_resistance* 100)*	A percentage.
+bare number:in code	*	*get_basic_spell_power(k_spell_mana, 0, 100)*	The power with the full percentage.
+bare number:in code	*	*get_attacks(*) + 1) */ 4;	The mean of the two damages, and of one attack and all of them: two times a half.
+bare number:in code	*	** target.get_number() / 4;	The mean of the two damages, and of one attack and all of them: two times a half.
+bare number:in code	*	*istance < 4)	The cost of the way that the attacker came, and a step costs 100: whoever attacks without moving is not struck first.
+bare number:in code	*	*get_random_parchment([0-9]);	The level of the spell.
+bare number:in code	*	if (row->size() > [0-9])	The column that the next line reads may be missing.
+bare number:in code	*	if (item->m_count < 9999)	So many can be bought at once.
+bare number:in code	include/game/adventure_map.h	m_victory_timer = 3;	Nobody counts it down; the saved game keeps it.
+bare number:in code	include/game/battlefield.h	if (distance > 500)	The cost of the way: more than five steps on ordinary ground.
+bare number:in code	include/game/circle_calculator.h	m_point_count = [48];	The points that the lines above have set.
+bare number:in code	include/game/combat_creature.h	*m_shots *10*	The cheat gives at least ten shots.
+bare number:in code	include/game/combat_terrain_map.h	*new_cost = 100)	The cost of a step on ordinary ground.
+bare number:in code	include/game/draw_adventure_tile.h	std::fill_n(*0xfffffffful);	All bits of a column.
+bare number:in code	include/game/draw_adventure_tile.h	*+ column + 32;	The right half of a tile of 64 pixels.
+bare number:in code	include/game/draw_terrain.h	if (mask.get_bits() == 4*	One bit of the mask: the corner that no other covers.
+bare number:in code	include/game/material_array.h	int *result = 1000000000;	More than any number of times that the materials can suffice.
+bare number:in code	include/game/random.h	m_seed = m_seed * 214013L + 2531011L;	The generator of the runtime library has these numbers.
+bare number:in code	src/game/battlefield.cpp	*m_magic_dampener_bonus* 100*	A percentage.
+bare number:in code	src/game/battlefield.cpp	if (point.column + point.row <= 54)	The corner at the top, as the comment above says.
+bare number:in code	src/game/battlefield.cpp	m_vertices.get(*(height + 2) / 4);	The mean of four heights, rounded.
+bare number:in code	src/game/battlefield.cpp	*new t_timed_window(*	The times are in milliseconds.
+bare number:in code	src/game/battlefield.cpp	amount = *	What regeneration gives back, by the level for a hero.
+bare number:in code	src/game/battlefield.cpp	*45 - int(atan2(*	An angle in degrees.
+bare number:in code	src/game/battlefield.cpp	int *best = 500;	More than any difference of two angles.
+bare number:in code	src/game/battlefield.cpp	int *index = (angle.angle * 4 + 45) / 90 *	The nearest of the sixteen directions, in steps of 22.5 degrees.
+bare number:in code	src/game/battlefield.cpp	*wall_step > 4)	More than four steps behind the wall nothing is seen.
+bare number:in code	src/game/battlefield.cpp	*previous_step > 4)	More than four steps behind the wall nothing is seen.
+bare number:in code	src/game/battlefield.cpp	} while (step > 0 && turns < 4);	No path of more than four turns is looked for.
+bare number:in code	src/game/battlefield.cpp	result?direction + 4? = false;	The opposite direction.
+bare number:in code	src/game/battlefield.cpp	losses?i? = * * 10 / m_initial_hits?i?;	In tenths of the army.
+bare number:in code	src/game/battlefield.cpp	alpha = 8;	About half of k_opaque_alpha: another object covers this one.
+bare number:in code	src/game/battlefield_terrain_map.cpp	maximum = *	How far two neighbours may differ in height; a diagonal step is one and a half.
+bare number:in code	src/game/castle_gate.cpp	*t_attackable_obstacle(cache, 100)*	The hit points of the gate.
+bare number:in code	src/game/castle_gate.cpp	*m_hit_points - m_wounds) * 3 + *	The pictures of the gate: whole, and two that are damaged.
+bare number:in code	src/game/combat_ai_melee_action.cpp	*turns*[0-9]*	What the computer counts at most, and for a target that it cannot reach.
+bare number:in code	src/game/combat_ai_melee_action.cpp	m_attack_angle.path_cost = creature.get_combat_movement() * 10;	The ten turns of the target that it cannot reach.
+bare number:in code	src/game/*	*(angle.angle + 180) % 360;	The opposite angle, in degrees.
+bare number:in code	src/game/combat_area_shader.cpp	set_alpha(*battlefield, 5);	The opacity of the shader.
+bare number:in code	src/game/combat_context_coliseum.cpp	m_defenders->add(*	The place in the army.
+bare number:in code	src/game/combat_creature.cpp	m_block_chance = 30;	A percentage.
+bare number:in code	src/game/combat_creature.cpp	time = 5;	In turns: what counts when there is no target.
+bare number:in code	src/game/*	speed += 3;	What the spell in the line above gives.
+bare number:in code	src/game/*	luck += 5;	What the spell in the line above gives.
+bare number:in code	src/game/*	morale += 5;	What the spell in the line above gives.
+bare number:in code	src/game/*	morale -= 10;	What the spell in the line above takes.
+bare number:in code	src/game/creature_stack.cpp	result += 5;	What the spell in the line above gives.
+bare number:in code	src/game/hero.cpp	result += 3;	What the spell in the line above gives.
+bare number:in code	src/game/combat_creature.cpp	damage += (damage + 3) / 4;	A quarter more, rounded up.
+bare number:in code	src/game/combat_creature.cpp	damage += damage / 4;	A quarter more.
+bare number:in code	src/game/combat_creature.cpp	if (chance * number >= 500)	The chance is of 1000, and from one half on the computer counts with it.
+bare number:in code	src/game/attack.cpp	if (m_attacker_count * chance < 500)	The chance is of 1000.
+bare number:in code	src/game/combat_creature.cpp	damage = (damage * 7 + 5) / 10;	A chance of 30 percent to block, rounded.
+bare number:in code	src/game/combat_creature.cpp	movement += 600;	What the ability in the line above gives.
+bare number:in code	src/game/combat_creature.cpp	movement += 15000;	The comment at t_cheating_state names the numbers.
+bare number:in code	src/game/combat_creature.cpp	*movement* 1200*	The comment at t_cheating_state names the numbers.
+bare number:in code	src/game/combat_creature.cpp	*arc = [0-9]*;	An angle in degrees.
+bare number:in code	src/game/combat_creature.cpp	duration = 3;	In turns, for the spells of the case.
+bare number:in code	src/game/combat_creature.cpp	length += 8;	Rounds the division by 16 in the next line.
+bare number:in code	src/game/combat_creature.cpp	m_terrain_bonus = 25;	A percentage.
+bare number:in code	src/game/combat_creature.cpp	damage = damage * 2 / 3;	What good luck leaves of the damage.
+bare number:in code	src/game/combat_creature.cpp	speed += 1000;	More than any speed: who has good morale comes first, who has bad morale last.
+bare number:in code	src/game/combat_creature.cpp	if (9 - m_morale_roll < -get_morale())	The highest of the ten numbers of the roll.
+bare number:in code	src/game/combat_creature.cpp	angle = (angle - direction_angle + 720) % 360;	An angle in degrees; two full turns keep it from being negative.
+bare number:in code	src/game/combat_creature.cpp	if (angle > 180)	An angle in degrees.
+bare number:in code	src/game/combat_creature.cpp	*size* 4*	The size of a small footprint: a larger one is drawn as if it stood farther back.
+bare number:in code	src/game/combat_creature.cpp	*turn_movement* 100*	At least one cell in a turn.
+bare number:in code	src/game/combat_header_table.cpp	*m_*	The clock has two times twelve hours, and the minutes have two digits.
+bare number:in code	src/game/combat_model_window.cpp	m_repeat_count = *	The comment in the line above names the seconds.
+bare number:in code	src/game/combat_model_window.cpp	set(get_combat_actor_model(type, m_scale), 3);	How many creatures the window shows.
+bare number:in code	src/game/combat_obstacle_placer.cpp	chance = 20;	Of the 1000 of the roll in examine.
+bare number:in code	src/game/combat_obstacle_placer.cpp	data.chance = 200;	Of the 1000 of the roll in examine.
+bare number:in code	src/game/combat_obstacle_placer.cpp	cut_path(*[47]);	The width of the path, in cells.
+bare number:in code	src/game/combat_obstacle_placer.cpp	int *result = 5;	The weight of a place that has nothing beside it.
+bare number:in code	src/game/combat_obstacle_placer.cpp	int *terrain_weight = 100;	A percentage.
+bare number:in code	src/game/combat_obstacle_placer.cpp	int distance = (size.row + size.column - 2) / 3;	Two thirds of the mean side.
+bare number:in code	src/game/combat_path_finder_base.cpp	first.move_cost = 100;	The cost of a step on ordinary ground.
+bare number:in code	src/game/combat_spell*	*cost * 10*	Ten points of damage for each spell point.
+bare number:in code	src/game/combat_spell_single_target.cpp	int *new_damage = damage * 3 / 2;	Half as much again.
+bare number:in code	src/game/combat_terrain_map.cpp	if (movement > [24]00)	Only where the half or the quarter in the next line is dearer than a step of 100.
+bare number:in code	src/game/combat_terrain_map.cpp	*.cost*	The cost of a step, where 100 is that on ordinary ground.
+bare number:in code	src/game/combat_user_action.cpp	if (square >= 25)	The square of five pixels.
+bare number:in code	src/game/combat_window.cpp	*high* 255*	The greatest height that a vertex can store.
+bare number:in code	src/game/fire_ring.cpp	radius = 24;	In sixteenths of a cell.
+bare number:in code	src/game/fire_ring.cpp	*distance *	In sixteenths of a cell.
+bare number:in code	src/game/fire_ring.cpp	get_basic_target_list(battlefield, position, 0, 3, targets);	The size of the creature in the middle; here none stands there.
+bare number:in code	src/game/attack.cpp	*m_attacker_count + 9) / 10*	One of ten attackers, rounded up.
+bare number:in code	src/game/attack.cpp	k_combat_random_hypnotize) < 3	Three of the ten numbers of the roll.
+bare number:in code	src/game/attack.cpp	int *damage = m_attacker_count * 30;	What the lightning of one creature does.
+bare number:in code	src/game/panic.cpp	if (data->cost > 600)	The cost of six steps on ordinary ground.
+bare number:in code	src/game/panic.cpp	if (difference > 20)	An angle in degrees.
+bare number:in code	src/game/play_combat_flight.cpp	*walk_distance* 80*	The spell lets a creature that walks fly at least so fast.
+bare number:in code	src/game/move_missile.cpp	m_rise -= 4;	The path of the missile is a parabola.
+bare number:in code	src/game/network_combat.cpp	*bonus* 100*	A percentage.
+bare number:in code	src/game/quicksand.cpp	m_shader->set_alpha(m_battlefield, 13);	The opacity of the shader.
+bare number:in code	src/game/spell_displacement.cpp	*direction*16*	The cursor has sixteen directions.
+bare number:in code	src/game/spell_sparks.cpp	int *arc = 180;	An angle in degrees.
+bare number:in code	src/game/spell_sparks.cpp	int *range = 3;*	The comment says what it is.
+bare number:in code	src/game/threat_footprint.cpp	if (is_threatened && arc < 360)	An angle in degrees.
+bare number:in code	src/game/summon_obstacle.cpp	if (distance < 5)	In cells: so near to a creature nothing is placed.
+bare number:in code	src/game/summoning_spell.cpp	points = battlefield.get_placement_points(center, *creature, 64);	In sixteenths of a cell: places up to four cells farther than the nearest one count too.
+bare number:in code	src/game/summoning_spell.cpp	int *best = 7;	The greatest difference that two of the eight directions can have.
+bare number:in code	src/game/abstract_combat_creature.cpp	if (resistance >= 100)	A percentage.
+bare number:in code	src/game/ai_combat_data_cache.cpp	maximum_distance = *	In sixteenths of a cell.
+bare number:in code	src/game/ai_combat_data_cache.cpp	int best_time = 100;	More turns than any path takes.
+bare number:in code	src/game/ai_combat_data_cache.cpp	radius = [0-9]*;	The radius of the spell or shot in the case above, in halves of a cell.
+bare number:in code	src/game/ai_combat_data_cache.cpp	*radius * 8,*	In sixteenths of a cell.
+bare number:in code	src/game/ai_combat_data_cache.cpp	(creature.get_footprint_size() + radius) * 2 + 4)	In halves of a cell.
+bare number:in code	src/game/ai_combat_data_cache.cpp	mark_circles(battlefield, map, creature, value, 0, 6);	The argument is minimum_radius, in cells.
+bare number:in code	src/game/ai_value.cpp	*get_level() + 10 + power)*	The formula of the damage of a spell, by the skill and the level.
+bare number:in code	src/game/battlefield.cpp	limit = (attacker.get_attack_range() * 2 *	Half of the reach on both sides, in sixteenths of a cell.
+bare number:in code	src/game/creature_stack.cpp	result = 4;	What the damage of a shot is divided by.
+bare number:in code	include/game/adv_object_model.h	m_right_edges_blocked(4, false)*	The four corners and edges of an object of one cell.
+bare number:in code	src/game/stoning_animation.cpp	saturation -= 16;	How much color each step takes.
+bare number:in code	src/game/stoning_animation.cpp	*hue_delta == 256*	The whole way to the new hue.
+bare number:in code	src/game/stoning_animation.cpp	brightness += 15;	How much each step gives.
+bare number:in code	src/game/stoning_animation.cpp	saturation += 25;	How much each step gives.
+bare number:in code	src/game/stoning_animation.cpp	m_creature.set_color(430, 256,*	The hue of ice, and the whole way to it.
+bare number:in code	src/game/simulated_combat.cpp	set_enchantment(spell, *	A percentage.
+bare number:in code	src/game/simulated_combat.cpp	other->set_first_casualty_time(100);	More turns than a fight has: this one lost nobody.
+bare number:in code	src/game/sound.cpp	if (volume >= 100)	A percentage.
+bare number:in code	src/game/abstract_adventure_map.cpp	if (code <= 255)*	The comment says what greater codes are.
+bare number:in code	src/game/adv_abandoned_mine.cpp	income = *	What a mine of the material counts for in the income of the map.
+bare number:in code	src/game/adv_blacksmith.cpp	result.reserve(22);	About so many artifacts are found.
+bare number:in code	src/game/adv_fountain.cpp	*amount*12*	The least that a hero gets.
+bare number:in code	src/game/adv_fountain.cpp	dialog->add_*(20*true);	The percentage that the icon shows.
+bare number:in code	src/game/adv_mana_vortex.cpp	*k_registration(k_adv_object_mana_recharger, 5);	The subtype that the object is registered for.
+bare number:in code	src/game/adv_move_booster.cpp	*amount = *	What the object of the case gives.
+bare number:in code	src/game/adv_move_booster.cpp	show_dialog(army, 200, *	The dialog shows the movement that the creatures get.
+bare number:in code	src/game/adv_object_list_image.cpp	*k_*_buildings*	At how many buildings the bar is full.
+bare number:in code	src/game/adventure_events_base.cpp	int k_memory_event_buffer_size = 200;	A variable of the game with a name.
+bare number:in code	src/game/*	int k_* = [0-9]*;	A variable of the game with a name.
+bare number:in code	src/game/adventure_treasure_map.cpp	int gray = (red + green + blue) / 3;	The mean of the three colors.
+bare number:in code	src/game/adventure_ai.cpp	if (m_map.get_day() % 3 == 0*	Every third day the army looks at the whole map.
+bare number:in code	src/game/adventure_ai.cpp	int day = m_map.get_day() % 5;	Every fifth day the caravans are looked at.
+bare number:in code	src/game/adventure_ai.cpp	if (get_terrain_cost(tile.get_terrain()) > 100)	The cost of a step on ordinary ground.
+bare number:in code	src/game/adventure_ai.cpp	int chance = army.get_patrol_radius() == -1 ? 3 : 2;	One of so many times and one more, as the comment below says.
+bare number:in code	src/game/adventure_ai.cpp	if (row_offset * row_offset + column_offset * column_offset > 36)	The square of six cells.
+bare number:in code	src/game/adventure_ai.cpp	if (difference < 5)	Directions with almost as many cells count as the best one.
+bare number:in code	src/game/adventure_ai.cpp	result = m_player->get_material_value(k_gold) * *	What the hall gives in a week more than the village hall does.
+bare number:in code	src/game/adventure_ai.cpp	*get_movement(), 600), true);	The cost of six steps on ordinary ground.
+bare number:in code	src/game/adventure_ai.cpp	*best_step_count > 3*	No farther away than three steps.
+bare number:in code	src/game/adventure_ai.cpp	if (count >= [34])	For the size of the map in the case above.
+bare number:in code	src/game/adventure_ai.cpp	*seed_position(points, army->get_max_movement() + 400);	So much farther than the army comes in a day, for what stands beside its way.
+bare number:in code	src/game/adventure_ai.cpp	*max_hero_count* 4*	The most heroes that the computer hires.
+bare number:in code	src/game/adventure_enemy_marker.cpp	*t_adv_path_sector::k_size + 4*	Two cells more on each side of the sector.
+bare number:in code	src/game/adventure_enemy_marker.cpp	*move_cost = 3;	A straight step costs two, and a diagonal one half as much again.
+bare number:in code	src/game/adventure_frame.cpp	m_scroll_step = 25;	In pixels.
+bare number:in code	src/game/adventure_frame.cpp	hero->set_spell_points(1000);	What the cheat gives.
+bare number:in code	src/game/adventure_frame.cpp	m_selected_army->change_movement(1000000);	What the cheat gives.
+bare number:in code	src/game/adventure_frame.cpp	army.add(type, 20);	What the cheat gives.
+bare number:in code	src/game/adventure_frame.cpp	if (border_distance < 5)	In pixels: nearer to the border the map scrolls faster.
+bare number:in code	src/game/adventure_frame.cpp	step *= 4;	Four times as fast at the border.
+bare number:in code	src/game/adventure_frame.cpp	dialog->init_dialog(this, k_text_market_place, k_text_market_place_intro, 3);	The rate of exchange: that of three marketplaces.
+bare number:in code	src/game/adventure_map.cpp	handler->increment(*	The bytes that have been read or written, for the bar of the progress.
+bare number:in code	src/game/adventure_map.cpp	int *vertex_count = (header.size * (header.size + 4) - 3) * header.level_count / 2;	The corners of the tiles of a map that stands on its tip.
+bare number:in code	src/game/adventure_map.cpp	*set_id_counter(0x80000000);	A game from before version 24 does not tell the next number; this is far above all that it holds.
+bare number:in code	src/game/adventure_map.cpp	*clockwise(direction, 3))*	Three eighths of a turn: the neighbour seen from the other cell.
+bare number:in code	src/game/adventure_map.cpp	player.gain(*	What the cheat gives.
+bare number:in code	src/game/adventure_map.cpp	int *chance = 50;	A percentage.
+bare number:in code	src/game/adventure_path_finder.cpp	*radius* 3*	The path that is shown needs only the danger near the army.
+bare number:in code	src/game/adventure_path_finder.cpp	step.to.move_cost = *	The cost of a step: 100 on ordinary ground, a dirt road or the sea, 75 on a better road or a bridge.
+bare number:in code	src/game/ai_value.cpp	*(best_*nse + 1) / 20 * k_tactics_values*	Always 0: it divides whole numbers.
+bare number:in code	src/game/ai_value.cpp	*get_skill(k_skill_offense)*	The comment above says what is wrong with it.
+bare number:in code	src/game/ai_value.cpp	*power*10*	The formula of the damage of a spell, by the skill and the level.
+bare number:in code	src/game/ai_value.cpp	result = skill.mastery * 20;	The formula of the function, by the skill.
+bare number:in code	src/game/ai_value.cpp	float *factor = effect.get_amount() / 200;	A percentage, and the defense counts as half of the value.
+bare number:in code	src/game/ai_value.cpp	while (!artifacts.empty() && count < 4)	So many exchanges are tried at most.
+bare number:in code	src/game/army.cpp	*experience * (hero.get_level() - 1) / 10;	A tenth more for each level.
+bare number:in code	src/game/army.cpp	if (experience < get_experience_value() * 3)	Three times as strong as the other army.
+bare number:in code	src/game/army.cpp	set_patrol_radius(3);	In cells; an army that guards has no radius in the file.
+bare number:in code	src/game/random_monster.cpp	m_patrol_radius = 3;	In cells; an army that guards has no radius in the file.
+bare number:in code	src/game/army.cpp	if (move_cost > 500 *	The cost of five steps on ordinary ground.
+bare number:in code	src/game/artifact_effect.cpp	m_set = [34];	The number of the set, as in the cases before it.
+bare number:in code	src/game/bink_wrapper.cpp	*_bits == [456])	The bits of a color in a pixel; the constant of Bink has the same numbers in its name.
+bare number:in code	src/game/bitmap_group.cpp	if (result == 4)	The greatest depth that an image can have.
+bare number:in code	src/game/blend_window.cpp	*m_opacity* 15*	The greatest opacity; the file does not see k_opaque_alpha.
+bare number:in code	src/game/cache_base.cpp	*get_total_physical_memory() / 8*	An eighth of the memory.
+bare number:in code	src/game/campaign_file.cpp	int *size = 4096;	The bytes that are read at a time.
+bare number:in code	src/game/cross_campaign_carryover.cpp	*new t_memory_buffer_counted(4096)*	The bytes that the buffer grows by.
+bare number:in code	src/game/castle_window.cpp	if (index < 3)	The first three pictures have the same name in both layouts.
+bare number:in code	src/game/compressed_filter.cpp	for (int i = 6; *	The comment says what the bytes are.
+bare number:in code	src/game/creature.cpp	*result* 100*	The cost of a step on ordinary ground.
+bare number:in code	src/game/creature.cpp	result -= 50;	What a creature saves on its own ground.
+bare number:in code	src/game/creature.cpp	*number* 256*	One creature: the number is in parts of 256.
+bare number:in code	src/game/creature_bank.cpp	if (m_growth?i?.amount >= 0x100)	One creature: the number is in parts of 256.
+bare number:in code	src/game/player.cpp	if (m_fractional_funds?material? >= 256)	One piece: the number is in parts of 256.
+bare number:in code	src/game/creature_array.cpp	result += 1000;	What a lighthouse of the team gives.
+bare number:in code	src/game/creature_detail_display.cpp	*create_text(*, 12);	The height of the font.
+bare number:in code	src/game/creature_stack.cpp	*range >= [24]0)	In cells: the range at which the effect of a shot is halved.
+bare number:in code	src/game/creature_stack.cpp	int result = get_combat_movement() * 11 / 25 + 1200;	The formula of what the function is named after.
+bare number:in code	src/game/creature_stack.cpp	*result* 3000*	The most that a creature can move in a day without a bonus.
+bare number:in code	src/game/creature_stack.cpp	::read(stream, m_bonuses, 8 * sizeof(int));	An older version had eight bonuses.
+bare number:in code	src/game/dialog_campaign.cpp	size = 3;	The number of the picture, by the size of the map.
+bare number:in code	src/game/dialog_campaign.cpp	time = m_voice_over_time * 1000;	From seconds to milliseconds.
+bare number:in code	src/game/dialog_campaign.cpp	m_voice_text->set_scroll_position(20);	In pixels.
+bare number:in code	src/game/dialog_campaign.cpp	int volume = get_sound_volume() - 700;	In hundredths of a decibel: the music stays below the voice.
+bare number:in code	src/game/dialog_campaign.cpp	/ (data->get_bits_per_sample() * *	The bits of a byte.
+bare number:in code	src/game/sound.cpp	*wBitsPerSample / 8 * *	The bits of a byte.
+bare number:in code	src/game/dialog_caravan_view.cpp	add_caravans_for_town(town, -1000);	A number that no player has: nobody is left out.
+bare number:in code	src/game/dialog_combat_creature.cpp	create_text_window(*, 16, *	The height of the font.
+bare number:in code	src/game/dialog_combat_creature.cpp	*get_combat_movement() / 300*	The dialog shows the movement in steps of this size.
+bare number:in code	src/game/dialog_combat_results.cpp	add_text(text, "combat_results_text", 20, true, true);	The height of the font.
+bare number:in code	src/game/scenario_info_window.cpp	set_text("map_description", *, 18, true);	The height of the font.
+bare number:in code	src/game/main_menu.cpp	font_size = *	The height of the font, by the width of the screen.
+bare number:in code	src/game/dialog_magic_gem.cpp	*[236]);	What the gem of the case gives; the comment above says what is wrong with the 3.
+bare number:in code	src/game/dialog_network_join.cpp	area->set_value([3-6]);	The row, as in the line below it.
+bare number:in code	src/game/dialog_network_join.cpp	*rand() % 5, *	One of the five difficulties, until the game of the row is known.
+bare number:in code	src/game/dialog_options_base.cpp	*new t_scrollbar(*, 0, 100, false);	A percentage.
+bare number:in code	src/game/dialog_save_game.cpp	&& get_file_name().length() <= 255)	The longest name that Windows takes.
+bare number:in code	src/game/dib_section.cpp	header.bV4BitCount = 16;	The bits of a pixel.
+bare number:in code	src/game/dib_section.cpp	int bytes_per_line = width * sizeof(unsigned short) + 3;	Rounds up to four bytes, as Windows wants for each line.
+bare number:in code	src/game/dump_entire_map_image.cpp	info_header.biBitCount = 24;	The bits of a pixel.
+bare number:in code	src/game/draw_adventure_tile.cpp	mask_shift = 4 - mask_shift;	A byte of the mask holds two columns of four bits: the shift goes from one to the other.
+bare number:in code	src/game/draw_adventure_tile.cpp	*+ column + 32;	The right half of a tile of 64 pixels.
+bare number:in code	src/game/draw_adventure_tile.cpp	if (light <= 16)	The light goes from 0 to 32, and this is its lower half.
+bare number:in code	src/game/draw_adventure_tile.cpp	unsigned int background_opacity = 16 - opacity;	The two opacities make 16.
+bare number:in code	src/game/draw_adventure_tile.cpp	: m_data(1024)	The first size of a list that grows.
+bare number:in code	src/game/font.cpp	?ptr = 0xf*;	A pixel of four bits that is quite opaque.
+bare number:in code	src/game/get_artifact_damage_modifier.cpp	m_percentage = 100;	A percentage.
+bare number:in code	src/game/hero.cpp	int result = *	What a hero of the first level has.
+bare number:in code	src/game/hero.cpp	result += 10 * (mastery + 1);	Ten points for each step of the skill.
+bare number:in code	src/game/hero.cpp	result += result * (level - 1) / 10;	A tenth more for each level.
+bare number:in code	src/game/hero.cpp	result += result / 4;	A quarter more.
+bare number:in code	src/game/hero.cpp	result += (result + 3) / 4;	A quarter more, rounded up.
+bare number:in code	src/game/hero.cpp	*m_last_toughness_offer + 3*	The comment above says it.
+bare number:in code	src/game/hero.cpp	if (total / 6 < primary_skill_count)	On the average six steps for each primary skill, with the skills that belong to it.
+bare number:in code	src/game/hero.cpp	*k_experience_table*[0-9]*	The table begins with three levels: 0, 1000 and 2000.
+bare number:in code	src/game/hero.cpp	step *= 100;	From hundreds, as the comment above says.
+bare number:in code	src/game/hero.cpp	level = 10;	Where the search for the level begins; it doubles from there.
+bare number:in code	src/game/hero.cpp	int *toughness = hero.get_level() / 3 - 1;	The skill rises with every third level, until it has caught up.
+bare number:in code	src/game/hero.cpp	int *resistance = hero.get_level() / 6 - 1;	The skill rises with every sixth level, until it has caught up.
+bare number:in code	src/game/hero.cpp	*(m_level + 9)*	A tenth more for each level.
+bare number:in code	src/game/hero.cpp	shifted_day = day + period * (i - 3) / 4;	The four materials after wood and ore.
+bare number:in code	src/game/hero.cpp	percentage += 20 * (*	Twenty percent for each step of the skill.
+bare number:in code	src/game/hero.cpp	*result* 100*	The cost of a step on ordinary ground.
+bare number:in code	src/game/hero_class_properties.cpp	costs?*? = *;	A price in gold.
+bare number:in code	src/game/heroes4.cpp	: t_windows_game("Heroes4", 107, *	The number of the icon in the resources.
+bare number:in code	src/game/heroes4.cpp	size = 390;	The size of the buffer above, less some room for what is added.
+bare number:in code	src/game/hire_hero_dialog.cpp	int *lowest_cost = 0x7fff;	More than any hero costs.
+bare number:in code	src/game/idle_processor.cpp	delay -= 5;	In milliseconds: the timer of Windows comes late.
+bare number:in code	src/game/image_sequence.cpp	name += [67];	The length of the text in the line above it.
+bare number:in code	src/game/kingdom_overview_window.cpp	set_bar_height(value, 1500, *	The movement at which the bar is full.
+bare number:in code	src/game/luck_icon_window.cpp	if (size < 44)	The size of the larger pictures.
+bare number:in code	src/game/morale_icon_window.cpp	if (size < 44)	The size of the larger pictures.
+bare number:in code	src/game/spell_icon.cpp	if (size < 100)	Between the sizes of the two sets of pictures, 52 and 180.
+bare number:in code	src/game/skill_properties.cpp	if (size < [58]2)	The size in the name of the pictures.
+bare number:in code	src/game/mage_guild_window.cpp	*if (level == [34])	The third and the fourth level have the pictures of the first and the second.
+bare number:in code	src/game/main_menu.cpp	window->init_text_only(*, 90000, *	A time in milliseconds.
+bare number:in code	src/game/main_menu.cpp	t_item_locker *locker(m_items, *	The comment above says what is wrong with the number.
+bare number:in code	src/game/map_renderer.cpp	static t_bitmap_1d<unsigned char> instance(32);	Half of the width of a tile.
+bare number:in code	src/game/map_renderer.cpp	object.draw_subimage_to(*, pos, 8);	About half of k_opaque_alpha: the object shines through what covers it.
+bare number:in code	src/game/mini_map_renderer.cpp	color = alpha_blend16(color, 0, 5);	The opacity of the shadow at the border of the unknown.
+bare number:in code	src/game/mine.cpp	m_cost[[]*	What a mine on the vein costs.
+bare number:in code	src/game/mp3_stream.cpp	int layer = 3;	The layer of an mp3.
+bare number:in code	src/game/network_manager.cpp	*m_max_payload(0x1400)*	The greatest piece of a message that is sent at once, in bytes.
+bare number:in code	src/game/network_peer.cpp	int *buffer_size = size + 100;	Room for what compress needs beyond the message.
+bare number:in code	src/game/os_file.cpp	if (result == 0xffffffff)	What SetFilePointer returns for an error.
+bare number:in code	src/game/player.cpp	result += 10;	What each building gives, as a percentage.
+bare number:in code	src/game/player.cpp	while (best_option != last && ++count <= 3)	The three best.
+bare number:in code	src/game/player.cpp	index = [34];	The column of the table above, by the ratio.
+bare number:in code	src/game/progress_bar.cpp	if (elapsed_time(m_paint_time) > 100)	A time in milliseconds.
+bare number:in code	src/game/random_monster.cpp	maximum_level = 5;	More than any level of a creature.
+bare number:in code	src/game/random_monster.cpp	maximum = 5;	More than any level of a creature.
+bare number:in code	src/game/random_monster.cpp	count = (2 * experience + 3 * creature_experience - 1) / (3 * creature_experience);	Two thirds, rounded up.
+bare number:in code	src/game/random_monster.cpp	get_random_monster_experience_range(3, minimum, maximum);	A monster of any level gets the range of this one.
+bare number:in code	src/game/recruit_dialog.cpp	*m_traits->*ense * 10)*	The dialog shows ten times the factor.
+bare number:in code	src/game/*	m_scrollbar->set_page_size((* + 4) / 5);	A fifth of the range, rounded up.
+bare number:in code	src/game/scrollbar.cpp	m_page_size = (m_max_value - m_min_value) / 5;	A fifth of the range.
+bare number:in code	src/game/report_combat_results.cpp	limit += limit * (* - 1) / 10;	A tenth more for each level.
+bare number:in code	src/game/report_combat_results.cpp	percentage += 10;	What the grail gives.
+bare number:in code	src/game/report_combat_results.cpp	*percentage* 100*	A percentage.
+bare number:in code	src/game/report_combat_results.cpp	army.expend_most_movement(310);	So much of its movement the army keeps.
+bare number:in code	src/game/resource_file_dir.cpp	unsigned long const* size = *	The length of an unpacked file stands in the last four bytes.
+bare number:in code	src/game/respawn_point.cpp	creature_experience = experience * 2 / 3;	On land the army gets two thirds.
+bare number:in code	src/game/score_computer.cpp	*period + 1 > 8)	The table above ends with the eighth period; from there on each takes five percent.
+bare number:in code	src/game/score_computer.cpp	*percent* 30*	A percentage.
+bare number:in code	src/game/script_adjust_population.cpp	*m_dwelling_number > 8)	0 for all, or one of the eight dwellings.
+bare number:in code	src/game/sequence_loader.cpp	if (m_signal.wait(100))	A time in milliseconds.
+bare number:in code	src/game/sound.cpp	Sleep(250);	A time in milliseconds.
+bare number:in code	src/game/sound.cpp	format.nSamplesPerSec = 44100;	The name says what the number is.
+bare number:in code	src/game/sound.cpp	format.wBitsPerSample = 16;	The name says what the number is.
+bare number:in code	src/game/sound.cpp	*get_bits_per_sample() / 4 * 2;	The bytes of four seconds: two halves of two.
+bare number:in code	src/game/spell_artifact_cost.cpp	costs?i? = 500;	The price in gold for the first level; each other costs twice the one before it.
+bare number:in code	src/game/thieves_guild_window.cpp	set_bar_height(*, 1, [68]);	In pixels: the borders of the bar.
+bare number:in code	src/game/thieves_guild_window.cpp	int maximum = 6000;	The bar of a weaker army is not full.
+bare number:in code	src/game/tile_color_table.cpp	*value* 255*	The greatest value of a color.
+bare number:in code	src/game/town.cpp	*add_to_spell_points(hero, 3);	What the building gives; the texts of the dialog below have the numbers too.
+bare number:in code	src/game/town.cpp	hero->add_*(*	What the building gives; the texts of the dialog below have the numbers too.
+bare number:in code	src/game/town.cpp	dialog->add_*(*	What the building gives; the text in the case has the number too.
+bare number:in code	src/game/town.cpp	amount = 500;	What the stables give.
+bare number:in code	src/game/town.cpp	bonus += *	A percentage.
+bare number:in code	src/game/town.cpp	growth /= 100;	A percentage.
+bare number:in code	src/game/town.cpp	growth += base_growth / 4;	A quarter more, for the grail of another town.
+bare number:in code	src/game/town.cpp	if (population > 5 * k_population_scale)	Five creatures.
+bare number:in code	src/game/town.cpp	if (fraction < k_population_scale / 20 *	A twentieth: what the first decimal would round away.
+bare number:in code	src/game/town.cpp	int *amount = (*count) / 3;	A third of all is to stay in the dwelling.
+bare number:in code	src/game/town.cpp	*get_day() % 10 == 0)	Every tenth day another creature may come.
+bare number:in code	src/game/town.cpp	restored = 100;	A percentage.
+bare number:in code	src/game/town.cpp	maximum = *	A percentage.
+bare number:in code	src/game/town.cpp	while (i < 4 && possible_skills.any())	The four places of a school.
+bare number:in code	src/game/town.cpp	int *best_distance = 1000;	More than any distance on a map.
+bare number:in code	src/game/transition_calculator.cpp	*/ 16*	Half of the height of a tile, rounded up.
+bare number:in code	src/game/transition_calculator.cpp	*/ 32;	Half of the width of a tile, rounded away from the middle.
+bare number:in code	src/game/transition_calculator.cpp	if (mask_set >= 2 * k_mask_sets_per_group *	The third group.
+bare number:in code	src/game/transition_coordinates.cpp	*di*	A code is a number of four decimal digits, and a 4 in it stands for one of the last codes.
+bare number:in code	src/game/transition_mask.cpp	if (count < 0 || count > 1000)	A file with more is taken for a broken one.
+bare number:in code	src/game/turn_duration_timer.cpp	*seconds* / 1000;	From milliseconds to seconds.
+bare number:in code	src/game/turn_duration_timer.cpp	*seconds * 60*	The seconds of a minute.
+bare number:in code	src/game/windows_game.cpp	static int g_desktop_color_bits = 16;	The bits of a pixel.
+bare number:in code	src/game/windows_game.cpp	*MAKEINTRESOURCE(132)*	The number of the cursor in the resources.
+bare number:in code	src/game/windows_game.cpp	if (windows_key >= 32 && windows_key <= 127)	The printable characters.
+bare number:in code	src/game/windows_game.cpp	int *size = 127;	Doubles until the name fits.
+bare number:in code	src/game/windows_game.cpp	*dwRGBBitCount == 16*	The bits of a pixel.
+bare number:in code	src/game/windows_game.cpp	*g_desktop_color_bits <= 8)	The bits of a pixel.
+bare number:in code	src/game/windows_game.cpp	*SetDisplayMode(*	The bits of a pixel.
+same constant twice	src/game/adv_windmill.cpp	*k_days_in_week *	The file does not see adventure_map.h.
+device for the inliner	src/game/combat_creature.cpp	t_battlefield& battlefield = m_battlefield;	Nobody reads it, but the debug build of 2002 has its code, 12 bytes at the head of both functions.
+device for the inliner	src/game/ai_value.cpp	return (speed * 0.01f);	The comment above says what the parentheses do.
+bare number:in code	src/game/adv_move_booster.cpp	days = 28;	A month has four weeks of seven days.
+bare number:in code	src/game/adventure_map.cpp	*day <= 28)	A month has four weeks of seven days.
+bare number:in code	src/game/adventure_map.cpp	day = (day - material + 6) % k_days_in_week;	Keeps the number above 0: no material has a greater number.
+bare number:in code	src/game/ai_value.cpp	*add_to_backpack(*, 32000);	Behind everything that a backpack can hold.

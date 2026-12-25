@@ -3,6 +3,7 @@
 #define COMBAT_AI_MOVE_ACTION_H
 
 #include "abstract_combat_ai_action.h"
+#include "combat_random_number_generator.h"
 #include "counted_ptr.h"
 #include "map_point_2d.h"
 
@@ -12,7 +13,7 @@ class t_combat_ai_move_action : public t_abstract_combat_ai_action
 {
 public:
 	t_combat_ai_move_action(t_battlefield& battlefield, t_map_point_2d point, double weight, int creature_id)
-		: t_abstract_combat_ai_action(battlefield, false, weight, point.column ^ point.row, creature_id, 3), m_point(point)
+		: t_abstract_combat_ai_action(battlefield, false, weight, point.column ^ point.row, creature_id, k_combat_random_ai_move), m_point(point)
 	{
 	}
 

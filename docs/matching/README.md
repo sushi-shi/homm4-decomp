@@ -301,12 +301,20 @@ What this decided about headers:
   `t_windows_game`. 27 units and about ten said so, against four that did.
 - 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
 
+**Complete decides, 2002 only proposes.** Before an include goes because of a number, build the unit and ask
+`homm4 order UNIT`: a line "missing" or "initializers" says that Complete's unit has the constants of that header.
+`script_conditional_action` had `adventure_map.h` so, which 2002 has not.
+
 When a number is wrong, look for the header whose numbers are missing or too many in several units, and for what those units have
 in common that the others lack. In one unit alone many headers explain a difference of 2.
 
 What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`, the statics of `resource_directory.h` and
-`cross_campaign_carryover.h`. One difference is not explained: `abstract_adventure_map.h` takes one number fewer in the debug
-build, although the debug map names everything that takes one in ours.
+`cross_campaign_carryover.h`.
+
+`abstract_adventure_map.h` had two causes at once, which hid each other. It only names `t_apply_height_map_result`, whose
+`std::map<int, int>` takes 2; the struct stands at the top of the source. And it includes `abstract_adventure_tile.h` and
+`adventure_map_view_cell.h` behind all others, 1 each. With both, 299 units have all numbers of 2002, with one of them 257 at
+most. When no single change explains a header, try pairs of which one takes numbers and the other gives some.
 
 The order can decide about code: `add_damage` at `0x00555ef0` is the original's only with a large header in front of
 `attackable_object.h`.
@@ -340,7 +348,8 @@ the names. A namespace has a table of its own with 256 places.
 
 `windows_game` is the last C++ object, and zlib the first library. The data between them belongs to nine objects of the C compiler
 of Visual C++ 6 with a service pack (build 8966). LINK dropped all their functions, since nobody calls them, but data that is no
-COMDAT stays when its object was loaded. So we have no code to match here, and our image lacks these bytes:
+COMDAT stays when its object was loaded. So we have no code to match here. The initialized data is written from the program's bytes, in
+`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. The `.bss` is a gap in our image:
 
 | address | bytes | what it is |
 |:---|---:|:---|
@@ -354,7 +363,7 @@ COMDAT stays when its object was loaded. So we have no code to match here, and o
 | `0x00ad2559` | up to 2,879 | `.bss` up to `0x00ad3098`, where the next library begins |
 
 The words, the server and the default structure with a pointer to it are those of GameSpy's Query & Reporting, a library that games
-of that time got as C source. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What the nine
+of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What the nine
 objects needed of Windows and of the runtime still shows in the import tables and in the order of LIBCMT's objects
 (`scripts/homm4/build/link.py`).
 
@@ -584,6 +593,10 @@ of a template, first ask where its members are defined.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In
   `adventure_frame` `function_2_handler` in front of `function_3_handler` showed that the helpers of the skill cheat are defined
   above `learn_skill_cheat`, although their code stands behind it.
+- **The debug build says more about the order than Complete**, because it keeps the functions that Complete expands everywhere:
+  `homm4 debug-map --cause order UNIT` shows which of them stand at another place in ours, and behind which function. In
+  `transition_calculator` it was the inline `get_type` of three classes that told where the others are defined. Where the two builds
+  disagree, Complete is right.
 - **A registration** (`_$E...`) stands where its object is defined: mostly behind the last function of its class, not at the
   end of the unit.
 

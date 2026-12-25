@@ -123,7 +123,7 @@ public:
 	{
 		return t_creature_array::ai_value();
 	}
-	void              execute_script(t_army_scriptable_event event, t_army* other_army);
+	void              execute_script(t_army_scriptable_event event_type, t_army* other_army);
 	t_creature_array& get_creatures()
 	{
 		return *this;

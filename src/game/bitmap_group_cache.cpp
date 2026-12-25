@@ -3,7 +3,6 @@
 #include "bitmap_group_cache.h"
 
 #include "bitmap_group.h"
-#include "bitmap_group_24.h"
 #include "scale_bitmap.h"
 #include "va.h"
 

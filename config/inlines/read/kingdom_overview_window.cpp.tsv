@@ -1,7 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
--::t_town_creature_window::t_town_creature_window(const t_screen_point &, std::vector<t_creature_type>, t_window *)	2f7cf37027bd	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+-::t_town_creature_window::t_town_creature_window(const t_screen_point &, std::vector<t_creature_type>, t_window *)	907096747a33	names6	read beside 2002; before: read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 set_bar_height(int, int, t_window *, t_window *, t_window *)	40684bf24785	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_center_map_window::center_view(t_screen_point)	78e27d13c834	names6	read beside 2002
 t_center_map_window::create_back_buffer(const t_screen_point &)	e99a2795592c	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_center_map_window::on_rect_dirtied(const t_screen_rect &)	602095182adb	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_center_map_window::on_size_change(const t_screen_rect &)	055c6f681389	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
@@ -9,36 +10,39 @@ t_center_map_window::on_view_level_changed(int)	b4f911769096	h4-spells	read whol
 t_center_map_window::on_view_resized(const t_screen_point &)	b4f911769096	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_center_map_window::paint(t_paint_surface &)	2d00484e90c4	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_center_map_window::t_center_map_window(const t_abstract_adventure_map &, const t_screen_rect &, t_adventure_map_window *, t_window *)	ce9b75239d6d	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::army_leader_clicked(t_button *, t_army *, int)	6076cef2f8f9	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::army_leader_double_clicked(t_button *, t_army *)	a272e1487bde	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::army_leader_clicked(t_button *, t_army *, int)	6076cef2f8f9	names6	2002 -15: `m_selected_army = index` is Complete's (12) and a place in the frame; three more of 3. Calls the same
+t_kingdom_overview_window::army_leader_double_clicked(t_button *, t_army *)	a272e1487bde	names6	size and calls as in 2002
 t_kingdom_overview_window::army_list_click(t_button *)	416d8cf736a3	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::army_list_scrollbar_move(t_scrollbar *, int)	6216f981e9a6	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::clear_hero_list()	08a9e7136f83	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::close_click(t_button *)	ac2e62888321	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::close_click(t_button *)	ac2e62888321	names6	2002 -74 and two calls fewer: `t_counted_ptr<t_window> reference(this)` is Complete's
 t_kingdom_overview_window::close_dialog()	2b77342828f7	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_army_frame(t_army *, int)	43d7bdd61ed5	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_army_leader_frame(t_window *, t_army *)	051354bf0fea	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_army_list_screen()	70f446731faf	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_hero_frame(t_hero *, t_level_map_point_2d, int)	1f23cd17f41d	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_hero_list_screen()	65bca8d708f0	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_skill_frames()	b2c42f269815	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_town_frame(t_town *)	2251a7400c00	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_town_list_screen()	34e3f9456a6d	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::display_hero_stats(const t_hero *, t_creature_array *)	cf6263883bb9	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::hero_bio_clicked(t_button *)	5c51f026194b	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::create_army_frame(t_army *, int)	0ef8fec31f0d	names6	2002 -13: one argument fewer for t_creature_array_window; -26 and two calls fewer: `set_allow_drags(m_frame->can_act())` is Complete's
+t_kingdom_overview_window::create_army_leader_frame(t_window *, t_army *)	f9fcf83b8fa4	names6	2002 -3: the temporaries lie 4 bytes nearer, one local fewer; `layer` used twice fits 2002 but not Complete (69.15 with both compilers). Calls the same
+t_kingdom_overview_window::create_army_list_screen()	93b87c99c6e1	names6	2002 -13: `m_selected_army = 0` is Complete's, for on_armies_changed, which 2002 lacks. Calls the same
+t_kingdom_overview_window::create_hero_frame(t_hero *, t_level_map_point_2d, int)	6b48d636bf9a	names6	size and calls as in 2002
+t_kingdom_overview_window::create_hero_list_screen()	5258bb810326	names6	2002 -32: `m_first_visible_hero = 0; m_selected_hero = 0` are Complete's (26) and two places in the frame; -12 with one call more: `m_armies.push_back(army); m_hero_armies.push_back(&creatures)` there, a vector of t_army* that Complete has no more (t_army is a t_creature_array now, and the conversion checks for 0); -1 +1 registers
+t_kingdom_overview_window::create_skill_frames()	b2c42f269815	names6	size and calls as in 2002
+t_kingdom_overview_window::create_town_frame(t_town *)	705aa295f8c4	names6	`position` declared at the top and `gold` as a local are proven by 2002 (+5 with one call more, +6). Left: -13 one argument fewer for t_creature_array_window; -26 and two calls fewer: `set_allow_drags(m_frame->can_act())` is Complete's; all others are 3 or 6, places in the frame: picture, map_window, image, text and text_window had other names in 2002
+t_kingdom_overview_window::create_town_list_screen()	ca2cd160f1ad	names6	2002 -13: `m_first_visible_town = 0` is Complete's, for on_towns_changed. Calls the same
+t_kingdom_overview_window::display_hero_stats(const t_hero *, t_creature_array *)	cf6263883bb9	names6	size and calls as in 2002
+t_kingdom_overview_window::hero_bio_clicked(t_button *)	5c51f026194b	names6	2002 -2: the 4th argument of ok_dialog is Complete's. Calls the same
 t_kingdom_overview_window::hero_list_click(t_button *)	1ca666839cec	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar *, int)	c428b9f18296	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::hero_portrait_clicked(t_button *, int)	87a67851c9b6	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::hero_portrait_double_clicked(t_button *, int)	9cec63df2178	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::hero_spellbook_clicked(t_button *)	c985f07b0660	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::on_armies_changed()	985e7cb111d8	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::on_towns_changed()	848fedf8549a	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::show_army_list_screen(int)	91efb935d292	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::show_hero_list_screen(int)	49fdfee079e1	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::show_skill_frames(const t_hero *)	95e919dc188d	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::show_town_list_screen(int)	5108d39767c6	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::t_kingdom_overview_window(t_window *, t_adventure_frame *, t_player *)	ab9c5e1fc87a	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::town_image_clicked(t_button *, t_town *)	e1e975aa7689	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::town_image_double_clicked(t_button *, t_town *)	d987ead5d291	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::hero_portrait_clicked(t_button *, int)	87a67851c9b6	names6	2002 +35 with two calls more: `if (index < m_armies.size()) x = m_armies[index];` with `x = 0` in front, the vector of t_army* that Complete has no more; +1 the larger frame. The rest is the same
+t_kingdom_overview_window::hero_portrait_double_clicked(t_button *, int)	9cec63df2178	names6	2002 -13: `t_army* army = m_armies[index]; m_frame->select_army(army); close_click(button);` there, as in army_leader_double_clicked; select_on_map() and its test are Complete's
+t_kingdom_overview_window::hero_spellbook_clicked(t_button *)	cea84ff176d8	names6	2002 -10: fewer arguments for t_spellbook_window; +3 a place in the frame. Calls the same
+t_kingdom_overview_window::hide_army_list_screen()	3f2366235495	names6	read beside 2002
+t_kingdom_overview_window::hide_hero_list_screen()	83dc50a9ecc3	names6	read beside 2002
+t_kingdom_overview_window::hide_town_list_screen()	1819520480cc	names6	read beside 2002
+t_kingdom_overview_window::on_armies_changed()	985e7cb111d8	names6	not in 2002, which has no t_adventure_frame_listener; read beside Complete only
+t_kingdom_overview_window::on_towns_changed()	848fedf8549a	names6	not in 2002, which has no t_adventure_frame_listener; read beside Complete only
+t_kingdom_overview_window::show_army_list_screen(int)	91efb935d292	names6	size and calls as in 2002
+t_kingdom_overview_window::show_hero_list_screen(int)	49fdfee079e1	names6	2002 -12: `m_first_visible_hero = position` is Complete's, for on_armies_changed. Calls the same
+t_kingdom_overview_window::show_skill_frames(const t_hero *)	95e919dc188d	names6	size and calls as in 2002
+t_kingdom_overview_window::show_town_list_screen(int)	5108d39767c6	names6	2002 -12: `m_first_visible_town = position` is Complete's, for on_towns_changed. Calls the same
+t_kingdom_overview_window::t_kingdom_overview_window(t_window *, t_adventure_frame *, t_player *)	cc30be06887c	names6	2002 +3 after `income` became a reference to the result, as there. In 2002 no t_adventure_frame_listener as a second base (-4, -16 of its vtable), `m_frame = frame` stored here (+15), one vector more behind m_skill_icons (the armies of the heroes, t_army*; +7 -7 +15 -7); +3 +3 -3 -3 places in the frame. No call more or less
+t_kingdom_overview_window::town_image_clicked(t_button *, t_town *)	e1e975aa7689	names6	size and calls as in 2002
+t_kingdom_overview_window::town_image_double_clicked(t_button *, t_town *)	d987ead5d291	names6	size and calls as in 2002
 t_kingdom_overview_window::town_list_click(t_button *)	9be03919c07a	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar *, int)	c786ff208ea7	h4-spells	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002

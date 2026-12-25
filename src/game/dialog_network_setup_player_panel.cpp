@@ -396,7 +396,7 @@ void t_network_setup::t_player_panel::select_alignment(int index)
 }
 
 VA(0x006ea7c0, 0xfb)
-void t_network_setup::t_player_panel::set_alignments(std::bitset<6> alignments)
+void t_network_setup::t_player_panel::set_alignments(t_town_type_set alignments)
 {
 	clear_alignments();
 	for (int i = 0; i < k_town_type_count; i++)

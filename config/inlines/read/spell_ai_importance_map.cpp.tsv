@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_spell_ai_importance_map::read(std::streambuf &)	50988aea2914	h4-combatwin	read beside 2002, no difference
-t_spell_ai_importance_map::write(std::streambuf &) const	3231a98a66c2	h4-combatwin	i++; as long as 2002
+name	hash	note
+t_spell_ai_importance_map::read(std::streambuf &)	50988aea2914	read beside 2002, no difference
+t_spell_ai_importance_map::write(std::streambuf &) const	3231a98a66c2	i++; as long as 2002

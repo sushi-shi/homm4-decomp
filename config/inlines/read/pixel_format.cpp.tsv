@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-set_16_bit(DDPIXELFORMAT &, int, int, int)	cae7b08a4cfc	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-set_24_bit(DDPIXELFORMAT &)	cdbc915cda34	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-set_32_bit(DDPIXELFORMAT &)	50a9c7c2ff12	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-set_paletted(DDPIXELFORMAT &)	84338bb5f0e0	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+set_16_bit(DDPIXELFORMAT &, int, int, int)	cae7b08a4cfc	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_24_bit(DDPIXELFORMAT &)	cdbc915cda34	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_32_bit(DDPIXELFORMAT &)	50a9c7c2ff12	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_paletted(DDPIXELFORMAT &)	84338bb5f0e0	read whole; the calls lie where 2002 has them, nothing of the database fits

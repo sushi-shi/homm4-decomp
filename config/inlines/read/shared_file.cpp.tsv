@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_shared_file::t_shared_file()	b4f911769096	codecs2	equal to 2002
-t_shared_file::t_shared_file(std::string, std::string, t_derived_file_systems)	d16aae2cdc0a	codecs2	equal to 2002
-t_shared_file::~t_shared_file()	1d7d9f2041dd	codecs2	equal to 2002
-t_shared_file_buffer::seekoff(std::streamoff, std::ios_base::seekdir, std::ios_base::openmode)	b3ad489b5340	codecs2	+2, all calls equal; not found
-t_shared_file_buffer::seekpos(std::streampos, std::ios_base::openmode)	ac0b75d67f30	codecs2	equal to 2002
-t_shared_file_buffer::t_shared_file_buffer(t_shared_file *)	9ac02a4b0387	codecs2	equal to 2002
-t_shared_file_buffer::underflow()	e53bdc367429	codecs2	the assertion is 2002's, its comparison is ours; +15 not found
+name	hash	note
+t_shared_file::t_shared_file()	b4f911769096	equal to 2002
+t_shared_file::t_shared_file(std::string, std::string, t_derived_file_systems)	d16aae2cdc0a	equal to 2002
+t_shared_file::~t_shared_file()	1d7d9f2041dd	equal to 2002
+t_shared_file_buffer::seekoff(std::streamoff, std::ios_base::seekdir, std::ios_base::openmode)	b3ad489b5340	+2, all calls equal; not found
+t_shared_file_buffer::seekpos(std::streampos, std::ios_base::openmode)	ac0b75d67f30	equal to 2002
+t_shared_file_buffer::t_shared_file_buffer(t_shared_file *)	9ac02a4b0387	equal to 2002
+t_shared_file_buffer::underflow()	e53bdc367429	the assertion is 2002's, its comparison is ours; +15 not found

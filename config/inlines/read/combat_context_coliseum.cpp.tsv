@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_context_coliseum::allows_auto_arrange(bool) const	68d7666f5da6	names2	Complete's own, read: no helper is written out
-t_combat_context_coliseum::get_are_real_armies() const	b6fa29b28cd3	names2	Complete's own, read: no helper is written out
-t_combat_context_coliseum::get_type() const	164e83927937	names2	Complete's own, read: no helper is written out
-t_combat_context_coliseum::keeps_artifacts() const	11664b9bcd20	names2	Complete's own, read: no helper is written out
-t_combat_context_coliseum::on_combat_end(t_combat_result)	d75c0d42abcf	names2	Complete's own, read: no helper is written out
-t_combat_context_coliseum::read(std::streambuf &, t_adventure_map &, t_saved_combat &)	29f3a5f8fdd1	names2	Complete's own, read: no helper is written out
-t_combat_context_coliseum::save_allowed() const	11664b9bcd20	names2	Complete's own, read: no helper is written out
-t_combat_context_coliseum::t_combat_context_coliseum()	b4f911769096	names2	Complete's own, read: no helper is written out
-t_combat_context_coliseum::t_combat_context_coliseum(t_army *, t_hero *, t_adv_coliseum *)	fc436ba1ef6c	names2	Complete's own, read: no helper is written out
-t_combat_context_coliseum::write(std::streambuf &) const	8c3792400d76	names2	Complete's own, read: no helper is written out
-t_combat_context_coliseum::~t_combat_context_coliseum()	b4f911769096	names2	Complete's own, read: no helper is written out
+name	hash	note
+t_combat_context_coliseum::allows_auto_arrange(bool) const	68d7666f5da6	Complete's own, read: no helper is written out
+t_combat_context_coliseum::get_are_real_armies() const	b6fa29b28cd3	Complete's own, read: no helper is written out
+t_combat_context_coliseum::get_type() const	164e83927937	Complete's own, read: no helper is written out
+t_combat_context_coliseum::keeps_artifacts() const	11664b9bcd20	Complete's own, read: no helper is written out
+t_combat_context_coliseum::on_combat_end(t_combat_result)	d75c0d42abcf	Complete's own, read: no helper is written out
+t_combat_context_coliseum::read(std::streambuf &, t_adventure_map &, t_saved_combat &)	29f3a5f8fdd1	Complete's own, read: no helper is written out
+t_combat_context_coliseum::save_allowed() const	11664b9bcd20	Complete's own, read: no helper is written out
+t_combat_context_coliseum::t_combat_context_coliseum()	b4f911769096	Complete's own, read: no helper is written out
+t_combat_context_coliseum::t_combat_context_coliseum(t_army *, t_hero *, t_adv_coliseum *)	fc436ba1ef6c	Complete's own, read: no helper is written out
+t_combat_context_coliseum::write(std::streambuf &) const	8c3792400d76	Complete's own, read: no helper is written out
+t_combat_context_coliseum::~t_combat_context_coliseum()	b4f911769096	Complete's own, read: no helper is written out

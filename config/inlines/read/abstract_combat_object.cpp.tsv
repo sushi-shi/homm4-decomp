@@ -1,39 +1,39 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_abstract_combat_object::blocks_movement() const	11664b9bcd20	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::clear_fader()	99da915a9292	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::fade_in(t_battlefield &, int, const t_combat_action_message &)	bf77a90591f1	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::fade_out(t_battlefield &, const t_combat_action_message &)	c03649be8e67	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::fade_out(t_battlefield &, t_handler, const t_combat_action_message &)	8ad302c6bb08	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::get_attackable_object()	44f218f2509f	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::get_compound_object() const	44f218f2509f	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::get_depth() const	67c0a07535cb	h4-combatwin	2002 has one local more that nobody reads
-t_abstract_combat_object::get_normal_alpha() const	ea2ee4415f72	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::get_version()	8b3316bdc822	h4-combatwin	Complete's own, read
-t_abstract_combat_object::hinders_movement() const	471923a36e09	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::is_elevated() const	471923a36e09	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::is_quicksand() const	471923a36e09	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::move(t_battlefield &, const t_map_point_3d &)	4cfd8f1e2406	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::obscures_vision() const	471923a36e09	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::on_battlefield_destruction()	34be8532dd9e	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::on_moved(bool)	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::on_moving()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::on_placed()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::on_removed()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::on_turned()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::on_turning()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::place_during_read(t_battlefield &)	886157459d61	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::read_data(std::streambuf &, unsigned short)	b139cb1dda6c	h4-combatwin	2002 has no version: alpha, a long, the maximum of alpha
-t_abstract_combat_object::set_alpha(t_battlefield &, int)	98875f48c31c	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::set_screen_position(const t_screen_point &)	f8755397032b	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::set_shadow_displacement(int, const t_battlefield &)	55cd6df9c4b9	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::t_abstract_combat_object(t_battlefield *)	b2c87107ac47	h4-combatwin	2002 sets the second rect with four zeros and has one call more at the end
-t_abstract_combat_object::write_data(std::streambuf &) const	3da985b82bc7	h4-combatwin	2002 has no version: alpha, a long, the maximum of alpha
-t_combat_object_base::can_be_attacked() const	471923a36e09	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::get_cell_rect() const	b0fcc116d76a	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::get_footprint() const	01be252d5ff3	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::get_footprint_center(const t_map_point_2d &) const	b9d72ae6cbee	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::in_footprint(const t_map_point_2d &) const	2a5802f982fd	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::is_creature() const	471923a36e09	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::is_permanent() const	11664b9bcd20	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::~t_combat_object_base()	b4f911769096	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_abstract_combat_object::blocks_movement() const	11664b9bcd20	read beside 2002, no difference
+t_abstract_combat_object::clear_fader()	99da915a9292	read beside 2002, no difference
+t_abstract_combat_object::fade_in(t_battlefield &, int, const t_combat_action_message &)	bf77a90591f1	read beside 2002, no difference
+t_abstract_combat_object::fade_out(t_battlefield &, const t_combat_action_message &)	c03649be8e67	read beside 2002, no difference
+t_abstract_combat_object::fade_out(t_battlefield &, t_handler, const t_combat_action_message &)	8ad302c6bb08	read beside 2002, no difference
+t_abstract_combat_object::get_attackable_object()	44f218f2509f	read beside 2002, no difference
+t_abstract_combat_object::get_compound_object() const	44f218f2509f	read beside 2002, no difference
+t_abstract_combat_object::get_depth() const	67c0a07535cb	2002 has one local more that nobody reads
+t_abstract_combat_object::get_normal_alpha() const	ea2ee4415f72	read beside 2002, no difference
+t_abstract_combat_object::get_version()	8b3316bdc822	Complete's own, read
+t_abstract_combat_object::hinders_movement() const	471923a36e09	read beside 2002, no difference
+t_abstract_combat_object::is_elevated() const	471923a36e09	read beside 2002, no difference
+t_abstract_combat_object::is_quicksand() const	471923a36e09	read beside 2002, no difference
+t_abstract_combat_object::move(t_battlefield &, const t_map_point_3d &)	4cfd8f1e2406	read beside 2002, no difference
+t_abstract_combat_object::obscures_vision() const	471923a36e09	read beside 2002, no difference
+t_abstract_combat_object::on_battlefield_destruction()	34be8532dd9e	read beside 2002, no difference
+t_abstract_combat_object::on_moved(bool)	b4f911769096	read beside 2002, no difference
+t_abstract_combat_object::on_moving()	b4f911769096	read beside 2002, no difference
+t_abstract_combat_object::on_placed()	b4f911769096	read beside 2002, no difference
+t_abstract_combat_object::on_removed()	b4f911769096	read beside 2002, no difference
+t_abstract_combat_object::on_turned()	b4f911769096	read beside 2002, no difference
+t_abstract_combat_object::on_turning()	b4f911769096	read beside 2002, no difference
+t_abstract_combat_object::place_during_read(t_battlefield &)	886157459d61	read beside 2002, no difference
+t_abstract_combat_object::read_data(std::streambuf &, unsigned short)	b139cb1dda6c	2002 has no version: alpha, a long, the maximum of alpha
+t_abstract_combat_object::set_alpha(t_battlefield &, int)	98875f48c31c	read beside 2002, no difference
+t_abstract_combat_object::set_screen_position(const t_screen_point &)	f8755397032b	read beside 2002, no difference
+t_abstract_combat_object::set_shadow_displacement(int, const t_battlefield &)	55cd6df9c4b9	read beside 2002, no difference
+t_abstract_combat_object::t_abstract_combat_object(t_battlefield *)	b2c87107ac47	2002 sets the second rect with four zeros and has one call more at the end
+t_abstract_combat_object::write_data(std::streambuf &) const	3da985b82bc7	2002 has no version: alpha, a long, the maximum of alpha
+t_combat_object_base::can_be_attacked() const	471923a36e09	read beside 2002, no difference
+t_combat_object_base::get_cell_rect() const	b0fcc116d76a	read beside 2002, no difference
+t_combat_object_base::get_footprint() const	01be252d5ff3	read beside 2002, no difference
+t_combat_object_base::get_footprint_center(const t_map_point_2d &) const	b9d72ae6cbee	read beside 2002, no difference
+t_combat_object_base::in_footprint(const t_map_point_2d &) const	2a5802f982fd	read beside 2002, no difference
+t_combat_object_base::is_creature() const	471923a36e09	read beside 2002, no difference
+t_combat_object_base::is_permanent() const	11664b9bcd20	read beside 2002, no difference
+t_combat_object_base::~t_combat_object_base()	b4f911769096	read beside 2002, no difference

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_bitmap_raw_cache::t_bitmap_raw_cache(const std::string &)	2af6abf0d0b0	h4-inline	read beside 2002, nothing lost
-t_bitmap_raw_cache_data::do_read(std::streambuf &, t_progress_handler *)	50fa8ea7d12b	h4-inline	read beside 2002, nothing lost
-t_bitmap_raw_cache_data::get_prefix() const	509dcf3c111e	h4-inline	read beside 2002, nothing lost
-t_bitmap_raw_cache_data::t_bitmap_raw_cache_data(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_bitmap_raw_cache::t_bitmap_raw_cache(const std::string &)	2af6abf0d0b0	read beside 2002, nothing lost
+t_bitmap_raw_cache_data::do_read(std::streambuf &, t_progress_handler *)	50fa8ea7d12b	read beside 2002, nothing lost
+t_bitmap_raw_cache_data::get_prefix() const	509dcf3c111e	read beside 2002, nothing lost
+t_bitmap_raw_cache_data::t_bitmap_raw_cache_data(const std::string &)	b4f911769096	read beside 2002, nothing lost

@@ -1,15 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_exit_scanner::get_blocking_army(t_adv_map_point &)	3e2f4e8f043c	h4-leaf2	exact; 2002 gives the unused point four arguments, the game's budget says it has none
--::t_exit_scanner::scan_callback(const t_adv_map_point &, const t_adv_map_point &, bool &)	2d5537e45f27	h4-leaf2	form of 2002
--::t_exit_scanner::t_exit_scanner(t_adventure_map &, t_army *, const t_gateway_base &, bool)	d48dac6b8912	h4-leaf2	size and calls equal to 2002
-receive_gateway_battle(t_adventure_frame *, t_network_message *)	bbd4ff9bff7f	h4-combatwin	network code of Complete, read
-t_gateway_base::get_balloon_help() const	222197f864f0	h4-leaf2	size and calls equal to 2002
-t_gateway_base::get_name() const	e03d87e5dbb7	h4-leaf2	size and calls equal to 2002
-t_gateway_base::get_version() const	8b3316bdc822	h4-leaf2	size and calls equal to 2002
-t_gateway_base::initialize(t_adventure_map &)	34ee264e3c6a	h4-leaf2	size and calls equal to 2002
-t_gateway_base::read(std::streambuf &, const t_qualified_adv_object_type &, int)	838f4bdf6774	h4-leaf2	size and calls equal to 2002
-t_gateway_base::read_from_map(std::streambuf &, t_progress_handler *)	9f5cbd805d19	h4-leaf2	size and calls equal to 2002
-t_gateway_base::send_battle_message(const t_army *, const std::string &) const	990836c44eeb	h4-combatwin	network code of Complete, read
-t_gateway_base::teleport_army(const t_gateway_base &, t_army *, t_adventure_frame *, bool, const std::string &, t_handler_1<t_army *>)	67fb8a5cb007	h4-combatwin	the owners' tests and the message to another player are Complete's; open: one more null test of blocking_army, see the comment there
-t_gateway_base::write(std::streambuf &) const	e96dfce63b3d	h4-leaf2	size and calls equal to 2002
+name	hash	note
+-::t_exit_scanner::get_blocking_army(t_adv_map_point &)	3e2f4e8f043c	exact; 2002 gives the unused point four arguments, the game's budget says it has none
+-::t_exit_scanner::scan_callback(const t_adv_map_point &, const t_adv_map_point &, bool &)	2d5537e45f27	form of 2002
+-::t_exit_scanner::t_exit_scanner(t_adventure_map &, t_army *, const t_gateway_base &, bool)	d48dac6b8912	size and calls equal to 2002
+receive_gateway_battle(t_adventure_frame *, t_network_message *)	bbd4ff9bff7f	network code of Complete, read
+t_gateway_base::get_balloon_help() const	222197f864f0	size and calls equal to 2002
+t_gateway_base::get_name() const	e03d87e5dbb7	size and calls equal to 2002
+t_gateway_base::get_version() const	8b3316bdc822	size and calls equal to 2002
+t_gateway_base::initialize(t_adventure_map &)	34ee264e3c6a	size and calls equal to 2002
+t_gateway_base::read(std::streambuf &, const t_qualified_adv_object_type &, int)	838f4bdf6774	size and calls equal to 2002
+t_gateway_base::read_from_map(std::streambuf &, t_progress_handler *)	9f5cbd805d19	size and calls equal to 2002
+t_gateway_base::send_battle_message(const t_army *, const std::string &) const	990836c44eeb	network code of Complete, read
+t_gateway_base::teleport_army(const t_gateway_base &, t_army *, t_adventure_frame *, bool, const std::string &, t_handler_1<t_army *>)	67fb8a5cb007	the owners' tests and the message to another player are Complete's; open: one more null test of blocking_army, see the comment there
+t_gateway_base::write(std::streambuf &) const	e96dfce63b3d	size and calls equal to 2002

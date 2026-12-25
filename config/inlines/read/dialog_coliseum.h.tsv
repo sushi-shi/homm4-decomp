@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_coliseum::get_hero() const	90c0d25247d8	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_dialog_coliseum::~t_dialog_coliseum()	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+t_dialog_coliseum::get_hero() const	90c0d25247d8	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_coliseum::~t_dialog_coliseum()	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits

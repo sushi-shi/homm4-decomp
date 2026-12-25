@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_spell_registration::t_combat_spell_registration<t_object>(const t_spell *, int)	b86f54263a99	names2	equal to 2002 in size and calls
-t_combat_spell_registration::t_combat_spell_registration<t_object>(t_spell)	31f15d576370	names2	equal to 2002 in size and calls
-t_spell_factory::create(t_battlefield &, t_spell) const	2518f1caed4a	names2	equal to 2002 in size and calls
+name	hash	note
+t_combat_spell_registration::t_combat_spell_registration<t_object>(const t_spell *, int)	b86f54263a99	equal to 2002 in size and calls
+t_combat_spell_registration::t_combat_spell_registration<t_object>(t_spell)	31f15d576370	equal to 2002 in size and calls
+t_spell_factory::create(t_battlefield &, t_spell) const	2518f1caed4a	equal to 2002 in size and calls

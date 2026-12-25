@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_find::operator()(int, const std::string &) const	9e6f56ec4e96	names5	equal to 2002
--::t_find::t_find(const t_bitmap_pool &)	bd3de2ea1c43	names5	equal to 2002
--::t_sort::operator()(int, int) const	d43c6226ec2c	names5	equal to 2002
--::t_sort::t_sort(const t_bitmap_pool &)	8e104c3bb82e	names5	equal to 2002
-t_bitmap_pool::find(const std::string &) const	ed8c78636e4d	names5	equal to 2002
-t_bitmap_pool::get(int) const	76e82d311349	names5	equal to 2002
-t_bitmap_pool::t_bitmap_pool()	b4f911769096	names5	equal to 2002
-t_bitmap_pool::t_bitmap_pool(const t_bitmap_group_cache *, const t_char_ptr_pair *, const t_char_ptr_pair *)	dae560762317	names5	equal to 2002
-t_bitmap_pool::t_bitmap_pool(const t_bitmap_group_cache *, const t_string_pair *, const t_string_pair *)	6d749399aedd	names5	equal to 2002
+name	hash	note
+-::t_find::operator()(int, const std::string &) const	9e6f56ec4e96	equal to 2002
+-::t_find::t_find(const t_bitmap_pool &)	bd3de2ea1c43	equal to 2002
+-::t_sort::operator()(int, int) const	d43c6226ec2c	equal to 2002
+-::t_sort::t_sort(const t_bitmap_pool &)	8e104c3bb82e	equal to 2002
+t_bitmap_pool::find(const std::string &) const	ed8c78636e4d	equal to 2002
+t_bitmap_pool::get(int) const	76e82d311349	equal to 2002
+t_bitmap_pool::t_bitmap_pool()	b4f911769096	equal to 2002
+t_bitmap_pool::t_bitmap_pool(const t_bitmap_group_cache *, const t_char_ptr_pair *, const t_char_ptr_pair *)	dae560762317	equal to 2002
+t_bitmap_pool::t_bitmap_pool(const t_bitmap_group_cache *, const t_string_pair *, const t_string_pair *)	6d749399aedd	equal to 2002

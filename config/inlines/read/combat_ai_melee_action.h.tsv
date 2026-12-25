@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_ai_melee_action::get_attack_angle() const	39f59ee7e6ee	h4-townwin	read beside 2002, nothing lost
-t_combat_ai_melee_action::get_turns() const	66e9d0b36df4	h4-townwin	read beside 2002, nothing lost
-t_combat_ai_melee_action::get_unreachable() const	cd37fae78e02	h4-townwin	read beside 2002, nothing lost
+name	hash	note
+t_combat_ai_melee_action::get_attack_angle() const	39f59ee7e6ee	read beside 2002, nothing lost
+t_combat_ai_melee_action::get_turns() const	66e9d0b36df4	read beside 2002, nothing lost
+t_combat_ai_melee_action::get_unreachable() const	cd37fae78e02	read beside 2002, nothing lost

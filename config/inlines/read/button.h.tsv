@@ -1,17 +1,17 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_button::add_hotkey(const t_key_event &)	a26c7dbfd3c1	names2	read beside 2002, nothing lost
-t_button::enable(bool)	bdd469d43b44	names2	read beside 2002, nothing lost
-t_button::get_click_handler() const	fa9e2425b940	names2	read beside 2002, nothing lost
-t_button::is_enabled() const	a73e3f319504	names2	read beside 2002, nothing lost
-t_button::is_pressed() const	eb9025c37277	names2	read beside 2002, nothing lost
-t_button::reset_hotkeys()	e4642c48c3ca	names2	read beside 2002, nothing lost
-t_button::set_click_handler(const t_handler_1<t_button *> &)	526dbda3ad5f	names2	read beside 2002, nothing lost
-t_button::set_disabled_image(t_window *)	8a8453e15725	names2	read beside 2002, nothing lost
-t_button::set_double_click_handler(t_handler_1<t_button *>)	7eb72ac9160f	names2	read beside 2002, nothing lost
-t_button::set_down_click_handler(const t_handler_1<t_button *> &)	7f5fd9031f13	names2	read beside 2002, nothing lost
-t_button::set_highlighted_image(t_window *)	2c9091dee9d1	names2	read beside 2002, nothing lost
-t_button::set_highlighted_pressed_image(t_window *)	3b4e6a53bc6b	names2	read beside 2002, nothing lost
-t_button::set_pressed_image(t_window *)	52f67c557d0f	names2	read beside 2002, nothing lost
-t_button::set_released_image(t_window *)	f4991d0b5ad3	names2	read beside 2002, nothing lost
-t_button::set_right_click_handler(const t_handler_1<t_button *> &)	d51f923a53b2	names2	read beside 2002, nothing lost
+name	hash	note
+t_button::add_hotkey(const t_key_event &)	a26c7dbfd3c1	read beside 2002, nothing lost
+t_button::enable(bool)	bdd469d43b44	read beside 2002, nothing lost
+t_button::get_click_handler() const	fa9e2425b940	read beside 2002, nothing lost
+t_button::is_enabled() const	a73e3f319504	read beside 2002, nothing lost
+t_button::is_pressed() const	eb9025c37277	read beside 2002, nothing lost
+t_button::reset_hotkeys()	e4642c48c3ca	read beside 2002, nothing lost
+t_button::set_click_handler(const t_handler_1<t_button *> &)	526dbda3ad5f	read beside 2002, nothing lost
+t_button::set_disabled_image(t_window *)	8a8453e15725	read beside 2002, nothing lost
+t_button::set_double_click_handler(t_handler_1<t_button *>)	7eb72ac9160f	read beside 2002, nothing lost
+t_button::set_down_click_handler(const t_handler_1<t_button *> &)	7f5fd9031f13	read beside 2002, nothing lost
+t_button::set_highlighted_image(t_window *)	2c9091dee9d1	read beside 2002, nothing lost
+t_button::set_highlighted_pressed_image(t_window *)	3b4e6a53bc6b	read beside 2002, nothing lost
+t_button::set_pressed_image(t_window *)	52f67c557d0f	read beside 2002, nothing lost
+t_button::set_released_image(t_window *)	f4991d0b5ad3	read beside 2002, nothing lost
+t_button::set_right_click_handler(const t_handler_1<t_button *> &)	d51f923a53b2	read beside 2002, nothing lost

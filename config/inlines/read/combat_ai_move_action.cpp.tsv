@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-generate_move_actions(t_combat_ai &)	fe7947c4bce9	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-has_creatures_in_castle(t_battlefield &, bool)	cb801dd67aba	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_combat_ai_move_action::perform_action()	8921e494a72a	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_combat_ai_move_action::weigh_action(const t_combat_ai &)	b4f911769096	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+name	hash	note
+generate_move_actions(t_combat_ai &)	fe7947c4bce9	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+has_creatures_in_castle(t_battlefield &, bool)	cb801dd67aba	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_combat_ai_move_action::perform_action()	8921e494a72a	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_combat_ai_move_action::weigh_action(const t_combat_ai &)	b4f911769096	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

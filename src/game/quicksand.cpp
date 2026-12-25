@@ -214,9 +214,9 @@ VA(0x007f2090, 0x13f)
 void t_quicksand_spell::initiate_remote_casting()
 {
 	t_combat_target_list          targets;
-	t_map_point_2d_list::iterator iterator;
+	t_map_point_2d_list::iterator iterator = m_points.begin();
 
-	for (iterator = m_points.begin(); iterator != m_points.end(); ++iterator)
+	for (iterator = m_points.begin(); iterator != m_points.end(); iterator++)
 		targets.push_back(t_combat_target(*iterator));
 	net_send_spell(targets);
 }

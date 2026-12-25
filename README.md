@@ -51,7 +51,7 @@ Libraries (outside the scores):
 | Library            | Functions | Code (B) | Where it comes from                                         |
 | :----------------- | --------: | -------: | :---------------------------------------------------------- |
 | C and C++ runtime  |       952 |  117,147 | linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB` |
-| SmartHeap 5        |       142 |   23,281 | not on the compiler's disc: cut out of the program          |
+| SmartHeap 6.01     |       142 |   23,281 | not on the compiler's disc: cut out of the program          |
 | Miles Sound System |         6 |       45 | one object, cut out of the program                          |
 | DirectX 8          |         2 |       12 | identifiers, cut out of the program                         |
 

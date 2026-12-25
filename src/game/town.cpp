@@ -3202,7 +3202,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 		if (!find_new_ship_position(position, false))
 			return;
 		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(),
-		            k_army_path_state_2);
+		            k_army_path_at_sea);
 	}
 	else if (type == k_path_search_2)
 	{
@@ -3250,7 +3250,7 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 		for (destination.column = rect.left(); destination.column < rect.right(); destination.column++)
 		{
 			if (map->can_place_new_boat(destination, false))
-				finder.push(destination, point, point.movement_left, 0, 0, k_army_path_state_2);
+				finder.push(destination, point, point.movement_left, 0, 0, k_army_path_at_sea);
 		}
 	}
 }

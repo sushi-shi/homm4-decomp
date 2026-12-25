@@ -17,12 +17,12 @@ class t_creature_array;
 // How an army comes to a cell. The names of the constants are missing.
 enum t_army_path_state
 {
-	k_army_path_state_0, // over land
+	k_army_path_on_land, // over land
 	k_army_path_state_1,
-	k_army_path_state_2, // on a ship; it goes on board there
+	k_army_path_at_sea, // on a ship; it goes on board there
 	k_army_path_state_3,
-	k_army_path_state_4, // for push(): as before; it comes out of a gateway there
-	k_army_path_state_5  // for push(): over land or on a ship, by the terrain
+	k_army_path_keep_state, // for push(): as before; it comes out of a gateway there
+	k_army_path_by_terrain  // for push(): over land or on a ship, by the terrain
 };
 
 // What is known about the way to one cell of the map. The two sets of members about the enemies are for all enemies and

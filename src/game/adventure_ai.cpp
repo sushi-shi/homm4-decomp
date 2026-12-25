@@ -3442,8 +3442,8 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 							continue;
 						if (map->get_trigger_object(neighbor, t_direction((direction - 4) & 7), 0) == 0)
 							continue;
-						start.state = map->is_land(neighbor) ? k_army_path_state_0 : k_army_path_state_2;
-						path_finder.push(neighbor, start, 0, 0, 0, k_army_path_state_4);
+						start.state = map->is_land(neighbor) ? k_army_path_on_land : k_army_path_at_sea;
+						path_finder.push(neighbor, start, 0, 0, 0, k_army_path_keep_state);
 						result.first->second.push_back(neighbor);
 					}
 				}

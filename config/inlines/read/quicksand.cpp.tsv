@@ -6,7 +6,7 @@ get_quicksand_model(double)	e7b0339736b1	h4-townwin	locals, early ways out and t
 t_quicksand::get_object_type() const	164e83927937	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
 t_quicksand::is_quicksand() const	11664b9bcd20	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
 t_quicksand::is_underlay() const	11664b9bcd20	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
-t_quicksand::on_placed()	daa113bad70b	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
+t_quicksand::on_placed()	daa113bad70b	h4-names2	+12 not explained: the loop has 9 bytes more in 2002, in front of position + offset, and its last jump is a far one for that (3); neither a named bool, an index, an int nor `continue` gives the 9
 t_quicksand::on_removed()	b4f911769096	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
 t_quicksand::read(t_combat_reader &)	1b5bad715a71	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
 t_quicksand::t_quicksand(t_battlefield &)	6cd09fd78e6c	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
@@ -24,5 +24,5 @@ t_quicksand_spell::initiate_remote_casting()	2e1cb2ba190d	h4-townwin	locals, ear
 t_quicksand_spell::is_covered(const t_map_point_2d &) const	304f94d39721	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
 t_quicksand_spell::left_click(const t_screen_point &)	721f5929c8df	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
 t_quicksand_spell::mouse_move(const t_screen_point &, std::string &)	a7de1dc10c38	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
-t_quicksand_spell::t_quicksand_spell(t_battlefield &, t_spell)	ded22c20daca	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
+t_quicksand_spell::t_quicksand_spell(t_battlefield &, t_spell)	ded22c20daca	h4-names2	m_shader_map and m_color are Complete's, the shader that marks the line: 3 calls with their bytes; the members behind them lie beyond 0x80 now, 3 bytes at each use: all of the difference
 t_quicksand_spell::~t_quicksand_spell()	839a64e43ab5	h4-townwin	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call

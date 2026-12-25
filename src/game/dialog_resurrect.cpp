@@ -20,8 +20,6 @@
 
 #include "va.h"
 
-// The dialog in which a player pays for the return of dead heroes.
-//
 // Dead in retail (never called): nothing opens the dialog, so the linker has dropped its functions.
 // Only what it makes at the start of the program is left.
 //

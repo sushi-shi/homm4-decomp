@@ -467,7 +467,7 @@ bare number:in code	src/game/hero.cpp	result += 3;	What the spell in the line ab
 bare number:in code	src/game/combat_creature.cpp	damage += (damage + 3) / 4;	A quarter more, rounded up.
 bare number:in code	src/game/combat_creature.cpp	damage += damage / 4;	A quarter more.
 bare number:in code	src/game/combat_creature.cpp	if (chance * number >= 500)	The chance is of 1000, and from one half on the computer counts with it.
-bare number:in code	src/game/attack.cpp	if (m_attacker_count * chance < 500)	The chance is of 1000.
+bare number:in code	src/game/attack.cpp	if (m_attacker_count * chance < 500)*	The chance is of 1000.
 bare number:in code	src/game/combat_creature.cpp	damage = (damage * 7 + 5) / 10;	A chance of 30 percent to block, rounded.
 bare number:in code	src/game/combat_creature.cpp	movement += 600;	What the ability in the line above gives.
 bare number:in code	src/game/combat_creature.cpp	movement += 15000;	The comment at t_cheating_state names the numbers.
@@ -504,14 +504,14 @@ bare number:in code	src/game/fire_ring.cpp	*distance *	In sixteenths of a cell.
 bare number:in code	src/game/fire_ring.cpp	get_basic_target_list(battlefield, position, 0, 3, targets);	The size of the creature in the middle; here none stands there.
 bare number:in code	src/game/attack.cpp	*m_attacker_count + 9) / 10*	One of ten attackers, rounded up.
 bare number:in code	src/game/attack.cpp	k_combat_random_hypnotize) < 3	Three of the ten numbers of the roll.
-bare number:in code	src/game/attack.cpp	int *damage = m_attacker_count * 30;	What the lightning of one creature does.
+bare number:in code	src/game/attack.cpp	int *damage = m_attacker_count * 30;*	What the lightning of one creature does.
 bare number:in code	src/game/panic.cpp	if (data->cost > 600)	The cost of six steps on ordinary ground.
 bare number:in code	src/game/panic.cpp	if (difference > 20)	An angle in degrees.
 bare number:in code	src/game/play_combat_flight.cpp	*walk_distance* 80*	The spell lets a creature that walks fly at least so fast.
 bare number:in code	src/game/move_missile.cpp	m_rise -= 4;	The path of the missile is a parabola.
 bare number:in code	src/game/network_combat.cpp	*bonus* 100*	A percentage.
 bare number:in code	src/game/quicksand.cpp	m_shader->set_alpha(m_battlefield, 13);	The opacity of the shader.
-bare number:in code	src/game/spell_displacement.cpp	*direction*16*	The cursor has sixteen directions.
+bare number:in code	src/game/spell_displacement.cpp	*+ 180) / 360*	An angle in degrees, rounded to the nearest direction.
 bare number:in code	src/game/spell_sparks.cpp	int *arc = 180;	An angle in degrees.
 bare number:in code	src/game/spell_sparks.cpp	int *range = 3;*	The comment says what it is.
 bare number:in code	src/game/threat_footprint.cpp	if (is_threatened && arc < 360)	An angle in degrees.

@@ -158,7 +158,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 				if (dialog->run_modal() == 0)
 					return;
 			}
-			execute_script(k_garrison_event_attacked, army);
+			execute_script(k_garrison_event_begin_combat, army);
 
 			t_counted_ptr<t_combat_context> context;
 
@@ -167,7 +167,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 			return;
 		}
 		if (army->get_living_hero_count() != 0)
-			execute_script(k_garrison_event_captured, army);
+			execute_script(k_garrison_event_lose_combat, army);
 	}
 	visit(army, frame, false);
 }
@@ -181,12 +181,12 @@ void t_mine::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 		set_can_remove_garrison(true);
 	if (attacker_lost(result))
 	{
-		execute_script(k_garrison_event_defended, army);
+		execute_script(k_garrison_event_win_combat, army);
 		return;
 	}
 	if (army->get_living_hero_count() != 0)
 	{
-		execute_script(k_garrison_event_captured, army);
+		execute_script(k_garrison_event_lose_combat, army);
 		if (map->is_game_over())
 			return;
 	}
@@ -201,7 +201,7 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 
 	if (has_hero)
 	{
-		execute_script(k_garrison_event_visited, army);
+		execute_script(k_garrison_event_entered, army);
 		if (map->is_game_over())
 			return;
 	}

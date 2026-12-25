@@ -11,6 +11,7 @@ std::string strip_type_and_extension(std::string name);
 // Nothing calls these.
 std::string strip_folder(std::string name);
 std::string strip_folder_and_extension(std::string name);
+std::string get_folder_name(std::string name);
 std::string get_prefix(std::string name);
 std::string get_extension(std::string name);
 

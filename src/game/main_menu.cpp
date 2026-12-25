@@ -79,8 +79,6 @@
 #include "va.h"
 #include "windows_game.h"
 
-#include <iostream>
-
 extern t_animation_cache       g_sample_cursor;
 extern t_external_string const k_text_cinematic_sound_track; // a number, only where the films have several
 extern t_external_string const k_text_cinematic_voice_over;

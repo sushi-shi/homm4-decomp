@@ -3,7 +3,8 @@
 //! Reads and draws the images of Heroes IV.
 //!
 //! Every reader borrows the bytes of an unpacked member and reads it once, from the first byte to the last it uses.
-//! What it returns can be drawn without another check. The building block is the [`Layer`]: a palette, a rectangle
+//! What it returns can be drawn without another check, and `write` puts the same bytes together again from it: numbers of
+//! things, starts of rows and columns, the runs of a tile and the summary of the alpha are worked out anew. The building block is the [`Layer`]: a palette, a rectangle
 //! and rows of palette indices.
 //!
 //! ```text
@@ -29,9 +30,9 @@ pub mod tile;
 
 use core::fmt;
 
-use homm4_read::{Ends, Reader};
+use homm4_read::{Ends, Full, Reader, Writer};
 
-pub use animation::Animation;
+pub use animation::{Animation, Coordinate};
 pub use font::{Font, Glyph};
 pub use layer::{sort, Alpha, Block, Layer, Layers, Levels, Palette, Pixel, Row};
 pub use object::{AdvObject, CombatObject, Depths, Edge, Flatness, Footprint, Layering, Named, Obstacle};
@@ -137,12 +138,21 @@ impl Point {
     pub(crate) fn read(reader: &mut Reader<'_>) -> Result<Self, Ends> {
         Ok(Self { x: reader.i32()?, y: reader.i32()? })
     }
+
+    pub(crate) fn write(self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.i32(self.x)?;
+        writer.i32(self.y)
+    }
 }
 
 impl Rect {
     /// Four numbers of four bytes: left, top, right, bottom.
     pub(crate) fn read(reader: &mut Reader<'_>) -> Result<Self, Ends> {
         Ok(Self { left: reader.i32()?, top: reader.i32()?, right: reader.i32()?, bottom: reader.i32()? })
+    }
+
+    pub(crate) fn write(self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        [self.left, self.top, self.right, self.bottom].into_iter().try_for_each(|side| writer.i32(side))
     }
 
     /// Number of columns.

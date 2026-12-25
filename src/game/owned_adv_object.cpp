@@ -126,8 +126,7 @@ void t_owned_adv_object::update_state()
 VA(0x007d6e80, 0x23)
 t_player_color t_owned_adv_object::get_player_color() const
 {
-	t_player* owner = get_owner();
-
+	t_player*      owner = get_owner();
 	t_player_color color;
 
 	if (owner != 0)

@@ -148,10 +148,10 @@ void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const
 			case k_difficulty_advanced:
 				effectiveness = 1.37f;
 				break;
-			case k_difficulty_champion:
+			case k_difficulty_expert:
 				effectiveness = 1.44f;
 				break;
-			case k_difficulty_heroic:
+			case k_difficulty_champion:
 				effectiveness = 1.5f;
 				break;
 		}
@@ -524,7 +524,8 @@ t_adventure_ai::~t_adventure_ai()
 //
 // Evidence: it is probably what the debug build has here, by the place: four more calls behind the
 // first flush and one behind the second. The constant is probably false there as well, for only
-// then what stands in front of the first and of the fifth call is an ordinary call.
+// then what stands in front of the first and of the fifth call is an ordinary call. The Mac
+// version has nothing at this place, no call and no object in its frame.
 //
 // Evidence: what the calls are is not known. The exception table has no state without an action, so
 // no object with a destructor is built there. Functions that are empty in the release are out:

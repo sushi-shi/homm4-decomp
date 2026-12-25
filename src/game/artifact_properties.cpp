@@ -1,5 +1,3 @@
-// What the game knows about each artifact: its texts, its picture, its price and
-// where a hero wears it.
 #include "precompiled.h"
 
 #include "artifact_properties.h"
@@ -335,6 +333,13 @@ bool allowed_by_default(t_artifact_type artifact)
 	return get_properties(artifact).allowed_by_default;
 }
 
+// The other artifacts get the first entry.
+//
+// Retail bug: the Potion of Immortality is missing in the list. So a hero who drinks it in combat
+// shows the blue flask of the Potion of Mana, which the Vial of Acid has too, and never the grey
+// one that the game has for it (animation.spell.precognition_potion).
+//
+// Evidence: the debug build has one entry more.
 VA(0x00550ed0, 0x1df)
 t_spell get_potion_effect(t_artifact_type artifact)
 {

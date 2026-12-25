@@ -1,10 +1,11 @@
 // The spells, in the order in which maps and saved games number them.
 //
-// The first k_spell_count are the ones that a spell book, a shrine or a creature can have. Then come effects that
-// other spells leave behind, and the potions.
+// The first k_spell_count are the ones that a spell book, a shrine or a creature can have. Then
+// come effects that other spells leave behind, and the potions.
 //
-// Evidence: the table of keywords at 0x00994ac0 has a name for each number. Sets of spells and the table of
-// combat spell factories have 188 places. The names of the constants are ours, after the keywords.
+// Evidence: the table of keywords at 0x00994ac0 has a name for each number. Sets of spells
+// and the table of combat spell factories have 188 places. The names of the constants are
+// ours, after the keywords.
 #ifndef SPELL_H
 #define SPELL_H
 

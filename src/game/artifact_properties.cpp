@@ -1,4 +1,5 @@
-// What the game knows about each artifact: its texts, its picture, its price and where a hero wears it.
+// What the game knows about each artifact: its texts, its picture, its price and
+// where a hero wears it.
 #include "precompiled.h"
 
 #include "artifact_properties.h"
@@ -119,7 +120,8 @@ static t_artifact_type const k_gathering_storm_artifacts[] =
 	k_artifact_angelfeather_cloak,
 };
 
-// The table has the names of a scroll and a parchment with a spell. These two are for the kinds of artifacts.
+// The table has the names of a scroll and a parchment with a spell. These two are
+// for the kinds of artifacts.
 DATA(0x00aa0af8)
 static t_external_string const k_scroll_text("scroll.artifact");
 DATA(0x00aa0ae0)

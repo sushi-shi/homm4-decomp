@@ -1,7 +1,8 @@
 // What each kind of creature can do.
 //
-// Evidence: the assignment operator (0x006564c0) has the members, and the functions of t_creature that return them name
-// most of them. read_traits (0x006555c0) has their columns in the table of creatures.
+// Evidence: the assignment operator (0x006564c0) has the members, and the functions of
+// t_creature that return them name most of them. read_traits (0x006555c0) has their columns
+// in the table of creatures.
 #ifndef CREATURE_TRAITS_H
 #define CREATURE_TRAITS_H
 

@@ -45,7 +45,7 @@ void t_dialog_box::drag(t_screen_point point)
 	rect += distance;
 	if (!parent_rect.contains(rect))
 		return;
-	move(rect, true);
+	move(rect);
 }
 
 VA(0x00677160, 0x132)

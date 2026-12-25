@@ -1,7 +1,8 @@
-// The small pictures that stand for the objects on the map of the kingdom and of the spells of sight.
+// The small pictures that stand for the objects on the map of the kingdom and of
+// the spells of sight.
 //
-// Evidence: the table in adv_object_icon_type.cpp gives the numbers their meaning; the names are ours and in the order of
-// the alphabet, as the numbers are.
+// Evidence: the table in adv_object_icon_type.cpp gives the numbers their meaning; the names are
+// ours and in the order of the alphabet, as the numbers are.
 #ifndef ADV_OBJECT_ICON_TYPE_H
 #define ADV_OBJECT_ICON_TYPE_H
 

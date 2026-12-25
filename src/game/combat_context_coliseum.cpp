@@ -135,16 +135,16 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 				t_screen_point                center((rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2);
 				t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
 
-				dialog->set_text(replacer(m_coliseum->get_text("Victory")), k_justify_center);
+				dialog->set_text(replacer(m_coliseum->get_text("Victory")));
 				dialog->add_experience(experience, hero);
 				dialog->add_ok_button();
-				dialog->open(center, true, k_align_bottom, false);
-				dialog->run_modal(false);
+				dialog->open(center);
+				dialog->run_modal();
 			}
 			hero->check_level(*get_adventure_map(), get_adventure_frame(), player);
 		}
 		else if (player != 0 && !player->is_computer())
-			ok_dialog(replacer(m_coliseum->get_text("Loss")), true, "", false);
+			ok_dialog(replacer(m_coliseum->get_text("Loss")));
 	}
 	if (m_army->is_graveyard())
 	{
@@ -168,7 +168,8 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 	get_adventure_map()->post_trigger(m_army, m_coliseum, get_adventure_frame());
 }
 
-// Retail bug: m_attacker and m_defender are not set, so that get_adventure_frame has no army to ask after the game is loaded.
+// Retail bug: m_attacker and m_defender are not set, so that get_adventure_frame has no army to ask
+// after the game is loaded.
 VA(0x005ea8b0, 0x384)
 bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat)
 {

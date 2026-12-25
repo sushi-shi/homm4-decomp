@@ -8,7 +8,8 @@
 
 namespace
 {
-	// A number that no artifact has. The first version added the name with its article, the second m_is_combined.
+	// A number that no artifact has. The first version added the name with its article,
+	// the second m_is_combined.
 	int const k_version_article = 10000;
 	int const k_version = 10001;
 }

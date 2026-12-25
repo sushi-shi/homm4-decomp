@@ -36,7 +36,7 @@ t_play_combat_animation::t_play_combat_animation(t_combat_creature& creature, t_
 	else
 	{
 		m_has_begun = true;
-		m_battlefield.set_current_action(*m_creature, m_action, 0);
+		m_battlefield.set_current_action(*m_creature, m_action);
 	}
 	if (m_action == k_combat_actor_action_wait || m_action == k_combat_actor_action_fidget)
 		set_delay(1000 / creature.get_frames_per_second(action));
@@ -63,8 +63,9 @@ void t_play_combat_animation::set_reverse(bool reverse)
 		m_battlefield.set_current_frame_num(*m_creature, m_creature->get_frame_count() - 1);
 }
 
-// Evidence: 2002 made self only in the four blocks that call a handler or end the animation; Complete makes it for
-// every call. The words of the assertion are ours, its place and length are those of 2002.
+// Evidence: the debug build made self only in the four blocks that call a handler or end the
+// animation; Complete makes it for every call. The words of the assertion are ours, its place and
+// length are those of the debug build.
 VA(0x007dcf60, 0x3a9)
 void t_play_combat_animation::on_idle()
 {
@@ -101,7 +102,7 @@ void t_play_combat_animation::on_idle()
 				return;
 			}
 			m_has_begun = true;
-			battlefield.set_current_action(*m_creature, m_action, 0);
+			battlefield.set_current_action(*m_creature, m_action);
 			frame_count = m_creature->get_frame_count();
 			if (m_is_reversed)
 				frame = frame_count - 1;
@@ -135,9 +136,9 @@ void t_play_combat_animation::on_idle()
 					return;
 				}
 				if (m_creature->has_action(k_combat_actor_action_base_frame))
-					battlefield.set_current_action(*m_creature, k_combat_actor_action_base_frame, 0);
+					battlefield.set_current_action(*m_creature, k_combat_actor_action_base_frame);
 				else
-					battlefield.set_current_action(*m_creature, k_combat_actor_action_wait, 0);
+					battlefield.set_current_action(*m_creature, k_combat_actor_action_wait);
 				set_delay(1000 / m_creature->get_frames_per_second());
 				return;
 			}
@@ -145,12 +146,12 @@ void t_play_combat_animation::on_idle()
 			assert(m_creature->get_current_frame_num() == frame_count - 1);
 			if (m_creature->get_current_action() == k_combat_actor_action_base_frame)
 			{
-				battlefield.set_current_action(*m_creature, k_combat_actor_action_wait, 0);
+				battlefield.set_current_action(*m_creature, k_combat_actor_action_wait);
 				return;
 			}
 			if (m_creature->has_action(k_combat_actor_action_base_frame))
 			{
-				battlefield.set_current_action(*m_creature, k_combat_actor_action_base_frame, 0);
+				battlefield.set_current_action(*m_creature, k_combat_actor_action_base_frame);
 				return;
 			}
 			if (frame_count == 1)

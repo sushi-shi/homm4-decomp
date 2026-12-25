@@ -54,7 +54,7 @@ void t_adv_subterranean_gate::activate_trigger(t_army* army, t_adv_map_point con
 	if (m_exit.get() != 0)
 		teleport_army(*m_exit, army, frame, true, get_text("initial"));
 	else
-		ok_dialog(get_text("denied"), true, get_name(), false);
+		ok_dialog(get_text("denied"), true, get_name());
 }
 
 namespace

@@ -1,4 +1,5 @@
-// A pile of artifacts on the adventure map. This header has only what the scripts of a map and the combats use.
+// A pile of artifacts on the adventure map. This header has only what the scripts of a
+// map and the combats use.
 #ifndef ADV_ARTIFACT_PILE_H
 #define ADV_ARTIFACT_PILE_H
 
@@ -23,7 +24,8 @@ public:
 	t_adv_artifact_pile(bool at_sea);
 	t_adv_artifact_pile(std::string const& model_name);
 
-	// Leaves there what the army carries, for example when it is lost. Without a map or a place nothing happens.
+	// Leaves there what the army carries, for example when it is lost. Without a map or
+	// a place nothing happens.
 	static void drop_graveyard_artifacts(t_creature_array& army, t_player* player);
 	// `pile` becomes the one that lies there already, 0 if there is none.
 	static bool is_good_creation_point(t_adv_map_point point, t_counted_ptr<t_adv_artifact_pile>& pile, t_adventure_map* map);

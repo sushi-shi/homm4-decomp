@@ -31,23 +31,23 @@ void show_new_class(t_hero* hero)
 	t_basic_dialog* dialog = new t_basic_dialog(0);
 
 	text = k_text_new_class;
-	text = replace_keywords(text, "%hero_name", hero->get_name(false, -1), "%level", format_string("%i", hero->get_level()),
+	text = replace_keywords(text, "%hero_name", hero->get_name(false), "%level", format_string("%i", hero->get_level()),
 	                        "%hero_class", hero->get_class_name());
 	text += "\n\n";
 	text += hero->get_class_description();
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 
 	t_combat_model_window* model_window = new t_combat_model_window(rect, dialog, *hero);
 
 	dialog->add_display_window(model_window, "");
 	dialog->add_ok_button();
-	dialog->open(false);
+	dialog->open();
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_new_class)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_new_class)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 }
 
@@ -60,7 +60,7 @@ void send_new_class(t_player* player, t_hero* hero)
 
 		if (!hero->write(*message))
 			return;
-		if (!get_network_manager()->send(player->get_network_id(), message, false, true))
+		if (!get_network_manager()->send(player->get_network_id(), message))
 			return;
 	}
 	catch (std::exception& error)

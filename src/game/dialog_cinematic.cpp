@@ -51,7 +51,7 @@ VA(0x0069fad0, 0x3b)
 void t_cinematic_window::cancel()
 {
 	m_input.reset();
-	close(true);
+	close();
 	m_modal_result = 0;
 }
 
@@ -59,7 +59,7 @@ VA(0x0069fb10, 0x3d)
 void t_cinematic_window::end(t_window* window)
 {
 	m_input.reset();
-	close(true);
+	close();
 	m_modal_result = 1;
 }
 
@@ -129,13 +129,13 @@ void t_cinematic_window::init_bink(t_window* parent, std::string name, std::stri
 
 	m_bink_window->set_end_handler(handler);
 	layer = bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this);
 	layer = bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this);
 	layer = bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this);
 	layer = bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this);
 	if (!text.empty())
 	{
 		layer = bitmaps->find("voice_over");

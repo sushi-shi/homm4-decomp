@@ -1,5 +1,5 @@
-// A stream in memory. What is written is kept in blocks of a fixed size; reading goes through the blocks in order.
-// Only what has been flushed is seen by the reading side.
+// A stream in memory. What is written is kept in blocks of a fixed size; reading goes through the
+// blocks in order. Only what has been flushed is seen by the reading side.
 #ifndef MEMORY_BUFFER_H
 #define MEMORY_BUFFER_H
 

@@ -87,14 +87,14 @@ void t_adv_shipyard::build_ship(t_town_type type)
 
 		get_trigger_cell(trigger);
 		dialog->add_ok_button();
-		dialog->set_text(text, k_justify_center);
-		dialog->open(get_dialog_bottom(trigger), true, k_align_bottom, false);
+		dialog->set_text(text);
+		dialog->open(get_dialog_bottom(trigger));
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_shipyard)->play(get_sound_volume(), false, false);
-		if (!dialog->run_modal(false))
+		get_dialog_sound(k_dialog_sound_shipyard)->play(get_sound_volume());
+		if (!dialog->run_modal())
 		{
 			play_music(music);
 			return;
@@ -123,7 +123,7 @@ void t_adv_shipyard::activate_trigger(t_army* army, t_adv_map_point const& point
 		if (army->get_living_hero_count() == 0)
 		{
 			if (army->is_local_human())
-				ok_dialog(get_text("no_heroes"), true, "", false);
+				ok_dialog(get_text("no_heroes"));
 			return;
 		}
 		set_owner(army->get_owner_number());
@@ -141,7 +141,7 @@ void t_adv_shipyard::left_double_click(t_mouse_event const& event, t_adventure_f
 {
 	if (!frame->can_act())
 	{
-		ok_dialog(frame->get_cannot_act_text(), true, "", false);
+		ok_dialog(frame->get_cannot_act_text());
 		return;
 	}
 

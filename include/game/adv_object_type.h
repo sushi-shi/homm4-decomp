@@ -1,6 +1,7 @@
 // The kinds of objects on the adventure map, and an object's kind with its subtypes.
 //
-// Evidence: adv_object_type.cpp gives each number a keyword. The names of the constants are ours, after the keywords.
+// Evidence: adv_object_type.cpp gives each number a keyword. The names of the constants are
+// ours, after the keywords.
 #ifndef ADV_OBJECT_TYPE_H
 #define ADV_OBJECT_TYPE_H
 

@@ -52,7 +52,8 @@ int get_angle(t_map_point_2d const& start, t_map_point_2d const& end)
 	return get_angle(end - start);
 }
 
-// The angle on the map between two points of the screen, where a cell is twice as wide as it is high.
+// The angle on the map between two points of the screen, where a cell is twice
+// as wide as it is high.
 VA(0x0051eed0, 0x5a)
 int get_map_angle(t_screen_point const& start, t_screen_point const& end)
 {

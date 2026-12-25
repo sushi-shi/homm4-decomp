@@ -1,8 +1,8 @@
-// A window with creatures or a hero on the terrain of a town, as they look in combat. They walk, wait, and show their other actions
-// from time to time.
+// A window with creatures or a hero on the terrain of a town, as they look in combat. They walk,
+// wait, and show their other actions from time to time.
 //
-// Evidence: the debug map has both classes and the names of their functions, without the display's invalidate, which every caller
-// expands here. The names of the members are ours.
+// Evidence: the debug map has both classes and the names of their functions, without the display's
+// invalidate, which every caller expands here. The names of the members are ours.
 #ifndef COMBAT_MODEL_WINDOW_H
 #define COMBAT_MODEL_WINDOW_H
 

@@ -1,4 +1,5 @@
-// The column of the armies of a player: a ring for each, with bars for its movement and its strength.
+// The column of the armies of a player: a ring for each, with bars for its
+// movement and its strength.
 #ifndef ARMY_LIST_WINDOW_H
 #define ARMY_LIST_WINDOW_H
 

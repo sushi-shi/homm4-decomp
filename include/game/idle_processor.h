@@ -30,7 +30,8 @@ public:
 		return m_suspend_count == 0;
 	}
 	void resume_idle_processing();
-	// Calls the processor that is due next. Returns how long the caller may wait before the next call.
+	// Calls the processor that is due next. Returns how long the caller may wait
+	// before the next call.
 	static unsigned long run();
 	void                 set_delay(unsigned long delay)
 	{

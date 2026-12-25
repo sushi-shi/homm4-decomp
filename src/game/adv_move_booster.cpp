@@ -46,19 +46,19 @@ void t_adv_move_booster::show_dialog(t_army* army, int amount, int days, t_level
 	if (has_effect)
 	{
 		dialog->add_movement(amount / 100);
-		dialog->set_text(get_text("initial"), k_justify_center);
+		dialog->set_text(get_text("initial"));
 	}
 	else
-		dialog->set_text(get_text("empty"), k_justify_center);
+		dialog->set_text(get_text("empty"));
 	get_adventure_frame()->update();
 	dialog->add_ok_button();
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+	dialog->open(get_dialog_bottom(point));
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_power_up)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_power_up)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 }
 

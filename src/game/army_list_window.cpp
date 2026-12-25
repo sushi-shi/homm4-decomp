@@ -27,7 +27,7 @@ VA(0x005400d0, 0x443)
 t_army_list_window::t_army_list_window(t_screen_rect const& rect, t_window* parent, bool hide_empty_rings)
 	: t_window(rect, k_invisible, parent)
 {
-	m_bitmaps = g_army_rings.get(0);
+	m_bitmaps = g_army_rings.get();
 	m_armies = 0;
 	m_scrollbar = 0;
 	m_hide_empty_rings = hide_empty_rings;
@@ -67,7 +67,7 @@ void t_army_list_window::add_item(t_screen_point point, t_bitmap_layer const* mo
 
 	item.army = 0;
 	item.button = new t_button(point + portrait_point, this);
-	item.background = new t_bitmap_layer_window(background, point, this, true);
+	item.background = new t_bitmap_layer_window(background, point, this);
 	rect = move_image->get_rect() + point;
 	item.move_window = new t_window(rect, k_transparent, this);
 	item.move_bar = new t_window(rect - rect.top_left(), k_invisible, item.move_window);
@@ -80,8 +80,8 @@ void t_army_list_window::add_item(t_screen_point point, t_bitmap_layer const* mo
 	item.button->set_released_image(item.portrait);
 	item.button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_army_list_window::select), index));
 	item.button->set_double_click_handler(add_2nd_argument(bound_handler(*this, &t_army_list_window::double_click), index));
-	item.frame = new t_bitmap_layer_window(frame, point, this, true);
-	item.highlight = new t_bitmap_layer_window(highlight, point, this, true);
+	item.frame = new t_bitmap_layer_window(frame, point, this);
+	item.highlight = new t_bitmap_layer_window(highlight, point, this);
 	m_items.push_back(item);
 }
 
@@ -141,12 +141,12 @@ void t_army_list_window::inserted(int index)
 VA(0x00541420, 0xb1)
 bool t_army_list_window::key_down(t_key_event event)
 {
-	if (event.check_key_event(k_key_page_up, 0))
+	if (event.check_key_event(k_key_page_up))
 	{
 		move_selection(-1, false);
 		return true;
 	}
-	if (event.check_key_event(k_key_page_down, 0))
+	if (event.check_key_event(k_key_page_down))
 	{
 		move_selection(1, false);
 		return true;
@@ -216,7 +216,7 @@ void t_army_list_window::update()
 
 		item.army = army;
 		item.portrait->set_bitmap(leader.get_portrait(k_small_portrait_size, false), false);
-		item.portrait->set_help_balloon_text(leader.get_name(false, -1));
+		item.portrait->set_help_balloon_text(leader.get_name(false));
 
 		t_hero const* hero = leader.get_hero();
 
@@ -224,13 +224,13 @@ void t_army_list_window::update()
 		{
 			std::string hero_text;
 
-			hero_text = replace_keywords(k_text_hero, "%name", hero->get_name(false, -1), "%level",
+			hero_text = replace_keywords(k_text_hero, "%name", hero->get_name(false), "%level",
 			                             format_string("%i", hero->get_level()), "%class", hero->get_class_name());
 			text = replace_keywords(hero_text, "%align", get_alignment_name(hero->get_alignment()));
 		}
 		else
 			text = replace_keywords(k_text_creature, "%number", format_string("%i", leader.get_number()), "%name",
-			                        leader.get_name(false, -1));
+			                        leader.get_name(false));
 		item.portrait->set_right_click_text(text);
 		if (item.portrait->get_bitmap() != 0)
 			item.background->set_visible(false);

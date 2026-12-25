@@ -1,4 +1,5 @@
-// What a finished campaign keeps for other campaigns: a resource of data/carryover.dat with the name of the campaign.
+// What a finished campaign keeps for other campaigns: a resource of data/carryover.dat with
+// the name of the campaign.
 #ifndef CROSS_CAMPAIGN_CARRYOVER_H
 #define CROSS_CAMPAIGN_CARRYOVER_H
 

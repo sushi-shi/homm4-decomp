@@ -1,8 +1,8 @@
 // The commands of the menu bar that are no cheats, and the two menus.
 //
-// Evidence: the resources of the game have both menus with these numbers, and the texts New Game, Load Game, Save Game, Exit,
-// Suspend Animation, Resume Animation, Dump Entire Map Image and Verify External Strings. The names are ours,
-// that of the file too, and so is the place of the constants.
+// Evidence: the resources of the game have both menus with these numbers, and the texts New Game,
+// Load Game, Save Game, Exit, Suspend Animation, Resume Animation, Dump Entire Map Image and Verify
+// External Strings. The names are ours, that of the file too, and so is the place of the constants.
 #ifndef MENU_COMMANDS_H
 #define MENU_COMMANDS_H
 

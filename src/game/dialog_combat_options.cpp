@@ -57,9 +57,9 @@ t_dialog_combat_options::t_dialog_combat_options(t_combat_window* window)
 	t_button*             button;
 
 	rect = m_bitmaps->find("title")->get_rect();
-	title = new t_text_window(get_font(rect.height()), rect, m_background, k_text_combat_options_title, t_pixel_24(0, 0, 0), false, false);
+	title = new t_text_window(get_font(rect.height()), rect, m_background, k_text_combat_options_title, t_pixel_24(0, 0, 0));
 	title->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	title->set_center_horizontal(true);
+	title->set_center_horizontal();
 
 	layer = m_bitmaps->find("new_game_button");
 	button = new t_button(g_large_button.get(), layer->get_rect().top_left(), m_background, k_text_combat_options_new);
@@ -118,7 +118,7 @@ void t_dialog_combat_options::save_and_quit_clicked(t_basic_dialog* dialog, t_bu
 {
 	t_counted_ptr<t_window> keep_alive = this;
 
-	dialog->close(true);
+	dialog->close();
 	ok_clicked(button);
 	if (m_combat_window->save_game())
 	{
@@ -135,7 +135,7 @@ void t_dialog_combat_options::quit_clicked(t_basic_dialog* dialog, t_button* but
 {
 	t_counted_ptr<t_window> keep_alive = this;
 
-	dialog->close(true);
+	dialog->close();
 	ok_clicked(button);
 	if (m_combat_window != 0 && m_combat_window->get_context() != 0
 	    && m_combat_window->get_context()->get_adventure_frame() != 0)
@@ -170,8 +170,8 @@ void t_dialog_combat_options::quit_game_clicked(t_button* button)
 	set_help(dialog_button, help, "quit_dialog_cancel");
 
 	dialog->set_title(k_text_quit_title);
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
 VA(0x006a9650, 0x72)

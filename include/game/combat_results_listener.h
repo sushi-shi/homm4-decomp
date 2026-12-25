@@ -1,6 +1,7 @@
 // Waits while two other players of a network game fight, and takes over what comes out.
 //
-// Evidence: new in Complete. The names of the class and of its functions are those of homm4-symbols.
+// Evidence: new in Complete. The names of the class and of its functions are
+// those of homm4-symbols.
 #ifndef COMBAT_RESULTS_LISTENER_H
 #define COMBAT_RESULTS_LISTENER_H
 

@@ -1,6 +1,7 @@
 // The heroes that the game has for every class: their names, faces and stories.
 //
-// Evidence: the constructor of t_hero and get_generic() fix the members; the debug map has the names of the functions.
+// Evidence: the constructor of t_hero and get_generic() fix the members; the debug map has
+// the names of the functions.
 #ifndef DEFAULT_HEROES_H
 #define DEFAULT_HEROES_H
 

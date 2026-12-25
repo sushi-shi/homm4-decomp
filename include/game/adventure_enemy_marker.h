@@ -1,8 +1,9 @@
 // Marks the cells of the adventure map that the enemies of an army guard.
 //
-// Evidence: the constructors, clear() and get_sector() fix the members. The debug map has the names of the functions and the
-// text of two asserts of calculate_data_index(); get() and calculate_data_index() have the size and the calls that stand there.
-// The compiler of the Chinese edition proves how calculate_data_index() divides its sum: with any other division it expands
+// Evidence: the constructors, clear() and get_sector() fix the members. The debug map has the names
+// of the functions and the text of two asserts of calculate_data_index(); get() and
+// calculate_data_index() have the size and the calls that stand there. The compiler of the Chinese
+// edition proves how calculate_data_index() divides its sum: with any other division it expands
 // less in push() and search_to() than that program has.
 #ifndef ADVENTURE_ENEMY_MARKER_H
 #define ADVENTURE_ENEMY_MARKER_H
@@ -110,7 +111,8 @@ protected:
 	mutable std::vector<t_counted_ptr<t_adv_path_sector> > m_data;
 };
 
-// What mark_enemy() writes into the data of the map: the enemies as they are, or as the player sees them.
+// What mark_enemy() writes into the data of the map: the enemies as they are, or
+// as the player sees them.
 class t_adventure_path_finder_enemy_data_view
 {
 public:

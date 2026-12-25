@@ -4189,23 +4189,6 @@ void t_internal_map_data::refresh()
 		(*iterator)->refresh();
 }
 
-VA(0x00783c60, 0x1eb)
-void t_internal_map_data::set_num_levels(int level_count)
-{
-	m_metatile_map.reset(new t_adventure_metatile_map(m_adventure_map));
-
-	int size = m_adventure_map.get_size();
-
-	m_margin_point_heights.resize(level_count);
-	for (int i = 0; i < level_count; i++)
-	{
-		std::vector<t_map_margin_point_heights>& point_heights = m_margin_point_heights[i];
-
-		point_heights.resize(size + 1);
-	}
-	compute_margin_point_heights();
-}
-
 // Dead in retail (never called): only the editor calls it.
 void t_internal_map_data::set_obstacle_brush_layer_map(t_obstacle_brush_layer_map const& layer_map)
 {
@@ -4231,6 +4214,23 @@ void t_internal_map_data::set_obstacle_brush_layer_map(t_obstacle_brush_layer_ma
 		impl.m_obstacle_brush_layer_map = m_obstacle_brush_layer_map;
 		impl.dirty(impl.build_clip_list(points));
 	}
+}
+
+VA(0x00783c60, 0x1eb)
+void t_internal_map_data::set_num_levels(int level_count)
+{
+	m_metatile_map.reset(new t_adventure_metatile_map(m_adventure_map));
+
+	int size = m_adventure_map.get_size();
+
+	m_margin_point_heights.resize(level_count);
+	for (int i = 0; i < level_count; i++)
+	{
+		std::vector<t_map_margin_point_heights>& point_heights = m_margin_point_heights[i];
+
+		point_heights.resize(size + 1);
+	}
+	compute_margin_point_heights();
 }
 
 VA(0x00783e90, 0x66)
@@ -4925,6 +4925,15 @@ void t_map_renderer::refresh()
 	std::vector<t_screen_rect> rects(1, view_rect);
 
 	on_rects_dirtied(rects);
+}
+
+// Dead in retail (never called): only the editor calls it.
+void t_map_renderer::set_num_levels(int level_count)
+{
+	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(get_adventure_map());
+
+	if (internal_map_data != 0)
+		internal_map_data->set_num_levels(level_count);
 }
 
 // Dead in retail (never called): only the editor calls it.

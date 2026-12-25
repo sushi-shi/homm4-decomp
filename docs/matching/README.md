@@ -670,9 +670,33 @@ added and nobody calls are in no list. The calculation tells within milliseconds
 the number in each unit is right, although sizes are still wrong; with a few functions missing it looks as wrong as with a hundred.
 Until it is decided whether such functions may be filled in at all, no function is written for this.
 
+**What is proven of them.** Our objects have 1,367 functions that LINK drops (25 December 2026). Each counted once, by the strongest
+thing that shows its code:
+
+| | functions |
+|---|---:|
+| a function of the game has it expanded, and what it refers to stands there (196 of them refer to nothing) | 738 |
+| the same, but with other functions expanded inside, so that the references do not decide it | 61 |
+| the campaign editor of Complete has its code | 129 |
+| only an older game or editor has its code | 43 |
+| the debug map has its size and the places of its calls, and both are ours | 381 |
+| the debug map has its name, with another size | 10 |
+| nothing | 5 |
+
+Of the last five, two are in the debug map with other parameters (`add_map_renderer` and `add_renderer`, which Complete has expanded)
+and two in another class (`is_river` and `calculate_purchase_options`). Only `t_cross_campaign_carryover::load_carryover_file` is
+ours alone. The ten with another size are never called: `t_town::t_town()`, `t_bink_wrapper::write`, `shut_down`,
+`write_footprint`, `set_bitmaps`, the constructor of `t_adventure_event_set_owner` for an army, and `create`, `write`, `open` and
+`add` of `t_transition_mask`, `t_image_sequence_24`, `t_resource_shared_file` and `t_subtype_table`.
+
+A call in our unoptimized object is no proof that a function was expanded: `draw_map` calls `draw_passability` behind a condition
+that is always false, and the game has nothing of it. What the function refers to has to stand in the optimized caller, too. The
+campaign editor shows 57 functions that no version of the game has ([how](second-target.md#the-campaign-editor-of-complete)).
+
 ## The precompiled header
 
-**That there was one** in the release build. The debug build had none ([its numbers](#what-the-numbers-of-_e-say)).
+**That there was one** in the release build. The debug build had none ([its numbers](#what-the-numbers-of-_e-say)), and neither had the
+[campaign editor](second-target.md#the-campaign-editor-of-complete), whose objects come from the same source.
 
 - Uninitialized variables: with `/Yu` they have [an order](#what-bss-says) that no object without it has. 285 units of the
   original have two or more variables that an initializer fills, and 280 of them have this order. In

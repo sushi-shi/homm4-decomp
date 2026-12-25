@@ -251,22 +251,28 @@ class Data:
 
     def place(self) -> None:
         """Give an address to the variables that nothing refers to."""
-        shared = defaultdict(list)
-        for at, piece in enumerate(self.pieces):
-            if piece.shared or piece.rva is not None:
-                shared[SECTIONS.index(piece.section), self.rank[piece.unit], piece.number].append(at)
-        end, open_ = None, []
-        for (kind, _, _), members in sorted(shared.items()):
-            pieces = [self.pieces[at] for at in members]
-            votes = Counter(piece.rva - piece.offset for piece in pieces if piece.rva is not None)
-            if not votes:
-                open_.append(members)
-                continue
-            start = votes.most_common(1)[0][0]
-            if end is not None and end[0] == kind:
-                self.fill(open_, end[1], start, pieces[0].align)
-            self.put(members, start)
-            end, open_ = (kind, start + pieces[-1].offset + pieces[-1].size), []
+        for name in SECTIONS:
+            sections = defaultdict(list)
+            for at, piece in enumerate(self.pieces):
+                if piece.section == name and (piece.shared or piece.rva is not None):
+                    sections[self.rank[piece.unit], piece.number].append(at)
+            starts = {}
+            for key, members in sections.items():
+                votes = Counter(self.pieces[at].rva - self.pieces[at].offset for at in members if self.pieces[at].rva is not None)
+                if votes:
+                    starts[key] = votes.most_common(1)[0][0]
+                    self.put(members, starts[key])
+            known = sorted(starts)
+            borders = {known[at] for at in in_order([starts[key] for key in known])}     # what stands elsewhere is no neighbour
+            end, open_ = None, []
+            for key, members in sorted(sections.items()):
+                if key in borders:
+                    if end is not None:
+                        self.fill(open_, end, starts[key], self.pieces[members[0]].align)
+                    last = self.pieces[members[-1]]
+                    end, open_ = starts[key] + last.offset + last.size, []
+                elif key not in starts:
+                    open_.append(members)
 
     def fill(self, sections: list[list[int]], low: int, high: int, align: int) -> None:
         """Lay sections one behind the other from `low` on, if they reach to `high` and the executable has the same bytes."""
@@ -359,8 +365,11 @@ class Data:
         for piece in sorted((piece for piece in pieces if image().section_at(piece.rva).name == home),
                             key=lambda piece: (piece.rva, piece.end)):
             if end is not None and piece.rva - end >= piece.align:
-                self.findings.append(Finding("missing", before._replace(rva=end, name=f"behind {before.name}"), "there " + (
-                    repr(image().cstring(end, 40))[1:] if any(image().read(end, 4)) else "zeros"), piece.rva - end))
+                there = image().read(end, piece.rva - end)
+                at = next((at for at, byte in enumerate(there) if byte), None)
+                self.findings.append(Finding("missing", before._replace(rva=end, name=f"behind {before.name}"), "there zeros"
+                                             if at is None else f"there +{at // 4 * 4:#x} {there[at // 4 * 4:][:16].hex(' ', 4)}",
+                                             piece.rva - end))
             if end is None or piece.end > end:
                 end, before = piece.end, piece
 

@@ -634,6 +634,8 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
 
+// Not exact: the function lacks 1 to 12 tuples of its own, so the list of termination listeners calls _Buynode and the list of
+// messages copies it, where the original does the reverse. One assert would do; 2002 has no such constructor to prove it.
 VA(0x0062b470, 0x223)
 t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses,
                                  t_combat_escape_data const* escape_data, t_town_image_level castle_level, t_town_type town_type,
@@ -1216,6 +1218,9 @@ static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_
 	}
 }
 
+// Evidence: the logic is that of the executable, but its compiler had copied about 250 more of inlined functions between the
+// difference and the sum of the points. The debug build of 2002 makes two more calls there: its payloads behind the second
+// abs are 11, 7, 16, 34, 15, 48 and 3 bytes up to the conversion of the length, ours 15, 15, 15, 18 and 3.
 VA(0x0062d4d0, 0x283)
 static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& start, t_map_point_2d const& end,
                        t_combat_random_number_generator& random)

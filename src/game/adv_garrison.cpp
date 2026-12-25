@@ -102,7 +102,7 @@ void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point
 }
 
 VA(0x00442710, 0x147)
-void t_adv_garrison::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_adv_garrison::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	t_counted_ptr<t_adventure_map> map = get_map();
 

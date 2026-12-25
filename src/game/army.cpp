@@ -892,7 +892,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 }
 
 VA(0x00522e20, 0x3c1)
-void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	t_counted_ptr<t_army>            self = this;
 	t_counted_ptr<t_adventure_frame> frame_reference = frame;

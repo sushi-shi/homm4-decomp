@@ -144,7 +144,7 @@ public:
 	virtual void                   left_double_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual void                   on_adventure_map_destruction();
 	virtual void                   on_begin_turn();
-	virtual void                   on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy,
+	virtual void                   on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses,
 	                                             t_adventure_frame* frame);
 	virtual void                   on_end_turn();
 	virtual void                   on_event_record_start();

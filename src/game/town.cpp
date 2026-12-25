@@ -1494,7 +1494,7 @@ void t_town::army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv
 }
 
 VA(0x008965e0, 0x2f)
-void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	if (attacker_lost(result))
 		execute_script(k_town_event_defended, army);

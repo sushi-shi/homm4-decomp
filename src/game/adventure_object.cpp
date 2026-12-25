@@ -758,7 +758,7 @@ t_adv_object_icon_type t_adventure_object::get_icon_type() const
 	return k_adv_object_icon_none;
 }
 
-void t_adventure_object::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy,
+void t_adventure_object::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses,
                                        t_adventure_frame* frame)
 {
 }

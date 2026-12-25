@@ -225,14 +225,12 @@ t_battlefield::can_see_subcell(const t_combat_creature &, const t_map_point_2d &
 t_battlefield::can_surrender(bool, std::string *) const	ddd0b637114b	another body in 2002 (no m_escape_data, texts put together here); read, not explained place by place
 t_battlefield::cancel_spell()	7374e66ef1cb	Complete's own: m_is_dialog_delay
 t_battlefield::check_resistance(const t_combat_creature &, t_combat_creature &, t_spell)	54e9d00f2cb9	2002 has 6 calls fewer: another version of the body, not explained place by place
-t_battlefield::choose_action()	ba1204650703	2002 has 10 calls fewer (no net_send_action_started, set_buttons, shading): another version, not explained place by place
 t_battlefield::choose_berserk_melee_action()	fad4c82aa115	reference to the angles and position++ as in 2002; 2002 has a global generator, m_random is Complete's
 t_battlefield::choose_berserk_ranged_action()	e5232c70a3fe	order of the locals, targets.size() twice and target as in 2002; generator is Complete's
 t_battlefield::clear()	4759bfac879c	Complete's own: m_shading_creature = 0 before the loop over the animations
 t_battlefield::creature_hit_test(const t_screen_point &) const	e930de6a611c	equal to 2002; the creature is declared with 0 and set after it (the 7 bytes and their place are those of 2002)
 t_battlefield::defend()	6bc593a8bb58	Complete's own: m_action_is_announced = false
 t_battlefield::end_combat()	a623a9572a5b	2002 has 10 calls fewer: another version of the body (no m_escape_data); mostly 3 bytes for our larger frame, not explained place by place
-t_battlefield::end_melee_attack(int, bool)	62391921c0f4	locals of 2002; `returns` and bound arguments are Complete's
 t_battlefield::end_strike_and_return(t_combat_creature &, t_direction)	7bea03073433	2002 has 4 calls (get_current_direction, one setter, update_state); Complete's body turns the creature itself
 t_battlefield::find_summoned_creature(t_spell, t_creature_type, bool)	87d470c6aa1d	2002 has one call less at the end and 34 bytes less in the loop: another version, not explained place by place
 t_battlefield::get_berserk_targets(const t_combat_creature &, t_combat_creature_list &) const	3e679e6bbae1	nested if and the int local as in 2002
@@ -288,3 +286,5 @@ write_cell_map(std::streambuf &, const t_isometric_map<t_battlefield_cell> &)	c3
 t_battlefield::check_ranged_retaliation(t_combat_creature *, t_combat_creature *)	857a13fc8de5	victim declared with 0 at the top, as 2002 has 7 bytes there; left: 24 bytes at has_area_effect_attack, which is Complete's (2002 asks for one ability), not compiled without it
 t_battlefield::end_ranged_attack(int)	19619817d899	assert of the area ability before add_action as in 2002 (there has_ability(k_ability_area_effect), has_area_effect_attack is Complete's); the rest equal
 find_castle_row(const t_combat_castle &, const std::vector<t_cached_ptr<t_compound_object_model> > &)	c419936ab6e6	row stands in front of the loop as in 2002; 2002 has result = 0 first, but the copy in initialize_map clears it behind the model: Complete's own order
+t_battlefield::choose_action()	ba1204650703	2002 has 10 calls fewer (no net_send_action_started, set_buttons, shading): another version, not explained place by place; get_acting_side() for the controller is not exact (91)
+t_battlefield::end_melee_attack(int, bool)	62391921c0f4	locals of 2002; 2002 asks has_ability(strike and return) where Complete has `returns`; the bound arguments follow from it

@@ -7296,8 +7296,6 @@ mac	rva	name	how
 0x56c740	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABI@Z	calls
 0x56c8b0	0xf0f00	?get@@YAKAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
 0x56c920	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABK@Z	read
-0x56c9a0	-	?sgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHPADH@Z	calls
-0x56ca10	-	?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHPBDH@Z	calls
 0x56cb10	-	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABG@Z	calls
 0x56cb90	-	?get@@YAFAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x56cc10	0xec50	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABF@Z	calls
@@ -8397,3 +8395,5 @@ mac	rva	name	how
 0x56ca90	0x17fd40	?get@@YAGAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
 0x56cf10	0x126ac0	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AB_N@Z	read
 0x21bce0	0x1ff650	?read@t_combat_header_table@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
+0x56c9a0	0xf0f00	?get@@YAJAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
+0x56ca10	0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABJ@Z	read

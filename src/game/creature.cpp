@@ -167,7 +167,7 @@ float t_creature::get_defense_bonus(bool ranged) const
 	float result = 1.0f;
 
 	if (has_ability(k_ability_insubstantial))
-		result = 2.0f;
+		result *= 2;
 	if (ranged && has_ability(k_ability_skeletal))
 		result *= 2;
 	return result;
@@ -546,7 +546,9 @@ int t_creature::compute_scouting_range() const
 VA(0x0063e3c0, 0x160)
 t_counted_ptr<t_creature_stack> t_creature::clone() const
 {
-	return new t_creature(*this);
+	t_creature* result = new t_creature(*this);
+
+	return result;
 }
 
 VA(0x0063e700, 0xa5)

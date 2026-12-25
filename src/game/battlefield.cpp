@@ -972,63 +972,58 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 {
 	int            size = m_vertices.get_size();
 	t_map_point_2d point;
-	t_map_point_2d position;
+	int            row;
+	int            column;
 
 	point.row = 0;
-	for (position.row = 0; position.row < size; position.row += 2, point.row++)
+	for (row = 0; row < size; row += 2, point.row++)
 	{
-		int start = m_vertices.get_row_start(position.row);
-		int stop = m_vertices.get_row_end(position.row);
+		int start = m_vertices.get_row_start(row);
+		int stop = m_vertices.get_row_end(row);
 
-		position.column = start;
+		column = start;
 		if (start & 1)
-			position.column++;
-		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
-		{
-			int height = map.get_tile_vertex(point).get_height();
-			m_vertices.get(t_level_map_point_2d(position, 0)).set_height(height);
-		}
-		position.column = start;
+			column++;
+		for (point.column = column >> 1; column < stop; column += 2, point.column++)
+			m_vertices.get(t_map_point_2d(row, column)).set_height(map.get_tile_vertex(point).get_height());
+		column = start;
 		if (!(start & 1))
-			position.column++;
-		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
+			column++;
+		for (point.column = column >> 1; column < stop; column += 2, point.column++)
 		{
-			int height = map.get_tile_vertex(point).get_height();
-
-			t_map_point_2d next(point.row, point.column + 1);
-
-			height += map.get_tile_vertex(next).get_height();
-			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 1) / 2);
+			m_vertices.get(t_map_point_2d(row, column))
+				.set_height((map.get_tile_vertex(point).get_height()
+			                 + map.get_tile_vertex(t_map_point_2d(point.row, point.column + 1)).get_height() + 1)
+			                / 2);
 		}
 	}
 	point.row = 0;
-	for (position.row = 1; position.row < size; position.row += 2, point.row++)
+	for (row = 1; row < size; row += 2, point.row++)
 	{
-		int start = m_vertices.get_row_start(position.row);
-		int stop = m_vertices.get_row_end(position.row);
+		int start = m_vertices.get_row_start(row);
+		int stop = m_vertices.get_row_end(row);
 
-		position.column = start;
+		column = start;
 		if (start & 1)
-			position.column++;
-		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
+			column++;
+		for (point.column = column >> 1; column < stop; column += 2, point.column++)
 		{
-			int height = map.get_tile_vertex(point).get_height();
-
-			t_map_point_2d next(point.row + 1, point.column);
-
-			height += map.get_tile_vertex(next).get_height();
-			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 1) / 2);
+			m_vertices.get(t_map_point_2d(row, column))
+				.set_height((map.get_tile_vertex(point).get_height()
+			                 + map.get_tile_vertex(t_map_point_2d(point.row + 1, point.column)).get_height() + 1)
+			                / 2);
 		}
-		position.column = start;
+		column = start;
 		if (!(start & 1))
-			position.column++;
-		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
+			column++;
+		for (point.column = column >> 1; column < stop; column += 2, point.column++)
 		{
 			t_quad<t_battlefield_terrain_tile_vertex const&> vertices = map.get_tile_vertex_quad(point);
 
-			int height = vertices.right.get_height() + vertices.bottom.get_height() + vertices.left.get_height()
-			         + vertices.top.get_height();
-			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 2) / 4);
+			m_vertices.get(t_map_point_2d(row, column))
+				.set_height((vertices.left.get_height() + vertices.bottom.get_height() + vertices.right.get_height()
+			                 + vertices.top.get_height() + 2)
+			                / 4);
 		}
 	}
 }
@@ -2889,8 +2884,8 @@ t_combat_creature* t_battlefield::creature_hit_test(t_screen_point const& point)
 			return creature;
 	}
 
-	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
+	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	unsigned long                                  time = get_time();
 
 	for (; position != stop; ++position)
@@ -3097,7 +3092,10 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 		remainder.row %= length;
 
 		offset = point - start;
-		if (int(sqrt(double(offset.row * offset.row + offset.column * offset.column))) > limit)
+
+		int travelled = int(sqrt(double(offset.row * offset.row + offset.column * offset.column)));
+
+		if (travelled > limit)
 			break;
 		cell = point >> 4;
 		if (!is_valid(cell))

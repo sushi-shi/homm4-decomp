@@ -1,41 +1,41 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-convert_map_point_to_screen(const t_map_point_2d &, int, t_screen_point, int)	fe8154c91836	h4-combatwin	read beside 2002, no difference
-convert_screen_point_to_map(t_screen_point, int, t_screen_point, int)	a8e9eab5e399	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::get(const t_level_map_point_2d &)	5eebe009c1d5	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::get(const t_level_map_point_2d &) const	5eebe009c1d5	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::get(const t_map_point_2d &)	988c8b8ef4a2	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::get(const t_map_point_2d &) const	988c8b8ef4a2	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::get_levels() const	26314a06a190	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::initialize(const t_screen_point &, int, const t_type &)	d63b7553c8a6	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::initialize(int, int, const t_screen_point &, const t_type &)	e70607cc5219	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::initialize(int, int, int, const t_type &)	b6ded94d4123	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::is_valid(const t_level_map_point_2d &) const	2d86636854b6	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::is_valid(const t_map_point_2d &) const	15b8e1e2c424	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::t_basic_isometric_map<t_base, t_type>()	26fbe7ed6412	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::t_basic_isometric_map<t_base, t_type>(const t_screen_point &, int, const t_type &)	5dc032a561f0	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::t_basic_isometric_map<t_base, t_type>(int, int, const t_screen_point &, const t_type &)	8fff76c19ba1	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::t_basic_isometric_map<t_base, t_type>(int, int, int, const t_type &)	e33232d7f827	h4-combatwin	read beside 2002, no difference
-t_basic_isometric_map::~t_basic_isometric_map<t_base, t_type>()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_map::t_isometric_map<t_type>()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_map::t_isometric_map<t_type>(const t_screen_point &, int, const t_type &)	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_map::t_isometric_map<t_type>(int, int, const t_screen_point &, const t_type &)	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_map::t_isometric_map<t_type>(int, int, int, const t_type &)	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_map_base_base::get_row_end(int) const	7c243ee87e7e	h4-combatwin	read beside 2002, no difference
-t_isometric_map_base_base::get_row_offset(int) const	cb1492f629c2	h4-combatwin	read beside 2002, no difference
-t_isometric_map_base_base::get_row_size(int) const	24ca15cfb561	h4-combatwin	read beside 2002, no difference
-t_isometric_map_base_base::get_row_start(int) const	b41825d6ecf7	h4-combatwin	read beside 2002, no difference
-t_isometric_map_base_base::get_size() const	f46a004f28a1	h4-combatwin	read beside 2002, no difference
-t_isometric_map_base_base::get_tile_height() const	3147bfe47964	h4-combatwin	read beside 2002, no difference
-t_isometric_map_base_base::get_view_size() const	64ff48293481	h4-combatwin	read beside 2002, no difference
-t_isometric_map_base_base::is_valid(const t_map_point_2d &) const	7c4c5f8277c9	h4-combatwin	read beside 2002, no difference
-t_isometric_map_base_base::~t_isometric_map_base_base()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_tile_map_base::initialize(int, int, const t_screen_point &)	1e492ce367c4	h4-combatwin	read beside 2002, no difference
-t_isometric_tile_map_base::t_isometric_tile_map_base()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_tile_map_base::~t_isometric_tile_map_base()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_vertex_map::t_isometric_vertex_map<t_type>()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_vertex_map::t_isometric_vertex_map<t_type>(const t_screen_point &, int, const t_type &)	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_vertex_map::t_isometric_vertex_map<t_type>(int, int, const t_screen_point &, const t_type &)	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_vertex_map::t_isometric_vertex_map<t_type>(int, int, int, const t_type &)	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_vertex_map_base::t_isometric_vertex_map_base()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_isometric_vertex_map_base::~t_isometric_vertex_map_base()	b4f911769096	h4-combatwin	read beside 2002, no difference
+name	hash	note
+convert_map_point_to_screen(const t_map_point_2d &, int, t_screen_point, int)	fe8154c91836	read beside 2002, no difference
+convert_screen_point_to_map(t_screen_point, int, t_screen_point, int)	a8e9eab5e399	read beside 2002, no difference
+t_basic_isometric_map::get(const t_level_map_point_2d &)	5eebe009c1d5	read beside 2002, no difference
+t_basic_isometric_map::get(const t_level_map_point_2d &) const	5eebe009c1d5	read beside 2002, no difference
+t_basic_isometric_map::get(const t_map_point_2d &)	988c8b8ef4a2	read beside 2002, no difference
+t_basic_isometric_map::get(const t_map_point_2d &) const	988c8b8ef4a2	read beside 2002, no difference
+t_basic_isometric_map::get_levels() const	26314a06a190	read beside 2002, no difference
+t_basic_isometric_map::initialize(const t_screen_point &, int, const t_type &)	d63b7553c8a6	read beside 2002, no difference
+t_basic_isometric_map::initialize(int, int, const t_screen_point &, const t_type &)	e70607cc5219	read beside 2002, no difference
+t_basic_isometric_map::initialize(int, int, int, const t_type &)	b6ded94d4123	read beside 2002, no difference
+t_basic_isometric_map::is_valid(const t_level_map_point_2d &) const	2d86636854b6	read beside 2002, no difference
+t_basic_isometric_map::is_valid(const t_map_point_2d &) const	15b8e1e2c424	read beside 2002, no difference
+t_basic_isometric_map::t_basic_isometric_map<t_base, t_type>()	26fbe7ed6412	read beside 2002, no difference
+t_basic_isometric_map::t_basic_isometric_map<t_base, t_type>(const t_screen_point &, int, const t_type &)	5dc032a561f0	read beside 2002, no difference
+t_basic_isometric_map::t_basic_isometric_map<t_base, t_type>(int, int, const t_screen_point &, const t_type &)	8fff76c19ba1	read beside 2002, no difference
+t_basic_isometric_map::t_basic_isometric_map<t_base, t_type>(int, int, int, const t_type &)	e33232d7f827	read beside 2002, no difference
+t_basic_isometric_map::~t_basic_isometric_map<t_base, t_type>()	b4f911769096	read beside 2002, no difference
+t_isometric_map::t_isometric_map<t_type>()	b4f911769096	read beside 2002, no difference
+t_isometric_map::t_isometric_map<t_type>(const t_screen_point &, int, const t_type &)	b4f911769096	read beside 2002, no difference
+t_isometric_map::t_isometric_map<t_type>(int, int, const t_screen_point &, const t_type &)	b4f911769096	read beside 2002, no difference
+t_isometric_map::t_isometric_map<t_type>(int, int, int, const t_type &)	b4f911769096	read beside 2002, no difference
+t_isometric_map_base_base::get_row_end(int) const	7c243ee87e7e	read beside 2002, no difference
+t_isometric_map_base_base::get_row_offset(int) const	cb1492f629c2	read beside 2002, no difference
+t_isometric_map_base_base::get_row_size(int) const	24ca15cfb561	read beside 2002, no difference
+t_isometric_map_base_base::get_row_start(int) const	b41825d6ecf7	read beside 2002, no difference
+t_isometric_map_base_base::get_size() const	f46a004f28a1	read beside 2002, no difference
+t_isometric_map_base_base::get_tile_height() const	3147bfe47964	read beside 2002, no difference
+t_isometric_map_base_base::get_view_size() const	64ff48293481	read beside 2002, no difference
+t_isometric_map_base_base::is_valid(const t_map_point_2d &) const	7c4c5f8277c9	read beside 2002, no difference
+t_isometric_map_base_base::~t_isometric_map_base_base()	b4f911769096	read beside 2002, no difference
+t_isometric_tile_map_base::initialize(int, int, const t_screen_point &)	1e492ce367c4	read beside 2002, no difference
+t_isometric_tile_map_base::t_isometric_tile_map_base()	b4f911769096	read beside 2002, no difference
+t_isometric_tile_map_base::~t_isometric_tile_map_base()	b4f911769096	read beside 2002, no difference
+t_isometric_vertex_map::t_isometric_vertex_map<t_type>()	b4f911769096	read beside 2002, no difference
+t_isometric_vertex_map::t_isometric_vertex_map<t_type>(const t_screen_point &, int, const t_type &)	b4f911769096	read beside 2002, no difference
+t_isometric_vertex_map::t_isometric_vertex_map<t_type>(int, int, const t_screen_point &, const t_type &)	b4f911769096	read beside 2002, no difference
+t_isometric_vertex_map::t_isometric_vertex_map<t_type>(int, int, int, const t_type &)	b4f911769096	read beside 2002, no difference
+t_isometric_vertex_map_base::t_isometric_vertex_map_base()	b4f911769096	read beside 2002, no difference
+t_isometric_vertex_map_base::~t_isometric_vertex_map_base()	b4f911769096	read beside 2002, no difference

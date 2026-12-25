@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_altar::cancel_click(t_button *)	313bb20a90ea	codecs2	equal to 2002
-t_dialog_altar::close_click(t_button *)	61c503133b33	codecs2	Complete: learn_skill has the player as a parameter
-t_dialog_altar::close_dialog()	c05b8ddd7d3e	codecs2	only in Complete, no helper fits
-t_dialog_altar::hero_selection_change(t_creature_select_window *, t_creature_stack *)	ab9dca82470f	codecs2	equal to 2002
-t_dialog_altar::init_dialog(const std::vector<t_hero *> &, t_player *, t_skill_type, t_stationary_adventure_object *)	ac4087e80de4	h4-menus	accounted for: -15 is m_player = player, Complete's own member; every other distance differs by 3 or 6 for one local on the other side of 0x80 (position, primary_skill far there, button, help, layer near); nothing lost
-t_dialog_altar::t_dialog_altar(t_adventure_frame *)	b4f911769096	h4-menus	accounted for: the listener is Complete's (-22, -13, 1 call)
+name	hash	note
+t_dialog_altar::cancel_click(t_button *)	313bb20a90ea	equal to 2002
+t_dialog_altar::close_click(t_button *)	61c503133b33	Complete: learn_skill has the player as a parameter
+t_dialog_altar::close_dialog()	c05b8ddd7d3e	only in Complete, no helper fits
+t_dialog_altar::hero_selection_change(t_creature_select_window *, t_creature_stack *)	ab9dca82470f	equal to 2002
+t_dialog_altar::init_dialog(const std::vector<t_hero *> &, t_player *, t_skill_type, t_stationary_adventure_object *)	ac4087e80de4	accounted for: -15 is m_player = player, Complete's own member; every other distance differs by 3 or 6 for one local on the other side of 0x80 (position, primary_skill far there, button, help, layer near); nothing lost
+t_dialog_altar::t_dialog_altar(t_adventure_frame *)	b4f911769096	accounted for: the listener is Complete's (-22, -13, 1 call)

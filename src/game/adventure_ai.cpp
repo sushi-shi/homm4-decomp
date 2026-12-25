@@ -2,7 +2,6 @@
 
 #include "adventure_ai.h"
 #include "ai_army_builder.h"
-#include "creature_purchaser.h"
 
 #include <algorithm>
 #include <bitset>
@@ -29,6 +28,7 @@
 #include "combat_escape_data.h"
 #include "creature_array_wrapper.h"
 #include "creature.h"
+#include "creature_purchaser.h"
 #include "creature_traits.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -38,7 +38,7 @@
 #include "handler.h"
 #include "hero.h"
 #include "hero_class_properties.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "options.h"
 #include "override_input_handler.h"
 #include "ownable_garrisonable_adv_object.h"
@@ -50,6 +50,7 @@
 #include "profile.h"
 #include "progress_bar.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "shared_ptr.h"
 #include "simple_dialog.h"
 #include "simulated_combat.h"
@@ -59,7 +60,6 @@
 #include "tile_size.h"
 #include "town.h"
 #include "town_list.h"
-#include "windows_game.h"
 
 #include "va.h"
 
@@ -98,8 +98,6 @@ double const k_wander_angle = k_pi * 0.49f;
 DATA(0x00a98208)
 double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half_pi, k_quarter_pi, 0, -k_quarter_pi, -k_half_pi,
 	                                  -k_three_quarters_pi, -k_pi };
-
-int const k_caravan_movement = 3000; // of a caravan in a day
 
 bool is_fixed_army(t_creature_array const& army)
 {
@@ -500,8 +498,8 @@ t_adventure_ai::t_adventure_ai(t_adventure_map& map)
 	m_map_size = m_map.get_size();
 	m_level_count = m_map.get_num_levels();
 	m_cell_count = m_map_size * m_map_size * m_level_count * 2;
-	m_ship_cost[k_gold] = 1000;
-	m_ship_cost[k_wood] = 10;
+	m_ship_cost[k_gold] = k_ship_gold_cost;
+	m_ship_cost[k_wood] = k_ship_wood_cost;
 	m_danger_map = new t_danger_map;
 	if (m_is_logging)
 		m_log.open("ai_log.txt");
@@ -512,9 +510,11 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
-// Something is missing here that leaves no code in the release: the 2002 debug build has four more calls between the
-// first flush and start_turn, and one more between the last flush and close. With code of that size (62 to 78 tuples)
-// in both places the compiler makes the same decisions as the original. What the calls are is not known.
+// Not exact: a block that a constant switches off is missing in front of start_turn and probably another behind the last flush.
+//
+// Evidence: the function costs 62 to 74 tuples more with both compilers. The marks of do_turn and start_turn lie 71 lines apart in the
+// original and 52 here. The debug build of 2002 has four more calls behind the first flush and one behind the second. The exception
+// table has no state without an action, so no object with a destructor is built there. What the calls are is not known.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {
@@ -1046,6 +1046,7 @@ bool t_adventure_ai::get_next_army()
 VA(0x0047d340, 0x369)
 void t_adventure_ai::move_current_army()
 {
+	assert(m_army != 0);
 	if (m_has_alternate_destination)
 	{
 		if (m_is_logging)
@@ -1064,8 +1065,8 @@ void t_adventure_ai::move_current_army()
 
 	if (m_moving_last_army && !m_army_data->has_moved_once() || impending_defeat() || m_is_in_danger)
 	{
-		movement = std::numeric_limits<int>::max();
 		searches_all = true;
+		movement = std::numeric_limits<int>::max();
 	}
 	if (m_moving_last_army)
 		m_last_army = m_army;
@@ -1103,9 +1104,7 @@ void t_adventure_ai::move_current_army()
 				m_army_data->set_sleeping(true);
 			return;
 		}
-		if (m_army_data->is_sleeping())
-			break;
-		if (searches_all)
+		if (m_army_data->is_sleeping() || searches_all)
 			break;
 		if (i > 2 && m_army_data->has_moved_once())
 			break;
@@ -2825,6 +2824,7 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 	while (iter != end)
 	{
 		t_counted_ptr<t_town> town = *iter++;
+		t_adv_map_point       point; // Dead in retail (never used)
 
 		if (town.get() == destination || town->get_ai_town_data_cache()->is_threatened() || town->empty())
 			continue;
@@ -4259,6 +4259,7 @@ float value_of_reinforcement(t_town const* town, t_creature_array const& army, t
 
 	first.copy_extra_properties(army);
 	second.copy_extra_properties(other);
+	assert(town != 0);
 
 	t_ai_army_builder builder(town->get_map()->get_ai(), army, other, true);
 	float             value = builder.shuffle_armies();
@@ -4267,7 +4268,10 @@ float value_of_reinforcement(t_town const* town, t_creature_array const& army, t
 
 	t_creature_purchaser purchaser(*town, first, &second, true, true);
 
-	return value + purchaser.query_shopping_value();
+
+	float result = value + purchaser.query_shopping_value();
+
+	return result;
 }
 
 VA(0x004898f0, 0x88)

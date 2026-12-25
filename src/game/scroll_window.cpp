@@ -4,9 +4,9 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "clickable_text.h"
+#include "main_window.h"
 #include "standard_fonts.h"
 #include "va.h"
-#include "windows_game.h"
 
 DATA(0x00ac3b30)
 static t_bitmap_group_cache const k_scroll_bitmaps("adventure.day_scroll");

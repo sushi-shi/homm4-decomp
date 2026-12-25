@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "hero.h"
 #include "owned_adv_object.h"
 
 class t_basic_dialog;

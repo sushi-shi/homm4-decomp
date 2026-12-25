@@ -1,21 +1,21 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_function_entry::add(const t_object_factory_base *)	91ac079c0831	names5	equal to 2002
--::t_function_entry::add(int, const t_object_factory_base *)	5d4e015d6418	names5	equal to 2002
--::t_function_entry::add(int, int, const t_object_factory_base *)	355912018163	names5	equal to 2002
--::t_function_entry::get(const t_qualified_adv_object_type &) const	0607b4e7d741	names5	equal to 2002
--::t_function_entry::t_function_entry()	47ea0bfa458a	names5	equal to 2002
--::t_object_creator::add(t_adv_object_type, const t_object_factory_base *)	f341aca9509a	names5	equal to 2002
--::t_object_creator::add(t_adv_object_type, int, const t_object_factory_base *)	0bc82fc6edaa	names5	equal to 2002
--::t_object_creator::add(t_adv_object_type, int, int, const t_object_factory_base *)	e93848a0fc01	names5	equal to 2002
--::t_object_creator::create(const std::string &, const t_qualified_adv_object_type &) const	83f47d373677	names5	equal to 2002
--::t_subtype_table::add(const t_object_factory_base *)	04e8584f78c0	names5	2 bytes less in the number of new entries in 2002, not explained; calls equal
--::t_subtype_table::add(int, const t_object_factory_base *)	5da782c54fb1	names5	2 bytes less in the number of new entries in 2002, not explained; calls equal
--::t_subtype_table::get(const t_qualified_adv_object_type &) const	8c1fc194cf35	names5	equal to 2002
--::t_subtype_table::t_subtype_table()	3145fc5ee2b9	names5	read beside 2002
-create_adv_object(const std::string &)	3071ea275bb5	names5	equal to 2002
-create_adv_object(const std::string &, const t_qualified_adv_object_type &)	a276ab7b98c1	names5	equal to 2002
-get_object_creator()	dab06b899832	names5	equal to 2002
-t_object_registration_base::t_object_registration_base(t_adv_object_type, const t_object_factory_base *)	86507f8a93da	names5	equal to 2002
-t_object_registration_base::t_object_registration_base(t_adv_object_type, int, const t_object_factory_base *)	7d7158e16979	names5	equal to 2002
-t_object_registration_base::t_object_registration_base(t_adv_object_type, int, int, const t_object_factory_base *)	c7202cb090f9	names5	equal to 2002
+name	hash	note
+-::t_function_entry::add(const t_object_factory_base *)	91ac079c0831	equal to 2002
+-::t_function_entry::add(int, const t_object_factory_base *)	5d4e015d6418	equal to 2002
+-::t_function_entry::add(int, int, const t_object_factory_base *)	355912018163	equal to 2002
+-::t_function_entry::get(const t_qualified_adv_object_type &) const	0607b4e7d741	equal to 2002
+-::t_function_entry::t_function_entry()	47ea0bfa458a	equal to 2002
+-::t_object_creator::add(t_adv_object_type, const t_object_factory_base *)	f341aca9509a	equal to 2002
+-::t_object_creator::add(t_adv_object_type, int, const t_object_factory_base *)	0bc82fc6edaa	equal to 2002
+-::t_object_creator::add(t_adv_object_type, int, int, const t_object_factory_base *)	e93848a0fc01	equal to 2002
+-::t_object_creator::create(const std::string &, const t_qualified_adv_object_type &) const	83f47d373677	equal to 2002
+-::t_subtype_table::add(const t_object_factory_base *)	04e8584f78c0	2 bytes less in the number of new entries in 2002, not explained; calls equal
+-::t_subtype_table::add(int, const t_object_factory_base *)	5da782c54fb1	2 bytes less in the number of new entries in 2002, not explained; calls equal
+-::t_subtype_table::get(const t_qualified_adv_object_type &) const	8c1fc194cf35	equal to 2002
+-::t_subtype_table::t_subtype_table()	3145fc5ee2b9	read beside 2002
+create_adv_object(const std::string &)	3071ea275bb5	equal to 2002
+create_adv_object(const std::string &, const t_qualified_adv_object_type &)	a276ab7b98c1	equal to 2002
+get_object_creator()	dab06b899832	equal to 2002
+t_object_registration_base::t_object_registration_base(t_adv_object_type, const t_object_factory_base *)	86507f8a93da	equal to 2002
+t_object_registration_base::t_object_registration_base(t_adv_object_type, int, const t_object_factory_base *)	7d7158e16979	equal to 2002
+t_object_registration_base::t_object_registration_base(t_adv_object_type, int, int, const t_object_factory_base *)	c7202cb090f9	equal to 2002

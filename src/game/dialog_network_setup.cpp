@@ -15,13 +15,13 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "key_event.h"
-#include "keyword_replacer.h"
 #include "map_header.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "network_peer.h"
 #include "network_player_info.h"
 #include "new_map_options_dialog.h"
+#include "replace_keywords.h"
 #include "saved_game_header.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
@@ -224,7 +224,6 @@ t_network_setup::~t_network_setup()
 {
 }
 
-// Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
 VA(0x006dd4c0, 0x2f0)
 void t_network_setup::initialize(t_window* parent)
 {

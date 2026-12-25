@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_conservatory::set_allowed_spells(std::bitset<k_spell_count>)	551699bd93b8	codecs2	only in Complete, no helper fits
-t_adv_conservatory::set_required_spells(std::bitset<k_spell_count>)	1d3776553be2	codecs2	only in Complete, no helper fits
+name	hash	note
+t_adv_conservatory::set_allowed_spells(std::bitset<k_spell_count>)	551699bd93b8	only in Complete, no helper fits
+t_adv_conservatory::set_required_spells(std::bitset<k_spell_count>)	1d3776553be2	only in Complete, no helper fits

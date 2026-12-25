@@ -54,7 +54,7 @@ class t_shroud_transition_map : private t_uncopyable
 {
 public:
 	t_shroud_transition_map(int size, int level_count)
-		: m_impl(size, level_count, 32, t_copy_on_write_ptr<std::vector<t_shroud_transition> >())
+		: m_impl(size, level_count, k_adventure_tile_height, t_copy_on_write_ptr<std::vector<t_shroud_transition> >())
 	{
 	}
 

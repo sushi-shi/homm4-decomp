@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_animator::on_idle()	31cffe20e648	names1	equal to 2002
--::t_animator::t_animator(t_scroll_menu *)	4bb68d9e3e56	names1	equal to 2002
-t_scroll_menu::add_item(const std::string &, t_handler, const std::string &)	d227f1a7bcf1	names1	equal to 2002
-t_scroll_menu::animate()	4447732a2f99	names1	equal to 2002
-t_scroll_menu::button_click(t_button *, t_handler)	60bf386b4dbb	names1	equal to 2002
-t_scroll_menu::left_button_down(const t_mouse_event &)	6c751830b84d	names1	equal to 2002
-t_scroll_menu::left_button_up(const t_mouse_event &)	0901dd51f6a7	names1	equal to 2002
-t_scroll_menu::mouse_move(const t_mouse_event &)	518eca283a42	names1	equal to 2002
-t_scroll_menu::open(t_screen_point)	64f9f1fe4829	names1	equal to 2002
-t_scroll_menu::t_scroll_menu(t_window *)	75aa2601c630	names1	equal to 2002
-t_scroll_menu::~t_scroll_menu()	492d684cf41d	names1	equal to 2002
+name	hash	note
+-::t_animator::on_idle()	31cffe20e648	equal to 2002
+-::t_animator::t_animator(t_scroll_menu *)	4bb68d9e3e56	equal to 2002
+t_scroll_menu::add_item(const std::string &, t_handler, const std::string &)	d227f1a7bcf1	equal to 2002
+t_scroll_menu::animate()	4447732a2f99	equal to 2002
+t_scroll_menu::button_click(t_button *, t_handler)	60bf386b4dbb	equal to 2002
+t_scroll_menu::left_button_down(const t_mouse_event &)	6c751830b84d	equal to 2002
+t_scroll_menu::left_button_up(const t_mouse_event &)	0901dd51f6a7	equal to 2002
+t_scroll_menu::mouse_move(const t_mouse_event &)	518eca283a42	equal to 2002
+t_scroll_menu::open(t_screen_point)	64f9f1fe4829	equal to 2002
+t_scroll_menu::t_scroll_menu(t_window *)	75aa2601c630	equal to 2002
+t_scroll_menu::~t_scroll_menu()	492d684cf41d	equal to 2002

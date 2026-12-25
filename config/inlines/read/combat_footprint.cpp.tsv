@@ -1,10 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::operator<(const t_footprint_key &, const t_footprint_key &)	e887a3d89eec	h4-combatwin	nothing proposed, nothing found
--::t_footprint_key::t_footprint_key(int, int)	24d921fcbd45	h4-combatwin	nothing proposed, nothing found
-get_combat_footprint(int)	cfde3ea56300	h4-combatwin	nothing proposed, nothing found
-get_footprint_overlap(int, int)	3c627ab50d27	h4-combatwin	nothing proposed, nothing found
-t_combat_footprint::overlaps(const t_map_point_2d &, const t_combat_footprint &) const	a733c1e3d048	h4-combatwin	left, right, top and bottom proposed for the four corrections: wrong, 2002 has no call there (116 bytes without one); the check before the rows had right() and left() from us and 2002 has the members, corrected
-t_combat_footprint::t_combat_footprint()	b4f911769096	h4-combatwin	nothing proposed, nothing found
-t_combat_footprint::t_combat_footprint(const t_combat_footprint &, const t_combat_footprint &)	da645794557c	h4-combatwin	nothing proposed, nothing found
-t_combat_footprint::t_combat_footprint(int)	04b413356339	h4-combatwin	nothing proposed, nothing found
+name	hash	note
+-::operator<(const t_footprint_key &, const t_footprint_key &)	e887a3d89eec	nothing proposed, nothing found
+-::t_footprint_key::t_footprint_key(int, int)	24d921fcbd45	nothing proposed, nothing found
+get_combat_footprint(int)	cfde3ea56300	nothing proposed, nothing found
+get_footprint_overlap(int, int)	3c627ab50d27	nothing proposed, nothing found
+t_combat_footprint::overlaps(const t_map_point_2d &, const t_combat_footprint &) const	a733c1e3d048	another version in 2002: one more object, two calls more in each loop
+t_combat_footprint::overlaps(const t_map_point_2d &, const t_combat_footprint &) const	a733c1e3d048	left, right, top and bottom proposed for the four corrections: wrong, 2002 has no call there (116 bytes without one); the check before the rows had right() and left() from us and 2002 has the members, corrected
+t_combat_footprint::t_combat_footprint()	b4f911769096	nothing proposed, nothing found
+t_combat_footprint::t_combat_footprint(const t_combat_footprint &, const t_combat_footprint &)	da645794557c	all calls equal, 3 bytes stand in front of left.get_size() there instead of behind right.get_size(); not found
+t_combat_footprint::t_combat_footprint(const t_combat_footprint &, const t_combat_footprint &)	da645794557c	nothing proposed, nothing found
+t_combat_footprint::t_combat_footprint(int)	0f945a5df629	equal to 2002: x_squared and y_squared put in; before: nothing proposed, nothing found

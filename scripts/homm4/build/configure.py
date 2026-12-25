@@ -17,20 +17,22 @@ only when the bytes change, and ninja then stops there (`restat`).
 
 `build.ninja` holds every unit. `build/fast.ninja` holds the units named with
 `homm4 build --fast`: the claims of all others are files that nothing makes, so
-an edited header does not compile the rest of the program.
+an edited header does not compile the rest of the program. The model does
+without the claims of units that were never compiled here.
 """
 from __future__ import annotations
 
 import argparse
 import io
 import json
+import re
 from pathlib import Path
 
 from homm4 import layers, model
 from homm4.build import ninja_syntax
 from homm4.compare import normalize, report
 from homm4.compile import cc, claims
-from homm4.core import post_link, project, tables, tsv
+from homm4.core import coff, post_link, project, tables, tsv
 from homm4.core.project import ROOT
 from homm4.delink import targets
 
@@ -46,6 +48,26 @@ STAGES = {"link-view": "homm4.core.post_link", "delink": "homm4.delink.targets",
 
 def name(path: Path) -> str:
     return str(Path(path).relative_to(ROOT))
+
+
+def is_compiled(unit: str) -> bool:
+    return (claims.CLAIMS / f"{unit}.tsv").is_file()
+
+
+def neighbours(units: list[str]) -> list[str]:
+    """The units, never compiled here, that own what the original's objects of these units refer to: the source with the claim, or for
+    a function that a header defines the unit where it stands."""
+    new = [unit for unit in project.sources() if unit not in units and not is_compiled(unit)]
+    if not new:
+        return []
+    owner = {rva: unit for unit, source in project.sources().items() for rva in model.claims_of(source.path)}
+    found = set()
+    for unit in units:
+        for symbol in coff.Coff.read(targets.RAW / f"{unit}.obj").symbols:
+            if match := re.fullmatch(r"(fn|data)_([0-9a-f]+)", symbol.name):
+                rva = int(match[2], 16) - 0x400000
+                found.add(owner.get(rva) or (tables.unit_of(rva) if match[1] == "fn" else unit))
+    return [unit for unit in new if unit in found]
 
 
 def graph(units: list[str]) -> str:
@@ -79,8 +101,9 @@ def graph(units: list[str]) -> str:
         object_, record = cc.BASE / f"{unit}.obj", cc.BASE / f"{unit}.obj.key"
         stage("claims", [claims.CLAIMS / f"{unit}.tsv"],
               [object_, record, post_link.VIEW, tables.FUNCTIONS, tables.LINK_ORDER], unit)
-    stage("model", [model.OUTPUT], [*(claims.CLAIMS / f"{unit}.tsv" for unit in project.sources()), post_link.VIEW,
-                                    tables.FUNCTIONS, tables.LINK_ORDER, tables.RUNTIME_MAP, tables.BY_HAND, tables.FOLDS,
+    known = [unit for unit in project.sources() if unit in units or is_compiled(unit)]
+    stage("model", [model.OUTPUT], [*(claims.CLAIMS / f"{unit}.tsv" for unit in known), post_link.VIEW, tables.FUNCTIONS,
+                                    tables.LINK_ORDER, tables.RUNTIME_MAP, tables.BY_HAND, tables.FOLDS,
                                     tables.SYMBOLS / "functions.tsv", tables.SYMBOLS / "data.tsv"])
     for unit in units:
         pair = [normalize.NORMALIZED / side / f"{unit}.obj" for side in ("base", "target")]
@@ -109,8 +132,7 @@ def configure(fast: list[str] | None = None) -> Path:
     else:
         if strangers := [unit for unit in fast if unit not in project.sources()]:
             raise SystemExit(f"[configure] config/units.toml has no unit {', '.join(strangers)}")
-        # A unit that was never compiled has no claims yet: it joins this once.
-        units = [unit for unit in project.sources() if unit in fast or not (claims.CLAIMS / f"{unit}.tsv").is_file()]
+        units = [unit for unit in project.sources() if unit in fast]
     path = GRAPH if fast is None else FAST
     tsv.write_if_changed(path, graph(units).encode())
     return path

@@ -6,8 +6,8 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 
+#include "replace_keywords.h"
 #include "va.h"
 
 #include <string>

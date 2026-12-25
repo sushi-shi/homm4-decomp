@@ -19,6 +19,7 @@
 #include "skill.h"
 #include "text_window.h"
 #include "toggle_button.h"
+#include "town.h"
 #include "window.h"
 
 class t_button;

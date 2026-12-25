@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_event_update_caravan::execute_event(t_adventure_map *, const t_saved_game_header &)	b958d6948114	h4-inline	read beside 2002, nothing lost
-t_adventure_event_update_caravan::is_unchanged() const	9c315edb7198	h4-inline	read beside 2002, nothing lost
-t_adventure_event_update_caravan::read(std::streambuf &, int)	9dec03819d11	h4-inline	read beside 2002, nothing lost
-t_adventure_event_update_caravan::t_adventure_event_update_caravan()	a7d1fa8021dd	h4-inline	read beside 2002, nothing lost
-t_adventure_event_update_caravan::t_adventure_event_update_caravan(t_caravan *, t_counted_ptr<t_memory_buffer_counted>, unsigned short)	bb68554f728a	h4-inline	read beside 2002, nothing lost
-t_adventure_event_update_caravan::undo_event(t_adventure_map *, const t_saved_game_header &)	57ce18c85a77	h4-inline	read beside 2002, nothing lost
-t_adventure_event_update_caravan::write(std::streambuf &)	1d3f2c3adb98	h4-inline	read beside 2002, nothing lost
-t_adventure_event_update_caravan::~t_adventure_event_update_caravan()	b4f911769096	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_adventure_event_update_caravan::execute_event(t_adventure_map *, const t_saved_game_header &)	b958d6948114	read beside 2002, nothing lost
+t_adventure_event_update_caravan::is_unchanged() const	9c315edb7198	read beside 2002, nothing lost
+t_adventure_event_update_caravan::read(std::streambuf &, int)	9dec03819d11	read beside 2002, nothing lost
+t_adventure_event_update_caravan::t_adventure_event_update_caravan()	a7d1fa8021dd	read beside 2002, nothing lost
+t_adventure_event_update_caravan::t_adventure_event_update_caravan(t_caravan *, t_counted_ptr<t_memory_buffer_counted>, unsigned short)	bb68554f728a	read beside 2002, nothing lost
+t_adventure_event_update_caravan::undo_event(t_adventure_map *, const t_saved_game_header &)	57ce18c85a77	read beside 2002, nothing lost
+t_adventure_event_update_caravan::write(std::streambuf &)	1d3f2c3adb98	read beside 2002, nothing lost
+t_adventure_event_update_caravan::~t_adventure_event_update_caravan()	b4f911769096	read beside 2002, nothing lost

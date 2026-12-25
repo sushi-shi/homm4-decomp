@@ -2,6 +2,7 @@
 
 #include "town.h"
 
+#include "abstract_adventure_map.h"
 #include "abstract_script_action.h"
 #include "adv_object_model.h"
 #include "adv_object_strings.h"
@@ -30,7 +31,6 @@
 #include "float_object.h"
 #include "format_string.h"
 #include "hero_keyword_replacer.h"
-#include "keyword_replacer.h"
 #include "map_rect_2d.h"
 #include "material_values.h"
 #include "music.h"
@@ -39,6 +39,7 @@
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "resurrect_heroes.h"
 #include "run_combat.h"
 #include "script_context.h"
@@ -1137,16 +1138,16 @@ void t_town::set_terrain()
 	if (m_terrain >= k_terrain_grass && m_terrain <= k_terrain_subterranean)
 		return;
 
-	t_level_map_point_2d corner = get_position();
 	t_map_point_2d       delta;
+	t_level_map_point_2d corner = get_position();
+	t_level_map_point_2d cell;
 	int                  best_distance = 1000;
 
 	for (delta.row = 0; delta.row < size.row; delta.row++)
 	{
 		for (delta.column = 0; delta.column < size.column; delta.column++)
 		{
-			t_level_map_point_2d cell = corner + delta;
-
+			cell = corner + delta;
 			if (!m_map->is_valid(cell))
 				continue;
 
@@ -1436,7 +1437,7 @@ VA(0x008961a0, 0x20f)
 void t_town::check_bonus_buildings(t_army* army, t_window* window, bool visit_garrison)
 {
 	if (get_map() != 0 && get_map()->get_map_window() != 0 && get_map()->get_map_window()->get_frame() != 0
-	    && get_map()->get_map_window()->get_frame()->get_replay_map() != 0)
+	    && !get_map()->get_map_window()->get_frame()->can_act())
 		return;
 	if (army != 0)
 	{
@@ -1880,6 +1881,8 @@ int t_town::get_growth(t_town_building building) const
 }
 
 // Dead in retail (never called).
+//
+// Evidence: size and calls of 2002, but which of has(), is_legal() and can_build() it asks does not show there: has() is our reading.
 int t_town::get_growth(t_creature_type creature) const
 {
 	t_creature_traits const& traits = get_traits(creature);

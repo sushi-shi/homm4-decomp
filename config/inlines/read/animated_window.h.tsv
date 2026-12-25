@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_animated_window::enable_animation(bool)	1b8d1b47aa1f	names1	size and calls equal 2002, or came with Complete
-t_animated_window::get_end_handler() const	a720f8df5de3	names1	size and calls equal 2002, or came with Complete
-t_animated_window::set_end_handler(t_handler_1<t_window *>)	fd3830bdf91c	names1	size and calls equal 2002, or came with Complete
-t_animated_window::set_frame(int)	87cb7f3ff46a	names1	size and calls equal 2002, or came with Complete
-t_animated_window::set_range(int, int, bool)	790ce307bf94	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+t_animated_window::enable_animation(bool)	1b8d1b47aa1f	size and calls equal 2002, or came with Complete
+t_animated_window::get_end_handler() const	a720f8df5de3	size and calls equal 2002, or came with Complete
+t_animated_window::set_end_handler(t_handler_1<t_window *>)	fd3830bdf91c	size and calls equal 2002, or came with Complete
+t_animated_window::set_frame(int)	87cb7f3ff46a	size and calls equal 2002, or came with Complete
+t_animated_window::set_range(int, int, bool)	790ce307bf94	size and calls equal 2002, or came with Complete

@@ -266,7 +266,7 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 			return;
 		}
 
-		t_creature_stack& stack = (*data.window->get_army())[data.slot];
+		t_creature_stack const& stack = (*data.window->get_army())[data.slot];
 
 		if (stack.get_number() > 0 && stack.get_creature_type() != drag->get_data()->get_creature_type())
 		{

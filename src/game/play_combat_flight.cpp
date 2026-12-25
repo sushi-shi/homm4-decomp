@@ -94,6 +94,7 @@ void t_play_combat_flight::on_idle()
 				battlefield.check_gate_close();
 				if (battlefield.get_tower(position >> 4, m_creature.get_footprint()) != 0)
 					m_creature.place_in_tower();
+				assert(m_sound == 0);
 				m_handler(m_creature);
 				return;
 			}
@@ -117,7 +118,11 @@ void t_play_combat_flight::on_idle()
 		position += advance();
 		m_battlefield.move_object(m_creature, position);
 		if (m_shadow != 0)
-			battlefield.move_object(*m_shadow, m_creature.get_footprint_center() + t_map_point_2d(2, 2));
+		{
+			t_map_point_3d shadow_position = m_creature.get_footprint_center() + t_map_point_2d(2, 2);
+
+			battlefield.move_object(*m_shadow, shadow_position);
+		}
 		m_frames_left--;
 		frame++;
 		if (action == k_combat_actor_action_walk && frame == frame_count)
@@ -126,6 +131,7 @@ void t_play_combat_flight::on_idle()
 			battlefield.set_current_frame_num(m_creature, frame);
 		if (m_frames_left == 0)
 		{
+			assert(position == m_waypoint);
 			if (position == m_end)
 			{
 				if (m_creature.has_action(k_combat_actor_action_base_frame))
@@ -157,7 +163,7 @@ void t_play_combat_flight::compute_next_waypoint()
 	std::vector<t_map_point_3d> points;
 	t_abstract_combat_object*   obstacle = 0;
 	t_map_point_3d              position = m_creature.get_position();
-	t_map_point_3d              start = m_creature.get_position();
+	t_map_point_3d              start = position;
 	int                         first_step;
 
 	m_distance = m_end - position;
@@ -214,7 +220,7 @@ void t_play_combat_flight::compute_next_waypoint()
 					middle = (i + 1 + first_step) >> 1;
 
 				t_map_point_3d point = points[middle];
-				int            top = obstacle->get_height() + obstacle->get_position().height;
+				int            top = obstacle->get_position().height + obstacle->get_height();
 				int            rise = top - start.height;
 
 				if (rise * waypoint_step / middle + start.height > m_waypoint.height)
@@ -349,6 +355,7 @@ t_abstract_combat_object* t_play_combat_flight::get_tallest_object(t_map_point_2
 	bool const*               covered = footprint.get();
 	t_abstract_combat_object* result = 0;
 	int                       result_height;
+	int                       height = 0;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -358,6 +365,7 @@ t_abstract_combat_object* t_play_combat_flight::get_tallest_object(t_map_point_2
 				continue;
 
 			point = position + offset;
+			assert(m_battlefield.is_valid(point));
 
 			t_battlefield_cell const&            cell = m_battlefield.get_cell(point);
 			t_combat_object_list::const_iterator iterator = cell.get_objects().begin();
@@ -369,14 +377,13 @@ t_abstract_combat_object* t_play_combat_flight::get_tallest_object(t_map_point_2
 					continue;
 				if ((*iterator)->is_underlay())
 					continue;
+				assert(iterator->get() != m_shadow);
 
-				int height = (*iterator)->get_height() + (*iterator)->get_position().height;
-
-				if (result == 0 || height >= result_height)
-				{
-					result = *iterator;
-					result_height = height;
-				}
+				height = (*iterator)->get_position().height + (*iterator)->get_height();
+				if (result != 0 && height < result_height)
+					continue;
+				result = *iterator;
+				result_height = height;
 			}
 		}
 	}

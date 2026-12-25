@@ -231,8 +231,11 @@ def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 claims", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("unit")
-    unit = parser.parse_args(argv).unit
+    named = parser.add_mutually_exclusive_group(required=True)
+    named.add_argument("unit", nargs="?")
+    named.add_argument("--unit", dest="option", metavar="UNIT", help="the same")
+    args = parser.parse_args(argv)
+    unit = args.unit or args.option
     object_ = coff.Coff.read(BASE / f"{unit}.obj")
     rows, files, used = [], {sources()[unit].path}, set()
     for symbol, path, line in functions(object_):

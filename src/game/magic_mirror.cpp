@@ -9,7 +9,7 @@
 #include "combat_spell.h"
 #include "combat_spell_registration.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "spell_properties.h"
 #include "va.h"
 

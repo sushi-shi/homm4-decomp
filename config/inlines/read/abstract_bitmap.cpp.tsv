@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-draw(t_abstract_bitmap<unsigned short> &, const t_screen_point &, const t_abstract_bitmap<unsigned short> &, const t_screen_rect &)	35eaeaad5657	names5	equal to 2002
-fill(t_abstract_bitmap<t_pixel_24> &, const t_screen_rect &, t_pixel_24)	9bef3a3d229f	names5	equal to 2002
-fill(t_abstract_bitmap<t_pixel_32> &, const t_screen_rect &, t_pixel_32)	34d998925da1	names5	equal to 2002
-fill(t_abstract_bitmap<unsigned char> &, const t_screen_rect &, unsigned char)	c0bd80f89f56	names5	equal to 2002
-fill(t_abstract_bitmap<unsigned short> &, const t_screen_rect &, unsigned short)	1cb4903d277c	names5	equal to 2002
-fill(t_abstract_bitmap<unsigned short> &, const t_screen_rect &, unsigned short, int)	edb0266942f8	names5	equal to 2002
+name	hash	note
+draw(t_abstract_bitmap<unsigned short> &, const t_screen_point &, const t_abstract_bitmap<unsigned short> &, const t_screen_rect &)	35eaeaad5657	equal to 2002
+fill(t_abstract_bitmap<t_pixel_24> &, const t_screen_rect &, t_pixel_24)	9bef3a3d229f	equal to 2002
+fill(t_abstract_bitmap<t_pixel_32> &, const t_screen_rect &, t_pixel_32)	34d998925da1	equal to 2002
+fill(t_abstract_bitmap<unsigned char> &, const t_screen_rect &, unsigned char)	c0bd80f89f56	equal to 2002
+fill(t_abstract_bitmap<unsigned short> &, const t_screen_rect &, unsigned short)	1cb4903d277c	equal to 2002
+fill(t_abstract_bitmap<unsigned short> &, const t_screen_rect &, unsigned short, int)	edb0266942f8	equal to 2002

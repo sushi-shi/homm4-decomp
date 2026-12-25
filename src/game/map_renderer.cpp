@@ -427,14 +427,16 @@ namespace map_renderer_details
 	// Only the editor calls this. Stores the new heights of the border, and returns for each column of a margin how far its
 	// outermost point moved.
 	//
-	// Evidence: agrees with the editor's 0x5d2400 in every branch and call; the wording of the two asserts is ours.
+	// Evidence: agrees with the editor's 0x5d2400 in every branch and call, and with the debug build of 2002 in its size and in
+	// each distance between its 80 calls. The names are those that fit the places in its frame.
 	void t_internal_map_data::on_terrain_changed_helper(int level, t_vector_set<t_map_point_2d> const& points,
 	                                                    std::map<int, int>& top_margin_changes,
 	                                                    std::map<int, int>& bottom_margin_changes)
 	{
-		int half_size = m_adventure_map.get_size() / 2;
-
 		assert(level >= 0 && level < m_margin_point_heights.size());
+
+		int size = m_adventure_map.get_size();
+		int half_size = size / 2;
 
 		std::map<int, int>                           new_top_heights;
 		std::map<int, int>                           new_bottom_heights;
@@ -445,75 +447,103 @@ namespace map_renderer_details
 
 		for (iterator = points.begin(); iterator != points.end(); ++iterator)
 		{
-			t_map_point_2d    point = *iterator;
-			t_map_margin_type margin_type = compute_tile_point_margin_type(m_adventure_map, point);
+			t_map_point_2d    tile_point = *iterator;
+			t_map_margin_type margin = compute_tile_point_margin_type(m_adventure_map, tile_point);
 
-			if (margin_type == k_map_margin_none)
+			if (margin == k_map_margin_none)
 				continue;
 
 			t_quad<t_abstract_adventure_tile_vertex const&> vertices
-				= m_adventure_map.get_tile_vertex_quad(t_level_map_point_2d(point, level));
-			int left_height = vertices.left.get_height();
-			int middle_height = (vertices.top.get_height() + vertices.bottom.get_height()) / 2;
-			int right_height = vertices.right.get_height();
-			int middle = point.column - point.row + half_size;
-			int left = middle - 1;
-			int right = middle + 1;
+				= m_adventure_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, level));
+			int left_margin_point_height = vertices.left.get_height();
+			int middle_margin_point_height = (vertices.top.get_height() + vertices.bottom.get_height()) / 2;
+			int right_margin_point_height = vertices.right.get_height();
+			int middle_margin_point_num = tile_point.column - tile_point.row + half_size;
 
-			assert(middle > 0 && middle < m_adventure_map.get_size());
+			assert(middle_margin_point_num > 0 && middle_margin_point_num < size);
+			assert((middle_margin_point_num & 1) != 0);
 
-			if (margin_type == k_map_margin_top)
+			int left_margin_point_num = middle_margin_point_num - 1;
+			int right_margin_point_num = middle_margin_point_num + 1;
+
+			if (margin == k_map_margin_top)
 			{
-				int old_left_height = heights[left].top;
-				int old_middle_height = heights[middle].top;
-				int old_right_height = heights[right].top;
+				int old_left_height = heights[left_margin_point_num].top;
+				int old_middle_height = heights[middle_margin_point_num].top;
+				int old_right_height = heights[right_margin_point_num].top;
 
-				if (left_height != old_left_height)
-					new_top_heights.insert(std::make_pair(left, left_height));
-				if (middle_height != old_middle_height)
-					new_top_heights.insert(std::make_pair(middle, middle_height));
-				if (right_height != old_right_height)
-					new_top_heights.insert(std::make_pair(right, right_height));
+				if (left_margin_point_height != old_left_height)
+					new_top_heights.insert(std::make_pair(left_margin_point_num, left_margin_point_height));
+				if (middle_margin_point_height != old_middle_height)
+					new_top_heights.insert(std::make_pair(middle_margin_point_num, middle_margin_point_height));
+				if (right_margin_point_height != old_right_height)
+					new_top_heights.insert(std::make_pair(right_margin_point_num, right_margin_point_height));
 
-				int left_column_height = left_height > middle_height ? left_height : middle_height;
-				int right_column_height = middle_height > right_height ? middle_height : right_height;
+				int left_column_height = left_margin_point_height > middle_margin_point_height
+				    ? left_margin_point_height : middle_margin_point_height;
+				int right_column_height = middle_margin_point_height > right_margin_point_height
+				    ? middle_margin_point_height : right_margin_point_height;
 				int old_left_column_height = old_left_height > old_middle_height ? old_left_height : old_middle_height;
 				int old_right_column_height = old_middle_height > old_right_height ? old_middle_height : old_right_height;
 
 				if (left_column_height < old_left_column_height)
-					new_top_margin_changes.insert(std::make_pair(left, left_column_height - old_left_column_height));
+					new_top_margin_changes.insert(
+					    std::make_pair(left_margin_point_num, left_column_height - old_left_column_height));
 				if (right_column_height < old_right_column_height)
-					new_top_margin_changes.insert(std::make_pair(middle, right_column_height - old_right_column_height));
+					new_top_margin_changes.insert(
+					    std::make_pair(middle_margin_point_num, right_column_height - old_right_column_height));
 			}
 			else
 			{
-				int old_left_height = heights[left].bottom;
-				int old_middle_height = heights[middle].bottom;
-				int old_right_height = heights[right].bottom;
+				assert(margin == k_map_margin_bottom);
 
-				if (left_height != old_left_height)
-					new_bottom_heights.insert(std::make_pair(left, left_height));
-				if (middle_height != old_middle_height)
-					new_bottom_heights.insert(std::make_pair(middle, middle_height));
-				if (right_height != old_right_height)
-					new_bottom_heights.insert(std::make_pair(right, right_height));
+				int old_left_height = heights[left_margin_point_num].bottom;
+				int old_middle_height = heights[middle_margin_point_num].bottom;
+				int old_right_height = heights[right_margin_point_num].bottom;
 
-				int left_column_height = left_height < middle_height ? left_height : middle_height;
-				int right_column_height = middle_height < right_height ? middle_height : right_height;
+				if (left_margin_point_height != old_left_height)
+					new_bottom_heights.insert(std::make_pair(left_margin_point_num, left_margin_point_height));
+				if (middle_margin_point_height != old_middle_height)
+					new_bottom_heights.insert(std::make_pair(middle_margin_point_num, middle_margin_point_height));
+				if (right_margin_point_height != old_right_height)
+					new_bottom_heights.insert(std::make_pair(right_margin_point_num, right_margin_point_height));
+
+				int left_column_height = left_margin_point_height < middle_margin_point_height
+				    ? left_margin_point_height : middle_margin_point_height;
+				int right_column_height = middle_margin_point_height < right_margin_point_height
+				    ? middle_margin_point_height : right_margin_point_height;
 				int old_left_column_height = old_left_height < old_middle_height ? old_left_height : old_middle_height;
 				int old_right_column_height = old_middle_height < old_right_height ? old_middle_height : old_right_height;
 
 				if (left_column_height > old_left_column_height)
-					new_bottom_margin_changes.insert(std::make_pair(left, left_column_height - old_left_column_height));
+					new_bottom_margin_changes.insert(
+					    std::make_pair(left_margin_point_num, left_column_height - old_left_column_height));
 				if (right_column_height > old_right_column_height)
-					new_bottom_margin_changes.insert(std::make_pair(middle, right_column_height - old_right_column_height));
+					new_bottom_margin_changes.insert(
+					    std::make_pair(middle_margin_point_num, right_column_height - old_right_column_height));
 			}
 		}
 
 		for (std::map<int, int>::const_iterator height = new_top_heights.begin(); height != new_top_heights.end(); ++height)
-			heights[height->first].top = height->second;
+		{
+			int margin_point_num = height->first;
+
+			assert(margin_point_num > 0 && margin_point_num < size);
+
+			int new_height = height->second;
+
+			heights[margin_point_num].top = new_height;
+		}
 		for (height = new_bottom_heights.begin(); height != new_bottom_heights.end(); ++height)
-			heights[height->first].bottom = height->second;
+		{
+			int margin_point_num = height->first;
+
+			assert(margin_point_num > 0 && margin_point_num < size);
+
+			int new_height = height->second;
+
+			heights[margin_point_num].bottom = new_height;
+		}
 		new_top_margin_changes.swap(top_margin_changes);
 		new_bottom_margin_changes.swap(bottom_margin_changes);
 	}
@@ -653,7 +683,7 @@ namespace
 	template <class t_pixel>
 	void scroll(t_abstract_bitmap<t_pixel>& bitmap, t_screen_rect const& rect, t_screen_point const& distance)
 	{
-		t_screen_point abs_distance(distance.x < 0 ? -distance.x : distance.x, distance.y < 0 ? -distance.y : distance.y);
+		t_screen_point abs_distance(distance.x >= 0 ? distance.x : -distance.x, distance.y >= 0 ? distance.y : -distance.y);
 		t_screen_rect  visible_rect = intersection(rect, t_screen_rect(0, 0, bitmap.get_width(), bitmap.get_height()));
 		t_screen_point size = visible_rect.size() - abs_distance;
 
@@ -1234,11 +1264,11 @@ namespace
 		}
 	}
 
-	// The opacity of the darkness, of 15.
+	// The opacity of the darkness.
 	inline unsigned char get_visibility_alpha(t_tile_visibility visibility)
 	{
 		DATA(0x0098be48)
-		static unsigned char const k_visibility_alphas[k_tile_visibility_count] = {15, 8, 0};
+		static unsigned char const k_visibility_alphas[k_tile_visibility_count] = {k_opaque_alpha, 8, 0};
 
 		assert(visibility >= 0 && visibility < k_tile_visibility_count);
 		return k_visibility_alphas[visibility];
@@ -1959,28 +1989,28 @@ t_clip_list t_map_renderer::t_impl::build_clip_list(t_vector_set<t_map_point_2d>
 	for (point = points.begin(); point != end_point; ++point)
 	{
 		t_map_point_2d tile_point = *point;
-		t_screen_point pos = m_map.get_screen_point(tile_point);
+		t_screen_point screen_point = m_map.get_screen_point(tile_point);
 
-		pos -= m_view_pos;
-		pos.x -= k_adventure_tile_width / 2;
+		screen_point -= m_view_pos;
+		screen_point.x -= k_adventure_tile_width / 2;
 
 		t_quad<t_abstract_adventure_tile_vertex const&> vertices =
 			m_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, m_view_level));
-		int left_y = pos.y + k_adventure_tile_height / 2 - vertices.left.get_height();
-		int top_y = pos.y - vertices.top.get_height();
-		int right_y = pos.y + k_adventure_tile_height / 2 - vertices.right.get_height();
-		int bottom_y = pos.y + k_adventure_tile_height - vertices.bottom.get_height();
+		int left_y = screen_point.y + k_adventure_tile_height / 2 - vertices.left.get_height();
+		int top = screen_point.y - vertices.top.get_height();
+		int right_y = screen_point.y + k_adventure_tile_height / 2 - vertices.right.get_height();
+		int bottom = screen_point.y + k_adventure_tile_height - vertices.bottom.get_height();
 
-		if (left_y < top_y)
-			top_y = left_y;
-		else if (left_y > bottom_y)
-			bottom_y = left_y;
-		if (right_y < top_y)
-			top_y = right_y;
-		else if (right_y > bottom_y)
-			bottom_y = right_y;
+		if (left_y < top)
+			top = left_y;
+		else if (left_y > bottom)
+			bottom = left_y;
+		if (right_y < top)
+			top = right_y;
+		else if (right_y > bottom)
+			bottom = right_y;
 
-		t_screen_rect rect(pos.x, top_y, pos.x + k_adventure_tile_width, bottom_y);
+		t_screen_rect rect(screen_point.x, top, screen_point.x + k_adventure_tile_width, bottom);
 
 		if (intersect(rect, view_rect))
 			result += intersection(rect, view_rect);
@@ -2000,35 +2030,35 @@ t_clip_list t_map_renderer::t_impl::build_clip_list_for_shroud(t_vector_set<t_ma
 	for (point = points.begin(); point != end_point; ++point)
 	{
 		t_map_point_2d tile_point = *point;
-		t_screen_point pos = m_map.get_screen_point(tile_point);
+		t_screen_point screen_point = m_map.get_screen_point(tile_point);
 
-		pos -= m_view_pos;
-		pos.x -= k_adventure_tile_width / 2;
+		screen_point -= m_view_pos;
+		screen_point.x -= k_adventure_tile_width / 2;
 
 		t_quad<t_abstract_adventure_tile_vertex const&> vertices =
 			m_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, m_view_level));
-		int left_y = pos.y + k_adventure_tile_height / 2 - vertices.left.get_height();
-		int top_y = pos.y - vertices.top.get_height();
-		int right_y = pos.y + k_adventure_tile_height / 2 - vertices.right.get_height();
-		int bottom_y = pos.y + k_adventure_tile_height - vertices.bottom.get_height();
+		int left_y = screen_point.y + k_adventure_tile_height / 2 - vertices.left.get_height();
+		int top = screen_point.y - vertices.top.get_height();
+		int right_y = screen_point.y + k_adventure_tile_height / 2 - vertices.right.get_height();
+		int bottom = screen_point.y + k_adventure_tile_height - vertices.bottom.get_height();
 
-		if (left_y < top_y)
-			top_y = left_y;
-		else if (left_y > bottom_y)
-			bottom_y = left_y;
-		if (right_y < top_y)
-			top_y = right_y;
-		else if (right_y > bottom_y)
-			bottom_y = right_y;
+		if (left_y < top)
+			top = left_y;
+		else if (left_y > bottom)
+			bottom = left_y;
+		if (right_y < top)
+			top = right_y;
+		else if (right_y > bottom)
+			bottom = right_y;
 
 		t_map_margin_type margin_type = compute_tile_point_margin_type(m_map, tile_point);
 
 		if (margin_type == k_map_margin_top)
-			top_y = -k_max_tile_height - m_view_pos.y;
+			top = -k_max_tile_height - m_view_pos.y;
 		else if (margin_type == k_map_margin_bottom)
-			bottom_y = m_map.get_view_size().y - m_view_pos.y;
+			bottom = m_map.get_view_size().y - m_view_pos.y;
 
-		t_screen_rect rect(pos.x, top_y, pos.x + k_adventure_tile_width, bottom_y);
+		t_screen_rect rect(screen_point.x, top, screen_point.x + k_adventure_tile_width, bottom);
 
 		if (intersect(rect, view_rect))
 			result += intersection(rect, view_rect);
@@ -2481,6 +2511,7 @@ VA(0x0077fb20, 0x138)
 void t_map_renderer::t_impl::draw_map(t_screen_rect const& original_rect)
 {
 	assert(m_back_buffer.get() != 0); // the build of 2002 has an assertion of a member's pointer here; which one is ours
+	assert(is_normalized(original_rect));
 	if (original_rect.width() <= 0 || original_rect.height() <= 0)
 		return;
 
@@ -2567,7 +2598,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 
 				if (intersect(object_clip_rect, object_rect))
 					object.draw_subimage_to(subimage->subimage, time, intersection(object_clip_rect, object_rect), *m_back_buffer, pos,
-					                        15);
+					                        k_opaque_alpha);
 			}
 			for (int const* shadow = cell.shadow_begin(); shadow != cell.shadow_end(); ++shadow)
 			{
@@ -2607,7 +2638,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 
 				if (intersect(object_clip_rect, object_rect))
 					object.draw_subimage_to(subimage->subimage, time, intersection(object_clip_rect, object_rect), *m_back_buffer, pos,
-					                        15);
+					                        k_opaque_alpha);
 			}
 
 			bool is_covered = false;
@@ -2855,7 +2886,7 @@ void t_map_renderer::t_impl::draw_to_shroud_mask(t_screen_rect const& rect, t_sc
 	}
 	if (m_team_view == k_team_view_nothing)
 	{
-		fill(*m_shroud_mask, dest_rect, 15);
+		fill(*m_shroud_mask, dest_rect, k_opaque_alpha);
 		return;
 	}
 	enumerate_tile_points_within_screen_rect(t_draw_terrain_map_adapter(*this), m_view_level, dest_rect + offset, dest_rect.top_left(),
@@ -3453,6 +3484,9 @@ void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_po
 }
 
 // Only the editor calls this. Where a margin grew, its new part is drawn too.
+//
+// Evidence: the build of 2002 is the only witness. Its offsets prove column_rect in front of the loops and everything in both
+// loops up to the height; behind the height it has one more object without arguments and two more calls, which are not found.
 void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_2d> const& points,
                                                        std::map<int, int> const& top_margin_changes,
                                                        std::map<int, int> const& bottom_margin_changes, t_clip_list& clip_list)
@@ -3461,22 +3495,22 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 
 	t_internal_map_data const& internal_map_data = get_internal_map_data();
 	t_screen_rect              view_rect(0, 0, m_view_size.x, m_view_size.y);
+	t_screen_rect              column_rect;
 
-	for (std::map<int, int>::const_iterator iterator = top_margin_changes.begin(); iterator != top_margin_changes.end();
-	     ++iterator)
+	for (std::map<int, int>::const_iterator iterator = top_margin_changes.begin(); iterator != top_margin_changes.end(); ++iterator)
 	{
 		int column = iterator->first;
+		column_rect.left = column * (k_adventure_tile_width / 2);
+
 		int change = iterator->second;
-		int left = column * (k_adventure_tile_width / 2) - m_view_pos.x;
+		int height = internal_map_data.get_top_margin_column_height(m_view_level, column);
 
-		if (left >= view_rect.right || left + k_adventure_tile_width / 2 <= view_rect.left)
-			continue;
-
-		int           bottom = -(internal_map_data.get_top_margin_column_height(m_view_level, column) + m_view_pos.y);
-		t_screen_rect rect(left, bottom + change, left + k_adventure_tile_width / 2, bottom);
-
-		if (rect.bottom > view_rect.top && rect.top < view_rect.bottom)
-			clip_list += intersection(rect, view_rect);
+		column_rect.right = column_rect.left + k_adventure_tile_width / 2;
+		column_rect.bottom = -height;
+		column_rect.top = column_rect.bottom + change;
+		column_rect -= m_view_pos;
+		if (intersect(column_rect, view_rect))
+			clip_list += intersection(column_rect, view_rect);
 	}
 
 	int map_height = m_map.get_view_size().y;
@@ -3484,17 +3518,17 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 	for (iterator = bottom_margin_changes.begin(); iterator != bottom_margin_changes.end(); ++iterator)
 	{
 		int column = iterator->first;
+		column_rect.left = column * (k_adventure_tile_width / 2);
+
 		int change = iterator->second;
-		int left = column * (k_adventure_tile_width / 2) - m_view_pos.x;
+		int height = internal_map_data.get_bottom_margin_column_height(m_view_level, column);
 
-		if (left >= view_rect.right || left + k_adventure_tile_width / 2 <= view_rect.left)
-			continue;
-
-		int top = map_height - m_view_pos.y - internal_map_data.get_bottom_margin_column_height(m_view_level, column);
-		t_screen_rect rect(left, top, left + k_adventure_tile_width / 2, top + change);
-
-		if (rect.top < view_rect.bottom && rect.bottom > view_rect.top)
-			clip_list += intersection(rect, view_rect);
+		column_rect.right = column_rect.left + k_adventure_tile_width / 2;
+		column_rect.top = map_height - height;
+		column_rect.bottom = column_rect.top + change;
+		column_rect -= m_view_pos;
+		if (intersect(column_rect, view_rect))
+			clip_list += intersection(column_rect, view_rect);
 	}
 }
 
@@ -4069,7 +4103,8 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 				mask_point.x -= mask_size.x;
 			if (mask_point.y >= mask_size.y)
 				mask_point.y -= mask_size.y;
-			if (impl.m_shroud_mask->advance_line(impl.m_shroud_mask->get_data_ptr(), mask_point.y)[mask_point.x] >= 15)
+			if (impl.m_shroud_mask->advance_line(impl.m_shroud_mask->get_data_ptr(), mask_point.y)[mask_point.x]
+			    >= k_opaque_alpha)
 				visibility = k_tile_unexplored;
 		}
 		if (visibility == k_tile_unexplored)
@@ -4120,16 +4155,15 @@ t_screen_point t_map_renderer::clamp_to_map(t_screen_point const& point) const
 		map_pos.x = map_view_size.x - 1;
 
 	t_internal_map_data const& internal_map_data = impl.get_internal_map_data();
-	int                        top = -internal_map_data.get_top_margin_height(impl.m_view_level, map_pos.x);
+	int                        limit = -internal_map_data.get_top_margin_height(impl.m_view_level, map_pos.x);
 
-	if (map_pos.y < top)
-		map_pos.y = top;
+	if (map_pos.y < limit)
+		map_pos.y = limit;
 	else
 	{
-		int bottom = map_view_size.y - internal_map_data.get_bottom_margin_height(impl.m_view_level, map_pos.x);
-
-		if (map_pos.y >= bottom)
-			map_pos.y = bottom - 1;
+		limit = map_view_size.y - internal_map_data.get_bottom_margin_height(impl.m_view_level, map_pos.x);
+		if (map_pos.y >= limit)
+			map_pos.y = limit - 1;
 	}
 	return map_pos - impl.m_view_pos;
 }

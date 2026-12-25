@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_player_info_hider::release()	6ab87f86a8f2	names2	2002 has no flag and no release(): 8 and 12 bytes less; calls equal
-t_player_info_hider::t_player_info_hider(t_adventure_frame &)	477207dd9354	names2	2002 has no flag and no release(): 8 and 12 bytes less; calls equal
-t_player_info_hider::~t_player_info_hider()	e3aa89821390	names2	2002 has no flag and no release(): 8 and 12 bytes less; calls equal
+name	hash	note
+t_player_info_hider::release()	6ab87f86a8f2	2002 has no flag and no release(): 8 and 12 bytes less; calls equal
+t_player_info_hider::t_player_info_hider(t_adventure_frame &)	477207dd9354	2002 has no flag and no release(): 8 and 12 bytes less; calls equal
+t_player_info_hider::~t_player_info_hider()	e3aa89821390	2002 has no flag and no release(): 8 and 12 bytes less; calls equal

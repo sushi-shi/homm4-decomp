@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_arena::add_icons(t_basic_dialog *, const std::string &, const std::vector<t_hero *> &)	7c0d14a80511	names2	equal to 2002 in size and calls
-t_adv_arena::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	f289703d5fd8	names2	equal to 2002 in size and calls
-t_adv_arena::t_adv_arena(const std::string &)	b4f911769096	names2	equal to 2002 in size and calls
-t_adv_arena::visit(t_hero *)	164de1070e88	names2	equal to 2002 in size and calls
+name	hash	note
+t_adv_arena::add_icons(t_basic_dialog *, const std::string &, const std::vector<t_hero *> &)	7c0d14a80511	equal to 2002 in size and calls
+t_adv_arena::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	f289703d5fd8	equal to 2002 in size and calls
+t_adv_arena::t_adv_arena(const std::string &)	b4f911769096	equal to 2002 in size and calls
+t_adv_arena::visit(t_hero *)	164de1070e88	equal to 2002 in size and calls

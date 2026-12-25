@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_sign::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	e36bf99cdc7d	names3	as 2002 but for open(false), which came later
-t_adv_sign::get_version() const	a2b55715b357	names3	read beside 2002, nothing lost
-t_adv_sign::read(std::streambuf &, const t_qualified_adv_object_type &, int)	6306c5634c25	names3	read beside 2002, nothing lost
-t_adv_sign::read_from_map(std::streambuf &, t_progress_handler *)	25ed2db99081	names3	read beside 2002, nothing lost
-t_adv_sign::right_click(const t_mouse_event &, t_adventure_frame *)	e58f832eb728	names3	read beside 2002, nothing lost
-t_adv_sign::t_adv_sign(const std::string &)	e4ee49f810e5	names3	read beside 2002, nothing lost
-t_adv_sign::write(std::streambuf &) const	4246d86aa338	names3	read beside 2002, nothing lost
+name	hash	note
+t_adv_sign::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	e36bf99cdc7d	as 2002 but for open(false), which came later
+t_adv_sign::get_version() const	a2b55715b357	read beside 2002, nothing lost
+t_adv_sign::read(std::streambuf &, const t_qualified_adv_object_type &, int)	6306c5634c25	read beside 2002, nothing lost
+t_adv_sign::read_from_map(std::streambuf &, t_progress_handler *)	25ed2db99081	read beside 2002, nothing lost
+t_adv_sign::right_click(const t_mouse_event &, t_adventure_frame *)	e58f832eb728	read beside 2002, nothing lost
+t_adv_sign::t_adv_sign(const std::string &)	e4ee49f810e5	read beside 2002, nothing lost
+t_adv_sign::write(std::streambuf &) const	4246d86aa338	read beside 2002, nothing lost

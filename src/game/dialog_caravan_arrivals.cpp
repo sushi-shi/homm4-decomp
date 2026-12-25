@@ -47,6 +47,10 @@ t_dialog_caravan_arrivals::t_dialog_caravan_arrivals(t_town_window* town_window,
 {
 }
 
+// Evidence: `point` and `offset` stand in front of the loop over the caravans. The debug build of 2002 constructs `point` inside
+// it, and with both inside the function is exact as well; but the compiler of the Chinese edition then gives 92.50. That program
+// copies string::assign for "move_caravan_to_garrison_button", for which one inline call fewer may follow. Twelve forms with `point`
+// inside were measured; none is exact with both compilers.
 VA(0x00682e10, 0x2171)
 bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 {

@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::is_table_entry(const t_string_vector &)	89762f6c8e1d	names3	read beside 2002, nothing lost
--::t_compare_keys::operator()(unsigned int, const std::string &) const	f4c84ed44f1e	names3	read beside 2002, nothing lost
--::t_compare_keys::operator()(unsigned int, unsigned int) const	c136077be95a	names3	read beside 2002, nothing lost
--::t_compare_keys::t_compare_keys(const t_table &)	de6117ae8406	names3	read beside 2002, nothing lost
-t_string_table::create_index_vector(const t_table &)	5714b0f85ed1	names3	read beside 2002, nothing lost
-t_string_table::do_find(const std::string &) const	88a90d46a7e7	names3	read beside 2002, nothing lost
-t_string_table::import(const t_table &)	a0bf9678cb31	names3	2002 has a local more and two gaps of 5 bytes; dead in retail, not found
-t_string_table::insert(const std::string &, const std::string &)	6c27af26f512	names3	another function in 2002: twice as long, with the row built apart and an exception handled; dead in retail
-t_string_table::operator=(const t_string_table &)	31b377cb098c	names3	read beside 2002, nothing lost
-t_string_table::read(std::streambuf &)	9182f2e35879	names3	read beside 2002, nothing lost
-t_string_table::t_string_table(const t_string_table &)	4f91be679ab6	names3	read beside 2002, nothing lost
-t_string_table::write(std::streambuf &) const	89daaff45883	names3	read beside 2002, nothing lost
+name	hash	note
+-::is_table_entry(const t_string_vector &)	89762f6c8e1d	read beside 2002, nothing lost
+-::t_compare_keys::operator()(unsigned int, const std::string &) const	f4c84ed44f1e	read beside 2002, nothing lost
+-::t_compare_keys::operator()(unsigned int, unsigned int) const	c136077be95a	read beside 2002, nothing lost
+-::t_compare_keys::t_compare_keys(const t_table &)	de6117ae8406	read beside 2002, nothing lost
+t_string_table::create_index_vector(const t_table &)	5714b0f85ed1	read beside 2002, nothing lost
+t_string_table::do_find(const std::string &) const	88a90d46a7e7	read beside 2002, nothing lost
+t_string_table::import(const t_table &)	a0bf9678cb31	2002 has a local more and two gaps of 5 bytes; dead in retail, not found
+t_string_table::insert(const std::string &, const std::string &)	6c27af26f512	another function in 2002: twice as long, with the row built apart and an exception handled; dead in retail
+t_string_table::operator=(const t_string_table &)	31b377cb098c	read beside 2002, nothing lost
+t_string_table::read(std::streambuf &)	9182f2e35879	read beside 2002, nothing lost
+t_string_table::t_string_table(const t_string_table &)	4f91be679ab6	read beside 2002, nothing lost
+t_string_table::write(std::streambuf &) const	89daaff45883	read beside 2002, nothing lost

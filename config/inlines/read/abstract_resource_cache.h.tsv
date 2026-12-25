@@ -1,18 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_abstract_resource_cache_data::add_reference()	addb381abb3a	tidy1	equal to 2002
-t_abstract_resource_cache_data::do_get(t_progress_handler *)	a5a3b63d089f	tidy1	equal to 2002
-t_abstract_resource_cache_data::get_load_cost()	295af86d4dae	tidy1	equal to 2002
-t_abstract_resource_cache_data::read(std::streambuf &, t_progress_handler *)	41297db7f8d0	tidy1	equal to 2002
-t_abstract_resource_cache_data::release_memory()	5ba9e8100c69	tidy1	equal to 2002
-t_abstract_resource_cache_data::remove_reference()	e10fdd53ad4f	tidy1	equal to 2002
-t_abstract_resource_cache_data::t_abstract_resource_cache_data<t_type>(const std::string &)	cee5249c607d	tidy1	equal to 2002
-t_abstract_resource_cache_data::~t_abstract_resource_cache_data<t_type>()	378c28b62e19	tidy1	equal to 2002
-t_conversion_cache::t_conversion_cache<t_file_type, t_type>(const std::string &)	c225f44c190a	tidy1	equal to 2002
-t_conversion_cache::t_conversion_cache<t_file_type, t_type>(t_conversion_cache_data<t_file_type, t_type> *)	423330130757	tidy1	equal to 2002
-t_conversion_cache_data::do_read(std::streambuf &, t_progress_handler *)	9da23b1060ae	tidy1	equal to 2002
-t_conversion_cache_data::get_prefix() const	054e3b54c04e	tidy1	equal to 2002
-t_conversion_cache_data::t_conversion_cache_data<t_file_type, t_type>(const std::string &)	b4f911769096	tidy1	equal to 2002
-t_resource_cache::get_name() const	813c2008f115	tidy1	equal to 2002
-t_resource_cache::set(t_abstract_resource_cache_data<t_type> *)	c7454aa30cab	tidy1	equal to 2002
-t_resource_cache::t_resource_cache<t_type>()	6df50b614eb2	tidy1	equal to 2002
+name	hash	note
+t_abstract_resource_cache_data::add_reference()	addb381abb3a	equal to 2002
+t_abstract_resource_cache_data::do_get(t_progress_handler *)	a5a3b63d089f	equal to 2002
+t_abstract_resource_cache_data::get_load_cost()	295af86d4dae	equal to 2002
+t_abstract_resource_cache_data::read(std::streambuf &, t_progress_handler *)	41297db7f8d0	equal to 2002
+t_abstract_resource_cache_data::release_memory()	5ba9e8100c69	equal to 2002
+t_abstract_resource_cache_data::remove_reference()	e10fdd53ad4f	equal to 2002
+t_abstract_resource_cache_data::t_abstract_resource_cache_data<t_type>(const std::string &)	cee5249c607d	equal to 2002
+t_abstract_resource_cache_data::~t_abstract_resource_cache_data<t_type>()	378c28b62e19	equal to 2002
+t_conversion_cache::t_conversion_cache<t_file_type, t_type>(const std::string &)	c225f44c190a	equal to 2002
+t_conversion_cache::t_conversion_cache<t_file_type, t_type>(t_conversion_cache_data<t_file_type, t_type> *)	423330130757	equal to 2002
+t_conversion_cache_data::do_read(std::streambuf &, t_progress_handler *)	9da23b1060ae	equal to 2002
+t_conversion_cache_data::get_prefix() const	054e3b54c04e	equal to 2002
+t_conversion_cache_data::t_conversion_cache_data<t_file_type, t_type>(const std::string &)	b4f911769096	equal to 2002
+t_resource_cache::get_name() const	813c2008f115	equal to 2002
+t_resource_cache::set(t_abstract_resource_cache_data<t_type> *)	c7454aa30cab	equal to 2002
+t_resource_cache::t_resource_cache<t_type>()	6df50b614eb2	equal to 2002

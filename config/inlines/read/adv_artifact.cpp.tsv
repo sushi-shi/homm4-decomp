@@ -1,24 +1,24 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_artifact_model_name(t_artifact_type)	03bed5378c25	h4-inline	read beside 2002, nothing lost
-set_model_names(std::string *, const char *, const t_char_ptr_pair *, int)	61b70411855c	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	61c02fe332d9	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	007e9c43ea18	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::get_name() const	b4ee064996f4	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::preplacement(t_adventure_map &, int)	77839f4eebf3	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::read(std::streambuf &, const t_qualified_adv_object_type &, int)	ccd9c927dc4b	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::right_click(const t_mouse_event &, t_adventure_frame *)	594b2d0b4d6c	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::t_adv_artifact(const std::string &, const t_qualified_adv_object_type &)	f2559d74d1b4	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::t_adv_artifact(t_artifact_type)	68794d5fdb10	h4-inline	read beside 2002, nothing lost
-t_adv_artifact::write(std::streambuf &) const	9d6eae113fa2	h4-inline	read beside 2002, nothing lost
-t_adv_spell_artifact::read_from_map(std::streambuf &, t_progress_handler *)	5902c5fe2bfc	names5	equal to 2002, with its assert on the parchment
-t_adv_spell_artifact::t_adv_spell_artifact(const std::string &, const t_qualified_adv_object_type &)	873aa48a8ad3	h4-inline	read beside 2002, nothing lost
-t_adv_spell_artifact::t_adv_spell_artifact(t_artifact_type, t_spell)	ce5ab31f0e40	names5	equal to 2002, with its assert on the parchment
-t_random_artifact::place(t_adventure_map &, const t_adv_map_point &)	7e30cccfd6b9	h4-inline	read beside 2002, nothing lost
-t_random_artifact::t_random_artifact(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_random_potion::place(t_adventure_map &, const t_adv_map_point &)	b4044e90d7e5	h4-inline	read beside 2002, nothing lost
-t_random_potion::t_random_potion(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_random_staff::place(t_adventure_map &, const t_adv_map_point &)	1f5aa7d3a711	h4-inline	read beside 2002, nothing lost
-t_random_staff::t_random_staff(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_random_tome::place(t_adventure_map &, const t_adv_map_point &)	1533dc55ad71	h4-inline	read beside 2002, nothing lost
-t_random_tome::t_random_tome(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
+name	hash	note
+get_artifact_model_name(t_artifact_type)	03bed5378c25	read beside 2002, nothing lost
+set_model_names(std::string *, const char *, const t_char_ptr_pair *, int)	61b70411855c	read beside 2002, nothing lost
+t_adv_artifact::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	007e9c43ea18	read beside 2002, nothing lost
+t_adv_artifact::get_name() const	b4ee064996f4	read beside 2002, nothing lost
+t_adv_artifact::preplacement(t_adventure_map &, int)	77839f4eebf3	read beside 2002, nothing lost
+t_adv_artifact::read(std::streambuf &, const t_qualified_adv_object_type &, int)	ccd9c927dc4b	read beside 2002, nothing lost
+t_adv_artifact::right_click(const t_mouse_event &, t_adventure_frame *)	594b2d0b4d6c	read beside 2002, nothing lost
+t_adv_artifact::write(std::streambuf &) const	9d6eae113fa2	read beside 2002, nothing lost
+t_adv_spell_artifact::read_from_map(std::streambuf &, t_progress_handler *)	5902c5fe2bfc	equal to 2002, with its assert on the parchment
+t_adv_spell_artifact::t_adv_spell_artifact(const std::string &, const t_qualified_adv_object_type &)	873aa48a8ad3	read beside 2002, nothing lost
+t_adv_spell_artifact::t_adv_spell_artifact(t_artifact_type, t_spell)	ce5ab31f0e40	equal to 2002, with its assert on the parchment
+t_random_artifact::place(t_adventure_map &, const t_adv_map_point &)	7e30cccfd6b9	read beside 2002, nothing lost
+t_random_artifact::t_random_artifact(const std::string &)	b4f911769096	read beside 2002, nothing lost
+t_random_potion::place(t_adventure_map &, const t_adv_map_point &)	b4044e90d7e5	read beside 2002, nothing lost
+t_random_potion::t_random_potion(const std::string &)	b4f911769096	read beside 2002, nothing lost
+t_random_staff::place(t_adventure_map &, const t_adv_map_point &)	1f5aa7d3a711	read beside 2002, nothing lost
+t_random_staff::t_random_staff(const std::string &)	b4f911769096	read beside 2002, nothing lost
+t_random_tome::place(t_adventure_map &, const t_adv_map_point &)	1533dc55ad71	read beside 2002, nothing lost
+t_random_tome::t_random_tome(const std::string &)	b4f911769096	read beside 2002, nothing lost
+t_adv_artifact::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	c585e4f7a386	equal to 2002 now, exact with both: the type of the artifact is a local; before: read beside 2002, nothing lost
+t_adv_artifact::t_adv_artifact(const std::string &, const t_qualified_adv_object_type &)	7084f67b89c9	equal to 2002 now, exact with both: the type of the artifact is a local; before: read beside 2002, nothing lost
+t_adv_artifact::t_adv_artifact(t_artifact_type)	4b87b68bcb90	exact with both: the model is a local that nobody reads (+3). Equal to 2002 (0x1d4) when m_is_combined is taken out of t_artifact for a test: 4 bytes less keep this within 0x80 of the frame; before: read beside 2002, nothing lost

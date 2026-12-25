@@ -2733,6 +2733,7 @@ void t_battlefield::update_state()
 	case k_combat_state_player_turn:
 	case k_combat_state_remote_turn:
 	case k_combat_state_computer_turn:
+		return;
 	case k_combat_state_ended:
 		return;
 	case k_combat_state_none:
@@ -2743,10 +2744,11 @@ void t_battlefield::update_state()
 			m_delayed_actions.pop_front();
 			handler();
 		}
-		if (m_animation_count > 0)
-			break;
-		if (m_acting_creature == 0 || m_acting_creature->get_number() <= 0 || !set_acting(m_acting_creature))
-			select_next_creature();
+		if (m_animation_count <= 0)
+		{
+			if (m_acting_creature == 0 || m_acting_creature->get_number() <= 0 || !set_acting(m_acting_creature))
+				select_next_creature();
+		}
 		break;
 	case k_combat_state_action:
 		while (m_animation_count == 0 && !m_delayed_actions.empty())
@@ -2756,13 +2758,14 @@ void t_battlefield::update_state()
 			m_delayed_actions.pop_front();
 			handler();
 		}
-		if (m_animation_count > 0)
-			break;
-		m_acting_creature->set_moved(true);
-		m_acting_creature->decrement_durations();
-		m_spell = 0;
-		m_state = k_combat_state_none;
-		select_next_creature();
+		if (m_animation_count <= 0)
+		{
+			m_acting_creature->set_moved(true);
+			m_acting_creature->decrement_durations();
+			m_spell = 0;
+			m_state = k_combat_state_none;
+			select_next_creature();
+		}
 		break;
 	}
 }

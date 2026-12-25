@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::t_chain_bolt::get_next_target()	c76d1b5b6d99	Complete: takes the random numbers from another function
+-::t_chain_bolt::get_next_target()	c76d1b5b6d99	the random number that takes the ids of both creatures is Complete's (4 calls); the walk through the list has another form in 2002, with an iterator that is built before the roll: 1 call more there, its text not found
 -::t_chain_bolt::impact()	141ec91558bc	equal to 2002
 -::t_chain_bolt::operator()(t_window *)	18c7e5771c72	equal to 2002
 -::t_chain_bolt::t_chain_bolt(t_battlefield &, t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, const t_combat_action_message &)	670ea45409d6	equal to 2002

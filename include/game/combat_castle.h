@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "map_point_2d.h"
+#include "resource_traits.h"
 
 struct t_combat_castle_item
 {
@@ -27,6 +28,14 @@ public:
 
 private:
 	std::vector<t_combat_castle_item> m_items;
+};
+
+template <>
+class t_resource_traits<t_combat_castle>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 inline bool read(std::streambuf& stream, t_combat_castle& castle)

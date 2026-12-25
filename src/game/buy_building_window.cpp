@@ -310,22 +310,23 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	int                   row_steps[k_button_rows];
 	int                   row_starts[k_button_rows];
 	t_bitmap_layer const* rows[k_button_rows];
+	int                   row;
 
-	for (i = 0; i < k_button_rows; i++)
-		rows[i] = m_bitmaps->find(format_string("row %i", i + 1));
+	for (row = 0; row < k_button_rows; row++)
+		rows[row] = m_bitmaps->find(format_string("row %i", row + 1));
 	for (i = 0; i < k_button_count; i++)
 	{
 		if (buttons[i].state != k_state_none)
 			row_counts[i / k_button_columns]++;
 	}
-	for (i = 0; i < k_button_rows; i++)
+	for (row = 0; row < k_button_rows; row++)
 	{
 		int spacing =
-			(rows[i]->get_width() - k_button_columns * frame->get_width()) / (k_button_columns - 1);
+			(rows[row]->get_width() - k_button_columns * frame->get_width()) / (k_button_columns - 1);
 
-		row_steps[i] = spacing + frame->get_width();
-		row_starts[i] =
-			(rows[i]->get_width() - frame->get_width() - (row_counts[i] - 1) * row_steps[i]) / 2;
+		row_steps[row] = spacing + frame->get_width();
+		row_starts[row] =
+			(rows[row]->get_width() - frame->get_width() - (row_counts[row] - 1) * row_steps[row]) / 2;
 	}
 
 	t_screen_rect  rect;
@@ -343,8 +344,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		t_window*                window;
 		t_text_window*           text_window;
 
-		int row = i / k_button_columns;
-
+		row = i / k_button_columns;
 		position = rows[row]->get_rect().top_left();
 		position.x += row_steps[row] * (i % k_button_columns) + row_starts[row];
 		button = new t_button(position, parent);

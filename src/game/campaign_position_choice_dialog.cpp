@@ -14,16 +14,14 @@
 #include "format_string.h"
 #include "handler.h"
 #include "hero_portrait.h"
+#include "main_menu.h"
 #include "map_header.h"
+#include "new_map_options_dialog.h"
 #include "player_setup.h"
 #include "text_window.h"
 #include "toggle_button.h"
 
 #include "va.h"
-
-// Evidence: the names are ours, for main_menu_player.misc of main_menu and Player.new_game of new_map_options_dialog.
-extern t_external_string const k_text_human;
-extern t_external_string const k_text_player;
 
 int const k_portrait_size = 52;
 
@@ -32,7 +30,7 @@ namespace
 struct t_position_selection_data
 {
 	std::list<t_player_color>      selected; // the last click stands first
-	t_counted_ptr<t_toggle_button> buttons[k_player_color_count];
+	t_counted_ptr<t_toggle_button> buttons[k_max_players];
 	unsigned char                  maximum_count;
 };
 
@@ -92,7 +90,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 
 	int count = 0;
 
-	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
+	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
 		if (choice.is_enabled(color) && header.is_present[color])
 		{

@@ -303,7 +303,7 @@ t_enum_map<t_artifact_slot> const& get_slot_map()
 {
 	DATA(0x00a9a1c8)
 	static t_enum_map<t_artifact_slot> const slot_map(
-		k_slot_keywords, k_slot_keywords + k_slot_keyword_count, k_artifact_slot_keyword_count, t_artifact_slot(-1));
+		k_slot_keywords, k_slot_keywords + k_slot_keyword_count, k_artifact_slot_keyword_count, k_artifact_slot_none);
 
 	return slot_map;
 }

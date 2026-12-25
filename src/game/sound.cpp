@@ -20,6 +20,14 @@
 #include "thread.h"
 #include "va.h"
 
+DATA(0x00994708)
+char const t_resource_traits<t_sound>::prefix[] = "sound";
+// Dead in retail (never read): the readers of the two formats have texts of their own.
+DATA(0x00994710)
+char const t_resource_traits<t_sound>::wave_extension[] = "wav";
+DATA(0x00994714)
+char const t_resource_traits<t_sound>::mp3_extension[] = "mp3";
+
 namespace
 {
 	int const k_sample_rate = 44100;
@@ -85,13 +93,6 @@ namespace
 	protected:
 		std::vector<HANDLE>    m_events;
 		std::vector<t_handler> m_handlers;
-	};
-
-	enum t_play_state
-	{
-		k_play_state_none = 0,
-		k_play_state_first_half = 3,
-		k_play_state_second_half = 4
 	};
 
 	// A sound with its buffer of DirectSound. A long sound plays its buffer in a loop: while one half plays, the
@@ -369,7 +370,7 @@ t_playing_sound::t_playing_sound(t_sound const& sound)
 	m_unknown_a = false;
 	m_release = true;
 	m_priority = 0;
-	m_state = 0;
+	m_state = k_play_state_none;
 	m_type = 0;
 }
 

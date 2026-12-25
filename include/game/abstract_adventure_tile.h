@@ -25,10 +25,10 @@ public:
 	{
 		return m_intersecting_object_ids->size();
 	}
-	int get_intersecting_object_id(int index) const
+	int get_intersecting_object_id(int arg) const
 	{
-		assert(index >= 0 && index < get_intersecting_object_count());
-		return (*m_intersecting_object_ids)[index];
+		assert(arg >= 0 && arg < get_intersecting_object_count());
+		return (*m_intersecting_object_ids)[arg];
 	}
 
 private:

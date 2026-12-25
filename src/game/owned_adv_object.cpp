@@ -124,7 +124,11 @@ t_player_color t_owned_adv_object::get_player_color() const
 {
 	t_player* owner = get_owner();
 
+	t_player_color color;
+
 	if (owner != 0)
-		return owner->get_color();
-	return m_initial_color;
+		color = owner->get_color();
+	else
+		color = m_initial_color;
+	return color;
 }

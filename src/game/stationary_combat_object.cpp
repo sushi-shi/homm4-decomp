@@ -103,7 +103,9 @@ bool t_stationary_combat_object::can_be_attacked() const
 VA(0x00877020, 0x23)
 bool t_stationary_combat_object::is_permanent() const
 {
-	return dynamic_cast<t_attackable_obstacle const*>(m_compound_object.get()) == 0;
+	t_attackable_obstacle const* obstacle = dynamic_cast<t_attackable_obstacle const*>(m_compound_object.get());
+
+	return obstacle == 0;
 }
 
 VA(0x00877050, 0x1e)
@@ -203,7 +205,11 @@ VA(0x008774a0, 0x4e)
 void t_stationary_combat_object::increment_frame()
 {
 	m_battlefield.invalidate(*this);
-	if (++m_frame >= m_segment->get_frame_count())
+	m_frame++;
+
+	int frame_count = m_segment->get_frame_count();
+
+	if (m_frame >= frame_count)
 		m_frame = 0;
 	m_battlefield.invalidate(*this);
 }

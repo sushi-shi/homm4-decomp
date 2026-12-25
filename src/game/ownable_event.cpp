@@ -77,7 +77,7 @@ bool t_ownable_event::ownership_test(t_player const* owner) const
 VA(0x007d2de0, 0x100)
 bool t_ownable_event::read(std::streambuf& stream, int version)
 {
-	m_players = get_bitset<k_player_color_count + 1>(stream);
+	m_players = get_bitset<k_player_color_count>(stream);
 	m_human_players = get<char>(stream) != 0;
 	m_computer_players = get<char>(stream) != 0;
 	return true;
@@ -86,7 +86,7 @@ bool t_ownable_event::read(std::streambuf& stream, int version)
 // Evidence: every caller has it inline, so the linker dropped its own copy.
 bool t_ownable_event::read_from_map(std::streambuf& stream, int map_format_version)
 {
-	m_players = get_bitset<k_player_color_count + 1>(stream);
+	m_players = get_bitset<k_player_color_count>(stream);
 
 	std::bitset<2> player_types = get_bitset<2>(stream);
 

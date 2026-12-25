@@ -14,12 +14,11 @@
 #include "stationary_combat_object.h"
 #include "va.h"
 
-int const k_tile_height = 16;
 
 VA(0x0060E230, 0x148)
 t_combat_path_map::t_combat_path_map(int size)
 {
-	initialize(size, k_tile_height, k_battlefield_size, t_combat_path_data());
+	initialize(size, k_combat_tile_height, k_battlefield_size, t_combat_path_data());
 	m_footprint_size = 0;
 }
 

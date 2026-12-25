@@ -211,11 +211,11 @@ void t_adv_shipyard::read_postplacement(t_adventure_map& map)
 }
 
 VA(0x0046a970, 0x28)
-bool t_adv_shipyard::preplacement(t_adventure_map& map, int player_number)
+bool t_adv_shipyard::preplacement(t_adventure_map& map, int pass)
 {
-	if (player_number == 0)
+	if (pass == 0)
 		map.add_shipyard(*this);
-	return t_owned_scriptable_adv_object::preplacement(map, player_number);
+	return t_owned_scriptable_adv_object::preplacement(map, pass);
 }
 
 VA(0x0046a9a0, 0x25)
@@ -237,7 +237,7 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 		for (position.column = rect.left(); position.column < rect.right(); position.column++)
 		{
 			if (map->can_place_new_boat(position, false))
-				finder.push(position, point, point.unknown_2c, 0, 0, k_army_path_state_2);
+				finder.push(position, point, point.movement_left, 0, 0, k_army_path_state_2);
 		}
 	}
 }
@@ -259,12 +259,12 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 
 		if (!find_new_ship_position(position))
 			return;
-		finder.push(position, point, point.unknown_2c, 0, get_ai()->get_ship_construction_barrier(), k_army_path_state_2);
+		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(), k_army_path_state_2);
 		return;
 	}
 	if (type != k_path_search_2)
 		return;
-	if (point.unknown_30 != 0)
+	if (point.state != 0)
 		return;
 
 	t_creature_array* army = finder.get_army();

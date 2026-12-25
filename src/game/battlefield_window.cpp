@@ -601,13 +601,14 @@ void t_battlefield_window::show_combat_grid(bool show)
 		{
 			for (point.column = 0; point.column < size; point.column++)
 			{
-				if (m_battlefield->is_valid(point))
-				{
-					t_battlefield_cell const& cell = m_battlefield->get_cell(point);
+				if (!m_battlefield->is_valid(point))
+					continue;
 
-					if (!cell.has_gate())
-						map.set(point, color_numbers[(point.row + point.column) & 1]);
-				}
+				t_battlefield_cell const& cell = m_battlefield->get_cell(point);
+
+				if (cell.has_gate())
+					continue;
+				map.set(point, color_numbers[(point.row + point.column) & 1]);
 			}
 		}
 		m_area_shader->set_alpha(*m_battlefield, colors.alpha);

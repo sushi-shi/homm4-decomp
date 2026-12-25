@@ -276,12 +276,12 @@ void paint_windows()
 	if (g_back_buffer != 0)
 	{
 		if (g_back_buffer->IsLost() != DD_OK)
-			g_back_buffer->Restore();
+			result = g_back_buffer->Restore();
 		result = g_back_buffer->GetBltStatus(DDGBS_CANBLT);
 		if (result == DDERR_SURFACEBUSY || result == DDERR_WASSTILLDRAWING)
 			return;
 		if (result == DDERR_SURFACELOST)
-			g_back_buffer->Restore();
+			result = g_back_buffer->Restore();
 	}
 
 	g_paint_surface = g_primary_surface;
@@ -291,7 +291,7 @@ void paint_windows()
 	t_screen_rect rect;
 
 	if (g_primary_surface->IsLost() != DD_OK)
-		g_primary_surface->Restore();
+		result = g_primary_surface->Restore();
 	if (g_back_buffer != 0)
 	{
 		g_paint_surface = g_back_buffer;
@@ -303,18 +303,20 @@ void paint_windows()
 		RECT destination = to_windows_rect(rect);
 		RECT source = to_windows_rect(rect - g_paint_origin);
 
-		if (g_primary_surface->GetBltStatus(DDGBS_CANBLT) == DDERR_SURFACELOST)
-			g_primary_surface->Restore();
+		result = g_primary_surface->GetBltStatus(DDGBS_CANBLT);
+		if (result == DDERR_SURFACELOST)
+			result = g_primary_surface->Restore();
 		if (g_full_screen)
 		{
-			if (g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, 0)
-			    == DDERR_WASSTILLDRAWING)
-				g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, DDBLTFAST_WAIT);
+			result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, 0);
+			if (result == DDERR_WASSTILLDRAWING)
+				result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, DDBLTFAST_WAIT);
 		}
 		else
 		{
-			if (g_primary_surface->Blt(&destination, g_back_buffer, &source, DDBLT_ASYNC, 0) == DDERR_WASSTILLDRAWING)
-				g_primary_surface->Blt(&destination, g_back_buffer, &source, DDBLT_WAIT, 0);
+			result = g_primary_surface->Blt(&destination, g_back_buffer, &source, DDBLT_ASYNC, 0);
+			if (result == DDERR_WASSTILLDRAWING)
+				result = g_primary_surface->Blt(&destination, g_back_buffer, &source, DDBLT_WAIT, 0);
 		}
 	}
 }
@@ -394,12 +396,11 @@ void t_windows_game::load_menu(int id)
 	HMENU old_menu = GetMenu(g_main_window);
 	HMENU menu = LoadMenu(g_instance, MAKEINTRESOURCE(id));
 
-	if (menu == 0)
-		return;
-	if (menu == old_menu)
-		return;
-	SetMenu(g_main_window, menu);
-	DestroyMenu(old_menu);
+	if (menu != 0 && menu != old_menu)
+	{
+		SetMenu(g_main_window, menu);
+		DestroyMenu(old_menu);
+	}
 }
 
 VA(0x008d11f0, 0x32)
@@ -466,7 +467,7 @@ void process_message()
 	unsigned long time = g_windows_game->idle();
 
 	if (!processed)
-		MsgWaitForMultipleObjects(0, 0, FALSE, time, QS_ALLEVENTS);
+		DWORD result = MsgWaitForMultipleObjects(0, 0, FALSE, time, QS_ALLEVENTS); // not used
 }
 
 VA(0x008d1440, 0x23)

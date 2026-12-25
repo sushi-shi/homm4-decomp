@@ -85,7 +85,7 @@ inline int to_player_filtered_map_format_version(int)
 // Evidence: the callers of the next three functions have them inline, so the linker dropped their own copies.
 bool t_global_player_filtered_event::read(std::streambuf& stream, int version)
 {
-	m_players = get_bitset<k_player_color_count>(stream);
+	m_players = get_bitset<k_max_players>(stream);
 	m_human_players = get<char>(stream) != 0;
 	m_computer_players = get<char>(stream) != 0;
 	return true;
@@ -96,7 +96,7 @@ bool t_global_player_filtered_event::read_from_map(std::streambuf& stream, int m
 	assert(map_format_version >= 0
 	       && map_format_version <= player_filtered_event_details::k_map_format_version);
 
-	m_players = get_bitset<k_player_color_count>(stream);
+	m_players = get_bitset<k_max_players>(stream);
 
 	std::bitset<2> player_types = get_bitset<2>(stream);
 

@@ -34,7 +34,7 @@ public:
 	{
 		int offset;
 		int start;
-		int stop;
+		int end;
 	};
 
 	struct t_metatile_data
@@ -60,7 +60,7 @@ inline int t_metatile_map::t_impl::compute_metatile_index(t_level_map_point_2d c
 
 	t_row_data const& row_data = m_row_data_vector[metatile_point.row];
 
-	assert(metatile_point.column >= row_data.start && metatile_point.column < row_data.stop);
+	assert(metatile_point.column >= row_data.start && metatile_point.column < row_data.end);
 	return metatile_point.level * m_metatiles_per_level + row_data.offset + metatile_point.column;
 }
 
@@ -105,7 +105,7 @@ t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 		t_row_data& row_data = m_row_data_vector[row];
 
 		row_data.start = row_count;
-		row_data.stop = 0;
+		row_data.end = 0;
 		for (int tile_row = row * k_tiles_per_metatile; tile_row < (row + 1) * k_tiles_per_metatile && tile_row < tile_row_count; tile_row++)
 		{
 			int start;
@@ -118,11 +118,11 @@ t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 
 			if (metatile_start < row_data.start)
 				row_data.start = metatile_start;
-			if (metatile_stop > row_data.stop)
-				row_data.stop = metatile_stop;
+			if (metatile_stop > row_data.end)
+				row_data.end = metatile_stop;
 		}
 		row_data.offset = m_metatiles_per_level - row_data.start;
-		m_metatiles_per_level += row_data.stop - row_data.start;
+		m_metatiles_per_level += row_data.end - row_data.start;
 	}
 	m_metatile_data_vector.resize(m_metatiles_per_level * m_num_levels);
 	randomize_metatile_data(seed);
@@ -173,7 +173,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 		{
 			t_row_data const& row_data = m_row_data_vector[metatile_point.row];
 
-			for (metatile_point.column = row_data.start; metatile_point.column < row_data.stop; metatile_point.column++)
+			for (metatile_point.column = row_data.start; metatile_point.column < row_data.end; metatile_point.column++)
 			{
 				int              index = compute_metatile_index(metatile_point);
 				t_metatile_data& metatile_data = m_metatile_data_vector[index];
@@ -197,7 +197,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 							{
 								t_row_data const& neighbor_row_data = m_row_data_vector[neighbor_point.row];
 
-								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
+								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.end)
 								{
 									int              neighbor_index = compute_metatile_index(neighbor_point);
 									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
@@ -219,7 +219,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 							{
 								t_row_data const& neighbor_row_data = m_row_data_vector[neighbor_point.row];
 
-								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
+								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.end)
 								{
 									int              neighbor_index = compute_metatile_index(neighbor_point);
 									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
@@ -254,7 +254,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 							t_level_map_point_2d neighbor_point = metatile_point;
 
 							neighbor_point.column++;
-							if (neighbor_point.column < row_data.stop)
+							if (neighbor_point.column < row_data.end)
 							{
 								int              neighbor_index = compute_metatile_index(neighbor_point);
 								t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
@@ -276,7 +276,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 							{
 								t_row_data const& neighbor_row_data = m_row_data_vector[neighbor_point.row];
 
-								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
+								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.end)
 								{
 									int              neighbor_index = compute_metatile_index(neighbor_point);
 									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
@@ -299,7 +299,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 							{
 								t_row_data const& neighbor_row_data = m_row_data_vector[neighbor_point.row];
 
-								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
+								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.end)
 								{
 									int              neighbor_index = compute_metatile_index(neighbor_point);
 									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
@@ -322,7 +322,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 							{
 								t_row_data const& neighbor_row_data = m_row_data_vector[neighbor_point.row];
 
-								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
+								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.end)
 								{
 									int              neighbor_index = compute_metatile_index(neighbor_point);
 									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
@@ -345,7 +345,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 							{
 								t_row_data const& neighbor_row_data = m_row_data_vector[neighbor_point.row];
 
-								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
+								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.end)
 								{
 									int              neighbor_index = compute_metatile_index(neighbor_point);
 									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];

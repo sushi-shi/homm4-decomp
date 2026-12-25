@@ -17,7 +17,10 @@
 class t_creature_info_window : public t_window
 {
 public:
-	enum t_layout // the index of a table with the columns and rows of the rings; the names of the values are ours
+	// The index of a table with the columns and rows of the rings.
+	//
+	// Evidence: the names of the values are ours.
+	enum t_layout
 	{
 		k_layout_single, // one row, the ends closed on their side
 		k_layout_top,    // the upper row of two armies

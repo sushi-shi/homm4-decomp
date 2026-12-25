@@ -4,6 +4,7 @@
 
 #include "adventure_frame.h"
 #include "army.h"
+#include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_group_window.h"
 #include "bitmap_layer_window.h"
@@ -22,8 +23,6 @@
 #include "text_window.h"
 
 #include "va.h"
-
-extern t_bitmap_group_cache    k_stat_icons_82;
 
 static int const k_price_in_gold = 2500;
 static int const k_price_in_gems = 5;

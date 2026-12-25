@@ -47,7 +47,7 @@ public:
 	virtual bool visit_spell_charges(t_artifact_prop::t_spell_charges_base& effect);
 	virtual bool visit_spell_cost(t_artifact_prop::t_spell_cost_base& effect);
 	virtual bool visit_spell_list(t_artifact_prop::t_spell_list_effect& effect);
-	virtual bool visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect); // the name is ours
+	virtual bool visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect); // Evidence: the name is ours
 
 	// The artifact whose effects come now.
 	t_artifact const* get_artifact() const

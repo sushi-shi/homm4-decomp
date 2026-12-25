@@ -73,7 +73,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	if (town != 0)
 	{
 		add_caravans_for_town(town, -1000);
-		replacer.add("%town", town->get_name());
+		replacer.add_keyword("%town", town->get_name());
 	}
 	else
 	{

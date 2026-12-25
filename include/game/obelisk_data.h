@@ -22,7 +22,7 @@ public:
 	{
 		return m_needed_count;
 	}
-	std::vector<t_counted_ptr<t_obelisk_reward> > const& get_rewards() const
+	std::vector<t_counted_ptr<t_obelisk_reward> > const& get_reward_list() const
 	{
 		return m_rewards;
 	}

@@ -17,7 +17,7 @@ public:
 	t_random_town(std::string const& model_name);
 
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool preplacement(t_adventure_map& map, int player_number);
+	virtual bool preplacement(t_adventure_map& map, int pass);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 
 private:

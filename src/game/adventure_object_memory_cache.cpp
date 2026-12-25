@@ -163,7 +163,7 @@ void t_adventure_object_cache_manager::insert(t_adventure_object* object)
 {
 	unsigned int global_id = object->get_global_id();
 
-	if (is_empty(global_id))
+	if (is_empty(global_id) == true)
 	{
 		t_counted_ptr<t_adventure_object_memory_cache> cache = new t_adventure_object_memory_cache;
 
@@ -213,7 +213,7 @@ t_adventure_object_memory_cache* t_adventure_object_cache_manager::get_memory_ca
 {
 	unsigned int global_id = object->get_global_id();
 
-	if (is_empty(global_id))
+	if (is_empty(global_id) == true)
 		return 0;
 	return m_caches[global_id];
 }
@@ -229,7 +229,9 @@ bool t_adventure_object_cache_manager::read(std::streambuf& stream)
 	for (i = 0; i < count; i++)
 	{
 		t_counted_ptr<t_adventure_object_memory_cache> cache = new t_adventure_object_memory_cache;
-		unsigned int                                   global_id = read_adventure_global_id(stream);
+		unsigned int                                   global_id = 0;
+
+		global_id = read_adventure_global_id(stream);
 
 		if (!cache->read(stream))
 			return false;

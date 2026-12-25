@@ -18,6 +18,7 @@ public:
 	virtual t_combat_context_type get_type() const;
 	virtual void                  on_combat_end(t_combat_result result);
 	virtual bool                  read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat);
+	virtual bool                  save_allowed() const;
 	virtual bool                  write(std::streambuf& stream) const;
 
 private:

@@ -564,7 +564,7 @@ void t_basic_dialog::add_material(t_material material, int count, bool show_sign
 	std::string                  text;
 	t_window*                    window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), this, true);
 
-	set_help(window, get_help_block("material_display"), g_material_keywords[material]);
+	set_help(window, get_help_block("material_display"), k_material_keyword[material]);
 	if (show_sign)
 		text = format_string("%+i %s", count, k_material_name[material].c_str());
 	else

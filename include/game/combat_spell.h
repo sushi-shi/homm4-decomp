@@ -35,7 +35,7 @@ public:
 	virtual void            begin_remote_casting(std::list<t_combat_target> const& targets) = 0;
 	virtual bool            can_cast(t_screen_point const& point) const;
 	virtual bool            can_cast_on(t_combat_creature* target, std::string* reason) const;
-	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool unknown);
+	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
 	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
 	virtual void            execute(t_combat_creature& target) = 0;
 	virtual void            execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power);

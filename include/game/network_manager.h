@@ -22,7 +22,9 @@
 
 class t_network_message_processor;
 
-// Hears what happens to a connection. The class has another name in the original, or none that we know.
+// Hears what happens to a connection.
+//
+// Evidence: the name is ours.
 class t_notification_handler
 {
 public:

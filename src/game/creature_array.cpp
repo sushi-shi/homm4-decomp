@@ -1487,6 +1487,13 @@ t_skill_mastery t_creature_array::get_stealth_level() const
 	return result;
 }
 
+// Newer than the map of 2002, so its place is not known.
+// Folded with t_combat_object_base::can_be_attacked.
+bool t_creature_array::select_on_map()
+{
+	return false;
+}
+
 void t_creature_array::set_in_combat(bool in_combat)
 {
 }

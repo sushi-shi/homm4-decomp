@@ -26,7 +26,7 @@ public:
 	void init_dialog(std::string const& title, std::string const& text);
 
 	virtual void close_dialog();
-	virtual void unknown_10();
+	virtual void on_materials_changed();
 
 protected:
 	void close_click(t_button* button);
@@ -39,7 +39,7 @@ protected:
 
 	enum
 	{
-		k_flag_count = k_player_color_count - 1
+		k_flag_count = k_max_players - 1
 	};
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;

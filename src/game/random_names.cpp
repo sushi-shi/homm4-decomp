@@ -53,14 +53,12 @@ static int const k_type_string_count = sizeof(k_type_strings) / sizeof(k_type_st
 VA(0x007f4de0, 0x37)
 int get_random_name_list_index(t_qualified_adv_object_type const& type)
 {
-	int i;
+	int i = 0;
 
-	for (i = 0; i < k_type_string_count; i++)
-	{
-		if (k_type_strings[i].type == type.get()
-		    && (k_type_strings[i].subtype == -1 || k_type_strings[i].subtype == type.major_subtype()))
-			break;
-	}
+	while (i < k_type_string_count
+	       && !(k_type_strings[i].type == type.get()
+	            && (k_type_strings[i].subtype == -1 || k_type_strings[i].subtype == type.major_subtype())))
+		i++;
 	if (i == k_type_string_count)
 		return -1;
 	return i;

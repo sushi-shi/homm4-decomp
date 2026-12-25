@@ -125,21 +125,21 @@ DATA(0x00abe070)
 extern t_external_string const k_text_human("main_menu_player.misc");
 DATA(0x00abe068)
 extern t_sound_cache const k_main_menu_music("main_menu");
-DATA(0x00abe390)
-static t_bitmap_group_cache const k_bitmaps_800("menu.main.0800");
-DATA(0x00abe248)
-static t_bitmap_group_cache const k_bitmaps_1024("menu.main.1024");
-DATA(0x00abe308)
-static t_bitmap_group_cache const k_bitmaps_1280("menu.main.1280");
-DATA(0x00abe300)
-static t_bitmap_raw_cache const k_background_800("menu.main.0800");
-DATA(0x00abe388)
-static t_bitmap_raw_cache const k_background_1024("menu.main.1024");
-DATA(0x00abe2c8)
-static t_bitmap_raw_cache const k_background_1280("menu.main.1280");
-
 namespace
 {
+DATA(0x00abe390)
+t_bitmap_group_cache const k_bitmaps_800("menu.main.0800");
+DATA(0x00abe248)
+t_bitmap_group_cache const k_bitmaps_1024("menu.main.1024");
+DATA(0x00abe308)
+t_bitmap_group_cache const k_bitmaps_1280("menu.main.1280");
+DATA(0x00abe300)
+t_bitmap_raw_cache const k_bitmap_raw_800("menu.main.0800");
+DATA(0x00abe388)
+t_bitmap_raw_cache const k_bitmap_raw_1024("menu.main.1024");
+DATA(0x00abe2c8)
+t_bitmap_raw_cache const k_bitmap_raw_1280("menu.main.1280");
+
 // Finds the name of a map or campaign that the player has chosen. A campaign of the game itself has none.
 class t_campaign_file_name_getter : private t_campaign_file_ref_accessor
 {
@@ -166,96 +166,99 @@ void t_campaign_file_name_getter::access(std::string const& file_name)
 	m_name = file_name;
 }
 
+namespace
+{
 DATA(0x00abe410)
-static t_button_cache const k_large_button("large_button");
+t_button_cache const k_large_button("large_button");
 DATA(0x00abe4f8)
-static t_external_string const k_text_no_gamespy("multiplayer_no_gamespy");
+t_external_string const k_text_no_gamespy("multiplayer_no_gamespy");
 DATA(0x00abe328)
-static t_external_string const k_text_failed_gamespy("multiplayer_failed_gamespy");
+t_external_string const k_text_failed_gamespy("multiplayer_failed_gamespy");
 DATA(0x00abe2e8)
-static t_external_string const k_text_new_multiplayer("main_menu.new_multiplayer");
+t_external_string const k_text_new_multiplayer("main_menu.new_multiplayer");
 DATA(0x00abe4c8)
-static t_external_string const k_text_saved_multiplayer("main_menu.saved_multiplayer");
+t_external_string const k_text_load_multiplayer("main_menu.saved_multiplayer");
 DATA(0x00abe140)
-static t_external_string const k_text_select_game_type("main_menu.select_multiplayer_game_type");
+t_external_string const k_text_select_game_type("main_menu.select_multiplayer_game_type");
 DATA(0x00abe230)
-static t_external_string const k_text_copyright("copyright.main_menu");
+t_external_string const k_text_copyright("copyright.main_menu");
 DATA(0x00abe438)
-static t_external_string const k_text_x2_copyright("x2_copyright.main_menu");
+t_external_string const k_text_x2_copyright("x2_copyright.main_menu");
 DATA(0x00abe3e0)
-static t_external_string const k_text_storm_copyright("storm_copyright.main_menu");
+t_external_string const k_text_storm_copyright("storm_copyright.main_menu");
 DATA(0x00abe4b0)
-static t_external_string const k_text_new_game("new_game.main_menu");
+t_external_string const k_text_new_game("new_game.main_menu");
 DATA(0x00abe498)
-static t_external_string const k_text_load_game("load_game.main_menu");
+t_external_string const k_text_load_game("load_game.main_menu");
 DATA(0x00abe170)
-static t_external_string const k_text_multiplayer("multiplayer.main_menu");
+t_external_string const k_text_multiplayer("multiplayer.main_menu");
 DATA(0x00abe4e0)
-static t_external_string const k_text_options("options.main_menu");
+t_external_string const k_text_options("options.main_menu");
 DATA(0x00abe1b8)
-static t_external_string const k_text_quit("quit.main_menu");
+t_external_string const k_text_quit("quit.main_menu");
 DATA(0x00abe268)
-static t_external_string const k_text_scenario("main_menu_scenario.misc");
+t_external_string const k_text_scenario("main_menu_scenario.misc");
 DATA(0x00abe3f8)
-static t_external_string const k_text_campaign("main_menu_campaign.misc");
+t_external_string const k_text_campaign("main_menu_campaign.misc");
 DATA(0x00abe0c8)
-static t_external_string const k_text_tutorial("main_menu_tutorial.misc");
+t_external_string const k_text_tutorial("main_menu_tutorial.misc");
 DATA(0x00abe510)
-static t_external_string const k_text_loading("loading.dialog");
+t_external_string const k_text_loading("loading.dialog");
 DATA(0x00abe188)
-static t_external_string const k_text_receiving("receiving.dialog");
+t_external_string const k_text_receiving("receiving.dialog");
 DATA(0x00abe0f8)
-static t_external_string const k_text_general_failure("multiplayer_msg_general_failure");
+t_external_string const k_text_general_failure("multiplayer_msg_general_failure");
 DATA(0x00abe1d0)
-static t_external_string const k_text_multiplayer_message("main_menu_multiplayer_message.misc"); // not used
+t_external_string const k_text_multiplayer_message("main_menu_multiplayer_message.misc"); // not used
 DATA(0x00abe3c8)
-static t_external_string const k_text_host_game("main_menu_host_game");
+t_external_string const k_text_host_game("main_menu_host_game");
 DATA(0x00abe480)
-static t_external_string const k_text_join_game("main_menu_join_game");
+t_external_string const k_text_join_game("main_menu_join_game");
 DATA(0x00abe1e8)
-static t_external_string const k_text_load_network_game("main_menu_load_network_game"); // not used
+t_external_string const k_text_load_network_game("main_menu_load_network_game"); // not used
 DATA(0x00abe2b0)
-static t_external_string const k_text_direct_connect("main_menu_direct_connect_game"); // not used
+t_external_string const k_text_direct_connect_game("main_menu_direct_connect_game"); // not used
 DATA(0x00abe1a0)
-static t_external_string const k_text_join_internet("join_game_internet"); // not used
+t_external_string const k_text_join_game_internet("join_game_internet"); // not used
 DATA(0x00abe358)
-static t_external_string const k_text_join_lan("join_game_lan"); // not used
+t_external_string const k_text_join_game_lan("join_game_lan"); // not used
 DATA(0x00abe2d0)
-static t_external_string const k_text_gamespy("main_menu_gamespy");
+t_external_string const k_text_gamespy("main_menu_gamespy");
 DATA(0x00abe3b0)
-static t_external_string const k_text_tcp_ip("main_menu_tcpip");
+t_external_string const k_text_tcpip("main_menu_tcpip");
 DATA(0x00abe468)
-static t_external_string const k_text_lan("main_menu_lan");
+t_external_string const k_text_lan("main_menu_lan");
 DATA(0x00abe110)
-static t_external_string const k_text_establishing("multiplayer_msg_establishing");
+t_external_string const k_text_establishing("multiplayer_msg_establishing");
 DATA(0x00abe128)
-static t_external_string const k_text_failed_connection("multiplayer_msg_failed_connection");
+t_external_string const k_text_failed_connection("multiplayer_msg_failed_connection");
 DATA(0x00abe450)
-static t_external_string const k_text_no_connection_selected("multiplayer_join_no_connection_selected");
+t_external_string const k_text_no_connection("multiplayer_join_no_connection_selected");
 DATA(0x00abe250)
-static t_external_string const k_text_failed_listening("multiplayer_host_failed_start_listening");
+t_external_string const k_text_failed_listening("multiplayer_host_failed_start_listening");
 DATA(0x00abe370)
-static t_external_string const k_text_awaiting_state("multiplayer_awaiting_state");
+t_external_string const k_text_awaiting_state("multiplayer_awaiting_state");
 DATA(0x00abe298)
-static t_external_string const k_text_creation_failure("multiplayer_creation_failure");
+t_external_string const k_text_creation_failure("multiplayer_creation_failure");
 DATA(0x00abe310)
-static t_external_string const k_text_settings("main_menu_settings.misc");
+t_external_string const k_text_settings("main_menu_settings.misc");
 DATA(0x00abe158)
-static t_external_string const k_text_high_score("main_menu_high_score.misc");
+t_external_string const k_text_high_score("main_menu_high_score.misc");
 DATA(0x00abe398)
-static t_external_string const k_text_replay_intro("main_menu_replay_intro.misc");
+t_external_string const k_text_replay_intro("main_menu_replay_intro.misc");
 DATA(0x00abe420)
-static t_external_string const k_text_replay_storm_intro("main_menu_replay_intro.storm_misc");
+t_external_string const k_text_replay_storm_intro("main_menu_replay_intro.storm_misc");
 DATA(0x00abe218)
-static t_external_string const k_text_replay_x2_intro("main_menu_replay_intro.x2_misc");
+t_external_string const k_text_replay_x2_intro("main_menu_replay_intro.x2_misc");
 DATA(0x00abe0e0)
-static t_external_string const k_text_credits_item("main_menu_credits.misc");
+t_external_string const k_text_credits_item("main_menu_credits.misc");
 DATA(0x00abe340)
-static t_external_string const k_text_credits("credits.main_menu");
+t_external_string const k_text_credits("credits.main_menu");
 DATA(0x00abe280)
-static t_external_string const k_text_invalid_password("multiplayer_invalid_password");
+t_external_string const k_text_invalid_password("multiplayer_invalid_password");
 DATA(0x00abe200)
-static t_external_string const k_text_old_version("multiplayer_load_old_version");
+t_external_string const k_text_old_version("multiplayer_load_old_version");
+}
 DATA(0x00abe0b0)
 static t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
 
@@ -676,7 +679,7 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
 		t_button*                     new_button =
 			new t_button(k_large_button.get(), t_screen_point(0, 0), dialog, k_text_new_multiplayer);
-		t_button* saved_button = new t_button(k_large_button.get(), t_screen_point(0, 0), dialog, k_text_saved_multiplayer);
+		t_button* saved_button = new t_button(k_large_button.get(), t_screen_point(0, 0), dialog, k_text_load_multiplayer);
 
 		dialog->set_text(k_text_select_game_type, k_justify_center);
 		dialog->add_close_button(new_button, t_host_game::k_result_new_game);
@@ -729,15 +732,15 @@ void t_main_menu::set_resolution(int width)
 	{
 	case 800:
 		m_bitmaps = k_bitmaps_800.get();
-		m_background = k_background_800.get();
+		m_background = k_bitmap_raw_800.get();
 		break;
 	case 1024:
 		m_bitmaps = k_bitmaps_1024.get();
-		m_background = k_background_1024.get();
+		m_background = k_bitmap_raw_1024.get();
 		break;
 	case 1280:
 		m_bitmaps = k_bitmaps_1280.get();
-		m_background = k_background_1280.get();
+		m_background = k_bitmap_raw_1280.get();
 		break;
 	}
 
@@ -1375,7 +1378,7 @@ void t_main_menu::host_game_clicked()
 	t_scroll_menu* menu = new t_scroll_menu(this);
 
 	menu->add_item(k_text_gamespy, bound_handler(*this, &t_main_menu::host_gamespy_clicked), "");
-	menu->add_item(k_text_tcp_ip, bound_handler(*this, &t_main_menu::host_tcpip_clicked), "");
+	menu->add_item(k_text_tcpip, bound_handler(*this, &t_main_menu::host_tcpip_clicked), "");
 	menu->add_item(k_text_lan, bound_handler(*this, &t_main_menu::host_lan_clicked), "");
 	menu->open(m_menu_position);
 }
@@ -1397,7 +1400,7 @@ void t_main_menu::join_game_clicked()
 	if (!dialog->get_selected_address(address))
 	{
 		get_network_manager()->terminate();
-		ok_dialog(k_text_no_connection_selected, true, "", false);
+		ok_dialog(k_text_no_connection, true, "", false);
 		return;
 	}
 

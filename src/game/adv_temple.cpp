@@ -310,11 +310,8 @@ bool t_random_temple::preplacement(t_adventure_map& map, int pass)
 	case t_linkage_data::k_link_not_ready:
 		return true;
 	default:
-		// k_link_random, the answer for every object without a link, comes here too, so a
-		// debug build stops at every ordinary random temple. That is odd, but the debug
-		// build does not decide it: `case k_link_random:` behind the assertion has the same
-		// size and the same calls.
 		assert(false);
+	case t_linkage_data::k_link_random:
 		m_alignment = random(k_town_might);
 		break;
 	}

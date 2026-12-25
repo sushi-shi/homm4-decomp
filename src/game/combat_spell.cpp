@@ -14,6 +14,7 @@
 #include "combat_window.h"
 #include "external_string.h"
 #include "format_string.h"
+#include "function_handler.h"
 #include "handler.h"
 #include "network_manager.h"
 #include "network_message.h"

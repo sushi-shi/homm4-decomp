@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_network_event_playback::add_event(t_counted_ptr<t_adventure_event_base>)	9435ca6ab8e1	names6	is_playing for m_events.empty() refused in all four places (23 to 95)
+t_network_event_playback::adventure_event_finished(t_adventure_event_base *)	639b0732a8bf	names6	is_playing for m_events.empty() refused in all four places (23 to 95)
+t_network_event_playback::can_be_paused() const	471923a36e09	names6	is_playing for m_events.empty() refused in all four places (23 to 95)
+t_network_event_playback::can_be_stopped() const	471923a36e09	names6	is_playing for m_events.empty() refused in all four places (23 to 95)
+t_network_event_playback::get_cannot_act_text() const	b676687ac39c	names6	is_playing for m_events.empty() refused in all four places (23 to 95)
+t_network_event_playback::get_player_number() const	f27b41e94e81	names6	is_playing for m_events.empty() refused in all four places (23 to 95)
+t_network_event_playback::is_playing() const	1ef3e94e07cf	names6	is_playing for m_events.empty() refused in all four places (23 to 95)
+t_network_event_playback::on_idle()	1817b63f00b4	names6	is_playing for m_events.empty() refused in all four places (23 to 95)
+t_network_event_playback::t_network_event_playback(t_adventure_map *, t_handler)	4da3e8714a81	names6	is_playing for m_events.empty() refused in all four places (23 to 95)

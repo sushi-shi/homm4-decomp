@@ -88,7 +88,7 @@ protected:
 	{
 		assert(width > 0);
 		assert(height > 0);
-		assert(pitch >= width * sizeof(t_pixel));
+		assert(static_cast<unsigned int>(pitch) >= width * sizeof(t_pixel));
 		assert(data_ptr != 0);
 		m_width = width;
 		m_height = height;

@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_branch_action::get_false_subaction() const	29bdde1f8cfe	names6	the class's getters written into all 14 places: add_icons and finish_execute fall to 95, so the members stay
+t_script_branch_action::get_true_subaction() const	4984d4c51c62	names6	the class's getters written into all 14 places: add_icons and finish_execute fall to 95, so the members stay

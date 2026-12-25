@@ -1,6 +1,6 @@
 // Asks whether to keep the gold of a treasure chest or to give it away for experience.
 //
-// Evidence: the constructor describes every member; the debug map has the names of the functions.
+// Evidence: the debug map has the names of the functions.
 #ifndef TREASURE_CHEST_WINDOW_H
 #define TREASURE_CHEST_WINDOW_H
 

@@ -91,10 +91,7 @@ public:
 	{
 		return m_normal_cursor;
 	}
-	t_army*                     get_attacking_army() const
-	{
-		return m_enemy_army;
-	}
+	t_army*                     get_attacking_army() const;
 	t_adventure_object*         get_object(t_screen_point point) const;
 	t_counted_ptr<t_army_mover> get_object_mover()
 	{

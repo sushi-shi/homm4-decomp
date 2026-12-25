@@ -1,0 +1,13 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_quick_combat_response_listener::get_response() const	29d26ad1b274	names1	Complete's own, not in 2002; read, nothing written out
+-::t_quick_combat_response_listener::is_finished() const	7d93fd97a42c	names1	Complete's own, not in 2002; read, nothing written out
+-::t_quick_combat_response_listener::is_player_gone() const	4ae7c676dddc	names1	Complete's own, not in 2002; read, nothing written out
+-::t_quick_combat_response_listener::process_message(t_counted_ptr<t_network_message>)	949846dbf16c	names1	Complete's own, not in 2002; read, nothing written out
+-::t_quick_combat_response_listener::t_quick_combat_response_listener(unsigned long)	268b3370158f	names1	Complete's own, not in 2002; read, nothing written out
+-::t_quick_combat_response_listener::~t_quick_combat_response_listener()	8287c1c3e7b5	names1	Complete's own, not in 2002; read, nothing written out
+is_human(const t_player *)	8c95baa32dff	names1	Complete's own, not in 2002; read, nothing written out
+on_combat_end(t_combat_context &, t_combat_result, t_counted_ptr<t_army>)	1205e3e273a4	names1	same as 2002 but for the set_in_combat of the frame, which is Complete's
+run_combat(t_combat_context &, bool, bool)	30a50139d85e	names1	2002 had no quick combat, no timer suspender, no escape data and one function less for the other computer (run_combat_remote was apart); the common parts have the same calls; read, nothing written out
+run_result_scripts(t_combat_context &, const t_creature_array *, t_combat_result)	e8070c18ef90	names1	equal to 2002
+send_quick_combat_response(t_network_message *)	d23eec070d15	names1	Complete's own, not in 2002; read, nothing written out

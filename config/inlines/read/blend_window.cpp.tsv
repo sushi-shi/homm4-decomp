@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_blend_window::paint(t_paint_surface &)	4e8c336b48f9	codecs2	equal to 2002
+t_blend_window::t_blend_window(t_pixel_24, unsigned char, const t_screen_rect &, t_window *)	2560d95208a2	codecs2	equal to 2002

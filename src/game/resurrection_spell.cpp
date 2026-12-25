@@ -610,7 +610,6 @@ public:
 
 protected:
 	virtual std::string get_text(t_combat_creature* creature);
-	virtual void        resurrect(t_counted_ptr<t_combat_creature> creature);
 };
 
 t_combat_spell_registration<t_acid> const k_acid_registration(k_spell_acid);
@@ -702,11 +701,6 @@ std::string t_acid::get_text(t_combat_creature* creature)
 	}
 	::can_cast(*m_caster, m_spell, *creature, &text);
 	return text;
-}
-
-void t_acid::resurrect(t_counted_ptr<t_combat_creature> creature)
-{
-	t_resurrection_spell::resurrect(creature);
 }
 
 namespace

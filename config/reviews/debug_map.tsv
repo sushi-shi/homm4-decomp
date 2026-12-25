@@ -236,3 +236,10 @@ spelling	adventure_map	??[_1]*t_saved_combat@@*	Virtual in Complete, by its tabl
 spelling	quest_site	?execute@t_abstract_script_action@@*	The tables of Complete have no places for the five short ones.
 types	adventure_map	?sum_land_transitions@@*	Complete moved is_land with this helper to the abstract tile: 0x405350 stands among the functions of abstract_adventure_map.
 name	script_adjust_hero_attribute	?k_factory@?$t_script_action_base@$0BP@*	2002 raised the attack here by mistake; the class name in Complete is t_script_hero_increase_defense (0xa7adeb).
+string	adventure_frame	m_comm_session.getlocalid()	Complete has no t_network_session: t_network_manager took its place.
+string	adventure_frame	c:\work\game\network_session.h	Complete has no t_network_session: t_network_manager took its place.
+string	adventure_frame	*commmsgbuffer.h	Complete has no t_network_session: t_network_manager took its place.
+string	adventure_frame	bufferdesc.data	Complete has no t_network_session: t_network_manager took its place.
+string	network_session	*	Complete has no t_network_session, and t_counted_thread_safe_object, whose assert this is, went with it.
+string	combat_window	*	The objects of the battlefield have no numbers in Complete, so there is no get_battlefield_id with its assert.
+string	adventure_map_window	*failed*	The program has none of these texts: t_constructor_failure gives no reason in Complete.

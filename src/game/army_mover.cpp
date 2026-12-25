@@ -243,6 +243,12 @@ t_army_mover::~t_army_mover()
 {
 }
 
+// Dead in retail (never called).
+t_army* t_army_mover::get_army() const
+{
+	return m_army;
+}
+
 VA(0x00544630, 0xe4)
 void t_army_mover::start_new_square()
 {

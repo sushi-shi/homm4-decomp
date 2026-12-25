@@ -79,7 +79,7 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	bool              is_refused = true;
 	t_creature_array& creatures = army->get_creatures();
 	std::string       text;
-	t_basic_dialog*   dialog = new t_basic_dialog(0);
+	t_basic_dialog*   dialog = new t_basic_dialog(0); // Retail bug: for an army of the computer it is never deleted
 	int               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -291,7 +291,7 @@ bool t_random_temple::preplacement(t_adventure_map& map, int pass)
 	case t_linkage_data::k_link_nature:
 		m_alignment = k_town_nature;
 		return false;
-	case t_linkage_data::k_link_unknown:
+	case t_linkage_data::k_link_not_ready:
 		return true;
 	default:
 		// k_link_random, the answer for every object without a link, comes here too, so a debug build stops at every

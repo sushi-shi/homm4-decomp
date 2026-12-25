@@ -649,8 +649,8 @@ void t_new_map_item::set_visible(bool visible)
 DATA(0x00ac03d8) extern t_external_string const k_text_cancel_button("cancel");
 DATA(0x00ac03c0) extern t_external_string const k_text_next("new_map_next.misc");
 DATA(0x00ac03a8) extern t_external_string const k_text_play_this_map("play_map");
-DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map"); // not used
-DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");    // not used
+DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map"); // Dead in retail (never read)
+DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");    // Dead in retail (never read)
 
 VA(0x007b2b30, 0x91c)
 t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
@@ -718,12 +718,12 @@ t_toggle_button* t_new_map_dialog::create_toggle_button(std::string const& name,
 	return button;
 }
 
-// Not used: their constructors show them.
+// Dead in retail (never read): the game constructs them.
 static t_screen_point const k_title_margin(8, 4);
 static int const            k_title_height = k_title_margin.y + 44;
 
 DATA(0x00ac0358) static t_external_string const k_text_details("details");
-DATA(0x00ac0340) static t_external_string const k_text_details_help("details_help"); // not used
+DATA(0x00ac0340) static t_external_string const k_text_details_help("details_help"); // Dead in retail (never read)
 
 VA(0x007b3ce0, 0x17d1)
 void t_new_map_dialog::create_controls()

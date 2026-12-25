@@ -163,7 +163,6 @@ bare number:array size	src/game/compressed_filter.cpp	char header?10?;	The heade
 bare number:array size	src/game/dialog_file.cpp	char buffer?40?;	Room for a date and a time, for strftime.
 bare number:array size	src/game/format_string.cpp	static char g_buffer?1024?;	Room for the longest text that a format may give.
 bare number:array size	src/game/heroes4.cpp	char *buffer?400?;	Room for the path of the game from the registry.
-bare number:array size	src/game/image_sequence.cpp	char *buffer?20?;	Room for a number, for _itoa.
 bare number:array size	src/game/network_manager.cpp	char *name?256?;	Room for the name of the computer, for gethostname.
 bare number:array size	src/game/streambuf_operators.cpp	char *chunk?512?;	The text is read in pieces of this size.
 bare number:array size	src/game/windows_game.cpp	char buffer?512?;	Room for a path, for _getcwd.
@@ -329,3 +328,46 @@ warning of clang:dangling-assignment-gsl	src/game/quest_log_window.cpp	entry.tex
 warning of clang:tautological-undefined-compare	include/game/counted_object.h	if (this != 0)	The authors called it for null pointers, and the game has the test.
 warning of clang:constant-conversion	src/game/compressed_filter.cpp	header[[]1] = gz_magic[[]1];	The second byte of every gzip file, 0x8b, in an array of char.
 warning of clang:unreachable-code	src/game/sorted_clip_list.cpp	int missing = 0;	The return in front switches the test off. The source says so.
+goto	src/game/draw_adventure_tile.cpp	*next_*_column*	Nothing of the column is to be drawn. The jump leaves two blocks and still counts the light for the next column, which continue would not.
+comma operator	src/game/compressed_filter.cpp	*deflate(*	The debug build of 2002 has one call of deflate and these distances; a loop that calls it at its head and tests in its body gives other code there and in the game.
+assignment in a condition	src/game/compressed_filter.cpp	*deflate(*	The debug build of 2002 has one call of deflate and these distances; a loop that calls it at its head and tests in its body gives other code there and in the game.
+comma operator	src/game/mp3_stream.cpp	AIL_startup()*	A macro of the header of Miles.
+true or false as number	src/game/adv_blacksmith.cpp	*allowed* == false*	The game's code compares with false there: with ! the function is exact with neither compiler.
+true or false as number	src/game/panic.cpp	*== false*	The game's code compares with false there: with ! the function is exact with neither compiler.
+true or false as number	src/game/adventure_object_memory_cache.cpp	*is_empty(global_id) == true*	The debug build of 2002 has its length only with it.
+true or false as number	src/game/campaign_file.cpp	*name.empty() == true*	The debug build of 2002 has its length only with it.
+true or false as number	src/game/cross_campaign_carryover.cpp	*name.empty() == true*	The same function as in campaign_file, where the debug build of 2002 has its length only with it.
+true or false as number	src/game/override_input_handler.cpp	*flags[[]?] != true*	The debug build of 2002 has its length only with it.
+true or false as number	src/game/abstract_adventure_map.cpp	*vertex[[]*	The map has the vector as one of unsigned char, and its elements say yes or no.
+true or false as number	src/game/adventure_map.cpp	*team_is_human[[]*	The map has the vector as one of unsigned char, and its elements say yes or no.
+true or false as number	src/game/battlefield.cpp	*memset(result, *k_direction_count)*	Fills an array of bool.
+true or false as number	include/game/abstract_tile.h	*m_has_rock_terrain_transition(false)*	A field of one bit.
+compiler expansion	src/game/font.cpp	if (m_characters != 0)	The debug build of 2002 is nine bytes longer than with the plain delete.
+compiler expansion	src/game/scroll_menu.cpp	if (m_animator != 0)	The debug build of 2002 is nine bytes longer than with the plain delete.
+compiler expansion	include/game/simple_adv_object_image.h	*	The copy calls the constructor of the base without arguments, as the debug build of 2002 does; that of the compiler would copy the base.
+compiler expansion	include/game/quad.h	*	The first compiler of 1998 gives the code of the Chinese edition only with a written one.
+compiler expansion	include/game/counted_ptr.h	*	The code is the same with that of the compiler. The class is a template with a pointer that it counts, and its other constructors stand beside it.
+bare block	src/game/adventure_frame.cpp	{	The size has a place in the frame that a variable of the outer block never gets; the first message is destroyed before the map is written.
+device for the inliner	src/game/adv_temple.cpp	bool*has_unaffected*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/teleport_ability.cpp	t_battlefield&*battlefield*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*caster.belongs_to_defender();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/seminary_window.cpp	t_skill*skill;	Nobody reads it, but the debug build of 2002 constructs it, and with it the function is exact with both compilers.
+device for the inliner	src/game/army_info_window.cpp	int*bonus*=*0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/mage_guild_window.cpp	t_town_type*town_type*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_player_setup_controls&*controls*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+enum kept as int	src/game/battlefield.cpp	int*level*=*get_castle_level();	An index of the table; the debug build of 2002 has the variable.
+needless cast:step of an enum	src/game/skill_properties.cpp	*t_skill_mastery(mastery + 1)*	The debug build has no call of enum_add there.
+needless cast:step of an enum	src/game/town.cpp	*k_building_library_1 + i*	The debug build has no call of enum_add there.
+reinterpret_cast	src/game/network_manager.cpp	*unsigned long const[*]>(data)*	The numbers stand in front of the bytes of the message.
+same constant twice	src/game/*	*k_max_tile_height *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_basic_terrain_count *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_drop_shadow_size *	The four dialogs share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_team_view_nothing *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_last_backpack_place *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same function twice	include/game/rational.h	as *	The debug build of 2002 has both names.
+same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_for_answer *	Two classes, each in the unnamed namespace of its file.
+same function twice	src/game/dialog_network_join.cpp	*t_simple_hidden_button::is_contained *	Two classes, each in the unnamed namespace of its file.
+device for the inliner	src/game/window_background.cpp	t_screen_rect*bottom_rect*	The debug build of 2002 constructs it: without it one call is missing there.
+device for the inliner	src/game/window_background.cpp	t_screen_rect*right_rect*	The debug build of 2002 constructs it: without it one call is missing there.
+device for the inliner	src/game/window_background.cpp	t_screen_rect*layer_rect;	The debug build of 2002 constructs it: without it one call is missing there.
+said to be unused	src/game/new_map_options_dialog.cpp	*five unused ones are ours*	Each of them says so for itself below.

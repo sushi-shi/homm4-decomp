@@ -31,7 +31,9 @@ copied nothing (`homm4 sema inlines`, `homm4 sema shape`), and the Mac last. Wha
     callers         how many functions there call it. Many callers and no name come first: one helper, many places
     name, fits      ours, if it has a pair; else inline functions of 2002 that our source lacks, with about that size and that many calls
     times           how often the function calls it
-    2002            not in 2002, or how many calls and bytes more our function has there. Functions that are equal there have no row
+    2002            what the debug build has at that place: the function is not in 2002; or so many calls where ours has so many, and so
+                    many bytes more. It copied nothing, so a call that we lack makes its number larger; such rows and those that it
+                    cannot judge come first. A place that is equal has no row
     same            the other calls and the texts of both functions agree
     us-2.2          1.000: Complete still has the code of 2.2
 

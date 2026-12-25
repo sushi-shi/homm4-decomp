@@ -72,18 +72,18 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 {
 	t_spell_list const&          active_spells = target->get_active_spells();
 	t_spell_list                 spells;
-	t_spell_list::const_iterator spell;
+	t_spell_list::const_iterator spell = active_spells.begin();
 
-	for (spell = active_spells.begin(); spell != active_spells.end(); spell++)
+	for (; spell != active_spells.end(); spell++)
 	{
 		if (check_steal_enchantment(*caster, *spell))
 			spells.push_back(*spell);
 	}
-	if (spells.size() == 0)
+	if (spells.empty())
 		return false;
 
-	int index = m_battlefield.get_random()(spells.size(), target->get_creature_id(), caster->get_creature_id(),
-	                                         k_combat_random_steal_enchantment);
+	int index = m_battlefield.get_random()(target->get_creature_id(), caster->get_creature_id(), k_combat_random_steal_enchantment)
+	            % spells.size();
 
 	spell = spells.begin();
 	while (index-- > 0)
@@ -102,10 +102,10 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 		if (can_affect(*spell, **creature))
 			creatures.push_back(*creature);
 	}
-	if (creatures.size() == 0)
+	if (creatures.empty())
 		return false;
-	index = m_battlefield.get_random()(creatures.size(), target->get_creature_id(), caster->get_creature_id(),
-	                                         k_combat_random_receive_enchantment);
+	index = m_battlefield.get_random()(target->get_creature_id(), caster->get_creature_id(), k_combat_random_receive_enchantment)
+	        % creatures.size();
 	creature = creatures.begin();
 	while (index-- > 0)
 		creature++;

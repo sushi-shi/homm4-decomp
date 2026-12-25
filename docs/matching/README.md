@@ -917,11 +917,13 @@ copy, and the function moved to its next user. In the original it is a call, so 
   `t_abstract_cache<T>` or `t_pointer_cache<T>`, where the cache is a local variable (`adv_object_strings`, `campaign_file_header`,
   `combat_obstacle_placer`, `heroes4`); `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or
   `t_memory_bitmap<t_pixel_24>` in `bitmap_raw`.
-  The attribute of `??_R3` turns with it: where classes have `t_uncopyable` twice among their bases, the first one of the walk gets
-  5 ("ambiguous") and the others get 1. This held for all 36 units that write two or more such classes and have the 5. Where none
-  has it, the first one of the walk is a class that is not written, as in all 6 such units (often `t_bitmap_group_cache_data`). So
-  the 5 says of the original which class had the lowest place, also between functions, where the order says nothing: in
-  `adv_actor_model_cache` and `scrollbar` all type information stands in the right order, and the 5 is at another class.
+  The attribute of `??_R3` turns with it: where classes have `t_uncopyable` twice among their bases, at most one of a unit gets 5
+  ("ambiguous") and the others get 1. Among `t_abstract_resource_cache_data<T>` and the classes derived from it that is the first one
+  of the walk, whether it is written or not: 36 units have the 5 there, and in 6 no class has it, since one that is not written comes
+  first (often `t_bitmap_group_cache_data`). So the 5 says of the original which class had the lowest place, also between functions,
+  where the order says nothing: in `adv_actor_model_cache` and `scrollbar` all type information stands in the right order, and the 5 is
+  at another class. For the windows with two such bases (`t_window` and `t_map_renderer`) this is not so: in 4 of 7 units a class that
+  is not written stands lower, and the one that is written has the 5 all the same. All of them are right.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
   one was a mistake: a string of a debug function whose text we had guessed.
 - **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In

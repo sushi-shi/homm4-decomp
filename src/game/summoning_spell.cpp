@@ -60,8 +60,8 @@ static t_external_string const k_text_no_room("summoning_no_room.spell");
 VA(0x0087bac0, 0x307)
 bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature* creature)
 {
-	t_direction         direction = caster.get_current_direction();
 	t_battlefield&      battlefield = caster.get_battlefield();
+	t_direction         direction = caster.get_current_direction();
 	t_map_point_2d      center = caster.get_footprint_center();
 	t_map_point_2d      position;
 	t_map_point_2d      offset;

@@ -316,10 +316,11 @@ bool t_abstract_town::read(std::streambuf& stream, t_qualified_adv_object_type c
 	return true;
 }
 
+// Retail bug: whether a timed event could be read is noted but not looked at, so a broken one is taken over as it is;
+// the other events end the reading.
 VA(0x00416a40, 0xb3e)
 bool t_abstract_town::read_events(std::streambuf& stream, int version)
 {
-	int                     i;
 	t_town_scriptable_event event_type;
 	int                     script_version = 0;
 
@@ -330,13 +331,13 @@ bool t_abstract_town::read_events(std::streambuf& stream, int version)
 	for (event_type = k_town_event_attacked; event_type < k_town_scriptable_event_count; enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
+		bool                                    succeeded;
 
 		if (version < 9)
-		{
-			if (!read_old_built_in_event(stream, script_version, *event))
-				return false;
-		}
-		else if (!event->read(stream, script_version))
+			succeeded = read_old_built_in_event(stream, script_version, *event);
+		else
+			succeeded = event->read(stream, script_version);
+		if (!succeeded)
 			return false;
 		m_built_in_events[event_type] = event;
 	}
@@ -347,15 +348,17 @@ bool t_abstract_town::read_events(std::streambuf& stream, int version)
 	int                                                      count = get<unsigned short>(stream);
 
 	timed_events.reserve(count);
-	for (i = 0; i < count; i++)
+	while (count > 0)
 	{
 		t_counted_ptr<t_ownable_timed_event> event = new t_ownable_timed_event;
+		bool                                 succeeded;
 
 		if (version < 9)
-			read_old_timed_event(stream, script_version, *event);
+			succeeded = read_old_timed_event(stream, script_version, *event);
 		else
-			event->read(stream, script_version);
+			succeeded = event->read(stream, script_version);
 		timed_events.push_back(event);
+		count--;
 	}
 	count = get<unsigned short>(stream);
 	if (version < 9)

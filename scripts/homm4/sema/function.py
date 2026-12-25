@@ -70,7 +70,7 @@ def source_map(object_: coff.Coff, name: str) -> SourceMap | None:
         if line == 0:
             inside = object_.by_index[at] is symbol
         elif inside and line < 0x7FFF:
-            lines.append((at - symbol.value, first + line))
+            lines.append((at - symbol.value, claims.inside(path, first, line)))
     return SourceMap(str(path.relative_to(ROOT)), [Statement(at, line, text[line - 1].strip())
                                                    for at, line in sorted(lines) if line <= len(text)])
 

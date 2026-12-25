@@ -199,6 +199,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	t_window*             background;
 	t_button*             button;
 	t_text_window*        text_window;
+	t_window*             window;
 	int                   i;
 
 	m_bitmaps = k_skeleton_transformer_bitmaps.get();
@@ -225,8 +226,8 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 		rect = m_bitmaps->find("garrison_rings")->get_rect();
 		layer = rings->find("top");
 		rect += t_screen_point(0, layer->get_height());
-		new t_creature_select_array_window(rect, m_army, t_creature_select_array_window::k_layout_lower, this, m_army_items,
-		                                   map->get_local_player_number());
+		window = new t_creature_select_array_window(rect, m_army, t_creature_select_array_window::k_layout_lower, this,
+		                                            m_army_items, map->get_local_player_number());
 		layout = t_creature_select_array_window::k_layout_upper;
 	}
 	else
@@ -236,7 +237,8 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 		layout = t_creature_select_array_window::k_layout_single;
 	}
 	rect = m_bitmaps->find("garrison_rings")->get_rect();
-	new t_creature_select_array_window(rect, m_garrison, layout, this, m_garrison_items, map->get_local_player_number());
+	window = new t_creature_select_array_window(rect, m_garrison, layout, this, m_garrison_items,
+	                                            map->get_local_player_number());
 
 	rect = m_bitmaps->find("close_button")->get_rect();
 	button = new t_button(k_close_button.get(), rect.top_left(), this, "");

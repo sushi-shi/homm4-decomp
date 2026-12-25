@@ -473,7 +473,9 @@ int t_inflate_filter::underflow_raw()
 	return traits_type::eof();
 }
 
-// The checksum and the size at the end are read, but nothing compares them.
+// The checksum and the size at the end are read, but nothing compares them. The checksum that is
+// counted here would often be wrong too: if a buffer of input does not fill the output, the next
+// round counts the same bytes once more.
 VA(0x0063b320, 0x253)
 int t_inflate_filter::underflow_compress()
 {

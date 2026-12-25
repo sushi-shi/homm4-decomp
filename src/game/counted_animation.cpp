@@ -1,4 +1,3 @@
-// An animation that the battlefield waits for before the next creature acts.
 #include "precompiled.h"
 #include "counted_animation.h"
 

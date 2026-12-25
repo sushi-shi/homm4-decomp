@@ -57,7 +57,7 @@ public:
 
 private:
 	t_threat_map m_threats;
-	float        m_value_drop;
+	float        m_value_drop; // the part of the garrison that they would destroy, 1 if it falls
 };
 
 #endif

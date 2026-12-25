@@ -33,6 +33,8 @@ what is left to judge is names, constants and comments. The others get the full 
 | `t_mini_map_renderer::t_impl::draw` | The local pointer `tile_color_map` is tested and used once, and the loop reads the member again. Nobody would take the trouble | Without it, or with it in the loop too, the function is not exact |
 | `k_team_view_nothing` in `map_renderer.cpp` and `mini_map_renderer.cpp` | The number is `k_max_players`: only `t_adventure_frame` gives it, under that name. Exact so in both | The two change in one commit, when `map_renderer.cpp` is free |
 | `0x00406f00` `t_abstract_adventure_map::stamp_object_image` | `other_object_pos` stands in front of the loop; the debug build declares it inside, with its value | so the function agrees with the debug build in every call, but in the game it costs 9 to 23 tuples too many and falls to 91.87. Without the braces round its nested loops one tuple is still too many. What makes the difference is not found |
+| `t_adventure_frame_listener`, the four empty functions | The Mac version has them between `on_frame_closed` and `stop_listening`, as `on_armies_changed`, `on_materials_changed`, `on_towns_changed`, `close_dialog`. Windows folds them, so its order says nothing | This review does not move definitions |
+| `t_ai_combat_data_cache::generate_attack_angles` | The point `start` is never used, and two whole numbers beside it hold what it should | With `start.row` and `start.column` in the loops 98.42 |
 
 ## Errors of the original
 

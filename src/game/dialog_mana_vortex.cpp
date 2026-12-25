@@ -24,7 +24,6 @@
 
 static int const k_ring_row_height = 72;
 
-
 t_bitmap_group_cache k_mana_vortex_bitmaps("dialog.mana_vortex");
 
 VA(0x006c1ba0, 0xa9)
@@ -190,7 +189,6 @@ void t_dialog_mana_vortex::close_click(t_button* button)
 	int                           gain = maximum * 2 - hero->get_spell_points();
 
 	assert(gain >= 0);
-
 
 	hero->set_spell_points(maximum * 2);
 	dialog->set_text(m_result_text);

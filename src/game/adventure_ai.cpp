@@ -176,7 +176,6 @@ void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const
 namespace
 {
 
-
 // Dead in retail (never reached): only swap_artifacts calls it. Takes all artifacts from the stack.
 void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 {
@@ -3046,7 +3045,6 @@ bool t_adventure_ai::can_create_army() const
 	return true;
 }
 
-
 namespace
 {
 
@@ -3397,7 +3395,6 @@ void t_ai_army_builder::swap_artifacts(t_creature_array& army, t_creature_array&
 		ai_give_artifact_to_army(army, *artifact++);
 }
 
-
 VA(0x00485b20, 0x147)
 t_adv_ai_data_cache::t_adv_ai_data_cache()
 {
@@ -3673,7 +3670,6 @@ int t_adv_ai_data_cache::get_alignment_modifier(t_creature_array const* army, t_
 	return modifiers[alignment];
 }
 
-
 // The creatures that the town has for hire. If it can build, the ones of the dwellings that
 // it could build today too.
 VA(0x004869c0, 0x3a3)
@@ -3687,7 +3683,7 @@ void get_town_production_options(t_town const* town, std::vector<t_production_op
 		bool has_building = town->has(building);
 		bool must_build = can_build && !has_building && town->can_build(building) && town->is_enabled(building);
 
-		if (must_build || use_dwellings && has_building)
+		if (must_build || (use_dwellings && has_building))
 		{
 			t_building_traits const& traits = get_traits(town->get_type(), building);
 			t_creature_type          type = traits.creature;
@@ -3818,7 +3814,6 @@ void reinforce_army(t_adventure_ai const& ai, t_creature_array& army, t_creature
 			other.get_army()->destroy();
 	}
 }
-
 
 VA(0x004874b0, 0x25a)
 t_creature_purchaser::t_creature_purchaser(t_town const& town, t_creature_array const& army, t_creature_array const* other,
@@ -4274,7 +4269,6 @@ void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option
 		option->total_value = option->value * option->count;
 }
 
-
 VA(0x00489560, 0x390)
 float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other)
 {
@@ -4291,7 +4285,6 @@ float value_of_reinforcement(t_town const* town, t_creature_array const& army, t
 	builder.build_armies(first, second);
 
 	t_creature_purchaser purchaser(*town, first, &second, true, true);
-
 
 	float result = value + purchaser.query_shopping_value();
 

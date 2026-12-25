@@ -43,6 +43,7 @@ class t_stationary_combat_object;
 class t_threat_footprint;
 class t_window;
 struct t_attack_angle;
+struct t_combat_creature_ai_data;
 struct t_pixel_24;
 
 enum t_wall_bonus;
@@ -102,35 +103,6 @@ struct t_creature_influence : public t_counted_object, public t_creature_influen
 
 	t_counted_ptr<t_combat_creature> creature; // at the other end
 	t_influence_list::iterator       position; // of the counterpart
-};
-
-// What the computer player knows about a creature until something changes.
-//
-// Evidence: clear (0x005eaea0) and the functions that fill the values. The names are guesses, in
-// the order of the alphabet: most of them follow the function that keeps its result here.
-// t_ai_combat_data_cache reads the three approximate numbers (0x0050c450 to 0x0050c4b0),
-// nudge_creatures (0x005e54b0) sets the flag 0x18.
-struct t_combat_creature_ai_data
-{
-	t_combat_creature_ai_data();
-
-	void clear();
-
-	t_combat_creature*                closest_melee_target;
-	bool                              closest_melee_target_is_valid;
-	int                               damage_done_limits[2];  // for melee and for ranged attacks; below 0 if it is not known, as below
-	int                               damage_taken_limits[2];
-	bool                              is_nudged; // a friend asks it to make room
-	int                               approximate_losses;
-	int                               approximate_first_casualty_time;
-	int                               approximate_lifespan;
-	double                            melee_value_per_hit;
-	t_owned_ptr<t_combat_path_finder> path_finders[2];
-	double                            ranged_value_per_hit;
-	double                            spellcasting_value_per_hit;
-	double                            tactics_value_per_hit;
-	double                            threat_type_weights[2];
-	double                            value_per_hit;
 };
 
 int const k_haste_speed = 3; // what haste adds
@@ -705,5 +677,35 @@ inline void t_combat_creature::get_interfered_by_list(t_combat_creature_list& re
 
 // What the effects are worth to a side.
 double get_total_weight(t_combat_creature::t_effect_map const& effects, bool defender);
+
+// What the computer player knows about a creature until something changes.
+//
+// Evidence: clear (0x005eaea0) and the functions that fill the values. The names are guesses, in
+// the order of the alphabet: most of them follow the function that keeps its result here.
+// t_ai_combat_data_cache reads the three approximate numbers (0x0050c450 to 0x0050c4b0),
+// nudge_creatures (0x005e54b0) sets the flag 0x18.
+// In both builds the pointers to the path finders come behind those of t_combat_creature: the class is defined first.
+struct t_combat_creature_ai_data
+{
+	t_combat_creature_ai_data();
+
+	void clear();
+
+	t_combat_creature*                closest_melee_target;
+	bool                              closest_melee_target_is_valid;
+	int                               damage_done_limits[2];  // for melee and for ranged attacks; below 0 if it is not known, as below
+	int                               damage_taken_limits[2];
+	bool                              is_nudged; // a friend asks it to make room
+	int                               approximate_losses;
+	int                               approximate_first_casualty_time;
+	int                               approximate_lifespan;
+	double                            melee_value_per_hit;
+	t_owned_ptr<t_combat_path_finder> path_finders[2];
+	double                            ranged_value_per_hit;
+	double                            spellcasting_value_per_hit;
+	double                            tactics_value_per_hit;
+	double                            threat_type_weights[2];
+	double                            value_per_hit;
+};
 
 #endif

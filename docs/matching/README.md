@@ -319,6 +319,20 @@ most. When no single change explains a header, try pairs of which one takes numb
 The order can decide about code: `add_damage` at `0x00555ef0` is the original's only with a large header in front of
 `attackable_object.h`.
 
+## The order of the members of a template
+
+A debug object of 2002 has the members of a class template that its unit uses in the order of the class, whatever the order of
+the definitions behind it:
+
+1. first those whose body stands in the class,
+2. then those that are only declared there, in the order of their declarations; of several with one name the last declared
+   comes first.
+
+So the class can be put in order from many units at once. `t_owned_ptr` had its operators in front of `release`, `reset` and `swap`:
+30 pairs of 201 stood against 2002; with the right order none does. In `t_cached_ptr` the private functions come first. Both rules
+were found by moving one declaration at a time and reading our debug object again. A virtual function that the class itself
+adds cannot move, its place in the vftable is fixed.
+
 ## What .bss says
 
 An object that reads the precompiled header with `/Yu` lists its uninitialized variables so:
@@ -567,6 +581,8 @@ of a template, first ask where its members are defined.
   tell, compile the unit with some unused declarations in front, as an experiment only: pairs that turn are no finding,
   pairs that never turn are one. Of the 61 units with wrong pairs, 37 had only pairs that turn. The attribute of `??_R3` turns with
   it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5 ("ambiguous") and the others get 1.
+- **The destructors seen from a second base** (`??_E...@@W7AEPAXI@Z`, "thunk" in the output) turn in the same way: with 1, 7 and
+  40 unused declarations in front others were out of order each time, in all four units that were tried.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
   one was a mistake: a string of a debug function whose text we had guessed.
 - **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In
@@ -601,6 +617,9 @@ of a template, first ask where its members are defined.
   reverse order. Where they are defined does not matter (measured with a small source). `t_actor_model` is the example.
 - **`std::vector<...>::iterator` in a declaration** completes the vector, a pointer to the element does not, and both have the same
   decorated name.
+- **An inline function of an ordinary class** is written in the round of its first user, and only inside of one round in the order of
+  the header. So compare the debug build with our debug object (`homm4 cc --debug UNIT`), not with the lines of our header: of
+  110 pairs that seemed to stand the wrong way round, 58 were right already.
 - **Two inline functions of a header in the reverse order** name the one that is defined behind its class.
 - **`bitset::test`** in the round of its first user is a call in the source, and in the next round it comes from `operator[]`.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In

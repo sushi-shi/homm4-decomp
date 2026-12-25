@@ -93,7 +93,6 @@ ai_value	?get_generic_creature_artifact_effect_value@@YAMABVt_artifact@@@Z	not d
 army_dialog_base	?backpack_down_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
 army_dialog_base	?backpack_up_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
 basic_dialog	?add_mana@t_basic_dialog@@QAEXH@Z	not determinable	basic_dialog.cpp	The shape of add_spell_points; the icon and the text are not known.
-battlefield	?can_place@t_battlefield@@QBE_NABVt_combat_object_base@@ABUt_map_point_2d@@PBVt_abstract_combat_object@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 battlefield	?can_see_subcell@t_battlefield@@QBE_NABVt_combat_creature@@ABUt_map_point_2d@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 battlefield	?compute_terrain_height_under_object@t_battlefield@@QBEHABVt_abstract_combat_object@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 battlefield	?enemy_adjacent@t_battlefield@@QBE_NABVt_combat_creature@@ABUt_map_point_2d@@@Z	not determinable		An overload that Complete does not call; our source has the other one.

@@ -23,13 +23,13 @@ struct t_screen_rect
 	{
 		return left <= other.left && right >= other.right && top <= other.top && bottom >= other.bottom;
 	}
-	int width() const
-	{
-		return right - left;
-	}
 	int height() const
 	{
 		return bottom - top;
+	}
+	int width() const
+	{
+		return right - left;
 	}
 	t_screen_point size() const
 	{

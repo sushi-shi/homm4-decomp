@@ -74,9 +74,9 @@ public:
 	}
 	void              clear_slot(int slot);
 	void              double_click(int slot);
-	bool              get_allow_drags() const
+	bool in_divide_mode() const
 	{
-		return m_allow_drags;
+		return m_in_divide_mode;
 	}
 	t_creature_array const* get_army() const
 	{
@@ -95,14 +95,14 @@ public:
 	{
 		return m_selected_slot;
 	}
+	bool              get_allow_drags() const
+	{
+		return m_allow_drags;
+	}
+	int  get_transfer_cost(t_creature_stack const& stack, t_creature_array const& other_army) const;
 	int get_transfer_charge(int slot) const
 	{
 		return m_windows[slot].m_transfer_charge;
-	}
-	int  get_transfer_cost(t_creature_stack const& stack, t_creature_array const& other_army) const;
-	bool in_divide_mode() const
-	{
-		return m_in_divide_mode;
 	}
 	bool is_valid_drag_drop(t_drag_artifact* drag, int slot);
 	bool is_valid_drag_drop(t_drag_creature* drag, int slot);

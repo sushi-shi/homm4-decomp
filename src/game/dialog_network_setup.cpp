@@ -1255,7 +1255,7 @@ void t_network_setup::store_player_setup()
 }
 
 VA(0x006e5510, 0x7)
-t_player_setup const* t_network_setup::get_player_setup() const
+t_player_setup* t_network_setup::get_player_setup()
 {
 	return m_player_setup;
 }

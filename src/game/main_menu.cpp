@@ -23,6 +23,7 @@
 #include "campaign_file_ref.h"
 #include "compressed_filter.h"
 #include "configuration.h"
+#include "debug_message.h"
 #include "dialog_campaign.h"
 #include "dialog_campaign_selection.h"
 #include "dialog_cinematic.h"
@@ -930,7 +931,7 @@ bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version
 		t_difficulty                                         difficulty = dialog->get_difficulty();
 		t_counted_ptr<t_multi_scenario_campaign_file_header> header = dialog->get_file_header_ptr();
 		t_map_header const&                                  map_header = header->get_map_header(0); // Dead in retail (never read)
-		std::vector<t_player_setup> const&                   setups = dialog->get_player_setups();
+		std::vector<t_player_setup>&                         setups = dialog->get_player_setups();
 		bool                                                 guards_can_move = dialog->guards_can_move();
 
 		if (!check_carryin_data(*header))
@@ -980,7 +981,7 @@ void t_main_menu::start_new_game(bool)
 VA(0x0076f950, 0x57b)
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
-                                              t_player_setup const* setups, int turn_duration,
+                                              t_player_setup* setups, int turn_duration,
                                               t_counted_const_ptr<t_carryover_data> carryover, bool guards_can_move,
                                               bool is_password_protected)
 {
@@ -1820,8 +1821,11 @@ bool t_main_menu::key_press(char key)
 	return t_window::key_press(key);
 }
 
+// Evidence: the debug build has a message for the developers in this function, in the next one and
+// in net_start_receive_game; the texts are a guess.
 bool t_main_menu::net_async_connected(long result)
 {
+	DEBUG_MESSAGE("net_async_connected\n");
 	if (m_message_dialog)
 	{
 		get_network_manager()->suspend_messages(true);
@@ -1836,6 +1840,7 @@ bool t_main_menu::net_async_connected(long result)
 
 bool t_main_menu::net_async_disconnected(long reason)
 {
+	DEBUG_MESSAGE("net_async_disconnected\n");
 	if (m_message_dialog)
 		m_message_dialog->close_click_result(0, 0);
 	return true;
@@ -1885,6 +1890,7 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 VA(0x007748b0, 0x2f8)
 void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> message)
 {
+	DEBUG_MESSAGE("net_start_receive_game\n");
 	if (m_message_dialog)
 		m_message_dialog->close_click_result(0, k_result_connected);
 

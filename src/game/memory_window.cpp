@@ -68,11 +68,12 @@ void show_memory_window()
 {
 	if (g_memory_window != 0 && g_memory_window->is_open())
 	{
-		g_memory_window->move_to_front();
+		move_memory_window_to_front();
 		return;
 	}
-	if (show_cheat_menus())
-		g_memory_window = new t_memory_window;
+	if (!show_cheat_menus())
+		return;
+	g_memory_window = new t_memory_window;
 }
 
 VA(0x00794bf0, 0x19)

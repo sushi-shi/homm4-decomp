@@ -7,7 +7,6 @@
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "difficulty.h"
-#include "sound.h"
 #include "window.h"
 
 #include <string>
@@ -18,6 +17,7 @@ class t_button;
 class t_campaign_file_header;
 class t_external_string;
 class t_multi_scenario_campaign_file_header;
+class t_playing_sound;
 class t_scrolling_text_window;
 class t_text_window;
 class t_toggle_button;

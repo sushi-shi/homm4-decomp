@@ -3,4 +3,4 @@ name	hash	note
 t_stationary_combat_object::get_frame() const	bb59eb6402d4	equal to 2002
 t_stationary_combat_object::get_id() const	b84ebf6c9232	Complete's own
 t_stationary_combat_object::set_segment(t_counted_ptr<t_object_segment>)	81ec3a407d7d	equal to 2002
-t_stationary_combat_object::t_stationary_combat_object(t_battlefield &)	bccb785d0612	sets members only; the id is Complete's
+t_stationary_combat_object::t_stationary_combat_object(t_battlefield &)	bccb785d0612	m_id is Complete's (13 bytes); the 3 bytes are m_battlefield, which lies beyond 0x80 in 2002: compiled with 4 bytes more in front of it: equal, 7 calls. So the base classes were larger

@@ -3,7 +3,7 @@ name	hash	note
 -::get_empty_string()	6ae4286c1cde	equal to 2002
 -::get_properties(t_scenario_cut_scene_image_id)	d48d282940cb	compiled without the entries and the third argument of the expansions: equal; the assert of 2002 on the range is in
 -::get_properties(t_scenario_cut_scene_voice_over_id)	fb47ff75c2e2	compiled without the entries and the third argument of the expansions: equal; the assert of 2002 on the range is in
--::t_properties::t_properties(const std::string &, const std::string &, int)	ef8a0ef98cc7	2002 had no expansion argument; read, trivial
+-::t_properties::t_properties(const std::string &, const std::string &, int)	ef8a0ef98cc7	compiled without the parameter for the expansion: equal, 3 calls
 get_keyword(t_scenario_cut_scene_image_id)	6f7f1b20d370	equal to 2002
 get_keyword(t_scenario_cut_scene_voice_over_id)	6f7f1b20d370	equal to 2002
 get_resource_name(t_scenario_cut_scene_image_id)	1ada736debbc	equal to 2002

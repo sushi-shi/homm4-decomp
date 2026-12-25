@@ -497,7 +497,8 @@ int t_creature_bank::create_artifacts(int value)
 	int                  i;
 	bool                 changed;
 
-	memset(counts, 0, sizeof(counts));
+	for (i = 0; i < k_reward_artifact_type_count; i++)
+		counts[i] = 0;
 	// As many of each kind as the value allows, the dear ones first.
 	do
 	{
@@ -568,7 +569,10 @@ int t_creature_bank::create_artifacts(int value)
 		// its maximum, so nothing is given for the ones taken away.
 		for (i = k_reward_artifact_type_count - 1; i >= 0; i--)
 		{
-			if (k_reward_artifact_value[i] <= rest && traits.maximum[i] < counts[i])
+			// Chosen, not proven: a continue here or one in the first loop over the kinds.
+			if (k_reward_artifact_value[i] > rest)
+				continue;
+			if (traits.maximum[i] < counts[i])
 				break;
 		}
 		if (i < 0)
@@ -766,7 +770,7 @@ bool t_creature_bank::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_growth.size());
 	for (i = 0; i < m_growth.size(); i++)
 		::write(stream, &m_growth[i], sizeof(t_creature_pair));
-	put<unsigned int>(stream, m_value);
+	put<unsigned long>(stream, m_value);
 	put<unsigned char>(stream, m_visited.size());
 	if (m_visited.size() > 0)
 		::write(stream, m_visited.begin(), m_visited.size());
@@ -811,7 +815,7 @@ bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type c
 		m_growth.push_back(get<t_creature_pair>(stream));
 	if (version >= 2)
 	{
-		m_value = get<int>(stream);
+		m_value = get<unsigned long>(stream);
 		count = get<unsigned char>(stream);
 		m_visited.resize(count);
 		if (count > 0)

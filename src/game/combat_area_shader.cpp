@@ -52,11 +52,10 @@ static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned 
 // Lays a shade over the cells of the map: draws them into a mask, and makes a layer of the rows
 // of it that are not empty.
 //
-// Evidence: 94.7 %. The four edges are members of one rectangle: only then do the temporaries of
-// the left and the right edge end with their blocks, and the frame has the size and the places of
-// the original, in Complete and in the Chinese edition alike. One exchange of registers is left,
-// from the array of the data on: the original keeps no 0 in EBX through the loop over the rows, so
-// EBX holds row.left there and EDI the pointer of the data up to the return.
+// Evidence: the four edges are members of one rectangle: only then do the temporaries of the left
+// and the right edge end with their blocks. row_count itself counts down behind the loop, as in the
+// Mac version, and `rect` is set behind the two counters; with a variable of its own for the last
+// row, or `rect` in front of the counters, the registers differ from the array of the data on.
 VA(0x005e7ad0, 0xa5d)
 void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battlefield& battlefield)
 {
@@ -139,9 +138,9 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 
 	t_owned_array<t_bitmap_row>   rows(new t_bitmap_row[area.height()]);
 	t_shared_array<unsigned char> data(new unsigned char[size]);
-	t_screen_rect                 rect(area);
 	int                           row_count = 0;
 	int                           offset = 0;
+	t_screen_rect                 rect(area);
 
 	// Each row begins with its first pixel and ends with its last one. The empty rows above
 	// and below are not needed.
@@ -174,14 +173,13 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		row_count++;
 	}
 
-	int last = row_count - 1;
-
-	while (last >= 0 && rows[last].get_width() == 0)
+	row_count--;
+	while (row_count >= 0 && rows[row_count].get_width() == 0)
 	{
-		last--;
+		row_count--;
 		rect.bottom--;
 	}
-	if (last == -1)
+	if (row_count == -1)
 		return;
 
 	t_shared_array<unsigned char> alpha_mask;

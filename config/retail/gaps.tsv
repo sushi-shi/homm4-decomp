@@ -3,7 +3,5 @@
 # `read` is what the program says, `conclusion` what follows from the comparison with other versions.
 section	start	end	before	after	read	conclusion
 .data	0x649630	0x649634	the runtime's tables	abbreviate_number	a pointer to a variable of SmartHeap that nothing names, also in 2.2, not in 1.x	an object without code in front of all others, or the first file includes SmartHeap's header
-.data	0x673248	0x67324c	memory_buffer_counted	memory_window	a pointer to a function that returns 0, nothing names it, also in 2.2, not in 1.x	a variable of memory_manager.cpp, as old as its pool initializer
 .data	0x681d80	0x681d84	skill_set	sound	the same pointer to a variable of SmartHeap, not in 2.2	a file between the two in the alphabet, or one of them includes SmartHeap's header
-.bss	0x6be880	0x6bf880	memory_manager	memory_window	4,096 bytes that no code names, also in 2.2, not in 1.x	a variable of memory_manager.cpp, as old as its pool initializer
 .bss	0x6d255c	0x6d3098	windows_game	haw32m	2,876 bytes that no code names, also in 2.2, not in 1.x	the GameSpy library

@@ -1,3 +1,4 @@
+// How a file holds a point of the adventure map: row, column, level, and if it is on a bridge.
 #ifndef STREAMBUF_ADV_MAP_POINT_H
 #define STREAMBUF_ADV_MAP_POINT_H
 

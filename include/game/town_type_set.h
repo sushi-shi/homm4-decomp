@@ -1,3 +1,4 @@
+// A set of kinds of towns. A file has a version in front of it.
 #ifndef TOWN_TYPE_SET_H
 #define TOWN_TYPE_SET_H
 

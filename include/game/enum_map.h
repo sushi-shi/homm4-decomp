@@ -27,11 +27,7 @@ template <class t_enum>
 class t_enum_map : public t_enum_map_base
 {
 public:
-	t_enum_map(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, t_enum size, t_enum default_value)
-		: t_enum_map_base(begin, end, size)
-	{
-		m_default = default_value;
-	}
+	t_enum_map(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, t_enum size, t_enum default_value);
 
 	std::string operator[](t_enum value) const;
 	// The default if no value has that name. Case does not matter.
@@ -41,6 +37,13 @@ public:
 private:
 	t_enum m_default;
 };
+
+template <class t_enum>
+t_enum_map<t_enum>::t_enum_map(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, t_enum size, t_enum default_value)
+	: t_enum_map_base(begin, end, size)
+{
+	m_default = default_value;
+}
 
 template <class t_enum>
 t_enum t_enum_map<t_enum>::operator[](std::string name) const

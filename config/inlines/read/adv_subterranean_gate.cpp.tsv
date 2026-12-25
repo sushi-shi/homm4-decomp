@@ -7,7 +7,7 @@ t_adv_subterranean_gate::activate_trigger(t_army *, const t_adv_map_point &, t_d
 t_adv_subterranean_gate::calculate_pairs(t_adventure_map *)	0364d19672e9	equal to 2002
 t_adv_subterranean_gate::destroy()	ec8d3c004b5a	equal to 2002
 t_adv_subterranean_gate::get_version() const	e8bbd2f875d0	equal to 2002
-t_adv_subterranean_gate::on_adventure_map_destruction()	f4cd23bdf7cf	the call of the base class is Complete's
+t_adv_subterranean_gate::on_adventure_map_destruction()	f4cd23bdf7cf	the call of the base class is Complete's; compiled so: equal
 t_adv_subterranean_gate::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	7823f69ea262	equal to 2002
 t_adv_subterranean_gate::place(t_adventure_map &, const t_adv_map_point &)	05465a1f9e78	equal to 2002
 t_adv_subterranean_gate::read(std::streambuf &, const t_qualified_adv_object_type &, int)	11c1346b9ff6	equal to 2002

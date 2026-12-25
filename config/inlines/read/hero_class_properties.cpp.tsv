@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::t_class_properties::t_class_properties()	b4f911769096	unknown in 2002
--::t_class_properties::t_class_properties(const t_class_data &)	be796d1ae992	only two places of the frame differ
+-::t_class_properties::t_class_properties(const t_class_data &)	be796d1ae992	compiled with a longer t_external_string for the temporaries, as 2002 has it: equal
 -::t_hero_class_keyword_list::t_hero_class_keyword_list()	0b89ab87cb4a	read beside 2002, no difference
 -::t_skill_weight_table::get_weight(t_hero_class, t_skill_type) const	e205cb3749b7	read beside 2002, no difference
 -::t_skill_weight_table::t_skill_weight_table()	732164f77dd9	assert(row->size() > 1) behind the memset; as long as 2002

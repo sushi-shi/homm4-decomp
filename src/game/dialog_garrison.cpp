@@ -57,8 +57,9 @@ void t_dialog_garrison::init_dialog(t_army* army, t_ownable_garrisonable_adv_obj
 	m_bitmaps = k_garrison_bitmaps.get();
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
+	// Dead in retail (never read). The name is ours.
+	t_window* background = new t_bitmap_layer_window(layer, origin, this);
 
-	new t_bitmap_layer_window(layer, origin, this);
 	create_garrison_window();
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 

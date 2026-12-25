@@ -37,7 +37,7 @@ ai_combat_data_cache	t_area_effect_point::get_range_factor() const	open	2002 com
 ai_value	t_artifact_prop::t_income::get_bonus() const	replaced	the game passes the funds of the player to get_valued_funds in visit_income (Retail bug)
 army	t_hero::is_male() const	replaced	the text of 2002 that called it is gone in Complete
 army	t_hero::uses_spellcaster_model() const	replaced	the text of 2002 that called it is gone in Complete
-battlefield	t_combat_context::get_garrison() const	with the owner	h4-codecs2
+battlefield	t_combat_context::get_garrison() const	replaced	the constructor of 2002 asked for the garrison; Complete asks the army of the defender for the level of its castle
 battlefield_preset_map	t_bitmap_layer::get_alpha_depth() const	replaced	the text of 2002 that called it is gone in Complete
 battlefield_preset_map	t_bitmap_layer::get_alpha_mask() const	replaced	the text of 2002 that called it is gone in Complete
 battlefield_preset_map	t_bitmap_layer::get_row(int) const	replaced	the text of 2002 that called it is gone in Complete
@@ -74,12 +74,12 @@ adventure_path_finder	t_adventure_enemy_marker::get_army() const	replaced	the te
 army_dialog	t_creature_array_window::get_army() const	open	t_drag_drop_validate_data::window is probably t_creature_array_window const*, then this is the const getter of it. h4-menus has creature_array_window.h
 army_mover	t_adventure_ai::get_boat_cost() const	there already	-
 battlefield	t_basic_isometric_map<t_isometric_vertex_map_base, t_battlefield_cell_vertex>::get(t_level_map_point_2d const &)	there already	-
-battlefield	t_quad<t_battlefield_cell_vertex &>::t_quad<t_battlefield_cell_vertex &>(t_battlefield_cell_vertex &, t_battlefield_cell_vertex &, t_battlefield_cell_vertex &, t_battlefield_cell_vertex &)	with the owner	h4-codecs2
-battlefield	as(t_rational<int> const &)	with the owner	h4-codecs2
-battlefield	[thunk]: vcall{32, {flat}}	with the owner	h4-codecs2
+battlefield	t_quad<t_battlefield_cell_vertex &>::t_quad<t_battlefield_cell_vertex &>(t_battlefield_cell_vertex &, t_battlefield_cell_vertex &, t_battlefield_cell_vertex &, t_battlefield_cell_vertex &)	there already	both get_cell_vertex_quad
+battlefield	as(t_rational<int> const &)	put back	the last line of compute_label_position
+battlefield	[thunk]: vcall{32, {flat}}	there already	vcall{36}: the class has one virtual function more in Complete
 battlefield_preset_map	t_isometric_map_base_base::get_tile_height() const	replaced	the text of 2002 that called it is gone in Complete
 combat_ai	t_random_number_generator::operator()(double)	replaced	Complete asks the random numbers of the battlefield, with the numbers of the two creatures
-combat_creature	t_counted_const_ptr<t_combat_creature>::operator*() const	with the owner	h4-codecs2
+combat_creature	t_counted_const_ptr<t_combat_creature>::operator*() const	open	the variable or member of this type is not known
 combat_window	t_abstract_combat_object::get_battlefield_id() const	replaced	the id of the battlefield is gone in Complete
 dialog_caravan_creation	operator+(t_map_point_2d const &, t_adv_map_point const &)	there already	h4-spells
 external_string	list<t_external_string *>::_Acc::_Next(list<t_external_string *>::_Node *)	replaced	2002 kept all external strings in a list; in Complete the destructor does nothing with one

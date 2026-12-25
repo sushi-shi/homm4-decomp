@@ -207,3 +207,4 @@ bare block	src/game/army.cpp	{	set_owner takes the floating object back there, b
 bare block	src/game/abstract_adventure_map.cpp	{	init destroys each of its two row maps before it goes on: 2002 has the calls in the same order and no helper.
 bare block	src/game/town_window.cpp	{	The first dialog of the caravans is destroyed before the dialog that the player chose opens.
 bare block	src/game/campaign_file_header.cpp	{	The filter writes its rest into the buffer when it is destroyed, and that has to come before copy_buffer.
+bare block	src/game/adventure_map.cpp	{	The filters write their rest, and the list of waiting objects ends, before the next statement: 2002 has the destructors at the same places and no helper.

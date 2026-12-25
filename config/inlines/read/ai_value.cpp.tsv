@@ -13,4 +13,4 @@ ai_value_of_generic_mass_healing_spell(const t_hero *, t_spell, const t_creature
 ai_value_of_magic_skill_increase(t_town_type, const t_hero *, t_skill, const t_creature_array *)	a8060801237f	h4-mapevents	the main skills have another formula in 2002 (two calls more)
 ai_value_of_skill_increase(const t_hero *, t_skill, const t_creature_array *, bool)	aa5c46b1cad0	h4-mapevents	the case of offense and defense has one call more in 2002
 ai_value_of_tactics_increase(const t_hero *, t_skill_mastery, const t_creature_array *)	90e1d0301840	h4-mapevents	2002 takes the army's value first; the rest of its order is in
-t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	df0ee1019fd2	h4-mapevents	2002 counts in the last case and adds something behind the loop; Complete does neither
+t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	df0ee1019fd2	h4-mapevents	2002 counts in the last case and adds something behind the loop; Complete does neither. names6: with RTM the third copy of the set is a call; no change of this text or of our helpers suits both compilers, get_amount() in the last case is refuted by SP5

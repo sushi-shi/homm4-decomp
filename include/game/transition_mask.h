@@ -76,6 +76,14 @@ public:
 	{
 		return m_name;
 	}
+	// Dead in retail (never called).
+	//
+	// Evidence: its code is not in the game, but the compiler reads it. Without it insert() and
+	// erase() of the vector of sets, 0x008c54c0 and 0x008c57b0, are not those of the game: 97 and 81%.
+	void set_name(std::string const& name)
+	{
+		m_name = name;
+	}
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

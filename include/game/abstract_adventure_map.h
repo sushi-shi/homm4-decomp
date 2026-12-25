@@ -8,10 +8,8 @@
 #include <map>
 #include <string>
 
-#include "abstract_adventure_tile.h"
 #include "abstract_tile.h"
 #include "adv_map_point.h"
-#include "adventure_map_view_cell.h"
 #include "copy_on_write_ptr.h"
 #include "difficulty.h"
 #include "map_point_2d.h"
@@ -22,8 +20,10 @@
 #include "vector_set.h"
 
 class t_abstract_adv_object;
+class t_abstract_adventure_tile;
+class t_abstract_adventure_tile_vertex;
+class t_adventure_map_view_cell;
 class t_shroud_transition_map;
-struct t_level_map_point_2d;
 template <class t_type>
 class t_isometric_vertex_map;
 

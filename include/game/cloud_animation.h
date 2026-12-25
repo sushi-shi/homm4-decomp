@@ -8,7 +8,6 @@
 #include "cached_ptr.h"
 #include "counted_animation.h"
 #include "counted_idle_processor.h"
-#include "counted_ptr.h"
 #include "map_point_2d.h"
 
 class t_battlefield;

@@ -4,4 +4,4 @@ t_scenario_info_window::back_click(t_button *)	b59a9b1054ba	equal to 2002
 t_scenario_info_window::close_dialog()	959e5ef06716	Complete's own, not in 2002: of the frame's listener
 t_scenario_info_window::set_text(const char *, std::string, int, bool)	f7c87e29cf67	equal to 2002
 t_scenario_info_window::show_team_flags(t_adventure_map *)	fa56ebf2a8cf	equal to 2002
-t_scenario_info_window::t_scenario_info_window(t_adventure_frame *, t_adventure_map *)	70a3de89ebfa	2002 has it without the listener: all other calls and distances agree
+t_scenario_info_window::t_scenario_info_window(t_adventure_frame *, t_adventure_map *)	70a3de89ebfa	compiled with a window for the frame and without the listener base: equal

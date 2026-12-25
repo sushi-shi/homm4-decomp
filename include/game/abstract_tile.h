@@ -29,14 +29,6 @@ enum t_tile_visibility
 class t_terrain_transition
 {
 public:
-	unsigned get_id() const // of the mask in its set
-	{
-		return m_id;
-	}
-	unsigned get_mask_set() const
-	{
-		return m_mask_set;
-	}
 	t_terrain_type get_terrain() const
 	{
 		return static_cast<t_terrain_type>(m_terrain);
@@ -45,13 +37,13 @@ public:
 	{
 		return m_terrain_subtype;
 	}
-	void set_id(unsigned id)
+	unsigned get_id() const // of the mask in its set
 	{
-		m_id = id;
+		return m_id;
 	}
-	void set_mask_set(unsigned mask_set)
+	unsigned get_mask_set() const
 	{
-		m_mask_set = mask_set;
+		return m_mask_set;
 	}
 	void set_terrain(t_terrain_type terrain)
 	{
@@ -62,6 +54,14 @@ public:
 	{
 		assert(new_subtype >= 0 && new_subtype < 2);
 		m_terrain_subtype = new_subtype;
+	}
+	void set_id(unsigned id)
+	{
+		m_id = id;
+	}
+	void set_mask_set(unsigned mask_set)
+	{
+		m_mask_set = mask_set;
 	}
 
 private:
@@ -74,6 +74,11 @@ private:
 class t_road_transition
 {
 public:
+	// Without a road the mask cuts a piece out of the roads below.
+	t_road_type get_road_type() const
+	{
+		return static_cast<t_road_type>(m_road_type);
+	}
 	unsigned get_id() const
 	{
 		return m_id;
@@ -82,10 +87,10 @@ public:
 	{
 		return m_mask_set;
 	}
-	// Without a road the mask cuts a piece out of the roads below.
-	t_road_type get_road_type() const
+	void set_road_type(t_road_type road_type)
 	{
-		return static_cast<t_road_type>(m_road_type);
+		assert(road_type >= 0 && road_type < k_road_type_count);
+		m_road_type = road_type;
 	}
 	void set_id(unsigned id)
 	{
@@ -94,11 +99,6 @@ public:
 	void set_mask_set(unsigned mask_set)
 	{
 		m_mask_set = mask_set;
-	}
-	void set_road_type(t_road_type road_type)
-	{
-		assert(road_type >= 0 && road_type < k_road_type_count);
-		m_road_type = road_type;
 	}
 
 private:
@@ -117,22 +117,22 @@ public:
 	}
 
 	t_skill_mastery          get_anti_stealth(int team_num) const;
+	t_road_type get_road_type() const
+	{
+		return static_cast<t_road_type>(m_road_type);
+	}
 	t_road_transition const& get_road_transition(int transition_num) const
 	{
 		assert(transition_num >= 0 && transition_num < m_transition_info_ptr->road_vector.size());
 		return m_transition_info_ptr->road_vector[transition_num];
 	}
-	int get_road_transition_count() const
-	{
-		return m_transition_info_ptr->road_vector.size();
-	}
 	std::vector<t_road_transition> const& get_road_transition_vector() const
 	{
 		return m_transition_info_ptr->road_vector;
 	}
-	t_road_type get_road_type() const
+	int get_road_transition_count() const
 	{
-		return static_cast<t_road_type>(m_road_type);
+		return m_transition_info_ptr->road_vector.size();
 	}
 	t_rock_terrain_type get_rock_terrain_type() const
 	{
@@ -167,14 +167,14 @@ public:
 		assert(new_road_type >= 0 && new_road_type < k_road_type_count);
 		m_road_type = new_road_type;
 	}
-	void set_rock_terrain_transition(bool value)
-	{
-		m_has_rock_terrain_transition = value;
-	}
 	void set_rock_terrain_type(t_rock_terrain_type new_rock_terrain_type)
 	{
 		assert(new_rock_terrain_type >= 0 && new_rock_terrain_type < k_rock_terrain_type_count);
 		m_rock_terrain_type = new_rock_terrain_type;
+	}
+	void set_rock_terrain_transition(bool value)
+	{
+		m_has_rock_terrain_transition = value;
 	}
 	void set_terrain(t_terrain_type new_terrain)
 	{

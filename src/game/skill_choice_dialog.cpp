@@ -295,15 +295,18 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 	text = replace_keywords(text, m_hero);
 	m_level_window->set_right_click_text(text);
 
+	int font_height = 20;
 	int damage = get_artifact_damage(*m_hero, false);
-
 	int low = m_hero->get_damage_low(level) + damage;
 	int high = m_hero->get_damage_high(level) + damage;
 
 	text = format_string("%i-%i", low, high);
-	m_damage_window->set_font(get_font(20));
+	m_damage_window->set_font(get_font(font_height));
 	m_damage_window->set_text(text);
-	text = format_string("%i", m_hero->get_hit_points(level));
+
+	int hit_points = m_hero->get_hit_points(level);
+
+	text = format_string("%i", hit_points);
 	m_hit_points_window->set_text(text);
 	set_skill_icons(masteries);
 }

@@ -22,9 +22,10 @@ public:
 
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
-	virtual void do_action(t_hero* hero, t_counted_ptr<t_script_action_execution_context>& execution) const;
 
 private:
+	virtual void do_action(t_hero* hero, t_counted_ptr<t_script_action_execution_context>& execution) const;
+
 	t_skill m_skill;
 };
 
@@ -71,10 +72,11 @@ public:
 
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
+
+private:
 	virtual void make_adjustment(t_adventure_map* map, t_hero* hero,
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
 
-private:
 	t_skill_type m_skill_type;
 };
 

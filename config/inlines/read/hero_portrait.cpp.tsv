@@ -1,5 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+compare_names(const char *, const char *)	d9f595b47d6c	one call of _strcmpi; not in 2002
 find_hero_portrait(const std::string &)	50460630208d	equal to 2002
 get_dead_portrait(int)	d3a85544c255	equal to 2002
 get_hero_portrait(int, int)	6083ede16f0f	equal to 2002

@@ -16,7 +16,7 @@ t_combat_context_adv_object::read(std::streambuf &, t_adventure_map &, t_saved_c
 t_combat_context_adv_object::save_allowed() const	11664b9bcd20	read beside 2002, nothing lost
 t_combat_context_adv_object::t_combat_context_adv_object()	b4f911769096	read beside 2002, nothing lost
 t_combat_context_adv_object::t_combat_context_adv_object(t_army *, t_creature_array *, const t_adv_map_point &, t_town *, const t_ownable_garrisonable_adv_object *)	9af5628a889f	read beside 2002, nothing lost
-t_combat_context_adv_object::write(std::streambuf &) const	0c60196a4695	named id as in 2002; 2002 has a virtual function of m_army more in front of the second write (+75), Complete has none
+t_combat_context_adv_object::write(std::streambuf &) const	0c60196a4695	named id as in 2002; left: 75 bytes behind the first write_adventure_global_id, m_army-> (11) and a virtual function of it (3a, b more than get_adventure_object, so with an argument or a far slot) whose result goes into a local, and 6 bytes of frame for it; which function is not known, Complete has none
 t_saved_combat::get_context() const	f1a20885d096	read beside 2002, nothing lost
 t_saved_combat::get_terrain_map()	e74dc4695235	as in 2002, the member stands beyond 0x80 in Complete
 t_saved_combat::launch(t_adventure_map *, t_adventure_frame *)	bf31fac0b394	compiled without Complete's part (the local and remote sides, the listener, the timer, the holder): 32 of 37 calls equal; left: the five behind set_in_combat(false) at the end, f f 10 b 15, a virtual function of m_context last

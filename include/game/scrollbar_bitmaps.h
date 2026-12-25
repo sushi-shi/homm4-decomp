@@ -14,6 +14,10 @@ public:
 	{
 		return m_background;
 	}
+	t_bitmap_layer const* get_thumb() const
+	{
+		return m_thumb;
+	}
 	t_bitmap_layer const* get_down_pressed() const
 	{
 		return m_down_pressed;
@@ -22,17 +26,13 @@ public:
 	{
 		return m_down_released;
 	}
-	t_bitmap_layer const* get_thumb() const
+	t_bitmap_layer const* get_up_released() const
 	{
-		return m_thumb;
+		return m_up_released;
 	}
 	t_bitmap_layer const* get_up_pressed() const
 	{
 		return m_up_pressed;
-	}
-	t_bitmap_layer const* get_up_released() const
-	{
-		return m_up_released;
 	}
 
 protected:

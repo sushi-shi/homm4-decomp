@@ -189,9 +189,9 @@ inline t_window_list::const_reverse_iterator t_window::get_children_rend() const
 	return m_children.rend();
 }
 
-inline t_screen_rect t_window::get_client_rect() const
+inline t_window* t_window::get_parent() const
 {
-	return t_screen_rect(0, 0, m_screen_rect.width(), m_screen_rect.height());
+	return m_parent;
 }
 
 inline int t_window::get_height() const
@@ -204,9 +204,9 @@ inline std::string t_window::get_help_balloon_text() const
 	return m_help_balloon_text;
 }
 
-inline t_window* t_window::get_parent() const
+inline t_screen_rect t_window::get_client_rect() const
 {
-	return m_parent;
+	return t_screen_rect(0, 0, m_screen_rect.width(), m_screen_rect.height());
 }
 
 inline std::string t_window::get_right_click_text() const

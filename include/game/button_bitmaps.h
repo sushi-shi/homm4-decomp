@@ -10,13 +10,13 @@ class t_button_bitmaps : public t_bitmap_group
 public:
 	t_button_bitmaps(t_bitmap_group_24 const& group);
 
-	t_bitmap_layer const* get_disabled_bitmap() const
+	t_bitmap_layer const* get_up_bitmap() const
 	{
-		return m_disabled_bitmap;
+		return m_up_bitmap;
 	}
-	t_screen_rect const& get_disabled_rect() const
+	t_screen_rect const& get_up_rect() const
 	{
-		return m_disabled_rect;
+		return m_up_rect;
 	}
 	t_bitmap_layer const* get_down_bitmap() const
 	{
@@ -25,6 +25,14 @@ public:
 	t_screen_rect const& get_down_rect() const
 	{
 		return m_down_rect;
+	}
+	t_bitmap_layer const* get_disabled_bitmap() const
+	{
+		return m_disabled_bitmap;
+	}
+	t_screen_rect const& get_disabled_rect() const
+	{
+		return m_disabled_rect;
 	}
 	t_bitmap_layer const* get_highlighted_bitmap() const
 	{
@@ -41,14 +49,6 @@ public:
 	t_screen_rect const& get_highlighted_pressed_rect() const
 	{
 		return m_highlighted_pressed_rect;
-	}
-	t_bitmap_layer const* get_up_bitmap() const
-	{
-		return m_up_bitmap;
-	}
-	t_screen_rect const& get_up_rect() const
-	{
-		return m_up_rect;
 	}
 
 protected:

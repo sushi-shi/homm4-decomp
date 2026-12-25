@@ -21,7 +21,7 @@ t_kingdom_overview_window::create_army_frame(t_army *, int)	f95896e5851a	Complet
 t_kingdom_overview_window::create_army_leader_frame(t_window *, t_army *)	f9fcf83b8fa4	as 2002 but for 3 bytes at one get_rect: the place of one local
 t_kingdom_overview_window::create_army_list_screen()	8946e323efbb	2002 has one of the two values fewer (d bytes): m_selected_army = 0, for army_leader_clicked does not set it either; Complete needs it in on_armies_changed
 t_kingdom_overview_window::create_hero_frame(t_hero *, t_level_map_point_2d, int)	4303fedf76f2	size and calls as in 2002
-t_kingdom_overview_window::create_hero_list_screen()	53a16ece2ec5	every distance of 2002 with m_armies.push_back(army) in front of m_hero_armies.push_back(&creatures), and without m_first_visible_hero = 0 and m_selected_hero = 0 (20): Complete dropped the vector of armies and hands over the army
+t_kingdom_overview_window::create_hero_list_screen()	53a16ece2ec5	compiled with the vector of armies, m_armies.push_back(army) and m_hero_armies.push_back(&creatures), without the two assignments of 0 at the start: equal
 t_kingdom_overview_window::create_skill_frames()	b2c42f269815	size and calls as in 2002
 t_kingdom_overview_window::create_town_frame(t_town *)	5e1c2107e3a3	Complete's: the frame as a parameter of t_creature_array_window (d) and set_allow_drags(can_act()) (1a); the rest is 3 bytes for a use of a local, by its place in the frame
 t_kingdom_overview_window::create_town_list_screen()	ca2cd160f1ad	Complete's: m_first_visible_town = 0 (d)

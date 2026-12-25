@@ -67,12 +67,13 @@ void t_script_give_spell::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_scri
 VA(0x0082c010, 0x110)
 void t_script_give_spell::do_action(t_hero* hero, t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (hero == 0)
-		return;
-	if (hero->in_spellbook(get_spell()))
-		return;
+	if (hero != 0)
+	{
+		if (hero->in_spellbook(get_spell()))
+			return;
 
-	bool learned = hero->learn_spell(get_spell());
+		bool learned = hero->learn_spell(get_spell());
 
-	execution = new t_give_spell_execution_context(learned);
+		execution = new t_give_spell_execution_context(learned);
+	}
 }

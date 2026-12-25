@@ -119,6 +119,11 @@ Braces round single statements were no habit of the team that our text has lost.
 exact functions would lose a call or a copy, with them only round the arms of an `if` with `else` 7 of 221, among them the reading
 functions `t_hero::read`, `t_hero::write`, `t_creature_array::read_version` and that of the map header.
 
+For a loop whose body is one statement the traces of 563 units say more. When that statement is an `if` or another loop, nine
+exact functions need the braces and two cannot have them. When it is a simple one, none needs them and nine cannot have them,
+among them `t_battlefield::initialize` 0x00561150 (95.90 with them, compiled with both compilers). A closing `return;` was no
+habit either: of 210 exact functions that return nothing and take an object with a destructor by value, 50 would have other calls.
+
 `++i`, `i++` and `i += 1` cost the same, and so do two variables in one declaration or in two, and a value in the
 declaration or in a statement behind it. The declaration of a class does not count either: `struct` or `class`, who may use a
 member, a copy constructor of its own, members that stand in a base class, in a structure or in a union, `mutable`, a `const` member function, `throw()`; nor

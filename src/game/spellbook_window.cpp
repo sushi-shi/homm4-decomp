@@ -175,7 +175,7 @@ t_spellbook_window::t_spellbook_window(t_abstract_creature const* creature, t_wi
 	t_screen_rect rect;
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
-	m_frames = k_spell_frames.get();
+	m_frames = k_frame_bitmaps.get();
 	m_bitmaps = k_bitmaps.get();
 	m_type_icons = k_type_icons.get();
 	m_creature = creature;
@@ -1098,7 +1098,7 @@ t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point point, t_abs
 	m_spellbook = spellbook;
 	m_bitmaps = k_bitmaps.get();
 	m_creature = creature;
-	m_frames = k_spell_frames.get();
+	m_frames = k_frame_bitmaps.get();
 	m_name_background = name_background;
 	m_name = name;
 

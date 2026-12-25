@@ -58,6 +58,7 @@ static bool find_panic_destination(t_battlefield& battlefield, t_combat_creature
                                    t_map_point_2d& destination)
 {
 	t_map_point_2d              point;
+	t_map_point_2d              best_point; // Dead in retail (never used): the build of 2002 has it
 	std::vector<t_map_point_2d> points;
 	int                         best_cost;
 

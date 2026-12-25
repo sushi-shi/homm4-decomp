@@ -1029,6 +1029,8 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 	int                  weights[k_basic_terrain_count];
 	int                  other_weights[k_basic_terrain_count];
 	int                  radius;
+	t_direction          direction;
+	int                  i;
 
 	get_terrain_weights(map, weights, location, t_map_point_2d(0, 0));
 	for (radius = 0; radius <= 1 && points.empty(); radius++)
@@ -1037,15 +1039,10 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 		{
 			for (offset.column = -radius; offset.column <= radius; offset.column++)
 			{
-				int direction;
-
 				point = location + offset;
-				// 2002 calls enum_incr here; Complete's code has the plain form.
-				for (direction = 0; direction < k_direction_count; direction++)
+				for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 				{
-					int i;
-
-					direction_offset = get_direction_offset(t_direction(direction)) * 8;
+					direction_offset = get_direction_offset(direction) * 8;
 					get_terrain_weights(map, other_weights, point, direction_offset);
 					for (i = k_terrain_grass; i < k_basic_terrain_count; i++)
 					{
@@ -1053,7 +1050,7 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 							break;
 					}
 					if (i < k_basic_terrain_count)
-						points.push_back(get_direction_offset(t_direction(direction)) * 25 + offset * 80);
+						points.push_back(get_direction_offset(direction) * 25 + offset * 80);
 				}
 			}
 		}
@@ -1061,10 +1058,10 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 	if (points.empty())
 		return t_map_point_2d(0, 0);
 
-	unsigned int                  i = random(points.size(), 0, 0, 0x25);
+	unsigned int                  index = random(points.size(), 0, 0, 0x25);
 	t_map_point_2d_list::iterator it = points.begin();
 
-	while (i-- != 0)
+	while (index-- != 0)
 		++it;
 	return *it;
 }
@@ -2601,15 +2598,13 @@ void t_combat_window::on_close()
 		m_is_message_processor = false;
 	}
 
-	t_adventure_frame* frame = m_context->get_adventure_frame();
+	t_adventure_frame*      frame = m_context->get_adventure_frame();
+	t_adventure_map_window* window = 0;
 
 	if (frame != 0)
-	{
-		t_adventure_map_window* window = frame->get_map_window();
-
-		if (window != 0)
-			window->enable_animation(show_adventure_animations());
-	}
+		window = frame->get_map_window();
+	if (window != 0)
+		window->enable_animation(show_adventure_animations());
 	if (g_cheats_window != 0 && g_cheats_window->is_open())
 		g_cheats_window->close(true);
 	g_cheats_window = 0;

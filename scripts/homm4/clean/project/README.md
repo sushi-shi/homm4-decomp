@@ -17,7 +17,7 @@ This branch is generated. To change something, see
 | --- | --- |
 | [src/game](src/game) | The game: adventure map, towns, combat, computer players, campaigns, network play |
 | [include/game](include/game) | Its headers |
-| [src/libraries](src/libraries) | Two small files for what the original took from libraries that are not free |
+| [src/libraries](src/libraries) | Small files for what the original took from libraries that are not free |
 | [vendor](vendor) | zlib and the headers of Bink and Miles |
 
 - [Errors in the original game](docs/bugs.md)

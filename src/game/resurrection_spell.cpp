@@ -407,7 +407,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 			{
 				target->set_alpha(m_battlefield, 0);
 				creature->set_current_direction(target->get_current_direction());
-				creature->set_alpha(m_battlefield, 15);
+				creature->set_alpha(m_battlefield, k_opaque_alpha);
 			}
 			target->set_normal_alpha(0);
 		}
@@ -419,7 +419,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 	target->remove_bodies(bodies);
 	creature->resurrect(hits, true);
 	play_sound();
-	if (creature->get_alpha() < 15)
+	if (creature->get_alpha() < k_opaque_alpha)
 		creature->fade_in(message);
 	battlefield.set_spell(0);
 }

@@ -157,7 +157,8 @@ static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& 
 
 // Open: the original stops copying two calls earlier, at find("to_town_released"). One inline call of 41 to 50 tuples more
 // somewhere in front of it, with 4 to 10 in the function itself, gives the calls of this build and of the Chinese one. It
-// leaves no code and is not in 1.x, so it cannot be named. US 2.2 has the same code as Complete.
+// leaves no code and is not in 1.x, so it cannot be named. US 2.2 has the same code as Complete. An unread t_pixel_24 gives
+// the bytes of this build alone, `t_bitmap_layer const* layer` those of the Chinese one alone.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {

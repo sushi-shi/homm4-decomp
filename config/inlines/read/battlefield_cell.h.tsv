@@ -1,18 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_battlefield_cell::get_objects() const	dd3d1fea408f	names5	equal to 2002
-t_battlefield_cell::get_terrain_type() const	7097e49b3816	names5	equal to 2002
-t_battlefield_cell::get_threat_list() const	ac0aa9d653dd	names5	equal to 2002
-t_battlefield_cell::has_brush() const	211af00966db	names5	equal to 2002
+t_battlefield_cell::get_objects() const	dd3d1fea408f	h4-combatwin	read beside 2002, no difference
+t_battlefield_cell::get_terrain_type() const	7097e49b3816	h4-combatwin	read beside 2002, no difference
+t_battlefield_cell::get_threat_list() const	ac0aa9d653dd	h4-combatwin	read beside 2002, no difference
+t_battlefield_cell::has_brush() const	211af00966db	h4-combatwin	read beside 2002, no difference
 t_battlefield_cell::has_gate() const	60fde3510a5f	tidy0	m_has_gate came with Complete
 t_battlefield_cell::has_no_grid() const	91faaea886dd	tidy0	a plain accessor
-t_battlefield_cell::is_forbidden() const	8379889c5a06	names5	equal to 2002
-t_battlefield_cell::is_obscured() const	3ab3dbe10855	names5	equal to 2002
-t_battlefield_cell::is_obstacle_allowed() const	169cc2999410	names5	equal to 2002
-t_battlefield_cell::is_quicksand() const	5a88ab15c3e1	names5	equal to 2002
-t_battlefield_cell::set_forbidden(bool)	608490ff7c29	names5	equal to 2002
-t_battlefield_cell::set_gate(bool)	2f4cd71ece99	names5	equal to 2002
+t_battlefield_cell::is_forbidden() const	8379889c5a06	h4-combatwin	read beside 2002, no difference
+t_battlefield_cell::is_obscured() const	3ab3dbe10855	h4-combatwin	read beside 2002, no difference
+t_battlefield_cell::is_obstacle_allowed() const	169cc2999410	h4-combatwin	read beside 2002, no difference
+t_battlefield_cell::is_quicksand() const	5a88ab15c3e1	h4-combatwin	read beside 2002, no difference
+t_battlefield_cell::set_forbidden(bool)	608490ff7c29	h4-combatwin	read beside 2002, no difference
+t_battlefield_cell::set_gate(bool)	2f4cd71ece99	h4-combatwin	read beside 2002, no difference
 t_battlefield_cell::set_no_grid(bool)	cc96a1d999bc	tidy0	a plain accessor
-t_battlefield_cell::set_obstacle_allowed(bool)	197c1c2a4d65	names5	equal to 2002
-t_battlefield_cell::set_quicksand(bool)	ff7ebbc7c3ce	names5	equal to 2002
-t_battlefield_cell_vertex::get_height() const	a99565f74cd2	names5	equal to 2002
+t_battlefield_cell::set_obstacle_allowed(bool)	197c1c2a4d65	h4-combatwin	read beside 2002, no difference
+t_battlefield_cell::set_quicksand(bool)	ff7ebbc7c3ce	h4-combatwin	read beside 2002, no difference
+t_battlefield_cell_vertex::get_height() const	a99565f74cd2	h4-combatwin	read beside 2002, no difference

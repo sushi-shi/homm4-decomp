@@ -35,8 +35,8 @@ t_adventure_ai::log_path(int)	70b4a493ab67	h4-mapevents	index as in 2002
 t_adventure_ai::mark_army_on_danger_map(t_creature_array *, bool)	c33aea1fc16a	h4-mapevents	only places in the frame
 t_adventure_ai::move_current_army()	9e077208fcff	h4-mapevents	2002 has an assert at the start
 t_adventure_ai::process_garrisoned_army()	bc26a799dea6	h4-mapevents	supplement_army found: the bare block was its body
-t_adventure_ai::process_guarding_army(t_army &)	b8fdbfda1cd2	h4-mapevents	2002 has two calls more in each branch and stores a flag
-t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town>)	79586719b26e	h4-mapevents	2002 has no discount
+t_adventure_ai::process_guarding_army(t_army &)	775e0194791a	h4-mapevents	both branches have the calls and distances of 2002, assert(false) where no way is found; one destructor more there at the end of the second; before: 2002 has two calls more in each branch and stores a flag
+t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town>)	660e1c9320ec	h4-mapevents	2002 has no discount
 t_adventure_ai::select_wandering_destination(t_army &, int, int, bool, bool, int &)	26265162767a	h4-mapevents	2002 and the Chinese edition call get_direction_offset(); the rest is only places in the frame and a test of 1.x
 t_adventure_ai::t_adventure_ai(t_adventure_map &)	774b3e2409d9	h4-mapevents	m_mover(0) as in 2002
 t_adventure_ai::visit_town(t_town &, t_creature_array &)	cde3d9569a7f	h4-mapevents	2002 ends after reinforce_army without supplement_army
@@ -47,7 +47,7 @@ t_ai_army_builder::shuffle_armies()	bc724f6de9ef	h4-mapevents	2002 does not call
 t_ai_progress_bar::t_ai_progress_bar(t_window *, const char *, const char *)	5a1c9e5b165d	h4-mapevents	point as in 2002
 t_creature_purchaser::apply_charges(t_town &)	eb878a45d484	h4-mapevents	*iter++ as in 2002
 t_creature_purchaser::calculate_dwelling_purchase_options(const t_adv_dwelling &)	bedb3b55c615	h4-mapevents	2002 has no discount
-t_creature_purchaser::calculate_tavern_options(const t_town &)	d45ccbfa547a	h4-mapevents	random(0, 1) and the named index as in 2002
+t_creature_purchaser::calculate_tavern_options(const t_town &)	8f102384d1ef	h4-mapevents	random(0, 1) and the named index as in 2002
 t_creature_purchaser::calculate_town_purchase_options(const t_town &)	d7d188b4db6a	h4-mapevents	2002 has no discount
 t_creature_purchaser::execute_best_purchase(t_production_option *, int, int, int)	9a7a49efeef6	h4-mapevents	5 bytes more at the start of 2002, not found
 t_creature_purchaser::go_shopping(t_adv_dwelling &, t_creature_array &)	22869a0d41df	h4-mapevents	endless loop as in 2002 (2 bytes left); 2002 does not tell the armies

@@ -16,9 +16,7 @@ extern t_external_string const k_text_communications_failure;
 class t_network_message_processor
 {
 public:
-	virtual void message_processed() // for the one that took the message, after the manager is ready for the next
-	{
-	}
+	virtual void message_processed(); // for the one that took the message, after the manager is ready for the next
 	virtual bool process_message(t_counted_ptr<t_network_message> message) = 0; // true when nobody else has to see it
 };
 

@@ -15,6 +15,7 @@
 #include "hero_portrait.h"
 #include "interface_help.h"
 #include "material_names.h"
+#include "portrait_size.h"
 #include "random.h"
 #include "scrollbar.h"
 #include "skill_icon.h"
@@ -177,7 +178,7 @@ void t_hire_hero_dialog::create_class_buttons()
 		else
 			data.heroes.swap(women);
 		data.selected = random(data.heroes.size());
-		data.portrait = get_hero_portrait(data.heroes[data.selected].portrait_id, 52);
+		data.portrait = get_hero_portrait(data.heroes[data.selected].portrait_id, k_small_portrait_size);
 		rect = m_bitmaps->find(get_keyword(hero_class) + "_portrait")->get_rect();
 
 		t_button* button = new t_button(rect.top_left(), this);
@@ -255,8 +256,8 @@ void t_hire_hero_dialog::change_portrait()
 	t_cached_ptr<t_bitmap_layer> small_portrait;
 	t_cached_ptr<t_bitmap_layer> large_portrait;
 
-	small_portrait = get_hero_portrait(m_hero.portrait_id, 52);
-	large_portrait = get_hero_portrait(m_hero.portrait_id, 82);
+	small_portrait = get_hero_portrait(m_hero.portrait_id, k_small_portrait_size);
+	large_portrait = get_hero_portrait(m_hero.portrait_id, k_large_portrait_size);
 	data.window->set_bitmap(small_portrait, false);
 	m_portrait->set_bitmap(large_portrait, false);
 	data.portrait = small_portrait;

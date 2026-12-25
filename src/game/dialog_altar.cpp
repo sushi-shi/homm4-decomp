@@ -38,8 +38,8 @@ t_dialog_altar::t_dialog_altar(t_adventure_frame* frame)
 }
 
 VA(0x0066cf80, 0x12f7)
-void t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* player, t_skill_type skill,
-                                 t_stationary_adventure_object* altar)
+t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* player, t_skill_type skill,
+                            t_stationary_adventure_object* altar)
 {
 	t_screen_point        origin(0, 0);
 	t_screen_point        position(0, 0);

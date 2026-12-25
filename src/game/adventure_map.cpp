@@ -219,9 +219,8 @@ namespace
 			assert(map.is_valid(*i));
 
 			t_adventure_tile const& tile = map.get_adv_tile(t_level_map_point_2d(*i, level));
-			t_tile_visibility       old_visibility = tile.get_visibility(team);
 
-			if (i->get_visibility() != old_visibility)
+			if (i->get_visibility() != tile.get_visibility(team))
 				result.insert(*i);
 		}
 		return result;
@@ -2160,7 +2159,9 @@ bool t_adventure_map::read_replay_events(std::streambuf& stream, int version)
 
 	for (int i = 0; i < count; i++)
 	{
-		switch (get<int>(stream))
+		int type = get<int>(stream);
+
+		switch (type)
 		{
 		case k_adventure_event_mover:
 			event = new t_adventure_event_mover;
@@ -2538,7 +2539,8 @@ void t_adventure_map::unstamp_object(int object_id)
 	}
 }
 
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004d7300, 0x278)
 t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& point, t_direction direction,
                                                         t_creature_array const* army) const
@@ -2660,7 +2662,8 @@ bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point
 	return false;
 }
 
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004d79d0, 0x1fb)
 bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direction) const
 {
@@ -2684,7 +2687,8 @@ bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direc
 	return m_tiles.get(new_point).is_edge_blocked(direction == k_direction_southwest, new_point.on_bridge);
 }
 
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004d7bd0, 0x218)
 bool t_adventure_map::is_ramp_open(t_adv_map_point const& point, t_direction direction) const
 {
@@ -2748,7 +2752,6 @@ static void clear_danger(t_adventure_map& map)
 }
 
 // Marks the cells from which the army can attack in its next turn.
-// Evidence: in 2002 one pointer to a tile serves both places; Complete leaves the caller more room.
 static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_path_finder& finder)
 {
 	int                        movement = army.get_max_movement();
@@ -2762,17 +2765,19 @@ static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_pat
 
 	point = army.get_position();
 
-	map.get_adv_tile(point).set_dangerous(point.on_bridge, true);
+	t_adventure_tile* tile = &map.get_adv_tile(point);
+
+	tile->set_dangerous(point.on_bridge, true);
 	for (; i != end; ++i)
 	{
 		point = *i;
 
-		t_adventure_tile& tile = map.get_adv_tile(point);
-
-		tile.set_dangerous(point.on_bridge, true);
+		tile = &map.get_adv_tile(point);
+		tile->set_dangerous(point.on_bridge, true);
 	}
 }
 
+// Evidence: 2002 has i++ in the loop. Complete copies more of the destructor of the path finder than i++ leaves room for.
 VA(0x004d7e90, 0x3b7)
 void t_adventure_map::mark_danger()
 {
@@ -2798,7 +2803,7 @@ void t_adventure_map::mark_danger()
 	t_adventure_path_finder                     finder(*this);
 
 	finder.set_path_type(k_path_search_shown_danger);
-	for (i = m_armies.begin(); i != end; i++)
+	for (i = m_armies.begin(); i != end; ++i)
 	{
 		t_army& army = **i;
 
@@ -4405,7 +4410,7 @@ void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 	{
 		t_counted_ptr<t_global_timed_event>& event = m_timed_events[i];
 
-		if (event->is_active_on_day(m_day) && event->ownership_test(&get_current_player()))
+		if (event->is_active_on_day(get_day()) && event->ownership_test(&get_current_player()))
 		{
 			event->execute_effects(get_current_player(), frame);
 			frame->update();
@@ -4582,7 +4587,8 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 // A boat needs land beside it, and a way from there over the water.
 // Retail bug: for a cell beside the edge of the map the tile is read all the same.
 //
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004de5e0, 0x314)
 bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const
 {
@@ -5651,7 +5657,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 VA(0x004e2690, 0x117)
 bool t_adventure_map::use_replay_shroud()
 {
-	t_player&        player = *m_players[m_current_player];
+	t_player&        player = get_current_player();
 	t_memory_buffer& terrain = player.get_replay_terrain_buffer();
 	t_memory_buffer& shroud = player.get_replay_shroud_buffer();
 
@@ -6099,12 +6105,13 @@ void t_adventure_map::stop_event_record()
 // Evidence: the debug map has the name; the only caller has it inline, so the linker dropped its own copy.
 void t_adventure_map::rollback_replay_events(int player_number)
 {
-	int                                                               count = m_events.size();
 	std::list<t_counted_ptr<t_adventure_event_base> >::const_iterator event = m_events.end();
+	int                                                               count = m_events.size();
 
-	for (; count > 0; count--)
+	while (count > 0)
 	{
 		event--;
+		count--;
 		(*event)->undo_event(this, m_event_header);
 	}
 }

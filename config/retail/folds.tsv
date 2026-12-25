@@ -2499,6 +2499,7 @@ rva	name	reason
 0x236da0	?insert@?$vector@Ut_timed_bonus@@V?$allocator@Ut_timed_bonus@@@std@@@std@@QAEPAUt_timed_bonus@@PAU3@ABU3@@Z	equal bodies and references; the copy that was kept stands in combat_window
 0x2370b0	?_Buynode@?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in combat_window
 0x237450	?_Ufill@?$vector@Ut_timed_bonus@@V?$allocator@Ut_timed_bonus@@@std@@@std@@IAEXPAUt_timed_bonus@@IABU3@@Z	equal bodies and references; the copy that was kept stands in combat_window
+0x2376a0	??Rt_combat_random_number_generator@@QAEJJHHH@Z	equal bodies and references; the copy that was kept stands in combat_window
 0x237800	?fill@std@@YAXPAV?$t_cached_ptr@Vt_compound_object_model@@@@0ABV2@@Z	equal bodies and references; the copy that was kept stands in combat_window
 0x237920	?_Construct@std@@YAXPAUt_timed_bonus@@ABU2@@Z	equal bodies and references; the copy that was kept stands in combat_window
 0x23c3a0	?_Lower_bound@std@@YAPBQAVt_creature_stack@@PBQAV2@0ABQAV2@U?$less@PAVt_creature_stack@@@1@PAH@Z	equal bodies and references; the copy that was kept stands in convert_16_bit

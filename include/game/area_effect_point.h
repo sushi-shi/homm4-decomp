@@ -24,7 +24,10 @@ enum t_area_effect_shape
 	k_num_area_effect_shapes
 };
 
-// In 2002 it was also a t_uncopyable; two functions of Complete (0x0050d100, 0x005dff50) have no room for that constructor.
+// Not yet right: in the original it is also a t_uncopyable, privately.
+//
+// Evidence: the type information (0x009A5550) has both bases. With the second one our constructor costs the inliner 129; 0x0050D100 and
+// 0x005DFF50 expand everything only when it costs 119 or less. So another part of it is dearer than in the original.
 class t_area_effect_point : public t_counted_object
 {
 public:

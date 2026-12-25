@@ -128,7 +128,7 @@ namespace
 	}
 
 	// The texture of the darkness. It is kept in the format of the screen.
-	class t_shroud_bitmap : public t_memory_bitmap<unsigned short>, public t_pixel_mask_viewer
+	class t_shroud_bitmap : public t_memory_bitmap<unsigned short>, private t_pixel_mask_viewer
 	{
 	public:
 		t_shroud_bitmap();
@@ -1513,7 +1513,7 @@ namespace
 	}
 }
 
-class t_map_renderer::t_impl : public t_idle_processor
+class t_map_renderer::t_impl : private t_idle_processor
 {
 public:
 	// Shows the map to the functions that draw the ground.

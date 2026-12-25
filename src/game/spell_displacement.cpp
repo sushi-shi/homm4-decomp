@@ -67,9 +67,6 @@ static t_bitmap_group_cache const k_arrow_cursors[16] = {
 	t_bitmap_group_cache("cursor.combat.arrow.north_northeast"),
 };
 
-DATA(0x009948d8)
-static double const k_pi = 3.14159265358979323846;
-
 VA(0x0085fb40, 0x175)
 t_spell_displacement::t_spell_displacement(t_battlefield& battlefield, t_spell spell)
 	: t_combat_spell_single_target(battlefield, spell)

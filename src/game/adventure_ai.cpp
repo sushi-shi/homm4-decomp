@@ -65,8 +65,6 @@
 namespace
 {
 
-double const k_pi = 3.14159265358979323846;
-
 float const k_forbidden_value = -500000.0f; // is not used any more
 float const k_value_scale = 100.0f;         // the value of a place is that for each part of a day's move
 float const k_first_unexplored_value = 10000.0f; // of the cells that the player has not seen, for the first army that goes there

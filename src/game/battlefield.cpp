@@ -3497,8 +3497,6 @@ void t_battlefield::select_next_creature()
 	} while (!set_acting(creature));
 }
 
-static double const k_pi = 3.141592653589793;
-
 VA(0x0056f600, 0x1e3)
 bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const
 {

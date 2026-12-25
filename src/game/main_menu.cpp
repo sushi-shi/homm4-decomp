@@ -141,7 +141,7 @@ static t_bitmap_raw_cache const k_background_1280("menu.main.1280");
 namespace
 {
 // Finds the name of a map or campaign that the player has chosen. A campaign of the game itself has none.
-class t_campaign_file_name_getter : public t_campaign_file_ref_accessor
+class t_campaign_file_name_getter : private t_campaign_file_ref_accessor
 {
 public:
 	std::string operator()(t_campaign_file_ref const& file);

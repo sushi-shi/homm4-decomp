@@ -206,7 +206,7 @@ bool read_old_timed_event(std::streambuf& stream, int script_version, t_ownable_
 namespace
 {
 // Waits until a player at another computer has chosen a skill.
-class t_level_up_listener : public t_network_message_processor
+class t_level_up_listener : private t_network_message_processor
 {
 public:
 	t_level_up_listener(t_window* parent, t_adventure_frame* frame, unsigned long player_id);

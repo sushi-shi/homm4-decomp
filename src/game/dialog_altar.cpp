@@ -188,7 +188,8 @@ void t_dialog_altar::close_click(t_button* button)
 			index++;
 			continue;
 		}
-		skills.erase(skills.begin() + index);
+		else
+			skills.erase(skills.begin() + index);
 	}
 	if (skills.empty())
 		skills = all_skills;

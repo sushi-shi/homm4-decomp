@@ -331,7 +331,7 @@ public:
 	void                                add_prompt(t_combat_creature& creature, std::string const& text);
 	void                                animation_ended(t_counted_animation* animation);
 	void                                animation_started(t_counted_animation* animation);
-	void                                begin_action(bool);
+	void                                begin_action(bool ends_sanctuary);
 	// The creature goes along the path. The handler is called when it has arrived.
 	bool                                begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d destination,
 	                                               t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message);
@@ -351,12 +351,14 @@ public:
 	                                                                        t_map_point_2d const& position) const;
 	t_combat_creature*                  find_summoned_creature(t_spell spell, t_creature_type type, bool defender);
 	t_mouse_window*                     get_blocked_cursor() const;
-	t_combat_creature_list              get_creatures_with_casualties(t_screen_point const& point, bool, bool) const;
+	t_combat_creature_list              get_creatures_with_casualties(t_screen_point const& point, bool attackers, bool defenders) const;
 	t_combat_creature_list              get_resurrection_targets(t_screen_point const& point, bool defender, t_spell spell) const;
 	bool                                object_hit_test(t_abstract_combat_object const& object, unsigned long time,
 	                                                    t_screen_point const& point) const;
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
 	t_mouse_window*                     get_spell_cursor() const;
+	t_mouse_window*                     get_tower_move_cursor() const;
+	void                                set_passability(t_battlefield_preset_map_in_game const* map);
 	t_cached_ptr<t_animation>           get_spell_cursor_animation() const
 	{
 		return m_spell_cursor_animation;

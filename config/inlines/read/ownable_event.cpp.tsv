@@ -1,0 +1,22 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::to_built_in_event_special_base_map_format_version(int)	44f218f2509f	names1	equal to 2002
+-::to_built_in_event_standard_base_map_format_version(int)	44f218f2509f	names1	equal to 2002
+-::to_continuous_event_special_base_map_format_version(int)	44f218f2509f	names1	equal to 2002
+-::to_continuous_event_standard_base_map_format_version(int)	44f218f2509f	names1	equal to 2002
+-::to_timed_event_special_base_map_format_version(int)	44f218f2509f	names1	equal to 2002
+-::to_timed_event_standard_base_map_format_version(int)	44f218f2509f	names1	equal to 2002
+-::to_triggerable_event_special_base_map_format_version(int)	44f218f2509f	names1	equal to 2002
+-::to_triggerable_event_standard_base_map_format_version(int)	44f218f2509f	names1	equal to 2002
+t_ownable_built_in_event::read_from_map(std::streambuf &)	202b56565f60	names1	equal to 2002
+t_ownable_continuous_event::read(std::streambuf &, int)	81896ec801ff	names1	equal to 2002
+t_ownable_continuous_event::read_from_map(std::streambuf &)	79d879991ad2	names1	equal to 2002
+t_ownable_continuous_event::write(std::streambuf &) const	607be79ded9b	names1	equal to 2002
+t_ownable_event::ownership_test(const t_player *) const	2be8b72e7fef	names1	equal to 2002
+t_ownable_event::read(std::streambuf &, int)	ad4196911c42	names1	equal to 2002
+t_ownable_event::read_from_map(std::streambuf &, int)	64c7949d272b	names1	equal to 2002
+t_ownable_event::write(std::streambuf &) const	507997db94ec	names1	equal to 2002
+t_ownable_timed_event::read(std::streambuf &, int)	6df323d1b602	names1	equal to 2002
+t_ownable_timed_event::read_from_map(std::streambuf &)	bf03ae030575	names1	equal to 2002
+t_ownable_timed_event::write(std::streambuf &) const	53b7f3f22d6b	names1	equal to 2002
+t_ownable_triggerable_event::read_from_map(std::streambuf &)	3e159ba8bd6f	names1	equal to 2002

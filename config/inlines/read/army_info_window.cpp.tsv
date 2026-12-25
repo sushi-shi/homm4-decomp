@@ -1,0 +1,14 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+run_army_info_window(t_creature_array *, t_adventure_frame *)	1b40dc866294	codecs2	equal to 2002
+t_army_info_window::army_select(t_creature_info_window *, int)	ebeddc388e16	codecs2	equal to 2002
+t_army_info_window::close_click(t_button *)	48e0dd101c95	codecs2	equal to 2002
+t_army_info_window::create_buttons()	996c40240df9	codecs2	equal to 2002
+t_army_info_window::create_icons()	e4594de1613b	codecs2	+5, all calls equal; not found
+t_army_info_window::create_text_windows()	ef041dd37e7c	codecs2	2002 has three calls more in front of get_local_player_number (0x1d 0x19 0x9 0xd); not found
+t_army_info_window::open_army_click(t_button *)	5206d53196a4	codecs2	Complete: the listener
+t_army_info_window::open_garrison_click(t_button *)	a505ffc76e61	codecs2	Complete: the listener
+t_army_info_window::open_town_click(t_button *)	7fe04dbf59bf	codecs2	Complete: the listener
+t_army_info_window::show_skills()	26ff32dd4569	codecs2	Complete: get_const_creature is virtual
+t_army_info_window::show_stats()	b6c76b91e68b	codecs2	+10; not found
+t_army_info_window::t_army_info_window(t_creature_array *, t_skill_mastery, t_window *)	a198c1e12a74	codecs2	Complete: the listener and the owner

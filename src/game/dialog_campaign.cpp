@@ -18,6 +18,7 @@
 #include "map_header.h"
 #include "minimum_maximum.h"
 #include "music.h"
+#include "new_map_dialog.h"
 #include "new_map_options_dialog.h"
 #include "options.h"
 #include "owned_ptr.h"
@@ -30,9 +31,6 @@
 #include "toggle_button.h"
 
 #include "va.h"
-
-extern t_external_string const k_text_cancel_button;
-extern t_external_string const k_text_next;
 
 namespace
 {

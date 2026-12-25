@@ -238,6 +238,7 @@ t_skill_weight_table::t_skill_weight_table()
 	unsigned int              i;
 
 	memset(m_weights, 0, sizeof(m_weights));
+	assert(row->size() > 1);
 	columns.reserve(row->size() - 1);
 	for (i = 1; i < row->size(); i++)
 	{
@@ -292,6 +293,8 @@ void get_hero_hiring_cost(t_town_type alignment, int* const costs)
 			costs[i] = 2000;
 			break;
 		case k_alignment_might:
+			costs[i] = 0;
+			break;
 		case k_alignment_opposed:
 			costs[i] = 0;
 			break;
@@ -320,6 +323,7 @@ static void set_data()
 VA(0x00737710, 0x1a)
 t_town_type get_alignment(t_hero_class hero_class)
 {
+	assert(hero_class >= 0);
 	set_data();
 	return k_class_properties[hero_class].alignment;
 }
@@ -403,7 +407,7 @@ t_hero_class get_best_class(std::vector<t_skill> const& skills)
 	memset(levels, 0, sizeof(levels));
 	for (i = 0; i < skills.size(); i++)
 		levels[get_primary_skill(skills[i].type)] += skills[i].mastery + 1;
-	for (int j = 0; j < k_hero_class_count; j++)
+	for (t_hero_class j = t_hero_class(0); j < k_hero_class_count; enum_incr(j))
 	{
 		t_class_properties const& properties = k_class_properties[j];
 		int                       weight = 0;
@@ -423,7 +427,7 @@ t_hero_class get_best_class(std::vector<t_skill> const& skills)
 		if (weight >= best_weight)
 		{
 			best_weight = weight;
-			best_class = t_hero_class(j);
+			best_class = j;
 		}
 	}
 	return best_class;
@@ -480,6 +484,8 @@ std::string get_combat_type_keyword(t_town_type alignment, t_hero_combat_model_t
 VA(0x007384c0, 0x6a)
 int compute_default_experience_level(t_hero_class hero_class, std::vector<t_skill> const& skills)
 {
+	assert(hero_class >= 0 && hero_class < k_hero_class_count);
+
 	int                                  level = 1;
 	std::vector<t_skill>::const_iterator end = skills.end();
 	std::vector<t_skill>::const_iterator ptr = skills.begin();
@@ -493,6 +499,7 @@ int compute_default_experience_level(t_hero_class hero_class, std::vector<t_skil
 	ptr = starting_skills.begin();
 	for (; ptr != end; ptr++)
 		level -= ptr->mastery + 1;
+	assert(level > 0);
 	if (level > k_max_default_level)
 		return k_max_default_level;
 	return level;

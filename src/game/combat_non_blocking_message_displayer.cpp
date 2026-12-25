@@ -1,4 +1,3 @@
-// Shows a message in the combat window for some time, while the combat goes on.
 #include "precompiled.h"
 #include "combat_non_blocking_message_displayer.h"
 

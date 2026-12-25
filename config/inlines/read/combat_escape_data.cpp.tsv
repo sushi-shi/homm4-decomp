@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_escape_data::find_towns(t_adventure_map *, t_creature_array *const *, const t_adv_map_point &, const t_town *, const t_ownable_garrisonable_adv_object *)	84d136e33fc3	names6	the point is read and written field by field as in 2002's t_obelisk_marker::read; the three states of a side repeat, no helper known
+t_combat_escape_data::read(std::streambuf &)	7837bb0bc5ea	names6	the point is read and written field by field as in 2002's t_obelisk_marker::read; the three states of a side repeat, no helper known
+t_combat_escape_data::t_combat_escape_data()	a1ef22e1ebf7	names6	the point is read and written field by field as in 2002's t_obelisk_marker::read; the three states of a side repeat, no helper known
+t_combat_escape_data::write(std::streambuf &) const	a854bc24ac1a	names6	the point is read and written field by field as in 2002's t_obelisk_marker::read; the three states of a side repeat, no helper known

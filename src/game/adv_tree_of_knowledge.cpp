@@ -179,7 +179,7 @@ bool t_adv_tree_of_knowledge::read(std::streambuf& stream, t_qualified_adv_objec
 	}
 	t_single_use_object::read(stream, type, version);
 	m_cost_type = get<unsigned char>(stream);
-	return m_unknown_50.read(stream);
+	return m_unused_flags.read(stream);
 }
 
 VA(0x00476eb0, 0x54)
@@ -187,7 +187,7 @@ bool t_adv_tree_of_knowledge::write(std::streambuf& stream) const
 {
 	t_single_use_object::write(stream);
 	put<char>(stream, m_cost_type);
-	return m_unknown_50.write(stream);
+	return m_unused_flags.write(stream);
 }
 
 void t_adv_tree_of_knowledge::visit(t_hero* hero)

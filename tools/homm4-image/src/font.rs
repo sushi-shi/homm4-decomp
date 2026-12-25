@@ -11,7 +11,7 @@ use crate::{Error, Opacity, Point, Refusal, Rgb, Surface};
 /// 1    first character                                     not if the version is from 0x100 on
 /// 1    height of a line                                    not if the version is from 0x100 on
 /// 1    kept by the game; no use is known
-/// 1    kept by the game; no use is known
+/// 1    rows above the line on which the letters stand; the game keeps it and does not use it
 /// 1    number of letters
 ///      letters
 /// ```
@@ -25,7 +25,9 @@ pub struct Font<'a> {
     pub first: u8,
     /// Height of a line.
     pub height: u8,
-    /// Two bytes that the game keeps and that no function read here uses. Their meaning is unknown.
+    /// Two bytes that the game keeps and that no function read here uses. In all 21 fonts of the game the second is the
+    /// number of rows above the line on which the letters stand, to the row or one less. The meaning of the first, which
+    /// grows with the height, is unknown.
     pub unknown: [u8; 2],
     count: u8,
     glyphs: Reader<'a>,

@@ -51,7 +51,7 @@ protected:
 	t_adv_coliseum*              m_coliseum;
 	t_text_window*               m_creature_text;
 	t_creature_icon_window*      m_creature_window;
-	int                          m_unknown_e0; // not set by the constructor
+	int                          m_unknown_e0; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_hero*                      m_hero;       // the selected one
 };
 

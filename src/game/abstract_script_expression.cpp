@@ -152,7 +152,7 @@ inline bool t_expression_type_details<t_expression>::has_missing_entries(t_facto
 	return false;
 }
 
-} // namespace
+}
 
 // Dead in retail (never called)
 t_counted_ptr<t_abstract_script_numeric_expression> t_abstract_script_numeric_expression::reconstruct_from_map(

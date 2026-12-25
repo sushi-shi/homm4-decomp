@@ -179,7 +179,7 @@ t_terrain_type get_terrain_type(std::string const& keyword)
 {
 	for (int terrain = 0; terrain < k_terrain_count; terrain++)
 	{
-		if (_strcmpi(keyword.c_str(), k_terrain_keyword[terrain]) == 0)
+		if (stricmp(keyword.c_str(), k_terrain_keyword[terrain]) == 0)
 			return static_cast<t_terrain_type>(terrain);
 	}
 	return k_terrain_count;
@@ -392,10 +392,10 @@ namespace
 {
 	inline t_terrain_type_properties_base const& get_rock_terrain_type_properties(t_rock_terrain_type type)
 	{
-		assert(type >= 0 && type < k_rock_terrain_count);
+		assert(type >= 0 && type < k_rock_terrain_type_count);
 
 		DATA(0x00acf848)
-		static t_terrain_type_properties_base const k_properties_array[k_rock_terrain_count] = {
+		static t_terrain_type_properties_base const k_properties_array[k_rock_terrain_type_count] = {
 			t_terrain_type_properties_base(k_no_rock_name, k_no_rock_description),
 			t_terrain_type_properties_base(k_cave_rock_name, k_cave_rock_description),
 			t_terrain_type_properties_base(k_stone_rock_name, k_stone_rock_description)

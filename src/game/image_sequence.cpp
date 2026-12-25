@@ -49,12 +49,12 @@ bool parse_layer_name(char const* name, t_layer_info& info)
 	std::vector<int> frames;
 	t_layer_type     type;
 
-	if (_memicmp(name, "frame ", 6) == 0)
+	if (memicmp(name, "frame ", 6) == 0)
 	{
 		type = k_layer_frame;
 		name += 6;
 	}
-	else if (_memicmp(name, "shadow ", 7) == 0)
+	else if (memicmp(name, "shadow ", 7) == 0)
 	{
 		type = k_layer_shadow;
 		name += 7;
@@ -212,7 +212,7 @@ t_image_sequence_base_base::~t_image_sequence_base_base()
 {
 }
 
-// Dead in retail (never called), like the five functions below. They change a sequence, which only an editor of images does.
+// Dead in retail (never called): only an editor of images changes a sequence.
 //
 // Evidence: delete_layer(), which only these need, is still in the table of virtual functions. The size and the calls of the six
 // are those of the debug build of October 2002.
@@ -221,55 +221,59 @@ void t_image_sequence_base_base::delete_frame(int frame_num)
 	int last;
 
 	assert(frame_num >= 0 && frame_num < get_frame_count());
-	last = m_frame_info.size() - 1;
+	last = m_frame_info_vector.size() - 1;
 	for (; frame_num < last; frame_num++)
-		m_frame_info[frame_num].frame = m_frame_info[frame_num + 1].frame;
-	if (m_frame_info[last].shadow == empty_frame_index())
-		m_frame_info.pop_back();
+		m_frame_info_vector[frame_num].frame = m_frame_info_vector[frame_num + 1].frame;
+	if (m_frame_info_vector[last].shadow == empty_frame_index())
+		m_frame_info_vector.pop_back();
 	else
-		m_frame_info[last].frame = empty_frame_index();
+		m_frame_info_vector[last].frame = empty_frame_index();
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::delete_shadow(int frame_num)
 {
 	int last;
 
 	assert(frame_num >= 0 && frame_num < get_frame_count());
-	last = m_frame_info.size() - 1;
+	last = m_frame_info_vector.size() - 1;
 	for (; frame_num < last; frame_num++)
-		m_frame_info[frame_num].shadow = m_frame_info[frame_num + 1].shadow;
-	if (m_frame_info[last].frame == empty_frame_index())
-		m_frame_info.pop_back();
+		m_frame_info_vector[frame_num].shadow = m_frame_info_vector[frame_num + 1].shadow;
+	if (m_frame_info_vector[last].frame == empty_frame_index())
+		m_frame_info_vector.pop_back();
 	else
-		m_frame_info[last].shadow = empty_frame_index();
+		m_frame_info_vector[last].shadow = empty_frame_index();
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::duplicate_frame(int frame_num)
 {
 	int i;
 
 	assert(frame_num >= 0 && frame_num < get_frame_count());
-	if (m_frame_info.back().frame != empty_frame_index())
-		m_frame_info.push_back(t_image_sequence_frame_info());
-	for (i = m_frame_info.size() - 1; i > frame_num; i--)
-		m_frame_info[i].frame = m_frame_info[i - 1].frame;
+	if (m_frame_info_vector.back().frame != empty_frame_index())
+		m_frame_info_vector.push_back(t_image_sequence_frame_info());
+	for (i = m_frame_info_vector.size() - 1; i > frame_num; i--)
+		m_frame_info_vector[i].frame = m_frame_info_vector[i - 1].frame;
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::duplicate_shadow(int frame_num)
 {
 	int i;
 
 	assert(frame_num >= 0 && frame_num < get_frame_count());
-	if (m_frame_info.back().shadow != empty_frame_index())
-		m_frame_info.push_back(t_image_sequence_frame_info());
-	for (i = m_frame_info.size() - 1; i > frame_num; i--)
-		m_frame_info[i].shadow = m_frame_info[i - 1].shadow;
+	if (m_frame_info_vector.back().shadow != empty_frame_index())
+		m_frame_info_vector.push_back(t_image_sequence_frame_info());
+	for (i = m_frame_info_vector.size() - 1; i > frame_num; i--)
+		m_frame_info_vector[i].shadow = m_frame_info_vector[i - 1].shadow;
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::move_frame(int from, int to)
 {
 	int           i;
@@ -279,22 +283,23 @@ void t_image_sequence_base_base::move_frame(int from, int to)
 	assert(to >= 0 && to < get_frame_count());
 	if (from == to)
 		return;
-	frame = m_frame_info[from].frame;
+	frame = m_frame_info_vector[from].frame;
 	i = from;
 	if (from < to)
 	{
 		for (; i < to; i++)
-			m_frame_info[i].frame = m_frame_info[i + 1].frame;
+			m_frame_info_vector[i].frame = m_frame_info_vector[i + 1].frame;
 	}
 	else
 	{
 		for (; i > to; i--)
-			m_frame_info[i].frame = m_frame_info[i - 1].frame;
+			m_frame_info_vector[i].frame = m_frame_info_vector[i - 1].frame;
 	}
-	m_frame_info[to].frame = frame;
+	m_frame_info_vector[to].frame = frame;
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::move_shadow(int from, int to)
 {
 	int           i;
@@ -304,19 +309,19 @@ void t_image_sequence_base_base::move_shadow(int from, int to)
 	assert(to >= 0 && to < get_frame_count());
 	if (from == to)
 		return;
-	shadow = m_frame_info[from].shadow;
+	shadow = m_frame_info_vector[from].shadow;
 	i = from;
 	if (from < to)
 	{
 		for (; i < to; i++)
-			m_frame_info[i].shadow = m_frame_info[i + 1].shadow;
+			m_frame_info_vector[i].shadow = m_frame_info_vector[i + 1].shadow;
 	}
 	else
 	{
 		for (; i > to; i--)
-			m_frame_info[i].shadow = m_frame_info[i - 1].shadow;
+			m_frame_info_vector[i].shadow = m_frame_info_vector[i - 1].shadow;
 	}
-	m_frame_info[to].shadow = shadow;
+	m_frame_info_vector[to].shadow = shadow;
 	resync_frames();
 }
 
@@ -328,13 +333,13 @@ void t_image_sequence_base_base::resync_frames()
 {
 	int                       layer_count = get_layer_count();
 	std::vector<t_layer_info> info(layer_count, t_layer_info());
-	int                       frame_count = m_frame_info.size();
+	int                       frame_count = m_frame_info_vector.size();
 	int                       i;
 	int                       j;
 
 	for (i = 0; i < frame_count; i++)
 	{
-		t_image_sequence_frame_info& layers = m_frame_info[i];
+		t_image_sequence_frame_info& layers = m_frame_info_vector[i];
 
 		if (layers.frame != empty_frame_index())
 		{
@@ -371,7 +376,7 @@ void t_image_sequence_base_base::resync_frames()
 			layer_count--;
 			for (j = 0; j < frame_count; j++)
 			{
-				t_image_sequence_frame_info& layers = m_frame_info[j];
+				t_image_sequence_frame_info& layers = m_frame_info_vector[j];
 
 				if (layers.frame != empty_frame_index() && layers.frame > i)
 					layers.frame--;
@@ -455,7 +460,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 		}
 		else
 		{
-			if (_memicmp(layer->get_name().c_str(), "base_shadow", 11) == 0)
+			if (memicmp(layer->get_name().c_str(), "base_shadow", 11) == 0)
 			{
 				m_sequence_type = 2;
 				m_base_shadow = layer_count;
@@ -463,7 +468,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 				layer_count++;
 				base_shadow_rect = layer->get_rect();
 			}
-			if (_memicmp(layer->get_name().c_str(), "base_frame", 10) == 0)
+			if (memicmp(layer->get_name().c_str(), "base_frame", 10) == 0)
 			{
 				m_sequence_type = 2;
 				m_base_frame = layer_count;
@@ -476,12 +481,12 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 	m_offset = t_screen_point(0, 0);
 	compute_extents(new_frames, frame_info, m_frame_extent, m_shadow_extent);
 	m_frames.swap(new_frames);
-	m_frame_info.swap(frame_info);
+	m_frame_info_vector.swap(frame_info);
 	if (m_base_shadow != -1)
 		m_shadow_extent = get_extent(m_shadow_extent, base_shadow_rect);
 	if (m_base_frame != -1)
 		m_frame_extent = get_extent(m_frame_extent, base_frame_rect);
-	if (m_frame_info.size() == 0)
+	if (m_frame_info_vector.size() == 0)
 		return false;
 	caluate_frame_rect_lists();
 	return true;
@@ -574,7 +579,7 @@ t_image_sequence::t_image_sequence(t_image_sequence_24 const& sequence, t_screen
 	m_frame_extent = sequence.get_rect() + offset;
 	m_shadow_extent = sequence.get_shadow_rect() + offset;
 	m_frames.swap(frames);
-	m_frame_info.swap(frame_info);
+	m_frame_info_vector.swap(frame_info);
 	m_sequence_type = sequence.get_sequence_type();
 	m_base_frame = sequence.get_base_frame();
 	m_base_shadow = sequence.get_base_shadow();
@@ -600,7 +605,7 @@ t_image_sequence::t_image_sequence(t_image_sequence_24 const& sequence, double s
 	m_offset = t_screen_point(0, 0);
 	compute_extents(frames, frame_info, m_frame_extent, m_shadow_extent);
 	m_frames.swap(frames);
-	m_frame_info.swap(frame_info);
+	m_frame_info_vector.swap(frame_info);
 	m_sequence_type = sequence.get_sequence_type();
 	m_base_frame = sequence.get_base_frame();
 	m_base_shadow = sequence.get_base_shadow();

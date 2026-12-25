@@ -30,12 +30,6 @@
 
 namespace
 {
-	struct t_ring_place
-	{
-		int row;
-		int column;
-	};
-
 	// One row of rings. A t_creature_array_window has the same layouts.
 	class t_creature_select_array_window : public t_window
 	{
@@ -44,7 +38,8 @@ namespace
 		{
 			k_layout_single, // a row that stands alone
 			k_layout_upper,  // the upper one of two rows
-			k_layout_lower
+			k_layout_lower,
+			k_layout_columns // two rings above each other in every column but the last
 		};
 
 		t_creature_select_array_window(t_screen_rect const& rect, t_creature_array* army, t_layout layout,
@@ -74,10 +69,11 @@ static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}},
 	{{0, 0}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 2}},
 	{{2, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 2}},
+	{{0, 0}, {2, 0}, {0, 1}, {2, 1}, {0, 1}, {2, 2}, {1, 2}},
 };
 
 DATA(0x00a8133c)
-static char const* k_ring_names[3][3] = {
+static char const* k_ring_names[k_ring_rows][k_ring_columns] = {
 	{"top_left",    "top",    "top_right"   },
 	{"left",        "middle", "right"       },
 	{"bottom_left", "bottom", "bottom_right"},

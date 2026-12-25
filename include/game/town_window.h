@@ -143,7 +143,7 @@ protected:
 	void           close_with_dialogs(); // one dialog after the other, then the window; the name is ours
 
 	t_counted_ptr<t_army>                             m_army; // that visits the town
-	t_bitmap_group_array                              m_unknown_d4;
+	t_bitmap_group_array                              m_unknown_d4; // Dead in retail (never used): the constructor shows it, nothing names it
 	t_idle_processor*                                 m_animator;
 	t_counted_ptr<t_window>                           m_animations[k_town_building_count];
 	t_counted_ptr<t_button>                           m_building_buttons[k_town_building_count];

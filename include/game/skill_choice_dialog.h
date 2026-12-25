@@ -1,6 +1,6 @@
 // Lets the player choose the skill that a hero learns on a new level.
 //
-// Evidence: the constructor describes every member; the debug map has the names of the functions.
+// Evidence: the debug map has the names of the functions.
 #ifndef SKILL_CHOICE_DIALOG_H
 #define SKILL_CHOICE_DIALOG_H
 

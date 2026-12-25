@@ -65,7 +65,7 @@ bool read_old_timed_event(std::streambuf& stream, int script_version, t_ownable_
 	return true;
 }
 
-} // namespace
+}
 
 VA(0x00414f00, 0x312)
 t_abstract_town::t_abstract_town(std::string const& model_name)

@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_display_text::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	4cb8b9e3cfeb	names1	2002 had no execution argument; read: the five are written out alike, but 2002 has five functions too and no shared one is known
+t_script_display_text::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	e9a26ae39527	names1	2002 had no execution argument; read: the five are written out alike, but 2002 has five functions too and no shared one is known
+t_script_display_text::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	dbd4f9c47614	names1	2002 had no execution argument; read: the five are written out alike, but 2002 has five functions too and no shared one is known
+t_script_display_text::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	a0d79e9127a6	names1	2002 had no execution argument; read: the five are written out alike, but 2002 has five functions too and no shared one is known
+t_script_display_text::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	aef2665dbeef	names1	2002 had no execution argument; read: the five are written out alike, but 2002 has five functions too and no shared one is known
+t_script_display_text::execute_dialog(t_basic_dialog *) const	d52c44f7ba41	names1	equal to 2002; 2002 had no execution argument; read: the five are written out alike, but 2002 has five functions too and no shared one is known
+t_script_display_text::read(std::streambuf &, int)	0460f8aec363	names1	equal to 2002
+t_script_display_text::read_from_map(std::streambuf &, int)	8286d5f44b8a	names1	equal to 2002
+t_script_display_text::write(std::streambuf &) const	58c7a73f7686	names1	equal to 2002

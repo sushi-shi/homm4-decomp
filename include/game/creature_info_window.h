@@ -59,9 +59,9 @@ private:
 	};
 
 	t_creature_array const*                   m_army;
-	t_counted_ptr<t_window>                   m_frame; // Dead in retail (never set)
-	t_cached_ptr<t_bitmap_group>              m_unknown_cc;
-	t_cached_ptr<t_bitmap_group>              m_unknown_d4;
+	t_counted_ptr<t_window>                   m_frame; // Dead in retail (never used): only get_frame_height() reads it
+	t_cached_ptr<t_bitmap_group>              m_unknown_cc; // Dead in retail (never used): the constructor shows it, nothing names it
+	t_cached_ptr<t_bitmap_group>              m_unknown_d4; // Dead in retail (never used): the same
 	t_cached_ptr<t_bitmap_group>              m_ring_bitmaps;
 	t_handler_2<t_creature_info_window*, int> m_select_handler;
 	int                                       m_selected_slot;

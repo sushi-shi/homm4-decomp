@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adv_mana_vortex::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	b47068ad7c7c	codecs2	Complete: ok_dialog has one parameter more; the frame is larger (3 bytes at the places of the locals)
+t_adv_mana_vortex::get_version() const	e8bbd2f875d0	codecs2	equal to 2002
+t_adv_mana_vortex::process_new_day()	eda3cf58491b	codecs2	equal to 2002
+t_adv_mana_vortex::read(std::streambuf &, const t_qualified_adv_object_type &, int)	5bedeb87722b	codecs2	equal to 2002
+t_adv_mana_vortex::t_adv_mana_vortex(const std::string &)	d3199f5b7554	codecs2	equal to 2002
+t_adv_mana_vortex::write(std::streambuf &) const	b12e0cca83f7	codecs2	equal to 2002

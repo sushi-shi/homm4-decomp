@@ -7,6 +7,8 @@
 #include "metatile_texture.h"
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	// The bits just above each color, where the sum of two colors runs over. A color that ran over is set to its maximum.
@@ -758,18 +760,18 @@ namespace
 				return background - alpha_8th(background) + alpha_8th(alpha);
 			case 4:
 				return background - alpha_4th(background) + alpha_4th(alpha);
-			case 1:
-			case 3:
-			case 5:
-			case 6:
-			case 7:
-				return (background * (16 - opacity) + alpha * opacity) >> 4;
 			case 8:
 				return background - alpha_half(background) + alpha_half(alpha);
 			case 11:
 				return alpha - alpha_4th(alpha) + alpha_4th(background);
 			case 13:
 				return alpha - alpha_8th(alpha) + alpha_8th(background);
+			case 1:
+			case 3:
+			case 5:
+			case 6:
+			case 7:
+				return (background * (16 - opacity) + alpha * opacity) >> 4;
 			case 9:
 			case 10:
 			case 12:
@@ -778,6 +780,9 @@ namespace
 				return (background * (16 - opacity) + alpha * opacity) >> 4;
 			case 15:
 				return alpha;
+			default:
+				assert(false);
+				break;
 		}
 		return alpha;
 	}
@@ -795,7 +800,7 @@ t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_c
 		int column = 0;
 		int height = 1;
 
-		for (; column < 32; column += 2, height += 2)
+		for (; column < k_adventure_tile_width / 2; column += 2, height += 2)
 		{
 			for (int i = 0; i < 2; i++)
 			{
@@ -803,7 +808,7 @@ t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_c
 				offset += height;
 			}
 		}
-		for (height = 31; column < k_adventure_tile_width; column += 2, height -= 2)
+		for (height = k_adventure_tile_height - 1; column < k_adventure_tile_width; column += 2, height -= 2)
 		{
 			for (int i = 0; i < 2; i++)
 			{

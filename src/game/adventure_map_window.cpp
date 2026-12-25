@@ -820,6 +820,12 @@ void t_adventure_map_window::move_enemy_army(t_army* army, t_adv_map_point const
 	run_object_mover(new t_enemy_army_mover(this, army), false);
 }
 
+// Dead in retail (never called).
+t_army* t_adventure_map_window::get_attacking_army() const
+{
+	return m_enemy_army;
+}
+
 bool t_adventure_map_window::hidden_by_fog_of_war(t_adventure_object const& object) const
 {
 	return object.hidden_by_fog_of_war(get_team_view());

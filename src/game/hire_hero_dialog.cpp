@@ -4,6 +4,7 @@
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
 #include "button_cache.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -23,8 +24,6 @@
 #include "town_properties.h"
 
 #include "va.h"
-
-extern t_external_string const k_hotkey_buy;
 
 DATA(0x00abdc80)
 static t_bitmap_group_cache    k_hire_hero_bitmaps("dialog.hire_hero");

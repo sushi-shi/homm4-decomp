@@ -21,12 +21,12 @@ inline t_map_point_2d convert_screen_point_to_map(t_screen_point point, int tile
 {
 	t_map_point_2d result;
 	int            x = point.x * 2 - view_size.x;
-	int            y = (point.y * 2 - view_size.y) * 2;
+	int            y = point.y * 4 - view_size.y * 2;
 	int            tile_width = tile_height * 2;
 	int            center = map_size * tile_width;
 
-	result.column = (center + y + x + 1) / (tile_height * 4);
-	result.row = (center - x + y + 2) / (tile_height * 4);
+	result.column = (center + y + x + 1) / (tile_width * 2);
+	result.row = (center - x + y + 2) / (tile_width * 2);
 	return result;
 }
 

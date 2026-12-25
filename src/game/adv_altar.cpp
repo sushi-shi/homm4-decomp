@@ -26,8 +26,7 @@
 
 namespace
 {
-	int const   k_random_map_version = 1;
-	float const k_base_value = 100.0f;
+	int const k_random_map_version = 1;
 
 	DATA(0x00971d48)
 	char const* const k_model_names[k_primary_skill_count] = {
@@ -41,6 +40,7 @@ namespace
 		"Scholars.Sorcerer",
 		"Scholars.Druid",
 	};
+	float const k_base_value = 100.0f;
 
 	t_register_with_type<t_adv_altar>     k_registration(k_adv_object_teacher);
 	t_object_registration<t_random_altar> k_random_registration(k_adv_object_random_teacher);
@@ -304,7 +304,7 @@ bool t_random_altar::read_from_map(std::streambuf& stream, t_progress_handler* h
 	}
 	else
 	{
-		m_skills.set();
+		m_skills = std::bitset<k_primary_skill_count>().set();
 		m_linkage_data.reset();
 	}
 	return true;
@@ -344,7 +344,7 @@ bool t_random_altar::preplacement(t_adventure_map& map, int pass)
 		case t_linkage_data::k_link_random:
 			skills = ~std::bitset<k_primary_skill_count>();
 			break;
-		case t_linkage_data::k_link_unknown:
+		case t_linkage_data::k_link_not_ready:
 			return true;
 		default:
 			assert(false);

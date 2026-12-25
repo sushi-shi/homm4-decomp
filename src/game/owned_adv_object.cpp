@@ -27,10 +27,10 @@ void t_owned_adv_object::set_owner(int player_number)
 
 	int old_owner_number = m_owner;
 
-	if (is_on_map() && old_owner_number >= 0)
+	if (is_on_map() && m_owner >= 0)
 		get_owner()->remove_object(this);
 	m_owner = player_number;
-	if (is_on_map() && player_number >= 0)
+	if (is_on_map() && m_owner >= 0)
 		get_owner()->add_object(this);
 	setup_flag_color();
 	on_owner_changed(m_owner, old_owner_number);
@@ -49,9 +49,11 @@ bool t_owned_adv_object::read(std::streambuf& stream, t_qualified_adv_object_typ
 	return true;
 }
 
+// Evidence: the debug build has an assert at the start, as long as the test of one member; the words are ours.
 VA(0x007d6cc0, 0x63)
 void t_owned_adv_object::initialize(t_adventure_map& map)
 {
+	assert(m_map == 0);
 	t_stationary_adventure_object::initialize(map);
 	if (m_initial_color != k_player_gray)
 	{

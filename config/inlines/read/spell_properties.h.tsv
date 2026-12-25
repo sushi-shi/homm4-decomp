@@ -1,0 +1,31 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+affects_defense(t_spell)	59d1440b4531	codecs2	equal to 2002
+affects_elementals(t_spell)	6af6a67cd76c	codecs2	equal to 2002
+affects_enemies(t_spell)	d75fffec5831	codecs2	equal to 2002
+affects_friends(t_spell)	19d9898e87bf	codecs2	equal to 2002
+affects_magic(t_spell)	0db813059578	codecs2	equal to 2002
+affects_mechanical(t_spell)	b12b00a1ecb4	codecs2	equal to 2002
+affects_offense(t_spell)	a198955578f5	codecs2	equal to 2002
+affects_undead(t_spell)	83a0d915a539	codecs2	equal to 2002
+can_resist(t_spell)	325d387f9dd5	codecs2	equal to 2002
+can_resist_if_enemy(t_spell)	6c98f0c2b10e	codecs2	only in Complete, no helper fits
+has_strength(t_spell)	1e7952a57656	codecs2	equal to 2002
+is_adventure(t_spell)	379d7bcab4a5	codecs2	equal to 2002
+is_blessing(t_spell)	38c82a68b0aa	codecs2	equal to 2002
+is_cold(t_spell)	c7eedbeecb6d	codecs2	equal to 2002
+is_combat(t_spell)	37e21ae9f7fa	codecs2	equal to 2002
+is_curse(t_spell)	0f34192dd9aa	codecs2	equal to 2002
+is_damage(t_spell)	9e868378bb99	codecs2	equal to 2002
+is_fear(t_spell)	5459c425316e	codecs2	equal to 2002
+is_fire(t_spell)	ff0d601191e9	codecs2	equal to 2002
+is_healing(t_spell)	3d9e6ef37360	codecs2	equal to 2002
+is_high_priority(t_spell)	336c0e5511c4	codecs2	equal to 2002
+is_line_of_sight(t_spell)	450eacd54591	codecs2	equal to 2002
+is_mass_effect(t_spell)	5fe9a2ec213c	codecs2	equal to 2002
+is_mind(t_spell)	bc454485f399	codecs2	equal to 2002
+is_physical(t_spell)	9236fa67e985	codecs2	equal to 2002
+is_single_target(t_spell)	80b56ebb9e8d	codecs2	equal to 2002
+is_summoning(t_spell)	7dfde4d0aca5	codecs2	equal to 2002
+is_teachable(t_spell)	35c7d6364b10	codecs2	equal to 2002
+targets_bodies(t_spell)	e357c9693683	codecs2	equal to 2002

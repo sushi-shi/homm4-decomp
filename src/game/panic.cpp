@@ -45,7 +45,7 @@ void t_panic_move::operator()(t_window* window)
 {
 	t_battlefield&                  battlefield = m_creature->get_battlefield();
 	t_handler_1<t_combat_creature&> handler;
-	t_map_point_2d                  destination = m_path[0];
+	t_map_point_2d                  destination = m_path.front();
 
 	handler = bound_handler(battlefield, &t_battlefield::end_walk);
 	battlefield.begin_move(*m_creature, m_path, destination, handler, m_message);
@@ -100,9 +100,7 @@ static bool find_panic_destination(t_battlefield& battlefield, t_combat_path_fin
 		}
 	}
 
-	int count = points.size();
-
-	if (count == 0)
+	if (points.empty())
 		return false;
 	int index = battlefield.get_random()(points.size(), creature.get_creature_id(), attacker.get_creature_id(),
 	                                     k_combat_random_panic);
@@ -125,14 +123,12 @@ bool t_combat_creature::begin_panic(t_combat_creature const& attacker)
 	t_map_point_2d       destination;
 	int                  angle = get_angle(attacker.get_footprint_center(), get_footprint_center());
 
-	t_battlefield& battlefield = get_battlefield();
-
-	if (!find_panic_destination(battlefield, path_finder, angle, get_cell_position(), destination, *this, attacker))
+	if (find_panic_destination(get_battlefield(), path_finder, angle, get_cell_position(), destination, *this, attacker) == false)
 		return false;
 
 	t_combat_path path;
 
-	if (!path_finder.get_path(destination, path))
+	if (path_finder.get_path(destination, path) == false)
 		return false;
 
 	t_handler_1<t_window*>  handler;

@@ -49,7 +49,7 @@ bool t_artifact_ai_importance_map::write(std::streambuf& stream) const
 	const_iterator i;
 
 
-	for (i = begin(); i != end(); ++i)
+	for (i = begin(); i != end(); i++)
 	{
 		put<unsigned short>(stream, i->first);
 		put<unsigned char>(stream, i->second);

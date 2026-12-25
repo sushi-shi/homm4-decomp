@@ -821,7 +821,9 @@ bool is_legal(t_town_type town, t_town_building building)
 	return k_legal[town][building];
 }
 
-// Dead in retail (never called): behind init 2002 calls two more functions, which we cannot tell; the model name is a guess.
+// Dead in retail (never called), and incomplete: in 2002 (0x21f bytes) two more calls follow init(), at 0x1df and at 0x1f6.
+// By their distances the first asks a member function without arguments, stores its result in a member of the town, and the
+// second calls a function of another member. Which ones is not known; the empty name of the model is a guess too.
 t_town::t_town()
 	: t_abstract_town("")
 {

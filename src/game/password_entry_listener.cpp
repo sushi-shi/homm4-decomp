@@ -68,7 +68,8 @@ bool t_password_entry_listener::wait_for_passwords()
 	if (is_canceled())
 		return false;
 
-	// The loop stands here and is no call of is_finished: with that call the code of the Chinese edition does not come out.
+	// Evidence: no call of is_finished here. The Mac version (0x63aa80) does not test m_is_cancelled a second time, as a copy of
+	// is_finished would. The build of 2002 does not have this class.
 	t_entry_map::iterator entry;
 
 	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)

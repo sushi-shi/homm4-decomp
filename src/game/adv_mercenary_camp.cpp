@@ -13,7 +13,7 @@
 namespace
 {
 	DATA(0x00a8f0a8)
-	t_object_registration<t_adv_mercenary_camp> k_registration(k_adv_object_mercenary_camp);
+	t_object_registration<t_adv_mercenary_camp> const k_registration(k_adv_object_mercenary_camp);
 }
 
 VA(0x00447f90, 0x157)

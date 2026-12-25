@@ -122,3 +122,11 @@ void set_help(t_window* window, t_help_block const& block, std::string const& ke
 	window->set_help_balloon_text(item.name);
 	window->set_right_click_text(item.help);
 }
+
+// Dead in retail (never called).
+void set_help_balloon(t_window* window, t_help_block const& block, std::string const& keyword)
+{
+	t_item_help const& item = block[keyword];
+
+	window->set_help_balloon_text(item.name);
+}

@@ -156,7 +156,6 @@ rva	kind	unit	name
 0xe9eb0	function	-	?_Tidy@?$bitset@$0EK@@std@@AAEXK@Z
 0xe9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ
 0xf0fe0	function	-	??0?$t_static_vector@H$0EK@@@QAE@XZ
-0xf1000	function	-	?_Distance@std@@YAXViterator@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@2@@1@0AAIUbidirectional_iterator_tag@1@@Z
 0xf2fc0	function	-	??0?$vector@Vt_tile_visibility_data@@V?$allocator@Vt_tile_visibility_data@@@std@@@std@@QAE@IABVt_tile_visibility_data@@ABV?$allocator@Vt_tile_visibility_data@@@1@@Z
 0xf43b0	function	-	??_Et_adventure_map@@W7AEPAXI@Z
 0xf8e20	function	-	??_E?$t_bound_handler@Vt_army_mover@@@@W7AEPAXI@Z
@@ -1987,7 +1986,7 @@ rva	kind	unit	name
 0x68ef70	data	adv_coliseum	_k_tile_size
 0x68eff8	data	adv_dwelling	_k_tile_size
 0x68f010	data	adv_ferry	_k_tile_size
-0x68f024	data	adv_garrison	_g_garrison_registration
+0x68f024	data	adv_garrison	?g_garrison_registration@?%c:\work\game\adv_garrison.cpp@@3V?$t_object_registration@Vt_adv_garrison@@@@A
 0x68f028	data	adv_garrison	_k_tile_size
 0x68f050	data	adv_mages_chest	_k_tile_size
 0x68f060	data	adv_magi_eye	_k_tile_size
@@ -2722,7 +2721,6 @@ rva	kind	unit	name
 0x6ba7a8	data	fireball	_k_cloud_of_despair_registration
 0x6ba7b0	data	fireball	_?cache@?1??show_impact@t_choking_gas@?%C:\Work\game\fireball.cpp2576817718@@MAEXUt_map_point_2d@@_N@Z@4Vt_combat_actor_model_cache_set@@A
 0x6ba7e4	data	fireball	_k_choking_gas_registration
-0x6ba7e8	data	-	?s_cloud_cache@?%C:\Work\game\fireball.cpp2576817718@@3Vt_combat_actor_model_cache_set@@A
 0x6ba818	data	fireball	_k_cloud_of_confusion_registration
 0x6ba81c	data	fireball	_k_armageddon_registration
 0x6ba820	data	fireball	_k_inferno_registration
@@ -2765,16 +2763,6 @@ rva	kind	unit	name
 0x6bde28	data	kingdom_overview_window	_k_tile_size
 0x6bde40	data	lighthouse	_k_tile_size
 0x6bde50	data	linkage_data	_k_tile_size
-0x6bdea0	data	luck_object	?k_idol_of_fortune_registration@?%C:\Work\game\luck_object.cpp2978732342@@3V?$t_object_registration@Vt_adv_idol_of_fortune@@@@A
-0x6bdea4	data	luck_object	?k_blattner_stone_registration@?%C:\Work\game\luck_object.cpp2978732342@@3V?$t_object_registration@Vt_adv_blattner_stone@@@@A
-0x6bdea8	data	luck_object	?k_fountain_of_youth_registration@?%C:\Work\game\luck_object.cpp2978732342@@3V?$t_register_object@Vt_morale_object@@@1@A
-0x6bdeb0	data	luck_object	?k_buoy_registration@?%C:\Work\game\luck_object.cpp2978732342@@3V?$t_register_object@Vt_morale_object@@@1@A
-0x6bdeb8	data	luck_object	?k_rainbow_registration@?%C:\Work\game\luck_object.cpp2978732342@@3V?$t_register_object@Vt_luck_object@@@1@A
-0x6bdec0	data	luck_object	?k_fountain_of_fortune_registration@?%C:\Work\game\luck_object.cpp2978732342@@3V?$t_register_object@Vt_luck_object@@@1@A
-0x6bdec8	data	luck_object	?k_faerie_ring_registration@?%C:\Work\game\luck_object.cpp2978732342@@3V?$t_register_object@Vt_luck_object@@@1@A
-0x6bded0	data	luck_object	?k_dolphin_school_registration@?%C:\Work\game\luck_object.cpp2978732342@@3V?$t_register_object@Vt_luck_object@@@1@A
-0x6bded8	data	luck_object	?k_clover_field_registration@?%C:\Work\game\luck_object.cpp2978732342@@3V?$t_register_object@Vt_luck_object@@@1@A
-0x6bdee0	data	luck_object	?k_oyster_registration@?%C:\Work\game\luck_object.cpp2978732342@@3V?$t_register_object@Vt_luck_object@@@1@A
 0x6be010	data	mage_guild_window	__Wios_init
 0x6be011	data	mage_guild_window	__Ios_init
 0x6be018	data	magic_mirror	_k_unknown_battlefield_size_4
@@ -3026,9 +3014,6 @@ rva	kind	unit	name
 0x6c3bd8	data	shroud_removers	_k_magi_first_visit_text
 0x6c3bf0	data	shroud_removers	_k_revisit_text
 0x6c3c08	data	shroud_removers	_k_first_visit_text
-0x6c3c1c	data	shroud_removers	?k_tower_registration@?%C:\Work\game\shroud_removers.cpp3081122086@@3V?$t_object_registration@Vt_tower@@@@A
-0x6c3c20	data	shroud_removers	?k_magi_hut_registration@?%C:\Work\game\shroud_removers.cpp3081122086@@3V?$t_object_registration@Vt_magi_hut@@@@A
-0x6c3c24	data	shroud_removers	?k_cartographer_registration@?%C:\Work\game\shroud_removers.cpp3081122086@@3V?$t_object_registration@Vt_cartographer@@@@A
 0x6c3c28	data	shroud_removers	_k_tile_size
 0x6c3c38	data	simulated_combat	_k_unknown_battlefield_size_4
 0x6c3c40	data	simulated_combat	_k_half_battlefield_cell

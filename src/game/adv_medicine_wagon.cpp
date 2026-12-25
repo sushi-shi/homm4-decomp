@@ -29,7 +29,7 @@ namespace
 	float const k_minimum_ai_value = 250;
 
 	DATA(0x00a8f09c)
-	t_object_registration<t_adv_medicine_wagon> k_registration(k_adv_object_medicine_wagon);
+	t_object_registration<t_adv_medicine_wagon> const k_registration(k_adv_object_medicine_wagon);
 }
 
 VA(0x00446970, 0x11f)

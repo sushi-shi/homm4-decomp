@@ -116,16 +116,15 @@ src/game/adv_actor_model_cache.cpp	15	0
 include/game/adv_actor_model_cache.h	0	0	
 include/game/adventure_ai.h	4	0	
 src/game/adventure_ai.cpp	162	14	do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
-src/game/adventure_ai.cpp	162	13	do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
 src/game/adv_object_model.cpp	33	4	the two functions for the flags of the footprint stand in front of their callers, as the executable has them; the versions have names
 include/game/adv_object_model.h	11	0	
 src/game/adv_object_model_cache.cpp	2	0	
 include/game/adv_object_model_cache.h	0	0	
 src/game/adv_object_strings.cpp	10	0	
 include/game/adv_object_strings.h	0	0	
-src/game/adv_object_type.cpp	64	0	
-include/game/adv_object_type.h	6	0	
-include/game/adv_object_type_properties.h	14	0	
+src/game/adv_object_type.cpp	64	0	-
+include/game/adv_object_type.h	6	0	-
+include/game/adv_object_type_properties.h	14	0	-
 src/game/adv_ocean_bottle.cpp	2	0	
 include/game/adv_ocean_bottle.h	0	0	
 src/game/adv_prison.cpp	11	0	
@@ -243,11 +242,7 @@ include/game/adventure_treasure_map.h	0	0	-
 src/game/adventure_treasure_map.cpp	8	0	-
 include/game/ai_army_builder.h	0	0	-
 include/game/ai_army_data_cache.h	16	0	three members that nothing in Complete reads
-include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads
-src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses
 include/game/ai_importance.h	0	0	-
-include/game/ai_town_data_cache.h	6	0	-
-src/game/ai_town_data_cache.cpp	2	0	-
 include/game/alignment_relationship.h	0	0	-
 src/game/alignment_relationship.cpp	1	0	-
 include/game/angle.h	1	0	-
@@ -309,8 +304,6 @@ src/game/attack.cpp	19	0	resolve names the ids of the creatures in front of thre
 include/game/attack_angle.h	0	0	-
 include/game/attackable_object.h	6	0	-
 src/game/attackable_object.cpp	15	0	-
-include/game/attackable_obstacle.h	1	0	-
-src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
 
 # 3: automatic_spells to combat_context_army
 include/game/automatic_spells.h	0	0	-
@@ -627,7 +620,6 @@ include/game/creature_traits.h	2	0	-
 src/game/creature_traits.cpp	24	0	which two creatures is_ownable leaves out is chosen
 include/game/default_artifacts.h	0	0	-
 src/game/default_artifacts.cpp	96	0	k_artifact_effect_creature_defense of Angel's Blade should be k_artifact_effect_demon_slayer; read twice
-src/game/default_artifacts.cpp	96	0	-
 
 # 5: default_heroes to help_balloon
 include/game/default_heroes.h	4	0	-
@@ -1245,10 +1237,7 @@ src/game/scenario_cut_scene_info.cpp	6	0	-
 src/game/scenario_info_window.cpp	5	0	-
 src/game/school_of_magic.cpp	16	0	read twice
 src/game/score_computer.cpp	6	0	-
-include/game/adv_object_type.h	6	0	-
-include/game/adv_object_type_properties.h	14	0	-
 include/game/map_renderer.h	4	0	-
-src/game/adv_object_type.cpp	64	0	-
 src/game/map_renderer.cpp	230	0	draw_tile_passability: an assertion of 2002 that costs another function; two lines chosen against the debug build
 
 # 8: scrollbar_bitmaps to windows_rect

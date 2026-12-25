@@ -3785,11 +3785,13 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 		assert(number->second == group_number);
 }
 
-// Evidence: 2002 has a variable `neighbor` in the last loop too. With it all 91 distances agree and SP5 is exact, but the compiler of the
-// Chinese edition gives 61.54 in every form measured that keeps the calls of 2002, so Complete's text is another one here. Without the
-// variable both are exact. That it was this one is chosen, not proven: without `result` and its assert, or without three of the four
-// asserts, both are exact too. The loops without braces are chosen as well: with braces round the two over the footprint no form measured
-// is exact with both.
+// Evidence: all 91 calls of 2002 stand at their distances. That the two loops over the footprint have no braces is chosen, not proven: with
+// both pairs SP5 copies one call too many.
+//
+// Evidence: the compiler of the Chinese edition gives 61.54, and one decision does it. In the copied insert of ferry_points the constructor of
+// the pair that insert returns costs 41 and has a budget of 41; there it is a call. Something is 6 tuples cheaper in their text, or a helper
+// dearer. Exact with both would be: the last loop without `neighbor`, no `result` with its assert, or three asserts fewer, all against 2002;
+// or `result(left)` in operator+ (adv_map_point.h), but then the transitions of the roads (0x8c3180) are wrong with SP5.
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {
@@ -3873,7 +3875,11 @@ void t_adventure_map::calculate_ferry_groups() const
 				i++;
 			}
 			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
-				calculate_ferry_groups_push(point + get_direction_offset(direction), points, tested);
+			{
+				t_level_map_point_2d neighbor = point + get_direction_offset(direction);
+
+				calculate_ferry_groups_push(neighbor, points, tested);
+			}
 		}
 		assert(!group.empty());
 		m_ferry_groups.push_back(group);

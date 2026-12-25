@@ -935,8 +935,8 @@ void t_adventure_ai::calculate_threat()
 	}
 
 	t_caravan_set const&          caravans = m_map.get_caravans();
-	t_caravan_set::const_iterator caravan_iter = caravans.begin();
-	t_caravan_set::const_iterator caravan_end = caravans.end();
+	t_caravan_set::const_iterator caravan_iter(caravans.begin());
+	t_caravan_set::const_iterator caravan_end(caravans.end());
 
 	while (caravan_iter != caravan_end)
 	{
@@ -2085,6 +2085,7 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 }
 
 // Sets the path of the army to an enemy near it, or to a free cell. The new direction is one where it has much space.
+// Evidence: exact in the Chinese edition too with get_direction_offset(i) in place of the table, which came later.
 VA(0x004814b0, 0xe1c)
 t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_army& army, int direction, int movement,
                                                                              bool only_enemies, bool any_direction,
@@ -2360,14 +2361,17 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 					continue;
 
 				t_adventure_path path;
+				bool             is_reached = path_finder.get_path(point, path);
 
-				if (path_finder.get_path(point, path))
+				if (!is_reached)
 				{
-					enemy_player = enemy->get_owner();
-					is_attacking = true;
-					army.set_path(path);
-					break;
+					assert(false);
+					continue;
 				}
+				enemy_player = enemy->get_owner();
+				is_attacking = true;
+				army.set_path(path);
+				break;
 			}
 			else
 			{
@@ -2380,13 +2384,16 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 				        && !should_neutral_army_attack(army, *garrison)
 				    || path_finder.get_existing_data(point).enemy_near)
 					continue;
-				if (dynamic_cast<t_owned_adv_object*>(object) == 0)
-					continue;
-
-				t_adventure_path path;
-
-				if (path_finder.get_path(point, path))
+				if (dynamic_cast<t_owned_adv_object*>(object) != 0)
 				{
+					t_adventure_path path;
+					bool             is_reached = path_finder.get_path(point, path);
+
+					if (!is_reached)
+					{
+						assert(false);
+						continue;
+					}
 					enemy_player = object->get_owner();
 					is_attacking = true;
 					army.set_path(path);
@@ -3435,6 +3442,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 	return result.first->second;
 }
 
+// Evidence: exact in the Chinese edition too with get_direction_offset(direction) in place of the table, which came later.
 VA(0x00485fb0, 0x555)
 std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_adventure_map* map, t_adventure_object const* object,
                                                                         t_player* player)

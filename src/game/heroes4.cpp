@@ -95,11 +95,11 @@ void t_gray_window::paint(t_paint_surface& surface)
 	int             skip = bitmap->get_pitch() - rect.width() * sizeof(unsigned short);
 	unsigned short* dest = bitmap->get_data_ptr();
 
-	for (int y = rect.height(); y > 0; y--)
+	for (int y = 0; y < rect.height(); y++)
 	{
-		for (int x = rect.width(); x > 0; x--)
+		for (int x = 0; x < rect.width(); x++)
 			*dest++ = color;
-		dest = t_abstract_bitmap<unsigned short>::byte_increment(dest, skip);
+		dest = bitmap->byte_increment(dest, skip);
 	}
 }
 

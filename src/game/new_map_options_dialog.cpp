@@ -565,7 +565,6 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 	return button;
 }
 
-// Not exact: the calls agree with 2002, but the inline budget lacks a few calls or tuples behind the difficulty box.
 VA(0x007c1e20, 0x3160)
 void t_new_map_options_dialog::create_controls()
 {
@@ -577,29 +576,29 @@ void t_new_map_options_dialog::create_controls()
 	t_screen_point          point;
 	t_text_window*          text_window;
 	t_bitmap_layer const*   layer;
-	t_bitmap_layer_window*  player_box;
+	t_window*               player_box;
 	t_toggle_button*        guard_button;
 
 	rect = m_bitmaps->find("name_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_name, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 	rect = m_bitmaps->find("team_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_team, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 	rect = m_bitmaps->find("alignment_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_alignment,
 	                                t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 	rect = m_bitmaps->find("color_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_color, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 	rect = m_bitmaps->find("difficulty_text")->get_rect() + origin;
 	m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), k_text_difficulty,
 	                                      t_pixel_24(0, 0, 0), false, false);

@@ -15,5 +15,16 @@ file	functions	changed	left
 # 6: hero to new_map_dialog
 
 # 7: new_map_options_dialog to scrollbar
+include/game/obelisk_color.h	0	0	loops that begin with t_obelisk_color(0) in adventure_map and adventure_frame
+include/game/obelisk_data.h	2	0	-
+include/game/password_challenge_listener.h	0	0	-
+include/game/password_entry_listener.h	0	0	-
+include/game/puzzle_window.h	0	0	-
+include/game/report_combat_results.h	0	0	-
+src/game/obelisk_data.cpp	6	1	-
+src/game/password_challenge_listener.cpp	6	4	the loop of is_finished stands twice, as in the original
+src/game/password_entry_listener.cpp	7	2	the loop of is_finished stands twice, as in the original
+src/game/puzzle_window.cpp	10	3	two errors of the original
+src/game/report_combat_results.cpp	23	5	-
 
 # 8: scrollbar_bitmaps to windows_rect

@@ -29,6 +29,8 @@ what is left to judge is names, constants and comments. The others get the full 
 
 | Function | Finding | Why it stays |
 | --- | --- | --- |
+| `t_password_challenge_listener::wait_for_passwords` `0x007d8e80`, `t_password_entry_listener::wait_for_passwords` `0x007da6f0` | the loop of `is_finished` is written out a second time | the original has it so: the Mac version lacks the second test of `m_is_cancelled`, and a call of `is_finished` is refused by both compilers |
+| `send_combat_report` `0x007fc5b0`, `send_prisoner_message` `0x007fe3b0` | `if (!send(...)) return;` as the last statement, and a plain pointer beside the counted one | without them the functions are not exact (83 to 98 percent) |
 
 ## Errors of the original
 

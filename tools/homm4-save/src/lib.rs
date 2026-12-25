@@ -43,7 +43,9 @@ pub use artifact::{
     Effect, Fragment, InCombat, Income, MagicWeapon, Movement, OneAbility, OneSkill, OneSpell, Properties, SizedSet,
     Slot, SpellCharges, SpellCost, SpellWithAttack, Spells, Strength, Target, Zero,
 };
-pub use buffer::{Buffer, CaravanState, Contents, ObjectState, Package, Packing, Shrouds, Tiles, WholeObject};
+pub use buffer::{
+    Buffer, CampaignState, CaravanState, Contents, ObjectState, Package, Packing, Shrouds, Tiles, WholeObject,
+};
 pub use caravan::{Caravan, CaravanCache, CaravanCaches, CaravanCopy, ObjectCache, SmallPlace};
 pub use carryover::*;
 pub use combat::SavedCombat;

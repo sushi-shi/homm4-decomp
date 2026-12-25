@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_network_message::get_sender_id() const	773e76967b93	not in 2002
-t_network_message::get_type()	3e2741cb0a10	not in 2002
+t_network_message::get_type()	12a16de2a80f	the types of get and put are now those of the Mac's instances; nothing else changed; before: not in 2002
 t_network_message::set_sender_id(unsigned long)	f3e024ac3700	not in 2002
 t_network_message::t_network_message(const void *, int)	c1b5a6304db8	not in 2002
 t_network_message::t_network_message(int)	b744cc49b548	not in 2002

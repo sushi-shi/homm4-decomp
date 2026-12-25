@@ -31,7 +31,7 @@ DATA(0x00aa6ec8)
 static std::string const k_bridge_keyword = "bridge";
 DATA(0x00aa6eb8)
 static std::string const k_yes_keyword = "yes";
-// Dead in retail (never used):
+// Dead in retail (never used).
 DATA(0x00aa6ea8)
 static std::string const k_no_keyword = "no";
 

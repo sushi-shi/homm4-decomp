@@ -519,6 +519,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 		}
 		return check_bodies(target, help);
 	case k_spell_armageddon:
+		// Its text says "all targets", but the caster is spared.
 		if (&target == caster)
 			return false;
 		return true;

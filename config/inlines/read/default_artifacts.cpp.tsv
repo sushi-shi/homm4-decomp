@@ -22,14 +22,14 @@ get_ability(t_creature_ability, t_artifact_target)	81fb057af5ce	read beside 2002
 get_aiffes_mandolin()	2451aec11614	read beside 2002, nothing lost
 get_archmage_ability()	079659e2d3d6	read beside 2002, nothing lost
 get_armor(int)	e7be37a02f7a	read beside 2002, nothing lost
-get_badge_of_courage()	897a795458ff	read beside 2002, nothing lost
+get_badge_of_courage()	897a795458ff	read twice: the target leaves out the heroes, the text says all friendly targets
 get_battle_mage_ability()	2a2fd86819eb	read beside 2002, nothing lost
 get_beast_lord_ability()	2390189515ca	read beside 2002, nothing lost
 get_beastmaster_ability()	2db72b2a0cbc	read beside 2002, nothing lost
 get_caduceus()	c3d727dbe02c	read beside 2002, nothing lost
 get_cast_once_in_combat(t_spell, t_artifact_target, int)	38f687cb373f	read beside 2002, nothing lost
 get_class_ability(t_hero_class)	e264f794f65d	read beside 2002, nothing lost
-get_class_definitions(int &)	9123b089f5f9	read beside 2002, nothing lost
+get_class_definitions(int &)	9123b089f5f9	read twice: compared with the texts of the classes; the Summoner gets 10 and not 20
 get_class_effects(t_hero_class)	d1eeb5906667	read beside 2002, nothing lost
 get_cloak_of_darkness()	630a6c29bbd4	read beside 2002, nothing lost
 get_combat_movement(t_artifact_target, int)	2b742611c5e5	read beside 2002, nothing lost
@@ -38,7 +38,7 @@ get_damage(int)	7edda635f81b	read beside 2002, nothing lost
 get_default_artifact(t_artifact_type)	e96c5e0f7af4	compiled without m_is_combined in t_artifact, which is Complete's: equal
 get_defense(bool, bool, t_artifact_target, int)	db48df00ed6b	read beside 2002, nothing lost
 get_defense(int)	8386938948cd	read beside 2002, nothing lost
-get_definitions(int &)	60f358945062	binding liquid and cloud of despair are get_potion() as in 2002 (put in); compiled without the 16 rows of The Gathering Storm and with the brimstone breastplate as get_magic_armor() of a spell, which Complete replaced by the ability: equal; before: the artifacts of the expansions are Complete's; read by calls, the shared rows agree
+get_definitions(int &)	60f358945062	read twice: compared with the texts of the artifacts; a hero without the skill gets less than Basic from three of them; two wands differ
 get_demonary(int)	acd4930368d3	read beside 2002, nothing lost
 get_effects(t_artifact_type)	519aafaaeaca	read beside 2002, nothing lost
 get_elemental_ring()	bb58487a63a2	read beside 2002, nothing lost
@@ -85,7 +85,7 @@ get_staff_of_death()	44c8284e242f	read beside 2002, nothing lost
 get_staff_of_disruption()	c8ddc5e8692c	read beside 2002, nothing lost
 get_staff_of_enchantment()	42a597cfccb6	read beside 2002, nothing lost
 get_staff_of_summoning()	c5836d51cbd8	read beside 2002, nothing lost
-get_staff_of_the_witch_king()	9ffd85ba3878	read beside 2002, nothing lost
+get_staff_of_the_witch_king()	9ffd85ba3878	read twice: Fireball is missing in the list, the text says all Chaos spells of direct damage
 get_statue(int)	4b9d38c4a6b5	read beside 2002, nothing lost
 get_statue_piece(int, int)	f912d4b78735	read beside 2002, nothing lost
 get_summoning_scarab()	e598bf5880a2	read beside 2002, nothing lost

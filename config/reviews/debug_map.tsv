@@ -28,13 +28,13 @@ types	adventure_map	?distribute_artifacts@?%c:\work\game\adventure_map.cpp@*	0x4
 types	adventure_map	??0t_adventure_map@*	0x4ccf40 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?initialize@t_adventure_map@*	0x4ce030 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?read_tile@t_adventure_map@*	Inline in Complete; the code around it agrees with ours.
-types	adventure_map	?read_from_map@t_adventure_map@*	0x4d12d0 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?read_from_map@t_adventure_map@*	0x4d12d0 takes as many bytes of arguments as ours, by its ret. The data carried in is const, as for read_game_file.
 types	adventure_map	?write@t_adventure_map@*	0x4d2190 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?read@t_adventure_map@*	0x4d44a0 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?record_replay_shroud@t_adventure_map@*	0x4e2590 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?record_update_event@t_adventure_map@*	0x4e3fd0 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?update_event_buffer@t_adventure_map@*	0x4e4b70 takes as many bytes of arguments as ours, by its ret.
-types	adventure_map	?get_carry_in_data@t_adventure_map@*	0x4e5990 writes a counted pointer through a hidden argument.
+types	adventure_map	?get_carry_in_data@t_adventure_map@*	0x4e5990 writes a counted pointer through a hidden argument, and read_game_file takes it without a second one: so it is const.
 types	adventure_spell	??0t_dialog_healing_target@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
 types	adventure_spell	??0t_dialog_adv_spell_target@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
 types	adventure_spell	??0t_dialog_mana_target@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
@@ -149,7 +149,7 @@ types	main_menu	??0t_main_menu@*	Complete has one t_network_manager instead of a
 types	main_menu	?start_campaign@t_main_menu@*	Complete tells the expansions apart.
 types	main_menu	?start_new_campaign@*	Complete tells the expansions apart.
 types	main_menu	?launch_new_game@*	Complete has one t_network_manager instead of a session that is passed along.
-types	main_menu	?read_game_file@*	0x76f950 reads these arguments.
+types	main_menu	?read_game_file@*	0x76f950 reads these arguments. Its callers turn a t_counted_ptr<t_carryover_data> into a t_counted_const_ptr, one unwind state more.
 types	main_menu	?read_new_game@*	0x76fed0 reads these arguments.
 types	main_menu	?read_saved_game@*	0x770540 reads these arguments.
 types	main_menu	?read_network_game@*	0x7708e0 reads these arguments.
@@ -248,3 +248,17 @@ string	network_session	*	Complete has no t_network_session, and t_counted_thread
 string	combat_window	*	The objects of the battlefield have no numbers in Complete, so there is no get_battlefield_id with its assert.
 string	adventure_map_window	*failed*	The program has none of these texts: t_constructor_failure gives no reason in Complete.
 variable	run_combat	?g_waiting_*_ptr@@*	The .bss of Complete has no place for them between _$S112 and Wios_init.
+inline	*	?spend@t_player@@*	Ordinary in Complete: it stands behind net_send_funds, which it calls, in player, although earlier objects call it.
+inline	*	?gain@t_player@@*	Ordinary in Complete, as spend.
+inline	adventure_ai	?set_funds@t_player@@*	Ordinary in Complete, as spend.
+inline	adventure_frame	?set_to_computer@t_player@@*	Ordinary in Complete: 0x7e4290 stands in player, although adventure_frame, an earlier object, calls it.
+inline	adv_blacksmith	?update_funds@t_adventure_frame@@*	Ordinary in Complete: 0x4b6aa0 stands in adventure_frame, although adv_blacksmith, an earlier object, calls it.
+inline	adventure_frame	??1t_turn_duration_timer@@*	The compiler's own in 2002. Complete's closes the window, and the class has a file of its own.
+inline	default_artifacts	?set_effects@t_artifact@@*	Ordinary in Complete: 0x547eb0 stands in artifact, where nothing calls it.
+inline	dialog_caravan_creation	?set_change_handler@t_creature_array_window@@*	Ordinary in Complete: 0x647ad0 stands in creature_array_window, where nothing calls it.
+inline	campaign_file_header	??0t_multi_scenario_campaign_file_header@@*	Ordinary in Complete: 0x5a9520 stands far in front of its only user, create_and_read.
+inline	combat_creature	?can_use_rebirth@t_combat_creature@@*	Ordinary in Complete: 0x5ebed0 stands in combat_creature, where nothing in front of it calls it.
+inline	combat_spell_single_target	??0t_abstract_combat_ai_spell_action@@*	Ordinary in Complete: 0x5dfe00 stands in combat_ai, where nothing calls it.
+inline	adventure_map	?is_*@t_adventure_map@@QBE_NABUt_level_map_point_2d@@@Z	Inline in Complete: it has no copy, and the other units that ask have the body in them.
+inline	battlefield	?cell_to_screen_point@t_battlefield@@*	Inline in Complete, as is_land of t_adventure_map.
+inline	adventure_events_base	?get_team_turn_on@t_adventure_event_base@@*	Inline in Complete, as is_land of t_adventure_map.

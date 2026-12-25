@@ -25,6 +25,8 @@ namespace
 	DATA(0x00a8f078)
 	t_register_with_type<t_adv_magic_gem> const k_registration(k_adv_object_magic_gem);
 
+	// What the gem is worth to the computer. It counts the sapphire as 12 hit points and the ruby
+	// as 2 to 4 points of damage; the hero gets 6 points of defense or of attack.
 	float value_of_gem(t_creature_stack const& stack, t_magic_gem_type type)
 	{
 		t_hero const* hero = stack.get_const_hero();

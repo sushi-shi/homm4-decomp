@@ -18,7 +18,7 @@ t_dialog_box::t_dialog_box(t_window* parent)
 	m_is_dragging = false;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_dialog_box::t_dialog_box(t_screen_rect const& rect, t_window* parent)
 	: t_window_background(dialog_box_cache.get(), rect, parent)
 {

@@ -3,7 +3,7 @@ name	hash	note
 t_campaign_file::get_data_buffer()	8ab21ce86ecd	read beside 2002, no difference
 t_campaign_file::load_campaign_file(std::streambuf &)	b4cf39bf15d5	read beside 2002, no difference
 t_campaign_file::load_campaign_file(std::string &)	c69f3bfca4d1	read beside 2002, no difference
-t_campaign_file::read(std::streambuf &)	4e5915013390	read beside 2002, no difference
+t_campaign_file::read(std::streambuf &)	4e5915013390	the types of get and put are now those of the Mac's instances; nothing else changed; before: read beside 2002, no difference
 t_campaign_file::save_campaign_file(std::streambuf &) const	14a3bede608d	read beside 2002, no difference
 t_campaign_file::t_campaign_file()	694f28447ea0	read beside 2002, no difference
 t_campaign_file::write(std::streambuf &) const	0b5d04a8e8c0	read beside 2002, no difference

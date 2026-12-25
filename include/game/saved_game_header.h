@@ -39,12 +39,15 @@ struct t_saved_game_header
 	bool                is_password_protected;        // from 56
 	bool                is_present[k_max_players];    // from 48
 	t_difficulty        difficulty;                   // from 29
-	long                id;                           // a random number
+	int                 id;                           // a random number
 	int                 size;                         // rows, and columns
 	int                 teams[k_max_players];         // from 49, else 1
 	int                 turn_duration;                // from 51: in milliseconds, 0 without a limit
+	// Evidence: long, although read() takes an int from the stream: with an int member the compiler
+	// copies other helpers into t_adventure_map::read.
 	long                version;                      // from 12 to 58
-	int                 expansion;                    // from 57
+	// Chosen for the match, not proven: long, of which put<int> makes a copy.
+	long                expansion;                    // from 57
 }; // SIZE(t_saved_game_header, 0xb4)
 
 int  get_saved_game_version();

@@ -394,8 +394,8 @@ bare number:in code	src/game/combat_terrain_map.cpp	if (movement > [24]00)	Only 
 bare number:in code	src/game/combat_terrain_map.cpp	*.cost*	The cost of a step, where 100 is that on ordinary ground.
 bare number:in code	src/game/combat_user_action.cpp	if (square >= 25)	The square of five pixels.
 bare number:in code	src/game/combat_window.cpp	*high* 255*	The greatest height that a vertex can store.
-bare number:in code	src/game/fire_ring.cpp	radius = 24;	In eighths of a cell.
-bare number:in code	src/game/fire_ring.cpp	*distance *	In eighths of a cell.
+bare number:in code	src/game/fire_ring.cpp	radius = 24;	In sixteenths of a cell.
+bare number:in code	src/game/fire_ring.cpp	*distance *	In sixteenths of a cell.
 bare number:in code	src/game/fire_ring.cpp	get_basic_target_list(battlefield, position, 0, 3, targets);	The size of the creature in the middle; here none stands there.
 bare number:in code	src/game/attack.cpp	*m_attacker_count + 9) / 10*	One of ten attackers, rounded up.
 bare number:in code	src/game/attack.cpp	k_combat_random_hypnotize) < 3	Three of the ten numbers of the roll.
@@ -411,17 +411,17 @@ bare number:in code	src/game/spell_sparks.cpp	int *arc = 180;	An angle in degree
 bare number:in code	src/game/spell_sparks.cpp	int *range = 3;*	The comment says what it is.
 bare number:in code	src/game/threat_footprint.cpp	if (is_threatened && arc < 360)	An angle in degrees.
 bare number:in code	src/game/summon_obstacle.cpp	if (distance < 5)	In cells: so near to a creature nothing is placed.
-bare number:in code	src/game/summoning_spell.cpp	points = battlefield.get_placement_points(center, *creature, 64);	In cells: how far from the middle a place is looked for.
+bare number:in code	src/game/summoning_spell.cpp	points = battlefield.get_placement_points(center, *creature, 64);	In sixteenths of a cell: places up to four cells farther than the nearest one count too.
 bare number:in code	src/game/summoning_spell.cpp	int *best = 7;	The greatest difference that two of the eight directions can have.
 bare number:in code	src/game/abstract_combat_creature.cpp	if (resistance >= 100)	A percentage.
-bare number:in code	src/game/ai_combat_data_cache.cpp	maximum_distance = *	In eighths of a cell.
+bare number:in code	src/game/ai_combat_data_cache.cpp	maximum_distance = *	In sixteenths of a cell.
 bare number:in code	src/game/ai_combat_data_cache.cpp	int best_time = 100;	More turns than any path takes.
-bare number:in code	src/game/ai_combat_data_cache.cpp	radius = [0-9]*;	The radius of the spell or shot in the case above, in cells.
-bare number:in code	src/game/ai_combat_data_cache.cpp	*radius * 8,*	In eighths of a cell.
+bare number:in code	src/game/ai_combat_data_cache.cpp	radius = [0-9]*;	The radius of the spell or shot in the case above, in halves of a cell.
+bare number:in code	src/game/ai_combat_data_cache.cpp	*radius * 8,*	In sixteenths of a cell.
 bare number:in code	src/game/ai_combat_data_cache.cpp	(creature.get_footprint_size() + radius) * 2 + 4)	In halves of a cell.
 bare number:in code	src/game/ai_combat_data_cache.cpp	mark_circles(battlefield, map, creature, value, 0, 6);	The argument is minimum_radius, in cells.
 bare number:in code	src/game/ai_value.cpp	*get_level() + 10 + power)*	The formula of the damage of a spell, by the skill and the level.
-bare number:in code	src/game/battlefield.cpp	limit = (attacker.get_attack_range() * 2 *	The reach on both sides, in eighths of a cell.
+bare number:in code	src/game/battlefield.cpp	limit = (attacker.get_attack_range() * 2 *	Half of the reach on both sides, in sixteenths of a cell.
 bare number:in code	src/game/creature_stack.cpp	result = 4;	What the damage of a shot is divided by.
 bare number:in code	include/game/adv_object_model.h	m_right_edges_blocked(4, false)*	The four corners and edges of an object of one cell.
 bare number:in code	src/game/stoning_animation.cpp	saturation -= 16;	How much color each step takes.

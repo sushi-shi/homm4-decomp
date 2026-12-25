@@ -297,7 +297,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 		}
 		else
 		{
-			std::vector<bool> unused(cells_impassable.size(), false);
+			std::vector<bool> unused(cells_impassable.size(), false); // Dead in retail (never read): it has a value for each cell
 
 			if (!read_bool_array(stream, unused))
 				return false;

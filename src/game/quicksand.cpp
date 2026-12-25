@@ -159,7 +159,7 @@ public:
 	virtual bool            left_click(t_screen_point const& point);
 
 protected:
-	bool can_cast(t_map_point_2d const& cell) const;
+	bool can_cast(t_map_point_2d const& point) const;
 	int  count_squares(t_map_point_2d const& cell) const; // that quicksand at the cell would add
 	void eliminate_extra_points();
 	bool get_map_point(t_screen_point const& point, t_map_point_2d& cell) const;

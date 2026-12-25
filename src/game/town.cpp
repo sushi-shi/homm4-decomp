@@ -3029,7 +3029,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	}
 	if (version == 8 || version == 9)
 	{
-		bool unused = get<bool>(stream);
+		bool unused = get<bool>(stream); // Dead in retail (never read): only these two versions have it
 	}
 	if (version < 12)
 		m_prisoners.clear();

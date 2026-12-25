@@ -89,7 +89,7 @@ t_new_game_details_dialog::t_new_game_details_dialog(bool show_size, bool show_d
 }
 
 VA(0x007aecf0, 0x613)
-void t_new_game_details_dialog::add_item(std::string const& name, bool* flag, std::string const& text,
+void t_new_game_details_dialog::add_item(std::string const& name, bool* is_shown, std::string const& text,
                                          t_bitmap_group* layout)
 {
 	t_screen_rect       rect;
@@ -106,9 +106,9 @@ void t_new_game_details_dialog::add_item(std::string const& name, bool* flag, st
 
 	t_toggle_button* button = new t_toggle_button(g_checkbox.get(), rect.top_left(), this, false, "");
 
-	button->set_pressed(*flag);
+	button->set_pressed(*is_shown);
 	button->set_click_handler(
-		add_2nd_argument(bound_handler(*this, &t_new_game_details_dialog::button_clicked), flag));
+		add_2nd_argument(bound_handler(*this, &t_new_game_details_dialog::button_clicked), is_shown));
 	set_help(button, help, name);
 	rect = layout->find((name + "_text").c_str())->get_rect();
 
@@ -120,7 +120,7 @@ void t_new_game_details_dialog::add_item(std::string const& name, bool* flag, st
 }
 
 VA(0x007af310, 0x13)
-void t_new_game_details_dialog::button_clicked(t_button* button, bool* flag)
+void t_new_game_details_dialog::button_clicked(t_button* button, bool* is_shown)
 {
-	*flag = button->is_pressed();
+	*is_shown = button->is_pressed();
 }

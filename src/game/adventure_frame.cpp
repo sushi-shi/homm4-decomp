@@ -4941,12 +4941,12 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 	}
 	else
 	{
-		int local = get_local_player_number(m_map);
+		int local_player_number = get_local_player_number(m_map);
 
-		if (local == -1)
+		if (local_player_number == -1)
 			return;
 
-		int next = get_next_human_player(m_map, local);
+		int next = get_next_human_player(m_map, local_player_number);
 
 		if (next == -1)
 			return;

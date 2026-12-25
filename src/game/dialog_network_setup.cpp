@@ -983,7 +983,7 @@ VA(0x006e3220, 0x16b6)
 void t_network_setup::create_text()
 {
 	t_help_block const&     help = get_help_block("multiplayer_setup");
-	t_counted_ptr<t_window> unused; // Dead in retail (never used): the game sets it to zero
+	t_counted_ptr<t_window> unused_window; // Dead in retail (never used): the game sets it to zero
 	t_screen_rect           rect;
 	t_text_window*          window;
 

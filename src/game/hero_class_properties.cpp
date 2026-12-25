@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include "alignment_relationship.h"
+#include "elements_of.h"
 #include "enum_map.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -179,7 +180,7 @@ t_class_properties::t_class_properties(t_class_data const& data)
 
 	alignment = data.alignment;
 	keyword = data.keyword;
-	for (unsigned int i = 0; i < sizeof(data.skills) / sizeof(data.skills[0]); i++)
+	for (unsigned int i = 0; i < ELEMENTS_OF(data.skills); i++)
 	{
 		if (data.skills[i] == k_skill_none)
 			break;
@@ -195,7 +196,7 @@ t_hero_class_keyword_list::t_hero_class_keyword_list()
 	t_char_ptr_pair pair;
 
 	reserve(k_hero_class_count);
-	for (unsigned int i = 0; i < sizeof(k_class_data) / sizeof(k_class_data[0]); i++)
+	for (unsigned int i = 0; i < ELEMENTS_OF(k_class_data); i++)
 	{
 		pair.value = k_class_data[i].hero_class;
 		pair.name = k_class_data[i].keyword;
@@ -316,7 +317,7 @@ static void set_data()
 	if (s_data_set)
 		return;
 	s_data_set = true;
-	for (unsigned int i = 0; i < sizeof(k_class_data) / sizeof(k_class_data[0]); i++)
+	for (unsigned int i = 0; i < ELEMENTS_OF(k_class_data); i++)
 	{
 		t_class_data const& data = k_class_data[i];
 		t_class_properties  properties(data);
@@ -450,7 +451,7 @@ bool is_spellcaster(t_hero_class hero_class)
 	{
 		s_is_spellcaster_set = true;
 		memset(s_is_spellcaster, 0, sizeof(s_is_spellcaster));
-		for (unsigned int i = 0; i < sizeof(k_spellcasters) / sizeof(k_spellcasters[0]); i++)
+		for (unsigned int i = 0; i < ELEMENTS_OF(k_spellcasters); i++)
 			s_is_spellcaster[k_spellcasters[i]] = true;
 	}
 	return s_is_spellcaster[hero_class];

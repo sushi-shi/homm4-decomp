@@ -1990,7 +1990,7 @@ void t_adventure_ai::do_neutral_player()
 		do
 			++iter;
 		while (iter != m_map.get_armies_end() && ((*iter)->get_owner() != 0 || (*iter)->is_graveyard()));
-		int patrol_type = army->get_patrol_type();
+		t_patrol_type patrol_type = army->get_patrol_type();
 
 		if (patrol_type == k_patrol_guard)
 		{

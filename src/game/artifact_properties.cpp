@@ -11,6 +11,7 @@
 #include "artifact_keyword.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_pool.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "enum_operators.h"
 #include "installed_expansion.h"
@@ -127,7 +128,7 @@ static t_external_string const k_parchment_text("parchment.artifact");
 VA(0x00550820, 0x8b)
 static t_artifact_file read_file_id(std::string keyword)
 {
-	for (t_artifact_file i = t_artifact_file(0); i < sizeof(k_file_keywords) / sizeof(k_file_keywords[0]); enum_incr(i))
+	for (t_artifact_file i = t_artifact_file(0); i < ELEMENTS_OF(k_file_keywords); enum_incr(i))
 	{
 		if (stricmp(k_file_keywords[i], keyword.c_str()) == 0)
 			return i;
@@ -165,9 +166,9 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 
 		unsigned int i;
 
-		for (i = 0; i < sizeof(k_cut_artifacts) / sizeof(k_cut_artifacts[0]); i++)
+		for (i = 0; i < ELEMENTS_OF(k_cut_artifacts); i++)
 			s_properties[k_cut_artifacts[i]].is_cut = true;
-		for (i = 0; i < sizeof(k_gathering_storm_artifacts) / sizeof(k_gathering_storm_artifacts[0]); i++)
+		for (i = 0; i < ELEMENTS_OF(k_gathering_storm_artifacts); i++)
 		{
 			s_properties[k_gathering_storm_artifacts[i]].expansion = 1;
 			if (get_installed_expansion() == 0)
@@ -368,7 +369,7 @@ t_spell get_potion_effect(t_artifact_type artifact)
 			{ k_artifact_potion_of_speed,           k_spell_speed_potion },
 			{ k_artifact_potion_of_strength,        k_spell_strength_potion },
 		};
-		int const potion_count = sizeof(potions) / sizeof(potions[0]);
+		int const potion_count = ELEMENTS_OF(potions);
 		int       i;
 
 		s_effects_ready = true;

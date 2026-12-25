@@ -26,6 +26,7 @@
 #include "dialog_charm.h"
 #include "dialog_enemy_runs.h"
 #include "dialog_full_army.h"
+#include "elements_of.h"
 #include "enemy_charm_result.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -1740,7 +1741,7 @@ void t_army::compute_initial_alignment_and_xp()
 		}
 	}
 	best = -1;
-	for (i = 0; i < sizeof(experience) / sizeof(experience[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(experience); i++)
 	{
 		if (experience[i] > best)
 		{

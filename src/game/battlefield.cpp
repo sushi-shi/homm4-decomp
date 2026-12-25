@@ -520,7 +520,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	}
 }
 
-// The October 2002 build constructs an object without arguments before anything else. That it is a t_screen_point is
+// Evidence: the October 2002 build constructs an object without arguments before anything else. That it is a t_screen_point is
 // chosen, not proven (a map point fits as well), and so is the variable for the generator (one for the player in the
 // first loop fits as well). `int i;` at the top is needed too: declared in the first `for`, the function is not exact.
 VA(0x00561150, 0x64e)
@@ -1618,7 +1618,7 @@ bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d
 	t_map_point_2d            cell;
 	t_map_point_2d            offset;
 	bool const*               stamp = footprint.get();
-	bool                      is_creature = object.is_creature(); // never used
+	bool                      is_creature = object.is_creature(); // Dead in retail (never used)
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -1644,7 +1644,7 @@ bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d
 	t_map_point_2d            cell;
 	t_map_point_2d            offset;
 	bool const*               stamp = footprint.get();
-	bool                      is_creature = object.is_creature(); // never used
+	bool                      is_creature = object.is_creature(); // Dead in retail (never used)
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -3968,7 +3968,7 @@ int t_battlefield::get_range_factor(t_combat_creature const& creature, t_combat_
 	if (target.is_active(k_spell_sanctuary))
 		return 0;
 
-	t_map_point_2d     target_position = target.get_footprint_center(); // never used
+	t_map_point_2d     target_position = target.get_footprint_center(); // Dead in retail (never used)
 	t_ranged_result    result;
 	t_combat_creature* found = get_ranged_target(creature, target.get_footprint_center(), result, false, 0);
 

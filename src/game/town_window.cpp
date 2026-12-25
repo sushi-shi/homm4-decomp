@@ -120,25 +120,26 @@ DATA(0x00ad0980)
 t_bitmap_group_cache g_interface_1024("town.1024");
 DATA(0x00ad0978)
 t_bitmap_group_cache g_interface_1280("town.1280");
-DATA(0x00ad0960)
-static t_external_string const k_hotkeys_purchase_building("purchase_building.hot_keys");
-DATA(0x00ad0948)
-static t_external_string const k_hotkeys_hire_hero("hire_hero.hot_keys");
-DATA(0x00ad0930)
-static t_external_string const k_hotkeys_recruit_creature("recruit_creature.hot_keys");
-DATA(0x00ad0918)
-static t_external_string const k_hotkeys_mage_guild("mage_guild.hot_keys");
-DATA(0x00ad0900)
-static t_external_string const k_hotkeys_split_creatures("split_creatures.hot_keys");
-DATA(0x00ad08e8)
-static t_external_string const k_hotkeys_lordship("lordship.hot_keys");
-DATA(0x00ad08d0)
-static t_external_string const k_hotkeys_view_caravan("view_caravan_town.hot_keys");
-DATA(0x00ad08b8)
-static t_external_string const k_hotkeys_marketplace("marketplace.hot_keys");
 
 namespace
 {
+	DATA(0x00ad0960)
+	t_external_string const k_hot_key_purchase_building("purchase_building.hot_keys");
+	DATA(0x00ad0948)
+	t_external_string const k_hot_key_hire_hero("hire_hero.hot_keys");
+	DATA(0x00ad0930)
+	t_external_string const k_hot_key_recruit_creature("recruit_creature.hot_keys");
+	DATA(0x00ad0918)
+	t_external_string const k_hot_key_mage_guild("mage_guild.hot_keys");
+	DATA(0x00ad0900)
+	t_external_string const k_hot_key_split_creatures("split_creatures.hot_keys");
+	DATA(0x00ad08e8)
+	t_external_string const k_hot_key_lordship("lordship.hot_keys");
+	DATA(0x00ad08d0)
+	t_external_string const k_hot_key_view_caravan("view_caravan_town.hot_keys");
+	DATA(0x00ad08b8)
+	t_external_string const k_hot_key_marketplace("marketplace.hot_keys");
+
 	DATA(0x00ad08b0)
 	t_counted_ptr<t_dialog_cheat> g_cheats_window;
 	DATA(0x00ad08a8)
@@ -739,7 +740,7 @@ void t_town_window::create_buttons()
 	m_lord_button = new t_button(position, this);
 	m_lord_button->set_click_handler(
 		discard_argument<t_button*>(bound_handler(*this, &t_town_window::choose_lord)));
-	m_lord_button->add_hotkey(t_key_event(k_hotkeys_lordship.c_str()[0]));
+	m_lord_button->add_hotkey(t_key_event(k_hot_key_lordship.c_str()[0]));
 	m_lord_portrait = new t_bitmap_layer_window(0, t_screen_point(0, 0), m_lord_button);
 	m_lord_button->set_released_image(m_lord_portrait);
 	set_help(m_lord_button, help, "governer");
@@ -1067,7 +1068,7 @@ void t_town_window::create_garrison_window()
 
 	set_help(m_divide_button, help, "split");
 	m_divide_button->set_click_handler(bound_handler(*this, &t_town_window::divide_clicked));
-	m_divide_button->add_hotkey(t_key_event(k_hotkeys_split_creatures.c_str()[0]));
+	m_divide_button->add_hotkey(t_key_event(k_hot_key_split_creatures.c_str()[0]));
 	rect = display_layer->get_rect() - origin;
 	handler = bound_handler(*this, &t_town_window::set_dwelling_icons);
 	m_garrison_window = new t_creature_array_window(rect.top_left(), &m_town->get_garrison(), layout, 0, m_background,
@@ -1296,33 +1297,33 @@ void t_town_window::cancel_divide_mode()
 }
 
 DATA(0x00ad0800)
-static t_external_string const k_menu_purchase_building("town_purchase_building.misc");
+static t_external_string const k_text_purchase_building("town_purchase_building.misc");
 DATA(0x00ad07e8)
-static t_external_string const k_menu_hire_creature("town_hire_creature.misc");
+static t_external_string const k_text_hire_creature("town_hire_creature.misc");
 DATA(0x00ad07d0)
-static t_external_string const k_menu_hire_hero("town_hire_hero.misc");
+static t_external_string const k_text_hire_hero("town_hire_hero.misc");
 DATA(0x00ad07b8)
-static t_external_string const k_menu_mage_guild("town_mage_guild.misc");
+static t_external_string const k_text_mage_guild("town_mage_guild.misc");
 DATA(0x00ad07a0)
-static t_external_string const k_menu_use_blacksmith("town_use_blacksmith.misc");
+static t_external_string const k_text_use_blacksmith("town_use_blacksmith.misc");
 DATA(0x00ad0788)
-static t_external_string const k_menu_prison("town_prison.misc");
+static t_external_string const k_text_prison("town_prison.misc");
 DATA(0x00ad0770)
-static t_external_string const k_menu_skeleton_transformer("town_skeleton_transformer.misc");
+static t_external_string const k_text_skeleton_transformer("town_skeleton_transformer.misc");
 DATA(0x00ad0758)
-static t_external_string const k_menu_seminary("town_seminary.misc");
+static t_external_string const k_text_seminary("town_seminary.misc");
 DATA(0x00ad0740)
-static t_external_string const k_menu_university("town_university.misc");
+static t_external_string const k_text_university("town_university.misc");
 DATA(0x00ad0728)
-static t_external_string const k_menu_build_ship("town_build_ship.misc");
+static t_external_string const k_text_build_ship("town_build_ship.misc");
 DATA(0x00ad0710)
-static t_external_string const k_menu_choose_lord("town_choose_lord.misc");
+static t_external_string const k_text_choose_lord("town_choose_lord.misc");
 DATA(0x00ad06f8)
-static t_external_string const k_menu_create_caravan("town_create_caravan.misc");
+static t_external_string const k_text_create_caravan("town_create_caravan.misc");
 DATA(0x00ad06e0)
-static t_external_string const k_menu_view_caravans("town_view_caravans.misc");
+static t_external_string const k_text_view_caravans("town_view_caravans.misc");
 DATA(0x00ad06c8)
-static t_external_string const k_menu_handle_arriving_caravans("town_handle_arriving_caravans.misc");
+static t_external_string const k_text_handle_arriving_caravans("town_handle_arriving_caravans.misc");
 DATA(0x00ad06b0)
 static t_external_string const k_menu_build_all_buildings("town_build_all_buildings_cheat");
 
@@ -1334,22 +1335,22 @@ void t_town_window::town_menu(t_button* button)
 	std::string    text;
 
 	handler = bound_handler(*this, &t_town_window::menu_buy_building);
-	menu->add_item(k_menu_purchase_building, handler);
+	menu->add_item(k_text_purchase_building, handler);
 	handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::castle), 0);
-	menu->add_item(k_menu_hire_creature, handler);
+	menu->add_item(k_text_hire_creature, handler);
 	if (m_town->has(k_building_tavern))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::hire_hero), 0);
-		menu->add_item(k_menu_hire_hero, handler);
+		menu->add_item(k_text_hire_hero, handler);
 	}
 	if (m_town->has(k_building_mage_guild_1))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::mage_guild), 0);
-		menu->add_item(k_menu_mage_guild, handler);
+		menu->add_item(k_text_mage_guild, handler);
 	}
 	if (m_town->has(k_building_blacksmith))
 	{
-		text = replace_keywords(k_menu_use_blacksmith, "%blacksmith",
+		text = replace_keywords(k_text_use_blacksmith, "%blacksmith",
 		                        get_traits(m_town->get_type(), k_building_blacksmith).name);
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::blacksmith), 0);
 		menu->add_item(text, handler);
@@ -1357,39 +1358,39 @@ void t_town_window::town_menu(t_button* button)
 	if (m_town->has(k_building_prison))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::prison), 0);
-		menu->add_item(k_menu_prison, handler);
+		menu->add_item(k_text_prison, handler);
 	}
 	if (m_town->has(k_building_skeleton_transformer))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::skeleton_transformer), 0);
-		menu->add_item(k_menu_skeleton_transformer, handler);
+		menu->add_item(k_text_skeleton_transformer, handler);
 	}
 	if (m_town->has(k_building_seminary))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::seminary), 0);
-		menu->add_item(k_menu_seminary, handler);
+		menu->add_item(k_text_seminary, handler);
 	}
 	if (m_town->has(k_building_university))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::university), 0);
-		menu->add_item(k_menu_university, handler);
+		menu->add_item(k_text_university, handler);
 	}
 	if (m_town->has(k_building_shipyard))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::build_ship), 0);
-		menu->add_item(k_menu_build_ship, handler);
+		menu->add_item(k_text_build_ship, handler);
 	}
 	if (m_town->has(k_building_caravan))
 	{
 		handler = bound_handler(*this, &t_town_window::caravan_create);
-		menu->add_item(k_menu_create_caravan, handler);
+		menu->add_item(k_text_create_caravan, handler);
 		handler = bound_handler(*this, &t_town_window::caravan_view);
-		menu->add_item(k_menu_view_caravans, handler);
+		menu->add_item(k_text_view_caravans, handler);
 		handler = bound_handler(*this, &t_town_window::caravan_handle_arrivals);
-		menu->add_item(k_menu_handle_arriving_caravans, handler);
+		menu->add_item(k_text_handle_arriving_caravans, handler);
 	}
 	handler = bound_handler(*this, &t_town_window::choose_lord);
-	menu->add_item(k_menu_choose_lord, handler);
+	menu->add_item(k_text_choose_lord, handler);
 
 	t_adventure_map* map = m_town->get_map();
 
@@ -2760,33 +2761,33 @@ bool t_town_window::key_down(t_key_event event)
 		}
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_purchase_building.c_str()[0]))
+	if (event.check_key_event(k_hot_key_purchase_building.c_str()[0]))
 	{
 		menu_buy_building();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_hire_hero.c_str()[0]))
+	if (event.check_key_event(k_hot_key_hire_hero.c_str()[0]))
 	{
 		if (m_town->has(k_building_tavern))
 			hire_hero(0);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_recruit_creature.c_str()[0]))
+	if (event.check_key_event(k_hot_key_recruit_creature.c_str()[0]))
 	{
 		castle(0);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_view_caravan.c_str()[0], k_shift_modifier))
+	if (event.check_key_event(k_hot_key_view_caravan.c_str()[0], k_shift_modifier))
 	{
 		display_caravan_window();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_mage_guild.c_str()[0]))
+	if (event.check_key_event(k_hot_key_mage_guild.c_str()[0]))
 	{
 		mage_guild(0);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_marketplace.c_str()[0]))
+	if (event.check_key_event(k_hot_key_marketplace.c_str()[0]))
 	{
 		marketplace();
 		return true;

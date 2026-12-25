@@ -1,0 +1,19 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::read_path_data(std::streambuf &, t_adventure_path_data &)	fd494e8134e1	names2	2002 keeps the version in a local that nobody reads (patch handed to the owner)
+-::t_adjacent_point_pusher::scanner(const t_adv_map_point &, const t_adv_map_point &, bool &)	0d8ed3c172d8	names2	read beside 2002; only small pieces differ
+-::t_adventure_path_data_old::t_adventure_path_data_old()	b4f911769096	names2	read beside 2002; only small pieces differ
+-::t_adventure_path_point_old::t_adventure_path_point_old()	b4f911769096	names2	read beside 2002; only small pieces differ
+find_enemy(t_adventure_map &, const t_adventure_enemy_marker &, t_adv_map_point, const t_creature_array &, t_direction *)	859eb4e99090	names2	2002 has three calls more in front of get_direction_offsets and three more behind the tile, unknown which
+t_adventure_path::read(std::streambuf &, int)	0617aad1c178	names2	read beside 2002; only small pieces differ
+t_adventure_path_finder::check_water(t_path_step &)	8e81947b7f5d	names2	2002 calls get_direction_offsets() in both sums instead of keeping it
+t_adventure_path_finder::get_data(const t_adv_map_point &)	d94a29d678ca	names2	2002 gives a handler made without arguments (patch handed to the owner)
+t_adventure_path_finder::get_path(t_adv_map_point, t_adventure_path &, unsigned int)	f07060d3953c	names2	open; with a handler made without arguments it falls to 0x237 of 0x238 bytes (patch handed to the owner)
+t_adventure_path_finder::initialize()	d2e951064352	names2	2002 sets one member more to 0
+t_adventure_path_finder::push(t_path_step &)	b23c0db2ee06	names2	read beside 2002; only small pieces differ
+t_adventure_path_finder::search_to(const t_adv_map_point *, unsigned int, t_handler_2<const t_adventure_path_point &, bool &>)	45aa27728a47	names2	read beside 2002; only small pieces differ
+t_adventure_path_finder::seed_position(std::list<t_adv_map_point> &, unsigned int)	925241d01014	names2	2002 begins with assert(m_seeds == 0) (patch handed to the owner)
+t_adventure_path_finder::validate_danger(const t_adventure_path_point &)	e5f97a7da69d	names2	read beside 2002; only small pieces differ
+t_adventure_path_finder::validate_point(const t_adventure_path_point &)	023db6049a83	names2	read beside 2002; only small pieces differ
+t_adventure_path_point::read(std::streambuf &)	64e95ad15ada	names2	read beside 2002; only small pieces differ
+t_path_step::t_path_step()	b4f911769096	names2	equal to 2002

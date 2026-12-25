@@ -28,7 +28,6 @@ void t_timed_callback::start(unsigned long delay, t_handler handler)
 VA(0x0088c5e0, 0x21)
 void t_timed_callback::on_idle()
 {
-	if (is_active())
-		suspend_idle_processing();
+	stop();
 	m_handler();
 }

@@ -291,30 +291,30 @@ namespace
 VA(0x007e0d50, 0x298)
 t_player::t_creature_stack_set t_player::build_creature_stack_set() const
 {
-	t_creature_stack_set            stacks;
-	t_army_array::iterator          army;
-	t_army_array::iterator          army_end;
-	t_town_list::iterator           town;
-	t_town_list::iterator           town_end;
-	t_garrison_list::const_iterator garrison;
-	t_garrison_list::const_iterator garrison_end;
-	t_caravan_set::const_iterator   caravan;
-	t_caravan_set::const_iterator   caravan_end;
+	t_creature_stack_set   stacks;
+	t_army_array::iterator army;
+	t_army_array::iterator army_end;
+	t_town_list::iterator  town;
+	t_town_list::iterator  town_end;
 
 	army_end = m_armies->end();
 	for (army = m_armies->begin(); army != army_end; army++)
-		add_creature_stacks_to_set((*army)->get_creatures(), stacks);
+		add_creature_stacks_to_set(**army, stacks);
 	army_end = m_graveyards->end();
 	for (army = m_graveyards->begin(); army != army_end; army++)
-		add_creature_stacks_to_set((*army)->get_creatures(), stacks);
+		add_creature_stacks_to_set(**army, stacks);
 	town_end = m_towns->end();
 	for (town = m_towns->begin(); town != town_end; town++)
-		add_creature_stacks_to_set((*town)->get_garrison(), stacks);
-	garrison_end = m_garrisons.end();
-	for (garrison = m_garrisons.begin(); garrison != garrison_end; ++garrison)
-		add_creature_stacks_to_set((*garrison)->get_garrison(), stacks);
-	caravan_end = m_caravans.end();
-	for (caravan = m_caravans.begin(); caravan != caravan_end; ++caravan)
+		add_creature_stacks_to_set(**town, stacks);
+
+	t_garrison_list::const_iterator garrison_end = m_garrisons.end();
+
+	for (t_garrison_list::const_iterator garrison = m_garrisons.begin(); garrison != garrison_end; ++garrison)
+		add_creature_stacks_to_set(**garrison, stacks);
+
+	t_caravan_set::const_iterator caravan_end = m_caravans.end();
+
+	for (t_caravan_set::const_iterator caravan = m_caravans.begin(); caravan != caravan_end; ++caravan)
 		add_creature_stacks_to_set(**caravan, stacks);
 	return stacks;
 }

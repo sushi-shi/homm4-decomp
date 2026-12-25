@@ -162,17 +162,17 @@ void t_dialog_war_institute::buy_clicked(t_button* button)
 	m_modal_result = 0;
 	for (int i = 0; i < m_hero_window->get_count(); i++)
 	{
-		if (m_hero_window->is_selected(i) && m_hero_window->is_enabled(i))
-		{
-			m_selected_heroes.push_back(m_hero_window->get_creature(i)->get_hero());
-			m_modal_result = 1;
-		}
+		if (!m_hero_window->is_selected(i))
+			continue;
+		if (!m_hero_window->is_enabled(i))
+			continue;
+		m_selected_heroes.push_back(m_hero_window->get_creature(i)->get_hero());
+		m_modal_result = 1;
 	}
-	if (m_selected_heroes.size() != 0)
-	{
-		m_player->spend(k_gold, m_price);
-		close(true);
-	}
+	if (m_selected_heroes.size() == 0)
+		return;
+	m_player->spend(k_gold, m_price);
+	close(true);
 }
 
 void t_dialog_war_institute::close_clicked(t_button* button)

@@ -122,7 +122,8 @@ does a `const` parameter, a local type, or `p->f()`, `(*p).f()` and `p.get()->f(
 Code that a constant switches off (`if (false)`, or a condition that is false only when its function is copied) costs as much as
 other code and leaves no instruction. It can still be seen: an object with a destructor in it leaves a state without an action
 in the exception table, one for each copy. The library does the same: `vector::swap` has a branch for unequal allocators.
-`reinforce_army` 0x00487270 has one such state, and `shuffle_armies` 0x00486f80 two; what makes them is not known.
+`reinforce_army` 0x00487270 has one such state, and `shuffle_armies` 0x00486f80 two: the artifact list of `swap_artifacts`, which is
+switched off. The Mac version keeps an empty function where such a call stood.
 
 ## Calls that are never replaced
 

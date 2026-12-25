@@ -89,7 +89,8 @@ namespace
 	VA(0x004fda80, 0x477)
 	bool read_path_data(std::streambuf& stream, t_adventure_path_data& data)
 	{
-		get<unsigned short>(stream);
+		unsigned short version = get<unsigned short>(stream);
+
 		data.direction = t_direction(get<int>(stream));
 		data.enemy_direction = t_direction(get<int>(stream));
 		data.visible_enemy_direction = t_direction(get<int>(stream));
@@ -748,7 +749,7 @@ t_adventure_path_data const& t_adventure_path_finder::get_data(t_adv_map_point c
 VA(0x00500160, 0x238)
 bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& path, unsigned int limit)
 {
-	search_to(&point, limit, 0);
+	search_to(&point, limit);
 	path.clear();
 	if (!m_path_map.point_exists(point))
 		return false;
@@ -773,8 +774,9 @@ bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& 
 VA(0x005003a0, 0x30)
 void t_adventure_path_finder::seed_position(std::list<t_adv_map_point>& points, unsigned int limit)
 {
+	assert(m_seeds == 0);
 	m_seeds = &points;
-	search_to(0, limit, 0);
+	search_to(0, limit);
 	m_seeds = 0;
 }
 

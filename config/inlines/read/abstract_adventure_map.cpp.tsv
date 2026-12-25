@@ -7,4 +7,4 @@ t_abstract_adventure_map::init(const t_params &)	c61c7d9a2fb9	2002 has only anot
 t_abstract_adventure_map::set_num_levels(int)	9813cac4f331	its four last statements are those at the end of init, where 2002 has them written out: no helper
 t_abstract_adventure_map::stamp_object_image(int)	5e6967ba111b	its local stands in front of the loop, 8 bytes, on purpose: see the source
 t_abstract_adventure_tile::is_land() const	46b92ccd56e7	the body of t_adventure_map::is_land of 2002, moved here in Complete
-t_abstract_adventure_tile::is_river() const	cffd8ac8f375	not in 2002, nothing to compare
+t_abstract_adventure_tile::is_river() const	cffd8ac8f375	in 2002 a function of t_adventure_map beside is_land (0x73, the same five calls); with the tile taken there every distance is accounted for

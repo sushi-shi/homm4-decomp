@@ -7,10 +7,12 @@ An icon or a cursor is a group, which lists its pictures, and one resource for e
 """
 from __future__ import annotations
 
+import hashlib
 import struct
 from dataclasses import dataclass
 
 from homm4.core.pe import Pe
+from homm4.core.project import SPEC
 
 CURSOR, ICON, GROUP_CURSOR, GROUP_ICON, MANIFEST = 1, 3, 12, 14, 24
 
@@ -48,6 +50,30 @@ def of_image(image: Pe) -> list[Resource]:
 
     walk(0, ())
     return [resource for _, resource in sorted(found, key=lambda item: item[0])]
+
+
+def as_linked(theirs: Pe, ours: Pe) -> bytes | None:
+    """The original's section as LINK wrote it, None if ours is not the same one.
+
+    GOG wrote its own, so the executable does not have LINK's any more. But the SHA-256 of the disc copy's is known. Ours has it
+    too, once its addresses count from where the original's section starts.
+
+        type / name / language --> | address, size, 0, 0 | --> bytes
+                                       ^ all that moves with the section
+    """
+    section, start = ours.section(".rsrc"), theirs.section(".rsrc").rva
+    tree = bytearray(ours.read(section.rva, section.size))
+
+    def move(at: int) -> None:
+        for entry in range(sum(struct.unpack_from("<HH", tree, at + 12))):
+            to = struct.unpack_from("<I", tree, at + 20 + 8 * entry)[0]
+            if to >> 31:
+                move(to & 0x7FFFFFFF)
+            else:
+                struct.pack_into("<I", tree, to, struct.unpack_from("<I", tree, to)[0] - section.rva + start)
+
+    move(0)
+    return bytes(tree) if hashlib.sha256(tree).hexdigest() == SPEC["inputs"]["retail"]["resources_sha256"] else None
 
 
 def of_script(data: bytes) -> list[Resource]:

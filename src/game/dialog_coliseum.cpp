@@ -108,8 +108,8 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 	init(rect);
 }
 
-// Evidence: folded with t_dialog_choose_lord::close_dialog.
-// The Mac program has it at this place (0x619740).
+// Evidence: folded with t_dialog_choose_lord::close_dialog. The Mac version has it
+// at this place (0x619740).
 void t_dialog_coliseum::close_dialog()
 {
 	if (is_open())

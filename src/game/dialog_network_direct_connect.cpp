@@ -74,7 +74,7 @@ void t_network_direct_connect::ok_clicked(t_button* button)
 	close();
 }
 
-// Evidence: the Mac program has it at this place (0x61bef0).
+// Evidence: the Mac version has it at this place (0x61bef0).
 void t_network_direct_connect::cancel_clicked(t_button* button)
 {
 	close();

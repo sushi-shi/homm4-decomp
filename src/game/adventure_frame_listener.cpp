@@ -27,7 +27,7 @@ void t_adventure_frame_listener::on_frame_closed()
 }
 
 // Evidence: this function and the next three are folded with the ordinary ones at 0x0040f600, so
-// none is an inline function. The Mac program has them in this order (0x610190 to 0x610160).
+// none is an inline function. The Mac version has them in this order (0x610190 to 0x610160).
 void t_adventure_frame_listener::on_armies_changed()
 {
 }

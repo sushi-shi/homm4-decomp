@@ -100,8 +100,8 @@ int t_owned_adv_object::get_scouting_range() const
 
 // Half of the longer side of the object, and three cells more.
 //
-// Evidence: the debug build of 2002 has a constant here and adds twice. How the three cells are
-// divided between the two, and the name of the constant, are ours.
+// Evidence: the debug build has a constant here and adds twice. How the three cells are divided
+// between the two, and the name of the constant, are ours.
 VA(0x007d6e10, 0x3a)
 int t_owned_adv_object::compute_scouting_range() const
 {

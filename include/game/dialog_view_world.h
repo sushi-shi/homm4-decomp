@@ -1,9 +1,8 @@
 // The dialog that shows the whole adventure map in a small size, with icons for its objects.
 //
-// Evidence: the debug map has the names of the classes and their functions.
-// Nothing below names adventure_map_window.h. With it the constants of tile_size.h stand at the
-// numbers of 2002 in dialog_view_world, and the sort of the icons by depth (0x00702520) is the
-// original's.
+// Evidence: the debug map has the names of the classes and their functions. Nothing below names
+// adventure_map_window.h. With it the constants of tile_size.h stand at the numbers of the debug
+// build in dialog_view_world, and the sort of the icons by depth (0x00702520) is the original's.
 #ifndef DIALOG_VIEW_WORLD_H
 #define DIALOG_VIEW_WORLD_H
 

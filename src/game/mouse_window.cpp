@@ -9,7 +9,7 @@ t_mouse_window::t_mouse_window(t_screen_point hot_spot)
 	: t_window(k_invisible, 0)
 {
 	m_hot_spot = hot_spot;
-	set_cursor(0, true);
+	set_cursor(0);
 }
 
 VA(0x007a36f0, 0xb)

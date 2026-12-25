@@ -8,7 +8,9 @@
 #include <functional>
 #include <limits>
 #include <math.h>
-#include <strstream> // Evidence: its inline constructors ask for members of basic_ostream and basic_streambuf that stand early here
+// Evidence: its inline constructors ask for members of basic_ostream and
+// basic_streambuf that stand early here
+#include <strstream>
 
 #include "adv_dwelling.h"
 #include "adv_shipyard.h"
@@ -63,8 +65,8 @@
 
 #include "va.h"
 
-// Evidence: the constants stand in this order in the executable, and so do the functions that set the others up. The names
-// are ours.
+// Evidence: the constants stand in this order in the executable, and so do the functions that set
+// the others up. The names are ours.
 namespace
 {
 
@@ -75,7 +77,8 @@ float const k_next_unexplored_value = 0.5f;
 float const k_safe_value = 1.0f; // of a cell where no enemy comes
 float const k_old_target_bonus = 1000.0f;
 float const k_hero_bonus = 2000.0f; // what hiring a hero is worth beside the value of the hero
-// In all simulated combats but those of a computer player against a neutral army the defender has the advantage.
+// In all simulated combats but those of a computer player against a neutral army the
+// defender has the advantage.
 float const k_attacker_effectiveness = 0.85f;
 float const k_defender_effectiveness = 1.15f;
 
@@ -115,8 +118,8 @@ void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_s
 
 } // namespace
 
-// A computer player does more damage to neutral armies the higher the difficulty is. In all other combats, also in
-// those of two computer players, the defender has the advantage.
+// A computer player does more damage to neutral armies the higher the difficulty is. In all other
+// combats, also in those of two computer players, the defender has the advantage.
 VA(0x00479000, 0x180)
 void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker,
                               t_creature_array const& defender)
@@ -290,7 +293,7 @@ void request_player(t_adventure_map& map, t_player const* player, bool always)
 	frame->select_town(0, true);
 	map.clear_path();
 	map.clear_selection();
-	ok_dialog(replace_keywords(k_next_player, "%player_name", player->get_name()), true, "", false);
+	ok_dialog(replace_keywords(k_next_player, "%player_name", player->get_name()));
 	map.set_local_player(number);
 	frame->update();
 }
@@ -511,12 +514,13 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
-// Evidence: not exact: a block that a constant switches off is missing in front of start_turn and probably another behind the last
-// flush.
+// Evidence: not exact: a block that a constant switches off is missing in front of start_turn and
+// probably another behind the last flush.
 //
-// Evidence: the function costs 62 to 74 tuples more with both compilers. The marks of do_turn and start_turn lie 71 lines apart in the
-// original and 52 here. The debug build of 2002 has four more calls behind the first flush and one behind the second. The exception
-// table has no state without an action, so no object with a destructor is built there. What the calls are is not known.
+// Evidence: the function costs 62 to 74 tuples more with both compilers. The marks of do_turn and
+// start_turn lie 71 lines apart in the original and 52 here. The debug build has four more calls
+// behind the first flush and one behind the second. The exception table has no state without an
+// action, so no object with a destructor is built there. What the calls are is not known.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {
@@ -575,7 +579,7 @@ void t_adventure_ai::do_turn(t_adventure_frame* frame)
 		m_log << "<**>\n";
 		m_log.flush();
 	}
-	progress_bar->close(true);
+	progress_bar->close();
 	t_game_application::set_cursor_visible(true);
 }
 
@@ -659,7 +663,8 @@ void t_adventure_ai::count_assets()
 	}
 }
 
-// Hires new armies in the towns that have no garrison, if they would have somewhere to go. The best one comes first.
+// Hires new armies in the towns that have no garrison, if they would have somewhere to go.
+// The best one comes first.
 VA(0x0047c170, 0x3a5)
 void t_adventure_ai::consider_army_creation()
 {
@@ -797,7 +802,8 @@ void t_adventure_ai::reinforce_threatened_towns()
 namespace
 {
 
-// Finds the best discount that an army of its owner beside the town, or its garrison, has for hiring.
+// Finds the best discount that an army of its owner beside the town, or its
+// garrison, has for hiring.
 class t_recruitment_discount_scanner
 {
 public:
@@ -915,7 +921,8 @@ void t_adventure_ai::calculate_threat()
 		t_counted_ptr<t_army> army = *army_iter++;
 		t_player*             owner = army->get_owner();
 
-		// Retail bug: the last condition is never true, because it compares the kind of the patrol and not its radius.
+		// Retail bug: the last condition is never true, because it compares the kind of the
+		// patrol and not its radius.
 		if (army.get() == m_army
 		    || (owner != 0 && (owner->get_team() == m_player->get_team() || owner->is_eliminated()))
 		    || army->empty() || army->is_graveyard() || (owner == 0 && army->get_patrol_type() == -1))
@@ -1217,8 +1224,8 @@ void t_adventure_ai::clear_value_map()
 	m_value_map.assign(m_cell_count, 0);
 }
 
-// The indices for the danger and for the value of a place. An object that blocks its cell is as dangerous as the cell in
-// front of it.
+// The indices for the danger and for the value of a place. An object that blocks its cell is as
+// dangerous as the cell in front of it.
 void t_adventure_ai::get_point_indices(t_adv_map_point const& point, int& danger_index, int& value_index)
 {
 	t_adventure_path_data const& data = m_path_finder.get_existing_data(point);
@@ -1331,8 +1338,8 @@ void t_adventure_ai::mark_object_on_value_map(t_adventure_object const& object, 
 		m_value_map[get_map_index(m_map, *iter)] += value;
 }
 
-// The objects that the army can reach. If there is danger, cells without it are destinations too, and so are cells that the
-// player has not seen yet.
+// The objects that the army can reach. If there is danger, cells without it are destinations too,
+// and so are cells that the player has not seen yet.
 VA(0x0047e3e0, 0xca4)
 void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& destinations, int movement, bool keep_values)
 {
@@ -1705,8 +1712,8 @@ void t_adventure_ai::trim_path(t_adv_map_point const& destination)
 	apply_trim(safe_step, i, destination);
 }
 
-// Leaves out the part of the path before the step; -1 if no step is safe. The path was looked at down to last_step; -1 if
-// that was all of it.
+// Leaves out the part of the path before the step; -1 if no step is safe. The path was looked at
+// down to last_step; -1 if that was all of it.
 VA(0x0047fdc0, 0x1ef)
 void t_adventure_ai::apply_trim(int step, int last_step, t_adv_map_point const& destination)
 {
@@ -2094,9 +2101,11 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	army.ai_set_wander_direction(direction);
 }
 
-// Sets the path of the army to an enemy near it, or to a free cell. The new direction is one where it has much space.
+// Sets the path of the army to an enemy near it, or to a free cell. The new direction is one
+// where it has much space.
 //
-// Evidence: exact in the Chinese edition too with get_direction_offset(i) in place of the table, which came later.
+// Evidence: exact in the Chinese edition too with get_direction_offset(i) in place of the
+// table, which came later.
 VA(0x004814b0, 0xe1c)
 t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_army& army, int direction, int movement,
                                                                              bool only_enemies, bool any_direction,
@@ -2466,8 +2475,8 @@ float t_adventure_ai::get_ship_construction_barrier() const
 
 // Dead in retail (never called).
 //
-// Evidence: in 2002 the class has this function here and get_boat_cost() in the header. The game has none at this place: nothing
-// calls it, or the linker has folded it.
+// Evidence: in the debug build the class has this function here and get_boat_cost() in the header.
+// The game has none at this place: nothing calls it, or the linker has folded it.
 t_material_array const& t_adventure_ai::get_ship_cost() const
 {
 	return m_ship_cost;
@@ -2522,7 +2531,8 @@ void t_adventure_ai::consider_building_options()
 		std::fill(values, values + k_town_building_count, 0.0f);
 		for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		{
-			// Retail bug: this leaves out only what the town cannot have and yet allows, that is, nothing.
+			// Retail bug: this leaves out only what the town cannot have and yet
+			// allows, that is, nothing.
 			if (!town->is_legal(building) && town->is_enabled(building))
 				continue;
 
@@ -2698,10 +2708,10 @@ bool t_adventure_ai::consider_alternate_destinations(bool clear_paths)
 	return false;
 }
 
-// Returns the number of steps, or -1 if the army should not go there.
-// Retail bug: the value is not set. The caller finds the 600 of its limit for the movement in that place, as a float
-// a tiny number above zero. So every place that can be reached counts and the army takes the nearest one within three
-// steps.
+// Returns the number of steps, or -1 if the army should not go there. Retail bug: the value is
+// not set. The caller finds the 600 of its limit for the movement in that place, as a float a
+// tiny number above zero. So every place that can be reached counts and the army takes the
+// nearest one within three steps.
 VA(0x004835a0, 0x1a8)
 int t_adventure_ai::calculate_value_of_alt_location(t_adv_map_point const& point, float& value)
 {
@@ -2808,8 +2818,8 @@ void t_adventure_ai::consider_caravans()
 
 // Sends the garrisons, with what the towns can hire, to the town next to the army that moved last.
 //
-// Retail bug: the days are those of the army's way to its next town and not those of the caravan's way, which is at
-// least one and a half times as long. So the caravan arrives too early.
+// Retail bug: the days are those of the army's way to its next town and not those of the caravan's
+// way, which is at least one and a half times as long. So the caravan arrives too early.
 VA(0x00483c40, 0x59e)
 void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 {
@@ -2927,7 +2937,7 @@ void t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwe
 		t_counted_ptr<t_caravan> caravan =
 			new t_caravan(&m_map, m_map.get_day() + days, dwelling, best_town, player_number);
 
-		caravan->add(dwelling->get_creature_type(), count, -1);
+		caravan->add(dwelling->get_creature_type(), count);
 		m_map.add_caravan(caravan);
 		m_player->add(caravan);
 	}
@@ -3282,8 +3292,8 @@ float t_ai_army_builder::shuffle_armies()
 	return m_strong_army.ai_value_including_dead() - m_old_value;
 }
 
-// Looks for the two stacks whose exchange helps the stronger army most. An army may not get more than two heroes, nor lose
-// its last one; its first hero is worth more than all creatures.
+// Looks for the two stacks whose exchange helps the stronger army most. An army may not get more
+// than two heroes, nor lose its last one; its first hero is worth more than all creatures.
 VA(0x004857f0, 0x2e8)
 bool t_ai_army_builder::find_best_swap(int& weak_index, int& strong_index)
 {
@@ -3356,13 +3366,15 @@ bool t_ai_army_builder::is_target_stronger() const
 	return m_is_target_stronger;
 }
 
-// Dead in retail (never reached): it is switched off. Gives the artifacts of both armies to the first one.
+// Dead in retail (never reached): it is switched off. Gives the artifacts of both
+// armies to the first one.
 //
-// Evidence: the debug build of October 2002 has this body, and nobody calls it there. The Mac version calls an empty function
-// behind build_armies in shuffle_armies and in reinforce_army, and both have an exception state without an action there: the
-// list in a branch that is never taken. How it is switched off is our reconstruction: the name, the body and the calls are
-// proven, but of the switch only its cost, 160 to 174, because both callers are exact there, with SP5 and with the compiler of
-// the Chinese edition. A variable gives 160, a constant 159 and a `return;` alone 148.
+// Evidence: the debug build has this body, and nobody calls it there. The Mac version calls an
+// empty function behind build_armies in shuffle_armies and in reinforce_army, and both have an
+// exception state without an action there: the list in a branch that is never taken. How it is
+// switched off is our reconstruction: the name, the body and the calls are proven, but of the
+// switch only its cost, 160 to 174, because both callers are exact there, with SP5 and with the
+// compiler of the Chinese edition. A variable gives 160, a constant 159 and a `return;` alone 148.
 void t_ai_army_builder::swap_artifacts(t_creature_array& army, t_creature_array& other)
 {
 	bool is_enabled = false;
@@ -3454,7 +3466,8 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 	return result.first->second;
 }
 
-// Evidence: exact in the Chinese edition too with get_direction_offset(direction) in place of the table, which came later.
+// Evidence: exact in the Chinese edition too with get_direction_offset(direction) in place of the
+// table, which came later.
 VA(0x00485fb0, 0x555)
 std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_adventure_map* map, t_adventure_object const* object,
                                                                         t_player* player)
@@ -3662,7 +3675,8 @@ int t_adv_ai_data_cache::get_alignment_modifier(t_creature_array const* army, t_
 }
 
 
-// The creatures that the town has for hire. If it can build, the ones of the dwellings that it could build today too.
+// The creatures that the town has for hire. If it can build, the ones of the dwellings that
+// it could build today too.
 VA(0x004869c0, 0x3a3)
 void get_town_production_options(t_town const* town, std::vector<t_production_option>& options, int discount,
                                  bool use_dwellings, bool can_build)
@@ -3978,9 +3992,9 @@ void t_creature_purchaser::save_cost()
 		m_cost = m_player->get_funds() - m_funds;
 }
 
-// Retail bug: apply_charges pays before save_cost knows the cost. So what the computer buys at once in a town is free:
-// for a garrison, for an army that is there and for a town's caravan. What it buys with pay_later and in dwellings is
-// paid.
+// Retail bug: apply_charges pays before save_cost knows the cost. So what the computer buys at once
+// in a town is free: for a garrison, for an army that is there and for a town's caravan. What it
+// buys with pay_later and in dwellings is paid.
 VA(0x00488650, 0x169)
 void t_creature_purchaser::go_shopping(t_town& town, t_creature_array& army, t_creature_array* other, bool pay_later)
 {
@@ -4108,7 +4122,8 @@ float t_creature_purchaser::do_best_purchase()
 
 		if (option.building_cost != 0)
 		{
-			// Retail bug: nothing is bought if there is just as much as that of one material, even if both are zero.
+			// Retail bug: nothing is bought if there is just as much as that of one
+			// material, even if both are zero.
 			if (m_funds > *option.building_cost)
 				count = (m_funds - *option.building_cost) / option.cost;
 			else

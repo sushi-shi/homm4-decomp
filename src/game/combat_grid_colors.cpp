@@ -1,4 +1,5 @@
-// The colors of the grid that the player can lay over the battlefield, from a table of the resource files.
+// The colors of the grid that the player can lay over the battlefield, from a
+// table of the resource files.
 #include "precompiled.h"
 #include "combat_grid_colors.h"
 

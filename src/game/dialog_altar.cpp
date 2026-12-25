@@ -56,7 +56,7 @@ t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* player
 	m_bitmaps = k_altars_bitmaps.get();
 
 	layer = m_bitmaps->find("background");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 
 	position = m_bitmaps->find("hero_rings")->get_rect().top_left() + origin;
 	m_hero_window = new t_creature_toggle_window(position, this);
@@ -73,7 +73,7 @@ t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* player
 			m_hero_window->enable(i, true);
 		else
 			m_hero_window->enable(i, false);
-		m_hero_window->set_help_text(i, heroes[i]->get_name(false, -1));
+		m_hero_window->set_help_text(i, heroes[i]->get_name(false));
 	}
 	m_hero_window->set_handler(bound_handler(*this, &t_dialog_altar::hero_selection_change));
 	m_hero_window->select_none();
@@ -90,32 +90,31 @@ t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* player
 	rect = m_bitmaps->find("icon")->get_rect();
 	layer = frames->find("released");
 	icon_origin = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, rect.top_left() - icon_origin, this, true);
+	window = new t_bitmap_layer_window(layer, rect.top_left() - icon_origin, this);
 
 	rect = m_bitmaps->find("title")->get_rect() + origin;
-	text_window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("icon_text")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height() / 2), rect, this, get_name(primary_skill.type), t_pixel_24(0, 0, 0), false,
-	                                false);
-	text_window->set_center_horizontal(true);
-	text_window->set_center_vertical(true);
+	text_window = new t_text_window(get_font(rect.height() / 2), rect, this, get_name(primary_skill.type), t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
+	text_window->set_center_vertical();
 	m_skill_text = text;
 	rect = m_bitmaps->find("text")->get_rect() + origin;
-	text_window = new t_text_window(get_font(20), rect, this, m_skill_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(20), rect, this, m_skill_text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	rect = m_bitmaps->find("ok_button")->get_rect();
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_altar::close_click));
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	set_help(button, help, "ok");
 	rect = m_bitmaps->find("cancel_button")->get_rect();
 	button = new t_button(g_cancel_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_altar::cancel_click));
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	set_help(button, help, "cancel");
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
@@ -198,13 +197,13 @@ void t_dialog_altar::close_click(t_button* button)
 	display_skill(skills[index], this, heroes, m_altar->get_text("learned_skill"));
 	m_hero->learn_skill(skills[index], m_player);
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 void t_dialog_altar::cancel_click(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 // Evidence: folded with t_dialog_choose_lord::close_dialog.

@@ -18,8 +18,8 @@
 #include "transitions.h"
 #include "va.h"
 
-// The objects are found by the part of the view that they are drawn in: the view is divided into cells, and each cell has a
-// list of the images in it, from the farthest to the nearest.
+// The objects are found by the part of the view that they are drawn in: the view is divided into
+// cells, and each cell has a list of the images in it, from the farthest to the nearest.
 
 DATA(0x00a8d7b0)
 static t_external_string const k_default_map_name("default_map_name.misc");
@@ -41,7 +41,8 @@ namespace
 		unsigned placement_num;
 	};
 
-	// The objects in blocks of 64, and the blocks in blocks of 64, so that a copy of a map shares all but what has changed.
+	// The objects in blocks of 64, and the blocks in blocks of 64, so that a copy of a map shares
+	// all but what has changed.
 	class t_object_info_array
 	{
 	public:
@@ -76,7 +77,8 @@ namespace
 			k_level_2_mask = 0x3f
 		};
 
-		// Evidence: the debug map has the three classes. They keep the names of the vectors short enough for the compiler.
+		// Evidence: the debug map has the three classes. They keep the names of the vectors short
+		// enough for the compiler.
 		class t_obj_info_vector_ptr : public t_copy_on_write_ptr<std::vector<t_object_info> >
 		{
 		};
@@ -372,8 +374,9 @@ bool t_abstract_adventure_tile::is_land() const
 
 // Dead in retail (never called).
 //
-// Evidence: in 2002 a function of t_adventure_map beside is_land, equal to it in size and calls; is_river_transition_code has no
-// other caller there. That it moved here with is_land, and that dry land gives false, are our readings.
+// Evidence: in the debug build a function of t_adventure_map beside is_land, equal to it in size
+// and calls; is_river_transition_code has no other caller there. That it moved here with is_land,
+// and that dry land gives false, are our readings.
 bool t_abstract_adventure_tile::is_river() const
 {
 	t_terrain_type terrain = get_terrain();
@@ -525,8 +528,9 @@ t_abstract_adventure_map& t_abstract_adventure_map::operator=(t_abstract_adventu
 //
 // Dead in retail (never called).
 //
-// Evidence: the 2002 map has the function, and the distances of its calls gave the statements: size and calls are equal. The
-// object of Complete still had it: the first copies of its helpers stand in this unit.
+// Evidence: the debug map has the function, and the distances of its calls gave the statements:
+// size and calls are equal. The object of Complete still had it: the first copies of its
+// helpers stand in this unit.
 t_abstract_adventure_map::t_apply_height_map_result
 t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, int> const& heights)
 {
@@ -1077,9 +1081,10 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 				}
 				else
 				{
-					// Evidence: this constructor fits the calls that the release code copies, and nothing else speaks for it.
-					// The debug build of 2002 declares the variable with its value in the loop; then the function has its size
-					// and all its calls, and in Complete get_screen_point() would have to cost 1 to 46 tuples more. The names
+					// Evidence: this constructor fits the calls that the release code copies, and
+					// nothing else speaks for it. The debug build declares the variable with its
+					// value in the loop; then the function has its size and all its calls, and in
+					// Complete get_screen_point() would have to cost 1 to 46 tuples more. The names
 					// are those of the places in its frame.
 					t_map_point_2d other_object_pos;
 
@@ -1160,7 +1165,8 @@ void t_abstract_adventure_map::unstamp_object_image(int object_id)
 	}
 }
 
-// The mean height of the corners of the cells that the object makes flat, or of all its cells if it makes none flat.
+// The mean height of the corners of the cells that the object makes flat, or of all its
+// cells if it makes none flat.
 VA(0x004079b0, 0x33d)
 int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const
 {

@@ -188,8 +188,8 @@ int t_abstract_town::get_nobility_bonus() const
 	return 0;
 }
 
-// A hero who is dead or in a prison does not govern. Of two heroes with the same skill the one with the higher
-// priority governs.
+// A hero who is dead or in a prison does not govern. Of two heroes with the same skill the one with
+// the higher priority governs.
 VA(0x00416260, 0xc5)
 t_hero* t_abstract_town::get_best_nobility_hero() const
 {
@@ -316,8 +316,8 @@ bool t_abstract_town::read(std::streambuf& stream, t_qualified_adv_object_type c
 	return true;
 }
 
-// Retail bug: whether a timed event could be read is noted but not looked at, so a broken one is taken over as it is;
-// the other events end the reading.
+// Retail bug: whether a timed event could be read is noted but not looked at, so a broken one is
+// taken over as it is; the other events end the reading.
 VA(0x00416a40, 0xb3e)
 bool t_abstract_town::read_events(std::streambuf& stream, int version)
 {

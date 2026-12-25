@@ -105,7 +105,8 @@ void t_chain_bolt::get_next_target()
 	                             handler, m_message);
 }
 
-// The creatures of either side that are nearest to the last one, without those that are hit already.
+// The creatures of either side that are nearest to the last one, without those
+// that are hit already.
 VA(0x005c7ef0, 0x1af)
 static void get_next_target_list(t_battlefield& battlefield, t_combat_creature const* caster,
                                  t_counted_ptr<t_combat_creature> const& last_target, t_combat_creature_list const& old_targets,
@@ -170,7 +171,7 @@ static double ai_weight_recurse(t_battlefield& battlefield, t_combat_creature co
 VA(0x005c82f0, 0x94)
 double t_chain_lightning::ai_weight(t_combat_creature const& target) const
 {
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 
 	return ai_weight_recurse(m_battlefield, *m_caster, const_cast<t_combat_creature*>(&target), power, t_combat_creature_list());
 }
@@ -181,8 +182,8 @@ static double ai_weight_recurse(t_battlefield& battlefield, t_combat_creature co
 {
 	int damage = target->modify_spell_damage(&caster, power, k_spell_lightning);
 
-	if (damage > target->get_total_hits(false, k_spell_none))
-		damage = target->get_total_hits(false, k_spell_none);
+	if (damage > target->get_total_hits())
+		damage = target->get_total_hits();
 
 	double weight = target->get_ai_value(damage);
 
@@ -224,7 +225,7 @@ bool t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature> caster, t_count
 	m_battlefield.start_animation(*target, k_spell_lightning, handler, message);
 
 	t_combat_actor_action_id action
-	    = damage >= target->get_total_hits(false, k_spell_none) ? k_combat_actor_action_die : k_combat_actor_action_flinch;
+	    = damage >= target->get_total_hits() ? k_combat_actor_action_die : k_combat_actor_action_flinch;
 
 	target->set_animation(action, message);
 	return true;

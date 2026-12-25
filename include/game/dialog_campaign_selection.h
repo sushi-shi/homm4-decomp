@@ -52,13 +52,13 @@ protected:
 	t_standard_campaign_id m_campaign_id;
 	t_difficulty           m_difficulty;
 	t_expansion_version    m_version;
-	int                    m_unknown_d4; // Dead in retail (never used): neither 2002 nor Complete names it
-	int                    m_unknown_d8; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                    m_unknown_d4; // Dead in retail (never used): neither the debug build nor Complete names it
+	int                    m_unknown_d8; // Dead in retail (never used): neither the debug build nor Complete names it
 
 	t_counted_ptr<t_multi_scenario_campaign_file_header> m_file_header;
 	bool                                                 m_guards_can_move;
 	t_cached_ptr<t_bitmap_group>                         m_bitmaps;
-	int                                                  m_unknown_ec; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                                                  m_unknown_ec; // Dead in retail (never used): neither the debug build nor Complete names it
 	std::vector<t_player_setup>                          m_player_setups;
 };
 

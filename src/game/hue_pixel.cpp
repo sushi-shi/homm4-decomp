@@ -17,8 +17,8 @@ void t_hue_pixel::adjust_brightness(int amount)
 		m_brightness = 255 - ((255 - m_brightness) << 8) / amount;
 }
 
-// Retail bug: the two ways are the same. So the color never changes over the end of the circle, also where that is the shorter
-// way.
+// Retail bug: the two ways are the same. So the color never changes over the end of the circle,
+// also where that is the shorter way.
 VA(0x007482d0, 0x75)
 void t_hue_pixel::adjust_hue(int hue, int amount)
 {

@@ -155,9 +155,10 @@ static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& 
 	return left_type < right_type;
 }
 
-// Chosen, not proven: `location` declared in its loop, and set_center_horizontal at one of the first seven texts. Only the sum
-// of what they cost is known, from the calls that this build and the Chinese one still copy. A t_window for one of the
-// pictures of a visible location fits as well as the loop, and any other of the seven texts as well as m_garrison_text.
+// Chosen, not proven: `location` declared in its loop, and set_center_horizontal at one of the
+// first seven texts. Only the sum of what they cost is known, from the calls that this build and
+// the Chinese one still copy. A t_window for one of the pictures of a visible location fits as well
+// as the loop, and any other of the seven texts as well as m_garrison_text.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -220,7 +221,7 @@ bool t_dialog_caravan_creation::init_dialog()
 		m_unreachable_origins.push_back(!setup_pathfinder(*location, *finder));
 	}
 	m_is_enclosed = !setup_pathfinder(m_town, m_path_finder);
-	m_bitmaps = k_create_bitmaps.get(0);
+	m_bitmaps = k_create_bitmaps.get();
 
 	t_help_block const& help = get_help_block("caravan_create");
 	t_keyword_replacer  replacer;
@@ -228,35 +229,34 @@ bool t_dialog_caravan_creation::init_dialog()
 	replacer.add_keyword("%town", m_town->get_name());
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
-	t_window*       background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	t_window*       background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 
 	layer = m_bitmaps->find("title");
 
 	t_text_window* text = new t_text_window(get_font(20), layer->get_rect(), background, k_text_title,
-	                                        t_pixel_24(0, 0, 0), false, false);
+	                                        t_pixel_24(0, 0, 0));
 
 	text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text->set_justification(k_justify_center);
 	layer = m_bitmaps->find("text scroll");
-	m_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	m_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 	layer = m_bitmaps->find("text");
-	m_text = new t_text_window(get_font(18), layer->get_rect(), background, "", t_pixel_24(0, 0, 0), false, false);
+	m_text = new t_text_window(get_font(18), layer->get_rect(), background, "", t_pixel_24(0, 0, 0));
 	m_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_text->set_justification(k_justify_center);
 	layer = m_bitmaps->find("buy_text_scroll");
-	m_buy_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	m_buy_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 	layer = m_bitmaps->find("buy_text");
-	m_buy_text = new t_text_window(get_font(18), layer->get_rect(), background, "", t_pixel_24(0, 0, 0), false, false);
+	m_buy_text = new t_text_window(get_font(18), layer->get_rect(), background, "", t_pixel_24(0, 0, 0));
 	m_buy_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_buy_text->set_justification(k_justify_center);
 	layer = m_bitmaps->find("target_town_name");
-	text = new t_text_window(get_font(18), layer->get_rect(), background, m_town->get_name(), t_pixel_24(0, 0, 0), false,
-	                         false);
+	text = new t_text_window(get_font(18), layer->get_rect(), background, m_town->get_name(), t_pixel_24(0, 0, 0));
 	text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text->set_justification(k_justify_center);
 	m_image.set_town(m_town);
 
-	t_bitmap_group* town_bitmaps = g_town_list_bitmaps.get(0); // Dead in retail (never read)
+	t_bitmap_group* town_bitmaps = g_town_list_bitmaps.get(); // Dead in retail (never read)
 
 	layer = m_bitmaps->find("target_town_picture");
 
@@ -270,53 +270,53 @@ bool t_dialog_caravan_creation::init_dialog()
 	t_micro_map_window* map = new t_micro_map_window(rect.top_left(), background);
 
 	map->set_renderer(&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), rect.size(),
-	                                            g_town_marker.get(0)));
+	                                            g_town_marker.get()));
 	set_help(map, help, "mini_mini_map");
 	layer = m_bitmaps->find("target_town_frame");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 	layer = m_bitmaps->find("scrollbar");
 	m_scrollbar = new t_scrollbar(layer->get_rect().top_left(), layer->get_rect().height(), background, 0, 0, true);
 	m_scrollbar->set_handler(bound_handler(*this, &t_dialog_caravan_creation::scroll));
 	m_scrollbar->set_page_size(k_visible_count);
 	layer = m_bitmaps->find("garrison_text_background");
-	m_garrison_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	m_garrison_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 	layer = m_bitmaps->find("garrison_text");
 	m_garrison_text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_garrison_title,
-	                                    t_pixel_24(0, 0, 0), false, false);
+	                                    t_pixel_24(0, 0, 0));
 	m_garrison_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	m_garrison_text->set_center_horizontal(true);
+	m_garrison_text->set_center_horizontal();
 	layer = m_bitmaps->find("caravan_text_background");
-	m_caravan_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	m_caravan_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 	layer = m_bitmaps->find("caravan_text");
 	m_caravan_text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_new_caravan_title,
-	                                   t_pixel_24(0, 0, 0), false, false);
+	                                   t_pixel_24(0, 0, 0));
 	m_caravan_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_caravan_text->set_justification(k_justify_center);
 	layer = m_bitmaps->find("ok_button");
 
-	t_button* button = new t_button(g_ok_button.get(0), layer->get_rect().top_left(), background, "");
+	t_button* button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), background, "");
 
 	button->set_click_handler(bound_handler(*this, &t_dialog_caravan_creation::ok_clicked));
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	set_help(button, help, "ok");
 	layer = m_bitmaps->find("cancel_button");
-	button = new t_button(g_cancel_button.get(0), layer->get_rect().top_left(), background, "");
+	button = new t_button(g_cancel_button.get(), layer->get_rect().top_left(), background, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_caravan_creation::cancel_clicked));
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	set_help(button, help, "cancel");
 	layer = m_bitmaps->find("double_ring_background");
-	m_double_ring_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	m_double_ring_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 	layer = m_bitmaps->find("single_ring_background");
-	m_single_ring_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	m_single_ring_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 	layer = m_bitmaps->find("caravan_ring_background");
-	m_caravan_ring_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	m_caravan_ring_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 	layer = m_bitmaps->find("double_split_button");
-	m_double_split_button = new t_toggle_button(g_divide_button.get(0), layer->get_rect().top_left(), background, false, "");
+	m_double_split_button = new t_toggle_button(g_divide_button.get(), layer->get_rect().top_left(), background, false, "");
 	m_double_split_button->set_click_handler(bound_handler(*this, &t_dialog_caravan_creation::split_clicked));
 	set_help(m_double_split_button, help, "split");
 	layer = m_bitmaps->find("single_split_button");
 	m_single_split_button =
-		new t_toggle_button(g_divide_single_button.get(0), layer->get_rect().top_left(), background, false, "");
+		new t_toggle_button(g_divide_single_button.get(), layer->get_rect().top_left(), background, false, "");
 	m_single_split_button->set_click_handler(bound_handler(*this, &t_dialog_caravan_creation::split_clicked));
 	set_help(m_single_split_button, help, "split");
 	m_transport_button = create_button(m_bitmaps, "transport", background, t_screen_point(0, 0));
@@ -348,8 +348,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_from_town_button->set_help_balloon_text(replacer(item->name));
 	m_from_town_button->set_right_click_text(replacer(item->help));
 	layer = m_bitmaps->find("from_town_text");
-	text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_from_town, t_pixel_24(0, 0, 0), false,
-	                         false);
+	text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_from_town, t_pixel_24(0, 0, 0));
 	text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text->set_justification(k_justify_center);
 	layer = m_bitmaps->find("to_town_released");
@@ -362,29 +361,29 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_to_town_button->set_help_balloon_text(replacer(item->name));
 	m_to_town_button->set_right_click_text(replacer(item->help));
 	layer = m_bitmaps->find("to_town_text");
-	text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_to_town, t_pixel_24(0, 0, 0), false, false);
+	text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_to_town, t_pixel_24(0, 0, 0));
 	text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text->set_justification(k_justify_center);
 	layer = m_bitmaps->find("caravan");
 	m_caravan_window = new t_creature_array_window(layer->get_rect().top_left(), &m_caravan,
 	                                               t_creature_array_window::k_layout_single, 0, background,
-	                                               m_frame, true, true);
+	                                               m_frame, true);
 	m_caravan_window->set_change_handler(
 		bound_handler(*this, &t_dialog_caravan_creation::caravan_creature_array_changed));
 	layer = m_bitmaps->find("garrison");
 	m_garrison_window = new t_creature_array_window(layer->get_rect().top_left(), 0, t_creature_array_window::k_layout_upper,
-	                                                0, background, m_frame, true, true);
+	                                                0, background, m_frame, true);
 	m_garrison_window->link_selection(m_caravan_window);
 
 	t_screen_point point(layer->get_rect().top_left());
 
 	point.y += m_garrison_window->get_frame_height();
 	m_visiting_window = new t_creature_array_window(point, 0, t_creature_array_window::k_layout_lower, 0, background,
-	                                                m_frame, true, true);
+	                                                m_frame, true);
 	m_visiting_window->link_selection(m_caravan_window);
 	m_visiting_window->move_before(m_garrison_window);
 	m_single_window = new t_creature_array_window(layer->get_rect().top_left(), 0, t_creature_array_window::k_layout_single,
-	                                              0, background, m_frame, true, true);
+	                                              0, background, m_frame, true);
 	m_single_window->link_selection(m_caravan_window);
 
 	t_screen_point single_point(layer->get_rect().top_left());
@@ -396,12 +395,12 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_visiting_window->set_allow_drags(m_frame->can_act());
 	m_garrison_window->set_allow_drags(m_frame->can_act());
 	layer = m_bitmaps->find("buy_button");
-	m_buy_button = new t_button(k_buy_button.get(0), layer->get_rect().top_left(), background, "");
+	m_buy_button = new t_button(k_buy_button.get(), layer->get_rect().top_left(), background, "");
 	m_buy_button->set_click_handler(bound_handler(*this, &t_dialog_caravan_creation::buy_clicked));
 	item = &help["buy"];
 	m_buy_button->set_help_balloon_text(replacer(item->name));
 	m_buy_button->set_right_click_text(replacer(item->help));
-	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	layer = m_bitmaps->find("buy_portrait");
 	m_buy_portrait = new t_creature_icon_window(layer->get_rect(), background, 0, false);
 	layer = m_bitmaps->find("location_1");
@@ -447,12 +446,12 @@ bool t_dialog_caravan_creation::init_dialog()
 			add_2nd_argument(bound_handler(*this, &t_dialog_caravan_creation::location_clicked), i));
 		visible.picture = new t_buffer_window(picture_rect.top_left() - frame->get_rect().top_left(), visible.button);
 		visible.map = new t_micro_map_window(map_rect.top_left() - frame->get_rect().top_left(), visible.button);
-		visible.frame = new t_bitmap_layer_window(frame, -frame->get_rect().top_left(), visible.button, true);
+		visible.frame = new t_bitmap_layer_window(frame, -frame->get_rect().top_left(), visible.button);
 		visible.highlighted_frame =
-			new t_bitmap_layer_window(highlighted_frame, -frame->get_rect().top_left(), visible.button, true);
+			new t_bitmap_layer_window(highlighted_frame, -frame->get_rect().top_left(), visible.button);
 		visible.highlighted_frame->set_visible(false);
-		visible.name_background = new t_bitmap_layer_window(name_background, offset, background, true);
-		visible.name = new t_text_window(get_font(18), name_rect + offset, background, "", t_pixel_24(0, 0, 0), false, false);
+		visible.name_background = new t_bitmap_layer_window(name_background, offset, background);
+		visible.name = new t_text_window(get_font(18), name_rect + offset, background, "", t_pixel_24(0, 0, 0));
 		visible.name->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		visible.name->set_justification(k_justify_center);
 		visible.index = i;
@@ -477,7 +476,7 @@ inline void t_dialog_caravan_creation::cancel()
 	if (unselect())
 	{
 		m_modal_result = 0;
-		close(true);
+		close();
 	}
 }
 
@@ -546,7 +545,7 @@ void t_dialog_caravan_creation::cancel_clicked(t_button* button)
 	if (!unselect())
 		return;
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 VA(0x0068cf90, 0x35)
@@ -620,9 +619,10 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 
 // Takes the places out of the lists that do not belong to the player any more.
 //
-// Evidence: not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator. The Mac has
-// these statements in this order. With a result for each arm (`next = i` or `next = i - 1`) and `i = next + 1` as the step 16
-// instructions differ, because the result has a register of its own. None of the forms tried with one iterator comes near.
+// Evidence: not exact: our loop keeps a second pointer for the target of erase, the game takes it
+// from the iterator. The Mac has these statements in this order. With a result for each arm
+// (`next = i` or `next = i - 1`) and `i = next + 1` as the step 16 instructions differ, because the
+// result has a register of its own. None of the forms tried with one iterator comes near.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()
 {
@@ -652,7 +652,8 @@ void t_dialog_caravan_creation::on_towns_changed()
 			if (m_location_type == type && position > index)
 				position--;
 			m_locations[type].erase(i);
-			// Retail bug: the flag in m_unreachable_origins stays, so that the places behind it get the answer of the one before them.
+			// Retail bug: the flag in m_unreachable_origins stays, so that the places behind it get
+			// the answer of the one before them.
 			if (type == k_to_town)
 				m_origin_path_finders.erase(m_origin_path_finders.begin() + index);
 			if (m_selection[type] > index || m_selection[type] >= m_locations[type].size())
@@ -720,7 +721,7 @@ void t_dialog_caravan_creation::ok_clicked(t_button* button)
 	if (!unselect())
 		return;
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 VA(0x0068da90, 0x80)
@@ -970,7 +971,7 @@ void t_dialog_caravan_creation::send_current_caravan()
 	}
 	caravan->swap(m_caravan);
 	send_caravan(caravan);
-	m_caravan_window->update(false);
+	m_caravan_window->update();
 }
 
 VA(0x0068e7d0, 0x1bf)
@@ -1100,15 +1101,16 @@ void t_dialog_caravan_creation::update_location(int index)
 	t_screen_point size = m_bitmaps->find("location_1_map")->get_rect().size();
 
 	m_visible_locations[index].map->set_renderer(
-		&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), size, g_town_marker.get(0)));
+		&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), size, g_town_marker.get()));
 	m_visible_locations[index].button->set_released_image(m_visible_locations[index].picture);
 	m_visible_locations[index].button->set_visible(true);
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Evidence: not exact. The original copies the destructor of the last text for several creatures; that needs 152 of the
-// budget and gets 151 here, with both compilers (17 to 57 tuples more in the function would do). All calls stand where
-// they stand in 2002 but for the argument of m_buy_button->enable, so what is missing leaves no trace there.
+// Evidence: not exact. The original copies the destructor of the last text for several creatures;
+// that needs 152 of the budget and gets 151 here, with both compilers (17 to 57 tuples more in the
+// function would do). All calls stand where they stand in the debug build but for the argument of
+// m_buy_button->enable, so what is missing leaves no trace there.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {
@@ -1235,9 +1237,9 @@ void t_dialog_caravan_creation::update_text_and_creators()
 			m_visiting_army->visit_town(origin);
 		}
 		origin->check_bonus_buildings(m_visiting_army, 0, true);
-		m_visiting_window->update(false);
-		m_garrison_window->update(false);
-		m_single_window->update(false);
+		m_visiting_window->update();
+		m_garrison_window->update();
+		m_single_window->update();
 	}
 	else
 	{
@@ -1342,12 +1344,12 @@ void t_dialog_caravan_creation::update_text_and_creators()
 VA(0x00690ca0, 0x171)
 bool t_dialog_caravan_creation::key_down(t_key_event event)
 {
-	if (event.check_key_event(k_key_page_up, 0) || event.check_key_event(k_key_page_down, 0))
+	if (event.check_key_event(k_key_page_up) || event.check_key_event(k_key_page_down))
 	{
 		int  index;
 		bool is_valid;
 
-		if (event.check_key_event(k_key_page_up, 0))
+		if (event.check_key_event(k_key_page_up))
 		{
 			index = m_selection[m_location_type] - 1;
 			is_valid = index >= 0;

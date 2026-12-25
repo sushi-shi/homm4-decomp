@@ -32,7 +32,7 @@ void create_creature_button(t_button* button, t_bitmap_group* ring, t_cached_ptr
 
 	window = new t_window(rect, t_window::k_invisible, button);
 	portrait_window = new t_bitmap_layer_cache_window(portrait, point, window, false);
-	ring_window = new t_bitmap_layer_window(layer, -origin, window, true);
+	ring_window = new t_bitmap_layer_window(layer, -origin, window);
 	window->set_size_from_children();
 	button->set_released_image(window);
 	if (portrait_windows != 0)
@@ -43,7 +43,7 @@ void create_creature_button(t_button* button, t_bitmap_group* ring, t_cached_ptr
 		layer = ring->find("ring_pressed");
 		window = new t_window(rect, t_window::k_invisible, button);
 		portrait_window = new t_bitmap_layer_cache_window(portrait, point, window, false);
-		ring_window = new t_bitmap_layer_window(layer, -origin, window, true);
+		ring_window = new t_bitmap_layer_window(layer, -origin, window);
 		window->set_size_from_children();
 		button->set_pressed_image(window);
 		if (portrait_windows != 0)
@@ -52,7 +52,7 @@ void create_creature_button(t_button* button, t_bitmap_group* ring, t_cached_ptr
 		layer = ring->find("ring_disabled");
 		window = new t_window(rect, t_window::k_invisible, button);
 		portrait_window = new t_bitmap_layer_cache_window(portrait, point, window, false);
-		ring_window = new t_bitmap_layer_window(layer, -origin, window, true);
+		ring_window = new t_bitmap_layer_window(layer, -origin, window);
 		window->set_size_from_children();
 		button->set_disabled_image(window);
 		if (portrait_windows != 0)
@@ -63,12 +63,12 @@ void create_creature_button(t_button* button, t_bitmap_group* ring, t_cached_ptr
 		return;
 
 	layer = ring->find("inset");
-	ring_window = new t_bitmap_layer_window(layer, -origin, button, true);
+	ring_window = new t_bitmap_layer_window(layer, -origin, button);
 	rect = ring->find("inset_text")->get_rect() - origin;
 
 	t_text_window* text_window =
-	    new t_text_window(get_font(rect.height()), rect, button, text, t_pixel_24(0, 0, 0), false, false);
+	    new t_text_window(get_font(rect.height()), rect, button, text, t_pixel_24(0, 0, 0));
 
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 }

@@ -145,8 +145,8 @@ bool t_sorted_clip_list::assign_nodes(t_quadtree_node* node, int& next, int leve
 	return true;
 }
 
-// Retail bug: the right and the bottom edge of a rectangle lie outside, so the areas do not touch, and a rectangle that
-// covers one of the lines between them belongs to no child.
+// Retail bug: the right and the bottom edge of a rectangle lie outside, so the areas do not touch,
+// and a rectangle that covers one of the lines between them belongs to no child.
 VA(0x00858860, 0xa5)
 bool t_sorted_clip_list::calcuate_quadtree_child_area(t_screen_rect& top_left, t_screen_rect& top_right,
                                                       t_screen_rect& bottom_left, t_screen_rect& bottom_right,
@@ -297,7 +297,8 @@ void t_sorted_clip_list::insert(std::list<t_screen_rect> const& rects, bool unus
 		insert(*position++, unused);
 }
 
-// Retail bug: rectangles that lie outside only in part are clipped if the tree is used, and stay as they are if not.
+// Retail bug: rectangles that lie outside only in part are clipped if the tree is used, and
+// stay as they are if not.
 VA(0x00859140, 0x1f9)
 void t_sorted_clip_list::intersect(t_screen_rect const& rect)
 {
@@ -330,7 +331,8 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect)
 	}
 }
 
-// Evidence: 2002 took the sizes of m_rects and m_new_rects into two locals in front of the last loop; Complete's code compares directly.
+// Evidence: the debug build took the sizes of m_rects and m_new_rects into two locals in front of
+// the last loop; Complete's code compares directly.
 VA(0x00859340, 0x3fe)
 void t_sorted_clip_list::remove(t_screen_rect const& rect)
 {
@@ -713,11 +715,13 @@ void t_sorted_clip_list::clear(t_screen_rect const& rect)
 	check_m_rects();
 }
 
-// Dead in retail (never called): tells the developers how many rectangles of a list overlap and how many are the same.
+// Dead in retail (never called): tells the developers how many rectangles of a list overlap
+// and how many are the same.
 //
-// Evidence: size and calls of both functions are those of October 2002, and the Mac program still has the name of the file and
-// the four texts. Neither says what the 22 bytes behind the first "j++" and the 7 bytes behind "duplicates++" set, because
-// nothing reads it: what happens to count, next and is_equal is a guess, and so are all names of locals.
+// Evidence: size and calls of both functions are those of the debug build, and the Mac version
+// still has the name of the file and the four texts. Neither says what the 22 bytes behind the
+// first "j++" and the 7 bytes behind "duplicates++" set, because nothing reads it: what happens to
+// count, next and is_equal is a guess, and so are all names of locals.
 void check_for_duplicates(std::list<t_screen_rect>& rects)
 {
 	std::list<t_screen_rect>::iterator i;
@@ -782,12 +786,13 @@ void check_for_duplicates(std::list<t_screen_rect>& rects)
 	}
 }
 
-// Dead in retail (never called): the same for the list of the region, and then whether each rectangle lies in the area of its
-// node. The first statement switches it off.
+// Dead in retail (never called): the same for the list of the region, and then whether each
+// rectangle lies in the area of its node. The first statement switches it off.
 //
-// Evidence: 2002 has nothing in front of the first loop but a jump of five bytes, because the compiler leaves out what stands
-// between a "return" and the next label. The text of the last message is a guess, and so is "+ 1": three bytes stand there
-// between begin() and the assignment. The return behind the messages can be an else as well.
+// Evidence: the debug build has nothing in front of the first loop but a jump of five bytes,
+// because the compiler leaves out what stands between a "return" and the next label. The text of
+// the last message is a guess, and so is "+ 1": three bytes stand there between begin() and the
+// assignment. The return behind the messages can be an else as well.
 void t_sorted_clip_list::verify_tree()
 {
 	return;

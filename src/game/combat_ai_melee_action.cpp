@@ -64,7 +64,8 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 
 		int rest = path[0].cost - path[i].cost;
 
-		// Evidence: place and length of the two assertions are those of the debug build, the words are ours.
+		// Evidence: place and length of the two assertions are those of the debug
+		// build, the words are ours.
 		assert(rest >= 0);
 		turns = (rest + movement - 1) / movement;
 
@@ -81,7 +82,7 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 			t_attackable_object& object = *obstacle->get_attackable_object();
 			int                  damage = creature.get_melee_damage(object, 0) * creature.get_attacks(false);
 
-			turns += (object.get_total_hits(false, k_spell_none) - 1) / damage;
+			turns += (object.get_total_hits() - 1) / damage;
 			if (turns > 9)
 				turns = 9;
 			break;
@@ -248,7 +249,8 @@ static bool   contains_other_members(t_combat_creature_list const& creatures, t_
 static double get_zoc_add_value(t_battlefield& battlefield, t_combat_creature_list const& creatures, t_combat_creature const* creature);
 static double get_zoc_removal_value(t_combat_creature const& creature);
 
-// What it is worth to the creature that the attack changes who keeps whom from going where they want.
+// What it is worth to the creature that the attack changes who keeps whom from
+// going where they want.
 static double get_zoc_change(t_combat_creature const& creature, t_combat_creature const& target, t_attack_angle const& angle,
                              t_combat_creature::t_effect_map& effects, bool target_retaliates)
 {
@@ -278,7 +280,7 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 
 	t_combat_creature_list creatures;
 
-	if (effects[&creature] < creature.get_total_hits(false, k_spell_none))
+	if (effects[&creature] < creature.get_total_hits())
 	{
 		creature.get_interfere_with_list(creatures, angle.position, direction);
 		weight += get_zoc_add_value(battlefield, creatures, &creature);
@@ -289,7 +291,8 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 
 		if (target_bonus > 0.0)
 		{
-			// Retail bug: it asks for the creatures that hinder the target, but then it looks into the empty list.
+			// Retail bug: it asks for the creatures that hinder the target, but then it
+			// looks into the empty list.
 			cache.get_interferes_with_creature_list(target);
 			if (contains_other_members(creatures, &creature))
 				weight += target_bonus;
@@ -299,7 +302,7 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 	int damage = effects[&target];
 
 	creatures.clear();
-	if (damage < target.get_total_hits(false, k_spell_none))
+	if (damage < target.get_total_hits())
 	{
 		target.get_interfere_with_list(creatures, target.get_cell_position(), target_direction);
 		weight -= get_zoc_add_value(battlefield, creatures, &target);
@@ -316,7 +319,7 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 		}
 		if (iter == end)
 		{
-			if (target_retaliates && damage < target.get_total_hits(false, k_spell_none))
+			if (target_retaliates && damage < target.get_total_hits())
 				weight -= bonus;
 			else
 			{
@@ -350,7 +353,7 @@ static double get_zoc_removal_value(t_combat_creature const& creature)
 	t_battlefield& battlefield = creature.get_battlefield();
 	double         value = 0.0;
 
-	int            hits = creature.get_total_hits(false, k_spell_none);
+	int            hits = creature.get_total_hits();
 
 	assert(hits > 0);
 
@@ -405,8 +408,9 @@ void t_combat_ai_melee_action::perform_action()
 {
 	t_battlefield&     battlefield = m_battlefield;
 	t_combat_creature& actor = *battlefield.get_acting_creature();
-	// Evidence: October 2002 asks for the data cache here and makes one more call, with the creature and one member of the action,
-	// such as can_see_cell(actor, m_attack_angle.position), and keeps its result; Complete does neither.
+	// Evidence: the debug build asks for the data cache here and makes one more call, with the
+	// creature and one member of the action, such as can_see_cell(actor, m_attack_angle.position),
+	// and keeps its result; Complete does neither.
 
 	if (!actor.is_waiting() && !actor.get_ai_data().is_nudged && !actor.has_ability(k_ability_berserk)
 	    && battlefield.get_difficulty() >= k_difficulty_advanced
@@ -502,7 +506,8 @@ static bool attack_obstacle(t_combat_creature const& creature, t_abstract_combat
 
 static double gate_destruction_value(t_battlefield& battlefield, bool defender);
 
-// Attacks the gate if the castle stands between the creature and the target and if that is worth more than the attack.
+// Attacks the gate if the castle stands between the creature and the target and if that is
+// worth more than the attack.
 VA(0x005e4dd0, 0x3dc)
 static bool attack_gate(t_combat_creature const& creature, t_combat_creature const& target, t_attack_angle const& attack_angle,
                         double weight)
@@ -525,7 +530,7 @@ static bool attack_gate(t_combat_creature const& creature, t_combat_creature con
 	int                  low = creature.get_damage_low();
 	int                  high = creature.get_damage_high();
 	int                  damage = (low + high) * creature.get_number() / 2;
-	int                  hits = gate->get_total_hits(false, k_spell_none);
+	int                  hits = gate->get_total_hits();
 
 	damage = creature.adjust_attack_damage(damage, *gate, false, 0, k_wall_bonus_none);
 	if (damage > hits)

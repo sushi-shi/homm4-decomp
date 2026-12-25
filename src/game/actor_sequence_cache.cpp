@@ -144,7 +144,8 @@ namespace
 		}
 	};
 
-	// Evidence: the debug build has this class. It keeps the name of the pair in the map short enough for the compiler.
+	// Evidence: the debug build has this class. It keeps the name of the pair in the map short
+	// enough for the compiler.
 	class t_scaled_sequence_cache_ptr : public t_shared_ptr<t_scaled_sequence_cache>
 	{
 	public:

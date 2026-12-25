@@ -1,7 +1,8 @@
-// An object of the adventure map as the artists made it: its picture, the cells it covers and how one gets past them.
+// An object of the adventure map as the artists made it: its picture, the cells it covers
+// and how one gets past them.
 //
-// Evidence: the debug map has the names of the classes and functions. The members are named after the functions that
-// give them back, and stand in the order of the alphabet.
+// Evidence: the debug map has the names of the classes and functions. The members are named after
+// the functions that give them back, and stand in the order of the alphabet.
 #ifndef ADV_OBJECT_MODEL_H
 #define ADV_OBJECT_MODEL_H
 
@@ -28,7 +29,8 @@ enum t_adv_object_flatness
 
 // The cells, whatever the picture is.
 //
-// Edges and corners stand around the cells: a row of cells has one left edge more than cells, and so on.
+// Edges and corners stand around the cells: a row of cells has one left edge
+// more than cells, and so on.
 class t_adv_object_model_base_base : public t_footprint
 {
 public:

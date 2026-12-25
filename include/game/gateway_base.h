@@ -1,7 +1,8 @@
-// What the objects that bring an army to another place have in common: each may have a name of its own.
+// What the objects that bring an army to another place have in common: each may
+// have a name of its own.
 //
-// Evidence: the debug map has the class; Complete adds the two functions for the message to a player at another computer, whose
-// names are ours.
+// Evidence: the debug map has the class; Complete adds the two functions for the message to a
+// player at another computer, whose names are ours.
 #ifndef GATEWAY_BASE_H
 #define GATEWAY_BASE_H
 
@@ -41,8 +42,9 @@ public:
 
 protected:
 	void send_battle_message(t_army const* army, std::string const& name) const; // to the owner of the attacked army
-	// Moves the army to the cells next to the exit. An enemy's army that stands in the way is attacked. An army of the same
-	// player or of an ally exchanges creatures with it if meet_own_army is set; else the way is refused. The handler is called
+	// Moves the army to the cells next to the exit. An enemy's army that stands in the
+	// way is attacked. An army of the same player or of an ally exchanges creatures
+	// with it if meet_own_army is set; else the way is refused. The handler is called
 	// when the army has arrived.
 	void teleport_army(t_gateway_base const& exit, t_army* army, t_adventure_frame* frame, bool meet_own_army,
 	                   std::string const& text = "", t_handler_1<t_army*> handler = t_handler_1<t_army*>());
@@ -50,11 +52,13 @@ protected:
 	std::string m_name; // empty if it has only that of its kind
 };
 
-// The exit that the computer meant when it chose the path: the next cell of the path after the point is beside it.
+// The exit that the computer meant when it chose the path: the next cell of the path
+// after the point is beside it.
 //
-// Evidence: neither the code nor the debug build shows whether an index is unsigned and whether a loop declares it. Only
-// what VC6 expands in the three callers does: 20 to 22 tuples less must be left for it than with `int` everywhere and
-// `exit != 0`. An unsigned index over size(), here and there, with `if (exit)` is right for all three, with SP5 and RTM.
+// Evidence: neither the code nor the debug build shows whether an index is unsigned and whether a
+// loop declares it. Only what VC6 expands in the three callers does: 20 to 22 tuples less must be
+// left for it than with `int` everywhere and `exit != 0`. An unsigned index over size(), here and
+// there, with `if (exit)` is right for all three, with SP5 and RTM.
 template <class t_exit_pointer>
 t_gateway_base const* ai_select_gateway_exit(t_adventure_path const& path, std::vector<t_exit_pointer>& exits,
                                              t_gateway_base const* entrance, t_creature_array* army, t_adv_map_point point)

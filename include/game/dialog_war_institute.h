@@ -1,4 +1,5 @@
-// The dialog of the war institute, which teaches a skill to each hero that the player selects and takes gold for it.
+// The dialog of the war institute, which teaches a skill to each hero that the player
+// selects and takes gold for it.
 #ifndef DIALOG_WAR_INSTITUTE_H
 #define DIALOG_WAR_INSTITUTE_H
 
@@ -25,7 +26,8 @@ public:
 	t_dialog_war_institute(t_adventure_frame* frame);
 
 	std::vector<t_hero*> get_selected_heroes();
-	// The heroes of the second list can learn here; the others are shown too, but cannot be selected.
+	// The heroes of the second list can learn here; the others are shown too, but
+	// cannot be selected.
 	void init_dialog(std::vector<t_hero*> const& heroes, std::vector<t_hero*> const& accepted_heroes,
 	                 t_single_use_object const& object, t_army* army);
 

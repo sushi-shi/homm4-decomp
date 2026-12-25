@@ -79,7 +79,8 @@ static int const k_artifact_points[k_map_size_count][k_points_column_count] =
 	{  0,  3,  8, 30, 30 }
 };
 
-// For the level of the strongest hero. A map of the largest size with an underground counts as one size more.
+// For the level of the strongest hero. A map of the largest size with an underground
+// counts as one size more.
 DATA(0x0099118c)
 static int const k_maximum_hero_score = 76;
 DATA(0x00991190)
@@ -149,7 +150,7 @@ static void tally_army(t_creature_array const& army, t_player& player, t_map_siz
 			if (!player.is_computer())
 				scores.human_player = &player;
 		}
-		scores.hero_name = scores.strongest_hero->get_name(false, -1);
+		scores.hero_name = scores.strongest_hero->get_name(false);
 	}
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
@@ -225,9 +226,11 @@ static void tally_player_armies(t_player& player, t_final_scores& scores, t_map_
 	scores.battle_score += player.get_battle_score();
 }
 
-// Evidence: the score of the towns is one expression, its product stands in a temporary in the game. 2002 has 6 bytes more there, one
-// value that is stored and read again: the count in a variable (the points in one, or the product as a long, give the same). With
-// the compiler of the Chinese edition one product, time_score * percent, still has its operands the other way round (99.71 %).
+// Evidence: the score of the towns is one expression, its product stands in a temporary in the
+// game. The debug build has 6 bytes more there, one value that is stored and read again: the
+// count in a variable (the points in one, or the product as a long, give the same). With the
+// compiler of the Chinese edition one product, time_score * percent, still has its operands the
+// other way round (99.71 %).
 VA(0x0081ad30, 0x5b7)
 void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scores)
 {

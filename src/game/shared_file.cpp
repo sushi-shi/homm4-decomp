@@ -99,8 +99,8 @@ t_shared_file_buffer::t_shared_file_buffer(t_shared_file* file)
 	m_size = file->get_abstract_file()->filesize();
 }
 
-// Retail bug: from the current position the offset is ignored, and any other direction than the three leaves the
-// position unset.
+// Retail bug: from the current position the offset is ignored, and any other direction than the
+// three leaves the position unset.
 VA(0x008417e0, 0x9d)
 std::streampos t_shared_file_buffer::seekoff(std::streamoff offset, std::ios_base::seekdir direction,
                                              std::ios_base::openmode mode)
@@ -160,7 +160,7 @@ std::streampos t_shared_file_buffer::seekpos(std::streampos position, std::ios_b
 VA(0x00841960, 0x96)
 int t_shared_file_buffer::underflow()
 {
-	assert(gptr() >= egptr()); // the build of 2002 has an assertion on both here; the comparison is ours
+	assert(gptr() >= egptr()); // the debug build has an assertion on both here; the comparison is ours
 
 	unsigned int count = m_size - m_position;
 

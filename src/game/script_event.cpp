@@ -25,8 +25,8 @@ t_script_event::~t_script_event()
 {
 }
 
-// Evidence: no call of it is left in the program under this name. Its bytes are those of any function that returns the
-// pointer at +8, so the linker may have folded it with one.
+// Evidence: no call of it is left in the program under this name. Its bytes are those of any
+// function that returns the pointer at +8, so the linker may have folded it with one.
 t_abstract_script_action const& t_script_event::get_script() const
 {
 	assert(m_script.get() != 0);

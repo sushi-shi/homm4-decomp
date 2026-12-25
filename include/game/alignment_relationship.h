@@ -1,4 +1,5 @@
-// How two alignments get on with each other: the five that have magic stand in a circle, might stands apart.
+// How two alignments get on with each other: the five that have magic stand in a
+// circle, might stands apart.
 #ifndef ALIGNMENT_RELATIONSHIP_H
 #define ALIGNMENT_RELATIONSHIP_H
 

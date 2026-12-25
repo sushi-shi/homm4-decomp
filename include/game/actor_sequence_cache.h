@@ -11,7 +11,8 @@ class t_actor_sequence;
 
 namespace actor_sequence_cache_details
 {
-	// Each source that includes this header constructs one, so the caches exist before anything uses them.
+	// Each source that includes this header constructs one, so the caches exist
+	// before anything uses them.
 	class t_initializer
 	{
 	public:

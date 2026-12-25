@@ -16,8 +16,8 @@ enum t_material
 
 // What one of each is worth in gold. For gold itself this is 1.
 //
-// Evidence: the name is ours. The table stands between those of mass_spell and material_pile in the executable, so it
-// belongs to material_display, material_icons or material_names.
+// Evidence: the name is ours. The table stands between those of mass_spell and material_pile in the
+// executable, so it belongs to material_display, material_icons or material_names.
 extern int const k_material_value[k_material_count];
 
 #endif

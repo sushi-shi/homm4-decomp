@@ -16,8 +16,9 @@ class t_combat_ai
 public:
 	t_combat_ai(t_combat_creature& actor);
 
-	// What it is worth that the damage frees the creatures that the target hinders. With is_melee the target looks in the direction
-	// of the angle afterwards and hinders only what stands there, but no caller uses that.
+	// What it is worth that the damage frees the creatures that the target hinders. With is_melee
+	// the target looks in the direction of the angle afterwards and hinders only what stands there,
+	// but no caller uses that.
 	static double get_zoc_change_weight(int damage, t_combat_creature const& target, bool is_melee, int angle);
 	// Whether the creature, when it looks in the direction of the angle, hinders the target.
 	static double would_interfere(t_combat_creature const& creature, t_combat_creature const& target, int angle, bool ignore_blindness);
@@ -47,7 +48,8 @@ private:
 	t_counted_ptr<t_abstract_combat_ai_action> m_best_action;
 };
 
-// Lets the side that has to act retreat or surrender if it is about to lose. A human player is asked.
+// Lets the side that has to act retreat or surrender if it is about to lose. A
+// human player is asked.
 bool ai_check_retreat(t_battlefield& battlefield);
 // Asks the player of the other side whether the computer player may surrender.
 bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forced);

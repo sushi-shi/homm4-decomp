@@ -1,4 +1,5 @@
-// The part of the adventure map around a buried treasure, in gray, as the dialog of the puzzle shows it.
+// The part of the adventure map around a buried treasure, in gray, as the dialog
+// of the puzzle shows it.
 #ifndef ADVENTURE_TREASURE_MAP_H
 #define ADVENTURE_TREASURE_MAP_H
 

@@ -174,11 +174,11 @@ void t_game_application::exit(int code)
 {
 	clear_music_cache();
 	stop_all_sounds();
-	t_window::get_main_window()->close(true);
+	t_window::get_main_window()->close();
 	destroy_network_manager();
 	if (g_cursor != 0)
 	{
-		g_cursor->close(true);
+		g_cursor->close();
 		g_cursor = 0;
 	}
 	t_window::close_system();

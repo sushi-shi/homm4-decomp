@@ -1,4 +1,5 @@
-// The computer player on the adventure map. Its one object belongs to the map and plays for all computer players in turn.
+// The computer player on the adventure map. Its one object belongs to the map and plays for all
+// computer players in turn.
 //
 // Evidence: the functions of the debug build have their names; most names of members are ours.
 #ifndef ADVENTURE_AI_H
@@ -43,7 +44,8 @@ struct t_compare_creature_array_pair
 	bool operator()(std::pair<t_creature_array const*, t_creature_array const*> const& left,
 	                std::pair<t_creature_array const*, t_creature_array const*> const& right) const
 	{
-		// Retail bug: this is the order of the two objects, not that of the armies, so a pair is never found again.
+		// Retail bug: this is the order of the two objects, not that of the armies, so a
+		// pair is never found again.
 		if (&left.first < &right.first)
 			return true;
 		if (&left.first > &right.first)
@@ -87,8 +89,9 @@ private:
 
 	// Nothing puts one into the map any more.
 	//
-	// Evidence: in 2002 build_distance_points filled it for a position, an int and the creatures of an army. That int may be the
-	// last member; the functions are not in Complete, so that nothing shows it.
+	// Evidence: in the debug build build_distance_points filled it for a position, an int and the
+	// creatures of an army. That int may be the last member; the functions are not in Complete,
+	// so that nothing shows it.
 	struct t_distance_map_info
 	{
 		std::vector<t_distance_point> points;
@@ -278,17 +281,20 @@ int get_map_index(t_adventure_map& map, t_adv_map_point const& point);
 std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army); // with the same stacks
 std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array(t_creature_array const& army);
 std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array_minus_hero(t_creature_array const& army); // with the same heroes
-// Gives the best creatures to one of the two armies; true if anything has changed. is_left_stronger tells that it was
-// the left one. With destroy_empty an army that has no creatures left is destroyed.
+// Gives the best creatures to one of the two armies; true if anything has changed.
+// is_left_stronger tells that it was the left one. With destroy_empty an army that has no
+// creatures left is destroyed.
 bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& is_left_stronger,
                      bool destroy_empty);
 // Moves creatures and artifacts into the first army.
 void  reinforce_army(t_adventure_ai const& ai, t_creature_array& army, t_creature_array& other);
 // Hires what the town has.
 void  supplement_army(t_town& town, t_creature_array& army, t_creature_array& other);
-// Whether the army wins against the others one after the other. The value is the part of it that it loses.
+// Whether the army wins against the others one after the other. The value is the
+// part of it that it loses.
 bool  survives_combat_series(t_creature_array* army, std::list<t_creature_array*>* enemies, float& value);
-// What the first army gains if it takes the best creatures of the second one and of those that the town has for hire.
+// What the first army gains if it takes the best creatures of the second one and of those
+// that the town has for hire.
 float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other);
 float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender);
 float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool at_attacker);

@@ -68,7 +68,8 @@ void t_actor_sequence_24::get_owner_names(std::vector<std::string>& names) const
 	names.swap(result);
 }
 
-// Version 1 has the name of one owner behind the offset, version 2 all of them with the number of their uses.
+// Version 1 has the name of one owner behind the offset, version 2 all of them with
+// the number of their uses.
 VA(0x0041bf80, 0x3af)
 bool t_actor_sequence_24::read(std::streambuf& stream)
 {

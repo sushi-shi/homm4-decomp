@@ -1,4 +1,5 @@
-// A mine without an owner, which creatures guard. The army that defeats them gets the mine, with its events.
+// A mine without an owner, which creatures guard. The army that defeats them gets
+// the mine, with its events.
 //
 // Its functions for the events are those of t_ownable_garrisonable_adv_object, written once more.
 //

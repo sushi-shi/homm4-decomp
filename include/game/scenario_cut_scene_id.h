@@ -1,12 +1,14 @@
 // The pictures and the voices of the scenes in front of a scenario and after it.
 //
-// Evidence: the order and the names are those of the keywords in get_keyword (0x008167f0, 0x008168a0).
+// Evidence: the order and the names are those of the keywords in get_keyword
+// (0x008167f0, 0x008168a0).
 #ifndef SCENARIO_CUT_SCENE_ID_H
 #define SCENARIO_CUT_SCENE_ID_H
 
 #include <string>
 
-// The first 24 are of the game itself, the next 28 of The Gathering Storm, the last 22 of Winds of War.
+// The first 24 are of the game itself, the next 28 of The Gathering Storm, the
+// last 22 of Winds of War.
 enum t_scenario_cut_scene_image_id
 {
 	k_scenario_cut_scene_image_none = -1,
@@ -87,7 +89,8 @@ enum t_scenario_cut_scene_image_id
 	k_scenario_cut_scene_image_count
 };
 
-// The first 38 are of the game itself, the next 12 of The Gathering Storm, the last 22 of Winds of War.
+// The first 38 are of the game itself, the next 12 of The Gathering Storm, the
+// last 22 of Winds of War.
 enum t_scenario_cut_scene_voice_over_id
 {
 	k_scenario_cut_scene_voice_over_none = -1,

@@ -92,19 +92,19 @@ static void create_creature_button(t_button* button, t_screen_point& point, std:
 	origin = layer->get_rect().top_left();
 	window_rect = t_screen_rect(0, 0, 0, 0);
 	window = new t_window(window_rect, t_window::k_invisible, button);
-	layer_window = new t_bitmap_layer_window(layer, -origin, window, true);
+	layer_window = new t_bitmap_layer_window(layer, -origin, window);
 	window->set_size_from_children();
 	button->set_released_image(window);
 
 	layer = bitmaps->find(name + "_highlight");
 	window = new t_window(window_rect, t_window::k_invisible, button);
-	layer_window = new t_bitmap_layer_window(layer, -origin, window, true);
+	layer_window = new t_bitmap_layer_window(layer, -origin, window);
 	window->set_size_from_children();
 	button->set_pressed_image(window);
 
 	layer = bitmaps->find(name + "_disabled");
 	window = new t_window(window_rect, t_window::k_invisible, button);
-	layer_window = new t_bitmap_layer_window(layer, -origin, window, true);
+	layer_window = new t_bitmap_layer_window(layer, -origin, window);
 	window->set_size_from_children();
 	button->set_disabled_image(window);
 }
@@ -151,23 +151,23 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 		portrait_rect = m_rings->find("portrait")->get_rect();
 
 		t_bitmap_layer_window* portrait_window = new t_bitmap_layer_window(
-			t_cached_ptr<t_bitmap_layer>(), portrait_rect.top_left() - ring_point, window, true);
+			t_cached_ptr<t_bitmap_layer>(), portrait_rect.top_left() - ring_point, window);
 
 		portrait_window->set_bitmap(portrait, false);
-		portrait_window->set_help_balloon_text(creature->get_name(false, -1));
+		portrait_window->set_help_balloon_text(creature->get_name(false));
 		window->set_size_from_children();
 		item->portrait = portrait_window;
 		create_creature_button(button, point, name, m_rings);
 		item->button = button;
 		if (portrait.get())
 		{
-			item->inset = new t_bitmap_layer_window(inset, point - ring_point, this, true);
+			item->inset = new t_bitmap_layer_window(inset, point - ring_point, this);
 
 			t_screen_rect text_rect = inset_text->get_rect() - inset_point;
 
 			item->number =
-				new t_text_window(get_font(text_rect.height()), text_rect, item->inset, "", t_pixel_24(0, 0, 0), false, false);
-			item->number->set_center_horizontal(true);
+				new t_text_window(get_font(text_rect.height()), text_rect, item->inset, "", t_pixel_24(0, 0, 0));
+			item->number->set_center_horizontal();
 			item->number->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 			item->number->set_text(format_string("%d", creature->get_number()));
 		}
@@ -209,7 +209,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	t_screen_point origin(0, 0);
 
 	layer = m_bitmaps->find("background");
-	background = new t_bitmap_layer_window(layer, origin, this, true);
+	background = new t_bitmap_layer_window(layer, origin, this);
 
 	t_screen_rect parent_rect;
 
@@ -233,7 +233,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	else
 	{
 		layer = m_bitmaps->find("Background.Killer");
-		new t_bitmap_layer_window(layer, origin, background, true);
+		new t_bitmap_layer_window(layer, origin, background);
 		layout = t_creature_select_array_window::k_layout_single;
 	}
 	rect = m_bitmaps->find("garrison_rings")->get_rect();
@@ -243,7 +243,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	rect = m_bitmaps->find("close_button")->get_rect();
 	button = new t_button(k_close_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_skeleton_transformer_window::close_click));
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 
 	rect = m_bitmaps->find("max_button")->get_rect();
 	button = new t_button(g_max_button.get(), rect.top_left(), this, "");
@@ -255,14 +255,14 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	m_transform_button->set_help_balloon_text(k_text_transform_button);
 
 	rect = m_bitmaps->find("title")->get_rect();
-	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_title);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("text")->get_rect();
-	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_introduction);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -308,7 +308,7 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 	{
 		t_cached_ptr<t_sound> sound = get_combat_sound(*creature, k_combat_actor_action_die);
 
-		sound->play(get_sound_volume(), false, false);
+		sound->play(get_sound_volume());
 		army->clear(index);
 		army->add(new_type, new_number, index);
 
@@ -361,7 +361,7 @@ void t_skeleton_transformer_window::max_click(t_button* button)
 
 void t_skeleton_transformer_window::close_click(t_button* button)
 {
-	close(true);
+	close();
 }
 
 // Folded with t_scenario_info_window::close_dialog.

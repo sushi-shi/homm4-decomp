@@ -19,14 +19,14 @@ void ok_dialog(std::string const& text, t_screen_point point, std::string const&
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
 
 	dialog->add_ok_button();
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->set_title(title);
 	if (has_default_result)
 		dialog->set_default_result(1);
 	else
 		dialog->clear_default_result();
-	dialog->open(point, true, k_align_bottom, false);
-	dialog->run_modal(false);
+	dialog->open(point);
+	dialog->run_modal();
 }
 
 VA(0x00844ce0, 0x65)
@@ -54,14 +54,14 @@ bool yes_no_dialog(std::string const& text, t_screen_point point, bool has_defau
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
 
 	dialog->add_cancel_button();
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_ok_button();
 	if (has_default_result)
 		dialog->set_default_result(default_result);
 	else
 		dialog->clear_default_result();
-	dialog->open(point, true, k_align_bottom, false);
-	return dialog->run_modal(false) != 0;
+	dialog->open(point);
+	return dialog->run_modal() != 0;
 }
 
 VA(0x00844ec0, 0x71)
@@ -113,13 +113,13 @@ void show_popup_text(std::string text, t_window* window, t_screen_point point)
 
 	t_popup_window* popup = new t_popup_window(point, main_window);
 
-	popup->set_cursor(window->get_cursor(false), true);
+	popup->set_cursor(window->get_cursor(false));
 
 	t_basic_dialog* dialog = new t_basic_dialog(popup);
 
 	if (!text.empty())
 		text[0] = toupper(text[0]);
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->open(t_screen_point(0, 0), main_window->get_client_rect() - point, true, k_align_top, false);
 	popup->fit_to_parent_rect();
 }

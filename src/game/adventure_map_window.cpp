@@ -334,7 +334,7 @@ void t_adventure_map_window::update_cursor(t_screen_point point)
 	t_mouse_window* cursor = get_new_cursor(point);
 
 	if (cursor != get_cursor(false))
-		set_cursor(cursor, true);
+		set_cursor(cursor);
 }
 
 VA(0x004f6a40, 0x71)
@@ -763,7 +763,8 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	assert(enemy != 0);
 	if (enemy == 0)
 		return;
-	// Evidence: in 2002 the enemy could retreat here (attempt_retreat, then return); of that the game has only this call.
+	// Evidence: in the debug build the enemy could retreat here (attempt_retreat, then return); of
+	// that the game has only this call.
 	enemy->get_position();
 	if (enemy->get_owner_number() >= 0)
 	{
@@ -787,7 +788,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 		return;
 	handler();
 
-	t_counted_ptr<t_army_mover>           mover; // Dead in retail (never used): the build of 2002 has it
+	t_counted_ptr<t_army_mover>           mover; // Dead in retail (never used): the debug build has it
 	t_counted_ptr<t_adventure_map_window> window = this;
 
 	m_enemy_army = enemy;

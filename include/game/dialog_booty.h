@@ -1,5 +1,5 @@
-// The dialog that shows the artifacts won in a combat, to be given to the creatures of the winner. What is left when it
-// closes is distributed among them.
+// The dialog that shows the artifacts won in a combat, to be given to the creatures of the winner.
+// What is left when it closes is distributed among them.
 #ifndef DIALOG_BOOTY_H
 #define DIALOG_BOOTY_H
 

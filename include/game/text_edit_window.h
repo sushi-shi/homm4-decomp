@@ -40,7 +40,7 @@ protected:
 	virtual void on_text_change();
 	void         position_caret();
 
-	int                              m_unknown_120; // Dead in retail (never read): always 0; neither 2002 nor Complete names it
+	int                              m_unknown_120; // Dead in retail (never read): always 0; neither the debug build nor Complete names it
 	int                              m_caret_row;
 	int                              m_caret_position; // in the whole text
 	t_window*                        m_caret_window;

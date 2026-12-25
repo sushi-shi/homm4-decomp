@@ -1,9 +1,10 @@
 // Cells of the battlefield from which an attack or a spell on an area hits the same creatures.
 //
-// Evidence: the constructor is expanded in generate_base_area_effect_point_set (0x0050d100), generate_ranged (0x005dff50) sets
-// the range factor. The debug map has the names of the functions; the first number has no name there. The numbers of the shapes
-// come from the radius that 0x0050d100 takes for them, and from the two that generate_ranged asks for. 0 and 1 have neither: no
-// caller asks for them, and 0x0050d100 asserts that nobody does.
+// Evidence: the constructor is expanded in generate_base_area_effect_point_set (0x0050d100),
+// generate_ranged (0x005dff50) sets the range factor. The debug map has the names of the functions;
+// the first number has no name there. The numbers of the shapes come from the radius that
+// 0x0050d100 takes for them, and from the two that generate_ranged asks for. 0 and 1 have neither:
+// no caller asks for them, and 0x0050d100 asserts that nobody does.
 #ifndef AREA_EFFECT_POINT_H
 #define AREA_EFFECT_POINT_H
 
@@ -63,15 +64,17 @@ public:
 private:
 	t_map_point_2d_list   m_point_list;
 	t_combat_creature_set m_affected_list;
-	int                   m_unknown_24; // Dead in retail (never read): always 0; neither 2002 nor Complete names it
+	int                   m_unknown_24; // Dead in retail (never read): always 0; neither the debug build nor Complete names it
 	int                   m_range_factor;
 };
 
-// Retail bug: different range factors were meant to decide first, but the left point is compared with itself. So points that
-// affect the same creatures are equal, whatever their range factors are.
+// Retail bug: different range factors were meant to decide first, but the left point is
+// compared with itself. So points that affect the same creatures are equal, whatever
+// their range factors are.
 //
-// Evidence: SP5 leaves the comparison out. The compiler of the Chinese edition keeps it, and in _Insert (0x00512cd0) of that
-// edition both sides are the factor of the left point. The debug build of 2002 has the same calls and distances.
+// Evidence: SP5 leaves the comparison out. The compiler of the Chinese edition keeps it, and in
+// _Insert (0x00512cd0) of that edition both sides are the factor of the left point. The debug build
+// has the same calls and distances.
 class t_area_effect_set_predicate
 {
 public:

@@ -67,8 +67,8 @@ t_terrain_type get_terrain_type(t_stat_type stat)
 	return s_terrains[stat];
 }
 
-// Retail bug: the table has a place for each statistic, not for each terrain. For the last three terrains the game reads
-// behind it and finds 0, the statistic of luck.
+// Retail bug: the table has a place for each statistic, not for each terrain. For the last three
+// terrains the game reads behind it and finds 0, the statistic of luck.
 t_stat_type get_stat_type(t_terrain_type terrain)
 {
 	DATA(0x00ab0cb8)
@@ -481,7 +481,7 @@ std::string t_creature_stack::get_name(bool with_article, int count) const
 VA(0x00651720, 0x23)
 std::string t_creature_stack::get_army_name() const
 {
-	return get_name(false, -1);
+	return get_name(false);
 }
 
 int t_creature_stack::get_number() const
@@ -1114,8 +1114,8 @@ int t_stack_with_backpack::get_army_move_cost(t_terrain_type terrain) const
 	return t_creature_stack::get_army_move_cost(terrain);
 }
 
-// Gives the backpack to a hero of the army, if there is none to a dead one, or else to creatures. What nobody takes goes
-// to the list.
+// Gives the backpack to a hero of the army, if there is none to a dead one, or else to creatures.
+// What nobody takes goes to the list.
 VA(0x00653b30, 0x22d)
 void t_stack_with_backpack::redistribute_artifacts(t_creature_array& army, t_artifact_list& artifacts)
 {

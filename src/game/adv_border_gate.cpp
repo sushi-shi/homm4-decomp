@@ -43,20 +43,20 @@ void t_adv_border_gate::activate_trigger(t_army* army, t_adv_map_point const& po
 			std::string tent_name;
 			t_counted_ptr<t_basic_dialog> dialog;
 
-			t_qualified_adv_object_type tent_type(k_adv_object_keymaster_tent, color, 0);
+			t_qualified_adv_object_type tent_type(k_adv_object_keymaster_tent, color);
 
 			tent_name = ::get_name(tent_type);
 			text = replace_keywords(get_text("Denied"), "%keymaster_tent_name", tent_name);
 			dialog = new t_basic_dialog(0);
 			dialog->set_text(text, k_justify_left);
 			dialog->add_ok_button();
-			dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+			dialog->open(get_dialog_bottom(point));
 
 			t_sound_cache music = get_music_playing();
 
 			stop_music();
-			get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume(), false, false);
-			dialog->run_modal(false);
+			get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume());
+			dialog->run_modal();
 			play_music(music);
 		}
 	}

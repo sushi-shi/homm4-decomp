@@ -1020,7 +1020,7 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 	switch (type)
 	{
 	case k_ai_spell_blessing:
-		enchantment_value = static_cast<int>(target.get_total_hits() * get_ai_spell_value(spell) * 0.005);
+		enchantment_value = static_cast<int>(target.get_total_hits() * get_ai_spell_value(spell) / 200.0);
 		return get_enchantment_value(caster, spell, target, enchantment_value, m_has_casters);
 	case k_ai_spell_curse:
 	{
@@ -1326,8 +1326,8 @@ float t_simulated_combat::query_combat_value() const
 	t_adventure_ai const&                            ai = m_armies[0]->get_map()->get_ai();
 	t_ai_army                                        attacker(m_armies[0]->get_map(), m_armies[0]->get_owner());
 	t_ai_army                                        defender(m_armies[1]->get_map(), m_armies[1]->get_owner());
-	int                                              attacker_count = 0;
-	int                                              defender_count = 0;
+	int                                              attacker_index = 0;
+	int                                              defender_index = 0;
 	t_creature_array                                 losses[2];
 	t_simulated_combat_creature_list::const_iterator creature;
 	float                                            result;
@@ -1342,33 +1342,33 @@ float t_simulated_combat::query_combat_value() const
 			continue;
 		if (other->belongs_to_defender())
 		{
-			if (defender_count > t_creature_array::k_size - 1)
+			if (defender_index > t_creature_array::k_size - 1)
 			{
 				assert(false);
 				continue;
 			}
 			if (other->get_hero() != 0)
-				defender.add(other->get_creature_stack(), defender_count++);
+				defender.add(other->get_creature_stack(), defender_index++);
 			else
-				defender.add(other->get_creature_type(), other->get_number(), defender_count++);
+				defender.add(other->get_creature_type(), other->get_number(), defender_index++);
 		}
 		else
 		{
-			if (attacker_count > t_creature_array::k_size - 1)
+			if (attacker_index > t_creature_array::k_size - 1)
 			{
 				assert(false);
 				continue;
 			}
 			if (other->get_hero() != 0)
-				attacker.add(other->get_creature_stack(), attacker_count++);
+				attacker.add(other->get_creature_stack(), attacker_index++);
 			else
-				attacker.add(other->get_creature_type(), other->get_number(), attacker_count++);
+				attacker.add(other->get_creature_type(), other->get_number(), attacker_index++);
 		}
 	}
 	aggression = ai.scale_for_combat_aggression(m_armies[0]->get_owner(), m_armies[1]->get_owner());
 
-	float old_defender_value = m_armies[1]->ai_value(); // Dead in retail (never read)
-	float new_defender_value = defender.ai_value(); // Dead in retail (never read)
+	float old_army_value = m_armies[1]->ai_value(); // Dead in retail (never read)
+	float new_army_value = defender.ai_value(); // Dead in retail (never read)
 
 	result = 0;
 	if (m_armies[1]->get_owner() == 0)

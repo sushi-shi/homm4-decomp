@@ -65,15 +65,14 @@ public:
 };
 
 // Keeps an object, such as a bitmap or a font, selected as long as it exists.
+//
+// Evidence: the debug build has the destructor in front of the constructor, which is
+// defined behind the class.
 template <class t_object>
 class t_gdi_selector
 {
 public:
-	t_gdi_selector(HDC dc, t_object object)
-	{
-		m_dc = dc;
-		m_old_object = static_cast<t_object>(SelectObject(dc, object));
-	}
+	t_gdi_selector(HDC dc, t_object object);
 	~t_gdi_selector()
 	{
 		SelectObject(m_dc, m_old_object);
@@ -83,5 +82,12 @@ private:
 	HDC      m_dc;
 	t_object m_old_object;
 };
+
+template <class t_object>
+inline t_gdi_selector<t_object>::t_gdi_selector(HDC dc, t_object object)
+{
+	m_dc = dc;
+	m_old_object = static_cast<t_object>(SelectObject(dc, object));
+}
 
 #endif

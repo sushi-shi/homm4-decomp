@@ -15,4 +15,5 @@ t_bink_wrapper::set_bink_resource_name(std::string)	9f9071ce7abb	size and calls 
 t_bink_wrapper::step_bink()	84be1635fbea	size and calls equal to 2002
 t_bink_wrapper::t_bink_wrapper()	7f8a188ecf48	size and calls equal to 2002
 t_bink_wrapper::t_bink_wrapper(std::string)	5c968db63622	size and calls equal to 2002
+t_bink_wrapper::write(std::streambuf &) const	2e21092bd44a	the body is a placeholder of ours. 2002 has 0x257 bytes and 13 calls at 49 90 96 c2 e3 f2 133 195 1b5 1dd 1fa 22e 24d, the end is a, so it has no object with a destructor; no version of the game has it. Not looked at in this round; untried: the text rb and the order of the first use (fopen, ftell, fread here first) give fopen(c_str(), rb), fseek, ftell; 0x47 bytes between the first two calls and 6 between the next two look like a branch between two names or a check of an assertion in front of fopen; then a loop over a buffer, as in the copy functions of resource_file, compared call by call
 t_bink_wrapper::~t_bink_wrapper()	2ed28d2c8ac4	size and calls equal to 2002

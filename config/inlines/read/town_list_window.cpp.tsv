@@ -12,10 +12,10 @@ t_town_list_window::removed(int)	f7c4948a5cd0	equal to 2002
 t_town_list_window::scroll_list(t_scrollbar *, int)	723e75d4bdd1	equal to 2002
 t_town_list_window::select(t_button *, int)	6f490bc7571b	equal to 2002
 t_town_list_window::select_town(t_town *)	2e38dec79c5c	equal to 2002
+t_town_list_window::set_highlight(int)	36d1d0b691c7	equal: no local for the index, the parameter is reused; before: open: 4 bytes in front of the loop; the calls are equal
 t_town_list_window::set_map(const t_adventure_map &)	9bdcad549648	equal to 2002
 t_town_list_window::set_scrollbar()	7143ecf3eab8	equal to 2002
 t_town_list_window::set_town_list(t_town_list *, int)	2120b5484266	equal to 2002
 t_town_list_window::t_town_list_window(const t_screen_rect &, t_window *, bool)	2d5da4d24172	equal to 2002
+t_town_list_window::update()	284b52c3fbdf	tried 25 December: one unread local, m_selected - m_first_visible (or any difference of two members), in front of position gives the 27 bytes at once and leaves both programs as they are; two locals set to two members are 3 bytes too long. Left are 3 bytes at count, which lies beyond 0x80 there; 16 names for it tried, none does it. Not put in: nothing but the length speaks for it. The 1.1 and the 1.x of January 2003 have no trace; untried: more locals, since the unread position shows that an older text stood here; compiled before: left, not known: 27 bytes more in front of the position (a test of a pointer that returns, 20, and an int set to a constant, 7, would fit; the game has neither) and 3 more behind it
 t_town_list_window::~t_town_list_window()	01e2c422c461	equal to 2002
-t_town_list_window::set_highlight(int)	36d1d0b691c7	equal: no local for the index, the parameter is reused; before: open: 4 bytes in front of the loop; the calls are equal
-t_town_list_window::update()	284b52c3fbdf	left, not known: 27 bytes more in front of the position (a test of a pointer that returns, 20, and an int set to a constant, 7, would fit; the game has neither) and 3 more behind it

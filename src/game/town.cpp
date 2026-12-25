@@ -1942,14 +1942,16 @@ static t_external_string const k_icon_label("town_icon_label.misc");
 // its first decimal counts.
 static bool number_needs_decimal(int population)
 {
-	int fraction;
+	int const k_maximum_population = 5 * k_population_scale;
+	int const k_minimum_fraction = k_population_scale / 20;
+	int const k_maximum_fraction = k_population_scale - k_population_scale / 20;
 
-	if (population > 5 * k_population_scale)
+	if (population > k_maximum_population)
 		return false;
-	fraction = population % k_population_scale;
-	if (fraction < k_population_scale / 20 || fraction > k_population_scale - k_population_scale / 20)
-		return false;
-	return true;
+
+	int fraction = population % k_population_scale;
+
+	return fraction >= k_minimum_fraction && fraction <= k_maximum_fraction;
 }
 
 VA(0x00898930, 0xffe)

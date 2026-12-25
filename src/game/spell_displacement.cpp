@@ -123,6 +123,7 @@ t_map_point_3d find_displacement_destination(t_combat_creature const& creature, 
 	t_map_point_2d sum;
 	t_map_point_2d cell;
 	t_map_point_2d result;
+	bool           is_blocked = false; // Dead in retail (never read); the name is ours
 	t_map_point_2d offset;
 	int            steps = abs(direction.column);
 	int            i;

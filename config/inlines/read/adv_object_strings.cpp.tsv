@@ -6,7 +6,7 @@ name	hash	note
 -::t_major_type_strings::get_string(const t_qualified_adv_object_type &, std::string) const	b6039a7924be	read beside 2002, nothing lost
 -::t_major_type_strings::t_major_type_strings(t_adv_object_type)	f3389aff9d52	read beside 2002, nothing lost
 -::t_minor_type_strings::add(const std::string &, const std::string &, const std::string &)	7787216dc665	read beside 2002, nothing lost
--::t_minor_type_strings::get_string(const t_qualified_adv_object_type &, std::string) const	fe687adcc809	left: 3 bytes more in front of minor_subtype and 3 fewer behind it, not known; the rest equal
+-::t_minor_type_strings::get_string(const t_qualified_adv_object_type &, std::string) const	a002c855bfdc	equal to 2002 and exact with both: the subtype is asked for in front of the declaration of the iterator; before: left: 3 bytes more in front of minor_subtype and 3 fewer behind it, not known; the rest equal
 -::t_minor_type_strings::t_minor_type_strings(const t_adv_object_type_properties &, int)	2abad7f73c0f	read beside 2002, nothing lost
 get_name(const t_qualified_adv_object_type &)	278d701c3237	read beside 2002, nothing lost
 get_string(const t_qualified_adv_object_type &, std::string)	59f2a51cd2a0	read beside 2002, nothing lost

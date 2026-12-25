@@ -238,29 +238,6 @@ void t_script_increase_skill::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_
 			dialog->add_skill(*i, false);
 }
 
-static void recursive_increase_skill(t_hero* hero, t_skill_type type, t_skill_execution_context* context);
-
-VA(0x0082b530, 0x143)
-void t_script_increase_skill::make_adjustment(t_adventure_map* map, t_hero* hero,
-                                              t_counted_ptr<t_script_action_execution_context>& execution) const
-{
-	if (hero == 0)
-		return;
-
-	t_skill_type primary_skill = get_primary_skill(get_skill_type());
-
-	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_primary_skill_limit)
-		return;
-
-	t_counted_ptr<t_skill_execution_context> context = new t_skill_execution_context;
-	int                                      adjustment;
-
-	execution = context.get();
-	adjustment = get_adjustment();
-	while (hero->get_skill(get_skill_type()) < k_mastery_grandmaster && adjustment-- != 0)
-		recursive_increase_skill(hero, get_skill_type(), context.get());
-}
-
 // Raises the skill by one level, or in its place a skill that this level requires.
 VA(0x0082b680, 0x105)
 static void recursive_increase_skill(t_hero* hero, t_skill_type type, t_skill_execution_context* context)
@@ -284,3 +261,25 @@ static void recursive_increase_skill(t_hero* hero, t_skill_type type, t_skill_ex
 	hero->learn_skill(skill);
 	context->raise_skill(type, mastery);
 }
+
+VA(0x0082b530, 0x143)
+void t_script_increase_skill::make_adjustment(t_adventure_map* map, t_hero* hero,
+                                              t_counted_ptr<t_script_action_execution_context>& execution) const
+{
+	if (hero == 0)
+		return;
+
+	t_skill_type primary_skill = get_primary_skill(get_skill_type());
+
+	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_primary_skill_limit)
+		return;
+
+	t_counted_ptr<t_skill_execution_context> context = new t_skill_execution_context;
+	int                                      adjustment;
+
+	execution = context.get();
+	adjustment = get_adjustment();
+	while (hero->get_skill(get_skill_type()) < k_mastery_grandmaster && adjustment-- != 0)
+		recursive_increase_skill(hero, get_skill_type(), context.get());
+}
+

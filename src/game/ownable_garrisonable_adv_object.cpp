@@ -412,6 +412,8 @@ int t_ownable_garrisonable_adv_object::compute_scouting_range() const
 	return result;
 }
 
+// Retail bug: the script does not get the object, which those of the other events get. So "change
+// owner" does nothing in the four standard events of a mine or a garrison. In a town it works.
 VA(0x007d5400, 0x342)
 void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_event event, t_army* army)
 {

@@ -1867,6 +1867,8 @@ t_army_array* t_town::get_adjacent_armies()
 	return result;
 }
 
+// Retail bug: the grail building of Might promises more growth for the player's other Strongholds.
+// It gives it to the player's towns of every kind.
 VA(0x00898310, 0xd0)
 int t_town::get_growth(t_town_building building) const
 {
@@ -2368,8 +2370,8 @@ void t_town::destroy()
 	t_abstract_town::destroy();
 }
 
-// Retail bug: the loop goes one hall too far, so a town that can come to a city hall
-// counts as little as a village.
+// Retail bug: the loop ends one hall behind the best one. So a town that can come to a city hall
+// counts as a village, one that can come to a town hall as a city, and a village as a town.
 VA(0x0089a340, 0x164)
 void t_town::place(t_adventure_map& map, t_adv_map_point const& point)
 {
@@ -2778,6 +2780,9 @@ void t_town::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 	run_army_info_window(this, frame);
 }
 
+// Retail bug: the Great Library, the grail building of Order, opens all levels in every town of
+// Order that the player has, but it is asked only here, and only create_building() and initialize()
+// come here. So another town gets its spells no sooner than something is built there.
 VA(0x0089b780, 0x162)
 void t_town::update_spells()
 {
@@ -3347,6 +3352,9 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 
 // An army can go on by ship from a town with a shipyard. The computer also thinks of the ships that
 // it could build after it has taken the town.
+//
+// Retail bug: it does so for an army without a hero, too, which cannot take a town. A shipyard asks
+// for the hero (t_adv_shipyard::pathing_destination_query).
 VA(0x0089d990, 0x3ce)
 void t_town::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
 {

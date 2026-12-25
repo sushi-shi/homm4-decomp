@@ -1576,7 +1576,16 @@ static int const k_ranged_slots[] = { 3, 1, 5 };
 DATA(0x00984ab4)
 static int const k_melee_slots[] = { 2, 4, 0, 6 };
 
-static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count);
+VA(0x00642af0, 0x46)
+static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count)
+{
+	for (int i = 0; i < count; i++)
+	{
+		if (army[slots[i]].can_add(type))
+			return slots[i];
+	}
+	return -1;
+}
 
 VA(0x00642a60, 0x8d)
 void add_start_creature(t_creature_array& army, t_town_type town, t_town_building building)
@@ -1603,13 +1612,3 @@ void add_start_creature(t_creature_array& army, t_town_type town, t_town_buildin
 		army.add(type, count, slot);
 }
 
-VA(0x00642af0, 0x46)
-static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count)
-{
-	for (int i = 0; i < count; i++)
-	{
-		if (army[slots[i]].can_add(type))
-			return slots[i];
-	}
-	return -1;
-}

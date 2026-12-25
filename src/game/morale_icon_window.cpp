@@ -21,16 +21,6 @@ static t_external_string const k_neutral_morale_text("neutral_morale.dialog");
 DATA(0x00abffa8)
 static t_external_string const k_morale_help("morale.help");
 
-static t_cached_ptr<t_bitmap_group> get_icons(int size);
-
-VA(0x007a2d90, 0x21a)
-t_morale_icon_display::t_morale_icon_display(t_screen_rect const& rect, t_window* parent, int morale)
-	: t_bitmap_group_window(get_icons(rect.height()), rect.top_left(), 0, parent)
-{
-	set_value(morale);
-	set_right_click_text(k_morale_help);
-}
-
 VA(0x007a2fb0, 0x2e)
 static t_cached_ptr<t_bitmap_group> get_icons(int size)
 {
@@ -39,6 +29,13 @@ static t_cached_ptr<t_bitmap_group> get_icons(int size)
 	return k_morale_icons_44.get();
 }
 
+VA(0x007a2d90, 0x21a)
+t_morale_icon_display::t_morale_icon_display(t_screen_rect const& rect, t_window* parent, int morale)
+	: t_bitmap_group_window(get_icons(rect.height()), rect.top_left(), 0, parent)
+{
+	set_value(morale);
+	set_right_click_text(k_morale_help);
+}
 VA(0x007a30a0, 0x243)
 void t_morale_icon_display::set_value(int morale)
 {

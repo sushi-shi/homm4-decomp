@@ -980,7 +980,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		// Retail bug: the 50 percent more damage against the creatures of Death never come. No
 		// combat asks for this effect, only the computer player when it values the artifact.
 		t_artifact_trait<t_artifact_type>(k_artifact_demon_slayer,
-			new t_effect<t_combat, k_artifact_effect_creature_defense>(
+			new t_effect<t_combat, k_artifact_effect_demon_slayer>(
 			true, true, k_artifact_target_friendly_creatures, 50))
 			<< get_sword(30, 30),
 		t_artifact_trait<t_artifact_type>(k_artifact_demonary, get_demonary(100)),

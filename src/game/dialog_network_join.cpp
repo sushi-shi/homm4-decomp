@@ -336,6 +336,9 @@ void t_network_join::lan_clicked(t_button* button)
 	enumerate_servers();
 }
 
+// Retail bug: m_is_tcp_ip stays set when the player cancels the dialog. Who then joins a game of
+// the local network reads 450 bytes of each piece of a message, but the host puts up to 65,536 into
+// one. Long messages, such as the game itself at the start, never become complete.
 VA(0x006d04d0, 0x22f)
 void t_network_join::specific_ip_clicked(t_button* button)
 {
@@ -448,6 +451,8 @@ void t_network_join::show_password(bool is_visible)
 	m_password_edit->set_visible(is_visible);
 }
 
+// Retail bug: show_password empties the field also if the game was selected before. The first click
+// of a double click does that, so whoever has typed the password can join only with "Go".
 VA(0x006d0ec0, 0x277)
 void t_network_join::select_server(int row)
 {

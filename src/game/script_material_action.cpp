@@ -81,6 +81,9 @@ void t_script_material_action::execute(t_script_context_town const& context,
 		player->gain(m_materials);
 }
 
+// Retail bug: the object is not handed on, so in an event of a dwelling, a windmill, a shipyard or
+// a lighthouse the owner is nobody, and nobody gets the materials. An event of a town or a mine
+// knows its owner. The actions and conditions for a player have the same.
 VA(0x0082ff50, 0x2f)
 void t_script_material_action::execute(t_script_context_object const& context,
                                        t_counted_ptr<t_script_action_execution_context>& execution) const

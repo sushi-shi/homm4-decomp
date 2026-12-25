@@ -64,6 +64,8 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 			t_basic_dialog*                            dialog = new t_basic_dialog(0);
 
 			text = get_text("Artifact");
+			// Retail bug: the name comes without its article, unlike in the other chests: "you
+			// find Ring of Speed inside".
 			text = replace_keywords(text, "%an_artifact", artifact.get_name(false));
 			dialog->set_text(text);
 			window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), dialog, false);

@@ -109,11 +109,13 @@ others the game takes what a new map would have.
 ## Packed parts
 
 The replay shows the map as it was and then what has happened. For that a saved game holds whole parts of itself once more,
-in a `t_memory_buffer` ([buffer.rs](../../tools/homm4-save/src/buffer.rs)):
+in a `t_memory_buffer`:
 
 ```text
 number of blocks(4)  size of a block(4)  blocks { size(4)  bytes }
 ```
+
+Its reader is [buffer.rs](../../tools/homm4-save/src/buffer.rs).
 
 The bytes of the blocks one after the other are
 
@@ -151,7 +153,7 @@ A creature of an army has its side and place there, and not its own number; one 
 ## What is written without being set
 
 Two saved games of the same moment differ in their bytes. The lists call the fields that do it `Unset`, `Sometimes` and
-`Clock`; `show` marks them, and `compare` passes them by. Two runs with the same moves and the same random numbers saved
+`Clock`; `show` marks them, and `compare` only counts them. Two runs with the same moves and the same random numbers saved
 13 games each: no two files had the same bytes, and all 13 pairs were equal but for these fields.
 
 | Where | What | Why |

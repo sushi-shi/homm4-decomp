@@ -435,7 +435,7 @@ void t_abstract_combat_creature::update_original_army(t_creature_array** armies)
 		do_update_original_army(armies);
 }
 
-// The dead give their artifacts away.
+// A stack of which nobody is left gives its artifacts away. A dead hero keeps them.
 VA(0x0040d1d0, 0x3b)
 void t_abstract_combat_creature::redistribute_artifacts(t_creature_array** armies, t_artifact_list& artifacts)
 {
@@ -537,7 +537,8 @@ static bool write_immunity_map(std::streambuf& stream, t_abstract_combat_creatur
 }
 
 // Retail bug: the immunities of the creature itself are written twice, also where `read` expects
-// those of the artifacts of others.
+// those of the artifacts of others. After loading, these are gone until check_influences collects
+// them again.
 VA(0x0040d7f0, 0x39e)
 bool t_abstract_combat_creature::write(std::streambuf& stream) const
 {

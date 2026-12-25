@@ -87,6 +87,9 @@ t_abstract_town::t_abstract_town(std::string const& model_name)
 	std::fill(m_built_in_events, m_built_in_events + k_town_scriptable_event_count, event);
 }
 
+// Retail bug: a hero whom the map puts into a random town already governs that town, and one who
+// governs a town and is the best there does not change. So the hero goes on governing the object
+// of the map in place of the real town, which gets nothing of the skill Nobility.
 VA(0x00415630, 0x335)
 t_abstract_town::t_abstract_town(t_abstract_town* other)
 	: t_owned_adv_object(*other), t_creature_array(other)

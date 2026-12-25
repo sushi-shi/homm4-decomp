@@ -810,6 +810,8 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 	return best;
 }
 
+// The hit points of the summoned creatures. Spells on the caster that strengthen its own
+// count here, but cast_summoning does not ask for them.
 static int get_summoning_value(t_simulated_combat_creature const& caster, t_spell spell)
 {
 	t_creature_type type = get_summoned_creature(spell);

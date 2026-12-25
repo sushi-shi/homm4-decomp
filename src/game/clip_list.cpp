@@ -456,6 +456,7 @@ void t_clip_list::intersect(t_clip_list const& other)
 	update_extent();
 }
 
+// Unlike the member intersect, this keeps an empty rectangle for each one that only touches.
 VA(0x005d3310, 0x2e7)
 t_clip_list intersection(t_clip_list const& list, t_screen_rect const& rect)
 {

@@ -166,6 +166,7 @@ public:
 		m_scroll_spells.set(spell);
 	}
 	int         ai_get_total_offense(t_offense_type type) const;
+	void        ai_start_turn(t_creature_array const* army);
 	bool        can_add_experience(t_player* player) const; // not above the highest level of the map
 	bool        can_learn(t_skill const& skill) const;
 	bool        can_learn(t_spell spell) const;
@@ -350,10 +351,10 @@ private:
 	bool read_triggerable_events_from_map(std::streambuf& stream, int version);
 	bool write_events(std::streambuf& stream) const;
 
-	// Dead in retail (never read): always -1. The members stand in the order of the alphabet, so
-	// its name begins with "ai" as well.
-	int                                                     m_unknown_9c;
-	int                                                     m_ai_spell_offense; // less than 0 until it is computed
+	// Dead in retail (never read): always -1. Only ai_start_turn() sets it, which nobody calls. The
+	// name is ours.
+	int                                                     m_ai_player_number;
+	int                                                     m_ai_spell_offense; // always 0 or -1, nothing computes it
 	int                                                     m_ai_importance;
 	t_town_type                                             m_alignment;
 	t_artifact                                              m_artifacts[k_artifact_slot_count]; // what the hero wears

@@ -84,7 +84,24 @@ void t_combat_ai_move_action::perform_move(t_battlefield& battlefield, t_map_poi
 	battlefield.begin_move(best_point);
 }
 
-static bool has_creatures_in_castle(t_battlefield& battlefield, bool defender);
+static bool has_creatures_in_castle(t_battlefield& battlefield, bool defender)
+{
+	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+
+	for (; iter != end; ++iter)
+	{
+		t_combat_creature* creature = *iter;
+
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->belongs_to_defender() != defender)
+			continue;
+		if (battlefield.is_in_castle(creature->get_cell_position()))
+			return true;
+	}
+	return false;
+}
 
 // For one that cannot do anything from a distance. Returns 0 without a castle, if an enemy is in
 // it, or if there is no place to go.
@@ -140,25 +157,6 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_comb
 	if (!found)
 		return 0;
 	return new t_combat_ai_move_action(battlefield, best_point, creature.get_ai_value_per_action() * 0.1, creature.get_creature_id());
-}
-
-static bool has_creatures_in_castle(t_battlefield& battlefield, bool defender)
-{
-	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
-	t_combat_creature_list::iterator end = battlefield.creatures_end();
-
-	for (; iter != end; ++iter)
-	{
-		t_combat_creature* creature = *iter;
-
-		if (creature->get_number() == 0)
-			continue;
-		if (creature->belongs_to_defender() != defender)
-			continue;
-		if (battlefield.is_in_castle(creature->get_cell_position()))
-			return true;
-	}
-	return false;
 }
 
 // For one that shoots or casts spells. Returns 0 if there is no free tower.

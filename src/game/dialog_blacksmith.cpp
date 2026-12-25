@@ -418,6 +418,9 @@ void t_dialog_blacksmith::enemy_attack_handler()
 	close();
 }
 
+// Retail bug: nothing calls m_creature_window->update() after the dialog of the army, as the town
+// and the garrison do. A stack that the player has dismissed there still stands here and stays
+// selected. Who buys now pays for nothing: an empty place does not keep an artifact.
 VA(0x006741a0, 0x27a)
 void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window, int slot)
 {

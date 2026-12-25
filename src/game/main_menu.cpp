@@ -1679,6 +1679,8 @@ void t_main_menu::net_host(bool is_new_game)
 			t_network_player_map           players(setups);
 			t_counted_ptr<t_adventure_map> map = read_saved_game_file(this, header, dialog->get_full_name(), &players);
 
+			// Retail bug: only here the connection stays open. The other players wait at a message
+			// without a button until the host begins or loads another game.
 			if (map == 0)
 				return;
 			else
@@ -1931,6 +1933,7 @@ void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> messag
 	if (map == 0)
 	{
 		get_network_manager()->terminate();
+		// Retail bug: read_network_game has shown this message already, so it comes twice.
 		ok_dialog(k_text_general_failure);
 		return;
 	}

@@ -75,14 +75,14 @@ t_string_table::t_string_table(t_string_table const& other)
 // Dead in retail (never called): the same texts with a dot and the suffix behind each key,
 // as in "no_room.dwelling".
 //
-// Evidence: the debug build has it; all calls stand at its places.
+// Evidence: the campaign editor of Complete has it, byte for byte (0x00638c80).
 t_string_table::t_string_table(t_string_table const& other, std::string const& suffix)
 	: m_table(other.m_table)
 {
-	t_table::iterator row = m_table.begin();
 	t_table::iterator last = m_table.end();
+	t_table::iterator row;
 
-	for (; row != last; row++)
+	for (row = m_table.begin(); row != last; row++)
 	{
 		if (is_table_entry(*row))
 		{

@@ -8,7 +8,7 @@
 #include "button_cache.h"
 #include "campaign_file_header.h"
 #include "campaign_file_ref.h"
-#include "campaign_position_choice.h"
+#include "campaign_position_choice_dialog.h"
 #include "carryover_data.h"
 #include "dialog_campaign.h"
 #include "difficulty.h"

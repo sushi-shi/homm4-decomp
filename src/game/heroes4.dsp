@@ -3537,6 +3537,10 @@ SOURCE=..\..\include\game\campaign_position_choice.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\campaign_position_choice_dialog.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\campfire.h
 # End Source File
 # Begin Source File

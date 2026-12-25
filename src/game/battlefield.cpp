@@ -2041,7 +2041,7 @@ void t_battlefield::add_prompt(t_combat_creature& creature, std::string const& t
 }
 
 DATA(0x00aa1048)
-static t_external_string const k_text_regenerate("combat_action.regenerate_ability");
+static t_external_string const k_combat_action_regenerate_ability("combat_action.regenerate_ability");
 
 VA(0x005679f0, 0x23d)
 bool t_battlefield::check_regeneration(t_combat_creature& creature)
@@ -2065,7 +2065,7 @@ bool t_battlefield::check_regeneration(t_combat_creature& creature)
 			amount = 50;
 		else
 			amount = hero->get_level() * 2 + 20;
-		message.set_text(k_text_regenerate);
+		message.set_text(k_combat_action_regenerate_ability);
 	}
 	else
 	{
@@ -2312,15 +2312,16 @@ int t_battlefield::get_ranged_damage(t_combat_creature const& creature, t_combat
 }
 
 DATA(0x00aa1030)
-static t_external_string const k_text_ranged_attack("combat_action.ranged_attack");
+static t_external_string const k_combat_action_ranged_attack("combat_action.ranged_attack");
 DATA(0x00aa1018)
-static t_external_string const k_text_ranged_retaliation("combat_action.ranged_retaliation");
+static t_external_string const k_combat_action_ranged_retaliation("combat_action.ranged_retaliation");
 
 VA(0x00568900, 0x2b8)
 void t_battlefield::begin_ranged_attack(t_combat_creature& creature, t_map_point_3d const& target, bool is_retaliation)
 {
 	t_counted_ptr<t_play_combat_animation> animation;
-	t_combat_action_message                message(creature, is_retaliation ? k_text_ranged_retaliation : k_text_ranged_attack,
+	t_combat_action_message                message(creature,
+	                                               is_retaliation ? k_combat_action_ranged_retaliation : k_combat_action_ranged_attack,
 	                                               k_combat_action_message_priority_1);
 	t_direction                            direction = get_direction(creature.get_footprint_center(), target);
 
@@ -2342,7 +2343,7 @@ VA(0x00568cc0, 0x142)
 void t_battlefield::begin_ranged_attack(t_combat_creature& creature, t_combat_creature& target, bool is_retaliation)
 {
 	t_map_point_3d          position = target.get_footprint_center();
-	t_combat_action_message message(creature, is_retaliation ? k_text_ranged_retaliation : k_text_ranged_attack,
+	t_combat_action_message message(creature, is_retaliation ? k_combat_action_ranged_retaliation : k_combat_action_ranged_attack,
 	                                k_combat_action_message_priority_1);
 
 	position.height += target.get_height() / 2;
@@ -2426,7 +2427,8 @@ void t_battlefield::begin_area_effect_attack(t_combat_creature& creature, t_map_
 {
 	t_combat_creature_list           targets;
 	t_combat_creature_list::iterator position;
-	t_combat_action_message          message(creature, is_retaliation ? k_text_ranged_retaliation : k_text_ranged_attack,
+	t_combat_action_message          message(creature,
+	                                         is_retaliation ? k_combat_action_ranged_retaliation : k_combat_action_ranged_attack,
 	                                         k_combat_action_message_priority_1);
 
 	targets = get_area_targets(target, creature);
@@ -2579,7 +2581,7 @@ void t_battlefield::create_missile(t_combat_creature& creature, t_map_point_3d t
 {
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_map_point_3d                                                offset;
-	t_combat_action_message message(creature, is_retaliation ? k_text_ranged_retaliation : k_text_ranged_attack,
+	t_combat_action_message message(creature, is_retaliation ? k_combat_action_ranged_retaliation : k_combat_action_ranged_attack,
 	                                k_combat_action_message_priority_1);
 	t_missile_strike_data   data(true, message);
 
@@ -2650,7 +2652,7 @@ namespace
 }
 
 DATA(0x00aa1000)
-static t_external_string const k_text_block("combat_action.block");
+static t_external_string const k_combat_action_block("combat_action.block");
 
 VA(0x0056a710, 0x395)
 void t_battlefield::missile_impact(t_combat_creature& creature, t_direction direction, t_counted_ptr<t_combat_creature> attacker,
@@ -2681,7 +2683,7 @@ void t_battlefield::missile_impact(t_combat_creature& creature, t_direction dire
 		{
 			message.clear();
 			message.set_creature(creature);
-			message.set_text(k_text_block);
+			message.set_text(k_combat_action_block);
 			message.set_priority(k_combat_action_message_priority_2);
 			new_direction = direction;
 			if (creature.has_action(k_combat_actor_action_block, new_direction))
@@ -3285,7 +3287,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 }
 
 DATA(0x00aa0fb0)
-static t_external_string const k_text_fire_resistance("combat_action.fire_resistance");
+static t_external_string const k_combat_action_fire_resistance("combat_action.fire_resistance");
 
 VA(0x0056dbf0, 0x318)
 t_combat_flinch* t_battlefield::check_breath(t_combat_creature& creature, t_attackable_object& target, t_combat_flinch* flinch,
@@ -3301,7 +3303,7 @@ t_combat_flinch* t_battlefield::check_breath(t_combat_creature& creature, t_atta
 
 		if (other->has_ability(k_ability_fire_resistance))
 		{
-			t_combat_action_message resistance(*other, k_text_fire_resistance, k_combat_action_message_priority_2);
+			t_combat_action_message resistance(*other, k_combat_action_fire_resistance, k_combat_action_message_priority_2);
 
 			start_animation(*other, k_spell_fire_resistance, resistance);
 		}
@@ -3367,9 +3369,9 @@ void t_battlefield::show_multi_attack_targets(t_combat_creature& creature, t_att
 }
 
 DATA(0x00aa0f98)
-static t_external_string const k_text_melee_attack("combat_action.melee_attack");
+static t_external_string const k_combat_action_melee_attack("combat_action.melee_attack");
 DATA(0x00aa0f80)
-static t_external_string const k_text_melee_retaliation("combat_action.melee_retaliation");
+static t_external_string const k_combat_action_melee_retaliation("combat_action.melee_retaliation");
 
 // Evidence: the debug build has an assert between the message and the direction: the 24 bytes
 // in front of the call are those of a bool, a line, a file and a text. What it tests is not
@@ -3379,7 +3381,8 @@ void t_battlefield::begin_melee_attack(t_combat_creature& creature, t_attackable
 {
 	t_counted_ptr<t_play_combat_animation> animation;
 	t_handler_1<t_combat_creature&>        handler;
-	t_combat_action_message                message(creature, is_retaliation ? k_text_melee_retaliation : k_text_melee_attack,
+	t_combat_action_message                message(creature,
+	                                               is_retaliation ? k_combat_action_melee_retaliation : k_combat_action_melee_attack,
 	                                               k_combat_action_message_priority_1);
 
 	assert(creature.is_alive());
@@ -4501,12 +4504,12 @@ void t_battlefield::open_spellbook(t_window* window)
 }
 
 DATA(0x00aa0ef0)
-static t_external_string const k_text_defend("combat_action.defend");
+static t_external_string const k_combat_action_defend("combat_action.defend");
 
 VA(0x00572ca0, 0xe7)
 void t_battlefield::defend()
 {
-	t_combat_action_message message(*m_acting_creature, k_text_defend, k_combat_action_message_priority_0);
+	t_combat_action_message message(*m_acting_creature, k_combat_action_defend, k_combat_action_message_priority_0);
 
 	m_message_displayer->display_action_message(message, 1500);
 	m_action_is_announced = false;
@@ -4516,12 +4519,12 @@ void t_battlefield::defend()
 }
 
 DATA(0x00aa0ed8)
-static t_external_string const k_text_wait("combat_action.wait");
+static t_external_string const k_combat_action_wait("combat_action.wait");
 
 VA(0x00572ea0, 0xe3)
 void t_battlefield::wait_action()
 {
-	t_combat_action_message message(*m_acting_creature, k_text_wait, k_combat_action_message_priority_0);
+	t_combat_action_message message(*m_acting_creature, k_combat_action_wait, k_combat_action_message_priority_0);
 
 	m_message_displayer->display_action_message(message, 1500);
 	m_action_is_announced = false;
@@ -4668,18 +4671,6 @@ bool t_battlefield::is_computer_controlled(bool defender) const
 	       || m_players[defender]->is_eliminated();
 }
 
-inline bool t_battlefield::is_remote_controlled(t_combat_creature const& creature) const
-{
-	if (is_computer_controlled(creature))
-		return false;
-
-	bool defender = creature.get_controller();
-
-	if (m_lost_remote_player[defender])
-		return false;
-	return !get_player(defender)->is_local();
-}
-
 VA(0x005737e0, 0xb2)
 bool t_battlefield::is_computer_controlled(t_combat_creature const& creature) const
 {
@@ -4693,6 +4684,18 @@ bool t_battlefield::is_computer_controlled(t_combat_creature const& creature) co
 	if (m_auto_combat[defender])
 		return true;
 	return is_computer_controlled(defender);
+}
+
+bool t_battlefield::is_remote_controlled(t_combat_creature const& creature) const
+{
+	if (is_computer_controlled(creature))
+		return false;
+
+	bool defender = creature.get_controller();
+
+	if (m_lost_remote_player[defender])
+		return false;
+	return !get_player(defender)->is_local();
 }
 
 VA(0x005738a0, 0x1d7)
@@ -5214,7 +5217,7 @@ void t_battlefield::add_action(t_handler action, bool is_first)
 }
 
 DATA(0x00aa0ec0)
-static t_external_string const k_text_magic_resistance("combat_action.magic_resistance");
+static t_external_string const k_combat_action_magic_resistance("combat_action.magic_resistance");
 
 VA(0x00575dc0, 0x1a6)
 bool t_battlefield::check_resistance(t_combat_creature const& caster, t_combat_creature& target, t_spell spell)
@@ -5236,7 +5239,7 @@ bool t_battlefield::check_resistance(t_combat_creature const& caster, t_combat_c
 
 	if (may_resist && roll >= caster.get_spell_chance(target, spell))
 	{
-		t_combat_action_message message(target, k_text_magic_resistance, k_combat_action_message_priority_3);
+		t_combat_action_message message(target, k_combat_action_magic_resistance, k_combat_action_message_priority_3);
 
 		start_animation(target, k_spell_magic_resistance, message);
 		return false;

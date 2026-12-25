@@ -537,8 +537,10 @@ t_adventure_ai::~t_adventure_ai()
 // The block also has a new local: with one of 4 bytes the first flush stands where it does there.
 // None of the five calls has a name.
 //
-// Evidence: the forms with all these places that were built cost more than 74 tuples here. Either
-// the debug build's block was another one, or the right form was not among them.
+// Evidence: of 1,794 forms measured, the cheapest set with all these places costs 72 to 74 tuples,
+// the upper end of what fits here, and every set with a virtual function of m_map 77 or more. So
+// Complete's block probably has less in it than the debug build's, whose places then do not tell
+// what stands here.
 //
 // Evidence: no object with a destructor is built there, for the exception table has no state
 // without an action. Functions that are empty in the release are out: beside five copies of them no

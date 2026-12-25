@@ -699,13 +699,12 @@ double t_combat_creature::get_ai_value_per_hit() const
 
 		if (value < ranged_value)
 			value = ranged_value;
-		
+
 		double spellcasting_value = get_ai_spellcasting_value_per_hit();
 
 		if (value < spellcasting_value)
 			value = spellcasting_value;
 
-		
 		double tactics_value = get_ai_tactics_value_per_hit();
 
 		if (value < tactics_value)
@@ -1561,7 +1560,6 @@ std::string t_combat_creature::get_object_name() const
 	return m_creature_stack->get_name(false, m_number);
 }
 
-
 // Every call of the four is expanded, so the program has no copy of its own.
 int t_combat_creature::get_tactics_defense_bonus() const
 {
@@ -2135,8 +2133,8 @@ void t_combat_creature::check_influences()
 	}
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		// Evidence: the debug build writes m_spell_effects[spell] each time (then all distances
-		// agree, and RTM is exact). SP5 copies the calls of the game only with the two references.
+		// Evidence: the debug build writes m_spell_effects[spell] each time: then its distances
+		// agree, and RTM gives the code of the game. SP5 copies its calls only with the references.
 		t_spell_effect& effect = m_spell_effects[spell];
 		bool&           is_influenced = effect.sources[k_spell_source_influence];
 
@@ -2599,14 +2597,14 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 	}
 
 	int       martyr_damage = 0;
+	int       hits;
 	t_handler martyr_action;
 
 	if (is_active(k_spell_martyr) && m_martyr_protector->get_number() > 0)
 	{
 		martyr_damage = damage;
 
-		int hits = m_martyr_protector->get_total_hits() - m_martyr_protector->get_new_damage();
-
+		hits = m_martyr_protector->get_total_hits() - m_martyr_protector->get_new_damage();
 		if (hits < 0)
 			hits = 0;
 		if (hits < martyr_damage)
@@ -2623,10 +2621,9 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 			m_new_damage_is_permanent = false;
 	}
 
-	int total_hits = get_total_hits();
-
-	if (m_new_damage + damage > total_hits)
-		damage = total_hits - m_new_damage;
+	hits = get_total_hits();
+	if (m_new_damage + damage > hits)
+		damage = hits - m_new_damage;
 	if (damage < 0)
 		damage = 0;
 	m_new_damage += damage;

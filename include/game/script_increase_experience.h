@@ -15,6 +15,8 @@ protected:
 	virtual void execute(t_script_context_army const&                      context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void finish_execute(t_counted_ptr<t_script_action_execution_context> execution) const;
+
+private:
 	virtual void make_adjustment(t_adventure_map* map, t_hero* hero,
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
@@ -30,6 +32,8 @@ protected:
 	virtual void execute(t_script_context_army const&                      context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void finish_execute(t_counted_ptr<t_script_action_execution_context> execution) const;
+
+private:
 	virtual void make_adjustment(t_adventure_map* map, t_hero* hero,
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
 };

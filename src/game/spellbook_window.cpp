@@ -33,6 +33,8 @@
 
 #include <algorithm>
 
+extern t_pointer_cache<t_font> k_script_font;
+
 typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
 
 DATA(0x00acebc8)
@@ -185,7 +187,7 @@ t_spellbook_window::t_spellbook_window(t_abstract_creature const* creature, t_wi
 	init(rect);
 
 	t_screen_point         position;
-	t_screen_point         origin;
+	t_screen_point         origin(0, 0);
 	t_bitmap_layer const*  layer = m_bitmaps->find("background");
 	t_bitmap_layer_window* window;
 

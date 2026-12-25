@@ -12,13 +12,13 @@ class t_options_dialog : public t_dialog_options_base
 public:
 	explicit t_options_dialog(t_window* parent);
 
-	int get_resolution() const // the width
-	{
-		return m_resolution;
-	}
 	bool get_screen_mode() const
 	{
 		return m_full_screen;
+	}
+	int get_resolution() const // the width
+	{
+		return m_resolution;
 	}
 
 protected:

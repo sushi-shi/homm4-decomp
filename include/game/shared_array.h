@@ -13,18 +13,20 @@ public:
 	t_shared_array(t_shared_array const& other);
 	~t_shared_array();
 
+	t_type* get() const;
 	t_shared_array& operator=(t_shared_array const& other);
 	t_shared_array& operator=(t_type* ptr);
-
-	t_type* get() const;
 	t_type& operator[](int index) const;
-	bool operator!=(t_type const* ptr) const;
+	bool operator!=(t_type const* ptr) const
+	{
+		return get() != ptr;
+	}
 
 protected:
-	void add_link(t_shared_ptr_base const& other) const;
-	void assign(t_type* ptr, t_shared_ptr_base const& other);
-	void construct(t_type* ptr);
 	void set(t_type* ptr);
+	void add_link(t_shared_ptr_base const& other) const;
+	void construct(t_type* ptr);
+	void assign(t_type* ptr, t_shared_ptr_base const& other);
 
 private:
 	t_type* m_ptr;
@@ -110,12 +112,6 @@ template <class t_type>
 t_type& t_shared_array<t_type>::operator[](int index) const
 {
 	return get()[index];
-}
-
-template <class t_type>
-bool t_shared_array<t_type>::operator!=(t_type const* ptr) const
-{
-	return get() != ptr;
 }
 
 template <class t_type>

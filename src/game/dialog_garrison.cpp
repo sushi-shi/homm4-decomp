@@ -322,9 +322,10 @@ void t_dialog_garrison::move_up_clicked(t_button* button)
 	t_adventure_map* map = m_garrison->get_map();
 	int              player_number = map->get_local_player_number();
 	int              owner = m_garrison->get_owner_number();
+	bool             can_remove = m_garrison->can_remove_garrison();
 
-	m_garrison_window->merge(m_army_window, true, m_garrison->can_remove_garrison() && owner == player_number,
-	                         m_garrison->can_remove_garrison() && owner == player_number);
+	m_garrison_window->merge(m_army_window, true, can_remove && owner == player_number,
+	                         can_remove && owner == player_number);
 }
 
 VA(0x006b8a10, 0x126)

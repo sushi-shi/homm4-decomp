@@ -439,10 +439,12 @@ void t_abstract_combat_creature::update_original_army(t_creature_array** armies)
 VA(0x0040d1d0, 0x3b)
 void t_abstract_combat_creature::redistribute_artifacts(t_creature_array** armies, t_artifact_list& artifacts)
 {
-	assert(m_creature_stack != 0);
 	if (is_summoned() || m_number > 0 || get_hero() != 0)
 		return;
-	m_creature_stack->redistribute_artifacts(*armies[m_belongs_to_defender], artifacts);
+
+	t_creature_array* army = armies[m_belongs_to_defender];
+
+	m_creature_stack->redistribute_artifacts(*army, artifacts);
 }
 
 VA(0x0040d210, 0x94)

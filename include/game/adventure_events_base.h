@@ -59,14 +59,14 @@ public:
 		return m_event_tick;
 	}
 	int get_event_type();
-	void set_event_tick(unsigned int tick)
-	{
-		m_event_tick = tick;
-	}
-	void set_playback(t_adventure_event_playback_base* playback);
 	void set_players_turn_on(int player_number)
 	{
 		m_player_number = player_number;
+	}
+	void set_playback(t_adventure_event_playback_base* playback);
+	void set_event_tick(unsigned int tick)
+	{
+		m_event_tick = tick;
 	}
 
 protected:

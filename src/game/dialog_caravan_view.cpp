@@ -66,8 +66,8 @@ t_dialog_caravan_view::t_dialog_caravan_view(t_window* parent, t_adventure_frame
 {
 }
 
-// Evidence: with `const` at layer, the own class of background and set_justification the function
-// is exact with both compilers. set_center_horizontal(true) and a t_window* give the same
+// Evidence: with `const` at layer, the own class of background and set_justification both compilers
+// copy the calls that the game copies. set_center_horizontal(true) and a t_window* give the same
 // instructions, and the debug build cannot tell them apart; they cost the inliner more, or the
 // function less, than the game allows. Other sums of such forms would do as well. The names
 // ok_button and amount_background are ours, chosen by the places of the two variables in the

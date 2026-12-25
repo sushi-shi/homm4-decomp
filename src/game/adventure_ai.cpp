@@ -176,7 +176,6 @@ void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const
 namespace
 {
 
-
 // Dead in retail (never reached): only swap_artifacts calls it. Takes all artifacts from the stack.
 void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 {
@@ -2637,7 +2636,7 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 			break;
 		case k_building_city_hall:
 			result = m_player->get_material_value(k_gold) * 3500;
-			// no break
+			// no break: the City Hall gets the value of the walls, too
 		case k_building_fort:
 		case k_building_citadel:
 		case k_building_castle:
@@ -3046,7 +3045,6 @@ bool t_adventure_ai::can_create_army() const
 	return true;
 }
 
-
 namespace
 {
 
@@ -3372,8 +3370,8 @@ bool t_ai_army_builder::is_target_stronger() const
 // empty function behind build_armies in shuffle_armies and in reinforce_army, and both have an
 // exception state without an action there: the list in a branch that is never taken. How it is
 // switched off is our reconstruction: the name, the body and the calls are proven, but of the
-// switch only its cost, 160 to 174, because both callers are exact there, with SP5 and with the
-// compiler of the Chinese edition. A variable gives 160, a constant 159 and a `return;` alone 148.
+// switch only its cost, 160 to 174: there both callers give the code of the game, with SP5 and with
+// the compiler of the Chinese edition. A variable gives 160, a constant 159, a `return;` alone 148.
 void t_ai_army_builder::swap_artifacts(t_creature_array& army, t_creature_array& other)
 {
 	bool is_enabled = false;
@@ -3396,7 +3394,6 @@ void t_ai_army_builder::swap_artifacts(t_creature_array& army, t_creature_array&
 	while (artifact != last)
 		ai_give_artifact_to_army(army, *artifact++);
 }
-
 
 VA(0x00485b20, 0x147)
 t_adv_ai_data_cache::t_adv_ai_data_cache()
@@ -3517,7 +3514,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 							continue;
 						if (map->get_trigger_object(neighbor, t_direction((direction - 4) & 7), 0) == 0)
 							continue;
-						start.state = map->is_land(neighbor) ? k_army_path_on_land : k_army_path_at_sea;
+						start.state = map->is_ocean(neighbor) ? k_army_path_at_sea : k_army_path_on_land;
 						path_finder.push(neighbor, start, 0, 0, 0, k_army_path_keep_state);
 						result.first->second.push_back(neighbor);
 					}
@@ -3673,7 +3670,6 @@ int t_adv_ai_data_cache::get_alignment_modifier(t_creature_array const* army, t_
 	return modifiers[alignment];
 }
 
-
 // The creatures that the town has for hire. If it can build, the ones of the dwellings that
 // it could build today too.
 VA(0x004869c0, 0x3a3)
@@ -3687,7 +3683,7 @@ void get_town_production_options(t_town const* town, std::vector<t_production_op
 		bool has_building = town->has(building);
 		bool must_build = can_build && !has_building && town->can_build(building) && town->is_enabled(building);
 
-		if (must_build || use_dwellings && has_building)
+		if (must_build || (use_dwellings && has_building))
 		{
 			t_building_traits const& traits = get_traits(town->get_type(), building);
 			t_creature_type          type = traits.creature;
@@ -3818,7 +3814,6 @@ void reinforce_army(t_adventure_ai const& ai, t_creature_array& army, t_creature
 			other.get_army()->destroy();
 	}
 }
-
 
 VA(0x004874b0, 0x25a)
 t_creature_purchaser::t_creature_purchaser(t_town const& town, t_creature_array const& army, t_creature_array const* other,
@@ -4274,7 +4269,6 @@ void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option
 		option->total_value = option->value * option->count;
 }
 
-
 VA(0x00489560, 0x390)
 float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other)
 {
@@ -4291,7 +4285,6 @@ float value_of_reinforcement(t_town const* town, t_creature_array const& army, t
 	builder.build_armies(first, second);
 
 	t_creature_purchaser purchaser(*town, first, &second, true, true);
-
 
 	float result = value + purchaser.query_shopping_value();
 

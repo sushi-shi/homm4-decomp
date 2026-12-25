@@ -738,7 +738,6 @@ void t_combat_window::initialize()
 	move_memory_window_to_front();
 }
 
-
 VA(0x0062bbb0, 0x26c)
 t_combat_window::~t_combat_window()
 {
@@ -766,7 +765,6 @@ t_battlefield_terrain_map* t_combat_window::get_terrain_map()
 
 int const k_normal_height = 30;
 int const k_height_shift = 4; // neighbouring corners differ by 16 at the most
-
 
 // Gives the corner halfway between two others their average height. Near the edge of
 // the map everything is flat.
@@ -1699,18 +1697,20 @@ namespace
 		{
 		}
 
-		VA(0x0062e690, 0xbb)
-		virtual bool visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect)
-		{
-			t_combat_action_message message;
-
-			m_creature->set_spell(effect.get_spell(), message, effect.get_amount(), t_spell_source(0));
-			return false;
-		}
+		virtual bool visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect);
 
 	private:
 		t_counted_ptr<t_combat_creature> m_creature;
 	};
+
+	VA(0x0062e690, 0xbb)
+	inline bool t_cast_once_visitor::visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect)
+	{
+		t_combat_action_message message;
+
+		m_creature->set_spell(effect.get_spell(), message, effect.get_amount(), t_spell_source(0));
+		return false;
+	}
 }
 
 int const k_any_distance = 100; // more than the battlefield has
@@ -1809,7 +1809,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 	double                           scale = battlefield.get_model_scale();
 	t_counted_ptr<t_combat_creature> creature;
 	t_map_point_2d                   position;
-	t_map_point_2d                   offset; // never used
+	t_map_point_2d                   offset; // Dead in retail (never used)
 	t_combat_creature*               creatures[t_creature_array::k_size];
 	int                              i;
 

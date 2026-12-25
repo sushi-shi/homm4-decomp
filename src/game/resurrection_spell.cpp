@@ -819,6 +819,9 @@ void t_sacrifice::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int p
 	int                     number = m_target->get_number();
 	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 
+	// Evidence: the debug build has an assertion here that compares two counted pointers of
+	// the spell; that it is these two is a guess.
+	assert(m_client != m_target);
 	handler = add_2nd_argument(bound_handler(*this, &t_sacrifice::do_resurrection), message);
 	m_health = target->get_total_hits() * 2;
 	m_battlefield.start_animation(*m_target, k_spell_sacrifice, handler, message);

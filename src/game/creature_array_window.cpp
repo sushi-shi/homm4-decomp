@@ -285,9 +285,11 @@ static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{ { 0, 0 }, { 2, 0 }, { 0, 1 }, { 2, 1 }, { 0, 1 }, { 2, 2 }, { 1, 2 } }
 };
 
-// Evidence: not exact. With m_ring->get_screen_rect().width() at the end, and offset, row and
-// column declared in the loops, SP5 makes the exact code; but the debug build calls get_width() and
-// has the other three as they stand here.
+// Evidence: `ring_position` stands in front of the rectangle. Only then is the first operator+ the
+// one that calls the other, so that its operator+= stays a call while that of `ring_offset` is
+// copied, as in the game and in the program 1.0, where this function has 15 tuples less. The names
+// of the locals are ours; they put every local where the debug build has it in the frame, and the
+// last loop has a counter of its own there.
 VA(0x006439c0, 0xf78)
 t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_creature_array* army, t_layout layout,
                                                  int transfer_cost, t_window* parent, t_adventure_frame* frame,
@@ -305,11 +307,11 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	m_frame = frame;
 	m_linked_windows = new t_linked_windows(this);
 
-	t_screen_point        position;
-	std::string           name;
-	t_bitmap_layer const* rings[k_ring_rows][k_ring_columns];
-	t_bitmap_layer const* highlights[k_ring_rows][k_ring_columns];
-	t_bitmap_layer const* disabled[k_ring_rows][k_ring_columns];
+	t_screen_point        ring_position;
+	std::string           ring_name;
+	t_bitmap_layer const* ring_images[k_ring_rows][k_ring_columns];
+	t_bitmap_layer const* highlight_images[k_ring_rows][k_ring_columns];
+	t_bitmap_layer const* disabled_images[k_ring_rows][k_ring_columns];
 	int                   row;
 	int                   column;
 
@@ -317,19 +319,19 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	{
 		for (column = 0; column < k_ring_columns; column++)
 		{
-			name = k_ring_names[row][column];
-			rings[row][column] = m_rings->find(name);
-			name += "_highlight";
-			highlights[row][column] = m_rings->find(name);
-			name = k_ring_names[row][column];
-			name += "_disabled";
-			disabled[row][column] = m_rings->find(name);
+			ring_name = k_ring_names[row][column];
+			ring_images[row][column] = m_rings->find(ring_name);
+			ring_name += "_highlight";
+			highlight_images[row][column] = m_rings->find(ring_name);
+			ring_name = k_ring_names[row][column];
+			ring_name += "_disabled";
+			disabled_images[row][column] = m_rings->find(ring_name);
 		}
 	}
 
 	t_screen_rect         portrait_rect = m_rings->find("portrait")->get_rect();
-	t_screen_point        portrait_origin = portrait_rect.top_left(); // Dead in retail (never read)
-	t_screen_point        offset;
+	t_screen_point        portrait_position = portrait_rect.top_left(); // Dead in retail (never read)
+	t_screen_point        ring_offset;
 	t_bitmap_layer const* inset = m_rings->find("inset");
 	t_bitmap_layer const* inset_text = m_rings->find("inset_text");
 	t_bitmap_layer const* mana_bar = m_rings->find("mana_bar");
@@ -338,49 +340,50 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	t_bitmap_layer const* health_bar_border = m_rings->find("health_bar_border");
 	t_screen_point        inset_origin = inset->get_rect().top_left();
 	t_screen_rect         text_rect = inset_text->get_rect() - inset_origin;
-	t_cached_ptr<t_font>  font = get_font(text_rect.height());
+	t_cached_ptr<t_font>  number_font = get_font(text_rect.height());
+	int                   slot;
 	int                   i;
 
-	position.x = 0;
-	position.y = 0;
-	for (i = 0; i < t_creature_array::k_size; i++)
+	ring_position.x = 0;
+	ring_position.y = 0;
+	for (slot = 0; slot < t_creature_array::k_size; slot++)
 	{
-		row = k_ring_places[layout][i].row;
-		column = k_ring_places[layout][i].column;
+		row = k_ring_places[layout][slot].row;
+		column = k_ring_places[layout][slot].column;
 
-		t_creature_windows&   window = m_windows[i];
-		t_bitmap_layer const* ring = rings[row][column];
+		t_creature_windows&   window = m_windows[slot];
+		t_bitmap_layer const* ring = ring_images[row][column];
 		t_window*             target;
 
-		offset = -ring->get_rect().top_left();
-		target = new t_drop_target(portrait_rect + position + offset, this, i);
+		ring_offset = -ring->get_rect().top_left();
+		target = new t_drop_target(ring_position + portrait_rect + ring_offset, this, slot);
 
 		window.m_portrait =
 			new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), target, true);
-		window.m_ring = new t_bitmap_layer_window(ring, position + offset, this);
+		window.m_ring = new t_bitmap_layer_window(ring, ring_position + ring_offset, this);
 		window.m_highlight =
-			new t_bitmap_layer_window(highlights[row][column], position + offset, this);
+			new t_bitmap_layer_window(highlight_images[row][column], ring_position + ring_offset, this);
 		window.m_highlight->set_visible(false);
 		window.m_disabled =
-			new t_bitmap_layer_window(disabled[row][column], position + offset, this);
+			new t_bitmap_layer_window(disabled_images[row][column], ring_position + ring_offset, this);
 		window.m_disabled->set_visible(false);
-		window.m_inset = new t_bitmap_layer_window(inset, position + offset, this);
+		window.m_inset = new t_bitmap_layer_window(inset, ring_position + ring_offset, this);
 		window.m_inset->set_visible(false);
 		window.m_number =
-			new t_text_window(font, text_rect, window.m_inset, "", t_pixel_24(0, 0, 0));
+			new t_text_window(number_font, text_rect, window.m_inset, "", t_pixel_24(0, 0, 0));
 		window.m_number->set_center_horizontal();
 		window.m_number->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		window.m_mana.create(mana_bar, mana_bar_border, -inset_origin, window.m_inset);
 		window.m_health.create(health_bar, health_bar_border, -inset_origin, window.m_inset);
 		window.m_transfer_charge = 0;
 		if (layout != k_layout_columns)
-			position.x += ring->get_width();
+			ring_position.x += ring->get_width();
 		else if (row == 0)
-			position.y += ring->get_rect().height();
+			ring_position.y += ring->get_rect().height();
 		else
 		{
-			position.x += m_windows[i - 1].m_ring->get_width();
-			position.y -= rings[0][0]->get_rect().height();
+			ring_position.x += m_windows[slot - 1].m_ring->get_width();
+			ring_position.y -= ring_images[0][0]->get_rect().height();
 		}
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)

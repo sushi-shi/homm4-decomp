@@ -1,4 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_constructor_failure::build_msg()	8c08e7b44a56	2002 made the text there ("...failed..."): a string, then build_msg(reason); Complete has no such text
-t_constructor_failure::build_msg(const std::string &)	bae4695ca920	2002 made a text of five calls there ("...failed..."); Complete has no such text
+t_constructor_failure::build_msg()	8c08e7b44a56	another body in the debug build: a text and a literal joined by + (compiled so: the same four calls, 10 bytes fewer in front of the first); Complete returns an empty string
+t_constructor_failure::build_msg(const std::string &)	bae4695ca920	another body in the debug build: it joins texts (seven calls); Complete returns the reason alone
+t_constructor_failure::t_constructor_failure<t_type, t_base>()	b4f911769096	equal to 2002
+t_constructor_failure::t_constructor_failure<t_type, t_base>(const std::string &)	b4f911769096	equal to 2002

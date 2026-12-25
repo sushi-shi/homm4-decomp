@@ -307,8 +307,8 @@ bool t_adventure_object::get_trigger_cell(t_adv_map_point& result) const
 	return false;
 }
 
-// Evidence: with get_direction_offset(direction) in place of the table, as in the debug build, the
-// function is exact in the Chinese edition too. The table came later.
+// Evidence: with get_direction_offset(direction) in place of the table, as in the debug build, it
+// is the function of the Chinese edition too. The table came later.
 VA(0x004f9be0, 0x2b6)
 bool t_adventure_object::scan_adjacent_spaces(t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> handler,
                                               t_adv_map_point& result) const
@@ -532,6 +532,9 @@ bool t_adventure_object::uses_bridge_heights() const
 VA(0x004fa7b0, 0x3b4)
 void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
 {
+	// Evidence: place and length of the assertion are those of the debug build. It asks a
+	// function of t_adv_object_map_info for a pointer or a number; which one is a guess.
+	assert(get_owner() != 0);
 	if (!is_on_map() || m_position.level != level)
 		return;
 	assert(m_map != 0);

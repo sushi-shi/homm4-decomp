@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_combat_results_listener::apply_results()	0ff2dbc955cd	Complete's own; one load still adds its registers in the other order (99.91)
+t_combat_results_listener::apply_results()	65d978be4386	not in 2002; read: every step is a call of a function of the game, nothing written out
 t_combat_results_listener::message_processed()	7e14c5d43ca1	Complete's own, read: no helper is written out
 t_combat_results_listener::process_message(t_counted_ptr<t_network_message>)	a72cdff46e44	Complete's own, read: no helper is written out
 t_combat_results_listener::set_default_results()	9195de1a8819	Complete's own, read: no helper is written out

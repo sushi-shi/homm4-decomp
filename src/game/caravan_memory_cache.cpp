@@ -164,7 +164,7 @@ bool t_caravan_cache_manager::write(std::streambuf& stream)
 {
 	put<unsigned short>(stream, k_version);
 	put<unsigned int>(stream, m_caches.size());
-	for (t_cache_map::iterator cache = m_caches.begin(); cache != m_caches.end(); cache++)
+	for (t_cache_map::const_iterator cache = m_caches.begin(); cache != m_caches.end(); cache++)
 	{
 		put(stream, cache->first);
 		if (!cache->second->write(stream))

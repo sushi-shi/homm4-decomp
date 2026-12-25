@@ -1233,10 +1233,10 @@ namespace
 	inline unsigned char get_visibility_alpha(t_tile_visibility visibility)
 	{
 		DATA(0x0098be48)
-		static unsigned char const k_alpha[k_tile_visibility_count] = {15, 8, 0};
+		static unsigned char const k_visibility_alphas[k_tile_visibility_count] = {15, 8, 0};
 
 		assert(visibility >= 0 && visibility < k_tile_visibility_count);
-		return k_alpha[visibility];
+		return k_visibility_alphas[visibility];
 	}
 
 	VA(0x0077d2d0, 0x469)

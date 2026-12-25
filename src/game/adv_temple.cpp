@@ -291,7 +291,7 @@ bool t_random_temple::preplacement(t_adventure_map& map, int pass)
 	case t_linkage_data::k_link_nature:
 		m_alignment = k_town_nature;
 		return false;
-	case t_linkage_data::k_link_unknown:
+	case t_linkage_data::k_link_not_ready:
 		return true;
 	default:
 		// k_link_random, the answer for every object without a link, comes here too, so a debug build stops at every

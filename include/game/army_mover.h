@@ -36,10 +36,7 @@ public:
 
 	void                   cancel_move();
 	t_adv_map_point const& get_actual_destination() const;
-	t_army*                get_army() const
-	{
-		return m_army;
-	}
+	t_army*                get_army() const;
 	bool                   is_done() const;
 	bool                   is_multiple_turn_move() const; // the way is longer than the army can go today
 	virtual void           on_idle();

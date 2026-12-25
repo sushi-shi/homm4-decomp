@@ -37,7 +37,8 @@ GUID const& get_application_guid()
 }
 
 // No evidence names the unit of this function. It is none of those that call it: they would expand it.
-// Folded with t_adv_blacksmith_base::get_version.
+//
+// Evidence: folded with t_adv_blacksmith_base::get_version.
 int get_installed_expansion()
 {
 	return 2;

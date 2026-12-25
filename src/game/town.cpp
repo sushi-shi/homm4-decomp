@@ -220,11 +220,11 @@ public:
 	void nature();
 	void might();
 
-private:
 	void common(t_counted_ptr<t_requires> requirements[k_town_building_count]);
 	void magic_guild(t_counted_ptr<t_requires> requirements[k_town_building_count]);
 	void set_legal(std::bitset<k_town_building_count>& legal, t_counted_ptr<t_requires> requirements[k_town_building_count]);
 
+private:
 	t_counted_ptr<t_requires> m_village_hall;
 	t_counted_ptr<t_requires> m_town_hall;
 	t_counted_ptr<t_requires> m_city_hall;

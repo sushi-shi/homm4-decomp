@@ -398,7 +398,7 @@ public:
 
 	void cancel(); // by a key or by the mouse
 	void end(t_window* window);
-	t_screen_point const& get_bink_pos() const
+	t_screen_point const& get_bink_pos()
 	{
 		return m_origin;
 	}

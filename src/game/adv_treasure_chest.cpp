@@ -26,7 +26,7 @@
 namespace
 {
 	DATA(0x00a97f6c)
-	t_object_registration<t_adv_treasure_chest> k_registration(k_adv_object_treasure, 2);
+	t_object_registration<t_adv_treasure_chest> const k_registration(k_adv_object_treasure, 2);
 }
 
 VA(0x004748c0, 0x118)
@@ -122,7 +122,6 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 	else
 	{
 		t_player* player = army->get_owner();
-
 		if (!player->is_computer())
 		{
 			t_counted_ptr<t_treasure_chest_window> window = new t_treasure_chest_window(frame, this);
@@ -207,7 +206,7 @@ bool t_adv_treasure_chest::write(std::streambuf& stream) const
 }
 
 VA(0x00475850, 0x40)
-float t_adv_treasure_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_treasure_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 	float     gold_value = player->get_material_value(k_gold) * 1350.0f;

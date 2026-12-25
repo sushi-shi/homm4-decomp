@@ -75,7 +75,7 @@ class Trees:
 
     def __init__(self, source: Path, files: dict[str, str], unsaved: str | None = None):
         self.files, self.names, self.params, self.found = files, {}, {}, []
-        self.unit = cindex.Index.create().parse(str(source), clang.arguments(), [(str(source), unsaved)] if unsaved else None)
+        self.unit = clang.parse(source, scan.texts() | ({source: unsaved} if unsaved else {}))
         self.unary = cindex.conf.lib.clang_getCursorUnaryOperatorKind
         self.unary.argtypes, self.unary.restype = [cindex.Cursor], ctypes.c_int
         self.inlined = cindex.conf.lib.clang_Cursor_isFunctionInlined

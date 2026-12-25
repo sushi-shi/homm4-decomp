@@ -99,8 +99,8 @@ protected:
 	void         load_game_clicked(t_button* button);
 	virtual bool menu_click(int item);
 	void         multiplayer_clicked(t_button* button);
-	void         net_async_connected(long result);
-	void         net_async_disconnected(long reason);
+	bool         net_async_connected(long result);
+	bool         net_async_disconnected(long reason);
 	void         net_choose_password(t_network_message* message);
 	void         net_enter_password(t_network_message* message);
 	void         net_host(bool is_new_game);

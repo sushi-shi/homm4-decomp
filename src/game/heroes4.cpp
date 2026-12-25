@@ -7,6 +7,7 @@
 #include "animated_window.h"
 #include "animation_cache.h"
 #include "button_cache.h"
+#include "cheat_commands.h"
 #include "configuration.h"
 #include "convert_16_bit.h"
 #include "counted_ptr.h"
@@ -16,6 +17,7 @@
 #include "installed_expansion.h"
 #include "main_menu.h"
 #include "memory_manager.h"
+#include "menu_commands.h"
 #include "mouse_window.h"
 #include "music.h"
 #include "options.h"
@@ -74,7 +76,7 @@ private:
 };
 
 DATA(0x00abd828)
-t_gray_window* s_window;
+t_gray_window* s_window = 0;
 
 } // namespace
 
@@ -122,7 +124,7 @@ bool t_game::menu_click(int item)
 {
 	switch (item)
 	{
-	case 105:
+	case k_menu_quit:
 		close_game();
 		return true;
 	}
@@ -145,7 +147,7 @@ DATA(0x00abd770) extern t_external_string const k_text_storm_intro_movie("storm 
 DATA(0x00abd758) extern t_external_string const k_text_wow_intro_movie("wow intro movie");
 DATA(0x00abd740) static t_external_string const k_text_missing_components("missing_components");
 DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
-DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // not used
+DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // Dead in retail (never used)
 
 // Not exact: the original costs 86 to 100 tuples more, or has three calls less after the first text cache.
 VA(0x0073ce40, 0x10ab)
@@ -156,11 +158,11 @@ void t_game::initialize()
 	set_default_configuration_key_name("SOFTWARE\\New World Computing\\Heroes of Might and Magic IV");
 	set_fast_memory_debug();
 	load_options();
-	check_menu_item(0x8077, get_enable_shroud());
-	enable_menu_item(105, false);
-	enable_menu_item(0x8081, false);
-	enable_menu_item(0x8060, false);
-	enable_menu_item(0x8061, false);
+	check_menu_item(k_cheat_shroud_fow, get_enable_shroud());
+	enable_menu_item(k_menu_quit, false);
+	enable_menu_item(k_menu_new_game, false);
+	enable_menu_item(k_menu_load_game, false);
+	enable_menu_item(k_menu_save_game, false);
 	if (_chdir("data") != 0)
 	{
 		HKEY          key;
@@ -250,7 +252,7 @@ void t_game::initialize()
 
 	if (get_command_line_argument(k_text_access_cheat_menu, value))
 	{
-		load_menu(109);
+		load_menu(k_menu_with_cheats);
 		set_show_cheat_menus(true);
 		disable_newer_creature_cheats();
 	}

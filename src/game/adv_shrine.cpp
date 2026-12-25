@@ -292,7 +292,7 @@ void t_adv_shrine::right_click(t_mouse_event const& event, t_adventure_frame* fr
 }
 
 VA(0x0046cc50, 0x134)
-float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float value = 0;
 	if (m_visited[get_player_number(army)])
@@ -378,6 +378,9 @@ bool t_random_adv_shrine::preplacement(t_adventure_map& map, int pass)
 		case t_linkage_data::k_link_unknown:
 			return true;
 		default:
+			// k_link_random, the answer for every object without a link, comes here too, so a debug build stops at every
+			// ordinary random shrine. That is odd, but the build of 2002 does not decide it: `case k_link_random:` behind
+			// the assertion has the same size and the same calls.
 			assert(false);
 			m_alignment = random(k_town_might);
 			break;

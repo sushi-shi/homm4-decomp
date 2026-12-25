@@ -47,6 +47,7 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 	m_bitmaps = k_mana_vortex_bitmaps.get();
 	layer = m_bitmaps->find("background");
 	window = new t_bitmap_layer_window(layer, origin, this, true);
+	assert(army != 0);
 	if (second_army != 0)
 	{
 		layer = m_bitmaps->find("double_ring_background");
@@ -158,6 +159,7 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 			}
 		}
 	}
+	assert(best_window != 0);
 	if (best_window != 0)
 		best_window->select_creature(best_slot);
 }

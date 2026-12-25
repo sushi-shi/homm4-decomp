@@ -34,11 +34,11 @@ namespace
 	int const k_version = 2;
 
 	DATA(0x00a8ef24)
-	t_object_registration<t_adv_blacksmith> k_registration(k_adv_object_blacksmith);
+	t_object_registration<t_adv_blacksmith> const k_registration(k_adv_object_blacksmith);
 	DATA(0x00a8ef20)
-	t_object_registration<t_adv_conservatory> k_conservatory_registration(k_adv_object_conservatory);
+	t_object_registration<t_adv_conservatory> const k_conservatory_registration(k_adv_object_conservatory);
 	DATA(0x00a8ef1c)
-	t_object_registration<t_adv_random_conservatory> k_random_conservatory_registration(k_adv_object_random_conservatory);
+	t_object_registration<t_adv_random_conservatory> const k_random_conservatory_registration(k_adv_object_random_conservatory);
 }
 
 VA(0x00435760, 0x1da)
@@ -135,7 +135,7 @@ void t_adv_blacksmith_base::right_click(t_mouse_event const& event, t_adventure_
 {
 	std::string             text;
 	t_hero_keyword_replacer replacer;
-	t_artifact              artifact; // unused; Evidence: 0x004361ca constructs it
+	t_artifact              artifact; // Dead in retail (never used): the game constructs it
 	int                     player_number = get_map()->get_local_player_number();
 	int                     i;
 	t_skill_mastery         information_level = get_information_level();
@@ -163,7 +163,7 @@ void t_adv_blacksmith_base::visit(t_hero* hero)
 }
 
 VA(0x00436750, 0x9)
-float t_adv_blacksmith_base::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_blacksmith_base::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	return 0;
 }

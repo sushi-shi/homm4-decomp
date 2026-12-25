@@ -43,7 +43,7 @@ t_adventure_event_remove::t_adventure_event_remove(t_adventure_object* object, t
 VA(0x0049c5a0, 0x2f)
 void t_adventure_event_remove::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	int size = m_object->size(); // not used
+	int size = m_object->size(); // Dead in retail (never read)
 	map->remove_object(m_object_id);
 	m_end_time = get_time();
 }

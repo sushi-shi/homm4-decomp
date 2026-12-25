@@ -28,7 +28,7 @@ namespace
 	};
 
 	DATA(0x00a8f018)
-	t_object_registration<t_adv_fountain> k_registration(k_adv_object_fountain);
+	t_object_registration<t_adv_fountain> const k_registration(k_adv_object_fountain);
 
 	float ai_additional_hit_point_value(t_hero const* hero)
 	{
@@ -146,7 +146,7 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 }
 
 VA(0x00442000, 0x2a8)
-float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	int   type = get_type().major_subtype();
 	float result = 0.0f;

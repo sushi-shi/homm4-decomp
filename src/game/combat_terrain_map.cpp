@@ -189,12 +189,12 @@ void t_combat_terrain_map::set_points(t_map_rect_2d const& rect, t_combat_creatu
 	}
 }
 
-// The size of the creature is asked for and hardly used: the map is always one for creatures of this size.
+// The map is always one for creatures of this size.
 VA(0x006256e0, 0x63)
 void t_combat_terrain_map::refresh(t_combat_creature const* creature)
 {
 	t_map_rect_2d rect;
-	int           size = creature->get_footprint_size();
+	int           size = creature->get_footprint_size(); // Dead in retail (never read)
 
 	rect.top_left = creature->get_cell_position();
 	rect.bottom_right.column = rect.top_left.column + m_footprint_size;

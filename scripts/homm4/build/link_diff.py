@@ -72,8 +72,8 @@ class Images:
         statics = {(symbol.object, model.plain(symbol.name)): symbol.rva for symbol in symbols}
         self.place: dict[int, int] = {}         # RVA in the executable -> in ours
         for function in tables.functions():
-            found = [rva for scope, name in self.names[function.rva]
-                     if (rva := everywhere.get(name) if scope == "-" else statics.get((scope, name))) is not None]
+            found = [rva for scope, name in self.names[function.rva] if not NUMBERED.match(name)
+                     and (rva := everywhere.get(name) if scope == "-" else statics.get((scope, name))) is not None]
             if found:
                 self.place[function.rva] = found[0]
         self.home = {symbol.rva: symbol.object for symbol in symbols}

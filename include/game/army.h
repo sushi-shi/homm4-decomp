@@ -64,7 +64,7 @@ public:
 
 	virtual void                     activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                  t_adventure_frame* frame);
-	virtual float                    ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float                    ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual bool                     blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual bool                     can_be_hidden() const;
 	virtual void                     change_movement(int amount);
@@ -152,6 +152,7 @@ public:
 	{
 		t_adventure_object::move(point);
 	}
+	void expend_embarkation_movement();
 	void set_boat_type(t_town_type type)
 	{
 		m_boat_type = type;
@@ -177,7 +178,6 @@ protected:
 	void add_to_owner_object_list();
 	void compute_initial_alignment_and_xp();
 	void do_charm(t_army* army, t_adventure_frame* frame);
-	void expend_embarkation_movement();
 	void init();
 	void remove_from_owner_army_list();
 	void remove_from_owner_graveyard_list();
@@ -199,7 +199,7 @@ private:
 	bool                                    m_in_combat;
 	t_town_type                             m_initial_alignment; // with this and the next three an army comes back
 	int                                     m_initial_creature_experience;
-	int                                     m_initial_growth;
+	int                                     m_initial_growth; // of the experience, in a day; saved, but nothing uses it
 	int                                     m_initial_hero_experience;
 	bool                                    m_is_graveyard : 1;
 	bool                                    m_in_owner_army_list : 1;

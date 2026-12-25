@@ -4,9 +4,10 @@
 
 #include <string>
 
-#include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "creature_ability.h"
+
+class t_bitmap_group;
 
 std::string                  get_ability_keyword(t_creature_ability ability);
 std::string                  get_ability_name(t_creature_ability ability);

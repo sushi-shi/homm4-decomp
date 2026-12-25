@@ -21,6 +21,9 @@ class t_actor_model_base
 {
 public:
 	virtual ~t_actor_model_base(); // stands in adv_actor_model
+
+protected:
+	virtual t_abstract_cache<t_actor_sequence> get_cache(std::string const& name, t_screen_point const& offset) const = 0;
 };
 
 template <class t_definition>
@@ -60,8 +63,7 @@ public:
 	bool hit_test(t_action_id action, t_direction direction, int frame, t_screen_point const& point) const;
 
 protected:
-	virtual t_abstract_cache<t_actor_sequence> get_cache(std::string const& name, t_screen_point const& offset) const = 0;
-	virtual t_cached_ptr<t_actor_sequence>     get_sequence_ptr(t_action_id action, t_direction direction) const;
+	virtual t_cached_ptr<t_actor_sequence> get_sequence_ptr(t_action_id action, t_direction direction) const;
 
 private:
 	// From the place of the actor to that of its pictures, and back.

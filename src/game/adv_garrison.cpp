@@ -49,7 +49,6 @@ bool t_adv_garrison::write(std::streambuf& stream) const
 	return t_ownable_garrisonable_adv_object::write(stream);
 }
 
-// Evidence: 96.45%. The original tests the army once for its creatures and its owner, ours twice.
 VA(0x004423f0, 0x320)
 void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
@@ -206,7 +205,7 @@ float t_adv_garrison::ai_activation_value_drop(t_creature_array const& army) con
 }
 
 VA(0x00442c40, 0xd6)
-float t_adv_garrison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_garrison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float scale = ai.scale_for_combat_aggression(army.get_owner(), get_owner());
 

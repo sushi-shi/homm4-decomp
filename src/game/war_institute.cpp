@@ -39,7 +39,7 @@ namespace
 	DATA(0x00ad2080)
 	t_object_registration<t_war_institute> k_registration(k_adv_object_school, k_subtype);
 	DATA(0x00ad2078)
-	t_bitmap_group_cache const             k_bitmaps("dialog.war_institute"); // never used
+	t_bitmap_group_cache const             k_bitmaps("dialog.war_institute"); // Dead in retail (never used)
 }
 
 VA(0x008c9c30, 0x18e)
@@ -334,7 +334,7 @@ bool t_war_institute::write(std::streambuf& stream) const
 }
 
 VA(0x008cb960, 0x5b)
-float t_war_institute::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_war_institute::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;

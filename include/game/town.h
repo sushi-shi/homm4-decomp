@@ -30,8 +30,8 @@ class t_army_array;
 class t_window;
 enum t_combat_result;
 
-extern std::bitset<k_spell_count> const k_no_spells;
-extern std::bitset<k_spell_count> const k_all_spells;
+extern std::bitset<k_spell_count> const k_town_default_required_spells;
+extern std::bitset<k_spell_count> const k_town_default_potential_spells;
 
 int const k_dwelling_count = 8; // of a town, two for each level of creatures
 
@@ -160,7 +160,7 @@ public:
 	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                t_adventure_frame* frame);
 	virtual float                  ai_activation_value_drop(t_creature_array const& army) const;
-	virtual float                  ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float                  ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual void                   destroy();
 	virtual t_skill_mastery        get_anti_stealth_level() const;
 	virtual t_bitmap_cursor const& get_cursor(t_adventure_map_window const& window, t_army const* army) const;

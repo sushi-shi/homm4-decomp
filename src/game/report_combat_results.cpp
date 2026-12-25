@@ -18,6 +18,7 @@
 #include "dialog_combat_results.h"
 #include "dialog_full_army.h"
 #include "dialog_necromancy.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "hero.h"
 #include "keyword_replacer.h"
@@ -234,8 +235,9 @@ void strip_artifacts(t_creature_array& army, t_artifact_list& artifacts)
 	{
 		t_creature_stack& stack = army[i];
 
-		if (stack.get_number() != 0)
-			strip_of_artifacts(&stack, artifacts);
+		if (stack.get_number() == 0)
+			continue;
+		strip_of_artifacts(&stack, artifacts);
 	}
 }
 
@@ -245,14 +247,14 @@ static void strip_of_artifacts(t_creature_stack* stack, t_artifact_list& artifac
 	while (stack->get_backpack_count() != 0)
 		artifacts.push_back(stack->remove_backpack(0));
 
-	t_hero* hero = stack->get_hero();
-	int     slot;
+	t_hero*         hero = stack->get_hero();
+	t_artifact_slot slot;
 
 	if (hero == 0)
 		return;
-	for (slot = 0; slot < k_artifact_slot_count; slot++)
+	for (slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
 	{
-		t_artifact artifact = hero->remove(static_cast<t_artifact_slot>(slot));
+		t_artifact artifact = hero->remove(slot);
 
 		if (artifact.get_icon() != k_artifact_none)
 			artifacts.push_back(artifact);
@@ -399,7 +401,7 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 {
 	switch (result)
 	{
-	case k_combat_result_4:
+	case k_combat_result_defender_defeated:
 		kill_heroes(*armies[1]);
 		break;
 	case k_combat_result_attacker_defeated:

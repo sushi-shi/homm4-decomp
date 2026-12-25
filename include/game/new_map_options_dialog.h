@@ -23,8 +23,8 @@
 
 class t_map_header;
 
-extern t_external_string const k_text_difficulty_names[k_difficulty_count];
-extern t_external_string const k_text_difficulty_help[k_difficulty_count];
+extern t_external_string const k_difficult_balloon_help[k_difficulty_count];
+extern t_external_string const k_difficulty_help[k_difficulty_count];
 
 // The pictures of a button, which have the color of a player.
 struct t_color_button_images
@@ -47,13 +47,13 @@ struct t_player_setup_controls
 	t_button*              alignment_up_button;
 	t_color_button_images  color_down_images;
 	t_color_button_images  color_up_images;
-	int                    unknown_3c[4]; // not used
+	int                    unknown_3c[4]; // Dead in retail (never used)
 	t_bitmap_group_window* team_banner;
 	t_bitmap_group_window* team_number;
-	int                    unknown_54[2]; // not used
+	int                    unknown_54[2]; // Dead in retail (never used)
 	t_text_edit_window*    name_window;
 	t_bitmap_layer_window* background;
-	int                    unknown_64[2]; // not used
+	int                    unknown_64[2]; // Dead in retail (never used)
 	t_window*              window;        // has all the others
 };
 
@@ -99,10 +99,10 @@ private:
 	t_counted_ptr<t_button>              m_begin_button;
 	t_counted_ptr<t_button>              m_difficulty_left_button;
 	t_counted_ptr<t_button>              m_difficulty_right_button;
-	std::vector<t_color_button_images*>  m_unknown_e4; // not used: shown by the constructor and the destructor
-	std::vector<t_color_button_images*>  m_unknown_f4; // not used: shown by the constructor and the destructor
+	std::vector<t_color_button_images*>  m_unknown_e4; // Dead in retail (never used): shown by the constructor and the destructor
+	std::vector<t_color_button_images*>  m_unknown_f4; // Dead in retail (never used): shown by the constructor and the destructor
 	t_difficulty                         m_difficulty;
-	t_cached_ptr<t_bitmap_group>         m_unknown_108; // not used: only the constructor sets it to 0
+	t_cached_ptr<t_bitmap_group>         m_unknown_108; // Dead in retail (never read): only the constructor sets it to 0
 	t_bitmap_group_window*               m_difficulty_icon;
 	t_text_window*                       m_difficulty_text;
 	t_counted_ptr<t_text_window>         m_condition_text; // of the victory and of the loss
@@ -115,8 +115,8 @@ private:
 	t_player_setup                       m_setups[k_max_players];
 	t_player_setup_controls              m_controls[k_max_players];
 	int                                  m_team_numbers[k_max_players]; // from 0, in the order of the players
-	t_counted_ptr<t_window>              m_unknown_4b8; // not used: only the constructor sets it to 0
-	t_counted_ptr<t_window>              m_unknown_4bc; // not used: only the constructor sets it to 0
+	t_counted_ptr<t_window>              m_unknown_4b8; // Dead in retail (never read): only the constructor sets it to 0
+	t_counted_ptr<t_window>              m_unknown_4bc; // Dead in retail (never read): only the constructor sets it to 0
 	int                                  m_turn_duration_index;
 };
 

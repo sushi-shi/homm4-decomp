@@ -22,7 +22,7 @@
 namespace
 {
 	DATA(0x00a97f14)
-	t_object_registration<t_adv_tavern> k_registration(k_adv_object_tavern);
+	t_object_registration<t_adv_tavern> const k_registration(k_adv_object_tavern);
 }
 
 VA(0x00470430, 0x11c)

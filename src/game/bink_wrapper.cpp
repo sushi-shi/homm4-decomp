@@ -6,9 +6,16 @@
 
 #include "convert_16_bit.h"
 #include "resource_directory.h"
+#include "resource_traits.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "va.h"
+
+DATA(0x0097d618)
+char const t_resource_traits<t_bink_wrapper>::prefix[] = "bink";
+// Dead in retail (never read).
+DATA(0x0097d620)
+char const t_resource_traits<t_bink_wrapper>::extension[] = "bik";
 
 namespace
 {

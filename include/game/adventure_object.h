@@ -120,7 +120,7 @@ public:
 	virtual std::string                get_balloon_help() const;
 	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                t_adventure_frame* frame);
-	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 	{
 		return 0;
 	}
@@ -176,7 +176,7 @@ public:
 	void set_global_id(unsigned int global_id)
 	{
 		m_global_id = global_id;
-		set_global_id_for_memory_cache(global_id);
+		t_adventure_object_memory_cache_refrence::set_global_id_for_memory_cache(global_id);
 	}
 	int get_map_id() const // less than 0 if the object is not on the map
 	{

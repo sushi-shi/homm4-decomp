@@ -46,9 +46,13 @@ namespace
 
 	inline t_terrain_type read_terrain_type(std::streambuf& stream, int version)
 	{
+		t_terrain_type result;
+
 		if (version >= 2)
-			return validate_range(static_cast<t_terrain_type>(get<unsigned char>(stream)), 0, k_terrain_count);
-		return translate(validate_range(static_cast<t_old_terrain_type>(get<unsigned char>(stream)), 0, k_old_terrain_count));
+			result = validate_range(static_cast<t_terrain_type>(get<unsigned char>(stream)), 0, k_terrain_count);
+		else
+			result = translate(validate_range(static_cast<t_old_terrain_type>(get<unsigned char>(stream)), 0, k_old_terrain_count));
+		return result;
 	}
 
 	unsigned long read_visibility_data(std::streambuf& stream, int version)
@@ -108,7 +112,7 @@ void t_abstract_tile::set_anti_stealth(int team_num, t_skill_mastery level)
 	if (team_num < 0)
 		team_num = k_max_players;
 
-	char state = get_visibility_state(m_visibility_data, team_num);
+	int state = get_visibility_state(m_visibility_data, team_num);
 
 	if (state >= k_tile_visible)
 	{
@@ -182,6 +186,8 @@ bool t_abstract_tile::write(std::streambuf& stream) const
 VA(0x00413b30, 0x5dc)
 bool t_abstract_tile::read(std::streambuf& stream, int version)
 {
+	assert(version >= 0 && version <= 4);
+
 	t_terrain_type                    terrain;
 	int                               terrain_subtype;
 	t_road_type                       road_type;
@@ -194,10 +200,7 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 	try
 	{
 		terrain = read_terrain_type(stream, version);
-
-		int subtype_count = get_terrain_subtype_count(terrain);
-
-		terrain_subtype = validate_range(get<unsigned char>(stream), 0, subtype_count);
+		terrain_subtype = validate_range(get<unsigned char>(stream), 0, get_terrain_subtype_count(terrain));
 		road_type = validate_range(static_cast<t_road_type>(get<unsigned char>(stream)), 0, k_road_type_count);
 		if (version >= 1)
 		{
@@ -220,11 +223,15 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 
 		while (count > 0)
 		{
-			terrain_transition->set_terrain(read_terrain_type(stream, version));
-			subtype_count = get_terrain_subtype_count(terrain_transition->get_terrain());
-			terrain_transition->set_terrain_subtype(validate_range(get<unsigned char>(stream), 0, subtype_count));
-			terrain_transition->set_id(get<unsigned short>(stream));
-			terrain_transition->set_mask_set(get<unsigned char>(stream));
+			t_terrain_transition& transition = *terrain_transition;
+
+			transition.set_terrain(read_terrain_type(stream, version));
+
+			int subtype_count = get_terrain_subtype_count(transition.get_terrain());
+
+			transition.set_terrain_subtype(validate_range(get<unsigned char>(stream), 0, subtype_count));
+			transition.set_id(get<unsigned short>(stream));
+			transition.set_mask_set(get<unsigned char>(stream));
 			++terrain_transition;
 			count--;
 		}
@@ -235,10 +242,12 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 
 		while (count > 0)
 		{
-			road_transition->set_road_type(
+			t_road_transition& transition = *road_transition;
+
+			transition.set_road_type(
 			    validate_range(static_cast<t_road_type>(get<unsigned char>(stream)), 0, k_road_type_count));
-			road_transition->set_id(get<unsigned short>(stream));
-			road_transition->set_mask_set(get<unsigned char>(stream));
+			transition.set_id(get<unsigned short>(stream));
+			transition.set_mask_set(get<unsigned char>(stream));
 			++road_transition;
 			count--;
 		}

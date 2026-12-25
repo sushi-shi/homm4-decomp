@@ -3,9 +3,10 @@
 #define BITMAP_GROUP_CACHE_H
 
 #include "cached_ptr.h"
-#include "bitmap_group.h"
 
 #include <string>
+
+class t_bitmap_group;
 
 class t_bitmap_group_cache : public t_abstract_cache<t_bitmap_group>
 {

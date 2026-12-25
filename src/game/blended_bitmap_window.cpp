@@ -9,6 +9,8 @@
 
 #include "va.h"
 
+static int const k_opaque_alpha = 15; // from this on the bitmap hides all that is behind it
+
 VA(0x0059ee20, 0xb6)
 t_blended_bitmap_window::t_blended_bitmap_window(t_bitmap_layer const* bitmap, t_screen_point point, t_window* parent,
                                                  bool use_layer_origin, int alpha)
@@ -21,7 +23,7 @@ t_blended_bitmap_window::t_blended_bitmap_window(t_bitmap_layer const* bitmap, t
 VA(0x0059eee0, 0x15d)
 void t_blended_bitmap_window::paint(t_paint_surface& surface)
 {
-	if (m_alpha >= 15)
+	if (m_alpha >= k_opaque_alpha)
 	{
 		t_bitmap_layer_window::paint(surface);
 		return;
@@ -42,7 +44,7 @@ void t_blended_bitmap_window::on_bitmap_changed()
 		m_transparency = k_invisible;
 	else if (m_alpha == 0)
 		m_transparency = k_invisible;
-	else if (m_alpha < 15)
+	else if (m_alpha < k_opaque_alpha)
 		m_transparency = k_transparent;
 	else if (m_bitmap->get_alpha_depth() > 0)
 		m_transparency = k_transparent;
@@ -55,8 +57,8 @@ void t_blended_bitmap_window::set_alpha(int alpha)
 {
 	if (alpha < 0)
 		alpha = 0;
-	else if (alpha > 15)
-		alpha = 15;
+	else if (alpha > k_opaque_alpha)
+		alpha = k_opaque_alpha;
 	if (alpha != m_alpha)
 	{
 		bool was_visible = is_visible();

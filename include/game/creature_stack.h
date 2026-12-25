@@ -156,6 +156,7 @@ public:
 	void clear_temporary_bonuses();
 	void copy_bonuses(t_creature_stack const& other);
 	int  get_bonus(t_stat_type stat) const;
+	std::vector<t_temporary_bonus> const& get_bonus_array() const;
 	int  get_bonus_time(t_qualified_adv_object_type const& source) const; // 0 without a bonus from there
 	bool has_temporary_bonus(t_qualified_adv_object_type const& source) const;
 	bool has_timed_bonus(t_qualified_adv_object_type const& source) const;

@@ -1,0 +1,19 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::scaled_blt(const t_abstract_bitmap<unsigned short> &, const t_screen_point &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, const t_screen_point &, t_scaled_adventure_map_drawer::t_scale)	bd5403ddffad	names3	read beside 2002, nothing lost
+get_factor(t_scaled_adventure_map_drawer::t_scale)	9d47688c6527	names3	read beside 2002, nothing lost
+get_shift(t_scaled_adventure_map_drawer::t_scale)	3fb12686cfe9	names3	read beside 2002, nothing lost
+scale(const t_screen_point &, t_scaled_adventure_map_drawer::t_scale)	5d1e9fdda440	names3	read beside 2002, nothing lost
+scale(const t_screen_rect &, t_scaled_adventure_map_drawer::t_scale)	5d1e9fdda440	names3	read beside 2002, nothing lost
+t_scaled_adventure_map_drawer::get_team_view() const	2e3e2ca2b1e4	names3	read beside 2002, nothing lost
+t_scaled_adventure_map_drawer::get_view_level() const	1bcbca48694b	names3	read beside 2002, nothing lost
+t_scaled_adventure_map_drawer::operator()(t_scale, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	bb7011833acf	names3	read beside 2002, nothing lost
+t_scaled_adventure_map_drawer::set_team_view(int)	c2fee6868bad	names3	read beside 2002, nothing lost
+t_scaled_adventure_map_drawer::set_view_level(int)	6ffec9c10523	names3	read beside 2002, nothing lost
+t_scaled_adventure_map_drawer::t_impl::create_back_buffer(const t_screen_point &)	770825f2041a	names3	as 2002; the asserts stood behind line 127 there
+t_scaled_adventure_map_drawer::t_impl::on_rects_dirtied(const std::vector<t_screen_rect> &)	688f46c6ec48	names3	read beside 2002, nothing lost
+t_scaled_adventure_map_drawer::t_impl::t_impl(const t_abstract_adventure_map &, int, int)	1a73fe4ee2ef	names3	read beside 2002, nothing lost
+t_scaled_adventure_map_drawer::t_scaled_adventure_map_drawer(const t_abstract_adventure_map &, int, int)	9516340a9c97	names3	read beside 2002, nothing lost
+t_scaled_adventure_map_drawer::~t_scaled_adventure_map_drawer()	b4f911769096	names3	read beside 2002, nothing lost
+unscale(const t_screen_point &, t_scaled_adventure_map_drawer::t_scale)	f57359a820ba	names3	read beside 2002, nothing lost
+unscale(const t_screen_rect &, t_scaled_adventure_map_drawer::t_scale)	f57359a820ba	names3	read beside 2002, nothing lost

@@ -1,0 +1,30 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+calcualte_quadtree_size(int)	a0b1c6657c76	names3	read beside 2002, nothing lost
+quadnode_intersect_with_rect(t_quadtree_node &, t_screen_rect &)	af52763dbee4	names3	2002 has two calls and three times the code, a different function; intersect() would be one call and is not what retail has
+t_sorted_clip_list::add_rect(t_quadtree_node &, t_screen_rect &)	7f58634529aa	names3	read beside 2002, nothing lost
+t_sorted_clip_list::assign_nodes(t_quadtree_node *, int &, int)	794172306180	names3	read beside 2002, nothing lost
+t_sorted_clip_list::calcuate_quadtree_child_area(t_screen_rect &, t_screen_rect &, t_screen_rect &, t_screen_rect &, t_screen_rect &)	667be3058f4e	names3	read beside 2002, nothing lost
+t_sorted_clip_list::check_m_rects()	b4f911769096	names3	read beside 2002, nothing lost
+t_sorted_clip_list::clear(const t_screen_rect &)	38aaa481b1a6	names3	read beside 2002, nothing lost
+t_sorted_clip_list::find_insert_node(t_quadtree_node &, t_screen_rect &, int)	7c611515086f	names3	read beside 2002, nothing lost
+t_sorted_clip_list::insert(const std::list<t_screen_rect> &, bool)	2ecd1dbd2e3e	names3	as 2002 but for the tests of width and height, which came later; "one call" is wrong
+t_sorted_clip_list::insert(const t_screen_rect &, bool)	2e41c6000ca3	names3	as 2002 but for the tests of width and height, which came later; "one call" is wrong
+t_sorted_clip_list::insert_rect(t_quadtree_node &, t_screen_rect &, std::list<t_screen_rect> &, bool &)	3a76cdec88f3	names3	read beside 2002, nothing lost
+t_sorted_clip_list::insert_rect_into_tree(t_quadtree_node &, t_screen_rect &, std::list<t_screen_rect> &, int, bool &)	d668f1461621	names3	read beside 2002, nothing lost
+t_sorted_clip_list::intersect(const t_screen_rect &)	d976ed937cc1	names3	read beside 2002, nothing lost
+t_sorted_clip_list::intersect(const t_screen_rect &, std::list<t_screen_rect> &)	a14c2520a41d	names3	read beside 2002, nothing lost
+t_sorted_clip_list::intersect(t_quadtree_node &, const t_screen_rect &, std::list<t_screen_rect> &, int)	73babd237945	names3	read beside 2002, nothing lost
+t_sorted_clip_list::intersect_rect(t_quadtree_node &, const t_screen_rect &, std::list<t_screen_rect> &)	74cdb4d5bcc6	names3	read beside 2002, nothing lost
+t_sorted_clip_list::merge_rects_with(t_screen_rect &, std::list<t_screen_rect> &)	15fc20fc6b8b	names3	read beside 2002, nothing lost
+t_sorted_clip_list::offset(const t_screen_point &)	753020df60c5	names3	read beside 2002, nothing lost
+t_sorted_clip_list::preallocate_quadtree_nodes(int, t_screen_rect)	c0cdd6ec608b	names3	as 2002; it had two more unused locals there
+t_sorted_clip_list::preallocate_quadtree_nodes(t_screen_rect)	f6ff5be1ca5c	names3	as 2002; it had two more unused locals there
+t_sorted_clip_list::remove(const t_screen_rect &)	f49f087cd0e1	names3	as 2002 but for the sizes in two locals and the tests of width and height, which came later
+t_sorted_clip_list::resort_all()	3001ccf5df14	names3	read beside 2002, nothing lost
+t_sorted_clip_list::split_rect(t_quadtree_node &, t_screen_rect &, std::list<t_screen_rect> &)	3ab8d6771aaa	names3	read beside 2002, nothing lost
+t_sorted_clip_list::split_rect(t_screen_rect &, t_screen_rect &, std::list<t_screen_rect> &)	a35ec25bb733	names3	read beside 2002, nothing lost
+t_sorted_clip_list::split_tree_against_rect(t_quadtree_node &, t_screen_rect &, std::list<t_screen_rect> &, int)	a16d6de0e01f	names3	read beside 2002, nothing lost
+t_sorted_clip_list::t_sorted_clip_list()	65e3b0ceca82	names3	read beside 2002, nothing lost
+t_sorted_clip_list::t_sorted_clip_list(int, t_screen_rect)	21003e1276c9	names3	read beside 2002, nothing lost
+t_sorted_clip_list::~t_sorted_clip_list()	4e942798e4d2	names3	read beside 2002, nothing lost

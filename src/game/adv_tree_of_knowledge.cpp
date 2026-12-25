@@ -45,12 +45,12 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 	bool                 are_dead = true;
 	t_creature_array&    creatures = army->get_creatures();
 	t_player*            player = army->get_owner();
+	t_hero*              hero;
 	int                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = creatures[i].get_hero();
-
+		hero = creatures[i].get_hero();
 		if (hero == 0)
 			continue;
 		if (hero->is_dead())

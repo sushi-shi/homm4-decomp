@@ -15,11 +15,11 @@ import difflib
 import re
 from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
 
-from homm4.build import build, configure
+from homm4.build import build, configure, debug_link
 from homm4.compile import cc
 from homm4.core import coff, tables
 from homm4.core.project import ROOT, sources
@@ -62,15 +62,29 @@ class Row:
             return NEW
         if self.ours is None:
             return ABSENT
-        if self.ours.size not in self.debug.sizes:
+        ours = renumbered(self.ours, self.debug)
+        if ours.size not in self.debug.sizes:
             return SIZE
-        if tuple(at for at, _ in self.ours.calls) != self.debug.calls:
+        if tuple(at for at, _ in ours.calls) != self.debug.calls:
             return CALLS
         return EQUAL if self.used else UNUSED
 
     def text(self) -> str:
         ours = f"{self.ours.size:#x}" if self.ours else "-"
         return f"  {self.verdict:<21}{ours:>7}{room(self.debug) if self.debug else '-':>14}  {self.name}{self.note}"
+
+
+def renumbered(ours: Compiled, debug: Shape) -> Compiled:
+    """Ours with the line numbers of the debug build, as far as they show: an `assert` hands over its line,
+    and the push of a number above 127 takes 3 bytes more."""
+    if len(ours.calls) != len(debug.calls):
+        return ours
+    moved, shift = [], 0
+    for (at, name), there in zip(ours.calls, debug.calls):
+        if name == "__assert" and abs(there - at - shift) == 3:
+            shift = there - at
+        moved.append((at + shift, name))
+    return replace(ours, size=ours.size + shift, calls=tuple(moved))
 
 
 def room(shape: Shape) -> str:
@@ -114,7 +128,9 @@ def original(unit: str) -> str:
 
 
 def object_of(unit: str) -> coff.Coff:
-    return coff.Coff.read(cc.DEBUG / f"{unit}.obj")
+    """The debug object of this checkout, or that of the main branch where it fits our sources better."""
+    path, _ = debug_link.nearest(unit) or die(f"{unit} has no debug object: homm4 sema shape {unit}")
+    return coff.Coff.read(path)
 
 
 def make(units: list[str]) -> None:
@@ -278,26 +294,61 @@ def ends(row: Row) -> tuple[list[int], list[int], int, int]:
     return ours, debug, front, back
 
 
-def apart(row: Row) -> list[tuple[int, int, int]]:
-    """The stretches of our function that the debug build does not have so: start, end, how many bytes more there. A stretch ends at a
-    call, and three in a row that are as long as three there are the same code."""
+@dataclass(frozen=True, slots=True)
+class Stretch:
+    """A part of our function that the debug build has otherwise. It ends at a call, or at the end of the function."""
+    start: int
+    end: int
+    here: tuple[tuple[int, str], ...]       # each of our calls in it: the distance from the call in front, the name; "" is the end
+    there: tuple[int, ...]                  # the distances of 2002
+    more: int                               # bytes, there
+
+
+#: What one step of the alignment takes from both sides: a call for a call, or one call for up to four.
+STEPS = ((1, 1), (1, 2), (2, 1), (1, 3), (3, 1), (1, 4), (4, 1))
+
+
+def aligned(here: Sequence[tuple[int, str]], there: Sequence[int]) -> list[tuple[int, int, int, int]]:
+    """(i, a, j, b): our a calls from the i-th on stand for the b of 2002 from the j-th on. The distances decide, since the map does not
+    say what a function calls."""
+    away = abs(len(here) - len(there)) + 12
+    best, back = {(0, 0): 0.0}, {}
+    for i in range(len(here) + 1):
+        for j in range(max(0, i - away), min(len(there), i + away) + 1):
+            if (cost := best.get((i, j))) is None:
+                continue
+            for a, b in STEPS:
+                if i + a > len(here) or j + b > len(there):
+                    continue
+                more = abs(sum(there[j:j + b]) - sum(at for at, _ in here[i:i + a]))
+                step = 0.0 if a == b and (not more or more == 3 and here[i][1] == "__assert") else 1 + 0.7 * (a + b - 2) + min(more, 60) / 30
+                if cost + step < best.get((i + a, j + b), 1e9):
+                    best[i + a, j + b], back[i + a, j + b] = cost + step, (i, a, j, b)
+    at, steps = (len(here), len(there)), []
+    while at != (0, 0):
+        if at not in back:                                  # one side has more than four times the calls
+            return [(0, len(here), 0, len(there))]
+        steps.append(back[at])
+        at = back[at][0], back[at][2]
+    return steps[::-1]
+
+
+def apart(row: Row) -> list[Stretch]:
+    """The stretches of our function that the debug build does not have so."""
     if row.verdict not in (SIZE, CALLS):
         return []
-    ours, debug = [0, *(at for at, _ in row.ours.calls)], [0, *row.debug.calls]
-    distances = [[end - start for start, end in zip(side, side[1:])] for side in (ours, debug)]
-    found = []
-    if len(ours) == len(debug):                             # each stretch between two calls has its counterpart
-        found = [(ours[at], ours[at + 1], there - here) for at, (here, there) in enumerate(zip(*distances)) if here != there]
-    else:
-        here = there = 0
-        for block in difflib.SequenceMatcher(None, *distances, autojunk=False).get_matching_blocks():
-            if block.size >= 3 or not block.size:
-                if (here, there) != (block.a, block.b):
-                    found.append((ours[here], ours[block.a], debug[block.b] - debug[there] - (ours[block.a] - ours[here])))
-                here, there = block.a + block.size, block.b + block.size
-    last, more = ours[-1], row.debug.sizes[-1] - debug[-1] - (row.ours.size - ours[-1])
-    if not 0 <= more < len(row.debug.sizes):
-        found.append((last, row.ours.size, more))
+    places = [0, *(at for at, _ in row.ours.calls), row.ours.size]
+    here = [(end - start, name) for start, end, name in zip(places, places[1:], [*(name for _, name in row.ours.calls), ""])]
+    debug, found = [0, *row.debug.calls], []
+    tail = row.debug.sizes[-1] - debug[-1]
+    if 0 <= tail - here[-1][0] < len(row.debug.sizes):      # the linker's room behind it
+        tail = here[-1][0]
+    there = [end - start for start, end in zip(debug, debug[1:])] + [tail]
+    for i, a, j, b in aligned(here, there):
+        ours, theirs = tuple(here[i:i + a]), tuple(there[j:j + b])
+        more = sum(theirs) - sum(at for at, _ in ours)
+        if a != b or more and not (abs(more) == 3 and ours[0][1] == "__assert"):
+            found.append(Stretch(places[i], places[i + a], ours, theirs, more))
     return found
 
 

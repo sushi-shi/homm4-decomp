@@ -2,7 +2,6 @@
 #ifndef GAME_APPLICATION_H
 #define GAME_APPLICATION_H
 
-#include "screen_point.h"
 #include "string_insensitive_compare.h"
 
 #include <map>
@@ -10,6 +9,7 @@
 
 class t_window;
 struct t_mouse_event;
+struct t_screen_point;
 
 class t_game_application
 {

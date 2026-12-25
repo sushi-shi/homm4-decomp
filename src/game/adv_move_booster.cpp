@@ -23,7 +23,7 @@
 namespace
 {
 	DATA(0x00a8f0b8)
-	t_object_registration<t_adv_move_booster> k_registration(k_adv_object_movement_booster);
+	t_object_registration<t_adv_move_booster> const k_registration(k_adv_object_movement_booster);
 }
 
 VA(0x00448460, 0x111)
@@ -118,7 +118,7 @@ void t_adv_move_booster::get_bonus(t_creature_array const& army, int& amount, in
 }
 
 VA(0x00448c60, 0xed)
-float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	int amount;
 	int days;
@@ -135,7 +135,7 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 		if (army[i].get_number() != 0 && !army[i].has_timed_bonus(get_type()))
 			has_effect = true;
 	}
-	if (!has_effect || (distance > amount / 2 && days == 1))
+	if (!has_effect || (move_cost > amount / 2 && days == 1))
 		return 0;
 
 	float value = army.ai_value();
@@ -149,7 +149,7 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 namespace
 {
 	DATA(0x00a8f0b4)
-	t_object_registration<t_adv_pathfinder> k_pathfinder_registration(k_adv_object_pathfinder);
+	t_object_registration<t_adv_pathfinder> const k_pathfinder_registration(k_adv_object_pathfinder);
 }
 
 VA(0x00448d50, 0xc0)

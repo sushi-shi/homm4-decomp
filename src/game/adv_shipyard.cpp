@@ -264,7 +264,7 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 	}
 	if (type != k_path_search_caravan)
 		return;
-	if (point.state != 0)
+	if (point.state != k_army_path_on_land)
 		return;
 
 	t_creature_array* army = finder.get_army();

@@ -1089,7 +1089,7 @@ void t_army::take_events(t_events& events)
 	m_triggerable_events.swap(events.m_triggerable_events);
 }
 
-// The radius that a map gives does not count: an army with k_patrol_radius gets 3, and 1 if guards do not move.
+// The radius that a map gives does not count for an army that guards: it gets 3, and 1 if guards do not move.
 VA(0x00523a30, 0x525)
 bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -1603,13 +1603,13 @@ void t_army::update_scouting_range()
 {
 	int new_range = compute_scouting_range();
 
-	if (new_range != m_scouting_range)
-	{
-		int old_range = m_scouting_range;
+	if (new_range == m_scouting_range)
+		return;
 
-		m_scouting_range = new_range;
-		on_scouting_range_changed(new_range, old_range);
-	}
+	int old_range = m_scouting_range;
+
+	m_scouting_range = new_range;
+	on_scouting_range_changed(new_range, old_range);
 }
 
 VA(0x005255d0, 0x132)
@@ -1846,7 +1846,7 @@ void t_army::ai_set_wander_direction(int direction)
 // Evidence: the debug build has these statements, but returns 0 where the first two zeros go into the value here. In the
 // release build the code of these two is shared, and not with that of the returns behind them.
 VA(0x00526280, 0x2b1)
-float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (army.get_owner() == get_owner())
 	{
@@ -1878,7 +1878,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 				float larger_value = std::_cpp_max(own_value, army_value);
 				float ratio = value / larger_value;
 
-				if (distance > 500 || ratio < 0.2f)
+				if (move_cost > 500 || ratio < 0.2f)
 				{
 					if (ai.moving_last_army())
 						value *= 0.05f;

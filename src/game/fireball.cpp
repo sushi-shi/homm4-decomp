@@ -137,7 +137,7 @@ void t_area_spell::evaluate_target(t_map_point_2d const& position, t_ai_area_tar
 		return;
 
 	t_combat_creature_list::iterator iterator = target.creatures.begin();
-	t_combat_creature_list::iterator end = target.creatures.end(); // not used
+	t_combat_creature_list::iterator end = target.creatures.end(); // Dead in retail (never read)
 
 	target.value = 0.0;
 	for (; iterator != target.creatures.end(); iterator++)
@@ -366,7 +366,7 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 		position = creature->get_impact_point(cell, position);
 	targets = get_targets(caster, position);
 	iterator = targets.begin();
-	list_end = targets.end(); // not used
+	list_end = targets.end(); // Dead in retail (never read)
 	for (; iterator != targets.end(); iterator++)
 		m_battlefield.preload_flinch(**iterator);
 	end.row = position.row;
@@ -652,8 +652,8 @@ bool t_armageddon::begin_casting()
 {
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
-	t_counted_ptr<t_combat_creature> target; // never used, but the original constructs and destroys these two
-	std::string                      reason;
+	t_counted_ptr<t_combat_creature> target; // Dead in retail (never used): the original constructs and destroys it
+	std::string                      reason; // Dead in retail (never used): the same
 
 	for (; iterator != end; iterator++)
 	{
@@ -878,7 +878,8 @@ void t_cloud_of_confusion::cast(t_counted_ptr<t_combat_creature> caster, t_map_p
 	impact(caster, get_cell_center(position), data);
 }
 
-t_combat_actor_model_cache_set s_cloud_cache("spells.cloud of confusion");
+DATA(0x00aba7e8)
+static t_combat_actor_model_cache_set s_cloud_cache("spells.cloud of confusion");
 
 VA(0x00719d10, 0x3f)
 void t_cloud_of_confusion::show_impact(t_map_point_2d position, bool mirrored)

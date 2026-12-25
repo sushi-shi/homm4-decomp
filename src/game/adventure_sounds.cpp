@@ -53,6 +53,8 @@ namespace
 
 		t_cached_ptr<t_sound> get_sound(t_qualified_adv_object_type const& type)
 		{
+			t_adv_object_type object_type = type.get(); // Dead in retail (never read)
+
 			return m_sounds[type.get()].get_sound(type);
 		}
 

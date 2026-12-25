@@ -66,9 +66,9 @@ static void give_spell_points(t_creature_array& army, int restored, int maximum)
 static void aid_adjacent_armies(t_town* town, int restored, int maximum);
 
 DATA(0x00ad0008)
-std::bitset<k_spell_count> const k_no_spells;
+std::bitset<k_spell_count> const k_town_default_required_spells;
 DATA(0x00acfff0)
-std::bitset<k_spell_count> const k_all_spells = ~std::bitset<k_spell_count>();
+std::bitset<k_spell_count> const k_town_default_potential_spells = ~std::bitset<k_spell_count>();
 
 // A place that only shows the color of its owner.
 class t_outpost : public t_owned_adv_object
@@ -132,7 +132,7 @@ public:
 DATA(0x00acfbe0)
 t_counted_ptr<t_requires> k_requirements[k_town_type_count][k_town_building_count];
 DATA(0x00acfbb0)
-std::bitset<k_town_building_count> k_legal_buildings[k_town_type_count];
+std::bitset<k_town_building_count> k_legal[k_town_type_count];
 
 t_register_with_type<t_town>     town_registration(k_adv_object_town);
 t_object_registration<t_outpost> outpost_registration(k_adv_object_outpost);
@@ -220,11 +220,11 @@ public:
 	void nature();
 	void might();
 
-private:
 	void common(t_counted_ptr<t_requires> requirements[k_town_building_count]);
 	void magic_guild(t_counted_ptr<t_requires> requirements[k_town_building_count]);
 	void set_legal(std::bitset<k_town_building_count>& legal, t_counted_ptr<t_requires> requirements[k_town_building_count]);
 
+private:
 	t_counted_ptr<t_requires> m_village_hall;
 	t_counted_ptr<t_requires> m_town_hall;
 	t_counted_ptr<t_requires> m_city_hall;
@@ -328,7 +328,7 @@ void t_initializer::life()
 		m_fort && stables && m_blacksmith && (dwelling_6 || dwelling_5) && not(k_building_dwelling_8);
 	requirements[k_building_dwelling_8] =
 		m_fort && seminary && (dwelling_6 || dwelling_5) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_life], requirements);
+	set_legal(k_legal[k_town_life], requirements);
 }
 
 VA(0x0088e6a0, 0xdc)
@@ -380,7 +380,7 @@ void t_initializer::order()
 		m_fort && m_blacksmith && university && (dwelling_6 || dwelling_5) && not(k_building_dwelling_8);
 	requirements[k_building_dwelling_8] =
 		m_castle && (dwelling_6 || dwelling_5) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_order], requirements);
+	set_legal(k_legal[k_town_order], requirements);
 }
 
 VA(0x0088f2e0, 0xaf4)
@@ -411,7 +411,7 @@ void t_initializer::death()
 		m_fort && necromancy_amplifier && (dwelling_5 || dwelling_6) && not(k_building_dwelling_8);
 	requirements[k_building_dwelling_8] =
 		m_fort && m_library_2 && (dwelling_5 || dwelling_6) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_death], requirements);
+	set_legal(k_legal[k_town_death], requirements);
 }
 
 VA(0x0088fde0, 0xabb)
@@ -443,7 +443,7 @@ void t_initializer::chaos()
 		m_fort && m_library_2 && (dwelling_5 || dwelling_6) && not(k_building_dwelling_8);
 	requirements[k_building_dwelling_8] =
 		m_fort && m_library_1 && (dwelling_5 || dwelling_6) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_chaos], requirements);
+	set_legal(k_legal[k_town_chaos], requirements);
 }
 
 VA(0x008908a0, 0xad3)
@@ -477,7 +477,7 @@ void t_initializer::nature()
 		m_fort && creature_portal && (dwelling_6 || dwelling_5) && not(k_building_dwelling_8);
 	requirements[k_building_dwelling_8] =
 		m_fort && m_library_1 && (dwelling_6 || dwelling_5) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_nature], requirements);
+	set_legal(k_legal[k_town_nature], requirements);
 }
 
 VA(0x00891380, 0xb3d)
@@ -510,7 +510,7 @@ void t_initializer::might()
 		m_castle && (dwelling_5 || dwelling_6) && not(k_building_dwelling_8);
 	requirements[k_building_dwelling_8] =
 		m_fort && arena && m_blacksmith && (dwelling_5 || dwelling_6) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_might], requirements);
+	set_legal(k_legal[k_town_might], requirements);
 }
 
 void t_initializer::set_legal(std::bitset<k_town_building_count>& legal,
@@ -798,7 +798,7 @@ VA(0x00893900, 0x3f)
 bool is_legal(t_town_type town, t_town_building building)
 {
 	init_requirements();
-	return k_legal_buildings[town][building];
+	return k_legal[town][building];
 }
 
 VA(0x008934b0, 0x258)
@@ -924,7 +924,7 @@ VA(0x00894270, 0x130)
 void t_town::create_building(t_town_building building)
 {
 	m_buildings.set(building);
-	get_towndwelling_count(); // the number is not used
+	get_towndwelling_count(); // Dead in retail (never read): the number
 	update_state();
 	update_spells();
 	learn_spells(this);
@@ -1853,7 +1853,7 @@ VA(0x00898930, 0xffe)
 void t_town::display_growth_breakdown_window(t_town_building building, t_window* window)
 {
 	bool            needs_decimal = false;
-	t_player*       owner = get_owner(); // not used; retail calls get_owner() at 0x00898964 and drops the result
+	t_player*       owner = get_owner(); // Dead in retail (never read): the game calls get_owner() and drops the result
 	std::string     grail_name;
 	t_creature_type creature;
 	t_hero const*   hero;
@@ -2370,8 +2370,8 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	else
 	{
-		m_temp_read_from_map_data->required_spells = k_no_spells;
-		m_temp_read_from_map_data->allowed_spells = k_all_spells;
+		m_temp_read_from_map_data->required_spells = k_town_default_required_spells;
+		m_temp_read_from_map_data->allowed_spells = k_town_default_potential_spells;
 		if (!read_map_data(stream, handler, has_custom_garrison, has_custom_buildings, has_custom_school_skills,
 		                   m_temp_read_from_map_data->allowed_skills, m_temp_read_from_map_data->required_skills, version))
 			return false;
@@ -3198,7 +3198,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 		if (same_team(get_owner(), finder.get_army()->get_owner()))
 			return;
 
-		t_adventure_map* map = get_map(); // not used; retail calls get_map() at 0x0089da0c and drops the result
+		t_adventure_map* map = get_map(); // Dead in retail (never read): the game calls get_map() and drops the result
 		t_adv_map_point  position;
 
 		position.on_bridge = false;
@@ -3209,7 +3209,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 	}
 	else if (type == k_path_search_caravan)
 	{
-		if (point.state != 0)
+		if (point.state != k_army_path_on_land)
 			return;
 		if (!same_team(finder.get_army()->get_owner(), get_owner()))
 			return;
@@ -3609,7 +3609,7 @@ t_ai_town_data_cache* t_town::get_ai_town_data_cache() const
 // What a visit of the army is worth: for the owner the defense and the dead heroes that come back to life, for others the
 // town.
 VA(0x008a0e10, 0x241)
-float t_town::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_town::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float     value = 0;
 	t_player* owner = get_owner();

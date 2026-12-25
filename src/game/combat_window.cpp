@@ -55,6 +55,7 @@
 #include "main_menu.h"
 #include "map_rect_2d.h"
 #include "memory_window.h"
+#include "menu_commands.h"
 #include "music.h"
 #include "network_manager.h"
 #include "network_message.h"
@@ -79,21 +80,13 @@
 #include <iostream>
 
 // Texts of other files.
-extern t_external_string const k_text_ask_quit;
+extern t_external_string const k_text_do_you_want_to_quit;
 extern t_external_string const k_text_infinity_abbreviation;
 extern t_external_string const k_text_not_applicable;
 extern t_external_string const k_text_shots;
 
 // Of combat_ai.cpp: asks the player whether the other side may surrender.
 bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forced);
-
-enum t_menu_item
-{
-	k_menu_quit = 0x69,
-	k_menu_load_game = 0x8060,
-	k_menu_save_game = 0x8061,
-	k_menu_new_game = 0x8081
-};
 
 DATA(0x00aaeff8)
 static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");
@@ -663,12 +656,12 @@ void t_combat_window::initialize()
 	t_player*         attacker = attacking_army->get_owner();
 	t_player*         defender = defending_army->get_owner();
 
-	t_adventure_map*  map = m_context->get_adventure_map(); // not used
+	t_adventure_map*  map = m_context->get_adventure_map(); // Dead in retail (never read)
 
 	t_adventure_frame*    frame = m_context->get_adventure_frame();
 	t_screen_rect         rect = get_parent()->get_client_rect();
 	t_screen_point        point(0, 0);
-	t_cached_ptr<t_sound> sound; // not used
+	t_cached_ptr<t_sound> sound; // Dead in retail (never used): the game builds and destroys it
 
 	m_declined_retreat = false;
 	close_active_sounds();
@@ -857,7 +850,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
 
 			tile.set_terrain(terrain);
-			tile.set_terrain_subtype(texture & 1);
+			tile.set_terrain_subtype(texture);
 		}
 	}
 }
@@ -1219,8 +1212,9 @@ static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_
 }
 
 // Evidence: the logic is that of the executable, but its compiler had copied about 250 more of inlined functions between the
-// difference and the sum of the points. The debug build of 2002 makes two more calls there: its payloads behind the second
-// abs are 11, 7, 16, 34, 15, 48 and 3 bytes up to the conversion of the length, ours 15, 15, 15, 18 and 3.
+// difference and the sum of the points. The loop is that of t_combat_obstacle_placer::cut_path. Where that one has a rectangle
+// that it clears, the debug build of 2002 has two calls that we lack: a constructor without arguments in front of the
+// push_back, and behind it a call with 16 bytes before it and 19 after it.
 VA(0x0062d4d0, 0x283)
 static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& start, t_map_point_2d const& end,
                        t_combat_random_number_generator& random)
@@ -1244,25 +1238,23 @@ static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& sta
 			path.push_back(current);
 			current = target;
 			pending.pop_back();
+			continue;
 		}
-		else
+		offset = offset / 2;
+
+		int length = sqrt(offset.row * offset.row + offset.column * offset.column);
+		int shift = length / 2;
+
+		if (shift > 0)
+			shift = random(-shift, shift, target.row, target.column, 0x2a);
+		if (shift != 0)
 		{
-			offset = offset / 2;
-
-			int length = distance(offset);
-			int shift = length / 2;
-
-			if (shift > 0)
-				shift = random(-shift, shift, target.row, target.column, 0x2a);
-			if (shift != 0)
-			{
-				side.row = -(shift * offset.column / length);
-				side.column = shift * offset.row / length;
-				offset += side;
-			}
-			middle = current + offset;
-			pending.push_back(middle);
+			side.row = -(shift * offset.column / length);
+			side.column = shift * offset.row / length;
+			offset += side;
 		}
+		middle = current + offset;
+		pending.push_back(middle);
 	}
 	while (!path.empty())
 	{
@@ -1395,7 +1387,9 @@ static bool river_is_adjacent(t_adventure_map const& map, t_level_map_point_2d c
 		for (offset.column = -1; offset.column <= 1; offset.column++)
 		{
 			point = location + offset;
-			if (map.is_valid(point) && is_river(map, point))
+			if (!map.is_valid(point))
+				continue;
+			if (is_river(map, point))
 				return true;
 		}
 	}
@@ -1426,9 +1420,9 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
                                          t_town_type defender_boat_type, int seed)
 {
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
-	t_battlefield_terrain_map& map = *m_terrain_map;
 	t_adv_map_point const&     location = m_context->get_location();
-	int                        rows = map.get_size(); // not used
+	t_battlefield_terrain_map& map = *m_terrain_map;
+	int                        rows = map.get_size(); // Dead in retail (never read)
 	int                        size = map.get_size();
 
 	t_combat_random_number_generator                             random(seed, 0);
@@ -1485,7 +1479,7 @@ static bool back_row_creature(t_creature_stack const& stack)
 
 	if (spell == k_spell_none)
 		return false;
-	return spell_is(spell, k_spell_property_damage, false);
+	return is_damage(spell);
 }
 
 // Puts the stacks of an army of the computer player to the places that suit them, and divides the large ones if the enemy has
@@ -1659,8 +1653,12 @@ static void move_away_from_wall(t_battlefield& battlefield, t_combat_creature& c
 	shift_creature(battlefield, creature, t_map_point_2d(1, 0), k_any_distance);
 	start = creature.get_cell_position();
 	position = start;
-	for (position.row -= 4; !battlefield.can_place(creature, position) && position != start; position.row++)
+	position.row -= 4;
+	while (!battlefield.can_place(creature, position))
 	{
+		if (position == start)
+			break;
+		position.row++;
 	}
 	if (position.row != start.row)
 	{
@@ -1736,9 +1734,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 		creatures[i] = 0;
 		if (army[i].get_number() == 0)
 			continue;
-		if (army[i].get_wounds() >= army[i].get_hit_points())
-			continue;
-		if (army[i].is_dead())
+		if (army[i].get_wounds() >= army[i].get_hit_points() || army[i].is_dead())
 			continue;
 		creature = new t_combat_creature(battlefield, &army[i], i, &army, scale, defender);
 		creatures[i] = creature;
@@ -1753,7 +1749,9 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 
 		if (frame_count > 1)
 			battlefield.set_current_frame_num(*creature, random(frame_count));
-		if (battlefield.get_tower(creature->get_cell_position(), creature->get_footprint()) != 0)
+		t_stationary_combat_object* tower = battlefield.get_tower(creature->get_cell_position(), creature->get_footprint());
+
+		if (tower != 0)
 			creature->place_in_tower();
 		else if (formation >= k_formation_fort && formation <= k_formation_castle)
 		{
@@ -2299,7 +2297,7 @@ bool t_combat_window::menu_click(int item)
 			load_game();
 			break;
 		case k_menu_quit:
-			if (yes_no_dialog(k_text_ask_quit, false))
+			if (yes_no_dialog(k_text_do_you_want_to_quit, false))
 				m_context->get_adventure_frame()->do_quit(0);
 			break;
 		case k_menu_save_game:
@@ -2479,8 +2477,11 @@ static void kill_creatures(t_battlefield& battlefield, bool defender)
 
 	for (; it != end; ++it)
 	{
-		if ((*it)->belongs_to_defender() == defender)
-			(*it)->set_number(0);
+		t_combat_creature& creature = **it;
+
+		if (creature.belongs_to_defender() != defender)
+			continue;
+		creature.set_number(0);
 	}
 }
 

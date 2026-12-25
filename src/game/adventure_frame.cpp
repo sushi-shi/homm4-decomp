@@ -2245,6 +2245,20 @@ DATA(0x00a98878)
 static t_external_string const k_text_defeat_pending_singular("defeat_pending_singular.adventure_map");
 
 // Not exact: the original costs 14 to 38 tuples less and has two calls more at the end.
+// Lets the resources and the lists of towns and armies show the player at this computer. The name is ours.
+//
+// Evidence: the game has it only expanded, in start_human_turn; of all groups of its statements only this one, as a
+// function of its own, makes the compiler expand the other calls there as in the game. retire has the statements themselves.
+void t_adventure_frame::show_local_player()
+{
+	t_player& player = m_map->get_local_player();
+
+	m_materials.set_player(&player);
+	m_gold.set_player(&player);
+	m_town_list->set_town_list(player.get_towns(), player.get_team());
+	m_army_list->set_army_array(player.get_armies());
+}
+
 VA(0x004b3710, 0xa96)
 void t_adventure_frame::start_human_turn()
 {
@@ -2253,12 +2267,7 @@ void t_adventure_frame::start_human_turn()
 		get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume(), false, false);
 	m_player_window = 0;
 
-	t_player& player = m_map->get_local_player();
-
-	m_materials.set_player(&player);
-	m_gold.set_player(&player);
-	m_town_list->set_town_list(player.get_towns(), player.get_team());
-	m_army_list->set_army_array(player.get_armies());
+	show_local_player();
 	clear_pending_messages();
 	if (m_map->get_current_player().is_local())
 	{

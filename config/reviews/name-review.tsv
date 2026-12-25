@@ -72,11 +72,9 @@ function	t_dialog_password::get_password	include/game/dialog_password.h	-
 function	t_external_string::is_found	include/game/external_string.h	-
 function	t_flag_guard::release	include/game/flag_guard.h	-
 function	discard_1st_argument	include/game/handler.h	-
-function	function_1_handler	include/game/handler.h	-
 function	t_handler::get	include/game/handler.h	-
 function	t_handler_2::get	include/game/handler.h	-
 function	t_handler_3::get	include/game/handler.h	-
-function	t_hero::get_known_spells	include/game/hero.h	-
 function	t_hero_carryover_data::get_player_color	include/game/hero_carryover_data.h	-
 function	t_hero_carryover_data::set_player_color	include/game/hero_carryover_data.h	-
 function	t_hire_hero_dialog::get_cost	include/game/hire_hero_dialog.h	-
@@ -256,7 +254,6 @@ function	t_basic_dialog::set_default_result	src/game/basic_dialog.cpp	-
 function	get_area_attack_radius	src/game/battlefield.cpp	-
 function	get_castle	src/game/battlefield.cpp	map
 function	get_charm	src/game/battlefield.cpp	map
-function	get_reached_step	src/game/battlefield.cpp	-
 function	is_hero_or_catapult	src/game/battlefield.cpp	-
 function	t_battlefield::can_force_surrender	src/game/battlefield.cpp	-
 function	t_battlefield::close_creature_dialog	src/game/battlefield.cpp	-
@@ -2958,6 +2955,7 @@ enumerator	t_script_numeric_expression_type::k_expression_total_heroes_in_army	i
 enumerator	t_script_numeric_expression_type::k_expression_week	include/game/script_expression_type.h	-
 enumerator	t_script_numeric_expression_type::k_expression_week_of_month	include/game/script_expression_type.h	-
 enumerator	t_script_numeric_expression_type::k_script_numeric_expression_type_count	include/game/script_expression_type.h	-
+enumerator	-::k_type_count	include/game/script_expression_type_type_traits.h	-
 enumerator	t_old_script_player_target::k_old_script_player_target_count	include/game/script_target_type.h	-
 enumerator	t_old_script_player_target::k_old_script_player_target_first_color	include/game/script_target_type.h	-
 enumerator	t_old_script_player_target::k_old_script_player_target_other	include/game/script_target_type.h	-
@@ -3432,7 +3430,6 @@ enumerator	-::k_level_1_shift	src/game/abstract_adventure_map.cpp	-
 enumerator	-::k_level_2_mask	src/game/abstract_adventure_map.cpp	-
 enumerator	-::k_level_2_shift	src/game/abstract_adventure_map.cpp	-
 enumerator	-::k_expression_type_count	src/game/abstract_script_expression.cpp	-
-enumerator	-::k_type_count	src/game/abstract_script_expression.cpp	-
 enumerator	-::t_fountain_type::k_fountain_of_strength	src/game/adv_fountain.cpp	text: fountain_of_strength
 enumerator	-::t_fountain_type::k_fountain_of_vigor	src/game/adv_fountain.cpp	text: fountain_of_vigor
 enumerator	-::t_fountain_type::k_pool_of_power	src/game/adv_fountain.cpp	text: pool_of_power
@@ -3666,6 +3663,7 @@ constant	k_underlay_depth	include/game/abstract_combat_object.h	-
 constant	k_ship_gold_cost	include/game/adv_shipyard.h	-
 constant	k_ship_wood_cost	include/game/adv_shipyard.h	-
 constant	k_gold_minus_experience	include/game/adv_treasure_chest.h	-
+constant	k_days_in_week	include/game/adventure_map.h	-
 constant	k_melee_cursor_count	include/game/battlefield.h	-
 constant	k_battlefield_cell_size	include/game/battlefield_size.h	-
 constant	k_battlefield_height	include/game/battlefield_size.h	-
@@ -3677,9 +3675,13 @@ constant	k_combat_tile_height	include/game/battlefield_size.h	-
 constant	k_half_battlefield_cell	include/game/battlefield_size.h	-
 constant	k_opaque_alpha	include/game/bitmap_layer.h	-
 constant	k_caravan_movement	include/game/caravan.h	-
+constant	k_normal_brightness	include/game/combat_actor.h	-
+constant	k_normal_saturation	include/game/combat_actor.h	-
 constant	t_combat_area_shader_map::k_no_bounds	include/game/combat_area_shader_map.h	-
+constant	k_breath_range	include/game/combat_creature.h	-
 constant	k_haste_movement	include/game/combat_creature.h	-
 constant	k_haste_speed	include/game/combat_creature.h	-
+constant	k_sanctuary_turns	include/game/combat_creature.h	-
 constant	k_basic_terrain_count	include/game/combat_obstacle_placer.h	-
 constant	k_conservatory_level_count	include/game/conservatory_spell_counts.h	-
 constant	k_ring_columns	include/game/creature_rings.h	-
@@ -3800,6 +3802,7 @@ constant	-::k_survivor_registration	src/game/adv_mages_chest.cpp	-
 constant	-::k_days_until_full	src/game/adv_mana_vortex.cpp	-
 constant	-::k_minimum_ai_value	src/game/adv_medicine_wagon.cpp	-
 constant	-::k_pathfinder_registration	src/game/adv_move_booster.cpp	-
+constant	-::k_decorative_crack	src/game/adv_obelisk.cpp	-
 constant	-::k_default_radius	src/game/adv_obelisk.cpp	-
 constant	-::k_map_version	src/game/adv_object_deletion_marker.cpp	-
 constant	-::k_material_icons	src/game/adv_object_icon_type.cpp	-
@@ -4187,6 +4190,7 @@ constant	k_text_wait	src/game/battlefield.cpp	-
 constant	k_text_wish_to_retreat	src/game/battlefield.cpp	-
 constant	k_text_wish_to_surrender	src/game/battlefield.cpp	-
 constant	k_tower_cursor	src/game/battlefield.cpp	-
+constant	k_turns_without_sanctuary	src/game/battlefield.cpp	-
 constant	k_walk_cursor	src/game/battlefield.cpp	-
 constant	k_file_version	src/game/battlefield_terrain_map.cpp	-
 constant	k_river_height	src/game/battlefield_terrain_map.cpp	-
@@ -5603,13 +5607,19 @@ constant	k_first_color	src/game/tile_color_table.cpp	-
 constant	k_last_color	src/game/tile_color_table.cpp	-
 constant	k_idle_delay	src/game/timed_window.cpp	-
 constant	-::k_ai_town_value	src/game/town.cpp	-
+constant	-::k_city_hall_gold	src/game/town.cpp	-
 constant	-::k_daily_interest	src/game/town.cpp	-
+constant	-::k_daily_portal_experience	src/game/town.cpp	-
+constant	-::k_grail_gold	src/game/town.cpp	-
 constant	-::k_library_types	src/game/town.cpp	-
 constant	-::k_mage_guild_spell_points	src/game/town.cpp	-
 constant	-::k_map_version	src/game/town.cpp	-
 constant	-::k_max_spell_level	src/game/town.cpp	-
 constant	-::k_start_portal_experience	src/game/town.cpp	-
+constant	-::k_town_hall_gold	src/game/town.cpp	-
+constant	-::k_village_hall_gold	src/game/town.cpp	-
 constant	-::k_weekly_interest	src/game/town.cpp	-
+constant	-::k_weekly_portal_experience	src/game/town.cpp	-
 constant	k_all_requirements_met	src/game/town.cpp	-
 constant	k_base_growth	src/game/town.cpp	-
 constant	k_building_growth	src/game/town.cpp	-
@@ -5725,7 +5735,6 @@ constant	-::k_bitmaps	src/game/war_institute.cpp	-
 constant	-::k_price	src/game/war_institute.cpp	-
 constant	-::k_subtype	src/game/war_institute.cpp	-
 constant	-::k_daily_income	src/game/weekly_generator.cpp	-
-constant	-::k_days_in_week	src/game/weekly_generator.cpp	-
 constant	-::k_gold_instead	src/game/weekly_generator.cpp	-
 constant	-::k_map_version	src/game/weekly_generator.cpp	-
 constant	-::k_model_names	src/game/weekly_generator.cpp	-
@@ -5863,8 +5872,6 @@ variable	g_unread_value	src/game/windows_game.cpp	-
 variable	g_was_inactive	src/game/windows_game.cpp	-
 variable	g_windows_game	src/game/windows_game.cpp	-
 member	t_abstract_adventure_map::m_impl	include/game/abstract_adventure_map.h	-
-member	t_abstract_adventure_map::t_apply_height_map_result::height_changes	include/game/abstract_adventure_map.h	-
-member	t_abstract_adventure_map::t_apply_height_map_result::points	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_map::t_params::num_levels	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_map::t_params::terrain_random_seed	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_tile::m_intersecting_object_ids	include/game/abstract_adventure_tile.h	-
@@ -8863,6 +8870,7 @@ member	t_new_map_dialog::m_humans_button	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_items	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_last_sort_order	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_line_rect	include/game/new_map_dialog.h	-
+member	t_new_map_dialog::m_loss_button	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_map_type_button	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_map_type_icons	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_name_button	include/game/new_map_dialog.h	-
@@ -8879,11 +8887,10 @@ member	t_new_map_dialog::m_show_size	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_size_button	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_sort_order	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_top_line	include/game/new_map_dialog.h	set_top_line
-member	t_new_map_dialog::m_unknown_15c	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_unknown_178	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_unknown_194	include/game/new_map_dialog.h	-
-member	t_new_map_dialog::m_unknown_1b0	include/game/new_map_dialog.h	-
 member	t_new_map_dialog::m_vertical_lines	include/game/new_map_dialog.h	-
+member	t_new_map_dialog::m_victory_button	include/game/new_map_dialog.h	-
 member	t_new_map_item::m_button	include/game/new_map_dialog.h	-
 member	t_new_map_item::m_click_handler	include/game/new_map_dialog.h	-
 member	t_new_map_item::m_dialog	include/game/new_map_dialog.h	-
@@ -9965,6 +9972,8 @@ member	-::t_object_info::height	src/game/abstract_adventure_map.cpp	-
 member	-::t_object_info::placement_num	src/game/abstract_adventure_map.cpp	-
 member	-::t_object_info_array::m_count	src/game/abstract_adventure_map.cpp	get_count
 member	-::t_object_info_array::m_infos	src/game/abstract_adventure_map.cpp	-
+member	t_abstract_adventure_map::t_apply_height_map_result::height_changes	src/game/abstract_adventure_map.cpp	-
+member	t_abstract_adventure_map::t_apply_height_map_result::points	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::m_next_placement_num	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::m_object_infos	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::m_properties	src/game/abstract_adventure_map.cpp	-

@@ -2705,6 +2705,10 @@ SOURCE=..\..\include\game\abbreviate_number.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\abstract_adv_object.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\abstract_adv_object_visitor.h
 # End Source File
 # Begin Source File
@@ -5226,6 +5230,10 @@ SOURCE=..\..\include\game\script_event.h
 # Begin Source File
 
 SOURCE=..\..\include\game\script_expression_type.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\script_expression_type_type_traits.h
 # End Source File
 # Begin Source File
 

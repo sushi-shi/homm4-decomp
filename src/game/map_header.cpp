@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <limits>
 
+#include "enum_operators.h"
 #include "external_string.h"
 #include "progress_handler.h"
 #include "streambuf_bitset.h"
@@ -34,7 +35,8 @@ t_external_string const k_default_victory_condition("default_victory_condition")
 VA(0x0077a420, 0x884)
 bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* handler)
 {
-	int i;
+	int            i;
+	t_player_color color;
 
 	header.version = get<unsigned short>(stream);
 	if (header.version < k_oldest_version || header.version > k_current_version)
@@ -54,8 +56,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		return false;
 	for (i = 0; i < header.player_count; i++)
 	{
-		int color = get<unsigned char>(stream);
-
+		color = t_player_color(get<unsigned char>(stream));
 		if (color < 0 || color >= k_max_players)
 			return false;
 		header.is_present[color] = true;
@@ -75,7 +76,8 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 	if (!read_string16(stream, header.description))
 		return false;
 
-	std::fill_n(header.team, sizeof(header.team), std::numeric_limits<unsigned char>::max());
+	for (color = k_player_red; color < k_max_players; enum_incr(color))
+		header.team[color] = std::numeric_limits<unsigned char>::max();
 	header.human_team_count = 0;
 
 	int team_version = get<unsigned short>(stream);
@@ -91,14 +93,14 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		bool                       has_human = false;
 		std::bitset<k_max_players> members = get_bitset<k_max_players>(stream);
 
-		for (i = 0; i < k_max_players; i++)
+		for (color = k_player_red; color < k_max_players; enum_incr(color))
 		{
-			if (members[i])
+			if (members[color])
 			{
-				if (header.team[i] != std::numeric_limits<unsigned char>::max())
+				if (header.team[color] != std::numeric_limits<unsigned char>::max())
 					return false;
-				header.team[i] = team;
-				if (header.can_be_human[i])
+				header.team[color] = team;
+				if (header.can_be_human[color])
 					has_human = true;
 			}
 		}

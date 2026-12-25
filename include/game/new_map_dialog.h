@@ -95,9 +95,9 @@ protected:
 	t_new_map_dialog*                    m_dialog;
 };
 
-// Evidence for m_loss_button and m_victory_button: version 1.0 sorts by the two conditions as well (2002 names
-// t_sort_loss and t_sort_victory) and has a place for each of their columns, always hidden. The members stand in the
-// order of the alphabet.
+// Evidence for m_loss_button and m_victory_button: version 1.0 sorts by the two conditions as well
+// (the debug build names t_sort_loss and t_sort_victory) and has a place for each of their columns,
+// always hidden. The members stand in the order of the alphabet.
 class t_new_map_dialog : public t_window
 {
 public:

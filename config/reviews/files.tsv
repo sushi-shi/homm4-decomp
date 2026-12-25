@@ -293,6 +293,8 @@ include/game/ai_value.h	1	0	read twice
 src/game/ai_value.cpp	100	2	read twice; ai_value_of_magic_skill_increase calls one function more in the debug build, which nothing names
 include/game/army.h	10	0	-
 src/game/army.cpp	103	0	-
+include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names; read twice
+src/game/army_dialog_base.cpp	54	0	read twice
 include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
 src/game/army_dialog_base.cpp	54	1	-
 include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess
@@ -363,8 +365,8 @@ include/game/bitmap_raw_cache.h	1	0	-
 src/game/bitmap_raw_cache.cpp	4	0	-
 include/game/bitmap_raw_window.h	0	0	comments
 src/game/bitmap_raw_window.cpp	6	0	comments
-include/game/blacksmith_window.h	0	0	-
-src/game/blacksmith_window.cpp	20	0	comments; one needless extern gone
+include/game/blacksmith_window.h	0	0	read twice
+src/game/blacksmith_window.cpp	20	0	comments; one needless extern gone; read twice
 include/game/blend_window.h	0	0	-
 src/game/blend_window.cpp	2	0	-
 include/game/blended_bitmap_window.h	1	0	-
@@ -416,8 +418,8 @@ include/game/carryover_hero.h	0	0	-
 src/game/carryover_hero.cpp	5	0	-
 include/game/castle_gate.h	1	0	-
 src/game/castle_gate.cpp	22	0	layout: the namespace indented
-include/game/castle_window.h	0	0	-
-src/game/castle_window.cpp	10	0	k_icon_stats_27 is never read; the movement is in cells: both said now
+include/game/castle_window.h	0	0	read twice
+src/game/castle_window.cpp	10	0	k_icon_stats_27 is never read; the movement is in cells: both said now; read twice
 include/game/center_map_window.h	0	0	-
 include/game/chain_lightning.h	0	0	-
 src/game/chain_lightning.cpp	11	0	layout: the namespace indented
@@ -582,8 +584,8 @@ include/game/creature_ability_properties.h	0	0	-
 src/game/creature_ability_properties.cpp	7	0	-
 include/game/creature_array.h	20	0	-
 src/game/creature_array.cpp	93	0	-
-include/game/creature_array_window.h	15	0	the names of the layouts and of the kinds of change are ours
-src/game/creature_array_window.cpp	47	0	-
+include/game/creature_array_window.h	15	0	the names of the layouts and of the kinds of change are ours; read twice
+src/game/creature_array_window.cpp	47	0	read twice
 include/game/creature_array_wrapper.h	0	0	-
 src/game/creature_array_wrapper.cpp	9	0	-
 include/game/creature_bank_type.h	0	0	-
@@ -837,8 +839,8 @@ include/game/key_code.h	0	0
 include/game/key_event.h	0	0	
 include/game/keyword_replacer.h	2	0	
 src/game/keyword_replacer.cpp	18	0	
-include/game/kingdom_overview_window.h	2	0	
-src/game/kingdom_overview_window.cpp	46	0	hero_portrait_clicked and close_click: 2002 has calls more that are not known
+include/game/kingdom_overview_window.h	2	0	read twice
+src/game/kingdom_overview_window.cpp	46	0	hero_portrait_clicked and close_click: 2002 has calls more that are not known; read twice
 include/game/level_map_point_2d_list.h	0	0	
 include/game/library.h	0	0	
 src/game/library.cpp	3	0	
@@ -852,6 +854,9 @@ include/game/list_viewer.h	0	0
 include/game/luck_icon_window.h	1	0	
 src/game/luck_icon_window.cpp	5	0	
 include/game/luck_object.h	3	0	
+src/game/luck_object.cpp	25	0	
+include/game/mage_guild_window.h	0	0	read twice
+src/game/mage_guild_window.cpp	22	0	create_labels: 2002 has one int more in the loop, not known; create_spell_icons: the text for the developers is a guess; read twice
 src/game/luck_object.cpp	25	0	read twice
 include/game/mage_guild_window.h	0	0	
 src/game/mage_guild_window.cpp	22	0	create_labels: 2002 has one int more in the loop, not known; create_spell_icons: the text for the developers is a guess
@@ -1025,7 +1030,7 @@ include/game/random_monster_experience.h	0	0	-
 include/game/random_names.h	0	0	-
 include/game/random_town.h	0	0	-
 include/game/rational.h	15	0	-
-include/game/recruit_dialog.h	3	0	-
+include/game/recruit_dialog.h	3	0	read twice
 include/game/rect_list_cache.h	4	0	-
 include/game/replace_keywords.h	0	0	-
 include/game/replay_mover.h	0	0	-
@@ -1101,7 +1106,7 @@ src/game/random_monster.cpp	10	0	choose_creature stands in front of its caller, 
 src/game/random_monster_experience.cpp	3	0	-
 src/game/random_names.cpp	3	1	the constructor of t_type_string stands in its class
 src/game/random_town.cpp	4	0	-
-src/game/recruit_dialog.cpp	20	0	-
+src/game/recruit_dialog.cpp	20	0	read twice
 src/game/replay_mover.cpp	7	0	-
 src/game/report_combat_results.cpp	23	1	-
 include/game/script_action_type.h	0	0	-

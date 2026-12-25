@@ -340,11 +340,11 @@ void t_dialog_file::read_directory(std::string const& path)
 	file_scroll(0, 0);
 }
 
-DATA(0x00986a4c)
-static char const k_signature[] = "H4_SAVE_GAME";
-static int const  k_oldest_version = 12;
+static int const k_oldest_version = 12;
 DATA(0x00986a48)
 static int const k_current_version = 58;
+DATA(0x00986a4c)
+static char const k_signature[] = "H4_SAVE_GAME";
 
 // The difficulty before version 29 and the byte before version 51 are read and replaced at once.
 //

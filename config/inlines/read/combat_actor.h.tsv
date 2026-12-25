@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_combat_actor::enable_shadow(bool)	497877101eb6	read beside 2002, nothing lost
-t_combat_actor::get_animation() const	b19ca5758151	read beside 2002, nothing lost
-t_combat_actor::get_brightness() const	24da726e2e0f	read beside 2002, nothing lost
-t_combat_actor::get_current_action() const	5daaabac1494	read beside 2002, nothing lost
-t_combat_actor::get_current_direction() const	d77374ecc99d	read beside 2002, nothing lost
-t_combat_actor::get_current_frame_num() const	9c2e2716b446	read beside 2002, nothing lost
-t_combat_actor::get_hue_delta() const	e7fb877853c5	read beside 2002, nothing lost
-t_combat_actor::get_saturation() const	1bd1c1b9a7c1	read beside 2002, nothing lost
-t_combat_actor::has_action(t_combat_actor_action_id) const	67ef79bf430a	read beside 2002, nothing lost
-t_unsaved_combat_actor::t_unsaved_combat_actor(t_battlefield *, t_cached_ptr<t_combat_actor_model>, t_combat_actor_action_id, t_direction)	b4f911769096	read beside 2002, nothing lost
+t_combat_actor::enable_shadow(bool)	497877101eb6	equal to 2002
+t_combat_actor::get_animation() const	b19ca5758151	equal to 2002
+t_combat_actor::get_brightness() const	24da726e2e0f	equal to 2002
+t_combat_actor::get_current_action() const	5daaabac1494	equal to 2002
+t_combat_actor::get_current_direction() const	d77374ecc99d	equal to 2002
+t_combat_actor::get_current_frame_num() const	9c2e2716b446	equal to 2002
+t_combat_actor::get_hue_delta() const	250a844754ec	equal to 2002
+t_combat_actor::get_saturation() const	1bd1c1b9a7c1	equal to 2002
+t_combat_actor::has_action(t_combat_actor_action_id) const	67ef79bf430a	equal to 2002
+t_unsaved_combat_actor::t_unsaved_combat_actor(t_battlefield *, t_cached_ptr<t_combat_actor_model>, t_combat_actor_action_id, t_direction)	b4f911769096	equal to 2002

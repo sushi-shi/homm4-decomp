@@ -857,7 +857,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
 
 			tile.set_terrain(terrain);
-			tile.set_terrain_subtype(texture & 1);
+			tile.set_terrain_subtype(texture);
 		}
 	}
 }
@@ -1395,7 +1395,9 @@ static bool river_is_adjacent(t_adventure_map const& map, t_level_map_point_2d c
 		for (offset.column = -1; offset.column <= 1; offset.column++)
 		{
 			point = location + offset;
-			if (map.is_valid(point) && is_river(map, point))
+			if (!map.is_valid(point))
+				continue;
+			if (is_river(map, point))
 				return true;
 		}
 	}
@@ -1659,14 +1661,13 @@ static void move_away_from_wall(t_battlefield& battlefield, t_combat_creature& c
 	shift_creature(battlefield, creature, t_map_point_2d(1, 0), k_any_distance);
 	start = creature.get_cell_position();
 	position = start;
-	for (position.row -= 4; !battlefield.can_place(creature, position) && position != start; position.row++)
-	{
-	}
-	if (position.row != start.row)
-	{
-		position <<= 4;
-		battlefield.move_object(creature, position);
-	}
+	position.row -= 4;
+	while (!battlefield.can_place(creature, position) && position != start)
+		position.row++;
+	if (position.row == start.row)
+		return;
+	position <<= 4;
+	battlefield.move_object(creature, position);
 }
 
 static void tighten_tight_formation(t_battlefield& battlefield, t_combat_creature** creatures)
@@ -2479,8 +2480,11 @@ static void kill_creatures(t_battlefield& battlefield, bool defender)
 
 	for (; it != end; ++it)
 	{
-		if ((*it)->belongs_to_defender() == defender)
-			(*it)->set_number(0);
+		t_combat_creature& creature = **it;
+
+		if (creature.belongs_to_defender() != defender)
+			continue;
+		creature.set_number(0);
 	}
 }
 

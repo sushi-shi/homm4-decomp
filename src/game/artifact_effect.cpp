@@ -562,7 +562,7 @@ void t_combined_effect::init(int set, std::vector<t_artifact_type> artifacts, t_
 // The set is no effect of its own: t_hero::accept asks accept_effects when the
 // hero wears all of it.
 //
-// Evidence: the Mac program has it at this place.
+// Evidence: the Mac version has it at this place.
 bool t_combined_effect::accept(t_artifact_effect_visitor& visitor)
 {
 	return false;

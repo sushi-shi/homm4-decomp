@@ -20,6 +20,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `inlines/lost.tsv` | what became of the inline functions that the debug build has first in a unit and ours lacked: `unit function state note` | hand |
 | `inlines/read/FILE.tsv` | functions that somebody has read beside them: `name hash note` | `homm4 sema inlines --read` |
 | `reviews/absent.tsv` | ordinary and static functions of the debug build that our source lacks: `unit name verdict ours reason` | hand |
+| `reviews/link-candidates.tsv` | functions that LINK may have seen and our objects lack or have as another kind: `question unit function size relocations place likely evidence`; [leads](../docs/todos/leads.md) | hand |
 | `reviews/debt.tsv` | places that `homm4 debt` finds and that stay, with the reason: `kind file text reason` | hand |
 | `reviews/files.tsv` | game files that were read whole and judged: `file functions changed left` | hand |
 | `reviews/name-review.tsv` | names of the source that no witness of the original has: `kind name file hint` | `homm4 name-review --write` |
@@ -40,6 +41,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/second-pairs.tsv` | functions of the Chinese edition whose pair the two programs do not tell by themselves: `rva there what` | hand |
 | `retail/editor-pairs.tsv` | functions that LINK dropped from the game and that its campaign editor has: `unit there name`; `homm4 second-target --editor --find` proposes rows | hand |
 | `retail/editor-units.tsv` | where that editor has the 102 units of the game that it compiled itself: `unit start end`; read by `homm4 second-target --editor --order` | hand |
+| `retail/older-versions.tsv` | functions of Complete that the programs 1.1 and 2.2 have with the same code, or the same but for offsets: `rva 1.1 2.2` | `homm4 debug-map --versions` |
 | `retail/source-times.tsv` | compile times of the units with an unnamed namespace | hand, from RTTI names |
 | `vc6/builds.toml` | the compiler's DLLs that `homm4 vc6` knows, by hash | hand |
 | `vc6/names.tsv` | names of places in these DLLs, with the address in one build | hand |

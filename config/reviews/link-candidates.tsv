@@ -1,0 +1,143 @@
+# Functions that LINK may have seen and that our objects lack, or have as another kind or at another place; docs/todos/leads.md says why they matter.
+# lost?      not in our source. No program shows it, but something hints at it
+# user?      a text that nothing uses in Complete: a function that used it, whose body is not known
+# ordinary?  inline in our source and expanded everywhere. As an ordinary function LINK would see one entry more
+# inline?    ordinary in our source and expanded everywhere. As an inline function LINK would see one entry less
+# order?     the campaign editor has it at another place of the object
+# decided    another kind changes the code, the order or the data of the unit, so ours is right. Do not try it again
+# size and relocations are measured with the flags of the game, size rounded up to 16. likely: an estimate that it existed so, no measurement.
+# -:: stands for the unnamed namespace.
+question	unit	function	size	relocations	place	likely	evidence
+lost?	ai_army_data_cache	a function for the data of get_urgent_target				.3	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	caravan_memory_cache	bool t_caravan_cache_manager::is_empty(unsigned long const&)	0x60	1	in front of get_memory_cache	.30	no witness; { return m_caches.find(id) == m_caches.end(); }
+lost?	caravan_memory_cache	void t_caravan_cache_manager::remove(unsigned long id)	0x100	11	behind remove(t_caravan*)	.35	no witness; { m_caches.erase(id); }
+lost?	creature_array_window	a reader of m_selects_many	0x10	0		.3	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	cross_campaign_carryover	void t_cross_campaign_carryover::load_carryover_file(std::streambuf&)	0xd0	6	behind load_carryover_file(std::string&)	.40	no witness; modelled on t_campaign_file, which has the four. That one is dropped too and its own body is ours (only the initializer at 0x658840 proves that the unit used a file stream), so its size is open as well: if it calls the stream version instead of read(), it changes
+lost?	cross_campaign_carryover	void t_cross_campaign_carryover::save_carryover_file(std::streambuf&) const	0x30	2	behind the one above	.40	no witness; { m_data_buffer->dump_memory(stream); }
+lost?	dialog_altar	a reader of m_hero_index	0x10	0		.3	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	dialog_beastmaster	m_heroes is written, never read				.2	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	dialog_caravan_arrivals	m_town_window is written, never read				.2	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	dialog_caravan_view	m_town is written, never read				.2	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	dialog_magic_gem	a reader of m_hero_index	0x10	0		.3	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	dialog_network_setup_player_panel	t_player_panel::m_is_visible is written, never read	0x10	0		.3	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	kingdom_trade / marketplace	m_gold is written, never read				.2	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	main_menu	the same as a free function, void not_implemented()	0x140	15	in front of new_game_clicked, start_campaign, start_scenario or start_tutorial: the Mac's text pool allows these four	.15 of the .6	instead of the member: the Mac's text pool has "Not yet implemented." at 0x146741, nothing uses it, and that linker keeps the texts of dropped functions. The name is ours
+lost?	main_menu	the same with a parameter, void t_main_menu::not_implemented(t_button*)	0x150	15	in front of new_game_clicked, start_campaign, start_scenario or start_tutorial: the Mac's text pool allows these four	.3 of the .6	instead of the one without: the Mac's text pool has "Not yet implemented." at 0x146741, nothing uses it, and that linker keeps the texts of dropped functions. The name is ours
+lost?	main_menu	void t_main_menu::not_implemented() { ok_dialog("Not yet implemented."); }	0x140	15	in front of new_game_clicked, start_campaign, start_scenario or start_tutorial: the Mac's text pool allows these four	.6	the Mac's text pool has "Not yet implemented." at 0x146741, nothing uses it, and that linker keeps the texts of dropped functions. The name is ours
+lost?	network_combat	t_creature_array_wrapper::setters	0x10	0		.2	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	network_lobby	t_network_lobby::t_network_lobby(t_message_handler, void*)	0x80	9	in front of the destructor 0x7a7540	.93, this body .3	The program has the destructor, and a member that only a constructor can set. The body is a guess after t_network_peer: CoCreateInstance(CLSID_DirectPlay8LobbiedApplication), Initialize(context, handler, &connection, 0), and t_constructor_failure<t_network_lobby> where one of them fails
+lost?	network_manager	bool t_network_manager::is_connected() const	0x10	0	behind is_active	.85, ordinary .6	no witness; the member is written and nobody reads it
+lost?	network_manager	bool t_network_manager::is_host_search_finished() const	0x10	0	in front of 0x7a90d0	.85, ordinary .6	no witness; the member is written and nobody reads it
+lost?	password_challenge_listener	void t_password_challenge_listener::remove_player(t_player_color)	0x100	11	behind add_player	.30	no witness; { m_entries.erase(color); }. Brings _Lbound and _Ubound of its map (inline, 0x30/1 each)
+lost?	progress_handler	t_progress_handler::m_progress is written, never read	0x10	0		.3	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	threat_footprint	m_arc, m_direction are written, never read				.2	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	timed_callback	t_timed_callback::is_running() const	0x10	0		.3	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+lost?	translation_animation	m_steps_left is written, never read				.2	a member that nobody reads, or half of a pair; the body is not known. In 2002 a getter of one line is nearly always inline
+user?	combat_grid_colors	user of k_no_keyword ("no"), body unknown				.1	an object that nothing uses
+user?	dialog_network_direct_connect	user of k_product_name ("HoMM4"), body unknown				.1	an object that nothing uses
+user?	dialog_network_join	user of k_text_internet or k_text_direct_connect, body unknown				.15	objects that nothing uses in Complete and US 2.2
+user?	dialog_network_setup	user of k_text_direct_connection, body unknown				.15	an object that nothing uses in Complete and US 2.2
+user?	main_menu	handlers of removed menu items, bodies unknown			behind multiplayer_clicked	.25 each	k_text_load_network_game, k_text_direct_connect_game, k_text_join_game_internet and k_text_join_game_lan are objects of Complete and of US 2.2 that nothing uses
+ordinary?	adventure_ai	-::t_recruitment_discount_scanner::t_recruitment_discount_scanner	0x70	4	behind t_adventure_ai::reinforce_threatened_towns	.55	inline in our source; code, order and data are the same either way
+ordinary?	adventure_map	t_adventure_map::get_expansion(void) const	0x10	0	behind t_adventure_tile::blocks_army	.07	inline in our source; code, order and data are the same either way
+ordinary?	chat_window	t_chat_processor::add_window(t_chat_window *)	0x70	1	behind t_chat_window::get_layer_rect	.81	inline in our source; code, order and data are the same either way
+ordinary?	chat_window	t_chat_processor::remove_window(t_chat_window *)	0x50	1	behind t_chat_window::get_layer_rect	.55	inline in our source; code, order and data are the same either way
+ordinary?	combat_ai	-::t_suggest_retreat_done_listener::wait_for_answer	0x20	2	start of the unit	.08	inline in our source; code, order and data are the same either way
+ordinary?	combat_ai_move_action	t_combat_ai_move_action::t_combat_ai_move_action(t_battlefield &, t_map_point_2d, double, int)	0x80	7	start of the unit	.30	inline in our source; code, order and data are the same either way; exception part 18/3 40/2
+ordinary?	combat_random_number_generator	t_combat_random_number_generator::t_key::t_key(unsigned int, unsigned int, int)	0x20	0	start of the unit	.04	inline in our source; code, order and data are the same either way
+ordinary?	combat_window	-::t_surrender_request_listener::t_surrender_request_listener	0xa0	7	behind -::t_remote_battlefield_creator::create	.55	inline in our source; code, order and data are the same either way; exception part 29/4 48/3
+ordinary?	combat_window	-::t_surrender_request_listener::wait_for_answer	0xc0	13	behind -::t_remote_battlefield_creator::create	.39	inline in our source; code, order and data are the same either way; exception part 21/3 40/2
+ordinary?	combat_window	t_combat_window::is_defender(void) const	0x10	0	behind t_sound_cache::~t_sound_cache	.07	inline in our source; code, order and data are the same either way
+ordinary?	creature_array_window	t_creature_array_window::changed(t_creature_array_window_change_type)	0x20	0	behind ??1?$t_counted_ptr@Vt_creature_stack@@@@QAE@XZ	.06	inline in our source; code, order and data are the same either way
+ordinary?	dialog_booty	-::t_booty_answer_listener::wait_for_answer	0x20	1	behind the destructor of the listener	.04	inline in our source; code, order and data are the same either way
+ordinary?	dialog_full_army	-::t_full_army_listener::wait_for_answer	0x20	1	behind the destructor of the listener	.04	inline in our source; code, order and data are the same either way
+ordinary?	dialog_network_join	-::t_simple_hidden_button::set_value	0x10	0	behind t_external_string::~t_external_string	.04	inline in our source; code, order and data are the same either way
+ordinary?	hero	-::t_level_up_listener::get_dialog	0x10	0	behind -::read_old_timed_event	.04	inline in our source; code, order and data are the same either way
+ordinary?	hero_portrait	compare_names(char const *, char const *)	0x20	1	behind is_hero_portrait_available	.2	inline in our source; code, order and data are the same either way
+ordinary?	map_renderer	-::get_passability_color	0x30	3	behind t_passability_color_maintainer::update_passability_colors	.43	inline in our source; code, order and data are the same either way
+ordinary?	map_renderer	-::positive_modulo	0x30	0	behind clip_horizontal_source	.43	inline in our source; code, order and data are the same either way
+ordinary?	network_combat	-::t_combat_context_remote::set_keeps_artifacts	0x10	0	start of the unit	.04	inline in our source; code, order and data are the same either way
+ordinary?	network_combat	-::t_combat_context_remote::set_location	0x20	0	start of the unit	.08	inline in our source; code, order and data are the same either way
+ordinary?	new_map_dialog	t_new_map_dialog::showing_map_type(void)	0x10	0	behind t_new_map_item::set_visible	.07	inline in our source; code, order and data are the same either way
+ordinary?	script_adjust_cur_spell_points	-::t_adjust_spell_points_execution_context::t_adjust_spell_points_execution_context	0x20	1	start of the unit	.21	inline in our source; code, order and data are the same either way
+ordinary?	script_adjust_hero_attribute	-::t_adjust_attribute_execution_context::t_adjust_attribute_execution_context	0x20	1	start of the unit	.21	inline in our source; code, order and data are the same either way
+ordinary?	script_adjust_luck_or_morale	-::t_adjust_attribute_execution_context::t_adjust_attribute_execution_context	0x20	1	start of the unit	.21	inline in our source; code, order and data are the same either way
+ordinary?	script_give_skill	-::t_skill_execution_context::add_skill	0x60	1	start of the unit	.39	inline in our source; code, order and data are the same either way
+ordinary?	script_give_spell	-::t_give_spell_execution_context::t_give_spell_execution_context	0x20	1	start of the unit	.21	inline in our source; code, order and data are the same either way
+ordinary?	script_increase_cur_movement	-::t_increase_movement_execution_context::t_increase_movement_execution_context	0x20	1	start of the unit	.21	inline in our source; code, order and data are the same either way
+inline?	adv_dwelling	-::get_dwelling_expansion	0x20	1		.27	ordinary in our source; code, order and data are the same either way
+inline?	adventure_ai	t_ai_army_builder::swap_artifacts(t_creature_array &, t_creature_array &)	0x10	0		.81	ordinary in our source; code, order and data are the same either way
+inline?	adventure_frame	t_adventure_frame::net_handoff_turn(unsigned long, bool)	0x40	3		.98	ordinary in our source; code, order and data are the same either way; 2002 has 32 functions net_... in these classes, all ordinary
+inline?	adventure_frame	t_adventure_frame::net_hold_updates(t_network_message *)	0x260	25		.98	ordinary in our source; code, order and data are the same either way; 2002 has 32 functions net_... in these classes, all ordinary
+inline?	adventure_frame	t_adventure_frame::pause_playback(void)	0x20	0		.55	ordinary in our source; code, order and data are the same either way
+inline?	adventure_frame	t_adventure_frame::resume_playback(void)	0x20	0		.55	ordinary in our source; code, order and data are the same either way
+inline?	adventure_frame	t_adventure_frame::show_local_player(void)	0x70	4		.81	ordinary in our source; code, order and data are the same either way
+inline?	adventure_map	-::add_artifacts_to_carryover_data	0x80	2		.49	ordinary in our source; code, order and data are the same either way
+inline?	adventure_map	t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base *)	0xf0	7		.81	ordinary in our source; code, order and data are the same either way
+inline?	adventure_map	t_adventure_map::get_next_player(int) const	0x60	1		.55	ordinary in our source; code, order and data are the same either way
+inline?	caravan_memory_cache	t_caravan_memory_cache::read(std::basic_streambuf<char, std::char_traits<char>> &)	0x160	15	first in the file fits (not behind get_version)		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	caravan_memory_cache	t_caravan_memory_cache::write(std::basic_streambuf<char, std::char_traits<char>> &)	0xd0	9	first in the file fits (not behind get_version)		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	carryover_data	t_carryover_artifact::t_carryover_artifact(void)	0x20	1		.16	ordinary in our source; code, order and data are the same either way
+inline?	carryover_data	t_carryover_data::add(t_carryover_artifact const &)	0x210	12	behind t_carryover_artifact::write		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	chat_window	t_chat_window::drag(t_screen_point)	0x100	1	any place of the file fits; probably behind left_button_down		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	chat_window	t_chat_window::update_text	0x50	1	any place of the file fits		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	cloud_animation	-::t_boulder_animation::end_animation	0x40	4		.43	ordinary in our source; code, order and data are the same either way
+inline?	cloud_animation	t_cloud_animation::end_animation(void)	0x40	4		.55	ordinary in our source; code, order and data are the same either way
+inline?	combat_model_window	t_combat_model_window::set(t_hero const &)	0x160	12		.81	ordinary in our source; code, order and data are the same either way
+inline?	combat_results_listener	t_combat_results_listener::set_default_results(void)	0x40	3		.81	ordinary in our source; code, order and data are the same either way
+inline?	combat_window	t_combat_window::net_action_started(t_network_message *)	0xf0	10		.98	ordinary in our source; code, order and data are the same either way; 2002 has 32 functions net_... in these classes, all ordinary
+inline?	combat_window	t_combat_window::net_auto_combat_off(t_network_message *)	0x20	1		.98	ordinary in our source; code, order and data are the same either way; 2002 has 32 functions net_... in these classes, all ordinary
+inline?	combat_window	t_combat_window::net_begin_move(t_network_message *)	0x80	4		.98	ordinary in our source; code, order and data are the same either way; 2002 has 32 functions net_... in these classes, all ordinary
+inline?	combat_window	t_combat_window::net_begin_ranged_attack(t_network_message *)	0x210	29		.98	ordinary in our source; code, order and data are the same either way; 2002 has 32 functions net_... in these classes, all ordinary
+inline?	combat_window	t_combat_window::net_first_action_received(t_network_message *)	0x10	1		.98	ordinary in our source; code, order and data are the same either way; 2002 has 32 functions net_... in these classes, all ordinary
+inline?	combat_window	t_combat_window::net_move_to_attack(t_network_message *)	0x1e0	29		.98	ordinary in our source; code, order and data are the same either way; 2002 has 32 functions net_... in these classes, all ordinary
+inline?	dialog_caravan_creation	t_dialog_caravan_creation::cancel(void)	0x40	4	any place of the file fits		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	dialog_caravan_creation	t_dialog_caravan_creation::t_location_ptr::operator->(void)	0x10	0		.02	ordinary in our source; code, order and data are the same either way
+inline?	dialog_full_army	-::t_dialog_full_army::t_dialog_full_army	0x110	10		.38	ordinary in our source; code, order and data are the same either way
+inline?	dialog_full_army	-::t_dialog_full_army::t_dialog_full_army	0x80	6		.38	ordinary in our source; code, order and data are the same either way
+inline?	dialog_network_join	t_network_join::show_password(bool)	0x110	12		.81	ordinary in our source; code, order and data are the same either way
+inline?	dialog_network_setup	t_network_setup::add_chat_message	0xc0	11	behind get_turn_time_limit: code and order fit, two strings change places, so another place or inline		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	dialog_network_setup	t_network_setup::add_player(unsigned long)	0x60	2		.81	ordinary in our source; code, order and data are the same either way
+inline?	dialog_network_setup	t_network_setup::drop_player(unsigned long)	0x110	9		.81	ordinary in our source; code, order and data are the same either way
+inline?	dialog_network_setup	t_network_setup::find_panel	0x50	1	behind get_turn_time_limit fits		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	dialog_network_setup	t_network_setup::lock_free_panels	0x60	4	behind get_turn_time_limit fits		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	dialog_network_setup	t_network_setup::update_begin_button	0x90	4	behind get_turn_time_limit fits		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	dialog_network_setup_player_panel	t_network_setup::t_player_panel::show_alignment_buttons(bool)	0xa0	6		.55	ordinary in our source; code, order and data are the same either way
+inline?	diff	count_equal(t_diff_state const &)	0x40	0	behind find_match		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	kingdom_overview_window	t_kingdom_overview_window::clear_army_list(void)	0x90	1	behind t_center_map_window::center_view		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	kingdom_overview_window	t_kingdom_overview_window::clear_town_list(void)	0x70	1	behind t_center_map_window::center_view		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	main_menu	t_main_menu::net_wrong_password(t_network_message *)	0x110	14		.98	ordinary in our source; code, order and data are the same either way; 2002 has 32 functions net_... in these classes, all ordinary
+inline?	network_address	t_network_address::release(void)	0x20	0		.55	ordinary in our source; code, order and data are the same either way
+inline?	network_application_description	t_network_application_description::initialize(bool)	0x70	3		.81	ordinary in our source; code, order and data are the same either way
+inline?	network_manager	t_network_manager::disconnect(void)	0x30	2		.55	ordinary in our source; code, order and data are the same either way
+inline?	network_peer	t_network_peer::close(void)	0x30	0		.55	ordinary in our source; code, order and data are the same either way
+inline?	new_map_dialog	t_new_map_item::get_map_type_icon(t_map_header const &) const	0x120	15	behind the constructors of the item		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	password_challenge_listener	t_password_challenge_listener::is_finished	0x60	1	any place but in front of the constructor		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	password_entry_listener	t_password_entry_listener::is_finished	0x60	1	any place but in front of the constructor		ordinary in our source since 25 December 2026, by the likeness of its class; code, order and data are the same either way
+inline?	run_combat	-::t_quick_combat_response_listener::t_quick_combat_response_listener	0x90	7		.55	ordinary in our source; code, order and data are the same either way
+order?	abstract_adventure_map	t_vector_set<t_map_point_2d>::lower_bound					editor: in front of split<t_impl>; ours: behind it. An inline function stands behind its first user, so another place is another first user
+order?	abstract_adventure_map	vector<unsigned char>::_Ucopy					editor: behind ~t_body<t_transition_info>, near the end; ours: behind _Ufill. An inline function stands behind its first user, so another place is another first user
+order?	bitmap_layer	t_abstract_bitmap<unsigned short>::get_rect					editor: in front of t_shared_array<E>::operator=(E*); ours: behind it. An inline function stands behind its first user, so another place is another first user
+order?	map_renderer	_Tree<int, pair<int const, int> >::erase (editor 0x5df260)					editor: behind vector<t_screen_rect>(n, value); ours: behind insert. An inline function stands behind its first user, so another place is another first user
+order?	map_renderer	a member of t_map_renderer, editor 0x5dea20, 0x1e bytes					finds the t_internal_map_data of m_impl's map and calls set_num_levels(int); t_internal_map_data::set_num_levels stands behind set_obstacle_brush_layer_map there. An inline function stands behind its first user, so another place is another first user
+decided	adv_object_icon_type	get_adv_object_type_info_table				1	ordinary: as an inline function it changes the code
+decided	ai_combat_data_cache	add_creatures_for_point				1	ordinary: as an inline function it changes the order, data
+decided	artifact_cost	t_cost_visitor::t_cost_visitor				1	ordinary: as an inline function it changes the order
+decided	campaign_position_choice	t_campaign_position_choice::clear_custom_text				1	the campaign editor has it in the order of the source, in front of read; an inline one would stand behind its first user
+decided	caravan_memory_cache	t_caravan_memory_cache::t_caravan_memory_cache				1	ordinary: as an inline function it changes the order
+decided	chat_window	t_hidden_button::t_hidden_button				1	ordinary: as an inline function it changes the order, data
+decided	cloud_animation	t_boulder_animation::t_boulder_animation				1	ordinary: as an inline function it changes the order
+decided	combat_actor_model_cache	t_named_caches::t_named_caches				1	ordinary: as an inline function it changes the data
+decided	combat_window	t_combat_window::net_retreat				1	ordinary: as an inline function it changes the code
+decided	combat_window	t_normal_battlefield_creator::t_normal_battlefield_creator				1	ordinary: as an inline function it changes the order, data
+decided	combat_window	t_remote_battlefield_creator::t_remote_battlefield_creator				1	ordinary: as an inline function it changes the data
+decided	map_renderer	map_renderer_details::t_internal_map_data::set_obstacle_brush_layer_map				1	ordinary: as an inline function it changes the data
+decided	network_combat	t_combat_context_remote::t_combat_context_remote				1	ordinary: as an inline function it changes the order
+decided	network_combat	t_creature_array_wrapper_with_grail_data::t_creature_array_wrapper_with_grail_data				1	ordinary: as an inline function it changes the order, data
+decided	script_artifact_action	t_artifact_execution_context::t_artifact_execution_context				1	inline: as an ordinary function it changes the code, order
+decided	script_artifact_action	t_script_artifact_action::get_artifacts				1	inline: as an ordinary function it changes the code
+decided	script_branch_action	t_branch_execution_context::t_branch_execution_context				1	inline: as an ordinary function it changes the order
+decided	script_creature_action	t_add_creature_action_context::t_add_creature_action_context				1	inline: as an ordinary function it changes the order
+decided	script_creature_action	t_remove_creature_action_context::t_remove_creature_action_context				1	inline: as an ordinary function it changes the data
+decided	scrollbar	t_scrollbar_button::t_scrollbar_button				1	inline: as an ordinary function it changes the order, data
+decided	windows_game	create_mutex				1	the imports of the program come in the order that only an own function gives

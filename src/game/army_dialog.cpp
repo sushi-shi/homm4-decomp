@@ -274,8 +274,7 @@ void t_army_dialog::validate_allied_graveyard_drag_drop(
 	validate_graveyard_drag_drop(data, is_valid);
 	if (!is_valid)
 		return;
-	if (handler != 0)
-		handler(data, is_valid);
+	handler(data, is_valid);
 }
 
 VA(0x00529800, 0x289)

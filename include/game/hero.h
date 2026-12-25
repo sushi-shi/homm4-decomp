@@ -1,9 +1,6 @@
 // A hero.
 //
 // Evidence: as for creature_stack.h.
-//
-// Evidence: this header only names the ownable events: in the debug map the unit adventure_map
-// completes bitset<7> (ownable_event.h) behind the members of adventure_map.h, which reads hero.h.
 #ifndef HERO_H
 #define HERO_H
 
@@ -17,6 +14,7 @@
 #include "creature_stack.h"
 #include "hero_class.h"
 #include "hero_scriptable_event.h"
+#include "ownable_event.h"
 #include "script_context.h"
 #include "skill.h"
 #include "town_type.h"
@@ -28,10 +26,6 @@ class t_army;
 class t_artifact_effect_visitor;
 class t_external_string;
 class t_hero_carryover_data;
-class t_ownable_built_in_event;
-class t_ownable_continuous_event;
-class t_ownable_timed_event;
-class t_ownable_triggerable_event;
 class t_single_use_object;
 class t_window;
 struct t_default_hero;

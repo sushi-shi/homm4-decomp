@@ -250,8 +250,8 @@ public:
 	void set_material_values(t_material_values const& values);
 	void set_max_level(unsigned short level)
 	{
-		m_has_max_level = true;
 		m_max_level = level;
+		m_has_max_level = true;
 	}
 	void set_name(std::string const& name)
 	{
@@ -299,6 +299,7 @@ public:
 	float ai_get_artifact_value(t_artifact_level level) const;
 	int   ai_get_discretionary_amount(int material) const;
 	t_material_array const& ai_get_discretionary_funds() const;
+	void  ai_set_discretionary_amount(int material, int amount);
 	void  ai_set_discretionary_funds(t_material_array const& funds);
 	void  ai_spend_discretionary(t_material_array const& materials);
 	void  ai_start_turn(t_adventure_map& map);

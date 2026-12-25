@@ -56,12 +56,15 @@ KINDS = {
     "address in a comment": "outside of an Evidence paragraph",
     "score in a comment": "a percentage, or what makes a function exact",
     "said to be unused": "a comment that calls something unused, without the heading Dead in retail",
+    "dead code": "a function without a claim and without that heading whose name stands nowhere else, or a heading in other words",
 }
 #: What `homm4 build --fast` shows at once: kind -> details, or all of them. These forms cost units of the inliner's budget.
 WATCHED = {scan.DEVICE: (), "bare block": (), "true or false as number": ("compared",)}
 ADDRESS = re.compile(r"\b0x00[0-9a-f]{6}\b|\b0x[4-9a][0-9a-f]{5}\b", re.I)
 SCORE = re.compile(r"\b\d+(\.\d+)?%|\b(stays?|makes?|keeps?|is|are|becomes?) (not )?exact\b|\bbyte[- ]exact\b", re.I)
 UNUSED = re.compile(r"\b(not|never|un)[ -]?(used|read)\b", re.I)
+#: The words of Heroes III, so that a search finds all of a kind.
+DEAD = re.compile(r"Dead in retail \((never (read|called|reached|used)|redundant|debug build only)\)")
 
 
 def comments(name: str, text: str, sites: dict[str, list]) -> None:
@@ -83,8 +86,40 @@ def comments(name: str, text: str, sites: dict[str, list]) -> None:
                     sites["score in a comment"].append(("in evidence" if evidence else "", name, number, line))
         at = max(at, start + 1)
     for number, line in enumerate(lines, 1):
-        if (comment := line.partition("//")[2]) and UNUSED.search(comment) and "Dead in retail" not in comment:
+        if (comment := line.partition("//")[2]) and UNUSED.search(comment) and not re.match(r"\s*(Retail bug|Evidence)\b", comment) \
+                and "Dead in retail" not in comment:
             sites["said to be unused"].append(("", name, number, line.strip()))
+        if "Dead in retail" in comment and not DEAD.search(comment):
+            sites["dead code"].append(("other words", name, number, line.strip()))
+
+
+def unclaimed(sites: dict[str, list]) -> None:
+    """Functions of a source that have no address and no heading, and that nobody names: the original had them, or we made them up.
+
+        // Dead in retail (never called):      <- a heading or a claim ends the search upwards
+        void t_x::f()                          <- the name stands here and in the declaration above it, nowhere else
+        {
+    """
+    code = {path: re.sub(r"//[^\n]*", "", text) for path, text in scan.texts().items()}
+    uses = Counter(word for text in code.values() for word in re.findall(r"\w+", text))
+    headers = Counter(word for path, text in code.items() if path.suffix == ".h" for word in re.findall(r"\w+", text))
+    virtual = {name for text in code.values() for name in re.findall(r"\bvirtual\b[^;{()]*?(\w+)\s*\(", text)}
+    for path in scan.units().values():
+        lines, shown = code[path].split("\n"), scan.texts()[path].split("\n")
+        for at in (number for number, line in enumerate(lines) if line.startswith("{")):
+            top = at
+            while top and lines[top - 1].strip() and not re.match(r"\s*(VA|DATA)\(|.*[;{}]$|#", lines[top - 1]):
+                top -= 1
+            head = re.match(r"(?!inline|static inline|template|namespace|struct|class|enum|union)[^(=]*?((\w+)::)?(\w+)\(",
+                            " ".join(lines[top:at]))
+            if head is None or re.match(r"\s*VA\(", lines[top - 1]) or head[3] in (head[2], "operator") or head[3] in virtual:
+                continue
+            first = top
+            while first and shown[first - 1].lstrip().startswith("//"):
+                first -= 1
+            above = headers[head[3]] + len(re.findall(rf"\b{head[3]}\b", "\n".join(lines[:top])))
+            if uses[head[3]] <= 1 + min(above, 1) and "Dead in retail" not in "\n".join(shown[first:at]):
+                sites["dead code"].append(("no heading", str(path.relative_to(ROOT)), top + 1, shown[top].strip()))
 
 
 def several(rows: list[tuple], what) -> list[list[tuple]]:
@@ -236,6 +271,7 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     written(sites)
     twice(records, sites)
     proven(sites)
+    unclaimed(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):
         comments(str(path.relative_to(ROOT)), scan.texts()[path], sites)
     # A local that nobody reads is counted once, also when a comment says so.
@@ -253,6 +289,10 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, int], int]:
     kept, spent = Counter(), 0
     for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
         kind = row["kind"].partition(":")[0]
+        if kind not in KINDS:
+            print(f"[debt] {REVIEWS.relative_to(ROOT)}: no kind {kind!r}: {row['file']} {row['text']}", file=sys.stderr)
+            spent += 1
+            continue
         left = [site for site in sites[kind] if not stays(row, kind, site[0], site[1], site[3])]
         if len(left) == len(sites[kind]):
             print(f"[debt] {REVIEWS.relative_to(ROOT)} has a spent row: {row['kind']} {row['file']} {row['text']}", file=sys.stderr)

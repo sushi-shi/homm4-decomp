@@ -83,7 +83,7 @@ void t_compound_object::place_segment(t_battlefield& battlefield, t_stationary_c
 	t_map_point_3d                                       offset;
 	t_screen_point                                       screen_position;
 	t_screen_point                                       base;
-	t_screen_point                                       displacement; // not used
+	t_screen_point                                       displacement; // Dead in retail (never used): the build of 2002 has it
 	double                                               scale = battlefield.get_model_scale();
 	int                                                  index;
 

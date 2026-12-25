@@ -8,6 +8,7 @@
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "adventure_sounds.h"
+#include "ai_value.h"
 #include "army.h"
 #include "army_info_window.h"
 #include "basic_dialog.h"

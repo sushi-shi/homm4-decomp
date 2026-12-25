@@ -197,10 +197,8 @@ void t_adventure_spell_effect::run_modal()
 	t_override_input input;
 
 	m_done = false;
-	do
-	{
+	while (!m_done)
 		process_message();
-	} while (!m_done);
 }
 
 VA(0x00509630, 0x14)

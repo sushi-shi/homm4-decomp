@@ -322,7 +322,7 @@ void t_battlefield_window::invalidate_object(t_abstract_combat_object& object)
 	rect = object.get_shadow_rect(0) + point;
 	invalidate(rect);
 	if (object.get_alpha() == 0 || object.get_list_position() == 0)
-		view_rect = t_screen_rect();
+		view_rect = t_screen_rect(0, 0, 0, 0);
 	else
 		compute_view_rect(rect, view_rect, m_cells.get_size());
 	update_view_rect(*m_battlefield, view_rect, &object, object.get_shadow_view_rect(), m_shadow_cells);
@@ -331,7 +331,7 @@ void t_battlefield_window::invalidate_object(t_abstract_combat_object& object)
 	rect = object.get_rect(0) + point;
 	invalidate(rect);
 	if (object.get_alpha() == 0 || object.get_list_position() == 0)
-		view_rect = t_screen_rect();
+		view_rect = t_screen_rect(0, 0, 0, 0);
 	else
 		compute_view_rect(rect, view_rect, m_cells.get_size());
 	update_view_rect(*m_battlefield, view_rect, &object, object.get_view_rect(), m_cells);

@@ -192,7 +192,7 @@ bool t_magic_university::read(std::streambuf& stream, t_qualified_adv_object_typ
 		return true;
 	}
 	if (version < 2)
-		int count = get<int>(stream); // not used
+		int count = get<int>(stream); // Dead in retail (never read)
 	for (i = 0; i < k_skill_count; i++)
 		m_skills.push_back(static_cast<t_skill_type>(get<unsigned char>(stream)));
 	return m_visited_players.read(stream);

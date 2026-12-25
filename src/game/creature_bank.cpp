@@ -497,7 +497,8 @@ int t_creature_bank::create_artifacts(int value)
 	int                  i;
 	bool                 changed;
 
-	memset(counts, 0, sizeof(counts));
+	for (i = 0; i < k_reward_artifact_type_count; i++)
+		counts[i] = 0;
 	// As many of each kind as the value allows, the dear ones first.
 	do
 	{
@@ -568,7 +569,10 @@ int t_creature_bank::create_artifacts(int value)
 		// its maximum, so nothing is given for the ones taken away.
 		for (i = k_reward_artifact_type_count - 1; i >= 0; i--)
 		{
-			if (k_reward_artifact_value[i] <= rest && traits.maximum[i] < counts[i])
+			// Chosen, not proven: a continue here or one in the first loop over the kinds.
+			if (k_reward_artifact_value[i] > rest)
+				continue;
+			if (traits.maximum[i] < counts[i])
 				break;
 		}
 		if (i < 0)

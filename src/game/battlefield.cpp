@@ -765,6 +765,7 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 {
 	t_combat_context* context = m_combat_window->get_context();
 	t_adv_map_point   location = context->get_location();
+	bool              on_bridge = location.on_bridge;
 
 	for (int i = 0; i < preset_maps.size(); i++)
 	{
@@ -773,25 +774,24 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 
 		if (m_map.get_size() != map->get_size())
 			continue;
-		for (unsigned int row = m_map.get_size(); row-- != 0;)
+		for (point.row = m_map.get_size(); point.row-- != 0;)
 		{
-			point.row = row;
-			point.column = m_map.get_row_start(row);
+			point.column = m_map.get_row_start(point.row);
 
-			int end = m_map.get_row_end(row);
+			int end = m_map.get_row_end(point.row);
 
-			if (point.column != map->get_row_start(row) || end != map->get_row_end(row))
+			if (point.column != map->get_row_start(point.row) || end != map->get_row_end(point.row))
 				continue;
 
 			t_battlefield_cell* cell = &m_map.get(point);
 			signed char const*  value = &map->get(point);
 
-			for (; point.column < end; point.column++)
+			while (point.column < end)
 			{
 				switch (*value)
 				{
 				case 0:
-					if (location.on_bridge)
+					if (on_bridge)
 					{
 						cell->set_forbidden(true);
 						cell->set_no_grid(true);
@@ -807,7 +807,7 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 					cell->set_terrain_type(k_terrain_grass, 0);
 					cell->set_forbidden(false);
 					cell->set_no_grid(false);
-					cell->set_obstacle_allowed(!location.on_bridge);
+					cell->set_obstacle_allowed(!on_bridge);
 					break;
 				case 2:
 					cell->set_terrain_type(k_terrain_grass, 0);
@@ -818,6 +818,7 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 				}
 				cell++;
 				value++;
+				point.column++;
 			}
 		}
 	}
@@ -2255,7 +2256,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 		return true;
 	m_state = k_combat_state_turn_start;
 	m_cursor_mode = creature->get_preferred_action();
-	creature->set_melee_action(0);
+	creature->set_melee_action(t_counted_ptr<t_combat_ai_melee_action>());
 	m_last_side_is_defender = creature->get_controller();
 
 	t_combat_label* label = creature->get_label();
@@ -3419,14 +3420,7 @@ void t_battlefield::begin_melee_attack(t_combat_creature& creature, t_attackable
 VA(0x0056eb20, 0x5c)
 void t_battlefield::end_strike_and_return(t_combat_creature& creature, t_direction direction)
 {
-	if (direction != creature.get_current_direction())
-	{
-		invalidate(creature);
-		creature.on_turning();
-		creature.set_current_direction(direction);
-		creature.on_turned();
-		invalidate(creature);
-	}
+	set_current_direction(creature, direction);
 	creature.set_wait_animation();
 	update_state();
 }
@@ -3540,14 +3534,13 @@ void t_battlefield::begin_melee_retaliation(bool returns)
 	t_combat_creature& target = dynamic_cast<t_combat_creature&>(*m_target);
 	int                attacks = creature->get_attacks(false) - 1;
 
-	if (target.is_awake())
-	{
-		m_target_has_struck = true;
-		target.set_retaliated(!target.has_ability(k_ability_unlimited_retaliation));
-		add_action(m_resolve_attacks_handler, false);
-		add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks), false);
-		begin_melee_attack(target, *creature, true, true);
-	}
+	if (!target.is_awake())
+		return;
+	m_target_has_struck = true;
+	target.set_retaliated(!target.has_ability(k_ability_unlimited_retaliation));
+	add_action(m_resolve_attacks_handler, false);
+	add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks), false);
+	begin_melee_attack(target, *creature, true, true);
 }
 
 VA(0x0056f390, 0x17)
@@ -4688,8 +4681,10 @@ void t_battlefield::choose_berserk_melee_action()
 		return;
 	}
 
-	int                              index = (*m_random)(count, 0, m_acting_creature->get_creature_id(), 0x19);
+	count = targets.size();
+
 	t_combat_creature_list::iterator position;
+	int                              index = (*m_random)(count, 0, m_acting_creature->get_creature_id(), 0x19);
 
 	for (position = targets.begin(); position != targets.end(); position++)
 	{
@@ -5617,12 +5612,12 @@ void t_battlefield::use_town_gate()
 
 	assert(!m_used_town_gate[defender]);
 
-	t_combat_creature_list::iterator current;
-	t_combat_creature_list::iterator next;
+	t_combat_creature_list::iterator current = m_creatures.begin();
 
-	for (current = m_creatures.begin(); current != m_creatures.end(); current = next)
+	while (current != m_creatures.end())
 	{
-		next = current;
+		t_combat_creature_list::iterator next = current;
+
 		++next;
 
 		t_combat_creature const* creature = *current;
@@ -5636,6 +5631,7 @@ void t_battlefield::use_town_gate()
 			target->set_spell(k_spell_town_gate, message, 0, k_spell_source_cast);
 			target->remove_from_map();
 		}
+		current = next;
 	}
 	m_used_town_gate[defender] = true;
 	update_state();

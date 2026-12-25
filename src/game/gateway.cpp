@@ -32,6 +32,7 @@ t_gateway::t_gateway(std::string const& model_name)
 {
 }
 
+// Evidence: every call agrees with 2002, but the budget at the last destructors is 20 tuples too large, as in t_adv_ferry.
 VA(0x00722270, 0x9e6)
 void t_gateway::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                  t_adventure_frame* frame)
@@ -71,7 +72,7 @@ void t_gateway::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 	get_dialog_sound(k_dialog_sound_portal)->play(get_sound_volume(), false, false);
 	if (choices.empty())
 	{
-		ok_dialog(get_text("denied"), true, get_text("name"), false);
+		ok_dialog(get_text("denied"), true, get_text("name"));
 		play_music(music);
 		return;
 	}

@@ -2653,12 +2653,10 @@ VA(0x004d7950, 0x7a)
 bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point const& to, t_direction direction) const
 {
 	if (direction & 1)
-	{
 		return is_blocked(from, clockwise(direction, 1))
 		       || is_blocked(from, counter_clockwise(direction, 1))
 		       || is_blocked(to, clockwise(direction, 3))
 		       || is_blocked(to, counter_clockwise(direction, 3));
-	}
 	return false;
 }
 
@@ -2707,12 +2705,10 @@ bool t_adventure_map::is_ramp_open(t_adv_map_point const& point, t_direction dir
 	if (point.on_bridge == new_tile.has_ramp())
 		return false;
 	if (direction & 1)
-	{
 		return is_ramp_open(point, clockwise(direction, 1))
 		       || is_ramp_open(point, counter_clockwise(direction, 1))
 		       || is_ramp_open(new_point, clockwise(direction, 3))
 		       || is_ramp_open(new_point, counter_clockwise(direction, 3));
-	}
 	if (direction == k_direction_northeast || direction == k_direction_northwest)
 		return m_tiles.get(point).is_ramp_open(direction == k_direction_northeast);
 	return m_tiles.get(new_point).is_ramp_open(direction == k_direction_southwest);
@@ -2752,7 +2748,7 @@ static void clear_danger(t_adventure_map& map)
 }
 
 // Marks the cells from which the army can attack in its next turn.
-// Evidence: in the build of 2002 the first tile stood in a variable, as the others do; Complete leaves the caller more room.
+// Evidence: in 2002 one pointer to a tile serves both places; Complete leaves the caller more room.
 static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_path_finder& finder)
 {
 	int                        movement = army.get_max_movement();
@@ -3730,7 +3726,7 @@ void t_adventure_map::add_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry)
 {
 	t_ferry_group_map::value_type value(ferry, 0);
 
-	std::pair<t_ferry_group_map::iterator, bool> result = m_ferry_group_numbers.insert(value);
+	std::pair<t_ferry_group_map::iterator, bool> result(m_ferry_group_numbers.insert(value));
 
 	assert(result.second);
 	m_ferry_groups.clear();

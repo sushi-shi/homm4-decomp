@@ -8,9 +8,11 @@
     zlib's objects ------------------------> zlib.lib ---+
     vendor-imports.tsv, stand-ins.tsv -----> *.lib ------+--LINK 6.00--> build/link/heroes4.exe, heroes4.map
     src/game/heroes4.rc --RC.EXE---------> heroes4.res --+               build/link/unresolved.tsv
-    the libraries of Visual C++ -------------------------+
+    src/game/gamespy_*.c --CL.EXE--------> *.obj --------+
+    the libraries of Visual C++ and of DirectX 8.0 ------+
 
-It takes the objects of the last build and compiles nothing. It says how many are older than their sources.
+It takes the objects of the last build and says how many are older than their sources. The resource script and three small C files
+are no units, since they have no functions to compare: it compiles them here.
 
 The order of the libraries follows from the executable. LINK loads what is missing from one library after another, and what
 it loads goes to the end of .text, of the import descriptors and of the Rich header:
@@ -26,14 +28,15 @@ LIBCMT stands before LIBCPMT. A C++ object that includes a header of the standar
 LIBCMT and OLDNAMES. The Rich header says that a C object was loaded before all C++ objects. We do not have it, so the options name
 its two libraries.
 
-What the original had and we do not: nine objects of the game's C compiler. LINK dropped all their functions, since nobody calls
-them, and kept their data behind that of windows_game, the last C++ object (docs/matching/README.md lists it).
+The original had nine objects of the game's C compiler. LINK dropped all their functions, since nobody calls them, and kept their
+data behind that of windows_game, the last C++ object. Three of them hold what stands in .data: the GameSpy library, whose data we
+have written from the program's bytes. Six are missing, and with them 2,840 bytes of .bss (config/retail/gaps.tsv).
 
 What they imported counts, too. LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those included that it drops later.
-The order of the original's import tables comes out for few sets of dropped imports, and one of them has the Rich header's sum, if
-one import of DirectX is in the old form: 13 of WSOCK32, 3 of KERNEL32 behind CreateProcessA, one each of USER32, ole32 and mss32,
-and 7 that the libraries need. LIBCMT's strncpy, tolower, strchr and clock stand right in front of the entry point: these
-objects were the first to name them, as the last on the line. clock brings GetSystemTimeAsFileTime into the import table.
+The order of the original's import tables comes out for few sets of dropped imports, and one of them has the Rich header's sum:
+13 of WSOCK32, 3 of KERNEL32 behind CreateProcessA, one each of USER32, ole32 and mss32, and 7 that the libraries need. LIBCMT's
+strncpy, tolower, strchr and clock stand right in front of the entry point: these objects were the first to name them, as the last on
+the line. clock brings GetSystemTimeAsFileTime into the import table.
 
     cause of an unresolved symbol
     wrong name     we have the function or variable with another type or as a static, and the map of 2002 does not know this name
@@ -60,6 +63,8 @@ FOLDER = ROOT / "build/link"
 IMAGE = FOLDER / "heroes4.exe"
 UNRESOLVED = FOLDER / "unresolved.tsv"
 SCRIPT = ROOT / "src/game/heroes4.rc"
+#: Files of GameSpy's library in C, in the order of their data. LINK kept nothing else of them.
+DATA_ONLY = ("gamespy_query", "gamespy_md5", "gamespy_platform")
 #: Seconds. LINK needs three minutes alone, and the machine is shared.
 LIMIT = 1800
 OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86",
@@ -140,6 +145,14 @@ def compile_script() -> Path:
     return out
 
 
+def compile_data(name: str) -> str:
+    """The object of a C file that has only data, with the flags of the game."""
+    out = FOLDER / f"{name}.obj"
+    wine.gather()
+    wine.tool("cl.exe", ["/c", "/O2", "/MT", "/DNDEBUG", f"/Fo{out.name}", wine.drive(ROOT / f"src/game/{name}.c")], out)
+    return out.name
+
+
 def run(force: bool) -> tuple[int, str]:
     """Write the libraries and the command, and start LINK: its exit code and what it said."""
     order = [unit for unit in tables.link_order() if unit.unit in sources()]
@@ -148,14 +161,15 @@ def run(force: bool) -> tuple[int, str]:
                                        for unit in order if unit.lib == "zlib"])
     own = vendor.libraries(FOLDER)
     print("[link] cut out of the original: " + ", ".join(f"{name} {size:,} bytes" for name, size in own.items() if size))
-    tree, made = toolchain(SPEC["toolchain"]["default"]), {"zlib", *own}
-    libraries = [f"{name}.lib" if name in made else find_ci(tree / "lib", f"{name}.lib").name for name in LIBRARIES]
+    tree = toolchain(SPEC["toolchain"]["default"])
+    libraries = vendor.command(LIBRARIES, {"zlib", *own})
     lines = [*OPTIONS, *(["/FORCE:UNRESOLVED"] if force else []), f"/OUT:{IMAGE.name}", f"/MAP:{IMAGE.stem}.map",
-             *(f"..\\objdiff\\base\\{unit.unit}.obj" for unit in order if unit.lib != "zlib"), compile_script().name, *libraries]
+             *(f"..\\objdiff\\base\\{unit.unit}.obj" for unit in order if unit.lib != "zlib"), *map(compile_data, DATA_ONLY),
+             compile_script().name, *libraries]
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
     IMAGE.unlink(missing_ok=True)
     return wine.run([str(find_ci(tree / "bin", "link.exe")), "@heroes4.rsp"], cwd=FOLDER, outputs=[IMAGE],
-                    clock=Pe(VIEW).stamp, limit=LIMIT, native=True, LIB=wine.windows(tree / "lib"))
+                    clock=Pe(VIEW).stamp, limit=LIMIT, native=True, LIB=vendor.folders())
 
 
 def main(argv: list[str] | None = None) -> int:

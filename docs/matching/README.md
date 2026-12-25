@@ -348,7 +348,8 @@ the names. A namespace has a table of its own with 256 places.
 
 `windows_game` is the last C++ object, and zlib the first library. The data between them belongs to nine objects of the C compiler
 of Visual C++ 6 with a service pack (build 8966). LINK dropped all their functions, since nobody calls them, but data that is no
-COMDAT stays when its object was loaded. So we have no code to match here, and our image lacks these bytes:
+COMDAT stays when its object was loaded. So we have no code to match here. The initialized data is written from the program's bytes, in
+`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. The `.bss` is a gap in our image:
 
 | address | bytes | what it is |
 |:---|---:|:---|
@@ -362,7 +363,7 @@ COMDAT stays when its object was loaded. So we have no code to match here, and o
 | `0x00ad2559` | up to 2,879 | `.bss` up to `0x00ad3098`, where the next library begins |
 
 The words, the server and the default structure with a pointer to it are those of GameSpy's Query & Reporting, a library that games
-of that time got as C source. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What the nine
+of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What the nine
 objects needed of Windows and of the runtime still shows in the import tables and in the order of LIBCMT's objects
 (`scripts/homm4/build/link.py`).
 
@@ -592,6 +593,10 @@ of a template, first ask where its members are defined.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In
   `adventure_frame` `function_2_handler` in front of `function_3_handler` showed that the helpers of the skill cheat are defined
   above `learn_skill_cheat`, although their code stands behind it.
+- **The debug build says more about the order than Complete**, because it keeps the functions that Complete expands everywhere:
+  `homm4 debug-map --cause order UNIT` shows which of them stand at another place in ours, and behind which function. In
+  `transition_calculator` it was the inline `get_type` of three classes that told where the others are defined. Where the two builds
+  disagree, Complete is right.
 - **A registration** (`_$E...`) stands where its object is defined: mostly behind the last function of its class, not at the
   end of the unit.
 

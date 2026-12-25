@@ -53,7 +53,6 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 - **`NULL` for null pointers.** The asserts of the debug build compare with 0, and none has `NULL`:
   [null-constants.md](null-constants.md).
 - **`g_` and `s_` in front of variables.** The debug map proves 116 of the 122 names without a prefix.
-- **A list of accepted tricks.** We accept none: a function that is exact only with one counts as not solved.
 - **Line numbers of another build.** The debug map has none, and the Mac program has no symbols.
 - **The commands for several branches** (`ripple`, `land`, `clean`). There is one branch.
 

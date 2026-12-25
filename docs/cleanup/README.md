@@ -2,8 +2,8 @@
 
 A function that is exact can still be written as nobody at New World Computing would have written it. The cleanup removes
 what a reconstruction leaves behind, without giving up what is proven. It follows
-[homm3-decomp](https://github.com/sushi-shi/homm3-decomp/blob/decomp-complete-4.0/docs/cleanup/README.md), with one
-difference: here no lever is accepted for a match.
+[homm3-decomp](https://github.com/sushi-shi/homm3-decomp/blob/decomp-complete-4.0/docs/cleanup/README.md). As there,
+a lever is accepted only for a function that it makes exact, and it is flagged: [levers.md](levers.md).
 
 What applies here of its rules, and how far we are, stands in [the comparison](audit.md).
 

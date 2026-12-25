@@ -93,6 +93,7 @@ namespace
 	public:
 		t_simple_hidden_button(t_screen_rect rect, t_window* parent);
 
+		virtual bool is_contained(t_screen_point point) const;
 		virtual void left_button_down(t_mouse_event const& event);
 		virtual void left_button_up(t_mouse_event const& event);
 		virtual void left_double_click(t_mouse_event const& event);
@@ -163,6 +164,15 @@ namespace
 		init(rect);
 		m_is_pressed = false;
 		m_value = 0;
+	}
+
+	// Evidence: the table of virtual functions has t_bitmap_raw_window::is_contained here and not that of t_window. The class does not
+	// derive from it, so LINK folded two equal functions.
+	bool t_simple_hidden_button::is_contained(t_screen_point point) const
+	{
+		if (!is_point_in_rect(point, get_client_rect()))
+			return false;
+		return true;
 	}
 
 	VA(0x006cf5e0, 0x1f)

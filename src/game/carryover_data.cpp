@@ -550,12 +550,13 @@ std::vector<t_carryover_artifact> t_carryover_data::retrieve_artifacts(t_artifac
 	{
 		if (artifacts[type])
 		{
+			std::vector<t_carryover_artifact>&          list = m_artifacts[type];
 			std::vector<t_carryover_artifact>::iterator i;
-			std::vector<t_carryover_artifact>::iterator end = m_artifacts[type].end();
+			std::vector<t_carryover_artifact>::iterator end = list.end();
 
-			for (i = m_artifacts[type].begin(); i != end; i++)
+			for (i = list.begin(); i != end; i++)
 				result.push_back(*i);
-			std::vector<t_carryover_artifact>().swap(m_artifacts[type]);
+			std::vector<t_carryover_artifact>().swap(list);
 		}
 	}
 	return result;

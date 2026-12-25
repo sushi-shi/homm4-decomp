@@ -147,7 +147,13 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	}
 
 	t_screen_rect  portrait_rect = rings->find("portrait")->get_rect();
-	t_screen_point origin(layers[1][0]->get_width() / 2, 0);
+	t_screen_point portrait_point = portrait_rect.top_left(); // never read
+	t_screen_point origin;
+
+	origin.x = 0;
+	origin.y = 0;
+	layer = layers[1][0];
+	origin.x += layer->get_width() / 2;
 
 	for (i = 0; i < k_ring_count; i++)
 	{
@@ -606,7 +612,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 			if (hero == 0)
 				continue;
 			m_heroes.push_back(hero);
-			m_hero_armies.push_back(&army->get_creatures());
+			m_hero_armies.push_back(army);
 
 			t_level_map_point_2d position = army->get_position();
 
@@ -674,7 +680,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 			m_heroes.push_back(hero);
 			m_hero_armies.push_back(&creatures);
 
-			t_level_map_point_2d position(-1, -1, 0);
+			t_level_map_point_2d position = t_level_map_point_2d(-1, -1, 0);
 
 			if ((*caravan)->has_arrived())
 				position = (*caravan)->get_destination()->get_position();

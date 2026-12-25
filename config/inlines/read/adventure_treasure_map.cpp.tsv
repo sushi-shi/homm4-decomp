@@ -7,4 +7,4 @@ t_adventure_treasure_map::on_close()	9df0bfedc407	names1	read beside 2002, nothi
 t_adventure_treasure_map::on_rects_dirtied(const std::vector<t_screen_rect> &)	d4b726eda098	names1	read beside 2002, nothing lost
 t_adventure_treasure_map::on_view_moved(int, const t_screen_point &, const t_screen_point &)	b4f911769096	names1	read beside 2002, nothing lost
 t_adventure_treasure_map::paint(t_paint_surface &)	8e01443d831a	names1	read beside 2002, nothing lost
-t_adventure_treasure_map::t_adventure_treasure_map(const t_screen_rect &, t_adventure_frame *, t_window *, t_level_map_point_2d)	7f0debaf0c5c	names1	read beside 2002, nothing lost
+t_adventure_treasure_map::t_adventure_treasure_map(const t_screen_rect &, t_adventure_frame *, t_window *, t_level_map_point_2d)	7f0debaf0c5c	h4-townwin	t_adv_map_point position = t_adv_map_point(...); exact with SP5 and RTM

@@ -294,29 +294,29 @@ void t_clip_list::merge_rectangles()
 		first = *position++;
 		while (position != m_rects.end())
 		{
-			if (first.left == (*position).left && first.right == (*position).right)
+			if (first.left == position->left && first.right == position->right)
 			{
-				if (first.bottom == (*position).top)
+				if (first.bottom == position->top)
 				{
-					(*begin()).bottom = (*position).bottom;
+					begin()->bottom = position->bottom;
 					break;
 				}
-				if (first.top == (*position).bottom)
+				if (first.top == position->bottom)
 				{
-					(*begin()).top = (*position).top;
+					begin()->top = position->top;
 					break;
 				}
 			}
-			if (first.top == (*position).top && first.bottom == (*position).bottom)
+			if (first.top == position->top && first.bottom == position->bottom)
 			{
-				if (first.right == (*position).left)
+				if (first.right == position->left)
 				{
-					(*begin()).right = (*position).right;
+					begin()->right = position->right;
 					break;
 				}
-				if (first.left == (*position).right)
+				if (first.left == position->right)
 				{
-					(*begin()).left = (*position).left;
+					begin()->left = position->left;
 					break;
 				}
 			}

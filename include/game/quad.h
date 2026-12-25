@@ -15,6 +15,7 @@ public:
 		: left(new_left), top(new_top), right(new_right), bottom(new_bottom)
 	{
 	}
+	// This compiler takes the template only in front of the copy constructor.
 	template <class t_other>
 	t_quad(t_quad<t_other> const& other)
 		: left(other.left), top(other.top), right(other.right), bottom(other.bottom)

@@ -359,14 +359,14 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	read(stream, signature, sizeof(signature));
 	if (memcmp(signature, k_signature, sizeof(signature)) != 0)
 		return false;
-	header.version = get<int>(stream);
+	header.version = get<long>(stream);
 	if (header.version < k_oldest_version || header.version > k_current_version)
 		return false;
 	if (header.version >= 57)
-		header.expansion = get<int>(stream);
+		header.expansion = get<long>(stream);
 	else
 		header.expansion = 0;
-	header.id = get<int>(stream);
+	header.id = get<long>(stream);
 	if (header.version >= 30)
 	{
 		if (!header.campaign.read(stream))
@@ -391,7 +391,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	header.size = get<unsigned short>(stream);
 	header.level_count = get<unsigned char>(stream);
 	header.terrain_random_seed = get<int>(stream);
-	header.map_difficulty = get<unsigned char>(stream);
+	header.map_difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
 	if (!read_string16(stream, header.description))
 		return false;
 	if (header.version < 22)
@@ -411,7 +411,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		header.turn_duration = 0;
 	}
 	else
-		header.turn_duration = get<int>(stream);
+		header.turn_duration = get<long>(stream);
 	if (header.version < 33)
 		header.guards_can_move = true;
 	else
@@ -475,7 +475,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 
 	write(stream, k_signature, sizeof(k_signature));
 	put(stream, k_current_version);
-	put<int>(stream, header.expansion);
+	put<long>(stream, header.expansion);
 	put(stream, header.id);
 	if (!header.campaign.write(stream))
 		return false;
@@ -488,7 +488,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	put<unsigned char>(stream, header.map_difficulty);
 	write_string16(stream, header.description);
 	put<unsigned char>(stream, header.difficulty);
-	put<int>(stream, header.turn_duration);
+	put<long>(stream, header.turn_duration);
 	put<char>(stream, header.guards_can_move);
 	put(stream, header.is_network_game);
 	put<int>(stream, k_max_players);

@@ -280,54 +280,57 @@ void t_network_setup::t_player_panel::create_windows(t_network_setup* setup, t_s
 
 	m_window = new t_window(rect, k_invisible, setup);
 
-	t_screen_point color_position(layout.color.top_left() - layout.panel.top_left());
+	// Evidence: one variable for all eight places. The Mac version keeps them in one place of its frame, where every other
+	// object has its own; the code of the Chinese edition needs it too.
+	t_screen_point offset = layout.color.top_left() - layout.panel.top_left();
 
-	m_color_window = new t_bitmap_group_window(k_flags.get(), color_position, 0, m_window);
+	m_color_window = new t_bitmap_group_window(k_flags.get(), offset, 0, m_window);
 	set_help(m_color_window, help, "player_color");
-	m_alignment_window = new t_bitmap_group_window(k_flags.get(), color_position, 0, m_window);
+	m_alignment_window = new t_bitmap_group_window(k_flags.get(), offset, 0, m_window);
 	set_help(m_alignment_window, help, "player_color");
 
-	t_screen_point team_position(layout.team.top_left() - layout.panel.top_left());
+	offset = layout.team.top_left() - layout.panel.top_left();
 
-	m_team_color_window = new t_bitmap_group_window(k_flags.get(), team_position, 0, m_window);
+	m_team_color_window = new t_bitmap_group_window(k_flags.get(), offset, 0, m_window);
 	set_help(m_team_color_window, help, "team");
-	m_team_window = new t_bitmap_group_window(k_flags.get(), team_position, 0, m_window);
+	m_team_window = new t_bitmap_group_window(k_flags.get(), offset, 0, m_window);
 	set_help(m_team_window, help, "team");
 
-	t_screen_point background_position(layout.name_background.top_left() - layout.panel.top_left());
+	offset = layout.name_background.top_left() - layout.panel.top_left();
 
 	m_name_background
-	    = new t_bitmap_layer_window(setup->get_bitmaps()->find("Player_Background"), background_position, m_window, false);
+	    = new t_bitmap_layer_window(setup->get_bitmaps()->find("Player_Background"), offset, m_window, false);
 	set_help(m_name_background, help, "player_name");
 
-	t_screen_point name_position(layout.name.top_left() - layout.panel.top_left());
-	t_screen_rect  name_rect;
+	offset = layout.name.top_left() - layout.panel.top_left();
+
+	t_screen_rect name_rect;
 
 	name_rect.bottom = layout.name.height();
 	name_rect.right = layout.name.width();
-	name_rect += name_position;
+	name_rect += offset;
 	m_name_window = new t_text_edit_window(get_font(layout.name.height() / 2), name_rect, m_window, "", k_normal_color);
 	set_help(m_name_window, help, "player_name");
 	m_name_window->enable(false);
 
-	t_screen_point human_position(layout.human_button.top_left() - layout.panel.top_left());
+	offset = layout.human_button.top_left() - layout.panel.top_left();
 
-	m_human_button = new t_toggle_button(g_checkbox.get(), human_position, m_window, false, "");
+	m_human_button = new t_toggle_button(g_checkbox.get(), offset, m_window, false, "");
 	set_help(m_human_button, help, "human");
 
-	t_screen_point ready_position(layout.ready_button.top_left() - layout.panel.top_left());
+	offset = layout.ready_button.top_left() - layout.panel.top_left();
 
-	m_ready_button = new t_toggle_button(g_checkbox.get(), ready_position, m_window, false, "");
+	m_ready_button = new t_toggle_button(g_checkbox.get(), offset, m_window, false, "");
 	set_help(m_ready_button, help, "ready");
 
-	t_screen_point up_position(layout.arrows.top_left() - layout.panel.top_left());
+	offset = layout.arrows.top_left() - layout.panel.top_left();
 
-	m_alignment_up_button = create_button(k_arrows.get(), "alignment_up", m_window, -up_position);
+	m_alignment_up_button = create_button(k_arrows.get(), "alignment_up", m_window, -offset);
 	set_help(m_alignment_up_button, help, "alignment");
 
-	t_screen_point down_position(layout.arrows.top_left() - layout.panel.top_left());
+	offset = layout.arrows.top_left() - layout.panel.top_left();
 
-	m_alignment_down_button = create_button(k_arrows.get(), "alignment_down", m_window, -down_position);
+	m_alignment_down_button = create_button(k_arrows.get(), "alignment_down", m_window, -offset);
 	set_help(m_alignment_down_button, help, "alignment");
 	m_alignment_up_button->set_visible(false);
 	m_alignment_down_button->set_visible(false);

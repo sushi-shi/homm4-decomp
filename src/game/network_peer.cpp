@@ -153,11 +153,14 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 		if (g_network_log_enabled)
 		{
 			g_network_send_log << format_string("Sending unfragmented message *%d*: (%d) - %d\n", get_time() / 100, player_id,
-			                                    description.dwBufferSize).c_str();
+			                                    description.dwBufferSize);
 			g_network_send_log.flush();
 		}
-		if (FAILED(m_peer->SendTo(player_id, &description, 1, 0, 0, &operation,
-		                          DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK | DPNSEND_PRIORITY_HIGH)))
+
+		HRESULT result = m_peer->SendTo(player_id, &description, 1, 0, 0, &operation,
+		                                DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK | DPNSEND_PRIORITY_HIGH);
+
+		if (FAILED(result))
 		{
 			ok_dialog("Debug : Transmission Error");
 			return false;
@@ -176,18 +179,18 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 	if (g_network_log_enabled)
 	{
 		g_network_send_log << format_string("Sending fragmented message *%d*: [Target:%d] [Payloads:%d] [Size:%d]\n",
-		                                    get_time() / 100, player_id, piece_count, compressed_size).c_str();
+		                                    get_time() / 100, player_id, piece_count, compressed_size);
 		g_network_send_log.flush();
 	}
 	for (int i = 0; i < piece_count; i++)
 	{
 		t_memory_buffer piece;
 
-		put(piece, true);
+		piece << true;
 		if (i == 0)
 		{
-			put(piece, compressed_size);
-			put(piece, size);
+			piece << compressed_size;
+			piece << size;
 		}
 
 		int count = max_payload;
@@ -213,7 +216,7 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 			if (g_network_log_enabled)
 			{
 				g_network_send_log << format_string("Transmission Error *%d*: [Target:%d] [Payloads:%d] [Size:%d]\n",
-				                                    get_time() / 100, player_id, piece_count, compressed_size).c_str();
+				                                    get_time() / 100, player_id, piece_count, compressed_size);
 				g_network_send_log.flush();
 			}
 			ok_dialog("Debug : Transmission Error");

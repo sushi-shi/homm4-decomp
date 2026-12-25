@@ -77,12 +77,14 @@ public:
 	void create_building(t_town_building building);
 	void create_spells(std::bitset<k_spell_count> const& required_spells, std::bitset<k_spell_count> const& allowed_spells,
 	                   t_adventure_map& map);
+	void display_growth_breakdown_window(t_creature_type type, t_window* window);
 	void display_growth_breakdown_window(t_town_building building, t_window* window);
 	bool find_new_ship_position(t_adv_map_point& result, bool ignore_objects) const;
 	void free_prisoners();
 	t_army_array*         get_adjacent_armies();
 	t_ai_town_data_cache* get_ai_town_data_cache() const;
 	int                   get_gold_production() const;
+	int                   get_growth(t_creature_type creature) const; // 0 while its dwelling is not built
 	int                   get_growth(t_town_building building) const;
 	int                   get_last_treasury_bonus() const
 	{
@@ -128,10 +130,6 @@ public:
 	std::vector<t_guild_spell> const& get_spells() const // of the mage guild
 	{
 		return m_spells;
-	}
-	t_town_type get_town_type() const
-	{
-		return m_type;
 	}
 	bool has_built() const; // on this day
 	void init();

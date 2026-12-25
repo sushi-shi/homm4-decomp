@@ -268,7 +268,7 @@ void t_combat_ai::generate_ranged()
 		}
 		for (best_iter = best_set.begin(); best_iter != best_set.end(); best_iter++)
 		{
-			t_counted_ptr<t_abstract_combat_ai_action> action = new t_combat_ai_ranged_area_action(battlefield, *best_iter);
+			t_counted_ptr<t_abstract_combat_ai_action> action(new t_combat_ai_ranged_area_action(battlefield, *best_iter));
 
 			consider_action(action);
 		}
@@ -295,7 +295,7 @@ void t_combat_ai::generate_ranged()
 		if (range_factor == 0)
 			continue;
 
-		t_counted_ptr<t_abstract_combat_ai_action> action = new t_combat_ai_ranged_single_action(battlefield, target, range_factor);
+		t_counted_ptr<t_abstract_combat_ai_action> action(new t_combat_ai_ranged_single_action(battlefield, target, range_factor));
 
 		consider_action(action);
 	}

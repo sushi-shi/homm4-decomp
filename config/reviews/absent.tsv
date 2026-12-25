@@ -286,5 +286,4 @@ strip_resource_name	?get_folder_name@@YA?AV?$basic_string@DU?$char_traits@D@std@
 town	??0t_town@@QAE@XZ	not determinable		t_abstract_town("castle-towns.order fort") by the texts of the Mac program, init(), then two calls (0x1df, 0x1f6) that can be several things.
 windows_game	?handle_network_event@@YAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 windows_game	?post_network_event@@YA_NPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
-windows_game	?set_hardware_cursor_visible@@YAX_N@Z	not determinable		Size and calls do not settle the body.
 windows_game	?shut_down@@YAXXZ	reworked	game_application.cpp:173	t_game_application::exit and its class do it in Complete.

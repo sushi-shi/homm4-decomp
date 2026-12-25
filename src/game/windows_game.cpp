@@ -126,6 +126,51 @@ static char g_unicode_version_name[] = "\\StringFileInfo\\040904B0\\ProductVersi
 DATA(0x00a8779c)
 static char g_ansi_version_name[] = "\\StringFileInfo\\040904e4\\ProductVersion";
 
+DATA(0x00a877c8)
+static t_key_code_pair k_key_codes[] = {
+	{ VK_BACK, k_key_backspace },
+	{ VK_TAB, k_key_tab },
+	{ VK_RETURN, k_key_enter },
+	{ VK_ESCAPE, k_key_escape },
+	{ VK_PRIOR, k_key_page_up },
+	{ VK_NEXT, k_key_page_down },
+	{ VK_END, k_key_end },
+	{ VK_HOME, k_key_home },
+	{ VK_LEFT, k_key_left },
+	{ VK_UP, k_key_up },
+	{ VK_RIGHT, k_key_right },
+	{ VK_DOWN, k_key_down },
+	{ VK_INSERT, k_key_insert },
+	{ VK_DELETE, k_key_delete },
+	{ VK_NUMPAD0, k_keypad_0 },
+	{ VK_NUMPAD1, k_keypad_1 },
+	{ VK_NUMPAD2, k_keypad_2 },
+	{ VK_NUMPAD3, k_keypad_3 },
+	{ VK_NUMPAD4, k_keypad_4 },
+	{ VK_NUMPAD5, k_keypad_5 },
+	{ VK_NUMPAD6, k_keypad_6 },
+	{ VK_NUMPAD7, k_keypad_7 },
+	{ VK_NUMPAD8, k_keypad_8 },
+	{ VK_NUMPAD9, k_keypad_9 },
+	{ VK_MULTIPLY, k_keypad_multiply },
+	{ VK_ADD, k_keypad_add },
+	{ VK_SUBTRACT, k_keypad_subtract },
+	{ VK_DECIMAL, k_keypad_decimal },
+	{ VK_DIVIDE, k_keypad_divide },
+	{ VK_F1, k_key_f1 },
+	{ VK_F2, k_key_f2 },
+	{ VK_F3, k_key_f3 },
+	{ VK_F4, k_key_f4 },
+	{ VK_F5, k_key_f5 },
+	{ VK_F6, k_key_f6 },
+	{ VK_F7, k_key_f7 },
+	{ VK_F8, k_key_f8 },
+	{ VK_F9, k_key_f9 },
+	{ VK_F10, k_key_f10 },
+	{ VK_F11, k_key_f11 },
+	{ VK_F12, k_key_f12 }
+};
+
 DATA(0x00ad24f8)
 static HANDLE g_mutex; // exists while the game runs, so that it cannot be started twice
 
@@ -443,6 +488,21 @@ void enable_menu_item(int id, bool enabled)
 		EnableMenuItem(menu, id, MF_ENABLED);
 	else
 		EnableMenuItem(menu, id, MF_GRAYED);
+}
+
+// Dead in retail (never called): the game draws its cursors itself.
+//
+// Evidence: length and calls are those of the debug build, and Complete has the variable, a 1 that
+// nothing reads, at this place among those of the file.
+void set_hardware_cursor_visible(bool visible)
+{
+	DATA(0x00a87910)
+	static bool is_visible = true;
+
+	if (visible == is_visible)
+		return;
+	ShowCursor(visible);
+	is_visible = visible;
 }
 
 VA(0x008d1270, 0x46)
@@ -785,57 +845,6 @@ static void handle_size(int type, int width, int height)
 	ClientToScreen(g_main_window, &origin);
 	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + width, origin.y + height));
 }
-
-DATA(0x00a877c8)
-static t_key_code_pair k_key_codes[] = {
-	{ VK_BACK, k_key_backspace },
-	{ VK_TAB, k_key_tab },
-	{ VK_RETURN, k_key_enter },
-	{ VK_ESCAPE, k_key_escape },
-	{ VK_PRIOR, k_key_page_up },
-	{ VK_NEXT, k_key_page_down },
-	{ VK_END, k_key_end },
-	{ VK_HOME, k_key_home },
-	{ VK_LEFT, k_key_left },
-	{ VK_UP, k_key_up },
-	{ VK_RIGHT, k_key_right },
-	{ VK_DOWN, k_key_down },
-	{ VK_INSERT, k_key_insert },
-	{ VK_DELETE, k_key_delete },
-	{ VK_NUMPAD0, k_keypad_0 },
-	{ VK_NUMPAD1, k_keypad_1 },
-	{ VK_NUMPAD2, k_keypad_2 },
-	{ VK_NUMPAD3, k_keypad_3 },
-	{ VK_NUMPAD4, k_keypad_4 },
-	{ VK_NUMPAD5, k_keypad_5 },
-	{ VK_NUMPAD6, k_keypad_6 },
-	{ VK_NUMPAD7, k_keypad_7 },
-	{ VK_NUMPAD8, k_keypad_8 },
-	{ VK_NUMPAD9, k_keypad_9 },
-	{ VK_MULTIPLY, k_keypad_multiply },
-	{ VK_ADD, k_keypad_add },
-	{ VK_SUBTRACT, k_keypad_subtract },
-	{ VK_DECIMAL, k_keypad_decimal },
-	{ VK_DIVIDE, k_keypad_divide },
-	{ VK_F1, k_key_f1 },
-	{ VK_F2, k_key_f2 },
-	{ VK_F3, k_key_f3 },
-	{ VK_F4, k_key_f4 },
-	{ VK_F5, k_key_f5 },
-	{ VK_F6, k_key_f6 },
-	{ VK_F7, k_key_f7 },
-	{ VK_F8, k_key_f8 },
-	{ VK_F9, k_key_f9 },
-	{ VK_F10, k_key_f10 },
-	{ VK_F11, k_key_f11 },
-	{ VK_F12, k_key_f12 }
-};
-
-// Dead in retail (never read): what it is for is not known, nor its type.
-//
-// Evidence: a 1 stands behind the table, among the variables of the file. The name is ours.
-DATA(0x00a87910)
-static int g_unread_value = 1;
 
 int const k_windows_key_count = 256;
 

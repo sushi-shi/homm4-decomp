@@ -29,8 +29,8 @@ public:
 	~t_sorted_clip_list();
 
 	void clear(t_screen_rect const& rect);
-	void insert(t_screen_rect const& rect, bool unknown);
-	void insert(std::list<t_screen_rect> const& rects, bool unknown);
+	void insert(t_screen_rect const& rect, bool);
+	void insert(std::list<t_screen_rect> const& rects, bool);
 	void intersect(t_screen_rect const& rect);
 	void intersect(t_screen_rect const& rect, std::list<t_screen_rect>& result);
 	void offset(t_screen_point const& distance);

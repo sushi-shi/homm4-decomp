@@ -206,7 +206,7 @@ float t_adv_garrison::ai_activation_value_drop(t_creature_array const& army) con
 }
 
 VA(0x00442c40, 0xd6)
-float t_adv_garrison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_garrison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float scale = ai.scale_for_combat_aggression(army.get_owner(), get_owner());
 

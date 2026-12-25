@@ -99,7 +99,7 @@ void t_adv_keymaster_tent::visit(t_hero* hero)
 }
 
 VA(0x00443950, 0x34)
-float t_adv_keymaster_tent::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_keymaster_tent::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (army.get_owner()->has_key(get_guard_color()))
 		return 0;

@@ -571,7 +571,7 @@ bool t_adv_abandoned_mine::read_triggerable_events_from_map(std::streambuf& stre
 }
 
 VA(0x00426ba0, 0xc9)
-float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 

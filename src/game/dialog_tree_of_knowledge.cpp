@@ -28,7 +28,7 @@ static int const k_price_in_gold = 2500;
 static int const k_price_in_gems = 5;
 
 DATA(0x00aba078)
-t_bitmap_group_cache g_material_icons_64("icons.materials.64");
+extern t_bitmap_group_cache const k_large_material_bitmaps("icons.materials.64");
 DATA(0x00aba070)
 static t_bitmap_group_cache const k_bitmaps("dialog.tree_of_knowledge");
 DATA(0x00aba058)
@@ -54,7 +54,7 @@ void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes,
 	t_window*                    window;
 	t_text_window*               text_window;
 	t_button*                    button;
-	t_cached_ptr<t_bitmap_group> materials = g_material_icons_64.get();
+	t_cached_ptr<t_bitmap_group> materials = k_large_material_bitmaps.get();
 	t_help_block const&          material_help = get_help_block("material_display");
 	t_help_block const&          help = get_help_block("shared");
 

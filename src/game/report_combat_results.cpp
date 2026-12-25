@@ -392,22 +392,22 @@ static void kill_heroes(t_creature_array& army)
 // Kills the heroes of an army that lost everything. The heroes of an army that flees to a town come back to life, and
 // if the combat was in a town those of the winner too, or of the defender if both lost.
 //
-// Not exact: the game calls the conversion of k_text_retreat, ours copies it.
+// Not exact: the game calls the destructor of the last string of the last case, ours copies it.
 VA(0x007fcdb0, 0x780)
 void post_process_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses, t_combat_result result,
                                  t_window* window, t_town const* town, t_combat_escape_data const& escape_data)
 {
 	switch (result)
 	{
-	case k_combat_result_both_lost:
-		kill_heroes(*armies[0]);
-		kill_heroes(*armies[1]);
-		break;
 	case k_combat_result_defender_defeated:
 		kill_heroes(*armies[1]);
 		break;
 	case k_combat_result_attacker_defeated:
 		kill_heroes(*armies[0]);
+		break;
+	case k_combat_result_both_lost:
+		kill_heroes(*armies[0]);
+		kill_heroes(*armies[1]);
 		break;
 	}
 
@@ -703,8 +703,8 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 	t_adventure_map* map = town->get_map();
 	int              player_number = map->get_player_number(loser_player->get_color());
 	std::string      heroes;
-	bool             has_prisoners = false;
 	bool             is_first = true;
+	bool             has_prisoners = false;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

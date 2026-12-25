@@ -47,7 +47,7 @@
 #include "windows_game.h"
 
 DATA(0x00a99b60)
-static t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
+extern t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
 
 static int const k_map_version = 9;
 static int const k_version = 9;
@@ -1846,7 +1846,7 @@ void t_army::ai_set_wander_direction(int direction)
 // Evidence: the debug build has these statements, but returns 0 where the first two zeros go into the value here. In the
 // release build the code of these two is shared, and not with that of the returns behind them.
 VA(0x00526280, 0x2b1)
-float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (army.get_owner() == get_owner())
 	{
@@ -1878,7 +1878,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 				float larger_value = std::_cpp_max(own_value, army_value);
 				float ratio = value / larger_value;
 
-				if (distance > 500 || ratio < 0.2f)
+				if (move_cost > 500 || ratio < 0.2f)
 				{
 					if (ai.moving_last_army())
 						value *= 0.05f;

@@ -208,7 +208,7 @@ public:
 	t_creature_stack const* ai_get_most_powerful(float& best, float& total) const;
 	void                    ai_start_turn();
 	float                   ai_value() const;
-	float                   ai_value_creatures(bool unknown) const;
+	float                   ai_value_creatures(bool) const;
 	float                   ai_value_including_dead() const;
 
 	t_creature_stack& operator[](int index)

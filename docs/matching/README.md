@@ -199,7 +199,7 @@ class, which only returns true and leaves nothing in the release code but other 
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
 - The size of an inline function and of the last function of a unit is known to 16 bytes only.
-- An `assert` hands over its line number, which takes 3 bytes more from line 128 on. So the line can matter.
+- An `assert` hands over its line number, which takes 3 bytes more from line 128 on. `homm4 sema shape` accepts these 3 bytes.
 - Initializers are compared in order, because their numbers move with every header. Where the debug build lacks the two
   of `<string>`, the command says so: the common header is younger.
 

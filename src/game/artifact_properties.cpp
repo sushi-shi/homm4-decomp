@@ -49,7 +49,7 @@ namespace
 	};
 
 	DATA(0x00a58038)
-	char const* const k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
+	char const* k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
 }
 
 // Artifacts that have a name, but are no part of the finished game.

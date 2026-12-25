@@ -53,7 +53,9 @@ t_skill_type hero_can_learn_more_skill(t_skill_type primary_skill, t_hero const*
 {
 	for (t_skill_type skill = k_skill_tactics; skill < k_skill_type_count; enum_incr(skill))
 	{
-		if (get_primary_skill(skill) != primary_skill)
+		t_skill_type primary = get_primary_skill(skill);
+
+		if (primary != primary_skill)
 			continue;
 
 		t_skill_mastery mastery = hero->get_skill(skill);
@@ -240,7 +242,7 @@ bool t_adv_altar::write(std::streambuf& stream) const
 }
 
 VA(0x0042e160, 0x143)
-float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float best_value = 0.0f;
 	int   i;

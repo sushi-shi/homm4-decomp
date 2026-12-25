@@ -1254,7 +1254,7 @@ float t_creature_array::ai_value_including_dead() const
 }
 
 VA(0x00642260, 0x60)
-float t_creature_array::ai_value_creatures(bool unknown) const
+float t_creature_array::ai_value_creatures(bool) const
 {
 	float modifier = ai_bonus_for_generalship_skills(this, false) + 1.0f;
 	float result = 0;

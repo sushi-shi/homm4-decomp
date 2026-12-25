@@ -69,7 +69,7 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 
 	t_screen_point position;
 
-	m_building_icons = g_building_icons[town->get_type()]->get();
+	m_building_icons = g_building_thumbnails[town->get_type()]->get();
 	m_material_icons = g_material_icons.get();
 	layer = bitmaps->find("thumbnail");
 

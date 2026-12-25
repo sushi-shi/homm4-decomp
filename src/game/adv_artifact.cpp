@@ -440,7 +440,7 @@ bool t_adv_artifact::read(std::streambuf& stream, t_qualified_adv_object_type co
 }
 
 VA(0x004309c0, 0x30)
-float t_adv_artifact::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_artifact::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	return maximum(ai_value_of_artifact_simple(army, m_artifact.get_icon()), k_minimum_value);
 }

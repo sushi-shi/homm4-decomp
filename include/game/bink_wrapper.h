@@ -49,7 +49,7 @@ public:
 		return result;
 	}
 	// The volume is not used: the one of the options counts.
-	bool open_bink_stream(bool loops, int volume, bool has_sound_track, int sound_track);
+	bool open_bink_stream(bool loops, int volume, bool selects_sound_track, int sound_track);
 	void pause();
 	void reset_vars();
 	void set_bink_resource_name(std::string name);

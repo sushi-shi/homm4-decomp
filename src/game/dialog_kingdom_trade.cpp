@@ -56,7 +56,7 @@ VA(0x006be550, 0x242)
 static t_button* create_kingdom_trade_material_button(t_screen_point& point, t_window* parent, int material,
                                                       std::string keyword, t_help_block const& help)
 {
-	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_screen_point               origin(0, 0);
 	t_button*                    button = new t_button(point, parent);
 	t_bitmap_layer*              layer = icons->find(k_material_keyword[material]);
@@ -75,7 +75,7 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 	t_screen_point               offset(0, 0);
 	t_screen_point               position(0, 0);
 	t_screen_rect                rect;
-	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 
 	t_help_block const&          material_help = get_help_block("material_display");
 	t_help_block const&          help = get_help_block("kingdom_trade");
@@ -220,7 +220,7 @@ VA(0x006be7a0, 0x21d)
 void t_dialog_kingdom_trade::show_material_amount()
 {
 	t_material_array const&      funds = m_player->get_funds();
-	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 
 	for (int i = 0; i < k_material_count; i++)
 		m_material_texts[i]->set_text(format_string("%d", funds[i]));

@@ -258,12 +258,15 @@ void t_adventure_path_finder::initialize()
 	point.barrier = 0;
 	point.blocked_by_enemy = false;
 	point.step_count = 0;
+
+	float value = 0;
+
 	if (m_path_type == k_path_search_destinations)
 	{
 		point.enemy = find_enemy(*m_map, *this, m_start, *m_army, 0);
 		if (point.enemy != 0)
 		{
-			float value = m_map->get_ai().get_cache().value_lost_in_combat(*m_army, *point.enemy, false);
+			value = m_map->get_ai().get_cache().value_lost_in_combat(*m_army, *point.enemy, false);
 
 			if (value > 0)
 				point.danger = value;

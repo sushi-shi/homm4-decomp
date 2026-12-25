@@ -30,7 +30,7 @@ void t_signal::set()
 	SetEvent(m_data->m_event);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_signal::wait()
 {
 	DWORD result = WaitForSingleObject(m_data->m_event, INFINITE);

@@ -32,9 +32,7 @@ bool read(std::streambuf& stream, t_string_vector& result)
 	return true;
 }
 
-// Dead in retail (never called):
-//
-// Evidence: the campaign editor of Complete has it, byte for byte (0x00639900).
+// Dead in retail (never called).
 bool write(std::streambuf& stream, t_string_vector const& value)
 {
 	unsigned short count = value.size();

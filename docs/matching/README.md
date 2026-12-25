@@ -888,10 +888,21 @@ copy, and the function moved to its next user. In the original it is a call, so 
   this unit. In the original `castle_gate` the block of `t_attackable_obstacle` stood in front of that of `t_castle_gate`, and in
   `adv_artifact_pile` and `placed_event_trigger` that of `t_stationary_adventure_object` in front of those of the unit's own classes.
   A class gets its address where it is first named, also by a forward declaration; a base in a template's list of bases comes after the
-  derived class. Everything stored before moves it: each name and its length, each path of a header, also those that INCLUDE makes the
-  compiler try in vain. The table has 16 KB, so two classes that are made more than some KB apart stand in either order. They say
-  nothing about the source: of the pairs further apart half are right. Of those closer than 1 KB 101 of 116 are, and a wrong one says
-  that the original named the two classes the other way round, unless a multiple of 16 KB lies between them.
+  derived class. The classes that a deferred body of a template needs come at the end, in the order of the first uses.
+  All records come from one heap that only grows. What is read in front moves them, but not evenly: ten pools of small pieces take
+  blocks from the same heap, each up to the page boundary behind one full page. So a few bytes more are lost in the next block, and
+  what lasts is the number of pieces in front. Every new name, declaration and inline body counts, once; so does each path that
+  INCLUDE makes the compiler try in vain. The length of a name hardly counts, and comments, empty lines, a header read again and a
+  macro that expands to nothing do not. With `/Yu` a unit begins with a heap of its own, so `precompiled.h` moves its classes only
+  by the names that it makes known.
+  The table has 16 KB, so two classes that are made more than some KB apart stand in either order, and that says nothing about the
+  source. All units together are where chance puts them: in 47 of 146 every class with thunks stands right, and chance gives 46,
+  4 more or less. So a name that puts a unit right when it is changed is a choice, no finding. Only small units do better.
+  Pairs closer than 1 KB do speak: a wrong one says that the original named the two classes the other way round, or one of them
+  much earlier. The other editions of the game decide which: seven of them are seven draws, since of the pairs far apart any two
+  editions agree in half. A pair that always stands the same way is close there, and one that turns is far apart. In `abstract_town.h`
+  `t_ownable_continuous_event` was named behind the timed and the triggerable event, in `campaign_file_header.h`
+  `t_campaign_file_header` in front of `t_single_scenario_campaign_file_header`.
   The attribute of `??_R3` turns with it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5
   ("ambiguous") and the others get 1.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
@@ -903,9 +914,13 @@ copy, and the function moved to its next user. In the original it is a call, so 
   brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
   `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example.
 - **A static function** is compiled once compiled code refers to it. So its code stands behind its first user, wherever it is
-  defined, and its address does not tell where that is. Its strings and real numbers do: they are written while the source is
-  read. Of the 52 static functions that have one of their own, and a caller that has one too, 49 are defined above the caller
-  and 3 below it (`army_dialog_base`, `artifact_properties`, `adv_temple`). So do not turn helpers round to stand below their users.
+  defined, and its address does not tell where that is. **It is defined in front of its first user, without a declaration.** All 434
+  static functions in the map of the debug build (106 units) stand where such a definition puts them, several of one user in the order
+  of the text. Strings and real numbers tell more, since they are written while the source is read: of the 52 static
+  functions that have one of their own, and a caller that has one too, 49 have it in front of the caller's, and the program agrees
+  with the definition in front for the other 3 as well (`army_dialog_base`, `artifact_properties`, `adv_temple`). So write no
+  declaration for a static function, unless two call each other. The one known exception is Complete's own: `can_create_army`
+  in `dialog_full_army` is compiled behind functions that were put between its declaration and its definition.
 - **A destructor that the class does not declare** counts as written in the function that first needs it. A static function
   whose code stands in front of it, behind the same user, is defined above that user: `~t_combat_obstacle_placer` behind
   `draw_moat`.
@@ -993,7 +1008,7 @@ All `script_*` units are exact. What decided about their code again and again:
   call lets it be copied in.
 - A callee that stands earlier in the unit and is known not to throw takes exception states away from its callers.
 - Overloads of a virtual function that stand side by side are laid out in reverse order.
-- A static function defined behind its user is compiled behind it.
+- A static function is compiled behind its first user, but [defined in front of it](#what-the-order-of-code-and-data-says).
 - Statics inside of functions lie in `.bss` as [all variables](#what-bss-says) do.
 - The operands of a comparison and the declarations of locals keep the order of the source.
 

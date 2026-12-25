@@ -1263,9 +1263,6 @@ int t_combat_creature::get_adjusted_number(int damage) const
 	return number > 0 ? number : 0;
 }
 
-// What an attack takes from the target in the end, for the forecasts of the computer player: with
-// the creatures that the gaze turns into stone, but not more than the target has left. A target
-// that can block does so in 3 of 10 attacks.
 VA(0x005ee990, 0x15a)
 static int adjust_projected_damage(t_combat_creature const& attacker, int number, t_attackable_object const& target, int previous_damage,
                                    int damage)

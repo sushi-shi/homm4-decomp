@@ -462,6 +462,9 @@ bool t_quest_gate::blocks_army(t_creature_array const& army, t_path_search_type 
 	return !is_completed(army);
 }
 
+// Retail bug: a gate never becomes completed. Whoever fulfils its condition passes without a visit,
+// so on_complete is not reached: a player who was once refused keeps the gate in the quest log, a
+// right click never says that the gate can be passed, and the quest does not count for the score.
 VA(0x007eee00, 0xd1)
 bool t_quest_gate::is_triggered_by(t_creature_array const& army) const
 {

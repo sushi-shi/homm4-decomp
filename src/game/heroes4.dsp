@@ -3789,6 +3789,10 @@ SOURCE=..\..\include\game\combat_object_type.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\combat_object_visitor.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\combat_obstacle_placer.h
 # End Source File
 # Begin Source File

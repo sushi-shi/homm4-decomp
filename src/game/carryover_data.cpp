@@ -425,6 +425,11 @@ void t_carryover_data::add_for_human(t_counted_ptr<t_hero_carryover_data> hero)
 	add_hero_to_pool(m_human_heroes, hero);
 }
 
+void t_carryover_data::add(t_carryover_artifact const& artifact)
+{
+	m_artifacts[artifact.get_icon()].push_back(artifact);
+}
+
 VA(0x005bbd20, 0x183)
 void t_carryover_data::add(t_artifact const& artifact, t_player_color color)
 {

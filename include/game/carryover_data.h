@@ -80,10 +80,7 @@ public:
 	bool                                 write_without_scores(std::streambuf& stream) const;
 
 private:
-	void add(t_carryover_artifact const& artifact)
-	{
-		m_artifacts[artifact.get_icon()].push_back(artifact);
-	}
+	void add(t_carryover_artifact const& artifact);
 	bool write(std::streambuf& stream, bool with_scores) const;
 
 	std::vector<t_carryover_artifact>                   m_artifacts[k_artifact_type_count];

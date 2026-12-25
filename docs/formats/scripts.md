@@ -170,6 +170,7 @@ is false, and a number is 0. Only `is_color(..., gray)` is true. What a maker of
 
 The player whose turn it is (*current*) is offered in placed events, in quests, in the events of the map, and for dwellings
 and the like; the game knows that one everywhere, and the colors, too. A side that nobody plays, such as monsters, is nobody.
+The *opposing army* is offered and known where the *opposing* player is.
 
 What follows from that, and what else the editor does not say:
 

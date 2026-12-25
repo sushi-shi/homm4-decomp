@@ -1,4 +1,3 @@
-// The ring with the portrait of a creature that fights.
 #include "precompiled.h"
 #include "combat_creature_icon.h"
 

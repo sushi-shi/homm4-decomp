@@ -1,4 +1,3 @@
-// The models of the objects of the battlefield, by name and scale.
 #include "precompiled.h"
 #include "combat_object_model_cache.h"
 

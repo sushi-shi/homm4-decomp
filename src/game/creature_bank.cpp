@@ -130,6 +130,7 @@ namespace
 		t_pointer_cache<t_table> cache("creature_banks");
 		t_cached_ptr<t_table>    table = cache.get();
 		t_table::iterator        row;
+		t_creature_type          creature;
 
 		row = table->begin();
 		row++;
@@ -151,7 +152,7 @@ namespace
 
 			for (i = 0; i < k_creature_kinds; i++)
 			{
-				t_creature_type creature = get_creature(cells[k_column_creatures + i * k_columns_of_creature + 2]);
+				creature = get_creature(cells[k_column_creatures + i * k_columns_of_creature + 2]);
 
 				if (creature == k_creature_none)
 					continue;
@@ -160,7 +161,10 @@ namespace
 				int number = atoi(cells[k_column_creatures + i * k_columns_of_creature].c_str());
 
 				traits.counts.push_back(number);
-				number = atof(cells[k_column_creatures + i * k_columns_of_creature + 1].c_str()) * k_growth_scale;
+
+				double growth = atof(cells[k_column_creatures + i * k_columns_of_creature + 1].c_str());
+
+				number = growth * k_growth_scale;
 				traits.growth.push_back(number);
 			}
 			for (i = 0; i < k_material_count; i++)
@@ -830,21 +834,23 @@ float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const
 {
 	if (empty())
 		return 0;
+	else
+	{
+		t_owned_ptr<t_creature_array> defender = ai_copy_of_creature_array(*this);
+		t_ai_army                     ai_army(army.get_map(), army.get_owner());
 
-	t_owned_ptr<t_creature_array> defender = ai_copy_of_creature_array(*this);
-	t_ai_army                     ai_army(army.get_map(), army.get_owner());
+		ai_army.swap_creatures(*defender);
 
-	ai_army.swap_creatures(*defender);
+		float loss = value_lost_in_combat(&army, &ai_army, true);
 
-	float loss = value_lost_in_combat(&army, &ai_army, true);
+		if (loss >= k_maximum_loss)
+			return 0;
 
-	if (loss >= k_maximum_loss)
-		return 0;
+		float                value = army.ai_value() * -loss;
+		t_bank_traits const& traits = get_traits(m_type);
 
-	float                value = army.ai_value() * -loss;
-	t_bank_traits const& traits = get_traits(m_type);
-
-	return value + traits.value;
+		return value + traits.value;
+	}
 }
 
 VA(0x0064b9b0, 0x10a)
@@ -852,12 +858,14 @@ float t_creature_bank::ai_activation_value_drop(t_creature_array const& army) co
 {
 	if (empty())
 		return 0;
+	else
+	{
+		t_owned_ptr<t_creature_array> defender = ai_copy_of_creature_array(*this);
+		t_ai_army                     ai_army(army.get_map(), army.get_owner());
 
-	t_owned_ptr<t_creature_array> defender = ai_copy_of_creature_array(*this);
-	t_ai_army                     ai_army(army.get_map(), army.get_owner());
-
-	ai_army.swap_creatures(*defender);
-	return value_lost_in_combat(&army, &ai_army, true);
+		ai_army.swap_creatures(*defender);
+		return value_lost_in_combat(&army, &ai_army, true);
+	}
 }
 
 VA(0x0064bac0, 0x8)

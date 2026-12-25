@@ -139,8 +139,8 @@ VA(0x0080dfa0, 0x715)
 bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 {
 	t_turn_duration_timer_suspender   suspender(frame->get_turn_duration_timer());
-	t_counted_ptr<t_saved_combat>     holder = this;
-	t_combat_result                   result;
+	t_counted_ptr<t_saved_combat>     holder(this);
+	t_combat_result                   result = k_combat_result_none;
 	t_counted_ptr<t_army>             new_army;
 	t_counted_ptr<t_adventure_object> defending_object;
 	t_counted_ptr<t_adventure_object> attacking_object;
@@ -164,8 +164,8 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 	t_player* defender = m_context->get_defender()->get_owner();
 	bool      attacker_is_human = attacker != 0 && !attacker->is_computer();
 	bool      defender_is_human = defender != 0 && !defender->is_computer();
-	bool      attacker_is_local;
-	bool      defender_is_local;
+	bool      attacker_is_local = false;
+	bool      defender_is_local = false;
 	bool      connection_failed = false;
 
 	if (m_is_remote)
@@ -213,7 +213,7 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 	}
 	else
 	{
-		t_counted_ptr<t_combat_window> window = new t_combat_window(*this, 0);
+		t_counted_ptr<t_combat_window> window(new t_combat_window(*this, 0));
 
 		window->start();
 		if (connection_failed)

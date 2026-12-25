@@ -212,8 +212,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 {
 	t_adv_map_point point;
 
-	army->get_model();
-
+	t_adv_actor_model const&       model = army->get_model(); // nobody reads it. Evidence: 2002 has the 4 bytes in the frame
 	t_counted_ptr<t_adventure_map> map = get_map();
 	t_adv_map_point                trigger_point;
 
@@ -251,7 +250,11 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 
 					std::string denied;
 
-					if (blocking_army->get_owner_number() == army->get_owner_number())
+					// Evidence for the order of the two: 1.x compares ESI with EAX here, and army is asked first.
+					// Open: exact with one more null test of blocking_army in front, which leaves no code: `if (blocking_army != 0)`
+					// for the else above, or `blocking_army != 0 &&` in front of is_visible_to or same_team. 1.x has none, US 2.2
+					// has it. Which one it is does not show.
+					if (army->get_owner_number() == blocking_army->get_owner_number())
 						denied = get_text("denied_own_army");
 					else
 						denied = get_text("denied_allied_army");

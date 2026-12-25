@@ -2,6 +2,8 @@
 //
 // Evidence: the constructors, clear() and get_sector() fix the members. The debug map has the names of the functions and the
 // text of two asserts of calculate_data_index(); get() and calculate_data_index() have the size and the calls that stand there.
+// The compiler of the Chinese edition proves how calculate_data_index() divides its sum: with any other division it expands
+// less in push() and search_to() than that program has.
 #ifndef ADVENTURE_ENEMY_MARKER_H
 #define ADVENTURE_ENEMY_MARKER_H
 
@@ -93,9 +95,9 @@ protected:
 		assert(row >= 0 && row < m_size);
 		assert(column >= 0 && column < m_size);
 
-		int index = point.on_bridge * m_levels + point.level;
+		int index = ((point.on_bridge * m_levels + point.level) * m_size + row) * m_size;
 
-		index = (index * m_size + row) * m_size + column;
+		index += column;
 		assert(index < m_data.size());
 		return index;
 	}

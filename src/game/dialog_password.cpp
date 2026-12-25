@@ -26,15 +26,16 @@ VA(0x006ed2f0, 0xd22)
 t_dialog_password::t_dialog_password(bool is_new, t_player_color color, t_window* parent)
 	: t_window(k_invisible, parent)
 {
+	t_screen_point      offset(0, 0);
 	t_screen_rect       rect;
 	t_help_block const& help = get_help_block("password");
 	t_help_block const& shared_help = get_help_block("shared");
 
 	m_bitmaps = k_bitmaps.get();
 
-	t_bitmap_layer const* layer = m_bitmaps->find("background");
-	t_window*             background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
-	std::string           text;
+	t_bitmap_layer const*  layer = m_bitmaps->find("background");
+	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, offset, this, true);
+	std::string            text;
 
 	if (is_new)
 		text = k_text_new_password;

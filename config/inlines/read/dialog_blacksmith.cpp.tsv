@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_dialog_blacksmith::add_to_total_cost(int)	afbb816dddf7	2002 asked for the gold and enabled the button here; Complete does it in check_buy_button_disable
-t_dialog_blacksmith::buy_click(t_button *)	d8be6063867f	2002 made an artifact of each type in the loops (get_default_artifact, operator=, destructor); the member is an artifact in Complete
+t_dialog_blacksmith::buy_click(t_button *)	7f0b67d70abe	compiled without the member t_artifact of an item (its type instead, and one local t_artifact filled by get_default_artifact for each item) and with format_string("%i") for the gold: equal to 2002 in size and calls. Two locals start with 0 there, one in front of the artifact and one behind it; which one besides stack is not known; before: 2002 made an artifact of each type in the loops (get_default_artifact, operator=, destructor); the member is an artifact in Complete
 t_dialog_blacksmith::check_buy_button_disable()	479579760108	the variable stack put in; 2002 sets it to 0, here five functions fall with that; the price against the gold is Complete's; before: read beside 2002, nothing lost
 t_dialog_blacksmith::close_click(t_button *)	9299d55c08dd	read beside 2002, nothing lost
 t_dialog_blacksmith::close_dialog()	14a89fdfdb40	read beside 2002, nothing lost
@@ -11,10 +11,10 @@ t_dialog_blacksmith::creature_double_click(t_creature_array_window *, int)	1ed02
 t_dialog_blacksmith::enemy_attack_handler()	b59a9b1054ba	read beside 2002, nothing lost
 t_dialog_blacksmith::get_selected_creature()	cebb36ef62b5	read beside 2002, nothing lost
 t_dialog_blacksmith::hero_select(t_creature_array_window *, int)	e22c42fea179	read beside 2002, nothing lost
-t_dialog_blacksmith::init_dialog(t_window *, t_army *, const t_artifact *, const t_artifact *, const t_artifact *, const std::string &)	4db3ecd26609	as 2002 but for the title and the artifacts, which are Complete's; parent_rect declared behind the members and a variable for the frame put in; before: no result type (2002: int, and no code for a value): exact with SP5 and RTM; before: read beside 2002, nothing lost; before: no result type (2002: int, and no code for a value): exact with SP5 and RTM; before: read beside 2002, nothing lost
+t_dialog_blacksmith::init_dialog(t_window *, t_army *, const t_artifact *, const t_artifact *, const t_artifact *, const std::string &)	33b39819f287	compiled without the title (the text "Blacksmith" as in 1.0 of March 2002), with the types of the artifacts for the artifacts, m_frame taken from the army and no justification of the total: equal to 2002 in size and calls. The local for the artifact with if and else is of 2002, taken over, exact with both; before: as 2002 but for the title and the artifacts, which are Complete's; parent_rect declared behind the members and a variable for the frame put in; before: no result type (2002: int, and no code for a value): exact with SP5 and RTM; before: read beside 2002, nothing lost; before: no result type (2002: int, and no code for a value): exact with SP5 and RTM; before: read beside 2002, nothing lost
 t_dialog_blacksmith::item_clicked_down(t_button *, t_blacksmith_item_struct *)	1e8be5eab4d5	read beside 2002, nothing lost
 t_dialog_blacksmith::item_clicked_up(t_button *, t_blacksmith_item_struct *)	dec873d56293	read beside 2002, nothing lost
 t_dialog_blacksmith::on_materials_changed()	b7c813ab688c	read beside 2002, nothing lost
 t_dialog_blacksmith::show_current_creature()	78163b3d63c9	read beside 2002, no difference
 t_dialog_blacksmith::subtract_from_total_cost(int)	0ecf6f185e0d	2002 asked for the gold and enabled the button here; Complete does it in check_buy_button_disable
-t_dialog_blacksmith::t_dialog_blacksmith(t_adventure_frame *)	b4f911769096	the frame is a parameter of Complete, 2002 took the window
+t_dialog_blacksmith::t_dialog_blacksmith(t_adventure_frame *)	b4f911769096	compiled without the listener of the frame, with the window as parameter and the type of the artifact in the items: equal to 2002 in size and calls

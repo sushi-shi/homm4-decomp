@@ -16,7 +16,7 @@ survives_combat_series(t_creature_array *, std::list<t_creature_array *> *, floa
 t_adv_ai_data_cache::get_alignment_modifier(const t_creature_array *, t_town_type)	8c9ba6d62363	named reference as in 2002
 t_adv_ai_data_cache::get_alignment_modifiers(const t_creature_array *)	17a49310fdcf	only places in the frame
 t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	00f91de6dd3d	the list is named first, as in 2002; exact with both compilers
-t_adv_ai_data_cache::get_value_points(t_adventure_map *, const t_adventure_object *, t_player *)	afec01b51f37	compiled with get_direction_offset(direction) instead of the static table: 45 calls each; left: -2 where the state for push is chosen
+t_adv_ai_data_cache::get_value_points(t_adventure_map *, const t_adventure_object *, t_player *)	3b5df11b4aa2	compiled with get_direction_offset(direction) instead of the static table: equal, 45 calls; is_ocean and not is_land is what the debug build and the Mac program of 2.2 call; before: compiled with get_direction_offset(direction) instead of the static table: 45 calls each; left: -2 where the state for push is chosen
 t_adv_ai_data_cache::value_lost_in_combat(const t_creature_array &, const t_creature_array &, bool)	b552f3e81ef6	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adv_ai_data_cache::value_of_combat(const t_creature_array &, const t_creature_array &)	d661b64859fa	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adventure_ai::apply_value_of_building_prerequisites(t_town *, float *)	664da76ecd4a	only places in the frame

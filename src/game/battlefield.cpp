@@ -523,7 +523,9 @@ void t_battlefield::initialize(int seed)
 	m_spell_cursor = new t_mouse_window(t_screen_point(0, 0));
 	m_spell_cursor->set_visible(false);
 	m_spell_cursor->set_hot_spot(rect.size() / 2);
-	new t_animated_window(m_spell_cursor_animation, t_screen_point(0, 0), 100, m_spell_cursor);
+
+	t_animated_window* window = new t_animated_window(m_spell_cursor_animation, t_screen_point(0, 0), 100, m_spell_cursor);
+
 	m_animation_count = 0;
 	for (i = 0; i < 2; i++)
 	{

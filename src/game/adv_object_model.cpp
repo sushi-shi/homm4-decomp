@@ -5,8 +5,8 @@
 #include "adv_object_image_visitor.h"
 #include "overlay_adv_object_image.h"
 #include "resource_traits.h"
+#include "screen_point.h"
 #include "streambuf_operators.h"
-#include "streambuf_screen_point.h"
 #include "underlay_adv_object_image.h"
 #include "va.h"
 

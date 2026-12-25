@@ -209,7 +209,7 @@ void t_dialog_school_of_magic::buy_clicked(t_button* button)
 {
 	bool                 has_learned = false;
 	std::vector<t_hero*> heroes;
-	t_skill              skill(m_skills[m_skill_index], k_mastery_basic);
+	t_skill              skill = t_skill(m_skills[m_skill_index], k_mastery_basic);
 
 	for (int i = 0; i < m_hero_window->get_count(); i++)
 	{

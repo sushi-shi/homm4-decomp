@@ -10,7 +10,6 @@
 
 #include <list>
 #include <streambuf>
-#include <string>
 #include <vector>
 
 #include "abstract_combat_object.h"

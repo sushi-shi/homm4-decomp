@@ -3517,10 +3517,13 @@ std::string t_adventure_map::get_random_name(t_qualified_adv_object_type const& 
 
 		for (i = used.begin(); i != used.end(); i++, name++)
 		{
-			if (!*i && --number == 0)
+			if (!*i)
 			{
-				*i = true;
-				return *name;
+				if (--number == 0)
+				{
+					*i = true;
+					return *name;
+				}
 			}
 		}
 		assert(false);

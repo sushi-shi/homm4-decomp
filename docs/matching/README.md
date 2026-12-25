@@ -113,6 +113,9 @@ Two spellings can give the same release code, and an inlined function has none o
 the debug build of October 2002: its linker map gives the size of every function and the offsets of its calls. Without
 optimization each statement keeps its own code, so equal sizes and offsets mean, almost always, the same statements.
 
+That build is of the 1.x line. US 2.2 was linked three weeks earlier and has code that it does not: the Coliseum, the chat, the
+units of the new network game. So it cannot show what the add-ons changed in a function; the code of 1.1 and of 2.2 can.
+
 ```sh
 homm4 sema shape abbreviate_number              # every function of a unit, those of its headers included
 homm4 sema shape get_grail_spell_bonus          # one function: where it differs, with our source lines

@@ -1728,16 +1728,19 @@ void t_town_window::hire_hero(t_button* button)
 VA(0x008b5eb0, 0x158)
 void t_town_window::setup_temp_army()
 {
-	if (m_army == 0 && m_town->get_map()->get_local_player().can_create_army())
-	{
-		t_adv_map_point point;
+	if (m_army != 0)
+		return;
+	if (!m_town->get_map()->get_local_player().can_create_army())
+		return;
 
-		m_temporary_army->get_creatures().clear();
-		m_temporary_army->set_owner(m_town->get_map()->get_local_player_number());
-		if (m_town->find_adjacent_space(point, *m_temporary_army)
-		    || m_town->find_nearby_space(point, *m_temporary_army))
-			m_army = m_temporary_army;
-	}
+	t_adv_map_point point;
+
+	m_temporary_army->get_creatures().clear();
+	m_temporary_army->set_owner(m_town->get_map()->get_local_player_number());
+	if (!m_town->find_adjacent_space(point, *m_temporary_army)
+	    && !m_town->find_nearby_space(point, *m_temporary_army))
+		return;
+	m_army = m_temporary_army;
 }
 
 VA(0x008b6010, 0x96)
@@ -2019,7 +2022,7 @@ static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_t
 	if (icon.portrait == 0)
 		return;
 	icon.creature = type;
-	icon.portrait->set_bitmap(get_creature_portrait(type, k_small_portrait_size), false);
+	icon.portrait->set_bitmap(get_creature_portrait(icon.creature, k_small_portrait_size), false);
 
 	std::string text;
 
@@ -2181,8 +2184,8 @@ void t_town_window::build_ship(t_button* button)
 	t_material_array              cost;
 	std::string                   text;
 	t_counted_ptr<t_basic_dialog> dialog;
-	t_adv_map_point               point;
 	bool                          can_buy = false;
+	t_adv_map_point               point;
 	t_player&                     player = m_town->get_map()->get_current_player();
 
 	dialog = new t_basic_dialog(0);
@@ -2282,9 +2285,9 @@ static t_external_string const k_mana_vortex_not_owner("mana_vortex.not_owner.to
 VA(0x008b9f40, 0x917)
 void t_town_window::mana_vortex(t_button* button)
 {
-	t_creature_array         garrison;
-	t_creature_array         army;
-	bool                     has_garrison = false;
+	t_creature_array         garrison_creatures;
+	t_creature_array         army_creatures;
+	bool                     has_garrison_army = false;
 	bool                     has_army = false;
 	bool                     has_heroes = false;
 	bool                     can_use = false;
@@ -2317,23 +2320,22 @@ void t_town_window::mana_vortex(t_button* button)
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (m_town->get_garrison()[i].get_number() > 0)
-			has_garrison = true;
+			has_garrison_army = true;
 
 		t_hero* hero = m_town->get_garrison()[i].get_hero();
 
-		if (hero != 0)
+		if (hero == 0)
+			continue;
+		has_heroes = true;
+		if (hero->get_spell_points() >= hero->get_maximum_spell_points() * 2)
+			full_heroes.push_back(hero);
+		else
 		{
-			has_heroes = true;
-			if (hero->get_spell_points() >= hero->get_maximum_spell_points() * 2)
-				full_heroes.push_back(hero);
-			else
-			{
-				can_use = true;
+			can_use = true;
 
-				t_counted_ptr<t_creature_stack> stack = hero;
+			t_counted_ptr<t_creature_stack> stack = hero;
 
-				garrison.swap(stack, i);
-			}
+			garrison_creatures.swap(stack, i);
 		}
 	}
 	if (m_army.get() != 0)
@@ -2345,23 +2347,22 @@ void t_town_window::mana_vortex(t_button* button)
 
 			t_hero* hero = m_army->get_creatures()[i].get_hero();
 
-			if (hero != 0)
+			if (hero == 0)
+				continue;
+			has_heroes = true;
+			if (hero->get_spell_points() >= hero->get_maximum_spell_points() * 2)
+				full_heroes.push_back(hero);
+			else
 			{
-				has_heroes = true;
-				if (hero->get_spell_points() >= hero->get_maximum_spell_points() * 2)
-					full_heroes.push_back(hero);
-				else
-				{
-					can_use = true;
+				can_use = true;
 
-					t_counted_ptr<t_creature_stack> stack = hero;
+				t_counted_ptr<t_creature_stack> stack = hero;
 
-					army.swap(stack, i);
-				}
+				army_creatures.swap(stack, i);
 			}
 		}
 	}
-	if (!has_garrison && !has_army)
+	if (!has_garrison_army && !has_army)
 	{
 		describe_building(button, k_building_mana_vortex);
 		return;
@@ -2384,12 +2385,12 @@ void t_town_window::mana_vortex(t_button* button)
 		return;
 	}
 
-	t_counted_ptr<t_dialog_mana_vortex> dialog;
+	t_counted_ptr<t_dialog_mana_vortex> window;
 
-	dialog = new t_dialog_mana_vortex(this, m_frame);
-	dialog->init_dialog(&garrison, m_army.get() != 0 ? &army : 0, traits.name, k_mana_vortex_initial,
+	window = new t_dialog_mana_vortex(this, m_frame);
+	window->init_dialog(&garrison_creatures, m_army.get() != 0 ? &army_creatures : 0, traits.name, k_mana_vortex_initial,
 	                    k_mana_vortex_accepted);
-	if (dialog->run_modal(false) != 0)
+	if (window->run_modal(false) != 0)
 	{
 		m_town->use_up_mana_vortex();
 		update_creature_windows();
@@ -2831,12 +2832,15 @@ bool t_town_window::local_player_owns_town() const
 VA(0x008bd0f0, 0xba)
 void t_town_window::trigger_temporary_army_events()
 {
-	std::map<t_town*, t_counted_ptr<t_army> >::iterator i;
-
 	if (m_army.get() != 0)
 		m_army->trigger_events();
-	for (i = m_visiting_armies.begin(); i != m_visiting_armies.end() && !m_town->get_map()->is_game_over(); i++)
+
+	std::map<t_town*, t_counted_ptr<t_army> >::iterator i;
+
+	for (i = m_visiting_armies.begin(); i != m_visiting_armies.end(); i++)
 	{
+		if (m_town->get_map()->is_game_over())
+			break;
 		if (i->second.get() != 0 && !i->second->empty())
 			i->second->trigger_events();
 	}

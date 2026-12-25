@@ -860,7 +860,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 		// Toughness comes back every third level.
 		if (m_skills[k_skill_toughness] < k_mastery_grandmaster
 		    && (primary_skill_count < k_primary_skill_limit || get_skill(k_skill_toughness) > k_mastery_none)
-		    && m_level >= m_last_toughness_offer + 3 && allowed_skills.test(k_skill_toughness))
+		    && m_level >= m_last_toughness_offer + 3 && allowed_skills[k_skill_toughness])
 		{
 			skill.type = k_skill_toughness;
 			skill.mastery = t_skill_mastery(get_skill(k_skill_toughness) + 1);

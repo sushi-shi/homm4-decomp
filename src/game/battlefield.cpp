@@ -3227,7 +3227,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	t_map_point_2d                  remainder(0, 0);
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
-	t_map_point_2d                  target_center; // never used; the debug build calls its constructor too, the seventh one without arguments
+	t_map_point_2d                  target_center; // Dead in retail (never used): the debug build calls its constructor too, the seventh one without arguments
 	std::list<t_attackable_object*> checked;
 	int                             limit;
 	int                             length;

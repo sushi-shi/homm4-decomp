@@ -168,7 +168,7 @@ namespace
 	}
 }
 
-// Chosen, not proven: `location` declared in its loop, and set_center_horizontal at one of the
+// Evidence: chosen, not proven: `location` declared in its loop, and set_center_horizontal at one of the
 // first seven texts. Only the sum of what they cost is known, from the calls that this build and
 // the Chinese one still copy. A t_window for one of the pictures of a visible location fits as well
 // as the loop, and any other of the seven texts as well as m_garrison_text.

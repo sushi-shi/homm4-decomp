@@ -89,6 +89,10 @@ reason to write what nobody would write.
 | `bool b = f() == 0` | 0 | `bool b = !f()` | +1 |
 | `P& q = *p` | 0 | `P const& q = *p` | +2 |
 | `int a` | 0 | `int const a` | +2 |
+| a parameter `int a` | 0 | `int const a` | +1 for each use |
+| `x * 700` | 0 | `x * 7 * 100` | +2 |
+| nothing | 0 | `a;` as a statement | +3 |
+| nothing | 0 | `(void)a;` | +5 |
 | end of a `void` function | 0 | with `return;` | +1 |
 | a pointer or an object as it is | 0 | handed on as its base class: `map.get(point_3d)` for a `t_map_point_2d const&` | +3 |
 | a member of the object's own class | 0 | a member that a base class has, at any depth | +2 |
@@ -119,6 +123,11 @@ Braces round single statements were no habit of the team that our text has lost.
 exact functions would lose a call or a copy, with them only round the arms of an `if` with `else` 7 of 221, among them the reading
 functions `t_hero::read`, `t_hero::write`, `t_creature_array::read_version` and that of the map header.
 
+For a loop whose body is one statement the traces of 563 units say more. When that statement is an `if` or another loop, nine
+exact functions need the braces and two cannot have them. When it is a simple one, none needs them and nine cannot have them,
+among them `t_battlefield::initialize` 0x00561150 (95.90 with them, compiled with both compilers). A closing `return;` was no
+habit either: of 210 exact functions that return nothing and take an object with a destructor by value, 50 would have other calls.
+
 `++i`, `i++` and `i += 1` cost the same, and so do two variables in one declaration or in two, and a value in the
 declaration or in a statement behind it. The declaration of a class does not count either: `struct` or `class`, who may use a
 member, a copy constructor of its own, members that stand in a base class, in a structure or in a union, `mutable`, a `const` member function, `throw()`; nor
@@ -148,13 +157,19 @@ four and one calls of a member function under `if (false)` is exact with both co
 | defined in another unit | no body here. If the original has a copy, the body belongs into a header |
 | through a pointer | a virtual call or a call through a variable |
 | not inline, cost N of 175 or more | an ordinary function that is too large to be kept |
-| the first pass keeps no copy of it | it takes `...` |
+| the first pass keeps no copy of it | it takes `...`, or stands under `#pragma auto_inline(off)` |
 | has a try block, has a \_\_try block, is naked | |
 | has exception states, the caller has none | the callee owns an object with a destructor, and nothing in the calling function itself does |
 | has exception states, called from a copy | the code of the pass has this case; no call of our units is one |
 | recursive | the function is being copied already |
 | an argument is an object that is built in place | an object with a constructor is passed by value and built on the stack by a conversion or another constructor. Neither that call nor the calls among its arguments are copied |
 | returns an object and has exception states | **the copy is made, paid for and then thrown away.** `operator+` of `std::string` is the usual case: each costs the budget 73 |
+
+Apart from these, an ordinary function that is a call although the budget has room for it costs 175 or more. C1XX.DLL clears the
+mark for copies through a second switch too (SP5, 0xd8120), but of 64 small test functions only the one under the pragma and the
+one with `...` lost it: statics of a function, a file and a class, thread and imported variables, local classes, unnamed namespaces, `goto`,
+`throw()`, `__asm`, `try`, `_alloca`, recursion and calling conventions all keep it. Six more places clear the switch for a
+symbol of a kind that we have not identified.
 
 ## Against the original
 

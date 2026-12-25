@@ -37,9 +37,9 @@ have written it from the program's bytes. Six are missing, and with them 2,876 b
 What they imported counts, too. LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those included that it drops later.
 The order of the original's import tables comes out for few sets of dropped imports, and one of them has the Rich header's sum:
 13 of WSOCK32, 3 of KERNEL32, one each of USER32, ole32 and mss32, and 7 of KERNEL32 that only the libraries need. LIBCMT's
-strncpy, tolower, strchr and clock stand right in front of the entry point: these objects were the first to name them, as the last on
-the line. clock brings GetSystemTimeAsFileTime into the import table. So one more object stands behind the three. It holds only these
-four names, as a stand-in for what the dropped functions called: LINK takes the four out of LIBCMT where the original's did.
+strncpy, _strdup, tolower, strchr and clock stand in front of the entry point: these objects were the first to name them, the last
+on the line. clock brings GetSystemTimeAsFileTime into the import table. So one more object stands behind the three. It holds only
+these five names, as a stand-in for what the dropped functions called: LINK takes them out of LIBCMT where the original's did.
 
     cause of an unresolved symbol
     wrong name     we have the function or variable with another type or as a static, and the map of 2002 does not know this name
@@ -69,7 +69,7 @@ SCRIPT = ROOT / "src/game/heroes4.rc"
 #: Files of GameSpy's library in C, in the order of their data. LINK kept nothing else of them.
 DATA_ONLY = ("gamespy_query", "gamespy_md5", "gamespy_platform")
 #: What functions of the C objects called that LINK dropped, in the order in which LIBCMT's objects stand.
-CALLED = ("_strncpy", "_tolower", "_strchr", "_clock")
+CALLED = ("_strncpy", "__strdup", "_tolower", "_strchr", "_clock")
 #: Seconds. LINK needs three minutes alone, and the machine is shared.
 LIMIT = 1800
 OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86",

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import struct
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -93,17 +94,21 @@ class Pe:
 
     def imports(self) -> dict[int, tuple[str, str]]:
         """IAT slot -> (DLL, name or `#ordinal`)."""
-        slots, descriptor = {}, self.directories[1][0]
-        while (names := self.dword(descriptor)) or self.dword(descriptor + 12):
-            dll = self.cstring(self.dword(descriptor + 12)).decode("latin-1")
-            slot = self.dword(descriptor + 16)
-            names = names or slot
-            while entry := self.dword(names):
+        return {slot: (dll, name) for _, dll, entries in self.import_tables() for _, slot, name, _ in entries}
+
+    def import_tables(self) -> Iterator[tuple[int, str, list[tuple[int, int, str, int]]]]:
+        """(descriptor, DLL, its functions), each function as (entry of the lookup table, IAT slot, name or `#ordinal`, place of its
+        hint and name, 0 for an ordinal)."""
+        descriptor = self.directories[1][0]
+        while (lookup := self.dword(descriptor)) or self.dword(descriptor + 12):
+            slot, entries = self.dword(descriptor + 16), []
+            lookup = lookup or slot
+            while entry := self.dword(lookup):
                 name = f"#{entry & 0xFFFF}" if entry >> 31 else self.cstring(entry + 2).decode("latin-1")
-                slots[slot] = (dll, name)
-                names, slot = names + 4, slot + 4
+                entries.append((lookup, slot, name, 0 if entry >> 31 else entry))
+                lookup, slot = lookup + 4, slot + 4
+            yield descriptor, self.cstring(self.dword(descriptor + 12)).decode("latin-1"), entries
             descriptor += 20
-        return slots
 
     def loaded_imports(self) -> list[tuple[str, str]]:
         """(DLL, name) as LINK loaded them, which is the order of their hints. An import by its number has none."""

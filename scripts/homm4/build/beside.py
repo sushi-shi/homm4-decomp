@@ -7,13 +7,15 @@
 A field is an address that LINK filled in, and it counts by what it means:
 
     equal       both sides have one name for it. A string, a real number and the record of a class are named by what they hold, and
-                the tables of exceptions belong to the one function that refers to them
+                the tables of exceptions belong to the one function that refers to them. Type information without a name there is
+                equal if all that it holds is, down to the names of the classes
     unknown     it has no name there, but all that refer to it agree on one place in ours
     different   any other
 
 A function counts with all its bytes, the filler behind it included, or not at all: one different field makes it different, one unknown
 field makes it unknown. Of data each group of four bytes counts for itself. What nothing equal leads to counts as different.
-The names of ours come from LINK's map and the objects it read, those of the original from build/gen/symbol_names.tsv.
+The names of ours come from LINK's map and the objects it read, those of the original from build/gen/symbol_names.tsv. The import
+tables have theirs from the DLLs and functions that they name.
 """
 from __future__ import annotations
 
@@ -29,6 +31,7 @@ from homm4 import model
 from homm4.build import vendor
 from homm4.compile import cc
 from homm4.core import coff, tables, tsv
+from homm4.core.pe import Pe
 
 #: `call`, `jmp` and the long conditional jumps, each in front of a distance of 4 bytes.
 RELATIVE = re.compile(rb"[\xe8\xe9]|\x0f[\x80-\x8f]", re.S)
@@ -37,11 +40,23 @@ CLASS = re.compile(rb"\.\?A[UVW][^\0]+\0")
 #: What is named by its contents, and what belongs to one function.
 REAL, TEXT = re.compile(r"__real@(\d+)@"), "??_C@_"
 INSIDE = re.compile(r"\$|_?\?\$S|_\$S|__(?:eh|unwind|try|catch|TI|CT)")
+TYPE = re.compile(r"\?\?_R[1-4]")
 FILLER = 16
 DIFFERENT, UNKNOWN, EQUAL = range(3)
 
 Fields = list[tuple[int, int]]          # (RVA there, RVA in ours)
 Name = tuple[str, str]                  # the unit of a static or `-`, and the name
+
+
+def import_names(image: Pe) -> Iterator[tuple[int, str]]:
+    """The import tables behind the slots: the record of each DLL, its entries in the lookup table, and the hints with the names."""
+    for descriptor, dll, entries in image.import_tables():
+        yield descriptor, f"{dll} imports"
+        yield image.dword(descriptor + 12), f"{dll} name"
+        for lookup, _, name, hint in entries:
+            yield lookup, f"{dll} lookup {name}"
+            if hint:
+                yield hint, f"{dll} hint {name}"
 
 
 class Piece(NamedTuple):
@@ -79,6 +94,8 @@ class OurNames:
                 public[symbol.name] = symbol.rva, symbol.object
         for rva, (_, name) in self.image.imports().items():
             self.names[rva].add(("-", f"__imp__{name}"))
+        for rva, name in import_names(self.image):
+            self.names[rva].add(("-", name))
         for path in sorted(objects.glob("*.obj")):
             self.follow(path.stem, coff.Coff.read(path), public, static)
         self.sites = sorted(set(self.sites))
@@ -150,6 +167,9 @@ class Beside:
         self.slots = self.theirs.imports()              # the loader fills them: what the file has in them is no field of the program
         for rva, (_, name) in self.slots.items():
             self.names[rva] = {("-", f"__imp__{name}")}
+        for rva, name in import_names(self.theirs):
+            self.names[rva] = {("-", name)}
+        self.slots |= {lookup: (dll, name) for _, dll, entries in self.theirs.import_tables() for lookup, _, name, _ in entries}
         self.size = {function.rva: function.size for function in tables.functions()}
         self.starts, self.absolute = sorted(self.size), tables.relocs()
         self.place = dict(images.place)
@@ -208,6 +228,8 @@ class Beside:
         for rva, places in self.votes.items():
             place = places.most_common(1)[0][0]
             if (owner := self.owner(rva)) is None:
+                if self.in_filler(rva):                 # the letters of a text, no address
+                    continue
                 sides = self.theirs.section_at(rva), self.ours.section_at(place)
                 if None not in sides and sides[0].name == sides[1].name:
                     self.known[rva] = place
@@ -221,6 +243,11 @@ class Beside:
         """The function there that holds the address."""
         at = bisect_right(self.starts, rva) - 1
         return self.starts[at] if at >= 0 and rva < self.starts[at] + self.size[self.starts[at]] else None
+
+    def in_filler(self, rva: int) -> bool:
+        """Whether the address stands between two functions there, where only filler is."""
+        after = bisect_right(self.starts, rva)
+        return 0 < after < len(self.starts) and self.starts[after] - self.starts[after - 1] - self.size[self.starts[after - 1]] < FILLER
 
     def regions(self) -> Iterator[tuple[int, int]]:
         """What is known there besides functions, each up to the next thing that is known there or has a name in ours."""
@@ -311,9 +338,24 @@ class Beside:
             return EQUAL if self.known.get(there) == here else DIFFERENT
         if names and there in self.names:
             return EQUAL if any(self.agree(one, other) for one in self.names[there] for other in names) else DIFFERENT
+        if names and all(TYPE.match(name) for _, name in names) and self.same_type(there, here):
+            return EQUAL
         if not names and (at := bisect_left(self.labels, here)) and there - (inside := here - self.labels[at - 1]) in self.names:
             return self.verdict(there - inside, here - inside)          # in the middle of a variable
         return UNKNOWN if self.known.get(there) == here else DIFFERENT
+
+    def same_type(self, there: int, here: int) -> bool:
+        """Whether type information without a name there holds what ours holds:
+
+            ??_R4 offset, class ---> ??_R3 ---> ??_R2 ---> ??_R1 of each base: place, class ---> ??_R0 with the name
+        """
+        at = bisect_right(self.mine.placed, (here, 1 << 32)) - 1
+        section = self.theirs.section_at(there)
+        if at < 0 or self.mine.placed[at][0] != here or section is None or section.name != ".rdata":
+            return False
+        size = self.mine.placed[at][1] - here
+        equal, fields = self.compare(there, here, size)
+        return equal == size and all(self.verdict(*field) == EQUAL for field in fields)
 
     @staticmethod
     def agree(one: Name, other: Name) -> bool:

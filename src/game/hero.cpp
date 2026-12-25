@@ -2304,10 +2304,10 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 		map.add_mapped_name(get_name(false), this);
 	if (m_portrait_id >= 0)
 	{
-		// Evidence: the assertion is that of the debug build: a function of the hero that gives
-		// a number, operator!= of two places on the map, which no other function of this unit
-		// needs, and a choice between 1 and 0. That it asks for the priority is a guess.
-		assert(get_nobility_priority() == (m_nobility_town_location != k_nobility_town_position_not_in_use ? 1 : 0));
+		// Evidence: the debug build has an assertion here: it compares a number that a function
+		// of the hero gives with 1 or 0, and operator!= of a place in the hero and a constant one
+		// chooses between them. What it asks is not known. It is not the priority of nobility: a
+		// hero in the garrison of a town has -1 there before the first pass.
 		if (pass == 0)
 		{
 			t_default_hero hero;

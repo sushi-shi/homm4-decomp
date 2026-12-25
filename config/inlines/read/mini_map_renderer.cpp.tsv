@@ -1,12 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 -::draw_rect(const t_screen_rect &, t_abstract_bitmap<unsigned short> &, unsigned short, const t_screen_rect &)	51e65825325a	names1	equal to 2002
+-::get_color(const t_abstract_adventure_map &, const t_shroud_transition_map *, const t_tile_color_map *, const std::vector<unsigned short> &, int, const t_level_map_point_2d &, bool, bool)	4631b461448e	names1	the tile colors are Complete's, else the statements of 2002
 -::get_lit_terrain_color(const t_abstract_adventure_map &, const t_level_map_point_2d &, const t_abstract_adventure_tile &, int, bool, bool)	0bd556a11460	names1	equal to 2002
 -::get_map_data_map_ptr()	d1222caade44	names1	equal to 2002
 -::get_map_data_ptr(const t_abstract_adventure_map &)	5df1f5f9b5f1	names1	equal to 2002; statements of 2002
 -::get_player_color(t_player_color)	d3fe7b077b72	names1	equal to 2002
+-::get_player_color_source_table()	91949c655860	names1	equal to 2002 in size and calls (only its decorated name differs)
 -::get_terrain_color(const t_abstract_adventure_map &, const t_map_point_2d &, const t_abstract_adventure_tile &, int)	a191637f5d82	names1	equal to 2002
--::get_terrain_color(t_terrain_type, int)	74543b9dca89	names1	equal to 2002
+-::get_terrain_color(t_terrain_type, int)	46dcecfc5767	names1	equal to 2002
 -::get_terrain_color_source_table()	474f7d8af639	names1	equal to 2002
 -::invalidate_viewport_rect(t_screen_rect, const t_screen_rect &, t_clip_list &)	581dcc7b752b	names1	equal to 2002
 -::t_player_color_table_maintainer::build_color_table()	30c92cd195d6	names1	equal to 2002

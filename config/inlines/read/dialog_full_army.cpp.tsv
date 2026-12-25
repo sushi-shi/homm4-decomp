@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
--::t_dialog_full_army::check_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &)	283a46d97502	names1	Complete's own, not in 2002; read, nothing written out
--::t_dialog_full_army::close_click(t_button *)	7281028800e0	names1	Complete's own, not in 2002; read, nothing written out
--::t_dialog_full_army::create_full_army_window()	2b4c80a46dd4	names1	Complete's own, not in 2002; read, nothing written out
--::t_dialog_full_army::init_dialog()	566fa056e626	names1	Complete's own, not in 2002; read, nothing written out
--::t_dialog_full_army::t_dialog_full_army(t_adventure_frame *, bool, t_creature_array *, t_creature_array *)	2038b255283e	names1	Complete's own, not in 2002; read, nothing written out
--::t_dialog_full_army::t_dialog_full_army(t_adventure_frame *, t_creature_array &, t_creature_array &)	2c130d9b227b	names1	Complete's own, not in 2002; read, nothing written out
+-::t_dialog_full_army::check_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &)	283a46d97502	names1	2002 has no early test of m_can_create_army, compares the source window twice and ends with an assert of the pointer (its place and length)
+-::t_dialog_full_army::close_click(t_button *)	7281028800e0	names1	2002 makes the new army here without the remote player; its loop has two calls more, open
+-::t_dialog_full_army::create_full_army_window()	2b4c80a46dd4	names1	2002 has fewer arguments and neither the interrupted split nor the linked selection; position is default constructed there
+-::t_dialog_full_army::init_dialog()	566fa056e626	names1	2002 gives the two armies here and asks can_create_army; the window's parts are the same
+-::t_dialog_full_army::t_dialog_full_army(t_adventure_frame *, bool, t_creature_array *, t_creature_array *)	2038b255283e	names1	2002's takes only the window; frame, armies and the player at another computer are Complete's
+-::t_dialog_full_army::t_dialog_full_army(t_adventure_frame *, t_creature_array &, t_creature_array &)	2c130d9b227b	names1	2002's takes only the window; frame, armies and the player at another computer are Complete's
 -::t_full_army_listener::get_dialog() const	4d33b6809a34	names1	Complete's own, not in 2002; read, nothing written out
 -::t_full_army_listener::has_failed() const	88577cdce1a7	names1	Complete's own, not in 2002; read, nothing written out
 -::t_full_army_listener::process_message(t_counted_ptr<t_network_message>)	38b5a4dcea41	names1	Complete's own, not in 2002; read, nothing written out

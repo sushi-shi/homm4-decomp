@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 t_combat_random_number_generator::operator()(double, int, int, int)	b5d78e67987b	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_random_number_generator::operator()(int, int, int)	4aa053c06fe3	names1	Complete's own, not in 2002; read, nothing written out
+t_combat_random_number_generator::operator()(int, int, int)	8fd79ee12ae6	names1	Complete's own, not in 2002; read, nothing written out
 t_combat_random_number_generator::set_seed(long)	375f6a720c44	names1	Complete's own, not in 2002; read, nothing written out
 t_combat_random_number_generator::t_combat_random_number_generator(long, const t_battlefield *)	f2d35cdc50e6	names1	Complete's own, not in 2002; read, nothing written out
 t_combat_random_number_generator::t_key::operator<(const t_key &) const	7d3ba6322cbe	names1	Complete's own, not in 2002; read, nothing written out

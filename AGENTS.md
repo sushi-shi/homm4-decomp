@@ -97,6 +97,10 @@ that refuse to start.
   their first user, so their address does not give their place.
 - A proven name always wins, with its spelling and case. Otherwise use the style of the original:
   `snake_case`, classes `t_`, members `m_`, globals `g_`, constants `k_`.
+- A name of ours is a claim about the game, and 100% does not prove it. Look at every writer and reader before you choose one, and
+  never take a name over from a function that looks alike: in Heroes II a label `computerMonstersFlee`, copied from the human
+  player's function, stood above the branch in which the computer's hero gets experience and Necromancy raises skeletons. If the meaning is
+  not proven, choose a neutral name. A comment about what the player sees needs the code, a text or a table as its proof, not a name.
 - A type is `bool` where the decorated name says so, and receives `true` or `false`.
 - No C-style casts. Use an enum type where the decorated name proves one.
 - `vendor/` holds original library sources, unchanged.

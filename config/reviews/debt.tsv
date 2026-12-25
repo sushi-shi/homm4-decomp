@@ -367,7 +367,6 @@ same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_fo
 same function twice	src/game/dialog_network_join.cpp	*t_simple_hidden_button::is_contained *	Two classes, each in the unnamed namespace of its file.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*bottom_rect*	The debug build of 2002 constructs it: without it one call is missing there.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*right_rect*	The debug build of 2002 constructs it: without it one call is missing there.
-said to be unused	src/game/dialog_combat_results.cpp	*k_text_enemy_surrenders is never used.	The words of a Retail bug: it names the text that should be shown.
 said to be unused	src/game/new_map_options_dialog.cpp	*five unused ones are ours*	Each of them says so for itself below.
 said to be unused	src/game/simulated_combat.cpp	*and that of the target is not read. *	The words of a Retail bug: they speak of a factor that the function should have read.
 device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -424,7 +423,7 @@ bare number:in code	src/game/battlefield.cpp	if (point.column + point.row <= 54)
 bare number:in code	src/game/battlefield.cpp	m_vertices.get(*(height + 2) / 4);	The mean of four heights, rounded.
 bare number:in code	src/game/battlefield.cpp	*new t_timed_window(*	The times are in milliseconds.
 bare number:in code	src/game/battlefield.cpp	amount = *	What regeneration gives back, by the level for a hero.
-bare number:in code	src/game/battlefield.cpp	*45 - int(atan2(*	An angle in degrees.
+bare number:in code	src/game/battlefield.cpp	mouse_angle += 45;	An angle in degrees.
 bare number:in code	src/game/battlefield.cpp	int *best = 500;	More than any difference of two angles.
 bare number:in code	src/game/battlefield.cpp	int *index = (angle.angle * 4 + 45) / 90 *	The nearest of the sixteen directions, in steps of 22.5 degrees.
 bare number:in code	src/game/battlefield.cpp	*wall_step > 4)	More than four steps behind the wall nothing is seen.
@@ -561,6 +560,7 @@ bare number:in code	src/game/adventure_map.cpp	*set_id_counter(0x80000000);	A ga
 bare number:in code	src/game/adventure_map.cpp	*clockwise(direction, 3))*	Three eighths of a turn: the neighbour seen from the other cell.
 bare number:in code	src/game/adventure_map.cpp	player.gain(*	What the cheat gives.
 bare number:in code	src/game/adventure_map.cpp	int *chance = 50;	A percentage.
+bare number:in code	src/game/adventure_map.cpp	if (creature_counts* 4 < group_counts*	A quarter of the places, as the comment above the loop says.
 bare number:in code	src/game/adventure_path_finder.cpp	*radius* 3*	The path that is shown needs only the danger near the army.
 bare number:in code	src/game/adventure_path_finder.cpp	step.to.move_cost = *	The cost of a step: 100 on ordinary ground, a dirt road or the sea, 75 on a better road or a bridge.
 bare number:in code	src/game/ai_value.cpp	*(best_*nse + 1) / 20 * k_tactics_values*	Always 0: it divides whole numbers.
@@ -723,4 +723,4 @@ bare number:in code	src/game/adv_move_booster.cpp	days = 28;	A month has four we
 bare number:in code	src/game/adventure_map.cpp	*day <= 28)	A month has four weeks of seven days.
 bare number:in code	src/game/adventure_map.cpp	day = (day - material + 6) % k_days_in_week;	Keeps the number above 0: no material has a greater number.
 bare number:in code	src/game/ai_value.cpp	*add_to_backpack(*, 32000);	Behind everything that a backpack can hold.
-warning of clang:shadow	src/game/carryover_data.cpp	int count = get<unsigned short>(stream);	Another list with a length of its own; the outer one is not read behind it.
+address in a comment	include/game/va.h	*A(0x*	An example of a claim.

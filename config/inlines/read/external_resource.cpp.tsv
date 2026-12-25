@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_external_resource::get_filename()	60d4c2d8ecce	tidy1	equal to 2002
+t_external_resource::get_stream(int)	dc1ff75ba51f	tidy1	equal to 2002
+t_external_resource::t_external_resource(const char *, const char *)	d8ed74d85d90	tidy1	equal to 2002
+t_external_resource::~t_external_resource()	b4f911769096	tidy1	equal to 2002

@@ -21,7 +21,7 @@ t_army_dialog_garrison::t_army_dialog_garrison(t_ownable_garrisonable_adv_object
 	if (!m_garrison->can_remove_garrison())
 	{
 		m_creature_window->set_allow_drags(false);
-		if (m_army_window.get() != 0)
+		if (m_army_window)
 			m_army_window->set_allow_drags(false);
 	}
 	if (slot < 0)
@@ -51,8 +51,9 @@ void t_army_dialog_garrison::get_artifact_pile_position(t_adv_map_point&        
 		point = m_army->get_position();
 		return;
 	}
-	if (!t_adv_artifact_pile::scan_for_good_creation_point(*m_garrison, *m_garrison, point, pile))
-		point = position;
+	if (t_adv_artifact_pile::scan_for_good_creation_point(*m_garrison, *m_garrison, point, pile))
+		return;
+	point = position;
 }
 
 VA(0x00539f10, 0x28)

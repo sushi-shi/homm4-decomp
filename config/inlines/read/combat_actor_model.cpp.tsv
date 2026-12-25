@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_actor_model::get_cache(const std::string &, const t_screen_point &) const	1ab4108ee6ee	h4-combatwin	read beside 2002, no difference
+t_combat_actor_model::get_sequence_ptr(t_combat_actor_action_id, t_direction) const	4e0f0c05a3a4	h4-combatwin	read beside 2002, no difference
+t_combat_actor_model::t_combat_actor_model(const t_combat_actor_model &)	3ae191bcc996	h4-combatwin	the copy leaves m_sequence out; as long as 2002
+t_combat_actor_model::t_combat_actor_model(t_cached_ptr<t_combat_actor_model_definition>, double)	a0cbc5017857	h4-combatwin	read beside 2002, no difference
+t_combat_actor_model::~t_combat_actor_model()	b4f911769096	h4-combatwin	read beside 2002, no difference

@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+execute_hero_script(t_hero_scriptable_event, const t_script_context_hero &, const t_creature_array *)	b97036c37daf	tidy1	open: 2002 had an inner loop over the army with (*army)[j].method() in front of the hero's stack, and did not test the hero for 0; Complete's code has neither
+post_execute_validate(t_creature_array *)	1254ed1a1eb2	tidy1	put in: early return; equal to 2002
+select_army_by_target(t_script_army_target, const t_creature_array *, const t_creature_array *, const t_creature_array *)	ab7b0de70eb0	tidy1	equal to 2002
+select_army_by_target(t_script_army_target, t_creature_array *, t_creature_array *, t_creature_array *)	87bbaafab58c	tidy1	equal to 2002
+select_creature_array_by_target(t_script_stack_target, const t_creature_array *, const t_creature_array *, const t_creature_array *)	5d69e018b91f	tidy1	equal to 2002
+select_creature_array_by_target(t_script_stack_target, t_creature_array *, t_creature_array *, t_creature_array *)	f5a091f76bba	tidy1	equal to 2002
+select_hero_by_target(t_script_hero_target, const t_creature_array *, const t_hero *, const t_creature_array *, const t_creature_array *)	4b3303c9d19c	tidy1	put in: the garrison's branch returns by itself; equal to 2002
+select_hero_by_target(t_script_hero_target, t_creature_array *, t_hero *, t_creature_array *, t_creature_array *)	206516299c13	tidy1	put in: the garrison's branch returns by itself; equal to 2002
+select_player_by_target(t_script_player_target, const t_adventure_map *, const t_owned_adv_object *, const t_player *, const t_player *)	262afd257ef1	tidy1	put in: assert(map != 0 && target is a color) (words ours); equal to 2002
+select_player_by_target(t_script_player_target, t_adventure_map *, t_owned_adv_object *, t_player *, t_player *)	d9c332bfe27f	tidy1	put in: assert(map != 0 && target is a color) (words ours); equal to 2002

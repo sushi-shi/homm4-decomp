@@ -149,7 +149,7 @@ unsigned long t_game::idle()
 }
 
 DATA(0x00abd7b8) static t_external_string const k_text_access_cheat_menu("access_cheat_menu.cheats");
-DATA(0x00abd7a0) extern t_external_string const k_text_intro_movie("intro movie");
+DATA(0x00abd7a0) extern t_external_string const k_text_cinematic_voice_over("intro movie");
 DATA(0x00abd788) extern t_external_string const k_text_cinematic_sound_track("intro movie sound track");
 DATA(0x00abd770) extern t_external_string const k_text_storm_intro_movie("storm intro movie");
 DATA(0x00abd758) extern t_external_string const k_text_wow_intro_movie("wow intro movie");
@@ -352,7 +352,7 @@ void t_game::initialize()
 			window->init_bink(window, "storm_intro", std::string(), k_text_storm_intro_movie,
 			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
 		else
-			window->init_bink(window, "intro", std::string(), k_text_intro_movie, k_cinematic_frame_prologue,
+			window->init_bink(window, "intro", std::string(), k_text_cinematic_voice_over, k_cinematic_frame_prologue,
 			                  selects_sound_track, sound_track);
 		window->run_modal(true);
 	}

@@ -75,8 +75,8 @@ t_dialog_magic_gem::t_dialog_magic_gem(t_adventure_frame* frame)
 
 // Evidence: without a type in front, as in dialog_mana_vortex: 2002 names it as a function that returns int, but no value is
 // returned. set_center_horizontal(true) as in the other dialogs of this kind; set_justification has the same code in both builds,
-// but with it the inliner decides otherwise in five places. The offset of the hero window is one variable: 2002 has the same
-// lengths for a variable with the width of the ring, but only this one gives the code of both builds.
+// but with it the inliner decides otherwise in five places. The offset of the hero window is one variable, and the
+// width of the ring has none: only so do the code of both builds and a register at m_text in 2002 agree.
 VA(0x006c0250, 0x1320)
 t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type,
                                 t_stationary_adventure_object& object)

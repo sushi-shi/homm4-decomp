@@ -60,6 +60,7 @@ namespace mini_map_renderer_details
 		void on_adv_object_placed(int object_id);
 		void on_moving_adv_object(int object_id);
 		void on_removing_adv_object(int object_id);
+		void on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points);
 		void on_visibility_changed(int team, int level, t_vector_set<t_map_point_2d> const& points);
 		void refresh();
 		void set_obstacle_brush_layer_map(t_obstacle_brush_layer_map const& layer_map);
@@ -830,6 +831,21 @@ void t_internal_map_data::on_removing_adv_object(int object_id)
 		(*renderer)->m_impl->on_removing_adv_object(object_id);
 }
 
+// Dead in retail (never called): only the editor calls it.
+void t_internal_map_data::on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points)
+{
+	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
+	t_vector_set<t_mini_map_renderer*>::const_iterator renderer = m_renderers.begin();
+
+	for (; renderer != stop; ++renderer)
+	{
+		t_mini_map_renderer::t_impl& impl = *(*renderer)->m_impl;
+
+		if (level == impl.m_view_level)
+			impl.on_terrain_changed(points);
+	}
+}
+
 void t_internal_map_data::on_visibility_changed(int team, int level, t_vector_set<t_map_point_2d> const& points)
 {
 	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
@@ -916,6 +932,16 @@ void t_mini_map_renderer::on_removing_adv_object(t_abstract_adventure_map const&
 
 	if (map_data != 0)
 		map_data->on_removing_adv_object(object_id);
+}
+
+// Dead in retail (never called): only the editor calls it.
+void t_mini_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
+                                             t_vector_set<t_map_point_2d> const& points)
+{
+	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
+
+	if (map_data != 0)
+		map_data->on_terrain_changed(level, points);
 }
 
 VA(0x007a0a80, 0x4e)

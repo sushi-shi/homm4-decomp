@@ -155,8 +155,6 @@ main_menu	?net_async_new_player@t_main_menu@@IAE_NK@Z	reworked	process_message	T
 main_menu	?net_async_receive@t_main_menu@@IAE_NKPAEI@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 main_menu	?net_drop@t_main_menu@@IAEXPBD@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 memory_manager	?get_physical_memory_left@@YAKXZ	not determinable		get_total_physical_memory less get_allocated_memory; six bytes are not explained.
-mini_map_renderer	?on_terrain_changed@t_internal_map_data@mini_map_renderer_details@@QAEXHABV?$t_vector_set@Ut_map_point_2d@@U?$less@Ut_map_point_2d@@@std@@V?$allocator@Ut_map_point_2d@@@3@@@@Z	reworked	mini_map_renderer.cpp:576	Complete has it in t_mini_map_renderer::t_impl, with the points only.
-mini_map_renderer	?on_terrain_changed@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@HABV?$t_vector_set@Ut_map_point_2d@@U?$less@Ut_map_point_2d@@@std@@V?$allocator@Ut_map_point_2d@@@3@@@@Z	reworked	mini_map_renderer.cpp:576	Complete has it in t_mini_map_renderer::t_impl, with the points only.
 music	?play_sound@@YAXAAVt_sound@@@Z	dropped		Ours is another function of the same name, in adventure_events_spells_effect.
 network_event	??0t_network_event@@QAE@PAVt_network_session@@W4t_network_event_type@@@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
 network_event	??1t_network_event@@QAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.

@@ -8,18 +8,16 @@
 #include "format_string.h"
 #include "paint_surface.h"
 #include "resource_directory.h"
+#include "resource_traits.h"
 #include "screen_rect.h"
 #include "va.h"
-
-DATA(0x0097d618)
-static char const k_bink_prefix[] = "bink";
 
 // The name with the prefix and the extension of a resource file, if it has them not already.
 VA(0x0058c880, 0x188)
 std::string get_bink_resource_name(std::string name)
 {
 	std::string result;
-	char const* prefix = k_bink_prefix;
+	char const* prefix = t_resource_traits<t_bink_wrapper>::prefix;
 	int         length = strlen(prefix);
 
 	if (_strnicmp(name.c_str(), prefix, length) != 0)

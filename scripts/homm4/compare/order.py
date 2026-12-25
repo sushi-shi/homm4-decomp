@@ -24,7 +24,8 @@ expanded, an address, a virtual table, an exception funclet):
                      the classes in the compiler's memory. One more `extern int x;` in front, or a name of another
                      length, gives another order: it says that something in front differs, and not what
     missing          the unit's interval has a function that our object lacks
-    too early        our object needs an inline function out of line that the executable first has in a later unit
+    too early        our object needs an inline function out of line that the executable first has in a later unit. Functions that
+                     share their address with others (folds.tsv) are left out: which of the equal copies stays is LINK's choice
     initializers     our object has another number of static initializers
 
 It reads the objects of the last build and compiles nothing.
@@ -237,10 +238,11 @@ def check(unit: str) -> tuple[str, int, list[Finding]]:
     ours = bodies(comparison)
     found, present = moved(unit, comparison, ours), {body.rva for body in ours}
     end = max(comparison.theirs, default=0)
+    shared = {rva for rva, _ in there.folds}
     for rva in sorted(comparison.theirs.keys() - present):
         found.append(Finding("missing", "-", rva, rva, comparison.title(rva), f"{there.sizes[rva]:#x} bytes", 1))
     for body in ours:
-        if body.kind == "inline" and body.rva is not None and body.rva > end and not body.folded:
+        if body.kind == "inline" and body.rva is not None and body.rva > end and body.rva not in shared:
             users = [other.name for other in ours if body.rva in other.needs]
             found.append(Finding("too early", body.kind, body.rva, body.rva, body.name, f"the executable has it in "
                                  f"{tables.unit_of(body.rva)}; needed here by {', '.join(users[:3]) or 'nothing'}", 1))

@@ -60,9 +60,6 @@ void t_stoning_animation::on_idle()
 	m_battlefield.invalidate(m_creature);
 }
 
-static int const k_frozen_brightness = 500; // in parts of k_normal_brightness
-static int const k_frozen_saturation = 400;
-
 VA(0x008790a0, 0x141)
 t_freeze_animation::t_freeze_animation(t_combat_creature& creature)
 	: t_counted_idle_processor(10000 / get_combat_animation_speed()), t_counted_animation(creature.get_battlefield()),
@@ -71,41 +68,46 @@ t_freeze_animation::t_freeze_animation(t_combat_creature& creature)
 	get_combat_sound(k_spell_frozen)->play(get_sound_volume());
 }
 
+// Evidence: the debug build has five constants in this function. Four are the values of the frozen
+// colour; that the fifth is the number of steps is our reading: 244 / 16 and 400 / 16 are the
+// steps of the game, 15 and 25.
 VA(0x00879280, 0x12c)
 void t_freeze_animation::on_idle()
 {
-	int hue_delta = m_creature.get_hue_delta();
-	int brightness = m_creature.get_brightness();
-	int saturation = m_creature.get_saturation();
+	int       hue_delta = m_creature.get_hue_delta();
+	int       brightness = m_creature.get_brightness();
+	int       saturation = m_creature.get_saturation();
+	int const k_frozen_hue = 430;
+	int const k_frozen_hue_delta = 256;
+	int const k_frozen_saturation = 400;
+	int const k_frozen_brightness = 500; // in parts of k_normal_brightness
+	int const k_step_count = 16;
 
-	if (hue_delta == 256)
+	if (hue_delta == k_frozen_hue_delta && saturation == k_frozen_saturation)
 	{
-		if (saturation == k_frozen_saturation)
-		{
-			t_counted_ptr<t_freeze_animation> self(this); // the creature lets it go
+		t_counted_ptr<t_freeze_animation> self(this); // the creature lets it go
 
-			suspend_idle_processing();
-			animation_ended();
-			m_creature.set_wait_animation();
-			m_battlefield.update_state();
-			return;
-		}
+		suspend_idle_processing();
+		animation_ended();
+		m_creature.set_wait_animation();
+		m_battlefield.update_state();
+		return;
 	}
-	else if (hue_delta == 0)
+	if (hue_delta == 0)
 	{
 		saturation = 0;
 		brightness = k_normal_brightness;
 	}
-	brightness += 15;
+	brightness += (k_frozen_brightness - k_normal_brightness) / k_step_count;
 	if (brightness > k_frozen_brightness)
 		brightness = k_frozen_brightness;
-	saturation += 25;
+	saturation += k_frozen_saturation / k_step_count;
 	if (saturation >= k_frozen_saturation)
 	{
 		set_delay(40000 / get_combat_animation_speed()); // the blue creature stays for a while
 		saturation = k_frozen_saturation;
 		brightness = k_frozen_brightness;
 	}
-	m_creature.set_color(430, 256, saturation, brightness);
+	m_creature.set_color(k_frozen_hue, k_frozen_hue_delta, saturation, brightness);
 	m_battlefield.invalidate(m_creature);
 }

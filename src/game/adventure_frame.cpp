@@ -41,6 +41,7 @@
 #include "creature_detail_display.h"
 #include "creature_traits.h"
 #include "day_scroll_window.h"
+#include "debug_message.h"
 #include "default_artifacts.h"
 #include "dialog_booty.h"
 #include "dialog_campaign_score.h"
@@ -130,8 +131,6 @@
 #include "town_window.h"
 #include "turn_duration_timer.h"
 #include "windows_game.h"
-
-#include <iostream>
 
 #include "va.h"
 
@@ -420,18 +419,17 @@ t_win_lose_window::t_win_lose_window(t_window* parent, t_handler handler)
 	m_input_handler->set_input_handler(cancel_handler);
 	switch (parent->get_width())
 	{
-	default:
-		m_origin.x = 0;
-		m_origin.y = 0;
+	case 1024:
+		m_origin.x = 112;
+		m_origin.y = 84;
 		break;
 	case 1280:
 		m_origin.x = 240;
 		m_origin.y = 212;
 		break;
-	case 1024:
-		m_origin.x = 112;
-		m_origin.y = 84;
-		break;
+	default:
+		m_origin.x = 0;
+		m_origin.y = 0;
 	}
 }
 
@@ -1198,7 +1196,7 @@ t_adventure_map* t_adventure_frame::get_map() const
 VA(0x004a9d10, 0xc4)
 void t_adventure_frame::move_selected_army(t_button* button)
 {
-	if (m_selected_army.get() != 0 && m_map_window->get_object_mover() == 0)
+	if (m_selected_army.get() != 0 && !get_map_window()->get_object_mover())
 	{
 		if (get_selected_army() == 0)
 			select_army(m_selected_army.get());
@@ -1384,9 +1382,7 @@ void t_adventure_frame::dig()
 		return;
 	}
 
-	t_creature_array& creatures = army->get_creatures();
-
-	if (creatures.get_movement() < creatures.get_max_movement())
+	if (army->get_movement() < army->get_max_movement())
 	{
 		t_counted_ptr<t_basic_dialog> dialog;
 
@@ -1397,7 +1393,7 @@ void t_adventure_frame::dig()
 		dialog->run_modal();
 		return;
 	}
-	creatures.expend_all_movement();
+	army->expend_all_movement();
 	refresh_path();
 
 	int                 number = random(2);
@@ -2885,7 +2881,7 @@ void t_adventure_frame::do_town_dialog(t_town* town, t_army* army)
 
 		is_computer = owner != 0 && owner->is_computer();
 	}
-	if (m_selected_army.get() != 0 && !is_computer)
+	if (m_selected_army.get() != 0 && town != 0 && !is_computer)
 	{
 		t_level_map_point_2d const& position = m_selected_army->get_creatures().get_position();
 
@@ -4105,7 +4101,7 @@ void t_adventure_frame::select_first_item()
 VA(0x004be3e0, 0x27f)
 void t_adventure_frame::keyboard_move_army(t_direction direction)
 {
-	if (m_selected_army.get() != 0 && m_map_window->get_object_mover() == 0)
+	if (m_selected_army.get() != 0 && !get_map_window()->get_object_mover())
 	{
 		t_adv_map_point position = m_selected_army->get_position();
 		t_adv_map_point point = position + get_direction_offset(direction);
@@ -4634,6 +4630,7 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 // of this one and of the next.
 bool t_adventure_frame::net_async_disconnected(long reason)
 {
+	DEBUG_MESSAGE("net_async_disconnected\n");
 	net_drop(0);
 	return true;
 }
@@ -4837,7 +4834,7 @@ void t_adventure_frame::net_game_over(t_counted_ptr<t_network_message> message)
 	}
 	if (!is_result_only)
 	{
-		if (get<bool>(*message) == true)
+		if (get<unsigned char>(*message) == true)
 		{
 			t_owned_ptr<t_memory_buffer> image;
 
@@ -5668,18 +5665,18 @@ void t_adventure_frame::game_over(t_game_over_result result, int team, bool noti
 			{
 				t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
 
-				*message << true;
+				put<unsigned char>(*message, true);
 				*message << team;
 				get_network_manager()->send(0, message);
 			}
 
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
 
-			*message << false;
+			put<unsigned char>(*message, false);
 			*message << team;
 			if (m_full_update_needed)
 			{
-				*message << true;
+				put<unsigned char>(*message, true);
 
 				t_memory_buffer buffer;
 
@@ -5689,7 +5686,7 @@ void t_adventure_frame::game_over(t_game_over_result result, int team, bool noti
 			}
 			else
 			{
-				*message << false;
+				put<unsigned char>(*message, false);
 
 				t_owned_ptr<t_memory_buffer> image(new t_memory_buffer);
 

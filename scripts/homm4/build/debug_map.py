@@ -30,6 +30,9 @@ the link that needs it, and in the order of the first use:
     missing       no object of ours has it: a lost helper, one in our headers that nobody calls, or one that Complete dropped
     use           we have it, but only 2002 needs it in this unit: a lost call
     too early     we need it here, and 2002 first in a later unit: a call that the original did not have
+    callee        a function with the length and the calls of 2002 calls one that 2002 has nowhere: we have the wrong type or the wrong
+                  name there. Where the code is the same for two types, as for t_counted_ptr<t_adventure_object> and one of a class
+                  derived from it, nothing but this and `use` shows it
     extra         2002 has no such function: new in Complete, or ours alone
     calls, size   the same function with other calls, or only with another length: `homm4 sema shape UNIT` shows where
     order         both need it first in this unit, but it is defined at another place: of what a function needs, the compiler takes the
@@ -72,7 +75,7 @@ from homm4.core import coff, hold, linker_map, tables, tsv
 from homm4.core.project import ROOT, sources
 from homm4.core.tables import Place, Shape
 
-CAUSES = ("spelling", "types", "inline", "name", "missing", "use", "too early", "extra", "calls", "size", "order",
+CAUSES = ("spelling", "types", "inline", "name", "missing", "use", "too early", "callee", "extra", "calls", "size", "order",
           "initializers", "variable", "table", "string", "unnamed")
 QUALIFIED = re.compile(r"(?:\?\?_?[0-9A-Z]|\?).*?@@")
 UNNAMED = re.compile(r"\?%c:\\[^@]*@")
@@ -108,6 +111,7 @@ class Object:
     order: list[str] = field(default_factory=list)              # its functions
     root: dict[str, str] = field(default_factory=dict)          # inline function -> the function of the source that leads to it first
     user: dict[str, str] = field(default_factory=dict)          # function -> the first one that needs it
+    calls: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))    # function -> those that call it
     texts: dict[str, str] = field(default_factory=dict)         # name of a literal -> its text
     entries: list[str] = field(default_factory=list)            # the initializers that .CRT$XCU lists
     tables: dict[str, int] = field(default_factory=dict)        # virtual table -> its entries
@@ -179,6 +183,8 @@ def read_object(path: Path) -> Object:
         found.order.append(name)
         for fixup in section.relocations:
             if symbol.value <= fixup.offset < end:
+                if fixup.symbol.type == coff.FUNCTION_TYPE:
+                    found.calls[plain(fixup.symbol.name)].add(name)
                 needed = [fixup.symbol]
                 if fixup.symbol.section in tables_:
                     needed = [entry.symbol for entry in object_.sections[fixup.symbol.section - 1].relocations]
@@ -352,12 +358,20 @@ class Maps:
                 self.add("name", shape.unit, name, f"ours: {ours}{self.score(ours)}")
             else:
                 self.add("missing", shape.unit, name, self.where(shape))
+        same = {k for k, shape in there.items() if k in here and same_size(shape, here[k]) and shape.calls == here[k].calls}
         for shape in left.values():
-            if shape.unit in self.new:
+            if user := self.unchanged_user(plain(shape.name), same):
+                self.add("callee", user[0], plain(shape.name), f"called by {user[1]}, which has the shape of 2002{self.score(user[1])}")
+            elif shape.unit in self.new:
                 self.total["extra in units that 2002 lacks"] += 1
             else:
                 user = objects()[shape.unit].user.get(plain(shape.name)) if shape.unit in objects() else None
                 self.add("extra", shape.unit, plain(shape.name), (f"needed by {user}" if user else "") + self.score(plain(shape.name)))
+
+    def unchanged_user(self, name: str, same: set) -> tuple[str, str] | None:
+        """(unit, function) of the first caller that has the length and the calls of 2002; a static function counts for its unit only."""
+        return next(((unit, user) for unit, object_ in objects().items() for user in sorted(object_.calls.get(name, ()))
+                     if (user in same or (unit, user) in same) and unit not in self.new), None)
 
     def renamed(self, lost: list[Shape], left: dict) -> dict:
         """key there -> key here, where equal code stands between equal neighbours."""

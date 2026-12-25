@@ -102,8 +102,6 @@
 #include "visibility_point.h"
 #include "va.h"
 
-static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
-
 inline int square(int const& value)
 {
 	return value * value;
@@ -966,6 +964,36 @@ void t_adventure_map::add_player(t_counted_ptr<t_player> player)
 	m_players.push_back(player);
 }
 
+VA(0x004cf9a0, 0xe4)
+static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
+{
+	if (setup.alignment != k_town_none)
+	{
+		player.set_alignment(setup.alignment);
+		return;
+	}
+
+	t_town_type_set const& alignments = header.alignments[setup.color];
+	int                    count = alignments.count();
+
+	if (count == 0)
+	{
+		player.set_alignment(random(k_town_type_count));
+		return;
+	}
+
+	count = random(count);
+
+	t_town_type alignment;
+
+	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
+	{
+		if (alignments[alignment] && --count < 0)
+			break;
+	}
+	player.set_alignment(alignment);
+}
+
 // Evidence: the debug build neither gives a player the map nor calls set_can_be_human.
 VA(0x004cf440, 0x451)
 bool t_adventure_map::set_players(t_map_header const& header, t_player_setup const* setups)
@@ -1015,36 +1043,6 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 		m_local_player = 0;
 		return true;
 	}
-}
-
-VA(0x004cf9a0, 0xe4)
-static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
-{
-	if (setup.alignment != k_town_none)
-	{
-		player.set_alignment(setup.alignment);
-		return;
-	}
-
-	t_town_type_set const& alignments = header.alignments[setup.color];
-	int                    count = alignments.count();
-
-	if (count == 0)
-	{
-		player.set_alignment(random(k_town_type_count));
-		return;
-	}
-
-	count = random(count);
-
-	t_town_type alignment;
-
-	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
-	{
-		if (alignments[alignment] && --count < 0)
-			break;
-	}
-	player.set_alignment(alignment);
 }
 
 // Evidence: this reader and the next two compare a member of the header with a small number
@@ -1166,7 +1164,7 @@ bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_m
 			number++;
 		if (number >= m_players.size())
 			return false;
-		if (get<bool>(stream))
+		if (get<unsigned char>(stream))
 			m_players[number]->set_max_level(get<unsigned short>(stream));
 		else
 			m_players[number]->clear_max_level();
@@ -6614,6 +6612,10 @@ void t_adventure_map::set_next_player(t_adventure_frame* frame)
 	set_current_player(player_number);
 }
 
+// Retail bug: if an army without an owner began the saved combat, the next day begins here, but
+// nobody does for the next player what do_end_turn() does. A human gets no start_human_turn(): the
+// timed events of that day, the caravans, the messages, the limit of the turn and the automatic
+// save are lost. See t_saved_combat::launch.
 VA(0x004e5d80, 0x98)
 void t_adventure_map::resume_turn(t_adventure_frame* frame)
 {

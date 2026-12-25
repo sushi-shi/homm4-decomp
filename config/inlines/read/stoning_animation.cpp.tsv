@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_freeze_animation::on_idle()	5bb47b0ae8e4	not explained: 35 bytes more between get_saturation and self in 2002, 2 less behind update_state; at the start and the end it saves one register more and has one local less
+t_freeze_animation::on_idle()	f9a4683eaaf2	compiled with five local constants of an int (7 bytes and one place in the frame each) and both conditions in one if, put in: equal to 2002 in size and calls; Complete and the Chinese edition: exact. Which five is our reading: the four values of the colour and 16 steps, from which 15 and 25 follow; before: not explained: 35 bytes more between get_saturation and self in 2002, 2 less behind update_state; at the start and the end it saves one register more and has one local less
 t_freeze_animation::t_freeze_animation(t_combat_creature &)	3735c7bc26e9	equal to 2002
 t_stoning_animation::on_idle()	71e45c956b12	equal to 2002
 t_stoning_animation::t_stoning_animation(t_combat_creature &, int)	519b54e5c191	equal to 2002

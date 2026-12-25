@@ -103,6 +103,11 @@ the link is left out where it no longer fits the program, and more is unknown th
                                                                                           +--> link-diff --write -----> link_state.tsv
 ```
 
+`homm4 link-diff --causes` gives every byte that `--beside` does not find equal exactly one cause, and lists what is a mistake of ours:
+other contents, another length, a field that means something else. The rest is the choice among equal functions, the order of type
+information, or a thing without a name. It also counts what stands out of order, and names the exact functions whose cleanups do
+(`homm4.build.causes`). It reads the same files as `--beside` and `build/gen/funclets.tsv`.
+
 `homm4 link-diff --merged` lists the functions that LINK made one in the original and not in ours, or the other way round. It pairs
 the two images by the slots of their virtual tables, which also name the adjustors. LINK merges only functions whose checksums are
 equal ([the rule](../matching/README.md#what-the-choice-among-equal-functions-says)), so it says what the compiler put into each.
@@ -168,7 +173,8 @@ of what Visual C++ writes into an object.
 The map of our debug build beside that of October 2002, `homm4 debug-map`. What Complete changed since then has its reason in
 `reviews/debug_map.tsv`, and a function that we lack its verdict in `reviews/absent.tsv`; the model asks the same tables before it
 reports a name that differs from homm4-symbols. `homm4 debug-map --numbers UNIT` compares only the numbers of the initializers and says
-which headers stand in front of the first one that differs.
+which headers stand in front of the first one that differs. `--cause callee` finds the wrong types that Complete cannot show, because
+the code is the same: a function with the length and the calls of 2002 cannot call something that 2002 has nowhere.
 
 ```
  debug/UNIT.obj, of here or of the main checkout --> link/debug.map --\

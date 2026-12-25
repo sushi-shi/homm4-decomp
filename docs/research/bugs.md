@@ -309,6 +309,13 @@ All of it is read in the code; the tables agree with it.
 - **The Great Library opens all levels of spells only in its own town.** The text says that all Institutes of Magic of the player have
   spells as if they were Level 5. Another town of Order gets them only when something is built there, whatever it is. Take two such
   towns and look into the institute of the other one. (read, `0x0089B780`)
+- **The window with all creatures of a town says a growth that is one too low.** With a governor or another bonus the growth of a week
+  is seldom a whole number. The window of the town rounds it, and this one cuts it off. A town of Life with a governor of Basic
+  Nobility gets 9.9 pikemen: "10" in the town, "9" here. It is so for 119 of the 240 pairs of a dwelling and a level of Nobility. The
+  creatures that come are right. (read and computed, `0x005C5C00`, `0x008B79F0`)
+- **The window for a caravan tells of armies that you cannot see.** It looks for the way around all hostile armies, also those in the
+  fog. So "blocked by the enemy" where the map shows nobody, or more days than the way is long, means that somebody stands there. Look
+  at a town of yours on the other side of ground that you have seen once and do not see now. (read, `0x0068DEE0`, `0x004FE640`)
 - **The Festival of Life helps every town of the player.** The text says 25% more creatures for the other Strongholds, and the game
   gives them to towns of every kind. (read, `0x00898310`)
 - **The Undead Transformer makes more than it promises.** Its window speaks of ghosts for creatures of level 3 and 4. Those of
@@ -329,6 +336,8 @@ All of it is read in the code; the tables agree with it.
 
 ## The map
 
+What each place gives, to whom and how often is on [a page of its own](places.md).
+
 - **The X in the dialog of a One-Way Portal can send the army through it all the same.** The dialog shows three exits. If you
   move the bar down and then close it with the X or Escape, the army stands at the exit in front of the first one shown. It takes a
   portal with four exits or more. Five maps have one: "Shadows in the Forest", "There's Gold in Them Thar Hills!", "Last Man
@@ -348,6 +357,19 @@ All of it is read in the code; the tables agree with it.
 - **After loading nobody remembers which dwellings they have seen.** A right click on one that you have visited tells how many
   creatures wait there: "You can recruit 23 halflings here." Save, load, right click again without a hero near it: "Halflings can be
   recruited from here." Your own dwellings are not forgotten. (seen, `0x0043CD50`)
+- **A tavern on the map often has the next hero already in the morning.** The text says that it "generally takes another seven days",
+  but the week begins when a hero comes, and not when you hire. Go to a tavern in the second week or later, hire, wait one night and
+  hire again. In a town the week begins with the hiring. The maps of the game have 50 such taverns, on 33 maps. (read, `0x00470DF0`)
+- **The lodges show 2 points of movement and give none on that day.** The Brimstone Lodge, the Winter Lodge, the Desert Hut, the
+  Barbarian's Camp and the Wet Log Inn note their gift for the ground first, and then the game takes the army for one that has been
+  there today. The points come with the next six mornings. Look at the movement before and after. (read, `0x00448EA0`, `0x00641FC0`)
+- **"(no benefit)" at the Stables is not true on another day.** Who comes back has the full 7 days again, 28 at a Rally Flag. Only the
+  points of the day are not given twice, though the dialog shows them. (read, `0x00448950`, `0x00641FC0`)
+- **The Cartographer says that you climbed on it**: "Your legs feel like rubber after climbing all the way to the top of this
+  Cartographer, but look at that view!" It is the text of the towers. Its own is in the game, and nothing shows it. (read,
+  `0x008425E0`)
+- **A Sea Sanctuary does not say what it costs**: 200 gold a day, as on land, where the text tells it. (read, `0x0080B120`)
+- **The Trading Post shows its name where the marketplace explains how to trade.** (read, `0x00474110`)
 - **Wrong sounds.** The dialog of a Sign plays the sound of a shipyard, that of a Shipyard or Ferry the one of a shrine, and that of a
   Shrine the one of a sign. (read, `0x0046DB80`, `0x005022A0`)
 - **Half of the mines fall silent.** Of the gold mines, for example, those that look to the same side as the first one you come near
@@ -443,8 +465,10 @@ How they think, what they count and what they forget is told on [a page of its o
   gives the computer 1 to 1.5, by the difficulty. So on the hardest level the army hits 1.8 times as hard as they expect, and
   banks lie untouched beside strong armies. For dwellings, garrisons and abandoned mines they have it right. (read, `0x0064B7E0`,
   `0x0064B9B0`, `0x00479000`)
-- **The Brimstone Lodge, the Winter Lodge, the Desert Hut, the Barbarian's Camp and the Wet Log Inn** give their armies no
-  movement for the day, as they do yours. (read, `0x00448EA0`)
+- **The Brimstone Lodge, the Winter Lodge, the Desert Hut, the Barbarian's Camp and the Wet Log Inn** give their armies only the way
+  over bad ground. Yours get 2 points of movement on each of the next six days, too. (read, `0x00448EA0`)
+- **They take a Witch's Hut for a Beastmaster's Hut** until they know its skill, and count what skills of might are worth to their
+  army. (read, `0x0058C270`)
 - **The Veteran's Guild and the Library are worth nothing to them, and their heroes learn nothing there.** The game asks what the
   Basic level of a skill would be worth, which the hero has already. That is 0 and less than the price, and the value for every
   hero becomes a division of 0 by 0. (read, `0x0051A420`)
@@ -634,9 +658,9 @@ What the screen keeps from one player to the next is in [a table](turn-change.md
   Down, and click on "Combat" again: nothing happens until you have clicked on another tab. (read, `0x0086AC70`)
 - **The kingdom overview moves the map to your first hero.** Scroll the map away from all heroes, open the overview and close it again.
   (read, `0x00754EE0`)
-- **The kingdom overview leaves out what heroes in towns bring in.** It counts mines, towns, armies and garrisons, but not those who
-  stay inside of a town, a caravan or a sanctuary. The gold does come. Take a hero with Estates, look at the gold for each day, move
-  the hero into the town and look again. (read, `0x007E10F0`)
+- **The kingdom overview leaves out what heroes in towns bring in, and the Treasury.** It counts mines, towns, armies and garrisons, but
+  not those who stay inside of a town, a caravan or a sanctuary, and of a town only what its hall and its grail bring. The gold does come.
+  Take a hero with Estates, look at the gold for each day, move the hero into the town and look again. (read, `0x007E10F0`)
 - **The kingdom overview.** The frame around the chosen army stays where it is when the list scrolls, and then marks another one.
   (read, `0x00754CD0`) Without heroes the list of heroes keeps the scrollbar of the list before it. (read, `0x007580F0`) For a hero
   it shows the damage of level 1, whatever the level is, and as experience 100 for each level and 100 more. (read, `0x00758310`)
@@ -835,6 +859,10 @@ the makers gave to their events; the player does not see them. How to read the s
 - **`disable_vc` and `enable_vc`** switch the usual victory, that of the last player left or of the owner of all towns, for all
   players at once, whichever player the action names. (read, `0x00837A70`, `0x00837A80`)
 - **The script of a hero for a lost combat** runs for every hero who fell, also if the side of the hero won. (read)
+- **"Build" for a building that stands already makes it new.** The creatures that wait in a dwelling are set to half a week's growth,
+  whether there were none or a hundred, and the Creature Portal starts again with waspworts. Heroes can use a Sacred Grove, an Arena, a
+  Battle Academy or the Wrestling Pits once more. A town of Nature in the east of "Isle of the Dawn" (the first map of "Another Bard's Tale")
+  does it with four dwellings at each capture. Let the event remove itself. (read, `0x00894270`; the map is measured)
 - **An event of a dwelling does not know who owns it.** "Give materials to Owner" gives nothing there, "Lose: Owner" does nothing, and
   a condition about the owner is one about nobody. It is the same for windmills, shipyards and lighthouses. Towns, mines and armies
   are right. (read, `0x0082FF50`)

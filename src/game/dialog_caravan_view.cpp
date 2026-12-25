@@ -8,7 +8,9 @@
 #include "bitmap_layer_window.h"
 #include "button.h"
 #include "button_cache.h"
+#include "caravan.h"
 #include "caravan_set.h"
+#include "creature_info_window.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -23,6 +25,7 @@
 #include "simple_dialog.h"
 #include "standard_fonts.h"
 #include "text_window.h"
+#include "town.h"
 #include "town_list.h"
 
 #include "va.h"
@@ -60,7 +63,7 @@ t_external_string const k_location_self("caravan_view.location_self");
 DATA(0x00ab8a70)
 t_external_string const k_location_other("caravan_view.location_other");
 DATA(0x00ab8a68)
-t_bitmap_group_cache k_view_bitmaps("dialog.caravan_view");
+t_bitmap_group_cache const k_view_bitmaps("dialog.caravan_view");
 }
 
 VA(0x00695fa0, 0xc8)

@@ -40,12 +40,16 @@ Comments go by rules, one sentence at a time ([comments.py](../../scripts/homm4/
 
 So a comment here keeps what the game does and what we know about it in different paragraphs, the second behind `Evidence:`. If a
 sentence is missing there or makes no sense, divide the comment here; the rules need no exception for it. The command also stops when
-one of our words or addresses is left, and when a link of a page leads nowhere.
+one of our words or addresses is left, and when a link of a page leads to a file or a heading that is not there.
 
 The pages of `docs/` are made from ours ([guide.py](../../scripts/homm4/clean/guide.py)), without addresses and witnesses, so that each
 fact is written once. A new section goes over by itself. The command stops when one of our pages or a section named in `PAGES` is gone, or
-when too few words of a page go over, and it names each page of ours that no page there is made from. The README, the page about the exact build, `flake.nix`, the CMake files and the tools of the branch are in
-[project/](../../scripts/homm4/clean/project).
+when too few words of a page go over, and it names each page of ours that no page there is made from. The README, the page about the
+exact build, `flake.nix`, the CMake files and the tools of the branch are in [project/](../../scripts/homm4/clean/project).
+
+The branch has no figures of the match, so none can be old: `tools/compare.py` measures what the reader has built. A few sentences say
+that the work is not finished. The command compares them with `config/match_baseline.tsv` and `config/link_state.tsv`, and stops when
+one is no longer so (`UNFINISHED` in [source.py](../../scripts/homm4/clean/source.py)).
 
 ## Libraries
 

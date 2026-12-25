@@ -550,6 +550,8 @@ static double get_estimated_hand_of_death_value(t_combat_creature const& caster,
 	return result;
 }
 
+// Retail bug: Fire Bolt has no value for the computer in the table of the spells. A caster who
+// knows nothing better counts as harmless.
 VA(0x005ec780, 0x31c)
 double t_combat_creature::get_ai_estimated_value(t_spell spell) const
 {
@@ -1394,6 +1396,12 @@ int t_combat_creature::get_ranged_damage(t_combat_creature const& target, int da
 	return damage;
 }
 
+VA(0x005ef120, 0x79)
+int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell) const
+{
+	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
+}
+
 // Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
 // the spell active the number went down again, by the power of the spell or by `count`,
 // whichever is less. This version counts them all, so the angel finds no bodies of creatures
@@ -1404,12 +1412,6 @@ int t_combat_creature::get_ranged_damage(t_combat_creature const& target, int da
 void t_combat_creature::increase_permanent_death_count(int count)
 {
 	m_permanent_deaths += count;
-}
-
-VA(0x005ef120, 0x79)
-int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell) const
-{
-	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
 }
 
 // Dead in retail (never called): does the same as change_spell_points.
@@ -1897,6 +1899,7 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 	case k_spell_summon_stinkbug:
 		duration = 1;
 		break;
+	// The text of the ability says one turn, that of the spell two.
 	case k_spell_terror:
 		duration = 2;
 		break;
@@ -2247,6 +2250,8 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	return length >> 4;
 }
 
+// Retail bug: under the lowered bridge of an open gate lies the moat. Who stands there counts as
+// standing in the water, though the search for ways leaves out the cells with has_gate().
 static bool check_water(t_combat_creature const& creature)
 {
 	t_battlefield&            battlefield = creature.get_battlefield();
@@ -4699,7 +4704,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	::write(stream, m_unused_values, sizeof(m_unused_values));
 	put<short>(stream, m_block_chance);
 	put<short>(stream, m_default_spell);
-	put<unsigned char>(stream, m_is_defending);
+	put<signed char>(stream, m_is_defending);
 	put<short>(stream, m_defense_bonus);
 	::write(stream, m_defense_factors, sizeof(m_defense_factors));
 	put<unsigned char>(stream, m_got_bad_luck);

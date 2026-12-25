@@ -18,6 +18,7 @@
 #include "format_string.h"
 #include "handler.h"
 #include "key_event.h"
+#include "portrait_size.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"
@@ -137,7 +138,7 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 		t_creature_stack*            creature = &(*army)[i];
 		// Retail bug: the list gets a copy, and nothing deletes this one.
 		t_transformer_window_item*   item = new t_transformer_window_item;
-		t_cached_ptr<t_bitmap_layer> portrait = creature->get_portrait(52, false);
+		t_cached_ptr<t_bitmap_layer> portrait = creature->get_portrait(k_small_portrait_size, false);
 		t_toggle_button*             button = new t_toggle_button(point, this, false);
 
 		int row = k_ring_places[layout][i].row;
@@ -314,7 +315,7 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 
 		for (int i = 0; i < creature->get_backpack_count(); i++)
 			new_creature.add(creature->get_backpack_slot(i), true);
-		items[index].portrait->set_bitmap(get_creature_portrait(new_type, 52), false);
+		items[index].portrait->set_bitmap(get_creature_portrait(new_type, k_small_portrait_size), false);
 		items[index].button->set_help_balloon_text(get_creature_name(new_type, new_number, false, false));
 		items[index].button->enable(false);
 		items[index].number->set_text(format_string("%d", new_number));

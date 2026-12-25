@@ -5,6 +5,7 @@
 #include "create_creature_button.h"
 #include "creature_stack.h"
 #include "format_string.h"
+#include "portrait_size.h"
 #include "screen_rect.h"
 #include "toggle_button.h"
 
@@ -33,7 +34,7 @@ void t_creature_select_window::add(t_creature_stack const* creature, bool releas
 	t_handler_1<t_button*>       handler;
 	t_screen_point               point;
 	t_creature_stack*            stack = const_cast<t_creature_stack*>(creature);
-	t_cached_ptr<t_bitmap_layer> portrait = stack->get_portrait(52, living);
+	t_cached_ptr<t_bitmap_layer> portrait = stack->get_portrait(k_small_portrait_size, living);
 	std::string                  text;
 	t_toggle_button*             button = new t_toggle_button(t_screen_point(0, 0), this, m_select_one);
 

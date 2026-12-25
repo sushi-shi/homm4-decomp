@@ -17,6 +17,7 @@
 #include "hero.h"
 #include "keyword_replacer.h"
 #include "mouse_event.h"
+#include "portrait_size.h"
 #include "simple_dialog.h"
 #include "split_creatures_dialog.h"
 #include "standard_fonts.h"
@@ -434,7 +435,7 @@ void t_creature_array_window::update(bool dragging)
 		t_creature_stack&   stack = (*m_army)[i];
 		std::string         help = stack.get_right_click_text();
 
-		window.m_portrait->set_bitmap(stack.get_portrait(52, false), false);
+		window.m_portrait->set_bitmap(stack.get_portrait(k_small_portrait_size, false), false);
 		if (stack.get_number() == 0)
 		{
 			window.m_inset->set_visible(false);

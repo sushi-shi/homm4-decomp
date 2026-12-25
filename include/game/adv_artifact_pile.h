@@ -14,7 +14,6 @@
 
 class t_adventure_map;
 class t_adventure_object;
-class t_artifact_list;
 class t_creature_array;
 class t_player;
 

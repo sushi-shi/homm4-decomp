@@ -85,9 +85,9 @@ enum k_spell_effects_event_id;
 // Which of the points increase_visibility() shows.
 enum t_increase_visibility_type
 {
-	k_increase_visibility_0, // the eyes of the magi and the towers
-	k_increase_visibility_1, // the cartographers, for the nearer points
-	k_increase_visibility_2  // the cartographers, for the points farther away
+	k_increase_visibility_all, // the eyes of the magi and the towers
+	k_increase_visibility_land, // the cartographers, for the nearer points
+	k_increase_visibility_water  // the cartographers, for the points farther away
 };
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
@@ -893,6 +893,6 @@ inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const
 }
 
 // The cells that something of the size covers at the point, and one more on each side, inside a map of map_size.
-t_map_rect_2d get_visibility_rect(t_map_point_2d const& point, int size, int map_size);
+t_map_rect_2d get_visibility_rect(t_map_point_2d const& center, int scouting_range, int map_size);
 
 #endif

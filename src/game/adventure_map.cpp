@@ -515,11 +515,11 @@ namespace
 }
 
 VA(0x004cbb90, 0x7a)
-t_map_rect_2d get_visibility_rect(t_map_point_2d const& point, int size, int map_size)
+t_map_rect_2d get_visibility_rect(t_map_point_2d const& center, int scouting_range, int map_size)
 {
-	int           double_size = 2 * size;
-	t_map_rect_2d rect((point.row - double_size) / 2, (point.column - double_size) / 2,
-	                   (point.row + double_size + 1) / 2 + 1, (point.column + double_size + 1) / 2 + 1);
+	int           double_size = 2 * scouting_range;
+	t_map_rect_2d rect((center.row - double_size) / 2, (center.column - double_size) / 2,
+	                   (center.row + double_size + 1) / 2 + 1, (center.column + double_size + 1) / 2 + 1);
 	t_map_rect_2d map_rect(0, 0, map_size, map_size);
 
 	assert(intersect(rect, map_rect));
@@ -5039,9 +5039,9 @@ namespace
 	                            t_vector_set<t_visibility_point>& changes)
 	{
 		assert(team >= 0 && team < k_max_players);
-		if (type == k_increase_visibility_1 && is_water_terrain(tile.get_terrain()))
+		if (type == k_increase_visibility_land && is_water_terrain(tile.get_terrain()))
 			return;
-		if (type == k_increase_visibility_2 && !is_water_terrain(tile.get_terrain()))
+		if (type == k_increase_visibility_water && !is_water_terrain(tile.get_terrain()))
 			return;
 
 		t_tile_visibility  old_visibility = tile.get_visibility(team);
@@ -5074,7 +5074,7 @@ void t_adventure_map::increase_visibility(int team, t_level_map_point_2d const& 
                                           t_vector_set<t_visibility_point>& changes)
 {
 	increase_visibility(team, point, size, scouting_range, attack_range, k_tile_visible, anti_stealth, changes,
-	                    k_increase_visibility_0);
+	                    k_increase_visibility_all);
 }
 
 VA(0x004e1130, 0x2e0)

@@ -10,13 +10,17 @@ file	functions	changed	left
 include/game/automatic_spells.h	0	0	-
 src/game/automatic_spells.cpp	2	0	-
 include/game/banners.h	0	0	-
-include/game/basic_dialog.h	1	0	-
-src/game/basic_dialog.cpp	50	11	add_spell: 3 bytes of the frame differ from the debug build
-include/game/battlefield_cell.h	16	2	-
-src/game/battlefield_cell.cpp	18	1	-
+include/game/basic_dialog.h	1	0	comments
+src/game/basic_dialog.cpp	50	2	two definitions moved, comments; add_spell: 3 bytes longer in our debug build
+include/game/battlefield_cell.h	16	0	comments
+src/game/battlefield_cell.cpp	18	0	comments
 include/game/battlefield_metrics.h	0	0	-
-src/game/battlefield_metrics.cpp	3	1	-
+src/game/battlefield_metrics.cpp	3	0	comments
 include/game/battlefield_size.h	2	0	-
+include/game/combat_area_shader.h	0	0	comments
+src/game/combat_area_shader.cpp	27	0	comments; set_area begins with the body of clear()
+include/game/combat_area_shader_map.h	5	0	-
+src/game/combat_area_shader_map.cpp	2	0	-
 
 # 4: combat_context_coliseum to default_artifacts
 

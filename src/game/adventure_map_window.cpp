@@ -834,7 +834,7 @@ bool t_adventure_map_window::hidden_by_fog_of_war(t_adventure_object const& obje
 VA(0x004f89f0, 0x9e)
 void t_adventure_map_window::clear_spell_targeter()
 {
-	if (m_spell_targeter != 0)
+	if (m_spell_targeter.get() != 0)
 	{
 		m_spell_targeter = 0;
 		update_cursor();

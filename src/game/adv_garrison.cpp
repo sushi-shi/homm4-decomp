@@ -20,7 +20,10 @@
 #include "script_targeting.h"
 #include "va.h"
 
-static t_object_registration<t_adv_garrison> g_garrison_registration(k_adv_object_garrison);
+namespace
+{
+	t_object_registration<t_adv_garrison> g_garrison_registration(k_adv_object_garrison);
+}
 
 static int const k_version = 6;
 

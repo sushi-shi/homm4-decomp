@@ -191,6 +191,11 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	init(rect);
 }
 
+void t_skill_choice_dialog::close_click(t_button* button)
+{
+	close(true);
+}
+
 // Shows the skills in rows, one for each primary skill in the order in which they come.
 VA(0x00850be0, 0x36d)
 void t_skill_choice_dialog::set_skill_icons(t_skill_mastery const* skills)

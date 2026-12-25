@@ -7,9 +7,7 @@
 class t_steal_enchantment : public t_combat_spell_single_target
 {
 public:
-	t_steal_enchantment(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
-	{
-	}
+	t_steal_enchantment(t_battlefield& battlefield, t_spell spell);
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,

@@ -289,10 +289,7 @@ namespace
 	class t_animator : public t_idle_processor
 	{
 	public:
-		t_animator(t_town_window* window)
-			: t_idle_processor(0, 50), m_window(window)
-		{
-		}
+		t_animator(t_town_window* window);
 
 		virtual void on_idle();
 
@@ -434,6 +431,11 @@ t_bitmap_group* t_layout_cache_data::do_read(std::streambuf& stream, t_progress_
 	return result;
 }
 
+t_animator::t_animator(t_town_window* window)
+	: t_idle_processor(0, 50), m_window(window)
+{
+}
+
 VA(0x008abe50, 0x8)
 void t_animator::on_idle()
 {
@@ -482,47 +484,6 @@ void t_visiting_army_selector::choose_visiting_army_helper(t_adv_map_point const
 			return;
 		}
 	}
-}
-
-inline void t_town_window::set_detail_mode(bool shows_text)
-{
-	m_shows_text_detail = shows_text;
-	if (m_text_detail != 0)
-		m_text_detail->set_visible(shows_text);
-	if (m_icon_detail != 0)
-		m_icon_detail->set_visible(!shows_text);
-}
-
-inline void t_town_window::update_creature_windows()
-{
-	if (m_garrison_window)
-		m_garrison_window->update(false);
-	if (m_army_window)
-		m_army_window->update(false);
-}
-
-inline t_screen_point t_town_window::get_interface_origin() const
-{
-	return to_client(m_background->get_screen_rect().top_left());
-}
-
-inline bool t_town_window::local_player_owns_town() const
-{
-	return m_town->get_map()->get_local_player_number() == m_town->get_owner_number();
-}
-
-inline int t_town_window::get_recruitment_discount() const
-{
-	int result = m_town->get_garrison().get_recruitment_discount();
-
-	if (m_army != 0)
-	{
-		int army_discount = m_army->get_creatures().get_recruitment_discount();
-
-		if (result < army_discount)
-			result = army_discount;
-	}
-	return result;
 }
 
 VA(0x008ac0c0, 0xf64)
@@ -917,6 +878,15 @@ void t_town_window::create_creature_detail()
 	m_creature_detail.create(m_bitmaps, m_text_detail, text_origin, m_icon_detail, icon_origin);
 }
 
+void t_town_window::set_detail_mode(bool shows_text)
+{
+	m_shows_text_detail = shows_text;
+	if (m_text_detail != 0)
+		m_text_detail->set_visible(shows_text);
+	if (m_icon_detail != 0)
+		m_icon_detail->set_visible(!shows_text);
+}
+
 VA(0x008aff60, 0x30)
 void t_town_window::show_icon_detail(t_button* button)
 {
@@ -957,6 +927,11 @@ void t_town_window::close_garrison_window()
 		m_border->close(true);
 		m_border = 0;
 	}
+}
+
+t_screen_point t_town_window::get_interface_origin() const
+{
+	return to_client(m_background->get_screen_rect().top_left());
 }
 
 VA(0x008b0210, 0xc3e)
@@ -1610,6 +1585,20 @@ void t_town_window::do_fade()
 	}
 }
 
+int t_town_window::get_recruitment_discount() const
+{
+	int result = m_town->get_garrison().get_recruitment_discount();
+
+	if (m_army != 0)
+	{
+		int army_discount = m_army->get_creatures().get_recruitment_discount();
+
+		if (result < army_discount)
+			result = army_discount;
+	}
+	return result;
+}
+
 VA(0x008b50d0, 0x39d)
 void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 {
@@ -2220,6 +2209,14 @@ void t_town_window::build_ship(t_button* button)
 	ok_dialog(k_ship_built, false);
 }
 
+void t_town_window::update_creature_windows()
+{
+	if (m_garrison_window)
+		m_garrison_window->update(false);
+	if (m_army_window)
+		m_army_window->update(false);
+}
+
 VA(0x008b9360, 0xda)
 void t_town_window::describe_building(t_button* button, t_town_building building)
 {
@@ -2809,6 +2806,11 @@ bool t_town_window::key_down(t_key_event event)
 		}
 	}
 	return true;
+}
+
+bool t_town_window::local_player_owns_town() const
+{
+	return m_town->get_map()->get_local_player_number() == m_town->get_owner_number();
 }
 
 VA(0x008bd0f0, 0xba)

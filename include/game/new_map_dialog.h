@@ -195,7 +195,7 @@ protected:
 
 inline t_campaign_file_header& t_new_map_dialog::get_file_header()
 {
-	assert(m_files[m_selected]->get_file_header_ptr() != 0);
+	assert(m_folder_entries[m_selected_item]->get_file_header_ptr() != 0);
 	return *m_folder_entries[m_selected_item]->get_file_header_ptr();
 }
 

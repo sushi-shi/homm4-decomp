@@ -17,7 +17,7 @@
 namespace
 {
 	DATA(0x00ac18b8)
-	t_pointer_cache<t_table> const g_random_names_table("random_names");
+	t_pointer_cache<t_table> g_random_names_table("random_names");
 
 	struct t_type_string
 	{

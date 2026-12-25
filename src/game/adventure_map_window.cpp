@@ -764,9 +764,17 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 		return;
 	// Evidence: in 2002 the enemy could retreat here (attempt_retreat, then return); of that the game has only this call.
 	enemy->get_position();
-	if (enemy->get_owner_number() >= 0
-	    && !enemy->is_visible_to(army->get_owner_number() < 0 ? -1 : army->get_owner()->get_team()))
-		return;
+	if (enemy->get_owner_number() >= 0)
+	{
+		int team;
+
+		if (army->get_owner_number() < 0)
+			team = -1;
+		else
+			team = army->get_owner()->get_team();
+		if (!enemy->is_visible_to(team))
+			return;
+	}
 
 	t_adventure_path path;
 

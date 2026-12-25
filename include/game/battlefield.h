@@ -485,17 +485,9 @@ public:
 		return m_players;
 	}
 	t_point_2d<t_rational<int> >        get_logical_point(t_screen_point const& point) const;
-	int                                 get_random(int creature_id_1, int creature_id_2, int purpose) const
-	{
-		return (*m_random)(creature_id_1, creature_id_2, purpose);
-	}
 	t_combat_random_number_generator&   get_random() const
 	{
 		return *m_random;
-	}
-	int                                 get_random(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose) const
-	{
-		return (*m_random)(creature_id_1, creature_id_2, purpose) % (maximum - minimum + 1) + minimum;
 	}
 	int                                 get_range_factor(t_combat_creature const& creature, t_combat_creature const& target) const;
 	// Who is hit if the creature shoots at the target.

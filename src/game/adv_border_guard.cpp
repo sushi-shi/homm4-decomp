@@ -37,8 +37,7 @@ t_adv_border_guard::t_adv_border_guard(std::string const& model_name, t_qualifie
 }
 
 // Evidence: the debug build has the same calls, but takes the type of the tent from `new` and does
-// not give it back, and does not set the default result. The second dialog stands in the outermost
-// scope: only so its music shares no place in the frame.
+// not give it back, and does not set the default result.
 VA(0x004396e0, 0x683)
 void t_adv_border_guard::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                           t_adventure_frame* frame)

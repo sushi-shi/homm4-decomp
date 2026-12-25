@@ -366,7 +366,8 @@ bool t_abstract_town::read_events(std::streambuf& stream, int version)
 	if (version < 9)
 	{
 		// The triggerable and the continuous events stand in one list. The test of the version
-		// there is always true: read_old_timed_event asks for script_version in its place.
+		// there is always true: read_old_timed_event asks for script_version in its place. No
+		// player can notice it, since the first release already wrote version 19.
 		while (count > 0)
 		{
 			std::string name;

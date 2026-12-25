@@ -1,5 +1,5 @@
-// Places that let an army move farther: stables, an oasis and others for some days, and a
-// pathfinder, who makes one kind of terrain easier for seven days.
+// Places that let an army move farther: stables, an oasis and others for some days, and the lodges
+// and huts with the keyword pathfinder, which make one kind of terrain easier for seven days.
 //
 // Evidence: the debug map has the class.
 #ifndef ADV_MOVE_BOOSTER_H

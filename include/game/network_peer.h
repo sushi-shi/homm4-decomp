@@ -1,6 +1,7 @@
 // The connection of this computer to the others of a network game, through DirectPlay.
 //
-// Evidence: the type information of the exception that the constructor throws names the class. The names of its members are ours.
+// Evidence: the type information of the exception that the constructor throws names the class. The
+// names of its members are ours.
 #ifndef NETWORK_PEER_H
 #define NETWORK_PEER_H
 

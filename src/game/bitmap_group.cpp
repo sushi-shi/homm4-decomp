@@ -60,7 +60,7 @@ t_iterator binary_find(t_iterator first, int count, t_key key, t_compare is_less
 
 // Dead in retail (never called). Layers without a width do not count.
 //
-// Evidence: the debug build of 2002 has these calls at these distances; width() could also be height().
+// Evidence: the debug build has these calls at these distances; width() could also be height().
 t_screen_rect t_bitmap_group_24::get_rect() const
 {
 	const_iterator ptr = begin();

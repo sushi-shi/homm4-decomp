@@ -51,32 +51,32 @@ t_network_direct_connect::t_network_direct_connect(t_window* parent)
 	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
 	rect.right += k_drop_shadow_size;
 	rect.bottom += k_drop_shadow_size;
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
 	button = new t_button(k_button.get(), find_location("cancel_button"), this, k_text_cancel);
 	button->set_click_handler(bound_handler(*this, &t_network_direct_connect::cancel_clicked));
 	set_help(button, help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	button = new t_button(k_button.get(), find_location("OK_button"), this, k_text_connect);
 	button->set_click_handler(bound_handler(*this, &t_network_direct_connect::ok_clicked));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	create_text();
 	init(rect);
 }
 
 void t_network_direct_connect::cancel_clicked(t_button* button)
 {
-	close(true);
+	close();
 }
 
 VA(0x006c98d0, 0x16b)
 void t_network_direct_connect::ok_clicked(t_button* button)
 {
 	m_ip_address = m_ip_address_window->get_text();
-	set_config_value(k_ip_address_value_name.c_str(), m_ip_address, true);
+	set_config_value(k_ip_address_value_name.c_str(), m_ip_address);
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 VA(0x006c9a40, 0x12e)
@@ -98,15 +98,15 @@ void t_network_direct_connect::create_text()
 
 	rect = m_bitmaps->find("IPAddress.Text")->get_rect() + offset;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_ip_address,
-	                                t_pixel_24(0, 0, 0), false, false);
+	                                t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	set_help(text_window, help, "ip_address");
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("Title")->get_rect() + offset;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_title,
-	                                t_pixel_24(0, 0, 0), false, false);
+	                                t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("IPAddress.Full")->get_rect();
 	m_ip_address_window = new t_text_edit_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	m_ip_address_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
@@ -114,7 +114,7 @@ void t_network_direct_connect::create_text()
 
 	std::string address;
 
-	get_config_value(k_ip_address_value_name.c_str(), address, true);
+	get_config_value(k_ip_address_value_name.c_str(), address);
 	m_ip_address_window->set_text(address);
 }
 

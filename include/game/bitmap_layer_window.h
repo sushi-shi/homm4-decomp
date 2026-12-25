@@ -11,7 +11,7 @@ class t_bitmap_layer_window : public t_window
 {
 public:
 	// The point is that of the whole image if use_layer_origin is set, otherwise that of the layer.
-	t_bitmap_layer_window(t_bitmap_layer const* bitmap, t_screen_point point, t_window* parent, bool use_layer_origin);
+	t_bitmap_layer_window(t_bitmap_layer const* bitmap, t_screen_point point, t_window* parent, bool use_layer_origin = true);
 
 	t_bitmap_layer const* get_bitmap() const
 	{

@@ -10,7 +10,8 @@ class t_combat_footprint
 {
 public:
 	t_combat_footprint(int size);
-	// The positions of the second one, seen from the first, at which the two overlap. They begin at 1 - the size of the second one.
+	// The positions of the second one, seen from the first, at which the two overlap. They begin at
+	// 1 - the size of the second one.
 	t_combat_footprint(t_combat_footprint const& left, t_combat_footprint const& right);
 
 	bool const* operator[](int row) const

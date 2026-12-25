@@ -1,11 +1,13 @@
 // The metatiles that cover a map.
 //
-// The ground is not painted tile by tile: a metatile is a picture of several tiles that belong together. Every square of 4 by
-// 4 tiles has one, which is shifted a little and overlaps its neighbors. Which of two metatiles lies on top is random. So a
-// tile shows the highest metatile that covers it completely, and over it the parts of the still higher ones.
+// The ground is not painted tile by tile: a metatile is a picture of several tiles that belong
+// together. Every square of 4 by 4 tiles has one, which is shifted a little and overlaps its
+// neighbors. Which of two metatiles lies on top is random. So a tile shows the highest metatile
+// that covers it completely, and over it the parts of the still higher ones.
 //
-// The picture has 10 by 10 tiles. It covers the 6 in the middle completely (#) and the 2 on each side of them partly (.).
-// Where it lies says the offset, 0 to 2 in each direction. 1 is the middle of the square:
+// The picture has 10 by 10 tiles. It covers the 6 in the middle completely (#) and the 2 on
+// each side of them partly (.). Where it lies says the offset, 0 to 2 in each direction. 1 is
+// the middle of the square:
 //
 //   tile of the square   -4  -3  -2  -1 | 0   1   2   3 | 4   5   6   7
 //   offset 0              .   .   #   # | #   #   #   # | .   .

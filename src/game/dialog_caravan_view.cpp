@@ -66,11 +66,12 @@ t_dialog_caravan_view::t_dialog_caravan_view(t_window* parent, t_adventure_frame
 {
 }
 
-// Evidence: with `const` at layer, the own class of background and set_justification the function is exact with
-// both compilers. set_center_horizontal(true) and a t_window* give the same instructions, and the debug build of
-// 2002 cannot tell them apart; they cost the inliner more, or the function less, than the game allows. Other sums of
-// such forms would do as well. The names ok_button and amount_background are ours, chosen by the places of the
-// two variables in the frame of 2002.
+// Evidence: with `const` at layer, the own class of background and set_justification the function
+// is exact with both compilers. set_center_horizontal(true) and a t_window* give the same
+// instructions, and the debug build cannot tell them apart; they cost the inliner more, or the
+// function less, than the game allows. Other sums of such forms would do as well. The names
+// ok_button and amount_background are ours, chosen by the places of the two variables in the
+// frame of the debug build.
 VA(0x006962a0, 0x1d77)
 bool t_dialog_caravan_view::init_dialog(t_town* town)
 {
@@ -107,15 +108,15 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 			ok_dialog(k_text_no_caravans_global, true, "", true);
 		return false;
 	}
-	m_bitmaps = k_view_bitmaps.get(0);
-	m_banners = g_banners_55.get(0);
+	m_bitmaps = k_view_bitmaps.get();
+	m_banners = g_banners_55.get();
 
 	t_help_block const& help = get_help_block("caravan_view");
 	t_bitmap_layer const*  layer = m_bitmaps->find("background");
-	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 
 	layer = m_bitmaps->find("title scroll");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 
 	std::string title;
 
@@ -126,7 +127,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	layer = m_bitmaps->find("title");
 
 	t_text_window* title_window = new t_text_window(get_font(20), layer->get_rect(), background, title,
-	                                                t_pixel_24(0, 0, 0), false, false);
+	                                                t_pixel_24(0, 0, 0));
 
 	title_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	title_window->set_justification(k_justify_center);
@@ -142,10 +143,10 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	}
 	layer = m_bitmaps->find("close_button");
 
-	t_button* ok_button = new t_button(g_ok_button.get(0), layer->get_rect().top_left(), background, "");
+	t_button* ok_button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), background, "");
 
 	ok_button->set_click_handler(bound_handler(*this, &t_dialog_caravan_view::close_clicked));
-	ok_button->add_hotkey(t_key_event(k_key_enter, 0));
+	ok_button->add_hotkey(t_key_event(k_key_enter));
 	// Retail bug: the title gets the help of the button.
 	set_help(title_window, help, "close");
 	m_position = 0;
@@ -195,26 +196,24 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 
 		t_screen_point offset = point - origin;
 
-		new t_bitmap_layer_window(days_background, offset, background, true);
-		new t_bitmap_layer_window(amount_background, offset, background, true);
-		new t_bitmap_layer_window(rings_background, offset, background, true);
-		new t_bitmap_layer_window(location_scroll, offset, background, true);
+		new t_bitmap_layer_window(days_background, offset, background);
+		new t_bitmap_layer_window(amount_background, offset, background);
+		new t_bitmap_layer_window(rings_background, offset, background);
+		new t_bitmap_layer_window(location_scroll, offset, background);
 
-		m_visible_caravans[i].flag = new t_bitmap_layer_window(0, point + flag_offset, background, true);
+		m_visible_caravans[i].flag = new t_bitmap_layer_window(0, point + flag_offset, background);
 		set_help(m_visible_caravans[i].flag, help, "flag");
-		m_visible_caravans[i].days = new t_text_window(get_font(16), point + days_rect, background, "", t_pixel_24(0, 0, 0), false,
-		                                 false);
+		m_visible_caravans[i].days = new t_text_window(get_font(16), point + days_rect, background, "", t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days->set_justification(k_justify_center);
 		m_visible_caravans[i].days->set_help_balloon_text(k_text_days_help_balloon);
 		m_visible_caravans[i].days_subtext = new t_text_window(get_font(12), point + days_subtext_rect, background, "",
-		                                         t_pixel_24(0, 0, 0), false, false);
+		                                         t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days_subtext->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days_subtext->set_justification(k_justify_center);
 		m_visible_caravans[i].days_subtext->set_right_click_text(k_text_days_right_click);
 		m_visible_caravans[i].days_subtext->set_help_balloon_text(k_text_days_help_balloon);
-		m_visible_caravans[i].location = new t_text_window(get_font(16), point + location_rect, background, "", t_pixel_24(0, 0, 0),
-		                                     false, false);
+		m_visible_caravans[i].location = new t_text_window(get_font(16), point + location_rect, background, "", t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].location->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].location->set_justification(k_justify_center);
 		set_help(m_visible_caravans[i].location, help, "location");
@@ -251,13 +250,13 @@ void t_dialog_caravan_view::add_caravans_for_town(t_town* town, int excluded_pla
 
 void t_dialog_caravan_view::close_clicked(t_button* button)
 {
-	close(true);
+	close();
 }
 
 void t_dialog_caravan_view::close_dialog()
 {
 	if (is_open())
-		close(true);
+		close();
 }
 
 VA(0x00698130, 0x5e)
@@ -322,7 +321,8 @@ void t_dialog_caravan_view::update_visible(int index)
 		return;
 	}
 
-	// Evidence: in the debug build of 2002 get_arrival_day comes first, in one expression; the game asks for today first.
+	// Evidence: in the debug build get_arrival_day comes first, in one expression; the
+	// game asks for today first.
 	int today = m_frame->get_displayed_day();
 	int days = caravan->get_arrival_day() - today;
 

@@ -140,8 +140,9 @@ namespace
 		t_shared_ptr<std::streambuf> m_stream;
 	};
 
-	// Retail bug: the limit for the stream is the size of the expanded samples, not that of the compressed data, which
-	// nothing uses after it is read. So only the end of the resource stops the decoder.
+	// Retail bug: the limit for the stream is the size of the expanded samples, not that of
+	// the compressed data, which nothing uses after it is read. So only the end of the
+	// resource stops the decoder.
 	VA(0x0085d9b0, 0x1a3)
 	t_counted_ptr<t_sound_stream> t_mp3::get_stream() const
 	{

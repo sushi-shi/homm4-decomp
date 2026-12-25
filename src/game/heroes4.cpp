@@ -158,9 +158,10 @@ DATA(0x00abd740) static t_external_string const k_text_missing_components("missi
 DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
 DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // Dead in retail (never used)
 
-// Evidence: the Mac version has the resolutions like this (a switch for the height, then a test of each mode), a test of its own
-// for each storm file, and one run_modal behind the movies. The length of the code in 2002 agrees with the resolutions. By the
-// same lengths the key of the registry and the new animated window stand in variables.
+// Evidence: the Mac version has the resolutions like this (a switch for the height, then a test of
+// each mode), a test of its own for each storm file, and one run_modal behind the movies. The
+// length of the code in the debug build agrees with the resolutions. By the same lengths the key of
+// the registry and the new animated window stand in variables.
 VA(0x0073ce40, 0x10ab)
 void t_game::initialize()
 {
@@ -265,7 +266,8 @@ void t_game::initialize()
 		disable_newer_creature_cheats();
 	}
 
-	// The brackets are chosen, not proven: the function costs 3 to 16 tuples more than with `=`, and four other forms would do.
+	// The brackets are chosen, not proven: the function costs 3 to 16 tuples more than with `=`,
+	// and four other forms would do.
 	t_screen_point desktop_size(get_desktop_size());
 
 	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), 0);
@@ -275,13 +277,13 @@ void t_game::initialize()
 
 	// the parent keeps it
 	t_animated_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
-	m_window->set_cursor(cursor, true);
+	m_window->set_cursor(cursor);
 
 	int width;
 	int height;
 	int full_screen;
 
-	if (!get_config_value("resolution", width, true))
+	if (!get_config_value("resolution", width))
 		width = 1024;
 	switch (width)
 	{
@@ -309,7 +311,7 @@ void t_game::initialize()
 		width = 800;
 		height = 600;
 	}
-	if (!get_config_value("full_screen", full_screen, true))
+	if (!get_config_value("full_screen", full_screen))
 		full_screen = 1;
 	if (desktop_size.x <= width)
 		full_screen = 1;
@@ -341,11 +343,11 @@ void t_game::initialize()
 		name = "storm_intro";
 	else
 		name = "game_intro";
-	get_config_value(name, was_shown, true);
+	get_config_value(name, was_shown);
 	if (was_shown == 0)
 	{
 		was_shown = 1;
-		set_config_value(name, was_shown, true);
+		set_config_value(name, was_shown);
 
 		bool selects_sound_track = false;
 		int  sound_track = 0;

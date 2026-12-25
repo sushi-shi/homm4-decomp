@@ -120,7 +120,7 @@ void t_material_pile::activate_trigger(t_army* army, t_adv_map_point const& poin
 		t_adventure_sound_type sound
 			= t_adventure_sound_type(k_adventure_sound_pick_up + random(0, 5));
 
-		get_adventure_sound(sound)->play(get_sound_volume(), false, false);
+		get_adventure_sound(sound)->play(get_sound_volume());
 	}
 	destroy();
 }

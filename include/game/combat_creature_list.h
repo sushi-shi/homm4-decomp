@@ -1,7 +1,7 @@
 // Creatures in a combat.
 //
-// Evidence: partial. The debug map has a constructor of its own (0x40 bytes, one more for copies), and 0x005b26c0 walks
-// over the list like over any std::list.
+// Evidence: partial. The debug map has a constructor of its own (0x40 bytes, one more for copies),
+// and 0x005b26c0 walks over the list like over any std::list.
 #ifndef COMBAT_CREATURE_LIST_H
 #define COMBAT_CREATURE_LIST_H
 

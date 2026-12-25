@@ -1,4 +1,5 @@
-// A mine, which gives its owner some material each day, and the vein from which a player can build one.
+// A mine, which gives its owner some material each day, and the vein from which
+// a player can build one.
 //
 // Evidence: all functions of both classes. The names of the members are ours.
 #ifndef MINE_H

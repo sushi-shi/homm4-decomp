@@ -1,4 +1,5 @@
-// The small scroll on the adventure screen with the name of the player whose turn it is. A click opens or closes it.
+// The small scroll on the adventure screen with the name of the player whose turn it is. A
+// click opens or closes it.
 #ifndef PLAYER_SCROLL_WINDOW_H
 #define PLAYER_SCROLL_WINDOW_H
 

@@ -1,7 +1,8 @@
-// The players of a saved network game have passwords. The host waits here until all of them have entered theirs.
+// The players of a saved network game have passwords. The host waits here until all of
+// them have entered theirs.
 //
-// Evidence: the names of the class and of its functions are those of homm4-symbols; the members are those of the
-// constructor (0x007d89a0) and of add_player.
+// Evidence: the names of the class and of its functions are those of homm4-symbols; the members are
+// those of the constructor (0x007d89a0) and of add_player.
 #ifndef PASSWORD_CHALLENGE_LISTENER_H
 #define PASSWORD_CHALLENGE_LISTENER_H
 

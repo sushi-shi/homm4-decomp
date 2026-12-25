@@ -12,7 +12,8 @@
 #include "town_type.h"
 #include "two_way_facing.h"
 
-// Evidence: the constructor (0x0059f740) and read_traits (0x0059fbe0) have the members, the names are ours.
+// Evidence: the constructor (0x0059f740) and read_traits (0x0059fbe0) have the
+// members, the names are ours.
 struct t_building_traits
 {
 	char const*      layer_name; // the keyword of the building, 0 if the town does not have it

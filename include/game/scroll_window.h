@@ -1,4 +1,5 @@
-// A small scroll that can close and open again, with a line of text. Its text changes while it is closed.
+// A small scroll that can close and open again, with a line of text. Its text
+// changes while it is closed.
 //
 // Evidence: the members are those of the constructor (0x0083a140),
 // the destructor and on_idle.

@@ -34,8 +34,9 @@ public:
 		m_object = object;
 		return *this;
 	}
-	// Evidence: the calls of 575 exact functions want a cost of exactly 58 for the inliner. The debug build proves the local, the
-	// order and that nothing else is called. Of 35 forms only the cast fits both; without it the cost is 57.
+	// Evidence: the calls of 575 exact functions want a cost of exactly 58 for the inliner. The
+	// debug build proves the local, the order and that nothing else is called. Of 35 forms only the
+	// cast fits both; without it the cost is 57.
 	t_counted_ptr_base& operator=(t_counted_ptr_base const& other)
 	{
 		t_counted_object* object = const_cast<t_counted_object*>(other.m_object);
@@ -75,9 +76,10 @@ protected:
 	t_counted_object const* m_object;
 };
 
-// Evidence: only the default constructor is defined in the class. With the others in it the compiler would complete t_type, and write
-// the virtual members of a handler, before the function templates that the executable has in front of them. The clone functions of
-// the script actions know already that the default constructor throws nothing.
+// Evidence: only the default constructor is defined in the class. With the others in it the
+// compiler would complete t_type, and write the virtual members of a handler, before the function
+// templates that the executable has in front of them. The clone functions of the script actions
+// know already that the default constructor throws nothing.
 template <class t_type>
 class t_counted_ptr : public t_counted_ptr_base
 {
@@ -153,7 +155,8 @@ t_counted_ptr<t_type>::operator t_type*() const
 
 // The same for an object that is not to be changed.
 //
-// Evidence: the debug build has the constructors, the assignments, get, operator-> and the conversion of six instances.
+// Evidence: the debug build has the constructors, the assignments, get, operator-> and the
+// conversion of six instances.
 template <class t_type>
 class t_counted_const_ptr : public t_counted_ptr_base
 {

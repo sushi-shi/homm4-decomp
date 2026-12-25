@@ -10,7 +10,8 @@
 
 #include <assert.h>
 
-// The lines stand one below the other, the topmost first. A line may take more bytes than its pixels need.
+// The lines stand one below the other, the topmost first. A line may take more
+// bytes than its pixels need.
 template <class t_pixel>
 class t_abstract_bitmap : private t_uncopyable
 {

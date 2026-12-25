@@ -11,6 +11,7 @@
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
 #include "elements_of.h"
+#include "menu_commands.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"
 #include "owned_array.h"
@@ -428,9 +429,6 @@ void enable_menu_item(int id, bool enabled)
 	else
 		EnableMenuItem(menu, id, MF_GRAYED);
 }
-
-int const k_menu_without_cheats = 133;
-int const k_menu_with_cheats = 109;
 
 VA(0x008d1270, 0x46)
 void load_cheat_menu()

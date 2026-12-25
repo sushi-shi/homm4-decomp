@@ -621,18 +621,18 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 			build_tile_color_table(m_tile_color_map->get_max_color() + 1, tile_colors);
 
 		int                  map_size = m_map.get_size();
+		int                  view_area = m_view_size.x * m_view_size.y;
 		int                  down_step = m_view_size.x * map_size;
 		int                  right_step = m_view_size.y * map_size;
-		int                  view_area = m_view_size.x * m_view_size.y;
 		unsigned short*      line = m_back_buffer->advance_line(m_back_buffer->get_data_ptr(), rect.top) + rect.left;
 		t_screen_point       point;
-		t_map_point_2d       line_start((rect.top * m_view_size.x - rect.left * m_view_size.y + view_area) * map_size,
-		                                (rect.top * m_view_size.x + rect.left * m_view_size.y) * map_size);
+		t_map_point_2d       line_start(map_size * (rect.top * m_view_size.x - rect.left * m_view_size.y + view_area),
+		                                map_size * (rect.top * m_view_size.x + rect.left * m_view_size.y));
 
 		for (point.y = rect.top; point.y < rect.bottom; point.y++)
 		{
-			unsigned short* dest = line;
 			t_map_point_2d  start = line_start;
+			unsigned short* dest = line;
 
 			for (point.x = rect.left; point.x < rect.right; point.x++)
 			{
@@ -640,11 +640,11 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 
 				*dest++ = get_color(m_map, shroud_transition_map, m_tile_color_map.get(), tile_colors, m_team_view, map_point,
 				                    (point.x & 1) != 0, (point.y & 1) != 0);
-				start.row -= right_step;
 				start.column += right_step;
+				start.row -= right_step;
 			}
-			line_start.row += down_step;
 			line_start.column += down_step;
+			line_start.row += down_step;
 			line = m_back_buffer->advance_line(line);
 		}
 

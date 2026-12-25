@@ -776,12 +776,14 @@ void t_town_window::create_building_image(t_town_building building, int height)
 
 	button->set_visible(false);
 	m_building_buttons[building] = button;
-	m_building_images[building] = new t_blended_bitmap_window(layer, -position, button, true, 15);
+	m_building_images[building] =
+		new t_blended_bitmap_window(layer, -position, button, true, t_blended_bitmap_window::k_opaque_alpha);
 	button->set_released_image(m_building_images[building]);
 	button->set_help_balloon_text(traits.name);
 	if (shadow != 0)
 	{
-		m_shadows[building] = new t_blended_bitmap_window(shadow, t_screen_point(0, 0), m_backdrop_window, true, 15);
+		m_shadows[building] = new t_blended_bitmap_window(shadow, t_screen_point(0, 0), m_backdrop_window, true,
+		                                                  t_blended_bitmap_window::k_opaque_alpha);
 		m_shadows[building]->set_visible(false);
 		m_shadows[building]->move_to_back();
 	}
@@ -1513,14 +1515,14 @@ void t_town_window::fade_in(t_town_building building, bool at_once)
 
 	m_visible_buildings.set(building);
 	if (at_once)
-		m_building_images[building]->set_alpha(15);
+		m_building_images[building]->set_alpha(t_blended_bitmap_window::k_opaque_alpha);
 	else
 		m_building_images[building]->set_alpha(0);
 	m_building_buttons[building]->set_visible(true);
 	if (m_shadows[building] != 0)
 	{
 		if (at_once)
-			m_shadows[building]->set_alpha(15);
+			m_shadows[building]->set_alpha(t_blended_bitmap_window::k_opaque_alpha);
 		else
 			m_shadows[building]->set_alpha(0);
 		m_shadows[building]->set_visible(true);

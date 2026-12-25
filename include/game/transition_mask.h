@@ -78,9 +78,9 @@ public:
 	}
 	// Dead in retail (never called).
 	//
-	// Evidence: its code is not in the game, but the compiler reads it. Without it
-	// insert() and erase() of the vector of sets, 0x008c54c0 and 0x008c57b0, are not those
-	// of the game: 97 and 81%.
+	// Evidence: insert() and erase() of the vector of sets (0x008c54c0, 0x008c57b0) are those of
+	// the game only if an inline function of the class copies a string or a whole set. Functions
+	// that do not were tried and do not help. What this one was called is not known.
 	void set_name(std::string const& name)
 	{
 		m_name = name;

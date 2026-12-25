@@ -19,6 +19,9 @@
 
 namespace
 {
+	DATA(0x00974e18)
+	float const k_ai_value = 3000.0f;
+
 	DATA(0x00a8f030)
 	t_register_with_type<t_adv_keymaster_tent> const k_registration(k_adv_object_keymaster_tent);
 }
@@ -101,5 +104,5 @@ float t_adv_keymaster_tent::ai_value(t_adventure_ai const& ai, t_creature_array 
 {
 	if (army.get_owner()->has_key(get_guard_color()))
 		return 0;
-	return 3000;
+	return k_ai_value;
 }

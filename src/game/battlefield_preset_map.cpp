@@ -13,9 +13,15 @@ char const t_resource_traits<t_battlefield_preset_map>::extension[] = "bpm";
 
 namespace
 {
-	// Dead in retail (never read): write() has it.
+	// Dead in retail (never read): bitmap_raw.cpp has it, too, and uses it.
 	DATA(0x00a5a784)
 	unsigned short k_bitmap_24_version = 1;
+	// Dead in retail (never read): write() has it.
+	//
+	// Evidence: Complete has this 1 behind the extension, and the debug build has room for it. The
+	// compiler keeps a constant only where its address is needed, as in put(). The name is ours.
+	DATA(0x0097d084)
+	int const k_version = 1;
 }
 
 VA(0x00584790, 0xa2)
@@ -46,10 +52,10 @@ bool t_battlefield_preset_map::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called): it writes a version of two bytes, but read() takes one of four.
+// Dead in retail (never called).
 bool t_battlefield_preset_map::write(std::streambuf& stream) const
 {
-	put(stream, k_bitmap_24_version);
+	put(stream, k_version);
 	m_passability_map->write(stream, 0);
 	m_bitmap_group.write(stream);
 	return true;

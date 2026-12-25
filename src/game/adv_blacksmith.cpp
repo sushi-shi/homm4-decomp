@@ -225,7 +225,20 @@ t_adv_blacksmith::t_adv_blacksmith(std::string const& model_name)
 {
 }
 
-static std::vector<t_artifact_type> get_potion_vector();
+VA(0x00437070, 0x15a)
+static std::vector<t_artifact_type> get_potion_vector()
+{
+	std::vector<t_artifact_type> result;
+	t_artifact_type              artifact;
+
+	result.reserve(22);
+	for (artifact = static_cast<t_artifact_type>(0); artifact < k_artifact_type_count; enum_incr(artifact))
+	{
+		if (!is_cut(artifact) && get_slot(artifact) == k_artifact_slot_potion)
+			result.push_back(artifact);
+	}
+	return result;
+}
 
 VA(0x00436940, 0x6f4)
 void t_adv_blacksmith::create_items_list()
@@ -303,21 +316,6 @@ void t_adv_blacksmith::create_items_list()
 		// not, the loop never ends.
 	} while (allowed[item_vector[choice]] == false && count > 0);
 	m_weapons[0] = get_default_artifact(weapon_vector[choice]);
-}
-
-VA(0x00437070, 0x15a)
-static std::vector<t_artifact_type> get_potion_vector()
-{
-	std::vector<t_artifact_type> result;
-	t_artifact_type              artifact;
-
-	result.reserve(22);
-	for (artifact = static_cast<t_artifact_type>(0); artifact < k_artifact_type_count; enum_incr(artifact))
-	{
-		if (!is_cut(artifact) && get_slot(artifact) == k_artifact_slot_potion)
-			result.push_back(artifact);
-	}
-	return result;
 }
 
 VA(0x00437230, 0x1d4)

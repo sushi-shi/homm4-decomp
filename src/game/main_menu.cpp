@@ -64,6 +64,7 @@
 #include "owned_ptr.h"
 #include "password_entry_listener.h"
 #include "player.h"
+#include "player_name_value.h"
 #include "player_setup.h"
 #include "progress_bar_dialog.h"
 #include "progress_handler.h"
@@ -102,8 +103,6 @@ enum
 	k_ipx_payload = 0x10000
 };
 
-DATA(0x00a71514)
-static char const* k_player_name_value = "Multiplayer_Player_Name";
 DATA(0x00a71518)
 static char const* k_gamespy_key = "Software\\GameSpy\\GameSpy Arcade";
 DATA(0x00a7151c)
@@ -485,10 +484,13 @@ void file_open_failure(t_campaign_file_ref const& file)
 VA(0x0076c800, 0x144)
 void verify_external_strings()
 {
+#ifdef _DEBUG
+	int missing_count = t_external_string::load_all();
+#else
 	int missing_count = 0;
+#endif
 
-	// Dead in retail (debug build only): t_external_string::load_all() counts the texts that no
-	// table has. The words of the second message are ours.
+	// The words of the second message are ours.
 	if (missing_count == 0)
 		ok_dialog("All external strings loaded.");
 	else

@@ -3,6 +3,6 @@ name	hash	note
 -::t_compare_creature_values::operator()(t_creature_type, t_creature_type) const	7731a750c10f	same calls; 2002 compares something else than the experience (-1, +2)
 calculate_scores(const t_adventure_map &, int, t_final_scores &)	2e5e849d7662	equal to 2002
 get_artifact_value(const t_artifact &, t_map_size)	8c7e650f4cba	equal to 2002
-get_rank_creature(int, int)	8d5d8d0efbac	Complete's: 2002 has another body with three calls and no sorted list
+get_rank_creature(int, int)	8d5d8d0efbac	Complete made the vector and asks for the expansion; 2002 has a static array (no _atexit) and three calls, the second or the first of them std::sort; an array filled with enum_incr gives 52 43 63 for 42 47 91, so the filling was another
 tally_army(const t_creature_array &, t_player &, t_map_size, t_final_scores &)	872c37af05a6	equal to 2002
 tally_player_armies(t_player &, t_final_scores &, t_map_size)	69c85f6f5dbc	equal to 2002

@@ -30,7 +30,6 @@ t_kingdom_overview_window::hero_bio_clicked(t_button *)	5c51f026194b	compiled wi
 t_kingdom_overview_window::hero_list_click(t_button *)	1ca666839cec	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar *, int)	c428b9f18296	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::hero_portrait_clicked(t_button *, int)	87a67851c9b6	OPEN: 2002 has two calls in front (29, 1e, 13), the first of them m_armies[index], the vector of t_army* that Complete dropped
-t_kingdom_overview_window::hero_portrait_double_clicked(t_button *, int)	9cec63df2178	every distance of 2002 with t_army* army = m_armies[index]; m_frame->select_army(army); close_click(button); Complete's select_on_map() also serves towns and garrisons
 t_kingdom_overview_window::hero_spellbook_clicked(t_button *)	9830a8e2fe8e	Complete's: the frame as a parameter of t_spellbook_window (a), and the grail data come from m_hero_armies; from the vector of t_army* the 3 bytes of 2002 are there; compiled: the 16 calls agree, left one difference of 3 bytes, a place in the frame
 t_kingdom_overview_window::hide_army_list_screen()	3f2366235495	read beside 2002
 t_kingdom_overview_window::hide_hero_list_screen()	83dc50a9ecc3	read beside 2002
@@ -46,3 +45,4 @@ t_kingdom_overview_window::town_image_clicked(t_button *, t_town *)	e1e975aa7689
 t_kingdom_overview_window::town_image_double_clicked(t_button *, t_town *)	0d8dd4f69d1f	size and calls as in 2002
 t_kingdom_overview_window::town_list_click(t_button *)	9be03919c07a	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar *, int)	c786ff208ea7	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::hero_portrait_double_clicked(t_button *, int)	9cec63df2178	compiled with m_frame->select_army(m_armies[index]) and close_click(button) without a question: equal; Complete asks select_on_map(), so that towns answer too

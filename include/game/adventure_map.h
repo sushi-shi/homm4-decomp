@@ -523,9 +523,8 @@ public:
 	{
 		return get_adv_tile(point).is_river();
 	}
-	// Evidence: in the debug build it was !is_land(point). With this body the callers are exact but
-	// calculate_ferry_groups and, for a budget, t_army_mover::initialize. A named tile makes the
-	// first exact (not in the Chinese edition) and loses four others.
+	// Evidence: in the debug build it was !is_land(point). With this body all callers give the code
+	// of the game; with a named tile four of them do not.
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
 		return m_tiles.get(point).is_ocean();

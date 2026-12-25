@@ -100,10 +100,7 @@ namespace
 	class t_named_caches
 	{
 	public:
-		t_named_caches(double scale)
-			: m_scale(scale)
-		{
-		}
+		t_named_caches(double scale);
 
 		t_cached_ptr<t_combat_actor_model> get(std::string const& name);
 
@@ -227,6 +224,13 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_town_type alignment,
 
 namespace
 {
+	// Evidence: Complete has only the copy in the function below. That the constructor stands here,
+	// as those of the other classes do, shows in the order of the static members of the two maps.
+	t_named_caches::t_named_caches(double scale)
+		: m_scale(scale)
+	{
+	}
+
 	VA(0x005d8f50, 0x162)
 	t_cached_ptr<t_combat_actor_model> t_named_caches::get(std::string const& name)
 	{

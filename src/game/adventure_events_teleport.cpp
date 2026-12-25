@@ -33,14 +33,14 @@ void t_adventure_event_teleport::execute_event(t_adventure_map* map, t_saved_gam
 	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 	t_army*             army = dynamic_cast<t_army*>(object);
 
-	if (army != 0)
-	{
-		t_level_map_point_2d position = army->get_position(); // Dead in retail (never used)
+	if (army == 0)
+		return;
 
-		army->move(m_to);
-		if (army->is_visible_to(map->get_local_player().get_team()))
-			map->get_map_window()->center_view(army->get_position());
-	}
+	t_level_map_point_2d position = army->get_position(); // Dead in retail (never used)
+
+	army->move(m_to);
+	if (army->is_visible_to(map->get_local_player().get_team()))
+		map->get_map_window()->center_view(army->get_position());
 }
 
 VA(0x0049d5a0, 0x3b)

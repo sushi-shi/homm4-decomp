@@ -12,6 +12,9 @@ public:
 		: m_stream(stream)
 	{
 	}
+	~t_compressed_buffer_base()
+	{
+	}
 
 protected:
 	t_shared_ptr<std::streambuf> m_stream;

@@ -88,14 +88,14 @@ namespace
 	// The owner of the army has not seen the tile.
 	bool blocked_by_shroud(t_creature_array const& army, t_adventure_tile const& tile, t_path_search_type type)
 	{
-	if ((type != k_path_search_visible && type != k_path_search_caravan) || !get_enable_shroud())
-		return false;
+		if ((type != k_path_search_visible && type != k_path_search_caravan) || !get_enable_shroud())
+			return false;
 
-	t_player* owner = army.get_owner();
+		t_player* owner = army.get_owner();
 
-	return owner != 0 && tile.get_visibility(owner->get_team()) == k_tile_unexplored;
+		return owner != 0 && tile.get_visibility(owner->get_team()) == k_tile_unexplored;
+	}
 }
-} // namespace
 
 t_adv_path_sector::t_adv_path_sector()
 {
@@ -350,7 +350,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 //
 // Evidence: the debug build has the first army in a local. With it the function is the one of the
 // Chinese edition, but for the line of the timer, which is 503 there. Chosen, not proven: the
-// parentheses of the two iterators, which the compiler of that edition needs.
+// parentheses of the two iterators. The compiler of that edition needs them.
 VA(0x00498460, 0x3a0)
 void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
 {

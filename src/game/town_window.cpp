@@ -142,14 +142,14 @@ namespace
 	DATA(0x00ad08b0)
 	t_counted_ptr<t_dialog_cheat> g_cheats_window;
 	DATA(0x00ad08a8)
-	t_sound_cache g_current_music; // that played before the town was opened
+	t_sound_cache g_current_music; // Dead in retail (never read): what played before the music of the town
 
 	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
 	int const    k_highlight_brightness = 384;   // in parts of 256
 	int const    k_mage_guild_count = 5;
 	int const    k_library_count = 2;
 
-	// Remembers the music that plays and begins that of the town.
+	// Begins the music of the town.
 	VA(0x008aad20, 0x38b)
 	void set_town_music(t_town_type type)
 	{
@@ -391,6 +391,7 @@ t_town_animation_array::t_town_animation_array(double scale)
 	}
 }
 
+// The name has to be there: a missing one gets the place of the next layer.
 VA(0x008abb90, 0xad)
 t_screen_point t_layout_cache_data::get_unscaled_origin(std::string const& name) const
 {
@@ -748,6 +749,7 @@ void t_town_window::create_buttons()
 	create_dwelling_icons();
 }
 
+// The height is not used.
 VA(0x008ae890, 0x4be)
 void t_town_window::create_building_image(t_town_building building, int height)
 {
@@ -1142,6 +1144,8 @@ void t_town_window::creature_double_click(t_creature_array_window* window, int s
 	}
 }
 
+// Retail bug: without an army beside the town the button is hidden, but a hidden button still hears
+// its key. So the arrow down ends the program in a town whose owner has eight armies elsewhere.
 VA(0x008b0f80, 0x62)
 void t_town_window::move_down_click(t_button* button)
 {
@@ -1953,9 +1957,10 @@ void t_town_window::create_dwelling_icons()
 	layer = m_bitmaps->find("creature_portrait_rings");
 	if (layer != 0)
 	{
+		// The parent keeps it.
+		//
 		// Evidence: the debug build keeps the new window in a variable, 9 bytes,
 		// and nothing reads it.
-		// the parent keeps it
 		t_bitmap_layer_window* rings = new t_bitmap_layer_window(layer, -origin, m_background);
 	}
 	for (i = 0; i < k_dwelling_icon_count; i++)
@@ -2560,6 +2565,7 @@ DATA(0x00ad03f8)
 static t_external_string const k_no_lords("town.no_lords");
 DATA(0x00ad03e0)
 static t_external_string const k_choose_lord_not_owner("town.choose_lord_not_owner");
+
 // Retail bug: the growth of the creatures can be another one now, but the balloons of the dwellings
 // keep the old number, because nothing calls set_dwelling_icons().
 VA(0x008bbc60, 0x39a)
@@ -2585,7 +2591,7 @@ void t_town_window::choose_lord()
 		armies[1] = &m_army->get_creatures();
 	else
 		armies[1] = 0;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < ELEMENTS_OF(armies); i++)
 	{
 		if (armies[i] == 0 || armies[i]->get_owner_number() != m_town->get_owner_number())
 			continue;
@@ -2719,6 +2725,8 @@ void t_town_window::caravan_view()
 		dialog->run_modal();
 }
 
+// Retail bug: the arrows to the left and right do not know which row the mouse has chosen. After a
+// click on a creature of the visiting army they go on in the garrison.
 VA(0x008bca40, 0x6a7)
 bool t_town_window::key_down(t_key_event event)
 {

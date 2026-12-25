@@ -757,6 +757,9 @@ void t_network_setup::kick_clicked(int index, t_button* button)
 }
 
 // A player without a name gets that of the color.
+//
+// Retail bug: this is called only at the enter key. A name that is typed without it is never sent,
+// and the game begins with the old one, because it takes the names that the host has.
 VA(0x006e1540, 0x2c1)
 void t_network_setup::name_edited(int index, t_text_edit_window* window)
 {
@@ -963,6 +966,8 @@ void t_network_setup::add_chat_line(std::string const& line)
 		m_chat_window->set_scroll_position(m_chat_window->get_row_count() - m_visible_chat_lines);
 }
 
+// Retail bug: the enter key in the empty field sends an empty line to everybody. The chat of the
+// game itself does not (t_chat_window).
 VA(0x006e2f00, 0x315)
 void t_network_setup::chat_entered(t_text_edit_window* window)
 {
@@ -1368,6 +1373,9 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 }
 
 // Only the host gets these.
+//
+// Retail bug: nobody asks whether the sender has a line already. Who clicks on a second one before
+// the answer for the first has come gets both, and the game cannot begin until both are ready.
 VA(0x006e5d10, 0x325)
 void t_network_setup::receive_position_request(t_counted_ptr<t_network_message> message)
 {

@@ -484,6 +484,10 @@ static void add_creature_array_income(t_creature_array const& army, t_material_a
 	}
 }
 
+// Retail bug: this leaves out what the heroes and peasants in towns, caravans and sanctuaries bring
+// in, though the player gets it on each day. So the kingdom window shows too little while a hero
+// with Estates governs a town, and the share that a computer player gets or loses by the difficulty
+// is worked out without it.
 VA(0x007e10f0, 0x163)
 t_material_array t_player::get_income(int day) const
 {
@@ -515,7 +519,7 @@ t_material_array t_player::get_income(int day) const
 }
 
 // The text that the kingdom window shows for a material: what mines, towns, creatures and
-// garrisons bring in a day.
+// garrisons bring in a day. The creatures and heroes in towns are missing here too.
 VA(0x007e1260, 0x7cc)
 void t_player::get_income_text(int day, int material, std::string& text)
 {
@@ -718,6 +722,9 @@ void t_player::mark_visibility(int player_number, t_map_segment_overlay<t_tile_v
 
 static int const k_version = 12;
 
+// Retail bug: the points for battles, the number of battles won and that of quests
+// completed are not saved. So the score at the end of a game counts only those that came
+// after it was loaded last.
 VA(0x007e21e0, 0x41f)
 bool t_player::write(std::streambuf& stream) const
 {
@@ -1017,6 +1024,9 @@ void t_player::ai_start_turn(t_adventure_map& map)
 					factor += 1.0;
 				else if (has_might_grail)
 					factor += 0.25;
+				// Retail bug: the level counts from 1 here, and from 0 where the value is asked
+				// for. That of level 4 goes behind the array, into bytes that nothing uses. Nothing
+				// comes of it: only the artifacts of Legion ask, and they were cut.
 				m_weekly_creature_growth[traits.level] += factor * (traits.growth * traits.experience);
 			}
 		}

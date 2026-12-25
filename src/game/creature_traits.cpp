@@ -486,7 +486,13 @@ std::string get_creature_name(t_creature_type type, int count, bool with_article
 	return name;
 }
 
-static t_bitmap_pool& get_portraits_82();
+static t_bitmap_pool& get_portraits_82()
+{
+	DATA(0x00ab18e8)
+	static t_bitmap_pool s_portraits_82(&k_portraits_82, get_definitions().begin(), get_definitions().end());
+
+	return s_portraits_82;
+}
 
 VA(0x00656b10, 0xf4)
 t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int size)
@@ -496,14 +502,6 @@ t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int siz
 	if (size < k_large_portrait_size)
 		return get_portraits_52().get(k_creature_traits[type].portrait);
 	return get_portraits_82().get(k_creature_traits[type].portrait);
-}
-
-static t_bitmap_pool& get_portraits_82()
-{
-	DATA(0x00ab18e8)
-	static t_bitmap_pool s_portraits_82(&k_portraits_82, get_definitions().begin(), get_definitions().end());
-
-	return s_portraits_82;
 }
 
 VA(0x00656c20, 0x2c8)

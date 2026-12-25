@@ -94,6 +94,7 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 		frame_count = k_frame_count;
 	rect = m_bitmaps->find("imprisoned_heroes")->get_rect();
 	create_frames(rect.top_left(), frame_count, this);
+
 	int limit = 0;
 
 	if (m_prisoners.size() > k_frame_count)
@@ -269,7 +270,7 @@ void t_town_prison_window::close_click(t_button* button)
 	close();
 }
 
-// Folded with t_scenario_info_window::close_dialog.
+// Evidence: folded with t_scenario_info_window::close_dialog.
 void t_town_prison_window::close_dialog()
 {
 	if (is_open())

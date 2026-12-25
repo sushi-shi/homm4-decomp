@@ -116,7 +116,8 @@ def places() -> dict[str, Path]:
 
 
 def functions(object_: coff.Coff) -> list[tuple[coff.Symbol, Path | None, int]]:
-    """(symbol, project file or None, line of the opening brace) of each function."""
+    """(symbol, project file or None, line of the opening brace) of each function. No file: it stands in none of the project, or its file has
+    no function there, because the object was made from another version of it."""
     file, waiting, found = None, None, []
     for symbol in object_.symbols:
         if symbol.storage == coff.FILE:
@@ -126,15 +127,16 @@ def functions(object_: coff.Coff) -> list[tuple[coff.Symbol, Path | None, int]]:
             waiting = symbol
         elif symbol.name == ".bf" and waiting is not None:
             number = int.from_bytes(symbol.aux[4:6], "little")
-            found.append((waiting, file, opening(file, number) if file else number))
+            line = opening(file, number) if file else None
+            found.append((waiting, file if line else None, line or number))
             waiting = None
     return found
 
 
-def opening(path: Path, number: int) -> int:
-    """The line of the opening brace to which the compiler gives this number."""
+def opening(path: Path, number: int) -> int | None:
+    """The line of the opening brace to which the compiler gives this number, if a function begins there."""
     lines = line_numbers.lines(path, number)
-    return lines[0] if len(lines) == 1 else next(line for line in lines if tokens(path).definition(line))
+    return lines[0] if len(lines) == 1 else next((line for line in lines if tokens(path).definition(line)), None)
 
 
 def brace(path: Path, line: int) -> int:

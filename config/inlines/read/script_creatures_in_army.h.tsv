@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_creatures_in_army::get_creature_type() const	45e9dd3a76e8	h4-combatwin	read beside 2002, no difference
-t_script_creatures_in_army::t_script_creatures_in_army()	709f1ad8845e	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_script_creatures_in_army::get_creature_type() const	45e9dd3a76e8	read beside 2002, no difference
+t_script_creatures_in_army::t_script_creatures_in_army()	709f1ad8845e	read beside 2002, no difference

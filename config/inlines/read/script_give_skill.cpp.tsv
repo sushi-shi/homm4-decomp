@@ -1,21 +1,21 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_skill_execution_context::add_skill(t_skill)	d7fb462eb7a4	codecs2	only in Complete, no helper fits
--::t_skill_execution_context::get_skills() const	578a3c3ba07d	codecs2	only in Complete, no helper fits
--::t_skill_execution_context::raise_skill(t_skill_type, t_skill_mastery)	2261c110f382	codecs2	only in Complete, no helper fits
-recursive_increase_skill(t_hero *, t_skill_type, t_skill_execution_context *)	c81a94131b2a	codecs2	only in Complete, no helper fits
-t_script_can_give_skill::do_evaluate(const t_hero *) const	b46e08dbba64	codecs2	equal to 2002
-t_script_can_give_skill::evaluate(const t_expression_context_army &) const	0fe735160723	codecs2	equal to 2002
-t_script_can_give_skill::evaluate(const t_expression_context_global &) const	471923a36e09	codecs2	equal to 2002
-t_script_can_give_skill::evaluate(const t_expression_context_hero &) const	798349208858	codecs2	equal to 2002
-t_script_can_give_skill::evaluate(const t_expression_context_object &) const	471923a36e09	codecs2	equal to 2002
-t_script_can_give_skill::evaluate(const t_expression_context_town &) const	b5a2c8b76eb1	codecs2	equal to 2002
-t_script_can_give_skill::read(std::streambuf &, int)	4a808514a453	codecs2	equal to 2002
-t_script_can_give_skill::read_from_map(std::streambuf &, int)	c19942f21423	codecs2	equal to 2002
-t_script_can_give_skill::write(std::streambuf &) const	fc5ba6461373	codecs2	equal to 2002
-t_script_give_skill::read(std::streambuf &, int)	77785297c8db	codecs2	equal to 2002
-t_script_give_skill::read_from_map(std::streambuf &, int)	232cd977781c	codecs2	equal to 2002
-t_script_give_skill::write(std::streambuf &) const	068f406bce31	codecs2	equal to 2002
-t_script_increase_skill::read(std::streambuf &, int)	e0be2810f54a	codecs2	equal to 2002
-t_script_increase_skill::read_from_map(std::streambuf &, int)	75cc2b4b9b96	codecs2	equal to 2002
-t_script_increase_skill::write(std::streambuf &) const	6999d611ca0e	codecs2	equal to 2002
+name	hash	note
+-::t_skill_execution_context::add_skill(t_skill)	d7fb462eb7a4	only in Complete, no helper fits
+-::t_skill_execution_context::get_skills() const	578a3c3ba07d	only in Complete, no helper fits
+-::t_skill_execution_context::raise_skill(t_skill_type, t_skill_mastery)	2261c110f382	only in Complete, no helper fits
+recursive_increase_skill(t_hero *, t_skill_type, t_skill_execution_context *)	c81a94131b2a	only in Complete, no helper fits
+t_script_can_give_skill::do_evaluate(const t_hero *) const	b46e08dbba64	equal to 2002
+t_script_can_give_skill::evaluate(const t_expression_context_army &) const	0fe735160723	equal to 2002
+t_script_can_give_skill::evaluate(const t_expression_context_global &) const	471923a36e09	equal to 2002
+t_script_can_give_skill::evaluate(const t_expression_context_hero &) const	798349208858	equal to 2002
+t_script_can_give_skill::evaluate(const t_expression_context_object &) const	471923a36e09	equal to 2002
+t_script_can_give_skill::evaluate(const t_expression_context_town &) const	b5a2c8b76eb1	equal to 2002
+t_script_can_give_skill::read(std::streambuf &, int)	4a808514a453	equal to 2002
+t_script_can_give_skill::read_from_map(std::streambuf &, int)	c19942f21423	equal to 2002
+t_script_can_give_skill::write(std::streambuf &) const	fc5ba6461373	equal to 2002
+t_script_give_skill::read(std::streambuf &, int)	77785297c8db	equal to 2002
+t_script_give_skill::read_from_map(std::streambuf &, int)	232cd977781c	equal to 2002
+t_script_give_skill::write(std::streambuf &) const	068f406bce31	equal to 2002
+t_script_increase_skill::read(std::streambuf &, int)	e0be2810f54a	equal to 2002
+t_script_increase_skill::read_from_map(std::streambuf &, int)	75cc2b4b9b96	equal to 2002
+t_script_increase_skill::write(std::streambuf &) const	6999d611ca0e	equal to 2002

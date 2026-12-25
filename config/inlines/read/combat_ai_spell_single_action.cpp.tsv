@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_ai_spell_single_action::perform_action()	d34b4c150e12	codecs2	equal to 2002
-t_combat_ai_spell_single_action::weigh_action(const t_combat_ai &)	4b623313545f	codecs2	Complete: set_weight has the ids as parameters; the rest is equal to 2002
+name	hash	note
+t_combat_ai_spell_single_action::perform_action()	d34b4c150e12	equal to 2002
+t_combat_ai_spell_single_action::weigh_action(const t_combat_ai &)	4b623313545f	Complete: set_weight has the ids as parameters; the rest is equal to 2002

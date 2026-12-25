@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_progress_handler::increment(int)	10ed0a740905	tidy1	equal to 2002
-t_progress_handler::increment_maximum(int)	ea8242595e7b	tidy1	equal to 2002
-t_progress_handler::set_maximum(int)	3a757a47f501	tidy1	equal to 2002
-t_progress_handler::t_progress_handler()	e18d05118afa	tidy1	two members set to 0
+name	hash	note
+t_progress_handler::increment(int)	10ed0a740905	equal to 2002
+t_progress_handler::increment_maximum(int)	ea8242595e7b	equal to 2002
+t_progress_handler::set_maximum(int)	3a757a47f501	equal to 2002
+t_progress_handler::t_progress_handler()	e18d05118afa	two members set to 0

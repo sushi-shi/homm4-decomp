@@ -1,22 +1,22 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_increase_experience_execution_context::get_adventure_map() const	469e3ee7c1a7	names2	Complete's own, read: no helper is written out
--::t_increase_experience_execution_context::get_experience() const	47cb88ead8b3	names2	Complete's own, read: no helper is written out
--::t_increase_experience_execution_context::get_hero() const	e18d43bfaf64	names2	Complete's own, read: no helper is written out
--::t_increase_experience_execution_context::get_player() const	9092435bebb8	names2	Complete's own, read: no helper is written out
--::t_increase_experience_execution_context::set_player(t_counted_ptr<t_player>)	75cce35f57a8	names2	Complete's own, read: no helper is written out
--::t_increase_experience_execution_context::t_increase_experience_execution_context(t_counted_ptr<t_hero>, int, t_counted_ptr<t_adventure_map>)	a1537c75b8e6	names2	Complete's own, read: no helper is written out
-get_hero_owner(const t_hero *, const t_creature_array *, t_player *, const t_creature_array *, t_player *)	afa1071882c1	names2	Complete's own, read: no helper is written out
-is_in_army(const t_hero *, const t_creature_array *)	a9225fa8f57b	names2	Complete's own, read: no helper is written out
-t_script_increase_experience::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	fd080c124980	names2	2002 has no context to ask; Complete's
-t_script_increase_experience::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	797409aafc65	names2	Complete's own, read: no helper is written out
-t_script_increase_experience::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	c626562b1b91	names2	Complete's own, read: no helper is written out
-t_script_increase_experience::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	8c6710a40d0a	names2	Complete's own, read: no helper is written out
-t_script_increase_experience::finish_execute(t_counted_ptr<t_script_action_execution_context>) const	3681e37b5ce1	names2	Complete's own, read: no helper is written out
-t_script_increase_experience::make_adjustment(t_adventure_map *, t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	406e36d10cb5	names2	2002 adds the experience and keeps no context for the message; Complete's
-t_script_increase_experience_level::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	fd080c124980	names2	2002 has no context to ask; Complete's
-t_script_increase_experience_level::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	797409aafc65	names2	Complete's own, read: no helper is written out
-t_script_increase_experience_level::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	c626562b1b91	names2	Complete's own, read: no helper is written out
-t_script_increase_experience_level::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	8c6710a40d0a	names2	Complete's own, read: no helper is written out
-t_script_increase_experience_level::finish_execute(t_counted_ptr<t_script_action_execution_context>) const	3681e37b5ce1	names2	Complete's own, read: no helper is written out
-t_script_increase_experience_level::make_adjustment(t_adventure_map *, t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	b7488a005db0	names2	2002 keeps no context; Complete's
+name	hash	note
+-::t_increase_experience_execution_context::get_adventure_map() const	469e3ee7c1a7	Complete's own, read: no helper is written out
+-::t_increase_experience_execution_context::get_experience() const	47cb88ead8b3	Complete's own, read: no helper is written out
+-::t_increase_experience_execution_context::get_hero() const	e18d43bfaf64	Complete's own, read: no helper is written out
+-::t_increase_experience_execution_context::get_player() const	9092435bebb8	Complete's own, read: no helper is written out
+-::t_increase_experience_execution_context::set_player(t_counted_ptr<t_player>)	75cce35f57a8	Complete's own, read: no helper is written out
+-::t_increase_experience_execution_context::t_increase_experience_execution_context(t_counted_ptr<t_hero>, int, t_counted_ptr<t_adventure_map>)	a1537c75b8e6	Complete's own, read: no helper is written out
+get_hero_owner(const t_hero *, const t_creature_array *, t_player *, const t_creature_array *, t_player *)	afa1071882c1	Complete's own, read: no helper is written out
+is_in_army(const t_hero *, const t_creature_array *)	a9225fa8f57b	Complete's own, read: no helper is written out
+t_script_increase_experience::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	fd080c124980	2002 has no context to ask; Complete's
+t_script_increase_experience::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	797409aafc65	Complete's own, read: no helper is written out
+t_script_increase_experience::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	c626562b1b91	Complete's own, read: no helper is written out
+t_script_increase_experience::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	8c6710a40d0a	Complete's own, read: no helper is written out
+t_script_increase_experience::finish_execute(t_counted_ptr<t_script_action_execution_context>) const	3681e37b5ce1	Complete's own, read: no helper is written out
+t_script_increase_experience::make_adjustment(t_adventure_map *, t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	406e36d10cb5	2002 adds the experience and keeps no context for the message; Complete's
+t_script_increase_experience_level::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	fd080c124980	2002 has no context to ask; Complete's
+t_script_increase_experience_level::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	797409aafc65	Complete's own, read: no helper is written out
+t_script_increase_experience_level::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	c626562b1b91	Complete's own, read: no helper is written out
+t_script_increase_experience_level::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	8c6710a40d0a	Complete's own, read: no helper is written out
+t_script_increase_experience_level::finish_execute(t_counted_ptr<t_script_action_execution_context>) const	3681e37b5ce1	Complete's own, read: no helper is written out
+t_script_increase_experience_level::make_adjustment(t_adventure_map *, t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	b7488a005db0	2002 keeps no context; Complete's

@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_sphinx::add_icons(t_basic_dialog *, const std::string &, const std::vector<t_hero *> &)	bc4638d8dd14	h4-combatwin	read beside 2002, no difference
-t_adv_sphinx::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	844bf7354505	h4-combatwin	read beside 2002, no difference
-t_adv_sphinx::are_all_heroes_ineligible(t_army *) const	986048c4475b	h4-combatwin	read beside 2002, no difference
-t_adv_sphinx::t_adv_sphinx(const std::string &)	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_adv_sphinx::visit(t_hero *)	8bffd4aaff6a	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_adv_sphinx::add_icons(t_basic_dialog *, const std::string &, const std::vector<t_hero *> &)	bc4638d8dd14	read beside 2002, no difference
+t_adv_sphinx::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	844bf7354505	read beside 2002, no difference
+t_adv_sphinx::are_all_heroes_ineligible(t_army *) const	986048c4475b	read beside 2002, no difference
+t_adv_sphinx::t_adv_sphinx(const std::string &)	b4f911769096	read beside 2002, no difference
+t_adv_sphinx::visit(t_hero *)	8bffd4aaff6a	read beside 2002, no difference

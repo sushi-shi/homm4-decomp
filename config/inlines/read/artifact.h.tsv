@@ -1,17 +1,17 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_artifact::accept(t_artifact_effect_visitor &) const	8d021102a89b	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::get_effects() const	d0fb19470fcc	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::get_help_text() const	08c680678c84	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::get_icon() const	d3f365728fc2	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::get_level() const	61c8b19a5500	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::get_name(bool) const	29f3561d7397	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::get_pickup_text() const	1839edcd9611	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::is_combined() const	87c9320dee83	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::is_wand() const	25cc64e33862	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::set_help_text(std::string)	766e562d268c	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::set_icon(t_artifact_type)	a77dc58e7abc	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::set_level(t_artifact_level)	17ea64ddf076	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::set_name(std::string)	8dad3a38e5ed	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::set_name_with_article(std::string)	4ce10a125ec8	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::set_pickup_text(const std::string &)	103f55d01130	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+name	hash	note
+t_artifact::accept(t_artifact_effect_visitor &) const	8d021102a89b	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::get_effects() const	d0fb19470fcc	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::get_help_text() const	08c680678c84	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::get_icon() const	d3f365728fc2	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::get_level() const	61c8b19a5500	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::get_name(bool) const	29f3561d7397	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::get_pickup_text() const	1839edcd9611	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::is_combined() const	87c9320dee83	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::is_wand() const	25cc64e33862	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::set_help_text(std::string)	766e562d268c	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::set_icon(t_artifact_type)	a77dc58e7abc	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::set_level(t_artifact_level)	17ea64ddf076	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::set_name(std::string)	8dad3a38e5ed	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::set_name_with_article(std::string)	4ce10a125ec8	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::set_pickup_text(const std::string &)	103f55d01130	read beside 2002; what differs belongs to m_is_combined, which came with Complete

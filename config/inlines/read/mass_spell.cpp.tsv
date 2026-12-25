@@ -1,55 +1,55 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_divine_intervention::ai_weight(const t_combat_creature &) const	255b030d2e66	h4-combatwin	read beside 2002, no difference
--::t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	0638668873aa	h4-combatwin	read beside 2002, no difference
--::t_divine_intervention::get_cancel_weight(const t_combat_creature &) const	e0d974215032	h4-combatwin	read beside 2002, no difference
--::t_divine_intervention::t_divine_intervention(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
--::t_life_drain::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	ad49163dee38	h4-combatwin	read beside 2002, no difference
--::t_life_drain::get_cancel_weight(const t_combat_creature &) const	e0d974215032	h4-combatwin	read beside 2002, no difference
--::t_life_drain::get_value(t_combat_creature *) const	7478b06e6d57	h4-combatwin	read beside 2002, no difference
--::t_life_drain::receive_life(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_combat_action_message)	78c37d59e6dc	h4-combatwin	read beside 2002, no difference
--::t_life_drain::t_life_drain(t_battlefield &, t_spell)	a015c7d7a552	h4-combatwin	read beside 2002, no difference
--::t_mass_only_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	0464e1cced38	h4-combatwin	read beside 2002, no difference
--::t_mass_only_spell::t_mass_only_spell(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
--::t_mass_spell_factory::create(t_battlefield &, t_spell) const	323ff204fa3f	h4-combatwin	read beside 2002, no difference
--::t_mass_spell_factory::t_mass_spell_factory(t_spell)	b1e7dddef74f	h4-combatwin	read, nothing lost
--::t_mass_spell_register::t_mass_spell_register(const t_spell_pair *, int)	108e7da93cdb	h4-combatwin	read beside 2002, no difference
--::t_spell_affects_all::ai_weight(const t_combat_creature &) const	4ccecf6c6931	h4-combatwin	2002 multiplies with the chance only if (is_curse(m_spell)); the game has no test
--::t_spell_affects_all::get_cancel_weight(const t_combat_creature &) const	8285b52affeb	h4-combatwin	read beside 2002, no difference
--::t_spell_affects_all::t_spell_affects_all(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
--::t_spell_divine_protection::ai_weight(const t_combat_creature &) const	e0d974215032	h4-combatwin	read beside 2002, no difference
--::t_spell_divine_protection::get_cancel_weight(const t_combat_creature &) const	7f0a314707c9	h4-combatwin	read beside 2002, no difference
--::t_spell_divine_protection::t_spell_divine_protection(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
--::t_spell_evil_hour::get_value(const t_combat_creature &) const	2e1c783b8928	h4-combatwin	read beside 2002, no difference
--::t_spell_evil_hour::t_spell_evil_hour(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
--::t_spell_mana_flare::ai_weight(const t_combat_creature &) const	b2573dd3e103	h4-combatwin	read beside 2002, no difference
--::t_spell_mana_flare::get_cancel_weight(const t_combat_creature &) const	3dfc84bb7ca5	h4-combatwin	read beside 2002, no difference
--::t_spell_mana_flare::t_spell_mana_flare(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
--::t_spell_necromancy_ward::ai_weight(const t_combat_creature &) const	6a1fc54fe4fd	h4-combatwin	read beside 2002, no difference
--::t_spell_necromancy_ward::get_cancel_weight(const t_combat_creature &) const	1ac621aa2330	h4-combatwin	read beside 2002, no difference
--::t_spell_necromancy_ward::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	68e2eb641548	h4-combatwin	read beside 2002, no difference
--::t_spell_necromancy_ward::t_spell_necromancy_ward(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
--::t_spell_plague::ai_weight(const t_combat_creature &) const	0ed364156a56	h4-combatwin	read beside 2002, no difference
--::t_spell_plague::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	13c2049ad18e	h4-combatwin	read beside 2002, no difference
--::t_spell_plague::get_cancel_weight(const t_combat_creature &) const	7d26a9b44219	h4-combatwin	read beside 2002, no difference
--::t_spell_plague::t_spell_plague(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
--::t_spell_prayer::get_value(const t_combat_creature &) const	fbe0f773abf2	h4-combatwin	read beside 2002, no difference
--::t_spell_prayer::t_spell_prayer(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
--::t_spell_sanctuary::ai_weight(const t_combat_creature &) const	e0d974215032	h4-combatwin	read beside 2002, no difference
--::t_spell_sanctuary::begin_casting()	fb61364dc5ff	h4-combatwin	Complete's own, read
--::t_spell_sanctuary::execute(t_combat_creature &)	727c54781143	h4-combatwin	Complete's own, read
--::t_spell_sanctuary::generate_combat_ai_action_list(t_combat_ai &)	a1d68637084c	h4-combatwin	Complete's own, read
--::t_spell_sanctuary::get_cancel_weight(const t_combat_creature &) const	d47719c0ba30	h4-combatwin	read beside 2002, no difference
--::t_spell_sanctuary::t_spell_sanctuary(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_mass_spell::ai_weight(const t_combat_creature &) const	f7f75e151905	h4-combatwin	read beside 2002, no difference
-t_mass_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	9f760d234660	h4-combatwin	read beside 2002, no difference
-t_mass_spell::get_cancel_weight(const t_combat_creature &) const	128f576ca4ec	h4-combatwin	read beside 2002, no difference
-t_mass_spell::spell_can_affect(const t_combat_creature &, const t_combat_creature &) const	65110c955b2b	h4-combatwin	read beside 2002, no difference
-t_mass_spell::t_mass_spell(t_battlefield &, t_spell, t_spell)	b70f445cfef1	h4-combatwin	read beside 2002, no difference
-t_mass_spell_base::begin_casting()	031390a4e13f	h4-combatwin	2002: -2 = ok_dialog has one parameter less there
-t_mass_spell_base::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	h4-combatwin	Complete's own, read
-t_mass_spell_base::execute(t_combat_creature &)	010b3583216e	h4-combatwin	read beside 2002, no difference
-t_mass_spell_base::generate_combat_ai_action_list(t_combat_ai &)	42598c6720be	h4-combatwin	read beside 2002, no difference
-t_mass_spell_base::initiate_remote_casting()	6b4c700ca9a6	h4-combatwin	Complete's own, read
-t_mass_spell_base::spell_can_affect(const t_combat_creature &, const t_combat_creature &) const	6017245992f9	h4-combatwin	read beside 2002, no difference
-t_mass_spell_base::t_mass_spell_base(t_battlefield &, t_spell)	b4f911769096	h4-combatwin	read beside 2002, no difference
+name	hash	note
+-::t_divine_intervention::ai_weight(const t_combat_creature &) const	255b030d2e66	read beside 2002, no difference
+-::t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	0638668873aa	read beside 2002, no difference
+-::t_divine_intervention::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read beside 2002, no difference
+-::t_divine_intervention::t_divine_intervention(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
+-::t_life_drain::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	ad49163dee38	read beside 2002, no difference
+-::t_life_drain::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read beside 2002, no difference
+-::t_life_drain::get_value(t_combat_creature *) const	7478b06e6d57	read beside 2002, no difference
+-::t_life_drain::receive_life(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_combat_action_message)	78c37d59e6dc	read beside 2002, no difference
+-::t_life_drain::t_life_drain(t_battlefield &, t_spell)	a015c7d7a552	read beside 2002, no difference
+-::t_mass_only_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	0464e1cced38	read beside 2002, no difference
+-::t_mass_only_spell::t_mass_only_spell(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
+-::t_mass_spell_factory::create(t_battlefield &, t_spell) const	323ff204fa3f	read beside 2002, no difference
+-::t_mass_spell_factory::t_mass_spell_factory(t_spell)	b1e7dddef74f	read, nothing lost
+-::t_mass_spell_register::t_mass_spell_register(const t_spell_pair *, int)	108e7da93cdb	read beside 2002, no difference
+-::t_spell_affects_all::ai_weight(const t_combat_creature &) const	4ccecf6c6931	2002 multiplies with the chance only if (is_curse(m_spell)); the game has no test
+-::t_spell_affects_all::get_cancel_weight(const t_combat_creature &) const	8285b52affeb	read beside 2002, no difference
+-::t_spell_affects_all::t_spell_affects_all(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
+-::t_spell_divine_protection::ai_weight(const t_combat_creature &) const	e0d974215032	read beside 2002, no difference
+-::t_spell_divine_protection::get_cancel_weight(const t_combat_creature &) const	7f0a314707c9	read beside 2002, no difference
+-::t_spell_divine_protection::t_spell_divine_protection(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
+-::t_spell_evil_hour::get_value(const t_combat_creature &) const	2e1c783b8928	read beside 2002, no difference
+-::t_spell_evil_hour::t_spell_evil_hour(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
+-::t_spell_mana_flare::ai_weight(const t_combat_creature &) const	b2573dd3e103	read beside 2002, no difference
+-::t_spell_mana_flare::get_cancel_weight(const t_combat_creature &) const	3dfc84bb7ca5	read beside 2002, no difference
+-::t_spell_mana_flare::t_spell_mana_flare(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
+-::t_spell_necromancy_ward::ai_weight(const t_combat_creature &) const	6a1fc54fe4fd	read beside 2002, no difference
+-::t_spell_necromancy_ward::get_cancel_weight(const t_combat_creature &) const	1ac621aa2330	read beside 2002, no difference
+-::t_spell_necromancy_ward::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	68e2eb641548	read beside 2002, no difference
+-::t_spell_necromancy_ward::t_spell_necromancy_ward(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
+-::t_spell_plague::ai_weight(const t_combat_creature &) const	0ed364156a56	read beside 2002, no difference
+-::t_spell_plague::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	13c2049ad18e	read beside 2002, no difference
+-::t_spell_plague::get_cancel_weight(const t_combat_creature &) const	7d26a9b44219	read beside 2002, no difference
+-::t_spell_plague::t_spell_plague(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
+-::t_spell_prayer::get_value(const t_combat_creature &) const	fbe0f773abf2	read beside 2002, no difference
+-::t_spell_prayer::t_spell_prayer(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
+-::t_spell_sanctuary::ai_weight(const t_combat_creature &) const	e0d974215032	read beside 2002, no difference
+-::t_spell_sanctuary::begin_casting()	fb61364dc5ff	Complete's own, read
+-::t_spell_sanctuary::execute(t_combat_creature &)	727c54781143	Complete's own, read
+-::t_spell_sanctuary::generate_combat_ai_action_list(t_combat_ai &)	a1d68637084c	Complete's own, read
+-::t_spell_sanctuary::get_cancel_weight(const t_combat_creature &) const	d47719c0ba30	read beside 2002, no difference
+-::t_spell_sanctuary::t_spell_sanctuary(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference
+t_mass_spell::ai_weight(const t_combat_creature &) const	f7f75e151905	read beside 2002, no difference
+t_mass_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	9f760d234660	read beside 2002, no difference
+t_mass_spell::get_cancel_weight(const t_combat_creature &) const	128f576ca4ec	read beside 2002, no difference
+t_mass_spell::spell_can_affect(const t_combat_creature &, const t_combat_creature &) const	65110c955b2b	read beside 2002, no difference
+t_mass_spell::t_mass_spell(t_battlefield &, t_spell, t_spell)	b70f445cfef1	read beside 2002, no difference
+t_mass_spell_base::begin_casting()	031390a4e13f	2002: -2 = ok_dialog has one parameter less there
+t_mass_spell_base::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	Complete's own, read
+t_mass_spell_base::execute(t_combat_creature &)	010b3583216e	read beside 2002, no difference
+t_mass_spell_base::generate_combat_ai_action_list(t_combat_ai &)	42598c6720be	read beside 2002, no difference
+t_mass_spell_base::initiate_remote_casting()	6b4c700ca9a6	Complete's own, read
+t_mass_spell_base::spell_can_affect(const t_combat_creature &, const t_combat_creature &) const	6017245992f9	read beside 2002, no difference
+t_mass_spell_base::t_mass_spell_base(t_battlefield &, t_spell)	b4f911769096	read beside 2002, no difference

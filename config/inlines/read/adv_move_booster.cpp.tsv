@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_move_booster::get_balloon_help() const	619d2cff59a1	h4-inline	read beside 2002, nothing lost
-t_adv_move_booster::show_dialog(t_army *, int, int, const t_level_map_point_2d &) const	532dfd87d3f4	h4-inline	read beside 2002, nothing lost
-t_adv_move_booster::t_adv_move_booster(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_adv_pathfinder::t_adv_pathfinder(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_adv_move_booster::get_balloon_help() const	619d2cff59a1	read beside 2002, nothing lost
+t_adv_move_booster::show_dialog(t_army *, int, int, const t_level_map_point_2d &) const	532dfd87d3f4	read beside 2002, nothing lost
+t_adv_move_booster::t_adv_move_booster(const std::string &)	b4f911769096	read beside 2002, nothing lost
+t_adv_pathfinder::t_adv_pathfinder(const std::string &)	b4f911769096	read beside 2002, nothing lost

@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_respawn_point::get_current_xp(int) const	f7e933566d57	h4-combatwin	read beside 2002, no difference
-t_respawn_point::get_version()	e8bbd2f875d0	h4-combatwin	read beside 2002, no difference
-t_respawn_point::respawn(t_adventure_map &)	63d5ad7198f6	h4-combatwin	add_random_helpers gets the version of the expansion only in Complete; the -3 is a short jump
-t_respawn_point::t_respawn_point(std::streambuf &, unsigned short)	e1e79746eb1a	h4-combatwin	read beside 2002, no difference
-t_respawn_point::t_respawn_point(t_town_type, int, int, int, bool, unsigned char, t_patrol_type, t_adv_map_point)	7eec893f15f6	h4-combatwin	read beside 2002, no difference
-t_respawn_point::write(std::streambuf &) const	2fbb7105271e	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_respawn_point::get_current_xp(int) const	f7e933566d57	read beside 2002, no difference
+t_respawn_point::get_version()	e8bbd2f875d0	read beside 2002, no difference
+t_respawn_point::respawn(t_adventure_map &)	63d5ad7198f6	add_random_helpers gets the version of the expansion only in Complete; the -3 is a short jump
+t_respawn_point::t_respawn_point(std::streambuf &, unsigned short)	e1e79746eb1a	read beside 2002, no difference
+t_respawn_point::t_respawn_point(t_town_type, int, int, int, bool, unsigned char, t_patrol_type, t_adv_map_point)	7eec893f15f6	read beside 2002, no difference
+t_respawn_point::write(std::streambuf &) const	2fbb7105271e	read beside 2002, no difference

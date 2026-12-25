@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-display_skill(const t_skill &, t_window *, const std::vector<t_hero *> &, const std::string &)	c95b218faa27	names1	2002 has three calls more at the start, 45 longer, probably about the parent window, which Complete does not use; not found which
+name	hash	note
+display_skill(const t_skill &, t_window *, const std::vector<t_hero *> &, const std::string &)	c95b218faa27	2002 has three calls more at the start, 45 longer, probably about the parent window, which Complete does not use; not found which

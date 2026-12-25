@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_object_factory::create(t_battlefield &) const	581f5f513c4f	h4-inline	read beside 2002, nothing lost
-t_combat_object_registration::t_combat_object_registration<t_object>(t_combat_object_type)	a255be45bc11	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_combat_object_factory::create(t_battlefield &) const	581f5f513c4f	read beside 2002, nothing lost
+t_combat_object_registration::t_combat_object_registration<t_object>(t_combat_object_type)	a255be45bc11	read beside 2002, nothing lost

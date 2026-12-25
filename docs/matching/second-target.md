@@ -66,7 +66,7 @@ our text is exact there, so every statement around them is right, and what Compl
 | `x += y`, `x = x + y` in an inline function | other cost, often without effect | the other cost decides otherwise |
 
 **What it does not prove.** Both compilers take nearly the same prices for an inline call. A statement with the right cost suits both, whether
-the original had it or not. Two examples from one day: an assert in `t_abstract_adventure_map::get_screen_point` and another order of two
+the original had it or not. Two examples: an assert in `t_abstract_adventure_map::get_screen_point` and another order of two
 declarations in `create_animation_window` were each exact with both compilers, and the debug build of 2002 contradicts them: it has no
 assert there, and its calls stand in the other order. So look at `homm4 sema shape` as well. An assert that 2002 does not have is a
 dummy statement and stays out.

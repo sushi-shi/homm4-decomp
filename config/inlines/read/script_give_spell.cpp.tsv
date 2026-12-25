@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_give_spell_execution_context::get_changed() const	4f66e13509c7	names1	size and calls equal 2002, or came with Complete
--::t_give_spell_execution_context::t_give_spell_execution_context(bool)	b3126962f137	names1	size and calls equal 2002, or came with Complete
-t_script_give_spell::read(std::streambuf &, int)	deb2589a4437	names1	size and calls equal 2002, or came with Complete
-t_script_give_spell::read_from_map(std::streambuf &, int)	63e9e1f6cb83	names1	size and calls equal 2002, or came with Complete
-t_script_give_spell::write(std::streambuf &) const	fb74539c9d61	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+-::t_give_spell_execution_context::get_changed() const	4f66e13509c7	size and calls equal 2002, or came with Complete
+-::t_give_spell_execution_context::t_give_spell_execution_context(bool)	b3126962f137	size and calls equal 2002, or came with Complete
+t_script_give_spell::read(std::streambuf &, int)	deb2589a4437	size and calls equal 2002, or came with Complete
+t_script_give_spell::read_from_map(std::streambuf &, int)	63e9e1f6cb83	size and calls equal 2002, or came with Complete
+t_script_give_spell::write(std::streambuf &) const	fb74539c9d61	size and calls equal 2002, or came with Complete

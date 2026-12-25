@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_conditional_action::get_condition() const	a58d895d1507	names1	the conditions of 2002's execute functions stand in choose_branch
+name	hash	note
+t_script_conditional_action::get_condition() const	a58d895d1507	the conditions of 2002's execute functions stand in choose_branch

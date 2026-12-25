@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_can_give_skill::get_skill() const	6acbfb6cb334	codecs2	equal to 2002
-t_script_give_skill::get_skill() const	49202e671c79	codecs2	equal to 2002
-t_script_increase_skill::get_skill_type() const	be9e268a3837	codecs2	equal to 2002
-t_script_increase_skill::t_script_increase_skill()	340b98711ffb	codecs2	equal to 2002
+name	hash	note
+t_script_can_give_skill::get_skill() const	6acbfb6cb334	equal to 2002
+t_script_give_skill::get_skill() const	49202e671c79	equal to 2002
+t_script_increase_skill::get_skill_type() const	be9e268a3837	equal to 2002
+t_script_increase_skill::t_script_increase_skill()	340b98711ffb	equal to 2002

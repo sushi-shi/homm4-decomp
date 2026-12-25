@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_mp3_data::~t_mp3_data()	b4f911769096	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_mp3_stream::get_mp3_stream(t_mp3_stream *, const t_sound_header &)	23132c6e43bc	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_mp3_stream::intitialize_asi_interface()	7de50296fc61	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_mp3_stream::is_asi_active()	a834f378a715	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_mp3_stream::read(void *, unsigned long)	7a5c68543b8e	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_mp3_stream::shutdown_asi_interface()	c2ae666ac000	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_mp3_stream::stream_callback(unsigned long, void *, long, long)	69d6bf7a9b8a	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_mp3_stream::t_mp3_stream(t_mp3_data *, const t_sound_header &)	f3f8bfa2628a	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_mp3_stream::~t_mp3_stream()	9116d7b775f0	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+name	hash	note
+t_mp3_data::~t_mp3_data()	b4f911769096	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_mp3_stream::get_mp3_stream(t_mp3_stream *, const t_sound_header &)	23132c6e43bc	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_mp3_stream::intitialize_asi_interface()	7de50296fc61	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_mp3_stream::is_asi_active()	a834f378a715	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_mp3_stream::read(void *, unsigned long)	7a5c68543b8e	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_mp3_stream::shutdown_asi_interface()	c2ae666ac000	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_mp3_stream::stream_callback(unsigned long, void *, long, long)	69d6bf7a9b8a	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_mp3_stream::t_mp3_stream(t_mp3_data *, const t_sound_header &)	f3f8bfa2628a	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_mp3_stream::~t_mp3_stream()	9116d7b775f0	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

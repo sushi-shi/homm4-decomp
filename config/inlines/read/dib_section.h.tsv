@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dib_section::get_handle() const	d8596ec45446	codecs2	equal to 2002
-t_dib_section::t_dib_section(int, int, int, int, int)	d3fb63ebe583	codecs2	equal to 2002
-t_dib_section::~t_dib_section<t_pixel>()	46ec1e64c7d1	codecs2	equal to 2002
+name	hash	note
+t_dib_section::get_handle() const	d8596ec45446	equal to 2002
+t_dib_section::t_dib_section(int, int, int, int, int)	d3fb63ebe583	equal to 2002
+t_dib_section::~t_dib_section<t_pixel>()	46ec1e64c7d1	equal to 2002

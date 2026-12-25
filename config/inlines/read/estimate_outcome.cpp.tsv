@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-estimate_outcome(t_creature_array &, t_creature_array &)	6ab90cc268e5	names5	equal to 2002
-get_outcome_text(t_creature_array &)	ee1b614b9169	names5	outcome is a named local as in 2002, put in. 2002 gets the frame by a call more (0x12 bytes behind the second virtual call); the game's code has no such call
-run_estimate(t_creature_array &, t_creature_array &, float)	408fe6365aa6	names5	2002 has no escape data; Complete's
+name	hash	note
+estimate_outcome(t_creature_array &, t_creature_array &)	6ab90cc268e5	equal to 2002
+get_outcome_text(t_creature_array &)	ee1b614b9169	outcome is a named local as in 2002, put in. 2002 gets the frame by a call more (0x12 bytes behind the second virtual call); the game's code has no such call
+run_estimate(t_creature_array &, t_creature_array &, float)	408fe6365aa6	2002 has no escape data; Complete's

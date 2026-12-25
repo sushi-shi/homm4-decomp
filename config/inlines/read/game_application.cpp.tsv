@@ -1,17 +1,17 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_game_application::close_help_balloon()	b5483d2aa226	names5	equal to 2002
-t_game_application::create_arguments_map(const std::string &)	5e43c8d9296f	names5	2002 has one loop less: only one of the two forms of a value (with and without quotation marks)
-t_game_application::exit(int)	19d2c147eca9	names5	2002 has no destroy_network_manager(); Complete's
-t_game_application::get()	732bd7063c45	names5	equal to 2002
-t_game_application::idle()	fdac316cf599	names5	equal to 2002
-t_game_application::initialize()	b4f911769096	names5	equal to 2002
-t_game_application::is_cursor_visible()	523038044e29	names5	equal to 2002
-t_game_application::menu_click(int)	471923a36e09	names5	equal to 2002
-t_game_application::mouse_move(t_window *, t_mouse_event &)	132dd45b33b9	names5	equal to 2002
-t_game_application::run()	dc23128050b8	names5	equal to 2002
-t_game_application::set_cursor_visible(bool)	8e7905778ffe	names5	equal to 2002
-t_game_application::t_game_application()	3337c1dddadb	names5	equal to 2002
-t_game_application::update_cursor()	d90093e3b7e3	names5	2002 tests one global more (9 bytes) before get_cursor; not in the game
-t_game_application::update_cursor(t_window *, const t_screen_point &)	679bd2f4e3d0	names5	2002 tests one global more (9 bytes) before get_cursor; not in the game
-t_game_application::~t_game_application()	3e5df83f4dd9	names5	equal to 2002
+name	hash	note
+t_game_application::close_help_balloon()	b5483d2aa226	equal to 2002
+t_game_application::create_arguments_map(const std::string &)	5e43c8d9296f	2002 has one loop less: only one of the two forms of a value (with and without quotation marks)
+t_game_application::exit(int)	19d2c147eca9	2002 has no destroy_network_manager(); Complete's
+t_game_application::get()	732bd7063c45	equal to 2002
+t_game_application::idle()	fdac316cf599	equal to 2002
+t_game_application::initialize()	b4f911769096	equal to 2002
+t_game_application::is_cursor_visible()	523038044e29	equal to 2002
+t_game_application::menu_click(int)	471923a36e09	equal to 2002
+t_game_application::mouse_move(t_window *, t_mouse_event &)	132dd45b33b9	equal to 2002
+t_game_application::run()	dc23128050b8	equal to 2002
+t_game_application::set_cursor_visible(bool)	8e7905778ffe	equal to 2002
+t_game_application::t_game_application()	3337c1dddadb	equal to 2002
+t_game_application::update_cursor()	d90093e3b7e3	2002 tests one global more (9 bytes) before get_cursor; not in the game
+t_game_application::update_cursor(t_window *, const t_screen_point &)	679bd2f4e3d0	2002 tests one global more (9 bytes) before get_cursor; not in the game
+t_game_application::~t_game_application()	3e5df83f4dd9	equal to 2002

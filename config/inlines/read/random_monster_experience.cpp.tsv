@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_monster_difficulty(t_difficulty)	5cb2f75d8194	names2	equal to 2002 in size and calls
-get_random_monster_experience(int)	4844e79bc89f	names2	equal to 2002 in size and calls
-get_random_monster_experience_range(int, int &, int &)	3c4de7c4a5ea	names2	equal to 2002 in size and calls
+name	hash	note
+get_monster_difficulty(t_difficulty)	5cb2f75d8194	equal to 2002 in size and calls
+get_random_monster_experience(int)	4844e79bc89f	equal to 2002 in size and calls
+get_random_monster_experience_range(int, int &, int &)	3c4de7c4a5ea	equal to 2002 in size and calls

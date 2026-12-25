@@ -53,10 +53,11 @@ void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point c
 	t_level_map_point_2d_list points;
 	std::vector<std::string>  names;
 	int                       i;
+	int                       selected = -1;
 
 	if (exits.empty())
 	{
-		ok_dialog(get_text("denied"), true, get_text("name"), false);
+		ok_dialog(get_text("denied"), true, get_text("name"));
 		return;
 	}
 	for (i = 0; i < exits.size(); i++)
@@ -77,8 +78,7 @@ void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point c
 	dialog->run_modal(false);
 	play_music(music);
 
-	int selected = dialog->get_selected_exit();
-
+	selected = dialog->get_selected_exit();
 	if (selected == -1)
 		return;
 	teleport_army(*exits[selected], army, frame, false);

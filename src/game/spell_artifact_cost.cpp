@@ -21,11 +21,11 @@ DATA(0x00ac70a8)
 static std::string const k_parchment_name("parchment");
 
 DATA(0x00ac70d0)
-static int  g_parchment_costs[k_level_count];
+static int  g_parchment_costs[k_level_count] = { 0 };
 DATA(0x00ac70e4)
-static int  g_scroll_costs[k_level_count];
+static int  g_scroll_costs[k_level_count] = { 0 };
 DATA(0x00ac70f8)
-static bool g_is_initialized;
+static bool g_is_initialized = false;
 
 static void fill_gaps(int* costs)
 {

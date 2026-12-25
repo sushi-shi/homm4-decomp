@@ -86,7 +86,7 @@ bool t_campfire::read(std::streambuf& stream, t_qualified_adv_object_type const&
 }
 
 VA(0x005af1d0, 0x31)
-float t_campfire::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_campfire::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player*                player = army.get_owner();
 	t_material_values const& values = player->get_material_values();

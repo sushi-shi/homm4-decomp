@@ -579,6 +579,12 @@ t_creature_spell_library::t_creature_spell_library()
 	}
 }
 
+// Only the editor calls this.
+bool is_sea_creature(t_creature_type type)
+{
+	return type == k_creature_mermaid || type == k_creature_sea_monster;
+}
+
 static t_creature_spell_library const& get_creature_spells()
 {
 	DATA(0x00ab10c8)

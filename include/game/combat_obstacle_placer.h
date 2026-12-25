@@ -37,17 +37,9 @@ struct t_obstacle_weight
 
 struct t_obstacle_placer_data
 {
-	t_obstacle_placer_data()
-	{
-		unknown_1 = false;
-		is_queued = false;
-		is_free = true;
-		chance = 20;
-		memset(adjacent, 0, sizeof(adjacent));
-		memset(overlap, 0, sizeof(overlap));
-	}
+	t_obstacle_placer_data();
 
-	bool           is_free; // nothing must stay free here
+	bool           allows_obstacles; // nothing must stay free here
 	bool           unknown_1;
 	bool           is_queued;
 	unsigned short chance; // of an obstacle, in thousandths

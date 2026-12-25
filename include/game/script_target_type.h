@@ -10,6 +10,7 @@
 #include <streambuf>
 
 #include "player_color.h"
+#include "script_context_type.h"
 #include "streambuf_operators.h"
 
 enum t_script_army_target
@@ -164,5 +165,11 @@ inline bool read_script_target_from_map(std::streambuf& stream, int version, t_s
 {
 	return t_read_script_target_from_map_helper<t_script_stack_target>::read(stream, version, target);
 }
+
+// Whether a script of this kind has such a target.
+bool is_valid(t_script_context context, t_script_stack_target target);
+bool is_valid(t_script_context context, t_script_hero_target target);
+bool is_valid(t_script_context context, t_script_army_target target);
+bool is_valid(t_script_context context, t_script_player_target target);
 
 #endif

@@ -15,7 +15,7 @@ struct t_resource_entry
 {
 	std::string                            m_name;
 	int                                    m_offset;
-	int                                    m_length;
+	int                                    m_uncompressed_size;
 	t_counted_ptr<t_abstract_resource_file> m_file;
 };
 

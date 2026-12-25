@@ -1,4 +1,5 @@
-// The dialog with the caravans that are under way, all of the player or those to one town.
+// The dialog with the caravans to one town, or with all of the player and all that others send to the player's towns; also those
+// that have arrived.
 #ifndef DIALOG_CARAVAN_VIEW_H
 #define DIALOG_CARAVAN_VIEW_H
 
@@ -25,7 +26,7 @@ public:
 	t_dialog_caravan_view(t_window* parent, t_adventure_frame* frame, t_adventure_map* map);
 
 	virtual void close_dialog();
-	bool         init_dialog(t_town* town); // 0: all caravans of the player; false, after a message, if there are none
+	bool         init_dialog(t_town* town); // 0: for all towns; false, after a message, if there are no caravans
 
 private:
 	enum

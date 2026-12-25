@@ -302,7 +302,7 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	m_accepts_others = accepts_others;
 	m_allow_drags = allow_drags;
 	m_selects_many = false;
-	m_unknown_cd = true;
+	m_split_can_be_interrupted = true;
 	m_frame = frame;
 	m_linked_windows = new t_linked_windows(this);
 
@@ -797,7 +797,7 @@ bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int 
 	dialog = new t_split_creatures_dialog(type, stack.get_number(), dest.get_number(), m_frame, source_minimum,
 	                                      dest_minimum);
 	dialog->set_cursor(get_cursor(false), true);
-	dialog->set_unknown_100(m_unknown_cd);
+	dialog->set_can_be_interrupted(m_split_can_be_interrupted);
 	if (!dialog->run_modal(false))
 		return false;
 

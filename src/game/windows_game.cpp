@@ -819,8 +819,8 @@ static t_key_code_pair k_key_codes[] = {
 	{ VK_F12, k_key_f12 }
 };
 
-// Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So minus, point and
-// slash of the number pad come out as the codes 109 to 111 of Windows, which are point and slash here.
+// Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So on the number pad
+// minus counts as the point, the point as the slash, and the slash as a key that does not exist.
 static t_key_code translate_key_code(int windows_key)
 {
 	DATA(0x00ad20ac)
@@ -934,8 +934,9 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			}
 			break;
 
-		// Retail bug: the break is missing. Each released key also counts as a double click of the left button, at the
-		// place that the flags of the key give.
+		// Retail bug: the break is missing, so each released key also counts as a double click of the left button. The place
+		// that the flags of the key give lies below the screen: only a window that holds the mouse, and t_override_input, get
+		// it.
 		case WM_KEYUP:
 		case WM_SYSKEYUP:
 		{

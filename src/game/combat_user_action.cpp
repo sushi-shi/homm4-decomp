@@ -151,7 +151,7 @@ void t_combat_user_action_melee::execute(t_battlefield& battlefield) const
 {
 	t_combat_window* window = battlefield.get_combat_window();
 	bool             returns = battlefield.get_acting_creature()->has_ability(k_ability_strike_and_return)
-	               && battlefield.get_preferred_action() != k_combat_cursor_mode_melee_no_return;
+	               && battlefield.get_preferred_action() != k_combat_cursor_mode_melee;
 
 	window->net_send_move_to_attack(m_object, m_angle.position, returns);
 	battlefield.move_to_attack(m_object, m_angle.position, returns);
@@ -159,7 +159,7 @@ void t_combat_user_action_melee::execute(t_battlefield& battlefield) const
 
 t_combat_cursor_mode t_combat_user_action_melee::get_action() const
 {
-	return k_combat_cursor_mode_melee_no_return;
+	return k_combat_cursor_mode_melee;
 }
 
 VA(0x00626270, 0xbc)
@@ -351,8 +351,8 @@ t_counted_ptr<t_combat_user_action> get_combat_user_action(t_battlefield& battle
 
 	switch (mode)
 	{
+	case k_combat_cursor_mode_strike_and_return:
 	case k_combat_cursor_mode_melee:
-	case k_combat_cursor_mode_melee_no_return:
 		result = create_melee_action(battlefield, point, target);
 		break;
 	case k_combat_cursor_mode_move:

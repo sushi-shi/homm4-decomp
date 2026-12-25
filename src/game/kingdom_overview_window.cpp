@@ -453,6 +453,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 
 	set_bar_height(value, 1500, bar, image, window);
 
+	// The bar shows how strong the army is, by the experience that it is worth, on a logarithmic scale from 100 to 18000.
 	value = army->get_creatures().get_experience_value();
 	value = (log(value) - log(100.0)) * 1000.0;
 	int maximum = (log(18000.0) - log(100.0)) * 1000.0;
@@ -503,6 +504,11 @@ void t_kingdom_overview_window::show_army_list_screen(int position)
 	}
 	else
 		m_scrollbar->set_visible(false);
+}
+
+void t_kingdom_overview_window::hide_army_list_screen()
+{
+	m_army_list_window->set_visible(false);
 }
 
 VA(0x00754ed0, 0xd)
@@ -926,6 +932,8 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 		text = format_string("%i", hero->get_hit_points());
 	m_hit_points_text->set_text(text);
 	m_spell_points_text->set_text(format_string("%i", hero->get_spell_points()));
+	// Retail bug: shows what the hero is worth to an enemy, 100 for each level and 100 more, where the other windows show the
+	// experience.
 	m_experience_text->set_text(format_string("%i", hero->get_experience_value(-1)));
 
 	std::string help;
@@ -961,6 +969,11 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 		morale = 0;
 	m_morale_text->set_text(format_string("%i", morale));
 	m_morale_window->set_value(morale);
+}
+
+void t_kingdom_overview_window::hide_hero_list_screen()
+{
+	m_hero_list_window->set_visible(false);
 }
 
 VA(0x00758bd0, 0xd)
@@ -1137,6 +1150,11 @@ VA(0x0075a3f0, 0xd)
 void t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar* scrollbar, int position)
 {
 	show_town_list_screen(position);
+}
+
+void t_kingdom_overview_window::hide_town_list_screen()
+{
+	m_town_list_window->set_visible(false);
 }
 
 VA(0x0075a400, 0x37)

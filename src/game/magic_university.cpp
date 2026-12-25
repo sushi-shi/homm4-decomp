@@ -258,7 +258,7 @@ bool t_magic_university::write(std::streambuf& stream) const
 }
 
 VA(0x00767070, 0x8a)
-float t_magic_university::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_magic_university::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;
@@ -340,7 +340,7 @@ t_skill_set const& t_war_college::get_default_available_skill_set()
 }
 
 VA(0x00767450, 0x8a)
-float t_war_college::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_war_college::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;

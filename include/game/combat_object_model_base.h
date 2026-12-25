@@ -54,7 +54,7 @@ public:
 	{
 		return m_height;
 	}
-	int get_ticks_per_frame() const
+	int get_ticks_per_frame() const // in milliseconds
 	{
 		return m_ticks_per_frame;
 	}

@@ -119,7 +119,7 @@ namespace
 
 	t_combat_context_type t_combat_context_remote::get_type() const
 	{
-		return k_combat_context_3;
+		return k_combat_context_remote;
 	}
 
 	void t_combat_context_remote::on_combat_end(t_combat_result result)

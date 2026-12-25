@@ -274,14 +274,17 @@ void t_player::add(t_mine* mine)
 	m_mines.insert(m_mines.begin(), mine);
 }
 
-static void add_creature_stacks_to_set(t_creature_array& army, t_player::t_creature_stack_set& stacks)
+namespace
 {
-	int i;
-
-	for (i = 0; i < t_creature_array::k_size; i++)
+	void add_creature_stacks_to_set(t_creature_array& army, t_player::t_creature_stack_set& stacks)
 	{
-		if (army[i].get_number() > 0)
-			stacks.insert(&army[i]);
+		int i;
+
+		for (i = 0; i < t_creature_array::k_size; i++)
+		{
+			if (army[i].get_number() > 0)
+				stacks.insert(&army[i]);
+		}
 	}
 }
 

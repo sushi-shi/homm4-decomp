@@ -142,7 +142,7 @@ protected:
 	int                    m_time;
 	t_handler_1<t_window*> m_end_handler;
 	int                    m_unknown_148;
-	int                    m_row_time;
+	int                    m_pixel_time;   // the text moves by one pixel after this
 	int                    m_elapsed_time; // since the text has moved
 };
 

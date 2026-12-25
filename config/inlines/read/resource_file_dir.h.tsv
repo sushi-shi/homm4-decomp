@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_resource_dir_entry::get_length() const	9b5293674df4	names2	read beside 2002, nothing lost
-t_resource_dir_entry::get_uncompressed_size() const	8dc03c770fc8	names2	read beside 2002, nothing lost
-t_resource_dir_entry::operator=(const t_resource_dir_entry &)	b5d6d0737884	names2	read beside 2002, nothing lost
-t_resource_dir_entry::set_length(int)	33d5df74239e	names2	read beside 2002, nothing lost
-t_resource_dir_entry::set_uncompressed_size(unsigned long)	448e9545972e	names2	read beside 2002, nothing lost
-t_resource_dir_entry::t_resource_dir_entry()	36506808f67a	names2	inline, five values
-t_resource_file_dir::get_size() const	98ea3c65498b	names2	read beside 2002, nothing lost
-t_resource_file_dir::operator[](int)	100f26a42e9b	names2	read beside 2002, nothing lost
+name	hash	note
+t_resource_dir_entry::get_length() const	9b5293674df4	read beside 2002, nothing lost
+t_resource_dir_entry::get_uncompressed_size() const	8dc03c770fc8	read beside 2002, nothing lost
+t_resource_dir_entry::operator=(const t_resource_dir_entry &)	b5d6d0737884	read beside 2002, nothing lost
+t_resource_dir_entry::set_length(int)	33d5df74239e	read beside 2002, nothing lost
+t_resource_dir_entry::set_uncompressed_size(unsigned long)	448e9545972e	read beside 2002, nothing lost
+t_resource_dir_entry::t_resource_dir_entry()	36506808f67a	inline, five values
+t_resource_file_dir::get_size() const	98ea3c65498b	read beside 2002, nothing lost
+t_resource_file_dir::operator[](int)	100f26a42e9b	read beside 2002, nothing lost

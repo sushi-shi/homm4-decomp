@@ -1,20 +1,20 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_artifact_attribute_visitor::t_artifact_attribute_visitor(t_combat_creature &)	ed94320dd2cd	h4-inline	nothing proposed, nothing found
--::t_artifact_attribute_visitor::visit(t_artifact_effect &)	da6ee94e25b1	h4-inline	nothing proposed, nothing found
--::t_artifact_attribute_visitor::visit_ability(t_artifact_prop::t_give_ability &)	48dccaa82e63	h4-inline	nothing proposed, nothing found
--::t_artifact_attribute_visitor::visit_spell(t_artifact_prop::t_single_spell &)	f36790c38996	h4-inline	nothing proposed, nothing found
--::t_artifact_attribute_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	9c0423ffffe6	h4-inline	nothing proposed, nothing found
--::t_influence_visitor::check_target(t_artifact_effect &) const	9ef132f2d0d0	h4-inline	nothing proposed, nothing found
--::t_influence_visitor::t_influence_visitor(const t_combat_creature &, const t_combat_creature &, int, t_creature_influence_bonus &)	4b1cd02e4924	h4-inline	nothing proposed, nothing found
--::t_influence_visitor::visit(t_artifact_effect &)	da05d9337bd0	h4-inline	nothing proposed, nothing found
--::t_influence_visitor::visit_ability(t_artifact_prop::t_give_ability &)	50d75ce991b7	h4-inline	nothing proposed, nothing found
--::t_influence_visitor::visit_combat(t_artifact_prop::t_combat &)	5c7958a6db85	h4-inline	nothing proposed, nothing found
--::t_influence_visitor::visit_spell(t_artifact_prop::t_single_spell &)	23c22136a7f2	h4-inline	nothing proposed, nothing found
--::t_influence_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_base &)	ed2a12172c0f	h4-inline	nothing proposed, nothing found
--::t_influence_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	5842500ec36e	h4-inline	nothing proposed, nothing found
--::t_spell_attack_visitor::t_spell_attack_visitor(t_combat_creature &, t_combat_creature &, bool)	cde2c776c645	h4-inline	nothing proposed, nothing found
--::t_spell_attack_visitor::visit_spell_attack(t_artifact_prop::t_spell_with_attack_base &)	3b4c1315f51f	h4-inline	nothing proposed, nothing found
-check_artifact_influence(const t_combat_creature &, const t_combat_creature &, int, t_creature_influence_bonus &)	c3fc0b65f6a8	h4-inline	nothing proposed, nothing found
-check_artifact_spell_attack(t_combat_creature &, t_combat_creature &, bool)	8ecfd1c8270a	h4-inline	nothing proposed, nothing found
-check_artifacts(t_combat_creature &)	4bc4449b980a	h4-inline	nothing proposed, nothing found
+name	hash	note
+-::t_artifact_attribute_visitor::t_artifact_attribute_visitor(t_combat_creature &)	ed94320dd2cd	nothing proposed, nothing found
+-::t_artifact_attribute_visitor::visit(t_artifact_effect &)	da6ee94e25b1	nothing proposed, nothing found
+-::t_artifact_attribute_visitor::visit_ability(t_artifact_prop::t_give_ability &)	48dccaa82e63	nothing proposed, nothing found
+-::t_artifact_attribute_visitor::visit_spell(t_artifact_prop::t_single_spell &)	f36790c38996	nothing proposed, nothing found
+-::t_artifact_attribute_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	9c0423ffffe6	nothing proposed, nothing found
+-::t_influence_visitor::check_target(t_artifact_effect &) const	9ef132f2d0d0	nothing proposed, nothing found
+-::t_influence_visitor::t_influence_visitor(const t_combat_creature &, const t_combat_creature &, int, t_creature_influence_bonus &)	4b1cd02e4924	nothing proposed, nothing found
+-::t_influence_visitor::visit(t_artifact_effect &)	da05d9337bd0	nothing proposed, nothing found
+-::t_influence_visitor::visit_ability(t_artifact_prop::t_give_ability &)	50d75ce991b7	nothing proposed, nothing found
+-::t_influence_visitor::visit_combat(t_artifact_prop::t_combat &)	5c7958a6db85	nothing proposed, nothing found
+-::t_influence_visitor::visit_spell(t_artifact_prop::t_single_spell &)	23c22136a7f2	nothing proposed, nothing found
+-::t_influence_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_base &)	ed2a12172c0f	nothing proposed, nothing found
+-::t_influence_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	5842500ec36e	nothing proposed, nothing found
+-::t_spell_attack_visitor::t_spell_attack_visitor(t_combat_creature &, t_combat_creature &, bool)	cde2c776c645	nothing proposed, nothing found
+-::t_spell_attack_visitor::visit_spell_attack(t_artifact_prop::t_spell_with_attack_base &)	3b4c1315f51f	nothing proposed, nothing found
+check_artifact_influence(const t_combat_creature &, const t_combat_creature &, int, t_creature_influence_bonus &)	c3fc0b65f6a8	nothing proposed, nothing found
+check_artifact_spell_attack(t_combat_creature &, t_combat_creature &, bool)	8ecfd1c8270a	nothing proposed, nothing found
+check_artifacts(t_combat_creature &)	4bc4449b980a	nothing proposed, nothing found

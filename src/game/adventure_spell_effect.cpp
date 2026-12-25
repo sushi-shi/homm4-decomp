@@ -7,11 +7,11 @@
 #include "adventure_map.h"
 #include "animation_cache.h"
 #include "army.h"
+#include "main_window.h"
 #include "override_input_handler.h"
 #include "tile_size.h"
 #include "uncopyable.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {

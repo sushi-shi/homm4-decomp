@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_new_game_details_dialog::allies_checked() const	4c78f56507a8	h4-combatwin	read beside 2002, no difference
-t_new_game_details_dialog::difficulty_checked() const	ffe4e3eac648	h4-combatwin	read beside 2002, no difference
-t_new_game_details_dialog::humans_checked() const	1c9e2e7ba2b6	h4-combatwin	read beside 2002, no difference
-t_new_game_details_dialog::number_of_maps_checked() const	e8f0cdb2fae6	h4-combatwin	read beside 2002, no difference
-t_new_game_details_dialog::players_checked() const	cfeb7c655ab6	h4-combatwin	read beside 2002, no difference
-t_new_game_details_dialog::size_checked() const	f19cb15407a1	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_new_game_details_dialog::allies_checked() const	4c78f56507a8	read beside 2002, no difference
+t_new_game_details_dialog::difficulty_checked() const	ffe4e3eac648	read beside 2002, no difference
+t_new_game_details_dialog::humans_checked() const	1c9e2e7ba2b6	read beside 2002, no difference
+t_new_game_details_dialog::number_of_maps_checked() const	e8f0cdb2fae6	read beside 2002, no difference
+t_new_game_details_dialog::players_checked() const	cfeb7c655ab6	read beside 2002, no difference
+t_new_game_details_dialog::size_checked() const	f19cb15407a1	read beside 2002, no difference

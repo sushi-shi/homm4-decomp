@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_mouse_window::get_hot_spot() const	effa03a9abfe	names1	read beside 2002, nothing lost
-t_mouse_window::set_hot_spot(t_screen_point)	ad5bb0a94886	names1	read beside 2002, nothing lost
+name	hash	note
+t_mouse_window::get_hot_spot() const	effa03a9abfe	read beside 2002, nothing lost
+t_mouse_window::set_hot_spot(t_screen_point)	ad5bb0a94886	read beside 2002, nothing lost

@@ -11,7 +11,6 @@
 #include <string>
 
 #include "adventure_events_playback.h"
-#include "animation.h"
 #include "bitmap_cursor.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_cache_window.h"
@@ -46,6 +45,7 @@ class t_artifact;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_adventure_path_finder;
+class t_animation;
 class t_animated_window;
 class t_army;
 class t_army_list_window;

@@ -1,17 +1,17 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_actor_model_base::~t_actor_model_base()	b4f911769096	names1	equal to 2002
-t_adv_actor_model::are_any_cells_flat() const	471923a36e09	names1	equal to 2002
-t_adv_actor_model::are_any_cells_impassable() const	471923a36e09	names1	equal to 2002
-t_adv_actor_model::get_cache(const std::string &, const t_screen_point &) const	90e2e0e6d96c	names1	equal to 2002
-t_adv_actor_model::get_sequence_ptr(t_adv_actor_action_id, t_direction) const	cfdc8cc82f78	names1	equal to 2002
-t_adv_actor_model::get_size() const	077d11ae4d78	names1	equal to 2002
-t_adv_actor_model::is_cell_flat(const t_map_point_2d &) const	471923a36e09	names1	equal to 2002
-t_adv_actor_model::is_cell_impassable(const t_map_point_2d &) const	471923a36e09	names1	equal to 2002
-t_adv_actor_model::is_left_edge_trigger(const t_map_point_2d &) const	9aa67d750f6b	names1	equal to 2002
-t_adv_actor_model::is_right_edge_trigger(const t_map_point_2d &) const	c1884b9636fe	names1	equal to 2002
-t_adv_actor_model::is_trigger_cell(const t_map_point_2d &) const	11664b9bcd20	names1	equal to 2002
-t_adv_actor_model::operator=(const t_adv_actor_model &)	1bf7582b20d4	names1	equal to 2002
-t_adv_actor_model::t_adv_actor_model(const t_adv_actor_model &)	b4f911769096	names1	equal to 2002
-t_adv_actor_model::t_adv_actor_model(t_cached_ptr<t_adv_actor_model_definition>)	b4f911769096	names1	equal to 2002
-t_adv_actor_model::~t_adv_actor_model()	b4f911769096	names1	equal to 2002
+name	hash	note
+t_actor_model_base::~t_actor_model_base()	b4f911769096	equal to 2002
+t_adv_actor_model::are_any_cells_flat() const	471923a36e09	equal to 2002
+t_adv_actor_model::are_any_cells_impassable() const	471923a36e09	equal to 2002
+t_adv_actor_model::get_cache(const std::string &, const t_screen_point &) const	90e2e0e6d96c	equal to 2002
+t_adv_actor_model::get_sequence_ptr(t_adv_actor_action_id, t_direction) const	cfdc8cc82f78	equal to 2002
+t_adv_actor_model::get_size() const	077d11ae4d78	equal to 2002
+t_adv_actor_model::is_cell_flat(const t_map_point_2d &) const	471923a36e09	equal to 2002
+t_adv_actor_model::is_cell_impassable(const t_map_point_2d &) const	471923a36e09	equal to 2002
+t_adv_actor_model::is_left_edge_trigger(const t_map_point_2d &) const	9aa67d750f6b	equal to 2002
+t_adv_actor_model::is_right_edge_trigger(const t_map_point_2d &) const	c1884b9636fe	equal to 2002
+t_adv_actor_model::is_trigger_cell(const t_map_point_2d &) const	11664b9bcd20	equal to 2002
+t_adv_actor_model::operator=(const t_adv_actor_model &)	1bf7582b20d4	equal to 2002
+t_adv_actor_model::t_adv_actor_model(const t_adv_actor_model &)	b4f911769096	equal to 2002
+t_adv_actor_model::t_adv_actor_model(t_cached_ptr<t_adv_actor_model_definition>)	b4f911769096	equal to 2002
+t_adv_actor_model::~t_adv_actor_model()	b4f911769096	equal to 2002

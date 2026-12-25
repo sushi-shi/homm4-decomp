@@ -1,18 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::get_base_point(const t_animation &)	5b6033aedddc	h4-combatwin	read beside 2002, no difference
--::get_flag_animation(t_player_color)	cf0fc6bdd8bf	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::compute_frame(unsigned long) const	35b2732e5c68	h4-combatwin	the animation in a reference, as long as 2002
-t_adv_object_flag::draw_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	79fe1b9a2d7b	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::draw_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	0819f7167675	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::get_depth_offset() const	2f80b79e014d	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::get_flag_extent()	21d81232c68a	h4-combatwin	only a place of the frame differs
-t_adv_object_flag::get_frame_count() const	b001137c0fd9	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::get_rect() const	bd05ca7e6bc3	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::get_rect(int) const	6de9f03c9de0	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::hit_test(int, const t_screen_point &) const	8d4de370fcd1	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::is_underlay() const	471923a36e09	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::pick_time_offset() const	3622f8115686	h4-combatwin	the animation in a reference, as long as 2002
-t_adv_object_flag::set_color(t_player_color)	dadb779c1d6c	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::t_adv_object_flag(t_player_color, const t_screen_point &, int)	a85714c344fc	h4-combatwin	read beside 2002, no difference
-t_adv_object_flag::~t_adv_object_flag()	b4f911769096	h4-combatwin	read beside 2002, no difference
+name	hash	note
+-::get_base_point(const t_animation &)	5b6033aedddc	read beside 2002, no difference
+-::get_flag_animation(t_player_color)	cf0fc6bdd8bf	read beside 2002, no difference
+t_adv_object_flag::compute_frame(unsigned long) const	35b2732e5c68	the animation in a reference, as long as 2002
+t_adv_object_flag::draw_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	79fe1b9a2d7b	read beside 2002, no difference
+t_adv_object_flag::draw_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	0819f7167675	read beside 2002, no difference
+t_adv_object_flag::get_depth_offset() const	2f80b79e014d	read beside 2002, no difference
+t_adv_object_flag::get_flag_extent()	21d81232c68a	only a place of the frame differs
+t_adv_object_flag::get_frame_count() const	b001137c0fd9	read beside 2002, no difference
+t_adv_object_flag::get_rect() const	bd05ca7e6bc3	read beside 2002, no difference
+t_adv_object_flag::get_rect(int) const	6de9f03c9de0	read beside 2002, no difference
+t_adv_object_flag::hit_test(int, const t_screen_point &) const	8d4de370fcd1	read beside 2002, no difference
+t_adv_object_flag::is_underlay() const	471923a36e09	read beside 2002, no difference
+t_adv_object_flag::pick_time_offset() const	3622f8115686	the animation in a reference, as long as 2002
+t_adv_object_flag::set_color(t_player_color)	dadb779c1d6c	read beside 2002, no difference
+t_adv_object_flag::t_adv_object_flag(t_player_color, const t_screen_point &, int)	a85714c344fc	read beside 2002, no difference
+t_adv_object_flag::~t_adv_object_flag()	b4f911769096	read beside 2002, no difference

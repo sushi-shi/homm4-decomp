@@ -63,9 +63,14 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 		move_target = path[i];
 
 		int rest = path[0].cost - path[i].cost;
+
+		// Evidence: place and length of the two assertions are those of the debug build, the words are ours.
+		assert(rest >= 0);
+		turns = (rest + movement - 1) / movement;
+
 		int cost = path[i].cost;
 
-		turns = (rest + movement - 1) / movement;
+		assert(cost >= 0);
 		turns += (cost + movement - 1) / movement;
 	}
 	while (i--)
@@ -231,10 +236,8 @@ double t_combat_ai_melee_action::get_action_weight(t_combat_ai const& ai, bool t
 	}
 	if (dies_before)
 	{
-		double limit = -m_turns;
-
-		if (weight > limit)
-			weight = limit;
+		if (weight > -m_turns)
+			weight = -m_turns;
 	}
 	if (weight > 0.0)
 		weight /= m_turns;
@@ -249,10 +252,12 @@ static double get_zoc_removal_value(t_combat_creature const& creature);
 static double get_zoc_change(t_combat_creature const& creature, t_combat_creature const& target, t_attack_angle const& angle,
                              t_combat_creature::t_effect_map& effects, bool target_retaliates)
 {
-	t_battlefield& battlefield = creature.get_battlefield();
-	double         bonus = creature.get_interference_bonus();
-	double         weight = -get_zoc_removal_value(creature);
+	t_battlefield&          battlefield = creature.get_battlefield();
+	double                  bonus = creature.get_interference_bonus();
+	double                  weight = 0.0;
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
 
+	weight -= get_zoc_removal_value(creature);
 	weight += get_zoc_removal_value(target);
 	if (bonus > 0.0 && target.interferes(creature))
 		weight -= bonus;
@@ -263,7 +268,9 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 	direction = creature.get_wait_direction(direction, angle.position);
 	if (target_retaliates)
 	{
-		target_direction = get_direction((angle.angle + 180) % 360);
+		int opposite_angle = (angle.angle + 180) % 360;
+
+		target_direction = get_direction(opposite_angle);
 		target_direction = target.get_wait_direction(target_direction);
 	}
 	else
@@ -283,7 +290,7 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 		if (target_bonus > 0.0)
 		{
 			// Retail bug: it asks for the creatures that hinder the target, but then it looks into the empty list.
-			battlefield.get_data_cache().get_interferes_with_creature_list(target);
+			cache.get_interferes_with_creature_list(target);
 			if (contains_other_members(creatures, &creature))
 				weight += target_bonus;
 		}
@@ -304,9 +311,7 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 
 		for (; iter != end; ++iter)
 		{
-			t_combat_creature* other = *iter;
-
-			if (other == &creature)
+			if ((*iter).get() == &creature)
 				break;
 		}
 		if (iter == end)
@@ -769,9 +774,7 @@ static void nudge_creatures(t_combat_creature const& creature, t_map_point_2d co
 				continue;
 			if (other->get_controller() != creature.get_controller())
 				continue;
-			if (other->is_waiting())
-				continue;
-			if (other->has_moved())
+			if (other->is_waiting() || other->has_moved())
 				continue;
 			other->get_ai_data().is_nudged = true;
 		}

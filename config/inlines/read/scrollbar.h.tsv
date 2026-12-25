@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_scrollbar::get_max_value() const	de42eafcde94	names1	equal to 2002
-t_scrollbar::get_position() const	18a07425ee54	names1	equal to 2002
-t_scrollbar::set_handler(t_handler_2<t_scrollbar *, int>)	49740cf7758f	names1	equal to 2002
-t_scrollbar::set_max_value(int)	0ceb71295e84	names1	equal to 2002
-t_scrollbar::set_page_size(int)	426f5439a100	names1	equal to 2002
+name	hash	note
+t_scrollbar::get_max_value() const	de42eafcde94	equal to 2002
+t_scrollbar::get_position() const	18a07425ee54	equal to 2002
+t_scrollbar::set_handler(t_handler_2<t_scrollbar *, int>)	49740cf7758f	equal to 2002
+t_scrollbar::set_max_value(int)	0ceb71295e84	equal to 2002
+t_scrollbar::set_page_size(int)	426f5439a100	equal to 2002

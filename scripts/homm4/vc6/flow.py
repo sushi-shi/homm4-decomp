@@ -22,7 +22,7 @@ now, with the frame by EBP, and with the frame by ESP.
     moved, copied                                                      the block now stands in place of the jump
     frame      flags of the body, NAME                                 the function is about to be written
 
-The rules stand in docs/vc6/flow.md. The numbers in them are immediate operands all over the passes, so they are
+The rules stand in docs/vc6/control-flow.md. The numbers in them are immediate operands all over the passes, so they are
 written here, and `homm4 vc6 check` proves them.
 """
 from __future__ import annotations

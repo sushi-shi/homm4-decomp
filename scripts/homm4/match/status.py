@@ -6,92 +6,70 @@
   homm4 status diff [--against REF]
                                functions whose CUR or MAX differs from the ledger, or from that of a commit
   homm4 status check           edits of the source that lowered a function's MAX
-  homm4 status update          bank the scores: config/match_baseline.tsv and docs/scores.md. Nothing else
+  homm4 status update          bank the scores: config/match_baseline.tsv and the block in README.md. Nothing else
                                writes them
 
     build/objdiff/report/*.json + build/gen/claims/*.tsv + config/match_baseline.tsv
 
-The scores are those of the last `homm4 build`. `update` and `check` refuse while a source is newer.
+The scores are those of the last `homm4 build`. A unit that this checkout has not built keeps its banked ones. `update` and `check`
+refuse while a source is newer.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import subprocess
-from collections import Counter, defaultdict
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 
 from homm4 import model
+from homm4.cleanliness import scan
 from homm4.compare import normalize, report
 from homm4.compile.claims import CLAIMS
 from homm4.core import hold, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
-from homm4.match import ledger
+from homm4.match import ledger, readme
 from homm4.match.ledger import Row
+from homm4.match.readme import Total, exact, percent, totals
 
-PAGE = ROOT / "docs/scores.md"
 #: Two scores closer than this are the same; the ledger keeps four decimals. One wrong byte in 4 KB is 0.0008.
 EPS = 0.0001
-#: Units of the program itself and of zlib, which we compile. The other libraries come as objects.
-COUNTED = ("-", "zlib")
 
 
-def exact(score: float | None) -> bool:
-    return score is not None and score >= 100.0 - 1e-6
-
-
-def percent(score: float) -> str:
-    """Rounded down: 100.00 is only what is exact."""
-    return f"{math.floor(score * 100 + 1e-4) / 100:.2f}"
+def of_unit(unit: str) -> dict[int, tuple[str, str, float, str]]:
+    """Address -> unit, name, score and source hash of every function that our object of the unit holds."""
+    image = Pe(VIEW)
+    names = model.Names(unit, image)
+    missing = {row["function"] for row in tsv.read(normalize.FINDINGS / f"{unit}.tsv") if row["kind"] == "missing"}
+    texts = {names.address(row["name"]): row["hash"] for row in tsv.read(CLAIMS / f"{unit}.tsv")}
+    scores = report.functions(unit)
+    titles = {function.rva: names.main(function.rva) or f"fn_{function.rva + image.base:x}"
+              for function in tables.functions() if tables.unit_of(function.rva) == unit}
+    if stale := [title for title in titles.values() if title not in missing and title not in scores]:
+        print(f"[status] {unit} is left out: its last build does not know {stale[0]}. Build it.")
+        return {}
+    return {rva: (unit, title, scores[title], texts.get(rva, "-")) for rva, title in titles.items() if title not in missing}
 
 
 def current(units: list[str]) -> dict[int, tuple[str, str, float, str]]:
-    """Address -> unit, name, score and source hash of every function that our objects hold."""
-    image, found = Pe(VIEW), {}
-    inside = defaultdict(list)
-    for function in tables.functions():
-        inside[tables.unit_of(function.rva)].append(function.rva)
-    for unit in units:
-        names = model.Names(unit, image)
-        missing = {row["function"] for row in tsv.read(normalize.FINDINGS / f"{unit}.tsv") if row["kind"] == "missing"}
-        texts = {names.address(row["name"]): row["hash"] for row in tsv.read(CLAIMS / f"{unit}.tsv")}
-        scores = report.functions(unit)
-        titles = {rva: names.main(rva) or f"fn_{rva + image.base:x}" for rva in inside[unit]}
-        if stale := [title for title in titles.values() if title not in missing and title not in scores]:
-            print(f"[status] {unit} is left out: its last build does not know {stale[0]}. Build it.")
-            continue
-        found |= {rva: (unit, title, scores[title], texts.get(rva, "-")) for rva, title in titles.items()
-                  if title not in missing}
-    return found
+    """The same for several units, side by side when there are many."""
+    if len(units) <= 12:
+        return dict(pair for unit in units for pair in of_unit(unit).items())
+    with ProcessPoolExecutor(scan.JOBS) as pool:
+        return dict(pair for found in pool.map(of_unit, units, chunksize=8) for pair in found.items())
+
+
+def is_built(unit: str) -> bool:
+    return (report.REPORT / f"{unit}.json").is_file()
 
 
 def projected(units: list[str] | None = None) -> dict[int, Row]:
     """The ledger as `update` would write it now."""
-    return ledger.update_rows(current(units if units is not None else list(sources())), ledger.read())
-
-
-class Total:
-    """Functions and bytes of some units, weighted by size."""
-
-    def __init__(self, rows: dict[int, Row], rvas: list[int]):
-        sizes = {function.rva: function.size for function in tables.functions()}
-        self.count, self.bytes = len(rvas), sum(sizes[rva] for rva in rvas)
-        scored = [(rows[rva], sizes[rva]) for rva in rvas if rva in rows]
-        self.exact = {key: sum(exact(getattr(row, key)) for row, _ in scored) for key in ("cur", "max")}
-        self.weighted = {key: sum((getattr(row, key) or 0.0) * size for row, size in scored) / self.bytes
-                         for key in ("cur", "max")}
-
-
-def totals(rows: dict[int, Row]) -> tuple[Total, dict[str, Total]]:
-    """(the program, each unit with source)"""
-    libraries = {unit.unit: unit.lib for unit in tables.link_order()}
-    inside = defaultdict(list)
-    for function in tables.functions():
-        inside[tables.unit_of(function.rva)].append(function.rva)
-    program = [rva for unit, rvas in inside.items() if libraries[unit] in COUNTED for rva in rvas]
-    return Total(rows, program), {unit: Total(rows, inside[unit]) for unit in inside if unit in sources()}
+    units, before = list(sources()) if units is None else units, ledger.read()
+    rows = ledger.update_rows(current([unit for unit in units if is_built(unit)]), before)
+    return rows | {rva: row for rva, row in before.items() if row.unit in units and not is_built(row.unit)}
 
 
 def overall_line(whole: Total) -> str:
@@ -132,7 +110,7 @@ def require_build() -> None:
 
 def summary() -> int:
     rows = projected()
-    whole, units = totals(rows)
+    whole, _, units = totals(rows)
     print("  Objective: MAX (projected; ledger unchanged)")
     print("  Unit                 Funcs (MAX 100%)   Weighted MAX")
     print("  " + "-" * 52)
@@ -167,6 +145,10 @@ def functions(args: argparse.Namespace) -> int:
         now = "MISSING" if row.cur is None else percent(row.cur)
         print(f"  {rva + base:#x}   {now:>7} {percent(row.max):>7}  {row.unit}  {row.name}")
     print(f"  {len(picked)} functions")
+    if waiting := {unit for unit in named or sources() if not is_built(unit)}:
+        banked = waiting & {row.unit for row in ledger.read().values()}
+        print(f"  Not built here: {len(waiting):,}, of these {len(banked):,} with banked scores, which count above. "
+              "`homm4 build --fast UNIT` builds one.")
     return 0
 
 
@@ -201,29 +183,15 @@ def check() -> int:
     return 0
 
 
-def page(rows: dict[int, Row]) -> str:
-    whole, units = totals(rows)
-    lines = ["<!-- Written by `homm4 status update`; do not edit. -->", "# Scores", "",
-             f"**Heroes of Might and Magic IV Complete 3.0: {whole.weighted['max']:.2f}% matched (MAX)**", "",
-             f"- Functions exact: {whole.exact['max']:,} / {whole.count:,}",
-             f"- Weighted by size over {whole.bytes:,} bytes of code. CUR {whole.exact['cur']:,} exact "
-             f"({whole.weighted['cur']:.2f}%).",
-             f"- Units with source: {len(units)} / {sum(unit.lib in COUNTED for unit in tables.link_order())}", "",
-             "| Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |", "|:---|---:|---:|---:|"]
-    lines += [f"| `{unit}` | {total.exact['max']} / {total.count} | {total.weighted['max']:.2f}% | "
-              f"{total.weighted['cur']:.2f}% |" for unit, total in units.items()]
-    return "\n".join(lines) + "\n"
-
-
 def update() -> int:
     require_build()
     before, rows = ledger.read(), projected()
     ledger.write(rows)
-    tsv.write_if_changed(PAGE, page(rows).encode())
+    readme.write(rows)
     print(f"[status] baseline: {len(rows.keys() - before.keys())} added, "
           f"{sum(rva in before and row.max > before[rva].max for rva, row in rows.items())} checkpoint(s) raised, "
           f"{sum(rva in before and row.max < before[rva].max for rva, row in rows.items())} MAX reset(s) by source edit "
-          f"-> {ledger.LEDGER.name} ({len(rows)} rows), {PAGE.relative_to(ROOT)}")
+          f"-> {ledger.LEDGER.name} ({len(rows)} rows), README.md")
     print(f"[status] {overall_line(totals(rows)[0])}")
     return 0
 
@@ -247,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
         return functions(args)
     if args.command == "diff":
         return diff(args.against)
-    if args.command:
+    if args.command == "check":
         hold.refuse(f"`homm4 status {args.command}`", "`homm4 status functions --unit UNIT` shows the scores of a unit.")
     return {"check": check, "update": update, None: summary}[args.command]()
 

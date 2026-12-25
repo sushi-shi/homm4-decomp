@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_counted_const_ptr::operator=(const t_counted_ptr<t_type> &)	4c9eebe31c46	names2	not in 2002, where nobody needed it; its size and call are those of the other two
-t_counted_const_ptr::t_counted_const_ptr<t_type>()	b4f911769096	names2	equal to 2002
-t_counted_ptr::t_counted_ptr<t_type>()	b4f911769096	names2	equal to 2002
+name	hash	note
+t_counted_const_ptr::operator=(const t_counted_ptr<t_type> &)	4c9eebe31c46	not in 2002, where nobody needed it; its size and call are those of the other two
+t_counted_const_ptr::t_counted_const_ptr<t_type>()	b4f911769096	equal to 2002
+t_counted_ptr::t_counted_ptr<t_type>()	b4f911769096	equal to 2002

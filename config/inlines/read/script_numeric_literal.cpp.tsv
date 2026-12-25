@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_numeric_literal::read(std::streambuf &, int)	c6f40ce5822e	names1	size and calls equal 2002, or came with Complete
-t_script_numeric_literal::read_from_map(std::streambuf &, int)	c6f40ce5822e	names1	size and calls equal 2002, or came with Complete
-t_script_numeric_literal::write(std::streambuf &) const	8358b244dc44	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+t_script_numeric_literal::read(std::streambuf &, int)	c6f40ce5822e	size and calls equal 2002, or came with Complete
+t_script_numeric_literal::read_from_map(std::streambuf &, int)	c6f40ce5822e	size and calls equal 2002, or came with Complete
+t_script_numeric_literal::write(std::streambuf &) const	8358b244dc44	size and calls equal 2002, or came with Complete

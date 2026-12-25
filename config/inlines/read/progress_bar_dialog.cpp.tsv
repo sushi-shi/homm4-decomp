@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_progress_bar_dialog::get_handler()	97006dd3c354	h4-inline	read beside 2002, nothing lost
-t_progress_bar_dialog::t_progress_bar_dialog(t_window *, const std::string &)	c4bd19a41261	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_progress_bar_dialog::get_handler()	97006dd3c354	read beside 2002, nothing lost
+t_progress_bar_dialog::t_progress_bar_dialog(t_window *, const std::string &)	c4bd19a41261	read beside 2002, nothing lost

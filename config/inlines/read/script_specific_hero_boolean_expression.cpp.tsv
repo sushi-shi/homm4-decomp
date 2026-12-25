@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_hero_is_dead::do_evaluate(const t_hero *) const	381164c60291	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_script_hero_is_imprisoned::do_evaluate(const t_hero *) const	cd80d4b8f444	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_script_specific_hero_boolean_expression::evaluate(const t_expression_context_army &) const	1f364f726d20	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_script_specific_hero_boolean_expression::evaluate(const t_expression_context_global &) const	1edc8fd27124	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_script_specific_hero_boolean_expression::evaluate(const t_expression_context_hero &) const	24c643f89b81	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_script_specific_hero_boolean_expression::evaluate(const t_expression_context_object &) const	63075b865539	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_script_specific_hero_boolean_expression::evaluate(const t_expression_context_town &) const	0a2d3fcdb737	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_script_specific_hero_boolean_expression::read(std::streambuf &, int)	85c587b63306	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_script_specific_hero_boolean_expression::read_from_map(std::streambuf &, int)	4622931166a2	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_script_specific_hero_boolean_expression::write(std::streambuf &) const	93072092af41	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+t_script_hero_is_dead::do_evaluate(const t_hero *) const	381164c60291	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_script_hero_is_imprisoned::do_evaluate(const t_hero *) const	cd80d4b8f444	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_script_specific_hero_boolean_expression::evaluate(const t_expression_context_army &) const	1f364f726d20	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_script_specific_hero_boolean_expression::evaluate(const t_expression_context_global &) const	1edc8fd27124	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_script_specific_hero_boolean_expression::evaluate(const t_expression_context_hero &) const	24c643f89b81	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_script_specific_hero_boolean_expression::evaluate(const t_expression_context_object &) const	63075b865539	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_script_specific_hero_boolean_expression::evaluate(const t_expression_context_town &) const	0a2d3fcdb737	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_script_specific_hero_boolean_expression::read(std::streambuf &, int)	85c587b63306	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_script_specific_hero_boolean_expression::read_from_map(std::streambuf &, int)	4622931166a2	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_script_specific_hero_boolean_expression::write(std::streambuf &) const	93072092af41	read whole; the calls lie where 2002 has them, nothing of the database fits

@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_compare_creature_values::operator()(t_creature_type, t_creature_type) const	7731a750c10f	names1	same calls; 2002 compares something else than the experience (-1, +2)
-calculate_scores(const t_adventure_map &, int, t_final_scores &)	2e5e849d7662	names1	equal to 2002
-get_artifact_value(const t_artifact &, t_map_size)	8c7e650f4cba	names1	equal to 2002
-get_rank_creature(int, int)	8d5d8d0efbac	names1	Complete's: 2002 has another body with three calls and no sorted list
-tally_army(const t_creature_array &, t_player &, t_map_size, t_final_scores &)	b1aeffe37605	names1	equal to 2002
-tally_player_armies(t_player &, t_final_scores &, t_map_size)	69c85f6f5dbc	names1	equal to 2002
+name	hash	note
+-::t_compare_creature_values::operator()(t_creature_type, t_creature_type) const	7731a750c10f	same calls; 2002 compares something else than the experience (-1, +2)
+calculate_scores(const t_adventure_map &, int, t_final_scores &)	2e5e849d7662	equal to 2002
+get_artifact_value(const t_artifact &, t_map_size)	8c7e650f4cba	equal to 2002
+get_rank_creature(int, int)	8d5d8d0efbac	Complete's: 2002 has another body with three calls and no sorted list
+tally_army(const t_creature_array &, t_player &, t_map_size, t_final_scores &)	b1aeffe37605	equal to 2002
+tally_player_armies(t_player &, t_final_scores &, t_map_size)	69c85f6f5dbc	equal to 2002

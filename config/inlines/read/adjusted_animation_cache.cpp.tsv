@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adjusted_animation_cache_data::add_reference()	c958955a82fd	h4-inline	read beside 2002, nothing lost
-t_adjusted_animation_cache_data::do_get(t_progress_handler *)	a1ad6ba9e146	h4-inline	read beside 2002, nothing lost
-t_adjusted_animation_cache_data::remove_reference()	2226fcc0defe	h4-inline	read beside 2002, nothing lost
-t_adjusted_animation_cache_data::t_adjusted_animation_cache_data(const t_abstract_cache<t_animation> &, int)	29befeb12767	h4-inline	read beside 2002, nothing lost
-t_adjusted_animation_cache_data::~t_adjusted_animation_cache_data()	a1a24403664e	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_adjusted_animation_cache_data::add_reference()	c958955a82fd	read beside 2002, nothing lost
+t_adjusted_animation_cache_data::do_get(t_progress_handler *)	a1ad6ba9e146	read beside 2002, nothing lost
+t_adjusted_animation_cache_data::remove_reference()	2226fcc0defe	read beside 2002, nothing lost
+t_adjusted_animation_cache_data::t_adjusted_animation_cache_data(const t_abstract_cache<t_animation> &, int)	29befeb12767	read beside 2002, nothing lost
+t_adjusted_animation_cache_data::~t_adjusted_animation_cache_data()	a1a24403664e	read beside 2002, nothing lost

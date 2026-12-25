@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_multi_scenario_campaign_file_header::get_position_choice() const	78bb0cace4ea	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_multi_scenario_campaign_file_header::t_map_info::t_map_info()	6358f0569b57	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+name	hash	note
+t_multi_scenario_campaign_file_header::get_position_choice() const	78bb0cace4ea	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_multi_scenario_campaign_file_header::t_map_info::t_map_info()	6358f0569b57	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

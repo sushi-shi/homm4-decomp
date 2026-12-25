@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_carryover_hero::read_from_map(std::streambuf &, t_progress_handler *)	0038fb701774	h4-inline	read beside 2002, nothing lost
-t_carryover_hero::t_carryover_hero(const std::string &)	4fcdc5b8f322	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_carryover_hero::read_from_map(std::streambuf &, t_progress_handler *)	0038fb701774	read beside 2002, nothing lost
+t_carryover_hero::t_carryover_hero(const std::string &)	4fcdc5b8f322	read beside 2002, nothing lost

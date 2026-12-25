@@ -8,7 +8,7 @@
 #include "bitmap_layer.h"
 #include "bitmap_layer_cache.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "town.h"
 #include "town_list_bitmaps.h"
 #include "va.h"

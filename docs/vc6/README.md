@@ -28,7 +28,7 @@ from the running second pass.
  homm4 vc6 flow             the same for equal ends of blocks and for exits
  homm4 vc6 registers        the same for registers and places in the frame
  homm4 vc6 symbols          text: how many symbols stood in front of the original's units
- homm4 vc6 states           takes one decision differently at a time and compares with the original: states.md
+ homm4 vc6 states           takes one decision differently at a time and compares with the original: state-oracle.md
  homm4 vc6 check            the proof of all this, over every unit with source; check.json beside the traces
 ```
 
@@ -101,13 +101,13 @@ handler, and runs the replaced instructions. It holds names only. The addresses 
 there come from `places.tsv`, and other bytes stop the compile.
 
 There are four traces. That of the inline pass is described in `homm4.vc6.trace`, which works out the same decisions from the
-rules in [inlining.md](inlining.md). That of the passes over jumps belongs to `homm4.vc6.flow` and to [flow.md](flow.md),
-that of registers and the frame to `homm4.vc6.allocation` and to [registers.md](registers.md), that of the ranks to
+rules in [inliner.md](inliner.md). That of the passes over jumps belongs to `homm4.vc6.flow` and to [control-flow.md](control-flow.md),
+that of registers and the frame to `homm4.vc6.allocation` and to [regalloc.md](regalloc.md), that of the ranks to
 `homm4.vc6.symbols`.
 
 Two variables of the environment change what it does. `VC6_FEED` names the files of an earlier first pass: the compiler in
 `build/vc6/<compiler>/back/` has no first pass and starts from them. `VC6_FORCE` names a file with decisions to take
-differently, for [states.md](states.md) alone. No object that is made this way leaves `build/vc6/`.
+differently, for [state-oracle.md](state-oracle.md) alone. No object that is made this way leaves `build/vc6/`.
 
 `homm4 vc6 check` proves for each unit that the traced compiler makes the same object as the untouched one, that a
 second pass fed with the saved files makes it too, that every counted cost is the recorded one, and that every

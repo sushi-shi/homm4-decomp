@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-remove_chains(t_adventure_object &)	10e352ebc0b8	names1	equal to 2002
-t_adv_border_guard::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	5abe209c4851	names1	open: one call more in 2002 between the tent's name and its type; set_default_result is Complete's
-t_adv_border_guard::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	97d158fc4f7a	names1	equal to 2002
-t_adv_border_guard::read(std::streambuf &, const t_qualified_adv_object_type &, int)	e5e8de772648	names1	equal to 2002
-t_adv_border_guard::t_adv_border_guard(const std::string &, const t_qualified_adv_object_type &)	f29cdbe4bc7f	names1	equal to 2002
-t_adv_border_guard::write(std::streambuf &) const	2b468da56bb2	names1	equal to 2002
+name	hash	note
+remove_chains(t_adventure_object &)	10e352ebc0b8	equal to 2002
+t_adv_border_guard::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	5abe209c4851	open: one call more in 2002 between the tent's name and its type; set_default_result is Complete's
+t_adv_border_guard::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	97d158fc4f7a	equal to 2002
+t_adv_border_guard::read(std::streambuf &, const t_qualified_adv_object_type &, int)	e5e8de772648	equal to 2002
+t_adv_border_guard::t_adv_border_guard(const std::string &, const t_qualified_adv_object_type &)	f29cdbe4bc7f	equal to 2002
+t_adv_border_guard::write(std::streambuf &) const	2b468da56bb2	equal to 2002

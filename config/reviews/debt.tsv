@@ -166,15 +166,6 @@ bare number:in code	*	*wrapper(*1000)*	The movement of creatures that stand in n
 bare number:in code	*	put<unsigned short>(stream, [0-9]*);	The version of the file that is written.
 bare number:in code	*	case [0-9]*:*	The switch says what is compared.
 bare number:in code	*	return *[0-9]*;*	The name of the function says what the number is.
-bare number:in code	*	*[a-z_0-9)] = *[0-9]*;*	The name in front says what the number is.
-bare number:in code	*	*[]] = *[0-9]*;*	The name in front says what the number is.
-bare number:in code	*	*[a-z_0-9] [-+*/^%]= *[0-9]*;*	The name in front says what the number is.
-bare number:in code	*	*[]] [-+*/^%]= *[0-9]*;*	The name in front says what the number is.
-bare number:in code	*	*if (*[0-9]*	What is compared stands beside the number.
-bare number:in code	*	*while (*[0-9]*	What is compared stands beside the number.
-bare number:in code	*	*) < [0-9]*	What is compared stands beside the number.
-bare number:in code	*	&& *[0-9]*	What is compared stands beside the number.
-bare number:in code	*	*[a-z_](*[0-9]*	An argument or a start value: the name of the parameter or of the member says what the number is.
 true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*	Two functions of the debug build of 2002 have their size only with it, and the third stands beside them.
 true or false as number	src/game/town_window.cpp	*check_garrison_space(m_town, type) == false*	Complete's code needs this form; 2002 cannot tell the two apart.
 said to be unused	*	*[Tt]he * is not used*	A parameter that the function does not read, or an enumerator.

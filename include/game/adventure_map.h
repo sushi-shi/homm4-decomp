@@ -373,7 +373,7 @@ public:
 	void assign_global_id(t_adventure_object* object, unsigned int const& global_id);
 	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
 	t_adventure_object_cache_manager* get_cache_manager();
-	t_hero*         create_hero(t_default_hero const& hero, t_town_type alignment) const;
+	t_hero*         create_hero(t_default_hero const& default_hero, t_town_type alignment) const;
 	unsigned int    get_new_global_adventure_id()
 	{
 		return m_global_id_factory.get_new_id();
@@ -539,7 +539,7 @@ public:
 	{
 		m_used_artifacts.set(artifact);
 	}
-	t_artifact_type             get_random_artifact(t_artifact_type const* artifacts, int count);
+	t_artifact_type             get_random_artifact(t_artifact_type const* artifacts, int artifact_count);
 	int get_local_player_number() const
 	{
 		return m_local_player;

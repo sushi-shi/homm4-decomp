@@ -133,7 +133,7 @@ void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string 
 }
 
 VA(0x006c7840, 0x580)
-void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string const& name, t_skill_type skill,
+void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string const& name, t_skill_type skill_type,
                                       t_hero const* hero, t_creature_stack const* creatures, std::string const& text)
 {
 	t_screen_rect rect;
@@ -161,7 +161,7 @@ void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string 
 
 	item_text = text;
 	item_text = replace_keywords(item_text, "%creatures", creature_text);
-	create_item(origin, name, skill, hero, item_text);
+	create_item(origin, name, skill_type, hero, item_text);
 }
 
 DATA(0x00ab9400)

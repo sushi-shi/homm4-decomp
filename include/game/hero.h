@@ -181,7 +181,7 @@ public:
 	void derandomize(t_adventure_map& map, t_player* player);
 	bool equip(t_artifact const& artifact);
 	bool equip(t_artifact const& artifact, t_artifact_slot slot);
-	void execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
+	void execute_script(t_hero_scriptable_event event_type, t_script_context_hero const& context);
 	std::string get_accusative_pronoun() const;
 	std::string get_biography() const
 	{

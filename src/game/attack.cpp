@@ -199,7 +199,9 @@ static t_external_string const k_text_stone_gaze("combat_action.stone_gaze");
 
 static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target, int count);
 
-// Each attacker turns one creature into stone with some chance. Of many attackers only 100 are tried.
+int const k_max_attacker_rolls = 100; // of more attackers only so many are tried, and the result is multiplied
+
+// Each attacker turns one creature into stone with some chance.
 VA(0x00553030, 0x28f)
 void t_attack::check_stone_gaze()
 {
@@ -217,16 +219,16 @@ void t_attack::check_stone_gaze()
 
 	if (m_attacker_count * chance < 500)
 		return;
-	if (m_attacker_count > 100)
+	if (m_attacker_count > k_max_attacker_rolls)
 	{
-		for (i = 0; i < 100; i++)
+		for (i = 0; i < k_max_attacker_rolls; i++)
 		{
 			if (m_battlefield->get_random()(1000, target->get_creature_id(), m_attacker->get_creature_id(),
 			                                  k_combat_random_stone_gaze)
 			    < chance)
 				count++;
 		}
-		count = count * m_attacker_count / 100;
+		count = count * m_attacker_count / k_max_attacker_rolls;
 	}
 	else
 	{
@@ -379,16 +381,16 @@ void t_attack::resolve()
 			int count = 0;
 			int i;
 
-			if (m_attacker_count > 100)
+			if (m_attacker_count > k_max_attacker_rolls)
 			{
-				for (i = 0; i < 100; i++)
+				for (i = 0; i < k_max_attacker_rolls; i++)
 				{
 					if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
 					                                  k_combat_random_devouring)
 					    == 0)
 						count++;
 				}
-				count = count * m_attacker_count / 100;
+				count = count * m_attacker_count / k_max_attacker_rolls;
 			}
 			else
 			{

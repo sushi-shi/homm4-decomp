@@ -225,7 +225,7 @@ static t_artifact_effect* get_statue(int amount)
 {
 	t_creature_growth* effect = new t_creature_growth;
 
-	for (int level = 0; level < 4; level++)
+	for (int level = 0; level < t_creature_growth::k_level_count; level++)
 		effect->set_bonus(level, amount);
 	return effect;
 }

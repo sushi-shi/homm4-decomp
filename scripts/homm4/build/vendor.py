@@ -8,12 +8,22 @@
 The libraries of DirectX 8.0 are the SDK's own.
 
 A stand-in is an object with the ranges of the table: code with its relocations, data with its pointers, and the
-names that other objects use. SmartHeap has 18 of them, by the Rich header; the table says where they end.
+names that other objects use. SmartHeap has 18 of them, and config/retail/smartheap.tsv has their functions:
 
-    executable   | ... | 4d98a0 | 4d98c0 | 4d9930 |  ...  | 4df7b0 runtime ...    .text
-                                     |        |
-                                     v        v
-                 haw32m_2.obj  haw32m_3.obj  haw32m_4.obj  ...    _MemInitDefaultPool@0, _haw32m_4da0d0, ...
+    executable   | ... | 4d98a0 new | 4d98c0 |  ...  | 4dbd90 free | ... | 4df7b0 runtime ...     .text
+                              |          |                  |     \
+                              v          v                  v      `--> operator delete, which LINK folded into it
+                  haw32m_2.obj (shnew)  haw32m_3.obj  haw32m_6.obj (shmalloc)
+
+Each function has a section of its own, as a compiler makes them that packs functions (/Gy). LINK folds only such sections, and the
+Polish 3.0 kept the other copy of operator delete. It also drops them one by one, and the program lacks what nothing reaches. But
+each function that LINK meets has a part in the choice among equal ones, by its size and its number of relocations. So the dropped
+ones stand between the others as PLACEHOLDERS, with this length and this number and without code:
+
+    haw32m_4.obj    | .text MemPoolShrink | .text ... | .text dropped: cc cc cc ... | .data | .bss |
+
+The sections have no checksum, as in the older library of the maker. In the program it shows: `ret` alone stands there as 0x4dda40,
+although the game has the same function in the same size (0xf600), and LINK compares the checksums before the bytes.
 
 The makers of Bink and Miles got their import libraries from LINK, beside the DLL. So we link a DLL that has the same exports, with
 empty functions, with the same LINK and at the same time:
@@ -46,15 +56,12 @@ IMPORTS = tables.RETAIL / "imports"
 #: DLL -> the time when its maker linked it. LINK writes it into the library.
 DLLS = {"binkw32.dll": 957406694, "mss32.dll": 1003272951}
 STAND_INS = tables.RETAIL / "stand-ins.tsv"
+SMART_HEAP = tables.RETAIL / "smartheap.tsv"
 FLAGS = {".text": 0x60500020, ".rdata": 0x40400040, ".data": 0xC0400040, ".bss": 0xC0400080}
 ALIGNMENT, ALIGN_4 = 0xF00000, 0x300000        # flags of a section
-#: Library -> what dropped functions of a stand-in named, which LINK met and dropped with them. In KERNEL32's import table two names
-#: are missing in front of FindClose that only the libraries can have brought: HeapReAlloc is one, since the runtime names it too late.
-#: Of the other only the number is known, the name is chosen (docs/cleanup/levers.md).
-DROPPED = {"haw32m": ("HeapReAlloc", "HeapSize")}
-#: A function of a stand-in that LINK folded into an equal one -> its library and object, and the one that stayed. SmartHeap's operator
-#: delete stood beside operator new, so LINK took that object when the game named it, and that of `free` later. Ours is an alias.
-FOLDED = {"??3@YAXPAX@Z": ("haw32m", "2", "_free")}
+NO_DUPLICATES = 1                       # what LINK does if two objects have the same function: an error
+#: A function of SmartHeap that LINK folded into an equal one -> the one that stayed. Ours is a copy of that.
+FOLDED = {"??3@YAXPAX@Z": "_free"}
 
 
 def identity(compiler: tuple[int, int] | None) -> list[coff.Symbol]:
@@ -101,6 +108,8 @@ class Range(NamedTuple):
     start: int
     end: int
     compiler: tuple[int, int] | None
+    function: str = ""                      # SmartHeap: the name of the function that it is
+    static: bool = False
 
     def __contains__(self, rva: int) -> bool:
         return self.start <= rva < self.end
@@ -116,8 +125,52 @@ def stand_ins() -> dict[str, list[Range]]:
     return found
 
 
+class Placeholder(NamedTuple):
+    """A function of SmartHeap that LINK dropped."""
+    object: str
+    name: str
+    size: int                               # of the section, rounded up to 16
+    relocations: int
+    needs: tuple[str, ...]                  # what it referred to, names or addresses, in the order in which the object lists it
+
+    section = ".text"
+
+
+Piece = Range | Placeholder
+
+
+def by_function(part: Range) -> list[Piece]:
+    """A range of SmartHeap's code -> the functions of its object, in the order that they had there."""
+    rows = sorted((row for row in tsv.read(SMART_HEAP) if row["object"] == part.object), key=lambda row: int(row["position"]))
+    kept = [int(row["rva"], 16) for row in rows if row["rva"] != "-"]
+    # functions.tsv has a block of 0x4ddb70 (__finally, 0x4dde32) as a function. LINK puts functions on multiples of 16.
+    if kept != [function.rva for function in tables.functions() if function.rva in part and function.rva % 16 == 0]:
+        raise SystemExit(f"[link] {SMART_HEAP}: object {part.object} has other functions than the program")
+    ends, found = dict(zip(kept, [*kept[1:], part.end])), []
+    for row in rows:
+        if row["rva"] == "-":
+            needs = () if row["refers_to"] == "-" else tuple(row["refers_to"].split())
+            found.append(Placeholder(part.object, row["name"], int(row["length"]), int(row["relocs"]), needs))
+        else:
+            start = int(row["rva"], 16)
+            found.append(part._replace(start=start, end=ends[start], function=row["name"].strip("-") or f"_haw32m_{start:x}",
+                                       static=row["state"] == "static"))
+    return found
+
+
+@cache
+def pieces(library: str) -> list[Piece]:
+    """The sections of a library, object by object, and its common variables."""
+    found = [piece for part in stand_ins()[library]
+             for piece in (by_function(part) if library == "haw32m" and part.section == ".text" else [part])]
+    kept = {piece.function: piece for piece in found if isinstance(piece, Range)}
+    copies = {name: kept[stayed] for name, stayed in FOLDED.items() if stayed in kept}
+    return [copies[piece.name]._replace(object=piece.object, function=piece.name)
+            if isinstance(piece, Placeholder) and piece.name in copies else piece for piece in found]
+
+
 def cut_out() -> dict[str, list[tuple[int, int]]]:
-    """Section -> the ranges of the executable that are stand-ins in ours: nothing there is recovered, so no figure may count them."""
+    """Section -> the ranges of the executable that are stand-ins in ours: nothing there is recovered, no figure may count them."""
     found = defaultdict(list)
     for part in (part for parts in stand_ins().values() for part in parts):
         if part.section not in (".bss", "common"):
@@ -125,42 +178,47 @@ def cut_out() -> dict[str, list[tuple[int, int]]]:
     return found
 
 
-def references(image: Pe, parts: list[Range]) -> dict[Range, list[list[tuple[int, int, int]]]]:
-    """Range of a library -> for each function in it, or for all its data, what it refers to: (place, kind of relocation, address)."""
+def references(image: Pe, parts: list[Range]) -> dict[Range, list[tuple[int, int, int]]]:
+    """Range of a library, a function or data -> what it refers to: (place, kind of relocation, address)."""
     functions, fields = {function.rva: function for function in tables.functions()}, tables.relocs()
-    found = defaultdict(list)
+    found = {}
     for part in parts:
         if part.section == ".text":
-            starts = sorted(functions.keys() & range(part.start, part.end))
-            for rva, end in zip(starts, [*starts[1:], part.end]):       # up to the next one: its switch tables hold addresses, too
-                code = image.read(rva, functions[rva].code)
-                sites = [(site, coff.DIR32, image.dword(site) - image.base)
-                         for site in fields[bisect_left(fields, rva):bisect_left(fields, end)]]
+            sites = [(site, coff.DIR32, image.dword(site) - image.base)      # its switch tables hold addresses, too
+                     for site in fields[bisect_left(fields, part.start):bisect_left(fields, part.end)]]
+            for start in sorted(functions.keys() & range(part.start, part.end)):
+                code = image.read(start, functions[start].code)
                 for at in range(len(code) - 4):
                     jump = 1 if code[at] in (0xE8, 0xE9) else 2 if code[at] == 0x0F and code[at + 1] & 0xF0 == 0x80 else 0
                     if jump and at + jump + 4 <= len(code):
-                        to = rva + at + jump + 4 + struct.unpack_from("<i", code, at + jump)[0]
+                        to = start + at + jump + 4 + struct.unpack_from("<i", code, at + jump)[0]
                         if to in functions and to not in part:
-                            sites.append((rva + at + jump, coff.REL32, to))
-                found[part].append(sorted(sites))
+                            sites.append((start + at + jump, coff.REL32, to))
+            found[part] = sorted(sites)
         elif part.section not in (".bss", "common"):
-            found[part].append([(at, coff.DIR32, to) for at in range(-(-part.start // 4) * 4, part.end - 3, 4)
-                                if (to := image.dword(at) - image.base) in functions or any(to in other for other in parts)])
+            found[part] = [(at, coff.DIR32, to) for at in range(-(-part.start // 4) * 4, part.end - 3, 4)
+                           if (to := image.dword(at) - image.base) in functions or any(to in other for other in parts)]
     return found
 
 
 def stand_in(library: str, imports: dict[str, str]) -> list[bytes]:
     """The objects of a library, made from ranges of the executable."""
-    image, parts = Pe(VIEW), stand_ins()[library]
+    image = Pe(VIEW)
+    parts = [piece for piece in pieces(library) if isinstance(piece, Range)]
     refers, slots = references(image, parts), image.imports()
-    home = {to: part for sites in refers.values() for group in sites for _, _, to in group for part in parts if to in part}
-    asked = {to for part, sites in refers.items() for group in sites for _, _, to in group
-             if to in home and home[to].object != part.object}
+    functions = {part.start: part.function for part in parts if part.function and part.function not in FOLDED}
+    named = [(piece.object, int(text, 16)) for piece in pieces(library) if isinstance(piece, Placeholder)
+             for text in piece.needs if text.startswith("0x")]
+    named += [(part.object, to) for part, sites in refers.items() for _, _, to in sites]
+    home = {to: part for _, to in named for part in parts if to in part}
+    asked = {to for user, to in named if to in home and home[to].object != user}
 
     def name(rva: int) -> str:
         """What other objects call an address."""
         if rva in slots:
             return imports.get(slots[rva][1]) or system_imports()[slots[rva][1]]
+        if rva in functions:
+            return functions[rva]
         if public_names()[rva]:
             return public_names()[rva][0]
         if rva in home:
@@ -168,39 +226,58 @@ def stand_in(library: str, imports: dict[str, str]) -> list[bytes]:
         raise SystemExit(f"[link] {STAND_INS}: {library} refers to {rva:#x}, which has no name")
 
     made = []
-    for _, group in groupby(parts, key=lambda part: part.object):
+    for _, group in groupby(pieces(library), key=lambda part: part.object):
         own = list(group)
-        ranges = [part for part in own if part.section != "common"]
-        commons = {part: coff.Symbol(name(part.start), part.end - part.start, 0, 0, coff.EXTERNAL)
+        held = [part for part in own if part.section != "common"]
+        commons = {name(part.start): coff.Symbol(name(part.start), part.end - part.start, 0, 0, coff.EXTERNAL)
                    for part in reversed(own) if part.section == "common"}           # LINK gives the last one the first place
-        sections, anchors, symbols, outside = [], {}, [], {}
-        for number, part in enumerate(ranges, 1):
+        sections, anchors, symbols, outside = [], [], dict(commons), {}
+        for number, part in enumerate(held, 1):
+            anchors.append(coff.Symbol(part.section, 0, number, 0, coff.STATIC, bytes(18)))
+            if isinstance(part, Placeholder):
+                sections.append(coff.Section(".text", FLAGS[".text"] | coff.COMDAT, b"", part.size))
+                symbols[part.name] = coff.Symbol(part.name, 0, number, coff.FUNCTION_TYPE, coff.EXTERNAL)
+                continue
             flags = FLAGS[part.section] if part.start % 8 == 0 else FLAGS[part.section] & ~ALIGNMENT | ALIGN_4
-            sections.append(coff.Section(part.section, flags, b"" if part.section == ".bss" else image.read(part.start, part.end - part.start),
-                                         part.end - part.start))
-            anchors[part] = coff.Symbol(part.section, 0, number, 0, coff.STATIC, bytes(18))
-            kind = coff.FUNCTION_TYPE if part.section == ".text" else 0
-            symbols += [coff.Symbol(text, rva - part.start, number, kind, coff.EXTERNAL)
-                        for rva in sorted({*public_names(), *asked} & {*range(part.start, part.end)})
-                        for text in [text for text in public_names()[rva] if text not in FOLDED] or [name(rva)]]
-        for section, part in zip(sections, ranges):
-            data = bytearray(section.data)
-            for sites in refers[part]:
-                # A C compiler lists the names that a function brings in from behind, and LINK loads what they need in that order.
-                new = dict.fromkeys(to for _, _, to in sites if to not in outside and not any(to in mine for mine in own))
-                outside |= {to: coff.Symbol(name(to), 0, 0, 0, coff.EXTERNAL)
-                            for to in (reversed(new) if part.section == ".text" else new)}
+            data, kind = b"" if part.section == ".bss" else image.read(part.start, part.end - part.start), 0
+            if part.section == ".text":
+                kind = coff.FUNCTION_TYPE
+            sections.append(coff.Section(part.section, flags | (coff.COMDAT if part.function else 0), data, part.end - part.start))
+            shown = {part.function: part.start} if part.function else {
+                text: rva for rva in sorted({*public_names(), *asked} & {*range(part.start, part.end)})
+                for text in public_names()[rva] or [name(rva)]}
+            storage = coff.STATIC if part.static else coff.EXTERNAL
+            symbols |= {text: coff.Symbol(text, rva - part.start, number, kind, storage) for text, rva in shown.items()}
+
+        def symbol(text: str) -> coff.Symbol:
+            return symbols.get(text) or outside.setdefault(text, coff.Symbol(text, 0, 0, 0, coff.EXTERNAL))
+
+        def target(to: int) -> tuple[coff.Symbol, int]:
+            """The symbol for an address, and how far behind it the address is. What this object alone uses has no symbol."""
+            at = next((at for at, mine in enumerate(held) if isinstance(mine, Range) and to in mine), None)
+            return (symbol(name(to)), 0) if at is None or name(to) in symbols else (anchors[at], to - held[at].start)
+
+        for section, part, anchor in zip(sections, held, anchors):
+            # LINK loads what an object needs in the order of its names. A C compiler lists them function by function, and in each
+            # the one first whose last use is last.
+            if isinstance(part, Placeholder):
+                # NO CODE, and the relocations one behind the other. What more there were than names has the section itself.
+                leads = [target(int(text, 16)) if text.startswith("0x") else (symbol(text), 0) for text in part.needs]
+                leads += [(anchor, 0)] * (part.relocations - len(leads))
+                section.data = b"".join(struct.pack("<I", value) for _, value in leads).ljust(part.size, b"\xCC")
+                section.relocations = [coff.Relocation(4 * at, lead, coff.DIR32) for at, (lead, _) in enumerate(leads)]
+            else:
+                data, sites = bytearray(section.data), refers.get(part, [])
+                leads = {to: target(to) for _, _, to in (reversed(sites) if part.section == ".text" else sites)}
                 for site, kind, to in sites:
-                    place = next((mine for mine in own if to in mine), None)
-                    symbol = outside[to] if place is None else commons.get(place) or anchors[place]
-                    struct.pack_into("<I", data, site - part.start, to - place.start if place else 0)
-                    section.relocations.append(coff.Relocation(site - part.start, symbol, kind))
-            section.data = bytes(data)
-        made.append(coff.Coff(sections, [*(symbol for alias, (*place, kept) in FOLDED.items() if place == [library, own[0].object]
-                                           for symbol in (coff.Symbol(kept, 0, 0, 0, coff.EXTERNAL),
-                                                          coff.Symbol(alias, 0, 0, 0, coff.WEAK, struct.pack("<II10x", 0, coff.ALIAS)))),
-                                         *identity(own[0].compiler), *anchors.values(), *symbols, *commons.values(), *outside.values()]))
-    made[-1].symbols += [coff.Symbol(system_imports()[name], 0, 0, 0, coff.EXTERNAL) for name in DROPPED.get(library, ())]
+                    lead, value = leads[to]
+                    struct.pack_into("<I", data, site - part.start, value)
+                    section.relocations.append(coff.Relocation(site - part.start, lead, kind))
+                section.data = bytes(data)
+            if section.once:
+                anchor.aux = struct.pack("<IHHIHB3x", section.size, len(section.relocations), 0, 0, 0, NO_DUPLICATES)
+        compiler = next(part.compiler for part in own if isinstance(part, Range))
+        made.append(coff.Coff(sections, [*identity(compiler), *anchors, *symbols.values(), *outside.values()]))
     return [one.write() for one in made]
 
 

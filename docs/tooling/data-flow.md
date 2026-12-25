@@ -66,11 +66,13 @@ executable has between our pieces, for example another row of a table:
 
 The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
 LINK runs on Microsoft's MSVCRT.DLL, because its qsort decides the order of the imports and which of several equal functions stays.
-SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
+SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`, function by function with `smartheap.tsv`); it
+prints how many bytes that is:
 
 ```
  objdiff/base/  link-order.tsv --------------------------+
  gen/link_view.exe  relocs.tsv  stand-ins.tsv -+         |
+ smartheap.tsv --------------------------------+         |
  retail/imports/*.c --> CL --> LINK /IMPLIB ---+--> *.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
  src/game/gamespy_*.c, smart_heap*.c --> link/*.obj -----+                  |

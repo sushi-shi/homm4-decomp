@@ -1404,7 +1404,9 @@ void t_town_window::marketplace()
 
 // Shows the animation in the button of a building, instead of old_window if the animation does not lie within it. Returns
 // the window of the building.
-// Evidence: the debug build of 2002 stores the three new windows in one variable; with it Complete's code does not come out.
+// Evidence: the debug build of 2002 stores each of the three new windows and has no room for a variable for the second layer
+// beside `layer`; so written, its size and all its distances are ours. With the compiler of the Chinese edition two registers are
+// exchanged (98.76 %); with `layer` declared in front of `first_layer` they are not, but 2002 has them in this order.
 VA(0x008b4640, 0x433)
 static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t_button* button,
                                          t_bitmap_layer_window* old_window, t_screen_point origin)
@@ -1412,22 +1414,22 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 	t_cached_ptr<t_animation> animation = cache->get();
 	t_bitmap_layer const&     first_layer = (*animation)[0];
 	t_screen_point            offset; // Evidence: the debug build of 2002 constructs it; nothing reads it.
-	t_bitmap_layer const*     frame = animation->get_frame(0);
+	t_bitmap_layer const*     layer = animation->get_frame(0);
 	t_screen_rect             animation_rect = animation->get_rect();
 	t_window*                 window = old_window;
+	t_bitmap_layer_window*    layer_window;
 	t_screen_rect             rect;
 
 	rect = animation_rect - first_layer.get_rect().top_left();
 	rect = old_window->to_screen(rect);
 	rect = button->to_client(rect);
-	if (frame->get_height() > 0)
+	if (layer->get_height() > 0)
 	{
-		t_bitmap_layer const* background = &(*animation)[1];
-
+		layer = animation->begin()[1].get();
 		window = new t_window(rect, t_window::k_invisible, button);
 		origin = -animation_rect.top_left();
 		old_window->set_visible(false);
-		new t_bitmap_layer_window(background, origin, window, true);
+		layer_window = new t_bitmap_layer_window(layer, origin, window, true);
 	}
 	else
 	{
@@ -1442,10 +1444,12 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 			window = new t_window(rect, t_window::k_invisible, button);
 			origin = -animation_rect.top_left() - extent.top_left() + rect.top_left();
 			old_window->set_visible(false);
-			new t_bitmap_layer_window(old_window->get_bitmap(), origin, window, true);
+			layer_window = new t_bitmap_layer_window(old_window->get_bitmap(), origin, window, true);
 		}
 	}
-	new t_animated_window(animation, origin, 100, window);
+
+	t_animated_window* animated_window = new t_animated_window(animation, origin, 100, window);
+
 	return window;
 }
 

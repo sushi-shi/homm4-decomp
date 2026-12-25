@@ -89,19 +89,19 @@ VA(0x008447d0, 0x115)
 void t_simple_adv_object_image::draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap,
                                         t_screen_point const& point) const
 {
-	m_sequence.draw_to(frame_num, bitmap, point, 15);
+	m_sequence.draw_to(frame_num, bitmap, point, k_opaque_alpha);
 }
 
 VA(0x008448f0, 0x143)
 void t_simple_adv_object_image::draw_shadow_to(int frame_num, t_screen_rect const& rect,
                                                t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const
 {
-	m_sequence.draw_shadow_to(frame_num, rect, bitmap, point, 15);
+	m_sequence.draw_shadow_to(frame_num, rect, bitmap, point, k_opaque_alpha);
 }
 
 VA(0x00844a40, 0x116)
 void t_simple_adv_object_image::draw_shadow_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap,
                                                t_screen_point const& point) const
 {
-	m_sequence.draw_shadow_to(frame_num, bitmap, point, 15);
+	m_sequence.draw_shadow_to(frame_num, bitmap, point, k_opaque_alpha);
 }

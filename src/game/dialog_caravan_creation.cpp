@@ -1110,10 +1110,12 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Evidence: not exact: the original copies the destructor of the last text for several creatures.
-// All calls stand where they stand in the debug build but for the argument of m_buy_button->enable.
-// The program 1.0 has the same calls without can_act(), so what is missing came with that condition
-// or after it.
+// Evidence: not exact: the original copies the destructor of the text for one creature that cannot
+// be reached, ours calls it. Without can_act() the text is equal to the debug build in every byte,
+// and it makes the calls of the program 1.0. What is missing is 17 to 57 tuples of cost that leave
+// no code; the program 1.0 allows up to 47 more, so they may be older than can_act(). Spellings
+// that no build shows reach that: get() at the twelve texts, or braces round the twelve single
+// statements. None of them is proven.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

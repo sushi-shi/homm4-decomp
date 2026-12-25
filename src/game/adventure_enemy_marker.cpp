@@ -205,6 +205,9 @@ void t_adventure_enemy_marker::find_blocked_directions(t_adventure_path_point co
 }
 
 // Marks the cells that an enemy reaches with one or two steps.
+//
+// Evidence: the game asks !is_land twice; a call of is_ocean would keep the tile in a local (see is_ocean). The call
+// distances of 2002 fit both. Left: the last is_land copies get_row_offset, where the game calls it.
 VA(0x004979f0, 0xa61)
 void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_finder_enemy_data_view const& view,
                                           t_skill_mastery stealth)
@@ -232,7 +235,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	bool                                valid[k_direction_count];
 	t_adventure_path_data               data[k_size][k_size];
 	std::vector<t_adventure_path_point> stack;
-	bool                                at_sea = m_map->is_ocean(point) && !point.on_bridge;
+	bool                                at_sea = !m_map->is_land(point) && !point.on_bridge;
 
 	memset(data, 0, sizeof(data));
 	data[k_distance][k_distance] = point;
@@ -304,7 +307,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 				if (m_map->is_land(new_point))
 					continue;
 			}
-			else if (!new_point.on_bridge && m_map->is_ocean(new_point))
+			else if (!new_point.on_bridge && !m_map->is_land(new_point))
 				continue;
 
 			// Two straight steps around a corner are one diagonal step.

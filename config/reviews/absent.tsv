@@ -83,7 +83,6 @@ ai_value	?ai_value_of_additional_hit_points@@YAMMMM@Z	not determinable		Size and
 army_dialog_base	?backpack_down_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
 army_dialog_base	?backpack_up_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
 basic_dialog	?add_mana@t_basic_dialog@@QAEXH@Z	not determinable	basic_dialog.cpp	The shape of add_spell_points; the icon and the text are not known.
-battlefield	?enemy_adjacent@t_battlefield@@QBE_NABVt_combat_creature@@ABUt_map_point_2d@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 battlefield	?find_nearest_town@t_battlefield@@QBEPAVt_town@@_NAA_N1@Z	reworked	t_combat_escape_data::find_towns	Complete's t_combat_escape_data looks for the towns.
 battlefield	?set_acting_remote@t_battlefield@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 battlefield_preset_map	??0t_alpha_iterator@@QAE@ABVt_bitmap_layer_24@@Ut_screen_rect@@@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.

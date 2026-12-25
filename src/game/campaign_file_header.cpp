@@ -572,6 +572,9 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 
 // Writes what this campaign leaves for others into the archive data/carryover.dat, in the place of an older entry. The
 // entry of a campaign that leaves nothing says only that it has been won.
+//
+// Evidence: the frame has two bytes for `bytes`. The function is 41 to 51 tuples longer than with the results of the calls used
+// at once: that there are named values is sure, which ones is ours.
 VA(0x005aa960, 0x89e)
 void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_carryover_data> data) const
 {
@@ -588,7 +591,9 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 		{
 			try
 			{
-				file.open(k_carryover_file_name, std::ios_base::in | std::ios_base::out | std::ios_base::binary);
+				std::ios_base::openmode mode = std::ios_base::in | std::ios_base::out | std::ios_base::binary;
+
+				file.open(k_carryover_file_name, mode);
 			}
 			catch (...)
 			{
@@ -605,8 +610,9 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 		t_resource_file_dir   directory;
 		t_resource_dir_entry  new_entry;
 		t_resource_dir_entry* entry;
-		char                  first_byte;
-		bool                  is_empty = !file.sgetn(&first_byte, 1);
+		char                  bytes[2];
+		int                   count = file.sgetn(bytes, 1);
+		bool                  is_empty = count == 0;
 
 		if (!is_empty && !directory.read(file))
 			throw t_streambuf_read_failure();
@@ -623,10 +629,10 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 		if (i == directory.get_size())
 		{
 			entry = &new_entry;
-			new_entry.m_name = name;
-			new_entry.m_date = time(0);
-			new_entry.m_compression = k_carryover_compression;
-			directory.add(new_entry);
+			entry->m_name = name;
+			entry->m_date = time(0);
+			entry->m_compression = k_carryover_compression;
+			directory.add(*entry);
 		}
 		else
 		{
@@ -643,19 +649,28 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 			if (m_can_carry_out)
 			{
 				t_counted_ptr<t_memory_buffer_counted> data_buffer = carryover.get_data_buffer();
+				t_memory_buffer_counted&               target = *data_buffer;
+				bool                                   is_written = data->write_without_scores(target);
 
-				if (!data->write_without_scores(*data_buffer))
+				if (!is_written)
 					throw t_streambuf_read_failure();
 			}
-			if (!carryover.write(filter))
+
+			bool is_written = carryover.write(filter);
+
+			if (!is_written)
 				throw t_streambuf_read_failure();
 		}
 
 		std::string contents = buffer.copy_buffer();
+		bool        is_written = directory.write(file, *entry, contents);
 
-		if (!directory.write(file, *entry, contents))
+		if (!is_written)
 			throw t_streambuf_read_failure();
-		if (!directory.write(file))
+
+		bool is_directory_written = directory.write(file);
+
+		if (!is_directory_written)
 			throw t_streambuf_read_failure();
 	}
 	catch (...)

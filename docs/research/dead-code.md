@@ -15,6 +15,10 @@ developers.
   team.
 - **[bug] The computer gets part of its creatures and buildings for nothing.** In a town it pays the bill before the
   price is known. Its heroes also learn at the War Institute without paying.
+- **[bug] The computer never exchanges an artifact for a better one.** The hero keeps the old one, and the better one lies
+  in the backpack, twice.
+- **[bug] In combat the computer has no surprises.** The random part of its choice is always 0. It also never casts 16
+  of the spells that a hero can learn, among them Teleport, Sanctuary and Sacrifice.
 - **[bug] In quick combat the walls of a town are worth nothing.** The defense that walls, Tactics and some spells give is
   taken from the damage of the creatures that have it, not from that of their enemies.
 - **[bug] Divine Intervention answers the wrong way round** for a creature that has no wound: with a curse on it the spell
@@ -125,6 +129,14 @@ The computer player rates everything in gold, and some of the sums are wrong.
 - It never exchanges an artifact for a better one that it finds. The hero keeps the old one, and the better one lies in the
   backpack, twice. If a second hero of the army has room for the old one, both wear it afterwards. `0x0051DBF0`
 - The Sextant and the Logbook help at sea, but it rates them by how much land the map has. `0x0051C550`
+- In combat it always does what it rates best. A random part of up to 15 percent should make it less predictable, but a
+  test for "no value yet" takes every value for none, and the part is always 0. `0x005DFBC0`
+- These spells it never casts in combat, because each has the value 0 or offers it nothing to do. Life: Defender, Martyr,
+  Sanctuary. Order: Displacement, Steal Enchantment, Teleport, Town Gate, Pain Mirror, Steal All Enchantments. Death: Life
+  Drain, Sacrifice. Chaos: Sparks, Fire Ring, Magic Mirror. Nature: Quicksand, Terrain Walk. The same is true of what it
+  can throw or drink: Binding Liquid, Choking Gas, Cloud of Despair, Holy Water, Blinding Smoke, and the potions of Mana,
+  Speed, Quickness, Strength, Resistance and Fire Resistance. An army of yours that fights by itself does as the computer
+  does.
 - It sees next to no gain in freeing its creatures from an enemy that interferes with them. `0x005E13F0`
 - It believes that a frozen or stunned creature strikes back. `0x005F2810`
 - For Slow on a creature under Haste it takes the speed, which says who acts first, also for the movement. `0x0061A240`

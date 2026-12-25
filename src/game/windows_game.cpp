@@ -135,29 +135,32 @@ HINSTANCE t_operating_system_interface::get_game_windows_instance()
 	return g_instance;
 }
 
-DATA(0x00ad24d8)
-t_mouse_event_handler g_left_button_down_handler;
+namespace
+{
+	DATA(0x00ad24d8)
+	t_mouse_event_handler g_left_button_down_handler;
 
-DATA(0x00ad24d4)
-t_mouse_event_handler g_left_button_up_handler;
+	DATA(0x00ad24d4)
+	t_mouse_event_handler g_left_button_up_handler;
 
-DATA(0x00ad24d0)
-t_mouse_event_handler g_left_button_double_clicked_handler;
+	DATA(0x00ad24d0)
+	t_mouse_event_handler g_left_button_double_clicked_handler;
 
-DATA(0x00ad24cc)
-t_mouse_event_handler g_right_button_down_handler;
+	DATA(0x00ad24cc)
+	t_mouse_event_handler g_right_button_down_handler;
 
-DATA(0x00ad24c8)
-t_mouse_event_handler g_right_button_up_handler;
+	DATA(0x00ad24c8)
+	t_mouse_event_handler g_right_button_up_handler;
 
-DATA(0x00ad24c4)
-t_mouse_event_handler g_right_button_double_clicked_handler;
+	DATA(0x00ad24c4)
+	t_mouse_event_handler g_right_button_double_clicked_handler;
 
-DATA(0x00ad24c0)
-t_key_pressed_handler g_key_pressed_handler;
+	DATA(0x00ad24c0)
+	t_key_pressed_handler g_key_pressed_handler;
 
-DATA(0x00ad24bc)
-t_char_pressed_handler g_char_pressed_handler;
+	DATA(0x00ad24bc)
+	t_char_pressed_handler g_char_pressed_handler;
+}
 
 VA(0x008d0600, 0x75)
 void set_left_button_down_handler(t_mouse_event_handler handler)

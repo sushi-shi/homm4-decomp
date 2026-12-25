@@ -50,7 +50,7 @@ t_char_ptr_pair const k_frequency_keywords[] = {
 };
 
 DATA(0x00aaa3c8)
-t_enum_map<t_frequency_type> const k_frequency_keyword_map(
+t_enum_map<t_frequency_type> k_frequency_keyword_map(
 	k_frequency_keywords, k_frequency_keywords + sizeof(k_frequency_keywords) / sizeof(k_frequency_keywords[0]), k_frequency_count,
 	t_frequency_type(-1));
 

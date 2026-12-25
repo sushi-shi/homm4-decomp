@@ -34,7 +34,7 @@ namespace
 	int const k_keyword_count = sizeof(k_keywords) / sizeof(k_keywords[0]);
 
 	DATA(0x00ab0bb0)
-	t_enum_map<t_creature_bank_type> const k_bank_map(
+	t_enum_map<t_creature_bank_type> k_bank_map(
 		k_keywords, k_keywords + k_keyword_count, k_bank_type_count, t_creature_bank_type(-1));
 }
 

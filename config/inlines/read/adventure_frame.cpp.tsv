@@ -13,7 +13,7 @@ get_next_human_player(t_counted_ptr<t_adventure_map>, int)	34fb70fb653b	form of 
 get_skill_name(t_skill_type)	ee00bd96b696	size and calls equal to 2002
 learn_skill_cheat(t_army *, int, t_window *)	e37306de2260	compiled without the fourth argument of ok_dialog (2 bytes): equal
 learn_spells_cheat(t_creature_array &, int)	518c08ce6a08	size and calls equal to 2002
-place_outside_town(t_adventure_map &, t_caravan *, t_town *, int, t_counted_ptr<t_army> &, bool, bool &, std::list<t_counted_ptr<t_army> > &)	84b999b94498	equal to 2002: no army is made returns false at once, and !result && can_combine() stands behind the block, as the Mac 2.2.2 has it; EXACT with SP5 and RTM; before: the same 19 calls; left: 18 bytes without a call between the first assert and can_combine, 1 in front of the last assert (a push of the line number, above 0x7f there), not known
+place_outside_town(t_adventure_map &, t_caravan *, t_town *, int, t_counted_ptr<t_army> &, bool, bool &, std::list<t_counted_ptr<t_army> > &)	e0b28a13d1d6	the same 19 calls; left: 18 bytes without a call between the first assert and can_combine, 1 in front of the last assert (a push of the line number, above 0x7f there), not known
 possible_skill_cheat(t_hero *, t_skill_type)	0dcc26f193bb	size and calls equal to 2002
 t_adventure_frame::add_listener(t_adventure_frame_listener *)	aec13d23cbda	compared with the Mac version (mac:884a0, there paired with call_listeners)
 t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window>)	c34ffc5dc143	size and calls equal to 2002
@@ -37,7 +37,7 @@ t_adventure_frame::do_end_game_dialogs()	7c5cfaf328b4	compiled with the session 
 t_adventure_frame::do_end_turn(bool)	3d116adbdfb7	compiled as one loop for all players: end of the turn, both selections cleared, update, next player; a computer plays and saves, a human gets the view, the turn and the saved game: all 43 calls at the same places, the function 2 bytes longer behind the last one; network, replay, timer and the test for retiring are Complete's
 t_adventure_frame::do_quit(t_button *)	fc411f9166f0	size and calls equal to 2002
 t_adventure_frame::do_save_and_quit(t_button *)	fd95d499bdd2	exact; net_drop is Complete's
-t_adventure_frame::do_town_dialog(t_town *, t_army *)	077d72f37d4d	get_map() and a reference to the point as in 2002 (and select_army, select_town). Left: 6 bytes between is_computer and the selected army there, a test (cmp, je) of something that Complete's code does not show; the Mac 2.2.2 has none; before: 30 calls each; left: 6 bytes in front of the selected army and 16 less in front of update_active_sounds (passing the position directly is not the reason, compiled), not known
+t_adventure_frame::do_town_dialog(t_town *, t_army *)	b42d08c0fbbd	30 calls each; left: 6 bytes in front of the selected army and 16 less in front of update_active_sounds (passing the position directly is not the reason, compiled), not known
 t_adventure_frame::end_turn_animation_finished(t_window *)	e53c22d61926	form of 2002: the button is tested as a pointer
 t_adventure_frame::end_turn_click(t_button *)	835583cb457b	compiled with clear_path and clear_selection in front, where Complete tests the player, the player taken inside the reminder for the armies, and one argument less for yes_no_dialog and do_end_turn: equal (the names of the two calls in front are by fit)
 t_adventure_frame::evaluate_victory_condition()	c276981a7fe7	compiled without the part for the network, turn_ends and the third argument of game_over: 126 calls each; left: 5 bytes at has_lost, 1 at is_computer, -1 at is_eliminated, 1 behind the messages, 10 in front of the last test, not known; and name lies beyond 0x80 in 2002 (3 at each of its three uses)
@@ -136,10 +136,10 @@ t_adventure_frame::run_army_dialog(t_army *, t_army *, int, bool, t_handler)	9a5
 t_adventure_frame::save_game()	0cf329bc759d	compiled without the test for can_act and with 0 for the saved combat: equal
 t_adventure_frame::save_handler()	d1470130ae6a	size and calls equal to 2002
 t_adventure_frame::scenario_info()	f3791c7aabf2	size and calls equal to 2002
-t_adventure_frame::select_army(t_army *)	62c876d799bd	the point for the sounds is a reference and the map is get_map(), as in 2002: EXACT with SP5 and RTM; update_buttons behind it is Complete's; before: exact; 2002 passes the point on through a reference, and update_buttons is Complete's
+t_adventure_frame::select_army(t_army *)	bbc6aad4e8eb	exact; 2002 passes the point on through a reference, and update_buttons is Complete's
 t_adventure_frame::select_creature(t_creature_array_window *, int)	6e03f09ff4ad	size and calls equal to 2002
 t_adventure_frame::select_first_item()	6a24d4ff471c	exact; the argument of select_town is Complete's
-t_adventure_frame::select_town(t_town *, bool)	957a59bc726f	the point for the sounds is a reference and the map is get_map(), as in 2002: EXACT with SP5 and RTM; the test of the second argument is Complete's; before: compared with 2002 and the Mac version: the point for the sounds has a name in Complete
+t_adventure_frame::select_town(t_town *, bool)	15aec03f734a	compared with 2002 and the Mac version: the point for the sounds has a name in Complete
 t_adventure_frame::set_army_mode(bool)	f3d56169837a	form of 2002: get_creatures() of the army. +11 there: a getter of the frame without arguments behind m_army_mode, its 4 bytes stored in a local that nobody uses; get_map, get_map_window and get_selected_army fit alike, so it is not written
 t_adventure_frame::set_day(int)	976222b034d6	exact; one more call in Complete
 t_adventure_frame::set_in_combat(bool)	5905570e9d71	read: one store

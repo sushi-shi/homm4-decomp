@@ -216,9 +216,10 @@ def main(argv: list[str] | None = None) -> int:
     tsv.write(OUTPUT, ["rva", "kind", "scope", "origin", "name"],
               ((f"{rva:#x}", *rest) for rva, *rest in sorted(rows)))
 
+    folded = {(rva, plain(name)) for rva, name in tables.folds()}
     changed = [(rva, name, where) for rva, (_, name, where) in claimed.items()
                if rva in imported and tables.names()[rva].tier in "AB"
-               and plain(name) != plain(imported[rva]) and (rva, imported[rva]) not in tables.folds()
+               and plain(name) != plain(imported[rva]) and (rva, plain(imported[rva])) not in folded
                and not any(change.covers("types", owner[rva], plain(imported[rva])) for change in tables.changes())]
     for rva, name, where in sorted(changed):
         print(f"[model] FINDING {rva + image.base:#x} {where}: the source says {name}, "

@@ -669,8 +669,7 @@ bool t_player::write(std::streambuf& stream) const
 	return true;
 }
 
-// Evidence: up to version 9 the debug build has the same calls and sizes, except that it asks for the name behind the first
-// if and not inside it.
+// Evidence: up to version 9 the debug build has the same calls and sizes. The Mac version tests in the same order.
 VA(0x007e2600, 0x63d)
 bool t_player::read(std::streambuf& stream, int map_version)
 {
@@ -678,15 +677,13 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	int i;
 
 	if (map_version > 0)
-	{
 		version = get<unsigned short>(stream);
-		if (version > k_version)
-			return false;
-		if (version > 1)
-			read_string16(stream, m_name);
-	}
 	else
 		version = 0;
+	if (version > k_version)
+		return false;
+	else if (version > 1)
+		read_string16(stream, m_name);
 	if (version > 0)
 	{
 		m_color = t_player_color(get<unsigned char>(stream));

@@ -156,13 +156,13 @@ void t_dialog_beastmaster::learn_clicked(t_button* button)
 	m_modal_result = 1;
 	for (int i = 0; i < m_hero_window->get_count(); i++)
 	{
-		if (m_hero_window->is_selected(i))
-		{
-			t_hero* hero = m_hero_window->get_creature(i)->get_hero();
+		if (!m_hero_window->is_selected(i))
+			continue;
 
-			m_selected_heroes.push_back(hero);
-			hero->learn_skill(t_skill(m_skill, k_mastery_basic));
-		}
+		t_hero* hero = m_hero_window->get_creature(i)->get_hero();
+
+		m_selected_heroes.push_back(hero);
+		hero->learn_skill(t_skill(m_skill, k_mastery_basic));
 	}
 	m_modal_result = 1;
 	close(true);

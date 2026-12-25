@@ -210,6 +210,20 @@ void t_center_map_window::on_view_resized(t_screen_point const& size)
 {
 }
 
+// Dead in retail (never called).
+void t_center_map_window::center_view(t_screen_point point)
+{
+	if (!m_is_dragging)
+		return;
+
+	t_screen_point map_view_size = get_adventure_map().get_view_size();
+	t_screen_point mini_view_size = get_view_size();
+
+	point.x = point.x * map_view_size.x / mini_view_size.x;
+	point.y = point.y * map_view_size.y / mini_view_size.y;
+	m_adventure_map_window->center_view(point);
+}
+
 VA(0x00752180, 0x1739)
 t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventure_frame* frame, t_player* player)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)

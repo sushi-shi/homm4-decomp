@@ -6589,6 +6589,10 @@ void t_adventure_map::set_next_player(t_adventure_frame* frame)
 	set_current_player(player_number);
 }
 
+// Retail bug: if an army without an owner began the saved combat, the next day begins here, but
+// nobody does for the next player what do_end_turn() does. A human gets no start_human_turn(): the
+// timed events of that day, the caravans, the messages, the limit of the turn and the automatic
+// save are lost. See t_saved_combat::launch.
 VA(0x004e5d80, 0x98)
 void t_adventure_map::resume_turn(t_adventure_frame* frame)
 {

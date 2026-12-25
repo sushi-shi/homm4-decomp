@@ -1672,6 +1672,7 @@ bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d
 	return true;
 }
 
+// It also wants the cells one past the lower and the right edge to be on the map.
 VA(0x00565490, 0x149)
 bool t_battlefield::can_place(t_map_point_2d const& position, int size) const
 {
@@ -2043,6 +2044,9 @@ void t_battlefield::add_prompt(t_combat_creature& creature, std::string const& t
 DATA(0x00aa1048)
 static t_external_string const k_text_regenerate("combat_action.regenerate_ability");
 
+// Retail bug: the text of the ability says that all hit points come back. For the Troll with its 45
+// the 50 do that, for the Dark Champion with its 200 they do not. And with the ability the spell
+// Regeneration does nothing, even if it is the stronger one.
 VA(0x005679f0, 0x23d)
 bool t_battlefield::check_regeneration(t_combat_creature& creature)
 {
@@ -3625,6 +3629,7 @@ void t_battlefield::select_next_creature()
 		if (!((attacker_lives && (defender_lives || defender_has_summoned))
 		      || (defender_lives && (attacker_lives || attacker_has_summoned))))
 		{
+			// Who has used Town Gate counts as beaten, even if the creatures it summoned win.
 			if (m_used_town_gate[0])
 				m_combat_window->set_result(k_combat_result_attacker_used_town_gate);
 			else if (m_used_town_gate[1])

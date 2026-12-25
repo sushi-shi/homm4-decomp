@@ -4365,6 +4365,10 @@ SOURCE=..\..\include\game\format_string.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\function_handler.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\game_application.h
 # End Source File
 # Begin Source File

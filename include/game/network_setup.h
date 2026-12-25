@@ -158,7 +158,6 @@ private:
 
 	void            add_chat_line(std::string const& line);
 	void            add_chat_message(std::string const& name, std::string const& text);
-	void            add_player(unsigned long id);
 	void            back_clicked(t_button* button);
 	void            begin(t_button* button);
 	void            chat_entered(t_text_edit_window* window);
@@ -182,15 +181,16 @@ private:
 	void            password_clicked(t_button* button);
 	void            previous_alignment_clicked(int index, t_button* button);
 	void            ready_clicked(int index, t_button* button);
+	void            receive_difficulty(t_counted_ptr<t_network_message> const& message);
 	void            receive_name(t_counted_ptr<t_network_message> message);
 	void            receive_position(t_counted_ptr<t_network_message> message);
 	void            receive_position_request(t_counted_ptr<t_network_message> message);
 	void            receive_ready(t_counted_ptr<t_network_message> message);
 	bool            receive_setup(t_counted_ptr<t_network_message> message_ptr);
+	void            add_player(unsigned long id);
 	void            drop_player(unsigned long id);
 	void            remove_player(unsigned long id);
 	bool            send_setup(unsigned long id);
-	void            set_alignment(int index, int alignment);
 	void            set_difficulty(t_difficulty difficulty);
 	void            set_guards_move(bool guards_move);
 	void            set_map_header(t_map_header const& header);

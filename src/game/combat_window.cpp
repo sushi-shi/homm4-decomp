@@ -1428,8 +1428,8 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
                                          t_town_type defender_boat_type, int seed)
 {
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
-	t_battlefield_terrain_map& map = *m_terrain_map;
 	t_adv_map_point const&     location = m_context->get_location();
+	t_battlefield_terrain_map& map = *m_terrain_map;
 	int                        rows = map.get_size(); // not used
 	int                        size = map.get_size();
 

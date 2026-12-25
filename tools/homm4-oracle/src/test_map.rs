@@ -284,7 +284,7 @@ fn ground(writer: &mut Writer<'_>) -> Done {
                     (1.., ..) => Terrain::Subterranean,
                     _ if row + column >= 88 => Terrain::Water,
                     _ if row + column < 70 && (0..=14).contains(&(column - row)) => Terrain::Volcanic,
-                    // No obstacles lie on sand in a combat.
+                    // Another ground for the combat with nobody's army.
                     (_, 37..=39, 33..=35) => Terrain::Sand,
                     _ => Terrain::Grass,
                 };

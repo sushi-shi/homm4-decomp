@@ -24,7 +24,7 @@ A cell is 64 pixels wide and 32 high. Places are given in pixels from the middle
 | Red's strong army: heroes Summoner and Immortal, 40 crusaders, 15 griffins, 60 crossbowmen, 12 genies | 0, -112 | Every combat on land; both heroes have basic Tactics, Summoner can summon five kinds of creatures, Immortal has a Potion of Immortality |
 | Town of blue on volcanic ground: castle; 30 orcs, 60 bandits, 6 medusas, 8 minotaurs | entered at 64, -176 and 96, -160 | A siege with walls, towers and somebody who shoots |
 | Town of red: caravan, tavern, two dwellings | entered at -64, -176 and -96, -160 | A caravan to red's second town, entered at -640, 16 and -672, 32 |
-| Nobody's army on sand: 50 peasants, 20 halflings | -128, -48 | A combat without walls and obstacles |
+| Nobody's army on sand: 50 peasants, 20 halflings | -128, -48 | A combat without walls |
 | Red's army of 20 wolves | 96, 64 | The way below the ground, and the dwelling |
 | Subterranean gate | entered at 192, 16 and 224, 32 | The second level, which is empty |
 | Dwelling of halflings | entered at 160, 96 and 192, 112 | A visit without a combat: only dwellings of the first level have no guards |

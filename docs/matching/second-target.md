@@ -139,7 +139,7 @@ homm4 second-target --editor map_renderer          # the pairs of config/retail/
 homm4 second-target --editor --find map_renderer   # and rows for functions that the table does not have yet
 ```
 
-The table has 47 functions of 12 units, 17,890 bytes, and our source gives every byte of them outside of the fields. A pair is only
+The table has 57 functions of 17 units, 20,806 bytes, and our source gives every byte of them outside of the fields. A pair is only
 in it when no other function of ours has the same code, so the short ones and most templates are not.
 
 **What is different in it.** Two flags, and `[inputs.editor-3_0]` in `config/project.toml` names them:

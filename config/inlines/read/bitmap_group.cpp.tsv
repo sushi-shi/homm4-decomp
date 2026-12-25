@@ -1,18 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_find_operator::operator()(const t_shared_ptr<t_bitmap_layer> &, const char *)	4e2141b15939	tidy1	equal to 2002
--::t_sort_by_name::operator()(const t_bitmap_layer_24 &, const t_bitmap_layer_24 &)	4e9dc2d5aa40	tidy1	equal to 2002
-binary_find(t_iterator, int, t_key, t_compare)	42ed45fc8b6d	tidy1	equal to 2002
-t_bitmap_group::find(const std::string &)	1fd1f04bb587	tidy1	equal to 2002
-t_bitmap_group::find(const std::string &) const	5f8efad4b75e	tidy1	equal to 2002
-t_bitmap_group::find_iterator(const std::string &)	dcaca2f06c41	tidy1	equal to 2002
-t_bitmap_group::find_iterator(const std::string &) const	9d6f311d2826	tidy1	equal to 2002
-t_bitmap_group::get_alpha_depth() const	8a2247fa153b	tidy1	equal to 2002
-t_bitmap_group::get_rect() const	a305fdb25fa1	tidy1	equal to 2002
-t_bitmap_group::offset(t_screen_point)	e91b83ec69af	tidy1	equal to 2002
-t_bitmap_group::t_bitmap_group(const t_bitmap_group_24 &)	25dea01fce12	tidy1	equal to 2002
-t_bitmap_group::~t_bitmap_group()	b4f911769096	tidy1	equal to 2002
-t_bitmap_group_24::get_rect() const	43bbfef18f4d	tidy1	dead in Complete, so 2002 decides: result(0, 0, 0, 0), layers without a width do not count; equal to 2002
-t_bitmap_group_24::offset(t_screen_point)	9549dd58383c	tidy1	equal to 2002
-t_bitmap_group_24::read(std::streambuf &, t_progress_handler *)	1f6f2f83977c	tidy1	equal to 2002
-t_bitmap_group_24::write(std::streambuf &) const	a9b878338675	tidy1	equal to 2002
+name	hash	note
+-::t_find_operator::operator()(const t_shared_ptr<t_bitmap_layer> &, const char *)	4e2141b15939	equal to 2002
+-::t_sort_by_name::operator()(const t_bitmap_layer_24 &, const t_bitmap_layer_24 &)	4e9dc2d5aa40	equal to 2002
+binary_find(t_iterator, int, t_key, t_compare)	42ed45fc8b6d	equal to 2002
+t_bitmap_group::find(const std::string &)	1fd1f04bb587	equal to 2002
+t_bitmap_group::find(const std::string &) const	5f8efad4b75e	equal to 2002
+t_bitmap_group::find_iterator(const std::string &)	dcaca2f06c41	equal to 2002
+t_bitmap_group::find_iterator(const std::string &) const	9d6f311d2826	equal to 2002
+t_bitmap_group::get_alpha_depth() const	8a2247fa153b	equal to 2002
+t_bitmap_group::get_rect() const	a305fdb25fa1	equal to 2002
+t_bitmap_group::offset(t_screen_point)	e91b83ec69af	equal to 2002
+t_bitmap_group::t_bitmap_group(const t_bitmap_group_24 &)	25dea01fce12	equal to 2002
+t_bitmap_group::~t_bitmap_group()	b4f911769096	equal to 2002
+t_bitmap_group_24::get_rect() const	43bbfef18f4d	dead in Complete, so 2002 decides: result(0, 0, 0, 0), layers without a width do not count; equal to 2002
+t_bitmap_group_24::offset(t_screen_point)	9549dd58383c	equal to 2002
+t_bitmap_group_24::read(std::streambuf &, t_progress_handler *)	1f6f2f83977c	equal to 2002
+t_bitmap_group_24::write(std::streambuf &) const	a9b878338675	equal to 2002

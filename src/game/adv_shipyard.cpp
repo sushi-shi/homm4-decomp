@@ -11,11 +11,11 @@
 #include "basic_dialog.h"
 #include "creature_array.h"
 #include "footprint.h"
-#include "keyword_replacer.h"
 #include "map_rect_2d.h"
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
@@ -52,8 +52,8 @@ void t_adv_shipyard::build_ship(t_town_type type)
 	t_adv_map_point  position;
 	t_material_array cost;
 
-	cost[k_gold] = 1000;
-	cost[k_wood] = 10;
+	cost[k_gold] = k_ship_gold_cost;
+	cost[k_wood] = k_ship_wood_cost;
 	if (player.is_computer())
 	{
 		if (player.get_funds() < cost || !find_new_ship_position(position))

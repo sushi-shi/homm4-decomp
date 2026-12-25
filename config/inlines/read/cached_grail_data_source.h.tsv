@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_cached_grail_data_source::t_cached_grail_data_source(const t_abstract_grail_data_source &)	99e0f7f012d3	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_cached_grail_data_source::t_cached_grail_data_source(const t_abstract_grail_data_source &)	99e0f7f012d3	read beside 2002, nothing lost

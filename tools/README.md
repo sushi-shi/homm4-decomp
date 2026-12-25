@@ -1,0 +1,51 @@
+# Heroes IV resource oracle
+
+This workspace is an independent, safe Rust view of the formats of the game's files. It has the split of
+homm3-decomp: small `no_std` crates for the formats, and a command-line tool with `std` for files, gzip, reports and PNG
+output.
+
+| Crate | Runtime boundary | Purpose |
+| --- | --- | --- |
+| `homm4-read` | `no_std`, no allocation, no dependencies | Read the numbers, strings and isometric rows of which every file is made |
+| `homm4-h4r` | `no_std`, no allocation, only `homm4-read` | Read the directory of an archive and find its members |
+| `homm4-image` | `no_std`, no allocation, only `homm4-read` | Read and draw bitmaps, layers, animations, actors, map objects, tiles and fonts |
+| `homm4-resource` | `no_std`, no allocation, only `homm4-read` | Read the small kinds: tables, actors, battlefields, castles, obstacles, sounds, high scores |
+| `homm4-map` | `no_std`, no allocation, only `homm4-read` | Read campaigns and maps, and the two files of the campaign editor |
+| `homm4-oracle` | `std` | Open files, unpack gzip, run every reader over a folder, print members, draw PNG files |
+
+The format crates contain no `unsafe` code. Their readers borrow the bytes, stop at the last byte that the game reads, and
+return an error for everything that the game could not use. They were written from the code of the executable, not
+translated from the C++ of `src/`, so that a mistake in one does not hide in the other.
+
+Two more things live here and are not part of the workspace: `parity/parity.cpp`, which runs the game's own readers over the
+same files, and `vc6/shim.c`, through which `homm4 vc6` watches the compiler's passes ([docs/vc6](../docs/vc6/README.md)).
+
+## Build
+
+From the repository root, in the shell of `nix develop .#build`:
+
+```sh
+cd tools
+cargo build --release
+```
+
+## Corpus commands
+
+The repository contains no data of the game. Point the tool at the folder `Data` of an installed game:
+
+```sh
+target/release/homm4-oracle census DATA                                      # every member through its reader
+target/release/homm4-oracle census --kind font DATA                          # one kind
+target/release/homm4-oracle list DATA/text.h4r                               # the members of an archive
+target/release/homm4-oracle show DATA/text.h4r table.skills.h4d              # a member as text
+target/release/homm4-oracle extract DATA/text.h4r table.skills.h4d skills.h4d
+target/release/homm4-oracle dump DATA/heroes4.h4r terrain.grass.1.1.h4d grass.png
+```
+
+## Evidence boundary
+
+A reader that accepts all files and ends at the last byte proves the layout. It does not prove what a field means: that comes
+from the code that uses it. `homm4 parity DATA` compares the fields of both readers, line for line. Where the two differ,
+the code of the executable decides.
+
+[File formats](../docs/formats/README.md) lists every kind with its reader in the game.

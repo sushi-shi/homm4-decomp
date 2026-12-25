@@ -28,6 +28,8 @@ struct t_map_rect_2d;
 template <class t_pixel>
 class t_abstract_bitmap;
 
+int const k_underlay_depth = 20000; // what lies on the ground is drawn before all that stands
+
 class t_combat_object_base
 {
 public:

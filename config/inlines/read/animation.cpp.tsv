@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_animation::t_animation(const t_animation_24 &)	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_24::read(std::streambuf &, t_progress_handler *)	e29ecd0235c2	names4	equal to 2002: each of the two loops declares its i; exact; before: read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_24::t_animation_24()	234b61224ecd	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_24::write(std::streambuf &) const	bbac9f3c4908	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+t_animation::t_animation(const t_animation_24 &)	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_24::read(std::streambuf &, t_progress_handler *)	e29ecd0235c2	equal to 2002: each of the two loops declares its i; exact; before: read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_24::t_animation_24()	234b61224ecd	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_24::write(std::streambuf &) const	bbac9f3c4908	read whole; the calls lie where 2002 has them, nothing of the database fits

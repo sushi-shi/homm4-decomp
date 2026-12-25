@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_event_update::execute_event(t_adventure_map *, const t_saved_game_header &)	e5e33cb88cce	names1	the later end time after a new model is Complete's, else equal to 2002
-t_adventure_event_update::is_unchanged() const	bad5da7f3593	names1	Complete's own, not in 2002; read, nothing written out
-t_adventure_event_update::read(std::streambuf &, int)	f973e4642158	names1	two ints of 2002; m_has_new_model and its version are Complete's
-t_adventure_event_update::t_adventure_event_update()	d350ee7600c8	names1	equal to 2002
-t_adventure_event_update::t_adventure_event_update(t_adventure_object *, t_level_map_point_2d, t_counted_ptr<t_memory_buffer_counted>, bool)	e369c33d445c	names1	m_has_new_model is Complete's, else equal to 2002
-t_adventure_event_update::undo_event(t_adventure_map *, const t_saved_game_header &)	850c25d5f201	names1	equal to 2002
-t_adventure_event_update::write(std::streambuf &)	c38242266798	names1	m_has_new_model is Complete's, else equal to 2002
+name	hash	note
+t_adventure_event_update::execute_event(t_adventure_map *, const t_saved_game_header &)	e5e33cb88cce	the later end time after a new model is Complete's, else equal to 2002
+t_adventure_event_update::is_unchanged() const	bad5da7f3593	Complete's own, not in 2002; read, nothing written out
+t_adventure_event_update::read(std::streambuf &, int)	f973e4642158	two ints of 2002; m_has_new_model and its version are Complete's
+t_adventure_event_update::t_adventure_event_update()	d350ee7600c8	equal to 2002
+t_adventure_event_update::t_adventure_event_update(t_adventure_object *, t_level_map_point_2d, t_counted_ptr<t_memory_buffer_counted>, bool)	e369c33d445c	m_has_new_model is Complete's, else equal to 2002
+t_adventure_event_update::undo_event(t_adventure_map *, const t_saved_game_header &)	850c25d5f201	equal to 2002
+t_adventure_event_update::write(std::streambuf &)	c38242266798	m_has_new_model is Complete's, else equal to 2002

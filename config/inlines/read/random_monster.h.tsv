@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_random_monster::get_creature_level() const	037c7c0c801d	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-t_random_monster::t_random_monster(const std::string &)	b4f911769096	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
-t_random_random_monster::t_random_random_monster(const std::string &)	b4f911769096	h4-spells	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
+name	hash	note
+t_random_monster::get_creature_level() const	037c7c0c801d	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
+t_random_monster::t_random_monster(const std::string &)	b4f911769096	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class
+t_random_random_monster::t_random_random_monster(const std::string &)	b4f911769096	read whole; the proposal at add_random_helpers is no call: get_valid_creatue_levels is virtual and of another class

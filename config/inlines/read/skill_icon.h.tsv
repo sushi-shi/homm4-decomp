@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_skill_icon::clear_custom_popup_text()	70ce4cd459cd	names1	read beside 2002, nothing lost
-t_skill_icon::set_custom_popup_text(const std::string &)	a542fc09d934	names1	read beside 2002, nothing lost
+name	hash	note
+t_skill_icon::clear_custom_popup_text()	70ce4cd459cd	read beside 2002, nothing lost
+t_skill_icon::set_custom_popup_text(const std::string &)	a542fc09d934	read beside 2002, nothing lost

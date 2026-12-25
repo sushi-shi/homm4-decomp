@@ -178,26 +178,43 @@ t_bitmap_group_cache k_blacksmith_picture_bitmaps[] =
 VA(0x0059a900, 0x3ba)
 t_button* create_blacksmith_button(std::string const& name, t_cached_ptr<t_bitmap_group> bitmaps, t_window* parent)
 {
-	t_bitmap_layer const* layer = bitmaps->find(name + "_released");
-	t_screen_point        point = layer->get_rect().top_left();
-	t_button*             button = new t_button(point, parent);
+	t_bitmap_layer* layer;
+	t_button*       button;
+	t_window*       image;
+	t_screen_rect   rect;
 
-	button->set_released_image(new t_bitmap_layer_window(layer, -point, button, true));
+	layer = bitmaps->find(name + "_released");
+	rect = layer->get_rect();
+	button = new t_button(rect.top_left(), parent);
+	image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+	button->set_released_image(image);
 	layer = bitmaps->find(name + "_pressed");
 	if (layer != 0)
-		button->set_pressed_image(new t_bitmap_layer_window(layer, -point, button, true));
+	{
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		button->set_pressed_image(image);
+	}
 	else
 	{
 		layer = bitmaps->find(name + "_depressed");
 		if (layer != 0)
-			button->set_pressed_image(new t_bitmap_layer_window(layer, -point, button, true));
+		{
+			image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+			button->set_pressed_image(image);
+		}
 	}
 	layer = bitmaps->find(name + "_disabled");
 	if (layer != 0)
-		button->set_disabled_image(new t_bitmap_layer_window(layer, -point, button, true));
+	{
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		button->set_disabled_image(image);
+	}
 	layer = bitmaps->find(name + "_highlighted");
 	if (layer != 0)
-		button->set_highlighted_image(new t_bitmap_layer_window(layer, -point, button, true));
+	{
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		button->set_highlighted_image(image);
+	}
 	button->update_size();
 	return button;
 }
@@ -316,13 +333,15 @@ void t_blacksmith_window::create_item_display(t_artifact_type artifact, t_window
 {
 	t_screen_rect         rect;
 	char                  name[128];
-	char                  file_name[128];
+	char                  cache_name[128];
+	t_screen_point        point(0, 0);
 	t_help_block const&   help = get_help_block("blacksmith");
 	t_bitmap_layer const* layer;
+	t_window*             window;
 
 	rect = m_town_bitmaps->find(get_keyword(artifact))->get_rect();
-	sprintf(file_name, "dialog.blacksmith.%s", get_keyword(artifact));
-	item->m_button = new t_button(t_button_cache(file_name).get(), rect.top_left(), parent, "");
+	sprintf(cache_name, "dialog.blacksmith.%s", get_keyword(artifact));
+	item->m_button = new t_button(t_button_cache(cache_name).get(), rect.top_left(), parent, "");
 	item->m_button->enable(true);
 	item->m_button->set_help_balloon_text(get_name(artifact, false));
 	item->m_button->set_right_click_text(::get_help_text(artifact));
@@ -353,11 +372,10 @@ void t_blacksmith_window::create_item_display(t_artifact_type artifact, t_window
 	sprintf(name, "number_%s", get_keyword(artifact));
 	rect = m_town_bitmaps->find(name)->get_rect();
 
-	t_screen_point point = rect.top_left();
-
+	point = rect.top_left();
 	rect = center_box->find("box")->get_rect();
 	rect += point;
-	new t_bitmap_layer_window(layer, rect.top_left(), parent, true);
+	window = new t_bitmap_layer_window(layer, rect.top_left(), parent, true);
 	item->m_count_window = new t_text_window(get_font(rect.height() * 2 / 3), rect, parent,
 	                                         format_string("%i", item->m_count), t_pixel_24(0, 0, 0), false, false);
 	item->m_count_window->set_justification(k_justify_center);
@@ -378,6 +396,7 @@ void t_blacksmith_window::create_creature_windows()
 	int              player_number = map->get_local_player_number();
 	bool             is_foreign = m_town->get_owner_number() != player_number || !m_frame->can_act();
 	t_screen_point   point;
+	t_window*        window;
 	t_screen_rect    rect = m_bitmaps->find("army_display")->get_rect();
 
 	point = rect.top_left();
@@ -387,7 +406,7 @@ void t_blacksmith_window::create_creature_windows()
 
 	if (m_army != 0)
 	{
-		m_army_window = new t_creature_array_window(point, const_cast<t_army*>(m_army),
+		m_army_window = new t_creature_array_window(point, &const_cast<t_army*>(m_army)->get_creatures(),
 		                                            t_creature_array_window::k_layout_lower, 0, this, m_frame, true, true);
 		m_army_window->set_select_handler(bound_handler(*this, &t_blacksmith_window::hero_select));
 		layout = t_creature_array_window::k_layout_upper;
@@ -402,8 +421,8 @@ void t_blacksmith_window::create_creature_windows()
 		layout = t_creature_array_window::k_layout_single;
 		rect = m_bitmaps->find("army_display_single")->get_rect();
 	}
-	m_town_window = new t_creature_array_window(rect.top_left(), const_cast<t_town*>(m_town), layout, 0, this, m_frame, true,
-	                                            true);
+	m_town_window = new t_creature_array_window(rect.top_left(), &const_cast<t_town*>(m_town)->get_garrison(), layout, 0,
+	                                            this, m_frame, true, true);
 	m_town_window->set_select_handler(bound_handler(*this, &t_blacksmith_window::hero_select));
 	if (is_foreign)
 		setup_foreign_creature_array_window_controls(*map, m_town_window);
@@ -412,7 +431,7 @@ void t_blacksmith_window::create_creature_windows()
 
 	t_bitmap_layer const* layer = m_bitmaps->find("large_portrait_frame");
 
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
 	m_portrait = 0;
 	rect = m_bitmaps->find("hero_portrait")->get_rect();
 	m_portrait = new t_bitmap_layer_window(0, rect.top_left(), this, true);
@@ -457,15 +476,15 @@ void t_blacksmith_window::item_clicked_up(t_button* button, t_blacksmith_item_st
 	}
 	if (m_selected_window->get_selected_slot() < 0)
 		return;
-	if (item->m_count >= 9999)
-		return;
+	if (item->m_count < 9999)
+	{
+		int cost = get_artifact_cost(item->m_artifact);
 
-	int cost = get_artifact_cost(item->m_artifact);
-
-	item->m_count++;
-	add_to_total_cost(cost);
-	item->m_count_window->set_text(format_string("%i", item->m_count));
-	check_buy_button_disable();
+		item->m_count++;
+		add_to_total_cost(cost);
+		item->m_count_window->set_text(format_string("%i", item->m_count));
+		check_buy_button_disable();
+	}
 }
 
 VA(0x0059da80, 0x135)
@@ -473,21 +492,23 @@ void t_blacksmith_window::item_clicked_down(t_button* button, t_blacksmith_item_
 {
 	if (m_selected_window->get_selected_slot() < 0)
 		return;
-	if (item->m_count <= 0)
-		return;
+	if (item->m_count > 0)
+	{
+		int cost = get_artifact_cost(item->m_artifact);
 
-	int cost = get_artifact_cost(item->m_artifact);
-
-	item->m_count--;
-	subtract_from_total_cost(cost);
-	item->m_count_window->set_text(format_string("%i", item->m_count));
-	check_buy_button_disable();
+		item->m_count--;
+		subtract_from_total_cost(cost);
+		item->m_count_window->set_text(format_string("%i", item->m_count));
+		check_buy_button_disable();
+	}
 }
 
 VA(0x0059dbc0, 0x311)
 void t_blacksmith_window::buy_click(t_button* button)
 {
 	if (m_total_cost > m_gold)
+		return;
+	if (m_selected_window->get_selected_slot() < 0)
 		return;
 
 	t_creature_stack* stack = get_selected_creature();
@@ -542,9 +563,12 @@ t_creature_stack* t_blacksmith_window::get_selected_creature()
 VA(0x0059dee0, 0x201)
 void t_blacksmith_window::show_current_creature()
 {
-	t_creature_stack* stack = get_selected_creature();
+	t_creature_stack* stack = 0;
 
-	if (stack == 0 || stack->get_number() == 0)
+	stack = get_selected_creature();
+	if (stack == 0)
+		return;
+	if (stack->get_number() == 0)
 		return;
 	m_portrait->set_bitmap(stack->get_portrait(k_large_portrait_size, false), false);
 	m_portrait->set_help_balloon_text(stack->get_name(false, -1));
@@ -564,6 +588,8 @@ void t_blacksmith_window::hero_select(t_creature_array_window* window, int slot)
 VA(0x0059e140, 0x1b5)
 bool t_blacksmith_window::check_buy_button_disable()
 {
+	t_creature_stack* stack = 0;
+
 	if (m_selected_window->get_selected_slot() < 0)
 	{
 		m_buy_button->enable(false);
@@ -572,13 +598,15 @@ bool t_blacksmith_window::check_buy_button_disable()
 
 	t_adventure_map* map = m_town->get_map();
 	t_player*        player = &map->get_local_player();
+	t_player*        owner = &map->get_player(m_selected_window->get_army()->get_owner_number());
 
-	if (!same_team(&map->get_player(m_selected_window->get_army()->get_owner_number()), player))
+	if (!same_team(owner, player))
 	{
 		m_buy_button->enable(false);
 		return true;
 	}
-	if (get_selected_creature() == 0)
+	stack = get_selected_creature();
+	if (stack == 0)
 	{
 		m_buy_button->enable(false);
 		return true;
@@ -652,10 +680,11 @@ void t_blacksmith_button::mouse_leaving(t_window* old_window, t_window* new_wind
 {
 	if (is_child(new_window))
 		return;
-	if (!m_is_pressed && !m_is_highlighted)
-		return;
-	m_is_pressed = false;
-	m_is_highlighted = false;
-	set_image();
-	m_item_button->set_pressed(false);
+	if (m_is_pressed || m_is_highlighted)
+	{
+		m_is_pressed = false;
+		m_is_highlighted = false;
+		set_image();
+		m_item_button->set_pressed(false);
+	}
 }

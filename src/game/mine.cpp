@@ -2,6 +2,7 @@
 
 #include "mine.h"
 
+#include "adv_object_model.h"
 #include "adv_object_type.h"
 #include "adventure_ai.h"
 #include "adventure_frame.h"
@@ -20,6 +21,7 @@
 #include "material_values.h"
 #include "object_registration.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "run_combat.h"
 #include "script_context.h"
 #include "simple_dialog.h"

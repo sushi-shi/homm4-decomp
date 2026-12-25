@@ -1,27 +1,29 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-fill_trapezoid(unsigned char *, int, int, unsigned char, t_screen_point, t_screen_point, t_screen_point, t_screen_point)	487775019052	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::blocks_movement() const	471923a36e09	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::clear(t_battlefield &)	0c50c7127b84	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	b4f911769096	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::draw_shadow_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	b4f911769096	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	22bbc8944649	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	c98b2087b433	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::get_depth() const	61873f726591	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::get_footprint_size() const	44f218f2509f	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::get_height() const	44f218f2509f	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::get_object_type() const	5ed34944049b	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::get_rect() const	75bc82f04c26	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::get_rect(unsigned long) const	07d63c1b9f4d	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::get_shadow_rect() const	9f061d7b1f78	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::get_shadow_rect(unsigned long) const	9f061d7b1f78	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::hit_test(unsigned long, const t_screen_point &) const	471923a36e09	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::is_animated() const	471923a36e09	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::is_underlay() const	471923a36e09	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::place_during_read(t_battlefield &)	b4f911769096	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::read(t_combat_reader &)	11664b9bcd20	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::set_area(const t_combat_area_shader_map &, t_battlefield &)	3cfb4506d00e	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::t_combat_area_shader(t_battlefield *)	558db373b0be	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::write(t_combat_writer &) const	11664b9bcd20	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::~t_combat_area_shader()	b4f911769096	names1	Complete's own, not in 2002; read, nothing written out
+name	hash	note
+fill_trapezoid(unsigned char *, int, int, unsigned char, t_screen_point, t_screen_point, t_screen_point, t_screen_point)	487775019052	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::blocks_movement() const	471923a36e09	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::clear(t_battlefield &)	0c50c7127b84	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	b4f911769096	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::draw_shadow_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	b4f911769096	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	22bbc8944649	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	c98b2087b433	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::get_depth() const	61873f726591	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::get_footprint_size() const	44f218f2509f	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::get_height() const	44f218f2509f	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::get_object_type() const	5ed34944049b	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::get_rect() const	75bc82f04c26	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::get_rect(unsigned long) const	07d63c1b9f4d	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::get_shadow_rect() const	9f061d7b1f78	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::get_shadow_rect(unsigned long) const	9f061d7b1f78	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::hit_test(unsigned long, const t_screen_point &) const	471923a36e09	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::is_animated() const	471923a36e09	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::is_underlay() const	471923a36e09	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::on_placed()	b4f911769096	Complete's own, not in 2002; the table of the Mac program has an empty function of this class here
+t_combat_area_shader::on_removed()	b4f911769096	Complete's own, not in 2002; the table of the Mac program has an empty function of this class here
+t_combat_area_shader::place_during_read(t_battlefield &)	b4f911769096	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::read(t_combat_reader &)	11664b9bcd20	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::set_area(const t_combat_area_shader_map &, t_battlefield &)	24fe9d5652e8	the four edges are one t_screen_rect: frame and places agree with both programs; one exchange of EBX and EDI is left from the row loop on (probably a value more lives through it in the original); Mac 0x5fb450; Complete's own, not in 2002
+t_combat_area_shader::t_combat_area_shader(t_battlefield *)	558db373b0be	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::write(t_combat_writer &) const	11664b9bcd20	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::~t_combat_area_shader()	b4f911769096	Complete's own, not in 2002; read, nothing written out

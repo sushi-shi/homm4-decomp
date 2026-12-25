@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-operator==(const t_map_rect_2d &, const t_map_rect_2d &)	a72b6d6413bd	names2	new in Complete: t_combat_area_shader_map::is_empty
-t_map_rect_2d::t_map_rect_2d()	b4f911769096	names2	equal to 2002
+name	hash	note
+operator==(const t_map_rect_2d &, const t_map_rect_2d &)	a72b6d6413bd	new in Complete: t_combat_area_shader_map::is_empty
+t_map_rect_2d::t_map_rect_2d()	b4f911769096	equal to 2002

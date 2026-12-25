@@ -207,8 +207,10 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_town_type alignment,
 	// The heroes of might have no mages.
 	if (is_spellcaster && alignment != k_town_might)
 		type = k_hero_model_mage;
+	else if (is_ranged)
+		type = k_hero_model_archer;
 	else
-		type = is_ranged ? k_hero_model_archer : k_hero_model_fighter;
+		type = k_hero_model_fighter;
 	position = caches.find(scale);
 	if (position == caches.end())
 		position = caches.insert(t_cache_map::value_type(scale, t_hero_caches(scale))).first;

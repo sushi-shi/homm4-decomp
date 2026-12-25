@@ -56,9 +56,29 @@ expressions or symbols more or fewer in front of them turn them round. Three cas
   `image_sequence.h` stood behind those of the game; in front of them they add 1,754. Anything else that adds as many in front
   does the same, such as a larger precompiled header.
 - `get_class_name` and `get_class_description` end with `[ecx + eax]` for `[eax + ecx]`: a loaded pointer and a length. The
-  original has one distinct expression more in front of them, or three fewer. Other spellings of the loop, the
-  index, the copy or the locals leave the number as it is, since the compiler reduces them to the same expressions. What
-  changes it is another structure: a base class for the first two members takes one away. The right one is not found.
+  original has one distinct expression more in front of them, or three fewer. No spelling of the loop, the index, the copy or the
+  locals that was tried moves the number the right way.
+
+**The numbers are not only a sum over what stands in front.**
+
+- Expressions begin at a multiple of 32 above the variables and temporaries of the whole function, at least at 129: with 8 locals
+  at 129, with 12 at 161, with 32 at 225. The second pass begins in the same way above everything of the first. So statements
+  behind the pair count, too.
+- The hashes repeat, those of expressions every 1,024 numbers, of loads every 4, of variables every 2,048. So the original's order
+  asks for a window, not for one number.
+
+What a spelling costs in distinct expressions, measured in several functions:
+
+| spelling | expressions |
+|:---|:---|
+| `bool b = f(); if (b)` for `if (f())` | +2 |
+| a second loop with a variable of its own | +2 to +9 |
+| `i != 2` or `i <= 1` beside `i < 2` | +1 to +3 |
+| a condition on a local whose value is known | +1 |
+| `== true` | -1 |
+| `do ... while` for `for` | -1 |
+| a pointer for an index | -2 |
+| a getter for a field, a reference or a local for the same value, `x++` for `x += 1`, `while` for `for`, `!x` for `x == 0`, an `assert`, an unused local | mostly 0 |
 
 ### How many symbols stood in front
 

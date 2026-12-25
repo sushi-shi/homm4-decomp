@@ -40,6 +40,7 @@
 #include "adventure_path_finder.h"
 #include "army.h"
 #include "artifact_properties.h"
+#include "artifact_props.h"
 #include "caravan.h"
 #include "caravan_memory_cache.h"
 #include "compressed_filter.h"
@@ -636,14 +637,14 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	params.terrain_random_seed = terrain_random_seed;
 	init(params);
 
-	m_tiles.initialize(size, 32, level_count, t_adventure_tile());
+	m_tiles.initialize(size, k_adventure_tile_height, level_count, t_adventure_tile());
 	m_map_window = 0;
 	m_first_object_id = -1;
 	m_last_object_id = -1;
 	m_first_free_node = 0;
 	m_next_single_use_id = 0;
 	m_is_recording_events = false;
-	m_vertices.initialize(size, 32, level_count, t_adventure_tile_vertex());
+	m_vertices.initialize(size, k_adventure_tile_height, level_count, t_adventure_tile_vertex());
 	m_standard_victory_condition = true;
 	m_is_game_over = false;
 	m_next_caravan_id = 1;
@@ -657,7 +658,7 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
 		m_obelisk_counts[color] = 0;
-		m_obelisk_artifact_positions[color] = t_level_map_point_2d(-1, -1, 0);
+		set_obelisk_artifact_position(color, t_level_map_point_2d(-1, -1, 0));
 	}
 	m_difficulty = difficulty;
 	m_ai.reset(new t_adventure_ai(*this));
@@ -907,7 +908,7 @@ void t_adventure_map::read_heights(std::streambuf& stream, t_progress_handler* h
 {
 	int                         size = m_tiles.get_size();
 	int                         level_count = m_tiles.get_levels();
-	t_isometric_vertex_map<int> heights(size, level_count, 32, 0);
+	t_isometric_vertex_map<int> heights(size, level_count, k_adventure_tile_height, 0);
 	t_level_map_point_2d        point;
 
 	for (point.level = 0; point.level < level_count; point.level++)
@@ -2224,7 +2225,7 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 }
 
 // The game has only the copies in place_object and remove_object.
-// Not proven: the "else" behind the first return rests on the inliner's budget alone.
+// Not proven: the "else" behind the first return. Only the copy in place_object speaks for it; the size of 2002 fits both.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
 	if (global_id == 0)
@@ -2880,7 +2881,7 @@ void t_adventure_map::display_selection(t_adventure_object* object)
 
 	if (m_map_window != 0)
 		frame = m_map_window->get_frame();
-	if (frame != 0 && frame->get_replay_map() != 0)
+	if (frame != 0 && !frame->can_act())
 		return;
 
 	t_adv_map_point position = object->get_position();
@@ -3784,6 +3785,10 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 		assert(number->second == group_number);
 }
 
+// Evidence: all 91 calls of 2002 stand at their distances. The two loops over the footprint without braces are chosen, not proven: each
+// pair costs the inliner 2 tuples, and with them SP5 copies one call too many. The compiler of the Chinese edition gives 61.54 and
+// wants 5 to 27 tuples fewer still. It is exact without `result` and its assert, or without any three of the four asserts; but 2002 has
+// them all, and nothing says which one Complete lost.
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {
@@ -3800,32 +3805,28 @@ void t_adventure_map::calculate_ferry_groups() const
 	{
 		ferry->second = -1;
 
-		t_level_map_point_2d      position(ferry->first->get_position());
+		t_level_map_point_2d      position = ferry->first->get_position();
 		t_footprint const&        footprint = ferry->first->get_footprint();
 		t_map_point_2d            point;
-		t_map_point_2d            size(footprint.get_size());
+		t_map_point_2d            size = footprint.get_size();
 		t_level_map_point_2d_list points;
 
 		for (point.row = 0; point.row < size.row; point.row++)
-		{
 			for (point.column = 0; point.column < size.column; point.column++)
-			{
 				if (footprint.is_cell_impassable(point))
 				{
-					t_level_map_point_2d center(position + point);
+					t_level_map_point_2d center = position + point;
 
 					if (is_valid(center) && is_ocean(center))
 						points.push_back(center);
 					for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 					{
-						t_level_map_point_2d neighbor(center + get_direction_offset(direction));
+						t_level_map_point_2d neighbor = center + get_direction_offset(direction);
 
 						if (is_valid(neighbor) && is_ocean(neighbor))
 							points.push_back(neighbor);
 					}
 				}
-			}
-		}
 
 		std::pair<t_ferry_point_map::iterator, bool> result
 			= ferry_points.insert(t_ferry_point_map::value_type(ferry->first.get(), points));
@@ -3856,7 +3857,7 @@ void t_adventure_map::calculate_ferry_groups() const
 		calculate_ferry_groups_add_ferry(ferry->first.get(), points, tested, group_number, group, ferry_points);
 		while (!points.empty())
 		{
-			t_level_map_point_2d point(points.front());
+			t_level_map_point_2d point = points.front();
 
 			points.pop_front();
 			assert(is_valid(point) && is_ocean(point));
@@ -3872,7 +3873,7 @@ void t_adventure_map::calculate_ferry_groups() const
 			}
 			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 			{
-				t_level_map_point_2d neighbor(point + get_direction_offset(direction));
+				t_level_map_point_2d neighbor = point + get_direction_offset(direction);
 
 				calculate_ferry_groups_push(neighbor, points, tested);
 			}
@@ -5825,7 +5826,7 @@ bool t_adventure_map::record_look_trigger_event(t_actor* actor, t_direction dire
 }
 
 // The game has only the copies in its callers.
-// Not proven: the "else" behind the return rests on the inliner's budget alone.
+// Not proven: the "else" behind the return. Only the copy in place_object speaks for it; the size of 2002 fits both.
 bool t_adventure_map::record_placement_event(t_adventure_object* object, t_level_map_point_2d position)
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)

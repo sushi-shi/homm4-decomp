@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_selection_marker_name(int)	0fa2f5e8b7a6	tidy1	equal to 2002
-t_selection_marker::clone() const	75e03db3f069	tidy1	equal to 2002
-t_selection_marker::get_name() const	62225e3ef8ea	tidy1	equal to 2002
-t_selection_marker::is_event_recordable() const	471923a36e09	tidy1	equal to 2002
-t_selection_marker::t_selection_marker(int)	b4f911769096	tidy1	equal to 2002
+name	hash	note
+get_selection_marker_name(int)	0fa2f5e8b7a6	equal to 2002
+t_selection_marker::clone() const	75e03db3f069	equal to 2002
+t_selection_marker::get_name() const	62225e3ef8ea	equal to 2002
+t_selection_marker::is_event_recordable() const	471923a36e09	equal to 2002
+t_selection_marker::t_selection_marker(int)	b4f911769096	equal to 2002

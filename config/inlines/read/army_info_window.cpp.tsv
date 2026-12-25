@@ -1,15 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-run_army_info_window(t_creature_array *, t_adventure_frame *)	1b40dc866294	codecs2	equal to 2002
-t_army_info_window::army_select(t_creature_info_window *, int)	ebeddc388e16	codecs2	equal to 2002
-t_army_info_window::close_click(t_button *)	48e0dd101c95	codecs2	equal to 2002
-t_army_info_window::close_dialog()	2075ced95115	names4	not in 2002, nothing to compare
-t_army_info_window::create_buttons()	996c40240df9	codecs2	equal to 2002
-t_army_info_window::create_icons()	5b0c1c92d439	h4-codecs	equal to 2002: one point for all positions, the rectangle from four numbers; before: +5, all calls equal; not found
-t_army_info_window::create_text_windows()	3f1e8b3317d4	h4-codecs	equal to 2002: two asserts, the neutral army first; !map because the budget wants 2 tuples less; before: 2002 has three calls more in front of get_local_player_number (0x1d 0x19 0x9 0xd); not found
-t_army_info_window::open_army_click(t_button *)	5206d53196a4	h4-codecs	the assert of 2002; the listener and the tests are Complete's
-t_army_info_window::open_garrison_click(t_button *)	a505ffc76e61	h4-codecs	the assert of 2002; the listener and the tests are Complete's
-t_army_info_window::open_town_click(t_button *)	7fe04dbf59bf	h4-codecs	the assert of 2002; the listener and the tests are Complete's
-t_army_info_window::show_skills()	2d04b1e2b9b0	names4	Complete: get_const_creature is virtual (12 bytes; a direct call there, get_creature); every other distance is equal; before: Complete: get_const_creature is virtual
-t_army_info_window::show_stats()	3d33dc038aab	h4-codecs	equal to 2002: an unread int, set to a constant; before: +10; not found
-t_army_info_window::t_army_info_window(t_creature_array *, t_skill_mastery, t_window *)	a198c1e12a74	codecs2	Complete: the listener and the owner
+name	hash	note
+run_army_info_window(t_creature_array *, t_adventure_frame *)	1b40dc866294	equal to 2002
+t_army_info_window::army_select(t_creature_info_window *, int)	ebeddc388e16	equal to 2002
+t_army_info_window::close_click(t_button *)	48e0dd101c95	equal to 2002
+t_army_info_window::close_dialog()	2075ced95115	not in 2002, nothing to compare
+t_army_info_window::create_buttons()	996c40240df9	equal to 2002
+t_army_info_window::create_icons()	5b0c1c92d439	equal to 2002: one point for all positions, the rectangle from four numbers; before: +5, all calls equal; not found
+t_army_info_window::create_text_windows()	3f1e8b3317d4	equal to 2002: two asserts, the neutral army first; !map because the budget wants 2 tuples less; before: 2002 has three calls more in front of get_local_player_number (0x1d 0x19 0x9 0xd); not found
+t_army_info_window::open_army_click(t_button *)	5206d53196a4	the assert of 2002; the listener and the tests are Complete's
+t_army_info_window::open_garrison_click(t_button *)	a505ffc76e61	the assert of 2002; the listener and the tests are Complete's
+t_army_info_window::open_town_click(t_button *)	7fe04dbf59bf	the assert of 2002; the listener and the tests are Complete's
+t_army_info_window::show_skills()	2d04b1e2b9b0	Complete: get_const_creature is virtual (12 bytes; a direct call there, get_creature); every other distance is equal; before: Complete: get_const_creature is virtual
+t_army_info_window::show_stats()	3d33dc038aab	equal to 2002: an unread int, set to a constant; before: +10; not found
+t_army_info_window::t_army_info_window(t_creature_array *, t_skill_mastery, t_window *)	a198c1e12a74	Complete: the listener and the owner

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::operator<(const t_key &, const t_key &)	3f3c64193770	h4-inline	read beside 2002, nothing lost
--::t_key::t_key(int, t_direction, int)	d47f8f9bd9f8	h4-inline	read beside 2002, nothing lost
-get_threat_footprint(int, t_direction, int)	a4f39388f272	h4-inline	read beside 2002, nothing lost
-t_threat_footprint::t_threat_footprint(int, t_direction, int)	c4126225ebf0	h4-inline	read beside 2002, nothing lost
+name	hash	note
+-::operator<(const t_key &, const t_key &)	3f3c64193770	equal to 2002
+-::t_key::t_key(int, t_direction, int)	d47f8f9bd9f8	sets the three members; nothing written out
+get_threat_footprint(int, t_direction, int)	a4f39388f272	equal to 2002
+t_threat_footprint::t_threat_footprint(int, t_direction, int)	c4126225ebf0	not explained: 10 bytes more between begin and the point in 2002 and 5 more behind get_difference; the calls agree

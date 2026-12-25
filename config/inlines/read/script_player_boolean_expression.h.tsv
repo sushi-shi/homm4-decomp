@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_player_is_alignment::get_alignment() const	f2cda827db5e	names5	equal to 2002
-t_script_player_is_alignment::t_script_player_is_alignment()	4c23d90893af	names5	equal to 2002
-t_script_player_is_color::get_color() const	8159a9b91e3c	names5	equal to 2002
-t_script_player_is_color::t_script_player_is_color()	e4f987696cb7	names5	equal to 2002
+name	hash	note
+t_script_player_is_alignment::get_alignment() const	f2cda827db5e	equal to 2002
+t_script_player_is_alignment::t_script_player_is_alignment()	4c23d90893af	equal to 2002
+t_script_player_is_color::get_color() const	8159a9b91e3c	equal to 2002
+t_script_player_is_color::t_script_player_is_color()	e4f987696cb7	equal to 2002

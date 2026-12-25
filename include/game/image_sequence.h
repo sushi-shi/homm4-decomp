@@ -6,7 +6,7 @@
 #define IMAGE_SEQUENCE_H
 
 // These stand first. In copy_backward of t_bitmap_layer_24, the compiler evaluates size() before capacity() only if
-// at least 1452 more symbols come before them than with the headers of the game in front (docs/vc6/registers.md).
+// at least 1452 more symbols come before them than with the headers of the game in front (docs/vc6/regalloc.md).
 #include <assert.h>
 #include <list>
 #include <limits>

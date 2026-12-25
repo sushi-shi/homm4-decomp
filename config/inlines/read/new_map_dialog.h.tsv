@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_new_map_dialog::get_adventure_map() const	2c14707bb98d	names5	read beside 2002
-t_new_map_dialog::get_file_header()	ae4da57aa98d	names5	equal to 2002
-t_new_map_dialog::get_file_name()	aeee2b13b238	names5	equal to 2002
-t_new_map_dialog::showing_difficulty()	d578761116b4	names5	equal to 2002
-t_new_map_dialog::showing_map_type()	14e4c004d213	names5	not in 2002 with this signature; read, no helper is written out
-t_new_map_file_info::is_folder() const	c5874de38d74	names5	equal to 2002
-t_new_map_file_info::t_new_map_file_info()	b4f911769096	names5	read beside 2002
+name	hash	note
+t_new_map_dialog::get_adventure_map() const	2c14707bb98d	read beside 2002
+t_new_map_dialog::get_file_header()	ae4da57aa98d	equal to 2002
+t_new_map_dialog::get_file_name()	aeee2b13b238	equal to 2002
+t_new_map_dialog::showing_difficulty()	d578761116b4	equal to 2002
+t_new_map_dialog::showing_map_type()	14e4c004d213	not in 2002 with this signature; read, no helper is written out
+t_new_map_file_info::is_folder() const	c5874de38d74	equal to 2002
+t_new_map_file_info::t_new_map_file_info()	b4f911769096	read beside 2002

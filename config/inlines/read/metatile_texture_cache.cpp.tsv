@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::get_road_texture_info(t_road_type)	5d7affd4062f	h4-townwin	enum_incr put back in the two loops
--::get_road_texture_info_array()	3b5f1bfa0c17	h4-townwin	enum_incr put back in the two loops
--::get_road_texture_ptr(t_road_type, int)	04a3722c5858	h4-townwin	enum_incr put back in the two loops
--::get_road_texture_ptr_array()	629b054d60a2	h4-townwin	enum_incr put back in the two loops
--::get_terrain_texture_info(t_terrain_type, int)	d74350868927	h4-townwin	enum_incr put back in the two loops
--::get_terrain_texture_info_array()	54f6f05ac63d	h4-townwin	enum_incr put back in the two loops
--::get_terrain_texture_ptr(t_terrain_type, int, int)	ad340109d6f8	h4-townwin	enum_incr put back in the two loops
--::get_terrain_texture_ptr_array()	85f5d9143f6c	h4-townwin	enum_incr put back in the two loops
-get_metatile_texture(t_road_type, int)	6c16125c8da8	names4	+2 at the last assert (its comparison takes a register more there) and -1 at the end for the next register; the words of the assert are not known, release has nothing of it; before: enum_incr put back in the two loops
-get_metatile_texture(t_terrain_type, int, int)	d4a47ff854e5	names4	+2 at the last assert (its comparison takes a register more there) and -1 at the end for the next register; the words of the assert are not known, release has nothing of it; before: enum_incr put back in the two loops
-get_metatile_texture_count(t_road_type)	cbc876e1123c	h4-townwin	enum_incr put back in the two loops
-get_metatile_texture_count(t_terrain_type, int)	e1c95eea2819	h4-townwin	enum_incr put back in the two loops
+name	hash	note
+-::get_road_texture_info(t_road_type)	5d7affd4062f	enum_incr put back in the two loops
+-::get_road_texture_info_array()	3b5f1bfa0c17	enum_incr put back in the two loops
+-::get_road_texture_ptr(t_road_type, int)	04a3722c5858	enum_incr put back in the two loops
+-::get_road_texture_ptr_array()	629b054d60a2	enum_incr put back in the two loops
+-::get_terrain_texture_info(t_terrain_type, int)	d74350868927	enum_incr put back in the two loops
+-::get_terrain_texture_info_array()	54f6f05ac63d	enum_incr put back in the two loops
+-::get_terrain_texture_ptr(t_terrain_type, int, int)	ad340109d6f8	enum_incr put back in the two loops
+-::get_terrain_texture_ptr_array()	85f5d9143f6c	enum_incr put back in the two loops
+get_metatile_texture(t_road_type, int)	6c16125c8da8	+2 at the last assert (its comparison takes a register more there) and -1 at the end for the next register; the words of the assert are not known, release has nothing of it; before: enum_incr put back in the two loops
+get_metatile_texture(t_terrain_type, int, int)	d4a47ff854e5	+2 at the last assert (its comparison takes a register more there) and -1 at the end for the next register; the words of the assert are not known, release has nothing of it; before: enum_incr put back in the two loops
+get_metatile_texture_count(t_road_type)	cbc876e1123c	enum_incr put back in the two loops
+get_metatile_texture_count(t_terrain_type, int)	e1c95eea2819	enum_incr put back in the two loops

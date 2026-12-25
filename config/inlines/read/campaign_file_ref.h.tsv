@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_campaign_file_ref::accept(t_campaign_file_ref_accessor &) const	76757872b564	h4-combatwin	read beside 2002, no difference
-t_campaign_file_ref::t_campaign_file_ref()	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_campaign_file_ref_accessor::~t_campaign_file_ref_accessor()	b4f911769096	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_campaign_file_ref::accept(t_campaign_file_ref_accessor &) const	76757872b564	read beside 2002, no difference
+t_campaign_file_ref::t_campaign_file_ref()	b4f911769096	read beside 2002, no difference
+t_campaign_file_ref_accessor::~t_campaign_file_ref_accessor()	b4f911769096	read beside 2002, no difference

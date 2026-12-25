@@ -208,7 +208,7 @@ void t_abstract_stationary_adv_object::draw_subimage_to(int subimage, unsigned l
 	int                          frame;
 	t_adv_object_subimage const& image = m_impl->get_subimage(subimage, time, frame);
 
-	image.draw_to(frame, clip, destination, point, 0xf);
+	image.draw_to(frame, clip, destination, point, k_opaque_alpha);
 }
 
 VA(0x004123b0, 0x80)
@@ -229,9 +229,9 @@ void t_abstract_stationary_adv_object::draw_to(unsigned long time, t_screen_rect
 {
 	t_impl const& impl = *m_impl;
 
-	impl.m_model->get_image().draw_to(impl.compute_frame(time), clip, destination, point, 0xf);
+	impl.m_model->get_image().draw_to(impl.compute_frame(time), clip, destination, point, k_opaque_alpha);
 	if (impl.m_flag.get() != 0)
-		impl.m_flag->draw_to(0, clip, destination, point, 0xf);
+		impl.m_flag->draw_to(0, clip, destination, point, k_opaque_alpha);
 }
 
 VA(0x004124c0, 0x73)

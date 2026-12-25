@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_charm::add_creatures(t_window *, const t_screen_point &, const t_creature_array &, const std::string &)	9d2e3fe37fd5	names5	2002: `if (number > 0) { ... }` around the body, put in
-t_dialog_charm::buy_clicked(t_button *)	e169233908a2	names5	equal to 2002
-t_dialog_charm::close_clicked(t_button *)	313bb20a90ea	names5	equal to 2002
-t_dialog_charm::ok_clicked(t_button *)	0322817e201e	names5	equal to 2002
-t_dialog_charm::set_charm(t_window *, const t_screen_point &, const t_creature_array &, t_skill_mastery, bool)	85c472183b0f	names5	equal to 2002
-t_dialog_charm::set_diplomacy(t_window *, const t_screen_point &, const t_creature_array &, t_skill_mastery, int, bool)	195bcbd46770	names5	equal to 2002
-t_dialog_charm::set_primary_text(t_window *, const t_screen_point &, const t_creature_array &, const t_creature_array &)	aae9f6489e76	names5	equal to 2002
-t_dialog_charm::t_dialog_charm(const t_creature_array &, const t_creature_array &, t_skill_mastery, t_skill_mastery, int, t_window *)	4a821a6724d7	names5	equal to 2002
+name	hash	note
+t_dialog_charm::add_creatures(t_window *, const t_screen_point &, const t_creature_array &, const std::string &)	9d2e3fe37fd5	2002: `if (number > 0) { ... }` around the body, put in
+t_dialog_charm::buy_clicked(t_button *)	e169233908a2	equal to 2002
+t_dialog_charm::close_clicked(t_button *)	313bb20a90ea	equal to 2002
+t_dialog_charm::ok_clicked(t_button *)	0322817e201e	equal to 2002
+t_dialog_charm::set_charm(t_window *, const t_screen_point &, const t_creature_array &, t_skill_mastery, bool)	85c472183b0f	equal to 2002
+t_dialog_charm::set_diplomacy(t_window *, const t_screen_point &, const t_creature_array &, t_skill_mastery, int, bool)	195bcbd46770	equal to 2002
+t_dialog_charm::set_primary_text(t_window *, const t_screen_point &, const t_creature_array &, const t_creature_array &)	aae9f6489e76	equal to 2002
+t_dialog_charm::t_dialog_charm(const t_creature_array &, const t_creature_array &, t_skill_mastery, t_skill_mastery, int, t_window *)	4a821a6724d7	equal to 2002

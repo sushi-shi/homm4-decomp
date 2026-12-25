@@ -22,8 +22,10 @@ t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefiel
 {
 	m_model = cache.get();
 	m_model_name = cache.get_name();
+	assert(m_model->get_segments().size() == 1);
 	m_segment = m_model->get_segments().front();
 	m_frame = 0;
+	assert(m_segment != 0);
 	if (m_segment->get_frame_count() > 1)
 	{
 		set_delay(m_segment->get_ticks_per_frame());
@@ -245,7 +247,7 @@ int t_stationary_combat_object::get_depth() const
 	int depth = t_abstract_combat_object::get_depth();
 
 	if (get_obstacle_type() == k_obstacle_castle_gate && is_underlay())
-		depth += 20000;
+		depth += k_underlay_depth;
 	return depth;
 }
 
@@ -315,4 +317,14 @@ void t_stationary_combat_object::place_during_read(t_battlefield& battlefield)
 		m_compound_object->place_segment(battlefield, this);
 	else
 		battlefield.place_object(this, get_position());
+}
+
+// Folded with other empty functions.
+//
+// Evidence: the function stands in the debug map of 2002, last in the file, and in the table of the Mac program. Its three calls
+// there are a comparison of a counted pointer with 0, an assertion and the check of the stack. That it is m_segment is our reading:
+// m_compound_object is 0 for an object that stands alone.
+void t_stationary_combat_object::on_placed()
+{
+	assert(m_segment != 0);
 }

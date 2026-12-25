@@ -9,11 +9,10 @@
 #include "creature_select_window.h"
 #include "external_string.h"
 #include "hero.h"
-#include "hero_keyword_replacer.h"
 #include "interface_help.h"
 #include "key_event.h"
-#include "keyword_replacer.h"
 #include "owned_adv_object.h"
+#include "replace_keywords.h"
 #include "skill.h"
 #include "skill_button.h"
 #include "skill_icon.h"
@@ -39,7 +38,7 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 {
 	t_screen_rect                rect;
 	t_screen_point               origin(0, 0);
-	t_screen_point               position;
+	t_screen_point               position(0, 0);
 	t_cached_ptr<t_bitmap_group> frames;
 	t_bitmap_layer const*        layer;
 	t_window*                    background;

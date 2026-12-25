@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-show_bonus(t_hero *, int, t_basic_dialog *)	bc49d1e6c527	h4-combatwin	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
-t_mana_source::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	5cd2f4a4c129	names4	-2 and -2 are the parameter of ok_dialog that came with Complete; every other distance is equal
-t_mana_source::benefits(t_army *) const	2fc449ec5b2a	h4-combatwin	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
-t_mana_source::get_balloon_help() const	658db2202e27	h4-combatwin	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
-t_mana_source::get_charge_rate() const	18177fc316f9	h4-combatwin	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
-t_mana_source::replace_text(const std::string &) const	b9216e42dafe	h4-combatwin	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
-t_mana_source::right_click(const t_mouse_event &, t_adventure_frame *)	61749ee8db6f	h4-combatwin	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
-t_mana_source::t_mana_source(const std::string &)	b4f911769096	h4-combatwin	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
+name	hash	note
+show_bonus(t_hero *, int, t_basic_dialog *)	bc49d1e6c527	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
+t_mana_source::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	5cd2f4a4c129	-2 and -2 are the parameter of ok_dialog that came with Complete; every other distance is equal
+t_mana_source::benefits(t_army *) const	2fc449ec5b2a	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
+t_mana_source::get_balloon_help() const	658db2202e27	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
+t_mana_source::get_charge_rate() const	18177fc316f9	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
+t_mana_source::replace_text(const std::string &) const	b9216e42dafe	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
+t_mana_source::right_click(const t_mouse_event &, t_adventure_frame *)	61749ee8db6f	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog
+t_mana_source::t_mana_source(const std::string &)	b4f911769096	replace_text proposed for the format_string of the charge: wrong, 2002 calls format_string and get_charge_rate there; what differs is Complete's fourth parameter of ok_dialog

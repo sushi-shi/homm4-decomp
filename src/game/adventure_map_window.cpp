@@ -17,13 +17,13 @@
 #include "external_string.h"
 #include "footprint.h"
 #include "format_string.h"
+#include "main_window.h"
 #include "options.h"
 #include "override_input_handler.h"
 #include "owned_ptr.h"
 #include "paint_surface.h"
 #include "simple_dialog.h"
 #include "terrain.h"
-#include "windows_game.h"
 
 #include "va.h"
 

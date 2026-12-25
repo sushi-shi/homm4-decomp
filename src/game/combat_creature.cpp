@@ -1741,6 +1741,11 @@ int t_combat_creature::get_morale_without_spells() const
 	return morale;
 }
 
+// Retail bug: Sorrow is asked first, while get_luck asks for Fortune first. A Crusader, or a hero
+// with the Harmonic Chainmail, has Mirth all the time and Sorrow cannot take it away, but then
+// both are active and the morale is the least one. The text of the class says "always has maximum
+// morale". Another Mirth does not help, it is already there. The Bard, with Fortune all the time,
+// does keep it under Misfortune.
 VA(0x005f0020, 0xf5)
 int t_combat_creature::get_morale() const
 {
@@ -1936,6 +1941,9 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 	case k_spell_misfortune:
 		clear_spell(k_spell_fortune, message);
 		break;
+	// Retail bug: Despair ends Mirth, but Mirth does not end Despair, it only covers it. Until
+	// Mirth is gone nobody sees it, but another Cloud of Despair finds the old one and does
+	// nothing.
 	case k_spell_morale:
 	case k_spell_spiritual_fervor:
 		clear_spell(k_spell_sorrow, message);

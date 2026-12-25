@@ -2515,6 +2515,8 @@ bool t_battlefield::begin_ranged_attack(t_combat_target const& target)
 	return false;
 }
 
+// Retail bug: nobody asks here whether the creature is awake, as end_melee_attack does. A shooter
+// who is stunned by the answer to its first shot still shoots a second time.
 VA(0x00569b10, 0x36c)
 void t_battlefield::end_ranged_attack(int attacks)
 {
@@ -4586,6 +4588,9 @@ void t_battlefield::end_combat()
 	leaders[0] = &m_armies[0]->get_leader();
 	leaders[1] = &m_armies[1]->get_leader();
 	stop_music();
+	// Retail bug: the wands of those who have left by Town Gate, in m_removed_creatures, are not
+	// filled. A wand that was used before begins the next combat with what was left. The artifacts
+	// and the losses below are done for both lists.
 	reset_wands(m_creatures);
 
 	t_artifact_list artifacts;
@@ -6191,6 +6196,10 @@ static bool write_vertex_map(std::streambuf& stream, t_isometric_vertex_map<t_ba
 	return true;
 }
 
+// Retail bug: m_used_town_gate and m_removed_creatures are not saved. If a combat is saved while
+// the summoned creatures of a side that has left by Town Gate still fight, then after loading that
+// side is simply beaten when they die: the heroes who had escaped become prisoners, their
+// artifacts go to the winner, and the creatures keep the numbers from before the combat.
 VA(0x00578f20, 0x74a)
 bool t_battlefield::write(std::streambuf& stream) const
 {

@@ -9,13 +9,9 @@ those of the day; the command beside a number gives the present one.
 
 | Rule | How much is open | See |
 | --- | --- | --- |
-| A bare number gets the name of its quantity | 651 in 158 files; 1,879 are right as numbers | `homm4 debt --sites "bare number"` |
 | Every name of ours says what speaks for it | 10,848 of 22,056 names are ours, 956 of them functions. They are listed, without a proof for each | `homm4 name-review` |
 | A proven name is used everywhere | 22 in 8 files | `homm4 debt --sites "proven name"` |
 | No scores in comments | 20 in 13 files, all in a paragraph of evidence | `homm4 debt --sites "score in a comment"` |
-| No names without a meaning | 12 locals (`unused`, `temp`), 13 declarations with such a parameter | |
-| `ELEMENTS_OF` for the length of an array | 16 by hand in 9 files, 244 with the macro | |
-| Long conditions and deep nesting are read once | 59 conditions, 30 nestings | |
 | Pairs of enums with equal words have a decision | 20 pairs, such as `t_town_gate_status` and `t_escape_status` | |
 | A function that is only ever expanded says so, or a table does | 140 of 2,354 are in neither | |
 | `SIZE(type, bytes)` for a class whose size the executable proves | none of 1,765 classes yet, in work; Heroes III has 341 | |
@@ -35,6 +31,9 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 | An argument that nearly every call repeats is a default | 43 parameters of 36 functions; 3,280 calls became shorter | [default-arguments.md](default-arguments.md) |
 | `bool` by the decorated name, `true` and `false` for it | nothing open | [boolean-types.md](boolean-types.md) |
 | No number where the type is an enum | nothing open | [enums-constants.md](enums-constants.md) |
+| A bare number gets the name of its quantity | nothing open; 2,469 are right as numbers, by a rule or with a reason | [enums-constants.md](enums-constants.md) |
+| No names without a meaning, `ELEMENTS_OF` for the length of an array | nothing open | |
+| Long conditions, deep nesting and limits are read once | 116 places. None changed its form, because the debug build or the code speaks for it | |
 | No C casts, and a reason for each unusual one | nothing open | [casts.md](casts.md) |
 | `goto`, comma, assignment in a condition: only with a reason | nothing open | [control-flow.md](control-flow.md) |
 | Members are named by what reads them | 145 are kept with a reason, because nothing reads them | [members.md](members.md) |
@@ -47,6 +46,7 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 | Libraries come with their own headers, and changes are patches | Bink, Miles, zlib; DirectX 8.0 from its SDK | [vendor](../../vendor/README.md) |
 | A project for Visual C++ 6 | `src/heroes4.dsw`. Its flags agree with ours; it has not been opened in the IDE yet | `homm4 projects` |
 | One page for players on errors and cut features | read in code and tables, hardly tried in the running game | [dead-code.md](../research/dead-code.md) |
+| One page on what comes from Heroes II | 22 functions, 8 KB of common code | [ancestry.md](../research/ancestry.md) |
 | One page on fixed limits | sizes of lists, and what a saved game cuts | [engine-limits.md](../engine-limits.md) |
 
 ## Does not apply

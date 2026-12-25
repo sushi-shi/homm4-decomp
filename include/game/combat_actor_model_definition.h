@@ -33,12 +33,20 @@ public:
 		k_max_height = 255
 	};
 
+	// Files of old versions have no lengths.
+	enum
+	{
+		k_default_prewalk_length = 16,
+		k_default_walk_length = 64,
+		k_default_postwalk_length = 16
+	};
+
 	t_combat_actor_model_definition()
 		: m_height(k_min_height)
 	{
-		set_prewalk_length(16);
-		set_walk_length(64);
-		set_postwalk_length(16);
+		set_prewalk_length(k_default_prewalk_length);
+		set_walk_length(k_default_walk_length);
+		set_postwalk_length(k_default_postwalk_length);
 		memset(m_key_frames, 0, sizeof(m_key_frames));
 	}
 

@@ -24,12 +24,20 @@ struct t_adv_actor_model_definition_traits
 class t_adv_actor_model_definition : public t_actor_model_definition<t_adv_actor_model_definition_traits>
 {
 public:
+	// Files of old versions have no lengths.
+	enum
+	{
+		k_default_prewalk_length = 16,
+		k_default_walk_length = 32,
+		k_default_postwalk_length = 16
+	};
+
 	t_adv_actor_model_definition()
 		: m_flag_offset(0, 0)
 	{
-		set_prewalk_length(16);
-		set_walk_length(32);
-		set_postwalk_length(16);
+		set_prewalk_length(k_default_prewalk_length);
+		set_walk_length(k_default_walk_length);
+		set_postwalk_length(k_default_postwalk_length);
 	}
 
 	t_screen_point const& get_flag_offset() const

@@ -307,6 +307,8 @@ bool t_adventure_object::get_trigger_cell(t_adv_map_point& result) const
 	return false;
 }
 
+// Evidence: with get_direction_offset(direction) in place of the table, as in 2002, the function is exact in the Chinese
+// edition too. The table came later.
 VA(0x004f9be0, 0x2b6)
 bool t_adventure_object::scan_adjacent_spaces(t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> handler,
                                               t_adv_map_point& result) const
@@ -547,8 +549,6 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 	t_map_rect_2d   rect = get_visibility_rect(center, scouting_range, m_map->get_size());
 
 	t_map_rect_2d const& extent = overlay.get_extent();
-	int                  start;
-	int                  end;
 
 	if (intersect(rect, extent))
 	{
@@ -558,10 +558,13 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 
 		for (point.row = rect.top_left.row; point.row < rect.bottom_right.row; point.row++)
 		{
-			start = m_map->get_row_start(point.row);
+			int start = m_map->get_row_start(point.row);
+
 			if (start < rect.top_left.column)
 				start = rect.top_left.column;
-			end = m_map->get_row_end(point.row);
+
+			int end = m_map->get_row_end(point.row);
+
 			if (end > rect.bottom_right.column)
 				end = rect.bottom_right.column;
 			for (point.column = start; point.column < end; point.column++)
@@ -609,10 +612,13 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 
 		for (point.row = rect.top_left.row; point.row < rect.bottom_right.row; point.row++)
 		{
-			start = m_map->get_row_start(point.row);
+			int start = m_map->get_row_start(point.row);
+
 			if (start < rect.top_left.column)
 				start = rect.top_left.column;
-			end = m_map->get_row_end(point.row);
+
+			int end = m_map->get_row_end(point.row);
+
 			if (end > rect.bottom_right.column)
 				end = rect.bottom_right.column;
 			for (point.column = start; point.column < end; point.column++)

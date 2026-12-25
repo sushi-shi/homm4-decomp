@@ -14,15 +14,30 @@ use crate::{Error, Key, Label, Name, Sort, View, Why};
 pub struct Place {
     /// The version of the part around it, or the last one that a [`Versioned`] part around it had in front.
     pub version: u16,
+    /// The map, for the parts that say something about each cell.
+    pub frame: Frame,
     /// How many choices it lies in; a script can nest without an end.
     depth: u8,
+}
+
+/// What the header says about the map and other parts need.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Frame {
+    /// The version of the saved game.
+    pub version: u16,
+    /// Rows and columns.
+    pub size: u16,
+    /// The surface, or the surface and the ground below.
+    pub levels: u8,
+    /// How many maps of the campaign the player has finished.
+    pub finished: u16,
 }
 
 impl Place {
     /// The place of a part that lies in no other.
     #[must_use]
-    pub const fn top(version: u16) -> Self {
-        Self { version, depth: 0 }
+    pub const fn top(frame: Frame) -> Self {
+        Self { version: frame.version, frame, depth: 0 }
     }
 
     /// The place of a part with a version of its own.
@@ -295,6 +310,13 @@ impl<'a, N, T: Debug + 'a> Debug for Listed<'a, N, T> {
     }
 }
 
+/// The number of items of a list.
+fn count<N: Number>(reader: &mut Reader<'_>, place: Place) -> Result<usize, Error> {
+    let at = reader.at();
+    let found = N::read(reader, place)?.wide();
+    Ok(found.try_into().map_err(|_| Why::Value { at, what: "a number of items", found })?)
+}
+
 fn show_items<'a, T: Part<'a>>(items: &List<'a, T, Error, Place>, view: &mut dyn View) {
     for (number, item) in items.iter().enumerate() {
         let label = item.label();
@@ -305,9 +327,7 @@ fn show_items<'a, T: Part<'a>>(items: &List<'a, T, Error, Place>, view: &mut dyn
 
 impl<'a, N: Number, T: Part<'a>> Part<'a> for Listed<'a, N, T> {
     fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
-        let at = reader.at();
-        let found = N::read(reader, place)?.wide();
-        let count = found.try_into().map_err(|_| Why::Value { at, what: "a number of items", found })?;
+        let count = count::<N>(reader, place)?;
         Ok(Self { items: List::read(reader, count, place, T::read)?, width: PhantomData })
     }
 
@@ -376,6 +396,8 @@ impl<'a, K: Key + 'a, T: Part<'a>> Part<'a> for Each<'a, K, T> {
 }
 
 /// A set of things that `K` names: one bit for each, the lowest bit of the first byte for the first one.
+///
+/// The game writes no other bits. It reads those behind the last one and forgets them.
 #[derive(Clone, Copy)]
 pub struct Set<'a, K> {
     bytes: &'a [u8],
@@ -433,12 +455,49 @@ impl<'a, T: Part<'a>> Part<'a> for Optional<T> {
     }
 }
 
+/// The same with a number of four bytes, 0 or 1. In the first games it was the size of the thing.
+#[derive(Clone, Copy, Debug)]
+pub struct Stored<T>(pub Option<T>);
+
+impl<'a, T: Part<'a>> Part<'a> for Stored<T> {
+    fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
+        let at = reader.at();
+        match reader.u32()? {
+            0 => Ok(Self(None)),
+            1 => Ok(Self(Some(T::read(reader, place)?))),
+            found => Err(Why::Value { at, what: "whether there is something", found: found.into() }.into()),
+        }
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u32(self.0.is_some().into())?;
+        self.0.as_ref().map_or(Ok(()), |part| part.write(writer))
+    }
+
+    fn show(&self, view: &mut dyn View) {
+        match &self.0 {
+            Some(part) => part.show(view),
+            None => view.value(Sort::Set, &"none"),
+        }
+    }
+}
+
 /// A part whose layout has changed over the time; the first layout has the version 0.
 pub trait Known {
     /// What it is, for errors.
     const WHAT: &'static str;
     /// The last version, the one that the game writes.
     const LAST: u16;
+}
+
+/// A version that the game knows.
+pub(crate) fn version<T: Known>(reader: &mut Reader<'_>) -> Result<u16, Error> {
+    let at = reader.at();
+    let version = reader.u16()?;
+    if version > T::LAST {
+        return Err(Why::Version { at, what: T::WHAT, found: version.into() }.into());
+    }
+    Ok(version)
 }
 
 /// A part with its version in two bytes in front.
@@ -452,11 +511,7 @@ pub struct Versioned<T> {
 
 impl<'a, T: Part<'a> + Known> Part<'a> for Versioned<T> {
     fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
-        let at = reader.at();
-        let version = reader.u16()?;
-        if version > T::LAST {
-            return Err(Why::Version { at, what: T::WHAT, found: version.into() }.into());
-        }
+        let version = version::<T>(reader)?;
         Ok(Self { version, part: T::read(reader, place.at_version(version))? })
     }
 
@@ -477,6 +532,87 @@ impl<'a, T: Part<'a> + Known> Part<'a> for Versioned<T> {
     }
 }
 
+/// A part that is read as if it had the version `V` in front, where the files have none.
+#[derive(Clone, Copy, Debug)]
+pub struct Of<const V: u16, T>(pub T);
+
+impl<'a, const V: u16, T: Part<'a>> Part<'a> for Of<V, T> {
+    fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
+        T::read(reader, place.at_version(V)).map(Self)
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.0.write(writer)
+    }
+
+    fn show(&self, view: &mut dyn View) {
+        self.0.show(view);
+    }
+
+    fn label(&self) -> Option<Label<'a>> {
+        self.0.label()
+    }
+}
+
+/// A part whose version is that of the part around it less `BY`.
+#[derive(Clone, Copy, Debug)]
+pub struct Less<const BY: u16, T>(pub T);
+
+impl<'a, const BY: u16, T: Part<'a>> Part<'a> for Less<BY, T> {
+    fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
+        T::read(reader, place.at_version(place.version.saturating_sub(BY))).map(Self)
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.0.write(writer)
+    }
+
+    fn show(&self, view: &mut dyn View) {
+        self.0.show(view);
+    }
+}
+
+/// A list with one version for all items, and that only if there are any.
+///
+/// ```text
+/// number of items (N)  version(2) if the number is not 0  items
+/// ```
+#[derive(Clone, Copy)]
+pub struct SameVersion<'a, N, T> {
+    /// The version, or the last one for an empty list.
+    pub version: u16,
+    /// The items.
+    pub items: List<'a, T, Error, Place>,
+    width: PhantomData<N>,
+}
+
+impl<'a, N, T: Debug + 'a> Debug for SameVersion<'a, N, T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.items.fmt(f)
+    }
+}
+
+impl<'a, N: Number, T: Part<'a> + Known> Part<'a> for SameVersion<'a, N, T> {
+    fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
+        let count = count::<N>(reader, place)?;
+        let version = if count == 0 { T::LAST } else { version::<T>(reader)? };
+        let items = List::read(reader, count, place.at_version(version), T::read)?;
+        Ok(Self { version, items, width: PhantomData })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        write_wide::<N>(writer, self.items.len().try_into().map_err(|_| Full)?)?;
+        if !self.items.is_empty() {
+            writer.u16(self.version)?;
+        }
+        self.items.iter().try_for_each(|item| item.write(writer))
+    }
+
+    fn show(&self, view: &mut dyn View) {
+        show_items(&self.items, view);
+    }
+}
+
 /// Makes a record from the list of its fields, in the order of the file.
 ///
 /// ```text
@@ -493,7 +629,7 @@ impl<'a, T: Part<'a> + Known> Part<'a> for Versioned<T> {
 /// A record with borrowed parts is a `struct Name<'a>`. `[name]` behind the word `struct` and the name of the record gives
 /// the field that is its label in a list. The names of the fields are the names in the output.
 macro_rules! record {
-    ($(#[$doc:meta])* pub struct $name:ident $([$label:ident])? $(: $what:literal, $last:literal)? {
+    ($(#[$doc:meta])* pub struct $name:ident $([$label:ident])? $(: $what:literal, $last:tt)? {
         $($(#[$about:meta])* $field:ident: $type:ty $([$($range:tt)*])?,)*
     }) => {
         $(#[$doc])*
@@ -512,7 +648,7 @@ macro_rules! record {
         })?
     };
 
-    ($(#[$doc:meta])* pub struct $name:ident<$life:lifetime> $([$label:ident])? $(: $what:literal, $last:literal)? {
+    ($(#[$doc:meta])* pub struct $name:ident<$life:lifetime> $([$label:ident])? $(: $what:literal, $last:tt)? {
         $($(#[$about:meta])* $field:ident: $type:ty $([$($range:tt)*])?,)*
     }) => {
         $(#[$doc])*

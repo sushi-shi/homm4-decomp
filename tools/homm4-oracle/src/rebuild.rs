@@ -8,9 +8,10 @@ use homm4_read::{Full, Reader, Writer};
 use homm4_resource::{
     AdvActor, Battlefield, Castle, CombatActor, HighScores, ObstacleTable, Sound, StringTable, Table,
 };
+use homm4_save::SavedGame;
 
 use crate::archive::Failure;
-use crate::{campaign, repack};
+use crate::{campaign, repack, saved};
 
 /// Reads one file of a kind, writes it from what was read, and says how many bytes came back, or nothing if there is no
 /// writer. A failure if they are not the same.
@@ -50,6 +51,11 @@ pub fn rebuild(kind: &str, bytes: &[u8]) -> Option<Result<usize, Failure>> {
         "layers" => both(Layers::read(reader), |layers| layers.write(writer)),
         "map" => both(Map::read(reader), |map| map.write(writer)),
         "palette" => both(Palette::read(reader), |palette| palette.write(writer)),
+        "saved_game" => {
+            let game = SavedGame::read(reader);
+            let packages = game.as_ref().map_or(Ok(()), saved::packages);
+            both(game, |game| game.write(writer)).and(packages)
+        }
         "sound" => both(Sound::read(reader), |sound| sound.write(writer)),
         "strings" => both(StringTable::read(reader), |table| table.write(writer)),
         "table" => both(Table::read(reader), |table| table.write(writer)),

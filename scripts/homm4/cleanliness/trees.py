@@ -110,7 +110,8 @@ class Trees:
             types = [declaration.get_template_argument_type(at) for at in range(max(count, 0))]
             if types and all(type_.kind != T.INVALID for type_ in types):       # `get<int>` and `get<char>` are two functions
                 spelled = ",".join(type_.get_canonical().spelling for type_ in types)
-                parts[0] += f"<{re.sub(r'\\blong\\b(?! long)', 'int', spelled).replace('::', '.')}>"
+                spelled = re.sub(r"\blong\b(?! long)", "int", spelled).replace("::", ".")
+                parts[0] += "{" + spelled + "}"
             self.names[key] = "::".join(reversed(parts))
         return self.names[key]
 
@@ -225,6 +226,8 @@ class Trees:
             if not children:
                 return ["callp", cursor.spelling, line]
             first = scan.strip(children[0])
+            if len(children) == 1 and first.kind not in (K.MEMBER_REF_EXPR, K.DECL_REF_EXPR, K.OVERLOADED_DECL_REF):
+                return self.expression(first)                           # a copy
             arguments = map(self.expression, children[1:])
             if first.kind == K.MEMBER_REF_EXPR:
                 return ["call", first.spelling, line, self.object(next(iter(self.children(first)), None), line), *arguments]

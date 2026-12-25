@@ -101,9 +101,7 @@ static bool find_panic_destination(t_battlefield& battlefield, t_combat_path_fin
 		}
 	}
 
-	int count = points.size();
-
-	if (count == 0)
+	if (points.empty())
 		return false;
 	int index = battlefield.get_random()(points.size(), creature.get_creature_id(), attacker.get_creature_id(),
 	                                     k_combat_random_panic);

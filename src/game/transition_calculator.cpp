@@ -79,8 +79,16 @@ t_terrain_type const k_evaluation_order[k_terrain_count] = {
 	k_terrain_special_chaos,  k_terrain_special_nature, k_terrain_special_combat
 };
 
-// The variants of the masks in a set begin with these numbers.
+// The sets of masks stand in four groups, in the order of the names in transitions.cpp. The sets of
+// a group differ only in the shape of the edge.
 int const k_mask_sets_per_group = 5;
+int const k_first_water_to_land_set = 0;
+int const k_first_land_to_water_set = k_mask_sets_per_group;
+int const k_first_road_set = 2 * k_mask_sets_per_group;
+int const k_first_land_set = 3 * k_mask_sets_per_group;
+
+int const k_half_tile_width = k_adventure_tile_width / 2;
+int const k_half_tile_height = k_adventure_tile_height / 2;
 
 int const k_tile_code_count = 256; // the other codes stand for corners
 int const k_corner_count = 4;
@@ -170,17 +178,17 @@ inline int select_water_to_land_set()
 
 inline int select_land_to_water_set()
 {
-	return rand() % k_mask_sets_per_group + k_mask_sets_per_group;
+	return rand() % k_mask_sets_per_group + k_first_land_to_water_set;
 }
 
 inline int select_land_set()
 {
-	return rand() % k_mask_sets_per_group + 3 * k_mask_sets_per_group;
+	return rand() % k_mask_sets_per_group + k_first_land_set;
 }
 
 inline int select_road_set()
 {
-	return rand() % k_mask_sets_per_group + 2 * k_mask_sets_per_group;
+	return rand() % k_mask_sets_per_group + k_first_road_set;
 }
 
 // The set of masks for a transition into a tile of the first kind from one of the second kind.
@@ -226,14 +234,14 @@ int choose_set(t_tile_visibility center, t_tile_visibility neighbor)
 	return select_water_to_land_set();
 }
 
-// Moves a point outside of the map to the next cell of the map.
+// Moves a point outside of the map to the nearest cell of the map.
 VA(0x008c19f0, 0x112)
 void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& point)
 {
 	int sum = point.row + point.column;
 	int difference = point.column - point.row;
-	int top = (size * 32 - view_size.y) / 2;
-	int first = top / 16 - 1;
+	int top = (size * k_adventure_tile_height - view_size.y) / 2;
+	int first = top / k_half_tile_height - 1;
 
 	if (sum < first)
 	{
@@ -244,7 +252,7 @@ void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& poi
 	}
 	else
 	{
-		int last = (view_size.y + top + 15) / 16 - 1;
+		int last = (view_size.y + top + k_half_tile_height - 1) / k_half_tile_height - 1;
 
 		if (sum > last)
 		{
@@ -257,7 +265,7 @@ void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& poi
 
 	int left = -(view_size.x / 2);
 
-	first = (left - 31) / 32;
+	first = (left - (k_half_tile_width - 1)) / k_half_tile_width;
 	if (difference < first)
 	{
 		int distance = (first - difference + 1) / 2;
@@ -267,7 +275,7 @@ void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& poi
 	}
 	else
 	{
-		int last = (view_size.x + left + 31) / 32;
+		int last = (view_size.x + left + k_half_tile_width - 1) / k_half_tile_width;
 
 		if (difference > last)
 		{
@@ -519,16 +527,16 @@ inline int get_diagonal_priority(t_tile_visibility visibility)
 	return k_tile_visibility_count - visibility - 1;
 }
 
-// The sets of masks in a group differ only in the shape of the edge.
+// The first set of the group that a set belongs to.
 inline int mask_group(int mask_set)
 {
-	if (mask_set >= 0 && mask_set < k_mask_sets_per_group)
-		return 0;
-	if (mask_set >= k_mask_sets_per_group && mask_set < 2 * k_mask_sets_per_group)
-		return k_mask_sets_per_group;
-	if (mask_set >= 2 * k_mask_sets_per_group && mask_set < 3 * k_mask_sets_per_group)
-		return 2 * k_mask_sets_per_group;
-	return 3 * k_mask_sets_per_group;
+	if (mask_set >= k_first_water_to_land_set && mask_set < k_first_land_to_water_set)
+		return k_first_water_to_land_set;
+	if (mask_set >= k_first_land_to_water_set && mask_set < k_first_road_set)
+		return k_first_land_to_water_set;
+	if (mask_set >= k_first_road_set && mask_set < k_first_land_set)
+		return k_first_road_set;
+	return k_first_land_set;
 }
 
 inline bool same_group(int left, int right)

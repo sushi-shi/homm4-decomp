@@ -69,7 +69,7 @@ VA(0x008c7c40, 0x5a0)
 void t_treasure_chest_window::create_buttons(t_screen_point origin)
 {
 	t_cached_ptr<t_bitmap_group> frames = k_skill_frames.get();
-	t_screen_point               icon_point;
+	t_screen_point               icon_point; // Dead in retail (never read)
 	t_screen_rect                rect;
 	t_help_block const&          help = get_help_block("material_display");
 	t_help_block const&          shared_help = get_help_block("shared");

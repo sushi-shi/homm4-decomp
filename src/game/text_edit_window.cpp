@@ -31,7 +31,7 @@ namespace
 	}; // SIZE(t_caret_window, 0xe8)
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_caret_window::set_color(t_pixel_24 color)
 {
 	m_color = color;
@@ -99,6 +99,8 @@ void t_text_edit_window::delete_char()
 	set_text(text);
 }
 
+// Retail bug: the keys 4 and 6 of the number pad move the caret, and Windows sends their digit
+// after that. So "14" typed there becomes "41".
 VA(0x00885060, 0x1cf)
 bool t_text_edit_window::key_down(t_key_event event)
 {
@@ -144,6 +146,8 @@ bool t_text_edit_window::key_down(t_key_event event)
 	}
 }
 
+// Retail bug: a char has a sign, so the letters above 127, those with accents and umlauts, are less
+// than a space and cannot be typed.
 VA(0x00885230, 0x254)
 bool t_text_edit_window::key_press(char character)
 {

@@ -967,3 +967,90 @@ src/game/teleport_spell.cpp	10	0	-
 include/game/terrain.h	1	0	-
 src/game/terrain.cpp	14	0	-
 include/game/terrain_type.h	1	0	-
+include/game/text_edit_window.h	3	0	-
+src/game/text_edit_window.cpp	16	0	-
+include/game/text_window.h	12	0	-
+src/game/text_window.cpp	19	0	-
+include/game/thieves_guild_window.h	0	0	-
+src/game/thieves_guild_window.cpp	12	0	-
+include/game/thread.h	0	0	-
+src/game/thread.cpp	9	0	-
+include/game/threat_footprint.h	1	0	-
+src/game/threat_footprint.cpp	4	0	the constructor: 2002 has 15 bytes more between its calls; not known
+include/game/tile_size.h	0	0	-
+include/game/tile_visibility_data.h	4	0	-
+include/game/timed_callback.h	0	0	-
+src/game/timed_callback.cpp	4	0	-
+include/game/timed_event.h	6	0	-
+src/game/timed_event.cpp	5	0	-
+include/game/timed_window.h	4	0	-
+src/game/timed_window.cpp	4	0	-
+include/game/toggle_button.h	1	0	-
+src/game/toggle_button.cpp	8	0	-
+include/game/town_building.h	0	0	-
+include/game/town_drawing.h	0	0	-
+src/game/town_drawing.cpp	4	0	-
+include/game/town_image_level.h	0	0	-
+include/game/town_list.h	0	0	-
+include/game/town_list_bitmaps.h	0	0	-
+include/game/town_list_window.h	2	0	-
+src/game/town_list_window.cpp	19	0	update(): 2002 has 30 bytes more between its calls; not known
+include/game/town_properties.h	0	0	-
+src/game/town_properties.cpp	3	0	-
+include/game/town_school_skills.h	0	0	-
+src/game/town_school_skills.cpp	1	0	-
+include/game/town_type.h	0	0	-
+src/game/town_type.cpp	1	0	-
+include/game/town_type_set.h	2	0	-
+src/game/town_type_set.cpp	2	0	-
+include/game/transition_calculator.h	12	0	-
+src/game/transition_calculator.cpp	70	5	clamp_to_map(): 2002 has five int locals more; which ones is not to be seen
+include/game/transition_coordinates.h	0	0	-
+src/game/transition_coordinates.cpp	5	0	-
+include/game/transition_mask.h	7	0	set_name(): the name is ours
+src/game/transition_mask.cpp	12	0	create(), which nothing calls: 2002 has another frame
+include/game/transitions.h	0	0	-
+src/game/transitions.cpp	3	0	-
+include/game/translation_animation.h	0	0	-
+src/game/translation_animation.cpp	2	0	-
+include/game/treasure_chest_window.h	0	0	-
+src/game/treasure_chest_window.cpp	6	0	-
+include/game/triggerable_event.h	3	0	-
+src/game/triggerable_event.cpp	4	0	-
+include/game/turn_duration_timer.h	2	0	-
+src/game/turn_duration_timer.cpp	6	0	on_idle(): what 2002 has between its calls is not known
+include/game/two_way_facing.h	0	0	-
+include/game/uncopyable.h	1	0	-
+include/game/underlay_adv_object_image.h	14	0	-
+src/game/underlay_adv_object_image.cpp	19	0	-
+src/game/unit_35cec0.cpp	0	0	-
+src/game/unit_392110.cpp	0	0	-
+src/game/unit_4d3e30.cpp	0	0	-
+src/game/unit_4d3e50.cpp	0	0	-
+include/game/university_diploma.h	0	0	-
+include/game/va.h	0	0	-
+include/game/viewed_list.h	7	0	-
+include/game/visibility_point.h	3	0	-
+include/game/war_institute.h	0	0	-
+src/game/war_institute.cpp	15	0	-
+include/game/wave_stream.h	0	0	-
+src/game/wave_stream.cpp	2	0	-
+include/game/weekly_generator.h	2	0	-
+src/game/weekly_generator.cpp	20	0	-
+include/game/window.h	23	0	-
+include/game/window_background.h	4	0	-
+src/game/window_background.cpp	8	0	-
+include/game/window_clip_list.h	5	0	-
+src/game/window_clip_list.cpp	20	0	-
+include/game/window_paint_surface.h	0	0	-
+src/game/window_paint_surface.cpp	5	0	-
+include/game/window_rect.h	1	0	-
+include/game/windows_rect.h	2	0	-
+include/game/town.h	13	0	-
+src/game/town.cpp	150	1	read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
+include/game/tile_color_map.h	1	0	nothing sets m_max_color, and nothing makes such a map; the names are ours
+include/game/tile_color_table.h	0	0	-
+src/game/tile_color_table.cpp	3	0	-
+src/game/unit_3c87d0.cpp	0	0	-
+src/game/unit_4c9ac0.cpp	0	0	-
+include/game/vector_set.h	15	0	-

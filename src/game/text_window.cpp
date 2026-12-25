@@ -50,6 +50,8 @@ t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& re
 	init_scrollbar();
 }
 
+// Retail bug: here and in the next constructor m_scrolls_by_itself gets no value. Only a later text
+// that is too high for a window of 60 pixels or more would read it.
 VA(0x00885c80, 0x1f5)
 t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_point point, t_window* parent, std::string const& text,
                              t_pixel_24 const& color)

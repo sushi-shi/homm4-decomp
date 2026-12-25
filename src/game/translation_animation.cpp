@@ -1,4 +1,3 @@
-// Moves a creature to another place in a straight line without the pictures of a walk.
 #include "precompiled.h"
 
 #include "translation_animation.h"
@@ -8,6 +7,7 @@
 #include "va.h"
 
 #include <assert.h>
+
 int const k_steps = 15;
 
 VA(0x008c6cb0, 0x13d)

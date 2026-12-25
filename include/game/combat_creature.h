@@ -613,7 +613,7 @@ private:
 	// Whether the spell would be active with one spell more and one less.
 	bool consider_active(t_spell spell, t_spell added, t_spell removed) const
 	{
-		return added == spell || is_active(spell) && removed != spell;
+		return added == spell || (is_active(spell) && removed != spell);
 	}
 	virtual void do_update_original_army(t_creature_array** armies);
 	int  get_damage_done_limit(bool ranged) const;

@@ -739,7 +739,7 @@ void t_main_menu::set_resolution(int width)
 	}
 
 	t_screen_point       origin(0, 0);
-	t_bitmap_raw_window* window = new t_bitmap_raw_window(m_background, origin, this, true);
+	t_bitmap_raw_window* window = new t_bitmap_raw_window(m_background, origin, this, true); // the parent keeps it
 
 	create_buttons(width);
 }

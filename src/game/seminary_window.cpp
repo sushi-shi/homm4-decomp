@@ -190,7 +190,7 @@ void t_seminary_window::create_background()
 {
 	t_screen_point        origin(0, 0);
 	t_bitmap_layer const* layer;
-	t_window*             window;
+	t_window*             window; // the parent keeps each of them
 
 	m_bitmaps = k_magic_university_bitmaps.get();
 	m_skill_frames = k_skill_frames.get();
@@ -213,7 +213,7 @@ void t_seminary_window::create_rings()
 {
 	t_screen_point        origin;
 	t_bitmap_layer const* layer;
-	t_window*             window;
+	t_window*             window; // the parent keeps each of them
 
 	origin = -m_background->get_screen_rect().top_left();
 	origin = to_client(origin);

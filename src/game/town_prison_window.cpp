@@ -207,7 +207,7 @@ VA(0x008a8570, 0x21a)
 void t_town_prison_window::update_frames(int first_prisoner)
 {
 	t_screen_point   position;
-	t_adventure_map* map = m_frame->get_map();
+	t_adventure_map* map = m_frame->get_map(); // Dead in retail (never read)
 	int              i;
 	int              prisoner = first_prisoner;
 

@@ -1124,8 +1124,8 @@ void t_town::set_terrain()
 	{
 		for (point.column = 0; point.column <= size.column; point.column++)
 		{
-			if (point.row < size.row && model.is_left_edge_trigger(point)
-			    || point.column < size.column && model.is_right_edge_trigger(point))
+			if ((point.row < size.row && model.is_left_edge_trigger(point))
+			    || (point.column < size.column && model.is_right_edge_trigger(point)))
 			{
 				found = true;
 				break;
@@ -1697,7 +1697,7 @@ void t_town::free_prisoners()
 	bool                      some_freed = false;
 	bool                      some_unfreed = false;
 	t_adventure_map*          map = get_map();
-	t_adventure_frame*        frame = get_adventure_frame();
+	t_adventure_frame*        frame = get_adventure_frame(); // Dead in retail (never read)
 	t_counted_ptr<t_hero>     hero;
 	t_hero_keyword_replacer   freed;
 	t_hero_keyword_replacer   unfreed;
@@ -1856,7 +1856,7 @@ t_army_array* t_town::get_adjacent_armies()
 VA(0x00898310, 0xd0)
 int t_town::get_growth(t_town_building building) const
 {
-	t_player* owner = get_owner();
+	t_player* owner = get_owner(); // Dead in retail (never read)
 	int       growth;
 
 	if (building == k_building_creature_portal)

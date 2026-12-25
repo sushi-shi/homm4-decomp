@@ -1373,7 +1373,7 @@ void t_combat_creature::get_melee_effect(t_combat_creature const& target, int di
 	}
 
 	t_combat_creature_list::iterator it;
-	t_combat_creature_list::iterator end = creatures.end();
+	t_combat_creature_list::iterator end = creatures.end(); // Dead in retail (never read)
 
 	for (it = creatures.begin(); it != creatures.end(); ++it)
 		get_melee_effect(**it, distance, result);
@@ -3827,7 +3827,7 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
 {
 	// Evidence: the 12 bytes of this reference stand here in the debug build. Nothing uses it, here
 	// and in the next function.
-	t_battlefield& battlefield = m_battlefield;
+	t_battlefield& battlefield = m_battlefield; // Dead in retail (never read)
 	int            attacks = get_attacks(false);
 
 	assert(angle.position != position);
@@ -3870,7 +3870,7 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
                                                   t_attack_angle const& angle, t_map_point_2d const& position,
                                                   bool retaliates) const
 {
-	t_battlefield& battlefield = m_battlefield;
+	t_battlefield& battlefield = m_battlefield; // Dead in retail (never read)
 	bool           attacker_first = false;
 	bool           target_first = false;
 

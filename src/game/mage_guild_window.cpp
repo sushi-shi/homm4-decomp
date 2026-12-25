@@ -317,7 +317,7 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 VA(0x007628b0, 0xe87)
 void t_mage_guild_window::create_spell_icons()
 {
-	t_town_type     town_type = m_town->get_type(); // nothing reads it
+	t_town_type     town_type = m_town->get_type(); // Dead in retail (never read)
 	std::string     layer_name;
 	int             column_counts[k_spell_level_count][k_guild_column_count];
 	t_screen_rect   rect;

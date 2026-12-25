@@ -340,6 +340,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 
 		while (position.y < height)
 		{
+			// the parent keeps each of them
 			t_bitmap_layer_window* tile = new t_bitmap_layer_window(background, position - origin, window);
 
 			position.y += background->get_height();
@@ -373,6 +374,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 
 		while (position.x < width)
 		{
+			// the parent keeps it
 			t_bitmap_layer_window* tile = new t_bitmap_layer_window(background, position - origin, window);
 
 			position.x += background->get_width();

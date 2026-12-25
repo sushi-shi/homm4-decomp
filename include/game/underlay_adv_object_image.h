@@ -11,35 +11,53 @@
 template <class t_base, class t_image> class t_underlay_adv_object_subimage_base : public t_base
 {
 public:
-	t_underlay_adv_object_subimage_base(t_image const& image)
-		: m_image(image)
-	{
-	}
+	t_underlay_adv_object_subimage_base(t_image const& image);
 
-	virtual int get_depth_offset() const
-	{
-		return 0;
-	}
-	t_image const& get_image() const
-	{
-		return m_image;
-	}
-	virtual t_screen_rect get_rect() const
-	{
-		return m_image.get_rect();
-	}
-	virtual t_screen_rect get_rect(int frame_num) const
-	{
-		return m_image.get_rect(frame_num);
-	}
-	virtual bool is_underlay() const
-	{
-		return true;
-	}
+	virtual int           get_depth_offset() const;
+	t_image const&        get_image() const;
+	virtual t_screen_rect get_rect() const;
+	virtual t_screen_rect get_rect(int frame_num) const;
+	virtual bool          is_underlay() const;
 
 private:
 	t_image const& m_image;
 };
+
+template <class t_base, class t_image>
+t_underlay_adv_object_subimage_base<t_base, t_image>::t_underlay_adv_object_subimage_base(t_image const& image)
+	: m_image(image)
+{
+}
+
+template <class t_base, class t_image>
+int t_underlay_adv_object_subimage_base<t_base, t_image>::get_depth_offset() const
+{
+	return 0;
+}
+
+template <class t_base, class t_image>
+t_image const& t_underlay_adv_object_subimage_base<t_base, t_image>::get_image() const
+{
+	return m_image;
+}
+
+template <class t_base, class t_image>
+t_screen_rect t_underlay_adv_object_subimage_base<t_base, t_image>::get_rect() const
+{
+	return m_image.get_rect();
+}
+
+template <class t_base, class t_image>
+t_screen_rect t_underlay_adv_object_subimage_base<t_base, t_image>::get_rect(int frame_num) const
+{
+	return m_image.get_rect(frame_num);
+}
+
+template <class t_base, class t_image>
+bool t_underlay_adv_object_subimage_base<t_base, t_image>::is_underlay() const
+{
+	return true;
+}
 
 class t_underlay_adv_object_image;
 class t_underlay_adv_object_image_24;
@@ -72,10 +90,11 @@ template <class t_base, class t_image, class t_subimage> class t_underlay_adv_ob
 	: public t_base, private t_uncopyable
 {
 public:
-	t_underlay_adv_object_image_base(t_image const& image)
-		: m_subimage(image)
-	{
-	}
+	// This compiler takes no type of the base in the result of a function that is
+	// defined outside of the class.
+	typedef typename t_base::t_abstract_subimage t_abstract_subimage;
+
+	t_underlay_adv_object_image_base(t_image const& image);
 	// From an image with other colors. Before the copying constructor, as in the base.
 	template <class t_other_base, class t_other_image, class t_other_subimage>
 	t_underlay_adv_object_image_base(
@@ -83,28 +102,49 @@ public:
 		: t_base(other), m_subimage(image)
 	{
 	}
-	t_underlay_adv_object_image_base(t_underlay_adv_object_image_base const& other, t_image const& image)
-		: t_base(other), m_subimage(image)
-	{
-	}
-	t_underlay_adv_object_image_base(t_base const& other, t_image const& image)
-		: t_base(other), m_subimage(image)
-	{
-	}
+	t_underlay_adv_object_image_base(t_underlay_adv_object_image_base const& other, t_image const& image);
+	t_underlay_adv_object_image_base(t_base const& other, t_image const& image);
 
-	virtual typename t_base::t_abstract_subimage const& get_subimage(int subimage_num) const
-	{
-		assert(subimage_num == 0);
-		return m_subimage;
-	}
-	virtual int get_subimage_count() const
-	{
-		return 1;
-	}
+	virtual t_abstract_subimage const& get_subimage(int subimage_num) const;
+	virtual int                        get_subimage_count() const;
 
 private:
 	t_subimage m_subimage;
 };
+
+template <class t_base, class t_image, class t_subimage>
+t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::t_underlay_adv_object_image_base(t_image const& image)
+	: m_subimage(image)
+{
+}
+
+template <class t_base, class t_image, class t_subimage>
+t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::t_underlay_adv_object_image_base(
+	t_underlay_adv_object_image_base const& other, t_image const& image)
+	: t_base(other), m_subimage(image)
+{
+}
+
+template <class t_base, class t_image, class t_subimage>
+t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::t_underlay_adv_object_image_base(
+	t_base const& other, t_image const& image)
+	: t_base(other), m_subimage(image)
+{
+}
+
+template <class t_base, class t_image, class t_subimage>
+typename t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::t_abstract_subimage const&
+t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage(int subimage_num) const
+{
+	assert(subimage_num == 0);
+	return m_subimage;
+}
+
+template <class t_base, class t_image, class t_subimage>
+int t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage_count() const
+{
+	return 1;
+}
 
 class t_underlay_adv_object_image_24
 	: public t_underlay_adv_object_image_base<t_simple_adv_object_image_24, t_underlay_adv_object_image_24,

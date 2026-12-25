@@ -6,6 +6,7 @@ column). Every module has its own `--help`.
 from __future__ import annotations
 
 import importlib
+import os
 import sys
 
 GROUPS = (
@@ -77,5 +78,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     try:
         return importlib.import_module(f"homm4.{module}").main(argv[1:])
+    except BrokenPipeError:             # `homm4 ... | head` has read enough
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 141
     except FileNotFoundError as error:
         raise SystemExit(f"homm4 {argv[0]}: {error.filename} is missing. `homm4 build` makes what lies in build/.")

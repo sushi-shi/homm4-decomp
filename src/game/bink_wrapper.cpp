@@ -3,15 +3,12 @@
 #include "bink_wrapper.h"
 
 #include <bink.h>
-#include <stdio.h>
 
 #include "convert_16_bit.h"
-#include "owned_array.h"
 #include "resource_directory.h"
 #include "resource_traits.h"
 #include "sound.h"
 #include "sound_configurations.h"
-#include "streambuf_operators.h"
 #include "va.h"
 
 DATA(0x0097d618)
@@ -94,31 +91,6 @@ unsigned int t_bink_wrapper::get_total_time()
 bool t_bink_wrapper::read(std::streambuf& stream)
 {
 	return true;
-}
-
-// Dead in retail (never called): a film is played from the resource file and never loaded.
-//
-// Evidence: the debug build has the function, 0x257 bytes with 13 calls, and in Complete "rb"
-// stands among the data of this source. The distances of the calls fit c_str as the argument of
-// fopen, and new behind ftell. The rest of the body is ours and shorter than the original.
-bool t_bink_wrapper::write(std::streambuf& stream) const
-{
-	if (m_resource_name.empty())
-		return false;
-
-	FILE* file = fopen(m_resource_name.c_str(), "rb");
-
-	if (file == 0)
-		return false;
-	fseek(file, 0, SEEK_END);
-
-	int                 size = ftell(file);
-	t_owned_array<char> data(new char[size]);
-
-	fseek(file, 0, SEEK_SET);
-	fread(data.get(), 1, size, file);
-	fclose(file);
-	return ::write(stream, data.get(), size) == size;
 }
 
 VA(0x0058d7b0, 0x11)

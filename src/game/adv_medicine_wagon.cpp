@@ -38,8 +38,6 @@ t_adv_medicine_wagon::t_adv_medicine_wagon(std::string const& model_name)
 {
 }
 
-extern t_external_string const k_text_and;
-
 VA(0x00446b30, 0x9a6)
 void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                             t_adventure_frame* frame)

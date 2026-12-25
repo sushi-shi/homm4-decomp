@@ -2020,7 +2020,8 @@ void t_town::preprocess_new_day()
 
 static int get_creature_count(t_creature_array const& army, t_creature_type type);
 
-// A town without an owner hires a part of the creatures in its dwellings itself, up to a third of two weeks' growth.
+// A town without an owner: creatures move from the dwellings to the garrison until it has about twice as many as still wait. The
+// dwellings are not filled while the town has no owner (preprocess_new_day), only the creature portal is.
 VA(0x00899a50, 0x2fc)
 void t_town::neutral_growth()
 {
@@ -2161,6 +2162,8 @@ void t_town::process_new_day()
 		get_owner()->fractional_gain(k_gold, m_treasury_income);
 }
 
+// A night in the town: the dead heroes live again, the wounds heal, and the spell points come back. restored and maximum are in
+// percent of the hero's maximum.
 VA(0x0089a1c0, 0xe3)
 static void give_spell_points(t_creature_array& army, int restored, int maximum)
 {

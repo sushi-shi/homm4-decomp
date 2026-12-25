@@ -13,13 +13,8 @@ compiler brings the original, `source` if none does.
 | `0x004a48d0` `t_adventure_frame::~t_adventure_frame` | `adventure_frame` | one | one register: ECX for the address of a member, ours takes EAX |
 | `0x004bd620` `t_adventure_frame::menu_click` | `adventure_frame` | source | the original costs 1 to 6 tuples more and joins the ends of the last two arms |
 | `0x004c4a50` `t_adventure_frame::evaluate_victory_condition` | `adventure_frame` | source | one place in the frame |
-| `0x00577ba0` `t_battlefield::open_gate` | `battlefield` | one | `mark_gate` stays a call in the original, ours is copied: 1 tuple short, and twelve forms fill it without a trace |
-| `0x00577c30` `t_battlefield::check_gate_close` | `battlefield` | one | the same call |
-| `0x005f4660` `t_combat_creature::append_handler` | `combat_creature` | source | a destructor that nothing reaches at the end, as if the function had a second exit |
-| `0x0068f1f0` `t_dialog_caravan_creation::update_text_and_creators` | `dialog_caravan_creation` | one | 17 to 57 tuples of cost that leave no code, 17 to 47 if they are older than `can_act()`: the 1.0 does not bear 48. That speaks against `get()` at the twelve texts (48), which makes Complete exact. Equal to the debug build but for `can_act()` |
-| `0x006e48e0` `t_network_setup::process_message` | `dialog_network_setup` | source | the constructor of the failure is a call at the difficulty in the original, ours is copied: 132 to 176 of the budget too many. Three inline functions and two locals at the top fill it together and are exact, but nothing else speaks for the functions; the note at the function has the costs |
+| `0x006e48e0` `t_network_setup::process_message` | `dialog_network_setup` | source | the constructor of the failure is a call at the difficulty in the original, ours is copied: 132 to 176 of the budget too many. No helper that other units share can cost more. Several sums of inline functions of this class are exact, all with `set_alignment` and `add_player`, but nothing else speaks for them; the note at the function has the costs |
 | `0x00707a90` `draw_adventure_tile_4_bit_mask` | `draw_adventure_tile` | source | in the right half EBX stays free in the inner loop until a mask is loaded into it; ours gives it to the light. The note at the function says what has been tried; 133 pairs of such changes (order of the locals, spelling of the statement that draws, form of `do_apply_lighting`) are no nearer either, in the game and in the campaign editor |
-| `0x0089bf40` `t_town::read` | `town` | one | 29 to 34 tuples that leave no trace in 2002, on the Mac and in the 1.0; with 30 more it is exact. `erase` of the prisoners, `0x008a17e0`, is no lost source: the only call of it in the program is here, where the original copies `clear()` |
 
 ## How a row is closed
 

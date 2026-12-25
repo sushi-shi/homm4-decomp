@@ -49,10 +49,6 @@ public:
 	virtual void removed(int index);
 	void         select_army(t_army* army);
 	void         set_army_array(t_army_array* armies);
-	void         set_double_click_handler(t_handler_1<t_army*> handler)
-	{
-		m_double_click_handler = handler;
-	}
 	void set_limit_handler(t_handler_1<int> handler)
 	{
 		m_limit_handler = handler;
@@ -60,6 +56,10 @@ public:
 	void set_select_handler(t_handler_1<t_army*> handler)
 	{
 		m_select_handler = handler;
+	}
+	void set_double_click_handler(t_handler_1<t_army*> handler)
+	{
+		m_double_click_handler = handler;
 	}
 	void update();
 

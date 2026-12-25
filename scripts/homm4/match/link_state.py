@@ -11,7 +11,7 @@ from __future__ import annotations
 import datetime
 from typing import NamedTuple
 
-from homm4.core import tsv
+from homm4.core import resources, tsv
 from homm4.core.pe import Pe
 from homm4.core.project import ROOT
 
@@ -44,14 +44,23 @@ class State(NamedTuple):
     parts: list[Part]       # the headers, the sections, the whole file
 
 
+def original(there: Pe, here: Pe) -> bytes:
+    """The original's file as LINK wrote it, with the resources, too, once ours are the same."""
+    data, section = bytearray(there.data), there.section(".rsrc")
+    if (linked := resources.as_linked(there, here)) is not None:
+        data[section.raw:section.raw + section.raw_size] = linked.ljust(section.raw_size, b"\0")
+    return bytes(data)
+
+
 def measure(there: Pe, here: Pe, beside: dict[str, tuple[int, int]], cut: dict[str, list[tuple[int, int]]]) -> State:
     """`beside`: section -> its bytes that are equal, and those that are unknown, when the two lie beside each other by name.
     `cut`: section -> the ranges that are cut out of the original. They count as wrong here, however they look."""
     raw = {section.name: section.raw - section.rva for section in there.sections}
+    linked = original(there, here)
     ranges = [(start + raw[name], end + raw[name]) for name, rows in cut.items() for start, end in rows]
 
     def part(name: str, start: int, size: int, our_size: int, memory: int = 0, our_memory: int = 0) -> Part:
-        a, b = there.data[start:start + size], here.data[start:start + size]
+        a, b = linked[start:start + size], here.data[start:start + size]
         same = sum(x == y for x, y in zip(a, b))
         inside = [(low - start, high - start) for low, high in ranges if start <= low < start + size]
         same -= sum(x == y for low, high in inside for x, y in zip(a[low:high], b[low:high]))

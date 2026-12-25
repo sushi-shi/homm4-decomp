@@ -2,10 +2,11 @@
 
 A function that is exact can still be written as nobody at New World Computing would have written it. The cleanup removes
 what a reconstruction leaves behind, without giving up what is proven. It follows
-[homm3-decomp](https://github.com/sushi-shi/homm3-decomp/blob/decomp-complete-4.0/docs/cleanup/README.md), with one
-difference: here no lever is accepted for a match.
+[homm3-decomp](https://github.com/sushi-shi/homm3-decomp/blob/decomp-complete-4.0/docs/cleanup/README.md). As there,
+a lever is accepted only for a function that it makes exact, and it is flagged: [levers.md](levers.md).
 
-What applies here of its rules, and how far we are, stands in [the comparison](audit.md).
+**[The list of all tasks](audit.md)** says what is done, half done and open, with the command that gives the present number. The
+largest one that is left is [to read every file whole](code-review.md).
 
 ## How to find it
 
@@ -30,7 +31,7 @@ with `true` or `false`. For what no scan sees there is the [era-review](../../.a
 | needless cast, `const_cast`, C cast, `reinterpret_cast` | the real type of the variable or parameter. A cast stays where a library asks for it |
 | 0 or 1 as bool, true or false as number | the type that the decorated name proves, then `true` or `false` |
 | bare block | the helper whose end it copies. Short lives and shared places in the frame are signs of an inline function |
-| device for the inliner | the call, the getter or the statement that really costs so much: [inliner.md](../vc6/inliner.md) |
+| device for the inliner | the call, the getter or the statement that really costs so much: [inliner.md](../vc6/inliner.md). Braces round a single statement, a closing `return;` and parentheses may stay, with a word beside them that they are chosen and not proven |
 | goto, comma operator, assignment in a condition | plain statements |
 | compiler expansion | the constructor, destructor, `new` or conversion that it came from |
 | evidence, address or score in a comment | short, and in the paragraph `Evidence:` |

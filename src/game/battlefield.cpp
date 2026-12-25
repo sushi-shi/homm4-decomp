@@ -3227,7 +3227,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	t_map_point_2d                  remainder(0, 0);
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
-	t_map_point_2d                  target_center; // never used; the debug build calls its constructor too, the seventh one without arguments
+	t_map_point_2d                  target_center; // Dead in retail (never used): the debug build calls its constructor too, the seventh one without arguments
 	std::list<t_attackable_object*> checked;
 	int                             limit;
 	int                             length;
@@ -5734,10 +5734,10 @@ bool t_battlefield::gate_is_open() const
 	return m_gate->is_open();
 }
 
-// Evidence: in the game open_gate and check_gate_close call it, in version 1.0 of March the debug
-// build, too. Ours is copied into them: it costs 174 and would need 175. What is missing leaves no
-// trace: twelve forms, from a closing `return;` to a t_map_point_3d, cost enough and keep the size
-// and the calls of the debug build. Nothing tells them apart, so none stands here.
+// Chosen for the match, not proven: the closing `return;`. In all releases and in the debug build
+// open_gate and check_gate_close call this function, so it costs 175 or more, and without the
+// `return;` it costs 174 and is copied into both. A closing `return;` is proven in net_join of the
+// main menu.
 VA(0x00577b00, 0x9b)
 void t_battlefield::mark_gate(bool is_open)
 {
@@ -5750,6 +5750,7 @@ void t_battlefield::mark_gate(bool is_open)
 		for (cell.column = rect.left(); cell.column < rect.right(); cell.column++)
 			m_map.get(cell).set_gate(is_open);
 	}
+	return;
 }
 
 VA(0x00577ba0, 0x89)

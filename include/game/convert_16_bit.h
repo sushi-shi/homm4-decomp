@@ -6,9 +6,9 @@
 
 // Evidence: the variables below lie in the .bss of convert_16_bit.cpp in the reverse order of their
 // first use, and an inline function of this header is a use. The original had convert_to_16_bit, a
-// lost function (g_blue_, g_green_ and g_red_16_bit_mask_shifted), one or two more
-// (g_alpha_16th_mask, then the 8th), alpha_4 in front of alpha_8, which stands behind it here, and
-// alpha_blend16. Nobody calls the lost ones: nothing says their names or what they returned.
+// lost function (g_blue_, g_green_ and g_red_16_bit_mask_shifted), one or two more (first
+// g_alpha_16th_mask, then the 8th), alpha_4, alpha_8 and alpha_blend16. Nobody calls the lost ones:
+// nothing says their names or what they returned.
 
 // Is told when the layout of the screen changes.
 class t_pixel_mask_viewer
@@ -86,16 +86,16 @@ inline int multiply_alpha16(int left, int right)
 	return left * right / 15;
 }
 
+// A color with a quarter of its brightness, 4 of 16 parts.
+inline int alpha_4(int color)
+{
+	return (color & g_alpha_4th_mask) >> 2;
+}
+
 // A color with half of its brightness, 8 of 16 parts.
 inline int alpha_8(int color)
 {
 	return (color & g_alpha_half_mask) >> 1;
-}
-
-// A color with a quarter of its brightness.
-inline int alpha_4(int color)
-{
-	return (color & g_alpha_4th_mask) >> 2;
 }
 
 // Mixes a color into another one; an opacity of 15 covers it.

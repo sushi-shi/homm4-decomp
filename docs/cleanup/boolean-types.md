@@ -32,9 +32,8 @@ homm4 debt --sites "true or false as number"     # a bool where a number is want
 grep -P "\tFUNCTION_NAME\t" config/symbols/functions.tsv
 ```
 
-On 25 December 2026: none of the first kind; 23 open places of the second in 10 files, and 67 that stay.
+On 25 December 2026 no place was open: none of the first kind, and 90 of the second that stay. [Reconstruction debt](../todos/reconstruction_debt.md) has the numbers of the last round.
 
-Open are three kinds: `adv_blacksmith` compares `allowed[...] == false` three times, `adventure_object_memory_cache` has
-`is_empty(global_id) == true` four times, and some lists of flags are made with `std::vector<unsigned char>` or
-`std::vector<int>` and get `true`. Look there at the element type first: `std::vector<bool>` packs its bits, so a
-list of numbers can be a choice of the authors and then stays, with a row.
+Most of the 90 are conditions with `== true` or `== false`, which the code of the game or the length of the debug build
+proves. The others store a `bool` in a list of `unsigned char`, whose type the debug map has: `std::vector<bool>` packs its bits,
+and authors who knew that took a number on purpose.

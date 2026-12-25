@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::t_dialog_sanctuary::close_click(t_button *, int)	8e872b30bae6	read beside 2002, nothing lost
--::t_dialog_sanctuary::close_dialog()	ccee9074844b	read beside 2002, nothing lost
+-::t_dialog_sanctuary::close_click(t_button *, int)	acefb9ddd64e	read beside 2002, nothing lost
+-::t_dialog_sanctuary::close_dialog()	623be587df50	read beside 2002, nothing lost
 -::t_dialog_sanctuary::enable_entry(bool)	ba9e59310411	read beside 2002, nothing lost
 -::t_dialog_sanctuary::set_text(const std::string &)	400f69114aa2	read beside 2002, nothing lost
 -::t_dialog_sanctuary::set_title(const std::string &)	9402d091a530	read beside 2002, nothing lost
@@ -24,8 +24,8 @@ t_sanctuary::write(std::streambuf &) const	46e919c74686	read beside 2002, nothin
 t_sea_sanctuary::dump_visitors()	782835d97448	army->get_creatures().get_leader() as in 2002, equal now
 t_sea_sanctuary::is_triggered_by(const t_creature_array &) const	11664b9bcd20	read beside 2002, nothing lost
 t_sea_sanctuary::t_sea_sanctuary(const std::string &)	b4f911769096	read beside 2002, nothing lost
-t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	553554540f57	every distance of 2002: a t_screen_point(0, 0) is constructed behind the text, as in dialog_score and dialog_campaign
--::t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame *)	4a349113b42f	Complete derives the dialog from t_adventure_frame_listener too (constructor and destructor); 1 byte at a t_text_window from the turn of the registers. The rest is equal
+t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	cbf000440e3c	every distance of 2002: a t_screen_point(0, 0) is constructed behind the text, as in dialog_score and dialog_campaign
+-::t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame *)	296ded1bf084	Complete derives the dialog from t_adventure_frame_listener too (constructor and destructor); 1 byte at a t_text_window from the turn of the registers. The rest is equal
 t_sanctuary::dump_visitors()	caca1940b42f	Complete added update_state at the end; the rest is equal
 t_sanctuary::initialize(t_adventure_map &)	f18df78e224f	Complete added cache_adventure_object_state; the rest is equal
 t_sanctuary::left_double_click(const t_mouse_event &, t_adventure_frame *)	af11e7d419ce	2 bytes at yes_no_dialog, which has a parameter more in Complete; the rest is equal

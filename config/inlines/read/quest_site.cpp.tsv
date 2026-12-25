@@ -16,7 +16,7 @@ t_quest_guard::on_complete(t_army *, t_level_map_point_2d, t_direction, t_advent
 t_quest_guard::read(std::streambuf &, const t_qualified_adv_object_type &, int)	e2f9bf22e71a	an assert of the version at the start as in 2002, equal now
 t_quest_guard::read_from_map(std::streambuf &, t_progress_handler *)	d337dbf3b5cb	read beside 2002, nothing lost
 t_quest_guard::write(std::streambuf &) const	d809d9ea0eb4	read beside 2002, nothing lost
-t_quest_origin_site::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	6740c17bd315	get_creatures(), m_triggered_script->pending_removal() and ->clear_removal() put in. 2002 leaves at the start if a virtual bool of its own says so (+2 calls), which neither Complete nor the Mac has; execute was virtual; before: 2002 called the virtual execute and had a call before and after pending_removal, and one test with a return before get_owner; not found
+t_quest_origin_site::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	f9903438ede7	the result of the condition is kept in is_complete, as in 2002 (put in). Left: 2002 leaves at the start if a virtual bool of its own says so (0x66, 0x7e), which neither Complete nor the Mac has; execute was virtual; before: get_creatures(), m_triggered_script->pending_removal() and ->clear_removal() put in. 2002 leaves at the start if a virtual bool of its own says so (+2 calls), which neither Complete nor the Mac has; execute was virtual; before: 2002 called the virtual execute and had a call before and after pending_removal, and one test with a return before get_owner; not found
 t_quest_origin_site::get_completed(t_player_color) const	e505fda79b7c	read beside 2002, nothing lost
 t_quest_origin_site::get_completion_condition() const	5787c66b33c3	read beside 2002, nothing lost
 t_quest_origin_site::get_name() const	389594bbd62f	read beside 2002, nothing lost
@@ -27,8 +27,8 @@ t_quest_origin_site::is_completed(const t_creature_array &) const	c47173064109	r
 t_quest_origin_site::on_complete(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	eff55cbde83e	read beside 2002, nothing lost
 t_quest_origin_site::on_completed(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	b4f911769096	read beside 2002, nothing lost
 t_quest_origin_site::on_event_record_start()	d6a91c728d1a	read beside 2002, nothing lost
-t_quest_origin_site::on_initial_visit(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	29dc2a2c387b	equal but for one argument: ok_dialog has no has_default_result in 2002 (two bytes, a push), so false at the end is Complete's
-t_quest_origin_site::on_revisited(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	e10740f9d2b2	equal but for one argument: ok_dialog has no has_default_result in 2002 (two bytes, a push), so false at the end is Complete's
+t_quest_origin_site::on_initial_visit(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	12eb345c876f	equal but for one argument: ok_dialog has no has_default_result in 2002 (two bytes, a push), so false at the end is Complete's
+t_quest_origin_site::on_revisited(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	d90b4120d724	equal but for one argument: ok_dialog has no has_default_result in 2002 (two bytes, a push), so false at the end is Complete's
 t_quest_origin_site::place(t_adventure_map &, const t_adv_map_point &)	f30bda370b76	the loop goes over t_player_color with enum_incr and asks m_visited[color], as 2002; the test of m_completed came after 2002
 t_quest_origin_site::read_data(std::streambuf &, int *)	2809855a6428	read beside 2002, nothing lost
 t_quest_origin_site::read_from_map_impl(std::streambuf &, t_progress_handler *, int)	0318aad39ec9	an assert of the version at the start as in 2002, equal now
@@ -40,7 +40,7 @@ t_quest_origin_site::t_quest_origin_site(const t_stationary_adventure_object &)	
 t_quest_origin_site::update_state()	40f2d0180c1f	read beside 2002, nothing lost
 t_quest_origin_site::write_impl(std::streambuf &) const	ffd741dab435	2002 writes one set of flags: m_completed, its loop and its put are Complete's. Open: 14 bytes more in front of the first put, without a call
 t_quest_site::get_completion_script() const	f0f93f988b92	read beside 2002, nothing lost
-t_quest_site::on_complete(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	831e3cd7cda2	all 20 calls of 2002: get_creatures(), get_completion_script().pending_removal() and .clear_removal(). The other bytes: execute was virtual in 2002 (+16); before: 2002 called the virtual execute and had a call before and after pending_removal; not found
+t_quest_site::on_complete(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	9f6fbbc77b39	all 20 calls of 2002: get_creatures(), get_completion_script().pending_removal() and .clear_removal(). The other bytes: execute was virtual in 2002 (+16); before: 2002 called the virtual execute and had a call before and after pending_removal; not found
 t_quest_site::read_completion_script(std::streambuf &, int)	8ca9a531d7c5	read beside 2002, nothing lost
 t_quest_site::read_completion_script_from_map(std::streambuf &)	7bee8a9787b2	read beside 2002, nothing lost
 t_quest_site::read_data(std::streambuf &, int *)	8a35c64a3ff3	read beside 2002, nothing lost
@@ -49,7 +49,7 @@ t_quest_site::read_version(std::streambuf &, int, int *)	a4e8f766056f	an assert 
 t_quest_site::t_quest_site(const t_stationary_adventure_object &)	f877890ba7b0	read beside 2002, nothing lost
 t_quest_site::write_impl(std::streambuf &) const	5f7538719530	read beside 2002, nothing lost
 t_seers_hut::get_version() const	89268d712640	read beside 2002, nothing lost
-t_seers_hut::on_completed(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	06e4257cb3c1	equal but for one argument: ok_dialog has no has_default_result in 2002 (two bytes, a push), so false at the end is Complete's
+t_seers_hut::on_completed(t_army *, t_level_map_point_2d, t_direction, t_adventure_frame *)	bab413f8c2cc	equal but for one argument: ok_dialog has no has_default_result in 2002 (two bytes, a push), so false at the end is Complete's
 t_seers_hut::read(std::streambuf &, const t_qualified_adv_object_type &, int)	2bd8b93c0487	an assert of the version at the start as in 2002, equal now
 t_seers_hut::read_from_map(std::streambuf &, t_progress_handler *)	a6e130707077	read beside 2002, nothing lost
 t_seers_hut::write(std::streambuf &) const	0b71a872a4ef	read beside 2002, nothing lost

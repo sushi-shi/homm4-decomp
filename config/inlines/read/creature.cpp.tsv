@@ -38,7 +38,7 @@ t_creature::get_shots() const	57b29f24cfca	equal to 2002
 t_creature::get_speed() const	2471b2b395f2	equal to 2002
 t_creature::get_speed(const t_creature_array &) const	074c1d0ee960	equal to 2002
 t_creature::get_spell_points() const	f838f8d6568d	equal to 2002
-t_creature::get_spell_power(t_spell, const t_abstract_grail_data_source &, int) const	0583ba0914b2	equal to 2002
+t_creature::get_spell_power(t_spell, const t_abstract_grail_data_source &, int) const	48c20faa7305	equal to 2002
 t_creature::get_stealth_level() const	7c626093a9ac	equal to 2002
 t_creature::get_stoning_chance() const	0198412be51e	equal to 2002
 t_creature::get_traits() const	d265c4286b35	equal to 2002

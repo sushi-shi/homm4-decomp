@@ -410,8 +410,7 @@ inline float ai_bonus_for_tactics_skill(t_skill_mastery tactics)
 }
 
 // Retail bug: a leader counts only with a mastery above the best defense, not above the best
-// leadership so far, and the divisions by 20 leave nothing of offense and defense. Dead in retail
-// (never read): offense_tactics and defense_tactics.
+// leadership so far, and the divisions by 20 leave nothing of offense and defense.
 VA(0x005197c0, 0x18c)
 float ai_bonus_for_generalship_skills(t_creature_array const* army, bool including_dead)
 {
@@ -420,9 +419,9 @@ float ai_bonus_for_generalship_skills(t_creature_array const* army, bool includi
 	float result = 0;
 
 	t_skill_mastery best_offense = k_mastery_none;
-	t_skill_mastery offense_tactics = k_mastery_none;
+	t_skill_mastery offense_tactics = k_mastery_none; // Dead in retail (never read)
 	t_skill_mastery best_defense = k_mastery_none;
-	t_skill_mastery defense_tactics = k_mastery_none;
+	t_skill_mastery defense_tactics = k_mastery_none; // Dead in retail (never read)
 	t_skill_mastery best_leadership = k_mastery_none;
 	t_skill_mastery leader_tactics = k_mastery_none;
 	t_skill_mastery best_tactics = k_mastery_none;
@@ -431,7 +430,7 @@ float ai_bonus_for_generalship_skills(t_creature_array const* army, bool includi
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero == 0 || hero->is_dead() && !including_dead)
+		if (hero == 0 || (hero->is_dead() && !including_dead))
 			continue;
 
 		t_skill_mastery offense = hero->get_skill(k_skill_offense);
@@ -546,7 +545,7 @@ float ai_value_of_nobility_increase(t_hero const* hero, t_skill_mastery mastery,
 		if (town->has(building))
 		{
 			t_creature_type creature = get_traits(town->get_type(), building).creature;
-			int             growth = get_traits(creature).growth;
+			int             growth = get_traits(creature).growth; // Dead in retail (never read)
 
 			experience += get_traits(creature).experience;
 		}
@@ -580,7 +579,7 @@ float ai_value_of_seamanship_increase(t_hero const* hero, t_skill_mastery master
 
 float ai_value_of_stealth_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
-	return k_stealth_values[mastery] + k_stealth_values[mastery] * army->get_map()->get_day() / 7;
+	return k_stealth_values[mastery] + k_stealth_values[mastery] * army->get_map()->get_day() / k_days_in_week;
 }
 
 float ai_value_of_estates_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
@@ -632,11 +631,11 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 	if (!hero->can_learn(skill))
 		return 0;
 
-	t_adventure_ai const& ai = army->get_map()->get_ai();
+	t_adventure_ai const& ai = army->get_map()->get_ai(); // Dead in retail (never read)
 	int                   mastery = hero->get_skill(t_skill_type(k_skill_life + alignment)) + 1;
 	float                 bonus = ai_get_spell_power_bonus(k_generic_spells[alignment], hero);
 	float                 power = mastery * 10 + 30 + (mastery + 3) * hero->get_level();
-	float                 defense = hero->ai_get_total_defense();
+	float                 defense = hero->ai_get_total_defense(); // Dead in retail (never read)
 
 	if (is_primary_skill(skill.type))
 	{
@@ -797,7 +796,7 @@ float ai_average_of_upgradable_skill_value(float cost, t_skill_type first, t_ski
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero == 0 || object != 0 && hero->has_visited(*object))
+		if (hero == 0 || (object != 0 && hero->has_visited(*object)))
 			continue;
 
 		float sum = 0;
@@ -906,7 +905,7 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 		t_hero const* hero = (*army)[i].get_const_hero();
 
 		if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit
-		    || object != 0 && hero->has_visited(*object))
+		    || (object != 0 && hero->has_visited(*object)))
 			continue;
 
 		int   count = 0;
@@ -934,7 +933,7 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 float ai_get_slayer_value_multiplier(int day)
 {
 	float result = 0.1f;
-	int   week = day / 7;
+	int   week = day / k_days_in_week;
 
 	if (week > 2)
 	{
@@ -976,7 +975,7 @@ float ai_value_of_prayer_spell(t_hero const* hero, t_creature_array const* army)
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& stack = (*army)[i];
-		t_town_type             alignment = stack.get_alignment();
+		t_town_type             alignment = stack.get_alignment(); // Dead in retail (never read)
 		float                   value = stack.ai_value();
 
 		if (stack.get_const_creature() != 0)
@@ -1106,7 +1105,7 @@ float ai_value_of_generic_healing_spell(t_hero const* hero, t_spell spell, t_cre
 	}
 
 	int amount = ai_get_spell_damage(spell, hero);
-	int hit_points = best->get_hit_points();
+	int hit_points = best->get_hit_points(); // Dead in retail (never read)
 
 	if (amount > most_hit_points)
 		amount = most_hit_points;
@@ -1496,6 +1495,9 @@ bool t_artifact_value_visitor::visit_aligned_bonus(t_artifact_prop::t_aligned_bo
 	return false;
 }
 
+// Retail bug: the division by 200 leaves whole numbers only. Every shield and every armor
+// below 200, up to the plate mail with its 100, counts as nothing, and one with 300
+// counts like one with 200.
 VA(0x0051c270, 0x173)
 bool t_artifact_value_visitor::visit_combat(t_artifact_prop::t_combat& effect)
 {
@@ -1559,6 +1561,10 @@ bool t_artifact_value_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base
 	return false;
 }
 
+// Retail bug: the bonus is a percentage, and the division drops the fraction. The legs,
+// torso, arms and head of Legion give 50, which counts as 0. So the computer sees no worth in
+// the growth that they bring. Only the whole statue with its 100 counts. No player sees it:
+// these artifacts were cut.
 VA(0x0051c4b0, 0x50)
 bool t_artifact_value_visitor::visit_growth(t_artifact_prop::t_creature_growth& effect)
 {
@@ -1584,13 +1590,18 @@ bool t_artifact_value_visitor::visit_income(t_artifact_prop::t_income& effect)
 	return false;
 }
 
+// Retail bug: nothing sets at_sea if the artifact helps at sea only, as the compass and the logbook
+// do. It is false then, so the computer weighs them by how much land the map has, and not by how
+// much water.
+//
+// Evidence: the function reads the low byte of `value` for it, at [esp+0xc]. Both artifacts give
+// 50, that is 0.25, and the low byte of this float is 0.
 VA(0x0051c550, 0x6e)
 bool t_artifact_value_visitor::visit_movement(t_artifact_prop::t_movement& effect)
 {
 	float value = effect.get_amount() * 0.005f;
 	bool  at_sea;
 
-	// Retail bug: nothing sets at_sea if the artifact is only for the sea.
 	if (!effect.affects_land() || !(at_sea = effect.affects_sea()))
 	{
 		float coverage = m_army->get_map()->get_ai().get_land_coverage();
@@ -1708,6 +1719,9 @@ bool t_artifact_value_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_ba
 	return false;
 }
 
+// Retail bug: the share of the spells that an artifact protects against is a division of whole
+// numbers. No artifact protects against all of them, so the share is always 0, and the computer
+// sees no worth in any protection from spells.
 VA(0x0051ce80, 0x48c)
 bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect& effect)
 {
@@ -1930,6 +1944,14 @@ float ai_value_of_artifact_simple(t_creature_array const& army, t_artifact_type 
 	return best;
 }
 
+// Retail bug: the exchange of an artifact for a better one does not work. The function that should
+// take the old one off is that for creatures, and a hero has none. So there is no room for the new
+// one, and it goes into the backpack. The next round has the old one in hand, but it is always the
+// first artifact that goes into the backpack, so the new one is there twice. If a second hero has
+// room for the old one, that one is doubled instead.
+//
+// Evidence: the call goes through place 0xe0 of the table of virtual functions. In that of t_hero
+// (0x00989310) 0x0040f610 stands there, an empty function with one parameter.
 VA(0x0051dbf0, 0x5c9)
 float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifact)
 {
@@ -1975,13 +1997,13 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		for (i = 0; i < num_slots; i++)
 		{
 			artifacts.push_back(best_stack->get_artifact(best_query.slots[i]));
-			// Retail bug: this takes away creatures, not the artifact.
+			// This takes away creatures, not the artifact.
 			best_stack->remove(best_query.slots[i]);
 		}
 
 		t_hero* hero = best_stack->get_hero();
 
-		// Retail bug: it is always the first artifact that goes into the backpack.
+		// It is always the first artifact that goes into the backpack.
 		if (hero != 0 && next_artifact.get_slot() != k_artifact_slot_none
 		    && next_artifact.get_slot() != k_artifact_slot_potion && !best_query.is_rejected)
 		{

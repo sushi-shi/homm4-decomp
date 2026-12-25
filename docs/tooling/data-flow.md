@@ -64,15 +64,16 @@ executable has between our pieces, for example another row of a table:
 
 The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
 LINK runs on Microsoft's MSVCRT.DLL, because its qsort decides the order of the imports and which of several equal functions stays.
-SmartHeap, one object of Miles and the DirectX 8 GUIDs are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
+SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
 
 ```
  objdiff/base/  link-order.tsv --------------------------+
  gen/link_view.exe  relocs.tsv  stand-ins.tsv            |
  vendor-imports.tsv ------------------------> link/*.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
+ src/game/gamespy_*.c --> link/gamespy_*.obj ------------+                  |
  src/game/heroes4.rc ----------> link/heroes4.res -------+                  +--> link/unresolved.tsv
- the libraries of Visual C++ ----------------------------+
+ the libraries of Visual C++ and of DirectX 8.0 ---------+
 ```
 
 `homm4 link-diff` compares the two images: the sections, the imports, the objects by compiler, and one line for each unit whose
@@ -88,16 +89,26 @@ length is another one, with the cause:
 `homm4 link-diff --shifts N` lists the first N places in .text where the distance to the original changes, with the functions that
 stand there in only one of the images.
 
+`homm4 projects --write` puts the same sources, flags and libraries into `src/heroes4.dsw` and `src/game/heroes4.dsp`
+([the Visual C++ 6 project files](../reference/vc6-projects.md)).
+
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
 place without a review.
 
 ```
- src/  include/ ---------- scan, with libclang --> debt/UNIT.json
+ src/  include/ ---- scan, with libclang --> shared/debt/UNIT.HASH.json
                                                       |
  symbols/variables.tsv  symbols/shapes.tsv            |
  reviews/debt.tsv -------------------------------> debt ----> text
 ```
+
+`build/shared/` is that of the checkout with the main branch, for all worktrees. The hash is that of everything the record comes from:
+the texts of the unit and of the headers it reaches, the scan and clang. A worktree reads only the units whose texts nobody has read yet;
+a record that nobody has asked for in a week goes away. `homm4 inlines` keeps the trees of its functions there in the same way.
+
+`homm4 name-review` reads the declarations of the same scan and `config/symbols`, and writes the names that no witness has into
+`config/reviews/name-review.tsv`: [names that are ours](../cleanup/name-review.md).
 
 The map of our debug build beside that of October 2002, `homm4 debug-map`. What Complete changed since then has its reason in
 `reviews/debug_map.tsv`, and a function that we lack its verdict in `reviews/absent.tsv`; the model asks the same tables before it

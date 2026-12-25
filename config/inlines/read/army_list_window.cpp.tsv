@@ -1,11 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 set_bar_height(int, int, t_window *, t_window *, t_window *, const std::string &)	88d5217caeee	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
-t_army_list_window::add_item(t_screen_point, const t_bitmap_layer *, const t_bitmap_layer *, t_screen_point, const t_bitmap_layer *, const t_bitmap_layer *, const t_bitmap_layer *)	ff5638dd1c92	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
+t_army_list_window::add_item(t_screen_point, const t_bitmap_layer *, const t_bitmap_layer *, t_screen_point, const t_bitmap_layer *, const t_bitmap_layer *, const t_bitmap_layer *)	bf5b2b511dd3	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::attach(t_scrollbar *)	455c1496d032	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::detach()	c1549fc5a357	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::double_click(t_button *, int)	f553c1751f72	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::inserted(int)	1778d44b3754	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
+t_army_list_window::key_down(t_key_event)	346d902be425	equal to the debug build with a variable that takes a member and that nobody reads; that the member is the selected index is a guess
 t_army_list_window::move_selection(int, bool)	501de7579bb4	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::move_selection_over_sleepers(int, bool)	d024aea659b1	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::on_scroll(t_scrollbar *, int)	7e6bc4ddfcbc	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
@@ -17,6 +18,6 @@ t_army_list_window::set_army_array(t_army_array *)	9df7e26ac481	0x540540: backgr
 t_army_list_window::set_first_visible(int)	1e29d8b53bec	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::set_highlight(int)	8140cf4de90a	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::set_scrollbar()	eab36c14aa15	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
-t_army_list_window::t_army_list_window(const t_screen_rect &, t_window *, bool)	8464f5df168f	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
+t_army_list_window::t_army_list_window(const t_screen_rect &, t_window *, bool)	15cf3e664e8e	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::update()	c5a03862508b	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::~t_army_list_window()	778b0e4c3ca0	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)

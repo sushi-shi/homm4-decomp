@@ -40,9 +40,9 @@ public:
 	}
 
 protected:
-	// One line: an icon, a check box that changes the flag and a text.
-	void add_item(std::string const& name, bool* flag, std::string const& text, t_bitmap_group* layout);
-	void button_clicked(t_button* button, bool* flag);
+	// One line: an icon, a check box for is_shown and a text.
+	void add_item(std::string const& name, bool* is_shown, std::string const& text, t_bitmap_group* layout);
+	void button_clicked(t_button* button, bool* is_shown);
 
 	t_cached_ptr<t_bitmap_group> m_icons;
 	bool                         m_show_size;

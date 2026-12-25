@@ -2,69 +2,70 @@
 name	hash	note
 -::add_artifacts_to_carryover_data(const t_creature &, const t_artifact_set &, const t_player &, t_carryover_data &)	e43598addd7d	exact with both compilers; the player and the color are Complete's, 2002 adds the artifact alone
 -::build_visibility_difference_set(const t_adventure_map &, int, int, const t_visibility_point_set &)	edd5c64ede7b	size and calls of 2002, exact with both
--::distribute_artifacts(t_carryover_data &, t_adventure_map &, bool)	a0933db3b772	exact with both; 2002 gives all to the first player that is no computer and returns there, by_color and the further players are Complete's
 -::give_artifacts(t_creature_stack &, const std::vector<t_carryover_artifact> &, bool, t_player_color)	320ce513fda7	exact with both; by_color and the color are Complete's
 -::t_object_position::t_object_position(t_adventure_object *, const t_level_map_point_2d &)	d83fcb8359ac	exact with both in the callers; no body in 2002
 mark_attack_area(t_army &, t_adventure_map &, t_adventure_path_finder &)	0d5a61519e7e	size and calls of 2002, exact with both in mark_danger
-t_adventure_map::add_caravan(t_counted_ptr<t_caravan>)	06d66a304451	exact with both; the recorded event and the cache are Complete's
 t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base *)	f5e2c5e953c7	exact with both, not in 2002; the other one without the object
-t_adventure_map::attach_event_to_adventure_map(t_adventure_object *, t_adventure_event_base *)	82fb4a0c952a	exact with both; 2002 asserts is_valid and hands the event to one more function, send_event is Complete's
 t_adventure_map::attach_event_to_state_cache(t_adventure_object *, t_adventure_event_base *)	1574ffade384	exact with both; the test for 0 is Complete's
-t_adventure_map::build_carry_out_data()	e5c83d997950	exact with both; in 2002 it holds the whole of store_carry_out_data
-t_adventure_map::can_place_new_boat(const t_adv_map_point &, bool) const	d612ba097e52	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset
-t_adventure_map::check_player_passwords(const t_network_player_map *)	17db321d456b	exact with both, not in 2002; no helper stands expanded in it
-t_adventure_map::choose_next_month_creature()	64bd6d2fca2b	the +3 are slots beyond 0x80 (value, group_counts, total, group); the test of the expansion is Complete's (get_expansion is not called there), the random numbers were virtual; +9 in the loop that takes the group not explained
-t_adventure_map::create_replay_map(t_progress_handler *)	2e68ca64ce5a	exact with both; the saved combat as counted pointer and the expansion are Complete's
-t_adventure_map::display_selection(t_adventure_object *)	f8c9bb099e87	the three guards in front (77 bytes, three calls) are not in 2002; -1 and +1 are the next register; every other distance is equal
-t_adventure_map::get_carry_in_data()	adb5b2a27e6a	exact with both; one statement as in 2002, only the frame for the returned pointer differs
+t_adventure_map::check_player_passwords(const t_network_player_map *)	f3e97a14a5a8	exact with both, not in 2002; no helper stands expanded in it
+t_adventure_map::create_replay_map(t_progress_handler *)	e99f25838514	exact with both; the saved combat as counted pointer and the expansion are Complete's
 t_adventure_map::get_event_tick() const	6e3bafed9ebb	a getter, not in 2002
 t_adventure_map::get_expansion_version() const	4e65a875c786	a getter, not in 2002
 t_adventure_map::get_next_human_player() const	4c31ddbac2c3	exact with both, not in 2002; the count is taken as in get_next_player
-t_adventure_map::get_next_player() const	0455b18ce3ac	2002 has the loop itself here; that it stands one level deeper in Complete is inferred from process_day_end
 t_adventure_map::get_next_player(int) const	fdb2f9daee28	the loop of 2002; the parameter is a guess, from the call of size() that process_day_end keeps
-t_adventure_map::get_or_add_player_number(t_player_color)	835e74a92fba	-11 in the first assert (one comparison of 6 less, 5 more not explained); -4 is the map that the constructor of the player takes in Complete, +1 the next register; the calls are equal
 t_adventure_map::get_percent_explored(int) const	e2d40237bab7	exact with both; 2002 keeps one of the two counts in a float first, Complete does not
-t_adventure_map::get_random_artifact(const t_artifact_type *, int)	fb692cc379d1	exact with both; the test of the expansion is Complete's and stands in an if of its own
-t_adventure_map::get_random_artifact(t_artifact_level)	a01d35ec226e	exact with both; the test of the expansion is Complete's and stands in an if of its own
-t_adventure_map::get_random_potion()	454469906d35	exact with both; the test of the expansion is Complete's and stands in an if of its own
 t_adventure_map::get_trigger_object(const t_adv_map_point &, t_direction, const t_creature_array *) const	7d3dfc914bb0	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset
-t_adventure_map::initialize()	e69fa4c09729	all accounted for: 2002 has one new (no cache manager of the caravans, three calls less), three ints and five bools in front of the memset and nothing behind it; the six members behind it are Complete's
 t_adventure_map::initialize(int, int, int, t_difficulty, int, int)	f6781a6f713f	all accounted for: m_next_caravan_id (16) and m_expansion (15) are Complete's; m_turn_duration (15) stands behind the loop of the obelisks in 2002; behind m_ai.reset 2002 calls a function of a member with this as its argument (24), gone in Complete; before: exact with both; the new members are Complete's; with sizes 2002 has two calls more, behind the loop of the obelisks and behind the new t_adventure_ai
 t_adventure_map::is_blocked(const t_adv_map_point &, t_direction) const	884cc86b9bae	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset
 t_adventure_map::is_network() const	7282b5810a71	exact with both; the same calls, only the frame differs
 t_adventure_map::is_password_protected() const	55c4029c06f0	a getter, not in 2002
 t_adventure_map::is_ramp_open(const t_adv_map_point &, t_direction) const	53e7496d04c2	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset
-t_adventure_map::mark_danger()	298da903f493	exact with both; ++i in the loop, 2002 has i++
 t_adventure_map::process_continuous_events(t_adventure_frame *)	bf7c5d8ec802	exact with both; only execute was virtual in 2002
-t_adventure_map::process_day_end(t_adventure_frame *)	95cc11c170ed	exact with SP5 and with RTM; get_winning_team was lost, 2002 has it
 t_adventure_map::process_new_day()	bf4629be5dc5	exact with both; the loop with update_state is Complete's, the rest stands as in 2002
-t_adventure_map::process_placed_events(const std::string &, t_army &, t_counted_ptr<t_adventure_object>)	75317ad23d39	exact with both; ownership_test is Complete's; in 2002 the army reaches the context through a call that has no place in our bodies
-t_adventure_map::process_timed_events(t_adventure_frame *)	faa2095b0855	exact with both; get_day was lost, 2002 has it; self and the second is_game_over are Complete's, execute was virtual
 t_adventure_map::process_triggerable_events(const std::string &, t_adventure_frame *)	f186a5fa3fbf	exact with both; only execute was virtual in 2002
-t_adventure_map::read(std::streambuf &, t_progress_handler *, const t_network_player_map *)	1aba5b800d32	exact with both; the header, the password test and the caravans are Complete's
 t_adventure_map::read_and_place_adventure_object(std::streambuf &, const t_saved_game_header &, t_counted_ptr<t_adventure_object> &)	3a8526d9247d	exact with both; the same calls, only places of the frame differ
-t_adventure_map::read_caravans(std::streambuf &, int)	2fa0686cf7ea	exact with both; the next number and the cache are Complete's
-t_adventure_map::read_from_map(std::streambuf &, const t_campaign_file_ref &, int, bool, bool, t_progress_handler *, const t_player_setup *, t_difficulty, int, t_counted_const_ptr<t_carryover_data>, bool, bool)	ef1bf6c58f2c	exact with both; the header fields, the carried data and the loop with has_lost are Complete's; 2002 calls the map once more behind distribute_artifacts
 t_adventure_map::read_replay_events(std::streambuf &)	e206e11247ca	exact with both, not in 2002; no helper stands expanded in it
-t_adventure_map::read_replay_events(std::streambuf &, int)	b974b6f12c95	exact with both; the type in a variable as in 2002; the events of the caravans and the test for 0 are Complete's
 t_adventure_map::read_tile(std::streambuf &, t_adventure_tile &, const t_level_map_point_2d &, const t_map_header &)	14ce7fedf2e3	all accounted for: 2002 has one assert in front on a member of the header, compared with a byte (32 bytes, one call), the constant is not known; its t_progress_handler* is not used there
-t_adventure_map::rebuild_shroud_transitions()	98cbafd923ba	exact with both; in 2002 one function with the loops of both and no team as argument
 t_adventure_map::rebuild_shroud_transitions(int)	7aad91b06a16	exact with both; in 2002 one function with the loops of both and no team as argument
-t_adventure_map::record_replay_shroud(t_memory_buffer &, t_memory_buffer &)	ad39024bc39c	exact with both; in 2002 the two buffers are members and a third is treated with them
 t_adventure_map::record_update_event(t_adventure_object *, bool)	51d0fb99cd04	exact with both, not in 2002; no helper stands expanded in it
 t_adventure_map::record_update_event(t_caravan *)	d6b53a484f73	exact with both, not in 2002; no helper stands expanded in it
-t_adventure_map::remove_caravan(t_counted_ptr<t_caravan>)	f25bbe41b124	exact with both; the recorded event and the cache are Complete's
 t_adventure_map::rollback_replay_events(int)	adc5acfb7bdc	size and calls of 2002, exact with both
-t_adventure_map::send_event(t_adventure_event_base *)	59d017d5cc29	exact with both, not in 2002; no helper stands expanded in it
+t_adventure_map::send_event(t_adventure_event_base *)	7ea22877f1cb	exact with both, not in 2002; no helper stands expanded in it
 t_adventure_map::set_current_player(int)	bc59fc18c5a6	exact with both; 2002 asks the map a third question without an argument in the condition, Complete does not
-t_adventure_map::set_players(const t_map_header &, const t_player_setup *)	b2e073ad401c	exact with both; set_can_be_human is Complete's
-t_adventure_map::start_event_record()	a8611c75ce46	exact with both; the loop over the objects is Complete's
 t_adventure_map::store_carry_out_data()	9f1c1da8bc72	exact with both, not in 2002: there it is the body of build_carry_out_data; the helper takes the player
-t_adventure_map::t_adventure_map()	dde1e0b17f74	exact with both; only constructors of members differ from 2002, Complete has others
-t_adventure_map::t_adventure_map(int, int, int, t_difficulty, int, bool, int)	d0f5764ce315	exact with both; only constructors of members differ from 2002, Complete has others
-t_adventure_map::update_event_buffer()	71dcf7132781	exact with both; in 2002 it takes a number and has another beginning
 t_adventure_map::update_shroud_transition_maps()	91aa3d7cb442	exact with both, not in 2002; get_shroud_transition_map_ptr is virtual and would leave a call
-t_adventure_map::use_replay_shroud()	8f33caa6c2b6	exact with both; get_current_player for the player as in 2002, the test of the two sizes is Complete's
-t_adventure_map::write(std::streambuf &, t_progress_handler *, t_counted_ptr<t_saved_combat>)	7f697608da16	exact with both; the header, the caravans and the counted saved combat are Complete's
-t_adventure_map::write_caravans(std::streambuf &) const	b580f2115cbe	exact with both; the next number and the cache are Complete's
-t_adventure_map::~t_adventure_map()	480262753721	exact with both; the loop over the players is Complete's, the rest are destructors of members
+t_adventure_map::use_replay_shroud()	abd24bbbab55	exact with both; get_current_player for the player as in 2002, the test of the two sizes is Complete's
+-::distribute_artifacts(t_carryover_data &, t_adventure_map &, bool)	682ad13c1de0	exact with both; compiled without Complete's parts: equal in all 26 calls. The debug build has no by_color and no is_done: it binds the result of retrieve_artifacts to a reference, looks for the first player that is no computer in `for (player_number = 0; true; player_number++)` with assert(player_number < map.get_player_count()), and returns where Complete goes on with the next player. A reference for the artifacts is not exact in Complete (99.60), the one for the stacks is and stays
+t_adventure_map::add_caravan(t_counted_ptr<t_caravan>)	06d66a304451	exact with both; compiled with m_caravans.insert(caravan) alone: equal in all 3 calls. The number, the event and the cache are Complete's
+t_adventure_map::attach_event_to_adventure_map(t_adventure_object *, t_adventure_event_base *)	82fb4a0c952a	exact with both; send_event is Complete's. Left: two calls more in the debug build between the assert and set_players_turn_on (distances 31 1f f where Complete has 17 1d); the last has one argument, event->attach_event_to_cache(this) has its length. Not known
+t_adventure_map::build_carry_out_data()	e5c83d997950	exact with both; the debug build does the work here each time, in two passes over the stacks and with 58 calls: store_carry_out_data is arranged anew in Complete. Not worked out
+t_adventure_map::calculate_ferry_groups() const	c49247cda7af	SP5 exact, RTM 61.54: one constructor of a pair costs 41 at a budget of 41 there. The text is that of the debug build, equal in every call, and stays
+t_adventure_map::can_place_new_boat(const t_adv_map_point &, bool) const	d612ba097e52	exact with SP5; compiled with get_direction_offset(direction) in place of the static pointer to the offsets, which is this edition's: equal in all 21 calls
+t_adventure_map::choose_next_month_creature()	64bd6d2fca2b	exact with one compiler at a time, by its state; compiled without the two tests of the expansion, with `if (get_traits(creature).level == 1)` in the last loop: all 97 calls. Left: only 3 bytes for each use of value, total, creatures, result, group_experience and group_counts, which lie beyond 0x80 of the frame there, while group and day do not. So some of these locals had other names, which ones is not known
+t_adventure_map::display_selection(t_adventure_object *)	4a54a8c87091	exact with both; compiled without the frame and can_act: equal in all 12 calls
+t_adventure_map::get_carry_in_data()	adb5b2a27e6a	exact with both; compiled with t_carryover_data* as the result: equal in both calls
+t_adventure_map::get_next_player() const	0455b18ce3ac	exact with both; compiled with the loop in it: equal in all 5 calls. That the loop stands one level deeper in Complete is inferred from process_day_end
+t_adventure_map::get_or_add_player_number(t_player_color)	835e74a92fba	exact with both; compiled with t_player(bool, int): all 25 calls. Left: the frame is one place of 4 bytes larger (-11 at the start, +1 at the end) that no instruction uses, not known
+t_adventure_map::get_random_artifact(const t_artifact_type *, int)	fb692cc379d1	exact with both; compiled without the tests of the expansion: equal in all 17 calls
+t_adventure_map::get_random_artifact(t_artifact_level)	a01d35ec226e	exact with both; compiled without the tests of the expansion: equal in all 29 calls
+t_adventure_map::get_random_potion()	454469906d35	exact with both; compiled without the tests of the expansion: all 27 calls. Left: 6 bytes in front of random(count), not known
+t_adventure_map::initialize()	e69fa4c09729	exact with both; compiled without the cache manager of the caravans and the six members behind the memset, which are Complete's: all 5 calls. Left: 17 bytes in front of memset, members that only the debug build sets, not known which
+t_adventure_map::mark_danger()	2497a80e4ed2	equal to 2002 in size and all 24 distances, with the name path_finder; exact with both
+t_adventure_map::process_day_end(t_adventure_frame *)	95cc11c170ed	exact with both; compiled without the guard and the two net_send_hold_updates: equal in all 16 calls
+t_adventure_map::process_placed_events(const std::string &, t_army &, t_counted_ptr<t_adventure_object>)	59ea21457694	exact with both; compiled without ownership_test: all 35 calls. The debug build calls execute of the script through the table of virtual functions (+12)
+t_adventure_map::process_timed_events(t_adventure_frame *)	faa2095b0855	exact with both; compiled without self and without the second is_game_over: all 34 calls. The debug build calls execute of the script through the table of virtual functions (+12), and update_state has another place in it (-3)
+t_adventure_map::read(std::streambuf &, t_progress_handler *, const t_network_player_map *)	1aba5b800d32	compiled without Complete's parts: all 142 calls of 2002; left: 1 byte in front of set_seed and 8 in front of initialize, not known; 18 are the place of i in the frame, 3 the size of t_saved_combat below 128. 2002: new t_player without the map, player->read unchecked, m_saved_combat = 0 only below version 34, two memory buffers of the map from version 26, the score goes to m_carry_in_data as well with an assert of its own (not exact in Complete), no passwords, no expansion, no turn time at the end
+t_adventure_map::read_caravans(std::streambuf &, int)	2fa0686cf7ea	exact with both; compiled without m_next_caravan_id and the caches: equal in all 19 calls
+t_adventure_map::read_from_map(std::streambuf &, const t_campaign_file_ref &, int, bool, bool, t_progress_handler *, const t_player_setup *, t_difficulty, int, t_counted_const_ptr<t_carryover_data>, bool, bool)	ef1bf6c58f2c	compiled without Complete's parts: the calls of 2002 at their distances but for 12 bytes at read_tile (the counter lies below 0x80 in the frame there). 2002: one member set from an int parameter in front of increment_maximum (which one is not known), header.is_present[i], distribute_artifacts without by_color, start_event_record as the last call, read_tile gets the handler; no password, no guards_can_move, no distribute_human_heroes, no record_replay_shroud of the players. header.is_present[i] and start_event_record at the end were tried: not exact in Complete
+t_adventure_map::read_replay_events(std::streambuf &, int)	b974b6f12c95	exact with both; compiled without the three caravan events and the checks, with event->set_handler(bound_handler(*this, &t_adventure_map::adventure_event_finished)) in front of attach_event_to_cache: equal in all 48 calls. Complete has the playback in place of the handler
+t_adventure_map::rebuild_shroud_transitions()	98cbafd923ba	2002 has the text of rebuild_shroud_transitions(int team) in the loop: compiled so, size 0x155 and all 12 calls equal. Complete split it off
+t_adventure_map::record_replay_shroud(t_memory_buffer &, t_memory_buffer &)	bf074f1b7bae	exact with both; compiled with the two buffers as members of the map, without parameters: equal in all 15 calls if a function without arguments is called on each buffer behind its block. Which one is not known, pubsync() has the length
+t_adventure_map::remove_caravan(t_counted_ptr<t_caravan>)	728f5b0bc71c	exact with both; compiled without the event and the cache: equal in all 13 calls, with assert(false) where the caravan is not found
+t_adventure_map::set_players(const t_map_header &, const t_player_setup *)	b2e073ad401c	exact with both; compiled with t_player(bool, int) and without set_can_be_human: equal in all 28 calls
+t_adventure_map::start_event_record()	a8611c75ce46	exact with both; compiled without the loop over the objects, which is Complete's: equal, no call
+t_adventure_map::t_adventure_map()	dde1e0b17f74	exact with both; it has no statement but initialize(), so the 15 places that differ are members: the debug build constructs one more behind the event header and one string less in front of the obelisks. Which ones is not known
+t_adventure_map::t_adventure_map(int, int, int, t_difficulty, int, bool, int)	d0f5764ce315	exact with both; compiled without expansion, which is Complete's: only the members differ, as in the constructor without parameters
+t_adventure_map::update_event_buffer()	71dcf7132781	exact with both; the debug build takes a number and has another algorithm of 18 calls, which is not worked out
+t_adventure_map::write(std::streambuf &, t_progress_handler *, t_counted_ptr<t_saved_combat>)	68ffba60a408	compiled without Complete's parts: all 132 calls of 2002 at their distances, but for 12 bytes at get_row_start (point.level lies 4 bytes nearer to ebp, the older header is that much smaller). Complete's: the fields of the header from is_network_game on without turn_duration, the loop over the players, the counted saved combat, m_can_choose_position, m_turn_time, the variable vertex_count and its / 2. 2002 writes two memory buffers of the map behind the ids. The caravans are in 2002 already
+t_adventure_map::write_caravans(std::streambuf &) const	b580f2115cbe	exact with both; compiled without m_next_caravan_id and the caches: equal in all 14 calls
+t_adventure_map::~t_adventure_map()	480262753721	exact with both; compiled without the loop over the players, and with the first object alone (`int id = m_first_object_id; if (id != -1)`) where Complete visits all of them: equal up to the destructors of members, of which the debug build has one more. Which one is not known

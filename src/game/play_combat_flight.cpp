@@ -19,7 +19,7 @@
 VA(0x007dd400, 0x281)
 t_play_combat_flight::t_play_combat_flight(t_combat_creature& creature, t_map_point_3d const& end,
                                            t_handler_1<t_combat_creature&> handler)
-	: t_counted_idle_processor(0, 20), t_counted_animation(creature.get_battlefield()), m_creature(creature), m_handler(handler),
+	: t_counted_idle_processor(20), t_counted_animation(creature.get_battlefield()), m_creature(creature), m_handler(handler),
 	  m_end(end)
 {
 	t_battlefield& battlefield = m_battlefield;

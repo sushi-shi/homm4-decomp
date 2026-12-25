@@ -19,6 +19,6 @@ t_random_staff::place(t_adventure_map &, const t_adv_map_point &)	1f5aa7d3a711	r
 t_random_staff::t_random_staff(const std::string &)	b4f911769096	read beside 2002, nothing lost
 t_random_tome::place(t_adventure_map &, const t_adv_map_point &)	1533dc55ad71	read beside 2002, nothing lost
 t_random_tome::t_random_tome(const std::string &)	b4f911769096	read beside 2002, nothing lost
-t_adv_artifact::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	c585e4f7a386	equal to 2002 now, exact with both: the type of the artifact is a local; before: read beside 2002, nothing lost
+t_adv_artifact::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	58185b147ccf	equal to 2002 now, exact with both: the type of the artifact is a local; before: read beside 2002, nothing lost
 t_adv_artifact::t_adv_artifact(const std::string &, const t_qualified_adv_object_type &)	7084f67b89c9	equal to 2002 now, exact with both: the type of the artifact is a local; before: read beside 2002, nothing lost
 t_adv_artifact::t_adv_artifact(t_artifact_type)	4b87b68bcb90	exact with both: the model is a local that nobody reads (+3). Equal to 2002 (0x1d4) when m_is_combined is taken out of t_artifact for a test: 4 bytes less keep this within 0x80 of the frame; before: read beside 2002, nothing lost

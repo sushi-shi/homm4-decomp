@@ -12,4 +12,4 @@ t_options_dialog::ok_clicked(t_button *)	9736b5acd81b	read beside 2002, no diffe
 t_options_dialog::quick_combat_clicked(t_button *)	e710f1850ed6	read beside 2002, no difference
 t_options_dialog::resolution_clicked(t_button *, int)	0d83fd20d5d2	read beside 2002, no difference
 t_options_dialog::show_move_path_clicked(t_button *)	6116224e249d	read beside 2002, no difference
-t_options_dialog::t_options_dialog(t_window *)	3547f2d38b71	read beside 2002, no difference
+t_options_dialog::t_options_dialog(t_window *)	f1909d316b7e	read beside 2002, no difference

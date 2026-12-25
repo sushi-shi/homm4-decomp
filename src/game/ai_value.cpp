@@ -344,6 +344,16 @@ float ai_value_of_additional_spell_points(t_hero const* hero, int spell_points)
 	return (float(maximum + spell_points) / maximum - 1.0f) * value;
 }
 
+// Dead in retail (never called): what the function below computes, with the numbers of any creature.
+//
+// Evidence: size and both calls are those of the debug build, sqrt() with a quotient of two of the
+// parameters and then a product with the third. Chosen for the match, not proven: which of the three
+// is which, and the operators, as the other three would fit as well. They follow the function below.
+float ai_value_of_additional_hit_points(float additional_defense, float defense, float value)
+{
+	return sqrt(additional_defense / defense) * value;
+}
+
 VA(0x005195d0, 0x4c)
 float ai_value_of_additional_hit_points(t_creature_stack const* stack, int hit_points)
 {

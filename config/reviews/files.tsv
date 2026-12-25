@@ -631,7 +631,7 @@ src/game/debug_message.cpp	4	0	the texts of the two functions are ours
 include/game/creature_bank.h	0	0	read twice
 src/game/creature_bank.cpp	25	0	read twice; five errors of the original; set_reward is a byte longer than in 2002
 include/game/creature_traits.h	2	0	-
-src/game/creature_traits.cpp	24	0	2002 has is_ownable, whose two creatures nothing names
+src/game/creature_traits.cpp	24	0	which two creatures is_ownable leaves out is chosen
 include/game/default_artifacts.h	0	0	-
 src/game/default_artifacts.cpp	96	0	-
 

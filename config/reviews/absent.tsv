@@ -70,7 +70,6 @@ adventure_map	?stop_event_playback@t_adventure_map@@QAEXXZ	reworked	adventure_ev
 adventure_map_window	?attempt_retreat@@YA_NPAVt_army@@W4t_direction@@PAVt_adventure_map_window@@@Z	reworked	adventure_map_window.cpp	check_enemy_attack asked it until version 2.2 and Complete does not. The source has it; as a static function that nobody calls it is in no object.
 adventure_path_finder	?validate_water_step@t_adventure_path_finder@@IBE_NABUt_path_step@@@Z	not determinable		It returns a constant, true or false.
 ai_value	?ai_value_of_abstract_artifact@@YAMABVt_creature_array@@W4t_artifact_type@@@Z	not determinable		Size and calls do not settle the body.
-ai_value	?ai_value_of_additional_hit_points@@YAMMMM@Z	not determinable		Size and calls do not settle the body.
 army_dialog_base	?backpack_down_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
 army_dialog_base	?backpack_up_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
 battlefield	?find_nearest_town@t_battlefield@@QBEPAVt_town@@_NAA_N1@Z	reworked	t_combat_escape_data::find_towns	Complete's t_combat_escape_data looks for the towns.
@@ -95,7 +94,6 @@ combat_window	?net_async_receive@t_combat_window@@IAE_NKPAEI@Z	reworked	process_
 combat_window	?net_send_acting_creature@t_combat_window@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?net_send_begin_ranged_attack@t_combat_window@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?place_terrain@@YAXAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@1PBH@Z	reworked	place_terrain	Complete gives it the random number generator.
-creature_traits	?is_ownable@@YA_NW4t_creature_type@@@Z	not determinable		Two creature types, but nothing says which. The campaign editor has is_sea_creature (0x4d0e40) without it.
 dialog_campaign_selection	?add_text@t_campaign_selection_dialog@@IAEPAVt_text_window@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0H_N1@Z	dropped		The function create_text is empty in 2002, and only it needs add_text.
 dialog_campaign_selection	?create_text@t_campaign_selection_dialog@@IAEXXZ	dropped		The function create_text is empty in 2002, and only it needs add_text.
 dialog_campaign_selection	?chaos_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	reworked	dialog_campaign_selection.cpp:172	Complete makes the buttons in a loop, with the campaign as the argument of one handler.

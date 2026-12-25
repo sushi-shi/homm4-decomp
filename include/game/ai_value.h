@@ -63,6 +63,7 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, 
 float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int damage);
 float ai_value_of_additional_damage(t_creature_stack const* stack, int damage);
 float ai_value_of_additional_damage(t_creature_stack const* stack, int low, int high);
+float ai_value_of_additional_hit_points(float additional_defense, float defense, float value);
 float ai_value_of_additional_hit_points(t_creature_stack const* stack, int hit_points);
 float ai_value_of_additional_move_speed(t_creature_stack const* stack, int speed);
 float ai_value_of_additional_speed(t_creature_stack const* stack, int speed);

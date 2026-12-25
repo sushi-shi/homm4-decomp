@@ -1,5 +1,7 @@
 # Matching one function
 
+(A function that is exact and may still be written otherwise than the original: [The second target](second-target.md).)
+
 This goes through one function from the machine code to a score of 100%. The function is
 `insert_commas` in the unit `abbreviate_number`, which writes 1234567 as 1,234,567.
 
@@ -508,9 +510,11 @@ in two rows (measured with small sources):
 2. classes with a member function defined outside of the class, together with function templates and the members of
    `std::_Tree`, in the order in which they are asked for.
 
-A static data member defined outside does not move a class to the second row. A `typedef`, a reference or a pointer does not
-complete a class; a member access, `sizeof`, a parameter by value in a definition or an inline function that uses it does. So
-when `homm4 order` says `read order` for a member of a template, first ask where its members are defined.
+In a class of the second row a constructor with its body in the class still stands in the first: `t_cached_ptr` has its
+copy constructor there, and its destructor in the second. A static data member defined outside does not move a class to
+the second row. A `typedef`, a reference or a pointer does not complete a class; a member access, `sizeof`, a parameter
+by value in a definition or an inline function that uses it does. So when `homm4 order` says `read order` for a member
+of a template, first ask where its members are defined.
 
 ## What the order of code and data says
 
@@ -528,6 +532,30 @@ when `homm4 order` says `read order` for a member of a template, first ask where
   defined, and its address does not tell where that is. Its strings and real numbers do: they are written while the source is
   read. Of the 52 static functions that have one of their own, and a caller that has one too, 49 are defined above the caller
   and 3 below it (`army_dialog_base`, `artifact_properties`, `adv_temple`). So do not turn helpers round to stand below their users.
+- **A destructor that the class does not declare** counts as written in the function that first needs it. A static function
+  whose code stands in front of it, behind the same user, is defined above that user: `~t_combat_obstacle_placer` behind
+  `draw_moat`.
+- **An inline function among the instances at the end of a unit**, far behind its first user, is a template: VC6 does not show the
+  arguments of a function template in the name. `greatest_common_divisor` is one.
+- **A member of a class template that stands a round or two too late with us** was asked for by ordinary code in the original, and
+  with us only by other templates. Look for a class that is no template and uses it inline. In `adventure_ai` the constructor of
+  `basic_ostream`, `_Init` and `setg` of `basic_streambuf` stand early because the unit includes `<strstream>`.
+- **A list, map or vector of a header that comes too early with us**: a header of ours includes the other, where the original only
+  declares its class and the sources include it. `creature_array.h` and `town.h` do not include the two caches of the computer
+  player; the sources that use them do.
+- **The first includes of a source** are the headers of all classes that it implements: `adventure_ai.cpp` begins with
+  `adventure_ai.h`, `ai_army_builder.h` and `creature_purchaser.h`.
+- **Members of a class template that stand a round too early** are defined outside of the class in the original. This compiler takes no
+  `typename t_base::t_name` in the result of such a function; a typedef in the class itself works (`t_overlay_adv_object_image_base`).
+- **Two instances with equal bodies**: LINK keeps some functions of the one and some of the other. If each of the two groups is in
+  order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
+- **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
+- **`template class ...;`** writes the members in the order in which the class declares them, and the overloads of one name in the
+  reverse order. Where they are defined does not matter (measured with a small source). `t_actor_model` is the example.
+- **`std::vector<...>::iterator` in a declaration** completes the vector, a pointer to the element does not, and both have the same
+  decorated name.
+- **Two inline functions of a header in the reverse order** name the one that is defined behind its class.
+- **`bitset::test`** in the round of its first user is a call in the source, and in the next round it comes from `operator[]`.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In
   `adventure_frame` `function_2_handler` in front of `function_3_handler` showed that the helpers of the skill cheat are defined
   above `learn_skill_cheat`, although their code stands behind it.

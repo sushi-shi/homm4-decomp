@@ -43,11 +43,7 @@ namespace mini_map_renderer_details
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
-		// Evidence: 2002 has it as an ordinary function in front of add_renderer. Complete, which added the third member, is
-		// inline here: with the ordinary one the state of the unwinding is stored before the members and not behind them.
-		t_internal_map_data(t_abstract_adventure_map const& adventure_map) : m_map(adventure_map)
-		{
-		}
+		t_internal_map_data(t_abstract_adventure_map const& adventure_map);
 
 		void add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map);
 		int  remove_renderer(t_mini_map_renderer* renderer);
@@ -104,13 +100,13 @@ namespace
 	VA(0x0079eab0, 0x86)
 	t_internal_map_data* get_map_data_ptr(t_abstract_adventure_map const& adventure_map)
 	{
-		t_map_data_map&          map_data_map = *get_map_data_map_ptr();
-		t_map_data_map::iterator map_data = map_data_map.find(&adventure_map);
+		t_map_data_map const&          map_data_map = *get_map_data_map_ptr();
+		t_map_data_map::const_iterator map_data = map_data_map.find(&adventure_map);
 
 		t_internal_map_data* result;
 
 		if (map_data != map_data_map.end())
-			result = (*map_data).second.get();
+			result = map_data->second.get();
 		else
 			result = 0;
 		return result;
@@ -553,12 +549,12 @@ t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer& renderer, t_mini_map_re
 		m_map_data = m_map_data_map->insert(std::make_pair(&m_map, map_data)).first;
 	}
 	else
-		(*m_map_data).second->add_renderer(&m_renderer, m_tile_color_map);
+		m_map_data->second->add_renderer(&m_renderer, m_tile_color_map);
 }
 
 t_mini_map_renderer::t_impl::~t_impl()
 {
-	if ((*m_map_data).second->remove_renderer(&m_renderer) == 0)
+	if (m_map_data->second->remove_renderer(&m_renderer) == 0)
 		m_map_data_map->erase(m_map_data);
 }
 
@@ -604,6 +600,10 @@ void t_mini_map_renderer::t_impl::on_visibility_changed(int team, int level, t_v
 		on_terrain_changed(points);
 }
 
+// Draws the tiles inside of the rectangle, and over them the frame of the part that the adventure window shows.
+//
+// Evidence: the local pointer to the tile color map. The number of variables in front decides the order of a product in view_to_mini,
+// which is copied here; with the pointer it is the game's with both compilers. The game of 2002 had no tile colors yet.
 VA(0x007a0470, 0x382)
 void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 {
@@ -619,9 +619,10 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 			shroud_transition_map = 0;
 
 		std::vector<unsigned short> tile_colors;
+		t_tile_color_map const*     tile_color_map = m_tile_color_map.get();
 
-		if (m_tile_color_map.get() != 0)
-			build_tile_color_table(m_tile_color_map->get_max_color() + 1, tile_colors);
+		if (tile_color_map != 0)
+			build_tile_color_table(tile_color_map->get_max_color() + 1, tile_colors);
 
 		int                  map_size = m_map.get_size();
 		int                  view_area = m_view_size.x * m_view_size.y;
@@ -729,6 +730,14 @@ void t_mini_map_renderer::t_impl::on_removing_adv_object(int object_id)
 void t_mini_map_renderer::t_impl::refresh()
 {
 	dirty(t_screen_rect(0, 0, m_view_size.x, m_view_size.y));
+}
+
+// Evidence: 2002 has it in front of add_renderer. Complete, which added the third member, has it here: the destructor that the
+// compiler makes for the class stands behind get_object_extent, and with a constructor above its caller the state of the
+// unwinding is stored before the members and not behind them.
+t_internal_map_data::t_internal_map_data(t_abstract_adventure_map const& adventure_map)
+	: m_map(adventure_map)
+{
 }
 
 void t_internal_map_data::on_adv_object_moved(int object_id)

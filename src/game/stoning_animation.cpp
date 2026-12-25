@@ -61,6 +61,9 @@ void t_stoning_animation::on_idle()
 	m_battlefield.invalidate(m_creature);
 }
 
+static int const k_frozen_brightness = 500; // in parts of 256, as the saturation
+static int const k_frozen_saturation = 400;
+
 VA(0x008790a0, 0x141)
 t_freeze_animation::t_freeze_animation(t_combat_creature& creature)
 	: t_counted_idle_processor(10000 / get_combat_animation_speed()), t_counted_animation(creature.get_battlefield()),
@@ -78,7 +81,7 @@ void t_freeze_animation::on_idle()
 
 	if (hue_delta == 256)
 	{
-		if (saturation == 400)
+		if (saturation == k_frozen_saturation)
 		{
 			t_counted_ptr<t_freeze_animation> self(this); // the creature lets it go
 
@@ -95,14 +98,14 @@ void t_freeze_animation::on_idle()
 		brightness = 256;
 	}
 	brightness += 15;
-	if (brightness > 500)
-		brightness = 500;
+	if (brightness > k_frozen_brightness)
+		brightness = k_frozen_brightness;
 	saturation += 25;
-	if (saturation >= 400)
+	if (saturation >= k_frozen_saturation)
 	{
 		set_delay(40000 / get_combat_animation_speed()); // the blue creature stays for a while
-		saturation = 400;
-		brightness = 500;
+		saturation = k_frozen_saturation;
+		brightness = k_frozen_brightness;
 	}
 	m_creature.set_color(430, 256, saturation, brightness);
 	m_battlefield.invalidate(m_creature);

@@ -204,9 +204,9 @@ VA(0x00716970, 0x1f3)
 void t_area_spell::evaluate_targets(t_ai_area_target_list& targets) const
 {
 	t_battlefield&                   battlefield = m_battlefield;
-	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	t_combat_creature_list::iterator other;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator other;
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
 
 	for (; iterator != end; ++iterator)
 	{
@@ -257,7 +257,7 @@ t_combat_spell::t_action_list t_area_spell::generate_combat_ai_action_list(t_com
 		return list;
 	for (iterator = targets.begin(); iterator != targets.end(); ++iterator)
 	{
-		if (best == 0 || (*iterator).value > best->value)
+		if (best == 0 || iterator->value > best->value)
 		{
 			best = &*iterator;
 			m_target = best->position;

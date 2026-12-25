@@ -1,13 +1,18 @@
 """homm4.sema.inlines - every inline function and macro, and the places where one of them may be written out by hand.
 
-  homm4 sema inlines TARGET...       a unit (its source and the header of the same name), a file or a function (`class::name`). The first
-                                     line of a function says how it compares with 2002 and who has read it
+  homm4 sema inlines TARGET...       a unit (its source and the header of the same name), a file or a function (`class::name`, or one
+                                     of several with the name: 'class::name(int) const'). The first line of a function says how it
+                                     compares with 2002 and who has read it
       --todo                         only what is left to read: first the functions that 2002 has otherwise, then those that it does not
                                      have; those equal to 2002 are only counted, unless a macro could hide in one
       --least N                      rows of less weight are left out (3); a member, a call or a rare number counts 2, an operator 1
       --equal                        the similar rows of every function, also where 2002 speaks against them
       --row                          the targets are rows: what they are, their forms, who calls them
-      --read --by WHO [--note TEXT]  writes to the ledger that WHO has read these functions
+      --read --by WHO [--note TEXT]  writes to the ledger that WHO has read these functions. A function that somebody has read and that
+                                     is still the same keeps its reader and its note, unless the target is the function itself; one that
+                                     has changed since is entered anew, with the old note behind "before:". Of several functions with
+                                     one name each is named by its signature
+      --read --again                 these too, under the new reader and with the new note
   homm4 inlines --progress           how many functions 2002 settles, how many differ from it or are Complete's alone, how many of them
                                      are still to be read; the table is build/inlines-state.tsv. It also counts the distances that
                                      `sema inlines` proposes by, so run it after a merge
@@ -328,28 +333,51 @@ def functions_of(file: str) -> list[dict]:
     return [one for one in trees.read(owner()[file]) if one["file"].endswith("/" + file)]
 
 
+def files_of(target: str) -> list[str]:
+    """The files that a target means, a unit's source and the header of the same name; none if it is a function."""
+    name = target.rpartition("/")[2]
+    return [file for file in ([name] if "." in name else [f"{name}.cpp", f"{name}.h"]) if file in owner()]
+
+
 def chosen(targets: list[str]) -> list[tuple[str, list[dict]]]:
-    """(file, functions) that the targets mean. A unit is its source and the header of the same name."""
+    """(file, functions) that the targets mean."""
     found = []
     for target in targets:
-        name = target.rpartition("/")[2]
-        files = [file for file in ([name] if "." in name else [f"{name}.cpp", f"{name}.h"]) if file in owner()]
-        if files:
+        if files := files_of(target):
             found += [(file, functions_of(file)) for file in files]
             continue
-        word = re.compile(rf"\b{re.escape(target.rpartition('::')[2])}\b")
-        for file in sorted(path.name for path, text in scan.texts().items() if path.name in owner() and word.search(text)):
-            if own := [one for one in functions_of(file) if one["name"] == target or one["name"].endswith("::" + target)]:
-                found.append((file, own))
-        if not found:
+        if not (own := functions_named(target)):
             die(f"{target}: no unit, file or function with a body has this name")
+        found += own
     return found
+
+
+def functions_named(target: str) -> list[tuple[str, list[dict]]]:
+    """(file, functions) of a function by its name, or by its title: `class::name(int) const` is one of several with the name."""
+    name = without_arguments(target)
+    class_, _, member = name.rpartition("::")
+    wanted, titled = "".join(target.split()), "".join(target.split()) != "".join(name.split())
+
+    def meant(one: dict) -> bool:
+        own = "".join(one["title"].split()) if titled else one["name"]
+        return own == wanted or own.endswith("::" + wanted)
+
+    # Where it is written: behind its class, or in the class. A constructor's name alone stands in nearly every file.
+    word = rf"(?<!\w){re.escape(member)}(?!\w)"
+    there = [rf"\b{re.escape(patterns.last(class_))}\s*(?:<[^<>]*>\s*)?::\s*{word}\s*\(|\b(?:class|struct)\s+{re.escape(patterns.last(class_))}\b[^;(){{}}]*\{{"] \
+        if class_ else []
+    for text_of_it in map(re.compile, [*there, word]):
+        files = sorted(path.name for path, text in scan.texts().items() if path.name in owner() and text_of_it.search(text))
+        if found := [(file, own) for file in files if (own := [one for one in functions_of(file) if meant(one)])]:
+            return found
+    return []
 
 
 def comparisons(wanted: list[tuple[str, list[dict]]]) -> dict[tuple[str, int], Debug]:
     """What 2002 has of these functions. An inline function has its copy in the units that use it: the one that the last count has found
     is asked, and the first one of 2002. A unit is compiled only if its source or header has changed since its debug object was made."""
-    first = {row.home: row.first for row in database()["rows"] if row.first in scan.units()}
+    known = scan.units()
+    first = {row.home: row.first for row in database()["rows"] if row.first in known}
     counted, units = counted_in(), {}
     for file, functions in wanted:
         units.setdefault(owner()[file])
@@ -364,12 +392,13 @@ def comparisons(wanted: list[tuple[str, list[dict]]]) -> dict[tuple[str, int], D
         print("[a debug object cannot be made from the source as it is: what follows compares the last one]")
     found = {}
     for unit in units:
-        for place, debug in beside(unit).items():
+        for place, debug in beside(unit, files).items():
             if place not in found or STATES.index(debug.state) < STATES.index(found[place].state):
                 found[place] = debug
     return found
 
 
+@cache
 def lacking(unit: str) -> dict[tuple[str, int], list[str]]:
     """(file, line) of a function that is not equal -> what the game's code has more often than ours, and the rows that would bring it."""
     path = report.REPORT / f"{unit}.json"
@@ -567,15 +596,44 @@ def render(node: list) -> str:
 def enter(args: argparse.Namespace) -> int:
     if not args.by:
         die("--read wants --by WHO")
-    for file, functions in chosen(args.target):
+    wanted, named, count = defaultdict(dict), set(), Counter()
+    for target in args.target:
+        found = chosen([target])
+        if not files_of(target) and len(titles := [one["title"] for _, functions in found for one in functions]) > 1:
+            die(f"{target} is {len(titles)} functions, and a note is about one. Name those that you have read:\n"
+                + "\n".join(f"  '{title}'" for title in titles))
+        for file, functions in found:
+            wanted[file] |= {one["title"]: one for one in functions}
+            if not files_of(target):
+                named |= {(file, one["title"]) for one in functions}
+    for file, functions in wanted.items():
         have = ledger(file)
-        for one in functions:
-            have[one["title"]] = dict(zip(READ, [one["title"], mark(one), args.by, args.note or "-"]))
+        for title, one in functions.items():
+            old, note = have.get(title), args.note or "-"
+            if old and old["hash"] == mark(one):
+                if not (args.again or (file, title) in named):
+                    count["left alone"] += 1
+                    continue
+            elif old:
+                note = with_former(note, old["note"])
+            count["renewed" if old else "new"] += 1
+            have[title] = dict(zip(READ, [title, mark(one), args.by, note]))
         now = {one["title"] for one in functions_of(file)}
+        count["gone from the source"] += len(have.keys() - now)
         tsv.write(LEDGER / f"{file}.tsv", READ, [[row[name] for name in READ] for name, row in sorted(have.items()) if name in now],
                   "Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.")
-        print(f"[{file}: {len(functions)} functions entered]")
+    counts = ", ".join(f"{count[what]} {what}" for what in ("new", "renewed", "left alone", "gone from the source"))
+    print(f"[{', '.join(wanted)}: {counts}]")
     return 0
+
+
+def with_former(note: str, former: str) -> str:
+    """The note of who has read a changed function, and the one of before; the same words are not said twice."""
+    if former == "-":
+        return note
+    if note == "-":
+        return former if former.startswith("before: ") else f"before: {former}"
+    return former if former == note or former.startswith(f"{note}; before: ") else f"{note}; before: {former}"
 
 
 @cache
@@ -776,7 +834,7 @@ def options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--least", type=float, default=LEAST)
     parser.add_argument("--by")
     parser.add_argument("--note")
-    for name in ("--equal", "--todo", "--row", "--read"):
+    for name in ("--equal", "--todo", "--row", "--read", "--again"):
         parser.add_argument(name, action="store_true")
     parser.set_defaults(run=lambda args: show_rows(args.target) if args.row else enter(args) if args.read else show(args))
 

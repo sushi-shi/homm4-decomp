@@ -73,9 +73,13 @@ t_dialog_magic_gem::t_dialog_magic_gem(t_adventure_frame* frame)
 {
 }
 
+// Evidence: without a type in front, as in dialog_mana_vortex: 2002 names it as a function that returns int, but no value is
+// returned. set_center_horizontal(true) as in the other dialogs of this kind; set_justification has the same code in both builds,
+// but with it the inliner decides otherwise in five places. The offset of the hero window is one variable, and the
+// width of the ring has none: only so do the code of both builds and a register at m_text in 2002 agree.
 VA(0x006c0250, 0x1320)
-void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type,
-                                     t_stationary_adventure_object& object)
+t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type,
+                                t_stationary_adventure_object& object)
 {
 	t_screen_point        origin(0, 0);
 	t_screen_point        position(0, 0);
@@ -106,21 +110,21 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 	t_screen_rect ring_rect = m_bitmaps->find("hero_rings")->get_rect();
 
 	int window_width = m_hero_window->get_width();
-	int ring_width = ring_rect.width();
+	int offset = ring_rect.width() / 2 - window_width / 2;
 
-	m_hero_window->move(ring_rect.top_left() + t_screen_point(ring_width / 2 - window_width / 2, 0));
+	m_hero_window->move(ring_rect.top_left() + t_screen_point(offset, 0));
 	m_hero_index = 0;
 	hero_selection_change(0, 0);
 
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(18), rect, this, object.get_text("name"), t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	m_text = object.get_text("initial");
 	rect = m_bitmaps->find("text")->get_rect() + origin;
 	text_window = new t_text_window(get_font(18), rect, this, m_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	t_help_block const&          help = get_help_block("shared");
@@ -152,7 +156,7 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 	window = new t_bitmap_group_window(icons, position, icon_name, this);
 	rect = m_bitmaps->find("icon_text")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, this, icon_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_center_vertical(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 

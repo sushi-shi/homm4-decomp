@@ -31,8 +31,6 @@
 
 #include "va.h"
 
-extern t_external_string const k_text_resurrect_heroes;
-
 int const k_movement_per_day = 3000; // of a caravan
 
 DATA(0x00ab8978)
@@ -157,7 +155,9 @@ static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& 
 	return left_type < right_type;
 }
 
-// Not exact: the original stops copying two calls earlier, at find("to_town_released"): it lacks 48 to 108 tuples in front.
+// Open: exact with the compiler of the Chinese build. This build stops copying one call earlier, at the find behind the last
+// text window: the calls copied in front of it are 19 to 25 tuples larger in the original. The order of the calls and the
+// statements agree with 2002 and with US 2.2. Two set_center_horizontal or an unread t_pixel_24 suit this build alone.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -620,7 +620,9 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 }
 
 // Takes the places out of the lists that do not belong to the player any more.
-// Not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator.
+// Not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator. The Mac has these
+// statements in this order. With a result for each arm (`next = i` or `next = i - 1`) and `i = next + 1` as the step 16
+// instructions differ, because the result has a register of its own. None of the forms tried with one iterator comes near.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()
 {
@@ -1103,7 +1105,9 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Not exact: the original copies the destructor of the last text for several creatures: 17 to 57 tuples more in here.
+// Open: the original copies the destructor of the last text for several creatures. The function itself costs 17 to 57 tuples
+// more there, by this build and by the Chinese one. Only the argument of m_buy_button->enable is not in 1.x, and it is
+// one expression (its value is an int). Style alone would do it: braces round the single statements of the second half.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

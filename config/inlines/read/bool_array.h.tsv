@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_bool_array::operator[](int)	f2177db431bb	h4-combatwin	unknown in 2002, nothing lost
+t_bool_array::operator[](int) const	51be0ed8378c	h4-combatwin	unknown in 2002, nothing lost
+t_bool_array::t_bool_array()	b4f911769096	h4-combatwin	unknown in 2002, nothing lost

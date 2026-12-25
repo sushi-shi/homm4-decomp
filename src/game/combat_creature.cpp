@@ -889,7 +889,7 @@ int t_combat_creature::get_speed() const
 VA(0x005edb60, 0x7)
 t_combat_label* t_combat_creature::get_label() const
 {
-	return m_label.get();
+	return m_label;
 }
 
 VA(0x005edb70, 0x33)
@@ -1321,7 +1321,7 @@ void t_combat_creature::get_melee_effect(t_combat_creature const& target, int di
 	int& target_damage = result[&target];
 	int  low = get_damage_low();
 	int  high = get_damage_high();
-	int  damage = number * (low + high) / 2;
+	int  damage = (low + high) * number / 2;
 	int  movement = get_combat_movement();
 
 	if (distance < 0 || distance > movement)
@@ -1370,6 +1370,7 @@ void t_combat_creature::get_melee_effect(t_combat_creature const& target, int di
 	}
 
 	t_combat_creature_list::iterator it;
+	t_combat_creature_list::iterator end = creatures.end();
 
 	for (it = creatures.begin(); it != creatures.end(); ++it)
 		get_melee_effect(**it, distance, result);
@@ -1409,7 +1410,7 @@ int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell
 	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
 }
 
-// Folded with change_spell_points.
+// Dead in retail (never called): does the same as change_spell_points.
 void t_combat_creature::increase_spell_points(int amount)
 {
 	m_spell_points += amount;
@@ -3248,51 +3249,59 @@ void t_combat_creature::set_martyr_protector(t_counted_ptr<t_combat_creature> pr
 VA(0x005f5ec0, 0x312)
 t_direction t_combat_creature::get_wait_direction(t_direction direction, t_map_point_2d const& position) const
 {
-	if ((direction & 1) == 0)
-		return direction;
+	t_direction result = direction;
 
-	t_battlefield&                   battlefield = m_battlefield;
-	t_combat_creature_list::iterator it = battlefield.creatures_begin();
-	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	t_combat_creature const*         nearest = 0;
-	int                              direction_angle = get_angle(direction);
-	int                              nearest_distance;
-	int                              nearest_difference;
-
-	for (; it != end; it++)
+	if ((direction & 1) != 0)
 	{
-		if (is_friendly(**it))
-			continue;
-		if ((*it)->get_number() == 0)
-			continue;
+		t_battlefield&                   battlefield = m_battlefield;
+		t_combat_creature_list::iterator it = battlefield.creatures_begin();
+		t_combat_creature_list::iterator end = battlefield.creatures_end();
+		t_combat_creature const*         nearest = 0;
+		int                              direction_angle = get_angle(direction);
+		int                              nearest_distance;
+		int                              nearest_difference;
+		int                              angle;
 
-		int distance = get_edge_distance(**it, position);
+		for (; it != end; it++)
+		{
+			if (is_friendly(**it))
+				continue;
+			if ((*it)->get_number() == 0)
+				continue;
 
-		if (nearest != 0 && distance > nearest_distance)
-			continue;
+			int distance = get_edge_distance(**it, position);
 
-		int angle = get_angle((*it)->get_footprint_center() - get_footprint_center(position));
-		int difference = get_difference(direction_angle, angle);
+			if (nearest != 0 && distance > nearest_distance)
+				continue;
 
-		if (nearest != 0 && distance == nearest_distance && difference > nearest_difference)
-			continue;
-		nearest = it->get();
-		nearest_distance = distance;
-		nearest_difference = difference;
+			angle = get_angle((*it)->get_footprint_center() - get_footprint_center(position));
+
+			int difference = get_difference(direction_angle, angle);
+
+			if (nearest != 0 && distance == nearest_distance && difference > nearest_difference)
+				continue;
+			nearest = it->get();
+			nearest_distance = distance;
+			nearest_difference = difference;
+		}
+		if (nearest == 0)
+		{
+			if (direction > k_direction_south)
+				result = counter_clockwise(direction, 1);
+			else
+				result = clockwise(direction, 1);
+		}
+		else
+		{
+			angle = get_angle(nearest->get_footprint_center() - get_footprint_center(position));
+			angle = (angle - direction_angle + 720) % 360;
+			if (angle > 180)
+				result = counter_clockwise(direction, 1);
+			else
+				result = clockwise(direction, 1);
+		}
 	}
-	if (nearest == 0)
-	{
-		if (direction > k_direction_south)
-			return counter_clockwise(direction, 1);
-		return clockwise(direction, 1);
-	}
-
-	int angle = get_angle(nearest->get_footprint_center() - get_footprint_center(position));
-
-	angle = (angle - direction_angle + 720) % 360;
-	if (angle > 180)
-		return counter_clockwise(direction, 1);
-	return clockwise(direction, 1);
+	return result;
 }
 
 VA(0x005f61e0, 0x66)
@@ -4554,7 +4563,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 
 	write_abilities(stream, m_abilities);
 	put<unsigned char>(stream, m_is_underlay);
-	writer.write(m_label.get());
+	writer.write(m_label);
 	put<short>(stream, m_luck_bonus);
 	writer.write(m_magic_leech_client.get());
 	put<short>(stream, m_magic_resistance_bonus);

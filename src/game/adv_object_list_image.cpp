@@ -183,12 +183,12 @@ void t_adv_object_list_image::set_town(t_town* town)
 			m_layer_name = "fort";
 		else
 			m_layer_name = "village";
-		if (m_object.get() != town)
-		{
-			m_renderer = 0;
-			m_object = town;
-			m_thumbnail = get_town_thumbnail(town->get_type(), m_mode == k_mode_small ? k_small_size : k_large_size);
-			m_terrain = get_basic_terrain(town->get_terrain());
-		}
+	}
+	if (m_object.get() != town)
+	{
+		m_renderer = 0;
+		m_object = town;
+		m_thumbnail = get_town_thumbnail(town->get_type(), m_mode == k_mode_small ? k_small_size : k_large_size);
+		m_terrain = get_basic_terrain(town->get_terrain());
 	}
 }

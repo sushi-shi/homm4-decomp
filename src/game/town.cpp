@@ -11,6 +11,7 @@
 #include "adventure_map_window.h"
 #include "adventure_path_finder.h"
 #include "adventure_sounds.h"
+#include "ai_town_data_cache.h"
 #include "alignment_relationship.h"
 #include "army.h"
 #include "army_array.h"
@@ -66,7 +67,7 @@ static void give_spell_points(t_creature_array& army, int restored, int maximum)
 static void aid_adjacent_armies(t_town* town, int restored, int maximum);
 
 DATA(0x00ad0008)
-std::bitset<k_spell_count> const k_town_default_required_spells;
+std::bitset<k_spell_count> const k_town_default_required_spells = std::bitset<k_spell_count>();
 DATA(0x00acfff0)
 std::bitset<k_spell_count> const k_town_default_potential_spells = ~std::bitset<k_spell_count>();
 
@@ -781,8 +782,6 @@ bool t_not::test(t_town const* town) const
 	return !town->has(m_building);
 }
 
-static void init_requirements();
-
 VA(0x00893390, 0x11a)
 void ai_distribute_value_to_requirements(t_town* town, t_town_building building, float const* values, float* result)
 {
@@ -793,13 +792,6 @@ void ai_distribute_value_to_requirements(t_town* town, t_town_building building,
 
 	if (requires != 0)
 		requires->ai_distribute_value(town, values[building], result);
-}
-
-VA(0x00893900, 0x3f)
-bool is_legal(t_town_type town, t_town_building building)
-{
-	init_requirements();
-	return k_legal[town][building];
 }
 
 VA(0x008934b0, 0x258)
@@ -820,6 +812,22 @@ static void init_requirements()
 	initializer.chaos();
 	initializer.nature();
 	initializer.might();
+}
+
+VA(0x00893900, 0x3f)
+bool is_legal(t_town_type town, t_town_building building)
+{
+	init_requirements();
+	return k_legal[town][building];
+}
+
+// Dead in retail (never called), and incomplete: in 2002 (0x21f bytes) two more calls follow init(), at 0x1df and at 0x1f6.
+// By their distances the first asks a member function without arguments, stores its result in a member of the town, and the
+// second calls a function of another member. Which ones is not known; the empty name of the model is a guess too.
+t_town::t_town()
+	: t_abstract_town("")
+{
+	init();
 }
 
 VA(0x00893980, 0x21e)
@@ -1001,11 +1009,6 @@ bool t_town::adjust_population(int dwelling, int amount)
 	return true;
 }
 
-DATA(0x00acfb60)
-static t_external_string const k_all_requirements_met("all_requirements_met.town_build");
-DATA(0x00acfb48)
-static t_external_string const k_requires("requires.town_build");
-
 // Returns how many creatures have been bought. A gold_cost of less than 0 stands for the usual cost.
 VA(0x00894470, 0x8a)
 int t_town::hire_creatures(t_creature_type type, int count, int gold_cost)
@@ -1066,6 +1069,11 @@ int t_town::use_portal(int count, int gold_cost)
 	m_portal_experience -= count * traits.experience;
 	return count;
 }
+
+DATA(0x00acfb60)
+static t_external_string const k_all_requirements_met("all_requirements_met.town_build");
+DATA(0x00acfb48)
+static t_external_string const k_requires("requires.town_build");
 
 VA(0x00894920, 0x1e4)
 std::string t_town::get_requirements_text(t_town_building building) const
@@ -1420,7 +1428,7 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 }
 
 DATA(0x00acfb30)
-extern t_external_string const k_text_resurrect_heroes("town_resurrect_heroes.misc");
+t_external_string const k_text_resurrect_heroes("town_resurrect_heroes.misc");
 
 static void gain_spell_points(t_creature_array& army, t_town const& town);
 
@@ -1871,6 +1879,23 @@ int t_town::get_growth(t_town_building building) const
 	return growth;
 }
 
+// Dead in retail (never called).
+int t_town::get_growth(t_creature_type creature) const
+{
+	t_creature_traits const& traits = get_traits(creature);
+
+	if (traits.alignment != m_type)
+		return 0;
+
+	t_town_building building = traits.dwelling;
+	int             dwelling = building - k_building_dwelling_1;
+
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
+	if (!has(building))
+		return 0;
+	return get_growth(building);
+}
+
 DATA(0x00acfaa0)
 static t_external_string const k_weekly_growth_title("town_weekly_growth_title.misc");
 DATA(0x00acfa88)
@@ -2017,6 +2042,21 @@ static bool number_needs_decimal(int population)
 	return true;
 }
 
+// Dead in retail (never called).
+void t_town::display_growth_breakdown_window(t_creature_type type, t_window* window)
+{
+	t_creature_traits const& traits = get_traits(type);
+
+	if (traits.alignment != m_type)
+		return;
+
+	t_town_building building = traits.dwelling;
+	int             dwelling = building - k_building_dwelling_1;
+
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
+	display_growth_breakdown_window(building, window);
+}
+
 VA(0x00899930, 0x2d)
 int t_town::get_portal_population() const
 {
@@ -2072,7 +2112,7 @@ void t_town::neutral_growth()
 		if (!can_add(creature))
 			continue;
 
-		int& population = m_population[building - k_building_dwelling_1];
+		long& population = m_population[building - k_building_dwelling_1];
 		int  amount = (population * 2 / k_population_scale - get_creature_count(*this, creature)) / 3;
 
 		if (amount > 0)
@@ -2234,6 +2274,7 @@ static void aid_adjacent_armies(t_town* town, int restored, int maximum)
 	t_level_map_point_2d position = town->get_position();
 	t_level_map_point_2d point;
 	t_map_point_2d       cell;
+	t_map_point_2d       corner; // Dead in retail (never used)
 	t_map_point_2d       size = footprint.get_size();
 	t_map_point_2d       offset;
 	t_player*            owner = town->get_owner();
@@ -2261,10 +2302,13 @@ static void aid_adjacent_armies(t_town* town, int restored, int maximum)
 				{
 					t_army* army = dynamic_cast<t_army*>(&map->get_adv_object(*trigger));
 
-					if (army == 0 || army->is_boat())
+					if (army == 0)
 						continue;
-					if (same_team(owner, army->get_owner()))
-						give_spell_points(*army, restored, maximum);
+					if (army->is_boat())
+						continue;
+					if (!same_team(owner, army->get_owner()))
+						continue;
+					give_spell_points(*army, restored, maximum);
 				}
 			}
 		}
@@ -2543,6 +2587,8 @@ void add_spell(t_spell spell, std::vector<t_guild_spell>& spells, std::bitset<k_
 {
 	t_guild_spell guild_spell;
 
+	assert(spell >= 0 && spell < k_spell_count);
+	assert(is_teachable(spell));
 	assert(!chosen_spells[spell]);
 	guild_spell.spell = spell;
 	guild_spell.is_available = false;
@@ -2638,8 +2684,8 @@ VA(0x0089b490, 0xfd)
 inline void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& possible_spells,
                              std::bitset<k_spell_count>& chosen_spells, t_adventure_map& map)
 {
-	unsigned int number = random(possible_spells.count());
-	t_spell      spell;
+	int     number = random(possible_spells.count());
+	t_spell spell;
 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
@@ -2815,7 +2861,7 @@ bool t_town::write(std::streambuf& stream) const
 	for (i = 0; i < m_spells.size(); i++)
 		::write(stream, &m_spells[i], sizeof(m_spells[i]));
 	put<short>(stream, m_portal_creature);
-	put<int>(stream, m_portal_experience);
+	put(stream, m_portal_experience);
 	put<unsigned char>(stream, m_tavern_delay);
 	put<unsigned char>(stream, m_school_skills.size());
 	for (i = 0; i < m_school_skills.size(); i++)
@@ -2824,13 +2870,13 @@ bool t_town::write(std::streambuf& stream) const
 	assert(!has(k_building_grove) || !has(k_building_academy));
 	assert(!has(k_building_arena) || !has(k_building_academy));
 	if (has(k_building_grove) || has(k_building_arena) || has(k_building_academy))
-		put<int>(stream, m_single_use_id);
+		put(stream, m_single_use_id);
 	if (has(k_building_training_grounds))
-		put<int>(stream, m_training_grounds_id);
+		put(stream, m_training_grounds_id);
 	put<unsigned char>(stream, m_prisoners.size());
 	for (i = 0; i < m_prisoners.size(); i++)
 	{
-		put<int>(stream, m_prisoners[i].player_number);
+		put(stream, m_prisoners[i].player_number);
 		m_prisoners[i].hero->write(stream);
 	}
 	put(stream, m_treasury_income);
@@ -2882,7 +2928,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		m_portal_creature = static_cast<t_creature_type>(get<short>(stream));
-		m_portal_experience = get<int>(stream);
+		m_portal_experience = get<long>(stream);
 	}
 	if (version < 2)
 		m_tavern_delay = 0;
@@ -2960,13 +3006,13 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		if (has(k_building_grove) || has(k_building_arena) || has(k_building_academy))
-			m_single_use_id = get<int>(stream);
+			m_single_use_id = get<long>(stream);
 		if (has(k_building_training_grounds))
-			m_training_grounds_id = get<int>(stream);
+			m_training_grounds_id = get<long>(stream);
 	}
 	if (version == 8 || version == 9)
 	{
-		unsigned char unused = get<unsigned char>(stream);
+		bool unused = get<bool>(stream);
 	}
 	if (version < 12)
 		m_prisoners.clear();
@@ -2980,7 +3026,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			t_hero*         hero = new t_hero;
 
 			prisoner.hero = hero;
-			prisoner.player_number = get<int>(stream);
+			prisoner.player_number = get<long>(stream);
 			prisoner.hero->read(stream);
 			m_prisoners.push_back(prisoner);
 		}
@@ -2988,7 +3034,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	if (version < 13)
 		m_treasury_income = 0;
 	else
-		m_treasury_income = get<int>(stream);
+		m_treasury_income = get<unsigned long>(stream);
 	if (version < 14)
 		m_mana_vortex_delay = 0;
 	else
@@ -3435,7 +3481,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 				loser_is_local = true;
 		}
 	}
-	if (killed_creatures || heroes.size() != 0)
+	if (killed_creatures || !heroes.empty())
 	{
 		if (victor_is_local || loser_is_local)
 		{
@@ -3443,7 +3489,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 			t_hero_keyword_replacer replacer;
 
 			replacer.add_keyword("%town", get_name());
-			if (heroes.size() != 0)
+			if (!heroes.empty())
 			{
 				for (hero = heroes.begin(); hero != heroes.end(); hero++)
 					replacer.add_hero(hero->hero);

@@ -188,7 +188,7 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 
 	for (i = 0; i < m_prisoners.size(); i++)
 	{
-		t_hero* hero = m_prisoners[i].hero.get(); // not used
+		t_hero* hero = m_prisoners[i].hero.get(); // Dead in retail (never used)
 
 		window = new t_window(flag_rect, k_invisible, this);
 

@@ -28,8 +28,6 @@ Logger	?LogWrite@Logger@@IAEXHPBDPAD@Z	dropped	network_manager.h, network_peer.h
 Logger	?OpenLogFile@Logger@@IAE_NXZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
 Logger	?SetLevel@Logger@@QAEXH@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
 Logger	?Shutdown@Logger@@QAEXXZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
-abstract_stationary_adv_object	??0t_abstract_stationary_adv_object@@QAE@ABV?$t_resource_cache@Vt_adv_object_model@@@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
-adv_artifact	??0t_adv_spell_artifact@@QAE@W4t_artifact_type@@W4t_spell@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 adv_blacksmith	?activate_trigger@t_adv_blacksmith@@UAEXPAVt_army@@ABUt_adv_map_point@@W4t_direction@@PAVt_adventure_frame@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
 adv_blacksmith	?ai_value@t_adv_blacksmith@@UBEMABVt_adventure_ai@@ABVt_creature_array@@H@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
 adv_blacksmith	?calculate_purchase_options@t_adv_blacksmith@@IBEXAAV?$map@MHU?$less@M@std@@V?$allocator@H@2@@std@@ABVt_creature_array@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
@@ -74,8 +72,6 @@ adventure_frame	?on_idle@t_day_scroll@@UAEXXZ	reworked	day_scroll_window.cpp	Typ
 adventure_frame	?pause_turn_time@t_adventure_frame@@QAEXXZ	reworked	turn_duration_timer.cpp	Complete's t_turn_duration_timer does it itself.
 adventure_frame	?reset_turn_time@t_adventure_frame@@QAEXXZ	reworked	turn_duration_timer.cpp	Complete's t_turn_duration_timer does it itself.
 adventure_frame	?unpause_turn_time@t_adventure_frame@@QAEXXZ	reworked	turn_duration_timer.cpp	Complete's t_turn_duration_timer does it itself.
-adventure_map	?is_river@t_adventure_map@@QBE_NABUt_level_map_point_2d@@@Z	not determinable		An overload for the map beside the static is_river of combat_window that our source has.
-adventure_map	?record_set_owner_event@t_adventure_map@@QAE_NPAVt_army@@H@Z	not determinable		An overload that Complete does not call; our source has the other one.
 adventure_map	?adventure_event_finished@t_adventure_map@@QAEXPAVt_adventure_event_base@@@Z	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
 adventure_map	?event_playback_finish@t_adventure_map@@QAEXXZ	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
 adventure_map	?start_event_playback@t_adventure_map@@QAEXXZ	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
@@ -193,7 +189,6 @@ diff	?apply@t_diff@@QAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@00@Z	n
 drag_garrison	??0t_drag_garrison@@QAE@PBVt_bitmap_layer@@PAVt_garrison_button@@@Z	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
 drag_garrison	??1t_drag_garrison@@UAE@XZ	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
 drag_garrison	?accepted@t_drag_garrison@@UAEXPAVt_window@@@Z	dropped		t_drag_garrison had a vftable in 2002; Complete has no type information of it.
-enum_map	??0t_enum_map_base@@QAE@PBUt_string_pair@@0H@Z	not determinable		An overload that Complete does not call; our source has the other one.
 external_string	?get_list@t_external_string@@CA?AV?$t_shared_ptr@V?$list@PAVt_external_string@@V?$allocator@PAVt_external_string@@@std@@@std@@@@XZ	dropped	main_menu.cpp:491 says so	2002 loaded all texts at the start of the debug build; Complete's class keeps no list.
 external_string	?load_all@t_external_string@@SAHXZ	dropped	main_menu.cpp:491 says so	2002 loaded all texts at the start of the debug build; Complete's class keeps no list.
 fireball	??0t_cloud_animation@?%c:\work\game\fireball.cpp@@QAE@AAVt_battlefield@@AAVt_combat_actor@@@Z	moved	cloud_animation.cpp	Type information of Complete: the class has no namespace and a unit of its own.
@@ -280,7 +275,6 @@ script_question	?execute@t_script_question@@UBEXABUt_script_context_global@@@Z	r
 script_question	?execute@t_script_question@@UBEXABUt_script_context_hero@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
 script_question	?execute@t_script_question@@UBEXABUt_script_context_object@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
 script_question	?execute@t_script_question@@UBEXABUt_script_context_town@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
-scrollbar	??0t_scrollbar@@QAE@Ut_screen_point@@HPAVt_window@@HH_NAAV?$t_cached_ptr@Vt_scrollbar_bitmaps@@@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 scrollbar	?click_down@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, and t_scrollbar_button for the repeats.
 scrollbar	?click_up@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, and t_scrollbar_button for the repeats.
 shared_file	??0t_resource_shared_file@@QAE@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0W4t_derived_file_systems@@@Z	dropped		t_resource_shared_file had a vftable in 2002; Complete has no type information of it.
@@ -289,7 +283,7 @@ shared_file	?close@t_resource_shared_file@@QAE_NXZ	dropped		t_resource_shared_fi
 shared_file	?is_open@t_resource_shared_file@@QAE_NXZ	dropped		t_resource_shared_file had a vftable in 2002; Complete has no type information of it.
 shared_file	?open@t_resource_shared_file@@QAE_NPBD0W4t_derived_file_systems@@@Z	dropped		t_resource_shared_file had a vftable in 2002; Complete has no type information of it.
 signal	?wait_for_message@t_signal@@QAE_NH@Z	not determinable		WaitForSingleObject and a loop over the messages; four calls do not settle the rest.
-simple_adv_object_image	?set_frames@t_simple_adv_object_image_24@@QAE_NABVt_bitmap_group_24@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+simple_adv_object_image	?set_frames@t_simple_adv_object_image_24@@QAE_NABVt_bitmap_group_24@@@Z	not determinable		Begins and ends like the overload with an offset, which our source has; the five calls between, that find out the offset, can be several things (0x59 to 0x87).
 simple_dialog	?yes_no_dialog@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Ut_screen_point@@@Z	reworked	yes_no_dialog	Complete tells it whether there is a default result, and which.
 sorted_clip_list	?check_for_duplicates@@YAXAAV?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@Z	not determinable		A check of the list that nothing in Complete calls.
 sorted_clip_list	?verify_tree@t_sorted_clip_list@@QAEXXZ	not determinable		A check of the list that nothing in Complete calls.
@@ -299,11 +293,9 @@ sound	?fill_first_half_no_verify@t_sound_player@?%c:\work\game\sound.cpp@@IAEXXZ
 sound	?verify_fill_first_half@t_sound_player@?%c:\work\game\sound.cpp@@IAE_NXZ	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
 sound	?verify_fill_second_half@t_sound_player@?%c:\work\game\sound.cpp@@IAE_NXZ	not determinable	sound.cpp	Notifications of the sound buffer (t_sync_list), whose class Complete still has.
 stationary_combat_object	?on_placed@t_stationary_combat_object@@UAEXXZ	dropped		Slot 28 of Complete's table (0x982c24) has the empty function of the base.
-string_table	??0t_string_table@@QAE@ABV0@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+string_table	??0t_string_table@@QAE@ABV0@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		It copies the rows of the other table that is_table_entry() takes and ends with create_index_vector(m_table).swap(m_index); the two calls between (0x98, 0xa5), where the string is used, can be several things.
 strip_resource_name	?get_folder_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	not determinable		Eleven calls that do not tell what it cuts off.
-town	??0t_town@@QAE@XZ	not determinable		An overload that Complete does not call; our source has the other one.
-town	?display_growth_breakdown_window@t_town@@QAEXW4t_creature_type@@PAVt_window@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
-town	?get_growth@t_town@@QBEHW4t_creature_type@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
+town	??0t_town@@QAE@XZ	not determinable		t_abstract_town with a name whose text is unknown, init(), then two calls (0x1df, 0x1f6) that can be several things.
 windows_game	?handle_network_event@@YAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 windows_game	?post_network_event@@YA_NPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 windows_game	?set_hardware_cursor_visible@@YAX_N@Z	not determinable		Size and calls do not settle the body.

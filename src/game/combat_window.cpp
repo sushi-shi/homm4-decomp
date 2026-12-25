@@ -82,6 +82,9 @@
 
 #include <iostream>
 
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 DATA(0x00aaeff8)
 static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");
 DATA(0x00aaefe0)
@@ -638,8 +641,9 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
 
-// Not exact: the function lacks 1 to 12 tuples of its own, so the list of termination listeners calls _Buynode and the list of
-// messages copies it, where the original does the reverse. One assert would do; 2002 has no such constructor to prove it.
+// Not exact: with both compilers the function lacks 1 to 3 tuples of its own, so the list of termination listeners calls _Buynode
+// and the list of messages copies it, where the original does the reverse. One assert or a `const` on castle_level makes it exact;
+// the debug build has no such constructor, so neither is proven.
 VA(0x0062b470, 0x223)
 t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses,
                                  t_combat_escape_data const* escape_data, t_town_image_level castle_level, t_town_type town_type,
@@ -680,12 +684,12 @@ void t_combat_window::initialize()
 	{
 		m_is_message_processor = true;
 		get_network_manager()->add_message_processor(this);
-		if (defender != 0 && !defender->is_local())
+		if (defender && !defender->is_local())
 		{
 			m_remote_opponent_player_id = defender->get_network_id();
 			m_is_network_game = !defender->is_computer();
 		}
-		else if (attacker != 0 && !attacker->is_local())
+		else if (attacker && !attacker->is_local())
 		{
 			m_remote_opponent_player_id = attacker->get_network_id();
 			m_is_network_game = !attacker->is_computer();
@@ -721,11 +725,12 @@ void t_combat_window::initialize()
 	m_ready_creature = 0;
 
 	t_window*             background;
+	t_window*             border; // Dead in retail (never read)
 	t_bitmap_layer const* layer = m_layout->find("background");
 
 	background = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_layout->find("border");
-	new t_bitmap_layer_window(layer, point, this, true);
+	border = new t_bitmap_layer_window(layer, point, this, true);
 	create_buttons(background);
 	create_displays(background);
 	init(rect);
@@ -1469,11 +1474,16 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 	draw_river(map, start, end, random);
 }
 
+// Evidence: exact with SP5 and RTM. The debug build calls the same four getters of the context at the start (47 7 14 7 14 7 14 7)
+// and makes the size with get_parent(), get_client_rect() and bottom_right() (13 7 7). That the two between the map and the place
+// are the armies is a guess: its get_preset_maps takes them.
 VA(0x0062bf60, 0x71d)
 void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
                                          t_town_type defender_boat_type, int seed)
 {
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
+	t_creature_array*          attacker = m_context->get_attacker(); // Dead in retail (never read)
+	t_creature_array*          defender = m_context->get_defender(); // Dead in retail (never read)
 	t_adv_map_point const&     location = m_context->get_location();
 	t_battlefield_terrain_map& map = *m_terrain_map;
 	int                        rows = map.get_size(); // Dead in retail (never read)
@@ -1508,9 +1518,9 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
 		}
 	}
 
-	t_screen_rect rect = m_parent->get_client_rect();
+	t_screen_point size_of_window = get_parent()->get_client_rect().bottom_right();
 
-	m_battlefield = creator.create(t_screen_point(rect.right, rect.bottom), map, preset_maps, is_sea_battle, random(0, 0, 0x2b));
+	m_battlefield = creator.create(size_of_window, map, preset_maps, is_sea_battle, random(0, 0, 0x2b));
 	if (!is_sea_battle)
 		map.establish_transitions();
 	initialize();
@@ -1770,12 +1780,16 @@ static void tighten_square_formation(t_battlefield& battlefield, t_combat_creatu
 	shift_toward(battlefield, creatures[4], creatures[5], k_any_distance);
 }
 
+// Evidence: 2002 has `position` outside of the loop, one more local with an empty constructor beside it (unknown), and two asserts
+// with the object and `position`. The code compares the hero with zero as a value, so it comes from an inline function. All agrees
+// but one register: the constant 0 has to be coloured before the value of `army[i]` in `if (army[i].get_hero() != 0)`.
 VA(0x0062df10, 0x67e)
 static void place_army(t_battlefield& battlefield, t_creature_array& army, t_formation_type formation, t_player_color,
                        bool defender)
 {
 	double                           scale = battlefield.get_model_scale();
 	t_counted_ptr<t_combat_creature> creature;
+	t_map_point_2d                   position;
 	t_combat_creature*               creatures[t_creature_array::k_size];
 	int                              i;
 
@@ -1789,9 +1803,11 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 		creature = new t_combat_creature(battlefield, &army[i], i, &army, scale, defender);
 		creatures[i] = creature;
 
-		int            size = creature->get_footprint_size() - 1;
-		t_map_point_2d position = k_combat_start_position[formation][defender][i] - t_map_point_2d(size, size) / 2;
+		int size = creature->get_footprint_size() - 1;
 
+		position = k_combat_start_position[formation][defender][i] - t_map_point_2d(size, size) / 2;
+		assert(!battlefield.off_map(*creature, position));
+		assert(battlefield.can_place(*creature, position));
 		battlefield.place_object(creature, position << 4);
 		creature->set_wait_animation();
 
@@ -1810,7 +1826,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 			else
 				move_away_from_wall(battlefield, *creature);
 		}
-		if (army[i].get_const_hero() != 0)
+		if (army[i].get_hero() != 0)
 		{
 			t_cast_once_visitor visitor(creature);
 
@@ -2082,13 +2098,16 @@ void t_combat_window::create_displays(t_window* background)
 VA(0x00631940, 0x123)
 void t_combat_window::update_status_icons()
 {
-	bool shows_icons = m_displayers.size() == 0;
-	bool shows_creature = m_ready_creature != 0 && m_displayers.size() == 0;
-	bool shows_action = m_displayers.size() != 0;
+	bool shows_icons = m_displayers.empty();
+	bool shows_creature = m_ready_creature != 0 && m_displayers.empty();
+	bool shows_action = !m_displayers.empty();
 	int  i;
 
 	if (shows_action)
+	{
+		assert(m_message.is_displayable());
 		m_creature_icon->set_creature(m_message.get_creature(), true);
+	}
 	else if (shows_creature)
 		m_creature_icon->set_creature(m_ready_creature, false);
 	else
@@ -2107,12 +2126,13 @@ void t_combat_window::update_status_icons()
 		m_shots_text->set_visible(shows_creature);
 	for (i = 0; i < k_spell_icon_count; i++)
 	{
-		if (m_spell_icons[i] == 0)
-			continue;
-		if (m_spell_icons[i]->get_spell() == k_spell_none)
-			m_spell_icons[i]->set_visible(false);
-		else
-			m_spell_icons[i]->set_visible(shows_creature);
+		if (m_spell_icons[i] != 0)
+		{
+			if (m_spell_icons[i]->get_spell() == k_spell_none)
+				m_spell_icons[i]->set_visible(false);
+			else
+				m_spell_icons[i]->set_visible(shows_creature);
+		}
 	}
 	m_action_text->set_visible(shows_action);
 }
@@ -2152,7 +2172,8 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 			m_shots_text->set_text(text);
 		}
 
-		t_spell_list::const_iterator it = creature->get_active_spells().begin();
+		t_spell_list const&          spells = creature->get_active_spells();
+		t_spell_list::const_iterator it = spells.begin();
 		int                          i = 0;
 
 		if (creature->get_guardian_robe() > 0)
@@ -2161,18 +2182,20 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 				m_spell_icons[0]->set_spell(k_spell_robe_of_the_guardian);
 			i = 1;
 		}
-		for (; it != creature->get_active_spells().end() && i != k_spell_icon_count; i++)
+		while (it != spells.end() && i != k_spell_icon_count)
 		{
 			if (m_spell_icons[i] != 0)
 			{
 				m_spell_icons[i]->set_spell(*it);
-				++it;
+				it++;
 			}
+			i++;
 		}
-		for (; i != k_spell_icon_count; i++)
+		while (i != k_spell_icon_count)
 		{
 			if (m_spell_icons[i] != 0)
 				m_spell_icons[i]->set_spell(k_spell_none);
+			i++;
 		}
 	}
 	update_status_icons();
@@ -2183,7 +2206,7 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 {
 	if (!message.is_displayable())
 		return;
-	if (m_displayers.size() != 0)
+	if (!m_displayers.empty())
 	{
 		if (m_message.get_creature() != message.get_creature() || m_message.get_text() != message.get_text())
 		{
@@ -2191,6 +2214,8 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 				return;
 			m_displayers.clear();
 		}
+		else
+			assert(message.get_priority() == m_message.get_priority());
 	}
 	m_displayers.push_back(&displayer);
 	m_message = message;
@@ -2201,15 +2226,14 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 VA(0x00631f20, 0x63)
 void t_combat_window::end_displayed_creature_action(t_combat_action_message_displayer& displayer)
 {
-	if (m_displayers.begin() == m_displayers.end())
-		return;
+	t_displayer_list::iterator it;
 
-	t_displayer_list::iterator it = std::find(m_displayers.begin(), m_displayers.end(), &displayer);
-
+	for (it = m_displayers.begin(); it != m_displayers.end() && *it != &displayer; it++)
+		;
 	if (it == m_displayers.end())
 		return;
 	m_displayers.erase(it);
-	if (m_displayers.size() == 0)
+	if (m_displayers.empty())
 	{
 		m_message.clear();
 		update_status_icons();
@@ -2549,15 +2573,14 @@ void t_combat_window::force_combat_termination(t_combat_result result)
 	m_result = result;
 	m_battlefield->end_combat();
 
-	t_termination_listener_list::iterator it = m_termination_listeners.begin();
+	t_termination_listener_list::iterator it;
 	t_termination_listener_list::iterator next;
 
-	while (it != m_termination_listeners.end())
+	for (it = m_termination_listeners.begin(); it != m_termination_listeners.end(); it = next)
 	{
 		next = it;
 		++next;
 		(*it)->on_combat_terminated();
-		it = next;
 	}
 }
 
@@ -2942,11 +2965,11 @@ void t_combat_window::net_send_action_started(unsigned int action_id)
 
 void t_combat_window::net_action_started(t_network_message* message)
 {
-	int action_id = get<int>(*message);
+	unsigned int action_id = get<unsigned int>(*message);
 
 	if (action_id == 1)
 		net_send_first_action_received();
-	else if (is_remote(m_battlefield->get_acting_creature()->get_controller()))
+	else if (!is_local(m_battlefield->get_acting_creature()->get_controller()))
 	{
 		long seed = get<long>(*message);
 

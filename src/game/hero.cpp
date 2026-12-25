@@ -1559,9 +1559,11 @@ t_missile_type t_hero::get_missile_type() const
 VA(0x0072e230, 0x75e)
 bool t_hero::write(std::streambuf& stream) const
 {
+	int i;
+
 	write_header(stream);
 	put(stream, m_alignment);
-	for (int i = 0; i < k_artifact_slot_count; i++)
+	for (i = 0; i < k_artifact_slot_count; i++)
 		m_artifacts[i].write(stream);
 	write_string16(stream, m_biography);
 	put<short>(stream, m_biography_id);
@@ -1595,7 +1597,7 @@ bool t_hero::write(std::streambuf& stream) const
 	put<char>(stream, m_sphinx_count);
 	put<char>(stream, m_is_imprisoned);
 	put(stream, m_was_named_by_map);
-	if (m_nobility_town == 0)
+	if (!m_nobility_town)
 		write_adventure_global_id(stream, 0);
 	else
 		write_adventure_global_id(stream, m_nobility_town->get_global_id());
@@ -1605,9 +1607,9 @@ bool t_hero::write(std::streambuf& stream) const
 	put<char>(stream, m_ai_importance);
 	put<char>(stream, m_max_experience_flag);
 
-	bool result = write_string16(stream, m_ranged_model_name) && write_string16(stream, m_model_name);
-
-	return result;
+	if (!write_string16(stream, m_ranged_model_name) || !write_string16(stream, m_model_name))
+		return false;
+	return true;
 }
 
 VA(0x0072e990, 0xb46)
@@ -1634,7 +1636,7 @@ bool t_hero::read(std::streambuf& stream)
 		m_uses_spellcaster_model = get<bool>(stream);
 	else
 		m_uses_spellcaster_model = is_spellcaster(get_class());
-	m_experience = get<int>(stream);
+	m_experience = get<unsigned long>(stream);
 	m_gender = get<bool>(stream) ? k_gender_male : k_gender_female;
 	m_level = get<unsigned short>(stream);
 	if (!read_string16(stream, m_name))
@@ -1648,10 +1650,10 @@ bool t_hero::read(std::streambuf& stream)
 
 		while (count--)
 		{
-			int university = get<int>(stream);
+			int university = get<unsigned long>(stream);
 
 			::read(stream, &diploma, sizeof(diploma));
-			m_diplomas.insert(t_university_diploma_array::value_type(university, diploma));
+			m_diplomas.insert(std::make_pair(university, diploma));
 		}
 	}
 	if (version == 0)
@@ -1677,24 +1679,24 @@ bool t_hero::read(std::streambuf& stream)
 		m_wounds = get<unsigned short>(stream);
 	}
 
-	int visited_count = get<int>(stream);
+	int visited_count = get<unsigned long>(stream);
 
 	m_visited.resize(visited_count);
 	::read(stream, m_visited.begin(), m_visited.size());
 	if (version >= 19)
 	{
-		int count = get<int>(stream);
+		int count = get<unsigned long>(stream);
 
 		m_eluded_armies.clear();
 		while (count--)
-			m_eluded_armies.insert(get<int>(stream));
+			m_eluded_armies.insert(get<unsigned long>(stream));
 	}
 	m_well_recharge_level = get<unsigned char>(stream);
 	m_sphinx_count = get<unsigned char>(stream);
 	if (version < 20)
 		m_is_imprisoned = false;
 	else
-		m_is_imprisoned = get<char>(stream) != 0;
+		m_is_imprisoned = get<unsigned char>(stream) != 0;
 	if (version < 8)
 		m_was_named_by_map = false;
 	else
@@ -1707,9 +1709,9 @@ bool t_hero::read(std::streambuf& stream)
 	else if (version < 14)
 	{
 		m_nobility_town_id = 0;
-		m_nobility_town_location.row = get<int>(stream);
-		m_nobility_town_location.column = get<int>(stream);
-		m_nobility_town_location.level = get<int>(stream);
+		m_nobility_town_location.row = get<long>(stream);
+		m_nobility_town_location.column = get<long>(stream);
+		m_nobility_town_location.level = get<long>(stream);
 	}
 	else
 	{
@@ -1719,7 +1721,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 11)
 		m_nobility_priority = 0;
 	else
-		m_nobility_priority = get<int>(stream);
+		m_nobility_priority = get<long>(stream);
 	if (version < 12)
 		m_last_toughness_offer = 0;
 	else
@@ -1733,12 +1735,12 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 22)
 		m_max_experience_flag = false;
 	else
-		m_max_experience_flag = get<char>(stream) != 0;
+		m_max_experience_flag = get<unsigned char>(stream) != 0;
 	if (version < 23)
 	{
 		if (m_biography_id > -1)
 		{
-			t_default_hero hero = get_default_hero(m_biography_id);
+			t_default_hero const& hero = get_default_hero(m_biography_id);
 
 			m_ranged_model_name = hero.ranged_model_name;
 			m_model_name = hero.model_name;

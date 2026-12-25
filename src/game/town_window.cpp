@@ -99,8 +99,6 @@
 #include <string>
 #include <vector>
 
-extern t_external_string const k_text_marketplace;
-
 DATA(0x00ad09f0)
 t_button_cache g_divide_button("button.split");
 DATA(0x00ad09e0)
@@ -144,7 +142,6 @@ namespace
 	t_sound_cache g_current_music; // that played before the town was opened
 
 	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
-	int const    k_opaque_alpha = 15;            // of a t_blended_bitmap_window
 	int const    k_highlight_brightness = 384;   // in parts of 256
 
 	// Remembers the music that plays and begins that of the town.
@@ -183,11 +180,11 @@ namespace
 	};
 
 	// The image with the buildings of a town, which remembers where the layers stood before it was made smaller.
-	class t_layout_cache_data : public t_conversion_cache_data<t_bitmap_group_24, t_bitmap_group>
+	class t_layout_cache_data : public t_bitmap_group_cache_data
 	{
 	public:
 		t_layout_cache_data(std::string const& name, double scale)
-			: t_conversion_cache_data<t_bitmap_group_24, t_bitmap_group>(name)
+			: t_bitmap_group_cache_data(name)
 		{
 			m_scale = scale;
 		}
@@ -585,7 +582,7 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 
 	close_active_sounds();
 	m_temporary_army = new t_army;
-	if (army == 0)
+	if (!army)
 	{
 		t_visiting_army_selector selector;
 
@@ -1817,7 +1814,7 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 		std::map<t_town*, t_counted_ptr<t_army> >::iterator i = m_visiting_armies.find(town);
 
 		if (i != m_visiting_armies.end())
-			m_army = (*i).second;
+			m_army = i->second;
 		if (m_army == 0)
 		{
 			t_visiting_army_selector selector;
@@ -2594,7 +2591,7 @@ t_counted_ptr<t_army> t_town_window::get_trading_army(t_town* town)
 	std::map<t_town*, t_counted_ptr<t_army> >::iterator i = m_visiting_armies.find(town);
 
 	if (i != m_visiting_armies.end())
-		return (*i).second;
+		return i->second;
 
 	t_visiting_army_selector selector;
 	t_counted_ptr<t_army>    army = selector.choose_visiting_army(town);
@@ -2611,13 +2608,13 @@ void t_town_window::set_trading_army(t_town* town, t_counted_ptr<t_army> army)
 	{
 		std::map<t_town*, t_counted_ptr<t_army> >::iterator i = m_visiting_armies.lower_bound(town);
 
-		if (i != m_visiting_armies.end() && (*i).first == town && (*i).second == army)
+		if (i != m_visiting_armies.end() && i->first == town && i->second == army)
 			return;
 
 		std::map<t_town*, t_counted_ptr<t_army> >::value_type value(town, army);
 
 		i = m_visiting_armies.insert(i, value);
-		(*i).second = army;
+		i->second = army;
 	}
 }
 
@@ -2670,7 +2667,7 @@ void t_town_window::caravan_create()
 	std::map<t_town*, t_counted_ptr<t_army> >::iterator i = m_visiting_armies.find(m_town);
 
 	if (i != m_visiting_armies.end())
-		m_army = (*i).second;
+		m_army = i->second;
 	create_garrison_window();
 }
 
@@ -2830,8 +2827,8 @@ void t_town_window::trigger_temporary_army_events()
 		m_army->trigger_events();
 	for (i = m_visiting_armies.begin(); i != m_visiting_armies.end() && !m_town->get_map()->is_game_over(); i++)
 	{
-		if ((*i).second.get() != 0 && !(*i).second->empty())
-			(*i).second->trigger_events();
+		if (i->second.get() != 0 && !i->second->empty())
+			i->second->trigger_events();
 	}
 }
 

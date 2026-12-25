@@ -51,7 +51,7 @@ void t_recruit_dialog::add_ability_icons()
 {
 	for (int i = 0; i < k_ability_icon_count; i++)
 	{
-		t_screen_rect  rect(0, 0, 52, 52);
+		t_screen_rect  rect = t_screen_rect(0, 0, 52, 52);
 		t_screen_point origin = m_bitmaps->find(format_string("ability_%i", i + 1))->get_rect().top_left();
 
 		rect += origin;
@@ -288,6 +288,8 @@ static t_external_string const k_text_total_cost("Total_Cost.recruit");
 DATA(0x00ac1908)
 static t_external_string const k_text_recruit("Recruit.recruit");
 
+static int const k_creature_font_size = 14; // of the statistics of the creature
+
 VA(0x007f89a0, 0x1011)
 void t_recruit_dialog::create_text()
 {
@@ -300,27 +302,27 @@ void t_recruit_dialog::create_text()
 	t_screen_rect rect;
 
 	rect = m_bitmaps->find("damage_text")->get_rect();
-	m_damage_text = new t_text_window(get_font(14), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	m_damage_text = new t_text_window(get_font(k_creature_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	m_damage_text->set_center_horizontal(true);
 	m_damage_text->set_center_vertical(true);
 	rect = m_bitmaps->find("hit_points_text")->get_rect();
-	m_hit_points_text = new t_text_window(get_font(14), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	m_hit_points_text = new t_text_window(get_font(k_creature_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	m_hit_points_text->set_center_horizontal(true);
 	m_hit_points_text->set_center_vertical(true);
 	rect = m_bitmaps->find("movement_text")->get_rect();
-	m_movement_text = new t_text_window(get_font(14), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	m_movement_text = new t_text_window(get_font(k_creature_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	m_movement_text->set_center_horizontal(true);
 	m_movement_text->set_center_vertical(true);
 	rect = m_bitmaps->find("melee_attack_text")->get_rect();
-	m_attack_text = new t_text_window(get_font(14), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	m_attack_text = new t_text_window(get_font(k_creature_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	m_attack_text->set_center_horizontal(true);
 	m_attack_text->set_center_vertical(true);
 	rect = m_bitmaps->find("melee_defense_text")->get_rect();
-	m_defense_text = new t_text_window(get_font(14), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	m_defense_text = new t_text_window(get_font(k_creature_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	m_defense_text->set_center_horizontal(true);
 	m_defense_text->set_center_vertical(true);
 	rect = m_bitmaps->find("speed_text")->get_rect();
-	m_speed_text = new t_text_window(get_font(14), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	m_speed_text = new t_text_window(get_font(k_creature_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	m_speed_text->set_center_horizontal(true);
 	m_speed_text->set_center_vertical(true);
 	set_stats();

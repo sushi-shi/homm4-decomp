@@ -152,7 +152,7 @@ t_map_renderer::t_impl::draw_bottom_margin_column_shroud_mask(int, const t_scree
 t_map_renderer::t_impl::draw_bottom_right_edge(const t_screen_rect &, const t_screen_rect &)	42929debc49f	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::draw_edges_and_adjust_rect(t_screen_rect &)	9efeff989060	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::draw_left_edge(const t_screen_rect &, const t_screen_rect &)	bef15f148dbc	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
-t_map_renderer::t_impl::draw_map(const t_screen_rect &)	488b54375a80	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_map_renderer::t_impl::draw_map(const t_screen_rect &)	488b54375a80	h4-townwin	assert at the top, place and length as in 2002, which member is ours; behind it 2002 has two calls more that are not known (0xc and 0x20 apart)
 t_map_renderer::t_impl::draw_map_margins(const t_screen_rect &)	0c628485589e	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::draw_objects(const t_screen_rect &)	a9cbf972b062	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::draw_passability(const t_screen_rect &)	68c7a7c4e2b8	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
@@ -190,7 +190,7 @@ t_map_renderer::t_impl::on_rock_terrain_changed(int, const t_vector_set<t_map_po
 t_map_renderer::t_impl::on_terrain_changed(int, const t_vector_set<t_map_point_2d> &, const std::map<int, int> &, const std::map<int, int> &)	87928432fb3e	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::on_terrain_changed(int, const t_vector_set<t_map_point_2d> &, const std::map<int, int> &, const std::map<int, int> &, const std::map<int, int> &)	23f9827d1291	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::on_terrain_changed_helper(const t_vector_set<t_map_point_2d> &, const std::map<int, int> &, const std::map<int, int> &, t_clip_list &)	639dc6b06f3e	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
-t_map_renderer::t_impl::on_visibility_changed(int, int, const t_vector_set<t_visibility_point> &, const t_vector_set<t_map_point_2d> &)	34940dfabd65	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_map_renderer::t_impl::on_visibility_changed(int, int, const t_vector_set<t_visibility_point> &, const t_vector_set<t_map_point_2d> &)	34940dfabd65	h4-townwin	assert at the top, place and length as in 2002, condition ours
 t_map_renderer::t_impl::record_animating_object_ids_in_rect(const t_screen_rect &)	9460d4c23c19	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::record_if_animating(int)	3f3608d97d6d	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::reevaluate_animating_object_ids()	0c95c9e23aff	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
@@ -213,7 +213,7 @@ t_map_renderer::t_impl::t_draw_tile_passability_func::operator()(t_draw_terrain_
 t_map_renderer::t_impl::t_draw_tile_passability_func::t_draw_tile_passability_func(const t_abstract_adventure_map &, t_abstract_bitmap<unsigned short> &)	c8331ff1da5a	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::operator()(t_draw_terrain_map_adapter, const t_level_map_point_2d &, const t_screen_point &, const t_screen_rect &) const	2d92a92da875	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::t_draw_tile_shroud_mask_func(t_abstract_bitmap<unsigned char> &, const t_abstract_adventure_map &, int)	944cbc410892	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
-t_map_renderer::t_impl::t_impl(t_map_renderer &, t_map_renderer_client *, const t_abstract_adventure_map &)	95f6ce0c0a4d	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_map_renderer::t_impl::t_impl(t_map_renderer &, t_map_renderer_client *, const t_abstract_adventure_map &)	41df11162135	h4-townwin	assert(find(...) == m_internal_map): number and distances of the calls of 2002
 t_map_renderer::t_impl::update_shroud_mask(const t_screen_rect &)	f58c4ffdcd54	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::update_terrain_buffer(const t_screen_rect &)	3ad517cb22ef	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::~t_impl()	2d20a7721d6e	leaf5	read with the distances of 2002; what differs and could be read from them is in the source

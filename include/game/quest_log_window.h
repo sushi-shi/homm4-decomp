@@ -13,7 +13,6 @@
 #include <vector>
 
 class t_adventure_map;
-class t_bitmap_layer_window;
 class t_button;
 class t_center_map_window;
 class t_scrollbar;
@@ -24,11 +23,7 @@ class t_quest_log_window : public t_window, public t_adventure_frame_listener
 public:
 	t_quest_log_window(t_window* parent, t_adventure_frame* frame);
 
-	virtual void close_dialog()
-	{
-		if (is_open())
-			close(true);
-	}
+	virtual void close_dialog();
 
 protected:
 	struct t_quest_entry

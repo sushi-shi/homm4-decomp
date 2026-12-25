@@ -49,7 +49,7 @@ void t_adventure_event_playback::stop()
 	t_event_list const& events = m_map->get_events_list();
 
 	if (m_event != events.end() && m_event != 0)
-		(*m_event)->cancel_event();
+		m_event->get()->cancel_event();
 	m_event = events.end();
 }
 
@@ -62,7 +62,7 @@ void t_adventure_event_playback::on_idle()
 		m_handler();
 	}
 	else
-		(*m_event)->update();
+		m_event->get()->update();
 }
 
 VA(0x0049bdf0, 0x8e)
@@ -72,7 +72,7 @@ void t_adventure_event_playback::adventure_event_finished(t_adventure_event_base
 		return;
 	if (m_map != 0 && m_map->get_map_window() != 0 && m_map->get_map_window()->get_frame() != 0)
 		m_map->get_map_window()->get_frame()->update_after_event();
-	if ((*m_event).get() == event)
+	if (m_event->get() == event)
 	{
 		m_event++;
 		if (m_event != m_map->get_events_list().end())
@@ -123,7 +123,7 @@ void t_adventure_event_playback::pause()
 		suspend_idle_processing();
 		m_is_paused = true;
 		if (m_event != m_map->get_events_list().end())
-			(*m_event)->pause();
+			m_event->get()->pause();
 	}
 }
 
@@ -139,7 +139,7 @@ void t_adventure_event_playback::resume()
 			if (m_must_play)
 				play_event(*m_event);
 			else
-				(*m_event)->resume();
+				m_event->get()->resume();
 		}
 	}
 }
@@ -155,5 +155,5 @@ int t_adventure_event_playback::get_player_number() const
 {
 	if (m_event == m_map->get_events_list().end())
 		return m_map->get_current_player_number();
-	return (*m_event)->get_player_number();
+	return m_event->get()->get_team_turn_on();
 }

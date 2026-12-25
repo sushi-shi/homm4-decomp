@@ -132,12 +132,12 @@ void t_army_info_window::create_icons()
 	m_experience_icon = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(m_experience_icon, help, "experience");
 
-	t_screen_point size(52, 52);
+	t_screen_point position(0, 0);
 
 	for (i = 0; i < k_skill_count; i++)
 	{
-		rect = t_screen_rect(origin, size);
-		t_screen_point position = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
+		rect = t_screen_rect(0, 0, 52, 52);
+		position = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
 		position += origin;
 		rect += position;
 		m_skills[i] = new t_skill_icon(rect, m_background);
@@ -208,21 +208,20 @@ void t_army_info_window::create_text_windows()
 		int              owner = army->get_owner_number();
 		t_adventure_map* map = army->get_map();
 
-		if (owner >= 0 && map != 0)
-		{
-			if (owner == map->get_local_player_number())
-				title = k_text_your_army;
-			else
-				title = replace_keywords(k_text_other_army, "%color",
-				                         get_player_color_name(map->get_player(owner).get_color()));
-		}
-		else
+		assert(map != 0);
+		if (owner < 0 || !map)
 			title = k_text_neutral_army;
+		else if (owner == map->get_local_player_number())
+			title = k_text_your_army;
+		else
+			title = replace_keywords(k_text_other_army, "%color",
+			                         get_player_color_name(map->get_player(owner).get_color()));
 	}
 	else
 	{
 		t_adventure_object* object = m_army->get_adventure_object();
 
+		assert(object != 0);
 		if (object != 0)
 			title = object->get_name();
 	}
@@ -338,7 +337,9 @@ void t_army_info_window::show_skills()
 
 	for (i = 0; i < k_skill_count; i++)
 	{
-		m_skills[i]->set_skill(t_skill());
+		t_skill none = t_skill(k_skill_none, k_mastery_none);
+
+		m_skills[i]->set_skill(none);
 		m_skills[i]->set_ability(k_ability_none);
 	}
 
@@ -366,14 +367,14 @@ void t_army_info_window::show_skills()
 	{
 		t_creature const* creature = stack->get_const_creature();
 
-		if (creature == 0)
-			return;
+		if (creature != 0)
+		{
+			t_creature_traits const&        traits = creature->get_traits();
+			std::vector<t_creature_ability> abilities = traits.ability_list;
 
-		t_creature_traits const&        traits = creature->get_traits();
-		std::vector<t_creature_ability> abilities = traits.ability_list;
-
-		for (i = 0; i < abilities.size(); i++)
-			m_skills[i]->set_ability(abilities[i]);
+			for (i = 0; i < abilities.size(); i++)
+				m_skills[i]->set_ability(abilities[i]);
+		}
 	}
 }
 
@@ -383,6 +384,7 @@ void t_army_info_window::open_army_click(t_button* button)
 	t_counted_ptr<t_army_info_window> self(this);
 	t_army*                           army = m_army->get_army();
 
+	assert(army != 0);
 	close(true);
 	if (army != 0 && army->is_on_map() && army->get_information_level() >= k_mastery_grandmaster)
 		m_frame->run_army_dialog(army, 0, -1, true, 0);
@@ -394,6 +396,7 @@ void t_army_info_window::open_town_click(t_button* button)
 	t_counted_ptr<t_army_info_window> self(this);
 	t_town*                           town = m_army->get_town();
 
+	assert(town != 0);
 	close(true);
 	if (town != 0 && town->get_information_level() >= k_mastery_grandmaster)
 		m_frame->do_town_dialog(town, 0);
@@ -406,6 +409,7 @@ void t_army_info_window::open_garrison_click(t_button* button)
 	t_adventure_map*                   map = m_frame->get_map();
 	t_ownable_garrisonable_adv_object* garrison = m_army->get_ownable_garrison();
 
+	assert(garrison != 0);
 	close(true);
 	if (garrison != 0 && garrison->get_information_level() >= k_mastery_grandmaster)
 	{
@@ -443,6 +447,7 @@ void t_army_info_window::show_stats()
 	int   artifact_damage = get_artifact_damage(*stack, is_ranged);
 	int   low_damage = stack->get_damage_low() + artifact_damage;
 	int   high_damage = stack->get_damage_high() + artifact_damage;
+	int   bonus = 0; // never read; the dialog of a creature in combat adds one here. Evidence: the map of 2002, 4 bytes in the frame and 7 of code
 
 	if (low_damage < 1)
 		low_damage = 1;
@@ -529,4 +534,11 @@ void run_army_info_window(t_creature_array* army, t_adventure_frame* frame)
 	t_counted_ptr<t_army_info_window> window = new t_army_info_window(army, information_level, frame);
 
 	window->run_modal(false);
+}
+
+// Evidence: folded with the ordinary functions at 0x00840b10, so this one is no inline function.
+void t_army_info_window::close_dialog()
+{
+	if (is_open())
+		close(true);
 }

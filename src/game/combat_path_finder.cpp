@@ -130,14 +130,14 @@ void t_combat_path_finder::tower_initialization()
 // Marks what moves, or can be destroyed.
 static void mark_path_map(t_combat_path_map& map, t_combat_creature const* creature, bool ignores_targets)
 {
-	t_battlefield&                 battlefield = creature->get_battlefield();
-	t_combat_object_list::iterator iterator = battlefield.objects_begin();
-	t_combat_object_list::iterator stop = battlefield.objects_end();
-	bool                           can_pass_gate;
-	t_combat_path_blockage         blockage;
-	t_combat_path_blockage         tower_blockage;
-	t_combat_path_blockage         wall_blockage;
-	t_combat_path_blockage         gate_blockage;
+	t_battlefield const&                 battlefield = creature->get_battlefield();
+	t_combat_object_list::const_iterator iterator = battlefield.objects_begin();
+	t_combat_object_list::const_iterator stop = battlefield.objects_end();
+	bool                                 can_pass_gate;
+	t_combat_path_blockage               blockage;
+	t_combat_path_blockage               tower_blockage;
+	t_combat_path_blockage               wall_blockage;
+	t_combat_path_blockage               gate_blockage;
 
 	can_pass_gate = ignores_targets || battlefield.gate_is_open()
 	                || (creature->controlled_by(true) && !battlefield.gate_is_blocked());
@@ -302,6 +302,8 @@ void t_combat_path_finder::initialize()
 		battlefield.mark_gate(false);
 }
 
+// Evidence: with get_direction_offset(direction) in place of the table, as in 2002, the function is exact in the Chinese
+// edition too. The table came later.
 VA(0x0060D610, 0x871)
 void t_combat_path_finder::generate_paths()
 {
@@ -345,7 +347,9 @@ void t_combat_path_finder::generate_paths()
 
 		for (t_direction direction = static_cast<t_direction>(0); direction < k_direction_count; enum_incr(direction))
 		{
-			t_map_point_2d position = point + offsets[direction];
+			t_map_point_2d position = point;
+
+			position += offsets[direction];
 
 			if (!m_map.is_valid(position))
 				continue;
@@ -427,11 +431,11 @@ void t_combat_path_finder::generate_paths()
 				continue;
 			data.attack_distance = (direction & 1) + 2;
 			data.is_in_attack_reach = old_data.cost <= movement;
-			data.landing_point = position;
 			data.cost = cost;
 			data.blocked_cost = blocked_cost;
 			data.is_reached = true;
 			data.can_land = !data.is_obstacle;
+			data.landing_point = position;
 			data.last_point = point;
 			data.direction = direction;
 			m_queue.push(t_combat_path_point(position, data));

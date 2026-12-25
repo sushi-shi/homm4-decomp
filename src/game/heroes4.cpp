@@ -157,12 +157,9 @@ DATA(0x00abd740) static t_external_string const k_text_missing_components("missi
 DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
 DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // Dead in retail (never used)
 
-// Open: the game keeps 0 in EDI from the null check of the animated window on; ours loads it anew for set_resolution.
-//
-// Evidence, by the length of the code in 2002: key, size, type and result stand near in the frame, which the compiler sorts by
-// name: not with an array `path`, but with `buffer`. A constant stands in a variable before RegOpenKeyEx, and the new animated
-// window in another. At the resolutions 2002 has 49 bytes more: three assignments and two reads of an index far in the frame
-// (`mode` stands near here). With all that the calls agree with the game.
+// Evidence: the Mac version has the resolutions like this (a switch for the height, then a test of each mode), a test of its own
+// for each storm file, and one run_modal behind the movies. The length of the code in 2002 agrees with the resolutions. By the
+// same lengths the key of the registry and the new animated window stand in variables.
 VA(0x0073ce40, 0x10ab)
 void t_game::initialize()
 {
@@ -209,15 +206,13 @@ void t_game::initialize()
 
 	add_resource_file("data/new.h4r");
 	if (has_x2)
-	{
 		add_resource_file("data/x2_updates.h4r");
+	if (has_x2)
 		add_resource_file("data/x2_override.h4r");
-	}
 	if (has_storm)
-	{
 		add_resource_file("data/storm_updates.h4r");
+	if (has_storm)
 		add_resource_file("data/storm_override.h4r");
-	}
 	add_resource_file("data/updates.h4r");
 
 	bool has_text = add_resource_file("data/text.h4r");
@@ -269,7 +264,8 @@ void t_game::initialize()
 		disable_newer_creature_cheats();
 	}
 
-	t_screen_point desktop_size = get_desktop_size();
+	// The brackets are chosen, not proven: the function costs 3 to 16 tuples more than with `=`, and four other forms would do.
+	t_screen_point desktop_size(get_desktop_size());
 
 	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), 0);
 	m_window = s_window;
@@ -281,30 +277,35 @@ void t_game::initialize()
 
 	int width;
 	int height;
-	int mode;
 	int full_screen;
 
 	if (!get_config_value("resolution", width, true))
 		width = 1024;
 	switch (width)
 	{
-	case 1280:
-		height = 1024;
-		mode = 2;
-		if (g_game_graphics_modes[mode].is_available)
-			break;
-	default:
-		width = 1024;
-	case 1024:
-		height = 768;
-		mode = 1;
-		if (g_game_graphics_modes[mode].is_available)
-			break;
-		width = 800;
 	case 800:
 		height = 600;
-		mode = 0;
 		break;
+	case 1024:
+		height = 768;
+		break;
+	case 1280:
+		height = 1024;
+		break;
+	default:
+		width = 1024;
+		height = 768;
+		break;
+	}
+	if (width == 1280 && !g_game_graphics_modes[2].is_available)
+	{
+		width = 1024;
+		height = 768;
+	}
+	if (width == 1024 && !g_game_graphics_modes[1].is_available)
+	{
+		width = 800;
+		height = 600;
 	}
 	if (!get_config_value("full_screen", full_screen, true))
 		full_screen = 1;
@@ -354,23 +355,15 @@ void t_game::initialize()
 		}
 		window = new t_cinematic_window(t_window::get_main_window());
 		if (is_x2)
-		{
 			window->init_bink(window, "wow_intro", std::string(), k_text_wow_intro_movie,
 			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
-			window->run_modal(true);
-		}
 		else if (is_storm)
-		{
 			window->init_bink(window, "storm_intro", std::string(), k_text_storm_intro_movie,
 			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
-			window->run_modal(true);
-		}
 		else
-		{
 			window->init_bink(window, "intro", std::string(), k_text_cinematic_voice_over, k_cinematic_frame_prologue,
 			                  selects_sound_track, sound_track);
-			window->run_modal(true);
-		}
+		window->run_modal(true);
 	}
 	play_music(music);
 

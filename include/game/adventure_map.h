@@ -66,6 +66,7 @@ class t_adventure_frame;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_adventure_path;
+class t_external_string;
 class t_army;
 class t_ownable_garrisonable_adv_object;
 class t_path_arrow;
@@ -82,6 +83,8 @@ struct t_player_setup;
 enum k_spell_effects_event_id;
 
 // Which of the points increase_visibility() shows.
+extern t_external_string const k_text_password_incorrect;
+
 enum t_increase_visibility_type
 {
 	k_increase_visibility_all,  // land and water
@@ -258,6 +261,7 @@ public:
 	void            attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event);
 	bool            record_remove_event(t_adventure_object* object);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
+	bool            record_set_owner_event(t_army* army, int player_number);
 	bool            record_placement_event(t_adventure_object* object, t_level_map_point_2d position);
 	bool            record_update_event(t_adventure_object* object, bool has_new_model);
 	bool            record_update_event(t_caravan* caravan);
@@ -266,10 +270,9 @@ public:
 	bool            record_set_action_event(t_actor* actor, t_adv_actor_action_id action);
 	bool            record_mover_event(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
-	void decrement_victory_timer() // after the day of the last player
+	void decrement_victory_timer() // after the day of the last player, while a team holds the place
 	{
-		if (m_victory_team != -1)
-			m_victory_timer--;
+		m_victory_timer--;
 	}
 	void set_is_replay_map(bool is_replay_map)
 	{
@@ -317,11 +320,11 @@ public:
 	}
 	int get_winning_team() const
 	{
-		return m_victory_team;
+		return m_winning_team;
 	}
 	void set_winning_team(int team) // -1 for none
 	{
-		m_victory_team = team;
+		m_winning_team = team;
 		m_victory_timer = 3;
 	}
 	int get_total_income() const
@@ -444,10 +447,6 @@ public:
 		m_loss_condition_strings[color] = text;
 	}
 	void            set_numeric_script_variable(std::string const& name, int value);
-	bool            has_standard_victory_condition() const
-	{
-		return m_standard_victory_condition;
-	}
 	void            set_standard_victory_condition(bool value)
 	{
 		m_standard_victory_condition = value;
@@ -513,6 +512,10 @@ public:
 	bool is_land(t_level_map_point_2d const& point) const
 	{
 		return get_adv_tile(point).is_land();
+	}
+	bool is_river(t_level_map_point_2d const& point) const
+	{
+		return get_adv_tile(point).is_river();
 	}
 	// Evidence: in 2002 it was !is_land(point). With this body the callers are exact but calculate_ferry_groups and, for a budget,
 	// t_army_mover::initialize. A named tile makes the first exact (not in the Chinese build) and loses four others.
@@ -707,6 +710,7 @@ protected:
 	void process_new_day();
 	void begin_neutral_turn(); // of the objects that have no owner
 	int  get_next_player() const;
+	int  get_next_player(int number) const; // after this one
 	bool read_deletion_marker_map(std::streambuf& stream, int version);
 	bool read_events(std::streambuf& stream, int version);
 	bool read_obelisk_data(std::streambuf& stream, int version);
@@ -911,7 +915,7 @@ private:
 	std::string                           m_victory_condition_strings[k_max_players];
 	int                                   m_victory_timer; // days until the team wins that holds the place of the victory condition
 	std::vector<t_counted_ptr<t_adv_whirlpool> > m_whirlpools;
-	int                                   m_victory_team; // -1 for none
+	int                                   m_winning_team; // -1 for none
 };
 
 inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const

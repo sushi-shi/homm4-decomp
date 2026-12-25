@@ -180,36 +180,43 @@ void t_adventure_enemy_marker::initialize()
 	m_path_map.clear();
 }
 
+// Evidence: with get_direction_offset(direction) in place of the table, as in 2002, the function is exact in the Chinese
+// edition too. The table came later.
 VA(0x00497810, 0x1d5)
 void t_adventure_enemy_marker::find_blocked_directions(t_adventure_path_point const& point, t_creature_array const& army,
                                                        bool at_sea, t_adv_map_point* points, bool* blocked, bool* valid)
 {
 	static t_map_point_2d const* offsets = get_direction_offsets();
 
-	for (int i = 0; i < k_direction_count; i++)
+	for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 	{
-		t_adv_map_point new_point = point + offsets[i];
+		t_adv_map_point new_point = point + offsets[direction];
 
-		valid[i] = m_map->is_valid(new_point);
-		blocked[i] = !valid[i];
-		if (!valid[i])
+		valid[direction] = m_map->is_valid(new_point);
+		blocked[direction] = !valid[direction];
+		if (!valid[direction])
 			continue;
 
 		t_adventure_tile const& tile = m_map->get_adv_tile(new_point);
 
-		if (m_map->is_ramp_open(point, t_direction(i)))
+		if (m_map->is_ramp_open(point, direction))
 			new_point.on_bridge = !new_point.on_bridge;
-		points[i] = new_point;
-		if ((at_sea && tile.has_ramp()) || tile.blocks_army(army, *m_map, new_point.on_bridge, m_path_type)
-		    || blocked_by_shroud(army, tile, m_path_type) || m_map->is_blocked(point, t_direction(i)))
-			blocked[i] = true;
+		points[direction] = new_point;
+		if (at_sea && tile.has_ramp())
+		{
+			blocked[direction] = true;
+			continue;
+		}
+		if (tile.blocks_army(army, *m_map, new_point.on_bridge, m_path_type) || blocked_by_shroud(army, tile, m_path_type)
+		    || m_map->is_blocked(point, direction))
+			blocked[direction] = true;
 	}
 }
 
 // Marks the cells that an enemy reaches with one or two steps.
 //
-// Evidence: the game asks !is_land twice; a call of is_ocean would keep the tile in a local (see is_ocean). The call
-// distances of 2002 fit both. Left: the last is_land copies get_row_offset, where the game calls it.
+// Evidence: !is_ocean() in the first of the two tests at the end copies one function more, which both compilers need.
+// is_ocean() in the second test, or in both, gives another code.
 VA(0x004979f0, 0xa61)
 void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_finder_enemy_data_view const& view,
                                           t_skill_mastery stealth)
@@ -219,8 +226,8 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 
 	position = point;
 	point.move_cost = 0;
-	point.visible_enemy_can_attack = true;
 	point.is_reached = true;
+	point.visible_enemy_can_attack = true;
 	view.set_point(m_path_map.get(point, false), point);
 	if (enemy->get_anti_stealth_level() + 1 < stealth)
 		return;
@@ -306,7 +313,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 
 			if (at_sea)
 			{
-				if (m_map->is_land(new_point))
+				if (!m_map->is_ocean(new_point))
 					continue;
 			}
 			else if (!new_point.on_bridge && !m_map->is_land(new_point))
@@ -329,18 +336,21 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 				continue;
 			old_data = new_point;
 			view.set_point(map_data, new_point);
-			if (!blocked[direction])
-			{
-				std::vector<t_adventure_path_point>::iterator place
-				    = std::lower_bound(stack.begin(), stack.end(), new_point, t_compare_move_cost());
+			if (blocked[direction])
+				continue;
 
-				stack.insert(place, new_point);
-			}
+			std::vector<t_adventure_path_point>::iterator place
+			    = std::lower_bound(stack.begin(), stack.end(), new_point, t_compare_move_cost());
+
+			stack.insert(place, new_point);
 		}
 	}
 }
 
 // Marks what the enemies in a part of the map reach. Which enemies count depends on the type of the search.
+//
+// Evidence: 2002 has the first army in a local. With it the function is the one of the Chinese edition, but for the line
+// of the timer, which is 503 there. Chosen, not proven: the parentheses of the two iterators, which that compiler needs.
 VA(0x00498460, 0x3a0)
 void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
 {
@@ -349,17 +359,15 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 		return;
 	if (m_path_type == k_path_search_guard_danger || m_path_type == k_path_search_danger)
 	{
-		if (m_army->get_army() != 0)
-		{
-			t_actual_enemy_data_view view;
+		t_army* army = m_army->get_army();
 
-			mark_enemy(m_army->get_army(), view, m_army->get_anti_stealth_level());
-		}
+		if (army != 0)
+			mark_enemy(m_army->get_army(), t_actual_enemy_data_view(), m_army->get_anti_stealth_level());
 		return;
 	}
 
-	std::list<t_counted_ptr<t_army> >::iterator i = m_map->get_armies_begin();
-	std::list<t_counted_ptr<t_army> >::iterator end = m_map->get_armies_end();
+	std::list<t_counted_ptr<t_army> >::iterator i(m_map->get_armies_begin());
+	std::list<t_counted_ptr<t_army> >::iterator end(m_map->get_armies_end());
 	t_player*                                   owner = m_army->get_owner();
 	int                                         team = owner != 0 ? owner->get_team() : -1;
 	t_skill_mastery                             stealth = m_army->get_stealth_level();
@@ -369,27 +377,16 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 
 	PROFILE_BLOCK("mark enemies", 501);
 
-	for (; i != end; ++i)
+	for (; i != end; i++)
 	{
-		t_army*         army = *i;
-		t_adv_map_point position = army->get_position();
+		t_army*                army = *i;
+		t_adv_map_point const& position = army->get_position();
 
 		if (position.level != level)
 			continue;
-		if (position.row < point.row || position.row >= end_row)
+		if (position.row < point.row || position.row >= end_row || position.column < point.column || position.column >= end_column)
 			continue;
-		if (position.column < point.column || position.column >= end_column)
-			continue;
-
-		t_player* army_owner = army->get_owner();
-
-		if (army_owner == owner)
-			continue;
-		if (army_owner != 0 && owner != 0 && army_owner->get_team() == owner->get_team())
-			continue;
-		if (army->is_graveyard())
-			continue;
-		if (army->empty())
+		if (same_team(army->get_owner(), owner) || army->is_graveyard() || army->empty())
 			continue;
 		mark_enemy(army, t_actual_enemy_data_view(), stealth);
 		if (!army->hidden_by_fog_of_war(team))

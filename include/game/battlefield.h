@@ -10,19 +10,20 @@
 
 #include <list>
 #include <streambuf>
-#include <string>
 #include <vector>
 
 #include "abstract_combat_object.h"
+// Evidence: t_rational<int> and t_cached_ptr<t_combat_actor_model> are completed in front of and behind the maps of the next one.
+#include "battlefield_metrics.h"
 #include "ai_combat_data_cache.h"
 #include "animation.h"
 #include "attack.h"
 #include "battlefield_cell.h"
-#include "battlefield_metrics.h"
 #include "battlefield_size.h"
 #include "bitmap_cursor.h"
 #include "cached_ptr.h"
 #include "combat_action_message.h"
+#include "combat_actor.h"
 #include "combat_actor_action.h"
 #include "combat_creature_list.h"
 #include "combat_cursor_mode.h"
@@ -74,7 +75,6 @@ class t_combat_non_blocking_message_displayer;
 class t_combat_object_model_cache;
 class t_combat_path;
 class t_combat_object_base;
-class t_combat_object_model_cache;
 class t_combat_spell;
 class t_combat_target;
 class t_combat_user_action;
@@ -95,7 +95,6 @@ struct t_map_point_2d;
 struct t_map_point_3d;
 struct t_pixel_24;
 struct t_screen_point;
-struct t_skill;
 
 // The little picture beside a text that rises from a creature.
 //
@@ -219,6 +218,7 @@ public:
 	bool                                can_retreat(bool defender, std::string* text) const;
 	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position,
 	                                                 t_ranged_result& result) const;
+	bool                                can_see_subcell(t_combat_creature const& creature, t_map_point_2d const& position) const;
 	bool                                can_see_subcell(t_combat_creature const& creature, t_map_point_2d const& position,
 	                                                    t_ranged_result& result) const;
 	bool                                can_surrender(bool defender, std::string* text) const;
@@ -250,6 +250,7 @@ public:
 	int                                 get_area_range_factor(t_combat_creature* creature, t_map_point_2d& target, int size) const;
 	bool                                get_area_range_target(t_combat_creature* creature, t_map_point_2d& target, int size) const;
 	bool                                get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const;
+	void                                get_attack_angles(t_attackable_object const& target, t_attack_angle_list& result) const;
 	void                                get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
 	                                                      t_attack_angle_list& result) const;
 	t_map_point_3d                      get_cell_center(t_map_point_2d const& position) const
@@ -263,20 +264,8 @@ public:
 	{
 		return m_vertices.get(t_level_map_point_2d(position, 0));
 	}
-	t_quad<t_battlefield_cell_vertex const&> get_cell_vertex_quad(t_map_point_2d const& position) const
-	{
-		t_level_map_point_2d point(position, 0);
-
-		t_battlefield_cell_vertex const& top = m_vertices.get(point);
-		point.row++;
-		t_battlefield_cell_vertex const& left = m_vertices.get(point);
-		point.column++;
-		t_battlefield_cell_vertex const& bottom = m_vertices.get(point);
-		point.row--;
-		t_battlefield_cell_vertex const& right = m_vertices.get(point);
-
-		return t_quad<t_battlefield_cell_vertex const&>(left, top, right, bottom);
-	}
+	t_quad<t_battlefield_cell_vertex&>  get_cell_vertex_quad(t_map_point_2d const& position);
+	t_quad<t_battlefield_cell_vertex const&> get_cell_vertex_quad(t_map_point_2d const& position) const;
 	t_combat_spell*                     get_default_spell() const;
 	long                                get_last_battlefield_id() const;
 	t_mouse_window*                     get_info_cursor() const;
@@ -347,12 +336,17 @@ public:
 	t_combat_creature*                  creature_hit_test(t_screen_point const& point) const;
 	bool                                cell_hit_test(t_screen_point const& point, t_map_point_2d& cell) const;
 	t_map_point_3d                      compute_label_position(t_abstract_combat_object const* label, t_map_point_3d const& position) const;
+	int                                 compute_terrain_height_under_object(t_abstract_combat_object const& object) const;
 	int                                 compute_terrain_height_under_object(t_abstract_combat_object const& object,
 	                                                                        t_map_point_2d const& position) const;
 	t_combat_creature*                  find_summoned_creature(t_spell spell, t_creature_type type, bool defender);
 	t_mouse_window*                     get_blocked_cursor() const;
 	t_combat_creature_list              get_creatures_with_casualties(t_screen_point const& point, bool attackers, bool defenders) const;
 	t_combat_creature_list              get_resurrection_targets(t_screen_point const& point, bool defender, t_spell spell) const;
+	std::list<t_counted_ptr<t_abstract_combat_object> >::iterator
+	                                    object_hit_test(unsigned long time, t_screen_point const& point);
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator
+	                                    object_hit_test(unsigned long time, t_screen_point const& point) const;
 	bool                                object_hit_test(t_abstract_combat_object const& object, unsigned long time,
 	                                                    t_screen_point const& point) const;
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
@@ -375,6 +369,8 @@ public:
 		m_window = window;
 	}
 	void                                add_creature_label(t_abstract_combat_object* label);
+	bool                                can_place(t_combat_object_base const& object, t_map_point_2d const& position,
+	                                              t_abstract_combat_object const* ignored) const;
 	bool                                can_place(t_combat_object_base const& object, t_map_point_2d const& position) const;
 	bool                                can_see(t_combat_creature const& creature, t_combat_creature const& target) const;
 	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position) const;
@@ -408,11 +404,11 @@ public:
 	// The gate, the towers and the walls.
 	t_stationary_combat_object_list::iterator castle_begin()
 	{
-		return m_stationary_objects.begin();
+		return m_castle_objects.begin();
 	}
 	t_stationary_combat_object_list::iterator castle_end()
 	{
-		return m_stationary_objects.end();
+		return m_castle_objects.end();
 	}
 	bool                                gate_is_blocked() const; // by a creature that stands in it
 	bool                                gate_is_open() const;
@@ -447,14 +443,8 @@ public:
 	{
 		return m_gate;
 	}
-	t_battlefield_cell&                 get_cell(t_map_point_2d const& position)
-	{
-		return m_map.get(t_level_map_point_2d(position, 0));
-	}
-	t_battlefield_cell const&           get_cell(t_map_point_2d const& position) const
-	{
-		return m_map.get(t_level_map_point_2d(position, 0));
-	}
+	t_battlefield_cell&                 get_cell(t_map_point_2d const& position);
+	t_battlefield_cell const&           get_cell(t_map_point_2d const& position) const;
 	t_combat_window*                    get_combat_window() const;
 	t_combat_creature*                  get_creature(t_map_point_2d const& position) const;
 	t_combat_creature*                  get_creature(int id) const;              // 0 if there is none
@@ -779,8 +769,19 @@ protected:
 	t_battlefield_window*                             m_window; // 0 if the player does not watch
 	bool                                              m_waits_for_remote_action;
 	t_bitmap_cursor                                   m_walk_cursor;
-	t_stationary_combat_object_list                   m_stationary_objects;
+	t_stationary_combat_object_list                   m_castle_objects;
 };
+
+// Evidence: place_castle needs both, and the copy of place_object stands in front of this one, so it is defined behind the class.
+inline t_battlefield_cell& t_battlefield::get_cell(t_map_point_2d const& position)
+{
+	return m_map.get(t_level_map_point_2d(position, 0));
+}
+
+inline t_battlefield_cell const& t_battlefield::get_cell(t_map_point_2d const& position) const
+{
+	return m_map.get(t_level_map_point_2d(position, 0));
+}
 
 int         get_area_attack_radius(t_combat_creature const& creature); // in cells
 bool        is_hero_or_catapult(t_combat_creature const& creature); // the name is a guess

@@ -60,6 +60,7 @@
 #include "town_list.h"
 #include "town_list_bitmaps.h"
 #include "adv_object_list_image.h"
+#include "portrait_size.h"
 #include "town_window.h"
 
 #include "va.h"
@@ -69,7 +70,7 @@
 #include <vector>
 
 DATA(0x00abde10)
-extern t_external_string const k_text_day("day.text");
+t_external_string const k_text_day("day.text");
 namespace
 {
 	DATA(0x00abde08)
@@ -147,7 +148,13 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	}
 
 	t_screen_rect  portrait_rect = rings->find("portrait")->get_rect();
-	t_screen_point origin(layers[1][0]->get_width() / 2, 0);
+	t_screen_point portrait_point = portrait_rect.top_left(); // Dead in retail (never read)
+	t_screen_point origin;
+
+	origin.x = 0;
+	origin.y = 0;
+	layer = layers[1][0];
+	origin.x += layer->get_width() / 2;
 
 	for (i = 0; i < k_ring_count; i++)
 	{
@@ -159,7 +166,7 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 		window = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), position, this, true);
 		if (i < creatures.size())
 		{
-			window->set_bitmap(get_creature_portrait(creatures[i], 52), false);
+			window->set_bitmap(get_creature_portrait(creatures[i], k_small_portrait_size), false);
 			window->set_help_balloon_text(get_creature_name(creatures[i], -1, false, false));
 		}
 		window = new t_bitmap_layer_window(layer, origin + offset, this, true);
@@ -360,7 +367,7 @@ void t_kingdom_overview_window::create_army_frame(t_army* army, int index)
 	t_window*             image = new t_bitmap_layer_window(layer, origin, frame, true);
 	t_button*             button = new t_button(portrait_rect.top_left(), frame);
 
-	layer = leader.get_portrait(52, false);
+	layer = leader.get_portrait(k_small_portrait_size, false);
 	image = new t_bitmap_layer_window(layer, origin, button, true);
 	image->set_help_balloon_text(leader.get_name(false, -1));
 	button->set_released_image(image);
@@ -606,7 +613,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 			if (hero == 0)
 				continue;
 			m_heroes.push_back(hero);
-			m_hero_armies.push_back(&army->get_creatures());
+			m_hero_armies.push_back(army);
 
 			t_level_map_point_2d position = army->get_position();
 
@@ -674,7 +681,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 			m_heroes.push_back(hero);
 			m_hero_armies.push_back(&creatures);
 
-			t_level_map_point_2d position(-1, -1, 0);
+			t_level_map_point_2d position = t_level_map_point_2d(-1, -1, 0);
 
 			if ((*caravan)->has_arrived())
 				position = (*caravan)->get_destination()->get_position();
@@ -707,7 +714,7 @@ void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_poin
 	button->set_double_click_handler(
 		add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::hero_portrait_double_clicked), index));
 	button->set_right_click_text(hero->get_biography());
-	layer = hero->get_portrait(52, false);
+	layer = hero->get_portrait(k_small_portrait_size, false);
 	image = new t_bitmap_layer_window(layer, origin, button, true);
 	button->set_released_image(image);
 	button->enable(true);

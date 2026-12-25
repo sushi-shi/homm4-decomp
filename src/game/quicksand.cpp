@@ -213,10 +213,11 @@ void t_quicksand_spell::begin_remote_casting(t_combat_target_list const& targets
 VA(0x007f2090, 0x13f)
 void t_quicksand_spell::initiate_remote_casting()
 {
-	t_combat_target_list          targets;
-	t_map_point_2d_list::iterator iterator;
+	t_combat_target_list targets;
+	// Set here and again by the loop, as in get_lowest_melee_retaliation: the code of the Chinese edition has room for both.
+	t_map_point_2d_list::iterator iterator = m_points.begin();
 
-	for (iterator = m_points.begin(); iterator != m_points.end(); ++iterator)
+	for (iterator = m_points.begin(); iterator != m_points.end(); iterator++)
 		targets.push_back(t_combat_target(*iterator));
 	net_send_spell(targets);
 }

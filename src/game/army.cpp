@@ -682,10 +682,8 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 	if (charm_power > charm_resistance)
 		get_charmed_creatures(charmed_creatures, creatures, charm_power - charm_resistance, *charm_hero);
 	if (diplomacy_power > diplomacy_resistance)
-	{
 		get_diplomacy_creatures(diplomacy_creatures, creatures, *army, diplomacy_power - diplomacy_resistance,
 		                        *diplomacy_hero);
-	}
 	if (charmed_creatures.empty() && diplomacy_creatures.empty())
 		return;
 	if (player->is_computer())
@@ -701,10 +699,8 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 			for (i = 0; i < k_size; i++)
 			{
 				if (diplomacy_creatures[i].get_number() != 0)
-				{
 					cost += diplomacy_creatures[i].get_creature()->get_traits().cost[k_gold]
 						* diplomacy_creatures[i].get_number();
-				}
 			}
 			cost >>= 1;
 			if (player->ai_get_discretionary_amount(k_gold) > cost)
@@ -1120,7 +1116,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	else
 	{
-		bool summary_only = get<char>(stream) != 0;
+		bool summary_only = get<unsigned char>(stream) != 0;
 
 		if (!(summary_only ? read_summary_from_map(stream) : t_creature_array::read_from_map(stream)))
 			return false;
@@ -1171,7 +1167,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	if (version < 9)
 		m_add_start_creatures = false;
 	else
-		m_add_start_creatures = get<char>(stream) != 0;
+		m_add_start_creatures = get<unsigned char>(stream) != 0;
 	m_trigger_location = m_position;
 	return true;
 }
@@ -1374,47 +1370,6 @@ private:
 };
 
 } // namespace
-
-bool t_graveyard_footprint::are_any_cells_flat() const
-{
-	return false;
-}
-
-bool t_graveyard_footprint::are_any_cells_impassable() const
-{
-	return false;
-}
-
-VA(0x00526a70, 0x14)
-t_map_point_2d t_graveyard_footprint::get_size() const
-{
-	return t_map_point_2d(1, 1);
-}
-
-bool t_graveyard_footprint::is_cell_flat(t_map_point_2d const& point) const
-{
-	return false;
-}
-
-bool t_graveyard_footprint::is_cell_impassable(t_map_point_2d const& point) const
-{
-	return false;
-}
-
-bool t_graveyard_footprint::is_left_edge_trigger(t_map_point_2d const& point) const
-{
-	return true;
-}
-
-bool t_graveyard_footprint::is_right_edge_trigger(t_map_point_2d const& point) const
-{
-	return true;
-}
-
-bool t_graveyard_footprint::is_trigger_cell(t_map_point_2d const& point) const
-{
-	return true;
-}
 
 VA(0x00524a10, 0x56)
 t_footprint const& t_army::get_footprint() const
@@ -2024,6 +1979,47 @@ bool t_army::select_on_map()
 	if (frame == 0)
 		return false;
 	frame->select_army(this);
+	return true;
+}
+
+bool t_graveyard_footprint::are_any_cells_flat() const
+{
+	return false;
+}
+
+bool t_graveyard_footprint::are_any_cells_impassable() const
+{
+	return false;
+}
+
+VA(0x00526a70, 0x14)
+t_map_point_2d t_graveyard_footprint::get_size() const
+{
+	return t_map_point_2d(1, 1);
+}
+
+bool t_graveyard_footprint::is_cell_flat(t_map_point_2d const& point) const
+{
+	return false;
+}
+
+bool t_graveyard_footprint::is_cell_impassable(t_map_point_2d const& point) const
+{
+	return false;
+}
+
+bool t_graveyard_footprint::is_left_edge_trigger(t_map_point_2d const& point) const
+{
+	return true;
+}
+
+bool t_graveyard_footprint::is_right_edge_trigger(t_map_point_2d const& point) const
+{
+	return true;
+}
+
+bool t_graveyard_footprint::is_trigger_cell(t_map_point_2d const& point) const
+{
 	return true;
 }
 

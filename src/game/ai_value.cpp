@@ -192,10 +192,10 @@ float ai_bonus_for_luck(int luck)
 {
 	if (luck == 0)
 		return 0;
-	if (luck > 10)
-		luck = 10;
-	else if (luck < -10)
-		luck = -10;
+	if (luck > k_max_luck)
+		luck = k_max_luck;
+	else if (luck < -k_max_luck)
+		luck = -k_max_luck;
 	return k_value_of_luck * (luck / 10.0f);
 }
 
@@ -204,10 +204,10 @@ float ai_bonus_for_morale(int morale)
 {
 	if (morale == 0)
 		return 0;
-	if (morale > 10)
-		morale = 10;
-	else if (morale < -10)
-		morale = -10;
+	if (morale > k_max_morale)
+		morale = k_max_morale;
+	else if (morale < -k_max_morale)
+		morale = -k_max_morale;
 	return k_value_of_morale * (morale / 10.0f);
 }
 
@@ -443,9 +443,10 @@ float ai_value_of_tactics_increase(t_hero const* hero, t_skill_mastery mastery, 
 {
 	float change = k_tactics_values[mastery] - k_tactics_values[mastery - 1];
 	float speed_value = army->ai_value() * change * ai_bonus_for_speed(1);
-	float morale_bonus = ai_bonus_for_morale(hero->get_skill(k_skill_leadership) + 1);
 	// Retail bug: only the defense is divided.
-	float bonus = (hero->get_skill(k_skill_offense) + (hero->get_skill(k_skill_defense) + 2) / 20 + morale_bonus) * change;
+	float bonus = (hero->get_skill(k_skill_offense) + (hero->get_skill(k_skill_defense) + 2) / 20
+	               + ai_bonus_for_morale(hero->get_skill(k_skill_leadership) + 1))
+	            * change;
 
 	return army->ai_value_creatures(true) * bonus + speed_value;
 }
@@ -600,9 +601,7 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 
 	float value = ai_value_of_generic_damage_spell_amount(hero, power * bonus);
 
-	if (value <= 0)
-		value = 0;
-	return value;
+	return value > 0 ? value : 0;
 }
 
 VA(0x00519d80, 0x644)
@@ -686,7 +685,7 @@ float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_a
 	{
 		result = k_charm_values[skill.mastery] * army->ai_value();
 
-		float maximum = (hero->get_level() * 0.1 + 1.0) * k_charm_maximums[skill.mastery];
+		float maximum = k_charm_maximums[skill.mastery] * (hero->get_level() * 0.1 + 1.0);
 
 		if (result > maximum)
 			result = maximum;
@@ -701,7 +700,7 @@ float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_a
 	{
 		result = k_necromancy_values[skill.mastery] * army->ai_value();
 
-		float maximum = (hero->get_level() * 0.1 + 1.0) * k_necromancy_maximums[skill.mastery];
+		float maximum = k_necromancy_maximums[skill.mastery] * (hero->get_level() * 0.1 + 1.0);
 
 		if (result > maximum)
 			result = maximum;
@@ -1552,46 +1551,53 @@ bool t_artifact_value_visitor::visit_skill(t_artifact_prop::t_skill_effect& effe
 {
 	t_hero const* hero = m_stack->get_const_hero();
 
-	if (hero != 0)
+	if (hero == 0)
+		return false;
+
+	t_artifact_target target = effect.get_target(); // Dead in retail (never read)
+
+	switch (effect.get_effect())
 	{
-		switch (effect.get_effect())
+	case k_artifact_effect_skill:
+	{
+		t_skill_mastery mastery;
+
+		switch (effect.get_skill())
 		{
-		case k_artifact_effect_skill:
-		{
-			switch (effect.get_skill())
-			{
-			case k_skill_resurrection:
-				if (hero->get_skill(k_skill_life) != k_mastery_none)
-					m_value += k_resurrection_values[hero->get_skill(k_skill_life) + 1] * (effect.get_amount() * 0.01f)
-					         * m_army->ai_value();
-				break;
-			case k_skill_charm:
-				// Retail bug: these are the values of Resurrection and not k_charm_values.
-				if (hero->get_skill(k_skill_nature) != k_mastery_none)
-					m_value += k_resurrection_values[hero->get_skill(k_skill_nature) + 1] * (effect.get_amount() * 0.01f)
-					         * m_army->ai_value();
-				break;
-			case k_skill_necromancy:
-				if (hero->get_skill(k_skill_death) != k_mastery_none)
-					m_value += k_necromancy_values[hero->get_skill(k_skill_death) + 1] * (effect.get_amount() * 0.01f)
-					         * m_army->ai_value();
-				break;
-			}
+		case k_skill_resurrection:
+			mastery = hero->get_skill(k_skill_life);
+			if (mastery != k_mastery_none)
+				m_value += k_resurrection_values[hero->get_skill(k_skill_life) + 1] * (effect.get_amount() * 0.01f)
+				         * m_army->ai_value();
+			break;
+		case k_skill_charm:
+			// Retail bug: these are the values of Resurrection and not k_charm_values.
+			mastery = hero->get_skill(k_skill_nature);
+			if (mastery != k_mastery_none)
+				m_value += k_resurrection_values[hero->get_skill(k_skill_nature) + 1] * (effect.get_amount() * 0.01f)
+				         * m_army->ai_value();
+			break;
+		case k_skill_necromancy:
+			mastery = hero->get_skill(k_skill_death);
+			if (mastery != k_mastery_none)
+				m_value += k_necromancy_values[hero->get_skill(k_skill_death) + 1] * (effect.get_amount() * 0.01f)
+				         * m_army->ai_value();
 			break;
 		}
-		case k_artifact_effect_skill_level:
-		{
-			t_skill_mastery mastery = hero->get_skill(effect.get_skill());
+		break;
+	}
+	case k_artifact_effect_skill_level:
+	{
+		t_skill_mastery mastery = hero->get_skill(effect.get_skill());
 
-			if (mastery == k_mastery_grandmaster)
-				return false;
+		if (mastery == k_mastery_grandmaster)
+			return false;
 
-			t_skill skill(effect.get_skill(), enum_add(mastery, 1));
+		t_skill skill(effect.get_skill(), enum_add(mastery, 1));
 
-			m_value += ai_value_of_skill_increase(hero, skill, m_army, true);
-			break;
-		}
-		}
+		m_value += ai_value_of_skill_increase(hero, skill, m_army, true);
+		break;
+	}
 	}
 	return false;
 }

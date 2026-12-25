@@ -51,16 +51,14 @@ public:
 	{
 		return m_result;
 	}
-	bool is_done() const
+	void wait_for_answer()
 	{
-		return m_done;
+		while (!m_done)
+		{
+			::process_message();
+			m_window->process_retreat_messages();
+		}
 	}
-	void process()
-	{
-		::process_message();
-		m_window->process_retreat_messages();
-	}
-
 	virtual void on_combat_terminated();
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 
@@ -210,27 +208,27 @@ void t_combat_ai::generate_ranged()
 				t_map_point_2d const& point = *point_iter;
 				t_ranged_result       result;
 
-				if (!battlefield.can_see_cell(m_actor, point, result))
-					continue;
-
-				int range_factor = m_actor.get_range_factor(point);
-
-				if (result == k_ranged_result_obscured)
-					range_factor *= 2;
-
-				t_range_map::value_type                entry(range_factor, 0);
-				std::pair<t_range_map::iterator, bool> insertion = points_by_range.insert(entry);
-				t_counted_ptr<t_area_effect_point>&    new_point = insertion.first->second;
-
-				if (new_point == 0)
+				if (battlefield.can_see_cell(m_actor, point, result))
 				{
-					new_point = new t_area_effect_point;
-					new_point->set_range_factor(range_factor);
+					int range_factor = m_actor.get_range_factor(point);
+
+					if (result == k_ranged_result_obscured)
+						range_factor *= 2;
+
+					t_range_map::value_type                entry(range_factor, 0);
+					std::pair<t_range_map::iterator, bool> insertion(points_by_range.insert(entry));
+					t_counted_ptr<t_area_effect_point>&    new_point = insertion.first->second;
+
+					if (new_point == 0)
+					{
+						new_point = new t_area_effect_point;
+						new_point->set_range_factor(range_factor);
+					}
+					new_point->add_point(point);
 				}
-				new_point->add_point(point);
 			}
 
-			t_range_map::iterator range_iter = points_by_range.begin();
+			t_range_map::iterator range_iter(points_by_range.begin());
 
 			for (; range_iter != points_by_range.end(); range_iter++)
 			{
@@ -272,32 +270,33 @@ void t_combat_ai::generate_ranged()
 
 			consider_action(action);
 		}
-		return;
 	}
-
-	t_combat_creature_list::iterator iter;
-
-	for (iter = battlefield.creatures_begin(); iter != battlefield.creatures_end(); iter++)
+	else
 	{
-		t_counted_ptr<t_combat_creature> target = *iter;
+		t_combat_creature_list::iterator iter;
 
-		if (target->belongs_to_defender() == m_actor.get_controller())
-			continue;
-		if (target->get_number() == 0)
-			continue;
-		if (target->is_active(k_spell_sanctuary))
-			continue;
-		if (m_actor.check_cowardice(*target))
-			continue;
+		for (iter = battlefield.creatures_begin(); iter != battlefield.creatures_end(); iter++)
+		{
+			t_counted_ptr<t_combat_creature> target = *iter;
 
-		int range_factor = battlefield.get_range_factor(m_actor, *target);
+			if (target->belongs_to_defender() == m_actor.get_controller())
+				continue;
+			if (target->get_number() == 0)
+				continue;
+			if (target->is_active(k_spell_sanctuary))
+				continue;
+			if (m_actor.check_cowardice(*target))
+				continue;
 
-		if (range_factor == 0)
-			continue;
+			int range_factor = battlefield.get_range_factor(m_actor, *target);
 
-		t_counted_ptr<t_abstract_combat_ai_action> action(new t_combat_ai_ranged_single_action(battlefield, target, range_factor));
+			if (range_factor == 0)
+				continue;
 
-		consider_action(action);
+			t_counted_ptr<t_abstract_combat_ai_action> action(new t_combat_ai_ranged_single_action(battlefield, target, range_factor));
+
+			consider_action(action);
+		}
 	}
 }
 
@@ -573,11 +572,14 @@ bool ai_check_retreat(t_battlefield& battlefield)
 		{
 			bool result = suggest_retreat(battlefield, defender);
 
-			if (!result && window->is_network_game())
+			if (!result)
 			{
-				t_counted_ptr<t_network_message> message = new t_network_message(k_message_no_retreat);
+				if (window->is_network_game())
+				{
+					t_counted_ptr<t_network_message> message = new t_network_message(k_message_no_retreat);
 
-				get_network_manager()->send(window->get_remote_opponent_player_id(), message, false, true);
+					get_network_manager()->send(window->get_remote_opponent_player_id(), message, false, true);
+				}
 			}
 			return result;
 		}
@@ -585,18 +587,23 @@ bool ai_check_retreat(t_battlefield& battlefield)
 		{
 			t_suggest_retreat_done_listener listener(battlefield, window);
 
-			while (!listener.is_done())
-				listener.process();
+			listener.wait_for_answer();
 			return listener.get_result();
 		}
 	}
 	bool was_forced;
 
-	if (battlefield.can_surrender(defender, 0) && request_surrender(battlefield, defender, was_forced))
-		battlefield.surrender();
-	else if (!battlefield.can_retreat(defender, 0))
+	if (battlefield.can_surrender(defender, 0))
+	{
+		if (request_surrender(battlefield, defender, was_forced))
+		{
+			battlefield.surrender();
+			return true;
+		}
+	}
+	if (!battlefield.can_retreat(defender, 0))
 		return false;
-	else if (defender)
+	if (defender)
 		window->force_combat_termination(k_combat_result_defender_retreated);
 	else
 		window->force_combat_termination(k_combat_result_attacker_retreated);
@@ -659,9 +666,9 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 		else if (cache.get_approximate_losses(*creature) > 0)
 			hurts_enemy = true;
 	}
-	if (!has_losses)
-		return false;
-	return all_die || !hurts_enemy;
+	if (has_losses)
+		return all_die || !hurts_enemy;
+	return false;
 }
 
 static bool suggest_retreat(t_battlefield& battlefield, bool defender)

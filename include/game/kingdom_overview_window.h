@@ -19,6 +19,7 @@ class t_adventure_map_window;
 class t_army;
 class t_button;
 class t_creature_array;
+class t_external_string;
 class t_hero;
 class t_luck_icon_window;
 class t_morale_icon_window;
@@ -27,6 +28,8 @@ class t_scrollbar;
 class t_text_window;
 class t_toggle_button;
 class t_town;
+
+extern t_external_string const k_text_day;
 
 class t_kingdom_overview_window : public t_window, public t_adventure_frame_listener
 {

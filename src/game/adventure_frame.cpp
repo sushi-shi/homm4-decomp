@@ -189,11 +189,11 @@ static t_button_cache const k_view_world_button("button.view_world");
 DATA(0x00a99128)
 static t_button_cache const k_thieves_guild_button("button.thieves_guild");
 DATA(0x00a99110)
-extern t_external_string const k_text_save("save.dialog");
+t_external_string const k_text_save("save.dialog");
 DATA(0x00a990f8)
-extern t_external_string const k_text_cancel_quit("cancel");
+t_external_string const k_text_cancel_quit("cancel");
 DATA(0x00a990e0)
-extern t_external_string const k_text_quit("quit");
+t_external_string const k_text_quit("quit");
 DATA(0x00a990c8)
 static t_external_string const k_text_game_menu("game_menu");
 DATA(0x00a990b0)
@@ -454,12 +454,7 @@ void t_win_lose_window::cancel()
 VA(0x004a3760, 0x51)
 void t_win_lose_window::end(t_window* window)
 {
-	if (!m_ended)
-	{
-		m_ended = true;
-		m_input_handler.reset();
-		m_handler();
-	}
+	cancel();
 }
 
 namespace
@@ -608,7 +603,7 @@ static t_external_string const k_text_main_menu("main_menu");
 DATA(0x00a98bb0)
 static t_external_string const k_text_options("options");
 DATA(0x00a98b98)
-extern t_external_string const k_text_quit_title("quit");
+t_external_string const k_text_quit_title("quit");
 
 // Dead in retail (never called).
 void t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window> window)
@@ -833,7 +828,6 @@ extern t_external_string const k_text_new_campaigns[k_expansion_version_count] =
 	t_external_string("new_campaign_x2"),
 };
 
-// Not exact: new_expansion_campaign or replay_turn_finish has to cost 8 tuples less.
 VA(0x004a7870, 0x30b)
 void t_adventure_frame::new_campaign()
 {
@@ -1683,12 +1677,9 @@ void t_adventure_frame::creature_double_click(t_creature_array_window* window, i
 VA(0x004af200, 0x81)
 void t_adventure_frame::creature_array_changed(t_creature_array_window_change_type change)
 {
-	if (change != k_creature_array_change_dropped)
-	{
-		if (change != k_creature_array_change_added)
-			return;
-	}
-	else
+	if (change != k_creature_array_change_dropped && change != k_creature_array_change_added)
+		return;
+	if (change == k_creature_array_change_dropped)
 	{
 		t_drag_creature* drag = dynamic_cast<t_drag_creature*>(get_drag_object());
 
@@ -2061,17 +2052,17 @@ void t_adventure_frame::process_arriving_caravans()
 	}
 }
 
-DATA(0x00a992c9)
-static bool s_is_forcing_end_turn = false;
-
 // When the time of the turn is up. A window that the player has open closes first, and the function comes again.
 VA(0x004b26f0, 0x22b)
 void t_adventure_frame::force_end_turn()
 {
-	if (s_is_forcing_end_turn)
+	DATA(0x00a992c9)
+	static bool is_running = false;
+
+	if (is_running)
 		return;
 
-	t_flag_guard guard(s_is_forcing_end_turn);
+	t_flag_guard guard(is_running);
 
 	if (m_playback != 0)
 	{
@@ -2157,10 +2148,8 @@ void t_adventure_frame::set_day(int day)
 VA(0x004b2ce0, 0x4cb)
 void t_adventure_frame::do_end_turn(bool is_resumed)
 {
-	while (true)
+	while (!m_map->is_game_over())
 	{
-		if (m_map->is_game_over())
-			return;
 		discard_free_memory();
 		m_turn_duration_timer = 0;
 		if (!is_resumed)
@@ -2241,7 +2230,6 @@ static t_external_string const k_text_defeat_pending_plural("defeat_pending_plur
 DATA(0x00a98878)
 static t_external_string const k_text_defeat_pending_singular("defeat_pending_singular.adventure_map");
 
-// Not exact: the original costs 14 to 38 tuples less and has two calls more at the end.
 // Lets the resources and the lists of towns and armies show the player at this computer. The name is ours.
 //
 // Evidence: the game has it only expanded, in start_human_turn; of all groups of its statements only this one, as a
@@ -3194,7 +3182,7 @@ static t_external_string const k_text_find_hero("find_hero");
 DATA(0x00a98770)
 static t_external_string const k_text_quests("quests");
 DATA(0x00a98758)
-extern t_external_string const k_text_marketplace("marketplace");
+t_external_string const k_text_marketplace("marketplace");
 DATA(0x00a98740)
 static t_external_string const k_text_thieves_guild("thieves_guild");
 DATA(0x00a98728)
@@ -3511,16 +3499,16 @@ unsigned int const k_creature_cheat_count = sizeof(k_creature_cheats) / sizeof(k
 VA(0x004bb8e0, 0x231)
 void t_adventure_frame::replay_turn_finish()
 {
-	if (!m_is_replaying || m_replay_map == 0)
-		return;
-	if (dynamic_cast<t_adventure_event_playback*>(m_playback.get()) == 0)
-		return;
-	m_playback->stop();
-	attach_normal_adventure_map();
-	m_replay_map = 0;
-	m_playback = 0;
-	m_army_window->set_allow_drags(true);
-	update();
+	// The last test without `!= 0` is chosen, not proven: new_campaign, which copies this body, needs it 2 tuples cheaper.
+	if (m_is_replaying && m_replay_map != 0 && dynamic_cast<t_adventure_event_playback*>(m_playback.get()))
+	{
+		m_playback->stop();
+		attach_normal_adventure_map();
+		m_replay_map = 0;
+		m_playback = 0;
+		m_army_window->set_allow_drags(true);
+		update();
+	}
 }
 
 // Evidence: key_down tests m_playback once more before both calls.
@@ -3708,7 +3696,7 @@ bool create_creature_cheat(int command, t_creature_array& army)
 	return false;
 }
 
-// Not exact: the original costs 20 to 22 tuples less.
+// Not exact: the original costs 1 to 6 tuples more and joins the ends of the last two arms.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {
@@ -3736,7 +3724,8 @@ bool t_adventure_frame::menu_click(int item)
 		switch (item)
 		{
 		case k_cheat_unlimited_movement:
-			unlimited_move();
+			if (m_selected_army != 0)
+				unlimited_move();
 			return true;
 		case k_cheat_increase_level:
 			if (m_selected_army != 0)
@@ -3786,23 +3775,25 @@ bool t_adventure_frame::menu_click(int item)
 			return true;
 		case k_cheat_win_scenario:
 		case k_cheat_lose_scenario:
-		{
-			t_counted_ptr<t_adventure_frame> frame = this; // the end of the game closes the window
+			{
+				t_counted_ptr<t_adventure_frame> frame = this; // the end of the game closes the window
 
-			game_over(item == k_cheat_win_scenario ? k_game_over_won : k_game_over_lost, m_map->get_local_player().get_team(),
-			          true);
+				game_over(item == k_cheat_win_scenario ? k_game_over_won : k_game_over_lost, m_map->get_local_player().get_team(),
+				          true);
+			}
 			return true;
-		}
+		// Dead in retail (never used): the menu of the released game has other texts for these.
+		case k_cheat_max_luck:
+			return true;
+		case k_cheat_max_morale:
+			return true;
+		case k_cheat_reveal_puzzle_map:
+			return true;
 		case k_menu_dump_entire_map_image:
 			dump_entire_map_image(*m_map, m_map_window->get_view_level());
 			return true;
 		case k_menu_verify_external_strings:
 			verify_external_strings();
-			return true;
-		// Dead in retail (never used): the menu of the released game has other texts for these.
-		case k_cheat_max_morale:
-		case k_cheat_reveal_puzzle_map:
-		case k_cheat_max_luck:
 			return true;
 		default:
 		{
@@ -4535,8 +4526,8 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	return false;
 }
 
-// Evidence: process_queued_messages calls net_drop, get and hold_updates although it has room for copies, so it reaches them
-// through functions that it has inline. The map of 2002 has the names and parameters of the first two.
+// Evidence: process_queued_messages calls net_drop although it has room for a copy, so it reaches it through a function that it
+// has inline. The map of 2002 has the names and parameters of this one and of the next.
 bool t_adventure_frame::net_async_disconnected(long reason)
 {
 	net_drop(0);
@@ -4552,13 +4543,6 @@ bool t_adventure_frame::net_async_drop_player(unsigned long player_id)
 	return true;
 }
 
-void t_adventure_frame::net_hold_updates(t_network_message* message)
-{
-	bool held = get<bool>(*message);
-
-	hold_updates(held);
-}
-
 VA(0x004c0eb0, 0x8a8)
 void t_adventure_frame::process_queued_messages(unsigned long player_id)
 {
@@ -4569,11 +4553,8 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 
 	t_message_list& messages = position->second;
 
-	while (!messages.empty())
+	while (!messages.empty() && !m_map->is_game_over())
 	{
-		if (m_map->is_game_over())
-			return;
-
 		t_counted_ptr<t_network_message> message = messages.front();
 
 		message->reset_for_read();
@@ -4700,18 +4681,18 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 	}
 }
 
-DATA(0x00a992ca)
-static bool s_processes_messages = false;
-
 VA(0x004c1760, 0x120)
 void t_adventure_frame::process_queued_messages()
 {
 	t_counted_ptr<t_adventure_frame> frame = this; // a message can close the window
 
-	if (s_processes_messages)
+	DATA(0x00a992ca)
+	static bool is_running = false;
+
+	if (is_running)
 		return;
 
-	t_flag_guard  guard(s_processes_messages);
+	t_flag_guard  guard(is_running);
 	unsigned long player_id;
 
 	process_queued_messages(k_no_sender);
@@ -4890,103 +4871,111 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 {
 	std::vector<t_counted_ptr<t_player> > const& players = m_map->get_players();
 	int                                          count = players.size();
+	bool                                         found = false;
+	int                                          i;
 	int                                          j;
 
-	for (int i = 0; i < count; i++)
+	for (i = 0; i < count; i++)
 	{
-		if (players[i]->is_computer() || players[i]->get_network_id() != player_id)
-			continue;
-		if (m_is_out_of_game[i])
-			return;
-		m_is_out_of_game[i] = true;
-
-		t_player& current_player = m_map->get_current_player();
-
-		// Dead in retail (never used):
-		unsigned long this_id = get_network_manager()->get_local_player_id();
-
-		if (current_player.is_local())
+		if (!players[i]->is_computer() && players[i]->get_network_id() == player_id)
 		{
-			ok_dialog(k_text_multiplayer_dropped_player_non_host);
-
-			int next = get_next_human_player(m_map, i);
-
-			if (next == -1)
-				return;
-			for (j = 0; j < count; j++)
-			{
-				if (players[j]->get_network_id() == player_id)
-				{
-					players[j]->set_to_local_computer();
-					players[j]->set_network_player_id(players[next]->get_network_id());
-				}
-			}
-			return;
+			found = true;
+			break;
 		}
-		else if (player_id != current_player.get_network_id())
-		{
-			int next = get_next_human_player(m_map, i);
+	}
+	if (!found)
+		return;
+	if (m_is_out_of_game[i])
+		return;
+	m_is_out_of_game[i] = true;
 
-			if (next == -1)
-				return;
-			for (j = 0; j < count; j++)
+	t_player& current_player = m_map->get_current_player();
+
+	// Dead in retail (never used):
+	unsigned long this_id = get_network_manager()->get_local_player_id();
+
+	if (current_player.is_local())
+	{
+		ok_dialog(k_text_multiplayer_dropped_player_non_host);
+
+		int next = get_next_human_player(m_map, i);
+
+		if (next == -1)
+			return;
+		for (j = 0; j < count; j++)
+		{
+			if (players[j]->get_network_id() == player_id)
 			{
-				if (players[j]->get_network_id() == player_id)
+				players[j]->set_to_local_computer();
+				players[j]->set_network_player_id(players[next]->get_network_id());
+			}
+		}
+		return;
+	}
+	else if (player_id != current_player.get_network_id())
+	{
+		int next = get_next_human_player(m_map, i);
+
+		if (next == -1)
+			return;
+		for (j = 0; j < count; j++)
+		{
+			if (players[j]->get_network_id() == player_id)
+			{
+				players[j]->set_to_local_computer();
+				players[j]->set_network_player_id(players[next]->get_network_id());
+			}
+		}
+		ok_dialog(k_text_multiplayer_dropped_player_non_host);
+		return;
+	}
+	else
+	{
+		int local = get_local_player_number(m_map);
+
+		if (local == -1)
+			return;
+
+		int next = get_next_human_player(m_map, local);
+
+		if (next == -1)
+			return;
+
+		unsigned long local_id = get_network_manager()->get_local_player_id();
+
+		if (m_map->get_player(next).get_network_id() == player_id)
+		{
+			// This computer goes on with the turn that the other one did not finish.
+			ok_dialog(k_text_multiplayer_dropped_player_host);
+			restore_map_image();
+
+			std::vector<t_counted_ptr<t_player> > const& new_players = m_map->get_players();
+			int                                          new_count = new_players.size();
+
+			m_map->get_current_player();
+			for (j = 0; j < new_count; j++)
+			{
+				t_player& player = *new_players[j];
+
+				// Dead in retail (redundant): the second half, which the Mac version still has.
+				if (player.get_network_id() == player_id || (player.is_computer() && player.get_network_id() == player_id))
 				{
-					players[j]->set_to_local_computer();
-					players[j]->set_network_player_id(players[next]->get_network_id());
+					player.set_to_local_computer();
+					player.set_network_player_id(local_id);
 				}
 			}
-			ok_dialog(k_text_multiplayer_dropped_player_non_host);
+			m_full_update_needed = true;
+			m_playback = 0;
+			m_is_replaying = false;
+			m_army_window->set_allow_drags(true);
+			initialize();
+			do_end_turn(true);
 			return;
 		}
 		else
 		{
-			int local = get_local_player_number(m_map);
-
-			if (local == -1)
-				return;
-
-			int next = get_next_human_player(m_map, local);
-
-			if (next == -1)
-				return;
-
-			unsigned long local_id = get_network_manager()->get_local_player_id();
-
-			if (m_map->get_player(next).get_network_id() == player_id)
-			{
-				// This computer goes on with the turn that the other one did not finish.
-				ok_dialog(k_text_multiplayer_dropped_player_host);
-				restore_map_image();
-
-				std::vector<t_counted_ptr<t_player> > const& new_players = m_map->get_players();
-				int                                          new_count = new_players.size();
-
-				m_map->get_current_player();
-				for (j = 0; j < new_count; j++)
-				{
-					t_player& player = *new_players[j];
-
-					if (player.get_network_id() == player_id)
-					{
-						player.set_to_local_computer();
-						player.set_network_player_id(local_id);
-					}
-				}
-				m_full_update_needed = true;
-				m_playback = 0;
-				m_is_replaying = false;
-				m_army_window->set_allow_drags(true);
-				initialize();
-				do_end_turn(true);
-				return;
-			}
-			else
-			{
-				ok_dialog(k_text_multiplayer_dropped_player_non_host);
-				return;
-			}
+			ok_dialog(k_text_multiplayer_dropped_player_non_host);
+			return;
 		}
 	}
 }
@@ -5218,7 +5207,7 @@ static t_external_string const k_text_teal("teal.adventure_map");
 DATA(0x00a984a0)
 static t_external_string const k_text_gray("gray.adventure_map");
 DATA(0x00a98488)
-static t_external_string const k_text_and("and.combat");
+static t_external_string const k_text_combat_and("and.combat");
 DATA(0x00a98470)
 static t_external_string const k_text_victory_initiated("victory_initiated.adventure_map");
 DATA(0x00a98458)
@@ -5322,7 +5311,7 @@ void t_adventure_frame::evaluate_victory_condition()
 				message = replace_keywords(message, "%name", name, "%color", color);
 				if (text_count++ > 0)
 				{
-					text += k_text_and;
+					text += k_text_combat_and;
 					text += '\n';
 				}
 				text += message;
@@ -5397,7 +5386,7 @@ void t_adventure_frame::evaluate_victory_condition()
 		}
 		if (only_computers)
 			game_over(k_game_over_lost, -1, true);
-		else if (!m_map->has_standard_victory_condition())
+		else if (!m_map->get_standard_victory_condition())
 		{
 			if (turn_ends && !m_map->is_game_over())
 				do_end_turn(false);
@@ -5810,4 +5799,12 @@ void t_adventure_frame::net_send_hold_updates(bool held)
 		put<bool>(*message, held);
 		get_network_manager()->send(0, message, false, true);
 	}
+}
+
+// Evidence: the Mac version has it here, as the last function of the file; process_queued_messages has it inline.
+void t_adventure_frame::net_hold_updates(t_network_message* message)
+{
+	bool held = get<bool>(*message);
+
+	hold_updates(held);
 }

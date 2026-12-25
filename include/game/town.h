@@ -11,7 +11,6 @@
 #include <vector>
 
 #include "abstract_town.h"
-#include "ai_town_data_cache.h"
 #include "caravan.h"
 #include "counted_ptr.h"
 #include "creature_type.h"
@@ -24,12 +23,14 @@
 #include "terrain_type.h"
 #include "town_building.h"
 
+class t_ai_town_data_cache;
 class t_network_message;
 class t_army;
 class t_army_array;
 class t_window;
 enum t_combat_result;
 
+extern t_external_string const        k_text_resurrect_heroes;
 extern std::bitset<k_spell_count> const k_town_default_required_spells;
 extern std::bitset<k_spell_count> const k_town_default_potential_spells;
 
@@ -49,7 +50,7 @@ struct t_guild_spell
 struct t_town_prisoner
 {
 	t_counted_ptr<t_hero> hero;
-	int                   player_number; // whom the hero belongs to
+	long                  player_number; // whom the hero belongs to
 };
 
 void ai_distribute_value_to_requirements(t_town* town, t_town_building building, float const* values, float* result);
@@ -57,6 +58,7 @@ void ai_distribute_value_to_requirements(t_town* town, t_town_building building,
 class t_town : public t_abstract_town
 {
 public:
+	t_town();
 	t_town(std::string const& model_name, t_qualified_adv_object_type const& type);
 	t_town(t_abstract_town* other); // takes the place of the other
 	virtual ~t_town();
@@ -77,12 +79,14 @@ public:
 	void create_building(t_town_building building);
 	void create_spells(std::bitset<k_spell_count> const& required_spells, std::bitset<k_spell_count> const& allowed_spells,
 	                   t_adventure_map& map);
+	void display_growth_breakdown_window(t_creature_type type, t_window* window);
 	void display_growth_breakdown_window(t_town_building building, t_window* window);
 	bool find_new_ship_position(t_adv_map_point& result, bool ignore_objects) const;
 	void free_prisoners();
 	t_army_array*         get_adjacent_armies();
 	t_ai_town_data_cache* get_ai_town_data_cache() const;
 	int                   get_gold_production() const;
+	int                   get_growth(t_creature_type creature) const; // 0 while its dwelling is not built
 	int                   get_growth(t_town_building building) const;
 	int                   get_last_treasury_bonus() const
 	{
@@ -128,10 +132,6 @@ public:
 	std::vector<t_guild_spell> const& get_spells() const // of the mage guild
 	{
 		return m_spells;
-	}
-	t_town_type get_town_type() const
-	{
-		return m_type;
 	}
 	bool has_built() const; // on this day
 	void init();
@@ -221,19 +221,19 @@ private:
 	t_owned_ptr<t_ai_town_data_cache> m_ai_data_cache;
 	unsigned char                     m_building_delay; // in days, until the town can build again
 	t_counted_ptr<t_army>             m_last_visiting_army;
-	unsigned int                      m_treasury_income; // paid on the last new day, in parts of 256 of a gold piece
+	unsigned long                     m_treasury_income; // paid on the last new day, in parts of 256 of a gold piece
 	unsigned char                     m_mana_vortex_delay;
-	int                               m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
-	int                               m_portal_experience; // for the creatures of the portal, 100 more each day
+	long                              m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
+	long                              m_portal_experience; // for the creatures of the portal, 100 more each day
 	t_creature_type                   m_portal_creature;
 	std::vector<t_town_prisoner>      m_prisoners;
-	int                               m_single_use_id; // of the academy, the grove or the arena
+	long                              m_single_use_id; // of the academy, the grove or the arena
 	std::vector<t_guild_spell>        m_spells;
 	std::vector<t_skill_type>         m_school_skills;
 	int                               m_tavern_delay;
 	t_owned_ptr<t_temp_read_from_map_data> m_temp_read_from_map_data;
 	t_terrain_type                    m_terrain;
-	int                               m_training_grounds_id;
+	long                              m_training_grounds_id;
 };
 
 // Messages about towns from the players at other computers.

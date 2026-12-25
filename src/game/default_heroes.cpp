@@ -190,7 +190,9 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 	return result;
 }
 
-// Differs in one address, [ecx+eax] for our [eax+ecx], in the third loop.
+// Evidence: differs in one address, [ecx+eax] for our [eax+ecx], in the third loop. The original has 56 to 819 numbered expressions
+// fewer in the whole function (one statement of the last loop is worth 64) or 205 to 968 more; the debug build of 2002 has all
+// of our statements, without the two names of models and is_available.
 VA(0x006681e0, 0x6d9)
 std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_class, bool is_male) const
 {
@@ -240,7 +242,10 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 		result.push_back(hero);
 	}
 	if (minimum == 0)
+	{
+		assert(!result.empty());
 		return result;
+	}
 
 	// All of them have been used: other names for the same faces.
 	std::vector<int> generic;
@@ -274,6 +279,7 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 		if (next == generic.size())
 			next = 0;
 	}
+	assert(!result.empty());
 	return result;
 }
 

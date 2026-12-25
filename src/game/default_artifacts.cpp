@@ -69,40 +69,20 @@ namespace
 	};
 
 	// The effects that belong to an artifact or to a class of heroes.
+	//
+	// Evidence: the executable has these members in the round of templates that are defined outside of their class, and the
+	// operator for a base in front of the one for an effect.
 	template <class t_type>
 	class t_artifact_trait : public t_trait_base
 	{
 	public:
-		t_artifact_trait()
-		{
-			m_type = t_type(-1);
-		}
-		t_artifact_trait(t_type type)
-		{
-			m_type = type;
-		}
-		t_artifact_trait(t_type type, t_artifact_effect* effect)
-			: t_trait_base(effect)
-		{
-			m_type = type;
-			m_definition = new t_artifact_definition(effect);
-		}
-		t_artifact_trait(t_type type, t_trait_base base)
-			: t_trait_base(base)
-		{
-			m_type = type;
-		}
+		t_artifact_trait();
+		t_artifact_trait(t_type type);
+		t_artifact_trait(t_type type, t_artifact_effect* effect);
+		t_artifact_trait(t_type type, t_trait_base base);
 
-		t_artifact_trait operator<<(t_trait_base const& other)
-		{
-			t_trait_base::operator<<(other);
-			return *this;
-		}
-		t_artifact_trait operator<<(t_artifact_effect* effect)
-		{
-			t_trait_base::operator<<(effect);
-			return *this;
-		}
+		t_artifact_trait operator<<(t_artifact_effect* effect);
+		t_artifact_trait operator<<(t_trait_base const& other);
 
 		t_type get_type() const
 		{
@@ -112,6 +92,47 @@ namespace
 	protected:
 		t_type m_type;
 	};
+
+	template <class t_type>
+	t_artifact_trait<t_type>::t_artifact_trait()
+	{
+		m_type = t_type(-1);
+	}
+
+	template <class t_type>
+	t_artifact_trait<t_type>::t_artifact_trait(t_type type)
+	{
+		m_type = type;
+	}
+
+	template <class t_type>
+	t_artifact_trait<t_type>::t_artifact_trait(t_type type, t_artifact_effect* effect)
+		: t_trait_base(effect)
+	{
+		m_type = type;
+		m_definition = new t_artifact_definition(effect);
+	}
+
+	template <class t_type>
+	t_artifact_trait<t_type>::t_artifact_trait(t_type type, t_trait_base base)
+		: t_trait_base(base)
+	{
+		m_type = type;
+	}
+
+	template <class t_type>
+	t_artifact_trait<t_type> t_artifact_trait<t_type>::operator<<(t_artifact_effect* effect)
+	{
+		t_trait_base::operator<<(effect);
+		return *this;
+	}
+
+	template <class t_type>
+	t_artifact_trait<t_type> t_artifact_trait<t_type>::operator<<(t_trait_base const& other)
+	{
+		t_trait_base::operator<<(other);
+		return *this;
+	}
 }
 
 VA(0x00659230, 0x54)
@@ -703,17 +724,16 @@ static t_artifact_effect* get_combined_effect(int set)
 
 // Adds the spells of an alignment.
 //
-// Evidence: none for this body. The compiler left no function of its own, so the body was chosen from about 15 only by
-// its cost, which decides what the five callers copy and what they call. The plain loop over t_spell is too short for it.
+// Evidence: the compiler left no function of its own. The Mac's five callers show where the loop starts (the value before
+// the first one, plus 1, kept on the stack as enum_add leaves it) and that both arguments are passed by value. The braces are
+// those of t_adventure_ai::build_damage_spell_list, the other loop of this shape. Without them the callers copy too much
+// with the compiler of the Chinese edition.
 static void add_spells(t_spell_list_effect* effect, t_town_type alignment)
 {
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = enum_add(k_spell_none, 1); spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell spell = t_spell(i);
-
-		if (get_spell_alignment(spell) != alignment)
-			continue;
-		effect->add(spell);
+		if (get_spell_alignment(spell) == alignment)
+			effect->add(spell);
 	}
 }
 

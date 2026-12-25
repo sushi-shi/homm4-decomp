@@ -4,8 +4,8 @@
 
 #include "enum_operators.h"
 #include "resource_traits.h"
+#include "screen_point.h"
 #include "streambuf_operators.h"
-#include "streambuf_screen_point.h"
 #include "tile_size.h"
 #include "va.h"
 
@@ -27,9 +27,9 @@ bool read(std::streambuf& stream, t_adv_actor_model_definition& definition)
 		definition.set_footprint_size(get<unsigned char>(stream));
 		if (version < 2)
 		{
-			definition.set_prewalk_length(16);
-			definition.set_walk_length(32);
-			definition.set_postwalk_length(16);
+			definition.set_prewalk_length(t_adv_actor_model_definition::k_default_prewalk_length);
+			definition.set_walk_length(t_adv_actor_model_definition::k_default_walk_length);
+			definition.set_postwalk_length(t_adv_actor_model_definition::k_default_postwalk_length);
 		}
 		else
 		{

@@ -370,6 +370,19 @@ bool t_abstract_adventure_tile::is_land() const
 	return is_land_transition_code(sum_land_transitions(*this));
 }
 
+// Dead in retail (never called).
+//
+// Evidence: in 2002 a function of t_adventure_map beside is_land, equal to it in size and calls; is_river_transition_code has no
+// other caller there. That it moved here with is_land, and that dry land gives false, are our readings.
+bool t_abstract_adventure_tile::is_river() const
+{
+	t_terrain_type terrain = get_terrain();
+
+	if (terrain != k_terrain_water && terrain != k_terrain_river)
+		return false;
+	return is_river_transition_code(sum_land_transitions(*this));
+}
+
 VA(0x004053f0, 0x9b)
 void t_adventure_map_view_cell::shadow_erase(int object_id)
 {
@@ -468,9 +481,10 @@ void t_abstract_adventure_map::init(t_params const& params)
 
 	{
 		t_isometric_map<unsigned char> map(properties.m_size, 1, k_adventure_tile_height, 0);
+		int                            row;
 
 		properties.m_rows.resize(properties.m_size);
-		for (int row = 0; row < properties.m_size; row++)
+		for (row = 0; row < properties.m_size; row++)
 		{
 			properties.m_rows[row].start = map.get_row_start(row);
 			properties.m_rows[row].end = map.get_row_end(row);
@@ -478,9 +492,10 @@ void t_abstract_adventure_map::init(t_params const& params)
 	}
 	{
 		t_isometric_vertex_map<unsigned char> vertex_map(properties.m_size, 1, k_adventure_tile_height, 0);
+		int                                   row;
 
 		properties.m_vertex_rows.resize(properties.m_size + 1);
-		for (int row = 0; row <= properties.m_size; row++)
+		for (row = 0; row <= properties.m_size; row++)
 		{
 			properties.m_vertex_rows[row].start = vertex_map.get_row_start(row);
 			properties.m_vertex_rows[row].end = vertex_map.get_row_end(row);
@@ -604,8 +619,9 @@ void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> cons
 		for (point.row = 0; point.row < size + 1; point.row++)
 		{
 			int row_end = get_vertex_row_end(point.row);
+			int row_start = get_vertex_row_start(point.row);
 
-			for (point.column = get_vertex_row_start(point.row); point.column < row_end; point.column++)
+			for (point.column = row_start; point.column < row_end; point.column++)
 			{
 				assert(heights.is_valid(point));
 				get_tile_vertex(point).set_height(heights.get(point));
@@ -617,8 +633,9 @@ void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> cons
 		for (point.row = 0; point.row < size + 1; point.row++)
 		{
 			int row_end = get_vertex_row_end(point.row);
+			int row_start = get_vertex_row_start(point.row);
 
-			for (point.column = get_vertex_row_start(point.row); point.column < row_end; point.column++)
+			for (point.column = row_start; point.column < row_end; point.column++)
 				get_tile_vertex(point).set_light(compute_vertex_light(point));
 		}
 	}
@@ -1040,36 +1057,38 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 				{
 					while (position != view_cell.object_subimage_begin())
 					{
-						int other_id = position[-1].object_id;
+						int other_object_id = position[-1].object_id;
 						int other_subimage = position[-1].subimage;
 
-						if (get_const_object(other_id).subimage_is_underlay(other_subimage))
+						if (get_const_object(other_object_id).subimage_is_underlay(other_subimage))
 							break;
 						position--;
 					}
 				}
 				else
 				{
-					// Evidence: the calls that the release code copies need this constructor. The debug build of 2002 does
-					// not have it: there the declaration below sets the variable.
-					t_map_point_2d other_pos;
+					// Evidence: this constructor fits the calls that the release code copies, and nothing else speaks for it.
+					// The debug build of 2002 declares the variable with its value in the loop; then the function has its size
+					// and all its calls, and in Complete get_screen_point() would have to cost 1 to 46 tuples more. The names
+					// are those of the places in its frame.
+					t_map_point_2d other_object_pos;
 
 					while (position != view_cell.object_subimage_begin())
 					{
-						int                          other_id = position[-1].object_id;
+						int                          other_object_id = position[-1].object_id;
 						int                          other_subimage = position[-1].subimage;
-						t_abstract_adv_object const& other = get_const_object(other_id);
+						t_abstract_adv_object const& other = get_const_object(other_object_id);
 
 						if (other.subimage_is_underlay(other_subimage))
 							break;
 
-						other_pos = get_object_pos(other_id);
+						other_object_pos = get_object_pos(other_object_id);
 
 						int other_depth
-						    = -(other_pos.row + other_pos.column) + other.get_subimage_depth_offset(other_subimage);
+						    = -(other_object_pos.row + other_object_pos.column) + other.get_subimage_depth_offset(other_subimage);
 
 						if (subimage_depth < other_depth
-						    || (subimage_depth == other_depth && placement_num > get_object_placement_num(other_id)))
+						    || (subimage_depth == other_depth && placement_num > get_object_placement_num(other_object_id)))
 							break;
 						position--;
 					}

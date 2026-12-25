@@ -799,9 +799,9 @@ function	t_network_peer::set_player_name	src/game/network_peer.cpp	-
 function	t_network_peer::set_session_description	src/game/network_peer.cpp	-
 function	t_network_player_map::contains	src/game/network_player_map.cpp	-
 function	t_network_player_map::get_network_id	src/game/network_player_map.cpp	-
-function	receive_new_class	src/game/network_session.cpp	-
-function	send_new_class	src/game/network_session.cpp	-
-function	show_new_class	src/game/network_session.cpp	-
+function	receive_new_class	src/game/new_class_dialog.cpp	-
+function	send_new_class	src/game/new_class_dialog.cpp	-
+function	show_new_class	src/game/new_class_dialog.cpp	-
 function	get_map_type_help_name	src/game/new_map_dialog.cpp	-
 function	t_new_map_item::get_map_type_icon	src/game/new_map_dialog.cpp	-
 function	build_obstacle_brush_layer_colors	src/game/obstacle_brush_layer_colors.cpp	-
@@ -5292,7 +5292,7 @@ constant	k_morale_help	src/game/morale_icon_window.cpp	-
 constant	k_morale_text	src/game/morale_icon_window.cpp	-
 constant	k_neutral_morale_text	src/game/morale_icon_window.cpp	-
 constant	-::k_text_cannot_act	src/game/network_event_playback.cpp	-
-constant	-::k_text_new_class	src/game/network_session.cpp	-
+constant	-::k_text_new_class	src/game/new_class_dialog.cpp	-
 constant	k_bitmaps	src/game/new_game_details.cpp	-
 constant	k_text_allies	src/game/new_game_details.cpp	-
 constant	k_text_difficulty	src/game/new_game_details.cpp	-

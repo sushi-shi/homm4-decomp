@@ -2266,6 +2266,7 @@ static void aid_adjacent_armies(t_town* town, int restored, int maximum)
 	t_level_map_point_2d position = town->get_position();
 	t_level_map_point_2d point;
 	t_map_point_2d       cell;
+	t_map_point_2d       corner; // Dead in retail (never used)
 	t_map_point_2d       size = footprint.get_size();
 	t_map_point_2d       offset;
 	t_player*            owner = town->get_owner();
@@ -2293,10 +2294,13 @@ static void aid_adjacent_armies(t_town* town, int restored, int maximum)
 				{
 					t_army* army = dynamic_cast<t_army*>(&map->get_adv_object(*trigger));
 
-					if (army == 0 || army->is_boat())
+					if (army == 0)
 						continue;
-					if (same_team(owner, army->get_owner()))
-						give_spell_points(*army, restored, maximum);
+					if (army->is_boat())
+						continue;
+					if (!same_team(owner, army->get_owner()))
+						continue;
+					give_spell_points(*army, restored, maximum);
 				}
 			}
 		}
@@ -2575,6 +2579,8 @@ void add_spell(t_spell spell, std::vector<t_guild_spell>& spells, std::bitset<k_
 {
 	t_guild_spell guild_spell;
 
+	assert(spell >= 0 && spell < k_spell_count);
+	assert(is_teachable(spell));
 	assert(!chosen_spells[spell]);
 	guild_spell.spell = spell;
 	guild_spell.is_available = false;
@@ -2670,8 +2676,8 @@ VA(0x0089b490, 0xfd)
 inline void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& possible_spells,
                              std::bitset<k_spell_count>& chosen_spells, t_adventure_map& map)
 {
-	unsigned int number = random(possible_spells.count());
-	t_spell      spell;
+	int     number = random(possible_spells.count());
+	t_spell spell;
 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{

@@ -7,14 +7,14 @@ name	hash	note
 -::t_abilities::t_abilities(t_creature_type, t_creature_ability, t_creature_ability, t_creature_ability, t_creature_ability)	ff9679145800	equal to 2002
 -::t_creature_spell_library::get_default_spell(t_creature_type) const	f16398bf8dbf	equal to 2002
 -::t_creature_spell_library::knows(t_creature_type, t_spell) const	88afc0b7a669	equal to 2002
--::t_creature_spell_library::t_creature_spell_library()	846694bc3859	compiled without the five rows of the evil sorceress and the dark champion, and with ELEMENTS_OF in the loop in place of a named constant: equal. The loop without the constant is exact with SP5 and RTM, too
+-::t_creature_spell_library::t_creature_spell_library()	60ed343aa4a5	compiled without the five rows of the evil sorceress and the dark champion: equal to 2002, now that the loop has ELEMENTS_OF in place of a named constant
 get_army_size_name(int, t_article_type)	767f2d1ac218	equal to 2002
 get_creature_name(t_creature_type, int, bool, bool)	d84b3adf204b	2002: the traits come from get_traits(type), put in
 get_creature_portrait(t_creature_type, int)	2442c2fa8c79	2002: assert(type != k_creature_none), put in
 get_creature_spells()	6c1ff74b452d	equal to 2002
 get_default_spell(t_creature_type)	ab11c9236803	equal to 2002
 get_definitions()	240948cf137c	equal to 2002
-get_missile_type(t_creature_type)	e7fd811a6d92	compiled without the rows of the gargantuan, the evil sorceress and the catapult, and with ELEMENTS_OF in the loop in place of a named constant: equal. The loop without the constant is exact with SP5 and RTM, too
+get_missile_type(t_creature_type)	a72f7fa7b2eb	compiled without the rows of the gargantuan, the evil sorceress and the catapult: equal to 2002, now that the loop has ELEMENTS_OF in place of a named constant
 get_portraits_52()	cf9cb1308455	equal to 2002
 get_portraits_82()	af6fd51c4729	equal to 2002
 get_traits(t_creature_type)	bbea3bc34c8b	equal to 2002

@@ -48,7 +48,7 @@ void t_timed_window::on_idle()
 	if (m_duration <= 0)
 	{
 		m_end_handler(this);
-		close(true);
+		close();
 		return;
 	}
 	if (m_drift.x == 0 || m_drift.y == 0)

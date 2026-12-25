@@ -1,4 +1,5 @@
-// A number for each tile of the adventure map. The map renderer draws each number in a color of its own over the map.
+// A number for each tile of the adventure map. The map renderer draws each number in a color
+// of its own over the map.
 //
 // Evidence: new in Complete; the debug build does not have it. The names are proposals.
 #ifndef TILE_COLOR_MAP_H

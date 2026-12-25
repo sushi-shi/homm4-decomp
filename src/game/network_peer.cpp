@@ -259,7 +259,8 @@ bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_i
 	return true;
 }
 
-// Retail bug: an answer from a game that has started removes the first game of the list, not that game.
+// Retail bug: an answer from a game that has started removes the first game of
+// the list, not that game.
 VA(0x007ab6a0, 0x409)
 void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 {
@@ -272,7 +273,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 
 	for (t_host_list::iterator position = m_hosts.begin(); position != m_hosts.end(); position++)
 	{
-		if (data != 0 && data->is_started || memcmp(&position->id, &description->guidInstance, sizeof(GUID)) == 0)
+		if ((data != 0 && data->is_started) || memcmp(&position->id, &description->guidInstance, sizeof(GUID)) == 0)
 		{
 			m_hosts.erase(position);
 			break;

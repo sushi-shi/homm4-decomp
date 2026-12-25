@@ -1,7 +1,8 @@
 // The pictures of something that moves, for every action and direction.
 //
-// Evidence: the member functions stand in the order of the explicit instance at 0x005D6AB0. No unit but those of the two
-// instances has a copy of one, so their bodies were not to be seen here: they stand in actor_model_impl.h.
+// Evidence: the member functions stand in the order of the explicit instance at 0x005d6ab0. No unit
+// but those of the two instances has a copy of one, so their bodies were not to be seen here: they
+// stand in actor_model_impl.h.
 #ifndef ACTOR_MODEL_H
 #define ACTOR_MODEL_H
 
@@ -43,7 +44,8 @@ public:
 	             t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const;
 	void draw_to(t_action_id action, t_direction direction, int frame, t_abstract_bitmap<unsigned short>& bitmap,
 	             t_screen_point const& point, int opacity) const;
-	// A layer in place of that of a sequence, for example one with other colors. The point is that of the actor.
+	// A layer in place of that of a sequence, for example one with other colors. The
+	// point is that of the actor.
 	void draw_to(t_bitmap_layer const* layer, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
 	             t_screen_point const& point, int opacity) const;
 	void draw_to(t_bitmap_layer const* layer, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,

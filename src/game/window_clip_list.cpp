@@ -201,7 +201,8 @@ void subtract(t_clip_list& list, t_window_clip_list const& windows)
 	list -= other;
 }
 
-// Joins other rectangles that show the same windows to the first one while one of them has an edge in common with it.
+// Joins other rectangles that show the same windows to the first one while one of them has
+// an edge in common with it.
 VA(0x008ceed0, 0x26a)
 void t_window_clip_list::merge_rectangles()
 {

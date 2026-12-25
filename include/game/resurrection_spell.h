@@ -21,7 +21,8 @@ public:
 	virtual double                 get_cancel_weight(t_combat_creature const& target) const;
 	virtual t_mouse_window*        mouse_move(t_screen_point const& point, std::string& help_text);
 	virtual bool                   left_click(t_screen_point const& point);
-	// The creatures under the point that the spell can help. Several dead ones can lie in one place.
+	// The creatures under the point that the spell can help. Several dead ones
+	// can lie in one place.
 	virtual t_combat_creature_list get_targets(t_screen_point const& point) const;
 
 protected:

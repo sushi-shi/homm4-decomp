@@ -1,9 +1,13 @@
 // A cell of the place where a combat happens.
 //
-// Evidence: the constructor 0x00583880 sets the bits. update_obstacles (0x00583a40) sets has_brush for an object that
-// hinders the movement, is_quicksand and is_obscured, and is_blocked (0x00583d30) asks for is_forbidden first. The names of the
-// functions are those of the debug map: mark_gate (0x00577b00) has the one call of set_gate. Only has_no_grid is ours: the debug
-// map has no function for the bit that files hold from version 1 on. get_cell (0x00562c50) multiplies by the size.
+// Evidence: the constructor 0x00583880 sets the bits. update_obstacles (0x00583a40) sets
+// has_brush for an object that hinders the movement, is_quicksand and is_obscured, and
+// is_blocked (0x00583d30) asks for is_forbidden first. The names of the functions are those of
+// the debug map: mark_gate (0x00577b00) has the one call of set_gate. Only has_no_grid is ours:
+// the debug map has no function for the bit that files hold from version 1 on. get_cell
+// (0x00562c50) multiplies by the size. The flags are no bool: the debug build has the size of a
+// comparison in the six getters it has. unsigned char, as in the two fields before them, fits
+// is_blocked there; unsigned int does not.
 #ifndef BATTLEFIELD_CELL_H
 #define BATTLEFIELD_CELL_H
 
@@ -50,15 +54,17 @@ public:
 	{
 		return m_is_obscured != 0;
 	}
-	// The open gate of a castle lies here, as a bridge over the moat: the cell counts as grass. get_terrain_flags (0x006253e0) asks.
+	// The open gate of a castle lies here, as a bridge over the moat: the cell counts as grass.
+	// get_terrain_flags (0x006253e0) asks.
 	bool has_gate() const
 	{
 		return m_has_gate != 0;
 	}
-	// The cell lies outside of a ship or a bridge, and the battlefield window leaves the grid out. Ours, see above.
+	// The cell lies outside of a ship or a bridge, and the battlefield window leaves the
+	// grid out. Ours, see above.
 	bool has_no_grid() const
 	{
-		return m_has_no_grid;
+		return m_has_no_grid != 0;
 	}
 	bool is_blocked(t_combat_object_base const* object) const;
 	bool is_blocked(t_combat_object_base const* object, t_combat_object_base const* other_object) const;
@@ -106,13 +112,13 @@ private:
 
 	unsigned char          m_terrain_type        : 5;
 	unsigned char          m_terrain_subtype     : 3;
-	bool                   m_has_brush           : 1;
-	bool                   m_is_quicksand        : 1;
-	bool                   m_is_forbidden        : 1;
-	bool                   m_has_no_grid         : 1;
-	bool                   m_is_obstacle_allowed : 1;
-	bool                   m_is_obscured         : 1;
-	bool                   m_has_gate            : 1;
+	unsigned char          m_has_brush           : 1;
+	unsigned char          m_is_quicksand        : 1;
+	unsigned char          m_is_forbidden        : 1;
+	unsigned char          m_has_no_grid         : 1;
+	unsigned char          m_is_obstacle_allowed : 1;
+	unsigned char          m_is_obscured         : 1;
+	unsigned char          m_has_gate            : 1;
 	t_combat_object_list   m_objects;
 	t_combat_creature_list m_threats; // the creatures that can strike who stands here
 };

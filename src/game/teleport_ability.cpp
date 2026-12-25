@@ -52,7 +52,7 @@ void t_teleport_ability::on_idle()
 	if (action == k_combat_actor_action_prewalk)
 	{
 		battlefield.move_object(m_creature, m_destination);
-		battlefield.set_current_action(m_creature, k_combat_actor_action_postwalk, 0);
+		battlefield.set_current_action(m_creature, k_combat_actor_action_postwalk);
 		set_delay(100000 / (m_creature.get_frames_per_second() * get_combat_animation_speed()));
 		m_creature.play_sound(k_combat_actor_action_postwalk, false);
 		if (battlefield.get_tower(m_destination >> 4, m_creature.get_footprint()) != 0)
@@ -60,7 +60,7 @@ void t_teleport_ability::on_idle()
 		return;
 	}
 	if (m_creature.has_action(k_combat_actor_action_base_frame))
-		battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame, 0);
+		battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame);
 	else
-		battlefield.set_current_action(m_creature, k_combat_actor_action_wait, 0);
+		battlefield.set_current_action(m_creature, k_combat_actor_action_wait);
 }

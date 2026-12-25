@@ -1,7 +1,7 @@
 // Gets the actors and the objects that do not move, each with its class.
 //
-// Evidence: the four calls in the units abstract_adv_actor and abstract_stationary_adv_object. That the first virtual
-// function is the destructor is likely, not proven.
+// Evidence: the four calls in the units abstract_adv_actor and abstract_stationary_adv_object. That
+// the first virtual function is the destructor is likely, not proven.
 #ifndef ABSTRACT_ADV_OBJECT_VISITOR_H
 #define ABSTRACT_ADV_OBJECT_VISITOR_H
 

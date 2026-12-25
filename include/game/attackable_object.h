@@ -1,7 +1,8 @@
 // What can be hit in combat: a creature, the gate of a castle or a summoned obstacle.
 //
-// Evidence: partial. The virtual functions stand in the order of the table 0x00982450 of t_combat_creature, with the names of
-// the debug map; add_damage (0x00555ef0) shows the last two members.
+// Evidence: partial. The virtual functions stand in the order of the table 0x00982450
+// of t_combat_creature, with the names of the debug map; add_damage (0x00555ef0)
+// shows the last two members.
 #ifndef ATTACKABLE_OBJECT_H
 #define ATTACKABLE_OBJECT_H
 
@@ -40,7 +41,7 @@ public:
 	virtual t_abstract_combat_object const* get_const_object() const = 0;
 	virtual std::string                     get_object_name() const = 0;
 	virtual t_combat_object_list            get_objects() const = 0;
-	virtual int                             get_total_hits(bool permanent, t_spell ignored_spell) const = 0;
+	virtual int                             get_total_hits(bool permanent = false, t_spell ignored_spell = k_spell_none) const = 0;
 	virtual bool                            has_ability(t_creature_ability ability) const;
 	virtual bool                            is_alive() const = 0;
 	virtual bool                            is_blocking_attack() const;

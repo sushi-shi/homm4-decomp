@@ -1,7 +1,7 @@
 // A hero between two maps of a campaign.
 //
-// Evidence: t_hero::store() and the constructor of t_hero that takes it fix the members; the debug map has the names of the
-// functions.
+// Evidence: t_hero::store() and the constructor of t_hero that takes it fix the members; the debug
+// map has the names of the functions.
 #ifndef HERO_CARRYOVER_DATA_H
 #define HERO_CARRYOVER_DATA_H
 

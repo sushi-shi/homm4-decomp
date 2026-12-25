@@ -40,6 +40,52 @@ t_shared_file::~t_shared_file()
 		m_file->close();
 }
 
+// Dead in retail (never called), like the other functions of this class:
+t_resource_shared_file::t_resource_shared_file()
+{
+}
+
+t_resource_shared_file::t_resource_shared_file(std::string name, std::string mode, t_derived_file_systems file_system)
+	: t_shared_file(name, mode, file_system)
+{
+}
+
+bool t_resource_shared_file::open(char const* name, char const* mode, t_derived_file_systems file_system)
+{
+	m_file_system = file_system;
+	switch (m_file_system)
+	{
+	case k_os_file_system:
+		m_file.reset(new t_os_file);
+		break;
+	default:
+		m_file.reset(new t_standard_c_file);
+		break;
+	}
+
+	bool result = m_file->open(name, mode);
+
+	if (result)
+		m_name = name;
+	return result;
+}
+
+bool t_resource_shared_file::close()
+{
+	bool result = false;
+
+	if (m_file.get() != 0)
+		result = m_file->close();
+	return result;
+}
+
+bool t_resource_shared_file::is_open()
+{
+	if (m_file.get() == 0)
+		return false;
+	return m_file->is_open();
+}
+
 VA(0x00841610, 0xf3)
 t_shared_file_buffer::t_shared_file_buffer(t_shared_file* file)
 	: m_buffer(new char[k_buffer_size])
@@ -53,8 +99,8 @@ t_shared_file_buffer::t_shared_file_buffer(t_shared_file* file)
 	m_size = file->get_abstract_file()->filesize();
 }
 
-// Retail bug: from the current position the offset is ignored, and any other direction than the three leaves the
-// position unset.
+// Retail bug: from the current position the offset is ignored, and any other direction than the
+// three leaves the position unset.
 VA(0x008417e0, 0x9d)
 std::streampos t_shared_file_buffer::seekoff(std::streamoff offset, std::ios_base::seekdir direction,
                                              std::ios_base::openmode mode)
@@ -114,7 +160,7 @@ std::streampos t_shared_file_buffer::seekpos(std::streampos position, std::ios_b
 VA(0x00841960, 0x96)
 int t_shared_file_buffer::underflow()
 {
-	assert(gptr() >= egptr()); // the build of 2002 has an assertion on both here; the comparison is ours
+	assert(gptr() >= egptr()); // the debug build has an assertion on both here; the comparison is ours
 
 	unsigned int count = m_size - m_position;
 

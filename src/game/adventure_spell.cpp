@@ -30,8 +30,8 @@
 #include "town.h"
 #include "va.h"
 
-// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
-// are ours.
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug
+// build, the words are ours.
 
 // Why the town gate does not work, on the adventure map and in combat.
 extern t_external_string const k_text_spells_no_town;
@@ -82,7 +82,8 @@ t_army* find_nearest_owned_boat(t_adventure_map& map, int player_number, t_level
 	return result;
 }
 
-// Takes the spell points of the hero, the potion or the charge of the artifact with which the spell was cast.
+// Takes the spell points of the hero, the potion or the charge of the artifact with
+// which the spell was cast.
 VA(0x005058b0, 0x1b3)
 void pay_cost(t_creature_stack& caster, t_spellbook_window_data const& data)
 {
@@ -135,7 +136,7 @@ void play_sound(t_spell spell)
 	t_cached_ptr<t_sound> sound = get_combat_sound(spell);
 
 	if (sound.get() != 0)
-		sound->play(get_sound_volume(), false, false);
+		sound->play(get_sound_volume());
 }
 
 // The player chooses the army that the mire slows down.
@@ -245,20 +246,17 @@ bool t_mire_targeter::is_targetable(t_army const& army) const
 	t_level_map_point_2d position = army.get_position();
 	t_level_map_point_2d caster_position = m_army.get_position();
 
-	if (position.level != caster_position.level)
-		return false;
-	if (distance(position - caster_position) > 15.0)
-		return false;
-
-	t_creature_array const& creatures = army.get_creatures();
-	int dampener_bonus = army.get_magic_dampener_bonus();
-
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	if (position.level == caster_position.level && distance(position - caster_position) <= 15.0)
 	{
-		if (creatures[i].get_number() <= 0 || creatures[i].is_spell_active(k_spell_mire))
-			continue;
-		if (creatures[i].get_magic_resistance(dampener_bonus, k_spell_mire) < 100)
-			return true;
+		t_creature_array const& creatures = army.get_creatures();
+		int                     dampener_bonus = army.get_magic_dampener_bonus();
+
+		for (int i = 0; i < t_creature_array::k_size; i++)
+		{
+			if (creatures[i].get_number() > 0 && !creatures[i].is_spell_active(k_spell_mire)
+			    && creatures[i].get_magic_resistance(dampener_bonus, k_spell_mire) < 100)
+				return true;
+		}
 	}
 	return false;
 }
@@ -332,7 +330,7 @@ bool t_adventure_frame::cast_healing(t_creature_array& army, int caster, t_spell
 		t_counted_ptr<t_dialog_healing_target> dialog;
 
 		dialog = new t_dialog_healing_target(this, heroes, data.spell, this);
-		if (!dialog->run_modal(false))
+		if (!dialog->run_modal())
 			return false;
 		target = dialog->get_target();
 	}
@@ -385,7 +383,7 @@ bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellboo
 		t_counted_ptr<t_dialog_mana_target> dialog;
 
 		dialog = new t_dialog_mana_target(this, heroes, data.spell, this);
-		if (!dialog->run_modal(false))
+		if (!dialog->run_modal())
 			return false;
 		target = dialog->get_target();
 	}
@@ -517,7 +515,7 @@ bool t_adventure_frame::cast_targeted_adventure_spell(t_creature_array& army, in
 		t_counted_ptr<t_dialog_adv_spell_target> dialog;
 
 		dialog = new t_dialog_adv_spell_target(this, heroes, data.spell, this);
-		if (!dialog->run_modal(false))
+		if (!dialog->run_modal())
 			return false;
 		target = dialog->get_target();
 	}

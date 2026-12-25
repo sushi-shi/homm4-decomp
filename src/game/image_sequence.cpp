@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "format_string.h"
 #include "scale_bitmap.h"
 #include "screen_point.h"
 #include "streambuf_operators.h"
@@ -42,7 +43,8 @@ struct t_layer_info
 	std::vector<int> frames;
 };
 
-// The numbers of the frames begin with 1 in the name. What is not a number, or less, counts for nothing.
+// The numbers of the frames begin with 1 in the name. What is not a number, or
+// less, counts for nothing.
 VA(0x00748fc0, 0x1f2)
 bool parse_layer_name(char const* name, t_layer_info& info)
 {
@@ -93,7 +95,9 @@ bool parse_layer_name(char const* name, t_layer_info& info)
 //
 // Dead in retail (never called): only resync_frames uses it.
 //
-// Evidence: the calls of the debug build of October 2002, but its loop is 21 bytes longer.
+// Evidence: size and calls are those of the debug build, and the Mac version still has "frame",
+// "shadow" and " %03i". Only the line number of the second assert is one byte there and four in the
+// debug build, so it stood behind line 127.
 std::string build_layer_name(t_layer_info const& info)
 {
 	assert(info.type == k_layer_frame || info.type == k_layer_shadow);
@@ -102,13 +106,9 @@ std::string build_layer_name(t_layer_info const& info)
 	std::string                      result = info.type == k_layer_frame ? "frame" : "shadow";
 	std::vector<int>::const_iterator frame = info.frames.begin();
 	std::vector<int>::const_iterator end = info.frames.end();
-	char                             buffer[20];
 
 	for (; frame != end; frame++)
-	{
-		result += ' ';
-		result += _itoa(*frame + 1, buffer, 10);
-	}
+		result += format_string(" %03i", *frame + 1);
 	return result;
 }
 
@@ -151,8 +151,8 @@ t_bitmap_group_offsetter::~t_bitmap_group_offsetter()
 	m_group.offset(-m_offset);
 }
 
-// The rectangles around all frames and around all shadows. Those without size do not count, and neither does a
-// frame without layer.
+// The rectangles around all frames and around all shadows. Those without size do not count, and
+// neither does a frame without layer.
 template <class t_group>
 void compute_extents(t_group const& group, std::vector<t_image_sequence_frame_info> const& frame_info,
                      t_screen_rect& frame_extent, t_screen_rect& shadow_extent)
@@ -214,8 +214,8 @@ t_image_sequence_base_base::~t_image_sequence_base_base()
 
 // Dead in retail (never called): only an editor of images changes a sequence.
 //
-// Evidence: delete_layer(), which only these need, is still in the table of virtual functions. The size and the calls of the six
-// are those of the debug build of October 2002.
+// Evidence: delete_layer(), which only these need, is still in the table of virtual functions. The
+// size and the calls of the six are those of the debug build.
 void t_image_sequence_base_base::delete_frame(int frame_num)
 {
 	int last;
@@ -325,21 +325,25 @@ void t_image_sequence_base_base::move_shadow(int from, int to)
 	resync_frames();
 }
 
-// Finds out from the frames what each layer is. Layers that no frame uses go away, the others get their names again.
+// Finds out from the frames what each layer is. Layers that no frame uses go away, the
+// others get their names again.
 //
-// Dead in retail (never called): the six functions above use it. Evidence: the first loop and the last one have the calls of the
-// debug build of October 2002; how the second one counts the numbers down is ours.
+// Dead in retail (never called): the six functions above use it.
+//
+// Evidence: size and calls are those of the debug build of October
+// The debug build. layer_count is not lowered when a layer goes, so the last loop runs past the end
+// of both lists: all distances are taken there, and a decrement would need 9 bytes more.
 void t_image_sequence_base_base::resync_frames()
 {
 	int                       layer_count = get_layer_count();
 	std::vector<t_layer_info> info(layer_count, t_layer_info());
-	int                       frame_count = m_frame_info_vector.size();
+	int                       frame_count = get_frame_count();
 	int                       i;
 	int                       j;
 
-	for (i = 0; i < frame_count; i++)
+	for (int frame_num = 0; frame_num < frame_count; frame_num++)
 	{
-		t_image_sequence_frame_info& layers = m_frame_info_vector[i];
+		t_image_sequence_frame_info& layers = m_frame_info_vector[frame_num];
 
 		if (layers.frame != empty_frame_index())
 		{
@@ -349,7 +353,7 @@ void t_image_sequence_base_base::resync_frames()
 
 			assert(layer.type == k_layer_none || layer.type == k_layer_frame);
 			layer.type = k_layer_frame;
-			layer.frames.push_back(i);
+			layer.frames.push_back(frame_num);
 		}
 		if (layers.shadow != empty_frame_index())
 		{
@@ -359,29 +363,32 @@ void t_image_sequence_base_base::resync_frames()
 
 			assert(layer.type == k_layer_none || layer.type == k_layer_shadow);
 			layer.type = k_layer_shadow;
-			layer.frames.push_back(i);
+			layer.frames.push_back(frame_num);
 		}
 	}
 	i = layer_count;
 	while (i > 0)
 	{
 		i--;
-
-		t_layer_info& layer = info[i];
-
-		if (layer.type == k_layer_none)
+		if (info[i].type == k_layer_none)
 		{
 			delete_layer(i);
 			info.erase(info.begin() + i);
-			layer_count--;
-			for (j = 0; j < frame_count; j++)
+			for (j = i; j < layer_count; j++)
 			{
-				t_image_sequence_frame_info& layers = m_frame_info_vector[j];
+				t_layer_info& layer = info[j];
+				unsigned long t_image_sequence_frame_info::*member =
+					layer.type == k_layer_frame ? &t_image_sequence_frame_info::frame : &t_image_sequence_frame_info::shadow;
+				std::vector<int>::iterator frame = layer.frames.begin();
+				std::vector<int>::iterator end = layer.frames.end();
 
-				if (layers.frame != empty_frame_index() && layers.frame > i)
-					layers.frame--;
-				if (layers.shadow != empty_frame_index() && layers.shadow > i)
-					layers.shadow--;
+				for (; frame != end; frame++)
+				{
+					unsigned long& layer_num = m_frame_info_vector[*frame].*member;
+
+					assert(layer_num == j + 1);
+					layer_num--;
+				}
 			}
 		}
 	}
@@ -394,8 +401,8 @@ void t_image_sequence_base_base::resync_frames()
 	}
 }
 
-// Evidence: the inlining budget of the constructor at 0x00749ec0 holds a call that leaves no code. In the debug build,
-// where this function has no statement either, only set_frames calls it.
+// Evidence: the inlining budget of the constructor at 0x00749ec0 holds a call that leaves no code.
+// In the debug build, where this function has no statement either, only set_frames calls it.
 void t_image_sequence_base_base::caluate_frame_rect_lists()
 {
 }
@@ -586,7 +593,8 @@ t_image_sequence::t_image_sequence(t_image_sequence_24 const& sequence, t_screen
 	caluate_frame_rect_lists();
 }
 
-// Retail bug: the rectangles hold the scaled frames only, without the base frame and the base shadow.
+// Retail bug: the rectangles hold the scaled frames only, without the base frame
+// and the base shadow.
 VA(0x0074a110, 0x241)
 t_image_sequence::t_image_sequence(t_image_sequence_24 const& sequence, double scale, t_screen_point const& offset)
 {

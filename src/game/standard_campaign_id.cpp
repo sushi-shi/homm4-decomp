@@ -2,12 +2,16 @@
 
 #include "standard_campaign_id.h"
 
+#include <assert.h>
+
 #include "enum_operators.h"
 #include "va.h"
 
 VA(0x00874500, 0x3bc)
 std::string const& get_keyword(t_standard_campaign_id id)
 {
+	assert(id >= 0 && id < k_standard_campaign_count);
+
 	DATA(0x00acebf8)
 	static std::string const s_campaign_keywords[k_standard_campaign_count] = {
 		"tutorial",

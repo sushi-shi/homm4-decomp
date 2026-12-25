@@ -24,7 +24,8 @@ public:
 	virtual bool  write(std::streambuf& stream) const;
 
 protected:
-	// Chooses the place of the treasure: near one of the markers, or near this obelisk if the color has none.
+	// Chooses the place of the treasure: near one of the markers, or near this
+	// obelisk if the color has none.
 	void place_artifact(t_adventure_map* map, t_army* army);
 
 	t_bool_array m_visited; // by each player

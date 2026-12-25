@@ -189,7 +189,7 @@ void t_scrollbar::set_position(int position)
 			else
 				point.x = m_rect.left;
 		}
-		m_thumb->move(m_thumb->get_client_rect() + point, true);
+		m_thumb->move(m_thumb->get_client_rect() + point);
 	}
 	if (old_position != m_position)
 		m_handler(this, m_position);
@@ -205,7 +205,7 @@ void t_scrollbar::up_button_down_clicked(t_button* button)
 	}
 	set_position(m_position - 1);
 	m_pressed_button = k_up_button;
-	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 }
 
 VA(0x0083b410, 0x121)
@@ -218,7 +218,7 @@ void t_scrollbar::down_button_down_clicked(t_button* button)
 	}
 	set_position(m_position + 1);
 	m_pressed_button = k_down_button;
-	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 }
 
 VA(0x0083b540, 0x26)
@@ -340,12 +340,12 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 
 		while (position.y < height)
 		{
-			t_bitmap_layer_window* tile = new t_bitmap_layer_window(background, position - origin, window, true);
+			t_bitmap_layer_window* tile = new t_bitmap_layer_window(background, position - origin, window);
 
 			position.y += background->get_height();
 		}
 		if (thumb != 0 && m_rect.height() >= thumb->get_height())
-			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this, true);
+			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this);
 		position.x = down_origin.x;
 		position.y = m_rect.bottom;
 		down_button->move(position);
@@ -373,12 +373,12 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 
 		while (position.x < width)
 		{
-			t_bitmap_layer_window* tile = new t_bitmap_layer_window(background, position - origin, window, true);
+			t_bitmap_layer_window* tile = new t_bitmap_layer_window(background, position - origin, window);
 
 			position.x += background->get_width();
 		}
 		if (thumb != 0 && m_rect.width() >= thumb->get_width())
-			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this, true);
+			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this);
 		position.x = m_rect.right;
 		position.y = down_origin.y;
 		down_button->move(position);
@@ -395,8 +395,8 @@ static void set_button_images(t_button* button, t_bitmap_layer const* released, 
 	t_screen_rect rect = get_extent(released->get_rect(), pressed->get_rect());
 
 	origin = rect.top_left();
-	button->set_released_image(new t_bitmap_layer_window(released, -origin, button, true));
-	button->set_pressed_image(new t_bitmap_layer_window(pressed, -origin, button, true));
+	button->set_released_image(new t_bitmap_layer_window(released, -origin, button));
+	button->set_pressed_image(new t_bitmap_layer_window(pressed, -origin, button));
 }
 
 VA(0x0083c380, 0x52)

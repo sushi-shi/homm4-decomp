@@ -1,8 +1,8 @@
 // An array of a fixed size whose elements are constructed one by one, as those of std::vector.
 //
-// Evidence: the debug build of 2002 keeps no temporary for end() inside the try blocks of the
-// constructors, so end() was declared throw(); and it uses the constructors, the destructor and
-// operator= one round later than the other members, so they stood outside the class.
+// Evidence: the debug build keeps no temporary for end() inside the try blocks of the constructors,
+// so end() was declared throw(); and it uses the constructors, the destructor and operator= one
+// round later than the other members, so they stood outside the class.
 #ifndef STATIC_VECTOR_H
 #define STATIC_VECTOR_H
 

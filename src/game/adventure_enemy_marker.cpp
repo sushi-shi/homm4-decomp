@@ -110,7 +110,7 @@ t_adv_path_map::t_adv_path_map(int size, int level_count)
 
 	int count = m_size * m_size * m_levels * 2;
 
-	assert(count > 0); // the build of 2002 has an assertion here; its condition is ours
+	assert(count > 0); // the debug build has an assertion here; its condition is ours
 	m_data.resize(count);
 }
 
@@ -180,8 +180,8 @@ void t_adventure_enemy_marker::initialize()
 	m_path_map.clear();
 }
 
-// Evidence: with get_direction_offset(direction) in place of the table, as in 2002, the function is exact in the Chinese
-// edition too. The table came later.
+// Evidence: with get_direction_offset(direction) in place of the table, as in the debug build, the
+// function is exact in the Chinese edition too. The table came later.
 VA(0x00497810, 0x1d5)
 void t_adventure_enemy_marker::find_blocked_directions(t_adventure_path_point const& point, t_creature_array const& army,
                                                        bool at_sea, t_adv_map_point* points, bool* blocked, bool* valid)
@@ -215,8 +215,8 @@ void t_adventure_enemy_marker::find_blocked_directions(t_adventure_path_point co
 
 // Marks the cells that an enemy reaches with one or two steps.
 //
-// Evidence: !is_ocean() in the first of the two tests at the end copies one function more, which both compilers need.
-// is_ocean() in the second test, or in both, gives another code.
+// Evidence: !is_ocean() in the first of the two tests at the end copies one function more, which
+// both compilers need. is_ocean() in the second test, or in both, gives another code.
 VA(0x004979f0, 0xa61)
 void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_finder_enemy_data_view const& view,
                                           t_skill_mastery stealth)
@@ -239,7 +239,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	};
 
 	t_adv_map_point                     points[k_direction_count];
-	t_adv_map_point                     new_position; // Dead in retail (never used): the build of 2002 has it
+	t_adv_map_point                     new_position; // Dead in retail (never used): the debug build has it
 	bool                                blocked[k_direction_count];
 	bool                                valid[k_direction_count];
 	t_adventure_path_data               data[k_size][k_size];
@@ -347,10 +347,12 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	}
 }
 
-// Marks what the enemies in a part of the map reach. Which enemies count depends on the type of the search.
+// Marks what the enemies in a part of the map reach. Which enemies count depends
+// on the type of the search.
 //
-// Evidence: 2002 has the first army in a local. With it the function is the one of the Chinese edition, but for the line
-// of the timer, which is 503 there. Chosen, not proven: the parentheses of the two iterators, which that compiler needs.
+// Evidence: the debug build has the first army in a local. With it the function is the one of the
+// Chinese edition, but for the line of the timer, which is 503 there. Chosen, not proven: the
+// parentheses of the two iterators, which that compiler needs.
 VA(0x00498460, 0x3a0)
 void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
 {
@@ -375,7 +377,8 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 	int                                         end_column = point.column + column_count;
 	int                                         end_row = point.row + row_count;
 
-	PROFILE_BLOCK("mark enemies", 501);
+#line 501
+	PROFILE_BLOCK("mark enemies");
 
 	for (; i != end; i++)
 	{

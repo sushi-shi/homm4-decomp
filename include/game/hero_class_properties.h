@@ -1,4 +1,5 @@
-// What the game knows about each class of heroes: its name, its alignment and the skills that lead to it.
+// What the game knows about each class of heroes: its name, its alignment and
+// the skills that lead to it.
 #ifndef HERO_CLASS_PROPERTIES_H
 #define HERO_CLASS_PROPERTIES_H
 

@@ -40,10 +40,11 @@ namespace
 		return left;
 	}
 
-	// Makes a picture smaller or larger. Each pixel gets the mean color of the area that it covers in the source.
+	// Makes a picture smaller or larger. Each pixel gets the mean color of the area that
+	// it covers in the source.
 	//
-	// Both pictures are laid over each other on a grid fine enough for the edges of the pixels of both. For 3 pixels made of 4
-	// it has 12 steps:
+	// Both pictures are laid over each other on a grid fine enough for the edges of the pixels of
+	// both. For 3 pixels made of 4 it has 12 steps:
 	//
 	//   source  |  .  .  |  .  .  |  .  .  |  .  .  |
 	//   result  |  .  .  .  |  .  .  .  |  .  .  .  |
@@ -169,19 +170,21 @@ namespace
 
 	void t_bitmap16_scaler::fill_dest_row(unsigned short* dest)
 	{
-		t_work_pixel* work_pixel;
+		unsigned short* pixel = dest;
+		t_work_pixel*   work_pixel;
 
 		for (work_pixel = m_work_row.begin(); work_pixel != m_work_row.end(); work_pixel++)
 		{
-			unsigned char red = work_pixel->red / m_dest_area;
-			unsigned char green = work_pixel->green / m_dest_area;
-			unsigned char blue = work_pixel->blue / m_dest_area;
+			t_work_pixel& sum = *work_pixel;
+			unsigned char red = sum.red / m_dest_area;
+			unsigned char green = sum.green / m_dest_area;
+			unsigned char blue = sum.blue / m_dest_area;
 
-			*dest = convert_to_16_bit(t_pixel_24(red, green, blue));
-			dest++;
-			work_pixel->red = 0;
-			work_pixel->green = 0;
-			work_pixel->blue = 0;
+			*pixel = convert_to_16_bit(t_pixel_24(red, green, blue));
+			pixel++;
+			sum.red = 0;
+			sum.green = 0;
+			sum.blue = 0;
 		}
 	}
 
@@ -554,7 +557,7 @@ void t_battlefield_window::update_cursor(t_screen_point point)
 	t_mouse_window* cursor = m_battlefield->get_new_cursor(point);
 
 	if (cursor != get_cursor(false))
-		set_cursor(cursor, true);
+		set_cursor(cursor);
 }
 
 VA(0x00588b30, 0x2b)

@@ -14,7 +14,8 @@
 
 class t_hero_carryover_data;
 
-// Evidence: operator= (0x005bc550) copies a t_artifact and get_player_color (0x005bb990) returns what follows it.
+// Evidence: operator= (0x005bc550) copies a t_artifact and get_player_color (0x005bb990)
+// returns what follows it.
 class t_carryover_artifact : public t_artifact
 {
 public:
@@ -41,8 +42,8 @@ struct t_scenario_score
 	int days;
 };
 
-// Evidence: the constructor, a copy of which stands in create_carryover_data (0x005aa580), gives the size 0x1008 and the
-// places. The debug map has the names of the class and of its functions.
+// Evidence: the constructor, a copy of which stands in create_carryover_data (0x005aa580), gives
+// the size 0x1008 and the places. The debug map has the names of the class and of its functions.
 class t_carryover_data : public t_counted_object
 {
 public:

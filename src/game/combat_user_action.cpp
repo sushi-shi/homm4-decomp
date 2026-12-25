@@ -1,4 +1,5 @@
-// What a click on the battlefield does: each action knows how it is carried out and which cursor shows it.
+// What a click on the battlefield does: each action knows how it is carried out
+// and which cursor shows it.
 #include "precompiled.h"
 #include "combat_user_action.h"
 
@@ -221,7 +222,7 @@ t_combat_user_action_none::t_combat_user_action_none(t_battlefield& battlefield,
 	battlefield.select_target(creature);
 	if (creature == 0)
 		return;
-	m_help_text = creature->get_name(false, -1);
+	m_help_text = creature->get_name(false);
 	if (!acting_creature->is_friendly(*creature))
 	{
 		if (acting_creature->is_active(k_spell_song_of_peace))
@@ -238,9 +239,9 @@ t_combat_user_action_none::t_combat_user_action_none(t_battlefield& battlefield,
 			else
 				m_help_text = k_text_are_cowardly;
 		}
-		m_help_text = replace_keywords(m_help_text, "%the_creature", acting_creature->get_name(true, -1), "%the_creatures",
-		                               acting_creature->get_name(true, -1));
-		m_help_text = replace_keywords(m_help_text, "%the_enemy", creature->get_name(true, -1));
+		m_help_text = replace_keywords(m_help_text, "%the_creature", acting_creature->get_name(true), "%the_creatures",
+		                               acting_creature->get_name(true));
+		m_help_text = replace_keywords(m_help_text, "%the_enemy", creature->get_name(true));
 	}
 }
 

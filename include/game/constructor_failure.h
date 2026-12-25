@@ -1,4 +1,5 @@
-// The exception of a constructor that cannot make its object. The type of the object is part of its own type.
+// The exception of a constructor that cannot make its object. The type of the object
+// is part of its own type.
 #ifndef CONSTRUCTOR_FAILURE_H
 #define CONSTRUCTOR_FAILURE_H
 
@@ -19,14 +20,17 @@ public:
 	}
 
 private:
-	static std::string build_msg()
-	{
-		return std::string();
-	}
+	static std::string build_msg();
 	static std::string build_msg(std::string const& reason)
 	{
 		return reason;
 	}
 };
+
+template <class t_type, class t_base>
+inline std::string t_constructor_failure<t_type, t_base>::build_msg()
+{
+	return std::string();
+}
 
 #endif

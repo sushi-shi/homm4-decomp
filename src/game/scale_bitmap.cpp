@@ -33,8 +33,8 @@ unsigned int const k_full_weight = k_scale_unit * k_scale_unit;
 
 }
 
-// Adds a line to the pixels of the result, whose first one stands where the first pixel of the line falls.
-// The amount is the height that the line has there.
+// Adds a line to the pixels of the result, whose first one stands where the first pixel of the line
+// falls. The amount is the height that the line has there.
 VA(0x0080f8b0, 0x258)
 static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pixel* dest, int scale, int amount)
 {
@@ -88,10 +88,10 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 	{
 		int weight;
 
-		if (remaining + dest_weight > max_weight)
-			weight = max_weight - dest_weight;
-		else
+		if (remaining + dest_weight <= max_weight)
 			weight = remaining;
+		else
+			weight = max_weight - dest_weight;
 
 		int alpha_weight = weight * alpha;
 		int color_weight = alpha_weight / k_opaque_alpha;

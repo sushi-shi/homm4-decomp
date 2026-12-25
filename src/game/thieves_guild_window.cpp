@@ -51,9 +51,10 @@ t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adven
 	t_bitmap_layer const* layer;
 	t_button*             button;
 	t_text_window*        text_window;
+	t_window*             window;
 
 	layer = m_bitmaps->find("background");
-	new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 
 	t_screen_rect parent_rect;
 
@@ -66,40 +67,40 @@ t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adven
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_thieves_guild_window::ok_clicked));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	rect = m_bitmaps->find("title")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_title);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("text")->get_rect();
-	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_introduction);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("town_text")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_towns);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("army_text")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_armies);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("income_text")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_income);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	show_town_bars(map);
 	show_army_bars(map);
 	show_income_bars(map);
 }
 
-// Shows the part of a bar that the value makes of the maximum. The border is what the part shows above the colored one.
-// The image is not used.
+// Shows the part of a bar that the value makes of the maximum. The border is what the part shows
+// above the colored one. The image is not used.
 static void set_bar_height(int value, int maximum, int bar_height, t_window* bar, t_window* image, int minimum, int border)
 {
 	int           limit = bar_height;
@@ -115,8 +116,8 @@ static void set_bar_height(int value, int maximum, int bar_height, t_window* bar
 	bar->move_screen_rect(rect, false);
 }
 
-// A bar consists of four parts, one upon the other. Each has a window with the size of its picture, and in it one that hides
-// what is above the height of the bar.
+// A bar consists of four parts, one upon the other. Each has a window with the size of its picture,
+// and in it one that hides what is above the height of the bar.
 VA(0x00888b30, 0x1072)
 void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, int value, int maximum, t_player_color color,
                                       t_window_list& bars)
@@ -210,18 +211,20 @@ void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 		t_player_color color = players[i]->get_color();
 
 		name = format_string("%s_bar", k_player_color_keyword[color]);
-		m_bitmaps->find(name);
+
+		t_bitmap_layer const* bar = m_bitmaps->find(name); // Dead in retail (never used): draw_bar() looks it up again
 		draw_bar(this, point, town_count, maximum, color, m_town_bars);
 		point.x += spacing.x;
 	}
 }
 
-// Retail bug: a material is divided by its worth in gold instead of multiplied, so the bar shows hardly more than the gold.
+// Retail bug: a material is divided by its worth in gold instead of multiplied, so the bar shows
+// hardly more than the gold.
 static int get_player_total_gold_income(t_player* player, t_adventure_map& map)
 {
-	int              result = 0;
-	int              day = map.get_day();
-	t_material_array income = player->get_income(day);
+	int                     result = 0;
+	int                     day = map.get_day();
+	t_material_array const& income = player->get_income(day);
 
 	for (int i = 0; i < k_material_count; i++)
 		result += income[i] / k_material_value[i];
@@ -258,7 +261,8 @@ void t_thieves_guild_window::show_income_bars(t_adventure_map& map)
 		t_player_color color = players[i]->get_color();
 
 		name = format_string("%s_bar", k_player_color_keyword[color]);
-		m_bitmaps->find(name);
+
+		t_bitmap_layer const* bar = m_bitmaps->find(name); // Dead in retail (never used): draw_bar() looks it up again
 
 		int income = get_player_total_gold_income(players[i], map);
 
@@ -303,7 +307,8 @@ void t_thieves_guild_window::show_army_bars(t_adventure_map& map)
 		t_player_color color = players[i]->get_color();
 
 		name = format_string("%s_bar", k_player_color_keyword[color]);
-		m_bitmaps->find(name);
+
+		t_bitmap_layer const* bar = m_bitmaps->find(name); // Dead in retail (never used): draw_bar() looks it up again
 
 		int experience = players[i]->get_total_army_experience();
 
@@ -317,7 +322,7 @@ static void close_bars(t_window_list& bars)
 	t_window_list::iterator bar;
 
 	for (bar = bars.begin(); bar != bars.end(); bar++)
-		(*bar)->close(true);
+		(*bar)->close();
 	bars.clear();
 }
 
@@ -345,7 +350,7 @@ void t_thieves_guild_window::on_towns_changed()
 
 void t_thieves_guild_window::ok_clicked(t_button* button)
 {
-	close(true);
+	close();
 }
 
 // Evidence: folded with t_scenario_info_window::close_dialog.

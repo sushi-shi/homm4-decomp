@@ -1,7 +1,7 @@
 // What the computer player remembers about a town: the armies that threaten it.
 //
-// Evidence: the constructor (0x0089cad0) and get_threat_list (0x00518850) give the layout. The debug map has the names of the
-// types and functions; the names of the members are ours.
+// Evidence: the constructor (0x0089cad0) and get_threat_list (0x00518850) give the layout. The
+// debug map has the names of the types and functions; the names of the members are ours.
 #ifndef AI_TOWN_DATA_CACHE_H
 #define AI_TOWN_DATA_CACHE_H
 

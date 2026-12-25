@@ -21,7 +21,7 @@ with `true` or `false`. For what no scan sees there is the [era-review](../../.a
 
 | Kind | What closes it |
 | --- | --- |
-| proven name | take the name of 2002, for the declaration and all uses |
+| proven name | take the name of the debug build, for the declaration and all uses |
 | number for an enum, enum kept as int, bare number | the enumerator or constant whose domain is proven. That two values agree is no reason to share a name |
 | same constant, table, enum or class twice | one definition in the header of its owner, if both mean the same thing |
 | same function twice | the common base or the helper, unless the type information or the map shows two |
@@ -33,12 +33,23 @@ with `true` or `false`. For what no scan sees there is the [era-review](../../.a
 | compiler expansion | the constructor, destructor, `new` or conversion that it came from |
 | evidence, address or score in a comment | short, and in the paragraph `Evidence:` |
 | said to be unused, dead code | the heading `Dead in retail (...)`, or no code |
+| argument like the default | `homm4 defaults --fix`: [default arguments](default-arguments.md) |
 | warning of clang | a verdict: our mistake, one of the game, or why it is right: [compiler warnings](compiler-warnings.md) |
 | placeholder | a proven meaning: [unresolved data fields](../todos/unresolved-data-fields.md) |
 
 A place that was read and stays gets a row in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) with the reason, such as a
-witness of 2002 or a rule of a library. "It is exact this way" is no reason alone. A row that covers nothing any more is
-reported as spent.
+witness of the debug build or a rule of a library. "It is exact this way" is no reason alone. A row that covers nothing any more
+is reported as spent.
+
+## One page for each kind
+
+- [The form of the code](code-form.md): tabs, braces, the order of a file and the width of comments
+- [`bool`, `true` and `false`](boolean-types.md)
+- [Enumerations and constants](enums-constants.md)
+- [Casts](casts.md)
+- [Control flow](control-flow.md): `goto`, bare blocks, loops, assignments in conditions
+- [Members](members.md): order, size, and those without a meaning
+- [Null pointer constants](null-constants.md)
 
 ## Two forms that both are original
 
@@ -51,7 +62,7 @@ reported as spent.
 
 ## Order of a change
 
-1. Read what 2002 says about the function: `homm4 sema shape` and `homm4 sema inlines`.
+1. Read what the debug build says about the function: `homm4 sema shape` and `homm4 sema inlines`.
 2. Change one thing, build the unit, and compare.
 3. If a function that was exact falls, find out why before the change goes in. A proven name, type or call stays also
    then; a change of style waits.

@@ -81,7 +81,7 @@ void t_gateway_base::send_battle_message(t_army const* army, std::string const& 
 		if (!::write(*message, get_type()) || !write_string16(*message, name))
 			return;
 		put<t_adv_map_point>(*message, army->get_position());
-		get_network_manager()->send(army->get_owner()->get_network_id(), message, false, true);
+		get_network_manager()->send(army->get_owner()->get_network_id(), message);
 	}
 	catch (std::exception& error)
 	{
@@ -103,9 +103,9 @@ void receive_gateway_battle(t_adventure_frame* frame, t_network_message* message
 
 	std::string text = replace_keywords(get_string(type, "start_battle_attacked"), "%object_name", get_string(type, "name"));
 
-	get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
-	ok_dialog(text, true, name, false);
-	get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume(), false, false);
+	get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume());
+	ok_dialog(text, true, name);
+	get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume());
 }
 
 namespace
@@ -137,8 +137,9 @@ t_exit_scanner::t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_bas
 
 t_army* t_exit_scanner::get_blocking_army(t_adv_map_point& point)
 {
-	// Evidence: 2002 has the 8 bytes of this test in front of `unused`, the Mac compares the 0 of the constructor with 0 and
-	// jumps behind the scan. `== 0` for the first and `!= 0` for the second exchange two operands in teleport_army.
+	// Evidence: the debug build has the 8 bytes of this test in front of `unused`, the Mac compares
+	// the 0 of the constructor with 0 and jumps behind the scan. `== 0` for the first and `!= 0`
+	// for the second exchange two operands in teleport_army.
 	if (!m_blocking_army)
 	{
 		t_adv_map_point unused;
@@ -217,7 +218,8 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 {
 	t_adv_map_point point;
 
-	t_adv_actor_model const&       model = army->get_model(); // nobody reads it. Evidence: 2002 has the 4 bytes in the frame
+	// Evidence: the debug build has the 4 bytes in the frame
+	t_adv_actor_model const&       model = army->get_model(); // nobody reads it
 	t_counted_ptr<t_adventure_map> map = get_map();
 	t_adv_map_point                trigger_point;
 
@@ -235,9 +237,9 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 		{
 			if (!army->get_owner()->is_computer())
 			{
-				get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
-				ok_dialog(get_text("Denied_no_room"), true, get_name(), false);
-				get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume(), false, false);
+				get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume());
+				ok_dialog(get_text("Denied_no_room"), true, get_name());
+				get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume());
 			}
 		}
 		else
@@ -251,7 +253,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 			{
 				if (army->get_owner() != 0 && !army->get_owner()->is_computer())
 				{
-					get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
+					get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume());
 
 					std::string denied;
 
@@ -259,9 +261,9 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 						denied = get_text("denied_own_army");
 					else
 						denied = get_text("denied_allied_army");
-					ok_dialog(denied, true, get_name(), false);
+					ok_dialog(denied, true, get_name());
 					frame->get_map_window()->center_view(army->get_position());
-					get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume(), false, false);
+					get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume());
 				}
 				return;
 			}
@@ -271,15 +273,15 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 			if (map->get_local_player_number() == army->get_owner_number()
 			    || map->get_local_player_number() == blocking_army->get_owner_number())
 			{
-				get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
+				get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume());
 				if (!same_team(army->get_owner(), blocking_army->get_owner()))
 				{
 					if (map->get_local_player_number() == army->get_owner_number())
-						ok_dialog(get_text("start_battle"), true, get_name(), false);
+						ok_dialog(get_text("start_battle"), true, get_name());
 					else
-						ok_dialog(get_text("start_battle_attacked"), true, exit.get_name(), false);
+						ok_dialog(get_text("start_battle_attacked"), true, exit.get_name());
 				}
-				get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume(), false, false);
+				get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume());
 			}
 			blocking_army->touch_armies(army, army->get_position(),
 			                            get_direction(get_angle(blocking_army->get_position() - trigger_point)), frame,
@@ -292,8 +294,8 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 	if (!army->get_owner()->is_computer())
 	{
 		if (!text.empty())
-			ok_dialog(text, true, get_name(), false);
-		get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
+			ok_dialog(text, true, get_name());
+		get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume());
 	}
 
 	bool recorded = army->get_map()->record_teleport_event(army, army->get_position(), point); // Dead in retail (never used)
@@ -309,7 +311,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 	frame->set_view_level(frame->get_map_window()->get_view_level());
 	paint_windows();
 	if (!army->get_owner()->is_computer())
-		get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume(), false, false);
+		get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume());
 	army->trigger_events();
 	if (!map->is_game_over() && army->is_on_map())
 		map->activate_trigger(army, trigger_point, get_direction(get_angle(point - trigger_point)), frame);

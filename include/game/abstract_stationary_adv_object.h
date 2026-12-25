@@ -1,5 +1,5 @@
-// What stands on the adventure map and does not move: a model, and maybe the flag of its owner. Objects with equal data
-// share it.
+// What stands on the adventure map and does not move: a model, and maybe the flag of its owner.
+// Objects with equal data share it.
 //
 // Evidence: the copy constructor of the data, 0x00411bd0, has all members.
 #ifndef ABSTRACT_STATIONARY_ADV_OBJECT_H

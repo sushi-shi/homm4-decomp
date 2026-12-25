@@ -12,6 +12,7 @@
 #include "creature_stack.h"
 #include "damage_type.h"
 #include "delay_effect.h"
+#include "elements_of.h"
 #include "get_artifact_damage_modifier.h"
 #include "handler.h"
 #include "magic_mirror.h"
@@ -94,7 +95,8 @@ namespace
 		m_battlefield.start_animation(m_target, k_spell_devour, handler, message);
 	}
 
-	// The damage that a creature takes from a fire shield, from holy retribution or from a magic weapon.
+	// The damage that a creature takes from a fire shield, from holy retribution
+	// or from a magic weapon.
 	class t_fire_shield : public t_delayed_effect
 	{
 	public:
@@ -213,7 +215,7 @@ void t_attack::check_random_curse()
 	                               k_spell_ray_of_suffering, k_spell_slow, k_spell_sorrow,
 	                               k_spell_weakness, k_spell_cowardice, k_spell_forgetfulness};
 
-	for (i = 0; i < sizeof(curses) / sizeof(curses[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(curses); i++)
 	{
 		if (!can_affect(*m_attacker, curses[i], *target))
 			continue;
@@ -337,10 +339,11 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 
 // Applies the damage and then all that an attack does besides.
 //
-// Evidence: the ids of the two creatures are named in front of the rolls for stunning, blinding and devouring. The code is the
-// same without the names, but the game's inliner needs 42 to 170 tuples more in this function than the calls written into the
-// arguments give; with them it is exact under SP5 and under RTM. The names themselves are guesses: the build of 2002 rolls
-// without ids. (int const& for the ids gives the bytes as well, but the game's copy 0x006376a0 takes them by value.)
+// Evidence: the ids of the two creatures are named in front of the rolls for stunning, blinding and
+// devouring. The code is the same without the names, but the game's inliner needs 42 to 170 tuples
+// more in this function than the calls written into the arguments give; with them it is exact under
+// SP5 and under RTM. The names themselves are guesses: the debug build rolls without ids. (int
+// const& for the ids gives the bytes as well, but the game's copy 0x006376a0 takes them by value.)
 VA(0x00553440, 0xed7)
 void t_attack::resolve()
 {
@@ -392,7 +395,7 @@ void t_attack::resolve()
 		    && ((m_attacker->has_ability(k_ability_stunning) && !m_is_ranged)
 		        || (m_attacker->has_ability(k_ability_ranged_stun) && m_is_ranged)))
 		{
-			int  hits = target->get_total_hits(false, k_spell_none) + m_damage;
+			int  hits = target->get_total_hits() + m_damage;
 			long attacker_id = m_attacker->get_creature_id();
 			long target_id = target->get_creature_id();
 

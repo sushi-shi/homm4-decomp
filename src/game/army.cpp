@@ -26,6 +26,7 @@
 #include "dialog_charm.h"
 #include "dialog_enemy_runs.h"
 #include "dialog_full_army.h"
+#include "elements_of.h"
 #include "enemy_charm_result.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -107,7 +108,7 @@ t_army::t_army(t_creature_type creature, int count, int creature_experience, int
 	m_initial_location = location;
 	if (creature == k_creature_pirate)
 		m_boat_type = k_town_chaos;
-	add(creature, count, -1);
+	add(creature, count);
 }
 
 VA(0x005204f0, 0x253)
@@ -250,9 +251,10 @@ void t_army::remove_from_owner_lists()
 	remove_from_owner_object_list();
 }
 
-// Evidence: the debug build has the same shape up to add_to_owner_army_list(). Behind it, it returns where Complete reports
-// `changed`, and makes the model from the creature or the hero itself. update_model of t_town at 0x0089ae70 has the same end,
-// and shows that `changed` goes to record_update_event without a helper.
+// Evidence: the debug build has the same shape up to add_to_owner_army_list(). Behind it, it
+// returns where Complete reports `changed`, and makes the model from the creature or the hero
+// itself. update_model of t_town at 0x0089ae70 has the same end, and shows that `changed` goes to
+// record_update_event without a helper.
 VA(0x00520b30, 0x5c0)
 void t_army::update_state()
 {
@@ -481,7 +483,7 @@ void merge(t_creature_array& destination, t_creature_array& source)
 	{
 		if (source[i].get_number() == 0)
 			continue;
-		if (destination.add(source[i].get_creature_type(), source[i].get_number(), -1))
+		if (destination.add(source[i].get_creature_type(), source[i].get_number()))
 			source.clear(i);
 	}
 }
@@ -521,8 +523,8 @@ static void remove(t_creature_array& army, t_creature_array const& losses)
 namespace
 {
 
-// How many experience points of creatures a hero of the first level charms or, for gold, wins over; the first place is for no
-// skill.
+// How many experience points of creatures a hero of the first level charms or, for gold, wins over;
+// the first place is for no skill.
 DATA(0x0097aa68)
 int const k_charm_experience[k_skill_mastery_count + 1] = {60, 60, 120, 180, 240, 300};
 DATA(0x0097aa80)
@@ -581,11 +583,12 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 		if (count == 0)
 			continue;
 		experience -= count * value;
-		result.add(creature->get_creature_type(), count, -1);
+		result.add(creature->get_creature_type(), count);
 	}
 }
 
-// The same through diplomacy: creatures come only if no creature of the army is of a town that is opposed to theirs.
+// The same through diplomacy: creatures come only if no creature of the army is of a town
+// that is opposed to theirs.
 static void get_diplomacy_creatures(t_creature_array& result, t_creature_array const& creatures, t_creature_array const& army,
                                     int power, t_hero const& hero)
 {
@@ -638,12 +641,12 @@ static void get_diplomacy_creatures(t_creature_array& result, t_creature_array c
 		if (count == 0)
 			continue;
 		experience -= count * value;
-		result.add(creature->get_creature_type(), count, -1);
+		result.add(creature->get_creature_type(), count);
 	}
 }
 
-// The heroes of an army that is three times as strong win creatures of this one over. What they charm comes for nothing;
-// what comes through diplomacy costs half of its price.
+// The heroes of an army that is three times as strong win creatures of this one over. What they
+// charm comes for nothing; what comes through diplomacy costs half of its price.
 VA(0x00521780, 0xcec)
 void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 {
@@ -666,7 +669,7 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 	for (i = 0; i < k_size; i++)
 	{
 		if ((*this)[i].get_number() != 0 && (*this)[i].get_creature() != 0)
-			creatures.add((*this)[i].get_creature_type(), (*this)[i].get_number(), -1);
+			creatures.add((*this)[i].get_creature_type(), (*this)[i].get_number());
 	}
 
 	t_hero* charm_hero = army_creatures.get_most_powerful_skill(k_skill_charm);
@@ -750,7 +753,7 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 
 	dialog = new t_dialog_charm(diplomacy_creatures, charmed_creatures, diplomacy_mastery, charm_mastery,
 	                            player->get_funds()[k_gold], frame);
-	switch (dialog->run_modal(false))
+	switch (dialog->run_modal())
 	{
 		case t_dialog_charm::k_result_close:
 			return;
@@ -780,7 +783,8 @@ void t_army::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 	touch_armies(army, point, direction, frame, get_position());
 }
 
-// The army has walked into this one: it boards the empty ship, fights the enemy, or the two exchange creatures.
+// The army has walked into this one: it boards the empty ship, fights the enemy, or
+// the two exchange creatures.
 VA(0x00522560, 0x8aa)
 void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame,
                           t_adv_map_point const& origin)
@@ -857,7 +861,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 			{
 				t_counted_ptr<t_dialog_enemy_runs> dialog = new t_dialog_enemy_runs(frame);
 
-				dialog->run_modal(false);
+				dialog->run_modal();
 				gives_up = dialog->enemy_ran();
 				is_quick_combat = dialog->use_quick_combat();
 			}
@@ -1093,7 +1097,8 @@ void t_army::take_events(t_events& events)
 	m_triggerable_events.swap(events.m_triggerable_events);
 }
 
-// The radius that a map gives does not count for an army that guards: it gets 3, and 1 if guards do not move.
+// The radius that a map gives does not count for an army that guards: it gets 3, and
+// 1 if guards do not move.
 VA(0x00523a30, 0x525)
 bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -1239,8 +1244,8 @@ bool t_army::preplacement(t_adventure_map& map, int pass)
 	return t_creature_array::preplacement(map, pass, player);
 }
 
-// Evidence: the reference to the point decides the order of two additions in the number of its tile. The debug build copies
-// the point twice too, but stores no reference.
+// Evidence: the reference to the point decides the order of two additions in the number of its
+// tile. The debug build copies the point twice too, but stores no reference.
 VA(0x005243a0, 0x268)
 void t_army::initialize(t_adventure_map& map)
 {
@@ -1281,7 +1286,8 @@ void t_army::initialize(t_adventure_map& map)
 		m_map->cache_adventure_object_state(this);
 }
 
-// Evidence: the army floats only while its flag changes: the call that ends it stands before on_owner_changed in both builds.
+// Evidence: the army floats only while its flag changes: the call that ends it stands before
+// on_owner_changed in both builds.
 VA(0x00524610, 0x21d)
 void t_army::set_owner(int player_number)
 {
@@ -1740,7 +1746,7 @@ void t_army::compute_initial_alignment_and_xp()
 		}
 	}
 	best = -1;
-	for (i = 0; i < sizeof(experience) / sizeof(experience[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(experience); i++)
 	{
 		if (experience[i] > best)
 		{
@@ -1820,9 +1826,10 @@ void t_army::ai_set_wander_direction(int direction)
 	m_ai_wander_direction = direction;
 }
 
-// Evidence: the debug build copies the point of the tile twice, here and in is_visible_to: a local point gives that, but not
-// the game's order of two additions. It has the other statements too, but returns 0 where the first two zeros go into the value here. In the
-// release build the code of these two is shared, and not with that of the returns behind them.
+// Evidence: the debug build copies the point of the tile twice, here and in is_visible_to: a local
+// point gives that, but not the game's order of two additions. It has the other statements too, but
+// returns 0 where the first two zeros go into the value here. In the release build the code of
+// these two is shared, and not with that of the returns behind them.
 VA(0x00526280, 0x2b1)
 float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {

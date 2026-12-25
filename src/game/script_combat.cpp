@@ -10,7 +10,6 @@
 #include "creature_array.h"
 #include "run_combat.h"
 #include "script_context.h"
-#include "script_targeting.h"
 #include "streambuf_operators.h"
 #include "va.h"
 
@@ -48,7 +47,8 @@ t_script_combat::t_script_combat()
 {
 }
 
-// Retail bug: the base is not copied, so the copy has neither of the two actions that follow the combat.
+// Retail bug: the base is not copied, so the copy has neither of the two actions
+// that follow the combat.
 t_script_combat::t_script_combat(t_script_combat const& other)
 	: m_target(other.m_target), m_opponents(other.m_opponents)
 {

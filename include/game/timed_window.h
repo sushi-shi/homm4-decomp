@@ -1,4 +1,5 @@
-// A window that shows something for a time and closes by itself, such as the numbers that rise above a hurt creature.
+// A window that shows something for a time and closes by itself, such as the numbers that
+// rise above a hurt creature.
 #ifndef TIMED_WINDOW_H
 #define TIMED_WINDOW_H
 

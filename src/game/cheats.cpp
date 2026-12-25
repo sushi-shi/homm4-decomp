@@ -125,7 +125,7 @@ t_dialog_cheat::t_dialog_cheat(t_window* window, t_adventure_map* map)
 	handler = bound_handler(*this, &t_dialog_cheat::cheat_input_finished);
 	m_edit_window->set_end_edit_handler(handler);
 	m_edit_window->set_justification(k_justify_center);
-	m_edit_window->set_center_vertical(true);
+	m_edit_window->set_center_vertical();
 	m_edit_window->begin_edit();
 }
 
@@ -138,9 +138,9 @@ void t_dialog_cheat::cheat_input_finished(t_text_edit_window* window)
 {
 	std::string text = m_edit_window->get_text();
 
-	m_edit_window->close(true);
+	m_edit_window->close();
 	m_edit_window = 0;
-	close(true);
+	close();
 	if (!m_window)
 		return;
 	if (string_insensitive_compare(text, k_text_free_materials) == 0)

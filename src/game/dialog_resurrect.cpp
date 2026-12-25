@@ -22,12 +22,13 @@
 
 // The dialog in which a player pays for the return of dead heroes.
 //
-// Dead in retail (never called): nothing opens the dialog, so the linker has dropped its functions. Only what it makes at
-// the start of the program is left.
+// Dead in retail (never called): nothing opens the dialog, so the linker has dropped its functions.
+// Only what it makes at the start of the program is left.
 //
-// Evidence: the build of October 2002 has the class with these four functions; their sizes and the distances of all calls are
-// those of the bodies here. The Mac program still has the names of the layers in the order of the constructor, with the "%i"
-// of selection_change in front. The names of the members and locals are guesses.
+// Evidence: the debug build has the class with these four functions; their sizes and the distances
+// of all calls are those of the bodies here. The Mac version still has the names of the layers in
+// the order of the constructor, with the "%i" of selection_change in front. The names of the
+// members and locals are guesses.
 
 DATA(0x00ab9c50)
 static t_bitmap_group_cache k_bitmaps("dialog.resurrect");
@@ -55,22 +56,22 @@ t_dialog_resurrect::t_dialog_resurrect(t_window* parent, std::vector<t_hero*>& h
 	t_button*             button;
 
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("background");
-	background = new t_bitmap_layer_window(layer, origin, this, true);
+	background = new t_bitmap_layer_window(layer, origin, this);
 	origin = layer->get_rect().top_left();
 
 	rect = m_bitmaps->find("text_dialog")->get_rect() - origin;
-	text_window = new t_text_window(get_font(20), rect, background, k_text_instructions, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(20), rect, background, k_text_instructions, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
-	text_window->set_center_vertical(true);
+	text_window->set_center_vertical();
 
 	t_handler_1<t_button*> handler;
 
@@ -78,20 +79,20 @@ t_dialog_resurrect::t_dialog_resurrect(t_window* parent, std::vector<t_hero*>& h
 	handler = bound_handler(*this, &t_dialog_resurrect::close_clicked);
 	button = new t_button(g_ok_button.get(), rect.top_left(), background, "");
 	button->set_click_handler(handler);
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 
 	rect = m_bitmaps->find("purchase_icon")->get_rect() - origin;
 	handler = bound_handler(*this, &t_dialog_resurrect::buy_clicked);
 	m_buy_button = new t_button(k_buy_button.get(), rect.top_left(), background, "");
 	m_buy_button->set_click_handler(handler);
-	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 
 	rect = m_bitmaps->find("gold_icon")->get_rect() - origin;
 	layer = m_materials->find("gold");
-	window = new t_bitmap_layer_window(layer, rect.top_left(), background, true);
+	window = new t_bitmap_layer_window(layer, rect.top_left(), background);
 
 	rect = m_bitmaps->find("text_gold")->get_rect() - origin;
-	m_price_window = new t_text_window(get_font(rect.height()), rect, background, "", t_pixel_24(0, 0, 0), false, false);
+	m_price_window = new t_text_window(get_font(rect.height()), rect, background, "", t_pixel_24(0, 0, 0));
 	m_price_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_price_window->set_justification(k_justify_center);
 
@@ -103,7 +104,7 @@ t_dialog_resurrect::t_dialog_resurrect(t_window* parent, std::vector<t_hero*>& h
 	for (int i = 0; i < heroes.size(); i++)
 	{
 		m_hero_window->add(heroes[i], false, false);
-		m_hero_window->set_help_text(i, heroes[i]->get_name(false, -1));
+		m_hero_window->set_help_text(i, heroes[i]->get_name(false));
 	}
 	m_hero_window->set_handler(bound_handler(*this, &t_dialog_resurrect::selection_change));
 	m_hero_window->select_all();
@@ -122,12 +123,12 @@ void t_dialog_resurrect::buy_clicked(t_button* button)
 		hero->set_dead(false);
 		hero->set_wounds(0);
 	}
-	close(true);
+	close();
 }
 
 void t_dialog_resurrect::close_clicked(t_button* button)
 {
-	close(true);
+	close();
 }
 
 void t_dialog_resurrect::selection_change(t_creature_select_window* window, t_creature_stack* creature)

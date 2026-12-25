@@ -21,7 +21,8 @@ public:
 	t_score_dialog(t_window* parent, t_adventure_map const& map, int team);
 
 protected:
-	// The font is as high as the rectangle divided by the number of lines, or the number is the size of the font.
+	// The font is as high as the rectangle divided by the number of lines, or the number
+	// is the size of the font.
 	t_text_window* add_text(std::string const& text, std::string const& name, int line_count, bool is_font_size, bool center);
 	void           create_buttons();
 	void           create_icons();

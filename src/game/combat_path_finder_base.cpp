@@ -1,4 +1,5 @@
-// The search for the ways over the battlefield, for a creature and for the placement of the obstacles.
+// The search for the ways over the battlefield, for a creature and for the
+// placement of the obstacles.
 #include "precompiled.h"
 #include "combat_path_finder_base.h"
 
@@ -215,6 +216,7 @@ bool t_combat_path_finder_base::get_path(t_map_point_2d point, t_combat_path& pa
 	{
 		path.push_back(t_combat_path_point(point, data));
 		point = data.last_point;
+		assert(data.cost > m_map.get(point).cost);
 		data = m_map.get(point);
 	}
 	return path.size() > 0;

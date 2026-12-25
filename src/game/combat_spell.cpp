@@ -218,7 +218,7 @@ void t_combat_spell::play_sound() const
 	t_cached_ptr<t_sound> sound = get_combat_sound(m_spell);
 
 	if (sound != 0)
-		sound->play(get_sound_volume(), false, false);
+		sound->play(get_sound_volume());
 }
 
 VA(0x00612870, 0xef)
@@ -266,7 +266,7 @@ void t_combat_spell::net_send_spell(t_spell spell, t_combat_target_list const& t
 
 		for (target = targets.begin(); target != targets.end(); ++target)
 			target->write(*message);
-		get_network_manager()->send(window->get_remote_opponent_player_id(), message, false, true);
+		get_network_manager()->send(window->get_remote_opponent_player_id(), message);
 	}
 	catch (std::exception& error)
 	{

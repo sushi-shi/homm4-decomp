@@ -22,7 +22,7 @@ int const k_tower_cost = 400;        // to climb onto a tower or down from it
 int const k_attack_only_cost = 500;  // of a step that only an attack can make
 int const k_battlefield_edge = 200;
 
-VA(0x0060C700, 0x7D)
+VA(0x0060c700, 0x7d)
 t_combat_path_finder::t_combat_path_finder(t_combat_creature const& creature, bool ignores_targets)
 	: t_combat_path_finder_base(creature.get_battlefield().get_size())
 {
@@ -35,7 +35,7 @@ t_combat_path_finder::t_combat_path_finder(t_combat_creature const& creature, bo
 		m_is_teleporting = false;
 }
 
-VA(0x0060C810, 0x2C3)
+VA(0x0060c810, 0x2c3)
 void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_point_2d const& step)
 {
 	t_map_point_2d      point;
@@ -90,8 +90,9 @@ void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_poi
 	}
 }
 
-// Evidence: the places of the two asserts and the lengths of their conditions are those of the debug build, the words are ours.
-VA(0x0060CAE0, 0x120)
+// Evidence: the places of the two asserts and the lengths of their conditions are those of the
+// debug build, the words are ours.
+VA(0x0060cae0, 0x120)
 void t_combat_path_finder::tower_initialization()
 {
 	t_map_point_2d position;
@@ -218,7 +219,7 @@ static void mark_path_map(t_combat_path_map& map, t_combat_creature const* creat
 	}
 }
 
-VA(0x0060CC00, 0x6FE)
+VA(0x0060cc00, 0x6fe)
 void t_combat_path_finder::initialize()
 {
 	if (m_is_initialized || m_creature == 0)
@@ -302,9 +303,9 @@ void t_combat_path_finder::initialize()
 		battlefield.mark_gate(false);
 }
 
-// Evidence: with get_direction_offset(direction) in place of the table, as in 2002, the function is exact in the Chinese
-// edition too. The table came later.
-VA(0x0060D610, 0x871)
+// Evidence: with get_direction_offset(direction) in place of the table, as in the debug build, the
+// function is exact in the Chinese edition too. The table came later.
+VA(0x0060d610, 0x871)
 void t_combat_path_finder::generate_paths()
 {
 	if (m_is_initialized)

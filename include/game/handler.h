@@ -1,7 +1,8 @@
 // Handlers: counted function objects that a window or an animation calls when something happens.
 //
-// t_handler_2<int, bool>, for example, is a pointer to something that can be called with an int and a bool. The functions
-// below make one of a member function and its object, of an ordinary function, or of a handler with one argument more or less.
+// t_handler_2<int, bool>, for example, is a pointer to something that can be called with an int and
+// a bool. The functions below make one of a member function and its object, of an ordinary
+// function, or of a handler with one argument more or less.
 #ifndef HANDLER_H
 #define HANDLER_H
 
@@ -71,11 +72,13 @@ class t_handler_base_3 : public t_counted_object, public t_abstract_function_3<v
 {
 };
 
-// The pointer to a handler, and its call. t_handler_1 to t_handler_3 do the same for handlers with arguments.
+// The pointer to a handler, and its call. t_handler_1 to t_handler_3 do the same for
+// handlers with arguments.
 //
-// Evidence: the pointer is a member and not a base. The debug build has get and the conversion in the handlers themselves, needless
-// with a base, and the compiler wrote operator=. For a base the compiler's operator= costs its inliner 42, for a member 39, and 105
-// exact functions allow no more than 40.
+// Evidence: the pointer is a member and not a base. The debug build has get and the
+// conversion in the handlers themselves, needless with a base, and the compiler wrote
+// operator=. For a base the compiler's operator= costs its inliner 42, for a member 39, and
+// 105 exact functions allow no more than 40.
 class t_handler
 {
 public:

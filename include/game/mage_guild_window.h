@@ -1,5 +1,5 @@
-// The window with the spells of a mage guild: an index of two pages, and a page with the details of one spell and the heroes
-// who know it.
+// The window with the spells of a mage guild: an index of two pages, and a page with the details of
+// one spell and the heroes who know it.
 #ifndef MAGE_GUILD_WINDOW_H
 #define MAGE_GUILD_WINDOW_H
 

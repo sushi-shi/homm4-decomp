@@ -5,7 +5,6 @@
 #include <algorithm>
 #include <memory.h>
 
-#include "abstract_creature.h"
 #include "battlefield.h"
 #include "battlefield_cell.h"
 #include "battlefield_size.h"
@@ -254,7 +253,8 @@ void t_terrain_bit_cost_array::compute(t_combat_creature const& creature)
 				bare.cost -= 25;
 				brush.cost -= 25;
 			}
-			// Retail bug: the second case is never reached, so that advanced pathfinding is worth no more than basic.
+			// Retail bug: the second case is never reached, so that advanced pathfinding is
+			// worth no more than basic.
 			if (pathfinding >= k_mastery_basic)
 			{
 				bare.cost -= 25;

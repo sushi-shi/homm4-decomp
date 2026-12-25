@@ -1,10 +1,10 @@
 // The place where a combat happens, with everything that stands on it.
 //
-// Evidence: partial, only what other units ask for. t_creature_stack gets the flag 0x36c as the argument `at_sea`,
-// check_steal_enchantment (0x005b26c0) walks over the list 0xd0, get_attack_time (0x0050e640) runs on 0xe8.
-// The constructor 0x005eb4a0 of t_combat_creature gives the numbers 0x384 to get_magic_resistance.
-// t_battlefield_window reads 0x50 (get_base_height, by its place in the constructor of the debug build), 0x68, 0x350 and
-// 0x524, and walks over the list 0x448.
+// Evidence: partial, only what other units ask for. t_creature_stack gets the flag 0x36c as the
+// argument `at_sea`, check_steal_enchantment (0x005b26c0) walks over the list 0xd0, get_attack_time
+// (0x0050e640) runs on 0xe8. The constructor 0x005eb4a0 of t_combat_creature gives the numbers
+// 0x384 to get_magic_resistance. t_battlefield_window reads 0x50 (get_base_height, by its place in
+// the constructor of the debug build), 0x68, 0x350 and 0x524, and walks over the list 0x448.
 #ifndef BATTLEFIELD_H
 #define BATTLEFIELD_H
 
@@ -13,7 +13,8 @@
 #include <vector>
 
 #include "abstract_combat_object.h"
-// Evidence: t_rational<int> and t_cached_ptr<t_combat_actor_model> are completed in front of and behind the maps of the next one.
+// Evidence: t_rational<int> and t_cached_ptr<t_combat_actor_model> are completed in front of and
+// behind the maps of the next one.
 #include "battlefield_metrics.h"
 #include "ai_combat_data_cache.h"
 #include "animation.h"
@@ -98,8 +99,9 @@ struct t_screen_point;
 
 // The little picture beside a text that rises from a creature.
 //
-// Evidence: only the type has a known name. resolve_damage (0x005ef290) shows 8 with the damage that the armor keeps off,
-// kill_permanently (0x005f3d20) shows 1, resurrect (0x005f38f0) 2 and show_angels (0x005f4d60) 4.
+// Evidence: only the type has a known name. resolve_damage (0x005ef290) shows 8 with the damage
+// that the armor keeps off, kill_permanently (0x005f3d20) shows 1, resurrect (0x005f38f0) 2 and
+// show_angels (0x005f4d60) 4.
 enum t_message_icon
 {
 	k_message_icon_none = -1,
@@ -131,11 +133,12 @@ enum t_ranged_result
 	k_ranged_result_blocked
 };
 
-// 1 lasts from the beginning of a turn until it is known who decides: 2 a person at this computer, 3 the other computer, 4 the
-// computer player.
+// 1 lasts from the beginning of a turn until it is known who decides: 2 a person at this computer,
+// 3 the other computer, 4 the computer player.
 //
-// Evidence: the names of the values are guesses, their use is not: set_acting (0x00567ef0) sets 1 for every creature,
-// choose_action (0x00573ef0) makes 2, 3 or 4 of it, and 5 is set when an action begins.
+// Evidence: the names of the values are guesses, their use is not: set_acting (0x00567ef0)
+// sets 1 for every creature, choose_action (0x00573ef0) makes 2, 3 or 4 of it, and 5 is
+// set when an action begins.
 enum t_combat_state
 {
 	k_combat_state_none,
@@ -302,7 +305,7 @@ public:
 	void                                set_auto_combat(bool is_local, bool enabled);
 	void                                set_buttons();
 	void                                set_combat_window(t_combat_window* window);
-	void                                set_current_action(t_combat_actor& actor, t_combat_actor_action_id action, int frame);
+	void                                set_current_action(t_combat_actor& actor, t_combat_actor_action_id action, int frame = 0);
 	void                                set_current_direction(t_combat_actor& actor, t_direction direction);
 	void                                set_current_direction_and_action(t_combat_actor& actor, t_direction direction,
 	                                                                     t_combat_actor_action_id action, int frame);
@@ -777,7 +780,8 @@ protected:
 	t_stationary_combat_object_list                   m_castle_objects;
 };
 
-// Evidence: place_castle needs both, and the copy of place_object stands in front of this one, so it is defined behind the class.
+// Evidence: place_castle needs both, and the copy of place_object stands in front of this one, so
+// it is defined behind the class.
 inline t_battlefield_cell& t_battlefield::get_cell(t_map_point_2d const& position)
 {
 	return m_map.get(t_level_map_point_2d(position, 0));

@@ -7,6 +7,7 @@
 
 #include "bitmap_group_cache.h"
 #include "bitmap_pool.h"
+#include "elements_of.h"
 #include "installed_expansion.h"
 #include "portrait_size.h"
 #include "string_pair.h"
@@ -434,8 +435,9 @@ bool is_hero_portrait_available(int portrait_id)
 	return g_available_portraits.at(portrait_id);
 }
 
-// Evidence: in initialize_available_portraits the registers behind the comparison show that it is an expanded function and not a direct
-// call. Its name and place are ours: it may be an overload of string_insensitive_compare for two char pointers.
+// Evidence: in initialize_available_portraits the registers behind the comparison show that it is
+// an expanded function and not a direct call. Its name and place are ours: it may be an overload of
+// string_insensitive_compare for two char pointers.
 inline int compare_names(char const* left, char const* right)
 {
 	return _strcmpi(left, right);
@@ -453,7 +455,7 @@ void initialize_available_portraits()
 	g_available_portraits.set();
 	if (get_installed_expansion() < 1)
 	{
-		for (i = 0; i < sizeof(k_gathering_storm_portraits) / sizeof(k_gathering_storm_portraits[0]); i++)
+		for (i = 0; i < ELEMENTS_OF(k_gathering_storm_portraits); i++)
 		{
 			for (j = 0; j < k_hero_portrait_count; j++)
 			{
@@ -467,7 +469,7 @@ void initialize_available_portraits()
 	}
 	if (get_installed_expansion() < 2)
 	{
-		for (i = 0; i < sizeof(k_winds_of_war_portraits) / sizeof(k_winds_of_war_portraits[0]); i++)
+		for (i = 0; i < ELEMENTS_OF(k_winds_of_war_portraits); i++)
 		{
 			for (j = 0; j < k_hero_portrait_count; j++)
 			{

@@ -1,4 +1,5 @@
-// The plan of a creature to act later in the same turn. The computer player only takes it if there is no other.
+// The plan of a creature to act later in the same turn. The computer player only takes
+// it if there is no other.
 #ifndef COMBAT_AI_WAIT_ACTION_H
 #define COMBAT_AI_WAIT_ACTION_H
 

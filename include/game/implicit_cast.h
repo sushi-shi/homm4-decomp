@@ -1,4 +1,5 @@
-// Converts only where the language would convert by itself. The type of the result is given: implicit_cast<int>(x).
+// Converts only where the language would convert by itself. The type of the result is
+// given: implicit_cast<int>(x).
 #ifndef IMPLICIT_CAST_H
 #define IMPLICIT_CAST_H
 

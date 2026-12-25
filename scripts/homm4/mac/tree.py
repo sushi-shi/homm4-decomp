@@ -23,7 +23,7 @@ SAME = {"__nw__FUl": "??2@YAPAXI@Z", "__nwa__FUl": "??2@YAPAXI@Z", "__dl__FPv": 
         "__dynamic_cast": "___RTDynamicCast", "stricmp": "__stricmp", "strnicmp": "__strnicmp", "__fpclassifyd": "__finite"}
 #: A string from a constant is copied into the caller on the Mac and leaves these.
 NOISE = {"strlen", "strcpy", "__nwa__FUl", "__dla__FPv", "__throw", "__end__catch", "__register_global_object", "__unexpected"}
-LIBRARY = re.compile(r"@std@@|^\?\?_|^__?[a-z]")
+RUNTIME = re.compile(r"\?\?_|\?\?[23]@|_\w")
 
 
 class Item(NamedTuple):
@@ -33,16 +33,23 @@ class Item(NamedTuple):
     depth: int
 
 
+def library(name: str) -> bool:
+    """Whether it belongs to the libraries or to what a compiler writes itself. The parameters do not matter: the game takes strings, too."""
+    return name in ours.source().library or RUNTIME.match(name) is not None
+
+
 def expands(name: str, unit: str) -> bool:
     """Whether a compiler can copy this function into another one of the unit."""
     function = ours.source().functions.get(name)
-    return function is not None and (function.kind == "inline" or function.unit == unit) and not LIBRARY.search(name)
+    return function is not None and (function.kind == "inline" or function.unit == unit) and not library(name)
 
 
 @lru_cache(None)
 def items(name: str) -> tuple[Item, ...]:
     """The tree, each function before what it calls."""
     source, found = ours.source(), []
+    if name not in source.functions:            # of a library that has no object here
+        return ()
     unit = source.functions[name].unit
 
     def add(function: ours.Function, above: tuple[str, ...]) -> None:
@@ -58,6 +65,15 @@ def items(name: str) -> tuple[Item, ...]:
 
     add(source.functions[name], (name,))
     return tuple(found)
+
+
+@lru_cache(None)
+def room(name: str) -> float:
+    """What the function can have at most on the Mac: a compiler copies what it calls, but it writes nothing of its own. Every pair that
+    the virtual tables or the order in the file give is within this."""
+    functions = ours.source().functions
+    return 64 + 1.6 * (functions[name].size + sum(functions[item.name].size * (4 if library(item.name) else 1)
+                                                  for item in items(name) if item.name in functions))
 
 
 @cache

@@ -1,8 +1,9 @@
-// A combat that is not shown: the computer uses it for its own combats, and to find out how a combat would end. The creatures
-// stand on a line and have only one coordinate.
+// A combat that is not shown: the computer uses it for its own combats, and to find out how a
+// combat would end. The creatures stand on a line and have only one coordinate.
 //
-// Evidence: the debug map has the names of the classes and functions. The two constructors (0x008462F0, 0x00846850) and the
-// destructor have all members of the combat, the constructor 0x00845410 those of the creature. The names of the members are ours.
+// Evidence: the debug map has the names of the classes and functions. The two constructors
+// (0x008462f0, 0x00846850) and the destructor have all members of the combat, the constructor
+// 0x00845410 those of the creature. The names of the members are ours.
 #ifndef SIMULATED_COMBAT_H
 #define SIMULATED_COMBAT_H
 

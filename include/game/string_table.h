@@ -19,6 +19,7 @@ public:
 	{
 	}
 	t_string_table(t_string_table const& other);
+	t_string_table(t_string_table const& other, std::string const& suffix);
 
 	t_string_table& operator=(t_string_table const& other);
 
@@ -53,7 +54,8 @@ public:
 	static char const extension[];
 };
 
-// Goes through the rows in the order of their first strings and gives the first two strings of each.
+// Goes through the rows in the order of their first strings and gives the first
+// two strings of each.
 class t_string_table_const_iterator
 {
 public:

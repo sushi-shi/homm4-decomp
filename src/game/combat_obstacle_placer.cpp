@@ -88,7 +88,6 @@ t_obstacle_placer_data::t_obstacle_placer_data()
 VA(0x00608A70, 0x28D)
 std::vector<t_combat_header_obstacle_data> const& get_obstacle_data()
 {
-	// Evidence: the numbers of the lines, here and in execute, are those of the original __LINE__.
 	DATA(0x00aaa3b0)
 	static std::vector<t_combat_header_obstacle_data> s_obstacles;
 	DATA(0x00aaa420)
@@ -97,7 +96,8 @@ std::vector<t_combat_header_obstacle_data> const& get_obstacle_data()
 	if (!s_is_read)
 	{
 		DATA(0x00aaa388)
-		static t_profile_marker                s_browse_marker("Browse resource file", format_string("%s(%d)", __FILE__, 113));
+#line 113
+		static t_profile_marker                s_browse_marker("Browse resource file", format_string("%s(%d)", __FILE__, __LINE__));
 		t_profile_timer                        timer(s_browse_marker, true);
 		t_pointer_cache<t_combat_header_table> cache;
 		t_cached_ptr<t_combat_header_table>    table;
@@ -667,7 +667,8 @@ void t_combat_obstacle_placer::execute()
 {
 	t_map_point_2d point;
 	DATA(0x00aa70e0)
-	static t_profile_marker s_place_marker("Place obstacles", format_string("%s(%d)", __FILE__, 760));
+#line 760
+	static t_profile_marker s_place_marker("Place obstacles", format_string("%s(%d)", __FILE__, __LINE__));
 	t_profile_timer         timer(s_place_marker, true);
 
 	clear_start_positions();
@@ -694,8 +695,9 @@ void t_combat_obstacle_placer::execute()
 	t_combat_obstruction_finder finder(m_battlefield, m_is_siege);
 	// Dead in retail (never used): offset and last_offset. The game compares the points only.
 	//
-	// Evidence: the build of 2002 makes three points here and, as we read the distances between its calls, also ends the loop when
-	// the offset from the last point is the same as before. The names of the two are ours.
+	// Evidence: the debug build makes three points here and, as we read the distances between its
+	// calls, also ends the loop when the offset from the last point is the same as before. The
+	// names of the two are ours.
 	t_map_point_2d              offset;
 	t_map_point_2d              last_point(-1, -1);
 	t_map_point_2d              last_offset(-1, -1);

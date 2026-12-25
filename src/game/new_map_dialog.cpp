@@ -20,6 +20,7 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "main_menu.h"
+#include "main_window.h"
 #include "map_header.h"
 #include "new_game_details.h"
 #include "new_map_options_dialog.h"

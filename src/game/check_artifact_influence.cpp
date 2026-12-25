@@ -11,8 +11,8 @@
 #include "can_cast.h"
 #include "combat_creature.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "magic_mirror.h"
+#include "replace_keywords.h"
 #include "spell_properties.h"
 #include "va.h"
 

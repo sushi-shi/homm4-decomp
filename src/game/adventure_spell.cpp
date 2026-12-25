@@ -21,7 +21,7 @@
 #include "hero.h"
 #include "player.h"
 #include "random.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"

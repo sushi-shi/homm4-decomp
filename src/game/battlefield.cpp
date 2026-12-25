@@ -77,7 +77,7 @@
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "mana_leech.h"
 #include "missile_type.h"
 #include "move_missile.h"
@@ -92,6 +92,7 @@
 #include "player.h"
 #include "pointer_cache.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "report_combat_results.h"
 #include "run_combat.h"
 #include "scroll_menu.h"
@@ -111,7 +112,6 @@
 #include "timed_window.h"
 #include "town.h"
 #include "va.h"
-#include "windows_game.h"
 
 inline t_combat_path_finder& t_battlefield::get_current_path_finder() const
 {

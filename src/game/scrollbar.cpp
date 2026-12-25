@@ -7,11 +7,11 @@
 #include "bitmap_group_24.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
+#include "main_window.h"
 #include "mouse_event.h"
 #include "scrollbar_bitmaps.h"
 #include "sound.h"
 #include "sound_configurations.h"
-#include "windows_game.h"
 
 #include "va.h"
 

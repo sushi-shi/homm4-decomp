@@ -56,6 +56,7 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "main_menu.h"
+#include "main_window.h"
 #include "map_rect_2d.h"
 #include "memory_window.h"
 #include "menu_commands.h"
@@ -78,7 +79,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 #include "va.h"
-#include "windows_game.h"
 
 #include <iostream>
 

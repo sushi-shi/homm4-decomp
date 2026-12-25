@@ -12,6 +12,7 @@
 #include "combat_window.h"
 #include "creature_array.h"
 #include "game_application.h"
+#include "main_window.h"
 #include "network_combat.h"
 #include "network_manager.h"
 #include "network_message.h"
@@ -26,7 +27,6 @@
 #include "streambuf_operators.h"
 #include "town.h"
 #include "turn_duration_timer.h"
-#include "windows_game.h"
 
 #include "va.h"
 

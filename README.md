@@ -101,3 +101,8 @@ The tools accept only these versions and check size and SHA-256, which are in
 The project's own source and tools are [CC0 1.0](LICENSE). Files with their
 own notices, such as those in `vendor/`, keep their terms. The original
 programs, the compilers and the game's data are not covered.
+
+## Thanks
+
+Most function names come from the linker map of a debug build of October 2002,
+through [homm4-symbols](https://github.com/sushi-shi/homm4-symbols).

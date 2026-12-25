@@ -100,10 +100,6 @@ public:
 	{
 		return m_handler;
 	}
-	t_handler_base* get() const
-	{
-		return m_handler;
-	}
 
 protected:
 	t_counted_ptr<t_handler_base> m_handler;
@@ -162,10 +158,6 @@ public:
 	{
 		return m_handler;
 	}
-	t_handler_base_2<t_arg_1, t_arg_2>* get() const
-	{
-		return m_handler;
-	}
 
 protected:
 	t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> > m_handler;
@@ -190,10 +182,6 @@ public:
 			(*m_handler)(arg_1, arg_2, arg_3);
 	}
 	operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*() const
-	{
-		return m_handler;
-	}
-	t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>* get() const
 	{
 		return m_handler;
 	}
@@ -334,24 +322,6 @@ inline t_handler function_handler(void (*function)())
 {
 	return new t_function_handler<void (*)()>(function);
 }
-
-template <class t_function, class t_arg_1>
-class t_function_handler_1 : public t_handler_base_1<t_arg_1>
-{
-public:
-	t_function_handler_1(t_function function)
-		: m_function(function)
-	{
-	}
-
-	virtual void operator()(t_arg_1 arg_1)
-	{
-		m_function(arg_1);
-	}
-
-protected:
-	t_function m_function;
-};
 
 template <class t_function, class t_arg_1, class t_arg_2>
 class t_function_handler_2 : public t_handler_base_2<t_arg_1, t_arg_2>

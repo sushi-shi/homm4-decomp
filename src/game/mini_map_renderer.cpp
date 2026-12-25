@@ -32,6 +32,7 @@
 #include "shroud_transition_map.h"
 #include "terrain.h"
 #include "tile_color_map.h"
+#include "tile_color_table.h"
 #include "va.h"
 
 namespace mini_map_renderer_details

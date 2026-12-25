@@ -39,6 +39,7 @@
 #include "shroud_transition_map.h"
 #include "sorted_clip_list.h"
 #include "tile_color_map.h"
+#include "tile_color_table.h"
 #include "tile_size.h"
 #include "transitions.h"
 #include "uncopyable.h"

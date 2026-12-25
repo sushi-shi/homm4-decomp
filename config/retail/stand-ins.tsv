@@ -2,7 +2,7 @@
 # gives them to LINK as an object of the named library (homm4.build.vendor). They are stand-ins: nothing here is reconstructed.
 # `compiler` is what @comp.id says, from the Rich header: product/build, `-` for an object without one.
 library	section	start	end	compiler	what
-mss32	.text	0x4d9860	0x4d9875	48/9044	MSS_auto_cleanup: shuts Miles down at the end of the program
+mss32	.text	0x4d9860	0x4d9880	48/9044	MSS_auto_cleanup: shuts Miles down at the end of the program
 haw32m	.text	0x4d98a0	0x4df7b0	-	SmartHeap 6.01, the allocator
 haw32m	.rdata	0x599600	0x599694	-	exception tables and texts
 haw32m	.data	0x688f44	0x689394	-	-

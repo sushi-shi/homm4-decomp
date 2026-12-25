@@ -13,6 +13,7 @@
 #include "damage_type.h"
 #include "delay_effect.h"
 #include "elements_of.h"
+#include "function_handler.h"
 #include "get_artifact_damage_modifier.h"
 #include "handler.h"
 #include "magic_mirror.h"

@@ -418,6 +418,8 @@ src/game/battlefield.cpp	296	4	new Retail bug: twice (begin_melee_retaliation, b
 # 4: combat_context_coliseum to default_artifacts
 include/game/combat_context_coliseum.h	0	0	the names of the members are ours
 src/game/combat_context_coliseum.cpp	11	2	-
+include/game/combat_creature.h	59	1	the attacker of the poison is const, as in 2002; one error of the original
+src/game/combat_creature.cpp	229	2	seven static functions stand in front of their callers; comments; one include is missing
 include/game/combat_creature_icon.h	0	0	-
 src/game/combat_creature_icon.cpp	4	0	-
 include/game/combat_creature_list.h	0	0	-

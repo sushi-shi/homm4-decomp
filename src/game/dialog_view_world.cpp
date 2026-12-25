@@ -320,6 +320,7 @@ namespace
 		t_map_pane(t_screen_rect const& rect, t_window* parent, t_adventure_map const& adventure_map,
 		           t_screen_point const& viewport_pos, int level, int team, t_handler_1<t_screen_point const&> move_handler);
 
+		t_adventure_map const& get_adventure_map() const;
 		t_screen_rect  get_map_view_rect() const;
 		int            get_view_level() const;
 		t_screen_point get_viewport_pos() const;
@@ -401,6 +402,12 @@ namespace
 		draw_map_to_buffer(t_screen_rect(t_screen_point(0, 0), t_screen_point(rect.width(), rect.height())));
 		create_icons();
 		init(rect);
+	}
+
+	// Dead in retail (never called).
+	t_adventure_map const& t_map_pane::get_adventure_map() const
+	{
+		return m_adventure_map;
 	}
 
 	t_screen_rect t_map_pane::get_map_view_rect() const

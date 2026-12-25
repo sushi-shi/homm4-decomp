@@ -55,6 +55,8 @@ t_adventure_map::set_current_player(int)	bc59fc18c5a6	h4-codecs	exact with both;
 t_adventure_map::set_players(const t_map_header &, const t_player_setup *)	b2e073ad401c	h4-codecs	exact with both; set_can_be_human is Complete's
 t_adventure_map::start_event_record()	a8611c75ce46	h4-codecs	exact with both; the loop over the objects is Complete's
 t_adventure_map::store_carry_out_data()	9f1c1da8bc72	h4-codecs	exact with both, not in 2002: there it is the body of build_carry_out_data; the helper takes the player
+t_adventure_map::t_adventure_map()	dde1e0b17f74	h4-codecs	exact with both; only constructors of members differ from 2002, Complete has others
+t_adventure_map::t_adventure_map(int, int, int, t_difficulty, int, bool, int)	d0f5764ce315	h4-codecs	exact with both; only constructors of members differ from 2002, Complete has others
 t_adventure_map::update_event_buffer()	71dcf7132781	h4-codecs	exact with both; in 2002 it takes a number and has another beginning
 t_adventure_map::update_shroud_transition_maps()	91aa3d7cb442	h4-codecs	exact with both, not in 2002; get_shroud_transition_map_ptr is virtual and would leave a call
 t_adventure_map::use_replay_shroud()	8f33caa6c2b6	h4-codecs	exact with both; get_current_player for the player as in 2002, the test of the two sizes is Complete's

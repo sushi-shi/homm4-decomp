@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 t_play_combat_flight::advance()	e41a7143e533	names1	equal to 2002
-t_play_combat_flight::compute_distances(int)	001c555ea074	names1	h4-mapevents has it open; not edited; 2002 differs by a few bytes in four places, same calls
-t_play_combat_flight::compute_next_waypoint()	f342bb671279	names1	order of 2002 where the ground is in the way; open: other locals at the start, const_iterator in the search of the passed obstacles (2002 has it, here it costs the last expansion of push_back), 9 bytes round get_height
-t_play_combat_flight::get_tallest_object(const t_map_point_2d &) const	6269cb2af384	names1	locals and ifs of 2002; there the cell is tested with is_valid and the height read with three calls more
-t_play_combat_flight::on_idle()	015ffa6df61b	names1	2002 has two calls more behind place_in_tower and two between set_current_frame_num and the end's test; open what they are
-t_play_combat_flight::t_play_combat_flight(t_combat_creature &, const t_map_point_3d &, t_handler_1<t_combat_creature &>)	028097257c1c	names1	statements of 2002; 2 bytes open at the start
+t_play_combat_flight::compute_distances(int)	fb3e299d9b84	names5	equal to 2002
+t_play_combat_flight::compute_next_waypoint()	feaed3a47ac9	names5	2002: 3 points built by default, const_iterators in place, an int 0, waypoint_step before sign_of; 36 of 37 distances then, 12 bytes open in the sums; release 64 to 95
+t_play_combat_flight::get_tallest_object(const t_map_point_2d &) const	e75689046a16	names5	equal to 2002, with two asserts
+t_play_combat_flight::on_idle()	b95710a4c6d4	names5	equal to 2002, but for the bool that Complete added to the constructor of the shadow
+t_play_combat_flight::t_play_combat_flight(t_combat_creature &, const t_map_point_3d &, t_handler_1<t_combat_creature &>)	028097257c1c	names5	equal to 2002, where t_counted_idle_processor took one number
 t_play_combat_flight::~t_play_combat_flight()	b4f911769096	names1	equal to 2002

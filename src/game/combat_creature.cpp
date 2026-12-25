@@ -50,13 +50,6 @@
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug
 // build, the words are ours.
 
-static double get_damage_spell_value(t_battlefield& battlefield, bool defender, t_spell spell, int damage);
-static double get_estimated_enchantment_value(t_battlefield& battlefield, bool defender, t_spell spell);
-static double get_estimated_hand_of_death_value(t_combat_creature const& caster, t_spell spell);
-static int    get_damage_bonus(t_combat_creature const& creature, int damage, bool round_up);
-static int    adjust_projected_damage(t_combat_creature const& attacker, int number, t_attackable_object const& target,
-                                      int previous_damage, int damage);
-
 VA(0x005eae80, 0x1a)
 t_abstract_combat_creature::t_spell_effect::t_spell_effect()
 {
@@ -467,49 +460,6 @@ double get_estimated_healing_value(t_combat_creature const& caster, t_spell spel
 	return result;
 }
 
-VA(0x005ec780, 0x31c)
-double t_combat_creature::get_ai_estimated_value(t_spell spell) const
-{
-	int number = get_number();
-
-	if (number < 1)
-		number = 1;
-	if (is_damage(spell))
-	{
-		int power = get_spell_power(spell, number) * get_ai_spell_value(spell);
-
-		return get_damage_spell_value(m_battlefield, !get_controller(), spell, power);
-	}
-	if (is_summoning(spell))
-	{
-		int             power = get_spell_power(spell, number);
-		t_creature_type type = get_summoned_creature(spell);
-
-		if (type == k_creature_none)
-			return get_damage_spell_value(m_battlefield, !get_controller(), spell, power);
-
-		t_creature_traits const& traits = get_traits(type);
-
-		return (traits.damage_low + traits.damage_high) * 0.5 * traits.offense * power * 3.0;
-	}
-	t_ai_spell_type type = get_ai_spell_type(spell);
-
-	switch (type)
-	{
-	case k_ai_spell_blessing:
-		return get_estimated_enchantment_value(m_battlefield, get_controller(), spell);
-	case k_ai_spell_curse:
-		return get_estimated_enchantment_value(m_battlefield, !get_controller(), spell);
-	case k_ai_spell_hand_of_death:
-		return get_estimated_hand_of_death_value(*this, spell);
-	case k_ai_spell_healing:
-		return get_estimated_healing_value(*this, spell, true);
-	case k_ai_spell_resurrection:
-		return get_estimated_healing_value(*this, spell, false);
-	}
-	return 0.0;
-}
-
 VA(0x005ecaa0, 0x116)
 static double get_damage_spell_value(t_battlefield& battlefield, bool defender, t_spell spell, int damage)
 {
@@ -614,6 +564,49 @@ static double get_estimated_hand_of_death_value(t_combat_creature const& caster,
 			result = value;
 	}
 	return result;
+}
+
+VA(0x005ec780, 0x31c)
+double t_combat_creature::get_ai_estimated_value(t_spell spell) const
+{
+	int number = get_number();
+
+	if (number < 1)
+		number = 1;
+	if (is_damage(spell))
+	{
+		int power = get_spell_power(spell, number) * get_ai_spell_value(spell);
+
+		return get_damage_spell_value(m_battlefield, !get_controller(), spell, power);
+	}
+	if (is_summoning(spell))
+	{
+		int             power = get_spell_power(spell, number);
+		t_creature_type type = get_summoned_creature(spell);
+
+		if (type == k_creature_none)
+			return get_damage_spell_value(m_battlefield, !get_controller(), spell, power);
+
+		t_creature_traits const& traits = get_traits(type);
+
+		return (traits.damage_low + traits.damage_high) * 0.5 * traits.offense * power * 3.0;
+	}
+	t_ai_spell_type type = get_ai_spell_type(spell);
+
+	switch (type)
+	{
+	case k_ai_spell_blessing:
+		return get_estimated_enchantment_value(m_battlefield, get_controller(), spell);
+	case k_ai_spell_curse:
+		return get_estimated_enchantment_value(m_battlefield, !get_controller(), spell);
+	case k_ai_spell_hand_of_death:
+		return get_estimated_hand_of_death_value(*this, spell);
+	case k_ai_spell_healing:
+		return get_estimated_healing_value(*this, spell, true);
+	case k_ai_spell_resurrection:
+		return get_estimated_healing_value(*this, spell, false);
+	}
+	return 0.0;
 }
 
 VA(0x005ece10, 0x13b)
@@ -1262,20 +1255,6 @@ int t_combat_creature::get_adjusted_number(int damage) const
 	return number > 0 ? number : 0;
 }
 
-VA(0x005ee920, 0x6a)
-int t_combat_creature::get_melee_damage(t_attackable_object const& target, int distance) const
-{
-	int low = get_damage_low();
-	int high = get_damage_high();
-	int damage = (low + high) * m_number / 2;
-
-	if (distance < 0)
-		distance = get_combat_movement();
-	damage = adjust_attack_damage(damage, target, false, distance, k_wall_bonus_none);
-	damage = adjust_projected_damage(*this, m_number, target, 0, damage);
-	return damage;
-}
-
 VA(0x005ee990, 0x15a)
 static int adjust_projected_damage(t_combat_creature const& attacker, int number, t_attackable_object const& target, int previous_damage,
                                    int damage)
@@ -1307,6 +1286,20 @@ static int adjust_projected_damage(t_combat_creature const& attacker, int number
 		damage = remaining;
 	if (target.has_ability(k_ability_block))
 		damage = (damage * 7 + 5) / 10;
+	return damage;
+}
+
+VA(0x005ee920, 0x6a)
+int t_combat_creature::get_melee_damage(t_attackable_object const& target, int distance) const
+{
+	int low = get_damage_low();
+	int high = get_damage_high();
+	int damage = (low + high) * m_number / 2;
+
+	if (distance < 0)
+		distance = get_combat_movement();
+	damage = adjust_attack_damage(damage, target, false, distance, k_wall_bonus_none);
+	damage = adjust_projected_damage(*this, m_number, target, 0, damage);
 	return damage;
 }
 
@@ -2958,14 +2951,6 @@ void t_combat_creature::set_alpha(t_battlefield& battlefield, int alpha)
 		label->set_alpha(m_battlefield, alpha);
 }
 
-static void set_shadow(bool enabled, char const* model_name, t_counted_ptr<t_abstract_combat_object>& shadow, t_combat_creature& creature);
-
-VA(0x005f4200, 0x1d)
-void t_combat_creature::set_selection_shadow(bool enabled)
-{
-	set_shadow(enabled, "target_shadow", m_selection_shadow, *this);
-}
-
 VA(0x005f4220, 0x253)
 static void set_shadow(bool enabled, char const* model_name, t_counted_ptr<t_abstract_combat_object>& shadow, t_combat_creature& creature)
 {
@@ -2992,6 +2977,12 @@ static void set_shadow(bool enabled, char const* model_name, t_counted_ptr<t_abs
 	shadow = new t_stationary_combat_object(battlefield, model, false);
 	battlefield.place_object(shadow, creature.get_position());
 	battlefield.invalidate(*shadow);
+}
+
+VA(0x005f4200, 0x1d)
+void t_combat_creature::set_selection_shadow(bool enabled)
+{
+	set_shadow(enabled, "target_shadow", m_selection_shadow, *this);
 }
 
 VA(0x005f4480, 0x1d)
@@ -3402,18 +3393,6 @@ bool t_combat_creature::can_be_attacked() const
 	return m_number > 0;
 }
 
-static t_combat_actor_action_id get_action(t_combat_creature const& attacker, t_combat_creature const& target, t_direction& direction);
-
-VA(0x005f62a0, 0x36)
-void t_combat_creature::preload_flinch(t_combat_creature const& attacker)
-{
-	t_direction              direction;
-	t_combat_actor_action_id action = get_action(attacker, *this, direction);
-
-	if (action != k_combat_actor_action_wait)
-		m_battlefield.preload(*this, action, direction);
-}
-
 // How the target of an attack moves.
 VA(0x005f62e0, 0x19b)
 static t_combat_actor_action_id get_action(t_combat_creature const& attacker, t_combat_creature const& target, t_direction& direction)
@@ -3441,6 +3420,16 @@ static t_combat_actor_action_id get_action(t_combat_creature const& attacker, t_
 		action = k_combat_actor_action_flinch;
 	}
 	return action;
+}
+
+VA(0x005f62a0, 0x36)
+void t_combat_creature::preload_flinch(t_combat_creature const& attacker)
+{
+	t_direction              direction;
+	t_combat_actor_action_id action = get_action(attacker, *this, direction);
+
+	if (action != k_combat_actor_action_wait)
+		m_battlefield.preload(*this, action, direction);
 }
 
 VA(0x005f6480, 0x59)

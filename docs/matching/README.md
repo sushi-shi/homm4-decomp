@@ -790,9 +790,13 @@ copy, and the function moved to its next user. In the original it is a call, so 
   brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
   `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example.
 - **A static function** is compiled once compiled code refers to it. So its code stands behind its first user, wherever it is
-  defined, and its address does not tell where that is. Its strings and real numbers do: they are written while the source is
-  read. Of the 52 static functions that have one of their own, and a caller that has one too, 49 are defined above the caller
-  and 3 below it (`army_dialog_base`, `artifact_properties`, `adv_temple`). So do not turn helpers round to stand below their users.
+  defined, and its address does not tell where that is. **It is defined in front of its first user, without a declaration.** All 434
+  static functions in the map of the debug build (106 units) stand where such a definition puts them, several of one user in the order
+  of the text. Strings and real numbers tell more, since they are written while the source is read: of the 52 static
+  functions that have one of their own, and a caller that has one too, 49 have it in front of the caller's, and the program agrees
+  with the definition in front for the other 3 as well (`army_dialog_base`, `artifact_properties`, `adv_temple`). So write no
+  declaration for a static function, unless two call each other. The one known exception is Complete's own: `can_create_army`
+  in `dialog_full_army` is compiled behind functions that were put between its declaration and its definition.
 - **A destructor that the class does not declare** counts as written in the function that first needs it. A static function
   whose code stands in front of it, behind the same user, is defined above that user: `~t_combat_obstacle_placer` behind
   `draw_moat`.
@@ -880,7 +884,7 @@ All `script_*` units are exact. What decided about their code again and again:
   call lets it be copied in.
 - A callee that stands earlier in the unit and is known not to throw takes exception states away from its callers.
 - Overloads of a virtual function that stand side by side are laid out in reverse order.
-- A static function defined behind its user is compiled behind it.
+- A static function is compiled behind its first user, but [defined in front of it](#what-the-order-of-code-and-data-says).
 - Statics inside of functions lie in `.bss` as [all variables](#what-bss-says) do.
 - The operands of a comparison and the declarations of locals keep the order of the source.
 

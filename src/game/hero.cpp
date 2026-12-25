@@ -1737,138 +1737,7 @@ bool t_hero::read(std::streambuf& stream)
 	return true;
 }
 
-inline bool t_hero::read_portrait_id_from_map(std::streambuf& stream)
-{
-	m_portrait_id = get<short>(stream);
-	if (m_portrait_id < -1 || m_portrait_id >= get_hero_portrait_count())
-		return false;
-	if (m_portrait_id != -1 && !is_hero_portrait_available(m_portrait_id))
-	{
-		ok_dialog(k_map_needs_addition, true);
-		throw t_adventure_map::t_read_failure_no_message();
-	}
-	return true;
-}
-
-inline bool t_hero::read_hero_class_from_map(std::streambuf& stream)
-{
-	set_class(t_hero_class(get<char>(stream)));
-	return get_class() == k_hero_class_none || (get_class() >= 0 && get_class() < k_hero_class_count);
-}
-
-inline bool t_hero::read_gender_from_map(std::streambuf& stream)
-{
-	m_gender = t_gender(get<char>(stream));
-	return m_gender == k_gender_random || m_gender == k_gender_female || m_gender == k_gender_male;
-}
-
-inline bool t_hero::read_level_from_map(std::streambuf& stream, int version)
-{
-	if (version >= 5)
-		m_level = get<char>(stream);
-	else
-		m_level = 1;
-	return true;
-}
-
-inline bool t_hero::read_bonuses_from_map(std::streambuf& stream, int version)
-{
-	if (version >= 5)
-	{
-		int attack;
-		int defense;
-
-		if (version >= 10)
-		{
-			attack = get<unsigned char>(stream);
-			defense = get<unsigned char>(stream);
-		}
-		else
-		{
-			attack = get<unsigned short>(stream);
-			defense = get<unsigned short>(stream);
-		}
-
-		int speed = get<unsigned char>(stream);
-		int spell_points = get<unsigned char>(stream);
-
-		add_bonus(k_stat_attack, attack);
-		add_bonus(k_stat_defense, defense);
-		add_bonus(k_stat_speed, speed);
-		add_bonus(k_stat_maximum_spell_points, spell_points);
-	}
-	return true;
-}
-
-inline bool t_hero::read_name_from_map(std::streambuf& stream, int version)
-{
-	if (!read_string16(stream, m_name))
-		return false;
-	m_was_named_by_map = !m_name.empty();
-	return true;
-}
-
-static inline bool read_skills_from_map(std::streambuf& stream, int version, std::vector<t_skill>& skills)
-{
-	if (version < 3 || !get<bool>(stream))
-		return true;
-	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
-	{
-		t_skill_mastery mastery = t_skill_mastery(get<char>(stream));
-
-		if (mastery == k_mastery_none)
-			continue;
-		if (mastery < 0)
-			return false;
-		if (mastery >= k_skill_mastery_count)
-			return false;
-		skills.push_back(t_skill(skill, mastery));
-	}
-	return true;
-}
-
-inline bool t_hero::read_spellbook_from_map(std::streambuf& stream, int version)
-{
-	if (version < 4)
-	{
-		m_known_spells.reset();
-		return true;
-	}
-	return ::read(stream, m_known_spells);
-}
-
-inline bool t_hero::read_built_in_events_from_map(std::streambuf& stream, int version)
-{
-	assert(version >= 4);
-	return read_hero_built_in_events_from_map(stream, m_built_in_events);
-}
-
-inline bool t_hero::read_timed_events_from_map(std::streambuf& stream, int version)
-{
-	assert(version >= 4);
-	return read_hero_timed_events_from_map(stream, m_timed_events);
-}
-
-inline bool t_hero::read_triggerable_events_from_map(std::streambuf& stream, int version)
-{
-	assert(version >= 4);
-	return read_hero_triggerable_events_from_map(stream, m_triggerable_events);
-}
-
-inline bool t_hero::read_continuous_events_from_map(std::streambuf& stream, int version)
-{
-	assert(version >= 4);
-	return read_hero_continuous_events_from_map(stream, m_continuous_events);
-}
-
-inline bool t_hero::read_ai_importance_from_map(std::streambuf& stream, int version)
-{
-	if (version < 9)
-		m_ai_importance = 0;
-	else
-		m_ai_importance = get<unsigned char>(stream);
-	return true;
-}
+static bool read_skills_from_map(std::streambuf& stream, int version, std::vector<t_skill>& skills);
 
 VA(0x0072f4e0, 0x460)
 bool t_hero::read_from_map(std::streambuf& stream)
@@ -1902,6 +1771,33 @@ bool t_hero::read_from_map(std::streambuf& stream)
 	return true;
 }
 
+static bool read_skills_from_map(std::streambuf& stream, int version, std::vector<t_skill>& skills)
+{
+	if (version < 3 || !get<bool>(stream))
+		return true;
+	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
+	{
+		t_skill_mastery mastery = t_skill_mastery(get<char>(stream));
+
+		if (mastery == k_mastery_none)
+			continue;
+		if (mastery < 0)
+			return false;
+		if (mastery >= k_skill_mastery_count)
+			return false;
+		skills.push_back(t_skill(skill, mastery));
+	}
+	return true;
+}
+
+bool t_hero::read_name_from_map(std::streambuf& stream, int version)
+{
+	if (!read_string16(stream, m_name))
+		return false;
+	m_was_named_by_map = !m_name.empty();
+	return true;
+}
+
 VA(0x0072f940, 0x1e1)
 bool t_hero::read_artifacts_from_map(std::streambuf& stream, int version)
 {
@@ -1914,6 +1810,103 @@ bool t_hero::read_artifacts_from_map(std::streambuf& stream, int version)
 			return false;
 	}
 	return true;
+}
+
+bool t_hero::read_bonuses_from_map(std::streambuf& stream, int version)
+{
+	if (version >= 5)
+	{
+		int attack;
+		int defense;
+
+		if (version >= 10)
+		{
+			attack = get<unsigned char>(stream);
+			defense = get<unsigned char>(stream);
+		}
+		else
+		{
+			attack = get<unsigned short>(stream);
+			defense = get<unsigned short>(stream);
+		}
+
+		int speed = get<unsigned char>(stream);
+		int spell_points = get<unsigned char>(stream);
+
+		add_bonus(k_stat_attack, attack);
+		add_bonus(k_stat_defense, defense);
+		add_bonus(k_stat_speed, speed);
+		add_bonus(k_stat_maximum_spell_points, spell_points);
+	}
+	return true;
+}
+
+bool t_hero::read_built_in_events_from_map(std::streambuf& stream, int version)
+{
+	assert(version >= 4);
+	return read_hero_built_in_events_from_map(stream, m_built_in_events);
+}
+
+bool t_hero::read_continuous_events_from_map(std::streambuf& stream, int version)
+{
+	assert(version >= 4);
+	return read_hero_continuous_events_from_map(stream, m_continuous_events);
+}
+
+bool t_hero::read_gender_from_map(std::streambuf& stream)
+{
+	m_gender = t_gender(get<char>(stream));
+	return m_gender == k_gender_random || m_gender == k_gender_female || m_gender == k_gender_male;
+}
+
+bool t_hero::read_hero_class_from_map(std::streambuf& stream)
+{
+	set_class(t_hero_class(get<char>(stream)));
+	return get_class() == k_hero_class_none || (get_class() >= 0 && get_class() < k_hero_class_count);
+}
+
+bool t_hero::read_level_from_map(std::streambuf& stream, int version)
+{
+	if (version >= 5)
+		m_level = get<char>(stream);
+	else
+		m_level = 1;
+	return true;
+}
+
+bool t_hero::read_portrait_id_from_map(std::streambuf& stream)
+{
+	m_portrait_id = get<short>(stream);
+	if (m_portrait_id < -1 || m_portrait_id >= get_hero_portrait_count())
+		return false;
+	if (m_portrait_id != -1 && !is_hero_portrait_available(m_portrait_id))
+	{
+		ok_dialog(k_map_needs_addition, true);
+		throw t_adventure_map::t_read_failure_no_message();
+	}
+	return true;
+}
+
+bool t_hero::read_spellbook_from_map(std::streambuf& stream, int version)
+{
+	if (version < 4)
+	{
+		m_known_spells.reset();
+		return true;
+	}
+	return ::read(stream, m_known_spells);
+}
+
+bool t_hero::read_timed_events_from_map(std::streambuf& stream, int version)
+{
+	assert(version >= 4);
+	return read_hero_timed_events_from_map(stream, m_timed_events);
+}
+
+bool t_hero::read_triggerable_events_from_map(std::streambuf& stream, int version)
+{
+	assert(version >= 4);
+	return read_hero_triggerable_events_from_map(stream, m_triggerable_events);
 }
 
 // Retail bug: a timed event that cannot be read is taken over as it is; the other events end the reading.
@@ -2027,6 +2020,15 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 	m_timed_events.swap(timed_events);
 	m_triggerable_events.swap(triggerable_events);
 	m_continuous_events.swap(continuous_events);
+	return true;
+}
+
+bool t_hero::read_ai_importance_from_map(std::streambuf& stream, int version)
+{
+	if (version < 9)
+		m_ai_importance = 0;
+	else
+		m_ai_importance = get<unsigned char>(stream);
 	return true;
 }
 

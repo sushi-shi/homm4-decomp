@@ -20,6 +20,7 @@ public:
 
 	// Takes the picture of the whole battlefield.
 	void initialize_backdrop(t_bitmap_layer_24 const& layer);
+	void initialize_passability_map(int size, int tile_height, t_screen_point const& view_size);
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

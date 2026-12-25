@@ -1947,7 +1947,7 @@ rva	kind	unit	name
 0x699e88	data	army_info_window	_k_tile_size
 0x699ed0	data	army_mover	_?profile_marker@?3??end_move@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
 0x699f30	data	army_mover	_?profile_marker@?1??mark_eluded_army@t_army_mover@@IAEXABVt_army@@@Z@4Vt_profile_marker@@A
-0x699f70	data	army_mover	_?profile_marker@?CA@??do_movement@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
+0x699f70	data	army_mover	_?profile_marker@?BO@??do_movement@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
 0x699f98	data	army_mover	_?profile_marker@?1??do_movement@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
 0x699fc8	data	army_mover	_?profile_marker@?BA@??do_hidden_move@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
 0x699ff0	data	army_mover	_?profile_marker@?6??do_hidden_move@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A

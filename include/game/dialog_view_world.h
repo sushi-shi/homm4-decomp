@@ -1,10 +1,13 @@
 // The dialog that shows the whole adventure map in a small size, with icons for its objects.
 //
 // Evidence: the debug map has the names of the classes and their functions.
+// adventure_map_window.h is included here although nothing below names it: the constants of dialog_view_world stand at the numbers
+// of 2002 then, and the sort of the icons by depth (0x00702520) is the original's.
 #ifndef DIALOG_VIEW_WORLD_H
 #define DIALOG_VIEW_WORLD_H
 
 #include "adventure_frame_listener.h"
+#include "adventure_map_window.h"
 #include "bitmap_layer_window.h"
 #include "owned_ptr.h"
 #include "screen_point.h"

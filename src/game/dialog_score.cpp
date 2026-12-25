@@ -336,6 +336,7 @@ void t_score_dialog::initialize()
 	m_bitmaps = k_bitmaps.get();
 	m_difficulty_icons = k_difficulty_icons.get();
 
+	t_screen_point        origin(0, 0); // Dead in retail (never used): the build of 2002 constructs it
 	t_bitmap_layer const* layer = m_bitmaps->find("background");
 	t_screen_rect         rect = layer->get_rect();
 

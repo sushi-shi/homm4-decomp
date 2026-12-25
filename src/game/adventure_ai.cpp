@@ -900,9 +900,9 @@ void t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town> town)
 VA(0x0047cbd0, 0x4b4)
 void t_adventure_ai::calculate_threat()
 {
-	t_adventure_path_finder path_finder(m_map); // Dead in retail (never used)
+	t_adventure_path_finder finder(m_map); // Dead in retail (never used)
 
-	path_finder.set_path_type(k_path_search_14);
+	finder.set_path_type(k_path_search_14);
 
 	std::list<t_counted_ptr<t_army> >::iterator army_iter = m_map.get_armies_begin();
 	std::list<t_counted_ptr<t_army> >::iterator army_end = m_map.get_armies_end();

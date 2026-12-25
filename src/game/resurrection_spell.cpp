@@ -586,11 +586,9 @@ int t_raise_undead::get_undead_number(t_combat_creature const* creature) const
 
 	if (number > bodies)
 		number = bodies;
-
-				t_direction direction = target->get_current_direction();
-
-				creature->set_current_direction(direction);
-				creature->set_alpha(m_battlefield, k_opaque_alpha);
+	hits = (hits + hit_points - 1) / hit_points;
+	if (number > hits)
+		number = hits;
 	return number;
 }
 

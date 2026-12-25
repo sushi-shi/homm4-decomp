@@ -2,7 +2,7 @@
 name	hash	note
 t_dialog_blacksmith::add_to_total_cost(int)	afbb816dddf7	2002 asked for the gold and enabled the button here; Complete does it in check_buy_button_disable
 t_dialog_blacksmith::buy_click(t_button *)	7f0b67d70abe	compiled without the member t_artifact of an item (its type instead, and one local t_artifact filled by get_default_artifact for each item) and with format_string("%i") for the gold: equal to 2002 in size and calls. Two locals start with 0 there, one in front of the artifact and one behind it; which one besides stack is not known; before: 2002 made an artifact of each type in the loops (get_default_artifact, operator=, destructor); the member is an artifact in Complete
-t_dialog_blacksmith::check_buy_button_disable()	479579760108	the variable stack put in; 2002 sets it to 0, here five functions fall with that; the price against the gold is Complete's; before: read beside 2002, nothing lost
+t_dialog_blacksmith::check_buy_button_disable()	479579760108	compiled without the comparison of the price with the gold and without enable(true) at the end, both of Complete, and with stack starting with 0: equal to the debug build in size and calls. The 0 for stack makes five functions fall in Complete, so it stays out
 t_dialog_blacksmith::close_click(t_button *)	f0b5a68f36f6	read beside 2002, nothing lost
 t_dialog_blacksmith::close_dialog()	14a89fdfdb40	read beside 2002, nothing lost
 t_dialog_blacksmith::create_creature_windows()	fe40a1e48030	equal to 2002 but for the frame, a parameter of Complete; assert, get_creatures, layout and window put in; before: another version in 2002

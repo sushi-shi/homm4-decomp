@@ -10,7 +10,7 @@ t_blacksmith_window::check_buy_button_disable()	a5d1838d65ab	equal to 2002 up to
 t_blacksmith_window::close_click(t_button *)	48e0dd101c95	read beside 2002, nothing lost
 t_blacksmith_window::close_dialog()	64c1ce26bf97	read beside 2002, nothing lost
 t_blacksmith_window::create_creature_windows()	8731dbfc1b14	compiled without the frame in the windows of the army and the town, without can_act, and with a handler of the double click in both (creature_double_click, which Complete does not have): equal to 2002 in size and calls
-t_blacksmith_window::create_item_display(t_artifact_type, t_window *, t_blacksmith_item_struct *)	699756fac89c	equal to 2002 but for the artifact in the item (Complete); point, cache_name and window put in; before: read beside 2002, nothing lost
+t_blacksmith_window::create_item_display(t_artifact_type, t_window *, t_blacksmith_item_struct *)	93833e7822c5	compiled with the type instead of the artifact in the item, which is of Complete: the same calls, 15 bytes more in seven places, all of locals and temporaries in the frame; before: equal to 2002 but for the artifact in the item (Complete); point, cache_name and window put in; before: read beside 2002, nothing lost
 t_blacksmith_window::get_selected_creature()	d88d869c998c	read beside 2002, nothing lost
 t_blacksmith_window::hero_select(t_creature_array_window *, int)	6dc9abd0b1ad	read beside 2002, nothing lost
 t_blacksmith_window::item_clicked_down(t_button *, t_blacksmith_item_struct *)	ecdada7b19b3	equal to 2002; before: read beside 2002, nothing lost

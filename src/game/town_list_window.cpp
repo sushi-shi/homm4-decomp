@@ -301,6 +301,8 @@ void t_town_list_window::scroll_list(t_scrollbar* scrollbar, int position)
 	update();
 }
 
+// Retail bug: Page Up and Page Down move only the frame in the list. The town itself is not chosen,
+// for nothing calls the handler, as move_selection_and_select() does.
 VA(0x008a5270, 0xe1)
 bool t_town_list_window::key_down(t_key_event event)
 {

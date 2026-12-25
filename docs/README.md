@@ -19,7 +19,7 @@ Start with [Quickstart](../README.md#quickstart) and
 - [File formats](formats/README.md), [maps](formats/maps.md), [campaigns](formats/campaigns.md), [saved games](formats/saved-games.md)
   and the [messages of the network game](formats/network.md)
 - [The resource oracle](../tools/README.md) in Rust
-- [A map for tests](tooling/test-map.md), made by the oracle
+- [A map for tests](tooling/test-map.md) and [maps that show errors of the game](tooling/error-maps.md), made by the oracle
 
 ## Reconstruction
 
@@ -28,6 +28,7 @@ Start with [Quickstart](../README.md#quickstart) and
 ## What the code shows about the game
 
 - [Errors that one can meet](research/bugs.md), for players: what one sees, when, and how to try it
+- [Quick combat, and what it leaves out](research/quick-combat.md), rule by rule beside a combat by hand
 - [What the texts promise and what the game does](research/texts-and-effects.md): skills, artifacts, spells, creatures, buildings, places
 - [Cut features, hidden things and cheats](research/dead-code.md)
 - [What the archives still remember](research/old-members.md): older texts, sounds and pictures between the present ones

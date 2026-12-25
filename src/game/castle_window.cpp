@@ -327,7 +327,7 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 		m_creature_windows[index].m_ability_icons[i] = new t_skill_icon(rect, this);
 	}
 	layer = m_bitmaps->find("abilities_frame");
-	new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this, true);
 	update_creature_quantity(window, type, quantity);
 	update_creature_stats(window, type, building);
 }
@@ -350,6 +350,7 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 	t_owned_ptr<t_creature>  creature(new t_creature(type, 1));
 	t_creature_traits const& traits = get_traits(type);
 	int                      i;
+	float                    value;
 
 	window.m_creature_type = type;
 
@@ -357,14 +358,18 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 	int damage_high = creature->get_damage_high();
 
 	window.m_damage_text->set_text(format_string("%i-%i", damage_low, damage_high));
-	text = format_string("%i", int(creature->get_offense(false) * 10.0f + 0.5f));
+	value = creature->get_offense(false);
+	text = format_string("%i", int(value * 10.0f + 0.5f));
 	window.m_melee_attack_text->set_text(text);
-	text = format_string("%i", int(creature->get_defense_basic(false) * 10.0f + 0.5f));
+	value = creature->get_defense_basic(false);
+	text = format_string("%i", int(value * 10.0f + 0.5f));
 	window.m_melee_defense_text->set_text(text);
 	window.m_hit_points_text->set_text(format_string("%i", creature->get_hit_points()));
-	text = format_string("%i", int(creature->get_offense(true) * 10.0f + 0.5f));
+	value = creature->get_offense(true);
+	text = format_string("%i", int(value * 10.0f + 0.5f));
 	window.m_ranged_attack_text->set_text(text);
-	text = format_string("%i", int(creature->get_defense_basic(true) * 10.0f + 0.5f));
+	value = creature->get_defense_basic(true);
+	text = format_string("%i", int(value * 10.0f + 0.5f));
 	window.m_ranged_defense_text->set_text(text);
 	if (creature->has_ability(k_ability_unlimited_shots))
 		window.m_shots_text->set_text(k_text_infinity_abbreviation);

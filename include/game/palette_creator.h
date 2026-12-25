@@ -2,10 +2,10 @@
 //
 // Dead in retail (never used): a tool of the artists used it.
 //
-// Evidence: the names of the functions and the types of all parameters are those of the debug build.
-// create(), get_index() and set_reserved_colors() are not in the source: their sizes and calls do
-// not settle a body. The class has more members, which only these three use: a palette, the cubes and
-// a tree of t_color_tree.
+// Evidence: the names of the functions and the types of all parameters are those of the debug
+// build. create(), get_index() and set_reserved_colors() are not in the source: their sizes and
+// calls do not settle a body. The class has more members, which only these three use: a palette,
+// the cubes and a tree of t_color_tree.
 #ifndef PALETTE_CREATOR_H
 #define PALETTE_CREATOR_H
 

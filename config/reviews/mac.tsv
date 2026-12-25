@@ -51,6 +51,7 @@ function	helper	state	note
 ?read@t_combat_actor@@MAE_NAAVt_combat_reader@@@Z	?get@@YACAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	taken	the Mac program's type, Complete gives the same code for char; the debug map has no char before combat_header_table
 ?write@t_combat_actor@@MBE_NAAVt_combat_writer@@@Z	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABC@Z	taken	the Mac program's type, Complete gives the same code for char; the debug map has no char before combat_header_table
 ?read@t_combat_creature@@UAE_NAAVt_combat_reader@@@Z	?get@@YAKAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	taken	the Mac program's type, Complete gives the same code for long
+?write@t_combat_creature@@UBE_NAAVt_combat_writer@@@Z	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABC@Z	taken	the Mac program's type, Complete gives the same code for unsigned char
 ?write@t_combat_creature@@UBE_NAAVt_combat_writer@@@Z	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABK@Z	taken	the Mac program's type, Complete gives the same code for long
 ?net_send_spell@t_combat_spell@@QAEXW4t_spell@@ABV?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@@Z	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABG@Z	taken	the Mac program's type, Complete gives the same code for short
 ?net_send_spell@t_combat_spell@@QAEXW4t_spell@@ABV?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@@Z	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABC@Z	taken	the Mac program's type, Complete gives the same code for char
@@ -104,3 +105,4 @@ function	helper	state	note
 ?kill_arrived_caravans@t_town@@IAEXPAVt_army@@@Z	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABG@Z	taken	the Mac program's type, Complete gives the same code for short
 ?read@t_combat_target@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAVt_battlefield@@@Z	?get@@YAKAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	taken	the Mac program's type, Complete gives the same code for int
 ?write@t_combat_target@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABK@Z	taken	the Mac program's type, Complete gives the same code for int
+?read_player_data_body_from_map@t_adventure_map@@IAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_map_header@@@Z	?get@@YAEAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	taken	the Mac program's type, Complete gives the same code for bool

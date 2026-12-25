@@ -370,6 +370,19 @@ bool t_abstract_adventure_tile::is_land() const
 	return is_land_transition_code(sum_land_transitions(*this));
 }
 
+// Dead in retail (never called).
+//
+// Evidence: in 2002 a function of t_adventure_map beside is_land, equal to it in size and calls; is_river_transition_code has no
+// other caller there. That it moved here with is_land, and that dry land gives false, are our readings.
+bool t_abstract_adventure_tile::is_river() const
+{
+	t_terrain_type terrain = get_terrain();
+
+	if (terrain != k_terrain_water && terrain != k_terrain_river)
+		return false;
+	return is_river_transition_code(sum_land_transitions(*this));
+}
+
 VA(0x004053f0, 0x9b)
 void t_adventure_map_view_cell::shadow_erase(int object_id)
 {

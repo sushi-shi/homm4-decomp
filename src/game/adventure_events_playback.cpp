@@ -155,5 +155,5 @@ int t_adventure_event_playback::get_player_number() const
 {
 	if (m_event == m_map->get_events_list().end())
 		return m_map->get_current_player_number();
-	return m_event->get()->get_player_number();
+	return m_event->get()->get_team_turn_on();
 }

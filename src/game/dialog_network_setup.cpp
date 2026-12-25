@@ -233,12 +233,13 @@ void t_network_setup::initialize(t_window* parent)
 	m_game_type_icon = 0;
 	m_guards_button = 0;
 
-	t_screen_rect        rect;
-	t_screen_rect const* limits = &parent->get_client_rect();
+	t_screen_rect rect;
+	t_screen_rect parent_rect;
 
+	parent_rect = parent->get_client_rect();
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
-	rect += t_screen_point((limits->width() - rect.width()) / 2, (limits->height() - rect.height()) / 2);
+	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
 	rect.right += 5;
 	rect.bottom += 5;
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);

@@ -742,6 +742,7 @@ namespace
 	                              t_abstract_bitmap<unsigned short> const& source, t_screen_point source_point,
 	                              t_abstract_bitmap<unsigned char> const& mask, t_screen_point mask_point, t_screen_point size)
 	{
+		assert(&source != &dest); // the build of 2002 has an assertion here; its condition is ours, after bit_blt()
 		clip_to_dest(t_screen_point(dest.get_width(), dest.get_height()), dest_point, source_point, size);
 
 		int source_width = source.get_width();
@@ -1798,6 +1799,8 @@ t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_clie
 		t_counted_ptr<t_internal_map_data> new_data(new t_internal_map_data(adventure_map));
 
 		m_internal_map = m_internal_map_list->insert(std::make_pair(&adventure_map, new_data)).first;
+		// Evidence: the build of 2002 has this assert and the one in the destructor, by the number of their calls and the distances.
+		assert(m_internal_map_list->find(&adventure_map) == m_internal_map);
 		try
 		{
 			m_internal_map->second->add_map_renderer(&m_map_renderer, m_tile_color_map);
@@ -1816,7 +1819,10 @@ t_map_renderer::t_impl::~t_impl()
 	int renderer_count = m_internal_map->second->remove_map_renderer(&m_map_renderer);
 
 	if (renderer_count <= 0)
+	{
+		assert(m_internal_map_list->find(m_internal_map->first) == m_internal_map);
 		m_internal_map_list->erase(m_internal_map);
+	}
 }
 
 bool t_map_renderer::t_impl::add_animating_object_id(int object_id)
@@ -2735,6 +2741,7 @@ void t_map_renderer::t_impl::draw_edges_and_adjust_rect(t_screen_rect& rect)
 VA(0x0077fb20, 0x138)
 void t_map_renderer::t_impl::draw_map(t_screen_rect const& original_rect)
 {
+	assert(m_back_buffer.get() != 0); // the build of 2002 has an assertion of a member's pointer here; which one is ours
 	if (original_rect.width() <= 0 || original_rect.height() <= 0)
 		return;
 
@@ -3495,6 +3502,7 @@ VA(0x00782bb0, 0x132)
 void t_map_renderer::t_impl::on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points,
                                                    t_vector_set<t_map_point_2d> const& shroud_points)
 {
+	assert(team >= 0); // the build of 2002 has an assertion here; its condition is ours
 	if (team != m_team_view || level != m_view_level)
 		return;
 

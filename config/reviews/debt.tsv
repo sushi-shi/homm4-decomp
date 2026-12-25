@@ -113,59 +113,8 @@ declared in a source	src/game/adv_medicine_wagon.cpp	k_text_and	keyword_replacer
 declared in a source	src/game/*	g_sample_cursor	Its owner heroes4, the start of the program, has no header, and two units use it.
 true or false as number	include/game/image_sequence.h	*(g_disable_* == true*	The game compares with 1 there, and with the plain condition the code of simple_adv_object_image and stationary_combat_object would be another.
 device for the inliner	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show it in is_valid_drag_drop: one more call of 11 bytes before that of get_data, and one more local in the frame.
-device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	int*gold = m_player->get_funds()[[]k_gold];	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	int*total_cost = 0;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 bare number:file version	*	*	What a version of a file brought stands in the code behind the comparison; a name could only repeat the number.
 bare number:geometry	*	*	A place or a size on the screen or on the map: the name beside the number says what it measures. The sizes of a whole screen have a detail of their own and are counted.
-bare number:font size	*	*get_font(*	The name of the function says what the number is. Equal sizes had no common name: the Chinese edition changed single ones, 16 to 18 in dialog_booty, mage_guild_window and new_map_dialog, 16 to 14 in dialog_marketplace. A size that stands in a file for three places of one kind has a name there.
-bare number:color	*	*t_pixel_24*(*	The three numbers are the color, and what it is for stands beside them, most often set_drop_shadow. The code makes it at each place, so there was no object with a name: with one the constructor of dialog_password falls to 93.05.
-bare number:screen size	*	*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
-bare number:in code	*	*resolution*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
-bare number:in code	*	*->dwWidth == *	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
-bare number:bit field	*	* : [0-9]*;*	The width of the field in bits; its name stands in front.
-bare number:in code	include/game/*	*const k_*[[]][[]*	The size of a row of the table, which its source gives as well.
-bare number:in code	src/game/default_artifacts.cpp	*	What one artifact gives; the function around it says which one.
-bare number:in code	src/game/bitmap_layer.cpp	*	Bits and parts of a pixel; 256 leaves a color as it is.
-bare number:in code	src/game/hue_pixel.cpp	*	Parts of a color: 256 leaves it as it is, 255 is the most of a channel.
-bare number:in code	src/game/scale_bitmap.cpp	*	Bits and parts of a pixel.
-bare number:in code	src/game/convert_16_bit.cpp	*	Bits of a color.
-bare number:in code	src/game/pixel_format.cpp	*	Bits of a color, for Direct Draw.
-bare number:in code	src/game/angle.cpp	*	Degrees.
-bare number:in code	src/game/creature_traits.cpp	*	Where the next word for the size of an army begins.
-bare number:in code	src/game/abbreviate_number.cpp	*	Digits of a decimal number.
-bare number:in code	*	*(*row)*[0-9]*	The column of a table of texts; what takes it stands in front.
-bare number:in code	*	*[*/%] 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
-bare number:in code	*	*(100, *	Percent: 100 is the whole, and a name could only repeat it.
-bare number:in code	*	*100 [-+] *	Percent: 100 is the whole, and a name could only repeat it.
-bare number:in code	*	*bonus*+ 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
-bare number:in code	*	*percentage + 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
-bare number:in code	*	*power + 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
-bare number:in code	*	*1000 / *	Milliseconds in a second; with a speed in percent it is 100000.
-bare number:in code	*	*00000 / *	Milliseconds in a second; with a speed in percent it is 100000.
-bare number:in code	*	*/ 1000 % *	Milliseconds in a second; with a speed in percent it is 100000.
-bare number:in code	*	*day*[/%] 7*	A week has seven days.
-bare number:in code	*	*day*[/%] 28*	A month has four weeks of seven days.
-bare number:in code	*	*<< [0-9]*	The distance of a shift in bits.
-bare number:in code	*	*<<= [0-9]*	The distance of a shift in bits.
-bare number:in code	*	*>> [0-9]*	The distance of a shift in bits.
-bare number:in code	*	*>>= [0-9]*	The distance of a shift in bits.
-bare number:in code	*	*[!&|][&|] 0x*	A mask: the number shows the bits.
-bare number:in code	*	*[&|]= 0x*	A mask: the number shows the bits.
-bare number:in code	*	*[!&|][&|] [0-9]*	A mask: the number shows the bits.
-bare number:in code	*	*[&|]= [0-9]*	A mask: the number shows the bits.
-bare number:in code	*	*idle_processor([0-9]*	How often on_idle is called: the number of suspensions and the delay in milliseconds.
-bare number:in code	*	*_window(*, 100, *	The delay between two pictures of an animation, in milliseconds.
-bare number:in code	*	*[[][3-9][]]*	The place in a list whose places have no names.
-bare number:in code	*	*random(*	The limits of a roll, and the seed that tells it from the others.
-bare number:in code	*	*m_random)(*	The limits of a roll, and the seed that tells it from the others.
-bare number:in code	*	*cmp(*	The length of the text beside it.
-bare number:in code	*	*wrapper(*1000)*	The movement of creatures that stand in no army. Only a caravan has another.
-bare number:in code	*	put<unsigned short>(stream, [0-9]*);	The version of the file that is written.
-bare number:in code	*	case [0-9]*:*	The switch says what is compared.
-bare number:in code	*	return *[0-9]*;*	The name of the function says what the number is.
 true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*	Two functions of the debug build of 2002 have their size only with it, and the third stands beside them.
 true or false as number	src/game/town_window.cpp	*check_garrison_space(m_town, type) == false*	Complete's code needs this form; 2002 cannot tell the two apart.
 said to be unused	*	*[Tt]he * is not used*	A parameter that the function does not read, or an enumerator.
@@ -252,13 +201,65 @@ bare number:loop bound	src/game/fireball.cpp	for (int i = 0; i < 4; i++)	To the 
 bare number:loop bound	src/game/hero_class_properties.cpp	costs?i? = 2000;	A price in gold; the others stand below it.
 bare number:loop bound	src/game/new_map_dialog.cpp	for (int column = 0; column < 7; column++)	A line for each column: the name and the six that can be hidden.
 enum kept as int	src/game/network_combat.cpp	int * = *->get_*	With the enums as types the function is not exact: 95.41.
-enum kept as int	src/game/adventure_events_set_owner.cpp	m_kind = *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
-enum kept as int	src/game/adventure_events_spells_effect.cpp	m_effect = *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
 bare block	src/game/hero.cpp	{	derandomize destroys the list of unused heroes there, before initialize: 2002 has the call at the same place and no helper.
 bare block	src/game/army.cpp	{	set_owner takes the floating object back there, before on_owner_changed: 2002 has the call at the same place and no helper.
 bare block	src/game/abstract_adventure_map.cpp	{	init destroys each of its two row maps before it goes on: 2002 has the calls in the same order and no helper.
 bare block	src/game/town_window.cpp	{	The first dialog of the caravans is destroyed before the dialog that the player chose opens.
 bare block	src/game/campaign_file_header.cpp	{	The filter writes its rest into the buffer when it is destroyed, and that has to come before copy_buffer.
+bare block	src/game/adventure_map.cpp	{	The filters write their rest, and the list of waiting objects ends, before the next statement: 2002 has the destructors at the same places and no helper.
+device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	int*gold = m_player->get_funds()[[]k_gold];	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	int*total_cost = 0;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+bare number:font size	*	*get_font(*	The name of the function says what the number is. Equal sizes had no common name: the Chinese edition changed single ones, 16 to 18 in dialog_booty, mage_guild_window and new_map_dialog, 16 to 14 in dialog_marketplace. A size that stands in a file for three places of one kind has a name there.
+bare number:color	*	*t_pixel_24*(*	The three numbers are the color, and what it is for stands beside them, most often set_drop_shadow. The code makes it at each place, so there was no object with a name: with one the constructor of dialog_password falls to 93.05.
+bare number:screen size	*	*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
+bare number:in code	*	*resolution*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
+bare number:in code	*	*->dwWidth == *	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
+bare number:bit field	*	* : [0-9]*;*	The width of the field in bits; its name stands in front.
+bare number:in code	include/game/*	*const k_*[[]][[]*	The size of a row of the table, which its source gives as well.
+bare number:in code	src/game/default_artifacts.cpp	*	What one artifact gives; the function around it says which one.
+bare number:in code	src/game/bitmap_layer.cpp	*	Bits and parts of a pixel; 256 leaves a color as it is.
+bare number:in code	src/game/hue_pixel.cpp	*	Parts of a color: 256 leaves it as it is, 255 is the most of a channel.
+bare number:in code	src/game/scale_bitmap.cpp	*	Bits and parts of a pixel.
+bare number:in code	src/game/convert_16_bit.cpp	*	Bits of a color.
+bare number:in code	src/game/pixel_format.cpp	*	Bits of a color, for Direct Draw.
+bare number:in code	src/game/angle.cpp	*	Degrees.
+bare number:in code	src/game/creature_traits.cpp	*	Where the next word for the size of an army begins.
+bare number:in code	src/game/abbreviate_number.cpp	*	Digits of a decimal number.
+bare number:in code	*	*(*row)*[0-9]*	The column of a table of texts; what takes it stands in front.
+bare number:in code	*	*[*/%] 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*(100, *	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*100 [-+] *	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*bonus*+ 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*percentage + 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*power + 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*1000 / *	Milliseconds in a second; with a speed in percent it is 100000.
+bare number:in code	*	*00000 / *	Milliseconds in a second; with a speed in percent it is 100000.
+bare number:in code	*	*/ 1000 % *	Milliseconds in a second; with a speed in percent it is 100000.
+bare number:in code	*	*day*[/%] 7*	A week has seven days.
+bare number:in code	*	*day*[/%] 28*	A month has four weeks of seven days.
+bare number:in code	*	*<< [0-9]*	The distance of a shift in bits.
+bare number:in code	*	*<<= [0-9]*	The distance of a shift in bits.
+bare number:in code	*	*>> [0-9]*	The distance of a shift in bits.
+bare number:in code	*	*>>= [0-9]*	The distance of a shift in bits.
+bare number:in code	*	*[!&|][&|] 0x*	A mask: the number shows the bits.
+bare number:in code	*	*[&|]= 0x*	A mask: the number shows the bits.
+bare number:in code	*	*[!&|][&|] [0-9]*	A mask: the number shows the bits.
+bare number:in code	*	*[&|]= [0-9]*	A mask: the number shows the bits.
+bare number:in code	*	*idle_processor([0-9]*	How often on_idle is called: the number of suspensions and the delay in milliseconds.
+bare number:in code	*	*_window(*, 100, *	The delay between two pictures of an animation, in milliseconds.
+bare number:in code	*	*[[][3-9][]]*	The place in a list whose places have no names.
+bare number:in code	*	*random(*	The limits of a roll, and the seed that tells it from the others.
+bare number:in code	*	*m_random)(*	The limits of a roll, and the seed that tells it from the others.
+bare number:in code	*	*cmp(*	The length of the text beside it.
+bare number:in code	*	*wrapper(*1000)*	The movement of creatures that stand in no army. Only a caravan has another.
+bare number:in code	*	put<unsigned short>(stream, [0-9]*);	The version of the file that is written.
+bare number:in code	*	case [0-9]*:*	The switch says what is compared.
+bare number:in code	*	return *[0-9]*;*	The name of the function says what the number is.
+enum kept as int	src/game/adventure_events_set_owner.cpp	m_kind = *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
+enum kept as int	src/game/adventure_events_spells_effect.cpp	m_effect = *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
 bare block	src/game/adventure_ai.cpp	{	PROFILE_BLOCK measures until the end of the block, and that is the whole move.
 bare block	src/game/adventure_map.cpp	{	The filters write their rest when they are destroyed, and that has to come before compact and reset_for_read; the list of waiting objects is destroyed before the objects are placed.
 bare block	src/game/new_map_dialog.cpp	{	t_directory_changer goes back to the old folder there.

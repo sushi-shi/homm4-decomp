@@ -145,7 +145,7 @@ t_boolean_type_map const& get_boolean_type_map()
 	return s_boolean_type_map;
 }
 
-} // namespace
+}
 
 VA(0x00828da0, 0x2e)
 std::string const& get_keyword(t_script_numeric_expression_type type)

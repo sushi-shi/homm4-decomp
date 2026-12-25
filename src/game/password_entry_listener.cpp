@@ -10,18 +10,6 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-inline void t_password_entry_listener::close_dialog()
-{
-	if (m_dialog != 0 && m_dialog->is_open())
-		m_dialog->close(true);
-}
-
-inline void t_password_entry_listener::cancel()
-{
-	m_is_cancelled = true;
-	close_dialog();
-}
-
 inline bool t_password_entry_listener::is_finished()
 {
 	if (m_is_cancelled)
@@ -87,22 +75,23 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 {
 	try
 	{
-		std::string password;
+		std::string           password;
+		t_player_color        color;
+		t_entry_map::iterator entry;
 
 		switch (message->get_type())
 		{
 		case k_message_player_left:
 		{
-			unsigned long         player_id = get<unsigned long>(*message);
-			t_entry_map::iterator entry;
+			unsigned long player_id = get<unsigned long>(*message);
 
 			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
 			{
 				if (entry->second.player->get_network_id() == player_id)
 				{
 					m_entries.erase(entry);
-					if (is_finished())
-						close_dialog();
+					if (is_finished() && m_dialog != 0 && m_dialog->is_open())
+						m_dialog->close(true);
 					break;
 				}
 			}
@@ -110,29 +99,30 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 		}
 		case k_message_password_chosen:
 		{
-			t_player_color        color = t_player_color(get<unsigned char>(*message));
-			t_entry_map::iterator entry;
-
+			color = t_player_color(get<unsigned char>(*message));
 			entry = m_entries.find(color);
 			if (entry == m_entries.end())
 				return false;
 			if (get<bool>(*message))
 			{
-				*message >> password;
+				if (!read_string16(*message, password))
+					throw t_streambuf_read_failure();
 				entry->second.player->set_password(password);
 			}
 			else
 				entry->second.player->clear_password();
 			entry->second.is_done = true;
-			if (is_finished())
-				close_dialog();
+			if (is_finished() && m_dialog != 0 && m_dialog->is_open())
+				m_dialog->close(true);
 			return true;
 		}
 		}
 	}
 	catch (...)
 	{
-		cancel();
+		m_is_cancelled = true;
+		if (m_dialog != 0 && m_dialog->is_open())
+			m_dialog->close(true);
 	}
 	return false;
 }

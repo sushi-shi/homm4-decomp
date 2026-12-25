@@ -2,7 +2,7 @@
 #ifndef SCRIPT_ADJUST_LUCK_OR_MORALE_H
 #define SCRIPT_ADJUST_LUCK_OR_MORALE_H
 
-#include "script_stack_adjustment.h"
+#include "script_stack_adjustment_action.h"
 #include "stat_type.h"
 
 class t_script_adjust_attribute : public t_script_stack_adjustment_action<unsigned char>

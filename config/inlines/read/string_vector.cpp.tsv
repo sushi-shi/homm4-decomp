@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+read(std::streambuf &, std::string &)	0edef957336e	h4-combatwin	read beside 2002, no difference
+read(std::streambuf &, t_string_vector &)	1526bbb55703	h4-combatwin	read beside 2002, no difference
+write(std::streambuf &, const std::string &)	56b50c56a83c	h4-combatwin	read beside 2002, no difference
+write(std::streambuf &, const t_string_vector &)	bc7e2adfd568	h4-combatwin	read beside 2002, no difference

@@ -28,6 +28,7 @@
 #include "mouse_window.h"
 #include "network_message_processor.h"
 #include "owned_ptr.h"
+#include "player_color.h"
 #include "player_scroll_window.h"
 #include "scrollbar.h"
 #include "shared_ptr.h"
@@ -89,6 +90,7 @@ public:
 	bool                    cast_adventure_spell(t_creature_array& army, int caster, t_spellbook_window_data const& data,
 	                                             t_town* town);
 	void                    call_listeners(void (t_adventure_frame_listener::*function)());
+	void                    add_to_non_permanent_windows_list(t_counted_ptr<t_window> window);
 	void                    center_view_on_selected_creature();
 	void                    check_for_event_triggers();
 	bool                    close_modal_dialog(); // true if there is none
@@ -108,6 +110,7 @@ public:
 	int                     get_displayed_player_number() const;
 	t_adventure_map*        get_map() const;
 	t_adventure_map_window* get_map_window() const;
+	t_mini_map_window*      get_mini_map_window();
 	t_adventure_path_finder* get_path_finder() const
 	{
 		return m_path_finder.get();
@@ -149,6 +152,8 @@ public:
 	void                    process_queued_messages();
 	void                    process_queued_messages(unsigned long player_id);
 	void                    puzzle_window();
+	void                    puzzle_window_click(t_button* button);
+	void                    quest_log_click(t_button* button);
 	void                    quest_log_window();
 	void                    refresh_path();
 	void                    remove_listener(t_adventure_frame_listener* listener);
@@ -273,7 +278,7 @@ private:
 	typedef std::list<t_counted_ptr<t_bitmap_layer_cache_window> >                        t_layer_window_list;
 
 	t_counted_ptr<t_adventure_map>            m_map;            // the one that is shown
-	t_counted_ptr<t_counted_object>           m_unknown_e8;     // never set
+	t_counted_ptr<t_counted_object>           m_unknown_e8;     // Dead in retail (never read): nothing sets or names it
 	t_counted_ptr<t_adventure_map>            m_normal_map;     // the state of the game while m_map is the one of the replay
 	t_counted_ptr<t_adventure_map>            m_replay_map;     // the state before the turns that are shown again
 	t_counted_ptr<t_adventure_map_window>     m_map_window;
@@ -284,7 +289,7 @@ private:
 	t_counted_ptr<t_chat_processor>           m_chat_processor;
 	t_counted_ptr<t_chat_window>              m_chat_window;
 	t_creature_detail_display                 m_creature_details;
-	int                                       m_unknown_168;    // never used
+	int                                       m_unknown_168; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_day_scroll_window>        m_day_window;
 	int                                       m_border_distance;
 	bool                                      m_shroud_turned_on; // by this object, for a network game
@@ -299,14 +304,14 @@ private:
 	bool                                      m_is_replaying;
 	t_cached_ptr<t_bitmap_group>              m_bitmaps;        // of the frame, for the resolution
 	t_window_list                             m_non_permanent_windows; // made again for each resolution
-	int                                       m_key_scroll_direction;
-	std::bitset<6>                            m_is_out_of_game; // eliminated, retired or gone: no second report of a lost connection
+	t_direction                               m_key_scroll_direction;
+	std::bitset<k_max_players>                m_is_out_of_game; // eliminated, retired or gone: no second report of a lost connection
 	t_listener_list                           m_listeners;
 	t_counted_ptr<t_button>                   m_marketplace_button;
 	t_material_display                        m_materials;
 	t_material_display                        m_gold;           // with 800 points
 	t_counted_ptr<t_mini_map_window>          m_mini_map;
-	int                                       m_scroll_direction;
+	t_direction                               m_scroll_direction;
 	t_counted_ptr<t_button>                   m_move_army_button;
 	t_counted_ptr<t_mouse_window>             m_sample_cursor;
 	t_counted_ptr<t_button>                   m_overview_button;
@@ -336,7 +341,7 @@ private:
 	int                                       m_team_view;
 	t_town_list_window*                       m_town_list;
 	t_counted_ptr<t_scrollbar>                m_town_scrollbar;
-	char                                      m_unknown_31c[8];
+	char                                      m_unknown_31c[8]; // Dead in retail (never used): beside the timer that took the place of the clock of 2002
 	t_counted_ptr<t_turn_duration_timer>      m_turn_duration_timer;
 	t_counted_ptr<t_button>                   m_underground_button;
 	t_game_over_result                        m_game_over_result;

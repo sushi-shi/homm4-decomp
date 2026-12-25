@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_bitmap_cursor::create(const t_cached_ptr<t_bitmap_group> &)	975f04f8f7a4	codecs2	equal to 2002
+t_bitmap_cursor::set_frame(const std::string &)	b08d3f9c7aca	codecs2	equal to 2002

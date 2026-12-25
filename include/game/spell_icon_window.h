@@ -1,6 +1,4 @@
 // The picture of a spell, with the spell's help.
-//
-// Evidence: the constructor (0x00863a50) has the members.
 #ifndef SPELL_ICON_WINDOW_H
 #define SPELL_ICON_WINDOW_H
 

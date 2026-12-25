@@ -79,7 +79,7 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	bool              is_refused = true;
 	t_creature_array& creatures = army->get_creatures();
 	std::string       text;
-	t_basic_dialog*   dialog = new t_basic_dialog(0);
+	t_basic_dialog*   dialog = new t_basic_dialog(0); // Retail bug: for an army of the computer it is never deleted
 	int               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -94,14 +94,14 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		{
 			switch (relationship)
 			{
-				case k_alignment_same:
-					show_bonus(creatures[i], 2, get_type(), dialog);
-					has_effect = true;
-					break;
-				case k_alignment_adjacent:
-					show_bonus(creatures[i], 1, get_type(), dialog);
-					has_effect = true;
-					break;
+			case k_alignment_same:
+				show_bonus(creatures[i], 2, get_type(), dialog);
+				has_effect = true;
+				break;
+			case k_alignment_adjacent:
+				show_bonus(creatures[i], 1, get_type(), dialog);
+				has_effect = true;
+				break;
 			}
 		}
 		if (relationship <= k_alignment_adjacent)
@@ -179,18 +179,18 @@ void t_adv_temple::right_click(t_mouse_event const& event, t_adventure_frame* fr
 	{
 		switch (get_result(army, get_alignment(), get_type()))
 		{
-			case k_temple_negative:
-				text = get_text("help.pray.negative");
-				break;
-			case k_temple_empty:
-				text = get_text("help.pray.empty");
-				break;
-			case k_temple_some:
-				text = get_text("help.pray.some");
-				break;
-			default:
-				text = get_text("help.pray.positive");
-				break;
+		case k_temple_negative:
+			text = get_text("help.pray.negative");
+			break;
+		case k_temple_empty:
+			text = get_text("help.pray.empty");
+			break;
+		case k_temple_some:
+			text = get_text("help.pray.some");
+			break;
+		default:
+			text = get_text("help.pray.positive");
+			break;
 		}
 	}
 	show_popup_text(text, event.screen_point);
@@ -276,30 +276,30 @@ bool t_random_temple::preplacement(t_adventure_map& map, int pass)
 		return true;
 	switch (m_linkage_data.get_link_alignment(map, pass))
 	{
-		case t_linkage_data::k_link_life:
-			m_alignment = k_town_life;
-			return false;
-		case t_linkage_data::k_link_order:
-			m_alignment = k_town_order;
-			return false;
-		case t_linkage_data::k_link_death:
-			m_alignment = k_town_death;
-			return false;
-		case t_linkage_data::k_link_chaos:
-			m_alignment = k_town_chaos;
-			return false;
-		case t_linkage_data::k_link_nature:
-			m_alignment = k_town_nature;
-			return false;
-		case t_linkage_data::k_link_unknown:
-			return true;
-		default:
-			// k_link_random, the answer for every object without a link, comes here too, so a debug build stops at every
-			// ordinary random temple. That is odd, but the build of 2002 does not decide it: `case k_link_random:` behind
-			// the assertion has the same size and the same calls.
-			assert(false);
-			m_alignment = random(k_town_might);
-			break;
+	case t_linkage_data::k_link_life:
+		m_alignment = k_town_life;
+		return false;
+	case t_linkage_data::k_link_order:
+		m_alignment = k_town_order;
+		return false;
+	case t_linkage_data::k_link_death:
+		m_alignment = k_town_death;
+		return false;
+	case t_linkage_data::k_link_chaos:
+		m_alignment = k_town_chaos;
+		return false;
+	case t_linkage_data::k_link_nature:
+		m_alignment = k_town_nature;
+		return false;
+	case t_linkage_data::k_link_unknown:
+		return true;
+	default:
+		// k_link_random, the answer for every object without a link, comes here too, so a debug build stops at every
+		// ordinary random temple. That is odd, but the build of 2002 does not decide it: `case k_link_random:` behind
+		// the assertion has the same size and the same calls.
+		assert(false);
+		m_alignment = random(k_town_might);
+		break;
 	}
 	return false;
 }

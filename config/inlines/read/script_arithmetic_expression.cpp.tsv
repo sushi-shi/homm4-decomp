@@ -1,0 +1,18 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_binary_arithmetic_expression::evaluate(const t_expression_context_army &) const	a8202a281650	names1	equal to 2002
+t_script_binary_arithmetic_expression::evaluate(const t_expression_context_global &) const	a8202a281650	names1	equal to 2002
+t_script_binary_arithmetic_expression::evaluate(const t_expression_context_hero &) const	a8202a281650	names1	equal to 2002
+t_script_binary_arithmetic_expression::evaluate(const t_expression_context_object &) const	a8202a281650	names1	equal to 2002
+t_script_binary_arithmetic_expression::evaluate(const t_expression_context_town &) const	a8202a281650	names1	equal to 2002
+t_script_expression_divided_by::do_evaluation(int, int) const	4c394d4eb9fc	names1	equal to 2002
+t_script_expression_minus::do_evaluation(int, int) const	6eb8b6933288	names1	equal to 2002
+t_script_expression_negate::do_evaluation(int) const	99560aad6531	names1	equal to 2002
+t_script_expression_plus::do_evaluation(int, int) const	14a8e6fd0e02	names1	equal to 2002
+t_script_expression_remainder::do_evaluation(int, int) const	28ac44680bf3	names1	equal to 2002
+t_script_expression_times::do_evaluation(int, int) const	e7db572e1308	names1	equal to 2002
+t_script_unary_arithmetic_expression::evaluate(const t_expression_context_army &) const	1bec06cf9328	names1	equal to 2002
+t_script_unary_arithmetic_expression::evaluate(const t_expression_context_global &) const	1bec06cf9328	names1	equal to 2002
+t_script_unary_arithmetic_expression::evaluate(const t_expression_context_hero &) const	1bec06cf9328	names1	equal to 2002
+t_script_unary_arithmetic_expression::evaluate(const t_expression_context_object &) const	1bec06cf9328	names1	equal to 2002
+t_script_unary_arithmetic_expression::evaluate(const t_expression_context_town &) const	1bec06cf9328	names1	equal to 2002

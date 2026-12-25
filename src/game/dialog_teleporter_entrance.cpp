@@ -211,10 +211,10 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 
 	for (exit = exits.begin(); exit != exits.end(); exit++)
 	{
-		t_level_map_point_2d position = *exit;
+		t_level_map_point_2d exit_position = *exit;
 
-		m_levels.push_back(position.level);
-		rect = mini_map->get_tile_rect(position);
+		m_levels.push_back(exit_position.level);
+		rect = mini_map->get_tile_rect(exit_position);
 		m_marker_positions.push_back(rect.top_left());
 	}
 	show_exits(m_first_exit);

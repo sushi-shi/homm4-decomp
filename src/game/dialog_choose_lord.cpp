@@ -207,10 +207,11 @@ void t_dialog_choose_lord::cancel_clicked(t_button* button)
 VA(0x0069de90, 0x44)
 void t_dialog_choose_lord::hero_clicked(t_button* button, int index)
 {
-	int old_index = m_selected_hero;
+	int old_hero = m_selected_hero;
+	int old_index;
 
 	m_selected_hero = m_displays[index].hero;
-	old_index -= m_displays[0].hero;
+	old_index = old_hero - m_displays[0].hero;
 	if (old_index >= 0 && old_index < k_display_count)
 		update_display(old_index);
 	update_display(index);

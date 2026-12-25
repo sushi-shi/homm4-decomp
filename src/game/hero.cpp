@@ -304,7 +304,7 @@ void t_hero::initialize()
 	m_uses_spellcaster_model = false;
 	m_ai_importance = 0;
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
-	std::fill(m_built_in_events, m_built_in_events + k_built_in_event_count,
+	std::fill(m_built_in_events, m_built_in_events + k_hero_scriptable_event_count,
 	          t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));
 }
 
@@ -441,10 +441,10 @@ std::vector<t_skill> t_hero::get_primary_skills() const
 {
 	std::vector<t_skill> result;
 
-	for (int i = 0; i < k_primary_skill_count; i++)
+	for (t_skill_type skill = t_skill_type(0); skill < k_primary_skill_count; enum_incr(skill))
 	{
-		if (m_skills[i] >= k_mastery_basic)
-			result.push_back(t_skill(t_skill_type(i), m_skills[i]));
+		if (m_skills[skill] >= k_mastery_basic)
+			result.push_back(t_skill(skill, m_skills[skill]));
 	}
 	return result;
 }
@@ -461,7 +461,7 @@ std::vector<t_skill> t_hero::get_upgradable_skills() const
 		get_primary_skill(skill.type);
 		if (skill.mastery < k_mastery_basic || skill.mastery >= k_mastery_grandmaster)
 			continue;
-		skill.mastery = t_skill_mastery(skill.mastery + 1);
+		enum_incr(skill.mastery);
 		if (can_learn(skill))
 			result.push_back(t_skill(skill.type, skill.mastery));
 	}
@@ -1328,7 +1328,7 @@ void t_hero::get_income(int day, t_material_array& result) const
 			int period = 200 / remainder;
 			int shifted_day = day;
 
-			if (i <= 2)
+			if (i <= k_ore)
 				shifted_day += (i - 1) * period / 2;
 			else
 				shifted_day += (i - 3) * period / 4;
@@ -1915,14 +1915,15 @@ bool t_hero::read_triggerable_events_from_map(std::streambuf& stream, int versio
 VA(0x0072fb50, 0xb38)
 bool t_hero::read_events(std::streambuf& stream, int version)
 {
-	int i;
-	int script_version = 0;
+	t_hero_scriptable_event event_type;
+	int                     i;
+	int                     script_version = 0;
 
 	if (version < 4)
 		return true;
 	if (version > 4)
 		script_version = get<unsigned short>(stream);
-	for (i = 0; i < k_built_in_event_count; i++)
+	for (event_type = k_hero_event_begin_combat; event_type < k_hero_scriptable_event_count; enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 
@@ -1933,7 +1934,7 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 		}
 		else if (!event->read(stream, script_version))
 			return false;
-		m_built_in_events[i] = event;
+		m_built_in_events[event_type] = event;
 	}
 
 	std::vector<t_counted_ptr<t_ownable_timed_event> >       timed_events;
@@ -2037,13 +2038,14 @@ bool t_hero::read_ai_importance_from_map(std::streambuf& stream, int version)
 VA(0x00730690, 0x1f6)
 bool t_hero::write_events(std::streambuf& stream) const
 {
-	int i;
-	int count;
+	t_hero_scriptable_event event_type;
+	int                     i;
+	int                     count;
 
 	put<short>(stream, t_abstract_script_action::get_version());
-	for (i = 0; i < k_built_in_event_count; i++)
+	for (event_type = k_hero_event_begin_combat; event_type < k_hero_scriptable_event_count; enum_incr(event_type))
 	{
-		if (!m_built_in_events[i]->write(stream))
+		if (!m_built_in_events[event_type]->write(stream))
 			return false;
 	}
 	count = m_timed_events.size();
@@ -2958,9 +2960,9 @@ void t_hero::store(t_hero_carryover_data& data) const
 }
 
 VA(0x00733b80, 0x51)
-void t_hero::set_built_in_events(t_counted_ptr<t_ownable_built_in_event> const (&events)[3])
+void t_hero::set_built_in_events(t_counted_ptr<t_ownable_built_in_event> const (&events)[k_hero_scriptable_event_count])
 {
-	std::copy(events, events + 3, m_built_in_events);
+	std::copy(events, events + k_hero_scriptable_event_count, m_built_in_events);
 }
 
 VA(0x00733be0, 0x13)

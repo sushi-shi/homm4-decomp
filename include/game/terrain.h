@@ -23,7 +23,7 @@ enum t_rock_terrain_type
 	k_rock_none,
 	k_rock_cave,
 	k_rock_stone,
-	k_rock_terrain_count
+	k_rock_terrain_type_count
 };
 
 extern char const* const k_terrain_keyword[k_terrain_count];

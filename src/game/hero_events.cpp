@@ -2,6 +2,7 @@
 
 #include "hero_events.h"
 
+#include "enum_operators.h"
 #include "streambuf_operators.h"
 #include "va.h"
 
@@ -29,15 +30,16 @@ namespace
 }
 
 VA(0x00738700, 0x130)
-bool read_hero_built_in_events_from_map(std::streambuf& stream, t_counted_ptr<t_ownable_built_in_event> (&events)[3])
+bool read_hero_built_in_events_from_map(std::streambuf& stream, t_counted_ptr<t_ownable_built_in_event> (&events)[k_hero_scriptable_event_count])
 {
-	for (int i = 0; i < 3; i++)
+	for (t_hero_scriptable_event event_type = k_hero_event_begin_combat; event_type < k_hero_scriptable_event_count;
+	     enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 
 		if (!event->read_from_map(stream))
 			return false;
-		events[i] = event;
+		events[event_type] = event;
 	}
 	return true;
 }

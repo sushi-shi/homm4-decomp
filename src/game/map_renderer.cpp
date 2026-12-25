@@ -1125,7 +1125,7 @@ namespace
 		g_water_color = convert_to_16_bit(0, 0, 255);
 	}
 
-	inline unsigned short get_passability_color(int color)
+	inline unsigned short get_passability_color(t_passability_color color)
 	{
 		switch (color)
 		{
@@ -1151,13 +1151,13 @@ namespace
 
 		compute_tile_passability_info(adventure_map, point, info);
 
-		int color = info.is_impassable ? k_passability_color_impassable
-		          : info.is_water      ? k_passability_color_water
-		                               : k_passability_color_none;
-		int top_left_color = info.top_left_edge_trigger ? k_passability_color_trigger : color;
-		int top_right_color = info.top_right_edge_trigger ? k_passability_color_trigger : color;
-		int bottom_left_color = info.bottom_left_edge_trigger ? k_passability_color_trigger : color;
-		int bottom_right_color = info.bottom_right_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color color = info.is_impassable ? k_passability_color_impassable
+		                          : info.is_water      ? k_passability_color_water
+		                                               : k_passability_color_none;
+		t_passability_color top_left_color = info.top_left_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color top_right_color = info.top_right_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color bottom_left_color = info.bottom_left_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color bottom_right_color = info.bottom_right_edge_trigger ? k_passability_color_trigger : color;
 
 		if (top_left_color == k_passability_color_none && top_right_color == k_passability_color_none
 		    && bottom_left_color == k_passability_color_none && bottom_right_color == k_passability_color_none)
@@ -1259,11 +1259,11 @@ namespace
 			}
 
 			std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
-			t_shroud_transition const& transition = *iterator;
-			unsigned char              transition_alpha = get_visibility_alpha(transition.get_visibility());
-			t_transition_mask const&   mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
+			t_shroud_transition const& first_transition = *iterator;
+			unsigned char              first_alpha = get_visibility_alpha(first_transition.get_visibility());
+			t_transition_mask const&   first_mask = g_transition_masks[first_transition.get_mask_set()][first_transition.get_id()];
 
-			fill_adventure_tile_alpha_mask(transition_alpha, alpha, dest, pos, clip_rect, heights, mask);
+			fill_adventure_tile_alpha_mask(first_alpha, alpha, dest, pos, clip_rect, heights, first_mask);
 
 			std::vector<t_shroud_transition>::const_iterator end = transitions.end();
 
@@ -2780,7 +2780,6 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 	t_screen_rect  cells((rect.left + m_view_pos.x) >> 5, (rect.top + m_view_pos.y) >> 5, (rect.right + m_view_pos.x + 31) >> 5,
 	                     (rect.bottom + m_view_pos.y + 31) >> 5);
 	t_screen_point cell_point;
-	t_screen_rect  clip_rect;
 
 	for (cell_point.y = cells.top; cell_point.y < cells.bottom; cell_point.y++)
 	{
@@ -2790,9 +2789,9 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 
 			cell_pos -= m_view_pos;
 
-			t_screen_rect cell_rect(cell_pos, t_screen_point(32, 32));
+			t_screen_rect clip_rect(cell_pos, t_screen_point(32, 32));
 
-			clip_rect = intersection(cell_rect, rect);
+			clip_rect = intersection(clip_rect, rect);
 
 			t_adventure_map_view_cell const& cell = m_map.get_view_cell(m_view_level, cell_point);
 			t_adventure_map_view_cell::t_object_subimage_info const* subimage;
@@ -4161,7 +4160,7 @@ void t_map_renderer::set_team_view(int team)
 		impl->m_team_view = team;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 t_screen_rect t_map_renderer::get_adv_object_extent(int object_id) const
 {
 	t_impl const*                impl = m_impl.get();
@@ -4177,7 +4176,7 @@ t_abstract_adventure_map const& t_map_renderer::get_adventure_map() const
 	return m_impl->m_map;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_map_renderer::get_view_grid() const
 {
 	return m_impl->m_view_grid;
@@ -4189,7 +4188,7 @@ int t_map_renderer::get_view_level() const
 	return m_impl->m_view_level;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_map_renderer::get_view_passability() const
 {
 	return m_impl->m_view_passability;
@@ -4670,7 +4669,7 @@ void t_map_renderer::refresh()
 	on_rects_dirtied(rects);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::set_view_grid(bool view_grid)
 {
 	t_impl* impl = m_impl.get();
@@ -4696,7 +4695,7 @@ void t_map_renderer::set_view_level(int level)
 	refresh();
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::set_view_passability(bool view_passability)
 {
 	t_impl* impl = m_impl.get();
@@ -4707,8 +4706,9 @@ void t_map_renderer::set_view_passability(bool view_passability)
 	refresh();
 }
 
-// Only the editor calls this. Each tile has 16 by 16 subtiles, and the low bits of the result tell the subtile. The point is
-// looked up on a level tile:
+// Dead in retail (never called): only the editor calls it.
+//
+// Each tile has 16 by 16 subtiles, and the low bits of the result tell the subtile. The point is looked up on a level tile:
 //
 //        /\            top edge of the tile at the column of the point, where the heights of its corners put it
 //       /| \
@@ -4826,16 +4826,15 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 		side_y = next_side_y;
 		if (point.x >= tile_pos.x)
 		{
-			tile_pos.x += half_width;
 			tile_point.column++;
-			tile_pos.y += k_adventure_tile_height / 2;
+			tile_pos.x += half_width;
 		}
 		else
 		{
-			tile_pos.x -= half_width;
 			tile_point.row++;
-			tile_pos.y += k_adventure_tile_height / 2;
+			tile_pos.x -= half_width;
 		}
+		tile_pos.y += k_adventure_tile_height / 2;
 	}
 }
 

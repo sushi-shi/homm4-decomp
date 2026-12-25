@@ -1,8 +1,8 @@
 // A place from which a creature can attack, and the angle in which it looks then.
 //
-// Evidence: generate_attack_angles (0x0050C4E0) fills the members: get_angle, the cell, the distance of the centers and a number
-// of the path finder. get_melee_exchange_effect (0x005F75D0) turns the angle by 180 of 360. operator< (0x0050CC90) compares the
-// first three numbers, get_closest (0x0055E1B0) the last. The names of the members are guesses.
+// Evidence: generate_attack_angles (0x0050c4e0) fills the members: get_angle, the cell, the distance of the centers and a number
+// of the path finder. get_melee_exchange_effect (0x005f75d0) turns the angle by 180 of 360. operator< (0x0050cc90) compares the
+// first three numbers, get_closest (0x0055e1b0) the last. The names of the members are guesses.
 #ifndef ATTACK_ANGLE_H
 #define ATTACK_ANGLE_H
 

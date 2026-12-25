@@ -35,7 +35,7 @@ void t_adventure_event_teleport::execute_event(t_adventure_map* map, t_saved_gam
 
 	if (army != 0)
 	{
-		t_level_map_point_2d position = army->get_position();
+		t_level_map_point_2d position = army->get_position(); // Dead in retail (never used)
 
 		army->move(m_to);
 		if (army->is_visible_to(map->get_local_player().get_team()))
@@ -64,6 +64,8 @@ bool t_adventure_event_teleport::read(std::streambuf& stream, int version)
 		t_level_map_point_2d point;
 
 		stream >> point;
+		// Retail bug: the cast makes a copy, so an event of an old file does not know where the army came from.
+		static_cast<t_level_map_point_2d>(m_from) = point;
 	}
 	stream >> m_to;
 	return t_adventure_event_base::read(stream, version);

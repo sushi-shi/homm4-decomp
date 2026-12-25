@@ -36,7 +36,7 @@ t_counted_ptr<t_idle_list> get_running_processors()
 	return s_running_processors;
 }
 
-} // namespace
+}
 
 VA(0x00748970, 0x190)
 unsigned long t_idle_processor::run()

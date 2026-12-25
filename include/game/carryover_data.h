@@ -69,6 +69,10 @@ public:
 		assert(scenario_num >= 0 && scenario_num < m_scenario_scores.size());
 		return m_scenario_scores[scenario_num];
 	}
+	int get_scenario_score_count() const
+	{
+		return m_scenario_scores.size();
+	}
 	std::vector<t_carryover_artifact> retrieve_artifacts(t_artifact_set const& artifacts);
 	// The hero is no longer there afterwards; 0 if there is none.
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero(t_player_color color);

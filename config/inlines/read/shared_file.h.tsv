@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_shared_file::get_abstract_file() const	b11c5d5e55cf	codecs2	equal to 2002
+t_shared_file::get_data_lock()	e2f3e700e4e7	codecs2	equal to 2002
+t_shared_file::get_filename() const	6f3e878b959c	codecs2	equal to 2002
+t_shared_file::lock()	2e0b55632628	codecs2	equal to 2002
+t_shared_file::unlock()	1ea5cc7bb740	codecs2	equal to 2002

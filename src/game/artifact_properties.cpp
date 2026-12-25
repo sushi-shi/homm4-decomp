@@ -42,7 +42,7 @@ namespace
 		t_artifact_level level;
 		std::string      help_text;
 		std::string      pickup_text;
-		std::string      history_text; // read, but nothing asks for it: get_history_text is only in the debug build
+		std::string      history_text; // Dead in retail (never read): only get_history_text() asks for it
 		bool             allowed_by_default;
 		bool             is_cut;
 		int              expansion; // 0: the first game, 1: The Gathering Storm
@@ -129,7 +129,7 @@ static t_artifact_file read_file_id(std::string keyword)
 {
 	for (t_artifact_file i = t_artifact_file(0); i < sizeof(k_file_keywords) / sizeof(k_file_keywords[0]); enum_incr(i))
 	{
-		if (_strcmpi(k_file_keywords[i], keyword.c_str()) == 0)
+		if (stricmp(k_file_keywords[i], keyword.c_str()) == 0)
 			return i;
 	}
 	return k_file_none;
@@ -287,7 +287,7 @@ std::string get_name(t_artifact_type artifact, bool with_article)
 	return get_properties(artifact).name;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 std::string get_artifact_type_name(t_artifact_type artifact)
 {
 	assert(!is_cut(artifact));
@@ -310,6 +310,13 @@ std::string get_pickup_text(t_artifact_type artifact)
 {
 	assert(!is_cut(artifact));
 	return get_properties(artifact).pickup_text;
+}
+
+// Dead in retail (never called).
+std::string get_history_text(t_artifact_type artifact)
+{
+	assert(!is_cut(artifact));
+	return get_properties(artifact).history_text;
 }
 
 VA(0x00550eb0, 0x11)

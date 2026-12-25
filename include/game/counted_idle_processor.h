@@ -1,6 +1,6 @@
 // An idle processor that lives as long as somebody points to it.
 //
-// Evidence: the constructor of t_play_combat_animation (0x007DCC40) sets its tables, 0x00000000 and 0x00000008 of the object.
+// Evidence: the constructor of t_play_combat_animation (0x007dcc40) sets its tables, 0x00000000 and 0x00000008 of the object.
 #ifndef COUNTED_IDLE_PROCESSOR_H
 #define COUNTED_IDLE_PROCESSOR_H
 

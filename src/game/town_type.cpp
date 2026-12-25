@@ -15,7 +15,7 @@ t_town_type get_town_type(std::string const& keyword)
 
 	for (i = 0; i < k_town_type_count; i++)
 	{
-		if (_strcmpi(keyword.c_str(), k_town_keyword[i]) == 0)
+		if (stricmp(keyword.c_str(), k_town_keyword[i]) == 0)
 			return static_cast<t_town_type>(i);
 	}
 	return k_town_type_count;

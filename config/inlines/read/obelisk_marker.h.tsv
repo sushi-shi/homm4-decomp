@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_obelisk_marker::get_location() const	c6172d67a9e1	names1	equal to 2002
+t_obelisk_marker::get_radius() const	f95a4998f780	names1	equal to 2002
+t_obelisk_marker::t_obelisk_marker()	d0a70dfdc30c	names1	equal to 2002
+t_obelisk_marker::t_obelisk_marker(const t_level_map_point_2d &, unsigned short)	315bb6286d14	names1	equal to 2002

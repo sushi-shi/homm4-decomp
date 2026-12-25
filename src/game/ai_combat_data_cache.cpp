@@ -281,7 +281,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 			t_stationary_combat_object* tower = creature.get_tower();
 
-			// The debug build of 2002 has one more assert here, on a bool method of the tower that is not virtual: can_be_destroyed?
+			assert(tower->can_be_destroyed());
 			assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 			vector = center - point;
 
@@ -999,8 +999,8 @@ static void mark_melee_ranges(t_battlefield& battlefield, t_isometric_map<double
 			{
 				if (data->is_attack_only)
 					*cell += value;
-				data++;
 				cell++;
+				data++;
 			}
 		}
 	}

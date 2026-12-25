@@ -428,8 +428,9 @@ the names. A namespace has a table of its own with 256 places.
 
 ## What stands between windows_game and zlib
 
-`windows_game` is the last C++ object, and zlib the first library. The data between them belongs to nine objects of the C compiler
-of Visual C++ 6 with a service pack (build 8966). LINK dropped all their functions, since nobody calls them, but data that is no
+`windows_game` is the last C++ object, and zlib the first library. The data between them belongs to objects of the C compiler of
+Visual C++ 6 with a service pack (build 8966), probably seven of the nine that Complete has
+([linked-objects.md](../reference/linked-objects.md)). LINK dropped all their functions, since nobody calls them, but data that is no
 COMDAT stays when its object was loaded. So we have no code to match here. The initialized data is written from the program's bytes, in
 `src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. The `.bss` is a gap in our image:
 
@@ -445,7 +446,7 @@ COMDAT stays when its object was loaded. So we have no code to match here. The i
 | `0x00ad2559` | up to 2,879 | `.bss` up to `0x00ad3098`, where the next library begins |
 
 The words, the server and the default structure with a pointer to it are those of GameSpy's Query & Reporting, a library that games
-of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What the nine
+of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What these
 objects needed of Windows and of the runtime still shows in the import tables and in the order of LIBCMT's objects
 (`scripts/homm4/build/link.py`).
 
@@ -516,7 +517,7 @@ chance alone gives 254 of them. Our fifth image has 225, and the calculation 292
 function that is not exact. With all else that the executable shows (the inline functions in the objects where they stand there, the
 order inside the units, the functions that we lack) it gives 262. What is still wrong does not show in the code: functions that LINK
 dropped and that we do not have, or have with another size, or have and the original had not. We know of 126 (`not determinable` in
-`absent.tsv`), and the nine objects of GameSpy had some.
+`absent.tsv`), and the objects of GameSpy had some.
 
 So no single wrong choice is worth a look, and none of them points at its cause. They come right together, as the last thing of
 `.text`, when all lengths are right.

@@ -30,8 +30,9 @@ LIBCMT and OLDNAMES. The Rich header says that a C object was loaded before all 
 its two libraries.
 
 The original had nine objects of the game's C compiler. LINK dropped all their functions, since nobody calls them, and kept their
-data behind that of windows_game, the last C++ object. Three of them hold what stands in .data: the GameSpy library, whose data we
-have written from the program's bytes. Six are missing, and with them 2,840 bytes of .bss (config/retail/gaps.tsv).
+data. Seven are probably the GameSpy library, behind windows_game, the last C++ object. Three of these hold what stands in .data; we
+have written it from the program's bytes. Six are missing, and with them 2,876 bytes of .bss and two pointers
+(config/retail/gaps.tsv).
 
 What they imported counts, too. LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those included that it drops later.
 The order of the original's import tables comes out for few sets of dropped imports, and one of them has the Rich header's sum:

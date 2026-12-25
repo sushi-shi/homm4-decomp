@@ -31,11 +31,17 @@ part of it with Visual C++ 6.0 as it was released.
 What follows from the lines that are missing:
 
 - **All C++ files are there.** What is missing of the game's project is C.
-- **Nine C files.** One is in every version. The others came between 1.1 (July 2002) and 2.2 (9 October 2002), together with the
-  data of the GameSpy library. Three of them hold its initialized data, which `src/game/gamespy_*.c` now supplies; what the others
-  have in .bss is in [gaps.tsv](../../config/retail/gaps.tsv). The Traditional Chinese 3.0, which its localizer
-  compiled with Visual C++ 6.0 as it was released, has no object of 10/8966. So they seem to be source files in the project and not
-  a finished library.
+- **Nine C files, probably seven of GameSpy and two for SmartHeap.** One is in every version, also in the Traditional Chinese 1.x,
+  which another compiler made (48/9044, 2 instead of 1). Seven came between 1.1 (July 2002) and 2.2 (9 October 2002), together with
+  the data of the GameSpy library. Three of them hold its initialized data, which `src/game/gamespy_*.c` now supplies; what the
+  others have in .bss is in [gaps.tsv](../../config/retail/gaps.tsv). The ninth came after 2.2. The Traditional Chinese 3.0, which
+  its localizer compiled with Visual C++ 6.0 as it was released, has no object of 10/8966. So they seem to be source files in the
+  project and not a finished library.
+- **The two that are not GameSpy's** go with a pointer in .data to a variable of SmartHeap, which its functions set to 1 when they
+  make a pool (0xa88f44). Nothing names the pointers. Every version has one in front of the data of the first unit (0xa49630), as
+  every version has the one C object. Complete alone has a second one, between `skill_set` and `sorted_clip_list` (0xa81d80), as it
+  alone has the ninth object. A small C file that only names SmartHeap, so that LINK takes its `malloc` and `new` and not those of
+  the runtime, would leave just that. The name of the file is not known. We have none of the two.
 - **Someone called `clock()`** in a function that was dropped. The program has `__inittime` (0x8e394c), which only the table of
   initializers names, and `__alldiv` (0x8e1850), which nothing names. The first belongs to the object of `clock`, the second divides
   its result. They are one of the two objects in C and the one in assembler, and `__inittime` is the only user of the import

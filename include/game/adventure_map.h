@@ -901,7 +901,7 @@ private:
 
 inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const
 {
-	return minimum<int>(m_obelisk_counts[color], m_obelisk_data[color].get_needed_count());
+	return minimum(m_obelisk_counts[color], static_cast<int>(m_obelisk_data[color].get_needed_count()));
 }
 
 // The cells that may be within the scouting range of the center, which is in halves of a cell, inside a map of map_size.

@@ -18,6 +18,9 @@
 #include "string_vector.h"
 #include "uncopyable.h"
 
+// Evidence for the first name: the type information follows the order in which classes are first
+// named. In six of seven editions the base class comes before the class for a single scenario.
+class t_campaign_file_header;
 class t_campaign_file_ref;
 class t_multi_scenario_campaign_file_header;
 class t_progress_handler;

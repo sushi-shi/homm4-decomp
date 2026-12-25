@@ -64,9 +64,9 @@ namespace
 	bool write_path_data(std::streambuf& stream, t_adventure_path_data const& data)
 	{
 		put<unsigned short>(stream, k_path_data_version);
-		put<int>(stream, data.direction);
-		put<int>(stream, data.enemy_direction);
-		put<int>(stream, data.visible_enemy_direction);
+		put<t_direction>(stream, data.direction);
+		put<t_direction>(stream, data.enemy_direction);
+		put<t_direction>(stream, data.visible_enemy_direction);
 		put(stream, data.previous);
 		put(stream, data.state);
 		put(stream, data.barrier);
@@ -93,9 +93,9 @@ namespace
 	{
 		unsigned short version = get<unsigned short>(stream); // nobody looks at the version
 
-		data.direction = t_direction(get<int>(stream));
-		data.enemy_direction = t_direction(get<int>(stream));
-		data.visible_enemy_direction = t_direction(get<int>(stream));
+		data.direction = get<t_direction>(stream);
+		data.enemy_direction = get<t_direction>(stream);
+		data.visible_enemy_direction = get<t_direction>(stream);
 		data.previous = get<t_adv_map_point>(stream);
 		data.state = get<t_army_path_state>(stream);
 		data.barrier = get<float>(stream);
@@ -374,11 +374,11 @@ t_adventure_object* t_adventure_path_finder::check_trigger(t_path_step& step) co
 	return step.trigger;
 }
 
-// Dead in retail (never called). Every step is allowed.
+// Dead in retail (never called): every step on water is allowed.
 //
-// Evidence: the debug build has the function here, with a size that leaves room for a constant only.
-// Chosen for the match, not proven: true; false would be as long.
-bool t_adventure_path_finder::validate_water_step(t_path_step const&) const
+// Evidence: size in the debug build, which has it here.
+// Chosen for the match, not proven: true; false is as long.
+bool t_adventure_path_finder::validate_water_step(t_path_step const& step) const
 {
 	return true;
 }

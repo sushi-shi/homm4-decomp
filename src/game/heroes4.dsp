@@ -1823,7 +1823,7 @@ SOURCE=.\network_peer.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\network_session.cpp
+SOURCE=.\new_class_dialog.cpp
 # End Source File
 # Begin Source File
 
@@ -3534,6 +3534,10 @@ SOURCE=..\..\include\game\campaign_file_ref.h
 # Begin Source File
 
 SOURCE=..\..\include\game\campaign_position_choice.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\campaign_position_choice_dialog.h
 # End Source File
 # Begin Source File
 

@@ -18,21 +18,11 @@ t_dialog_box::t_dialog_box(t_window* parent)
 	m_is_dragging = false;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_dialog_box::t_dialog_box(t_screen_rect const& rect, t_window* parent)
 	: t_window_background(dialog_box_cache.get(), rect, parent)
 {
 	m_is_dragging = false;
-}
-
-VA(0x00677130, 0x2d)
-void t_dialog_box::left_button_down(t_mouse_event const& event)
-{
-	if (capture_mouse())
-	{
-		m_is_dragging = true;
-		m_drag_point = event.screen_point;
-	}
 }
 
 void t_dialog_box::drag(t_screen_point point)
@@ -46,6 +36,16 @@ void t_dialog_box::drag(t_screen_point point)
 	if (!parent_rect.contains(rect))
 		return;
 	move(rect);
+}
+
+VA(0x00677130, 0x2d)
+void t_dialog_box::left_button_down(t_mouse_event const& event)
+{
+	if (capture_mouse())
+	{
+		m_is_dragging = true;
+		m_drag_point = event.screen_point;
+	}
 }
 
 VA(0x00677160, 0x132)

@@ -219,6 +219,8 @@ void show_prisoner_message(std::string const& heroes, std::string const& town)
 	dialog->run_modal();
 }
 
+// Retail bug: a message that ends too early throws, and the dialog then opens
+// with what has arrived.
 VA(0x007fc030, 0x171)
 void receive_prisoner_message(t_adventure_frame* frame, t_network_message* message)
 {
@@ -247,7 +249,7 @@ static void strip_of_artifacts(t_creature_stack* stack, t_artifact_list& artifac
 
 	if (hero != 0)
 	{
-		for (slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
+		for (slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_artifact artifact = hero->remove(slot);
 
@@ -352,7 +354,7 @@ void receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::
 		{
 			int player_number = get<signed char>(stream);
 
-			army_ptrs[i] = new t_creature_array_wrapper(map, player_number, 1000);
+			army_ptrs[i] = new t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement);
 			armies[i] = army_ptrs[i];
 
 			t_creature_array leader;
@@ -554,7 +556,9 @@ static void send_prisoner_message(t_player* player, std::string const& heroes, s
 }
 
 // The heroes of the loser come back to life as prisoners, in the town of the combat or in the
-// town of the winner that is nearest to it. An army without a living hero does not take the
+// town of the winner that is nearest to it. The level does not count there: a town below the ground
+// is as near as if it lay above. Without a town of the winner nobody becomes a prisoner, and the
+// heroes are gone. An army without a living hero does not take the
 // town of the combat (t_town::captured), so that one does not count then. The heroes of
 // neutral creatures are gone.
 VA(0x007fde50, 0x553)
@@ -716,7 +720,8 @@ static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player*
 	transfer_army_to_nearest_town(map, &army, player, point, town_id, new_army);
 }
 
-// An army that has paid keeps all that it has.
+// An army that has paid keeps all that it has, and so does one that leaves by Town Gate, which
+// costs nothing.
 //
 // Evidence: the executable has no such function; the debug build has it, with a bool that nothing
 // in it reads. The four calls above take their arguments as those of an inline function are taken,
@@ -838,7 +843,8 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 		                 artifacts, map);
 }
 
-// The winner resurrects, raises undead and learns from the combat.
+// The winner resurrects, raises undead and learns from the combat. For a human player the
+// experience is divided by the factor of the difficulty.
 VA(0x007fe8a0, 0x2d9)
 static void post_combat_victor(t_creature_array& army, t_player* player, t_creature_array const& losses,
                                t_creature_array const& enemy_losses, t_town* town, t_adventure_frame* frame)

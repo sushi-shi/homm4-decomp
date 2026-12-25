@@ -150,7 +150,7 @@ namespace
 // inliner asks for 22 to 30 more than a function without the locals for the player, the castle and
 // the town's type. Which of them the original has is not known.
 VA(0x007a59c0, 0x632)
-bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, int seed,
+bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, long seed,
                        t_saved_combat const* saved_combat)
 {
 	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_start);
@@ -257,7 +257,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		boat_types[i] = static_cast<t_town_type>(get<short>(stream));
 	}
 
-	int                seed = get<int>(stream);
+	long               seed = get<long>(stream);
 	int                place = get<unsigned char>(stream);
 	t_town_image_level castle_level;
 	t_town_type        town_type;

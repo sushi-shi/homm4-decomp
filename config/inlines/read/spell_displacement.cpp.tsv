@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-find_displacement_destination(const t_combat_creature &, t_map_point_2d)	72d92e620537	compiled with a double set to 0 on top and a bool set to false in front of the last point, which nothing reads: equal; two numbers of 4 bytes would be as long as the double
+find_displacement_destination(const t_combat_creature &, t_map_point_2d)	9b214b399517	the two numbers at the top of the function: 14 of the 18 bytes of 2002; left 4 in front of offset, a bool set to false; before: compiled with a double set to 0 on top and a bool set to false in front of the last point, which nothing reads: equal; two numbers of 4 bytes would be as long as the double
 t_spell_displacement::ai_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 t_spell_displacement::begin_remote_casting(const t_combat_target_list &)	c22bb371351e	Complete's own, the fight over the network; read beside its database, nothing lost
 t_spell_displacement::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	ee4944255d8f	compiled without check_resistance, which is of Complete, and with position -= get_direction_offset(direction) * (target->get_footprint_size() / 4) for the line with opposite() and the half size: equal; a division by 8 or 16 has the same length

@@ -326,7 +326,7 @@ t_cached_ptr<t_metatile_texture> get_metatile_texture(t_road_type road_type, int
 {
 	assert(road_type >= 0 && road_type < k_road_type_count);
 	assert(road_type != k_road_none);
-	assert(texture_num >= 0 && texture_num < get_metatile_texture_count(road_type));
+	assert(texture_num >= 0 && texture_num < get_road_texture_info(road_type).count);
 
 	t_cached_ptr<t_metatile_texture>& texture = get_road_texture_ptr(road_type, texture_num);
 
@@ -340,7 +340,7 @@ t_cached_ptr<t_metatile_texture> get_metatile_texture(t_terrain_type terrain, in
 {
 	assert(terrain >= 0 && terrain < k_terrain_count);
 	assert(terrain_subtype >= 0 && terrain_subtype < get_terrain_subtype_count(terrain));
-	assert(texture_num >= 0 && texture_num < get_metatile_texture_count(terrain, terrain_subtype));
+	assert(texture_num >= 0 && texture_num < get_terrain_texture_info(terrain, terrain_subtype).count);
 
 	t_cached_ptr<t_metatile_texture>& texture = get_terrain_texture_ptr(terrain, terrain_subtype, texture_num);
 

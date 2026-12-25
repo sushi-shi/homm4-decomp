@@ -71,8 +71,8 @@ void t_adv_windmill::reset()
 	randomize_production();
 }
 
-// Retail bug: if the army has no hero, the music that is stopped here does not come back, as at the
-// dwelling.
+// Where the army has no hero, this returns without starting the music again; post_trigger of the
+// map does it then, as at the dwelling.
 VA(0x00477f70, 0x7ab)
 void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)
@@ -137,6 +137,8 @@ void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point
 		m_days_left = k_days_in_week;
 }
 
+// Retail bug: this runs after loading, too, and draws the production anew that
+// read() has just read.
 VA(0x00478720, 0xc4)
 void t_adv_windmill::place(t_adventure_map& map, t_adv_map_point const& point)
 {

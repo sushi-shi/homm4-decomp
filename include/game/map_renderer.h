@@ -32,7 +32,9 @@ namespace map_renderer_details
 class t_map_renderer_client
 {
 public:
+	// The buffer that the renderer draws a view of this size into.
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size) = 0;
+	// The parts of the view that have to be drawn anew, with update.
 	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
 	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size);
 
@@ -68,6 +70,9 @@ public:
 	t_map_renderer(t_map_renderer_client& client, t_abstract_adventure_map const& adventure_map);
 	virtual ~t_map_renderer();
 
+	// These tell all renderers of a map what has changed on it. The points are tiles.
+	// height_changes has for each object that now stands at another height the new
+	// height less the old one.
 	static void clear_obstacle_brush_layer_map(t_abstract_adventure_map const& adventure_map);
 	static void on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id);
 	static void on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id, int level,
@@ -78,7 +83,7 @@ public:
 	static void on_adv_object_removed(t_abstract_adventure_map const& adventure_map, t_abstract_adv_object const& object,
 	                                  t_level_map_point_2d const& point);
 	static void on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
-	// The points are tiles, for each level.
+	// The points have a set for each level.
 	static void on_multiple_adv_objects_placed(t_abstract_adventure_map const& adventure_map,
 	                                           t_vector_set<int> const&        object_ids,
 	                                           std::vector<t_vector_set<t_map_point_2d> > const& points,
@@ -89,8 +94,6 @@ public:
 	                                             t_vector_set<int> const&        object_ids);
 	static void on_rock_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
 	                                    t_vector_set<t_map_point_2d> const& points, t_vector_set<int> const& object_ids);
-	// The points are tiles. height_changes: for each object that stands on them, how
-	// much lower it is drawn now.
 	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
 	                               t_vector_set<t_map_point_2d> const& points);
 	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
@@ -112,7 +115,7 @@ public:
 	t_screen_rect                   get_adv_object_extent(int object_id) const;
 	t_abstract_adventure_map const& get_adventure_map() const;
 	t_map_point_2d                  get_map_point(t_screen_point const& point) const;
-	int                             get_team_view() const;
+	int                             get_team_view() const; // whose darkness is drawn; less than 0 shows everything
 	bool                            get_view_grid() const;
 	int                             get_view_level() const;
 	bool                            get_view_passability() const;
@@ -121,15 +124,18 @@ public:
 	void                            move_view(t_screen_point const& pos);
 	void                            move_view(t_screen_point const& pos, t_screen_point const& size);
 	void                            refresh();
+	void                            set_num_levels(int level_count);
 	void                            set_team_view(int team);
 	void                            set_view_grid(bool view_grid);
 	void                            set_view_level(int level);
 	void                            set_view_passability(bool view_passability);
 	bool                            subtile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const;
 	bool                            tile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const;
+	// Draws what has to be drawn anew in the rectangle.
 	void                            update(t_screen_rect const& rect);
 
 protected:
+	// For a class that is its own client and overrides the three functions below.
 	t_map_renderer(t_abstract_adventure_map const& adventure_map);
 
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);

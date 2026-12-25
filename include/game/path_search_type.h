@@ -1,8 +1,7 @@
 // What a search for a path over the adventure map is for. It decides which armies and
 // objects stand in the way.
 //
-// The names are ours and say who searches. Where no armies are named, only those
-// of the own team block.
+// The names say who searches. Where no armies are named, only those of the own team block.
 //
 // Evidence: the values are those that t_army::blocks_army (0x00524850) and the calls of it use, the
 // names come from the places that set them. 10 is set only in build_distance_points of the computer

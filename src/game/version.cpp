@@ -7,5 +7,5 @@
 // has nothing but the initializer of a unit that no symbol names.
 int get_installed_expansion()
 {
-	return 2;
+	return 2; // Winds of War
 }

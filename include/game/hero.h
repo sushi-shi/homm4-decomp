@@ -357,13 +357,13 @@ private:
 	int                                                     m_ai_spell_offense; // always 0 or -1, nothing computes it
 	int                                                     m_ai_importance;
 	t_town_type                                             m_alignment;
-	t_artifact                                              m_artifacts[k_artifact_slot_count]; // what the hero wears
+	t_artifact                                              m_artifacts[k_artifact_slot_hero_count]; // what the hero wears
 	std::string                                             m_biography;
 	int                                                     m_biography_id;
 	std::bitset<k_spell_count>                              m_book_spells; // of the books that the hero wears
 	t_counted_ptr<t_ownable_built_in_event>                 m_built_in_events[k_hero_scriptable_event_count];
 	std::vector<t_counted_ptr<t_ownable_continuous_event> > m_continuous_events;
-	std::string                                             m_model_name; // empty for the model of the town
+	std::string                                             m_model_name; // without a file of this name: like others of the town
 	std::string                                             m_ranged_model_name;
 	bool                                                    m_is_dead;
 	std::set<int>                                           m_eluded_armies;

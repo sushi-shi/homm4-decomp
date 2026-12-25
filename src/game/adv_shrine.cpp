@@ -58,6 +58,7 @@ namespace
 		return result;
 	}
 
+	// If the map forbids all spells of the shrine, it teaches a forbidden one.
 	VA(0x0046b310, 0x1f6)
 	t_spell pick_spell(t_town_type alignment, int level, std::bitset<k_spell_count> const& allowed_spells, t_adventure_map& map)
 	{
@@ -381,11 +382,8 @@ bool t_random_adv_shrine::preplacement(t_adventure_map& map, int pass)
 	case t_linkage_data::k_link_not_ready:
 		return true;
 	default:
-		// k_link_random, the answer for every object without a link, comes here too, so a
-		// debug build stops at every ordinary random shrine. That is odd, but the debug
-		// build does not decide it: `case k_link_random:` behind the assertion has the same
-		// size and the same calls.
 		assert(false);
+	case t_linkage_data::k_link_random:
 		m_alignment = random(k_town_might);
 		break;
 	}

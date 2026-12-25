@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_creature::add(const t_creature &)	1aca64102e53	equal to 2002
+t_creature::add(const t_creature &)	1aca64102e53	joining keeps only the spells of both, so the mark of Endurance goes and the movement stays; with copy_bonuses the spell can be repeated
 t_creature::can_add(const t_creature_stack &) const	85c095aaaa7b	equal to 2002
 t_creature::can_add(t_creature_type) const	b6e26461c276	equal to 2002
 t_creature::clone() const	b4dc509a214a	equal to 2002

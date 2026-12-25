@@ -32,7 +32,7 @@ bool read(std::streambuf& stream, t_string_vector& result)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool write(std::streambuf& stream, t_string_vector const& value)
 {
 	unsigned short count = value.size();
@@ -44,7 +44,7 @@ bool write(std::streambuf& stream, t_string_vector const& value)
 	{
 		length = value[i].length();
 		stream << length;
-		stream.sputn(value[i].c_str(), length);
+		stream.sputn(value[i].begin(), length);
 	}
 	return true;
 }

@@ -2,7 +2,6 @@
 name	hash	note
 t_carryover_artifact::t_carryover_artifact()	933bc1ff2256	0x5bcb20: reference to the element of m_artifacts
 t_carryover_artifact::t_carryover_artifact(const t_artifact &, t_player_color)	2f6b398768d2	0x5bcb20: reference to the element of m_artifacts
-t_carryover_data::add(const t_carryover_artifact &)	8e31e353f125	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::add_scenario_score(int, int)	2d23b5ebc8f3	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::clear()	c26439029e0b	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::get_scenario_score(int) const	84d498aa9cc1	0x5bcb20: reference to the element of m_artifacts

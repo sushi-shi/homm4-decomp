@@ -9,21 +9,6 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-inline bool t_password_challenge_listener::is_finished()
-{
-	if (m_is_cancelled)
-		return true;
-
-	t_entry_map::iterator entry;
-
-	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
-	{
-		if (!entry->second.has_answered)
-			return false;
-	}
-	return true;
-}
-
 VA(0x007d89a0, 0x120)
 t_password_challenge_listener::t_password_challenge_listener()
 {
@@ -46,6 +31,21 @@ void t_password_challenge_listener::add_player(t_player_color color, unsigned lo
 	entry.has_answered = false;
 	entry.password = password;
 	m_entries.insert(t_entry_map::value_type(color, entry));
+}
+
+bool t_password_challenge_listener::is_finished()
+{
+	if (m_is_cancelled)
+		return true;
+
+	t_entry_map::iterator entry;
+
+	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
+	{
+		if (!entry->second.has_answered)
+			return false;
+	}
+	return true;
 }
 
 VA(0x007d8e80, 0x15d)
@@ -124,7 +124,7 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 				get_network_manager()->send(entry->second.network_id, answer);
 			}
 			return true;
-		case k_message_password_canceled:
+		case k_message_password_cancelled:
 			m_is_cancelled = true;
 			if (m_dialog != 0 && m_dialog->is_open())
 				m_dialog->close();

@@ -194,7 +194,7 @@ void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 
 	if (hero == 0)
 		return;
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact const& artifact = hero->get_artifact(slot);
 
@@ -274,6 +274,9 @@ bool get_adjacent_space(t_adventure_map& map, t_adventure_object const* object, 
 
 } // namespace
 
+// Retail bug: update() only draws anew what the windows hold. The gold, the materials and the lists
+// of towns and armies stay those of the player before until the next turn of a human; see
+// t_adventure_frame::show_local_player().
 VA(0x00479710, 0x279)
 void request_player(t_adventure_map& map, t_player const* player, bool always)
 {
@@ -537,8 +540,10 @@ t_adventure_ai::~t_adventure_ai()
 // The block also has a new local: with one of 4 bytes the first flush stands where it does there.
 // None of the five calls has a name.
 //
-// Evidence: the forms with all these places that were built cost more than 74 tuples here. Either
-// the debug build's block was another one, or the right form was not among them.
+// Evidence: of 1,794 forms measured, the cheapest set with all these places costs 72 to 74 tuples,
+// the upper end of what fits here, and every set with a virtual function of m_map 77 or more. So
+// Complete's block probably has less in it than the debug build's, whose places then do not tell
+// what stands here.
 //
 // Evidence: no object with a destructor is built there, for the exception table has no state
 // without an action. Functions that are empty in the release are out: beside five copies of them no
@@ -3238,32 +3243,6 @@ t_ai_army_builder::t_ai_army_builder(t_adventure_ai const& ai, t_creature_array 
 	build_initial_armies(army, other);
 }
 
-// Finds out which of the two armies gets the best creatures.
-void t_ai_army_builder::init(t_creature_array const& army, t_creature_array const& other)
-{
-	if (m_prefers_first)
-	{
-		m_old_value = army.ai_value();
-		m_is_target_stronger = true;
-	}
-	else
-	{
-		float value = army.ai_value_including_dead();
-		float other_value = other.ai_value_including_dead();
-
-		if (value > other_value)
-		{
-			m_is_target_stronger = true;
-			m_old_value = value;
-		}
-		else
-		{
-			m_old_value = other_value;
-			m_is_target_stronger = false;
-		}
-	}
-}
-
 VA(0x00484da0, 0x239)
 void t_ai_army_builder::build_initial_armies(t_creature_array const& army, t_creature_array const& other)
 {
@@ -3357,6 +3336,32 @@ void t_ai_army_builder::transfer_armies(t_creature_array const& army, t_creature
 		}
 		m_strong_army.consolidate();
 		m_weak_army.consolidate();
+	}
+}
+
+// Finds out which of the two armies gets the best creatures.
+void t_ai_army_builder::init(t_creature_array const& army, t_creature_array const& other)
+{
+	if (m_prefers_first)
+	{
+		m_old_value = army.ai_value();
+		m_is_target_stronger = true;
+	}
+	else
+	{
+		float value = army.ai_value_including_dead();
+		float other_value = other.ai_value_including_dead();
+
+		if (value > other_value)
+		{
+			m_is_target_stronger = true;
+			m_old_value = value;
+		}
+		else
+		{
+			m_old_value = other_value;
+			m_is_target_stronger = false;
+		}
 	}
 }
 
@@ -4194,14 +4199,6 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 	}
 }
 
-void t_creature_purchaser::save_cost()
-{
-	if (m_uses_discretionary_funds)
-		m_cost = m_player->ai_get_discretionary_funds() - m_funds;
-	else
-		m_cost = m_player->get_funds() - m_funds;
-}
-
 // Retail bug: apply_charges pays before save_cost knows the cost. So what the computer buys at once
 // in a town is free: for a garrison, for an army that is there and for a town's caravan. What it
 // buys with pay_later and in dwellings is paid.
@@ -4225,6 +4222,14 @@ void t_creature_purchaser::go_shopping(t_town& town, t_creature_array& army, t_c
 		army.get_adventure_object()->update_state();
 	if (other != 0 && other->get_adventure_object() != 0)
 		other->get_adventure_object()->update_state();
+}
+
+void t_creature_purchaser::save_cost()
+{
+	if (m_uses_discretionary_funds)
+		m_cost = m_player->ai_get_discretionary_funds() - m_funds;
+	else
+		m_cost = m_player->get_funds() - m_funds;
 }
 
 VA(0x004887c0, 0x10f)

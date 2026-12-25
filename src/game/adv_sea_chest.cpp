@@ -149,6 +149,13 @@ void t_adv_sea_chest::initialize(t_adventure_map& map)
 	}
 }
 
+bool t_adv_sea_chest::write(std::streambuf& stream) const
+{
+	put<t_artifact_type>(stream, m_artifact);
+	put<int>(stream, m_gold);
+	return true;
+}
+
 VA(0x00469850, 0x79)
 bool t_adv_sea_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
@@ -157,17 +164,10 @@ bool t_adv_sea_chest::read(std::streambuf& stream, t_qualified_adv_object_type c
 	return true;
 }
 
-bool t_adv_sea_chest::write(std::streambuf& stream) const
-{
-	put<t_artifact_type>(stream, m_artifact);
-	put<int>(stream, m_gold);
-	return true;
-}
-
 float t_adv_sea_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
-	float     gold_value = player->get_material_value(k_gold) * 1350.0f;
+	float     gold_value = player->get_material_value(k_gold) * 1500.0f * 0.9f;
 
 	return gold_value + player->ai_get_artifact_value(k_artifact_treasure) * 0.1f;
 }

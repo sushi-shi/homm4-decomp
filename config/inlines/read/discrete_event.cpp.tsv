@@ -2,7 +2,7 @@
 name	hash	note
 -::to_base_map_format_version(int)	44f218f2509f	read beside 2002, nothing lost
 t_discrete_event::execute_effects(t_player &, t_adventure_frame *) const	02faa3b67101	read beside 2002, nothing lost
-t_discrete_event::read(std::streambuf &, int)	9b9d74465be4	read beside 2002, nothing lost
-t_discrete_event::read_from_map(std::streambuf &, int)	5a2ae166b646	read beside 2002, nothing lost
+t_discrete_event::read(std::streambuf &, int)	9b9d74465be4	the types of get and put are now those of the Mac's instances; nothing else changed; before: read beside 2002, nothing lost
+t_discrete_event::read_from_map(std::streambuf &, int)	5a2ae166b646	the types of get and put are now those of the Mac's instances; nothing else changed; before: read beside 2002, nothing lost
 t_discrete_event::t_discrete_event()	b4f911769096	read beside 2002, nothing lost
-t_discrete_event::write(std::streambuf &) const	c987ea85007e	read beside 2002, nothing lost
+t_discrete_event::write(std::streambuf &) const	c987ea85007e	the types of get and put are now those of the Mac's instances; nothing else changed; before: read beside 2002, nothing lost

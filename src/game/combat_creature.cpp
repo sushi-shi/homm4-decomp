@@ -93,22 +93,6 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield)
 	initialize();
 }
 
-// Takes over the spells that work on the stack; only the guardian angel stays there.
-void t_combat_creature::transfer_spells(t_creature_stack* stack)
-{
-	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-	{
-		if (!spell_is(spell, k_spell_property_combat, true))
-			continue;
-		if (stack->is_spell_active(spell))
-		{
-			set_spell(spell, t_combat_action_message(), get_spell_power(spell), k_spell_source_cast);
-			if (spell != k_spell_guardian_angel)
-				stack->set_spell(spell, false);
-		}
-	}
-}
-
 VA(0x005eb4a0, 0x73d)
 t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stack* stack, int place, t_creature_array const* army,
                                      double scale, bool defender)
@@ -566,6 +550,8 @@ static double get_estimated_hand_of_death_value(t_combat_creature const& caster,
 	return result;
 }
 
+// Retail bug: Fire Bolt has no value for the computer in the table of the spells. A caster who
+// knows nothing better counts as harmless.
 VA(0x005ec780, 0x31c)
 double t_combat_creature::get_ai_estimated_value(t_spell spell) const
 {
@@ -749,7 +735,7 @@ typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artif
 
 static void recharge_wands(t_combat_creature& creature)
 {
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact const&                      artifact = creature.get_artifact(slot);
 		t_artifact_effect_list const&          effects = artifact.get_effects();
@@ -1263,9 +1249,6 @@ int t_combat_creature::get_adjusted_number(int damage) const
 	return number > 0 ? number : 0;
 }
 
-// What an attack takes from the target in the end, for the forecasts of the computer player: with
-// the creatures that the gaze turns into stone, but not more than the target has left. A target
-// that can block does so in 3 of 10 attacks.
 VA(0x005ee990, 0x15a)
 static int adjust_projected_damage(t_combat_creature const& attacker, int number, t_attackable_object const& target, int previous_damage,
                                    int damage)
@@ -1417,6 +1400,18 @@ VA(0x005ef120, 0x79)
 int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell) const
 {
 	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
+}
+
+// Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
+// the spell active the number went down again, by the power of the spell or by `count`,
+// whichever is less. This version counts them all, so the angel finds no bodies of creatures
+// that were killed for good.
+//
+// Evidence: the code of July 2002 and of US 2.2 in both callers; its length is that of the 79 bytes
+// the debug build has more.
+void t_combat_creature::increase_permanent_death_count(int count)
+{
+	m_permanent_deaths += count;
 }
 
 // Dead in retail (never called): does the same as change_spell_points.
@@ -1684,12 +1679,6 @@ double t_combat_creature::get_combat_value() const
 	return sqrt(value * defense);
 }
 
-VA(0x005efea0, 0x8e)
-int t_combat_creature::get_hit_points() const
-{
-	return get_hit_points(k_spell_none);
-}
-
 int t_combat_creature::get_hit_points(t_spell ignored_spell) const
 {
 	int hit_points = m_creature_stack->get_hit_points();
@@ -1703,6 +1692,12 @@ int t_combat_creature::get_hit_points(t_spell ignored_spell) const
 	if (consider_active(k_spell_dragon_strength, k_spell_none, ignored_spell))
 		hit_points += hit_points;
 	return hit_points;
+}
+
+VA(0x005efea0, 0x8e)
+int t_combat_creature::get_hit_points() const
+{
+	return get_hit_points(k_spell_none);
 }
 
 int t_combat_creature::get_base_luck() const
@@ -1904,6 +1899,7 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 	case k_spell_summon_stinkbug:
 		duration = 1;
 		break;
+	// The text of the ability says one turn, that of the spell two.
 	case k_spell_terror:
 		duration = 2;
 		break;
@@ -2012,6 +2008,22 @@ void t_combat_creature::do_update_original_army(t_creature_array** armies)
 {
 	clear_all_spells(t_combat_action_message());
 	t_abstract_combat_creature::do_update_original_army(armies);
+}
+
+// Takes over the spells that work on the stack; only the guardian angel stays there.
+void t_combat_creature::transfer_spells(t_creature_stack* stack)
+{
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (!spell_is(spell, k_spell_property_combat, true))
+			continue;
+		if (stack->is_spell_active(spell))
+		{
+			set_spell(spell, t_combat_action_message(), get_spell_power(spell), k_spell_source_cast);
+			if (spell != k_spell_guardian_angel)
+				stack->set_spell(spell, false);
+		}
+	}
 }
 
 VA(0x005f0950, 0x63)
@@ -2238,6 +2250,8 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	return length >> 4;
 }
 
+// Retail bug: under the lowered bridge of an open gate lies the moat. Who stands there counts as
+// standing in the water, though the search for ways leaves out the cells with has_gate().
 static bool check_water(t_combat_creature const& creature)
 {
 	t_battlefield&            battlefield = creature.get_battlefield();
@@ -2840,18 +2854,6 @@ bool t_combat_creature::check_flinch(t_combat_action_message const& message)
 		return false;
 	set_animation(k_combat_actor_action_flinch, message);
 	return true;
-}
-
-// Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
-// the spell active the number went down again, by the power of the spell or by `count`,
-// whichever is less. This version counts them all, so the angel finds no bodies of creatures
-// that were killed for good.
-//
-// Evidence: the code of July 2002 and of US 2.2 in both callers; its length is that of the 79 bytes
-// the debug build has more.
-void t_combat_creature::increase_permanent_death_count(int count)
-{
-	m_permanent_deaths += count;
 }
 
 VA(0x005f3cb0, 0x6c)
@@ -4702,7 +4704,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	::write(stream, m_unused_values, sizeof(m_unused_values));
 	put<short>(stream, m_block_chance);
 	put<short>(stream, m_default_spell);
-	put<unsigned char>(stream, m_is_defending);
+	put<signed char>(stream, m_is_defending);
 	put<short>(stream, m_defense_bonus);
 	::write(stream, m_defense_factors, sizeof(m_defense_factors));
 	put<unsigned char>(stream, m_got_bad_luck);

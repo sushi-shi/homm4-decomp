@@ -1723,12 +1723,6 @@ bool t_bitmap_layer_24::write(std::streambuf& stream) const
 	return true;
 }
 
-// Nothing cuts a layer before it has the colors of the screen.
-t_bitmap_layer* t_bitmap_layer_24::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
-{
-	return 0;
-}
-
 namespace
 {
 	// Colors of 24 bits from the table of a layer.
@@ -1972,4 +1966,10 @@ void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 		break;
 	}
 	}
+}
+
+// Nothing cuts a layer before it has the colors of the screen.
+t_bitmap_layer* t_bitmap_layer_24::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
+{
+	return 0;
 }

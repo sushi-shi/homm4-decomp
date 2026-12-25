@@ -131,6 +131,7 @@ namespace
 		k_artifact_potion_of_precognition,
 		k_artifact_none
 	};
+	// The help text of the Arsenal does not name the shield.
 	DATA(0x00a5b060)
 	static t_artifact_type k_might_arms[] =
 	{

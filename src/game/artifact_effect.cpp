@@ -121,7 +121,7 @@ bool t_artifact_effect::read(std::streambuf& stream)
 {
 	m_target = t_artifact_target(get<unsigned char>(stream));
 	get<unsigned char>(stream); // nothing asks for this byte
-	m_amount = get<unsigned long>(stream);
+	m_amount = get<long>(stream);
 	return true;
 }
 
@@ -136,7 +136,7 @@ bool t_artifact_effect::write(std::streambuf& stream) const
 {
 	put<unsigned char>(stream, m_target);
 	put<unsigned char>(stream, 0);
-	put<unsigned long>(stream, m_amount);
+	put<long>(stream, m_amount);
 	return true;
 }
 

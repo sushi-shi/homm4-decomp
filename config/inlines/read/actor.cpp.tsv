@@ -17,7 +17,7 @@ t_actor::get_shadow_rect(unsigned long) const	5c8b35bc0a79	equal to 2002
 t_actor::has_action(t_adv_actor_action_id) const	ad7a0c227a02	equal to 2002
 t_actor::is_actor() const	11664b9bcd20	equal to 2002
 t_actor::on_model_changed()	85a8b9ea56d1	equal to 2002
-t_actor::read(std::streambuf &, int)	c4d88d883ae4	equal to 2002
+t_actor::read(std::streambuf &, int)	e81b777e7cd6	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002
 t_actor::set_action(t_adv_actor_action_id)	3930e1ef92b1	equal to 2002
 t_actor::set_direction(t_direction)	35a9357daf2c	equal to 2002
 t_actor::set_frame(int)	185743e8915a	equal to 2002

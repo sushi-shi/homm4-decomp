@@ -15,7 +15,7 @@ char const t_resource_traits<t_metatile_texture_24>::prefix[] = "terrain";
 DATA(0x0098c838)
 char const t_resource_traits<t_metatile_texture_24>::extension[] = "psd";
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_adventure_tile_texture::t_adventure_tile_texture(std::vector<unsigned char>& data,
                                                    int const (&offsets)[k_adventure_tile_width])
 {
@@ -93,7 +93,7 @@ bool t_metatile_texture_24::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_metatile_texture_24::write(std::streambuf& stream) const
 {
 	for (int i = 0; i < ELEMENTS_OF(m_tiles); i++)

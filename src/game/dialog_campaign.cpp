@@ -268,6 +268,8 @@ void t_scenario_dialog::create_buttons()
 	set_help(pause_button, help, "pause_button");
 }
 
+// Retail bug: from the second scenario on the button for the guards cannot be pressed, but it shows
+// the preference for new games. The campaign goes on with what it began with, which can differ.
 VA(0x00679e60, 0xcbd)
 void t_scenario_dialog::create_icons()
 {
@@ -414,6 +416,8 @@ static t_external_string const k_text_scenario_info("scenario_info.campaign");
 DATA(0x00ab80f0)
 static t_external_string const k_text_scenario_details("scenario_details.campaign");
 
+// Retail bug: set_music_volume writes the quieter music into the configuration too. If the game
+// ends while this window is open, the music stays quieter at the next start.
 VA(0x0067b740, 0x48f)
 void t_scenario_dialog::initialize()
 {

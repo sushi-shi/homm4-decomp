@@ -1,6 +1,6 @@
 /*
- * The data of GameSpy's query and reporting code: what the program keeps of a library whose functions LINK dropped, because the game
- * never calls them. Written from the bytes of the program; the names of the variables are ours.
+ * The data of GameSpy's query and reporting code. The game never calls the functions of that library, so the linker kept only
+ * this. Written from the bytes of the program; the names of the variables are ours.
  *
  * PLACEHOLDER (docs/cleanup/levers.md): the buffers and the function at the end. The function only names what the functions of the
  * library asked Windows for, since LINK's order of the imports and the Rich header count names that nobody uses in the end. That

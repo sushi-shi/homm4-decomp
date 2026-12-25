@@ -109,14 +109,15 @@ t_mouse_window* t_spell_displacement::get_cursor(int direction)
 	return cursor.window;
 }
 
-int const k_max_displacement = 8; // cells
-
 // The last cell in that direction that has room for the creature.
 //
 // Retail bug: the text says 2 yards, that is 6 cells. This goes up to 8.
 VA(0x00860120, 0x17a)
 t_map_point_3d find_displacement_destination(t_combat_creature const& creature, t_map_point_2d direction)
 {
+	int const k_max_displacement = 8; // cells
+	int const k_max_distance = k_max_displacement * k_max_displacement;
+
 	t_battlefield& battlefield = creature.get_battlefield();
 	t_map_point_2d start = creature.get_cell_position();
 	t_map_point_2d sum;
@@ -136,7 +137,7 @@ t_map_point_3d find_displacement_destination(t_combat_creature const& creature, 
 		sum += direction;
 
 		offset = sum / steps;
-		if (offset.row * offset.row + offset.column * offset.column > k_max_displacement * k_max_displacement)
+		if (offset.row * offset.row + offset.column * offset.column > k_max_distance)
 			break;
 		cell = start + offset;
 		if (!battlefield.can_place(creature, cell))

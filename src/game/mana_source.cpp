@@ -9,6 +9,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_group_window.h"
 #include "creature_icon_window.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "hero.h"
@@ -169,7 +170,7 @@ int t_mana_source::get_charge_rate() const
 {
 	int type = get_major_subtype();
 
-	assert(type < sizeof(k_charge_rates) / sizeof(k_charge_rates[0]));
+	assert(type < ELEMENTS_OF(k_charge_rates));
 	return k_charge_rates[type];
 }
 

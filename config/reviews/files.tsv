@@ -875,7 +875,7 @@ include/game/main_window.h	0	0
 include/game/mana_leech.h	0	0	
 src/game/mana_leech.cpp	7	0	
 include/game/mana_source.h	0	0	
-src/game/mana_source.cpp	8	0	
+src/game/mana_source.cpp	8	1	
 include/game/map_header.h	0	0	
 src/game/map_header.cpp	1	0	
 include/game/map_point_2d.h	26	0	
@@ -1301,7 +1301,7 @@ include/game/spell_ai_importance_map.h	0	0	-
 src/game/spell_ai_importance_map.cpp	2	0	-
 include/game/spell_artifact_cost.h	0	0	-
 src/game/spell_artifact_cost.cpp	3	0	-
-src/game/spell_displacement.cpp	12	1	get_cursor: one call without arguments of the new window in 2002 is not known
+src/game/spell_displacement.cpp	12	2	get_cursor: one call without arguments of the new window in 2002 is not known
 include/game/spell_effect_window.h	0	0	-
 src/game/spell_effect_window.cpp	6	0	-
 include/game/spell_icon.h	0	0	-

@@ -114,6 +114,39 @@ src/game/adv_actor_model.cpp	15	0
 include/game/adv_actor_model.h	2	0	
 src/game/adv_actor_model_cache.cpp	15	0	
 include/game/adv_actor_model_cache.h	0	0	
+include/game/adventure_event_functions.h	0	0	-
+include/game/adventure_event_playback_base.h	0	0	-
+src/game/adventure_event_playback_base.cpp	7	0	-
+include/game/adventure_events_base.h	4	0	-
+src/game/adventure_events_base.cpp	18	0	-
+include/game/adventure_events_create_caravan.h	0	0	-
+src/game/adventure_events_create_caravan.cpp	7	0	-
+include/game/adventure_events_destroy_caravan.h	0	0	-
+src/game/adventure_events_destroy_caravan.cpp	7	0	-
+include/game/adventure_events_look_trigger.h	0	0	-
+src/game/adventure_events_look_trigger.cpp	6	0	-
+include/game/adventure_events_mover.h	0	0	-
+src/game/adventure_events_mover.cpp	12	0	preprocess_path: the debug build has an int more, set to 0 and not read, and one byte
+include/game/adventure_events_place.h	0	0	-
+src/game/adventure_events_place.cpp	6	0	-
+include/game/adventure_events_playback.h	0	0	-
+src/game/adventure_events_playback.cpp	13	1	-
+include/game/adventure_events_remove.h	0	0	-
+src/game/adventure_events_remove.cpp	7	0	-
+include/game/adventure_events_set_action.h	0	0	a member that nothing uses has no name
+src/game/adventure_events_set_action.cpp	6	0	-
+include/game/adventure_events_set_owner.h	0	0	a member that nothing uses has no name
+src/game/adventure_events_set_owner.cpp	8	0	the constructor for an army: 7 bytes of the debug build, a constant in a local, are not explained
+include/game/adventure_events_spells_effect.h	0	0	-
+src/game/adventure_events_spells_effect.cpp	7	0	-
+include/game/adventure_events_teleport.h	0	0	-
+src/game/adventure_events_teleport.cpp	6	0	-
+include/game/adventure_events_update.h	0	0	-
+src/game/adventure_events_update.cpp	7	0	-
+include/game/adventure_events_update_caravan.h	0	0	-
+src/game/adventure_events_update_caravan.cpp	8	0	-
+include/game/adventure_events_visiblity.h	0	0	-
+src/game/adventure_events_visiblity.cpp	6	0	-
 
 # 2: adventure_frame to attackable_obstacle
 include/game/adventure_frame_listener.h	1	0	-
@@ -192,6 +225,17 @@ include/game/artifact_spell_icon.h	0	0	-
 src/game/artifact_spell_icon.cpp	3	0	-
 include/game/artifact_spell_immunity.h	0	0	-
 include/game/artifact_type.h	0	0	-
+include/game/adventure_sounds.h	7	0	-
+src/game/adventure_sounds.cpp	17	1	handle_adventure_sound_minimization is 8 bytes longer in the debug build
+include/game/ai_value.h	1	0	-
+src/game/ai_value.cpp	100	2	ai_value_of_magic_skill_increase calls one function more in the debug build, which nothing names
+include/game/army.h	10	0	-
+src/game/army.cpp	103	0	-
+include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
+src/game/army_dialog_base.cpp	54	0	-
+include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess
+src/game/army_list_window.cpp	21	0	-
+include/game/artifact_props.h	57	0	-
 include/game/attack.h	0	0	-
 src/game/attack.cpp	19	0	resolve names the ids of the creatures in front of three rolls and not of the fourth
 include/game/attack_angle.h	0	0	-
@@ -368,6 +412,8 @@ include/game/combat_context.h	9	0	-
 include/game/combat_context_adv_object.h	0	0	-
 include/game/combat_context_army.h	0	0	-
 src/game/combat_context_army.cpp	6	0	-
+include/game/battlefield.h	48	0	select_targets(position, radius), declared and nowhere defined or called, is gone; k_combat_random names of 1, 0x19 and 0x1a come with the purposes
+src/game/battlefield.cpp	296	4	new Retail bug: twice (begin_melee_retaliation, begin_ranged_retaliation); enemy_adjacent of 2002 is back; three `->` of the map on list iterators have no known place (sema shape --helpers); change_model takes the height of the old footprint
 
 # 4: combat_context_coliseum to default_artifacts
 include/game/combat_context_coliseum.h	0	0	the names of the members are ours
@@ -381,6 +427,8 @@ include/game/combat_escape_data.h	3	1	public members, and getters that only repo
 src/game/combat_escape_data.cpp	4	1	-
 include/game/combat_flinch.h	1	0	-
 src/game/combat_flinch.cpp	2	0	-
+include/game/combat_footprint.h	3	0	-
+src/game/combat_footprint.cpp	8	0	-
 include/game/combat_grid_colors.h	0	0	the names are ours, the odd and the even squares those of the table
 src/game/combat_grid_colors.cpp	2	1	-
 include/game/combat_header_table.h	1	0	-
@@ -401,6 +449,7 @@ src/game/combat_object_model_cache.cpp	6	0	-
 include/game/combat_object_registration.h	2	0	-
 src/game/combat_object_registration.cpp	4	0	-
 include/game/combat_object_type.h	0	0	the names of the values are ours
+src/game/combat_object_visitor.cpp	0	0	-
 include/game/combat_obstacle_placer.h	0	0	unknown_1, which nothing reads
 src/game/combat_obstacle_placer.cpp	20	9	the locals of clear_start_positions are called after what they hold first
 include/game/combat_obstruction_finder.h	0	0	-
@@ -426,6 +475,8 @@ include/game/combat_spell_cell_target.h	0	0	-
 src/game/combat_spell_cell_target.cpp	8	0	-
 include/game/combat_spell_registration.h	3	0	-
 src/game/combat_spell_registration.cpp	4	0	-
+include/game/combat_spell_single_target.h	2	0	-
+src/game/combat_spell_single_target.cpp	220	0	-
 include/game/combat_start_position.h	0	0	-
 src/game/combat_start_position.cpp	0	0	-
 include/game/combat_target.h	6	0	-
@@ -446,6 +497,7 @@ include/game/compression.h	0	0	-
 include/game/configuration.h	0	0	-
 src/game/configuration.cpp	18	0	-
 include/game/conservatory_spell_counts.h	0	0	-
+src/game/conservatory_spell_counts.cpp	0	0	the names are ours
 include/game/constructor_failure.h	4	0	the two texts are ours
 include/game/continuous_event.h	1	0	-
 src/game/continuous_event.cpp	2	0	-
@@ -459,9 +511,13 @@ include/game/counted_object.h	6	0	-
 include/game/counted_ptr.h	33	0	-
 include/game/create_creature_button.h	0	0	-
 src/game/create_creature_button.cpp	1	0	-
+include/game/creature.h	1	0	-
+src/game/creature.cpp	55	0	-
 include/game/creature_ability.h	0	0	-
 include/game/creature_ability_properties.h	0	0	-
 src/game/creature_ability_properties.cpp	7	0	-
+include/game/creature_array.h	20	0	-
+src/game/creature_array.cpp	93	0	-
 include/game/creature_array_window.h	15	0	the names of the layouts and of the kinds of change are ours
 src/game/creature_array_window.cpp	47	0	-
 include/game/creature_array_wrapper.h	0	0	-
@@ -472,8 +528,14 @@ include/game/creature_detail_display.h	1	0	-
 src/game/creature_detail_display.cpp	8	0	-
 include/game/creature_icon_window.h	0	0	-
 src/game/creature_icon_window.cpp	3	0	-
+include/game/creature_info_window.h	2	0	-
+src/game/creature_info_window.cpp	16	0	-
 include/game/creature_purchaser.h	0	0	-
 include/game/creature_rings.h	0	0	-
+include/game/creature_select_window.h	3	0	-
+src/game/creature_select_window.cpp	13	0	-
+include/game/creature_stack.h	9	0	-
+src/game/creature_stack.cpp	126	0	-
 include/game/creature_type.h	0	0	-
 src/game/creature_type.cpp	2	0	-
 include/game/cross_campaign_carryover.h	2	0	-
@@ -486,6 +548,12 @@ include/game/day_scroll_window.h	0	0	-
 src/game/day_scroll_window.cpp	5	0	-
 include/game/debug_message.h	0	0	-
 src/game/debug_message.cpp	4	0	the texts of the two functions are ours
+include/game/creature_bank.h	0	0	-
+src/game/creature_bank.cpp	25	0	two errors of the original; set_reward is a byte longer than in 2002
+include/game/creature_traits.h	2	0	-
+src/game/creature_traits.cpp	24	0	2002 has is_ownable, whose two creatures nothing names
+include/game/default_artifacts.h	0	0	-
+src/game/default_artifacts.cpp	96	0	k_artifact_effect_creature_defense of Angel's Blade should be k_artifact_effect_demon_slayer
 
 # 5: default_heroes to help_balloon
 include/game/default_heroes.h	4	0	-
@@ -904,6 +972,23 @@ include/game/resource_file_dir.h	8	0	-
 include/game/resource_traits.h	0	0	-
 include/game/respawn_point.h	2	0	-
 include/game/resurrect_heroes.h	0	0	-
+include/game/resurrection_spell.h	0	0	-
+include/game/run_combat.h	0	0	-
+include/game/sanctuary.h	0	0	-
+include/game/saved_combat.h	2	0	-
+include/game/saved_game_header.h	0	0	-
+include/game/scale_bitmap.h	0	0	-
+include/game/scaled_adventure_map_drawer.h	0	0	-
+include/game/scaled_animation_cache.h	3	0	-
+include/game/scenario_cut_scene_id.h	0	0	-
+include/game/scenario_cut_scene_info.h	4	0	-
+include/game/scenario_info_window.h	0	0	-
+include/game/school_of_magic.h	0	0	-
+include/game/score_computer.h	0	0	-
+include/game/screen_point.h	20	0	-
+include/game/screen_rect.h	27	0	-
+include/game/screen_resolution.h	0	0	-
+include/game/script_action_execution_context.h	1	0	-
 src/game/new_map_options_dialog.cpp	22	0	-
 src/game/null_grail_data_source.cpp	2	0	-
 src/game/obelisk_data.cpp	6	1	-
@@ -934,7 +1019,7 @@ src/game/placed_event_trigger.cpp	15	0	-
 src/game/play_combat_animation.cpp	4	0	two calls of the constructor in 2002 are not known
 src/game/play_combat_flight.cpp	7	1	2002 has compute_next_waypoint in another form
 src/game/play_combat_walk.cpp	7	0	-
-src/game/player.cpp	98	0	ai_calculate_resource_demand takes the three options with the least value, without a note
+src/game/player.cpp	98	0	-
 src/game/player_color.cpp	1	0	-
 src/game/player_scroll_window.cpp	4	0	-
 src/game/popup_window.cpp	15	0	-
@@ -1071,6 +1156,18 @@ src/game/resource_file.cpp	4	0	-
 src/game/resource_file_dir.cpp	13	2	write has the assert and the pointer of 2002; allocate fills one block for both pieces, as the sizes of 2002 say
 src/game/respawn_point.cpp	6	0	-
 src/game/resurrect_heroes.cpp	1	0	-
+src/game/resurrection_spell.cpp	59	0	-
+src/game/run_combat.cpp	10	0	-
+src/game/sanctuary.cpp	30	0	-
+src/game/saved_combat.cpp	26	0	-
+src/game/scale_bitmap.cpp	6	0	-
+src/game/scaled_adventure_map_drawer.cpp	17	0	-
+src/game/scaled_animation_cache.cpp	3	0	-
+src/game/scenario_cut_scene_id.cpp	10	0	-
+src/game/scenario_cut_scene_info.cpp	6	0	-
+src/game/scenario_info_window.cpp	5	0	-
+src/game/school_of_magic.cpp	16	0	-
+src/game/score_computer.cpp	6	0	-
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-
@@ -1272,7 +1369,6 @@ include/game/window_rect.h	1	0	-
 include/game/windows_rect.h	2	0	-
 include/game/town.h	13	0	-
 src/game/town.cpp	150	1	read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
-include/game/tile_color_map.h	1	0	nothing sets m_max_color, and nothing makes such a map; the names are ours
 include/game/tile_color_table.h	0	0	-
 src/game/tile_color_table.cpp	3	0	-
 src/game/unit_3c87d0.cpp	0	0	-

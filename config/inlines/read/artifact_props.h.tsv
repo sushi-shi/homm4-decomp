@@ -5,5 +5,6 @@ t_artifact_prop::create_movement(int, bool, bool)	9f499f313fd8	not in 2002, name
 t_artifact_prop::create_skill(t_skill_type, int)	6d28a1fa026b	not in 2002, name and form are ours: it stands for what constructs this effect in the header there, as the order of the instances shows; nobody calls it
 t_artifact_prop::create_spell_charges(t_spell, int, int)	f90e90d935ca	not in 2002, name and form are ours: it stands for what constructs this effect in the header there, as the order of the instances shows; nobody calls it
 t_artifact_prop::create_spell_with_attack(t_spell, bool, bool, int)	e45367a39ed7	not in 2002, name and form are ours: it stands for what constructs this effect in the header there, as the order of the instances shows; nobody calls it
+t_artifact_prop::t_aligned_bonus_base::init(t_town_type, int, int, int, t_artifact_target)	871682eca30f	equal to 2002
 t_artifact_prop::t_combined_effect::get_artifacts() const	5739e5cefd0e	returns the member; not in 2002, which has no sets of artifacts
 t_artifact_prop::t_combined_effect::get_set() const	3c5735318a08	returns the member; not in 2002, which has no sets of artifacts

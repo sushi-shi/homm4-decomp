@@ -407,12 +407,13 @@ static bool unblock_paths(t_combat_creature& creature);
 VA(0x005e46b0, 0x673)
 void t_combat_ai_melee_action::perform_action()
 {
-	t_battlefield&          battlefield = m_battlefield;
-	t_combat_creature&      actor = *battlefield.get_acting_creature();
-	t_ai_combat_data_cache& cache = battlefield.get_data_cache(); // Dead in retail (never read)
-	// Evidence: the debug build makes one more call behind it, with the creature and one member of
-	// the action, such as can_see_cell(actor, m_attack_angle.position), and keeps its result;
-	// Complete does not.
+	t_battlefield&     battlefield = m_battlefield;
+	t_combat_creature& actor = *battlefield.get_acting_creature();
+	// Evidence: the debug build asks for the data cache here and makes one more call, with the
+	// creature and one member of the action, such as can_see_cell(actor,
+	// m_attack_angle.position), and keeps its result. Complete does neither: with a local for the
+	// cache alone our code is still exact, but the Chinese edition, which another compiler made,
+	// has two sums the other way.
 
 	if (!actor.is_waiting() && !actor.get_ai_data().is_nudged && !actor.has_ability(k_ability_berserk)
 	    && battlefield.get_difficulty() >= k_difficulty_advanced

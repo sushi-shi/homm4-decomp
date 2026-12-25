@@ -4319,6 +4319,56 @@ void t_battlefield::remove_threat(t_combat_creature* creature)
 	}
 }
 
+// Dead in retail (never called): whether an enemy would interfere with the creature if it stood in
+// the cell `position`. The test is that of t_combat_ai::would_interfere, for every enemy on the
+// field. The game asks only about the cell where the creature stands, with the form below.
+//
+// Evidence: the debug build has the function here, in front of the form with one parameter; the
+// size (0x1e9) and all 22 calls agree with it. The angle is a product there, not get_angle.
+bool t_battlefield::enemy_adjacent(t_combat_creature const& creature, t_map_point_2d const& position) const
+{
+	t_map_point_2d                         center;
+	t_combat_creature_list::const_iterator end = m_creatures.end();
+	t_combat_creature_list::const_iterator it;
+
+	if (creature.is_in_tower())
+		return false;
+
+	int half_size = creature.get_half_footprint_size();
+
+	center = position;
+	center <<= 4;
+	center.row += half_size;
+	center.column += creature.get_half_footprint_size();
+	for (it = m_creatures.begin(); it != end; it++)
+	{
+		t_combat_creature const& other = **it;
+
+		if (creature.is_friendly(other) || !other.is_awake())
+			continue;
+
+		int distance = other.get_edge_subcell_distance(center);
+		int maximum_distance = ((other.get_attack_range() + 1) << 4) + half_size;
+
+		if (distance > maximum_distance)
+			continue;
+
+		int angle = get_angle(other.get_footprint_center(), center);
+		int other_angle = other.get_current_direction() * 45;
+
+		if (get_difference(angle, other_angle) * 2 <= other.get_arc_threat())
+			return true;
+	}
+	return false;
+}
+
+bool t_battlefield::enemy_adjacent(t_combat_creature const& creature) const
+{
+	t_combat_creature_list const& creatures = m_data_cache.get_interferes_with_creature_list(creature);
+
+	return !creatures.empty();
+}
+
 VA(0x00572370, 0x2be)
 void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position, bool* result) const
 {
@@ -5968,7 +6018,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 {
 	int            version = get<unsigned short>(stream);
 	unsigned short object_version;
-	unsigned int   count = 0;
+	long           count = 0;
 	int            i;
 
 	if (version < 0 || version > k_battlefield_version)
@@ -5997,7 +6047,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		memset(m_retreat_checked, 0, sizeof(m_retreat_checked));
 	if (version < 5)
 	{
-		get<int>(stream);
+		get<long>(stream);
 		m_next_battlefield_id = 1;
 		m_next_stationary_object_id = 1;
 		object_version = 0;
@@ -6012,7 +6062,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	t_combat_reader reader(*this, stream, object_version);
 
 	m_objects.clear();
-	count = get<unsigned int>(stream);
+	count = get<long>(stream);
 	while (count-- != 0)
 	{
 		t_abstract_combat_object* object = reader.read_abstract_object();
@@ -6032,7 +6082,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	m_gate = reader.read_gate();
 	::read(stream, m_initial_hits, sizeof(m_initial_hits));
 	assert(m_animation_count == 0);
-	count = get<unsigned int>(stream);
+	count = get<long>(stream);
 	while (count-- != 0)
 	{
 		t_combat_creature* creature = reader.read_creature();
@@ -6041,7 +6091,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	}
 	m_state = k_combat_state_none;
 	m_turn = get<unsigned long>(stream);
-	count = get<unsigned int>(stream);
+	count = get<long>(stream);
 	m_castle_objects.clear();
 	while (count-- != 0)
 	{
@@ -6168,14 +6218,14 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	stop = m_objects.end();
 
-	int count = m_objects.size();
+	long count = m_objects.size();
 
 	for (object = m_objects.begin(); object != stop; ++object)
 	{
 		if ((*object)->get_object_type() == k_combat_object_unsaved)
 			count--;
 	}
-	put<int>(stream, count);
+	put<long>(stream, count);
 	for (object = m_objects.begin(); object != stop; ++object)
 	{
 		if ((*object)->get_object_type() != k_combat_object_unsaved)

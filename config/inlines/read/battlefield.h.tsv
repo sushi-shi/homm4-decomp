@@ -11,7 +11,6 @@ t_battlefield::creatures_begin()	368af796c76a	end_combat: creature outside of th
 t_battlefield::creatures_begin() const	368af796c76a	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::creatures_end()	c593cba8cee9	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::creatures_end() const	c593cba8cee9	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::enemy_adjacent(const t_combat_creature &) const	e99708519da9	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_armies()	54dec9743e1e	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_base_height() const	cdf47471b066	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_castle_level() const	da664e9b52b8	end_combat: creature outside of the loops, armies and players as locals

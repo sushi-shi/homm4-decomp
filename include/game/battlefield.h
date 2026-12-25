@@ -299,7 +299,6 @@ public:
 	void                      sanctuary_cast(bool defender);
 	void                      select_next_creature();
 	void                      select_targets(t_combat_creature_list const& targets);
-	void                      select_targets(t_map_point_2d const& position, int radius);
 	void                      select_targets(t_map_point_2d const& position, t_combat_creature const& attacker);
 	void                      set_auto_combat(bool is_local, bool enabled);
 	void                      set_buttons();
@@ -377,12 +376,8 @@ public:
 	bool                                can_see(t_combat_creature const& creature, t_combat_creature const& target) const;
 	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position) const;
 	bool                                can_shoot(t_combat_creature const& creature) const;
-	bool                                enemy_adjacent(t_combat_creature const& creature) const
-	{
-		t_combat_creature_list const& creatures = m_data_cache.get_interferes_with_creature_list(creature);
-
-		return !creatures.empty();
-	}
+	bool                                enemy_adjacent(t_combat_creature const& creature, t_map_point_2d const& position) const;
+	bool                                enemy_adjacent(t_combat_creature const& creature) const;
 	t_combat_creature_list::iterator    creatures_begin()
 	{
 		return m_creatures.begin();

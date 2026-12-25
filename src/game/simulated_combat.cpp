@@ -55,6 +55,12 @@ t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack* stack
 	m_first_casualty_time = -1;
 }
 
+// For the computer's forecast of a combat that is already being played.
+//
+// Retail bug: the loop over the spells does nothing. The base class has copied the effects with
+// everything else, so each spell is active already and set_spell() returns at once. And what it
+// would do to offense and defense initialize() sets anew when the combat runs. So the forecast does
+// not know the blessings and curses that raise or lower the offense and defense of the creatures.
 VA(0x008456b0, 0x2d7)
 t_simulated_combat_creature::t_simulated_combat_creature(t_combat_creature const& creature)
 	: t_abstract_combat_creature(creature), m_grail_data(creature.get_grail_data())
@@ -292,8 +298,8 @@ void t_simulated_combat_creature::set_spell(t_spell spell, int power, t_spell_so
 	set_spell(spell, t_combat_action_message(), power, source);
 }
 
-// For a blessing or a curse `power` is what the skill of the caster adds, in percent; for the other
-// spells it is hit points.
+// For a blessing or a curse `power` is what the spells that work on the caster add, in percent; for
+// the other spells it is hit points.
 VA(0x00846000, 0x2f0)
 void t_simulated_combat_creature::set_spell(t_spell spell, t_combat_action_message const& message, int power,
                                             t_spell_source source)
@@ -504,10 +510,10 @@ void t_simulated_combat::cast_damage(t_simulated_combat_creature& caster, t_spel
 
 // Retail bug: a damage spell that hits all creatures costs its spell points and does nothing. It
 // goes the way of the enchantments, and set_spell() only marks it as active. So a hero who knows
-// Armageddon, Plague or Holy Shout can waste turns in a quick combat.
+// Armageddon, Plague, Holy Shout or Life Drain can waste turns in a quick combat.
 //
-// Evidence: these three have "Mass Effect" and the type "damage" in table.Spells. Holy Shout is
-// k_spell_divine_retribution.
+// Evidence: these four, and no other spell, have "Mass Effect" and the type "damage" in
+// table.Spells. Holy Shout is k_spell_divine_retribution.
 VA(0x00846f30, 0x2c8)
 void t_simulated_combat::cast_spell(t_simulated_combat_creature& caster, t_spell spell, t_simulated_combat_creature* target,
                                     t_simulated_combat_creature* second_target)
@@ -1210,8 +1216,13 @@ void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* a
 	                                    m_keeps_artifacts, are_real_armies, new_army, m_escape_data);
 }
 
-// The fastest creature that has not moved yet; of two equally fast ones that of the side whose turn
-// was not the last.
+// The fastest creature that has not moved yet. The last one that moved belongs to the defender if
+// `last_defender` is true.
+//
+// Retail bug: of two equally fast creatures it takes the one of the side that moved last. In a
+// combat that is played it is the other side's turn (t_combat_creature::moves_before). So here all
+// creatures of one speed on one side move before the first one of the other side, and if nobody has
+// moved yet the defender begins, where in the played combat the attacker does.
 VA(0x00848a80, 0x76)
 t_simulated_combat_creature* t_simulated_combat::select_next_creature(bool last_defender)
 {

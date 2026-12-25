@@ -218,13 +218,13 @@ VA(0x00853f00, 0x415)
 static void set_requirements()
 {
 	// Each primary skill with its secondary skills.
-	t_skill_type const secular_skills[][k_secondary_skill_count + 1] = {
+	t_skill_type const k_secular_skills[][k_secondary_skill_count + 1] = {
 		{ k_skill_tactics, k_skill_offense, k_skill_defense, k_skill_leadership },
 		{ k_skill_toughness, k_skill_combat, k_skill_archery, k_skill_resistance },
 		{ k_skill_scouting, k_skill_pathfinding, k_skill_seamanship, k_skill_stealth },
 		{ k_skill_nobility, k_skill_estates, k_skill_mining, k_skill_diplomacy },
 	};
-	t_skill_type const magic_skills[][k_secondary_skill_count + 1] = {
+	t_skill_type const k_magic_skills[][k_secondary_skill_count + 1] = {
 		{ k_skill_life, k_skill_healing, k_skill_spirit, k_skill_resurrection },
 		{ k_skill_order, k_skill_enchantment, k_skill_mind, k_skill_charm },
 		{ k_skill_death, k_skill_black, k_skill_demonology, k_skill_necromancy },
@@ -233,26 +233,26 @@ static void set_requirements()
 	};
 	int i;
 
-	for (i = 0; i < ELEMENTS_OF(secular_skills); i++)
-		set_secular_requirements(secular_skills[i][0], secular_skills[i] + 1);
-	for (i = 0; i < ELEMENTS_OF(magic_skills); i++)
-		set_magic_requirements(magic_skills[i][0], magic_skills[i] + 1);
+	for (i = 0; i < ELEMENTS_OF(k_secular_skills); i++)
+		set_secular_requirements(k_secular_skills[i][0], k_secular_skills[i] + 1);
+	for (i = 0; i < ELEMENTS_OF(k_magic_skills); i++)
+		set_magic_requirements(k_magic_skills[i][0], k_magic_skills[i] + 1);
 
 	// Stealth alone needs the same mastery of its primary skill.
-	for (t_skill_mastery mastery = k_mastery_basic; mastery <= k_mastery_grandmaster; enum_incr(mastery))
+	for (t_skill_mastery mastery = k_mastery_basic; mastery <= k_mastery_grandmaster; mastery = t_skill_mastery(mastery + 1))
 		k_skill_properties[k_skill_stealth][mastery].requirements.clear();
 	set_requirements(k_skill_stealth, k_skill_scouting, k_stealth_masteries);
 
-	t_skill_mastery const masteries[] =
+	t_skill_mastery const k_masteries[] =
 		{ k_mastery_none, k_mastery_none, k_mastery_basic, k_mastery_advanced, k_mastery_expert };
-	t_skill_mastery const pathfinding_masteries[] =
+	t_skill_mastery const k_pathfinding_masteries[] =
 		{ k_mastery_none, k_mastery_none, k_mastery_basic, k_mastery_advanced, k_mastery_master };
 
-	set_requirements(k_skill_tactics, k_skill_offense, masteries);
-	set_requirements(k_skill_tactics, k_skill_defense, masteries);
-	set_requirements(k_skill_scouting, k_skill_pathfinding, pathfinding_masteries);
-	set_requirements(k_skill_nobility, k_skill_estates, masteries);
-	set_requirements(k_skill_nobility, k_skill_mining, masteries);
+	set_requirements(k_skill_tactics, k_skill_offense, k_masteries);
+	set_requirements(k_skill_tactics, k_skill_defense, k_masteries);
+	set_requirements(k_skill_scouting, k_skill_pathfinding, k_pathfinding_masteries);
+	set_requirements(k_skill_nobility, k_skill_estates, k_masteries);
+	set_requirements(k_skill_nobility, k_skill_mining, k_masteries);
 }
 
 // The skill needs these masteries of the required one.
@@ -318,13 +318,12 @@ static void read_table()
 	{
 		bool is_empty = (*row)[0].empty();
 
-		if (!is_empty)
-		{
-			properties.keyword = (*row)[0];
-			properties.name = (*row)[1];
-			properties.help_text = (*row)[2];
-			list.push_back(properties);
-		}
+		if (is_empty)
+			continue;
+		properties.keyword = (*row)[0];
+		properties.name = (*row)[1];
+		properties.help_text = (*row)[2];
+		list.push_back(properties);
 	}
 	std::sort(list.begin(), list.end(), t_sort_properties());
 	set_properties(list);

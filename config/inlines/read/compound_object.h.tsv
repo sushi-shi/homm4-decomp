@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_compound_object::get_objects() const	d2aa375e289f	names2	read beside 2002, nothing lost
+t_compound_object::is_underlay() const	5ca70755f039	names2	read beside 2002, nothing lost

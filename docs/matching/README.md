@@ -453,6 +453,40 @@ that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the chara
 `((h >> 16) ^ (h & 0xffff))` modulo 1,024 or 256. The name of an unnamed namespace is `?%C:\Work\game\main_menu.cpp231449081`, and
 its number stands in the executable. So the place of each variable can be calculated, and all those of our two objects are right.
 
+### Names and scopes from the programs without `/Yu`
+
+Complete has only two units without `/Yu`. But the 1.0 of March 2002, the 1.1 of July and all campaign editors were compiled
+without it, so there the place of every variable tests its name, in all units. The debug build lists no `static` constant, and this
+is the only witness for the names of most texts. They are regular within a unit, so the test is made for a unit as a whole: put each
+text's key into one pattern and count how many of the names are in the order of the program.
+
+| Unit | Pattern | In order | Next best pattern | Scope |
+|:---|:---|---:|---:|:---|
+| `high_scores` | `k_<key>` | 40 of 41 | 20 | unnamed namespace |
+| `cheats` | `k_text_<key>` | 40 of 42 | 17 | unnamed namespace |
+| `dialog_caravan_creation` | `k_caravan_<key>` | 29 of 33 | 14 | unnamed namespace |
+| `dialog_score` | `k_<key>` | 27 of 29 | 13 | unnamed namespace, four others global |
+| `dialog_caravan_view` | `k_<key>` | 14 of 14 | 9 | unnamed namespace |
+| `terrain` | `k_<key>_name_str`, `k_<key>_description_str` | 45 of 48 | 12 of 24 | global |
+| `dialog_combat_results` | `k_<key>` | 17 of 17 | 11 | global |
+| `adventure_frame`, the caravans | `k_caravan_<key>` | 16 of 16 | 10 | global |
+| `dialog_charm` | `k_text_<key>` | 11 of 11 | 8 | global |
+| `battlefield`, the actions | `k_combat_action_<key>` | 10 of 10 | 8 | global |
+
+`k_combat_action_cause_effect` of the debug build has the pattern of the last row. In `terrain` the names in order leave narrow
+gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrain_<kind>` fit, together 66 of 70. `k_might` and
+`k_road_none` fit their two gaps each, and are likely, not proven.
+
+- **Compare with the next best pattern, not with chance alone.** Names that differ only in their ends (`_easy`, `_hard`) stay in
+  order under any prefix. So a wrong pattern had 13 of 18 in `new_map_options_dialog`, where random orders have far less.
+- **A single name proves nothing.** One name fits a gap of ten places by chance once in a hundred times, and a list of words
+  always has some that fit. With one free word beside the parts of the key, 3,582 names fit where chance gives 3,666.
+- **The scope shows itself.** The number in the name of an unnamed namespace differs from build to build, so its block moves
+  among the global variables. In `dialog_score`, `k_bitmaps`, `k_text_save_problem`, the icons and `k_text_title` stand in front of
+  the block in 1.0 and behind it in 1.1: they are global. In 1.x the texts of `main_menu` are global, in Complete they are not.
+- Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
+  `credits.main_menu`.
+
 ## What the section of a constant says
 
 `homm4 data UNIT` names the variables that stand elsewhere in the executable. In `.rdata` and `.data` the cause was one of these:
@@ -651,7 +685,8 @@ and with the same source, `main_menu` has 275 exact functions of 280 instead of 
 56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 51 constants
 of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)): 41 of the 51 are
 in order, and random names give 8 to 17. So at least ten others have wrong names, and so have `k_text_human` and
-`k_text_carryin_data_not_available`, and `k_frame` of `dialog_booty`.
+`k_text_carryin_data_not_available`, and `k_frame` of `dialog_booty`. The parts of the keys contain 30 of 33 names that
+fit, but for the wrong ones they give no more hits than chance, except for `k_text_credits`.
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:

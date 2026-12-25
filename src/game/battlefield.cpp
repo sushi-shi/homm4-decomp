@@ -1394,11 +1394,9 @@ t_screen_point t_battlefield::cell_to_screen_point(t_map_point_3d const& positio
 	t_screen_point                      result = convert_map_point_to_screen(position, 16, k_battlefield_size, m_map.get_size());
 	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
 
-	t_rational<int> x(result.x);
+	result.x = round_to_nearest(result.x * ratio.x);
 
-	result.x = round_to_nearest(x * ratio.x);
-
-	result.y = round_to_nearest(t_rational<int>(m_base_height - position.height + result.y) * ratio.y);
+	result.y = round_to_nearest((m_base_height - position.height + result.y) * ratio.y);
 	return result;
 }
 
@@ -1414,11 +1412,9 @@ t_screen_point t_battlefield::subcell_to_screen_point(t_map_point_3d const& posi
 	t_screen_point                      result = convert_map_point_to_screen(position, 1, k_battlefield_size, m_map.get_size() * 16);
 	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
 
-	t_rational<int> x(result.x);
+	result.x = round_toward_zero(result.x * ratio.x);
 
-	result.x = round_toward_zero(x * ratio.x);
-
-	result.y = round_toward_zero(t_rational<int>(m_base_height - position.height + result.y) * ratio.y);
+	result.y = round_toward_zero((m_base_height - position.height + result.y) * ratio.y);
 	return result;
 }
 
@@ -1876,10 +1872,9 @@ t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object co
 			++other;
 	}
 
-	int             moved = top - rect.top;
-	t_rational<int> height(moved);
+	int moved = top - rect.top;
 
-	moved = round_toward_zero(height / get_view_ratio().y);
+	moved = round_toward_zero(moved / get_view_ratio().y);
 
 	t_map_point_3d result = position;
 

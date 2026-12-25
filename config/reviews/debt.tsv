@@ -26,7 +26,6 @@ same constant twice	src/game/weekly_generator.cpp	*k_days_in_week *	Two objects 
 same constant twice	src/game/heroes4.cpp	*k_text_access_cheat_menu *	The game has the object twice: 0x00aa6390 in cheats, 0x00abd7b8 in heroes4.
 same constant twice	src/game/new_map_options_dialog.cpp	*k_text_win_condition *	The game has the object twice: 0x00ab9a00 in dialog_network_setup, 0x00ac0540 here.
 same constant twice	src/game/new_map_options_dialog.cpp	*k_text_name *	The game has the object twice: 0x00ab9958 in dialog_network_setup, 0x00ac0510 here.
-same constant twice	src/game/kingdom_overview_window.cpp	*k_ring_*	The size of a table that each of the two windows has for itself.
 same table twice	src/game/combat_spell_single_target.cpp	-::k_missile_spells *	One table for the test of a creature, in its function, and one that registers the spells.
 same table twice	src/game/script_*_type.cpp	available::*	The game has the table of contexts five times, one for each place.
 bare block	src/game/adventure_events_base.cpp	{	The filter writes its rest when it is destroyed, and that has to come before pubsync and compact of the buffer.
@@ -134,7 +133,6 @@ bare number:array size	src/game/combat_start_position.cpp	*k_combat_start_positi
 bare number:array size	src/game/mage_guild_window.cpp	static int const k_spell_positions*?3? =	At most three spells of a level and an alignment, listed right there.
 bare number:array size	src/game/player.cpp	static int const k_victory_points*?5? =	The five steps that the function behind the table tells apart.
 bare number:array size	src/game/recruit_dialog.cpp	t_screen_rect *_rects?3?;	The bitmaps have three places for materials, _1 to _3, asked for right there.
-bare number:array size	src/game/skeleton_transformer_window.cpp	static char const* k_ring_names?3??3? = {	The nine pieces of a ring by row and column, listed right there.
 bare number:array size	src/game/spell_properties.cpp	static int const k_counts?2??5? = *	For the own alignment and a neighbour, the five levels that the assert behind it names.
 bare number:array size	src/game/transition_coordinates.cpp	int const k_transition_coordinates???3? = {	Column, row and code of each picture.
 bare number:loop bound	src/game/transition_coordinates.cpp	for (int i = 0; i < 4; i++)	A code is a number of four digits.

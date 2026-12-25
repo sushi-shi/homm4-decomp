@@ -1005,7 +1005,7 @@ bool t_army::write_object(std::streambuf& stream) const
 	put<char>(stream, m_owner_number);
 	put<char>(stream, m_boat_type);
 	t_creature_array::write(stream);
-	stream.sputn((char const*)&m_destination, sizeof(m_destination));
+	::write(stream, &m_destination, sizeof(m_destination));
 	put<short>(stream, t_abstract_script_action::get_version());
 	if (!write_built_in_events(stream) || !write_events(stream, m_timed_events) || !write_events(stream, m_triggerable_events)
 	    || !write_events(stream, m_continuous_events))
@@ -1043,12 +1043,12 @@ bool t_army::read(std::streambuf& stream, int version)
 	else if (!t_creature_array::read(stream))
 		return false;
 	if (version >= 3)
-		stream.sgetn((char*)&m_destination, sizeof(m_destination));
+		::read(stream, &m_destination, sizeof(m_destination));
 	else
 	{
 		t_level_map_point_2d destination;
 
-		stream.sgetn((char*)&destination, sizeof(destination));
+		::read(stream, &destination, sizeof(destination));
 		m_destination = t_adv_map_point(destination, false);
 	}
 	if (version >= 4)

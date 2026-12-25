@@ -273,7 +273,7 @@ bool t_castle_gate::read(t_combat_reader& reader)
 		return false;
 	m_level = t_town_image_level(get<signed char>(stream));
 	m_town_type = t_town_type(get<signed char>(stream));
-	stream.sgetn((char*)&m_place_position, sizeof(m_place_position));
+	::read(stream, &m_place_position, sizeof(m_place_position));
 	m_hit_points = k_hit_points[m_level];
 	return true;
 }
@@ -288,7 +288,7 @@ bool t_castle_gate::write(t_combat_writer& writer) const
 		return false;
 	put<signed char>(stream, m_level);
 	put<signed char>(stream, m_town_type);
-	stream.sputn((char const*)&m_place_position, sizeof(m_place_position));
+	::write(stream, &m_place_position, sizeof(m_place_position));
 	return true;
 }
 

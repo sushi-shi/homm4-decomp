@@ -10,7 +10,10 @@ template <class t_target>
 class t_script_targeted_action : public t_abstract_script_action
 {
 public:
-	t_script_targeted_action();
+	t_script_targeted_action()
+		: m_target(t_target())
+	{
+	}
 
 	t_target get_target() const;
 
@@ -21,12 +24,6 @@ public:
 private:
 	t_target m_target;
 };
-
-template <class t_target>
-inline t_script_targeted_action<t_target>::t_script_targeted_action()
-	: m_target(t_target())
-{
-}
 
 template <class t_target>
 inline bool t_script_targeted_action<t_target>::read(std::streambuf& stream, int version)

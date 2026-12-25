@@ -216,7 +216,6 @@ script_question	?execute@t_script_question@@UBEXABUt_script_context_object@@@Z	r
 script_question	?execute@t_script_question@@UBEXABUt_script_context_town@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
 scrollbar	?click_down@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, and t_scrollbar_button for the repeats.
 scrollbar	?click_up@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, and t_scrollbar_button for the repeats.
-simple_adv_object_image	?set_frames@t_simple_adv_object_image_24@@QAE_NABVt_bitmap_group_24@@@Z	not determinable		Begins and ends like the overload with an offset, which our source has; the five calls between, that find out the offset, can be several things (0x59 to 0x87).
 simple_dialog	?yes_no_dialog@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Ut_screen_point@@@Z	reworked	yes_no_dialog	Complete tells it whether there is a default result, and which.
 strip_resource_name	?get_folder_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	not determinable		Eleven calls that do not tell what it cuts off.
 town	??0t_town@@QAE@XZ	not determinable		t_abstract_town("castle-towns.order fort") by the texts of the Mac program, init(), then two calls (0x1df, 0x1f6) that can be several things.

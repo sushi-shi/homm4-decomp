@@ -11,6 +11,26 @@ void t_simple_adv_object_image_24::get_frames(t_bitmap_group_24& frames) const
 	frames = m_sequence.get_frames();
 }
 
+// Dead in retail (never called). The offset moves the top left corner of the frames to (0, 0).
+//
+// Evidence: size and all 12 calls are those of the debug build, and the calls between setting the
+// frames and the offset lie as in this expression.
+// Chosen for the match, not proven: which corner; the other three and the size fit as well.
+bool t_simple_adv_object_image_24::set_frames(t_bitmap_group_24 const& frames)
+{
+	t_screen_rect old_rect = m_sequence.get_rect();
+
+	if (!m_sequence.set_frames(frames))
+		return false;
+	m_sequence.set_offset(-(m_sequence.get_rect() - m_sequence.get_offset()).top_left());
+
+	t_screen_rect new_rect = m_sequence.get_rect();
+
+	if (new_rect != old_rect)
+		on_rect_changed(old_rect, new_rect);
+	return true;
+}
+
 // Dead in retail (never called).
 bool t_simple_adv_object_image_24::set_frames(t_bitmap_group_24 const& frames, t_screen_point const& offset)
 {

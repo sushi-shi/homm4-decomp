@@ -303,7 +303,7 @@ void t_chat_window::left_button_down(t_mouse_event const& event)
 	}
 }
 
-inline void t_chat_window::drag(t_screen_point point)
+void t_chat_window::drag(t_screen_point point)
 {
 	t_screen_point offset = point - m_drag_point;
 	t_screen_rect  rect = get_parent()->to_client(get_screen_rect());
@@ -358,7 +358,7 @@ t_screen_rect t_chat_window::get_layer_rect(std::string const& name) const
 	return layer->get_rect();
 }
 
-inline void t_chat_window::update_text()
+void t_chat_window::update_text()
 {
 	m_output->set_start_at_bottom(true);
 	m_output->set_text(m_processor->get_text());

@@ -2,7 +2,7 @@
 #![forbid(unsafe_code)]
 //! The small resources of Heroes IV.
 //!
-//! Each reader takes a [`Reader`](homm4_read::Reader) at the first byte of the member and leaves it behind the last
+//! Each reader takes a [`Reader`] at the first byte of the member and leaves it behind the last
 //! byte the game reads. Everything is checked once, when it is read; the types borrow the bytes.
 
 mod actor;

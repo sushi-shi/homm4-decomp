@@ -88,16 +88,26 @@ length is another one, with the cause:
 `homm4 link-diff --shifts N` lists the first N places in .text where the distance to the original changes, with the functions that
 stand there in only one of the images.
 
+`homm4 projects --write` puts the same sources, flags and libraries into `src/heroes4.dsw` and `src/game/heroes4.dsp`
+([the Visual C++ 6 project files](../reference/vc6-projects.md)).
+
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
 place without a review.
 
 ```
- src/  include/ ---------- scan, with libclang --> debt/UNIT.json
+ src/  include/ ---- scan, with libclang --> shared/debt/UNIT.HASH.json
                                                       |
  symbols/variables.tsv  symbols/shapes.tsv            |
  reviews/debt.tsv -------------------------------> debt ----> text
 ```
+
+`build/shared/` is that of the checkout with the main branch, for all worktrees. The hash is that of everything the record comes from:
+the texts of the unit and of the headers it reaches, the scan and clang. A worktree reads only the units whose texts nobody has read yet;
+a record that nobody has asked for in a week goes away. `homm4 inlines` keeps the trees of its functions there in the same way.
+
+`homm4 name-review` reads the declarations of the same scan and `config/symbols`, and writes the names that no witness has into
+`config/reviews/name-review.tsv`: [names that are ours](../cleanup/name-review.md).
 
 The map of our debug build beside that of October 2002, `homm4 debug-map`. What Complete changed since then has its reason in
 `reviews/debug_map.tsv`, and a function that we lack its verdict in `reviews/absent.tsv`; the model asks the same tables before it

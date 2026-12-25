@@ -61,8 +61,9 @@ developers.
 - **Quick combat.** Walls make the defenders of a town 1.25 to 2 times as strong, in attack and in defense. The game
   divides the damage by the defense of the creature that strikes, where it should take that of its target. So the two
   factors cancel out, and it makes no difference whether the town has a fort, a citadel or a castle. For the same reason
-  a hero with the skill Defense lowers the damage of the own army, not that of the enemy. The combats between computer
-  players go the same way, and so does what the computer expects of a combat. `0x00845D90`, `0x008484B0`
+  a hero with the skill Defense lowers the damage of the own army, not that of the enemy. The defense value of the
+  creature that is hit does count. The combats between computer players go the same way, and so does what the computer
+  expects of a combat. `0x00845D90`, `0x008484B0`
 - **Divine Intervention.** For a creature without a wound the two answers are exchanged: one that is healthy and cursed
   keeps its curse, and if there are no others, the spell cannot be cast. `0x005B42F0`
 - **Towers.** A creature that flies or teleports onto one is drawn at the ground until it arrives. `0x0056BC30`
@@ -117,7 +118,11 @@ The computer player rates everything in gold, and some of the sums are wrong.
 - It does not count what Nobility adds to the growth of its creatures. `0x007E2EE0`
 - A shrine that it has seen has no value for it, though a hero may still learn the spell there. `0x0046CC50` The first
   sphinx of a hero is worth nothing either. `0x0046E4A0`
+- The Compass and the Logbook of the Master Sailor help only at sea, but it rates them by how much of the map is land.
+  `0x0051C550`
 - It believes that a frozen or stunned creature strikes back. `0x005F2810`
+- When it chooses whom to strike, it sees next to no gain in killing an enemy that stands beside its creatures and hinders
+  them. The sum starts with a number in the millions that does not belong there. `0x005E13F0`
 - For Slow on a creature under Haste it takes the speed, which says who acts first, also for the movement. `0x0061A240`
 - For Divine Intervention it does not count the hit points of a dead hero if the spell is stronger than needed.
   `0x0078D7A0`

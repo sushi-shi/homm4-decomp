@@ -6,8 +6,6 @@
 #include <stdexcept>
 #include <streambuf>
 
-// The library is compiled with /Gr.
-#define ZEXPORT __fastcall
 #include "zlib.h"
 
 #include "compression.h"

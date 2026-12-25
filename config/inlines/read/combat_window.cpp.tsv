@@ -16,7 +16,7 @@ name	hash	note
 -::t_surrender_request_listener::wait_for_answer()	f82e02dfd9c4	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 -::t_surrender_request_listener::~t_surrender_request_listener()	f781f1ba2b4b	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 add_point(t_battlefield_terrain_map &, const t_map_point_2d &, const t_map_point_2d &, int &, int &)	0191ef9c6e09	equal to 2002
-auto_arrange(t_creature_array &, const t_creature_array &)	067b5dc3769a	as in 2002; one byte (a register) at the end and the places of counts, count and enemy_count in the frame differ, which only names decide
+auto_arrange(t_creature_array &, const t_creature_array &)	067b5dc3769a	compiled with other names for stacks, counts and count (old_army, row_stack_counts, own_stacks): all 48 calls, left one byte, another register in counts[back_row]--
 back_row_creature(const t_creature_stack &)	4b9e5064c976	equal to 2002
 choose_center_point(const t_adventure_map &, const t_level_map_point_2d &, t_combat_random_number_generator &)	ae70bd5c0bd4	compiled without the random numbers of the combat (random(size) in 2002): equal, with it++ at the end and names of locals that give the places of 2002 in the frame; both stand in the source now; before: as in 2002 but for the random numbers; 9 bytes more in the last loop there, undecided
 choose_height(t_battlefield_terrain_map &, const t_map_rect_2d &, const t_map_point_2d &, int, t_combat_random_number_generator &)	a98e8de1c29c	as in 2002 but for the arguments of the combat's random numbers
@@ -38,7 +38,7 @@ is_river(const t_adventure_map &, const t_level_map_point_2d &)	ebc3bc842ffa	equ
 kill_creatures(t_battlefield &, bool)	b81bdc3885dc	equal to 2002
 move_away_from_wall(t_battlefield &, t_combat_creature &)	8868ed9734ce	equal to 2002
 place_alternate_texture(t_battlefield_terrain_map &, t_combat_random_number_generator &)	a2761245ef58	as in 2002 but for the arguments of the combat's random numbers
-place_army(t_battlefield &, t_creature_array &, t_formation_type, t_player_color, bool)	1048187305de	the size less one is worked out at the constructor; a point that nothing uses and two asserts, one with can_place's third argument; the visitor for the heroes is Complete's, 2002 gave the creature a player: each byte has its place; before: 2002 has two asserts and one more unused local (unknown); the visitor for the heroes is Complete's; open: the order of two operands
+place_army(t_battlefield &, t_creature_array &, t_formation_type, t_player_color, bool)	1048187305de	compiled without t_cast_once_visitor and with the color given to t_combat_creature: all 56 calls, left 3 bytes: one temporary lies 4 bytes further from EBP, so 2002 has one more unused local
 place_terrain(t_battlefield_terrain_map &, const t_map_point_2d &, const t_map_point_2d &, const int *, t_combat_random_number_generator &)	d00a226794d7	as in 2002 but for the arguments of the combat's random numbers
 place_terrain(t_battlefield_terrain_map &, const t_map_point_2d &, const t_map_point_2d &, t_terrain_type, int)	cd2cff9de96c	equal to 2002
 randomize_elevation(t_battlefield_terrain_map &, t_combat_random_number_generator &)	edf57d339cd7	as in 2002 but for the arguments of the combat's random numbers
@@ -103,7 +103,7 @@ t_combat_window::process_start_messages()	953cdb2d68f1	Complete's own, not in 20
 t_combat_window::quit()	6df10b886964	2002 has five calls (18 30 41 48 60) in front of yes_no_dialog, a test that is not known; Complete does not have it, menu_click has expanded the rest; from yes_no_dialog on equal
 t_combat_window::remove_termination_listener(t_combat_termination_listener *)	b6af270a83ee	Complete's own, not in 2002; read beside the Mac 2.2.2, same loop
 t_combat_window::retreat_click(t_button *)	e535e9b85ca2	as in 2002 but for the network and the fourth argument of ok_dialog
-t_combat_window::save_game()	a6c9789e3d41	void in 2002, and it writes the battlefield; Complete's version read beside the Mac 2.2.2, same calls and conditions
+t_combat_window::save_game()	a6c9789e3d41	compiled without a result and with a t_saved_combat on the stack, &saved_combat for write_saved_game: all 14 calls; the rest are three bytes at each use of this and one long jump, because that object is larger today
 t_combat_window::set_cursor_mode(t_combat_cursor_mode)	bed0626cdc99	equal to 2002
 t_combat_window::set_new_army_ptr(t_counted_ptr<t_army> &)	f1006f72a04e	equal to 2002
 t_combat_window::show_cancel_spell_button(bool)	b0f3e87b75d0	equal to 2002

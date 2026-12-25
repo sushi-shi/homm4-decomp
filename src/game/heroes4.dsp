@@ -4929,6 +4929,10 @@ SOURCE=..\..\include\game\player_info_hider.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\player_name_value.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\player_scroll_window.h
 # End Source File
 # Begin Source File

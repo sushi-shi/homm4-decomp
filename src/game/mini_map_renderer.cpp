@@ -591,7 +591,7 @@ void t_mini_map_renderer::t_impl::on_terrain_changed(t_vector_set<t_map_point_2d
 	for (++point; point != points.end(); ++point)
 		rect = get_extent(rect, m_renderer.get_tile_rect(*point));
 
-	t_screen_rect view_rect(0, 0, m_view_size.x, m_view_size.y);
+	t_screen_rect view_rect(t_screen_point(0, 0), m_view_size);
 
 	if (intersect(rect, view_rect))
 		dirty(intersection(rect, view_rect));

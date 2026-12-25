@@ -53,7 +53,42 @@ t_external_string::t_external_string(std::string const& name)
 	: m_text(name), m_is_loaded(false)
 {
 	m_is_found = false;
+#ifdef _DEBUG
+	m_list = get_list();
+	m_list->push_front(this);
+#endif
 }
+
+#ifdef _DEBUG
+t_shared_ptr<t_external_string::t_list> t_external_string::get_list()
+{
+	static t_shared_ptr<t_list> s_list(new t_list);
+
+	return s_list;
+}
+
+t_external_string::~t_external_string()
+{
+	m_list->remove(this);
+}
+
+// The body is ours. The debug build has a std::fstream here as well and writes something to it,
+// most likely the names of the texts that are missing.
+int t_external_string::load_all()
+{
+	t_shared_ptr<t_list>   list = get_list();
+	t_list::const_iterator i = list->begin();
+	int                    missing_count = 0;
+
+	while (i != list->end())
+	{
+		if (!(*i)->is_found())
+			missing_count++;
+		++i;
+	}
+	return missing_count;
+}
+#endif
 
 VA(0x00713bf0, 0x1dc)
 void t_external_string::load_string()

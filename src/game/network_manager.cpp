@@ -342,7 +342,7 @@ void t_network_manager::add_message(t_counted_ptr<t_network_message> message)
 VA(0x007a8b10, 0x2a0)
 void t_network_manager::on_idle()
 {
-	static bool                      s_is_running = false;
+	static bool                      s_is_running;
 	t_counted_ptr<t_network_manager> this_manager = this;
 	t_counted_ptr<t_network_message> message;
 

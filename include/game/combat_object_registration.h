@@ -37,14 +37,17 @@ template <class t_object>
 class t_combat_object_registration : private t_combat_object_registration_base
 {
 public:
-	t_combat_object_registration(t_combat_object_type type)
-	{
-		register_object(type, &m_factory);
-	}
+	t_combat_object_registration(t_combat_object_type type);
 
 private:
 	t_combat_object_factory<t_object> m_factory;
 };
+
+template <class t_object>
+t_combat_object_registration<t_object>::t_combat_object_registration(t_combat_object_type type)
+{
+	register_object(type, &m_factory);
+}
 
 t_combat_object_factory_base const* get_combat_object_factory(t_combat_object_type type);
 t_combat_saveable_object*           create_combat_object(t_battlefield& battlefield, t_combat_object_type type);

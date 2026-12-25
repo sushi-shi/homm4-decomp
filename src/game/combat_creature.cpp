@@ -4722,7 +4722,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 VA(0x005fae30, 0x45)
 void t_combat_creature::add_poison(int damage, t_combat_creature const& attacker)
 {
-	m_new_poison_attacker = const_cast<t_combat_creature*>(&attacker);
+	m_new_poison_attacker = &attacker;
 	m_new_poison += damage;
 }
 

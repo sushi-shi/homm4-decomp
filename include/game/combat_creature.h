@@ -647,7 +647,7 @@ private:
 	int                                     m_movement_bonus;
 	bool                                    m_new_damage_is_permanent;
 	int                                     m_new_poison;
-	t_counted_ptr<t_combat_creature>        m_new_poison_attacker;
+	t_counted_const_ptr<t_combat_creature>  m_new_poison_attacker;
 	int                                     m_normal_alpha;
 	bool                                    m_own_abilities[k_ability_count]; // without the influence of others
 	int                                     m_offense_bonus;

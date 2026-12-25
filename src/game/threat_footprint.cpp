@@ -28,6 +28,7 @@ namespace
 	bool operator<(t_key const& left, t_key const& right);
 }
 
+// With an arc of 360 degrees the directions of the threatened cells never get a value. Nobody reads them.
 VA(0x0088aeb0, 0x26c)
 t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)
 {

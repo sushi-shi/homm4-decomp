@@ -174,14 +174,17 @@ void t_memory_bitmap<t_pixel>::init(int width, int height)
 	t_abstract_bitmap<t_pixel>::init(width, height, width * sizeof(t_pixel), data);
 }
 
+// The rectangle has to lie in the bitmap.
 void fill(t_abstract_bitmap<unsigned char>& bitmap, t_screen_rect const& rect, unsigned char value);
 void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, unsigned short color);
 void fill(t_abstract_bitmap<t_pixel_24>& bitmap, t_screen_rect const& rect, t_pixel_24 color);
 void fill(t_abstract_bitmap<t_pixel_32>& bitmap, t_screen_rect const& rect, t_pixel_32 color);
+
 // Mixes the color into what is there; an opacity of 15 covers it.
 void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, unsigned short color, int opacity);
 
-// Copies a part of the source.
+// Copies a part of the source and leaves out what does not fit into dest. The part
+// has to lie in the source.
 void draw(t_abstract_bitmap<unsigned short>& dest, t_screen_point const& dest_point,
           t_abstract_bitmap<unsigned short> const& source, t_screen_rect const& source_rect);
 

@@ -364,7 +364,7 @@ void t_skeleton_transformer_window::close_click(t_button* button)
 	close();
 }
 
-// Folded with t_scenario_info_window::close_dialog.
+// Evidence: folded with t_scenario_info_window::close_dialog.
 void t_skeleton_transformer_window::close_dialog()
 {
 	if (is_open())

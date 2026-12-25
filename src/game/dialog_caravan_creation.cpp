@@ -168,10 +168,12 @@ namespace
 	}
 }
 
-// Evidence: chosen, not proven: `location` declared in its loop, and set_center_horizontal at one
-// of the first seven texts. Only the sum of what they cost is known, from the calls that this build
-// and the Chinese one still copy. A t_window for one of the pictures of a visible location fits as
-// well as the loop, and any other of the seven texts as well as m_garrison_text.
+// Chosen for the match, not proven: which texts are centered by set_center_horizontal. This build
+// and the Chinese one copy the calls that they do with two of the first six, not with one or three.
+//
+// Evidence: `const` at the four layers makes no code, but costs the 26 tuples that the usual
+// `x = layer->get_rect()` lacks. The debug build has the same calls, and only slots of locals
+// differ. The program 1.0 does not confirm the two texts: with this code it needs at least four.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -241,8 +243,8 @@ bool t_dialog_caravan_creation::init_dialog()
 
 	replacer.add_keyword("%town", m_town->get_name());
 
-	t_bitmap_layer* layer = m_bitmaps->find("background");
-	t_window*       background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
+	t_bitmap_layer const* layer = m_bitmaps->find("background");
+	t_window*             background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 
 	layer = m_bitmaps->find("title");
 
@@ -279,7 +281,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	set_help(picture, help, "town");
 	layer = m_bitmaps->find("target_town_map");
 
-	t_screen_rect       rect(layer->get_rect());
+	t_screen_rect       rect = layer->get_rect();
 	t_micro_map_window* map = new t_micro_map_window(rect.top_left(), background);
 
 	map->set_renderer(&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), rect.size(),
@@ -304,7 +306,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_caravan_text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_new_caravan_title,
 	                                   t_pixel_24(0, 0, 0));
 	m_caravan_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	m_caravan_text->set_justification(k_justify_center);
+	m_caravan_text->set_center_horizontal();
 	layer = m_bitmaps->find("ok_button");
 
 	t_button* button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), background, "");
@@ -388,7 +390,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	                                                0, background, m_frame, true);
 	m_garrison_window->link_selection(m_caravan_window);
 
-	t_screen_point point(layer->get_rect().top_left());
+	t_screen_point point = layer->get_rect().top_left();
 
 	point.y += m_garrison_window->get_frame_height();
 	m_visiting_window = new t_creature_array_window(point, 0, t_creature_array_window::k_layout_lower, 0, background,
@@ -399,7 +401,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	                                              0, background, m_frame, true);
 	m_single_window->link_selection(m_caravan_window);
 
-	t_screen_point single_point(layer->get_rect().top_left());
+	t_screen_point single_point = layer->get_rect().top_left();
 
 	single_point.y += (m_garrison_window->get_frame_height() + m_visiting_window->get_frame_height()
 	                   - m_single_window->get_frame_height()) / 2;
@@ -418,22 +420,22 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_buy_portrait = new t_creature_icon_window(layer->get_rect(), background, 0, false);
 	layer = m_bitmaps->find("location_1");
 
-	t_screen_rect   location_rect(layer->get_rect());
-	t_bitmap_layer* name_background = m_bitmaps->find("location_1_name_background");
-	t_bitmap_layer* frame = m_bitmaps->find("location_1_frame");
-	t_bitmap_layer* highlighted_frame = m_bitmaps->find("location_1_frame_highlighted");
+	t_screen_rect         location_rect = layer->get_rect();
+	t_bitmap_layer const* name_background = m_bitmaps->find("location_1_name_background");
+	t_bitmap_layer const* frame = m_bitmaps->find("location_1_frame");
+	t_bitmap_layer const* highlighted_frame = m_bitmaps->find("location_1_frame_highlighted");
 
 	layer = m_bitmaps->find("location_1_picture");
 
-	t_screen_rect picture_rect(layer->get_rect());
+	t_screen_rect picture_rect = layer->get_rect();
 
 	layer = m_bitmaps->find("location_1_map");
 
-	t_screen_rect map_rect(layer->get_rect());
+	t_screen_rect map_rect = layer->get_rect();
 
 	layer = m_bitmaps->find("location_1_name");
 
-	t_screen_rect name_rect(layer->get_rect());
+	t_screen_rect name_rect = layer->get_rect();
 	int           count =
 		minimum<unsigned int>(k_visible_count, maximum(m_locations[k_to_town].size(), m_locations[k_from_town].size()));
 
@@ -445,14 +447,14 @@ bool t_dialog_caravan_creation::init_dialog()
 			position = location_rect.top_left();
 		else
 		{
-			std::string name(format_string("location_%d", i + 1));
+			std::string name = format_string("location_%d", i + 1);
 
 			layer = m_bitmaps->find(name);
 			position = layer->get_rect().top_left();
 		}
 
 		t_visible_location& visible = m_visible_locations[i];
-		t_screen_point      offset(position - location_rect.top_left());
+		t_screen_point      offset = position - location_rect.top_left();
 
 		visible.button = new t_button(frame->get_rect().top_left() + offset, background);
 		visible.button->set_click_handler(
@@ -470,7 +472,7 @@ bool t_dialog_caravan_creation::init_dialog()
 		visible.index = i;
 	}
 
-	t_screen_rect dialog_rect(m_bitmaps->get_rect());
+	t_screen_rect dialog_rect = m_bitmaps->get_rect();
 
 	dialog_rect += (m_town_window->get_client_rect().size() - dialog_rect.size()) / 2;
 	init(dialog_rect);
@@ -1126,8 +1128,15 @@ void t_dialog_caravan_creation::update_location(int index)
 // Chosen for the match, not proven: braces round both arms of each `if` with `else`. The original
 // costs 17 to 57 tuples more than the text without them, for it copies the destructor of the text
 // for one creature that cannot be reached. The braces cost 26 and make no code. The program 1.0
-// allows up to 47, so what is missing may be older than can_act(). Without can_act() the text is
-// equal to the debug build in every byte, and it makes the calls of 1.0.
+// allows up to 47, so what is missing may be older than can_act(). Without can_act() the text has
+// the size and the calls of the debug build, and it is the program 1.0 in every instruction but the
+// offsets, once get_local_player takes the pointer as the 1.0 does.
+//
+// Evidence: get() at the twelve texts costs 48, one too many for the 1.0, and seven exact functions
+// elsewhere would lose a call with it. The inline functions cannot cost less than here. Of eighteen
+// other spellings of the line with can_act() two give its code, and they do not cost enough.
+// `const` at the four pointers costs 5, and at every local that does not change 23, which would
+// do as well.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

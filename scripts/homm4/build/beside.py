@@ -96,7 +96,7 @@ class OurNames:
             self.names[rva].add(("-", f"__imp__{name}"))
         for rva, name in import_names(self.image):
             self.names[rva].add(("-", name))
-        for path in sorted(objects.glob("*.obj")):
+        for path in sorted(objects.glob("[!.]*.obj")):         # a stopped compile leaves `.unit.PID.obj`
             self.follow(path.stem, coff.Coff.read(path), public, static)
         self.sites = sorted(set(self.sites))
         self.placed = sorted(set(self.placed))

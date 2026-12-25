@@ -75,7 +75,7 @@ void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point,
                                      t_adventure_frame* frame)
 {
 	int              count = 0;
-	int              required = 0; // Dead in retail (never read).
+	int              required = 0; // Dead in retail (never read)
 	t_adventure_map* map = frame->get_map();
 	t_obelisk_color  color = static_cast<t_obelisk_color>(get_major_subtype());
 	t_player*        player = army->get_owner();
@@ -182,6 +182,8 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	}
 	for (i = 0; i < search_locations.size(); i++)
 	{
+		// Retail bug: this is half the radius. So the treasure never lies as far from a marker as
+		// the map maker allowed, and the test of the distance below refuses no cell near a marker.
 		extent = (radii[i] + 0.5) * 0.5;
 
 		for (offset.row = -extent; offset.row < size.row + extent; offset.row++)
@@ -276,7 +278,7 @@ float t_adv_obelisk::ai_value(t_adventure_ai const& ai, t_creature_array const& 
 	t_player*        player = army.get_owner();
 	t_adventure_map* map = army.get_map();
 	t_obelisk_color  color = static_cast<t_obelisk_color>(get_major_subtype());
-	int              required = map->get_required_obelisks(color); // Dead in retail (never read).
+	int              required = map->get_required_obelisks(color); // Dead in retail (never read)
 
 	return player->ai_get_artifact_value(k_artifact_relic) / (player->get_obelisk_count(color) + 1);
 }

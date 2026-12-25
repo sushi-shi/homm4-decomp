@@ -1,4 +1,3 @@
-// The dialog after a battle: who has won, what both sides have lost, and a film of it.
 #include "precompiled.h"
 
 #include "dialog_combat_results.h"
@@ -50,8 +49,6 @@ struct t_bink_info
 	bool        loops;
 };
 }
-
-static std::string format_hero_list(t_creature_array const& army, std::string const& single, std::string const& several);
 
 DATA(0x00ab9100)
 static t_bitmap_group_cache const k_bitmaps("dialog.combat_results");
@@ -239,7 +236,7 @@ static t_external_string const k_text_enemy_surrenders("enemy_surrenders.combat"
 DATA(0x00ab90a8)
 static t_external_string const k_text_enemy_retreats("enemy_retreats.combat");
 DATA(0x00ab9090)
-static t_external_string const k_text_enemy_captures_town("enemy_captures_town.combat");
+static t_external_string const k_text_enemy_captures_town("enemy_captures_town.combat"); // Dead in retail (never used)
 DATA(0x00ab9078)
 static t_external_string const k_text_enemy_heroes_gate("enemy_heroes_gate.combat");
 DATA(0x00ab9060)
@@ -264,6 +261,28 @@ DATA(0x00ab8f88)
 static t_external_string const k_text_creatures_lost_victor("creatures_lost_victor.combat");
 DATA(0x00ab8f70)
 static t_external_string const k_text_creatures_lost_loser("creatures_lost_loser.combat");
+
+VA(0x006acaa0, 0x1ae)
+static std::string format_hero_list(t_creature_array const& army, std::string const& single, std::string const& several)
+{
+	int                     count = 0;
+	t_hero_keyword_replacer replacer;
+
+	for (int i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_hero const* hero = army[i].get_hero();
+
+		if (hero == 0)
+			continue;
+		count++;
+		replacer.add_hero(hero);
+	}
+	if (count == 0)
+		return replace_keywords(single, "%hero_name", k_text_the_army);
+	if (count == 1)
+		return replacer(single);
+	return replacer(several);
+}
 
 // Retail bug: the text for an enemy who surrenders is that for one who retreats,
 // and nothing reads k_text_enemy_surrenders.
@@ -376,28 +395,6 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	add_text(k_text_creatures_lost_victor, "victor_losses", 1, false, false);
 	add_text(k_text_creatures_lost_loser, "defeated_losses", 1, false, false);
 	play_combat_results_bink_file(cinematic, this, position, true);
-}
-
-VA(0x006acaa0, 0x1ae)
-static std::string format_hero_list(t_creature_array const& army, std::string const& single, std::string const& several)
-{
-	int                     count = 0;
-	t_hero_keyword_replacer replacer;
-
-	for (int i = 0; i < t_creature_array::k_size; i++)
-	{
-		t_hero const* hero = army[i].get_hero();
-
-		if (hero == 0)
-			continue;
-		count++;
-		replacer.add_hero(hero);
-	}
-	if (count == 0)
-		return replace_keywords(single, "%hero_name", k_text_the_army);
-	if (count == 1)
-		return replacer(single);
-	return replacer(several);
 }
 
 DATA(0x00ab8f58)

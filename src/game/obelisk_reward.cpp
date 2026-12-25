@@ -1,4 +1,3 @@
-// What lies buried where the obelisks of a color lead: artifacts or a material.
 #include "precompiled.h"
 
 #include "obelisk_reward.h"

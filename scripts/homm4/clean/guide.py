@@ -1,0 +1,267 @@
+"""homm4.clean.guide - the pages of the source branch that say the same as pages of ours.
+
+    docs/engine-limits.md, docs/research/*, ... --without addresses, witnesses and tools--> build/clean/docs/*.md
+
+A page is one of ours with another beginning, without the sections named in PAGES and without the places in the executable. A link to
+a page that does not go over becomes plain text. The pages that only the source branch has stand in project/docs.
+"""
+from __future__ import annotations
+
+import os
+import re
+from dataclasses import dataclass, field
+from pathlib import PurePosixPath
+
+from homm4.core.project import ROOT
+
+ADDRESS = r"(?:from )?`?0x00[0-9A-Fa-f]{6}`?"
+SEVERAL = rf"{ADDRESS}(?:(?:, | and | to |, \n)\s*{ADDRESS})*"
+#: The places in the executable, with what belongs to them: brackets, a comma in front, the space.
+PLACES = (re.compile(rf"\s*\((?:{SEVERAL})\)"), re.compile(rf"(?:,?\s+|(?<=\| )){SEVERAL}"))
+LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)\)")
+HEADING = re.compile(r"^(#{2,6}) (.+)$", re.M)
+TAG = re.compile(r"\*\*\[(bug|cut|hidden|debug)\]\s?")
+
+
+@dataclass(frozen=True)
+class Page:
+    """How one of our pages becomes one of the source branch."""
+    source: str
+    beginning: str                              # its title and what stands in front of the first section
+    leave: tuple[str, ...] = ()                 # sections that stay here
+    only: tuple[str, ...] = ()                  # if any: the sections that go over
+    tags: tuple[str, ...] = ()                  # items of a list with another tag stay here
+    columns: tuple[str, ...] = ()               # columns of a table that stay here
+    drop: tuple[str, ...] = field(default=())   # paragraphs, items and sentences that hold one of these stay here
+
+
+BACK = "[Source guide](README.md)"
+DEAD_CODE = "docs/research/dead-code.md"
+PAGES = {
+    "docs/engine-limits.md": Page("docs/engine-limits.md", f"""# Limits of the engine
+
+{BACK} | [File formats](formats/README.md)
+
+How much of everything the game can hold, and what happens first when there is more. For those who make maps or change
+the program. The link behind a number is the file that sets it.
+"""),
+    "docs/versions.md": Page("docs/versions/first-release-to-complete.md", f"""# What changed since the first release
+
+{BACK} | [Errors in the original game](bugs.md) | [File formats](formats/README.md)
+
+Heroes IV Complete 3.0 is the first release of March 2002 with two add-ons, The Gathering Storm and Winds of War, and with
+the corrections of a year. This page says what is different in the program: what a player meets, and what somebody who
+makes maps or changes the game should know. The texts and tables of the game lie in other files and were not compared.
+
+The code of the programs was compared, not the running games. A name such as `sanctuary_ended` is a function of this source.
+Nearly all of it is later than version 1.1 of July 2002.
+""", leave=("The rest",)),
+    "docs/heroes3.md": Page("docs/research/ancestry.md", "", leave=("How it was compared", "Not settled"),
+                            drop=("The debug build of October 2002", "Heroes IV has a debug build", "stand in its Dreamcast",
+                                  "The bodies are our reconstructions", "compile to the machine code", "after that build")),
+    "docs/bugs.md": Page(DEAD_CODE, f"""# Errors in the original game
+
+{BACK} | [Cheats, hidden things and cut features](cut-features.md) | [What changed since the first release](versions.md)
+
+The source keeps the errors of the game and marks each with a comment that starts with `Retail bug:`. This page has those that
+one can notice while playing or making maps. To see the rest:
+
+```sh
+grep -rn "Retail bug:" src include
+```
+
+All of this is read in the source, not played through.
+""", only=("The short version", "Errors on the adventure map", "Errors in combat", "Errors in towns and with heroes",
+           "Errors in menus and controls", "What the computer does not see", "Errors that makers of maps should know"), tags=("bug",)),
+    "docs/cut-features.md": Page(DEAD_CODE, f"""# Cheats, hidden things and cut features
+
+{BACK} | [Errors in the original game](bugs.md)
+
+Features that were planned and never came, and things that work but are never shown. The code that the game never runs has a
+comment that starts with `Never called`, `Never read`, `Unreachable` or `Unused`.
+""", only=("The short version", "Cheats and hidden menus", "Features that were cut", "Artifacts", "Spells and creatures", "Towns and heroes",
+           "New games and options", "In the code only"), tags=("cut", "hidden", "debug")),
+    "docs/old-members.md": Page("docs/research/old-members.md", f"""# What the archives still remember
+
+{BACK} | [Archives](formats/archives.md) | [Cheats, hidden things and cut features](cut-features.md)
+
+The game changes an archive `.h4r` without clearing the old bytes: a new version of a file in it goes where there is room, and the
+old one stays until something is written over it. So four archives of Complete 3.0 still hold older texts, sounds and pictures that
+no version of the game shows any more.
+""", only=("The short version", "Texts", "The credits", "Sounds", "Pictures")),
+    "docs/formats/README.md": Page("docs/formats/README.md", """# File formats
+
+[Source guide](../README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [Scripts](scripts.md) | [Saved games](saved-games.md)
+
+Which files the game reads, and the function that reads each. The [archives](archives.md) (`*.h4r`) lie in the folder `Data`:
+
+| Archive | Members | What it holds |
+| --- | ---: | --- |
+| `heroes4.h4r` | 17,523 | the base game |
+| `text.h4r` | 18 | tables and texts |
+| `music.h4r`, `movies.h4r` | 27, 24 | MP3 and Bink |
+| `updates.h4r` | 128 | patches |
+| `storm.h4r`, `storm_override.h4r` | 124, 1,142 | The Gathering Storm |
+| `x2.h4r`, `x2_override.h4r` | 220, 2,121 | Winds of War |
+""", only=("Formats",), columns=("Rust", "read", "there and back"),
+        drop=("Two columns say", "**read**:", "**there and back**:", "Nothing was", "`rebuild` does", "The gzip around", "addresses are",
+              "campaign_editor.exe", "the campaign editor", "heroes4.exe does not name")),
+    "docs/formats/archives.md": Page("docs/formats/archives.md", """# Archives
+
+[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md)
+
+A file `*.h4r` holds many small ones. The game reads and writes it with `t_resource_file_dir` in
+[resource_file_dir.cpp](../../src/game/resource_file_dir.cpp):
+
+    header       "H4R", version 5, offset of the directory
+    directory    number of members; for each: offset, packed size, unpacked size, time, name, folder, alias, method
+    members      gzip (method 3) or as they are (method 1)
+    gaps         bytes that nothing names
+
+A packed member is what zlib 1.1.3 makes at its default level, behind a gzip header without name and time. Saved games, maps and
+campaigns are packed in the same way.
+""", only=("The order of the file", "What stands in the gaps", "A member with a wrong time")),
+    "docs/formats/maps.md": Page("docs/formats/maps.md", """# Maps and campaigns
+
+[File formats](README.md) | [Saved games](saved-games.md)
+
+All numbers are little-endian. A text is an `int16` length and its bytes. "From 13" means: only if the version is at least 13,
+that of the map where nothing else is said. "Bits" are packed, the first one in the lowest bit.
+"""),
+    "docs/formats/scripts.md": Page("docs/formats/scripts.md", """# Scripts
+
+[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md)
+
+What an event or a quest of a map does. A script is a tree: each part is a word (a text, `uint16` length and letters, whose case does
+not matter), then its arguments, which can be further parts. In front of the tree stands a `uint16` version, 2 in all files of the
+game:
+
+    02 00  03 00 "seq"  02 00            two actions follow
+             0A 00 "take_creature"  ...  their arguments follow the word
+             09 00 "rem_event"
+
+The game makes an object for each part: `t_abstract_script_action::reconstruct_from_map` finds the class of an action by its word,
+and `read_from_map` of the class reads the arguments. The game crashes on a word that it does not know. Saved games hold the same
+trees in another form.
+""", only=("Words", "Actions", "Conditions", "Numbers", "What the game does otherwise than the words say", "What can never run"),
+        drop=("Found by comparing names",)),
+    "docs/formats/saved-games.md": Page("docs/formats/saved-games.md", """# Saved games
+
+[File formats](README.md) | [Maps and campaigns](maps.md)
+
+One table for each class. All numbers are little-endian. A text is an `int16` length and its bytes. "From 13" means: only if the
+version of that object is at least 13. The game always writes the newest version; it refuses an object with a newer one.
+""", drop=("The source is not exact yet",)),
+}
+
+
+def blocks(text: str) -> list[str]:
+    """Paragraphs, lists, tables and fences: what empty lines divide, a fence whole."""
+    found, fence = [], False
+    for part in text.strip("\n").split("\n\n"):
+        if fence:
+            found[-1] += "\n\n" + part
+        else:
+            found.append(part.strip("\n"))
+        fence ^= part.count("```") % 2 == 1
+    return [part for part in found if part.strip()]
+
+
+def sections(text: str) -> list[tuple[str, str, str]]:
+    """(marks, title, body) of each section behind the beginning; a fence has no headings here."""
+    parts = HEADING.split(text)
+    return [(parts[at], parts[at + 1], parts[at + 2]) for at in range(1, len(parts), 3)]
+
+
+def cells(row: str) -> list[str]:
+    return [cell.strip() for cell in row.strip().strip("|").split("|")]
+
+
+def cut_table(text: str, page: Page) -> str:
+    """Without the columns that stay here, and without a column that only had addresses."""
+    rows = [row for row in text.split("\n")]
+    prefix = rows[0][:len(rows[0]) - len(rows[0].lstrip())]
+    parsed = [cells(row) for row in rows]
+    parsed = [row for row in parsed if not any(word in " | ".join(row) for word in page.drop)]
+    gone = {at for at, title in enumerate(parsed[0]) if title in page.columns
+            or (len(parsed) > 2 and all(at < len(row) and not row[at] for row in parsed[2:]))}
+    return "\n".join(prefix + "| " + " | ".join(cell for at, cell in enumerate(row) if at not in gone) + " |" for row in parsed)
+
+
+def without_places(text: str) -> str:
+    for pattern in PLACES:
+        text = pattern.sub("", text)
+    return re.sub(r"[ \t]+(?=[.,;:](?:\s|$))", "", text)
+
+
+def prose(block: str, page: Page) -> str:
+    """A paragraph or a list. A line that held only an address goes away with it."""
+    items = re.split(r"\n(?=\s*(?:[-*]|\d+\.) )", block)
+    kept = []
+    for item in items:
+        tag = TAG.search(item)
+        if tag and page.tags and tag[1] not in page.tags:
+            continue
+        item = without_places(TAG.sub("**", item))
+        if any(word in item for word in page.drop):
+            item = " ".join(part for part in re.split(r"(?<=[.!?])\s+(?=[A-Z`\"])", item) if not any(word in part for word in page.drop))
+        if item.strip(" -*\n"):
+            kept.append("\n".join(line.rstrip() for line in item.split("\n") if line.strip()))
+    return "\n".join(kept)
+
+
+def relinked(text: str, page: Page, name: str) -> str:
+    """Links as they are from the new place; plain text where the target does not go over."""
+    where = {spec.source: page_name for page_name, spec in PAGES.items() if not spec.only or spec.source != DEAD_CODE}
+
+    def link(match: re.Match[str]) -> str:
+        label, target = match.groups()
+        if "://" in target or target.startswith("#"):
+            return match[0]
+        path, _, anchor = target.partition("#")
+        full = os.path.normpath(PurePosixPath(page.source).parent / path)
+        if full == DEAD_CODE:
+            full = "docs/bugs.md" if anchor in ("",) else "docs/cut-features.md"
+        elif full.startswith(("src/", "include/")):
+            if not (ROOT / full).is_file():
+                raise SystemExit(f"[clean] {page.source}: {target} does not exist")
+        elif full in where:
+            full = where[full]
+        else:
+            return label
+        return f"[{label}]({os.path.relpath(full, PurePosixPath(name).parent)}{'#' + anchor if anchor else ''})"
+
+    return LINK.sub(link, text)
+
+
+def convert(name: str, page: Page) -> str:
+    text = (ROOT / page.source).read_text()
+    out, depth = [], None
+    if not page.beginning:
+        out = [prose(block, page) if not block.startswith(("#", "|", "[")) else block for block in blocks(text[:HEADING.search(text).start()])]
+    known = {title for _, title, _ in sections(text)}
+    if unknown := {*page.leave, *page.only} - known:
+        raise SystemExit(f"[clean] {page.source} has no section {', '.join(sorted(unknown))}")
+    for marks, title, body in sections(text):
+        if depth and len(marks) > depth:
+            continue
+        depth = None
+        if title in page.leave or (page.only and title not in page.only):
+            depth = len(marks)
+            continue
+        made = []
+        for block in blocks(body):
+            if block.startswith("```") or re.match(r" {4}", block):     # in two columns, so an address leaves its room
+                made.append("\n".join(re.sub(rf", {ADDRESS}", lambda place: " " * len(place[0]), line).rstrip() for line in block.split("\n")))
+            elif block.lstrip().startswith("|"):
+                made.append(cut_table("\n".join(map(without_places, block.split("\n"))), page))
+            else:
+                made.append(prose(block, page))
+        made = [block for block in made if block.strip()]
+        out += [f"{marks} {without_places(title)}", *made]
+    text = relinked("\n\n".join(part for part in out if part.strip()) + "\n", page, name)
+    return page.beginning + "\n" + text if page.beginning else text.replace("\n\n", f"\n\n{BACK}\n\n", 1)
+
+
+def pages() -> dict[str, str]:
+    return {name: convert(name, page) for name, page in PAGES.items()}

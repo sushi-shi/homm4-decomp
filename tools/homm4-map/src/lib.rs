@@ -10,28 +10,37 @@
 //! default.pbg, unpacked   Brushes: the brushes with which the editor scatters objects
 //! ```
 //!
-//! This crate does not unpack. [`Campaign`] says where the packed maps lie, and [`Map`] reads one that is unpacked.
+//! The scripts of a map also have a text form: [`Map::sources`] shows the events and quests with their bytes, `Display`
+//! writes a [`Source`] as text, and [`Source::compile`] turns the text into bytes again.
+//!
+//! This crate does not unpack or pack. [`Campaign`] says where the packed maps lie, and [`Map`] reads and writes one that
+//! is unpacked.
 //! Each reader takes a [`Reader`] at its first byte and leaves it behind the last byte the game
 //! reads. Everything is checked once, when it is read; the types borrow the bytes.
 
 mod army;
 mod campaign;
+mod compile;
 mod event;
 mod header;
 mod map;
 mod number;
 mod object;
 mod palette;
+mod print;
 mod script;
+mod source;
 mod terrain;
 mod town;
+pub mod words;
 
 use core::fmt;
 
-use homm4_read::{Ends, List, Reader};
+use homm4_read::{Ends, Full, List, Reader, Writer};
 
 pub use army::{Army, Artifact, Bonus, Creature, Hero, Patrol, Stack};
 pub use campaign::{Campaign, Memory, Packed, Portrait, Position, PositionChoice, Scenarios};
+pub use compile::Mistake;
 pub use event::{
     Continuous, Discrete, Events, ForOwners, ForPlayers, GlobalPlaced, OwnedContinuous, Players, Script, Timed,
     Triggerable,
@@ -41,7 +50,11 @@ pub use map::{Importance, Importances, Map, Obelisk, PlayerLimit, Reward, Rules}
 pub use number::{ArtifactKind, Bits, Colour, CreatureKind, HeroKind, Mastery, Skill, Spell, SpellSet};
 pub use object::{Body, Data, Kind, Linkage, Model, Object, Quest, RandomMonster};
 pub use palette::{Boxed, Brush, Brushes, Group, Item, Layer, Page, Palette};
-pub use script::{Action, ArtifactTarget, Boolean, HeroAttribute, HeroTarget, Numeric, Pick, PlayerTarget, Side};
+pub use print::Quoted;
+pub use script::{
+    Action, ArtifactTarget, Boolean, Condition, HeroAttribute, HeroTarget, Numeric, Pick, PlayerTarget, Side,
+};
+pub use source::{BuiltIn, Holder, Owned, Source};
 pub use terrain::{Heights, Road, Row, Shape, Terrain, Tile, Tiles, Transition};
 pub use town::{Buildings, Town};
 
@@ -166,6 +179,39 @@ fn optional<'a, T>(
     read: impl FnOnce(&mut Reader<'a>) -> Result<T, Error>,
 ) -> Result<Option<T>, Error> {
     flag(reader)?.then(|| read(reader)).transpose()
+}
+
+/// Writes every item of a sequence.
+fn write_all<'a, T: 'a, C: Copy + 'a>(
+    writer: &mut Writer<'_>,
+    items: &Items<'a, T, C>,
+    write: impl Fn(&T, &mut Writer<'_>) -> Result<(), Full>,
+) -> Result<(), Full> {
+    items.iter().try_for_each(|item| write(&item, writer))
+}
+
+/// Writes records with their number, in two bytes, in front.
+fn write_counted<'a, T: 'a, C: Copy + 'a>(
+    writer: &mut Writer<'_>,
+    items: &Items<'a, T, C>,
+    write: impl Fn(&T, &mut Writer<'_>) -> Result<(), Full>,
+) -> Result<(), Full> {
+    writer.count16(items.len())?;
+    write_all(writer, items, write)
+}
+
+/// Writes a byte that says whether there is something, and then the thing.
+fn write_optional<T>(
+    writer: &mut Writer<'_>,
+    item: Option<&T>,
+    write: impl FnOnce(&T, &mut Writer<'_>) -> Result<(), Full>,
+) -> Result<(), Full> {
+    writer.u8(item.is_some().into())?;
+    item.map_or(Ok(()), |item| write(item, writer))
+}
+
+fn write_string16(string: &&[u8], writer: &mut Writer<'_>) -> Result<(), Full> {
+    writer.string16(string)
 }
 
 /// A byte that says yes unless it is 0.

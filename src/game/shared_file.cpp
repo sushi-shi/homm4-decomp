@@ -79,7 +79,6 @@ bool t_resource_shared_file::close()
 	return result;
 }
 
-// Dead in retail (never called).
 bool t_resource_shared_file::is_open()
 {
 	if (m_file.get() == 0)
@@ -158,10 +157,11 @@ std::streampos t_shared_file_buffer::seekpos(std::streampos position, std::ios_b
 	return position;
 }
 
+// Evidence: the debug build has an assertion on gptr() and egptr() here. The comparison is ours.
 VA(0x00841960, 0x96)
 int t_shared_file_buffer::underflow()
 {
-	assert(gptr() >= egptr()); // the debug build has an assertion on both here; the comparison is ours
+	assert(gptr() >= egptr());
 
 	unsigned int count = m_size - m_position;
 

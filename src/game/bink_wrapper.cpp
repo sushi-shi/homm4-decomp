@@ -143,6 +143,22 @@ void t_bink_wrapper::set_bink_resource_name(std::string name)
 	m_resource_name = name;
 }
 
+// Dead in retail (never called): a bink window paints with the bitmap itself. Draws a part of the
+// picture to the top left corner of `rect`.
+//
+// Evidence: size and all calls are those of the debug build, and so is the test of the bitmap.
+// Chosen for the match, not proven: which of the two rectangles is the part and which the place.
+void t_bink_wrapper::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& source_rect,
+                             t_screen_rect const& rect)
+{
+	if (m_bitmap.get() == 0)
+		return;
+
+	t_screen_point point(rect.left, rect.top);
+
+	draw(bitmap, point, *m_bitmap, source_rect);
+}
+
 VA(0x0058d920, 0x47)
 t_screen_rect t_bink_wrapper::get_bink_rect() const
 {
@@ -155,6 +171,8 @@ t_screen_rect t_bink_wrapper::get_bink_rect() const
 	return result;
 }
 
+// Retail bug: a film that is played once ends two pictures early. Bink counts from 1, and FrameNum
+// is the picture that comes next, so the last two are never decoded.
 VA(0x0058d970, 0x8b)
 void t_bink_wrapper::step_bink()
 {

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-add_creatures(t_creature_array &, t_simulated_combat_creature_list &, bool, double, const t_abstract_grail_data_source &, int)	3cd5405fd9ba	compiled with is_dead() || get_wounds() >= get_hit_points() in one question (2 bytes): equal, 16 calls; the last argument was the player in 2002, now the number of the magic dampener
+add_creatures(t_creature_array &, t_simulated_combat_creature_list &, bool, double, const t_abstract_grail_data_source &, int)	7351a049400c	is_dead() || get_wounds() >= get_hit_points() in one question as in 2002, exact as well: equal, 16 calls; the last argument was the player there, now the number of the magic dampener
 get_enchantment_value(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &, int, const bool *)	94d698d3f1a1	equal to 2002
 get_spell_damage(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &)	d1e4d019b894	equal to 2002
 get_spell_damage(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &, int)	38454529ea74	equal to 2002
@@ -39,7 +39,7 @@ t_simulated_combat_creature::cast_spell_on(t_spell, t_simulated_combat_creature 
 t_simulated_combat_creature::do_attack(t_simulated_combat_creature &, bool, bool, int, int)	d2c9ff255c15	equal to 2002
 t_simulated_combat_creature::do_melee(t_simulated_combat_creature &, int)	3a6afef991cf	equal to 2002
 t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature &, int)	907b7da3e641	equal to 2002
-t_simulated_combat_creature::get_damage(const t_simulated_combat_creature &) const	1f003955cc78	compiled with damage *= m_offense * m_effectiveness * get_number();, the defense taken behind it and if (distance > 0): equal, 10 calls; the game's code has our order
+t_simulated_combat_creature::get_damage(const t_simulated_combat_creature &) const	ab5ae8e66fb3	compiled with the defense taken behind the product and if (distance > 0): equal, 10 calls; the product is written with *= as there. The two others are Complete's: with either of them the function is not exact (89 and 94)
 t_simulated_combat_creature::get_grail_data() const	a4207519606c	equal to 2002
 t_simulated_combat_creature::heal(int)	ad7e1d9d43f1	equal to 2002
 t_simulated_combat_creature::process_new_turn()	0428d12d5ea8	equal to 2002

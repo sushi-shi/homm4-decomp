@@ -14,12 +14,14 @@
 #include "ownable_event.h"
 #include "owned_adv_object.h"
 
+// The standard events of a mine or a garrison in the campaign editor: Attacked, Captured,
+// Victorious, Entered. The names follow the keywords of its texts (garrison_event.begin_combat).
 enum t_garrison_scriptable_event
 {
-	k_garrison_event_attacked,
-	k_garrison_event_captured,
-	k_garrison_event_defended,
-	k_garrison_event_visited,
+	k_garrison_event_begin_combat,
+	k_garrison_event_lose_combat,
+	k_garrison_event_win_combat,
+	k_garrison_event_entered,
 	k_garrison_scriptable_event_count
 };
 

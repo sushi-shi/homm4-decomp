@@ -9,10 +9,6 @@ compiler brings the original, `source` if none does.
 
 | Function | Unit | Decision | What is left |
 | --- | --- | --- | --- |
-| `0x004a48d0` `t_adventure_frame::~t_adventure_frame` | `adventure_frame` | one | one register: ECX for the address of a member, ours takes EAX |
-| `0x004bd620` `t_adventure_frame::menu_click` | `adventure_frame` | source | the original costs 1 to 6 tuples more and joins the ends of the last two arms |
-| `0x004c4a50` `t_adventure_frame::evaluate_victory_condition` | `adventure_frame` | source | one place in the frame |
-| `0x00707a90` `draw_adventure_tile_4_bit_mask` | `draw_adventure_tile` | source | in the right half EBX stays free in the inner loop until a mask is loaded into it; ours gives it to the light. The note at the function says what has been tried; 133 pairs of such changes (order of the locals, spelling of the statement that draws, form of `do_apply_lighting`) are no nearer either, in the game and in the campaign editor |
 
 ## How a row is closed
 

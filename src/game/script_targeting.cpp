@@ -20,32 +20,33 @@ t_hero const* select_hero_by_target(t_script_hero_target target, t_creature_arra
 		army = other_army;
 	switch (target)
 	{
-		case k_script_hero_target_hero:
-			return hero;
-		case k_script_hero_target_any_in_army:
-			if (army != 0)
-				return army->get_any_hero();
-			if (garrison != 0)
-				return other_army != 0 ? other_army->get_any_hero() : 0;
-			return 0;
-		case k_script_hero_target_any_in_garrison:
-			return garrison != 0 ? garrison->get_any_hero() : 0;
-		case k_script_hero_target_any_in_other_army:
+	case k_script_hero_target_this:
+		return hero;
+	case k_script_hero_target_this_army_any:
+		if (army != 0)
+			return army->get_any_hero();
+		// Dead in retail (redundant): the other army took the place of `army`, so it is 0 here.
+		if (garrison != 0)
 			return other_army != 0 ? other_army->get_any_hero() : 0;
-		case k_script_hero_target_strongest_in_army:
-			return army != 0 ? army->get_strongest_hero() : 0;
-		case k_script_hero_target_strongest_in_garrison:
-			return garrison != 0 ? garrison->get_strongest_hero() : 0;
-		case k_script_hero_target_strongest_in_other_army:
-			return other_army != 0 ? other_army->get_strongest_hero() : 0;
-		case k_script_hero_target_weakest_in_army:
-			return army != 0 ? army->get_weakest_hero() : 0;
-		case k_script_hero_target_weakest_in_garrison:
-			return garrison != 0 ? garrison->get_weakest_hero() : 0;
-		case k_script_hero_target_weakest_in_other_army:
-			return other_army != 0 ? other_army->get_weakest_hero() : 0;
-		default:
-			assert(false);
+		return 0;
+	case k_script_hero_target_garrison_any:
+		return garrison != 0 ? garrison->get_any_hero() : 0;
+	case k_script_hero_target_opposing_army_any:
+		return other_army != 0 ? other_army->get_any_hero() : 0;
+	case k_script_hero_target_this_army_most_powerful:
+		return army != 0 ? army->get_strongest_hero() : 0;
+	case k_script_hero_target_garrison_most_powerful:
+		return garrison != 0 ? garrison->get_strongest_hero() : 0;
+	case k_script_hero_target_opposing_army_most_powerful:
+		return other_army != 0 ? other_army->get_strongest_hero() : 0;
+	case k_script_hero_target_this_army_least_powerful:
+		return army != 0 ? army->get_weakest_hero() : 0;
+	case k_script_hero_target_garrison_least_powerful:
+		return garrison != 0 ? garrison->get_weakest_hero() : 0;
+	case k_script_hero_target_opposing_army_least_powerful:
+		return other_army != 0 ? other_army->get_weakest_hero() : 0;
+	default:
+		assert(false);
 	}
 	return 0;
 }
@@ -65,18 +66,18 @@ t_player const* select_player_by_target(t_script_player_target target, t_adventu
 {
 	switch (target)
 	{
-		case k_script_player_target_owner:
-			if (player != 0)
-				return player;
-			return object != 0 ? object->get_owner() : 0;
-		case k_script_player_target_current:
-			assert(map != 0);
-			return map != 0 ? &map->get_current_player() : 0;
-		case k_script_player_target_other:
-			return other_player;
-		default:
-			assert(map != 0 && target >= k_script_player_target_first_color);
-			return map != 0 ? map->get_player(get_player_color(target)) : 0;
+	case k_script_player_target_owner:
+		if (player != 0)
+			return player;
+		return object != 0 ? object->get_owner() : 0;
+	case k_script_player_target_current:
+		assert(map != 0);
+		return map != 0 ? &map->get_current_player() : 0;
+	case k_script_player_target_opposing:
+		return other_player;
+	default:
+		assert(map != 0 && target >= k_script_player_target_first_color);
+		return map != 0 ? map->get_player(get_player_color(target)) : 0;
 	}
 }
 
@@ -95,19 +96,19 @@ t_creature_array const* select_creature_array_by_target(t_script_stack_target ta
 {
 	switch (target)
 	{
-		case k_script_stack_target_hero:
-			assert(false);
-			return 0;
-		case k_script_stack_target_garrison:
-			return garrison;
-		case k_script_stack_target_army:
-			if (army != 0)
-				return army;
-			return garrison != 0 ? other_army : 0;
-		case k_script_stack_target_other_army:
-			return other_army;
-		default:
-			assert(false);
+	case k_script_stack_target_this:
+		assert(false);
+		return 0;
+	case k_script_stack_target_garrison:
+		return garrison;
+	case k_script_stack_target_this_army:
+		if (army != 0)
+			return army;
+		return garrison != 0 ? other_army : 0;
+	case k_script_stack_target_opposing_army:
+		return other_army;
+	default:
+		assert(false);
 	}
 	return 0;
 }
@@ -126,16 +127,16 @@ t_creature_array const* select_army_by_target(t_script_army_target target, t_cre
 {
 	switch (target)
 	{
-		case k_script_army_target_army:
-			if (army != 0)
-				return army;
-			return garrison != 0 ? other_army : 0;
-		case k_script_army_target_garrison:
-			return garrison;
-		case k_script_army_target_other_army:
-			return other_army;
-		default:
-			assert(false);
+	case k_script_army_target_this:
+		if (army != 0)
+			return army;
+		return garrison != 0 ? other_army : 0;
+	case k_script_army_target_garrison:
+		return garrison;
+	case k_script_army_target_opposing:
+		return other_army;
+	default:
+		assert(false);
 	}
 	return 0;
 }
@@ -172,7 +173,7 @@ void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero co
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = const_cast<t_hero*>((*context.army)[i].get_const_hero());
+		t_hero* hero = (*context.army)[i].get_hero();
 
 		if (hero == 0)
 			continue;

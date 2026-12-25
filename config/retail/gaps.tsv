@@ -2,6 +2,3 @@
 # `homm4 link` puts nothing in its place: `homm4 link-diff` and README.md show the gaps. A row goes when its owner is known.
 # `read` is what the program says, `conclusion` what follows from the comparison with other versions.
 section	start	end	before	after	read	conclusion
-.data	0x649630	0x649634	the runtime's tables	abbreviate_number	a pointer to a variable of SmartHeap that nothing names, in all versions	a C file in front of all others: every version has one C object that is not GameSpy's
-.data	0x681d80	0x681d84	skill_set	sorted_clip_list	the same pointer to a variable of SmartHeap, only in Complete	a second C file, which stands between the two in the alphabet: Complete has one C object more than 2.2
-.bss	0x6d255c	0x6d3098	windows_game	haw32m	2,876 bytes that no code names, also in 2.2, not in 1.x	the GameSpy library

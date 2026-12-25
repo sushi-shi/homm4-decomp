@@ -18,6 +18,7 @@ namespace
 	int const           k_visibility_bits = 3;
 	unsigned long const k_visibility_mask = 7;
 
+	// Flat ground has the middle of the two, 0x8000.
 	int const k_minimum_light = 0x1555;
 	int const k_maximum_light = 0xeaab;
 
@@ -62,6 +63,7 @@ namespace
 		if (version >= 4)
 			return get<unsigned long>(stream);
 
+		// Version 3 has two bits for each team, and nothing about stealth.
 		unsigned long  result = get_default_visibility_data();
 		unsigned short data = get<unsigned short>(stream);
 		int            shift = 0;
@@ -284,6 +286,9 @@ int t_abstract_tile_vertex::compute_default_light()
 	return compute_edge_light(0, 0);
 }
 
+// The light comes from the right, from halfway up the sky: a slope that falls to the right with 45
+// degrees is the lightest, one that rises to the right with 45 degrees or more is the darkest.
+//
 // Evidence: Complete and the debug build have two copies of k_pi here, and the code uses the second
 // one, so the function has its own. The debug build has the numbers 3.0, 4.0 and 54614.0; the
 // optimizer makes 0.75 and -54614.0 of them. The debug build is 3 bytes longer in front of sqrt.
@@ -294,7 +299,7 @@ int compute_edge_light(int left_height, int right_height)
 	static double const k_pi = 3.14159265358979323846;
 	static double const k_minimum_angle = k_pi / 2.0;
 	static double const k_full_angle = k_pi * 2.0;
-	static double const k_edge_length = 64.0 / sqrt(2.0);
+	static double const k_edge_length = 64.0 / sqrt(2.0); // the width of a tile is the diagonal of its square
 
 	double angle = atan2(static_cast<double>(left_height - right_height), k_edge_length) + k_pi * 3.0 / 4.0;
 

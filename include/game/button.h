@@ -29,6 +29,8 @@ public:
 	{
 		m_hotkeys.push_back(hotkey);
 	}
+	// If the image says where the text goes, the height of that place gives the font, and the one
+	// of the caller changes.
 	void add_text(std::string const& text, t_cached_ptr<t_font>& font, t_pixel_24 const& color,
 	              t_pixel_24 const& highlighted_color, t_pixel_24 const& disabled_color, bool has_drop_shadow,
 	              t_pixel_24 const& drop_shadow_color);

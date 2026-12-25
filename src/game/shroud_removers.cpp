@@ -27,8 +27,8 @@ namespace
 {
 	float const k_ai_value = 750.0f;
 
+	int const k_cartographer_land_range = 24;
 	int const k_cartographer_water_range = 36;
-	int const k_eye_range = 9;
 	int const k_tower_range = 24;
 
 	DATA(0x00ac3c24)
@@ -138,7 +138,7 @@ void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_dire
 		{
 			map->increase_visibility(owner->get_team(), point, size, k_cartographer_water_range, k_tile_explored, changes,
 			                         k_increase_visibility_water);
-			map->increase_visibility(owner->get_team(), point, size, k_tower_range, k_tile_explored, changes,
+			map->increase_visibility(owner->get_team(), point, size, k_cartographer_land_range, k_tile_explored, changes,
 			                         k_increase_visibility_land);
 			map->on_visibility_changed(owner->get_team(), point.level, changes);
 		}
@@ -252,6 +252,7 @@ bool t_magi_hut::visit_next_eye(t_tile_visibility visibility)
 	if (m_team >= 0)
 	{
 		t_vector_set<t_visibility_point> changes;
+		int const                        k_eye_range = 9;
 
 		if (m_is_first_eye)
 		{
@@ -316,7 +317,7 @@ t_tower::t_tower(t_stationary_adventure_object const& other)
 {
 }
 
-// Folded with the one of the cartographer.
+// Evidence: folded with the one of the cartographer.
 void t_tower::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                t_adventure_frame* frame)
 {

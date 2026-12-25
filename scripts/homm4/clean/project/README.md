@@ -1,0 +1,109 @@
+# Heroes of Might and Magic IV Complete
+
+The C++ source of Heroes IV Complete 3.0 for Windows, English version, with
+both add-ons, The Gathering Storm and Winds of War. It was reconstructed from
+the released program. Nearly every function compiles to the machine code of
+the original, but the finished file is not identical to it yet: see the
+[state of the work](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0).
+
+You need your own copy of the game for the maps, graphics and sound.
+
+This branch is generated. To change something, see
+[Contributing](#contributing).
+
+## Reading the source
+
+| Folder | Contents |
+| --- | --- |
+| [src/game](src/game) | The game: adventure map, towns, combat, computer players, campaigns, network play |
+| [include/game](include/game) | Its headers |
+| [src/libraries](src/libraries) | Small files for what the original took from libraries that are not free |
+| [vendor](vendor) | zlib and the headers of Bink and Miles |
+
+- [Errors in the original game](docs/bugs.md)
+- [Cheats, hidden things and cut features](docs/cut-features.md)
+- [What the archives still remember of older versions](docs/old-members.md)
+- [What came from Heroes III](docs/heroes3.md)
+- [What changed since the first release](docs/versions.md)
+- [Limits of the engine](docs/engine-limits.md)
+- [File formats](docs/formats/README.md)
+- [How to build the closest version to the original](docs/exact-build.md)
+
+The names of classes, functions and global variables are nearly all the
+original ones. Most names of headers, members, parameters and local variables
+are not known, so they are ours.
+
+## Build
+
+On Linux with [Nix](https://nixos.org/download):
+
+```sh
+nix run . -- /path/to/heroes4.exe
+```
+
+This writes `build/src/game/heroes4.exe`. The first run downloads
+Visual C++ 6.0, which runs under Wine. The path is your English GOG
+executable, and only its icon and its cursor are used. `nix run .` alone
+gives the game grey ones.
+
+If Nix says that `nix-command` or `flakes` is disabled, add
+`--extra-experimental-features 'nix-command flakes'` after `nix`.
+
+## Run
+
+Rename the `heroes4.exe` in your game folder, copy the built one there and
+start it. If Windows misses a DLL, copy `binkw32.dll`, `Mss32.dll` and
+`Mp3dec.asi` from the folder `Data` to the game folder. The game does not ask
+for its CD.
+
+On Linux, start the game in a virtual desktop of Wine:
+
+```sh
+wine explorer /desktop=heroes4,1024x768 heroes4.exe
+```
+
+The original keeps its settings in the registry, and so does the built game.
+
+## Build without Nix
+
+You need CMake 3.20 or newer, Ninja, Python 3.11 or newer and two archives of
+the [toolchain](https://github.com/sushi-shi/homm4-decomp/releases/tag/toolchain-vc6-sp5):
+Visual C++ 6.0 SP5 and the DirectX 8.0 SDK. On Linux you also need Wine with
+32-bit support. `nix develop` opens a shell that has all of this, and there
+you can leave out the two folders.
+
+```sh
+cmake -S . -B build -G Ninja \
+  -DHOMM4_MSVC_DIR=/path/to/homm4-toolchain-vc6-sp5/msvc \
+  -DHOMM4_DIRECTX_DIR=/path/to/homm4-toolchain-directx-8.0/directx
+cmake --build build
+```
+
+On Windows, run this in a Visual C++ 6.0 command prompt with the DirectX SDK
+in front on `INCLUDE` and `LIB`, and leave out the two folders.
+
+| Option | Meaning |
+| --- | --- |
+| `-DHOMM4_GAME_EXE=...` | Take the icon and the cursor from your executable. |
+| `-DHOMM4_LINK_MAP=ON` | Write `heroes4.map` beside the program. |
+| `-DHOMM4_EXACT=ON` | Build [the closest version to the original](docs/exact-build.md). |
+
+### Visual Studio
+
+Write the icon and the cursor first. Without the path they are grey:
+
+```sh
+python3 tools/retail_inputs.py /path/to/heroes4.exe
+```
+
+In Visual C++ 6.0 with the DirectX 8.0 SDK, open
+[src/heroes4.dsw](src/heroes4.dsw) and choose `Win32 Release`. The project
+files were not tried in Developer Studio yet.
+
+## Contributing
+
+Changes made here are overwritten by the next export. Corrections to this
+source, its comments and these pages belong on
+[`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0),
+the branch that this one is made from. It also has the evidence behind each
+name and each function, and the tools that compare them with the original.

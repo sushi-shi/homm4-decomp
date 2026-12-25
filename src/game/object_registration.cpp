@@ -1,4 +1,3 @@
-// Makes the objects of the adventure map from the names of their models.
 #include "precompiled.h"
 
 #include "object_registration.h"

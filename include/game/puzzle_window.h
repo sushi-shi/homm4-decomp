@@ -44,7 +44,7 @@ protected:
 	std::vector<t_counted_ptr<t_window> > m_pieces;
 	std::vector<t_blended_bitmap_window*> m_fading_pieces;
 	t_player*                             m_player;
-	int                                   m_color; // that is shown
+	int                                   m_color; // that is shown, -1 for none
 	t_adventure_treasure_map*             m_treasure_map; // 0 until the place of the artifact is known
 	t_text_window*                        m_text_window;
 }; // SIZE(t_puzzle_window, 0x118)

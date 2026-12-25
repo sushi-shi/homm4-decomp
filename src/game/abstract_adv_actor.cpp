@@ -20,6 +20,7 @@ static t_animation_cache g_highlight_animation("highlight_ring");
 namespace
 {
 
+// The middle of the picture where the file gives no base point.
 t_screen_point get_base_point(t_animation const& animation)
 {
 	t_screen_rect  rect = animation.get_rect();
@@ -53,7 +54,7 @@ public:
 private:
 	static t_screen_point const& get_offset()
 	{
-		static t_screen_point const k_offset(0, 16);
+		static t_screen_point const k_offset(0, k_adventure_tile_height / 2);
 
 		return k_offset;
 	}
@@ -270,6 +271,8 @@ inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage c
 
 } // namespace
 
+// The ring is the first subimage, the actor the second and the flag of its owner the third. Without
+// a ring the others move up.
 VA(0x00402f60, 0x175)
 void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
                                             t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point,

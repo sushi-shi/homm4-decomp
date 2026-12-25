@@ -15,34 +15,34 @@ t_kingdom_overview_window::army_leader_double_clicked(t_button *, t_army *)	a272
 t_kingdom_overview_window::army_list_click(t_button *)	416d8cf736a3	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::army_list_scrollbar_move(t_scrollbar *, int)	6216f981e9a6	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::clear_hero_list()	682c38be77e0	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::close_click(t_button *)	984a2c904de5	the counted reference and m_frame->update() are Complete's. Without them 2002 still has one call more in front of close(): a member function that gets one argument and a constant; which one is not known
 t_kingdom_overview_window::close_dialog()	2b77342828f7	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
+t_kingdom_overview_window::create_army_frame(t_army *, int)	f95896e5851a	compiled without the frame as a parameter of t_creature_array_window and without set_allow_drags(can_act()), which are Complete's: equal, 100 calls
 t_kingdom_overview_window::create_army_leader_frame(t_window *, t_army *)	f9fcf83b8fa4	as 2002 but for 3 bytes at one get_rect: the place of one local; compiled: the 45 calls agree, left one difference of 3 bytes, a place in the frame
+t_kingdom_overview_window::create_army_list_screen()	8946e323efbb	compiled without m_selected_army = 0 (m_first_visible_army has the same length): equal, 26 calls; army_leader_clicked does not set it in 2002 either, Complete needs it in on_armies_changed
 t_kingdom_overview_window::create_hero_frame(t_hero *, t_level_map_point_2d, int)	4303fedf76f2	size and calls as in 2002
 t_kingdom_overview_window::create_hero_list_screen()	53a16ece2ec5	compiled with the vector of armies, m_armies.push_back(army) and m_hero_armies.push_back(&creatures), without the two assignments of 0 at the start: equal
 t_kingdom_overview_window::create_skill_frames()	b2c42f269815	size and calls as in 2002
+t_kingdom_overview_window::create_town_frame(t_town *)	5e1c2107e3a3	compiled without the frame as a parameter of t_creature_array_window and without set_allow_drags(can_act()), which are Complete's, and with other names for eight locals (point, position, button and map nearer in the frame, picture, text and map_window farther): equal, 187 calls
+t_kingdom_overview_window::create_town_list_screen()	ca2cd160f1ad	compiled without m_first_visible_town = 0, which is Complete's: equal, 18 calls
 t_kingdom_overview_window::display_hero_stats(const t_hero *, t_creature_array *)	cf6263883bb9	size and calls as in 2002
 t_kingdom_overview_window::hero_bio_clicked(t_button *)	5c51f026194b	compiled without the last argument of ok_dialog: equal
 t_kingdom_overview_window::hero_list_click(t_button *)	1ca666839cec	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar *, int)	c428b9f18296	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::hero_portrait_clicked(t_button *, int)	87a67851c9b6	OPEN: 2002 has two calls in front (29, 1e, 13), the first of them m_armies[index], the vector of t_army* that Complete dropped
+t_kingdom_overview_window::hero_portrait_double_clicked(t_button *, int)	9cec63df2178	compiled with m_frame->select_army(m_armies[index]) and close_click(button) without a question: equal; Complete asks select_on_map(), so that towns answer too
 t_kingdom_overview_window::hero_spellbook_clicked(t_button *)	9830a8e2fe8e	Complete's: the frame as a parameter of t_spellbook_window (a), and the grail data come from m_hero_armies; from the vector of t_army* the 3 bytes of 2002 are there; compiled: the 16 calls agree, left one difference of 3 bytes, a place in the frame
 t_kingdom_overview_window::hide_army_list_screen()	3f2366235495	read beside 2002
 t_kingdom_overview_window::hide_hero_list_screen()	83dc50a9ecc3	read beside 2002
 t_kingdom_overview_window::hide_town_list_screen()	1819520480cc	read beside 2002
-t_kingdom_overview_window::on_armies_changed()	985e7cb111d8	not in 2002, which has no t_adventure_frame_listener; read beside Complete only
+t_kingdom_overview_window::on_armies_changed()	985e7cb111d8	not in 2002, which has no t_adventure_frame_listener; read beside Complete only: the old numbers of the selected army and hero are used without a test, and find gives 0 for army_6
 t_kingdom_overview_window::on_towns_changed()	848fedf8549a	not in 2002, which has no t_adventure_frame_listener; read beside Complete only
 t_kingdom_overview_window::show_army_list_screen(int)	91efb935d292	size and calls as in 2002
+t_kingdom_overview_window::show_hero_list_screen(int)	49fdfee079e1	compiled without m_first_visible_hero = position, which is Complete's: equal, 28 calls; on_armies_changed and on_towns_changed need it and are not in 2002
 t_kingdom_overview_window::show_skill_frames(const t_hero *)	95e919dc188d	size and calls as in 2002
+t_kingdom_overview_window::show_town_list_screen(int)	5108d39767c6	compiled without m_first_visible_town = position, which is Complete's: equal, 27 calls
+t_kingdom_overview_window::t_kingdom_overview_window(t_window *, t_adventure_frame *, t_player *)	42b5c5d3fb1c	compiled without the listener, with the frame as a member set in the body, one std::vector<t_army*> more in front of m_heroes, 0x18 bytes of locals more without a constructor and text_window farther in the frame: equal, 201 calls
 t_kingdom_overview_window::town_image_clicked(t_button *, t_town *)	e1e975aa7689	size and calls as in 2002
 t_kingdom_overview_window::town_image_double_clicked(t_button *, t_town *)	0d8dd4f69d1f	size and calls as in 2002
 t_kingdom_overview_window::town_list_click(t_button *)	9be03919c07a	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar *, int)	c786ff208ea7	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::hero_portrait_double_clicked(t_button *, int)	9cec63df2178	compiled with m_frame->select_army(m_armies[index]) and close_click(button) without a question: equal; Complete asks select_on_map(), so that towns answer too
-t_kingdom_overview_window::close_click(t_button *)	984a2c904de5	the counted reference and m_frame->update() are Complete's. Without them 2002 still has one call more in front of close(): a member function that gets one argument and a constant; which one is not known
-t_kingdom_overview_window::create_army_frame(t_army *, int)	f95896e5851a	compiled without the frame as a parameter of t_creature_array_window and without set_allow_drags(can_act()), which are Complete's: equal, 100 calls
-t_kingdom_overview_window::create_army_list_screen()	8946e323efbb	compiled without m_selected_army = 0 (m_first_visible_army has the same length): equal, 26 calls; army_leader_clicked does not set it in 2002 either, Complete needs it in on_armies_changed
-t_kingdom_overview_window::create_town_frame(t_town *)	5e1c2107e3a3	compiled without the frame as a parameter of t_creature_array_window and without set_allow_drags(can_act()), which are Complete's, and with other names for eight locals (point, position, button and map nearer in the frame, picture, text and map_window farther): equal, 187 calls
-t_kingdom_overview_window::create_town_list_screen()	ca2cd160f1ad	compiled without m_first_visible_town = 0, which is Complete's: equal, 18 calls
-t_kingdom_overview_window::show_hero_list_screen(int)	49fdfee079e1	compiled without m_first_visible_hero = position, which is Complete's: equal, 28 calls; on_armies_changed and on_towns_changed need it and are not in 2002
-t_kingdom_overview_window::show_town_list_screen(int)	5108d39767c6	compiled without m_first_visible_town = position, which is Complete's: equal, 27 calls
-t_kingdom_overview_window::t_kingdom_overview_window(t_window *, t_adventure_frame *, t_player *)	42b5c5d3fb1c	compiled without the listener, with the frame as a member set in the body, one std::vector<t_army*> more in front of m_heroes, 0x18 bytes of locals more without a constructor and text_window farther in the frame: equal, 201 calls

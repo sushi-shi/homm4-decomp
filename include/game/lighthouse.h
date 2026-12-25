@@ -1,6 +1,6 @@
-// The ships of its owner go farther.
+// The ships of its owner's whole team go farther, by the same distance for one lighthouse or more.
 //
-// Evidence: the debug map has the class.
+// Evidence: the debug map has the class; t_creature_array::get_move_bonus gives the movement.
 #ifndef LIGHTHOUSE_H
 #define LIGHTHOUSE_H
 

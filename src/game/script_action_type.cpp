@@ -13,114 +13,112 @@
 
 namespace
 {
-
-// One bit for each context of a list. Only available() uses it.
-std::bitset<k_script_context_count> build_script_context_mask(t_script_context const* contexts, unsigned int count)
-{
-	std::bitset<k_script_context_count> mask;
-
-	while (count > 0)
+	// One bit for each context of a list. Only available() uses it.
+	std::bitset<k_script_context_count> build_script_context_mask(t_script_context const* contexts, unsigned int count)
 	{
-		t_script_context context = *contexts++;
+		std::bitset<k_script_context_count> mask;
 
-		assert(context >= 0 && context < k_script_context_count);
-		assert(!mask.test(context));
-		mask.set(context);
-		count--;
+		while (count > 0)
+		{
+			t_script_context context = *contexts++;
+
+			assert(context >= 0 && context < k_script_context_count);
+			assert(!mask.test(context));
+			mask.set(context);
+			count--;
+		}
+		return mask;
 	}
-	return mask;
-}
 
-typedef std::string const                                                        t_keyword_table[k_script_action_type_count];
-typedef std::map<std::string, t_script_action_type, t_string_insensitive_less> t_type_map;
+	typedef std::string const                                                        t_keyword_table[k_script_action_type_count];
+	typedef std::map<std::string, t_script_action_type, t_string_insensitive_less> t_type_map;
 
-// The words in the order of the enumeration.
-VA(0x0081bb00, 0x862)
-t_keyword_table& get_keyword_table()
-{
-	DATA(0x00ac3288)
-	static t_keyword_table s_keyword_table =
+	// The words in the order of the enumeration.
+	VA(0x0081bb00, 0x862)
+	t_keyword_table& get_keyword_table()
 	{
-		"build",
-		"change_owner",
-		"clear_lc_text",
-		"clear_l_msg",
-		"clear_vc_text",
-		"clear_v_msg",
-		"combat",
-		"if",
-		"dec_mana",
-		"dec_damage",
-		"dec_luck",
-		"dec_max_hp",
-		"dec_max_mana",
-		"dec_morale",
-		"dec_pop",
-		"dec_speed",
-		"detonate",
-		"disable_vc",
-		"text",
-		"enable_vc",
-		"give_artifact",
-		"give_creature",
-		"give_material",
-		"give_skill",
-		"give_spell",
-		"inc_move",
-		"inc_mana",
-		"inc_damage",
-		"inc_exp",
-		"inc_level",
-		"inc_luck",
-		"inc_max_hp",
-		"inc_max_mana",
-		"inc_morale",
-		"inc_pop",
-		"inc_skill",
-		"inc_speed",
-		"no_op",
-		"lose",
-		"ask",
-		"rem_event",
-		"rem_this",
-		"seq",
-		"set_bool",
-		"set_lc_text",
-		"set_l_msg",
-		"set_num",
-		"set_vc_text",
-		"set_v_msg",
-		"rem_artifact",
-		"take_creature",
-		"take_material",
-		"gosub",
-		"win",
-	};
+		DATA(0x00ac3288)
+		static t_keyword_table s_keyword_table =
+		{
+			"build",
+			"change_owner",
+			"clear_lc_text",
+			"clear_l_msg",
+			"clear_vc_text",
+			"clear_v_msg",
+			"combat",
+			"if",
+			"dec_mana",
+			"dec_damage",
+			"dec_luck",
+			"dec_max_hp",
+			"dec_max_mana",
+			"dec_morale",
+			"dec_pop",
+			"dec_speed",
+			"detonate",
+			"disable_vc",
+			"text",
+			"enable_vc",
+			"give_artifact",
+			"give_creature",
+			"give_material",
+			"give_skill",
+			"give_spell",
+			"inc_move",
+			"inc_mana",
+			"inc_damage",
+			"inc_exp",
+			"inc_level",
+			"inc_luck",
+			"inc_max_hp",
+			"inc_max_mana",
+			"inc_morale",
+			"inc_pop",
+			"inc_skill",
+			"inc_speed",
+			"no_op",
+			"lose",
+			"ask",
+			"rem_event",
+			"rem_this",
+			"seq",
+			"set_bool",
+			"set_lc_text",
+			"set_l_msg",
+			"set_num",
+			"set_vc_text",
+			"set_v_msg",
+			"rem_artifact",
+			"take_creature",
+			"take_material",
+			"gosub",
+			"win",
+		};
 
-	return s_keyword_table;
-}
-
-VA(0x0081c390, 0x189)
-t_type_map const& get_type_map()
-{
-	DATA(0x00ac3270)
-	static t_type_map s_type_map;
-	DATA(0x00ac35e9)
-	static bool s_is_initialized = false;
-
-	if (!s_is_initialized)
-	{
-		t_keyword_table&     table = get_keyword_table();
-		t_script_action_type type;
-
-		for (type = k_script_build_building; type < k_script_action_type_count; enum_incr(type))
-			s_type_map.insert(std::make_pair(table[type], type));
-		s_is_initialized = true;
+		return s_keyword_table;
 	}
-	return s_type_map;
-}
 
-}
+	VA(0x0081c390, 0x189)
+	t_type_map const& get_type_map()
+	{
+		DATA(0x00ac3270)
+		static t_type_map s_type_map;
+		DATA(0x00ac35e9)
+		static bool s_is_initialized = false;
+
+		if (!s_is_initialized)
+		{
+			t_keyword_table&     table = get_keyword_table();
+			t_script_action_type type;
+
+			for (type = k_script_build_building; type < k_script_action_type_count; enum_incr(type))
+				s_type_map.insert(std::make_pair(table[type], type));
+			s_is_initialized = true;
+		}
+		return s_type_map;
+	}
+} // namespace
 
 VA(0x0081c630, 0x2e)
 std::string const& get_keyword(t_script_action_type type)
@@ -155,10 +153,10 @@ bool available(t_script_action_type type, t_script_context context)
 	{
 	case k_script_decrease_luck:
 	case k_script_decrease_morale:
-	case k_script_give_artifact:
+	case k_script_give_artifacts:
 	case k_script_increase_luck:
 	case k_script_increase_morale:
-	case k_script_take_artifact:
+	case k_script_take_artifacts:
 	{
 		static t_script_context const k_hero_or_army_contexts[] =
 		{

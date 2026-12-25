@@ -23,7 +23,7 @@ public:
 	virtual void on_idle();
 
 protected:
-	void         end_animation();
+	void end_animation();
 
 	t_combat_actor& m_actor;
 }; // SIZE(t_cloud_animation, 0x54)

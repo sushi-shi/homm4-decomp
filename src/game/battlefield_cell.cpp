@@ -1,4 +1,3 @@
-// A cell of the place where a combat happens.
 #include "precompiled.h"
 
 #include "battlefield_cell.h"
@@ -53,6 +52,9 @@ void t_battlefield_cell::remove_threat(t_combat_creature* creature)
 	}
 }
 
+// Retail bug: is_obscured is never taken back. The cells of a gate that has been destroyed, and
+// those of a tree that was cleared away before the combat, go on halving the damage of shots across
+// them, although nothing is left there to hide behind.
 VA(0x00583a40, 0x52)
 void t_battlefield_cell::update_obstacles()
 {

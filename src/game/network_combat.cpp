@@ -81,7 +81,7 @@ namespace
 	};
 
 	t_creature_array_wrapper_with_grail_data::t_creature_array_wrapper_with_grail_data(t_adventure_map* map, int player_number)
-		: t_creature_array_wrapper(map, player_number, 1000)
+		: t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement)
 	{
 		m_grail_data = 0;
 	}
@@ -153,8 +153,8 @@ VA(0x007a59c0, 0x632)
 bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, int seed,
                        t_saved_combat const* saved_combat)
 {
-	t_network_message*               message = new t_network_message(k_message_combat_start);
-	t_counted_ptr<t_network_message> message_ptr = message;
+	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_start);
+	t_network_message*               message = message_ptr;
 	t_creature_array*                armies[2] = {context.get_attacker(), context.get_defender()};
 	int                              i;
 
@@ -311,8 +311,8 @@ VA(0x007a6800, 0x270)
 bool send_combat_results(unsigned long player_id, t_creature_array** armies, t_creature_array const* losses, t_combat_result result,
                          t_artifact_list const& artifacts)
 {
-	t_network_message*               message = new t_network_message(k_message_combat_results);
-	t_counted_ptr<t_network_message> message_ptr = message;
+	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_results);
+	t_network_message*               message = message_ptr;
 
 	for (int i = 0; i < 2; i++)
 	{
@@ -344,7 +344,7 @@ bool receive_combat_results(t_combat_context& context, std::streambuf& stream, t
 
 	for (int i = 0; i < 2; i++)
 	{
-		army = new t_creature_array_wrapper(map, armies[i]->get_owner_number(), 1000);
+		army = new t_creature_array_wrapper(map, armies[i]->get_owner_number(), k_creature_array_wrapper_movement);
 		if (!army->read(stream) || !losses[i].read(stream))
 			return false;
 		armies[i]->swap_creatures(*army);

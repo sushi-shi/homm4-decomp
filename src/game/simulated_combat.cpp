@@ -35,6 +35,7 @@
 DATA(0x009940f8)
 static float const k_value_of_defeat = -500000.0f;
 
+// What the walls of the defender's town are worth: none, fort, citadel, castle.
 DATA(0x00994100)
 static double const k_castle_bonus[k_town_image_level_count] = { 1.0, 1.25, 1.5, 2.0 };
 
@@ -54,6 +55,12 @@ t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack* stack
 	m_first_casualty_time = -1;
 }
 
+// For the computer's forecast of a combat that is already being played.
+//
+// Retail bug: the loop over the spells does nothing. The base class has copied the effects with
+// everything else, so each spell is active already and set_spell() returns at once. And what it
+// would do to offense and defense initialize() sets anew when the combat runs. So the forecast does
+// not know the blessings and curses that raise or lower the offense and defense of the creatures.
 VA(0x008456b0, 0x2d7)
 t_simulated_combat_creature::t_simulated_combat_creature(t_combat_creature const& creature)
 	: t_abstract_combat_creature(creature), m_grail_data(creature.get_grail_data())
@@ -222,7 +229,7 @@ int t_simulated_combat_creature::get_damage(t_simulated_combat_creature const& t
 	double damage = get_damage_low() + get_damage_high();
 	double defense = m_defense;
 
-	damage = damage * m_offense * m_effectiveness * get_number();
+	damage *= m_offense * m_effectiveness * get_number();
 	if (ranged)
 		defense = get_range_effect(distance, false) * defense;
 	damage = damage * 0.5 / defense;
@@ -266,6 +273,7 @@ void t_simulated_combat_creature::resurrect(int hits)
 	}
 }
 
+// A blessing of 25 percent multiplies the factor by 125 / 100, a curse of 25 percent by 100 / 125.
 void t_simulated_combat_creature::set_enchantment(t_spell spell, int multiplier, int divisor)
 {
 	if (affects_magic(spell))
@@ -290,6 +298,8 @@ void t_simulated_combat_creature::set_spell(t_spell spell, int power, t_spell_so
 	set_spell(spell, t_combat_action_message(), power, source);
 }
 
+// For a blessing or a curse `power` is what the spells that work on the caster add, in percent; for
+// the other spells it is hit points.
 VA(0x00846000, 0x2f0)
 void t_simulated_combat_creature::set_spell(t_spell spell, t_combat_action_message const& message, int power,
                                             t_spell_source source)
@@ -341,9 +351,7 @@ static void add_creatures(t_creature_array& army, t_simulated_combat_creature_li
 	{
 		if (army[i].get_number() == 0)
 			continue;
-		if (army[i].is_dead())
-			continue;
-		if (army[i].get_wounds() >= army[i].get_hit_points())
+		if (army[i].is_dead() || army[i].get_wounds() >= army[i].get_hit_points())
 			continue;
 
 		t_simulated_combat_creature* creature
@@ -396,6 +404,7 @@ t_simulated_combat::t_simulated_combat(t_creature_array& attacker, t_player* att
 	m_casts_spells[1] = true;
 	m_players[0] = attacking_player;
 	m_players[1] = defending_player;
+	// Luck: each side fights with 85 to 115 percent of its strength.
 	add_creatures(attacker, m_creatures, false, random(85, 115) * 0.01, *m_grail_data[0], attacker_magic_dampener);
 	add_creatures(defender, m_creatures, true, random(85, 115) * 0.01, *m_grail_data[1], defender_magic_dampener);
 	m_leaders[0] = &attacker.get_leader();
@@ -468,7 +477,8 @@ inline int get_spell_damage(t_simulated_combat_creature const& caster, t_spell s
 	return get_spell_damage(caster, spell, target, caster.get_spell_power(spell));
 }
 
-// Lightning and the like hit more than one creature.
+// The value of a damage spell is the number of creatures that it hits: two for Fireball and Chain
+// Lightning, three for Inferno. The others behind the target are the first ones in the list.
 VA(0x00846cf0, 0x1a0)
 void t_simulated_combat::cast_damage(t_simulated_combat_creature& caster, t_spell spell, t_simulated_combat_creature& target)
 {
@@ -498,6 +508,12 @@ void t_simulated_combat::cast_damage(t_simulated_combat_creature& caster, t_spel
 	}
 }
 
+// Retail bug: a damage spell that hits all creatures costs its spell points and does nothing. It
+// goes the way of the enchantments, and set_spell() only marks it as active. So a hero who knows
+// Armageddon, Plague, Holy Shout or Life Drain can waste turns in a quick combat.
+//
+// Evidence: these four, and no other spell, have "Mass Effect" and the type "damage" in
+// table.Spells. Holy Shout is k_spell_divine_retribution.
 VA(0x00846f30, 0x2c8)
 void t_simulated_combat::cast_spell(t_simulated_combat_creature& caster, t_spell spell, t_simulated_combat_creature* target,
                                     t_simulated_combat_creature* second_target)
@@ -558,6 +574,8 @@ void t_simulated_combat::cast_summoning(t_simulated_combat_creature& caster, t_s
 	t_creature_type type = get_summoned_creature(spell);
 	int             count = caster.get_spell_power(spell);
 
+	// Animate Dead, Death Call, Create Illusion and Phantom Image name no creature. Pikemen stand
+	// in, with as many hit points as the spell has power.
 	if (type == k_creature_none)
 	{
 		type = k_creature_pikeman;
@@ -578,6 +596,8 @@ void t_simulated_combat::cast_summoning(t_simulated_combat_creature& caster, t_s
 	m_creatures.push_back(creature);
 }
 
+// The creature casts a spell if that does more damage, else it goes for the nearest enemy: of two
+// equally near ones for the one that cannot strike back.
 VA(0x00847410, 0x3ad)
 bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 {
@@ -630,6 +650,7 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 
 	if (distance != 0 && creature.can_shoot())
 		can_shoot = true;
+	// An enemy that shoots better over this distance is not shot at but approached.
 	if (can_shoot && target->can_shoot())
 	{
 		int range_effect = creature.get_range_effect(distance, false);
@@ -660,6 +681,8 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 	return true;
 }
 
+// A spell for several creatures takes the first enemies in the list, as cast_damage() does, and the
+// best one of the rest.
 VA(0x008477c0, 0x2a8)
 int t_simulated_combat::choose_damage_target(t_simulated_combat_creature const& caster, t_spell spell,
                                              t_simulated_combat_creature*& target)
@@ -717,6 +740,9 @@ int t_simulated_combat::choose_damage_target(t_simulated_combat_creature const& 
 	return total + best;
 }
 
+// `target` dies, and `second_target` gets back twice the hit points that it had. First comes the
+// creature that lacks most, then the victim with the largest gain. If 100 hit points are missing,
+// one with 60 is worth 40: the 100 that come back less its own.
 VA(0x00847a90, 0x1a9)
 int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature const& caster, t_simulated_combat_creature*& target,
                                                 t_simulated_combat_creature*& second_target)
@@ -784,6 +810,8 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 	return best;
 }
 
+// The hit points of the summoned creatures. Spells on the caster that strengthen its own
+// count here, but cast_summoning does not ask for them.
 static int get_summoning_value(t_simulated_combat_creature const& caster, t_spell spell)
 {
 	t_creature_type type = get_summoned_creature(spell);
@@ -890,6 +918,11 @@ int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& c
 	}
 }
 
+// Everybody whom the spell can affect gets it, friend and foe. It is worth casting if one's own
+// side comes off better, both in all and for each hit point.
+//
+// Retail bug: all that is no blessing counts as harm, the healing of all friends too. So nobody
+// casts Mass Healing or Divine Intervention in a quick combat.
 VA(0x00847f00, 0x18e)
 int t_simulated_combat::get_mass_spell_value(t_simulated_combat_creature const& caster, t_spell spell) const
 {
@@ -933,9 +966,24 @@ int t_simulated_combat::get_mass_spell_value(t_simulated_combat_creature const& 
 	return values[!side] - values[side];
 }
 
+// `has_casters` tells for each side whether it has a caster.
 static int get_enchantment_value(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target,
-                                 int value, bool const* has_casters);
+                                 int value, bool const* has_casters)
+{
+	int result = 0;
 
+	if (affects_offense(spell) && (!affects_magic(spell) || target.casts_spells()))
+		result = value;
+	if (affects_defense(spell) && (!affects_magic(spell) || has_casters[!target.belongs_to_defender()]))
+		result += value;
+	if (!affects_magic(spell))
+		result = static_cast<int>(result * caster.get_spell_offense());
+	return result;
+}
+
+// In hit points. An enchantment is worth half of what it changes: a blessing of 50 percent is worth
+// a quarter of the target's hit points, a curse of 50 percent, which leaves 100 / 150 of the
+// strength, a sixth.
 VA(0x00848090, 0x418)
 int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const& caster, t_spell spell,
                                                t_simulated_combat_creature const& target) const
@@ -986,21 +1034,6 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 	return 0;
 }
 
-// `has_casters` tells for each side whether it has a caster.
-static int get_enchantment_value(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target,
-                                 int value, bool const* has_casters)
-{
-	int result = 0;
-
-	if (affects_offense(spell) && (!affects_magic(spell) || target.casts_spells()))
-		result = value;
-	if (affects_defense(spell) && (!affects_magic(spell) || has_casters[!target.belongs_to_defender()]))
-		result += value;
-	if (!affects_magic(spell))
-		result = static_cast<int>(result * caster.get_spell_offense());
-	return result;
-}
-
 VA(0x008484b0, 0x1a6)
 void t_simulated_combat::initialize()
 {
@@ -1043,6 +1076,7 @@ void t_simulated_combat::initialize()
 	{
 		t_simulated_combat_creature* other = *creature;
 
+		// Heroes have no creature type: walls and Tactics help the creatures alone.
 		if (other->get_creature_type() == k_creature_none)
 			continue;
 		defender = other->belongs_to_defender();
@@ -1077,6 +1111,7 @@ void t_simulated_combat::run()
 	bool attacker_lives = false;
 	bool defender_lives = false;
 
+	// Who still stands outlives the combat. A first casualty in turn 100 stands for none.
 	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
 	{
 		t_simulated_combat_creature* other = *creature;
@@ -1140,6 +1175,8 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 	t_simulated_combat_creature_list::iterator creature;
 	int                                        i;
 
+	// Without a human no hero dies, unless both sides lose everything: the fallen ones get one hit
+	// point back.
 	if ((m_players[0] == 0 || m_players[0]->is_computer()) && (m_players[1] == 0 || m_players[1]->is_computer())
 	    && m_result != k_combat_result_both_lost)
 	{
@@ -1181,6 +1218,13 @@ void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* a
 	                                    m_keeps_artifacts, are_real_armies, new_army, m_escape_data);
 }
 
+// The fastest creature that has not moved yet. The last one that moved belongs to the defender if
+// `last_defender` is true.
+//
+// Retail bug: of two equally fast creatures it takes the one of the side that moved last. In a
+// combat that is played it is the other side's turn (t_combat_creature::moves_before). So here all
+// creatures of one speed on one side move before the first one of the other side, and if nobody has
+// moved yet the defender begins, where in the played combat the attacker does.
 VA(0x00848a80, 0x76)
 t_simulated_combat_creature* t_simulated_combat::select_next_creature(bool last_defender)
 {
@@ -1247,6 +1291,9 @@ void t_simulated_combat::update_attacking_force()
 	}
 }
 
+// What the combat brings the attacker in the eyes of the computer: the value of the enemy army, the
+// experience, and the creatures that Necromancy raises or Resurrection saves. What it loses itself
+// counts only against a neutral army.
 VA(0x00848b90, 0x3fe)
 float t_simulated_combat::query_combat_value() const
 {
@@ -1271,7 +1318,6 @@ float t_simulated_combat::query_combat_value() const
 		{
 			if (defender_count > t_creature_array::k_size - 1)
 			{
-				// Evidence: place and length are those of the debug build.
 				assert(false);
 				continue;
 			}

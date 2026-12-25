@@ -4,6 +4,7 @@
 unit	there	name
 abstract_adv_actor	0x1940	??0t_abstract_adv_actor@@QAE@ABV0@@Z
 abstract_adventure_map	0x43e0	??0t_abstract_adventure_map@@QAE@ABUt_params@0@@Z
+abstract_adventure_map	0x4b60	?apply_height_map@t_abstract_adventure_map@@QAE?AUt_apply_height_map_result@1@HABV?$map@Ut_map_point_2d@@HU?$less@Ut_map_point_2d@@@std@@V?$allocator@H@3@@std@@@Z
 abstract_adventure_map	0x5300	??1t_apply_height_map_result@t_abstract_adventure_map@@QAE@XZ
 abstract_adventure_map	0x5b50	?is_vertex_valid@t_abstract_adventure_map@@QBE_NABUt_map_point_2d@@@Z
 abstract_adventure_map	0x6190	?on_moving_object@t_abstract_adventure_map@@IAEXH@Z

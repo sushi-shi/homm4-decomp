@@ -30,7 +30,6 @@
 #include <direct.h>
 #include <fcntl.h>
 #include <io.h>
-#include <iostream>
 #include <malloc.h>
 #include <objbase.h>
 #include <stdlib.h>
@@ -1444,6 +1443,37 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 
 		paint_transparency(window, surface, rect);
 	}
+}
+
+// Gives back what create_window took. The game leaves by t_game_application::exit instead.
+// Dead in retail (never called).
+//
+// Evidence: the debug build has it at this place, 0xd2 bytes with six calls. By their distances it
+// releases three variables if they are set and a fourth without a question, and clears each. In
+// front of them stood one more call, of a function of Windows with three arguments; which one is
+// not known. Its CoInitializeEx still stood in CommSession. The original's LINK dropped one import
+// of ole32.dll: CoUninitialize is the only one of 1.0 that Complete lacks, and this is the
+// counterpart of initialize_platform.
+void shut_down()
+{
+	if (g_clipper != 0)
+	{
+		g_clipper->Release();
+		g_clipper = 0;
+	}
+	if (g_primary_surface != 0)
+	{
+		g_primary_surface->Release();
+		g_primary_surface = 0;
+	}
+	if (g_back_buffer != 0)
+	{
+		g_back_buffer->Release();
+		g_back_buffer = 0;
+	}
+	g_direct_draw->Release();
+	g_direct_draw = 0;
+	CoUninitialize();
 }
 
 VA(0x008d3700, 0x6)

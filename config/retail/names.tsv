@@ -839,6 +839,13 @@ rva	kind	unit	name
 0x4d988c	function	-	_GetFileVersionInfoA@16
 0x4d9892	function	-	_GetFileVersionInfoSizeA@8
 0x4d98c0	function	-	_MemInitDefaultPool@0
+0x4dbda0	function	-	__expand
+0x4dbdd0	function	-	__heapadd
+0x4dbde0	function	-	__heapwalk
+0x4dbe70	function	-	__heapused
+0x4dbea0	function	-	__heapmin
+0x4dbed0	function	-	__heapchk
+0x4dbef0	function	-	__heapset
 0x4e3bd5	function	-	?_query_new_mode@@YAHXZ
 0x4f1a44	function	-	??1_Winit@std@@QAE@XZ
 0x5702c4	data	network_manager	__imp__closesocket@4
@@ -1667,6 +1674,10 @@ rva	kind	unit	name
 0x66a1f4	data	dialog_network_host_game	_k_port_value
 0x66a1f8	data	dialog_network_host_game	_k_password_value
 0x66a1fc	data	dialog_network_host_game	_k_player_count_value
+0x66a5c4	data	dialog_network_join	_k_player_name_value
+0x66ab08	data	dialog_network_setup	_k_player_name_value
+0x66b31c	data	dialog_network_setup_player_panel	_k_player_name_value
+0x671514	data	main_menu	_k_player_name_value
 0x674390	data	-	??_R0?AV?$t_constructor_failure@Vt_network_peer@@Vruntime_error@std@@@@@8
 0x67a520	data	-	??_R0?AVt_script_action_execution_context@@@8
 0x67a550	data	-	??_R0?AVt_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@@8
@@ -1692,6 +1703,7 @@ rva	kind	unit	name
 0x687d10	data	inftrees	_fixed_tl
 0x688d10	data	inftrees	_fixed_td
 0x688f00	data	-	_inflate_mask
+0x688f44	data	-	_SmartHeap_malloc
 0x68d738	data	-	??_C@_00A@?$AA@
 0x68d758	data	abstract_adv_actor	_k_tile_size
 0x68d7c8	data	abstract_adventure_map	_k_tile_size

@@ -112,6 +112,7 @@ void t_mini_map_window::mouse_move(t_mouse_event const& event)
 		m_is_dragging = false;
 		return;
 	}
+	// An old event: the mouse is somewhere else by now.
 	if (event.point != get_mouse_position(this))
 		return;
 	center_view(event.point);

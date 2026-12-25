@@ -1,5 +1,5 @@
-// A combat that is not shown: the computer uses it for its own combats, and to find out how a
-// combat would end. The creatures stand on a line and have only one coordinate.
+// A combat that is not shown: quick combat, the combats between computer players, and the forecasts
+// by which the computer chooses its fights. The creatures stand on a line and have one coordinate.
 //
 // Evidence: the debug map has the names of the classes and functions. The two constructors
 // (0x008462f0, 0x00846850) and the destructor have all members of the combat, the constructor

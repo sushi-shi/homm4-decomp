@@ -1,0 +1,25 @@
+; The functions of Mss32.dll 6.1c whose exported names have no decoration. LINK finds _RIB_request_interface@16
+; for the name RIB_request_interface: the objects of the game call the first, their import table has the second.
+LIBRARY mss32
+EXPORTS
+    DLSMSSOpen
+    DLSClose
+    DLSLoadFile
+    DLSLoadMemFile
+    DLSGetInfo
+    DLSCompactMemory
+    DLSUnloadAll
+    DLSUnloadFile
+    DLSSetAttribute
+    RIB_alloc_provider_handle
+    RIB_free_provider_handle
+    RIB_load_provider_library
+    RIB_free_provider_library
+    RIB_register_interface
+    RIB_request_interface
+    RIB_request_interface_entry
+    RIB_unregister_interface
+    RIB_enumerate_interface
+    RIB_type_string
+    RIB_find_file_provider
+    RIB_error

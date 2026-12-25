@@ -1,4 +1,3 @@
-// The ground of a battlefield.
 #include "precompiled.h"
 #include "battlefield_terrain_map.h"
 
@@ -342,6 +341,8 @@ void t_battlefield_terrain_map::reset_height(t_map_point_2d const& point, int he
 			int                                difference = other_height - current_height;
 			int                                maximum;
 
+			// The cells east, south, west and north of a cell on the screen touch it only at a
+			// corner: they are farther away.
 			if (direction & 1)
 				maximum = 24;
 			else
@@ -358,6 +359,8 @@ void t_battlefield_terrain_map::reset_height(t_map_point_2d const& point, int he
 	}
 }
 
+// is_valid asks for a tile and not for a corner, so the corners at the right and lower edge of the
+// map keep their height.
 VA(0x005862d0, 0x10b)
 void t_battlefield_terrain_map::set_river_height()
 {

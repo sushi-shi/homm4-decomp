@@ -571,9 +571,9 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 		attacker_map = get_battlefield_preset_map_resource_single(attacker_boat_type);
 	else if (attacker_boat_type == k_town_none && defender_boat_type != k_town_none)
 		defender_map = get_battlefield_preset_map_resource_single(defender_boat_type);
-	if (defender_map)
+	if (defender_map.get() != 0)
 		preset_maps.push_back(defender_map);
-	if (attacker_map)
+	if (attacker_map.get() != 0)
 		preset_maps.push_back(attacker_map);
 	if (preset_maps.size() != 0)
 		return;
@@ -583,7 +583,7 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 	if (location.on_bridge)
 	{
 		bridge_map = get_battlefield_preset_map_resource_bridge(k_combat_normal_bridge);
-		if (bridge_map)
+		if (bridge_map.get() != 0)
 			preset_maps.push_back(bridge_map);
 	}
 }
@@ -597,6 +597,10 @@ static void update_active_spell_effects(t_battlefield& battlefield)
 		(*it)->change_active_spell_effect();
 }
 
+// Goes on with a saved combat.
+//
+// Retail bug: nobody calls set_influences here, as place_combatants does for a new combat. What
+// goes wrong until the creatures have moved again stands at t_combat_creature::read.
 VA(0x0062ab90, 0x36a)
 t_combat_window::t_combat_window(t_saved_combat& saved_combat, t_window* parent)
 	: t_window(k_opaque, parent)
@@ -902,7 +906,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 		for (position.column = start_column; position.column < end_column; position.column++)
 		{
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
-			int                         value = random(total, position.row, position.column, 0x24);
+			int                         value = random(total, position.row, position.column, k_combat_random_terrain);
 
 			terrain = t_terrain_type(k_basic_terrain_count);
 			while (enum_decr(terrain) > k_terrain_grass)
@@ -1070,7 +1074,7 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 	if (points.empty())
 		return t_map_point_2d(0, 0);
 
-	unsigned int                  choice = random(points.size(), 0, 0, 0x25);
+	unsigned int                  choice = random(points.size(), 0, 0, k_combat_random_terrain_center);
 	t_map_point_2d_list::iterator iter = points.begin();
 
 	while (choice-- != 0)
@@ -1161,7 +1165,7 @@ static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& r
 			range = 0;
 	}
 	if (range > 0)
-		height += random(-range, range, point.row, point.column, 0x26);
+		height += random(-range, range, point.row, point.column, k_combat_random_elevation);
 	height >>= 1;
 	if (height < low)
 		height = low;
@@ -1309,7 +1313,7 @@ static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& sta
 		int shift = length / 2;
 
 		if (shift > 0)
-			shift = random(-shift, shift, target.row, target.column, 0x2a);
+			shift = random(-shift, shift, target.row, target.column, k_combat_random_river_bend);
 		if (shift != 0)
 		{
 			side.row = -(shift * offset.column / length);
@@ -1436,7 +1440,7 @@ static void place_alternate_texture(t_battlefield_terrain_map& map, t_combat_ran
 
 		while (point.column < row_end)
 		{
-			if (random(point.row, point.column, 0x27) % 100 < 15)
+			if (random(point.row, point.column, k_combat_random_texture) % 100 < 15)
 			{
 				t_terrain_type terrain = map.get_tile(point).get_terrain();
 				int            texture = get_alternate_texture(terrain);
@@ -1474,13 +1478,13 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 	t_map_point_2d end;
 	int            size = map.get_size();
 
-	start.row = random(size, 0, 0, 0x28);
+	start.row = random(size, 0, 0, k_combat_random_river_start);
 	if (start.row < size / 4)
-		end.row = random(size / 4, size - 1, 0, 0, 0x29);
+		end.row = random(size / 4, size - 1, 0, 0, k_combat_random_river_end);
 	else if (start.row > size * 3 / 4)
-		end.row = random(0, size * 3 / 4, 0, 0, 0x29);
+		end.row = random(0, size * 3 / 4, 0, 0, k_combat_random_river_end);
 	else
-		end.row = random(size, 0, 0, 0x29);
+		end.row = random(size, 0, 0, k_combat_random_river_end);
 	start.column = map.get_tile_row_start(start.row);
 	end.column = map.get_tile_row_end(end.row);
 	draw_river(map, start, end, random);
@@ -1535,7 +1539,7 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
 
 	t_screen_point size_of_window = get_parent()->get_client_rect().bottom_right();
 
-	m_battlefield = creator.create(size_of_window, map, preset_maps, is_sea_battle, random(0, 0, 0x2b));
+	m_battlefield = creator.create(size_of_window, map, preset_maps, is_sea_battle, random(0, 0, k_combat_random_seed));
 	if (!is_sea_battle)
 		map.establish_transitions();
 	initialize();
@@ -1566,43 +1570,43 @@ static bool back_row_creature(t_creature_stack const& stack)
 VA(0x0062da90, 0x466)
 static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 {
-	t_creature_array stacks(&army);
-	int              counts[2];
+	t_creature_array old_army(&army);
+	int              row_stack_counts[2];
 	int              i;
 	int              slot;
 	bool             back_row;
 	int              number;
 
 	for (i = 0; i < 2; i++)
-		counts[i] = 0;
-	stacks.consolidate();
+		row_stack_counts[i] = 0;
+	old_army.consolidate();
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (stacks[i].get_number() == 0)
+		if (old_army[i].get_number() == 0)
 			continue;
 
 		int place;
 
-		back_row = back_row_creature(stacks[i]);
+		back_row = back_row_creature(old_army[i]);
 
-		counts[back_row]++;
+		row_stack_counts[back_row]++;
 		for (place = 0; place < t_creature_array::k_size; place++)
 		{
 			slot = k_arrange_order[back_row][place];
-			if (army[slot].can_add(stacks[i]))
+			if (army[slot].can_add(old_army[i]))
 				break;
 		}
-		army.add(&stacks[i], slot);
+		army.add(&old_army[i], slot);
 	}
 
 	int living_count = 0;
-	int count = 0;
+	int own_stacks = 0;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (army[i].get_number() == 0)
 			continue;
-		count++;
+		own_stacks++;
 		if (army[i].get_number() > 0)
 			living_count++;
 	}
@@ -1615,7 +1619,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 			enemy_count++;
 	}
 
-	int extra_count = enemy_count - count;
+	int extra_count = enemy_count - own_stacks;
 
 	if (extra_count <= 0)
 		return;
@@ -1658,7 +1662,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 			if (part_count > army[i].get_number())
 				part_count = army[i].get_number();
 
-			int max_count = row_size / counts[back_row];
+			int max_count = row_size / row_stack_counts[back_row];
 
 			if (part_count > max_count)
 				part_count = max_count;
@@ -1681,7 +1685,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 			}
 		}
 		is_handled[i] = true;
-		counts[back_row]--;
+		row_stack_counts[back_row]--;
 	}
 }
 

@@ -1,9 +1,10 @@
 #include "precompiled.h"
 
-#include "campaign_file.h"
-
+// Evidence: in the debug build <iostream> is read in front of the header of the class.
 #include <fstream>
 #include <iostream>
+
+#include "campaign_file.h"
 
 #include "resource_traits.h"
 #include "streambuf_operators.h"
@@ -40,7 +41,7 @@ bool t_campaign_file::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_campaign_file::write(std::streambuf& stream) const
 {
 	char version = k_campaign_file_version;
@@ -56,7 +57,7 @@ t_counted_ptr<t_memory_buffer_counted> t_campaign_file::get_data_buffer()
 	return m_data_buffer;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_campaign_file::load_campaign_file(std::string& name)
 {
 	if (name.empty() == true)
@@ -70,7 +71,7 @@ void t_campaign_file::load_campaign_file(std::string& name)
 	file.close();
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_campaign_file::load_campaign_file(std::streambuf& stream)
 {
 	m_data_buffer->clear_buffer();
@@ -91,7 +92,7 @@ void t_campaign_file::load_campaign_file(std::streambuf& stream)
 	m_data_buffer->reset_for_read();
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_campaign_file::save_campaign_file(std::streambuf& stream) const
 {
 	m_data_buffer->dump_memory(stream);

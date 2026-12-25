@@ -93,7 +93,7 @@ static bool contains(t_ai_area_target const& left, t_ai_area_target const& right
 }
 
 // Whether a caster of this side hits all the enemies with the first target that it hits with the
-// second one, and more enemies or fewer friends.
+// second one, and either more of them or no friend that the second one spares.
 static bool is_better(t_ai_area_target const& left, t_ai_area_target const& right, bool defender)
 {
 	if (!contains(left, right, !defender))
@@ -103,6 +103,7 @@ static bool is_better(t_ai_area_target const& left, t_ai_area_target const& righ
 	return contains(right, left, defender);
 }
 
+// Keeps only the targets that no other one beats.
 static void insert_target(t_ai_area_target_list& targets, t_ai_area_target const& target, bool defender)
 {
 	t_ai_area_target_list::iterator iterator = targets.begin();
@@ -148,7 +149,8 @@ void t_area_spell::evaluate_target(t_map_point_2d const& position, t_ai_area_tar
 	insert_target(targets, target, m_caster->get_controller());
 }
 
-// The cells from which the spell reaches the creature.
+// The cells from which the spell reaches the creature: a square around it in parts of a cell,
+// widened to whole cells.
 VA(0x007168f0, 0x78)
 static t_map_rect_2d get_target_extent(t_combat_creature const& creature, int radius)
 {
@@ -171,6 +173,7 @@ static t_map_rect_2d get_target_extent(t_combat_creature const& creature, int ra
 	return extent;
 }
 
+// Looks at all cells from which the spell reaches both creatures.
 VA(0x007167e0, 0x109)
 void t_area_spell::evaluate_overlap(t_combat_creature const& first, t_combat_creature const& second,
                                     t_ai_area_target_list& targets) const
@@ -200,6 +203,8 @@ void t_area_spell::evaluate_overlap(t_combat_creature const& first, t_combat_cre
 	}
 }
 
+// Looks for each enemy at the place where the caster hits it, and for each two of them at the cells
+// that reach both.
 VA(0x00716970, 0x1f3)
 void t_area_spell::evaluate_targets(t_ai_area_target_list& targets) const
 {
@@ -267,6 +272,7 @@ t_combat_spell::t_action_list t_area_spell::generate_combat_ai_action_list(t_com
 	return list;
 }
 
+// The walls of a castle protect who stands behind them, if the spell strikes outside.
 VA(0x00717030, 0x24c)
 t_combat_creature_list t_area_spell::get_targets(t_counted_ptr<t_combat_creature> caster, t_map_point_2d const& position) const
 {
@@ -336,7 +342,7 @@ void t_area_spell::execute(t_combat_creature& target)
 	int power = m_caster->get_spell_power(m_spell);
 
 	iterator = targets.begin();
-	list_end = targets.end();
+	list_end = targets.end(); // Dead in retail (never read)
 	pay_cost();
 	for (; iterator != targets.end(); iterator++)
 	{
@@ -511,7 +517,7 @@ void t_area_spell::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point
 VA(0x00718320, 0x6)
 int t_area_spell::get_radius() const
 {
-	return 0x40;
+	return 0x40; // 4 cells
 }
 
 t_fireball::t_fireball(t_battlefield& battlefield, t_spell spell) : t_area_spell(battlefield, spell)
@@ -590,9 +596,11 @@ t_inferno::t_inferno(t_battlefield& battlefield, t_spell spell) : t_fireball(bat
 VA(0x00718870, 0x6)
 int t_inferno::get_radius() const
 {
-	return 0x70;
+	return 0x70; // 7 cells
 }
 
+// A fireball in the middle and one on each of the four sides, so far out that they end at the
+// radius of the spell.
 VA(0x00718880, 0x80)
 void t_inferno::show_impact(t_map_point_2d position, bool mirrored)
 {
@@ -770,6 +778,8 @@ void t_fireball_releaser::set(t_armageddon* spell)
 	m_spell = spell;
 }
 
+// Throws a missile at one of the creatures that are left, drawn at random. All of them come from
+// the upper left and out of the sky.
 VA(0x00719380, 0x33e)
 void t_fireball_releaser::on_idle()
 {
@@ -869,6 +879,8 @@ bool t_cloud_of_confusion::cast_on(t_counted_ptr<t_combat_creature> caster, t_co
 	return m_battlefield.cast_spell(*caster, *target, k_spell_confusion, message, power);
 }
 
+// The creature loses its next action. Nothing is won by that if it does not live so long, or if the
+// caster has nobody else who can use the time.
 VA(0x00719a30, 0xe3)
 double t_cloud_of_confusion::ai_weight(t_combat_creature const& target) const
 {

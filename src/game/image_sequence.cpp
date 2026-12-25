@@ -330,9 +330,9 @@ void t_image_sequence_base_base::move_shadow(int from, int to)
 //
 // Dead in retail (never called): the six functions above use it.
 //
-// Evidence: size and calls are those of the debug build of October
-// The debug build. layer_count is not lowered when a layer goes, so the last loop runs past the end
-// of both lists: all distances are taken there, and a decrement would need 9 bytes more.
+// Evidence: size and calls are those of the debug build. layer_count is not lowered when a layer
+// goes, so the last loop runs past the end of both lists: all distances are taken there, and a
+// decrement would need 9 bytes more.
 void t_image_sequence_base_base::resync_frames()
 {
 	int                       layer_count = get_layer_count();

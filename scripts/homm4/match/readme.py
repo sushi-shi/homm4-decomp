@@ -102,17 +102,19 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         "libraries. Type information without a name there is equal if all that it holds is, down to the names of the classes. What",
         "nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.", "",
         "Stand-ins are not recovered and count as equal in neither table: code and data of SmartHeap and Miles that `homm4 link` cuts",
-        "out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). One more object holds no code and no data. It",
-        "only names five functions of the C runtime that missing C files of GameSpy called.", "",
+        "out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). Seven small C files stand for GameSpy's library,",
+        "whose functions LINK dropped: its data, 2,876 bytes of `.bss`, and the names of what its functions called. Which of these names",
+        "are proven, which only GameSpy's own kit shows and which are chosen stands in",
+        "[docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).", "",
         *table("lrrrr", ("Section", "Equal", "Unknown", "Different", "Stand-ins"),
                *((f"`{p.name}`", *(f"{count:,} ({percent(100.0 * count / size)}%)"
                                          for count in (p.beside, p.unknown, size - p.beside - p.unknown - p.cut, p.cut)))
                  for p in state.parts if p.beside for size in [min(p.size, p.memory)])), "",
-        "Known gaps: data of the original for which we have no variable, listed in",
-        "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",
-        *table("llrll", ("Address", "Section", "Bytes", "Between", "What it seems to be"),
-               *((f"`{gap.start + 0x400000:#x}`", f"`{gap.section}`", f"{gap.end - gap.start:,}", f"`{gap.before}`, `{gap.after}`",
-                  gap.conclusion) for gap in tables.gaps())), ""]
+        *(("Known gaps: data of the original for which we have no variable, listed in",
+           "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",
+           *table("llrll", ("Address", "Section", "Bytes", "Between", "What it seems to be"),
+                  *((f"`{gap.start + 0x400000:#x}`", f"`{gap.section}`", f"{gap.end - gap.start:,}", f"`{gap.before}`, `{gap.after}`",
+                     gap.conclusion) for gap in gaps)), "") if (gaps := tables.gaps()) else ())]
 
 
 def block(rows: dict[int, Row], state: link_state.State | None) -> str:

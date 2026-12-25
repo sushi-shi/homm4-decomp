@@ -195,7 +195,7 @@ t_bitmap_layer* t_bitmap_group::find(std::string const& name)
 	return 0;
 }
 
-// Folded with the one above.
+// Evidence: folded with the one above.
 t_bitmap_layer const* t_bitmap_group::find(std::string const& name) const
 {
 	const_iterator ptr = binary_find(begin(), size(), name.c_str(), t_find_operator());

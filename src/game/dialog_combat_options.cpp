@@ -19,6 +19,12 @@
 
 #include "va.h"
 
+// These stand in adventure_frame.
+extern t_external_string const k_text_cancel_quit;
+extern t_external_string const k_text_quit;
+extern t_external_string const k_text_quit_title;
+extern t_external_string const k_text_save;
+
 DATA(0x00ab8f48)
 static t_bitmap_group_cache const k_combat_options_bitmaps("dialog.combat.options");
 DATA(0x00ab8f30)
@@ -86,7 +92,7 @@ t_dialog_combat_options::t_dialog_combat_options(t_combat_window* window)
 	set_help(button, help, "quit");
 
 	handler = t_handler_1<t_button*>();
-	layer = m_bitmaps->find("show_damage_checkbox");
+	layer = m_bitmaps->find("show_damage_checkbox"); // Dead in retail (never read)
 	m_show_damage = add_checkbox("show_damage", handler, get_show_combat_damage(), k_text_combat_options_show_damage);
 	m_show_deaths = add_checkbox("show_death", handler, get_show_combat_deaths(), k_text_combat_options_show_deaths);
 	m_show_other_text = add_checkbox("show_miscellaneous", handler, get_show_other_combat_text(), k_text_combat_options_show_other);

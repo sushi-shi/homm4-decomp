@@ -691,8 +691,8 @@ namespace
 
 			t_map_point_2d const& size = object.get_footprint().get_size();
 
-			info.pos.x += (size.column - size.row) * 64 / 4;
-			info.pos.y += (size.row + size.column) * 32 / 4;
+			info.pos.x += (size.column - size.row) * k_adventure_tile_width / 4;
+			info.pos.y += (size.row + size.column) * k_adventure_tile_height / 4;
 
 			int            owner = object.get_owner_number();
 			t_player_color color;

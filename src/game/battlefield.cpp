@@ -522,10 +522,10 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	}
 }
 
-// Evidence: the debug build constructs an object without arguments before anything else. That it is
-// a t_screen_point is chosen, not proven (a map point fits as well), and so is the variable for the
-// generator (one for the player in the first loop fits as well). `int i;` at the top is needed too:
-// declared in the first `for`, it gives another code.
+// Evidence: the debug build constructs an object without arguments before anything else. Chosen,
+// not proven: that this object is a t_screen_point, and that the generator has a variable. A map
+// point and a variable for the player in the first loop fit as well. `int i;` at the top is needed
+// too: declared in the first `for`, it gives another code.
 VA(0x00561150, 0x64e)
 void t_battlefield::initialize(int seed)
 {
@@ -761,6 +761,9 @@ void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_co
 	}
 }
 
+// What the map of a preset battlefield says of a cell: 1 can be entered or get an obstacle, 2 can
+// only be entered, -1 neither, and 0 says nothing. On a bridge the cells with 0 are those beside
+// it: they cannot be entered and may get obstacles, and those with 1 get none.
 VA(0x00562c80, 0x204)
 void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps)
 {
@@ -2113,7 +2116,7 @@ void t_battlefield::remote_action_started(unsigned int action_id)
 	}
 }
 
-// Starts the animation of every creature whose good morale lets it act again.
+// Starts the animation of every creature whose good morale lets it act earlier in this round.
 bool t_battlefield::show_good_morale()
 {
 	bool                             shown = false;
@@ -2550,6 +2553,10 @@ void t_battlefield::end_ranged_attack(int attacks)
 	begin_ranged_attack(*m_acting_creature, *target, false);
 }
 
+// What follows when only the attacker shoots first.
+//
+// Retail bug: if the first shot has killed the target, the spell Berserk stays on the attacker,
+// although it has attacked.
 VA(0x00569e80, 0xb6)
 void t_battlefield::begin_ranged_retaliation()
 {
@@ -2615,32 +2622,31 @@ void t_battlefield::launch_missile(t_missile_type type, t_combat_creature& creat
 
 namespace
 {
-
-// Waits until the creature has ended what it does.
-class t_delayed_missile_impact : public t_handler_base_1<t_combat_creature&>
-{
-public:
-	t_delayed_missile_impact(t_battlefield& battlefield, t_direction direction, t_counted_ptr<t_combat_creature> attacker,
-	                         bool is_physical_attack, t_combat_action_message const& message)
-		: m_battlefield(battlefield), m_direction(direction), m_attacker(attacker), m_is_physical_attack(is_physical_attack),
-		  m_message(message)
+	// Waits until the creature has ended what it does.
+	class t_delayed_missile_impact : public t_handler_base_1<t_combat_creature&>
 	{
-	}
+	public:
+		t_delayed_missile_impact(t_battlefield& battlefield, t_direction direction, t_counted_ptr<t_combat_creature> attacker,
+		                         bool is_physical_attack, t_combat_action_message const& message)
+			: m_battlefield(battlefield), m_direction(direction), m_attacker(attacker), m_is_physical_attack(is_physical_attack),
+			  m_message(message)
+		{
+		}
 
-	virtual void operator()(t_combat_creature& creature);
+		virtual void operator()(t_combat_creature& creature);
 
-private:
-	t_battlefield&                   m_battlefield;
-	t_direction                      m_direction;
-	t_counted_ptr<t_combat_creature> m_attacker;
-	bool                             m_is_physical_attack;
-	t_combat_action_message          m_message;
-}; // SIZE(t_delayed_missile_impact, 0x34)
+	private:
+		t_battlefield&                   m_battlefield;
+		t_direction                      m_direction;
+		t_counted_ptr<t_combat_creature> m_attacker;
+		bool                             m_is_physical_attack;
+		t_combat_action_message          m_message;
+	}; // SIZE(t_delayed_missile_impact, 0x34)
 
-VA(0x0056a550, 0xad)
-void t_delayed_missile_impact::operator()(t_combat_creature& creature)
-{
-	m_battlefield.missile_impact(creature, m_direction, m_attacker, m_is_physical_attack, m_message);
+	VA(0x0056a550, 0xad)
+	void t_delayed_missile_impact::operator()(t_combat_creature& creature)
+	{
+		m_battlefield.missile_impact(creature, m_direction, m_attacker, m_is_physical_attack, m_message);
 }
 
 }
@@ -3227,7 +3233,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	t_map_point_2d                  remainder(0, 0);
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
-	t_map_point_2d                  target_center; // Dead in retail (never used): the debug build calls its constructor too, the seventh one without arguments
+	t_map_point_2d                  target_center; // Dead in retail (never used)
 	std::list<t_attackable_object*> checked;
 	int                             limit;
 	int                             length;
@@ -3445,7 +3451,7 @@ void t_battlefield::end_melee_attack(int attacks, bool returns)
 	}
 	if (attacks > 0 && creature->is_awake() && target->is_alive())
 	{
-		t_handler_1<t_combat_creature&> handler; // never used
+		t_handler_1<t_combat_creature&> handler; // Dead in retail (never used)
 
 		add_action(m_resolve_attacks_handler, false);
 		add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks - 1), false);
@@ -3475,7 +3481,7 @@ void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 	assert(&creature == m_acting_creature);
 
 	t_attackable_object*            target = m_target->get_attackable_object();
-	t_handler_1<t_combat_creature&> handler; // never used
+	t_handler_1<t_combat_creature&> handler; // Dead in retail (never used)
 	int                             attacks = creature.get_attacks(false);
 
 	m_target_has_struck = false;
@@ -3497,6 +3503,7 @@ void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 		strikes_first = true;
 		target_strikes_first = false;
 	}
+	// The first strike of the target counts only if the attacker has walked: a step costs 100.
 	if (!strikes_first && m_distance < 4)
 		target_strikes_first = false;
 
@@ -3523,6 +3530,12 @@ void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 	begin_melee_attack(target_creature, creature, true, true);
 }
 
+// What follows when only the attacker strikes first.
+//
+// Retail bug: the attack ends here if the target cannot strike back, because the first strike has
+// killed or stunned it or because it was stunned or frozen before. So a crusader, a wolf or a
+// berserker strikes a stunned or frozen enemy once and not twice, and the spell Berserk, which
+// lasts until its target attacks, stays on the attacker. begin_ranged_retaliation goes on.
 VA(0x0056f290, 0xfb)
 void t_battlefield::begin_melee_retaliation(bool returns)
 {
@@ -4306,6 +4319,56 @@ void t_battlefield::remove_threat(t_combat_creature* creature)
 	}
 }
 
+// Dead in retail (never called): whether an enemy would interfere with the creature if it stood in
+// the cell `position`. The test is that of t_combat_ai::would_interfere, for every enemy on the
+// field. The game asks only about the cell where the creature stands, with the form below.
+//
+// Evidence: the debug build has the function here, in front of the form with one parameter; the
+// size (0x1e9) and all 22 calls agree with it. The angle is a product there, not get_angle.
+bool t_battlefield::enemy_adjacent(t_combat_creature const& creature, t_map_point_2d const& position) const
+{
+	t_map_point_2d                         center;
+	t_combat_creature_list::const_iterator end = m_creatures.end();
+	t_combat_creature_list::const_iterator it;
+
+	if (creature.is_in_tower())
+		return false;
+
+	int half_size = creature.get_half_footprint_size();
+
+	center = position;
+	center <<= 4;
+	center.row += half_size;
+	center.column += creature.get_half_footprint_size();
+	for (it = m_creatures.begin(); it != end; it++)
+	{
+		t_combat_creature const& other = **it;
+
+		if (creature.is_friendly(other) || !other.is_awake())
+			continue;
+
+		int distance = other.get_edge_subcell_distance(center);
+		int maximum_distance = ((other.get_attack_range() + 1) << 4) + half_size;
+
+		if (distance > maximum_distance)
+			continue;
+
+		int angle = get_angle(other.get_footprint_center(), center);
+		int other_angle = other.get_current_direction() * 45;
+
+		if (get_difference(angle, other_angle) * 2 <= other.get_arc_threat())
+			return true;
+	}
+	return false;
+}
+
+bool t_battlefield::enemy_adjacent(t_combat_creature const& creature) const
+{
+	t_combat_creature_list const& creatures = m_data_cache.get_interferes_with_creature_list(creature);
+
+	return !creatures.empty();
+}
+
 VA(0x00572370, 0x2be)
 void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position, bool* result) const
 {
@@ -4318,7 +4381,7 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 	t_combat_creature_list::const_iterator threat;
 	bool const*                            cell = footprint.get();
 	t_map_point_2d                         center;
-	t_map_point_2d                         other_center; // never used
+	t_map_point_2d                         other_center; // Dead in retail (never used)
 	bool                                   is_flying = creature.is_flying();
 
 	center = position << 4;
@@ -4569,7 +4632,7 @@ void t_battlefield::end_combat()
 			}
 			catch (std::exception& error)
 			{
-				std::string text("send_remote_combat_completed threw exception ");
+				std::string text("send_remote_combat_completed threw exception "); // Dead in retail (never read)
 
 				text += error.what();
 			}
@@ -4695,7 +4758,8 @@ void t_battlefield::choose_berserk_melee_action()
 	count = targets.size();
 
 	t_combat_creature_list::iterator position;
-	int                              index = (*m_random)(count, 0, m_acting_creature->get_creature_id(), 0x19);
+	int                              index = (*m_random)(count, 0, m_acting_creature->get_creature_id(),
+	                                                     k_combat_random_berserk_melee);
 
 	for (position = targets.begin(); position != targets.end(); position++)
 	{
@@ -4754,7 +4818,7 @@ void t_battlefield::choose_berserk_ranged_action()
 		return;
 	}
 
-	int index = (*m_random)(targets.size(), 0, m_acting_creature->get_creature_id(), 0x1a);
+	int index = (*m_random)(targets.size(), 0, m_acting_creature->get_creature_id(), k_combat_random_berserk_ranged);
 
 	for (position = targets.begin(); position != targets.end(); position++)
 	{
@@ -4884,7 +4948,7 @@ t_mouse_window* t_battlefield::get_spell_cannot_cast_cursor() const
 	return m_spell_cannot_cast_cursor.window;
 }
 
-// Dead in retail (never called).
+// Dead in retail (never called). So the cursor for a tower is loaded, but nobody sees it.
 t_mouse_window* t_battlefield::get_tower_move_cursor() const
 {
 	return m_tower_cursor.window;
@@ -5016,32 +5080,31 @@ void t_battlefield::begin_spell(t_combat_creature const* target)
 
 namespace
 {
+	// Waits at the end of a creature's spell animation to show the next one.
+	class t_delayed_spell_animation : public t_handler_base_1<t_window*>, public t_counted_animation
+	{
+	public:
+		t_delayed_spell_animation(t_battlefield& battlefield, t_combat_creature& creature, t_spell spell,
+		                          t_handler_1<t_window*> previous_handler, t_handler_1<t_window*> handler);
 
-// Waits at the end of a creature's spell animation to show the next one.
-class t_delayed_spell_animation : public t_handler_base_1<t_window*>, public t_counted_animation
-{
-public:
-	t_delayed_spell_animation(t_battlefield& battlefield, t_combat_creature& creature, t_spell spell,
-	                          t_handler_1<t_window*> previous_handler, t_handler_1<t_window*> handler);
+		virtual void operator()(t_window* window);
+		virtual void display_action_message(t_combat_action_message const& message);
+		virtual void erase_action_message();
 
-	virtual void operator()(t_window* window);
-	virtual void display_action_message(t_combat_action_message const& message);
-	virtual void erase_action_message();
+	private:
+		t_combat_creature&      m_creature;
+		t_combat_action_message m_message;
+		t_spell                 m_spell;
+		t_handler_1<t_window*>  m_previous_handler; // of the animation that is shown now
+		t_handler_1<t_window*>  m_handler;
+	}; // SIZE(t_delayed_spell_animation, 0x5c)
 
-private:
-	t_combat_creature&      m_creature;
-	t_combat_action_message m_message;
-	t_spell                 m_spell;
-	t_handler_1<t_window*>  m_previous_handler; // of the animation that is shown now
-	t_handler_1<t_window*>  m_handler;
-}; // SIZE(t_delayed_spell_animation, 0x5c)
-
-VA(0x00575010, 0xec)
-t_delayed_spell_animation::t_delayed_spell_animation(t_battlefield& battlefield, t_combat_creature& creature, t_spell spell,
-                                                     t_handler_1<t_window*> previous_handler, t_handler_1<t_window*> handler)
-	: t_counted_animation(battlefield), m_creature(creature), m_spell(spell), m_previous_handler(previous_handler),
-	  m_handler(handler)
-{
+	VA(0x00575010, 0xec)
+	t_delayed_spell_animation::t_delayed_spell_animation(t_battlefield& battlefield, t_combat_creature& creature, t_spell spell,
+	                                                     t_handler_1<t_window*> previous_handler, t_handler_1<t_window*> handler)
+		: t_counted_animation(battlefield), m_creature(creature), m_spell(spell), m_previous_handler(previous_handler),
+		  m_handler(handler)
+	{
 }
 
 VA(0x00575210, 0xfc)
@@ -5187,7 +5250,8 @@ bool t_battlefield::check_resistance(t_combat_creature const& caster, t_combat_c
 	else
 		may_resist = false;
 
-	int roll = (*m_random)(100, target.get_creature_id(), caster.get_creature_id(), 1);
+	int roll = (*m_random)(100, target.get_creature_id(), caster.get_creature_id(),
+	                       k_combat_random_magic_resistance);
 
 	if (may_resist && roll >= caster.get_spell_chance(target, spell))
 	{
@@ -5350,7 +5414,7 @@ void t_battlefield::set_transparency()
 		check_transparency(**object, *this, rects, depths);
 }
 
-// What stands in front of a selected creature is nearly transparent.
+// What stands in front of a selected creature is half transparent.
 VA(0x00576660, 0xfb)
 static void check_transparency(t_abstract_combat_object& object, t_battlefield& battlefield, std::vector<t_screen_rect> const& rects,
                                std::vector<int> const& depths)
@@ -5956,7 +6020,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 {
 	int            version = get<unsigned short>(stream);
 	unsigned short object_version;
-	unsigned int   count = 0;
+	long           count = 0;
 	int            i;
 
 	if (version < 0 || version > k_battlefield_version)
@@ -5985,7 +6049,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		memset(m_retreat_checked, 0, sizeof(m_retreat_checked));
 	if (version < 5)
 	{
-		get<int>(stream);
+		get<long>(stream);
 		m_next_battlefield_id = 1;
 		m_next_stationary_object_id = 1;
 		object_version = 0;
@@ -6000,7 +6064,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	t_combat_reader reader(*this, stream, object_version);
 
 	m_objects.clear();
-	count = get<unsigned int>(stream);
+	count = get<long>(stream);
 	while (count-- != 0)
 	{
 		t_abstract_combat_object* object = reader.read_abstract_object();
@@ -6020,7 +6084,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	m_gate = reader.read_gate();
 	::read(stream, m_initial_hits, sizeof(m_initial_hits));
 	assert(m_animation_count == 0);
-	count = get<unsigned int>(stream);
+	count = get<long>(stream);
 	while (count-- != 0)
 	{
 		t_combat_creature* creature = reader.read_creature();
@@ -6029,7 +6093,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	}
 	m_state = k_combat_state_none;
 	m_turn = get<unsigned long>(stream);
-	count = get<unsigned int>(stream);
+	count = get<long>(stream);
 	m_castle_objects.clear();
 	while (count-- != 0)
 	{
@@ -6156,14 +6220,14 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	stop = m_objects.end();
 
-	int count = m_objects.size();
+	long count = m_objects.size();
 
 	for (object = m_objects.begin(); object != stop; ++object)
 	{
 		if ((*object)->get_object_type() == k_combat_object_unsaved)
 			count--;
 	}
-	put<int>(stream, count);
+	put<long>(stream, count);
 	for (object = m_objects.begin(); object != stop; ++object)
 	{
 		if ((*object)->get_object_type() != k_combat_object_unsaved)
@@ -6185,7 +6249,7 @@ bool t_battlefield::write(std::streambuf& stream) const
 	put<unsigned long>(stream, m_selected_creatures.size());
 	for (; creature != m_selected_creatures.end(); ++creature)
 		writer.write(*creature);
-	assert(m_state == k_combat_state_none);
+	assert(m_state == k_combat_state_player_turn);
 	put<unsigned long>(stream, m_turn);
 	put<unsigned long>(stream, m_castle_objects.size());
 
@@ -6368,7 +6432,7 @@ static t_external_string const k_text_town_blocked_retreat("town_blocked_retreat
 DATA(0x00aa0e30)
 static t_external_string const k_text_wish_to_retreat("wish_to_retreat.combat");
 DATA(0x00aa0e18)
-static t_external_string const k_text_concede("concede.combat");
+static t_external_string const k_text_concede("concede.combat"); // Dead in retail (never read)
 DATA(0x00aa0e00)
 static t_external_string const k_text_no_heroes("no_heroes.misc");
 DATA(0x00aa0de8)
@@ -6572,6 +6636,8 @@ void t_battlefield::add_gate(t_stationary_combat_object* gate)
 	m_castle_objects.push_back(gate);
 }
 
+// Whoever strikes down from the wall does so many times the damage, whoever strikes up so many
+// times less. One for each level of the castle.
 DATA(0x0097cb68)
 static double const k_castle_wall_bonuses[] = { 1.0, 1.25, 1.5, 2.0 };
 
@@ -6658,6 +6724,8 @@ void t_battlefield::update_movement_shading()
 		hide_movement_shading();
 }
 
+// When the last Sanctuary of a side has ended, the side cannot cast it again for three turns. The
+// moment is kept as the turn and, within it, the speed of the creature that acted then.
 VA(0x0057bf40, 0x32)
 void t_battlefield::sanctuary_cast(bool defender)
 {

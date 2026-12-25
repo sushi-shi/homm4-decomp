@@ -130,9 +130,8 @@ void create_diff(t_memory_buffer& old_buffer, t_memory_buffer& new_buffer, std::
 	}
 }
 
-// Evidence: for (;;) or do ... while (true): only then the compiler repeats the first read at the
-// end of the loop, as the game has it. With while (true) it does not. The Mac version reads the
-// type at the top of the loop, too, with the exception inside of the reading.
+// Evidence: for (;;) and not while (true): the game repeats the first read at the end of the loop,
+// which the compiler does only for this form. The Mac version reads the type at the top, too.
 VA(0x007050a0, 0x1e0)
 void apply_diff(char const* old_buffer, t_memory_buffer& result, std::streambuf& stream)
 {

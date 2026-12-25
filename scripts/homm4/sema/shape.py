@@ -26,6 +26,7 @@ from homm4.core import coff, tables
 from homm4.core.project import ROOT, sources
 from homm4.core.tables import Shape
 from homm4.model import plain
+from homm4.sema import thumb
 from homm4.sema.brief import short, undecorated
 from homm4.sema.function import Index, SourceMap, die, selects, source_map
 
@@ -276,8 +277,15 @@ def helpers(unit: str) -> bool:
     own = rows(unit)
     full = undecorated(sorted({row.name for row in own}))
     text = {name: short(spelling) for name, spelling in full.items()}
-    inline = [row for row in own if (row.ours or row.debug).kind == "inline"            # and written by the game's authors
-              and not re.match(r"std::|\[thunk\]|.*`(?:vector|scalar) deleting", full[row.name])]
+    held = {re.sub(r" ?const$", "", full[row.name]) for row in own if row.ours}
+
+    def told(row: Row) -> bool:
+        """The game's authors wrote it, or ours has its twin of the library with or without const: an object is const, or is not."""
+        name = full[row.name]
+        return not re.match(r"std::|\[thunk\]|.*`(?:vector|scalar) deleting", name) \
+            or row.ours is None and name.startswith("std::") and re.sub(r" ?const$", "", name) in held
+
+    inline = [row for row in own if (row.ours or row.debug).kind == "inline" and told(row)]
     called = {plain(call) for row in own if row.ours for _, call in row.ours.calls}
     lost = [row for row in inline if row.verdict == ABSENT and plain(row.name) not in called]
     moved = [row for row in inline if row.verdict == ABSENT and plain(row.name) in called]
@@ -379,6 +387,29 @@ def apart(row: Row) -> list[Stretch]:
     return found
 
 
+@cache
+def signatures() -> set[str]:
+    """Name and class of the functions of the debug map, without instances of templates."""
+    return {name.partition("@@")[0] for name in debug_shapes()[1] if "?$" not in name.partition("@@")[0]}
+
+
+def reasons(row: Row) -> dict[tuple[int, int], str]:
+    """The stretches that 2002 has otherwise -> a rule of thumb that fits, or ""."""
+    object_, common = object_of(row.unit), debug_shapes()[1]
+    own = next(s for s in object_.symbols if s.name == row.ours.name and s.section > 0)
+    code = object_.sections[own.section - 1].data[own.value:own.value + row.ours.size]
+    changed = [(at, plain(name) not in common and plain(name).partition("@@")[0] in signatures()) for at, name in row.ours.calls]
+    found = {}
+    for one in apart(row):
+        later = [other for at, other in changed if at >= one.end][:8]
+        found[one.start, one.end] = "" if len(one.here) != len(one.there) else thumb.reason(code, one.start, one.end, one.more, later, bool(found))
+    return found
+
+
+def remark(reason: str) -> str:
+    return f" (rule of thumb: the {reason})" if reason else ""
+
+
 def within(function: Compiled) -> tuple[str, ...]:
     """What a function calls, without the check of the stack at its end."""
     calls = [name for _, name in function.calls]
@@ -402,6 +433,12 @@ def written_out(row: Row, helpers: dict[tuple[str, ...], list[str]]) -> list[tup
                       for length in range(2, most + 1) for at in range(first, last - length + 1)
                       if (which := helpers.get(tuple(names[at:at + length]))) and set(which) != {row.name}]
     return found
+
+
+def explained(row: Row) -> str:
+    """For the list of a unit: a mark at a function where a rule of thumb fits every place."""
+    why = reasons(row) if row.verdict in (SIZE, CALLS) else {}
+    return f"  [rule of thumb: the {', the '.join(dict.fromkeys(why.values()))}]" if why and all(why.values()) else ""
 
 
 def detail(row: Row, verbose: bool) -> None:
@@ -432,14 +469,17 @@ def detail(row: Row, verbose: bool) -> None:
         print(f"  first difference: the debug build has {len(debug) - first} more calls, the first at +{debug[first]:x}")
     else:
         print(f"  first difference: behind the last call at +{start:x}")
+    why = reasons(row)
     if len(ours) == len(debug) and last > first:
         for (here, there), (end, other), call in zip(zip([0, *ours], [0, *debug]), zip(ours, debug), row.ours.calls):
             if (more := other - there - (end - here)):
                 print(f"  +{here:x} to +{end:x}, the call of {call[1]}: {abs(more)} byte{'s' * (abs(more) > 1)} "
-                      f"{'more' if more > 0 else 'fewer'} there, {other - there:#x} for {end - here:#x}")
+                      f"{'more' if more > 0 else 'fewer'} there, {other - there:#x} for {end - here:#x}{remark(why.get((here, end), ''))}")
                 show(lines, here, end)
     else:
         stretch(lines, start, limits, ours[first:last], debug[first:len(debug) - back])
+        for (here, end), reason in why.items():
+            print(f"  of these, +{here:x} to +{end:x}{remark(reason) or ' (no rule of thumb fits)'}")
     if back and row.ours.size - ours[-1] + debug[-1] not in row.debug.sizes:
         print("  the code behind the last call differs too")
 
@@ -473,7 +513,7 @@ def run(args: argparse.Namespace) -> int:
         if len(found) == 1 and not units and found[0].debug:
             detail(found[0], args.verbose)
         else:
-            print("\n".join(row.text() for row in found))
+            print("\n".join(row.text() + explained(row) for row in found))
     else:
         found = everything(units)
         for target in args.target:

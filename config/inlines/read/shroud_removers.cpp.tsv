@@ -1,14 +1,16 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_cartographer::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	e2ebbdf3b12a	read beside 2002, nothing lost
-t_cartographer::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	794c51246055	equal to 2002 but for 6 bytes behind owner != 0, a second test there (cmp, je). VC6 drops such a test of map, frame or army, which are known not to be 0, so Complete does not show it; the Mac 2.2.2 has one test only
+t_cartographer::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	92346b4c54f8	equal to 2002 but for 6 bytes behind owner != 0, a second test there (cmp, je). VC6 drops such a test of map, frame or army, which are known not to be 0, so Complete does not show it; the Mac 2.2.2 has one test only
+t_cartographer::show_dialog(bool, const t_adv_map_point &)	6aed27cfe0fc	read beside 2002, nothing lost
 t_cartographer::t_cartographer(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost
 t_magi_hut::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	1e9f2a1b9d0a	2002 asserts that the idle processor is not active and that no eye is visible; equal now
 t_magi_hut::cancel()	c585d083fe4f	read beside 2002, nothing lost
 t_magi_hut::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	cf07d3440f69	read beside 2002, nothing lost
 t_magi_hut::on_idle()	1634b5e57716	read beside 2002, nothing lost
+t_magi_hut::show_dialog(bool, const t_adv_map_point &)	9e7161f3beef	read beside 2002, nothing lost
 t_magi_hut::t_magi_hut(const t_stationary_adventure_object &)	91f584a82ace	read beside 2002, nothing lost
-t_magi_hut::visit_next_eye(t_tile_visibility)	a1eae996734d	2002 returns false first if the team is negative, in one block with the rest, so the list is destroyed behind the last return too. Compiled so and with one int local more that is set to a constant behind changes (7 bytes; what it was is not known): equal, 40 calls
+t_magi_hut::visit_next_eye(t_tile_visibility)	fc21c9b767f2	k_eye_range is a constant of the function in 2002 (7 bytes behind changes), put in; there it returns false first if the team is negative, in one block with the rest, so the list is destroyed behind the last return too: equal with that, 40 calls; Complete refuses the early return
 t_shroud_remover::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	90d071caabb9	read beside 2002, nothing lost
 t_shroud_remover::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	153d163db57e	read beside 2002, nothing lost
 t_shroud_remover::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	b4f911769096	read beside 2002, nothing lost
@@ -18,7 +20,5 @@ t_shroud_remover::t_shroud_remover(const t_stationary_adventure_object &)	b4f911
 t_shroud_remover::write(std::streambuf &) const	c751323cf8d0	read beside 2002, nothing lost
 t_tower::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	301330bd063d	read beside 2002, nothing lost
 t_tower::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	449368b850d1	compiled with a second condition of 6 bytes beside owner != 0 (a local compared with 0): equal, 15 calls; which one is not known
-t_tower::t_tower(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost
-t_cartographer::show_dialog(bool, const t_adv_map_point &)	6aed27cfe0fc	read beside 2002, nothing lost
-t_magi_hut::show_dialog(bool, const t_adv_map_point &)	9e7161f3beef	read beside 2002, nothing lost
 t_tower::show_dialog(bool, const t_adv_map_point &)	6aed27cfe0fc	read beside 2002, nothing lost
+t_tower::t_tower(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost

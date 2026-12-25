@@ -159,11 +159,11 @@ def run(program: list[str], *, cwd: Path, outputs: list[Path] = (), clock: int |
                     f"{'output' if written else 'no output'}); Wine said:\n{text[-2000:]}")
 
 
-def tool(name: str, arguments: list[str], output: Path) -> None:
+def tool(name: str, arguments: list[str], output: Path, clock: int | None = None) -> None:
     """Run a program of the default Visual C++ that writes `output`, in the folder of `output`."""
     tree = toolchain(SPEC["toolchain"]["default"])
     output.unlink(missing_ok=True)
-    code, text = run([str(find_ci(tree / "bin", name)), "/nologo", *arguments], cwd=output.parent, outputs=[output],
+    code, text = run([str(find_ci(tree / "bin", name)), "/nologo", *arguments], cwd=output.parent, outputs=[output], clock=clock,
                      INCLUDE=";".join(map(windows, [*includes(), directx() / "include", tree / "include"])), LIB=windows(tree / "lib"))
     if code:
         raise SystemExit(f"[{name}] {output.name}:\n{text}")

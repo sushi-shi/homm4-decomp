@@ -1,8 +1,7 @@
 // What can be hit in combat: a creature, the gate of a castle or a summoned obstacle.
 //
-// Evidence: partial. The virtual functions stand in the order of the table 0x00982450
-// of t_combat_creature, with the names of the debug map; add_damage (0x00555ef0)
-// shows the last two members.
+// Evidence: the debug map has all the functions. The virtual ones stand in the order of the table
+// 0x00982450 of t_combat_creature; add_damage (0x00555ef0) shows the last two members.
 #ifndef ATTACKABLE_OBJECT_H
 #define ATTACKABLE_OBJECT_H
 

@@ -36,9 +36,9 @@ enum t_skill_type
 	k_skill_spirit,
 	k_skill_resurrection,
 	k_skill_enchantment,
-	k_skill_mind,
+	k_skill_mind, // the game shows it as Wizardry
 	k_skill_charm,
-	k_skill_black,
+	k_skill_black, // the game shows it as Occultism
 	k_skill_demonology,
 	k_skill_necromancy,
 	k_skill_conjuration,

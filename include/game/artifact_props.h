@@ -71,9 +71,9 @@ namespace t_artifact_prop
 		{
 			init(spell, target, amount);
 		}
-		t_effect(t_town_type alignment, int amount, int bonus_2, int bonus_3, t_artifact_target target)
+		t_effect(t_town_type alignment, int damage, int hit_points, int speed, t_artifact_target target)
 		{
-			init(alignment, amount, bonus_2, bonus_3, target);
+			init(alignment, damage, hit_points, speed, target);
 		}
 
 		static t_artifact_effect* create();
@@ -100,8 +100,13 @@ namespace t_artifact_prop
 		return t_type;
 	}
 
-	// For creatures of one alignment. What the three amounts add is not known; the best artifact of
-	// each alignment has 50, 50 and 2.
+	// For creatures of one alignment. The amount is the damage in percent. Only the
+	// supreme artifact of each alignment has it, and these five are no part of the game:
+	// nothing asks for the numbers.
+	//
+	// Evidence: the texts of the five. The Holy Crown gives the creatures of Life "+50% Damage,
+	// +50% Hit Points and +2 Speed", those of Death and Chaos -33%, -33% and -1
+	// (get_supreme_artifact has -2).
 	class t_aligned_bonus_base : public t_artifact_effect
 	{
 	public:
@@ -109,31 +114,31 @@ namespace t_artifact_prop
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
 
-		void init(t_town_type alignment, int amount, int bonus_2, int bonus_3, t_artifact_target target)
+		void init(t_town_type alignment, int damage, int hit_points, int speed, t_artifact_target target)
 		{
-			t_artifact_effect::init(target, amount);
+			t_artifact_effect::init(target, damage);
 			m_alignment = alignment;
-			m_bonus_2 = bonus_2;
-			m_bonus_3 = bonus_3;
+			m_hit_points = hit_points;
+			m_speed = speed;
 		}
 
 	protected:
 		t_town_type m_alignment;
-		int         m_bonus_2;
-		int         m_bonus_3;
+		int         m_hit_points; // in percent
+		int         m_speed;
 	}; // SIZE(t_aligned_bonus_base, 0x1c)
 
 	// Five kinds have a function that makes one of them. Nothing in the game calls these functions.
 	//
 	// Evidence: the instances of t_effect for these five kinds come in front of all others, in the
 	// order of the classes in this header, in artifact_effect and default_artifacts, in the game
-	// and in the debug build. So the header constructs them. That it does so in such functions,
-	// and their names, is chosen, not proven.
+	// and in the debug build. So the header constructs them. Chosen, not proven: that this
+	// happens in functions, and their names.
 	inline t_artifact_effect* create_aligned_bonus(
-		t_town_type alignment, int amount, int bonus_2, int bonus_3, t_artifact_target target)
+		t_town_type alignment, int damage, int hit_points, int speed, t_artifact_target target)
 	{
 		return new t_effect<t_aligned_bonus_base, k_artifact_effect_aligned_bonus>(
-			alignment, amount, bonus_2, bonus_3, target);
+			alignment, damage, hit_points, speed, target);
 	}
 
 	// The kinds of attacks that an effect changes.

@@ -8,12 +8,12 @@
 //! kind     version(2)  { number(2) word } x 3     such as 95 "town", 1 "order", 0 "left"
 //! ```
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Stored, Writer};
 
 use crate::event::{owned_triggerable, Order};
 use crate::{
-    army, counted, flag, optional, version16, Army, Bits, Boolean, Colour, Error, Events, ForOwners, Hero, Items,
-    Script, Spell, SpellSet, Stack, Town, Triggerable, Why,
+    army, counted, flag, optional, version16, write_counted, write_optional, Army, Bits, Colour, Condition, Error,
+    Events, ForOwners, Hero, Items, Script, Spell, SpellSet, Stack, Town, Triggerable, Why,
 };
 
 /// Something on the map.
@@ -54,6 +54,11 @@ impl<'a> Object<'a> {
         let body = if flag(reader)? { Body::Army(Army::read(reader)?) } else { Body::thing(reader)? };
         Ok(Self { row, column, level, body })
     }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        [self.row, self.column, self.level].iter().try_for_each(|&number| writer.i32(number))?;
+        self.body.write(writer)
+    }
 }
 
 impl<'a> Body<'a> {
@@ -63,6 +68,22 @@ impl<'a> Body<'a> {
         let version = reader.u16()?;
         let data = Data::read(reader, at, version, &model)?;
         Ok(Self::Thing { model, version, data })
+    }
+
+    /// Writes it with the byte in front that says whether it is an army.
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        match self {
+            Self::Army(army) => {
+                writer.u8(1)?;
+                army.write(writer)
+            }
+            Self::Thing { model, version, data } => {
+                writer.u8(0)?;
+                model.write(writer)?;
+                writer.u16(*version)?;
+                data.write(writer, *version)
+            }
+        }
     }
 }
 
@@ -223,6 +244,15 @@ impl<'a> Model<'a> {
         Ok(Self { name, kind: Kind::new(number, word), words })
     }
 
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.string16(self.name)?;
+        writer.u16(0)?;
+        self.words.iter().try_for_each(|(number, word)| {
+            writer.u16(*number)?;
+            writer.string16(word)
+        })
+    }
+
     /// Whether an artifact is one with a spell of its own.
     fn has_spell(&self) -> bool {
         let (_, word) = self.words[1];
@@ -297,7 +327,7 @@ pub enum Data<'a> {
     /// Who sits in the prison.
     Prison(Hero<'a>),
     /// A quest gate, a quest guard or a seer's hut.
-    Quest(Quest<'a>),
+    Quest(Stored<'a, Quest<'a>>),
     /// A monster that the game chooses.
     RandomMonster(RandomMonster<'a>),
     /// A town.
@@ -418,15 +448,15 @@ impl<'a> Data<'a> {
             }
             "quest_gate" => {
                 last(1)?;
-                Self::Quest(Quest::read(reader)?)
+                Self::Quest(Stored::read(reader, |reader| Quest::read(reader, version))?)
             }
             "quest_guard" => {
                 last(2)?;
-                Self::Quest(Quest::guard(reader, version)?)
+                Self::Quest(Stored::read(reader, |reader| Quest::guard(reader, version))?)
             }
             "seers_hut" => {
                 last(2)?;
-                Self::Quest(Quest::hut(reader, version)?)
+                Self::Quest(Stored::read(reader, |reader| Quest::hut(reader, version))?)
             }
             "random_monster" | "random_random_monster" => {
                 last(4)?;
@@ -483,11 +513,90 @@ impl<'a> Data<'a> {
         }
         Ok(Self::Town { linkage: Some(linkage), spells: None, town: Town::read(reader)? })
     }
+
+    /// Writes what follows the version of the object.
+    fn write(&self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        let both =
+            |sets: &[SpellSet<'a>; 2], writer: &mut Writer<'_>| sets.iter().try_for_each(|set| set.write(writer));
+        let link = |linkage: &Option<Linkage<'a>>, writer: &mut Writer<'_>| {
+            linkage.map_or(Ok(()), |linkage| linkage.write(writer))
+        };
+        match self {
+            Self::Nothing => Ok(()),
+            Self::Named(text) | Self::Text(text) => writer.string16(text),
+            Self::Spell(spell) => writer.u32(spell.number().into()),
+            Self::Garrison { owner, removable, events, stacks } => {
+                Colour::write_owner(*owner, writer)?;
+                removable.map_or(Ok(()), |removable| writer.u8(removable.into()))?;
+                let Some(events) = events else { return Ok(()) };
+                events.write(writer, Order::Garrison)?;
+                write_optional(writer, stacks.as_ref(), army::write_stacks)
+            }
+            Self::AbandonedMine { events, stacks } => {
+                events.write(writer, Order::Garrison)?;
+                write_optional(writer, stacks.as_ref(), army::write_stacks)
+            }
+            Self::Owned { owner, events, linkage } => {
+                Colour::write_owner(*owner, writer)?;
+                if let Some(events) = events {
+                    write_counted(writer, events, ForOwners::write_triggerable)?;
+                }
+                link(linkage, writer)
+            }
+            Self::Outpost(owner) => Colour::write_owner(*owner, writer),
+            Self::CarryoverHero { owner, name, more } => {
+                Colour::write_owner(*owner, writer)?;
+                writer.string16(name)?;
+                let Some((patrol, events)) = more else { return Ok(()) };
+                write_stance(*patrol, writer)?;
+                events.write(writer, Order::Army)
+            }
+            Self::Conservatory(sets) => both(sets, writer),
+            Self::RandomConservatory(sets, linkage) => {
+                sets.as_ref().map_or(Ok(()), |sets| both(sets, writer))?;
+                linkage.write(writer)
+            }
+            Self::Shrine(spells, linkage) => {
+                if version >= 2 {
+                    spells.write(writer)?;
+                } else {
+                    spells.write_old(writer)?;
+                }
+                link(linkage, writer)
+            }
+            Self::Skills(sets) => sets.iter().try_for_each(|set| set.write_skills(writer)),
+            Self::RandomTeacher(skills, linkage) => {
+                writer.u16(*skills)?;
+                linkage.write(writer)
+            }
+            Self::RandomTemple(linkage) => linkage.write(writer),
+            Self::ObeliskMarker(distance) => writer.u16(*distance),
+            Self::Prison(hero) => hero.write(writer),
+            Self::Quest(quest) => quest.item.write(writer),
+            Self::RandomMonster(monster) => monster.write(writer, version),
+            Self::Town { linkage, spells, town } => {
+                link(linkage, writer)?;
+                spells.as_ref().map_or(Ok(()), |spells| both(spells, writer))?;
+                // Only a random town can have this version, and then the town has none of its own.
+                if version == 6 {
+                    town.write_body(writer)
+                } else {
+                    town.write(writer)
+                }
+            }
+        }
+    }
 }
 
 /// Stance and radius, as in [`Patrol`](crate::Patrol), if there is a flag in front.
 fn stance(reader: &mut Reader<'_>) -> Result<Option<(i8, i8)>, Error> {
     optional(reader, |reader| Ok((reader.u8()?.cast_signed(), reader.u8()?.cast_signed())))
+}
+
+fn write_stance(patrol: Option<(i8, i8)>, writer: &mut Writer<'_>) -> Result<(), Full> {
+    write_optional(writer, patrol.as_ref(), |(stance, radius), writer| {
+        writer.put(&[stance.cast_unsigned(), radius.cast_unsigned()])
+    })
 }
 
 /// Whose kind of town a random object takes over, so that both fit together.
@@ -515,6 +624,21 @@ impl<'a> Linkage<'a> {
             Self::Any
         })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        match self {
+            Self::Any => writer.string16(b"none"),
+            Self::Player(colour) => {
+                writer.string16(b"player")?;
+                writer.u8(*colour)
+            }
+            Self::Town(name) => {
+                writer.string16(b"town")?;
+                writer.string16(name)
+            }
+        }
+    }
 }
 
 /// A quest.
@@ -522,61 +646,95 @@ impl<'a> Linkage<'a> {
 /// Follows `t_quest_origin_site::read_from_map_impl` at `0x007ed980`.
 #[derive(Clone, Copy, Debug)]
 pub struct Quest<'a> {
+    /// The version of the object. In version 1 of a hut the last text lies in front of the last script.
+    pub version: u16,
     /// Name of the place.
     pub name: &'a [u8],
     /// Its line in the list of quests.
     pub log: &'a [u8],
     /// Shown at the first visit.
-    pub first: &'a [u8],
-    /// Shown at later visits.
-    pub again: &'a [u8],
+    pub proposal: &'a [u8],
+    /// Shown at later visits, until it is fulfilled.
+    pub progress: &'a [u8],
     /// Happens at every visit, before the condition is looked at.
-    pub visit: Script<'a>,
+    pub triggered: Script<'a>,
     /// When it is fulfilled.
-    pub condition: Boolean<'a>,
-    /// Shown when it is fulfilled; not for gates.
-    pub thanks: Option<&'a [u8]>,
+    pub condition: Condition<'a>,
+    /// Asked when it is fulfilled, unless it is empty: no leaves it open. Computers are not asked. Not for gates.
+    pub question: Option<&'a [u8]>,
     /// Happens when it is fulfilled; not for gates.
-    pub reward: Option<Script<'a>>,
-    /// Shown after that; for huts only.
-    pub after: Option<&'a [u8]>,
+    pub completion: Option<Script<'a>>,
+    /// Shown at the visits after that; for huts only.
+    pub completed: Option<&'a [u8]>,
+}
+
+/// What a quest has behind its name.
+pub(crate) enum QuestPart<'a> {
+    Text(&'a [u8]),
+    Script(Script<'a>),
+    Condition(Condition<'a>),
 }
 
 impl<'a> Quest<'a> {
-    fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
+    /// What follows the name, in the order of the file and with the words of the text form.
+    pub(crate) fn parts(&self) -> impl Iterator<Item = (&'static str, QuestPart<'a>)> {
+        let completion = self.completion.map(|script| ("completion", QuestPart::Script(script)));
+        let completed = self.completed.map(|text| ("completed", QuestPart::Text(text)));
+        let last = if self.version < 2 { [completed, completion] } else { [completion, completed] };
+        let first = [
+            ("log", QuestPart::Text(self.log)),
+            ("proposal", QuestPart::Text(self.proposal)),
+            ("progress", QuestPart::Text(self.progress)),
+            ("triggered", QuestPart::Script(self.triggered)),
+            ("condition", QuestPart::Condition(self.condition)),
+        ];
+        let question = self.question.map(|text| ("question", QuestPart::Text(text)));
+        first.into_iter().chain(question).chain(last.into_iter().flatten())
+    }
+
+    fn read(reader: &mut Reader<'a>, version: u16) -> Result<Self, Error> {
         Ok(Self {
+            version,
             name: reader.string16()?,
             log: reader.string16()?,
-            first: reader.string16()?,
-            again: reader.string16()?,
-            visit: Script::read(reader)?,
-            condition: Boolean::versioned(reader)?,
-            thanks: None,
-            reward: None,
-            after: None,
+            proposal: reader.string16()?,
+            progress: reader.string16()?,
+            triggered: Script::read(reader)?,
+            condition: Condition::read(reader)?,
+            question: None,
+            completion: None,
+            completed: None,
         })
     }
 
     /// Follows `t_quest_guard::read_from_map` at `0x007ef7e0`.
     fn guard(reader: &mut Reader<'a>, version: u16) -> Result<Self, Error> {
-        let quest = Self::read(reader)?;
-        let thanks = Some(reader.string16()?);
-        let reward = (version >= 2).then(|| Script::read(reader)).transpose()?;
-        Ok(Self { thanks, reward, ..quest })
+        let quest = Self::read(reader, version)?;
+        let question = Some(reader.string16()?);
+        let completion = (version >= 2).then(|| Script::read(reader)).transpose()?;
+        Ok(Self { question, completion, ..quest })
     }
 
-    /// Follows `t_seers_hut::read_from_map` at `0x007efac0`: the reward lies behind the last text in version 1 and in
-    /// front of it in version 2.
+    /// Follows `t_seers_hut::read_from_map` at `0x007efac0`.
     fn hut(reader: &mut Reader<'a>, version: u16) -> Result<Self, Error> {
-        let quest = Self::read(reader)?;
-        let thanks = Some(reader.string16()?);
-        let (reward, after) = if version >= 2 {
+        let quest = Self::read(reader, version)?;
+        let question = Some(reader.string16()?);
+        let (completion, completed) = if version >= 2 {
             (Script::read(reader)?, reader.string16()?)
         } else {
-            let after = reader.string16()?;
-            (Script::read(reader)?, after)
+            let completed = reader.string16()?;
+            (Script::read(reader)?, completed)
         };
-        Ok(Self { thanks, reward: Some(reward), after: Some(after), ..quest })
+        Ok(Self { question, completion: Some(completion), completed: Some(completed), ..quest })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.string16(self.name)?;
+        self.parts().try_for_each(|(_, part)| match part {
+            QuestPart::Text(text) => writer.string16(text),
+            QuestPart::Script(script) => script.write(writer),
+            QuestPart::Condition(condition) => condition.write(writer),
+        })
     }
 }
 
@@ -613,5 +771,19 @@ impl<'a> RandomMonster<'a> {
             None
         };
         Ok(Self { patrol, events, linkage, count })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        if version >= 3 {
+            write_stance(self.patrol, writer)?;
+        }
+        self.events.as_ref().map_or(Ok(()), |events| events.write(writer, Order::Army))?;
+        self.linkage.write(writer)?;
+        if version >= 4 {
+            let (least, most) = self.count.unwrap_or_default();
+            writer.i32(least)?;
+            writer.i32(most)?;
+        }
+        Ok(())
     }
 }

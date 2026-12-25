@@ -7,7 +7,7 @@
 //! layers       count(2)  layer...
 //! ```
 
-use homm4_read::{Isometric, Reader};
+use homm4_read::{Full, Isometric, Reader, Writer};
 
 use crate::Error;
 
@@ -39,6 +39,16 @@ impl<'a> Battlefield<'a> {
         }
         let layers = &start.rest()[..reader.at() - start.at()];
         Ok(Self { version, passability, layers })
+    }
+
+    /// Writes the battlefield as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.i32(self.version)?;
+        self.passability.write(writer)?;
+        writer.put(self.layers)
     }
 }
 
@@ -73,6 +83,13 @@ impl<'a> Passability<'a> {
         }
         let picture = [width, height];
         Ok(Self { unused, cell_height, picture, shape, cells: &start.rest()[..reader.at() - start.at()] })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let [width, height] = self.picture;
+        let numbers = [self.unused, self.shape.side, self.cell_height, width, height];
+        numbers.into_iter().try_for_each(|number| writer.i32(number))?;
+        self.rows().try_for_each(|(_, cells)| writer.put(cells))
     }
 
     /// The rows as they are stored, the last one first, each with its number and its cells.

@@ -1,4 +1,3 @@
-// The cells of the battlefield that get a color.
 #include "precompiled.h"
 #include "combat_area_shader_map.h"
 

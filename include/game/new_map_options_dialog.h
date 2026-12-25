@@ -95,7 +95,7 @@ private:
 
 	t_cached_ptr<t_bitmap_group>         m_arrow_bitmaps;
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
-	t_counted_ptr<t_window>              m_background; // create_controls needs a t_window, with both compilers
+	t_counted_ptr<t_window>              m_background; // t_window is chosen, see create_controls
 	t_counted_ptr<t_button>              m_begin_button;
 	t_counted_ptr<t_button>              m_difficulty_left_button;
 	t_counted_ptr<t_button>              m_difficulty_right_button;

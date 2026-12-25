@@ -27,7 +27,7 @@ t_bitmap_raw_window::t_bitmap_raw_window(t_cached_ptr<t_bitmap_raw_16> const& bi
 	init(rect + point);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_bitmap_raw_window::set_bitmap(t_bitmap_raw_16 const* bitmap, bool use_bitmap_origin)
 {
 	t_screen_point point = get_parent()->to_client(get_screen_rect().top_left());
@@ -49,7 +49,7 @@ void t_bitmap_raw_window::on_bitmap_changed()
 {
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_bitmap_raw_window::set_bitmap(t_bitmap_raw_16 const* bitmap, t_screen_point point)
 {
 	if (bitmap == m_bitmap)

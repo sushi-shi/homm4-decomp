@@ -87,8 +87,7 @@ function	t_network_manager::set_max_payload	include/game/network_manager.h	-
 function	t_new_map_dialog::showing_map_type	include/game/new_map_dialog.h	-
 function	t_obstacle_brush_layer_map::get_layers	include/game/obstacle_brush_layer_map.h	-
 function	t_obstacle_brush_layer_map::get_max_layer	include/game/obstacle_brush_layer_map.h	-
-function	t_password_challenge_listener::is_canceled	include/game/password_challenge_listener.h	-
-function	t_password_entry_listener::is_canceled	include/game/password_entry_listener.h	-
+function	t_obstacle_brush_layer_map::set_layer	include/game/obstacle_brush_layer_map.h	-
 function	t_player::can_be_human	include/game/player.h	-
 function	t_player::set_can_be_human	include/game/player.h	-
 function	t_player::set_computer	include/game/player.h	-
@@ -1154,6 +1153,8 @@ enum	t_spellbook_window::t_tab	include/game/spellbook_window.h	-
 enum	t_justification	include/game/text_window.h	-
 enum	t_two_way_facing	include/game/two_way_facing.h	-
 enum	-::t_fountain_type	src/game/adv_fountain.cpp	-
+enum	-::t_movement_booster_type	src/game/adv_move_booster.cpp	-
+enum	-::t_pathfinder_type	src/game/adv_move_booster.cpp	-
 enum	-::t_adv_object_image_type	src/game/adv_object_model.cpp	-
 enum	-::t_button_state	src/game/buy_building_window.cpp	-
 enum	t_weight_section	src/game/combat_obstacle_placer.cpp	-
@@ -1175,10 +1176,10 @@ enumerator	t_tile_visibility::k_tile_explored	include/game/abstract_tile.h	-
 enumerator	t_tile_visibility::k_tile_unexplored	include/game/abstract_tile.h	-
 enumerator	t_tile_visibility::k_tile_visibility_count	include/game/abstract_tile.h	-
 enumerator	t_tile_visibility::k_tile_visible	include/game/abstract_tile.h	-
-enumerator	t_town_scriptable_event::k_town_event_attacked	include/game/abstract_town.h	-
-enumerator	t_town_scriptable_event::k_town_event_captured	include/game/abstract_town.h	-
-enumerator	t_town_scriptable_event::k_town_event_defended	include/game/abstract_town.h	-
-enumerator	t_town_scriptable_event::k_town_event_visited	include/game/abstract_town.h	-
+enumerator	t_town_scriptable_event::k_town_event_begin_combat	include/game/abstract_town.h	-
+enumerator	t_town_scriptable_event::k_town_event_entered	include/game/abstract_town.h	-
+enumerator	t_town_scriptable_event::k_town_event_lose_combat	include/game/abstract_town.h	-
+enumerator	t_town_scriptable_event::k_town_event_win_combat	include/game/abstract_town.h	-
 enumerator	t_town_scriptable_event::k_town_scriptable_event_count	include/game/abstract_town.h	-
 enumerator	-::k_action_count	include/game/actor_model.h	-
 enumerator	-::k_action_count	include/game/actor_model_definition.h	-
@@ -2002,21 +2003,43 @@ enumerator	t_combat_random_purpose::k_combat_random_ai_ranged_area	include/game/
 enumerator	t_combat_random_purpose::k_combat_random_ai_retreat	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_ai_spell	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_ai_spell_target	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_berserk_melee	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_berserk_ranged	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_blinding	include/game/combat_random_number_generator.h	text: blinding
 enumerator	t_combat_random_purpose::k_combat_random_block	include/game/combat_random_number_generator.h	text: block
 enumerator	t_combat_random_purpose::k_combat_random_chain_lightning	include/game/combat_random_number_generator.h	text: chain_lightning
 enumerator	t_combat_random_purpose::k_combat_random_curse	include/game/combat_random_number_generator.h	text: curse
 enumerator	t_combat_random_purpose::k_combat_random_damage	include/game/combat_random_number_generator.h	text: damage
 enumerator	t_combat_random_purpose::k_combat_random_devouring	include/game/combat_random_number_generator.h	text: devouring
+enumerator	t_combat_random_purpose::k_combat_random_elevation	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_freeze	include/game/combat_random_number_generator.h	text: freeze
+enumerator	t_combat_random_purpose::k_combat_random_gate_path_start	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_hypnotize	include/game/combat_random_number_generator.h	text: hypnotize
 enumerator	t_combat_random_purpose::k_combat_random_luck	include/game/combat_random_number_generator.h	text: luck
+enumerator	t_combat_random_purpose::k_combat_random_magic_resistance	include/game/combat_random_number_generator.h	text: magic_resistance
 enumerator	t_combat_random_purpose::k_combat_random_morale	include/game/combat_random_number_generator.h	text: morale
+enumerator	t_combat_random_purpose::k_combat_random_obstacle	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_obstacle_chance	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_panic	include/game/combat_random_number_generator.h	text: panic
+enumerator	t_combat_random_purpose::k_combat_random_path_bend	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_path_end	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_path_start	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_purpose_count	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_receive_enchantment	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_river_bend	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_river_end	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_river_start	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_seed	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_steal_enchantment	include/game/combat_random_number_generator.h	text: steal_enchantment
 enumerator	t_combat_random_purpose::k_combat_random_stone_gaze	include/game/combat_random_number_generator.h	text: stone_gaze
 enumerator	t_combat_random_purpose::k_combat_random_stun	include/game/combat_random_number_generator.h	text: stun
+enumerator	t_combat_random_purpose::k_combat_random_summon_obstacle	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_summon_place	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_terrain	include/game/combat_random_number_generator.h	text: terrain
+enumerator	t_combat_random_purpose::k_combat_random_terrain_center	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_texture	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_unknown_6	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_unknown_7	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_result::k_combat_result_attacker_defeated	include/game/combat_result.h	-
 enumerator	t_combat_result::k_combat_result_attacker_retreated	include/game/combat_result.h	-
 enumerator	t_combat_result::k_combat_result_attacker_surrendered	include/game/combat_result.h	-
@@ -2316,7 +2339,7 @@ enumerator	-::k_min_speed_position	include/game/dialog_options_base.h	-
 enumerator	t_difficulty::k_difficulty_advanced	include/game/difficulty.h	text: advanced
 enumerator	t_difficulty::k_difficulty_champion	include/game/difficulty.h	text: champion
 enumerator	t_difficulty::k_difficulty_count	include/game/difficulty.h	-
-enumerator	t_difficulty::k_difficulty_heroic	include/game/difficulty.h	-
+enumerator	t_difficulty::k_difficulty_expert	include/game/difficulty.h	text: expert
 enumerator	t_difficulty::k_difficulty_intermediate	include/game/difficulty.h	-
 enumerator	t_difficulty::k_difficulty_novice	include/game/difficulty.h	-
 enumerator	t_direction::k_direction_count	include/game/direction.h	-
@@ -2605,7 +2628,19 @@ enumerator	t_new_map_dialog::t_sort_order::k_sort_name	include/game/new_map_dial
 enumerator	t_new_map_dialog::t_sort_order::k_sort_order_count	include/game/new_map_dialog.h	-
 enumerator	t_new_map_dialog::t_sort_order::k_sort_players	include/game/new_map_dialog.h	text: players
 enumerator	t_new_map_dialog::t_sort_order::k_sort_size	include/game/new_map_dialog.h	text: size
+enumerator	t_obelisk_color::k_obelisk_black	include/game/obelisk_color.h	text: black
+enumerator	t_obelisk_color::k_obelisk_blue	include/game/obelisk_color.h	text: blue
+enumerator	t_obelisk_color::k_obelisk_bronze	include/game/obelisk_color.h	text: bronze
+enumerator	t_obelisk_color::k_obelisk_brown	include/game/obelisk_color.h	text: brown
 enumerator	t_obelisk_color::k_obelisk_color_count	include/game/obelisk_color.h	-
+enumerator	t_obelisk_color::k_obelisk_gold	include/game/obelisk_color.h	text: gold
+enumerator	t_obelisk_color::k_obelisk_green	include/game/obelisk_color.h	text: green
+enumerator	t_obelisk_color::k_obelisk_orange	include/game/obelisk_color.h	text: orange
+enumerator	t_obelisk_color::k_obelisk_purple	include/game/obelisk_color.h	text: purple
+enumerator	t_obelisk_color::k_obelisk_red	include/game/obelisk_color.h	text: red
+enumerator	t_obelisk_color::k_obelisk_silver	include/game/obelisk_color.h	text: silver
+enumerator	t_obelisk_color::k_obelisk_white	include/game/obelisk_color.h	text: white
+enumerator	t_obelisk_color::k_obelisk_yellow	include/game/obelisk_color.h	text: yellow
 enumerator	t_obelisk_reward_type::k_obelisk_reward_artifact	include/game/obelisk_reward_type.h	text: artifact
 enumerator	t_obelisk_reward_type::k_obelisk_reward_material	include/game/obelisk_reward_type.h	text: material
 enumerator	t_obelisk_reward_type::k_obelisk_reward_type_count	include/game/obelisk_reward_type.h	-
@@ -2654,10 +2689,10 @@ enumerator	t_offense_type::k_offense_ranged	include/game/offense_type.h	text: ra
 enumerator	t_offense_type::k_offense_spell	include/game/offense_type.h	-
 enumerator	t_old_terrain_type::k_old_terrain_count	include/game/old_terrain_type.h	-
 enumerator	-::k_column_width	include/game/overlay_adv_object_image.h	text: column_width
-enumerator	t_garrison_scriptable_event::k_garrison_event_attacked	include/game/ownable_garrisonable_adv_object.h	-
-enumerator	t_garrison_scriptable_event::k_garrison_event_captured	include/game/ownable_garrisonable_adv_object.h	-
-enumerator	t_garrison_scriptable_event::k_garrison_event_defended	include/game/ownable_garrisonable_adv_object.h	-
-enumerator	t_garrison_scriptable_event::k_garrison_event_visited	include/game/ownable_garrisonable_adv_object.h	-
+enumerator	t_garrison_scriptable_event::k_garrison_event_begin_combat	include/game/ownable_garrisonable_adv_object.h	-
+enumerator	t_garrison_scriptable_event::k_garrison_event_entered	include/game/ownable_garrisonable_adv_object.h	-
+enumerator	t_garrison_scriptable_event::k_garrison_event_lose_combat	include/game/ownable_garrisonable_adv_object.h	-
+enumerator	t_garrison_scriptable_event::k_garrison_event_win_combat	include/game/ownable_garrisonable_adv_object.h	-
 enumerator	t_garrison_scriptable_event::k_garrison_scriptable_event_count	include/game/ownable_garrisonable_adv_object.h	-
 enumerator	t_path_arrow_color::k_path_arrow_color_count	include/game/path_arrow.h	-
 enumerator	t_path_arrow_color::k_path_arrow_green	include/game/path_arrow.h	text: green
@@ -2856,7 +2891,7 @@ enumerator	t_script_action_type::k_script_clear_loss_message	include/game/script
 enumerator	t_script_action_type::k_script_clear_victory_condition_text	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_clear_victory_message	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_combat	include/game/script_action_type.h	text: combat
-enumerator	t_script_action_type::k_script_conditional_action	include/game/script_action_type.h	-
+enumerator	t_script_action_type::k_script_conditional	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_decrease_cur_spell_points	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_decrease_damage	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_decrease_luck	include/game/script_action_type.h	-
@@ -2869,9 +2904,9 @@ enumerator	t_script_action_type::k_script_delete_adv_objects	include/game/script
 enumerator	t_script_action_type::k_script_disable_std_victory_condition	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_display_text	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_enable_std_victory_condition	include/game/script_action_type.h	-
-enumerator	t_script_action_type::k_script_give_artifact	include/game/script_action_type.h	text: give_artifact
+enumerator	t_script_action_type::k_script_give_artifacts	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_give_creatures	include/game/script_action_type.h	-
-enumerator	t_script_action_type::k_script_give_material	include/game/script_action_type.h	text: give_material
+enumerator	t_script_action_type::k_script_give_materials	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_give_skill	include/game/script_action_type.h	text: give_skill
 enumerator	t_script_action_type::k_script_give_spell	include/game/script_action_type.h	text: give_spell
 enumerator	t_script_action_type::k_script_increase_cur_movement	include/game/script_action_type.h	-
@@ -2886,10 +2921,10 @@ enumerator	t_script_action_type::k_script_increase_morale	include/game/script_ac
 enumerator	t_script_action_type::k_script_increase_population	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_increase_skill	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_increase_speed	include/game/script_action_type.h	-
-enumerator	t_script_action_type::k_script_lose_game	include/game/script_action_type.h	text: lose_game
+enumerator	t_script_action_type::k_script_lose	include/game/script_action_type.h	text: lose
 enumerator	t_script_action_type::k_script_no_op	include/game/script_action_type.h	text: no_op
 enumerator	t_script_action_type::k_script_question	include/game/script_action_type.h	-
-enumerator	t_script_action_type::k_script_remove_event	include/game/script_action_type.h	-
+enumerator	t_script_action_type::k_script_remove_script	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_remove_this_adv_object	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_sequence	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_set_boolean_variable	include/game/script_action_type.h	-
@@ -2898,11 +2933,11 @@ enumerator	t_script_action_type::k_script_set_loss_message	include/game/script_a
 enumerator	t_script_action_type::k_script_set_numeric_variable	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_set_victory_condition_text	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_set_victory_message	include/game/script_action_type.h	-
-enumerator	t_script_action_type::k_script_take_artifact	include/game/script_action_type.h	-
+enumerator	t_script_action_type::k_script_take_artifacts	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_take_creatures	include/game/script_action_type.h	-
-enumerator	t_script_action_type::k_script_take_material	include/game/script_action_type.h	text: take_material
+enumerator	t_script_action_type::k_script_take_materials	include/game/script_action_type.h	-
 enumerator	t_script_action_type::k_script_trigger_event	include/game/script_action_type.h	-
-enumerator	t_script_action_type::k_script_win_game	include/game/script_action_type.h	text: win_game
+enumerator	t_script_action_type::k_script_win	include/game/script_action_type.h	text: win
 enumerator	t_script_context::k_script_context_adv_object	include/game/script_context_type.h	text: adv_object
 enumerator	t_script_context::k_script_context_army	include/game/script_context_type.h	text: army
 enumerator	t_script_context::k_script_context_army_and_enemy	include/game/script_context_type.h	-
@@ -2920,83 +2955,83 @@ enumerator	t_script_context::k_script_context_town_and_visitor	include/game/scri
 enumerator	t_script_context::k_script_context_visitor_7	include/game/script_context_type.h	-
 enumerator	t_script_context::k_script_context_visitor_8	include/game/script_context_type.h	-
 enumerator	t_script_context::k_script_context_visitor_9	include/game/script_context_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_and	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_army_has_alignment	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_army_has_hero	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_boolean_variable	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_can_give_skill	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_equals	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_false	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_greater_than	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_greater_than_or_equals	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_has_artifact	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_hero_is_dead	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_hero_is_imprisoned	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_less_than	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_less_than_or_equals	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_not	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_or	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_player_is_alignment	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_player_is_color	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_player_is_computer	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_player_is_eliminated	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_player_is_human	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_player_owns_hero	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_player_owns_town	include/game/script_expression_type.h	-
-enumerator	t_script_boolean_expression_type::k_expression_true	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_and	include/game/script_expression_type.h	text: and
+enumerator	t_script_boolean_expression_type::k_script_boolean_army_has_alignment	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_army_has_hero	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_can_give_skill	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_equals	include/game/script_expression_type.h	-
 enumerator	t_script_boolean_expression_type::k_script_boolean_expression_type_count	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_creatures_in_army	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_day	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_day_of_week	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_divided_by	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_hero_experience_level	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_hero_skill_mastery	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_material_quantity	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_minus	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_month	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_negate	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_numeric_literal	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_numeric_variable	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_player_number	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_plus	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_random_number	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_remainder	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_times	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_total_creatures_in_army	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_total_heroes_in_army	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_week	include/game/script_expression_type.h	-
-enumerator	t_script_numeric_expression_type::k_expression_week_of_month	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_false	include/game/script_expression_type.h	text: false
+enumerator	t_script_boolean_expression_type::k_script_boolean_greater_than	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_greater_than_or_equals	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_has_artifact	include/game/script_expression_type.h	text: has_artifact
+enumerator	t_script_boolean_expression_type::k_script_boolean_hero_is_dead	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_hero_is_imprisoned	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_less_than	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_less_than_or_equals	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_not	include/game/script_expression_type.h	text: not
+enumerator	t_script_boolean_expression_type::k_script_boolean_or	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_player_is_alignment	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_player_is_color	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_player_is_computer	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_player_is_eliminated	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_player_is_human	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_player_owns_hero	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_player_owns_town	include/game/script_expression_type.h	-
+enumerator	t_script_boolean_expression_type::k_script_boolean_true	include/game/script_expression_type.h	text: true
+enumerator	t_script_boolean_expression_type::k_script_boolean_variable	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_creatures_in_army	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_day	include/game/script_expression_type.h	text: day
+enumerator	t_script_numeric_expression_type::k_script_numeric_day_of_week	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_divided_by	include/game/script_expression_type.h	-
 enumerator	t_script_numeric_expression_type::k_script_numeric_expression_type_count	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_hero_experience_level	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_hero_skill_mastery	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_literal	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_material_quantity	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_minus	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_month	include/game/script_expression_type.h	text: month
+enumerator	t_script_numeric_expression_type::k_script_numeric_negate	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_player_number	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_plus	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_random	include/game/script_expression_type.h	text: random
+enumerator	t_script_numeric_expression_type::k_script_numeric_remainder	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_times	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_total_creatures_in_army	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_total_heroes_in_army	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_variable	include/game/script_expression_type.h	-
+enumerator	t_script_numeric_expression_type::k_script_numeric_week	include/game/script_expression_type.h	text: week
+enumerator	t_script_numeric_expression_type::k_script_numeric_week_of_month	include/game/script_expression_type.h	-
 enumerator	-::k_type_count	include/game/script_expression_type_type_traits.h	-
 enumerator	t_old_script_player_target::k_old_script_player_target_count	include/game/script_target_type.h	-
 enumerator	t_old_script_player_target::k_old_script_player_target_first_color	include/game/script_target_type.h	-
 enumerator	t_old_script_player_target::k_old_script_player_target_other	include/game/script_target_type.h	-
 enumerator	t_old_script_player_target::k_old_script_player_target_owner	include/game/script_target_type.h	-
-enumerator	t_script_army_target::k_script_army_target_army	include/game/script_target_type.h	text: army
 enumerator	t_script_army_target::k_script_army_target_count	include/game/script_target_type.h	-
 enumerator	t_script_army_target::k_script_army_target_garrison	include/game/script_target_type.h	text: garrison
-enumerator	t_script_army_target::k_script_army_target_other_army	include/game/script_target_type.h	-
-enumerator	t_script_hero_target::k_script_hero_target_any_in_army	include/game/script_target_type.h	-
-enumerator	t_script_hero_target::k_script_hero_target_any_in_garrison	include/game/script_target_type.h	-
-enumerator	t_script_hero_target::k_script_hero_target_any_in_other_army	include/game/script_target_type.h	-
+enumerator	t_script_army_target::k_script_army_target_opposing	include/game/script_target_type.h	-
+enumerator	t_script_army_target::k_script_army_target_this	include/game/script_target_type.h	-
 enumerator	t_script_hero_target::k_script_hero_target_count	include/game/script_target_type.h	-
-enumerator	t_script_hero_target::k_script_hero_target_hero	include/game/script_target_type.h	-
-enumerator	t_script_hero_target::k_script_hero_target_strongest_in_army	include/game/script_target_type.h	-
-enumerator	t_script_hero_target::k_script_hero_target_strongest_in_garrison	include/game/script_target_type.h	-
-enumerator	t_script_hero_target::k_script_hero_target_strongest_in_other_army	include/game/script_target_type.h	-
-enumerator	t_script_hero_target::k_script_hero_target_weakest_in_army	include/game/script_target_type.h	-
-enumerator	t_script_hero_target::k_script_hero_target_weakest_in_garrison	include/game/script_target_type.h	-
-enumerator	t_script_hero_target::k_script_hero_target_weakest_in_other_army	include/game/script_target_type.h	-
+enumerator	t_script_hero_target::k_script_hero_target_garrison_any	include/game/script_target_type.h	-
+enumerator	t_script_hero_target::k_script_hero_target_garrison_least_powerful	include/game/script_target_type.h	-
+enumerator	t_script_hero_target::k_script_hero_target_garrison_most_powerful	include/game/script_target_type.h	-
+enumerator	t_script_hero_target::k_script_hero_target_opposing_army_any	include/game/script_target_type.h	-
+enumerator	t_script_hero_target::k_script_hero_target_opposing_army_least_powerful	include/game/script_target_type.h	-
+enumerator	t_script_hero_target::k_script_hero_target_opposing_army_most_powerful	include/game/script_target_type.h	-
+enumerator	t_script_hero_target::k_script_hero_target_this	include/game/script_target_type.h	-
+enumerator	t_script_hero_target::k_script_hero_target_this_army_any	include/game/script_target_type.h	-
+enumerator	t_script_hero_target::k_script_hero_target_this_army_least_powerful	include/game/script_target_type.h	-
+enumerator	t_script_hero_target::k_script_hero_target_this_army_most_powerful	include/game/script_target_type.h	-
 enumerator	t_script_player_target::k_script_player_target_count	include/game/script_target_type.h	-
 enumerator	t_script_player_target::k_script_player_target_current	include/game/script_target_type.h	-
 enumerator	t_script_player_target::k_script_player_target_first_color	include/game/script_target_type.h	-
-enumerator	t_script_player_target::k_script_player_target_other	include/game/script_target_type.h	-
+enumerator	t_script_player_target::k_script_player_target_opposing	include/game/script_target_type.h	-
 enumerator	t_script_player_target::k_script_player_target_owner	include/game/script_target_type.h	-
-enumerator	t_script_stack_target::k_script_stack_target_army	include/game/script_target_type.h	text: army
 enumerator	t_script_stack_target::k_script_stack_target_count	include/game/script_target_type.h	-
 enumerator	t_script_stack_target::k_script_stack_target_garrison	include/game/script_target_type.h	text: garrison
-enumerator	t_script_stack_target::k_script_stack_target_hero	include/game/script_target_type.h	-
-enumerator	t_script_stack_target::k_script_stack_target_other_army	include/game/script_target_type.h	-
+enumerator	t_script_stack_target::k_script_stack_target_opposing_army	include/game/script_target_type.h	-
+enumerator	t_script_stack_target::k_script_stack_target_this	include/game/script_target_type.h	-
+enumerator	t_script_stack_target::k_script_stack_target_this_army	include/game/script_target_type.h	-
 enumerator	t_scroll_window::t_state::k_state_closed	include/game/scroll_window.h	-
 enumerator	t_scroll_window::t_state::k_state_closing	include/game/scroll_window.h	-
 enumerator	t_scroll_window::t_state::k_state_open	include/game/scroll_window.h	text: open
@@ -3435,7 +3470,7 @@ enumerator	t_two_way_facing::k_facing_right	include/game/two_way_facing.h	-
 enumerator	t_two_way_facing::k_two_way_facing_count	include/game/two_way_facing.h	-
 enumerator	t_window::t_transparency::k_invisible	include/game/window.h	-
 enumerator	t_window::t_transparency::k_opaque	include/game/window.h	-
-enumerator	t_window::t_transparency::k_transparent	include/game/window.h	-
+enumerator	t_window::t_transparency::k_transparent	include/game/window.h	text: transparent
 enumerator	-::k_block_size	src/game/abstract_adventure_map.cpp	-
 enumerator	-::k_level_1_mask	src/game/abstract_adventure_map.cpp	-
 enumerator	-::k_level_1_shift	src/game/abstract_adventure_map.cpp	-
@@ -3446,6 +3481,15 @@ enumerator	-::t_fountain_type::k_fountain_of_strength	src/game/adv_fountain.cpp	
 enumerator	-::t_fountain_type::k_fountain_of_vigor	src/game/adv_fountain.cpp	text: fountain_of_vigor
 enumerator	-::t_fountain_type::k_pool_of_power	src/game/adv_fountain.cpp	text: pool_of_power
 enumerator	-::t_fountain_type::k_spring_of_speed	src/game/adv_fountain.cpp	text: spring_of_speed
+enumerator	-::t_movement_booster_type::k_oasis	src/game/adv_move_booster.cpp	text: oasis
+enumerator	-::t_movement_booster_type::k_rally_flag	src/game/adv_move_booster.cpp	text: rally_flag
+enumerator	-::t_movement_booster_type::k_stables	src/game/adv_move_booster.cpp	text: stables
+enumerator	-::t_movement_booster_type::k_watering_hole	src/game/adv_move_booster.cpp	text: watering_hole
+enumerator	-::t_pathfinder_type::k_barbarians_camp	src/game/adv_move_booster.cpp	text: barbarians_camp
+enumerator	-::t_pathfinder_type::k_brimstone_lodge	src/game/adv_move_booster.cpp	text: brimstone_lodge
+enumerator	-::t_pathfinder_type::k_desert_hut	src/game/adv_move_booster.cpp	text: desert_hut
+enumerator	-::t_pathfinder_type::k_wet_log_inn	src/game/adv_move_booster.cpp	text: wet_log_inn
+enumerator	-::t_pathfinder_type::k_winter_lodge	src/game/adv_move_booster.cpp	text: winter_lodge
 enumerator	-::t_adv_object_image_type::k_image_type_count	src/game/adv_object_model.cpp	-
 enumerator	-::t_adv_object_image_type::k_overlay_image	src/game/adv_object_model.cpp	-
 enumerator	-::t_adv_object_image_type::k_underlay_image	src/game/adv_object_model.cpp	-
@@ -3475,6 +3519,7 @@ enumerator	-::t_compare::k_less	src/game/caravan_set.cpp	-
 enumerator	-::t_frequency_type::k_frequency_common	src/game/combat_obstacle_placer.cpp	text: common
 enumerator	-::t_frequency_type::k_frequency_count	src/game/combat_obstacle_placer.cpp	-
 enumerator	-::t_frequency_type::k_frequency_never	src/game/combat_obstacle_placer.cpp	text: never
+enumerator	-::t_frequency_type::k_frequency_none	src/game/combat_obstacle_placer.cpp	text: none
 enumerator	-::t_frequency_type::k_frequency_rare	src/game/combat_obstacle_placer.cpp	text: rare
 enumerator	-::t_frequency_type::k_frequency_seldom	src/game/combat_obstacle_placer.cpp	text: seldom
 enumerator	-::t_frequency_type::k_frequency_usually	src/game/combat_obstacle_placer.cpp	text: usually
@@ -3653,7 +3698,7 @@ enumerator	-::t_spell_column::k_column_level	src/game/spell_properties.cpp	text:
 enumerator	-::t_spell_column::k_column_levels_per_increase	src/game/spell_properties.cpp	-
 enumerator	-::t_spell_column::k_column_line_of_sight	src/game/spell_properties.cpp	-
 enumerator	-::t_spell_column::k_column_mage_guild_text	src/game/spell_properties.cpp	-
-enumerator	-::t_spell_column::k_column_mass_effect	src/game/spell_properties.cpp	-
+enumerator	-::t_spell_column::k_column_mass_effect	src/game/spell_properties.cpp	text: mass_effect
 enumerator	-::t_spell_column::k_column_mechanical	src/game/spell_properties.cpp	text: mechanical
 enumerator	-::t_spell_column::k_column_mind	src/game/spell_properties.cpp	text: mind
 enumerator	-::t_spell_column::k_column_name	src/game/spell_properties.cpp	text: name
@@ -3695,7 +3740,9 @@ constant	k_haste_movement	include/game/combat_creature.h	-
 constant	k_haste_speed	include/game/combat_creature.h	-
 constant	k_sanctuary_turns	include/game/combat_creature.h	-
 constant	k_basic_terrain_count	include/game/combat_obstacle_placer.h	-
+constant	k_step_cost	include/game/combat_path_finder_base.h	-
 constant	k_conservatory_level_count	include/game/conservatory_spell_counts.h	-
+constant	k_creature_array_wrapper_movement	include/game/creature_array_wrapper.h	-
 constant	k_ring_columns	include/game/creature_rings.h	-
 constant	k_ring_rows	include/game/creature_rings.h	-
 constant	k_max_tile_height	include/game/draw_terrain.h	-
@@ -3758,6 +3805,7 @@ constant	k_transition_code_count	include/game/transition_coordinates.h	-
 constant	k_suffix_count	src/game/abbreviate_number.cpp	-
 constant	k_suffixes	src/game/abbreviate_number.cpp	-
 constant	-::k_max_tile_height	src/game/abstract_adventure_map.cpp	-
+constant	-::k_view_cell_shift	src/game/abstract_adventure_map.cpp	-
 constant	-::k_view_cell_size	src/game/abstract_adventure_map.cpp	-
 constant	-::k_view_cell_top	src/game/abstract_adventure_map.cpp	-
 constant	k_default_map_name	src/game/abstract_adventure_map.cpp	-
@@ -3947,7 +3995,6 @@ constant	k_text_auto_save_last_turn	src/game/adventure_frame.cpp	-
 constant	k_text_auto_save_this_turn	src/game/adventure_frame.cpp	-
 constant	k_text_autosaving	src/game/adventure_frame.cpp	-
 constant	k_text_blue	src/game/adventure_frame.cpp	-
-constant	k_text_cancel_quit	src/game/adventure_frame.cpp	-
 constant	k_text_combat_and	src/game/adventure_frame.cpp	-
 constant	k_text_confirm_exit	src/game/adventure_frame.cpp	-
 constant	k_text_confirm_restart	src/game/adventure_frame.cpp	-
@@ -3995,8 +4042,6 @@ constant	k_text_player_turn	src/game/adventure_frame.cpp	-
 constant	k_text_purple	src/game/adventure_frame.cpp	-
 constant	k_text_puzzle_help	src/game/adventure_frame.cpp	-
 constant	k_text_quests	src/game/adventure_frame.cpp	-
-constant	k_text_quit	src/game/adventure_frame.cpp	-
-constant	k_text_quit_title	src/game/adventure_frame.cpp	-
 constant	k_text_red	src/game/adventure_frame.cpp	-
 constant	k_text_replay_turn	src/game/adventure_frame.cpp	-
 constant	k_text_replay_turn_help	src/game/adventure_frame.cpp	-
@@ -4005,7 +4050,6 @@ constant	k_text_retire	src/game/adventure_frame.cpp	-
 constant	k_text_retire_confirm_no_password	src/game/adventure_frame.cpp	-
 constant	k_text_retire_confirm_password	src/game/adventure_frame.cpp	-
 constant	k_text_retire_error_one_human	src/game/adventure_frame.cpp	-
-constant	k_text_save	src/game/adventure_frame.cpp	-
 constant	k_text_save_game	src/game/adventure_frame.cpp	-
 constant	k_text_saved_game_launch_failed	src/game/adventure_frame.cpp	-
 constant	k_text_saving	src/game/adventure_frame.cpp	-
@@ -4150,9 +4194,12 @@ constant	k_nature_spells	src/game/automatic_spells.cpp	-
 constant	k_order_spells	src/game/automatic_spells.cpp	-
 constant	k_button_spacing	src/game/basic_dialog.cpp	-
 constant	k_caption_spacing	src/game/basic_dialog.cpp	-
+constant	k_large_text_background	src/game/basic_dialog.cpp	-
+constant	k_small_text_background	src/game/basic_dialog.cpp	-
 constant	k_text_attack	src/game/basic_dialog.cpp	-
 constant	k_text_defense	src/game/basic_dialog.cpp	-
 constant	k_text_spacing	src/game/basic_dialog.cpp	-
+constant	k_title_bitmaps	src/game/basic_dialog.cpp	-
 constant	k_window_spacing	src/game/basic_dialog.cpp	-
 constant	k_battlefield_version	src/game/battlefield.cpp	-
 constant	k_blocked_cursor	src/game/battlefield.cpp	-
@@ -4419,12 +4466,19 @@ constant	k_max_damage_rolls	src/game/combat_creature.cpp	-
 constant	k_turn_time	src/game/combat_creature.cpp	-
 constant	k_minimum_town_distance	src/game/combat_escape_data.cpp	-
 constant	k_bridge_keyword	src/game/combat_grid_colors.cpp	-
+constant	k_even_squares_column	src/game/combat_grid_colors.cpp	-
 constant	k_no_keyword	src/game/combat_grid_colors.cpp	-
+constant	k_odd_squares_column	src/game/combat_grid_colors.cpp	-
 constant	k_terrain_colors_count	src/game/combat_grid_colors.cpp	-
 constant	k_yes_keyword	src/game/combat_grid_colors.cpp	-
 constant	-::k_bitmap_count	src/game/combat_label.cpp	-
+constant	k_label_depth	src/game/combat_label.cpp	-
+constant	k_label_height	src/game/combat_label.cpp	-
 constant	-::k_frequency_keywords	src/game/combat_obstacle_placer.cpp	-
 constant	k_adjacent_weights	src/game/combat_obstacle_placer.cpp	-
+constant	k_chance	src/game/combat_obstacle_placer.cpp	-
+constant	k_chance_beside_others	src/game/combat_obstacle_placer.cpp	-
+constant	k_narrow_path_size	src/game/combat_obstacle_placer.cpp	-
 constant	k_never	src/game/combat_obstacle_placer.cpp	-
 constant	k_obstacle_distance	src/game/combat_obstacle_placer.cpp	-
 constant	k_overlap_weights	src/game/combat_obstacle_placer.cpp	-
@@ -4432,17 +4486,17 @@ constant	k_section_keywords	src/game/combat_obstacle_placer.cpp	-
 constant	k_start_distance	src/game/combat_obstacle_placer.cpp	-
 constant	k_terrain_weights	src/game/combat_obstacle_placer.cpp	-
 constant	k_tile_height	src/game/combat_obstacle_placer.cpp	-
+constant	k_wide_path_size	src/game/combat_obstacle_placer.cpp	-
 constant	k_large_footprint_size	src/game/combat_obstruction_finder.cpp	-
+constant	k_small_creature_size	src/game/combat_obstruction_finder.cpp	-
 constant	k_small_footprint_size	src/game/combat_obstruction_finder.cpp	-
 constant	k_wall_row	src/game/combat_obstruction_finder.cpp	-
 constant	k_attack_only_cost	src/game/combat_path_finder.cpp	-
-constant	k_battlefield_edge	src/game/combat_path_finder.cpp	-
-constant	k_step_cost	src/game/combat_path_finder.cpp	-
+constant	k_cost_beside_wall	src/game/combat_path_finder.cpp	-
 constant	k_tower_cost	src/game/combat_path_finder.cpp	-
 constant	k_first_place_purpose	src/game/combat_random_number_generator.cpp	-
 constant	k_numbers_per_seed	src/game/combat_random_number_generator.cpp	-
 constant	k_place_count	src/game/combat_random_number_generator.cpp	-
-constant	k_purpose_count	src/game/combat_random_number_generator.cpp	-
 constant	k_combat_action_cast_spell	src/game/combat_spell.cpp	-
 constant	k_combat_action_mana_leech_spell	src/game/combat_spell.cpp	-
 constant	k_combat_action_mirror_artifact	src/game/combat_spell.cpp	-
@@ -4487,6 +4541,7 @@ constant	-::k_town_gate_registration	src/game/combat_spell_single_target.cpp	-
 constant	-::k_vampiric_touch_registration	src/game/combat_spell_single_target.cpp	-
 constant	k_text_spells_towns_too_close	src/game/combat_spell_single_target.cpp	-
 constant	k_terrain_costs	src/game/combat_terrain_map.cpp	-
+constant	k_same_place_distance	src/game/combat_user_action.cpp	-
 constant	k_text_are_cowardly	src/game/combat_user_action.cpp	-
 constant	k_text_are_peaceful	src/game/combat_user_action.cpp	-
 constant	k_text_is_cowardly	src/game/combat_user_action.cpp	-
@@ -5081,6 +5136,8 @@ constant	k_hire_hero_bitmaps	src/game/hire_hero_dialog.cpp	-
 constant	k_text_female	src/game/hire_hero_dialog.cpp	-
 constant	k_text_male	src/game/hire_hero_dialog.cpp	-
 constant	k_text_title	src/game/hire_hero_dialog.cpp	-
+constant	k_hue_blue	src/game/hue_pixel.cpp	-
+constant	k_hue_green	src/game/hue_pixel.cpp	-
 constant	k_hue_range	src/game/hue_pixel.cpp	-
 constant	-::k_minimum_delay	src/game/idle_processor.cpp	-
 constant	-::k_wait_without_processors	src/game/idle_processor.cpp	-
@@ -5112,6 +5169,8 @@ constant	-::k_fountain_of_youth_registration	src/game/luck_object.cpp	-
 constant	-::k_idol_of_fortune_registration	src/game/luck_object.cpp	-
 constant	-::k_oyster_registration	src/game/luck_object.cpp	-
 constant	-::k_rainbow_registration	src/game/luck_object.cpp	-
+constant	k_fountain_of_fortune_subtype	src/game/luck_object.cpp	-
+constant	k_fountain_of_youth_subtype	src/game/luck_object.cpp	-
 constant	k_backgrounds	src/game/mage_guild_window.cpp	-
 constant	k_guild_column_count	src/game/mage_guild_window.cpp	-
 constant	k_last_hero_button	src/game/mage_guild_window.cpp	-
@@ -5167,7 +5226,7 @@ constant	-::k_text_no_connection	src/game/main_menu.cpp	-
 constant	-::k_text_no_gamespy	src/game/main_menu.cpp	-
 constant	-::k_text_old_version	src/game/main_menu.cpp	-
 constant	-::k_text_options	src/game/main_menu.cpp	-
-constant	-::k_text_quit_game	src/game/main_menu.cpp	-
+constant	-::k_text_quit	src/game/main_menu.cpp	-
 constant	-::k_text_receiving	src/game/main_menu.cpp	-
 constant	-::k_text_replay_intro	src/game/main_menu.cpp	-
 constant	-::k_text_replay_storm_intro	src/game/main_menu.cpp	-
@@ -5387,6 +5446,7 @@ constant	k_text_resurrects_heroes	src/game/sanctuary.cpp	-
 constant	k_attacking_player_not_local	src/game/saved_combat.cpp	-
 constant	k_no_humans_in_combat	src/game/saved_combat.cpp	-
 constant	-::k_full_weight	src/game/scale_bitmap.cpp	-
+constant	-::k_full_weight_shift	src/game/scale_bitmap.cpp	-
 constant	-::k_scale_shift	src/game/scale_bitmap.cpp	-
 constant	-::k_scale_unit	src/game/scale_bitmap.cpp	-
 constant	k_buffer_size	src/game/scaled_adventure_map_drawer.cpp	-
@@ -5434,9 +5494,9 @@ constant	k_text_learned_skill	src/game/seminary_window.cpp	-
 constant	k_text_name	src/game/seminary_window.cpp	-
 constant	k_buffer_size	src/game/shared_file.cpp	-
 constant	-::k_ai_value	src/game/shroud_removers.cpp	-
+constant	-::k_cartographer_land_range	src/game/shroud_removers.cpp	-
 constant	-::k_cartographer_registration	src/game/shroud_removers.cpp	-
 constant	-::k_cartographer_water_range	src/game/shroud_removers.cpp	-
-constant	-::k_eye_range	src/game/shroud_removers.cpp	-
 constant	-::k_first_visit_text	src/game/shroud_removers.cpp	-
 constant	-::k_magi_first_visit_text	src/game/shroud_removers.cpp	-
 constant	-::k_magi_hut_registration	src/game/shroud_removers.cpp	-
@@ -5733,6 +5793,12 @@ constant	k_text_no_room	src/game/town_window.cpp	-
 constant	k_treasury_left_click	src/game/town_window.cpp	-
 constant	-::k_corner_count	src/game/transition_calculator.cpp	-
 constant	-::k_evaluation_order	src/game/transition_calculator.cpp	-
+constant	-::k_first_land_set	src/game/transition_calculator.cpp	-
+constant	-::k_first_land_to_water_set	src/game/transition_calculator.cpp	-
+constant	-::k_first_road_set	src/game/transition_calculator.cpp	-
+constant	-::k_first_water_to_land_set	src/game/transition_calculator.cpp	-
+constant	-::k_half_tile_height	src/game/transition_calculator.cpp	-
+constant	-::k_half_tile_width	src/game/transition_calculator.cpp	-
 constant	-::k_mask_sets_per_group	src/game/transition_calculator.cpp	-
 constant	-::k_tile_code_count	src/game/transition_calculator.cpp	-
 constant	k_land_transition_codes	src/game/transition_coordinates.cpp	-
@@ -5771,9 +5837,6 @@ variable	s_saved_players	src/game/adventure_frame.cpp	-
 variable	g_move_down_button	src/game/army_dialog_base.cpp	-
 variable	g_move_tombstone_down_button	src/game/army_dialog_base.cpp	-
 variable	g_move_tombstone_up_button	src/game/army_dialog_base.cpp	-
-variable	large_text_background	src/game/basic_dialog.cpp	-
-variable	small_text_background	src/game/basic_dialog.cpp	-
-variable	title_bitmaps	src/game/basic_dialog.cpp	-
 variable	-::g_maximum_size	src/game/cache_base.cpp	-
 variable	g_chat_key	src/game/chat_window.cpp	-
 variable	g_bridge_colors	src/game/combat_grid_colors.cpp	-
@@ -5819,6 +5882,7 @@ variable	g_default_pool_closer	src/game/memory_manager.cpp	-
 variable	g_default_pool_initializer	src/game/memory_manager.cpp	-
 variable	g_unused_buffer	src/game/memory_manager.cpp	-
 variable	g_unused_function	src/game/memory_manager.cpp	-
+variable	g_is_initialized	src/game/mp3_stream.cpp	-
 variable	g_music_list	src/game/music.cpp	-
 variable	g_music_volume	src/game/music.cpp	-
 variable	g_network_manager	src/game/network.cpp	-
@@ -6795,8 +6859,8 @@ member	t_artifact_icon::m_artifact	include/game/artifact_icon.h	set_artifact
 member	t_artifact_icon::m_window	include/game/artifact_icon.h	-
 member	t_artifact_prop::t_give_ability::m_ability	include/game/artifact_prop_ability.h	get_ability
 member	t_artifact_prop::t_aligned_bonus_base::m_alignment	include/game/artifact_props.h	-
-member	t_artifact_prop::t_aligned_bonus_base::m_bonus_2	include/game/artifact_props.h	-
-member	t_artifact_prop::t_aligned_bonus_base::m_bonus_3	include/game/artifact_props.h	-
+member	t_artifact_prop::t_aligned_bonus_base::m_hit_points	include/game/artifact_props.h	-
+member	t_artifact_prop::t_aligned_bonus_base::m_speed	include/game/artifact_props.h	-
 member	t_artifact_prop::t_attack::m_melee	include/game/artifact_props.h	-
 member	t_artifact_prop::t_attack::m_ranged	include/game/artifact_props.h	-
 member	t_artifact_prop::t_combined_effect::m_artifacts	include/game/artifact_props.h	-
@@ -7515,8 +7579,8 @@ member	t_combat_random_number_generator::m_battlefield	include/game/combat_rando
 member	t_combat_random_number_generator::m_counts	include/game/combat_random_number_generator.h	-
 member	t_combat_random_number_generator::m_seed	include/game/combat_random_number_generator.h	-
 member	t_combat_random_number_generator::m_seeds	include/game/combat_random_number_generator.h	-
-member	t_combat_random_number_generator::t_key::creature_id_1	include/game/combat_random_number_generator.h	-
-member	t_combat_random_number_generator::t_key::creature_id_2	include/game/combat_random_number_generator.h	-
+member	t_combat_random_number_generator::t_key::id_1	include/game/combat_random_number_generator.h	-
+member	t_combat_random_number_generator::t_key::id_2	include/game/combat_random_number_generator.h	-
 member	t_combat_random_number_generator::t_key::purpose	include/game/combat_random_number_generator.h	-
 member	t_combat_reader::m_battlefield	include/game/combat_reader.h	get_battlefield
 member	t_combat_reader::m_objects	include/game/combat_reader.h	-
@@ -8630,11 +8694,11 @@ member	t_main_menu::m_multiplayer_button	include/game/main_menu.h	-
 member	t_main_menu::m_new_game_button	include/game/main_menu.h	-
 member	t_main_menu::m_password_dialog	include/game/main_menu.h	-
 member	t_main_menu::m_setup_message	include/game/main_menu.h	-
+member	t_main_menu::t_item::m_animation	include/game/main_menu.h	-
 member	t_main_menu::t_item::m_button	include/game/main_menu.h	-
 member	t_main_menu::t_item::m_is_locked	include/game/main_menu.h	-
+member	t_main_menu::t_item::m_still	include/game/main_menu.h	-
 member	t_main_menu::t_item::m_text	include/game/main_menu.h	-
-member	t_main_menu::t_item::m_unknown_0	include/game/main_menu.h	-
-member	t_main_menu::t_item::m_unknown_c	include/game/main_menu.h	-
 member	t_map_header::alignments	include/game/map_header.h	-
 member	t_map_header::can_be_human	include/game/map_header.h	-
 member	t_map_header::carryover_description	include/game/map_header.h	-
@@ -9036,7 +9100,7 @@ member	t_paint_surface::m_surface_origin	include/game/paint_surface.h	-
 member	t_paint_surface::m_window_origin	include/game/paint_surface.h	get_window_origin
 member	t_password_challenge_listener::m_dialog	include/game/password_challenge_listener.h	-
 member	t_password_challenge_listener::m_entries	include/game/password_challenge_listener.h	-
-member	t_password_challenge_listener::m_is_canceled	include/game/password_challenge_listener.h	-
+member	t_password_challenge_listener::m_is_cancelled	include/game/password_challenge_listener.h	-
 member	t_password_challenge_listener::t_entry::has_answered	include/game/password_challenge_listener.h	-
 member	t_password_challenge_listener::t_entry::network_id	include/game/password_challenge_listener.h	-
 member	t_password_challenge_listener::t_entry::password	include/game/password_challenge_listener.h	-

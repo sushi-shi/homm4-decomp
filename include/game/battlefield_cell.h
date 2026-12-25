@@ -44,10 +44,12 @@ public:
 	{
 		return m_threats;
 	}
+	// Something that hinders the movement lies here.
 	bool has_brush() const
 	{
 		return m_has_brush != 0;
 	}
+	// An obstacle hides what stands behind it: a shot across the cell does half the damage.
 	bool is_obscured() const
 	{
 		return m_is_obscured != 0;

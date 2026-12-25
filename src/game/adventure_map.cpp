@@ -666,7 +666,7 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	m_total_income = 0;
 	m_towns.clear();
 	m_next_month_creature = k_creature_peasant;
-	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+	for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 	{
 		m_obelisk_counts[color] = 0;
 		set_obelisk_artifact_position(color, t_level_map_point_2d(-1, -1, 0));
@@ -1036,7 +1036,7 @@ static void set_alignment(t_player_setup const& setup, t_player& player, t_map_h
 
 	t_town_type alignment;
 
-	for (alignment = t_town_type(0); alignment < k_town_type_count; enum_incr(alignment))
+	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
 	{
 		if (alignments[alignment] && --count < 0)
 			break;
@@ -1138,7 +1138,7 @@ bool t_adventure_map::read_placed_events_from_map(std::streambuf& stream, t_map_
 
 bool t_adventure_map::read_obelisk_data_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+	for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 	{
 		if (!m_obelisk_data[color].read_from_map(color, stream, header.version))
 			return false;
@@ -1450,7 +1450,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 	for (id = get_first_object_id(); id != -1; id = get_next_object_id(id))
 		get_adv_object(id).initialize(*this);
-	for (t_player_color color = t_player_color(0); color < k_max_players; enum_incr(color))
+	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
 		m_loss_condition_strings[color] = header.loss_condition;
 		m_victory_condition_strings[color] = header.victory_condition;
@@ -1716,7 +1716,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put(stream, m_winning_team);
 	put_bitset(stream, m_obelisk_treasures_placed);
 	put_bitset(stream, m_obelisk_completed);
-	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+	for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 	{
 		put<long>(stream, m_obelisk_artifact_positions[color].row);
 		put<long>(stream, m_obelisk_artifact_positions[color].column);
@@ -2135,7 +2135,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	}
 	if (header.version >= 47)
 	{
-		for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+		for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
 			m_obelisk_artifact_positions[color].row = get<long>(stream);
 			m_obelisk_artifact_positions[color].column = get<long>(stream);
@@ -4921,7 +4921,7 @@ bool t_adventure_map::get_obelisk_treasure_placed(t_obelisk_color color) const
 VA(0x004dfb20, 0x111)
 bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 {
-	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+	for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 	{
 		std::list<t_obelisk_marker>& markers = m_obelisk_markers[color];
 
@@ -4947,7 +4947,7 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 VA(0x004dfc40, 0xa0)
 bool t_adventure_map::write_obelisk_data(std::streambuf& stream) const
 {
-	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+	for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 	{
 		std::list<t_obelisk_marker> const& markers = m_obelisk_markers[color];
 

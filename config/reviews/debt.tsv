@@ -67,6 +67,8 @@ device for the inliner	src/game/combat_ai_melee_action.cpp	t_battlefield&*battle
 device for the inliner	src/game/combat_ai_ranged_area_action.cpp	t_battlefield&*battlefield*=*m_battlefield;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_obstacle_placer.cpp	t_map_point_2d*last_offset(-1,*-1);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_window.cpp	t_battlefield**battlefield*=*saved_combat.get_battlefield();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/dialog_caravan_creation.cpp	m_new_army = 0;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/dialog_caravan_creation.cpp	m_buy_text->set_text(replacer(k_text_buy_*));	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -76,6 +78,15 @@ device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*get_caste
 device for the inliner	src/game/resurrection_spell.cpp	std::string*reason;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	t_skill_set*required_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	t_skill_set*excluded_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town.cpp	m_tavern_delay = *;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	has_seminary_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	has_university_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	needs_skills = !has_*_skills;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_school_skills = *_skills;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_prisoners.clear();	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_treasury_income = *;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_mana_vortex_delay = *;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_building_delay = *;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town_window.cpp	t_screen_point*position;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town_window.cpp	t_screen_point*offset;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town_window.cpp	std::string*text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -170,8 +181,6 @@ bare number:array size	src/game/streambuf_operators.cpp	char *chunk?512?;	The te
 bare number:array size	src/game/windows_game.cpp	char buffer?512?;	Room for a path, for _getcwd.
 bare number:array size	include/game/circle_calculator.h	t_map_point_2d *m_points?8?;*	One offset of an eighth of the circle stands for up to eight points.
 bare number:array size	include/game/university_diploma.h	t_skill skills?4?;	The four places of a university.
-bare number:array size	src/game/abstract_adventure_map.cpp	static t_map_point_2d const k_tile_offset?4?	The four tiles that meet at a corner, listed right there.
-bare number:loop bound	src/game/abstract_adventure_map.cpp	for (int j = 0; j < 4; j++)	The four tiles that meet at a corner, listed right in front of the loop.
 bare number:array size	src/game/ai_value.cpp	static t_spell const k_generic_spells?5? = {	One for each alignment that has magic: all but might.
 bare number:loop bound	src/game/ai_value.cpp	for (i = 0; i < 4; i++)	The places from k_artifact_slot_misc_1 to k_artifact_slot_misc_4.
 bare number:array size	src/game/combat_start_position.cpp	*k_combat_start_position??????7? =	For the attacker and the defender, the seven places of an army; the header does not know t_creature_array.
@@ -284,8 +293,8 @@ warning of clang:conditional-uninitialized	src/game/creature_array_window.cpp	se
 warning of clang:conditional-uninitialized	src/game/default_heroes.cpp	*g_default_heroes[[]best];	Never happens: the game has generic heroes of both sexes, 100 men and 95 women.
 warning of clang:conditional-uninitialized	src/game/dialog_file.cpp	*color < count;*	Not read before it has a value: from version 48 on the count is read, and this needs version 49.
 warning of clang:conditional-uninitialized	src/game/dialog_teleporter_entrance.cpp	*mini_map->*	Not read before it has a value: the loop always runs at least once.
-warning of clang:conditional-uninitialized	src/game/draw_adventure_tile.cpp	result += more*	Never happens: the light of a tile is at most 0xeaab, which makes 29 here or 30 with the pattern, and the switch goes up to 32.
 warning of clang:conditional-uninitialized	src/game/hue_pixel.cpp	return *(red, green, blue);	Never happens: a hue goes from 0 to 767. adjust_hue() lets 768 pass, but nothing asks for such a hue.
+warning of clang:sometimes-uninitialized	src/game/draw_adventure_tile.cpp	default:	Never happens: the light of a tile is at most 0xeaab, which makes 29 here or 30 with the pattern, and the switch goes up to 32.
 warning of clang:sometimes-uninitialized	src/game/main_menu.cpp	else if (width == 1280)	Never happens: the game knows only these three widths, also for a wrong number in the registry.
 warning of clang:conditional-uninitialized	src/game/mana_leech.cpp	*result_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:sometimes-uninitialized	src/game/material_pile.cpp	default:	Never happens: there are only these seven materials, and an assert stands there.
@@ -317,9 +326,9 @@ warning of clang:shadow	src/game/campaign_file_header.cpp	*k_current_version = 3
 warning of clang:shadow	src/game/combat_window.cpp	*t_combat_random_number_generator*random*	Meant so: combat takes the numbers of its own generator and not those of the whole game.
 warning of clang:shadow	src/game/dialog_mana_vortex.cpp	t_hero? hero = *	The hero at the same place of the second army; the outer one is not read behind it.
 warning of clang:shadow	src/game/*	t_hero? hero = (?army)[[]i].get_hero();	A loop for the computer player with its own variable. The outer one gets its value in the loop below.
-warning of clang:shadow	src/game/main_menu.cpp	*map_header = *	The header of the next map, and outside that of the map that is over.
 warning of clang:shadow	src/game/metatile_map.cpp	*metatile_data = *	One element, and outside the iterator of the loop before.
 warning of clang:shadow	src/game/run_combat.cpp	*armies[[]2] = *	The game makes the array twice, as the Chinese edition does. An Evidence paragraph stands there.
+warning of clang:parentheses	src/game/ai_combat_data_cache.cpp	= enemy.get_attack_range() + *	Retail bug, with a remark at the function.
 warning of clang:parentheses	src/game/ai_value.cpp	m_value += *	Retail bug, with a remark there.
 warning of clang:tautological-constant-out-of-range-compare	src/game/adventure_ai.cpp	*get_patrol_type() == -1*	Retail bug, with a remark there.
 warning of clang:enum-compare	src/game/hero.cpp	if (skill.type == k_mastery_basic)	Retail bug, with a remark there.
@@ -331,6 +340,7 @@ warning of clang:dangling-gsl	src/game/default_artifacts.cpp	*spell_name = *	The
 warning of clang:dangling-assignment-gsl	src/game/quest_log_window.cpp	entry.text = *	The string dies, but its letters live on in the table of the texts. The source says so.
 warning of clang:tautological-undefined-compare	include/game/counted_object.h	if (this != 0)	The authors called it for null pointers, and the game has the test.
 warning of clang:constant-conversion	src/game/compressed_filter.cpp	header[[]1] = gz_magic[[]1];	The second byte of every gzip file, 0x8b, in an array of char.
+warning of clang:unreachable-code	src/game/adventure_ai.cpp	m_map.is_game_over();	The flagged block of do_turn, see docs/cleanup/levers.md.
 warning of clang:unreachable-code	src/game/sorted_clip_list.cpp	int missing = 0;	The return in front switches the test off. The source says so.
 goto	src/game/draw_adventure_tile.cpp	*next_*_column*	Nothing of the column is to be drawn. The jump leaves two blocks and still counts the light for the next column, which continue would not.
 comma operator	src/game/compressed_filter.cpp	*deflate(*	The debug build of 2002 has one call of deflate and these distances; a loop that calls it at its head and tests in its body gives other code there and in the game.
@@ -455,7 +465,7 @@ bare number:in code	src/game/hero.cpp	result += 3;	What the spell in the line ab
 bare number:in code	src/game/combat_creature.cpp	damage += (damage + 3) / 4;	A quarter more, rounded up.
 bare number:in code	src/game/combat_creature.cpp	damage += damage / 4;	A quarter more.
 bare number:in code	src/game/combat_creature.cpp	if (chance * number >= 500)	The chance is of 1000, and from one half on the computer counts with it.
-bare number:in code	src/game/attack.cpp	if (m_attacker_count * chance < 500)	The chance is of 1000.
+bare number:in code	src/game/attack.cpp	if (m_attacker_count * chance < 500)*	The chance is of 1000.
 bare number:in code	src/game/combat_creature.cpp	damage = (damage * 7 + 5) / 10;	A chance of 30 percent to block, rounded.
 bare number:in code	src/game/combat_creature.cpp	movement += 600;	What the ability in the line above gives.
 bare number:in code	src/game/combat_creature.cpp	movement += 15000;	The comment at t_cheating_state names the numbers.
@@ -474,32 +484,27 @@ bare number:in code	src/game/combat_creature.cpp	*turn_movement* 100*	At least o
 bare number:in code	src/game/combat_header_table.cpp	*m_*	The clock has two times twelve hours, and the minutes have two digits.
 bare number:in code	src/game/combat_model_window.cpp	m_repeat_count = *	The comment in the line above names the seconds.
 bare number:in code	src/game/combat_model_window.cpp	set(get_combat_actor_model(type, m_scale), 3);	How many creatures the window shows.
-bare number:in code	src/game/combat_obstacle_placer.cpp	chance = 20;	Of the 1000 of the roll in examine.
-bare number:in code	src/game/combat_obstacle_placer.cpp	data.chance = 200;	Of the 1000 of the roll in examine.
-bare number:in code	src/game/combat_obstacle_placer.cpp	cut_path(*[47]);	The width of the path, in cells.
 bare number:in code	src/game/combat_obstacle_placer.cpp	int *result = 5;	The weight of a place that has nothing beside it.
 bare number:in code	src/game/combat_obstacle_placer.cpp	int *terrain_weight = 100;	A percentage.
 bare number:in code	src/game/combat_obstacle_placer.cpp	int distance = (size.row + size.column - 2) / 3;	Two thirds of the mean side.
-bare number:in code	src/game/combat_path_finder_base.cpp	first.move_cost = 100;	The cost of a step on ordinary ground.
 bare number:in code	src/game/combat_spell*	*cost * 10*	Ten points of damage for each spell point.
 bare number:in code	src/game/combat_spell_single_target.cpp	int *new_damage = damage * 3 / 2;	Half as much again.
 bare number:in code	src/game/combat_terrain_map.cpp	if (movement > [24]00)	Only where the half or the quarter in the next line is dearer than a step of 100.
 bare number:in code	src/game/combat_terrain_map.cpp	*.cost*	The cost of a step, where 100 is that on ordinary ground.
-bare number:in code	src/game/combat_user_action.cpp	if (square >= 25)	The square of five pixels.
 bare number:in code	src/game/combat_window.cpp	*high* 255*	The greatest height that a vertex can store.
 bare number:in code	src/game/fire_ring.cpp	radius = 24;	In sixteenths of a cell.
 bare number:in code	src/game/fire_ring.cpp	*distance *	In sixteenths of a cell.
 bare number:in code	src/game/fire_ring.cpp	get_basic_target_list(battlefield, position, 0, 3, targets);	The size of the creature in the middle; here none stands there.
 bare number:in code	src/game/attack.cpp	*m_attacker_count + 9) / 10*	One of ten attackers, rounded up.
 bare number:in code	src/game/attack.cpp	k_combat_random_hypnotize) < 3	Three of the ten numbers of the roll.
-bare number:in code	src/game/attack.cpp	int *damage = m_attacker_count * 30;	What the lightning of one creature does.
+bare number:in code	src/game/attack.cpp	int *damage = m_attacker_count * 30;*	What the lightning of one creature does.
 bare number:in code	src/game/panic.cpp	if (data->cost > 600)	The cost of six steps on ordinary ground.
 bare number:in code	src/game/panic.cpp	if (difference > 20)	An angle in degrees.
 bare number:in code	src/game/play_combat_flight.cpp	*walk_distance* 80*	The spell lets a creature that walks fly at least so fast.
 bare number:in code	src/game/move_missile.cpp	m_rise -= 4;	The path of the missile is a parabola.
 bare number:in code	src/game/network_combat.cpp	*bonus* 100*	A percentage.
 bare number:in code	src/game/quicksand.cpp	m_shader->set_alpha(m_battlefield, 13);	The opacity of the shader.
-bare number:in code	src/game/spell_displacement.cpp	*direction*16*	The cursor has sixteen directions.
+bare number:in code	src/game/spell_displacement.cpp	*+ 180) / 360*	An angle in degrees, rounded to the nearest direction.
 bare number:in code	src/game/spell_sparks.cpp	int *arc = 180;	An angle in degrees.
 bare number:in code	src/game/spell_sparks.cpp	int *range = 3;*	The comment says what it is.
 bare number:in code	src/game/threat_footprint.cpp	if (is_threatened && arc < 360)	An angle in degrees.
@@ -677,7 +682,7 @@ bare number:in code	src/game/report_combat_results.cpp	limit += limit * (* - 1) 
 bare number:in code	src/game/report_combat_results.cpp	percentage += 10;	What the grail gives.
 bare number:in code	src/game/report_combat_results.cpp	*percentage* 100*	A percentage.
 bare number:in code	src/game/report_combat_results.cpp	army.expend_most_movement(310);	So much of its movement the army keeps.
-bare number:in code	src/game/resource_file_dir.cpp	unsigned long const* size = *	The length of an unpacked file stands in the last four bytes.
+bare number:in code	src/game/resource_file_dir.cpp	*data.begin() + data.size() - 4*	The length of an unpacked file stands in the last four bytes.
 bare number:in code	src/game/respawn_point.cpp	creature_experience = experience * 2 / 3;	On land the army gets two thirds.
 bare number:in code	src/game/score_computer.cpp	*period + 1 > 8)	The table above ends with the eighth period; from there on each takes five percent.
 bare number:in code	src/game/score_computer.cpp	*percent* 30*	A percentage.
@@ -706,9 +711,6 @@ bare number:in code	src/game/town.cpp	restored = 100;	A percentage.
 bare number:in code	src/game/town.cpp	maximum = *	A percentage.
 bare number:in code	src/game/town.cpp	while (i < 4 && possible_skills.any())	The four places of a school.
 bare number:in code	src/game/town.cpp	int *best_distance = 1000;	More than any distance on a map.
-bare number:in code	src/game/transition_calculator.cpp	*/ 16*	Half of the height of a tile, rounded up.
-bare number:in code	src/game/transition_calculator.cpp	*/ 32;	Half of the width of a tile, rounded away from the middle.
-bare number:in code	src/game/transition_calculator.cpp	if (mask_set >= 2 * k_mask_sets_per_group *	The third group.
 bare number:in code	src/game/transition_coordinates.cpp	*di*	A code is a number of four decimal digits, and a 4 in it stands for one of the last codes.
 bare number:in code	src/game/transition_mask.cpp	if (count < 0 || count > 1000)	A file with more is taken for a broken one.
 bare number:in code	src/game/turn_duration_timer.cpp	*seconds* / 1000;	From milliseconds to seconds.
@@ -734,6 +736,12 @@ bare number:in code	src/game/adventure_map.cpp	if (creature_counts* 4 < group_co
 address in a comment	include/game/va.h	*A(0x*	An example of a claim.
 bare number:in code	src/game/combat_random_number_generator.cpp	*(1.0 / 0x7fff);	The greatest number that the generator makes.
 bare number	src/game/memory_manager.cpp	char g_unused_buffer[[]4104];	So many bytes of .bss lie there; the comment says that nothing names them.
+bare number	src/game/battlefield.cpp	int other_angle = other.get_current_direction() * 45;	The debug build has no call of get_angle(direction) here, only the product.
 placeholder	include/game/hero.h	*k_gender_unknown*	The name in an assert of 2002: a hero of the map has no gender until the map is ready.
 declared in a source	src/game/spellbook_window.cpp	k_script_font	The debug map has the name in mage_guild_window. Declared in the header of that window it asks for the cache of the font before the handlers, and in the program the handlers come first.
 warning of clang:shadow	src/game/abstract_tile.cpp	*k_pi = *	The program has both copies, and the function reads its own.
+call 2002 lacks	src/game/battlefield_window.cpp	t_counted_ptr<t_battlefield>::operator t_battlefield*	The statement is newer than the debug build, which has no t_combat_area_shader.
+call 2002 lacks	src/game/player.cpp	t_counted_ptr<t_sanctuary>::operator->*	The loop that sorts the sanctuaries is newer than the debug build, where the function only calls push_front.
+call 2002 lacks	src/game/script_give_skill.cpp	list<t_skill>::*() const*	The loop over the skills that the hero got is newer than the debug build, which has no context of an execution.
+call 2002 lacks	src/game/dialog_campaign_selection.cpp	t_counted_ptr<t_multi_scenario_campaign_file_header>::operator[*]*	The call of check_carryin_data is newer than the debug build.
+call 2002 lacks	src/game/battlefield.cpp	t_counted_ptr<t_combat_context>::operator->*	The statement is newer than the debug build, whose spellbook window takes no adventure frame. With a local for the context the release code differs.

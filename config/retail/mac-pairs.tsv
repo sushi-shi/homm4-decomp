@@ -1948,7 +1948,7 @@ mac	rva	name	how
 0x179cb0	0x177d00	?get_gate_position@t_battlefield@@QBE?AUt_map_point_2d@@XZ	calls
 0x179ce0	0x177cd0	?has_gate@t_battlefield@@QBE_NXZ	calls
 0x179d30	0x177c30	?check_gate_close@t_battlefield@@QAEXXZ	calls
-0x179ed0	0x177b00	?mark_gate@t_battlefield@@QAEX_N@Z	calls
+0x179ed0	0x177ba0	?open_gate@t_battlefield@@QAEXVt_handler@@@Z	read
 0x17a020	0x225750	?refresh@t_combat_terrain_map@@QAEXABUt_map_rect_2d@@PBVt_combat_creature@@@Z	calls
 0x17a100	0x177ad0	?gate_is_open@t_battlefield@@QBE_NXZ	calls
 0x17a140	0x177a00	?gate_is_blocked@t_battlefield@@QBE_NXZ	unit
@@ -2766,7 +2766,8 @@ mac	rva	name	how
 0x20a940	0x1f4ba0	?show_resurrection@t_combat_creature@@QAEXABVt_combat_action_message@@@Z	calls
 0x20ac60	0x1f4a60	?set_binding@t_combat_creature@@QAEXAAV1@ABVt_combat_action_message@@@Z	unit
 0x20ae90	0x1f49a0	?clear_bindings@t_combat_creature@@QAEXXZ	calls
-0x20b230	0x1f4660	?append_handler@t_combat_creature@@QAEXV?$t_handler_1@AAVt_combat_creature@@@@@Z	unit
+0x20af20	0x1f4660	?append_handler@t_combat_creature@@QAEXV?$t_handler_1@AAVt_combat_creature@@@@@Z	read
+0x20b230	0x1f4810	??0t_sequence_actions@?%C:\Work\game\combat_creature.cpp1435810930@@QAE@V?$t_handler_1@AAVt_combat_creature@@@@0@Z	read
 0x20b3c0	0x1f4630	??Rt_sequence_actions@?%C:\Work\game\combat_creature.cpp1435810930@@UAEXAAVt_combat_creature@@@Z	table
 0x20b430	0x1f45b0	?get_animation_action@t_combat_creature@@QBE?AW4t_combat_actor_action_id@@XZ	unit
 0x20b4f0	0x1f4540	?get_edge_subcell_distance@t_combat_creature@@QBEHABUt_map_point_2d@@@Z	calls
@@ -3929,7 +3930,7 @@ mac	rva	name	how
 0x2cc330	-	??Econst_iterator@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@QAE?AV012@H@Z	calls
 0x2cc850	-	??Econst_iterator@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@QAEAAV012@XZ	calls
 0x2ce150	0x290ca0	?key_down@t_dialog_caravan_creation@@MAE_NUt_key_event@@@Z	table
-0x2ce3a0	0x28eb00	?set_selection@t_dialog_caravan_creation@@AAEXH@Z	unit
+0x2ce3a0	0x28f1f0	?update_text_and_creators@t_dialog_caravan_creation@@AAEXXZ	read
 0x2cf6e0	0x290b70	?get_right_click_text@t_window@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	calls
 0x2cf710	0x290a40	?get_help_balloon_text@t_window@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	calls
 0x2cf740	0x28e7d0	?set_location_type@t_dialog_caravan_creation@@AAEXW4t_location_type@1@@Z	unit

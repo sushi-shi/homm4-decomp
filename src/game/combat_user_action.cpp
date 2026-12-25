@@ -1,5 +1,3 @@
-// What a click on the battlefield does: each action knows how it is carried out
-// and which cursor shows it.
 #include "precompiled.h"
 #include "combat_user_action.h"
 
@@ -16,6 +14,8 @@
 #include "mouse_window.h"
 #include "replace_keywords.h"
 #include "va.h"
+
+int const k_same_place_distance = 5; // in pixels
 
 namespace
 {
@@ -332,56 +332,9 @@ t_counted_ptr<t_combat_user_action> compare_user_actions(t_combat_user_action* o
 	distance = old_action->get_screen_point() - new_action->get_screen_point();
 	int square = distance.x * distance.x + distance.y * distance.y;
 
-	if (square >= 25)
+	if (square >= k_same_place_distance * k_same_place_distance)
 		return new_action;
 	return old_action;
-}
-
-static t_counted_ptr<t_combat_user_action> create_melee_action(t_battlefield& battlefield, t_screen_point const& point,
-                                                               t_combat_creature* target);
-static t_counted_ptr<t_combat_user_action> create_move_action(t_battlefield& battlefield, t_screen_point const& point);
-static t_counted_ptr<t_combat_user_action> create_ranged_action(t_battlefield& battlefield, t_screen_point const& point,
-                                                                t_combat_creature* target);
-static t_counted_ptr<t_combat_user_action> create_spell_action(t_battlefield& battlefield, t_screen_point const& point);
-
-VA(0x00626fb0, 0x39c)
-t_counted_ptr<t_combat_user_action> get_combat_user_action(t_battlefield& battlefield, t_screen_point const& point,
-                                                           t_combat_creature* target)
-{
-	t_combat_cursor_mode                mode = battlefield.get_preferred_action();
-	t_counted_ptr<t_combat_user_action> result;
-
-	switch (mode)
-	{
-	case k_combat_cursor_mode_strike_and_return:
-	case k_combat_cursor_mode_melee:
-		result = create_melee_action(battlefield, point, target);
-		break;
-	case k_combat_cursor_mode_move:
-		result = create_move_action(battlefield, point);
-		break;
-	case k_combat_cursor_mode_ranged:
-		result = create_ranged_action(battlefield, point, target);
-		break;
-	case k_combat_cursor_mode_spell:
-		result = create_spell_action(battlefield, point);
-		break;
-	}
-	if (result != 0)
-		return result;
-	result = create_ranged_action(battlefield, point, target);
-	if (result != 0)
-		return result;
-	result = create_melee_action(battlefield, point, target);
-	if (result != 0)
-		return result;
-	result = create_spell_action(battlefield, point);
-	if (result != 0)
-		return result;
-	result = create_move_action(battlefield, point);
-	if (result != 0)
-		return result;
-	return new t_combat_user_action_none(battlefield, point, target);
 }
 
 VA(0x00627350, 0x270)
@@ -482,3 +435,44 @@ static t_counted_ptr<t_combat_user_action> create_spell_action(t_battlefield& ba
 		return 0;
 	return new t_combat_user_action_spell(point);
 }
+
+VA(0x00626fb0, 0x39c)
+t_counted_ptr<t_combat_user_action> get_combat_user_action(t_battlefield& battlefield, t_screen_point const& point,
+                                                           t_combat_creature* target)
+{
+	t_combat_cursor_mode                mode = battlefield.get_preferred_action();
+	t_counted_ptr<t_combat_user_action> result;
+
+	switch (mode)
+	{
+	case k_combat_cursor_mode_strike_and_return:
+	case k_combat_cursor_mode_melee:
+		result = create_melee_action(battlefield, point, target);
+		break;
+	case k_combat_cursor_mode_move:
+		result = create_move_action(battlefield, point);
+		break;
+	case k_combat_cursor_mode_ranged:
+		result = create_ranged_action(battlefield, point, target);
+		break;
+	case k_combat_cursor_mode_spell:
+		result = create_spell_action(battlefield, point);
+		break;
+	}
+	if (result != 0)
+		return result;
+	result = create_ranged_action(battlefield, point, target);
+	if (result != 0)
+		return result;
+	result = create_melee_action(battlefield, point, target);
+	if (result != 0)
+		return result;
+	result = create_spell_action(battlefield, point);
+	if (result != 0)
+		return result;
+	result = create_move_action(battlefield, point);
+	if (result != 0)
+		return result;
+	return new t_combat_user_action_none(battlefield, point, target);
+}
+

@@ -1,14 +1,19 @@
 // Draws the small picture of the adventure map: each point has the color of the terrain or of the
 // owner of the object there.
 //
-// The map stands on a corner, as in the big view, but the picture is filled up to its edges:
+// The map stands on a corner, as in the big view. Its four corners have no tiles, and the picture
+// shows what lies between them:
 //
-//      +---------+
-//      |   /\    |  rows go down to the left,
-//      |  /  \   |  columns down to the right
-//      |  \  /   |
-//      |   \/    |
-//      +---------+
+//          /\
+//         /  \       rows go down to the left,
+//        +----+      columns down to the right
+//       /|    |\
+//      / |    | \
+//      \ |    | /
+//       \|    |/
+//        +----+
+//         \  /
+//          \/
 //
 #include "precompiled.h"
 
@@ -63,7 +68,7 @@ namespace mini_map_renderer_details
 	private:
 		t_abstract_adventure_map const&           m_map;
 		t_vector_set<t_mini_map_renderer*>        m_renderers;
-		t_counted_ptr<t_obstacle_brush_layer_map> m_obstacle_brush_layer_map;
+		t_counted_ptr<t_obstacle_brush_layer_map> m_obstacle_brush_layer_map; // the game makes none, it stays 0
 	}; // SIZE(t_internal_map_data, 0x20)
 
 	void t_internal_map_data::add_renderer(t_mini_map_renderer*                       renderer,
@@ -86,7 +91,8 @@ using namespace mini_map_renderer_details;
 
 namespace
 {
-	// The team that sees nothing at all.
+	// No team has this number, and nothing is drawn for it. The frame of the game sets it while the
+	// screen belongs to no player.
 	int const k_team_view_nothing = 6;
 
 	class t_map_data_map : public t_counted_object,
@@ -325,7 +331,7 @@ namespace
 	}
 
 	// An object of a player hides the ground. Under decorative objects, such as trees and
-	// mountains, the ground is darker.
+	// mountains, the ground is a quarter darker.
 	VA(0x0079f870, 0x1a1)
 	unsigned short get_terrain_color(t_abstract_adventure_map const& adventure_map, t_map_point_2d const& point,
 	                                 t_abstract_adventure_tile const& tile, int team)
@@ -431,6 +437,7 @@ namespace
 	                         t_obstacle_brush_layer_map const* layer_map, std::vector<unsigned short> const& tile_colors,
 	                         int team, t_level_map_point_2d const& point, bool is_odd_column, bool is_odd_row)
 	{
+		// Dead in retail (never reached): only the campaign editor shows an obstacle brush.
 		if (layer_map != 0)
 		{
 			int color = layer_map->get_layers().get(point);
@@ -610,6 +617,15 @@ void t_mini_map_renderer::t_impl::on_visibility_changed(int team, int level, t_v
 // Draws the tiles inside of the rectangle, and over them the frame of the part that
 // the adventure window shows.
 //
+// The point (x, y) of a picture of width and height shows the tile
+//
+//     row    = map_size * (y / height - x / width + 1) / 2
+//     column = map_size * (y / height + x / width) / 2
+//
+// With 76 tiles on a side the upper left point shows row 38 and column 0, the middle one row 38 and
+// column 38. line_start and start are these two numbers multiplied by 2 * width * height: so the
+// next point takes one addition, and nothing is lost before the division.
+//
 // Evidence: the local pointer to the tile color map. The number of variables in front decides the
 // order of a product in view_to_mini, which is copied here; with the pointer it is the game's with
 // both compilers. The debug build had no tile colors yet.
@@ -684,7 +700,10 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 		fill(*m_back_buffer, rect, 0);
 }
 
-// The area of all tiles below the object, rounded up to whole points.
+// The area of all tiles below the object, rounded up to whole points. A corner of a tile lies at
+//
+//     x = width * (column - row + map_size / 2) / map_size
+//     y = height * (row + column - map_size / 2) / map_size
 VA(0x007a0800, 0xe4)
 t_screen_rect t_mini_map_renderer::t_impl::get_object_extent(int object_id) const
 {
@@ -697,9 +716,10 @@ t_screen_rect t_mini_map_renderer::t_impl::get_object_extent(int object_id) cons
 	t_map_point_2d               bottom = point + size;
 
 	return t_screen_rect(((left.column - left.row) * 2 + map_size) * m_view_size.x / (map_size * 2),
-	                     ((point.row + point.column) * 2 - map_size) * m_view_size.y / (map_size * 2),
+	                     ((point.row + point.column) * 2 * m_view_size.y - map_size * m_view_size.y) / (map_size * 2),
 	                     (((right.column - right.row) * 2 + map_size) * m_view_size.x + map_size * 2 - 1) / (map_size * 2),
-	                     (((bottom.row + bottom.column) * 2 - map_size) * m_view_size.y + map_size * 2 - 1) / (map_size * 2));
+	                     ((bottom.row + bottom.column) * 2 * m_view_size.y - map_size * m_view_size.y + map_size * 2 - 1)
+	                         / (map_size * 2));
 }
 
 void t_mini_map_renderer::t_impl::invalidate_object(int object_id)
@@ -1120,9 +1140,10 @@ t_screen_rect t_mini_map_renderer::get_tile_rect(t_map_point_2d const& point) co
 	int     map_size = impl.m_map.get_size();
 
 	return t_screen_rect(((point.column - (point.row + 1)) * 2 + map_size) * impl.m_view_size.x / (map_size * 2),
-	                     ((point.row + point.column) * 2 - map_size) * impl.m_view_size.y / (map_size * 2),
+	                     ((point.row + point.column) * 2 * impl.m_view_size.y - map_size * impl.m_view_size.y) / (map_size * 2),
 	                     ((((point.column + 1) - point.row) * 2 + map_size) * impl.m_view_size.x + map_size * 2 - 1) / (map_size * 2),
-	                     ((((point.row + 1) + (point.column + 1)) * 2 - map_size) * impl.m_view_size.y + map_size * 2 - 1)
+	                     (((point.row + 1) + (point.column + 1)) * 2 * impl.m_view_size.y - map_size * impl.m_view_size.y
+	                      + map_size * 2 - 1)
 	                         / (map_size * 2));
 }
 

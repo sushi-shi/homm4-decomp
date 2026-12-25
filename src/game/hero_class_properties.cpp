@@ -159,9 +159,6 @@ namespace
 	char const* const k_magic_keyword[2] = { "might", "magic" };
 }
 
-static t_enum_map<t_hero_class> const& get_map();
-static void                            set_data();
-
 namespace
 {
 	// Dead in retail (never used):
@@ -204,12 +201,6 @@ t_hero_class_keyword_list::t_hero_class_keyword_list()
 	}
 }
 
-VA(0x00736f00, 0x102)
-t_hero_class get_hero_class(std::string const& keyword)
-{
-	return get_map()[keyword];
-}
-
 static t_hero_class_keyword_list const& get_keyword_list()
 {
 	DATA(0x00abca40)
@@ -226,6 +217,12 @@ static t_enum_map<t_hero_class> const& get_map()
 		get_keyword_list().begin(), get_keyword_list().end(), k_hero_class_count, k_hero_class_none);
 
 	return s_map;
+}
+
+VA(0x00736f00, 0x102)
+t_hero_class get_hero_class(std::string const& keyword)
+{
+	return get_map()[keyword];
 }
 
 VA(0x007370e0, 0x2fd)
@@ -262,13 +259,30 @@ t_skill_weight_table::t_skill_weight_table()
 	}
 }
 
+VA(0x007374d0, 0x23c)
+static void set_data()
+{
+	DATA(0x00abd598)
+	static bool s_data_set = false;
+
+	if (s_data_set)
+		return;
+	s_data_set = true;
+	for (unsigned int i = 0; i < ELEMENTS_OF(k_class_data); i++)
+	{
+		t_class_data const& data = k_class_data[i];
+
+		k_class_properties[data.hero_class] = data;
+	}
+}
+
 VA(0x007373e0, 0xf0)
 void get_hero_hiring_cost(t_town_type alignment, int* const costs)
 {
 	t_hero_class i;
 
 	set_data();
-	if (alignment == t_town_type(-1))
+	if (alignment == k_town_none)
 	{
 		for (i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
 			costs[i] = 2000;
@@ -305,23 +319,6 @@ void get_hero_hiring_cost(t_town_type alignment, int* const costs)
 			costs[i] = 0;
 			break;
 		}
-	}
-}
-
-VA(0x007374d0, 0x23c)
-static void set_data()
-{
-	DATA(0x00abd598)
-	static bool s_data_set = false;
-
-	if (s_data_set)
-		return;
-	s_data_set = true;
-	for (unsigned int i = 0; i < ELEMENTS_OF(k_class_data); i++)
-	{
-		t_class_data const& data = k_class_data[i];
-
-		k_class_properties[data.hero_class] = data;
 	}
 }
 

@@ -37,14 +37,14 @@ private:
 	t_combat_result m_result;
 }; // SIZE(t_combat_context_script, 0xd0)
 
-// Dead in retail (never called).
+// Dead in retail (never called): t_script_combat::do_action should ask it.
 t_combat_result t_combat_context_script::get_result() const
 {
 	return m_result;
 }
 
 t_script_combat::t_script_combat()
-	: m_target(k_script_army_target_army), m_opponents(new t_creature_array)
+	: m_target(k_script_army_target_this), m_opponents(new t_creature_array)
 {
 }
 
@@ -172,7 +172,14 @@ void t_combat_context_script::on_combat_end(t_combat_result result)
 	m_result = result;
 }
 
-// The result of the combat is not asked: the answer is always false.
+// Retail bug: the result of the combat is not asked, and the answer is always false. So the second
+// action follows, which the campaign editor calls "If Defeated", whoever wins, and the first one,
+// "If Victorious", never does. Pandora's box in the third map of the Chaos campaign has 100,000
+// gold for the victory over its 24 efreet, and nobody gets them.
+//
+// Evidence: both returns are `xor al, al`; so are those of 1.0 (0x0079f820) and 2.2 (0x00819bd0).
+// Some map makers knew: in the fourth map of the Nature campaign, "Minutes after our victory"
+// stands in the second action and the loss of the game in the first.
 VA(0x00824330, 0x23c)
 bool t_script_combat::do_action(t_adventure_map* map, t_creature_array* army, t_player* player,
                                 t_adv_map_point const& point) const

@@ -15,10 +15,11 @@
 
 namespace
 {
-t_combat_spell_registration<t_fire_ring> const k_registration(k_spell_fire_ring);
+	t_combat_spell_registration<t_fire_ring> const k_registration(k_spell_fire_ring);
 }
 
-t_fire_ring::t_fire_ring(t_battlefield& battlefield, t_spell spell) : t_combat_spell(battlefield, spell)
+t_fire_ring::t_fire_ring(t_battlefield& battlefield, t_spell spell)
+	: t_combat_spell(battlefield, spell)
 {
 }
 
@@ -121,6 +122,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 	if (m_creature == 0)
 	{
 		center = get_cell_center(m_cell);
+		// Half of three cells.
 		radius = 24;
 	}
 	else
@@ -244,6 +246,8 @@ t_mouse_window* t_fire_ring::mouse_move(t_screen_point const& point, std::string
 	return m_battlefield.get_spell_cursor();
 }
 
+// Everybody that the spell can affect up to three cells from the edge of the middle, which is
+// `size` cells wide. Positions and distances are in parts of a cell, 16 for each.
 VA(0x00715c50, 0x1d3)
 t_combat_creature_list t_fire_ring::get_targets(t_map_point_2d const& position, t_combat_creature* center, int size) const
 {
@@ -287,6 +291,7 @@ t_combat_creature_list t_fire_ring::get_targets(t_map_point_2d const& cell) cons
 	return get_targets(position, 0, 3);
 }
 
+// The same without the question whether the spell can affect them.
 VA(0x00715f00, 0x150)
 void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_map_point_2d const& position,
                                         t_combat_creature const* center, int size, t_combat_creature_list& targets)

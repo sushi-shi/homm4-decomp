@@ -338,7 +338,7 @@ double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 	int                power = caster->get_spell_power(m_spell, -1);
 	t_battlefield&     battlefield = m_battlefield;
 
-	if (target.get_const_hero() != 0)
+	if (target.get_hero() != 0)
 		return 0.0;
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;

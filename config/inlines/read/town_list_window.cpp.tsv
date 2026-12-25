@@ -12,10 +12,10 @@ t_town_list_window::removed(int)	f7c4948a5cd0	equal to 2002
 t_town_list_window::scroll_list(t_scrollbar *, int)	723e75d4bdd1	equal to 2002
 t_town_list_window::select(t_button *, int)	6f490bc7571b	equal to 2002
 t_town_list_window::select_town(t_town *)	2e38dec79c5c	equal to 2002
-t_town_list_window::set_highlight(int)	dfbdd6b4c18e	open: 4 bytes in front of the loop; the calls are equal
+t_town_list_window::set_highlight(int)	36d1d0b691c7	equal: no local for the index, the parameter is reused; before: open: 4 bytes in front of the loop; the calls are equal
 t_town_list_window::set_map(const t_adventure_map &)	9bdcad549648	equal to 2002
 t_town_list_window::set_scrollbar()	7143ecf3eab8	equal to 2002
 t_town_list_window::set_town_list(t_town_list *, int)	2120b5484266	equal to 2002
 t_town_list_window::t_town_list_window(const t_screen_rect &, t_window *, bool)	65cfcdf42acf	equal to 2002
-t_town_list_window::update()	284b52c3fbdf	2002 has 27 bytes more in front of the position, without a call (a test of m_map would be 20 of them), which Complete does not have; else equal
+t_town_list_window::update()	284b52c3fbdf	left, not known: 27 bytes more in front of the position (a test of a pointer that returns, 20, and an int set to a constant, 7, would fit; the game has neither) and 3 more behind it
 t_town_list_window::~t_town_list_window()	01e2c422c461	equal to 2002

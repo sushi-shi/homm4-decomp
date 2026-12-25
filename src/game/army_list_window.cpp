@@ -141,6 +141,8 @@ void t_army_list_window::inserted(int index)
 VA(0x00541420, 0xb1)
 bool t_army_list_window::key_down(t_key_event event)
 {
+	int selected = m_selected; // Dead in retail (never read)
+
 	if (event.check_key_event(k_key_page_up))
 	{
 		move_selection(-1, false);

@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 set_button_state(t_button_info *, const t_town *, const t_button_map *, int)	38bcb0e68a0f	2002: the map in a local and two continue, put in
-t_buy_building_window::building_click(t_button *, int)	010b81330550	can_act and the frame are of Complete
+t_buy_building_window::building_click(t_button *, int)	dc299829e570	compiled without can_act, the message and the frame as last argument, which are Complete's: equal; before: can_act and the frame are of Complete
 t_buy_building_window::close_click(t_button *)	71c67183a901	equal to 2002
 t_buy_building_window::close_dialog()	770ee9063c4f	not in 2002 with this signature; read, no helper is written out
-t_buy_building_window::create_buttons(t_window *)	caacd0b7a3d8	the state k_state_not_owner is of Complete; the counts are zeroed in the loop over the rows, put in (98.78); open: the game keeps the right side of the frame in edi in the second loop over the rows
-t_buy_building_window::describe_building(t_button *, int)	7a6da583b466	2002 has one call less of open or run_modal
-t_buy_building_window::disabled_building_click(t_button *, int)	fe455125a510	2002 has one call less of open or run_modal
-t_buy_building_window::t_buy_building_window(t_town *, t_window *, t_adventure_frame *)	15516f27ce13	the constructor of 2002 takes no frame and is no listener of it; the rest is the place in the frame
+t_buy_building_window::create_buttons(t_window *)	516321a9cd7b	the state k_state_not_owner and its help are in the debug build, but no bar is set for it: compiled without that line all 130 calls agree. Left are three single places of 3 bytes (behind the second bar less, in front of t_button more, in front of the text window less): locals near or far, not tried further; before: the state k_state_not_owner is of Complete; the counts are zeroed in the loop over the rows, put in (98.78); open: the game keeps the right side of the frame in edi in the second loop over the rows
+t_buy_building_window::describe_building(t_button *, int)	cb1c4cf2b11c	compiled without set_default_result, which is Complete's: equal; before: 2002 has one call less of open or run_modal
+t_buy_building_window::disabled_building_click(t_button *, int)	8124785863eb	compiled without set_default_result, which is Complete's: equal; before: 2002 has one call less of open or run_modal
+t_buy_building_window::t_buy_building_window(t_town *, t_window *, t_adventure_frame *)	e716b8af75c0	compiled without the listener and its parameter, which are Complete's: all calls equal, one local lies elsewhere; before: the constructor of 2002 takes no frame and is no listener of it; the rest is the place in the frame

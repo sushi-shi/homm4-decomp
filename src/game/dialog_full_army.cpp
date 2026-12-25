@@ -161,10 +161,10 @@ void t_dialog_full_army::create_full_army_window()
 	position.y += 72;
 	m_army_window = new t_creature_array_window(position, m_army, t_creature_array_window::k_layout_lower, 0, this,
 	                                            m_frame, true, true);
-	m_army_window->set_unknown_cd(false);
+	m_army_window->set_split_can_be_interrupted(false);
 	m_creature_window = new t_creature_array_window(rect.top_left(), m_creatures,
 	                                                t_creature_array_window::k_layout_upper, 0, this, m_frame, true, true);
-	m_creature_window->set_unknown_cd(false);
+	m_creature_window->set_split_can_be_interrupted(false);
 	m_army_window->link_selection(m_creature_window);
 	m_creature_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_full_army::check_drag_drop));
 	m_army_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_full_army::check_drag_drop));

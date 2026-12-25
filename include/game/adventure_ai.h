@@ -61,7 +61,7 @@ public:
 	float                           get_ai_value(t_creature_stack const* stack);
 	float                           get_ai_value(t_town const* town);
 	int                             get_alignment_modifier(t_creature_array const* army, t_town_type alignment);
-	t_int_array<6> const&           get_alignment_modifiers(t_creature_array const* army);
+	t_int_array<k_town_type_count> const& get_alignment_modifiers(t_creature_array const* army);
 	// The places that the army can attack in its next turn.
 	std::list<t_adv_map_point> const& get_danger_points(t_adventure_map* map, t_creature_array* army);
 	// The places near the object.
@@ -80,8 +80,8 @@ public:
 private:
 	struct t_distance_point
 	{
-		int unknown_0;
-		int unknown_4;
+		int unknown_0; // Dead in retail (never used)
+		int unknown_4; // Dead in retail (never used)
 	};
 
 	// Nothing puts one into the map any more.
@@ -92,13 +92,13 @@ private:
 	{
 		std::vector<t_distance_point> points;
 		t_adv_map_point               position;
-		int                           unknown_20;
+		int                           unknown_20; // Dead in retail (never used)
 	};
 
 	typedef std::pair<t_creature_array const*, t_creature_array const*>                     t_creature_array_pair;
 	typedef std::map<t_creature_array_pair, float, t_compare_creature_array_pair>           t_pair_value_map;
 
-	std::map<t_creature_array const*, t_int_array<6> >               m_alignment_modifiers;
+	std::map<t_creature_array const*, t_int_array<k_town_type_count> > m_alignment_modifiers;
 	std::map<t_creature_array const*, float>                         m_army_values;
 	t_pair_value_map                                                 m_combat_values;
 	t_pair_value_map                                                 m_combat_losses;

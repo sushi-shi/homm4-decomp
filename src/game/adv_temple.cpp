@@ -79,7 +79,7 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	bool              is_refused = true;
 	t_creature_array& creatures = army->get_creatures();
 	std::string       text;
-	t_basic_dialog*   dialog = new t_basic_dialog(0);
+	t_basic_dialog*   dialog = new t_basic_dialog(0); // Retail bug: for an army of the computer it is never deleted
 	int               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)

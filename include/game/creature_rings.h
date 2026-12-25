@@ -4,7 +4,11 @@
 
 #include "bitmap_group_cache.h"
 
-// Which of the nine pictures of a ring stands around a place: three rows of three, from the top left.
+// The nine pictures of a ring.
+int const k_ring_rows = 3;
+int const k_ring_columns = 3;
+
+// Which of them stands around a place, from the top left.
 struct t_ring_place
 {
 	int row;

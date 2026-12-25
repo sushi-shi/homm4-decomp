@@ -268,7 +268,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			else
 			{
 				text = format_hero_list(*m_armies[m_is_defender], k_text_one_hero_retreats, k_text_player_retreats);
-				town_name = escape_data.town_names[m_is_defender];
+				town_name = escape_data.town_names[k_town_for_retreat + m_is_defender];
 				text = replace_keywords(text, "%town_name", town_name);
 				cinematic = k_cinematic_retreat;
 			}
@@ -284,7 +284,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			else
 			{
 				text = format_hero_list(*m_armies[m_is_defender], k_text_player_heroes_gate, k_text_player_heroes_gate);
-				town_name = escape_data.town_names[4 + m_is_defender];
+				town_name = escape_data.town_names[k_town_for_gate + m_is_defender];
 				text = replace_keywords(text, "%town_name", town_name);
 				cinematic = k_cinematic_town_portal;
 			}
@@ -299,7 +299,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			}
 			else
 			{
-				town_name = escape_data.town_names[2 + m_is_defender];
+				town_name = escape_data.town_names[k_town_for_surrender + m_is_defender];
 				text = replace_keywords(k_text_player_surrenders, "%town_name", town_name);
 				cinematic = k_cinematic_surrender;
 			}

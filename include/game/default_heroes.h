@@ -4,6 +4,8 @@
 #ifndef DEFAULT_HEROES_H
 #define DEFAULT_HEROES_H
 
+#include <assert.h>
+
 #include <streambuf>
 #include <string>
 #include <vector>
@@ -33,12 +35,13 @@ public:
 	std::vector<t_default_hero> get_unused(t_hero_class hero_class, bool is_male) const;
 	bool                        is_portrait_used(int portrait_id) const
 	{
-		return m_portrait_use_counts[portrait_id] > 0;
+		assert(portrait_id >= 0 && portrait_id < m_portrait_count.size());
+		return m_portrait_count[portrait_id] > 0;
 	}
 	void discard(int biography_id, int portrait_id) // the hero is free again
 	{
-		m_portrait_use_counts[portrait_id]--;
-		m_biography_use_counts[biography_id]--;
+		m_portrait_count[portrait_id]--;
+		m_biography_count[biography_id]--;
 	}
 	bool read(std::streambuf& stream);
 	void set_allowed_portrait_list(t_bool_array const& allowed)
@@ -47,14 +50,14 @@ public:
 	}
 	void use(int biography_id, int portrait_id)
 	{
-		m_portrait_use_counts[portrait_id]++;
-		m_biography_use_counts[biography_id]++;
+		m_portrait_count[portrait_id]++;
+		m_biography_count[biography_id]++;
 	}
 	bool write(std::streambuf& stream) const;
 
 private:
-	std::vector<int> m_portrait_use_counts;
-	std::vector<int> m_biography_use_counts;
+	std::vector<int> m_portrait_count;
+	std::vector<int> m_biography_count;
 	t_bool_array     m_allowed_portraits;
 };
 

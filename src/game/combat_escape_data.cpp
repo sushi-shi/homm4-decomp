@@ -82,24 +82,24 @@ void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* co
 			if (retreat_status[i] == k_escape_status_count)
 			{
 				retreat_status[i] = k_escape_possible;
-				town_names[i] = nearest_town->get_name();
-				town_ids[i] = nearest_town->get_global_id();
-				positions[i] = destination;
+				town_names[i + k_town_for_retreat] = nearest_town->get_name();
+				town_ids[i + k_town_for_retreat] = nearest_town->get_global_id();
+				positions[i + k_town_for_retreat] = destination;
 			}
 			if (surrender_status[i] == k_escape_status_count)
 			{
 				surrender_status[i] = k_escape_possible;
-				town_names[i + 2] = nearest_town->get_name();
-				town_ids[i + 2] = nearest_town->get_global_id();
-				positions[i + 2] = destination;
+				town_names[i + k_town_for_surrender] = nearest_town->get_name();
+				town_ids[i + k_town_for_surrender] = nearest_town->get_global_id();
+				positions[i + k_town_for_surrender] = destination;
 				gold[i] = player->get_funds()[k_gold];
 			}
 			if (town_gate_status[i] == k_town_gate_status_count)
 			{
 				town_gate_status[i] = k_town_gate_possible;
-				town_names[i + 4] = nearest_town->get_name();
-				town_ids[i + 4] = nearest_town->get_global_id();
-				positions[i + 4] = destination;
+				town_names[i + k_town_for_gate] = nearest_town->get_name();
+				town_ids[i + k_town_for_gate] = nearest_town->get_global_id();
+				positions[i + k_town_for_gate] = destination;
 			}
 		}
 		else if (enemy_near)
@@ -159,34 +159,34 @@ bool t_combat_escape_data::read(std::streambuf& stream)
 			return false;
 		if (retreat_status[i] == k_escape_possible)
 		{
-			if (!read_string16(stream, town_names[i]))
+			if (!read_string16(stream, town_names[i + k_town_for_retreat]))
 				return false;
-			positions[i].row = get<int>(stream);
-			positions[i].column = get<int>(stream);
-			positions[i].level = get<unsigned char>(stream);
-			positions[i].on_bridge = get<bool>(stream);
-			town_ids[i] = read_adventure_global_id(stream);
+			positions[i + k_town_for_retreat].row = get<int>(stream);
+			positions[i + k_town_for_retreat].column = get<int>(stream);
+			positions[i + k_town_for_retreat].level = get<unsigned char>(stream);
+			positions[i + k_town_for_retreat].on_bridge = get<bool>(stream);
+			town_ids[i + k_town_for_retreat] = read_adventure_global_id(stream);
 		}
 		if (surrender_status[i] == k_escape_possible)
 		{
-			if (!read_string16(stream, town_names[i + 2]))
+			if (!read_string16(stream, town_names[i + k_town_for_surrender]))
 				return false;
-			positions[i + 2].row = get<int>(stream);
-			positions[i + 2].column = get<int>(stream);
-			positions[i + 2].level = get<unsigned char>(stream);
-			positions[i + 2].on_bridge = get<bool>(stream);
-			town_ids[i + 2] = read_adventure_global_id(stream);
+			positions[i + k_town_for_surrender].row = get<int>(stream);
+			positions[i + k_town_for_surrender].column = get<int>(stream);
+			positions[i + k_town_for_surrender].level = get<unsigned char>(stream);
+			positions[i + k_town_for_surrender].on_bridge = get<bool>(stream);
+			town_ids[i + k_town_for_surrender] = read_adventure_global_id(stream);
 			gold[i] = get<int>(stream);
 		}
 		if (town_gate_status[i] == k_town_gate_possible)
 		{
-			if (!read_string16(stream, town_names[i + 4]))
+			if (!read_string16(stream, town_names[i + k_town_for_gate]))
 				return false;
-			positions[i + 4].row = get<int>(stream);
-			positions[i + 4].column = get<int>(stream);
-			positions[i + 4].level = get<unsigned char>(stream);
-			positions[i + 4].on_bridge = get<bool>(stream);
-			town_ids[i + 4] = read_adventure_global_id(stream);
+			positions[i + k_town_for_gate].row = get<int>(stream);
+			positions[i + k_town_for_gate].column = get<int>(stream);
+			positions[i + k_town_for_gate].level = get<unsigned char>(stream);
+			positions[i + k_town_for_gate].on_bridge = get<bool>(stream);
+			town_ids[i + k_town_for_gate] = read_adventure_global_id(stream);
 		}
 	}
 	if (retreat_status[1] == k_escape_object_prevents || surrender_status[1] == k_escape_object_prevents
@@ -209,34 +209,34 @@ bool t_combat_escape_data::write(std::streambuf& stream) const
 		put<unsigned short>(stream, town_gate_status[i]);
 		if (retreat_status[i] == k_escape_possible)
 		{
-			if (!write_string16(stream, town_names[i]))
+			if (!write_string16(stream, town_names[i + k_town_for_retreat]))
 				return false;
-			put(stream, positions[i].row);
-			put(stream, positions[i].column);
-			put<unsigned char>(stream, positions[i].level);
-			put(stream, positions[i].on_bridge);
-			write_adventure_global_id(stream, town_ids[i]);
+			put(stream, positions[i + k_town_for_retreat].row);
+			put(stream, positions[i + k_town_for_retreat].column);
+			put<unsigned char>(stream, positions[i + k_town_for_retreat].level);
+			put(stream, positions[i + k_town_for_retreat].on_bridge);
+			write_adventure_global_id(stream, town_ids[i + k_town_for_retreat]);
 		}
 		if (surrender_status[i] == k_escape_possible)
 		{
-			if (!write_string16(stream, town_names[i + 2]))
+			if (!write_string16(stream, town_names[i + k_town_for_surrender]))
 				return false;
-			put(stream, positions[i + 2].row);
-			put(stream, positions[i + 2].column);
-			put<unsigned char>(stream, positions[i + 2].level);
-			put(stream, positions[i + 2].on_bridge);
-			write_adventure_global_id(stream, town_ids[i + 2]);
+			put(stream, positions[i + k_town_for_surrender].row);
+			put(stream, positions[i + k_town_for_surrender].column);
+			put<unsigned char>(stream, positions[i + k_town_for_surrender].level);
+			put(stream, positions[i + k_town_for_surrender].on_bridge);
+			write_adventure_global_id(stream, town_ids[i + k_town_for_surrender]);
 			put(stream, gold[i]);
 		}
 		if (town_gate_status[i] == k_town_gate_possible)
 		{
-			if (!write_string16(stream, town_names[i + 4]))
+			if (!write_string16(stream, town_names[i + k_town_for_gate]))
 				return false;
-			put(stream, positions[i + 4].row);
-			put(stream, positions[i + 4].column);
-			put<unsigned char>(stream, positions[i + 4].level);
-			put(stream, positions[i + 4].on_bridge);
-			write_adventure_global_id(stream, town_ids[i + 4]);
+			put(stream, positions[i + k_town_for_gate].row);
+			put(stream, positions[i + k_town_for_gate].column);
+			put<unsigned char>(stream, positions[i + k_town_for_gate].level);
+			put(stream, positions[i + k_town_for_gate].on_bridge);
+			write_adventure_global_id(stream, town_ids[i + k_town_for_gate]);
 		}
 	}
 	if (retreat_status[1] == k_escape_object_prevents || surrender_status[1] == k_escape_object_prevents

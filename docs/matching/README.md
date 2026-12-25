@@ -706,6 +706,15 @@ of a template, first ask where its members are defined.
   `t_abstract_combat_ai_spell_action`; there an inline function of the class needs the destructor.
 - **`N/N at MAX 100` is not the current score.** A function that falls through a header keeps its MAX. After a change of a header read
   `matched_functions` of the units in `build/objdiff/report/`, or `homm4 status functions --unit UNIT --below 100 --cur`.
+- **The classes of templates show the order of the includes.** In the debug build the members of `std::list<X>` stand in front of those
+  of `std::vector<Y>` when the list was completed first. A member of that type, a base class, `::iterator` in a declaration or an
+  inline function completes it. So the first of two lists that stand the wrong way round belongs to a header that is read earlier,
+  or the header of the second one is not read there at all, and a name is enough. Inside of a class the same order gives that of its
+  members and nested classes (`t_adventure_map::t_town_list`, `t_metatile_map::t_tile_info`).
+- **`too early` in `homm4 order`**, a function that the executable keeps in a later unit than ours: of an inline function LINK takes the
+  copy of the first object. If it stands in a later one, two functions with equal code and different names were merged, so the
+  earlier unit asked for another type. The Chinese edition can keep the other copy, which proves it. `should_retreat` in `combat_ai`
+  asks for a random number of type `long`.
 - **A constructor of its own in the debug map** proves no constructor in the source where the class derives from a `std::list` or a
   `std::set`: the compiler makes one with the same calls. Its place tells which it is (the lists of `combat_creature_list.h`).
 - **A template that comes too late with us** can be asked for by a header that our unit reads too late. An inline function of an ordinary

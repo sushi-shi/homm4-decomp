@@ -30,8 +30,8 @@ namespace
 //
 // Evidence: the debug build has the names. Its calls show the order of the members: an array that
 // the destructor deletes, then the two numbers that clip_screen_point uses as width and height.
-// The constructor makes that array, one byte for each pixel of the rectangle, and fills it with 0
-// before it reads the rows of the picture; how it reads them is not known.
+// The constructor makes that array, one byte for each pixel of the rectangle, and fills it all
+// before it reads the rows of the picture; with what, and how it reads them, is not known.
 class t_alpha_iterator
 {
 public:

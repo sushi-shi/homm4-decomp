@@ -2355,7 +2355,9 @@ void t_battlefield::begin_ranged_attack(t_combat_creature* target)
 		is_first = true;
 		target_is_first = false;
 	}
-	get_ranged_target(*target, *creature);
+	t_combat_creature* victim = get_ranged_target(*target, *creature);
+
+	assert(victim != 0);
 	if (!is_first || target_is_first)
 	{
 		add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1), false);

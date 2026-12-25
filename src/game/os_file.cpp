@@ -126,7 +126,7 @@ unsigned long t_os_file::read(void* data, unsigned long size, unsigned long coun
 	DWORD        byte_count = size * count;
 	DWORD        bytes_read = 0;
 	LPOVERLAPPED overlapped = 0;
-	BOOL         result;
+	BOOL         result; // Dead in retail (never read): the caller gets the number of bytes
 
 	result = ReadFile(handle, buffer, byte_count, &bytes_read, overlapped);
 	return bytes_read;
@@ -140,7 +140,7 @@ unsigned long t_os_file::write(void const* data, unsigned long size, unsigned lo
 	DWORD        byte_count = size * count;
 	DWORD        bytes_written = 0;
 	LPOVERLAPPED overlapped = 0;
-	BOOL         result;
+	BOOL         result; // Dead in retail (never read): the caller gets the number of bytes
 
 	result = WriteFile(handle, buffer, byte_count, &bytes_written, overlapped);
 	return bytes_written;

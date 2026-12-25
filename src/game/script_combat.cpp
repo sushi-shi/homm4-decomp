@@ -10,7 +10,6 @@
 #include "creature_array.h"
 #include "run_combat.h"
 #include "script_context.h"
-#include "script_targeting.h"
 #include "streambuf_operators.h"
 #include "va.h"
 

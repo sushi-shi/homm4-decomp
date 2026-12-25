@@ -19,14 +19,17 @@ public:
 	}
 
 private:
-	static std::string build_msg()
-	{
-		return std::string();
-	}
+	static std::string build_msg();
 	static std::string build_msg(std::string const& reason)
 	{
 		return reason;
 	}
 };
+
+template <class t_type, class t_base>
+inline std::string t_constructor_failure<t_type, t_base>::build_msg()
+{
+	return std::string();
+}
 
 #endif

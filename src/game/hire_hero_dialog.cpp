@@ -8,7 +8,6 @@
 #include "button_cache.h"
 #include "enum_operators.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "handler.h"
 #include "hero_class_properties.h"
@@ -49,7 +48,7 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	m_bitmaps = k_hire_hero_bitmaps.get(0);
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
-	t_window*       window;
+	t_window*       window; // the parent keeps each of them
 
 	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
 

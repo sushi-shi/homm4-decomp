@@ -29,7 +29,7 @@ from typing import Callable, NamedTuple
 
 from homm4.census.link_order import initializers
 from homm4.compile.cc import BASE, headers
-from homm4.core import coff, cpp_tokens, tables, tsv, wine
+from homm4.core import coff, cpp_tokens, line_numbers, tables, tsv, wine
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
@@ -125,9 +125,27 @@ def functions(object_: coff.Coff) -> list[tuple[coff.Symbol, Path | None, int]]:
         elif symbol.type == coff.FUNCTION_TYPE and symbol.section > 0:
             waiting = symbol
         elif symbol.name == ".bf" and waiting is not None:
-            found.append((waiting, file, int.from_bytes(symbol.aux[4:6], "little")))
+            number = int.from_bytes(symbol.aux[4:6], "little")
+            found.append((waiting, file, opening(file, number) if file else number))
             waiting = None
     return found
+
+
+def opening(path: Path, number: int) -> int:
+    """The line of the opening brace to which the compiler gives this number."""
+    lines = line_numbers.lines(path, number)
+    return lines[0] if len(lines) == 1 else next(line for line in lines if tokens(path).definition(line))
+
+
+def inside(path: Path, first: int, count: int) -> int:
+    """The line whose number is `count` more than that of the opening brace on line `first`. If `#line` goes back in a function, two
+    lines have one number: the brace or the empty line above it, and the statement for which it stands there. So the last one."""
+    if line_numbers.numbers(path) is None:
+        return first + count
+    text = tokens(path)
+    brace = next(at for at in range(bisect_right(text.lines, first - 1), len(text.items)) if text.items[at].text == "{")
+    lines = line_numbers.lines(path, line_numbers.number(path, first) + count)
+    return max((line for line in lines if first <= line <= text.lines[text.closing(brace)]), default=first)
 
 
 def common(equal: list[list[bool]]) -> list[list[int]]:

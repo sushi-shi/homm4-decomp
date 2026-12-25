@@ -476,7 +476,7 @@ void t_creature_array::process_new_day(bool creatures_grow)
 	t_adventure_map* map = get_map();
 	t_player*        owner = get_owner();
 	int              day = 0;
-	bool             at_sea = is_boat();
+	bool             at_sea = is_boat(); // Dead in retail (never read)
 
 	if (map != 0)
 		day = map->get_day();

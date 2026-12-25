@@ -130,9 +130,9 @@ Three signs name such a block when nothing calls for it in the code. `t_adventur
 
 - **The function lacks a large amount of its own cost**, here 62 to 74 tuples with both compilers. Conversions of a type explain a few
   tuples, not sixty.
-- **The original has more lines.** `PROFILE_BLOCK` keeps the line numbers of Complete's own source. Between the marks of `do_turn` and
+- **The original has more lines.** `PROFILE_BLOCK` keeps the line numbers of Complete's own source (the `#line` above it). Between the marks of `do_turn` and
   `start_turn` lie 71 lines, in our text 52; over the next 623 lines the two differ by one.
-- **The debug build of 2002 has calls there that the release lacks**, four behind the first `m_log.flush()` and one behind the second.
+- **The debug build has calls there that the release lacks**, four behind the first `m_log.flush()` and one behind the second.
 
 The exception table then says what is in the block: here no state without an action, so no object with a destructor. A trial with
 four and one calls of a member function under `if (false)` is exact with both compilers. What the calls are is not known.
@@ -208,6 +208,19 @@ for a returned object, which it builds directly in its place:
 
 `list::begin()` costs 43 instead of 45, `end()` 38 instead of 40. Compiled by SP3, 19 of 787 functions of 35 units of this game
 get another set of copies.
+
+Where the limit of 40 lies between the two numbers, the same call is free with SP5 and paid with the older build (RTM, build 8168, counts
+like SP3), and every call behind it has that much less left:
+
+| Source | SP5 | SP3, RTM |
+|---|---:|---:|
+| `end()` of a const list or map (38 and 40 if it is not const: free with both) | 39 | 41 |
+| `bitset::operator[]` | 39 | 41 |
+
+So when a function is exact with SP5, and with RTM some call behind a loop is made that ours copies, ask whether the container is const.
+The debug build does not show it. `t_adventure_map::remove_by_deletion_marker` 0x004df4b0 was solved like that. A member called through its
+base class is the other case that nothing shows: `t_abstract_tile&` for `t_abstract_adventure_tile&` makes six calls cheaper by 2 each (the reference itself costs 3),
+and `t_adventure_map::remove_visibility` 0x004e0a60 is exact with both compilers.
 
 SP5's second pass has one new reason to refuse a callee, a mark on functions that take `...`. The first pass keeps no
 such body in either build, so it changes nothing.

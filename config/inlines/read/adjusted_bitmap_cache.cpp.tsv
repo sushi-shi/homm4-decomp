@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_adjusted_bitmap_cache_data::add_reference()	b24b8d1de9f6	equal to 2002 in size and calls
-t_adjusted_bitmap_cache_data::do_get(t_progress_handler *)	3c67d6396cf5	equal to 2002 in size and calls
+t_adjusted_bitmap_cache_data::do_get(t_progress_handler *)	b7009c233713	equal to 2002 in size and calls
 t_adjusted_bitmap_cache_data::remove_reference()	62bbb62e6444	equal to 2002 in size and calls
 t_adjusted_bitmap_cache_data::t_adjusted_bitmap_cache_data(const t_abstract_cache<t_bitmap_group> &, int)	fec738b10837	equal to 2002 in size and calls
 t_adjusted_bitmap_cache_data::~t_adjusted_bitmap_cache_data()	5dde9e6f3be4	equal to 2002 in size and calls

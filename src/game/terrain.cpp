@@ -5,7 +5,6 @@
 #include <assert.h>
 #include <string.h>
 
-#include "enum_operators.h"
 #include "external_string.h"
 #include "va.h"
 

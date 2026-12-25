@@ -1,6 +1,7 @@
 #include "precompiled.h"
 #include "combat_spell_single_target.h"
 #include "adv_object_strings.h"
+#include "army.h"
 #include "attack_angle.h"
 #include "battlefield.h"
 #include "can_cast.h"
@@ -379,10 +380,9 @@ double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 			spells.push_back(*spell);
 	}
 	// Retail bug: the spells that end are in the list `spells`, but the value of all active ones is taken.
-	t_battlefield& spell_battlefield = m_battlefield;
 
 	return get_cancel_value(m_battlefield, target, active_spells)
-	       + get_spell_protection(target) * get_friendly_weighing_factor(spell_battlefield, m_caster->get_controller());
+	       + get_spell_protection(target) * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
 }
 
 double t_spell_anti_magic::get_cancel_weight(t_combat_creature const& target) const
@@ -1573,6 +1573,7 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 		t_combat_creature::t_effect_map effects;
 		t_attack_angle const&           angle = *angles.get_closest();
 
+		assert(angle.position != creature->get_cell_position());
 		target.get_melee_exchange_effect(*creature, target.get_combat_movement(), effects, angle, creature->get_cell_position(), true,
 		                                 false, strikes_first);
 
@@ -1582,7 +1583,9 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 		target.get_melee_exchange_effect(*creature, target.get_combat_movement(), effects, angle, creature->get_cell_position(), true,
 		                                 true, strikes_first);
 
-		double value = creature->get_ai_value(effects[creature]) - target.get_ai_value(effects[&target]) - normal_value;
+		double value = creature->get_ai_value(effects[creature]) - target.get_ai_value(effects[&target]);
+
+		value -= normal_value;
 
 		if (best_value < value)
 			best_value = value;

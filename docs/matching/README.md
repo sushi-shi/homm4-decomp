@@ -109,6 +109,12 @@ Commit the source, and not the tables of scores: `homm4 status update` writes th
 - **`missing`** in one unit and **`extra`** in its neighbour can mean that the border between the two units in
   `config/retail/link-order.tsv` is wrong. Units without ordinary functions have uncertain borders.
 
+## Everything about one function
+
+`homm4 evidence TARGET...` runs one after the other what the sections below explain: the score, `sema diff` in three views, the
+code of the executable, the compiler's inline decisions, the debug build with the reading note, the Chinese edition and the Mac's
+calls. `--only` and `--skip` choose sections, `--out DIR` writes a file for each. It has no logic of its own.
+
 ## Statements that the release code cannot show
 
 Two spellings can give the same release code, and an inlined function has none of its own. For such questions there is
@@ -208,7 +214,7 @@ class, which only returns true and leaves nothing in the release code but other 
 - Initializers are compared in order, because their numbers move with every header. Where the debug build lacks the two
   of `<string>`, the command says so: the common header is younger.
 
-### Functions of 2002 that our source lacks
+### Functions of the debug build that our source lacks
 
 `config/reviews/absent.tsv` lists the ordinary and static functions of the debug build that our source does not have, or has under
 another name, one line for each. The inline functions are in `config/inlines/lost.tsv`. A function that comes back into the source loses its
@@ -219,7 +225,7 @@ line.
 | `renamed`, `moved` | Complete has it, under the name or in the class or file of the column `ours` |
 | `reworked` | what it did is done by `ours` in Complete, in another way |
 | `dropped` | its unit, its class or what it worked on is not in Complete: the link order, the type information or a vftable shows it |
-| `not determinable` | nothing in Complete calls it, and its size and calls in 2002 do not settle what it contained |
+| `not determinable` | nothing in Complete calls it, and its size and calls in the debug build do not settle what it contained |
 | `open` | not finished |
 
 `not determinable` says nothing about whether Complete's source still had the function. The linker leaves out what nobody calls, so
@@ -283,7 +289,8 @@ the whole unit, headers included. Measured with one-line sources:
 
 So a number checks the headers in front of a constant against the original ones, unit by unit, and tells their order, since a
 constant takes its number where its header stands. It says nothing about the code: all functions of `abbreviate_number` matched
-with the wrong numbers. `homm4 debug-map --numbers UNIT` prints ours beside those of 2002 and the headers that ours come from.
+with the wrong numbers. `homm4 debug-map --numbers UNIT` prints ours beside those of the debug build and the headers that ours
+come from.
 
 What this decided about headers:
 
@@ -292,14 +299,14 @@ What this decided about headers:
 - `artifact.h` does not know the effects that have a class of their own. They stand in a header behind `artifact_prop_ability.h`.
 - A function that only calls `replace_keywords` or `get_mouse_position` does not see the classes `t_keyword_replacer` and
   `t_windows_game`. 27 units and about ten said so, against four that did.
-- 43 units include `<iostream>` in 2002 and 43 in Complete, but only 24 are the same.
+- 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
 
 When a number is wrong, look for the header whose numbers are missing or too many in several units, and for what those units have
 in common that the others lack. In one unit alone many headers explain a difference of 2.
 
 What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`, the statics of `resource_directory.h` and
-`cross_campaign_carryover.h`. One difference is not explained: `abstract_adventure_map.h` takes one number fewer in 2002, although
-the map of 2002 names everything that takes one in ours.
+`cross_campaign_carryover.h`. One difference is not explained: `abstract_adventure_map.h` takes one number fewer in the debug
+build, although the debug map names everything that takes one in ours.
 
 The order can decide about code: `add_damage` at `0x00555ef0` is the original's only with a large header in front of
 `attackable_object.h`.
@@ -353,21 +360,23 @@ objects needed of Windows and of the runtime still shows in the import tables an
 
 ## What the order of the runtime's objects says
 
-LINK takes an object out of LIBCMT when it comes to the first symbol that needs it, and it goes through the symbols in the order in
-which our objects brought them. So the place of a runtime object in `.text` names the unit that used it first, also for functions
-that were dropped later. A name without the underscore, like `stricmp`, is found in OLDNAMES first, and its object is loaded a
-round later, among those that only the runtime needs. The map of 2002 has such a name as a second one at the same address.
+LINK takes an object out of LIBCMT when it comes to the first symbol that needs it, and it goes through the symbols in the order
+in which our objects brought them. So the place of a runtime object in `.text` names the unit that used it first, also for
+functions that were dropped later. A name without the underscore, like `stricmp`, is found in OLDNAMES first, and its object is
+loaded a round later, among those that only the runtime needs. The debug map has such a name as a second one at the same address.
 
-- **`stricmp`, `strnicmp`, `chdir`, `getcwd` and `memicmp` were written so**: the map of 2002 has all five. No unit of 2002 used
-  `_stricmp`, `_strcmpi` or `_strnicmp`: both objects stand behind the start of the program there.
+- **`stricmp`, `strnicmp`, `chdir`, `getcwd` and `memicmp` were written so**: the debug map has all five. No unit of the debug
+  build used `_stricmp`, `_strcmpi` or `_strnicmp`: both objects stand behind the start of the program there.
 - `stricmp.obj` stands between `strtol.obj` (`get_application_guid`) and `wcslen.obj` (`network_peer`) in Complete. There
-  `hero_portrait` compares names in a function that 2002 does not have, so that one was written with `_strcmpi` or `_stricmp`.
+  `hero_portrait` compares names in a function that the debug build does not have, so that one was written with `_strcmpi` or
+  `_stricmp`.
 - `memicmp.obj` stands behind `strstr.obj` (`os_file`), so `string_insensitive_compare` has `_memicmp` and `image_sequence` has
   `memicmp`.
-- `lldiv.obj` and `llmul.obj` stand between `time.obj` (`campaign_file_header`) and `ieeemisc.obj` (`combat_ai`), and nothing in the
-  game calls them. `color_cube` and `color_sum` lie there, whose functions reckon with `__int64` in 2002 and were dropped.
-- `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in 2002 too. Our
-  first user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
+- `lldiv.obj` and `llmul.obj` stand between `time.obj` (`campaign_file_header`) and `ieeemisc.obj` (`combat_ai`), and nothing in
+  the game calls them. `color_cube` and `color_sum` lie there, whose functions reckon with `__int64` in the debug build and were
+  dropped.
+- `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in the debug build
+  too. Our first user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
 
 ## What the choice among equal functions says
 
@@ -405,17 +414,17 @@ dropped and that we do not have, or have with another size, or have and the orig
 So no single wrong choice is worth a look, and none of them points at its cause. They come right together, as the last thing of
 `.text`, when all lengths are right.
 
-**What is needed then**, for each function that the original's LINK dropped: its size rounded up to 16, its number of relocations (and
-the same two numbers of its exception part, if it has one), its object, and its place among the functions there. Its body is not
-needed. The best source is the map of 2002: LINK dropped nothing from that build, so it lists the dead functions, too, between the
-neighbours that tell their place, with a size and the calls, a lower bound of the relocations. The functions that Complete added
-and nobody calls are in no list. The calculation tells within milliseconds whether a set of guesses fits, but only the whole set
-shows: with one function missing the choice looks as wrong as with a hundred. Until it is decided whether such functions may be
-filled in at all, no function is written for this.
+**What is needed then**, for each function that the original's LINK dropped: its size rounded up to 16, its number of relocations
+(and the same two numbers of its exception part, if it has one), its object, and its place among the functions there. Its body is
+not needed. The best source is the debug map: LINK dropped nothing from that build, so it lists the dead functions, too, between
+the neighbours that tell their place, with a size and the calls, a lower bound of the relocations. The functions that Complete
+added and nobody calls are in no list. The calculation tells within milliseconds whether a set of guesses fits, but only the whole
+set shows: with one function missing the choice looks as wrong as with a hundred. Until it is decided whether such functions may
+be filled in at all, no function is written for this.
 
 ## The precompiled header
 
-**That there was one** in the release build. The debug build of 2002 had none ([its numbers](#what-the-numbers-of-_e-say)).
+**That there was one** in the release build. The debug build had none ([its numbers](#what-the-numbers-of-_e-say)).
 
 - Uninitialized variables: with `/Yu` they have [an order](#what-bss-says) that no object without it has. 285 units of the
   original have two or more variables that an initializer fills, and 280 of them have this order. In
@@ -446,9 +455,9 @@ nothing else. So:
 
 **It did not hold the Windows headers, as far as the functions tell.** Which of two calls of equal cost comes first depends on
 the number of symbols in front ([regalloc.md](../vc6/regalloc.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
-which numbers each function is the original's. In the units that still have open functions, 15 functions are witnesses. All of them
-hold with 0 to 3,446 symbols more than ours, or with 58,676 to 68,983. `<windows.h>` adds 40,955 to 45,758, and what else the game
-needs (`<dsound.h>` with `<ddraw.h>`, the containers) 8,237: that lies between the two. The function that once asked for these
+which numbers each function is the original's. In the units that still have open functions, 28 functions are witnesses
+([the table](../vc6/state-oracle.md#the-witnesses-for-the-number-of-symbols)). All but one hold with 0 to 3,190 symbols more than
+ours, and with no other number below 65,536. `<windows.h>` adds 40,955 to 45,758. The function that once asked for these
 headers, `set_abilities` at `0x00655f90`, only had another type of the loop variable.
 
 - One witness is no evidence: first try other forms of its source, and the order of the unit's own includes.
@@ -461,12 +470,12 @@ state before it as the reason, a further header is one possible cause: it moves 
 
 ## The folder of the headers
 
-The original headers stood beside the sources. The debug build of October 2002 has the texts of asserts in inline functions, and
-with them the path of the header as the compiler saw it: `C:\work\game\hero.h`, `C:\work\game\table.h` and 24 more
-header paths short enough for the map to show whole, all in the folder of the sources, `C:\work\game\hero.cpp`. The
-executable names the same folder in its unnamed namespaces. We keep `include/game` and `src/game` apart, but the compiler gets both
-as `C:\Work\game`: a folder of links that `homm4 cc` brings up to date before each compile. The dependencies name the real files.
-On 44 units (3,528 functions) no code changed by it, and the order of the type information is wrong as often as before.
+The original headers stood beside the sources. The debug build has the texts of asserts in inline functions, and with them the
+path of the header as the compiler saw it: `C:\work\game\hero.h`, `C:\work\game\table.h` and 24 more header paths short enough for
+the map to show whole, all in the folder of the sources, `C:\work\game\hero.cpp`. The executable names the same folder in its
+unnamed namespaces. We keep `include/game` and `src/game` apart, but the compiler gets both as `C:\Work\game`: a folder of links
+that `homm4 cc` brings up to date before each compile. The dependencies name the real files. On 44 units (3,528 functions) no code
+changed by it, and the order of the type information is wrong as often as before.
 
 ## What the initializers say about the headers
 

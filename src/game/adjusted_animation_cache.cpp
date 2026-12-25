@@ -3,7 +3,6 @@
 #include "adjusted_animation_cache.h"
 
 #include "bitmap_layer.h"
-#include "format_string.h"
 #include "profile.h"
 #include "va.h"
 
@@ -40,7 +39,8 @@ t_animation* t_adjusted_animation_cache_data::do_get(t_progress_handler* handler
 
 		if (source != 0)
 		{
-			PROFILE_BLOCK("Adjust animation brightness", 0x43);
+#line 67
+			PROFILE_BLOCK("Adjust animation brightness");
 
 			t_animation::const_iterator layer = source->begin();
 

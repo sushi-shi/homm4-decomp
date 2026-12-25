@@ -273,6 +273,7 @@ void t_game::initialize()
 
 	t_mouse_window* cursor = new t_mouse_window(t_screen_point(0, 0));
 
+	// the parent keeps it
 	t_animated_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
 	m_window->set_cursor(cursor, true);
 

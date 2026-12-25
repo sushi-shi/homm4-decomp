@@ -9,7 +9,6 @@
 #include "combat_model_window.h"
 #include "creature_traits.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
 #include "main_window.h"
@@ -46,13 +45,14 @@ t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int sou
 
 	t_screen_rect          rect;
 	t_bitmap_layer const*  layer = m_bitmaps->find("background");
+	// the parent keeps it
 	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
 	std::string            text;
 
 	text = replace_keywords(k_text_title, "%creatures", get_traits(type).plural_name);
 	add_text(text, "title");
 
-	t_combat_model_window* model_window;
+	t_combat_model_window* model_window; // the parent keeps each of them
 
 	rect = m_bitmaps->find("left_box")->get_rect();
 	model_window = new t_combat_model_window(rect, this, type);

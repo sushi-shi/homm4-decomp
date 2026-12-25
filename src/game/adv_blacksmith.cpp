@@ -264,7 +264,7 @@ void t_adv_blacksmith::create_items_list()
 		do
 		{
 			choice = random(0, potion_vector.size() - 1);
-		} while (used[choice] || allowed[potion_vector[choice]] == false && count > 0);
+		} while (used[choice] || (allowed[potion_vector[choice]] == false && count > 0));
 		m_potions[i] = get_default_artifact(potion_vector[choice]);
 		used[choice] = true;
 		count--;
@@ -281,7 +281,7 @@ void t_adv_blacksmith::create_items_list()
 		do
 		{
 			choice = random(0, item_vector.size() - 1);
-		} while (used[choice] || allowed[item_vector[choice]] == false && count > 0);
+		} while (used[choice] || (allowed[item_vector[choice]] == false && count > 0));
 		m_items[i] = get_default_artifact(item_vector[choice]);
 		used[choice] = true;
 		count--;

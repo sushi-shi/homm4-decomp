@@ -115,7 +115,7 @@ void run_result_scripts(t_combat_context& context, t_creature_array const* losse
 	t_player*              defending_player = defender->get_owner();
 	t_adventure_map*       map = context.get_adventure_map();
 	t_adv_map_point const* location = &context.get_location();
-	t_adventure_frame*     frame = context.get_adventure_frame();
+	t_adventure_frame*     frame = context.get_adventure_frame(); // Dead in retail (never read)
 	t_script_context_hero  attacker_context(map, 0, attacker, attacking_player, defender, defending_player, location);
 	t_script_context_hero  defender_context(map, 0, defender, defending_player, attacker, attacking_player, location);
 	t_map_size             size = map->get_map_size_type();
@@ -184,11 +184,6 @@ void on_combat_end(t_combat_context& context, t_combat_result result, t_counted_
 		defending_army->trigger_events();
 }
 
-static inline bool is_human(t_player const* player)
-{
-	return player != 0 && !player->is_computer() && !player->is_eliminated();
-}
-
 // Evidence: the place of the three calls of use_quick_combat shows the order of the branches that ask for it. That each of them sets
 // has_to_ask leaves no trace in the code; but Complete and the Chinese edition expand the destructor of the
 // artifact list, which the compiler does only so.
@@ -212,8 +207,8 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	execute_hero_script(k_hero_event_begin_combat, attacker_context, 0);
 	execute_hero_script(k_hero_event_begin_combat, defender_context, 0);
 
-	bool is_attacker_human = is_human(attacking_player);
-	bool is_defender_human = is_human(defending_player);
+	bool is_attacker_human = attacking_player != 0 && !attacking_player->is_computer() && !attacking_player->is_eliminated();
+	bool is_defender_human = defending_player != 0 && !defending_player->is_computer() && !defending_player->is_eliminated();
 	bool is_defender_remote = is_defender_human && !defending_player->is_local();
 
 	context.set_cursor_visible(t_game_application::is_cursor_visible());
@@ -324,7 +319,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 			combat.set_keeps_artifacts(context.keeps_artifacts());
 			if (!is_attacker_human && !is_defender_human
-			    && (attacking_player == 0 && defending_player != 0 || attacking_player != 0 && defending_player == 0))
+			    && ((attacking_player == 0 && defending_player != 0) || (attacking_player != 0 && defending_player == 0)))
 			{
 				// A computer player does more damage to neutral armies the higher the difficulty is.
 				float effectiveness = 0.0f;

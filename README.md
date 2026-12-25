@@ -138,6 +138,8 @@ commands are those of homm3-decomp wherever both projects have them.
 - [File formats](docs/formats/README.md) and
   [how data flows through the tools](docs/tooling/data-flow.md)
 - Contributor rules and the full method are in [AGENTS.md](AGENTS.md)
+| `heroes4.exe` | 2.2, English. Optional: tells `homm4 mac` what changed between the versions. | Visual C++ 6.0 SP5 |
+| `Heroes 4.pef` | 2.2.2 for the Mac, PowerPC. Optional: shows [helpers that it still calls](docs/matching/mac-program.md). | CodeWarrior |
 
 ## License
 

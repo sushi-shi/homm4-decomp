@@ -115,6 +115,8 @@ class Pairing:
 
     def alike(self, start: int, name: str) -> float:
         """How well the content fits: above 0 speaks for the pair."""
+        if self.there.functions[start].size > tree.room(name):
+            return -30.0
         tokens = self.tokens.get(start)
         if tokens is None:
             tokens = self.tokens[start] = self.theirs(start)
@@ -265,24 +267,36 @@ class Pairing:
         return sum(weights[keys[index]] for index in named), sum(weights[keys[index]] for index, _ in laid)
 
     def gaps(self, start: int, name: str) -> list[tuple[list[int], list[tuple[str, float]]]]:
-        """Between two known calls: the unknown functions called there, and the ones here that they can be, each with a weight."""
+        """Between two known calls: the unknown functions called there, and the ones here that they can be, each with a weight. The
+        compilers do not evaluate arguments in the same order, so what stands elsewhere in the function has a small one."""
         keys, unknown = self.keys(start)
-        if not any(unknown):
+        if not any(one is not None and not self.runtime(one) for one in unknown):
             return []
         here, unit, found = tree.items(name), self.here.functions[name].unit, []
         laid = [(-1, -1), *tree.laid(keys, here, {key: self.weigh(key) for key in keys if key}), (len(keys), len(here))]
+        weights = [0.0] * len(here)
+        for index, item in enumerate(here):
+            if item.name in self.here.functions and item.name not in self.taken:
+                weights[index] = 0.7 ** item.depth * (1.0 if tree.expands(item.name, unit) else 2.0)
+        anywhere: dict[str, float] = {}
+        for index, weight in enumerate(weights):
+            if weight and 0.08 * weight > anywhere.get(here[index].name, 0.0):
+                anywhere[here[index].name] = 0.08 * weight
         for (a, i), (b, j) in zip(laid, laid[1:]):
-            asked = [unknown[at] for at in range(a + 1, b) if unknown[at] is not None]
+            asked = [unknown[at] for at in range(a + 1, b) if unknown[at] is not None and not self.runtime(unknown[at])]
             if not asked:
                 continue
-            offered: dict[str, float] = {}
-            for item in here[here[i].end if i >= 0 else 0:j]:
-                if item.name in self.here.functions and item.name not in self.taken and item.end <= j:
-                    weight = 0.7 ** item.depth * (1.0 if tree.expands(item.name, unit) else 2.0)
-                    offered[item.name] = max(offered.get(item.name, 0.0), weight)
+            offered = dict(anywhere) if len(anywhere) <= 300 else {}
+            for index in range(here[i].end if i >= 0 else 0, j):
+                if weights[index] and here[index].end <= j:
+                    offered[here[index].name] = max(offered.get(here[index].name, 0.0), weights[index])
             if offered and len(offered) * len(asked) <= 6000:
                 found.append((asked, list(offered.items())))
         return found
+
+    def runtime(self, start: int) -> bool:
+        """Behind the last unit: the compiler's library."""
+        return start > self.there.initializers[-1]
 
     def learn(self, turns: int = 8) -> dict[int, Counter[str]]:
         """How often each unknown Mac function stands for each of ours, by expectation maximization over all gaps, as a translation is
@@ -294,13 +308,15 @@ class Pairing:
                 for x in asked:
                     for c, _ in offered:
                         if (x, c) not in prior:
-                            prior[x, c] = 1.0 if tree.LIBRARY.search(c) else math.exp(max(-7.0, min(4.0, 0.6 * self.alike(x, c))))
+                            prior[x, c] = 1.0 if tree.library(c) else math.exp(max(-7.0, min(4.0, 0.6 * self.alike(x, c))))
         share: dict[tuple[int, str], float] = {}
         for turn in range(turns):
             whole, each = defaultdict(float), defaultdict(float)
             for asked, offered in gaps:
                 for x in asked:
-                    scores = [(c, weight * prior[x, c] * (share.get((x, c), 0.0) if turn else 1.0)) for c, weight in offered]
+                    # what the functions look like leads the first turns; then the places decide
+                    scores = [(c, weight * prior[x, c] ** (1.0 if turn < 2 else 0.4) * (share.get((x, c), 0.0) ** 1.5 if turn else 1.0))
+                              for c, weight in offered]
                     total = sum(score for _, score in scores) + 1e-4
                     for c, score in scores:
                         if score > 1e-3 * total:
@@ -327,7 +343,7 @@ class Pairing:
             (first, most), *others = back[name].most_common(2)
             if first != start or others and others[0][1] * clear > most:
                 continue
-            if not tree.LIBRARY.search(name) and self.alike(start, name) < -1.5 * math.log(1 + number):
+            if not tree.library(name) and self.alike(start, name) < -2.5 * math.log(1 + number):
                 continue
             self.pair(start, name, how)
             new += 1
@@ -345,12 +361,12 @@ class Pairing:
         The library is no witness: the two compilers have different ones."""
         fits, uses = {}, {}
         for start, name in self.known.items():
-            if tree.LIBRARY.search(name):
+            if tree.library(name):
                 continue
             inside = {item.name for item in tree.items(name)}
             whole = part = 0.0
             for called in {key[5:] for key in self.keys(start)[0] if key and key.startswith("call ")}:
-                if tree.LIBRARY.search(called):
+                if tree.library(called):
                     continue
                 hit = called in inside
                 many, hits = uses.get(called, (0, 0))
@@ -367,10 +383,12 @@ class Pairing:
             fits, uses = self.judged()
             bad = {start for start, (whole, part) in fits.items() if whole > 2.5 and part < 0.45 * whole}
             bad |= {self.taken[name] for name, (many, hits) in uses.items()
-                    if name in self.taken and many - hits >= 2 and hits < 0.5 * many}
+                    if name in self.taken and many - hits >= 2 and hits < (0.7 if self.how[self.taken[name]] == "calls" else 0.5) * many}
             bad |= {start for start, name in self.known.items()
-                    if self.how[start] != "table" and not tree.LIBRARY.search(name) and self.alike(start, name) < -6}
-            bad = {start for start in bad if self.how[start] != "read"}
+                    if self.how[start] != "table" and not tree.library(name) and self.alike(start, name) < -6}
+            firm = {name for name, (many, hits) in uses.items() if hits >= 8 and hits >= 0.9 * many
+                    and self.alike(self.taken[name], name) > -10}
+            bad = {start for start in bad if self.how[start] != "read" and self.known[start] not in firm}
             if not bad:
                 break
             # a wrong pair makes its neighbours look wrong: the worst half first
@@ -408,7 +426,7 @@ class Pairing:
             count = Counter()
             for start in starts:
                 name = self.known.get(start)
-                if name and self.here.functions[name].kind != "inline":
+                if name in self.here.functions and self.here.functions[name].kind != "inline":
                     count[self.here.functions[name].unit] += 8
                 for token in self.tokens.get(start) or self.tokens.setdefault(start, self.theirs(start)):
                     if token in owner and len(owner[token]) <= 5:
@@ -487,7 +505,7 @@ def table() -> dict[int, tuple[str, str]]:
         name = row["name"]
         if name not in functions and row["rva"] != "-":
             name = names.get(int(row["rva"], 16), name)
-        if name in functions:
+        if name in functions or row["how"] == "read":
             found[int(row["mac"], 16)] = name, row["how"]
     return found
 

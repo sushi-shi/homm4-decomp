@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_spell_cell_target::begin_casting()	e0dc1ca9dfb0	names2	-2: Complete's later argument of t_stationary_combat_object
+t_combat_spell_cell_target::begin_remote_casting(const t_combat_target_list &)	4246fba26d23	names2	Complete's own
+t_combat_spell_cell_target::can_cast(const t_screen_point &) const	8adc2ef4259f	names2	read beside 2002, nothing lost
+t_combat_spell_cell_target::initiate_remote_casting()	1fe4bdc8dc10	names2	Complete's own
+t_combat_spell_cell_target::left_click(const t_screen_point &)	9361c2d4f3aa	names2	read beside 2002, nothing lost
+t_combat_spell_cell_target::mouse_move(const t_screen_point &, std::string &)	7ad6f2745627	names2	read beside 2002, nothing lost
+t_combat_spell_cell_target::t_combat_spell_cell_target(t_battlefield &, t_spell)	b4f911769096	names2	read beside 2002, nothing lost
+t_combat_spell_cell_target::~t_combat_spell_cell_target()	82e59eccadb9	names2	equal to 2002 now: m_shadow.get() != 0

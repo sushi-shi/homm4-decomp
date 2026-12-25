@@ -14,8 +14,8 @@ t_creature_stack::add_temp_bonus(t_stat_type, int)	4f1d9de5f0f9	names2	read besi
 t_creature_stack::add_timed_bonus(t_stat_type, int, const t_qualified_adv_object_type &, int)	fa84d7a6cf61	names2	read beside 2002, nothing lost
 t_creature_stack::add_to_backpack(const t_artifact &, int)	471923a36e09	names2	read beside 2002, nothing lost
 t_creature_stack::ai_get_average_defense() const	9ec71194ce69	names2	read beside 2002, nothing lost
-t_creature_stack::ai_get_total_defense() const	c7bc4d5b14a1	names2	equal to 2002 now: the number of creatures comes first
-t_creature_stack::ai_get_total_defense(bool) const	a35be1e6cda2	names2	equal to 2002 now: the number of creatures comes first
+t_creature_stack::ai_get_total_defense() const	c7bc4d5b14a1	names2	read beside 2002, nothing lost
+t_creature_stack::ai_get_total_defense(bool) const	a35be1e6cda2	names2	read beside 2002, nothing lost
 t_creature_stack::ai_get_total_offense() const	5fd50d0aac27	names2	read beside 2002, nothing lost
 t_creature_stack::ai_get_total_offense(bool) const	73e4f9e9b841	names2	read beside 2002, nothing lost
 t_creature_stack::ai_value() const	46280dc5b46c	names2	read beside 2002, nothing lost
@@ -24,10 +24,10 @@ t_creature_stack::can_add(const t_creature_stack &) const	11664b9bcd20	names2	re
 t_creature_stack::can_add(t_creature_type) const	11664b9bcd20	names2	read beside 2002, nothing lost
 t_creature_stack::can_cast(t_spell) const	471923a36e09	names2	read beside 2002, nothing lost
 t_creature_stack::clear_temporary_bonuses()	81a1c887220a	names2	read beside 2002, nothing lost
-t_creature_stack::clone() const	7c2932bebb75	names2	equal to 2002 now: the copy is a local
+t_creature_stack::clone() const	7c2932bebb75	names2	read beside 2002, nothing lost
 t_creature_stack::compute_scouting_range() const	44f218f2509f	names2	read beside 2002, nothing lost
 t_creature_stack::copy_bonuses(const t_creature_stack &)	2968681e59c8	names2	read beside 2002, nothing lost
-t_creature_stack::get_adv_model() const	9826b0aa5d8f	names2	Complete's own, one call
+t_creature_stack::get_adv_model() const	9826b0aa5d8f	names2	read beside 2002, nothing lost
 t_creature_stack::get_adventure_movement_modifier(float, float, float) const	37e123b5e158	names2	read beside 2002, nothing lost
 t_creature_stack::get_alignment() const	5d1427d42fc1	names2	read beside 2002, nothing lost
 t_creature_stack::get_anti_stealth_level() const	5d1427d42fc1	names2	read beside 2002, nothing lost
@@ -60,7 +60,7 @@ t_creature_stack::get_leadership_morale_bonus() const	44f218f2509f	names2	read b
 t_creature_stack::get_luck() const	900fc6ff2821	names2	read beside 2002, nothing lost
 t_creature_stack::get_luck(const t_creature_array &) const	a8c1c50a9126	names2	read beside 2002, nothing lost
 t_creature_stack::get_luck_bonus(const t_hero &) const	704308c84a71	names2	read beside 2002, nothing lost
-t_creature_stack::get_magic_resistance(int, t_spell) const	44f218f2509f	names2	Complete's own, one call
+t_creature_stack::get_magic_resistance(int, t_spell) const	44f218f2509f	names2	read beside 2002, nothing lost
 t_creature_stack::get_maximum_spell_points() const	44f218f2509f	names2	read beside 2002, nothing lost
 t_creature_stack::get_missile_type() const	5d1427d42fc1	names2	read beside 2002, nothing lost
 t_creature_stack::get_morale() const	0196a2ca955a	names2	read beside 2002, nothing lost
@@ -120,9 +120,9 @@ t_stack_with_backpack::has_terrain_mastery(t_terrain_type) const	e7119647bf1c	na
 t_stack_with_backpack::is_spell_active(t_spell) const	3f5f9ca77a69	names2	read beside 2002, nothing lost
 t_stack_with_backpack::on_begin_turn(t_player *, t_creature_array *)	e6468929c2f8	names2	read beside 2002, nothing lost
 t_stack_with_backpack::on_end_turn(t_player *, t_creature_array *)	44e4ec7110b3	names2	read beside 2002, nothing lost
-t_stack_with_backpack::read_from_map(std::streambuf &)	cbca82b7f0e3	names2	no statement differs: a t_artifact had 4 bytes less in 2002, so two places of the frame lie within 0x80
-t_stack_with_backpack::read_header(std::streambuf &, int &)	3fe7b1a8fcbf	names2	read beside 2002, nothing lost
-t_stack_with_backpack::redistribute_artifacts(t_creature_array &, t_artifact_list &)	bd77a1e2ef36	names2	no statement differs: a t_artifact had 4 bytes less in 2002, so a temporary lies within 0x80
+t_stack_with_backpack::read_from_map(std::streambuf &)	cbca82b7f0e3	names2	read beside 2002, nothing lost
+t_stack_with_backpack::read_header(std::streambuf &, int &)	3fe7b1a8fcbf	names2	equal to 2002 now: the setter of the movement
+t_stack_with_backpack::redistribute_artifacts(t_creature_array &, t_artifact_list &)	bd77a1e2ef36	names2	read beside 2002, nothing lost
 t_stack_with_backpack::remove_backpack(int)	d91bce2fe38d	names2	read beside 2002, nothing lost
 t_stack_with_backpack::set_spell(t_spell, bool)	88839f315dd1	names2	read beside 2002, nothing lost
 t_stack_with_backpack::write_header(std::streambuf &) const	53c2a6ae3a56	names2	read beside 2002, nothing lost

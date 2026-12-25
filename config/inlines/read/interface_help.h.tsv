@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_help_block::add(const std::string &, const std::string &, const std::string &)	ab705b8f7e3b	names2	equal to 2002 in size and calls
+t_item_help::t_item_help(const std::string &, const std::string &)	0780755fbee3	names2	equal to 2002 in size and calls

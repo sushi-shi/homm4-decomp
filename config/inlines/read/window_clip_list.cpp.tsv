@@ -1,0 +1,22 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+subtract(t_clip_list &, const t_window_clip_list &)	a5d922c862ff	names2	equal to 2002 in size and calls
+t_clip_list::t_clip_list(std::list<t_window_rect>::const_iterator, std::list<t_window_rect>::const_iterator)	6ac79c17993f	names2	equal to 2002 in size and calls
+t_window_clip_list::add(t_clip_list &, t_window *)	3a288fef7487	names2	equal to 2002 in size and calls
+t_window_clip_list::clear()	d05a92db0f89	names2	equal to 2002 in size and calls
+t_window_clip_list::contains(const t_screen_rect &) const	bab76e64e9bc	names2	equal to 2002 in size and calls
+t_window_clip_list::intersect(const t_clip_list &)	eeb633e4a4b9	names2	equal to 2002 in size and calls
+t_window_clip_list::intersect(const t_screen_rect &)	b700cf8ee0de	names2	equal to 2002 in size and calls
+t_window_clip_list::intersects(const t_screen_rect &) const	563cf9449a53	names2	equal to 2002 in size and calls
+t_window_clip_list::merge_rectangles()	67a954dbda87	names2	equal to 2002 in size and calls
+t_window_clip_list::offset(const t_screen_point &)	3fcedf493860	names2	equal to 2002 in size and calls
+t_window_clip_list::operator+=(const t_window_clip_list &)	1a6d63808ecb	names2	equal to 2002 in size and calls
+t_window_clip_list::operator+=(const t_window_rect &)	aea857950e0c	names2	equal to 2002 in size and calls
+t_window_clip_list::operator-=(const t_clip_list &)	01811269e18a	names2	equal to 2002 in size and calls
+t_window_clip_list::operator-=(const t_screen_rect &)	ba0512db23a2	names2	equal to 2002 in size and calls
+t_window_clip_list::remove(const t_clip_list &)	3679a05cc0b4	names2	equal to 2002 in size and calls
+t_window_clip_list::remove(const t_screen_rect &)	07247d2a58cb	names2	equal to 2002 in size and calls
+t_window_clip_list::t_window_clip_list()	f335b6550bea	names2	equal to 2002 in size and calls
+t_window_clip_list::t_window_clip_list(const t_window_rect &)	10d2f2a749bf	names2	equal to 2002 in size and calls
+t_window_clip_list::update_extent()	aeedbe254204	names2	equal to 2002 in size and calls
+t_window_rect::t_window_rect(const t_screen_rect &, t_window *)	d77016bd8060	names2	equal to 2002 in size and calls

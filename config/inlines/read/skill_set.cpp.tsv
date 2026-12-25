@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+get_skill_set(bool, bool, bool, bool)	d173670294fd	names2	equal to 2002 in size and calls
+is_skill_of_type(t_skill_type, bool, bool, bool, bool)	977358d3e7af	names2	equal to 2002 in size and calls
+t_skill_set::read(std::streambuf &)	5cc8d2560ef5	names2	equal to 2002 in size and calls
+t_skill_set::read_version(std::streambuf &, int)	2027bc3ee907	names2	equal to 2002 in size and calls
+t_skill_set::write(std::streambuf &) const	c837b570583b	names2	equal to 2002 in size and calls

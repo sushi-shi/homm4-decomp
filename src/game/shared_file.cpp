@@ -77,7 +77,7 @@ std::streampos t_shared_file_buffer::seekoff(std::streamoff offset, std::ios_bas
 	}
 	if (position < 0)
 		position = 0;
-	if (position > m_size)
+	else if (position > m_size)
 		position = m_size;
 	if (position < start || position > m_position)
 	{

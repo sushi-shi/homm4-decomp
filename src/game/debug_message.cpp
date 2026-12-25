@@ -13,10 +13,10 @@ std::ofstream debug_logfile;
 // Dead in retail (never called):
 //
 // Evidence: that the unit opens a file is known from the initializer of codecvt's id, the last one of the unit. The name of the
-// file is ours. The debug build of October 2002 has 23 bytes and a call more in front of it, and another function,
-// do_debug_message(std::string const&, char const*).
+// file is ours. 2002 has another function in front of it that we lack, do_debug_message(std::string const&, char const*).
 void release_debug_open_log()
 {
+	debug_logfile.clear();
 	debug_logfile.open("debug.log");
 }
 

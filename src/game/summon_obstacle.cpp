@@ -33,12 +33,12 @@ protected:
 DATA(0x00aceecc)
 static t_combat_spell_registration<t_summon_obstacle> const k_rock_growth_registration(k_spell_rock_growth);
 
-DATA(0x00aceeb8)
-static t_external_string const k_text_too_close("too_close.spells");
-
 t_summon_obstacle::t_summon_obstacle(t_battlefield& battlefield, t_spell spell) : t_combat_spell_cell_target(battlefield, spell)
 {
 }
+
+DATA(0x00aceeb8)
+static t_external_string const k_text_too_close("too_close.spells");
 
 VA(0x0087a590, 0x1dd)
 bool t_summon_obstacle::can_cast_here(t_map_point_2d const& cell, std::string* reason) const

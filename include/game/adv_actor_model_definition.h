@@ -6,6 +6,7 @@
 
 #include "actor_model_definition.h"
 #include "adv_actor_action.h"
+#include "resource_traits.h"
 
 // Evidence: the largest footprint is not known; the debug build has a limit from 1 to 127.
 struct t_adv_actor_model_definition_traits
@@ -51,6 +52,14 @@ public:
 
 private:
 	t_screen_point m_flag_offset;
+};
+
+template <>
+class t_resource_traits<t_adv_actor_model_definition>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 bool read(std::streambuf& stream, t_adv_actor_model_definition& definition);

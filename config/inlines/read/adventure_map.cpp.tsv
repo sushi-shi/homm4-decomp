@@ -67,3 +67,4 @@ t_adventure_map::update_shroud_transition_maps()	91aa3d7cb442	h4-codecs	exact wi
 t_adventure_map::use_replay_shroud()	8f33caa6c2b6	h4-codecs	exact with both; get_current_player for the player as in 2002, the test of the two sizes is Complete's
 t_adventure_map::write(std::streambuf &, t_progress_handler *, t_counted_ptr<t_saved_combat>)	7f697608da16	h4-codecs	exact with both; the header, the caravans and the counted saved combat are Complete's
 t_adventure_map::write_caravans(std::streambuf &) const	b580f2115cbe	h4-codecs	exact with both; the next number and the cache are Complete's
+t_adventure_map::~t_adventure_map()	480262753721	h4-codecs	exact with both; the loop over the players is Complete's, the rest are destructors of members

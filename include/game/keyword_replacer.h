@@ -8,12 +8,15 @@
 #include "string_insensitive_compare.h"
 
 struct t_skill;
+class t_external_string;
 class t_material_array;
 
 enum t_creature_type;
 enum t_material;
 enum t_skill_mastery;
 enum t_skill_type;
+
+extern t_external_string const k_text_and;
 
 class t_keyword_replacer
 {

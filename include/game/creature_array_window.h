@@ -137,6 +137,7 @@ public:
 	{
 		m_drag_validate_handler = handler;
 	}
+	bool is_slot_highlighted(int slot);
 	void set_highlight(int slot, bool highlighted);
 	void set_select_handler(t_handler_2<t_creature_array_window*, int> handler)
 	{

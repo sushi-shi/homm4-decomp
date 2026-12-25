@@ -549,6 +549,17 @@ void t_creature_array_window::toggle_highlight(int slot)
 	windows.m_highlight->set_visible(!highlighted);
 }
 
+// Dead in retail (never called).
+bool t_creature_array_window::is_slot_highlighted(int slot)
+{
+	if (slot < 0 || slot > t_creature_array::k_size)
+		return false;
+
+	t_creature_windows& windows = m_windows[slot];
+
+	return windows.m_highlight->is_visible();
+}
+
 VA(0x00645800, 0x160)
 void t_creature_array_window::set_army(t_creature_array* army)
 {

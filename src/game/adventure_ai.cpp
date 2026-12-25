@@ -317,10 +317,7 @@ void request_player(t_adventure_map& map, t_player const* player, bool always)
 class t_value_pathfinding_subject : public t_creature_array
 {
 public:
-	t_value_pathfinding_subject(t_adventure_map* map, t_adventure_object const* object, int owner_number)
-		: m_map(map), m_object(object), m_owner_number(owner_number)
-	{
-	}
+	t_value_pathfinding_subject(t_adventure_map* map, t_adventure_object const* object, int owner_number);
 
 	virtual t_adventure_map* get_map() const;
 	virtual int              get_movement(bool at_sea) const;
@@ -333,6 +330,11 @@ private:
 	t_adventure_object const* m_object;
 	int                       m_owner_number;
 };
+
+t_value_pathfinding_subject::t_value_pathfinding_subject(t_adventure_map* map, t_adventure_object const* object, int owner_number)
+	: m_map(map), m_object(object), m_owner_number(owner_number)
+{
+}
 
 VA(0x004799d0, 0x4)
 t_adventure_map* t_value_pathfinding_subject::get_map() const
@@ -399,10 +401,7 @@ class t_ai_army_mover : public t_army_mover
 {
 public:
 	t_ai_army_mover(t_adventure_map_window* window, t_army* army, t_adventure_ai* ai,
-	                t_adventure_path_finder const* path_finder, bool can_change)
-		: t_army_mover(window, army, true, path_finder), m_can_change(can_change), m_ai(ai)
-	{
-	}
+	                t_adventure_path_finder const* path_finder, bool can_change);
 
 protected:
 	virtual void on_starting_new_square();
@@ -410,6 +409,12 @@ protected:
 	bool            m_can_change;
 	t_adventure_ai* m_ai;
 };
+
+t_ai_army_mover::t_ai_army_mover(t_adventure_map_window* window, t_army* army, t_adventure_ai* ai,
+                                 t_adventure_path_finder const* path_finder, bool can_change)
+	: t_army_mover(window, army, true, path_finder), m_can_change(can_change), m_ai(ai)
+{
+}
 
 VA(0x00479a50, 0x1a3)
 void t_ai_army_mover::on_starting_new_square()
@@ -426,10 +431,7 @@ class t_ai_progress_bar : public t_basic_dialog
 public:
 	t_ai_progress_bar(t_window* parent, char const* bar_name, char const* text);
 
-	t_progress_handler* get_handler()
-	{
-		return m_bar;
-	}
+	t_progress_handler* get_handler();
 
 private:
 	t_progress_bar* m_bar;
@@ -446,6 +448,11 @@ t_ai_progress_bar::t_ai_progress_bar(t_window* parent, char const* bar_name, cha
 
 	open(t_screen_point(rect.right, rect.bottom), rect, true, k_align_center, false);
 	move(t_screen_point((rect.width() - get_width()) / 2, rect.height() - get_height()));
+}
+
+t_progress_handler* t_ai_progress_bar::get_handler()
+{
+	return m_bar;
 }
 
 VA(0x0047a2d0, 0x42)
@@ -493,6 +500,14 @@ struct t_creation_info
 	float                              value; // of its best destination
 };
 
+t_creation_info::t_creation_info(t_creation_info const& other)
+{
+	town = other.town;
+	value = other.value;
+	purchaser = other.purchaser;
+	army = other.army;
+}
+
 // Hires for the garrison what it can, but does not pay yet.
 VA(0x0047a440, 0x1f1)
 t_creation_info::t_creation_info(t_counted_ptr<t_town> new_town)
@@ -503,16 +518,8 @@ t_creation_info::t_creation_info(t_counted_ptr<t_town> new_town)
 	purchaser->go_shopping(*town, town->get_garrison(), 0, true);
 }
 
-inline t_creation_info::t_creation_info(t_creation_info const& other)
-{
-	town = other.town;
-	value = other.value;
-	purchaser = other.purchaser;
-	army = other.army;
-}
-
 // The garrison is as it was before.
-inline void t_creation_info::cache_garrison(float new_value)
+void t_creation_info::cache_garrison(float new_value)
 {
 	army->swap_creatures(town->get_garrison());
 	value = new_value;
@@ -978,7 +985,7 @@ namespace
 {
 
 // The weakest army goes first. Returns the army if it can move and is weaker than the best one.
-t_creature_array* determine_best_army(t_creature_array& army, t_creature_array* best, float& best_value, bool& is_last)
+inline t_creature_array* determine_best_army(t_creature_array& army, t_creature_array* best, float& best_value, bool& is_last)
 {
 	if (army.get_movement() > 0 && !army.get_ai_data_cache()->is_sleeping())
 	{
@@ -2434,6 +2441,13 @@ float t_adventure_ai::get_ship_construction_barrier() const
 	return m_ship_value;
 }
 
+// Evidence: in 2002 the class has this function here and get_boat_cost() in the header. The game has none at this place: nothing
+// calls it, or the linker has folded it.
+t_material_array const& t_adventure_ai::get_ship_cost() const
+{
+	return m_ship_cost;
+}
+
 VA(0x00482bc0, 0xc8)
 void t_adventure_ai::visit_town(t_town& town, t_creature_array& army)
 {
@@ -2718,6 +2732,11 @@ bool t_adventure_ai::choose_alternate_destination(t_adv_map_point& destination, 
 		return false;
 	destination = destinations[best];
 	return true;
+}
+
+int t_adventure_ai::get_hero_count() const
+{
+	return m_hero_count;
 }
 
 VA(0x004838e0, 0x264)
@@ -3301,11 +3320,39 @@ void t_ai_army_builder::build_armies(t_creature_array& army, t_creature_array& o
 	m_weak_army.clear();
 }
 
+bool t_ai_army_builder::is_target_stronger() const
+{
+	return m_is_target_stronger;
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 
 VA(0x00485b20, 0x147)
 t_adv_ai_data_cache::t_adv_ai_data_cache()
 {
+}
+
+void t_adv_ai_data_cache::reset_army()
+{
+	m_alignment_modifiers.clear();
+	m_army_values.clear();
+	m_stack_values.clear();
+	m_swap_values.clear();
+	m_town_values.clear();
+	m_distance_maps.clear();
+	m_combat_values.clear();
+	m_combat_losses.clear();
+}
+
+void t_adv_ai_data_cache::reset_player()
+{
+	m_danger_points.clear();
+	m_value_points.clear();
+}
+
+void t_adv_ai_data_cache::reset_danger()
+{
+	m_danger_points.clear();
 }
 
 VA(0x00485c70, 0x54)
@@ -3730,6 +3777,11 @@ t_creature_purchaser::~t_creature_purchaser()
 	}
 }
 
+t_material_array const& t_creature_purchaser::get_cost() const
+{
+	return m_cost;
+}
+
 VA(0x00487d10, 0x77)
 void t_creature_purchaser::calculate_town_purchase_options(t_town const& town)
 {
@@ -3946,7 +3998,6 @@ float t_creature_purchaser::do_best_purchase()
 			continue;
 		}
 
-		// Dead in retail (never read):
 		int              max_count = option->count;
 		t_material_array total_cost = option->cost * max_count;
 

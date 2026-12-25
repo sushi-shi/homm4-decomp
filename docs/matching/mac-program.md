@@ -28,6 +28,11 @@ The Mac program is 2.2.2, Complete is 3.0, and the debug build of October 2002 i
 code that changed. The US program of 2.2 for Windows decides where it can be asked: if Complete still has its code, the version is not
 the reason. Else the row says `version may differ` and stands at the end.
 
+## Code of its own
+
+The Mac has the other byte order. Where Windows writes a whole array with one `write(stream, &m_funds, sizeof(m_funds))`, the Mac needs
+`put` for each number. Network, sound and window code calls the Mac's system. Such rows are `cannot be told`, with that reason.
+
 ## Who decides
 
 Complete's own code first; then 2002, which copied nothing: one call at that place, or the inner ones; the Mac last. A function that has

@@ -12,10 +12,10 @@ name	hash	note
 -::t_graveyard_footprint::is_trigger_cell(const t_map_point_2d &) const	11664b9bcd20	0x520b30: the names are built in place
 -::write_events(std::streambuf &, const std::vector<t_counted_ptr<t_event> > &)	b176d5547c96	0x520b30: the names are built in place
 get_charm_skill_level(const t_hero *, t_skill_type)	65fea23b1575	0x520b30: the names are built in place
-get_charmed_creatures(t_creature_array &, const t_creature_array &, int, const t_hero &)	43fa4d2953ce	all calls equal; two locals more there; mastery + 1 as the index breaks do_charm (99.50)
-get_diplomacy_creatures(t_creature_array &, const t_creature_array &, const t_creature_array &, int, const t_hero &)	93a8b8ab9483	all calls equal; two locals more there, as in get_charmed_creatures
+get_charmed_creatures(t_creature_array &, const t_creature_array &, int, const t_hero &)	60fa2817373e	mastery + 1 stands in the index there (3 bytes; breaks do_charm, 99.50), two locals more that no code uses (6 in front of the first call), and get_skill lies beyond 0x80 in the table of virtual functions (3); every distance has its reason
+get_diplomacy_creatures(t_creature_array &, const t_creature_array &, const t_creature_array &, int, const t_hero &)	963a541e19c1	mastery + 1 stands in the index there (3 bytes), two locals more that no code uses (6 in front of the first call), and get_skill lies beyond 0x80 in the table of virtual functions (3); every distance has its reason
 get_skill_power(const t_hero *, t_skill_type)	11df6605c7e0	0x520b30: the names are built in place
-merge(t_creature_array &, t_creature_array &)	0b88797401de	0x520b30: the names are built in place
+merge(t_creature_array &, t_creature_array &)	74cccfcdb8a7	0x520b30: the names are built in place
 remove(t_creature_array &, const t_creature_array &)	b86d320b869c	0x520b30: the names are built in place
 t_army::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	153888d72510	0x520b30: the names are built in place
 t_army::add_to_owner_army_list()	f7d1e0a128cd	0x520b30: the names are built in place
@@ -31,7 +31,7 @@ t_army::change_movement(int)	94a3fb799d84	0x520b30: the names are built in place
 t_army::compute_initial_alignment_and_xp()	2f8b2ff1c305	0x520b30: the names are built in place
 t_army::compute_scouting_range() const	24ffed26e685	0x520b30: the names are built in place
 t_army::destroy()	98e190ee0a4b	0x520b30: the names are built in place
-t_army::do_charm(t_army *, t_adventure_frame *)	abf2c6adf279	all calls equal; most places are locals beyond 0x80; open: +12 at the first creature array and a float copied in front of the price
+t_army::do_charm(t_army *, t_adventure_frame *)	13e8d213c150	compiled without Complete's messages for the other player, with the case ok in front of buy, the full army dialog made here, `continue` in the loop of the costs, the result of the dialog and own_experience as locals, charm_value = gain without the experience: all distances equal but two; left: 1 byte in the lines on charm_resistance and diplomacy_resistance, and a call without argument on a far object where Complete has empty() and create_army for the diplomacy creatures
 t_army::execute_script(t_army_scriptable_event, t_army *)	d50ac8922ebd	equal but for execute, which was virtual in 2002 (+12), and two locals more there
 t_army::expend_all_movement()	684a862594b6	0x520b30: the names are built in place
 t_army::expend_embarkation_movement()	119186ca8ef7	0x520b30: the names are built in place
@@ -48,7 +48,7 @@ t_army::get_name() const	4dcc09690d8d	0x520b30: the names are built in place
 t_army::get_next_step_cost() const	8be1221959a2	0x520b30: the names are built in place
 t_army::get_owner_color() const	e168367e5e01	0x520b30: the names are built in place
 t_army::get_owner_number() const	1f667e41304c	0x520b30: the names are built in place
-t_army::get_player_color() const	e168367e5e01	2002 only hands on the result of one function; the initial color is Complete's
+t_army::get_player_color() const	e168367e5e01	compiled with return get_owner_color(): equal, and exact in the game too
 t_army::get_respawn_data() const	5c04f696c509	0x520b30: the names are built in place
 t_army::get_scouting_range() const	755c5a6d01a1	0x520b30: the names are built in place
 t_army::get_subimage_depth_offset(int) const	293a84fd343e	0x520b30: the names are built in place
@@ -60,7 +60,7 @@ t_army::is_graveyard() const	d67b9055bab6	0x520b30: the names are built in place
 t_army::is_removable() const	11664b9bcd20	0x520b30: the names are built in place
 t_army::is_triggered_by(const t_creature_array &) const	9560b24499e5	0x520b30: the names are built in place
 t_army::is_visible_to(int) const	dad90f9d09e7	see the comment at ai_value: the point is copied twice in 2002, a local breaks retail
-t_army::leave_boat(const t_level_map_point_2d &)	f878734b7f22	equal but for the old position, which Complete keeps for its recorded event; 2002 hands get_position() to place
+t_army::leave_boat(const t_level_map_point_2d &)	f878734b7f22	compiled without the event for the playback and its local for the old position: equal
 t_army::move(const t_level_map_point_2d &)	52943fa6ffe5	0x520b30: the names are built in place
 t_army::on_begin_turn()	d274928887f6	0x520b30: the names are built in place
 t_army::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	512ac417b589	0x520b30: the names are built in place
@@ -88,18 +88,18 @@ t_army::subimage_is_underlay(int) const	ac1212019465	0x520b30: the names are bui
 t_army::t_army()	fba4fbabe73e	0x520b30: the names are built in place
 t_army::t_army(t_army *)	03bcaff57d22	0x520b30: the names are built in place
 t_army::t_army(t_creature_array *)	fba4fbabe73e	0x520b30: the names are built in place
-t_army::t_army(t_creature_type, int, int, int, int, t_patrol_type, unsigned char, t_adv_map_point)	2e81cf75c444	0x520b30: the names are built in place
+t_army::t_army(t_creature_type, int, int, int, int, t_patrol_type, unsigned char, t_adv_map_point)	63b34615f3ce	0x520b30: the names are built in place
 t_army::t_army(t_town_type)	f1623ec3063c	0x520b30: the names are built in place
 t_army::t_events::read_built_in_events_from_map(std::streambuf &, int)	65492025cbb5	0x520b30: the names are built in place
 t_army::t_events::read_from_map(std::streambuf &, int)	11da065a8af8	0x520b30: the names are built in place
 t_army::t_events::t_events()	fb3b0e40311a	derives from t_uncopyable, as the call in 2002 shows: equal now
 t_army::take_events(t_events &)	4395e7862de6	0x520b30: the names are built in place
-t_army::touch_armies(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *, const t_adv_map_point &)	cd8518cfeb3b	self is a pointer to the army and the angle a local, as in 2002; there use_quick_combat() stands in front of do_charm, and the computer's armies only shuffle
+t_army::touch_armies(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *, const t_adv_map_point &)	801207894e39	compiled without the event for the playback, the seaman's hat, the test for the selected army, the graveyards of the computer, with use_quick_combat() in a local in front of do_charm: 87 calls each; left: -4 at the update behind the move, -2 at the first script, -6 and -8 at the two values, the last test for the computer (one get_owner less, 93 bytes) and two calls more behind it, not known
 t_army::trigger_event(t_army &)	112530839e3e	all calls equal, one local more there
 t_army::trigger_events()	89ad4b88b9bc	0x520b30: the names are built in place
 t_army::update_frame()	638177daa1b2	0x520b30: the names are built in place
 t_army::update_scouting_range()	17333cb064e1	0x520b30: the names are built in place
-t_army::update_state()	3edf7191b14c	2002 makes the model from the creature or the hero itself (seven calls) and returns where Complete reports the change; up to there equal
+t_army::update_state()	3edf7191b14c	compiled with `t_creature* creature = leader.get_creature()` in front of is_boat(), get_adv_model for the creature's type or for the hero's town, sex and model (hero in a local), return where nothing changes and the event at the end without its second argument: equal
 t_army::write_built_in_events(std::streambuf &) const	1168a4f22db5	0x520b30: the names are built in place
 t_army::write_object(std::streambuf &) const	0e1acf222928	0x520b30: the names are built in place
 t_army::~t_army()	b4f911769096	0x520b30: the names are built in place

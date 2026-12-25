@@ -8,15 +8,15 @@ can_affect_target(const t_abstract_combat_creature *, t_spell, const t_abstract_
 can_cast(const t_combat_creature &, t_spell, const t_combat_creature &, std::string *)	3a2a9a3caa8b	read beside 2002, nothing lost
 can_see(const t_combat_creature &, t_spell, const t_combat_creature &, std::string *)	74afc8c3dbcf	equal to 2002: the help stands inside the if; before: same length, other order; not found
 check_bodies(const t_abstract_combat_creature &, std::string *)	40ea1eb033bf	read beside 2002, nothing lost
-check_cancellation(const t_abstract_combat_creature &, std::string *)	acd767a935c8	read beside 2002, nothing lost
+check_cancellation(const t_abstract_combat_creature &, std::string *)	f9c5f47b4afc	read beside 2002, nothing lost
 check_creature_type(t_spell, const t_abstract_combat_creature *, const t_abstract_combat_creature &, std::string *)	0a9d89d3ef89	read beside 2002, nothing lost
 check_dispel(const t_abstract_combat_creature &, std::string *)	9980b845bbd9	read beside 2002, nothing lost
 check_divine_intervention(const t_abstract_combat_creature &)	9d0103595fe0	equal to 2002: the loop stands inside the if on the wounds; before: same length, other order of the loop; not found
 check_drain_life(const t_abstract_combat_creature *, const t_abstract_combat_creature &)	d38083de50e5	equal to 2002: an if of its own for the caster itself; before: one byte; the return of a condition
-check_existing(const t_abstract_combat_creature *, t_spell, const t_abstract_combat_creature &, std::string *)	b976f6850bf1	as 2002, everything inside is_active; the 22 bytes are the two hypnotisms, Complete's; before: 22 bytes shorter in 2002; not found
+check_existing(const t_abstract_combat_creature *, t_spell, const t_abstract_combat_creature &, std::string *)	1ab49edb3198	as 2002, everything inside is_active; the 22 bytes are the two hypnotisms, Complete's; before: 22 bytes shorter in 2002; not found
 check_exorcism(const t_abstract_combat_creature &, std::string *)	7ec27a226f3b	read beside 2002, nothing lost
 check_holy_water(const t_abstract_combat_creature *, const t_abstract_combat_creature &, std::string *)	749d0d728648	read beside 2002, nothing lost
-check_illusion(const t_abstract_combat_creature &, t_spell, const t_abstract_combat_creature &, std::string *)	846e9ebd1d35	read beside 2002, nothing lost
+check_illusion(const t_abstract_combat_creature &, t_spell, const t_abstract_combat_creature &, std::string *)	0a3239507feb	read beside 2002, nothing lost
 check_immunity(t_spell, const t_abstract_combat_creature &, std::string *)	dd528f95aa20	read beside 2002, nothing lost
 check_line_of_sight(const t_combat_creature &, t_spell, const t_combat_creature &, std::string *)	e441ee78f613	read beside 2002, nothing lost
 check_line_of_sight(const t_combat_creature &, t_spell, const t_map_point_2d &, std::string *)	63c1e60587ba	read beside 2002, nothing lost
@@ -26,12 +26,12 @@ check_resistance(const t_abstract_combat_creature *, t_spell, const t_abstract_c
 check_resurrection(t_battlefield &, const t_combat_creature &, std::string *)	279087d6a607	read beside 2002, nothing lost
 check_song_of_peace(const t_combat_creature &, t_spell, std::string *)	739e424b9a9a	read beside 2002, nothing lost
 check_specific_spell(t_battlefield &, const t_combat_creature *, t_spell, const t_combat_creature &, std::string *)	bd8a64129830	read beside 2002, nothing lost
-check_spell(const t_abstract_combat_creature *, t_spell, const t_abstract_combat_creature &, std::string *)	8aefeb948dd5	read beside 2002, nothing lost
+check_spell(const t_abstract_combat_creature *, t_spell, const t_abstract_combat_creature &, std::string *)	228340c23964	read beside 2002, nothing lost
 check_steal_enchantment(const t_combat_creature &, const t_combat_creature &, std::string *)	7dc086c63cce	equal to 2002: an assert is_active and a continue were lost; before: 2002 has the second function written out in the loop and one assert more on the return value; not found
 check_steal_enchantment(const t_combat_creature &, t_spell)	1c07bdbec4de	equal to 2002
 check_target_ownership(const t_combat_creature &, t_spell, const t_combat_creature &, std::string *)	a18a28cf7612	read beside 2002, nothing lost
 contains_enemies(const t_combat_creature &, t_spell, const t_combat_creature_list &, std::string *)	29609a9ed804	read beside 2002, nothing lost
 protective_spell(std::string *, t_spell, const std::string &)	f90d58c85e44	read beside 2002, nothing lost
-replace_spell_keywords(const std::string &, const t_combat_creature &, t_spell, const t_combat_creature *)	0fbaee9d315c	read beside 2002, nothing lost
+replace_spell_keywords(const std::string &, const t_combat_creature &, t_spell, const t_combat_creature *)	10c74a8c22a4	read beside 2002, nothing lost
 set_help(std::string *, const std::string &)	94289e710df3	equal to 2002
 set_help(std::string *, const t_abstract_combat_creature &, const std::string &, const std::string &)	574ac9c6f750	equal to 2002: everything inside help != 0; before: same length, other order; not found

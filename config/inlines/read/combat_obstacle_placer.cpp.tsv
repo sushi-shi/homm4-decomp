@@ -6,7 +6,7 @@ get_weighting(t_obstacle_type)	568c7da0e4d5	equal to 2002
 read_adjacent_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	f9a08644577d	equal to 2002
 read_overlap_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	183eec64ee54	equal to 2002
 read_terrain_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	15cef1cec0a8	equal to 2002
-read_weights(t_obstacle_weighting *)	2468d7b0c0bf	2002's while with row++ at the end is back; what is left is the place of locals (other names there) and section, which 2002 sets at its declaration (99.56 for Complete)
+read_weights(t_obstacle_weighting *)	ea8895391bc5	equal to 2002: section set at its declaration too, continue for a word that names no obstacle, type_columns as the name (its place in the frame); before: 2002's while with row++ at the end is back; what is left is the place of locals (other names there) and section, which 2002 sets at its declaration (99.56 for Complete)
 t_combat_obstacle_placer::clear_rect(const t_map_rect_2d &)	638249c846c2	equal to 2002
 t_combat_obstacle_placer::clear_start_positions()	0e5afc514200	equal to 2002
 t_combat_obstacle_placer::cut_path(const t_map_point_2d &, const t_map_point_2d &, int)	2082a2e29143	2002 has one random generator for the program, without the numbers behind the bounds: -10 for the call and its arguments

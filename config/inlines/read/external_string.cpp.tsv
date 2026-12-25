@@ -5,4 +5,4 @@ name	hash	note
 -::t_compare_keys::operator()(const t_key_and_text &, const t_key_and_text &) const	93f3a13c4f01	read beside 2002, nothing lost
 t_external_string::add_table(const t_string_table &)	defe8d7c39b6	read beside 2002, nothing lost
 t_external_string::load_string()	daee26a7d02f	read beside 2002, nothing lost
-t_external_string::t_external_string(const std::string &)	3d7fbb1a79d6	2002 also enters the text in a shared list for load_all; Complete dropped it
+t_external_string::t_external_string(const std::string &)	3d7fbb1a79d6	m_is_loaded is set in front of the body, as in 2002 (put in); compiled with 2002's list of all these texts (m_list = get_list(), push_front(this)) in place of nothing: equal

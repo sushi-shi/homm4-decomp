@@ -123,6 +123,7 @@ public:
 	void net_send_retreat();
 	void new_game();
 	void process_retreat_messages();
+	void quit();
 	void remove_termination_listener(t_combat_termination_listener* listener);
 	bool save_game(); // false if the player has canceled it
 	void show_communications_failure();
@@ -161,7 +162,7 @@ private:
 	void cancel_spell_click(t_button* button);
 	void cast_spell_click(t_button* button);
 	void create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
-	                        t_town_type defender_boat_type, int seed);
+	                        t_town_type defender_boat_type, long seed);
 	void create_buttons(t_window* background);
 	void create_displays(t_window* background);
 	void defend_click(t_button* button);

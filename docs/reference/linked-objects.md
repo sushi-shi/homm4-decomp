@@ -12,7 +12,7 @@ part of it with Visual C++ 6.0 as it was released.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | 11/8966 | 590 | 382 | 637 | 643 | 643 | | the game's C++, Service Pack 5 |
 | 11/8168 | | 235 | | | | | the same, compiled by the localizer |
-| 10/8966 | 1 | 1 | 8 | 9 | 0 | **9** | C files of the game's project |
+| 10/8966 | 1 | 1 | 8 | 9 | 3 | **6** | C files of the game's project |
 | 10/8447 | 11 | 11 | 13 | 13 | 13 | | zlib |
 | 10/8047, 10/8168 | 156 | 156 | 154 | 154 | 152 | **2** | the runtime in C |
 | 11/8047 | 27 | | 27 | 27 | 27 | | the runtime in C++; 1.1 has it among 11/8168 |
@@ -26,13 +26,14 @@ part of it with Visual C++ 6.0 as it was released.
 | 29/8830 | 1 | 1 | 1 | 1 | 1 | | the identifiers of DirectX 8 |
 | 48/9044 | 1 | 1 | 1 | 1 | 1 | | one object of Miles |
 | 6/1735, 6/1720 | 1 | 1 | 1 | 1 | 1 | | the resources |
-| together | 1,062 | 1,072 | 1,149 | 1,156 | 1,104 | 52 | |
+| together | 1,062 | 1,072 | 1,149 | 1,156 | 1,107 | 49 | |
 
 What follows from the lines that are missing:
 
 - **All C++ files are there.** What is missing of the game's project is C.
 - **Nine C files.** One is in every version. The others came between 1.1 (July 2002) and 2.2 (9 October 2002), together with the
-  data of the GameSpy library that [gaps.tsv](../../config/retail/gaps.tsv) lists. The Traditional Chinese 3.0, which its localizer
+  data of the GameSpy library. Three of them hold its initialized data, which `src/game/gamespy_*.c` now supplies; what the others
+  have in .bss is in [gaps.tsv](../../config/retail/gaps.tsv). The Traditional Chinese 3.0, which its localizer
   compiled with Visual C++ 6.0 as it was released, has no object of 10/8966. So they seem to be source files in the project and not
   a finished library.
 - **Someone called `clock()`** in a function that was dropped. The program has `__inittime` (0x8e394c), which only the table of
@@ -40,4 +41,4 @@ What follows from the lines that are missing:
   its result. They are one of the two objects in C and the one in assembler, and `__inittime` is the only user of the import
   `GetSystemTimeAsFileTime`, which ours lacks. 1.0 and 1.1 lack it too.
 - **18 further imports** are named by dropped functions only, so the import table does not have them.
-- In the code the missing objects cost only `__inittime` and `__alldiv`, 0x35 and 0xaa bytes. In the data they are the gaps.
+- In the code the missing objects cost only `__inittime` and `__alldiv`, 0x35 and 0xaa bytes. In the data they are the gap in .bss.

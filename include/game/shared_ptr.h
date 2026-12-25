@@ -3,7 +3,6 @@
 #ifndef SHARED_PTR_H
 #define SHARED_PTR_H
 
-
 #include <memory>
 
 class t_shared_ptr_base

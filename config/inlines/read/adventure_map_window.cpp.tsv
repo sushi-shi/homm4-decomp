@@ -33,6 +33,6 @@ t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover>, bool)	1075
 t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter>)	96efe67136e7	2002 has four calls more (a method of the window first, then two on a member); all gone in Complete
 t_adventure_map_window::t_adventure_map_window(const t_screen_rect &, t_adventure_frame *)	83f7dace8700	the last window is a t_window*; exact with SP5 and RTM
 t_adventure_map_window::update_cursor()	119ff8fb7da6	equal to 2002 now: the client rectangle in a local
-t_adventure_map_window::update_cursor(t_screen_point)	06c71230a517	equal to 2002 now: the client rectangle in a local
+t_adventure_map_window::update_cursor(t_screen_point)	10edda1a8182	equal to 2002 now: the client rectangle in a local
 t_adventure_map_window::use_boat_cursors() const	771a13fe91bf	read beside 2002, nothing lost
 t_adventure_map_window::~t_adventure_map_window()	6a7c217110b7	read beside 2002, nothing lost

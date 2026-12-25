@@ -280,17 +280,16 @@ void t_town_list_window::set_scrollbar()
 
 void t_town_list_window::set_highlight(int selected)
 {
-	int index;
 	int i;
 
 	m_selected = selected;
-	index = m_selected - m_first_visible;
+	selected = m_selected - m_first_visible;
 	for (i = 0; i < m_items.size(); i++)
 	{
 		t_item& item = m_items[i];
 
-		item.frame->set_visible(i != index);
-		item.highlight->set_visible(i == index);
+		item.frame->set_visible(i != selected);
+		item.highlight->set_visible(i == selected);
 	}
 }
 

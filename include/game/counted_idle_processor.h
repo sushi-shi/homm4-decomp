@@ -15,10 +15,6 @@ public:
 		: t_idle_processor(0, delay)
 	{
 	}
-	t_counted_idle_processor(unsigned long suspend_count, unsigned long delay)
-		: t_idle_processor(suspend_count, delay)
-	{
-	}
 };
 
 #endif

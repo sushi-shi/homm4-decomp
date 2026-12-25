@@ -92,6 +92,14 @@ int const k_map_version = 4;
 int const k_version = 19;
 int const k_max_spell_level = 5;
 int const k_start_portal_experience = 350;
+int const k_daily_portal_experience = 100;
+int const k_weekly_portal_experience = k_daily_portal_experience * k_days_in_week;
+
+// The gold of a day.
+int const k_village_hall_gold = 500;
+int const k_town_hall_gold = 750;
+int const k_city_hall_gold = 1000;
+int const k_grail_gold = 3000;
 
 // What a town is worth for the computer.
 DATA(0x00995d10)
@@ -1124,8 +1132,8 @@ void t_town::set_terrain()
 	{
 		for (point.column = 0; point.column <= size.column; point.column++)
 		{
-			if (point.row < size.row && model.is_left_edge_trigger(point)
-			    || point.column < size.column && model.is_right_edge_trigger(point))
+			if ((point.row < size.row && model.is_left_edge_trigger(point))
+			    || (point.column < size.column && model.is_right_edge_trigger(point)))
 			{
 				found = true;
 				break;
@@ -1379,7 +1387,7 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 			}
 			if (building == k_building_stables)
 			{
-				if (arrays[index]->add_move_bonus(amount, type, 7) && show)
+				if (arrays[index]->add_move_bonus(amount, type, k_days_in_week) && show)
 					is_shown = true;
 				continue;
 			}
@@ -1697,7 +1705,7 @@ void t_town::free_prisoners()
 	bool                      some_freed = false;
 	bool                      some_unfreed = false;
 	t_adventure_map*          map = get_map();
-	t_adventure_frame*        frame = get_adventure_frame();
+	t_adventure_frame*        frame = get_adventure_frame(); // Dead in retail (never read)
 	t_counted_ptr<t_hero>     hero;
 	t_hero_keyword_replacer   freed;
 	t_hero_keyword_replacer   unfreed;
@@ -1856,12 +1864,12 @@ t_army_array* t_town::get_adjacent_armies()
 VA(0x00898310, 0xd0)
 int t_town::get_growth(t_town_building building) const
 {
-	t_player* owner = get_owner();
+	t_player* owner = get_owner(); // Dead in retail (never read)
 	int       growth;
 
 	if (building == k_building_creature_portal)
 	{
-		growth = 700 * k_population_scale / get_traits(m_portal_creature).experience;
+		growth = k_weekly_portal_experience * k_population_scale / get_traits(m_portal_creature).experience;
 		return growth;
 	}
 
@@ -1931,7 +1939,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	if (building == k_building_creature_portal)
 	{
 		creature = m_portal_creature;
-		base_growth = 700 * k_population_scale / get_traits(creature).experience;
+		base_growth = k_weekly_portal_experience * k_population_scale / get_traits(creature).experience;
 		needs_decimal = number_needs_decimal(base_growth);
 		nobility_growth = 0;
 		breeding_growth = 0;
@@ -1990,9 +1998,9 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	std::string       text;
 	std::string       label;
 	char const*       format = needs_decimal ? "%.1lf" : "%.0lf";
-	t_creature_traits traits = get_traits(creature);
+	t_creature_traits creature_traits = get_traits(creature);
 
-	title = replace_keywords(k_weekly_growth_title, "%Creature", traits.name);
+	title = replace_keywords(k_weekly_growth_title, "%Creature", creature_traits.name);
 	text = replace_keywords(k_base_growth, "%growth", format_string(format, base_growth * (1.0 / k_population_scale)));
 	if (nobility_growth != 0)
 	{
@@ -2021,7 +2029,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	double number = total_growth * (1.0 / k_population_scale);
 
 	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures",
-	                         number > 1.0 ? traits.plural_name : traits.name);
+	                         number > 1.0 ? creature_traits.plural_name : creature_traits.name);
 
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(window);
 
@@ -2085,7 +2093,7 @@ void t_town::preprocess_new_day()
 			if (!has(building))
 				continue;
 
-			int growth = get_growth(building) / 7;
+			int growth = get_growth(building) / k_days_in_week;
 
 			m_population[building - k_building_dwelling_1] += growth;
 		}
@@ -2241,7 +2249,7 @@ void t_town::process_new_day()
 	give_spell_points(*this, restored, maximum);
 	aid_adjacent_armies(this, restored, maximum);
 	if (has(k_building_creature_portal))
-		m_portal_experience += 100;
+		m_portal_experience += k_daily_portal_experience;
 	if (get_owner_number() < 0)
 	{
 		neutral_growth();
@@ -2336,13 +2344,13 @@ int t_town::get_gold_production() const
 	int result;
 
 	if (has(k_building_city_hall))
-		result = 1000;
+		result = k_city_hall_gold;
 	else if (has(k_building_town_hall))
-		result = 750;
+		result = k_town_hall_gold;
 	else
-		result = 500;
+		result = k_village_hall_gold;
 	if (has(k_building_grail))
-		result += 3000;
+		result += k_grail_gold;
 	return result;
 }
 
@@ -2379,11 +2387,11 @@ void t_town::place(t_adventure_map& map, t_adv_map_point const& point)
 	while (is_enabled(hall) && hall <= k_building_city_hall)
 		enum_incr(hall);
 	if (hall == k_building_city_hall)
-		income = 1000;
+		income = k_city_hall_gold;
 	else if (hall == k_building_town_hall)
-		income = 750;
+		income = k_town_hall_gold;
 	else
-		income = 500;
+		income = k_village_hall_gold;
 	map.add_to_total_income(income);
 	map.add(this);
 }
@@ -2439,7 +2447,7 @@ void t_town::set_start_population()
 			m_population[building - k_building_dwelling_1] = get_traits(creature).growth * k_population_scale;
 		}
 	}
-	m_portal_experience = 700;
+	m_portal_experience = k_weekly_portal_experience;
 }
 
 VA(0x0089a710, 0x37b)
@@ -3032,7 +3040,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	}
 	if (version == 8 || version == 9)
 	{
-		bool unused = get<bool>(stream);
+		bool unused = get<bool>(stream); // Dead in retail (never read): only these two versions have it
 	}
 	if (version < 12)
 		m_prisoners.clear();
@@ -3115,29 +3123,29 @@ bool t_town::process_timed_events(t_adventure_map& map, bool new_day)
 		if (event->is_active_on_day(map.get_day()) && &map.get_current_player() == get_owner()
 		    && event->ownership_test(get_owner()))
 		{
-			if (!new_day && event->has_executed())
-				continue;
-
-			t_counted_ptr<t_adventure_frame> frame = get_adventure_frame();
-
-			result = true;
-			event->set_execution_flag();
-			event->execute_effects(map.get_current_player(), frame);
-			if (frame)
-				frame->update();
-
-			t_abstract_script_action const& script = event->get_script();
-
-			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
-			if (map.is_game_over())
-				return false;
-			if (frame)
-				frame->update();
-			post_execute_validate(this);
-			if (t_abstract_script_action::pending_removal())
+			if (new_day || !event->has_executed())
 			{
-				t_abstract_script_action::clear_removal();
-				event = new t_ownable_timed_event;
+				t_counted_ptr<t_adventure_frame> frame = get_adventure_frame();
+
+				result = true;
+				event->set_execution_flag();
+				event->execute_effects(map.get_current_player(), frame);
+				if (frame)
+					frame->update();
+
+				t_abstract_script_action const& script = event->get_script();
+
+				script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
+				if (map.is_game_over())
+					return false;
+				if (frame)
+					frame->update();
+				post_execute_validate(this);
+				if (t_abstract_script_action::pending_removal())
+				{
+					t_abstract_script_action::clear_removal();
+					event = new t_ownable_timed_event;
+				}
 			}
 		}
 		else if (new_day)
@@ -3206,25 +3214,24 @@ bool t_town::process_triggerable_events(t_adventure_map& map, std::string const&
 	{
 		t_counted_ptr<t_ownable_triggerable_event>& event = m_triggerable_events[i];
 
-		if (string_insensitive_compare(event->get_name(), name) != 0)
-			continue;
-		if (!event->ownership_test(get_owner()))
-			continue;
-		result = true;
-		event->execute_effects(map.get_current_player(), get_adventure_frame());
-		get_adventure_frame()->update();
-
-		t_abstract_script_action const& script = event->get_script();
-
-		script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
-		if (map.is_game_over())
-			return false;
-		get_adventure_frame()->update();
-		post_execute_validate(this);
-		if (t_abstract_script_action::pending_removal())
+		if (string_insensitive_compare(event->get_name(), name) == 0 && event->ownership_test(get_owner()))
 		{
-			t_abstract_script_action::clear_removal();
-			event = new t_ownable_triggerable_event;
+			result = true;
+			event->execute_effects(map.get_current_player(), get_adventure_frame());
+			get_adventure_frame()->update();
+
+			t_abstract_script_action const& script = event->get_script();
+
+			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
+			if (map.is_game_over())
+				return false;
+			get_adventure_frame()->update();
+			post_execute_validate(this);
+			if (t_abstract_script_action::pending_removal())
+			{
+				t_abstract_script_action::clear_removal();
+				event = new t_ownable_triggerable_event;
+			}
 		}
 	}
 	for (i = 0; i < k_size; i++)
@@ -3252,14 +3259,14 @@ bool t_town::find_new_ship_position(t_adv_map_point& result, bool ignore_objects
 	result.on_bridge = false;
 	rect.top_left.row = position.row + size.row;
 	rect.top_left.column = position.column - 3;
-	rect.bottom_right.row = rect.top() + 3;
+	rect.bottom_right.row = rect.top_left.row + 3;
 	rect.bottom_right.column = position.column + size.column + 3;
 	if (::find_new_ship_position(m_map, result, rect, ignore_objects))
 		return true;
 	rect.top_left.row = position.row - 3;
 	rect.top_left.column = position.column + size.column;
 	rect.bottom_right.row = position.row + size.row;
-	rect.bottom_right.column = rect.left() + 3;
+	rect.bottom_right.column = rect.top_left.column + 3;
 	if (::find_new_ship_position(m_map, result, rect, ignore_objects))
 		return true;
 	rect.top_left.row = position.row;
@@ -3272,7 +3279,9 @@ bool t_town::find_new_ship_position(t_adv_map_point& result, bool ignore_objects
 	rect.top_left.column = position.column - 3;
 	rect.bottom_right.row = position.row;
 	rect.bottom_right.column = position.column + size.column;
-	return ::find_new_ship_position(m_map, result, rect, ignore_objects);
+	if (::find_new_ship_position(m_map, result, rect, ignore_objects))
+		return true;
+	return false;
 }
 
 static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& result, t_map_rect_2d const& rect,
@@ -3414,7 +3423,7 @@ void t_town::read_postplacement(t_adventure_map& map)
 VA(0x0089e1a0, 0x8)
 void t_town::use_up_mana_vortex()
 {
-	m_mana_vortex_delay = 7;
+	m_mana_vortex_delay = k_days_in_week;
 }
 
 DATA(0x00acfa28)
@@ -3576,9 +3585,10 @@ void t_town::kill_arrived_caravans(t_army* army)
 	{
 		t_adv_map_point position = army->get_position();
 
-		hero->hero->execute_script(k_hero_event_lose_combat,
-		                           t_script_context_hero(map.get(), hero->hero, hero->caravan.get(), hero->caravan->get_owner(),
-		                                                 army, get_owner(), &position));
+		t_script_context_hero context(map.get(), hero->hero, hero->caravan.get(), hero->caravan->get_owner(), army, get_owner(),
+		                              &position);
+
+		hero->hero->execute_script(k_hero_event_lose_combat, context);
 		if (map->is_game_over())
 			return;
 	}

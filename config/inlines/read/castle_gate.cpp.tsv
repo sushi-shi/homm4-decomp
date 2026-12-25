@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::t_gate_sound_set::play(t_town_type) const	c9db04fa22af	equal to 2002
+-::t_gate_sound_set::play(t_town_type) const	1b5554351bfe	equal to 2002
 -::t_gate_sound_set::t_gate_sound_set(const std::string &)	10a9ddb10b38	equal to 2002
 get_gate_cache(t_town_type, t_town_image_level, int, double)	692e75126f95	equal to 2002
 t_castle_gate::apply_damage(t_battlefield &, bool)	550424184a28	equal to 2002
 t_castle_gate::belongs_to(bool) const	bae4695ca920	equal to 2002
 t_castle_gate::change_model(const t_combat_object_model_cache &)	7fc91060b1f0	equal to 2002
 t_castle_gate::controlled_by(bool) const	bae4695ca920	equal to 2002
-t_castle_gate::flinch(const t_combat_creature &, const t_combat_action_message &)	7a34064ee919	equal to 2002
+t_castle_gate::flinch(const t_combat_creature &, const t_combat_action_message &)	27deb2e418ff	equal to 2002
 t_castle_gate::get_object_name() const	5837a25523ae	equal to 2002
 t_castle_gate::get_object_type() const	8d523b9e9bda	equal to 2002
 t_castle_gate::get_open_rect() const	28c705c4d04b	equal to 2002

@@ -29,10 +29,10 @@ name	hash	note
 -::t_map_pane::left_button_down(const t_mouse_event &)	4fc4111c373b	read beside 2002, nothing lost
 -::t_map_pane::left_button_up(const t_mouse_event &)	51a6509ff9bf	read beside 2002, nothing lost
 -::t_map_pane::mouse_move(const t_mouse_event &)	93de05160bca	read beside 2002, nothing lost
--::t_map_pane::move_icons(const t_screen_point &)	120310cd5785	read beside 2002, nothing lost
+-::t_map_pane::move_icons(const t_screen_point &)	fae2c3c9fccf	read beside 2002, nothing lost
 -::t_map_pane::move_viewport(const t_screen_point &)	e1847a3bde78	read beside 2002, nothing lost
 -::t_map_pane::paint(t_paint_surface &)	0bea95b37500	read beside 2002, nothing lost
--::t_map_pane::place_icon(t_window &, t_screen_point)	61c94e19cc7c	read beside 2002, nothing lost
+-::t_map_pane::place_icon(t_window &, t_screen_point)	ade18b80244c	read beside 2002, nothing lost
 -::t_map_pane::set_view_level(int)	6bbda4ccfda6	read beside 2002, nothing lost
 -::t_map_pane::set_zoom_level(t_zoom_level, const t_screen_point &)	bc0221531be6	read beside 2002, nothing lost
 -::t_mini_map_pane::create_back_buffer(const t_screen_point &)	c0fd4a35e7ac	read beside 2002, nothing lost
@@ -50,18 +50,18 @@ name	hash	note
 -::t_simple_icon_window::t_simple_icon_window(const t_screen_point &, t_window *, t_icon_layer_id, t_player_color)	b4f911769096	read beside 2002, nothing lost
 t_view_world_dialog::close_dialog()	18346357ecef	read beside 2002, nothing lost
 t_view_world_dialog::t_impl::clamp_viewport_pos(t_screen_point &, t_map_pane::t_zoom_level) const	c625b9fb2279	read beside 2002, nothing lost
-t_view_world_dialog::t_impl::close_dialog()	d619667abbb7	read beside 2002, nothing lost
-t_view_world_dialog::t_impl::create_close_button(const t_help_block &)	88faab2a8a0c	read beside 2002, nothing lost
+t_view_world_dialog::t_impl::close_dialog()	d3ed1b30bd49	read beside 2002, nothing lost
+t_view_world_dialog::t_impl::create_close_button(const t_help_block &)	20c819069e24	read beside 2002, nothing lost
 t_view_world_dialog::t_impl::create_legend()	b6656da45b30	read beside 2002, nothing lost
 t_view_world_dialog::t_impl::create_legend_icon(t_adv_object_icon_type)	8f017bd974c3	read beside 2002, nothing lost
-t_view_world_dialog::t_impl::create_legend_text(t_adv_object_icon_type)	68ba08bc7f77	read beside 2002, nothing lost
+t_view_world_dialog::t_impl::create_legend_text(t_adv_object_icon_type)	d22a6bffdba4	read beside 2002, nothing lost
 t_view_world_dialog::t_impl::create_map_pane(const t_adventure_map &, const t_screen_point &, int, int)	b91462469f71	read beside 2002, nothing lost
 t_view_world_dialog::t_impl::create_mini_map_pane(const t_adventure_map &, int, int)	9d1c07ad5881	read beside 2002, nothing lost
 t_view_world_dialog::t_impl::create_view_level_buttons(bool, const t_help_block &)	14f81c319570	read beside 2002, nothing lost
 t_view_world_dialog::t_impl::create_zoom_button(const std::string &, t_map_pane::t_zoom_level, const t_help_block &)	298f9bddec26	read beside 2002, nothing lost
 t_view_world_dialog::t_impl::move_viewport(const t_screen_point &)	c229eea906f1	read beside 2002, nothing lost
-t_view_world_dialog::t_impl::ok_clicked(t_button *)	96e695a3c687	read beside 2002, nothing lost
-t_view_world_dialog::t_impl::t_impl(t_view_world_dialog &, const t_adventure_map &, const t_screen_point &, int, int)	524f5435484f	read beside 2002, nothing lost
+t_view_world_dialog::t_impl::ok_clicked(t_button *)	6c5e3ff1b871	read beside 2002, nothing lost
+t_view_world_dialog::t_impl::t_impl(t_view_world_dialog &, const t_adventure_map &, const t_screen_point &, int, int)	4a61daead82c	read beside 2002, nothing lost
 t_view_world_dialog::t_impl::view_level_clicked(t_button *)	1f55f15e900d	read beside 2002, nothing lost
 t_view_world_dialog::t_impl::zoom_clicked(t_button *, t_map_pane::t_zoom_level)	83f1d7178d2c	read beside 2002, nothing lost
 t_view_world_dialog::t_view_world_dialog(t_window *, const t_adventure_map &, const t_screen_point &, int, int)	88047d70b71d	as 2002 but for the listener of the adventure frame, which came later

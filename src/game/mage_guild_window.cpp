@@ -8,6 +8,8 @@
 #include "blended_bitmap_window.h"
 #include "button.h"
 #include "creature_stack.h"
+#include "debug_message.h"
+#include "elements_of.h"
 #include "format_string.h"
 #include "hero.h"
 #include "interface_help.h"
@@ -87,6 +89,7 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 
 		if (rect.width() > 1024)
 			index++;
+		assert(index < ELEMENTS_OF(k_backgrounds));
 		m_background_bitmaps = k_backgrounds[index].get();
 		window_rect = m_background_bitmaps->get_rect();
 		window_rect += (rect.size() - window_rect.size()) / 2;
@@ -317,7 +320,7 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 VA(0x007628b0, 0xe87)
 void t_mage_guild_window::create_spell_icons()
 {
-	t_town_type     town_type = m_town->get_type(); // nothing reads it
+	t_town_type     town_type = m_town->get_type(); // Dead in retail (debug build only)
 	std::string     layer_name;
 	int             column_counts[k_spell_level_count][k_guild_column_count];
 	t_screen_rect   rect;
@@ -357,7 +360,13 @@ void t_mage_guild_window::create_spell_icons()
 		layer_name = format_string("level_%i_frame_%i", level, position);
 		layer = m_bitmaps->find(layer_name);
 		if (layer == 0)
+		{
+			assert(false);
+			// Evidence: the debug build has these calls here; the text is a guess.
+			DEBUG_MESSAGE(format_string("Could not find layer %s for a spell of %s in a town of %s\n",
+			                            layer_name.c_str(), k_town_keyword[alignment], k_town_keyword[town_type]).c_str());
 			continue;
+		}
 		rect = layer->get_rect();
 		frame = m_frame_bitmaps->find(k_town_keyword[alignment]);
 		window = new t_bitmap_layer_window(frame, rect.top_left(), m_index_window, false);

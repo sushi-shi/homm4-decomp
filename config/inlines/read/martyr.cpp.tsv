@@ -10,5 +10,5 @@ t_spell_martyr::get_cancel_weight(const t_combat_creature &) const	e0d974215032	
 t_spell_martyr::get_spell_cursor() const	cc5ce657487f	equal to 2002
 t_spell_martyr::initiate_remote_casting()	3fb9f17e695c	only in Complete, no helper fits
 t_spell_martyr::left_click(const t_screen_point &)	e8e837704d86	equal to 2002
-t_spell_martyr::mouse_move(const t_screen_point &, std::string &)	2e451d6a4626	equal to 2002
+t_spell_martyr::mouse_move(const t_screen_point &, std::string &)	fa5874cc69ae	equal to 2002
 t_spell_martyr::t_spell_martyr(t_battlefield &, t_spell)	27a757e17af7	equal to 2002

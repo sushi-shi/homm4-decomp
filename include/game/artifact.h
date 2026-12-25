@@ -55,7 +55,8 @@ public:
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 
-	void set_effects(t_artifact_effect_list const& effects); // Evidence: inline in the debug build
+	// Evidence: inline in the debug build of 2002, which has no m_is_combined.
+	void set_effects(t_artifact_effect_list const& effects);
 	void set_help_text(std::string text)
 	{
 		m_help_text = text;

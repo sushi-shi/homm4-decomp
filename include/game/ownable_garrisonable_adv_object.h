@@ -76,9 +76,9 @@ protected:
 	bool        read(std::streambuf& stream, t_qualified_adv_object_type const& type);
 	bool        read_data_from_map(std::streambuf& stream, unsigned short version);
 	bool        read_version(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
-	void        set_can_remove_garrison(bool arg)
+	void        set_can_remove_garrison(bool value)
 	{
-		m_can_remove_garrison = arg;
+		m_can_remove_garrison = value;
 	}
 
 private:

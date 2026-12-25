@@ -64,15 +64,16 @@ executable has between our pieces, for example another row of a table:
 
 The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
 LINK runs on Microsoft's MSVCRT.DLL, because its qsort decides the order of the imports and which of several equal functions stays.
-SmartHeap, one object of Miles and the DirectX 8 GUIDs are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
+SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
 
 ```
  objdiff/base/  link-order.tsv --------------------------+
  gen/link_view.exe  relocs.tsv  stand-ins.tsv            |
  vendor-imports.tsv ------------------------> link/*.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
+ src/game/gamespy_*.c --> link/gamespy_*.obj ------------+                  |
  src/game/heroes4.rc ----------> link/heroes4.res -------+                  +--> link/unresolved.tsv
- the libraries of Visual C++ ----------------------------+
+ the libraries of Visual C++ and of DirectX 8.0 ---------+
 ```
 
 `homm4 link-diff` compares the two images: the sections, the imports, the objects by compiler, and one line for each unit whose

@@ -14,7 +14,7 @@ public:
 	t_owned_ptr(t_type* ptr = 0);
 	t_owned_ptr(std::auto_ptr<t_type> ptr);
 	~t_owned_ptr();
-	t_owned_ptr& operator=(std::auto_ptr<t_type> ptr);
+	t_owned_ptr& operator=(std::auto_ptr<t_type> new_ptr);
 
 	t_type* get() const;
 	t_type& operator*() const;

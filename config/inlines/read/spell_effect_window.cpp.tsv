@@ -4,5 +4,5 @@ name	hash	note
 -::t_spell_effect_cache::get_scale() const	dbe3ca55110a	read beside 2002, nothing lost
 -::t_spell_effect_cache::t_spell_effect_cache(double)	f7c814c5a7d3	read beside 2002, nothing lost
 get_spell_animation(t_spell, double)	8a498687f7b4	read beside 2002, nothing lost
-t_spell_effect_window::on_animation_end()	7239a5c32eca	read beside 2002, nothing lost
+t_spell_effect_window::on_animation_end()	3bdbb2ad9e52	read beside 2002, nothing lost
 t_spell_effect_window::t_spell_effect_window(t_combat_creature *, const t_cached_ptr<t_animation> &, t_screen_point, int, t_window *)	2d11669e602e	read beside 2002, nothing lost

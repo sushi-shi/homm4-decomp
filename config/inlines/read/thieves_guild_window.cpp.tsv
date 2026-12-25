@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-close_bars(t_window_list &)	5dd57e5a9c51	read beside 2002, no difference
+close_bars(t_window_list &)	77590afae560	read beside 2002, no difference
 get_player_total_gold_income(t_player *, t_adventure_map &)	14b1f90a2ff6	equal: the income is a const reference to what get_income() returns, put in
 set_bar_height(int, int, int, t_window *, t_window *, int, int)	bd02585840e9	read beside 2002, no difference
 t_thieves_guild_window::close_dialog()	d7e9deedf49b	read beside 2002, no difference
 t_thieves_guild_window::draw_bar(t_window *, t_screen_point, int, int, t_player_color, t_window_list &)	3101f149e969	compiled without Complete's lists of bars and listener: equal
-t_thieves_guild_window::ok_clicked(t_button *)	48e0dd101c95	read beside 2002, no difference
+t_thieves_guild_window::ok_clicked(t_button *)	b59a9b1054ba	read beside 2002, no difference
 t_thieves_guild_window::on_armies_changed()	e64259c36bf9	read beside 2002, no difference
 t_thieves_guild_window::on_towns_changed()	be968ddea1a5	read beside 2002, no difference
 t_thieves_guild_window::show_army_bars(t_adventure_map &)	f5131ccf5835	compiled without Complete's lists of bars and listener: equal; the bitmap that find() returns is kept in a local that nothing reads, put in; before: draw_bar has no list of bars in 2002; one place of the frame differs
 t_thieves_guild_window::show_income_bars(t_adventure_map &)	ac5a86cd8430	compiled without Complete's lists of bars and listener: equal; the bitmap that find() returns is kept in a local that nothing reads, put in; before: draw_bar has no list of bars in 2002; one place of the frame differs
 t_thieves_guild_window::show_town_bars(t_adventure_map &)	e9690824e021	compiled without Complete's lists of bars and listener: equal; the bitmap that find() returns is kept in a local that nothing reads, put in; before: draw_bar has no list of bars in 2002
-t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame *, t_adventure_map &)	5e9d4e6d63b6	compiled without Complete's lists of bars and listener, with t_window* as the parent: equal; the window of the background is kept in a local, put in (its name is ours)
+t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame *, t_adventure_map &)	79ef112a8f06	compiled without Complete's lists of bars and listener, with t_window* as the parent: equal; the window of the background is kept in a local, put in (its name is ours)

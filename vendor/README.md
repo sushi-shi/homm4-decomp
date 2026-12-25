@@ -32,6 +32,7 @@ this project, CC0, covers only what is ours, so not these files.
 | Library | How the game uses it | What stands in for it here |
 | --- | --- | --- |
 | DirectPlay, DirectDraw, DirectSound | COM and DLLs | the DirectX 8.0 SDK, a part of the toolchain ([config/project.toml](../config/project.toml), `[toolchain.directx]`) |
+| GameSpy, query and reporting | linked in, all functions dropped | its terms forbid a copy; the 468 bytes of data are written from the program: `src/game/gamespy_*.c` |
 | Windows | DLLs | the headers and import libraries of the toolchain |
 | SmartHeap 6.01 | linked in | [include/smrtheap.h](../include/smrtheap.h), our own declarations of what the game calls |
 | GameSpy's query and reporting library | linked in, but never called: only its data is left | nothing; [config/retail/gaps.tsv](../config/retail/gaps.tsv) lists the ranges |

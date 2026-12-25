@@ -4,5 +4,5 @@ find_hero_portrait(const std::string &)	50460630208d	equal to 2002
 get_dead_portrait(int)	d3a85544c255	equal to 2002
 get_hero_portrait(int, int)	6083ede16f0f	equal to 2002
 get_hero_portrait_count()	7b16178fcd5d	equal to 2002
-initialize_available_portraits()	4d2a6a26ea35	Complete's own, not in 2002; read, nothing written out
-is_hero_portrait_available(int)	b99a76319da4	Complete's own, not in 2002; read, nothing written out
+initialize_available_portraits()	b8b4ead5a742	2002 lacks it; read beside the Mac (0x549740): bitset::reset is named there and is exact here, it stands in the source now; the comparison is a stricmp of the two names there; the loop leaves with a break in both; an expanded function of two char pointers is proven by the registers, not its name or its result
+is_hero_portrait_available(int)	b99a76319da4	2002 lacks it; read beside the Mac (0x549510): it calls bitset::test there, here the two range checks prove at() (test alone has one: refuted)

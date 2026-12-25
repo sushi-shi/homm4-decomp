@@ -43,7 +43,8 @@ developers.
 - **Wrong sounds.** A sign plays the sound of a shipyard, a shipyard or ferry that of a shrine, and a shrine that of a
   sign. `0x0046DB80`
 - **Fountains and springs.** Whether the text says that nobody got anything depends on the last hero of the army alone.
-  `0x00441950`
+  The Fountain of Strength, the Fountain of Vigor and the Pool of Power promise 20% more damage or hit points; their
+  spells give 25%. `0x00441950`
 - **Creature banks.** If a bank would give more artifacts than fit, the surplus is taken away and should come back as
   others. It never does. `0x00649F20`
 - **The announcement of a week** that brings gold can name the wrong thing, such as "1000 wood" for 1000 gold.
@@ -119,6 +120,16 @@ The computer player rates everything in gold, and some of the sums are wrong.
   sphinx of a hero is worth nothing either. `0x0046E4A0`
 - The Compass and the Logbook of the Master Sailor help only at sea, but it rates them by how much of the map is land.
   `0x0051C550`
+- It walks to every artifact, but it does not put on most shields and light armor. It rates them with a division of whole
+  numbers, and all with less than 200 percent come out as nothing: Shield, Dwarven, Steadfast, Lion's and Adamantine Shield,
+  Leather, Chain Mail, Plate Mail, Elven Chain Mail, Ring of Protection. They go into a backpack. `0x0051C270` The same
+  happens to what only protects from spells: Mind Shield, Badge of Courage, Crystal of Memory, Helm of Seeing, Ring of
+  Permanency. `0x0051CE80` What it takes from a defeated enemy goes another way, and the first hero wears it if there is
+  room. `0x007FB560`
+- It never exchanges an artifact for a better one that it finds. The hero keeps the old one, and the better one lies in the
+  backpack, twice. If a second hero of the army has room for the old one, both wear it afterwards. `0x0051DBF0`
+- The Sextant and the Logbook help at sea, but it rates them by how much land the map has. `0x0051C550`
+- It sees next to no gain in freeing its creatures from an enemy that interferes with them. `0x005E13F0`
 - It believes that a frozen or stunned creature strikes back. `0x005F2810`
 - When it chooses whom to strike, it sees next to no gain in killing an enemy that stands beside its creatures and hinders
   them. The sum starts with a number in the millions that does not belong there. `0x005E13F0`

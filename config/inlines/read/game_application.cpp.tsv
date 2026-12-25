@@ -2,7 +2,7 @@
 name	hash	note
 t_game_application::close_help_balloon()	b5483d2aa226	equal to 2002
 t_game_application::create_arguments_map(const std::string &)	5e43c8d9296f	2002 has one loop less: only one of the two forms of a value (with and without quotation marks)
-t_game_application::exit(int)	19d2c147eca9	2002 has no destroy_network_manager(); Complete's
+t_game_application::exit(int)	05a3cebf0539	2002 has no destroy_network_manager(); Complete's
 t_game_application::get()	732bd7063c45	equal to 2002
 t_game_application::idle()	fdac316cf599	equal to 2002
 t_game_application::initialize()	b4f911769096	equal to 2002

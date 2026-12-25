@@ -27,6 +27,7 @@ Start with [Quickstart](../README.md#quickstart) and
 
 - [Errors, cut features and hidden things](research/dead-code.md), for players
 - [Limits of the engine](engine-limits.md): the most of everything, and what happens above it
+- [What came from Heroes III](research/ancestry.md), and what only looks like it
 
 ## Tooling and reference
 

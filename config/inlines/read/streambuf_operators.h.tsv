@@ -1,10 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 get(std::streambuf &)	96ec73597847	equal to 2002
+operator<<(std::streambuf &, const bool &)	d913b25ccc6f	2002 lacks it; the Mac has it expanded in t_network_peer::send (0x6329f0): one byte, the exception when it was not written, as here
 operator<<(std::streambuf &, const int &)	834d44c9d3ba	equal to 2002
 operator<<(std::streambuf &, const std::string &)	60d517c6c4ff	equal to 2002
 operator<<(std::streambuf &, const unsigned char &)	d913b25ccc6f	equal to 2002
 operator<<(std::streambuf &, const unsigned int &)	834d44c9d3ba	equal to 2002
+operator<<(std::streambuf &, const unsigned long &)	834d44c9d3ba	2002 lacks it; the Mac has two functions of four bytes (0x56e610, 0x56e7c0), called one after the other in t_network_peer::send for the unsigned long and the int
 operator<<(std::streambuf &, const unsigned short &)	73822506d2cf	equal to 2002
 operator>>(std::streambuf &, bool &)	b60a5b991877	read beside the others of its kind: same form
 operator>>(std::streambuf &, int &)	37be100869de	equal to 2002

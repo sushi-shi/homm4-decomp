@@ -8,8 +8,6 @@
 """
 from __future__ import annotations
 
-import textwrap
-
 from homm4.mac import leads, ours, tree
 from homm4.sema.function import selects
 
@@ -98,6 +96,7 @@ def show(target: str) -> int:
         print(f"  {'Mac':<58}ours")
         for there, here in rows[name]:
             here = " > ".join(text.get(word, word) for word in here.split(" > "))
-            there = textwrap.shorten(text.get(there.strip(), there), 56, placeholder="...") if there else ""
+            there = text.get(there.strip(), there)
+            there = there if len(there) < 57 else f"{there[:53]}..."
             print(f"  {there:<58}{here}"[:230])
     return 0

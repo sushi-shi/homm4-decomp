@@ -1339,34 +1339,49 @@ namespace
 	class t_bitmap_1d : private t_uncopyable
 	{
 	public:
-		t_bitmap_1d(int size)
-		{
-			init(size);
-		}
+		t_bitmap_1d(int size);
 
-		t_pixel* get_data_ptr()
-		{
-			return m_data.get();
-		}
-		t_pixel const* get_data_ptr() const
-		{
-			return m_data.get();
-		}
-		int get_size() const
-		{
-			return m_size;
-		}
-		void init(int size)
-		{
-			assert(size >= 0);
-			m_data.reset(new t_pixel[size]);
-			m_size = size;
-		}
+		t_pixel const* get_data_ptr() const;
+		t_pixel*       get_data_ptr();
+		int            get_size() const;
+		void           init(int size);
 
 	private:
 		t_owned_array<t_pixel> m_data;
 		int                    m_size;
 	};
+
+	template <class t_pixel>
+	inline t_bitmap_1d<t_pixel>::t_bitmap_1d(int size)
+	{
+		init(size);
+	}
+
+	template <class t_pixel>
+	inline t_pixel const* t_bitmap_1d<t_pixel>::get_data_ptr() const
+	{
+		return m_data.get();
+	}
+
+	template <class t_pixel>
+	inline t_pixel* t_bitmap_1d<t_pixel>::get_data_ptr()
+	{
+		return m_data.get();
+	}
+
+	template <class t_pixel>
+	inline int t_bitmap_1d<t_pixel>::get_size() const
+	{
+		return m_size;
+	}
+
+	template <class t_pixel>
+	void t_bitmap_1d<t_pixel>::init(int size)
+	{
+		assert(size >= 0);
+		m_data.reset(new t_pixel[size]);
+		m_size = size;
+	}
 
 	// Copies a line into each row of a rectangle.
 	template <class t_pixel>
@@ -1554,11 +1569,14 @@ namespace
 	class t_bitmap_1d_to_2d_horizontal_adapter : public t_abstract_bitmap<t_pixel>
 	{
 	public:
-		t_bitmap_1d_to_2d_horizontal_adapter(t_bitmap_1d<t_pixel>& bitmap)
-			: t_abstract_bitmap<t_pixel>(bitmap.get_size(), 1, bitmap.get_size() * sizeof(t_pixel), bitmap.get_data_ptr())
-		{
-		}
+		t_bitmap_1d_to_2d_horizontal_adapter(t_bitmap_1d<t_pixel>& bitmap);
 	};
+
+	template <class t_pixel>
+	inline t_bitmap_1d_to_2d_horizontal_adapter<t_pixel>::t_bitmap_1d_to_2d_horizontal_adapter(t_bitmap_1d<t_pixel>& bitmap)
+		: t_abstract_bitmap<t_pixel>(bitmap.get_size(), 1, bitmap.get_size() * sizeof(t_pixel), bitmap.get_data_ptr())
+	{
+	}
 
 	inline t_bitmap_1d<unsigned char>& get_margin_column_shroud_mask()
 	{
@@ -4100,7 +4118,7 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_team_view == 6)
+	if (impl.m_team_view == k_team_view_nothing)
 		return -1;
 	if (impl.m_team_view >= 0)
 	{

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_timed_window::add_child(t_window *)	4b243bc61394	no difference to 2002
-t_timed_window::on_idle()	58b740bb3e04	no difference to 2002
+t_timed_window::on_idle()	85c508a06515	no difference to 2002
 t_timed_window::t_timed_window(t_screen_point, t_window *, int, t_screen_point, int)	c052587e45c1	no difference to 2002
 t_timed_window::update_size()	ac26e0eb945d	no difference to 2002

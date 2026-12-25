@@ -95,11 +95,11 @@ private:
 		bool                       ignores_targets;
 	};
 
-	// Dead in retail (never used): the maps that would keep them stay empty, so that nothing shows what the numbers were.
+	// The maps that would keep them stay empty, so that nothing shows what the numbers were.
 	struct t_best_damage_data
 	{
-		int unknown_0;
-		int unknown_4;
+		int unknown_0; // Dead in retail (never used)
+		int unknown_4; // Dead in retail (never used)
 	};
 
 	struct t_creature_effect_key

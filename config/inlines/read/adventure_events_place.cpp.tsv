@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adventure_event_place::execute_event(t_adventure_map *, const t_saved_game_header &)	32b4e34d9d94	names1	equal to 2002
+t_adventure_event_place::read(std::streambuf &, int)	9e876620bbb2	names1	equal to 2002
+t_adventure_event_place::t_adventure_event_place()	daa97277a5f8	names1	equal to 2002
+t_adventure_event_place::t_adventure_event_place(t_adventure_object *)	5d9a45c3047b	names1	equal to 2002
+t_adventure_event_place::undo_event(t_adventure_map *, const t_saved_game_header &)	51d47d1f7333	names1	equal to 2002
+t_adventure_event_place::write(std::streambuf &)	01c21069c740	names1	equal to 2002

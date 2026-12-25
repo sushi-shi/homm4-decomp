@@ -137,7 +137,7 @@ t_town::set_terrain()	5f6a209a9ce7	h4-townwin	2002 constructs one map point more
 t_town::setup_school_skills(t_skill_set, t_skill_set, t_skill_set)	4deff522dd0b	h4-townwin	read beside 2002, nothing lost
 t_town::t_town(const std::string &, const t_qualified_adv_object_type &)	6748df84c755	h4-townwin	read beside 2002, nothing lost
 t_town::t_town(t_abstract_town *)	febae98264a1	h4-townwin	read beside 2002, nothing lost
-t_town::update_model()	519705bd372b	h4-townwin	same calls; the test for the map is Complete's
+t_town::update_model()	05c9a0840508	h4-townwin	same calls; the test for the map is Complete's
 t_town::update_spells()	63e4423800fc	h4-townwin	same calls; 2002 has another form of the first loop
 t_town::update_state()	76fd24c04f85	h4-townwin	read beside 2002, nothing lost
 t_town::use_portal(int, int)	b875447c1803	h4-townwin	2002 has it without the discount (one int less)

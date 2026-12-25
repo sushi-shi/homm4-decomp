@@ -3549,11 +3549,11 @@ static int k_relationship_modifiers[] = { 0, -1, -2, -5 }; // by t_alignment_rel
 
 // What the mixture of alignments in the army does to the morale of each.
 VA(0x00486820, 0x172)
-t_int_array<6> const& t_adv_ai_data_cache::get_alignment_modifiers(t_creature_array const* army)
+t_int_array<k_town_type_count> const& t_adv_ai_data_cache::get_alignment_modifiers(t_creature_array const* army)
 {
-	typedef std::map<t_creature_array const*, t_int_array<6> > t_modifier_map;
+	typedef std::map<t_creature_array const*, t_int_array<k_town_type_count> > t_modifier_map;
 
-	t_modifier_map::value_type                value(army, t_int_array<6>());
+	t_modifier_map::value_type                value(army, t_int_array<k_town_type_count>());
 	std::pair<t_modifier_map::iterator, bool> result = m_alignment_modifiers.insert(value);
 
 	if (result.second)

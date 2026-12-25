@@ -1,6 +1,4 @@
 // A sign that shows a text.
-//
-// Evidence: the constructor, read_from_map and right_click have all members.
 #ifndef ADV_SIGN_H
 #define ADV_SIGN_H
 

@@ -68,7 +68,8 @@ t_scroll_menu::t_scroll_menu(t_window* parent)
 VA(0x008384c0, 0x168)
 t_scroll_menu::~t_scroll_menu()
 {
-	delete m_animator;
+	if (m_animator != 0)
+		delete m_animator;
 }
 
 VA(0x00838630, 0x50f)

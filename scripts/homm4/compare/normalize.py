@@ -42,6 +42,8 @@ NORMALIZED = ROOT / "build/objdiff/normalized"
 FINDINGS = ROOT / "build/objdiff/findings"
 PRIVATE = re.compile(r"\$[EST]G?\d+")
 LITERAL = re.compile(r"\?\?_C@|__real@")
+#: The end of a finding that proves no difference.
+NAMELESS = ", which has no address"
 #: What the compiler numbers: an initializer, the constructor and the destructor that it calls, the destructor of a local static.
 NUMBERED = re.compile(r"_\$E\d+$")
 
@@ -269,7 +271,7 @@ class Comparison:
             address = self.address(symbol)
             if address is None or address + addend != place:
                 return (f"funclet {rva + self.image.base:#x} refers to {self.display(place)}, "
-                        f"ours to {symbol.name}")
+                        f"ours to {symbol.name}" + (NAMELESS if address is None else ""))
             mine[offset:offset + 4] = retail[offset:offset + 4] = bytes(4)
         return None if mine == retail else f"funclet {rva + self.image.base:#x} has other instructions"
 

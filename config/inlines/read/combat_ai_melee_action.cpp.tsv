@@ -6,7 +6,7 @@ attack_obstacle(const t_combat_creature &, t_abstract_combat_object &)	be6eefee6
 contains_other_members(const t_combat_creature_list &, const t_combat_creature *)	fb8fca378713	h4-townwin	the comparison of 2002 put back, now equal
 contains_path(t_isometric_map<bool> &, const t_combat_creature &, const t_map_point_2d &)	bc602aa1f618	h4-townwin	read beside 2002, nothing lost
 gate_destruction_value(t_battlefield &, bool)	3295d1c11d2e	h4-townwin	two bytes
-generate_best_melee_action(t_combat_ai &)	e4d9e730a2ec	h4-townwin	same calls; the two locals stand in the other order in 2002
+generate_best_melee_action(t_combat_ai &)	ed85503d280a	h4-townwin	the order of the locals of 2002 put back, now equal
 generate_melee_action(t_combat_creature *, const t_combat_ai &, bool)	19223cb4728e	h4-townwin	read beside 2002, nothing lost
 get_alternate_move_time(const t_combat_creature &, const t_map_point_2d &, t_counted_ptr<t_abstract_combat_object> &, t_map_point_2d &)	6ec75ea1e68e	h4-townwin	2002 has three calls more, one an assert at the damage; not found
 get_attackable_obstacle(const t_combat_creature &, const t_map_point_2d &)	f57cd218e9d4	h4-townwin	read beside 2002, nothing lost

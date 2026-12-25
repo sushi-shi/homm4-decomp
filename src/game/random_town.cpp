@@ -55,7 +55,7 @@ bool t_random_town::preplacement(t_adventure_map& map, int pass)
 {
 	if (pass == 0)
 	{
-		t_linkage_data::t_link_alignment alignment = m_linkage_data.get_link_alignment(map, 0);
+		t_linkage_data::t_link_alignment alignment = m_linkage_data.get_link_alignment(map, pass);
 
 		if (alignment != t_linkage_data::k_link_random && alignment != t_linkage_data::k_link_unknown)
 			m_type = t_linkage_data::link_alignment_to_town_type(alignment);

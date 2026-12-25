@@ -55,7 +55,7 @@ class t_composite_transition_mask
 public:
 	t_composite_transition_mask()
 	{
-		std::fill_n(m_columns, k_adventure_tile_width, 0xffffffff);
+		std::fill_n(m_columns, k_adventure_tile_width, 0xfffffffful);
 	}
 
 	void exclude(t_transition_mask const& mask);

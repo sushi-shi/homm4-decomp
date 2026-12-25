@@ -1,0 +1,9 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_battlefield_cell::add_threat(t_combat_creature *)	048aad0360a8	tidy0	2002 only appends; the search in front of it is Complete's
+t_battlefield_cell::get_version()	8b3316bdc822	tidy0	came with the version, which 2002 does not have
+t_battlefield_cell::is_blocked(const t_combat_object_base *) const	839aaa6ab7a0	tidy0	test
+t_battlefield_cell::is_blocked(const t_combat_object_base *, const t_combat_object_base *) const	5abc87de4951	tidy0	test
+t_battlefield_cell::read(std::streambuf &, unsigned short)	562d561f8ba7	tidy0	2002 has no version and reads four more values and an assert: another format
+t_battlefield_cell::t_battlefield_cell()	d12110762ec6	tidy0	equal but for one bit, m_has_gate, which came with Complete
+t_battlefield_cell::write(std::streambuf &) const	af21abcb93f9	tidy0	2002 writes one value less: another format

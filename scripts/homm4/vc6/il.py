@@ -360,10 +360,10 @@ def chosen(unit: Unit, selector: str | None) -> list[Body]:
 def code_line(file: str, line: int) -> str:
     """A line of a source file that the compiler knows under its C: name."""
     folder, _, leaf = file.replace("\\", "/").rpartition("/")
-    for name, place in wine.links().items():
-        if (folder + "/").lower().startswith(f"c:/{name}/".lower()):
-            path = cc.entries(place / folder[len(name) + 4:]).get(leaf.lower())
-            text = path.read_text("latin-1").splitlines() if path else []
+    for name, place in wine.places():
+        if ((folder + "/").lower().startswith(f"c:/{name}/".lower())
+                and (path := cc.entries(place / folder[len(name) + 4:]).get(leaf.lower()))):
+            text = path.read_text("latin-1").splitlines()
             return text[line - 1].strip() if 0 < line <= len(text) else ""
     return ""
 

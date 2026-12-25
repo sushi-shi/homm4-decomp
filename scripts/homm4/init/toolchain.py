@@ -6,10 +6,10 @@
    checking size and SHA-256. The option, then its environment variable, then
    the copy that is there already.
 2. Creates build/wineprefix (--force: again). It holds no state a compile
-   depends on, but two links: C:\\Work\\game is this checkout's src/game and
-   C:\\Work\\include its include/. The first is the folder the game was compiled
-   in, and VC6 writes that path into names; fixed spellings also keep the length
-   of a checkout's path out of the order in which VC6 emits functions.
+   depends on, but links with fixed names: C:\\Work\\include is this checkout's
+   include/, and so on. They keep the length of a checkout's path out of the order
+   in which VC6 emits functions. C:\\Work\\game, the folder the game was compiled
+   in, holds the sources and the headers; `homm4 cc` keeps it up to date.
 3. Compiles one C++ file with each compiler and reads the build number that
    the compiler wrote into the object.
 

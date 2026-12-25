@@ -51,19 +51,21 @@ protected:
 };
 
 // The exit that the computer meant when it chose the path: the next cell of the path after the point is beside it.
+//
+// Evidence: neither the code nor the debug build shows whether an index is unsigned and whether a loop declares it. Only
+// what VC6 expands in the three callers does: 20 to 22 tuples less must be left for it than with `int` everywhere and
+// `exit != 0`. An unsigned index over size(), here and there, with `if (exit)` is right for all three, with SP5 and RTM.
 template <class t_exit_pointer>
 t_gateway_base const* ai_select_gateway_exit(t_adventure_path const& path, std::vector<t_exit_pointer>& exits,
                                              t_gateway_base const* entrance, t_creature_array* army, t_adv_map_point point)
 {
-	int          count = path.size();
-	int          i;
-	unsigned int j;
+	int count = path.size();
 
-	for (i = count - 1; i > 0; i--)
+	for (int i = count - 1; i > 0; i--)
 	{
 		if (point == path[i])
 		{
-			for (j = 0; j < exits.size(); j++)
+			for (unsigned int j = 0; j < exits.size(); j++)
 			{
 				if (entrance != exits[j].get())
 				{

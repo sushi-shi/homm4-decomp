@@ -2,6 +2,7 @@
 
 #include "dialog_altar.h"
 
+#include "adv_altar.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
@@ -26,9 +27,6 @@
 
 #include "va.h"
 
-
-t_skill_type hero_can_learn_more_skill(t_skill_type primary_skill, t_hero const* hero);
-
 t_bitmap_group_cache k_altars_bitmaps("dialog.altars");
 
 VA(0x0066cde0, 0x8b)
@@ -38,8 +36,8 @@ t_dialog_altar::t_dialog_altar(t_adventure_frame* frame)
 }
 
 VA(0x0066cf80, 0x12f7)
-void t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* player, t_skill_type skill,
-                                 t_stationary_adventure_object* altar)
+t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* player, t_skill_type skill,
+                            t_stationary_adventure_object* altar)
 {
 	t_screen_point        origin(0, 0);
 	t_screen_point        position(0, 0);

@@ -5,7 +5,6 @@
 #include <memory.h>
 
 #include "streambuf_operators.h"
-#include "tile_size.h"
 #include "va.h"
 
 DATA(0x009977c0)

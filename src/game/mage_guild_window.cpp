@@ -307,50 +307,58 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 };
 
 // Evidence: Heroes IV 1.x adds 6 to top and bottom of the name of a spell; Complete still adds a point, now (0, 0).
+//
+// Evidence: the debug build of 2002 has one call in front of layer_name whose result it stores and never reads here; the compiler
+// of the Chinese edition needs one, too. Which getter it is remains open: m_spells.begin() fits as well. The distances of 2002
+// also say which locals lie within 128 bytes of the frame pointer. Hence the locals at the top, frame and window as variables of
+// their own, and the names layer_name, column_counts and spell_background_rect. 2002 has eight calls more where layer is 0.
 VA(0x007628b0, 0xe87)
 void t_mage_guild_window::create_spell_icons()
 {
-	std::string          name;
-	int                  counts[k_spell_level_count][k_guild_column_count];
-	t_screen_rect        rect;
-	t_screen_rect        background_rect;
-	t_screen_rect        name_rect;
-	t_screen_rect        icon_rect;
-	t_bitmap_layer*      layer;
-	t_window*            window;
-	t_button*            button;
-	t_text_window*       text_window;
-	int                  i;
+	t_town_type     town_type = m_town->get_type(); // nothing reads it
+	std::string     layer_name;
+	int             column_counts[k_spell_level_count][k_guild_column_count];
+	t_screen_rect   rect;
+	t_screen_rect   spell_background_rect;
+	t_screen_rect   name_rect;
+	t_screen_rect   icon_rect;
+	t_bitmap_layer* layer;
+	t_bitmap_layer* frame;
+	t_window*       window;
+	t_spell         spell;
+	t_town_type     alignment;
+	int             level;
+	int             column;
+	int             index;
+	int             position;
+	int             i;
 
-	memset(counts, 0, sizeof(counts));
+	memset(column_counts, 0, sizeof(column_counts));
 	rect = m_bitmaps->find("level_1_frame_1")->get_rect();
-	background_rect = m_bitmaps->find("spell_background")->get_rect() - rect.top_left();
+	spell_background_rect = m_bitmaps->find("spell_background")->get_rect() - rect.top_left();
 	name_rect = m_bitmaps->find("level_1_name_1")->get_rect() - rect.top_left();
 	icon_rect = m_frame_bitmaps->find("spell_icon")->get_rect();
 	for (i = 0; i < m_spells.size(); i++)
 	{
-		t_spell     spell = m_spells[i];
-		int         level = get_spell_level(spell);
-		t_town_type alignment = get_spell_alignment(spell);
-		int         column;
-
+		spell = m_spells[i];
+		level = get_spell_level(spell);
+		alignment = get_spell_alignment(spell);
 		if (alignment == m_town->get_type())
 			column = 0;
 		else if (alignment == m_town->get_library_type(k_building_library_1))
 			column = 1;
 		else
 			column = 2;
+		index = column_counts[level - 1][column]++;
+		position = k_spell_positions[level - 1][column][index];
 
-		int index = counts[level - 1][column]++;
-		int position = k_spell_positions[level - 1][column][index];
-
-		name = format_string("level_%i_frame_%i", level, position);
-		layer = m_bitmaps->find(name);
+		layer_name = format_string("level_%i_frame_%i", level, position);
+		layer = m_bitmaps->find(layer_name);
 		if (layer == 0)
 			continue;
 		rect = layer->get_rect();
-		layer = m_frame_bitmaps->find(k_town_keyword[alignment]);
-		window = new t_bitmap_layer_window(layer, rect.top_left(), m_index_window, false);
+		frame = m_frame_bitmaps->find(k_town_keyword[alignment]);
+		window = new t_bitmap_layer_window(frame, rect.top_left(), m_index_window, false);
 		window->set_visible(false);
 
 		int page = 0;
@@ -358,20 +366,26 @@ void t_mage_guild_window::create_spell_icons()
 		if (level > 2)
 			page = 1;
 		m_spell_frames[page].push_back(window);
-		button = new t_button(icon_rect.top_left() + rect.top_left(), m_index_window);
-		button->set_released_image(new t_spell_icon_window(spell, icon_rect - icon_rect.top_left(), button));
+
+		t_button* button = new t_button(icon_rect.top_left() + rect.top_left(), m_index_window);
+
+		window = new t_spell_icon_window(spell, icon_rect - icon_rect.top_left(), button);
+		button->set_released_image(window);
 		button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_mage_guild_window::spell_click), spell));
 		button->set_visible(false);
 		m_spell_buttons[page].push_back(button);
 		layer = m_bitmaps->find("spell_background");
 
-		t_screen_rect window_rect = background_rect + rect.top_left();
+		t_screen_rect window_rect = spell_background_rect + rect.top_left();
 
 		window = new t_bitmap_layer_window(layer, window_rect.top_left(), m_index_window, false);
 		window->set_visible(false);
 		m_spell_backgrounds[page].push_back(window);
-		text_window = new t_text_window(get_font(14), name_rect + rect.top_left() + t_screen_point(0, 0), m_index_window, get_spell_name(spell),
-		                                t_pixel_24(0, 0, 0), false, false);
+
+		t_text_window* text_window
+			= new t_text_window(get_font(14), name_rect + rect.top_left() + t_screen_point(0, 0), m_index_window,
+			                    get_spell_name(spell), t_pixel_24(0, 0, 0), false, false);
+
 		text_window->set_center_horizontal(true);
 		text_window->set_center_vertical(true);
 		text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));

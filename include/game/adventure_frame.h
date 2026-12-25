@@ -53,6 +53,7 @@ class t_button_cache;
 class t_creature_array;
 class t_creature_array_window;
 class t_creature_stack;
+class t_external_string;
 class t_hero;
 class t_network_message;
 class t_text_window;
@@ -66,6 +67,12 @@ struct t_spellbook_window_data;
 enum t_creature_array_window_change_type;
 enum t_expansion_version;
 enum t_direction;
+
+extern t_external_string const k_text_cancel_quit;
+extern t_external_string const k_text_marketplace;
+extern t_external_string const k_text_quit;
+extern t_external_string const k_text_quit_title;
+extern t_external_string const k_text_save;
 
 enum t_game_over_result
 {

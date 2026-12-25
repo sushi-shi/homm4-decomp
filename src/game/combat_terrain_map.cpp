@@ -90,7 +90,8 @@ static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2
 
 VA(0x006252d0, 0x109)
 t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& battlefield)
-	: t_isometric_map<unsigned long>(battlefield.get_size(), 16, k_battlefield_size, 0), m_battlefield(battlefield)
+	: t_isometric_map<unsigned long>(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0),
+	  m_battlefield(battlefield)
 {
 	t_combat_footprint const& footprint = get_combat_footprint(footprint_size);
 	t_map_point_2d            point;

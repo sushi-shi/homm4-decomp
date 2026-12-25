@@ -3,6 +3,7 @@
 #define BITMAP_GROUP_H
 
 #include "bitmap_layer.h"
+#include "resource_traits.h"
 #include "screen_point.h"
 #include "screen_rect.h"
 #include "shared_ptr.h"
@@ -48,6 +49,14 @@ public:
 	{
 		return *begin()[index];
 	}
+};
+
+template <>
+class t_resource_traits<t_bitmap_group_24>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 #endif

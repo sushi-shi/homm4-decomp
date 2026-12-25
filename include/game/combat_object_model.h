@@ -11,6 +11,7 @@
 #include "image_sequence.h"
 #include "map_point_2d.h"
 #include "obstacle_type.h"
+#include "resource_traits.h"
 
 // What the battlefield has to know about an obstacle, whatever its pictures are.
 class t_combat_object_model_root
@@ -152,11 +153,26 @@ protected:
 	t_map_point_2d m_footprint_size;
 };
 
+template <>
+class t_resource_traits<t_combat_object_model_base>
+{
+public:
+	static char const prefix[];
+};
+
 class t_combat_object_model_24 : public t_combat_object_model_base, public t_image_sequence_24
 {
 public:
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
+};
+
+template <>
+class t_resource_traits<t_combat_object_model_24>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 #endif

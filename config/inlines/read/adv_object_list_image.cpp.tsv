@@ -5,5 +5,5 @@ t_adv_object_list_image::draw_bar(std::string, std::string, t_town *, const t_to
 t_adv_object_list_image::get_bitmap()	ec15a816f53e	names5	equal to 2002
 t_adv_object_list_image::get_map_renderer(const t_adventure_map &, int, const t_screen_point &, t_cached_ptr<t_bitmap_layer>)	135016d1538b	names5	equal to 2002
 t_adv_object_list_image::set_dwelling(t_adv_dwelling *)	16661baaaf62	names5	equal to 2002
-t_adv_object_list_image::set_town(t_town *)	4e7038a32cc9	names5	equal to 2002
+t_adv_object_list_image::set_town(t_town *)	e7b9a6263d30	h4-combatwin	equal to 2002; the jump at 0x44c49a shows that the second if stands behind the first
 t_adv_object_list_image::t_adv_object_list_image(t_mode)	5dd6e5dce5d2	names5	equal to 2002

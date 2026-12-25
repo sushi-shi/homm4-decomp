@@ -1,4 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
+get_approximate_battle_length(t_battlefield &)	7c945f092bba	h4-combatwin	read beside 2002, no difference
+get_approximate_lifespan(t_battlefield &, const t_combat_creature &)	a289312d85ad	h4-combatwin	read beside 2002, no difference
 get_approximate_losses(t_battlefield &, const t_combat_creature &)	987082b34503	tidy0	like get_approximate_lifespan beside it
+get_friendly_weighing_factor(double, double)	f6d7f8eeeec6	h4-combatwin	read beside 2002, no difference
+get_friendly_weighing_factor(t_battlefield &, bool)	5c52bfc900d6	h4-combatwin	read beside 2002, no difference
+spellcasting_is_worthwhile(t_battlefield &, bool)	869f96a6a834	h4-combatwin	read beside 2002, no difference
 t_combat_ai_spell_action::t_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, double)	b4f911769096	tidy0	2002 gives the base class a second number, from three calls; Complete does not

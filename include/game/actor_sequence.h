@@ -4,6 +4,7 @@
 
 #include "copy_on_write_ptr.h"
 #include "image_sequence.h"
+#include "resource_traits.h"
 #include "string_insensitive_compare.h"
 
 #include <map>
@@ -42,6 +43,14 @@ private:
 	};
 
 	t_copy_on_write_ptr<t_impl> m_impl;
+};
+
+template <>
+class t_resource_traits<t_actor_sequence_24>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 inline bool read(std::streambuf& stream, t_actor_sequence_24& sequence)

@@ -6,6 +6,7 @@
 
 #include "counted_ptr.h"
 #include "memory_buffer.h"
+#include "resource_traits.h"
 
 class t_campaign_file
 {
@@ -22,6 +23,14 @@ public:
 
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_data_buffer;
+};
+
+template <>
+class t_resource_traits<t_campaign_file>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 inline bool read(std::streambuf& stream, t_campaign_file& file)

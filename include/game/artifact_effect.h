@@ -248,13 +248,15 @@ namespace t_artifact_prop
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
 
-		void init(bool melee, bool ranged, t_artifact_target target, int amount)
-		{
-			t_artifact_effect::init(target, amount);
-			m_melee = melee;
-			m_ranged = ranged;
-		}
+		void init(bool melee, bool ranged, t_artifact_target target, int amount);
 	};
+
+	inline void t_combat::init(bool melee, bool ranged, t_artifact_target target, int amount)
+	{
+		t_artifact_effect::init(target, amount);
+		m_melee = melee;
+		m_ranged = ranged;
+	}
 
 	// The artifact is a part of a better one. Nothing in the game reads this, so all the parts together do not make the
 	// whole.

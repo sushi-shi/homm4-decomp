@@ -4668,7 +4668,7 @@ void t_battlefield::choose_berserk_melee_action()
 	int                              index = (*m_random)(count, 0, m_acting_creature->get_creature_id(), 0x19);
 	t_combat_creature_list::iterator position;
 
-	for (position = targets.begin(); position != targets.end(); ++position)
+	for (position = targets.begin(); position != targets.end(); position++)
 	{
 		if (index-- == 0)
 			break;
@@ -4676,7 +4676,9 @@ void t_battlefield::choose_berserk_melee_action()
 
 	t_combat_creature* target = *position;
 
-	angle = *target->get_attack_angles(*this).get_closest();
+	t_attack_angle_list const& angles = target->get_attack_angles(*this);
+
+	angle = *angles.get_closest();
 
 	bool returns = m_acting_creature->has_ability(k_ability_strike_and_return);
 

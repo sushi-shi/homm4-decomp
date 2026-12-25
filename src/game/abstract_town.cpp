@@ -8,6 +8,7 @@
 #include "external_string.h"
 #include "hero.h"
 #include "keyword_replacer.h"
+#include "ownable_event.h"
 #include "player.h"
 #include "skill_set.h"
 #include "streambuf_bitset.h"

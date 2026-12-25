@@ -1,3 +1,2 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_combat_ai_defend_action::t_combat_ai_defend_action(t_battlefield &)	b4f911769096	codecs2	only in Complete, no helper fits

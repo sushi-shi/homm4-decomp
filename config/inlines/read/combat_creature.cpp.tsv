@@ -28,7 +28,7 @@ t_combat_creature::add_martyr_client(t_counted_ptr<t_combat_creature>)	f4e5c4704
 t_combat_creature::add_poison(int, const t_combat_creature &)	0c43a2b80027	codecs2	equal to 2002
 t_combat_creature::adjust_attack_damage(int, const t_attackable_object &, bool, int, t_wall_bonus) const	30049d0690c6	codecs2	2 calls only in Complete; 3 places differ
 t_combat_creature::animate_death(bool, const t_combat_action_message &)	61204ac527a4	codecs2	equal to 2002
-t_combat_creature::append_handler(t_handler_1<t_combat_creature &>)	7878805f011e	codecs2	equal to 2002
+t_combat_creature::append_handler(t_handler_1<t_combat_creature &>)	7878805f011e	h4-tidy1	one free call more behind handler = new ... gives all decisions with both compilers; 2002 agrees with the source as it is, so none is proven
 t_combat_creature::apply_damage(t_battlefield &, bool)	6abbfdd09c86	codecs2	equal to 2002
 t_combat_creature::begin_rebirth()	734439ac7454	codecs2	1 call only in Complete (get_salvageable_bodies); 1 place differs
 t_combat_creature::blocks_movement() const	283a2e3ca49a	codecs2	equal to 2002
@@ -214,7 +214,6 @@ t_combat_creature::show_angels(t_window *, int)	93834552bdf3	codecs2	equal to 20
 t_combat_creature::show_morale_animation()	26f4988f479c	codecs2	equal to 2002
 t_combat_creature::show_resurrection(const t_combat_action_message &)	8ff98d21511d	codecs2	2 calls only in 2002; 1 place differs
 t_combat_creature::t_combat_creature(t_battlefield &)	af7a8151b28f	codecs2	equal to 2002
-t_combat_creature::t_combat_creature(t_battlefield &, t_creature_stack *, int, const t_creature_array *, double, bool)	7f25cbac55bb	codecs2	only in Complete, no helper fits
 t_combat_creature::transfer_spells(t_creature_stack *)	f644ef874dde	codecs2	all calls equal; -2 bytes at 1 place, read beside 2002, reason not found
 t_combat_creature::update_retaliation(int)	79e7b7c051e7	codecs2	equal to 2002
 t_combat_creature::use_guardian_angel()	217a25129f99	codecs2	equal to 2002

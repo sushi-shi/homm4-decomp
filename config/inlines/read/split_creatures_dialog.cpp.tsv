@@ -3,4 +3,3 @@ name	hash	by	note
 t_split_creatures_dialog::add_text(const std::string &, const std::string &)	a1a360d57ee9	names1	read beside 2002, nothing lost
 t_split_creatures_dialog::close_dialog()	95c59307de5f	names1	read beside 2002, nothing lost
 t_split_creatures_dialog::slider_change(t_scrollbar *, int)	307fa9e3ba4e	names1	read beside 2002, nothing lost
-t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type, int, int, t_adventure_frame *, int, int)	3135572d1442	names1	read beside 2002, nothing lost

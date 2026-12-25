@@ -82,7 +82,6 @@ extern t_external_string const k_text_cinematic_voice_over;
 extern t_external_string const k_text_new_campaigns[k_expansion_version_count];
 extern t_external_string const k_text_storm_intro_movie;
 extern t_external_string const k_text_wow_intro_movie;
-extern t_external_string const k_text_password_incorrect;
 
 // The results of the dialog that waits for the connection, 0 after a cancel.
 enum
@@ -186,7 +185,7 @@ t_external_string const k_text_multiplayer("multiplayer.main_menu");
 DATA(0x00abe4e0)
 t_external_string const k_text_options("options.main_menu");
 DATA(0x00abe1b8)
-t_external_string const k_text_quit("quit.main_menu");
+t_external_string const k_text_quit_game("quit.main_menu");
 DATA(0x00abe268)
 t_external_string const k_text_scenario("main_menu_scenario.misc");
 DATA(0x00abe3f8)
@@ -774,7 +773,7 @@ void t_main_menu::create_buttons(int width)
 	             bound_handler(*this, &t_main_menu::load_game_clicked), "load_game");
 	create_group("options", "options_text", k_text_options, m_items[k_item_options], k_item_options,
 	             bound_handler(*this, &t_main_menu::options_clicked), "options");
-	create_group("quit", "quit_text", k_text_quit, m_items[k_item_quit], k_item_quit,
+	create_group("quit", "quit_text", k_text_quit_game, m_items[k_item_quit], k_item_quit,
 	             bound_handler(*this, &t_main_menu::quit_clicked), "quit");
 	m_multiplayer_button = create_group("network", "network_text", k_text_multiplayer, m_items[k_item_multiplayer],
 	                                    k_item_multiplayer, bound_handler(*this, &t_main_menu::multiplayer_clicked),

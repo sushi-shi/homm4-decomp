@@ -58,9 +58,6 @@ extern t_external_string const k_text_guards_move("guards_move.shared");
 DATA(0x00ab8290)
 extern t_external_string const k_text_guards_dont_move("guards_dont_move.shared");
 
-static int const k_small_map_size = 76; // the most for each size
-static int const k_medium_map_size = 152;
-static int const k_large_map_size = 228;
 static int const k_label_font_size = 16;
 static int const k_voice_text_font_size = 28;
 

@@ -145,8 +145,7 @@ that refuse to start.
 
 ## Working together
 
-- One worktree for each worker: `homm4 worktree new PATH -b BRANCH`. Work on the SSD, under
-  `/home/sheep/src`.
+- One worktree for each worker: `homm4 worktree new PATH -b BRANCH`, on a fast disk and beside this checkout.
 - Workers commit source. The coordinator integrates it, and banks the scores with `homm4 status update` when the checks run.
 - Name the files you add to a commit. Scratch files belong in `build/`.
 - Run long jobs with `nice` and at most six compile processes. The machine is shared.

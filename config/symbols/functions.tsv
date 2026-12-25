@@ -1,8 +1,8 @@
-# Written by `homm4 import-symbols` from homm4-symbols at 2e2e36b6060c6cd24fb37b5fe409154678c8775c.
+# Written by `homm4 import-symbols` from homm4-symbols at 03817e378522c531bda08346bde71a742a6b60d9.
 # Do not edit: correct a name there and import again.
 #
 # 52903566c8c9d670  maps/complete-3.0/target.json
-# 4dfe631c37dcb5ea  maps/complete-3.0/names.tsv
+# 91689532a596c192  maps/complete-3.0/names.tsv
 # da670fe38f1b9361  symbols/symbols.tsv
 # 3b538da0544a3ca3  symbols/objs.tsv
 # 2a381c93fba35f38  symbols/dyninit.tsv
@@ -7386,7 +7386,7 @@ rva	tier	kind	unit	name
 0x178f20	B	ordinary	battlefield	?write@t_battlefield@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x179670	A	inline	battlefield	??1t_combat_writer@@QAE@XZ
 0x179770	B	ordinary	battlefield	?get_acting_side@t_battlefield@@QBE_NXZ
-0x179780	C	-	-	bool __thiscall t_battlefield::can_force_surrender(bool, t_hero * &, t_skill &) const
+0x179780	C	-	-	bool __thiscall t_battlefield::can_force_surrender(bool, t_hero const * &, t_skill &) const
 0x1797e0	C	-	-	t_hero * __cdecl get_best_diplomat(t_battlefield const &, bool, t_skill &)
 0x1798c0	B	ordinary	battlefield	?calculate_surrender_cost@t_battlefield@@QBEH_N@Z
 0x179a30	B	ordinary	battlefield	?surrender@t_battlefield@@QAEXXZ

@@ -31,14 +31,11 @@ t_combat_actor::is_animated() const	11664b9bcd20	h4-inline	read beside 2002, not
 t_combat_actor::is_permanent() const	471923a36e09	h4-inline	read beside 2002, nothing lost
 t_combat_actor::is_underlay() const	471923a36e09	h4-inline	read beside 2002, nothing lost
 t_combat_actor::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	h4-inline	read beside 2002, nothing lost
-t_combat_actor::read(t_combat_reader &)	ddf5d99ffcb2	h4-inline	read beside 2002, nothing lost
 t_combat_actor::set_animation(t_counted_idle_processor *)	c12e6221a786	h4-inline	read beside 2002, nothing lost
-t_combat_actor::set_color(int, int, int, int)	5cc91888eb85	h4-inline	read beside 2002, nothing lost
 t_combat_actor::set_current_action(t_combat_actor_action_id, int)	ae4ba2362cb9	h4-inline	read beside 2002, nothing lost
 t_combat_actor::set_current_direction(t_direction)	418b93350e12	h4-inline	read beside 2002, nothing lost
 t_combat_actor::set_current_frame_num(int)	4e484a62299c	h4-inline	read beside 2002, nothing lost
 t_combat_actor::set_model(t_cached_ptr<t_combat_actor_model>)	3395bad3c57f	h4-inline	read beside 2002, nothing lost
-t_combat_actor::set_saturation(int)	b277c028ffee	h4-inline	read beside 2002, nothing lost
 t_combat_actor::t_combat_actor(t_battlefield *)	c7030d4f749d	h4-inline	read beside 2002, nothing lost
 t_combat_actor::t_combat_actor(t_battlefield *, t_cached_ptr<t_combat_actor_model>, t_combat_actor_action_id, t_direction)	137bd4ae0543	h4-inline	read beside 2002, nothing lost
 t_combat_actor::write(t_combat_writer &) const	651523e93726	h4-inline	read beside 2002, nothing lost

@@ -48,17 +48,17 @@ public:
 	{
 		return m_affected_list;
 	}
-	t_map_point_2d_list const& get_point_list() const
+	void set_range_factor(int factor)
 	{
-		return m_point_list;
+		m_range_factor = factor;
 	}
 	int get_range_factor() const
 	{
 		return m_range_factor;
 	}
-	void set_range_factor(int factor)
+	t_map_point_2d_list const& get_point_list() const
 	{
-		m_range_factor = factor;
+		return m_point_list;
 	}
 
 private:

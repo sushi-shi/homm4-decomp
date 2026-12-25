@@ -138,7 +138,6 @@ public:
 	virtual bool            menu_click(int item);
 	virtual void            mouse_move(t_mouse_event const& event);
 	bool                    net_async_drop_player(unsigned long player_id);
-	void                    net_handoff_turn(unsigned long player_id, bool starts_game); // to the computer of the next player
 	void                    net_send_begin_turn(int player_number);
 	void                    net_send_delta_update(unsigned long player_id, bool starts_game);
 	void                    net_send_full_update(unsigned long player_id, bool starts_game); // to all with player_id 0
@@ -230,6 +229,7 @@ protected:
 	void        net_drop(char const* text);
 	void        net_drop_player(unsigned long player_id);
 	void        net_game_over(t_counted_ptr<t_network_message> message);
+	void        net_handoff_turn(unsigned long player_id, bool starts_game); // to the computer of the next player
 	void        net_hold_updates(t_network_message* message);
 	void        net_map_delta(t_counted_ptr<t_network_message> message);
 	void        net_map_replace(t_counted_ptr<t_network_message> message);

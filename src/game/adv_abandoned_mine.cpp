@@ -57,6 +57,8 @@ t_adv_abandoned_mine::t_adv_abandoned_mine(std::string const& model_name)
 		m_built_in_events[i] = t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event);
 }
 
+// Retail bug: who does not want to fight leaves without music; it is stopped for the sound of the
+// dialog and started again only behind the question.
 VA(0x00423ad0, 0x6d7)
 void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                             t_adventure_frame* frame)
@@ -126,6 +128,8 @@ void t_adv_abandoned_mine::on_combat_end(t_army* army, t_combat_result result, t
 	visit(army, frame, losses[1]);
 }
 
+// Retail bug: the message that the army has no hero appears for a computer player, too. A mine and
+// a town ask is_local_human() first.
 VA(0x00424380, 0xa0c)
 void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creature_array& losses)
 {
@@ -664,6 +668,8 @@ void t_adv_abandoned_mine::execute_script(t_garrison_scriptable_event event, t_a
 	frame->update();
 }
 
+// Retail bug: an abandoned mine has no owner, so no day of a player is its day, and the timed
+// events for "no player" that a map can give it wait until somebody owns the mine.
 VA(0x00426fb0, 0x2be)
 bool t_adv_abandoned_mine::process_timed_events(t_adventure_map& map, bool new_day)
 {

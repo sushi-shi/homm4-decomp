@@ -36,7 +36,7 @@ t_spellbook_window::create_buttons(t_screen_point)	038500468e9c	the calls are th
 t_spellbook_window::create_labels(t_screen_point)	e9b6e3b28561	equal to 2002 since the window of the header is kept in a local
 t_spellbook_window::create_spell_icons(t_screen_point)	ab4e63fa9541	compiled without the shift of the cost by 0, 2 and with one rectangle more behind image_rect: the same 143 calls, no call of ours or of 2002 left over; left are only places in the frame (18 locals at the other side of 0x80, each 3 bytes a use), which follow the names of the locals
 t_spellbook_window::curses_click(t_button *)	b6bdb32acda4	read beside 2002, nothing lost
-t_spellbook_window::cycle_spell_tabs(bool)	7090fb9b551a	read beside 2002, nothing lost
+t_spellbook_window::cycle_spell_tabs(bool)	7090fb9b551a	read beside 2002, nothing lost; read twice: Retail bug, the pressed tab stays
 t_spellbook_window::damage_spells_click(t_button *)	fa87632cfefd	read beside 2002, nothing lost
 t_spellbook_window::index_click(t_button *)	428cc07b7e23	read beside 2002, nothing lost
 t_spellbook_window::items_click(t_button *)	5d176ec6f5eb	read beside 2002, nothing lost
@@ -44,7 +44,7 @@ t_spellbook_window::key_down(t_key_event)	e6c3f7cf0778	read beside 2002, nothing
 t_spellbook_window::last_spell_click(t_button *)	6a57a091b158	read beside 2002, nothing lost
 t_spellbook_window::next_spell_click(t_button *)	b138041fb0b4	read beside 2002, nothing lost
 t_spellbook_window::school_click(t_button *, t_town_type)	b7114c29e4db	read beside 2002, nothing lost
-t_spellbook_window::scroll_spells(int)	83385e6f105d	compiled with charge_rect.right set to a side of window_rect once more in front of the share of the points: equal; the game cannot show such a statement
+t_spellbook_window::scroll_spells(int)	83385e6f105d	compiled with charge_rect.right set to a side of window_rect once more in front of the share of the points: equal; the game cannot show such a statement; read twice: Retail bug, the bar of a wand is measured with its present width
 t_spellbook_window::set_spell_type(const char *)	b4ac30fbd83c	read beside 2002, nothing lost
 t_spellbook_window::spell_click(t_button *, int)	21d2c651b241	read beside 2002, nothing lost
 t_spellbook_window::summoning_click(t_button *)	087a418169d7	read beside 2002, nothing lost

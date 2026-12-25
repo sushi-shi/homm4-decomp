@@ -448,7 +448,10 @@ An object that reads the precompiled header with `/Yu` lists its uninitialized v
    So the address of a function's static variable says whether the function was `inline`.
 
 Without `/Yu`, also with `/Yc` or `/YX`, the first group has the order of a table with 1,024 places that is sorted by a hash of
-the names. A namespace has a table of its own with 256 places.
+the names. A namespace has a table of its own with 256 places, which stands at the place of the namespace's own name. The hash is
+that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the characters of the bare name, then
+`((h >> 16) ^ (h & 0xffff))` modulo 1,024 or 256. The name of an unnamed namespace is `?%C:\Work\game\main_menu.cpp231449081`, and
+its number stands in the executable. So the place of each variable can be calculated, and all those of our two objects are right.
 
 ## What the section of a constant says
 
@@ -461,13 +464,41 @@ the names. A namespace has a table of its own with 256 places.
 - **The variables of a unit** lie in the order of their definitions, and the compiler puts an array of structures at a multiple of
   eight, but an array of `int` at a multiple of four.
 - **An `int const` of the file has a place only where its address is needed**, mostly in `put(stream, k_version)`, which takes a
-  reference. One that is only compared, or never used, has none. A `static int const` member of a class always has one. A
-  `double const` and a `char const*` have one without any use, so they tell which header a unit includes.
+  reference. One that is only compared, or never used, has none. A `static int const` member of a class always has one.
+- **A `static double const`, a constant table or a `char const* const` that no function names has no place.** It is enough
+  that some body names it, also that of an inline function that nobody calls. So `k_pi`, which 488 units have without a reader, tells of
+  the inline function of its header, and thereby which unit includes that header.
 - **A number that no code names in front of a table** can be its first element: with `k_limits[mastery + 1]` the code names the
   address of the second one (`report_combat_results`). Two equal constants side by side can be that of a header and one of the
   function itself (`compute_edge_light`).
 - **The strings of the tables of a file** lie in the reverse order of the source, so the table whose strings come first is the last
   one (`building_traits`).
+
+## What is left of a function that LINK dropped
+
+Its code goes, and with it all that has a COMDAT of its own. What lies in the common sections of the object stays (tried with the
+game's options and `/OPT:REF`):
+
+| what the function used | in the program |
+|:---|:---|
+| a text, a real number, a virtual table or type information, a table on its stack | gone |
+| a static table or variable, of the file or of the function, and the texts that such a table names | stays |
+| a static variable of an `inline` function | gone |
+
+A `static` function that nobody calls is not even compiled to code, but its static tables stay.
+
+What the data proves when no code reads it:
+
+- **A constant in `.rdata`**, static and without a class, proves that some function named it. So does a static variable in `.bss`
+  that starts at zero, and here the function made code.
+- **A variable with a value in `.data`**, one with a constructor, an `extern` one, one of an unnamed namespace and a static member prove
+  only their declaration.
+- **A text or a real number that living code uses stands with the first object that has it**, also when only a dropped function used
+  it there. All texts, real numbers and virtual tables stand where our objects put them. So a function that we add must not move one.
+
+Our source has every variable that nothing reads. 46 of them belong to 25 dropped functions, which the debug build of 2002 has as well.
+Three have no known purpose, two in `memory_manager` and one in `adventure_frame`. Most dropped functions leave nothing: of 857 that
+the debug build proves, 60 show in the data, 18 of them by a variable or a text of their own.
 
 ## What stands between windows_game and zlib
 
@@ -617,10 +648,10 @@ Until it is decided whether such functions may be filled in at all, no function 
 
 **Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
 and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
-56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and all 52 constants
-at the front of the file stand together: an anonymous namespace has a table of its own, with 256 places. By the hash of the
-names 32 of the 52 are in order; other patterns than `k_text_...` give 10 to 15, and so do random names. In these units a
-variable's address therefore tests its name.
+56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 51 constants
+of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)): 41 of the 51 are
+in order, and random names give 8 to 17. So at least ten others have wrong names, and so have `k_text_human` and
+`k_text_carryin_data_not_available`, and `k_frame` of `dialog_booty`.
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:

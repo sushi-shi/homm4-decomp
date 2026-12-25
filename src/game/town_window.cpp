@@ -1339,13 +1339,13 @@ void t_town_window::marketplace()
 	m_material_display.update();
 }
 
-inline double get_scale_factor()
+double const get_scale_factor()
 {
 	return get_main_window_rect().width() * k_scale_per_pixel;
 }
 
 // The images for the size of the main window, which are made when a town is first shown with it.
-inline t_layout_array& get_layout_array()
+static t_layout_array& get_layout_array()
 {
 	DATA(0x00ad0858)
 	static std::vector<t_layout_array> layout_arrays;
@@ -1549,13 +1549,12 @@ void t_town_window::fade_in(t_town_building building, bool at_once)
 			else
 				m_vanishing_buildings.insert(i);
 			m_visible_buildings.reset(i);
-			if (m_appearing_buildings.count(i) != 0)
-			{
-				m_appearing_buildings.erase(i);
-				m_building_buttons[i]->set_visible(false);
-				if (shadow != 0)
-					shadow->set_visible(false);
-			}
+			if (!m_appearing_buildings.count(i))
+				continue;
+			m_appearing_buildings.erase(i);
+			m_building_buttons[i]->set_visible(false);
+			if (shadow != 0)
+				shadow->set_visible(false);
 		}
 	}
 }
@@ -1565,10 +1564,12 @@ void t_town_window::do_fade()
 {
 	bool                                animation_added = false; // one in each step, because it takes time
 	std::set<t_town_building>::iterator iterator = m_appearing_buildings.begin();
+	t_town_building                     building;
 
 	while (iterator != m_appearing_buildings.end())
 	{
-		t_town_building          building = *iterator++;
+		building = *iterator++;
+
 		t_blended_bitmap_window* image = m_building_images[building];
 
 		if (image->get_alpha() < 15)
@@ -1589,7 +1590,8 @@ void t_town_window::do_fade()
 	iterator = m_vanishing_buildings.begin();
 	while (iterator != m_vanishing_buildings.end())
 	{
-		t_town_building          building = *iterator++;
+		building = *iterator++;
+
 		t_blended_bitmap_window* image = m_building_images[building];
 		t_blended_bitmap_window* shadow;
 
@@ -1759,10 +1761,10 @@ static t_bitmap_group_cache& get_backdrop(t_town_type type, t_terrain_type terra
 VA(0x008b6140, 0xed)
 int t_town_window::get_load_time(t_town* town)
 {
-	t_town_type    type = town->get_type();
-	t_terrain_type terrain = town->get_terrain();
 	t_town_type    old_type = k_town_type_count;
 	t_terrain_type old_terrain = k_terrain_count;
+	t_town_type    type = town->get_type();
+	t_terrain_type terrain = town->get_terrain();
 	int            result = 0;
 
 	if (m_town != 0)
@@ -1771,7 +1773,7 @@ int t_town_window::get_load_time(t_town* town)
 		old_terrain = m_town->get_terrain();
 	}
 	if (old_type != type)
-		result = get_layout_cache(type).get_load_cost();
+		result += get_layout_cache(type).get_load_cost();
 	if (old_type != type || old_terrain != terrain)
 		result += get_backdrop(type, terrain, get_scale_factor()).get_load_cost();
 	return result;
@@ -1963,10 +1965,11 @@ static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_t
 VA(0x008b7620, 0x3d0)
 void t_town_window::set_dwelling_icons()
 {
-	t_town_type      type = m_town->get_type();
-	std::string      text;
-	t_dwelling_icon* next_icon;
-	int              i;
+	int             next_icon = 0;
+	t_town_type     type = m_town->get_type();
+	std::string     text;
+	t_town_building building;
+	int             i;
 
 	for (i = 0; i < k_dwelling_icon_count; i++)
 	{
@@ -1977,16 +1980,13 @@ void t_town_window::set_dwelling_icons()
 		icon.button->set_visible(false);
 		icon.inset->set_visible(false);
 	}
-	next_icon = m_dwelling_icons;
-	for (i = k_building_dwelling_1; i <= k_building_dwelling_8; i++)
+	for (building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
 	{
-		t_town_building building = t_town_building(i);
-
 		if (!m_town->has(building))
 			continue;
 
 		t_building_traits const& traits = get_traits(type, building);
-		t_dwelling_icon&         icon = *next_icon++;
+		t_dwelling_icon&         icon = m_dwelling_icons[next_icon++];
 
 		if (icon.portrait == 0)
 			continue;

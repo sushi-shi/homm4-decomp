@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+release_debug_close_log()	3dc12f865d98	h4-inline	read beside 2002, nothing lost
+release_debug_log_out(std::string)	3c4a56213fb7	h4-inline	read beside 2002, nothing lost
+release_debug_open_log()	670a606dc0d3	h4-inline	read beside 2002, nothing lost

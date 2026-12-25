@@ -1,0 +1,20 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::continuous_event_details::to_base_map_format_version(int)	44f218f2509f	h4-inline	read beside 2002, nothing lost
+-::placed_event_details::to_discrete_event_map_format_version(int)	44f218f2509f	h4-inline	read beside 2002, nothing lost
+-::placed_event_details::to_player_filtered_map_format_version(int)	44f218f2509f	h4-inline	read beside 2002, nothing lost
+-::timed_event_details::to_player_filtered_map_format_version(int)	44f218f2509f	h4-inline	read beside 2002, nothing lost
+-::timed_event_details::to_timed_event_map_format_version(int)	44f218f2509f	h4-inline	read beside 2002, nothing lost
+-::triggerable_event_details::to_base_map_format_version(int)	44f218f2509f	h4-inline	read beside 2002, nothing lost
+t_global_continuous_event::read_from_map(std::streambuf &)	ca6bf779d27c	h4-inline	read beside 2002, nothing lost
+t_global_placed_event::read(std::streambuf &, int)	ceebec594d74	h4-inline	read beside 2002, nothing lost
+t_global_placed_event::read_from_map(std::streambuf &)	0c5b1a5f4ce2	h4-inline	read beside 2002, nothing lost
+t_global_placed_event::write(std::streambuf &) const	5ee2d7db56cb	h4-inline	read beside 2002, nothing lost
+t_global_player_filtered_event::ownership_test(const t_player *) const	63bef88021ce	h4-inline	read beside 2002, nothing lost
+t_global_player_filtered_event::read(std::streambuf &, int)	21861d4b4244	h4-inline	read beside 2002, nothing lost
+t_global_player_filtered_event::read_from_map(std::streambuf &, int)	19f7622d1364	h4-inline	read beside 2002, nothing lost
+t_global_player_filtered_event::write(std::streambuf &) const	6ee19dfa24ab	h4-inline	read beside 2002, nothing lost
+t_global_timed_event::read(std::streambuf &, int)	a06e5c15ea68	h4-inline	read beside 2002, nothing lost
+t_global_timed_event::read_from_map(std::streambuf &)	1b3ec8982a79	h4-inline	read beside 2002, nothing lost
+t_global_timed_event::write(std::streambuf &) const	21b29701b06b	h4-inline	read beside 2002, nothing lost
+t_global_triggerable_event::read_from_map(std::streambuf &)	8ebb76756e84	h4-inline	read beside 2002, nothing lost

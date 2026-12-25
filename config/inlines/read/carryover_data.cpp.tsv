@@ -8,9 +8,9 @@ name	hash	by	note
 -::down_heap(t_iterator, t_iterator, t_iterator, t_predicate)	af5f8073306a	codecs2	0x5bcb20: reference to the element of m_artifacts
 -::get_power(const t_hero_carryover_data &)	e91e8ad406b2	codecs2	0x5bcb20: reference to the element of m_artifacts
 -::pop_heap_element(t_iterator, t_iterator, t_iterator, t_predicate)	069242a74335	codecs2	0x5bcb20: reference to the element of m_artifacts
--::read_hero_pool(std::streambuf &, std::vector<t_counted_ptr<t_hero_carryover_data> > &, int)	160ddc9a35d8	codecs2	0x5bcb20: reference to the element of m_artifacts
--::retrieve_most_powerful_hero_from_pool(std::vector<t_counted_ptr<t_hero_carryover_data> > &)	530b0cf22739	codecs2	0x5bcb20: reference to the element of m_artifacts
--::retrieve_named_hero_from_pool(const std::string &, std::vector<t_counted_ptr<t_hero_carryover_data> > &)	576fc59d1e5d	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::read_hero_pool(std::streambuf &, std::vector<t_counted_ptr<t_hero_carryover_data> > &, int)	160ddc9a35d8	h4-menus	accounted for in every distance: 2002 reads into a vector of its own (constructor, reserve(count)) and swaps it with the pool, three calls more; Complete adds to the pool, because append() brings the data of several campaigns
+-::retrieve_most_powerful_hero_from_pool(std::vector<t_counted_ptr<t_hero_carryover_data> > &)	bfc822dd4ff8	h4-menus	equal now: empty pointer by the constructor without an argument; before: 0x5bcb20: reference to the element of m_artifacts
+-::retrieve_named_hero_from_pool(const std::string &, std::vector<t_counted_ptr<t_hero_carryover_data> > &)	f2c101b499ac	h4-menus	equal now: for (; true; i++), the hero as a reference (its operator-> called once), empty pointer by the constructor without an argument; before: 0x5bcb20: reference to the element of m_artifacts
 -::t_sort_by_power::operator()(const t_counted_ptr<t_hero_carryover_data> &, const t_counted_ptr<t_hero_carryover_data> &)	51a21cffc9bb	codecs2	0x5bcb20: reference to the element of m_artifacts
 -::up_heap(t_iterator, t_iterator, t_predicate)	a9c0f01b76b9	codecs2	0x5bcb20: reference to the element of m_artifacts
 -::write_hero_pool(std::streambuf &, const std::vector<t_counted_ptr<t_hero_carryover_data> > &)	0da2193eae22	codecs2	0x5bcb20: reference to the element of m_artifacts
@@ -20,10 +20,10 @@ t_carryover_artifact::write(std::streambuf &) const	a470e8d96cf8	codecs2	0x5bcb2
 t_carryover_data::add(const t_artifact &, t_player_color)	fa86541fc4cc	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::add(t_counted_ptr<t_hero_carryover_data>, t_player_color)	0f1db4097114	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::add_for_human(t_counted_ptr<t_hero_carryover_data>)	baccc1f215f3	codecs2	0x5bcb20: reference to the element of m_artifacts
-t_carryover_data::append(std::streambuf &)	f2f1cb600fbf	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::append(std::streambuf &)	ac0987781fd8	h4-menus	2002's read: equal in every distance up to the scores (enum_incr over the players and push_back into m_artifacts at the place were lost); Complete's are the old artifacts in front of version 5 and that the scores are added; 2002 reads those into a vector of its own; before: 0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::distribute_human_heroes()	2e619ca279c9	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::read(std::streambuf &)	c429f5480743	codecs2	0x5bcb20: reference to the element of m_artifacts
-t_carryover_data::retrieve_artifacts(const t_artifact_set &)	f3aad08c2dfb	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::retrieve_artifacts(const t_artifact_set &)	8d013b2200f3	h4-menus	equal now: lost were enum_incr, std::copy with back_inserter and two continue; before: 0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::retrieve_most_powerful_hero(t_player_color)	f6cbef29e3e5	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::retrieve_most_powerful_hero_for_human()	66dcd8270fd3	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::retrieve_named_hero(const std::string &)	4311eaa3ef75	codecs2	0x5bcb20: reference to the element of m_artifacts
@@ -32,6 +32,6 @@ t_carryover_data::take_artifacts_from_heroes(const t_artifact_set &)	798f1a93bb8
 t_carryover_data::write(std::streambuf &) const	0c7491a71e29	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::write(std::streambuf &, bool) const	61e363a194de	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::write_without_scores(std::streambuf &) const	a9dabcde504a	codecs2	0x5bcb20: reference to the element of m_artifacts
-t_hero_carryover_data::read(std::streambuf &, int)	41b1afc0f698	codecs2	0x5bcb20: reference to the element of m_artifacts
-t_hero_carryover_data::t_hero_carryover_data()	56e55f60edfa	codecs2	0x5bcb20: reference to the element of m_artifacts
-t_hero_carryover_data::write(std::streambuf &) const	15e142f9e010	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_hero_carryover_data::read(std::streambuf &, int)	4ca733538dea	h4-menus	accounted for: stat belongs to the block of version 2 (taken over); the colour of version 3 is Complete's; before: 0x5bcb20: reference to the element of m_artifacts
+t_hero_carryover_data::t_hero_carryover_data()	56e55f60edfa	h4-menus	accounted for: m_player_color = k_player_gray is Complete's (13 bytes; the registers behind it move by one)
+t_hero_carryover_data::write(std::streambuf &) const	15e142f9e010	h4-menus	accounted for: only the colour at the end is Complete's

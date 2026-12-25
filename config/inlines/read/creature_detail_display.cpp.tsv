@@ -4,7 +4,7 @@ name	hash	note
 -::t_sort_by_primary::t_sort_by_primary(const int *)	6b2e8c45a782	equal to 2002
 t_creature_detail_display::create(t_cached_ptr<t_bitmap_group>, t_window *, t_screen_point, t_window *, t_screen_point)	ed2b91abb5d3	equal to 2002
 t_creature_detail_display::create_text(std::string, std::string, int)	724ae0a82ab4	equal to 2002
-t_creature_detail_display::create_text(std::string, std::string, std::string, int)	f7ac397dcfe7	2002 has a named local (+9); it changes nothing at this place that we tried
-t_creature_detail_display::select_creature(t_creature_array_window *, int)	ca28e9c2664a	Complete: get_const_creature is virtual (-12); the rest is equal to 2002
+t_creature_detail_display::create_text(std::string, std::string, std::string, int)	f7ac397dcfe7	compiled with the label window in a named local: equal
+t_creature_detail_display::select_creature(t_creature_array_window *, int)	ca28e9c2664a	compiled with set_skills(*stack.get_creature()), the inline function of the stack that calls get_const_creature(): equal, and exact with SP5 and RTM
 t_creature_detail_display::set_skills(const t_creature &)	68a2ca27c14d	equal to 2002
 t_creature_detail_display::set_skills(const t_hero &)	c62912dc7f48	equal to 2002

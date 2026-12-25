@@ -35,7 +35,7 @@ get_cloak_of_darkness()	630a6c29bbd4	read beside 2002, nothing lost
 get_combat_movement(t_artifact_target, int)	2b742611c5e5	read beside 2002, nothing lost
 get_combined_effect(int)	e28a67f6c7f4	read beside 2002, nothing lost
 get_damage(int)	7edda635f81b	read beside 2002, nothing lost
-get_default_artifact(t_artifact_type)	e96c5e0f7af4	no statement differs: a t_artifact had 4 bytes less in 2002
+get_default_artifact(t_artifact_type)	e96c5e0f7af4	compiled without m_is_combined in t_artifact, which is Complete's: equal
 get_defense(bool, bool, t_artifact_target, int)	db48df00ed6b	read beside 2002, nothing lost
 get_defense(int)	8386938948cd	read beside 2002, nothing lost
 get_definitions(int &)	60f358945062	binding liquid and cloud of despair are get_potion() as in 2002 (put in); compiled without the 16 rows of The Gathering Storm and with the brimstone breastplate as get_magic_armor() of a spell, which Complete replaced by the ability: equal; before: the artifacts of the expansions are Complete's; read by calls, the shared rows agree
@@ -89,7 +89,7 @@ get_staff_of_the_witch_king()	9ffd85ba3878	read beside 2002, nothing lost
 get_statue(int)	4b9d38c4a6b5	read beside 2002, nothing lost
 get_statue_piece(int, int)	f912d4b78735	read beside 2002, nothing lost
 get_summoning_scarab()	e598bf5880a2	read beside 2002, nothing lost
-get_supreme_artifact(t_town_type, t_spell, t_spell)	7ca9c2aa4423	the loop over the spells as in 2002 (continue); the loop over the towns has the same form there, but with it the game's code is not met
+get_supreme_artifact(t_town_type, t_spell, t_spell)	7ca9c2aa4423	compiled with if (... != k_alignment_opposed) continue; in the loop over the towns, too: equal. With it the game's code is not met
 get_sword(int, int)	ad5f1001b1f9	read beside 2002, nothing lost
 get_terrain(t_terrain_type)	d27aeb866402	read beside 2002, nothing lost
 get_tiger_armor()	5f788eba0a6d	read beside 2002, nothing lost

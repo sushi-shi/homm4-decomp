@@ -5,11 +5,11 @@ create_kingdom_trade_player_button(t_screen_point &, t_window *, t_player_color,
 t_dialog_kingdom_trade::close_click(t_button *)	146806225c3a	equal to 2002
 t_dialog_kingdom_trade::close_dialog()	0a7e42948af8	not in 2002 with this signature; read, no helper is written out
 t_dialog_kingdom_trade::flag_clicked(t_button *, int)	8bdc83f8dbd0	equal to 2002
-t_dialog_kingdom_trade::give_clicked(t_button *)	bf6cc18aeaef	2002 has one of the last two calls less; the game has both
+t_dialog_kingdom_trade::give_clicked(t_button *)	bf6cc18aeaef	compiled without set_position(0) on the scroll bar: equal. Without show_material_amount() instead it is 8 bytes off
 t_dialog_kingdom_trade::init_dialog(const std::string &, const std::string &)	a18410299209	compiled with the window and the frame as parameters (m_frame = frame, frame->get_map()): equal in all 280 calls; from there the assert, the counter of its own for the empty flags, the unused funds and the names of the locals by their places. Complete did not make it anew; before: 2002 has the frame as a parameter, and other parts in another order; Complete made it anew. Read, no helper is written out
 t_dialog_kingdom_trade::material_clicked(t_button *, int)	cfc3c92b9135	equal to 2002
 t_dialog_kingdom_trade::max_clicked(t_button *)	0021f9e810d7	equal to 2002
 t_dialog_kingdom_trade::on_materials_changed()	4ebc7193c76c	not in 2002 with this signature; read, no helper is written out
 t_dialog_kingdom_trade::scrollbar_move(t_scrollbar *, int)	7af495045e95	2002 formats m_amount, not the parameter, put in
 t_dialog_kingdom_trade::show_material_amount()	c18dc6fe1141	equal to 2002
-t_dialog_kingdom_trade::t_dialog_kingdom_trade(t_window *)	9f41d9f0bbbd	2002 has no listener base with bitmaps here (35 bytes less); Complete's code decides
+t_dialog_kingdom_trade::t_dialog_kingdom_trade(t_window *)	9f41d9f0bbbd	compiled without the listener base: equal

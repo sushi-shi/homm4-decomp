@@ -119,8 +119,11 @@ t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, 
 	return hero;
 }
 
-DATA(0x0099039c)
-static int const k_necromancy_limits[] = {40, 80, 120, 160, 200}; // experience that a hero of the first level raises, by mastery
+// The experience that a hero of the first level raises, by mastery, from none on.
+//
+// Evidence: the code reads from the second number on, 0x0099039c.
+DATA(0x00990398)
+static int const k_necromancy_limits[] = {40, 40, 80, 120, 160, 200};
 
 DATA(0x00a78bf8)
 static t_creature_type k_necromancy_creatures[] = {k_creature_skeleton, k_creature_skeleton, k_creature_skeleton,
@@ -141,7 +144,7 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 
 	t_skill_mastery mastery = (*hero)->get_skill(k_skill_necromancy);
 	int             percentage = (*hero)->get_skill_power(k_skill_necromancy);
-	int             limit = k_necromancy_limits[mastery];
+	int             limit = k_necromancy_limits[mastery + 1];
 	int             i;
 
 	limit += limit * ((*hero)->get_level() - 1) / 10;

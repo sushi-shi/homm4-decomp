@@ -2,5 +2,5 @@
 name	hash	note
 t_campaign_position_choice::clear()	63e42797bd8a	new in Complete, read without 2002
 t_campaign_position_choice::clear_custom_text(t_player_color)	3c2dd20d2952	new in Complete, read without 2002
-t_campaign_position_choice::read(std::streambuf &)	538010a21079	new in Complete, read without 2002
+t_campaign_position_choice::read(std::streambuf &)	15879e01a652	k_version is a member: Complete has its 1 in .rdata; 2002 has no such class; before: new in Complete, read without 2002
 t_campaign_position_choice::t_campaign_position_choice()	da51565b7ac7	new in Complete, read without 2002

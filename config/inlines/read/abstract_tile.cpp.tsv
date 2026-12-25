@@ -5,7 +5,7 @@ name	hash	note
 -::read_terrain_type(std::streambuf &, int)	e417975bf1a4	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 -::read_visibility_data(std::streambuf &, int)	ecf7a2192bb4	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 -::validate_range(t_type, t_minimum, t_maximum)	b61c278d9a59	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-compute_edge_light(int, int)	c55c64657169	2002 has the light the other way round (4 bytes less behind the conversion), Complete does not
+compute_edge_light(int, int)	8e4eb5b49fe3	2002's form, and exact: its own k_pi, times 3 through 4, the light added at the end; 2002 is 3 bytes longer in front of sqrt; before: 2002 has the light the other way round (4 bytes less behind the conversion), Complete does not
 t_abstract_tile::compute_default_visibility_data()	1f34846c7afe	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 t_abstract_tile::get_anti_stealth(int) const	d15784cbd09f	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 t_abstract_tile::get_visibility(int) const	2a34ad82246d	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there

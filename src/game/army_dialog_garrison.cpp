@@ -21,7 +21,7 @@ t_army_dialog_garrison::t_army_dialog_garrison(t_ownable_garrisonable_adv_object
 	if (!m_garrison->can_remove_garrison())
 	{
 		m_creature_window->set_allow_drags(false);
-		if (m_army_window != 0)
+		if (m_army_window.get() != 0)
 			m_army_window->set_allow_drags(false);
 	}
 	if (slot < 0)

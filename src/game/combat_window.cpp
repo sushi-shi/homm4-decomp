@@ -127,8 +127,8 @@ namespace
 	struct t_terrain_texture
 	{
 		t_terrain_type terrain;
-		int            normal;    // of most cells
-		int            preferred; // strewn over some of the cells
+		int            preferred; // of most cells
+		int            alternate; // strewn over some of the cells
 	};
 }
 
@@ -813,6 +813,17 @@ void set_height(t_battlefield_terrain_map& map, t_map_point_2d const& first, t_m
 }
 
 VA(0x0062c680, 0x36)
+static int get_alternate_texture(t_terrain_type terrain)
+{
+	int          textures[k_basic_terrain_count];
+	unsigned int i;
+
+	memset(textures, 0, sizeof(textures));
+	for (i = 0; i < k_terrain_texture_count; i++)
+		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].alternate;
+	return textures[terrain];
+}
+
 static int get_preferred_texture(t_terrain_type terrain)
 {
 	int          textures[k_basic_terrain_count];
@@ -821,17 +832,6 @@ static int get_preferred_texture(t_terrain_type terrain)
 	memset(textures, 0, sizeof(textures));
 	for (i = 0; i < k_terrain_texture_count; i++)
 		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].preferred;
-	return textures[terrain];
-}
-
-static int get_normal_texture(t_terrain_type terrain)
-{
-	int          textures[k_basic_terrain_count];
-	unsigned int i;
-
-	memset(textures, 0, sizeof(textures));
-	for (i = 0; i < k_terrain_texture_count; i++)
-		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].normal;
 	return textures[terrain];
 }
 
@@ -914,7 +914,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 			}
 			tile.set_terrain(terrain);
 
-			int texture = get_normal_texture(terrain) & 1;
+			int texture = get_preferred_texture(terrain);
 
 			tile.set_terrain_subtype(texture);
 		}
@@ -1428,7 +1428,7 @@ static void place_alternate_texture(t_battlefield_terrain_map& map, t_combat_ran
 			if (random(point.row, point.column, 0x27) % 100 < 15)
 			{
 				t_terrain_type terrain = map.get_tile(point).get_terrain();
-				int            texture = get_preferred_texture(terrain);
+				int            texture = get_alternate_texture(terrain);
 
 				map.get_tile(point).set_terrain_subtype(texture);
 			}

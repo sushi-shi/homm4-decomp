@@ -76,7 +76,7 @@ public:
 	{
 		int index = calculate_data_index(point);
 
-		return m_data[index];
+		return m_data[index].get() != 0;
 	}
 	void set_parent(t_adventure_enemy_marker* parent)
 	{

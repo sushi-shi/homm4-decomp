@@ -3622,6 +3622,8 @@ void get_production_options(t_player* player, std::vector<t_production_option>& 
 	}
 }
 
+// Not exact, like reinforce_army: after build_armies the original has one more inlined call, which leaves no code and has
+// an object in a branch that is never taken. The 2002 build does not have it.
 VA(0x00486f80, 0x2e7)
 bool shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& is_left_stronger,
                     bool destroy_empty)
@@ -4110,7 +4112,6 @@ void t_creature_purchaser::execute_best_purchase(t_production_option* option, in
 
 // ---------------------------------------------------------------------------------------------------------------------
 
-// Not exact: the last destructor of a t_ai_army of the builder is a copy here, and a call in the original.
 VA(0x00489560, 0x390)
 float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other)
 {

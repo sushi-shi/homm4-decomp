@@ -224,7 +224,7 @@ void t_dialog_tree_of_knowledge::close_clicked(t_button* button)
 	close(true);
 }
 
-// Folded with t_dialog_choose_lord::close_dialog.
+// Evidence: folded with t_dialog_choose_lord::close_dialog.
 void t_dialog_tree_of_knowledge::close_dialog()
 {
 	if (is_open())

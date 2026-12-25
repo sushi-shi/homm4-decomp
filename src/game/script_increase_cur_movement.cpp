@@ -27,7 +27,7 @@ namespace
 	};
 }
 
-VA(0x0082D160, 0x84)
+VA(0x0082d160, 0x84)
 void t_script_increase_cur_movement::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_increase_movement_execution_context const* context = dynamic_cast<t_increase_movement_execution_context const*>(execution.get());
@@ -36,7 +36,7 @@ void t_script_increase_cur_movement::add_icons(t_basic_dialog* dialog, t_counted
 		dialog->add_movement(get_adjustment());
 }
 
-VA(0x0082D1F0, 0x6b)
+VA(0x0082d1f0, 0x6b)
 void t_script_increase_cur_movement::do_action(t_creature_array*                                 army,
                                                t_counted_ptr<t_script_action_execution_context>& execution) const
 {

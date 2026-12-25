@@ -31,7 +31,7 @@ bool t_caravan_memory_cache::update_state(t_caravan* caravan)
 	return true;
 }
 
-// Folded with t_adventure_object_memory_cache::get_data_buffer.
+// Evidence: folded with t_adventure_object_memory_cache::get_data_buffer.
 t_counted_ptr<t_memory_buffer_counted> const& t_caravan_memory_cache::get_data_buffer()
 {
 	return m_data;

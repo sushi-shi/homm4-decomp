@@ -1,6 +1,6 @@
 // An army on the adventure map, or an empty ship, or what is left of a beaten army.
 //
-// Evidence: as for adventure_object.h; the constructors, the functions that read and write an army, and init() (0x005204F0)
+// Evidence: as for adventure_object.h; the constructors, the functions that read and write an army, and init() (0x005204f0)
 // fix the members.
 #ifndef ARMY_H
 #define ARMY_H

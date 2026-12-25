@@ -10,6 +10,7 @@
 #include "hero_class_properties.h"
 #include "owned_ptr.h"
 #include "pointer_cache.h"
+#include "resource_directory.h"
 #include "shared_ptr.h"
 #include "string_insensitive_compare.h"
 #include "va.h"
@@ -118,6 +119,39 @@ t_abstract_cache<t_adv_actor_model>& get_adv_actor_model_cache(std::string const
 		position = cache_ptr_map.insert(std::make_pair(name, cache_ptr)).first;
 	}
 	return *position->second;
+}
+
+// The name behind an alias of the model file, or the name itself.
+//
+// Dead in retail (never called).
+std::string map_adv_actor_model_name(std::string const& name)
+{
+	static std::string const k_prefix = "adv_actor";
+	static std::string const k_extension = ".h4d";
+	static int const         k_prefix_size = k_prefix.size();
+	static int const         k_extension_size = k_extension.size();
+
+	std::string file_name(k_prefix);
+
+	file_name += '.';
+	file_name += name;
+	file_name += k_extension;
+
+	t_resource_entry const* resource = find_resource(file_name);
+
+	if (resource == 0 || string_insensitive_compare(file_name, resource->m_name) == 0)
+		return name;
+	file_name = resource->m_name;
+
+	int size = file_name.size();
+
+	if (file_name.size() <= k_prefix_size + k_extension_size + 1 || file_name.c_str()[k_prefix_size] != '.'
+	    || string_insensitive_compare(k_prefix, std::string(file_name, 0, k_prefix_size)) != 0
+	    || string_insensitive_compare(k_extension, std::string(file_name, size - k_extension_size, k_extension_size)) != 0)
+		return name;
+	file_name.erase(size - k_extension_size, k_extension_size);
+	file_name.erase(0, k_prefix_size + 1);
+	return file_name;
 }
 
 VA(0x0042b1b0, 0x21)

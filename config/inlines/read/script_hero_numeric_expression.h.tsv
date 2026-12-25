@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_hero_skill_mastery::get_skill_type() const	6c46a621f7af	h4-combatwin	no difference to 2002
+t_script_hero_skill_mastery::t_script_hero_skill_mastery()	46f2c1c7128f	h4-combatwin	no difference to 2002

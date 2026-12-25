@@ -1,6 +1,7 @@
 // The computer player's plan to cast a spell, and what the units with spells use to weigh such a plan.
 //
-// Evidence: partial. The meaning of m_unknown_28 is not known.
+// Evidence: nothing reads m_unknown_28, and no caller gives a value for it. The debug map has the second number of the
+// constructor of t_combat_ai_spell_single_action, without a name.
 #ifndef ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 #define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 
@@ -20,7 +21,7 @@ public:
 
 protected:
 	t_counted_ptr<t_combat_spell> m_spell;
-	double                        m_unknown_28;
+	double                        m_unknown_28; // Dead in retail (never read): not a number for every plan of the game
 };
 
 // Casts a spell that knows its target already.

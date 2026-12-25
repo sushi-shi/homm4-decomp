@@ -14,6 +14,7 @@
 #include "creature.h"
 #include "creature_purchaser.h"
 #include "creature_traits.h"
+#include "enum_operators.h"
 #include "estimate_outcome.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -122,7 +123,7 @@ namespace
 	};
 
 	DATA(0x00a4cc28)
-	int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
+	static int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
 
 	DATA(0x00a8eff0)
 	t_register_with_type<t_adv_dwelling> g_dwelling_registration(k_adv_object_creature_dwelling);
@@ -156,8 +157,7 @@ namespace
 
 		if (!is_initialized)
 		{
-			for (t_creature_type type = k_creature_air_elemental; type < k_creature_count;
-			     type = static_cast<t_creature_type>(type + 1))
+			for (t_creature_type type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
 			{
 				if (create_model_name(type).empty())
 					continue;

@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_network_address::get_address() const	7b140fc95ecf	h4-combatwin	no difference to 2002
+t_network_address::get_address_list() const	4865a017cbc4	h4-combatwin	no difference to 2002
+t_network_address::release()	4317f616e370	h4-combatwin	no difference to 2002
+t_network_address::set(IDirectPlay8Address *, bool)	e8045de31b70	h4-combatwin	no difference to 2002
+t_network_address::set_host_name(const std::string &)	6d1593515c7d	h4-combatwin	no difference to 2002
+t_network_address::set_port(int)	b103d01b66da	h4-combatwin	no difference to 2002
+t_network_address::t_network_address()	8b37389071f8	h4-combatwin	no difference to 2002
+t_network_address::t_network_address(const t_network_address &)	fdb2565ef2b6	h4-combatwin	no difference to 2002
+t_network_address::t_network_address(t_network_protocol)	68b561047ff6	h4-combatwin	no difference to 2002
+t_network_address::~t_network_address()	32ade18060d6	h4-combatwin	no difference to 2002

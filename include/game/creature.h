@@ -1,6 +1,6 @@
 // A stack of creatures of one kind.
 //
-// Evidence: the constructors, the copy constructor (inline in clone, 0x0063E3C0) and t_creature::read (0x0063E000) have the
+// Evidence: the constructors, the copy constructor (inline in clone, 0x0063e3c0) and t_creature::read (0x0063e000) have the
 // members.
 #ifndef CREATURE_H
 #define CREATURE_H

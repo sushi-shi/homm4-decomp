@@ -47,7 +47,7 @@ inline t_default_body_ref<t_type>::~t_default_body_ref()
 	}
 }
 
-} // namespace copy_on_write_ptr_details
+}
 
 template <class t_type>
 class t_copy_on_write_ptr

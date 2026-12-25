@@ -7,7 +7,6 @@
 #include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "army.h"
-#include "basic_dialog.h"
 #include "creature_array.h"
 #include "enum_operators.h"
 #include "mouse_event.h"

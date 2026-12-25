@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_army_has_alignment::get_alignment() const	f04a848932b8	h4-combatwin	no difference to 2002
+t_script_army_has_alignment::t_script_army_has_alignment()	3d7136b5c709	h4-combatwin	no difference to 2002

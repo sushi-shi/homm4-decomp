@@ -9,6 +9,7 @@
 #include "bitmap_layer_window.h"
 #include "button.h"
 #include "button_cache.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
@@ -700,7 +701,7 @@ void t_network_setup::increase_difficulty(t_button* button)
 {
 	m_easier_button->enable(true);
 	if (m_difficulty != k_difficulty_count - 1)
-		m_difficulty = t_difficulty(m_difficulty + 1);
+		enum_incr(m_difficulty);
 	set_difficulty(m_difficulty);
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_difficulty);
@@ -715,15 +716,15 @@ VA(0x006e1100, 0x187)
 void t_network_setup::decrease_difficulty(t_button* button)
 {
 	m_harder_button->enable(true);
-	if (m_difficulty != 0)
-		m_difficulty = t_difficulty(m_difficulty - 1);
+	if (m_difficulty != k_difficulty_novice)
+		enum_decr(m_difficulty);
 	set_difficulty(m_difficulty);
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_difficulty);
 
 	put(*message, m_difficulty);
 	get_network_manager()->send(0, message, false, true);
-	if (m_difficulty == 0)
+	if (m_difficulty == k_difficulty_novice)
 		m_easier_button->enable(false);
 }
 

@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_high_score_entry::is_highlighted() const	da45b7327ac4	names1	equal to 2002
+t_high_score_entry::set_highlighted(bool)	4db9bfdafa9c	names1	equal to 2002
+t_high_score_entry::t_high_score_entry()	05f9351e7229	names1	equal to 2002

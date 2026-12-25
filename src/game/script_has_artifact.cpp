@@ -13,7 +13,7 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-VA(0x0082C260, 0x70)
+VA(0x0082c260, 0x70)
 bool t_script_has_artifact::evaluate(t_expression_context_hero const& context) const
 {
 	if (m_is_player_target)
@@ -30,7 +30,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_hero const& context) c
 	return do_evaluate(army);
 }
 
-VA(0x0082C2D0, 0x73)
+VA(0x0082c2d0, 0x73)
 bool t_script_has_artifact::evaluate(t_expression_context_town const& context) const
 {
 	if (m_is_player_target)
@@ -47,7 +47,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_town const& context) c
 	return do_evaluate(army);
 }
 
-VA(0x0082C350, 0x55)
+VA(0x0082c350, 0x55)
 bool t_script_has_artifact::evaluate(t_expression_context_army const& context) const
 {
 	if (m_is_player_target)
@@ -62,7 +62,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_army const& context) c
 	return do_evaluate(army);
 }
 
-VA(0x0082C3B0, 0x35)
+VA(0x0082c3b0, 0x35)
 bool t_script_has_artifact::evaluate(t_expression_context_object const& context) const
 {
 	if (m_is_player_target)
@@ -87,7 +87,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_global const& context)
 	return false;
 }
 
-VA(0x0082C3F0, 0x65)
+VA(0x0082c3f0, 0x65)
 bool t_script_has_artifact::do_evaluate(t_creature_stack const* stack) const
 {
 	if (stack == 0)
@@ -110,7 +110,7 @@ bool t_script_has_artifact::do_evaluate(t_creature_stack const* stack) const
 	return false;
 }
 
-VA(0x0082C460, 0x39)
+VA(0x0082c460, 0x39)
 bool t_script_has_artifact::do_evaluate(t_creature_array const* army) const
 {
 	if (army == 0)
@@ -125,7 +125,7 @@ bool t_script_has_artifact::do_evaluate(t_creature_array const* army) const
 	return false;
 }
 
-VA(0x0082C4A0, 0xec)
+VA(0x0082c4a0, 0xec)
 bool t_script_has_artifact::do_evaluate(t_player const* player) const
 {
 	if (player == 0)
@@ -150,7 +150,7 @@ bool t_script_has_artifact::do_evaluate(t_player const* player) const
 	return false;
 }
 
-VA(0x0082C590, 0xc7)
+VA(0x0082c590, 0xc7)
 bool t_script_has_artifact::read(std::streambuf& stream, int version)
 {
 	if (!t_abstract_script_boolean_expression::read(stream, version))
@@ -163,7 +163,7 @@ bool t_script_has_artifact::read(std::streambuf& stream, int version)
 	return m_artifact.read(stream);
 }
 
-VA(0x0082C660, 0x148)
+VA(0x0082c660, 0x148)
 bool t_script_has_artifact::read_from_map(std::streambuf& stream, int version)
 {
 	bool valid;
@@ -178,7 +178,7 @@ bool t_script_has_artifact::read_from_map(std::streambuf& stream, int version)
 	return ::read_from_map(stream, m_artifact);
 }
 
-VA(0x0082C7B0, 0xf9)
+VA(0x0082c7b0, 0xf9)
 bool t_script_has_artifact::write(std::streambuf& stream) const
 {
 	if (!t_abstract_script_boolean_expression::write(stream))

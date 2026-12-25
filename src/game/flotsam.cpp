@@ -20,7 +20,7 @@
 namespace
 {
 	DATA(0x00aba898)
-	t_object_registration<t_flotsam> k_registration(k_adv_object_flotsam);
+	t_object_registration<t_flotsam> const k_registration(k_adv_object_flotsam);
 }
 
 VA(0x0071afe0, 0x16b)

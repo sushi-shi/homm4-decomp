@@ -5,6 +5,7 @@
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
 #include "building_traits.h"
 #include "button.h"
 #include "button_cache.h"
@@ -22,9 +23,6 @@
 #include "town_window.h"
 
 #include "va.h"
-
-extern t_button_cache const    k_buy_button;
-extern t_external_string const k_hotkey_buy;
 
 DATA(0x00aa5a38)
 static t_bitmap_group_cache const k_bitmaps("dialog.buy_building_detail");

@@ -4365,7 +4365,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	::read(stream, m_ai_retaliation_weight_reduction, sizeof(m_ai_retaliation_weight_reduction));
 	m_added_movement = get<short>(stream);
 	m_artifact_spell_cost = get<short>(stream);
-	::read(stream, m_unknown_a1c, sizeof(m_unknown_a1c));
+	::read(stream, m_unused_values, sizeof(m_unused_values));
 	m_block_chance = get<short>(stream);
 	m_default_spell = t_spell(get<short>(stream));
 	m_is_defending = get<unsigned char>(stream) != 0;
@@ -4518,7 +4518,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	::write(stream, m_ai_retaliation_weight_reduction, sizeof(m_ai_retaliation_weight_reduction));
 	put<short>(stream, m_added_movement);
 	put<short>(stream, m_artifact_spell_cost);
-	::write(stream, m_unknown_a1c, sizeof(m_unknown_a1c));
+	::write(stream, m_unused_values, sizeof(m_unused_values));
 	put<short>(stream, m_block_chance);
 	put<short>(stream, m_default_spell);
 	put<unsigned char>(stream, m_is_defending);

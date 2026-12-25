@@ -3,6 +3,7 @@
 #include "abbreviate_number.h"
 #include "adventure_frame.h"
 #include "artifact.h"
+#include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
@@ -275,12 +276,6 @@ static char const* k_ring_names[3][3] = {
 	{ "bottom_left", "bottom", "bottom_right" }
 };
 
-struct t_ring_place
-{
-	int row;
-	int column;
-};
-
 DATA(0x00984b50)
 static t_ring_place const k_ring_places[4][t_creature_array::k_size] = {
 	{ { 1, 0 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 2 } },
@@ -403,9 +398,6 @@ int t_creature_array_window::get_frame_height() const
 {
 	return m_windows[0].m_ring->get_height();
 }
-
-extern t_external_string const k_text_hit_points;
-extern t_external_string const k_text_spell_points;
 
 VA(0x00644cd0, 0x9fc)
 void t_creature_array_window::update(bool dragging)

@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_gateway::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	5c2ba3568fac	leaf5	read with the distances of 2002
+t_gateway::destroy()	b09f92f5596d	leaf5	read with the distances of 2002
+t_gateway::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	117415a1a787	leaf5	read with the distances of 2002
+t_gateway::place(t_adventure_map &, const t_adv_map_point &)	7bac2303e170	leaf5	read with the distances of 2002
+t_gateway::t_gateway(const std::string &)	b4f911769096	leaf5	read with the distances of 2002

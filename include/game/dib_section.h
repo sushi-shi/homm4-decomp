@@ -42,7 +42,7 @@ inline t_dib_section<unsigned short>::t_dib_section(int width, int height, int r
 	// Evidence: the debug build of October 2002 gives a reason here, "construct_dib_section16() failed".
 	if (m_handle == 0)
 		throw t_constructor_failure<t_dib_section<unsigned short> >("");
-	init(width, height, pitch, reinterpret_cast<unsigned short*>(data_ptr));
+	init(width, height, pitch, static_cast<unsigned short*>(data_ptr));
 }
 
 #endif

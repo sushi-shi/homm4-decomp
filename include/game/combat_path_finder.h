@@ -1,6 +1,6 @@
 // Finds the ways of a creature over the battlefield.
 //
-// Evidence: the constructor (0x0060C700) and get_path_finder (0x005F7AD0, which knows the size 0x54) give the layout.
+// Evidence: the constructor (0x0060c700) and get_path_finder (0x005f7ad0, which knows the size 0x54) give the layout.
 #ifndef COMBAT_PATH_FINDER_H
 #define COMBAT_PATH_FINDER_H
 

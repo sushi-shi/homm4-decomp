@@ -52,7 +52,7 @@ protected:
 	std::vector<t_text_window*>            m_name_windows;
 	std::vector<t_screen_point>            m_frame_positions; // where the frame goes when the map is chosen
 	std::vector<t_button*>                 m_buttons;
-	int                                    m_unknown_128; // Dead in retail (never used)
+	int                                    m_unknown_128; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_bitmap_layer*                        m_frame_layer;
 	t_window*                              m_frame_window; // around the chosen map
 	std::vector<t_mini_map_marker_window*> m_maps;

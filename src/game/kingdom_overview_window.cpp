@@ -105,14 +105,8 @@ namespace
 		{"bottom_left", "bottom", "bottom_right"},
 	};
 
-	struct t_ring_position
-	{
-		int row;
-		int column;
-	};
-
 	DATA(0x0098a740)
-	t_ring_position const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
+	t_ring_place const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
 
 	int const k_ring_count = sizeof(k_ring_positions) / sizeof(k_ring_positions[0]);
 

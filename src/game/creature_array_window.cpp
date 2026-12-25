@@ -275,12 +275,6 @@ static char const* k_ring_names[3][3] = {
 	{ "bottom_left", "bottom", "bottom_right" }
 };
 
-struct t_ring_place
-{
-	int row;
-	int column;
-};
-
 DATA(0x00984b50)
 static t_ring_place const k_ring_places[4][t_creature_array::k_size] = {
 	{ { 1, 0 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 2 } },

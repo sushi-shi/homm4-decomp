@@ -86,7 +86,7 @@ def public_names() -> dict[int, list[str]]:
     for row in tsv.read(model.OUTPUT):
         if row["name"][:1] in "_?@" and "$" not in row["name"][-9:] and (row["scope"] == "-" or row["name"].startswith("__imp_")):
             found[int(row["rva"], 16)].append(row["name"])
-    return found
+    return dict(found)
 
 
 def imported(library: Path) -> dict[str, str]:
@@ -219,8 +219,8 @@ def stand_in(library: str, imports: dict[str, str]) -> list[bytes]:
             return imports.get(slots[rva][1]) or system_imports()[slots[rva][1]]
         if rva in functions:
             return functions[rva]
-        if public_names()[rva]:
-            return public_names()[rva][0]
+        if names := public_names().get(rva):
+            return names[0]
         if rva in home:
             return f"_{library}_{rva:x}"
         raise SystemExit(f"[link] {STAND_INS}: {library} refers to {rva:#x}, which has no name")
@@ -245,7 +245,7 @@ def stand_in(library: str, imports: dict[str, str]) -> list[bytes]:
             sections.append(coff.Section(part.section, flags | (coff.COMDAT if part.function else 0), data, part.end - part.start))
             shown = {part.function: part.start} if part.function else {
                 text: rva for rva in sorted({*public_names(), *asked} & {*range(part.start, part.end)})
-                for text in public_names()[rva] or [name(rva)]}
+                for text in public_names().get(rva) or [name(rva)]}
             storage = coff.STATIC if part.static else coff.EXTERNAL
             symbols |= {text: coff.Symbol(text, rva - part.start, number, kind, storage) for text, rva in shown.items()}
 
@@ -259,7 +259,7 @@ def stand_in(library: str, imports: dict[str, str]) -> list[bytes]:
 
         for section, part, anchor in zip(sections, held, anchors):
             # LINK loads what an object needs in the order of its names. A C compiler lists them function by function, and in each
-            # the one first whose last use is last.
+            # the one first whose first use is last.
             if isinstance(part, Placeholder):
                 # NO CODE, and the relocations one behind the other. What more there were than names has the section itself.
                 leads = [target(int(text, 16)) if text.startswith("0x") else (symbol(text), 0) for text in part.needs]
@@ -268,7 +268,8 @@ def stand_in(library: str, imports: dict[str, str]) -> list[bytes]:
                 section.relocations = [coff.Relocation(4 * at, lead, coff.DIR32) for at, (lead, _) in enumerate(leads)]
             else:
                 data, sites = bytearray(section.data), refers.get(part, [])
-                leads = {to: target(to) for _, _, to in (reversed(sites) if part.section == ".text" else sites)}
+                uses = list(dict.fromkeys(to for _, _, to in sites))
+                leads = {to: target(to) for to in (reversed(uses) if part.section == ".text" else uses)}
                 for site, kind, to in sites:
                     lead, value = leads[to]
                     struct.pack_into("<I", data, site - part.start, value)

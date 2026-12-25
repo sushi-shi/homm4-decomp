@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::get_base_point(const t_animation &)	5b6033aedddc	read beside 2002, no difference
--::get_flag_animation(t_player_color)	cf0fc6bdd8bf	read beside 2002, no difference; 1.0 and 1.1 of 2002 have two places of the frame the other way round, a tie that only /Gr brings: 32 of 64 numbers of declarations in front give theirs, Complete's code is the same with all
+-::get_flag_animation(t_player_color)	cf0fc6bdd8bf	read beside 2002, no difference; the campaign editor has the same code as it stands (compiled with /Gr); 1.0 and 1.1 of 2002 have two places of the frame the other way round, which 22 to 53 more declarations in front give, the editor's take 0 to 21 or 54 to 63; Complete's code is the same with all 64; before: read beside 2002, no difference; 1.0 and 1.1 of 2002 have two places of the frame the other way round, a tie that only /Gr brings: 32 of 64 numbers of declarations in front give theirs, Complete's code is the same with all
 t_adv_object_flag::compute_frame(unsigned long) const	35b2732e5c68	the animation in a reference, as long as 2002
 t_adv_object_flag::draw_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	79fe1b9a2d7b	read beside 2002, no difference
 t_adv_object_flag::draw_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	0819f7167675	read beside 2002, no difference

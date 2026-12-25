@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+begin_mana_leech(t_battlefield &)	64ca8708b49e	Complete's own, 1.0 and 1.1 have it with the same code. With the compiler of the Chinese edition 98.29: in find_leech_target, which is copied here, the two get_controller() of the comparison are called the other way round there. Tried 2026-12-25: 47 forms of that loop and 1 to 40,000 more names in front; one form, the comparison with == true behind it, is right for that compiler and wrong for Complete's

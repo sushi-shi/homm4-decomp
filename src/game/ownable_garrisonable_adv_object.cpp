@@ -454,6 +454,10 @@ void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_eve
 // Retail bug: here and in the next two the heroes of the garrison are forgotten. An army and a town
 // ask each of their heroes for events, too. So the timed, continuous and triggerable events of a
 // hero do not happen while he or she stands in a mine or a garrison.
+//
+// Retail bug: the day also has to be that of the owner. So the timed events for "no player" of a
+// place that belongs to nobody never happen, though ownership_test() has an answer for them. The
+// abandoned mine has the same.
 VA(0x007d5750, 0x2be)
 bool t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map& map, bool new_day)
 {

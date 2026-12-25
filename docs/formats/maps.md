@@ -31,6 +31,8 @@ With one map, the rest of the file is the packed map. With several, `t_multi_sce
 | n × `int32` | length of each packed map |
 | | the packed maps, one after the other |
 
+What becomes of the heroes and artifacts is in [From one scenario to the next](campaigns.md).
+
 The choice of a position, `t_campaign_position_choice::read` 0x005AD6F0:
 
 | Type | Meaning |

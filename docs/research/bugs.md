@@ -24,6 +24,7 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
 - **A One-Way Portal can take you where you did not choose**, and a Sea Sanctuary can swallow a whole army.
 - **The difficulty often does nothing for the computer players.** The game looks at the wrong team, so it works only while all
   humans are in the first team. In the whole Chaos campaign it does nothing.
+- **Whoever rests in a Sanctuary when a map of a campaign is won is gone** for the rest of it, with all artifacts.
 - **[crash] Four maps of the game can end it at the start**: "Bandits of the Rifen Maze", "Dannte", "Internal Conflict" and "The Four
   Horsemen", each time with a small chance.
 - **The computer gets part of its creatures and buildings for nothing**, takes every map for one without land, and never exchanges an
@@ -619,8 +620,39 @@ An army of yours that fights by itself does as the computer does.
 
 ### Heroes who go on to the next map
 
+What goes along and what does not is in a table: [From one scenario to the next](../formats/campaigns.md).
+
+- **A hero in a Sanctuary stays behind when the map is won**, with the whole army and all artifacts, and is missing on all later
+  maps. The game collects the heroes from armies, graves, towns, prisons, garrisons, mines and caravans, and forgets the Sanctuaries.
+  34 maps of the campaigns have one and are followed by a map that takes heroes; on 27 of them the victory does not ask where
+  the heroes are. The worst case is "Life and Death" of the Death campaign: let Gauldoth rest and another army defeat Malvich, and
+  "The Unholy Breath" begins without a hero, an army or a town. (measured, `0x007E0D50`)
+- **"Cancel" in the window of the next map throws the victory away.** The game goes to the main menu without a question and has not saved
+  anything. An older saved game helps, but the map has to be won again. (read, `0x00771070`)
+- **A campaign won for the second time replaces the heroes of the first**, for The Gathering Storm and The Last Bastion. The game does not
+  ask, whichever heroes were the better ones. It knows a campaign by its name alone, so one made by a player with the same name counts
+  as won and replaces them, too. (read, `0x005AA960`, `0x005AA580`)
+- **The Sandwalker Sandals get lost in "To Rule the World"** of Winds of War. "Rusted Desert" lets them go along, and "Frostrift River
+  Pass", the map after it, does not let them in. (measured, `0x005BE8B0`)
+- **The text about what goes along is not complete.** On 18 maps of the campaigns artifacts go along that it does not name, in Winds of War
+  above all: Erutan's Emerald Longbow, Mysterio's Hideous Mask, Tarkin's Flaming Sword. They are
+  [in a list](../formats/campaigns.md#the-delivered-campaigns). (measured)
+- **The artifacts of an enemy who comes along are yours.** Pete Girly stands against you in "Bay of Maids" of the Chaos campaign. Whatever of
+  the Giant Slayer, the Steadfast Shield and the Swamp Boots Pete wore on the map before, your best hero has at the start. (measured,
+  `0x005BEF90`)
+- **Artifacts that go along are lost if you begin without a hero and without a creature.** It takes a campaign
+  made by players, or heroes left in a Sanctuary. (read, `0x004CB680`)
+- **A hero above the highest level of a map pays for it on the map after that.** He or she keeps level and skills at first, but loses the
+  experience above the limit with the next fight, to the other heroes of the army. The map after that works the level out anew: lower, with
+  all the skills, and more of them to come. In the campaigns of the game the highest level never falls. (read, `0x00641310`,
+  `0x00728DB0`)
+- **The booty of the last fight does not go along** if the defeat of a hero wins the map: the game is over before it is shared out. In
+  the campaigns of the game no such hero has anything that goes along. (measured, `0x00809C20`)
+- **A hero from a tavern who comes along can be in the tavern once more.** The game keeps a list of who was used on a map, and
+  forgets those who arrive. It can happen in "The True Blade" and "Glory of Days Past", which take the best heroes that you have.
+  (read, `0x005BEF90`, `0x006681E0`)
 - **"The most powerful hero" can be a weaker one**, in campaigns made by players that take heroes from two other campaigns or let the
-  player choose the color. The campaigns of the game name all their heroes, 101 of them. (read, `0x005BC000`, `0x005BD290`)
+  player choose the color. The two campaigns of the game of this kind name all their heroes. (read, `0x005BC000`, `0x005BD290`)
 - **The artifacts of heroes who stay behind are lost in campaigns with a choice of the color.** Elsewhere the best hero of the next
   map gets them. (read, `0x005BC780`)
 - **The spells of a Tome or a scroll are missing on the next map.** A hero who comes over with one in hand cannot cast them until he

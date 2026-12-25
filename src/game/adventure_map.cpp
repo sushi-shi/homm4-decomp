@@ -565,18 +565,25 @@ t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_s
 	initialize(size, level_count, terrain_random_seed, difficulty, turn_duration, expansion);
 }
 
-// Evidence: the debug build has fewer members to destroy.
+// Evidence: the debug build has no loop over the players, and other members; it takes the next number
+// at the end of the body.
 VA(0x004cd610, 0x7f6)
 t_adventure_map::~t_adventure_map()
 {
-	for (int id = m_first_object_id; id != -1; id = m_objects[id].next)
+	int id = m_first_object_id;
+
+	while (id != -1)
+	{
 		m_objects[id].object->on_adventure_map_destruction();
+		id = m_objects[id].next;
+	}
 
 	for (std::vector<t_counted_ptr<t_player> >::iterator i = m_players.begin(); i != m_players.end(); i++)
 		(*i)->clear_map();
 }
 
-// Evidence: the debug build sets fewer members.
+// Evidence: the debug build does not have the caches of the caravans and the members behind the counts
+// of the spells; it sets one more in front of them.
 VA(0x004cde10, 0x12f)
 void t_adventure_map::initialize()
 {
@@ -1946,7 +1953,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_map_number = header.scenario_number;
 	m_is_multi_scenario = header.is_multi_scenario;
 	m_terrain_random_seed = header.terrain_random_seed;
-	random.set_seed(header.id);
+	random = t_random_number_generator(header.id);
 	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration, header.expansion);
 	m_saved_game_version = header.version;
 	set_map_name(header.map_name);
@@ -3668,8 +3675,7 @@ bool t_adventure_map::is_hotseat() const
 	return false;
 }
 
-// Evidence: the debug build has as many calls, but other statements between them;
-// Complete's code shows only these.
+// Evidence: the debug build has no network manager; it looks for a player who is not local.
 VA(0x004da730, 0x77)
 bool t_adventure_map::is_network() const
 {
@@ -5680,7 +5686,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	return true;
 }
 
-// Evidence: the debug build does not test the sizes of the two buffers.
+// Evidence: in the debug build the two buffers belong to the map.
 VA(0x004e2690, 0x117)
 bool t_adventure_map::use_replay_shroud()
 {

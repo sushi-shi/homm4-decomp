@@ -47,6 +47,26 @@ belongs to the 1.x branch. 38 classes of the English 2.2 are not in it, among th
 passwords, so a function that it lacks is not always new in Complete. Its names, sizes, calls and texts are
 `config/symbols/`, and `homm4 sema shape` and `homm4 debug-map` compare our source with it.
 
+### What the map kept in 2002
+
+Before a player's turn the game shows what the others did, on the map as this player saw it last. 1.0 and the debug
+build keep one such picture for the whole map: two memory buffers in `t_adventure_map`, one of the terrain and one of the
+shroud. Saved games of version 26 to 53 have them in the part of the map. Complete keeps two buffers for every player, in
+`t_player`; saved games have them there since version 54. `record_replay_shroud` and `use_replay_shroud` do the same in both.
+
+The debug build has more in the map that Complete moved or gave up:
+
+- One object plays the recorded events, `t_adventure_event_playback`. It is a member, made from the map's list of events, and
+  `attach` tells it its map. Complete makes one when it needs it, and the class shares a base with the playback of a network
+  game.
+- The map owns the combat that was saved with it. Complete counts who uses it.
+- The texts of the victory and the loss condition exist for each colour of a player only. Complete has a pair for the
+  whole map as well.
+- There is no network manager. A game counts as a network game if one of its players is not local.
+
+The constructors, the destructor and both functions of the replay, compiled so, have the size and the calls of the debug
+build. The names of these members are ours.
+
 ## Mac
 
 Version 2.2.2 of January 2003, one PowerPC program without symbols (PEF, 8,789,817 bytes, SHA-256

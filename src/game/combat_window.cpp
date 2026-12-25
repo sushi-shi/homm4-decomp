@@ -642,9 +642,6 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
 
-// Evidence: not exact: with both compilers the function lacks 1 to 3 tuples of its own, so the list of termination listeners calls
-// _Buynode and the list of messages copies it, where the original does the reverse. One assert or a `const` on castle_level makes
-// it exact; the debug build has no such constructor, so neither is proven.
 VA(0x0062b470, 0x223)
 t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses,
                                  t_combat_escape_data const* escape_data, t_town_image_level castle_level, t_town_type town_type,
@@ -1478,10 +1475,11 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 
 // Evidence: exact with SP5 and RTM. The debug build calls the same four getters of the context at the start (47 7 14 7 14 7 14 7)
 // and makes the size with get_parent(), get_client_rect() and bottom_right() (13 7 7). That the two between the map and the place
-// are the armies is a guess: its get_preset_maps takes them.
+// are the armies is a guess: its get_preset_maps takes them. The seed is a `long`, as for the generator: the Mac program reads the
+// seed of a remote combat with get<int>, and with both compilers the constructor 0x0062b470 has to convert one of its arguments.
 VA(0x0062bf60, 0x71d)
 void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
-                                         t_town_type defender_boat_type, int seed)
+                                         t_town_type defender_boat_type, long seed)
 {
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
 	t_creature_array*          attacker = m_context->get_attacker(); // Dead in retail (never read)
@@ -1787,9 +1785,8 @@ static void tighten_square_formation(t_battlefield& battlefield, t_combat_creatu
 	shift_toward(battlefield, creatures[4], creatures[5], k_any_distance);
 }
 
-// Evidence: 2002 has `position` outside of the loop, one more local with an empty constructor beside it (unknown), and two asserts
-// with the object and `position`. The code compares the hero with zero as a value, so it comes from an inline function. All agrees
-// but one register: the constant 0 has to be coloured before the value of `army[i]` in `if (army[i].get_hero() != 0)`.
+// Evidence: 2002 has `position` outside of the loop and beside it a local of 8 bytes with a constructor that nothing uses. It has a
+// last parameter, `t_player const*`, for the constructor of the creature, and does not have the part with the hero.
 VA(0x0062df10, 0x67e)
 static void place_army(t_battlefield& battlefield, t_creature_array& army, t_formation_type formation, t_player_color,
                        bool defender)
@@ -1797,6 +1794,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 	double                           scale = battlefield.get_model_scale();
 	t_counted_ptr<t_combat_creature> creature;
 	t_map_point_2d                   position;
+	t_map_point_2d                   offset; // Dead in retail (never used)
 	t_combat_creature*               creatures[t_creature_array::k_size];
 	int                              i;
 
@@ -1810,11 +1808,11 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 		creature = new t_combat_creature(battlefield, &army[i], i, &army, scale, defender);
 		creatures[i] = creature;
 
-		int size = creature->get_footprint_size() - 1;
+		int size = creature->get_footprint_size();
 
-		position = k_combat_start_position[formation][defender][i] - t_map_point_2d(size, size) / 2;
+		position = k_combat_start_position[formation][defender][i] - t_map_point_2d(size - 1, size - 1) / 2;
 		assert(!battlefield.off_map(*creature, position));
-		assert(battlefield.can_place(*creature, position));
+		assert(battlefield.can_place(*creature, position, 0));
 		battlefield.place_object(creature, position << 4);
 		creature->set_wait_animation();
 

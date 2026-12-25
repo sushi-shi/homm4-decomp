@@ -6,7 +6,7 @@ name	hash	note
 get_backdrop(t_town_type, double)	780b6dbabb1d	every distance of 2002 equal
 t_combat_actor_display::get_screen_point() const	09d7975628d9	every distance of 2002 equal
 t_combat_actor_display::invalidate()	9b7989ac2d89	every distance of 2002 equal
-t_combat_actor_display::on_idle()	c9ab26d8de5f	+3 in front of the first call: one local of 4 bytes more in 2002 that nothing reads, which one cannot be told; the other 21 distances equal with random(1, 10) and the cases 1 to 7, as on the Mac
+t_combat_actor_display::on_idle()	c9ab26d8de5f	+3 in front of the first call: one local of 4 bytes more in 2002 that nothing reads, which one cannot be told (int roll = random(1, 10) gives these 3 but 6 too many at the switch); the other 21 distances equal with random(1, 10) and the cases 1 to 7, as on the Mac
 t_combat_actor_display::set_action(t_combat_actor_action_id)	6fdd7ec9502e	every distance of 2002 equal
 t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model>, t_screen_point, t_window *)	f3b8b26b3f6d	every distance of 2002 equal
 t_combat_model_window::initialize()	b086fd01496d	every distance of 2002 equal: only the first scale is a variable, the second goes into m_scale

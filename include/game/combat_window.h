@@ -160,7 +160,7 @@ private:
 	void cancel_spell_click(t_button* button);
 	void cast_spell_click(t_button* button);
 	void create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
-	                        t_town_type defender_boat_type, int seed);
+	                        t_town_type defender_boat_type, long seed);
 	void create_buttons(t_window* background);
 	void create_displays(t_window* background);
 	void defend_click(t_button* button);

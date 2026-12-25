@@ -172,5 +172,12 @@ int t_shared_file_buffer::underflow()
 	m_shared_file->unlock();
 	m_position += count;
 	setg(m_buffer.get(), m_buffer.get(), m_buffer.get() + count);
-	return egptr() > eback() ? traits_type::to_int_type(*gptr()) : traits_type::eof();
+
+	int result;
+
+	if (egptr() > eback())
+		result = traits_type::to_int_type(*gptr());
+	else
+		result = traits_type::eof();
+	return result;
 }

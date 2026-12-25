@@ -5,7 +5,7 @@ name	hash	note
 create_color_button(t_screen_point, t_window *, std::string, t_cached_ptr<t_bitmap_group>, t_color_button_images *)	622522a882fa	equal to 2002
 get_first_color(const t_map_header &, int)	76f9e3333ce9	equal to 2002
 has_human_members(const t_map_header &, int)	9275e246d195	equal to 2002
-t_new_map_options_dialog::begin(t_button *)	2a3e5d1d4bb2	equal to 2002
+t_new_map_options_dialog::begin(t_button *)	2a3e5d1d4bb2	equal to 2002; compiled without network_id in t_player_setup: equal to 1.0 and 1.1 of 2002
 t_new_map_options_dialog::cancel(t_button *)	146806225c3a	equal to 2002
 t_new_map_options_dialog::change_alignment(t_button *, int, int)	6ffa73de5d34	equal to 2002
 t_new_map_options_dialog::change_color(t_button *, int, int)	cd9982824965	equal to 2002

@@ -139,12 +139,43 @@ witness of the machine code. And texts that are the same for the compiler under 
 `i++` or `++i` are not proven.
 
 30 functions have the same instructions as ours in another order, in other registers or with another frame. The frame is
-larger as a rule because a class has grown. The others are the places to look for a text that is exact by chance. These
-differ in both old games, besides `draw_adventure_tile` 0x0070a280: registers in `get_flag_animation` 0x0044aa80,
-`t_army_mover::end_move` 0x005469d0, `launch_missile` 0x0056a190, `get_combat_actor_model` 0x005d8440,
-`t_area_spell::place_spell` 0x00717e70, `t_map_renderer::t_impl::dirty` 0x0077ed10, `t_new_map_options_dialog::begin`
-0x007c1410 and `get_alignment_name` 0x008a8e70; order in the constructor of `t_adventure_event_base` 0x00499980,
-`move_enemy_army` 0x004f8740, `do_movement` 0x00545560, `t_beastmaster_hut::activate_trigger` 0x0058ae80,
-`t_window::run_modal` 0x00720c80 and `caravan_handle_arrivals` 0x008bc800. None of them has been worked on for this yet but
-0x0056a190, 0x005d8440 and 0x0077ed10. What changed in the game itself between the programs stands in
+larger as a rule because a class has grown. The others are the places to look for a text that is exact by chance. Those
+that differ in both old games are worked through below. `t_map_renderer::t_impl::dirty` 0x0077ed10 (registers) and
+`draw_adventure_tile` 0x0070a280 are not among them. What changed in the game itself between the programs stands in
 [a page for players](../versions/first-release-to-complete.md).
+
+### Only registers or the order are different
+
+Thirteen functions that are exact in Complete had the same other registers, or the same other order, in both old games. That looked
+like a text that is right only by chance. It was not: all thirteen texts are right. In eleven the developers changed something
+after July 2002, and with the old form our text gives both old games:
+
+| Function | What the old games have |
+|---|---|
+| constructor of `t_adventure_event_base` 0x499980 | a handler where Complete has the pointer to the playback |
+| `t_army_mover::end_move` 0x5469d0, `do_movement` 0x545560 | `m_window` as a plain pointer |
+| `t_adventure_map_window::move_enemy_army` 0x4f8740 | `m_enemy_army = army;` as the first statement |
+| `t_window::run_modal` 0x720c80 | `m_modal_result = 0;` in front of the loop |
+| `t_town_window::caravan_handle_arrivals` 0x8bc800 | other parameters of the constructor and of `init_dialog` |
+| `t_beastmaster_hut::activate_trigger` 0x58ae80 | other parameters of `learn_skill`, `update_class` and `ok_dialog` |
+| `t_new_map_options_dialog::begin` 0x7c1410 | `t_player_setup` without `network_id` |
+| `get_combat_actor_model` 0x5d8440 | 67 creatures, not 74, and another state of the compiler |
+| `t_area_spell::place_spell` 0x717e70, `t_battlefield::launch_missile` 0x56a190 | `k_combat_actor_action_walk` is 13, not 10 |
+
+One thing is open: in `activate_trigger` 1.1 calls `size()` twice in the other order than 1.0 and ours. That is in the library's
+`vector::operator=`, not in a text of ours, and up to 63 declarations in front do not turn it.
+
+The other two, `get_flag_animation` 0x44aa80 and `get_alignment_name` 0x8a8e70, are a tie between two places of the frame that only
+`/Gr` needs. The number of declarations in front of the function decides it: 32 of 64 numbers give the order of the old games for the
+first, 28 for the second. Complete's code is the same with all 64.
+
+So look in this order:
+
+1. **Does `/Gr` change our own code of the function?** If not, one text cannot give both codes, and the source was another one.
+2. **The debug build of October 2002.** Its calls and the notes of the reading table (`config/inlines/read`) named seven of the
+   eleven changes already. Put the old form into the text or the header for a trial and compare with the old game.
+3. **The numbers.** The comparison leaves out constants and offsets, so read the two listings themselves. A constant can change
+   registers far away from it: 10 for `walk` is also the number of the exception state at the end of `place_spell`. The
+   compiler keeps a number that comes twice as a value, one value more in a block raises the priority of the others there, and so
+   two registers change places.
+4. **The state.** 1 to 63 unused `extern int` in front of the function, all of them: steps of 8 miss a narrow window.

@@ -17,7 +17,7 @@ name	hash	note
 -::t_named_caches::t_named_caches(double)	decaf400170c	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
 get_adam_model(double)	02321054ff26	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
 get_combat_actor_model(const std::string &, double)	b0db4a1478f6	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-get_combat_actor_model(t_creature_type, double)	21b878cca12b	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+get_combat_actor_model(t_creature_type, double)	21b878cca12b	compiled with 67 creatures and 9 to 19 declarations in front: equal to 1.0 and 1.1 of 2002; Complete has 74
 get_combat_actor_model(t_missile_type, double)	450f3fb75592	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
 get_combat_actor_model(t_town_type, bool, bool, bool, double)	49f807256e34	equal to 2002: the type is chosen with else if, not with ? : (the 11 bytes)
 get_jack_model(double)	4938b1fa0475	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided

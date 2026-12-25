@@ -338,7 +338,9 @@ void t_army_info_window::show_skills()
 
 	for (i = 0; i < k_skill_count; i++)
 	{
-		m_skills[i]->set_skill(t_skill());
+		t_skill none = t_skill(k_skill_none, k_mastery_none);
+
+		m_skills[i]->set_skill(none);
 		m_skills[i]->set_ability(k_ability_none);
 	}
 
@@ -366,14 +368,14 @@ void t_army_info_window::show_skills()
 	{
 		t_creature const* creature = stack->get_const_creature();
 
-		if (creature == 0)
-			return;
+		if (creature != 0)
+		{
+			t_creature_traits const&        traits = creature->get_traits();
+			std::vector<t_creature_ability> abilities = traits.ability_list;
 
-		t_creature_traits const&        traits = creature->get_traits();
-		std::vector<t_creature_ability> abilities = traits.ability_list;
-
-		for (i = 0; i < abilities.size(); i++)
-			m_skills[i]->set_ability(abilities[i]);
+			for (i = 0; i < abilities.size(); i++)
+				m_skills[i]->set_ability(abilities[i]);
+		}
 	}
 }
 

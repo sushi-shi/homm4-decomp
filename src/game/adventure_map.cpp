@@ -110,6 +110,7 @@ extern t_external_string const k_text_password_incorrect("password_incorrect_mes
 
 namespace
 {
+	DATA(0x00979ac8)
 	unsigned int const k_first_global_id = 1;
 
 	int const k_gateway_type_count = 6;
@@ -570,6 +571,7 @@ t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_s
 	initialize(size, level_count, terrain_random_seed, difficulty, turn_duration, expansion);
 }
 
+// Evidence: 2002 has fewer members to destroy.
 VA(0x004cd610, 0x7f6)
 t_adventure_map::~t_adventure_map()
 {
@@ -580,6 +582,7 @@ t_adventure_map::~t_adventure_map()
 		(*i)->clear_map();
 }
 
+// Evidence: 2002 sets fewer members.
 VA(0x004cde10, 0x12f)
 void t_adventure_map::initialize()
 {
@@ -601,6 +604,7 @@ void t_adventure_map::initialize()
 	m_is_carry_out_data_stored = false;
 }
 
+// Evidence: 2002 keeps one of the two counts in a float before it divides; Complete does not.
 VA(0x004cdf40, 0xe6)
 float t_adventure_map::get_percent_explored(int team) const
 {
@@ -790,10 +794,7 @@ int t_adventure_map::place_object(t_adventure_object* object, t_adv_map_point po
 	t_map_renderer::on_adv_object_placed(*this, number);
 	t_mini_map_renderer::on_adv_object_placed(*this, number);
 	record_placement_event(object, point);
-
-	unsigned int global_id = object->get_global_id();
-
-	assign_global_id(object, global_id);
+	assign_global_id(object, object->get_global_id());
 	return number;
 }
 
@@ -955,6 +956,7 @@ void t_adventure_map::add_player(t_counted_ptr<t_player> player)
 	m_players.push_back(player);
 }
 
+// Evidence: 2002 neither gives a player the map nor calls set_can_be_human.
 VA(0x004cf440, 0x451)
 bool t_adventure_map::set_players(t_map_header const& header, t_player_setup const* setups)
 {
@@ -1322,10 +1324,6 @@ void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, 
 	tile.read(stream, get_tile_version_from_map_version(header.version));
 }
 
-// Evidence: in both builds the list "waiting" is destroyed before the objects are placed. A block that ends there, or a
-// function of its own, would explain it. The debug map has no such function, so the list stands here in the plain form
-// and is destroyed at the end. The debug build also has nine more bytes, the length of one x++, before the first ++object of
-// the loop that places the objects. With a block all statements agree (98.24%).
 VA(0x004d12d0, 0xca8)
 bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
                                     bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler,
@@ -1404,7 +1402,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	t_object_position_list::iterator end = objects.end();
 	t_object_position_list::iterator object;
 
-	// Evidence: the list of 2002 is destroyed here, before the objects are placed, and that build expands no helper.
+	// Evidence: both builds destroy the list before the objects are placed; 2002 expands no helper and has no call here.
 	{
 		std::list<t_adventure_object*> waiting;
 
@@ -1434,7 +1432,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 		}
 	}
 
-	for (object = objects.begin(); object != end; ++object)
+	for (object = objects.begin(); object != end; object++)
 		object->object->place(*this, t_adv_map_point(object->position, false));
 
 	int id;
@@ -1475,7 +1473,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	choose_next_month_creature();
 	start_event_record();
 	t_adv_subterranean_gate::calculate_pairs(this);
-	if (m_carry_out_data != 0)
+	if (m_carry_out_data.get() != 0)
 		distribute_artifacts(*m_carry_out_data, *this, is_multi_scenario && can_choose_position);
 	m_is_carry_out_data_stored = false;
 	return true;
@@ -1802,6 +1800,8 @@ bool t_adventure_map::write_replay_event_state_cache(std::streambuf& stream) con
 
 // Retail bug: where an object has another type now than in the saved game, a new object of that type is placed, but the
 // one that is thrown away has read the data.
+//
+// Evidence: 2002 differs only in the place of the version in the header.
 VA(0x004d3820, 0x4e4)
 bool t_adventure_map::read_and_place_adventure_object(std::streambuf& stream, t_saved_game_header const& header,
                                                       t_counted_ptr<t_adventure_object>& object)
@@ -2154,6 +2154,7 @@ bool t_adventure_map::read_replay_events(std::streambuf& stream)
 	return read_replay_events(stream, version);
 }
 
+// Evidence: 2002 has fewer kinds of events, and does not attach them to the caches.
 VA(0x004d5d60, 0x424)
 bool t_adventure_map::read_replay_events(std::streambuf& stream, int version)
 {
@@ -2540,6 +2541,7 @@ void t_adventure_map::unstamp_object(int object_id)
 	}
 }
 
+// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
 VA(0x004d7300, 0x278)
 t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& point, t_direction direction,
                                                         t_creature_array const* army) const
@@ -2663,6 +2665,7 @@ bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point
 	return false;
 }
 
+// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
 VA(0x004d79d0, 0x1fb)
 bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direction) const
 {
@@ -2686,6 +2689,7 @@ bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direc
 	return m_tiles.get(new_point).is_edge_blocked(direction == k_direction_southwest, new_point.on_bridge);
 }
 
+// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
 VA(0x004d7bd0, 0x218)
 bool t_adventure_map::is_ramp_open(t_adv_map_point const& point, t_direction direction) const
 {
@@ -2865,6 +2869,7 @@ void t_adventure_map::clear_selection()
 	m_selection_marker = 0;
 }
 
+// Evidence: 2002 has no tests for the replay map.
 VA(0x004d8520, 0x12c)
 void t_adventure_map::display_selection(t_adventure_object* object)
 {
@@ -3062,6 +3067,7 @@ static void adjust_ai_income(t_player& player, t_difficulty difficulty, int day)
 	}
 }
 
+// Evidence: 2002 does not have the second loop over the objects, with update_state.
 VA(0x004d8910, 0x335)
 void t_adventure_map::process_new_day()
 {
@@ -3170,7 +3176,7 @@ void t_adventure_map::choose_next_month_creature()
 
 	std::fill(creature_counts.begin(), creature_counts.end(), 0);
 
-	int group = 0;
+	int value = 0;
 
 	t_static_vector<int, k_group_count> group_experience;
 
@@ -3245,14 +3251,14 @@ void t_adventure_map::choose_next_month_creature()
 	std::list<t_creature_type> creatures;
 	int                        total = 0;
 
-	for (group = 0; group < k_group_count; group++)
+	for (int group = 0; group < k_group_count; group++)
 	{
 		if (possible_groups[group])
 			total += group_experience[group];
 	}
 	if (total > 0)
 	{
-		int value = random(total);
+		value = random(total);
 
 		for (group = 0; group < group_experience.size(); group++)
 		{
@@ -3318,6 +3324,7 @@ void t_adventure_map::choose_next_month_creature()
 	m_next_month_creature = *result;
 }
 
+// Evidence: 2002 does not test the expansion.
 VA(0x004d9630, 0x313)
 t_artifact_type t_adventure_map::get_random_artifact(t_artifact_level level)
 {
@@ -3371,6 +3378,7 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_level level)
 	return type;
 }
 
+// Evidence: 2002 does not test the expansion.
 VA(0x004d9950, 0x2d3)
 t_artifact_type t_adventure_map::get_random_artifact(t_artifact_type const* artifacts, int artifact_count)
 {
@@ -3421,6 +3429,7 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_type const* arti
 	return artifacts[i];
 }
 
+// Evidence: 2002 does not test the expansion.
 VA(0x004d9c30, 0x2b4)
 t_artifact_type t_adventure_map::get_random_potion()
 {
@@ -3586,6 +3595,7 @@ int t_adventure_map::get_player_number(t_player_color color) const
 	return number;
 }
 
+// Evidence: 2002 does not give the player the map.
 VA(0x004da4d0, 0x197)
 int t_adventure_map::get_or_add_player_number(t_player_color color)
 {
@@ -3629,6 +3639,7 @@ bool t_adventure_map::is_hotseat() const
 	return false;
 }
 
+// Evidence: 2002 has as many calls, but other statements between them; Complete's code shows only these.
 VA(0x004da730, 0x77)
 bool t_adventure_map::is_network() const
 {
@@ -4368,6 +4379,7 @@ bool t_adventure_map::get_boolean_script_variable(std::string const& name, bool&
 	return true;
 }
 
+// Evidence: 2002 does not keep the map alive, and does not test is_game_over in the second loop.
 VA(0x004ddc20, 0x302)
 void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 {
@@ -4415,6 +4427,7 @@ void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 	process_continuous_events(frame);
 }
 
+// Evidence: 2002 differs only in execute, which was virtual.
 VA(0x004ddf30, 0x1a7)
 void t_adventure_map::process_continuous_events(t_adventure_frame* frame)
 {
@@ -4448,6 +4461,7 @@ void t_adventure_map::process_continuous_events(t_adventure_frame* frame)
 	}
 }
 
+// Evidence: 2002 differs only in execute, which was virtual.
 VA(0x004de0e0, 0x200)
 void t_adventure_map::process_triggerable_events(std::string const& name, t_adventure_frame* frame)
 {
@@ -4457,23 +4471,24 @@ void t_adventure_map::process_triggerable_events(std::string const& name, t_adve
 	{
 		t_counted_ptr<t_global_triggerable_event>& event = m_triggerable_events[i];
 
-		if (string_insensitive_compare(event->get_name(), name) != 0)
-			continue;
-		event->execute_effects(get_current_player(), frame);
-		if (frame != 0)
-			frame->update();
-
-		t_abstract_script_action const& script = event->get_script();
-
-		script.execute(t_script_context_global(this));
-		if (is_game_over())
-			return;
-		if (frame != 0)
-			frame->update();
-		if (t_abstract_script_action::pending_removal())
+		if (string_insensitive_compare(event->get_name(), name) == 0)
 		{
-			t_abstract_script_action::clear_removal();
-			event = new t_global_triggerable_event;
+			event->execute_effects(get_current_player(), frame);
+			if (frame != 0)
+				frame->update();
+
+			t_abstract_script_action const& script = event->get_script();
+
+			script.execute(t_script_context_global(this));
+			if (is_game_over())
+				return;
+			if (frame != 0)
+				frame->update();
+			if (t_abstract_script_action::pending_removal())
+			{
+				t_abstract_script_action::clear_removal();
+				event = new t_global_triggerable_event;
+			}
 		}
 	}
 
@@ -4489,6 +4504,7 @@ void t_adventure_map::process_triggerable_events(std::string const& name, t_adve
 	}
 }
 
+// Evidence: 2002 does not test the owner, and execute was virtual.
 VA(0x004de2e0, 0x2fd)
 void t_adventure_map::process_placed_events(std::string const& name, t_army& army, t_counted_ptr<t_adventure_object> object)
 {
@@ -4550,6 +4566,8 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 
 // A boat needs land beside it, and a way from there over the water.
 // Retail bug: for a cell beside the edge of the map the tile is read all the same.
+//
+// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
 VA(0x004de5e0, 0x314)
 bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const
 {
@@ -5372,6 +5390,8 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 
 // The game has only the copy in read_shroud_transition_maps.
 // Evidence: the function of this name in the 2002 build has these calls and this loop, with the other function in it.
+//
+// Evidence: in 2002 the loop over the cells of a team stands here.
 void t_adventure_map::rebuild_shroud_transitions()
 {
 	create_shroud_transition_maps();
@@ -5612,6 +5632,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	return true;
 }
 
+// Evidence: 2002 does not test the sizes of the two buffers.
 VA(0x004e2690, 0x117)
 bool t_adventure_map::use_replay_shroud()
 {
@@ -5635,6 +5656,8 @@ bool t_adventure_map::use_replay_shroud()
 }
 
 // A copy of the map as it was before the events that it has recorded.
+//
+// Evidence: in 2002 the saved combat is a plain pointer.
 VA(0x004e27b0, 0x654)
 t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_handler* handler)
 {
@@ -5684,6 +5707,7 @@ void t_adventure_map::cache_adventure_object_state(t_adventure_object* object)
 	m_object_caches->insert(object);
 }
 
+// Evidence: 2002 does not test the object.
 VA(0x004e3170, 0x5d)
 void t_adventure_map::attach_event_to_state_cache(t_adventure_object* object, t_adventure_event_base* event)
 {
@@ -5715,6 +5739,7 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 	}
 }
 
+// Evidence: 2002 makes two more calls before set_players_turn_on, which Complete does not have.
 VA(0x004e3440, 0x133)
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event)
 {
@@ -5826,8 +5851,16 @@ bool t_adventure_map::record_remove_event(t_adventure_object* object)
 VA(0x004e3af0, 0x198)
 bool t_adventure_map::record_set_action_event(t_actor* actor, t_adv_actor_action_id action)
 {
-	if (!actor->is_event_recordable() || !m_is_recording_events || action != k_adv_actor_action_attack)
+	if (!actor->is_event_recordable() || !m_is_recording_events)
 		return false;
+
+	switch (action)
+	{
+	case k_adv_actor_action_attack:
+		break;
+	default:
+		return false;
+	}
 
 	t_counted_ptr<t_adventure_event_base> event = new t_adventure_event_set_action(actor, action);
 
@@ -6019,6 +6052,7 @@ void t_adventure_map::update_event_buffer()
 	m_events.erase(first, last);
 }
 
+// Evidence: 2002 only sets the flag.
 VA(0x004e4c50, 0x3e)
 void t_adventure_map::start_event_record()
 {
@@ -6099,6 +6133,7 @@ bool t_adventure_map::write_terrain_map(std::streambuf& stream) const
 	return true;
 }
 
+// Evidence: 2002 records no event and has no caches for caravans.
 VA(0x004e4da0, 0x14c)
 void t_adventure_map::add_caravan(t_counted_ptr<t_caravan> caravan)
 {
@@ -6113,6 +6148,7 @@ void t_adventure_map::add_caravan(t_counted_ptr<t_caravan> caravan)
 	}
 }
 
+// Evidence: 2002 records no event and has no caches for caravans.
 VA(0x004e4ef0, 0x18e)
 void t_adventure_map::remove_caravan(t_counted_ptr<t_caravan> caravan)
 {
@@ -6132,6 +6168,7 @@ void t_adventure_map::remove_caravan(t_counted_ptr<t_caravan> caravan)
 	}
 }
 
+// Evidence: 2002 has neither the number of the next caravan nor the caches.
 VA(0x004e5080, 0x273)
 bool t_adventure_map::read_caravans(std::streambuf& stream, int version)
 {
@@ -6170,6 +6207,7 @@ bool t_adventure_map::read_caravans(std::streambuf& stream, int version)
 	return true;
 }
 
+// Evidence: 2002 has neither the number of the next caravan nor the caches.
 VA(0x004e5300, 0x127)
 bool t_adventure_map::write_caravans(std::streambuf& stream) const
 {
@@ -6275,6 +6313,7 @@ bool t_adventure_map::write_cut_scene_info(std::streambuf& stream) const
 	return m_prologue.write(stream) && m_epilogue.write(stream);
 }
 
+// Evidence: in 2002 this function does the work itself, each time.
 VA(0x004e5430, 0x33)
 t_counted_ptr<t_carryover_data> t_adventure_map::build_carry_out_data()
 {
@@ -6284,6 +6323,8 @@ t_counted_ptr<t_carryover_data> t_adventure_map::build_carry_out_data()
 }
 
 // Takes from all players the heroes and artifacts that go on to the next map of the campaign.
+//
+// Evidence: the game has size() in get_player_count copied, where we call it.
 VA(0x004e5470, 0x405)
 void t_adventure_map::store_carry_out_data()
 {
@@ -6435,6 +6476,8 @@ int t_adventure_map::get_next_human_player() const
 	return number;
 }
 
+// Evidence: 2002 has neither the two flags nor net_send_hold_updates. The game calls size() in get_next_player, which
+// we copy.
 VA(0x004e5b00, 0x188)
 void t_adventure_map::process_day_end(t_adventure_frame* frame)
 {

@@ -232,6 +232,38 @@ line.
 the code looks the same either way (only [the choice among equal functions](#what-the-choice-among-equal-functions-says) does not).
 It only says that we cannot write the body without guessing, and a guessed body does not go into the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
 
+## How far the reading beside the debug build has come
+
+1,342 functions of the source do not have the size and the call distances that the debug build has. All of them have been read, and
+the ledger `config/inlines/read` has a note for each: a change of Complete, a variable at another place of the frame, or a
+difference that nobody could explain. On 25 December 2026:
+
+| How the note came about | Functions |
+|:---|---:|
+| by trial | 737 |
+| only read | 405 |
+| the body is another one in Complete | 6 |
+| the difference is not explained | 173 |
+| still in work | 17 |
+| the debug build does not have the function | 4 |
+
+"By trial" means: a copy of the source without what the note names was compiled without optimization. Then either the size and all
+distances agreed with the debug build, or the note says how many bytes were left and where. The debug build gives sizes and distances,
+not the names of the called functions. So a trial shows that the note is enough to explain the difference. It does not show that the
+source of 2002 read like this.
+
+"Only read" means that nobody has compiled it. Do not add the two numbers up as "explained". 50 of the notes were drawn by chance
+and compiled again by somebody who had written none of them:
+
+| | complete | incomplete | wrong |
+|:---|---:|---:|---:|
+| 25 by trial | 20 | 4 | 1 |
+| 25 only read | 17 | 4 | 4 |
+
+The 13 bad ones have been corrected. A wrong note had the right kind of difference as a rule and a wrong detail, such as a wrong
+number of members that are destroyed. As the sample is small, it only says roughly that one note of three or four that were only
+read is not quite right, and one of five by trial.
+
 ## The flags
 
 `/nologo /c /O2 /Ob2 /GX /GR /MT`, compiler build 8966 (SP5), default calling convention. Each was tested on the

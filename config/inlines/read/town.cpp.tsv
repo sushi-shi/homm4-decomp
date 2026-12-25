@@ -64,7 +64,7 @@ receive_town_lost(t_network_message *)	63717e94d65a	network, not in 2002
 select_new_spell(std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	5a0114c5837b	read beside 2002, nothing lost
 t_outpost::get_version() const	8b3316bdc822	read beside 2002, nothing lost
 t_outpost::read(std::streambuf &, const t_qualified_adv_object_type &, int)	63b69948ec6f	read beside 2002, nothing lost
-t_outpost::read_from_map(std::streambuf &, t_progress_handler *)	737de48e4283	same calls; 2002 has one local more that is never set (3 bytes in the frame)
+t_outpost::read_from_map(std::streambuf &, t_progress_handler *)	737de48e4283	same calls; 2002 has one local more that is never set (3 bytes in the frame); compiled: the 4 calls agree, left one difference of 3 bytes, a place in the frame
 t_outpost::t_outpost(const std::string &)	b4f911769096	read beside 2002, nothing lost
 t_town::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	6959fb44f8a5	read beside 2002, nothing lost
 t_town::add_prisoner(t_town_prisoner *)	bfdb3cc27aa2	read beside 2002, nothing lost
@@ -145,6 +145,6 @@ t_town::use_portal(int, int)	b875447c1803	2002 has it without the discount (one 
 t_town::use_up_mana_vortex()	c228c94e927d	read beside 2002, nothing lost
 t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	e58458f30116	2002 stores a constant in two locals more that nothing reads: 7 bytes in front of add_move_bonus, 7 in front of the loop over the creatures, and 3 + 6 because text and the new dialog move beyond 0x80; two local constants would fit, their names are not known
 t_town::visit_single_use(bool, t_army *, int, t_town_building, t_window *)	04a3f73d35d7	the check of the levels takes the frame and the owner in Complete
-t_town::warn_of_approaching_caravans()	2f5e50c5c7a3	equal to 2002 but for the fourth argument of ok_dialog (+2)
+t_town::warn_of_approaching_caravans()	2f5e50c5c7a3	compiled without the last argument of ok_dialog: equal
 t_town::write(std::streambuf &) const	f2599c7fa6ea	three asserts of 2002 put back, now equal
 t_town::~t_town()	b4f911769096	read beside 2002, nothing lost

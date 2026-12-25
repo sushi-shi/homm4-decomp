@@ -26,13 +26,13 @@ t_spellbook_window::add_artifact(const t_artifact &, t_artifact_slot, int, const
 t_spellbook_window::add_artifacts(const t_spell_tester &)	515a93d40ea0	read beside 2002, nothing lost
 t_spellbook_window::add_spells(const t_spell_tester &)	6aaa60ef7747	read beside 2002, nothing lost
 t_spellbook_window::adventure_spells_click(t_button *)	fce29ff6c5f7	read beside 2002, nothing lost
-t_spellbook_window::all_spells_click(t_button *)	83f19039cf43	2002 has room for three locals more in the frame and no code for them
+t_spellbook_window::all_spells_click(t_button *)	83f19039cf43	2002 has room for three locals more in the frame and no code for them; compiled: the 5 calls agree, left one difference of 6 bytes, a place in the frame
 t_spellbook_window::blessings_click(t_button *)	eeae0b6ce3e0	read beside 2002, nothing lost
 t_spellbook_window::cast_spell_click(t_button *, const t_spellbook_window_data *)	6e9e4506c5ff	read beside 2002, nothing lost
 t_spellbook_window::close_click(t_button *)	146806225c3a	read beside 2002, nothing lost
 t_spellbook_window::close_dialog()	c99ad1c7b014	not in 2002: belongs to the frame listener
 t_spellbook_window::combat_spells_click(t_button *)	182ae30bbfd0	read beside 2002, nothing lost
-t_spellbook_window::create_buttons(t_screen_point)	038500468e9c	the calls are those of 2002; only the places of the locals in the frame differ
+t_spellbook_window::create_buttons(t_screen_point)	038500468e9c	the calls are those of 2002; only the places of the locals in the frame differ; compiled: the 119 calls agree, left 14 differences, all multiples of 3, places in the frame
 t_spellbook_window::create_labels(t_screen_point)	e9b6e3b28561	equal to 2002 since the window of the header is kept in a local
 t_spellbook_window::create_spell_icons(t_screen_point)	ab4e63fa9541	compiled without the shift of the cost by 0, 2 and with one rectangle more behind image_rect: the same 143 calls, no call of ours or of 2002 left over; left are only places in the frame (18 locals at the other side of 0x80, each 3 bytes a use), which follow the names of the locals
 t_spellbook_window::curses_click(t_button *)	b6bdb32acda4	read beside 2002, nothing lost

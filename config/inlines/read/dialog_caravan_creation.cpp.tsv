@@ -3,7 +3,7 @@ name	hash	note
 is_location_before(const t_dialog_caravan_creation::t_location_ptr &, const t_dialog_caravan_creation::t_location_ptr &)	4c326714c458	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::buy_clicked(t_button *)	0d969c7bfe48	compiled without can_act(), m_frame for run_recruit_dialog and update_state(): equal but for the last argument of ok_dialog, 2 bytes twice
 t_dialog_caravan_creation::cancel()	2da87d08cee1	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::cancel_clicked(t_button *)	2c3f5e05b566	read against 2002 and the Mac: the last argument of yes_no_dialog is new in Complete
+t_dialog_caravan_creation::cancel_clicked(t_button *)	2c3f5e05b566	compiled without the last argument of yes_no_dialog: equal
 t_dialog_caravan_creation::cancel_split_mode()	2eef0993d412	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::caravan_creature_array_changed()	02f0b52c675f	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::close_dialog()	8f83b31cd7c4	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
@@ -19,7 +19,7 @@ t_dialog_caravan_creation::move_single_to_caravan_clicked(t_button *)	58f8355d03
 t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button *)	cbf874f10a3c	compiled without can_act() and its message: equal
 t_dialog_caravan_creation::ok_clicked(t_button *)	d6d5a7db9c51	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::on_towns_changed()	4973e0184ae2	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::remerge_caravan()	a87854471fd0	read against 2002 and the Mac: the last argument of ok_dialog is new in Complete
+t_dialog_caravan_creation::remerge_caravan()	a87854471fd0	compiled without the last argument of ok_dialog: equal
 t_dialog_caravan_creation::scroll(t_scrollbar *, int)	921644005c35	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::send_caravan(t_counted_ptr<t_caravan>)	1e3d0d0bc7a0	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::send_clicked(t_button *)	3a9f74a9580a	compiled without can_act() and its message: equal
@@ -33,6 +33,6 @@ t_dialog_caravan_creation::t_dialog_caravan_creation(t_adventure_map *, t_town_w
 t_dialog_caravan_creation::t_location_ptr::operator t_adventure_object *()	3db990006227	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::t_location_ptr::operator->()	3db990006227	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::to_town_clicked(t_button *)	e4e570fb4d59	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::unselect()	f0184cc73ca5	read against 2002 and the Mac: the last argument of yes_no_dialog is new in Complete
+t_dialog_caravan_creation::unselect()	f0184cc73ca5	compiled without the last argument of yes_no_dialog: equal
 t_dialog_caravan_creation::update_location(int)	cd0a3f9597b1	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::update_text_and_creators()	93471429b1d1	read against 2002: all 323 calls stand at the same distances; the one difference is the argument of m_buy_button->enable, where Complete adds can_act()

@@ -14,7 +14,7 @@ t_blacksmith_window::create_item_display(t_artifact_type, t_window *, t_blacksmi
 t_blacksmith_window::get_selected_creature()	d88d869c998c	read beside 2002, nothing lost
 t_blacksmith_window::hero_select(t_creature_array_window *, int)	6dc9abd0b1ad	read beside 2002, nothing lost
 t_blacksmith_window::item_clicked_down(t_button *, t_blacksmith_item_struct *)	ecdada7b19b3	equal to 2002; before: read beside 2002, nothing lost
-t_blacksmith_window::item_clicked_up(t_button *, t_blacksmith_item_struct *)	28d1e91c75a3	equal to 2002 but for can_act, which is Complete's; before: read beside 2002, nothing lost
+t_blacksmith_window::item_clicked_up(t_button *, t_blacksmith_item_struct *)	28d1e91c75a3	compiled without the question can_act, the last argument of ok_dialog: equal
 t_blacksmith_window::on_materials_changed()	69c769a273d4	read beside 2002, nothing lost
 t_blacksmith_window::show_current_creature()	4fcbb9e679a4	equal to 2002; before: read beside 2002, nothing lost
 t_blacksmith_window::subtract_from_total_cost(int)	9fc87db1ca54	2002 asked for the gold and enabled the button here; Complete does it in check_buy_button_disable

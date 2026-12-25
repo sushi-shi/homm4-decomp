@@ -6,7 +6,7 @@ name	hash	note
 -::t_summon_phantom::t_summon_phantom(t_battlefield &, t_spell)	b4f911769096	equal to 2002
 get_closest_enemy(const t_combat_creature &, const t_map_point_2d &)	36da2aa6bcb8	2002: if (!is_first && distance >= result) continue; put in
 get_summoning_value(const t_combat_creature &, const t_combat_creature &, t_creature_type, int)	d254ebef0294	compiled with `player = battlefield.get_player(defender)` and the creature's constructor that takes it last: equal but for 18 bytes, 3 at each of the six uses of ranged_value, which lies beyond 0x80 in the frame there: one or two locals more without code, not known which
-place_summoned_creature(const t_combat_creature &, t_combat_creature *)	5ecc9b77fbf8	as in 2002 but for the arguments of the combat's random numbers; before: form of 2002, put in: 93.67 -> 100. Offset, cell and difference are locals, the iterators are declared behind the test, get_footprint_size() << 3 is written out. 2002's random generator had other arguments
+place_summoned_creature(const t_combat_creature &, t_combat_creature *)	5ecc9b77fbf8	compiled with random(n) for the generator of the battlefield: equal
 t_summoning_spell::begin_casting()	a7b5ac86aef7	2002 asks for the player and gives it to the creature, as in cast_and_mirror (compiled in, the call agrees), and has no message when there is no room; the rest of the difference is Complete's own code
 t_summoning_spell::begin_remote_casting(const t_combat_target_list &)	696edb3bae56	not in 2002 with this signature; read, no helper is written out
 t_summoning_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	11664b9bcd20	equal to 2002

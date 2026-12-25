@@ -1100,8 +1100,6 @@ rva	kind	unit	name
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
 0x5709d0	data	abstract_tile	_k_pi
-0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
-0x570a24	data	-	?k_terrain_type_table@?1??translate@@YA?AW4t_terrain_type@@W4t_old_terrain_type@@@Z@4QBW42@B
 0x570a70	data	-	__real@8@c00ed556000000000000
 0x570a78	data	-	__real@8@3ffec000000000000000
 0x570a80	data	-	__real@8@40058000000000000000

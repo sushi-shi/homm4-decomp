@@ -2038,6 +2038,8 @@ void t_adventure_ai::calculate_land_coverage()
 	m_rough_coverage = rough_count / count;
 }
 
+// Retail bug: how much of the map is slow ground (m_rough_coverage) is neither saved nor worked out
+// again. After loading it is 0, and Pathfinding is worth nothing to the computer players.
 VA(0x00480cc0, 0xde)
 bool t_adventure_ai::read(std::streambuf& stream, int version)
 {
@@ -4206,11 +4208,12 @@ void t_creature_purchaser::save_cost()
 VA(0x00488650, 0x169)
 void t_creature_purchaser::go_shopping(t_town& town, t_creature_array& army, t_creature_array* other, bool pay_later)
 {
-	while (true)
+	float value = 0;
+
+	do
 	{
-		if (do_best_purchase() <= 0)
-			break;
-	}
+		value = do_best_purchase();
+	} while (value > 0);
 	army.swap_creatures(*m_army);
 	if (other != 0)
 		other->swap_creatures(*m_other);
@@ -4257,11 +4260,12 @@ void t_creature_purchaser::apply_charges(t_town& town)
 VA(0x004888d0, 0x17f)
 void t_creature_purchaser::go_shopping(t_adv_dwelling& dwelling, t_creature_array& army)
 {
-	while (true)
+	float value = 0;
+
+	do
 	{
-		if (do_best_purchase() <= 0)
-			break;
-	}
+		value = do_best_purchase();
+	} while (value > 0);
 	army.swap_creatures(*m_army);
 	m_player->set_funds(m_funds);
 
@@ -4548,6 +4552,9 @@ float value_lost_in_combat(t_creature_array const* attacker, t_creature_array co
 	return combat.query_value_drop();
 }
 
+// It does not call set_combat_effectiveness as the two functions above do, so what
+// t_simulated_combat draws by chance stays: each side fights with 85 to 115 percent of its
+// strength, and a town has no advantage. With the same threat a town may hire creatures or not.
 VA(0x00489d00, 0x2b4)
 bool survives_combat_series(t_creature_array* army, std::list<t_creature_array*>* enemies, float& value)
 {

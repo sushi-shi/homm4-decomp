@@ -1720,7 +1720,7 @@ void t_town_window::hire_hero(t_button* button)
 	m_garrison_window->update(false);
 	m_material_display.update();
 	set_dwelling_icons();
-	m_town->set_tavern_delay(7);
+	m_town->set_tavern_delay(k_days_in_week);
 	m_town->check_bonus_buildings(m_army.get(), this, true);
 	m_garrison_window->update(false);
 	update_nobility_display();

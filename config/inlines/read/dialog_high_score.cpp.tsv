@@ -9,7 +9,7 @@ t_high_score_dialog::t_impl::ok_clicked(t_button *)	5c2af04a85b4	equal to 2002
 t_high_score_dialog::t_impl::player_name_change(t_text_edit_window *)	b4f911769096	not in 2002 with this signature; read, no helper is written out
 t_high_score_dialog::t_impl::player_name_end_edit(t_text_edit_window *)	e38a9f5c6786	not in 2002 with this signature; read, no helper is written out
 t_high_score_dialog::t_impl::reset_clicked(t_button *)	ee72af7a2993	compiled with show_scores() without an argument: equal
-t_high_score_dialog::t_impl::scrollbar_move(t_scrollbar *, int)	331bddbf6ada	as 2002 but for store_player_name(), Complete's
+t_high_score_dialog::t_impl::scrollbar_move(t_scrollbar *, int)	331bddbf6ada	not looked at 2026-12-25 in the round for the forms of 2002; untried: compile it without store_player_name(), which should be equal; before: as 2002 but for store_player_name(), Complete's
 t_high_score_dialog::t_impl::standard_clicked(t_button *)	caafe8e9c4ab	compiled with show_scores() without an argument: equal
 t_high_score_dialog::t_impl::store_player_name()	1e708ca7308c	not in 2002 with this signature; read, no helper is written out
 t_high_score_dialog::t_impl::t_impl(t_high_score_dialog &, t_high_scores &, bool)	13001a1ad556	equal to 2002

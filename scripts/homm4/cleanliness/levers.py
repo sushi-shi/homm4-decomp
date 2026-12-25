@@ -1,10 +1,13 @@
-"""homm4.cleanliness.levers - the flagged levers of the source beside the rows of docs/cleanup/levers.md.
+"""homm4.cleanliness.levers - the forms that only the match speaks for, by the comment above their function.
+
+    // Chosen for the match, not proven: ...            <- a form that a developer could have written; the comment is all it needs
+    // FLAGGED FOR CLEANUP (accepted for 100%): ...     <- a lever, which has a row in docs/cleanup/levers.md too
 
     // FLAGGED FOR CLEANUP (accepted for 100%): ...     <- one flag
     VA(0x006e48e0, 0x1234)                              <- the address in the first column of its row
     bool t_x::f()                                       <- or, without a claim, the name there and the file's unit in the second
 
-`homm4 debt` counts the flags. It and `homm4 build --fast` name a flag without a row and a row without a flag.
+`homm4 debt` counts both. It and `homm4 build --fast` name a flag without a row and a row without a flag.
 """
 from __future__ import annotations
 
@@ -19,6 +22,7 @@ from homm4.core.project import ROOT
 PAGE = ROOT / "docs/cleanup/levers.md"
 #: "The FLAGGED FOR CLEANUP note there" points to another flag.
 FLAG = re.compile(r"//.*\bFLAGGED FOR CLEANUP\b(?!\s+note\b)")
+CHOSEN = re.compile(r"//\s*Chosen for the match, not proven: ")
 CLAIM = re.compile(r"\s*VA\((0x[0-9a-fA-F]+)")
 
 
@@ -44,14 +48,15 @@ class Row(NamedTuple):
 
 
 @cache
-def flags() -> list[Flag]:
+def flags(mark: re.Pattern = FLAG) -> list[Flag]:
+    """The places of FLAG or of CHOSEN."""
     found = []
     for path, text in scan.texts().items():
-        if "FLAGGED FOR CLEANUP" not in text:
+        if not mark.search(text):
             continue
         lines = text.split("\n")
         for at, line in enumerate(lines):
-            if not FLAG.search(line):
+            if not mark.search(line):
                 continue
             below, address = at + 1, None
             while below < len(lines) - 1 and re.match(r"\s*(//|#line\b|VA\(|$)", lines[below]):
@@ -65,8 +70,8 @@ def flags() -> list[Flag]:
 
 
 def inside(file: str, line: int) -> bool:
-    """Whether the place is in a flagged function, so that no other table has to say why it stays."""
-    return any(flag.file == file and flag.line <= line <= flag.last for flag in flags())
+    """Whether the place is in a function with one of the two comments, so that no other table has to say why it stays."""
+    return any(flag.file == file and flag.line <= line <= flag.last for flag in flags() + flags(CHOSEN))
 
 
 def rows() -> list[Row]:

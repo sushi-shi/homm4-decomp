@@ -10,7 +10,7 @@
 
 A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two files because the original
 had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
-detail as well, as in --sites. What moves the inliner inside of a flagged function is kept by its flag.
+detail as well, as in --sites. What moves the inliner in a function that is flagged or has a chosen form is kept by that comment.
 
     build/shared/debt/ (scan.py), the texts, config/retail  -->  this table, docs/todos/reconstruction_debt.md
 """
@@ -35,6 +35,7 @@ PAGE = ROOT / "docs/todos/reconstruction_debt.md"
 #: Kind -> what it means. The order is that of the table.
 KINDS = {
     "flagged": "a lever that makes its function exact and that nobody has recovered; each has a row in docs/cleanup/levers.md",
+    "chosen form": "a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals",
     "proven name": "a variable, class or assert of the debug build that no source has under this name",
     "0 or 1 as bool": "a number where a bool is wanted",
     "true or false as number": "a bool where a number is wanted",
@@ -72,6 +73,7 @@ WATCHED = {scan.DEVICE: (), "bare block": (), "true or false as number": ("compa
 ADDRESS = re.compile(r"\b0x00[0-9a-f]{6}\b|\b0x[4-9a][0-9a-f]{5}\b", re.I)
 SCORE = re.compile(r"\b\d+(\.\d+)?%|\b(stays?|makes?|keeps?|is|are|becomes?) (not )?exact\b|\bbyte[- ]exact\b", re.I)
 UNUSED = re.compile(r"\b(not|never|un)[ -]?(used|read)\b", re.I)
+CHOICE = re.compile(r"\bchosen(?: for the match)?,?(?: and)? not proven\b", re.I)
 #: The words of Heroes III, so that a search finds all of a kind.
 DEAD = re.compile(r"Dead in retail \((never (read|called|reached|used)|redundant|debug build only)\)")
 
@@ -98,6 +100,8 @@ def comments(name: str, text: str, sites: dict[str, list]) -> None:
         if (comment := line.partition("//")[2]) and UNUSED.search(comment) and not re.match(r"\s*(Retail bug|Evidence)\b", comment) \
                 and "Dead in retail" not in comment:
             sites["said to be unused"].append(("", name, number, line.strip()))
+        if CHOICE.search(comment):
+            sites["chosen form"].append(("for the match" if levers.CHOSEN.search(line) else "among equals", name, number, line.strip()))
         if "Dead in retail" in comment and not DEAD.search(comment):
             sites["dead code"].append(("other words", name, number, line.strip()))
 
@@ -276,7 +280,7 @@ def proven(sites: dict[str, list]) -> None:
 
 
 def devices(names: list[str]) -> list[str]:
-    """What `homm4 build --fast` prints about these units: levers without a flag or a row, and one line for each unit that has a place of
+    """What `homm4 build --fast` prints about these units: levers without a row or a flag, and one line for each unit that has a place of
     WATCHED which nobody has reviewed."""
     headers = {path: unit for unit, paths in scan.owners().items() for path in paths}
     rows, lines = tsv.read(REVIEWS), levers.unpaired(names)
@@ -343,7 +347,7 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
     sites[scan.DEVICE] = [site for site in sites[scan.DEVICE] if site[0] != scan.SAID]
     for kind in WATCHED:
         flagged = [site for site in sites[kind] if levers.inside(*site[1:3])]
-        kept[kind] += [(*site, "A flagged lever: docs/cleanup/levers.md.") for site in flagged]
+        kept[kind] += [(*site, "The comment above the function says why.") for site in flagged]
         sites[kind] = [site for site in sites[kind] if site not in flagged]
     for line in (wrong := levers.unpaired()):
         print(f"[debt] {line}", file=sys.stderr)

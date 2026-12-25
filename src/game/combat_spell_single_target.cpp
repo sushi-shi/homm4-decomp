@@ -137,9 +137,7 @@ void t_combat_spell_single_target::cast_and_mirror(t_counted_ptr<t_combat_creatu
 	    && target->has_magic_mirror()
 	    && target->get_controller() != m_caster->get_controller() && !m_caster->is_active(m_spell) && m_caster->get_number() > 0
 	    && can_affect(m_spell, *m_caster))
-	{
 		m_battlefield.add_action(new t_mirror_spell_action(target, this, power), false);
-	}
 }
 
 VA(0x00614d00, 0x93)
@@ -700,9 +698,7 @@ double t_spell_cancellation::ai_weight(t_combat_creature const& target) const
 	{
 		if (!is_physical(*spell) && spell_is(*spell, k_spell_property_blessing | k_spell_property_summoning, false)
 		    && target.can_remove(*spell))
-		{
 			spells.push_back(*spell);
-		}
 	}
 	return get_cancel_value(m_battlefield, target, spells);
 }
@@ -822,9 +818,7 @@ double t_negative_spell::ai_weight(t_combat_creature const& target) const
 	if (spellcasting_is_worthwhile(m_battlefield, false)
 	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2
 	    && target.get_controller() != m_caster->get_controller() && !target.is_incapacitated())
-	{
 		return m_caster->get_spell_chance(target, m_spell) * get_value(target) * 0.01;
-	}
 	return 0.0;
 }
 
@@ -984,9 +978,7 @@ double t_spell_curse::ai_weight(t_combat_creature const& target) const
 
 	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true)
 	    || get_approximate_lifespan(m_battlefield, target) < 2 || target.get_controller() == m_caster->get_controller())
-	{
 		return 0.0;
-	}
 	if (get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) == 0.0)
 		return 0.0;
 
@@ -1158,9 +1150,7 @@ double t_spell_weakness::ai_weight(t_combat_creature const& target) const
 {
 	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true)
 	    || get_approximate_lifespan(m_battlefield, target) < 2)
-	{
 		return 0.0;
-	}
 	if (get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) == 0.0)
 		return 0.0;
 
@@ -1674,9 +1664,7 @@ double t_spell_forgetfulness::ai_weight(t_combat_creature const& target) const
 {
 	if (m_battlefield.can_shoot(target) && spellcasting_is_worthwhile(m_battlefield, false)
 	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
 		return m_caster->get_spell_chance(target, m_spell) * target.get_interference_bonus() * 0.01;
-	}
 	return 0.0;
 }
 
@@ -1887,9 +1875,7 @@ double t_spell_sorrow::ai_weight(t_combat_creature const& target) const
 
 	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true)
 	    || get_approximate_lifespan(m_battlefield, target) < 2)
-	{
 		return 0.0;
-	}
 	if (get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) == 0.0)
 		return 0.0;
 
@@ -2049,9 +2035,7 @@ double t_spell_haste::ai_weight(t_combat_creature const& target) const
 	if (target.is_active(k_spell_haste) || target.is_active(k_spell_nature_haste)
 	    || !spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller())
 	    || get_approximate_lifespan(m_battlefield, target) < 2)
-	{
 		return 0.0;
-	}
 
 	int speed = 3;
 	int movement = 900;

@@ -34,8 +34,8 @@ t_dialog_mana_vortex::t_dialog_mana_vortex(t_window* parent, t_adventure_frame* 
 }
 
 VA(0x006c1d90, 0x1420)
-void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* second_army, std::string const& title,
-                                       std::string const& text, std::string const& result_text)
+t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* second_army, std::string const& title,
+                                  std::string const& text, std::string const& result_text)
 {
 	t_screen_point        origin(0, 0);
 	t_screen_rect         rect;
@@ -131,7 +131,7 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 	{
 		t_hero* hero = (*army)[i].get_hero();
 
-		if (hero != 0)
+		if (hero)
 		{
 			int gain = hero->get_maximum_spell_points() * 2 - hero->get_spell_points();
 
@@ -146,7 +146,7 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 		{
 			t_hero* hero = (*second_army)[i].get_hero();
 
-			if (hero != 0)
+			if (hero)
 			{
 				int gain = hero->get_maximum_spell_points() * 2 - hero->get_spell_points();
 

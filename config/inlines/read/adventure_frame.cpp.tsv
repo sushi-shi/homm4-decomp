@@ -4,29 +4,50 @@ name	hash	by	note
 choose_skill_level_cheat(std::pair<t_army *, t_hero *>, t_skill_type, t_window *)	6397b863766f	h4-leaf2	size and calls equal to 2002
 choose_skill_type_cheat(std::pair<t_army *, t_hero *>, t_skill_type, t_window *)	4df2982a83c3	h4-leaf2	form of 2002: one condition around the menu line
 create_artifact_cheat(int, t_artifact &)	a8cfa6a6a640	h4-leaf2	size and calls equal to 2002
+create_creature_cheat(int, t_creature_array &)	838b6c6389e3	h4-leaf2	compared with 2002: Complete keeps the type in a local
+disable_newer_creature_cheats()	964ef6947382	h4-leaf2	read: a loop over the table of the cheats
+execute_learn_skill_cheat(std::pair<t_army *, t_hero *>, t_skill)	0650c3ec13ba	h4-leaf2	read beside 2002: no helper
 free_experience_cheat(t_creature_array &, int, const t_adventure_map *, t_window *)	b375c5ff3856	h4-leaf2	size and calls equal to 2002
+get_local_player_number(t_counted_ptr<t_adventure_map>)	7476ea159145	h4-leaf2	form of the Mac version: the search ends with break
+get_next_human_player(t_counted_ptr<t_adventure_map>, int)	34fb70fb653b	h4-leaf2	form of the Mac version, which has it unpaired at mac:add20
 get_skill_name(t_skill_type)	ee00bd96b696	h4-leaf2	size and calls equal to 2002
+learn_skill_cheat(t_army *, int, t_window *)	e37306de2260	h4-leaf2	read: nine equal groups, each with calls of its own in 2002
 learn_spells_cheat(t_creature_array &, int)	518c08ce6a08	h4-leaf2	size and calls equal to 2002
 place_outside_town(t_adventure_map &, t_caravan *, t_town *, int, t_counted_ptr<t_army> &, bool, bool &, std::list<t_counted_ptr<t_army> > &)	e0b28a13d1d6	h4-leaf2	form of 2002: two asserts were lost, one result; 18 bytes more behind the first assert there, not found
 possible_skill_cheat(t_hero *, t_skill_type)	0dcc26f193bb	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::add_listener(t_adventure_frame_listener *)	aec13d23cbda	h4-leaf2	compared with the Mac version (mac:884a0, there paired with call_listeners)
 t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window>)	c34ffc5dc143	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::attach_normal_adventure_map()	321d1eefafa2	h4-leaf2	read beside 2002: no helper
 t_adventure_frame::attach_replay_adventure_map()	a1e92f28bac5	h4-leaf2	exact; 2002 has one more assert behind the replay text (of a near member or a far local), not named
 t_adventure_frame::autosave_game()	9d2a19faabcf	h4-leaf2	same as 2002; only places of the frame beyond 0x80
+t_adventure_frame::call_listeners(void (t_adventure_frame_listener::*)() __attribute__((thiscall)))	7036d5d202b3	h4-leaf2	read: the step is taken before the call
 t_adventure_frame::center_view_on_selected_creature()	832f9ec86fbd	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::cheat_learn_skill()	1b5179aacdf0	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::check_for_event_triggers()	d8d9bf82a872	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::close_modal_dialog()	2f0621c822aa	h4-leaf2	compared with the Mac version: same calls and conditions
 t_adventure_frame::create_adventure_map_window()	d5cf520d4759	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::create_army(t_adventure_object *, t_army *, t_army *)	0576dc9d27dc	h4-leaf2	form of 2002: the assert was lost
 t_adventure_frame::create_button(const char *, const t_button_cache &, t_screen_point)	1bc159ae7637	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::creature_array_changed(t_creature_array_window_change_type)	109747387c95	h4-leaf2	form of the Mac version: two tests one after the other
+t_adventure_frame::creature_double_click(t_creature_array_window *, int)	a940558172a4	h4-leaf2	compared with 2002 and the Mac version: another class above the army, no helper
 t_adventure_frame::destroy_army(t_counted_ptr<t_army>)	01d1d53fc1bb	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::dig()	734d4d09fddb	h4-leaf2	exact; can_act and its text are Complete's
+t_adventure_frame::do_end_game_dialogs()	7c5cfaf328b4	h4-leaf2	compared with the Mac version: same calls and conditions
+t_adventure_frame::do_end_turn(bool)	3d116adbdfb7	h4-leaf2	form of the Mac version: the end of the game is the condition of the loop
 t_adventure_frame::do_quit(t_button *)	fc411f9166f0	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::do_save_and_quit(t_button *)	fd95d499bdd2	h4-leaf2	exact; net_drop is Complete's
 t_adventure_frame::do_town_dialog(t_town *, t_army *)	b42d08c0fbbd	h4-leaf2	exact; 6 bytes more in front of the selected army in 2002, and the point is passed on through a reference; not found
 t_adventure_frame::end_turn_animation_finished(t_window *)	e53c22d61926	h4-leaf2	form of 2002: the button is tested as a pointer
 t_adventure_frame::end_turn_click(t_button *)	835583cb457b	h4-leaf2	form of 2002 from the armies on: a flag and the question behind the loop (without a break there); the network tests in front are Complete's
+t_adventure_frame::evaluate_victory_condition()	c3ce63a2c287	h4-leaf2	compared with 2002 and the Mac version; not exact, the order of two loads
+t_adventure_frame::force_end_turn()	47dc0469287c	h4-leaf2	form of the Mac version: the flag is a static of the function
 t_adventure_frame::free_experience()	c45028103bf3	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::game_menu(t_button *)	1cd684fafc6e	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::game_over(t_game_over_result, int, bool)	fd948d4b50eb	h4-leaf2	compared with the Mac version: same calls, scopes and conditions
+t_adventure_frame::get_cannot_act_text() const	b13b0fb84b5d	h4-leaf2	compared with the Mac version (mac:941f0)
+t_adventure_frame::get_chat_processor() const	c03330ec7cab	h4-leaf2	read: one member
+t_adventure_frame::get_displayed_day() const	61d2e5831138	h4-leaf2	compared with the Mac version: same calls
+t_adventure_frame::get_displayed_player_number() const	2d8c2fea38ef	h4-leaf2	compared with the Mac version: same calls
 t_adventure_frame::get_map() const	435b437a6e05	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::get_map_window() const	412367a20f10	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::get_mini_map_window()	79c8c09b5907	h4-leaf2	size and calls equal to 2002
@@ -36,10 +57,14 @@ t_adventure_frame::get_selected_creature() const	8f0641d15174	h4-leaf2	size and 
 t_adventure_frame::get_selected_creature_slot() const	38abc16f1f42	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::get_selected_creatures() const	c18bf14fc033	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::get_team_view() const	df87656929a7	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::get_turn_duration_timer() const	f54c0783ab40	h4-leaf2	read: one member
 t_adventure_frame::gold_bar_clicked(t_button *)	0c0d61d526fb	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::hide_player_info()	1b43932ce555	h4-leaf2	size and calls equal to 2002
-t_adventure_frame::key_down(t_key_event)	9c505ed660b1	h4-leaf2	form of 2002 at the next hero; the network, the chat and the playback are Complete's
+t_adventure_frame::hold_updates(bool)	98567166991e	h4-leaf2	compared with the Mac version (mac:88290)
+t_adventure_frame::initialize()	6dd616e1de19	h4-leaf2	compared with the Mac version: same calls and conditions
+t_adventure_frame::key_down(t_key_event)	3550555a1c98	h4-leaf2	form of 2002 at the next hero; the network, the chat and the playback are Complete's
 t_adventure_frame::key_press(char)	ad94912b652f	h4-leaf2	form of 2002: a switch over the character
+t_adventure_frame::key_up(t_key_event)	3860cf39b96c	h4-leaf2	compared with the Mac version: the flag is a variable of the file
 t_adventure_frame::keyboard_move_army(t_direction)	37a9bfce4383	h4-leaf2	form of 2002: the tile has a name; the condition in front has 8 bytes less there (no test of the selected army)
 t_adventure_frame::keyboard_scroll(t_direction)	e018ad01acb7	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::kingdom_overview()	f00eba444898	h4-leaf2	size and calls equal to 2002
@@ -51,25 +76,61 @@ t_adventure_frame::load_game()	e3b260fd61f8	h4-leaf2	exact; replay_turn_finish i
 t_adventure_frame::main_menu()	eeb5180059f2	h4-leaf2	exact; the network manager comes by value in Complete, by pointer in 2002
 t_adventure_frame::marketplace()	3b3f72109724	h4-leaf2	exact; can_act and its text are Complete's
 t_adventure_frame::materials_cheat()	a1f6a25b2eab	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::menu_click(int)	ed143c81d0ec	h4-leaf2	compared with 2002 and the Mac version: same statements; not exact
+t_adventure_frame::message_processed()	572b6facafb0	h4-leaf2	compared with the Mac version: same calls
 t_adventure_frame::mouse_move(const t_mouse_event &)	770eeb3ec0e6	h4-leaf2	form of 2002: returns early
+t_adventure_frame::move_selected_army(t_button *)	8666831f00ca	h4-leaf2	compared with the Mac version: Complete selects the army first
+t_adventure_frame::net_adventure_event(t_counted_ptr<t_network_message>)	68dc15686394	h4-leaf2	compared with the Mac version: same calls
+t_adventure_frame::net_async_disconnected(long)	106c385d3d62	h4-leaf2	compared with the Mac version, which has it expanded; 2002 has an older net_drop
+t_adventure_frame::net_async_drop_player(unsigned long)	210ce8121e64	h4-leaf2	compared with the Mac version, which has it expanded; 2002 has an older form
+t_adventure_frame::net_connection_lost()	c91d03708590	h4-leaf2	compared with the Mac version: same calls and conditions
 t_adventure_frame::net_drop(const char *)	1654b5c82b35	h4-leaf2	exact; Complete's change, 2002 has no test of the text
+t_adventure_frame::net_drop_player(unsigned long)	2658cbc47049	h4-leaf2	form of the Mac version: the search with a flag stands before the rest
+t_adventure_frame::net_game_over(t_counted_ptr<t_network_message>)	25c4d988ac65	h4-leaf2	compared with the Mac version: same calls and conditions
+t_adventure_frame::net_handoff_turn(unsigned long, bool)	b4c95dfee7e5	h4-leaf2	compared with the Mac version, which has it only expanded
+t_adventure_frame::net_hold_updates(t_network_message *)	f817980e4cbf	h4-leaf2	place of the Mac version: the last function of the file
+t_adventure_frame::net_map_delta(t_counted_ptr<t_network_message>)	bd6b78052528	h4-leaf2	compared with the Mac version: same calls and conditions
+t_adventure_frame::net_map_replace(t_counted_ptr<t_network_message>)	c6528e714487	h4-leaf2	compared with the Mac version: same calls and conditions
+t_adventure_frame::net_player_eliminated(t_counted_ptr<t_network_message>)	01c31a8701b7	h4-leaf2	compared with the Mac version: same calls
+t_adventure_frame::net_player_retired(t_network_message *)	fa97c523caf6	h4-leaf2	compared with the Mac version: same calls
+t_adventure_frame::net_send_begin_turn(int)	b2be9b75a46f	h4-leaf2	compared with the Mac version, which has it only expanded
+t_adventure_frame::net_send_delta_update(unsigned long, bool)	7b7dad2afce9	h4-leaf2	compared with the Mac version: same calls
+t_adventure_frame::net_send_full_update(unsigned long, bool)	5260b28f1801	h4-leaf2	compared with 2002 and the Mac version; the scope of the size is proven by the frame
+t_adventure_frame::net_send_hold_updates(bool)	940fc1538c54	h4-leaf2	compared with the Mac version: same calls
+t_adventure_frame::net_send_player_retired(int)	f590d116fb5c	h4-leaf2	compared with the Mac version, which has it only expanded
+t_adventure_frame::network_playback_finished()	2ebb9b441f1f	h4-leaf2	compared with the Mac version: same call
 t_adventure_frame::new_campaign()	9ff39509292d	h4-leaf2	open: replay_turn_finish or another call costs 8 tuples too much; Complete's function, 2002 starts the campaign here
+t_adventure_frame::new_expansion_campaign(t_expansion_version)	8e1f6b095137	h4-leaf2	compared with the Mac version: same calls
 t_adventure_frame::new_scenario()	8553c3553aa6	h4-leaf2	exact; replay_turn_finish is Complete's
+t_adventure_frame::on_close()	cb73293bb11b	h4-leaf2	read beside 2002: the listeners are Complete's
 t_adventure_frame::on_idle()	68614ee4601a	h4-leaf2	form of 2002: the lost call was clockwise(direction, 1); the step is kept in a point
 t_adventure_frame::on_size_change(const t_screen_rect &)	2163be13e64a	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::options()	fa76390af70b	h4-leaf2	compared with the Mac version: Complete has the active sounds more
+t_adventure_frame::pause_playback()	c54efe8ecfb6	h4-leaf2	read: Complete only, the callers have it inline
 t_adventure_frame::play_win_lose_cinematic()	0373b0d42084	h4-leaf2	exact; stop_music is Complete's
-t_adventure_frame::process_arriving_caravans_generate_external_armies(t_town_list &, int &, t_town_list &, int &, std::list<t_counted_ptr<t_army> > &)	32a1d2633720	h4-leaf2	form of 2002 up to the armies outside: the assert was lost; open: the places of the flags on the stack
+t_adventure_frame::process_arriving_caravans()	d83a210cdb00	h4-leaf2	compared with the Mac version: the five texts are written out there, too
+t_adventure_frame::process_arriving_caravans_generate_external_armies(t_town_list &, int &, t_town_list &, int &, std::list<t_counted_ptr<t_army> > &)	8c403a9236ae	h4-leaf2	form of 2002 up to the armies outside: the assert was lost; open: the places of the flags on the stack
 t_adventure_frame::process_arriving_caravans_list_waiting_caravans(t_town_list &, int &, t_town_list &, int &, t_town_list &, int &) const	12354dc5e417	h4-leaf2	form of 2002: the assert was lost; exact with the player's number on the left
 t_adventure_frame::process_arriving_caravans_move_to_garrisons()	97f2c8027a4c	h4-leaf2	form of 2002: the assert was lost, one condition around the arrival; update_state is Complete's
+t_adventure_frame::process_message(t_counted_ptr<t_network_message>)	50c33d0526b7	h4-leaf2	compared with the Mac version (mac:8d550): insert is written out in all three places
+t_adventure_frame::process_queued_messages()	6be4a74e4ed9	h4-leaf2	form of the Mac version: both conditions in the loop, the flag is a static of the function
+t_adventure_frame::process_queued_messages(unsigned long)	f85021638b26	h4-leaf2	form of the Mac version: both conditions in the loop, the flag is a static of the function
+t_adventure_frame::puzzle_window()	62b7dd279e2e	h4-leaf2	compared with the Mac version: same calls and conditions
 t_adventure_frame::puzzle_window_click(t_button *)	bf7c4178b51e	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::quest_log_click(t_button *)	63edc8befeb3	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::quest_log_window()	016821ab85a0	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::quit()	40fc4f91fa19	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::refresh_path()	cec72f75e2e9	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::remove_listener(t_adventure_frame_listener *)	459fbc7b7f11	h4-leaf2	compared with the Mac version (mac:88420): same loop
 t_adventure_frame::replay_turn()	4add40806d59	h4-leaf2	exact; Complete's change, 2002 asks nothing in front and tests the result of attach_replay_adventure_map
+t_adventure_frame::replay_turn_finish()	6cbebe35c496	h4-leaf2	form of 2002: one condition around the body
+t_adventure_frame::reset_pathfinder()	88dbdfd9a45e	h4-leaf2	compared with 2002 and the Mac version: Complete clears the danger, too
 t_adventure_frame::resize_view(const t_screen_rect &)	5f262f8d39a0	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::resources_bar_clicked(t_button *)	2144af79affc	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::restart_game()	f67595403b4a	h4-leaf2	form of 2002: the assert stands first; replay_turn_finish is Complete's
+t_adventure_frame::restore_map_image()	565a18ca77ed	h4-leaf2	compared with the Mac version: same calls
+t_adventure_frame::resume_playback()	4592886f4df5	h4-leaf2	read: Complete only, the callers have it inline
+t_adventure_frame::retire()	cdae2c6b7e41	h4-leaf2	compared with the Mac version: same calls and conditions
 t_adventure_frame::run_army_dialog(t_army *, t_army *, int, bool, t_handler)	9a5f23da417a	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::save_game()	0cf329bc759d	h4-leaf2	exact; can_act and its text are Complete's
 t_adventure_frame::save_handler()	d1470130ae6a	h4-leaf2	size and calls equal to 2002
@@ -77,28 +138,47 @@ t_adventure_frame::scenario_info()	f3791c7aabf2	h4-leaf2	size and calls equal to
 t_adventure_frame::select_army(t_army *)	bbc6aad4e8eb	h4-leaf2	exact; 2002 passes the point on through a reference, and update_buttons is Complete's
 t_adventure_frame::select_creature(t_creature_array_window *, int)	6e03f09ff4ad	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::select_first_item()	6a24d4ff471c	h4-leaf2	exact; the argument of select_town is Complete's
+t_adventure_frame::select_town(t_town *, bool)	15aec03f734a	h4-leaf2	compared with 2002 and the Mac version: the point for the sounds has a name in Complete
 t_adventure_frame::set_army_mode(bool)	f3d56169837a	h4-leaf2	form of 2002: get_creatures() of the army; one call without arguments behind m_army_mode is not in Complete
 t_adventure_frame::set_day(int)	976222b034d6	h4-leaf2	exact; one more call in Complete
+t_adventure_frame::set_in_combat(bool)	5905570e9d71	h4-leaf2	read: one store
+t_adventure_frame::set_resolution(int)	e4e852675a13	h4-leaf2	compared with 2002: push_back stands in it, not add_to_non_permanent_windows_list
 t_adventure_frame::set_team_view()	4c4407b5472d	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::set_team_view(int)	d8a12d63796d	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::set_view_level(int)	f08361e0248f	h4-leaf2	form of 2002: the buttons are tested as pointers, without a comparison
+t_adventure_frame::show_army_dialog(t_army *)	3d802ffc79f6	h4-leaf2	compared with the Mac version: the unused search for the leader is there, too
+t_adventure_frame::show_local_player()	110de239c1d6	h4-leaf2	read: Complete only
 t_adventure_frame::show_player_info()	4feb19c0bd6a	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::show_player_scroll_window()	d3e5bebceda8	h4-leaf2	compared with the Mac version, which has it only expanded
 t_adventure_frame::show_town_dialog(t_town *)	cf4aa19fdda3	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::sleep_selected_army(bool)	2e970908575f	h4-leaf2	read beside 2002: no helper
 t_adventure_frame::spellbook_click(t_button *)	030bfb3216ae	h4-leaf2	exact; can_act and its text are Complete's
 t_adventure_frame::start_army_moving(t_army *)	5a0e5a237f90	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::start_human_turn()	b468299f8f36	h4-leaf2	compared with 2002 and the Mac version; show_local_player is ours
+t_adventure_frame::start_network_game(t_counted_ptr<t_adventure_map>)	cb81350ebcc3	h4-leaf2	compared with the Mac version: same calls
+t_adventure_frame::start_new_game(t_counted_ptr<t_adventure_map>)	c44362ffabde	h4-leaf2	compared with the Mac version (mac:a9000): Complete tests for the end of the game
+t_adventure_frame::start_saved_game()	bbf407828004	h4-leaf2	compared with the Mac version: same calls; get_saved_combat returns a counted pointer
+t_adventure_frame::swap_map_image(t_owned_ptr<t_memory_buffer> &)	5e49b05cf149	h4-leaf2	read: one call
+t_adventure_frame::system_menu(t_button *)	dab3c198009d	h4-leaf2	compared with 2002 and the Mac version: Complete has more lines in the menu, no helper
+t_adventure_frame::t_adventure_frame(t_adventure_map *, t_window *)	2dc9418ab6df	h4-leaf2	compared with 2002: only the members and the network that Complete has more
 t_adventure_frame::thieves_guild()	2e9d64b8f04f	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::toggle_players_as_ai(bool)	6d417ada8885	h4-leaf2	exact with a name for the saved player; 2002 calls set_to_computer() and one more function of the player in the first loop
 t_adventure_frame::unlimited_move()	63c0f53f2caf	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::update()	9c77b1bee3e7	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::update_after_event()	c044ab734411	h4-leaf2	compared with the Mac version (mac:882f0)
 t_adventure_frame::update_armies()	6aec593aca4d	h4-leaf2	exact; call_listeners is Complete's
 t_adventure_frame::update_army()	dd8eade66d37	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::update_army(t_army *)	5570fe953d01	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::update_buttons()	2e39efd09ec2	h4-leaf2	exact; can_act is Complete's
 t_adventure_frame::update_funds()	09a543f6c168	h4-leaf2	exact; call_listeners is Complete's
 t_adventure_frame::update_towns()	653747eb4e7d	h4-leaf2	exact; call_listeners is Complete's
+t_adventure_frame::view_caravan()	fd186a40dfea	h4-leaf2	compared with the Mac version: same calls
 t_adventure_frame::view_world()	e3dc7e36ef92	h4-leaf2	size and calls equal to 2002
+t_adventure_frame::~t_adventure_frame()	0688fde430d2	h4-leaf2	compared with the Mac version: same statements; not exact, one register
 t_win_lose_window::cancel()	e5fd7603d17d	h4-leaf2	size and calls equal to 2002
+t_win_lose_window::end(t_window *)	8581e53119fe	h4-leaf2	form of 2002: one call, cancel()
 t_win_lose_window::get_bink_pos()	e2f504317785	h4-leaf2	size and calls equal to 2002
 t_win_lose_window::get_bink_window() const	6455785e7ab2	h4-leaf2	size and calls equal to 2002
 t_win_lose_window::init_bink(t_game_over_result, t_window *, t_screen_point, bool)	0d0a47406b6d	h4-leaf2	size and calls equal to 2002
+t_win_lose_window::t_win_lose_window(t_window *, t_handler)	555aaff35578	h4-leaf2	compared with the Mac version: same statements; 2002 has another member
 write_saved_game(t_window *, t_adventure_map *, t_saved_combat *)	9474cfa1aecb	h4-leaf2	same as 2002; the saved combat has another pointer in Complete

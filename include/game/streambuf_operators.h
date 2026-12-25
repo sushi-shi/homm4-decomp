@@ -6,7 +6,6 @@
 
 #include <exception>
 #include <streambuf>
-#include <string>
 
 class t_streambuf_read_failure : public std::exception
 {

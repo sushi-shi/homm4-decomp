@@ -202,9 +202,7 @@ bool t_global_placed_event::read_from_map(std::streambuf& stream)
 		return false;
 	if (version >= k_first_player_filtered_map_format_version
 	    && !t_global_player_filtered_event::read_from_map(stream, to_player_filtered_map_format_version(version)))
-	{
 		return false;
-	}
 	return read_string16(stream, m_name);
 }
 

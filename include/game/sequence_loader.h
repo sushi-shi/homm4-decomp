@@ -17,9 +17,6 @@ class t_actor_sequence;
 class t_sequence_loader : public t_thread
 {
 public:
-	t_sequence_loader()
-	{
-	}
 	virtual ~t_sequence_loader();
 
 	virtual unsigned long run();

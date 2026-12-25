@@ -13,6 +13,39 @@ include/game/ai_town_data_cache.h	6	0	-
 src/game/ai_town_data_cache.cpp	2	0	-
 include/game/attackable_obstacle.h	1	0	-
 src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
+include/game/adventure_map_view_cell.h	12	0	-
+include/game/adventure_map_window.h	9	0	-
+src/game/adventure_map_window.cpp	36	0	-
+src/game/adventure_map_window_base.cpp	10	0	-
+include/game/adventure_object.h	9	0	-
+src/game/adventure_object.cpp	66	0	-
+include/game/adventure_object_global_id.h	0	0	-
+src/game/adventure_object_global_id.cpp	8	0	-
+include/game/adventure_object_memory_cache.h	0	0	-
+src/game/adventure_object_memory_cache.cpp	24	0	the destructor of the manager: the debug build has one call more there, and nothing says which
+include/game/adventure_path.h	3	0	-
+include/game/adventure_path_finder.h	2	0	-
+src/game/adventure_path_finder.cpp	33	0	a few bytes of the debug build in find_enemy, check_water, push, search_to and find_nearby_space
+src/game/adventure_spell.cpp	22	0	the second assert of set_spell_targeter is a guess; 4 bytes in is_targetable of the mire and 3 in cast_town_gate
+include/game/adventure_spell_effect.h	1	0	-
+src/game/adventure_spell_effect.cpp	43	0	40 bytes of the debug build in t_adventure_animation_spell_effect::on_idle
+include/game/adventure_spell_targeter.h	0	0	-
+include/game/adventure_tile.h	31	0	-
+include/game/adventure_treasure_map.h	0	0	-
+src/game/adventure_treasure_map.cpp	8	0	-
+include/game/ai_army_builder.h	0	0	-
+include/game/ai_army_data_cache.h	16	0	three members that nothing in Complete reads
+include/game/ai_importance.h	0	0	-
+include/game/alignment_relationship.h	0	0	-
+src/game/alignment_relationship.cpp	1	0	-
+include/game/angle.h	1	0	-
+src/game/angle.cpp	6	0	-
+include/game/animated_window.h	5	0	-
+src/game/animated_window.cpp	3	0	-
+include/game/animation.h	13	0	-
+src/game/animation.cpp	4	0	-
+include/game/animation_cache.h	3	0	-
+include/game/area_effect_point.h	8	0	-
 
 # 3: automatic_spells to combat_context_army
 

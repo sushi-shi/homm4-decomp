@@ -6224,18 +6224,16 @@ bool t_battlefield::can_force_surrender(bool defender, t_hero const*& hero, t_sk
 VA(0x005797e0, 0xdd)
 static t_hero const* get_charm(t_battlefield& battlefield, bool defender, t_skill& skill)
 {
-	t_combat_creature_list::iterator stop = battlefield.creatures_end();
-	t_combat_creature_list::iterator position = battlefield.creatures_begin();
-	t_hero const*                    result = 0;
+	t_combat_creature_list::const_iterator stop = battlefield.creatures_end();
+	t_combat_creature_list::const_iterator position = battlefield.creatures_begin();
+	t_hero const*                          result = 0;
 
 	skill.mastery = k_mastery_none;
 	for (; position != stop; ++position)
 	{
 		t_combat_creature* creature = *position;
 
-		if (creature->get_number() == 0)
-			continue;
-		if (creature->is_summoned())
+		if (creature->get_number() == 0 || creature->is_summoned())
 			continue;
 		if (creature->belongs_to_defender() != defender)
 			continue;

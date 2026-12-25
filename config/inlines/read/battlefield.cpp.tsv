@@ -19,7 +19,7 @@ get_area_attack_radius(const t_combat_creature &)	6dd37e55d426	end_combat: creat
 get_castle(const t_town *)	46e492d9a98c	compiled as one function with the lines of get_castle(level, type), as in 2002: equal; the loop over the alignments steps an enum, which was lost here
 get_castle(t_town_image_level, t_town_type)	4db20642b9fb	not in 2002, where the lines stand in get_castle(town); read: get_town_image_keyword and the caches are used, k_town_keyword is the table itself, as other loops over the towns have it
 get_castle_objects(t_combat_castle &, std::vector<t_combat_object_model_cache> &, double)	72bbfb4cd473	end_combat: creature outside of the loops, armies and players as locals
-get_charm(const t_battlefield &, bool, t_skill &)	ef24a732a1e9	end_combat: creature outside of the loops, armies and players as locals
+get_charm(t_battlefield &, bool, t_skill &)	a44dfdc25cb9	equal to 2002, which has it in combat_ai: the size and all 17 calls
 get_direction(const t_combat_object_base &, t_map_point_2d, const t_combat_object_base &, t_map_point_2d)	11fe83290ae1	size and offset reused as in 2002
 get_message_icon(double)	ab1deb6d85d1	end_combat: creature outside of the loops, armies and players as locals
 get_next_waypoint_index(const t_combat_path &, int)	e2d395fa1a29	reference to the point and assert(false) at the end as in 2002
@@ -70,7 +70,7 @@ t_battlefield::begin_spell(const t_map_point_2d &)	ecf0f6a7341e	compiled without
 t_battlefield::begin_spell(t_direction, t_handler_1<t_combat_creature &>, t_handler_1<t_combat_creature &>, const t_combat_action_message &)	0777e902c463	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::begin_throw_potion(t_direction)	0f252a5d3531	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::calculate_surrender_cost(bool) const	70039ca5b767	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::can_force_surrender(bool, const t_hero *&, t_skill &) const	f7fc73fa77f5	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::can_force_surrender(bool, const t_hero *&, t_skill &)	f7fc73fa77f5	Complete's own: 2002 has get_charm alone, in combat_ai; read whole
 t_battlefield::can_place(const t_combat_object_base &, const t_map_point_2d &) const	40eba69b2d6e	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::can_place(const t_map_point_2d &, int) const	300fa8114dc0	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::can_retreat(bool, std::string *) const	5d1cb2440a66	2002 decides here what Complete reads from t_combat_escape_data: the context's garrison object forbids it, then the town, a hero among the creatures and find_nearest_town; left: not compiled so, the texts and their order are the same
@@ -192,7 +192,7 @@ t_battlefield::is_computer_controlled(const t_combat_creature &) const	e2224b7ef
 t_battlefield::is_in_castle(const t_map_point_2d &) const	21a7ab974ee8	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::is_remote_controlled(const t_combat_creature &) const	b27ac933aa1a	Complete's own: m_lost_remote_player; compiled so: equal
 t_battlefield::is_sanctuary_blocked(bool) const	ec656c9ae1c1	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::launch_missile(t_missile_type, t_combat_creature &, const t_map_point_3d &, const t_map_point_3d &, t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d>, const t_combat_action_message &)	06cb28b8b143	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::launch_missile(t_missile_type, t_combat_creature &, const t_map_point_3d &, const t_map_point_3d &, t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d>, const t_combat_action_message &)	06cb28b8b143	the size and the 30 calls of 2002; compiled with k_combat_actor_action_walk = 13, behind wait: equal to 1.0 and 1.1 of 2002; Complete has 10
 t_battlefield::left_button_down(const t_screen_point &)	1feb03bdc0a3	Complete's own: m_is_dialog_delay; compiled so: equal
 t_battlefield::left_click(const t_screen_point &)	b69dbea3fcba	Complete's own: m_is_dialog_delay and the last test with hide_movement_shading; 2002 returns when there is no action (2 bytes); compiled so: equal
 t_battlefield::lost_remote_player(bool)	6a230afcd020	the side and m_lost_remote_player are Complete's, 2002 has no parameter; compiled so: equal

@@ -168,10 +168,10 @@ namespace
 	}
 }
 
-// Chosen, not proven: `location` declared in its loop, and set_center_horizontal at one of the
-// first seven texts. Only the sum of what they cost is known, from the calls that this build and
-// the Chinese one still copy. A t_window for one of the pictures of a visible location fits as well
-// as the loop, and any other of the seven texts as well as m_garrison_text.
+// Evidence: chosen, not proven: `location` declared in its loop, and set_center_horizontal at one
+// of the first seven texts. Only the sum of what they cost is known, from the calls that this build
+// and the Chinese one still copy. A t_window for one of the pictures of a visible location fits as
+// well as the loop, and any other of the seven texts as well as m_garrison_text.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -1123,14 +1123,16 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Evidence: not exact: the original copies the destructor of the text for one creature that cannot
-// be reached, ours calls it. What is missing is 17 to 57 tuples of cost that leave no code. Without
-// can_act() the text has the size and the calls of the debug build, and it is the program 1.0 in
-// every instruction but the offsets, once get_local_player takes the pointer as the 1.0 does. The
-// 1.0 bears 47 tuples more, not 48. So get() at the twelve texts (48) is not the answer, although
-// it makes this function exact; seven exact functions elsewhere would lose a call with it as well.
-// The inline functions cannot cost less than here. Of eighteen other spellings of the line with
-// can_act() two give its code, and they do not cost enough.
+// Chosen for the match, not proven: braces round both arms of each `if` with `else`. The original
+// costs 17 to 57 tuples more than the text without them, for it copies the destructor of the text
+// for one creature that cannot be reached. The braces cost 26 and make no code. The program 1.0
+// allows up to 47, so what is missing may be older than can_act(). Without can_act() the text has
+// the size and the calls of the debug build, and it is the program 1.0 in every instruction but the
+// offsets, once get_local_player takes the pointer as the 1.0 does.
+//
+// Evidence: get() at the twelve texts costs 48, one too many for the 1.0, and seven exact functions
+// elsewhere would lose a call with it. The inline functions cannot cost less than here. Of eighteen
+// other spellings of the line with can_act() two give its code, and they do not cost enough.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {
@@ -1210,7 +1212,9 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				m_visiting_army->place(*m_map, point);
 			}
 			else
+			{
 				m_new_army = 0;
+			}
 		}
 
 		bool has_two_armies = m_visiting_army.get() != 0 && origin->get_owner_number() == player_number;
@@ -1287,44 +1291,68 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				if (population <= 0)
 				{
 					if (days == 1)
+					{
 						m_buy_text->set_text(replacer(k_text_buy_none_1_day));
+					}
 					else
+					{
 						m_buy_text->set_text(replacer(k_text_buy_none_multiple_days));
+					}
 					can_buy = false;
 				}
 				else if (population == 1)
 				{
 					if (days == 1)
+					{
 						m_buy_text->set_text(replacer(k_text_buy_one_1_day));
+					}
 					else
+					{
 						m_buy_text->set_text(replacer(k_text_buy_one_multiple_days));
+					}
 					can_buy = true;
 				}
 				else
 				{
 					if (days == 1)
+					{
 						m_buy_text->set_text(replacer(k_text_buy_multiple_1_day));
+					}
 					else
+					{
 						m_buy_text->set_text(replacer(k_text_buy_multiple_multiple_days));
+					}
 					can_buy = true;
 				}
 				break;
 			case k_blocked_by_enemy:
 				if (population <= 0)
+				{
 					m_buy_text->set_text(replacer(k_text_buy_none_blocked_by_enemy));
+				}
 				else if (population == 1)
+				{
 					m_buy_text->set_text(replacer(k_text_buy_one_blocked_by_enemy));
+				}
 				else
+				{
 					m_buy_text->set_text(replacer(k_text_buy_multiple_blocked_by_enemy));
+				}
 				can_buy = false;
 				break;
 			case k_unreachable:
 				if (population <= 0)
+				{
 					m_buy_text->set_text(replacer(k_text_buy_none_permanently_blocked));
+				}
 				else if (population == 1)
+				{
 					m_buy_text->set_text(replacer(k_text_buy_one_permanently_blocked));
+				}
 				else
+				{
 					m_buy_text->set_text(replacer(k_text_buy_multiple_permanently_blocked));
+				}
 				can_buy = false;
 				break;
 			default:

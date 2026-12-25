@@ -170,9 +170,9 @@ function	t_adventure_event_playback::play_event	src/game/adventure_events_playba
 function	t_adventure_event_playback::resume	src/game/adventure_events_playback.cpp	-
 function	t_adventure_event_update::is_unchanged	src/game/adventure_events_update.cpp	-
 function	t_adventure_event_update_caravan::is_unchanged	src/game/adventure_events_update_caravan.cpp	-
+function	-::get_local_player_number	src/game/adventure_frame.cpp	map
+function	-::get_next_human_player	src/game/adventure_frame.cpp	-
 function	disable_newer_creature_cheats	src/game/adventure_frame.cpp	-
-function	get_local_player_number	src/game/adventure_frame.cpp	map
-function	get_next_human_player	src/game/adventure_frame.cpp	-
 function	t_adventure_frame::add_listener	src/game/adventure_frame.cpp	-
 function	t_adventure_frame::call_listeners	src/game/adventure_frame.cpp	-
 function	t_adventure_frame::close_modal_dialog	src/game/adventure_frame.cpp	-
@@ -533,9 +533,9 @@ function	t_network_join::specific_ip_clicked	src/game/dialog_network_join.cpp	-
 function	t_network_join::update_servers	src/game/dialog_network_join.cpp	-
 function	find_next_color	src/game/dialog_network_setup.cpp	-
 function	get_turn_time_limit	src/game/dialog_network_setup.cpp	-
-function	is_local_player	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::add_chat_line	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::add_chat_message	src/game/dialog_network_setup.cpp	-
+function	t_network_setup::add_player	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::back_clicked	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::begin	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::chat_entered	src/game/dialog_network_setup.cpp	-
@@ -575,6 +575,7 @@ function	t_network_setup::receive_ready	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::receive_setup	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::remove_player	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::send_setup	src/game/dialog_network_setup.cpp	-
+function	t_network_setup::set_alignment	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::set_difficulty	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::set_guards_move	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::set_map_header	src/game/dialog_network_setup.cpp	-
@@ -4590,7 +4591,7 @@ constant	k_bitmaps	src/game/dialog_beastmaster.cpp	-
 constant	k_text_already_known	src/game/dialog_beastmaster.cpp	-
 constant	k_text_brain_full	src/game/dialog_beastmaster.cpp	-
 constant	-::k_bitmaps	src/game/dialog_booty.cpp	-
-constant	-::k_frame	src/game/dialog_booty.cpp	-
+constant	k_frame	src/game/dialog_booty.cpp	-
 constant	k_place_used	src/game/dialog_booty.cpp	-
 constant	k_campaign_bitmaps	src/game/dialog_campaign.cpp	-
 constant	k_difficulty_icons	src/game/dialog_campaign.cpp	-
@@ -5752,6 +5753,7 @@ variable	-::g_weapon_names	src/game/adv_artifact.cpp	-
 variable	-::g_guard_experience	src/game/adv_dwelling.cpp	-
 variable	-::g_flag_extent_is_known	src/game/adv_object_flag.cpp	-
 variable	-::g_town_graph	src/game/adv_object_list_image.cpp	-
+variable	g_unused_two	src/game/adventure_frame.cpp	-
 variable	s_saved_players	src/game/adventure_frame.cpp	-
 variable	g_move_down_button	src/game/army_dialog_base.cpp	-
 variable	g_move_tombstone_down_button	src/game/army_dialog_base.cpp	-
@@ -6286,6 +6288,11 @@ member	t_adventure_frame::m_update_needed	include/game/adventure_frame.h	-
 member	t_adventure_frame::m_updates_held	include/game/adventure_frame.h	-
 member	t_adventure_frame::m_win_lose_window	include/game/adventure_frame.h	-
 member	t_adventure_frame::m_winning_team	include/game/adventure_frame.h	-
+member	t_win_lose_window::m_bink_window	include/game/adventure_frame.h	get_bink_window
+member	t_win_lose_window::m_ended	include/game/adventure_frame.h	-
+member	t_win_lose_window::m_handler	include/game/adventure_frame.h	-
+member	t_win_lose_window::m_input_handler	include/game/adventure_frame.h	-
+member	t_win_lose_window::m_origin	include/game/adventure_frame.h	-
 member	t_adventure_frame_listener::m_frame	include/game/adventure_frame_listener.h	-
 member	t_adventure_map::m_ai	include/game/adventure_map.h	get_ai
 member	t_adventure_map::m_allowed_artifacts	include/game/adventure_map.h	get_allowed_artifacts
@@ -8332,6 +8339,9 @@ member	t_font::m_unknown_10	include/game/font.h	-
 member	t_font_bitmap::m_data	include/game/font.h	-
 member	t_font_bitmap::m_leading_space	include/game/font.h	get_leading_space
 member	t_font_bitmap::m_trailing_space	include/game/font.h	get_trailing_space
+member	t_function_handler::m_function	include/game/function_handler.h	-
+member	t_function_handler_2::m_function	include/game/function_handler.h	-
+member	t_function_handler_3::m_function	include/game/function_handler.h	-
 member	t_game_application::m_arguments	include/game/game_application.h	-
 member	t_gateway_base::m_name	include/game/gateway_base.h	get_name
 member	t_global_placed_event::m_name	include/game/global_event.h	get_name
@@ -8361,9 +8371,6 @@ member	t_bound_handler_3::m_object	include/game/handler.h	-
 member	t_discard_1st_handler_2::m_handler	include/game/handler.h	-
 member	t_discard_2nd_handler_3::m_handler	include/game/handler.h	-
 member	t_discard_handler_1::m_handler	include/game/handler.h	-
-member	t_function_handler::m_function	include/game/handler.h	-
-member	t_function_handler_2::m_function	include/game/handler.h	-
-member	t_function_handler_3::m_function	include/game/handler.h	-
 member	t_handler::m_handler	include/game/handler.h	-
 member	t_handler_1::m_handler	include/game/handler.h	-
 member	t_handler_2::m_handler	include/game/handler.h	-
@@ -8694,7 +8701,6 @@ member	t_morale_icon_window::m_creature	include/game/morale_icon_window.h	set_cr
 member	t_mouse_event::control_key	include/game/mouse_event.h	-
 member	t_mouse_event::left_button	include/game/mouse_event.h	-
 member	t_mouse_event::middle_button	include/game/mouse_event.h	-
-member	t_mouse_event::point	include/game/mouse_event.h	-
 member	t_mouse_event::right_button	include/game/mouse_event.h	-
 member	t_mouse_event::screen_point	include/game/mouse_event.h	-
 member	t_mouse_event::shift_key	include/game/mouse_event.h	-
@@ -10056,11 +10062,6 @@ member	-::t_bink_info::name	src/game/adventure_frame.cpp	-
 member	t_saved_player::is_computer	src/game/adventure_frame.cpp	-
 member	t_saved_player::is_local	src/game/adventure_frame.cpp	-
 member	t_saved_player::network_id	src/game/adventure_frame.cpp	-
-member	t_win_lose_window::m_bink_window	src/game/adventure_frame.cpp	get_bink_window
-member	t_win_lose_window::m_ended	src/game/adventure_frame.cpp	-
-member	t_win_lose_window::m_handler	src/game/adventure_frame.cpp	-
-member	t_win_lose_window::m_input_handler	src/game/adventure_frame.cpp	-
-member	t_win_lose_window::m_origin	src/game/adventure_frame.cpp	-
 member	-::t_object_position::object	src/game/adventure_map.cpp	-
 member	-::t_object_position::position	src/game/adventure_map.cpp	-
 member	-::t_find_adjacent_space_helper_data::army	src/game/adventure_object.cpp	-

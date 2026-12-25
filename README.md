@@ -13,9 +13,9 @@ authoritative. Supply your own executables.
 
 <!-- match-score:start -->
 
-**Windows `heroes4.exe`: 99.97% matched (MAX)**
+**Windows `heroes4.exe`: 99.99% matched (MAX)**
 
-- Functions exact: 23,557 / 23,570 (99.94%), 99.44% of the code by size
+- Functions exact: 23,566 / 23,570 (99.98%), 99.71% of the code by size
 - Linked executable: 16.79% of the file identical to the original at the same offsets (1,156,161 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
 
 <details><summary>Details</summary>
@@ -24,13 +24,13 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,548 |   99.97% | last measured score                            |
-| MAX   |          23,557 |   99.97% | best result for each function's current source |
+| CUR   |          23,558 |   99.99% | last measured score                            |
+| MAX   |          23,566 |   99.99% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
 original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was
-changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot become equal.
+changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.
 
 | Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
@@ -44,11 +44,12 @@ changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot b
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
 counts as different with all its bytes. Unknown is what refers to something that has no name in the original, mostly in the
-libraries. What nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.
+libraries. Type information without a name there is equal if all that it holds is, down to the names of the classes. What
+nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.
 
 Stand-ins are not recovered and count as equal in neither table: code and data of SmartHeap and Miles that `homm4 link` cuts
 out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). One more object holds no code and no data. It
-only names four functions of the C runtime that missing C files of GameSpy called.
+only names five functions of the C runtime that missing C files of GameSpy called.
 
 | Section  |              Equal |         Unknown |      Different |      Stand-ins |
 | :------- | -----------------: | --------------: | -------------: | -------------: |
@@ -67,7 +68,7 @@ Known gaps: data of the original for which we have no variable, listed in
 
 | Module       | Units |      Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | -----------------------: | --------: |
-| `game`       |   643 | 23,499 / 23,512 (99.94%) |    99.97% |
+| `game`       |   643 | 23,508 / 23,512 (99.98%) |    99.99% |
 | `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):

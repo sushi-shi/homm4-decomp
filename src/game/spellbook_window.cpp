@@ -35,8 +35,6 @@
 
 typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
 
-extern t_bitmap_group_cache const k_arrow_button_bitmaps;
-
 DATA(0x00acebc8)
 static t_button_cache k_cast_button("button.spellbook.cast_spell");
 DATA(0x00acebb0)

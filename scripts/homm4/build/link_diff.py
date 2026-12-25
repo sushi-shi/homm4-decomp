@@ -69,7 +69,7 @@ from homm4.compile import cc
 from homm4.core import linker_map, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
-from homm4.core.project import ROOT, sources
+from homm4.core.project import sources
 from homm4.match import link_state
 
 IMAGE = "heroes4.exe"

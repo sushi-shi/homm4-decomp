@@ -38,7 +38,7 @@ from bisect import bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 
-from homm4.build.beside import EQUAL, Beside
+from homm4.build.beside import Beside
 from homm4.build.in_order import IMPORTS, Finding, InOrder, Part, round_up
 from homm4.core import coff
 from homm4.match import link_state

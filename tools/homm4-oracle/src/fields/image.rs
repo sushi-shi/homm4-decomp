@@ -17,7 +17,7 @@ use homm4_image::{
     Font, Footprint, ImageSequence, Layer, Layering, Layers, Opacity, Palette, Part, Point, RawBitmap, Rect, Rgb,
     Surface, Terrain, Transitions,
 };
-use homm4_read::Reader;
+use homm4_read::{Flag, Reader};
 
 use super::Fields;
 
@@ -157,7 +157,7 @@ impl Fields {
             Alpha::Solid => 0,
             Alpha::Keyed => 1,
             Alpha::Levels(_) => 4,
-            Alpha::Undrawn(depth) => depth,
+            Alpha::Undrawn(depth, _) => depth,
         };
         self.number("alpha depth", depth);
         let Rect { left, top, right, bottom } = layer.rect;
@@ -211,8 +211,8 @@ impl Fields {
         self.numbers("order", animation.order());
         // Some files have a number that they say is not given. The game keeps it and does not use it.
         for (label, place) in [("base x", animation.base.0), ("base y", animation.base.1)] {
-            self.flag(&format!("{label} is valid"), place.is_some());
-            if let Some(place) = place {
+            self.flag(&format!("{label} is valid"), place.given().is_some());
+            if let Some(place) = place.given() {
                 self.number(label, place);
             }
         }
@@ -285,6 +285,7 @@ impl Fields {
                 obstacle.hinders_movement,
                 obstacle.obscures_vision,
             ]
+            .map(Flag::is_set)
         });
         let labels = ["blocks movement", "can be destroyed", "can be summoned", "hinders movement", "obscures vision"];
         labels.iter().zip(answers).for_each(|(label, answer)| self.flag(label, answer));
@@ -294,11 +295,10 @@ impl Fields {
     }
 
     fn font(&mut self, font: &Font<'_>) {
-        let [unknown_10, unknown_4] = font.unknown;
         self.number("first character", font.first);
         self.number("height", font.height);
-        self.number("unknown 10", unknown_10);
-        self.number("unknown 4", unknown_4);
+        self.number("unknown 10", font.unknown);
+        self.number("base line", font.base_line);
         self.number("characters", font.glyphs().count());
         for glyph in font.glyphs() {
             self.number("width", glyph.width);

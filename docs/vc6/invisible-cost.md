@@ -83,7 +83,7 @@ table change the size of the debug build, and the map can prove them or rule the
 | `return` or `break` that nothing reaches | +1 to +5 | |
 | **Members and base classes** | | |
 | `M::f()` in the own class, `p->B::f()` | +4, +2 | `f()`, `p->f()` |
-| a member that a base class has, at any depth | +2 | a member of the class |
+| a call of a member function that a base class has, at any depth | +2 | one of the class itself |
 | a pointer or an object handed on as its base class | +3 | as it is |
 | `&a[0]`, `p[0].x` | +1, +2 | `a`, `p->x` |
 

@@ -219,7 +219,7 @@ from our debug objects, so `--write` refuses while a unit has none made from the
 follow the function when its signature or place changes; a note whose function is gone is printed. `inlines/lost.tsv` says what became
 of the inline functions that the debug build has first in a unit and ours lacked, `inlines/read/FILE.tsv` which functions somebody
 has read. `sema inlines UNIT --read` leaves a function alone that somebody has read and that is still the same; the function
-itself as the target, or `--again`, enters it anew. `homm4 inlines --repeats` looks for text that stands three times and has no
+itself as the target, or `--again`, enters it anew and keeps the former note behind the new one. `homm4 inlines --repeats` looks for text that stands three times and has no
 helper.
 
 ```

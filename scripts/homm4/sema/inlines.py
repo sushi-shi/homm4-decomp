@@ -685,6 +685,8 @@ def enter(args: argparse.Namespace) -> int:
                 if not (args.again or (file, title) in named):
                     count["left alone"] += 1
                     continue
+            if old and note == "-" and old["hash"] == mark(one):
+                note = old["note"]
             elif old:
                 note = with_former(note, old["note"])
             count["renewed" if old else "new"] += 1
@@ -699,7 +701,7 @@ def enter(args: argparse.Namespace) -> int:
 
 
 def with_former(note: str, former: str) -> str:
-    """The note of who has read a changed function, and the one of before; the same words are not said twice."""
+    """The new note and behind it the one of before, which says what was tried; the same words are not said twice."""
     if former == "-":
         return note
     if note == "-":

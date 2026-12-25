@@ -19,7 +19,7 @@ receive_max_level_reached(t_network_message *, t_window *)	1311ef01a2fc	read bes
 show_max_level_reached(const t_hero &, t_window *)	abcfd382c646	read beside 2002, nothing lost
 t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	Complete has the sets of artifacts. 2002 has no loop: a free function first (22 bytes of arguments), then m_class_ability.accept(), then the result of a third call
 t_hero::add(const t_artifact &, bool)	a9052cd31354	read beside 2002, nothing lost
-t_hero::add_experience_level()	b1f9e68f059e	read beside 2002, nothing lost
+t_hero::add_experience_level()	ecaabc138b5e	Complete's own; read whole, nothing is written out; before: read beside 2002, nothing lost
 t_hero::add_primary_skill(std::vector<t_skill> &, const t_adventure_map &, bool *) const	96cccec5df35	read beside 2002, nothing lost
 t_hero::ai_get_total_defense() const	c7bc4d5b14a1	read beside 2002, nothing lost
 t_hero::ai_get_total_offense() const	42282ff799ca	read beside 2002, nothing lost
@@ -43,7 +43,7 @@ t_hero::derandomize(t_adventure_map &, t_player *)	6633175ee546	compiled without
 t_hero::do_summoning(t_creature_array &)	44f8d0f8033b	read beside 2002, nothing lost
 t_hero::equip(const t_artifact &)	5b008aaaeada	equal to 2002; the hands come before the four places for anything
 t_hero::equip(const t_artifact &, t_artifact_slot)	fccd11c491b5	read beside 2002, nothing lost
-t_hero::execute_script(t_hero_scriptable_event, const t_script_context_hero &)	66f72960d4aa	compiled with a virtual execute: equal
+t_hero::execute_script(t_hero_scriptable_event, const t_script_context_hero &)	66f72960d4aa	compiled with a virtual execute: equal; the copy of the pointer is that of the original (exact), so the new event of the last lines does not reach the hero
 t_hero::get_accusative_pronoun() const	db6baaf9634b	read beside 2002, nothing lost
 t_hero::get_adv_model() const	c5021c0bfae8	Complete has the own models of a hero
 t_hero::get_anti_stealth_level() const	3cd1e7722356	read beside 2002, nothing lost

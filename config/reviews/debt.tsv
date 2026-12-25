@@ -328,7 +328,6 @@ warning of clang:shadow	src/game/campaign_file_header.cpp	*k_current_version = 3
 warning of clang:shadow	src/game/combat_window.cpp	*t_combat_random_number_generator*random*	Meant so: combat takes the numbers of its own generator and not those of the whole game.
 warning of clang:shadow	src/game/dialog_mana_vortex.cpp	t_hero? hero = *	The hero at the same place of the second army; the outer one is not read behind it.
 warning of clang:shadow	src/game/*	t_hero? hero = (?army)[[]i].get_hero();	A loop for the computer player with its own variable. The outer one gets its value in the loop below.
-warning of clang:shadow	src/game/main_menu.cpp	*map_header = *	The header of the next map, and outside that of the map that is over.
 warning of clang:shadow	src/game/metatile_map.cpp	*metatile_data = *	One element, and outside the iterator of the loop before.
 warning of clang:shadow	src/game/run_combat.cpp	*armies[[]2] = *	The game makes the array twice, as the Chinese edition does. An Evidence paragraph stands there.
 warning of clang:parentheses	src/game/ai_combat_data_cache.cpp	= enemy.get_attack_range() + *	Retail bug, with a remark at the function.

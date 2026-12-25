@@ -1415,7 +1415,12 @@ public:
 };
 }
 
-// Not exact: five budgets; about 110 tuples fewer in the function itself give all of them.
+// Ends the connection.
+static inline void terminate_network()
+{
+	get_network_manager()->terminate();
+}
+
 VA(0x00772240, 0x5df)
 void t_main_menu::net_join(std::string const& player_name, t_network_address const& address, std::string const& password)
 {
@@ -1428,62 +1433,55 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 	m_setup_message = 0;
 	if (!manager->start_join(player_name, description, address))
 	{
-		get_network_manager()->terminate();
+		terminate_network();
 		ok_dialog(k_text_failed_connection, true, "", false);
 		return;
 	}
-	else
+	m_message_dialog = new t_basic_dialog(0);
+	m_message_dialog->set_text(k_text_establishing, k_justify_center);
+	m_message_dialog->add_cancel_button();
+	m_message_dialog->open(false);
+
+	int                                     result = m_message_dialog->run_modal(false);
+	t_owned_ptr<t_connection_result_holder> holder(new t_connection_result_holder);
+
+	switch (result)
 	{
-		m_message_dialog = new t_basic_dialog(0);
-		m_message_dialog->set_text(k_text_establishing, k_justify_center);
-		m_message_dialog->add_cancel_button();
-		m_message_dialog->open(false);
-
-		int                                     result = m_message_dialog->run_modal(false);
-		t_owned_ptr<t_connection_result_holder> holder(new t_connection_result_holder);
-
-		switch (result)
-		{
-		case 0:
-			get_network_manager()->terminate();
-			return;
-		case k_result_invalid_password:
-			ok_dialog(k_text_invalid_password, true, "", false);
-			get_network_manager()->terminate();
-			return;
-		case k_result_failed:
-			ok_dialog(k_text_failed_connection, true, "", false);
-			get_network_manager()->terminate();
-			return;
-		default:
-			m_message_dialog = 0;
-			if (!manager->is_active())
-				return;
-
-			t_counted_ptr<t_network_setup> setup = new t_network_setup(this);
-
-			holder.reset(0);
-			if (m_setup_message != 0)
-			{
-				setup->process_message(m_setup_message);
-				m_setup_message = 0;
-			}
-			if (!setup->run_modal(false))
-			{
-				get_network_manager()->terminate();
-				return;
-			}
-			else
-			{
-				m_message_dialog = new t_basic_dialog(0);
-				m_message_dialog->set_text(k_text_awaiting_state, k_justify_center);
-				m_message_dialog->open(false);
-				m_message_dialog->run_modal(false);
-				m_message_dialog = 0;
-				return;
-			}
-		}
+	case 0:
+		terminate_network();
+		return;
+	case k_result_invalid_password:
+		ok_dialog(k_text_invalid_password, true, "", false);
+		terminate_network();
+		return;
+	case k_result_failed:
+		ok_dialog(k_text_failed_connection, true, "", false);
+		terminate_network();
+		return;
 	}
+	m_message_dialog = 0;
+	if (!manager->is_active())
+		return;
+
+	t_counted_ptr<t_network_setup> setup = new t_network_setup(this);
+
+	holder.reset(0);
+	if (m_setup_message != 0)
+	{
+		setup->process_message(m_setup_message);
+		m_setup_message = 0;
+	}
+	if (!setup->run_modal(false))
+	{
+		terminate_network();
+		return;
+	}
+	m_message_dialog = new t_basic_dialog(0);
+	m_message_dialog->set_text(k_text_awaiting_state, k_justify_center);
+	m_message_dialog->open(false);
+	m_message_dialog->run_modal(false);
+	m_message_dialog = 0;
+	return;
 }
 
 VA(0x00772850, 0x8)

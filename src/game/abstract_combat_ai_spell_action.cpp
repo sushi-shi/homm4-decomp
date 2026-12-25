@@ -63,12 +63,11 @@ double get_damage_spell_weight(t_combat_creature const& caster, t_combat_creatur
 		value = -value;
 	if (target.has_magic_mirror() && can_affect(target, spell, caster))
 	{
-		int mirrored_damage = caster.modify_spell_damage(&caster, power / 2, spell);
-
-		if (mirrored_damage > caster.get_total_hits(false, k_spell_none))
-			mirrored_damage = caster.get_total_hits(false, k_spell_none);
-		value -= caster.get_ai_value(mirrored_damage);
-		value -= t_combat_ai::get_zoc_change_weight(mirrored_damage, caster, false, 0);
+		damage = caster.modify_spell_damage(&caster, power / 2, spell);
+		if (damage > caster.get_total_hits(false, k_spell_none))
+			damage = caster.get_total_hits(false, k_spell_none);
+		value -= caster.get_ai_value(damage);
+		value -= t_combat_ai::get_zoc_change_weight(damage, caster, false, 0);
 	}
 	return value;
 }

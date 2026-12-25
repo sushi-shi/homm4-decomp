@@ -83,12 +83,13 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 
 	t_cached_ptr<t_bitmap_layer> portrait;
 	t_bitmap_layer*              layer;
+	t_window*                    window;
 
 	rect = m_bitmaps->find("portrait")->get_rect() - m_origin;
 	portrait = creature->get_portrait(k_large_portrait_size, false);
-	new t_bitmap_layer_cache_window(portrait, rect.top_left(), m_background, true);
+	window = new t_bitmap_layer_cache_window(portrait, rect.top_left(), m_background, true);
 	layer = m_bitmaps->find("portrait_ring");
-	new t_bitmap_layer_window(layer, -m_origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, -m_origin, m_background, true);
 	create_stats_icons();
 	create_stats_text(creature);
 	create_spells(creature);
@@ -116,9 +117,9 @@ void t_dialog_combat_creature::create_stats_icons()
 	t_help_block const& shared_help = get_help_block("shared");
 	t_help_block const& army_help = get_help_block("army_screen");
 	t_help_block const& creature_help = get_help_block("combat_creature");
-	t_bitmap_layer*     value_background = m_bitmaps->find("value_background");
-	t_bitmap_layer*     layer = m_bitmaps->find("shots");
-	t_window*           window;
+	t_bitmap_layer const* value_background = m_bitmaps->find("value_background");
+	t_bitmap_layer*       layer = m_bitmaps->find("shots");
+	t_window*             window;
 
 	offset = -layer->get_rect().top_left();
 	layer = m_bitmaps->find("damage");

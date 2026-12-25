@@ -241,12 +241,13 @@ t_network_join::t_network_join(t_window* parent)
 	m_selected_id = 0;
 	m_first_server = 0;
 
-	t_screen_rect        rect;
-	t_screen_rect const* limits = &parent->get_client_rect();
+	t_screen_rect rect;
+	t_screen_rect limits;
 
+	limits = parent->get_client_rect();
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
-	rect += t_screen_point((limits->width() - rect.width()) / 2, (limits->height() - rect.height()) / 2);
+	rect += t_screen_point((limits.width() - rect.width()) / 2, (limits.height() - rect.height()) / 2);
 	rect.right += 5;
 	rect.bottom += 5;
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(), this, true);
@@ -729,7 +730,7 @@ void t_network_join::create_text()
 	m_name_edit = new t_text_edit_window(get_font(rect.height()), rect, this, player_name, m_text_color);
 	m_name_edit->set_drop_shadow(true, m_shadow_color);
 	set_help(m_name_edit, help, "player_name");
-	m_password_background = new t_bitmap_layer_window(m_bitmaps->find("Password_Input"), t_screen_point(0, 0), this, true);
+	m_password_background = new t_bitmap_layer_window(m_bitmaps->find("Password_Input"), t_screen_point(), this, true);
 	rect = m_bitmaps->find("password.text")->get_rect() - m_password_background->get_screen_rect().top_left() + offset;
 	m_password_label = new t_text_window(get_font(rect.height()), rect, m_password_background, k_text_password, m_text_color,
 	                                     false, false);

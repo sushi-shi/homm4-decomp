@@ -1319,7 +1319,7 @@ void t_adventure_frame::create_buttons()
 		m_end_turn_button->set_click_handler(bound_handler(*this, &t_adventure_frame::end_turn_click));
 		m_end_turn_button->add_hotkey(t_key_event(k_hotkeys_end_turn.c_str()[0]));
 
-		t_screen_rect  hourglass_rect = m_hourglass->get_frame(0)->get_rect();
+		t_screen_rect  hourglass_rect = m_hourglass->front()->get_rect();
 		t_screen_point position = rect.top_left() - hourglass_rect.top_left() - origin;
 
 		m_hourglass_window = new t_animated_window(m_hourglass, position, 100, m_right_window);
@@ -2242,6 +2242,20 @@ DATA(0x00a98878)
 static t_external_string const k_text_defeat_pending_singular("defeat_pending_singular.adventure_map");
 
 // Not exact: the original costs 14 to 38 tuples less and has two calls more at the end.
+// Lets the resources and the lists of towns and armies show the player at this computer. The name is ours.
+//
+// Evidence: the game has it only expanded, in start_human_turn; of all groups of its statements only this one, as a
+// function of its own, makes the compiler expand the other calls there as in the game. retire has the statements themselves.
+void t_adventure_frame::show_local_player()
+{
+	t_player& player = m_map->get_local_player();
+
+	m_materials.set_player(&player);
+	m_gold.set_player(&player);
+	m_town_list->set_town_list(player.get_towns(), player.get_team());
+	m_army_list->set_army_array(player.get_armies());
+}
+
 VA(0x004b3710, 0xa96)
 void t_adventure_frame::start_human_turn()
 {
@@ -2250,12 +2264,7 @@ void t_adventure_frame::start_human_turn()
 		get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume(), false, false);
 	m_player_window = 0;
 
-	t_player& player = m_map->get_local_player();
-
-	m_materials.set_player(&player);
-	m_gold.set_player(&player);
-	m_town_list->set_town_list(player.get_towns(), player.get_team());
-	m_army_list->set_army_array(player.get_armies());
+	show_local_player();
 	clear_pending_messages();
 	if (m_map->get_current_player().is_local())
 	{
@@ -4818,7 +4827,7 @@ void t_adventure_frame::restore_map_image()
 	t_memory_buffer              buffer;
 	int                          size = m_map_image->size();
 
-	put<int>(buffer, size);
+	buffer << size;
 	write(buffer, m_map_image->get_buffer(), size);
 	buffer.compact();
 	buffer.reset_for_read();
@@ -4989,12 +4998,14 @@ void t_adventure_frame::net_send_begin_turn(int player_number)
 	{
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_begin_turn);
 
-		put<int>(*message, player_number);
-		put<int>(*message, m_map->get_day());
+		*message << player_number;
+		*message << m_map->get_day();
 		get_network_manager()->send(0, message, false, true);
 	}
 }
 
+// Evidence: the size has a scope of its own. It shares its place in the frame with a value of an earlier statement, which a
+// variable of the outer scope never does; a helper with the message as argument gives other code.
 VA(0x004c2c40, 0x2ed)
 void t_adventure_frame::net_send_full_update(unsigned long player_id, bool starts_game)
 {
@@ -5009,10 +5020,12 @@ void t_adventure_frame::net_send_full_update(unsigned long player_id, bool start
 	m_map_image.reset(new t_memory_buffer);
 	m_map->write(*m_map_image, handler, 0);
 
-	int size = m_map_image->size();
+	{
+		int size = m_map_image->size();
 
-	put<int>(*message, size);
-	write(*message, m_map_image->get_buffer(), size);
+		*message << size;
+		write(*message, m_map_image->get_buffer(), size);
+	}
 
 	bool is_sent = get_network_manager()->send(player_id, message, false, starts_game);
 
@@ -5037,9 +5050,9 @@ void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool star
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_map_changed);
 
-	put<unsigned long>(*message, player_id);
-	put<int>(*message, m_map->get_current_player_number());
-	put<int>(*message, m_map->get_day());
+	*message << player_id;
+	*message << m_map->get_current_player_number();
+	*message << m_map->get_day();
 	create_diff(*m_map_image, *image, *message);
 	m_map_image.swap(image);
 
@@ -5265,14 +5278,16 @@ void t_adventure_frame::evaluate_victory_condition()
 		{
 			t_player& player = m_map->get_player(i);
 
-			if (!player.is_eliminated() && !player.has_lost())
+			bool is_out = player.is_eliminated() || player.has_lost();
+
+			if (!is_out)
 			{
 				live_count++;
 				team = player.get_team();
 				if (!player.is_computer())
 					only_computers = false;
 			}
-			else if (!player.is_eliminated())
+			if (is_out && !player.is_eliminated())
 			{
 				player.eliminate();
 
@@ -5521,28 +5536,28 @@ void t_adventure_frame::game_over(t_game_over_result result, int team, bool noti
 			{
 				t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
 
-				put<bool>(*message, true);
-				put<int>(*message, team);
+				*message << true;
+				*message << team;
 				get_network_manager()->send(0, message, false, true);
 			}
 
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
 
-			put<bool>(*message, false);
-			put<int>(*message, team);
+			*message << false;
+			*message << team;
 			if (m_full_update_needed)
 			{
-				put<bool>(*message, true);
+				*message << true;
 
 				t_memory_buffer buffer;
 
 				m_map->write(buffer, handler, 0);
-				put<int>(*message, buffer.size());
+				*message << buffer.size();
 				write(*message, buffer.get_buffer(), buffer.size());
 			}
 			else
 			{
-				put<bool>(*message, false);
+				*message << false;
 
 				t_owned_ptr<t_memory_buffer> image(new t_memory_buffer);
 

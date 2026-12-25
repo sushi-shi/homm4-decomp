@@ -2074,22 +2074,24 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 				unsigned char const* mask_ptr = mask.get_column(column);
 				int                  mask_shift = 0;
 				int                  y;
-				int                  remainder;
+				int                  surplus;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					remainder = 0;
+					surplus = 0;
 				}
 				else
 				{
 					y = draw_rect.top;
 
-					int rows = draw_rect.top - start_y;
-					int offset = rows * mask_height;
-					int skipped = offset / height;
+					int rows = y - start_y;
 
-					remainder = offset % height;
+					surplus = rows * mask_height;
+
+					int skipped = surplus / height;
+
+					surplus %= height;
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
@@ -2110,13 +2112,13 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 					if (row_count <= 0)
 						break;
 					dest_ptr = bitmap.advance_line(dest_ptr);
-					remainder += mask_height;
-					while (remainder >= height)
+					surplus += mask_height;
+					while (surplus >= height)
 					{
 						mask_shift = 4 - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
-						remainder -= height;
+						surplus -= height;
 					}
 				}
 			}
@@ -2148,22 +2150,24 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 				unsigned char const* mask_ptr = mask.get_column(column + 32);
 				int                  mask_shift = 0;
 				int                  y;
-				int                  remainder;
+				int                  surplus;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					remainder = 0;
+					surplus = 0;
 				}
 				else
 				{
 					y = draw_rect.top;
 
-					int rows = draw_rect.top - start_y;
-					int offset = rows * mask_height;
-					int skipped = offset / height;
+					int rows = y - start_y;
 
-					remainder = offset % height;
+					surplus = rows * mask_height;
+
+					int skipped = surplus / height;
+
+					surplus %= height;
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
@@ -2184,13 +2188,13 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 					if (row_count <= 0)
 						break;
 					dest_ptr = bitmap.advance_line(dest_ptr);
-					remainder += mask_height;
-					while (remainder >= height)
+					surplus += mask_height;
+					while (surplus >= height)
 					{
 						mask_shift = 4 - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
-						remainder -= height;
+						surplus -= height;
 					}
 				}
 			}
@@ -2238,22 +2242,24 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 				unsigned char const* mask_ptr = mask.get_column(column);
 				int                  mask_shift = 0;
 				int                  y;
-				int                  remainder;
+				int                  surplus;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					remainder = 0;
+					surplus = 0;
 				}
 				else
 				{
 					y = draw_rect.top;
 
-					int rows = draw_rect.top - start_y;
-					int offset = rows * mask_height;
-					int skipped = offset / height;
+					int rows = y - start_y;
 
-					remainder = offset % height;
+					surplus = rows * mask_height;
+
+					int skipped = surplus / height;
+
+					surplus %= height;
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
@@ -2274,13 +2280,13 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 					if (row_count <= 0)
 						break;
 					dest_ptr = bitmap.advance_line(dest_ptr);
-					remainder += mask_height;
-					while (remainder >= height)
+					surplus += mask_height;
+					while (surplus >= height)
 					{
 						mask_shift = 4 - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
-						remainder -= height;
+						surplus -= height;
 					}
 				}
 			}
@@ -2312,22 +2318,24 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 				unsigned char const* mask_ptr = mask.get_column(column + 32);
 				int                  mask_shift = 0;
 				int                  y;
-				int                  remainder;
+				int                  surplus;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					remainder = 0;
+					surplus = 0;
 				}
 				else
 				{
 					y = draw_rect.top;
 
-					int rows = draw_rect.top - start_y;
-					int offset = rows * mask_height;
-					int skipped = offset / height;
+					int rows = y - start_y;
 
-					remainder = offset % height;
+					surplus = rows * mask_height;
+
+					int skipped = surplus / height;
+
+					surplus %= height;
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
@@ -2348,13 +2356,13 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 					if (row_count <= 0)
 						break;
 					dest_ptr = bitmap.advance_line(dest_ptr);
-					remainder += mask_height;
-					while (remainder >= height)
+					surplus += mask_height;
+					while (surplus >= height)
 					{
 						mask_shift = 4 - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
-						remainder -= height;
+						surplus -= height;
 					}
 				}
 			}

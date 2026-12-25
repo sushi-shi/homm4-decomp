@@ -154,5 +154,6 @@ bool                           start_new_campaign(t_counted_ptr<t_adventure_map>
 void                           verify_external_strings();
 
 extern t_external_string const k_text_human;
+extern t_external_string const k_text_do_you_want_to_quit;
 
 #endif

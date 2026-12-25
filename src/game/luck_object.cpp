@@ -9,6 +9,7 @@
 #include "basic_dialog.h"
 #include "creature_stack.h"
 #include "external_string.h"
+#include "mana_source.h"
 #include "mouse_event.h"
 #include "music.h"
 #include "object_registration.h"
@@ -168,8 +169,6 @@ float t_luck_object::ai_value(t_adventure_ai const& ai, t_creature_array const& 
 {
 	return ai_value_of_luck_change(army, get_type(), m_bonus);
 }
-
-extern t_external_string const k_text_no_benefit;
 
 VA(0x0075e010, 0x228)
 std::string t_luck_object::get_balloon_help() const

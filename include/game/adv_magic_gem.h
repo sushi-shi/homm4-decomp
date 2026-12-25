@@ -7,6 +7,8 @@
 #include "dialog_magic_gem.h"
 #include "owned_adv_object.h"
 
+class t_bitmap_group_cache;
+
 class t_adv_magic_gem : public t_stationary_adventure_object
 {
 public:
@@ -22,5 +24,7 @@ private:
 	t_magic_gem_type m_type;
 	int              m_unknown_4c; // nothing uses it
 };
+
+extern t_bitmap_group_cache k_pick_hero_bitmaps;
 
 #endif

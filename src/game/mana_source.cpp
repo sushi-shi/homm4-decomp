@@ -32,9 +32,6 @@ namespace
 	t_object_registration<t_mana_source> const k_registration(k_adv_object_mana_recharger);
 }
 
-extern t_bitmap_group_cache    k_stat_icons_82;
-extern t_external_string const k_text_spell_points;
-
 VA(0x00778c10, 0x111)
 t_mana_source::t_mana_source(std::string const& model_name)
 	: t_stationary_adventure_object(model_name)

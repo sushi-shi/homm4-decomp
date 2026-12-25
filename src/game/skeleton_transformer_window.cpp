@@ -30,12 +30,6 @@
 
 namespace
 {
-	struct t_ring_place
-	{
-		int row;
-		int column;
-	};
-
 	// One row of rings. A t_creature_array_window has the same layouts.
 	class t_creature_select_array_window : public t_window
 	{

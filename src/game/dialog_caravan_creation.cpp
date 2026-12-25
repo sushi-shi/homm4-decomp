@@ -6,6 +6,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
 #include "button_cache.h"
 #include "creature.h"
 #include "creature_traits.h"
@@ -30,7 +31,6 @@
 
 #include "va.h"
 
-extern t_external_string const k_hotkey_buy;
 extern t_external_string const k_text_resurrect_heroes;
 
 int const k_movement_per_day = 3000; // of a caravan

@@ -28,8 +28,10 @@
 
 class t_adv_artifact_pile;
 class t_adventure_frame;
+class t_bitmap_group_cache;
 class t_bitmap_layer_cache_window;
 class t_combat_model_window;
+class t_external_string;
 class t_hero;
 class t_luck_icon_window;
 class t_morale_icon_window;
@@ -198,5 +200,9 @@ protected:
 
 	t_town* m_town;
 };
+
+extern t_bitmap_group_cache    g_army_layout;
+extern t_external_string const k_text_infinity_abbreviation;
+extern t_external_string const k_text_not_applicable;
 
 #endif

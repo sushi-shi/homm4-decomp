@@ -34,16 +34,12 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "town.h"
+#include "town_prison_window.h"
 #include "town_properties.h"
 #include "va.h"
 
 #include <string>
 #include <vector>
-
-extern t_bitmap_group_cache    g_army_layout;
-extern t_external_string const k_text_class_level;
-extern t_external_string const k_text_infinity_abbreviation;
-extern t_external_string const k_text_not_applicable;
 
 DATA(0x00a99e70)
 extern t_external_string const k_text_shots("shots.dialog");

@@ -316,7 +316,7 @@ static void draw_moat(t_battlefield_terrain_map& map, int start, int end);
 static void flatten_area(t_compound_object_model const& model, t_map_point_2d const& position, t_battlefield_terrain_map& map,
                          int height);
 
-static void get_castle_objects(t_combat_castle const& castle, std::vector<t_combat_object_model_cache>& result, double scale)
+static void get_castle_objects(t_combat_castle& castle, std::vector<t_combat_object_model_cache>& result, double scale)
 {
 	std::vector<t_combat_castle_item> const& items = castle.get_objects();
 

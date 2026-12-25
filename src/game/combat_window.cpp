@@ -599,11 +599,8 @@ static void update_active_spell_effects(t_battlefield& battlefield)
 
 // Goes on with a saved combat.
 //
-// Retail bug: nobody calls set_influences here, as place_combatants does for a new combat, and the
-// file holds only the sums of what the creatures get from others. Until a creature moves again, it
-// has no bonus for brush and no malus in water. When a hero moves, the friends lose what they have
-// from the other heroes, and get it back only when those move. And a creature that another one
-// held with Binding stays bound when that one goes away or dies.
+// Retail bug: nobody calls set_influences here, as place_combatants does for a new combat. What goes
+// wrong until the creatures have moved again stands at t_combat_creature::read.
 VA(0x0062ab90, 0x36a)
 t_combat_window::t_combat_window(t_saved_combat& saved_combat, t_window* parent)
 	: t_window(k_opaque, parent)

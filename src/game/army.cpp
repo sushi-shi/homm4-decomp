@@ -1319,11 +1319,14 @@ bool t_army::blocks_army(t_creature_array const& army, t_path_search_type search
 {
 	if (&army == this || m_is_graveyard || army.is_graveyard())
 		return false;
-	if (search_type != k_path_search_0)
+	if (search_type != k_path_search_visible)
 	{
-		if (search_type == k_path_search_3 || search_type == k_path_search_2 || search_type == k_path_search_15 || search_type == k_path_search_9)
+		if (search_type == k_path_search_nearby_space || search_type == k_path_search_caravan
+		    || search_type == k_path_search_value || search_type == k_path_search_danger)
 			return false;
-		if (search_type == k_path_search_12 || search_type == k_path_search_13 || search_type == k_path_search_1 || search_type == k_path_search_5 || search_type == k_path_search_4)
+		if (search_type == k_path_search_wandering || search_type == k_path_search_guarding
+		    || search_type == k_path_search_enemy_attack || search_type == k_path_search_open
+		    || search_type == k_path_search_move)
 			return true;
 		if (is_boat() && empty() && !army.is_boat())
 			return false;

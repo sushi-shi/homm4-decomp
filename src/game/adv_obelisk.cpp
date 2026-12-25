@@ -196,7 +196,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 
 					if (terrain == k_terrain_volcanic || terrain == k_terrain_lava)
 						continue;
-					if (tile.blocks_army(army->get_creatures(), *map, false, k_path_search_0))
+					if (tile.blocks_army(army->get_creatures(), *map, false, k_path_search_visible))
 						continue;
 
 					bool found = false;

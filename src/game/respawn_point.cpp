@@ -118,7 +118,7 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 
 	while (army->preplacement(map, player_number))
 		player_number++;
-	if (map.get_adv_tile(m_location).blocks_army(*army, map, m_location.on_bridge, k_path_search_0))
+	if (map.get_adv_tile(m_location).blocks_army(*army, map, m_location.on_bridge, k_path_search_visible))
 		return false;
 	army->place(map, m_location);
 	if (experience > 0)

@@ -981,7 +981,7 @@ bool t_dialog_caravan_creation::setup_pathfinder(t_adventure_object* origin, t_a
 
 	t_counted_ptr<t_creature_array_wrapper> army = m_path_armies.back();
 
-	return start_object_adjacent_pathfind(finder, *origin, *army, k_path_search_2,
+	return start_object_adjacent_pathfind(finder, *origin, *army, k_path_search_caravan,
 	                                      bound_handler(*army, &t_creature_array_wrapper::set_position));
 }
 

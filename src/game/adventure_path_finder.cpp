@@ -186,7 +186,7 @@ bool t_adventure_path_finder::can_summon_boat()
 {
 	if (m_boat_checked)
 		return m_can_summon_boat;
-	if (m_path_type != k_path_search_7)
+	if (m_path_type != k_path_search_destinations)
 		return false;
 	m_boat_checked = false;
 	m_can_summon_boat = false;
@@ -223,7 +223,7 @@ void t_adventure_path_finder::initialize()
 
 	int radius = m_army->get_patrol_radius();
 
-	if (m_path_type == k_path_search_6 && (m_army->get_patrol_type() == k_patrol_none || radius > 3))
+	if (m_path_type == k_path_search_shown_danger && (m_army->get_patrol_type() == k_patrol_none || radius > 3))
 		radius = 3;
 	m_area_radius = radius + 1;
 	m_area_size = m_area_radius * 2 + 1;
@@ -257,7 +257,7 @@ void t_adventure_path_finder::initialize()
 	point.barrier = 0;
 	point.blocked_by_enemy = false;
 	point.step_count = 0;
-	if (m_path_type == k_path_search_7)
+	if (m_path_type == k_path_search_destinations)
 	{
 		point.enemy = find_enemy(*m_map, *this, m_start, *m_army, 0);
 		if (point.enemy != 0)
@@ -290,11 +290,11 @@ bool t_adventure_path_finder::push(t_path_step& step)
 	{
 		switch (m_path_type)
 		{
-		case k_path_search_13:
+		case k_path_search_guarding:
 			if (check_trigger(step) != 0)
 				m_seeds->push_back(step.to);
 			break;
-		case k_path_search_6:
+		case k_path_search_shown_danger:
 			if (!data.was_visited)
 				m_seeds->push_back(step.to);
 			break;
@@ -308,8 +308,8 @@ bool t_adventure_path_finder::push(t_path_step& step)
 					m_seeds->push_back(step.to);
 			}
 			break;
-		case k_path_search_8:
-		case k_path_search_9:
+		case k_path_search_guard_danger:
+		case k_path_search_danger:
 			if (!data.was_visited && !data.enemy_near)
 				m_seeds->push_back(step.to);
 			break;
@@ -322,7 +322,7 @@ bool t_adventure_path_finder::push(t_path_step& step)
 	if (step.to.enemy_near && !step.to.blocked_by_enemy)
 	{
 		step.to.blocked_by_enemy = true;
-		if (m_path_type == k_path_search_2)
+		if (m_path_type == k_path_search_caravan)
 			step.to.adjusted_move_cost += k_enemy_penalty;
 	}
 	// The debug build has two assertions here; what the second one says is a guess.
@@ -348,7 +348,8 @@ bool t_adventure_path_finder::enter_blocked_tile(t_path_step& step)
 			return false;
 		return true;
 	}
-	if (m_path_type != k_path_search_9 && m_path_type != k_path_search_8 && m_path_type != k_path_search_6)
+	if (m_path_type != k_path_search_danger && m_path_type != k_path_search_guard_danger
+	    && m_path_type != k_path_search_shown_danger)
 		return false;
 	if (step.tile->blocks_army(*m_army, *m_map, step.to.on_bridge, m_path_type))
 		return false;
@@ -376,7 +377,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 	{
 		if (m_map->is_land(step.to))
 		{
-			if (m_path_type == k_path_search_15)
+			if (m_path_type == k_path_search_value)
 				return false;
 
 			t_adventure_object* trigger = check_trigger(step);
@@ -386,13 +387,14 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 				if (!trigger->is_actor())
 					return false;
 			}
-			else if (m_path_type == k_path_search_12 || m_path_type == k_path_search_13)
+			else if (m_path_type == k_path_search_wandering || m_path_type == k_path_search_guarding)
 				return false;
-			if (m_path_type == k_path_search_3)
+			if (m_path_type == k_path_search_nearby_space)
 				return false;
-			if (m_path_type != k_path_search_0 && m_path_type != k_path_search_1 && m_path_type != k_path_search_9
-			    && m_path_type != k_path_search_8 && m_path_type != k_path_search_6 && m_path_type != k_path_search_12
-			    && m_path_type != k_path_search_13)
+			if (m_path_type != k_path_search_visible && m_path_type != k_path_search_enemy_attack
+			    && m_path_type != k_path_search_danger && m_path_type != k_path_search_guard_danger
+			    && m_path_type != k_path_search_shown_danger && m_path_type != k_path_search_wandering
+			    && m_path_type != k_path_search_guarding)
 				step.to.state = k_army_path_state_0;
 			return true;
 		}
@@ -416,9 +418,10 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 	}
 	if (step.to.on_bridge || m_map->is_land(step.to))
 		return true;
-	if (m_path_type == k_path_search_9 || m_path_type == k_path_search_8 || m_path_type == k_path_search_6)
+	if (m_path_type == k_path_search_danger || m_path_type == k_path_search_guard_danger
+	    || m_path_type == k_path_search_shown_danger)
 		return true;
-	if (m_path_type == k_path_search_3 || m_path_type == k_path_search_2)
+	if (m_path_type == k_path_search_nearby_space || m_path_type == k_path_search_caravan)
 		return false;
 
 	t_adventure_object* trigger = check_trigger(step);
@@ -427,15 +430,15 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 	{
 		if (trigger->is_boat())
 		{
-			if (m_path_type != k_path_search_0 && m_path_type != k_path_search_1 && m_path_type != k_path_search_12
-			    && m_path_type != k_path_search_13)
+			if (m_path_type != k_path_search_visible && m_path_type != k_path_search_enemy_attack
+			    && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
 				step.to.state = k_army_path_state_2;
 			return true;
 		}
 	}
-	else if (m_path_type == k_path_search_12 || m_path_type == k_path_search_13)
+	else if (m_path_type == k_path_search_wandering || m_path_type == k_path_search_guarding)
 		return false;
-	if (m_path_type != k_path_search_7)
+	if (m_path_type != k_path_search_destinations)
 		return false;
 	if (can_summon_boat())
 		step.to.barrier = 1000.0f;
@@ -508,8 +511,8 @@ VA(0x004ff180, 0xd9c)
 void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsigned int limit,
                                         t_handler_2<t_adventure_path_point const&, bool&> handler)
 {
-	bool is_simple = m_path_type == k_path_search_0 || m_path_type == k_path_search_1;
-	bool is_computer_search = m_path_type == k_path_search_7; // Dead in retail (never read); which type is a guess.
+	bool is_simple = m_path_type == k_path_search_visible || m_path_type == k_path_search_enemy_attack;
+	bool is_computer_search = m_path_type == k_path_search_destinations; // Dead in retail (never read); which type is a guess.
 	bool at_sea = m_army->is_boat() || m_army->is_aquatic();
 	static t_profile_marker marker("search to", format_string("%s(%d)", __FILE__, 688)); // __LINE__ of the original
 	t_profile_timer         timer(marker, true);
@@ -558,7 +561,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		assert(data.is_reached);
 		assert(step.from.adjusted_move_cost == data.adjusted_move_cost);
 		step.from = t_adventure_path_point(step.from, data);
-		if (!is_simple && m_path_type != k_path_search_12 && m_path_type != k_path_search_13)
+		if (!is_simple && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
 			at_sea = step.from.state == k_army_path_state_2;
 		if (at_sea == (step.from.on_bridge || m_map->is_land(step.from)))
 			continue;
@@ -583,7 +586,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		{
 			if (!valid[step.direction])
 				continue;
-			if ((m_path_type == k_path_search_0 || (m_path_type == k_path_search_15 && step.from.step_count > 1))
+			if ((m_path_type == k_path_search_visible || (m_path_type == k_path_search_value && step.from.step_count > 1))
 			    && step.from.visible_enemy_can_attack && step.from.visible_enemy_direction != step.direction)
 				continue;
 			step.to = points[step.direction];
@@ -620,7 +623,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 				step.to.move_cost += step.to.move_cost / 2;
 			if (step.to.state != step.from.state)
 				step.to.move_cost = step.from.movement_left;
-			if (m_path_type == k_path_search_7)
+			if (m_path_type == k_path_search_destinations)
 			{
 				if (!check_danger(step))
 					continue;
@@ -645,7 +648,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			{
 				t_adventure_object* trigger = check_trigger(step);
 
-				if (trigger != 0 && m_path_type != k_path_search_12 && m_path_type != k_path_search_13)
+				if (trigger != 0 && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
 					trigger->pathing_destination_query(step.to, *this);
 			}
 		}
@@ -672,7 +675,7 @@ bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& poin
 
 	if (patrol_type == k_patrol_none)
 	{
-		if (m_path_type != k_path_search_6)
+		if (m_path_type != k_path_search_shown_danger)
 			return true;
 	}
 	else if (patrol_type == k_patrol_guard)
@@ -702,22 +705,22 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 {
 	switch (m_path_type)
 	{
-	case k_path_search_13:
+	case k_path_search_guarding:
 		if (point.level != m_start.level || point.step_count > m_area_radius)
 			return false;
 		break;
-	case k_path_search_6:
-	case k_path_search_8:
-	case k_path_search_9:
+	case k_path_search_shown_danger:
+	case k_path_search_guard_danger:
+	case k_path_search_danger:
 	case k_path_search_14:
 		return validate_danger(point);
-	case k_path_search_15:
+	case k_path_search_value:
 		if (point.level != m_start.level || point.step_count > 2)
 			return false;
 		break;
-	case k_path_search_7:
+	case k_path_search_destinations:
 	case k_path_search_10:
-	case k_path_search_12:
+	case k_path_search_wandering:
 		if (m_army->get_patrol_type() != k_patrol_none)
 		{
 			int column = point.column - m_start.column + m_area_radius;
@@ -811,7 +814,7 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 		step.to.movement_left = m_army->get_max_movement(state == k_army_path_state_2);
 	else
 		step.to.movement_left = point.movement_left - move_cost;
-	if (m_path_type == k_path_search_7)
+	if (m_path_type == k_path_search_destinations)
 	{
 		t_creature_array* enemy = find_enemy(*m_map, *this, step.to, *m_army, 0);
 

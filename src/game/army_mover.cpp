@@ -205,7 +205,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 					}
 				}
 			}
-			if (map[point].blocks_army(*army, map, point.on_bridge, k_path_search_4))
+			if (map[point].blocks_army(*army, map, point.on_bridge, k_path_search_move))
 				break;
 			if (point.enemy_near && point.enemy_distance == 0)
 				break;

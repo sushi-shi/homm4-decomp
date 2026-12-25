@@ -39,8 +39,6 @@ class t_mini_map_window;
 class t_adventure_frame_listener;
 class t_adventure_map;
 class t_saved_combat;
-class t_turn_duration_timer;
-class t_button;
 class t_artifact;
 class t_adventure_map_window;
 class t_adventure_object;

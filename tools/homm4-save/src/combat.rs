@@ -580,7 +580,7 @@ macro_rules! linked {
     };
 }
 
-/// A [`Linked`] part with its version in two bytes in front, as [`Versioned`] is for the others.
+/// A `Linked` part with its version in two bytes in front, as [`Versioned`] is for the others.
 #[derive(Clone, Copy, Debug)]
 pub struct Dated<T> {
     /// The version.

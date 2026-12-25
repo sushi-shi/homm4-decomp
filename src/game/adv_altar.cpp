@@ -147,7 +147,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 		else if (is_denied == true)
 			text = get_text("denied");
 		else
-			text = get_text("no_heroes");
+			text = get_text("no_heroes"); // Dead in retail (never reached)
 		if (yes_no_dialog(text, get_dialog_bottom(point), false))
 			destroy();
 		return;
@@ -167,6 +167,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	play_music(music);
 }
 
+// The altar is gone afterwards even if no hero could learn anything.
 VA(0x0042df30, 0x1ee)
 void t_adv_altar::select_skill_for_computer(t_army& army)
 {
@@ -225,7 +226,7 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 	destroy();
 }
 
-// Folded with t_adv_magic_gem::read.
+// Evidence: folded with t_adv_magic_gem::read.
 bool t_adv_altar::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	m_skill = static_cast<t_skill_type>(get<int>(stream));

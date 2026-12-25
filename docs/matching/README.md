@@ -705,6 +705,9 @@ same, but the initializers of static members of templates tell the two apart. Me
 - At the end of a unit the compiler works in rounds. It compiles the functions of templates that the code before
   needed, and each round ends with one initializer that constructs all statics these functions named. What they
   need themselves waits for the next round.
+- It is enough that a function names the member, by a call, an address or a virtual table. Nobody has to call that function:
+  an inline function of a header that no unit uses and a function that LINK drops count, too (measured with small additions to
+  three units). So such a place proves that a function was there, and neither its name nor its file.
 - A body inside its class is compiled before the first round, with everything it needs. Its statics get an initializer
   of their own in front of all others.
 - `<string>` names `ctype<wchar_t>::id` in the first round. So `ctype` comes first in an initializer only if no template
@@ -728,13 +731,35 @@ by value in a definition or an inline function that uses it does. So when `homm4
 of a template, first ask where its members are defined.
 
 **A member that comes too late tells of a function that we do not have.** What functions outside of templates ask for comes in the
-first round, what only other members ask for in the second. When a member stands in the first round of the original and in our
-second, some function there called it, and none of ours does. The functions of the executable show it if it is one of them. If not,
-LINK dropped it, and only this place is left of it. `adventure_map` has `_Init` of the set of caravans in the first round. No
-function of the unit in the executable calls it, apart from a constructor of the set, which asks a round later. By trial the lost
-function copied a `t_caravan_set`: with a copy `_Init` comes to its place, while an empty set of its own, an assignment or a
-function without a set leave it. The debug build of 2002 has no such function, so its name and the rest of it are not
-known, and it is not in the source.
+first round, what only a function template or a member of the second row asks for comes a round later. When a member stands in the
+first round of the original and in our second, something there asked for it that we lack. This need not be a function that LINK dropped.
+The compiler's first pass reads the body of every function, and decides the rounds by it. So an inline or static function that
+nobody calls is enough: it makes no code, but the members it names are compiled in the first round. A declaration alone is not.
+No executable and no map can show such a function, not even that of a debug build.
+
+Before you conclude this, look at two simpler reasons. LINK may have kept another copy of the same bytes (`config/retail/folds.tsv`;
+the virtual tables of both classes show it). Or a copy that LINK dropped here, because an earlier unit has it, expanded less than ours.
+
+Three members stand elsewhere for this reason. The functions are not in the source, because only one thing about each is known:
+
+| unit | member | what the function does |
+|---|---|---|
+| `adventure_map` | `_Init` of the set of caravans, 0x4e7d20 | copies a `t_caravan_set`. An assignment or an empty set is not enough |
+| `adv_blacksmith` | `bitset<188>::set`, 0x4381e0, behind `operator&=` | has `&=` between two sets of spells. `&` is not enough |
+| `combat_ai` | `t_combat_spell::get_caster`, 0x5dfde0 | needs the destructor of `t_abstract_combat_ai_spell_action` |
+
+Two more units show such a function, and it is in the source of neither. `combat_ai` has the destructor of
+`t_abstract_combat_ai_spell_action` too early for our text: an inline constructor of that class was there, with parameters that
+nothing tells. In `adv_blacksmith` some function wrote `&=` for two sets of spells.
+
+**`no user there` can also be our copy of a dropped function.** `homm4 order` names a function in front that needs the body here. If
+LINK dropped that function, no address shows whether the original had a call there or a copy, but the place of the body does.
+`homm4 vc6 cb --calls UNIT FUNCTION` lists the decisions in it with what was left for each. In `adventure_ai` the only user of
+`t_adventure_tile::is_blocked` is `get_point_indices`, which is dropped. Our call had 47 left and cost 45, so it became a
+copy, and the function moved to its next user. In the original it is a call, so it costs 48 or more there.
+
+**A virtual function that only adjustors name** stands behind the first of its own adjustors, and that order is chance (below).
+`get_owner_number` and `get_position` in `abstract_town` are out of order for this reason alone.
 
 ## What the order of code and data says
 
@@ -820,7 +845,8 @@ known, and it is not in the source.
 - **`bitset::operator&=`** stands in the round of its first user if ordinary code calls it, and a round later if only `&` does.
   `set(n, b)` stands in the first of the two whether the source writes `set(n)`, `[n] = b` or `reset(n)`. So `set` in front of
   `&=`, where the original has it behind, means that some ordinary code of the unit wrote `&=`. `adv_blacksmith` is open here:
-  its one user of both has `&` by its code, and no other function shows a `&=`.
+  its one user of both has `&` by its code (`&=` at either place gives 89 to 95), and no other function shows a `&=`. The two names
+  differ in one letter: `??_4` is `operator&=`, and `??4` is `operator=`.
 - **`_Inc` of a `const_iterator`** of `std::set` or `std::map` a round too early means `++it` where the original has `it++`. An
   `iterator::operator++(int)` behind it, and none of ours, means that the loop has the other of the two iterators.
 - **`_Tree::_Init`** stands a round behind the constructor that it belongs to. Beside it, some ordinary code or an inline function of

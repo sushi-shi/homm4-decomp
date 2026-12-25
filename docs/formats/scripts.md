@@ -153,7 +153,7 @@ with the event, this army, the garrison or the other army; a hero of an army can
   (0x0081FBE0, 0x0081FC00, 0x0081FC20). The only use, `dow % 2 == 0`, is therefore never true.
 
 All of these are the same in the first release, in 2.2 and in Complete 3.0, by the instructions of the three programs. What
-players notice of them is in [Errors, cut features and hidden things](../research/dead-code.md).
+players notice of them is in [Errors that one can meet](../research/bugs.md#maps-and-campaigns).
 
 ## What can never run
 

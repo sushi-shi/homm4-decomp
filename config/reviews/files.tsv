@@ -192,7 +192,7 @@ include/game/animation_cache.h	3	0	-
 include/game/area_effect_point.h	8	0	-
 include/game/army_array.h	0	0	-
 include/game/army_dialog.h	0	0	-
-src/game/army_dialog.cpp	18	1	validate_graveyard_drag_drop differs from the debug build; an assert of ours could not hold
+src/game/army_dialog.cpp	18	2	validate_graveyard_drag_drop differs from the debug build; an assert of ours could not hold
 include/game/army_dialog_garrison.h	0	0	-
 src/game/army_dialog_garrison.cpp	3	0	-
 include/game/army_info_window.h	0	0	-
@@ -233,6 +233,8 @@ include/game/army.h	10	0	-
 src/game/army.cpp	103	0	-
 include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names; read twice
 src/game/army_dialog_base.cpp	54	0	read twice
+include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
+src/game/army_dialog_base.cpp	54	1	-
 include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess
 src/game/army_list_window.cpp	21	0	-
 include/game/artifact_props.h	57	0	-
@@ -330,7 +332,7 @@ include/game/cached_ptr.h	25	0	-
 include/game/campaign_file.h	1	0	-
 src/game/campaign_file.cpp	8	0	comments
 include/game/campaign_file_header.h	2	0	-
-src/game/campaign_file_header.cpp	49	0	five headings "Dead in retail" and one "never used" ended with a colon
+src/game/campaign_file_header.cpp	49	0	five headings "Dead in retail" and one "never used" ended with a colon; read twice
 include/game/campaign_file_ref.h	3	0	-
 src/game/campaign_file_ref.cpp	14	0	-
 include/game/campaign_position_choice.h	8	0	-
@@ -347,7 +349,7 @@ src/game/caravan_memory_cache.cpp	16	0	-
 include/game/caravan_set.h	1	0	-
 src/game/caravan_set.cpp	8	0	-
 include/game/carryover_data.h	5	0	the hero lists are heaps: said at the members
-src/game/carryover_data.cpp	37	1	new Retail bug: append and distribute_human_heroes break the heaps; k_town_none and k_hero_class_none for -1
+src/game/carryover_data.cpp	37	1	new Retail bug: append and distribute_human_heroes break the heaps; k_town_none and k_hero_class_none for -1; read twice
 include/game/carryover_hero.h	0	0	-
 src/game/carryover_hero.cpp	5	0	-
 include/game/castle_gate.h	1	0	-
@@ -719,7 +721,7 @@ include/game/game_application.h	2	0	-
 src/game/game_application.cpp	15	0	update_cursor: a global pointer of the debug build is not known, Complete has none
 include/game/game_time.h	2	0	-
 src/game/game_time.cpp	2	0	-
-src/game/game_window.cpp	81	0	t_window::open: an assert of the debug build and 4 bytes of locals are not explained
+src/game/game_window.cpp	81	0	t_window::open: an assert of the debug build and 4 bytes of locals are not explained; read twice
 include/game/gateway.h	1	0	-
 src/game/gateway.cpp	5	0	-
 include/game/gateway_base.h	3	0	-
@@ -750,9 +752,9 @@ include/game/hero_messages.h	0	0
 include/game/hero_portrait.h	0	0	k_map_needs_addition belongs beside k_map_needs_second_addition in installed_expansion.h; hero.cpp would have to include it
 src/game/hero_portrait.cpp	7	0	compare_names: our name; the registers prove an expanded function of the two names
 include/game/hero_scriptable_event.h	0	0	
-src/game/heroes4.cpp	9	0	initialize: see the ledger; the brackets at desktop_size are chosen
+src/game/heroes4.cpp	9	0	initialize: see the ledger; the brackets at desktop_size are chosen; read twice
 include/game/high_scores.h	3	0	
-src/game/high_scores.cpp	26	2	
+src/game/high_scores.cpp	26	2	read twice
 include/game/hire_hero_dialog.h	1	0	
 src/game/hire_hero_dialog.cpp	9	0	sex_selected: 2002 has one statement more, not known
 include/game/host_game.h	0	0	
@@ -791,12 +793,15 @@ include/game/luck_object.h	3	0
 src/game/luck_object.cpp	25	0	
 include/game/mage_guild_window.h	0	0	read twice
 src/game/mage_guild_window.cpp	22	0	create_labels: 2002 has one int more in the loop, not known; create_spell_icons: the text for the developers is a guess; read twice
+src/game/luck_object.cpp	25	0	read twice
+include/game/mage_guild_window.h	0	0	
+src/game/mage_guild_window.cpp	22	0	create_labels: 2002 has one int more in the loop, not known; create_spell_icons: the text for the developers is a guess
 include/game/magic_mirror.h	0	0	
 src/game/magic_mirror.cpp	6	1	
 include/game/magic_university.h	0	0	
 src/game/magic_university.cpp	17	1	activate_trigger and get_best_compatible_skill: the debug build has locals that nobody reads
 include/game/main_menu.h	0	0	
-src/game/main_menu.cpp	76	4	read_network_game, net_join and net_host are other functions in 2002
+src/game/main_menu.cpp	76	4	read_network_game, net_join and net_host are other functions in 2002; read twice
 include/game/main_window.h	0	0	
 include/game/mana_leech.h	0	0	
 src/game/mana_leech.cpp	7	0	
@@ -893,7 +898,7 @@ include/game/network_setup.h	1	0	four members without a name
 include/game/new_game_details.h	6	0	m_unknown_102: no name that is proven
 src/game/new_game_details.cpp	3	0	
 include/game/new_map_dialog.h	6	0	m_unknown_178 and m_unknown_194: no names for them
-src/game/new_map_dialog.cpp	55	0	set: exact only in MAX today; the constructor has 32 to 48 bytes of locals more in 2002
+src/game/new_map_dialog.cpp	55	0	set: exact only in MAX today; the constructor has 32 to 48 bytes of locals more in 2002; read twice
 
 # 7: new_map_options_dialog to scrollbar
 include/game/new_map_options_dialog.h	3	0	-
@@ -1144,7 +1149,7 @@ src/game/script_simple_action.cpp	18	0	-
 src/game/script_simple_expression.cpp	7	0	the weeks of a month and the days are plain numbers, as everywhere
 src/game/script_specific_hero_boolean_expression.cpp	10	0	-
 src/game/script_target_type.cpp	4	0	-
-src/game/script_targeting.cpp	10	0	execute_hero_script has 16 calls, 2002 had 19
+src/game/script_targeting.cpp	10	1	execute_hero_script lacks three calls of 2002; the Mac version lacks them too
 src/game/script_trigger_event.cpp	8	0	-
 src/game/script_variable_expression.cpp	2	0	-
 src/game/script_victory.cpp	4	0	-

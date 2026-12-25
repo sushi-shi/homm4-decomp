@@ -17,17 +17,17 @@ class t_battlefield;
 // What a number is for.
 //
 // Evidence: the names are guesses, from the calls. operator() multiplies by 44, so there are 44
-// purposes, and five of them have no caller left. With all of them in the enum leech_impact
+// purposes, and two of them have no caller left. With all of them in the enum leech_impact
 // 0x00777150 is exact: it follows the number of declarations in front of it.
 enum t_combat_random_purpose
 {
 	k_combat_random_damage              = 0,
-	k_combat_random_unknown_1           = 1, // nobody asks for it, nor for the others of this name
+	k_combat_random_magic_resistance    = 1,
 	k_combat_random_ai_melee            = 2, // 2 to 9: see t_abstract_combat_ai_action::set_weight
 	k_combat_random_ai_move             = 3,
 	k_combat_random_ai_ranged_area      = 4,
 	k_combat_random_ai_ranged           = 5,
-	k_combat_random_unknown_6           = 6,
+	k_combat_random_unknown_6           = 6, // nobody asks for it, nor for the next one
 	k_combat_random_unknown_7           = 7,
 	k_combat_random_ai_spell            = 8,
 	k_combat_random_ai_spell_target     = 9,
@@ -46,8 +46,8 @@ enum t_combat_random_purpose
 	k_combat_random_blinding            = 22,
 	k_combat_random_hypnotize           = 23,
 	k_combat_random_chain_lightning     = 24,
-	k_combat_random_unknown_25          = 25,
-	k_combat_random_unknown_26          = 26,
+	k_combat_random_berserk_melee       = 25, // which of the nearest creatures
+	k_combat_random_berserk_ranged      = 26,
 	k_combat_random_luck                = 27,
 	k_combat_random_morale              = 28,
 	k_combat_random_panic               = 29,

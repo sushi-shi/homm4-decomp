@@ -11,7 +11,8 @@ output.
 | `homm4-image` | `no_std`, no allocation, only `homm4-read` | Read, write and draw bitmaps, layers, animations, actors, map objects, tiles and fonts |
 | `homm4-resource` | `no_std`, no allocation, only `homm4-read` | Read and write the small kinds: tables, actors, battlefields, castles, obstacles, sounds, high scores |
 | `homm4-map` | `no_std`, no allocation, only `homm4-read` | Read and write campaigns and maps, and the two files of the campaign editor; write scripts as text and back |
-| `homm4-oracle` | `std` | Open files, unpack gzip, run every reader over a folder, print members, draw PNG files |
+| `homm4-save` | `no_std`, no allocation, only `homm4-read` and `homm4-map` | Read and write saved games of the versions 12 to 58, and name every value in them |
+| `homm4-oracle` | `std` | Open files, unpack gzip, run every reader over a folder, print members, compare saved games, draw PNG files |
 
 The format crates contain no `unsafe` code. Their readers borrow the bytes, stop at the last byte that the game reads, and
 return an error for everything that the game could not use. They were written from the code of the executable, not
@@ -50,12 +51,21 @@ target/release/homm4-oracle scripts MAPS/Name.h4c > name.txt                 # t
 target/release/homm4-oracle compile name.txt New.h4c MAPS/Name.h4c           # the campaign with the scripts of a text
 target/release/homm4-oracle scripts --check DATA MAPS                        # every script as text and back
 target/release/homm4-oracle rebuild DATA MAPS                                # everything taken apart, put together and compared
+target/release/homm4-oracle show Name.h4s | grep '^map.players'               # what a saved game says, one line for each value
+target/release/homm4-oracle compare One.h4s Other.h4s                        # what is different in two saved games
 target/release/homm4-oracle unpack DATA/text.h4r text                        # an archive as a new folder
 target/release/homm4-oracle pack text New.h4r                                # the archive of such a folder
 target/release/homm4-oracle repack DATA MAPS                                 # everything packed again and compared
 ```
 
 [Scripts](../docs/formats/scripts.md) describes the text.
+
+`compare` prints `path: first | second` for each value, also for those in the packed parts of a saved game. An object keeps
+its number, so it is found again wherever it stands. The game writes some values without setting them, and some times of
+the clock; two saved games of the same play differ in them. `compare` only counts those, and with `--all` it prints them, too.
+
+The exit code of every command is 0 if everything is well, 1 if a check found something, and 2 if the work could not be
+done.
 
 ## Evidence boundary
 

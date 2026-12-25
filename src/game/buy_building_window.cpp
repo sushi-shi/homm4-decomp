@@ -277,7 +277,7 @@ void set_button_state(t_button_info* buttons, t_town const* town, t_button_map c
 	}
 }
 
-// Not exact: for row_starts the game takes the frame's right edge off one instruction later than ours.
+// Evidence: the frame of 2002 shows which variables stand outside the loops, and that the bar has a layer and a window of its own.
 VA(0x005a67a0, 0x11a0)
 void t_buy_building_window::create_buttons(t_window* parent)
 {
@@ -313,6 +313,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	int                   row_steps[k_button_rows];
 	int                   row_starts[k_button_rows];
 	t_bitmap_layer const* rows[k_button_rows];
+	int                   spacing;
 
 	for (i = 0; i < k_button_rows; i++)
 	{
@@ -326,39 +327,42 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	}
 	for (i = 0; i < k_button_rows; i++)
 	{
-		int spacing = rows[i]->get_width() - k_button_columns * frame->get_width();
-
+		spacing = rows[i]->get_width() - k_button_columns * frame->get_width();
 		row_steps[i] = spacing / (k_button_columns - 1) + frame->get_width();
 		row_starts[i] =
 			(rows[i]->get_width() - frame->get_width() - row_steps[i] * (row_counts[i] - 1)) / 2;
 	}
 
-	t_screen_point position;
-	t_screen_rect  rect;
-	t_screen_rect  text_rect = m_bitmaps->find("building_text")->get_rect();
+	t_screen_point  position;
+	t_screen_rect   rect;
+	t_town_building building;
+	int             row;
+	t_window*       image;
+	t_window*       window;
+	t_screen_rect   text_rect = m_bitmaps->find("building_text")->get_rect();
 
 	for (i = 0; i < k_button_count; i++)
 	{
 		if (buttons[i].state == k_state_none)
 			continue;
 
-		t_town_building          building = buttons[i].building;
+		building = buttons[i].building;
+
 		t_building_traits const& traits = get_traits(town_type, building);
 		t_button*                button;
-		t_window*                image;
-		t_window*                window;
 		t_text_window*           text_window;
 
-		int row = i / k_button_columns;
-
+		row = i / k_button_columns;
 		position = rows[row]->get_rect().top_left();
 		position.x += row_steps[row] * (i % k_button_columns) + row_starts[row];
 		button = new t_button(position, parent);
 		rect = frame->get_rect() - frame->get_rect().top_left();
 		image = new t_window(rect, k_invisible, button);
 		window = new t_bitmap_layer_window(frame, -frame->get_rect().top_left(), image, true);
-		layer = m_building_icons->find(traits.layer_name);
-		window = new t_bitmap_layer_window(layer, icon_point, image, true);
+
+		t_bitmap_layer const* icon = m_building_icons->find(traits.layer_name);
+
+		window = new t_bitmap_layer_window(icon, icon_point, image, true);
 		switch (buttons[i].state)
 		{
 			case k_state_disabled:
@@ -367,9 +371,11 @@ void t_buy_building_window::create_buttons(t_window* parent)
 				window = new t_bitmap_layer_window(cannot_build, -frame_point, image, true);
 				break;
 		}
-		layer = bars[buttons[i].state - 1];
-		window = new t_bitmap_layer_window(layer, -frame_point, image, true);
-		text_window = new t_text_window(get_font(text_rect.height() / 2), text_rect - layer->get_rect().top_left(), window,
+
+		t_bitmap_layer const* bar = bars[buttons[i].state - 1];
+		t_window*             bar_window = new t_bitmap_layer_window(bar, -frame_point, image, true);
+
+		text_window = new t_text_window(get_font(text_rect.height() / 2), text_rect - bar->get_rect().top_left(), bar_window,
 		                                traits.name, t_pixel_24(0, 0, 0), false, false);
 		text_window->set_center_horizontal(true);
 		text_window->set_center_vertical(true);

@@ -232,7 +232,7 @@ void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 	if (button != 0 && color == m_color)
 		return;
 
-	t_help_block const& help = get_help_block("puzzle_map");
+	t_help_block const& help = get_help_block("puzzle_map"); // Dead in retail (never read)
 
 	if (m_treasure_map != 0)
 		m_treasure_map->close(true);

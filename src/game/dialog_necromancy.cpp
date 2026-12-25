@@ -114,6 +114,7 @@ void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string 
 	create_framed_skill(skill, rect.top_left() + origin, m_skill_frames, this);
 
 	t_bitmap_layer const* layer = m_bitmaps->find(name + "_skill_background");
+	// the parent keeps each of them
 	t_window*             window = new t_bitmap_layer_window(layer, origin, this, true);
 	t_text_window*        text_window;
 
@@ -145,6 +146,7 @@ void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string 
 
 	creature_rect = m_bitmaps->find(name + "_creature")->get_rect() + origin;
 
+	// the parent keeps each of them
 	t_window*   window = new t_creature_icon_window(creature_rect, this, creatures, false);
 	std::string item_text;
 	std::string creature_text;

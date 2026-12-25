@@ -236,7 +236,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_wall_action(t_combat
 	t_map_point_2d          best_point;
 	bool                    found = false;
 	int                     best_cost;
-	int                     movement = creature.get_combat_movement();
+	int                     movement = creature.get_combat_movement(); // Dead in retail (never read)
 	int                     end_row = battlefield.get_castle_row() - battlefield.get_wall_thickness() - creature.get_footprint_size();
 
 	for (point.row = creature.get_cell_position().row + 1; point.row < end_row; point.row++)

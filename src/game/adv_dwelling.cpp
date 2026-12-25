@@ -263,8 +263,8 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	}
 	if (version < 4)
 	{
-		int creature_type = get<short>(stream);
-		int creature_count = get<int>(stream);
+		int creature_type = get<short>(stream); // only to get past it in the file
+		int creature_count = get<int>(stream); // only to get past it in the file
 
 		if (get_owner_number() < 0)
 			set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
@@ -333,6 +333,9 @@ namespace
 	t_external_string const k_text_no_room("no_room.dwelling");
 }
 
+// Retail bug: the music that is stopped here comes back only after an ally is refused or the guards are attacked. If the player
+// recruits, or does not want to fight, it is silent until an army or a town is selected. In front of a guarded dwelling the
+// sound of recruiting is played twice.
 VA(0x0043cf10, 0x987)
 void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)
@@ -340,7 +343,7 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 	t_player*                player = army->get_owner();
 	std::string              text;
 	t_creature_type          type = get_creature_type();
-	t_creature_traits const& traits = get_traits(type);
+	t_creature_traits const& traits = get_traits(type); // Dead in retail (never read)
 	int                      player_number = army->get_owner_number();
 
 	if (player_number >= 0)

@@ -38,7 +38,7 @@ t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* fram
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)
 {
 	t_bitmap_layer const* layer;
-	t_window*             window;
+	t_window*             window; // the parent keeps each of them
 	t_button*             button;
 	t_text_window*        text_window;
 

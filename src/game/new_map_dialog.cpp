@@ -210,7 +210,7 @@ public:
 		int result = string_insensitive_compare(left->get_name(), right->get_name());
 
 		return result < 0
-		       || result == 0 && string_insensitive_compare(left->get_file_name(), right->get_file_name()) < 0;
+		       || (result == 0 && string_insensitive_compare(left->get_file_name(), right->get_file_name()) < 0);
 	}
 };
 
@@ -225,7 +225,7 @@ public:
 		int left_value = get_map_header(*left).human_team_count;
 		int right_value = get_map_header(*right).human_team_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -240,7 +240,7 @@ public:
 		int left_value = get_map_header(*left).difficulty;
 		int right_value = get_map_header(*right).difficulty;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -255,7 +255,7 @@ public:
 		int left_value = get_map_header(*left).human_player_count;
 		int right_value = get_map_header(*right).human_player_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -270,7 +270,7 @@ public:
 		int left_value = get_map_header(*left).player_count;
 		int right_value = get_map_header(*right).player_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -285,7 +285,7 @@ public:
 		int left_value = get_map_header(*left).size;
 		int right_value = get_map_header(*right).size;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -311,7 +311,7 @@ public:
 		bool left_value = left_header.is_multiplayer;
 		bool right_value = right_header.is_multiplayer;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -813,6 +813,7 @@ void t_new_map_dialog::create_controls()
 	set_help(m_allies_button.get(), help_block, "allied");
 	m_map_type_button = create_toggle_button("map_type", button_origin, k_sort_map_type, m_grid.get());
 	set_help(m_map_type_button.get(), help_block, "map_type");
+	// the parent keeps it
 	t_window* window = new t_bitmap_layer_window(m_bitmaps->find("description_box"), origin, m_background.get(), true);
 	rect = m_bitmaps->find("description")->get_rect() + origin;
 	m_description_window = new t_text_window(get_font(16), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false,

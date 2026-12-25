@@ -103,10 +103,11 @@ def mirror() -> Path:
     return MIRROR
 
 
-def arguments() -> list[str]:
-    """What makes clang read a source as VC6 does with the flags of the game."""
+def arguments(warnings: tuple[str, ...] = ()) -> list[str]:
+    """What makes clang read a source as VC6 does with the flags of the game, silent but for these warnings."""
     return ["-x", "c++", "-std=c++98", "--target=i686-pc-windows-msvc", "-fms-extensions", "-fms-compatibility",
-            "-fms-compatibility-version=12.00", "-fno-delayed-template-parsing", "-ferror-limit=0", "-w", "-DNDEBUG", "-D_MT",
+            "-fms-compatibility-version=12.00", "-fno-delayed-template-parsing", "-ferror-limit=0", "-DNDEBUG", "-D_MT",
+            *(("-Wno-everything", *(f"-W{name}" for name in warnings)) if warnings else ("-w",)),
             # Members named `and` and `not`, `&get_position()`, and a base whose own name is private.
             "-fno-operator-names", "-Wno-address-of-temporary", "-Wno-non-pod-varargs", "-fno-access-control",
             *(part for path in includes() for part in ("-I", str(path))), "-isystem", str(mirror())]
@@ -117,8 +118,8 @@ def arguments() -> list[str]:
 LENT = re.compile(r"(\bt_cached_ptr<[\w ]+>)&(?= \w+[,)])")
 
 
-def parse(source: Path, texts: dict[Path, str]) -> cindex.TranslationUnit:
+def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = ()) -> cindex.TranslationUnit:
     """The tree of a source. `texts` are the files of the game that it can reach, or one that is not on the disk."""
     changed = {path: LENT.sub(r"\1 ", text) for path, text in texts.items() if path == source or LENT.search(text)}
-    return cindex.Index.create().parse(str(source), arguments(),
+    return cindex.Index.create().parse(str(source), arguments(warnings),
                                        [(str(path), text.encode("latin-1")) for path, text in changed.items()])

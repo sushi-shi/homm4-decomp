@@ -475,7 +475,7 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 
 	t_cached_ptr<t_bitmap_group> bitmaps;
 	t_bitmap_layer const*        layer;
-	t_window*                    window;
+	t_window*                    window; // the parent keeps each of them
 	t_screen_point               position;
 	// Dead in retail (never used): the debug build makes one more object of this size here and stores a byte.
 	t_screen_point               offset;
@@ -716,7 +716,7 @@ void t_adventure_frame::initialize()
 	m_selected_town = 0;
 
 	t_player&       player = m_map->get_local_player();
-	t_player const& current_player = m_map->get_current_player();
+	t_player const& current_player = m_map->get_current_player(); // Dead in retail (never read)
 
 	m_materials.set_player(&player);
 	m_gold.set_player(&player);
@@ -4019,7 +4019,7 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 		{
 			t_adventure_path path;
 			t_adventure_map*        map = get_map();
-			t_adventure_tile const& tile = (*map)[point];
+			t_adventure_tile const& tile = (*map)[point]; // Dead in retail (never read)
 
 			if (map->is_ramp_open(position, direction))
 				point.on_bridge = !point.on_bridge;
@@ -4490,6 +4490,7 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 		for (int i = 0; i < count; i++)
 			m_is_out_of_game[i] = true;
 	}
+	// The message is kept as well, like those that follow.
 	case k_message_disconnected:
 	case k_message_begin_turn:
 	case k_message_player_retired:

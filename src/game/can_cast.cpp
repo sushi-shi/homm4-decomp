@@ -307,7 +307,7 @@ VA(0x005b6240, 0x162)
 static bool check_protection(t_spell spell, t_abstract_combat_creature const* caster,
                              t_abstract_combat_creature const& target, std::string* help)
 {
-	t_town_type alignment = get_spell_alignment(spell);
+	t_town_type alignment = get_spell_alignment(spell); // Dead in retail (never read)
 
 	if (target.has_ability(k_ability_spell_vulnerability))
 		return true;

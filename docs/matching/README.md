@@ -333,6 +333,12 @@ So the class can be put in order from many units at once. `t_owned_ptr` had its 
 were found by moving one declaration at a time and reading our debug object again. A virtual function that the class itself
 adds cannot move, its place in the vftable is fixed.
 
+Whether a body stands in the class or behind it shows from the neighbours of other classes: a body in the class stands among the
+classes, one behind it among the function templates (`std::find`, `bound_handler`). Two instances of one class tell it too. If
+`advance_line` for 32 bits comes in front of `byte_increment` for 24 bits, both bodies stand in the class. So the members of
+`t_abstract_bitmap` but four went into the class, and those of `t_map_segment_overlay` and `t_owned_array` out of it. The number of a
+line checks it: the asserts of `t_abstract_bitmap::init` then stand in front of line 128, as in 2002.
+
 ## What .bss says
 
 An object that reads the precompiled header with `/Yu` lists its uninitialized variables so:

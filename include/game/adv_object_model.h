@@ -40,9 +40,7 @@ public:
 		  m_right_edges_blocked(4, false), m_right_edge_triggers(2, false), m_size(1, 1), m_vertex_heights(4, 0)
 	{
 	}
-	virtual ~t_adv_object_model_base_base()
-	{
-	}
+	virtual ~t_adv_object_model_base_base();
 
 	virtual bool          are_any_cells_flat() const;
 	virtual bool          are_any_cells_impassable() const;
@@ -103,6 +101,10 @@ private:
 	t_map_point_2d              m_size;
 	std::vector<unsigned char>  m_vertex_heights;
 };
+
+inline t_adv_object_model_base_base::~t_adv_object_model_base_base()
+{
+}
 
 template <class t_image> class t_adv_object_model_base : public t_adv_object_model_base_base
 {

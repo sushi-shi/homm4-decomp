@@ -38,18 +38,24 @@ template <class t_object>
 class t_combat_spell_registration : private t_combat_spell_registration_base
 {
 public:
-	t_combat_spell_registration(t_spell spell)
-	{
-		register_spell(spell, &m_factory);
-	}
-	t_combat_spell_registration(t_spell const* spells, int count)
-	{
-		register_spells(spells, count, &m_factory);
-	}
+	t_combat_spell_registration(t_spell spell);
+	t_combat_spell_registration(t_spell const* spells, int count);
 
 private:
 	t_spell_factory<t_object> m_factory;
 };
+
+template <class t_object>
+t_combat_spell_registration<t_object>::t_combat_spell_registration(t_spell spell)
+{
+	register_spell(spell, &m_factory);
+}
+
+template <class t_object>
+t_combat_spell_registration<t_object>::t_combat_spell_registration(t_spell const* spells, int count)
+{
+	register_spells(spells, count, &m_factory);
+}
 
 t_combat_spell* create_combat_spell(t_battlefield& battlefield, t_spell spell);
 

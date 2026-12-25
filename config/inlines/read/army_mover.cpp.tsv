@@ -4,8 +4,8 @@ compute_overall_distance(const t_adventure_path &, int)	449e65142111	read beside
 t_army_mover::activate_trigger()	37cc110cd6cd	compiled without the counted pointer for m_window (a plain pointer in 2002): equal
 t_army_mover::cancel_move()	21dabd9b3f3e	compiled without the counted pointer for m_window (a plain pointer in 2002): equal
 t_army_mover::do_hidden_move()	fe1f0394eb71	equal to 2002
-t_army_mover::do_movement()	91541d9480c8	compiled without the counted pointer for m_window (a plain pointer in 2002): equal
-t_army_mover::end_move()	e744ddb42db3	compiled without the counted pointer for m_window (a plain pointer in 2002): equal; reset_pathfinder and clear_enemy_attack were there in 2002 already, and in July
+t_army_mover::do_movement()	59d1faeaf2cf	compiled without the counted pointer for m_window (a plain pointer in 2002): equal
+t_army_mover::end_move()	8cbb3f9bf638	compiled without the counted pointer for m_window (a plain pointer in 2002): equal; reset_pathfinder and clear_enemy_attack were there in 2002 already, and in July
 t_army_mover::enter_new_square()	22a2601bacf5	the form of 2002 stands in the source now: start and end are declared first, the difference has its own local, the sound is tested by ! and by itself, the position is a const reference; compiled with the sound of the steps written out (July 2002 has it so too, play_walking_sound came later), the position taken in front of it and given to update_active_sounds: 69 calls each; what is left is the frame alone: one local lies beyond 0x80 in 2002 (3 bytes each at the difference and its product). Two things of 2002 are not in the source: a second assert behind the first, of an int member against 0 (m_steps_left > 0 fits, others would too), and a third point without a value behind start and end, whose use is not known
 t_army_mover::expend_movement(int)	c9187372596b	read beside 2002, nothing lost
 t_army_mover::finish_path()	66896c9aa374	equal to 2002, with four asserts
@@ -15,11 +15,13 @@ t_army_mover::initialize(t_adventure_map_window *, t_army *, bool, const t_adven
 t_army_mover::is_done() const	b67f45241bf8	read beside 2002, nothing lost
 t_army_mover::is_multiple_turn_move() const	6a0a5ef12c1b	read beside 2002, nothing lost
 t_army_mover::mark_eluded_armies()	e8bc61b2c323	equal to 2002
+t_army_mover::mark_eluded_army(const t_army &)	3d93377e3b73	compiled without the owner, the difficulty and the question for the dead (experience / 4 there): equal
 t_army_mover::on_end()	c5a7948ed8a1	compiled without the counted pointer for m_window (a plain pointer in 2002): equal
 t_army_mover::on_idle()	23ff548b9e6f	read beside 2002, nothing lost
 t_army_mover::on_starting_new_square()	b4f911769096	read beside 2002, nothing lost
 t_army_mover::pause()	5703bc78f271	read beside 2002, nothing lost
 t_army_mover::play_walking_sound()	999f9926bf61	read beside 2002, nothing lost
+t_army_mover::prepare_move(int)	88b613635def	equal to 2002: the total of the postwalk is scaled by the frames left, as the Mac 2.2.2 computes it (nothing reads it on that path, so VC6 drops it), and one int of the function is set to 0 where it is declared (7 bytes; which one is a reading of ours, walk_count and walk_distance do not fit the game); EXACT with SP5 and RTM; before: +20 in the sums between the first set of prewalk_length and set_action, no call; July and US 2.2 have the code of Complete; not found
 t_army_mover::report_stealth()	77d4fc3bee02	read beside 2002, nothing lost
 t_army_mover::start_new_square()	ba58c7076693	read beside 2002, nothing lost
 t_army_mover::t_army_mover()	b4f911769096	compiled without the counted pointer for m_window (a plain pointer in 2002): equal
@@ -36,5 +38,3 @@ t_enemy_army_mover::mark_eluded_armies()	b4f911769096	not in 2002 with this sign
 t_enemy_army_mover::on_end()	ec4bdc2f2e8f	our get_turn was invented: 2002 has the two differences written out, equal now
 t_enemy_army_mover::t_enemy_army_mover(t_adventure_map_window *, t_army *)	b4f911769096	read beside 2002, nothing lost
 t_enemy_army_mover::~t_enemy_army_mover()	b4f911769096	read beside 2002, nothing lost
-t_army_mover::prepare_move(int)	88b613635def	equal to 2002: the total of the postwalk is scaled by the frames left, as the Mac 2.2.2 computes it (nothing reads it on that path, so VC6 drops it), and one int of the function is set to 0 where it is declared (7 bytes; which one is a reading of ours, walk_count and walk_distance do not fit the game); EXACT with SP5 and RTM; before: +20 in the sums between the first set of prewalk_length and set_action, no call; July and US 2.2 have the code of Complete; not found
-t_army_mover::mark_eluded_army(const t_army &)	3d93377e3b73	compiled without the owner, the difficulty and the question for the dead (experience / 4 there): equal

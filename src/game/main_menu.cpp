@@ -484,10 +484,13 @@ void file_open_failure(t_campaign_file_ref const& file)
 VA(0x0076c800, 0x144)
 void verify_external_strings()
 {
+#ifdef _DEBUG
+	int missing_count = t_external_string::load_all();
+#else
 	int missing_count = 0;
+#endif
 
-	// Dead in retail (debug build only): t_external_string::load_all() counts the texts that no
-	// table has. The words of the second message are ours.
+	// The words of the second message are ours.
 	if (missing_count == 0)
 		ok_dialog("All external strings loaded.");
 	else

@@ -11,7 +11,7 @@ those of the day; the command beside a number gives the present one.
 | --- | --- | --- |
 | Every name of ours says what speaks for it | 10,848 of 22,056 names are ours, 956 of them functions. They are listed, without a proof for each | `homm4 name-review` |
 | A proven name is used everywhere | 22 in 8 files | `homm4 debt --sites "proven name"` |
-| No scores in comments | 20 in 13 files, all in a paragraph of evidence | `homm4 debt --sites "score in a comment"` |
+| No scores in comments | 2, in one paragraph of evidence in `adventure_frame.cpp` | `homm4 debt --sites "score in a comment"` |
 | Pairs of enums with equal words have a decision | 20 pairs, such as `t_town_gate_status` and `t_escape_status` | |
 | A function that is only ever expanded says so, or a table does | 140 of 2,354 are in neither | |
 | `SIZE(type, bytes)` for a class whose size the executable proves | none of 1,765 classes yet, in work; Heroes III has 341 | |

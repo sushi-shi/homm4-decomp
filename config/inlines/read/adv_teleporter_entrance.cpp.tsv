@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adv_teleporter_entrance::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	908e0c0c9713	names5	calls as in 2002; ok_dialog has a parameter more in Complete, init_dialog one less (the frame)
+t_adv_teleporter_entrance::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	0c3f877c051e	names5	equal to 2002
+t_adv_teleporter_entrance::t_adv_teleporter_entrance(const std::string &)	b4f911769096	names5	equal to 2002

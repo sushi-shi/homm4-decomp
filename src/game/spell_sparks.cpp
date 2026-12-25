@@ -192,7 +192,7 @@ void t_spell_sparks::cast(t_counted_ptr<t_combat_creature> caster, t_direction d
 	handler = new t_sparks_damage(caster, targets, power, message);
 	for (int i = -1; i <= 1; i++)
 	{
-		t_direction             spark_direction = static_cast<t_direction>((direction + i) & 7);
+		t_direction             spark_direction = static_cast<t_direction>((direction + i + 8) & 7);
 		t_unsaved_combat_actor* actor = new t_unsaved_combat_actor(&m_battlefield, k_sparks_models.get(scale),
 		                                                           k_combat_actor_action_melee, spark_direction);
 
@@ -213,19 +213,20 @@ void t_spell_sparks::cast(t_counted_ptr<t_combat_creature> caster, t_direction d
 VA(0x008670a0, 0x1c5)
 void t_spell_sparks::execute(t_combat_creature& target)
 {
-	t_counted_ptr<t_combat_spell>    hold = this; // the battlefield forgets the spell now
-	t_direction                      direction = target.get_current_direction();
-	t_combat_creature_list           targets = get_sparks_targets(m_caster, direction);
-	t_combat_creature_list::iterator iterator;
-	t_combat_creature_list::iterator end;
-	int                              power;
+	t_counted_ptr<t_combat_spell> hold = this; // the battlefield forgets the spell now
+	t_direction                   direction = target.get_current_direction();
+	t_combat_creature_list        targets = get_sparks_targets(m_caster, direction);
 
 	pay_cost();
 	m_battlefield.set_spell(0);
-	power = target.get_spell_power(m_spell, -1);
+
+	int power = target.get_spell_power(m_spell, -1);
+
 	cast(m_caster, direction, power, targets, false);
-	iterator = targets.begin();
-	end = targets.end();
+
+	t_combat_creature_list::iterator iterator = targets.begin();
+	t_combat_creature_list::iterator end = targets.end();
+
 	for (; iterator != end; iterator++)
 	{
 		if ((*iterator)->has_magic_mirror())
@@ -302,11 +303,13 @@ void t_spell_sparks::move_to_attack(t_map_point_2d const& position)
 		}
 		handler = bound_handler(*this, &t_spell_sparks::begin_attack);
 		m_battlefield.begin_move(position, handler);
-		m_battlefield.preload(*m_caster, k_combat_actor_action_cast_spell,
-		                      get_direction(*m_caster, position, *m_target));
+
+		t_direction direction = get_direction(*m_caster, position, *m_target);
+
+		m_battlefield.preload(*m_caster, k_combat_actor_action_cast_spell, direction);
 		return;
 	}
-	m_battlefield.begin_spell(m_target);
+	begin_attack(*m_target);
 }
 
 VA(0x00867900, 0x1ae)

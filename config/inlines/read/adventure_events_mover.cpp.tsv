@@ -1,0 +1,13 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adventure_event_mover::cancel_event()	183092008b80	names5	equal to 2002
+t_adventure_event_mover::execute_event(t_adventure_map *, const t_saved_game_header &)	b6b4f50837c8	names5	equal to 2002
+t_adventure_event_mover::pause()	c3584acb9f1b	names5	not in 2002 with this signature; read, no helper is written out
+t_adventure_event_mover::preprocess_path(const t_adventure_path &, t_level_map_point_2d)	0d04cc35b0e3	names5	the second loop counts size down and the first compares path[i] directly, as in 2002, put in (the constructor stays exact). 11 bytes in front of path[i] are open: one local more
+t_adventure_event_mover::read(std::streambuf &, int)	05c3ea3d5d42	names5	2002 converts the two old points (41 bytes each) into m_start and m_destination; the game's code reads them and drops them
+t_adventure_event_mover::resume()	5111b555cf4d	names5	not in 2002 with this signature; read, no helper is written out
+t_adventure_event_mover::t_adventure_event_mover()	b4f911769096	names5	equal to 2002
+t_adventure_event_mover::t_adventure_event_mover(t_army *, const t_adventure_path &, bool, t_adv_map_point)	a189be8e0fed	names5	2 bytes more in front of front() in 2002, not explained; calls equal
+t_adventure_event_mover::undo_event(t_adventure_map *, const t_saved_game_header &)	4afb4de29042	names5	equal to 2002
+t_adventure_event_mover::update()	25c212da72fd	names5	early return as in 2002, put in. 2002 does not set m_end_time here, and is_done gave an int that was compared with 1
+t_adventure_event_mover::write(std::streambuf &)	b0ab615b8cc2	names5	equal to 2002

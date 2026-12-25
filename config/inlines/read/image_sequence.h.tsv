@@ -1,0 +1,39 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_image_sequence::draw_base_frame_to(const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	b6a527f0b255	names5	equal to 2002
+t_image_sequence::draw_base_frame_to(t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	daa680588b25	names5	equal to 2002
+t_image_sequence::draw_base_shadow_to(const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	c56d57376958	names5	equal to 2002
+t_image_sequence::draw_base_shadow_to(t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	7b8c1b04e172	names5	equal to 2002
+t_image_sequence::draw_shadow_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	38513db3f1b3	names5	equal to 2002
+t_image_sequence::draw_shadow_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	883eecf214cc	names5	equal to 2002
+t_image_sequence::draw_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	7e087c677845	names5	equal to 2002
+t_image_sequence::draw_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	eab21aa68636	names5	equal to 2002
+t_image_sequence::t_image_sequence()	b4f911769096	names5	read beside 2002
+t_image_sequence::t_image_sequence(const t_image_sequence_base_base &, const t_bitmap_group &)	b4f911769096	names5	equal to 2002
+t_image_sequence_24::get_frames()	b72df65574e0	names5	equal to 2002
+t_image_sequence_24::get_frames() const	b72df65574e0	names5	equal to 2002
+t_image_sequence_base::delete_layer(unsigned long)	a9917a6e03b2	names5	equal to 2002
+t_image_sequence_base::get_frame_ptr(int) const	dcd977a89d37	names5	equal to 2002
+t_image_sequence_base::get_frame_shadow_ptr(int) const	7d37e83324ce	names5	equal to 2002
+t_image_sequence_base::get_layer_base(unsigned long)	c24518e26e2b	names5	equal to 2002
+t_image_sequence_base::get_layer_base(unsigned long) const	c24518e26e2b	names5	equal to 2002
+t_image_sequence_base::get_layer_count() const	09522fa379d3	names5	equal to 2002
+t_image_sequence_base::t_image_sequence_base<t_group>()	95cc60206644	names5	equal to 2002
+t_image_sequence_base::t_image_sequence_base<t_group>(const t_image_sequence_base_base &, const t_group &)	c100e82b6832	names5	equal to 2002
+t_image_sequence_base_base::empty_frame_index()	4ca2678e793e	names5	equal to 2002
+t_image_sequence_base_base::get_base_frame() const	93479e12a62e	names5	equal to 2002
+t_image_sequence_base_base::get_base_shadow() const	b10297c82876	names5	equal to 2002
+t_image_sequence_base_base::get_frame_count() const	8878f22d03c4	names5	equal to 2002
+t_image_sequence_base_base::get_frame_index(int) const	7527fc1595aa	names5	equal to 2002
+t_image_sequence_base_base::get_frame_info_vector() const	bb4d31116193	names5	equal to 2002
+t_image_sequence_base_base::get_offset() const	c82162c8a1ce	names5	equal to 2002
+t_image_sequence_base_base::get_rect() const	72ba3a6c4a34	names5	equal to 2002
+t_image_sequence_base_base::get_rect(int) const	73879a1ecbd7	names5	equal to 2002
+t_image_sequence_base_base::get_sequence_type() const	cecc0eaba448	names5	equal to 2002
+t_image_sequence_base_base::get_shadow_index(int) const	c2690bd32203	names5	equal to 2002
+t_image_sequence_base_base::get_shadow_rect() const	cd8600c3e309	names5	equal to 2002
+t_image_sequence_base_base::get_shadow_rect(int) const	70a8f68c5bef	names5	equal to 2002
+t_image_sequence_base_base::hit_test(int, const t_screen_point &) const	2fa0f8edc2f5	names5	equal to 2002
+t_image_sequence_base_base::set_offset(const t_screen_point &)	43ca92a0e726	names5	equal to 2002
+t_image_sequence_base_base::toggle_base_frame_draw(bool)	71d87cbd0c82	names5	equal to 2002
+t_image_sequence_frame_info::t_image_sequence_frame_info()	a0f1ffd69800	names5	equal to 2002

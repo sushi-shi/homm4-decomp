@@ -48,19 +48,19 @@ void t_hero_keyword_replacer::add_creatures(t_creature_array const& army, bool a
 
 	for (i = t_creature_array::k_size; i-- > 0;)
 	{
-		if (army[i].get_number() <= 0)
-			continue;
-
-		t_creature const* creature = army[i].get_creature();
-
-		if (creature != 0)
-			add_creature(creature->get_number(), creature->get_creature_type(), approximate);
-		else
+		if (army[i].get_number() > 0)
 		{
-			t_hero const* hero = army[i].get_hero();
+			t_creature const* creature = army[i].get_creature();
 
-			assert(hero != 0);
-			add_hero_to_creature_list(hero->get_name(false, -1));
+			if (creature != 0)
+				add_creature(creature->get_number(), creature->get_creature_type(), approximate);
+			else
+			{
+				t_hero const* hero = army[i].get_hero();
+
+				assert(hero != 0);
+				add_hero_to_creature_list(hero->get_name(false, -1));
+			}
 		}
 	}
 }
@@ -84,7 +84,7 @@ void t_hero_keyword_replacer::add_spell(t_abstract_creature const* caster, t_spe
 
 	power_text = format_string("%i", power);
 	add_keyword("%power", power_text);
-	if (spell_is(spell, k_spell_property_summoning, false) && creature != k_creature_none)
+	if (is_summoning(spell) && creature != k_creature_none)
 	{
 		std::string name = get_creature_name(creature, power, false, false);
 

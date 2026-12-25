@@ -536,6 +536,9 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
+// Something is missing here that leaves no code in the release: the 2002 debug build has four more calls between the
+// first flush and start_turn, and one more between the last flush and close. With code of that size (62 to 78 tuples)
+// in both places the compiler makes the same decisions as the original. What the calls are is not known.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {

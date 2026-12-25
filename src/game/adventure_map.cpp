@@ -2748,7 +2748,6 @@ static void clear_danger(t_adventure_map& map)
 }
 
 // Marks the cells from which the army can attack in its next turn.
-// Evidence: in 2002 one pointer to a tile serves both places; Complete leaves the caller more room.
 static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_path_finder& finder)
 {
 	int                        movement = army.get_max_movement();
@@ -2762,17 +2761,19 @@ static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_pat
 
 	point = army.get_position();
 
-	map.get_adv_tile(point).set_dangerous(point.on_bridge, true);
+	t_adventure_tile* tile = &map.get_adv_tile(point);
+
+	tile->set_dangerous(point.on_bridge, true);
 	for (; i != end; ++i)
 	{
 		point = *i;
 
-		t_adventure_tile& tile = map.get_adv_tile(point);
-
-		tile.set_dangerous(point.on_bridge, true);
+		tile = &map.get_adv_tile(point);
+		tile->set_dangerous(point.on_bridge, true);
 	}
 }
 
+// Evidence: 2002 has i++ in the loop. Complete copies more of the destructor of the path finder than i++ leaves room for.
 VA(0x004d7e90, 0x3b7)
 void t_adventure_map::mark_danger()
 {
@@ -2798,7 +2799,7 @@ void t_adventure_map::mark_danger()
 	t_adventure_path_finder                     finder(*this);
 
 	finder.set_path_type(k_path_search_shown_danger);
-	for (i = m_armies.begin(); i != end; i++)
+	for (i = m_armies.begin(); i != end; ++i)
 	{
 		t_army& army = **i;
 

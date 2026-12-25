@@ -1,9 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_adventure_map::can_place_new_boat(const t_adv_map_point &, bool) const	d612ba097e52	h4-codecs	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset
-t_adventure_map::get_next_player() const	0455b18ce3ac	h4-codecs	exact with SP5 and with RTM; get_winning_team was lost, 2002 has it
-t_adventure_map::get_next_player(int) const	fdb2f9daee28	h4-codecs	exact with SP5 and with RTM; get_winning_team was lost, 2002 has it
-t_adventure_map::get_trigger_object(const t_adv_map_point &, const t_creature_array *) const	28956d2fbc16	h4-codecs	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset
+t_adventure_map::can_place_new_boat(const t_adv_map_point &, bool) const	d612ba097e52	h4-codecs	exact; the static pointer to the offsets is this edition's, 2002 calls get_direction_offset
+t_adventure_map::get_next_player() const	0455b18ce3ac	h4-codecs	2002 has the loop itself here; that it stands one level deeper in Complete is inferred from process_day_end
+t_adventure_map::get_next_player(int) const	fdb2f9daee28	h4-codecs	the loop of 2002; the parameter is a guess, from the call of size() that process_day_end keeps
 t_adventure_map::get_trigger_object(const t_adv_map_point &, t_direction, const t_creature_array *) const	7d3dfc914bb0	h4-codecs	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset
 t_adventure_map::is_blocked(const t_adv_map_point &, t_direction) const	884cc86b9bae	h4-codecs	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset
 t_adventure_map::is_ramp_open(const t_adv_map_point &, t_direction) const	53e7496d04c2	h4-codecs	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset

@@ -1,4 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_adventure_map::decrement_victory_timer()	61a4381bd104	h4-codecs	exact with SP5 and with RTM; get_winning_team was lost, 2002 has it
-t_adventure_map::is_blocked(const t_adv_map_point &) const	b19182e2e945	h4-codecs	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset
+t_adventure_map::decrement_victory_timer()	61a4381bd104	h4-codecs	only counts down, as in 2002; the caller asks get_winning_team

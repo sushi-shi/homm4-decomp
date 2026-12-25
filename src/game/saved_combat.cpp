@@ -332,9 +332,19 @@ bool t_combat_context::allows_auto_arrange(bool is_defender) const
 VA(0x0080ea00, 0xb5)
 bool t_combat_context::write(std::streambuf& stream) const
 {
+	int id;
+
 	put<unsigned short>(stream, 1);
-	write_adventure_global_id(stream, m_garrison == 0 ? 0 : m_garrison->get_global_id());
-	write_adventure_global_id(stream, m_town == 0 ? 0 : m_town->get_global_id());
+	if (m_garrison == 0)
+		id = 0;
+	else
+		id = m_garrison->get_global_id();
+	write_adventure_global_id(stream, id);
+	if (m_town == 0)
+		id = 0;
+	else
+		id = m_town->get_global_id();
+	write_adventure_global_id(stream, id);
 	put<unsigned char>(stream, m_was_cursor_visible);
 	::write(stream, &m_location, sizeof(m_location));
 	return true;

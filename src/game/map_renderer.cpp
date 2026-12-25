@@ -4120,16 +4120,15 @@ t_screen_point t_map_renderer::clamp_to_map(t_screen_point const& point) const
 		map_pos.x = map_view_size.x - 1;
 
 	t_internal_map_data const& internal_map_data = impl.get_internal_map_data();
-	int                        top = -internal_map_data.get_top_margin_height(impl.m_view_level, map_pos.x);
+	int                        limit = -internal_map_data.get_top_margin_height(impl.m_view_level, map_pos.x);
 
-	if (map_pos.y < top)
-		map_pos.y = top;
+	if (map_pos.y < limit)
+		map_pos.y = limit;
 	else
 	{
-		int bottom = map_view_size.y - internal_map_data.get_bottom_margin_height(impl.m_view_level, map_pos.x);
-
-		if (map_pos.y >= bottom)
-			map_pos.y = bottom - 1;
+		limit = map_view_size.y - internal_map_data.get_bottom_margin_height(impl.m_view_level, map_pos.x);
+		if (map_pos.y >= limit)
+			map_pos.y = limit - 1;
 	}
 	return map_pos - impl.m_view_pos;
 }

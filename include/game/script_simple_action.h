@@ -50,7 +50,7 @@ protected:
 }; // SIZE(t_script_remove, 0x8)
 
 template <>
-class t_script_action<k_script_remove_event> : public t_script_action_base<k_script_remove_event, t_script_remove>
+class t_script_action<k_script_remove_script> : public t_script_action_base<k_script_remove_script, t_script_remove>
 {
 };
 

@@ -1,6 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 get_extension(std::string)	c555730d8f29	equal to 2002
+get_folder_name(std::string)	1e319062a240	equal to 2002 in size and calls
 get_prefix(std::string)	55aacfd27ce9	equal to 2002
 strip_extension(std::string)	7c881e05fe69	equal to 2002
 strip_folder(std::string)	8f54ae43eb14	equal to 2002

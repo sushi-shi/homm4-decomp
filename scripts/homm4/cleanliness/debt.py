@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -171,8 +172,17 @@ def written(sites: dict[str, list]) -> None:
     sites["compiler expansion"] = [site for site in sites["compiler expansion"] if not original(site[0], site[3])]
 
 
+def words(values: str) -> set[str]:
+    """What the names of an enum say without the part that all of them begin with: k_army_event_win_combat -> win_combat."""
+    names = [name.split("_") for name, _ in json.loads(values)]
+    first = len(os.path.commonprefix(names)) if len(names) > 1 else 0
+    return {"_".join(name[first:]) for name in names} - {"", "none", "count"}
+
+
 def twice(records: dict[str, list], sites: dict[str, list]) -> None:
     ours = known()
+    types = {name for table in ("shapes.tsv", "variables.tsv") for row in tsv.read(tables.SYMBOLS / table)
+             for name in re.findall(r"W4(\w+)@", row["name"])}
 
     def original(row: tuple) -> bool:
         """The game or the debug build has this copy, so the original wrote it twice as well."""
@@ -195,6 +205,11 @@ def twice(records: dict[str, list], sites: dict[str, list]) -> None:
         for other in enums[at + 1:]:
             if len({name for name, _ in json.loads(one[1])} & {name for name, _ in json.loads(other[1])}) > 1:
                 add("same enum twice", "", [one, other])
+                continue
+            # Two names in the debug build are two types, whatever their values are called.
+            a, b = words(one[1]), words(other[1])
+            if len(a & b) >= max(3, 0.7 * min(len(a), len(b))) and not {row[0].split("::")[-1] for row in (one, other)} <= types:
+                add("same enum twice", "same words", [one, other])
     for group in several(records["constant"], lambda row: (row[0].split("::")[-1], row[1]) if "version" not in row[0] else None):
         if all(claimed(*row[2:]) for row in group):
             continue

@@ -727,3 +727,6 @@ bare number:in code	src/game/adv_move_booster.cpp	days = 28;	A month has four we
 bare number:in code	src/game/adventure_map.cpp	*day <= 28)	A month has four weeks of seven days.
 bare number:in code	src/game/adventure_map.cpp	day = (day - material + 6) % k_days_in_week;	Keeps the number above 0: no material has a greater number.
 bare number:in code	src/game/ai_value.cpp	*add_to_backpack(*, 32000);	Behind everything that a backpack can hold.
+same enum twice:same words	include/game/combat_escape_data.h	t_escape_status *	The game has other numbers for the two: a town that is blocked is 3 for the gate and 4 for a retreat.
+same enum twice:same words	src/game/score_computer.cpp	t_artifact_points_column *	The columns of a table that has none for items and fragments, so the numbers are others.
+same enum twice:same words	src/game/tile_color_table.cpp	t_color_channel *	The three parts of a color; the pictures of a color on the map of the world only have the same words.

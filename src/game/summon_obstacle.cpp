@@ -42,6 +42,10 @@ t_summon_obstacle::t_summon_obstacle(t_battlefield& battlefield, t_spell spell) 
 DATA(0x00aceeb8)
 static t_external_string const k_text_too_close("too_close.spells");
 
+// Retail bug: `cell` is the middle of the rock, but can_place takes it for the corner at the back.
+// So this looks one cell too far in both directions: the rock may grow into a friendly creature or
+// an obstacle behind the middle, and is refused where something stands two cells in front of it.
+// No player sees it, the table of the spells calls Rock Growth "Deleted".
 VA(0x0087a590, 0x1dd)
 bool t_summon_obstacle::can_cast_here(t_map_point_2d const& cell, std::string* reason) const
 {
@@ -262,6 +266,11 @@ t_combat_spell::t_action_list t_summon_smoke::generate_combat_ai_action_list(t_c
 	return t_action_list();
 }
 
+// Retail bug: `cell` is the middle of the cloud, but off_map takes it for the corner at the back,
+// and impact asks for more: the picture of the cloud that spreads covers 7 cells and not 4. So on
+// a strip along the left, the right and the lower edge of the battlefield (189 of the 4,243 cells
+// that are allowed) the cursor allows the spell, the potion flies and the spell points are gone,
+// but no smoke comes. On 69 other cells it is refused although it had room.
 VA(0x0087b120, 0x1f)
 bool t_summon_smoke::can_cast_here(t_map_point_2d const& cell, std::string* reason) const
 {
@@ -274,6 +283,10 @@ int t_summon_smoke::get_footprint_size() const
 	return m_model->get_footprint_size().row;
 }
 
+// Retail bug: if the cloud has no room, nobody calls update_state. If the throw has lasted longer
+// than the rest of the caster's movement, nothing goes on after it and the combat stands still.
+// The potion flies 4 cells in a twentieth of a second, a hero of Chaos has 0.44 seconds left: from
+// about 36 cells on.
 VA(0x0087b150, 0x4cf)
 void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position)
 {

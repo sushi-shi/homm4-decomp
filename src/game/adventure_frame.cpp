@@ -1322,7 +1322,7 @@ void t_adventure_frame::create_buttons()
 		m_end_turn_button->set_click_handler(bound_handler(*this, &t_adventure_frame::end_turn_click));
 		m_end_turn_button->add_hotkey(t_key_event(k_hotkeys_end_turn.c_str()[0]));
 
-		t_screen_rect  hourglass_rect = m_hourglass->get_frame(0)->get_rect();
+		t_screen_rect  hourglass_rect = m_hourglass->front()->get_rect();
 		t_screen_point position = rect.top_left() - hourglass_rect.top_left() - origin;
 
 		m_hourglass_window = new t_animated_window(m_hourglass, position, 100, m_right_window);
@@ -5014,7 +5014,7 @@ void t_adventure_frame::net_send_full_update(unsigned long player_id, bool start
 
 	int size = m_map_image->size();
 
-	put<int>(*message, size);
+	*message << size;
 	write(*message, m_map_image->get_buffer(), size);
 
 	bool is_sent = get_network_manager()->send(player_id, message, false, starts_game);

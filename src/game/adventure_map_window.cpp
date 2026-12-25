@@ -816,6 +816,29 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	run_object_mover(new t_enemy_army_attack(this, enemy, army), false);
 }
 
+// Dead in retail (never called): the enemy that check_enemy_attack has found could step back before
+// it attacks, see there. False if the next cell in the direction is not free; otherwise the army
+// goes there.
+//
+// Evidence: size and all calls are those of the debug build. Version 1.1 has the whole function,
+// copied into check_enemy_attack (0x004e6a80).
+static bool attempt_retreat(t_army* army, t_direction direction, t_adventure_map_window* window)
+{
+	t_adventure_map& map = *army->get_map();
+	t_adv_map_point  position = army->get_position();
+
+	position += get_direction_offset(direction);
+	if (!map.is_valid(position))
+		return false;
+
+	t_adventure_tile& tile = map.get_adv_tile(position);
+
+	if (tile.blocks_army(*army, map, true, k_path_search_open))
+		return false;
+	window->move_enemy_army(army, position);
+	return true;
+}
+
 VA(0x004f8710, 0x28)
 void t_adventure_map_window::clear_enemy_attack()
 {

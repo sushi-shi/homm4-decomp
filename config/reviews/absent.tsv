@@ -75,7 +75,7 @@ adventure_map	?adventure_event_finished@t_adventure_map@@QAEXPAVt_adventure_even
 adventure_map	?event_playback_finish@t_adventure_map@@QAEXXZ	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
 adventure_map	?start_event_playback@t_adventure_map@@QAEXXZ	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
 adventure_map	?stop_event_playback@t_adventure_map@@QAEXXZ	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
-adventure_map_window	?attempt_retreat@@YA_NPAVt_army@@W4t_direction@@PAVt_adventure_map_window@@@Z	not determinable	adventure_map_window.cpp:765 says so	Complete's t_adventure_map_window asks the frame.
+adventure_map_window	?attempt_retreat@@YA_NPAVt_army@@W4t_direction@@PAVt_adventure_map_window@@@Z	reworked	adventure_map_window.cpp	check_enemy_attack asked it until version 2.2 and Complete does not. The source has it; as a static function that nobody calls it is in no object.
 adventure_path_finder	?validate_water_step@t_adventure_path_finder@@IBE_NABUt_path_step@@@Z	not determinable		It returns a constant, true or false.
 ai_value	?ai_get_best_spell@@YA?AW4t_spell@@PBVt_hero@@PBVt_creature_array@@AAH@Z	not determinable		Size and calls do not settle the body.
 ai_value	?ai_value_of_abstract_artifact@@YAMABVt_creature_array@@W4t_artifact_type@@@Z	not determinable		Size and calls do not settle the body.

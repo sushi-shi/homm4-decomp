@@ -5,8 +5,8 @@
 
 #include "format_string.h"
 
-// Evidence: the four sources that send such a message and debug_message.cpp all have the
-// initializers of <iostream> in the game, of all others only 38 have them.
+// Evidence: every source that sends such a message has the initializers of <iostream> in the game,
+// and so has debug_message.cpp. Of all others only 18 have them.
 #include <iostream>
 #include <string>
 
@@ -19,9 +19,9 @@ void release_debug_open_log();
 //
 // Evidence: all 43 places that catch a std::exception give it a name, for the compiler keeps a
 // place on the stack only for a named one, but only the one in t_battlefield::end_combat reads it.
-// All 18 sources with such a place have the initializers of <iostream>. So the others name it for
-// something that the release dropped. What they said is not known: that we send the text of the
-// exception alone is a guess, and so is the name of the macro.
+// All 18 sources with such a place have the initializers of <iostream>. So most likely the others
+// used it in a message that the release dropped. What it said is not known: that we send the text
+// of the exception alone is a guess, and so is the name of the macro.
 #ifdef _DEBUG
 #define DEBUG_MESSAGE(text) do_debug_message(format_string("%s(%d)", __FILE__, __LINE__), text)
 #else

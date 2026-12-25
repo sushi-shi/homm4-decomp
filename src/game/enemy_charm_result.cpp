@@ -2,7 +2,7 @@
 
 #include "enemy_charm_result.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 #include "basic_dialog.h"
 #include "counted_ptr.h"
@@ -52,6 +52,7 @@ void show_enemy_charm_result(t_player* player, bool is_charm, t_hero* hero, t_cr
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -102,5 +103,6 @@ void receive_enemy_charm_result(t_counted_ptr<t_network_message> message, t_wind
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

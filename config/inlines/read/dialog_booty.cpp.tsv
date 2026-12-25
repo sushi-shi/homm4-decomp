@@ -5,7 +5,7 @@ name	hash	note
 -::t_booty_answer_listener::wait_for_answer()	aaef3ac8d07d	not in 2002
 -::t_booty_answer_listener::~t_booty_answer_listener()	82a28f0e3445	not in 2002
 -::t_holding_drag_artifact::t_holding_drag_artifact(const t_artifact &, t_drag_artifact_source *, t_dialog_booty *)	d1e052972ab6	read beside 2002, nothing lost
-receive_booty(t_adventure_frame *, t_adventure_map *, t_network_message *)	4e6ee1f02243	not in 2002
+receive_booty(t_adventure_frame *, t_adventure_map *, t_network_message *)	a43e18a17e88	not in 2002; the exception goes to the developers, as docs/matching/README.md explains; the code is the same
 send_booty(t_player *, t_creature_array &, t_artifact_list &, t_adventure_frame *)	a9adb2b277d1	not in 2002
 t_dialog_booty::accept_artifact_drag(t_drag_artifact *, t_drag_artifact_source *)	b4f911769096	read beside 2002, nothing lost
 t_dialog_booty::artifact_accepted(t_drag_artifact_source *, t_window *)	b5019e9d37bc	read beside 2002, nothing lost

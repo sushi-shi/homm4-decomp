@@ -409,8 +409,38 @@ What this decided about headers:
 - A function that only calls `replace_keywords` or `get_mouse_position` does not see the classes `t_keyword_replacer` and
   `t_windows_game`. 27 units and about ten said so, against four that did.
 - 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
-- `debug_message.h` reads `<iostream>`: the four sources that send such a message and its own source all have the initializers.
+- `debug_message.h` reads `<iostream>`: every source that sends such a message and its own source have the initializers.
+- In the debug build `adv_object_model.h` itself had `<iostream>`, as its first include. All 14 units that include it have the
+  initializers there, and with the line all 14 have as many as in the debug build. Every header that it reads is also read by units
+  without them. `adv_mages_chest` and `adv_medicine_wagon` included it, too, by the same numbers. `adv_border_gate`,
+  `adv_border_guard` and `adv_keymaster_tent` read `<iostream>` between `army.h` and the end of `basic_dialog.h`, and `mine` and
+  `town` later than their `adv_object_model.h` stands with us: which header brought it there is not known.
 - `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
+
+### `<iostream>` without a use
+
+Nothing in our text prints to a stream of `<iostream>`. Where the initializers are, the header is left over from something that
+the release dropped, or that somebody had taken out:
+
+| units | what explains the header |
+|:---|:---|
+| the 18 with a `catch (std::exception& error)` | most likely a message with the exception in it. All 43 handlers for `std::exception` have a place on the stack for the object. The compiler gives one only to a named object (measured; without a name it writes 0), but only the handler in `t_battlefield::end_combat` reads it. That one still builds the text "send_remote_combat_completed threw exception " and what the exception says, and nothing reads the text |
+| `windows_game`, `sorted_clip_list`, `main_menu`, `mage_guild_window`, `dialog_garrison` | their messages: the debug build has the three calls of each |
+| `adventure_frame` | `net_async_disconnected`: the debug build has the three calls of one message more than ours |
+| `campaign_file`, `campaign_file_header` | not explained. The debug build reads it in front of the header of the class |
+| `combat_ai_defend_action`, `combat_ai_move_action`, `combat_ai_ranged_area_action`, `combat_ai_ranged_single_action`, `combat_ai_spell_single_action`, `combat_ai_wait_action` | not explained. The debug build reads it behind all others, in each of the six under the same number, 59 |
+| `blacksmith_window`, `dialog_score`, `heroes4`, `high_scores`, `score_computer`, `stationary_combat_object` | not explained |
+| `combat_grid_colors`, `cross_campaign_carryover`, `network_peer`, `turn_duration_timer` | not explained. Only Complete has it, so the debug build cannot say |
+
+In the units that are not explained no function of the debug build has the calls of a message. The 39 units
+whose calls look like it were compared function by function, too: outside the network code all of them are ordinary calls.
+
+The functions of `combat_window` and `adventure_frame` that send to the other computer are longer in the debug build and send two
+messages each, but they are older code: that build has no `t_network_message` and no `t_network_manager`, it sent a
+`CommMsgBuffer` through `t_network_session`. They say nothing about the text of Complete.
+
+Most other headers of the library would not show if nothing used them. Only those with static objects leave initializers, such as
+`<iostream>`, `<locale>` and `<fstream>` (see the table of `precompiled.h` below).
 
 **Complete decides, 2002 only proposes.** Before an include goes because of a number, build the unit and ask
 `homm4 order UNIT`: a line "missing" or "initializers" says that Complete's unit has the constants of that header.

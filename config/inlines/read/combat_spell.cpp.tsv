@@ -16,7 +16,7 @@ t_combat_spell::left_button_down(const t_screen_point &)	b4f911769096	equal to 2
 t_combat_spell::left_click(const t_screen_point &)	471923a36e09	equal to 2002
 t_combat_spell::mouse_move(const t_screen_point &, std::string &)	44f218f2509f	equal to 2002
 t_combat_spell::net_send_spell(const t_combat_target_list &)	3efc940acd97	Complete's own, not in 2002: read; the stream's put<> as in the other messages, nothing of 2002 fits elsewhere
-t_combat_spell::net_send_spell(t_spell, const t_combat_target_list &)	a960856d7f00	Complete's own, not in 2002: read; the stream's put<> as in the other messages, nothing of 2002 fits elsewhere
+t_combat_spell::net_send_spell(t_spell, const t_combat_target_list &)	0b9c654f9d11	Complete's own, not in 2002: read; the stream's put<> as in the other messages, nothing of 2002 fits elsewhere; the exception goes to the developers, as docs/matching/README.md explains; the code is the same
 t_combat_spell::pay_cost()	fddd792013f2	equal to 2002
 t_combat_spell::play_sound() const	4f4b6646cffc	equal to 2002
 t_combat_spell::set_artifact(t_artifact_slot, int)	606402284c4f	equal to 2002

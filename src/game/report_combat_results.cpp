@@ -394,7 +394,7 @@ static void kill_heroes(t_creature_array& army)
 // Kills the heroes of an army that lost everything. The heroes of an army that flees to a town come back to life, and
 // if the combat was in a town those of the winner too, or of the defender if both lost.
 //
-// Not exact: the game calls the destructor of the last string of the last case, ours copies it.
+// Evidence: the 2002 map has enum_incr of the sides first in this unit; with it the budget of the inliner ends where the game's does.
 VA(0x007fcdb0, 0x780)
 void post_process_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses, t_combat_result result,
                                  t_window* window, t_town const* town, t_combat_escape_data const& escape_data)
@@ -415,8 +415,6 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 
 	std::string texts[2];
 	bool        resurrects[2];
-	int         i;
-	int         j;
 
 	memset(resurrects, 0, sizeof(resurrects));
 
@@ -460,15 +458,15 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(5));
 		break;
 	}
-	for (i = 0; i < 2; i++)
+	for (t_combat_side side = k_combat_side_attacker; side < k_combat_side_count; enum_incr(side))
 	{
-		if (!resurrects[i])
+		if (!resurrects[side])
 			continue;
-		resurrect_heroes(*armies[i], texts[i], window);
-		for (j = 0; j < t_creature_array::k_size; j++)
+		resurrect_heroes(*armies[side], texts[side], window);
+		for (int i = 0; i < t_creature_array::k_size; i++)
 		{
-			if (losses[i][j].get_hero() != 0)
-				losses[i].clear(j);
+			if (losses[side][i].get_hero() != 0)
+				losses[side].clear(i);
 		}
 	}
 }

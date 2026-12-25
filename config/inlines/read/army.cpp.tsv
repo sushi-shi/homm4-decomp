@@ -94,7 +94,7 @@ t_army::t_events::read_built_in_events_from_map(std::streambuf &, int)	65492025c
 t_army::t_events::read_from_map(std::streambuf &, int)	11da065a8af8	0x520b30: the names are built in place
 t_army::t_events::t_events()	fb3b0e40311a	derives from t_uncopyable, as the call in 2002 shows: equal now
 t_army::take_events(t_events &)	4395e7862de6	0x520b30: the names are built in place
-t_army::touch_armies(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *, const t_adv_map_point &)	801207894e39	compiled without the event for the playback, the seaman's hat, the test for the selected army, the graveyards of the computer, with use_quick_combat() in a local in front of do_charm: 87 calls each; left: -4 at the update behind the move, -2 at the first script, -6 and -8 at the two values, the last test for the computer (one get_owner less, 93 bytes) and two calls more behind it, not known
+t_army::touch_armies(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *, const t_adv_map_point &)	238322dbbfe1	compiled without the event for the playback, the test for the selected army, the graveyards and the owner 0 in the last condition, which are Complete's, and with use_quick_combat() in a local in front of do_charm: equal in all 87 calls but for the fourth argument of ok_dialog (-2). expend_embarkation_movement(), the two ai_value() in the condition and get_creatures() for both armies are from there and stand in the source now
 t_army::trigger_event(t_army &)	112530839e3e	all calls equal, one local more there
 t_army::trigger_events()	89ad4b88b9bc	0x520b30: the names are built in place
 t_army::update_frame()	638177daa1b2	0x520b30: the names are built in place

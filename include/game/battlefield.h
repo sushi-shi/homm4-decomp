@@ -265,20 +265,7 @@ public:
 		return m_vertices.get(t_level_map_point_2d(position, 0));
 	}
 	t_quad<t_battlefield_cell_vertex&>  get_cell_vertex_quad(t_map_point_2d const& position);
-	t_quad<t_battlefield_cell_vertex const&> get_cell_vertex_quad(t_map_point_2d const& position) const
-	{
-		t_level_map_point_2d point(position, 0);
-
-		t_battlefield_cell_vertex const& top = m_vertices.get(point);
-		point.row++;
-		t_battlefield_cell_vertex const& left = m_vertices.get(point);
-		point.column++;
-		t_battlefield_cell_vertex const& bottom = m_vertices.get(point);
-		point.row--;
-		t_battlefield_cell_vertex const& right = m_vertices.get(point);
-
-		return t_quad<t_battlefield_cell_vertex const&>(left, top, right, bottom);
-	}
+	t_quad<t_battlefield_cell_vertex const&> get_cell_vertex_quad(t_map_point_2d const& position) const;
 	t_combat_spell*                     get_default_spell() const;
 	long                                get_last_battlefield_id() const;
 	t_mouse_window*                     get_info_cursor() const;

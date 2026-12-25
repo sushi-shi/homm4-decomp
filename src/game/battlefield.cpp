@@ -692,6 +692,9 @@ static void mark_as_grass(t_compound_object_model const& model, t_map_point_2d c
 	}
 }
 
+// Evidence, not exact yet: the original has at least one distinct expression less, which turns the operands of items[i] round.
+// In 2002 a statement of 7 bytes more stands in front of the test for the gate, a local that is set to 0 or false; neither its
+// name nor its type is known, and it costs more than Complete allows unless i is unsigned.
 VA(0x00562620, 0x564)
 void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_combat_object_model_cache> const& models,
                                  t_town_type town_type)
@@ -973,6 +976,21 @@ t_quad<t_battlefield_cell_vertex&> t_battlefield::get_cell_vertex_quad(t_map_poi
 	t_battlefield_cell_vertex& right = m_vertices.get(point);
 
 	return t_quad<t_battlefield_cell_vertex&>(left, top, right, bottom);
+}
+
+t_quad<t_battlefield_cell_vertex const&> t_battlefield::get_cell_vertex_quad(t_map_point_2d const& position) const
+{
+	t_level_map_point_2d point(position, 0);
+
+	t_battlefield_cell_vertex const& top = m_vertices.get(point);
+	point.row++;
+	t_battlefield_cell_vertex const& left = m_vertices.get(point);
+	point.column++;
+	t_battlefield_cell_vertex const& bottom = m_vertices.get(point);
+	point.row--;
+	t_battlefield_cell_vertex const& right = m_vertices.get(point);
+
+	return t_quad<t_battlefield_cell_vertex const&>(left, top, right, bottom);
 }
 
 t_point_2d<t_rational<int> > const& t_battlefield::get_view_ratio() const

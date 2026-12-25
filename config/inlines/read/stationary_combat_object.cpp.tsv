@@ -27,6 +27,7 @@ t_stationary_combat_object::is_underlay() const	4def9f6cb332	equal to 2002
 t_stationary_combat_object::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	equal to 2002
 t_stationary_combat_object::obscures_vision() const	1285d2c6e32c	equal to 2002
 t_stationary_combat_object::on_idle()	b0539c925489	equal to 2002
+t_stationary_combat_object::on_placed()	b4f911769096	in the map of 2002 and in the Mac's table, equal to 2002 in size and calls; Complete folds it with other empty functions
 t_stationary_combat_object::on_removed()	f84c4497e55e	equal to 2002 but for member offsets
 t_stationary_combat_object::place_during_read(t_battlefield &)	4fd21f7d235f	Complete: finds the object by its id
 t_stationary_combat_object::read(t_combat_reader &)	45342145c907	Complete: reads the id, and depends on the version

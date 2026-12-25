@@ -29,6 +29,7 @@
 #include "convert_16_bit.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "isometric_map.h"
 #include "draw_adventure_tile.h"
 #include "draw_terrain.h"
 #include "footprint.h"

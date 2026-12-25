@@ -253,7 +253,9 @@ for 16 to 51 in the editor, and `get_alignment_name` for 13 to 40 in the old gam
 the original's.
 
 `set_requirements` 0x853f00 and `set_properties` 0x853850 have our code in Complete, in 1.0, in 1.1 and in the editor. Only the Chinese
-edition asks for more names in front, 7, 8 or 32, and it takes the same number for both.
+edition asks for more names in front, 7, 8 or 32, and it takes the same number for both. One form gives 7: `external_string.h` with
+`load_all`, `t_list` and `get_list` of the debug build declared in the release too. It is not in the source. No other unit speaks
+for it, and `t_adventure_frame::dig` 0x4ac160, which turns with every such number, is not exact with it now.
 
 So look in this order:
 

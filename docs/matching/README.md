@@ -467,7 +467,8 @@ loaded a round later, among those that only the runtime needs. The debug map has
   the game calls them. `color_cube` and `color_sum` lie there, whose functions reckon with `__int64` in the debug build and were
   dropped.
 - `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in the debug build
-  too. Our first user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
+  too. Our first user is `standard_c_file`. Among the functions that we lack there, only `t_bink_wrapper::write` could read a file:
+  it opens the film with `"rb"`, and LINK dropped it.
 
 ## What the imports say
 
@@ -693,7 +694,11 @@ of a template, first ask where its members are defined.
   order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
 - **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
 - **A written `~t_class() {}` in the class** puts the destructor and `??_G` at the place of the class in its header; without it they
-  stand behind the first function that needs them. The base of the inflating buffer and `t_abstract_combat_ai_spell_action` have one.
+  stand behind the first function that needs them. The base of the inflating buffer has one. The place alone does not prove it where the
+  class has virtual functions: a written destructor stores the table of its class first, so read the bytes. That store was missing in
+  `t_abstract_combat_ai_spell_action`; there an inline function of the class needs the destructor.
+- **`N/N at MAX 100` is not the current score.** A function that falls through a header keeps its MAX. After a change of a header read
+  `matched_functions` of the units in `build/objdiff/report/`, or `homm4 status functions --unit UNIT --below 100 --cur`.
 - **A constructor of its own in the debug map** proves no constructor in the source where the class derives from a `std::list` or a
   `std::set`: the compiler makes one with the same calls. Its place tells which it is (the lists of `combat_creature_list.h`).
 - **A template that comes too late with us** can be asked for by a header that our unit reads too late. An inline function of an ordinary

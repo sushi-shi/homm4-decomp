@@ -105,6 +105,7 @@ function	t_text_window::get_scroll_range	include/game/text_window.h	-
 function	t_tile_color_map::get_max_color	include/game/tile_color_map.h	-
 function	t_toggle_button::set_locked	include/game/toggle_button.h	-
 function	t_town_window::get_adventure_frame	include/game/town_window.h	-
+function	t_transition_set::set_name	include/game/transition_mask.h	-
 function	t_abstract_adv_object::draw_to	src/game/abstract_adv_object.cpp	map
 function	-::t_object_info_array::append_new	src/game/abstract_adventure_map.cpp	map
 function	t_abstract_adventure_map::get_terrain_random_seed	src/game/abstract_adventure_map.cpp	map
@@ -449,7 +450,7 @@ function	are_campaigns_available	src/game/dialog_campaign_selection.cpp	-
 function	get_grayed_splashscreen_cache	src/game/dialog_campaign_selection.cpp	-
 function	get_splashscreen_cache	src/game/dialog_campaign_selection.cpp	-
 function	t_dialog_caravan_arrivals::close_dialog	src/game/dialog_caravan_arrivals.cpp	-
-function	is_location_before	src/game/dialog_caravan_creation.cpp	-
+function	-::is_location_before	src/game/dialog_caravan_creation.cpp	-
 function	t_dialog_caravan_creation::cancel	src/game/dialog_caravan_creation.cpp	-
 function	t_dialog_caravan_creation::close_dialog	src/game/dialog_caravan_creation.cpp	-
 function	t_dialog_caravan_creation::on_towns_changed	src/game/dialog_caravan_creation.cpp	-
@@ -708,6 +709,7 @@ function	t_mass_spell_base::begin_remote_casting	src/game/mass_spell.cpp	-
 function	t_mass_spell_base::initiate_remote_casting	src/game/mass_spell.cpp	-
 function	t_memory_buffer::get_buffer	src/game/memory_buffer.cpp	-
 function	initialize_default_pool	src/game/memory_manager.cpp	-
+function	return_zero	src/game/memory_manager.cpp	-
 function	t_mini_map_renderer::t_impl::on_terrain_changed	src/game/mini_map_renderer.cpp	map
 function	destroy_network_manager	src/game/network.cpp	-
 function	get_network_manager	src/game/network.cpp	-
@@ -5805,6 +5807,8 @@ variable	-::g_ring_names	src/game/kingdom_overview_window.cpp	-
 variable	-::g_water_color	src/game/map_renderer.cpp	-
 variable	g_default_pool_closer	src/game/memory_manager.cpp	-
 variable	g_default_pool_initializer	src/game/memory_manager.cpp	-
+variable	g_unused_buffer	src/game/memory_manager.cpp	-
+variable	g_unused_function	src/game/memory_manager.cpp	-
 variable	g_music_list	src/game/music.cpp	-
 variable	g_music_volume	src/game/music.cpp	-
 variable	g_network_manager	src/game/network.cpp	-
@@ -5921,12 +5925,6 @@ member	t_abstract_resource_cache_base::m_name	include/game/abstract_resource_cac
 member	t_abstract_resource_cache_base::m_offset	include/game/abstract_resource_cache.h	-
 member	t_abstract_resource_cache_data::m_data	include/game/abstract_resource_cache.h	-
 member	t_resource_cache::m_resource_data	include/game/abstract_resource_cache.h	-
-member	abstract_stationary_adv_object_details::t_impl::m_flag	include/game/abstract_stationary_adv_object.h	-
-member	abstract_stationary_adv_object_details::t_impl::m_flag_color	include/game/abstract_stationary_adv_object.h	-
-member	abstract_stationary_adv_object_details::t_impl::m_flag_subimage	include/game/abstract_stationary_adv_object.h	-
-member	abstract_stationary_adv_object_details::t_impl::m_model	include/game/abstract_stationary_adv_object.h	set_model
-member	abstract_stationary_adv_object_details::t_impl::m_model_name	include/game/abstract_stationary_adv_object.h	-
-member	abstract_stationary_adv_object_details::t_impl::m_time_offset	include/game/abstract_stationary_adv_object.h	-
 member	t_abstract_stationary_adv_object::m_impl	include/game/abstract_stationary_adv_object.h	-
 member	t_abstract_target::m_wounds	include/game/abstract_target.h	get_wounds
 member	t_abstract_tile::m_has_rock_terrain_transition	include/game/abstract_tile.h	has_rock_terrain_transition
@@ -9999,6 +9997,12 @@ member	t_abstract_adventure_map::t_impl::t_properties::m_vertex_rows	src/game/ab
 member	t_abstract_adventure_map::t_impl::t_properties::m_view_size	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::t_properties::t_row_info::end	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::t_properties::t_row_info::start	src/game/abstract_adventure_map.cpp	-
+member	abstract_stationary_adv_object_details::t_impl::m_flag	src/game/abstract_stationary_adv_object.cpp	-
+member	abstract_stationary_adv_object_details::t_impl::m_flag_color	src/game/abstract_stationary_adv_object.cpp	-
+member	abstract_stationary_adv_object_details::t_impl::m_flag_subimage	src/game/abstract_stationary_adv_object.cpp	-
+member	abstract_stationary_adv_object_details::t_impl::m_model	src/game/abstract_stationary_adv_object.cpp	set_model
+member	abstract_stationary_adv_object_details::t_impl::m_model_name	src/game/abstract_stationary_adv_object.cpp	-
+member	abstract_stationary_adv_object_details::t_impl::m_time_offset	src/game/abstract_stationary_adv_object.cpp	-
 member	-::t_scaled_sequence_cache_data::m_offset	src/game/actor_sequence_cache.cpp	-
 member	-::t_scaled_sequence_cache_data::m_scale	src/game/actor_sequence_cache.cpp	-
 member	-::t_scaled_sequence_cache_key::scale	src/game/actor_sequence_cache.cpp	-
@@ -10231,6 +10235,7 @@ member	-::t_spell_attack_visitor::m_attacker	src/game/check_artifact_influence.c
 member	-::t_spell_attack_visitor::m_ranged	src/game/check_artifact_influence.cpp	-
 member	-::t_spell_attack_visitor::m_target	src/game/check_artifact_influence.cpp	-
 member	-::t_boulder_animation::m_actor	src/game/cloud_animation.cpp	-
+member	-::t_color_order::m_axis	src/game/color_cube.cpp	-
 member	-::t_combat_actor_model_cache_data::m_definition	src/game/combat_actor_model_cache.cpp	-
 member	-::t_combat_actor_model_cache_data::m_model	src/game/combat_actor_model_cache.cpp	-
 member	-::t_combat_actor_model_cache_data::m_scale	src/game/combat_actor_model_cache.cpp	-

@@ -10,7 +10,7 @@ t_war_institute::has_upgradable_skills(t_hero *) const	acfce7098f2d	read beside 
 t_war_institute::read(std::streambuf &, const t_qualified_adv_object_type &, int)	0b6464d956b4	read beside 2002, no difference
 t_war_institute::read_from_map(std::streambuf &, t_progress_handler *)	c7d6978008f2	read beside 2002, no difference
 t_war_institute::right_click(const t_mouse_event &, t_adventure_frame *)	e30705b07518	read beside 2002, no difference
-t_war_institute::select_heroes_dialog(const std::vector<t_hero *> &, const std::vector<t_hero *> &, t_adventure_frame *, t_army *)	2141c65dfedd	2002 takes a t_window, as the dialog does; the rest agrees with it
+t_war_institute::select_heroes_dialog(const std::vector<t_hero *> &, const std::vector<t_hero *> &, t_adventure_frame *, t_army *)	2141c65dfedd	compiled with a window as fourth argument of init_dialog, as its name in 2002 says: equal, 12 calls
 t_war_institute::t_war_institute(const std::string &)	0b68be81f4f5	read beside 2002, no difference
 t_war_institute::t_war_institute(const t_skill_set &, const std::string &)	9589e3039108	read beside 2002, no difference
 t_war_institute::visit(t_hero *)	b4f911769096	read beside 2002, no difference

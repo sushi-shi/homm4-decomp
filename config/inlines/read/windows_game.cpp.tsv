@@ -31,7 +31,7 @@ get_right_button_handlers(t_mouse_event_handler &, t_mouse_event_handler &, t_mo
 handle_move(int, int)	9b0e5f0dcb30	compiled with a message of six numbers: equal; the text is ours
 handle_size(int, int, int)	991123124ffe	read beside 2002, nothing lost
 in_full_screen_mode()	ba6c87e2ffc7	read beside 2002, nothing lost
-initialize_platform()	82fd0b76ff6d	CoInitializeEx is Complete's; rest equal
+initialize_platform()	82fd0b76ff6d	compiled without CoInitializeEx, which is Complete's: equal, 3 calls
 is_game_inactive()	b4f995515eea	read beside 2002, nothing lost
 left_button_down(HWND, UINT, LPARAM)	4382698011e7	read beside 2002, nothing lost
 left_button_up(HWND, UINT, LPARAM)	806b31ac5a2d	read beside 2002, nothing lost
@@ -72,4 +72,4 @@ t_windows_game::load_menu(int)	f85b3cbf0614	read beside 2002, nothing lost
 t_windows_game::t_windows_game(const std::string &, int, int)	7eb9466f43ab	read beside 2002, nothing lost
 toggle_fullscreen()	d63ef5c552f9	read beside 2002, nothing lost
 translate_key_code(int)	06bf061fc8aa	read beside 2002, nothing lost
-window_handler(HWND, UINT, WPARAM, LPARAM)	22d064d79380	2002 still has the break behind the released keys, and gives g_full_screen in place of false to the second and third set_resolution; Complete's code allows one of the two, not both
+window_handler(HWND, UINT, WPARAM, LPARAM)	22d064d79380	compiled with the break behind the released keys and g_full_screen in place of false in the second and third set_resolution: 57 calls at their distances, but 3 bytes stay behind the last invalidate(), as if one register more or less were used up to there; not known what. Complete's code allows one of the two g_full_screen, not both

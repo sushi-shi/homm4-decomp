@@ -39,7 +39,6 @@ t_hero::choose_skill(const std::vector<t_skill> &) const	9f04f4c56ac6	read besid
 t_hero::clear_nobility_town()	3fa6d302f9e0	read beside 2002, nothing lost
 t_hero::clone() const	74ff2b7f75f4	read beside 2002, nothing lost
 t_hero::compute_scouting_range() const	4a87b3f6a78e	read beside 2002, nothing lost
-t_hero::derandomize(t_adventure_map &, t_player *)	6633175ee546	open; as 2002 but for the size of t_default_hero, which has two names more in Complete
 t_hero::do_summoning(t_creature_array &)	44f8d0f8033b	read beside 2002, nothing lost
 t_hero::equip(const t_artifact &)	5b008aaaeada	equal to 2002; the hands come before the four places for anything
 t_hero::equip(const t_artifact &, t_artifact_slot)	fccd11c491b5	read beside 2002, nothing lost
@@ -72,7 +71,6 @@ t_hero::get_leadership_luck_bonus() const	2d10246150a5	read beside 2002, nothing
 t_hero::get_leadership_morale_bonus() const	dd658f0fae54	read beside 2002, nothing lost
 t_hero::get_level(int)	27e6a66ca9cc	read beside 2002, nothing lost
 t_hero::get_luck() const	a4246152e318	read beside 2002, nothing lost
-t_hero::get_magic_resistance(int, t_spell) const	6fac7f279225	the variables mastery and artifact_resistance put in; 2002 asked a global object for the spell (a number) in front of the last sum, Complete does not
 t_hero::get_maximum_spell_points() const	bee6e7eb0123	read beside 2002, nothing lost
 t_hero::get_missile_type() const	05ab999cc6d9	read beside 2002, nothing lost
 t_hero::get_morale(const t_creature_array &) const	fde947d823fa	read beside 2002, nothing lost
@@ -90,7 +88,6 @@ t_hero::get_right_click_text() const	40e3e32df665	read beside 2002, nothing lost
 t_hero::get_shots() const	5ab9b8c9d5e5	read beside 2002, nothing lost
 t_hero::get_skill(t_skill_type) const	05eea9ddbc1a	read beside 2002, nothing lost
 t_hero::get_skill_choices(const t_adventure_map &)	2bbd1b4b6d47	2002 sets one variable more to 0 in front of get_allowed_skills; `int total = 0` at the top costs the match (62.03) and does not fit the loop; before: 2002 sets one more variable before the allowed skills, not found
-t_hero::get_skill_power(const t_skill &) const	0d0e03458db5	2002 has one skill more in the switch
 t_hero::get_skill_power(t_skill_type) const	a5ad49021517	read beside 2002, nothing lost
 t_hero::get_skills() const	c80b06e9ac08	read beside 2002, nothing lost
 t_hero::get_sound(t_adv_actor_action_id)	24a43af497fb	2002 returns in two places: a test of 9 bytes (a member against 0, by its length) stands between sound.get() and a second call of the same length; July and Complete have the one
@@ -135,7 +132,6 @@ t_hero::read_bonuses_from_map(std::streambuf &, int)	73761fa608fb	read beside 20
 t_hero::read_built_in_events_from_map(std::streambuf &, int)	10cded7db809	read beside 2002, nothing lost
 t_hero::read_continuous_events_from_map(std::streambuf &, int)	4aa619f60c8b	read beside 2002, nothing lost
 t_hero::read_events(std::streambuf &, int)	92ffff73b6cb	read beside 2002, nothing lost
-t_hero::read_from_map(std::streambuf &)	adc43de560ba	learn_skill had two parameters in 2002
 t_hero::read_gender_from_map(std::streambuf &)	f6b48dfa4fa3	read beside 2002, nothing lost
 t_hero::read_hero_class_from_map(std::streambuf &)	91ecc9df3e59	read beside 2002, nothing lost
 t_hero::read_level_from_map(std::streambuf &, int)	673ef5c8ae57	read beside 2002, nothing lost
@@ -166,5 +162,9 @@ t_hero::visit_town(t_abstract_town *, const t_creature_array &)	a8e0deea1b99	equ
 t_hero::was_eluded(const t_army &) const	008701d9ea80	read beside 2002, nothing lost
 t_hero::write(std::streambuf &) const	8b028f8ba5d1	compiled without the names of the models: equal
 t_hero::write_events(std::streambuf &) const	30d97984e880	read beside 2002, nothing lost
-t_hero::~t_hero()	75200fa1cbad	Complete has two names of models more
 t_hero::preplacement(t_adventure_map &, int, t_player *)	2f1cab8ffe9a	the assertion of 2002 is put in: a function of the hero that gives a number, operator!= of two places on the map (the debug map has it in this unit alone) and a choice between 1 and 0; that the number is the priority of nobility is a guess. Left: -3 and -3, t_default_hero is smaller without the names of the two models, which are Complete's; +2 in front of derandomize, not known
+t_hero::derandomize(t_adventure_map &, t_player *)	6633175ee546	compiled without the two names of models in t_default_hero, which are Complete's, and with if (m_portrait_id < 0) { ... } around the body instead of a return (1 byte): equal, 32 calls
+t_hero::get_magic_resistance(int, t_spell) const	6fac7f279225	compiled with a function of a global object that gets the spell, its answer in artifact_resistance, and result += (100 - result) * artifact_resistance / 100; return result; equal, 4 calls. 2002 has the player as first argument and does not use it; which object that is, is not known
+t_hero::get_skill_power(const t_skill &) const	0d0e03458db5	compiled with default: assert(...) behind the last skill (a condition of 12 bytes as mastery >= 0 && mastery < 6, the words are ours) and with result += ...; return result; at the end: equal, 4 calls. 2002 has the same skills in the switch
+t_hero::read_from_map(std::streambuf &)	adc43de560ba	compiled with a second argument 0 of learn_skill: equal, 27 calls
+t_hero::~t_hero()	75200fa1cbad	compiled without the two names of models, which are Complete's: equal, 15 calls

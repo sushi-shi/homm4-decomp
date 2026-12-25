@@ -10,31 +10,30 @@
 #include <list>
 #include <vector>
 
-#include "adv_dwelling.h"
 #include "adv_object_list_image.h"
 #include "adventure_frame_listener.h"
+#include "adventure_map.h"
 #include "adventure_path_finder.h"
-#include "army.h"
-#include "bitmap_group.h"
 #include "bool_array.h"
-#include "buffer_window.h"
-#include "button.h"
 #include "cached_ptr.h"
 #include "caravan.h"
 #include "counted_ptr.h"
 #include "creature_array.h"
-#include "creature_array_window.h"
 #include "creature_array_wrapper.h"
-#include "creature_icon_window.h"
-#include "micro_map_window.h"
-#include "scrollbar.h"
 #include "shared_ptr.h"
-#include "text_window.h"
-#include "toggle_button.h"
-#include "town.h"
 #include "window.h"
 
-class t_adventure_map;
+class t_adv_dwelling;
+class t_army;
+class t_bitmap_group;
+class t_bitmap_layer_window;
+class t_button;
+class t_creature_array_window;
+class t_creature_icon_window;
+class t_micro_map_window;
+class t_scrollbar;
+class t_text_window;
+class t_town;
 class t_town_window;
 
 class t_dialog_caravan_creation : public t_window, public t_adventure_frame_listener

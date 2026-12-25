@@ -42,6 +42,8 @@ static std::string insert_commas(int number)
 
 - A source begins with `#include "precompiled.h"`, then its own header, then the others. A header begins with a sentence that says what
   the class is for, then its guard: `MINE_H` for `mine.h`, with a bare `#endif` at the end.
+- A header with one declaration has the sentence there and not at the top. A source has one above its first line only if no header
+  says what stands in it: `panic.cpp` has none of its own. Nobody writes a sentence that repeats the name of the file.
 - Headers of the library in `<>` stand in a group, ours in `""` in another, each in the order of the alphabet. In a source ours come
   first or second, both occur; a header has the library first. An order that the alphabet does not give says why, as in
   `attackable_object.cpp`.
@@ -84,16 +86,14 @@ above the statement that asks for it. Nothing stands between the two, no comment
 
 ## Where it is not so yet
 
-Counted on 25 December 2026, in 643 sources and 785 headers:
+Counted on 25 December 2026, in 646 sources and 788 headers. The rows with a star are from the morning of that day:
 
 | | |
 | --- | ---: |
-| comment lines wider than 100 columns | 1,346 |
-| lines of code wider than 140 | 109 |
-| `case` one step further in than its `switch` | 394 of 1,457 |
-| headers that begin with the guard | 13 |
-| sources with library headers and ours mixed | 24 |
-| `DATA` in the line of the variable | 200 of 2,581 |
-| capital hexadecimal digits | 55 |
-| groups of declarations whose names do not stand in a column | 108 of 533 |
-| two empty lines | 22 |
+| lines of code wider than 140 | 107 |
+| `switch` whose `case` stands one step further in | 72 of 243 |
+| sources with library headers and ours mixed * | 24 |
+| groups of declarations whose names do not stand in a column * | 108 of 533 |
+
+At zero now: `DATA` in the line of a variable that is in no list, comments wider than 100 columns (but for a condition that is
+written out), headers without a sentence, capital hexadecimal digits, two empty lines.

@@ -1,3 +1,4 @@
+// What all moving objects of the adventure map share (actor.h), and the ring around the chosen one.
 #include "precompiled.h"
 
 #include "actor.h"

@@ -76,6 +76,15 @@ public:
 	{
 		return m_name;
 	}
+	// Dead in retail (never called).
+	//
+	// Evidence: insert() and erase() of the vector of sets (0x008c54c0, 0x008c57b0) are those of
+	// the game only if an inline function of the class copies a string or a whole set. Functions
+	// that do not were tried and do not help. What this one was called is not known.
+	void set_name(std::string const& name)
+	{
+		m_name = name;
+	}
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

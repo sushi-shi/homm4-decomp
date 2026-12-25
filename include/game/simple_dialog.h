@@ -1,3 +1,4 @@
+// The dialogs that only show a text: a message, a question, and what the right mouse button shows.
 #ifndef SIMPLE_DIALOG_H
 #define SIMPLE_DIALOG_H
 

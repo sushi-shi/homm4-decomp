@@ -24,7 +24,7 @@ public:
 	int                       expansion;          // from 28: the addition to the game that the map needs
 	int                       size;               // rows, and columns
 	int                       level_count;
-	unsigned int              terrain_random_seed;
+	long                      terrain_random_seed;
 	int                       player_count;
 	int                       human_player_count; // the most that can be
 	int                       human_team_count;   // teams that a human can play in

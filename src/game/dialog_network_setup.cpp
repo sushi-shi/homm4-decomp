@@ -224,7 +224,6 @@ t_network_setup::~t_network_setup()
 {
 }
 
-// Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
 VA(0x006dd4c0, 0x2f0)
 void t_network_setup::initialize(t_window* parent)
 {

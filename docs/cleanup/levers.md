@@ -13,3 +13,4 @@ once the whole executable matches, the work goes on here, and a row goes away wh
 | Function | Unit | What the lever is | What is known |
 | --- | --- | --- | --- |
 | `0x0089bf40` `t_town::read` | `town` | braces round the fifteen single statements that are arms of an `if` with `else`: 30 tuples | the original costs 29 to 34 tuples more than without them, in the first release (1.0) too. The debug build has our calls and distances, so what is missing leaves no trace there either. `erase` of the prisoners, `0x008a17e0`, comes with it |
+| `0x00577b00` `t_battlefield::mark_gate` | `battlefield` | the braces of the inner loop, as in `gate_is_blocked`: 2 tuples. `open_gate` `0x00577ba0` and `check_gate_close` `0x00577c30` are exact by it | both callers call it in every release and in the debug build, so it costs 175 or more; the text without the braces costs 174. Twelve forms are enough, and nothing tells them apart |

@@ -999,6 +999,9 @@ void t_adventure_frame::restart_game()
 	start_new_game(map);
 }
 
+// Retail bug: nobody asks here whether the game is one in the network. The others get this map at
+// the end of the turn, also if it is one of other players, and then nobody of them has a turn
+// again.
 VA(0x004a87d0, 0x1d9)
 void t_adventure_frame::load_game()
 {
@@ -1064,6 +1067,8 @@ void t_adventure_frame::start_saved_game()
 	}
 }
 
+// Retail bug: net_map_delta asks whether the player whose turn it is belongs to the computer, this
+// does not. The human who gets the map begins the turn of a computer player.
 VA(0x004a8f10, 0x30c)
 void t_adventure_frame::net_map_replace(t_counted_ptr<t_network_message> message)
 {
@@ -4780,6 +4785,9 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 	}
 }
 
+// Retail bug: that a player has left comes before what the same player sent earlier. Who ends the
+// turn and leaves while the others still watch it loses that turn: they go back to the map before
+// it, and the computer plays it again.
 VA(0x004c1760, 0x120)
 void t_adventure_frame::process_queued_messages()
 {
@@ -4915,6 +4923,9 @@ void t_adventure_frame::restore_map_image()
 	m_map->get_ai().start_game();
 }
 
+// Retail bug: in the turn of another player the game stands still after this. end_turn_click does
+// nothing for a computer player, and the current one has just become one; net_drop_player calls
+// do_end_turn(true).
 VA(0x004c2070, 0x363)
 void t_adventure_frame::net_connection_lost()
 {
@@ -4967,6 +4978,10 @@ void t_adventure_frame::net_connection_lost()
 
 // Evidence: the search tests in two steps. With `&&` only SP5 gives the code of the game; with
 // two ifs, or with `continue` for the computer, the compiler of the Chinese edition does, too.
+//
+// Retail bug: get_local_player_number gives the first player of this computer, and that can be one
+// of the computer's or one who is out of the game. If it stands before the human in the list, the
+// next human is the wrong one, nobody takes over the turn, and the game stands still.
 VA(0x004c23e0, 0x6a8)
 void t_adventure_frame::net_drop_player(unsigned long player_id)
 {
@@ -5102,7 +5117,7 @@ void t_adventure_frame::net_send_begin_turn(int player_number)
 // earlier statement, which a variable of the outer scope never does; a helper with the message as
 // argument gives other code.
 VA(0x004c2c40, 0x2ed)
-void t_adventure_frame::net_send_full_update(unsigned long player_id, bool starts_game)
+void t_adventure_frame::net_send_full_update(unsigned long player_id, bool returns_at_once)
 {
 	m_map->clear_path();
 	m_map->clear_selection();
@@ -5122,7 +5137,7 @@ void t_adventure_frame::net_send_full_update(unsigned long player_id, bool start
 		write(*message, m_map_image->get_buffer(), size);
 	}
 
-	bool is_sent = get_network_manager()->send(player_id, message, false, starts_game);
+	bool is_sent = get_network_manager()->send(player_id, message, false, returns_at_once);
 
 	if (!is_sent)
 		return;
@@ -5130,8 +5145,10 @@ void t_adventure_frame::net_send_full_update(unsigned long player_id, bool start
 	t_game_application::set_cursor_visible(true);
 }
 
+// Retail bug: if the message cannot be sent, the window stays open and the cursor hidden. The same
+// in net_send_full_update and game_over.
 VA(0x004c2f30, 0x39c)
-void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool starts_game)
+void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool returns_at_once)
 {
 	m_map->clear_path();
 	m_map->clear_selection();
@@ -5151,7 +5168,7 @@ void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool star
 	create_diff(*m_map_image, *image, *message);
 	m_map_image.swap(image);
 
-	bool is_sent = get_network_manager()->send(0, message, false, starts_game);
+	bool is_sent = get_network_manager()->send(0, message, false, returns_at_once);
 
 	if (!is_sent)
 		return;
@@ -5164,16 +5181,16 @@ void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool star
 
 // Evidence: the debug map has the name, there with the number alone; both callers have it inline,
 // so the linker dropped its own copy.
-void t_adventure_frame::net_handoff_turn(unsigned long player_id, bool starts_game)
+void t_adventure_frame::net_handoff_turn(unsigned long player_id, bool returns_at_once)
 {
 	show_player_scroll_window();
 	if (m_full_update_needed)
 	{
 		m_full_update_needed = false;
-		net_send_full_update(0, starts_game);
+		net_send_full_update(0, returns_at_once);
 	}
 	else
-		net_send_delta_update(player_id, starts_game);
+		net_send_delta_update(player_id, returns_at_once);
 }
 
 VA(0x004c32d0, 0x18b)

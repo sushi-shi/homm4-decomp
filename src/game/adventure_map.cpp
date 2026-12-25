@@ -1758,7 +1758,9 @@ bool t_adventure_map::write_adventure_object(std::streambuf& stream, t_saved_gam
 VA(0x004d3760, 0xb3)
 bool t_adventure_map::write_replay_events(std::streambuf& stream) const
 {
-	put<int>(stream, m_events.size());
+	unsigned int count = m_events.size();
+
+	put<int>(stream, count);
 
 	std::list<t_counted_ptr<t_adventure_event_base> >::const_iterator event;
 
@@ -4926,11 +4928,7 @@ bool t_adventure_map::read_carryover_artifacts(std::streambuf& stream, int versi
 // The game has only the copies in its callers.
 bool t_adventure_map::write_carryover_artifacts(std::streambuf& stream) const
 {
-	if (!m_carry_in_artifacts.write(stream))
-		return false;
-	if (!m_carry_out_artifacts.write(stream))
-		return false;
-	return true;
+	return m_carry_in_artifacts.write(stream) && m_carry_out_artifacts.write(stream);
 }
 
 // The game has only the copies in its callers.
@@ -6050,13 +6048,7 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 // The game has only the copies in its callers.
 bool t_adventure_map::write_ai_importance_maps(std::streambuf& stream) const
 {
-	if (!m_artifact_importance.write(stream))
-		return false;
-	if (!m_spell_importance.write(stream))
-		return false;
-	if (!m_unknown_6b4.write(stream))
-		return false;
-	return true;
+	return m_artifact_importance.write(stream) && m_spell_importance.write(stream) && m_unknown_6b4.write(stream);
 }
 
 // The game has only the copies in its callers.
@@ -6078,11 +6070,7 @@ bool t_adventure_map::read_cut_scene_info(std::streambuf& stream, int version)
 // The game has only the copies in its callers.
 bool t_adventure_map::write_cut_scene_info(std::streambuf& stream) const
 {
-	if (!m_prologue.write(stream))
-		return false;
-	if (!m_epilogue.write(stream))
-		return false;
-	return true;
+	return m_prologue.write(stream) && m_epilogue.write(stream);
 }
 
 VA(0x004e5430, 0x33)

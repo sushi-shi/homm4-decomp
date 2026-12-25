@@ -1923,37 +1923,44 @@ void t_adventure_frame::process_arriving_caravans_list_waiting_caravans(t_town_l
 }
 
 DATA(0x00a98a50)
-static t_external_string const k_text_arrived_occupied_singular("caravan.arrived_occupied_singular");
+static t_external_string const k_caravan_arrived_occupied_singular("caravan.arrived_occupied_singular");
 DATA(0x00a98a38)
-static t_external_string const k_text_arrived_occupied_plural_1_town("caravan.arrived_occupied_plural_1_town");
+static t_external_string const k_caravan_arrived_occupied_plural_1_town("caravan.arrived_occupied_plural_1_town");
 DATA(0x00a98a20)
-static t_external_string const k_text_arrived_occupied_plural("caravan.arrived_occupied_plural_multiple_towns");
+static t_external_string const k_caravan_arrived_occupied_plural_multiple_towns(
+	"caravan.arrived_occupied_plural_multiple_towns");
 DATA(0x00a98a08)
-static t_external_string const k_text_arrival_separator("caravan.arrival_separator");
+static t_external_string const k_caravan_arrival_separator("caravan.arrival_separator");
 DATA(0x00a989f0)
-static t_external_string const k_text_arrived_occupied_by_ally_singular("caravan.arrived_occupied_by_ally_singular");
+static t_external_string const k_caravan_arrived_occupied_by_ally_singular("caravan.arrived_occupied_by_ally_singular");
 DATA(0x00a989d8)
-static t_external_string const k_text_arrived_occupied_by_ally_plural_1_town("caravan.arrived_occupied_by_ally_plural_1_town");
+static t_external_string const k_caravan_arrived_occupied_by_ally_plural_1_town(
+	"caravan.arrived_occupied_by_ally_plural_1_town");
 DATA(0x00a989c0)
-static t_external_string const k_text_arrived_occupied_by_ally_plural("caravan.arrived_occupied_by_ally_plural_multiple_towns");
+static t_external_string const k_caravan_arrived_occupied_by_ally_plural_multiple_towns(
+	"caravan.arrived_occupied_by_ally_plural_multiple_towns");
 DATA(0x00a989a8)
-static t_external_string const k_text_arrived_full_dropped_singular("caravan.arrived_full_dropped_singular");
+static t_external_string const k_caravan_arrived_full_dropped_singular("caravan.arrived_full_dropped_singular");
 DATA(0x00a98990)
-static t_external_string const k_text_arrived_full_dropped_plural_1_town("caravan.arrived_full_dropped_plural_1_town");
+static t_external_string const k_caravan_arrived_full_dropped_plural_1_town(
+	"caravan.arrived_full_dropped_plural_1_town");
 DATA(0x00a98978)
-static t_external_string const k_text_arrived_full_dropped_plural("caravan.arrived_full_dropped_plural_multiple_towns");
+static t_external_string const k_caravan_arrived_full_dropped_plural_multiple_towns(
+	"caravan.arrived_full_dropped_plural_multiple_towns");
 DATA(0x00a98960)
-static t_external_string const k_text_arrived_full_singular("caravan.arrived_full_singular");
+static t_external_string const k_caravan_arrived_full_singular("caravan.arrived_full_singular");
 DATA(0x00a98948)
-static t_external_string const k_text_arrived_full_plural_1_town("caravan.arrived_full_plural_1_town");
+static t_external_string const k_caravan_arrived_full_plural_1_town("caravan.arrived_full_plural_1_town");
 DATA(0x00a98930)
-static t_external_string const k_text_arrived_full_plural("caravan.arrived_full_plural_multiple_towns");
+static t_external_string const k_caravan_arrived_full_plural_multiple_towns(
+	"caravan.arrived_full_plural_multiple_towns");
 DATA(0x00a98918)
-static t_external_string const k_text_failed_occupied_singular("caravan.failed_occupied_singular");
+static t_external_string const k_caravan_failed_occupied_singular("caravan.failed_occupied_singular");
 DATA(0x00a98900)
-static t_external_string const k_text_failed_occupied_plural_1_town("caravan.failed_occupied_plural_1_town");
+static t_external_string const k_caravan_failed_occupied_plural_1_town("caravan.failed_occupied_plural_1_town");
 DATA(0x00a988e8)
-static t_external_string const k_text_failed_occupied_plural("caravan.failed_occupied_plural_multiple_towns");
+static t_external_string const k_caravan_failed_occupied_plural_multiple_towns(
+	"caravan.failed_occupied_plural_multiple_towns");
 
 // Retail bug: no separator stands before the text about the caravans whose creatures had to stay
 // outside a full garrison.
@@ -1992,16 +1999,16 @@ void t_adventure_frame::process_arriving_caravans()
 				replacer.add_to_list("%town_list", i + 1, arrived_occupied_towns[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", arrived_occupied_count));
 			if (arrived_occupied_count == 1)
-				text += replacer(k_text_arrived_occupied_singular);
+				text += replacer(k_caravan_arrived_occupied_singular);
 			else if (arrived_occupied_towns.size() == 1)
-				text += replacer(k_text_arrived_occupied_plural_1_town);
+				text += replacer(k_caravan_arrived_occupied_plural_1_town);
 			else
-				text += replacer(k_text_arrived_occupied_plural);
+				text += replacer(k_caravan_arrived_occupied_plural_multiple_towns);
 		}
 		if (!failed_occupied_towns.empty())
 		{
 			if (!text.empty())
-				text += k_text_arrival_separator;
+				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
@@ -2009,11 +2016,11 @@ void t_adventure_frame::process_arriving_caravans()
 				replacer.add_to_list("%town_list", i + 1, failed_occupied_towns[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", failed_occupied_count));
 			if (failed_occupied_count == 1)
-				text += replacer(k_text_failed_occupied_singular);
+				text += replacer(k_caravan_failed_occupied_singular);
 			else if (failed_occupied_towns.size() == 1)
-				text += replacer(k_text_failed_occupied_plural_1_town);
+				text += replacer(k_caravan_failed_occupied_plural_1_town);
 			else
-				text += replacer(k_text_failed_occupied_plural);
+				text += replacer(k_caravan_failed_occupied_plural_multiple_towns);
 		}
 		if (!arrived_full_dropped_towns.empty())
 		{
@@ -2023,16 +2030,16 @@ void t_adventure_frame::process_arriving_caravans()
 				replacer.add_to_list("%town_list", i + 1, arrived_full_dropped_towns[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", arrived_full_dropped_count));
 			if (arrived_full_dropped_count == 1)
-				text += replacer(k_text_arrived_full_dropped_singular);
+				text += replacer(k_caravan_arrived_full_dropped_singular);
 			else if (arrived_full_dropped_towns.size() == 1)
-				text += replacer(k_text_arrived_full_dropped_plural_1_town);
+				text += replacer(k_caravan_arrived_full_dropped_plural_1_town);
 			else
-				text += replacer(k_text_arrived_full_dropped_plural);
+				text += replacer(k_caravan_arrived_full_dropped_plural_multiple_towns);
 		}
 		if (!arrived_full_towns.empty())
 		{
 			if (!text.empty())
-				text += k_text_arrival_separator;
+				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
@@ -2040,16 +2047,16 @@ void t_adventure_frame::process_arriving_caravans()
 				replacer.add_to_list("%town_list", i + 1, arrived_full_towns[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", arrived_full_count));
 			if (arrived_full_count == 1)
-				text += replacer(k_text_arrived_full_singular);
+				text += replacer(k_caravan_arrived_full_singular);
 			else if (arrived_full_towns.size() == 1)
-				text += replacer(k_text_arrived_full_plural_1_town);
+				text += replacer(k_caravan_arrived_full_plural_1_town);
 			else
-				text += replacer(k_text_arrived_full_plural);
+				text += replacer(k_caravan_arrived_full_plural_multiple_towns);
 		}
 		if (!arrived_ally_towns.empty())
 		{
 			if (!text.empty())
-				text += k_text_arrival_separator;
+				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
@@ -2057,11 +2064,11 @@ void t_adventure_frame::process_arriving_caravans()
 				replacer.add_to_list("%town_list", i + 1, arrived_ally_towns[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", arrived_ally_count));
 			if (arrived_ally_count == 1)
-				text += replacer(k_text_arrived_occupied_by_ally_singular);
+				text += replacer(k_caravan_arrived_occupied_by_ally_singular);
 			else if (arrived_ally_towns.size() == 1)
-				text += replacer(k_text_arrived_occupied_by_ally_plural_1_town);
+				text += replacer(k_caravan_arrived_occupied_by_ally_plural_1_town);
 			else
-				text += replacer(k_text_arrived_occupied_by_ally_plural);
+				text += replacer(k_caravan_arrived_occupied_by_ally_plural_multiple_towns);
 		}
 		if (!text.empty())
 			ok_dialog(text);

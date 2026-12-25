@@ -12,6 +12,7 @@ between them, so one wrong field moves everything behind it.
 
     homm4-oracle show Game.h4s                  every value with its path
     homm4-oracle rebuild Game.h4s               reads, writes again, compares
+    homm4-oracle compare One.h4s Other.h4s      what is different, by names
 
 ## The order of the file
 
@@ -146,8 +147,8 @@ A creature of an army has its side and place there, and not its own number; one 
 
 ## What is written without being set
 
-Two saved games of the same moment differ in their bytes. The lists call the fields that do it `Unset` and `Clock`; `show`
-marks them, and a comparison passes them by. The original game was played twice with the same moves and the same random
+Two saved games of the same moment differ in their bytes. The lists call the fields that do it `Unset`, `Sometimes` and
+`Clock`; `show` marks them, and `compare` counts them without taking them for a difference. The original game was played twice with the same moves and the same random
 numbers, and saved 13 times each: no two files had the same bytes, and all 13 pairs were equal but for these fields.
 
 | Where | What | Why |
@@ -157,7 +158,7 @@ numbers, and saved 13 times each: no two files had the same bytes, and all 13 pa
 | spells of a mage guild | 3 bytes for each | behind a `bool` too |
 | spells on a creature in a combat | 2 and 1 bytes for each | between numbers of different size |
 | creature in a combat | 8 bytes | two numbers that nothing sets or asks for |
-| steps of a way in the replay | 3 numbers | the search for a human player does not set them |
+| steps of a way in the replay | 3 numbers, `Sometimes` | the search for a human player does not set them |
 | the same before version 42 | also the address of a creature | the step was written as it lay in memory |
 | army | when its action began | milliseconds since the computer was started |
 

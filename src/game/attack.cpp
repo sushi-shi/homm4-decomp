@@ -172,11 +172,12 @@ void t_attack::check_random_curse()
 
 	for (i = 0; i < sizeof(curses) / sizeof(curses[0]); i++)
 	{
-		if (can_affect(*m_attacker, curses[i], *target) && !target->is_active(curses[i]))
-		{
-			candidates.push_back(curses[i]);
-			count++;
-		}
+		if (!can_affect(*m_attacker, curses[i], *target))
+			continue;
+		if (target->is_active(curses[i]))
+			continue;
+		candidates.push_back(curses[i]);
+		count++;
 	}
 	if (candidates.empty())
 		return;
@@ -256,8 +257,9 @@ static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counte
 	{
 		t_combat_action_message            message(*attacker, k_text_stone_gaze, k_combat_action_message_priority_2);
 		t_counted_ptr<t_stoning_animation> animation = new t_stoning_animation(*target, count);
+		t_battlefield&                     battlefield = target->get_battlefield();
 
-		target->get_battlefield().start_animation(*target, k_spell_stone_gaze, message);
+		battlefield.start_animation(*target, k_spell_stone_gaze, message);
 		animation->display_action_message(message);
 		target->set_animation(animation);
 	}
@@ -361,85 +363,82 @@ void t_attack::resolve()
 			}
 		}
 	}
-	if (m_is_ranged || target == 0)
-		return;
-	if (m_attacker->has_ability(k_ability_aging))
-		cast_and_mirror(m_attacker, target, k_spell_aging, "");
-	if (m_attacker->has_ability(k_ability_blinding)
-	    && m_battlefield->get_random()(100, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_blinding)
-	           < 30)
-		cast_and_mirror(m_attacker, target, k_spell_blind, "");
-	if (m_attacker->has_ability(k_ability_curse))
-		cast_and_mirror(m_attacker, target, k_spell_curse, "");
-	check_freeze(*m_battlefield, m_attacker, target);
-	if (m_attacker->has_ability(k_ability_devouring))
+	if (!m_is_ranged && target != 0)
 	{
-		int count = 0;
-		int i;
-
-		if (m_attacker_count > 100)
+		if (m_attacker->has_ability(k_ability_aging))
+			cast_and_mirror(m_attacker, target, k_spell_aging, "");
+		if (m_attacker->has_ability(k_ability_blinding)
+		    && m_battlefield->get_random()(100, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_blinding)
+		           < 30)
+			cast_and_mirror(m_attacker, target, k_spell_blind, "");
+		if (m_attacker->has_ability(k_ability_curse))
+			cast_and_mirror(m_attacker, target, k_spell_curse, "");
+		check_freeze(*m_battlefield, m_attacker, target);
+		if (m_attacker->has_ability(k_ability_devouring))
 		{
-			for (i = 0; i < 100; i++)
+			int count = 0;
+			int i;
+
+			if (m_attacker_count > 100)
 			{
-				if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
-				                                  k_combat_random_devouring)
-				    == 0)
-					count++;
+				for (i = 0; i < 100; i++)
+				{
+					if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
+					                                  k_combat_random_devouring)
+					    == 0)
+						count++;
+				}
+				count = count * m_attacker_count / 100;
 			}
-			count *= m_attacker_count;
-			count /= 100;
+			else
+			{
+				for (i = 0; i < m_attacker_count; i++)
+				{
+					if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
+					                                  k_combat_random_devouring)
+					    == 0)
+						count++;
+				}
+			}
+			if (count > (m_attacker_count + 9) / 10)
+				count = (m_attacker_count + 9) / 10;
+			if (count > 0)
+				m_battlefield->add_action(new t_devour(*m_battlefield, *m_attacker, *target, count), true);
 		}
-		else
+		if (m_attacker->has_ability(k_ability_hypnotize)
+		    && m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
+		                                         k_combat_random_hypnotize) < 3
+		    && m_battlefield->check_resistance(*m_attacker, *target, k_spell_short_hypnotism))
 		{
-			for (i = 0; i < m_attacker_count; i++)
-			{
-				if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
-				                                  k_combat_random_devouring)
-				    == 0)
-					count++;
-			}
+			t_combat_action_message message(*m_attacker, get_effect_text(k_spell_short_hypnotism), k_combat_action_message_priority_2);
+
+			target->set_spell(k_spell_short_hypnotism, message, 0, k_spell_source_cast);
+			m_battlefield->start_animation(*target, k_spell_short_hypnotism, message);
 		}
+		if (m_attacker->has_ability(k_ability_binding) && m_attacker->get_number() > 0
+		    && !target->has_ability(k_ability_insubstantial))
+		{
+			t_combat_action_message message(*m_attacker,
+			                                replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(k_spell_binding)),
+			                                k_combat_action_message_priority_2);
 
-		int maximum = (m_attacker_count + 9) / 10;
+			m_attacker->set_binding(*target, message);
+		}
+		if (m_attacker->has_ability(k_ability_lightning) && can_affect(k_spell_lightning, *target))
+		{
+			int                           damage = m_attacker_count * 30;
+			t_counted_ptr<t_combat_spell> spell;
 
-		if (count > maximum)
-			count = maximum;
-		if (count > 0)
-			m_battlefield->add_action(new t_devour(*m_battlefield, *m_attacker, *target, count), true);
-	}
-	if (m_attacker->has_ability(k_ability_hypnotize)
-	    && m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
-	                                         k_combat_random_hypnotize) < 3
-	    && m_battlefield->check_resistance(*m_attacker, *target, k_spell_short_hypnotism))
-	{
-		t_combat_action_message message(*m_attacker, get_effect_text(k_spell_short_hypnotism), k_combat_action_message_priority_2);
+			spell = create_combat_spell(*m_battlefield, k_spell_lightning);
+			spell->cast_and_mirror(target, damage);
+		}
+		if (m_attacker->is_active(k_spell_firebreathing) && can_affect(k_spell_fire_aura_effect, *target))
+		{
+			int power = m_attacker->get_effect_power(k_spell_firebreathing);
+			int damage = target->modify_spell_damage(0, power, k_spell_fire_aura_effect);
 
-		target->set_spell(k_spell_short_hypnotism, message, 0, k_spell_source_cast);
-		m_battlefield->start_animation(*target, k_spell_short_hypnotism, message);
-	}
-	if (m_attacker->has_ability(k_ability_binding) && m_attacker->get_number() > 0
-	    && !target->has_ability(k_ability_insubstantial))
-	{
-		t_combat_action_message message(*m_attacker,
-		                                replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(k_spell_binding)),
-		                                k_combat_action_message_priority_2);
-
-		m_attacker->set_binding(*target, message);
-	}
-	if (m_attacker->has_ability(k_ability_lightning) && can_affect(k_spell_lightning, *target))
-	{
-		int                           damage = m_attacker_count * 30;
-		t_counted_ptr<t_combat_spell> spell;
-
-		spell = create_combat_spell(*m_battlefield, k_spell_lightning);
-		spell->cast_and_mirror(target, damage);
-	}
-	if (m_attacker->is_active(k_spell_firebreathing) && can_affect(k_spell_fire_aura_effect, *target))
-	{
-		int damage
-		    = target->modify_spell_damage(0, m_attacker->get_effect_power(k_spell_firebreathing), k_spell_fire_aura_effect);
-
-		m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
+			m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
+		}
 	}
 }
 
@@ -525,9 +524,7 @@ void t_attack::check_vampirism()
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
 	t_battlefield&     battlefield = *m_battlefield;
 
-	if (target == 0)
-		return;
-	if (!target->is_living_creature())
+	if (target == 0 || !target->is_living_creature())
 		return;
 	if (!m_attacker->has_ability(k_ability_vampire) && !m_attacker->is_active(k_spell_vampiric_touch))
 		return;

@@ -1989,28 +1989,28 @@ t_clip_list t_map_renderer::t_impl::build_clip_list(t_vector_set<t_map_point_2d>
 	for (point = points.begin(); point != end_point; ++point)
 	{
 		t_map_point_2d tile_point = *point;
-		t_screen_point pos = m_map.get_screen_point(tile_point);
+		t_screen_point screen_point = m_map.get_screen_point(tile_point);
 
-		pos -= m_view_pos;
-		pos.x -= k_adventure_tile_width / 2;
+		screen_point -= m_view_pos;
+		screen_point.x -= k_adventure_tile_width / 2;
 
 		t_quad<t_abstract_adventure_tile_vertex const&> vertices =
 			m_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, m_view_level));
-		int left_y = pos.y + k_adventure_tile_height / 2 - vertices.left.get_height();
-		int top_y = pos.y - vertices.top.get_height();
-		int right_y = pos.y + k_adventure_tile_height / 2 - vertices.right.get_height();
-		int bottom_y = pos.y + k_adventure_tile_height - vertices.bottom.get_height();
+		int left_y = screen_point.y + k_adventure_tile_height / 2 - vertices.left.get_height();
+		int top = screen_point.y - vertices.top.get_height();
+		int right_y = screen_point.y + k_adventure_tile_height / 2 - vertices.right.get_height();
+		int bottom = screen_point.y + k_adventure_tile_height - vertices.bottom.get_height();
 
-		if (left_y < top_y)
-			top_y = left_y;
-		else if (left_y > bottom_y)
-			bottom_y = left_y;
-		if (right_y < top_y)
-			top_y = right_y;
-		else if (right_y > bottom_y)
-			bottom_y = right_y;
+		if (left_y < top)
+			top = left_y;
+		else if (left_y > bottom)
+			bottom = left_y;
+		if (right_y < top)
+			top = right_y;
+		else if (right_y > bottom)
+			bottom = right_y;
 
-		t_screen_rect rect(pos.x, top_y, pos.x + k_adventure_tile_width, bottom_y);
+		t_screen_rect rect(screen_point.x, top, screen_point.x + k_adventure_tile_width, bottom);
 
 		if (intersect(rect, view_rect))
 			result += intersection(rect, view_rect);
@@ -2030,35 +2030,35 @@ t_clip_list t_map_renderer::t_impl::build_clip_list_for_shroud(t_vector_set<t_ma
 	for (point = points.begin(); point != end_point; ++point)
 	{
 		t_map_point_2d tile_point = *point;
-		t_screen_point pos = m_map.get_screen_point(tile_point);
+		t_screen_point screen_point = m_map.get_screen_point(tile_point);
 
-		pos -= m_view_pos;
-		pos.x -= k_adventure_tile_width / 2;
+		screen_point -= m_view_pos;
+		screen_point.x -= k_adventure_tile_width / 2;
 
 		t_quad<t_abstract_adventure_tile_vertex const&> vertices =
 			m_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, m_view_level));
-		int left_y = pos.y + k_adventure_tile_height / 2 - vertices.left.get_height();
-		int top_y = pos.y - vertices.top.get_height();
-		int right_y = pos.y + k_adventure_tile_height / 2 - vertices.right.get_height();
-		int bottom_y = pos.y + k_adventure_tile_height - vertices.bottom.get_height();
+		int left_y = screen_point.y + k_adventure_tile_height / 2 - vertices.left.get_height();
+		int top = screen_point.y - vertices.top.get_height();
+		int right_y = screen_point.y + k_adventure_tile_height / 2 - vertices.right.get_height();
+		int bottom = screen_point.y + k_adventure_tile_height - vertices.bottom.get_height();
 
-		if (left_y < top_y)
-			top_y = left_y;
-		else if (left_y > bottom_y)
-			bottom_y = left_y;
-		if (right_y < top_y)
-			top_y = right_y;
-		else if (right_y > bottom_y)
-			bottom_y = right_y;
+		if (left_y < top)
+			top = left_y;
+		else if (left_y > bottom)
+			bottom = left_y;
+		if (right_y < top)
+			top = right_y;
+		else if (right_y > bottom)
+			bottom = right_y;
 
 		t_map_margin_type margin_type = compute_tile_point_margin_type(m_map, tile_point);
 
 		if (margin_type == k_map_margin_top)
-			top_y = -k_max_tile_height - m_view_pos.y;
+			top = -k_max_tile_height - m_view_pos.y;
 		else if (margin_type == k_map_margin_bottom)
-			bottom_y = m_map.get_view_size().y - m_view_pos.y;
+			bottom = m_map.get_view_size().y - m_view_pos.y;
 
-		t_screen_rect rect(pos.x, top_y, pos.x + k_adventure_tile_width, bottom_y);
+		t_screen_rect rect(screen_point.x, top, screen_point.x + k_adventure_tile_width, bottom);
 
 		if (intersect(rect, view_rect))
 			result += intersection(rect, view_rect);

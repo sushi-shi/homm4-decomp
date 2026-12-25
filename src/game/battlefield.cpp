@@ -5168,19 +5168,6 @@ void t_battlefield::start_animation(t_combat_creature& creature, t_spell spell, 
 	creature.set_spell_animation(window);
 }
 
-VA(0x005758b0, 0x20)
-t_counted_ptr<t_spell_effect_window> t_combat_creature::get_spell_animation() const
-{
-	return m_spell_animation;
-}
-
-VA(0x005758d0, 0x82)
-void t_combat_creature::set_spell_animation(t_counted_ptr<t_spell_effect_window> window)
-{
-	m_spell_animation = window;
-	change_active_spell_effect();
-}
-
 VA(0x00575960, 0x108)
 void t_battlefield::start_animation(t_combat_creature& creature, t_spell spell, t_combat_action_message const& message)
 {

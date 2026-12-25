@@ -8,7 +8,7 @@
 #include <string>
 
 #include "cached_ptr.h"
-#include "adventure_object.h"
+#include "abstract_adv_object.h"
 #include "copy_on_write_ptr.h"
 #include "owned_ptr.h"
 #include "player_color.h"

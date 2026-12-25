@@ -11,7 +11,7 @@
 #include "run_combat.h"
 #include "streambuf_operators.h"
 #include "va.h"
-#include <iostream>
+#include "debug_message.h"
 
 VA(0x00610450, 0x142)
 t_combat_results_listener::t_combat_results_listener(t_combat_context& context, unsigned long player_id,
@@ -137,6 +137,7 @@ void t_combat_results_listener::message_processed()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		set_default_results();
 	}
 	apply_results();

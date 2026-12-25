@@ -204,6 +204,7 @@ mac	rva	name	how
 0x181b0	0x22c40	??1t_adjusted_bitmap_cache_data@@UAE@XZ	unit
 0x18250	0x22b80	??0t_adjusted_bitmap_cache_data@@QAE@ABV?$t_abstract_cache@Vt_bitmap_group@@@@H@Z	unit
 0x182c0	0x232f0	??1?$t_abstract_cache_data@Vt_bitmap_group@@@@UAE@XZ	calls
+0x18620	-	?update_state@t_adv_abandoned_mine@@UAEXXZ	read
 0x18680	-	?get_anti_stealth_level@t_adv_abandoned_mine@@UBE?AW4t_skill_mastery@@XZ	unit
 0x186b0	0x27770	?ai_activation_value_drop@t_adv_abandoned_mine@@UBEMABVt_creature_array@@@Z	unit
 0x18770	0x274c0	?process_triggerable_events@t_adv_abandoned_mine@@UAE_NAAVt_adventure_map@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	unit
@@ -213,6 +214,7 @@ mac	rva	name	how
 0x191a0	0x26d20	?process_new_day@t_adv_abandoned_mine@@UAEXXZ	unit
 0x191e0	0x26ce0	?place@t_adv_abandoned_mine@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z	unit
 0x19250	0x26cb0	?initialize@t_adv_abandoned_mine@@UAEXAAVt_adventure_map@@@Z	unit
+0x192b0	-	?on_event_record_start@t_adv_abandoned_mine@@UAEXXZ	read
 0x19320	-	?read_postplacement@t_adv_abandoned_mine@@UAEXAAVt_adventure_map@@@Z	unit
 0x19350	0x26c70	?preplacement@t_adv_abandoned_mine@@UAE_NAAVt_adventure_map@@H@Z	unit
 0x193e0	0x26ba0	?ai_value@t_adv_abandoned_mine@@UBEMABVt_adventure_ai@@ABVt_creature_array@@H@Z	unit
@@ -781,6 +783,9 @@ mac	rva	name	how
 0x84270	0x9bf60	?get_cannot_act_text@t_adventure_event_playback@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	unit
 0x842d0	0x9bf10	?resume@t_adventure_event_playback@@UAEXXZ	unit
 0x84370	0x9bed0	?pause@t_adventure_event_playback@@UAEXXZ	unit
+0x843e0	-	?can_be_paused@t_adventure_event_playback@@UBE_NXZ	read
+0x843f0	-	?can_be_stopped@t_adventure_event_playback@@UBE_NXZ	read
+0x84400	0x9bea0	?is_playing@t_adventure_event_playback@@UBE_NXZ	read
 0x84460	0x9be80	?play_event@t_adventure_event_playback@@UAEXPAVt_adventure_event_base@@@Z	unit
 0x844a0	0x9bdf0	?adventure_event_finished@t_adventure_event_playback@@UAEXPAVt_adventure_event_base@@@Z	unit
 0x84590	0x9bdb0	?on_idle@t_adventure_event_playback@@EAEXXZ	table
@@ -881,7 +886,7 @@ mac	rva	name	how
 0x90eb0	-	?get_map_window@t_adventure_frame@@QBEPAVt_adventure_map_window@@XZ	calls
 0x90ec0	0xbd620	?menu_click@t_adventure_frame@@UAE_NH@Z	table
 0x919a0	0xbbc50	?create_artifact_cheat@@YA_NHAAVt_artifact@@@Z	unit
-0x941f0	0x28c630	?can_act@t_adventure_frame@@QBE_NXZ	calls
+0x941f0	0xbbb20	?get_cannot_act_text@t_adventure_frame@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	read
 0x94250	0xbb8e0	?replay_turn_finish@t_adventure_frame@@QAEXXZ	unit
 0x94490	0xbb530	?replay_turn@t_adventure_frame@@QAEXXZ	calls
 0x94770	0xbb2c0	?refresh_path@t_adventure_frame@@QAEXXZ	calls
@@ -2092,7 +2097,7 @@ mac	rva	name	how
 0x18efa0	0x168680	?get_direction@@YA?AW4t_direction@@ABVt_combat_object_base@@Ut_map_point_2d@@01@Z	unit
 0x18f060	0x167ef0	?set_acting@t_battlefield@@IAE_NPAVt_combat_creature@@@Z	unit
 0x18fa00	-	??4?$t_counted_ptr@Vt_combat_ai_melee_action@@@@QAEAAV0@ABV0@@Z	calls
-0x18fb20	0x167d00	?remote_action_started@t_battlefield@@QAEXI@Z	calls
+0x18fb20	0x167d00	?remote_action_started@t_battlefield@@QAEXK@Z	calls
 0x18fdd0	0x167ca0	?animation_ended@t_battlefield@@QAEXPAVt_counted_animation@@@Z	calls
 0x18fe20	0x167c30	?animation_started@t_battlefield@@QAEXPAVt_counted_animation@@@Z	calls
 0x18fe70	0x1679f0	?check_regeneration@t_battlefield@@IAE_NAAVt_combat_creature@@@Z	unit
@@ -3324,7 +3329,7 @@ mac	rva	name	how
 0x250f10	0x2353f0	?net_send_begin_ranged_attack@t_combat_window@@QAEXABVt_combat_target@@@Z	calls
 0x251190	0x235190	?net_send_begin_move@t_combat_window@@QAEXABUt_map_point_2d@@@Z	unit
 0x2513c0	0x234f70	?net_send_first_action_received@t_combat_window@@AAEXXZ	unit
-0x2515e0	0x234c80	?net_send_action_started@t_combat_window@@QAEXI@Z	unit
+0x2515e0	0x234c80	?net_send_action_started@t_combat_window@@QAEXK@Z	unit
 0x2518a0	0x234a10	?net_drop_player@t_combat_window@@AAEXPAVt_network_message@@@Z	unit
 0x251a70	0x234610	?process_retreat_messages@t_combat_window@@QAEXXZ	unit
 0x251d80	0x234140	?process_action_messages@t_combat_window@@QAEXXZ	unit
@@ -5220,6 +5225,7 @@ mac	rva	name	how
 0x3f82e0	0x3d2ee0	?write@t_ownable_event@@IBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	calls
 0x3f8350	0x3d2de0	?read@t_ownable_event@@IAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z	calls
 0x3f84e0	-	??A?$bitset@$06@std@@QBE_NI@Z	calls
+0x3f88f0	-	?update_state@t_ownable_garrisonable_adv_object@@UAEXXZ	read
 0x3f8940	0x3d6a30	?select_on_map@t_ownable_garrisonable_adv_object@@UAE_NXZ	unit
 0x3f89e0	0x3d67d0	?place_gravestone@t_ownable_garrisonable_adv_object@@IAEXXZ	calls
 0x3f8cd0	0x3d61d0	?run_garrison_dialog@t_ownable_garrisonable_adv_object@@QAEXPAVt_army@@@Z	unit
@@ -5236,6 +5242,7 @@ mac	rva	name	how
 0x3fa170	0x3d52f0	?initialize@t_ownable_garrisonable_adv_object@@UAEXAAVt_adventure_map@@@Z	unit
 0x3fa1f0	0x3d5280	?set_owner@t_ownable_garrisonable_adv_object@@UAEXH@Z	unit
 0x3fa270	0x3d5250	?process_new_day@t_ownable_garrisonable_adv_object@@UAEXXZ	unit
+0x3fa2c0	-	?on_event_record_start@t_ownable_garrisonable_adv_object@@UAEXXZ	read
 0x3fa330	0x3d5240	?read_postplacement@t_ownable_garrisonable_adv_object@@UAEXAAVt_adventure_map@@@Z	unit
 0x3fa360	0x3d51d0	?preplacement@t_ownable_garrisonable_adv_object@@UAE_NAAVt_adventure_map@@H@Z	unit
 0x3fa430	0x3d4fd0	?write_events@t_ownable_garrisonable_adv_object@@ABE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	unit
@@ -5425,6 +5432,7 @@ mac	rva	name	how
 0x415d90	0x3ee020	?right_click@t_quest_origin_site@@UAEXABUt_mouse_event@@PAVt_adventure_frame@@@Z	unit
 0x415ff0	0x3edef0	?get_name@t_quest_origin_site@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	unit
 0x416020	0x3ede40	?place@t_quest_origin_site@@MAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z	unit
+0x416420	-	?on_event_record_start@t_quest_origin_site@@UAEXXZ	read
 0x416490	0x3edb30	?initialize@t_quest_origin_site@@UAEXAAVt_adventure_map@@@Z	unit
 0x416d40	-	??0t_quest_gate@@QAE@ABVt_stationary_adventure_object@@@Z	calls
 0x417940	0x3efef0	?read@?$t_script_simple_expression@Vt_abstract_script_boolean_expression@@@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z	table
@@ -5611,6 +5619,8 @@ mac	rva	name	how
 0x4350e0	-	?update_state@t_sanctuary@@UAEXXZ	unit
 0x435130	0x40bd50	?place@t_sanctuary@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z	unit
 0x435190	0x40bce0	?set_owner@t_sanctuary@@UAEXH@Z	unit
+0x435210	-	?on_end_turn@t_sanctuary@@UAEXXZ	read
+0x435250	0x40bcc0	?on_begin_turn@t_sanctuary@@UAEXXZ	read
 0x435290	-	?on_event_record_start@t_sanctuary@@UAEXXZ	unit
 0x435300	-	?read_postplacement@t_sanctuary@@UAEXAAVt_adventure_map@@@Z	unit
 0x435340	0x40bc90	?initialize@t_sanctuary@@UAEXAAVt_adventure_map@@@Z	unit
@@ -6515,6 +6525,7 @@ mac	rva	name	how
 0x4b0200	0x48ab80	?on_towns_changed@t_thieves_guild_window@@UAEXXZ	table
 0x4b0310	0x48aa80	?on_armies_changed@t_thieves_guild_window@@UAEXXZ	table
 0x4b0420	-	?close_dialog@t_thieves_guild_window@@UAEXXZ	table
+0x4b0450	-	?ok_clicked@t_thieves_guild_window@@IAEXPAVt_button@@@Z	read
 0x4b0480	0x48a5c0	?show_army_bars@t_thieves_guild_window@@IAEXAAVt_adventure_map@@@Z	unit
 0x4b07d0	0x48a0d0	?show_income_bars@t_thieves_guild_window@@IAEXAAVt_adventure_map@@@Z	unit
 0x4b0b50	0x489bb0	?show_town_bars@t_thieves_guild_window@@IAEXAAVt_adventure_map@@@Z	calls
@@ -8027,6 +8038,7 @@ mac	rva	name	how
 0x605340	0x2ddd20	?set_map_header@t_network_setup@@AAEXABVt_map_header@@@Z	calls
 0x605790	0x2ddc10	?find_rect@t_network_setup@@QBE?AUt_screen_rect@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	calls
 0x605820	0x2dda40	?on_close@t_network_setup@@UAEXXZ	table
+0x6058d0	-	?back_clicked@t_network_setup@@AAEXPAVt_button@@@Z	read
 0x605900	0x2dd7b0	?begin@t_network_setup@@AAEXPAVt_button@@@Z	unit
 0x605c40	0x2dd4c0	?initialize@t_network_setup@@AAEXPAVt_window@@@Z	calls
 0x606020	0x2dd2a0	??1t_network_setup@@UAE@XZ	unit
@@ -8047,6 +8059,7 @@ mac	rva	name	how
 0x60c160	0x48c530	?stop@t_timed_callback@@QAEXXZ	unit
 0x60c190	0x48c4f0	??0t_timed_callback@@QAE@XZ	unit
 0x60c240	0x3b590	?get_opponent@t_adv_coliseum@@QBE?AV?$t_counted_ptr@Vt_creature@@@@ABVt_creature_stack@@_N@Z	calls
+0x60c380	-	?visit@t_adv_coliseum@@MAEXPAVt_hero@@@Z	read
 0x60c390	0x3a900	?activate_trigger@t_adv_coliseum@@UAEXPAVt_army@@ABUt_adv_map_point@@W4t_direction@@PAVt_adventure_frame@@@Z	unit
 0x60cff0	0x3a660	??0t_adv_coliseum@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	unit
 0x60d1e0	-	?push_back@?$vector@Ut_coliseum_hero@@V?$allocator@Ut_coliseum_hero@@@std@@@std@@QAEXABUt_coliseum_hero@@@Z	calls
@@ -8176,11 +8189,13 @@ mac	rva	name	how
 0x61b550	0x2bef30	?show_learned_spells@@YAXPAVt_window@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z	unit
 0x61b9c0	0x2ca270	?get_ip_address@t_network_direct_connect@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	calls
 0x61b9d0	0x2c9b70	?create_text@t_network_direct_connect@@IAEXXZ	unit
+0x61bef0	-	?cancel_clicked@t_network_direct_connect@@IAEXPAVt_button@@@Z	read
 0x61bf20	0x2c98d0	?ok_clicked@t_network_direct_connect@@IAEXPAVt_button@@@Z	unit
 0x61bfa0	0x2c9140	??0t_network_direct_connect@@QAE@PAVt_window@@@Z	unit
 0x61cb20	-	??R?$t_bound_handler_1@Vt_network_direct_connect@@PAVt_button@@@@UAEXPAVt_button@@@Z	table
 0x61d640	0x2cbf00	?create_windows@t_host_game@@IAEXPAVt_window@@@Z	unit
 0x61f0e0	0x2cbc00	?scrollbar_move@t_host_game@@IAEXPAVt_scrollbar@@H@Z	unit
+0x61f180	-	?cancel_clicked@t_host_game@@IAEXPAVt_button@@@Z	read
 0x61f1b0	0x2cbbe0	?get_game_info@t_host_game@@QBE?AV?$t_counted_ptr@Ut_network_game_info@@@@XZ	calls
 0x61f1e0	0x2cb3c0	?create_game_info@t_host_game@@IAE_NXZ	unit
 0x61f850	0x2cb110	??0t_host_game@@QAE@PAVt_window@@_N@Z	unit
@@ -8196,6 +8211,7 @@ mac	rva	name	how
 0x623050	0x2d1a30	?create_buttons@t_network_join@@AAEXXZ	unit
 0x6258a0	0x2d1880	?get_server@t_network_join@@ABE?AUt_server_info@@H@Z	calls
 0x625e90	0x2d0ec0	?select_server@t_network_join@@AAEXH@Z	unit
+0x6260f0	-	?back_clicked@t_network_join@@AAEXPAVt_button@@@Z	read
 0x626160	0x2d0970	?join_clicked@t_network_join@@AAEXPAVt_button@@@Z	unit
 0x626570	0x2d08e0	?on_close@t_network_join@@UAEXXZ	table
 0x626610	0x2d0700	?enumerate_servers@t_network_join@@AAEXXZ	unit
@@ -8227,6 +8243,7 @@ mac	rva	name	how
 0x62e160	0x2e8c20	?write@t_player_panel@t_network_setup@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	unit
 0x62e300	0x2e8710	?initialize_frame_names@t_player_panel@t_network_setup@@CAXXZ	calls
 0x62e630	-	?get_name_window@t_player_panel@t_network_setup@@QBEPAVt_text_edit_window@@XZ	calls
+0x62e640	-	?get_alignment@t_player_panel@t_network_setup@@QBEHXZ	read
 0x62e650	0x2e8700	?get_alignment_down_button@t_player_panel@t_network_setup@@QBEPAVt_button@@XZ	calls
 0x62e660	-	?get_alignment_up_button@t_player_panel@t_network_setup@@QBEPAVt_button@@XZ	calls
 0x62e670	0x2e86f0	?get_ready_button@t_player_panel@t_network_setup@@QBEPAVt_toggle_button@@XZ	calls
@@ -8240,6 +8257,7 @@ mac	rva	name	how
 0x62e790	0x2e8530	?set_name_dimmed@t_player_panel@t_network_setup@@QAEX_N@Z	calls
 0x62e830	0x2e81c0	?set_pressed@@YAXPAVt_button@@_N@Z	calls
 0x62f550	0x2ee2c0	?close_with_result@t_dialog_password@@QAEXH@Z	calls
+0x62f580	-	?cancel_clicked@t_dialog_password@@AAEXXZ	read
 0x62f5b0	0x2ee140	?ok_clicked@t_dialog_password@@AAEXXZ	unit
 0x62f620	0x2ee040	??1t_dialog_password@@UAE@XZ	unit
 0x62f750	0x2ed2f0	??0t_dialog_password@@QAE@_NW4t_player_color@@PAVt_window@@@Z	unit
@@ -8272,6 +8290,9 @@ mac	rva	name	how
 0x634ac0	0x2588a0	??1t_data_lock@@QAE@XZ	calls
 0x634cd0	0x3a7490	?get_player_number@t_network_event_playback@@UBEHXZ	unit
 0x634d10	0x3a7340	?get_cannot_act_text@t_network_event_playback@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	unit
+0x634d70	-	?can_be_paused@t_network_event_playback@@UBE_NXZ	read
+0x634d80	-	?can_be_stopped@t_network_event_playback@@UBE_NXZ	read
+0x634d90	0x3a7330	?is_playing@t_network_event_playback@@UBE_NXZ	read
 0x634db0	0x3a7260	?add_event@t_network_event_playback@@QAEXV?$t_counted_ptr@Vt_adventure_event_base@@@@@Z	unit
 0x634e40	0x3a7220	?on_idle@t_network_event_playback@@EAEXXZ	table
 0x634ec0	0x3a7150	?adventure_event_finished@t_network_event_playback@@UAEXPAVt_adventure_event_base@@@Z	unit
@@ -8286,7 +8307,7 @@ mac	rva	name	how
 0x636950	-	?read@t_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAVt_adventure_map@@AAVt_saved_combat@@@Z	table
 0x636960	0x3a59b0	?keeps_artifacts@t_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@UBE_NXZ	table
 0x636970	-	?get_type@t_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@UBE?AW4t_combat_context_type@@XZ	table
-0x636980	-	??0t_creature_array_wrapper_with_grail_data@?%C:\Work\game\network_combat.cpp731931284@@QAE@PAVt_adventure_map@@H@Z	calls
+0x636980	0x3a5880	?create_army@t_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@QAE?AV?$t_counted_ptr@Vt_creature_array_wrapper_with_grail_data@?%C:\Work\game\network_combat.cpp731931284@@@@_NPAVt_adventure_map@@H@Z	read
 0x636af0	0x3a57d0	?get_grail_data@t_creature_array_wrapper_with_grail_data@?%C:\Work\game\network_combat.cpp731931284@@UBEABVt_abstract_grail_data_source@@XZ	table
 0x636dc0	-	?get_description@t_network_application_description@@QBEPAU_DPN_APPLICATION_DESC@@XZ	calls
 0x636dd0	0x3a5760	?set_max_players@t_network_application_description@@QAEXH@Z	calls

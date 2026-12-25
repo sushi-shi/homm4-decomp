@@ -257,6 +257,15 @@ void t_sanctuary::read_postplacement(t_adventure_map& map)
 	t_creature_array::read_postplacement(map);
 }
 
+// Evidence: folded with t_creature_bank::on_event_record_start. The Mac version has it
+// at this place (0x435290).
+void t_sanctuary::on_event_record_start()
+{
+	t_owned_adv_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
+}
+
 VA(0x0080bcc0, 0x14)
 void t_sanctuary::on_begin_turn()
 {
@@ -280,28 +289,21 @@ void t_sanctuary::set_owner(int player_number)
 		get_owner()->add(this);
 }
 
-// Evidence: folded with t_adv_dwelling::update_state.
-void t_sanctuary::update_state()
-{
-	t_owned_adv_object::update_state();
-	if (m_map != 0)
-		m_map->record_update_event(this, false);
-}
-
-// Evidence: folded with t_creature_bank::on_event_record_start.
-void t_sanctuary::on_event_record_start()
-{
-	t_owned_adv_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
-		m_map->cache_adventure_object_state(this);
-}
-
 VA(0x0080bd50, 0x44)
 void t_sanctuary::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_owned_adv_object::place(map, point);
 	if (get_owner_number() >= 0)
 		get_owner()->add(this);
+}
+
+// Evidence: folded with t_adv_dwelling::update_state. The Mac version has it at
+// this place (0x4350e0).
+void t_sanctuary::update_state()
+{
+	t_owned_adv_object::update_state();
+	if (m_map != 0)
+		m_map->record_update_event(this, false);
 }
 
 t_skill_mastery t_sanctuary::get_anti_stealth_level() const

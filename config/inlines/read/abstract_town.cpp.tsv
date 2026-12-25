@@ -39,7 +39,7 @@ t_abstract_town::read_timed_events_from_map(std::streambuf &, int)	d4f520d0a61c	
 t_abstract_town::read_triggerable_events_from_map(std::streambuf &, int)	6a4430480bb4	read beside 2002, nothing lost
 t_abstract_town::remove_hero_from_nobility_list(t_hero *)	7637c3be7a59	read beside 2002, nothing lost
 t_abstract_town::set_owner(int)	15d73f6f8590	read beside 2002, nothing lost
-t_abstract_town::t_abstract_town(const std::string &)	0cfaa4954568	open: 10 bytes more at the call of fill. Names for both ends of the range give the length of 2002, but the release falls to 87.78 with both compilers, so they are out; one argument more (another member, 10 bytes) would fit as well
+t_abstract_town::t_abstract_town(const std::string &)	0cfaa4954568	open; not looked at again on 25 December; untried: nothing beyond the note; before: open: 10 bytes more at the call of fill. Names for both ends of the range give the length of 2002, but the release falls to 87.78 with both compilers, so they are out; one argument more (another member, 10 bytes) would fit as well
 t_abstract_town::t_abstract_town(t_abstract_town *)	7af81115047c	read beside 2002, nothing lost
 t_abstract_town::write(std::streambuf &) const	197cc5e50a80	read beside 2002, nothing lost
 t_abstract_town::write_events(std::streambuf &) const	ea65fe36d86d	read beside 2002, nothing lost

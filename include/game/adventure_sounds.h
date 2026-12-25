@@ -9,7 +9,6 @@
 #include "cached_ptr.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
-#include "sound.h"
 // Nothing here names a t_sound_cache.
 //
 // Evidence: in the debug build t_abstract_cache<t_sound> is complete before
@@ -18,6 +17,8 @@
 
 class t_adventure_map;
 class t_adventure_object;
+class t_playing_sound;
+class t_sound;
 
 // Evidence: the names are those of the table 0x00a996b0, "dialogue.abandoned_mine" and so on.
 // Two more follow the button.

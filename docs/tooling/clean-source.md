@@ -34,7 +34,7 @@ Comments go by rules, one sentence at a time ([comments.py](../../scripts/homm4/
 | `// SIZE(type, bytes)` | goes |
 | `Dead in retail (never called)` and its like | `Never called`, `Never read`, `Unreachable`, `Unused`, `Redundant`, `Debug only` |
 | `Retail bug:` | stays |
-| `FLAGGED FOR CLEANUP (accepted for 100%): X. ...`, `Chosen for the match, not proven: X. ...` | `Ours, not proven: X.` |
+| `FLAGGED FOR CLEANUP (accepted for 100%): X. ...`, `Chosen for the match, not proven: X. ...` | `Ours, not proven: X.`, or without X if that is about the debug build |
 | `FLAGGED FOR CLEANUP (a placeholder): X. ...`, `PLACEHOLDER (...): X. ...` | `A placeholder: X.` |
 | `X is chosen, not proven: ...`, also behind `Evidence:` | `X is ours, not proven.` |
 
@@ -56,7 +56,7 @@ one is no longer so (`UNFINISHED` in [source.py](../../scripts/homm4/clean/sourc
 Bink's and Miles's import libraries are made as here. SmartHeap and one function of Miles are not free. The usual build has two small
 files for them, `src/libraries/smartheap.cpp` on top of the C runtime and `miles.cpp`. The exact build cuts them out of the reader's own
 executable, by the tables of `cmake/stand-ins/`: places, names and relocations of the objects that `homm4 link` uses, without a byte of
-them.
+them. A function that LINK dropped has `-` for its place, and `tools/retail_inputs.py` writes it without code, as `homm4 link` does.
 
 ## The exact build
 

@@ -2705,6 +2705,10 @@ SOURCE=..\..\include\game\abbreviate_number.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\abstract_adv_actor.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\abstract_adv_object.h
 # End Source File
 # Begin Source File
@@ -2930,6 +2934,10 @@ SOURCE=..\..\include\game\adv_move_booster.h
 # Begin Source File
 
 SOURCE=..\..\include\game\adv_obelisk.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\adv_obelisk_marker.h
 # End Source File
 # Begin Source File
 
@@ -4905,6 +4913,10 @@ SOURCE=..\..\include\game\paint_surface.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\palette_creator.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\password_challenge_listener.h
 # End Source File
 # Begin Source File
@@ -5054,6 +5066,10 @@ SOURCE=..\..\include\game\random_monster_experience.h
 # Begin Source File
 
 SOURCE=..\..\include\game\random_names.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\random_number_generator.h
 # End Source File
 # Begin Source File
 
@@ -5478,6 +5494,10 @@ SOURCE=..\..\include\game\simple_dialog.h
 # Begin Source File
 
 SOURCE=..\..\include\game\simulated_combat.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\simulated_combat_creature.h
 # End Source File
 # Begin Source File
 

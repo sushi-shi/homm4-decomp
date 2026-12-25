@@ -8,7 +8,7 @@
 #include <string.h>
 
 #include <algorithm>
-#include <iostream>
+#include "debug_message.h"
 
 #include "abstract_combat_ai_action.h"
 #include "abstract_grail_data_source.h"
@@ -64,6 +64,7 @@
 #include "combat_user_action.h"
 #include "combat_window.h"
 #include "compound_object.h"
+#include "compound_object_model.h"
 #include "convert_16_bit.h"
 #include "counted_animation.h"
 #include "creature.h"
@@ -2103,7 +2104,7 @@ void t_battlefield::animation_ended(t_counted_animation* animation)
 }
 
 VA(0x00567d00, 0x1ed)
-void t_battlefield::remote_action_started(unsigned int action_id)
+void t_battlefield::remote_action_started(unsigned long action_id)
 {
 	t_counted_ptr<t_battlefield> reference = this;
 
@@ -2628,10 +2629,7 @@ void t_battlefield::missile_impact(t_combat_creature& creature, t_direction dire
 		return;
 	}
 	if (creature.get_new_damage() >= creature.get_total_hits())
-	{
-		if (direction != creature.get_current_direction())
-			set_current_direction(creature, direction);
-	}
+		set_current_direction(creature, direction);
 	else
 	{
 		t_direction              new_direction = creature.get_current_direction();
@@ -4268,7 +4266,8 @@ void t_battlefield::add_threat(t_combat_creature* creature)
 	t_map_point_2d            point;
 	bool const*               cell = footprint.get();
 	t_direction const*        angle = footprint.get_angles(); // Dead in retail (never read)
-	int                       border = (size - creature->get_footprint_size()) / 2;
+	int                       creature_size = creature->get_footprint_size();
+	int                       border = (size - creature_size) / 2;
 
 	position.row -= border;
 	position.column -= border;
@@ -4628,9 +4627,10 @@ void t_battlefield::end_combat()
 			}
 			catch (std::exception& error)
 			{
-				std::string text("send_remote_combat_completed threw exception "); // Dead in retail (never read)
+				std::string text("send_remote_combat_completed threw exception ");
 
 				text += error.what();
+				DEBUG_MESSAGE(text.c_str());
 			}
 		}
 	}
@@ -5136,8 +5136,7 @@ void t_battlefield::start_animation(t_combat_creature& creature, t_spell spell, 
 	if (animation == 0)
 	{
 		m_spell = 0;
-		if (handler != 0)
-			handler(0);
+		handler(0);
 		return;
 	}
 
@@ -6359,7 +6358,7 @@ int t_battlefield::calculate_surrender_cost(bool defender) const
 
 	if (percentage > get_diplomacy_surrender_percentage(diplomacy))
 		percentage = get_diplomacy_surrender_percentage(diplomacy);
-	cost = cost * percentage * 0.01;
+	cost = cost * percentage / 100.0;
 	return cost;
 }
 

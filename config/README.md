@@ -21,6 +21,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `inlines/read/FILE.tsv` | functions that somebody has read beside them: `name hash note` | `homm4 sema inlines --read` |
 | `reviews/bss-names.tsv` | variables whose name of ours does not fit their place in `.bss`, with the names that do, and what was tried: `unit key name scope window state names remark`; none is proven | hand |
 | `reviews/absent.tsv` | ordinary and static functions of the debug build that our source lacks: `unit name verdict ours reason` | hand |
+| `reviews/link-candidates.tsv` | functions that LINK may have seen and our objects lack or have as another kind: `question unit function size relocations place likely evidence`; [leads](../docs/todos/leads.md) | hand |
 | `reviews/debt.tsv` | places that `homm4 debt` finds and that stay, with the reason: `kind file text reason` | hand |
 | `reviews/files.tsv` | game files that were read whole and judged: `file functions changed left` | hand |
 | `reviews/name-review.tsv` | names of the source that no witness of the original has: `kind name file hint` | `homm4 name-review --write` |
@@ -33,12 +34,15 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/link-order.tsv` | which unit owns which addresses | `homm4 link-order --write` |
 | `retail/unit-names.tsv` | units that no symbol names | hand |
 | `retail/names.tsv` | names that no source line can claim | hand |
+| `retail/smartheap.tsv` | the functions of SmartHeap's 18 objects with the vendor's names: those of the program, and those that LINK dropped with a length and what they name | hand, from other versions of the library |
 | `retail/folds.tsv` | further names of functions that the linker folded, with the reason | hand |
 | `retail/imports/*.c`, `*.def` | the exports of the DLLs of Bink and Miles as empty functions: LINK makes the import libraries from them | from the two DLLs of the game |
 | `retail/stand-ins.tsv` | ranges of the executable that stand for vendor libraries we do not have | hand |
 | `retail/gaps.tsv` | data of the executable for which our source has no variable: `section start end before after read conclusion` | hand |
 | `retail/second-pairs.tsv` | functions of the Chinese edition whose pair the two programs do not tell by themselves: `rva there what` | hand |
 | `retail/editor-pairs.tsv` | functions that LINK dropped from the game and that its campaign editor has: `unit there name`; `homm4 second-target --editor --find` proposes rows | hand |
+| `retail/editor-units.tsv` | where that editor has the 102 units of the game that it compiled itself: `unit start end`; read by `homm4 second-target --editor --order` | hand |
+| `retail/older-versions.tsv` | functions of Complete that the programs 1.1 and 2.2 have with the same code, or the same but for offsets: `rva 1.1 2.2` | `homm4 debug-map --versions` |
 | `retail/source-times.tsv` | compile times of the units with an unnamed namespace | hand, from RTTI names |
 | `vc6/builds.toml` | the compiler's DLLs that `homm4 vc6` knows, by hash | hand |
 | `vc6/names.tsv` | names of places in these DLLs, with the address in one build | hand |

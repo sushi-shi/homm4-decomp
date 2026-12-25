@@ -73,7 +73,8 @@ def cut_out(image: Pe) -> dict[str, bytes]:
         sections = []
         for row in rows:
             size = int(row["size"])
-            data = b"" if row["name"] == ".bss" else image.read(int(row["start"], 16), size)
+            # A function that LINK dropped has no place in the executable, and no code here.
+            data = b"" if row["name"] == ".bss" else b"\xCC" * size if row["start"] == "-" else image.read(int(row["start"], 16), size)
             sections.append(coff.Section(row["name"], int(row["flags"], 16), bytearray(data), size))
         for row in tables["fixups"][name]:
             section, offset = sections[int(row["section"]) - 1], int(row["offset"])

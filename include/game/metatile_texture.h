@@ -24,6 +24,8 @@ int const k_metatile_texture_full_size = 10;
 static t_screen_point const k_metatile_size(k_adventure_tile_width * k_metatile_texture_full_size,
                                             k_adventure_tile_height * k_metatile_texture_full_size);
 
+// Evidence: the destructor stands at the place of the class in the debug build, in front of
+// copy_data of the class behind it. So it is written out.
 class t_adventure_tile_texture
 {
 public:
@@ -31,6 +33,9 @@ public:
 	{
 	}
 	t_adventure_tile_texture(std::vector<unsigned char>& data, int const (&offsets)[k_adventure_tile_width]);
+	~t_adventure_tile_texture()
+	{
+	}
 
 	// The first run of the column.
 	unsigned char const* get_column_ptr(int column) const

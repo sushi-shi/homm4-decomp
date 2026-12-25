@@ -115,7 +115,7 @@ include/game/adv_actor_model.h	2	0
 src/game/adv_actor_model_cache.cpp	15	0	
 include/game/adv_actor_model_cache.h	0	0	
 include/game/adventure_ai.h	4	0	read twice
-src/game/adventure_ai.cpp	162	14	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
+src/game/adventure_ai.cpp	162	17	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
 src/game/adv_object_model.cpp	33	4	the two functions for the flags of the footprint stand in front of their callers, as the executable has them; the versions have names
 include/game/adv_object_model.h	11	0	
 src/game/adv_object_model_cache.cpp	2	0	
@@ -163,7 +163,7 @@ src/game/adv_whirlpool.cpp	5	0
 include/game/adv_whirlpool.h	0	0	
 src/game/adv_windmill.cpp	15	0	
 include/game/adv_windmill.h	0	0	
-src/game/adventure_enemy_marker.cpp	17	0	read twice
+src/game/adventure_enemy_marker.cpp	17	1	read twice
 include/game/adventure_enemy_marker.h	16	0	read twice
 src/game/adv_blacksmith.cpp	21	0	the test for "allowed" looks up the item instead of the weapon; the conservatory can divide by 0
 include/game/adv_blacksmith.h	2	0	
@@ -281,7 +281,7 @@ src/game/artifact_keyword.cpp	8	0	read twice
 include/game/artifact_prop_ability.h	3	0	-
 src/game/artifact_prop_ability.cpp	5	0	-
 include/game/artifact_properties.h	0	0	-
-src/game/artifact_properties.cpp	15	0	what the assert behind the table tests is a guess
+src/game/artifact_properties.cpp	15	1	what the assert behind the table tests is a guess; get_icon: 6 bytes more in the loop of 2002, not known
 include/game/artifact_set.h	2	0	-
 src/game/artifact_set.cpp	4	0	-
 include/game/artifact_spell_icon.h	0	0	-
@@ -806,11 +806,11 @@ src/game/help_balloon.cpp	4	0	-
 
 # 6: hero to new_map_dialog
 include/game/hero.h	30	0	read twice
-src/game/hero.cpp	169	3	read twice; get_sound, get_skill_choices, get_spell_power, preplacement and process_new_day: 2002 has a test, a local or 3 bytes more, not known
+src/game/hero.cpp	169	7	read twice; preplacement: which function the assertion of 2002 asks is not known; check_level, learn_skill and update_class have other parameters in 2002 and are not compiled in its form
 include/game/hero_carryover_data.h	32	0	
 include/game/hero_class.h	0	0	
 include/game/hero_class_properties.h	0	0	
-src/game/hero_class_properties.cpp	22	1	get_best_class: 1 byte behind an assert differs from 2002, not known; read twice
+src/game/hero_class_properties.cpp	22	2	read twice
 include/game/hero_events.h	0	0	
 src/game/hero_events.cpp	5	0	
 include/game/hero_keyword_replacer.h	1	0	
@@ -823,7 +823,7 @@ src/game/heroes4.cpp	9	0	initialize: see the ledger; the brackets at desktop_siz
 include/game/high_scores.h	3	0	
 src/game/high_scores.cpp	26	2	read twice
 include/game/hire_hero_dialog.h	1	0	read twice
-src/game/hire_hero_dialog.cpp	9	0	sex_selected: 2002 has one statement more, not known; read twice
+src/game/hire_hero_dialog.cpp	9	1	read twice
 include/game/host_game.h	0	0	
 include/game/hue_pixel.h	1	0	
 src/game/hue_pixel.cpp	6	3	
@@ -990,6 +990,7 @@ include/game/owned_array.h	6	0	-
 include/game/owned_ptr.h	10	0	-
 include/game/owned_scriptable_adv_object.h	1	0	-
 include/game/paint_surface.h	6	0	-
+include/game/palette_creator.h	0	0	-
 include/game/password_challenge_listener.h	0	0	-
 include/game/password_entry_listener.h	0	0	-
 include/game/path_arrow.h	0	0	-
@@ -1225,7 +1226,7 @@ src/game/resource_file.cpp	4	0	-
 src/game/resource_file_dir.cpp	13	2	write has the assert and the pointer of 2002; allocate fills one block for both pieces, as the sizes of 2002 say; read twice
 src/game/respawn_point.cpp	6	0	-
 src/game/resurrect_heroes.cpp	1	0	-
-src/game/resurrection_spell.cpp	59	0	read twice
+src/game/resurrection_spell.cpp	59	2	read twice
 src/game/run_combat.cpp	10	0	-
 src/game/sanctuary.cpp	30	0	new Retail bug: who is inside does not go along in a campaign
 src/game/saved_combat.cpp	26	0	-
@@ -1258,7 +1259,7 @@ include/game/shared_file.h	5	0	-
 src/game/shared_file.cpp	12	0	t_resource_shared_file::open, not in Complete, differs from the debug build by one byte
 include/game/shared_ptr.h	18	0	-
 include/game/shroud_removers.h	3	0	-
-src/game/shroud_removers.cpp	22	1	both do_logic and visit_next_eye: what one local or condition of the debug build was is not known; the name of one constant changed
+src/game/shroud_removers.cpp	22	3	visit_next_eye: what one local or condition of the debug build was is not known; the name of one constant changed
 include/game/shroud_transition_map.h	9	0	-
 include/game/signal.h	0	0	-
 src/game/signal.cpp	6	0	-
@@ -1275,7 +1276,7 @@ src/game/skill.cpp	2	0	-
 include/game/skill_button.h	0	0	-
 src/game/skill_button.cpp	3	0	-
 include/game/skill_choice_dialog.h	1	0	-
-src/game/skill_choice_dialog.cpp	6	0	set_skill: a comparison with a byte in the debug build that sets font_height again; the constructor: two objects more there; read twice
+src/game/skill_choice_dialog.cpp	6	1	set_skill: what the comparison of 2002 asks is not proven; the constructor: two objects more there; read twice
 include/game/skill_icon.h	2	0	-
 src/game/skill_icon.cpp	6	0	-
 include/game/skill_properties.h	0	0	-
@@ -1298,7 +1299,7 @@ include/game/spell_ai_importance_map.h	0	0	read twice
 src/game/spell_ai_importance_map.cpp	2	0	read twice
 include/game/spell_artifact_cost.h	0	0	-
 src/game/spell_artifact_cost.cpp	3	0	-
-src/game/spell_displacement.cpp	12	2	get_cursor: one call without arguments of the new window in 2002 is not known
+src/game/spell_displacement.cpp	12	3	read twice
 include/game/spell_effect_window.h	0	0	-
 src/game/spell_effect_window.cpp	6	0	-
 include/game/spell_icon.h	0	0	-
@@ -1310,7 +1311,7 @@ src/game/spell_properties.cpp	22	0	get_ai_type calls the constructor of t_enum_m
 include/game/spell_set.h	0	0	-
 src/game/spell_set.cpp	3	0	read twice
 include/game/spell_sparks.h	0	0	-
-src/game/spell_sparks.cpp	18	0	read twice
+src/game/spell_sparks.cpp	18	1	read twice
 include/game/spellbook_window.h	1	0	-
 src/game/spellbook_window.cpp	52	0	add_artifact: one byte of the debug build is not explained; read twice
 include/game/split_creatures_dialog.h	2	0	-
@@ -1348,7 +1349,7 @@ include/game/strip_resource_name.h	0	0	-
 src/game/strip_resource_name.cpp	8	1	-
 src/game/summon_obstacle.cpp	15	0	-
 include/game/summoning_spell.h	1	0	-
-src/game/summoning_spell.cpp	14	0	get_summoning_value: one or two locals more in 2002 are not known; read twice
+src/game/summoning_spell.cpp	14	1	get_summoning_value: 2002 copies one double more behind the comparison, which one is not known; read twice
 include/game/surface_description.h	3	0	-
 src/game/surface_description.cpp	6	0	-
 include/game/table.h	2	0	-

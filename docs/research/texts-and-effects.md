@@ -9,7 +9,7 @@ the function in `heroes4.exe`. What matters to a player is on [the page of the e
 | --- | ---: | ---: |
 | Skills, 36 with five masteries each | 180 texts | 2 |
 | What a mastery is required for | 124 sentences | 15 |
-| Classes of heroes | 48 | 5 |
+| Classes of heroes | 48 | 7 |
 | Artifacts with an effect | 215 | 35 |
 | Artifacts without one | 40 | all, but none can be found |
 | Spells and what potions do | 192 | 7 |
@@ -61,6 +61,7 @@ The masteries for magic stand in the table at `0x00994670`.
 | Summoner | creatures worth 20 more points of experience each day | 10 more | `0x00664A20`, `0x00732140` |
 | Crusader | always has maximum morale | under Sorrow the worst morale | `0x005F0020` |
 | Wizard King, Dark Lord | the melee attack brings Misfortune, or Sorrow | shooting does it, too | `0x00664A20` |
+| Beastmaster, Beast Lord | 20% more for Summon Wolf, and for the Beast Lord also for Summon White Tiger | they know Summon Wolf, too, without having learned it | `0x00665840`, `0x00665A10` |
 | Fire Diviner | all spells of fire are 20% stronger | not Fire Aura: the table of the spells does not mark it as fire | `0x00665C00` |
 
 The skills that a class is "most likely" to be offered agree with the table of weights for all 48.

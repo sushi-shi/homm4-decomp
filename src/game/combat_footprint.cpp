@@ -85,6 +85,7 @@ VA(0x005fcc40, 0xc7)
 bool t_combat_footprint::overlaps(t_map_point_2d const& position, t_combat_footprint const& other) const
 {
 	t_map_rect_2d  rect;
+	t_map_point_2d offset; // Dead in retail (never used)
 	int            size = get_size();
 	int            other_size = other.get_size();
 	t_map_point_2d point;

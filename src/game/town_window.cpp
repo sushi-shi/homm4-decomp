@@ -120,34 +120,34 @@ DATA(0x00ad0980)
 t_bitmap_group_cache g_interface_1024("town.1024");
 DATA(0x00ad0978)
 t_bitmap_group_cache g_interface_1280("town.1280");
-DATA(0x00ad0960)
-static t_external_string const k_hotkeys_purchase_building("purchase_building.hot_keys");
-DATA(0x00ad0948)
-static t_external_string const k_hotkeys_hire_hero("hire_hero.hot_keys");
-DATA(0x00ad0930)
-static t_external_string const k_hotkeys_recruit_creature("recruit_creature.hot_keys");
-DATA(0x00ad0918)
-static t_external_string const k_hotkeys_mage_guild("mage_guild.hot_keys");
-DATA(0x00ad0900)
-static t_external_string const k_hotkeys_split_creatures("split_creatures.hot_keys");
-DATA(0x00ad08e8)
-static t_external_string const k_hotkeys_lordship("lordship.hot_keys");
-DATA(0x00ad08d0)
-static t_external_string const k_hotkeys_view_caravan("view_caravan_town.hot_keys");
-DATA(0x00ad08b8)
-static t_external_string const k_hotkeys_marketplace("marketplace.hot_keys");
 
 namespace
 {
+	DATA(0x00ad0960)
+	t_external_string const k_hot_key_purchase_building("purchase_building.hot_keys");
+	DATA(0x00ad0948)
+	t_external_string const k_hot_key_hire_hero("hire_hero.hot_keys");
+	DATA(0x00ad0930)
+	t_external_string const k_hot_key_recruit_creature("recruit_creature.hot_keys");
+	DATA(0x00ad0918)
+	t_external_string const k_hot_key_mage_guild("mage_guild.hot_keys");
+	DATA(0x00ad0900)
+	t_external_string const k_hot_key_split_creatures("split_creatures.hot_keys");
+	DATA(0x00ad08e8)
+	t_external_string const k_hot_key_lordship("lordship.hot_keys");
+	DATA(0x00ad08d0)
+	t_external_string const k_hot_key_view_caravan("view_caravan_town.hot_keys");
+	DATA(0x00ad08b8)
+	t_external_string const k_hot_key_marketplace("marketplace.hot_keys");
+
 	DATA(0x00ad08b0)
 	t_counted_ptr<t_dialog_cheat> g_cheats_window;
 	DATA(0x00ad08a8)
 	t_sound_cache g_current_music; // Dead in retail (never read): what played before the music of the town
 
-	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
-	int const    k_highlight_brightness = 384;   // in parts of 256
-	int const    k_mage_guild_count = 5;
-	int const    k_library_count = 2;
+	int const k_highlight_brightness = 384; // in parts of 256
+	int const k_mage_guild_count = 5;
+	int const k_library_count = 2;
 
 	// Begins the music of the town.
 	VA(0x008aad20, 0x38b)
@@ -318,9 +318,10 @@ namespace
 	};
 }
 
+// The pictures of the towns are made for the widest screen.
 double const get_scale_factor()
 {
-	return get_main_window_rect().width() * k_scale_per_pixel;
+	return get_main_window_rect().width() / 1280.0;
 }
 
 VA(0x008ab0d0, 0x270)
@@ -739,7 +740,7 @@ void t_town_window::create_buttons()
 	m_lord_button = new t_button(position, this);
 	m_lord_button->set_click_handler(
 		discard_argument<t_button*>(bound_handler(*this, &t_town_window::choose_lord)));
-	m_lord_button->add_hotkey(t_key_event(k_hotkeys_lordship.c_str()[0]));
+	m_lord_button->add_hotkey(t_key_event(k_hot_key_lordship.c_str()[0]));
 	m_lord_portrait = new t_bitmap_layer_window(0, t_screen_point(0, 0), m_lord_button);
 	m_lord_button->set_released_image(m_lord_portrait);
 	set_help(m_lord_button, help, "governer");
@@ -1067,7 +1068,7 @@ void t_town_window::create_garrison_window()
 
 	set_help(m_divide_button, help, "split");
 	m_divide_button->set_click_handler(bound_handler(*this, &t_town_window::divide_clicked));
-	m_divide_button->add_hotkey(t_key_event(k_hotkeys_split_creatures.c_str()[0]));
+	m_divide_button->add_hotkey(t_key_event(k_hot_key_split_creatures.c_str()[0]));
 	rect = display_layer->get_rect() - origin;
 	handler = bound_handler(*this, &t_town_window::set_dwelling_icons);
 	m_garrison_window = new t_creature_array_window(rect.top_left(), &m_town->get_garrison(), layout, 0, m_background,
@@ -1296,35 +1297,35 @@ void t_town_window::cancel_divide_mode()
 }
 
 DATA(0x00ad0800)
-static t_external_string const k_menu_purchase_building("town_purchase_building.misc");
+static t_external_string const k_text_purchase_building("town_purchase_building.misc");
 DATA(0x00ad07e8)
-static t_external_string const k_menu_hire_creature("town_hire_creature.misc");
+static t_external_string const k_text_hire_creature("town_hire_creature.misc");
 DATA(0x00ad07d0)
-static t_external_string const k_menu_hire_hero("town_hire_hero.misc");
+static t_external_string const k_text_hire_hero("town_hire_hero.misc");
 DATA(0x00ad07b8)
-static t_external_string const k_menu_mage_guild("town_mage_guild.misc");
+static t_external_string const k_text_mage_guild("town_mage_guild.misc");
 DATA(0x00ad07a0)
-static t_external_string const k_menu_use_blacksmith("town_use_blacksmith.misc");
+static t_external_string const k_text_use_blacksmith("town_use_blacksmith.misc");
 DATA(0x00ad0788)
-static t_external_string const k_menu_prison("town_prison.misc");
+static t_external_string const k_text_prison("town_prison.misc");
 DATA(0x00ad0770)
-static t_external_string const k_menu_skeleton_transformer("town_skeleton_transformer.misc");
+static t_external_string const k_text_skeleton_transformer("town_skeleton_transformer.misc");
 DATA(0x00ad0758)
-static t_external_string const k_menu_seminary("town_seminary.misc");
+static t_external_string const k_text_seminary("town_seminary.misc");
 DATA(0x00ad0740)
-static t_external_string const k_menu_university("town_university.misc");
+static t_external_string const k_text_university("town_university.misc");
 DATA(0x00ad0728)
-static t_external_string const k_menu_build_ship("town_build_ship.misc");
+static t_external_string const k_text_build_ship("town_build_ship.misc");
 DATA(0x00ad0710)
-static t_external_string const k_menu_choose_lord("town_choose_lord.misc");
+static t_external_string const k_text_choose_lord("town_choose_lord.misc");
 DATA(0x00ad06f8)
-static t_external_string const k_menu_create_caravan("town_create_caravan.misc");
+static t_external_string const k_text_create_caravan("town_create_caravan.misc");
 DATA(0x00ad06e0)
-static t_external_string const k_menu_view_caravans("town_view_caravans.misc");
+static t_external_string const k_text_view_caravans("town_view_caravans.misc");
 DATA(0x00ad06c8)
-static t_external_string const k_menu_handle_arriving_caravans("town_handle_arriving_caravans.misc");
+static t_external_string const k_text_handle_arriving_caravans("town_handle_arriving_caravans.misc");
 DATA(0x00ad06b0)
-static t_external_string const k_menu_build_all_buildings("town_build_all_buildings_cheat");
+static t_external_string const k_text_build_all_buildings("town_build_all_buildings_cheat");
 
 VA(0x008b2b60, 0x10d6)
 void t_town_window::town_menu(t_button* button)
@@ -1334,22 +1335,22 @@ void t_town_window::town_menu(t_button* button)
 	std::string    text;
 
 	handler = bound_handler(*this, &t_town_window::menu_buy_building);
-	menu->add_item(k_menu_purchase_building, handler);
+	menu->add_item(k_text_purchase_building, handler);
 	handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::castle), 0);
-	menu->add_item(k_menu_hire_creature, handler);
+	menu->add_item(k_text_hire_creature, handler);
 	if (m_town->has(k_building_tavern))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::hire_hero), 0);
-		menu->add_item(k_menu_hire_hero, handler);
+		menu->add_item(k_text_hire_hero, handler);
 	}
 	if (m_town->has(k_building_mage_guild_1))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::mage_guild), 0);
-		menu->add_item(k_menu_mage_guild, handler);
+		menu->add_item(k_text_mage_guild, handler);
 	}
 	if (m_town->has(k_building_blacksmith))
 	{
-		text = replace_keywords(k_menu_use_blacksmith, "%blacksmith",
+		text = replace_keywords(k_text_use_blacksmith, "%blacksmith",
 		                        get_traits(m_town->get_type(), k_building_blacksmith).name);
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::blacksmith), 0);
 		menu->add_item(text, handler);
@@ -1357,39 +1358,39 @@ void t_town_window::town_menu(t_button* button)
 	if (m_town->has(k_building_prison))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::prison), 0);
-		menu->add_item(k_menu_prison, handler);
+		menu->add_item(k_text_prison, handler);
 	}
 	if (m_town->has(k_building_skeleton_transformer))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::skeleton_transformer), 0);
-		menu->add_item(k_menu_skeleton_transformer, handler);
+		menu->add_item(k_text_skeleton_transformer, handler);
 	}
 	if (m_town->has(k_building_seminary))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::seminary), 0);
-		menu->add_item(k_menu_seminary, handler);
+		menu->add_item(k_text_seminary, handler);
 	}
 	if (m_town->has(k_building_university))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::university), 0);
-		menu->add_item(k_menu_university, handler);
+		menu->add_item(k_text_university, handler);
 	}
 	if (m_town->has(k_building_shipyard))
 	{
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::build_ship), 0);
-		menu->add_item(k_menu_build_ship, handler);
+		menu->add_item(k_text_build_ship, handler);
 	}
 	if (m_town->has(k_building_caravan))
 	{
 		handler = bound_handler(*this, &t_town_window::caravan_create);
-		menu->add_item(k_menu_create_caravan, handler);
+		menu->add_item(k_text_create_caravan, handler);
 		handler = bound_handler(*this, &t_town_window::caravan_view);
-		menu->add_item(k_menu_view_caravans, handler);
+		menu->add_item(k_text_view_caravans, handler);
 		handler = bound_handler(*this, &t_town_window::caravan_handle_arrivals);
-		menu->add_item(k_menu_handle_arriving_caravans, handler);
+		menu->add_item(k_text_handle_arriving_caravans, handler);
 	}
 	handler = bound_handler(*this, &t_town_window::choose_lord);
-	menu->add_item(k_menu_choose_lord, handler);
+	menu->add_item(k_text_choose_lord, handler);
 
 	t_adventure_map* map = m_town->get_map();
 
@@ -1401,7 +1402,7 @@ void t_town_window::town_menu(t_button* button)
 	if (show_cheat_menus())
 	{
 		handler = bound_handler(*this, &t_town_window::build_all);
-		menu->add_item(k_menu_build_all_buildings, handler);
+		menu->add_item(k_text_build_all_buildings, handler);
 	}
 	menu->open(to_client(button->get_screen_rect()).top_left());
 }
@@ -1678,9 +1679,9 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 }
 
 DATA(0x00ad0698)
-static t_external_string const k_tavern_empty("town_tavern_empty.misc");
+static t_external_string const k_text_tavern_empty("town_tavern_empty.misc");
 DATA(0x00ad0680)
-static t_external_string const k_tavern_tomorrow("town_tavern_tomorrow.misc");
+static t_external_string const k_text_tavern_tomorrow("town_tavern_tomorrow.misc");
 DATA(0x00ad0668)
 static t_external_string const k_buy_heroes_not_owner("town.buy_heroes_not_owner");
 
@@ -1702,9 +1703,9 @@ void t_town_window::hire_hero(t_button* button)
 		std::string text;
 
 		if (m_town->get_tavern_delay() == 1)
-			text = k_tavern_tomorrow;
+			text = k_text_tavern_tomorrow;
 		else
-			text = k_tavern_empty;
+			text = k_text_tavern_empty;
 		text = replace_keywords(text, "%days", format_string("%i", m_town->get_tavern_delay()));
 		ok_dialog(text, true, "", true);
 		return;
@@ -1979,9 +1980,25 @@ void t_town_window::create_dwelling_icons()
 }
 
 DATA(0x00ad0650)
-static t_external_string const k_purchase_creature("purchase_creature.town");
+static t_external_string const k_text_purchase_creature("purchase_creature.town");
 
-static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population);
+VA(0x008b79f0, 0x2c2)
+static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population)
+{
+	if (icon.portrait == 0)
+		return;
+	icon.creature = type;
+	icon.portrait->set_bitmap(get_creature_portrait(icon.creature, k_small_portrait_size), false);
+
+	std::string text;
+
+	text = format_string("%i", (growth + k_population_scale / 2) / k_population_scale);
+	text = replace_keywords(k_text_purchase_creature, "%creature_name", get_creature_name(icon.creature, 2, false, false),
+	                        "%growth", text);
+	icon.portrait->set_help_balloon_text(text);
+	icon.inset->set_visible(true);
+	icon.text->set_text(abbreviate_number(population, *icon.text->get_font(), icon.text->get_width()));
+}
 
 VA(0x008b7620, 0x3d0)
 void t_town_window::set_dwelling_icons()
@@ -2033,24 +2050,6 @@ void t_town_window::set_dwelling_icons()
 	icon.button->set_visible(true);
 }
 
-VA(0x008b79f0, 0x2c2)
-static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population)
-{
-	if (icon.portrait == 0)
-		return;
-	icon.creature = type;
-	icon.portrait->set_bitmap(get_creature_portrait(icon.creature, k_small_portrait_size), false);
-
-	std::string text;
-
-	text = format_string("%i", (growth + k_population_scale / 2) / k_population_scale);
-	text = replace_keywords(k_purchase_creature, "%creature_name", get_creature_name(icon.creature, 2, false, false),
-	                        "%growth", text);
-	icon.portrait->set_help_balloon_text(text);
-	icon.inset->set_visible(true);
-	icon.text->set_text(abbreviate_number(population, *icon.text->get_font(), icon.text->get_width()));
-}
-
 DATA(0x00ad0638)
 static t_external_string const k_no_mage_guild("no_mage_guild.misc");
 
@@ -2068,14 +2067,14 @@ void t_town_window::mage_guild(t_button* button)
 }
 
 DATA(0x00ad0620)
-static t_external_string const k_no_armies_for_blacksmith("no_armies_for_blacksmith.text");
+static t_external_string const k_text_no_armies_for_blacksmith("no_armies_for_blacksmith.text");
 
 VA(0x008b8060, 0x197)
 void t_town_window::blacksmith(t_button* button)
 {
 	if (m_garrison_window->get_army()->empty() && (m_army_window == 0 || m_army_window->get_army()->empty()))
 	{
-		ok_dialog(k_no_armies_for_blacksmith, false);
+		ok_dialog(k_text_no_armies_for_blacksmith, false);
 		return;
 	}
 
@@ -2189,13 +2188,13 @@ void t_town_window::university(t_button* button)
 }
 
 DATA(0x00ad05f0)
-static t_external_string const k_no_place_for_boat("town_no_place_for_boat.misc");
+static t_external_string const k_text_no_place_for_boat("town_no_place_for_boat.misc");
 DATA(0x00ad05d8)
-static t_external_string const k_no_money_for_boat("town_no_money_for_boat.misc");
+static t_external_string const k_text_no_money_for_boat("town_no_money_for_boat.misc");
 DATA(0x00ad05c0)
-static t_external_string const k_buy_boat("town_buy_boat.misc");
+static t_external_string const k_text_buy_boat("town_buy_boat.misc");
 DATA(0x00ad05a8)
-static t_external_string const k_ship_built("town_ship_built.misc");
+static t_external_string const k_text_ship_built("town_ship_built.misc");
 DATA(0x00ad0590)
 static t_external_string const k_cannot_build_boat_in_enemy("town_cannot_build_boat_in_enemy.misc");
 
@@ -2217,15 +2216,15 @@ void t_town_window::build_ship(t_button* button)
 	else if (!same_team(m_town->get_owner(), &player))
 		text = k_cannot_build_boat_in_enemy;
 	else if (!m_town->find_new_ship_position(point, false))
-		text = k_no_place_for_boat;
+		text = k_text_no_place_for_boat;
 	else
 	{
 		dialog->add_materials(cost, true);
 		if (player.get_funds() < cost)
-			text = k_no_money_for_boat;
+			text = k_text_no_money_for_boat;
 		else
 		{
-			text = k_buy_boat;
+			text = k_text_buy_boat;
 			dialog->add_cancel_button();
 			dialog->set_default_result(0);
 			can_buy = true;
@@ -2242,7 +2241,7 @@ void t_town_window::build_ship(t_button* button)
 	m_town->build_ship();
 	player.spend(cost);
 	m_material_display.update();
-	ok_dialog(k_ship_built, false);
+	ok_dialog(k_text_ship_built, false);
 }
 
 void t_town_window::update_creature_windows()
@@ -2287,21 +2286,21 @@ void t_town_window::describe_treasury(t_button* button)
 }
 
 DATA(0x00ad0560)
-static t_external_string const k_mana_vortex_no_heroes("mana_vortex.no_heroes.town");
+static t_external_string const k_town_mana_vortex_no_heroes("mana_vortex.no_heroes.town");
 DATA(0x00ad0548)
-static t_external_string const k_mana_vortex_already_used_plural("mana_vortex.already_used_plural.town");
+static t_external_string const k_town_mana_vortex_already_used_plural("mana_vortex.already_used_plural.town");
 DATA(0x00ad0530)
-static t_external_string const k_mana_vortex_already_used_singular("mana_vortex.already_used_singular.town");
+static t_external_string const k_town_mana_vortex_already_used_singular("mana_vortex.already_used_singular.town");
 DATA(0x00ad0518)
-static t_external_string const k_mana_vortex_already_full_plural("mana_vortex.already_full_plural.town");
+static t_external_string const k_town_mana_vortex_already_full_plural("mana_vortex.already_full_plural.town");
 DATA(0x00ad0500)
-static t_external_string const k_mana_vortex_already_full_singular("mana_vortex.already_full_singular.town");
+static t_external_string const k_town_mana_vortex_already_full_singular("mana_vortex.already_full_singular.town");
 DATA(0x00ad04e8)
-static t_external_string const k_mana_vortex_initial("mana_vortex.initial.town");
+static t_external_string const k_town_mana_vortex_initial("mana_vortex.initial.town");
 DATA(0x00ad04d0)
-static t_external_string const k_mana_vortex_accepted("mana_vortex.accepted.town");
+static t_external_string const k_town_mana_vortex_accepted("mana_vortex.accepted.town");
 DATA(0x00ad04b8)
-static t_external_string const k_mana_vortex_not_owner("mana_vortex.not_owner.town");
+static t_external_string const k_town_mana_vortex_not_owner("mana_vortex.not_owner.town");
 
 VA(0x008b9f40, 0x917)
 void t_town_window::mana_vortex(t_button* button)
@@ -2321,9 +2320,9 @@ void t_town_window::mana_vortex(t_button* button)
 		std::string text;
 
 		if (m_town->get_mana_vortex_delay() == 1)
-			text = k_mana_vortex_already_used_singular;
+			text = k_town_mana_vortex_already_used_singular;
 		else
-			text = k_mana_vortex_already_used_plural;
+			text = k_town_mana_vortex_already_used_plural;
 		text = replace_keywords(text, "%days_remaining", format_string("%d", m_town->get_mana_vortex_delay()));
 		ok_dialog(text);
 		return;
@@ -2335,7 +2334,7 @@ void t_town_window::mana_vortex(t_button* button)
 	}
 	if (!local_player_owns_town())
 	{
-		ok_dialog(k_mana_vortex_not_owner);
+		ok_dialog(k_town_mana_vortex_not_owner);
 		return;
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -2390,7 +2389,7 @@ void t_town_window::mana_vortex(t_button* button)
 	}
 	if (!has_heroes)
 	{
-		ok_dialog(k_mana_vortex_no_heroes);
+		ok_dialog(k_town_mana_vortex_no_heroes);
 		return;
 	}
 	if (!can_use)
@@ -2398,9 +2397,9 @@ void t_town_window::mana_vortex(t_button* button)
 		std::string text;
 
 		if (full_heroes.size() == 1)
-			text = k_mana_vortex_already_full_singular;
+			text = k_town_mana_vortex_already_full_singular;
 		else
-			text = k_mana_vortex_already_full_plural;
+			text = k_town_mana_vortex_already_full_plural;
 		text = replace_keywords(text, full_heroes);
 		ok_dialog(text);
 		return;
@@ -2409,8 +2408,8 @@ void t_town_window::mana_vortex(t_button* button)
 	t_counted_ptr<t_dialog_mana_vortex> window;
 
 	window = new t_dialog_mana_vortex(this, m_frame);
-	window->init_dialog(&garrison_creatures, m_army.get() != 0 ? &army_creatures : 0, traits.name, k_mana_vortex_initial,
-	                    k_mana_vortex_accepted);
+	window->init_dialog(&garrison_creatures, m_army.get() != 0 ? &army_creatures : 0, traits.name, k_town_mana_vortex_initial,
+	                    k_town_mana_vortex_accepted);
 	if (window->run_modal() != 0)
 	{
 		m_town->use_up_mana_vortex();
@@ -2762,33 +2761,33 @@ bool t_town_window::key_down(t_key_event event)
 		}
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_purchase_building.c_str()[0]))
+	if (event.check_key_event(k_hot_key_purchase_building.c_str()[0]))
 	{
 		menu_buy_building();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_hire_hero.c_str()[0]))
+	if (event.check_key_event(k_hot_key_hire_hero.c_str()[0]))
 	{
 		if (m_town->has(k_building_tavern))
 			hire_hero(0);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_recruit_creature.c_str()[0]))
+	if (event.check_key_event(k_hot_key_recruit_creature.c_str()[0]))
 	{
 		castle(0);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_view_caravan.c_str()[0], k_shift_modifier))
+	if (event.check_key_event(k_hot_key_view_caravan.c_str()[0], k_shift_modifier))
 	{
 		display_caravan_window();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_mage_guild.c_str()[0]))
+	if (event.check_key_event(k_hot_key_mage_guild.c_str()[0]))
 	{
 		mage_guild(0);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_marketplace.c_str()[0]))
+	if (event.check_key_event(k_hot_key_marketplace.c_str()[0]))
 	{
 		marketplace();
 		return true;

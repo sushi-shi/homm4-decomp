@@ -62,9 +62,8 @@ chosen.
 | the same | `.bss`: 792 and 260 bytes | 2,876 bytes for all files of the library | the parts: they are those of the same kit |
 | `gamespy_rest_1.c` | `strncpy`, `_strdup`, `tolower`, `strchr` | their objects stand in this order in front of `clock`'s in the program | that this file names them |
 | the same | `send`, `recv`, `WSAGetLastError` | three more names of WSOCK32 | chosen |
-| the same | `strlwr` | one alias of `OLDNAMES.LIB` and one object of LIBCMT that left nothing in the program, both only since GameSpy came in | chosen |
+| the same | `strdup`, `qsort` | one alias of `OLDNAMES.LIB` and one object of LIBCMT that left nothing in the program, both only since GameSpy came in | chosen; the published `darray.c` calls `qsort`, but no published set of files fits all of this |
 | the same | 1,820 bytes of `.bss` | the rest of the 2,876 | that one file has them |
 | `gamespy_rest_2.c` to `gamespy_rest_4.c` | nothing | the Rich header counts nine C objects: two for SmartHeap, three with data, and four more | all else |
-| `stand-ins.tsv` | SmartHeap's stand-in as 18 objects | the number, by the Rich header, and that LINK takes these 18 in the order of the program ([linked-objects.md](../reference/linked-objects.md#smartheaps-objects)) | where one ends: the cuts are chosen |
-| `FOLDED` in `vendor.py` | operator delete is an alias of `free` in the object of operator new | they are one function in the program, and the map of 2002 has operator delete beside operator new | that it was an equal function, which LINK folded |
-| `DROPPED` in `vendor.py` | `HeapReAlloc`, `HeapSize`, named by the stand-in for SmartHeap | two names of KERNEL32 stood in front of `FindClose`, brought by a library. `HeapReAlloc` is one, since the runtime names it only later | `HeapSize` is chosen |
+| `smartheap.tsv` | 44 functions of SmartHeap that LINK dropped: sections with a length and relocations, without code | that they were there: other versions of the library have them, the Polish 3.0 kept one, and the Russian 1.0 has its order only with another ([linked-objects.md](../reference/linked-objects.md#smartheaps-objects)) | five lengths, marked in the table; the other 38 are those of two builds of version 6.0 |
+| `FOLDED` in `vendor.py` | operator delete in the object of operator new is a copy of `free` | the Polish 3.0 kept this copy behind operator new, Complete the other one; LINK folds only what is equal | nothing |

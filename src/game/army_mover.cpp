@@ -23,6 +23,7 @@
 #include "player.h"
 #include "profile.h"
 #include "random_monster_experience.h"
+#include "sound.h"
 #include "sound_cache.h"
 #include "sound_configurations.h"
 #include "town.h"

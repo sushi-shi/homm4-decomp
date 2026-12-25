@@ -520,6 +520,14 @@ void t_army_info_window::show_stats()
 	m_morale_icon->set_value(morale);
 }
 
+// Evidence: folded with the ordinary functions at 0x00840b10, so this one is no inline function.
+// The Mac version has it at this place (0x157e10).
+void t_army_info_window::close_dialog()
+{
+	if (is_open())
+		close();
+}
+
 VA(0x0053fce0, 0xb0)
 void run_army_info_window(t_creature_array* army, t_adventure_frame* frame)
 {
@@ -528,11 +536,4 @@ void run_army_info_window(t_creature_array* army, t_adventure_frame* frame)
 	t_counted_ptr<t_army_info_window> window = new t_army_info_window(army, information_level, frame);
 
 	window->run_modal();
-}
-
-// Evidence: folded with the ordinary functions at 0x00840b10, so this one is no inline function.
-void t_army_info_window::close_dialog()
-{
-	if (is_open())
-		close();
 }

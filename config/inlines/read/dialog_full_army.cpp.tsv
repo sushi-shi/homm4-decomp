@@ -12,5 +12,5 @@ name	hash	note
 -::t_full_army_listener::~t_full_army_listener()	92e26c836351	Complete's own, not in 2002; read, nothing written out
 can_create_army(t_creature_array &, t_adv_map_point &)	603ed823c249	equal to 2002
 create_army(t_creature_array &, t_creature_array &)	83bae7d72811	equal to 2002
-receive_full_army(t_adventure_frame *, t_adventure_map *, t_network_message *)	de424559367a	not in 2002; read beside the Mac: the same calls in the same order; before: Complete's own, not in 2002; read, nothing written out
+receive_full_army(t_adventure_frame *, t_adventure_map *, t_network_message *)	e96adf999768	not in 2002; read beside the Mac: the same calls in the same order; the exception goes to the developers, as docs/matching/README.md explains; the code is the same
 run_full_army_dialog(t_player *, t_adventure_frame *, t_creature_array &, t_creature_array &)	389c72d27840	not in 2002; read beside the Mac: the same calls in the same order

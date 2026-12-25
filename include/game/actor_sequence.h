@@ -1,13 +1,14 @@
 // The images of one movement of an actor, together with the actors that use them.
+//
+// Evidence: the map of the owners is not in this header: in the debug build the units that read it
+// have two initializers less than with the map, and actor_sequence.cpp completes the map late.
 #ifndef ACTOR_SEQUENCE_H
 #define ACTOR_SEQUENCE_H
 
 #include "copy_on_write_ptr.h"
 #include "image_sequence.h"
 #include "resource_traits.h"
-#include "string_insensitive_compare.h"
 
-#include <map>
 #include <streambuf>
 #include <string>
 #include <vector>
@@ -33,14 +34,7 @@ public:
 	bool write(std::streambuf& stream) const;
 
 private:
-	// How often each owner uses the sequence.
-	typedef std::map<std::string, int, t_string_insensitive_less> t_owner_map;
-
-	class t_impl
-	{
-	public:
-		t_owner_map m_owners;
-	};
+	class t_impl; // the owners
 
 	t_copy_on_write_ptr<t_impl> m_impl;
 };

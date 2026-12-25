@@ -180,15 +180,16 @@ void t_dialog_war_institute::close_clicked(t_button* button)
 	close();
 }
 
-// Evidence: folded with t_dialog_choose_lord::close_dialog.
-void t_dialog_war_institute::close_dialog()
-{
-	if (is_open())
-		close_clicked(0);
-}
-
 VA(0x00704a60, 0x7d)
 std::vector<t_hero*> t_dialog_war_institute::get_selected_heroes()
 {
 	return m_selected_heroes;
+}
+
+// Evidence: folded with t_dialog_choose_lord::close_dialog. The Mac version has it
+// at this place (0x339620).
+void t_dialog_war_institute::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
 }

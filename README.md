@@ -18,9 +18,9 @@ authoritative. Supply your own executables.
 
 **Windows `heroes4.exe`: 99.99% matched (MAX)**
 
-- Functions exact: 23,569 / 23,570 (99.99%), 99.84% of the code by size
+- Functions exact: 23,569 / 23,570 (99.99%), 99.95% of the code by size
 - Not solved: 2 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
-- Linked executable: 11.13% of the file identical to the original at the same offsets (766,752 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
+- Linked executable: 16.02% of the file identical to the original at the same offsets (1,103,423 / 6,885,376 bytes; sizes differ: `.text`), linked 2026-12-25
 
 <details><summary>Details</summary>
 
@@ -28,7 +28,7 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,564 |   99.99% | last measured score                            |
+| CUR   |          23,567 |   99.99% | last measured score                            |
 | MAX   |          23,569 |   99.99% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
@@ -36,14 +36,14 @@ function that is too long or too short moves every byte behind it. The size in m
 original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was
 changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.
 
-| Section    |     Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
-| :--------- | ------------------: | --------: | ---------------------------------: | -------------------------------: |
-| headers    |       4,089 / 4,096 |    99.82% |                      4,096 / 4,096 |                                  |
-| `.text`    | 270,179 / 5,697,536 |     4.74% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,274 (differs) |
-| `.rdata`   |   418,336 / 876,544 |    47.72% |                  876,544 / 876,544 |      873,690 / 873,706 (differs) |
-| `.data`    |    61,860 / 294,912 |    20.97% |                  294,912 / 294,912 |      587,557 / 587,525 (differs) |
-| `.rsrc`    |     12,288 / 12,288 |   100.00% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 766,752 / 6,885,376 |    11.13% |              6,885,376 / 6,885,376 |                                  |
+| Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
+| :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
+| headers    |         4,093 / 4,096 |    99.92% |                      4,096 / 4,096 |                                  |
+| `.text`    |   275,214 / 5,697,536 |     4.83% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,258 (differs) |
+| `.rdata`   |     755,495 / 876,544 |    86.19% |                  876,544 / 876,544 |                873,690 / 873,690 |
+| `.data`    |      56,333 / 294,912 |    19.10% |                  294,912 / 294,912 |                587,557 / 587,557 |
+| `.rsrc`    |       12,288 / 12,288 |   100.00% |                    12,288 / 12,288 |                  11,128 / 11,128 |
+| whole file | 1,103,423 / 6,885,376 |    16.02% |              6,885,376 / 6,885,376 |                                  |
 
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
@@ -57,11 +57,11 @@ whose functions LINK dropped: its data, 2,876 bytes of `.bss`, and the names of 
 are proven, which only GameSpy's own kit shows and which are chosen stands in
 [docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).
 
-| Section  |              Equal |         Unknown |      Different |      Stand-ins |
-| :------- | -----------------: | --------------: | -------------: | -------------: |
-| `.text`  | 5,550,834 (97.48%) | 106,314 (1.86%) | 12,678 (0.22%) | 24,368 (0.42%) |
-| `.rdata` |   863,304 (98.81%) |   8,644 (0.98%) |  1,594 (0.18%) |    148 (0.01%) |
-| `.data`  |   277,724 (94.17%) |  15,266 (5.17%) |    818 (0.27%) |  1,104 (0.37%) |
+| Section  |              Equal |         Unknown |     Different |      Stand-ins |
+| :------- | -----------------: | --------------: | ------------: | -------------: |
+| `.text`  | 5,554,434 (97.54%) | 106,314 (1.86%) | 9,078 (0.15%) | 24,368 (0.42%) |
+| `.rdata` |   863,780 (98.86%) |   8,563 (0.98%) | 1,199 (0.13%) |    148 (0.01%) |
+| `.data`  |   277,778 (94.19%) |  15,264 (5.17%) |   754 (0.25%) |  1,116 (0.37%) |
 
 | Module       | Units |      Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | -----------------------: | --------: |
@@ -150,6 +150,7 @@ commands are those of homm3-decomp wherever both projects have them.
 
 - [Documentation index](docs/README.md), the
   [open functions](docs/todos/open-functions.md), the
+  [forms of 2002](docs/todos/debug-forms.md), the [leads](docs/todos/leads.md), the
   [reconstruction-debt checklist](docs/todos/reconstruction_debt.md) and the
   [source cleanup review](docs/cleanup/README.md)
 - [File formats](docs/formats/README.md) and

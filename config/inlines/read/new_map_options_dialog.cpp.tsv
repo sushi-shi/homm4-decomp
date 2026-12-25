@@ -9,7 +9,7 @@ t_new_map_options_dialog::begin(t_button *)	2a3e5d1d4bb2	equal to 2002; compiled
 t_new_map_options_dialog::cancel(t_button *)	146806225c3a	equal to 2002
 t_new_map_options_dialog::change_alignment(t_button *, int, int)	df60b8544ccc	equal to 2002
 t_new_map_options_dialog::change_color(t_button *, int, int)	cd9982824965	equal to 2002
-t_new_map_options_dialog::create_controls()	a37b929a6f2b	read: 450 calls in the same order; every distance that differs is 3, 6, 9 or 12 for locals on the other side of 0x80 (help_block, player_point, the order of the 14 rectangles): only names of locals; nothing lost; compiled: the 450 calls agree, left 14 differences, all multiples of 3, places in the frame
+t_new_map_options_dialog::create_controls()	a37b929a6f2b	tried 2026-12-25: not looked at in this round; untried: a search over the names of all locals at once (help_block, player_point and the 14 rectangles); before: read: 450 calls in the same order; every distance that differs is 3, 6, 9 or 12 for locals on the other side of 0x80 (help_block, player_point, the order of the 14 rectangles): only names of locals; nothing lost; compiled: the 450 calls agree, left 14 differences, all multiples of 3, places in the frame
 t_new_map_options_dialog::find_location(const std::string &) const	7969ebbdac3c	equal to 2002
 t_new_map_options_dialog::get_turn_duration() const	19289450eb8b	compiled with return table[m_turn_duration_index] of a global int table: equal, no call; Complete: 73
 t_new_map_options_dialog::guard_clicked(t_button *)	3c5d53b67728	equal to 2002
@@ -17,7 +17,7 @@ t_new_map_options_dialog::human_checkbox_click(t_button *, int)	81168026c717	equ
 t_new_map_options_dialog::options_decrease_difficulty(t_button *)	f55d0f9c820f	equal to 2002
 t_new_map_options_dialog::options_increase_difficulty(t_button *)	9bac6c0cafe6	equal to 2002
 t_new_map_options_dialog::set_alignment(int, t_town_type)	4b9cd75f6095	equal to 2002
-t_new_map_options_dialog::set_color(int, t_player_color)	a0c799d09b55	2002 has a named local more in front of the first set_frame. The team in a local gives its distances but other code than the game; the keyword in a local, used once, gives both and is no proof: left as it is; compiled: the 43 calls agree, left one difference of 6 bytes, a place in the frame
+t_new_map_options_dialog::set_color(int, t_player_color)	51e956283b30	equal to 2002 and exact: the keyword in a local for the first banner; before: tried 2026-12-25: names.py: each of the five locals in each of the 16 places, one local more of 4 to 64 bytes, one variable used twice: none is nearer; untried: nothing: the keyword in a local, used once, is equal to 2002 and exact, so by the rule of today it can go in; before: 2002 has a named local more in front of the first set_frame. The team in a local gives its distances but other code than the game; the keyword in a local, used once, gives both and is no proof: left as it is; compiled: the 43 calls agree, left one difference of 6 bytes, a place in the frame
 t_new_map_options_dialog::set_controls()	443cfa091fd0	equal to 2002
 t_new_map_options_dialog::set_difficulty(t_difficulty)	4b1fe4412dc5	equal to 2002
 t_new_map_options_dialog::set_human(int, bool)	849ddc3daf76	equal to 2002

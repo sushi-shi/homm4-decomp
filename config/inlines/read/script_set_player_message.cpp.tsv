@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_script_set_loss_condition_text::do_action(t_adventure_map *, t_player *, t_counted_ptr<t_script_action_execution_context> &) const	0825648afd80	2002 returns early without a player, put in; one parameter more in Complete
-t_script_set_player_message::read(std::streambuf &, int)	80c117f95a68	equal to 2002
+t_script_set_player_message::read(std::streambuf &, int)	774dbfd4d141	before: equal to 2002
 t_script_set_player_message::read_from_map(std::streambuf &, int)	c6bc2f28212d	equal to 2002
 t_script_set_player_message::write(std::streambuf &) const	e28bffbe166d	equal to 2002
 t_script_set_win_condition_text::do_action(t_adventure_map *, t_player *, t_counted_ptr<t_script_action_execution_context> &) const	3ff7fba7d7a8	2002 returns early without a player, put in; one parameter more in Complete

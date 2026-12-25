@@ -25,8 +25,8 @@ protected:
 }; // SIZE(t_script_expression_not, 0xc)
 
 template <>
-class t_script_boolean_expression<k_expression_not>
-	: public t_script_boolean_expression_base<k_expression_not, t_script_expression_not>
+class t_script_boolean_expression<k_script_boolean_not>
+	: public t_script_boolean_expression_base<k_script_boolean_not, t_script_expression_not>
 {
 };
 
@@ -51,8 +51,8 @@ protected:
 }; // SIZE(t_script_expression_and, 0x10)
 
 template <>
-class t_script_boolean_expression<k_expression_and>
-	: public t_script_boolean_expression_base<k_expression_and, t_script_expression_and>
+class t_script_boolean_expression<k_script_boolean_and>
+	: public t_script_boolean_expression_base<k_script_boolean_and, t_script_expression_and>
 {
 };
 
@@ -63,8 +63,8 @@ protected:
 }; // SIZE(t_script_expression_or, 0x10)
 
 template <>
-class t_script_boolean_expression<k_expression_or>
-	: public t_script_boolean_expression_base<k_expression_or, t_script_expression_or>
+class t_script_boolean_expression<k_script_boolean_or>
+	: public t_script_boolean_expression_base<k_script_boolean_or, t_script_expression_or>
 {
 };
 

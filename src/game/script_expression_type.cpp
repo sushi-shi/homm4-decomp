@@ -79,7 +79,7 @@ namespace
 			t_numeric_keyword_table&         table = get_numeric_keyword_table();
 			t_script_numeric_expression_type type;
 
-			for (type = k_expression_creatures_in_army; type < k_script_numeric_expression_type_count; enum_incr(type))
+			for (type = k_script_numeric_creatures_in_army; type < k_script_numeric_expression_type_count; enum_incr(type))
 				s_numeric_type_map.insert(std::make_pair(table[type], type));
 			s_numeric_map_is_initialized = true;
 		}
@@ -137,7 +137,7 @@ namespace
 			t_boolean_keyword_table&         table = get_boolean_keyword_table();
 			t_script_boolean_expression_type type;
 
-			for (type = k_expression_and; type < k_script_boolean_expression_type_count; enum_incr(type))
+			for (type = k_script_boolean_and; type < k_script_boolean_expression_type_count; enum_incr(type))
 				s_boolean_type_map.insert(std::make_pair(table[type], type));
 			s_boolean_map_is_initialized = true;
 		}
@@ -175,11 +175,11 @@ bool available(t_script_numeric_expression_type type, t_script_context context)
 
 	switch (type)
 	{
-	case k_expression_creatures_in_army:
-	case k_expression_hero_experience_level:
-	case k_expression_hero_skill_mastery:
-	case k_expression_total_creatures_in_army:
-	case k_expression_total_heroes_in_army:
+	case k_script_numeric_creatures_in_army:
+	case k_script_numeric_hero_experience_level:
+	case k_script_numeric_hero_skill_mastery:
+	case k_script_numeric_total_creatures_in_army:
+	case k_script_numeric_total_heroes_in_army:
 	{
 		static t_script_context const k_contexts[] =
 		{
@@ -238,9 +238,9 @@ bool available(t_script_boolean_expression_type type, t_script_context context)
 
 	switch (type)
 	{
-	case k_expression_army_has_alignment:
-	case k_expression_army_has_hero:
-	case k_expression_can_give_skill:
+	case k_script_boolean_army_has_alignment:
+	case k_script_boolean_army_has_hero:
+	case k_script_boolean_can_give_skill:
 	{
 		static t_script_context const k_contexts[] =
 		{

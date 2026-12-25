@@ -16,5 +16,6 @@ t_scrollbar::on_idle()	5a7aa939d567	compiled without is_open() and its test, whi
 t_scrollbar::set_limits(int, int)	42d10bf4372a	equal to 2002
 t_scrollbar::set_position(int)	a3d788adef21	equal to 2002
 t_scrollbar::t_scrollbar(t_screen_point, int, t_window *, int, int, bool)	7574c2a61710	equal to 2002
+t_scrollbar::t_scrollbar(t_screen_point, int, t_window *, int, int, bool, t_cached_ptr<t_scrollbar_bitmaps>)	724fde8cbd24	-
 t_scrollbar::up_button_down_clicked(t_button *)	ed913bed7ff7	equal to 2002
 t_scrollbar_cache::t_scrollbar_cache(const char *)	b4f911769096	equal to 2002

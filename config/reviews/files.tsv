@@ -597,7 +597,7 @@ include/game/script_creatures_in_army.h	2	0	-
 include/game/script_delete_adv_objects.h	1	0	-
 include/game/script_display_text.h	0	0	-
 include/game/script_event.h	0	0	-
-include/game/script_expression_type.h	0	0	the names of the values are ours; the campaign editor has keywords for them
+include/game/script_expression_type.h	0	0	-
 include/game/script_expression_type_type_traits.h	2	0	-
 include/game/script_give_skill.h	4	0	-
 include/game/script_give_spell.h	2	0	-

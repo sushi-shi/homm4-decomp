@@ -25,8 +25,8 @@ protected:
 }; // SIZE(t_script_expression_equals, 0x10)
 
 template <>
-class t_script_boolean_expression<k_expression_equals>
-	: public t_script_boolean_expression_base<k_expression_equals, t_script_expression_equals>
+class t_script_boolean_expression<k_script_boolean_equals>
+	: public t_script_boolean_expression_base<k_script_boolean_equals, t_script_expression_equals>
 {
 };
 
@@ -37,8 +37,8 @@ protected:
 }; // SIZE(t_script_expression_less_than, 0x10)
 
 template <>
-class t_script_boolean_expression<k_expression_less_than>
-	: public t_script_boolean_expression_base<k_expression_less_than, t_script_expression_less_than>
+class t_script_boolean_expression<k_script_boolean_less_than>
+	: public t_script_boolean_expression_base<k_script_boolean_less_than, t_script_expression_less_than>
 {
 };
 
@@ -49,8 +49,8 @@ protected:
 }; // SIZE(t_script_expression_greater_than, 0x10)
 
 template <>
-class t_script_boolean_expression<k_expression_greater_than>
-	: public t_script_boolean_expression_base<k_expression_greater_than, t_script_expression_greater_than>
+class t_script_boolean_expression<k_script_boolean_greater_than>
+	: public t_script_boolean_expression_base<k_script_boolean_greater_than, t_script_expression_greater_than>
 {
 };
 
@@ -61,8 +61,8 @@ protected:
 }; // SIZE(t_script_expression_less_than_or_equals, 0x10)
 
 template <>
-class t_script_boolean_expression<k_expression_less_than_or_equals>
-	: public t_script_boolean_expression_base<k_expression_less_than_or_equals, t_script_expression_less_than_or_equals>
+class t_script_boolean_expression<k_script_boolean_less_than_or_equals>
+	: public t_script_boolean_expression_base<k_script_boolean_less_than_or_equals, t_script_expression_less_than_or_equals>
 {
 };
 
@@ -73,8 +73,8 @@ protected:
 }; // SIZE(t_script_expression_greater_than_or_equals, 0x10)
 
 template <>
-class t_script_boolean_expression<k_expression_greater_than_or_equals>
-	: public t_script_boolean_expression_base<k_expression_greater_than_or_equals, t_script_expression_greater_than_or_equals>
+class t_script_boolean_expression<k_script_boolean_greater_than_or_equals>
+	: public t_script_boolean_expression_base<k_script_boolean_greater_than_or_equals, t_script_expression_greater_than_or_equals>
 {
 };
 

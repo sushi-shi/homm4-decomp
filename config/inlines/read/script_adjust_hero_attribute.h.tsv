@@ -1,3 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+t_script_adjust_hero_attack::t_script_adjust_hero_attack(int)	b4f911769096	-
+t_script_adjust_hero_attribute::t_script_adjust_hero_attribute(t_stat_type, int)	b7dd606bbea1	-
+t_script_hero_decrease_attack::t_script_hero_decrease_attack()	b4f911769096	-
+t_script_hero_decrease_defense::t_script_hero_decrease_defense()	b4f911769096	-
+t_script_hero_decrease_max_spell_points::t_script_hero_decrease_max_spell_points()	b4f911769096	-
+t_script_hero_decrease_speed::t_script_hero_decrease_speed()	b4f911769096	-
+t_script_hero_increase_attack::t_script_hero_increase_attack()	b4f911769096	-
 t_script_hero_increase_defense::t_script_hero_increase_defense()	b4f911769096	as the constructors of its sister classes
+t_script_hero_increase_max_spell_points::t_script_hero_increase_max_spell_points()	b4f911769096	-
+t_script_hero_increase_speed::t_script_hero_increase_speed()	b4f911769096	-

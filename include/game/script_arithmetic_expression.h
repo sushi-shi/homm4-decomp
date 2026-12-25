@@ -25,8 +25,8 @@ protected:
 }; // SIZE(t_script_expression_negate, 0xc)
 
 template <>
-class t_script_numeric_expression<k_expression_negate>
-	: public t_script_numeric_expression_base<k_expression_negate, t_script_expression_negate>
+class t_script_numeric_expression<k_script_numeric_negate>
+	: public t_script_numeric_expression_base<k_script_numeric_negate, t_script_expression_negate>
 {
 };
 
@@ -51,8 +51,8 @@ protected:
 }; // SIZE(t_script_expression_plus, 0x10)
 
 template <>
-class t_script_numeric_expression<k_expression_plus>
-	: public t_script_numeric_expression_base<k_expression_plus, t_script_expression_plus>
+class t_script_numeric_expression<k_script_numeric_plus>
+	: public t_script_numeric_expression_base<k_script_numeric_plus, t_script_expression_plus>
 {
 };
 
@@ -63,8 +63,8 @@ protected:
 }; // SIZE(t_script_expression_minus, 0x10)
 
 template <>
-class t_script_numeric_expression<k_expression_minus>
-	: public t_script_numeric_expression_base<k_expression_minus, t_script_expression_minus>
+class t_script_numeric_expression<k_script_numeric_minus>
+	: public t_script_numeric_expression_base<k_script_numeric_minus, t_script_expression_minus>
 {
 };
 
@@ -75,8 +75,8 @@ protected:
 }; // SIZE(t_script_expression_times, 0x10)
 
 template <>
-class t_script_numeric_expression<k_expression_times>
-	: public t_script_numeric_expression_base<k_expression_times, t_script_expression_times>
+class t_script_numeric_expression<k_script_numeric_times>
+	: public t_script_numeric_expression_base<k_script_numeric_times, t_script_expression_times>
 {
 };
 
@@ -87,8 +87,8 @@ protected:
 }; // SIZE(t_script_expression_divided_by, 0x10)
 
 template <>
-class t_script_numeric_expression<k_expression_divided_by>
-	: public t_script_numeric_expression_base<k_expression_divided_by, t_script_expression_divided_by>
+class t_script_numeric_expression<k_script_numeric_divided_by>
+	: public t_script_numeric_expression_base<k_script_numeric_divided_by, t_script_expression_divided_by>
 {
 };
 
@@ -99,8 +99,8 @@ protected:
 }; // SIZE(t_script_expression_remainder, 0x10)
 
 template <>
-class t_script_numeric_expression<k_expression_remainder>
-	: public t_script_numeric_expression_base<k_expression_remainder, t_script_expression_remainder>
+class t_script_numeric_expression<k_script_numeric_remainder>
+	: public t_script_numeric_expression_base<k_script_numeric_remainder, t_script_expression_remainder>
 {
 };
 

@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_castle::read(std::streambuf &)	48e40c41c902	names1	equal to 2002
+t_combat_castle::write(std::streambuf &) const	c660e5bebd88	names1	equal to 2002

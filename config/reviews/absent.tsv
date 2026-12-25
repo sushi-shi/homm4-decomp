@@ -75,19 +75,8 @@ adventure_frame	?on_idle@t_day_scroll@@UAEXXZ	reworked	day_scroll_window.cpp	Typ
 adventure_frame	?pause_turn_time@t_adventure_frame@@QAEXXZ	reworked	turn_duration_timer.cpp	Complete's t_turn_duration_timer does it itself.
 adventure_frame	?reset_turn_time@t_adventure_frame@@QAEXXZ	reworked	turn_duration_timer.cpp	Complete's t_turn_duration_timer does it itself.
 adventure_frame	?unpause_turn_time@t_adventure_frame@@QAEXXZ	reworked	turn_duration_timer.cpp	Complete's t_turn_duration_timer does it itself.
-adventure_map	?add_player@t_adventure_map@@QAEXV?$t_shared_ptr@Vt_player@@@@@Z	not determinable	adventure_map.h	Its three calls fit a push_back into m_players.
-adventure_map	?get_gateways@t_adventure_map@@QBE?AV?$vector@V?$t_counted_const_ptr@Vt_gateway@@@@V?$allocator@V?$t_counted_const_ptr@Vt_gateway@@@@@std@@@std@@H@Z	not determinable		An overload that Complete does not call; our source has the other one.
-adventure_map	?get_teleporter_exits@t_adventure_map@@QBE?AV?$vector@V?$t_counted_const_ptr@Vt_adv_teleporter_exit@@@@V?$allocator@V?$t_counted_const_ptr@Vt_adv_teleporter_exit@@@@@std@@@std@@H@Z	not determinable		An overload that Complete does not call; our source has the other one.
-adventure_map	?get_whirlpools@t_adventure_map@@QBE?AV?$vector@V?$t_counted_const_ptr@Vt_adv_whirlpool@@@@V?$allocator@V?$t_counted_const_ptr@Vt_adv_whirlpool@@@@@std@@@std@@XZ	not determinable		An overload that Complete does not call; our source has the other one.
 adventure_map	?is_river@t_adventure_map@@QBE_NABUt_level_map_point_2d@@@Z	not determinable		An overload for the map beside the static is_river of combat_window that our source has.
 adventure_map	?record_set_owner_event@t_adventure_map@@QAE_NPAVt_army@@H@Z	not determinable		An overload that Complete does not call; our source has the other one.
-adventure_map	?get_ai_importance_for_artifact@t_adventure_map@@QBE?AW4t_ai_importance@@ABVt_artifact@@@Z	open		The body has not been looked for.
-adventure_map	?get_ai_importance_for_artifact@t_adventure_map@@QBE?AW4t_ai_importance@@W4t_artifact_type@@W4t_spell@@@Z	open		The body has not been looked for.
-adventure_map	?get_carry_out_data@t_adventure_map@@QAEPAVt_carryover_data@@XZ	open	adventure_map.h	A getter for m_carry_out_data.
-adventure_map	?get_carry_out_data@t_adventure_map@@QBEPBVt_carryover_data@@XZ	open	adventure_map.h	A getter for m_carry_out_data.
-adventure_map	?get_ferries@t_adventure_map@@QBE?AV?$vector@V?$t_counted_const_ptr@Vt_adv_ferry@@@@V?$allocator@V?$t_counted_const_ptr@Vt_adv_ferry@@@@@std@@@std@@XZ	open		The body has not been looked for.
-adventure_map	?get_obelisk_list@t_adventure_map@@QAE?AV?$vector@Vt_adv_obelisk@@V?$allocator@Vt_adv_obelisk@@@std@@@std@@H@Z	open		The body has not been looked for.
-adventure_map	?memory_cache_refrence_remove@t_adventure_map@@QAEXI@Z	open		The body has not been looked for.
 adventure_map	?adventure_event_finished@t_adventure_map@@QAEXPAVt_adventure_event_base@@@Z	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
 adventure_map	?event_playback_finish@t_adventure_map@@QAEXXZ	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
 adventure_map	?start_event_playback@t_adventure_map@@QAEXXZ	reworked	adventure_events_playback.cpp	Complete's t_adventure_event_playback_base and its descendants.
@@ -149,6 +138,7 @@ color_sum	??Yt_color_sum@@QAEAAV0@ABUt_color_count@@@Z	not determinable		A tool 
 color_sum	??Zt_color_sum@@QAEAAV0@ABUt_color_count@@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
 color_sum	?get_average@t_color_sum@@QBE?AUt_pixel_24@@XZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
 color_sum	?get_delta@t_color_sum@@QBE_JXZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+combat_ai	?get_charm@@YAPBVt_hero@@AAVt_battlefield@@_NAAUt_skill@@@Z	moved	battlefield.cpp	0x005797e0: the same parameters but for const, and the calls at its end stand as far apart.
 combat_ai	?no_heroes@@YA_NAAVt_battlefield@@_N@Z	not determinable		Size and calls do not settle the body.
 combat_creature	?clear_spells@t_combat_creature@@AAEXW4t_town_type@@ABVt_combat_action_message@@@Z	not determinable		Size and calls do not settle the body.
 combat_creature	?get_basic_damage_multiplier@@YANABVt_combat_creature@@_N@Z	not determinable		Size and calls do not settle the body.
@@ -170,7 +160,6 @@ combat_window	?net_async_disconnected@t_combat_window@@IAE_NJ@Z	reworked	process
 combat_window	?net_async_drop_player@t_combat_window@@IAE_NK@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?net_async_receive@t_combat_window@@IAE_NKPAEI@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?net_send_acting_creature@t_combat_window@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
-combat_window	?net_send_begin_ranged_attack@t_combat_window@@QAEXABUt_map_point_2d@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?net_send_begin_ranged_attack@t_combat_window@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?place_terrain@@YAXAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@1PBH@Z	reworked	place_terrain	Complete gives it the random number generator.
 creature_array_window	?set_disabled@t_creature_array_window@@QAEXH_N@Z	not determinable		It shows three windows (disabled, !disabled, disabled); which ones is open.
@@ -272,6 +261,7 @@ pathfinding_subject	?get_owner_number@t_pathfinding_subject@@UBEHXZ	renamed	t_cr
 pathfinding_subject	?get_position@t_pathfinding_subject@@UBE?AUt_adv_map_point@@XZ	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
 pathfinding_subject	?get_virtual_position@t_pathfinding_subject@@UBE_NAAUt_adv_map_point@@@Z	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
 pathfinding_subject	?set_position@t_pathfinding_subject@@QAEXABUt_adv_map_point@@@Z	renamed	t_creature_array_wrapper	Type information of Complete: t_creature_array_wrapper; the same functions with the same sizes and calls.
+resurrection_spell	?resurrect@t_acid@?%c:\work\game\resurrection_spell.cpp@@MAEXV?$t_counted_ptr@Vt_combat_creature@@@@@Z	dropped		Virtual, but Complete's table of the class has the base's function, and LINK never merges two functions with an exception frame. Version 1.1 still has it.
 resurrection_spell	?resurrect@t_animate_dead@?%c:\work\game\resurrection_spell.cpp@@MAEXV?$t_counted_ptr@Vt_combat_creature@@@@@Z	dropped		Virtual, but Complete's table of the class has the base's function.
 run_combat	?run_combat_apply_remote_results@@YAXW4t_combat_result@@AAVt_creature_array@@1@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 run_combat	?run_combat_remote@@YA?AW4t_combat_result@@AAVt_combat_context@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.

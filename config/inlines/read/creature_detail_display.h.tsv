@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_creature_detail_display::set_boat(bool)	7bfee328793e	codecs2	equal to 2002

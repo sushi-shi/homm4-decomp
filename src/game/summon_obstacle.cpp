@@ -11,6 +11,7 @@
 #include "combat_obstacle_placer.h"
 #include "combat_spell_cell_target.h"
 #include "combat_spell_registration.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "spell_actor_animation.h"
 #include "va.h"
@@ -129,15 +130,15 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 // The most frequent terrain of a square of cells. The square grows until there is an ordinary terrain in it.
 static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size)
 {
+	int            total = 0;
 	t_map_point_2d point;
 	t_map_point_2d end;
 	int            counts[k_basic_terrain_count];
-	int            total = 0;
-	int            result;
-	int            i;
+	t_terrain_type result;
+	t_terrain_type i;
 
 	memset(counts, 0, sizeof(counts));
-	do
+	while (total == 0)
 	{
 		int limit;
 
@@ -168,15 +169,14 @@ static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point
 		position.column--;
 		size += 2;
 	}
-	while (total == 0);
 
 	result = k_terrain_grass;
-	for (i = k_terrain_grass; i < k_basic_terrain_count; i++)
+	for (i = k_terrain_grass; i < k_basic_terrain_count; enum_incr(i))
 	{
 		if (counts[i] > counts[result])
 			result = i;
 	}
-	return t_terrain_type(result);
+	return result;
 }
 
 VA(0x0087ac00, 0x34)

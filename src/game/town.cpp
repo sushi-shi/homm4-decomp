@@ -959,7 +959,7 @@ void t_town::create_building(t_town_building building)
 
 	t_building_traits const& traits = get_traits(m_type, building);
 
-	if (traits.creature == -1)
+	if (traits.creature == k_creature_none)
 		return;
 
 	t_creature_traits const& creature_traits = get_traits(traits.creature);

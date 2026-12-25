@@ -1,0 +1,13 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_chain_bolt::get_next_target()	c76d1b5b6d99	codecs2	Complete: takes the random numbers from another function
+-::t_chain_bolt::impact()	141ec91558bc	codecs2	equal to 2002
+-::t_chain_bolt::operator()(t_window *)	18c7e5771c72	codecs2	equal to 2002
+-::t_chain_bolt::t_chain_bolt(t_battlefield &, t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, const t_combat_action_message &)	670ea45409d6	codecs2	equal to 2002
+ai_weight_recurse(t_battlefield &, const t_combat_creature &, t_combat_creature *, int, t_combat_creature_list)	750ffcfe3eac	codecs2	equal to 2002
+bolt_impact(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_counted_ptr<t_chain_bolt>)	13a8bce8d8b4	codecs2	equal to 2002
+get_next_target_list(t_battlefield &, const t_combat_creature *, const t_counted_ptr<t_combat_creature> &, const t_combat_creature_list &, t_combat_creature_list &)	005c91a95a9c	codecs2	equal to 2002
+t_chain_lightning::ai_weight(const t_combat_creature &) const	f888ede3591c	codecs2	equal to 2002
+t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	37d4ac44a2fa	codecs2	all calls equal; +3, a place of the frame beyond 0x80 in 2002
+t_chain_lightning::get_cancel_weight(const t_combat_creature &) const	e0d974215032	codecs2	equal to 2002
+t_chain_lightning::t_chain_lightning(t_battlefield &, t_spell)	b4f911769096	codecs2	equal to 2002

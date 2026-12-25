@@ -43,6 +43,15 @@ enum t_escape_status
 	k_escape_status_count
 };
 
+// Where the towns of each way out begin in t_combat_escape_data: first that of the attacker, then that of the defender.
+enum
+{
+	k_town_for_retreat = 0,
+	k_town_for_surrender = 2,
+	k_town_for_gate = 4,
+	k_escape_town_count = 6
+};
+
 struct t_combat_escape_data
 {
 	t_combat_escape_data();
@@ -64,15 +73,15 @@ struct t_combat_escape_data
 		return town_names[index];
 	}
 
-	// Beside the towns, where the army goes: for a retreat of each side, for a surrender and for the town gate.
-	t_adv_map_point             positions[6];
+	// Beside the towns, where the army goes.
+	t_adv_map_point             positions[k_escape_town_count];
 	t_qualified_adv_object_type object_type;  // of the place of the combat
 	int                         gold[2]; // of the attacker and the defender
 	t_escape_status             retreat_status[2];
 	t_escape_status             surrender_status[2];
 	t_town_gate_status          town_gate_status[2]; // for the attacker and the defender
-	unsigned int                town_ids[6]; // the numbers that the map gives its objects
-	std::string                 town_names[6];
+	unsigned int                town_ids[k_escape_town_count]; // the numbers that the map gives its objects
+	std::string                 town_names[k_escape_town_count];
 };
 
 #endif

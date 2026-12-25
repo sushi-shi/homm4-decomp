@@ -344,7 +344,7 @@ bool t_random_altar::preplacement(t_adventure_map& map, int pass)
 		case t_linkage_data::k_link_random:
 			skills = ~std::bitset<k_primary_skill_count>();
 			break;
-		case t_linkage_data::k_link_unknown:
+		case t_linkage_data::k_link_not_ready:
 			return true;
 		default:
 			assert(false);

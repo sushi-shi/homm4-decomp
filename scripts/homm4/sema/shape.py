@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from functools import cache
@@ -32,6 +32,8 @@ EQUAL, SIZE, CALLS, UNUSED, NEW, ABSENT = VERDICTS = (
     "equal", "size differs", "calls differ", "not used there", "not in the debug map", "not in our source")
 #: Said of the two initializers of <locale>'s statics in a unit whose debug object lacks them.
 HEADER = "precompiled.h came after the debug build"
+#: A function of a class or of its own, constructors too: not the templates, whose arguments are a part of the name.
+SCOPED = re.compile(r"\?(?:\?[01])?[a-z_]\w*@(?:[\w%:.\\?]+@)*@", re.I)
 
 
 @dataclass(frozen=True, slots=True)
@@ -139,6 +141,23 @@ def make(units: list[str]) -> None:
         build.ninja(configure.configure(units), [str((cc.DEBUG / f"{unit}.obj").relative_to(ROOT)) for unit in units])
 
 
+def scoped(name: str) -> str | None:
+    """The name of a function with its class, without its parameters: `?f@c@@QAEXH@Z` -> `?f@c@@`. None for what the compiler makes."""
+    found = SCOPED.match(plain(name))
+    return found[0] if found else None
+
+
+def retyped(ours: list[str], theirs: dict[str, Shape], names: set[str]) -> dict[str, Shape]:
+    """The functions of ours whose parameters or result changed after 2002: one of the name is left over here, and one there."""
+    here, there = defaultdict(list), defaultdict(list)
+    for name in ours:
+        here[scoped(name)].append(plain(name))
+    for name, shape in theirs.items():
+        if name not in names:
+            there[scoped(name)].append(shape)
+    return {found[0]: there[name][0] for name, found in here.items() if name and len(found) == len(there.get(name, ())) == 1}
+
+
 @cache
 def rows(unit: str) -> list[Row]:
     """Every function of our object in its order, then what only the map's object has."""
@@ -153,12 +172,15 @@ def rows(unit: str) -> list[Row]:
     init = [name for name in init if name not in later]
     debug_init = [shape for shape in theirs.values() if shape.kind == "init"]
     pairs = dict(zip(init, debug_init)) if len(init) == len(debug_init) else {}
+    changed = retyped([one.name for one in ours if plain(one.name) not in common], theirs, {plain(one.name) for one in ours})
     found, paired = [], set()
     for one in ours:
         name = plain(one.name)
-        shape = pairs.get(one.name) if one.kind == "init" else theirs.get(name) or common.get(name)
+        shape = pairs.get(one.name) if one.kind == "init" else theirs.get(name) or common.get(name) or changed.get(name)
         notes, used = [HEADER] if one.name in later else [], True
         if shape is not None:
+            if name in changed:
+                notes.append("other parameters there")
             paired.add(shape)
             if shape.kind != one.kind:
                 notes.append(f"{one.kind} here, {shape.kind} there")

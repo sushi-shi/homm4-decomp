@@ -361,7 +361,7 @@ void t_spellbook_window::cycle_spell_tabs(bool backward)
 				tab += k_tab_count;
 			if (m_has_tab[tab])
 			{
-				m_tab = tab;
+				m_tab = static_cast<t_tab>(tab);
 				break;
 			}
 		}
@@ -375,7 +375,7 @@ void t_spellbook_window::cycle_spell_tabs(bool backward)
 			tab = (m_tab + i) % k_tab_count;
 			if (m_has_tab[tab])
 			{
-				m_tab = tab;
+				m_tab = static_cast<t_tab>(tab);
 				break;
 			}
 		}

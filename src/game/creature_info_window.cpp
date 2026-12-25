@@ -17,9 +17,6 @@
 
 namespace
 {
-	int const k_ring_rows = 3;
-	int const k_ring_columns = 3;
-
 	// The picture of a creature. A click selects the creature.
 	class t_portrait_window : public t_window
 	{

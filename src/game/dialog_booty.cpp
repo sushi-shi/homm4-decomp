@@ -30,13 +30,13 @@
 
 #include <iostream>
 
-DATA(0x00ab8060)
-static t_button_cache k_frame("button.frame_44");
-DATA(0x00ab8070)
-static t_bitmap_group_cache k_bitmaps("dialog.booty");
-
 namespace
 {
+DATA(0x00ab8060)
+t_button_cache k_frame("button.frame_44");
+DATA(0x00ab8070)
+t_bitmap_group_cache k_bitmaps("dialog.booty");
+
 // Keeps the dialog as long as an artifact hangs on the mouse.
 class t_holding_drag_artifact : public t_drag_artifact
 {
@@ -128,7 +128,6 @@ static bool const k_place_used[t_dialog_booty::k_max_display][t_dialog_booty::k_
 	{ false, true, true, true, true },    { true, true, true, true, true }
 };
 
-// Still open: the original gives the inliner about 40 of its units more, by statements that leave no code.
 VA(0x00674e90, 0x1054)
 t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_creature_array& creatures,
                                t_artifact_list& artifacts, std::string const& title, std::string const& text)

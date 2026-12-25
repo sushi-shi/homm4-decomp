@@ -715,8 +715,8 @@ bool t_adventure_map_window::halt_movement()
 VA(0x004f8020, 0x1bd)
 void t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover> mover, bool can_cancel)
 {
-	t_counted_ptr<t_adventure_map_window> window = this; // both live until the army has arrived
-	t_counted_ptr<t_adventure_map>        map = m_adventure_map;
+	t_counted_ptr<t_window>        window = this; // both live until the army has arrived
+	t_counted_ptr<t_adventure_map> map = m_adventure_map;
 
 	clear_spell_targeter();
 	m_object_mover = mover;

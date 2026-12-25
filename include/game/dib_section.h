@@ -13,7 +13,14 @@ void construct_dib_section16(int width, int height, int red_mask, int green_mask
                              void*& data_ptr, int& pitch);
 
 template <class t_pixel>
-class t_dib_section : public t_abstract_bitmap<t_pixel>
+class t_dib_section;
+
+// Pixels of 16 bits have a class of their own, since a mask says which bits belong to a color.
+//
+// Evidence: the executable has the destructor, and the debug build of 2002 get_handle, among the functions that are no templates.
+// The debug build also has a construct_dib_section without masks, for the other pixels. Nothing in the game uses that form.
+template <>
+class t_dib_section<unsigned short> : public t_abstract_bitmap<unsigned short>
 {
 public:
 	t_dib_section(int width, int height, int red_mask, int green_mask, int blue_mask);
@@ -31,8 +38,6 @@ private:
 	HBITMAP m_handle;
 };
 
-// Pixels of 16 bits have a constructor of their own.
-template <>
 inline t_dib_section<unsigned short>::t_dib_section(int width, int height, int red_mask, int green_mask, int blue_mask)
 {
 	void* data_ptr;

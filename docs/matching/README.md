@@ -500,6 +500,35 @@ In all units of the game `ctype` comes first. The factories of the script classe
 virtual functions of a class template name them. The default bodies of `t_copy_on_write_ptr` stand one round later, and in
 `abstract_adventure_map` in three rounds, one for each class that holds another.
 
+The place of the code tells the same, for each class template on its own. Instances of templates stand near the end of a unit,
+in two rows (measured with small sources):
+
+1. classes whose member functions are all defined in the class, in the order in which the classes are completed;
+2. classes with a member function defined outside of the class, together with function templates and the members of
+   `std::_Tree`, in the order in which they are asked for.
+
+A static data member defined outside does not move a class to the second row. A `typedef`, a reference or a pointer does not
+complete a class; a member access, `sizeof`, a parameter by value in a definition or an inline function that uses it does. So
+when `homm4 order` says `read order` for a member of a template, first ask where its members are defined.
+
+## What the order of code and data says
+
+`homm4 order` and `homm4 data` compare it. What was behind the findings, in the order of their number:
+
+- **Type information** (`??_R0` to `??_R4`). The classes that one function needs are written in the order of a hash of
+  addresses in the compiler's memory. Such a group can turn with any edit above it, so it says nothing about the source. To
+  tell, compile the unit with some unused declarations in front, as an experiment only: pairs that turn are no finding,
+  pairs that never turn are one. Of the 61 units with wrong pairs, 37 had only pairs that turn.
+- **Tables of virtual functions, strings and variables** do not turn. A wrong place there is a wrong place in the source.
+- **A constructor or destructor written outside of its class** is an ordinary function. It is compiled where it stands and
+  brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
+  `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example.
+- **A static function** is compiled in front of its first user if it is defined there, and the game nearly always does so. Of the 52
+  static functions that have a string of their own, and a caller that has one too, 49 stand above the caller and 3 below it
+  (`army_dialog_base`, `artifact_properties`, `adv_temple`).
+- **A registration** (`_$E...`) stands where its object is defined: mostly behind the last function of its class, not at the
+  end of the unit.
+
 ## What 995 functions of the scripts showed
 
 All `script_*` units are exact. What decided about their code again and again:

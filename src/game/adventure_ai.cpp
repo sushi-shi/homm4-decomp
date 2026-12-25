@@ -3335,8 +3335,9 @@ bool t_ai_army_builder::is_target_stronger() const
 //
 // Evidence: the debug build of October 2002 has this body, and nobody calls it there. The Mac version calls an empty function
 // behind build_armies in shuffle_armies and in reinforce_army, and both have an exception state without an action there: the
-// list in a branch that is never taken. Two exact callers need a cost of 160 to 174: a `return;` alone gives 148, a constant
-// 159, a variable 160.
+// list in a branch that is never taken. How it is switched off is our reconstruction: the name, the body and the calls are
+// proven, but of the switch only its cost, 160 to 174, because both callers are exact there, with SP5 and with the compiler of
+// the Chinese edition. A variable gives 160, a constant 159 and a `return;` alone 148.
 void t_ai_army_builder::swap_artifacts(t_creature_array& army, t_creature_array& other)
 {
 	bool is_enabled = false;

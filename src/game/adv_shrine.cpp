@@ -297,6 +297,7 @@ VA(0x0046cc50, 0x134)
 float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float value = 0;
+
 	if (m_visited[get_player_number(army)])
 	{
 		// Retail bug: this sum is lost, so a computer player sees no value in a shrine that it has

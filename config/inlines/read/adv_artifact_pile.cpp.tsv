@@ -8,7 +8,7 @@ t_adv_artifact_pile::can_be_hidden() const	11664b9bcd20	equal to 2002
 t_adv_artifact_pile::drop_graveyard_artifacts(t_creature_array &, t_player *)	72bd1c506448	Complete's own, not in 2002; read, nothing written out
 t_adv_artifact_pile::get_version() const	e8bbd2f875d0	equal to 2002
 t_adv_artifact_pile::is_deleted_by_deletion_marker() const	471923a36e09	equal to 2002
-t_adv_artifact_pile::is_good_creation_point(t_adv_map_point, t_counted_ptr<t_adv_artifact_pile> &, t_adventure_map *)	7d31a46ca932	2002 does not ask is_valid, and it copies the point twice for get_adv_tile, t_level_map_point_2d of a t_level_map_point_2d: that is the 36 bytes; compiled so: equal
+t_adv_artifact_pile::is_good_creation_point(t_adv_map_point, t_counted_ptr<t_adv_artifact_pile> &, t_adventure_map *)	08716033271c	2002 does not ask is_valid, the rest is equal: the tile comes from t_adventure_map::operator[], which takes the point by value, as in is_visible_to; exact with SP5 and RTM; before: 2002 does not ask is_valid, and it copies the point twice for get_adv_tile, t_level_map_point_2d of a t_level_map_point_2d: that is the 36 bytes; compiled so: equal
 t_adv_artifact_pile::is_visible_to(int) const	237e65f64651	equal to 2002
 t_adv_artifact_pile::read(std::streambuf &, const t_qualified_adv_object_type &, int)	e968f983e8cc	equal to 2002
 t_adv_artifact_pile::scan_for_good_creation_point(const t_adventure_object &, const t_creature_array &, t_adv_map_point &, t_counted_ptr<t_adv_artifact_pile> &)	5cbc05293ce3	equal to 2002

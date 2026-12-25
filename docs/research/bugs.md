@@ -75,6 +75,25 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
   more to the left or right. Cast it and turn the mouse around the creature. (read, `0x0051EED0`)
 - **A line of Quicksand that is drawn quickly has gaps.** One movement of the mouse adds one patch at most, however far it goes.
   Cast it, click, and draw a long line with one fast movement. (read, `0x007F27F0`)
+- **Armageddon costs no spell points.** The game forgets to take them, so a hero who has the 12 points once can cast it in every turn, and the
+  computer can, too. Look at the spell points before and after. In quick combat it is the other way round, see below.
+  (read, `0x00718D60`)
+- **Magic Mirror throws the Fireball of your own hero back at the hero.** The spells that hit an area, Fire Ring and Sparks do not ask whose
+  creature has the mirror. Let faerie dragons of your own stand at the edge of your own Fireball: a second one, half as strong, falls on
+  your hero. (read, `0x00717470`, `0x00714DC0`, `0x008670A0`)
+- **Smoke at the edge of the battlefield is paid for and does not come.** The mouse asks for less room than the cloud needs. Near the left, the
+  right and the lower edge the potion flies, the points or the Vial of Blinding Smoke are gone, and nothing appears. The combat can
+  even stand still after it. Let a hero cast it at the last cells of the other side. (read, `0x0087B120`, `0x0087B150`)
+- **Who saves after Town Gate loses the army that had escaped.** Cast Town Gate while summoned creatures of yours are on the battlefield.
+  They go on fighting. Save, load and let them die: without the loading your army stands in its town, now it has lost, and the
+  heroes are prisoners. (read, `0x00578F20`)
+- **A wand stays empty after Town Gate.** The end of a combat fills the wands of those who are still there. (read, `0x00572F90`)
+- **A shooter who is stunned by the answer shoots a second time all the same.** In hand to hand combat a stunned creature does not strike
+  again. (read, `0x00569B10`)
+- **Some spells are not kept for the next turn.** The game has the spell that a hero cast last ready again. With Fire Ring, Teleport, Martyr,
+  Quicksand and Rock Growth it is the one before, though the table of the spells says otherwise. (read, `0x00715820`)
+- **The gate of a citadel can sound destroyed and stand.** One blow takes 50 points at most off it, and the sound goes by the whole blow.
+  (read, `0x005C0D10`)
 - **Rock Growth likes the first rock of its list.** On grass each of the three should come 5 times in 15; it is 6, 5 and 4. The
   obstacles of a new battlefield are drawn in the same way. (read, `0x0087A770`)
 - **Cracks and bushes on the ground show only their far corner.** What lies flat on the ground and is longer than wide is drawn in part
@@ -194,6 +213,9 @@ The combats between computer players go the same way, and so does what the compu
   treasure away and forgets to take away what the reward is worth. After 28 days of rest the first new creature stands in front of
   all of it: at a Hideout one or a few bandits with at least 1,500 gold, where 40 stood at the start; at a Dragon City one black
   dragon with more than 12,000 some weeks later. (read, `0x00649240`)
+- **A new Lair and a new Pyramid give less than they are worth.** The value of the guards is paid in artifacts first, and the rest in
+  materials. For these two the table has no materials at the start, so the rest is lost: a Lair worth 4,060 gives artifacts for 2,500, and no
+  gold. What a bank gains later is paid. (read and computed, `0x0064AF80`)
 - **A bank with more artifacts than it may give** loses some of them. They should come back as others that are worth as much,
   and never do. (read, `0x00649F20`)
 - **After loading nobody remembers which dwellings they have seen.** A right click on one that you have visited tells how many
@@ -337,6 +359,10 @@ An army of yours that fights by itself does as the computer does.
 - **In the kingdom overview two lists can stand on top of each other.** Scroll a list of six heroes, six armies or four towns down, then
   click on one that is so short that it needs no scrollbar: the first one comes back over it. A second click puts it right.
   (read, `0x0075A400`)
+- **The bar of a wand in the spell book gets shorter each time you look.** A wand with half of its points shows a half, then a quarter, then
+  an eighth. Click to and fro between two tabs that show the wand. Closing the book puts it right. (read, `0x0086E5F0`)
+- **After Page Up or Page Down in the spell book the wrong tab is pressed, and it takes no click.** Click on "Combat", press Page Down, and
+  click on "Combat" again: nothing happens until you have clicked on another tab. (read, `0x0086AC70`)
 - **The kingdom overview moves the map to your first hero.** Scroll the map away from all heroes, open the overview and close it again.
   (read, `0x00754EE0`)
 - **The kingdom overview leaves out what heroes in towns bring in.** It counts mines, towns, armies and garrisons, but not those who
@@ -476,6 +502,14 @@ makers gave to their events; the player does not see them. How to read the scrip
 - **A number of a script above 32,767 is another one after loading**, because the saved game has room for 16 bits. A script that
   counts 100,000 gold goes on with -31,072. (read, `0x004DE900`)
 - **The treasure of the Oracles** never lies as far from its marker as the map allows, only half as far. (read, `0x00449C60`)
+
+### Open questions
+
+What follows may be meant as it is; nothing in the program says so or the contrary.
+
+- **The shops in towns do not ask which artifacts the map allows.** The Blacksmith on the map offers only what the map lets through, with
+  the one exception above. The shop of a town, the Order of Paladins or the Arsenal for example, sells from a fixed list. So one can buy an
+  artifact there that the maker of the map has switched off. (read, `0x0059ACC0`, `0x00436940`)
 
 ## Where it comes from
 

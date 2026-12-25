@@ -77,6 +77,9 @@ The numbers are how often a word is used and in how many maps. They leave out th
 *player*: the owner, the one whose turn it is, the one of the other army, or a color. *hero*, *stack* and *army*: the hero
 with the event, this army, the garrison or the other army; a hero of an army can be any, the strongest or the weakest.
 
+In the events of dwellings, shipyards, lighthouses and the like *owner* is nobody: `give_material(owner, ...)` gives nothing there, and
+a condition about the owner is that about nobody (`t_script_material_action::execute`, `0x0082ff50`).
+
 ### Actions
 
 | word | arguments | used / maps | what happens |
@@ -93,7 +96,7 @@ with the event, this army, the garrison or the other army; a hero of an army can
 | `detonate` | text | 107 / 43 | removes the objects under the markers of this name |
 | `give_material`, `take_material` | player, amounts | 79 / 30, 57 / 34 | |
 | `give_artifact`, `rem_artifact` | stack, artifacts | 70 / 45, 35 / 28 | |
-| `change_owner` | color or nobody | 55 / 21 | of the army or place with the event |
+| `change_owner` | color or nobody | 55 / 21 | of the army or place with the event; nothing in `begin_combat`, `lose_combat`, `win_combat` and `entered` of a mine or garrison |
 | `no_op` | | 50 / 22 | nothing |
 | `rem_this` | | 33 / 14 | the place that an army visits goes away |
 | `set_vc_text`, `set_lc_text`, `set_v_msg`, `set_l_msg` | player, text | 29 / 14, 16 / 14, 6 / 6, 5 / 5 | words for how to win or lose, and those shown then |

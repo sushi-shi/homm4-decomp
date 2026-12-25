@@ -4122,7 +4122,7 @@ constant	k_charm_values	src/game/ai_value.cpp	-
 constant	k_combat_values	src/game/ai_value.cpp	-
 constant	k_estates_values	src/game/ai_value.cpp	-
 constant	k_generic_spells	src/game/ai_value.cpp	-
-constant	k_maximum_magic_value	src/game/ai_value.cpp	-
+constant	k_minimum_magic_value	src/game/ai_value.cpp	-
 constant	k_necromancy_maximums	src/game/ai_value.cpp	-
 constant	k_necromancy_values	src/game/ai_value.cpp	-
 constant	k_pathfinding_values	src/game/ai_value.cpp	-
@@ -5042,7 +5042,7 @@ constant	k_herself	src/game/hero.cpp	-
 constant	k_him	src/game/hero.cpp	-
 constant	k_himself	src/game/hero.cpp	-
 constant	k_his	src/game/hero.cpp	-
-constant	k_last_backpack_place	src/game/hero.cpp	-
+constant	k_front_of_backpack	src/game/hero.cpp	-
 constant	k_magic_resistance	src/game/hero.cpp	-
 constant	k_map_version	src/game/hero.cpp	-
 constant	k_map_version_artifacts	src/game/hero.cpp	-
@@ -5480,7 +5480,7 @@ constant	k_points_per_quest	src/game/score_computer.cpp	-
 constant	k_points_per_town	src/game/score_computer.cpp	-
 constant	k_time_bonus	src/game/score_computer.cpp	-
 constant	k_weeks_per_period	src/game/score_computer.cpp	-
-constant	-::k_last_backpack_place	src/game/script_combat.cpp	-
+constant	-::k_front_of_backpack	src/game/script_combat.cpp	-
 constant	k_animation_step	src/game/scroll_menu.cpp	-
 constant	k_scroll_menu_bitmaps	src/game/scroll_menu.cpp	-
 constant	k_scroll_bitmaps	src/game/scroll_window.cpp	-
@@ -8452,6 +8452,7 @@ member	t_handler_1::m_handler	include/game/handler.h	-
 member	t_handler_2::m_handler	include/game/handler.h	-
 member	t_handler_3::m_handler	include/game/handler.h	-
 member	t_hero::m_ai_importance	include/game/hero.h	-
+member	t_hero::m_ai_player_number	include/game/hero.h	-
 member	t_hero::m_ai_spell_offense	include/game/hero.h	-
 member	t_hero::m_alignment	include/game/hero.h	get_alignment
 member	t_hero::m_artifacts	include/game/hero.h	-
@@ -8486,7 +8487,6 @@ member	t_hero::m_sphinx_count	include/game/hero.h	get_sphinx_count
 member	t_hero::m_summoning_points	include/game/hero.h	-
 member	t_hero::m_timed_events	include/game/hero.h	-
 member	t_hero::m_triggerable_events	include/game/hero.h	-
-member	t_hero::m_unknown_9c	include/game/hero.h	-
 member	t_hero::m_uses_spellcaster_model	include/game/hero.h	uses_spellcaster_model
 member	t_hero::m_visited	include/game/hero.h	has_visited
 member	t_hero::m_was_named_by_map	include/game/hero.h	was_named_by_map

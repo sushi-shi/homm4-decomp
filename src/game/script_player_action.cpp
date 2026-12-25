@@ -27,6 +27,7 @@ void t_script_player_action::execute(t_script_context_town const& context,
 		do_action(context.adventure_map, player, execution);
 }
 
+// Retail bug: the owner of the object is nobody here, as in t_script_material_action.
 void t_script_player_action::execute(t_script_context_object const& context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {

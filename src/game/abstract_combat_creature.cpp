@@ -537,7 +537,8 @@ static bool write_immunity_map(std::streambuf& stream, t_abstract_combat_creatur
 }
 
 // Retail bug: the immunities of the creature itself are written twice, also where `read` expects
-// those of the artifacts of others.
+// those of the artifacts of others. After loading, these are gone until check_influences collects
+// them again.
 VA(0x0040d7f0, 0x39e)
 bool t_abstract_combat_creature::write(std::streambuf& stream) const
 {

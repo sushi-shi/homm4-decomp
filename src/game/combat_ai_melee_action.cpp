@@ -19,7 +19,38 @@
 #include "isometric_map.h"
 #include "va.h"
 
-static t_abstract_combat_object* get_attackable_obstacle(t_combat_creature const& creature, t_map_point_2d const& position);
+static t_abstract_combat_object* get_attackable_obstacle(t_combat_creature const& creature, t_map_point_2d const& position)
+{
+	t_battlefield&            battlefield = creature.get_battlefield();
+	t_combat_footprint const& footprint = creature.get_footprint();
+	int                       size = footprint.get_size();
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
+	bool const*               cell = footprint.get();
+	t_abstract_combat_object* result = 0;
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*cell++)
+				continue;
+
+			point = position + offset;
+
+			t_abstract_combat_object* object = battlefield.get_cell(point).get_attackable_object();
+
+			if (object == 0)
+				continue;
+			if (object->get_attackable_object()->belongs_to(creature.get_controller()))
+				continue;
+			if (dynamic_cast<t_combat_creature*>(object) != 0)
+				continue;
+			result = object;
+		}
+	}
+	return result;
+}
 
 // Returns the turns that the creature needs if it destroys what stands in its way.
 VA(0x005e3ac0, 0x44c)
@@ -147,39 +178,6 @@ t_combat_ai_melee_action::t_combat_ai_melee_action(t_battlefield& battlefield, t
 	}
 }
 
-static t_abstract_combat_object* get_attackable_obstacle(t_combat_creature const& creature, t_map_point_2d const& position)
-{
-	t_battlefield&            battlefield = creature.get_battlefield();
-	t_combat_footprint const& footprint = creature.get_footprint();
-	int                       size = footprint.get_size();
-	t_map_point_2d            offset;
-	t_map_point_2d            point;
-	bool const*               cell = footprint.get();
-	t_abstract_combat_object* result = 0;
-
-	for (offset.row = 0; offset.row < size; offset.row++)
-	{
-		for (offset.column = 0; offset.column < size; offset.column++)
-		{
-			if (!*cell++)
-				continue;
-
-			point = position + offset;
-
-			t_abstract_combat_object* object = battlefield.get_cell(point).get_attackable_object();
-
-			if (object == 0)
-				continue;
-			if (object->get_attackable_object()->belongs_to(creature.get_controller()))
-				continue;
-			if (dynamic_cast<t_combat_creature*>(object) != 0)
-				continue;
-			result = object;
-		}
-	}
-	return result;
-}
-
 VA(0x005e3fa0, 0x86)
 void t_combat_ai_melee_action::weigh_action(t_combat_ai const& ai)
 {
@@ -194,62 +192,68 @@ void t_combat_ai_melee_action::weigh_action(t_combat_ai const& ai)
 	           k_combat_random_ai_melee);
 }
 
-static double get_zoc_change(t_combat_creature const& creature, t_combat_creature const& target, t_attack_angle const& angle,
-                             t_combat_creature::t_effect_map& effects, bool target_retaliates);
-
-VA(0x005e4030, 0x4b2)
-double t_combat_ai_melee_action::get_action_weight(t_combat_ai const& ai, bool target_retaliates)
+VA(0x005e4530, 0x22)
+static bool contains_other_members(t_combat_creature_list const& creatures, t_combat_creature const* creature)
 {
-	t_combat_creature const& actor = ai.get_actor();
-	t_battlefield&           battlefield = actor.get_battlefield();
-	int                      distance = m_attack_angle.path_cost;
-	int                      movement = actor.get_combat_movement();
+	t_combat_creature_list::const_iterator iter = creatures.begin();
+	t_combat_creature_list::const_iterator end = creatures.end();
 
-	if (distance > movement || m_unreachable)
-		distance = movement;
-
-	t_combat_creature::t_effect_map effects;
-
-	actor.get_melee_exchange_effect(*m_target, distance, effects, m_attack_angle, m_target->get_cell_position(), target_retaliates);
-
-	double                  weight = get_total_weight(effects, actor.get_controller());
-	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
-	bool                    dies_before = cache.get_approximate_lifespan(actor) < m_turns;
-
-	if (!m_unreachable)
+	for (; iter != end; ++iter)
 	{
-		double change = get_zoc_change(actor, *m_target, m_attack_angle, effects, target_retaliates);
-
-		change += cache.get_influence_weight(m_attack_angle.position);
-		if (!dies_before || change < 0.0)
-			weight += change;
+		if ((*iter).get() != creature)
+			return true;
 	}
-
-	int damage = effects[&actor];
-
-	if (damage > 0)
-	{
-		double value = actor.get_ai_value(damage);
-		double reduction = cache.get_retaliation_weight_reduction(*m_target, false);
-
-		if (value > reduction)
-			weight += reduction;
-		else
-			weight += value;
-	}
-	if (dies_before)
-	{
-		if (weight > -m_turns)
-			weight = -m_turns;
-	}
-	if (weight > 0.0)
-		weight /= m_turns;
-	return weight;
+	return false;
 }
 
-static bool   contains_other_members(t_combat_creature_list const& creatures, t_combat_creature const* creature);
-static double get_zoc_add_value(t_battlefield& battlefield, t_combat_creature_list const& creatures, t_combat_creature const* creature);
-static double get_zoc_removal_value(t_combat_creature const& creature);
+// What it would be worth if the creature hindered nobody any more, and nobody had to hinder it.
+VA(0x005e4560, 0xd3)
+static double get_zoc_removal_value(t_combat_creature const& creature)
+{
+	t_battlefield& battlefield = creature.get_battlefield();
+	double         value = 0.0;
+	int            hits = creature.get_total_hits();
+
+	assert(hits > 0);
+
+	t_ai_combat_data_cache&                cache = battlefield.get_data_cache();
+	t_combat_creature_list const&          creatures = cache.get_creature_interferes_with_list(creature);
+	t_combat_creature_list::const_iterator iter;
+
+	for (iter = creatures.begin(); iter != creatures.end(); ++iter)
+	{
+		t_combat_creature&            other = **iter;
+		t_combat_creature_list const& hindered = cache.get_interferes_with_creature_list(other);
+
+		if (!contains_other_members(hindered, &creature))
+			value += other.get_interference_bonus();
+	}
+
+	double bonus = creature.get_interference_bonus();
+
+	if (bonus > 0.0 && !cache.get_interferes_with_creature_list(creature).empty())
+		value -= bonus;
+	return value;
+}
+
+VA(0x005e4640, 0x6f)
+static double get_zoc_add_value(t_battlefield& battlefield, t_combat_creature_list const& creatures, t_combat_creature const* creature)
+{
+	t_combat_creature_list::const_iterator iter = creatures.begin();
+	t_combat_creature_list::const_iterator end = creatures.end();
+	t_ai_combat_data_cache&                cache = battlefield.get_data_cache();
+	double                                 value = 0.0;
+
+	for (; iter != end; ++iter)
+	{
+		t_combat_creature*            other = *iter;
+		t_combat_creature_list const& hindered = cache.get_interferes_with_creature_list(*other);
+
+		if (!contains_other_members(hindered, creature))
+			value += other->get_interference_bonus();
+	}
+	return value;
+}
 
 // What it is worth to the creature that the attack changes who keeps whom from
 // going where they want.
@@ -334,75 +338,357 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 	return weight;
 }
 
-VA(0x005e4530, 0x22)
-static bool contains_other_members(t_combat_creature_list const& creatures, t_combat_creature const* creature)
+VA(0x005e4030, 0x4b2)
+double t_combat_ai_melee_action::get_action_weight(t_combat_ai const& ai, bool target_retaliates)
 {
-	t_combat_creature_list::const_iterator iter = creatures.begin();
-	t_combat_creature_list::const_iterator end = creatures.end();
+	t_combat_creature const& actor = ai.get_actor();
+	t_battlefield&           battlefield = actor.get_battlefield();
+	int                      distance = m_attack_angle.path_cost;
+	int                      movement = actor.get_combat_movement();
+
+	if (distance > movement || m_unreachable)
+		distance = movement;
+
+	t_combat_creature::t_effect_map effects;
+
+	actor.get_melee_exchange_effect(*m_target, distance, effects, m_attack_angle, m_target->get_cell_position(), target_retaliates);
+
+	double                  weight = get_total_weight(effects, actor.get_controller());
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+	bool                    dies_before = cache.get_approximate_lifespan(actor) < m_turns;
+
+	if (!m_unreachable)
+	{
+		double change = get_zoc_change(actor, *m_target, m_attack_angle, effects, target_retaliates);
+
+		change += cache.get_influence_weight(m_attack_angle.position);
+		if (!dies_before || change < 0.0)
+			weight += change;
+	}
+
+	int damage = effects[&actor];
+
+	if (damage > 0)
+	{
+		double value = actor.get_ai_value(damage);
+		double reduction = cache.get_retaliation_weight_reduction(*m_target, false);
+
+		if (value > reduction)
+			weight += reduction;
+		else
+			weight += value;
+	}
+	if (dies_before)
+	{
+		if (weight > -m_turns)
+			weight = -m_turns;
+	}
+	if (weight > 0.0)
+		weight /= m_turns;
+	return weight;
+}
+
+VA(0x005e4d70, 0x5e)
+static void attack(t_battlefield& battlefield, t_abstract_combat_object* target, t_attack_angle angle)
+{
+	if (angle.path_cost > battlefield.get_acting_creature()->get_combat_movement())
+	{
+		t_combat_ai_move_action::perform_move(battlefield, angle.position);
+		return;
+	}
+	battlefield.move_to_attack(target, angle.position,
+	                           battlefield.get_acting_creature()->has_ability(k_ability_strike_and_return));
+}
+
+static bool attack_obstacle(t_combat_creature const& creature, t_abstract_combat_object& obstacle)
+{
+	t_battlefield&             battlefield = creature.get_battlefield();
+	t_ai_combat_data_cache&    cache = battlefield.get_data_cache();
+	t_attackable_object*       target = obstacle.get_attackable_object();
+	t_attack_angle_list const& angles = cache.get_attack_angles(creature, *target, false);
+	t_attack_angle const*      angle;
+
+	if (creature.has_ability(k_ability_charging))
+		angle = angles.get_farthest();
+	else
+		angle = angles.get_closest();
+	if (angle == 0)
+		return false;
+	attack(battlefield, &obstacle, *angle);
+	return true;
+}
+
+// What it is worth for a side that attacks the castle to have no gate in its way.
+static double gate_destruction_value(t_battlefield& battlefield, bool defender)
+{
+	double                           wall_bonus = battlefield.get_castle_wall_bonus();
+	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	double                           melee_value = 0.0;
+	double                           total_value = 0.0;
+	double                           enemy_value = 0.0;
 
 	for (; iter != end; ++iter)
 	{
-		if ((*iter).get() != creature)
-			return true;
+		t_combat_creature& creature = **iter;
+
+		if (creature.get_number() == 0)
+			continue;
+		if (creature.get_controller() == defender)
+		{
+			double value = creature.get_combat_value();
+
+			if (creature.get_ai_melee_value_per_hit() > creature.get_ai_ranged_value_per_hit()
+			    && creature.get_ai_melee_value_per_hit() > creature.get_ai_spellcasting_value_per_hit())
+				melee_value += value;
+			total_value += value;
+		}
+		else
+		{
+			double value = creature.get_defense_decrease_ai_value(wall_bonus - 1.0, false);
+			double damage = (creature.get_damage_low() + creature.get_damage_high()) * 0.5;
+
+			value += creature.get_damage_decrease_ai_value(damage - damage / wall_bonus, false);
+			enemy_value += value;
+		}
+	}
+	if (melee_value == 0.0)
+		return 0.0;
+	return enemy_value * melee_value / total_value;
+}
+
+// Attacks the gate if the castle stands between the creature and the target and if that is
+// worth more than the attack.
+VA(0x005e4dd0, 0x3dc)
+static bool attack_gate(t_combat_creature const& creature, t_combat_creature const& target, t_attack_angle const& attack_angle,
+                        double weight)
+{
+	t_battlefield& battlefield = creature.get_battlefield();
+
+	if (battlefield.gate_is_open())
+		return false;
+	if (creature.has_ability(k_ability_flying))
+		return false;
+
+	t_map_point_2d start = creature.get_footprint_center(attack_angle.position);
+	t_map_point_2d end = target.get_footprint_center();
+	t_wall_bonus   wall_bonus = battlefield.crosses_wall(start, end);
+
+	if (wall_bonus != k_wall_bonus_defender)
+		return false;
+
+	t_attackable_object* gate = battlefield.get_gate();
+	int                  low = creature.get_damage_low();
+	int                  high = creature.get_damage_high();
+	int                  damage = (low + high) * creature.get_number() / 2;
+	int                  hits = gate->get_total_hits();
+
+	damage = creature.adjust_attack_damage(damage, *gate, false, 0, k_wall_bonus_none);
+	if (damage > hits)
+		damage = hits;
+
+	double value = gate_destruction_value(battlefield, creature.get_controller());
+
+	if (value * damage / hits <= weight)
+		return false;
+	return attack_obstacle(creature, *gate->get_object());
+}
+
+static void mark_path_cell(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position)
+{
+	t_battlefield&            battlefield = creature.get_battlefield(); // Dead in retail (never read)
+	t_combat_footprint const& footprint = creature.get_footprint();
+	int                       size = footprint.get_size();
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
+	bool const*               cell = footprint.get();
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*cell++)
+				continue;
+			point = position + offset;
+			map.get(point) = true;
+		}
+	}
+}
+
+static void mark_path_area(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position)
+{
+	t_combat_path_finder& path_finder = creature.get_path_finder(true);
+	t_combat_path         path;
+	int                   i;
+
+	if (!path_finder.get_path(position, path))
+		return;
+	for (i = 0; i < path.size(); i++)
+		mark_path_cell(map, creature, path[i]);
+}
+
+// Marks the ways on which the friends of the creature wait to go. Returns false if there is none.
+VA(0x005e51d0, 0x23b)
+static bool mark_all_paths(t_isometric_map<bool>& map, t_combat_creature const& creature)
+{
+	t_battlefield&                   battlefield = creature.get_battlefield();
+	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	bool                             defender = creature.get_controller();
+	bool                             result = false;
+
+	for (; iter != end; ++iter)
+	{
+		t_combat_creature* other = *iter;
+
+		if (other->get_number() == 0)
+			continue;
+		if (other->get_controller() != defender)
+			continue;
+		if (other == &creature)
+			continue;
+
+		t_combat_ai_melee_action* action = other->get_melee_action();
+
+		if (action == 0)
+			continue;
+
+		t_map_point_2d position = action->get_attack_angle().position;
+
+		result = true;
+		mark_path_area(map, *other, position);
+	}
+	return result;
+}
+
+// Whether the creature would stand on a marked cell.
+VA(0x005e5430, 0x75)
+static bool contains_path(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position)
+{
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
+	t_combat_footprint const& footprint = creature.get_footprint();
+	int                       size = footprint.get_size();
+	bool const*               cell = footprint.get();
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*cell++)
+				continue;
+			point = position + offset;
+			if (map.get(point))
+				return true;
+		}
 	}
 	return false;
 }
 
-// What it would be worth if the creature hindered nobody any more, and nobody had to hinder it.
-VA(0x005e4560, 0xd3)
-static double get_zoc_removal_value(t_combat_creature const& creature)
+// Makes room for the friends who wait for it. Returns false if the creature stands in nobody's way,
+// or if every place that it can reach is in the way too.
+static bool unblock_paths(t_combat_creature& creature)
 {
-	t_battlefield& battlefield = creature.get_battlefield();
-	double         value = 0.0;
-	int            hits = creature.get_total_hits();
+	t_battlefield&        battlefield = creature.get_battlefield();
+	t_isometric_map<bool> map(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);
+	t_map_point_2d        position = creature.get_cell_position();
 
-	assert(hits > 0);
+	if (!mark_all_paths(map, creature))
+		return false;
+	if (!contains_path(map, creature, position))
+		return false;
 
-	t_ai_combat_data_cache&                cache = battlefield.get_data_cache();
-	t_combat_creature_list const&          creatures = cache.get_creature_interferes_with_list(creature);
-	t_combat_creature_list::const_iterator iter;
+	t_map_point_2d        point;
+	t_map_point_2d        vector;
+	t_map_point_2d        best_point;
+	int                   best_distance;
+	bool                  found = false;
+	t_combat_path_finder& path_finder = creature.get_path_finder(false);
+	int                   size = path_finder.get_size();
 
-	for (iter = creatures.begin(); iter != creatures.end(); ++iter)
+	for (point.row = 0; point.row < size; point.row++)
 	{
-		t_combat_creature&            other = **iter;
-		t_combat_creature_list const& hindered = cache.get_interferes_with_creature_list(other);
+		point.column = path_finder.get_row_start(point.row);
 
-		if (!contains_other_members(hindered, &creature))
-			value += other.get_interference_bonus();
+		int end = path_finder.get_row_end(point.row);
+
+		for (; point.column < end; point.column++)
+		{
+			t_combat_path_data const& data = path_finder.get_data(point);
+
+			if (!data.is_reached)
+				continue;
+			if (data.is_obstacle)
+				continue;
+			vector = point - position;
+
+			int distance = vector.row * vector.row + vector.column * vector.column;
+
+			if (found && distance >= best_distance)
+				continue;
+			if (contains_path(map, creature, point))
+				continue;
+			found = true;
+			best_distance = distance;
+			best_point = point;
+		}
 	}
-
-	double bonus = creature.get_interference_bonus();
-
-	if (bonus > 0.0 && !cache.get_interferes_with_creature_list(creature).empty())
-		value -= bonus;
-	return value;
+	if (!found)
+		return false;
+	t_combat_ai_move_action::perform_move(battlefield, best_point);
+	return true;
 }
 
-VA(0x005e4640, 0x6f)
-static double get_zoc_add_value(t_battlefield& battlefield, t_combat_creature_list const& creatures, t_combat_creature const* creature)
+// Asks the friends that stand there, and that can still move, to make room.
+VA(0x005e54b0, 0x133)
+static void nudge_creatures(t_combat_creature const& creature, t_map_point_2d const& position)
 {
-	t_combat_creature_list::const_iterator iter = creatures.begin();
-	t_combat_creature_list::const_iterator end = creatures.end();
-	t_ai_combat_data_cache&                cache = battlefield.get_data_cache();
-	double                                 value = 0.0;
+	t_battlefield&            battlefield = creature.get_battlefield();
+	t_combat_footprint const& footprint = creature.get_footprint();
+	int                       size = footprint.get_size();
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
+	bool const*               cell = footprint.get();
 
-	for (; iter != end; ++iter)
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		t_combat_creature*            other = *iter;
-		t_combat_creature_list const& hindered = cache.get_interferes_with_creature_list(*other);
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*cell++)
+				continue;
 
-		if (!contains_other_members(hindered, creature))
-			value += other->get_interference_bonus();
+			point = position + offset;
+
+			t_abstract_combat_object* object = battlefield.get_cell(point).get_attackable_object();
+
+			if (object == 0)
+				continue;
+
+			t_combat_creature* other = dynamic_cast<t_combat_creature*>(object);
+
+			if (other == 0)
+				continue;
+			if (other == &creature)
+				continue;
+			if (other->get_controller() != creature.get_controller())
+				continue;
+			if (other->is_waiting() || other->has_moved())
+				continue;
+			other->get_ai_data().is_nudged = true;
+		}
 	}
-	return value;
 }
 
-static void attack(t_battlefield& battlefield, t_abstract_combat_object* target, t_attack_angle angle);
-static bool attack_gate(t_combat_creature const& creature, t_combat_creature const& target, t_attack_angle const& attack_angle,
-                        double weight);
-static bool attack_obstacle(t_combat_creature const& creature, t_abstract_combat_object& obstacle);
-static void nudge_creatures_on_path(t_combat_creature const& creature, t_map_point_2d const& position);
-static bool unblock_paths(t_combat_creature& creature);
+static void nudge_creatures_on_path(t_combat_creature const& creature, t_map_point_2d const& position)
+{
+	t_combat_path_finder& path_finder = creature.get_path_finder(true);
+	t_combat_path         path;
+
+	if (!path_finder.get_path(position, path))
+		return;
+	for (int i = 0; i < path.size(); i++)
+		nudge_creatures(creature, path[i]);
+}
 
 VA(0x005e46b0, 0x673)
 void t_combat_ai_melee_action::perform_action()
@@ -477,319 +763,6 @@ void t_combat_ai_melee_action::perform_action()
 	battlefield.defend();
 }
 
-VA(0x005e4d70, 0x5e)
-static void attack(t_battlefield& battlefield, t_abstract_combat_object* target, t_attack_angle angle)
-{
-	if (angle.path_cost > battlefield.get_acting_creature()->get_combat_movement())
-	{
-		t_combat_ai_move_action::perform_move(battlefield, angle.position);
-		return;
-	}
-	battlefield.move_to_attack(target, angle.position,
-	                           battlefield.get_acting_creature()->has_ability(k_ability_strike_and_return));
-}
-
-static bool attack_obstacle(t_combat_creature const& creature, t_abstract_combat_object& obstacle)
-{
-	t_battlefield&             battlefield = creature.get_battlefield();
-	t_ai_combat_data_cache&    cache = battlefield.get_data_cache();
-	t_attackable_object*       target = obstacle.get_attackable_object();
-	t_attack_angle_list const& angles = cache.get_attack_angles(creature, *target, false);
-	t_attack_angle const*      angle;
-
-	if (creature.has_ability(k_ability_charging))
-		angle = angles.get_farthest();
-	else
-		angle = angles.get_closest();
-	if (angle == 0)
-		return false;
-	attack(battlefield, &obstacle, *angle);
-	return true;
-}
-
-static double gate_destruction_value(t_battlefield& battlefield, bool defender);
-
-// Attacks the gate if the castle stands between the creature and the target and if that is
-// worth more than the attack.
-VA(0x005e4dd0, 0x3dc)
-static bool attack_gate(t_combat_creature const& creature, t_combat_creature const& target, t_attack_angle const& attack_angle,
-                        double weight)
-{
-	t_battlefield& battlefield = creature.get_battlefield();
-
-	if (battlefield.gate_is_open())
-		return false;
-	if (creature.has_ability(k_ability_flying))
-		return false;
-
-	t_map_point_2d start = creature.get_footprint_center(attack_angle.position);
-	t_map_point_2d end = target.get_footprint_center();
-	t_wall_bonus   wall_bonus = battlefield.crosses_wall(start, end);
-
-	if (wall_bonus != k_wall_bonus_defender)
-		return false;
-
-	t_attackable_object* gate = battlefield.get_gate();
-	int                  low = creature.get_damage_low();
-	int                  high = creature.get_damage_high();
-	int                  damage = (low + high) * creature.get_number() / 2;
-	int                  hits = gate->get_total_hits();
-
-	damage = creature.adjust_attack_damage(damage, *gate, false, 0, k_wall_bonus_none);
-	if (damage > hits)
-		damage = hits;
-
-	double value = gate_destruction_value(battlefield, creature.get_controller());
-
-	if (value * damage / hits <= weight)
-		return false;
-	return attack_obstacle(creature, *gate->get_object());
-}
-
-// What it is worth for a side that attacks the castle to have no gate in its way.
-static double gate_destruction_value(t_battlefield& battlefield, bool defender)
-{
-	double                           wall_bonus = battlefield.get_castle_wall_bonus();
-	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
-	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	double                           melee_value = 0.0;
-	double                           total_value = 0.0;
-	double                           enemy_value = 0.0;
-
-	for (; iter != end; ++iter)
-	{
-		t_combat_creature& creature = **iter;
-
-		if (creature.get_number() == 0)
-			continue;
-		if (creature.get_controller() == defender)
-		{
-			double value = creature.get_combat_value();
-
-			if (creature.get_ai_melee_value_per_hit() > creature.get_ai_ranged_value_per_hit()
-			    && creature.get_ai_melee_value_per_hit() > creature.get_ai_spellcasting_value_per_hit())
-				melee_value += value;
-			total_value += value;
-		}
-		else
-		{
-			double value = creature.get_defense_decrease_ai_value(wall_bonus - 1.0, false);
-			double damage = (creature.get_damage_low() + creature.get_damage_high()) * 0.5;
-
-			value += creature.get_damage_decrease_ai_value(damage - damage / wall_bonus, false);
-			enemy_value += value;
-		}
-	}
-	if (melee_value == 0.0)
-		return 0.0;
-	return enemy_value * melee_value / total_value;
-}
-
-static bool contains_path(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position);
-static bool mark_all_paths(t_isometric_map<bool>& map, t_combat_creature const& creature);
-
-// Makes room for the friends who wait for it. Returns false if the creature stands in nobody's way,
-// or if every place that it can reach is in the way too.
-static bool unblock_paths(t_combat_creature& creature)
-{
-	t_battlefield&        battlefield = creature.get_battlefield();
-	t_isometric_map<bool> map(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);
-	t_map_point_2d        position = creature.get_cell_position();
-
-	if (!mark_all_paths(map, creature))
-		return false;
-	if (!contains_path(map, creature, position))
-		return false;
-
-	t_map_point_2d        point;
-	t_map_point_2d        vector;
-	t_map_point_2d        best_point;
-	int                   best_distance;
-	bool                  found = false;
-	t_combat_path_finder& path_finder = creature.get_path_finder(false);
-	int                   size = path_finder.get_size();
-
-	for (point.row = 0; point.row < size; point.row++)
-	{
-		point.column = path_finder.get_row_start(point.row);
-
-		int end = path_finder.get_row_end(point.row);
-
-		for (; point.column < end; point.column++)
-		{
-			t_combat_path_data const& data = path_finder.get_data(point);
-
-			if (!data.is_reached)
-				continue;
-			if (data.is_obstacle)
-				continue;
-			vector = point - position;
-
-			int distance = vector.row * vector.row + vector.column * vector.column;
-
-			if (found && distance >= best_distance)
-				continue;
-			if (contains_path(map, creature, point))
-				continue;
-			found = true;
-			best_distance = distance;
-			best_point = point;
-		}
-	}
-	if (!found)
-		return false;
-	t_combat_ai_move_action::perform_move(battlefield, best_point);
-	return true;
-}
-
-static void mark_path_area(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position);
-
-// Marks the ways on which the friends of the creature wait to go. Returns false if there is none.
-VA(0x005e51d0, 0x23b)
-static bool mark_all_paths(t_isometric_map<bool>& map, t_combat_creature const& creature)
-{
-	t_battlefield&                   battlefield = creature.get_battlefield();
-	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
-	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	bool                             defender = creature.get_controller();
-	bool                             result = false;
-
-	for (; iter != end; ++iter)
-	{
-		t_combat_creature* other = *iter;
-
-		if (other->get_number() == 0)
-			continue;
-		if (other->get_controller() != defender)
-			continue;
-		if (other == &creature)
-			continue;
-
-		t_combat_ai_melee_action* action = other->get_melee_action();
-
-		if (action == 0)
-			continue;
-
-		t_map_point_2d position = action->get_attack_angle().position;
-
-		result = true;
-		mark_path_area(map, *other, position);
-	}
-	return result;
-}
-
-static void mark_path_cell(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position);
-
-static void mark_path_area(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position)
-{
-	t_combat_path_finder& path_finder = creature.get_path_finder(true);
-	t_combat_path         path;
-	int                   i;
-
-	if (!path_finder.get_path(position, path))
-		return;
-	for (i = 0; i < path.size(); i++)
-		mark_path_cell(map, creature, path[i]);
-}
-
-static void mark_path_cell(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position)
-{
-	t_battlefield&            battlefield = creature.get_battlefield(); // Dead in retail (never read)
-	t_combat_footprint const& footprint = creature.get_footprint();
-	int                       size = footprint.get_size();
-	t_map_point_2d            offset;
-	t_map_point_2d            point;
-	bool const*               cell = footprint.get();
-
-	for (offset.row = 0; offset.row < size; offset.row++)
-	{
-		for (offset.column = 0; offset.column < size; offset.column++)
-		{
-			if (!*cell++)
-				continue;
-			point = position + offset;
-			map.get(point) = true;
-		}
-	}
-}
-
-// Whether the creature would stand on a marked cell.
-VA(0x005e5430, 0x75)
-static bool contains_path(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position)
-{
-	t_map_point_2d            offset;
-	t_map_point_2d            point;
-	t_combat_footprint const& footprint = creature.get_footprint();
-	int                       size = footprint.get_size();
-	bool const*               cell = footprint.get();
-
-	for (offset.row = 0; offset.row < size; offset.row++)
-	{
-		for (offset.column = 0; offset.column < size; offset.column++)
-		{
-			if (!*cell++)
-				continue;
-			point = position + offset;
-			if (map.get(point))
-				return true;
-		}
-	}
-	return false;
-}
-
-static void nudge_creatures(t_combat_creature const& creature, t_map_point_2d const& position);
-
-static void nudge_creatures_on_path(t_combat_creature const& creature, t_map_point_2d const& position)
-{
-	t_combat_path_finder& path_finder = creature.get_path_finder(true);
-	t_combat_path         path;
-
-	if (!path_finder.get_path(position, path))
-		return;
-	for (int i = 0; i < path.size(); i++)
-		nudge_creatures(creature, path[i]);
-}
-
-// Asks the friends that stand there, and that can still move, to make room.
-VA(0x005e54b0, 0x133)
-static void nudge_creatures(t_combat_creature const& creature, t_map_point_2d const& position)
-{
-	t_battlefield&            battlefield = creature.get_battlefield();
-	t_combat_footprint const& footprint = creature.get_footprint();
-	int                       size = footprint.get_size();
-	t_map_point_2d            offset;
-	t_map_point_2d            point;
-	bool const*               cell = footprint.get();
-
-	for (offset.row = 0; offset.row < size; offset.row++)
-	{
-		for (offset.column = 0; offset.column < size; offset.column++)
-		{
-			if (!*cell++)
-				continue;
-
-			point = position + offset;
-
-			t_abstract_combat_object* object = battlefield.get_cell(point).get_attackable_object();
-
-			if (object == 0)
-				continue;
-
-			t_combat_creature* other = dynamic_cast<t_combat_creature*>(object);
-
-			if (other == 0)
-				continue;
-			if (other == &creature)
-				continue;
-			if (other->get_controller() != creature.get_controller())
-				continue;
-			if (other->is_waiting() || other->has_moved())
-				continue;
-			other->get_ai_data().is_nudged = true;
-		}
-	}
-}
-
 bool less_than(t_combat_ai_melee_action& left, t_combat_ai_melee_action& right, t_combat_ai const& ai)
 {
 	if (left.get_unreachable())
@@ -816,49 +789,17 @@ bool less_than(t_combat_ai_melee_action& left, t_combat_ai_melee_action& right, 
 	return left.get_weight(ai) < right.get_weight(ai);
 }
 
-static t_counted_ptr<t_combat_ai_melee_action> generate_melee_action(t_combat_creature* target, t_combat_ai const& ai,
-                                                                     bool stay_in_castle);
-static bool                                    has_creatures_outside_castle(t_battlefield& battlefield, bool defender);
-
-VA(0x005e55f0, 0x46b)
-t_counted_ptr<t_abstract_combat_ai_action> generate_best_melee_action(t_combat_ai& ai)
+// The turns after which the creature can attack.
+static int get_move_time(int distance, t_combat_creature const& creature)
 {
-	t_combat_creature&                      actor = ai.get_actor();
-	t_battlefield&                          battlefield = actor.get_battlefield();
-	t_ai_combat_data_cache&                 cache = battlefield.get_data_cache();
-	bool                                    defender = actor.get_controller();
-	t_combat_creature_list::iterator        iter;
-	t_counted_ptr<t_combat_ai_melee_action> action;
-	t_counted_ptr<t_combat_ai_melee_action> best;
-	bool can_leave = has_creatures_outside_castle(battlefield, defender) || battlefield.gate_is_open();
-	bool loses_hits = actor.is_active(k_spell_poison) || actor.is_active(k_spell_plague);
-	bool stay_in_castle = !can_leave && !loses_hits
-	                      && cache.get_total_combat_value(defender) < cache.get_total_combat_value(!defender) * 3.0;
+	int turns = (distance - 1) / creature.get_combat_movement() + 1;
 
-	for (iter = battlefield.creatures_begin(); iter != battlefield.creatures_end(); ++iter)
-	{
-		t_counted_ptr<t_combat_creature> target = *iter;
-
-		if (target->belongs_to_defender() == defender)
-			continue;
-		if (target.get() == &actor)
-			continue;
-		if (target->get_number() == 0)
-			continue;
-		if (actor.check_cowardice(*target))
-			continue;
-		if (target->is_active(k_spell_sanctuary))
-			continue;
-		action = generate_melee_action(target, ai, stay_in_castle);
-		if (action == 0)
-			continue;
-		if (best == 0 || less_than(*best, *action, ai))
-			best = action;
-	}
-	return best;
+	if (turns < 1)
+		turns = 1;
+	if (turns < 2 && creature.is_active(k_spell_song_of_peace))
+		turns = 2; // Dead in retail (never reached): such a creature has no attack angles
+	return turns;
 }
-
-static int get_move_time(int distance, t_combat_creature const& creature);
 
 // Returns 0 if there is nothing to do against the target.
 VA(0x005e5a60, 0x430)
@@ -902,18 +843,6 @@ static t_counted_ptr<t_combat_ai_melee_action> generate_melee_action(t_combat_cr
 	return best;
 }
 
-// The turns after which the creature can attack.
-static int get_move_time(int distance, t_combat_creature const& creature)
-{
-	int turns = (distance - 1) / creature.get_combat_movement() + 1;
-
-	if (turns < 1)
-		turns = 1;
-	if (turns < 2 && creature.is_active(k_spell_song_of_peace))
-		turns = 2; // Dead in retail (never reached): such a creature has no attack angles
-	return turns;
-}
-
 static bool has_creatures_outside_castle(t_battlefield& battlefield, bool defender)
 {
 	if (battlefield.get_castle_level() == k_town_image_village)
@@ -935,3 +864,42 @@ static bool has_creatures_outside_castle(t_battlefield& battlefield, bool defend
 	}
 	return false;
 }
+
+VA(0x005e55f0, 0x46b)
+t_counted_ptr<t_abstract_combat_ai_action> generate_best_melee_action(t_combat_ai& ai)
+{
+	t_combat_creature&                      actor = ai.get_actor();
+	t_battlefield&                          battlefield = actor.get_battlefield();
+	t_ai_combat_data_cache&                 cache = battlefield.get_data_cache();
+	bool                                    defender = actor.get_controller();
+	t_combat_creature_list::iterator        iter;
+	t_counted_ptr<t_combat_ai_melee_action> action;
+	t_counted_ptr<t_combat_ai_melee_action> best;
+	bool can_leave = has_creatures_outside_castle(battlefield, defender) || battlefield.gate_is_open();
+	bool loses_hits = actor.is_active(k_spell_poison) || actor.is_active(k_spell_plague);
+	bool stay_in_castle = !can_leave && !loses_hits
+	                      && cache.get_total_combat_value(defender) < cache.get_total_combat_value(!defender) * 3.0;
+
+	for (iter = battlefield.creatures_begin(); iter != battlefield.creatures_end(); ++iter)
+	{
+		t_counted_ptr<t_combat_creature> target = *iter;
+
+		if (target->belongs_to_defender() == defender)
+			continue;
+		if (target.get() == &actor)
+			continue;
+		if (target->get_number() == 0)
+			continue;
+		if (actor.check_cowardice(*target))
+			continue;
+		if (target->is_active(k_spell_sanctuary))
+			continue;
+		action = generate_melee_action(target, ai, stay_in_castle);
+		if (action == 0)
+			continue;
+		if (best == 0 || less_than(*best, *action, ai))
+			best = action;
+	}
+	return best;
+}
+

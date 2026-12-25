@@ -101,7 +101,9 @@ void t_combat_creature::transfer_spells(t_creature_stack* stack)
 {
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (spell_is(spell, k_spell_property_combat, true) && stack->is_spell_active(spell))
+		if (!spell_is(spell, k_spell_property_combat, true))
+			continue;
+		if (stack->is_spell_active(spell))
 		{
 			set_spell(spell, t_combat_action_message(), get_spell_power(spell, -1), k_spell_source_cast);
 			if (spell != k_spell_guardian_angel)
@@ -127,10 +129,8 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 		m_morale += army->get_morale(stack->get_alignment());
 	for (t_creature_ability ability = t_creature_ability(0); ability < k_ability_count; enum_incr(ability))
 	{
-		bool value = stack->has_ability(ability);
-
-		m_abilities[ability] = value;
-		m_own_abilities[ability] = value;
+		m_abilities[ability] = stack->has_ability(ability);
+		m_own_abilities[ability] = m_abilities[ability];
 	}
 	if (has_ability(k_ability_stone_skin))
 		set_spell(k_spell_stoneskin, t_combat_action_message(), 0, k_spell_source_artifact);
@@ -158,23 +158,20 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	{
 		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		{
-			if (!is_single_target(spell))
-				continue;
-			if (!knows_spell(spell))
-				continue;
-			if (get_spell_cost(spell) > m_spell_points)
-				continue;
-			if (m_default_spell != k_spell_none)
+			if (is_single_target(spell) && knows_spell(spell) && get_spell_cost(spell) <= m_spell_points)
 			{
-				if (is_damage(m_default_spell) != is_damage(spell))
+				if (m_default_spell != k_spell_none)
 				{
-					if (is_damage(m_default_spell))
+					if (is_damage(m_default_spell) != is_damage(spell))
+					{
+						if (is_damage(m_default_spell))
+							continue;
+					}
+					else if (get_spell_level(spell) <= get_spell_level(m_default_spell))
 						continue;
 				}
-				else if (get_spell_level(spell) <= get_spell_level(m_default_spell))
-					continue;
+				m_default_spell = spell;
 			}
-			m_default_spell = spell;
 		}
 	}
 
@@ -190,10 +187,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	else
 		set_current_direction(k_direction_northeast);
 	label = new t_combat_label(*this, color, scale);
-	m_morale_roll = get_battlefield().get_random()(10, 0, get_creature_id(), k_combat_random_morale);
-	m_got_good_morale = false;
-	m_got_bad_morale = false;
-	m_morale_shown = false;
+	check_morale();
 }
 
 VA(0x005ebbe0, 0x229)
@@ -755,11 +749,10 @@ typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artif
 
 static void recharge_wands(t_combat_creature& creature)
 {
-	if (creature.is_summoned())
-		return;
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
 	{
-		t_artifact_effect_list const&          effects = creature.get_artifact(slot).get_effects();
+		t_artifact const&                      artifact = creature.get_artifact(slot);
+		t_artifact_effect_list const&          effects = artifact.get_effects();
 		t_artifact_effect_list::const_iterator end = effects.end();
 		t_artifact_effect_list::const_iterator it = effects.begin();
 
@@ -786,11 +779,9 @@ void t_combat_creature::process_new_turn()
 	m_has_leeched = false;
 	m_waiting = false;
 	m_ai_data->is_nudged = false;
-	recharge_wands(*this);
-	m_morale_roll = get_battlefield().get_random()(10, 0, get_creature_id(), k_combat_random_morale);
-	m_got_good_morale = false;
-	m_got_bad_morale = false;
-	m_morale_shown = false;
+	if (!is_summoned())
+		recharge_wands(*this);
+	check_morale();
 	if (m_has_retaliated)
 		m_retaliation_time += k_turn_time;
 }
@@ -1845,10 +1836,8 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 	case k_spell_bless:
 		clear_spell(k_spell_curse, message);
 		break;
-	case k_spell_confusion:
-	case k_spell_stun:
-	case k_spell_summon_stinkbug:
-		duration = 1;
+	case k_spell_blind:
+		duration = 3;
 		break;
 	case k_spell_cancellation:
 		cast_cancellation(this, message);
@@ -1857,9 +1846,23 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 		if (power > m_number)
 			power = m_number;
 		break;
-	case k_spell_blind:
+	case k_spell_confusion:
+		duration = 1;
+		break;
 	case k_spell_cowardice:
 		duration = 3;
+		break;
+	case k_spell_quickness:
+		duration = 2;
+		break;
+	case k_spell_stun:
+		duration = 1;
+		break;
+	case k_spell_summon_stinkbug:
+		duration = 1;
+		break;
+	case k_spell_terror:
+		duration = 2;
 		break;
 	case k_spell_curse:
 		clear_spell(k_spell_bless, message);
@@ -1875,8 +1878,6 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 		clear_spell(k_spell_misfortune, message);
 		break;
 	case k_spell_frozen:
-	case k_spell_quickness:
-	case k_spell_terror:
 		duration = 2;
 		break;
 	case k_spell_haste:
@@ -2408,6 +2409,7 @@ void t_combat_creature::clear_spell(t_spell spell, t_combat_action_message const
 	case k_spell_raise_vampires:
 		m_number = 0;
 		m_wounds = 0;
+		assert(!can_use_rebirth());
 		animate_death(false, message);
 		return;
 	case k_spell_frozen:
@@ -2625,12 +2627,10 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 VA(0x005f3080, 0x44)
 void t_combat_creature::check_morale()
 {
-	int morale_roll = get_battlefield().get_random()(10, 0, get_creature_id(), k_combat_random_morale);
-
+	m_morale_roll = get_battlefield().get_random()(10, 0, get_creature_id(), k_combat_random_morale);
 	m_got_good_morale = false;
 	m_got_bad_morale = false;
 	m_morale_shown = false;
-	m_morale_roll = morale_roll;
 }
 
 VA(0x005f30d0, 0x2d)

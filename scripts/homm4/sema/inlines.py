@@ -1,20 +1,21 @@
 """homm4.sema.inlines - every inline function and macro, and the places where one of them may be written out by hand.
 
-  homm4 inlines TARGET...            a unit, a source file or a function: `name`, `class::name`, part of a name. Every function of it
-                                     with the rows of the database that could stand in it, by line
+  homm4 sema inlines TARGET...       a unit (its source and the header of the same name), a file or a function (`class::name`). Every
+                                     function of it with the rows of the database that could stand in it, by line. The first line of
+                                     a function says how it compares with 2002 and who has read it
       --least N                      rows of less weight are left out (3); a member, a call or a rare number counts 2, an operator 1
-      --equal                        also functions that have the size and the calls of 2002: what they write out was written out then
+      --equal                        also in functions that have the size and the calls of 2002: what they write out was so then
       --todo                         only functions that nobody has read as they are now
-  homm4 inlines --row NAME...        rows of the database: what they are, their forms, who calls them
-  homm4 inlines --read TARGET... --by WHO [--note TEXT]     writes to the ledger that somebody has read these functions
-  homm4 inlines --progress           how many functions of each unit have been read
-  homm4 inlines --places             the places of the whole game, counted; with --least and --equal
-  homm4 inlines --refresh            the database again, after a header has changed
+      --row                          the targets are rows: what they are, their forms, who calls them
+      --read --by WHO [--note TEXT]  writes to the ledger that WHO has read these functions
+  homm4 inlines --refresh            the database again, after a helper has changed or come in
   homm4 inlines --write              config/inlines/game.tsv from the source, the objects of the debug build and its map
+  homm4 inlines --places             the places of the whole game, counted and listed; with --least
+  homm4 inlines --progress           how many functions of each unit have been read
 
     src/ include/ --trees--> build/trees/ --\
     config/inlines/*.tsv ---------------------+--> build/inlines.bin (rows, forms, uses) --> text
-    config/inlines/read/UNIT.tsv    the ledger, one file for each unit; a function that changed counts as not read
+    config/inlines/read/FILE.tsv    the ledger, one table for each source and header; a function that changed counts as not read
 
 A place is a question and not an answer. What decides, in this order: the distances of the calls in 2002 (`2002: +5` is a function
 that was five bytes longer there; `*` marks a line inside of a stretch that differs), then the budget of the inliner, then code that
@@ -69,6 +70,14 @@ class Row:
     def title(self) -> str:
         return f"{self.name}  [{self.origin + ' ' if self.origin != 'game' else ''}{self.kind}, {self.evidence}, {self.uses} uses, {self.home}]"
 
+    def gives_place(self) -> bool:
+        """It returns a reference through which one can write."""
+        result = self.signature.partition("(")[0]
+        return "&" in result and "const" not in result
+
+    def constructs(self) -> bool:
+        return patterns.last(self.name) == patterns.last(self.name.rpartition("::")[0])
+
     def near(self, unit: str) -> str:
         """Whether the unit's source sees it."""
         return "" if self.origin != "game" or self.home.partition(":")[0] in reach(unit) else "  (its header is not included)"
@@ -122,7 +131,8 @@ def game_rows(units: dict[str, list[dict]], known: dict[tuple[str, str], dict[st
 
 def count_calls(node: list, calls: Counter) -> None:
     if node[0] in ("call", "ctor", "fn"):
-        calls[f"{node[1]}::{patterns.last(node[1])}" if node[0] == "ctor" else node[1]] += 1
+        calls[f"{node[1]}::{patterns.last(node[1])}" if node[0] == "ctor" else node[1].partition("<")[0] if "operator" not in node[1]
+              else node[1]] += 1
     for child in node[3:]:
         count_calls(child, calls)
 
@@ -186,7 +196,7 @@ def every_pattern(unit: str, least: float) -> patterns.Patterns:
     """The forms of every row that a call in this unit could put into its caller: a row of another source stands behind a call."""
     source = str(scan.units()[unit].relative_to(ROOT))
     rows = [row for row in database()["rows"] if row.tree and (not row.home.startswith("src/") or row.home.startswith(source + ":"))]
-    return patterns.Patterns([form for row in rows for form in patterns.forms(row, row.tree, "&" in row.signature.partition("(")[0])], least)
+    return patterns.Patterns([form for row in rows for form in patterns.forms(row, row.tree, row.gives_place(), row.constructs())], least)
 
 
 # a function against them ----------------------------------------------------------------------------------------------------------
@@ -241,6 +251,7 @@ class Hit:
     weight: float
     form: str
     owners: list[Row]
+    inside: list[str]               # rows of less weight that lie in it
 
 
 def hits(unit: str, function: dict, least: float) -> list[Hit]:
@@ -256,8 +267,15 @@ def hits(unit: str, function: dict, least: float) -> list[Hit]:
         if owners:
             key = place.line, place.end, tuple(row.name for row in owners)
             if key not in found or found[key].weight < place.pattern.weight:
-                found[key] = Hit(place.line, place.end, place.pattern.weight, place.pattern.form, owners)
-    return sorted(found.values(), key=lambda hit: (hit.line, -hit.weight))
+                found[key] = Hit(place.line, place.end, place.pattern.weight, place.pattern.form, owners, [])
+    kept = []
+    for hit in sorted(found.values(), key=lambda hit: (-hit.weight, hit.line)):
+        around = next((one for one in kept if one.line <= hit.line and hit.end <= one.end), None)
+        if around is None:
+            kept.append(hit)
+        elif hit.owners[0].name not in around.inside:
+            around.inside.append(hit.owners[0].name)
+    return sorted(kept, key=lambda hit: hit.line)
 
 
 def reads(function: dict) -> list[tuple[int, str, str]]:
@@ -292,44 +310,64 @@ def all_getters() -> dict[str, str]:
 
 # the ledger -----------------------------------------------------------------------------------------------------------------------
 
-def ledger(unit: str) -> dict[str, dict[str, str]]:
-    path = LEDGER / f"{unit}.tsv"
+def ledger(file: str) -> dict[str, dict[str, str]]:
+    path = LEDGER / f"{file}.tsv"
     return {row["name"]: row for row in tsv.read(path)} if path.is_file() else {}
 
 
+@cache
+def owner() -> dict[str, str]:
+    """File -> the unit it is read with."""
+    return {path.name: unit for unit, files in scan.owners().items() for path in files}
+
+
+def functions_of(file: str) -> list[dict]:
+    return [one for one in trees.read(owner()[file]) if one["file"].endswith("/" + file)]
+
+
 def chosen(targets: list[str]) -> list[tuple[str, list[dict]]]:
-    """(unit, functions) that the targets mean. A header's functions belong to the first unit that includes it."""
+    """(file, functions) that the targets mean. A unit is its source and the header of the same name."""
     found = []
     for target in targets:
-        name = target.removeprefix("src/game/").removeprefix("include/game/")
-        if name.removesuffix(".cpp") in scan.units():
-            unit = name.removesuffix(".cpp")
-            found.append((unit, trees.read(unit)))
-        elif name.endswith(".h"):
-            unit = next((unit for unit, files in scan.owners().items() if any(path.name == name for path in files)), None) or \
-                die(f"no unit includes {name}")
-            found.append((unit, [one for one in trees.read(unit) if one["file"].endswith("/" + name)]))
-        else:
-            word = re.compile(rf"\b{re.escape(target.rpartition('::')[2])}\b")
-            units = [unit for unit, files in scan.owners().items() if any(word.search(scan.texts()[path]) for path in files)]
-            own = [(unit, [one for one in functions if one["name"] == target or one["name"].endswith("::" + target)])
-                   for unit, functions in ((unit, trees.read(unit)) for unit in units)]
-            own = [(unit, functions) for unit, functions in own if functions]
-            found += own or die(f"{target}: no unit, file or function with a body has this name")
+        name = target.rpartition("/")[2]
+        files = [file for file in ([name] if "." in name else [f"{name}.cpp", f"{name}.h"]) if file in owner()]
+        if files:
+            found += [(file, functions_of(file)) for file in files]
+            continue
+        word = re.compile(rf"\b{re.escape(target.rpartition('::')[2])}\b")
+        for file in sorted(path.name for path, text in scan.texts().items() if path.name in owner() and word.search(text)):
+            if own := [one for one in functions_of(file) if one["name"] == target or one["name"].endswith("::" + target)]:
+                found.append((file, own))
+        if not found:
+            die(f"{target}: no unit, file or function with a body has this name")
     return found
+
+
+def comparisons(wanted: list[tuple[str, list[dict]]]) -> dict[tuple[str, int], Debug]:
+    """What 2002 has of these functions. An inline function has its copy in the units that use it: the first one of 2002 is asked."""
+    first = {row.home: row.first for row in database()["rows"] if row.first in scan.units()}
+    units = {}
+    for file, functions in wanted:
+        units.setdefault(owner()[file])
+        for one in functions:
+            if file.endswith(".h") and (unit := first.get(f"{file}:{one['line']}")):
+                units.setdefault(unit)
+    try:
+        shape.make(list(units))
+    except SystemExit:
+        print("[a debug object cannot be made from the source as it is: what follows compares the last one]")
+    return {place: debug for unit in units for place, debug in beside(unit).items()}
 
 
 # commands -------------------------------------------------------------------------------------------------------------------------
 
 def show(args: argparse.Namespace) -> int:
     wanted = chosen(args.target)
-    shape.make([unit for unit, _ in wanted])
-    for unit, functions in wanted:
-        debug, seen, left = beside(unit), ledger(unit), 0
-        lines = {path: text.split("\n") for path in {one["file"] for one in functions} for text in [scan.texts()[ROOT / path]]}
+    debug = comparisons(wanted)
+    for file, functions in wanted:
+        unit, seen, left = owner()[file], ledger(file), 0
         for one in functions:
-            there = debug.get((one["file"], one["body"][2]))
-            row = seen.get(one["title"])
+            there, row = debug.get((one["file"], one["body"][2])), seen.get(one["title"])
             is_read = row is not None and row["hash"] == mark(one)
             if is_read and args.todo:
                 continue
@@ -337,21 +375,23 @@ def show(args: argparse.Namespace) -> int:
             if there and there.verdict == shape.EQUAL and not args.equal:
                 left += len(found)
                 found = getters = []
-            state = f"read by {row['by']}" if is_read else "changed since it was read" if row else "not read"
-            print(f"{one["title"]}  {one['file']}:{one['line']}  {there.text() if there else 'no copy in our debug object'}  {state}")
+            state = f"read by {row['by']}: {row['note']}" if is_read else "changed since it was read" if row else "not read"
+            print(f"{one['title']}  {one['file']}:{one['line']}  {there.text() if there else '2002: unknown'}  {state}")
+            text = scan.texts()[ROOT / one["file"]].split("\n")
             for hit in found:
                 star = "*" if there and any(hit.line <= line <= hit.end for line in there.lines) else " "
                 print(f" {star}{hit.line:>5}{f'-{hit.end}' if hit.end != hit.line else '':<6} {hit.weight:4.1f} {hit.form:<10} "
-                      f"{hit.owners[0].title()}{f' and {len(hit.owners) - 1} more' if len(hit.owners) > 1 else ''}{hit.owners[0].near(unit)}")
-                print(f"{'':>12} | {lines[one['file']][hit.line - 1].strip()}")
+                      f"{hit.owners[0].title()}{f' and {len(hit.owners) - 1} more' if len(hit.owners) > 1 else ''}"
+                      f"{hit.owners[0].near(unit)}")
+                print(f"{'':>12} | {text[hit.line - 1].strip()}{'   also ' + ', '.join(hit.inside) if hit.inside else ''}")
             for line, member, getter in getters:
                 star = "*" if there and line in there.lines else " "
                 print(f" {star}{line:>5}       {'':4} getter     {getter} reads {patterns.last(member)}")
-        missing = [row for row in database()["rows"] if row.first == unit and row.body == "-" and row.origin == "game"]
-        for row in missing:
-            print(f"first used here in 2002, and we have none: {row.name}  {row.signature}")
+        for row in database()["rows"]:
+            if file == f"{row.first}.cpp" and row.body == "-" and row.origin == "game" and row.tree is None:
+                print(f"first used here in 2002, and we have none: {row.signature}  [{row.kind}, {row.note.partition('; ')[2]}]")
         if left:
-            print(f"[{unit}: {left} places stand in functions that are as in 2002; --equal shows them]")
+            print(f"[{file}: {left} places stand in functions that are as in 2002; --equal shows them]")
     return 0
 
 
@@ -397,26 +437,29 @@ def render(node: list) -> str:
 def enter(args: argparse.Namespace) -> int:
     if not args.by:
         die("--read wants --by WHO")
-    for unit, functions in chosen(args.target):
-        have = ledger(unit)
+    for file, functions in chosen(args.target):
+        have = ledger(file)
         for one in functions:
             have[one["title"]] = dict(zip(READ, [one["title"], mark(one), args.by, args.note or "-"]))
-        now = {one["title"] for one in trees.read(unit)}
-        tsv.write(LEDGER / f"{unit}.tsv", READ, [[row[name] for name in READ] for name, row in sorted(have.items()) if name in now],
-                  "Functions that somebody has read beside the database of inlines: `homm4 inlines --read`.")
-        print(f"[{unit}: {len(functions)} functions entered]")
+        now = {one["title"] for one in functions_of(file)}
+        tsv.write(LEDGER / f"{file}.tsv", READ, [[row[name] for name in READ] for name, row in sorted(have.items()) if name in now],
+                  "Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.")
+        print(f"[{file}: {len(functions)} functions entered]")
     return 0
 
 
-def progress() -> int:
-    done = total = 0
-    for unit, functions in trees.every(list(scan.units())).items():
-        have = ledger(unit)
-        own = sum(1 for one in functions if one["title"] in have and have[one["title"]]["hash"] == mark(one))
-        done, total = done + own, total + len(functions)
-        if own:
-            print(f"{unit:<40}{own:>5} of {len(functions)}")
-    print(f"[{done} of {total} functions read]")
+def progress(args: argparse.Namespace) -> int:
+    done, total = Counter(), Counter()
+    for functions in trees.every(list(scan.units())).values():
+        for one in functions:
+            file = one["file"].rpartition("/")[2]
+            total[file] += 1
+            row = ledger(file).get(one["title"])
+            done[file] += row is not None and row["hash"] == mark(one)
+    for file in sorted(done):
+        if done[file]:
+            print(f"{file:<44}{done[file]:>5} of {total[file]}")
+    print(f"[{done.total()} of {total.total()} functions read]")
     return 0
 
 
@@ -490,7 +533,7 @@ def without_arguments(text: str) -> str:
     return name.replace("{", "<").replace("}", ">")
 
 
-def write() -> int:
+def write(args: argparse.Namespace) -> int:
     units = trees.every(list(scan.units()))
     with ProcessPoolExecutor(scan.JOBS) as pool:
         compiled = defaultdict(list)
@@ -518,25 +561,27 @@ def write() -> int:
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="homm4 inlines", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("target", nargs="*")
+def options(parser: argparse.ArgumentParser) -> None:
+    """Those of `homm4 sema inlines`."""
+    parser.add_argument("target", nargs="+")
     parser.add_argument("--least", type=float, default=LEAST)
     parser.add_argument("--by")
     parser.add_argument("--note")
-    for name in ("--equal", "--todo", "--row", "--read", "--progress", "--places", "--refresh", "--write"):
+    for name in ("--equal", "--todo", "--row", "--read"):
         parser.add_argument(name, action="store_true")
+    parser.set_defaults(run=lambda args: show_rows(args.target) if args.row else enter(args) if args.read else show(args))
+
+
+def remake(args: argparse.Namespace) -> int:
+    print(f"[{len(refresh()['rows'])} rows]")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="homm4 inlines", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--least", type=float, default=LEAST)
+    what = parser.add_mutually_exclusive_group(required=True)
+    for name, run in (("--refresh", remake), ("--write", write), ("--places", all_places), ("--progress", progress)):
+        what.add_argument(name, dest="run", action="store_const", const=run)
     args = parser.parse_args(argv)
-    if args.write:
-        return write()
-    if args.refresh:
-        data = refresh()
-        print(f"[{len(data['rows'])} rows]")
-        return 0
-    if args.progress:
-        return progress()
-    if args.places:
-        return all_places(args)
-    if not args.target:
-        parser.error("name a unit, a file or a function")
-    return show_rows(args.target) if args.row else enter(args) if args.read else show(args)
+    return args.run(args)

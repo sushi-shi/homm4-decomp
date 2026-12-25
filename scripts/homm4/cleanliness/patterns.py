@@ -31,7 +31,8 @@ def weight(node: list) -> float:
 
 
 def last(name: str) -> str:
-    return name.rpartition("::")[2]
+    """The name without its class and its template arguments."""
+    return name.rpartition("::")[2].partition("<")[0] if "operator" not in name else name.rpartition("::")[2]
 
 
 def names(node: list, found: set[str] | None = None) -> set[str]:
@@ -76,7 +77,8 @@ class Pattern:
     owner: object           # the helper
     form: str               # value, assigned, statements, loop, reads
     trees: list[list]       # one expression, or statements that follow each other
-    reference: bool = False                                     # it returns one
+    reference: bool = False                                     # it returns one, not to a constant
+    constructor: bool = False
     weight: float = 0
     names: set[str] = field(default_factory=set)
     calls: set[str] = field(default_factory=set)                # its own name: an overload that hands on to another
@@ -147,7 +149,7 @@ def chosen(guards: list[tuple[list, list]], tail: list) -> Iterator[tuple[str, l
             yield "assigned", [["if", "", 0, b, assign(tail, y)], ["if", "", 0, a, assign(tail, x)]]
 
 
-def forms(owner: object, body: list, reference: bool = False) -> list[Pattern]:
+def forms(owner: object, body: list, reference: bool = False, constructor: bool = False) -> list[Pattern]:
     """Every form of a helper's body."""
     statements = open_places(body)[3:]
     while len(statements) == 1 and statements[0][0] == "{}":            # a macro's own braces
@@ -186,7 +188,7 @@ def forms(owner: object, body: list, reference: bool = False) -> list[Pattern]:
             if rest and not any(map(has_return, rest)):                 # if (c) return; ...  is  if (!c) { ... }
                 found.append(("statements", [["if", "", first[2], negate(first[3]), ["{}", "", 0, *rest]]]))
         found.append(("loop", [anything(one) for one in lead]))
-    return [Pattern(owner, form, trees, reference) for form, trees in found]
+    return [Pattern(owner, form, trees, reference, constructor) for form, trees in found]
 
 
 def filled(node: list, values: dict[str, list]) -> list:
@@ -203,7 +205,12 @@ def same(one: list, other: list) -> bool:
 
 
 def named_alike(one: str, other: str) -> bool:
-    return one == other or last(one) == last(other) and ("::" not in one or "::" not in other)
+    """The same function or member; what depends on a template has neither a class nor arguments."""
+    if one == other:
+        return True
+    (class_, _, name), (other_class, _, other_name) = one.rpartition("::"), other.rpartition("::")
+    return last(name) == last(other_name) and (class_ == other_class or not class_ or not other_class) and \
+        ("<" not in name or "<" not in other_name or name == other_name)
 
 
 def bind(name: str, target: list, bound: dict) -> dict | None:
@@ -271,6 +278,8 @@ class Patterns:
             first = one.trees[0]
             if one.weight < least or first[0] == "$" or not any(map(is_open, one.trees)):
                 continue
+            if one.form == "statements" and len(one.trees) == 1 and one.weight <= 3 and one.constructor:
+                continue
             text = repr([strip_lines(tree) for tree in one.trees])
             if text in seen:
                 seen[text].owner.append(one.owner)
@@ -317,7 +326,9 @@ class Patterns:
                         if (bound := unify(tree, target, bound)) is None:
                             break
                     else:
-                        yield Place(one, first[2], lowest(statements[at + size - 1]), bound)
+                        # `m_x = 1;` of its own class is no setter written out.
+                        if size > 1 or first[0] != "=" or one.trees[0][3][0] != "." or not own(first[3]) or weight(one.trees[0]) > 4:
+                            yield Place(one, first[2], lowest(statements[at + size - 1]), bound)
             if first[0] != "if" or len(first) != 5 or len(first[4]) != 4 or first[4][3][0] not in JUMPS:
                 continue
             # if (c) continue; ...  is  if (!c) { ... }
@@ -343,6 +354,10 @@ class Patterns:
                 for one in self.values.get(root(whole), ()):
                     if one.names <= have:
                         yield from self.value(one, whole)
+
+
+def own(member: list) -> bool:
+    return member[0] == "." and member[3][0] == "*" and member[3][3][0] == "this"
 
 
 def strip_lines(node: list) -> tuple:

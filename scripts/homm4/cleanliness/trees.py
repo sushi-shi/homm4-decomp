@@ -13,6 +13,7 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import json
+import re
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -105,6 +106,11 @@ class Trees:
             while parent is not None and parent.kind in RECORDS | {K.NAMESPACE}:
                 parts.append(parent.spelling if not parent.is_anonymous() else "-")
                 parent = parent.semantic_parent
+            count = declaration.get_num_template_arguments() if declaration.kind in FUNCTIONS else -1
+            types = [declaration.get_template_argument_type(at) for at in range(max(count, 0))]
+            if types and all(type_.kind != T.INVALID for type_ in types):       # `get<int>` and `get<char>` are two functions
+                spelled = ",".join(type_.get_canonical().spelling for type_ in types)
+                parts[0] += f"<{re.sub(r'\\blong\\b(?! long)', 'int', spelled).replace('::', '.')}>"
             self.names[key] = "::".join(reversed(parts))
         return self.names[key]
 
@@ -238,8 +244,8 @@ class Trees:
                     operands.insert(0, self.object(next(iter(self.children(inner)), None), line))
             elif child.kind.is_expression():
                 operands.append(self.expression(child))
-        if target.kind == K.CXX_METHOD and len(operands) and operands[0][0] == "*" and target.spelling in ("operator->", "operator*"):
-            return ["call", self.name(target), line, *operands]
+        if target.spelling == "operator=" and len(operands) == 2:
+            return ["=", "", line, *operands]
         return ["call", self.name(target), line, *operands]
 
     # statements -------------------------------------------------------------------------------------------------------

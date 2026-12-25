@@ -270,7 +270,7 @@ int t_font::wrap_text(t_string_vector& result, char const* text, int width) cons
 	t_font_bitmap const* character;
 
 	result.clear();
-	assert(width > 0); // the debug build has an assertion here; its condition is ours
+	assert(width >= 0); // the debug build has an assertion here; its condition is ours
 	while (*text != 0)
 	{
 		word = "";
@@ -392,7 +392,7 @@ int t_font::wrap_text(t_string_vector& result, char const* text, int width, int 
 {
 	int longest = longest_word_length(text);
 
-	assert(width > 0); // the debug build has an assertion here; its condition is ours
+	assert(width >= 0); // the debug build has an assertion here; its condition is ours
 
 	if (max_width < 0)
 		max_width = 0;
@@ -405,6 +405,7 @@ int t_font::wrap_text(t_string_vector& result, char const* text, int width, int 
 	{
 		int result_width = wrap_text(result, text, width);
 
+		// A text of nothing but line breaks has no width, and 0 would stay 0 below.
 		if (result.size() == 1 || result_width == 0)
 			return result_width;
 

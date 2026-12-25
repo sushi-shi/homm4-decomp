@@ -583,7 +583,7 @@ void t_adventure_map::initialize()
 {
 	m_object_caches = new t_adventure_object_cache_manager;
 	m_caravan_caches = new t_caravan_cache_manager;
-	m_victory_team = -1;
+	m_winning_team = -1;
 	m_victory_timer = -1;
 	m_is_cheater = false;
 	m_is_replay_map = false;
@@ -1701,7 +1701,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	}
 	put(stream, m_standard_victory_condition);
 	put(stream, m_victory_timer);
-	put(stream, m_victory_team);
+	put(stream, m_winning_team);
 	put_bitset(stream, m_obelisk_treasures_placed);
 	put_bitset(stream, m_obelisk_completed);
 	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
@@ -2091,13 +2091,13 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	{
 		m_standard_victory_condition = which_team_owns_all_towns() != -1;
 		m_victory_timer = -1;
-		m_victory_team = -1;
+		m_winning_team = -1;
 	}
 	else
 	{
 		m_standard_victory_condition = get<bool>(stream);
 		m_victory_timer = get<int>(stream);
-		m_victory_team = get<int>(stream);
+		m_winning_team = get<int>(stream);
 	}
 	if (header.version >= 41)
 		m_obelisk_treasures_placed = get_bitset<k_obelisk_color_count>(stream);
@@ -6462,11 +6462,11 @@ void t_adventure_map::begin_neutral_turn()
 	}
 }
 
-// Evidence: as for begin_neutral_turn.
-int t_adventure_map::get_next_player() const
+// Evidence: as for begin_neutral_turn. 2002 has it in one function without a parameter; process_day_end calls size() here,
+// so in Complete the loop stands one level deeper. That it takes the number is our guess, after get_next_human_player of
+// adventure_frame.
+int t_adventure_map::get_next_player(int number) const
 {
-	int number = m_current_player;
-
 	while (true)
 	{
 		number = (number + 1) % m_players.size();
@@ -6476,6 +6476,11 @@ int t_adventure_map::get_next_player() const
 			break;
 	}
 	return number;
+}
+
+int t_adventure_map::get_next_player() const
+{
+	return get_next_player(m_current_player);
 }
 
 VA(0x004e5a70, 0x81)
@@ -6490,8 +6495,7 @@ int t_adventure_map::get_next_human_player() const
 	return number;
 }
 
-// Evidence: 2002 has neither the guard nor net_send_hold_updates, but one more call behind decrement_victory_timer that
-// left no code. The game calls size() in get_next_player, which we copy.
+// Evidence: 2002 has neither the guard nor net_send_hold_updates.
 VA(0x004e5b00, 0x188)
 void t_adventure_map::process_day_end(t_adventure_frame* frame)
 {
@@ -6515,7 +6519,8 @@ void t_adventure_map::process_day_end(t_adventure_frame* frame)
 	process_new_day();
 	frame->net_send_hold_updates(false);
 	frame->set_day(get_day());
-	decrement_victory_timer();
+	if (get_winning_team() != -1)
+		decrement_victory_timer();
 }
 
 VA(0x004e5c90, 0xec)

@@ -531,7 +531,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 
 			if (count != 0)
 			{
-				t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
+				t_counted_ptr<t_area_effect_point> area_point(new t_area_effect_point);
 				t_combat_creature_list::iterator   iter;
 
 				for (iter = targets.begin(); iter != targets.end(); iter++)
@@ -558,10 +558,10 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 					    && footprint[offset.row + 1][offset.column - 1] && footprint[offset.row + 1][offset.column]
 					    && footprint[offset.row + 1][offset.column + 1];
 
-					if (is_inside)
+					if (is_inside != 0)
 						continue;
 
-					t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
+					t_counted_ptr<t_area_effect_point> area_point(new t_area_effect_point);
 					t_map_point_2d                     point = origin + offset;
 
 					add_creatures_for_point(*m_battlefield, get_cell_center(point), radius * 8, is_fire, *area_point);
@@ -591,7 +591,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 				continue;
 			is_done[index] = true;
 
-			t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
+			t_counted_ptr<t_area_effect_point> area_point(new t_area_effect_point);
 
 			if (shape == k_area_effect_shape_fire_ring)
 			{

@@ -285,9 +285,10 @@ namespace
 	}
 
 	void add_artifacts_to_carryover_data(t_creature const& creature, t_artifact_set const& allowed,
-	                                     t_player_color color, t_carryover_data& carryover_data)
+	                                     t_player const& player, t_carryover_data& carryover_data)
 	{
-		int count = creature.get_backpack_count();
+		t_player_color color = player.get_color();
+		int            count = creature.get_backpack_count();
 
 		for (int i = 0; i < count; i++)
 		{
@@ -6319,8 +6320,6 @@ t_counted_ptr<t_carryover_data> t_adventure_map::build_carry_out_data()
 }
 
 // Takes from all players the heroes and artifacts that go on to the next map of the campaign.
-//
-// Evidence: the game has size() in get_player_count copied, where we call it.
 VA(0x004e5470, 0x405)
 void t_adventure_map::store_carry_out_data()
 {
@@ -6367,7 +6366,7 @@ void t_adventure_map::store_carry_out_data()
 			{
 				t_creature const& creature = *stack.get_creature();
 
-				add_artifacts_to_carryover_data(creature, m_carry_out_artifacts, player.get_color(),
+				add_artifacts_to_carryover_data(creature, m_carry_out_artifacts, player,
 				                                *m_carry_out_data);
 			}
 		}

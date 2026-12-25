@@ -586,6 +586,8 @@ include/game/dialog_campaign_selection.h	5	0	three members that nothing uses hav
 src/game/dialog_campaign_selection.cpp	9	0	-
 include/game/dialog_caravan_arrivals.h	0	0	-
 src/game/dialog_caravan_arrivals.cpp	9	0	the place of `point` and `offset` in init_dialog: the Chinese edition speaks against that of the debug build
+include/game/dialog_caravan_creation.h	2	0	a member that nothing uses has no name
+src/game/dialog_caravan_creation.cpp	37	1	cancel without `inline`; the braces in update_text_and_creators and the two centered texts in init_dialog are chosen
 include/game/dialog_caravan_initial.h	0	0	-
 src/game/dialog_caravan_initial.cpp	3	0	-
 include/game/dialog_caravan_view.h	0	0	-
@@ -714,6 +716,7 @@ src/game/footprint.cpp	6	0	-
 include/game/foreign_creature_array_window_controls.h	0	0	-
 src/game/foreign_creature_array_window_controls.cpp	4	0	-
 include/game/format_string.h	0	0	-
+include/game/function_handler.h	9	0	-
 src/game/format_string.cpp	3	0	-
 include/game/game_application.h	2	0	-
 src/game/game_application.cpp	15	0	update_cursor: a global pointer of the debug build is not known, Complete has none
@@ -1369,8 +1372,9 @@ include/game/window_rect.h	1	0	-
 include/game/windows_rect.h	2	0	-
 include/game/town.h	13	0	-
 src/game/town.cpp	150	1	read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
-include/game/tile_color_table.h	0	0	-
-src/game/tile_color_table.cpp	3	0	-
-src/game/unit_3c87d0.cpp	0	0	-
-src/game/unit_4c9ac0.cpp	0	0	-
+include/game/obstacle_brush_layer_colors.h	0	0	-
+src/game/obstacle_brush_layer_colors.cpp	3	0	-
+include/game/obstacle_brush_layer_map.h	4	0	the constructor and set_layer are read from the campaign editor; where they stood is not proven
+src/game/obstacle_brush_layer_map.cpp	1	0	-
+src/game/version.cpp	1	0	-
 include/game/vector_set.h	15	0	-

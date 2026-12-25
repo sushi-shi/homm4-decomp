@@ -52,9 +52,9 @@ static t_external_string const k_text_no_owned_troops("caravan.no_owned_troops")
 DATA(0x00ab8930)
 static t_external_string const k_text_title("caravan.title");
 DATA(0x00ab8918)
-static t_external_string const k_text_source_title("caravan.source_title");
+static t_external_string const k_text_source_title("caravan.source_title"); // Dead in retail (never read)
 DATA(0x00ab8900)
-static t_external_string const k_text_destination_title("caravan.destination_title");
+static t_external_string const k_text_destination_title("caravan.destination_title"); // Dead in retail (never read)
 DATA(0x00ab88e8)
 static t_external_string const k_text_location_title("caravan.location_title");
 DATA(0x00ab88d0)
@@ -483,8 +483,8 @@ bool t_dialog_caravan_creation::init_dialog()
 	return true;
 }
 
-// The name is a guess. Every caller expands it.
-inline void t_dialog_caravan_creation::cancel()
+// Evidence: both callers have it inline. The name is ours.
+void t_dialog_caravan_creation::cancel()
 {
 	if (!m_caravan.empty() && !remerge_caravan())
 		return;
@@ -634,10 +634,9 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 
 // Takes the places out of the lists that do not belong to the player any more.
 //
-// Evidence: with `i--` at the end the loop does not match. The place in front of i is taken before
-// erase and goes back into i at the end, not earlier; on which line it is taken leaves no trace.
-// The Mac version has these statements in this order, takes nothing from erase, and steps back at
-// the end of the body.
+// Evidence: the place in front of i is taken before erase and goes back into i at the end, not
+// earlier; on which line it is taken leaves no trace. The Mac version has these statements in this
+// order, takes nothing from erase, and steps back at the end of the body.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()
 {
@@ -1132,11 +1131,8 @@ void t_dialog_caravan_creation::update_location(int index)
 // the size and the calls of the debug build, and it is the program 1.0 in every instruction but the
 // offsets, once get_local_player takes the pointer as the 1.0 does.
 //
-// Evidence: get() at the twelve texts costs 48, one too many for the 1.0, and seven exact functions
-// elsewhere would lose a call with it. The inline functions cannot cost less than here. Of eighteen
-// other spellings of the line with can_act() two give its code, and they do not cost enough.
-// `const` at the four pointers costs 5, and at every local that does not change 23, which would
-// do as well.
+// Evidence: get() at the twelve texts would cost 48, one too many for the 1.0. `const` at every
+// local that does not change costs 23 and would do as well.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {
@@ -1204,6 +1200,8 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		t_player* player = &m_map->get_local_player();
 		int       player_number = m_map->get_local_player_number();
 
+		// An empty army waits beside the town for creatures that shall leave it. unselect takes it
+		// off the map again if none came.
 		if (m_visiting_army.get() == 0 && player->can_create_army())
 		{
 			t_adv_map_point point;
@@ -1258,6 +1256,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		m_move_caravan_button->set_visible(is_reachable);
 		m_text_background->set_visible(true);
 		m_text->set_visible(true);
+		// check_bonus_buildings wakes the heroes, too, but without a window it does not say so.
 		resurrect_heroes(*origin, k_text_resurrect_heroes, this);
 		if (m_visiting_army.get() != 0)
 		{

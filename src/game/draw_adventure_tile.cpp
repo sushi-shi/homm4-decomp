@@ -677,7 +677,7 @@ namespace
 
 	VA(0x00709370, 0x3c1)
 	void shade_adventure_tile_helper(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
-	                               t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool right)
+	                                 t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool right)
 	{
 		assert(is_normalized(clip_rect));
 		assert(left || right);
@@ -878,7 +878,7 @@ t_composite_tile_texture::t_composite_tile_texture()
 {
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_composite_transition_mask::exclude(t_transition_mask const& mask)
 {
 	assert(mask.get_bits() == 1);
@@ -886,7 +886,7 @@ void t_composite_transition_mask::exclude(t_transition_mask const& mask)
 		m_columns[i] &= ~mask.get_column_mask(i);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_composite_transition_mask& t_composite_transition_mask::operator|=(t_transition_mask const& mask)
 {
 	assert(mask.get_bits() == 1);
@@ -895,7 +895,7 @@ t_composite_transition_mask& t_composite_transition_mask::operator|=(t_transitio
 	return *this;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_composite_transition_mask& t_composite_transition_mask::operator&=(t_transition_mask const& mask)
 {
 	assert(mask.get_bits() == 1);
@@ -1033,8 +1033,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 
 // Evidence: exact in Complete, but the text may still differ in something small. Compiled with /Gr,
 // the campaign editor and the games 1.0 and 1.1 load column before mask behind the loops of
-// get_column_offset_array, twice; ours loads mask first. The number of symbols, the function in
-// front, names, the order of declarations and the forms of the loops do not change that.
+// get_column_offset_array, twice; ours loads mask first.
 VA(0x0070a280, 0x247)
 void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_tile_texture& dest, int start_column,
                          int stop_column, t_transition_mask const& mask)
@@ -2248,8 +2247,8 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 
 VA(0x00710440, 0x710)
 void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<unsigned char>& bitmap,
-                                    t_screen_point const& pos, t_screen_rect const& clip_rect,
-                                    t_quad<int> const& heights, t_transition_mask const& mask)
+                                       t_screen_point const& pos, t_screen_rect const& clip_rect,
+                                       t_quad<int> const& heights, t_transition_mask const& mask)
 {
 	assert(is_normalized(clip_rect));
 	assert(mask.get_bits() == 4);
@@ -2416,7 +2415,7 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 
 VA(0x00710b50, 0x26)
 void shade_adventure_tile(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
-                               t_screen_rect const& clip_rect, t_quad<int> const& heights)
+                          t_screen_rect const& clip_rect, t_quad<int> const& heights)
 {
 	shade_adventure_tile_helper(color, bitmap, pos, clip_rect, heights, true, true);
 }
@@ -2430,7 +2429,7 @@ void shade_adventure_tile_half(unsigned short color, t_abstract_bitmap<unsigned 
 
 VA(0x00710bb0, 0x3c5)
 void shade_adventure_tile_quarter(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
-                               t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool top)
+                                  t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool top)
 {
 	assert(is_normalized(clip_rect));
 	unsigned short half_color = alpha_8(color);

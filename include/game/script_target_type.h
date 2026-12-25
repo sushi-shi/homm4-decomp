@@ -2,8 +2,9 @@
 // belongs to: an army, a hero, a town with its garrison or an object.
 //
 // Evidence: script_targeting has a case for each value, and the functions that read a target check
-// it against the number of values. The names of the values are ours, except the first half of
-// k_script_player_target_...
+// it against the number of values. An assert has the first half of k_script_player_target_...; the
+// names of the values follow the keywords of the campaign editor's texts, such as
+// script_hero_target_this_army_most_powerful_str and script_player_target_opposing_str.
 #ifndef SCRIPT_TARGET_TYPE_H
 #define SCRIPT_TARGET_TYPE_H
 
@@ -16,24 +17,24 @@
 
 enum t_script_army_target
 {
-	k_script_army_target_army,
+	k_script_army_target_this,
 	k_script_army_target_garrison,
-	k_script_army_target_other_army,
+	k_script_army_target_opposing,
 	k_script_army_target_count
 };
 
 enum t_script_hero_target
 {
-	k_script_hero_target_hero,
-	k_script_hero_target_any_in_army,
-	k_script_hero_target_any_in_garrison,
-	k_script_hero_target_any_in_other_army,
-	k_script_hero_target_strongest_in_army,
-	k_script_hero_target_strongest_in_garrison,
-	k_script_hero_target_strongest_in_other_army,
-	k_script_hero_target_weakest_in_army,
-	k_script_hero_target_weakest_in_garrison,
-	k_script_hero_target_weakest_in_other_army,
+	k_script_hero_target_this,
+	k_script_hero_target_this_army_any,
+	k_script_hero_target_garrison_any,
+	k_script_hero_target_opposing_army_any,
+	k_script_hero_target_this_army_most_powerful,
+	k_script_hero_target_garrison_most_powerful,
+	k_script_hero_target_opposing_army_most_powerful,
+	k_script_hero_target_this_army_least_powerful,
+	k_script_hero_target_garrison_least_powerful,
+	k_script_hero_target_opposing_army_least_powerful,
 	k_script_hero_target_count
 };
 
@@ -41,7 +42,7 @@ enum t_script_player_target
 {
 	k_script_player_target_owner,
 	k_script_player_target_current,
-	k_script_player_target_other,
+	k_script_player_target_opposing,
 	k_script_player_target_first_color, // one value for each color follows
 	k_script_player_target_count = k_script_player_target_first_color + k_max_players
 };
@@ -49,10 +50,10 @@ enum t_script_player_target
 // The hero itself, or all creatures of an army.
 enum t_script_stack_target
 {
-	k_script_stack_target_hero,
-	k_script_stack_target_army,
+	k_script_stack_target_this,
+	k_script_stack_target_this_army,
 	k_script_stack_target_garrison,
-	k_script_stack_target_other_army,
+	k_script_stack_target_opposing_army,
 	k_script_stack_target_count
 };
 

@@ -1,17 +1,17 @@
 //! Armies, creatures, heroes and artifacts.
 //!
 //! ```text
-//! army       version(2)  owner(1)  creatures  patrol  events  boat(1) unknown(1) starts(1)
+//! army       version(2)  owner(1)  creatures  patrol  events  boat(1) importance(1) starts(1)
 //! creatures  version(2)  seven stacks, in the order of the places in the window
 //! stack      kind(1): -1 nothing, 0 creature, 1 hero
 //! ```
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::event::Order;
 use crate::{
-    counted, flag, optional, version16, ArtifactKind, Colour, CreatureKind, Error, Events, HeroKind, Items, Mastery,
-    Spell, SpellSet, Why,
+    counted, flag, optional, version16, write_all, write_counted, write_optional, ArtifactKind, Colour, CreatureKind,
+    Error, Events, HeroKind, Items, Mastery, Spell, SpellSet, Why,
 };
 
 /// An artifact.
@@ -28,6 +28,9 @@ pub enum Artifact {
 }
 
 impl Artifact {
+    const PARCHMENT: u16 = 124;
+    const SCROLL: u16 = 166;
+
     /// Follows `read_from_map` at `0x00664640`.
     pub(crate) fn read(reader: &mut Reader<'_>, (): ()) -> Result<Self, Error> {
         let spell = |reader: &mut Reader<'_>| match (reader.at(), reader.u16()?) {
@@ -36,11 +39,22 @@ impl Artifact {
         };
         let at = reader.at();
         Ok(match reader.u16()? {
-            0x7c => Self::Parchment(spell(reader)?),
-            0xa6 => Self::Scroll(spell(reader)?),
+            Self::PARCHMENT => Self::Parchment(spell(reader)?),
+            Self::SCROLL => Self::Scroll(spell(reader)?),
             ArtifactKind::COUNT => Self::BehindTheLast,
             number => Self::Plain(ArtifactKind::check(at, number)?),
         })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let (kind, spell) = match *self {
+            Self::Plain(kind) => return kind.write16(writer),
+            Self::BehindTheLast => return writer.u16(ArtifactKind::COUNT),
+            Self::Parchment(spell) => (Self::PARCHMENT, spell),
+            Self::Scroll(spell) => (Self::SCROLL, spell),
+        };
+        writer.u16(kind)?;
+        writer.u16(spell.map_or(Spell::COUNT, Spell::number))
     }
 }
 
@@ -66,12 +80,31 @@ impl<'a> Stack<'a> {
             found => return Err(Why::Value { at, what: "the kind of a stack", found: found.into() }.into()),
         })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        match self {
+            Self::Empty => writer.u8(0xff),
+            Self::Creature(creature) => {
+                writer.u8(0)?;
+                creature.write(writer)
+            }
+            Self::Hero(hero) => {
+                writer.u8(1)?;
+                hero.write(writer)
+            }
+        }
+    }
 }
 
 /// The seven stacks of an army; `t_creature_array::read_from_map` at `0x00640d00`.
 pub(crate) fn stacks<'a>(reader: &mut Reader<'a>) -> Result<Items<'a, Stack<'a>>, Error> {
     version16(reader, "an army's creatures", 0)?;
     Items::read(reader, 7, (), Stack::read)
+}
+
+pub(crate) fn write_stacks<'a>(stacks: &Items<'a, Stack<'a>>, writer: &mut Writer<'_>) -> Result<(), Full> {
+    writer.u16(0)?;
+    write_all(writer, stacks, Stack::write)
 }
 
 /// Creatures of one kind.
@@ -99,6 +132,14 @@ impl<'a> Creature<'a> {
         let backpack = (version >= 1).then(|| counted(reader, (), Artifact::read)).transpose()?;
         Ok(Self { kind, count, backpack })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let Self { kind, count, backpack } = self;
+        writer.u16(backpack.is_some().into())?;
+        writer.u16(kind.map_or(0xffff, CreatureKind::number))?;
+        writer.i16(*count)?;
+        backpack.iter().try_for_each(|backpack| write_counted(writer, backpack, Artifact::write))
+    }
 }
 
 /// A hero as the map maker has changed him.
@@ -106,10 +147,10 @@ impl<'a> Creature<'a> {
 /// ```text
 /// version(2)  portrait(2)  class(1)  gender(1)  level(1)
 /// damage  hit points  speed(1)  spell points(1)            the first two of 2 bytes, from version 10 of 1 byte
-/// name  biography
+/// biography  name
 /// flag(1) { masteries(36) }  spells
 /// 14 x { flag(1) { artifact } }  backpack
-/// events  from 9: unknown(1)
+/// events  from 9: importance(1)
 /// ```
 ///
 /// Follows `t_hero::read_from_map` at `0x0072f4e0`.
@@ -128,10 +169,10 @@ pub struct Hero<'a> {
     pub level: i8,
     /// Added to the numbers every hero begins with.
     pub bonus: Bonus,
-    /// The name; empty for the usual one.
-    pub name: &'a [u8],
     /// The story of the hero's life; empty for the usual one.
     pub biography: &'a [u8],
+    /// The name; empty for the usual one.
+    pub name: &'a [u8],
     /// The mastery of each of the 36 skills; nothing if the usual ones are taken.
     pub skills: Option<Items<'a, Option<Mastery>>>,
     /// The spells the hero knows.
@@ -142,8 +183,9 @@ pub struct Hero<'a> {
     pub backpack: Items<'a, Artifact>,
     /// The events of the hero.
     pub events: Events<'a>,
-    /// From version 9. The game keeps and saves it, but no use was found. 0, 1 or 2 in the maps of the game.
-    pub unknown: u8,
+    /// How much the hero matters to the computer players, "AI Priority" in the campaign editor: 0 normal, 1 high, 2 vital. From
+    /// version 9. The game keeps and saves it, but no use was found.
+    pub importance: u8,
 }
 
 /// What a hero has more than others.
@@ -184,7 +226,7 @@ impl<'a> Hero<'a> {
             speed: reader.u8()?,
             spell_points: reader.u8()?,
         };
-        let (name, biography) = (reader.string16()?, reader.string16()?);
+        let (biography, name) = (reader.string16()?, reader.string16()?);
         let skills = optional(reader, |reader| {
             Items::read(reader, 36, (), |reader, ()| match reader.rest().first() {
                 Some(0xff) => reader.u8().map(|_| None).map_err(Error::from),
@@ -195,7 +237,7 @@ impl<'a> Hero<'a> {
         let worn = Items::read(reader, 14, (), |reader, ()| optional(reader, |reader| Artifact::read(reader, ())))?;
         let backpack = counted(reader, (), Artifact::read)?;
         let events = Events::read(reader, Order::Army)?;
-        let unknown = if version >= 9 { reader.u8()? } else { 0 };
+        let importance = if version >= 9 { reader.u8()? } else { 0 };
         Ok(Self {
             version,
             kind,
@@ -203,15 +245,47 @@ impl<'a> Hero<'a> {
             gender,
             level,
             bonus,
-            name,
             biography,
+            name,
             skills,
             spells,
             worn,
             backpack,
             events,
-            unknown,
+            importance,
         })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let Bonus { damage, hit_points, speed, spell_points } = self.bonus;
+        writer.u16(self.version)?;
+        writer.u16(self.kind.map_or(0xffff, HeroKind::number))?;
+        writer.u8(self.class.unwrap_or(0xff))?;
+        writer.u8(self.gender.unwrap_or(0xff))?;
+        writer.u8(self.level.cast_unsigned())?;
+        for number in [damage, hit_points] {
+            match self.version {
+                10.. => writer.count8(number.into())?,
+                _ => writer.u16(number)?,
+            }
+        }
+        writer.put(&[speed, spell_points])?;
+        writer.string16(self.biography)?;
+        writer.string16(self.name)?;
+        write_optional(writer, self.skills.as_ref(), |skills, writer| {
+            write_all(writer, skills, |mastery, writer| match mastery {
+                None => writer.u8(0xff),
+                Some(mastery) => mastery.write8(writer),
+            })
+        })?;
+        self.spells.write(writer)?;
+        write_all(writer, &self.worn, |artifact, writer| write_optional(writer, artifact.as_ref(), Artifact::write))?;
+        write_counted(writer, &self.backpack, Artifact::write)?;
+        self.events.write(writer, Order::Army)?;
+        if self.version >= 9 {
+            writer.u8(self.importance)?;
+        }
+        Ok(())
     }
 }
 
@@ -229,12 +303,17 @@ fn choice(reader: &mut Reader<'_>, what: &'static str, end: u8) -> Result<Option
 pub enum Patrol {
     /// The file says nothing: an army of nobody stays near its place, the others are free.
     Usual,
-    /// It is free.
-    Free,
+    /// It is free, because the radius is below 0.
+    Free {
+        /// Kept only for the file: 1 in all maps of the game.
+        stance: i8,
+        /// The same: -1 in all of them.
+        radius: i8,
+    },
     /// As the file has it.
     Within {
-        /// How it behaves. The game adds 1 and knows 1 as staying near its place, within 3 cells whatever the radius
-        /// says; the meaning of the other values is unknown.
+        /// How it behaves. 0: it stays near its place, within 3 cells whatever the radius says, attacks what comes near and
+        /// goes back. 1: it wanders inside the radius.
         stance: i8,
         /// How many cells it goes away from its place.
         radius: u8,
@@ -243,9 +322,24 @@ pub enum Patrol {
 
 impl Patrol {
     fn read(reader: &mut Reader<'_>) -> Result<Self, Error> {
-        let (stance, radius) = (reader.u8()?.cast_signed(), reader.u8()?);
-        // A radius below 0 makes the army free.
-        Ok(if radius < 0x80 { Self::Within { stance, radius } } else { Self::Free })
+        let (stance, radius) = (reader.u8()?.cast_signed(), reader.u8()?.cast_signed());
+        Ok(match u8::try_from(radius) {
+            Ok(radius) => Self::Within { stance, radius },
+            Err(_) => Self::Free { stance, radius },
+        })
+    }
+
+    /// Before version 5 there is no flag for the usual one.
+    fn write(self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        let numbers = match self {
+            Self::Usual => None,
+            Self::Free { stance, radius } => Some([stance, radius].map(i8::cast_unsigned)),
+            Self::Within { stance, radius } => Some([stance.cast_unsigned(), radius]),
+        };
+        if version >= 5 {
+            writer.u8(numbers.is_some().into())?;
+        }
+        writer.put(numbers.as_ref().map_or(&[], |numbers| &numbers[..]))
     }
 }
 
@@ -258,13 +352,15 @@ impl Patrol {
 /// from 5: flag(1), 0: no patrol; from 4: { stance(1) radius(1) }
 /// from 6: events
 /// from 7: boat(1)
-/// from 8: unknown(1)
+/// from 8: importance(1)
 /// from 9: start creatures(1)
 /// ```
 ///
 /// Follows `t_army::read_from_map` at `0x00523a30`.
 #[derive(Clone, Copy, Debug)]
 pub struct Army<'a> {
+    /// 0 to 9.
+    pub version: u16,
     /// Who leads it; from version 2.
     pub owner: Option<Colour>,
     /// Its creatures and heroes; from version 1. Before version 3 there can be one stack only.
@@ -276,9 +372,9 @@ pub struct Army<'a> {
     /// The boat it is in, one of six that look like the kinds of town; from version 7. An army with nobody in it is an
     /// empty boat; `is_boat` at `0x00525b60`.
     pub boat: Option<u8>,
-    /// From version 8. The army keeps it, and hands it on to the army that comes back in its place. 0, 1 or 2 in the
-    /// maps of the game.
-    pub unknown: u8,
+    /// How much it matters to the computer players, "AI Priority" in the campaign editor: 0 normal, 1 high, 2 vital.
+    /// From version 8. The army keeps it, and hands it on to the army that comes back in its place.
+    pub importance: u8,
     /// Whether it gets the first two creatures of a kind of town at the start of the game: the kind of its owner's
     /// towns, for an army of nobody that of its leader, and for an empty boat that of the boat. From version 9.
     pub start_creatures: bool,
@@ -286,16 +382,17 @@ pub struct Army<'a> {
 
 impl<'a> Army<'a> {
     pub(crate) fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
+        let version = version16(reader, "an army", 9)?;
         let mut army = Self {
+            version,
             owner: None,
             stacks: None,
             patrol: Patrol::Usual,
             events: None,
             boat: None,
-            unknown: 0,
+            importance: 0,
             start_creatures: false,
         };
-        let version = version16(reader, "an army", 9)?;
         if version == 0 {
             return Ok(army);
         }
@@ -318,9 +415,39 @@ impl<'a> Army<'a> {
             army.boat = choice(reader, "a boat", 6)?;
         }
         if version >= 8 {
-            army.unknown = reader.u8()?;
+            army.importance = reader.u8()?;
         }
         army.start_creatures = version >= 9 && flag(reader)?;
         Ok(army)
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let Self { version, owner, stacks, patrol, events, boat, importance, start_creatures } = self;
+        writer.u16(*version)?;
+        if *version >= 2 {
+            Colour::write_owner(*owner, writer)?;
+        }
+        if let Some(stacks) = stacks {
+            if *version < 3 {
+                writer.u8((stacks.len() == 1).into())?;
+            }
+            write_stacks(stacks, writer)?;
+        }
+        if *version >= 4 {
+            patrol.write(writer, *version)?;
+        }
+        if let Some(events) = events {
+            events.write(writer, Order::Army)?;
+        }
+        if *version >= 7 {
+            writer.u8(boat.unwrap_or(0xff))?;
+        }
+        if *version >= 8 {
+            writer.u8(*importance)?;
+        }
+        if *version >= 9 {
+            writer.u8((*start_creatures).into())?;
+        }
+        Ok(())
     }
 }

@@ -59,10 +59,12 @@ DATA(0x00ab9750)
 static t_external_string const k_text_refresh("join_game_refresh");
 DATA(0x00ab9738)
 static t_external_string const k_text_player_name("join_game_player_name");
+// Dead in retail (never used).
 DATA(0x00ab9720)
 static t_external_string const k_text_internet("join_game_internet");
 DATA(0x00ab9708)
 static t_external_string const k_text_lan("join_game_lan");
+// Dead in retail (never used).
 DATA(0x00ab96f0)
 static t_external_string const k_text_direct_connect("join_game_direct_connect");
 DATA(0x00ab96d8)
@@ -203,7 +205,7 @@ namespace
 
 // Evidence: next_id stands between the texts of two functions, where VC6 writes a variable of an
 // inline function. One of the file would stand beside k_player_name_value.
-inline t_server_info::t_server_info()
+inline t_server_info::t_server_info() // expansion is not set
 {
 	DATA(0x00a6a830)
 	static int next_id = 1;
@@ -314,6 +316,7 @@ void t_network_join::internet_clicked(t_button* button)
 	launch_gamespy_arcade();
 }
 
+// Retail bug: the game has no text of this name, so the player reads the name.
 DATA(0x00ab9600)
 static t_external_string const k_text_creation_failure("multiplayer_creation_failure");
 
@@ -356,6 +359,10 @@ void t_network_join::specific_ip_clicked(t_button* button)
 }
 
 // The games are added when their answers arrive.
+//
+// Retail bug: the number of the selected game stays, although every game gets a new one when it
+// is found again. "Go" without a new choice then finds no game: get_server() returns one without
+// an address, in which nothing has set the number of the addition that the map needs.
 VA(0x006d0700, 0x1df)
 void t_network_join::enumerate_servers()
 {

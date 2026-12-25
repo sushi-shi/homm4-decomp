@@ -18,7 +18,7 @@ t_carryover_artifact::get_player_color() const	25e93d79c7b4	0x5bcb20: reference 
 t_carryover_artifact::read(std::streambuf &)	90f2c7bad9ab	0x5bcb20: reference to the element of m_artifacts
 t_carryover_artifact::t_carryover_artifact()	933bc1ff2256	Complete's own: 2002 has no such class; only the initializer
 t_carryover_artifact::t_carryover_artifact(const t_artifact &, t_player_color)	2f6b398768d2	Complete's own: 2002 has no such class; only the initializers
-t_carryover_artifact::write(std::streambuf &) const	a470e8d96cf8	0x5bcb20: reference to the element of m_artifacts
+t_carryover_artifact::write(std::streambuf &) const	65429fa6dfc3	read whole again beside its reader: the same fields in the same order; before: 0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::add(const t_artifact &, t_player_color)	fa86541fc4cc	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::add(t_counted_ptr<t_hero_carryover_data>, t_player_color)	0f1db4097114	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::add_for_human(t_counted_ptr<t_hero_carryover_data>)	baccc1f215f3	0x5bcb20: reference to the element of m_artifacts
@@ -32,8 +32,8 @@ t_carryover_data::retrieve_named_hero(const std::string &)	4311eaa3ef75	0x5bcb20
 t_carryover_data::t_carryover_data(const t_carryover_data &)	fbbe89e433ff	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::take_artifacts_from_heroes(const t_artifact_set &)	798f1a93bb86	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::write(std::streambuf &) const	0c7491a71e29	2002 has the whole writer here: write(stream, with_scores) of Complete put in without its question for the scores is equal to the debug build in size and calls
-t_carryover_data::write(std::streambuf &, bool) const	74a3e80edc55	2002's write in every distance now but for with_scores (enum_incr in three loops and the list as a reference were lost); before: 0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::write(std::streambuf &, bool) const	521362e17078	read whole again beside its reader: the same fields in the same order; before: 2002's write in every distance now but for with_scores (enum_incr in three loops and the list as a reference were lost); before: 0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::write_without_scores(std::streambuf &) const	a9dabcde504a	0x5bcb20: reference to the element of m_artifacts
 t_hero_carryover_data::read(std::streambuf &, int)	dbfa72ef543c	stat belongs to the block of version 2 (taken over); the colour of version 3 is Complete's; compiled so: equal
-t_hero_carryover_data::t_hero_carryover_data()	56e55f60edfa	m_player_color = k_player_gray is Complete's (13 bytes; the registers behind it move by one); compiled so: equal
+t_hero_carryover_data::t_hero_carryover_data()	0260924718f0	k_town_none and k_hero_class_none for -1; m_player_color = k_player_gray is Complete's (13 bytes; the registers behind it move by one); compiled so: equal; before: m_player_color = k_player_gray is Complete's (13 bytes; the registers behind it move by one); compiled so: equal
 t_hero_carryover_data::write(std::streambuf &) const	5262601bed38	only the colour at the end is Complete's; compiled so: equal

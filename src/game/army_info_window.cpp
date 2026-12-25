@@ -364,6 +364,7 @@ void t_army_info_window::show_skills()
 			t_creature_traits const&        traits = creature->get_traits();
 			std::vector<t_creature_ability> abilities = traits.ability_list;
 
+			// No creature has more than four.
 			for (i = 0; i < abilities.size(); i++)
 				m_skills[i]->set_ability(abilities[i]);
 		}

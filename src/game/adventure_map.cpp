@@ -3009,9 +3009,10 @@ static void adjust_ai_income(t_player& player, t_difficulty difficulty, int day)
 		double amount = income[material] * (multiplier - 1.0);
 		int    change = amount;
 		int    days = amount * 7.0 - change * 7.0 + 0.5; // of the week that bring one more
-		int    day_of_week = (day - material + 6) % 7;
 
-		if (day_of_week < days)
+		// The day goes on from material to material, so that they do not all bring one more on the same days.
+		day = (day - material + 6) % 7;
+		if (day < days)
 			change++;
 		if (-change > player.get_funds()[material])
 			change = -player.get_funds()[material];

@@ -603,6 +603,8 @@ public:
 t_combat_spell_registration<t_spell_bloodlust> k_bloodlust_registration(k_spell_bloodlust);
 }
 
+// Retail bug: the damage of shots counts too, though the spell helps only in hand to hand combat.
+// So the computer casts it on shooters, who have nothing of it. For Precision only shots count.
 VA(0x00616410, 0xb7)
 double t_spell_bloodlust::ai_weight(t_combat_creature const& target) const
 {
@@ -3475,6 +3477,8 @@ public:
 t_combat_spell_registration<t_spell_reflexes> const k_reflexes_registration(k_spell_reflexes);
 }
 
+// Retail bug: only the blows count, though the spell gives a further shot too (get_attacks). For
+// most shooters the value is 0.
 VA(0x0061f010, 0x186)
 double t_spell_reflexes::ai_weight(t_combat_creature const& target) const
 {

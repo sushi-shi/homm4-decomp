@@ -192,6 +192,9 @@ void t_simulated_combat_creature::do_attack(t_simulated_combat_creature& target,
 	}
 }
 
+// Retail bug: an artifact that gives a further attack does nothing here, and in do_ranged_attack
+// neither (the Sword of Swiftness, Hawkins' Bow of Speed). t_combat_creature::get_attacks asks for
+// k_ability_extra_melee_attack and k_ability_extra_ranged_attack too.
 void t_simulated_combat_creature::do_melee(t_simulated_combat_creature& target, int time)
 {
 	bool first_strike = has_ability(k_ability_first_strike) && !target.has_ability(k_ability_first_strike_immunity);
@@ -967,6 +970,9 @@ int t_simulated_combat::get_mass_spell_value(t_simulated_combat_creature const& 
 }
 
 // `has_casters` tells for each side whether it has a caster.
+//
+// Retail bug: Mass Curse and Defender have neither the mark "Offense" nor "Defense" in the table
+// of the spells, so they are worth 0 and nobody casts them in a quick combat. Curse has the first.
 static int get_enchantment_value(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target,
                                  int value, bool const* has_casters)
 {

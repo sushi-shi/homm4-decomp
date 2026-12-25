@@ -619,6 +619,9 @@ void t_adv_dwelling::place(t_adventure_map& map, t_adv_map_point const& point)
 		get_owner()->add(this);
 }
 
+// Retail bug: a week brings half of the growth in creatures, but `count` is that in the units of
+// the population, 14 for a creature. So a dwelling that is not the player's own is worth what it
+// gives in 14 weeks. A mine counts for three days.
 VA(0x0043ed90, 0x288)
 float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {

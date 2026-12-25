@@ -848,6 +848,9 @@ float t_creature_stack::ai_value() const
 	return get_experience_value(get_number()) * k_ai_creature_value_modifier * modifier;
 }
 
+// Retail bug: the mixture of alignments in the army counts only if the creature has a bonus to its
+// morale already. So the computer players do not see that a mixed army loses morale. For heroes it
+// always counts (t_hero::ai_value).
 VA(0x00652450, 0x98)
 float t_creature_stack::ai_value(t_creature_array const* army) const
 {

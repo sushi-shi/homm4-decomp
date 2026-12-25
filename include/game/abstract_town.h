@@ -73,6 +73,10 @@ public:
 	{
 		return m_type;
 	}
+	bool is_hero_in_nobility_list(t_hero* hero) const
+	{
+		return m_nobility_heroes.find(hero) != m_nobility_heroes.end();
+	}
 	bool has(t_town_building building) const
 	{
 		return m_buildings.test(building);

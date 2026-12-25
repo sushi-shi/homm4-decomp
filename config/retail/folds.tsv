@@ -3334,6 +3334,7 @@ rva	name	reason
 0x4798f0	?erase@?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@QAEPAW4t_artifact_type@@PAW43@0@Z	equal bodies and references; the copy that was kept stands in sound
 0x4798f0	?erase@?$vector@W4t_direction@@V?$allocator@W4t_direction@@@std@@@std@@QAEPAW4t_direction@@PAW43@0@Z	equal bodies and references; the copy that was kept is that of another vector
 0x4798f0	?erase@?$vector@W4t_skill_type@@V?$allocator@W4t_skill_type@@@std@@@std@@QAEPAW4t_skill_type@@PAW43@0@Z	equal bodies and references; the copy that was kept stands in sound
+0x4798f0	?erase@?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@QAEPAW4t_spell@@PAW43@0@Z	equal bodies and references; the copy that was kept stands in sound
 0x479b20	??C?$t_shared_ptr@V?$basic_filebuf@DU?$char_traits@D@std@@@std@@@@QBEPAV?$basic_filebuf@DU?$char_traits@D@std@@@std@@XZ	equal bodies and references; the copy that was kept stands in string_table
 0x479b20	??D?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QBEAAV?$t_abstract_bitmap@G@@XZ	equal bodies and references; the copy that was kept stands in resource_dir
 0x479b20	?size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in string_table

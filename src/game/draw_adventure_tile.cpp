@@ -1008,6 +1008,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	}
 }
 
+// Evidence: exact in Complete, but the text may still differ in something small. Compiled with /Gr,
+// the campaign editor and the games 1.0 and 1.1 load column before mask behind the loops of
+// get_column_offset_array, twice; ours loads mask first. The number of symbols, the function in
+// front, names, the order of declarations and the forms of the loops do not change that.
 VA(0x0070a280, 0x247)
 void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_tile_texture& dest, int start_column,
                          int stop_column, t_transition_mask const& mask)

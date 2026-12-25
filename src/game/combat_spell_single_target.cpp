@@ -9,6 +9,7 @@
 #include "combat_escape_data.h"
 #include "combat_spell_registration.h"
 #include "combat_target.h"
+#include "creature_stack.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"

@@ -156,12 +156,20 @@ name; what that object needs goes to the end of the list. That gives the same or
   names that they are known to refer to, without code. LINK drops them again, but they stand in the list from which it chooses
   among equal functions. 38 have their lengths from two builds of version 6.0, operator delete from the Polish 3.0, and five are
   estimated; [config/retail/smartheap.tsv](../../config/retail/smartheap.tsv) says which.
-- **GameSpy and SmartHeap together lack about 222 functions**, 15 more or fewer. LINK looks for equal functions along a list, and its
-  [choices](../matching/README.md#what-the-choice-among-equal-functions-says) show how long the list was: behind the middle the original has one block that is longer than ours by that number, with
-  SmartHeap's 142 functions of the program already in place. The block holds GameSpy's functions and the ones that LINK dropped from
-  SmartHeap, and nothing in it separates the two. GameSpy's three
-  certain files have 47 to 51 functions, five files with the two tables 72 to 85, and seven with `gserver.c` and `gcdkeyc.c` 98 to
-  114. So SmartHeap lost about 175, 141 or 114.
+- **The front and the back of our list do not balance.** LINK looks for equal functions along a list, and its
+  [choices](../matching/README.md#what-the-choice-among-equal-functions-says) show where the original cut that list. The first cut
+  lies behind our middle. With the known dropped functions of SmartHeap (44) and GameSpy's three certain files (47) in the list,
+  a difference of 138 to 222 entries is left. It is a difference and does not say which side is wrong: these fit about equally well
+  - functions that we lack behind the middle, in one piece or spread over it, about 25 of them of 16 bytes,
+  - functions of ours in front of the middle that the original did not have there,
+  - both. A function that we have in front and the original had behind counts twice.
+
+  So the number is no count of lost functions, neither of GameSpy's nor of SmartHeap's. GameSpy's three certain files have 47 to 51
+  functions, five files with the two tables 72 to 85, and seven with `gserver.c` and `gcdkeyc.c` 98 to 114; the choices fit all
+  three.
+- **The libraries and the kinds of entry are complete.** LINK's own log of our eleventh image names every choice it made, and our
+  calculation gives 882 of 882. With one entry of a library left out it gives 362 to 378. So LINK's list holds sections of code only:
+  no strings, tables of virtual functions or type descriptions, and nothing for the 204 imports of Windows' libraries.
 
 ## The header
 

@@ -4715,10 +4715,12 @@ void t_map_renderer::set_view_passability(bool view_passability)
 //       \| /           y, from there to the lower edge
 //        \/
 //
+// Evidence: the distances of the calls in 2002 give the order of the points at the start and the operators at the end. There are also
+// two asserts, one in front of `subtile_pos` and one behind `subtile_point`, whose text is not known.
 bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const
 {
-	int const k_subtile_shift = 4;
-	int const k_subtile_count = 1 << k_subtile_shift;
+	static int const k_subtile_shift = 4;
+	static int const k_subtile_count = 1 << k_subtile_shift;
 
 	t_impl const*  impl = m_impl.get();
 	t_map_point_2d tile_point;
@@ -4728,9 +4730,7 @@ bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2
 
 	t_quad<t_abstract_adventure_tile_vertex const&> vertices
 		= impl->m_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, impl->m_view_level));
-	t_screen_point pos = point + impl->m_view_pos;
-
-	pos -= impl->m_map.get_screen_point(tile_point);
+	t_screen_point pos = point + impl->m_view_pos - impl->m_map.get_screen_point(tile_point);
 
 	int top_y = -vertices.top.get_height();
 	int bottom_y = k_adventure_tile_height - vertices.bottom.get_height();
@@ -4754,13 +4754,11 @@ bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2
 	int       tile_bottom_y = (bottom_y - side_y) * (half_width - 1 - side_x) / half_width + side_y;
 	int       y = (pos.y - tile_top_y) * (k_adventure_tile_height - 1 - level_top_y * 2) / (tile_bottom_y - tile_top_y);
 
-	t_map_point_2d subtile_point = convert_screen_point_to_map(t_screen_point(pos.x + half_width, y + level_top_y),
-	                                                           k_adventure_tile_height / k_subtile_count, k_tile_size,
-	                                                           k_subtile_count);
+	t_screen_point subtile_pos(pos.x + half_width, y + level_top_y);
+	t_map_point_2d subtile_point = convert_screen_point_to_map(subtile_pos, k_adventure_tile_height / k_subtile_count,
+	                                                           k_tile_size, k_subtile_count);
 
-	map_point = tile_point;
-	map_point <<= k_subtile_shift;
-	map_point |= subtile_point;
+	map_point = (tile_point << k_subtile_shift) | subtile_point;
 	return true;
 }
 

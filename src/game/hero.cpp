@@ -283,7 +283,7 @@ bool t_level_up_listener::process_message(t_counted_ptr<t_network_message> messa
 VA(0x007282b0, 0x1ba)
 void t_hero::initialize()
 {
-	m_unknown_9c = -1;
+	m_ai_player_number = -1;
 	m_ai_spell_offense = -1;
 	m_alignment = k_town_none;
 	m_biography_id = -1;
@@ -340,7 +340,7 @@ t_hero::t_hero(t_default_hero const& hero, t_town_type alignment)
 			learn_skill(skills[i]);
 	}
 	m_spell_points = get_maximum_spell_points();
-	m_unknown_9c = -1;
+	m_ai_player_number = -1;
 	m_ai_spell_offense = 0;
 }
 
@@ -2183,6 +2183,18 @@ int t_hero::ai_get_total_offense() const
 	if (result < spell)
 		result = spell;
 	return result;
+}
+
+// Dead in retail (never called): a new turn of the computer player. The offense of the spells has
+// to be computed again.
+//
+// Evidence: size and both calls are those of the debug build. Of its functions only
+// get_player_number(t_creature_array const&) takes an army alone and returns a number.
+// Chosen for the match, not proven: which of the two members gets the -1.
+void t_hero::ai_start_turn(t_creature_array const* army)
+{
+	m_ai_spell_offense = -1;
+	m_ai_player_number = get_player_number(*army);
 }
 
 VA(0x00730a30, 0x348)

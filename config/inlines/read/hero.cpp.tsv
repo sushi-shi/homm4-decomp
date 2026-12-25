@@ -24,6 +24,7 @@ t_hero::add_primary_skill(std::vector<t_skill> &, const t_adventure_map &, bool 
 t_hero::ai_get_total_defense() const	c7bc4d5b14a1	read beside 2002, nothing lost
 t_hero::ai_get_total_offense() const	42282ff799ca	read beside 2002, nothing lost
 t_hero::ai_get_total_offense(t_offense_type) const	984a531dc657	read beside 2002, nothing lost
+t_hero::ai_start_turn(const t_creature_array *)	1f1f774624e1	never called; equal to 2002
 t_hero::ai_value() const	9f09cbdbe88e	read beside 2002, nothing lost
 t_hero::ai_value(const t_creature_array *) const	dc65e7732288	read beside 2002, nothing lost
 t_hero::ai_value_including_dead() const	d57140b2e9ac	read beside 2002, nothing lost
@@ -155,7 +156,7 @@ t_hero::set_visited(const t_single_use_object &, bool)	3fafd1227a90	read beside 
 t_hero::set_visited(int, bool)	4feb595b7e90	read beside 2002, nothing lost
 t_hero::store(t_hero_carryover_data &) const	812ee8011111	read beside 2002, nothing lost
 t_hero::t_hero()	a0d4623be3a0	compiled without the names of the models: equal
-t_hero::t_hero(const t_default_hero &, t_town_type)	7d943d8406a3	compiled without the names of the models and the parameters of learn_skill: equal
+t_hero::t_hero(const t_default_hero &, t_town_type)	173d3aef44c8	only a member has another name since it was read; before: compiled without the names of the models and the parameters of learn_skill: equal
 t_hero::t_hero(const t_hero_carryover_data &)	57a8b2baa24f	compiled without the names of the models: equal; only the name of a constant has changed since; before: compiled without the names of the models: equal
 t_hero::take_continuous_events(std::vector<t_counted_ptr<t_ownable_continuous_event> > &)	2a60fa0487dc	read beside 2002, nothing lost
 t_hero::take_timed_events(std::vector<t_counted_ptr<t_ownable_timed_event> > &)	feaaa33aea53	read beside 2002, nothing lost

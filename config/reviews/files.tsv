@@ -521,7 +521,8 @@ src/game/combat_object_model_cache.cpp	6	0	-
 include/game/combat_object_registration.h	2	0	-
 src/game/combat_object_registration.cpp	4	0	-
 include/game/combat_object_type.h	0	0	the names of the values are ours
-src/game/combat_object_visitor.cpp	0	0	-
+include/game/combat_object_visitor.h	0	0	-
+src/game/combat_object_visitor.cpp	5	0	-
 include/game/combat_obstacle_placer.h	0	0	unknown_1, which nothing reads
 src/game/combat_obstacle_placer.cpp	20	9	the locals of clear_start_positions are called after what they hold first
 include/game/combat_obstruction_finder.h	0	0	-
@@ -623,7 +624,7 @@ src/game/debug_message.cpp	4	0	the texts of the two functions are ours
 include/game/creature_bank.h	0	0	read twice
 src/game/creature_bank.cpp	25	0	read twice; five errors of the original; set_reward is a byte longer than in 2002
 include/game/creature_traits.h	2	0	-
-src/game/creature_traits.cpp	24	0	2002 has is_ownable, whose two creatures nothing names
+src/game/creature_traits.cpp	24	0	which two creatures is_ownable leaves out is chosen
 include/game/default_artifacts.h	0	0	-
 src/game/default_artifacts.cpp	96	0	-
 

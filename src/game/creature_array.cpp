@@ -1599,7 +1599,7 @@ void add_start_creature(t_creature_array& army, t_town_type town, t_town_buildin
 		army.add(type, count, slot);
 }
 
-//VA(0x00642af0, 0x46)
+VA(0x00642af0, 0x46)
 static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count)
 {
 	for (int i = 0; i < count; i++)

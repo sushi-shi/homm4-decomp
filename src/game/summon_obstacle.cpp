@@ -82,7 +82,7 @@ VA(0x0087a770, 0x48b)
 void t_summon_obstacle::execute(t_combat_creature& caster)
 {
 	std::vector<t_combat_header_obstacle_data> const& obstacles = get_obstacle_data();
-	std::list<t_obstacle_weight>                      weights;
+	std::list<t_obstacle_weight>                      choices;
 	int                                               total = 0;
 	t_map_point_2d                                    position = m_target_cell - t_map_point_2d(1, 1);
 	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
@@ -100,7 +100,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 		if (choice.weight <= 0)
 			continue;
 		total += choice.weight;
-		weights.push_back(choice);
+		choices.push_back(choice);
 	}
 	if (total == 0)
 		return;
@@ -110,7 +110,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	// have 5. (A last one of weight 1 would never come, but no table has it: the weights are 5, 10, 20 and 30.)
 	int roll = m_battlefield.get_random()(total, 0, caster.get_creature_id(), 15);
 
-	for (std::list<t_obstacle_weight>::iterator iterator = weights.begin(); iterator != weights.end(); iterator++)
+	for (std::list<t_obstacle_weight>::iterator iterator = choices.begin(); iterator != choices.end(); iterator++)
 	{
 		choice = *iterator;
 		roll -= choice.weight;
@@ -238,9 +238,11 @@ void t_summon_smoke::execute(t_combat_creature& caster)
 	t_map_point_3d                                                end;
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_map_point_3d                                                start;
+	t_map_point_2d                                                cell;
 	t_combat_action_message message(caster, get_action_text(false), k_combat_action_message_priority_2);
 
 	start = caster.get_spell_origin();
+	cell = start >> 4; // Dead in retail (never used): the build of 2002 has it
 	end = m_battlefield.get_cell_center(m_target_cell);
 	handler = bound_handler(*this, &t_summon_smoke::impact);
 	m_battlefield.launch_missile(k_missile_potion, caster, start, end, handler, message);

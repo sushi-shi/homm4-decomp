@@ -188,6 +188,7 @@ inline t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned lon
 }
 
 // The host sends its setup to every player who joins, but not to itself.
+//
 // Evidence: the name is ours. Both compilers give the calls of the original with this function, not with the test in its place.
 inline bool t_network_setup::needs_setup(unsigned long id) const
 {

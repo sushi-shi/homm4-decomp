@@ -68,6 +68,7 @@ device for the inliner	src/game/combat_window.cpp	t_battlefield**battlefield*=*s
 device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_spell_single_target.cpp	t_spell_list::const_iterator unused_end;*	Nobody reads it, but the debug build of 2002 has its code: it calls the constructor of the iterator twice there.
 device for the inliner	src/game/heroes4.cpp	t_counted_ptr<t_window>*unused_window;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/kingdom_overview_window.cpp	t_screen_point*point(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/mine.cpp	std::string*unused_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -252,3 +253,5 @@ enum kept as int	src/game/adventure_events_spells_effect.cpp	m_effect = *	An int
 bare block	src/game/adventure_ai.cpp	{	PROFILE_BLOCK measures until the end of the block, and that is the whole move.
 bare block	src/game/new_map_dialog.cpp	{	t_directory_changer goes back to the old folder there.
 device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*option.cost***option.count;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/sorted_clip_list.cpp	bool*is_equal*=*false;	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
+device for the inliner	src/game/sorted_clip_list.cpp	int*next*=*count*1;	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.

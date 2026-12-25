@@ -117,3 +117,8 @@ script_combat	t_script_branch_action::get_false_subaction() const	put back	they 
 script_conditional_action	t_script_conditional_action::get_condition() const	put back	-
 weekly_generator	t_weekly_generator::get_production() const	put back	-
 weekly_generator	?weekly_generator::random_to_base_class_map_format_version(int)	put back	-
+combat_ai	t_abstract_combat_ai_action::t_abstract_combat_ai_action(t_battlefield &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_defend_action::t_combat_ai_defend_action(t_battlefield &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_ranged_area_action::t_combat_ai_ranged_area_action(t_battlefield &, t_counted_ptr<t_area_effect_point> const &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_ranged_single_action::t_combat_ai_ranged_single_action(t_battlefield &, t_counted_ptr<t_combat_creature>, int, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_wait_action::t_combat_ai_wait_action(t_battlefield &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it

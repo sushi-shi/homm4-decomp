@@ -3349,6 +3349,7 @@ void t_map_renderer::t_impl::on_adv_object_removed(t_abstract_adv_object const& 
 }
 
 // Draws again the objects that move, where they were and where they are now.
+//
 // Evidence: the debug build of 2002 skips an image that need not be drawn with `continue`. How `pos` is initialized is one of
 // several forms that give the function the length (4 to 11 tuples more than with `=`) that the Chinese edition proves.
 VA(0x00782350, 0x4f9)

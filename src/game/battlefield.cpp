@@ -523,7 +523,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 VA(0x00561150, 0x64e)
 void t_battlefield::initialize(int seed)
 {
-	t_screen_point point; // Dead in retail (never used): the original constructs it
+	t_screen_point point; // Dead in retail (never used): the game constructs it
 	int            i;
 
 	m_data_cache.initialize(*this);
@@ -699,7 +699,7 @@ static void mark_as_grass(t_compound_object_model const& model, t_map_point_2d c
 	}
 }
 
-// Evidence, not exact yet: the original has at least one distinct expression less, which turns the operands of items[i] round.
+// Evidence: not exact: the original has at least one distinct expression less, which turns the operands of items[i] round.
 // In 2002 a statement of 7 bytes more stands in front of the test for the gate, a local that is set to 0 or false; neither its
 // name nor its type is known, and it costs more than Complete allows unless i is unsigned.
 VA(0x00562620, 0x564)
@@ -1033,6 +1033,7 @@ void t_battlefield::initialize_cell_map(t_battlefield_terrain_map const& map)
 }
 
 // The map of the terrain has a vertex for every other one of the battlefield. Those between get the mean height.
+//
 // Evidence: the variables are those of the 2002 build. With two ints for `position` every register fits, here one does not.
 VA(0x00563580, 0x2f0)
 void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& map)
@@ -2523,6 +2524,7 @@ void t_battlefield::end_ranged_attack(int attacks)
 			m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
 			return;
 		}
+		assert(m_acting_creature->has_area_effect_attack());
 		add_action(handler, false);
 		begin_area_effect_attack(*m_acting_creature, m_target_position, false);
 		return;

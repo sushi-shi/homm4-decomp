@@ -3679,10 +3679,10 @@ int t_combat_creature::get_remaining_hitpoints() const
 	int hit_points = get_hit_points();
 
 	if (is_active(k_spell_celestial_armor))
-		hit_points += m_spell_effects[k_spell_celestial_armor].power;
+		hit_points += get_effect_power(k_spell_celestial_armor);
 	if (is_active(k_spell_life_drain))
-		hit_points += m_spell_effects[k_spell_life_drain].power;
-	return hit_points - m_wounds;
+		hit_points += get_effect_power(k_spell_life_drain);
+	return hit_points - get_wounds();
 }
 
 // Berserk and hypnotized creatures have an animation that goes on as long as the spell.

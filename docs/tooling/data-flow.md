@@ -95,12 +95,13 @@ place without a review.
 ```
 
 The map of our debug build beside that of October 2002, `homm4 debug-map`. What Complete changed since then has its reason in
-`reviews/debug_map.tsv`; the model asks the same table before it reports a name that differs from homm4-symbols.
+`reviews/debug_map.tsv`; the model asks the same table before it reports a name that differs from homm4-symbols. What became of the
+functions that only 2002 has stands in `reviews/absent.tsv` ([the verdicts](../matching/README.md#functions-of-2002-that-our-source-lacks)).
 
 ```
  debug/UNIT.obj, of here or of the main checkout --> link/debug.map --\
  symbols/shapes.tsv  symbols/places.tsv -------------------------------+--> debug-map ----> text
- reviews/debug_map.tsv ------------------------------------------------/
+ reviews/debug_map.tsv  reviews/absent.tsv ----------------------------/
 ```
 
 The inline functions and macros, and where one of them is written out by hand, `homm4 sema inlines` (its `--help` says how to read a

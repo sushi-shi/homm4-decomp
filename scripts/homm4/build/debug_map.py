@@ -38,6 +38,7 @@ The debug build is two months older than Complete. A difference is a mistake of 
 contradict it: `exact` says that our function gives Complete's code already, and what Complete's tables and initializers confirm is
 only counted. Where somebody has read Complete and found that it changed the thing, config/reviews/debug_map.tsv has a row with the
 reason (cause, then patterns for the unit and the name of 2002): these are only counted too, and `homm4 model` does not report the name.
+The ordinary and static functions that only 2002 has are in config/reviews/absent.tsv with a verdict each, and only counted as well.
 A row that covers nothing any more is called spent. It links again only when one of the objects is another one than in the last link.
 """
 from __future__ import annotations
@@ -285,7 +286,7 @@ class Maps:
         self.total: Counter = Counter()
         self.found: list[Finding] = []
         self.swaps: Counter = Counter()
-        self.spent: list[tables.Change] = []
+        self.spent: list[tuple[Path, tables.Change]] = []
 
     def add(self, cause: str, unit: str, name: str, text: str) -> None:
         self.found.append(Finding(cause, unit, name, text))
@@ -547,14 +548,18 @@ class Maps:
 
     def review(self) -> None:
         """Take out what Complete changed. A row that covers nothing: somebody has taken the change back, or 2002's name is wrong."""
-        left, used = [], set()
-        for finding in self.found:
-            known = {change for change in tables.changes() if change.covers(*finding[:3])}
-            used |= known
-            if not known:
-                left.append(finding)
-        self.total["differences that Complete made, by the reasons in config/reviews/debug_map.tsv"] = len(self.found) - len(left)
-        self.found, self.spent = left, [change for change in tables.changes() if change not in used]
+        for table, what, rows in ((tables.CHANGED, "differences that Complete made, by the reasons", tables.changes()),
+                                  (tables.ABSENT, "functions that only 2002 has, by the verdicts", tables.absent())):
+            left, used = [], set()
+            for finding in self.found:
+                known = {row for row in rows if row.covers(*finding[:3])}
+                used |= known
+                if not known:
+                    left.append(finding)
+            self.total[f"{what} in {table.relative_to(ROOT)}"] = len(self.found) - len(left)
+            # A unit that we do not have is not compared.
+            self.spent += [(table, row) for row in rows if row not in used and (table == tables.CHANGED or row.unit in sources())]
+            self.found = left
 
 
 def swap(there: str, here: str) -> tuple[str, str]:
@@ -636,8 +641,8 @@ def main(argv: list[str] | None = None) -> int:
     print("[debug-map] " + ", ".join(f"{causes[cause]} {cause}" for cause in CAUSES))
     for what, number_ in maps.total.items():
         print(f"[debug-map] {number_:>8,} {what}")
-    for change in maps.spent:
-        print(f"[debug-map] config/reviews/debug_map.tsv has a spent row: {change.cause} {change.unit} {change.name}")
+    for table, change in maps.spent:
+        print(f"[debug-map] {table.relative_to(ROOT)} has a spent row: {change.cause} {change.unit} {change.name}")
     for (there, here), number_ in maps.swaps.most_common(12):
         print(f"[debug-map] {number_:>8} names with {there} there and {here} with us")
     return 0

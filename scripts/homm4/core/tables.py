@@ -19,6 +19,7 @@ FOLDS = RETAIL / "folds.tsv"
 BY_HAND = RETAIL / "names.tsv"
 SYMBOLS = ROOT / "config/symbols"
 CHANGED = ROOT / "config/reviews/debug_map.tsv"
+ABSENT = ROOT / "config/reviews/absent.tsv"
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,6 +81,12 @@ class Change:
 @cache
 def changes() -> list[Change]:
     return [Change(row["cause"], row["unit"], row["name"], row["reason"]) for row in tsv.read(CHANGED)]
+
+
+@cache
+def absent() -> list[Change]:
+    """The functions that only 2002 has. An open verdict is none yet."""
+    return [Change("missing", row["unit"], row["name"], row["reason"]) for row in tsv.read(ABSENT) if row["verdict"] != "open"]
 
 
 @cache

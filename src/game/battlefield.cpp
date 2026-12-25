@@ -6031,10 +6031,10 @@ bool t_battlefield::get_acting_side() const
 	return m_acting_creature->get_controller();
 }
 
-static t_hero* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill);
+static t_hero const* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill);
 
 VA(0x00579780, 0x54)
-bool t_battlefield::can_force_surrender(bool defender, t_hero*& hero, t_skill& skill) const
+bool t_battlefield::can_force_surrender(bool defender, t_hero const*& hero, t_skill& skill) const
 {
 	t_skill enemy_skill;
 
@@ -6045,11 +6045,11 @@ bool t_battlefield::can_force_surrender(bool defender, t_hero*& hero, t_skill& s
 
 // The hero with the best charm or diplomacy.
 VA(0x005797e0, 0xdd)
-static t_hero* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill)
+static t_hero const* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill)
 {
 	t_combat_creature_list::const_iterator stop = battlefield.creatures_end();
 	t_combat_creature_list::const_iterator position = battlefield.creatures_begin();
-	t_hero*                                result = 0;
+	t_hero const*                          result = 0;
 
 	skill.mastery = k_mastery_none;
 	for (; position != stop; ++position)

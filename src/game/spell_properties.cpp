@@ -449,7 +449,7 @@ t_spell_properties const& get_properties(t_spell spell)
 			properties.summoned_creature = get_creature((*row)[k_column_summoned_creature].c_str());
 			assert(properties.summoned_creature != k_creature_none || (*row)[k_column_summoned_creature].empty());
 			properties.properties = 0;
-			for (int i = 0; i < ELEMENTS_OF(columns); i++)
+			for (int i = 0; i < sizeof(columns) / sizeof(columns[0]); i++)
 			{
 				if (!(*row)[columns[i].column].empty())
 					properties.properties |= columns[i].property;

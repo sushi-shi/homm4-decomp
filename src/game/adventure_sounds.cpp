@@ -24,7 +24,7 @@ namespace
 	// Evidence: in the debug build the members of this vector stand in front of those of the
 	// vectors in the classes below, while the initializer of active_sounds stands behind the names
 	// of the sounds. So a declaration here needs the complete class. Chosen, not
-	// proven: that t_managed_sound_iterator is this declaration.
+	// proven: that t_managed_sound_iterator is declared here.
 	typedef std::vector<t_counted_ptr<t_managed_sound> > t_managed_sound_list;
 	typedef t_managed_sound_list::iterator               t_managed_sound_iterator;
 

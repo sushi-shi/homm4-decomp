@@ -29,22 +29,24 @@ public:
 	t_shared_ptr(t_shared_ptr const& other);
 	~t_shared_ptr();
 
-	t_shared_ptr& operator=(t_shared_ptr const& other);
-	t_shared_ptr& operator=(t_type* ptr);
-
 	t_type* get() const;
-	t_type& operator*() const;
+	t_shared_ptr& operator=(t_type* ptr);
+	t_shared_ptr& operator=(t_shared_ptr const& other);
 	t_type* operator->() const;
+	t_type& operator*() const;
 	// The object is only given away when no other pointer shares it.
 	std::auto_ptr<t_type> release();
 	bool unique() const;
-	bool operator==(t_type const* ptr) const;
+	bool operator==(t_type const* ptr) const
+	{
+		return get() == ptr;
+	}
 
 protected:
-	void add_link(t_shared_ptr_base const& other) const;
 	void assign(t_type* ptr, t_shared_ptr_base const& other);
-	void construct(t_type* ptr);
 	void set(t_type* ptr);
+	void add_link(t_shared_ptr_base const& other) const;
+	void construct(t_type* ptr);
 
 private:
 	t_type* m_ptr;
@@ -166,12 +168,6 @@ template <class t_type>
 bool t_shared_ptr<t_type>::unique() const
 {
 	return m_next == this && get() != 0;
-}
-
-template <class t_type>
-bool t_shared_ptr<t_type>::operator==(t_type const* ptr) const
-{
-	return get() == ptr;
 }
 
 template <class t_type>

@@ -462,6 +462,12 @@ makers gave to their events; the player does not see them. How to read the scrip
 - **An event of a hero comes again although it removes itself.** A map can give a hero events for the beginning, the loss and the
   win of a combat. "Remove this event" does nothing in these three, so gifts and messages come after each further combat. Towns,
   armies and mines do it right. (read, `0x00732280`)
+- **Desette and Sir Kentaine may fall.** In "Seeking the Steel" and "The Rightful Heir", the last two maps of the Life campaign, you are
+  said to lose with Lysander, Proetho or Desette, and then with Sir Kentaine. For most of them the event belongs to the hero, but in the
+  first map that of Desette and in the second that of Sir Kentaine belongs to the army in which he or she stands on the first day.
+  Put the hero into Lysander's army, and the event is gone: nothing happens when the hero falls. The other way round, leave
+  creatures in that first army without the hero: when they are beaten, you read "Without Desette we were unable to convince the
+  populace" and have lost, though she is safe. (read; the update of the campaign has it, too)
 - **Pages of the story that nobody sees.** The event has its text, and no place on the map has the name of the event: (read)
 
   | Campaign | Map | Event |
@@ -486,6 +492,13 @@ makers gave to their events; the player does not see them. How to read the scrip
 
 - **The attack on an army** (`combat`) always goes on with "If Defeated", also after a victory. What a victory should bring has
   to stand there; a player who loses the fight then gets it, too. (read, `0x00824330`)
+- **Who the owner is** depends on the event: in "Captured" of a town it is the new one, in that of a mine or a garrison the old
+  one, and an event of a dwelling, a shipyard or an abandoned mine knows none, though the editor offers it. There is a
+  [table of all events](../formats/scripts.md#what-an-event-knows). (read, `0x00896830`, `0x0079CDF0`, `0x0082FF50`)
+- **An event of an army belongs to the army**, and is gone when its creatures and heroes go elsewhere. What a hero is to
+  bring about, above all "Defeated", has to be an event of the hero. (read, `0x005239C0`)
+- **A hero in a mine, a garrison or a sanctuary** has no timed, continuous and triggerable events until he or she comes out.
+  In a town they go on. (read, `0x007D5750`, `0x007D5A10`, `0x007D5C50`)
 - **`player(...)`** is 0 for every player. To find out who did something, ask with `is_color` and set a variable for each
   color. (read, `0x00826190`)
 - **`disable_vc` and `enable_vc`** switch the usual victory, that of the last player left or of the owner of all towns, for all

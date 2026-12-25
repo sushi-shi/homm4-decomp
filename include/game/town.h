@@ -58,6 +58,7 @@ void ai_distribute_value_to_requirements(t_town* town, t_town_building building,
 class t_town : public t_abstract_town
 {
 public:
+	t_town();
 	t_town(std::string const& model_name, t_qualified_adv_object_type const& type);
 	t_town(t_abstract_town* other); // takes the place of the other
 	virtual ~t_town();

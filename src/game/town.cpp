@@ -782,8 +782,6 @@ bool t_not::test(t_town const* town) const
 	return !town->has(m_building);
 }
 
-static void init_requirements();
-
 VA(0x00893390, 0x11a)
 void ai_distribute_value_to_requirements(t_town* town, t_town_building building, float const* values, float* result)
 {
@@ -794,13 +792,6 @@ void ai_distribute_value_to_requirements(t_town* town, t_town_building building,
 
 	if (requires != 0)
 		requires->ai_distribute_value(town, values[building], result);
-}
-
-VA(0x00893900, 0x3f)
-bool is_legal(t_town_type town, t_town_building building)
-{
-	init_requirements();
-	return k_legal[town][building];
 }
 
 VA(0x008934b0, 0x258)
@@ -821,6 +812,20 @@ static void init_requirements()
 	initializer.chaos();
 	initializer.nature();
 	initializer.might();
+}
+
+VA(0x00893900, 0x3f)
+bool is_legal(t_town_type town, t_town_building building)
+{
+	init_requirements();
+	return k_legal[town][building];
+}
+
+// Dead in retail (never called): behind init 2002 calls two more functions, which we cannot tell; the model name is a guess.
+t_town::t_town()
+	: t_abstract_town("")
+{
+	init();
 }
 
 VA(0x00893980, 0x21e)
@@ -1002,11 +1007,6 @@ bool t_town::adjust_population(int dwelling, int amount)
 	return true;
 }
 
-DATA(0x00acfb60)
-static t_external_string const k_all_requirements_met("all_requirements_met.town_build");
-DATA(0x00acfb48)
-static t_external_string const k_requires("requires.town_build");
-
 // Returns how many creatures have been bought. A gold_cost of less than 0 stands for the usual cost.
 VA(0x00894470, 0x8a)
 int t_town::hire_creatures(t_creature_type type, int count, int gold_cost)
@@ -1067,6 +1067,11 @@ int t_town::use_portal(int count, int gold_cost)
 	m_portal_experience -= count * traits.experience;
 	return count;
 }
+
+DATA(0x00acfb60)
+static t_external_string const k_all_requirements_met("all_requirements_met.town_build");
+DATA(0x00acfb48)
+static t_external_string const k_requires("requires.town_build");
 
 VA(0x00894920, 0x1e4)
 std::string t_town::get_requirements_text(t_town_building building) const

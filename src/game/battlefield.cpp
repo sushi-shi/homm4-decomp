@@ -4726,7 +4726,7 @@ void t_battlefield::choose_action()
 
 	if (!combat_window->is_network_game()
 	    || (!combat_window->is_remote(m_acting_creature->get_controller()) && !m_action_is_announced && m_action_id != 0))
-		m_random->set_seed(random());
+		set_random_seed(random());
 	if (combat_window->is_network_game())
 	{
 		if (!m_action_is_announced)

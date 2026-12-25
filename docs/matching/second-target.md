@@ -112,6 +112,7 @@ A form is better proven if it gives the code of both programs. What it has decid
 | `t_combat_creature::append_handler` 0x5f4660 | the code of Complete, instruction for instruction | open; older than the add-ons |
 | `t_battlefield::open_gate`, `check_gate_close` | the calls of Complete | open; `mark_gate` was too large to be copied then, too |
 | `t_town::read` 0x89bf40 | the same gap in the budget | open; the missing text is older than the add-ons |
+| `t_adventure_map::use_replay_shroud` 0x4e2690 | the two buffers as members of the map | the members that the debug build constructs and Complete does not |
 
 **What it does not prove.** Where both programs agree, any text that gives this code will do for both, as with Complete alone. A
 form that only fills a gap in the budget stays unproven even if 1.0 has the same gap: for `mark_gate` twelve forms do.

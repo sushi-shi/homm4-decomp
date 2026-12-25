@@ -406,7 +406,7 @@ void t_combat_path_finder::generate_paths()
 			}
 			else if (!can_fly && !m_ignores_obstacles)
 				cost = data.move_cost;
-			else if (data.is_wall && (direction <= 1 || direction == k_direction_count - 1))
+			else if (data.is_wall && (direction <= k_direction_east || direction == k_direction_count - 1))
 				cost = wall_cost;
 			else
 				cost = k_step_cost;

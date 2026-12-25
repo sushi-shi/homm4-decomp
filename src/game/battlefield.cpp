@@ -4721,6 +4721,12 @@ t_mouse_window* t_battlefield::get_spell_cannot_cast_cursor() const
 	return m_spell_cannot_cast_cursor.window;
 }
 
+// Dead in retail (never called).
+t_mouse_window* t_battlefield::get_tower_move_cursor() const
+{
+	return m_tower_cursor.window;
+}
+
 VA(0x005743f0, 0x250)
 void t_battlefield::begin_throw_potion(t_direction direction)
 {
@@ -4982,6 +4988,11 @@ void t_battlefield::set_influences()
 
 	for (position = m_creatures.begin(); position != stop; ++position)
 		(*position)->set_influence();
+}
+
+// Dead in retail (never called). It is empty in 2002 too.
+void t_battlefield::set_passability(t_battlefield_preset_map_in_game const* map)
+{
 }
 
 VA(0x00575bb0, 0xf6)
@@ -5786,7 +5797,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		return false;
 	if (!read_vertex_map(stream, m_vertices))
 		return false;
-	m_cursor_mode = (t_combat_cursor_mode)get<char>(stream);
+	m_cursor_mode = t_combat_cursor_mode(get<char>(stream));
 	m_data_cache.new_action();
 	m_data_cache.clear_paths();
 	m_is_sea_battle = get<char>(stream) != 0;
@@ -6020,21 +6031,21 @@ bool t_battlefield::get_acting_side() const
 	return m_acting_creature->get_controller();
 }
 
-static t_hero* get_best_diplomat(t_battlefield const& battlefield, bool defender, t_skill& skill);
+static t_hero* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill);
 
 VA(0x00579780, 0x54)
 bool t_battlefield::can_force_surrender(bool defender, t_hero*& hero, t_skill& skill) const
 {
 	t_skill enemy_skill;
 
-	hero = get_best_diplomat(*this, defender, skill);
-	get_best_diplomat(*this, !defender, enemy_skill);
+	hero = get_charm(*this, defender, skill);
+	get_charm(*this, !defender, enemy_skill);
 	return enemy_skill.mastery < skill.mastery;
 }
 
 // The hero with the best charm or diplomacy.
 VA(0x005797e0, 0xdd)
-static t_hero* get_best_diplomat(t_battlefield const& battlefield, bool defender, t_skill& skill)
+static t_hero* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill)
 {
 	t_combat_creature_list::const_iterator stop = battlefield.creatures_end();
 	t_combat_creature_list::const_iterator position = battlefield.creatures_begin();
@@ -6216,7 +6227,7 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 			return false;
 		}
 		if (text != 0)
-			*text = replace_keywords(k_text_wish_to_retreat, "%town_name", m_escape_data->town_names[defender]);
+			*text = replace_keywords(k_text_wish_to_retreat, "%town_name", m_escape_data->town_names[defender + k_town_for_retreat]);
 		return true;
 	}
 	if (text == 0)
@@ -6291,7 +6302,7 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 			std::string cost_text = format_string("%i", cost);
 
 			*text = replace_keywords(k_text_wish_to_surrender, "%surrender_cost", cost_text, "%town_name",
-			                         m_escape_data->town_names[defender + 2]);
+			                         m_escape_data->town_names[defender + k_town_for_surrender]);
 		}
 		return true;
 	}
@@ -6334,7 +6345,7 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 VA(0x0057b7f0, 0x21)
 bool t_battlefield::is_in_castle(t_map_point_2d const& position) const
 {
-	if (m_castle_level == 0)
+	if (m_castle_level == k_town_image_village)
 		return false;
 	return position.row < m_castle_inside_row;
 }
@@ -6415,7 +6426,7 @@ void t_battlefield::show_movement_shading(t_combat_creature* creature)
 	if (m_area_shader == 0)
 	{
 		m_area_shader = new t_combat_area_shader(this);
-		place_object(static_cast<t_combat_area_shader*>(m_area_shader), t_map_point_3d(0, 0, 0));
+		place_object(m_area_shader.get(), t_map_point_3d(0, 0, 0));
 	}
 	m_shading_creature = creature;
 

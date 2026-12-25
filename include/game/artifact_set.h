@@ -11,6 +11,14 @@
 class t_artifact_set : public std::bitset<k_artifact_type_count>
 {
 public:
+	t_artifact_set()
+	{
+	}
+	t_artifact_set(std::bitset<k_artifact_type_count> const& artifacts)
+		: std::bitset<k_artifact_type_count>(artifacts)
+	{
+	}
+
 	// A file can be older than some artifacts. The first function adds them or not, the second asks the handler,
 	// which writes its answer into its second argument.
 	bool read(std::streambuf& stream, bool default_value);

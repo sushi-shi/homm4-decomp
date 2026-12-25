@@ -435,27 +435,27 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 	{
 	case k_combat_result_attacker_retreated:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(0));
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_retreat + k_combat_side_attacker));
 		break;
 	case k_combat_result_attacker_surrendered:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(2));
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_surrender + k_combat_side_attacker));
 		break;
 	case k_combat_result_attacker_used_town_gate:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(4));
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_gate + k_combat_side_attacker));
 		break;
 	case k_combat_result_defender_retreated:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(1));
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_retreat + k_combat_side_defender));
 		break;
 	case k_combat_result_defender_surrendered:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(3));
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_surrender + k_combat_side_defender));
 		break;
 	case k_combat_result_defender_used_town_gate:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(5));
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_gate + k_combat_side_defender));
 		break;
 	}
 	for (t_combat_side side = k_combat_side_attacker; side < k_combat_side_count; enum_incr(side))
@@ -534,14 +534,15 @@ static void grab_artifacts(t_creature_array** armies, t_artifact_list& artifacts
 static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
                          unsigned int const& town_id, t_counted_ptr<t_army>& new_army);
 static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
-                           unsigned int const& town_id, bool is_real_army, t_counted_ptr<t_army>& new_army);
+                           unsigned int const& town_id, t_counted_ptr<t_army>& new_army);
 static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array* army, t_player* player,
                                           t_adv_map_point const& point, unsigned int const& town_id,
                                           t_counted_ptr<t_army>& new_army);
 
 // Brings the army that got away to its town, takes the prisoners, and shares out the artifacts.
 //
-// Not exact: only the order in which the winner's data is loaded, and one push before the pile is made.
+// Not exact: the empty allocator of the text about the booty is copied through dl, in the game through cl. The turn of the registers is two
+// further there, counted from the load of loser_player.
 VA(0x007fd530, 0x918)
 void post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                          t_combat_result result, t_adv_map_point const& location, t_window* window, t_town* town,
@@ -574,34 +575,34 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	switch (result)
 	{
 	case k_combat_result_attacker_retreated:
-		point = escape_data.get_position(0);
-		town_id = escape_data.town_ids[0];
+		point = escape_data.get_position(k_town_for_retreat + k_combat_side_attacker);
+		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_attacker);
 		retreat_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_defender_retreated:
-		point = escape_data.get_position(1);
-		town_id = escape_data.town_ids[1];
+		point = escape_data.get_position(k_town_for_retreat + k_combat_side_defender);
+		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_defender);
 		retreat_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_attacker_surrendered:
-		point = escape_data.get_position(2);
-		town_id = escape_data.town_ids[2];
-		surrender_army(map, *armies[0], players[0], point, town_id, are_real_armies[0], new_army);
+		point = escape_data.get_position(k_town_for_surrender + k_combat_side_attacker);
+		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_attacker);
+		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_defender_surrendered:
-		point = escape_data.get_position(3);
-		town_id = escape_data.town_ids[3];
-		surrender_army(map, *armies[1], players[1], point, town_id, are_real_armies[1], new_army);
+		point = escape_data.get_position(k_town_for_surrender + k_combat_side_defender);
+		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_defender);
+		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_attacker_used_town_gate:
-		point = escape_data.get_position(4);
-		town_id = escape_data.town_ids[4];
-		surrender_army(map, *armies[0], players[0], point, town_id, are_real_armies[0], new_army);
+		point = escape_data.get_position(k_town_for_gate + k_combat_side_attacker);
+		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_attacker);
+		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_defender_used_town_gate:
-		point = escape_data.get_position(5);
-		town_id = escape_data.town_ids[5];
-		surrender_army(map, *armies[1], players[1], point, town_id, are_real_armies[1], new_army);
+		point = escape_data.get_position(k_town_for_gate + k_combat_side_defender);
+		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_defender);
+		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_attacker_defeated:
 		check_for_prisoners(*armies[1], players[1], *armies[0], players[0], location, town, artifacts, keeps_artifacts);
@@ -636,9 +637,12 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	{
 		winner_army = armies[winner];
 		winner_player = players[winner];
-		loser_army = armies[other_side(winner)];
-		loser_player = players[other_side(winner)];
+
+		t_combat_side loser = other_side(winner);
+
+		loser_army = armies[loser];
 		is_real_army = are_real_armies[winner];
+		loser_player = players[loser];
 	}
 	if (!keeps_artifacts)
 		distribute_booty(window, winner_army, winner_player, loser_army, loser_player, is_real_army, location, army_location,
@@ -815,9 +819,10 @@ static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player*
 // An army that has paid keeps all that it has.
 //
 // Evidence: the executable has no such function; the 2002 build has it, with a bool that nothing in it reads. The four calls above
-// take their arguments as those of an inline function are taken, other than the two calls of retreat_army.
+// take their arguments as those of an inline function are taken, other than the two calls of retreat_army. With the bool it would cost
+// the inliner one more than what is free, and ~t_artifact would be called at the end of the function above, which it is not.
 static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
-                           unsigned int const& town_id, bool is_real_army, t_counted_ptr<t_army>& new_army)
+                           unsigned int const& town_id, t_counted_ptr<t_army>& new_army)
 {
 	transfer_army_to_nearest_town(map, &army, player, point, town_id, new_army);
 }

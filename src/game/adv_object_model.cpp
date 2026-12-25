@@ -347,7 +347,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 	return true;
 }
 
-// Only the editor calls this. All cells are passable afterwards.
+// Dead in retail (never called): only the editor calls it. All cells are passable afterwards.
 void t_adv_object_model_base_base::resize(t_map_point_2d const& size)
 {
 	assert(size.row > 0 && size.column > 0);
@@ -384,7 +384,7 @@ static bool read_bool_array(std::streambuf& stream, std::vector<bool>& bits)
 
 static bool write_bool_array(std::streambuf& stream, std::vector<bool> const& bits);
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_adv_object_model_base_base::write(std::streambuf& stream) const
 {
 	try
@@ -506,7 +506,7 @@ bool t_adv_object_model_24::read(std::streambuf& stream)
 	return true;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_adv_object_model_24::write(std::streambuf& stream) const
 {
 	try

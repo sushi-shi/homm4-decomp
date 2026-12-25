@@ -137,11 +137,12 @@ t_default_hero_list::t_default_hero_list()
 		if (biography.portrait_id > maximum)
 			maximum = biography.portrait_id;
 	}
-	m_portrait_use_counts.insert(m_portrait_use_counts.end(), maximum + 1, 0);
-	m_biography_use_counts.insert(m_biography_use_counts.end(), g_default_heroes.size(), 0);
+	m_portrait_count.insert(m_portrait_count.end(), maximum + 1, 0);
+	m_biography_count.insert(m_biography_count.end(), g_default_heroes.size(), 0);
 }
 
-// The least used generic biography of the same sex. The table has to have one that is available: best has no value otherwise.
+// The least used generic biography of the same sex. The table has 100 for men and 95 for women; none names a portrait, so
+// all are available, and best always gets a value.
 VA(0x00667f10, 0x2c3)
 t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 {
@@ -167,7 +168,7 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 		if (!candidate.is_available)
 			continue;
 
-		int use_count = m_biography_use_counts[i];
+		int use_count = m_biography_count[i];
 
 		if (use_count >= minimum)
 			continue;
@@ -211,8 +212,8 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 		if (biography.portrait_id < m_allowed_portraits.size() && !m_allowed_portraits[biography.portrait_id])
 			continue;
 
-		if (m_portrait_use_counts[biography.portrait_id] < minimum)
-			minimum = m_portrait_use_counts[biography.portrait_id];
+		if (m_portrait_count[biography.portrait_id] < minimum)
+			minimum = m_portrait_count[biography.portrait_id];
 	}
 	for (i = 0; i < g_default_heroes.size(); i++)
 	{
@@ -226,7 +227,7 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 			continue;
 		if (biography.portrait_id < m_allowed_portraits.size() && !m_allowed_portraits[biography.portrait_id])
 			continue;
-		if (m_portrait_use_counts[biography.portrait_id] > minimum)
+		if (m_portrait_count[biography.portrait_id] > minimum)
 			continue;
 		hero.portrait_id = biography.portrait_id;
 		hero.hero_class = biography.hero_class;
@@ -258,7 +259,7 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 			continue;
 		generic.push_back(i);
 	}
-	std::sort(generic.begin(), generic.end(), t_sort_biography(m_biography_use_counts.begin()));
+	std::sort(generic.begin(), generic.end(), t_sort_biography(m_biography_count.begin()));
 	next = 0;
 	for (i = 0; i < result.size(); i++)
 	{
@@ -279,10 +280,10 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 VA(0x006689b0, 0xde)
 bool t_default_hero_list::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, m_portrait_use_counts.size());
-	::write(stream, m_portrait_use_counts.begin(), m_portrait_use_counts.size() * sizeof(int));
-	put<unsigned short>(stream, m_biography_use_counts.size());
-	::write(stream, m_biography_use_counts.begin(), m_biography_use_counts.size() * sizeof(int));
+	put<unsigned short>(stream, m_portrait_count.size());
+	::write(stream, m_portrait_count.begin(), m_portrait_count.size() * sizeof(int));
+	put<unsigned short>(stream, m_biography_count.size());
+	::write(stream, m_biography_count.begin(), m_biography_count.size() * sizeof(int));
 	return true;
 }
 
@@ -292,11 +293,11 @@ bool t_default_hero_list::read(std::streambuf& stream)
 	int size;
 
 	size = get<unsigned short>(stream);
-	m_portrait_use_counts.resize(size);
-	::read(stream, m_portrait_use_counts.begin(), size * sizeof(int));
+	m_portrait_count.resize(size);
+	::read(stream, m_portrait_count.begin(), size * sizeof(int));
 	size = get<unsigned short>(stream);
-	m_biography_use_counts.resize(size);
-	::read(stream, m_biography_use_counts.begin(), size * sizeof(int));
+	m_biography_count.resize(size);
+	::read(stream, m_biography_count.begin(), size * sizeof(int));
 	return true;
 }
 

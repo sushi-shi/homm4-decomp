@@ -112,7 +112,9 @@ DATA(0x00a8775c)
 static int g_desktop_color_bits = 16;
 
 DATA(0x00a87760)
-t_graphics_mode g_game_graphics_modes[3] = { { 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false } };
+t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
+	{ 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false }
+};
 
 DATA(0x00ad24f8)
 static HANDLE g_mutex; // exists while the game runs, so that it cannot be started twice
@@ -819,23 +821,25 @@ static t_key_code_pair k_key_codes[] = {
 	{ VK_F12, k_key_f12 }
 };
 
+int const k_windows_key_count = 256;
+
 // Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So on the number pad
 // minus counts as the point, the point as the slash, and the slash as a key that does not exist.
 static t_key_code translate_key_code(int windows_key)
 {
 	DATA(0x00ad20ac)
-	static t_key_code key_codes[256];
+	static t_key_code key_codes[k_windows_key_count];
 	DATA(0x00ad2556)
 	static bool is_initialized = false;
 	int         i;
 
-	if (windows_key < 0 || windows_key >= 256)
+	if (windows_key < 0 || windows_key >= k_windows_key_count)
 		return k_key_none;
 	if (windows_key >= 32 && windows_key <= 127)
 		return static_cast<t_key_code>(windows_key);
 	if (!is_initialized)
 	{
-		for (i = 0; i < 256; i++)
+		for (i = 0; i < k_windows_key_count; i++)
 			key_codes[i] = k_key_none;
 		for (i = 0; i < ELEMENTS_OF(k_key_codes); i++)
 			key_codes[k_key_codes[i].windows_key] = k_key_codes[i].code;
@@ -1166,7 +1170,7 @@ static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* contex
 			int i;
 
 			set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
-			for (i = 0; i < 3; i++)
+			for (i = 0; i < k_game_graphics_mode_count; i++)
 			{
 				if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
 					g_game_graphics_modes[i].is_available = true;

@@ -67,6 +67,7 @@
 #include "network_message.h"
 #include "network_message_processor.h"
 #include "network_player_map.h"
+#include "new_map_options_dialog.h"
 #include "object_registration.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "owned_adv_object.h"
@@ -96,8 +97,6 @@
 #include "transition_calculator.h"
 #include "visibility_point.h"
 #include "va.h"
-
-extern t_external_string const k_text_computer_player;
 
 static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
 
@@ -175,21 +174,22 @@ namespace
 	VA(0x004cab30, 0x19c)
 	bool read_old_timed_event(std::streambuf& stream, int version, t_global_timed_event& event)
 	{
-		int first_day = get<unsigned short>(stream);
-		int interval = get<unsigned short>(stream);
+		int  first_occurrence = get<unsigned short>(stream);
+		int  recurrence_interval = get<unsigned short>(stream);
+		bool has_executed = false; // the events of the map do not have the flag
 
 		if (version >= 1)
 		{
 			get<bool>(stream);
-			get<bool>(stream);
+			has_executed = get<bool>(stream);
 		}
 
 		t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, version);
 
-		if (!script)
+		if (script.get() == 0)
 			return false;
-		event.set_first_occurrence(first_day);
-		event.set_recurrence_interval(interval);
+		event.set_first_occurrence(first_occurrence);
+		event.set_recurrence_interval(recurrence_interval);
 		event.set_script(script);
 		return true;
 	}
@@ -548,7 +548,9 @@ bool t_adventure_tile::blocks_army(t_creature_array const& army, t_adventure_map
 
 	for (int i = 0; i < m_triggers[on_bridge].size(); i++)
 	{
-		if (map.get_adv_object(m_triggers[on_bridge][i]).blocks_army(army, search_type))
+		t_adventure_object const& object = map.get_adv_object(m_triggers[on_bridge][i]);
+
+		if (object.blocks_army(army, search_type))
 			return true;
 	}
 	return false;
@@ -1021,15 +1023,16 @@ static void set_alignment(t_player_setup const& setup, t_player& player, t_map_h
 		return;
 	}
 
-	int index = random(count);
-	int alignment;
+	count = random(count);
 
-	for (alignment = 0; alignment < k_town_type_count; alignment++)
+	t_town_type alignment;
+
+	for (alignment = t_town_type(0); alignment < k_town_type_count; enum_incr(alignment))
 	{
-		if (alignments[alignment] && --index < 0)
+		if (alignments[alignment] && --count < 0)
 			break;
 	}
-	player.set_alignment(static_cast<t_town_type>(alignment));
+	player.set_alignment(alignment);
 }
 
 // Evidence: this reader and the next two compare a member of the header with a small number in an assert of 2002; the version and
@@ -1538,16 +1541,18 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put<char>(stream, m_can_choose_position);
 	write_terrain_map(stream);
 
-	int level_count = m_tiles.get_levels();
-	int size = m_tiles.get_size();
+	int                  level_count = m_tiles.get_levels();
+	int                  size = m_tiles.get_size();
+	t_level_map_point_2d point;
 
-	for (int level = 0; level < level_count; level++)
+	for (point.level = 0; point.level < level_count; point.level++)
 	{
-		for (int row = 0; row < size + 1; row++)
+		for (point.row = 0; point.row < size + 1; point.row++)
 		{
-			t_adventure_tile_vertex const* vertex
-				= &m_vertices.get(t_level_map_point_2d(row, m_vertices.get_row_start(row), level));
-			int count = m_vertices.get_row_size(row);
+			point.column = m_vertices.get_row_start(point.row);
+
+			t_adventure_tile_vertex const* vertex = &m_vertices.get(point);
+			int                            count = m_vertices.get_row_size(point.row);
 
 			handler->increment(count * 5);
 			while (count--)
@@ -1704,11 +1709,11 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put(stream, m_victory_team);
 	put_bitset(stream, m_obelisk_treasures_placed);
 	put_bitset(stream, m_obelisk_completed);
-	for (i = 0; i < k_obelisk_color_count; i++)
+	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
-		put<int>(stream, m_obelisk_artifact_positions[i].row);
-		put<int>(stream, m_obelisk_artifact_positions[i].column);
-		put<char>(stream, m_obelisk_artifact_positions[i].level);
+		put<int>(stream, m_obelisk_artifact_positions[color].row);
+		put<int>(stream, m_obelisk_artifact_positions[color].column);
+		put<char>(stream, m_obelisk_artifact_positions[color].level);
 	}
 	put(stream, m_turn_duration);
 	put(stream, m_turn_time);
@@ -1969,7 +1974,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	read_heights(stream, handler);
 	mark_lava_rivers(*this);
 	if (header.version < 13)
-		static_cast<std::bitset<k_artifact_type_count>&>(m_used_artifacts) = get_bitset<k_artifact_type_count>(stream);
+		m_used_artifacts = get_bitset<k_artifact_type_count>(stream);
 	else if (!m_used_artifacts.read(stream, function_2_handler(handle_used_artifacts)))
 		return false;
 	if (!m_default_heroes.read(stream))
@@ -4591,11 +4596,10 @@ bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool igno
 		return false;
 	for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction, 2))
 	{
-		if (blocked[direction])
-		{
-			blocked[clockwise(direction, 1)] = true;
-			blocked[counter_clockwise(direction, 1)] = true;
-		}
+		if (!blocked[direction])
+			continue;
+		blocked[clockwise(direction, 1)] = true;
+		blocked[counter_clockwise(direction, 1)] = true;
 	}
 	for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 	{
@@ -5174,10 +5178,16 @@ namespace
 	                            t_vector_set<t_visibility_point>& changes)
 	{
 		assert(team >= 0 && team < k_max_players);
-		if (type == k_increase_visibility_land && is_water_terrain(tile.get_terrain()))
-			return;
-		if (type == k_increase_visibility_water && !is_water_terrain(tile.get_terrain()))
-			return;
+		if (type == k_increase_visibility_land)
+		{
+			if (is_water_terrain(tile.get_terrain()))
+				return;
+		}
+		else if (type == k_increase_visibility_water)
+		{
+			if (!is_water_terrain(tile.get_terrain()))
+				return;
+		}
 
 		t_tile_visibility  old_visibility = tile.get_visibility(team);
 		t_visibility_point old_state(point, old_visibility, tile.get_anti_stealth(team));

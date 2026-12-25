@@ -1,0 +1,9 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adventure_event_remove::execute_event(t_adventure_map *, const t_saved_game_header &)	ed755d776a4e	codecs2	equal to 2002
+t_adventure_event_remove::read(std::streambuf &, int)	e1785a973ba8	codecs2	equal to 2002
+t_adventure_event_remove::t_adventure_event_remove()	87099d1e6107	codecs2	equal to 2002
+t_adventure_event_remove::t_adventure_event_remove(t_adventure_object *, t_level_map_point_2d)	c4505b553a53	codecs2	equal to 2002
+t_adventure_event_remove::t_adventure_event_remove(t_adventure_object *, t_level_map_point_2d, t_counted_ptr<t_memory_buffer_counted>)	734ff74db2b5	codecs2	equal to 2002
+t_adventure_event_remove::undo_event(t_adventure_map *, const t_saved_game_header &)	f3b730131823	codecs2	equal to 2002
+t_adventure_event_remove::write(std::streambuf &)	3e4af5280c9b	codecs2	equal to 2002

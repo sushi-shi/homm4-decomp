@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+read(std::streambuf &, t_font &)	17bb00660ac7	codecs2	equal to 2002
+t_font::get_character(unsigned char) const	1c72004bed66	codecs2	2002 has one call more behind the correction of the index (0x4b and 0x29 bytes); not found
+t_font::get_height() const	a1e7685c2495	codecs2	equal to 2002
+t_font::get_rect(const char *) const	9a9a72b5c8d4	codecs2	equal to 2002
+t_font_bitmap::get_leading_space() const	7cd0521c87e4	codecs2	equal to 2002
+t_font_bitmap::get_trailing_space() const	301472ce6eb0	codecs2	equal to 2002

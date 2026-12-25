@@ -1,6 +1,4 @@
 // The picture of an artifact, with the artifact's help.
-//
-// Evidence: the constructors (0x0054e5f0, 0x0054e8c0) have the members.
 #ifndef ARTIFACT_ICON_H
 #define ARTIFACT_ICON_H
 

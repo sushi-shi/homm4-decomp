@@ -31,7 +31,9 @@ namespace
 		t_map_renderer*                                m_map_renderer;
 	};
 
-	int const k_top_margin = 255; // The picture begins this far above the map, because high ground is drawn there.
+	DATA(0x00988218)
+	char const k_file_name[] = "entire_map.bmp";
+	int const  k_top_margin = 255; // The picture begins this far above the map, because high ground is drawn there.
 
 	VA(0x00711120, 0x11f)
 	std::auto_ptr<t_abstract_bitmap<unsigned short> >
@@ -111,9 +113,6 @@ namespace
 			}
 		}
 	}
-
-	DATA(0x00988218)
-	char const k_file_name[] = "entire_map.bmp";
 
 	void write_bitmap(t_abstract_bitmap<unsigned short> const& bitmap)
 	{

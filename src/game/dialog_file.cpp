@@ -232,10 +232,10 @@ public:
 		_getcwd(m_old_path, sizeof(m_old_path));
 		m_old_path[sizeof(m_old_path) - 1] = 0;
 
-		int result = _chdir(path);
+		bool result = _chdir(path) == 0;
 
 		if (succeeded != 0)
-			*succeeded = result == 0;
+			*succeeded = result;
 	}
 	~t_directory_changer()
 	{

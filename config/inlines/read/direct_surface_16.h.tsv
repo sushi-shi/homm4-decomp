@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_direct_surface_16::get_height() const	1a8a21bb3eca	codecs2	equal to 2002
+t_direct_surface_16::get_surface()	9e896b1f526e	codecs2	equal to 2002
+t_direct_surface_16::get_width() const	d6d285f6504a	codecs2	equal to 2002

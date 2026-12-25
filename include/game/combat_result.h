@@ -7,6 +7,7 @@
 
 enum t_combat_result
 {
+	k_combat_result_none = -1, // it has not ended yet
 	k_combat_result_attacker_defeated, // up to 3 the defender has won
 	k_combat_result_attacker_retreated,
 	k_combat_result_attacker_surrendered,

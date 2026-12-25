@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_icon_visitor::get_icon(const t_artifact &, int)	b7e4b184455d	names1	Complete's own, not in 2002; read, nothing written out
+-::t_icon_visitor::visit_spell(t_artifact_prop::t_single_spell &)	06a3588e14b8	names1	Complete's own, not in 2002; read, nothing written out
+get_artifact_spell_icon(const t_artifact &, int)	9aa60483a4a1	names1	Complete's own, not in 2002; read, nothing written out

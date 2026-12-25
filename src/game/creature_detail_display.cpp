@@ -119,7 +119,7 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 		army = 0;
 	if (army != 0 && (*army)[slot].get_number() == 0)
 		army = 0;
-	if (!m_name_text)
+	if (m_name_text == 0)
 		return;
 
 	int i;

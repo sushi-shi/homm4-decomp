@@ -1,7 +1,7 @@
 // The pictures of something that moves, for every action and direction.
 //
-// Evidence: the member functions stand in the order of the explicit instance at 0x005d6ab0. No unit but those of the two
-// instances has a copy of one, so their bodies were not to be seen here: they stand in actor_model_functions.h.
+// Evidence: the member functions stand in the order of the explicit instance at 0x005D6AB0. No unit but those of the two
+// instances has a copy of one, so their bodies were not to be seen here: they stand in actor_model_impl.h.
 #ifndef ACTOR_MODEL_H
 #define ACTOR_MODEL_H
 
@@ -32,6 +32,11 @@ class t_actor_model : public t_actor_model_base
 public:
 	typedef typename t_definition::t_action_id t_action_id;
 
+	enum
+	{
+		k_action_count = t_definition::k_action_count
+	};
+
 	t_actor_model(t_cached_ptr<t_definition> definition);
 
 	// A layer in place of that of a sequence, for example one with other colors. The point is that of the actor.
@@ -56,7 +61,7 @@ public:
 	t_screen_point                     get_offset(t_action_id action, t_direction direction) const;
 	t_screen_rect                      get_rect(t_action_id action, t_direction direction, int frame) const;
 	t_screen_rect                      get_rect(t_action_id action, t_direction direction) const;
-	t_abstract_cache<t_actor_sequence> get_sequence_cache(t_action_id action, t_direction direction) const;
+	t_abstract_cache<t_actor_sequence> get_sequence_cache(t_action_id action_id, t_direction direction) const;
 	t_screen_rect                      get_shadow_rect(t_action_id action, t_direction direction, int frame) const;
 	t_screen_rect                      get_shadow_rect(t_action_id action, t_direction direction) const;
 	bool                               has_action(t_action_id action, t_direction direction) const;
@@ -72,7 +77,7 @@ private:
 	t_screen_rect  adjust_outgoing(t_screen_rect const& rect) const;
 	t_screen_point adjust_outgoing(t_screen_point const& point) const;
 
-	mutable t_abstract_cache<t_actor_sequence> m_sequences[t_definition::k_action_count][k_direction_count];
+	mutable t_abstract_cache<t_actor_sequence> m_sequences[k_action_count][k_direction_count];
 	t_cached_ptr<t_definition>                 m_definition;
 };
 

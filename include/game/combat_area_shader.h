@@ -48,7 +48,7 @@ public:
 
 private:
 	t_owned_ptr<t_bitmap_layer> m_layer; // 0 if no cell has a color
-	t_screen_point              m_unknown_64;
+	t_screen_point              m_unknown_64; // Dead in retail (never used): only its place is known; 2002 does not have the class
 };
 
 #endif

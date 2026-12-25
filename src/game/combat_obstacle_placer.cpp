@@ -346,7 +346,8 @@ void t_combat_obstacle_placer::clear_start_positions()
 	{
 		t_map_rect_2d gate_rect;
 
-		gate_rect.top_left = t_map_point_2d(m_castle_row, m_battlefield.get_gate_position().column);
+		gate_rect.top_left.column = m_battlefield.get_gate_position().column;
+		gate_rect.top_left.row = m_castle_row;
 		gate_rect.bottom_right.row = gate_rect.top_left.row + 7;
 		gate_rect.bottom_right.column = gate_rect.top_left.column + 7;
 		clear_rect(gate_rect);
@@ -655,8 +656,6 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	place_obstacle(choice.data->name, point);
 }
 
-// Not exact: VC6 copies more functions into the last part than in the original. The 2002 build has four more calls here,
-// from the finder on; Complete's code shows nothing of them, not even the zeros that another point would store.
 VA(0x0060A680, 0x469)
 void t_combat_obstacle_placer::execute()
 {
@@ -702,7 +701,7 @@ void t_combat_obstacle_placer::execute()
 			break;
 		last_point = point;
 		finder.get_path(point, path);
-		if (path.size() == 0)
+		if (path.empty())
 			return;
 		for (unsigned int i = 0; i < path.size(); i++)
 		{

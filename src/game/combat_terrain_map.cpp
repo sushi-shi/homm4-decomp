@@ -105,8 +105,12 @@ t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& ba
 		point.column = get_row_start(point.row);
 		end = get_row_end(point.row);
 		flags = &get(point);
-		for (; point.column < end; point.column++)
-			*flags++ = get_terrain_flags(battlefield, point, footprint, 0);
+		while (point.column < end)
+		{
+			*flags = get_terrain_flags(battlefield, point, footprint, 0);
+			flags++;
+			point.column++;
+		}
 	}
 }
 
@@ -176,8 +180,12 @@ void t_combat_terrain_map::set_points(t_map_rect_2d const& rect, t_combat_creatu
 		if (end > rect.right())
 			end = rect.right();
 		flags = &get(point);
-		for (; point.column < end; point.column++)
-			*flags++ = get_terrain_flags(m_battlefield, point, footprint, creature);
+		while (point.column < end)
+		{
+			*flags = get_terrain_flags(m_battlefield, point, footprint, creature);
+			flags++;
+			point.column++;
+		}
 	}
 }
 
@@ -185,13 +193,12 @@ void t_combat_terrain_map::set_points(t_map_rect_2d const& rect, t_combat_creatu
 VA(0x006256e0, 0x63)
 void t_combat_terrain_map::refresh(t_combat_creature const* creature)
 {
-	int            size = creature->get_footprint_size();
-	t_map_point_2d position = creature->get_cell_position();
-	t_map_rect_2d  rect;
+	t_map_rect_2d rect;
+	int           size = creature->get_footprint_size();
 
-	rect.top_left = position;
-	rect.bottom_right.column = position.column + m_footprint_size;
-	rect.bottom_right.row = position.row + m_footprint_size;
+	rect.top_left = creature->get_cell_position();
+	rect.bottom_right.column = rect.top_left.column + m_footprint_size;
+	rect.bottom_right.row = rect.top_left.row + m_footprint_size;
 	refresh(rect, creature);
 }
 
@@ -213,6 +220,8 @@ static int const k_terrain_costs[] = {100, 100, 125, 150, 125, 150, 150, 100, 10
 VA(0x006257a0, 0x3a1)
 void t_terrain_bit_cost_array::compute(t_combat_creature const& creature)
 {
+	assert(size() == 0);
+
 	if (creature.is_active(k_spell_terrain_walk))
 		return;
 

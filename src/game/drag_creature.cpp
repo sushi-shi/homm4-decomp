@@ -19,14 +19,15 @@ t_drag_creature::t_drag_creature(t_creature_stack* stack, t_creature_array_windo
 	m_transfer_charge = transfer_charge;
 	m_rings = g_creature_rings.get(0);
 
-	t_screen_rect         rect = m_rings->find("portrait")->get_rect();
+	t_screen_point        offset = m_rings->find("portrait")->get_rect().top_left();
 	t_bitmap_layer const* border = m_rings->find("drag_border");
 	t_screen_rect         border_rect = border->get_rect();
+	t_window*             window;
 
 	set_hot_spot(t_screen_point(border_rect.right / 2, border_rect.bottom / 2));
 	m_portrait = m_stack->get_portrait(52, false);
-	new t_bitmap_layer_cache_window(m_portrait, t_screen_point(0, 0), this, true);
-	new t_bitmap_layer_window(border, -rect.top_left(), this, true);
+	window = new t_bitmap_layer_cache_window(m_portrait, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(border, -offset, this, true);
 }
 
 VA(0x00707000, 0x171)

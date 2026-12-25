@@ -5,19 +5,24 @@ get_inventory_bitmap(const t_hero *)	340e4ab64fbd	h4-spells	read whole; close_cl
 t_army_dialog_base::accept_artifact_drag(t_drag_artifact *, t_drag_artifact_source *)	574e2afecfca	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::artifact_accepted(t_drag_artifact_source *, t_window *)	b4f911769096	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::begin_artifact_drag(t_drag_artifact_source *)	4609cff3790f	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_base::biography_click(t_button *)	c64121b0e87a	mapevents	-2: ok_dialog has one parameter more in Complete; all else equal
 t_army_dialog_base::can_accept(t_drag_artifact *, t_drag_artifact_source *) const	9c2e1017bb06	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::cancel_divide_mode()	33cd82c46ea2	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::cast_spell(const t_spellbook_window_data &) const	5f83b24634ff	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_base::check_for_allied()	88ea66fa0f7f	mapevents	form of 2002, put in: the restricted case first, map and player_number as locals, if (m_army_window) without a comparison; all 29 calls at the same distances. +3: one local more there that nothing uses
 t_army_dialog_base::close_click(t_button *)	caa02cfce40d	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::close_creature_windows()	b3ea0b5d760d	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::close_dialog()	41ecce34e47e	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::create_artifact_icons()	188e89e3add2	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::create_button(const std::string &, t_bitmap_group *)	9db269fecfb4	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::create_buttons()	6433229aff22	h4-tidy1	equal to 2002, the point starts at (0, 0); exact with the compiler of the Chinese edition too
+t_army_dialog_base::create_creature_windows()	81e5883e86df	mapevents	-13 twice: the frame handed to the window is Complete's; all else equal
 t_army_dialog_base::create_hero_artifact_icons()	5c6e862083e1	h4-tidy1	equal to 2002; exact with the compiler of the Chinese edition too
 t_army_dialog_base::create_icons()	7ae8df6eccaa	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_base::create_skill_icons()	302b32854be3	mapevents	equal to 2002: -3 is the place of a local
 t_army_dialog_base::create_text_boxes()	dd7b21b6bfaf	h4-tidy1	equal to 2002; exact with the compiler of the Chinese edition too but for its fonts: 18 for name and class, the height less 3 for the experience
 t_army_dialog_base::create_toggle_button(const std::string &)	8df132e51e46	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_base::dismiss_creature(t_button *)	730997c14f05	mapevents	-2: yes_no_dialog has one parameter more in Complete; all else equal
 t_army_dialog_base::divide_clicked(t_button *)	8303a54a0f3a	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::formation_loose(t_button *)	36cca5648ee3	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::formation_square(t_button *)	4c1b5925ba30	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
@@ -26,6 +31,9 @@ t_army_dialog_base::get_transfer_costs(int &, int &) const	85a2b98701d2	h4-spell
 t_army_dialog_base::handle_selected_stack_removal()	1491c11f7ce3	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::hide_potions(t_button *)	f6b7be9d42d4	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::highlight_artifact_slots()	b47b175effb3	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_base::is_restricted(bool) const	0dfeedc9a408	mapevents	form of 2002, put in: map is a local; what is left is the test of can_act, Complete's
+t_army_dialog_base::key_down(t_key_event)	ad5de43968d4	mapevents	not explained: the space key. Behind the first m_creature_window.get() a short jump (-4), behind its get_army() 29 bytes more without a call, and one local more (+3); not a bool or a pointer by ?: (tried); the rest is equal
+t_army_dialog_base::menu_click(int)	1bfa6af7f7c8	mapevents	the question for the network game is Complete's; all else equal
 t_army_dialog_base::move_down_clicked(t_button *)	28cb8bf82977	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::move_up_clicked(t_button *)	ad32afd2501d	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::on_armies_changed()	2e7bb64777b0	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
@@ -37,7 +45,10 @@ t_army_dialog_base::select_leader()	d49c005077a3	h4-spells	read whole; close_cli
 t_army_dialog_base::set_artifact_icons(t_creature_stack &)	8816805b94e4	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::set_skill_icons(const t_hero *)	a6028758f935	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::set_skill_icons(t_creature_type)	6caef55c52ea	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_base::spellbook_click(t_button *)	07eb21ba5673	mapevents	-10 the frame handed to the window (2002's constructor lacks it), and the test of can_act with its message (7 calls) are Complete's; all else equal
+t_army_dialog_base::t_army_dialog_base(t_creature_array *, t_army *, t_adventure_frame *, int)	e81a4898d890	mapevents	the assert of creatures came back from 2002 (21 bytes, a call; words ours). The rest is the listener, Complete's: its constructor (0x19), its table (16 bytes), m_frame = frame in the body there (+15); -1 is a register
 t_army_dialog_base::update_artifacts()	01ec48db7291	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::update_statistics()	33991d4d0dc6	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_town::get_artifact_pile_position(t_adv_map_point &, t_counted_ptr<t_adv_artifact_pile> &)	a40ae0c0d072	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_town::on_towns_changed()	2e7bb64777b0	h4-spells	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_town::t_army_dialog_town(t_creature_array *, t_army *, t_adventure_frame *, t_creature_array *, t_town *, int)	f6b50893a9f1	mapevents	-13: the listener's table is Complete's; all else equal

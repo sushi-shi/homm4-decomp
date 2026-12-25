@@ -6227,7 +6227,7 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 			return false;
 		}
 		if (text != 0)
-			*text = replace_keywords(k_text_wish_to_retreat, "%town_name", m_escape_data->town_names[defender]);
+			*text = replace_keywords(k_text_wish_to_retreat, "%town_name", m_escape_data->town_names[defender + k_town_for_retreat]);
 		return true;
 	}
 	if (text == 0)
@@ -6302,7 +6302,7 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 			std::string cost_text = format_string("%i", cost);
 
 			*text = replace_keywords(k_text_wish_to_surrender, "%surrender_cost", cost_text, "%town_name",
-			                         m_escape_data->town_names[defender + 2]);
+			                         m_escape_data->town_names[defender + k_town_for_surrender]);
 		}
 		return true;
 	}

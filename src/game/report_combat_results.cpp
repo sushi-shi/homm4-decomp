@@ -435,27 +435,27 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 	{
 	case k_combat_result_attacker_retreated:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(0));
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_retreat + k_combat_side_attacker));
 		break;
 	case k_combat_result_attacker_surrendered:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(2));
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_surrender + k_combat_side_attacker));
 		break;
 	case k_combat_result_attacker_used_town_gate:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(4));
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_gate + k_combat_side_attacker));
 		break;
 	case k_combat_result_defender_retreated:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(1));
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_retreat + k_combat_side_defender));
 		break;
 	case k_combat_result_defender_surrendered:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(3));
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_surrender + k_combat_side_defender));
 		break;
 	case k_combat_result_defender_used_town_gate:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(5));
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(k_town_for_gate + k_combat_side_defender));
 		break;
 	}
 	for (t_combat_side side = k_combat_side_attacker; side < k_combat_side_count; enum_incr(side))
@@ -575,33 +575,33 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	switch (result)
 	{
 	case k_combat_result_attacker_retreated:
-		point = escape_data.get_position(0);
-		town_id = escape_data.get_town_id(0);
+		point = escape_data.get_position(k_town_for_retreat + k_combat_side_attacker);
+		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_attacker);
 		retreat_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_defender_retreated:
-		point = escape_data.get_position(1);
-		town_id = escape_data.get_town_id(1);
+		point = escape_data.get_position(k_town_for_retreat + k_combat_side_defender);
+		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_defender);
 		retreat_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_attacker_surrendered:
-		point = escape_data.get_position(2);
-		town_id = escape_data.get_town_id(2);
+		point = escape_data.get_position(k_town_for_surrender + k_combat_side_attacker);
+		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_attacker);
 		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_defender_surrendered:
-		point = escape_data.get_position(3);
-		town_id = escape_data.get_town_id(3);
+		point = escape_data.get_position(k_town_for_surrender + k_combat_side_defender);
+		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_defender);
 		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_attacker_used_town_gate:
-		point = escape_data.get_position(4);
-		town_id = escape_data.get_town_id(4);
+		point = escape_data.get_position(k_town_for_gate + k_combat_side_attacker);
+		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_attacker);
 		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_defender_used_town_gate:
-		point = escape_data.get_position(5);
-		town_id = escape_data.get_town_id(5);
+		point = escape_data.get_position(k_town_for_gate + k_combat_side_defender);
+		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_defender);
 		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_attacker_defeated:

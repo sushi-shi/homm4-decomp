@@ -189,7 +189,7 @@ name	hash	note
 -::t_spell_ward::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	003694e52b10	every distance of 2002: the value per hit is called first
 -::t_spell_ward::t_spell_ward(t_battlefield &, t_spell, t_town_type)	752f548c42e6	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_weakness::ai_weight(const t_combat_creature &) const	e63662a2db27	every distance of 2002: early returns, decrease is named, the chance is called last
--::t_spell_weakness::get_cancel_weight(const t_combat_creature &) const	55bdcf211b04	every distance of 2002: * 0.5 * 0.25, not * 0.125 (h4-tidy2 found this cause)
+-::t_spell_weakness::get_cancel_weight(const t_combat_creature &) const	55bdcf211b04	every distance of 2002: * 0.5 * 0.25, not * 0.125
 -::t_spell_weakness::t_spell_weakness(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_strength_spell::ai_weight(const t_combat_creature &) const	1a85842800a9	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_strength_spell::get_cancel_weight(const t_combat_creature &) const	ad304c0ab524	every distance of 2002: value = -value * factor, one return

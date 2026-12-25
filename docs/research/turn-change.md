@@ -4,13 +4,14 @@ The screen belongs to one player after the other. This page lists what the adven
 and where that goes wrong. All of it is read in the source of Complete 3.0, and nothing here has been played. The errors carry
 `Retail bug:` in the source.
 
-## Three questions that look alike
+## Questions that look alike
 
 | Question | Whom it means | In a hot seat game |
 |---|---|---|
 | `get_current_player()` | whose turn it is, also a computer player or one at another computer | the same |
 | `get_local_player()` | who sits at this screen; while a computer player moves, the last human | one human at a time |
 | `player.is_local()` | whether the player is at this computer | true for **every** human |
+| `get_local_player_number(map)`, a function of the adventure window | the first player of this computer in the list, even a computer player | used in the network only |
 
 What one sees belongs to the local player, what one may do to the current one. `can_act()` is no help between them: it says no only
 while the turn of another computer is shown, or a replay. Several errors below come from `is_local()` or `get_current_player()` in

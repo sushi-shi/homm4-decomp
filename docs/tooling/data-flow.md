@@ -21,7 +21,7 @@ and it is the only writer of its output.
                                      |                |                        |
                                    claims ------> gen/claims/UNIT.tsv          |
                                                       |                        |
- symbols/*.tsv  names.tsv                             |                        |
+ symbols/*.tsv  names.tsv  smartheap.tsv              |                        |
  folds.tsv  runtime-map.tsv ------ model <------------+                        |
                                      |                                         |
                                      +---------> gen/symbol_names.tsv          |

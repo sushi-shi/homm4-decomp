@@ -3,17 +3,1278 @@
 file	functions	changed	left
 
 # 1: abbreviate_number to adventure_events_visiblity
+src/game/abbreviate_number.cpp	3	0	
+include/game/abbreviate_number.h	0	0	
+src/game/abstract_adv_object.cpp	10	0	
+include/game/abstract_adv_object.h	0	0	
+src/game/abstract_adventure_map.cpp	83	5	stamp_object_image: other_object_pos stands in front of the loop, against the debug build
+include/game/abstract_adventure_map.h	5	0	
+src/game/abstract_bitmap.cpp	6	0	
+include/game/abstract_bitmap.h	20	0	
+src/game/abstract_adv_actor.cpp	48	1	
+include/game/abstract_adv_object_visitor.h	1	0	
+include/game/abstract_adventure_tile.h	3	0	
+include/game/abstract_combat_ai_action.h	5	0	
+src/game/abstract_combat_ai_spell_action.cpp	4	0	
+include/game/abstract_combat_ai_spell_action.h	6	0	
+src/game/abstract_combat_object.cpp	37	0	
+include/game/abstract_combat_object.h	18	0	
+include/game/abstract_creature.h	3	0	
+src/game/abstract_file.cpp	0	0	
+include/game/abstract_file.h	3	0	
+src/game/abstract_grail_data_source.cpp	1	0	
+include/game/abstract_grail_data_source.h	1	0	
+src/game/abstract_resource_cache.cpp	6	0	
+include/game/abstract_resource_cache.h	16	0	
+include/game/abstract_resource_file.h	1	0	
+src/game/abstract_script_action.cpp	25	0	
+include/game/abstract_script_action.h	6	0	
+src/game/abstract_script_expression.cpp	14	0	
+include/game/abstract_script_expression.h	16	0	
+src/game/abstract_stationary_adv_object.cpp	44	1	
+include/game/abstract_stationary_adv_object.h	0	0	
+include/game/abstract_target.h	2	0	
+src/game/abstract_tile.cpp	14	0	
+include/game/abstract_tile.h	39	0	
+src/game/abstract_town.cpp	44	0	
+include/game/abstract_town.h	7	0	
+src/game/academy.cpp	5	0	
+include/game/academy.h	0	0	
+src/game/actor.cpp	25	0	
+include/game/actor.h	5	0	
+include/game/actor_model.h	0	0	
+include/game/actor_model_definition.h	23	0	
+include/game/actor_model_impl.h	24	0	
+src/game/actor_sequence.cpp	12	0	
+include/game/actor_sequence.h	3	0	
+src/game/actor_sequence_cache.cpp	17	0	
+include/game/actor_sequence_cache.h	0	0	
+src/game/adjusted_animation_cache.cpp	5	0	
+include/game/adjusted_animation_cache.h	2	0	
+src/game/adjusted_bitmap_cache.cpp	5	0	
+include/game/adjusted_bitmap_cache.h	2	0	
+src/game/adv_actor_action.cpp	4	0	
+include/game/adv_actor_action.h	0	0	
+src/game/adv_actor_model_definition.cpp	2	0	
+include/game/adv_actor_model_definition.h	3	0	
+src/game/adv_altar.cpp	12	0	
+include/game/adv_altar.h	0	0	
+src/game/adv_arena.cpp	4	0	
+include/game/adv_arena.h	0	0	
+src/game/adv_artifact.cpp	22	0	
+include/game/adv_artifact.h	0	0	
+src/game/adv_artifact_pile.cpp	15	0	
+include/game/adv_artifact_pile.h	0	0	
+src/game/adv_border_gate.cpp	6	0	
+include/game/adv_border_gate.h	0	0	
+src/game/adv_border_guard.cpp	6	0	
+include/game/adv_border_guard.h	0	0	
+src/game/adv_chain_link.cpp	1	0	
+include/game/adv_chain_link.h	0	0	
+src/game/adv_coliseum.cpp	5	0	
+include/game/adv_coliseum.h	0	0	
+src/game/adv_dwelling.cpp	36	1	
+include/game/adv_dwelling.h	5	0	
+src/game/adv_ferry.cpp	5	0	
+include/game/adv_ferry.h	0	0	
+src/game/adv_fountain.cpp	5	0	
+include/game/adv_fountain.h	0	0	
+src/game/adv_keymaster_tent.cpp	5	0	
+include/game/adv_keymaster_tent.h	1	0	
+src/game/adv_mages_chest.cpp	12	0	
+include/game/adv_mages_chest.h	3	0	
+src/game/adv_magi_eye.cpp	1	0	
+include/game/adv_magi_eye.h	1	0	
+src/game/adv_magic_gem.cpp	6	0	
+include/game/adv_magic_gem.h	0	0	
+src/game/adv_mana_vortex.cpp	6	0	
+include/game/adv_mana_vortex.h	0	0	
+include/game/adv_map_point.h	22	0	
+src/game/adv_medicine_wagon.cpp	6	0	
+include/game/adv_medicine_wagon.h	0	0	
+src/game/adv_mercenary_camp.cpp	4	0	
+include/game/adv_mercenary_camp.h	0	0	
+src/game/adv_move_booster.cpp	9	3	
+include/game/adv_move_booster.h	0	0	
+src/game/adv_obelisk.cpp	9	0	
+include/game/adv_obelisk.h	0	0	
+src/game/adv_object_deletion_marker.cpp	2	0	
+include/game/adv_object_deletion_marker.h	1	0	
+src/game/adv_object_flag.cpp	16	0	
+include/game/adv_object_flag.h	0	0	
+src/game/adv_object_icon_type.cpp	3	0	
+include/game/adv_object_icon_type.h	0	0	
+include/game/adv_object_image.h	2	0	
+include/game/adv_object_image_visitor.h	5	0	
+src/game/adv_object_list_image.cpp	7	0	
+include/game/adv_object_list_image.h	0	0	
+src/game/adv_object_map_info.cpp	17	0	
+include/game/adv_object_map_info.h	1	0	
+src/game/adv_actor_model.cpp	15	0	
+include/game/adv_actor_model.h	2	0	
+src/game/adv_actor_model_cache.cpp	15	0	
+include/game/adv_actor_model_cache.h	0	0	
 
 # 2: adventure_frame to attackable_obstacle
+include/game/adventure_frame_listener.h	1	0	-
+src/game/adventure_frame_listener.cpp	8	0	the Mac version has the four empty functions in front of stop_listening
+include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads
+src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses
+include/game/ai_town_data_cache.h	6	0	-
+src/game/ai_town_data_cache.cpp	2	0	-
+include/game/attackable_obstacle.h	1	0	-
+src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
+include/game/adventure_map_view_cell.h	12	0	-
+include/game/adventure_map_window.h	9	0	-
+src/game/adventure_map_window.cpp	36	0	-
+src/game/adventure_map_window_base.cpp	10	0	-
+include/game/adventure_object.h	9	0	-
+src/game/adventure_object.cpp	66	0	-
+include/game/adventure_object_global_id.h	0	0	-
+src/game/adventure_object_global_id.cpp	8	0	-
+include/game/adventure_object_memory_cache.h	0	0	-
+src/game/adventure_object_memory_cache.cpp	24	0	the destructor of the manager: the debug build has one call more there, and nothing says which
+include/game/adventure_path.h	3	0	-
+include/game/adventure_path_finder.h	2	0	-
+src/game/adventure_path_finder.cpp	33	0	a few bytes of the debug build in find_enemy, check_water, push, search_to and find_nearby_space
+src/game/adventure_spell.cpp	22	0	the second assert of set_spell_targeter is a guess; 4 bytes in is_targetable of the mire and 3 in cast_town_gate
+include/game/adventure_spell_effect.h	1	0	-
+src/game/adventure_spell_effect.cpp	43	0	40 bytes of the debug build in t_adventure_animation_spell_effect::on_idle
+include/game/adventure_spell_targeter.h	0	0	-
+include/game/adventure_tile.h	31	0	-
+include/game/adventure_treasure_map.h	0	0	-
+src/game/adventure_treasure_map.cpp	8	0	-
+include/game/ai_army_builder.h	0	0	-
+include/game/ai_army_data_cache.h	16	0	three members that nothing in Complete reads
+include/game/ai_importance.h	0	0	-
+include/game/alignment_relationship.h	0	0	-
+src/game/alignment_relationship.cpp	1	0	-
+include/game/angle.h	1	0	-
+src/game/angle.cpp	6	0	-
+include/game/animated_window.h	5	0	-
+src/game/animated_window.cpp	3	0	-
+include/game/animation.h	13	0	-
+src/game/animation.cpp	4	0	-
+include/game/animation_cache.h	3	0	-
+include/game/area_effect_point.h	8	0	-
+include/game/army_array.h	0	0	-
+include/game/army_dialog.h	0	0	-
+src/game/army_dialog.cpp	18	1	validate_graveyard_drag_drop differs from the debug build; an assert of ours could not hold
+include/game/army_dialog_garrison.h	0	0	-
+src/game/army_dialog_garrison.cpp	3	0	-
+include/game/army_info_window.h	0	0	-
+src/game/army_info_window.cpp	13	0	-
+src/game/army_list.cpp	1	0	-
+include/game/army_mover.h	0	0	a member that nothing sets and nothing names
+src/game/army_mover.cpp	38	1	which bool the second assert of finish_path tests; enter_new_square had the sound of the steps written out in 2002
+include/game/artifact.h	15	0	-
+src/game/artifact.cpp	7	0	-
+include/game/artifact_ai_importance_map.h	0	0	-
+src/game/artifact_ai_importance_map.cpp	2	0	-
+include/game/artifact_cost.h	0	0	-
+src/game/artifact_cost.cpp	4	0	-
+include/game/artifact_effect.h	5	0	-
+include/game/artifact_effect_type.h	0	0	19 numbers that no artifact has and nothing names
+src/game/artifact_effect.cpp	61	0	-
+include/game/artifact_effect_visitor.h	3	0	-
+src/game/artifact_effect_visitor.cpp	16	0	-
+include/game/artifact_icon.h	0	0	-
+src/game/artifact_icon.cpp	4	0	-
+include/game/artifact_keyword.h	0	0	-
+src/game/artifact_keyword.cpp	8	0	-
+include/game/artifact_prop_ability.h	3	0	-
+src/game/artifact_prop_ability.cpp	5	0	-
+include/game/artifact_properties.h	0	0	-
+src/game/artifact_properties.cpp	15	0	what the assert behind the table tests is a guess
+include/game/artifact_set.h	2	0	-
+src/game/artifact_set.cpp	4	0	-
+include/game/artifact_spell_icon.h	0	0	-
+src/game/artifact_spell_icon.cpp	3	0	-
+include/game/artifact_spell_immunity.h	0	0	-
+include/game/artifact_type.h	0	0	-
+include/game/attack.h	0	0	-
+src/game/attack.cpp	19	0	resolve names the ids of the creatures in front of three rolls and not of the fourth
+include/game/attack_angle.h	0	0	-
+include/game/attackable_object.h	6	0	-
+src/game/attackable_object.cpp	15	0	-
 
 # 3: automatic_spells to combat_context_army
+include/game/automatic_spells.h	0	0	-
+src/game/automatic_spells.cpp	2	0	-
+include/game/banners.h	0	0	-
+include/game/basic_dialog.h	1	0	comments
+src/game/basic_dialog.cpp	50	2	two definitions moved, comments; add_spell: 3 bytes longer in our debug build
+include/game/battlefield_cell.h	16	0	comments
+src/game/battlefield_cell.cpp	18	0	comments
+include/game/battlefield_metrics.h	0	0	-
+src/game/battlefield_metrics.cpp	3	0	comments
+include/game/battlefield_size.h	2	0	-
+include/game/combat_area_shader.h	0	0	comments
+src/game/combat_area_shader.cpp	27	0	comments; set_area begins with the body of clear()
+include/game/combat_area_shader_map.h	5	0	-
+src/game/combat_area_shader_map.cpp	2	0	-
+include/game/battlefield_passablity_map.h	0	0	-
+src/game/battlefield_passablity_map.cpp	5	0	-
+include/game/battlefield_preset_map.h	0	0	-
+src/game/battlefield_preset_map.cpp	5	0	-
+include/game/battlefield_preset_map_cache.h	1	0	-
+src/game/battlefield_preset_map_cache.cpp	4	0	-
+include/game/battlefield_preset_map_in_game.h	0	0	-
+src/game/battlefield_preset_map_in_game.cpp	5	0	-
+include/game/battlefield_terrain_map.h	1	0	-
+src/game/battlefield_terrain_map.cpp	37	0	comments
+include/game/battlefield_window.h	3	0	comments
+src/game/battlefield_window.cpp	28	0	comments
+include/game/beastmaster_hut.h	0	0	-
+src/game/beastmaster_hut.cpp	14	0	comments
+include/game/bink_window.h	2	0	-
+src/game/bink_window.cpp	10	0	-
+include/game/bink_wrapper.h	4	0	-
+src/game/bink_wrapper.cpp	18	0	comments; the body of t_bink_wrapper::write is a placeholder (docs/cleanup/levers.md)
+include/game/bitmap_cursor.h	0	0	-
+src/game/bitmap_cursor.cpp	2	0	-
+include/game/bitmap_group.h	5	0	-
+src/game/bitmap_group.cpp	16	0	comments
+include/game/bitmap_group_cache.h	2	0	-
+src/game/bitmap_group_cache.cpp	5	0	-
+include/game/bitmap_group_window.h	1	0	-
+src/game/bitmap_group_window.cpp	9	0	comments
+include/game/bitmap_layer.h	18	0	comments
+src/game/bitmap_layer.cpp	55	0	comments; draw with blocks: two locals of the debug build are not known
+include/game/bitmap_layer_cache.h	3	0	comments
+src/game/bitmap_layer_cache.cpp	4	0	-
+include/game/bitmap_layer_cache_window.h	0	0	-
+src/game/bitmap_layer_cache_window.cpp	3	0	comments
+include/game/bitmap_layer_window.h	1	0	-
+src/game/bitmap_layer_window.cpp	6	0	-
+include/game/bitmap_pool.h	1	0	comments
+src/game/bitmap_pool.cpp	9	0	-
+include/game/bitmap_raw.h	0	0	-
+src/game/bitmap_raw.cpp	9	0	-
+include/game/bitmap_raw_cache.h	1	0	-
+src/game/bitmap_raw_cache.cpp	4	0	-
+include/game/bitmap_raw_window.h	0	0	comments
+src/game/bitmap_raw_window.cpp	6	0	comments
+include/game/blacksmith_window.h	0	0	-
+src/game/blacksmith_window.cpp	20	0	comments; one needless extern gone
+include/game/blend_window.h	0	0	-
+src/game/blend_window.cpp	2	0	-
+include/game/blended_bitmap_window.h	1	0	-
+src/game/blended_bitmap_window.cpp	4	0	-
+include/game/bool_array.h	3	0	comments
+src/game/bool_array.cpp	2	0	comments
+include/game/buffer_window.h	0	0	-
+src/game/buffer_window.cpp	10	0	-
+include/game/building_traits.h	0	0	-
+src/game/building_traits.cpp	9	0	comments
+include/game/button.h	15	0	comments
+src/game/button.cpp	22	0	comments
+include/game/button_bitmaps.h	10	0	-
+src/game/button_bitmaps.cpp	1	0	-
+include/game/button_cache.h	1	0	-
+include/game/button_group.h	1	0	-
+src/game/button_group.cpp	7	0	comments
+include/game/buy_building_detail.h	0	0	-
+src/game/buy_building_detail.cpp	5	0	-
+include/game/buy_building_window.h	0	0	-
+src/game/buy_building_window.cpp	8	0	comments, and the indentation of two switches
+include/game/cache_base.h	2	0	-
+src/game/cache_base.cpp	9	0	-
+include/game/cached_grail_data_source.h	1	0	-
+src/game/cached_grail_data_source.cpp	1	0	-
+include/game/cached_ptr.h	25	0	-
+include/game/campaign_file.h	1	0	-
+src/game/campaign_file.cpp	8	0	comments
+include/game/campaign_file_header.h	2	0	-
+src/game/campaign_file_header.cpp	49	0	five headings "Dead in retail" and one "never used" ended with a colon
+include/game/campaign_file_ref.h	3	0	-
+src/game/campaign_file_ref.cpp	14	0	-
+include/game/campaign_position_choice.h	8	0	-
+src/game/campaign_position_choice.cpp	4	0	-
+src/game/campaign_position_choice_dialog.cpp	2	0	layout: the namespace indented; the right click shows the name, not the story of the hero: said there
+include/game/campfire.h	0	0	-
+src/game/campfire.cpp	5	0	-
+include/game/can_cast.h	0	0	-
+src/game/can_cast.cpp	35	0	new Retail bug: Immortality replaces a stronger Guardian Angel (check_existing)
+include/game/caravan.h	6	0	-
+src/game/caravan.cpp	9	0	-
+include/game/caravan_memory_cache.h	0	0	-
+src/game/caravan_memory_cache.cpp	16	0	-
+include/game/caravan_set.h	1	0	-
+src/game/caravan_set.cpp	8	0	-
+include/game/carryover_data.h	5	0	the hero lists are heaps: said at the members
+src/game/carryover_data.cpp	37	1	new Retail bug: append and distribute_human_heroes break the heaps; k_town_none and k_hero_class_none for -1
+include/game/carryover_hero.h	0	0	-
+src/game/carryover_hero.cpp	5	0	-
+include/game/castle_gate.h	1	0	-
+src/game/castle_gate.cpp	22	0	layout: the namespace indented
+include/game/castle_window.h	0	0	-
+src/game/castle_window.cpp	10	0	k_icon_stats_27 is never read; the movement is in cells: both said now
+include/game/center_map_window.h	0	0	-
+include/game/chain_lightning.h	0	0	-
+src/game/chain_lightning.cpp	11	0	layout: the namespace indented
+include/game/chat_window.h	3	0	-
+src/game/chat_window.cpp	26	0	the picture has a button to close the window that the game does not make: said there
+include/game/cheat_commands.h	0	0	-
+src/game/cheats.cpp	4	0	-
+include/game/check_artifact_influence.h	0	0	-
+src/game/check_artifact_influence.cpp	18	0	-
+include/game/circle_calculator.h	4	0	-
+src/game/circle_calculator.cpp	0	0	-
+include/game/clickable_text.h	0	0	-
+include/game/clip_list.h	7	0	-
+src/game/clip_list.cpp	28	0	-
+include/game/cloud_animation.h	0	0	-
+src/game/cloud_animation.cpp	8	0	layout: the namespace and a switch
+include/game/color_count.h	0	0	-
+src/game/color_count.cpp	1	0	-
+include/game/color_cube.h	1	0	-
+src/game/color_cube.cpp	6	0	read only, somebody else held it; layout: the namespace is not indented
+include/game/color_sum.h	3	0	-
+src/game/color_sum.cpp	5	0	-
+include/game/combat_action_message.h	0	0	-
+src/game/combat_action_message.cpp	10	0	-
+include/game/combat_action_message_displayer.h	1	0	-
+src/game/combat_action_message_displayer.cpp	4	0	-
+include/game/combat_actor.h	10	0	-
+src/game/combat_actor.cpp	46	0	get_spell_origin has "<< 3" where get_half_footprint_size stands ready; 2002 has it so
+include/game/combat_actor_action.h	0	0	-
+src/game/combat_actor_action.cpp	2	0	-
+include/game/combat_actor_model.h	6	0	-
+src/game/combat_actor_model.cpp	5	0	-
+include/game/combat_actor_model_cache.h	0	0	-
+src/game/combat_actor_model_cache.cpp	25	0	-
+include/game/combat_actor_model_definition.h	7	0	-
+src/game/combat_actor_model_definition.cpp	3	0	-
+include/game/combat_ai.h	2	0	-
+src/game/combat_ai.cpp	23	0	read only, somebody else held it; layout: the namespace is not indented
+include/game/combat_ai_defend_action.h	1	0	-
+src/game/combat_ai_defend_action.cpp	2	0	-
+include/game/combat_ai_melee_action.h	3	0	-
+src/game/combat_ai_melee_action.cpp	26	0	new Retail bug: the angle to a target that cannot be reached is always 0 (constructor)
+include/game/combat_ai_move_action.h	1	0	-
+src/game/combat_ai_move_action.cpp	8	0	-
+include/game/combat_ai_ranged_area_action.h	1	0	-
+src/game/combat_ai_ranged_area_action.cpp	2	0	-
+include/game/combat_ai_ranged_single_action.h	1	0	-
+src/game/combat_ai_ranged_single_action.cpp	4	0	-
+include/game/combat_ai_spell_single_action.h	1	0	-
+src/game/combat_ai_spell_single_action.cpp	2	0	-
+include/game/combat_ai_wait_action.h	1	0	-
+src/game/combat_ai_wait_action.cpp	2	0	-
+include/game/combat_castle.h	2	0	-
+src/game/combat_castle.cpp	2	0	-
+include/game/combat_context.h	9	0	-
+include/game/combat_context_adv_object.h	0	0	-
+include/game/combat_context_army.h	0	0	-
+src/game/combat_context_army.cpp	6	0	-
 
 # 4: combat_context_coliseum to default_artifacts
+include/game/combat_context_coliseum.h	0	0	the names of the members are ours
+src/game/combat_context_coliseum.cpp	11	2	-
+include/game/combat_creature_icon.h	0	0	-
+src/game/combat_creature_icon.cpp	4	0	-
+include/game/combat_creature_list.h	0	0	-
+include/game/combat_creature_set.h	0	0	-
+include/game/combat_cursor_mode.h	0	0	the names of the values are ours
+include/game/combat_escape_data.h	3	1	public members, and getters that only report_combat_results uses
+src/game/combat_escape_data.cpp	4	1	-
+include/game/combat_flinch.h	1	0	-
+src/game/combat_flinch.cpp	2	0	-
+include/game/combat_grid_colors.h	0	0	the names are ours, the odd and the even squares those of the table
+src/game/combat_grid_colors.cpp	2	1	-
+include/game/combat_header_table.h	1	0	-
+src/game/combat_header_table.cpp	11	0	get_date_string: how the hour is taken apart is a guess
+include/game/combat_label.h	1	0	-
+src/game/combat_label.cpp	29	2	-
+include/game/combat_model_window.h	0	0	-
+src/game/combat_model_window.cpp	18	1	layout_cache has no prefix, but its address is known by this name
+include/game/combat_non_blocking_message_displayer.h	0	0	-
+src/game/combat_non_blocking_message_displayer.cpp	4	0	-
+include/game/combat_object_fader.h	1	0	-
+src/game/combat_object_fader.cpp	2	0	-
+include/game/combat_object_list.h	1	0	-
+include/game/combat_object_model.h	19	0	-
+src/game/combat_object_model.cpp	5	0	-
+include/game/combat_object_model_cache.h	1	0	-
+src/game/combat_object_model_cache.cpp	6	0	-
+include/game/combat_object_registration.h	2	0	-
+src/game/combat_object_registration.cpp	4	0	-
+include/game/combat_object_type.h	0	0	the names of the values are ours
+include/game/combat_obstacle_placer.h	0	0	unknown_1, which nothing reads
+src/game/combat_obstacle_placer.cpp	20	9	the locals of clear_start_positions are called after what they hold first
+include/game/combat_obstruction_finder.h	0	0	-
+src/game/combat_obstruction_finder.cpp	10	1	-
+include/game/combat_path_finder.h	1	0	two functions of the debug build that Complete does not have
+src/game/combat_path_finder.cpp	6	1	-
+include/game/combat_path_finder_base.h	11	0	the names of the bits are ours
+src/game/combat_path_finder_base.cpp	11	2	an assert in mark_obstacle that nobody can read
+include/game/combat_random_number_generator.h	4	3	the names of the purposes are ours, from the calls
+src/game/combat_random_number_generator.cpp	5	3	-
+include/game/combat_reader.h	7	0	-
+src/game/combat_reader.cpp	11	0	-
+include/game/combat_result.h	4	0	the names of the values are ours
+include/game/combat_results_listener.h	2	0	-
+src/game/combat_results_listener.cpp	7	1	apply_results has a local that only the bytes ask for
+include/game/combat_saveable_object.h	0	0	-
+include/game/combat_side.h	1	0	-
+include/game/combat_sounds.h	0	0	-
+src/game/combat_sounds.cpp	5	0	-
+include/game/combat_spell.h	6	0	-
+src/game/combat_spell.cpp	21	0	-
+include/game/combat_spell_cell_target.h	0	0	-
+src/game/combat_spell_cell_target.cpp	8	0	-
+include/game/combat_spell_registration.h	3	0	-
+src/game/combat_spell_registration.cpp	4	0	-
+include/game/combat_start_position.h	0	0	-
+src/game/combat_start_position.cpp	0	0	-
+include/game/combat_target.h	6	0	-
+src/game/combat_target.cpp	6	0	-
+include/game/combat_termination_listener.h	1	0	-
+include/game/combat_terrain_map.h	3	0	k_terrain_bit_unused, which no cell has
+src/game/combat_terrain_map.cpp	8	0	-
+include/game/combat_user_action.h	2	0	-
+src/game/combat_user_action.cpp	31	1	-
+include/game/compound_object.h	2	0	-
+src/game/compound_object.cpp	13	0	-
+include/game/compound_object_model.h	6	0	-
+src/game/compound_object_model.cpp	5	0	-
+include/game/compressed_buffer.h	3	0	-
+include/game/compressed_filter.h	6	0	two members whose use is not known
+src/game/compressed_filter.cpp	19	0	-
+include/game/compression.h	0	0	-
+include/game/configuration.h	0	0	-
+src/game/configuration.cpp	18	0	-
+include/game/conservatory_spell_counts.h	0	0	-
+include/game/constructor_failure.h	4	0	the two texts are ours
+include/game/continuous_event.h	1	0	-
+src/game/continuous_event.cpp	2	0	-
+include/game/convert_16_bit.h	10	0	one to three functions of the original that nobody calls are lost
+src/game/convert_16_bit.cpp	5	0	-
+include/game/copy_on_write_ptr.h	16	0	-
+include/game/counted_animation.h	0	0	-
+src/game/counted_animation.cpp	3	0	-
+include/game/counted_idle_processor.h	1	0	-
+include/game/counted_object.h	6	0	-
+include/game/counted_ptr.h	33	0	-
+include/game/create_creature_button.h	0	0	-
+src/game/create_creature_button.cpp	1	0	-
+include/game/creature_ability.h	0	0	-
+include/game/creature_ability_properties.h	0	0	-
+src/game/creature_ability_properties.cpp	7	0	-
+include/game/creature_array_window.h	15	0	the names of the layouts and of the kinds of change are ours
+src/game/creature_array_window.cpp	47	0	-
+include/game/creature_array_wrapper.h	0	0	-
+src/game/creature_array_wrapper.cpp	9	0	-
+include/game/creature_bank_type.h	0	0	-
+src/game/creature_bank_type.cpp	2	0	-
+include/game/creature_detail_display.h	1	0	-
+src/game/creature_detail_display.cpp	8	0	-
+include/game/creature_icon_window.h	0	0	-
+src/game/creature_icon_window.cpp	3	0	-
+include/game/creature_purchaser.h	0	0	-
+include/game/creature_rings.h	0	0	-
+include/game/creature_type.h	0	0	-
+src/game/creature_type.cpp	2	0	-
+include/game/cross_campaign_carryover.h	2	0	-
+src/game/cross_campaign_carryover.cpp	6	0	load_carryover_file is ours, only a file stream is known
+include/game/damage_type.h	0	0	two kinds of damage that no artifact has
+include/game/danger_map.h	0	0	-
+include/game/data_lock.h	2	0	-
+src/game/data_lock.cpp	4	0	-
+include/game/day_scroll_window.h	0	0	-
+src/game/day_scroll_window.cpp	5	0	-
+include/game/debug_message.h	0	0	-
+src/game/debug_message.cpp	4	0	the texts of the two functions are ours
 
 # 5: default_heroes to help_balloon
+include/game/default_heroes.h	4	0	-
+src/game/default_heroes.cpp	17	0	-
+include/game/default_obelisk_rewards.h	0	0	-
+src/game/default_obelisk_rewards.cpp	0	0	-
+include/game/delay_effect.h	0	0	-
+src/game/delay_effect.cpp	2	0	-
+include/game/device_context.h	10	0	-
+include/game/dialog_adv_spell_target.h	5	0	-
+src/game/dialog_adv_spell_target.cpp	6	1	-
+include/game/dialog_altar.h	0	0	-
+src/game/dialog_altar.cpp	6	0	-
+include/game/dialog_beastmaster.h	1	0	-
+src/game/dialog_beastmaster.cpp	5	0	the hut gives no new class: an error of the original, noted at learn_clicked
+include/game/dialog_blacksmith.h	0	0	-
+src/game/dialog_blacksmith.cpp	18	0	-
+include/game/dialog_booty.h	0	0	-
+src/game/dialog_booty.cpp	18	0	-
+include/game/dialog_box.h	0	0	-
+src/game/dialog_box.cpp	6	0	-
+include/game/dialog_box_bitmaps.h	9	0	-
+src/game/dialog_box_bitmaps.cpp	1	0	-
+include/game/dialog_box_cache.h	1	0	-
+include/game/dialog_campaign.h	2	0	-
+src/game/dialog_campaign.cpp	34	0	-
+include/game/dialog_campaign_score.h	0	0	-
+src/game/dialog_campaign_score.cpp	6	0	-
+include/game/dialog_campaign_selection.h	5	0	three members that nothing uses have no name
+src/game/dialog_campaign_selection.cpp	9	0	-
+include/game/dialog_caravan_arrivals.h	0	0	-
+src/game/dialog_caravan_arrivals.cpp	9	0	the place of `point` and `offset` in init_dialog: the Chinese edition speaks against that of the debug build
+include/game/dialog_caravan_initial.h	0	0	-
+src/game/dialog_caravan_initial.cpp	3	0	-
+include/game/dialog_caravan_view.h	0	0	-
+src/game/dialog_caravan_view.cpp	8	0	-
+include/game/dialog_charm.h	1	0	-
+src/game/dialog_charm.cpp	8	0	-
+include/game/dialog_cheat.h	0	0	-
+include/game/dialog_choose_lord.h	0	0	-
+src/game/dialog_choose_lord.cpp	10	0	-
+include/game/dialog_cinematic.h	0	0	-
+src/game/dialog_cinematic.cpp	6	0	-
+include/game/dialog_coliseum.h	2	0	a member that nothing uses has no name
+src/game/dialog_coliseum.cpp	5	0	-
+include/game/dialog_combat_creature.h	0	0	-
+src/game/dialog_combat_creature.cpp	12	0	create_stats_text: two calls of the debug build are not known, Complete has none
+include/game/dialog_combat_options.h	0	0	-
+src/game/dialog_combat_options.cpp	8	0	-
+include/game/dialog_combat_results.h	0	0	-
+src/game/dialog_combat_results.cpp	11	0	-
+include/game/dialog_creature_portal.h	0	0	-
+src/game/dialog_creature_portal.cpp	3	0	-
+include/game/dialog_enemy_runs.h	2	0	-
+src/game/dialog_enemy_runs.cpp	4	0	-
+include/game/dialog_file.h	0	0	-
+src/game/dialog_file.cpp	14	0	-
+include/game/dialog_full_army.h	0	0	-
+src/game/dialog_full_army.cpp	14	0	close_click: two calls of the debug build in its loop are not known, Complete does it otherwise
+include/game/dialog_garrison.h	0	0	-
+src/game/dialog_garrison.cpp	12	0	create_garrison_window: a third question of the debug build in front of select_first() is not known, Complete has none
+include/game/dialog_high_score.h	0	0	-
+src/game/dialog_high_score.cpp	15	0	-
+include/game/dialog_kingdom_trade.h	0	0	a member that nothing uses has no name
+src/game/dialog_kingdom_trade.cpp	13	0	-
+src/game/dialog_learned_spells.cpp	3	0	-
+include/game/dialog_load_game.h	0	0	-
+src/game/dialog_load_game.cpp	7	0	-
+include/game/dialog_magic_gem.h	0	0	a member that nothing uses has no name
+src/game/dialog_magic_gem.cpp	8	0	-
+include/game/dialog_magic_university.h	0	0	-
+src/game/dialog_magic_university.cpp	1	0	-
+include/game/dialog_mana_vortex.h	0	0	a member that nothing uses has no name
+src/game/dialog_mana_vortex.cpp	6	0	-
+include/game/dialog_marketplace.h	1	0	-
+src/game/dialog_marketplace.cpp	16	0	market_material_clicked: a call at the start of the debug build is not known, Complete has none
+include/game/dialog_necromancy.h	0	0	-
+src/game/dialog_necromancy.cpp	10	0	-
+src/game/dialog_network_direct_connect.cpp	6	0	-
+src/game/dialog_network_host_game.cpp	10	0	-
+include/game/dialog_network_join.h	0	0	three members that nothing uses have no name
+src/game/dialog_network_join.cpp	47	0	-
+src/game/dialog_network_setup.cpp	60	0	-
+src/game/dialog_network_setup_player_panel.cpp	38	0	-
+include/game/dialog_options_base.h	1	0	-
+src/game/dialog_options_base.cpp	13	0	-
+include/game/dialog_password.h	1	0	-
+src/game/dialog_password.cpp	5	1	ok_clicked writes close_with_result out
+include/game/dialog_resurrect.h	0	0	-
+src/game/dialog_resurrect.cpp	4	0	-
+include/game/dialog_save_game.h	0	0	-
+src/game/dialog_save_game.cpp	7	0	-
+include/game/dialog_school_of_magic.h	0	0	-
+src/game/dialog_school_of_magic.cpp	8	0	choose_skill: a register of the debug build differs
+include/game/dialog_score.h	0	0	two members that nothing reads have no name
+src/game/dialog_score.cpp	9	0	create_text: 7 bytes of the debug build, a constant in a local, are not explained
+include/game/dialog_teleporter_entrance.h	0	0	a member that nothing uses has no name
+src/game/dialog_teleporter_entrance.cpp	18	0	show_exits: 31 bytes of the debug build without a call are not known, Complete has none
+include/game/dialog_tree_of_knowledge.h	0	0	-
+src/game/dialog_tree_of_knowledge.cpp	8	0	-
+include/game/dialog_view_world.h	0	0	-
+src/game/dialog_view_world.cpp	68	1	-
+include/game/dialog_war_institute.h	0	0	-
+src/game/dialog_war_institute.cpp	7	0	-
+include/game/dib_section.h	3	0	-
+src/game/dib_section.cpp	1	0	-
+include/game/diff.h	0	0	-
+src/game/diff.cpp	5	0	-
+include/game/difficulty.h	0	0	-
+include/game/direct_device_context.h	3	0	-
+include/game/direct_paint_surface.h	0	0	-
+src/game/direct_paint_surface.cpp	5	0	-
+include/game/direct_sound_wrapper.h	0	0	-
+include/game/direct_surface_16.h	3	0	-
+src/game/direct_surface_16.cpp	5	0	-
+include/game/direction.h	3	0	-
+src/game/direction.cpp	5	0	-
+include/game/directory_changer.h	2	0	-
+include/game/discrete_event.h	2	0	-
+src/game/discrete_event.cpp	6	0	-
+include/game/drag_artifact.h	7	0	-
+src/game/drag_artifact.cpp	11	0	-
+include/game/drag_creature.h	5	0	-
+src/game/drag_creature.cpp	5	0	-
+include/game/drag_object.h	0	0	-
+src/game/drag_object.cpp	2	0	-
+include/game/draw_adventure_tile.h	7	0	-
+src/game/draw_adventure_tile.cpp	34	0	do_apply_lighting: the breaks and defaults are chosen for the match
+include/game/draw_terrain.h	13	0	enumerate_tile_points_within_screen_rect: a test of the debug build for a negative y, Complete does it otherwise
+src/game/draw_terrain.cpp	1	0	-
+include/game/dump_entire_map_image.h	0	0	-
+src/game/dump_entire_map_image.cpp	6	0	-
+include/game/elements_of.h	0	0	-
+include/game/enemy_charm_result.h	0	0	-
+src/game/enemy_charm_result.cpp	3	0	-
+include/game/enum_map.h	4	0	-
+src/game/enum_map.cpp	3	0	-
+include/game/enum_operators.h	6	0	-
+include/game/estimate_outcome.h	0	0	-
+src/game/estimate_outcome.cpp	3	0	-
+include/game/expansion_version.h	0	0	-
+include/game/external_resource.h	0	0	-
+src/game/external_resource.cpp	4	0	-
+include/game/external_string.h	4	0	-
+src/game/external_string.cpp	6	0	-
+include/game/fire_ring.h	0	0	-
+src/game/fire_ring.cpp	19	0	execute: the debug build has two ints fewer, and nothing shows which
+include/game/fireball.h	0	0	-
+src/game/fireball.cpp	63	0	3 bytes of t_fireball_releaser::compute_origin in the debug build have no explanation
+include/game/flag_guard.h	3	0	-
+include/game/float_object.h	2	0	-
+include/game/flotsam.h	0	0	-
+src/game/flotsam.cpp	5	0	-
+include/game/font.h	6	0	a member that nothing reads has no name
+src/game/font.cpp	18	0	the condition of the two asserts is ours
+include/game/footprint.h	1	0	-
+src/game/footprint.cpp	6	0	-
+include/game/foreign_creature_array_window_controls.h	0	0	-
+src/game/foreign_creature_array_window_controls.cpp	4	0	-
+include/game/format_string.h	0	0	-
+src/game/format_string.cpp	3	0	-
+include/game/game_application.h	2	0	-
+src/game/game_application.cpp	15	0	update_cursor: a global pointer of the debug build is not known, Complete has none
+include/game/game_time.h	2	0	-
+src/game/game_time.cpp	2	0	-
+src/game/game_window.cpp	81	0	t_window::open: an assert of the debug build and 4 bytes of locals are not explained
+include/game/gateway.h	1	0	-
+src/game/gateway.cpp	5	0	-
+include/game/gateway_base.h	3	0	-
+src/game/gateway_base.cpp	13	0	teleport_army: 3 bytes in front of the first assert differ in the debug build, a place in the frame
+include/game/get_application_guid.h	0	0	-
+src/game/get_application_guid.cpp	2	0	-
+include/game/get_artifact_damage_modifier.h	0	0	-
+src/game/get_artifact_damage_modifier.cpp	73	0	get_artifact_damage: 7 bytes of the debug build, a constant in a local, are not explained
+include/game/global_event.h	7	0	-
+src/game/global_event.cpp	18	0	-
+include/game/greatest_common_divisor.h	2	0	-
+include/game/handler.h	59	0	-
+include/game/help_balloon.h	0	0	-
+src/game/help_balloon.cpp	4	0	-
 
 # 6: hero to new_map_dialog
+include/game/hero.h	30	0	m_unknown_9c: no name for it
+src/game/hero.cpp	168	2	get_sound, get_skill_choices, get_spell_power, preplacement and process_new_day: 2002 has a test, a local or 3 bytes more, not known
+include/game/hero_carryover_data.h	32	0	
+include/game/hero_class.h	0	0	
+include/game/hero_class_properties.h	0	0	
+src/game/hero_class_properties.cpp	22	1	get_best_class: 1 byte behind an assert differs from 2002, not known
+include/game/hero_events.h	0	0	
+src/game/hero_events.cpp	5	0	
+include/game/hero_keyword_replacer.h	1	0	
+src/game/hero_keyword_replacer.cpp	13	0	
+include/game/hero_messages.h	0	0	
+include/game/hero_portrait.h	0	0	k_map_needs_addition belongs beside k_map_needs_second_addition in installed_expansion.h; hero.cpp would have to include it
+src/game/hero_portrait.cpp	7	0	compare_names: our name; the registers prove an expanded function of the two names
+include/game/hero_scriptable_event.h	0	0	
+src/game/heroes4.cpp	9	0	initialize: see the ledger; the brackets at desktop_size are chosen
+include/game/high_scores.h	3	0	
+src/game/high_scores.cpp	26	2	
+include/game/hire_hero_dialog.h	1	0	
+src/game/hire_hero_dialog.cpp	9	0	sex_selected: 2002 has one statement more, not known
+include/game/host_game.h	0	0	
+include/game/hue_pixel.h	1	0	
+src/game/hue_pixel.cpp	6	3	
+include/game/idle_processor.h	5	0	
+src/game/idle_processor.cpp	13	0	
+include/game/image_sequence.h	37	0	
+src/game/image_sequence.cpp	22	0	write: 4 bytes more in 2002; nothing calls it
+include/game/implicit_cast.h	1	0	
+include/game/installed_expansion.h	0	0	
+include/game/int_array.h	10	0	
+include/game/interface_help.h	2	0	
+src/game/interface_help.cpp	10	0	
+include/game/isometric_map.h	39	0	
+src/game/isometric_map.cpp	9	0	
+include/game/key_code.h	0	0	
+include/game/key_event.h	0	0	
+include/game/keyword_replacer.h	2	0	
+src/game/keyword_replacer.cpp	18	0	
+include/game/kingdom_overview_window.h	2	0	
+src/game/kingdom_overview_window.cpp	46	0	hero_portrait_clicked and close_click: 2002 has calls more that are not known
+include/game/level_map_point_2d_list.h	0	0	
+include/game/library.h	0	0	
+src/game/library.cpp	3	0	
+include/game/lighthouse.h	1	0	
+src/game/lighthouse.cpp	6	0	
+include/game/link_type.h	0	0	
+src/game/link_type.cpp	1	0	
+include/game/linkage_data.h	0	0	
+src/game/linkage_data.cpp	6	0	
+include/game/list_viewer.h	0	0	
+include/game/luck_icon_window.h	1	0	
+src/game/luck_icon_window.cpp	5	0	
+include/game/luck_object.h	3	0	
+src/game/luck_object.cpp	25	0	
+include/game/mage_guild_window.h	0	0	
+src/game/mage_guild_window.cpp	22	0	create_labels: 2002 has one int more in the loop, not known; create_spell_icons: the text for the developers is a guess
+include/game/magic_mirror.h	0	0	
+src/game/magic_mirror.cpp	6	1	
+include/game/magic_university.h	0	0	
+src/game/magic_university.cpp	17	1	activate_trigger and get_best_compatible_skill: the debug build has locals that nobody reads
+include/game/main_menu.h	0	0	
+src/game/main_menu.cpp	76	4	read_network_game, net_join and net_host are other functions in 2002
+include/game/main_window.h	0	0	
+include/game/mana_leech.h	0	0	
+src/game/mana_leech.cpp	7	0	
+include/game/mana_source.h	0	0	
+src/game/mana_source.cpp	8	0	
+include/game/map_header.h	0	0	
+src/game/map_header.cpp	1	0	
+include/game/map_point_2d.h	26	0	
+include/game/map_point_2d_list.h	0	0	
+include/game/map_point_3d.h	23	0	
+include/game/map_rect_2d.h	16	0	
+include/game/map_segment_overlay.h	4	0	
+include/game/map_size.h	0	0	
+include/game/martyr.h	0	0	
+src/game/martyr.cpp	12	0	
+include/game/mass_spell.h	0	0	
+src/game/mass_spell.cpp	53	0	
+include/game/material.h	0	0	
+include/game/material_amount.h	1	0	
+include/game/material_array.h	10	0	
+include/game/material_display.h	2	0	
+src/game/material_display.cpp	4	0	
+include/game/material_icons.h	0	0	
+src/game/material_icons.cpp	3	0	
+include/game/material_keywords.h	0	0	
+include/game/material_names.h	0	0	
+src/game/material_names.cpp	1	0	
+include/game/material_pile.h	0	0	
+src/game/material_pile.cpp	10	0	
+include/game/material_values.h	0	0	
+src/game/material_values.cpp	3	0	
+include/game/memory_buffer.h	0	0	
+src/game/memory_buffer.cpp	28	0	merge_buffers_for_read: 2002 has one local more that nothing reads
+include/game/memory_manager.h	0	0	
+src/game/memory_manager.cpp	7	0	g_unused_function and g_unused_buffer: what they were for is not known
+include/game/memory_window.h	0	0	
+src/game/memory_window.cpp	6	0	
+include/game/menu_commands.h	0	0	
+include/game/metatile_map.h	12	0	
+src/game/metatile_map.cpp	15	0	the constructor of t_impl: 5 bytes differ from 2002, not known
+include/game/metatile_texture.h	8	0	
+src/game/metatile_texture.cpp	7	0	
+include/game/metatile_texture_cache.h	0	0	
+src/game/metatile_texture_cache.cpp	12	0	both get_metatile_texture: the last assertion of 2002 is 2 bytes longer, not known
+include/game/micro_map_window.h	0	0	
+src/game/micro_map_window.cpp	12	0	
+include/game/mine.h	1	0	
+src/game/mine.cpp	26	0	
+include/game/mini_map_marker_window.h	0	0	
+include/game/mini_map_renderer.h	1	0	
+src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; k_team_view_nothing is k_max_players
+include/game/mini_map_window.h	0	0	
+src/game/mini_map_window.cpp	13	0	
+include/game/minimum_maximum.h	2	0	
+include/game/missile_type.h	0	0	
+src/game/missile_type.cpp	2	0	is_parabolic: 2002 has two missiles less, not known which
+include/game/morale_icon_window.h	0	0	
+src/game/morale_icon_window.cpp	6	0	
+include/game/mouse_event.h	0	0	
+include/game/mouse_window.h	2	0	
+src/game/mouse_window.cpp	5	0	
+include/game/move_missile.h	0	0	
+src/game/move_missile.cpp	2	0	
+include/game/mp3_stream.h	0	0	
+src/game/mp3_stream.cpp	12	0	
+include/game/music.h	0	0	
+src/game/music.cpp	8	0	
+src/game/network.cpp	2	0	
+include/game/network_address.h	0	0	
+src/game/network_address.cpp	10	0	
+include/game/network_application_description.h	0	0	
+src/game/network_application_description.cpp	9	0	
+include/game/network_combat.h	0	0	
+src/game/network_combat.cpp	18	0	send_combat_start: which locals the original has is not known
+include/game/network_direct_connect.h	0	0	m_unknown_d0: no name for it
+include/game/network_event_playback.h	0	0	
+src/game/network_event_playback.cpp	9	0	
+include/game/network_game_info.h	0	0	three members without a name
+include/game/network_host_info.h	0	0	
+include/game/network_lobby.h	0	0	what it was for is not known
+src/game/network_lobby.cpp	1	0	
+include/game/network_manager.h	3	0	
+src/game/network_manager.cpp	31	2	new in Complete; t_network_manager::is_active fits at eight places, not proven
+include/game/network_message.h	0	0	
+src/game/network_message.cpp	5	0	
+include/game/network_message_processor.h	0	0	
+include/game/network_peer.h	1	0	
+src/game/network_peer.cpp	21	0	new in Complete; a wide name is copied to a narrow one twice, its helper is not known
+include/game/network_player_info.h	1	0	
+include/game/network_player_map.h	0	0	
+src/game/network_player_map.cpp	4	0	
+src/game/network_session.cpp	3	0	
+include/game/network_setup.h	1	0	four members without a name
+include/game/new_game_details.h	6	0	m_unknown_102: no name that is proven
+src/game/new_game_details.cpp	3	0	
+include/game/new_map_dialog.h	6	0	m_unknown_178 and m_unknown_194: no names for them
+src/game/new_map_dialog.cpp	55	0	set: exact only in MAX today; the constructor has 32 to 48 bytes of locals more in 2002
 
 # 7: new_map_options_dialog to scrollbar
+include/game/new_map_options_dialog.h	3	0	-
+include/game/null_grail_data_source.h	1	0	-
+include/game/obelisk_color.h	0	0	the loop of t_adventure_frame::dig begins with t_obelisk_color(0): not exact now, so left
+include/game/obelisk_data.h	2	0	-
+include/game/obelisk_marker.h	4	0	-
+include/game/obelisk_reward.h	0	0	-
+include/game/obelisk_reward_type.h	0	0	-
+include/game/object_registration.h	6	0	-
+include/game/obstacle_type.h	0	0	-
+include/game/offense_type.h	0	0	-
+include/game/old_terrain_type.h	1	0	-
+include/game/open_gate_animation.h	0	0	-
+include/game/operating_system_interface.h	0	0	-
+include/game/options.h	0	0	-
+include/game/options_dialog.h	2	0	-
+include/game/os_file.h	0	0	-
+include/game/overlay_adv_object_image.h	24	0	-
+include/game/override_input_handler.h	1	0	-
+include/game/ownable_event.h	13	0	-
+include/game/ownable_garrisonable_adv_object.h	4	0	-
+include/game/owned_adv_object.h	3	0	-
+include/game/owned_array.h	6	0	-
+include/game/owned_ptr.h	10	0	-
+include/game/owned_scriptable_adv_object.h	1	0	-
+include/game/paint_surface.h	6	0	-
+include/game/password_challenge_listener.h	0	0	-
+include/game/password_entry_listener.h	0	0	-
+include/game/path_arrow.h	0	0	-
+include/game/path_search_type.h	0	0	two values that nothing sets have a number for a name
+include/game/persistant_grail_data_source.h	1	0	-
+include/game/pixel_24.h	4	0	-
+include/game/pixel_32.h	0	0	-
+include/game/pixel_format.h	0	0	-
+include/game/placed_event_trigger.h	4	0	-
+include/game/play_combat_animation.h	4	0	-
+include/game/play_combat_flight.h	0	0	-
+include/game/play_combat_walk.h	0	0	-
+include/game/player.h	37	0	-
+include/game/player_color.h	0	0	-
+include/game/player_info_hider.h	3	0	-
+include/game/player_name_value.h	0	0	-
+include/game/player_scroll_window.h	0	0	-
+include/game/player_setup.h	0	0	no alignment is k_town_none, not -1
+include/game/point_2d.h	1	0	-
+include/game/pointer_cache.h	7	0	-
+include/game/popup_window.h	0	0	-
+include/game/portrait_size.h	0	0	-
+include/game/precompiled.h	0	0	-
+include/game/production_option.h	3	0	-
+include/game/profile.h	4	0	-
+include/game/progress_bar.h	0	0	-
+include/game/progress_bar_dialog.h	0	0	-
+include/game/progress_handler.h	4	0	-
+include/game/puzzle_window.h	0	0	-
+include/game/quad.h	3	0	-
+include/game/quest_log_window.h	0	0	-
+include/game/quest_origin_site.h	4	0	-
+include/game/quest_site.h	4	0	-
+include/game/quicksand.h	0	0	-
+include/game/random.h	6	0	-
+include/game/random_monster.h	3	0	-
+include/game/random_monster_experience.h	0	0	-
+include/game/random_names.h	0	0	-
+include/game/random_town.h	0	0	-
+include/game/rational.h	15	0	-
+include/game/recruit_dialog.h	3	0	-
+include/game/rect_list_cache.h	4	0	-
+include/game/replace_keywords.h	0	0	-
+include/game/replay_mover.h	0	0	-
+include/game/report_combat_results.h	0	0	-
+include/game/resource_directory.h	0	0	-
+include/game/resource_file.h	0	0	-
+include/game/resource_file_dir.h	8	0	-
+include/game/resource_traits.h	0	0	-
+include/game/respawn_point.h	2	0	-
+include/game/resurrect_heroes.h	0	0	-
+src/game/new_map_options_dialog.cpp	22	0	-
+src/game/null_grail_data_source.cpp	2	0	-
+src/game/obelisk_data.cpp	6	1	-
+src/game/obelisk_marker.cpp	6	0	-
+src/game/obelisk_reward.cpp	19	0	-
+src/game/obelisk_reward_type.cpp	1	1	-
+src/game/object_registration.cpp	19	0	2002 has t_subtype_table::add two bytes shorter
+src/game/obstacle_type.cpp	2	0	-
+src/game/open_gate_animation.cpp	2	0	-
+src/game/options.cpp	37	0	-
+src/game/options_dialog.cpp	13	0	-
+src/game/os_file.cpp	9	0	an error of the original
+src/game/overlay_adv_object_image.cpp	28	0	an error of the original
+src/game/override_input_handler.cpp	16	0	-
+src/game/ownable_event.cpp	20	0	-
+src/game/ownable_garrisonable_adv_object.cpp	39	0	-
+src/game/owned_adv_object.cpp	11	0	-
+src/game/owned_scriptable_adv_object.cpp	9	0	-
+src/game/paint_surface.cpp	4	0	-
+src/game/palette_creator.cpp	0	0	-
+src/game/panic.cpp	4	0	-
+src/game/password_challenge_listener.cpp	6	4	the loop of is_finished stands twice, as in the original
+src/game/password_entry_listener.cpp	7	2	the loop of is_finished stands twice, as in the original
+src/game/path_arrow.cpp	5	0	-
+src/game/persistant_grail_data_source.cpp	4	1	-
+src/game/pixel_format.cpp	4	0	-
+src/game/placed_event_trigger.cpp	15	0	-
+src/game/play_combat_animation.cpp	4	0	two calls of the constructor in 2002 are not known
+src/game/play_combat_flight.cpp	7	1	2002 has compute_next_waypoint in another form
+src/game/play_combat_walk.cpp	7	0	-
+src/game/player.cpp	98	0	ai_calculate_resource_demand takes the three options with the least value, without a note
+src/game/player_color.cpp	1	0	-
+src/game/player_scroll_window.cpp	4	0	-
+src/game/popup_window.cpp	15	0	-
+src/game/precompiled.cpp	0	0	-
+src/game/profile.cpp	10	0	-
+src/game/progress_bar.cpp	2	0	the assignment of origin is chosen for the match: the debug build has origin(0, 0)
+src/game/progress_bar_dialog.cpp	2	0	-
+src/game/progress_handler.cpp	2	0	-
+src/game/puzzle_window.cpp	10	1	two errors of the original
+src/game/quest_log_window.cpp	8	0	-
+src/game/quest_site.cpp	53	0	-
+src/game/quicksand.cpp	26	0	-
+src/game/random.cpp	0	0	-
+src/game/random_monster.cpp	10	0	choose_creature stands in front of its caller, without a declaration
+src/game/random_monster_experience.cpp	3	0	-
+src/game/random_names.cpp	3	1	the constructor of t_type_string stands in its class
+src/game/random_town.cpp	4	0	-
+src/game/recruit_dialog.cpp	20	0	-
+src/game/replay_mover.cpp	7	0	-
+src/game/report_combat_results.cpp	23	1	-
+include/game/script_action_type.h	0	0	-
+include/game/script_adjust_cur_spell_points.h	0	0	-
+include/game/script_adjust_hero_attribute.h	10	0	-
+include/game/script_adjust_luck_or_morale.h	5	0	-
+include/game/script_adjust_population.h	5	0	-
+include/game/script_arithmetic_expression.h	0	0	-
+include/game/script_army_action.h	5	0	-
+include/game/script_army_adjustment_action.h	5	0	-
+include/game/script_army_boolean_expression.h	2	0	-
+include/game/script_artifact_action.h	1	0	-
+include/game/script_branch_action.h	2	0	-
+include/game/script_build_building.h	2	0	-
+include/game/script_change_owner.h	2	0	-
+include/game/script_combat.h	2	0	-
+include/game/script_compound_expression.h	13	0	-
+include/game/script_conditional_action.h	1	0	-
+include/game/script_context.h	12	0	-
+include/game/script_context_type.h	0	0	-
+include/game/script_creature_action.h	3	0	-
+include/game/script_creatures_in_army.h	2	0	-
+include/game/script_delete_adv_objects.h	1	0	-
+include/game/script_display_text.h	0	0	-
+include/game/script_event.h	0	0	-
+include/game/script_expression_type.h	0	0	-
+include/game/script_expression_type_type_traits.h	2	0	-
+include/game/script_give_skill.h	4	0	-
+include/game/script_give_spell.h	2	0	-
+include/game/script_has_artifact.h	1	0	-
+include/game/script_hero_action.h	5	0	-
+include/game/script_hero_adjustment_action.h	5	0	-
+include/game/script_hero_numeric_expression.h	2	0	-
+include/game/script_increase_cur_movement.h	0	0	-
+include/game/script_increase_experience.h	0	0	-
+include/game/script_logical_expression.h	0	0	-
+include/game/script_material_action.h	0	0	-
+include/game/script_material_quantity.h	2	0	-
+include/game/script_numeric_literal.h	3	0	-
+include/game/script_player_action.h	0	0	-
+include/game/script_player_boolean_expression.h	4	0	-
+include/game/script_player_number.h	0	0	-
+include/game/script_question.h	1	0	-
+include/game/script_random_number.h	3	0	-
+include/game/script_relational_expression.h	0	0	-
+include/game/script_sequence.h	3	0	-
+include/game/script_set_player_message.h	1	0	-
+include/game/script_set_variable.h	5	0	-
+include/game/script_simple_action.h	0	0	-
+include/game/script_simple_adjustment.h	5	0	-
+include/game/script_simple_expression.h	3	0	-
+include/game/script_specific_hero_boolean_expression.h	0	0	-
+include/game/script_stack_action.h	5	0	-
+include/game/script_stack_adjustment_action.h	5	0	-
+include/game/script_target_type.h	9	0	-
+include/game/script_targeted_action.h	5	0	-
+include/game/script_targeted_expression.h	5	0	-
+include/game/script_targeting.h	0	0	-
+include/game/script_trigger_event.h	1	0	-
+include/game/script_variable_expression.h	4	0	-
+include/game/script_victory.h	0	0	-
+include/game/scroll_menu.h	0	0	-
+include/game/scroll_window.h	0	0	-
+include/game/scrollbar.h	5	0	-
+src/game/script_action_type.cpp	6	0	build_script_context_mask stands in script_expression_type.cpp too
+src/game/script_adjust_cur_spell_points.cpp	6	0	-
+src/game/script_adjust_hero_attribute.cpp	13	0	-
+src/game/script_adjust_luck_or_morale.cpp	6	0	-
+src/game/script_adjust_population.cpp	8	1	-
+src/game/script_arithmetic_expression.cpp	16	0	-
+src/game/script_army_boolean_expression.cpp	19	0	-
+src/game/script_artifact_action.cpp	10	0	-
+src/game/script_branch_action.cpp	13	0	-
+src/game/script_build_building.cpp	8	0	-
+src/game/script_change_owner.cpp	8	0	-
+src/game/script_combat.cpp	20	0	-
+src/game/script_conditional_action.cpp	8	0	-
+src/game/script_creature_action.cpp	14	0	-
+src/game/script_creatures_in_army.cpp	21	0	-
+src/game/script_delete_adv_objects.cpp	8	0	-
+src/game/script_display_text.cpp	9	0	-
+src/game/script_event.cpp	9	0	-
+src/game/script_expression_type.cpp	11	0	build_script_context_mask stands in script_action_type.cpp too
+src/game/script_give_skill.cpp	23	0	-
+src/game/script_give_spell.cpp	7	0	-
+src/game/script_has_artifact.cpp	11	0	-
+src/game/script_hero_numeric_expression.cpp	13	0	-
+src/game/script_increase_cur_movement.cpp	4	0	-
+src/game/script_increase_experience.cpp	20	0	-
+src/game/script_logical_expression.cpp	13	0	-
+src/game/script_material_action.cpp	10	0	-
+src/game/script_material_quantity.cpp	8	0	-
+src/game/script_numeric_literal.cpp	3	0	-
+src/game/script_player_action.cpp	6	0	-
+src/game/script_player_boolean_expression.cpp	24	0	-
+src/game/script_player_number.cpp	1	0	-
+src/game/script_question.cpp	8	0	-
+src/game/script_random_number.cpp	5	0	-
+src/game/script_relational_expression.cpp	10	0	-
+src/game/script_sequence.cpp	9	0	-
+src/game/script_set_player_message.cpp	5	1	-
+src/game/script_set_variable.cpp	10	0	-
+src/game/script_simple_action.cpp	18	0	-
+src/game/script_simple_expression.cpp	7	0	the weeks of a month and the days are plain numbers, as everywhere
+src/game/script_specific_hero_boolean_expression.cpp	10	0	-
+src/game/script_target_type.cpp	4	0	-
+src/game/script_targeting.cpp	10	0	execute_hero_script has 16 calls, 2002 had 19
+src/game/script_trigger_event.cpp	8	0	-
+src/game/script_variable_expression.cpp	2	0	-
+src/game/script_victory.cpp	4	0	-
+src/game/scroll_menu.cpp	11	0	-
+src/game/scroll_window.cpp	13	0	-
+src/game/scrollbar.cpp	19	0	an error of the original; the name button_released is ours
+src/game/resource_dir.cpp	11	1	braces around the loop of add_resource_folder; add_alias stands in front of its callers
+src/game/resource_file.cpp	4	0	-
+src/game/resource_file_dir.cpp	13	2	write has the assert and the pointer of 2002; allocate fills one block for both pieces, as the sizes of 2002 say
+src/game/respawn_point.cpp	6	0	-
+src/game/resurrect_heroes.cpp	1	0	-
 
 # 8: scrollbar_bitmaps to windows_rect
+include/game/scrollbar_bitmaps.h	6	0	-
+src/game/scrollbar_bitmaps.cpp	1	0	-
+include/game/select_skill_from_set.h	0	0	-
+src/game/select_skill_from_set.cpp	1	0	-
+include/game/selection_marker.h	0	0	-
+src/game/selection_marker.cpp	5	0	-
+include/game/sequence_loader.h	0	0	-
+src/game/sequence_loader.cpp	4	0	-
+include/game/simulated_combat.h	17	0	-
+src/game/simulated_combat.cpp	49	3	record_results: the debug build has two calls more that are not explained
+include/game/seminary_window.h	0	0	-
+src/game/seminary_window.cpp	16	0	-
+include/game/shared_array.h	13	0	-
+include/game/shared_file.h	5	0	-
+src/game/shared_file.cpp	12	0	t_resource_shared_file::open, not in Complete, differs from the debug build by one byte
+include/game/shared_ptr.h	18	0	-
+include/game/shroud_removers.h	3	0	-
+src/game/shroud_removers.cpp	22	1	both do_logic and visit_next_eye: what one local or condition of the debug build was is not known; the name of one constant changed
+include/game/shroud_transition_map.h	9	0	-
+include/game/signal.h	0	0	-
+src/game/signal.cpp	6	0	-
+include/game/simple_adv_object_image.h	15	0	-
+src/game/simple_adv_object_image.cpp	9	0	-
+include/game/simple_dialog.h	0	0	-
+src/game/simple_dialog.cpp	9	0	-
+include/game/single_use_object.h	2	0	-
+src/game/single_use_object.cpp	11	0	-
+include/game/skeleton_transformer_window.h	0	0	-
+src/game/skeleton_transformer_window.cpp	8	0	-
+include/game/skill.h	4	0	-
+src/game/skill.cpp	2	0	-
+include/game/skill_button.h	0	0	-
+src/game/skill_button.cpp	3	0	-
+include/game/skill_choice_dialog.h	1	0	-
+src/game/skill_choice_dialog.cpp	6	0	set_skill: a comparison with a byte in the debug build that sets font_height again; the constructor: two objects more there
+include/game/skill_icon.h	2	0	-
+src/game/skill_icon.cpp	6	0	-
+include/game/skill_properties.h	0	0	-
+src/game/skill_properties.cpp	24	0	-
+include/game/skill_set.h	2	0	-
+src/game/skill_set.cpp	5	0	-
+include/game/skill_type.h	0	0	-
+include/game/sorted_clip_list.h	0	0	-
+src/game/sorted_clip_list.cpp	30	0	-
+include/game/sound.h	6	0	-
+src/game/sound.cpp	45	0	create_buffer, play and update: a few bytes or a call of the debug build are not explained
+include/game/sound_cache.h	1	0	-
+src/game/sound_cache.cpp	18	0	-
+include/game/sound_configurations.h	0	0	-
+src/game/sound_configurations.cpp	4	0	-
+include/game/spell.h	0	0	-
+include/game/spell_actor_animation.h	0	0	-
+src/game/spell_actor_animation.cpp	2	0	-
+include/game/spell_ai_importance_map.h	0	0	-
+src/game/spell_ai_importance_map.cpp	2	0	-
+include/game/spell_artifact_cost.h	0	0	-
+src/game/spell_artifact_cost.cpp	3	0	-
+src/game/spell_displacement.cpp	12	1	get_cursor: one call without arguments of the new window in 2002 is not known
+include/game/spell_effect_window.h	0	0	-
+src/game/spell_effect_window.cpp	6	0	-
+include/game/spell_icon.h	0	0	-
+src/game/spell_icon.cpp	3	0	-
+include/game/spell_icon_window.h	1	0	-
+src/game/spell_icon_window.cpp	3	0	-
+include/game/spell_properties.h	29	0	-
+src/game/spell_properties.cpp	22	0	get_ai_type calls the constructor of t_enum_map, the game expands it
+include/game/spell_set.h	0	0	-
+src/game/spell_set.cpp	3	0	-
+include/game/spell_sparks.h	0	0	-
+src/game/spell_sparks.cpp	18	0	-
+include/game/spellbook_window.h	1	0	-
+src/game/spellbook_window.cpp	52	0	add_artifact: one byte of the debug build is not explained
+include/game/split_creatures_dialog.h	2	0	-
+src/game/split_creatures_dialog.cpp	4	0	-
+include/game/square.h	1	0	-
+include/game/standard_c_file.h	0	0	-
+src/game/standard_c_file.cpp	9	0	-
+include/game/standard_campaign_id.h	0	0	-
+src/game/standard_campaign_id.cpp	2	0	-
+include/game/standard_fonts.h	0	0	-
+src/game/standard_fonts.cpp	2	0	-
+include/game/stat_type.h	0	0	-
+include/game/static_vector.h	12	0	-
+include/game/stationary_adventure_object.h	1	0	-
+src/game/stationary_adventure_object.cpp	16	0	-
+include/game/stationary_combat_object.h	4	0	-
+src/game/stationary_combat_object.cpp	36	0	place_during_read: four calls more in 2002 are not known
+include/game/steal_enchantment.h	0	0	-
+src/game/steal_enchantment.cpp	10	0	-
+include/game/stoning_animation.h	0	0	-
+src/game/stoning_animation.cpp	4	0	t_freeze_animation::on_idle: 35 bytes more in 2002 are not explained
+include/game/streambuf_adv_map_point.h	4	0	-
+include/game/streambuf_bitset.h	2	0	-
+include/game/streambuf_map_point_2d.h	2	0	-
+include/game/streambuf_operators.h	18	0	-
+src/game/streambuf_operators.cpp	3	0	-
+include/game/string_insensitive_compare.h	2	0	-
+src/game/string_insensitive_compare.cpp	3	0	-
+include/game/string_pair.h	0	0	-
+include/game/string_table.h	11	0	-
+src/game/string_table.cpp	13	0	-
+include/game/string_vector.h	0	0	-
+src/game/string_vector.cpp	4	0	-
+include/game/strip_resource_name.h	0	0	-
+src/game/strip_resource_name.cpp	8	1	-
+src/game/summon_obstacle.cpp	15	0	-
+include/game/summoning_spell.h	1	0	-
+src/game/summoning_spell.cpp	14	0	get_summoning_value: one or two locals more in 2002 are not known
+include/game/surface_description.h	3	0	-
+src/game/surface_description.cpp	6	0	-
+include/game/table.h	2	0	-
+src/game/table.cpp	3	0	-
+include/game/teleport_ability.h	0	0	-
+src/game/teleport_ability.cpp	2	0	-
+src/game/teleport_spell.cpp	10	0	-
+include/game/terrain.h	1	0	-
+src/game/terrain.cpp	14	0	-
+include/game/terrain_type.h	1	0	-
+include/game/text_edit_window.h	3	0	-
+src/game/text_edit_window.cpp	16	0	-
+include/game/text_window.h	12	0	-
+src/game/text_window.cpp	19	0	-
+include/game/thieves_guild_window.h	0	0	-
+src/game/thieves_guild_window.cpp	12	0	-
+include/game/thread.h	0	0	-
+src/game/thread.cpp	9	0	-
+include/game/threat_footprint.h	1	0	-
+src/game/threat_footprint.cpp	4	0	the constructor: 2002 has 15 bytes more between its calls; not known
+include/game/tile_size.h	0	0	-
+include/game/tile_visibility_data.h	4	0	-
+include/game/timed_callback.h	0	0	-
+src/game/timed_callback.cpp	4	0	-
+include/game/timed_event.h	6	0	-
+src/game/timed_event.cpp	5	0	-
+include/game/timed_window.h	4	0	-
+src/game/timed_window.cpp	4	0	-
+include/game/toggle_button.h	1	0	-
+src/game/toggle_button.cpp	8	0	-
+include/game/town_building.h	0	0	-
+include/game/town_drawing.h	0	0	-
+src/game/town_drawing.cpp	4	0	-
+include/game/town_image_level.h	0	0	-
+include/game/town_list.h	0	0	-
+include/game/town_list_bitmaps.h	0	0	-
+include/game/town_list_window.h	2	0	-
+src/game/town_list_window.cpp	19	0	update(): 2002 has 30 bytes more between its calls; not known
+include/game/town_properties.h	0	0	-
+src/game/town_properties.cpp	3	0	-
+include/game/town_school_skills.h	0	0	-
+src/game/town_school_skills.cpp	1	0	-
+include/game/town_type.h	0	0	-
+src/game/town_type.cpp	1	0	-
+include/game/town_type_set.h	2	0	-
+src/game/town_type_set.cpp	2	0	-
+include/game/transition_calculator.h	12	0	-
+src/game/transition_calculator.cpp	70	5	clamp_to_map(): 2002 has five int locals more; which ones is not to be seen
+include/game/transition_coordinates.h	0	0	-
+src/game/transition_coordinates.cpp	5	0	-
+include/game/transition_mask.h	7	0	set_name(): the name is ours
+src/game/transition_mask.cpp	12	0	create(), which nothing calls: 2002 has another frame
+include/game/transitions.h	0	0	-
+src/game/transitions.cpp	3	0	-
+include/game/translation_animation.h	0	0	-
+src/game/translation_animation.cpp	2	0	-
+include/game/treasure_chest_window.h	0	0	-
+src/game/treasure_chest_window.cpp	6	0	-
+include/game/triggerable_event.h	3	0	-
+src/game/triggerable_event.cpp	4	0	-
+include/game/turn_duration_timer.h	2	0	-
+src/game/turn_duration_timer.cpp	6	0	on_idle(): what 2002 has between its calls is not known
+include/game/two_way_facing.h	0	0	-
+include/game/uncopyable.h	1	0	-
+include/game/underlay_adv_object_image.h	14	0	-
+src/game/underlay_adv_object_image.cpp	19	0	-
+src/game/unit_35cec0.cpp	0	0	-
+src/game/unit_392110.cpp	0	0	-
+src/game/unit_4d3e30.cpp	0	0	-
+src/game/unit_4d3e50.cpp	0	0	-
+include/game/university_diploma.h	0	0	-
+include/game/va.h	0	0	-
+include/game/viewed_list.h	7	0	-
+include/game/visibility_point.h	3	0	-
+include/game/war_institute.h	0	0	-
+src/game/war_institute.cpp	15	0	-
+include/game/wave_stream.h	0	0	-
+src/game/wave_stream.cpp	2	0	-
+include/game/weekly_generator.h	2	0	-
+src/game/weekly_generator.cpp	20	0	-
+include/game/window.h	23	0	-
+include/game/window_background.h	4	0	-
+src/game/window_background.cpp	8	0	-
+include/game/window_clip_list.h	5	0	-
+src/game/window_clip_list.cpp	20	0	-
+include/game/window_paint_surface.h	0	0	-
+src/game/window_paint_surface.cpp	5	0	-
+include/game/window_rect.h	1	0	-
+include/game/windows_rect.h	2	0	-
+include/game/town.h	13	0	-
+src/game/town.cpp	150	1	read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
+include/game/tile_color_map.h	1	0	nothing sets m_max_color, and nothing makes such a map; the names are ours
+include/game/tile_color_table.h	0	0	-
+src/game/tile_color_table.cpp	3	0	-
+src/game/unit_3c87d0.cpp	0	0	-
+src/game/unit_4c9ac0.cpp	0	0	-
+include/game/vector_set.h	15	0	-

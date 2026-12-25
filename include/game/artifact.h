@@ -1,10 +1,8 @@
 // An artifact with its effects and its texts.
 //
-// Evidence: t_artifact::read (0x00547840) and the copy constructor have the members, set_effects,
-// set_help_text, set_name and set_name_with_article name them. That the last text is the one for
-// picking the artifact up is a guess. The copy constructor is written out: only then does the
-// compiler place it in front of the destructor of t_script_has_artifact, where it learns that
-// std::string::_Tidy throws nothing. The original knows that there.
+// Evidence: t_artifact::read (0x00547840) has the members, set_effects, set_help_text, set_name and
+// set_name_with_article name them. The last text stands in the column "Pick Up Text" of the table
+// of artifacts.
 #ifndef ARTIFACT_H
 #define ARTIFACT_H
 

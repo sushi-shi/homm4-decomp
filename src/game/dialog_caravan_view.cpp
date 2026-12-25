@@ -61,17 +61,16 @@ DATA(0x00ab8a68)
 static t_bitmap_group_cache k_view_bitmaps("dialog.caravan_view");
 
 VA(0x00695fa0, 0xc8)
-t_dialog_caravan_view::t_dialog_caravan_view(t_window* parent, t_adventure_frame* frame, t_adventure_map* map)
+t_dialog_caravan_view::t_dialog_caravan_view(t_window* parent, t_adventure_frame* frame, t_adventure_map& map)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame), m_map(map)
 {
 }
 
-// Evidence: with `const` at layer, the own class of background and set_justification both compilers
-// copy the calls that the game copies. set_center_horizontal(true) and a t_window* give the same
-// instructions, and the debug build cannot tell them apart; they cost the inliner more, or the
-// function less, than the game allows. Other sums of such forms would do as well. The names
-// ok_button and amount_background are ours, chosen by the places of the two variables in the
-// frame of the debug build.
+// Three caravans at once: the banner of the owner, the days, the creatures and the way.
+//
+// Evidence: `const` at layer, the class of background and set_justification follow from the calls
+// that the game copies; the debug build does not show them. The names ok_button and
+// amount_background are ours, chosen by the places of the two variables in its frame.
 VA(0x006962a0, 0x1d77)
 bool t_dialog_caravan_view::init_dialog(t_town* town)
 {
@@ -86,8 +85,8 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	}
 	else
 	{
-		int                           player_number = m_map->get_local_player_number();
-		t_player&                     player = m_map->get_local_player();
+		int                           player_number = m_map.get_local_player_number();
+		t_player&                     player = m_map.get_local_player();
 		t_caravan_set const&          caravans = player.get_caravans();
 		t_caravan_set::const_iterator caravan;
 
@@ -237,8 +236,8 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 VA(0x00698020, 0x10d)
 void t_dialog_caravan_view::add_caravans_for_town(t_town* town, int excluded_player)
 {
-	t_caravan_set::iterator caravan = m_map->get_caravans().get_lower_bound_of_destination(town);
-	t_caravan_set::iterator end = m_map->get_caravans().end();
+	t_caravan_set::iterator caravan = m_map.get_caravans().get_lower_bound_of_destination(town);
+	t_caravan_set::iterator end = m_map.get_caravans().end();
 
 	while (caravan != end && (*caravan)->get_destination().get() == town)
 	{
@@ -300,7 +299,7 @@ void t_dialog_caravan_view::update_visible(int index)
 
 	m_visible_caravans[index].flag->set_bitmap(layer, true);
 	m_visible_caravans[index].creatures->set_army(caravan);
-	if (same_team(owner, &m_map->get_local_player()))
+	if (same_team(owner, &m_map.get_local_player()))
 	{
 		m_visible_caravans[index].creatures->set_scouting_level(k_skill_mastery_count);
 		m_visible_caravans[index].location->set_text(replace_keywords(k_text_location_self, "%origin", caravan->get_origin_name(),

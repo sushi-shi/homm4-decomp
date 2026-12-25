@@ -1,4 +1,3 @@
-// Something that has to know what happens to the adventure frame.
 #include "precompiled.h"
 
 #include "adventure_frame_listener.h"

@@ -37,7 +37,7 @@ public:
 	            t_artifact const* special_item, std::string const& title);
 
 	virtual void close_dialog();
-	virtual void on_materials_changed(); // the materials of the player have changed
+	virtual void on_materials_changed();
 
 protected:
 	void              add_to_total_cost(int amount);

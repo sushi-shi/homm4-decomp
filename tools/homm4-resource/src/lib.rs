@@ -3,7 +3,8 @@
 //! The small resources of Heroes IV.
 //!
 //! Each reader takes a [`Reader`] at the first byte of the member and leaves it behind the last
-//! byte the game reads. Everything is checked once, when it is read; the types borrow the bytes.
+//! byte the game reads. Everything is checked once, when it is read; the types borrow the bytes. `write` puts the same
+//! bytes together again from what was read; lengths and numbers of things are counted anew.
 
 mod actor;
 mod battlefield;
@@ -15,7 +16,7 @@ mod table;
 
 use core::fmt;
 
-use homm4_read::{Ends, List, Reader};
+use homm4_read::{Ends, Full, List, Reader, Writer};
 
 pub use actor::{Action, AdvAction, AdvActor, CombatAction, CombatActor, MapPoint, Steps, DIRECTIONS};
 pub use battlefield::{Battlefield, Passability};
@@ -81,6 +82,11 @@ pub struct ScreenPoint {
 impl ScreenPoint {
     fn read(reader: &mut Reader<'_>) -> Result<Self, Error> {
         Ok(Self { x: reader.i32()?, y: reader.i32()? })
+    }
+
+    fn write(self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.i32(self.x)?;
+        writer.i32(self.y)
     }
 }
 

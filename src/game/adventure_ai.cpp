@@ -148,10 +148,10 @@ void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const
 			case k_difficulty_advanced:
 				effectiveness = 1.37f;
 				break;
-			case k_difficulty_champion:
+			case k_difficulty_expert:
 				effectiveness = 1.44f;
 				break;
-			case k_difficulty_heroic:
+			case k_difficulty_champion:
 				effectiveness = 1.5f;
 				break;
 		}
@@ -517,21 +517,22 @@ t_adventure_ai::~t_adventure_ai()
 // blocks of the original whose content is not known. The five calls in it are only calls of the
 // right cost, about 67 tuples in all.
 //
-// Evidence: the function costs 62 to 74 tuples more than without the block, with both compilers.
-// The marks of do_turn and start_turn lie 71 lines apart in the original, without the block 52
-// here. The debug build has four more calls behind the first flush and one behind the second. That
-// they are the same block is likely by the place, not proven. The exception table has no state
-// without an action, so no object with a destructor is built there. By the size of their code in
-// the debug build, which fits but proves nothing, the second call may be a function without
-// arguments of m_map, m_player, m_log or m_cache, and the third one of this class with a small
-// constant.
-// Functions that are empty in the release are out: beside five copies of them no cost from 0 to 48
-// tuples gives the calls of the original.
+// Evidence: something is missing here. The function costs 62 to 74 tuples more than without the
+// block, with both compilers, and the marks of do_turn and start_turn lie 71 lines apart in the
+// original, without the block 52 here. It is as old as version 1.0: there, in 1.x and in 2.2 the
+// marks lie 68 lines apart, and Complete has three lines more in front of the first return.
 //
-// Evidence: the block is as old as version 1.0. There, in 1.x and in 2.2 the two marks lie 68 lines
-// apart, and Complete's 71 are the same with three lines more in front of the first return. The
-// constant is probably false in the debug build as well, for only then what stands in front of the
-// first and of the fifth call there is an ordinary call.
+// Evidence: it is probably what the debug build has here, by the place: four more calls behind the
+// first flush and one behind the second. The constant is probably false there as well, for only
+// then what stands in front of the first and of the fifth call is an ordinary call. The Mac
+// version has nothing at this place, no call and no object in its frame.
+//
+// Evidence: what the calls are is not known. The exception table has no state without an action, so
+// no object with a destructor is built there. Functions that are empty in the release are out:
+// beside five copies of them no cost from 0 to 48 tuples gives the calls of the original. By the
+// size of their code in the debug build, which fits but proves nothing, the second may be a
+// function without arguments of m_map, m_player, m_log or m_cache, and the third one of this class
+// with a small constant.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {

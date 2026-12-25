@@ -22,14 +22,14 @@ public:
 	virtual unsigned long run();
 
 	void add(t_abstract_cache<t_actor_sequence> const& cache);
-	void clear();
+	void clear(); // also forgets what is loaded
 
 private:
 	t_data_lock                                     m_queue_lock;
 	std::list<t_abstract_cache<t_actor_sequence> >  m_queue;
 	t_signal                                        m_signal;
 	t_data_lock                                     m_loaded_lock;
-	std::list<t_cached_ptr<t_actor_sequence> >      m_loaded;
+	std::list<t_cached_ptr<t_actor_sequence> >      m_loaded; // as long as it is here, it stays in memory
 }; // SIZE(t_sequence_loader, 0x2c)
 
 #endif

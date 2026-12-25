@@ -14,10 +14,11 @@
 //!
 //! The words are registered at `0x0081bb00` (actions), `0x008286b0` (booleans) and `0x00828000` (numbers).
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::{
-    army, below, counted, flag, Artifact, Colour, CreatureKind, Error, Items, Mastery, Skill, Spell, Stack, Why, DEPTH,
+    army, below, counted, flag, write_all, write_counted, Artifact, Colour, CreatureKind, Error, Items, Mastery, Skill,
+    Spell, Stack, Why, DEPTH,
 };
 
 /// What the reading of a part depends on.
@@ -90,6 +91,15 @@ impl HeroTarget {
             _ => Self::Of(Pick::Weakest, Side::Other),
         })
     }
+
+    /// The number in the file.
+    #[must_use]
+    pub const fn number(self) -> u8 {
+        match self {
+            Self::This => 0,
+            Self::Of(pick, of) => 1 + 3 * pick as u8 + of.number(),
+        }
+    }
 }
 
 impl Side {
@@ -110,6 +120,21 @@ impl Side {
             2 => Some(Self::Garrison),
             _ => Some(Self::Other),
         })
+    }
+
+    /// The number in the file.
+    #[must_use]
+    pub const fn number(self) -> u8 {
+        self as u8
+    }
+
+    /// The number of a side, or of the hero with the event, where a file can have both.
+    #[must_use]
+    pub const fn stack_number(stack: Option<Self>) -> u8 {
+        match stack {
+            None => 0,
+            Some(side) => 1 + side.number(),
+        }
     }
 }
 
@@ -144,19 +169,54 @@ impl PlayerTarget {
             3.. => Self::Colour(Colour::check(reader.at() - 1, number - 3)?),
         })
     }
+
+    fn write(self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        writer.count8(
+            match self {
+                Self::Owner => 0,
+                Self::Current if version < 2 => return Err(Full),
+                _ if version < 2 => self.number() - 1,
+                _ => self.number(),
+            }
+            .into(),
+        )
+    }
+
+    /// The number in a file from version 2 of scripts.
+    #[must_use]
+    pub const fn number(self) -> u16 {
+        match self {
+            Self::Owner => 0,
+            Self::Current => 1,
+            Self::Other => 2,
+            Self::Colour(colour) => 3 + colour.number(),
+        }
+    }
 }
 
 /// A number of a hero that a script can raise or lower.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HeroAttribute {
-    /// `damage`
+    /// `damage`, which the campaign editor calls attack.
     Damage,
-    /// `max_hp`: hit points.
+    /// `max_hp`: hit points, which the campaign editor calls defense.
     HitPoints,
     /// `max_mana`: spell points.
     SpellPoints,
     /// `speed`
     Speed,
+}
+
+impl HeroAttribute {
+    /// The word of the game, which stands behind `inc_` or `dec_`.
+    pub(crate) const fn word(self) -> &'static str {
+        match self {
+            Self::Damage => "damage",
+            Self::HitPoints => "max_hp",
+            Self::SpellPoints => "max_mana",
+            Self::Speed => "speed",
+        }
+    }
 }
 
 /// Something that happens.
@@ -408,6 +468,188 @@ impl<'a> Action<'a> {
             _ => return Err(Why::Word { at: word_at, what: WHAT }.into()),
         })
     }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        let mut out = Out { writer, version };
+        match self {
+            Self::Ask(text, branches) => {
+                out.text("ask", text)?;
+                out.actions(branches)
+            }
+            Self::Build(building) => out.numbers("build", &[*building]),
+            Self::ChangeOwner(owner) => {
+                out.word("change_owner")?;
+                Colour::write_owner(*owner, out.writer)
+            }
+            Self::ClearLossText(player) => out.player("clear_lc_text", *player),
+            Self::ClearLossMessage(player) => out.player("clear_l_msg", *player),
+            Self::ClearVictoryText(player) => out.player("clear_vc_text", *player),
+            Self::ClearVictoryMessage(player) => out.player("clear_v_msg", *player),
+            Self::Combat(side, stacks, branches) => {
+                out.numbers("combat", &[side.number()])?;
+                army::write_stacks(stacks, out.writer)?;
+                out.actions(branches)
+            }
+            Self::If(condition, branches) => {
+                out.word("if")?;
+                condition.write(out.writer, version)?;
+                out.actions(branches)
+            }
+            Self::HeroAttribute { up, attribute, hero, by, lasting } => {
+                out.change(*up, attribute.word(), hero.number())?;
+                out.writer.u16(*by)?;
+                out.writer.u8((*lasting).into())
+            }
+            Self::SpellPoints { up, hero, by } => {
+                out.change(*up, "mana", hero.number())?;
+                out.writer.u16(*by)
+            }
+            Self::Luck { up, stack, by } => {
+                out.change(*up, "luck", Side::stack_number(*stack))?;
+                out.writer.u8(*by)
+            }
+            Self::Morale { up, stack, by } => {
+                out.change(*up, "morale", Side::stack_number(*stack))?;
+                out.writer.u8(*by)
+            }
+            Self::Population { up, dwelling, by } => {
+                out.change(*up, "pop", *dwelling)?;
+                out.writer.u16(*by)
+            }
+            Self::Detonate(name) => out.text("detonate", name),
+            Self::DisableVictory(player) => out.player("disable_vc", *player),
+            Self::EnableVictory(player) => out.player("enable_vc", *player),
+            Self::Text(text, shown) => {
+                out.text("text", text)?;
+                let Some(shown) = shown else { return Ok(()) };
+                out.writer.count16(shown.len())?;
+                out.actions(shown)
+            }
+            Self::GiveArtifacts(stack, artifacts) => {
+                out.numbers("give_artifact", &[Side::stack_number(*stack)])?;
+                write_counted(out.writer, artifacts, Artifact::write)
+            }
+            Self::TakeArtifacts(stack, artifacts) => {
+                out.numbers("rem_artifact", &[Side::stack_number(*stack)])?;
+                write_counted(out.writer, artifacts, Artifact::write)
+            }
+            Self::GiveCreatures(side, kind, count) => {
+                out.numbers("give_creature", &[side.number()])?;
+                kind.write16(out.writer)?;
+                out.writer.u16(*count)
+            }
+            Self::TakeCreatures(side, kind, count) => {
+                out.numbers("take_creature", &[side.number()])?;
+                kind.write16(out.writer)?;
+                out.writer.u16(*count)
+            }
+            Self::GiveMaterials(player, amounts) => {
+                out.player("give_material", *player)?;
+                write_materials(amounts, out.writer)
+            }
+            Self::TakeMaterials(player, amounts) => {
+                out.player("take_material", *player)?;
+                write_materials(amounts, out.writer)
+            }
+            Self::GiveSkill(hero, skill, mastery) => {
+                out.numbers("give_skill", &[hero.number()])?;
+                skill.write8(out.writer)?;
+                mastery.write8(out.writer)
+            }
+            Self::RaiseSkill { hero, by, skill } => {
+                out.numbers("inc_skill", &[hero.number(), *by])?;
+                skill.write8(out.writer)
+            }
+            Self::GiveSpell(hero, spell) => {
+                out.numbers("give_spell", &[hero.number()])?;
+                spell.write16(out.writer)
+            }
+            Self::Movement(side, by) => out.numbers("inc_move", &[side.number(), *by]),
+            Self::Experience(hero, by) => {
+                out.numbers("inc_exp", &[hero.number()])?;
+                out.writer.u32(*by)
+            }
+            Self::Levels(hero, by) => out.numbers("inc_level", &[hero.number(), *by]),
+            Self::Nothing => out.word("no_op"),
+            Self::Win(player) => out.player("win", *player),
+            Self::Lose(player) => out.player("lose", *player),
+            Self::RemoveEvent => out.word("rem_event"),
+            Self::RemoveThis => out.word("rem_this"),
+            Self::Sequence(actions) => {
+                out.word("seq")?;
+                out.writer.count16(actions.len())?;
+                out.actions(actions)
+            }
+            Self::SetBoolean(name, value) => {
+                out.text("set_bool", name)?;
+                value.write(out.writer, version)
+            }
+            Self::SetNumeric(name, value) => {
+                out.text("set_num", name)?;
+                value.write(out.writer, version)
+            }
+            Self::SetLossText(player, text) => out.player_text("set_lc_text", *player, text),
+            Self::SetLossMessage(player, text) => out.player_text("set_l_msg", *player, text),
+            Self::SetVictoryText(player, text) => out.player_text("set_vc_text", *player, text),
+            Self::SetVictoryMessage(player, text) => out.player_text("set_v_msg", *player, text),
+            Self::Trigger(name) => out.text("gosub", name),
+        }
+    }
+}
+
+/// Where a part of a script goes, with the version of the script.
+struct Out<'w, 'b> {
+    writer: &'w mut Writer<'b>,
+    version: u16,
+}
+
+impl Out<'_, '_> {
+    fn word(&mut self, word: &str) -> Result<(), Full> {
+        self.writer.string16(word.as_bytes())
+    }
+
+    fn numbers(&mut self, word: &str, numbers: &[u8]) -> Result<(), Full> {
+        self.word(word)?;
+        self.writer.put(numbers)
+    }
+
+    fn text(&mut self, word: &str, text: &[u8]) -> Result<(), Full> {
+        self.word(word)?;
+        self.writer.string16(text)
+    }
+
+    fn player(&mut self, word: &str, player: PlayerTarget) -> Result<(), Full> {
+        self.word(word)?;
+        player.write(self.writer, self.version)
+    }
+
+    fn player_text(&mut self, word: &str, player: PlayerTarget, text: &[u8]) -> Result<(), Full> {
+        self.player(word, player)?;
+        self.writer.string16(text)
+    }
+
+    /// A word that begins with the direction, and whose number changes.
+    fn change(&mut self, up: bool, what: &str, whose: u8) -> Result<(), Full> {
+        let direction = if up { "inc_" } else { "dec_" };
+        self.writer.count16(direction.len() + what.len())?;
+        self.writer.put(direction.as_bytes())?;
+        self.writer.put(what.as_bytes())?;
+        self.writer.u8(whose)
+    }
+
+    fn actions<'a>(&mut self, actions: &Parts<'a, Action<'a>>) -> Result<(), Full> {
+        write_all(self.writer, actions, |action, writer| action.write(writer, self.version))
+    }
+
+    fn booleans<'a>(&mut self, word: &str, parts: &Parts<'a, Boolean<'a>>) -> Result<(), Full> {
+        self.word(word)?;
+        write_all(self.writer, parts, |part, writer| part.write(writer, self.version))
+    }
+
+    fn numerics<'a>(&mut self, word: &str, parts: &Parts<'a, Numeric<'a>>) -> Result<(), Full> {
+        self.word(word)?;
+        write_all(self.writer, parts, |part, writer| part.write(writer, self.version))
+    }
 }
 
 fn creature(reader: &mut Reader<'_>) -> Result<CreatureKind, Error> {
@@ -422,6 +664,10 @@ pub(crate) fn materials(reader: &mut Reader<'_>) -> Result<[i32; 7], Error> {
         *amount = reader.i32()?;
     }
     Ok(amounts)
+}
+
+pub(crate) fn write_materials(amounts: &[i32; 7], writer: &mut Writer<'_>) -> Result<(), Full> {
+    amounts.iter().try_for_each(|&amount| writer.i32(amount))
 }
 
 /// Who should have an artifact.
@@ -535,10 +781,76 @@ impl<'a> Boolean<'a> {
         })
     }
 
-    /// A boolean with its own version in front, as quests have it.
-    pub(crate) fn versioned(reader: &mut Reader<'a>) -> Result<Self, Error> {
+    fn write(&self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        let mut out = Out { writer, version };
+        match self {
+            Self::Literal(value) => out.word(if *value { "true" } else { "false" }),
+            Self::Variable(name) => out.text("var", name),
+            Self::Not(part) => out.booleans("not", part),
+            Self::And(parts) => out.booleans("and", parts),
+            Self::Or(parts) => out.booleans("or", parts),
+            Self::Equal(parts) => out.numerics("==", parts),
+            Self::Greater(parts) => out.numerics(">", parts),
+            Self::GreaterOrEqual(parts) => out.numerics(">=", parts),
+            Self::Less(parts) => out.numerics("<", parts),
+            Self::LessOrEqual(parts) => out.numerics("<=", parts),
+            Self::ArmyHasAlignment(side, kind) => out.numbers("has_alignment", &[side.number(), *kind]),
+            Self::ArmyHasHero(side, name) => {
+                out.numbers("has_hero", &[side.number()])?;
+                out.writer.string16(name)
+            }
+            Self::CanLearn(hero, skill, mastery) => {
+                out.numbers("give_skill?", &[hero.number()])?;
+                skill.write8(out.writer)?;
+                mastery.write8(out.writer)
+            }
+            Self::HasArtifact(target, artifact) => {
+                match *target {
+                    ArtifactTarget::Player(player) => {
+                        out.numbers("has_artifact", &[1])?;
+                        player.write(out.writer, version)?;
+                    }
+                    ArtifactTarget::Stack(stack) => out.numbers("has_artifact", &[0, Side::stack_number(stack)])?,
+                }
+                artifact.write(out.writer)
+            }
+            Self::IsDead(name) => out.text("is_dead", name),
+            Self::IsImprisoned(name) => out.text("is_imprisoned", name),
+            Self::PlayerIsAlignment(player, kind) => {
+                out.player("is_alignment", *player)?;
+                out.writer.u8(*kind)
+            }
+            Self::PlayerIsColour(player, colour) => {
+                out.player("is_color", *player)?;
+                Colour::write_owner(*colour, out.writer)
+            }
+            Self::PlayerIsComputer(player) => out.player("is_computer", *player),
+            Self::PlayerIsEliminated(player) => out.player("is_eliminated", *player),
+            Self::PlayerIsHuman(player) => out.player("is_human", *player),
+            Self::OwnsHero(player, name) => out.player_text("owns_hero", *player, name),
+            Self::OwnsTown(player, name) => out.player_text("owns_town", *player, name),
+        }
+    }
+}
+
+/// A boolean with the version that its whole tree was written with, as quests have it.
+#[derive(Clone, Copy, Debug)]
+pub struct Condition<'a> {
+    /// The version. The game takes any number.
+    pub version: u16,
+    /// What must be true.
+    pub expression: Boolean<'a>,
+}
+
+impl<'a> Condition<'a> {
+    pub(crate) fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         let version = reader.u16()?;
-        Self::read(reader, Place::top(version))
+        Ok(Self { version, expression: Boolean::read(reader, Place::top(version))? })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        self.expression.write(writer, self.version)
     }
 }
 
@@ -549,7 +861,7 @@ pub enum Numeric<'a> {
     Literal(i32),
     /// `var`: a variable.
     Variable(&'a [u8]),
-    /// `neg`: the other sign.
+    /// `neg`: the other sign by its name, but the game gives 1 for 0 and 0 for all others (`0x0081fc20`).
     Negative(Parts<'a, Numeric<'a>>),
     /// `+`
     Sum(Parts<'a, Numeric<'a>>),
@@ -557,9 +869,9 @@ pub enum Numeric<'a> {
     Difference(Parts<'a, Numeric<'a>>),
     /// `*`
     Product(Parts<'a, Numeric<'a>>),
-    /// `/`
+    /// `/`. The game gives the second number, or 1 if the quotient is 0 (`0x0081fbe0`).
     Quotient(Parts<'a, Numeric<'a>>),
-    /// `%`
+    /// `%`. The game gives the second number, or 1 if the remainder is 0 (`0x0081fc00`).
     Remainder(Parts<'a, Numeric<'a>>),
     /// `rand`: any number from the first to the second; the first is not below 0, the second not below the first.
     Random(i32, i32),
@@ -585,7 +897,7 @@ pub enum Numeric<'a> {
     Mastery(HeroTarget, Skill),
     /// `materials`: how much a player has of one of the seven materials.
     Materials(PlayerTarget, u8),
-    /// `player`: number of a player.
+    /// `player`: number of a player by its name, but the game gives 0 for everybody.
     Player(PlayerTarget),
 }
 
@@ -629,5 +941,48 @@ impl<'a> Numeric<'a> {
             b"player" => Self::Player(player(reader)?),
             _ => return Err(Why::Word { at: word.at, what: WHAT }.into()),
         })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        let mut out = Out { writer, version };
+        match self {
+            Self::Literal(number) => {
+                out.word("lit")?;
+                out.writer.i32(*number)
+            }
+            Self::Variable(name) => out.text("var", name),
+            Self::Negative(part) => out.numerics("neg", part),
+            Self::Sum(parts) => out.numerics("+", parts),
+            Self::Difference(parts) => out.numerics("-", parts),
+            Self::Product(parts) => out.numerics("*", parts),
+            Self::Quotient(parts) => out.numerics("/", parts),
+            Self::Remainder(parts) => out.numerics("%", parts),
+            Self::Random(first, last) => {
+                out.word("rand")?;
+                out.writer.i32(*first)?;
+                out.writer.i32(*last)
+            }
+            Self::Day => out.word("day"),
+            Self::DayOfWeek => out.word("dow"),
+            Self::Week => out.word("week"),
+            Self::WeekOfMonth => out.word("wom"),
+            Self::Month => out.word("month"),
+            Self::Creatures(side, kind) => {
+                out.numbers("creatures", &[side.number()])?;
+                kind.write16(out.writer)
+            }
+            Self::AllCreatures(side) => out.numbers("total_creatures", &[side.number()]),
+            Self::AllHeroes(side) => out.numbers("total_heroes", &[side.number()]),
+            Self::Level(hero) => out.numbers("exp_level", &[hero.number()]),
+            Self::Mastery(hero, skill) => {
+                out.numbers("mastery", &[hero.number()])?;
+                skill.write8(out.writer)
+            }
+            Self::Materials(player, material) => {
+                out.player("materials", *player)?;
+                out.writer.u8(*material)
+            }
+            Self::Player(player) => out.player("player", *player),
+        }
     }
 }

@@ -2,3 +2,4 @@
 name	hash	note
 t_adventure_frame::can_act() const	d0ba5214cf36	read: Complete only
 t_adventure_frame::get_path_finder() const	da1cc096dcc3	size and calls equal to 2002
+t_win_lose_window::get_bink_pos()	e2f504317785	size and calls equal to 2002

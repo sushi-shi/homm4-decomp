@@ -368,8 +368,12 @@ class Bench:
         ties = [(one, other) for one, other in zip(page.one.choices, page.one.choices[1:])
                 if (one.priority, one.place) == (other.priority, other.place) and CONSTANT in (one.variable.kind, other.variable.kind)]
         if ties:
-            for more in range(1, LISTS):
-                yield Force("symbols", more, says=f"{more} variables more in front of the function", unit=True)
+            yield from self.symbols()
+
+    @staticmethod
+    def symbols() -> Iterable[Force]:
+        for more in range(1, LISTS):
+            yield Force("symbols", more, says=f"{more} variables more in front of the function", unit=True)
 
     # ---- the search
 
@@ -388,6 +392,8 @@ class Bench:
                 states = self.nearest([more for one in fresh for more in self.decisions(one)], known)
                 if not states[0].exact and all(id(one) in done for one in states) or self.runs > RUNS:
                     break
+            if not states[0].exact and self.runs + LISTS <= RUNS:       # a static of a copied function shows no tie of its own
+                states = self.nearest([states[0].forces + (one,) for one in self.symbols()], states)
             now, others = states[0], self.others
             now = self.fewer(now)
             verdict.forces, verdict.others = list(now.forces), others

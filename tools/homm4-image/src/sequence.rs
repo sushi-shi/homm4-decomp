@@ -1,6 +1,6 @@
 //! Frames with shadows: the pictures of actors and objects.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::layer::{compare, text};
 use crate::{refuse, Error, Layer, Layers, Opacity, Point, Rect, Refusal, Surface};
@@ -123,6 +123,38 @@ impl<'a> ImageSequence<'a> {
         Ok(sequence)
     }
 
+    /// Writes the sequence with its version, as it was read.
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        if self.version >= 3 {
+            let [image, shadow] = [Part::Image, Part::Shadow].map(|part| self.base_number(part));
+            writer.u16(if image.is_some() || shadow.is_some() { 2 } else { 1 })?;
+            for number in [image, shadow] {
+                writer.count16(number.unwrap_or(0xFFFF))?;
+            }
+        }
+        self.write_version(writer)
+    }
+
+    /// Writes what follows the version.
+    pub(crate) fn write_version(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.layers.write(writer)?;
+        self.offset.write(writer)?;
+        if self.version == 1 {
+            writer.string16(self.owner)?;
+        }
+        Ok(())
+    }
+
+    /// Number of the last base layer among the layers that are used, in the order of the file.
+    fn base_number(&self, part: Part) -> Option<usize> {
+        let used = self.layers.iter().map(|layer| Role::of(layer.name)).filter(|role| !matches!(role, Role::Unused));
+        used.enumerate()
+            .filter(|(_, role)| matches!(role, Role::Base(of) if *of == part))
+            .last()
+            .map(|(number, _)| number)
+    }
+
     fn numbers(&self, wanted: Part) -> impl Iterator<Item = u32> + 'a {
         let words = self.layers.iter().filter_map(move |layer| match Role::of(layer.name) {
             Role::Frames(part, words) if part == wanted => Some(words),
@@ -223,6 +255,23 @@ impl<'a> ActorSequence<'a> {
             }
         }
         Ok(Self { image, version, left, owners })
+    }
+
+    /// Writes the sequence as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        if self.version < 2 {
+            return self.image.write_version(writer);
+        }
+        self.image.write(writer)?;
+        writer.u16(self.left)?;
+        self.owners().try_for_each(|(name, uses)| {
+            writer.string16(name)?;
+            writer.u16(uses)
+        })
     }
 
     /// The names of those that use the sequence, and how often. Version 1 has one owner in the image sequence.

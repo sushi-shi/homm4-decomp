@@ -60,7 +60,7 @@ void t_button_group::set_visible(bool visible)
 		(*current)->set_visible(visible);
 }
 
-// Dead in retail (never called): shows or hides one button.
+// Dead in retail (never called).
 void t_button_group::set_visible(int index, bool visible)
 {
 	m_buttons[index]->set_visible(visible);

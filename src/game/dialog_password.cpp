@@ -80,7 +80,8 @@ t_dialog_password::~t_dialog_password()
 // one is no inline function.
 void t_dialog_password::cancel_clicked()
 {
-	close_with_result(0);
+	m_modal_result = 0;
+	close();
 }
 
 VA(0x006ee140, 0x175)

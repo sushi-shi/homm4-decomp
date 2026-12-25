@@ -1663,7 +1663,7 @@ void t_army::execute_script(t_army_scriptable_event event_type, t_army* other_ar
 		t_abstract_script_action::clear_removal();
 		event = new t_ownable_built_in_event;
 	}
-	get_map()->process_continuous_events(frame.get());
+	get_map()->process_continuous_events(frame);
 	frame->update();
 }
 

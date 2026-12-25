@@ -115,7 +115,7 @@ void t_dialog_coliseum::cancel_clicked()
 	close();
 }
 
-// Folded with t_dialog_choose_lord::close_dialog.
+// Evidence: folded with t_dialog_choose_lord::close_dialog.
 void t_dialog_coliseum::close_dialog()
 {
 	if (is_open())

@@ -101,7 +101,7 @@ void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const&
 				return;
 			play_music(music);
 		}
-		execute_script(k_garrison_event_attacked, army);
+		execute_script(k_garrison_event_begin_combat, army);
 
 		t_counted_ptr<t_combat_context> context;
 
@@ -109,7 +109,7 @@ void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const&
 		run_combat(*context, false, false);
 		return;
 	}
-	execute_script(k_garrison_event_captured, army);
+	execute_script(k_garrison_event_lose_combat, army);
 	visit(army, frame, *this);
 }
 
@@ -119,17 +119,17 @@ void t_adv_abandoned_mine::on_combat_end(t_army* army, t_combat_result result, t
 	frame->update_army(army);
 	if (attacker_lost(result))
 	{
-		execute_script(k_garrison_event_defended, army);
+		execute_script(k_garrison_event_win_combat, army);
 		return;
 	}
-	execute_script(k_garrison_event_captured, army);
+	execute_script(k_garrison_event_lose_combat, army);
 	visit(army, frame, losses[1]);
 }
 
 VA(0x00424380, 0xa0c)
 void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creature_array& losses)
 {
-	execute_script(k_garrison_event_visited, army);
+	execute_script(k_garrison_event_entered, army);
 	frame->update_army(army);
 	get_map()->process_continuous_events(frame);
 
@@ -333,7 +333,7 @@ bool t_adv_abandoned_mine::write_events(std::streambuf& stream) const
 	int                         count;
 
 	put<unsigned short>(stream, t_abstract_script_action::get_version());
-	for (event_type = k_garrison_event_attacked; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
+	for (event_type = k_garrison_event_begin_combat; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 	{
 		if (!m_built_in_events[event_type]->write(stream))
 			return false;
@@ -412,7 +412,7 @@ bool t_adv_abandoned_mine::read_events(std::streambuf& stream, int version)
 	if (version >= 2)
 	{
 		script_version = get<unsigned short>(stream);
-		for (event_type = k_garrison_event_attacked; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
+		for (event_type = k_garrison_event_begin_combat; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 		{
 			t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 

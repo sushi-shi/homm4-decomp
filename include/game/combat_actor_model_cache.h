@@ -1,4 +1,5 @@
-// The models of what stands on the battlefield, by their size.
+// The models of what stands on the battlefield: creatures, heroes and missiles, for every size that
+// is asked for.
 #ifndef COMBAT_ACTOR_MODEL_CACHE_H
 #define COMBAT_ACTOR_MODEL_CACHE_H
 

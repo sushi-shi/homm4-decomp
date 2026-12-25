@@ -131,6 +131,11 @@ static t_creature_type k_necromancy_creatures[] = {k_creature_skeleton, k_creatu
 
 // Raises undead from the creatures that the enemy has lost. The hero who did it is
 // stored even if nobody rises.
+//
+// The skill turns a part of the experience that the dead were worth into undead, up to a limit that
+// grows by a tenth with each level: with basic Necromancy a hero of level 6 raises undead worth at
+// most 40 + 40 * 5 / 10 = 60. They are of the best kind that the mastery allows and one of which
+// the experience pays for, and never more than creatures have died.
 VA(0x007fbb50, 0x1dc)
 void do_necromancy(t_creature_array& army, t_player* player, t_creature_array const& losses, t_hero** hero,
                    t_creature_array& raised)
@@ -303,8 +308,8 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 {
 	try
 	{
-		t_network_message*               message = new t_network_message(k_message_combat_report);
-		t_counted_ptr<t_network_message> message_ptr = message;
+		t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_report);
+		t_network_message*               message = message_ptr;
 		int                              i;
 
 		for (i = 0; i < 2; i++)
@@ -403,8 +408,7 @@ static void kill_heroes(t_creature_array& army)
 // town come back to life, and if the combat was in a town those of the winner too, or of
 // the defender if both lost.
 //
-// Evidence: the debug map has enum_incr of the sides first in this unit; with it the budget of the
-// inliner ends where the game's does.
+// Evidence: the debug map has enum_incr of the sides first in this unit.
 VA(0x007fcdb0, 0x780)
 void post_process_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses, t_combat_result result,
                                  t_window* window, t_town const* town, t_combat_escape_data const& escape_data)
@@ -586,31 +590,37 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 		point = escape_data.get_position(k_town_for_retreat + k_combat_side_attacker);
 		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_attacker);
 		retreat_army(map, *armies[0], players[0], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_defender_retreated:
 		point = escape_data.get_position(k_town_for_retreat + k_combat_side_defender);
 		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_defender);
 		retreat_army(map, *armies[1], players[1], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_attacker_surrendered:
 		point = escape_data.get_position(k_town_for_surrender + k_combat_side_attacker);
 		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_attacker);
 		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_defender_surrendered:
 		point = escape_data.get_position(k_town_for_surrender + k_combat_side_defender);
 		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_defender);
 		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_attacker_used_town_gate:
 		point = escape_data.get_position(k_town_for_gate + k_combat_side_attacker);
 		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_attacker);
 		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_defender_used_town_gate:
 		point = escape_data.get_position(k_town_for_gate + k_combat_side_defender);
 		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_defender);
 		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_attacker_defeated:
 		check_for_prisoners(*armies[1], players[1], *armies[0], players[0], location, town, artifacts, keeps_artifacts);
@@ -656,8 +666,10 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 
 static void send_prisoner_message(t_player* player, std::string const& heroes, std::string const& town);
 
-// The heroes of the loser are taken to the town of the combat, or to the one of the
-// winner that is next to it.
+// The heroes of the loser come back to life as prisoners, in the town of the combat or in the
+// town of the winner that is nearest to it. An army without a living hero does not take the
+// town of the combat (t_town::captured), so that one does not count then. The heroes of
+// neutral creatures are gone.
 VA(0x007fde50, 0x553)
 static void check_for_prisoners(t_creature_array& winner, t_player* winner_player, t_creature_array& loser,
                                 t_player* loser_player, t_adv_map_point const& location, t_town* town,
@@ -780,6 +792,8 @@ static void grab_artifacts(t_creature_array** armies, t_artifact_list& artifacts
 	strip_artifacts(*armies[1], artifacts);
 }
 
+// Puts what is left of the army at its town. Which town that is was settled before the combat
+// (t_combat_escape_data::find_towns).
 VA(0x007fe5c0, 0x13e)
 static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array* army, t_player* player,
                                           t_adv_map_point const& point, unsigned int const& town_id,
@@ -806,7 +820,8 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
 	}
 }
 
-// Only the heroes get away, all but dead, and they have little movement left.
+// Only the heroes get away, all but dead, and with no more than 3.1 points of movement (the game
+// counts in hundredths).
 VA(0x007fe700, 0x8d)
 static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
                          unsigned int const& town_id, t_counted_ptr<t_army>& new_army)

@@ -47,8 +47,8 @@ inline t_script_has_artifact::t_script_has_artifact()
 }
 
 template <>
-class t_script_boolean_expression<k_expression_has_artifact>
-	: public t_script_boolean_expression_base<k_expression_has_artifact, t_script_has_artifact>
+class t_script_boolean_expression<k_script_boolean_has_artifact>
+	: public t_script_boolean_expression_base<k_script_boolean_has_artifact, t_script_has_artifact>
 {
 };
 

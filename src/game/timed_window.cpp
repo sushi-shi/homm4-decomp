@@ -37,7 +37,9 @@ void t_timed_window::add_child(t_window* child)
 	move_screen_rect(rect, false);
 }
 
-// A window that is to move only across or only up stays where it is.
+// Retail bug: a window that is to move only across or only up stays where it is. A text over the
+// battlefield that would leave it at the left or at the top loses this part of its movement, and
+// with it the other one.
 VA(0x0088cb70, 0xc2)
 void t_timed_window::on_idle()
 {

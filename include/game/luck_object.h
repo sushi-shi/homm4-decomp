@@ -1,6 +1,6 @@
 // The objects that give each creature of an army more luck or morale until its next battle.
 //
-// Evidence: every function of the classes; the function tables show which of them are virtual.
+// Evidence: the function tables show which of the functions are virtual.
 #ifndef LUCK_OBJECT_H
 #define LUCK_OBJECT_H
 

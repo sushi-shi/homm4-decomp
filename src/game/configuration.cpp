@@ -14,8 +14,8 @@ class t_registry_key
 {
 public:
 	t_registry_key(bool for_user, char const* name);
-	t_registry_key(HKEY parent, char const* name);
-	t_registry_key(t_registry_key const& parent, char const* name);
+	t_registry_key(HKEY parent, char const* name); // Dead in retail (never called)
+	t_registry_key(t_registry_key const& parent, char const* name); // Dead in retail (never called)
 	~t_registry_key();
 
 	bool get_int(char const* name, int& value) const;
@@ -98,6 +98,9 @@ void t_registry_key::set_value(char const* name, char const* value)
 }
 
 // Makes the key if there is none.
+//
+// Retail bug: nobody asks whether that worked. If it did not, m_key has no value, and the functions
+// above go on with it.
 void t_registry_key::open(HKEY parent, char const* name)
 {
 	DWORD disposition;

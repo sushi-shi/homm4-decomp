@@ -18,7 +18,8 @@ homm4 debt --write-readme           # the page of all kinds, docs/todos/reconstr
 ```
 
 `homm4 build --fast` prints new places of three kinds at once: devices for the inliner, bare blocks, and comparisons
-with `true` or `false`. For what no scan sees there is the [era-review](../../.agents/skills/era-review/SKILL.md) skill.
+with `true` or `false`. It also names a [flagged lever](levers.md) without a row and a row without a flag. For what no scan
+sees there is the [era-review](../../.agents/skills/era-review/SKILL.md) skill.
 
 ## How a place is closed
 

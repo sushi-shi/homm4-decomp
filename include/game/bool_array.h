@@ -1,4 +1,4 @@
-// An array of flags that is kept in maps and saved games.
+// An array of flags that is kept in maps and saved games, with a byte for each.
 //
 // Evidence: the debug map has the names of the class and its two functions; read adds elements of
 // one byte with vector::insert, so the base is an ordinary std::vector<bool>.

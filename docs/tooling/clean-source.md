@@ -1,0 +1,76 @@
+# The source branch
+
+`source-complete-3.0` is the C++ of the game for readers who do not know the executable: ordinary source without the marks of the
+decompilation, with a build of its own that gives the same program. It follows the source branch of Heroes III, from its folders to the
+names of its commands. `homm4 clean` makes it from this branch, and nobody edits it by hand: what is wrong there is put right here.
+
+```sh
+homm4 clean                                  # write build/clean and say what was left out
+homm4 clean --sentences evidence             # list the sentences that one rule left out; without a name those of all rules
+homm4 clean --verify                         # build it and compare every object and the image with ours
+homm4 clean --publish source-complete-3.0    # commit it on the local branch; nothing is pushed
+```
+
+```
+ src/  include/  vendor/ ------- comments, claims, blank lines --+
+ config/retail/imports/ ----------------> src/libraries/ --------+
+ units.toml  link-order.tsv  link.py  vendor.py --> CMakeLists --+--> build/clean/ --publish--> source-complete-3.0
+ projects.py --------------------------> *.dsw, *.dsp -----------+         |
+ docs/ --------------------------------> guide pages ------------+       verify --> build/clean-exact/
+ scripts/homm4/clean/project/ ---------- as it is ---------------+
+```
+
+## What changes in the code
+
+Only comments, the claims `VA(...)` and `DATA(...)`, the include of `va.h` and the blank lines round them. For each file the command
+compares the lines of code before and after, and stops if one differs. A `#line` stays: the number behind it stands in the program.
+
+Comments go by rules, one sentence at a time ([comments.py](../../scripts/homm4/clean/comments.py)):
+
+| Comment here | There |
+| --- | --- |
+| a paragraph that starts with `Evidence:` | goes |
+| a sentence with an address, the debug build, another version, LINK, the inliner's tuples, a name that is ours | goes, or ends where that begins |
+| `// SIZE(type, bytes)` | goes |
+| `Dead in retail (never called)` and its like | `Never called`, `Never read`, `Unreachable`, `Unused`, `Redundant`, `Debug only` |
+| `Retail bug:` | stays |
+| `FLAGGED FOR CLEANUP (accepted for 100%): X. ...` | `Ours, not proven: X.` |
+| `FLAGGED FOR CLEANUP (a placeholder): X. ...`, `PLACEHOLDER (...): X. ...` | `A placeholder: X.` |
+| `X is chosen, not proven: ...`, also behind `Evidence:` | `X is ours, not proven.` |
+
+So a comment here keeps what the game does and what we know about it in different paragraphs, the second behind `Evidence:`. If a
+sentence is missing there or makes no sense, divide the comment here; the rules need no exception for it. The command also stops when
+one of our words or addresses is left, and when a link of a page leads nowhere.
+
+The pages of `docs/` are made from ours ([guide.py](../../scripts/homm4/clean/guide.py)), without addresses and witnesses, so that each
+fact is written once. The README, the page about the exact build, `flake.nix`, the CMake files and the tools of the branch are in
+[project/](../../scripts/homm4/clean/project).
+
+## Libraries
+
+Bink's and Miles's import libraries are made as here. SmartHeap and one function of Miles are not free. The usual build has two small
+files for them, `src/libraries/smartheap.cpp` on top of the C runtime and `miles.cpp`. The exact build cuts them out of the reader's own
+executable, by the tables of `cmake/stand-ins/`: places, names and relocations of the objects that `homm4 link` uses, without a byte of
+them.
+
+## The exact build
+
+It repeats what our build has and the sources do not show: folder names, the clock of each source, the C runtime of the linker, and
+some lines. Clean files give the same code as ours, but in 111 of the 656 objects in another order, for two reasons:
+
+- Behind line 127 the compiler needs two bytes more for the number of a line, and that moves functions against those of the precompiled
+  header. A clean file has fewer lines.
+- `va.h` takes memory in the compiler, which writes some types in the order of their addresses. An empty header is not enough, the names
+  of its two macros must be there; that they are used does not matter.
+
+`cmake/exact-lines.tsv` says where the exact build puts empty lines and `#include "va.h"` into its own copies of the files. The usual
+build does without.
+
+`homm4 clean --verify` needs up-to-date objects (`homm4 build`) and compares the image if `homm4 link` was run after them. It leaves out
+what LINK does not read: line numbers, which ours have from `/Zd`, the time in the header, and the numbers of the compiler's labels.
+
+## Publishing
+
+`--publish` wants a checkout without changes. It commits on top of the last commit of the branch and names the commit that the tree was
+made from. It refuses a branch that is checked out or that has a commit of another origin. `decomp-complete-3.0` stays the default
+branch until the program is identical.

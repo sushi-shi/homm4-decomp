@@ -61,8 +61,7 @@ t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_heade
 	t_screen_rect parent_rect;
 	t_screen_rect rect;
 
-	// Evidence: the debug build keeps the place and does not use it.
-	t_help_block const& shared_help_block = get_help_block("shared");
+	t_help_block const& shared_help_block = get_help_block("shared"); // Dead in retail (never read)
 
 	t_help_block const& help_block = get_help_block("file_open");
 	int                 i;
@@ -270,7 +269,7 @@ void t_new_map_options_dialog::set_difficulty(t_difficulty difficulty)
 		m_difficulty_left_button->enable(false);
 	else
 		m_difficulty_left_button->enable(true);
-	if (m_difficulty == k_difficulty_heroic)
+	if (m_difficulty == k_difficulty_champion)
 		m_difficulty_right_button->enable(false);
 	else
 		m_difficulty_right_button->enable(true);
@@ -281,7 +280,7 @@ void t_new_map_options_dialog::options_increase_difficulty(t_button* button)
 {
 	enum_incr(m_difficulty);
 	if (m_difficulty >= k_difficulty_count)
-		m_difficulty = k_difficulty_heroic;
+		m_difficulty = k_difficulty_champion;
 	set_difficulty(m_difficulty);
 }
 
@@ -414,6 +413,9 @@ static t_external_string const k_text_win_condition("new_map_win_condition.misc"
 DATA(0x00ac0528)
 static t_external_string const k_text_loss_condition("new_map_loss_condition.misc");
 
+// Gives each color of the map a line, in the order of t_compare_setups, and numbers the teams in
+// that order. Only one name is there at first, so the first color that a human can play gets the
+// human, and the computer plays the others.
 VA(0x007c0e60, 0x5a5)
 void t_new_map_options_dialog::set_controls()
 {
@@ -468,7 +470,7 @@ void t_new_map_options_dialog::set_controls()
 				setup.name = m_names.back();
 				m_names.pop_back();
 			}
-			else
+			else // Dead in retail (never reached): the condition above asks for a name too
 				setup.name = k_text_player.get() + format_string(" %i", i);
 		}
 		else
@@ -574,6 +576,10 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 	return button;
 }
 
+// The line of a player has a box to tick for a human, the name, a flag in the color of
+// the player with the sign of the alignment on it, arrows to change both, and the flag of
+// the team with its number.
+//
 // Evidence: with the rectangles and points that the frame of the debug build has room for, this
 // build and the Chinese edition both need two texts with set_justification, four with
 // set_center_horizontal, and m_background as a t_window. Chosen, not proven: which two texts, and
@@ -674,8 +680,8 @@ void t_new_map_options_dialog::create_controls()
 	set_help(m_difficulty_right_button.get(), campaign_help_block, "player_difficulty_right");
 
 	// Evidence: the debug build constructs fourteen rectangles and points here. Its frame
-	// has room near the front for the two unused ones only as points; the names of the
-	// five unused ones are ours.
+	// has room near the front for name_point and team_point only as points; the names of
+	// the five unused ones are ours.
 	t_screen_rect                name_rect;
 	t_screen_rect                name_text_rect;        // Dead in retail (never used)
 	t_screen_rect                color_rect;
@@ -756,7 +762,7 @@ void t_new_map_options_dialog::create_controls()
 			= new t_toggle_button(g_checkbox.get(), checkbox_rect.top_left(), controls.window, false, "");
 		handler = add_2nd_argument(bound_handler(*this, &t_new_map_options_dialog::human_checkbox_click), i);
 		controls.human_checkbox->set_click_handler(handler);
-		player_box_point.y += window_rect.height();
+		player_box_point.y += window_rect.height(); // Dead in retail (never read)
 	}
 	set_difficulty(m_difficulty);
 }

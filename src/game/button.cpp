@@ -90,9 +90,6 @@ bool t_button::is_contained(t_screen_point point) const
 }
 
 // Prefers a visible child to a hidden one.
-//
-// Evidence: the debug build reads m_transparency at the end; the release code needs the accessor,
-// which changes what the compiler expands before it.
 VA(0x005a0a80, 0x175)
 t_window* t_button::get_child(t_screen_point point, bool even_if_hidden)
 {
@@ -138,6 +135,8 @@ bool t_button::key_down(t_key_event event)
 	return t_window::key_down(event);
 }
 
+// Retail bug: calls key_down where key_press is meant. The children of a button are images and
+// texts, and none of them listens to either.
 VA(0x005a0da0, 0x25)
 bool t_button::key_press(char character)
 {

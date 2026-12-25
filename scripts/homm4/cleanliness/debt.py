@@ -11,10 +11,9 @@
 
 A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two files because the original
 had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
-detail as well, as in --sites. A function with a flagged lever needs no such row: docs/cleanup/levers.md lists it, and its devices for
-the inliner and bare blocks count as kept.
+detail as well, as in --sites. What moves the inliner in a function that is flagged or has a chosen form is kept by that comment.
 
-    build/shared/debt/ (scan.py), the texts, config/retail, docs/cleanup/levers.md  -->  this table, docs/todos/reconstruction_debt.md
+    build/shared/debt/ (scan.py), the texts, config/retail, docs/cleanup/levers.md, the debug objects  -->  this table, docs/todos/reconstruction_debt.md
 """
 from __future__ import annotations
 
@@ -24,21 +23,24 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from fnmatch import fnmatchcase
 from functools import cache
 from pathlib import Path
 
-from homm4.cleanliness import scan
+from homm4.cleanliness import levers, scan
 from homm4.core import tables, tsv
 from homm4.core.project import ROOT
 
 REVIEWS = ROOT / "config/reviews/debt.tsv"
 READ = ROOT / "config/reviews/files.tsv"
 PAGE = ROOT / "docs/todos/reconstruction_debt.md"
-LEVERS = ROOT / "docs/cleanup/levers.md"
 #: Kind -> what it means. The order is that of the table.
 KINDS = {
+    "flagged": "a lever that makes its function exact, or a body of ours for a lost one; each has a row in docs/cleanup/levers.md",
+    "chosen form": "a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals",
     "proven name": "a variable, class or assert of the debug build that no source has under this name",
+    "call 2002 lacks": "an inline function that the debug build has first in a later object, or nowhere, and a sister of it here",
     "0 or 1 as bool": "a number where a bool is wanted",
     "true or false as number": "a bool where a number is wanted",
     "number for an enum": "a case or a comparison with a bare number although the other side is an enum",
@@ -63,7 +65,6 @@ KINDS = {
     "comma operator": "outside of the head of a for",
     "condition as statement": "c ? f() : g();",
     "compiler expansion": "written out although the compiler writes it",
-    "flagged lever": "a lever with its flag that docs/cleanup/levers.md does not list, or a row there without a flag",
     "evidence": "an Evidence paragraph longer than six lines",
     "address in a comment": "outside of an Evidence paragraph",
     "score in a comment": "a percentage, or what makes a function exact",
@@ -71,13 +72,14 @@ KINDS = {
     "said to be unused": "a comment that calls something unused, without the heading Dead in retail",
     "dead code": "a function without a claim and without that heading whose name stands nowhere else, or a heading in other words",
 }
+#: Kind -> what finds its places. The packages behind this one fill it: homm4.sema.debt, which is the command.
+LATER: dict[str, Callable[[list[str]], list[tuple[str, str, int, str]]]] = {}
 #: What `homm4 build --fast` shows at once: kind -> details, or all of them. These forms cost units of the inliner's budget.
 WATCHED = {scan.DEVICE: (), "bare block": (), "true or false as number": ("compared",)}
 ADDRESS = re.compile(r"\b0x00[0-9a-f]{6}\b|\b0x[4-9a][0-9a-f]{5}\b", re.I)
 SCORE = re.compile(r"\b\d+(\.\d+)?%|\b(stays?|makes?|keeps?|is|are|becomes?) (not )?exact\b|\bbyte[- ]exact\b", re.I)
-#: The comment above a function that is exact only with a lever.
-FLAG = "FLAGGED FOR CLEANUP (accepted for 100%)"
 UNUSED = re.compile(r"\b(not|never|un)[ -]?(used|read)\b", re.I)
+CHOICE = re.compile(r"\bchosen(?: for the match)?,?(?: and)? not proven\b", re.I)
 #: The words of Heroes III, so that a search finds all of a kind.
 DEAD = re.compile(r"Dead in retail \((never (read|called|reached|used)|redundant|debug build only)\)")
 
@@ -97,49 +99,17 @@ def comments(name: str, text: str, sites: dict[str, list]) -> None:
             for number, line in enumerate(block, start + 1):
                 if ADDRESS.search(line) and not evidence:
                     sites["address in a comment"].append(("", name, number, line))
-                if SCORE.search(line.replace(FLAG, "")):
+                if SCORE.search(line.replace("(accepted for 100%)", "")):
                     sites["score in a comment"].append(("in evidence" if evidence else "", name, number, line))
         at = max(at, start + 1)
     for number, line in enumerate(lines, 1):
         if (comment := line.partition("//")[2]) and UNUSED.search(comment) and not re.match(r"\s*(Retail bug|Evidence)\b", comment) \
                 and "Dead in retail" not in comment:
             sites["said to be unused"].append(("", name, number, line.strip()))
+        if CHOICE.search(comment):
+            sites["chosen form"].append(("for the match" if levers.CHOSEN.search(line) else "among equals", name, number, line.strip()))
         if "Dead in retail" in comment and not DEAD.search(comment):
             sites["dead code"].append(("other words", name, number, line.strip()))
-
-
-def flagged(text: str) -> list[tuple[int, int, int]]:
-    """(address, line of the flag, last line) of each function with a flagged lever."""
-    lines, found = text.split("\n"), []
-    for number, line in enumerate(lines, 1):
-        if FLAG in line:
-            claim = next((at for at in range(number, len(lines)) if not lines[at].startswith("//")), number)
-            address = re.match(r"VA\((0x[0-9a-f]+),", lines[claim]) if claim < len(lines) else None
-            end = next((at for at in range(claim, len(lines)) if lines[at].startswith("}")), claim)
-            found.append((int(address[1], 16) if address else 0, number, end + 1))
-    return found
-
-
-def levers(sites: dict[str, list]) -> dict[str, list]:
-    """Compare the flags with the list, and take out of `sites` what a listed lever consists of."""
-    listed = {int(row[1], 16): row[0] for row in re.finditer(r"^\| `(0x[0-9a-f]+)`.*$", LEVERS.read_text(), re.M)}
-    within, flags = defaultdict(list), set()
-    for path, text in scan.texts().items():
-        for address, first, last in flagged(text):
-            name = str(path.relative_to(ROOT))
-            flags.add(address)
-            if address in listed:
-                within[name].append((first, last))
-            else:
-                sites["flagged lever"].append(("not in the list", name, first, text.split("\n")[first - 1]))
-    sites["flagged lever"] += [("no flag", str(LEVERS.relative_to(ROOT)), 0, listed[address]) for address in listed.keys() - flags]
-    kept = {"flagged lever": [("", name, first, scan.texts()[ROOT / name].split("\n")[first - 1], "docs/cleanup/levers.md says what is known.")
-                              for name, places in within.items() for first, _ in places]}
-    for kind in (scan.DEVICE, "bare block"):
-        inside = [site for site in sites[kind] if any(first <= site[2] <= last for first, last in within[site[1]])]
-        kept[kind] = [(*site, f"A flagged lever: {LEVERS.relative_to(ROOT)}.") for site in inside]
-        sites[kind] = [site for site in sites[kind] if site not in inside]
-    return kept
 
 
 def unclaimed(sites: dict[str, list]) -> None:
@@ -316,13 +286,10 @@ def proven(sites: dict[str, list]) -> None:
 
 
 def devices(names: list[str]) -> list[str]:
-    """One line for each of these units that has a place of WATCHED which nobody has reviewed. `homm4 build --fast` prints it."""
+    """What `homm4 build --fast` prints about these units: levers without a row or a flag, and one line for each unit that has a place of
+    WATCHED which nobody has reviewed."""
     headers = {path: unit for unit, paths in scan.owners().items() for path in paths}
-    rows, lines = tsv.read(REVIEWS), []
-
-    def lever(file: str, line: int) -> bool:
-        return any(first <= line <= last for _, first, last in flagged(scan.texts()[ROOT / file]))
-
+    rows, lines = tsv.read(REVIEWS), levers.unpaired(names)
     for name in names:
         if name not in scan.units():
             continue
@@ -331,7 +298,7 @@ def devices(names: list[str]) -> list[str]:
         own = {str(path.relative_to(ROOT)) for path in (scan.units()[name], header)}
         found = [site for unit in sorted(read) for site in scan.read(unit)["sites"]
                  if site[2] in own and site[1] != scan.SAID and (site[1] in WATCHED.get(site[0], ()) or WATCHED.get(site[0]) == ())
-                 and not any(stays(row, *site[:3], site[4]) for row in rows) and not lever(*site[2:4])]
+                 and not levers.inside(site[2], site[3]) and not any(stays(row, *site[:3], site[4]) for row in rows)]
         if found:
             groups = defaultdict(list)
             for kind, detail, file, line, _ in found:
@@ -347,9 +314,12 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     written(sites)
     twice(records, sites)
     proven(sites)
+    for kind, find in LATER.items():
+        sites[kind] += find(names)
     unclaimed(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):
         comments(str(path.relative_to(ROOT)), scan.texts()[path], sites)
+    sites["flagged"] = [("", flag.file, flag.line, flag.text) for flag in levers.flags()]
     # The whole line, so that a row can ask for what the comment says.
     lines = {ROOT / file: scan.texts()[ROOT / file].splitlines() for _, file, _, _ in sites["placeholder"]}
     sites["placeholder"] = [(detail, file, number, lines[ROOT / file][number - 1].strip())
@@ -365,8 +335,9 @@ def stays(row: dict[str, str], kind: str, detail: str, file: str, text: str) -> 
 
 
 def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
-    """Take out what config/reviews/debt.tsv keeps, and how many rows keep nothing: the command then fails."""
-    kept, spent = {kind: [] for kind in KINDS} | levers(sites), 0
+    """Take out what config/reviews/debt.tsv and the flags keep, and how many rows keep nothing or levers lack a flag or a row: the
+    command then fails."""
+    kept, spent = {kind: [] for kind in KINDS}, 0
     for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
         kind = row["kind"].partition(":")[0]
         if kind not in KINDS:
@@ -382,7 +353,13 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
     said = [site for site in sites[scan.DEVICE] if site[0] == scan.SAID]
     kept[scan.DEVICE] += [(*site, "The source says that nobody reads it.") for site in said]
     sites[scan.DEVICE] = [site for site in sites[scan.DEVICE] if site[0] != scan.SAID]
-    return kept, spent
+    for kind in WATCHED:
+        flagged = [site for site in sites[kind] if levers.inside(*site[1:3])]
+        kept[kind] += [(*site, "The comment above the function says why.") for site in flagged]
+        sites[kind] = [site for site in sites[kind] if site not in flagged]
+    for line in (wrong := levers.unpaired()):
+        print(f"[debt] {line}", file=sys.stderr)
+    return kept, spent + len(wrong)
 
 
 def page(sites: dict[str, list], kept: dict[str, list]) -> str:

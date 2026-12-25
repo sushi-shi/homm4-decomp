@@ -5,6 +5,6 @@ create_creature_button(t_button *, t_screen_point &, const std::string &, t_cach
 t_skeleton_transformer_window::close_click(t_button *)	b59a9b1054ba	read beside 2002, no difference
 t_skeleton_transformer_window::close_dialog()	aaaf3f749454	Not in 2002: t_adventure_frame_listener is Complete's. No helper: is_open and close_click are calls already.
 t_skeleton_transformer_window::do_transform(t_creature_array *, int, std::vector<t_transformer_window_item> &)	4b2a25301a0b	compiled without the reference to the creature and the backpack: equal
-t_skeleton_transformer_window::max_click(t_button *)	2a1bd83a4e32	compiled with t_creature_array::k_size as the end of both loops: equal, 13 calls
+t_skeleton_transformer_window::max_click(t_button *)	2a1bd83a4e32	compiled with t_creature_array::k_size as the end of both loops: equal, 13 calls; Complete: 52
 t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window *, t_town *, t_army *)	ebb588143b85	compiled without the listener base, m_unknown_100 and the branch for a missing army: equal; the variable window, which nobody reads, is one of 2002, its name is ours; before: 2002 has no listener base and no branch for a missing army: it always made the lower row. Those are Complete's; all else has the same calls and gaps.
-t_skeleton_transformer_window::transform_click(t_button *)	9f8661dae3fd	compiled with t_creature_array::k_size as the end of both loops: equal, 15 calls
+t_skeleton_transformer_window::transform_click(t_button *)	9f8661dae3fd	compiled with t_creature_array::k_size as the end of both loops: equal, 15 calls; Complete refuses it in max_click: 52

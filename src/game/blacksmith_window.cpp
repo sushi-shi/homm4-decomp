@@ -154,7 +154,7 @@ t_blacksmith_table g_blacksmith_table[] =
 };
 
 DATA(0x00aa14f0)
-extern t_external_string const k_hotkey_buy("buy.hot_keys");
+t_external_string const        k_hotkey_buy("buy.hot_keys");
 DATA(0x00aa14e0)
 t_button_cache                 k_l_arrow("dialog.blacksmith.l_arrow");
 DATA(0x00aa14d0)
@@ -256,6 +256,7 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 
 	t_screen_point point(0, 0);
 
+	// The image has none of these four layers any more, so the windows are empty.
 	layer = m_bitmaps->find("top");
 	window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("left");
@@ -398,7 +399,7 @@ void t_blacksmith_window::create_creature_windows()
 	t_screen_rect    rect = m_bitmaps->find("army_display")->get_rect();
 
 	point = rect.top_left();
-	point.y += 72;
+	point.y += 72; // the garrison stands above it
 
 	t_creature_array_window::t_layout layout;
 
@@ -627,7 +628,7 @@ void t_blacksmith_window::close_click(t_button* button)
 	close();
 }
 
-// Folded with t_scenario_info_window::close_dialog.
+// Evidence: folded with t_scenario_info_window::close_dialog.
 void t_blacksmith_window::close_dialog()
 {
 	if (is_open())

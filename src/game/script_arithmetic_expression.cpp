@@ -53,14 +53,16 @@ int t_script_expression_times::do_evaluation(int left, int right) const
 }
 
 // Retail bug: meant to divide by 1 in place of 0, this returns the divisor, or 1 if the quotient is
-// 0. It still divides by 0.
+// 0. It still divides by 0. 7 / 2 gives 2, and 1 / 2 gives 1. The same in 1.0 and 2.2.
 VA(0x0081fbe0, 0x19)
 int t_script_expression_divided_by::do_evaluation(int left, int right) const
 {
 	return left / right ? right : 1;
 }
 
-// Retail bug: the same as with the division.
+// Retail bug: the same as with the division. In the contest map "Who First" a script wakes the
+// dragons if `dow % 2 == 0`, but `dow % 2` is 2 on odd days and 1 on even ones, so they sleep for
+// ever. The same in 1.0 and 2.2.
 VA(0x0081fc00, 0x19)
 int t_script_expression_remainder::do_evaluation(int left, int right) const
 {
@@ -92,7 +94,8 @@ int t_script_unary_arithmetic_expression::evaluate(t_expression_context_global c
 	return do_evaluation(get_subexpression().evaluate(context));
 }
 
-// Retail bug: this is 1 for 0 and 0 for all other numbers, not the negative number.
+// Retail bug: this is 1 for 0 and 0 for all other numbers, not the negative number. No map uses it.
+// The same in 1.0 and 2.2.
 VA(0x0081fc20, 0xe)
 int t_script_expression_negate::do_evaluation(int value) const
 {

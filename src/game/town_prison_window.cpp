@@ -94,10 +94,11 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 		frame_count = k_frame_count;
 	rect = m_bitmaps->find("imprisoned_heroes")->get_rect();
 	create_frames(rect.top_left(), frame_count, this);
+	int limit = 0;
+
 	if (m_prisoners.size() > k_frame_count)
 	{
-		int limit = m_prisoners.size() - k_frame_count;
-
+		limit = m_prisoners.size() - k_frame_count;
 		rect = m_bitmaps->find("scrollbar")->get_rect();
 		m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
 		m_scrollbar->set_position(0);

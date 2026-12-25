@@ -350,7 +350,7 @@ void load_options()
 	if (get_config_value("sound_volume", volume))
 		set_sound_volume(volume);
 	else
-		set_sound_volume(0);
+		set_sound_volume(0); // the loudest, in hundredths of a decibel
 	if (get_config_value("music_volume", volume))
 		set_music_volume(volume);
 	else

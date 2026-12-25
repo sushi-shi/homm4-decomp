@@ -1037,9 +1037,9 @@ bool t_hero::update_class(t_player* player)
 }
 
 DATA(0x00abae50)
-static t_external_string const k_max_level_reached("hero_max_level_reached.misc");
+t_external_string const k_max_level_reached("hero_max_level_reached.misc");
 DATA(0x00abae38)
-static t_external_string const k_max_level_reached_title("hero_max_level_reached_title.misc");
+t_external_string const k_max_level_reached_title("hero_max_level_reached_title.misc");
 
 VA(0x0072ba80, 0x131)
 void show_max_level_reached(t_hero const& hero, t_window* window)
@@ -1091,7 +1091,9 @@ static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> c
 		if (choices[i].type == k_skill_toughness && choices[i].mastery <= toughness)
 			return choices[i];
 	}
+
 	int resistance = hero.get_level() / 6 - 1;
+
 	for (i = 0; i < choices.size(); i++)
 	{
 		if (choices[i].type == k_skill_resistance && choices[i].mastery <= resistance)
@@ -1361,7 +1363,23 @@ void t_hero::get_income(int day, t_material_array& result) const
 	}
 }
 
-static t_creature_type choose_summoned_creature(t_creature_array& army, int level);
+VA(0x0072d920, 0xf2)
+static t_creature_type choose_summoned_creature(t_creature_array& army, int level)
+{
+	t_creature_type const*       creature = k_summoned_creatures[level];
+	std::vector<t_creature_type> choices;
+	int                          count = k_summoned_creature_counts[level];
+
+	for (int i = 0; i < count; i++, creature++)
+	{
+		if (!army.can_add(*creature))
+			continue;
+		choices.push_back(*creature);
+	}
+	if (choices.size() == 0)
+		return k_creature_none;
+	return choices[random(choices.size())];
+}
 
 VA(0x0072d870, 0xa5)
 void t_hero::do_summoning(t_creature_array& army)
@@ -1392,24 +1410,6 @@ void t_hero::do_summoning(t_creature_array& army)
 	m_summoning_points -= number * cost;
 }
 
-VA(0x0072d920, 0xf2)
-static t_creature_type choose_summoned_creature(t_creature_array& army, int level)
-{
-	t_creature_type const*       creature = k_summoned_creatures[level];
-	std::vector<t_creature_type> choices;
-	int                          count = k_summoned_creature_counts[level];
-
-	for (int i = 0; i < count; i++, creature++)
-	{
-		if (!army.can_add(*creature))
-			continue;
-		choices.push_back(*creature);
-	}
-	if (choices.size() == 0)
-		return k_creature_none;
-	return choices[random(choices.size())];
-}
-
 VA(0x0072da20, 0x114)
 void t_hero::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
 {
@@ -1417,7 +1417,7 @@ void t_hero::process_new_day(t_player* player, bool creatures_grow, t_creature_a
 	assert(m_nobility_town == 0 || m_nobility_town->is_hero_in_nobility_list(this));
 	if (m_is_dead)
 		return;
-	get_hit_points();
+	get_hit_points(); // Dead in retail (never used)
 	m_wounds = 0;
 	if (player != 0)
 	{
@@ -1771,7 +1771,24 @@ bool t_hero::read(std::streambuf& stream)
 	return true;
 }
 
-static bool read_skills_from_map(std::streambuf& stream, int version, std::vector<t_skill>& skills);
+static bool read_skills_from_map(std::streambuf& stream, int version, std::vector<t_skill>& skills)
+{
+	if (version < 3 || !get<bool>(stream))
+		return true;
+	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
+	{
+		t_skill_mastery mastery = t_skill_mastery(get<signed char>(stream));
+
+		if (mastery == k_mastery_none)
+			continue;
+		if (mastery < 0)
+			return false;
+		if (mastery >= k_skill_mastery_count)
+			return false;
+		skills.push_back(t_skill(skill, mastery));
+	}
+	return true;
+}
 
 VA(0x0072f4e0, 0x460)
 bool t_hero::read_from_map(std::streambuf& stream)
@@ -1802,25 +1819,6 @@ bool t_hero::read_from_map(std::streambuf& stream)
 	for (int i = 0; i < skills.size(); i++)
 		learn_skill(skills[i]);
 	update_artifact_spells();
-	return true;
-}
-
-static bool read_skills_from_map(std::streambuf& stream, int version, std::vector<t_skill>& skills)
-{
-	if (version < 3 || !get<bool>(stream))
-		return true;
-	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
-	{
-		t_skill_mastery mastery = t_skill_mastery(get<signed char>(stream));
-
-		if (mastery == k_mastery_none)
-			continue;
-		if (mastery < 0)
-			return false;
-		if (mastery >= k_skill_mastery_count)
-			return false;
-		skills.push_back(t_skill(skill, mastery));
-	}
 	return true;
 }
 
@@ -2309,6 +2307,7 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 	return false;
 }
 
+// Evidence: the debug build destroys the list of the heroes before it calls initialize().
 VA(0x00731260, 0x36b)
 void t_hero::derandomize(t_adventure_map& map, t_player* player)
 {
@@ -2319,6 +2318,7 @@ void t_hero::derandomize(t_adventure_map& map, t_player* player)
 		if (player != 0)
 		{
 			t_town_type alignment = player->get_alignment();
+
 			assert(alignment >= 0 && alignment < k_town_type_count);
 
 			std::vector<t_hero_class> classes;
@@ -2683,6 +2683,9 @@ int t_hero::get_skill_power(t_skill_type skill) const
 	return get_skill_power(t_skill(skill, m_skills[skill]));
 }
 
+// Retail bug: an event that removes itself is replaced only in the copy of the pointer. The hero
+// keeps it, and it runs again at the next combat. The other three kinds of events had the same
+// error in the debug build; there Complete has a reference.
 VA(0x00732280, 0x18e)
 void t_hero::execute_script(t_hero_scriptable_event event_type, t_script_context_hero const& context)
 {

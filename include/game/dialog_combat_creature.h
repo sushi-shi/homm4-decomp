@@ -27,7 +27,8 @@ class t_spell_icon_window;
 class t_dialog_combat_creature : public t_popup_window
 {
 public:
-	// The popup stands within the rectangle of the parent, nearer to its left side.
+	// The popup stands within `area`, twice as far from the right side as from the left one.
+	// Nothing reads `point`, where the player has clicked.
 	t_dialog_combat_creature(t_combat_creature const* creature, t_counted_ptr<t_battlefield> battlefield,
 	                         t_screen_point const& point, t_window* parent, t_screen_rect const& area);
 

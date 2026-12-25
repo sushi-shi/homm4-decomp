@@ -136,8 +136,8 @@
 #include "va.h"
 
 extern t_animation_cache g_sample_cursor;
-static void        execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
-static bool        possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
+static void              execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
+static bool              possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
 
 // Dead in retail (never read):
 DATA(0x00a992a8)
@@ -163,8 +163,8 @@ DATA(0x00a99238)
 static t_button_cache const k_overview_button("button.overview");
 DATA(0x00a99228)
 static t_button_cache const k_spell_button("button.spell");
-t_button_cache g_surface_button("button.surface");
-t_button_cache g_underground_button("button.underground");
+t_button_cache              g_surface_button("button.surface");
+t_button_cache              g_underground_button("button.underground");
 DATA(0x00a991f8)
 static t_button_cache const k_end_turn_button("button.end_turn");
 DATA(0x00a991e8)
@@ -746,9 +746,9 @@ void t_adventure_frame::initialize()
 		t_level_map_point_2d point;
 
 		if (local_player.get_armies()->size() > 0)
-			point = (*local_player.get_armies())[0]->get_position();
+			point = local_player.get_armies()->front()->get_position();
 		else if (local_player.get_towns()->size() > 0)
-			point = (*local_player.get_towns())[0]->get_position();
+			point = local_player.get_towns()->front()->get_position();
 
 		t_screen_point position = m_map->get_screen_point(point);
 
@@ -1666,10 +1666,9 @@ void t_adventure_frame::creature_double_click(t_creature_array_window* window, i
 {
 	if (m_selected_army != 0)
 	{
-		t_creature_array* army = window->get_army();
-
-		if (army == m_selected_army.get())
-			run_army_dialog(m_selected_army, 0, index, true, 0);
+		if (window->get_army() != &m_selected_army->get_creatures())
+			return;
+		run_army_dialog(m_selected_army, 0, index, true, t_handler());
 	}
 }
 
@@ -1749,9 +1748,12 @@ static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town*
 			result = true;
 		}
 		else
+		{
 			cannot_make_army = true;
+			return false;
+		}
 	}
-	else if (can_combine(*caravan, *army))
+	if (!result && can_combine(*caravan, *army))
 	{
 		result = caravan->add_caravan_to_army(*army);
 		assert(result);
@@ -1855,7 +1857,7 @@ void t_adventure_frame::process_arriving_caravans_list_waiting_caravans(t_town_l
 	t_player&                     player = map->get_current_player();
 	int                           player_number = map->get_current_player_number();
 	t_caravan_set                 caravans = player.get_caravans();
-	t_caravan_set::const_iterator i;
+	t_caravan_set::iterator       i;
 	t_town*                       town = 0;
 	t_town_list*                  towns;
 	int*                          count;
@@ -2086,7 +2088,7 @@ void t_adventure_frame::force_end_turn()
 
 	if (player.is_local() && !player.is_computer())
 	{
-		t_army_array* armies = player.get_armies();
+		t_army_array const* armies = player.get_armies();
 
 		for (int i = 0; i < armies->size(); i++)
 			(*armies)[i]->expend_all_movement();
@@ -2108,8 +2110,8 @@ void t_adventure_frame::end_turn_click(t_button* button)
 	m_map_window->clear_spell_targeter();
 	if (army_movement_reminder() && player.is_local() && !player.is_computer())
 	{
-		t_army_array* armies = player.get_armies();
-		bool          has_movement = false;
+		t_army_array const* armies = player.get_armies();
+		bool                has_movement = false;
 
 		for (int i = 0; i < armies->size(); i++)
 		{
@@ -2358,6 +2360,12 @@ void t_adventure_frame::on_size_change(t_screen_rect const& rect)
 {
 	set_resolution(rect.width());
 }
+
+// Dead in retail (never read).
+//
+// Evidence: the debug build has it at this place, without a value. The executable only has room
+// for it, so it does not tell whether Complete still had it.
+t_text_window* g_text;
 
 DATA(0x00a98860)
 t_external_string const k_text_open_failure("open_failure.dialog");
@@ -2683,9 +2691,9 @@ void t_adventure_frame::select_army(t_army* army)
 		set_music(m_map->get_tile(position).get_terrain());
 		set_army_mode(true);
 
-		t_adv_map_point army_position = m_selected_army->get_creatures().get_position();
+		t_level_map_point_2d const& army_position = m_selected_army->get_creatures().get_position();
 
-		update_active_sounds(army_position, *m_map);
+		update_active_sounds(army_position, *get_map());
 		update_buttons();
 	}
 	else
@@ -2725,9 +2733,9 @@ void t_adventure_frame::select_town(t_town* town, bool with_music)
 			set_music(town->get_terrain());
 		set_army_mode(false);
 
-		t_adv_map_point town_position = town->get_position();
+		t_level_map_point_2d const& town_position = town->get_position();
 
-		update_active_sounds(town_position, *m_map);
+		update_active_sounds(town_position, *get_map());
 	}
 	else if (m_army_window != 0)
 		m_army_window->set_army(0);
@@ -2752,7 +2760,7 @@ void t_adventure_frame::show_army_dialog(t_army* army)
 	if (m_map_window->get_object_mover() != 0)
 		return;
 	m_map_window->clear_spell_targeter();
-	run_army_dialog(army, 0, -1, true, 0);
+	run_army_dialog(army, 0, -1, true, t_handler());
 }
 
 VA(0x004b63e0, 0x21e)
@@ -2819,9 +2827,9 @@ void t_adventure_frame::do_town_dialog(t_town* town, t_army* army)
 	}
 	if (m_selected_army.get() != 0 && !is_computer)
 	{
-		t_adv_map_point position = m_selected_army->get_creatures().get_position();
+		t_level_map_point_2d const& position = m_selected_army->get_creatures().get_position();
 
-		update_active_sounds(position, *m_map);
+		update_active_sounds(position, *get_map());
 	}
 	window->trigger_temporary_army_events();
 }
@@ -2889,7 +2897,7 @@ void t_adventure_frame::main_menu()
 	t_counted_ptr<t_window> parent = get_parent();
 
 	close();
-	new t_main_menu(parent.get());
+	new t_main_menu(parent);
 }
 
 VA(0x004b6da0, 0x12)
@@ -3102,7 +3110,6 @@ void learn_skill_cheat(t_army* army, int slot, t_window* window)
 VA(0x004b8a20, 0x3cd)
 static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill)
 {
-	t_army*            army = army_and_hero.first;
 	t_hero*            hero = army_and_hero.second;
 	std::string        text;
 	std::list<t_skill> skills; // that the hero has still to learn, the last one first
@@ -3118,7 +3125,7 @@ static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero,
 
 		std::vector<t_skill> const& requirements = get_requirements(skill);
 
-		hero->learn_skill(skill, army->get_owner());
+		hero->learn_skill(skill, army_and_hero.first->get_owner());
 		for (std::vector<t_skill>::const_iterator i = requirements.begin(); i != requirements.end(); i++)
 		{
 			if (hero->get_skill(i->type) < i->mastery)
@@ -3132,8 +3139,8 @@ static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero,
 	text = " learned " + text;
 	text = hero->get_name(false) + text;
 	ok_dialog(text);
-	hero->update_class(army->get_owner());
-	army->update_state();
+	hero->update_class(army_and_hero.first->get_owner());
+	army_and_hero.first->update_state();
 }
 
 // Evidence: the debug map has the name; every caller has it inline, so the
@@ -3549,14 +3556,17 @@ std::string t_adventure_frame::get_cannot_act_text() const
 	return "";
 }
 
+// Evidence: the registers of the destructor, which has it inline, ask for the reference to the
+// traits.
 VA(0x004bbc10, 0x3d)
 void disable_newer_creature_cheats()
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		t_creature_type type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+		t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+		t_creature_traits const& traits = get_traits(type);
 
-		if (get_traits(type).expansion > get_installed_expansion())
+		if (traits.expansion > get_installed_expansion())
 			enable_menu_item(k_creature_cheats[i][0], false);
 	}
 }
@@ -3691,16 +3701,18 @@ bool create_artifact_cheat(int command, t_artifact& artifact)
 }
 
 // Evidence: the debug map has the name; the only caller has it inline, so the
-// linker dropped its own copy.
+// linker dropped its own copy. The registers of the caller ask for the reference to the traits. The
+// debug build does not have the test of the expansion.
 bool create_creature_cheat(int command, t_creature_array& army)
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
 		if (k_creature_cheats[i][0] == command)
 		{
-			t_creature_type type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+			t_creature_traits const& traits = get_traits(type);
 
-			if (get_traits(type).expansion <= get_installed_expansion())
+			if (traits.expansion <= get_installed_expansion())
 				army.add(type, 20);
 			return true;
 		}
@@ -3708,8 +3720,8 @@ bool create_creature_cheat(int command, t_creature_array& army)
 	return false;
 }
 
-// Evidence: not exact: the original costs 1 to 6 tuples more and joins the ends
-// of the last two arms.
+// Evidence: the original costs 4 to 9 tuples more than with the call in the condition. The local
+// is_network is chosen and not proven: the debug build has one switch and no test of the network.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {
@@ -3732,7 +3744,10 @@ bool t_adventure_frame::menu_click(int item)
 		new_scenario();
 		return true;
 	}
-	if (!m_map->is_network())
+
+	bool is_network = m_map->is_network();
+
+	if (!is_network)
 	{
 		switch (item)
 		{
@@ -3795,7 +3810,7 @@ bool t_adventure_frame::menu_click(int item)
 				          true);
 			}
 			return true;
-		// Dead in retail (never used): the menu of the released game has other texts for these.
+		// Typed as codes, the next three only mark the player as a cheater; they do nothing else.
 		case k_cheat_max_luck:
 			return true;
 		case k_cheat_max_morale:
@@ -3890,14 +3905,14 @@ t_direction t_adventure_frame::get_scroll_direction(t_screen_point const& point,
 				border_distance = point.y;
 			return k_direction_northwest;
 		}
-		distance = get_height() - point.y;
+		distance = get_client_rect().bottom - point.y;
 		if (border_distance > distance)
 			border_distance = distance;
 		if (distance <= k_scroll_border)
 			return k_direction_southwest;
 		return k_direction_west;
 	}
-	border_distance = get_width() - point.x;
+	border_distance = get_client_rect().right - point.x;
 	if (border_distance <= k_scroll_border)
 	{
 		if (point.y <= k_scroll_border)
@@ -3906,7 +3921,7 @@ t_direction t_adventure_frame::get_scroll_direction(t_screen_point const& point,
 				border_distance = point.y;
 			return k_direction_northeast;
 		}
-		distance = get_height() - point.y;
+		distance = get_client_rect().bottom - point.y;
 		if (border_distance > distance)
 			border_distance = distance;
 		if (distance <= k_scroll_border)
@@ -3916,7 +3931,7 @@ t_direction t_adventure_frame::get_scroll_direction(t_screen_point const& point,
 	border_distance = point.y;
 	if (border_distance <= k_scroll_border)
 		return k_direction_north;
-	border_distance = get_height() - point.y;
+	border_distance = get_client_rect().bottom - point.y;
 	if (border_distance <= k_scroll_border)
 		return k_direction_south;
 	return k_direction_count;
@@ -3951,7 +3966,7 @@ void t_adventure_frame::on_idle()
 	if ((!m_mouse_scrolls && !m_keys_scroll) || !m_can_scroll)
 	{
 		suspend_idle_processing();
-		set_cursor(m_sample_cursor.get());
+		set_cursor(m_sample_cursor);
 		return;
 	}
 
@@ -3966,7 +3981,7 @@ void t_adventure_frame::on_idle()
 		if (!is_point_in_rect(point, get_client_rect()) || direction == k_direction_count)
 		{
 			m_mouse_scrolls = false;
-			set_cursor(m_sample_cursor.get());
+			set_cursor(m_sample_cursor);
 			suspend_idle_processing();
 			return;
 		}
@@ -3976,7 +3991,7 @@ void t_adventure_frame::on_idle()
 		int step = m_scroll_step;
 
 		m_scroll_cursor.set_frame(get_direction_name(direction));
-		set_cursor(m_scroll_cursor.window.get());
+		set_cursor(m_scroll_cursor.window);
 
 		// The directions of the map are turned by an eighth against those of the screen.
 		direction = clockwise(direction, 1);
@@ -4033,7 +4048,7 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 
 		if (get_map()->is_valid(point))
 		{
-			t_adventure_path path;
+			t_adventure_path        path;
 			t_adventure_map*        map = get_map();
 			t_adventure_tile const& tile = (*map)[point]; // Dead in retail (never read)
 
@@ -4315,19 +4330,27 @@ void t_adventure_frame::kingdom_trade()
 		ok_dialog(get_cannot_act_text(), true, "", true);
 		return;
 	}
+
+	bool found = false;
+
 	for (int i = 0; i < m_map->get_player_count(); i++)
 	{
 		t_player& player = m_map->get_player(i);
 
 		if (is_ally(&m_map->get_local_player(), &player))
 		{
-			t_counted_ptr<t_dialog_kingdom_trade> dialog = new t_dialog_kingdom_trade(this);
-
-			dialog->init_dialog(k_text_kingdom_trade_title, k_text_kingdom_trade_description);
-			dialog->run_modal();
-			update_funds();
-			return;
+			found = true;
+			break;
 		}
+	}
+	if (found)
+	{
+		t_counted_ptr<t_dialog_kingdom_trade> dialog = new t_dialog_kingdom_trade(this);
+
+		dialog->init_dialog(k_text_kingdom_trade_title, k_text_kingdom_trade_description);
+		dialog->run_modal();
+		update_funds();
+		return;
 	}
 	ok_dialog(k_text_kingdom_trade_no_allies);
 }
@@ -4414,7 +4437,7 @@ void t_adventure_frame::puzzle_window()
 	bool      visited = false;
 	t_player* player = &m_map->get_local_player();
 
-	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+	for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 	{
 		if (m_map->get_required_obelisks(color) > 0 && player->get_obelisk_count(color) > 0)
 			visited = true;
@@ -4433,7 +4456,7 @@ void t_adventure_frame::puzzle_window()
 VA(0x004c0730, 0xb9)
 void t_adventure_frame::view_caravan()
 {
-	t_counted_ptr<t_dialog_caravan_view> dialog = new t_dialog_caravan_view(this, this, m_map.get());
+	t_counted_ptr<t_dialog_caravan_view> dialog = new t_dialog_caravan_view(this, this, *m_map);
 
 	if (dialog->init_dialog(0))
 		dialog->run_modal();
@@ -4880,9 +4903,8 @@ void t_adventure_frame::net_connection_lost()
 	}
 }
 
-// Evidence: the search tests in two steps. With `&&` the function is exact as well, but the
-// compiler of the Chinese edition gives 94.89; with two ifs, or with `continue` for the
-// computer, it is exact with both.
+// Evidence: the search tests in two steps. With `&&` only SP5 gives the code of the game; with
+// two ifs, or with `continue` for the computer, the compiler of the Chinese edition does, too.
 VA(0x004c23e0, 0x6a8)
 void t_adventure_frame::net_drop_player(unsigned long player_id)
 {
@@ -5236,9 +5258,14 @@ static t_external_string const k_text_victory_initiated("victory_initiated.adven
 DATA(0x00a98458)
 static t_external_string const k_text_victory_terminated("victory_terminated.adventure_map");
 
+// Evidence: i and j stand at the top because this is the only form found that agrees with the game
+// and with the debug build, which has room for a variable there that its text does not use. Their
+// place among the locals is chosen.
 VA(0x004c4a50, 0xdfc)
 void t_adventure_frame::evaluate_victory_condition()
 {
+	int         i;
+	int         j;
 	int         live_count = 0;
 	bool        has_text = false;
 	bool        only_computers = true;
@@ -5252,23 +5279,26 @@ void t_adventure_frame::evaluate_victory_condition()
 		int winner = 0;
 		int count = m_map->get_player_count();
 
-		for (int i = 0; i < count; i++)
+		for (i = 0; i < count; i++)
 		{
 			t_player& player = m_map->get_player(i);
 
-			if (player.is_eliminated())
-				continue;
-			if (player.has_lost())
+			bool is_out = player.is_eliminated();
+
+			if (!is_out)
 			{
-				player.eliminate();
-				continue;
+				if (player.has_lost())
+					player.eliminate();
+				else
+				{
+					live_count++;
+					winner = i;
+					if (team == -1)
+						team = player.get_team();
+					else if (team != player.get_team())
+						return;
+				}
 			}
-			live_count++;
-			winner = i;
-			if (team == -1)
-				team = player.get_team();
-			else if (team != player.get_team())
-				return;
 		}
 		if (live_count == 0)
 			game_over(k_game_over_lost, -1, true);
@@ -5286,7 +5316,7 @@ void t_adventure_frame::evaluate_victory_condition()
 		int  team = -1; // of the last player that still plays
 		bool turn_ends = false;
 
-		for (int i = 0; i < count; i++)
+		for (i = 0; i < count; i++)
 		{
 			t_player& player = m_map->get_player(i);
 
@@ -5359,7 +5389,7 @@ void t_adventure_frame::evaluate_victory_condition()
 
 							if (!next_player.is_local())
 							{
-								for (int j = 0; j < m_map->get_player_count(); j++)
+								for (j = 0; j < m_map->get_player_count(); j++)
 								{
 									t_player& other = m_map->get_player(j);
 
@@ -5384,7 +5414,7 @@ void t_adventure_frame::evaluate_victory_condition()
 
 								if (!previous_player.is_eliminated() && !previous_player.is_computer())
 								{
-									for (int j = 0; j < m_map->get_player_count(); j++)
+									for (j = 0; j < m_map->get_player_count(); j++)
 									{
 										t_player& other = m_map->get_player(j);
 
@@ -5423,7 +5453,7 @@ void t_adventure_frame::evaluate_victory_condition()
 				if (live_count == 1)
 				{
 					if (!m_map->is_network())
-						game_over(k_game_over_won, get_map()->get_current_player().get_team(), true);
+						game_over(k_game_over_won, m_map->get_current_player().get_team(), true);
 					else
 						game_over(m_map->get_current_player().get_team() == team ? k_game_over_won : k_game_over_lost, team, true);
 					return;
@@ -5450,7 +5480,9 @@ void t_adventure_frame::evaluate_victory_condition()
 			}
 			else if (m_map->get_winning_team() != -1)
 			{
-				if (m_map->which_team_owns_all_towns() == -1)
+				int owner = m_map->which_team_owns_all_towns();
+
+				if (owner == -1)
 				{
 					if (m_map->get_local_player().get_team() == m_map->get_winning_team())
 						ok_dialog(k_text_victory_terminated, false);

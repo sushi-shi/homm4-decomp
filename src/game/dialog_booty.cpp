@@ -124,7 +124,13 @@ bool t_booty_answer_listener::process_message(t_counted_ptr<t_network_message> m
 	return false;
 }
 
-// Which places are used for a number of artifacts.
+// Which places are used for a number of artifacts:
+//
+//     1  . . # . .
+//     2  . # . # .
+//     3  . # # # .
+//     4  . # # # #
+//     5  # # # # #
 DATA(0x00985bd0)
 static bool const k_place_used[t_dialog_booty::k_max_display][t_dialog_booty::k_max_display] = {
 	{ false, false, true, false, false }, { false, true, false, true, false }, { false, true, true, true, false },
@@ -197,7 +203,8 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 		set_help(m_left_button.get(), help, "scroll_left");
 		m_right_button = create_button(m_bitmaps, "right", background, t_screen_point(0, 0));
 		m_right_button->set_click_handler(discard_argument<t_button*>(bound_handler(*this, &t_dialog_booty::scroll_right)));
-		// Retail bug: the left button gets the help of the right one, which has none.
+		// Retail bug: neither button has a help text. The table calls them "left" and "right", and
+		// the name for the right button is given to the left one.
 		set_help(m_left_button.get(), help, "scroll_right");
 	}
 
@@ -369,7 +376,7 @@ void receive_booty(t_adventure_frame* frame, t_adventure_map* map, t_network_mes
 	try
 	{
 		t_counted_ptr<t_creature_array_wrapper> creatures
-			= new t_creature_array_wrapper(map, map->get_local_player_number(), 1000);
+			= new t_creature_array_wrapper(map, map->get_local_player_number(), k_creature_array_wrapper_movement);
 
 		if (!creatures->read(*message))
 			return;

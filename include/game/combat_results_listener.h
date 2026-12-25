@@ -1,4 +1,5 @@
-// Waits while two other players of a network game fight, and takes over what comes out.
+// Waits while a combat runs on the computer of the defender, another player of a network game, and
+// takes over the results.
 //
 // Evidence: new in Complete. The names of the class and of its functions are
 // those of homm4-symbols.
@@ -45,7 +46,7 @@ private:
 	t_counted_ptr<t_network_message> m_message;   // with the results
 	t_counted_ptr<t_army>            m_new_army;
 	bool                             m_player_left;
-	unsigned long                    m_player_id; // of the player whose computer has the combat
+	unsigned long                    m_player_id; // of the defender, whose computer has the combat
 	t_combat_escape_data const&      m_escape_data;
 	t_combat_result                  m_result;
 	t_counted_ptr<t_basic_dialog>    m_dialog;

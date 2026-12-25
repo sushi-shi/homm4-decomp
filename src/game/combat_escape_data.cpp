@@ -14,6 +14,7 @@
 DATA(0x0098ec90)
 static unsigned short const k_version = 0;
 
+// In cells of the adventure map, also for the town gate.
 static int const k_minimum_town_distance = 10;
 
 VA(0x007e66d0, 0x64)
@@ -27,6 +28,11 @@ t_combat_escape_data::t_combat_escape_data()
 	}
 }
 
+// Finds out, before a combat, how each side could leave it. All three ways lead to the nearest
+// town of the player or of an ally that is far enough away and has room for the army beside it.
+// Where there is none, the status keeps the reason, and the combat shows it when the player asks.
+// `town` is that of the defender, `garrison` the object on the map whose creatures defend it. A
+// defender cannot retreat from a town, but may surrender or cast Town Gate there.
 VA(0x007e6740, 0x6c3)
 void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* const* armies, t_adv_map_point const& location,
                                       t_town const* town, t_ownable_garrisonable_adv_object const* garrison)
@@ -62,7 +68,7 @@ void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* co
 				town_gate_status[i] = k_town_gate_not_available;
 			continue;
 		}
-		if (surrender_status[i] == k_escape_status_count && armies[i == 0]->get_owner() == 0)
+		if (surrender_status[i] == k_escape_status_count && armies[!i]->get_owner() == 0)
 			surrender_status[i] = k_escape_from_town_or_to_neutral;
 
 		t_adv_map_point destination;

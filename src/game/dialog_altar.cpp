@@ -35,6 +35,7 @@ t_dialog_altar::t_dialog_altar(t_adventure_frame* frame)
 {
 }
 
+// Only a hero whom the altar can teach something can be chosen.
 VA(0x0066cf80, 0x12f7)
 t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* player, t_skill_type skill,
                             t_stationary_adventure_object* altar)
@@ -138,8 +139,11 @@ void t_dialog_altar::hero_selection_change(t_creature_select_window* window, t_c
 }
 
 DATA(0x00ab7fd0)
-static t_external_string const k_text_learned("learned.misc");
+static t_external_string const k_text_learned("learned.misc"); // Dead in retail (never used)
 
+// A hero without the skill of the altar learns it, any other gets a random one of its secondary
+// skills, or the next step of one. A new skill that the map does not allow is left out, unless
+// nothing else remains.
 VA(0x0066e480, 0x4b8)
 void t_dialog_altar::close_click(t_button* button)
 {

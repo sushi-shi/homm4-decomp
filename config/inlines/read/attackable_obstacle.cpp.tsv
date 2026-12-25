@@ -9,7 +9,7 @@ t_attackable_obstacle::get_object_name() const	5c0f1685a45c	equal to 2002
 t_attackable_obstacle::get_objects() const	743273bbb7de	equal to 2002
 t_attackable_obstacle::get_total_hits(bool, t_spell) const	d44b2aec6315	equal to 2002
 t_attackable_obstacle::is_alive() const	25e470727617	equal to 2002
-t_attackable_obstacle::place(t_battlefield &, const t_map_point_2d &)	ba28e381c4af	+9 at each of the halves; `% 2` has the length of 2002 but not the code of the game; compiled so: equal
+t_attackable_obstacle::place(t_battlefield &, const t_map_point_2d &)	ba28e381c4af	version difference: 2002 has % 2 at both halves, Complete & 1; an unsigned % 2 is exact too, but 3 bytes shorter than 2002 at each
 t_attackable_obstacle::read(t_combat_reader &)	9c7c10c4832b	equal to 2002
 t_attackable_obstacle::remove(t_battlefield &)	7de5234eba60	equal to 2002
 t_attackable_obstacle::t_attackable_obstacle(const t_combat_object_model_cache &, int)	e1738b5c63d8	equal to 2002

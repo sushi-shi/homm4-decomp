@@ -268,7 +268,7 @@ void get_hero_hiring_cost(t_town_type alignment, int* const costs)
 	t_hero_class i;
 
 	set_data();
-	if (alignment == t_town_type(-1))
+	if (alignment == k_town_none)
 	{
 		for (i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
 			costs[i] = 2000;

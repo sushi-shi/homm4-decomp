@@ -22,7 +22,6 @@
 #include "simple_dialog.h"
 #include "split_creatures_dialog.h"
 #include "standard_fonts.h"
-
 #include "va.h"
 
 DATA(0x00aafcb8)
@@ -144,6 +143,9 @@ void t_drop_target::mouse_leaving(t_window* old_window, t_window* new_window, t_
 		m_window->set_highlight(m_slot, false);
 }
 
+// With Shift, or in divide mode, a copy of the stack is dragged, and the creatures stay where they
+// are until the player has said how many of them go. Otherwise the stack itself leaves its place,
+// as a single creature always does.
 VA(0x006434d0, 0x29d)
 void t_drop_target::drag_event(t_mouse_event const& event)
 {
@@ -277,6 +279,13 @@ static char const* k_ring_names[k_ring_rows][k_ring_columns] = {
 	{ "bottom_left", "bottom", "bottom_right" }
 };
 
+// The picture around each place, for the four layouts. The places stand so:
+//
+//   single, upper, lower    0 1 2 3 4 5 6
+//
+//   columns                 0 2 4 6
+//                           1 3 5
+//
 DATA(0x00984b50)
 static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{ { 1, 0 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 2 } },
@@ -399,7 +408,7 @@ t_creature_array_window::~t_creature_array_window()
 		m_linked_windows->on_destroy_window(this);
 }
 
-// Folded with t_army_dialog_base::on_close.
+// Evidence: folded with t_army_dialog_base::on_close.
 void t_creature_array_window::on_close()
 {
 	cancel_drag();
@@ -534,7 +543,7 @@ void t_creature_array_window::set_highlight(int slot, bool highlighted)
 	windows.m_highlight->set_visible(highlighted);
 }
 
-// Retail bug: 7 is no slot, but it gets through.
+// Retail bug: 7 is no slot, but it gets through. Nobody asks for it.
 VA(0x006457a0, 0x5a)
 void t_creature_array_window::toggle_highlight(int slot)
 {
@@ -638,6 +647,8 @@ void t_creature_array_window::select_first_valid(int slot, bool backwards)
 	select_creature(place);
 }
 
+// Retail bug: without a selection the search begins behind the first place, so a creature that
+// stands there is passed over. select_prev has the same.
 VA(0x00645d10, 0x19e)
 bool t_creature_array_window::select_next()
 {
@@ -695,6 +706,7 @@ bool t_creature_array_window::select_prev()
 VA(0x00646060, 0xfa)
 void t_creature_array_window::select_creature(int slot)
 {
+	// Dead in retail (never reached): nobody sets m_selects_many.
 	if (m_selects_many)
 		toggle_highlight(slot);
 	else
@@ -741,6 +753,8 @@ bool t_creature_array_window::check_transfer_cost(t_creature_stack const& stack,
 	return true;
 }
 
+// The creature pays `cost`, or gets it back if it is below 0. If it is 0, the creature keeps
+// `transfer_charge`, what it paid before.
 VA(0x00646680, 0x170)
 void t_creature_array_window::add(t_counted_ptr<t_creature_stack> stack, int slot, int cost, int transfer_charge)
 {
@@ -782,6 +796,7 @@ void t_creature_array_window::add(t_counted_ptr<t_creature_stack> stack, int slo
 	m_change_handler(k_creature_array_change_added);
 }
 
+// Asks how many creatures shall stand in the slot, and moves the difference, one way or the other.
 VA(0x006467f0, 0x43a)
 bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int cost, int other_cost)
 {
@@ -840,8 +855,9 @@ bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int 
 
 		creatures->set_raw_adventure_movement(dest.get_raw_adventure_movement_left());
 		creatures->copy_bonuses(stack);
-		// Retail bug: this is the slot in this window, not the one in the window
-		// that they go back to.
+		// Retail bug: this is the slot in this window, not the one in the window that they go back
+		// to (source_slot). In the other army they come to the opposite place. If other creatures
+		// stand there, those that go back are lost. Inside of one army nothing changes at all.
 		source->add(creatures, slot, other_cost, m_windows[slot].m_transfer_charge);
 		m_army->remove(-moved, slot);
 	}
@@ -905,6 +921,9 @@ bool t_creature_array_window::is_valid_drag_drop(t_drag_creature* drag, int slot
 	return valid;
 }
 
+// The stack joins what stands in the slot, or both change places. Whoever comes into another army
+// pays for the way: `cost` is what the dragged stack pays, `other_cost` what the one in the slot
+// pays. One that goes back to where it came from gets its charge back instead.
 VA(0x00646d40, 0x538)
 void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int slot)
 {
@@ -985,6 +1004,8 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 	m_change_handler(k_creature_array_change_dropped);
 }
 
+// Takes over the creatures of the other window that can pay for the way and find a place: the same
+// slot if it is free or has the same creatures, else the first such slot.
 VA(0x00647280, 0x3d6)
 void t_creature_array_window::merge(t_creature_array_window* other, bool take_creatures, bool take_heroes,
                                     bool take_dead_heroes)
@@ -1038,6 +1059,8 @@ void t_creature_array_window::merge(t_creature_array_window* other, bool take_cr
 		t_counted_ptr<t_creature_stack> stack = new t_creature_stack;
 
 		other_army.swap(stack, i);
+		// Retail bug: the last argument should be the charge. It does no harm: add looks at it only
+		// when the cost is 0, and then it is 0 too.
 		add(stack, slot, cost, cost > 0);
 	}
 	other->update();
@@ -1045,6 +1068,7 @@ void t_creature_array_window::merge(t_creature_array_window* other, bool take_cr
 	select_first();
 }
 
+// To go on board or ashore takes all the movement that is left, and at least the ordinary cost.
 int t_creature_array_window::get_transfer_cost(t_creature_stack const& stack, t_creature_array const& other_army) const
 {
 	int cost = m_transfer_cost;
@@ -1059,6 +1083,7 @@ int t_creature_array_window::get_transfer_cost(t_creature_stack const& stack, t_
 	return cost;
 }
 
+// The two armies change places, slot by slot. Where one of the two cannot pay both stay.
 VA(0x00647660, 0x442)
 void t_creature_array_window::swap(t_creature_array_window* other)
 {

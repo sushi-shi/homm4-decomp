@@ -1,6 +1,6 @@
 //! `font`: letters with a shadow.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::{Error, Opacity, Point, Refusal, Rgb, Surface};
 
@@ -25,10 +25,10 @@ pub struct Font<'a> {
     pub first: u8,
     /// Height of a line.
     pub height: u8,
-    /// Two bytes that the game keeps and that no function read here uses. In all 21 fonts of the game the second is the
-    /// number of rows above the line on which the letters stand, to the row or one less. The meaning of the first, which
-    /// grows with the height, is unknown.
-    pub unknown: [u8; 2],
+    /// The game keeps it and never uses it. It grows with the height; its meaning is unknown.
+    pub unknown: u8,
+    /// Rows above the line on which the letters stand, or one less. The game keeps it and never uses it.
+    pub base_line: u8,
     count: u8,
     glyphs: Reader<'a>,
 }
@@ -81,6 +81,14 @@ impl<'a> Glyph<'a> {
         Ok(Self { width, height, leading, trailing, pixels: reader.take(size)?, is_packed: version != 0 })
     }
 
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u32(self.width)?;
+        writer.u32(self.height)?;
+        writer.i32(self.leading)?;
+        writer.i32(self.trailing)?;
+        writer.put(self.pixels)
+    }
+
     /// The rows from the top; for each pixel how much is seen of the letter and of its shadow.
     pub fn rows(&self) -> impl Iterator<Item = impl Iterator<Item = (Opacity, Opacity)> + 'a> + 'a {
         let is_packed = self.is_packed;
@@ -108,13 +116,25 @@ impl<'a> Font<'a> {
             [_, 0] => (version, reader.u8()?, reader.u8()?),
             [first, height] => (0, first, height),
         };
-        let unknown = reader.array()?;
+        let [unknown, base_line] = reader.array()?;
         let count = reader.u8()?;
         let glyphs = *reader;
         for _ in 0..count {
             Glyph::read(reader, version)?;
         }
-        Ok(Self { version, first, height, unknown, count, glyphs })
+        Ok(Self { version, first, height, unknown, base_line, count, glyphs })
+    }
+
+    /// Writes the font as it was read, but one of version 0 always in the short form, without the number of its version.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        if self.version != 0 || self.height == 0 {
+            writer.u16(self.version)?;
+        }
+        writer.put(&[self.first, self.height, self.unknown, self.base_line, self.count])?;
+        self.glyphs().try_for_each(|glyph| glyph.write(writer))
     }
 
     /// The letters in the order of their characters.

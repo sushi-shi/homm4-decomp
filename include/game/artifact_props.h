@@ -127,8 +127,8 @@ namespace t_artifact_prop
 	//
 	// Evidence: the instances of t_effect for these five kinds come in front of all others, in the
 	// order of the classes in this header, in artifact_effect and default_artifacts, in the game
-	// and in the debug build. So the header constructs them. That it does so in such functions,
-	// and their names, is chosen, not proven.
+	// and in the debug build. So the header constructs them. Chosen, not proven: that this
+	// happens in functions, and their names.
 	inline t_artifact_effect* create_aligned_bonus(
 		t_town_type alignment, int amount, int bonus_2, int bonus_3, t_artifact_target target)
 	{

@@ -94,8 +94,8 @@ protected:
 	void town_list_scrollbar_move(t_scrollbar* scrollbar, int position);
 
 	virtual void close_dialog();
-	virtual void on_armies_changed(); // the armies have changed
-	virtual void on_towns_changed();  // the towns have changed
+	virtual void on_armies_changed();
+	virtual void on_towns_changed();
 
 	t_adventure_map_window*              m_map_window;
 	t_counted_ptr<t_bitmap_layer_window> m_army_highlight;
@@ -107,8 +107,8 @@ protected:
 	t_cached_ptr<t_bitmap_group>         m_layout;
 	t_counted_ptr<t_skill_icon>          m_skill_icons[k_skill_rows][k_skill_columns];
 	std::vector<t_hero*>                 m_heroes;
-	std::vector<t_creature_array*>       m_hero_armies; // where they are
-	t_bitmap_layer_window*               m_hero_background;
+	std::vector<t_creature_array*>       m_hero_armies; // of each hero: an army, a garrison or a caravan
+	t_bitmap_layer_window*               m_hero_background; // Dead in retail (never read)
 	t_cached_ptr<t_bitmap_group>         m_hero_layout;
 	std::vector<t_level_map_point_2d>    m_hero_positions;
 	t_window*                            m_hero_list_window;

@@ -15,9 +15,15 @@
 //!
 //! Follows `t_resource_file_dir::read` at `0x00801450`, which accepts versions 2 to 5.
 
+mod block;
+mod deflate;
+mod gzip;
+
 use core::fmt;
 
 use homm4_read::Reader;
+
+pub use gzip::{room, NoRoom, Packer};
 
 /// Bytes of the header.
 pub const HEADER_SIZE: usize = 8;
@@ -64,6 +70,26 @@ impl fmt::Display for Error {
 
 impl core::error::Error for Error {}
 
+/// Why a record cannot be written.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Unwritable {
+    /// A name or a folder has more than 65,535 bytes.
+    TooLong,
+    /// The size after unpacking is not known.
+    NoSize,
+}
+
+impl fmt::Display for Unwritable {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::TooLong => write!(f, "a name or a folder has more than 65,535 bytes"),
+            Self::NoSize => write!(f, "the unpacked size is not known"),
+        }
+    }
+}
+
+impl core::error::Error for Unwritable {}
+
 /// The first eight bytes of an archive.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Header {
@@ -91,6 +117,13 @@ impl Header {
         };
         Ok(Self { version, directory: u32::from_le_bytes([a, b, c, d]) })
     }
+
+    /// The bytes that [`Self::parse`] reads.
+    #[must_use]
+    pub const fn bytes(self) -> [u8; HEADER_SIZE] {
+        let [a, b, c, d] = self.directory.to_le_bytes();
+        [b'H', b'4', b'R', self.version as u8, a, b, c, d]
+    }
 }
 
 /// Bytes of a member in the file.
@@ -105,8 +138,14 @@ pub struct Extent {
 /// What a directory record stands for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Content<'a> {
-    /// Another name for the member with this name.
-    Alias(&'a [u8]),
+    /// Another name for a member.
+    Alias {
+        /// The name of that member.
+        target: &'a [u8],
+        /// The field for the size after unpacking, from version 4 on. The game does not use it: it is 0, or the size that the
+        /// member had when the alias was made.
+        unpacked: Option<u32>,
+    },
     /// The bytes as they are.
     Stored(Extent),
     /// A gzip file.
@@ -131,10 +170,40 @@ pub struct Entry<'a> {
     pub content: Content<'a>,
 }
 
+impl Entry<'_> {
+    /// Gives the bytes of the record in version 5, the only one that `t_resource_file_dir::write` at `0x00801c00` makes.
+    /// The directory is the number of its records in four bytes, and then the records.
+    ///
+    /// # Errors
+    /// When the record does not fit into the format. Nothing has been given then.
+    pub fn write(&self, mut give: impl FnMut(&[u8])) -> Result<(), Unwritable> {
+        const NOWHERE: Extent = Extent { offset: 0, size: 0 };
+        let (extent, unpacked, alias, method) = match self.content {
+            Content::Alias { target, unpacked } => (NOWHERE, unpacked, target, 3),
+            Content::Stored(extent) => (extent, Some(extent.size), &[][..], 1),
+            Content::Gzip { extent, unpacked } => (extent, unpacked, &[][..], 3),
+        };
+        let unpacked = unpacked.ok_or(Unwritable::NoSize)?;
+        let length = |text: &[u8]| u16::try_from(text.len()).map_err(|_| Unwritable::TooLong);
+        let texts = [self.name, self.source, alias];
+        let lengths = [length(self.name)?, length(self.source)?, length(alias)?];
+        for number in [extent.offset, extent.size, unpacked, self.modified] {
+            give(&number.to_le_bytes());
+        }
+        for (text, length) in texts.into_iter().zip(lengths) {
+            give(&length.to_le_bytes());
+            give(text);
+        }
+        give(&u32::to_le_bytes(method));
+        Ok(())
+    }
+}
+
 /// A directory whose records have all been read once.
 #[derive(Clone, Copy, Debug)]
 pub struct Directory<'a> {
     records: Records<'a>,
+    size: usize,
 }
 
 impl<'a> Directory<'a> {
@@ -150,7 +219,13 @@ impl<'a> Directory<'a> {
         while check.left > 0 {
             check.read()?;
         }
-        Ok(Self { records })
+        Ok(Self { records, size: check.reader.at() })
+    }
+
+    /// Bytes that the directory takes in the file.
+    #[must_use]
+    pub const fn size(&self) -> usize {
+        self.size
     }
 
     /// Number of records.
@@ -202,7 +277,7 @@ impl<'a> Records<'a> {
             ([], 1) => Content::Stored(extent),
             ([], 3) => Content::Gzip { extent, unpacked },
             ([], other) => return Err(Error::UnknownMethod(record, other)),
-            (alias, _) => Content::Alias(alias),
+            (target, _) => Content::Alias { target, unpacked },
         };
         if let Content::Stored(extent) | Content::Gzip { extent, .. } = content {
             if u64::from(extent.offset) + u64::from(extent.size) > self.archive_size {

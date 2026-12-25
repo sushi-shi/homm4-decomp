@@ -86,6 +86,7 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			hero = (*creatures)[i].get_hero();
+			// Retail bug: a dead hero learns, too. The heroes of a person must be alive.
 			if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit || hero->get_skill(m_skill) >= k_mastery_basic)
 				continue;
 			if (ai_wants_primary_skill(hero, m_skill, army))

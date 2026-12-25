@@ -1,6 +1,7 @@
 // What happens after a combat: the losses, the booty, and the dialogs that tell of it.
 //
-// Evidence: partial. The debug map has the names.
+// Evidence: the debug map has the names, but for the three functions that send
+// and receive messages.
 #ifndef REPORT_COMBAT_RESULTS_H
 #define REPORT_COMBAT_RESULTS_H
 

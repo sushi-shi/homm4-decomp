@@ -40,7 +40,7 @@ t_basic_dialog::clear_default_result()	2083be35cb2e	only in Complete, no helper 
 t_basic_dialog::close_click(t_button *)	b59a9b1054ba	equal to 2002
 t_basic_dialog::close_click_result(t_button *, int)	acefb9ddd64e	equal to 2002
 t_basic_dialog::close_with_default_result()	8bd533765e83	only in Complete, no helper fits
-t_basic_dialog::create_title()	363863b456e6	compiled with the whole height of the rect for the font, not half of it, and without set_center_vertical: equal; both are changes of Complete
+t_basic_dialog::create_title()	fa3b0cb02de0	compiled with the whole height of the rect for the font, not half of it, and without set_center_vertical: equal; both are changes of Complete
 t_basic_dialog::open(bool)	b36479655c0b	equal to 2002
 t_basic_dialog::open(t_screen_point, const t_screen_rect &, bool, t_vertical_alignment, bool)	27e94f50c2cd	equal to 2002
 t_basic_dialog::set_color(t_pixel_24)	ab990f29bf43	equal to 2002

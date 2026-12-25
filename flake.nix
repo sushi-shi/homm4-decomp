@@ -144,6 +144,7 @@
         vostok-delinker
       ] ++ (with pkgs; [
         (python3.withPackages (ps: [ ps.libclang ps.capstone ]))
+        cmake           # homm4 clean --verify builds the source branch
         ninja
         llvm
         llvmPackages.clang-unwrapped

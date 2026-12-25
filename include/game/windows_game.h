@@ -62,5 +62,6 @@ void        load_cheat_menu();
 void        load_menu_without_cheats();
 bool        run_program(std::string const& command_line);
 void        set_hardware_cursor_visible(bool visible);
+void        shut_down();
 
 #endif

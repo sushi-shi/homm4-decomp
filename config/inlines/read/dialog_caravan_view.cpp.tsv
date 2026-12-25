@@ -3,8 +3,8 @@ name	hash	note
 t_dialog_caravan_view::add_caravans_for_town(t_town *, int)	c24b0287ffe6	read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::close_clicked(t_button *)	b59a9b1054ba	read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::close_dialog()	959e5ef06716	read whole; minimum and maximum are called where 2002 does
+t_dialog_caravan_view::init_dialog(t_town *)	57ced9709eb3	compiled without m_town and without the last argument of ok_dialog, both Complete's: equal. Tried in Complete: a t_window* background and set_center_horizontal(true) give the same instructions, but cost the inliner more or the function less than the game allows; other sums of such forms would do as well
 t_dialog_caravan_view::scroll(t_scrollbar *, int)	c178e694e3b6	read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::selection_changed(t_creature_info_window *, int, int)	a337c8e7a379	read whole; minimum and maximum are called where 2002 does
-t_dialog_caravan_view::init_dialog(t_town *)	57ced9709eb3	compiled without m_town and without the last argument of ok_dialog, both Complete's: equal
-t_dialog_caravan_view::t_dialog_caravan_view(t_window *, t_adventure_frame *, t_adventure_map *)	a248f20a54ac	compiled with the arguments t_window* parent, t_adventure_map& map, without the listener base and m_town: equal
-t_dialog_caravan_view::update_visible(int)	3f27ce22605f	compiled with get_arrival_day() - get_displayed_day() in one expression: equal. Complete asks for today first
+t_dialog_caravan_view::t_dialog_caravan_view(t_window *, t_adventure_frame *, t_adventure_map &)	a248f20a54ac	the listener and m_town are Complete's (2 calls); the map is a reference as in 2002
+t_dialog_caravan_view::update_visible(int)	57ae500b71dd	2002 takes get_arrival_day() - get_displayed_day() in one expression (-2 bytes), tried: Complete asks for today first; before: compiled with get_arrival_day() - get_displayed_day() in one expression: equal. Complete asks for today first

@@ -176,6 +176,13 @@ combat_header_table. The type is another one, `signed char` here. The same argum
 that, look at Complete's code and at the functions the unit did use. Where the caller is not `equal`, or not in the debug map,
 Complete may really have a new statement there.
 
+Often a sister of the function is what the unit did use: another way out of a counted pointer (`p.get()`, the conversion, `p->`,
+`*p`), or the same function with or without `const`. Both calls are as long, so `equal` does not show it. `homm4 debt --sites
+"call 2002 lacks"` lists these places with the sisters. In `t_player::get_income_text`, `(*garrison).get()` could not be, since
+score_computer is the first object with it, and `operator*` comes first in player. `add_creature_array_income(**garrison, ...)`
+then gave the size and every call of the debug build. So try the sister before you change anything else in such a function.
+A file that has changed since its debug object was made is not in the list; `homm4 cc --debug UNIT` renews the object.
+
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.
 
@@ -223,6 +230,9 @@ with `this` far from EBP. In `t_stack_with_backpack::read_from_map` these two ga
 class, which only returns true and leaves nothing in the release code but other decisions of the inliner.
 
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
+- It still proves the rest of a function that Complete changed. Take Complete's additions out of a copy and compare that one. For
+  `t_adventure_frame::evaluate_victory_condition` the copy has all 126 calls at their places, and it needs `is_out` in the first loop
+  and `owner` in the last branch for it.
 - A call that only the debug build has is not always debug text: `t_abstract_combat_creature::redistribute_artifacts` asks three
   virtual functions there, while the releases of March and July 2002 have Complete's code, which asks one.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
@@ -359,6 +369,8 @@ What this decided about headers:
 - A function that only calls `replace_keywords` or `get_mouse_position` does not see the classes `t_keyword_replacer` and
   `t_windows_game`. 27 units and about ten said so, against four that did.
 - 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
+- `debug_message.h` reads `<iostream>`: the four sources that send such a message and its own source all have the initializers.
+- `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
 
 **Complete decides, 2002 only proposes.** Before an include goes because of a number, build the unit and ask
 `homm4 order UNIT`: a line "missing" or "initializers" says that Complete's unit has the constants of that header.
@@ -446,7 +458,8 @@ the names. A namespace has a table of its own with 256 places.
 Visual C++ 6 with a service pack (build 8966), probably seven of the nine that Complete has
 ([linked-objects.md](../reference/linked-objects.md)). LINK dropped all their functions, since nobody calls them, but data that is no
 COMDAT stays when its object was loaded. So we have no code to match here. The initialized data is written from the program's bytes, in
-`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. The `.bss` is a gap in our image:
+`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. Our `.bss` there is a placeholder
+([levers.md](../cleanup/levers.md#placeholders-of-the-link)):
 
 | address | bytes | what it is |
 |:---|---:|:---|
@@ -462,7 +475,7 @@ COMDAT stays when its object was loaded. So we have no code to match here. The i
 The words, the server and the default structure with a pointer to it are those of GameSpy's Query & Reporting, a library that games
 of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What these
 objects needed of Windows and of the runtime still shows in the import tables and in the order of LIBCMT's objects
-(`scripts/homm4/build/link.py`).
+([linked-objects.md](../reference/linked-objects.md)).
 
 ## What the order of the runtime's objects says
 
@@ -517,6 +530,21 @@ groups with every copy in LINK's order:
   did. The two static `get_icons` of `luck_icon_window` and `morale_icon_window` are one in Complete and in ours. So a function whose
   address in the executable is that of an ordinary one was ordinary, too. At the 547 addresses of Complete where several functions of
   ours belong, they are of one kind.
+- **What must agree**: the length, the number of relocations, the flags of the section, the kind (1 ordinary, 2 inline, and 0 for a
+  static function, which is why those merge only with their like), the checksum that the compiler wrote, each relocation, the bytes.
+  Two relocations agree if both name functions that are one by now. A label in the function itself agrees with nothing, so a function
+  with a jump table is never merged. LINK goes through the list twice, the second time only if the first merged something: a
+  function whose targets are merged behind it in the list follows then.
+- **The checksum can keep equal functions apart** (LINK.EXE `0x0043427c` compares it before the bytes). It is the CheckSum of the
+  section's symbol, a CRC-32 that starts at 0 and is not inverted at the end. The compiler sums up all that it writes while the
+  section is open, and that can be more than the section:
+
+      bytes of f                              the usual sum
+      bytes of f, "?next_target@@UBEXXZ\0"    the function behind f mentions a name that the object did not have yet
+
+  A name of more than 8 characters goes into the table of long names, and f is still open then. This gives 2,511 of the 2,513
+  functions of ours whose sum is not that of their bytes; nearly all of them are adjustors. With all these conditions the calculation
+  gives every group of our thirteenth image, 852 of 852. In the eleventh it gives 853 of 853, and 779 without kind and checksum.
 - **Functions that LINK drops are in the list, too.** Without the 1,182 that it drops from our image the same calculation gives 377
   of 881 groups, and pure chance 320. So a function that nobody calls does leave a trace in the executable: its size and its
   number of relocations have part in every choice, though not in a way that names it.
@@ -682,6 +710,15 @@ the second row. A `typedef`, a reference or a pointer does not complete a class;
 by value in a definition or an inline function that uses it does. So when `homm4 order` says `read order` for a member
 of a template, first ask where its members are defined.
 
+**A member that comes too late tells of a function that we do not have.** What functions outside of templates ask for comes in the
+first round, what only other members ask for in the second. When a member stands in the first round of the original and in our
+second, some function there called it, and none of ours does. The functions of the executable show it if it is one of them. If not,
+LINK dropped it, and only this place is left of it. `adventure_map` has `_Init` of the set of caravans in the first round. No
+function of the unit in the executable calls it, apart from a constructor of the set, which asks a round later. By trial the lost
+function copied a `t_caravan_set`: with a copy `_Init` comes to its place, while an empty set of its own, an assignment or a
+function without a set leave it. The debug build of 2002 has no such function, so its name and the rest of it are not
+known, and it is not in the source.
+
 ## What the order of code and data says
 
 `homm4 order` and `homm4 data` compare it, once all units are compiled. What was behind the findings, in the order of their number:
@@ -690,6 +727,11 @@ of a template, first ask where its members are defined.
   of a unit the compiler walks the classes with virtual functions by `(address >> 2) & 0xfff`, upwards. The thunks stand in this order.
   The symbols of the type information are created in it, too, and what one function needs is written with the last created first. This
   held for all 1,155 neighbours in the type information of 369 units and for 1,030 neighbours among the thunks.
+  The first block of thunks that jumps to a function of a base brings its name into the object, and gets
+  [the sums](#what-the-choice-among-equal-functions-says) that keep it apart from equal thunks elsewhere; the later blocks do not. So a
+  group of merged thunks tells the order of the blocks, also of those that LINK took from an earlier object and that do not show in
+  this unit. In the original `castle_gate` the block of `t_attackable_obstacle` stood in front of that of `t_castle_gate`, and in
+  `adv_artifact_pile` and `placed_event_trigger` that of `t_stationary_adventure_object` in front of those of the unit's own classes.
   A class gets its address where it is first named, also by a forward declaration; a base in a template's list of bases comes after the
   derived class. Everything stored before moves it: each name and its length, each path of a header, also those that INCLUDE makes the
   compiler try in vain. The table has 16 KB, so two classes that are made more than some KB apart stand in either order. They say

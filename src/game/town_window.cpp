@@ -1642,6 +1642,7 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 	t_player&                       player = m_town->get_map()->get_local_player();
 	t_material_array const&         funds = player.get_funds();
 	int                             available = m_town->get_population(type);
+	int                             cost = 0;
 
 	if (!m_frame->can_act())
 	{
@@ -1657,7 +1658,8 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 		return;
 
 	int discount = get_recruitment_discount();
-	int cost = (get_traits(type).cost[k_gold] * (100 - discount) + 50) / 100;
+
+	cost = (get_traits(type).cost[k_gold] * (100 - discount) + 50) / 100;
 
 	dialog = new t_recruit_dialog(this, m_frame, type, available, funds, cost);
 	if (dialog->run_modal() == 0)
@@ -2709,7 +2711,7 @@ void t_town_window::caravan_handle_arrivals()
 VA(0x008bc970, 0xc2)
 void t_town_window::caravan_view()
 {
-	t_counted_ptr<t_dialog_caravan_view> dialog = new t_dialog_caravan_view(this, m_frame, m_town->get_map());
+	t_counted_ptr<t_dialog_caravan_view> dialog = new t_dialog_caravan_view(this, m_frame, *m_town->get_map());
 
 	if (dialog->init_dialog(m_town))
 		dialog->run_modal();

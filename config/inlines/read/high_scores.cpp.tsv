@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::get_file_name()	1c8854af75ac	equal to 2002
--::read_score_entry(std::streambuf &, t_high_score_entry *)	2dba66570e48	the 6 bytes are no larger frame but a copy of a parameter in front of everything: compiled with a local t_high_score_entry* set to entry that nobody reads: equal, 17 calls
+-::read_score_entry(std::streambuf &, t_high_score_entry *)	12156fe983b5	2002 copies a parameter in front of everything: a local pointer set to entry that nobody reads, put in (exact in Complete too): equal, 17 calls; its name is ours; before: the 6 bytes are no larger frame but a copy of a parameter in front of everything: compiled with a local t_high_score_entry* set to entry that nobody reads: equal, 17 calls
 -::write_score_entry(std::streambuf &, const t_high_score_entry *)	df6bedba508e	equal to 2002
 read_high_scores_file()	ebc4bb53c8d6	every distance of 2002: success takes the result of open and is tested then
 t_high_score_entry::get_days() const	71f0d263af20	equal to 2002
@@ -17,7 +17,7 @@ t_high_score_entry::set_portrait_type(t_creature_type)	03f1b9c53634	equal to 200
 t_high_score_entry::set_score(const std::string &)	15fa3b1c2ae7	equal to 2002
 t_high_score_entry::t_high_score_entry(const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	01900437ee10	equal to 2002
 t_high_scores::build_default_scores_table()	ddb4e518919d	equal to 2002
-t_high_scores::check_high_scores(const std::string &, int, int, const std::string &, bool, t_creature_type)	8e4ab2e2c1d5	compiled without the loop that moves the entries, which is Complete's, and with j set to 0 where it is declared (7 bytes): equal, 10 calls. player_name is a parameter in 2002 too, by its name there
+t_high_scores::check_high_scores(const std::string &, int, int, const std::string &, bool, t_creature_type)	b0c6fbdb3ee6	j = 0 where it is declared, as in 2002, put in (exact in Complete too); compiled without the loop that moves the entries, which is Complete's: equal, 10 calls. player_name is a parameter in 2002 too, by its name there; before: compiled without the loop that moves the entries, which is Complete's, and with j set to 0 where it is declared (7 bytes): equal, 10 calls. player_name is a parameter in 2002 too, by its name there
 t_high_scores::get_campaign_entry(int)	535b3e743824	equal to 2002
 t_high_scores::get_standard_entry(int)	dc17a109c845	equal to 2002
 t_high_scores::read(std::streambuf &)	7127750cda61	equal to 2002

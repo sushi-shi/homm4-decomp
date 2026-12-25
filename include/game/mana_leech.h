@@ -1,6 +1,5 @@
-// The ability of a creature that takes spell points from the enemy at the beginning of its turn.
-//
-// Evidence: partial, only the function that the battlefield calls is declared.
+// The ability of a creature that takes spell points from the enemy at the beginning of its turn and
+// gives them to a friend who can cast spells.
 #ifndef MANA_LEECH_H
 #define MANA_LEECH_H
 

@@ -9,7 +9,8 @@ says more than the code does, or a comment that the code contradicts.
 homm4 debt --unread        # the files that nobody has read whole yet, and how many are done
 ```
 
-**The review has not begun.** Until 25 December 2026 all but 20 files were read for their names and comments alone, 180 sources
+**The review has begun.** The first files were read whole on 25 December 2026; `homm4 debt --unread` ends with the number that is done
+today. Before that, all but 20 files were read for their names and comments alone, 180 sources
 for their style, and nearly all functions that differ from the debug build beside the inline functions of the game. None of these
 gave a verdict on the function as source.
 
@@ -29,6 +30,21 @@ what is left to judge is names, constants and comments. The others get the full 
 
 | Function | Finding | Why it stays |
 | --- | --- | --- |
+| `t_adventure_frame_listener`, the four empty functions | The Mac version has them between `on_frame_closed` and `stop_listening`, as `on_armies_changed`, `on_materials_changed`, `on_towns_changed`, `close_dialog`. Windows folds them, so its order says nothing | The debug map lacks the class and `homm4 order` finds no difference: only the Mac version speaks for the move |
+| `t_mini_map_renderer::t_impl::draw` | The local pointer `tile_color_map` is tested and used once, and the loop reads the member again. Nobody would take the trouble | Without it, or with it in the loop too, the function is not exact |
+| `k_team_view_nothing` in `map_renderer.cpp` and `mini_map_renderer.cpp` | The number is `k_max_players`: only `t_adventure_frame` gives it, under that name. Exact so in both | The two change in one commit, when `map_renderer.cpp` is free |
+| `0x00406f00` `t_abstract_adventure_map::stamp_object_image` | `other_object_pos` stands in front of the loop; the debug build declares it inside, with its value | so the function agrees with the debug build in every call, but in the game it costs 9 to 23 tuples too many and falls to 91.87. Without the braces round its nested loops one tuple is still too many. What makes the difference is not found |
+| `t_adventure_frame_listener`, the four empty functions | The Mac version has them between `on_frame_closed` and `stop_listening`, as `on_armies_changed`, `on_materials_changed`, `on_towns_changed`, `close_dialog`. Windows folds them, so its order says nothing | This review does not move definitions |
+| `t_ai_combat_data_cache::generate_attack_angles` | The point `start` is never used, and two whole numbers beside it hold what it should | With `start.row` and `start.column` in the loops 98.42 |
+| `t_password_challenge_listener::wait_for_passwords` `0x007d8e80`, `t_password_entry_listener::wait_for_passwords` `0x007da6f0` | the loop of `is_finished` is written out a second time | the original has it so: the Mac version lacks the second test of `m_is_cancelled`, and a call of `is_finished` is refused by both compilers |
+| `send_combat_report` `0x007fc5b0`, `send_prisoner_message` `0x007fe3b0` | `if (!send(...)) return;` as the last statement | the original has it so: the Mac version tests the result of `send` there too, and its frame shows no function that both would copy |
+| `t_basic_dialog::add_spell` | 3 bytes longer than in the debug build, all calls equal: one local lies nearer there | six forms with other names and places of `rect` and `origin` give the same length |
+| `t_combat_area_shader::set_area` | begins with the body of `clear()`, word for word | `clear(battlefield)` in its place is not exact: the owned pointer's `reset()` is then a call |
+| `t_combat_results_listener::apply_results` | `bool is_over` is a local for one test. `battlefield.cpp` and `run_combat.cpp` ask `if (!map->is_game_over())` | The plain test exchanges two operands in the last loop, also with the rest inside of the `if` as there |
+| `t_combat_escape_data` | Everybody reads its members but `report_combat_results`, which has three getters | Two of them are needed there: with the members `positions` and `town_names` in their place its two functions are not exact. Nothing shows a getter elsewhere, and no other build has the class |
+| `t_simulated_combat::record_results` | the debug build has two calls more: one in front of the loop that revives the heroes, one behind the loop with `consolidate()` | Complete has no trace of them, and nothing says which functions they were |
+| `k_map_needs_addition` in `hero_portrait.h` | Three sources read that header only for this text. Its sister `k_map_needs_second_addition` stands in `installed_expansion.h`, where it belongs too | `hero.cpp` would need one include more and the others one less |
+| `0x006ee140` `t_dialog_password::ok_clicked` | its last two statements are the body of `close_with_result(1)` | the call in their place is not exact: it takes the budget from the copy of the text in front of it. `cancel_clicked` is therefore written the same way, although there the call gives the same code |
 
 ## Errors of the original
 

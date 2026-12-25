@@ -11,6 +11,7 @@ class t_bitmap_raw_16;
 class t_bitmap_raw_window : public t_window
 {
 public:
+	// The window keeps only the address: who opens it must hold the picture.
 	t_bitmap_raw_window(t_cached_ptr<t_bitmap_raw_16> const& bitmap, t_screen_point point, t_window* parent,
 	                    bool use_bitmap_origin);
 

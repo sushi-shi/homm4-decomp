@@ -49,7 +49,7 @@ public:
 	virtual void removed(int index);
 	void         select_army(t_army* army);
 	void         set_army_array(t_army_array* armies);
-	void set_limit_handler(t_handler_1<int> handler)
+	void         set_limit_handler(t_handler_1<int> handler)
 	{
 		m_limit_handler = handler;
 	}
@@ -65,13 +65,17 @@ public:
 
 protected:
 	// The windows of a ring.
+	//
+	// Evidence: the debug build copies a counted pointer to a t_bitmap_layer_window with an item,
+	// and the code of add_item allows one or two of them. Frame and highlight are a guess after
+	// t_dialog_booty, which has both as such pointers.
 	struct t_item
 	{
 		t_army*                                    army; // 0 for an empty ring
 		t_button*                                  button;
 		t_counted_ptr<t_window>                    background; // of an empty ring
-		t_counted_ptr<t_window>                    highlight;
-		t_counted_ptr<t_window>                    frame;
+		t_counted_ptr<t_bitmap_layer_window>       highlight;
+		t_counted_ptr<t_bitmap_layer_window>       frame;
 		t_counted_ptr<t_window>                    move_window;
 		t_counted_ptr<t_window>                    move_image;
 		t_counted_ptr<t_window>                    move_bar; // cuts the image off at its height

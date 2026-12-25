@@ -3,6 +3,6 @@ name	hash	note
 t_hue_pixel::adjust_brightness(int)	fac057c936ec	read beside 2002, no difference
 t_hue_pixel::adjust_hue(int, int)	887e1c5c0523	the difference in a local that the first way sets anew; as long as 2002
 t_hue_pixel::adjust_saturation(int)	d49a7b2de15a	read beside 2002, no difference
-t_hue_pixel::get_color() const	279e1c3c06dd	read beside 2002, no difference
-t_hue_pixel::get_pixel_24() const	397dc10f5ee4	read beside 2002, no difference
-t_hue_pixel::set_color(int, int, int)	22a507b9e892	read beside 2002, no difference
+t_hue_pixel::get_color() const	07b549a72487	read beside 2002, no difference; green, blue and the end of the circle have names now; before: read beside 2002, no difference
+t_hue_pixel::get_pixel_24() const	19b20e44f7d8	read beside 2002, no difference; green, blue and the end of the circle have names now; before: read beside 2002, no difference
+t_hue_pixel::set_color(int, int, int)	a655ea3538be	read beside 2002, no difference; green, blue and the end of the circle have names now; before: read beside 2002, no difference

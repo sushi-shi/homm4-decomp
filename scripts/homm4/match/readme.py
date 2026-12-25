@@ -3,6 +3,7 @@
     config/match_baseline.tsv --+
     config/link_state.tsv ------+--> README.md, "Match status"
     config/retail/*.tsv --------+
+    docs/cleanup/levers.md -----+
 
 It reads committed tables only, so every checkout writes the same block. `homm4 status update` calls it.
 """
@@ -12,6 +13,7 @@ import math
 from collections import defaultdict
 from dataclasses import dataclass
 
+from homm4.cleanliness import levers
 from homm4.core import tables
 from homm4.core.project import ROOT, sources
 from homm4.match import link_state
@@ -100,17 +102,19 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         "libraries. Type information without a name there is equal if all that it holds is, down to the names of the classes. What",
         "nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.", "",
         "Stand-ins are not recovered and count as equal in neither table: code and data of SmartHeap and Miles that `homm4 link` cuts",
-        "out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). One more object holds no code and no data. It",
-        "only names five functions of the C runtime that missing C files of GameSpy called.", "",
+        "out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). Seven small C files stand for GameSpy's library,",
+        "whose functions LINK dropped: its data, 2,876 bytes of `.bss`, and the names of what its functions called. Which of these names",
+        "are proven, which only GameSpy's own kit shows and which are chosen stands in",
+        "[docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).", "",
         *table("lrrrr", ("Section", "Equal", "Unknown", "Different", "Stand-ins"),
                *((f"`{p.name}`", *(f"{count:,} ({percent(100.0 * count / size)}%)"
                                          for count in (p.beside, p.unknown, size - p.beside - p.unknown - p.cut, p.cut)))
                  for p in state.parts if p.beside for size in [min(p.size, p.memory)])), "",
-        "Known gaps: data of the original for which we have no variable, listed in",
-        "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",
-        *table("llrll", ("Address", "Section", "Bytes", "Between", "What it seems to be"),
-               *((f"`{gap.start + 0x400000:#x}`", f"`{gap.section}`", f"{gap.end - gap.start:,}", f"`{gap.before}`, `{gap.after}`",
-                  gap.conclusion) for gap in tables.gaps())), ""]
+        *(("Known gaps: data of the original for which we have no variable, listed in",
+           "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",
+           *table("llrll", ("Address", "Section", "Bytes", "Between", "What it seems to be"),
+                  *((f"`{gap.start + 0x400000:#x}`", f"`{gap.section}`", f"{gap.end - gap.start:,}", f"`{gap.before}`, `{gap.after}`",
+                     gap.conclusion) for gap in gaps)), "") if (gaps := tables.gaps()) else ())]
 
 
 def block(rows: dict[int, Row], state: link_state.State | None) -> str:
@@ -119,11 +123,14 @@ def block(rows: dict[int, Row], state: link_state.State | None) -> str:
     for unit in tables.link_order():
         units[unit.lib] += 1
     line, sections = linked(state)
+    flagged = sum(row.exact for row in levers.rows())
     return "\n".join([
         START, "",
         f"**Windows `heroes4.exe`: {percent(whole.weighted['max'])}% matched (MAX)**", "",
         f"- Functions exact: {whole.exact['max']:,} / {whole.count:,} ({percent(100.0 * whole.exact['max'] / whole.count)}%), "
         f"{percent(100.0 * whole.exact_bytes / whole.bytes)}% of the code by size",
+        *([f"- Not solved: {flagged} of them {'is' if flagged == 1 else 'are'} exact only through a "
+           "[flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler"] if flagged else []),
         f"- Linked executable: {line}", "",
         "<details><summary>Details</summary>", "",
         f"Weighted by size over {whole.bytes:,} bytes of code. A function that is not exact counts with the part of it that is equal.", "",

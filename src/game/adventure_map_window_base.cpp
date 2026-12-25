@@ -24,7 +24,7 @@ t_adventure_map& t_adventure_map_window_base::get_map()
 	return *m_adventure_map;
 }
 
-// Folded with the one above.
+// Evidence: folded with the one above.
 t_adventure_map const& t_adventure_map_window_base::get_map() const
 {
 	return *m_adventure_map;
@@ -67,7 +67,7 @@ void t_adventure_map_window_base::center_view(t_level_map_point_2d const& point)
 	m_frame->set_view_level(point.level);
 }
 
-// Folded with other empty functions.
+// Evidence: folded with other empty functions.
 void t_adventure_map_window_base::paint(t_paint_surface& surface)
 {
 }
@@ -79,7 +79,7 @@ t_shared_ptr<t_abstract_bitmap<unsigned short> > t_adventure_map_window_base::cr
 	return m_back_buffer;
 }
 
-// The next two are folded with other empty functions.
+// Evidence: this and the next are folded with other empty functions.
 void t_adventure_map_window_base::on_rects_dirtied(std::vector<t_screen_rect> const& rects)
 {
 }

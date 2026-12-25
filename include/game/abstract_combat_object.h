@@ -175,7 +175,6 @@ public:
 	}
 
 protected:
-
 	bool read_data(std::streambuf& stream, unsigned short version);
 	bool write_data(std::streambuf& stream) const;
 

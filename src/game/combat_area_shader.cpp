@@ -1,4 +1,3 @@
-// Lays colors over cells of the battlefield: over the ground, and below the creatures.
 #include "precompiled.h"
 #include "combat_area_shader.h"
 
@@ -16,6 +15,7 @@ VA(0x005e79a0, 0x68)
 t_combat_area_shader::t_combat_area_shader(t_battlefield* battlefield)
 	: t_abstract_combat_object(battlefield)
 {
+	// A third of k_opaque_alpha. The grid and the quicksand set their own.
 	set_alpha(*battlefield, 5);
 }
 
@@ -24,11 +24,13 @@ t_combat_area_shader::~t_combat_area_shader()
 {
 }
 
+// Fills the mask between two lines, one column of pixels after the other. Both lines begin in the
+// same column and end in the same one farther to the right, so the two sides are upright.
 VA(0x005e85a0, 0xb8)
 static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned char color, t_screen_point upper_left,
                            t_screen_point upper_right, t_screen_point lower_left, t_screen_point lower_right)
 {
-	// The numbers have 16 bits behind the point.
+	// Fixed point, with 16 bits for the fraction.
 	int upper_step = ((upper_left.y - upper_right.y) << 16) / (upper_left.x - upper_right.x);
 	int lower_step = ((lower_left.y - lower_right.y) << 16) / (lower_left.x - lower_right.x);
 	int upper = upper_left.y << 16;
@@ -49,13 +51,26 @@ static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned 
 	}
 }
 
-// Lays a shade over the cells of the map: draws them into a mask, and makes a layer of the rows
-// of it that are not empty.
+// Lays the colors of the map over its cells: draws them into a mask, and makes a layer of the rows
+// of it that are not empty. A cell is drawn as two halves with upright sides:
 //
-// Evidence: the four edges are members of one rectangle: only then do the temporaries of the left
-// and the right edge end with their blocks. row_count itself counts down behind the loop, as in the
-// Mac version, and `rect` is set behind the two counters; with a variable of its own for the last
-// row, or `rect` in front of the counters, the registers differ from the array of the data on.
+//	             upper  (row, column)
+//	              /|\
+//	            /  |  \
+//	    left  /    |    \  right
+//	          \    |    /
+//	(row + 1,   \  |  /   (row, column + 1)
+//	  column)     \|/
+//	             lower  (row + 1, column + 1)
+//
+// Retail bug: the last row and the last column of pixels of the window never get a color. The right
+// and the bottom edge of a rectangle lie outside, and the area is cut to the size less 1.
+//
+// The left and the right edge of the area lie half a cell too far inside: the corners of the bounds
+// are right without the steps (0, 1) and (1, 0). Nobody sees it, because the map makes its bounds
+// too large (t_combat_area_shader_map::set).
+//
+// Evidence: the Mac version, too, counts row_count itself down behind the loop.
 VA(0x005e7ad0, 0xa5d)
 void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battlefield& battlefield)
 {
@@ -173,6 +188,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		row_count++;
 	}
 
+	// From here on this is the number of the last row.
 	row_count--;
 	while (row_count >= 0 && rows[row_count].get_width() == 0)
 	{
@@ -230,6 +246,8 @@ void t_combat_area_shader::draw_to(unsigned long time, t_abstract_bitmap<unsigne
 		m_layer->draw_to(bitmap, position, get_alpha());
 }
 
+// Drawn after what lies on the ground, which has k_underlay_depth in its depth, and before all that
+// stands, whose depth is 0 or less. So it need not be an underlay itself.
 VA(0x005e87c0, 0x6)
 int t_combat_area_shader::get_depth() const
 {
@@ -295,7 +313,6 @@ bool t_combat_area_shader::needs_redrawing(unsigned long old_time, unsigned long
 	return false;
 }
 
-// The next three are folded with other empty functions.
 void t_combat_area_shader::on_placed()
 {
 }

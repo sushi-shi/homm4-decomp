@@ -143,14 +143,11 @@ namespace
 			int start_row;
 
 			if (column < 32)
-				start_row = 31 - column;
+				start_row = (32 - column - 1) / 2;
 			else
-				start_row = column - 32;
-			start_row /= 2;
+				start_row = (column - 32) / 2;
 
-			int height = 31 - start_row;
-
-			height -= start_row;
+			int height = 32 - start_row * 2 - 1;
 
 			unsigned short const* source_ptr = source.get_column_ptr(column);
 			unsigned char const*  mask_ptr = mask.get_column(column);
@@ -172,28 +169,35 @@ namespace
 		}
 	}
 
-	// What a half, a quarter, an eighth or a sixteenth of the light leaves of a color.
+	// What a half, a quarter, an eighth or a sixteenth of the light leaves of a color. The mask
+	// comes first, as in alpha_8() and alpha_4().
+	//
+	// Evidence: with the shift first, `(color >> 1) & (g_alpha_half_mask >> 1)`, the machine code
+	// of these functions is the same, but 0x707a90 adds the two halves of alpha_blend16 in the
+	// other order where it draws the right half of a tile, and has other registers there.
 	inline unsigned short light_half(unsigned short color)
 	{
-		return (color >> 1) & (g_alpha_half_mask >> 1);
+		return (color & g_alpha_half_mask) >> 1;
 	}
 	inline unsigned short light_4th(unsigned short color)
 	{
-		return (color >> 2) & (g_alpha_4th_mask >> 2);
+		return (color & g_alpha_4th_mask) >> 2;
 	}
 	inline unsigned short light_8th(unsigned short color)
 	{
-		return (color >> 3) & (g_alpha_8th_mask >> 3);
+		return (color & g_alpha_8th_mask) >> 3;
 	}
 	inline unsigned short light_16th(unsigned short color)
 	{
-		return (color >> 4) & (g_alpha_16th_mask >> 4);
+		return (color & g_alpha_16th_mask) >> 4;
 	}
 
-	// Evidence: 28 or 29 tuples are missing here by the RTM code of draw_adventure_tile
-	// 0x70d2e0, which calls it and gets a copy in ours. They leave no trace:
-	// `long more` or `result = result & ...` together with other such forms fills them,
-	// so none of these is proven.
+	// Chosen for the match, not proven: a `break` in every case, a `default` in every switch, and
+	// `!= 0` in the tests of the masks.
+	//
+	// Evidence: the Chinese edition calls this function in 0x70d2e0, so it costs 28 or 29 tuples
+	// more than without these forms, which make no code and bring 29. Others fill the gap as well,
+	// for example `long more` with the breaks. Complete's compiler is content with all of them.
 	VA(0x00709820, 0x6f0)
 	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
 	{
@@ -216,6 +220,8 @@ namespace
 		case 3:
 			light += is_odd_row | is_odd_column;
 			break;
+		default:
+			break;
 		}
 
 		if (light <= 16)
@@ -224,38 +230,57 @@ namespace
 			{
 			case 0:
 				return 0;
+				break;
 			case 1:
 				return color - light_half(color) - light_4th(color) - light_8th(color) - light_16th(color);
+				break;
 			case 2:
 				return color - light_half(color) - light_4th(color) - light_8th(color);
+				break;
 			case 3:
 				return color - light_half(color) - light_4th(color) - light_16th(color);
+				break;
 			case 4:
 				return color - light_half(color) - light_4th(color);
+				break;
 			case 5:
 				return color - light_half(color) - light_8th(color) - light_16th(color);
+				break;
 			case 6:
 				return color - light_half(color) - light_8th(color);
+				break;
 			case 7:
 				return color - light_half(color) - light_16th(color);
+				break;
 			case 8:
 				return color - light_half(color);
+				break;
 			case 9:
 				return color - light_4th(color) - light_8th(color) - light_16th(color);
+				break;
 			case 10:
 				return color - light_4th(color) - light_8th(color);
+				break;
 			case 11:
 				return color - light_4th(color) - light_16th(color);
+				break;
 			case 12:
 				return color - light_4th(color);
+				break;
 			case 13:
 				return color - light_8th(color) - light_16th(color);
+				break;
 			case 14:
 				return color - light_8th(color);
+				break;
 			case 15:
 				return color - light_16th(color);
+				break;
 			case 16:
 				return color;
+			default:
+				break;
+				break;
 			}
 			return 0;
 		}
@@ -312,6 +337,8 @@ namespace
 		case 32:
 			more = color;
 			break;
+		default:
+			break;
 		}
 
 		int          low_bits = color & g_low_bit_mask;
@@ -320,17 +347,17 @@ namespace
 		result += more & g_inverted_low_bit_mask;
 		if ((result & g_overflow_mask) == 0)
 			return result | low_bits;
-		if (result & g_blue_overflow_mask)
+		if ((result & g_blue_overflow_mask) != 0)
 		{
 			result &= g_inverted_blue_overflow_mask;
 			result |= g_blue_16_bit_mask;
 		}
-		if (result & g_green_overflow_mask)
+		if ((result & g_green_overflow_mask) != 0)
 		{
 			result &= g_inverted_green_overflow_mask;
 			result |= g_green_16_bit_mask;
 		}
-		if (result & g_red_overflow_mask)
+		if ((result & g_red_overflow_mask) != 0)
 		{
 			result &= g_inverted_red_overflow_mask;
 			result |= g_red_16_bit_mask;
@@ -339,10 +366,6 @@ namespace
 	}
 
 	// Draws through a mask of four bits; see draw_adventure_tile for how a column is stretched.
-	//
-	// Evidence: not exact: in the right half the original has nothing in EBX until it loads
-	// g_green_16_bit_mask there, in front of the second switch of do_apply_lighting. Here the
-	// light has EBX. The compiler of the Chinese edition gives the same code as its program.
 	VA(0x00707a90, 0x18e0)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
@@ -651,7 +674,7 @@ namespace
 
 	VA(0x00709370, 0x3c1)
 	void shade_adventure_tile_helper(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
-	                               t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool right)
+	                                 t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool right)
 	{
 		assert(is_normalized(clip_rect));
 		assert(left || right);
@@ -852,7 +875,7 @@ t_composite_tile_texture::t_composite_tile_texture()
 {
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_composite_transition_mask::exclude(t_transition_mask const& mask)
 {
 	assert(mask.get_bits() == 1);
@@ -860,7 +883,7 @@ void t_composite_transition_mask::exclude(t_transition_mask const& mask)
 		m_columns[i] &= ~mask.get_column_mask(i);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_composite_transition_mask& t_composite_transition_mask::operator|=(t_transition_mask const& mask)
 {
 	assert(mask.get_bits() == 1);
@@ -869,7 +892,7 @@ t_composite_transition_mask& t_composite_transition_mask::operator|=(t_transitio
 	return *this;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_composite_transition_mask& t_composite_transition_mask::operator&=(t_transition_mask const& mask)
 {
 	assert(mask.get_bits() == 1);
@@ -1005,10 +1028,12 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	}
 }
 
-// Evidence: exact in Complete, but the text may still differ in something small. Compiled with /Gr,
-// the campaign editor and the games 1.0 and 1.1 load column before mask behind the loops of
-// get_column_offset_array, twice; ours loads mask first. The number of symbols, the function in
-// front, names, the order of declarations and the forms of the loops do not change that.
+// Evidence: the row is halved in each branch. With `start_row /= 2` behind them Complete's code is
+// the same, but the campaign editor and the games 1.0 and 1.1, compiled with /Gr, load column in
+// front of mask behind the loops of get_column_offset_array, which that text does not give. The
+// spelling with 32, as in the functions below, has the size and the calls of the debug build.
+// 0x7077e0 is written alike: nothing there tells the two texts apart. The three functions with a
+// palette have the debug build's size only with `start_row /= 2`.
 VA(0x0070a280, 0x247)
 void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_tile_texture& dest, int start_column,
                          int stop_column, t_transition_mask const& mask)
@@ -1031,14 +1056,11 @@ void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_til
 		int start_row;
 
 		if (column < 32)
-			start_row = 31 - column;
+			start_row = (32 - column - 1) / 2;
 		else
-			start_row = column - 32;
-		start_row /= 2;
+			start_row = (column - 32) / 2;
 
-		int height = 31 - start_row;
-
-		height -= start_row;
+		int height = 32 - start_row * 2 - 1;
 
 		unsigned short const* source_ptr = source.get_column_ptr(column);
 		unsigned short*       dest_ptr = dest.get_column_ptr(column);
@@ -2222,8 +2244,8 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 
 VA(0x00710440, 0x710)
 void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<unsigned char>& bitmap,
-                                    t_screen_point const& pos, t_screen_rect const& clip_rect,
-                                    t_quad<int> const& heights, t_transition_mask const& mask)
+                                       t_screen_point const& pos, t_screen_rect const& clip_rect,
+                                       t_quad<int> const& heights, t_transition_mask const& mask)
 {
 	assert(is_normalized(clip_rect));
 	assert(mask.get_bits() == 4);
@@ -2390,7 +2412,7 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 
 VA(0x00710b50, 0x26)
 void shade_adventure_tile(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
-                               t_screen_rect const& clip_rect, t_quad<int> const& heights)
+                          t_screen_rect const& clip_rect, t_quad<int> const& heights)
 {
 	shade_adventure_tile_helper(color, bitmap, pos, clip_rect, heights, true, true);
 }
@@ -2404,7 +2426,7 @@ void shade_adventure_tile_half(unsigned short color, t_abstract_bitmap<unsigned 
 
 VA(0x00710bb0, 0x3c5)
 void shade_adventure_tile_quarter(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
-                               t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool top)
+                                  t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool top)
 {
 	assert(is_normalized(clip_rect));
 	unsigned short half_color = alpha_8(color);

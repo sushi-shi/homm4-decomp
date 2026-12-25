@@ -131,7 +131,7 @@ impl Fields {
             self.text("source", source);
             self.number("date", modified);
             let (alias, stored) = match content {
-                Content::Alias(target) => (target, None),
+                Content::Alias { target, .. } => (target, None),
                 Content::Stored(extent) => (&b""[..], Some((extent, Some(extent.size), 1))),
                 Content::Gzip { extent, unpacked } => (&b""[..], Some((extent, unpacked, 3))),
             };

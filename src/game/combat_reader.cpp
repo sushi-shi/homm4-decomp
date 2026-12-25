@@ -1,4 +1,3 @@
-// Read and write the objects of a saved combat.
 #include "precompiled.h"
 #include "combat_reader.h"
 

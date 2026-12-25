@@ -40,7 +40,7 @@ protected:
 
 	t_creature_array*               m_armies[2];
 	t_cached_ptr<t_bitmap_group>    m_creature_bitmaps; // only so they stay in memory
-	t_cached_ptr<t_bitmap_group>    m_unused_bitmaps;   // nothing sets it
+	t_cached_ptr<t_bitmap_group>    m_unused_bitmaps;   // Dead in retail (never used)
 	t_cached_ptr<t_bitmap_group>    m_bitmaps;
 	t_counted_ptr<t_creature_stack> m_leaders[2];
 	t_creature_array*               m_losses;

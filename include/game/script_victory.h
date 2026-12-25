@@ -34,22 +34,24 @@ protected:
 }; // SIZE(t_script_action_enable_std_victory_condition, 0xc)
 
 template <>
-class t_script_action<k_script_win_game> : public t_script_action_base<k_script_win_game, t_script_win_game>
+class t_script_action<k_script_win> : public t_script_action_base<k_script_win, t_script_win_game>
 {
 };
 
 template <>
-class t_script_action<k_script_lose_game> : public t_script_action_base<k_script_lose_game, t_script_lose_game>
+class t_script_action<k_script_lose> : public t_script_action_base<k_script_lose, t_script_lose_game>
 {
 };
 
 template <>
-class t_script_action<k_script_disable_std_victory_condition> : public t_script_action_base<k_script_disable_std_victory_condition, t_script_action_disable_std_victory_condition>
+class t_script_action<k_script_disable_std_victory_condition>
+	: public t_script_action_base<k_script_disable_std_victory_condition, t_script_action_disable_std_victory_condition>
 {
 };
 
 template <>
-class t_script_action<k_script_enable_std_victory_condition> : public t_script_action_base<k_script_enable_std_victory_condition, t_script_action_enable_std_victory_condition>
+class t_script_action<k_script_enable_std_victory_condition>
+	: public t_script_action_base<k_script_enable_std_victory_condition, t_script_action_enable_std_victory_condition>
 {
 };
 

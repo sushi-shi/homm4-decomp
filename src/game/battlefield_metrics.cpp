@@ -12,6 +12,8 @@ t_battlefield_view_size::t_battlefield_view_size(t_screen_point const& new_size)
 {
 }
 
+// Each view is as high as the screen, and as wide as the shape of the battlefield asks for, 1180
+// to 1024.
 VA(0x005840e0, 0x16d)
 t_battlefield_view_size const& get_battlefield_view_size(t_battlefield_view_size_id id)
 {

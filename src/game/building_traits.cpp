@@ -338,8 +338,8 @@ static void init_layer_names()
 	int town;
 	int building;
 
-	// The second loop counts towns instead of buildings. Nothing has a name yet,
-	// so it does no harm.
+	// Retail bug: the second loop counts towns instead of buildings. Nothing has a name yet, so it
+	// does no harm.
 	for (town = 0; town < k_town_type_count; town++)
 	{
 		for (building = 0; building < k_town_type_count; building++)

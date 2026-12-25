@@ -120,6 +120,8 @@ void t_dialog_campaign_score::create_title()
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 }
 
+// Also makes the lines: the average, the multiplier, the campaign, and one for each layer whose
+// name begins with "line_"; scroll() fills these with the maps.
 VA(0x0067e8b0, 0x1060)
 void t_dialog_campaign_score::create_buttons()
 {
@@ -218,7 +220,7 @@ void t_dialog_campaign_score::close_click(t_button* button)
 
 		t_counted_ptr<t_high_score_dialog> dialog;
 
-		dialog = new t_high_score_dialog(parent.get(), *scores, false);
+		dialog = new t_high_score_dialog(parent, *scores, false);
 		dialog->run_modal();
 	}
 }

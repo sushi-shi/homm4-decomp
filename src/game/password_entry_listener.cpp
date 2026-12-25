@@ -65,7 +65,7 @@ bool t_password_entry_listener::wait_for_passwords()
 		m_dialog->open();
 		m_dialog->run_modal();
 	}
-	if (is_canceled())
+	if (m_is_cancelled)
 		return false;
 
 	// Evidence: no call of is_finished here. The Mac version (0x63aa80) does not test
@@ -81,6 +81,8 @@ bool t_password_entry_listener::wait_for_passwords()
 	return true;
 }
 
+// A player who leaves the game does not have to choose any more. To choose no
+// password is an answer too.
 VA(0x007da850, 0x31e)
 bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message> message)
 {
@@ -109,7 +111,6 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 			break;
 		}
 		case k_message_password_chosen:
-		{
 			color = t_player_color(get<unsigned char>(*message));
 			entry = m_entries.find(color);
 			if (entry == m_entries.end())
@@ -126,7 +127,6 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 			if (is_finished() && m_dialog != 0 && m_dialog->is_open())
 				m_dialog->close();
 			return true;
-		}
 		}
 	}
 	catch (...)

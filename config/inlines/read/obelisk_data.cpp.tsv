@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+t_obelisk_data::clear_needed_count()	0c15bc3d7629	-
+t_obelisk_data::read(t_obelisk_color, std::streambuf &, int)	792e5e71470f	-
+t_obelisk_data::read_from_map(t_obelisk_color, std::streambuf &, int)	c9f201af1831	-
+t_obelisk_data::set_reward_list_to_defaults(t_obelisk_color)	5432e74d8f92	-
+t_obelisk_data::t_obelisk_data()	882db2d8fd4d	-
+t_obelisk_data::write(std::streambuf &) const	7a24f563eb0a	-

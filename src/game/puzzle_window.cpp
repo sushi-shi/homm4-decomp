@@ -70,6 +70,8 @@ DATA(0x00ac14e8)
 static std::string const k_obelisk_color_keywords[k_obelisk_color_count] = {
 	"gold", "red", "blue", "white", "black", "green", "purple", "orange", "yellow", "brown", "silver", "bronze"};
 
+// There is a button for each color that the map has obelisks of. A window that opens without a
+// color (-1, from the menu) shows no piece at first, only the introduction.
 VA(0x007e9300, 0xe08)
 t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_player* player, int color)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)
@@ -117,8 +119,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 
 	bool has_obelisks = false;
 
-	for (t_obelisk_color button_color = static_cast<t_obelisk_color>(0); button_color < k_obelisk_color_count;
-	     enum_incr(button_color))
+	for (t_obelisk_color button_color = k_obelisk_gold; button_color < k_obelisk_color_count; enum_incr(button_color))
 	{
 		if (m_map->get_required_obelisks(button_color) > 0)
 		{
@@ -171,6 +172,7 @@ void t_puzzle_window::reveal_picture(int count, int* order)
 	}
 }
 
+// Shows the land around the artifact below the pieces, which then fade away in 15 steps (on_idle).
 VA(0x007ea2c0, 0x2ef)
 void t_puzzle_window::display_artifact_location()
 {
@@ -224,6 +226,14 @@ void t_puzzle_window::on_idle()
 	}
 }
 
+// Uncovers as many of the 30 pieces as the player has seen of the obelisks that the color needs:
+// 3 of 8 obelisks give 3 * 30 / 8 = 11 pieces.
+//
+// Retail bug: a map can ask for 0 obelisks of a color (t_obelisk_data). The first who visits one of
+// them gets here, and the game ends with a division by 0.
+//
+// Retail bug: the test lets k_obelisk_color_count pass, one too many, and so does
+// display_artifact_location. No caller gives it.
 VA(0x007ea5b0, 0x389)
 void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 {

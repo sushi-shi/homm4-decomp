@@ -1,4 +1,3 @@
-// The gate of a castle: it opens for the defenders and can be broken.
 #include "precompiled.h"
 #include "castle_gate.h"
 
@@ -44,36 +43,35 @@ t_castle_gate::~t_castle_gate()
 
 namespace
 {
-
-// A sound of the gate for every town, and one for a garrison.
-class t_gate_sound_set
-{
-public:
-	t_gate_sound_set(std::string const& name);
-
-	void play(t_town_type town_type) const;
-
-private:
-	t_sound_cache m_sounds[k_town_type_count + 1]; // the first one for k_town_none
-};
-
-VA(0x005bfb70, 0x2e2)
-t_gate_sound_set::t_gate_sound_set(std::string const& name)
-{
-	std::string sound_name;
-	int         i;
-
-	sound_name = "castle.garrison.";
-	sound_name += name;
-	m_sounds[0] = t_sound_cache(sound_name);
-	for (i = 0; i < k_town_type_count; i++)
+	// A sound of the gate for every town, and one for a garrison.
+	class t_gate_sound_set
 	{
-		sound_name = "castle.";
-		sound_name += k_town_keyword[i];
-		sound_name += ".";
+	public:
+		t_gate_sound_set(std::string const& name);
+
+		void play(t_town_type town_type) const;
+
+	private:
+		t_sound_cache m_sounds[k_town_type_count + 1]; // the first one for k_town_none
+	};
+
+	VA(0x005bfb70, 0x2e2)
+	t_gate_sound_set::t_gate_sound_set(std::string const& name)
+	{
+		std::string sound_name;
+		int         i;
+
+		sound_name = "castle.garrison.";
 		sound_name += name;
-		m_sounds[i + 1] = t_sound_cache(sound_name);
-	}
+		m_sounds[0] = t_sound_cache(sound_name);
+		for (i = 0; i < k_town_type_count; i++)
+		{
+			sound_name = "castle.";
+			sound_name += k_town_keyword[i];
+			sound_name += ".";
+			sound_name += name;
+			m_sounds[i + 1] = t_sound_cache(sound_name);
+		}
 }
 
 void t_gate_sound_set::play(t_town_type town_type) const

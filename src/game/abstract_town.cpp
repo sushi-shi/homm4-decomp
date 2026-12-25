@@ -21,6 +21,8 @@
 
 t_external_string const k_named_object_balloon_help("named_object_balloon_help");
 
+// read_map_data takes nothing older. What the functions below have for older
+// versions is never reached.
 static int const k_oldest_map_version = 6;
 static int const k_map_version = 8;
 
@@ -48,7 +50,7 @@ bool read_old_timed_event(std::streambuf& stream, int script_version, t_ownable_
 
 	if (script_version >= 1)
 	{
-		get<bool>(stream);
+		get<bool>(stream); // whether it runs only during the turn of the owner
 		has_executed = get<bool>(stream);
 	}
 
@@ -276,7 +278,7 @@ bool t_abstract_town::gets_global_grail_effects(t_town_type town_type) const
 VA(0x00416600, 0x1e0)
 bool t_abstract_town::write(std::streambuf& stream) const
 {
-	get_towndwelling_count(); // Dead in retail (never used)
+	get_towndwelling_count(); // Dead in retail (never used): its assert tests the number
 	t_owned_adv_object::write(stream);
 	put_bitset(stream, m_buildings);
 	put_bitset(stream, m_legal_buildings);
@@ -302,7 +304,7 @@ bool t_abstract_town::read(std::streambuf& stream, t_qualified_adv_object_type c
 	else
 		t_creature_array::read(stream);
 	read_string16(stream, m_name);
-	get_towndwelling_count(); // Dead in retail (never used)
+	get_towndwelling_count(); // Dead in retail (never used): its assert tests the number
 	if (version < 10)
 		m_name_is_custom = !m_name.empty();
 	else
@@ -328,7 +330,7 @@ bool t_abstract_town::read_events(std::streambuf& stream, int version)
 		return true;
 	if (version > 5)
 		script_version = get<unsigned short>(stream);
-	for (event_type = k_town_event_attacked; event_type < k_town_scriptable_event_count; enum_incr(event_type))
+	for (event_type = k_town_event_begin_combat; event_type < k_town_scriptable_event_count; enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 		bool                                    succeeded;
@@ -363,7 +365,9 @@ bool t_abstract_town::read_events(std::streambuf& stream, int version)
 	count = get<unsigned short>(stream);
 	if (version < 9)
 	{
-		// The triggerable and the continuous events stand in one list.
+		// The triggerable and the continuous events stand in one list. The test of the version
+		// there is always true: read_old_timed_event asks for script_version in its place. No
+		// player can notice it, since the first release already wrote version 19.
 		while (count > 0)
 		{
 			std::string name;
@@ -377,7 +381,7 @@ bool t_abstract_town::read_events(std::streambuf& stream, int version)
 			if (version >= 1)
 			{
 				run_only_during_owners_turn = get<bool>(stream);
-				get<bool>(stream);
+				get<bool>(stream); // whether it has run
 			}
 
 			t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
@@ -441,7 +445,7 @@ bool t_abstract_town::write_events(std::streambuf& stream) const
 	int                     count;
 
 	put<unsigned short>(stream, t_abstract_script_action::get_version());
-	for (event_type = k_town_event_attacked; event_type < k_town_scriptable_event_count; enum_incr(event_type))
+	for (event_type = k_town_event_begin_combat; event_type < k_town_scriptable_event_count; enum_incr(event_type))
 	{
 		if (!m_built_in_events[event_type]->write(stream))
 			return false;
@@ -540,7 +544,7 @@ bool t_abstract_town::read_buildings_from_map(std::streambuf& stream, int versio
 		m_buildings.set(k_building_fort, get<unsigned char>(stream) != 0);
 		m_legal_buildings.set();
 	}
-	get_towndwelling_count(); // Dead in retail (never used)
+	get_towndwelling_count(); // Dead in retail (never used): its assert tests the number
 	return true;
 }
 
@@ -551,7 +555,7 @@ bool t_abstract_town::read_built_in_events_from_map(std::streambuf& stream, int 
 
 	t_town_scriptable_event event_type;
 
-	for (event_type = k_town_event_attacked; event_type < k_town_scriptable_event_count; enum_incr(event_type))
+	for (event_type = k_town_event_begin_combat; event_type < k_town_scriptable_event_count; enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 

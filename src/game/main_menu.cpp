@@ -79,8 +79,6 @@
 #include "va.h"
 #include "windows_game.h"
 
-#include <iostream>
-
 extern t_animation_cache       g_sample_cursor;
 extern t_external_string const k_text_cinematic_sound_track; // a number, only where the films have several
 extern t_external_string const k_text_cinematic_voice_over;
@@ -565,8 +563,8 @@ VA(0x0076cbb0, 0x13)
 t_main_menu::t_item::t_item()
 {
 	m_button = 0;
-	m_unknown_0 = 0;
-	m_unknown_c = 0;
+	m_animation = 0;
+	m_still = 0;
 	m_text = 0;
 	m_is_locked = false;
 }
@@ -582,12 +580,23 @@ void t_main_menu::t_item::set_visible(bool is_visible)
 {
 	if (m_button != 0)
 		m_button->set_visible(is_visible);
-	if (m_unknown_0 != 0)
-		m_unknown_0->set_visible(is_visible);
-	if (m_unknown_c != 0)
-		m_unknown_c->set_visible(is_visible);
+	if (m_animation != 0)
+		m_animation->set_visible(is_visible);
+	if (m_still != 0)
+		m_still->set_visible(is_visible);
 	if (m_text != 0)
 		m_text->set_visible(is_visible);
+}
+
+// Dead in retail (never called): does what a click on the button does. Only t_main_menu::click,
+// which is dead as well, calls it.
+//
+// Evidence: size and calls are those of the debug build. A class t_menu_animation there takes the
+// mouse button and has the length of a call of t_main_menu::click; the game has no such class.
+void t_main_menu::t_item::click()
+{
+	if (m_button != 0)
+		m_button->get_click_handler()(m_button);
 }
 
 void t_main_menu::t_item::lock(bool is_locked)
@@ -717,6 +726,18 @@ void t_main_menu::select(int index)
 {
 	for (int i = 0; i < k_item_count; i++)
 		m_items[i].set_selected(i == index);
+}
+
+// Dead in retail (never called): clicks a line of the menu.
+//
+// Evidence: size and calls are those of the debug build, with an assert behind the negative numbers.
+// Chosen for the match, not proven: what it asserts. `index == -1` has the same length.
+void t_main_menu::click(int index)
+{
+	if (index >= 0)
+		m_items[index].click();
+	else
+		assert(false);
 }
 
 VA(0x0076d9b0, 0x252)
@@ -867,6 +888,7 @@ void t_main_menu::start_scenario()
 	start_new_game(false);
 }
 
+// Retail bug: as in start_new_campaign, nobody asks whether the map could be read.
 VA(0x0076ec60, 0x691)
 void t_main_menu::start_tutorial()
 {
@@ -901,14 +923,14 @@ void t_main_menu::start_tutorial()
 			setups[i].name = "Squire";
 			setups[i].is_human = true;
 			setups[i].color = static_cast<t_player_color>(i);
-			setups[i].alignment = static_cast<t_town_type>(0);
+			setups[i].alignment = k_town_life;
 		}
 		else
 		{
 			setups[i].name = "Computer Squire";
 			setups[i].is_human = false;
 			setups[i].color = static_cast<t_player_color>(i);
-			setups[i].alignment = static_cast<t_town_type>(2);
+			setups[i].alignment = k_town_death;
 		}
 	}
 	dialog = new t_new_map_options_dialog(parent, map_header);
@@ -921,6 +943,8 @@ void t_main_menu::start_tutorial()
 	launch_game(map);
 }
 
+// Retail bug: if the file of the campaign is damaged, this returns true and no map. The player
+// reads that the file cannot be read, and then the game crashes in the constructor of the frame.
 VA(0x0076f320, 0x2ee)
 bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version version)
 {
@@ -1282,7 +1306,7 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 	// With a choice of positions, the players keep those that they had.
 	if (header->get_position_choice().is_enabled())
 	{
-		t_map_header const& map_header = header->get_map_header(scenario);
+		t_map_header const& next_header = header->get_map_header(scenario);
 		bool                has_human = false;
 		int                 i;
 
@@ -1290,7 +1314,7 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 		{
 			t_player_color color = static_cast<t_player_color>(i);
 
-			if (map_header.is_present[i] && map.get_player(color) != 0 && !map.get_player(color)->is_computer())
+			if (next_header.is_present[i] && map.get_player(color) != 0 && !map.get_player(color)->is_computer())
 				has_human = true;
 		}
 		if (has_human)
@@ -1526,6 +1550,8 @@ void t_main_menu::host_game(bool is_lan)
 	net_host(result == t_host_game::k_result_new_game);
 }
 
+// Retail bug: a new map that cannot be read crashes the game of the host, which asks for the map
+// only when it loads a saved game.
 VA(0x00772a20, 0xb91)
 void t_main_menu::net_host(bool is_new_game)
 {

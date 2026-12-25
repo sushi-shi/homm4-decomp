@@ -29,7 +29,8 @@ int get_bink_volume()
 	return g_bink_volume;
 }
 
-// Bink wants the volume in hundredths of a decibel: -10000 is silent, 0 is full.
+// Takes hundredths of a decibel: -10000 is silent, 0 is full. t_bink_wrapper turns them into what
+// Bink takes.
 VA(0x0085e330, 0x2a)
 void set_bink_volume(int volume)
 {

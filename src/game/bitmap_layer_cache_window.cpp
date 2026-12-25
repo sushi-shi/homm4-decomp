@@ -18,7 +18,7 @@ void t_bitmap_layer_cache_window::set_bitmap(t_cached_ptr<t_bitmap_layer> const&
 	m_cached_bitmap = bitmap;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_bitmap_layer_cache_window::set_bitmap(t_cached_ptr<t_bitmap_layer> const& bitmap, t_screen_point point)
 {
 	t_bitmap_layer_window::set_bitmap(bitmap.get(), point);

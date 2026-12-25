@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_dialog_garrison::cancel_divide_mode()	731edb98b03b	equal to 2002
-t_dialog_garrison::check_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &)	f4e41484d955	two asserts of 2002; compiled with get_source_window() == m_garrison_window in place of get_drag_source: equal
+t_dialog_garrison::check_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &)	f4e41484d955	two asserts of 2002; compiled with get_source_window() == m_garrison_window in place of get_drag_source: equal; Complete: 71
 t_dialog_garrison::check_split(t_creature_array_window::t_split_min_max_data &)	8c363af32f3b	equal to 2002
-t_dialog_garrison::close_click(t_button *)	2afc4033a57e	compiled with a message for the developers (the macro DEBUG_MESSAGE) in front of the merge in the else: equal to the debug build in size and calls. 1.0 has no such call, the text is not known, so it is not written; before: 2002 shows a message before the merge, which Complete dropped; else equal
+t_dialog_garrison::close_click(t_button *)	2afc4033a57e	the message for the developers in front of the merge in the else is of 2002, put in, its text is a guess: equal to the debug build in size and calls. 1.0 has no such call
 t_dialog_garrison::close_dialog()	0bad06f8e586	Complete's own, not in 2002; read, nothing written out
 t_dialog_garrison::create_garrison_window()	e18f353d8615	the army's window takes &m_army->get_creatures() as in 2002; m_frame as an argument and can_act are Complete's; +11 at the end is the length of a third question in front of m_army_window->select_first(), perhaps army_owner == player_number (8 bytes with our near locals, 11 with a far one): Complete does not ask it, with it the function falls with both compilers
 t_dialog_garrison::creature_double_click(t_creature_array_window *, int)	ead35235cfd1	equal to 2002

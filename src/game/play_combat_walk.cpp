@@ -1,4 +1,3 @@
-// Lets a creature walk along a path on the battlefield.
 #include "precompiled.h"
 
 #include "play_combat_walk.h"

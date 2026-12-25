@@ -17,7 +17,7 @@ t_obelisk_reward_type get_reward_type_from_keyword(std::string const& keyword)
 {
 	t_obelisk_reward_type type;
 
-	for (type = t_obelisk_reward_type(0); type < k_obelisk_reward_type_count; enum_incr(type))
+	for (type = k_obelisk_reward_artifact; type < k_obelisk_reward_type_count; enum_incr(type))
 	{
 		if (string_insensitive_compare(keyword, k_obelisk_reward_keywords[type]) == 0)
 			return type;

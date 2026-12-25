@@ -6,6 +6,8 @@
 
 #include "va.h"
 
+static int const k_hue_green = 0x100;
+static int const k_hue_blue = 0x200;
 static int const k_hue_range = 0x300;
 
 VA(0x00748290, 0x36)
@@ -75,27 +77,27 @@ unsigned short t_hue_pixel::get_color() const
 	case 1:
 		green = brightness;
 		blue = minimum;
-		red = minimum - ((hue - 0x100) * range >> 7);
+		red = minimum - ((hue - k_hue_green) * range >> 7);
 		break;
 	case 2:
 		green = brightness;
 		red = minimum;
-		blue = minimum + ((hue - 0x100) * range >> 7);
+		blue = minimum + ((hue - k_hue_green) * range >> 7);
 		break;
 	case 3:
 		blue = brightness;
 		red = minimum;
-		green = minimum - ((hue - 0x200) * range >> 7);
+		green = minimum - ((hue - k_hue_blue) * range >> 7);
 		break;
 	case 4:
 		blue = brightness;
 		green = minimum;
-		red = minimum + ((hue - 0x200) * range >> 7);
+		red = minimum + ((hue - k_hue_blue) * range >> 7);
 		break;
 	case 5:
 		red = brightness;
 		green = minimum;
-		blue = minimum - ((hue - 0x300) * range >> 7);
+		blue = minimum - ((hue - k_hue_range) * range >> 7);
 		break;
 	}
 	return convert_to_16_bit(red, green, blue);
@@ -128,27 +130,27 @@ t_pixel_24 t_hue_pixel::get_pixel_24() const
 	case 1:
 		green = brightness;
 		blue = minimum;
-		red = minimum - ((hue - 0x100) * range >> 7);
+		red = minimum - ((hue - k_hue_green) * range >> 7);
 		break;
 	case 2:
 		green = brightness;
 		red = minimum;
-		blue = minimum + ((hue - 0x100) * range >> 7);
+		blue = minimum + ((hue - k_hue_green) * range >> 7);
 		break;
 	case 3:
 		blue = brightness;
 		red = minimum;
-		green = minimum - ((hue - 0x200) * range >> 7);
+		green = minimum - ((hue - k_hue_blue) * range >> 7);
 		break;
 	case 4:
 		blue = brightness;
 		green = minimum;
-		red = minimum + ((hue - 0x200) * range >> 7);
+		red = minimum + ((hue - k_hue_blue) * range >> 7);
 		break;
 	case 5:
 		red = brightness;
 		green = minimum;
-		blue = minimum - ((hue - 0x300) * range >> 7);
+		blue = minimum - ((hue - k_hue_range) * range >> 7);
 		break;
 	}
 	return t_pixel_24(red, green, blue);
@@ -179,12 +181,12 @@ void t_hue_pixel::set_color(int red, int green, int blue)
 		m_hue = 0;
 	else if (blue == maximum)
 	{
-		m_hue = ((red - green) << 7) / range + 0x200;
+		m_hue = ((red - green) << 7) / range + k_hue_blue;
 		if (m_hue == k_hue_range)
 			m_hue = 0;
 	}
 	else if (green == maximum)
-		m_hue = ((blue - red) << 7) / range + 0x100;
+		m_hue = ((blue - red) << 7) / range + k_hue_green;
 	else
 	{
 		m_hue = ((green - blue) << 7) / range;

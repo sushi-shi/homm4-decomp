@@ -192,7 +192,7 @@ def copy_in_place(rva: int, ours: list[Body], kept: set[int]) -> bool:
     at = {body.rva: place for place, body in enumerate(ours) if body.rva in kept and not body.folded}
     low = max((at[other] for other in kept if other < rva), default=-1)
     high = min((at[other] for other in kept if other > rva), default=len(ours))
-    return any(body.rva == rva and body.folded and low < place < high for place, body in enumerate(ours))
+    return any(body.rva == rva and low < place < high for place, body in enumerate(ours))
 
 
 def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list[Finding]:
@@ -200,7 +200,9 @@ def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list
     there, theirs = retail(), sorted(comparison.theirs)
     placed = [body for body in ours if body.rva in comparison.theirs and not body.folded]
     rank = {rva: at for at, rva in enumerate(sorted(body.rva for body in placed))}
-    kept, found = in_place(placed), []
+    # Of a function with another copy in this unit, either copy may be the one in the executable: it moves no other one.
+    several = {body.rva for body in ours if body.folded}
+    kept, found = in_place([body for body in placed if body.rva not in several]), []
 
     def title(rva: int | None) -> str:
         return "nothing" if rva is None else f"{rva + there.image.base:#x} {comparison.title(rva)}"
@@ -219,7 +221,7 @@ def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list
             elif body.rva not in kept and body.kind != "ordinary":
                 cause, text = "first user", f"there {title(user)}, here " + (
                     title(ours_user.rva) if known else f"{ours_user.name}, which the executable lacks" if ours_user else "nothing")
-        if body.rva not in kept and copy_in_place(body.rva, ours, kept):
+        if body.rva in several and copy_in_place(body.rva, ours, kept):
             before = body.rva
             continue
         if body.rva not in kept or cause == "no user there":

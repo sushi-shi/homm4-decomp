@@ -341,9 +341,9 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 //
 // Evidence: the ids of the two creatures are named in front of the rolls for stunning, blinding and
 // devouring. The code is the same without the names, but the game's inliner needs 42 to 170 tuples
-// more in this function than the calls written into the arguments give; with them it is exact under
-// SP5 and under RTM. The names themselves are guesses: the debug build rolls without ids. (int
-// const& for the ids gives the bytes as well, but the game's copy 0x006376a0 takes them by value.)
+// more in this function than the calls written into the arguments give, with SP5 and with RTM. The
+// names themselves are guesses: the debug build rolls without ids. (int const& for the ids gives
+// the bytes as well, but the game's copy 0x006376a0 takes them by value.)
 VA(0x00553440, 0xed7)
 void t_attack::resolve()
 {

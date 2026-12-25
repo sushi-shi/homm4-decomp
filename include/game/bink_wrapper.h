@@ -7,6 +7,7 @@
 #define BINK_WRAPPER_H
 
 #include <list>
+#include <streambuf>
 #include <string>
 
 #include "abstract_bitmap.h"
@@ -56,6 +57,7 @@ public:
 	// The volume is not used: the one of the options counts.
 	bool open_bink_stream(bool loops, int volume, bool selects_sound_track, int sound_track);
 	void pause();
+	bool read(std::streambuf& stream);
 	void reset_vars();
 	void resume();
 	void set_bink_resource_name(std::string name);

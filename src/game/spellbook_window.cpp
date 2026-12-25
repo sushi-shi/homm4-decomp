@@ -33,6 +33,8 @@
 
 #include <algorithm>
 
+extern t_pointer_cache<t_font> k_script_font;
+
 typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
 
 DATA(0x00acebc8)

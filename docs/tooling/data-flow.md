@@ -122,6 +122,22 @@ a record that nobody has asked for in a week goes away. `homm4 inlines` keeps th
 `homm4 name-review` reads the declarations of the same scan and `config/symbols`, and writes the names that no witness has into
 `config/reviews/name-review.tsv`: [names that are ours](../cleanup/name-review.md).
 
+The sizes of the classes, `homm4 sizes`. The executable gives them in its type information, in front of each `new` and in the functions of
+arrays, vectors and lists; the names come from the type information or from our object, which calls the class by its own name where LINK
+has folded two functions. Only functions whose code is equal count, so there the sizes have to agree; what the comparison can find is a
+class that only the type information shows to be different, and a wrong name: the names in our tables of functions of `vector<T>` have to
+fit the number by which the code divides. Our side is the layout that clang gives the class in the scan of `homm4 debt`:
+
+```
+ gen/link_view.exe  gen/symbol_names.tsv --+
+ objdiff/base/ ---------------------------+--> sizes --> retail/class-sizes.tsv  text
+ shared/debt/UNIT.HASH.json --------------/
+```
+
+`homm4 sizes --mark include/game` writes the table into the headers, `}; // SIZE(t_army, 0x180)`, and `homm4 sizes` names the files whose
+marks are not those of the table. The mark is a comment and no macro: the definition of a macro in one header already changes the order
+of what Visual C++ writes into an object.
+
 The map of our debug build beside that of October 2002, `homm4 debug-map`. What Complete changed since then has its reason in
 `reviews/debug_map.tsv`, and a function that we lack its verdict in `reviews/absent.tsv`; the model asks the same tables before it
 reports a name that differs from homm4-symbols. `homm4 debug-map --numbers UNIT` compares only the numbers of the initializers and says

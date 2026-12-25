@@ -96,9 +96,15 @@ void t_quest_log_window::gather_data()
 		m_quests.push_back(entry);
 	}
 	// The keys that the player has: each tent of such a color.
-	for (i = m_map->get_first_object_id(); i != -1; i = m_map->get_next_object_id(i))
+	//
+	// Evidence: the debug build has the object as a local, a variable of this loop's own and
+	// the assertion; its words are ours.
+	for (int number = m_map->get_first_object_id(); number != -1; number = m_map->get_next_object_id(number))
 	{
-		t_adv_keymaster_tent* tent = dynamic_cast<t_adv_keymaster_tent*>(&m_map->get_adv_object(i));
+		t_adventure_object* object = &m_map->get_adv_object(number);
+		assert(object != 0);
+
+		t_adv_keymaster_tent* tent = dynamic_cast<t_adv_keymaster_tent*>(object);
 
 		if (tent != 0 && player.has_key(tent->get_guard_color()))
 		{

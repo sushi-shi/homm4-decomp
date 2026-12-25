@@ -333,6 +333,12 @@ So the class can be put in order from many units at once. `t_owned_ptr` had its 
 were found by moving one declaration at a time and reading our debug object again. A virtual function that the class itself
 adds cannot move, its place in the vftable is fixed.
 
+Whether a body stands in the class or behind it shows from the neighbours of other classes: a body in the class stands among the
+classes, one behind it among the function templates (`std::find`, `bound_handler`). Two instances of one class tell it too. If
+`advance_line` for 32 bits comes in front of `byte_increment` for 24 bits, both bodies stand in the class. So the members of
+`t_abstract_bitmap` but four went into the class, and those of `t_map_segment_overlay` and `t_owned_array` out of it. The number of a
+line checks it: the asserts of `t_abstract_bitmap::init` then stand in front of line 128, as in 2002.
+
 ## What .bss says
 
 An object that reads the precompiled header with `/Yu` lists its uninitialized variables so:
@@ -357,6 +363,14 @@ the names. A namespace has a table of its own with 256 places.
   the constant is local to the function. A `double const` of the file lies with the other variables of the unit.
 - **The variables of a unit** lie in the order of their definitions, and the compiler puts an array of structures at a multiple of
   eight, but an array of `int` at a multiple of four.
+- **An `int const` of the file has a place only where its address is needed**, mostly in `put(stream, k_version)`, which takes a
+  reference. One that is only compared, or never used, has none. A `static int const` member of a class always has one. A
+  `double const` and a `char const*` have one without any use, so they tell which header a unit includes.
+- **A number that no code names in front of a table** can be its first element: with `k_limits[mastery + 1]` the code names the
+  address of the second one (`report_combat_results`). Two equal constants side by side can be that of a header and one of the
+  function itself (`compute_edge_light`).
+- **The strings of the tables of a file** lie in the reverse order of the source, so the table whose strings come first is the last
+  one (`building_traits`).
 
 ## What stands between windows_game and zlib
 
@@ -577,6 +591,12 @@ of a template, first ask where its members are defined.
   compiler try in vain. The table has 16 KB, so two classes that are made more than some KB apart stand in either order. They say
   nothing about the source: of the pairs further apart half are right. Of those closer than 1 KB 101 of 116 are, and a wrong one says
   that the original named the two classes the other way round, unless a multiple of 16 KB lies between them.
+  The attribute of `??_R3` turns with it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5
+  ("ambiguous") and the others get 1.
+- **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
+  one was a mistake: a string of a debug function whose text we had guessed.
+- **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In
+  `combat_actor_model_cache` they showed a constructor defined outside of its class.
 - **Tables of virtual functions, strings and variables** do not turn. A wrong place there is a wrong place in the source.
 - **A constructor or destructor written outside of its class** is an ordinary function. It is compiled where it stands and
   brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.

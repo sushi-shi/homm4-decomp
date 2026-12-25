@@ -379,7 +379,7 @@ void t_army_info_window::open_army_click(t_button* button)
 	assert(army != 0);
 	close();
 	if (army != 0 && army->is_on_map() && army->get_information_level() >= k_mastery_grandmaster)
-		m_frame->run_army_dialog(army, 0, -1, true, 0);
+		m_frame->run_army_dialog(army, 0, -1, true, t_handler());
 }
 
 VA(0x0053ecd0, 0x9d)

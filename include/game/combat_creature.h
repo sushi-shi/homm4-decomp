@@ -683,8 +683,8 @@ double get_total_weight(t_combat_creature::t_effect_map const& effects, bool def
 // Evidence: clear (0x005eaea0) and the functions that fill the values. The names are guesses, in
 // the order of the alphabet: most of them follow the function that keeps its result here.
 // t_ai_combat_data_cache reads the three approximate numbers (0x0050c450 to 0x0050c4b0),
-// nudge_creatures (0x005e54b0) sets the flag 0x18.
-// In both builds the pointers to the path finders come behind those of t_combat_creature: the class is defined first.
+// nudge_creatures (0x005e54b0) sets the flag 0x18. In both builds the pointers to the path finders
+// come behind those of t_combat_creature: the class is defined first.
 struct t_combat_creature_ai_data
 {
 	t_combat_creature_ai_data();

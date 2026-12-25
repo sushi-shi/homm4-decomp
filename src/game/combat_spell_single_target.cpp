@@ -1572,6 +1572,7 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 		t_combat_creature::t_effect_map effects;
 		t_attack_angle const&           angle = *angles.get_closest();
 
+		assert(angle.position != creature->get_cell_position());
 		target.get_melee_exchange_effect(*creature, target.get_combat_movement(), effects, angle, creature->get_cell_position(), true,
 		                                 false, strikes_first);
 
@@ -1581,7 +1582,9 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 		target.get_melee_exchange_effect(*creature, target.get_combat_movement(), effects, angle, creature->get_cell_position(), true,
 		                                 true, strikes_first);
 
-		double value = creature->get_ai_value(effects[creature]) - target.get_ai_value(effects[&target]) - normal_value;
+		double value = creature->get_ai_value(effects[creature]) - target.get_ai_value(effects[&target]);
+
+		value -= normal_value;
 
 		if (best_value < value)
 			best_value = value;

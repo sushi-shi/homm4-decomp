@@ -18,6 +18,7 @@ Start with [Quickstart](../README.md#quickstart) and
 
 - [File formats](formats/README.md), [maps](formats/maps.md) and [saved games](formats/saved-games.md)
 - [The resource oracle](../tools/README.md) in Rust
+- [A map for tests](tooling/test-map.md), made by the oracle
 
 ## Reconstruction
 

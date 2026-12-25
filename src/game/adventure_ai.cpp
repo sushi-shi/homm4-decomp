@@ -525,6 +525,8 @@ t_adventure_ai::~t_adventure_ai()
 // the debug build, which fits but proves nothing, the second call may be a function without
 // arguments of m_map, m_player, m_log or m_cache, and the third one of this class with a small
 // constant.
+// Functions that are empty in the release are out: beside five copies of them no cost from 0 to 48
+// tuples gives the calls of the original.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {

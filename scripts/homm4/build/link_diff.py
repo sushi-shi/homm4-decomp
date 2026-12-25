@@ -30,6 +30,9 @@ the fourth that number fell from 431 to 208, while 49 more functions stood in or
 do not work on it before all lengths are right. The bytes of `fold` are chance too, until every function is right that LINK saw
 (docs/matching/README.md, "What the choice among equal functions says").
 
+The line `objects by compiler` compares the Rich headers, where LINK counts every object that it met, also one whose functions it
+dropped (docs/reference/linked-objects.md). The known gaps are config/retail/gaps.tsv.
+
 It reads the image and the map of the last `homm4 link` and compiles nothing. `homm4 order` compares the order inside a unit,
 `homm4 data` the data.
 """
@@ -189,6 +192,9 @@ def whole(images: Images) -> None:
         f"{product}/{build} {rich[0].get((product, build), 0)} there {rich[1].get((product, build), 0)} here"
         for product, build in sorted(rich[0].keys() | rich[1].keys())
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
+    for gap in tables.gaps():
+        print(f"[link-diff] known gap: {gap.section} {gap.start + theirs.base:#x}, {gap.end - gap.start:,} bytes between "
+              f"{gap.before} and {gap.after}: {gap.conclusion}")
 
 
 def shifts(images: Images, count: int) -> None:

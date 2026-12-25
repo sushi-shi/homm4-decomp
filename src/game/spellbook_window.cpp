@@ -604,7 +604,7 @@ void t_spellbook_window::create_labels(t_screen_point origin)
 	t_screen_rect         rect;
 	t_help_block const&   help = get_help_block("spellbook");
 	t_bitmap_layer const* layer = m_bitmaps->find("header_background");
-	t_window*             window;
+	t_window*             window; // the parent keeps it
 
 	rect = layer->get_rect();
 	window = new t_bitmap_layer_window(layer, rect.top_left() - origin, m_page, false);

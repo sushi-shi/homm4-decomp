@@ -4,17 +4,22 @@ name	hash	note
 -::t_suggest_retreat_done_listener::on_combat_terminated()	2c7e0d2594cf	read beside 2002, nothing lost
 -::t_suggest_retreat_done_listener::process_message(t_counted_ptr<t_network_message>)	13fd9ede8973	read beside 2002, nothing lost
 -::t_suggest_retreat_done_listener::t_suggest_retreat_done_listener(t_battlefield &, t_combat_window *)	f9deae31d5a6	read beside 2002, nothing lost
+-::t_suggest_retreat_done_listener::wait_for_answer()	76e16984764a	read: hands the messages on until the answer is there; 2002 lacks the whole class
 -::t_suggest_retreat_done_listener::~t_suggest_retreat_done_listener()	889001fcf186	read beside 2002, nothing lost
-ai_check_retreat(t_battlefield &)	26acba33c21c	2002 sent the message to the network itself (6 calls more) and had an assert before can_surrender
+ai_check_retreat(t_battlefield &)	47786c7badcf	2002 sent the message to the network itself (6 calls more, 1.x of July 2002 too), Complete sends it through the window: the publisher rewrote that part; one call of 2002 at 0x16 behind the constructor of the window is not identified
 request_surrender(t_battlefield &, bool, bool &)	4d1ded55a9a1	read beside 2002, nothing lost
-suggest_retreat(t_battlefield &, bool)	92f94dcc4e10	2002 asked a town for its name at both places (a virtual call without arguments that returns a string: the bytes fit exactly, t_abstract_town::get_name); Complete reads the kept town_names, so nothing is lost
-t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, bool, double)	fbf90c4978fc	read beside 2002, nothing lost
+should_retreat(t_battlefield &, bool)	7b8ec1cf164f	2002 draws with one call of random(), Complete with the battlefield's generator and its ids: all 12 bytes and the call; before: read beside 2002, nothing lost
+suggest_retreat(t_battlefield &, bool)	4e51ad35f43a	2002 knows neither t_combat_escape_data nor its functions: it kept the towns by pointer and asked each for its name (2 virtual calls), and the retreat over the network (4 calls) is the publisher's; of the bytes +60 not explained, around the choice of the text
+t_abstract_combat_ai_action::set_weight(double, int, int, int)	2f4e716c2819	2002 has set_weight(double); the ids and the purpose for the generator are Complete's, 20 bytes and 1 call
+t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, bool, double)	fbf90c4978fc	2002 has only (battlefield, spell, bool, double, double), its last distances are those of ours with the ids; the base class got never_use and weight there, Complete sets them behind because the weight draws with ids
+t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, bool, double, double)	1392fe28a636	2002 has only (battlefield, spell, bool, double, double), its last distances are those of ours with the ids; the base class got never_use and weight there, Complete sets them behind because the weight draws with ids
 t_combat_ai::area_effect_point_is_better(const t_area_effect_point &, const t_area_effect_point &) const	e21908c2c2e5	equal to 2002
 t_combat_ai::consider_action(t_abstract_combat_ai_action *)	1af1129cbe72	equal to 2002
 t_combat_ai::generate_ranged()	3b129178e0c8	exact with both compilers; the large area and its shape are new in Complete, the Mac and 2002 lack them; the parentheses of insertion and range_iter are a choice by RTM's cost, 2002 cannot tell; before: read beside 2002, nothing lost
 t_combat_ai::generate_spell()	a6724e3657dd	equal to 2002
+t_combat_ai::get_best_action()	1f71aa1df052	2002 hands (battlefield, false, NaN) to the constructors of waiting and defending, 1 call and 13 bytes each: all of the difference; Complete's constructors take the battlefield only
 t_combat_ai::get_best_of_list(t_action_list &)	020b7ca2557f	equal to 2002
-t_combat_ai::get_zoc_change_weight(int, const t_combat_creature &, bool, int)	9be6ac4a87a7	2002 has an assert on a number after get_total_hits, nothing else
+t_combat_ai::get_zoc_change_weight(int, const t_combat_creature &, bool, int)	9be6ac4a87a7	the assert behind get_total_hits is back; +15 left: 12 behind would_interfere fit two doubles that are stored one after the other in the last sum (9) and one local beyond 0x80 (3, and the 3 in front); the names are not known
 t_combat_ai::t_combat_ai(t_combat_creature &)	6c4ab2168297	equal to 2002
 t_combat_ai::would_interfere(const t_combat_creature &, const t_combat_creature &, int, bool)	433e91caacd7	equal to 2002
 threatens_enemies(const t_combat_creature &)	a9e3cd8565be	equal to 2002

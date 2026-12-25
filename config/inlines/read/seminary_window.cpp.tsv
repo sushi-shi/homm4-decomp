@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 copy_heroes(t_creature_array &, t_creature_array &)	ec71d3143e78	form of 2002
-t_seminary_window::buy_clicked(t_button *)	a29bfe7c8fee	compiled without Complete's test of can_act() and with learn_skill(skill, true): equal; exact with SP5 since choose_skill, which stands inline here, has its point
-t_seminary_window::choose_skill(t_button *, int)	ac0a801413e7	the call in front is an object of 8 bytes made of two constants, not used: an unused t_screen_point origin(0, 0), put in; with it buy_clicked is exact with SP5 too. With one more unused local of 4 bytes all distances are equal; its type is not known, so it is not in the source; before: one place, unexplained: 2002 has one call more, 0x22 from the start and 0xe in front of is_pressed(): the distances of a __cdecl function that takes the button and whose result goes into a local. No other function of 2002 has this pattern. The rest is equal by distance. (A temporary of 8 bytes there makes buy_clicked exact with SP5.)
+t_seminary_window::buy_clicked(t_button *)	a29bfe7c8fee	equal to 2002 but for where learn_skill gets the player; exact since choose_skill has its unused local
+t_seminary_window::choose_skill(t_button *, int)	99605a410ac6	equal to 2002 in size and calls with the unused local in front
 t_seminary_window::close_clicked(t_button *)	48e0dd101c95	size and calls equal to 2002
 t_seminary_window::create_background()	41aaa2cd3972	size and calls equal to 2002
 t_seminary_window::create_buttons()	4c293d1d25b4	size and calls equal to 2002

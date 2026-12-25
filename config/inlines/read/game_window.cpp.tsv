@@ -16,7 +16,6 @@ t_window::close_window()	dee6b83a2485	read beside 2002, nothing lost
 t_window::drag_event(const t_mouse_event &)	9728d5f843b4	read beside 2002, nothing lost
 t_window::fit_to_parent_rect()	b031f894ee06	read beside 2002, nothing lost
 t_window::get_child(t_screen_point, bool)	130d16b10f1b	equal to 2002: the iterator declared first; before: read beside 2002, nothing lost
-t_window::get_child(t_screen_point, bool)	ccad602a94be	read beside 2002, nothing lost
 t_window::get_cursor(bool) const	c25202642f55	read beside 2002, nothing lost
 t_window::get_drag_object()	2c7ae442fe2c	read beside 2002, nothing lost
 t_window::get_help_text(t_screen_point) const	4a3a9cd2194e	read beside 2002, nothing lost
@@ -72,7 +71,7 @@ t_window::set_cursor(t_mouse_window *, bool)	86d8055431ee	read beside 2002, noth
 t_window::set_drop_shadow(bool)	38bcc3fda9ab	read beside 2002, nothing lost
 t_window::set_keyboard_focus()	78ba919d34cf	read beside 2002, nothing lost
 t_window::set_size_from_children()	a43da03ccb3d	read beside 2002, nothing lost
-t_window::set_visible(bool)	e29621857f40	equal to 2002: one block under the comparison; before: read beside 2002, nothing lost
+t_window::set_visible(bool)	e29621857f40	2002 has the operands of the comparison the other way round; Complete's instruction has the member first
 t_window::set_visible_regions(t_clip_list &, t_window_clip_list &, const t_screen_rect &)	816baacc8235	read beside 2002, nothing lost
 t_window::t_window(const t_screen_rect &, t_transparency, t_window *)	c315ddf32498	read beside 2002, nothing lost
 t_window::t_window(t_transparency, t_window *)	2a0a224bd971	read beside 2002, nothing lost

@@ -17,6 +17,7 @@ LINK_ORDER = RETAIL / "link-order.tsv"
 UNIT_NAMES = RETAIL / "unit-names.tsv"
 FOLDS = RETAIL / "folds.tsv"
 BY_HAND = RETAIL / "names.tsv"
+GAPS = RETAIL / "gaps.tsv"
 SYMBOLS = ROOT / "config/symbols"
 CHANGED = ROOT / "config/reviews/debug_map.tsv"
 ABSENT = ROOT / "config/reviews/absent.tsv"
@@ -27,6 +28,18 @@ class Function:
     rva: int
     size: int
     code: int           # the instructions; its switch tables fill the rest
+
+
+@dataclass(frozen=True, slots=True)
+class Gap:
+    """Data of the executable for which our source has no variable."""
+    section: str
+    start: int
+    end: int
+    before: str
+    after: str
+    read: str
+    conclusion: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -117,6 +130,12 @@ def runtime() -> dict[int, str]:
 @cache
 def folds() -> list[tuple[int, str]]:
     return [(int(row["rva"], 16), row["name"]) for row in tsv.read(FOLDS)]
+
+
+@cache
+def gaps() -> list[Gap]:
+    return [Gap(row["section"], int(row["start"], 16), int(row["end"], 16), row["before"], row["after"], row["read"],
+                row["conclusion"]) for row in tsv.read(GAPS)]
 
 
 @cache

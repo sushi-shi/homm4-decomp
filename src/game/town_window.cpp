@@ -17,7 +17,7 @@
 #include "army.h"
 #include "army_dialog_base.h"
 #include "basic_dialog.h"
-#include "bitmap_group_24.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
@@ -1402,6 +1402,7 @@ void t_town_window::marketplace()
 
 // Shows the animation in the button of a building, instead of old_window if the animation does not lie within it. Returns
 // the window of the building.
+//
 // Evidence: the debug build of 2002 stores each of the three new windows and has no room for a variable for the second layer
 // beside `layer`; so written, its size and all its distances are ours. It cannot show whether `layer` or `first_layer` comes first
 // (both are operator-> or operator* and then a call with 0); the code of the Chinese edition does: `layer`.

@@ -7,8 +7,10 @@
 #include <map>
 #include <string>
 
+#include "abstract_adventure_tile.h"
 #include "abstract_tile.h"
 #include "adv_map_point.h"
+#include "adventure_map_view_cell.h"
 #include "copy_on_write_ptr.h"
 #include "difficulty.h"
 #include "map_point_2d.h"
@@ -19,9 +21,6 @@
 #include "vector_set.h"
 
 class t_abstract_adv_object;
-class t_abstract_adventure_tile;
-class t_abstract_adventure_tile_vertex;
-class t_adventure_map_view_cell;
 class t_shroud_transition_map;
 struct t_level_map_point_2d;
 template <class t_type>
@@ -43,7 +42,7 @@ public:
 	// What a new ground changes.
 	struct t_apply_height_map_result
 	{
-		t_vector_set<t_map_point_2d> points;         // the corners whose light can have changed
+		t_vector_set<t_map_point_2d> points;         // the corners that have another height or another light now
 		std::map<int, int>           height_changes; // of the objects, by their number
 	};
 

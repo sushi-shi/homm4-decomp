@@ -41,7 +41,7 @@ def readable(names: set[str]) -> dict[str, str]:
 
 
 def _short(text: str) -> str:
-    text = re.sub(r"\b(class|struct|enum|union|std::) ?|`anonymous namespace'::", "", text)
+    text = re.sub(r"\b(class|struct|enum|union|std::) ?|`anonymous namespace'::|\?%[^<>(), ]*?\.cpp\d*::", "", text)
     text = re.sub(r"std::", "", text)
     while (cut := re.sub(r", ?(char_traits|allocator|less)<[^<>]*>", "", text)) != text:
         text = cut

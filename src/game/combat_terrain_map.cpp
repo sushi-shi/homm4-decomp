@@ -5,7 +5,6 @@
 #include <algorithm>
 #include <memory.h>
 
-#include "abstract_creature.h"
 #include "battlefield.h"
 #include "battlefield_cell.h"
 #include "battlefield_size.h"
@@ -120,9 +119,9 @@ static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2
                                        t_combat_footprint const& footprint, t_combat_creature const* creature)
 {
 	int            size = footprint.get_size();
-	bool const*    cells = footprint.get();
 	t_map_point_2d offset;
 	t_map_point_2d point;
+	bool const*    cells = footprint.get();
 	unsigned long  result = 0;
 
 	for (offset.row = 0; offset.row < size; offset.row++)

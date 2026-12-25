@@ -3,7 +3,6 @@
 #include "martyr.h"
 
 #include "abstract_combat_ai_action.h"
-#include "battlefield.h"
 #include "battlefield_window.h"
 #include "bitmap_cursor.h"
 #include "bitmap_group_cache.h"

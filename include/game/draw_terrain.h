@@ -423,9 +423,9 @@ namespace draw_terrain_details
 // Calls the function for each tile that shows in a part of the view, row by row of the screen. The upper left corner of the
 // part lies at the point dest_pos of the picture.
 //
-//      0   1   2         The rows of the screen are the diagonals of the map. The odd ones stand half a tile to the right;
-//    3   4   5   6       a high tile may show although its row lies below the part.
-//      7   8   9
+//      0   1   2         The rows of the screen are the diagonals of the map. The odd ones stand
+//    3   4   5   6       half a tile to the right; a high tile may show although its row lies
+//      7   8   9         below the part.
 //
 template <class t_map, class t_func>
 void enumerate_tile_points_within_screen_rect(t_map map, int level, t_screen_rect const& rect, t_screen_point const& dest_pos,

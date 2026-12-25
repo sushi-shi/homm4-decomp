@@ -4,11 +4,11 @@ name	hash	note
 add_pathing_destinations(const t_adventure_map *, int, const t_adventure_path_point &, t_adventure_path_finder &, const t_map_rect_2d &)	b3406a4652ab	equal to 2002
 find_new_ship_position(const t_adventure_map *, t_adv_map_point &, const t_map_rect_2d &)	c688c71449c4	equal to 2002
 t_adv_shipyard::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	a35c1aa83eb8	Complete: ok_dialog has one parameter more; the rest is equal to 2002
-t_adv_shipyard::build_ship(t_town_type)	b000aac10877	Complete: the default result of the dialog, ok_dialog with one parameter more
+t_adv_shipyard::build_ship(t_town_type)	9b279ebf9eaf	Complete: the default result of the dialog, ok_dialog with one parameter more
 t_adv_shipyard::find_new_ship_position(t_adv_map_point &) const	2ae3c71414bf	equal to 2002
 t_adv_shipyard::left_double_click(const t_mouse_event &, t_adventure_frame *)	ccff2db29836	Complete: asks can_act and shows get_cannot_act_text in other dialogs
 t_adv_shipyard::on_removed()	0801dae47c4f	equal to 2002
+t_adv_shipyard::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	83dd7f2a25cf	equal to 2002: the tile of the point is taken and not read, as in the town; before: the two halves are nested, if and else if (four small differences gone, exact with both). Left: 28 bytes without a call and an unread inline getter of the map behind get_map() (7), +35 not explained; nothing of it is in the code of 1.0 or Complete; before: 2002 has one call more behind the count of the heroes (+28); not found
 t_adv_shipyard::preplacement(t_adventure_map &, int)	ad250179dd97	equal to 2002
 t_adv_shipyard::read_from_map(std::streambuf &, t_progress_handler *)	24bb44d51085	equal to 2002
 t_adv_shipyard::read_postplacement(t_adventure_map &)	a9cd6ffe35ee	equal to 2002
-t_adv_shipyard::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	0e68c9e49000	the two halves are nested, if and else if (four small differences gone, exact with both). Left: 28 bytes without a call and an unread inline getter of the map behind get_map() (7), +35 not explained; nothing of it is in the code of 1.0 or Complete; before: 2002 has one call more behind the count of the heroes (+28); not found

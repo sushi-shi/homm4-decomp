@@ -21,7 +21,7 @@ void t_combat_ai_ranged_single_action::weigh_action(t_combat_ai const& ai)
 	t_battlefield&           battlefield = m_battlefield;
 	t_combat_creature const& actor = ai.get_actor();
 	t_combat_creature const* victim = 0; // of the shot that comes back
-	int                      attacks = actor.get_attacks(true);
+	int                      attacks = actor.get_attacks(true); // Dead in retail (never read)
 	int                      retaliation = 0;
 	int                      damage = actor.project_ranged_damage(*m_target, retaliation, victim);
 	double                   weight = get_attack_weight(actor, *m_target, damage);

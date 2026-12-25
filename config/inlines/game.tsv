@@ -2206,7 +2206,7 @@ read	ordinary	game	src/game/transition_mask.cpp:160	2002	bool read(std::streambu
 read	inline	game	actor_sequence.h:47	2002	inline bool read(std::streambuf& stream, t_actor_sequence_24& sequence)	return sequence.read(stream);	-	actor_sequence_cache	-	-
 read	inline	game	adv_object_model.h:144	2002	inline bool read(std::streambuf& stream, t_adv_object_model_24& model)	return model.read(stream);	-	adv_object_model_cache	-	-
 read	inline	game	animation.h:80	2002	inline bool read(std::streambuf& stream, t_animation_24& animation)	return animation.read(stream);	27	abstract_adv_actor	-	-
-read	inline	game	bitmap_group_24.h:23	2002	inline bool read(std::streambuf& stream, t_bitmap_group_24& group)	return group.read(stream);	27	adventure_frame	-	-
+read	inline	game	bitmap_group.h:27	2002	inline bool read(std::streambuf& stream, t_bitmap_group_24& group)	return group.read(stream);	27	adventure_frame	-	-
 read	inline	game	campaign_file.h:27	2002	inline bool read(std::streambuf& stream, t_campaign_file& file)	return file.read(stream);	-	campaign_file_header	-	-
 read	inline	game	combat_castle.h:32	2002	inline bool read(std::streambuf& stream, t_combat_castle& castle)	return castle.read(stream);	25	battlefield	-	-
 read	inline	game	combat_header_table.h:47	2002	inline bool read(std::streambuf& stream, t_combat_header_table& table)	return table.read(stream);	-	combat_obstacle_placer	-	-
@@ -3417,7 +3417,6 @@ t_adventure_frame::get_displayed_player_number	ordinary	game	src/game/adventure_
 t_adventure_frame::get_map	ordinary	game	src/game/adventure_frame.cpp:1189	2002	t_adventure_map* t_adventure_frame::get_map() const	return m_map.get();	27	adventure_frame	-	-
 t_adventure_frame::get_map_window	ordinary	game	src/game/adventure_frame.cpp:3814	2002	t_adventure_map_window* t_adventure_frame::get_map_window() const	return m_map_window;	27	adventure_frame	-	-
 t_adventure_frame::get_path_finder	member	game	adventure_frame.h:111	2002	t_adventure_path_finder* get_path_finder() const	return m_path_finder.get();	27	adventure_frame	-	-
-t_adventure_frame::get_replay_map	member	game	adventure_frame.h:115	ours	t_counted_ptr<t_adventure_event_playback_base> const& get_replay_map() const	return m_playback;	22	-	-	-
 t_adventure_frame::get_saved_elapsed_time	member	game	-	2002	t_adventure_frame::get_saved_elapsed_time() const	-	-	adventure_frame	-	not in our source; 32 bytes and 0 calls without optimization
 t_adventure_frame::get_selected_army	ordinary	game	src/game/adventure_frame.cpp:2642	2002	t_army* t_adventure_frame::get_selected_army() const	if (m_army_mode) return m_selected_army.get(); return 0;	42	adventure_frame	-	-
 t_adventure_frame::get_selected_creature	ordinary	game	src/game/adventure_frame.cpp:2549	2002	t_creature_stack* t_adventure_frame::get_selected_creature() const	t_creature_array* creatures = get_selected_creatures(); if (creatures == 0) return 0; int slot = m_army_window->get_selected_slot(); if (slot < 0) return 0; return &(*creatures)[slot];	81	adventure_frame	-	-

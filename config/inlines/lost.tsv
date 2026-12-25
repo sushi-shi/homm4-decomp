@@ -46,7 +46,7 @@ battlefield_preset_map	t_owned_array<unsigned char>::reset(unsigned char *)	repl
 creature_array_window	t_creature_array_window::changed()	replaced	Complete has it with an argument, as the handler has one
 creature_bank	t_player::gain(t_material_array const &)	replaced	gain is an ordinary function of player.cpp in Complete; on_combat_end calls it
 abstract_adv_actor	t_owned_ptr<?abstract_adv_actor::t_highlight_subimage>::swap(t_owned_ptr<?abstract_adv_actor::t_highlight_subimage> &)	put back	operator= of the counted pointer goes through swap
-abstract_adventure_map	t_vector_set<t_map_point_2d>::erase(t_map_point_2d const *)	open	four calls between the lights and the objects of apply_height_map(int, map) are not explained; nothing calls that function
+abstract_adventure_map	t_vector_set<t_map_point_2d>::erase(t_map_point_2d const *)	put back	apply_height_map(int, map) takes the corners out again that changed neither height nor light
 actor_sequence_cache	?scaled_sequence_cache_ptr_map@?1??get_scaled_sequence_cache_ptr_map@?%c:\work\game\actor_sequence_cache.cpp@@YAAAV?$map@Ut_scaled_sequence_cache_key@?%c:\work\game\actor_sequence_cache.cpp@@Vt_scaled_sequence_cache_ptr@2@Ut_scaled_sequence_cache_key_less@2@V?$allocator@Vt_scaled_sequence_cache_ptr@?%c:\work\game\actor_sequence_cache.cpp@@@std@@@std@@XZ@$AV23@A	there already	-
 adventure_ai	t_adv_ai_data_cache::t_distance_map_info::t_distance_map_info()	replaced	build_distance_points had it; Complete has no such function, its map of these is only cleared
 adventure_ai	t_adv_ai_data_cache::t_distance_map_info::t_distance_map_info(t_adv_ai_data_cache::t_distance_map_info const &)	replaced	build_distance_points had it; Complete has no such function, its map of these is only cleared
@@ -81,6 +81,7 @@ battlefield	[thunk]: vcall{32, {flat}}	there already	vcall{36}: the class has on
 battlefield_preset_map	t_isometric_map_base_base::get_tile_height() const	replaced	the text of 2002 that called it is gone in Complete
 combat_ai	t_random_number_generator::operator()(double)	replaced	Complete asks the random numbers of the battlefield, with the numbers of the two creatures
 combat_creature	t_counted_const_ptr<t_combat_creature>::operator*() const	open	the variable or member of this type is not known
+combat_model_window	[thunk]: t_combat_actor_display::vector deleting dtoradjustor{156}(unsigned int)	replaced	the base t_unsaved_combat_actor is 4 bytes smaller in Complete, so the thunk is for 152
 combat_window	t_abstract_combat_object::get_battlefield_id() const	replaced	the id of the battlefield is gone in Complete
 dialog_caravan_creation	operator+(t_map_point_2d const &, t_adv_map_point const &)	there already	-
 dialog_caravan_creation	t_counted_ptr<t_pathfinding_subject>::scalar deleting dtor(unsigned int)	replaced	Complete has the class as t_creature_array_wrapper, the name in its type information
@@ -115,5 +116,12 @@ script_artifact_action	list<t_artifact>::_Acc::_Value(list<t_artifact>::_Node *)
 script_combat	t_script_branch_action::get_true_subaction() const	put back	they are called in script_branch_action.cpp, where Complete has the functions
 script_combat	t_script_branch_action::get_false_subaction() const	put back	they are called in script_branch_action.cpp, where Complete has the functions
 script_conditional_action	t_script_conditional_action::get_condition() const	put back	-
+shared_file	t_resource_shared_file::scalar deleting dtor(unsigned int)	put back	with the class, which Complete does not use
+shared_file	t_resource_shared_file::~t_resource_shared_file()	put back	with the class, which Complete does not use
 weekly_generator	t_weekly_generator::get_production() const	put back	-
 weekly_generator	?weekly_generator::random_to_base_class_map_format_version(int)	put back	-
+combat_ai	t_abstract_combat_ai_action::t_abstract_combat_ai_action(t_battlefield &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_defend_action::t_combat_ai_defend_action(t_battlefield &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_ranged_area_action::t_combat_ai_ranged_area_action(t_battlefield &, t_counted_ptr<t_area_effect_point> const &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_ranged_single_action::t_combat_ai_ranged_single_action(t_battlefield &, t_counted_ptr<t_combat_creature>, int, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_wait_action::t_combat_ai_wait_action(t_battlefield &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it

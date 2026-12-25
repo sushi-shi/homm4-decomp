@@ -188,6 +188,7 @@ inline t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned lon
 }
 
 // The host sends its setup to every player who joins, but not to itself.
+//
 // Evidence: the name is ours. Both compilers give the calls of the original with this function, not with the test in its place.
 inline bool t_network_setup::needs_setup(unsigned long id) const
 {
@@ -276,6 +277,7 @@ void t_network_setup::begin(t_button* button)
 	peer->lock(true);
 
 	t_network_peer::t_player_map const&          players = peer->get_players();
+	// Dead in retail (never read):
 	unsigned long                                local_id = get_network_manager()->get_local_player_id();
 	t_network_peer::t_player_map::const_iterator it = players.begin();
 	t_network_peer::t_player_map::const_iterator end = players.end();

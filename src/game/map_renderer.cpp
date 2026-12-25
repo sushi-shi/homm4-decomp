@@ -781,11 +781,11 @@ namespace
 		if (source_point.x >= 0)
 			source_point.x %= source_width;
 		else
-			source_point.x = source_width - (-1 - source_point.x) % source_width - 1;
+			source_point.x = source_width - (-source_point.x - 1) % source_width - 1;
 		if (source_point.y >= 0)
 			source_point.y %= source_height;
 		else
-			source_point.y = source_height - (-1 - source_point.y) % source_height - 1;
+			source_point.y = source_height - (-source_point.y - 1) % source_height - 1;
 		if (size.x <= 0 || size.y <= 0)
 			return;
 
@@ -1375,7 +1375,7 @@ namespace
 		for (int row = 0; row < size.y; row++)
 		{
 			memcpy(dest_line, source_line, byte_count);
-			dest_line = dest.advance_line(dest_line, 1);
+			dest_line = dest.advance_line(dest_line);
 		}
 	}
 
@@ -1397,7 +1397,7 @@ namespace
 		if (intersect(draw_rect, clip_rect))
 		{
 			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
-			int           visible_source_x = (source_x >> shift) - draw_rect.left + visible_rect.left;
+			int           visible_source_x = (source_x >> shift) + (visible_rect.left - draw_rect.left);
 
 			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
 		}
@@ -1437,7 +1437,7 @@ namespace
 		if (intersect(draw_rect, clip_rect))
 		{
 			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
-			int           visible_source_x = (((dest_rect.width() >> 1) + source_x) >> shift) - draw_rect.left + visible_rect.left;
+			int           visible_source_x = ((source_x + (dest_rect.width() >> 1)) >> shift) + (visible_rect.left - draw_rect.left);
 
 			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
 		}
@@ -1477,7 +1477,7 @@ namespace
 		if (intersect(draw_rect, clip_rect))
 		{
 			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
-			int           visible_source_x = (source_x >> shift) - draw_rect.left + visible_rect.left;
+			int           visible_source_x = (source_x >> shift) + (visible_rect.left - draw_rect.left);
 
 			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
 		}
@@ -1517,7 +1517,7 @@ namespace
 		if (intersect(draw_rect, clip_rect))
 		{
 			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
-			int           visible_source_x = (((dest_rect.width() >> 1) + source_x) >> shift) - draw_rect.left + visible_rect.left;
+			int           visible_source_x = ((source_x + (dest_rect.width() >> 1)) >> shift) + (visible_rect.left - draw_rect.left);
 
 			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
 		}
@@ -1883,9 +1883,10 @@ void t_map_renderer::t_impl::adjust_object_animation_for_shroud_change(t_vector_
 
 		for (int i = 0; i < object_count; i++)
 		{
-			int object_id = tile.get_intersecting_object_id(i);
+			int                          object_id = tile.get_intersecting_object_id(i);
+			t_abstract_adv_object const& object = m_map.get_object(object_id);
 
-			if (m_map.get_object(object_id).animates())
+			if (object.animates())
 				object_ids.insert(object_id);
 		}
 	}
@@ -1939,9 +1940,10 @@ void t_map_renderer::t_impl::adjust_object_visibility_for_visibility_change(t_ve
 
 		for (int i = 0; i < object_count; i++)
 		{
-			int object_id = tile.get_intersecting_object_id(i);
+			int                          object_id = tile.get_intersecting_object_id(i);
+			t_abstract_adv_object const& object = m_map.get_object(object_id);
 
-			if (m_map.get_object(object_id).can_be_hidden())
+			if (object.can_be_hidden())
 				object_ids.insert(object_id);
 		}
 	}
@@ -3266,8 +3268,9 @@ void t_map_renderer::t_impl::invalidate_object(int object_id, unsigned long time
 {
 	t_level_map_point_2d pos = m_map.get_object_pos(object_id);
 
-	if (pos.level == m_view_level)
-		invalidate_object(m_map.get_object(object_id), t_level_map_point_3d(pos, m_map.get_object_height(object_id)), time, clip_list);
+	if (pos.level != m_view_level)
+		return;
+	invalidate_object(m_map.get_object(object_id), t_level_map_point_3d(pos, m_map.get_object_height(object_id)), time, clip_list);
 }
 
 void t_map_renderer::t_impl::invalidate_object_if_visible(int object_id, unsigned long time, t_clip_list& clip_list)
@@ -3349,6 +3352,7 @@ void t_map_renderer::t_impl::on_adv_object_removed(t_abstract_adv_object const& 
 }
 
 // Draws again the objects that move, where they were and where they are now.
+//
 // Evidence: the debug build of 2002 skips an image that need not be drawn with `continue`. How `pos` is initialized is one of
 // several forms that give the function the length (4 to 11 tuples more than with `=`) that the Chinese edition proves.
 VA(0x00782350, 0x4f9)
@@ -3707,13 +3711,13 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> 
 // Only the editor calls this.
 void t_map_renderer::t_impl::refresh_terrain(t_clip_list const& clip_list)
 {
-	if (clip_list.empty())
-		return;
-
-	for (std::list<t_screen_rect>::const_iterator rect = clip_list.begin(); rect != clip_list.end(); ++rect)
+	if (!clip_list.empty())
 	{
-		update_terrain_buffer(*rect);
-		update_shroud_mask(*rect);
+		for (std::list<t_screen_rect>::const_iterator rect = clip_list.begin(); rect != clip_list.end(); ++rect)
+		{
+			update_terrain_buffer(*rect);
+			update_shroud_mask(*rect);
+		}
 	}
 }
 
@@ -4760,8 +4764,8 @@ void t_map_renderer::set_view_passability(bool view_passability)
 //
 // Each tile has 16 by 16 subtiles, and the low bits of the result tell the subtile. The point is looked up on a level tile:
 //
-//        /\            top edge of the tile at the column of the point, where the heights of its corners put it
-//       /| \
+//        /\            top edge of the tile at the column of the point, where the heights of
+//       /| \           its corners put it
 //       \| /           y, from there to the lower edge
 //        \/
 //

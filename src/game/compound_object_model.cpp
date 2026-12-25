@@ -4,7 +4,6 @@
 
 #include "battlefield_size.h"
 #include "bitmap_group.h"
-#include "bitmap_group_24.h"
 #include "bitmap_layer.h"
 #include "rational.h"
 #include "scale_bitmap.h"
@@ -67,7 +66,7 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 		segment_size = greatest_common_divisor(m_footprint_size.row, m_footprint_size.column);
 	else
 		segment_size = 1;
-	if (segment_size == m_footprint_size.row && segment_size == m_footprint_size.column || m_footprint_size.row == 0
+	if ((segment_size == m_footprint_size.row && segment_size == m_footprint_size.column) || m_footprint_size.row == 0
 	    || m_footprint_size.column == 0)
 	{
 		t_object_segment* segment = new t_object_segment(model, segment_size, t_map_point_2d(0, 0), model, frames);

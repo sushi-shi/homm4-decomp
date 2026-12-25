@@ -3,7 +3,6 @@
 #include "adv_training_grounds.h"
 
 #include "ai_value.h"
-#include "army.h"
 #include "basic_dialog.h"
 #include "hero.h"
 #include "object_registration.h"

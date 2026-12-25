@@ -278,7 +278,7 @@ void t_scenario_dialog::create_icons()
 	t_map_header const&           map_header = m_header->get_map_header(m_scenario);
 	t_bitmap_layer const*         layer;
 	t_window*                     window;
-	t_screen_point                origin = -m_background->get_screen_rect().top_left();
+	t_screen_point                origin = -m_background->get_screen_rect().top_left(); // Dead in retail (never read)
 	t_scenario_cut_scene_image_id image_id;
 
 	image_id = m_is_prologue ? map_header.prologue.get_image_id() : map_header.epilogue.get_image_id();
@@ -416,7 +416,7 @@ static t_external_string const k_text_scenario_details("scenario_details.campaig
 VA(0x0067b740, 0x48f)
 void t_scenario_dialog::initialize()
 {
-	t_map_header const& map_header = m_header->get_map_header(m_scenario);
+	t_map_header const& map_header = m_header->get_map_header(m_scenario); // Dead in retail (never read)
 
 	if (m_scenario > 0 && m_map != 0)
 		m_difficulty = m_map->get_player_difficulty();
@@ -428,7 +428,9 @@ void t_scenario_dialog::initialize()
 		volume = k_silent;
 	set_music_volume(minimum(volume, g_old_music_volume));
 	play_music(k_main_menu_music);
+	// October 2002 called init_voice_over() here, which did nothing but call one method of the dialog.
 	play_voice_over_sound();
+	assert(m_header != 0);
 	if (m_is_prologue)
 		m_bitmaps = k_campaign_bitmaps.get();
 	else

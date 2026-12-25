@@ -121,7 +121,7 @@ void t_script_give_creatures::do_action(t_creature_array*                       
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack& stack = (*army)[i];
-		t_creature const* creature = stack.get_creature();
+		t_creature const* creature = stack.get_creature(); // Dead in retail (never read)
 
 		if (stack.can_add(get_creature_type()))
 			can_add = true;

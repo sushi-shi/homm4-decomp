@@ -124,7 +124,7 @@ void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_dire
 	t_vector_set<t_visibility_point> changes;
 	t_adventure_map*                 map = frame->get_map();
 
-	bool visited = get_visited(army->get_owner()->get_team());
+	bool visited = get_visited(army->get_owner()->get_team()); // Dead in retail (never read)
 
 	t_shroud_remover::activate_trigger(army, point, direction, frame);
 
@@ -242,6 +242,7 @@ void t_magi_hut::on_idle()
 }
 
 // Goes on to the next eye that belongs to the hut. The result is false if there is none.
+//
 // Evidence: 2002 leaves first if m_team is negative. With that the inliner copies _Destroy of the cleared vector, which the game calls.
 VA(0x00842f80, 0x2f4)
 bool t_magi_hut::visit_next_eye(t_tile_visibility visibility)
@@ -338,7 +339,7 @@ void t_tower::do_logic(t_army* army, t_adv_map_point const& point, t_direction d
 	t_vector_set<t_visibility_point> changes;
 	t_adventure_map*                 map = frame->get_map();
 
-	bool visited = get_visited(army->get_owner()->get_team());
+	bool visited = get_visited(army->get_owner()->get_team()); // Dead in retail (never read)
 
 	t_shroud_remover::activate_trigger(army, point, direction, frame);
 

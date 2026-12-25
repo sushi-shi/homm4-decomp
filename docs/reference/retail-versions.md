@@ -51,4 +51,4 @@ passwords, so a function that it lacks is not always new in Complete. Its names,
 Version 2.2.2 of January 2003, one PowerPC program without symbols (PEF, 8,789,817 bytes, SHA-256
 `767959110bb5e3cc79c4fb97194a26fbdafe4174eae4ab581c7d4d8d6700a575`), compiled with CodeWarrior. It keeps the order of statements
 and other things that Visual C++ folds away; the [mac-evidence skill](../../.agents/skills/mac-evidence/SKILL.md) says which.
-It is no target, and no command here reads it.
+It is no target. `homm4 mac` lists the small functions that it still calls and our source does not.

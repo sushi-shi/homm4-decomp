@@ -1,14 +1,14 @@
 """homm4.match.status - the scores.
 
   homm4 status [summary]       per-unit table and the total; the ledger stays as it is
-  homm4 status functions [FILTER...] [--unit U] [--va ADDR] [--below PCT] [--non-exact] [--json]
-                               CUR and MAX of each function; --below and --non-exact go by CUR
+  homm4 status functions [FILTER...] [--unit U] [--va ADDR] [--below PCT] [--non-exact] [--cur] [--json]
+                               CUR and MAX of each function; --below and --non-exact go by MAX, with --cur by CUR
   homm4 status diff [--against REF] [--unit U] [--all] [--json]
                                functions whose CUR or MAX differs from the ledger, or from that of a commit
   homm4 status check [--baseline-ref REF]
                                edits of the source that lowered a function's MAX
-  homm4 status update          bank the scores: config/match_baseline.tsv and the block in README.md. Nothing else
-                               writes them
+  homm4 status update          bank the scores: config/match_baseline.tsv and the block in README.md, and the rows
+                               of docs/todos/open-functions.md. Nothing else writes them
 
     build/objdiff/report/*.json + build/gen/claims/*.tsv + config/match_baseline.tsv
 
@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
@@ -31,7 +32,7 @@ from homm4.core import hold, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
-from homm4.match import ledger, readme
+from homm4.match import ledger, open_functions, readme
 from homm4.match.ledger import Row
 from homm4.match.readme import Total, exact, percent, totals
 
@@ -49,7 +50,7 @@ def of_unit(unit: str) -> dict[int, tuple[str, str, float, str]]:
     titles = {function.rva: names.main(function.rva) or f"fn_{function.rva + image.base:x}"
               for function in tables.functions() if tables.unit_of(function.rva) == unit}
     if stale := [title for title in titles.values() if title not in missing and title not in scores]:
-        print(f"[status] {unit} is left out: its last build does not know {stale[0]}. Build it.")
+        print(f"[status] {unit} is left out: its last build does not know {stale[0]}. Build it.", file=sys.stderr)
         return {}
     return {rva: (unit, title, scores[title], texts.get(rva, "-")) for rva, title in titles.items() if title not in missing}
 
@@ -134,7 +135,8 @@ def functions(args: argparse.Namespace) -> int:
             continue
         if args.filter and not any(text in f"{row.unit} {row.name}" for text in args.filter):
             continue
-        if (args.non_exact and exact(row.cur)) or (args.below is not None and (row.cur or 0.0) >= args.below):
+        score = row.cur if args.cur else row.max
+        if (args.non_exact and exact(score)) or (args.below is not None and (score or 0.0) >= args.below):
             continue
         picked.append((rva, row))
     if args.json:
@@ -198,10 +200,11 @@ def update() -> int:
     before, rows = ledger.read(), projected()
     ledger.write(rows)
     readme.write(rows)
+    open_functions.write(rows)
     print(f"[status] baseline: {len(rows.keys() - before.keys())} added, "
           f"{sum(rva in before and row.max > before[rva].max for rva, row in rows.items())} checkpoint(s) raised, "
           f"{sum(rva in before and row.max < before[rva].max for rva, row in rows.items())} MAX reset(s) by source edit "
-          f"-> {ledger.LEDGER.name} ({len(rows)} rows), README.md")
+          f"-> {ledger.LEDGER.name} ({len(rows)} rows), README.md, {open_functions.PAGE.relative_to(ROOT)}")
     print(f"[status] {overall_line(totals(rows)[0])}")
     return 0
 
@@ -216,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("--va", action="append", type=lambda text: int(text, 16))
     one.add_argument("--below", type=float, metavar="PCT")
     one.add_argument("--non-exact", action="store_true")
-    one.add_argument("--cur", action="store_true", help="--below and --non-exact go by CUR, as they do without it")
+    one.add_argument("--cur", action="store_true", help="--below and --non-exact go by CUR instead of MAX")
     one.add_argument("--json", action="store_true")
     commands.add_parser("summary")
     one = commands.add_parser("diff")
@@ -231,12 +234,10 @@ def main(argv: list[str] | None = None) -> int:
         return functions(args)
     if args.command == "diff":
         return diff(args)
-    if args.command == "update":
-        return update()
     if args.command == "check":
         hold.refuse(f"`homm4 status {args.command}`", "`homm4 status functions --unit UNIT` shows the scores of a unit.")
         return check(args.baseline_ref)
-    return summary()
+    return update() if args.command == "update" else summary()
 
 
 if __name__ == "__main__":

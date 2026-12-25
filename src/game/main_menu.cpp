@@ -718,7 +718,7 @@ void t_main_menu::set_resolution(int width)
 {
 	t_window_list::iterator it;
 
-	while (it = get_children_begin(), it != get_children_end())
+	while ((it = get_children_begin()) != get_children_end())
 		(*it)->close(true);
 
 	switch (width)
@@ -1140,7 +1140,7 @@ t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long
 	bool                           shows_error = true;
 	bool                           success;
 	t_counted_ptr<t_adventure_map> map;
-	t_saved_game_header            header; // Dead in retail (never used): the original constructs it
+	t_saved_game_header            header; // Dead in retail (never used): the game constructs it
 
 	t_game_application::set_cursor_visible(false);
 

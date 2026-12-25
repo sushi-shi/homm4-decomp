@@ -207,7 +207,7 @@ static void arrange_display_windows(t_window_list::iterator begin, t_window_list
 					if (caption != captions_begin)
 						--caption;
 					line_rect = rect;
-					arrange_display_window_line(begin, line_end, captions_begin, caption, line_rect, with_sizes);
+					width = arrange_display_window_line(begin, line_end, captions_begin, caption, line_rect, with_sizes);
 				}
 			}
 			break;
@@ -792,6 +792,7 @@ void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool sh
 	int                   width = icon->get_width();
 	int                   height = icon->get_height();
 	t_bitmap_layer const* released = frames->find("released");
+	// the parent keeps it
 	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window, true);
 
 	window->set_size_from_children();
@@ -819,8 +820,9 @@ void t_basic_dialog::add_skill(t_skill const& skill, bool show_frame)
 	t_cached_ptr<t_bitmap_group> frames = k_frame_52.get();
 	t_window*                    window = new t_window(rect, k_invisible, this);
 	t_screen_point               origin = frames->find("icon")->get_rect().top_left();
-	t_window*             icon = new t_skill_icon(skill, rect + origin, window);
+	t_window*             icon = new t_skill_icon(skill, rect + origin, window); // the parent keeps it
 	t_bitmap_layer const* released = frames->find("released");
+	// the parent keeps it
 	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window, true);
 
 	window->set_size_from_children();
@@ -918,8 +920,9 @@ void t_basic_dialog::add_spell(t_spell spell, bool show_frame)
 	t_screen_rect                rect(0, 0, 52, 52);
 	t_window*                    window = new t_window(rect, k_invisible, this);
 	t_screen_point               origin = frames->find("icon")->get_rect().top_left();
-	t_window*             icon = new t_spell_icon_window(spell, rect + origin, window);
+	t_window*             icon = new t_spell_icon_window(spell, rect + origin, window); // the parent keeps it
 	t_bitmap_layer const* released = frames->find("released");
+	// the parent keeps it
 	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window, true);
 
 	window->set_size_from_children();

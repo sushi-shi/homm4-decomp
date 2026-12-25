@@ -476,7 +476,7 @@ void t_creature_array::process_new_day(bool creatures_grow)
 	t_adventure_map* map = get_map();
 	t_player*        owner = get_owner();
 	int              day = 0;
-	bool             at_sea = is_boat();
+	bool             at_sea = is_boat(); // Dead in retail (never read)
 
 	if (map != 0)
 		day = map->get_day();
@@ -1599,7 +1599,7 @@ void add_start_creature(t_creature_array& army, t_town_type town, t_town_buildin
 		army.add(type, count, slot);
 }
 
-//VA(0x00642af0, 0x46)
+VA(0x00642af0, 0x46)
 static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count)
 {
 	for (int i = 0; i < count; i++)

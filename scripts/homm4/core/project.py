@@ -11,14 +11,23 @@ ROOT = Path(__file__).resolve().parents[3]
 SPEC = tomllib.loads((ROOT / "config/project.toml").read_text())
 
 
+def trees() -> Path:
+    """The folder with the trees of the original tools."""
+    if not (folder := os.environ.get("HOMM4_TOOLCHAINS")):
+        raise SystemExit("HOMM4_TOOLCHAINS is not set: run inside `nix develop`")
+    return Path(folder)
+
+
 def toolchain(compiler: str) -> Path:
     """The {bin,include,lib,mfc} tree of a compiler named in config/project.toml."""
     if compiler not in SPEC["toolchain"]["compilers"]:
         raise SystemExit(f"config/project.toml has no [toolchain.compilers.{compiler}]")
-    trees = os.environ.get("HOMM4_TOOLCHAINS")
-    if not trees:
-        raise SystemExit("HOMM4_TOOLCHAINS is not set: run inside `nix develop`")
-    return Path(trees) / compiler
+    return trees() / compiler
+
+
+def directx() -> Path:
+    """The {include,lib} tree of the DirectX SDK."""
+    return trees() / SPEC["toolchain"]["directx"]["folder"]
 
 
 @dataclass(frozen=True)

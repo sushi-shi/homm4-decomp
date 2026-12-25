@@ -46,6 +46,7 @@
 #include "dialog_cheat.h"
 #include "dialog_combat_options.h"
 #include "direction.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "flag_guard.h"
@@ -137,7 +138,7 @@ static t_terrain_texture const k_terrain_textures[] = {
 	{k_terrain_grass, 1, 0},    {k_terrain_rough, 0, 0}, {k_terrain_swamp, 1, 0}, {k_terrain_volcanic, 0, 0},
 	{k_terrain_snow, 0, 1},     {k_terrain_sand, 0, 0},  {k_terrain_dirt, 0, 1},  {k_terrain_subterranean, 0, 1}};
 
-unsigned int const k_terrain_texture_count = sizeof(k_terrain_textures) / sizeof(k_terrain_textures[0]);
+unsigned int const k_terrain_texture_count = ELEMENTS_OF(k_terrain_textures);
 int const k_basic_terrain_count = k_terrain_subterranean + 1;
 
 namespace
@@ -599,7 +600,7 @@ t_combat_window::t_combat_window(t_saved_combat& saved_combat, t_window* parent)
 	: t_window(k_opaque, parent)
 {
 	t_combat_context* context = saved_combat.get_context();
-	t_battlefield*    battlefield = saved_combat.get_battlefield();
+	t_battlefield*    battlefield = saved_combat.get_battlefield(); // Dead in retail (never read)
 
 	m_is_message_processor = false;
 	m_context = context;
@@ -641,9 +642,9 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
 
-// Not exact: with both compilers the function lacks 1 to 3 tuples of its own, so the list of termination listeners calls _Buynode
-// and the list of messages copies it, where the original does the reverse. One assert or a `const` on castle_level makes it exact;
-// the debug build has no such constructor, so neither is proven.
+// Evidence: not exact: with both compilers the function lacks 1 to 3 tuples of its own, so the list of termination listeners calls
+// _Buynode and the list of messages copies it, where the original does the reverse. One assert or a `const` on castle_level makes
+// it exact; the debug build has no such constructor, so neither is proven.
 VA(0x0062b470, 0x223)
 t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses,
                                  t_combat_escape_data const* escape_data, t_town_image_level castle_level, t_town_type town_type,
@@ -708,7 +709,7 @@ void t_combat_window::initialize()
 	frame->get_map_window()->enable_animation(false);
 	t_game_application::set_cursor_visible(false);
 	::paint_windows();
-	play_music(k_combat_music[random(sizeof(k_combat_music) / sizeof(k_combat_music[0]))]);
+	play_music(k_combat_music[random(ELEMENTS_OF(k_combat_music))]);
 	m_result = t_combat_result(-1);
 	switch (rect.width())
 	{

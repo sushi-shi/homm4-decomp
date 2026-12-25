@@ -164,7 +164,7 @@ DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prer
 VA(0x0073ce40, 0x10ab)
 void t_game::initialize()
 {
-	t_counted_ptr<t_window> unused_window; // the original constructs it
+	t_counted_ptr<t_window> unused_window; // Dead in retail (never used): the game constructs it
 
 	set_default_configuration_key_name("SOFTWARE\\New World Computing\\Heroes of Might and Magic IV");
 	set_fast_memory_debug();
@@ -273,6 +273,7 @@ void t_game::initialize()
 
 	t_mouse_window* cursor = new t_mouse_window(t_screen_point(0, 0));
 
+	// the parent keeps it
 	t_animated_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
 	m_window->set_cursor(cursor, true);
 

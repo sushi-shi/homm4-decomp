@@ -12,7 +12,7 @@ A count is a list to read, not a number of errors: a cast can be right, and a co
 had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
 detail as well, as in --sites.
 
-    build/debt/UNIT.json (scan.py), the texts, config/retail  -->  this table, docs/todos/reconstruction_debt.md
+    build/shared/debt/ (scan.py), the texts, config/retail  -->  this table, docs/todos/reconstruction_debt.md
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from fnmatch import fnmatchcase
+from functools import cache
 from pathlib import Path
 
 from homm4.cleanliness import scan
@@ -142,6 +143,7 @@ def claimed(file: str, line: int) -> bool:
     return line > 1 and re.match(r"\s*(VA|DATA)\(", scan.texts()[ROOT / file].split("\n")[line - 2]) is not None
 
 
+@cache
 def known() -> set[str]:
     """`class::function` for every function of the debug build, constructors as `class::class`, others as `unit::function`."""
     operators = {"?4": "=", "?5": ">>", "?6": "<<", "?8": "==", "?9": "!=", "?R": "()", "?Y": "+=", "?Z": "-="}

@@ -21,6 +21,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `inlines/read/FILE.tsv` | functions that somebody has read beside them: `name hash note` | `homm4 sema inlines --read` |
 | `reviews/absent.tsv` | ordinary and static functions of the debug build that our source lacks: `unit name verdict ours reason` | hand |
 | `reviews/debt.tsv` | places that `homm4 debt` finds and that stay, with the reason: `kind file text reason` | hand |
+| `reviews/name-review.tsv` | names of the source that no witness of the original has: `kind name file hint` | `homm4 name-review --write` |
 | `reviews/debug_map.tsv` | what Complete does otherwise than the debug build, with the reason: `cause unit name reason` | hand |
 | `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches in the code and the header, SafeDisc's decoys | hand |
 | `retail/functions.tsv` | start and size of every function | `homm4 census --write` |

@@ -14,10 +14,16 @@
 //! Reading checks everything once. The types borrow the bytes, and lists read their items again when asked.
 //! [`Unset`] and [`Clock`] mark what can differ between two games that are the same.
 
+mod artifact;
 mod names;
 mod part;
 mod view;
 
+pub use artifact::{
+    Ability, AlignedBonus, Artifact, ArtifactLevel, ArtifactOrNone, ArtifactSet, Artifacts, CreatureGrowth, Damage,
+    Effect, Fragment, InCombat, Income, MagicWeapon, Movement, OneAbility, OneSkill, OneSpell, Properties, Slot,
+    SpellCharges, SpellCost, SpellWithAttack, Spells, Strength, Target, Zero,
+};
 pub use homm4_map::{Error, Why};
 pub use names::{Building, Key, Material, Owner, TownKind};
 pub use part::{

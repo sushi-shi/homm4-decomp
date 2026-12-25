@@ -103,10 +103,11 @@ optional. Supply your own copies; sizes and SHA-256 hashes are pinned in
 - `heroes4.exe`: English Complete 3.0 from GOG (VC6 SP5, zlib with SP3, Dec 2002)
 - `heroes4.exe`: Traditional Chinese Complete 3.0 (VC6 without a service pack), a [second target](docs/matching/second-target.md)
 - `heroes4.exe`: Simplified Chinese 1.1 (VC6)
-- `campaign_editor.exe`: the editor of Complete 3.0 from GOG (VC6 SP5), which has
-  [functions that the game dropped](docs/matching/second-target.md#the-campaign-editor-of-complete)
+=======
 - `heroes4.exe`: English 2.2 (VC6 SP5). It tells `homm4 mac` what changed between the versions
 - `Heroes 4.pef`: 2.2.2 for the Mac, PowerPC (CodeWarrior). It shows [helpers that it still calls](docs/matching/mac-program.md)
+- `campaign_editor.exe`: the editor of Complete 3.0 from GOG (VC6 SP5), which has
+  [functions that the game dropped](docs/matching/second-target.md#the-campaign-editor-of-complete)
 
 ## Quickstart
 

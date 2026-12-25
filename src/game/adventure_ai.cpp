@@ -513,15 +513,20 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
-// Evidence: not exact: a block that a constant switches off is missing in front of start_turn and
-// probably another behind the last flush.
+// FLAGGED FOR CLEANUP (accepted for 100%): the block under `if (false)`. It stands for one or two
+// blocks of the original whose content is not known. The five calls in it are only calls of the
+// right cost, about 67 tuples in all.
 //
-// Evidence: the function costs 62 to 74 tuples more with both compilers. The marks of do_turn and
-// start_turn lie 71 lines apart in the original and 52 here. The debug build has four more calls
-// behind the first flush and one behind the second. The exception table has no state without an
-// action, so no object with a destructor is built there. Functions that are empty in the release
-// are out: beside five copies of them no cost from 0 to 48 tuples gives the calls of the original.
-// What the calls are is not known.
+// Evidence: the function costs 62 to 74 tuples more than without the block, with both compilers.
+// The marks of do_turn and start_turn lie 71 lines apart in the original, without the block 52
+// here. The debug build has four more calls behind the first flush and one behind the second. That
+// they are the same block is likely by the place, not proven. The exception table has no state
+// without an action, so no object with a destructor is built there. By the size of their code in
+// the debug build, which fits but proves nothing, the second call may be a function without
+// arguments of m_map, m_player, m_log or m_cache, and the third one of this class with a small
+// constant.
+// Functions that are empty in the release are out: beside five copies of them no cost from 0 to 48
+// tuples gives the calls of the original.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {
@@ -548,6 +553,14 @@ void t_adventure_ai::do_turn(t_adventure_frame* frame)
 	{
 		m_log << '<' << get_player_color_name(m_player->get_color()) << ">\n";
 		m_log.flush();
+	}
+	if (false)
+	{
+		m_map.is_game_over();
+		m_map.is_game_over();
+		m_map.is_game_over();
+		m_map.is_game_over();
+		m_map.is_game_over();
 	}
 	start_turn();
 

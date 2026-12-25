@@ -111,13 +111,19 @@ copies take shares of the budget, and no cost from 0 to 48 beside them gives the
 | defined in another unit | no body here. If the original has a copy, the body belongs into a header |
 | through a pointer | a virtual call or a call through a variable |
 | not inline, cost N of 175 or more | an ordinary function that is too large to be kept |
-| the first pass keeps no copy of it | it takes `...` |
+| the first pass keeps no copy of it | it takes `...`, or stands under `#pragma auto_inline(off)` |
 | has a try block, has a \_\_try block, is naked | |
 | has exception states, the caller has none | the callee owns an object with a destructor, and nothing in the calling function itself does |
 | has exception states, called from a copy | the code of the pass has this case; no call of our units is one |
 | recursive | the function is being copied already |
 | an argument is an object that is built in place | an object with a constructor is passed by value and built on the stack by a conversion or another constructor. Neither that call nor the calls among its arguments are copied |
 | returns an object and has exception states | **the copy is made, paid for and then thrown away.** `operator+` of `std::string` is the usual case: each costs the budget 73 |
+
+Apart from these, an ordinary function that is a call although the budget has room for it costs 175 or more. C1XX.DLL clears the
+mark for copies through a second switch too (SP5, 0xd8120), but of 64 small test functions only the one under the pragma and the
+one with `...` lost it: statics of a function, a file and a class, thread and imported variables, local classes, unnamed namespaces, `goto`,
+`throw()`, `__asm`, `try`, `_alloca`, recursion and calling conventions all keep it. Six more places clear the switch for a
+symbol of a kind that we have not identified.
 
 ## Against the original
 

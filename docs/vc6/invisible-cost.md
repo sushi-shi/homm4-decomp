@@ -69,6 +69,7 @@ table change the size of the debug build, and the map can prove them or rule the
 | `bool b = n;`, `(bool) n` | +1 | `n != 0` |
 | **Assignments** | | |
 | `x = x + y` | +3; +6 for a member through a pointer | `x += y` |
+| `x * 7 * 100` | +2 | `x * 700` |
 | `a = b = 0` | -2 | two statements |
 | `(void) f();` | +2 | `f();` |
 | **Objects** | | |
@@ -142,8 +143,12 @@ What it says:
 - `if (p != 0)`, `x += y`, `for (int i = 0;`, `&&`, `T x = f()` are the forms of the team. Where a function asks for something else, look for another cause first.
 - **Braces round a nested statement were a habit**, `if (a) { for (...) ...; }`: without them 12 functions lose a call, among them the readers of the map
   header (14 tuples), of the player, of the battlefield (10 each) and `create_building_windows` 0x008aed50 (12).
-- **Braces round a simple statement are proven nowhere.** No exact function needs them, and 169 cannot have them everywhere. `t_town::read`,
-  `update_text_and_creators` and `mark_gate` are exact with some, and other forms of the same cost would do.
+- **Braces round a simple statement are proven nowhere.** No exact function needs them, and 169 cannot have them everywhere. `t_town::read`
+  and `update_text_and_creators` are exact with some, which are chosen and not proven.
+- For a loop whose body is one statement the traces of 563 units say the same. When that statement is an `if` or another loop, nine exact functions
+  need the braces and two cannot have them. When it is a simple one, none needs them and nine cannot have them, among them
+  `t_battlefield::initialize` 0x00561150 (95.90 with them, compiled with both compilers).
+- A closing `return;` was no habit either: of 210 exact functions that return nothing and take an object with a destructor by value, 50 would have other calls.
 - `else` behind a `return` is needed in 11 functions, five of them readers, up to 30 tuples of it in that of the map header.
 - `const` on a parameter is no habit: the names of 2002 show `T* const` in one function only, `add_text` of the campaign dialog. `== true` is proven by the
   debug build in more than twenty units, `sorted_clip_list` and `image_sequence` among them, so `== false` is likely there too.

@@ -11,7 +11,11 @@ placeholder	include/game/area_effect_point.h	*k_area_effect_shape_unknown_*	Nobo
 placeholder:parm	*	*unknown*	For a member of the class whose comment says what was tried.
 placeholder	include/game/network_setup.h	*t_unknown_item*	The element of a list that nothing uses.
 proven name	src/game/abstract_town.cpp	invalid bitset<N> position	The text stands in <bitset> of the library.
-proven name	src/game/network_session.cpp	*	Complete has no t_network_session: t_network_manager took its place, and this unit holds other functions.
+proven name	src/game/adventure_frame.cpp	t_network_session	Complete has no such class: t_network_manager took its place.
+proven name	src/game/adventure_frame.cpp	t_counted_thread_safe_object	The base of t_network_session, and gone with it.
+proven name	src/game/new_map_dialog.cpp	t_sort_map_count	The column of 2002 with the number of maps; in Complete t_sort_map_type sorts in its place.
+proven name	src/game/new_map_dialog.cpp	t_sort_loss	Complete's list has no column for the loss condition, and sort_maps no such case.
+proven name	src/game/new_map_dialog.cpp	t_sort_victory	Complete's list has no column for the victory condition, and sort_maps no such case.
 same function twice	src/game/adventure_events_destroy_caravan.cpp	*	The type information of the game gives the two events no common base below t_adventure_event_base: each has its own body, and LINK folded them.
 same function twice	src/game/cloud_animation.cpp	*	The type information of the game gives the two animations no common base with this function.
 same function twice	src/game/army_dialog_base.cpp	t_army_dialog_town::on_towns_changed *	Two events of the listener: each has its own function in the virtual table.
@@ -723,4 +727,8 @@ bare number:in code	src/game/adv_move_booster.cpp	days = 28;	A month has four we
 bare number:in code	src/game/adventure_map.cpp	*day <= 28)	A month has four weeks of seven days.
 bare number:in code	src/game/adventure_map.cpp	day = (day - material + 6) % k_days_in_week;	Keeps the number above 0: no material has a greater number.
 bare number:in code	src/game/ai_value.cpp	*add_to_backpack(*, 32000);	Behind everything that a backpack can hold.
+same enum twice:same words	include/game/combat_escape_data.h	t_escape_status *	The game has other numbers for the two: a town that is blocked is 3 for the gate and 4 for a retreat.
+same enum twice:same words	src/game/score_computer.cpp	t_artifact_points_column *	The columns of a table that has none for items and fragments, so the numbers are others.
+same enum twice:same words	src/game/tile_color_table.cpp	t_color_channel *	The three parts of a color; the pictures of a color on the map of the world only have the same words.
 warning of clang:shadow	src/game/carryover_data.cpp	int count = get<unsigned short>(stream);	Another list with a length of its own; the outer one is not read behind it.
+bare number	src/game/adventure_map.cpp	*creature_counts[creature] * 4 < group_counts[group]*	A quarter: at first only creatures as which at least a quarter of the defeated armies of the group could come back.

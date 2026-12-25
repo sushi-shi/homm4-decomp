@@ -5959,6 +5959,8 @@ variable	g_unicode_version_name	src/game/windows_game.cpp	-
 variable	g_was_inactive	src/game/windows_game.cpp	-
 variable	g_windows_game	src/game/windows_game.cpp	-
 member	t_abstract_adventure_map::m_impl	include/game/abstract_adventure_map.h	-
+member	t_abstract_adventure_map::t_apply_height_map_result::height_changes	include/game/abstract_adventure_map.h	-
+member	t_abstract_adventure_map::t_apply_height_map_result::points	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_map::t_params::num_levels	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_map::t_params::terrain_random_seed	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_tile::m_intersecting_object_ids	include/game/abstract_adventure_tile.h	-
@@ -7835,6 +7837,7 @@ member	t_creature_stack::m_timed_bonuses	include/game/creature_stack.h	-
 member	t_stack_with_backpack::m_active_spells	include/game/creature_stack.h	-
 member	t_stack_with_backpack::m_backpack	include/game/creature_stack.h	-
 member	t_temporary_bonus::amount	include/game/creature_stack.h	-
+member	t_temporary_bonus::source	include/game/creature_stack.h	-
 member	t_temporary_bonus::stat	include/game/creature_stack.h	-
 member	t_timed_bonus::time	include/game/creature_stack.h	-
 member	t_creature_traits::abilities	include/game/creature_traits.h	-
@@ -10072,8 +10075,6 @@ member	-::t_object_info::height	src/game/abstract_adventure_map.cpp	-
 member	-::t_object_info::placement_num	src/game/abstract_adventure_map.cpp	-
 member	-::t_object_info_array::m_count	src/game/abstract_adventure_map.cpp	get_count
 member	-::t_object_info_array::m_infos	src/game/abstract_adventure_map.cpp	-
-member	t_abstract_adventure_map::t_apply_height_map_result::height_changes	src/game/abstract_adventure_map.cpp	-
-member	t_abstract_adventure_map::t_apply_height_map_result::points	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::m_next_placement_num	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::m_object_infos	src/game/abstract_adventure_map.cpp	-
 member	t_abstract_adventure_map::t_impl::m_properties	src/game/abstract_adventure_map.cpp	-

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-receive_necromancy_results(t_window *, t_adventure_map *, std::streambuf &)	bf7446fa373f	open, create_item and create_resurrection now as in 2002 (locals nobody reads, empty(), an assert); no proposal held
+receive_necromancy_results(t_window *, t_adventure_map *, std::streambuf &)	439f8e345c48	open, create_item and create_resurrection now as in 2002 (locals nobody reads, empty(), an assert); no proposal held; the exception goes to the developers, as docs/matching/README.md explains; the code is the same
 send_necromancy_results(t_player *, t_hero *, const t_creature_array &, t_hero *, const t_creature_array &)	926f21349bf3	open, create_item and create_resurrection now as in 2002 (locals nobody reads, empty(), an assert); no proposal held
 t_dialog_necromancy::create_item(const t_screen_point &, const std::string &, t_skill_type, const t_hero *, const std::string &)	96a1d9217e92	open, create_item and create_resurrection now as in 2002 (locals nobody reads, empty(), an assert); no proposal held
 t_dialog_necromancy::create_item(const t_screen_point &, const std::string &, t_skill_type, const t_hero *, const t_creature_stack *, const std::string &)	c0e27f4fcf91	open, create_item and create_resurrection now as in 2002 (locals nobody reads, empty(), an assert); no proposal held

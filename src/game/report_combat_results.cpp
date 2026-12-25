@@ -34,7 +34,7 @@
 
 #include "va.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 // Gives the artifacts to a hero who lives, or to any hero, or to anybody who can carry them.
 VA(0x007fb560, 0x1bf)
@@ -234,6 +234,7 @@ void receive_prisoner_message(t_adventure_frame* frame, t_network_message* messa
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 	show_prisoner_message(heroes, town);
 }
@@ -335,6 +336,7 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -373,6 +375,7 @@ void receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -552,6 +555,7 @@ static void send_prisoner_message(t_player* player, std::string const& heroes, s
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 

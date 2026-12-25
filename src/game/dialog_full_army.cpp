@@ -27,7 +27,7 @@
 
 #include "va.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 static bool can_create_army(t_creature_array& army, t_adv_map_point& position);
 
@@ -336,6 +336,7 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 		}
 		catch (std::exception& error)
 		{
+			DEBUG_MESSAGE(error.what());
 			failed = true;
 		}
 		if (failed)
@@ -389,5 +390,6 @@ void receive_full_army(t_adventure_frame* frame, t_adventure_map* map, t_network
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

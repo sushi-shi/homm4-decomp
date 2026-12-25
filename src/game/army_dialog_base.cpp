@@ -1699,19 +1699,21 @@ bool t_army_dialog_base::check_for_allied()
 		if (m_creature_window)
 			setup_foreign_creature_array_window_controls(*map, m_creature_window);
 
-		bool enabled = !is_restricted(true);
+		bool can_move_up = !is_restricted(true);
 
 		if (m_move_up_button != 0)
-			m_move_up_button->enable(enabled);
+			m_move_up_button->enable(can_move_up);
 		if (m_move_tombstone_up_button != 0)
-			m_move_tombstone_up_button->enable(enabled);
-		enabled = !is_restricted(false);
+			m_move_tombstone_up_button->enable(can_move_up);
+
+		bool can_move_down = !is_restricted(false);
+
 		if (m_move_down_button != 0)
-			m_move_down_button->enable(enabled);
+			m_move_down_button->enable(can_move_down);
 		if (m_move_tombstone_down_button != 0)
-			m_move_tombstone_down_button->enable(enabled);
+			m_move_tombstone_down_button->enable(can_move_down);
 		if (m_move_garrison_down_button != 0)
-			m_move_garrison_down_button->enable(enabled);
+			m_move_garrison_down_button->enable(can_move_down);
 		return true;
 	}
 	if (m_army_window)

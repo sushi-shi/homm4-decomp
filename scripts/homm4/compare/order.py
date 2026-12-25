@@ -55,7 +55,8 @@ from homm4.delink.targets import FUNCLETS
 ANY = 2
 CAUSES = ("definition", "first user", "read order", "no user there", "thunk", "missing", "too early", "folded", "initializers")
 #: The access of a member in the name of an adjustor: ?f@c@@WBA@AEXXZ, ?f@c@@$4PPPPPPPM@A@AEXXZ.
-THUNK = re.compile(r"@@(?:[GOW](?:[0-9]|[A-P]+@)[AB]E|\$[0-5])")
+N = r"(?:[0-9]|[A-P]+@)"
+THUNK = re.compile(rf"@@(?:[GOW]{N}|\$[0-5]{N}{N})[AB][AEG]")
 
 
 class Body(NamedTuple):

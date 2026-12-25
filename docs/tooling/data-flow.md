@@ -186,11 +186,20 @@ The map of our debug build beside that of October 2002, `homm4 debug-map`. What 
 reports a name that differs from homm4-symbols. `homm4 debug-map --numbers UNIT` compares only the numbers of the initializers and says
 which headers stand in front of the first one that differs. `--cause callee` finds the wrong types that Complete cannot show, because
 the code is the same: a function with the length and the calls of 2002 cannot call something that 2002 has nowhere.
+`--cause constant` compares the real numbers, whose spelling the release hides, and `--open` lists what 2002 has in another form, with
+what was tried; `--write-readme` makes [a page](../todos/debug-forms.md) of it. For one unit at a time the comparison is kept in
+`build/shared/forms`, so only the first run takes minutes.
 
 ```
  debug/UNIT.obj, of here or of the main checkout --> link/debug.map --\
  symbols/shapes.tsv  symbols/places.tsv -------------------------------+--> debug-map ----> text
  reviews/debug_map.tsv  reviews/absent.tsv ---------------------------/
+```
+
+```
+ debug/UNIT.obj  symbols/shapes.tsv --> shared/forms/UNIT.HASH.json --\
+ inlines/read/FILE.tsv  inlines/lost.tsv  reviews/absent.tsv ----------+--> debug-map --open --> text, docs/todos/debug-forms.md
+ orig/chs-1.1  orig/us-2.2 --> retail/older-versions.tsv -------------/
 ```
 
 Our source with the compiler of the Traditional Chinese edition beside that program, `homm4 second-target`

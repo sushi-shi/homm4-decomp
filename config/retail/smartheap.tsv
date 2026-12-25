@@ -11,6 +11,7 @@
 # length         rounded up to 16, as all sections of 6.01 are
 # state          kept: `certain`, the same calls, the same parameters and the same place as in a library that has the name;
 #                      `probable`, the name moved to another object, or two functions of 6.01 stand for one of the library
+#                      `static`: LINK did not merge it with its equal `_shi_notSMP`, so it was one; its name is not known
 #                dropped: where the length and the relocations come from.
 #                      `certain`: another version of the game kept the function.
 #                      `6.01`: the DLL of 6.01.3. It is the build for several processors, which locks a pool with more code.
@@ -52,7 +53,7 @@ object	unit	position	name	rva	length	relocs	state	refers_to
 4	heap	24	@shi_freeSmall@4	-	48	0	6.01	-
 4	heap	25	_MemPoolSetSmallBlockAllocator@8	-	80	3	6.00	_MemPoolSetSmallBlockSize@8 0x4da5d0 @shi_allocSmall@12
 4	heap	26	_MemPoolSetHighThreads@8	-	16	1	6.01	0x688fc0
-4	heap	27	-	0x4da5c0	-	-	-	-
+4	heap	27	-	0x4da5c0	-	-	static	-
 4	heap	28	-	0x4da5d0	-	-	-	-
 4	heap	29	-	0x4da760	-	-	-	-
 4	heap	30	@_shi_allocVar@12	0x4da790	-	-	certain	-

@@ -1,7 +1,8 @@
 // The kinds of actions in the scripts of a map.
 //
 // Evidence: the numbers and their meaning come from the table of keywords in script_action_type and
-// from the classes t_script_action_base<number, class>. The names of the values are ours.
+// from the classes t_script_action_base<number, class>. The names of the values follow the keywords
+// of the campaign editor's texts, such as script_action_win_str; k_script_ in front is ours.
 #ifndef SCRIPT_ACTION_TYPE_H
 #define SCRIPT_ACTION_TYPE_H
 
@@ -18,7 +19,7 @@ enum t_script_action_type
 	k_script_clear_victory_condition_text,
 	k_script_clear_victory_message,
 	k_script_combat,
-	k_script_conditional_action,
+	k_script_conditional,
 	k_script_decrease_cur_spell_points,
 	k_script_decrease_damage,
 	k_script_decrease_luck,
@@ -31,9 +32,9 @@ enum t_script_action_type
 	k_script_disable_std_victory_condition,
 	k_script_display_text,
 	k_script_enable_std_victory_condition,
-	k_script_give_artifact,
+	k_script_give_artifacts,
 	k_script_give_creatures,
-	k_script_give_material,
+	k_script_give_materials,
 	k_script_give_skill,
 	k_script_give_spell,
 	k_script_increase_cur_movement,
@@ -49,9 +50,9 @@ enum t_script_action_type
 	k_script_increase_skill,
 	k_script_increase_speed,
 	k_script_no_op,
-	k_script_lose_game,
+	k_script_lose,
 	k_script_question,
-	k_script_remove_event,
+	k_script_remove_script,
 	k_script_remove_this_adv_object,
 	k_script_sequence,
 	k_script_set_boolean_variable,
@@ -60,11 +61,11 @@ enum t_script_action_type
 	k_script_set_numeric_variable,
 	k_script_set_victory_condition_text,
 	k_script_set_victory_message,
-	k_script_take_artifact,
+	k_script_take_artifacts,
 	k_script_take_creatures,
-	k_script_take_material,
+	k_script_take_materials,
 	k_script_trigger_event,
-	k_script_win_game,
+	k_script_win,
 	k_script_action_type_count
 };
 

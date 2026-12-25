@@ -3136,9 +3136,9 @@ bool t_combat_window::net_request_surrender()
 			return true;
 		}
 
-		bool    is_defender = m_is_defender || !m_is_network_game;
-		t_hero* hero;
-		t_skill skill;
+		bool          is_defender = m_is_defender || !m_is_network_game;
+		t_hero const* hero;
+		t_skill       skill;
 
 		if (m_battlefield->can_force_surrender(is_defender, hero, skill))
 			return true;

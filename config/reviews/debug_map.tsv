@@ -74,6 +74,7 @@ types	combat_ai	??0t_combat_ai_defend_action@*	Inline in Complete; the code arou
 types	combat_ai	??0t_combat_ai_wait_action@*	Inline in Complete; the code around it agrees with ours.
 types	combat_ai_melee_action	?attack@*	0x5e4d70 reads the angle from the stack: it comes as a copy.
 types	combat_ai_move_action	??0t_combat_ai_move_action@*	Inline in Complete; the code around it agrees with ours.
+spelling	combat_ai	?get_charm@*	Complete has it in battlefield, at 0x005797e0, for a const function of t_battlefield.
 types	combat_context_army	?read@t_combat_context_army@*	0x5e9830 takes as many bytes of arguments as ours, by its ret.
 types	combat_creature	??0t_combat_creature@*	0x5eb4a0 takes as many bytes of arguments as ours, by its ret.
 types	combat_model_window	??0t_combat_model_window@*	0x605260 takes as many bytes of arguments as ours, by its ret.

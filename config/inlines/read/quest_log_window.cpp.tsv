@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_quest_log_window::close_clicked(t_button *)	b59a9b1054ba	read beside 2002, nothing lost
-t_quest_log_window::create_quests_windows()	ac6e0226082b	exact with both; compiled with both points declared first and then assigned: 173 of 173 calls, left are only the places of these two points. Complete initialises them: the assigned form has 99.73 with both compilers
+t_quest_log_window::close_dialog()	959e5ef06716	is_open() and close(); not in 2002
+t_quest_log_window::create_quests_windows()	ac6e0226082b	a change of Complete: 2002 declares both points first and assigns them, Complete initialises them (the assigned form has 99.73 with both compilers); before: exact with both; compiled with both points declared first and then assigned: 173 of 173 calls, left are only the places of these two points. Complete initialises them: the assigned form has 99.73 with both compilers
+t_quest_log_window::gather_data()	778676df8d5d	equal to 2002: the object as a local, a variable of the second loop's own and an assertion on the object, put in; the words of the assertion are ours; before: 2002 has two calls more on the object before the cast; its declarations cost exactness
 t_quest_log_window::mini_map_clicked(t_button *, int)	ff87f73d4a17	read beside 2002, nothing lost
 t_quest_log_window::scrollbar_move(t_scrollbar *, int)	30d717e94053	read beside 2002, nothing lost
 t_quest_log_window::show_quests(int)	9fdd932c4b47	read beside 2002, nothing lost
-t_quest_log_window::close_dialog()	959e5ef06716	is_open() and close(); not in 2002
-t_quest_log_window::gather_data()	778676df8d5d	equal to 2002: the object as a local, a variable of the second loop's own and an assertion on the object, put in; the words of the assertion are ours; before: 2002 has two calls more on the object before the cast; its declarations cost exactness
 t_quest_log_window::t_quest_log_window(t_window *, t_adventure_frame *)	784218ac2149	compiled with the frame as a member (stored in the body, in front of m_map) where Complete has the listener, and with one int local more that no code uses (3 bytes: the temporary allocator of find("background") lies beyond 0x80): equal, 82 calls

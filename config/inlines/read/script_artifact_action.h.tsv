@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_script_artifact_action::get_artifacts() const	62a0eb1ff8b9	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_script_artifact_action::get_artifacts() const	62a0eb1ff8b9	2002 returns std::vector<t_artifact> const &, the debug map has the name, and the constructor (0x71 to 0x80, calls 30 46 6d) needs the vector as the member too: compiled so, it is equal. Complete changed it to t_artifact_list: with the vector the handlers call another destructor and create and clone fall below 100; before: read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

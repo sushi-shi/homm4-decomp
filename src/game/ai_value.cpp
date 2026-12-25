@@ -1597,7 +1597,7 @@ bool t_artifact_value_visitor::visit_combat(t_artifact_prop::t_combat& effect)
 			m_value += m_army->ai_value_creatures(true) * factor;
 		break;
 	}
-	case k_artifact_effect_creature_defense:
+	case k_artifact_effect_demon_slayer:
 	{
 		float hero_value = hero->ai_value() * 0.3f;
 		float army_value = m_army->ai_value_creatures(true) * 0.2247f;

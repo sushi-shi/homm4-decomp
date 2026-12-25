@@ -66,7 +66,8 @@ bool t_registry_key::get_int(char const* name, int& value) const
 	return true;
 }
 
-// Retail bug: the size counts the zero at the end of the text, so the string gets it as a last character of its own.
+// Retail bug: the size counts the zero at the end of the text, so the string gets it as a
+// last character of its own.
 bool t_registry_key::get_string(char const* name, std::string& value) const
 {
 	DWORD type;

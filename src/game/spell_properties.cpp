@@ -73,7 +73,8 @@ namespace
 		std::string     short_name;
 		int             level;
 		int             cost;
-		// The power is base_power, and power_increase more for each levels_per_increase levels of the hero.
+		// The power is base_power, and power_increase more for each
+		// levels_per_increase levels of the hero.
 		int             base_power;
 		int             power_increase;
 		int             levels_per_increase;

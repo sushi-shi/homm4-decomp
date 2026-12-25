@@ -1,4 +1,5 @@
-// The names and help texts of buttons and icons. They stand in a table, a block of lines for each window.
+// The names and help texts of buttons and icons. They stand in a table, a block
+// of lines for each window.
 #ifndef INTERFACE_HELP_H
 #define INTERFACE_HELP_H
 

@@ -98,7 +98,7 @@ namespace
 		if (!m_is_pressed)
 		{
 			m_is_pressed = true;
-			get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 		}
 	}
 
@@ -121,7 +121,7 @@ namespace
 	VA(0x005c97d0, 0xb4)
 	bool t_custom_edit_window::key_down(t_key_event event)
 	{
-		if (event.check_key_event(g_chat_key, 0) && m_is_editing)
+		if (event.check_key_event(g_chat_key) && m_is_editing)
 		{
 			get_parent()->get_parent()->key_down(event);
 			return true;
@@ -172,11 +172,11 @@ void t_chat_window::initialize()
 	int x = 0;
 	int y = 0;
 
-	if (get_config_value("chat_window_x", x, true) && get_config_value("chat_window_y", y, true))
+	if (get_config_value("chat_window_x", x) && get_config_value("chat_window_y", y))
 		rect += t_screen_point(x, y);
 	else
 		rect += t_screen_point((limits.width() - rect.width()) / 2, limits.height() - rect.height() - 10);
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 
 	t_pixel_24    color(0, 0, 0);
 	t_screen_rect output_rect = get_layer_rect("output");
@@ -198,7 +198,7 @@ void t_chat_window::initialize()
 
 	t_screen_rect target_rect = get_layer_rect("target");
 
-	m_target_text = new t_text_window(get_font(target_rect.height() - 2), target_rect, this, "", color, false, false);
+	m_target_text = new t_text_window(get_font(target_rect.height() - 2), target_rect, this, "", color);
 	set_help(m_target_text, help, "chat_target");
 	set_target(0);
 
@@ -229,7 +229,7 @@ void t_chat_window::chat_input_finished(t_text_edit_window* window)
 
 	write_string16(*message, text);
 	put(*message, is_whisper);
-	get_network_manager()->send(m_target, message, true, true);
+	get_network_manager()->send(m_target, message, true);
 	window->set_text("");
 	window->begin_edit();
 }
@@ -246,7 +246,7 @@ void t_chat_window::change_target_click(t_window* window)
 		t_network_peer::t_player_map const& players = peer->get_players();
 		t_scroll_menu*                      menu = new t_scroll_menu(get_parent());
 
-		menu->add_item(k_text_everyone, add_argument(bound_handler(*this, &t_chat_window::set_target), 0ul), "");
+		menu->add_item(k_text_everyone, add_argument(bound_handler(*this, &t_chat_window::set_target), 0ul));
 
 		t_network_peer::t_player_map::const_iterator player;
 		t_network_peer::t_player_map::const_iterator end;
@@ -260,7 +260,7 @@ void t_chat_window::change_target_click(t_window* window)
 
 			if (!info.is_local)
 				menu->add_item(info.name,
-				               add_argument(bound_handler(*this, &t_chat_window::set_target), (*player).first), "");
+				               add_argument(bound_handler(*this, &t_chat_window::set_target), (*player).first));
 			++player;
 		}
 
@@ -310,7 +310,7 @@ inline void t_chat_window::drag(t_screen_point point)
 	m_drag_point = point;
 	rect += offset;
 	if (limits.contains(rect))
-		move(rect, true);
+		move(rect);
 }
 
 VA(0x005cb220, 0x132)
@@ -344,8 +344,8 @@ void t_chat_window::on_close()
 {
 	t_screen_rect rect = get_parent()->to_client(get_screen_rect());
 
-	set_config_value("chat_window_x", rect.left, true);
-	set_config_value("chat_window_y", rect.top, true);
+	set_config_value("chat_window_x", rect.left);
+	set_config_value("chat_window_y", rect.top);
 }
 
 VA(0x005cb610, 0x101)
@@ -394,7 +394,7 @@ void t_chat_processor::add_message(unsigned long player_id, bool is_whisper, std
 		t_chat_window_list::iterator end = m_windows.end();
 
 		if (window == end)
-			get_dialog_sound(k_dialog_sound_cyclops_melee)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_cyclops_melee)->play(get_sound_volume());
 		else
 		{
 			while (window != end)

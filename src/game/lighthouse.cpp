@@ -52,7 +52,7 @@ void t_lighthouse::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		text = get_text("initial");
 	}
 	if (player != 0 && !player->is_computer())
-		ok_dialog(text, get_dialog_bottom(point), get_name(), false);
+		ok_dialog(text, get_dialog_bottom(point), get_name());
 }
 
 VA(0x0075c350, 0xab)

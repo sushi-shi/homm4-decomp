@@ -122,8 +122,8 @@ void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& poin
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_power_up)->play(get_sound_volume(), false, false);
-	if (dialog->run_modal(false))
+	get_dialog_sound(k_dialog_sound_power_up)->play(get_sound_volume());
+	if (dialog->run_modal())
 		destroy();
 	play_music(music);
 }

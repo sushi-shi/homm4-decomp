@@ -1,7 +1,7 @@
 // The fonts of the game: a picture for each character of a row of characters.
 //
-// Evidence: m_base_line is measured in the 21 fonts of the game. In every one it is the number of rows down to the lower edge of
-// the letters that do not hang below the line, or one less.
+// Evidence: m_base_line is measured in the 21 fonts of the game. In every one it is the number of
+// rows down to the lower edge of the letters that do not hang below the line, or one less.
 #ifndef FONT_H
 #define FONT_H
 
@@ -17,15 +17,16 @@
 
 class t_string_vector;
 
-// The picture of a character. The upper four bits of a pixel are the opacity of the character, the lower four that of its
-// drop shadow.
+// The picture of a character. The upper four bits of a pixel are the opacity of the character, the
+// lower four that of its drop shadow.
 class t_font_bitmap : public t_abstract_bitmap<unsigned char>
 {
 public:
 	void create(int width, int height, int leading_space, int trailing_space);
 	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, unsigned short color, bool has_drop_shadow,
 	             unsigned short drop_shadow_color) const;
-	// The empty columns in front of the picture, unless the character is the first of its line, and behind it.
+	// The empty columns in front of the picture, unless the character is the first of
+	// its line, and behind it.
 	int get_leading_space() const
 	{
 		return m_leading_space;
@@ -71,8 +72,8 @@ public:
 	int  get_width(char const* text) const;
 	int  get_wrapped_height(char const* text, int width) const;
 	bool read(std::streambuf& stream);
-	// Both return the width of the longest line. The second makes the lines longer, but not longer than max_width, until the
-	// text is at least four times as wide as high.
+	// Both return the width of the longest line. The second makes the lines longer, but not longer
+	// than max_width, until the text is at least four times as wide as high.
 	int wrap_text(t_string_vector& result, char const* text, int width) const;
 	int wrap_text(t_string_vector& result, char const* text, int width, int max_width) const;
 	int  longest_word_length(char const* text) const;
@@ -87,7 +88,8 @@ public:
 		if (index < 0 || index >= m_character_count)
 		{
 #ifdef _DEBUG
-			// Dead in retail (debug build only): only the first unknown character stops the program.
+			// Dead in retail (debug build only): only the first unknown character
+			// stops the program.
 			static bool have_fired = false;
 
 			if (!have_fired)

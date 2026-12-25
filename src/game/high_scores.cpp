@@ -408,7 +408,8 @@ bool t_high_scores::write(std::streambuf& stream) const
 	return true;
 }
 
-// Puts a new result in its place and drops the last one. False if it is not better than any of the ten.
+// Puts a new result in its place and drops the last one. False if it is not
+// better than any of the ten.
 VA(0x007430a0, 0x1ee)
 bool t_high_scores::check_high_scores(std::string const& map_name, int days, int score, std::string const& player_name,
                                       bool is_standard, t_creature_type portrait_type)

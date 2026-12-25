@@ -32,7 +32,8 @@ t_adv_ferry::t_adv_ferry(std::string const& model_name)
 {
 }
 
-// Evidence: every call agrees with 2002, but the budget at the last destructors is 20 tuples too large, as in t_gateway.
+// Evidence: every call agrees with the debug build, but the budget at the last destructors is 20
+// tuples too large, as in t_gateway.
 VA(0x00440170, 0x9df)
 void t_adv_ferry::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                    t_adventure_frame* frame)
@@ -66,7 +67,7 @@ void t_adv_ferry::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_shipyard)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_shipyard)->play(get_sound_volume());
 	if (exits.empty())
 	{
 		ok_dialog(get_text("denied"), true, get_text("Name"));
@@ -78,7 +79,7 @@ void t_adv_ferry::activate_trigger(t_army* army, t_adv_map_point const& point, t
 
 	dialog = new t_dialog_teleporter_entrance(frame);
 	dialog->init_dialog(points, names, 0, get_text("Name"), get_text("Initial"));
-	dialog->run_modal(false);
+	dialog->run_modal();
 	play_music(music);
 
 	int selected = dialog->get_selected_exit();

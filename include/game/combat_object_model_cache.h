@@ -1,7 +1,7 @@
 // The models of the obstacles and other objects of the battlefield, scaled, by name.
 //
-// Evidence: the class is a t_resource_cache<t_compound_object_model> in the debug build; t_compound_object::read (0x00638360)
-// shows its virtual table and get_name.
+// Evidence: the class is a t_resource_cache<t_compound_object_model> in the debug build;
+// t_compound_object::read (0x00638360) shows its virtual table and get_name.
 #ifndef COMBAT_OBJECT_MODEL_CACHE_H
 #define COMBAT_OBJECT_MODEL_CACHE_H
 

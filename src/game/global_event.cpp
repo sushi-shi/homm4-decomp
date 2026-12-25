@@ -82,7 +82,8 @@ inline int to_player_filtered_map_format_version(int)
 
 }
 
-// Evidence: the callers of the next three functions have them inline, so the linker dropped their own copies.
+// Evidence: the callers of the next three functions have them inline, so the linker
+// dropped their own copies.
 bool t_global_player_filtered_event::read(std::streambuf& stream, int version)
 {
 	m_players = get_bitset<k_max_players>(stream);

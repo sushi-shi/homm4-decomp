@@ -19,7 +19,7 @@ public:
 	virtual void undo_event(t_adventure_map* map, t_saved_game_header const& header);
 
 private:
-	int                   m_unknown_34; // Dead in retail (never used): not even the files of the events have it; neither 2002 nor Complete names it
+	int                   m_unknown_34; // Dead in retail (never used): not even the files of the events have it; neither the debug build nor Complete names it
 	t_adv_actor_action_id m_action;
 };
 

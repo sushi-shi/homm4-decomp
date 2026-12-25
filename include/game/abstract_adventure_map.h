@@ -1,6 +1,7 @@
 // The part of the adventure map that only knows tiles and the places and images of objects.
 //
-// Evidence: the debug map has the names. The order of the virtual functions is that of the tables 0x009705dc and 0x00979aec.
+// Evidence: the debug map has the names. The order of the virtual functions is that of the tables
+// 0x009705dc and 0x00979aec.
 #ifndef ABSTRACT_ADVENTURE_MAP_H
 #define ABSTRACT_ADVENTURE_MAP_H
 
@@ -133,7 +134,8 @@ private:
 	t_screen_rect compute_object_extent(int object_id) const;
 	t_screen_rect compute_object_shadow_extent(int object_id) const;
 	int           compute_vertex_light(t_level_map_point_2d const& point) const;
-	// The later an object was placed the higher is its number. It decides which of two objects at the same depth is drawn first.
+	// The later an object was placed the higher is its number. It decides which of two objects at
+	// the same depth is drawn first.
 	unsigned                   get_object_placement_num(int object_id) const;
 	t_adventure_map_view_cell& get_view_cell(int level, t_screen_point point);
 	void                       stamp_object_image(int object_id);

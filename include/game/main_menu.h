@@ -137,7 +137,8 @@ void                           launch_saved_game(t_counted_ptr<t_adventure_map> 
 // Starts the program that finds games on the Internet, and ends this one.
 void launch_gamespy_arcade();
 
-// The result of these is 0 if the game cannot be read, or if the player closes a dialog without a choice.
+// The result of these is 0 if the game cannot be read, or if the player closes a
+// dialog without a choice.
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
                                               t_player_setup const* setups, int turn_duration,

@@ -34,8 +34,8 @@ inline void t_script_hero_adjustment_action<t_number>::execute(
 	make_adjustment(context.adventure_map, hero, execution);
 }
 
-// The other army stands for the army too, also where the town has no garrison; there t_script_hero_action finds
-// no hero for the target "army".
+// The other army stands for the army too, also where the town has no garrison; there
+// t_script_hero_action finds no hero for the target "army".
 template <class t_number>
 inline void t_script_hero_adjustment_action<t_number>::execute(
 	t_script_context_town const&                      context,

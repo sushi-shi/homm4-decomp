@@ -1,4 +1,5 @@
-// The exception of a constructor that cannot make its object. The type of the object is part of its own type.
+// The exception of a constructor that cannot make its object. The type of the object
+// is part of its own type.
 #ifndef CONSTRUCTOR_FAILURE_H
 #define CONSTRUCTOR_FAILURE_H
 

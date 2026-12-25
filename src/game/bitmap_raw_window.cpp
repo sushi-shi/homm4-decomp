@@ -68,7 +68,7 @@ void t_bitmap_raw_window::set_bitmap(t_bitmap_raw_16 const* bitmap, t_screen_poi
 		rect = bitmap->get_rect() + point;
 	}
 	on_bitmap_changed();
-	move(rect, true);
+	move(rect);
 	set_visible(was_visible);
 	get_parent()->update_size();
 }

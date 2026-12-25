@@ -1,13 +1,16 @@
-// A cache: a pointer to data that is made when it is needed, and may leave the memory again when nothing uses it. And a
-// pointer to the data that a cache holds; the cache keeps the data as long as such a pointer exists.
+// A cache: a pointer to data that is made when it is needed, and may leave the memory again when
+// nothing uses it. And a pointer to the data that a cache holds; the cache keeps the data as long
+// as such a pointer exists.
 //
-// t_abstract_cache is what the game passes around; it counts the references to a t_abstract_cache_data. The classes derived
-// from t_abstract_cache_data know how to make the data: they read a file or change the data of another cache.
+// t_abstract_cache is what the game passes around; it counts the references to a
+// t_abstract_cache_data. The classes derived from t_abstract_cache_data know how to make the data:
+// they read a file or change the data of another cache.
 //
-// Evidence: the assert of get with the path of this header is in the debug map, and get has the size and the calls of the
-// debug build with it. The members of the templates are defined behind their classes: the executable has get and the constructor of
-// t_conversion_cache behind all members that a class has to have, together with the function templates.
-// t_abstract_cache_base has no constructor of its own: adv_actor_model_cache has it behind the class that needs it.
+// Evidence: the assert of get with the path of this header is in the debug map, and get has the
+// size and the calls of the debug build with it. The members of the templates are defined behind
+// their classes: the executable has get and the constructor of t_conversion_cache behind all
+// members that a class has to have, together with the function templates. t_abstract_cache_base has
+// no constructor of its own: adv_actor_model_cache has it behind the class that needs it.
 #ifndef CACHED_PTR_H
 #define CACHED_PTR_H
 

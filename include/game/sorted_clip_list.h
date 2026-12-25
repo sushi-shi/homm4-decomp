@@ -1,6 +1,7 @@
 // A region of the screen as a list of rectangles, which a tree of areas helps to search.
 //
-// Each node of the tree knows the rectangles that lie in its area but not in the area of one of its four children.
+// Each node of the tree knows the rectangles that lie in its area but not in the area of
+// one of its four children.
 #ifndef SORTED_CLIP_LIST_H
 #define SORTED_CLIP_LIST_H
 
@@ -57,7 +58,7 @@ protected:
 	void split_rect(t_quadtree_node& node, t_screen_rect& hole, std::list<t_screen_rect>& pieces);
 	void split_tree_against_rect(t_quadtree_node& node, t_screen_rect& hole, std::list<t_screen_rect>& pieces, int level);
 
-	t_screen_rect                    m_unknown_0; // Dead in retail (never used): neither 2002 nor Complete names it
+	t_screen_rect                    m_unknown_0; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_counted_ptr<t_rect_list_cache> m_free_rects;
 	unsigned int                     m_intersect_limit; // a larger area is not searched with the tree
 	unsigned int                     m_insert_limit;

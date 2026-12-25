@@ -1,4 +1,5 @@
-// A small part of the mini map in a frame, for the lists of adventure objects and the dialogs that let one choose a place.
+// A small part of the mini map in a frame, for the lists of adventure objects and the dialogs
+// that let one choose a place.
 //
 // Evidence: the debug map has the names.
 #ifndef MICRO_MAP_WINDOW_H

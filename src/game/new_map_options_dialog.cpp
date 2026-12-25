@@ -60,7 +60,8 @@ t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_heade
 	t_screen_rect parent_rect;
 	t_screen_rect rect;
 
-	t_help_block const& shared_help_block = get_help_block("shared"); // Evidence: 2002 keeps the place and does not use it.
+	// Evidence: the debug build keeps the place and does not use it.
+	t_help_block const& shared_help_block = get_help_block("shared");
 
 	t_help_block const& help_block = get_help_block("file_open");
 	int                 i;
@@ -75,7 +76,7 @@ t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_heade
 	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
 	rect.right += k_drop_shadow_size;
 	rect.bottom += k_drop_shadow_size;
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
 
 	t_help_block const& scenario_help_block = get_help_block("scenario_information");
@@ -84,11 +85,11 @@ t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_heade
 	button = new t_button(g_large_button.get(), find_location("back_button"), m_background.get(), k_text_back_button);
 	button->set_click_handler(bound_handler(*this, &t_new_map_options_dialog::cancel));
 	set_help(button, scenario_help_block, "close");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	m_begin_button = new t_button(g_large_button.get(), find_location("begin_button"), m_background.get(), k_text_begin);
 	m_begin_button->set_click_handler(bound_handler(*this, &t_new_map_options_dialog::begin));
 	set_help(m_begin_button.get(), help_block, "begin");
-	m_begin_button->add_hotkey(t_key_event(k_key_enter, 0));
+	m_begin_button->add_hotkey(t_key_event(k_key_enter));
 	create_controls();
 	set_controls();
 	init(rect);
@@ -160,7 +161,8 @@ void t_new_map_options_dialog::human_checkbox_click(t_button* button, int player
 	if (button->is_pressed() == setup.is_human)
 		return;
 
-	t_player_setup_controls& controls = m_controls[player]; // Evidence: 2002 computes the place and does not use it.
+	// Evidence: the debug build computes the place and does not use it.
+	t_player_setup_controls& controls = m_controls[player];
 
 	set_human(player, button->is_pressed());
 
@@ -503,13 +505,13 @@ void t_new_map_options_dialog::begin(t_button* button)
 		m_setups[i].name = m_controls[i].name_window->get_text();
 	set_guard_move_preference(m_guards_move);
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 void t_new_map_options_dialog::cancel(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 VA(0x007c15c0, 0x1fd)
@@ -543,7 +545,7 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 {
 	t_screen_point        point;
 	t_screen_point        image_origin;
-	t_screen_point        offset; // Dead in retail (never used): the debug build of 2002 constructs a third variable here
+	t_screen_point        offset; // Dead in retail (never used): the debug build constructs a third variable here
 	t_bitmap_layer const* released = bitmaps->find(name + "_released");
 	t_bitmap_layer const* pressed = bitmaps->find(name + "_pressed");
 	t_bitmap_layer const* highlighted = bitmaps->find(name + "_highlighted");
@@ -554,10 +556,10 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 
 	t_button* button = new t_button(point, parent);
 
-	images->released = new t_bitmap_layer_window(released, -image_origin, button, true);
-	images->pressed = new t_bitmap_layer_window(pressed, -image_origin, button, true);
-	images->highlighted = new t_bitmap_layer_window(highlighted, -image_origin, button, true);
-	images->disabled = new t_bitmap_layer_window(disabled, -image_origin, button, true);
+	images->released = new t_bitmap_layer_window(released, -image_origin, button);
+	images->pressed = new t_bitmap_layer_window(pressed, -image_origin, button);
+	images->highlighted = new t_bitmap_layer_window(highlighted, -image_origin, button);
+	images->disabled = new t_bitmap_layer_window(disabled, -image_origin, button);
 	button->set_released_image(images->released);
 	button->set_pressed_image(images->pressed);
 	button->set_highlighted_image(images->highlighted);
@@ -565,9 +567,10 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 	return button;
 }
 
-// Evidence: with the rectangles and points that the frame of 2002 has room for, this build and the Chinese edition both need
-// two texts with set_justification, four with set_center_horizontal, and m_background as a t_window. Chosen, not proven:
-// which two texts, and that player_box and background are both t_window (one of them would do).
+// Evidence: with the rectangles and points that the frame of the debug build has room for, this
+// build and the Chinese edition both need two texts with set_justification, four with
+// set_center_horizontal, and m_background as a t_window. Chosen, not proven: which two texts, and
+// that player_box and background are both t_window (one of them would do).
 VA(0x007c1e20, 0x3160)
 void t_new_map_options_dialog::create_controls()
 {
@@ -583,36 +586,33 @@ void t_new_map_options_dialog::create_controls()
 	t_toggle_button*        guard_button;
 
 	rect = m_bitmaps->find("name_title")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_name, t_pixel_24(0, 0, 0),
-	                                false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_name, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("team_title")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_team, t_pixel_24(0, 0, 0),
-	                                false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_team, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("alignment_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_alignment,
-	                                t_pixel_24(0, 0, 0), false, false);
+	                                t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("color_title")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_color, t_pixel_24(0, 0, 0),
-	                                false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_color, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("difficulty_text")->get_rect() + origin;
 	m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), k_text_difficulty,
-	                                      t_pixel_24(0, 0, 0), false, false);
+	                                      t_pixel_24(0, 0, 0));
 	m_difficulty_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_difficulty_text->set_justification(k_justify_center);
-	m_difficulty_text->set_center_vertical(true);
+	m_difficulty_text->set_center_vertical();
 	rect = m_bitmaps->find("map_description")->get_rect() + origin;
-	m_description_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false, false);
+	m_description_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0));
 	m_description_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	rect = m_bitmaps->find("victory_loss_condition")->get_rect() + origin;
-	m_condition_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false, false);
+	m_condition_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0));
 	m_condition_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	std::string name;
@@ -623,9 +623,9 @@ void t_new_map_options_dialog::create_controls()
 	t_screen_point player_box_point;
 
 	layer = m_bitmaps->find("player_box_top");
-	player_box = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
+	player_box = new t_bitmap_layer_window(layer, origin, m_background.get());
 	layer = m_bitmaps->find("player_difficulty_box");
-	m_difficulty_box = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
+	m_difficulty_box = new t_bitmap_layer_window(layer, origin, m_background.get());
 	player_box_point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();
 
 	t_cached_ptr<t_bitmap_group> difficulty_icons = g_difficulty_60_icons.get();
@@ -647,8 +647,7 @@ void t_new_map_options_dialog::create_controls()
 	handler = bound_handler(*this, &t_new_map_options_dialog::guard_clicked);
 	guard_button->set_click_handler(handler);
 	rect = m_bitmaps->find("creature_guard_text")->get_rect() + origin;
-	m_guard_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false,
-	                                 false);
+	m_guard_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), "", t_pixel_24(0, 0, 0));
 	m_guard_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_guard_text->set_justification(k_justify_center);
 	if (m_guards_move)
@@ -667,8 +666,8 @@ void t_new_map_options_dialog::create_controls()
 		bound_handler(*this, &t_new_map_options_dialog::options_increase_difficulty));
 	set_help(m_difficulty_right_button.get(), campaign_help_block, "player_difficulty_right");
 
-	// The debug build of 2002 constructs fourteen rectangles and points here. Its frame has room near the front for the two
-	// unused ones only as points; the names of the five unused ones are ours.
+	// The debug build constructs fourteen rectangles and points here. Its frame has room near the
+	// front for the two unused ones only as points; the names of the five unused ones are ours.
 	t_screen_rect                name_rect;
 	t_screen_rect                name_text_rect;        // Dead in retail (never used)
 	t_screen_rect                color_rect;
@@ -740,7 +739,7 @@ void t_new_map_options_dialog::create_controls()
 		controls.team_banner = new t_bitmap_group_window(small_banners, team_rect.top_left(), 0, controls.window);
 		controls.team_number = new t_bitmap_group_window(small_banners, t_screen_point(0, 0), 0, controls.team_banner);
 		set_help(controls.team_banner, help_block, "team_id");
-		controls.background = new t_bitmap_layer_window(background_layer, background_point, controls.window, true);
+		controls.background = new t_bitmap_layer_window(background_layer, background_point, controls.window);
 		controls.name_window = new t_text_edit_window(get_font(name_rect.height()), name_rect, controls.window, "",
 		                                              t_pixel_24(0, 0, 0));
 		controls.name_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));

@@ -1,7 +1,7 @@
 // A combat in the coliseum of the adventure map.
 //
-// Evidence: a class of Complete; the names of the classes are those of homm4-symbols, the names of the members are ours.
-// t_saved_combat::read (0x0080daf0) gives the size, 0xe4 bytes.
+// Evidence: a class of Complete; the names of the classes are those of homm4-symbols, the names of
+// the members are ours. t_saved_combat::read (0x0080daf0) gives the size, 0xe4 bytes.
 #ifndef COMBAT_CONTEXT_COLISEUM_H
 #define COMBAT_CONTEXT_COLISEUM_H
 

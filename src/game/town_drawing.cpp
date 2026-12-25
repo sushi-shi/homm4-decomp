@@ -2,7 +2,8 @@
 #include "town_drawing.h"
 
 #include "elements_of.h"
-#include "screen_point.h" // Evidence: the game has a copy of k_pi here. Another header may have brought it.
+// Evidence: the game has a copy of k_pi here. Another header may have brought it.
+#include "screen_point.h"
 #include "va.h"
 
 namespace

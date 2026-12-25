@@ -37,6 +37,7 @@ MEASURE = re.compile(r"(^|_)(x|y|top|left|right|bottom|row|column|width|height|p
 SCREEN = {480, 600, 640, 768, 800, 1024, 1280}
 #: The kind for a form that costs units of the inliner's budget and that nobody writes for its own sake.
 DEVICE = "device for the inliner"
+REPEATED = "argument like the default"
 #: One of these that nobody reads and of which the source says so.
 SAID = "only set, with the heading"
 #: The kind for what clang warns of, and the warnings that point to a mistake: ours, or one of the game that wants a remark.
@@ -151,6 +152,23 @@ def needless(cursor) -> str | None:
         if any(bare(strip(part).type) == bare(target) for part in source.get_children()):
             return "step of an enum"
     return None
+
+
+def repeated(call, text) -> list:
+    """The last arguments of a call that say what the parameter has as its default already; text gives the source of a cursor."""
+    called = call.referenced and call.referenced.canonical                          # the declaration in the class, not the body
+    if called is None or not called.location.file or not Path(called.location.file.name).is_relative_to(ROOT):
+        return []
+    found = []
+    for argument, parameter in reversed(list(zip(call.get_arguments(), called.get_arguments()))):
+        value = argument and text(argument)
+        if value:                                                                   # otherwise it is left out already
+            words = [token.spelling for token in parameter.get_tokens()]
+            if "=" not in words or "".join(words[words.index("=") + 1:]) != "".join(value.split()):
+                break
+            found.insert(0, argument)
+    # `t_type name()` declares a function.
+    return found[1:] if called.kind == K.CONSTRUCTOR and len(found) == len(list(call.get_arguments())) else found
 
 
 def outside(cursor) -> bool:
@@ -478,6 +496,8 @@ class Scan:
             self.site("compiler expansion", "destructor call", cursor)
 
     def call_expr(self, cursor, above):
+        if repeated(cursor, self.text):
+            self.site(REPEATED, cursor.spelling, cursor)
         if cursor.spelling in ("operator new", "operator delete"):
             self.site("compiler expansion", cursor.spelling, cursor)
 

@@ -1,4 +1,5 @@
-// The picture of an object that lies flat on the ground. It is drawn in one part, below everything else.
+// The picture of an object that lies flat on the ground. It is drawn in one
+// part, below everything else.
 #ifndef UNDERLAY_ADV_OBJECT_IMAGE_H
 #define UNDERLAY_ADV_OBJECT_IMAGE_H
 

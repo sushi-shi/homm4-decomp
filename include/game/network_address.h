@@ -1,6 +1,7 @@
 // The address of a computer of a network game.
 //
-// Evidence: the type information of the exception that the constructor throws names the class. The names of its members are ours.
+// Evidence: the type information of the exception that the constructor throws names the class. The
+// names of its members are ours.
 #ifndef NETWORK_ADDRESS_H
 #define NETWORK_ADDRESS_H
 

@@ -36,7 +36,7 @@ static t_external_string const k_text_average("average.campaign_score");
 
 VA(0x0067de50, 0x3c2)
 t_dialog_campaign_score::t_dialog_campaign_score(t_adventure_map* map, std::string const& player_name, t_window* parent)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), parent, true)
+	: t_bitmap_layer_window(0, t_screen_point(0, 0), parent)
 {
 	t_screen_rect rect;
 
@@ -50,7 +50,7 @@ t_dialog_campaign_score::t_dialog_campaign_score(t_adventure_map* map, std::stri
 	rect = layer->get_rect();
 	rect += t_screen_point((get_parent()->get_width() - rect.width()) / 2,
 	                       (get_parent()->get_height() - rect.height()) / 2);
-	move(rect, true);
+	move(rect);
 	set_drop_shadow(true);
 	create_title();
 	create_buttons();
@@ -110,7 +110,7 @@ void t_dialog_campaign_score::create_title()
 	t_screen_rect  rect = m_bitmaps->find("title")->get_rect();
 	t_text_window* window;
 
-	window = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0));
 	window->set_justification(k_justify_center);
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 }
@@ -123,7 +123,7 @@ void t_dialog_campaign_score::create_buttons()
 
 	m_close_button = new t_button(g_ok_button.get(), close_position, this, "");
 	m_close_button->set_click_handler(bound_handler(*this, &t_dialog_campaign_score::close_click));
-	m_close_button->add_hotkey(t_key_event(k_key_enter, 0));
+	m_close_button->add_hotkey(t_key_event(k_key_enter));
 	set_help(m_close_button, help, "ok");
 
 	t_bitmap_layer*       background = m_bitmaps->find("map_background");
@@ -137,24 +137,24 @@ void t_dialog_campaign_score::create_buttons()
 	t_text_window*        text_window = 0;
 	t_screen_point        position = m_bitmaps->find("map_average")->get_rect().top_left();
 
-	window = new t_bitmap_layer_window(background, position - origin, this, true);
-	text_window = new t_text_window(get_font(name_rect.height()), name_rect, window, k_text_average, color, false, false);
+	window = new t_bitmap_layer_window(background, position - origin, this);
+	text_window = new t_text_window(get_font(name_rect.height()), name_rect, window, k_text_average, color);
 	text_window = new t_text_window(get_font(score_rect.height()), score_rect, window, format_string("%i", m_average),
-	                                color, false, false);
+	                                color);
 	text_window->set_right_justified(true);
 	position = m_bitmaps->find("multiplier")->get_rect().top_left();
-	window = new t_bitmap_layer_window(background, position - origin, this, true);
-	text_window = new t_text_window(get_font(score_rect.height()), score_rect, window, "x5", color, false, false);
+	window = new t_bitmap_layer_window(background, position - origin, this);
+	text_window = new t_text_window(get_font(score_rect.height()), score_rect, window, "x5", color);
 	text_window->set_right_justified(true);
 
 	t_screen_point campaign_position = m_bitmaps->find("Campaign")->get_rect().top_left();
 
-	window = new t_bitmap_layer_window(background, campaign_position - origin, this, true);
-	text_window = new t_text_window(get_font(name_rect.height()), name_rect, window, m_campaign_name, color, false, false);
+	window = new t_bitmap_layer_window(background, campaign_position - origin, this);
+	text_window = new t_text_window(get_font(name_rect.height()), name_rect, window, m_campaign_name, color);
 
 	std::string text(format_string("%0d", m_score));
 
-	text_window = new t_text_window(get_font(score_rect.height()), score_rect, window, text, color, false, false);
+	text_window = new t_text_window(get_font(score_rect.height()), score_rect, window, text, color);
 	text_window->set_right_justified(true);
 	for (int i = 0; i < m_bitmaps->size(); i++)
 	{
@@ -166,9 +166,9 @@ void t_dialog_campaign_score::create_buttons()
 		t_line_display display;
 		t_screen_point line_position = layer.get_rect().top_left();
 
-		display.window = new t_bitmap_layer_window(background, line_position - origin, this, true);
-		display.name = new t_text_window(get_font(name_rect.height()), name_rect, display.window, "", color, false, false);
-		display.score = new t_text_window(get_font(score_rect.height()), score_rect, display.window, "", color, false, false);
+		display.window = new t_bitmap_layer_window(background, line_position - origin, this);
+		display.name = new t_text_window(get_font(name_rect.height()), name_rect, display.window, "", color);
+		display.score = new t_text_window(get_font(score_rect.height()), score_rect, display.window, "", color);
 		display.score->set_right_justified(true);
 		m_displays.push_back(display);
 	}
@@ -205,15 +205,15 @@ void t_dialog_campaign_score::close_click(t_button* button)
 
 	t_counted_ptr<t_window> parent = get_parent();
 
-	close(true);
+	close();
 	if (is_high_score)
 	{
 		if (!write_high_scores_file(scores))
-			ok_dialog(k_text_save_problem, true, "", false);
+			ok_dialog(k_text_save_problem);
 
 		t_counted_ptr<t_high_score_dialog> dialog;
 
 		dialog = new t_high_score_dialog(parent.get(), *scores, false);
-		dialog->run_modal(false);
+		dialog->run_modal();
 	}
 }

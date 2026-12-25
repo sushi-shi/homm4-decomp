@@ -76,13 +76,13 @@ void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point
 	if (army->is_local_human())
 	{
 		stop_music();
-		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume(), false, false);
+		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume());
 	}
 	if (is_ally(army->get_owner(), get_owner()))
 	{
 		if (army->is_local_human())
 		{
-			ok_dialog(get_text("refused_ally"), get_dialog_bottom(point), get_name(), false);
+			ok_dialog(get_text("refused_ally"), get_dialog_bottom(point), get_name());
 			play_music(music);
 		}
 		return;
@@ -92,7 +92,7 @@ void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point
 		if (army->get_living_hero_count() == 0)
 		{
 			if (army->is_local_human())
-				ok_dialog(get_text("no_heroes"), true, "", false);
+				ok_dialog(get_text("no_heroes"));
 			return;
 		}
 		set_owner(army->get_owner_number());
@@ -119,11 +119,11 @@ void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point
 		}
 		else
 			text = get_text("empty");
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-		dialog->run_modal(false);
+		dialog->open(get_dialog_bottom(point));
+		dialog->run_modal();
 		if (army->is_local_human())
 			play_music(music);
 	}

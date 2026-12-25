@@ -208,8 +208,9 @@ unsigned short t_battlefield_cell::get_version()
 	return 1;
 }
 
-// Evidence: the asserts are those of the debug build of 2002, whose code is equal to this but for the version. Which two of
-// is_obscured, has_gate and is_obstacle_allowed the third and fourth ask for does not show there: these two are our reading.
+// Evidence: the asserts are those of the debug build, whose code is equal to this but for the
+// version. Which two of is_obscured, has_gate and is_obstacle_allowed the third and fourth ask for
+// does not show there: these two are our reading.
 VA(0x00583d90, 0x142)
 bool t_battlefield_cell::read(std::streambuf& stream, unsigned short version)
 {

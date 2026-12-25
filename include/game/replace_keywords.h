@@ -1,7 +1,8 @@
 // Functions that put words in the place of the keywords of a text, for texts with few of them.
 //
-// Evidence: the numbers of the initializers in the debug build. The map of t_keyword_replacer is counted in units that use the class,
-// and with few exceptions not in those that only call these functions. The name is ours, after the functions.
+// Evidence: the numbers of the initializers in the debug build. The map of t_keyword_replacer is
+// counted in units that use the class, and with few exceptions not in those that only call these
+// functions. The name is ours, after the functions.
 #ifndef REPLACE_KEYWORDS_H
 #define REPLACE_KEYWORDS_H
 

@@ -1,5 +1,5 @@
-// An altar teaches one hero of an army more of one primary skill and then goes away. The map can have an altar of
-// chance, which may take the alignment of a player or of a town.
+// An altar teaches one hero of an army more of one primary skill and then goes away. The map can
+// have an altar of chance, which may take the alignment of a player or of a town.
 //
 // Evidence: the constructors, write and read_from_map have all members.
 #ifndef ADV_ALTAR_H
@@ -48,7 +48,8 @@ private:
 	t_skill_type                       m_skill; // the one of chance
 };
 
-// The first skill that the hero can learn next out of those that belong to a primary skill, or k_skill_none.
+// The first skill that the hero can learn next out of those that belong to a
+// primary skill, or k_skill_none.
 t_skill_type hero_can_learn_more_skill(t_skill_type primary_skill, t_hero const* hero);
 
 #endif

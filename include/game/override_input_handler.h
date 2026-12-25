@@ -1,5 +1,5 @@
-// While such an object exists, the windows get no input: a key, a character or a mouse button that is released calls the
-// handler instead.
+// While such an object exists, the windows get no input: a key, a character or a mouse button that
+// is released calls the handler instead.
 #ifndef OVERRIDE_INPUT_HANDLER_H
 #define OVERRIDE_INPUT_HANDLER_H
 

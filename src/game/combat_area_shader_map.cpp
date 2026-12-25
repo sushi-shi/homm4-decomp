@@ -15,8 +15,8 @@ t_combat_area_shader_map::t_combat_area_shader_map(int size)
 	m_colors.push_back(0);
 }
 
-// Retail bug: the rectangle gets the opposite corner in place of its size and grows with the distance of the cell from the
-// origin. The shader cuts it to the battlefield.
+// Retail bug: the rectangle gets the opposite corner in place of its size and grows with the
+// distance of the cell from the origin. The shader cuts it to the battlefield.
 VA(0x005e8a70, 0x9a)
 void t_combat_area_shader_map::set(t_map_point_2d const& point, unsigned char color)
 {

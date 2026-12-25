@@ -1,7 +1,8 @@
-// A war institute sells every hero, once, a better mastery of a random skill of might that the hero has already.
+// A war institute sells every hero, once, a better mastery of a random skill of might
+// that the hero has already.
 //
-// Evidence: the constructor (0x008c9c30), read and write have the members. In the debug build select_heroes_dialog is virtual;
-// the game calls it directly, and hands it the frame.
+// Evidence: the constructor (0x008c9c30), read and write have the members. In the debug build
+// select_heroes_dialog is virtual; the game calls it directly, and hands it the frame.
 #ifndef WAR_INSTITUTE_H
 #define WAR_INSTITUTE_H
 

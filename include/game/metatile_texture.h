@@ -1,8 +1,9 @@
 // The pictures of the ground of the adventure map.
 //
-// A picture of a terrain or a road covers a metatile: 10 by 10 tiles, 640 by 320 pixels. Each of its tiles is a diamond of
-// 64 by 32 pixels. A tile keeps only the rows inside of the diamond, column after column. A column is made of runs: the first
-// is transparent and only its length is stored, the next has a length and that many pixels, and so on in turns.
+// A picture of a terrain or a road covers a metatile: 10 by 10 tiles, 640 by 320 pixels. Each of
+// its tiles is a diamond of 64 by 32 pixels. A tile keeps only the rows inside of the diamond,
+// column after column. A column is made of runs: the first is transparent and only its length is
+// stored, the next has a length and that many pixels, and so on in turns.
 #ifndef METATILE_TEXTURE_H
 #define METATILE_TEXTURE_H
 

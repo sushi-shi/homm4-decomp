@@ -1,7 +1,8 @@
 // A film that the Bink library plays into a bitmap.
 //
-// Evidence: the constructor (0x0058d540), next_frame (0x0058d970), cleanup (0x0058de30) and open_bink_stream (0x0058dad0)
-// have the members; the debug map has the names of the functions, those of the members are ours.
+// Evidence: the constructor (0x0058d540), next_frame (0x0058d970), cleanup (0x0058de30) and
+// open_bink_stream (0x0058dad0) have the members; the debug map has the names of the functions,
+// those of the members are ours.
 #ifndef BINK_WRAPPER_H
 #define BINK_WRAPPER_H
 
@@ -65,7 +66,7 @@ protected:
 	void next_frame(); // decodes a picture into the bitmap
 
 	BINK*                                         m_bink;
-	int                                           m_unknown_08; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                                           m_unknown_08; // Dead in retail (never used): neither the debug build nor Complete names it
 	std::string                                   m_unknown_0c; // Dead in retail (never used): the constructor shows it, nothing names it
 	std::string                                   m_resource_name;
 	t_owned_ptr<t_memory_bitmap<unsigned short> > m_bitmap;

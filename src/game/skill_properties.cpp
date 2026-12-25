@@ -103,7 +103,8 @@ namespace
 	t_skill_mastery const k_stealth_masteries[k_skill_mastery_count] =
 		{ k_mastery_basic, k_mastery_advanced, k_mastery_expert, k_mastery_master, k_mastery_grandmaster };
 
-	// Magic: the first two secondary skills are also required for the higher masteries of their primary skill.
+	// Magic: the first two secondary skills are also required for the higher
+	// masteries of their primary skill.
 	int const k_required_magic_count = 2;
 	DATA(0x00994670)
 	t_skill_mastery const k_primary_magic_masteries[k_required_magic_count][k_skill_mastery_count] = {

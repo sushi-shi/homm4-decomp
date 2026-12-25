@@ -51,7 +51,7 @@ private:
 	t_adventure_frame*           m_frame;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	bool                         m_can_create_army;
-	int                          m_unknown_d4; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                          m_unknown_d4; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_creature_array*            m_army;
 	t_creature_array_window*     m_army_window;
 	bool                         m_is_remote;
@@ -69,7 +69,7 @@ public:
 	bool wait_for_answer() // false if it did not come
 	{
 		if (m_dialog->is_open())
-			m_dialog->run_modal(false);
+			m_dialog->run_modal();
 		return !m_has_failed;
 	}
 
@@ -114,17 +114,17 @@ void t_dialog_full_army::init_dialog()
 	t_screen_point origin(0, 0);
 	t_screen_rect  rect;
 
-	m_bitmaps = k_garrison_bitmaps.get(0);
+	m_bitmaps = k_garrison_bitmaps.get();
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
 
-	new t_bitmap_layer_window(layer, origin, this, true);
+	new t_bitmap_layer_window(layer, origin, this);
 	create_full_army_window();
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 
-	t_text_window* window = new t_text_window(get_font(20), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
+	t_text_window* window = new t_text_window(get_font(20), rect, this, k_text_title, t_pixel_24(0, 0, 0));
 
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	std::string text;
@@ -134,18 +134,18 @@ void t_dialog_full_army::init_dialog()
 	else
 		text = k_text_description;
 	rect = m_bitmaps->find("text")->get_rect() + origin;
-	window = new t_text_window(get_font(18), rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	window->set_center_horizontal(true);
+	window = new t_text_window(get_font(18), rect, this, text, t_pixel_24(0, 0, 0));
+	window->set_center_horizontal();
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	t_help_block const& help = get_help_block("shared");
 
 	rect = m_bitmaps->find("ok_button")->get_rect();
 
-	t_button* button = new t_button(g_ok_button.get(0), rect.top_left(), this, "");
+	t_button* button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 
 	button->set_click_handler(bound_handler(*this, &t_dialog_full_army::close_click));
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	set_help(button, help, "ok");
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
@@ -164,10 +164,10 @@ void t_dialog_full_army::create_full_army_window()
 	position = rect.top_left();
 	position.y += 72;
 	m_army_window = new t_creature_array_window(position, m_army, t_creature_array_window::k_layout_lower, 0, this,
-	                                            m_frame, true, true);
+	                                            m_frame, true);
 	m_army_window->set_split_can_be_interrupted(false);
 	m_creature_window = new t_creature_array_window(rect.top_left(), m_creatures,
-	                                                t_creature_array_window::k_layout_upper, 0, this, m_frame, true, true);
+	                                                t_creature_array_window::k_layout_upper, 0, this, m_frame, true);
 	m_creature_window->set_split_can_be_interrupted(false);
 	m_army_window->link_selection(m_creature_window);
 	m_creature_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_full_army::check_drag_drop));
@@ -175,8 +175,8 @@ void t_dialog_full_army::create_full_army_window()
 	m_army_window->select_first();
 }
 
-// While no new army can be made, no hero can leave the army for the row of those that found no place, also not in exchange; the
-// other way is open.
+// While no new army can be made, no hero can leave the army for the row of those that found no
+// place, also not in exchange; the other way is open.
 VA(0x006b5640, 0xbd)
 void t_dialog_full_army::check_drag_drop(t_creature_array_window::t_drag_drop_validate_data const& data, bool& valid)
 {
@@ -227,7 +227,7 @@ void t_dialog_full_army::close_click(t_button* button)
 			(*m_creatures)[i].redistribute_artifacts(*m_army, artifacts);
 		}
 	}
-	close(true);
+	close();
 }
 
 VA(0x006b5860, 0x19e)
@@ -259,8 +259,8 @@ t_full_army_listener::t_full_army_listener(t_player* player, t_adventure_frame* 
 {
 	get_network_manager()->add_message_processor(this);
 	m_dialog = new t_basic_dialog(frame);
-	m_dialog->set_text(k_waiting_for_remote_player, k_justify_center);
-	m_dialog->open(false);
+	m_dialog->set_text(k_waiting_for_remote_player);
+	m_dialog->open();
 }
 
 VA(0x006b5b50, 0xf0)
@@ -268,7 +268,7 @@ t_full_army_listener::~t_full_army_listener()
 {
 	get_network_manager()->remove_message_processor(this);
 	if (m_dialog->is_open())
-		m_dialog->close(true);
+		m_dialog->close();
 }
 
 VA(0x006b5c40, 0x17e)
@@ -280,7 +280,7 @@ bool t_full_army_listener::process_message(t_counted_ptr<t_network_message> mess
 		if (get<unsigned long>(*message) == m_player_id)
 		{
 			m_has_failed = true;
-			m_dialog->close(true);
+			m_dialog->close();
 		}
 		return false;
 	case k_message_army_reduced:
@@ -293,7 +293,7 @@ bool t_full_army_listener::process_message(t_counted_ptr<t_network_message> mess
 		{
 			m_has_failed = true;
 		}
-		m_dialog->close(true);
+		m_dialog->close();
 		return true;
 	}
 	return false;
@@ -312,7 +312,7 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 
 		dialog = new t_dialog_full_army(frame, frame, army, creatures);
 		dialog->init_dialog();
-		dialog->run_modal(false);
+		dialog->run_modal();
 	}
 	else
 	{
@@ -325,10 +325,11 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 			t_adv_map_point                  position;
 
 			put<bool>(*message, can_create_army(army, position));
-			// Retail bug: the last condition lacks its `!`. After the answer of the other player a new army is made even if no
-			// creature is left for it, and after a failure only if one is left.
+			// Retail bug: the last condition lacks its `!`. After the answer of the other
+			// player a new army is made even if no creature is left for it, and after a
+			// failure only if one is left.
 			if (!army.write(*message) || !creatures.write(*message)
-			    || !get_network_manager()->send(player->get_network_id(), message, false, true) || listener.wait_for_answer())
+			    || !get_network_manager()->send(player->get_network_id(), message) || listener.wait_for_answer())
 				failed = true;
 			else if (!creatures.empty())
 				create_army(army, creatures);
@@ -354,7 +355,7 @@ static bool can_create_army(t_creature_array& army, t_adv_map_point& position)
 
 	if (object == 0)
 		return false;
-	return object->find_adjacent_space(position, army, false, t_handler_2<t_adv_map_point const&, bool&>());
+	return object->find_adjacent_space(position, army, false);
 }
 
 VA(0x006b6250, 0x40d)
@@ -375,13 +376,13 @@ void receive_full_army(t_adventure_frame* frame, t_adventure_map* map, t_network
 
 		dialog = new t_dialog_full_army(frame, frame, can_create, army.get(), creatures.get());
 		dialog->init_dialog();
-		dialog->run_modal(false);
+		dialog->run_modal();
 
 		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_army_reduced);
 
 		if (!army->write(*answer) || !creatures->write(*answer))
 			return;
-		get_network_manager()->send(message->get_sender_id(), answer, false, true);
+		get_network_manager()->send(message->get_sender_id(), answer);
 	}
 	catch (std::exception& error)
 	{

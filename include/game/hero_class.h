@@ -1,7 +1,8 @@
-// The classes of heroes. A hero starts in one of the first eleven and gets one of the others with the right skills.
+// The classes of heroes. A hero starts in one of the first eleven and gets one of the
+// others with the right skills.
 //
-// Evidence: the table at 0x00989440 has the number and the keyword of each. The names of the constants are ours, after
-// the keywords.
+// Evidence: the table at 0x00989440 has the number and the keyword of each. The names of the
+// constants are ours, after the keywords.
 #ifndef HERO_CLASS_H
 #define HERO_CLASS_H
 

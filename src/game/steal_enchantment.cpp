@@ -66,6 +66,9 @@ double t_steal_enchantment::ai_weight(t_combat_creature const&) const
 	return 0.0;
 }
 
+// Retail bug: check_steal_enchantment asks for a blessing that can be removed, but here any one is
+// chosen. If an artifact or another creature gives the target the chosen one (the Life Shield
+// gives Death Ward), a creature of the caster gets it and the target keeps it.
 VA(0x00878040, 0x66e)
 bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, bool set_text,
                                 t_combat_action_message& message)

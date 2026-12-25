@@ -1126,8 +1126,13 @@ void t_dialog_caravan_creation::update_location(int index)
 // Chosen for the match, not proven: braces round both arms of each `if` with `else`. The original
 // costs 17 to 57 tuples more than the text without them, for it copies the destructor of the text
 // for one creature that cannot be reached. The braces cost 26 and make no code. The program 1.0
-// allows up to 47, so what is missing may be older than can_act(). Without can_act() the text is
-// equal to the debug build in every byte, and it makes the calls of 1.0.
+// allows up to 47, so what is missing may be older than can_act(). Without can_act() the text has
+// the size and the calls of the debug build, and it is the program 1.0 in every instruction but the
+// offsets, once get_local_player takes the pointer as the 1.0 does.
+//
+// Evidence: get() at the twelve texts costs 48, one too many for the 1.0, and seven exact functions
+// elsewhere would lose a call with it. The inline functions cannot cost less than here. Of eighteen
+// other spellings of the line with can_act() two give its code, and they do not cost enough.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

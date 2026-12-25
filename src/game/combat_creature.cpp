@@ -2104,7 +2104,7 @@ void t_combat_creature::check_influences()
 	clear_spell(k_spell_binding, t_combat_action_message());
 	for (; it != end; it++)
 	{
-		t_creature_influence const* influence = it->get();
+		t_creature_influence* influence = it->get();
 
 		for (i = 0; i < influence->abilities.size(); i++)
 			m_abilities[influence->abilities[i]] = true;

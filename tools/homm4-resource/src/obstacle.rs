@@ -8,7 +8,7 @@
 //!         five flags(5)  type(2)  string16   from version 1
 //! ```
 
-use homm4_read::Reader;
+use homm4_read::{Flag, Full, Reader, Writer};
 
 use crate::{version16, Error, Items};
 
@@ -68,19 +68,19 @@ pub struct Model<'a> {
     pub behaviour: Option<Behaviour<'a>>,
 }
 
-/// How a battlefield object behaves. The game keeps the flags as they are and only asks whether they are 0.
+/// How a battlefield object behaves.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Behaviour<'a> {
     /// Nobody can walk through it.
-    pub blocks_movement: bool,
+    pub blocks_movement: Flag,
     /// Something can break it. The name is the only one left for this byte; no use of it was seen.
-    pub can_be_destroyed: bool,
+    pub can_be_destroyed: Flag,
     /// A spell can place it.
-    pub can_be_summoned: bool,
+    pub can_be_summoned: Flag,
     /// It slows down who walks through it.
-    pub hinders_movement: bool,
+    pub hinders_movement: Flag,
     /// Nobody can shoot past it.
-    pub obscures_vision: bool,
+    pub obscures_vision: Flag,
     /// Number of the obstacle type. The game first tries this number, when it is 0 to 37, else 37; if the keyword of
     /// that type is not `keyword`, it looks for the keyword and takes its type, if there is one.
     pub kind: i16,
@@ -104,6 +104,21 @@ impl<'a> ObstacleTable<'a> {
         };
         let count = reader.u32()?;
         Ok(Self { made, obstacles: Items::read(reader, count as usize, (), obstacle)? })
+    }
+
+    /// Writes the table as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let Dates { month, day, year, hour, minute } = self.made;
+        [month, day, year, hour, minute].into_iter().try_for_each(|number| writer.i32(number))?;
+        writer.count32(self.obstacles.len())?;
+        self.obstacles.iter().try_for_each(|Obstacle { name, model }| {
+            writer.count32(name.len())?;
+            writer.put(name)?;
+            model.write(writer)
+        })
     }
 }
 
@@ -131,18 +146,41 @@ impl<'a> Model<'a> {
         let behaviour = if version >= 1 { Some(Behaviour::read(reader)?) } else { None };
         Ok(Self { version, rows, columns, height, frames_per_second, underlay, behaviour })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        writer.u8(self.rows)?;
+        if self.version >= 2 {
+            writer.u8(self.columns)?;
+        }
+        writer.put(&[self.height, self.frames_per_second, self.underlay.into()])?;
+        self.behaviour.map_or(Ok(()), |behaviour| behaviour.write(writer))
+    }
 }
 
 impl<'a> Behaviour<'a> {
     fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         Ok(Self {
-            blocks_movement: reader.u8()? != 0,
-            can_be_destroyed: reader.u8()? != 0,
-            can_be_summoned: reader.u8()? != 0,
-            hinders_movement: reader.u8()? != 0,
-            obscures_vision: reader.u8()? != 0,
+            blocks_movement: Flag(reader.u8()?),
+            can_be_destroyed: Flag(reader.u8()?),
+            can_be_summoned: Flag(reader.u8()?),
+            hinders_movement: Flag(reader.u8()?),
+            obscures_vision: Flag(reader.u8()?),
             kind: reader.i16()?,
             keyword: reader.string16()?,
         })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let flags = [
+            self.blocks_movement,
+            self.can_be_destroyed,
+            self.can_be_summoned,
+            self.hinders_movement,
+            self.obscures_vision,
+        ];
+        writer.put(&flags.map(|Flag(answer)| answer))?;
+        writer.i16(self.kind)?;
+        writer.string16(self.keyword)
     }
 }

@@ -155,10 +155,10 @@ bool available(t_script_action_type type, t_script_context context)
 	{
 	case k_script_decrease_luck:
 	case k_script_decrease_morale:
-	case k_script_give_artifact:
+	case k_script_give_artifacts:
 	case k_script_increase_luck:
 	case k_script_increase_morale:
-	case k_script_take_artifact:
+	case k_script_take_artifacts:
 	{
 		static t_script_context const k_hero_or_army_contexts[] =
 		{

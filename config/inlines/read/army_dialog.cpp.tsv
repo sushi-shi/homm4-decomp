@@ -12,7 +12,7 @@ t_army_dialog::on_armies_changed()	98c751286c7d	Complete's own, read
 t_army_dialog::on_close()	6bddde9d2042	the guard, the question for the frame and the artifacts of a graveyard are Complete's; compiled so: equal
 t_army_dialog::select_army(t_army *)	cf53fb72e8ad	size and calls equal to 2002
 t_army_dialog::set_enemy_attack_handler(t_handler)	34f19c07308f	size and calls equal to 2002
-t_army_dialog::setup_temp_army()	bf2120bb8f85	+3 is the line of the assert, 128 or later there; -2 is the overload of find_adjacent_space without at_sea, in the game the call has false; compiled so: equal
+t_army_dialog::setup_temp_army()	bf2120bb8f85	the assert tests m_main_army: m_army is set already when two armies stand side by side, and both tests have the same size; +3 is the line of the assert, 128 or later there; -2 is the overload of find_adjacent_space without at_sea, in the game the call has false; compiled so: equal
 t_army_dialog::t_army_dialog(t_army *, t_army *, t_adventure_frame *, int)	2db94e390f4c	compiled without the listener base of t_army_dialog_base, without the two flags and with &army->get_creatures() for army: equal; the game tests the pointer for 0, so the cast stays
 t_army_dialog::trigger_events()	031de7a85e51	form of 2002: the iterator stands before the loop, it++
 t_army_dialog::update_scroll_buttons(int)	c8217da317db	form of 2002: the assert of both buttons was lost

@@ -1,4 +1,4 @@
-// The two spells that put something on the battlefield: rocks that grow, and a cloud of smoke.
+// Rock Growth and Smoke, the two spells that put an obstacle on the battlefield.
 #include "precompiled.h"
 
 #include <list>
@@ -77,68 +77,6 @@ double t_summon_obstacle::get_cancel_weight(t_combat_creature const& target) con
 	return 0.0;
 }
 
-static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size);
-
-// On dirt no rock has a weight: then nothing happens, and nothing is paid.
-//
-// Evidence: the local for the type and the return for a total of 0 are those of the debug build.
-// `!total` is chosen, not proven: the debug build has the same code for `total == 0`,
-// Complete has not, and its code is that of `!total`.
-VA(0x0087a770, 0x48b)
-void t_summon_obstacle::execute(t_combat_creature& caster)
-{
-	std::vector<t_combat_header_obstacle_data> const& obstacles = get_obstacle_data();
-	std::list<t_obstacle_weight>                      choices;
-	int                                               total = 0;
-	t_map_point_2d                                    position = m_target_cell - t_map_point_2d(1, 1);
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
-	t_terrain_type          terrain = get_nearby_terrain(m_battlefield, position, get_footprint_size());
-	t_obstacle_weight       choice;
-	t_obstacle_type         type;
-	int                     i;
-
-	for (i = 0; i < obstacles.size(); i++)
-	{
-		choice.data = &obstacles[i];
-		if (!choice.data->model.can_be_summoned())
-			continue;
-
-		type = choice.data->model.get_type();
-		choice.weight = get_weighting(type).terrain[terrain];
-		if (choice.weight <= 0)
-			continue;
-		total += choice.weight;
-		choices.push_back(choice);
-	}
-	if (!total)
-		return;
-
-	// Retail bug: the roll begins at 0, and an obstacle is taken at 0 too. So the first one of the
-	// list comes one time in `total` too often and the last one too seldom: 6 and 4 times in 15 on
-	// grass, where each of the three should have 5. (A last one of weight 1 would never come, but
-	// no table has it: the weights are 5, 10, 20 and 30.)
-	int roll = m_battlefield.get_random()(total, 0, caster.get_creature_id(), 15);
-
-	for (std::list<t_obstacle_weight>::iterator iterator = choices.begin(); iterator != choices.end(); iterator++)
-	{
-		choice = *iterator;
-		roll -= choice.weight;
-		if (roll <= 0)
-			break;
-	}
-
-	std::string                 name = choice.data->name;
-	double                      scale = m_battlefield.get_model_scale();
-	t_combat_object_model_cache model = get_combat_object_model_cache(name, scale);
-	int                         power = m_caster->get_spell_power(m_spell);
-	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, power);
-
-	obstacle->place(m_battlefield, position << 4);
-	obstacle->fade_in(m_battlefield, k_opaque_alpha, message);
-	pay_cost();
-	play_sound();
-}
-
 // The most frequent terrain of a square of cells. The square grows until there is
 // an ordinary terrain in it.
 static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size)
@@ -189,6 +127,66 @@ static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point
 			result = i;
 	}
 	return result;
+}
+
+// On dirt no rock has a weight: then nothing happens, and nothing is paid.
+//
+// Evidence: the local for the type and the return for a total of 0 are those of the debug build.
+// `!total` is chosen, not proven: the debug build has the same code for `total == 0`,
+// Complete has not, and its code is that of `!total`.
+VA(0x0087a770, 0x48b)
+void t_summon_obstacle::execute(t_combat_creature& caster)
+{
+	std::vector<t_combat_header_obstacle_data> const& obstacles = get_obstacle_data();
+	std::list<t_obstacle_weight>                      choices;
+	int                                               total = 0;
+	t_map_point_2d                                    position = m_target_cell - t_map_point_2d(1, 1);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_terrain_type          terrain = get_nearby_terrain(m_battlefield, position, get_footprint_size());
+	t_obstacle_weight       choice;
+	t_obstacle_type         type;
+	int                     i;
+
+	for (i = 0; i < obstacles.size(); i++)
+	{
+		choice.data = &obstacles[i];
+		if (!choice.data->model.can_be_summoned())
+			continue;
+
+		type = choice.data->model.get_type();
+		choice.weight = get_weighting(type).terrain[terrain];
+		if (choice.weight <= 0)
+			continue;
+		total += choice.weight;
+		choices.push_back(choice);
+	}
+	if (!total)
+		return;
+
+	// Retail bug: the roll begins at 0, and an obstacle is taken at 0 too. So the first one of the
+	// list comes one time in `total` too often and the last one too seldom: 6 and 4 times in 15 on
+	// grass, where each of the three should have 5. (A last one of weight 1 would never come, but
+	// no table has it: the weights are 5, 10, 20 and 30.)
+	int roll = m_battlefield.get_random()(total, 0, caster.get_creature_id(), k_combat_random_summon_obstacle);
+
+	for (std::list<t_obstacle_weight>::iterator iterator = choices.begin(); iterator != choices.end(); iterator++)
+	{
+		choice = *iterator;
+		roll -= choice.weight;
+		if (roll <= 0)
+			break;
+	}
+
+	std::string                 name = choice.data->name;
+	double                      scale = m_battlefield.get_model_scale();
+	t_combat_object_model_cache model = get_combat_object_model_cache(name, scale);
+	int                         power = m_caster->get_spell_power(m_spell);
+	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, power);
+
+	obstacle->place(m_battlefield, position << 4);
+	obstacle->fade_in(m_battlefield, k_opaque_alpha, message);
+	pay_cost();
+	play_sound();
 }
 
 VA(0x0087ac00, 0x34)

@@ -11,7 +11,7 @@
 enum t_road_type
 {
 	k_road_none,
-	k_road_gravel,
+	k_road_gravel, // the game shows it as "Stone"
 	k_road_dirt,
 	k_road_cobblestone,
 	k_road_type_count
@@ -28,7 +28,7 @@ enum t_rock_terrain_type
 
 extern char const* const k_terrain_keyword[k_terrain_count];
 
-// The special terrains look like one of the others.
+// What a river or a special terrain counts as for battlefields, music and pictures.
 t_terrain_type get_basic_terrain(t_terrain_type terrain);
 // k_terrain_count for an unknown word
 t_terrain_type     get_terrain_type(std::string const& keyword);

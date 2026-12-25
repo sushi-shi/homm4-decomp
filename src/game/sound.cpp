@@ -46,7 +46,10 @@ namespace
 {
 	class t_sound_player;
 
-	// Handlers to call when an event of Windows is set.
+	// Handlers to call when an event of Windows is set. Nothing adds one, the sounds are asked for
+	// their position instead.
+	//
+	// Evidence: the debug build has a function create_events, which the game has not.
 	class t_sync_list
 	{
 	public:
@@ -92,7 +95,7 @@ public:
 
 protected:
 	IDirectSound*                               m_direct_sound;
-	_DIG_DRIVER*                                m_miles_driver;
+	_DIG_DRIVER*                                m_miles_driver; // Dead in retail (never used): not even set
 	bool                                        m_is_shut_down;
 	bool                                        m_is_initialized;
 	IDirectSoundBuffer*                         m_primary_buffer;
@@ -100,8 +103,6 @@ protected:
 	t_data_lock                                 m_data_lock;
 	t_sound_thread                              m_thread;
 }; // SIZE(t_direct_sound_object, 0x34)
-
-static t_direct_sound_object& get_direct_sound();
 
 namespace
 {
@@ -289,12 +290,6 @@ IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, i
 	return buffer;
 }
 
-VA(0x0085b5c0, 0x5)
-t_direct_sound_wrapper_base& get_directsound_wrapper()
-{
-	return get_direct_sound();
-}
-
 VA(0x0085b5d0, 0x7c)
 static t_direct_sound_object& get_direct_sound()
 {
@@ -302,6 +297,12 @@ static t_direct_sound_object& get_direct_sound()
 	static t_counted_ptr<t_direct_sound_object> direct_sound = new t_direct_sound_object;
 
 	return *direct_sound;
+}
+
+VA(0x0085b5c0, 0x5)
+t_direct_sound_wrapper_base& get_directsound_wrapper()
+{
+	return get_direct_sound();
 }
 
 namespace

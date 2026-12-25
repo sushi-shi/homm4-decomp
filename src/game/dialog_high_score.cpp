@@ -230,6 +230,8 @@ void t_high_score_dialog::t_impl::initialize()
 		line->map_name = add_text(text, "map_text", offset, true, true, parent, 1);
 	}
 	show_scores(true);
+	// Retail bug: with a new result that is not the best of all this moves the bar, and
+	// scrollbar_move() ends the editing of the name, which show_scores() has just begun.
 	m_scrollbar->set_position(m_position);
 }
 
@@ -252,6 +254,7 @@ void t_high_score_dialog::t_impl::campaign_clicked(t_button* button)
 	show_scores(false);
 }
 
+// Retail bug: a new name gets into the file only with the key Enter. This button drops it.
 VA(0x006bb2f0, 0x10)
 void t_high_score_dialog::t_impl::ok_clicked(t_button* button)
 {

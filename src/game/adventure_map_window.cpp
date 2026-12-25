@@ -320,6 +320,8 @@ t_mouse_window* t_adventure_map_window::get_new_cursor(t_screen_point point) con
 	if (!get_path_point(point, path_point))
 		return m_normal_cursor.window;
 
+	// How many days the army needs beyond today: a way of 50 with 20 left and 25 for each day takes
+	// (50 + 25 - 20 - 1) / 25 = 2 more.
 	int turns;
 
 	if (path_point.move_cost > army->get_movement())
@@ -329,6 +331,8 @@ t_mouse_window* t_adventure_map_window::get_new_cursor(t_screen_point point) con
 
 	t_bitmap_cursor const& cursor = get_move_cursor(path_point);
 
+	// The first four layers of a cursor bear no number, a 2, a 3 and a 4+; the
+	// last one is the hot spot.
 	if (turns >= cursor.bitmap_window->get_frame_count() - 1)
 		turns = cursor.bitmap_window->get_frame_count() - 2;
 	if (turns < 0)
@@ -377,6 +381,8 @@ void t_adventure_map_window::mouse_move(t_mouse_event const& event)
 	drag(event.screen_point);
 }
 
+// The cell of a bridge under the mouse. Of a bridge of two cells the second one lies to the lower
+// right if they are in a row, else to the lower left, and its upper corner divides them.
 VA(0x004f6bd0, 0x159)
 bool t_adventure_map_window::get_bridge_point(t_screen_point const& point, t_adv_map_point& result) const
 {
@@ -423,6 +429,8 @@ bool t_adventure_map_window::get_bridge_point(t_screen_point const& point, t_adv
 	return true;
 }
 
+// The end of the way to this cell. Beside an enemy that the player sees the way goes on to the
+// enemy.
 VA(0x004f6d30, 0x3a7)
 bool t_adventure_map_window::get_path_point(t_adv_map_point const& point, t_adventure_path_point& result) const
 {
@@ -457,6 +465,8 @@ bool t_adventure_map_window::get_path_point(t_adv_map_point const& point, t_adve
 	return result.is_reached && result.move_cost > 0;
 }
 
+// If the point meets no picture, the ground decides: an object whose place covers the tile counts
+// too if an army can set it off.
 VA(0x004f70e0, 0x165)
 int t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) const
 {
@@ -491,6 +501,8 @@ int t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) con
 	return -1;
 }
 
+// If the army cannot come to the cell under the mouse, but the point meets the picture of an
+// object, the way leads to the nearest cell of the object that the army can set off.
 VA(0x004f7300, 0x30e)
 bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adventure_path_point& result) const
 {
@@ -738,6 +750,8 @@ void t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover> mover,
 		process_message();
 }
 
+// An enemy that has the army in its reach comes and attacks it; the handler is called before. The
+// hidden army of another player stays where it is.
 VA(0x004f81e0, 0x52b)
 void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 {

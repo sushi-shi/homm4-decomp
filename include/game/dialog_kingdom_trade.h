@@ -59,7 +59,7 @@ protected:
 	t_player_color               m_flag_colors[k_flag_count];
 	std::vector<t_screen_point>  m_flag_positions; // for the highlight
 	t_player*                    m_player;
-	int                          m_gold;
+	int                          m_gold; // Dead in retail (never read)
 	int                          m_selected_flag;
 	t_player*                    m_receiver;
 	int                          m_unknown_188; // Dead in retail (never used): neither the debug build nor Complete names it

@@ -22,7 +22,8 @@ struct t_default_hero
 	bool         is_male;
 	std::string  name;
 	int          portrait_id;
-	std::string  model_name;        // of the hero on the map and in combat, empty for the model of the town
+	// Two models of its own. If there is no such file, the hero looks like the others of its town.
+	std::string  model_name;        // on the map and in combat
 	std::string  ranged_model_name; // in combat, if the hero shoots
 }; // SIZE(t_default_hero, 0x50)
 

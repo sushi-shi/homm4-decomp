@@ -100,7 +100,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	if (total == 0)
 		return;
 
-	int roll = m_battlefield.get_random(0, caster.get_creature_id(), 15) % total;
+	int roll = m_battlefield.get_random()(0, caster.get_creature_id(), 15) % total;
 
 	for (std::list<t_obstacle_weight>::iterator iterator = weights.begin(); iterator != weights.end(); iterator++)
 	{

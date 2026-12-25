@@ -94,14 +94,14 @@ public:
 	virtual float                              get_defense_reduction(bool ranged) const;
 	virtual int                                get_experience_value(int level) const;
 	virtual int                                get_hit_points() const;
-	virtual void                               get_income(int days, t_material_array& result) const;
+	virtual void                               get_income(int day, t_material_array& result) const;
 	virtual int                                get_leadership_luck_bonus() const;
 	virtual int                                get_leadership_morale_bonus() const;
 	virtual int                                get_luck() const;
 	virtual int                                get_maximum_spell_points() const;
 	virtual t_missile_type                     get_missile_type() const;
 	virtual int                                get_morale(t_creature_array const& army) const;
-	virtual std::string                        get_name(bool capitalize, int count) const;
+	virtual std::string                        get_name(bool with_article, int count) const;
 	virtual int                                get_number() const;
 	virtual float                              get_offense(bool ranged) const;
 	virtual t_cached_ptr<t_bitmap_layer>       get_portrait(int size, bool living) const;
@@ -145,7 +145,7 @@ public:
 	virtual bool  process_continuous_events(t_adventure_map& map, t_creature_array* army, t_player* player,
 	                                        t_adv_map_point const* location);
 	virtual bool  process_timed_events(t_adventure_map& map, t_creature_array* army, t_player* player,
-	                                   t_adv_map_point const* location, bool unknown);
+	                                   t_adv_map_point const* location, bool new_day);
 	virtual bool  process_triggerable_events(t_adventure_map& map, std::string const& name, t_creature_array* army,
 	                                         t_player* player, t_adv_map_point const* location);
 

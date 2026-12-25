@@ -92,7 +92,7 @@ public:
 	virtual float                                      get_defense_reduction(bool ranged) const;
 	virtual int                                        get_experience_value(int level) const;
 	virtual int                                        get_hit_points() const;
-	virtual void                                       get_income(int days, t_material_array& result) const;
+	virtual void                                       get_income(int day, t_material_array& result) const;
 	virtual int                                        get_leadership_luck_bonus() const;
 	virtual int                                        get_leadership_morale_bonus() const;
 	virtual int                                        get_luck() const;

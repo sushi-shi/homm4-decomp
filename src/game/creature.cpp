@@ -502,7 +502,7 @@ bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 }
 
 VA(0x0063e2c0, 0x18)
-void t_creature::get_income(int days, t_material_array& result) const
+void t_creature::get_income(int day, t_material_array& result) const
 {
 	if (m_type == k_creature_peasant)
 		result[k_gold] += m_number;

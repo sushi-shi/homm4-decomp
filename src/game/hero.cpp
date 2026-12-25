@@ -139,9 +139,9 @@ static int const k_pathfinding_cost_reduction[k_skill_mastery_count + 1] = {0, 2
 DATA(0x00989170)
 static float const k_toughness_defense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
 DATA(0x00989188)
-static float const k_combat_defense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
+static float const k_combat_defense_reduction[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
 DATA(0x009891a0)
-static float const k_archery_defense[k_skill_mastery_count + 1] = {1, 1, 1.5, 2, 2, 2};
+static float const k_archery_defense_reduction[k_skill_mastery_count + 1] = {1, 1, 1.5, 2, 2, 2};
 DATA(0x009891b8)
 static float const k_combat_offense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 4};
 DATA(0x009891d0)
@@ -402,7 +402,7 @@ void t_hero::set_class(t_hero_class new_class)
 }
 
 VA(0x00729970, 0x12e)
-std::string t_hero::get_name(bool capitalize, int count) const
+std::string t_hero::get_name(bool with_article, int count) const
 {
 	return m_name;
 }
@@ -1299,7 +1299,7 @@ std::string t_hero::get_reflexive_pronoun() const
 }
 
 VA(0x0072d6f0, 0x175)
-void t_hero::get_income(int days, t_material_array& result) const
+void t_hero::get_income(int day, t_material_array& result) const
 {
 	if (is_dead())
 		return;
@@ -1326,13 +1326,13 @@ void t_hero::get_income(int days, t_material_array& result) const
 		{
 			// The rest comes as one piece on some of the days, and not all materials come on the same day.
 			int period = 200 / remainder;
-			int day = days;
+			int shifted_day = day;
 
 			if (i <= 2)
-				day += (i - 1) * period / 2;
+				shifted_day += (i - 1) * period / 2;
 			else
-				day += (i - 3) * period / 4;
-			if (day * remainder / 200 > (day - 1) * remainder / 200)
+				shifted_day += (i - 3) * period / 4;
+			if (shifted_day * remainder / 200 > (shifted_day - 1) * remainder / 200)
 				result[i]++;
 		}
 	}
@@ -2564,8 +2564,8 @@ VA(0x00732060, 0x2a)
 float t_hero::get_defense_reduction(bool ranged) const
 {
 	if (ranged)
-		return k_archery_defense[get_skill(k_skill_archery) + 1];
-	return k_combat_defense[get_skill(k_skill_combat) + 1];
+		return k_archery_defense_reduction[get_skill(k_skill_archery) + 1];
+	return k_combat_defense_reduction[get_skill(k_skill_combat) + 1];
 }
 
 VA(0x00732090, 0x84)

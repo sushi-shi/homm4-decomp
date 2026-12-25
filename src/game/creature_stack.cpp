@@ -213,7 +213,7 @@ t_creature_type t_creature_stack::get_creature_type() const
 	return k_creature_none;
 }
 
-void t_creature_stack::get_income(int days, t_material_array& result) const
+void t_creature_stack::get_income(int day, t_material_array& result) const
 {
 }
 
@@ -473,7 +473,7 @@ t_missile_type t_creature_stack::get_missile_type() const
 }
 
 VA(0x00651650, 0xc7)
-std::string t_creature_stack::get_name(bool capitalize, int count) const
+std::string t_creature_stack::get_name(bool with_article, int count) const
 {
 	return "";
 }

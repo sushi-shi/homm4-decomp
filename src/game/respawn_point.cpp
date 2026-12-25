@@ -114,10 +114,10 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 
 	t_counted_ptr<t_army> army = new t_army(creature, count, m_creature_experience, m_growth, m_hero_experience,
 	                                        m_patrol_type, m_patrol_radius, m_location);
-	int player_number = 0;
+	int pass = 0;
 
-	while (army->preplacement(map, player_number))
-		player_number++;
+	while (army->preplacement(map, pass))
+		pass++;
 	if (map.get_adv_tile(m_location).blocks_army(*army, map, m_location.on_bridge, k_path_search_visible))
 		return false;
 	army->place(map, m_location);

@@ -7,6 +7,7 @@
 #define ADV_BLACKSMITH_H
 
 #include <bitset>
+#include <map>
 #include <streambuf>
 #include <string>
 
@@ -42,6 +43,8 @@ protected:
 
 	virtual void visit(t_hero* hero);
 	virtual void create_items_list() = 0;
+
+	void calculate_purchase_options(std::map<float, int>& options, t_creature_array const& army) const;
 
 	t_artifact   m_potions[k_potion_count];
 	t_artifact   m_items[k_item_count];

@@ -25,6 +25,8 @@
 
 #include "va.h"
 
+#include <assert.h>
+
 DATA(0x00ab8650)
 static t_button_cache k_move_to_garrison_button("button.move_caravan_to_garrison");
 DATA(0x00ab8640)
@@ -45,7 +47,6 @@ t_dialog_caravan_arrivals::t_dialog_caravan_arrivals(t_town_window* town_window,
 {
 }
 
-// Evidence: not exact, the game calls string::_Eos for the last help text, ours copies it.
 VA(0x00682e10, 0x2171)
 bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 {
@@ -238,7 +239,8 @@ void t_dialog_caravan_arrivals::close_dialog()
 VA(0x00684fb0, 0x1f)
 void t_dialog_caravan_arrivals::move_garrison_clicked()
 {
-	if (m_visiting_window != 0)
+	assert(m_visiting_window);
+	if (m_visiting_window)
 		m_visiting_window->merge(m_garrison_window, true, true, true);
 }
 
@@ -251,14 +253,16 @@ void t_dialog_caravan_arrivals::move_to_garrison_clicked(int index)
 VA(0x00684ff0, 0x26)
 void t_dialog_caravan_arrivals::move_to_visiting_clicked(int index)
 {
-	if (m_visiting_window != 0)
+	assert(m_visiting_window);
+	if (m_visiting_window)
 		m_visiting_window->merge(m_caravan_windows[index], true, true, true);
 }
 
 VA(0x00685020, 0x1d)
 void t_dialog_caravan_arrivals::move_visiting_clicked()
 {
-	if (m_visiting_window != 0)
+	assert(m_visiting_window);
+	if (m_visiting_window)
 		m_garrison_window->merge(m_visiting_window, true, true, true);
 }
 
@@ -283,8 +287,9 @@ void t_dialog_caravan_arrivals::scroll(t_scrollbar* scrollbar, int position)
 {
 	for (int i = 0; i < k_visible_count; i++)
 	{
-		if (m_caravan_windows[i] != 0)
+		if (m_caravan_windows[i])
 		{
+			assert(position + i < m_caravans.size());
 			if (position + i < m_caravans.size())
 				m_caravan_windows[i]->set_army(m_caravans[position + i].get());
 			else

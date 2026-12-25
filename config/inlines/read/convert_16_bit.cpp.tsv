@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::get_pixel_mask_viewer_ptrs()	5a8307fe9d63	codecs2	equal to 2002
+count_mask_bits16(int)	84276033de8f	codecs2	equal to 2002
+set_pixel_masks(unsigned short, unsigned short, unsigned short)	9b0711c8526e	codecs2	another structure in 2002, Complete's code decides
+t_pixel_mask_viewer::t_pixel_mask_viewer()	dd6e97fb470c	codecs2	equal to 2002
+t_pixel_mask_viewer::~t_pixel_mask_viewer()	a6c7dc5bff32	codecs2	equal to 2002

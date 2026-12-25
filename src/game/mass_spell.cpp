@@ -120,8 +120,8 @@ bool t_mass_spell_base::begin_casting()
 {
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
-	t_counted_ptr<t_combat_creature> target; // never used, but the original constructs and destroys these two
-	std::string                      reason;
+	t_counted_ptr<t_combat_creature> target; // Dead in retail (never used): the original constructs and destroys it
+	std::string                      reason; // Dead in retail (never used): the same
 
 	for (; iterator != end; iterator++)
 	{
@@ -155,20 +155,21 @@ void t_mass_spell_base::initiate_remote_casting()
 VA(0x0078ce60, 0x13e)
 void t_mass_spell_base::execute(t_combat_creature&)
 {
-	t_counted_ptr<t_combat_spell> hold = this; // the battlefield forgets the spell now
+	t_counted_ptr<t_mass_spell_base> hold = this; // the battlefield forgets the spell now
 
 	pay_cost();
 	m_battlefield.set_spell(0);
 
-	std::string                      reason; // never used, but the original constructs and destroys it
+	std::string                      reason; // Dead in retail (never used): the original constructs and destroys it
 	int                              power = m_caster->get_spell_power(m_spell, -1);
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
 
 	for (; iterator != end; iterator++)
 	{
-		if (spell_can_affect(*m_caster, **iterator))
-			cast_and_mirror(&**iterator, power);
+		if (!spell_can_affect(*m_caster, **iterator))
+			continue;
+		cast_and_mirror(&**iterator, power);
 	}
 	m_battlefield.update_state();
 }
@@ -184,8 +185,9 @@ t_combat_spell::t_action_list t_mass_spell_base::generate_combat_ai_action_list(
 {
 	t_action_list                    list;
 	double                           weight = 0.0;
+	double                           value = 0.0;
 	t_combat_creature*               caster = get_caster();
-	int                              power = caster->get_spell_power(m_spell, -1); // never used
+	int                              power = caster->get_spell_power(m_spell, -1); // Dead in retail (never read)
 	t_battlefield&                   battlefield = m_battlefield;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
@@ -199,7 +201,7 @@ t_combat_spell::t_action_list t_mass_spell_base::generate_combat_ai_action_list(
 		if (!spell_can_affect(*caster, *target))
 			continue;
 
-		double value = ai_weight(*target);
+		value = ai_weight(*target);
 
 		weight += value;
 		side_weights[target->belongs_to_defender()] += value;
@@ -208,10 +210,9 @@ t_combat_spell::t_action_list t_mass_spell_base::generate_combat_ai_action_list(
 		return list;
 
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
-	double                  enemy_value = cache.get_total_combat_value(!defender);
-	double                  friendly_value = cache.get_total_combat_value(defender);
 
-	if (enemy_value * side_weights[defender] <= -(friendly_value * side_weights[!defender]))
+	if (side_weights[defender] * cache.get_total_combat_value(!defender)
+	    <= -side_weights[!defender] * cache.get_total_combat_value(defender))
 		return list;
 	list.push_back(new t_combat_ai_spell_action(m_battlefield, this, weight));
 	return list;
@@ -301,7 +302,11 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 VA(0x0078d7a0, 0x21a)
 double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 {
-	if (get_approximate_losses(m_battlefield, target) < 1)
+	t_battlefield&          battlefield = m_battlefield;
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+	int                     losses = cache.get_approximate_losses(target);
+
+	if (losses < 1)
 		return 0.0;
 
 	int power = m_caster->get_spell_power(m_spell, -1);
@@ -318,10 +323,7 @@ double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 			wounds = 0;
 	}
 	if (power > wounds)
-	{
-		wounds = target.get_wounds();
-		power = wounds;
-	}
+		power = target.get_wounds();
 
 	double       value = target.get_ai_value_per_hit() * power;
 	t_spell_list spells;
@@ -572,14 +574,12 @@ double t_spell_plague::ai_weight(t_combat_creature const& target) const
 
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;
-
-	int poison = target.modify_spell_damage(m_caster, power, m_spell);
-
-	poison -= target.get_effect_power(m_spell);
-	if (poison <= 0)
+	power = target.modify_spell_damage(m_caster, power, m_spell);
+	power -= target.get_effect_power(m_spell);
+	if (power <= 0)
 		return 0.0;
 
-	double value = get_poison_value(target, poison);
+	double value = get_poison_value(target, power);
 
 	if (target.belongs_to_defender() == m_caster->get_controller())
 		value = -value;
@@ -716,7 +716,9 @@ double t_spell_mana_flare::get_cancel_weight(t_combat_creature const& target) co
 	if (turns < 1)
 		turns = 1;
 
-	int new_turns = spell_points / (cost + k_mana_flare_cost_reduction);
+	cost += k_mana_flare_cost_reduction;
+
+	int new_turns = spell_points / cost;
 
 	if (turns > lifespan)
 		turns = lifespan;
@@ -759,7 +761,7 @@ double t_spell_necromancy_ward::get_spell_protection(t_combat_creature const& ca
 {
 	double other_value = 0.0;
 	double necromancy_value = 0.0;
-	double target_value = target.get_ai_value_per_hit() * target.get_total_hits(false, k_spell_none); // never used
+	double target_value = target.get_ai_value_per_hit() * target.get_total_hits(false, k_spell_none); // Dead in retail (never read)
 
 	for (t_spell spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 	{
@@ -800,8 +802,8 @@ double t_spell_necromancy_ward::ai_weight(t_combat_creature const& target) const
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	double                           friendly_value = 0.0;
 	double                           enemy_value = 0.0;
-	int                              bodies = target.get_salvageable_bodies();
-	double                           maximum = target.get_hit_points() * target.get_ai_value_per_hit() * bodies;
+	double                           maximum = target.get_ai_value_per_hit() * target.get_salvageable_bodies()
+	                                            * target.get_hit_points();
 
 	for (; iterator != end; ++iterator)
 	{
@@ -882,10 +884,9 @@ bool t_life_drain::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_pt
 	target->check_flinch(message);
 	target->apply_damage(true);
 
-	int life = damage / 2;
-
+	damage /= 2;
 	handler = add_3rd_argument(bound_handler(*this, &t_life_drain::receive_life), message);
-	m_life += life;
+	m_life += damage;
 	m_battlefield.launch_missile(k_missile_life_force, *target, target->get_body_center(), caster->get_body_center(), handler,
 	                             message);
 	m_battlefield.set_spell(this);
@@ -908,9 +909,11 @@ void t_life_drain::receive_life(t_counted_ptr<t_combat_creature>, t_map_point_2d
 {
 	t_battlefield& battlefield = m_battlefield;
 
+	int rest = 0;
+
 	if (m_life > 0)
 	{
-		int rest = m_life - m_caster->heal(m_life);
+		rest = m_life - m_caster->heal(m_life);
 
 		if (rest > 0)
 			m_caster->set_spell(m_spell, message, rest, k_spell_source_cast);

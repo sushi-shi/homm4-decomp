@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_treasure_chest_window::close_click(t_button *)	48e0dd101c95	h4-townwin	as in 2002
+t_treasure_chest_window::create_buttons(t_screen_point)	09138e795e96	h4-townwin	as in 2002
+t_treasure_chest_window::create_labels(t_screen_point)	350caf41285b	h4-townwin	as in 2002
+t_treasure_chest_window::exp_change(t_button *)	4a3a69703d4f	h4-townwin	as in 2002
+t_treasure_chest_window::gold_change(t_button *)	2e62670b80b2	h4-townwin	as in 2002
+t_treasure_chest_window::t_treasure_chest_window(t_window *, t_adv_treasure_chest *)	c571bded31b7	h4-townwin	as in 2002

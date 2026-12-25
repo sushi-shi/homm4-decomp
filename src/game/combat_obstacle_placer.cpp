@@ -162,7 +162,7 @@ static void read_adjacent_weights(t_string_vector const& row, t_obstacle_weighti
 {
 	t_obstacle_type type = get_obstacle_type(row[1]);
 
-	if (type == t_obstacle_type(-1))
+	if (type == k_obstacle_none)
 		return;
 	for (int i = 0; i < k_obstacle_type_count; i++)
 	{
@@ -182,7 +182,7 @@ static void read_overlap_weights(t_string_vector const& row, t_obstacle_weightin
 {
 	t_obstacle_type type = get_obstacle_type(row[1]);
 
-	if (type == t_obstacle_type(-1))
+	if (type == k_obstacle_none)
 		return;
 	for (int i = 0; i < k_obstacle_type_count; i++)
 	{
@@ -215,7 +215,7 @@ static void read_weights(t_obstacle_weighting* weights)
 	{
 		keyword = (*row)[i];
 		type = get_obstacle_type(keyword);
-		if (type != t_obstacle_type(-1))
+		if (type != k_obstacle_none)
 			columns[type] = i;
 	}
 	section = k_section_terrain;
@@ -346,7 +346,8 @@ void t_combat_obstacle_placer::clear_start_positions()
 	{
 		t_map_rect_2d gate_rect;
 
-		gate_rect.top_left = t_map_point_2d(m_castle_row, m_battlefield.get_gate_position().column);
+		gate_rect.top_left.column = m_battlefield.get_gate_position().column;
+		gate_rect.top_left.row = m_castle_row;
 		gate_rect.bottom_right.row = gate_rect.top_left.row + 7;
 		gate_rect.bottom_right.column = gate_rect.top_left.column + 7;
 		clear_rect(gate_rect);
@@ -655,8 +656,6 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	place_obstacle(choice.data->name, point);
 }
 
-// Not exact: VC6 copies more functions into the last part than in the original. The 2002 build has four more calls here,
-// from the finder on; Complete's code shows nothing of them, not even the zeros that another point would store.
 VA(0x0060A680, 0x469)
 void t_combat_obstacle_placer::execute()
 {
@@ -687,9 +686,10 @@ void t_combat_obstacle_placer::execute()
 		return;
 
 	t_combat_obstruction_finder finder(m_battlefield, m_is_siege);
-	// offset and last_offset are not used; their names and this reading are ours. Evidence: the distances between the calls of
-	// the 2002 build, which makes three points here and, as we read it, also ends the loop when the offset from the last point
-	// is the same as before. The game compares the points only.
+	// Dead in retail (never used): offset and last_offset. The game compares the points only.
+	//
+	// Evidence: the build of 2002 makes three points here and, as we read the distances between its calls, also ends the loop when
+	// the offset from the last point is the same as before. The names of the two are ours.
 	t_map_point_2d              offset;
 	t_map_point_2d              last_point(-1, -1);
 	t_map_point_2d              last_offset(-1, -1);
@@ -702,7 +702,7 @@ void t_combat_obstacle_placer::execute()
 			break;
 		last_point = point;
 		finder.get_path(point, path);
-		if (path.size() == 0)
+		if (path.empty())
 			return;
 		for (unsigned int i = 0; i < path.size(); i++)
 		{

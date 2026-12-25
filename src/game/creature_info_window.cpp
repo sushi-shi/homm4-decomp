@@ -8,6 +8,7 @@
 #include "creature_traits.h"
 #include "font.h"
 #include "format_string.h"
+#include "portrait_size.h"
 #include "standard_fonts.h"
 
 #include "va.h"
@@ -16,15 +17,6 @@
 
 namespace
 {
-	int const k_ring_rows = 3;
-	int const k_ring_columns = 3;
-
-	struct t_ring_position
-	{
-		int row;
-		int column;
-	};
-
 	// The picture of a creature. A click selects the creature.
 	class t_portrait_window : public t_window
 	{
@@ -54,7 +46,7 @@ static char const* k_ring_names[k_ring_rows][k_ring_columns] = {
 
 // Which ring stands around the creatures of an army, for each layout.
 DATA(0x009850a0)
-static t_ring_position const k_layouts[][t_creature_array::k_size] = {
+static t_ring_place const k_layouts[][t_creature_array::k_size] = {
 	{{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}},
 	{{0, 0}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 2}},
 	{{2, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 2}},
@@ -183,6 +175,12 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	update();
 }
 
+// Dead in retail (never called): nothing makes the frame any more.
+int t_creature_info_window::get_frame_height() const
+{
+	return m_frame->get_height();
+}
+
 VA(0x0064f380, 0x3a)
 t_creature_stack const* t_creature_info_window::get_selected_army()
 {
@@ -217,7 +215,7 @@ void t_creature_info_window::update()
 		t_hero const*               hero = stack.get_hero();
 		std::string                 help_text = stack.get_right_click_text();
 
-		portrait.m_portrait->set_bitmap(stack.get_portrait(52, false), false);
+		portrait.m_portrait->set_bitmap(stack.get_portrait(k_small_portrait_size, false), false);
 		if (hero != 0)
 		{
 			portrait.m_number_text->set_text("");

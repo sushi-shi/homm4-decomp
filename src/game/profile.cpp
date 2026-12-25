@@ -17,11 +17,13 @@ static bool g_profiling_is_enabled = true;
 DATA(0x00ac14c8)
 static std::vector<t_profile_marker*> g_markers; // those that were reached
 
+// Dead in retail (never called).
 void enable_profiling(bool enabled)
 {
 	g_profiling_is_enabled = enabled;
 }
 
+// Dead in retail (never called).
 bool profiling_is_enabled()
 {
 	return g_profiling_is_enabled;

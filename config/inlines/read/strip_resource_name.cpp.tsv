@@ -1,0 +1,9 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+get_extension(std::string)	c555730d8f29	names1	equal to 2002
+get_prefix(std::string)	55aacfd27ce9	names1	equal to 2002
+strip_extension(std::string)	7c881e05fe69	names1	equal to 2002
+strip_folder(std::string)	8f54ae43eb14	names1	equal to 2002
+strip_folder_and_extension(std::string)	6636b20bcb9e	names1	equal to 2002
+strip_prefix(std::string)	ff7e1052df10	names1	equal to 2002
+strip_type_and_extension(std::string)	c1aebd85ad89	names1	equal to 2002

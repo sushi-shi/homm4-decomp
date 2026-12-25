@@ -70,12 +70,12 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	int                           half_size = creature->get_half_footprint_size();
 
 	points = battlefield.get_placement_points(center, *creature, 64);
-	if (points.size() == 0)
+	if (points.empty())
 		return false;
 
 	int best = 7;
 
-	for (iterator = points.begin(); iterator != points.end(); ++iterator)
+	for (iterator = points.begin(); iterator != points.end(); iterator++)
 	{
 		position = *iterator << 4;
 		position += t_map_point_2d(half_size, half_size);
@@ -91,10 +91,14 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	iterator = points.begin();
 	while (iterator != points.end())
 	{
-		current = iterator++;
+		current = iterator;
+		iterator++;
 		position = *current << 4;
 		position += t_map_point_2d(half_size, half_size);
-		if (abs(get_direction(center, position) - direction) > best)
+
+		int difference = abs(get_direction(center, position) - direction);
+
+		if (difference > best)
 			points.erase(current);
 		else
 			count++;
@@ -102,7 +106,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 
 	int index = battlefield.get_random()(count, creature->get_creature_id(), caster.get_creature_id(), 16);
 
-	for (iterator = points.begin(); iterator != points.end(); ++iterator)
+	for (iterator = points.begin(); iterator != points.end(); iterator++)
 	{
 		if (index-- == 0)
 			break;
@@ -115,7 +119,8 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	creature->move(battlefield, destination);
 	// Retail bug: the center is in parts of a cell, the other point in cells.
 	direction = get_direction(center, cell);
-	creature->set_current_direction(creature->get_wait_direction(direction, cell));
+	direction = creature->get_wait_direction(direction, cell);
+	creature->set_current_direction(direction);
 	creature->set_alpha(battlefield, 0);
 	return true;
 }
@@ -134,7 +139,7 @@ bool t_summoning_spell::begin_casting()
 
 	if (summoned != 0)
 	{
-		summoned->add_creatures(summoned->get_hit_points() * number);
+		summoned->add_creatures(number * summoned->get_hit_points());
 		summoned->set_spell_points(summoned->get_maximum_spell_points());
 		m_creature = summoned;
 	}
@@ -160,7 +165,7 @@ bool t_summoning_spell::begin_casting()
 			return false;
 		}
 	}
-	m_battlefield.begin_spell(m_creature);
+	battlefield.begin_spell(m_creature);
 	return true;
 }
 
@@ -271,7 +276,7 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 	t_combat_creature* summoned = battlefield.find_summoned_creature(m_spell, type, caster->get_controller());
 
 	if (summoned != 0)
-		weight = summoned->get_hit_points() * summoned->get_ai_value_per_hit() * number;
+		weight = summoned->get_ai_value_per_hit() * number * summoned->get_hit_points();
 	else
 		weight = get_summoning_value(*m_caster, *m_caster, type, number);
 	list.push_back(new t_combat_ai_spell_action(m_battlefield, this, weight));
@@ -353,8 +358,8 @@ double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 			value = ranged_value;
 	}
 
-	return power * value / target.get_hit_points() * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller())
-	       * 0.5;
+	value = power * value / target.get_hit_points() * 0.5 * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+	return value;
 }
 
 VA(0x0087cfb0, 0x91)
@@ -365,7 +370,7 @@ double t_summon_phantom::get_cancel_weight(t_combat_creature const& target) cons
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;
 	if (target.belongs_to_defender() == m_caster->get_controller())
-		return -value;
+		value = -value;
 	return value;
 }
 

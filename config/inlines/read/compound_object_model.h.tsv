@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_compound_object_model::get_footprint_size() const	88f54c6a4cfa	h4-combatwin	nothing proposed, nothing found
+t_compound_object_model::get_frame_count() const	02ebaf517c9d	h4-combatwin	nothing proposed, nothing found
+t_compound_object_model::get_segments() const	58566b2ab989	h4-combatwin	nothing proposed, nothing found
+t_compound_object_model::get_type() const	f50392f485d3	h4-combatwin	nothing proposed, nothing found
+t_object_segment::get_footprint_size() const	3d73c07449d7	h4-combatwin	nothing proposed, nothing found
+t_object_segment::get_segment_offset() const	9a07276bb806	h4-combatwin	nothing proposed, nothing found

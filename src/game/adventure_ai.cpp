@@ -43,6 +43,7 @@
 #include "owned_ptr.h"
 #include "player.h"
 #include "player_color.h"
+#include "player_info_hider.h"
 #include "production_option.h"
 #include "profile.h"
 #include "progress_bar.h"
@@ -65,7 +66,7 @@
 namespace
 {
 
-float const k_forbidden_value = -500000.0f; // is not used any more
+float const k_forbidden_value = -500000.0f; // Dead in retail (never used)
 float const k_value_scale = 100.0f;         // the value of a place is that for each part of a day's move
 float const k_first_unexplored_value = 10000.0f; // of the cells that the player has not seen, for the first army that goes there
 float const k_next_unexplored_value = 0.5f;
@@ -100,7 +101,7 @@ int const k_caravan_movement = 3000; // of a caravan in a day
 
 bool is_fixed_army(t_creature_array const& army)
 {
-	return army.get_patrol_radius() != -1 || army.get_importance() != 0;
+	return army.get_patrol_radius() != -1 || army.get_importance() != k_ai_importance_normal;
 }
 
 void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_size>& locks)
@@ -172,7 +173,7 @@ static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_arra
 namespace
 {
 
-// Takes all artifacts from the stack. Nothing calls it any more.
+// Dead in retail (never called). Takes all artifacts from the stack.
 void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 {
 	int count = stack.get_backpack_count();
@@ -187,7 +188,7 @@ void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 
 	if (hero == 0)
 		return;
-	for (t_artifact_slot slot = (t_artifact_slot)0; slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
 	{
 		t_artifact const& artifact = hero->get_artifact(slot);
 
@@ -217,7 +218,7 @@ int offset_to_direction(int row_offset, int column_offset, double& angle)
 
 	double value = (angle + k_pi) / k_two_pi * k_direction_count;
 	double fraction = modf(value, &whole);
-	int    result = (int)whole;
+	int    result = static_cast<int>(whole);
 
 	if (fraction > 0.5)
 		result++;
@@ -266,26 +267,6 @@ bool get_adjacent_space(t_adventure_map& map, t_adventure_object const* object, 
 }
 
 } // namespace
-
-// The next player must not see what the one before had.
-class t_player_info_hider
-{
-public:
-	t_player_info_hider(t_adventure_frame& frame)
-		: m_is_hiding(true), m_frame(frame)
-	{
-		m_frame.hide_player_info();
-	}
-	~t_player_info_hider()
-	{
-		if (m_is_hiding)
-			m_frame.show_player_info();
-	}
-
-private:
-	bool               m_is_hiding;
-	t_adventure_frame& m_frame;
-};
 
 VA(0x00479710, 0x279)
 void request_player(t_adventure_map& map, t_player const* player, bool always)
@@ -907,7 +888,7 @@ void t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town> town)
 VA(0x0047cbd0, 0x4b4)
 void t_adventure_ai::calculate_threat()
 {
-	t_adventure_path_finder path_finder(m_map); // is not used
+	t_adventure_path_finder path_finder(m_map); // Dead in retail (never used)
 
 	path_finder.set_path_type(k_path_search_14);
 
@@ -920,7 +901,8 @@ void t_adventure_ai::calculate_threat()
 		t_player*             owner = army->get_owner();
 
 		// Retail bug: the last condition is never true, because it compares the kind of the patrol and not its radius.
-		if ((t_army*)army == m_army || owner != 0 && (owner->get_team() == m_player->get_team() || owner->is_eliminated())
+		if (army.get() == m_army
+		    || owner != 0 && (owner->get_team() == m_player->get_team() || owner->is_eliminated())
 		    || army->empty() || army->is_graveyard() || owner == 0 && army->get_patrol_type() == -1)
 			continue;
 
@@ -1966,12 +1948,13 @@ void t_adventure_ai::build_damage_spell_list()
 	}
 }
 
-// Dead in retail (never called), as the next one.
+// Dead in retail (never called).
 std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
 {
 	return m_damage_spells;
 }
 
+// Dead in retail (never called).
 int t_adventure_ai::get_buildable_mage_guild_level() const
 {
 	return m_buildable_mage_guild_level;
@@ -2441,6 +2424,7 @@ t_adventure_path const& t_adventure_ai::get_current_path() const
 	return m_path;
 }
 
+// Dead in retail (never called).
 void t_adventure_ai::set_current_path(t_adventure_path const& path)
 {
 	m_path = path;
@@ -2452,6 +2436,7 @@ float t_adventure_ai::get_ship_construction_barrier() const
 	return m_ship_cost_value;
 }
 
+// Dead in retail (never called).
 // Evidence: in 2002 the class has this function here and get_boat_cost() in the header. The game has none at this place: nothing
 // calls it, or the linker has folded it.
 t_material_array const& t_adventure_ai::get_ship_cost() const
@@ -2825,7 +2810,7 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 	{
 		t_counted_ptr<t_town> town = *iter++;
 
-		if ((t_town*)town == destination || town->get_ai_town_data_cache()->is_threatened() || town->empty())
+		if (town.get() == destination || town->get_ai_town_data_cache()->is_threatened() || town->empty())
 			continue;
 
 		t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
@@ -3499,17 +3484,19 @@ float t_adv_ai_data_cache::get_ai_value(t_town const* town)
 	return result.first->second;
 }
 
-// Dead in retail (never called), as the next two.
+// Dead in retail (never called).
 void t_adv_ai_data_cache::reset_ai_value(t_creature_stack const* stack)
 {
 	m_stack_values.erase(stack);
 }
 
+// Dead in retail (never called).
 void t_adv_ai_data_cache::reset_ai_value(t_creature_array const* army)
 {
 	m_army_values.erase(army);
 }
 
+// Dead in retail (never called).
 void t_adv_ai_data_cache::reset_ai_value(t_town const* town)
 {
 	m_town_values.erase(town);
@@ -3562,11 +3549,11 @@ static int k_relationship_modifiers[] = { 0, -1, -2, -5 }; // by t_alignment_rel
 
 // What the mixture of alignments in the army does to the morale of each.
 VA(0x00486820, 0x172)
-t_int_array<6> const& t_adv_ai_data_cache::get_alignment_modifiers(t_creature_array const* army)
+t_int_array<k_town_type_count> const& t_adv_ai_data_cache::get_alignment_modifiers(t_creature_array const* army)
 {
-	typedef std::map<t_creature_array const*, t_int_array<6> > t_modifier_map;
+	typedef std::map<t_creature_array const*, t_int_array<k_town_type_count> > t_modifier_map;
 
-	t_modifier_map::value_type                value(army, t_int_array<6>());
+	t_modifier_map::value_type                value(army, t_int_array<k_town_type_count>());
 	std::pair<t_modifier_map::iterator, bool> result = m_alignment_modifiers.insert(value);
 
 	if (result.second)
@@ -3585,14 +3572,14 @@ t_int_array<6> const& t_adv_ai_data_cache::get_alignment_modifiers(t_creature_ar
 			if (stack.is_undead())
 				has_undead = true;
 		}
-		for (town = (t_town_type)0; town < k_town_type_count; enum_incr(town))
+		for (town = t_town_type(0); town < k_town_type_count; enum_incr(town))
 		{
 			if (alignments[town])
 			{
 				int         modifier = 1;
 				t_town_type other;
 
-				for (other = (t_town_type)0; other < k_town_type_count; enum_incr(other))
+				for (other = t_town_type(0); other < k_town_type_count; enum_incr(other))
 				{
 					if (alignments[other])
 						modifier += k_relationship_modifiers[get_alignment_relationship(town, other)];
@@ -3893,7 +3880,7 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 		int costs[k_hero_class_basic_count];
 
 		get_hero_hiring_cost(town.get_town_type(), costs);
-		for (t_hero_class hero_class = (t_hero_class)0; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
+		for (t_hero_class hero_class = t_hero_class(0); hero_class < k_hero_class_basic_count; enum_incr(hero_class))
 		{
 			int const& cost = costs[hero_class];
 

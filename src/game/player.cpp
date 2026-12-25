@@ -106,7 +106,7 @@ void t_player::common_construct()
 	m_graveyards = new t_army_array;
 	m_towns = new t_town_list;
 	m_alignment = k_town_none;
-	m_color = (t_player_color)random(k_max_players);
+	m_color = random(k_max_players);
 	m_has_max_level = false;
 	m_has_password = false;
 	m_max_level = std::numeric_limits<unsigned short>::max();
@@ -689,8 +689,8 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		version = 0;
 	if (version > 0)
 	{
-		m_color = (t_player_color)get<unsigned char>(stream);
-		m_alignment = (t_town_type)get<unsigned char>(stream);
+		m_color = t_player_color(get<unsigned char>(stream));
+		m_alignment = t_town_type(get<unsigned char>(stream));
 	}
 	else
 		m_alignment = get<t_town_type>(stream);
@@ -735,7 +735,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	if (version < 7)
 		m_ai_importance = k_ai_importance_normal;
 	else
-		m_ai_importance = (t_ai_importance)get<unsigned char>(stream);
+		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
 	if (version < 8)
 	{
 		m_is_eliminated = false;
@@ -802,7 +802,7 @@ bool t_player::has_lost() const
 
 	for (sanctuary = m_sanctuaries.begin(); sanctuary != m_sanctuaries.end(); sanctuary++)
 	{
-		if ((*sanctuary)->is_alive())
+		if ((**sanctuary).is_alive())
 			return false;
 	}
 
@@ -1074,19 +1074,31 @@ void t_player::ai_calculate_artifact_values()
 	std::fill(m_ai_artifact_values, m_ai_artifact_values + k_ai_artifact_level_count, 0);
 	std::fill(counts, counts + k_ai_artifact_level_count, 0);
 	while (army != army_end)
-		ai_calculate_artifact_values((*army++)->get_creatures(), counts);
+	{
+		t_creature_array& creatures = (*army++)->get_creatures();
+
+		ai_calculate_artifact_values(creatures, counts);
+	}
 
 	t_town_list::iterator town = m_towns->begin();
 	t_town_list::iterator town_end = m_towns->end();
 
 	while (town != town_end)
-		ai_calculate_artifact_values((*town++)->get_garrison(), counts);
+	{
+		t_creature_array& creatures = (*town++)->get_garrison();
 
-	t_garrison_list::iterator garrison;
-	t_garrison_list::iterator garrison_end = m_garrisons.end();
+		ai_calculate_artifact_values(creatures, counts);
+	}
 
-	for (garrison = m_garrisons.begin(); garrison != garrison_end; )
-		ai_calculate_artifact_values((*garrison++)->get_garrison(), counts);
+	t_garrison_list::const_iterator garrison = m_garrisons.begin();
+	t_garrison_list::const_iterator garrison_end = m_garrisons.end();
+
+	while (garrison != garrison_end)
+	{
+		t_creature_array& creatures = (*garrison++)->get_garrison();
+
+		ai_calculate_artifact_values(creatures, counts);
+	}
 	for (level = 0; level < k_ai_artifact_level_count; level++)
 	{
 		if (counts[level] != 0)
@@ -1106,7 +1118,7 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 
 		if (hero == 0 || hero->is_dead())
 			continue;
-		for (artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
+		for (artifact = enum_add(k_artifact_none, 1); artifact < k_artifact_type_count; enum_incr(artifact))
 		{
 			if (is_cut(artifact))
 				continue;
@@ -1148,10 +1160,22 @@ t_material_array const& t_player::ai_get_discretionary_funds() const
 	return m_ai_discretionary_funds;
 }
 
+// Dead in retail (never called).
+void t_player::ai_set_discretionary_amount(int material, int amount)
+{
+	m_ai_discretionary_funds[material] = amount;
+}
+
 VA(0x007e3960, 0xb)
 int t_player::ai_get_discretionary_amount(int material) const
 {
 	return m_ai_discretionary_funds[material];
+}
+
+// Dead in retail (never called).
+void t_player::set_material_values(t_material_values const& values)
+{
+	m_material_values = values;
 }
 
 VA(0x007e3970, 0x81)

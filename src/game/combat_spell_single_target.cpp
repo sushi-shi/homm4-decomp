@@ -9,6 +9,7 @@
 #include "combat_escape_data.h"
 #include "combat_spell_registration.h"
 #include "combat_target.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "keyword_replacer.h"
@@ -242,9 +243,9 @@ double t_spell_aging::get_cancel_weight(t_combat_creature const& target) const
 
 	value += target.get_ai_move_value(target.get_combat_movement());
 	value += target.get_ai_speed_value(target.get_speed(), 0);
-	if (target.belongs_to_defender() == m_caster->get_controller())
-		return value;
-	return -value;
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -309,12 +310,12 @@ double t_spell_anti_magic::get_spell_protection(t_combat_creature const& caster,
 	double target_value = target.get_total_hits(false, k_spell_none) * target.get_ai_value_per_hit();
 	double chance = (100 - target.get_magic_resistance(caster, k_spell_none)) * 0.01;
 
-	for (int spell = 0; spell < k_spell_count; spell++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (!caster.can_cast(t_spell(spell)))
+		if (!caster.can_cast(spell))
 			continue;
 
-		double value = get_spell_protection_value(caster, target, t_spell(spell), target_value, chance);
+		double value = get_spell_protection_value(caster, target, spell, target_value, chance);
 
 		if (result < value)
 			result = value;
@@ -515,7 +516,7 @@ double t_spell_bless::get_cancel_weight(t_combat_creature const& target) const
 	double value = target.get_damage_decrease_ai_value(decrease);
 
 	if (target.get_controller() == m_caster->get_controller())
-		return -value;
+		value = -value;
 	return value;
 }
 
@@ -562,21 +563,20 @@ double t_spell_blind::get_basic_weight(t_combat_creature const& target) const
 	int            hits = target.get_total_hits(false, k_spell_none);
 	t_battlefield& battlefield = m_battlefield;
 
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+	if (!battlefield.can_shoot(target))
 	{
-		if (!battlefield.can_shoot(target))
-		{
-			int count = battlefield.get_active_creature_count(target.get_controller());
+		int count = battlefield.get_active_creature_count(target.get_controller());
 
-			if (!target.is_incapacitated())
-				count--;
-			if (count == 0)
-				return target.get_ai_value_per_hit() * hits * 0.2;
-		}
-		return target.get_ai_value_per_action() * 3.0;
+		if (!target.is_incapacitated())
+			count--;
+		if (count == 0)
+			return target.get_ai_value_per_hit() * hits * 0.2;
 	}
-	return 0.0;
+	return target.get_ai_value_per_action() * 3.0;
 }
 
 namespace
@@ -622,7 +622,7 @@ double t_spell_bloodlust::get_cancel_weight(t_combat_creature const& target) con
 	double value = target.get_damage_decrease_ai_value(decrease);
 
 	if (target.get_controller() == m_caster->get_controller())
-		return -value;
+		value = -value;
 	return value;
 }
 
@@ -789,14 +789,11 @@ double t_incapacitation_spell::get_cancel_weight(t_combat_creature const& target
 	int    duration = target.get_effect_duration(m_spell);
 	double value = target.get_ai_value_per_action() * duration;
 
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true))
-	{
-		if (target.get_controller() == m_caster->get_controller())
-			return value;
-		return -value;
-	}
-	return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (target.get_controller() != m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -833,14 +830,13 @@ double t_negative_spell::get_cancel_weight(t_combat_creature const& target) cons
 {
 	double value = get_value(target);
 
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		if (target.belongs_to_defender() == m_caster->get_controller())
-			return value;
-		return -value;
-	}
-	return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -866,13 +862,13 @@ double t_spell_song_of_peace::get_value(t_combat_creature const& target) const
 
 	if (target.get_spell_points() > 0)
 	{
-		for (int spell = 0; spell < k_spell_count; spell++)
+		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		{
-			if (!target.can_cast(t_spell(spell)))
+			if (!target.can_cast(spell))
 				continue;
-			if (is_blessing(t_spell(spell)))
+			if (is_blessing(spell))
 				return 0.0;
-			if (is_summoning(t_spell(spell)))
+			if (is_summoning(spell))
 				return 0.0;
 			has_spell = true;
 		}
@@ -1003,20 +999,18 @@ double t_spell_curse::get_cancel_weight(t_combat_creature const& target) const
 {
 	t_creature_stack const* stack = target.get_creature_stack();
 
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		// Retail bug: the creature is under the curse already, so that its average is the low damage itself and nothing is
-		// left of the difference. The computer player sees no value in the end of the spell.
-		double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-		double loss = average - stack->get_damage_low();
-		double value = target.get_damage_increase_ai_value(loss);
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
 
-		if (target.get_controller() == m_caster->get_controller())
-			return -value;
-		return value;
-	}
-	return 0.0;
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double loss = average - stack->get_damage_low();
+	double value = target.get_damage_increase_ai_value(loss);
+
+	if (target.get_controller() == m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -1175,17 +1169,17 @@ double t_spell_weakness::ai_weight(t_combat_creature const& target) const
 VA(0x00617db0, 0xcf)
 double t_spell_weakness::get_cancel_weight(t_combat_creature const& target) const
 {
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		double increase = (target.get_damage_low() + target.get_damage_high()) * 0.125;
-		double value = target.get_damage_increase_ai_value(increase);
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
 
-		if (target.get_controller() == m_caster->get_controller())
-			return value;
-		return -value;
-	}
-	return 0.0;
+	double increase = (target.get_damage_low() + target.get_damage_high()) * 0.125;
+	double value = target.get_damage_increase_ai_value(increase);
+
+	if (target.get_controller() != m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -1688,14 +1682,13 @@ double t_spell_forgetfulness::get_cancel_weight(t_combat_creature const& target)
 {
 	double value = target.get_interference_bonus();
 
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		if (target.belongs_to_defender() == m_caster->get_controller())
-			return value;
-		return -value;
-	}
-	return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -1919,22 +1912,22 @@ double t_spell_sorrow::get_cancel_weight(t_combat_creature const& target) const
 {
 	int morale = target.get_morale_without_spells();
 
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		double increase = (target.get_damage_low() + target.get_damage_high()) * 0.125;
-		double value = target.get_damage_increase_ai_value(increase);
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
 
-		if (morale < -10)
-			morale = -10;
-		else if (morale > 10)
-			morale = 10;
-		value = (morale + 10) * value * 0.1 + target.get_ai_speed_value(0, morale + 10);
-		if (target.belongs_to_defender() == m_caster->get_controller())
-			return value;
-		return -value;
-	}
-	return 0.0;
+	double increase = (target.get_damage_low() + target.get_damage_high()) * 0.125;
+	double value = target.get_damage_increase_ai_value(increase);
+
+	if (morale < -10)
+		morale = -10;
+	else if (morale > 10)
+		morale = 10;
+	value = (morale + 10) * value * 0.1 + target.get_ai_speed_value(0, morale + 10);
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -2061,16 +2054,16 @@ double t_spell_haste::ai_weight(t_combat_creature const& target) const
 VA(0x0061a190, 0xa4)
 double t_spell_haste::get_cancel_weight(t_combat_creature const& target) const
 {
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		double value = target.get_ai_speed_value(-3, 0) + target.get_ai_move_value(-900);
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
 
-		if (target.belongs_to_defender() == m_caster->get_controller())
-			return value;
-		return -value;
-	}
-	return 0.0;
+	double value = target.get_ai_speed_value(-3, 0) + target.get_ai_move_value(-900);
+
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -2124,16 +2117,16 @@ double t_spell_slow::ai_weight(t_combat_creature const& target) const
 VA(0x0061a400, 0xbd)
 double t_spell_slow::get_cancel_weight(t_combat_creature const& target) const
 {
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		double value = target.get_ai_speed_value(target.get_speed(), 0) + target.get_ai_move_value(target.get_combat_movement());
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
 
-		if (target.belongs_to_defender() == m_caster->get_controller())
-			return value;
-		return -value;
-	}
-	return 0.0;
+	double value = target.get_ai_speed_value(target.get_speed(), 0) + target.get_ai_move_value(target.get_combat_movement());
+
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -2412,19 +2405,17 @@ double t_banish::ai_weight(t_combat_creature const& target) const
 {
 	int hit_points = target.get_hit_points();
 
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true))
-	{
-		int damage = target.modify_spell_damage(m_caster, m_caster->get_spell_power(m_spell, -1), m_spell);
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
 
-		damage = damage / hit_points * hit_points; // only whole creatures go
+	int damage = target.modify_spell_damage(m_caster, m_caster->get_spell_power(m_spell, -1), m_spell);
 
-		double value = target.get_ai_value(damage);
+	damage = damage / hit_points * hit_points; // only whole creatures go
 
-		value += t_combat_ai::get_zoc_change_weight(damage, target, false, 0);
-		return value;
-	}
-	return 0.0;
+	double value = target.get_ai_value(damage);
+
+	value += t_combat_ai::get_zoc_change_weight(damage, target, false, 0);
+	return value;
 }
 
 double t_banish::get_cancel_weight(t_combat_creature const& target) const
@@ -2779,12 +2770,11 @@ void t_exorcism::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int po
 	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 
 	m_battlefield.start_animation(*target, m_spell, message);
-	for (int spell = 0; spell < k_spell_count; spell++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (target->is_active(t_spell(spell)) && !is_physical(t_spell(spell)) && is_curse(t_spell(spell))
-		    && target->can_remove(t_spell(spell)))
+		if (target->is_active(spell) && !is_physical(spell) && is_curse(spell) && target->can_remove(spell))
 		{
-			target->clear_spell(t_spell(spell), message);
+			target->clear_spell(spell, message);
 		}
 	}
 }
@@ -3068,11 +3058,11 @@ int get_spell_cost_per_turn(t_combat_creature const& creature)
 {
 	int cost = 1;
 
-	for (int spell = 0; spell < k_spell_count; spell++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (creature.can_cast(t_spell(spell)))
+		if (creature.can_cast(spell))
 		{
-			int spell_cost = creature.get_spell_cost(t_spell(spell));
+			int spell_cost = creature.get_spell_cost(spell);
 
 			if (cost < spell_cost)
 				cost = spell_cost;
@@ -3088,43 +3078,42 @@ double t_spell_power_drain::ai_weight(t_combat_creature const& target) const
 	double other_value = target.get_ai_melee_value_per_hit();
 	double ranged_value = target.get_ai_ranged_value_per_hit();
 
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		if (other_value < ranged_value)
-			other_value = ranged_value;
-		if (spellcasting_value >= other_value)
-		{
-			t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
-			int                     lifespan = cache.get_approximate_lifespan(target);
-			int                     battle_length = cache.get_approximate_battle_length();
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+	if (other_value < ranged_value)
+		other_value = ranged_value;
+	if (spellcasting_value < other_value)
+		return 0.0;
 
-			if (lifespan > battle_length)
-				lifespan = battle_length;
+	t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
+	int                     lifespan = cache.get_approximate_lifespan(target);
+	int                     battle_length = cache.get_approximate_battle_length();
 
-			int cost = get_spell_cost_per_turn(target);
+	if (lifespan > battle_length)
+		lifespan = battle_length;
 
-			if (cost >= 1)
-			{
-				int turns = target.get_spell_points() / cost;
+	int cost = get_spell_cost_per_turn(target);
 
-				if (turns < 1)
-					turns = 1;
+	if (cost < 1)
+		return 0.0;
 
-				int new_turns = turns / 2;
+	int turns = target.get_spell_points() / cost;
 
-				if (turns > lifespan)
-					turns = lifespan;
-				if (new_turns < turns)
-				{
-					double value = target.get_total_hits(false, k_spell_none) * (spellcasting_value - other_value);
+	if (turns < 1)
+		turns = 1;
 
-					return value * (turns - new_turns) / turns;
-				}
-			}
-		}
-	}
-	return 0.0;
+	int new_turns = turns / 2;
+
+	if (turns > lifespan)
+		turns = lifespan;
+	if (new_turns >= turns)
+		return 0.0;
+
+	double value = target.get_total_hits(false, k_spell_none) * (spellcasting_value - other_value);
+
+	return value * (turns - new_turns) / turns;
 }
 
 VA(0x0061dc30, 0x1d2)
@@ -3134,49 +3123,48 @@ double t_spell_power_drain::get_cancel_weight(t_combat_creature const& target) c
 	double other_value = target.get_ai_melee_value_per_hit();
 	double ranged_value = target.get_ai_ranged_value_per_hit();
 
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		if (other_value < ranged_value)
-			other_value = ranged_value;
-		if (spellcasting_value >= other_value)
-		{
-			t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
-			int                     lifespan = cache.get_approximate_lifespan(target);
-			int                     battle_length = cache.get_approximate_battle_length();
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+	if (other_value < ranged_value)
+		other_value = ranged_value;
+	if (spellcasting_value < other_value)
+		return 0.0;
 
-			if (lifespan > battle_length)
-				lifespan = battle_length;
+	t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
+	int                     lifespan = cache.get_approximate_lifespan(target);
+	int                     battle_length = cache.get_approximate_battle_length();
 
-			int cost = get_spell_cost_per_turn(target);
+	if (lifespan > battle_length)
+		lifespan = battle_length;
 
-			if (cost >= 1)
-			{
-				int turns = target.get_spell_points() / cost;
+	int cost = get_spell_cost_per_turn(target);
 
-				if (turns < 1)
-					turns = 1;
+	if (cost < 1)
+		return 0.0;
 
-				int new_turns = turns * 2;
+	int turns = target.get_spell_points() / cost;
 
-				if (turns > lifespan)
-					turns = lifespan;
-				if (new_turns > lifespan)
-					new_turns = lifespan;
-				if (new_turns > turns)
-				{
-					double value = target.get_total_hits(false, k_spell_none) * (spellcasting_value - other_value);
+	if (turns < 1)
+		turns = 1;
 
-					value = value * (new_turns - turns) / turns;
+	int new_turns = turns * 2;
 
-					if (target.belongs_to_defender() == m_caster->get_controller())
-						return value;
-					return -value;
-				}
-			}
-		}
-	}
-	return 0.0;
+	if (turns > lifespan)
+		turns = lifespan;
+	if (new_turns > lifespan)
+		new_turns = lifespan;
+	if (new_turns <= turns)
+		return 0.0;
+
+	double value = target.get_total_hits(false, k_spell_none) * (spellcasting_value - other_value);
+
+	value = value * (new_turns - turns) / turns;
+
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -3468,17 +3456,17 @@ double t_spell_reflexes::ai_weight(t_combat_creature const& target) const
 VA(0x0061f1a0, 0xfa)
 double t_spell_reflexes::get_cancel_weight(t_combat_creature const& target) const
 {
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		double value = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
 
-		value = target.get_offense(false) * target.get_number() * target.get_ai_melee_reduction() * value * 0.5;
-		if (target.belongs_to_defender() == m_caster->get_controller())
-			return -value;
-		return value;
-	}
-	return 0.0;
+	double value = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+
+	value = target.get_offense(false) * target.get_number() * target.get_ai_melee_reduction() * value * 0.5;
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		value = -value;
+	return value;
 }
 
 namespace
@@ -3744,18 +3732,18 @@ static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defende
 VA(0x0061fb80, 0xd7)
 double t_spell_ward::get_cancel_weight(t_combat_creature const& target) const
 {
-	if (spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		double value = target.get_defense_decrease_ai_value(0.5, true) + target.get_defense_decrease_ai_value(0.5, false);
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
 
-		value *= get_enemy_alignment_ratio(m_battlefield, target.belongs_to_defender(), m_alignment);
-		value += get_spell_protection(target);
-		if (target.belongs_to_defender() == m_caster->belongs_to_defender())
-			return -value;
-		return value;
-	}
-	return 0.0;
+	double value = target.get_defense_decrease_ai_value(0.5, true) + target.get_defense_decrease_ai_value(0.5, false);
+
+	value *= get_enemy_alignment_ratio(m_battlefield, target.belongs_to_defender(), m_alignment);
+	value += get_spell_protection(target);
+	if (target.belongs_to_defender() == m_caster->belongs_to_defender())
+		value = -value;
+	return value;
 }
 
 VA(0x0061fc60, 0x16e)
@@ -3766,14 +3754,14 @@ double t_spell_ward::get_spell_protection(t_combat_creature const& caster, t_com
 	double target_value = target.get_total_hits(false, k_spell_none) * target.get_ai_value_per_hit();
 	double chance = (100 - target.get_magic_resistance(caster, k_spell_none)) * 0.01;
 
-	for (int spell = 0; spell < k_spell_count; spell++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (!caster.can_cast(t_spell(spell)))
+		if (!caster.can_cast(spell))
 			continue;
 
-		double value = get_spell_protection_value(caster, target, t_spell(spell), target_value, chance);
+		double value = get_spell_protection_value(caster, target, spell, target_value, chance);
 
-		if (get_spell_alignment(t_spell(spell)) == m_alignment)
+		if (get_spell_alignment(spell) == m_alignment)
 		{
 			if (best_ward_value < value)
 				best_ward_value = value;

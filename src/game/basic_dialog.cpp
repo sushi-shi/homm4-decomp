@@ -55,8 +55,8 @@ t_basic_dialog::t_basic_dialog(t_window* parent)
 	: t_dialog_box(parent), m_color(0, 0, 0)
 {
 	m_font = get_font(18);
-	m_drop_shadow_color = t_pixel_24(200, 200, 200);
 	m_has_drop_shadow = true;
+	m_drop_shadow_color = t_pixel_24(200, 200, 200);
 	m_has_default_result = false;
 }
 
@@ -234,8 +234,11 @@ void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_s
 		if (size.right > 0)
 			window_rect += t_screen_point((size.width() - window_rect.width()) / 2, 0);
 		m_title_window->move(window_rect, true);
-		if (window_rect.bottom > rect.top)
-			rect.top = window_rect.bottom;
+
+		int bottom = window_rect.bottom;
+
+		if (bottom > rect.top)
+			rect.top = bottom;
 	}
 	if (m_text != 0)
 	{
@@ -250,10 +253,13 @@ void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_s
 		m_text->move(window_rect, true);
 		rect.top += m_text_background->get_height() + k_text_spacing;
 	}
+	int max_width = limits.width() - get_left_border() - get_right_border();
+
 	arrange_display_windows(m_display_windows.begin(), m_display_windows.end(), m_captions.begin(), m_captions.end(),
-	                        rect, with_sizes, limits.width() - get_left_border() - get_right_border());
+	                        rect, with_sizes, max_width);
 
 	t_screen_point extent;
+	t_screen_point position; // Dead in retail (never used)
 
 	extent = find_extent(m_buttons.begin(), m_buttons.end());
 	arrange(m_buttons.begin(), m_buttons.end(), extent, k_button_spacing, rect, k_align_bottom);

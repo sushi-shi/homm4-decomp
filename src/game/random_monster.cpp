@@ -86,7 +86,7 @@ static t_creature_type choose_creature(t_town_type alignment, bool in_water, int
 			continue;
 		if (traits.level < minimum_level || traits.level > maximum_level)
 			continue;
-		if (alignment != -1 && traits.alignment != alignment)
+		if (alignment != k_town_none && traits.alignment != alignment)
 			continue;
 		if (random(++count) == 0)
 			result = type;
@@ -198,7 +198,7 @@ bool t_random_monster_base::preplacement(t_adventure_map& map, int pass)
 {
 	t_linkage_data::t_link_alignment alignment = m_linkage_data.get_link_alignment(map, pass);
 
-	if (alignment == t_linkage_data::k_link_unknown)
+	if (alignment == t_linkage_data::k_link_not_ready)
 		return true;
 	if (!map.guards_can_move() && m_patrol_type == k_patrol_guard)
 		m_patrol_radius = 1;

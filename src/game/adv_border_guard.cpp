@@ -23,7 +23,7 @@
 namespace
 {
 	DATA(0x00a8ef3c)
-	t_register_with_type<t_adv_border_guard> k_registration(k_adv_object_border_guard);
+	t_register_with_type<t_adv_border_guard> const k_registration(k_adv_object_border_guard);
 
 	DATA(0x00973bc0)
 	float const k_value_with_key = 1500.0f;
@@ -150,7 +150,7 @@ void remove_chains(t_adventure_object& object)
 VA(0x0043a0c0, 0x40)
 bool t_adv_border_guard::write(std::streambuf& stream) const
 {
-	put<int>(stream, 0); // not used
+	put<int>(stream, 0); // nothing reads it
 	return true;
 }
 

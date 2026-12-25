@@ -2,6 +2,7 @@
 #include "town_drawing.h"
 
 #include "elements_of.h"
+#include "screen_point.h" // Evidence: the game has a copy of k_pi here. Another header may have brought it.
 #include "va.h"
 
 namespace
@@ -29,12 +30,12 @@ public:
 private:
 	std::bitset<k_town_building_count> m_replaced[k_town_building_count];
 };
-} // namespace
+}
 
 VA(0x008a31f0, 0xb7)
 t_replacement_array::t_replacement_array()
 {
-	int i;
+	int i = 0;
 
 	for (i = 0; i < k_town_building_count; i++)
 		m_replaced[i].reset();
@@ -45,7 +46,7 @@ t_replacement_array::t_replacement_array()
 
 		if (i >= k_replacement_count)
 			break;
-		m_replaced[building][k_replacement_list[i]] = true;
+		m_replaced[building].set(k_replacement_list[i]);
 		m_replaced[building] |= m_replaced[k_replacement_list[i++]];
 	}
 }

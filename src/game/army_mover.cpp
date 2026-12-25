@@ -243,6 +243,12 @@ t_army_mover::~t_army_mover()
 {
 }
 
+// Dead in retail (never called).
+t_army* t_army_mover::get_army() const
+{
+	return m_army;
+}
+
 VA(0x00544630, 0xe4)
 void t_army_mover::start_new_square()
 {
@@ -391,6 +397,7 @@ void t_army_mover::expend_movement(int amount)
 VA(0x00544bd0, 0x9a)
 void t_army_mover::activate_trigger()
 {
+	assert(m_has_trigger);
 	if (m_army->get_map()->is_game_over())
 		return;
 	if (!m_army->is_on_map())
@@ -871,19 +878,10 @@ void t_enemy_army_mover::expend_movement(int amount)
 {
 }
 
-// The number of steps of an eighth of a turn between the directions.
+// The army turns to the southwest or the southeast, whichever needs fewer steps of an eighth of a turn.
 //
-// Retail bug: beyond half a turn the result is 4 - n where 8 - n is meant. It is negative, so an army that looks to the
+// Retail bug: beyond half a turn the number is 4 - n where 8 - n is meant. It is negative, so an army that looks to the
 // southeast is turned to the southwest.
-static int get_turn(t_direction left, t_direction right)
-{
-	int result = (left - right) & (k_direction_count - 1);
-
-	if (result > k_direction_count / 2)
-		result = k_direction_count / 2 - result;
-	return result;
-}
-
 VA(0x00547230, 0x90)
 void t_enemy_army_mover::on_end()
 {
@@ -891,12 +889,20 @@ void t_enemy_army_mover::on_end()
 		return;
 
 	t_direction direction = m_army->get_direction();
-	int         southwest_turn = get_turn(direction, k_direction_southwest);
-	int         southeast_turn = get_turn(direction, k_direction_southeast);
+	int         southwest_turn = (direction - k_direction_southwest) & (k_direction_count - 1);
 
-	t_direction new_direction = southeast_turn < southwest_turn ? k_direction_southeast : k_direction_southwest;
+	if (southwest_turn > k_direction_count / 2)
+		southwest_turn = k_direction_count / 2 - southwest_turn;
 
-	m_army->set_direction(new_direction);
+	int southeast_turn = (direction - k_direction_southeast) & (k_direction_count - 1);
+
+	if (southeast_turn > k_direction_count / 2)
+		southeast_turn = k_direction_count / 2 - southeast_turn;
+	if (southeast_turn < southwest_turn)
+		direction = k_direction_southeast;
+	else
+		direction = k_direction_southwest;
+	m_army->set_direction(direction);
 }
 
 VA(0x005472c0, 0xa1)
@@ -918,7 +924,8 @@ void t_enemy_army_attack::activate_trigger()
 		return;
 	m_in_event = true;
 
-	t_direction direction = get_direction(get_angle(m_target->get_position(), m_army->get_position()));
+	int         angle = get_angle(m_target->get_position(), m_army->get_position());
+	t_direction direction = get_direction(angle);
 
 	m_army->touch_armies(m_target, m_army->get_position(), direction, m_window->get_frame(), m_start);
 	m_in_event = false;

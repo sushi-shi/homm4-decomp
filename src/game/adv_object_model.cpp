@@ -347,7 +347,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 	return true;
 }
 
-// Only the editor calls this. All cells are passable afterwards.
+// Dead in retail (never called): only the editor calls it. All cells are passable afterwards.
 void t_adv_object_model_base_base::resize(t_map_point_2d const& size)
 {
 	assert(size.row > 0 && size.column > 0);
@@ -384,7 +384,7 @@ static bool read_bool_array(std::streambuf& stream, std::vector<bool>& bits)
 
 static bool write_bool_array(std::streambuf& stream, std::vector<bool> const& bits);
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_adv_object_model_base_base::write(std::streambuf& stream) const
 {
 	try
@@ -458,13 +458,13 @@ bool t_adv_object_model_base_base::is_right_edge_blocked(t_map_point_2d const& p
 	return m_right_edges_blocked[get_blocked_right_edge_index(point, on_ground)];
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_adv_object_model_base_base::set_left_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked)
 {
 	m_left_edges_blocked[get_blocked_left_edge_index(point, on_ground)] = blocked;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_adv_object_model_base_base::set_right_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked)
 {
 	m_right_edges_blocked[get_blocked_right_edge_index(point, on_ground)] = blocked;
@@ -476,7 +476,7 @@ int t_adv_object_model_base_base::get_vertex_height(t_map_point_2d const& point)
 	return m_vertex_heights[point.row * (m_size.column + 1) + point.column];
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_adv_object_model_base_base::set_vertex_height(t_map_point_2d const& point, int height)
 {
 	m_vertex_heights[point.row * (m_size.column + 1) + point.column] = height;
@@ -506,7 +506,7 @@ bool t_adv_object_model_24::read(std::streambuf& stream)
 	return true;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_adv_object_model_24::write(std::streambuf& stream) const
 {
 	try

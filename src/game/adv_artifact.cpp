@@ -236,7 +236,7 @@ namespace
 	};
 
 	DATA(0x00a4b0e0)
-	t_char_ptr_pair g_tome_names[] = {
+	static t_char_ptr_pair g_tome_names[] = {
 		{k_artifact_apprentices_handbook, "apprentices handbook"},
 		{k_artifact_archmages_spellbook, "archmages codex"},
 		{k_artifact_demonary, "demonary"},
@@ -254,7 +254,7 @@ namespace
 	};
 
 	DATA(0x00a4b150)
-	t_char_ptr_pair g_wand_names[] = {
+	static t_char_ptr_pair g_wand_names[] = {
 		{k_artifact_wand_of_animate_dead, "wand of animatedead"},
 		{k_artifact_wand_of_bless, "wand of bless"},
 		{k_artifact_wand_of_curse, "wand of curse"},
@@ -268,7 +268,7 @@ namespace
 	};
 
 	DATA(0x00a4b1a0)
-	t_char_ptr_pair g_weapon_names[] = {
+	static t_char_ptr_pair g_weapon_names[] = {
 		{k_artifact_axe, "axe"},
 		{k_artifact_axe_of_legends, "axe of legends"},
 		{k_artifact_barbarian_throwing_club, "barbarian throwing club"},
@@ -381,12 +381,12 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 		army->add(m_artifact);
 
 		std::string                   text = m_artifact.get_pickup_text();
-		std::string                   name = m_artifact.get_name(false); // not used
+		std::string                   name = m_artifact.get_name(false); // Dead in retail (never read): the build of 2002 has it
 		t_adventure_map&              map = *get_map();
 		t_adventure_map_window*       window = frame->get_map_window();
 		t_level_map_point_2d          position = get_position();
 		t_screen_point                screen_point = get_screen_point(map, *this, position) - window->get_view_pos();
-		t_cached_ptr<t_bitmap_layer>  icon = get_icon(m_artifact.get_icon()); // not used
+		t_cached_ptr<t_bitmap_layer>  icon = get_icon(m_artifact.get_icon()); // Dead in retail (never read)
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
 
 		dialog->add_ok_button();

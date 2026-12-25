@@ -64,7 +64,7 @@ namespace
 		}
 
 	protected:
-		int                                  m_unknown; // nothing sets it
+		int                                  m_unknown; // Dead in retail (never used): neither 2002 nor Complete names it
 		t_counted_ptr<t_artifact_definition> m_definition;
 	};
 
@@ -225,7 +225,7 @@ static t_artifact_effect* get_statue(int amount)
 {
 	t_creature_growth* effect = new t_creature_growth;
 
-	for (int level = 0; level < 4; level++)
+	for (int level = 0; level < t_creature_growth::k_level_count; level++)
 		effect->set_bonus(level, amount);
 	return effect;
 }
@@ -1262,6 +1262,8 @@ t_artifact get_default_artifact(t_artifact_type type)
 	return result;
 }
 
+// spell_name comes from a copy of the name that dies in the same line, here and in get_parchment(). It stays good because the
+// copy shares its letters with the string in the table of the spells.
 VA(0x00663d10, 0x472)
 t_artifact get_scroll_artifact(t_spell spell)
 {

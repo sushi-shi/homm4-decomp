@@ -79,7 +79,7 @@ void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* w
 	if (has_intro)
 		intro_name = bink_info_array[result].name;
 	loop_name = bink_info_array[result].loop_name;
-	new t_bink_window(origin, intro_name, loop_name, window, 100, bink_info_array[result].loops, false, 0);
+	t_bink_window* bink = new t_bink_window(origin, intro_name, loop_name, window, 100, bink_info_array[result].loops, false, 0);
 }
 }
 
@@ -113,8 +113,9 @@ t_text_window* t_combat_results_dialog::add_text(std::string const& text, std::s
 	t_screen_rect        rect;
 	t_cached_ptr<t_font> font;
 	t_text_window*       window;
+	t_bitmap_layer*      layer = m_bitmaps->find(name);
 
-	rect = m_bitmaps->find(name)->get_rect();
+	rect = layer->get_rect();
 	if (is_font_height)
 		font = get_font(size);
 	else
@@ -267,7 +268,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			else
 			{
 				text = format_hero_list(*m_armies[m_is_defender], k_text_one_hero_retreats, k_text_player_retreats);
-				town_name = escape_data.town_names[m_is_defender];
+				town_name = escape_data.town_names[k_town_for_retreat + m_is_defender];
 				text = replace_keywords(text, "%town_name", town_name);
 				cinematic = k_cinematic_retreat;
 			}
@@ -283,7 +284,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			else
 			{
 				text = format_hero_list(*m_armies[m_is_defender], k_text_player_heroes_gate, k_text_player_heroes_gate);
-				town_name = escape_data.town_names[4 + m_is_defender];
+				town_name = escape_data.town_names[k_town_for_gate + m_is_defender];
 				text = replace_keywords(text, "%town_name", town_name);
 				cinematic = k_cinematic_town_portal;
 			}
@@ -298,7 +299,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			}
 			else
 			{
-				town_name = escape_data.town_names[2 + m_is_defender];
+				town_name = escape_data.town_names[k_town_for_surrender + m_is_defender];
 				text = replace_keywords(k_text_player_surrenders, "%town_name", town_name);
 				cinematic = k_cinematic_surrender;
 			}
@@ -352,11 +353,10 @@ static std::string format_hero_list(t_creature_array const& army, std::string co
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero != 0)
-		{
-			count++;
-			replacer.add_hero(hero);
-		}
+		if (hero == 0)
+			continue;
+		count++;
+		replacer.add_hero(hero);
 	}
 	if (count == 0)
 		return replace_keywords(single, "%hero_name", k_text_the_army);

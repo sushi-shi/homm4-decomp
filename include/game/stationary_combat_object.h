@@ -1,6 +1,6 @@
 // Something on the battlefield that does not move: an obstacle, a part of a castle, a shadow.
 //
-// Evidence: the vftables 0x00982C24, 0x00982C0C and 0x00982CB4 give the functions, the constructor 0x008766F0 the layout of
+// Evidence: the vftables 0x00982c24, 0x00982c0c and 0x00982cb4 give the functions, the constructor 0x008766f0 the layout of
 // 0xa8 bytes.
 #ifndef STATIONARY_COMBAT_OBJECT_H
 #define STATIONARY_COMBAT_OBJECT_H

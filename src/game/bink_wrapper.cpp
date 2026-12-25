@@ -6,9 +6,16 @@
 
 #include "convert_16_bit.h"
 #include "resource_directory.h"
+#include "resource_traits.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "va.h"
+
+DATA(0x0097d618)
+char const t_resource_traits<t_bink_wrapper>::prefix[] = "bink";
+// Dead in retail (never read).
+DATA(0x0097d620)
+char const t_resource_traits<t_bink_wrapper>::extension[] = "bik";
 
 namespace
 {
@@ -56,6 +63,13 @@ t_bink_wrapper::t_bink_wrapper()
 	reset_vars();
 }
 
+// Dead in retail (never called).
+t_bink_wrapper::t_bink_wrapper(std::string name)
+{
+	reset_vars();
+	m_resource_name = name;
+}
+
 VA(0x0058d620, 0x15c)
 t_bink_wrapper::~t_bink_wrapper()
 {
@@ -77,6 +91,14 @@ void t_bink_wrapper::pause()
 	if (m_bink == 0)
 		return;
 	BinkPause(m_bink, 1);
+}
+
+// Dead in retail (never called).
+void t_bink_wrapper::resume()
+{
+	if (m_bink == 0)
+		return;
+	BinkPause(m_bink, 0);
 }
 
 VA(0x0058d7d0, 0x14d)

@@ -20,7 +20,7 @@
 namespace
 {
 	DATA(0x00aa5b20)
-	t_object_registration<t_campfire> k_registration(k_adv_object_campfire);
+	t_object_registration<t_campfire> const k_registration(k_adv_object_campfire);
 }
 
 VA(0x005aeb50, 0x1b6)
@@ -44,6 +44,7 @@ void t_campfire::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	player->gain(m_material.material, m_material.amount);
 	if (!army->get_owner()->is_computer())
 	{
+		t_screen_point   position; // Dead in retail (never used)
 		std::string      text;
 		t_material_array materials;
 		t_basic_dialog*  dialog = new t_basic_dialog(0);

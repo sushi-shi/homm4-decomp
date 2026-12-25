@@ -5,6 +5,7 @@
 #include <windows.h>
 
 #include <dsound.h>
+#include <assert.h>
 #include <math.h>
 #include <string.h>
 
@@ -28,6 +29,7 @@ char const t_resource_traits<t_sound>::wave_extension[] = "wav";
 DATA(0x00994714)
 char const t_resource_traits<t_sound>::mp3_extension[] = "mp3";
 
+// Dead in retail (never read): the format of the main buffer, below, has numbers of its own.
 namespace
 {
 	DATA(0x00a81d88)
@@ -36,10 +38,12 @@ namespace
 	int k_bit_per_sample = 16;
 	DATA(0x00a81d90)
 	int k_number_of_channels = 2;
-	// Dead in retail (never read).
 	DATA(0x00a81d94)
 	int k_miles_open_ditital_driver_flags = 1;
+}
 
+namespace
+{
 	class t_sound_player;
 
 	// Looks after the sounds that play, four times a second.
@@ -139,7 +143,7 @@ namespace
 		IDirectSoundNotify*                  m_notify;       // always 0
 		int                                  m_half_size;
 		bool                                 m_is_streamed;
-		int                                  m_unknown_64;
+		int                                  m_half_size_percent; // Dead in retail (never read)
 		int                                  m_volume;
 		int                                  m_target_volume;
 		t_counted_ptr<t_direct_sound_object> m_direct_sound;
@@ -186,9 +190,9 @@ t_direct_sound_object::t_direct_sound_object()
 
 	memset(&format, 0, sizeof(format));
 	format.wFormatTag = WAVE_FORMAT_PCM;
-	format.nChannels = k_number_of_channels;
-	format.nSamplesPerSec = k_sample_rate;
-	format.wBitsPerSample = k_bit_per_sample;
+	format.nChannels = 2;
+	format.nSamplesPerSec = 44100;
+	format.wBitsPerSample = 16;
 	format.nBlockAlign = format.wBitsPerSample / 8 * format.nChannels;
 	format.nAvgBytesPerSec = format.nSamplesPerSec * format.nBlockAlign;
 	m_primary_buffer->SetFormat(&format);
@@ -271,6 +275,7 @@ IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, i
 	DSBUFFERDESC        description;
 	IDirectSoundBuffer* buffer;
 
+	assert(m_direct_sound != 0);
 	memset(&description, 0, sizeof(description));
 	description.dwSize = sizeof(description);
 	description.dwFlags = flags;
@@ -387,6 +392,7 @@ namespace
 		: t_playing_sound(sound)
 	{
 		m_direct_sound = &get_direct_sound();
+		assert(m_direct_sound);
 		m_is_streamed = true;
 		m_is_finished = false;
 		m_buffer_size = m_sound.m_sound->get_samples_per_second() * m_sound.m_sound->get_channels()
@@ -397,7 +403,7 @@ namespace
 			m_buffer_size = m_sound.m_sound->get_size();
 		}
 		m_half_size = m_buffer_size / 2;
-		m_unknown_64 = m_half_size * 0.01;
+		m_half_size_percent = m_half_size * 0.01;
 		m_bytes_left = m_sound.m_sound->get_size();
 		m_volume = m_target_volume = DSBVOLUME_MIN;
 		m_notify = 0;
@@ -527,6 +533,7 @@ namespace
 		if (!fade)
 		{
 			m_volume = volume;
+			assert(volume >= DSBVOLUME_MIN && volume <= DSBVOLUME_MAX);
 			m_buffer->SetVolume(volume);
 		}
 	}
@@ -590,7 +597,8 @@ namespace
 			if (!fade_in)
 			{
 				m_volume = volume;
-				m_buffer->SetVolume(volume);
+				assert(m_volume >= DSBVOLUME_MIN && m_volume <= DSBVOLUME_MAX);
+				m_buffer->SetVolume(m_volume);
 			}
 		}
 		else
@@ -601,6 +609,8 @@ namespace
 				m_volume = volume;
 			if (m_buffer == 0)
 				create_buffer();
+			assert(m_buffer != 0);
+			assert(m_volume >= DSBVOLUME_MIN && m_volume <= DSBVOLUME_MAX);
 			m_buffer->SetVolume(m_volume);
 
 			int flags = DSBPLAY_TERMINATEBY_PRIORITY;
@@ -643,6 +653,8 @@ namespace
 		unsigned long size_2;
 
 		m_buffer->Lock(start, size, &data_1, &size_1, &data_2, &size_2, 0);
+		assert(size_2 == 0);
+		assert(size_1 == size);
 		if (size > m_bytes_left)
 			size = m_bytes_left;
 		m_bytes_left -= size;

@@ -13,6 +13,7 @@
 #include "basic_dialog.h"
 #include "building_traits.h"
 #include "creature.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
@@ -519,10 +520,10 @@ int t_creature_array::get_morale(t_town_type alignment) const
 		if (m_stacks[i]->is_undead())
 			undead = true;
 	}
-	for (i = 0; i < k_town_type_count; i++)
+	for (t_town_type town_type = t_town_type(0); town_type < k_town_type_count; enum_incr(town_type))
 	{
-		if (present[i])
-			result += k_adjustments[get_alignment_relationship(alignment, t_town_type(i))];
+		if (present[town_type])
+			result += k_adjustments[get_alignment_relationship(alignment, town_type)];
 	}
 	if (undead && alignment != k_town_death)
 		result -= 2;
@@ -740,8 +741,7 @@ int t_creature_array::get_experience_value() const
 DATA(0x00aafc60)
 static t_external_string const k_max_level_reached_multiple("max_level_reached_multiple.misc");
 
-// Evidence: in the original the first loop keeps the hero in ESI and the weights in EDI, and the loop that collects the
-// heroes counts bytes instead of moving a pointer. The debug build passes the map, the player and the window to
+// Evidence: the debug build passes the map, the player and the window to
 // t_hero::add_experience, and calls the same functions in the same order as this source.
 VA(0x00641310, 0x511)
 void t_creature_array::add_experience(int experience, t_adventure_frame* frame, bool equally)
@@ -770,14 +770,14 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 
 	bool      any_at_limit = false;
 	t_player* owner = get_owner();
-	bool      at_limit[k_size];
 	int       gains[k_size];
 	t_hero*   heroes[k_size];
+	bool      at_limit[k_size];
 
 	for (i = 0; i < k_size; i++)
 	{
-		at_limit[i] = false;
 		gains[i] = 0;
+		at_limit[i] = false;
 		heroes[i] = (*this)[i].get_hero();
 	}
 
@@ -793,8 +793,8 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 			{
 				int gain = float(weights[i]) * experience / weight_left + 0.5;
 
-				experience -= gain;
 				gains[i] += gain;
+				experience -= gain;
 				weight_left -= weights[i];
 			}
 		}
@@ -810,9 +810,9 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 
 					if (new_experience > limit)
 					{
-						experience += new_experience - limit;
 						at_limit[i] = true;
 						any_at_limit = true;
+						experience += new_experience - limit;
 						gains[i] = limit - heroes[i]->get_experience();
 						total_weight -= weights[i];
 						again = true;

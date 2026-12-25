@@ -39,7 +39,7 @@ namespace
 	DATA(0x00ad2080)
 	t_object_registration<t_war_institute> k_registration(k_adv_object_school, k_subtype);
 	DATA(0x00ad2078)
-	t_bitmap_group_cache const             k_bitmaps("dialog.war_institute"); // never used
+	t_bitmap_group_cache const             k_bitmaps("dialog.war_institute"); // Dead in retail (never used)
 }
 
 VA(0x008c9c30, 0x18e)
@@ -67,11 +67,9 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	if (army->get_owner_number() < 0)
 		return;
 
-	t_player* owner = army->get_owner();
-
-	if (owner->is_computer())
+	if (army->get_owner()->is_computer())
 	{
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			if (!player_can_afford(army, k_price))
 				return;

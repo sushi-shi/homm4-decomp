@@ -4,7 +4,7 @@
 #ifndef SCRIPT_ADJUST_HERO_ATTRIBUTE_H
 #define SCRIPT_ADJUST_HERO_ATTRIBUTE_H
 
-#include "script_hero_adjustment.h"
+#include "script_hero_adjustment_action.h"
 #include "stat_type.h"
 
 class t_script_adjust_hero_attribute : public t_script_hero_adjustment_action<unsigned short>

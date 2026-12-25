@@ -344,6 +344,8 @@ void t_spellbook_window::cast_spell_click(t_button* button, t_spellbook_window_d
 	close(true);
 }
 
+// Retail bug: neither test for k_tab_count is ever true, because the loops leave tab below it; i was probably meant. If no
+// other tab has spells, the handler of the present one runs once more.
 VA(0x0086ac70, 0x294)
 void t_spellbook_window::cycle_spell_tabs(bool backward)
 {
@@ -359,7 +361,7 @@ void t_spellbook_window::cycle_spell_tabs(bool backward)
 				tab += k_tab_count;
 			if (m_has_tab[tab])
 			{
-				m_tab = tab;
+				m_tab = static_cast<t_tab>(tab);
 				break;
 			}
 		}
@@ -373,7 +375,7 @@ void t_spellbook_window::cycle_spell_tabs(bool backward)
 			tab = (m_tab + i) % k_tab_count;
 			if (m_has_tab[tab])
 			{
-				m_tab = tab;
+				m_tab = static_cast<t_tab>(tab);
 				break;
 			}
 		}
@@ -986,16 +988,16 @@ void t_spellbook_window::scroll_spells(int index)
 			entry.button->set_released_image(entry.artifact_icon);
 			if (artifact->is_wand())
 			{
-				t_screen_rect rect = m_bitmaps->find("cost")->get_rect(); // is replaced at once
+				t_screen_rect charge_rect = m_bitmaps->find("cost")->get_rect(); // is replaced at once
 				t_screen_rect window_rect = m_charge_windows[i]->to_parent(m_charge_windows[i]->get_screen_rect());
 				double        part = static_cast<double>(data.spell_points) / data.max_spell_points;
 
-				rect.left = window_rect.left;
-				rect.top = window_rect.top;
-				rect.right = rect.left + window_rect.width();
-				rect.bottom = rect.top + window_rect.height();
-				rect.right = window_rect.width() * part + window_rect.left;
-				m_charge_windows[i]->move(rect, true);
+				charge_rect.left = window_rect.left;
+				charge_rect.top = window_rect.top;
+				charge_rect.right = charge_rect.left + window_rect.width();
+				charge_rect.bottom = charge_rect.top + window_rect.height();
+				charge_rect.right = window_rect.width() * part + window_rect.left;
+				m_charge_windows[i]->move(charge_rect, true);
 				m_charge_windows[i]->set_visible(true);
 			}
 		}

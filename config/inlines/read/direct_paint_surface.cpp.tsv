@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_buffered_direct_paint_surface::draw_direct(const t_screen_point &, const t_dib_section<unsigned short> &, const t_screen_rect &)	fd5a74e4ac8a	names1	size and calls equal 2002, or came with Complete
+t_buffered_direct_paint_surface::t_buffered_direct_paint_surface(t_screen_point, IDirectDrawSurface7 *, IDirectDrawSurface7 *, t_screen_point, const t_screen_rect &)	b4f911769096	names1	size and calls equal 2002, or came with Complete
+t_direct_paint_surface::copy_buffer()	604564f81719	names1	size and calls equal 2002, or came with Complete
+t_direct_paint_surface::get_bitmap()	4f4d2048abea	names1	size and calls equal 2002, or came with Complete
+t_direct_paint_surface::t_direct_paint_surface(t_screen_point, IDirectDrawSurface7 *, IDirectDrawSurface7 *, t_screen_point, const t_screen_rect &)	3eaa4f4e75ad	names1	size and calls equal 2002, or came with Complete

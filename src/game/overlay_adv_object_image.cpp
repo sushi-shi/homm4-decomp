@@ -44,7 +44,7 @@ int t_overlay_adv_object_image_base_base::get_column_depth_offset(int column) co
 	return m_column_depth_offsets[column];
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_overlay_adv_object_image_base_base::set_column_depth_offset(int column, int depth_offset)
 {
 	column -= get_left_column();

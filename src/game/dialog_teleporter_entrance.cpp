@@ -72,6 +72,20 @@ void t_mini_map_marker_window::on_view_resized(t_screen_point const& size)
 {
 }
 
+// Dead in retail (never called): nobody drags the view in this window.
+void t_mini_map_marker_window::center_view(t_screen_point point)
+{
+	if (!m_is_dragging)
+		return;
+
+	t_screen_point map_view_size = get_adventure_map().get_view_size();
+	t_screen_point mini_view_size = get_view_size();
+
+	point.x = point.x * map_view_size.x / mini_view_size.x;
+	point.y = point.y * map_view_size.y / mini_view_size.y;
+	m_adventure_map_window->center_view(point);
+}
+
 VA(0x006f8690, 0x16b)
 t_dialog_teleporter_entrance::t_dialog_teleporter_entrance(t_adventure_frame* frame)
 	: t_window(k_invisible, frame), t_adventure_frame_listener(frame)
@@ -197,10 +211,10 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 
 	for (exit = exits.begin(); exit != exits.end(); exit++)
 	{
-		t_level_map_point_2d position = *exit;
+		t_level_map_point_2d exit_position = *exit;
 
-		m_levels.push_back(position.level);
-		rect = mini_map->get_tile_rect(position);
+		m_levels.push_back(exit_position.level);
+		rect = mini_map->get_tile_rect(exit_position);
 		m_marker_positions.push_back(rect.top_left());
 	}
 	show_exits(m_first_exit);

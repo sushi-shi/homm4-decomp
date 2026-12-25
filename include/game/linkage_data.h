@@ -24,7 +24,7 @@ public:
 		k_link_nature,
 		k_link_might,
 		k_link_random, // no link, or nothing at its other end
-		k_link_unknown // the towns are not placed yet
+		k_link_not_ready // the towns are not placed yet: the caller has to ask again in the next pass
 	};
 
 	t_linkage_data(bool allow_town);

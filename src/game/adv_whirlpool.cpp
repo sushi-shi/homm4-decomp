@@ -6,19 +6,14 @@
 
 #include "adventure_frame.h"
 #include "adventure_map.h"
-#include "adventure_sounds.h"
 #include "army.h"
-#include "basic_dialog.h"
 #include "creature_array.h"
 #include "creature_type.h"
 #include "hero.h"
-#include "music.h"
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
 #include "simple_dialog.h"
-#include "sound.h"
-#include "sound_configurations.h"
 #include "streambuf_operators.h"
 #include "va.h"
 
@@ -156,6 +151,7 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 		j = 0;
 		while (j < t_creature_array::k_size && loss != 0)
 		{
+			// Evidence: the game takes the slot as j - 1 with j raised already, and all distances of the 2002 build agree with it.
 			j++;
 
 			int               slot = j - 1;

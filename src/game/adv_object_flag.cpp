@@ -37,7 +37,7 @@ t_screen_point get_base_point(t_animation const& animation)
 }
 
 DATA(0x00a8f15d)
-bool g_flag_extent_is_known = false;
+static bool g_flag_extent_is_known = false;
 
 } // namespace
 
@@ -52,7 +52,7 @@ t_screen_rect const& t_adv_object_flag::get_flag_extent()
 		t_cached_ptr<t_animation> animation = get_flag_animation(color);
 
 		extent = animation->get_rect() - get_base_point(*animation);
-		for (color = k_player_blue; color < k_player_color_count; enum_incr(color))
+		for (enum_incr(color); color < k_player_color_count; enum_incr(color))
 		{
 			animation = get_flag_animation(color);
 			extent = ::get_extent(extent, animation->get_rect() - get_base_point(*animation));
@@ -77,7 +77,9 @@ t_adv_object_flag::~t_adv_object_flag()
 VA(0x0044b1c0, 0x33)
 int t_adv_object_flag::compute_frame(unsigned long time) const
 {
-	return (time + m_time_offset) / m_animation->get_frame_delay() % m_animation->get_frame_count();
+	t_animation const& animation = *m_animation;
+
+	return (time + m_time_offset) / animation.get_frame_delay() % animation.get_frame_count();
 }
 
 VA(0x0044b200, 0x157)
@@ -164,5 +166,7 @@ void t_adv_object_flag::set_color(t_player_color color)
 
 unsigned long t_adv_object_flag::pick_time_offset() const
 {
-	return rand() % (m_animation->get_frame_count() * m_animation->get_frame_delay());
+	t_animation const& animation = *m_animation;
+
+	return rand() % (animation.get_frame_count() * animation.get_frame_delay());
 }

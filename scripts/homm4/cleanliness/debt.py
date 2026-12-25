@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -31,10 +32,10 @@ KINDS = {
     "0 or 1 as bool": "a number where a bool is wanted",
     "true or false as number": "a bool where a number is wanted",
     "number for an enum": "a case or a comparison with a bare number although the other side is an enum",
-    "enum kept as int": "an int that receives a value of an enum",
+    "enum kept as int": "an int that receives a value of an enum, and no other number",
     "bare number": "3 or more, outside of constants, tables and enums",
     "needless cast": "to the type that the value has already, or a step of an enum without enum_add or enum_incr",
-    "reinterpret_cast": "",
+    "reinterpret_cast": "that no function or field of Windows or of a library asks for; from void* a static_cast does it",
     "const_cast": "",
     "C cast": "(type)x",
     "placeholder": "a declaration whose name says that its meaning is not known",
@@ -55,12 +56,15 @@ KINDS = {
     "address in a comment": "outside of an Evidence paragraph",
     "score in a comment": "a percentage, or what makes a function exact",
     "said to be unused": "a comment that calls something unused, without the heading Dead in retail",
+    "dead code": "a function without a claim and without that heading whose name stands nowhere else, or a heading in other words",
 }
 #: What `homm4 build --fast` shows at once: kind -> details, or all of them. These forms cost units of the inliner's budget.
 WATCHED = {scan.DEVICE: (), "bare block": (), "true or false as number": ("compared",)}
 ADDRESS = re.compile(r"\b0x00[0-9a-f]{6}\b|\b0x[4-9a][0-9a-f]{5}\b", re.I)
 SCORE = re.compile(r"\b\d+(\.\d+)?%|\b(stays?|makes?|keeps?|is|are|becomes?) (not )?exact\b|\bbyte[- ]exact\b", re.I)
 UNUSED = re.compile(r"\b(not|never|un)[ -]?(used|read)\b", re.I)
+#: The words of Heroes III, so that a search finds all of a kind.
+DEAD = re.compile(r"Dead in retail \((never (read|called|reached|used)|redundant|debug build only)\)")
 
 
 def comments(name: str, text: str, sites: dict[str, list]) -> None:
@@ -82,8 +86,40 @@ def comments(name: str, text: str, sites: dict[str, list]) -> None:
                     sites["score in a comment"].append(("in evidence" if evidence else "", name, number, line))
         at = max(at, start + 1)
     for number, line in enumerate(lines, 1):
-        if (comment := line.partition("//")[2]) and UNUSED.search(comment) and "Dead in retail" not in comment:
+        if (comment := line.partition("//")[2]) and UNUSED.search(comment) and not re.match(r"\s*(Retail bug|Evidence)\b", comment) \
+                and "Dead in retail" not in comment:
             sites["said to be unused"].append(("", name, number, line.strip()))
+        if "Dead in retail" in comment and not DEAD.search(comment):
+            sites["dead code"].append(("other words", name, number, line.strip()))
+
+
+def unclaimed(sites: dict[str, list]) -> None:
+    """Functions of a source that have no address and no heading, and that nobody names: the original had them, or we made them up.
+
+        // Dead in retail (never called):      <- a heading or a claim ends the search upwards
+        void t_x::f()                          <- the name stands here and in the declaration above it, nowhere else
+        {
+    """
+    code = {path: re.sub(r"//[^\n]*", "", text) for path, text in scan.texts().items()}
+    uses = Counter(word for text in code.values() for word in re.findall(r"\w+", text))
+    headers = Counter(word for path, text in code.items() if path.suffix == ".h" for word in re.findall(r"\w+", text))
+    virtual = {name for text in code.values() for name in re.findall(r"\bvirtual\b[^;{()]*?(\w+)\s*\(", text)}
+    for path in scan.units().values():
+        lines, shown = code[path].split("\n"), scan.texts()[path].split("\n")
+        for at in (number for number, line in enumerate(lines) if line.startswith("{")):
+            top = at
+            while top and lines[top - 1].strip() and not re.match(r"\s*(VA|DATA)\(|.*[;{}]$|#", lines[top - 1]):
+                top -= 1
+            head = re.match(r"(?!inline|static inline|template|namespace|struct|class|enum|union)[^(=]*?((\w+)::)?(\w+)\(",
+                            " ".join(lines[top:at]))
+            if head is None or re.match(r"\s*VA\(", lines[top - 1]) or head[3] in (head[2], "operator") or head[3] in virtual:
+                continue
+            first = top
+            while first and shown[first - 1].lstrip().startswith("//"):
+                first -= 1
+            above = headers[head[3]] + len(re.findall(rf"\b{head[3]}\b", "\n".join(lines[:top])))
+            if uses[head[3]] <= 1 + min(above, 1) and "Dead in retail" not in "\n".join(shown[first:at]):
+                sites["dead code"].append(("no heading", str(path.relative_to(ROOT)), top + 1, shown[top].strip()))
 
 
 def several(rows: list[tuple], what) -> list[list[tuple]]:
@@ -235,8 +271,13 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     written(sites)
     twice(records, sites)
     proven(sites)
+    unclaimed(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):
         comments(str(path.relative_to(ROOT)), scan.texts()[path], sites)
+    # The whole line, so that a row can ask for what the comment says.
+    lines = {ROOT / file: scan.texts()[ROOT / file].splitlines() for _, file, _, _ in sites["placeholder"]}
+    sites["placeholder"] = [(detail, file, number, lines[ROOT / file][number - 1].strip())
+                            for detail, file, number, _ in sites["placeholder"]]
     # A local that nobody reads is counted once, also when a comment says so.
     unread = {site[1:3] for site in sites[scan.DEVICE] if site[0] == "only set"}
     sites["said to be unused"] = [site for site in sites["said to be unused"] if site[1:3] not in unread]
@@ -247,17 +288,22 @@ def stays(row: dict[str, str], kind: str, detail: str, file: str, text: str) -> 
     return row["kind"] in (kind, f"{kind}:{detail}") and fnmatchcase(file, row["file"]) and fnmatchcase(text, row["text"])
 
 
-def reviewed(sites: dict[str, list]) -> dict[str, int]:
-    """Take out what config/reviews/debt.tsv keeps; how many of each kind. A row that keeps nothing is an error."""
-    kept = Counter()
+def reviewed(sites: dict[str, list]) -> tuple[dict[str, int], int]:
+    """Take out what config/reviews/debt.tsv keeps; how many of each kind, and how many rows keep nothing: the command then fails."""
+    kept, spent = Counter(), 0
     for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
         kind = row["kind"].partition(":")[0]
+        if kind not in KINDS:
+            print(f"[debt] {REVIEWS.relative_to(ROOT)}: no kind {kind!r}: {row['file']} {row['text']}", file=sys.stderr)
+            spent += 1
+            continue
         left = [site for site in sites[kind] if not stays(row, kind, site[0], site[1], site[3])]
         if len(left) == len(sites[kind]):
-            raise SystemExit(f"[debt] {REVIEWS.relative_to(ROOT)} keeps nothing: {row['kind']} {row['file']} {row['text']}")
+            print(f"[debt] {REVIEWS.relative_to(ROOT)} has a spent row: {row['kind']} {row['file']} {row['text']}", file=sys.stderr)
+            spent += 1
         kept[kind] += len(sites[kind]) - len(left)
         sites[kind] = left
-    return kept
+    return kept, spent
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -273,7 +319,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"[debt] no source of the game: {', '.join(sorted(strangers))}")
     # What stands in two files shows only when both are read, so every unit is; the named ones choose the files.
     sites, errors = measure(list(scan.units()))
-    kept = reviewed(sites)
+    kept, spent = reviewed(sites)
     if args.unit:
         files = {str(path.relative_to(ROOT)) for name in args.unit for path in (scan.units()[name], ROOT / f"include/game/{name}.h")}
         sites = {kind: [site for site in found if site[1] in files] for kind, found in sites.items()}
@@ -291,7 +337,7 @@ def main(argv: list[str] | None = None) -> int:
         for file, count in Counter(site[1] for found in sites.values() for site in found).most_common(60):
             print(f"  {count:>5}  {file}")
     if args.sites or args.files:
-        return 0
+        return spent > 0
     counts = {kind: len(found) for kind, found in sites.items()}
     before = json.loads(args.against.read_text()) if args.against else {}
     print(f"  {'Kind':<28}{'Places':>7}{'Files':>7}" + (f"{'Before':>8}" if before else "") + f"{'Kept':>6}   Details")
@@ -303,7 +349,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  {'all':<28}{sum(counts.values()):>7}" + " " * 7 + (f"{sum(before.values()):>8}" if before else ""))
     if args.save:
         args.save.write_text(json.dumps(counts, indent=1) + "\n")
-    return 0
+    return spent > 0
 
 
 if __name__ == "__main__":

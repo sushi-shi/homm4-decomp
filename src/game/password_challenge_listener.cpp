@@ -9,18 +9,6 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-inline void t_password_challenge_listener::close_dialog()
-{
-	if (m_dialog != 0 && m_dialog->is_open())
-		m_dialog->close(true);
-}
-
-inline void t_password_challenge_listener::cancel()
-{
-	m_is_canceled = true;
-	close_dialog();
-}
-
 inline bool t_password_challenge_listener::is_finished()
 {
 	if (m_is_canceled)
@@ -81,20 +69,23 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 {
 	try
 	{
-		std::string password;
+		std::string           password;
+		t_player_color        color;
+		t_entry_map::iterator entry;
 
 		switch (message->get_type())
 		{
 		case k_message_player_left:
 		{
-			unsigned long         player_id = get<unsigned long>(*message);
-			t_entry_map::iterator entry;
+			unsigned long player_id = get<unsigned long>(*message);
 
 			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
 			{
 				if (entry->second.network_id == player_id)
 				{
-					cancel();
+					m_is_canceled = true;
+					if (m_dialog != 0 && m_dialog->is_open())
+						m_dialog->close(true);
 					break;
 				}
 			}
@@ -102,19 +93,17 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 		}
 		case k_message_password_entered:
 		{
-			t_player_color        color = t_player_color(get<unsigned char>(*message));
-			t_entry_map::iterator entry;
-
-			*message >> password;
+			color = t_player_color(get<unsigned char>(*message));
+			if (!read_string16(*message, password))
+				throw t_streambuf_read_failure();
 			entry = m_entries.find(color);
-
 			if (entry == m_entries.end())
 				return true;
 			if (entry->second.password == password)
 			{
 				entry->second.has_answered = true;
-				if (is_finished())
-					close_dialog();
+				if (is_finished() && m_dialog != 0 && m_dialog->is_open())
+					m_dialog->close(true);
 			}
 			else
 			{
@@ -126,13 +115,17 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 			return true;
 		}
 		case k_message_password_canceled:
-			cancel();
+			m_is_canceled = true;
+			if (m_dialog != 0 && m_dialog->is_open())
+				m_dialog->close(true);
 			break;
 		}
 	}
 	catch (...)
 	{
-		cancel();
+		m_is_canceled = true;
+		if (m_dialog != 0 && m_dialog->is_open())
+			m_dialog->close(true);
 		ok_dialog(k_text_communications_failure, true, "", false);
 	}
 	return false;

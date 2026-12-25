@@ -155,18 +155,18 @@ void t_adv_windmill::randomize_production()
 {
 	switch (random(4))
 	{
-		case 0:
-			m_production.material = k_crystal;
-			break;
-		case 1:
-			m_production.material = k_sulfur;
-			break;
-		case 2:
-			m_production.material = k_mercury;
-			break;
-		case 3:
-			m_production.material = k_gems;
-			break;
+	case 0:
+		m_production.material = k_crystal;
+		break;
+	case 1:
+		m_production.material = k_sulfur;
+		break;
+	case 2:
+		m_production.material = k_mercury;
+		break;
+	case 3:
+		m_production.material = k_gems;
+		break;
 	}
 	m_production.amount = random(3) + 4;
 }

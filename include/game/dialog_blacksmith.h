@@ -44,7 +44,7 @@ protected:
 	bool              check_buy_button_disable(); // true if the button is disabled
 	void              close_click(t_button* button);
 	void              create_creature_windows();
-	void              create_item_display(t_artifact const& artifact, char const* kind, t_window* parent,
+	void              create_item_display(t_artifact const& artifact, char* kind, t_window* parent,
 	                                      t_blacksmith_item_struct* item, int index);
 	void              creature_double_click(t_creature_array_window* window, int slot);
 	void              enemy_attack_handler();

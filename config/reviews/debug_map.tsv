@@ -1,0 +1,245 @@
+# What Complete does otherwise than the debug build of October 2002, each with the reason: `homm4 debug-map` only counts these, and nobody
+# should "correct" them back. unit and name are patterns (fnmatch), name over the name of 2002.
+cause	unit	name	reason
+types	abstract_combat_object	?read_data@t_abstract_combat_object@*	0x40fa30 takes as many bytes of arguments as ours, by its ret.
+types	abstract_resource_cache	?find_resource@t_abstract_resource_cache_base@*	0x410340 takes as many bytes of arguments as ours, by its ret.
+types	*	*$t_static_vector@?t_actor_action_definition@@*	Complete has more actions: 9 of an actor on the map, 16 of one in combat.
+types	adv_actor_model	??_Et_adv_actor_model@@W*	The distance in a thunk, as above.
+types	*	*$4PPPPPPPM@*	The distance in a thunk: classes of Complete have grown, and its tables hold ours.
+types	adv_artifact	?*@t_adventure_object@@W*	The distance in a thunk, as above.
+types	adv_dwelling	?run_recruit_dialog@t_adv_dwelling@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	adv_object_icon_type	?get_adv_object_type_info_table@?%c:\work\game\adv_object_icon_type.cpp@*	Complete has three more kinds of icons.
+types	adv_tree_of_knowledge	?select_heroes_dialog@t_adv_tree_of_knowledge@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	adventure_ai	?request_player@*	0x479710 reads these arguments.
+types	adventure_ai	?get_town_production_options@*	0x4869c0 reads these arguments.
+types	adventure_events_playback	??0t_adventure_event_playback@*	0x49bc00 takes as many bytes of arguments as ours, by its ret.
+types	adventure_events_update	??0t_adventure_event_update@*	0x49dc00 takes as many bytes of arguments as ours, by its ret.
+types	adventure_frame	??0t_turn_duration_timer@*	Inline in Complete; the code around it agrees with ours.
+types	adventure_frame	??0t_adventure_frame@*	Complete has one t_network_manager instead of a session that is passed along.
+types	adventure_frame	?net_map_replace@t_adventure_frame@*	Complete passes network messages as streams.
+types	adventure_frame	?do_end_turn@t_adventure_frame@*	0x4b2ce0 takes as many bytes of arguments as ours, by its ret.
+types	adventure_frame	?select_town@t_adventure_frame@*	0x4b6130 takes as many bytes of arguments as ours, by its ret.
+types	adventure_frame	?net_send_full_update@t_adventure_frame@*	0x4c2c40 takes as many bytes of arguments as ours, by its ret.
+types	adventure_frame	?net_handoff_turn@t_adventure_frame@*	Inline in Complete; the code around it agrees with ours.
+types	adventure_frame	?game_over@t_adventure_frame@*	0x4c5df0 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?add_artifacts_to_carryover_data@?%c:\work\game\adventure_map.cpp@*	Inline in Complete; the code around it agrees with ours.
+types	adventure_map	?give_artifacts@?%c:\work\game\adventure_map.cpp@*	Complete keeps the colour of the player with an artifact that is carried over.
+types	adventure_map	?distribute_artifacts@?%c:\work\game\adventure_map.cpp@*	0x4cb680 reads these arguments.
+types	adventure_map	??0t_adventure_map@*	0x4ccf40 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?initialize@t_adventure_map@*	0x4ce030 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?read_tile@t_adventure_map@*	Inline in Complete; the code around it agrees with ours.
+types	adventure_map	?read_from_map@t_adventure_map@*	0x4d12d0 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?write@t_adventure_map@*	0x4d2190 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?read@t_adventure_map@*	0x4d44a0 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?record_replay_shroud@t_adventure_map@*	0x4e2590 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?record_update_event@t_adventure_map@*	0x4e3fd0 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?update_event_buffer@t_adventure_map@*	0x4e4b70 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?get_carry_in_data@t_adventure_map@*	0x4e5990 writes a counted pointer through a hidden argument.
+types	adventure_spell	??0t_dialog_healing_target@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	adventure_spell	??0t_dialog_adv_spell_target@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	adventure_spell	??0t_dialog_mana_target@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	ai_combat_data_cache	?add_creatures_for_point@?%c:\work\game\ai_combat_data_cache.cpp@*	Inline in Complete; the code around it agrees with ours.
+types	ai_combat_data_cache	?generate_base_area_effect_point_set@t_ai_combat_data_cache@*	0x50d100 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	??0t_battlefield@*	Complete passes the costs and places of an escape along (t_combat_escape_data).
+types	battlefield	?initialize@t_battlefield@*	0x561150 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?place_castle@t_battlefield@*	0x562620 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?move_to_attack@t_battlefield@*	0x56b9b0 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?get_multi_attack_targets@t_battlefield@*	0x56d0b0 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?multi_attack@t_battlefield@*	0x56d100 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?show_multi_attack_targets@t_battlefield@*	0x56e110 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?end_melee_attack@t_battlefield@*	0x56ebc0 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?begin_attack@t_battlefield@*	0x56ef40 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?begin_melee_retaliation@t_battlefield@*	0x56f290 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?get_ranged_target@t_battlefield@*	0x56ff60 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?lost_remote_player@t_battlefield@*	0x574350 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?get_area_targets@t_battlefield@*	0x5769b0 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?read@t_battlefield@*	0x5780a0 takes as many bytes of arguments as ours, by its ret.
+types	battlefield	?read_cell_map@*	Inline in Complete; the code around it agrees with ours.
+types	battlefield	??0t_combat_reader@*	Inline in Complete; the code around it agrees with ours.
+types	battlefield_cell	?read@t_battlefield_cell@*	0x583d90 takes as many bytes of arguments as ours, by its ret.
+types	buy_building_detail	??0t_buy_building_detail@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	buy_building_window	??0t_buy_building_window@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	carryover_data	?add@t_carryover_data@*	Complete keeps the colour of the player with an artifact that is carried over.
+types	carryover_data	?retrieve_artifacts@t_carryover_data@*	Complete keeps the colour of the player with an artifact that is carried over.
+types	carryover_hero	?strip_invalid_artifacts@?%c:\work\game\carryover_hero.cpp@*	0x5be8b0 reads these arguments.
+types	castle_gate	??0t_castle_gate@*	0x5bfe60 stores the last argument as the type of the town.
+types	castle_window	?create_creature_window@t_castle_window@*	The game passes the number of a building third (k_building_creature_portal).
+types	castle_window	?update_creature_stats@t_castle_window@*	0x5c5c00 takes as many bytes of arguments as ours, by its ret.
+types	combat_ai	?set_weight@t_abstract_combat_ai_action@*	0x5dfbc0 takes as many bytes of arguments as ours, by its ret.
+types	combat_ai	?get_base_area_effect_point_set@t_ai_combat_data_cache@*	Inline in Complete; the code around it agrees with ours.
+types	combat_ai	??0t_combat_ai_ranged_area_action@*	Inline in Complete; the code around it agrees with ours.
+types	combat_ai	??0t_abstract_combat_ai_action@*	Inline in Complete; the code around it agrees with ours.
+types	combat_ai	??0t_combat_ai_ranged_single_action@*	0x5e0880 takes as many bytes of arguments as ours, by its ret.
+types	combat_ai	??0t_combat_ai_defend_action@*	Inline in Complete; the code around it agrees with ours.
+types	combat_ai	??0t_combat_ai_wait_action@*	Inline in Complete; the code around it agrees with ours.
+types	combat_ai_melee_action	?attack@*	0x5e4d70 reads the angle from the stack: it comes as a copy.
+types	combat_ai_move_action	??0t_combat_ai_move_action@*	Inline in Complete; the code around it agrees with ours.
+types	combat_context_army	?read@t_combat_context_army@*	0x5e9830 takes as many bytes of arguments as ours, by its ret.
+types	combat_creature	??0t_combat_creature@*	0x5eb4a0 takes as many bytes of arguments as ours, by its ret.
+types	combat_model_window	??0t_combat_model_window@*	0x605260 takes as many bytes of arguments as ours, by its ret.
+types	combat_model_window	?set@t_combat_model_window@*	Inline in Complete; the code around it agrees with ours.
+types	combat_window	?get_preset_maps@*	0x62af00 reads these arguments.
+types	combat_window	??0t_combat_window@*	Complete passes the costs and places of an escape along (t_combat_escape_data).
+types	combat_window	?create_battlefield@t_combat_window@*	0x62bf60 takes as many bytes of arguments as ours, by its ret.
+types	combat_window	?choose_terrain@*	Complete has one random number generator for each combat and passes it.
+types	combat_window	?choose_center_point@*	Complete has one random number generator for each combat and passes it.
+types	combat_window	?randomize_elevation@*	Complete has one random number generator for each combat and passes it.
+types	combat_window	?choose_height@*	Complete has one random number generator for each combat and passes it.
+types	combat_window	?place_alternate_texture@*	Complete has one random number generator for each combat and passes it.
+types	combat_window	?create_river@*	Complete has one random number generator for each combat and passes it.
+types	combat_window	?draw_river@*	Complete has one random number generator for each combat and passes it.
+types	combat_window	?place_combatants@t_combat_window@*	0x62d930 takes as many bytes of arguments as ours, by its ret.
+types	combat_window	?place_army@*	0x62df10 reads these arguments.
+types	combat_window	?save_game@t_combat_window@*	0x632400 returns al.
+types	combat_window	?net_send_begin_ranged_attack@t_combat_window@*	0x6353f0 writes a whole t_combat_target into the message.
+types	combat_window	?net_send_move_to_attack@t_combat_window@*	0x635690 takes as many bytes of arguments as ours, by its ret.
+types	creature	?get_magic_resistance@t_creature@*	Complete gives the percentage of the magic dampener where 2002 gave the player.
+types	creature_array	?add_experience@t_creature_array@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	creature_array_window	??0t_creature_array_window@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	creature_array_window	?changed@t_creature_array_window@*	Inline in Complete; the code around it agrees with ours.
+types	dialog_altar	??0t_dialog_altar@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_altar	?init_dialog@t_dialog_altar@*	0x66cf80 takes as many bytes of arguments as ours, by its ret.
+types	dialog_beastmaster	??0t_dialog_beastmaster@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_blacksmith	??0t_dialog_blacksmith@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_blacksmith	?init_dialog@t_dialog_blacksmith@*	0x670d90 takes as many bytes of arguments as ours, by its ret.
+types	dialog_blacksmith	?create_item_display@t_dialog_blacksmith@*	0x672520 takes as many bytes of arguments as ours, by its ret.
+types	dialog_booty	??0t_dialog_booty@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_campaign_selection	??0t_campaign_selection_dialog@*	Complete tells the expansions apart.
+types	dialog_campaign_selection	?do_campaign_dialog@t_campaign_selection_dialog@*	The type information of its handler has W4t_standard_campaign_id.
+types	dialog_caravan_arrivals	??0t_dialog_caravan_arrivals@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_caravan_arrivals	?init_dialog@t_dialog_caravan_arrivals@*	0x682e10 takes as many bytes of arguments as ours, by its ret.
+types	dialog_caravan_creation	??0t_dialog_caravan_creation@*	0x687820 takes as many bytes of arguments as ours, by its ret.
+types	dialog_caravan_initial	??0t_dialog_caravan_initial@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_caravan_view	??0t_dialog_caravan_view@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_choose_lord	??0t_dialog_choose_lord@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_cinematic	?init_bink@t_cinematic_window@*	Complete has a third frame for a film, that of the first expansion, so the parameter is no bool.
+types	dialog_combat_creature	??0t_dialog_combat_creature@*	0x6a2940 takes as many bytes of arguments as ours, by its ret.
+types	dialog_combat_results	??0t_combat_results_dialog@*	Complete passes the costs and places of an escape along (t_combat_escape_data).
+types	dialog_combat_results	?create_text@t_combat_results_dialog@*	Complete passes the costs and places of an escape along (t_combat_escape_data).
+types	dialog_combat_results	?initialize@t_combat_results_dialog@*	Complete passes the costs and places of an escape along (t_combat_escape_data).
+types	dialog_creature_portal	??0t_dialog_creature_portal@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_garrison	??0t_dialog_garrison@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_garrison	?init_dialog@t_dialog_garrison@*	0x6b6c60 takes as many bytes of arguments as ours, by its ret.
+types	dialog_high_score	?show_scores@t_impl@t_high_score_dialog@*	0x6bb620 takes as many bytes of arguments as ours, by its ret.
+types	dialog_kingdom_trade	?init_dialog@t_dialog_kingdom_trade@*	0x6bc6a0 takes as many bytes of arguments as ours, by its ret.
+types	dialog_load_game	??0t_dialog_load_game@*	0x6bf890 takes as many bytes of arguments as ours, by its ret.
+types	dialog_magic_gem	??0t_dialog_magic_gem@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_magic_gem	?init_dialog@t_dialog_magic_gem@*	0x6c0250 returns nothing: eax is what the last call left.
+types	dialog_mana_vortex	??0t_dialog_mana_vortex@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_mana_vortex	?init_dialog@t_dialog_mana_vortex@*	0x6c1d90 returns nothing: eax is what the last call left.
+types	dialog_marketplace	??0t_dialog_marketplace@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_marketplace	?init_dialog@t_dialog_marketplace@*	0x6c3b40 takes as many bytes of arguments as ours, by its ret.
+types	dialog_options_base	?add_checkbox@t_dialog_options_base@*	0x6ecb80 takes as many bytes of arguments as ours, by its ret.
+types	dialog_school_of_magic	??0t_dialog_school_of_magic@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_teleporter_entrance	??0t_dialog_teleporter_entrance@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_teleporter_entrance	?init_dialog@t_dialog_teleporter_entrance@*	0x6f89e0 takes as many bytes of arguments as ours, by its ret.
+types	dialog_tree_of_knowledge	??0t_dialog_tree_of_knowledge@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_tree_of_knowledge	?init_dialog@t_dialog_tree_of_knowledge@*	0x6fac00 takes as many bytes of arguments as ours, by its ret.
+types	dialog_war_institute	??0t_dialog_war_institute@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	dialog_war_institute	?init_dialog@t_dialog_war_institute@*	0x703260 takes as many bytes of arguments as ours, by its ret.
+types	hero	?update_class@t_hero@*	0x72b670 takes as many bytes of arguments as ours, by its ret.
+types	hero	?check_level@t_hero@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	hero	?learn_skill@t_hero@*	0x730d80 takes as many bytes of arguments as ours, by its ret.
+types	hero	?get_magic_resistance@t_hero@*	Complete gives the percentage of the magic dampener where 2002 gave the player.
+types	hire_hero_dialog	??0t_hire_hero_dialog@*	0x743f40 takes as many bytes of arguments as ours, by its ret.
+types	mage_guild_window	??0t_mage_guild_window@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	magic_university	?select_heroes_dialog@t_magic_university@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	main_menu	??0t_main_menu@*	Complete has one t_network_manager instead of a session that is passed along.
+types	main_menu	?start_campaign@t_main_menu@*	Complete tells the expansions apart.
+types	main_menu	?start_new_campaign@*	Complete tells the expansions apart.
+types	main_menu	?launch_new_game@*	Complete has one t_network_manager instead of a session that is passed along.
+types	main_menu	?read_game_file@*	0x76f950 reads these arguments.
+types	main_menu	?read_new_game@*	0x76fed0 reads these arguments.
+types	main_menu	?read_saved_game@*	0x770540 reads these arguments.
+types	main_menu	?read_network_game@*	0x7708e0 reads these arguments.
+types	main_menu	?launch_saved_game@*	Complete has one t_network_manager instead of a session that is passed along.
+types	main_menu	?replay_intro_clicked@t_main_menu@*	Complete tells the expansions apart.
+types	main_menu	?net_host@t_main_menu@*	0x772a20 takes as many bytes of arguments as ours, by its ret.
+types	main_menu	?net_join@t_main_menu@*	0x772240 takes as many bytes of arguments as ours, by its ret.
+types	main_menu	?net_start_receive_game@t_main_menu@*	Complete passes network messages as streams.
+types	map_renderer	?add_map_renderer@t_internal_map_data@map_renderer_details@*	Complete keeps the colours of the tiles in a map of their own.
+types	mini_map_renderer	?add_renderer@t_internal_map_data@mini_map_renderer_details@*	Complete keeps the colours of the tiles in a map of their own.
+types	mini_map_renderer	?get_color@?%c:\work\game\mini_map_renderer.cpp@*	Complete keeps the colours of the tiles in a map of their own.
+types	mini_map_renderer	?on_terrain_changed@t_impl@t_mini_map_renderer@*	0x7a0350 takes as many bytes of arguments as ours, by its ret.
+types	new_map_dialog	?set_columns@t_new_map_item@*	0x7b1940 takes as many bytes of arguments as ours, by its ret.
+types	new_map_dialog	??0t_new_map_item@*	0x7b54c0 takes as many bytes of arguments as ours, by its ret.
+types	panic	?find_panic_destination@*	Inline in Complete; the code around it agrees with ours.
+types	player	??0t_player@*	0x7df650 takes as many bytes of arguments as ours, by its ret.
+types	player	??0t_player@*	0x7dfb10 takes as many bytes of arguments as ours, by its ret.
+types	player	?find_nearest_town@*	0x7e4410 reads these arguments.
+types	*	?add_icons@*	Complete passes a t_script_action_execution_context, which its type information names.
+types	random_monster	?add_random_helpers@*	0x7f32b0 reads these arguments.
+types	random_monster	?choose_creature@*	0x7f3380 reads these arguments.
+types	recruit_dialog	??0t_recruit_dialog@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	report_combat_results	?report_combat_results@*	Complete passes the costs and places of an escape along (t_combat_escape_data).
+types	report_combat_results	?post_process_combat_results@*	Complete passes the costs and places of an escape along (t_combat_escape_data).
+types	report_combat_results	?post_process_apply_combat_surrender@*	Complete passes the costs and places of an escape along (t_combat_escape_data).
+types	report_combat_results	?check_for_prisoners@*	0x7fde50 reads these arguments.
+types	report_combat_results	?retreat_army@*	0x7fe700 reads these arguments.
+types	report_combat_results	?transfer_army_to_nearest_town@*	0x7fe5c0 reads these arguments.
+types	report_combat_results	?surrender_army@*	Inline in Complete; the code around it agrees with ours.
+types	report_combat_results	?post_process_apply_combat_results@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	report_combat_results	?post_combat_victor@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	resource_dir	?add_alias@*	0x7ff720 reads these arguments.
+types	sanctuary	??0t_dialog_sanctuary@?%c:\work\game\sanctuary.cpp@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	saved_combat	?launch@t_saved_combat@*	0x80dfa0 returns al.
+types	saved_combat	?base_read@t_combat_context@*	0x80e850 takes as many bytes of arguments as ours, by its ret.
+types	saved_combat	?base_read@t_combat_context@*	0x80e990 takes as many bytes of arguments as ours, by its ret.
+types	saved_combat	?read@t_combat_context_adv_object@*	0x80ed20 takes as many bytes of arguments as ours, by its ret.
+types	scenario_cut_scene_id	??0t_properties@?%c:\work\game\scenario_cut_scene_id.cpp@*	0x813a30 takes as many bytes of arguments as ours, by its ret.
+types	scenario_info_window	??0t_scenario_info_window@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	school_of_magic	?select_heroes_dialog@t_school_of_magic@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	*	?make_adjustment@*	Complete passes a t_script_action_execution_context, which its type information names.
+types	*	?execute@*	Complete passes a t_script_action_execution_context, which its type information names.
+types	script_artifact_action	?get_artifacts@t_script_artifact_action@*	With a vector for the member, the clones and make_adjustment lose the code of the game: it is a t_artifact_list there.
+types	*	?do_action@*	Complete passes a t_script_action_execution_context, which its type information names.
+types	seminary_window	??0t_seminary_window@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	simple_dialog	?ok_dialog@*	0x844b80 reads these arguments.
+types	simple_dialog	?ok_dialog@*	0x844ce0 reads these arguments.
+types	simulated_combat	??0t_simulated_combat@*	Complete passes the costs and places of an escape along (t_combat_escape_data).
+types	simulated_combat	?add_creatures@*	Complete gives the percentage of the magic dampener where 2002 gave the player.
+types	skeleton_transformer_window	??0t_skeleton_transformer_window@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	spellbook_window	??0t_spellbook_window@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	split_creatures_dialog	??0t_split_creatures_dialog@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	stationary_combat_object	??0t_stationary_combat_object@*	0x876520 takes as many bytes of arguments as ours, by its ret.
+types	thieves_guild_window	??0t_thieves_guild_window@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	thieves_guild_window	?draw_bar@t_thieves_guild_window@*	Inline in Complete; the code around it agrees with ours.
+types	town	?hire_creatures@t_town@*	0x894470 takes as many bytes of arguments as ours, by its ret.
+types	town	?create_creatures@t_town@*	0x894500 takes as many bytes of arguments as ours, by its ret.
+types	town	?use_portal@t_town@*	0x8946a0 takes as many bytes of arguments as ours, by its ret.
+types	war_institute	?select_heroes_dialog@t_war_institute@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	abstract_combat_creature	??0t_abstract_combat_creature@@*	Complete gives the percentage of the magic dampener where 2002 gave the player.
+types	creature_stack	?get_magic_resistance@t_creature_stack@@*	Complete gives the percentage of the magic dampener where 2002 gave the player.
+types	simulated_combat	??0t_simulated_combat_creature@@*	Complete gives the percentage of the magic dampener where 2002 gave the player.
+types	academy	?add_experience@t_hero@@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
+types	adventure_ai	?bound_handler@@*Vt_pathfinding_subject@@*	The type information of Complete calls the class t_creature_array_wrapper.
+types	*	*t_shared_ptr@Vt_player@@*	Complete counts the players themselves: its vector of them has 4 bytes for each, a t_shared_ptr takes 12.
+types	adventure_map	?get_respawn_as_*_creature@*	67 creatures in 2002, 74 in Complete.
+types	adventure_map	?get_bitset@@*	232 artifacts in 2002, 248 in Complete.
+types	battlefield	?begin_move@t_battlefield@@*	0x56bc30 takes 24 bytes of arguments: the point comes as a copy.
+types	battlefield	?select_targets@t_battlefield@@*	Its caller in t_combat_user_action gives a creature, which 0x576ca0 hands to get_area_targets.
+types	combat_label	??_Et_combat_label@@W*	The distance in a thunk: a base of Complete has another size, and its tables hold ours.
+types	combat_model_window	??_Et_combat_actor_display@@W*	The distance in a thunk: a base of Complete has another size, and its tables hold ours.
+types	combat_reader	??_Et_stationary_combat_object@@W*	The distance in a thunk: a base of Complete has another size, and its tables hold ours.
+types	dialog_school_of_magic	?init_dialog@t_dialog_school_of_magic@@*	0x6f0040 takes 20 bytes of arguments, no window, and returns nothing.
+types	script_combat	?read@t_combat_context_script@@*	Complete reads the saved combat along, as in the other contexts.
+name	*	*$0OI@@std@@*	232 artifacts in 2002, 248 in Complete.
+name	*	*$0ED@@*	67 creatures in 2002, 74 in Complete.
+name	*	*$0FC@@std@@*	82 abilities of creatures in 2002, 86 in Complete.
+name	*	*Vt_pathfinding_subject@@*	The type information of Complete calls the class t_creature_array_wrapper.
+name	*	*t_shared_ptr@Vt_player@@*	Complete counts the players themselves: its vector of them has 4 bytes for each, a t_shared_ptr takes 12.
+name	adventure_map	??_F?$vector@Vt_artifact@@*	Complete keeps the colour of the player with an artifact that is carried over.
+name	new_map_dialog	?sort@std@@*Vt_sort_map_count@*	2002 sorts by the number of maps, Complete by the expansion and by whether several can play: another class.
+spelling	adv_blacksmith	?create_items_list@t_adv_blacksmith@@*	Virtual in Complete, by its tables.
+spelling	adventure_events_playback	?*@t_adventure_event_playback@@*	Virtual in Complete, by its tables.
+spelling	adventure_map	??[_1]*t_saved_combat@@*	Virtual in Complete, by its tables.
+spelling	quest_site	?execute@t_abstract_script_action@@*	The tables of Complete have no places for the five short ones.
+types	adventure_map	?sum_land_transitions@@*	Complete moved is_land with this helper to the abstract tile: 0x405350 stands among the functions of abstract_adventure_map.
+name	script_adjust_hero_attribute	?k_factory@?$t_script_action_base@$0BP@*	2002 raised the attack here by mistake; the class name in Complete is t_script_hero_increase_defense (0xa7adeb).
+string	adventure_frame	m_comm_session.getlocalid()	Complete has no t_network_session: t_network_manager took its place.
+string	adventure_frame	c:\work\game\network_session.h	Complete has no t_network_session: t_network_manager took its place.
+string	adventure_frame	*commmsgbuffer.h	Complete has no t_network_session: t_network_manager took its place.
+string	adventure_frame	bufferdesc.data	Complete has no t_network_session: t_network_manager took its place.
+string	network_session	*	Complete has no t_network_session, and t_counted_thread_safe_object, whose assert this is, went with it.
+string	combat_window	*	The objects of the battlefield have no numbers in Complete, so there is no get_battlefield_id with its assert.
+string	adventure_map_window	*failed*	The program has none of these texts: t_constructor_failure gives no reason in Complete.

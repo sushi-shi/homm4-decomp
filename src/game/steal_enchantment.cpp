@@ -72,22 +72,22 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 {
 	t_spell_list const&          active_spells = target->get_active_spells();
 	t_spell_list                 spells;
-	t_spell_list::const_iterator spell;
+	t_spell_list::const_iterator spell = active_spells.begin();
+	t_spell_list::const_iterator end_spell = active_spells.end(); // Dead in retail (never read).
 
-	for (spell = active_spells.begin(); spell != active_spells.end(); spell++)
+	for (; spell != active_spells.end(); spell++)
 	{
 		if (check_steal_enchantment(*caster, *spell))
 			spells.push_back(*spell);
 	}
-	if (spells.size() == 0)
+	if (spells.empty())
 		return false;
 
 	int index = m_battlefield.get_random()(spells.size(), target->get_creature_id(), caster->get_creature_id(),
 	                                         k_combat_random_steal_enchantment);
 
-	spell = spells.begin();
-	while (index-- > 0)
-		spell++;
+	for (spell = spells.begin(); index-- > 0; spell++)
+		;
 
 	t_combat_creature_list           creatures;
 	t_combat_creature_list::iterator creature = m_battlefield.creatures_begin();
@@ -102,13 +102,12 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 		if (can_affect(*spell, **creature))
 			creatures.push_back(*creature);
 	}
-	if (creatures.size() == 0)
+	if (creatures.empty())
 		return false;
 	index = m_battlefield.get_random()(creatures.size(), target->get_creature_id(), caster->get_creature_id(),
 	                                         k_combat_random_receive_enchantment);
-	creature = creatures.begin();
-	while (index-- > 0)
-		creature++;
+	for (creature = creatures.begin(); index-- > 0; creature++)
+		;
 
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 
@@ -174,7 +173,7 @@ void t_steal_all::execute(t_combat_creature&)
 	spell = new t_steal_enchantment(m_battlefield, k_spell_steal_enchantment);
 	spell->set_cast_spell(m_spell);
 	pay_cost();
-	for (;;)
+	while (true)
 	{
 		t_combat_creature_list::iterator target = m_battlefield.creatures_begin();
 		t_combat_creature_list::iterator end = m_battlefield.creatures_end();

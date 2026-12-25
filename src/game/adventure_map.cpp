@@ -67,6 +67,7 @@
 #include "network_message.h"
 #include "network_message_processor.h"
 #include "network_player_map.h"
+#include "new_map_options_dialog.h"
 #include "object_registration.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "owned_adv_object.h"
@@ -96,8 +97,6 @@
 #include "transition_calculator.h"
 #include "visibility_point.h"
 #include "va.h"
-
-extern t_external_string const k_text_computer_player;
 
 static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
 
@@ -622,7 +621,7 @@ float t_adventure_map::get_percent_explored(int team) const
 			while (point.column-- > m_tiles.get_row_start(point.row))
 			{
 				tile_count++;
-				if (m_tiles.get(point).get_visibility(team) == 0)
+				if (m_tiles.get(point).get_visibility(team) == k_tile_unexplored)
 					continue;
 				explored_count++;
 			}
@@ -1013,7 +1012,7 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 VA(0x004cf9a0, 0xe4)
 static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
 {
-	if (setup.alignment != -1)
+	if (setup.alignment != k_town_none)
 	{
 		player.set_alignment(setup.alignment);
 		return;
@@ -3323,7 +3322,7 @@ void t_adventure_map::choose_next_month_creature()
 				creatures.push_back(creature);
 		}
 	}
-	m_month_creature = m_next_month_creature;
+	m_previous_month_creature = m_next_month_creature;
 
 	std::list<t_creature_type>::iterator result = creatures.begin();
 
@@ -5574,7 +5573,7 @@ bool t_adventure_map::read_monthly_creatures(std::streambuf& stream, int version
 		choose_next_month_creature();
 	else
 	{
-		m_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
+		m_previous_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
 		m_next_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
 
 		int count = get<unsigned short>(stream);
@@ -5596,7 +5595,7 @@ bool t_adventure_map::read_monthly_creatures(std::streambuf& stream, int version
 VA(0x004e2460, 0x126)
 bool t_adventure_map::write_monthly_creatures(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, m_month_creature);
+	put<unsigned short>(stream, m_previous_month_creature);
 	put<unsigned short>(stream, m_next_month_creature);
 	put<unsigned short>(stream, m_respawn_points.size());
 	if (!m_respawn_points.empty())
@@ -5621,7 +5620,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	{
 		terrain.clear_buffer();
 
-		t_deflate_filter filter(terrain, 3);
+		t_deflate_filter filter(terrain, k_default_compression);
 
 		write_terrain_map(filter);
 		filter.pubsync();
@@ -5629,7 +5628,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	{
 		shroud.clear_buffer();
 
-		t_deflate_filter filter(shroud, 3);
+		t_deflate_filter filter(shroud, k_default_compression);
 
 		write_shroud_transition_maps(filter);
 		filter.pubsync();
@@ -5651,12 +5650,12 @@ bool t_adventure_map::use_replay_shroud()
 		return false;
 	terrain.reset_for_read();
 
-	t_inflate_filter terrain_filter(terrain, 3);
+	t_inflate_filter terrain_filter(terrain, k_default_compression);
 
 	read_terrain_map(terrain_filter, m_event_header.version);
 	shroud.reset_for_read();
 
-	t_inflate_filter shroud_filter(shroud, 3);
+	t_inflate_filter shroud_filter(shroud, k_default_compression);
 
 	read_shroud_transition_maps(shroud_filter, m_event_header.version);
 	return true;
@@ -5671,7 +5670,7 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	t_memory_buffer buffer;
 
 	{
-		t_deflate_filter filter(buffer, 3);
+		t_deflate_filter filter(buffer, k_default_compression);
 
 		write(filter, handler, 0);
 		filter.pubsync();
@@ -5681,14 +5680,14 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	buffer.reset_for_read();
 
 	t_saved_game_header header;
-	t_inflate_filter    header_filter(buffer, 3);
+	t_inflate_filter    header_filter(buffer, k_default_compression);
 
 	if (!::read(header_filter, header, handler))
 		return 0;
 	m_event_header = header;
 	buffer.reset_for_read();
 
-	t_inflate_filter               filter(buffer, 3);
+	t_inflate_filter               filter(buffer, k_default_compression);
 	t_counted_ptr<t_adventure_map> map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed,
 	                                                         header.difficulty, header.turn_duration, m_guards_can_move,
 	                                                         header.expansion);

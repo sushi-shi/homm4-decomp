@@ -213,12 +213,6 @@ static inline bool is_same_session(GUID const& left, GUID const& right)
 	       && left.Data4[6] == right.Data4[6] && left.Data4[7] == right.Data4[7];
 }
 
-inline void t_network_join::move_selection()
-{
-	if (m_selected_row > 0 && m_selected_row <= k_visible_row_count)
-		m_selection->move(m_row_positions[m_selected_row]);
-}
-
 // Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
 //
 // Evidence: only the inliner speaks for t_screen_point() instead of t_screen_point(0, 0).
@@ -261,8 +255,7 @@ VA(0x006d0030, 0x65)
 void t_network_join::difficulty_clicked(t_button* button)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_difficulty());
-	show_servers(1);
-	move_selection();
+	scrollbar_move(m_scrollbar, 1);
 	m_scrollbar->set_position(1);
 }
 
@@ -270,8 +263,7 @@ VA(0x006d00a0, 0x65)
 void t_network_join::map_name_clicked(int id)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_map_name());
-	show_servers(1);
-	move_selection();
+	scrollbar_move(m_scrollbar, 1);
 	m_scrollbar->set_position(1);
 }
 
@@ -279,8 +271,7 @@ VA(0x006d0110, 0x65)
 void t_network_join::players_clicked(t_button* button)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_players());
-	show_servers(1);
-	move_selection();
+	scrollbar_move(m_scrollbar, 1);
 	m_scrollbar->set_position(1);
 }
 
@@ -288,8 +279,7 @@ VA(0x006d0180, 0x65)
 void t_network_join::ping_clicked(int id)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_ping());
-	show_servers(1);
-	move_selection();
+	scrollbar_move(m_scrollbar, 1);
 	m_scrollbar->set_position(1);
 }
 
@@ -297,8 +287,7 @@ VA(0x006d01f0, 0x65)
 void t_network_join::server_name_clicked(int id)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_server_name());
-	show_servers(1);
-	move_selection();
+	scrollbar_move(m_scrollbar, 1);
 	m_scrollbar->set_position(1);
 }
 
@@ -467,7 +456,8 @@ VA(0x006d1160, 0x3a)
 void t_network_join::scrollbar_move(t_scrollbar* scrollbar, int position)
 {
 	show_servers(position);
-	move_selection();
+	if (m_selected_row > 0 && m_selected_row <= k_visible_row_count)
+		m_selection->move(m_row_positions[m_selected_row]);
 }
 
 VA(0x006d11a0, 0x12e)
@@ -687,7 +677,7 @@ void t_network_join::create_text()
 {
 	t_help_block const&     help = get_help_block("multiplayer_join");
 	t_screen_point          offset = -m_background->get_screen_rect().top_left();
-	t_counted_ptr<t_window> unused; // not used
+	t_counted_ptr<t_window> unused; // Dead in retail (never used): the game sets it to zero
 	t_screen_rect           rect;
 
 	m_text_color = t_pixel_24(0, 0, 0);
@@ -833,7 +823,6 @@ std::string const& t_network_join::get_password() const
 }
 
 // Adds the games that are not in the list yet.
-// Not exact: the original keeps the address of the listed session id on the stack.
 VA(0x006d5d80, 0x37e)
 void t_network_join::update_servers()
 {
@@ -858,7 +847,9 @@ void t_network_join::update_servers()
 
 		for (int i = 0; i < count; i++)
 		{
-			if (is_same_session(m_servers[i].session_id, host->id))
+			t_server_info const& listed = m_servers[i];
+
+			if (is_same_session(listed.session_id, host->id))
 			{
 				is_known = true;
 				break;

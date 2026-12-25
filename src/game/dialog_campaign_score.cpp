@@ -24,7 +24,6 @@
 #include "va.h"
 
 static int const k_score_multiplier = 5;
-static int const k_maximum_score = 5000;
 
 DATA(0x00ab8340)
 static t_bitmap_group_cache const k_bitmaps("dialog.campaign_score");
@@ -75,7 +74,7 @@ void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
 	t_campaign_file_ref const&                           file = map->get_file_ref();
 	t_counted_ptr<t_multi_scenario_campaign_file_header> header = create_multi_scenario_campaign_file_header(file, 0);
 
-	if (header == 0)
+	if (header.get() == 0)
 	{
 		file_open_failure(file);
 		return;
@@ -88,11 +87,13 @@ void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
 	m_score = 0;
 	for (int i = 0; i < header->get_map_count(); i++)
 	{
-		t_line_data      line;
-		t_scenario_score score;
+		t_line_data         line;
+		t_map_header const& map_header = header->get_map_header(i);
 
-		line.name = header->get_map_header(i).name;
-		score = data.get_scenario_score(i);
+		line.name = map_header.name;
+
+		t_scenario_score score = data.get_scenario_score(i);
+
 		line.score = format_string("%0d", score.score);
 		m_days += score.days;
 		m_score += score.score;
@@ -100,7 +101,7 @@ void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
 	}
 	m_average = m_score / i;
 	m_score = m_average * k_score_multiplier;
-	m_creature = get_rank_creature(m_score, k_maximum_score);
+	m_creature = get_rank_creature(m_score, k_max_campaign_score);
 }
 
 VA(0x0067e6d0, 0x1df)
@@ -159,7 +160,7 @@ void t_dialog_campaign_score::create_buttons()
 	{
 		t_bitmap_layer const& layer = (*m_bitmaps)[i];
 
-		if (_strnicmp(layer.get_name().c_str(), "line_", 5) != 0)
+		if (strnicmp(layer.get_name().c_str(), "line_", 5) != 0)
 			continue;
 
 		t_line_display display;

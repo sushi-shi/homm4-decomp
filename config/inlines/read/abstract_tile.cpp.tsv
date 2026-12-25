@@ -1,0 +1,16 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::get_default_visibility_data()	5168f41fe818	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+-::get_visibility_state(unsigned long, int)	80b32f34be9e	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+-::read_terrain_type(std::streambuf &, int)	e417975bf1a4	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+-::read_visibility_data(std::streambuf &, int)	ecf7a2192bb4	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+-::validate_range(t_type, t_minimum, t_maximum)	b61c278d9a59	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+compute_edge_light(int, int)	c55c64657169	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+t_abstract_tile::compute_default_visibility_data()	1f34846c7afe	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+t_abstract_tile::get_anti_stealth(int) const	d15784cbd09f	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+t_abstract_tile::get_visibility(int) const	2a34ad82246d	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+t_abstract_tile::read(std::streambuf &, int)	a2094a2b01ad	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+t_abstract_tile::set_anti_stealth(int, t_skill_mastery)	ac2d4601c861	h4-townwin	2002 has asserts with two calls more; the state is an int in Complete
+t_abstract_tile::set_visibility(int, t_tile_visibility, t_skill_mastery)	08a789022d5e	h4-townwin	2002 has asserts with four calls more; not found
+t_abstract_tile::write(std::streambuf &) const	a3f56c1ea5b1	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+t_abstract_tile_vertex::compute_default_light()	54b4c640a95e	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there

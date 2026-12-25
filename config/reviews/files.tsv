@@ -832,7 +832,7 @@ src/game/hue_pixel.cpp	6	3
 include/game/idle_processor.h	5	0	
 src/game/idle_processor.cpp	13	0	
 include/game/image_sequence.h	37	0	
-src/game/image_sequence.cpp	22	0	write: 4 bytes more in 2002; nothing calls it
+src/game/image_sequence.cpp	22	0	-
 include/game/implicit_cast.h	1	0	
 include/game/installed_expansion.h	0	0	
 include/game/int_array.h	10	0	
@@ -1069,7 +1069,7 @@ src/game/obelisk_data.cpp	6	1	-
 src/game/obelisk_marker.cpp	6	0	-
 src/game/obelisk_reward.cpp	19	0	-
 src/game/obelisk_reward_type.cpp	1	1	-
-src/game/object_registration.cpp	19	0	2002 has t_subtype_table::add two bytes shorter
+src/game/object_registration.cpp	19	0	-
 src/game/obstacle_type.cpp	2	0	-
 src/game/open_gate_animation.cpp	2	0	-
 src/game/options.cpp	37	0	-

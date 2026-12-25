@@ -502,6 +502,11 @@ groups with every copy in LINK's order:
 - It sorts this list by size (as the section has it, so usually rounded up to 16) and number of relocations, and by nothing else,
   neither contents nor name. The `qsort` of MSVCRT does it, which does not keep the order of equal entries.
 - The first copy in the sorted list stays.
+- **LINK merges a function only with one of its kind**: ordinary, inline or static. In our link all pairs of equal functions without
+  relocations came together if both are ordinary (9,523) or both inline (115,565), and none of the 57 pairs with one static function
+  did. The two static `get_icons` of `luck_icon_window` and `morale_icon_window` are one in Complete and in ours. So a function whose
+  address in the executable is that of an ordinary one was ordinary, too. At the 547 addresses of Complete where several functions of
+  ours belong, they are of one kind.
 - **Functions that LINK drops are in the list, too.** Without the 1,182 that it drops from our image the same calculation gives 377
   of 881 groups, and pure chance 320. So a function that nobody calls does leave a trace in the executable: its size and its
   number of relocations have part in every choice, though not in a way that names it.
@@ -516,7 +521,18 @@ What one change does to the 889 groups of our image, 200 samples of each kind:
 | one relocation more | 0 | 64% |
 | two neighbours in one object swapped | 0 | 72% |
 
-So the choice is right in all groups or, but for chance, in none. In 724 groups the original's copy can be told from the others, and
+So one wrong entry is enough to change most groups, but the entries do not count alike. The same calculation with our eleventh image as
+the truth, where 888 groups are right and a list that does not fit gives 350 to 370:
+
+| what is known of the functions that LINK dropped | 1 of them | 20 of them | 300 of them |
+|---|---:|---:|---:|
+| the unit and the size, but not the place in it | 878 | 634 | 503 |
+| the place, but not the size | 567 | 469 | 455 |
+| the unit, but neither the place in it nor the size | 537 | 477 | 458 |
+| only that they are there | 385 | 361 | 363 |
+
+So the number of functions in each unit must be right before anything shows. A wrong size moves some groups and leaves a trace of the right
+ones, a function too many or too few moves all that stands behind it. In 724 groups the original's copy can be told from the others, and
 chance alone gives 254 of them. Our fifth image has 225, and the calculation 292 with the original's size and relocations for each
 function that is not exact. With all else that the executable shows (the inline functions in the objects where they stand there, the
 order inside the units, the functions that we lack) it gives 262. What is still wrong does not show in the code: functions that LINK
@@ -530,9 +546,9 @@ So no single wrong choice is worth a look, and none of them points at its cause.
 (and the same two numbers of its exception part, if it has one), its object, and its place among the functions there. Its body is
 not needed. The best source is the debug map: LINK dropped nothing from that build, so it lists the dead functions, too, between
 the neighbours that tell their place, with a size and the calls, a lower bound of the relocations. The functions that Complete
-added and nobody calls are in no list. The calculation tells within milliseconds whether a set of guesses fits, but only the whole
-set shows: with one function missing the choice looks as wrong as with a hundred. Until it is decided whether such functions may
-be filled in at all, no function is written for this.
+added and nobody calls are in no list. The calculation tells within milliseconds whether a set of guesses fits. It shows when
+the number in each unit is right, although sizes are still wrong; with a few functions missing it looks as wrong as with a hundred.
+Until it is decided whether such functions may be filled in at all, no function is written for this.
 
 ## The precompiled header
 

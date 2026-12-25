@@ -266,6 +266,10 @@ void t_battlefield_window::remove_underlays()
 	::remove_underlays(*m_battlefield, *m_background);
 }
 
+// Retail bug: only the first part of an object is drawn into the picture of the ground, and
+// remove_object takes all parts away. t_compound_object_model divides an object whose footprint is
+// no square into parts of one cell or a few. So of most cracks and of many bushes on the ground
+// only the corner at the back shows, and the rest of a crack is an obstacle that nobody sees.
 VA(0x00587e60, 0xcf)
 static void remove_underlays(t_battlefield& battlefield, t_abstract_bitmap<unsigned short>& bitmap)
 {

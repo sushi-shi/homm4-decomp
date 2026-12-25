@@ -21,6 +21,78 @@ include/game/combat_area_shader.h	0	0	comments
 src/game/combat_area_shader.cpp	27	0	comments; set_area begins with the body of clear()
 include/game/combat_area_shader_map.h	5	0	-
 src/game/combat_area_shader_map.cpp	2	0	-
+include/game/battlefield_passablity_map.h	0	0	-
+src/game/battlefield_passablity_map.cpp	5	0	-
+include/game/battlefield_preset_map.h	0	0	-
+src/game/battlefield_preset_map.cpp	5	0	-
+include/game/battlefield_preset_map_cache.h	1	0	-
+src/game/battlefield_preset_map_cache.cpp	4	0	-
+include/game/battlefield_preset_map_in_game.h	0	0	-
+src/game/battlefield_preset_map_in_game.cpp	5	0	-
+include/game/battlefield_terrain_map.h	1	0	-
+src/game/battlefield_terrain_map.cpp	37	0	comments
+include/game/battlefield_window.h	3	0	comments
+src/game/battlefield_window.cpp	28	0	comments
+include/game/beastmaster_hut.h	0	0	-
+src/game/beastmaster_hut.cpp	14	0	comments
+include/game/bink_window.h	2	0	-
+src/game/bink_window.cpp	10	0	-
+include/game/bink_wrapper.h	4	0	-
+src/game/bink_wrapper.cpp	18	0	comments; the body of t_bink_wrapper::write is a placeholder (docs/cleanup/levers.md)
+include/game/bitmap_cursor.h	0	0	-
+src/game/bitmap_cursor.cpp	2	0	-
+include/game/bitmap_group.h	5	0	-
+src/game/bitmap_group.cpp	16	0	comments
+include/game/bitmap_group_cache.h	2	0	-
+src/game/bitmap_group_cache.cpp	5	0	-
+include/game/bitmap_group_window.h	1	0	-
+src/game/bitmap_group_window.cpp	9	0	comments
+include/game/bitmap_layer.h	18	0	comments
+src/game/bitmap_layer.cpp	55	0	comments; draw with blocks: two locals of the debug build are not known
+include/game/bitmap_layer_cache.h	3	0	comments
+src/game/bitmap_layer_cache.cpp	4	0	-
+include/game/bitmap_layer_cache_window.h	0	0	-
+src/game/bitmap_layer_cache_window.cpp	3	0	comments
+include/game/bitmap_layer_window.h	1	0	-
+src/game/bitmap_layer_window.cpp	6	0	-
+include/game/bitmap_pool.h	1	0	comments
+src/game/bitmap_pool.cpp	9	0	-
+include/game/bitmap_raw.h	0	0	-
+src/game/bitmap_raw.cpp	9	0	-
+include/game/bitmap_raw_cache.h	1	0	-
+src/game/bitmap_raw_cache.cpp	4	0	-
+include/game/bitmap_raw_window.h	0	0	comments
+src/game/bitmap_raw_window.cpp	6	0	comments
+include/game/blacksmith_window.h	0	0	-
+src/game/blacksmith_window.cpp	20	0	comments; one needless extern gone
+include/game/blend_window.h	0	0	-
+src/game/blend_window.cpp	2	0	-
+include/game/blended_bitmap_window.h	1	0	-
+src/game/blended_bitmap_window.cpp	4	0	-
+include/game/bool_array.h	3	0	comments
+src/game/bool_array.cpp	2	0	comments
+include/game/buffer_window.h	0	0	-
+src/game/buffer_window.cpp	10	0	-
+include/game/building_traits.h	0	0	-
+src/game/building_traits.cpp	9	0	comments
+include/game/button.h	15	0	comments
+src/game/button.cpp	22	0	comments
+include/game/button_bitmaps.h	10	0	-
+src/game/button_bitmaps.cpp	1	0	-
+include/game/button_cache.h	1	0	-
+include/game/button_group.h	1	0	-
+src/game/button_group.cpp	7	0	comments
+include/game/buy_building_detail.h	0	0	-
+src/game/buy_building_detail.cpp	5	0	-
+include/game/buy_building_window.h	0	0	-
+src/game/buy_building_window.cpp	8	0	comments, and the indentation of two switches
+include/game/cache_base.h	2	0	-
+src/game/cache_base.cpp	9	0	-
+include/game/cached_grail_data_source.h	1	0	-
+src/game/cached_grail_data_source.cpp	1	0	-
+include/game/cached_ptr.h	25	0	-
+include/game/campaign_file.h	1	0	-
+src/game/campaign_file.cpp	8	0	comments
 
 # 4: combat_context_coliseum to default_artifacts
 

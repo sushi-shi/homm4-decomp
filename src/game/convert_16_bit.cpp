@@ -117,9 +117,7 @@ void set_pixel_masks(unsigned short red_mask, unsigned short green_mask, unsigne
 	g_red_blue_16_bit_mask_shifted = g_red_16_bit_mask_shifted | g_blue_16_bit_mask_shifted;
 	g_inverse_green_16_bit_mask = ~g_green_16_bit_mask;
 
-	int num_red = count_mask_bits16(red_mask);
-	int num_green = count_mask_bits16(green_mask);
-	int shift = num_red * 2 + num_green;
+	int shift = count_mask_bits16(red_mask) * 2 + count_mask_bits16(green_mask);
 	int num_blue = count_mask_bits16(green_mask); // Dead in retail (never used); it counts the green mask again
 
 	g_green_red_blue_16_bit_mask = (g_green_16_bit_mask << shift) | g_red_blue_16_bit_mask;

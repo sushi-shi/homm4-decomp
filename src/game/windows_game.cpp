@@ -340,13 +340,13 @@ void paint_windows()
 VA(0x008d0e70, 0xa3)
 t_direction get_key_direction()
 {
-	if (g_game_keys[k_game_key_up] && g_game_keys[k_game_key_right] || g_game_keys[k_game_key_up_right])
+	if ((g_game_keys[k_game_key_up] && g_game_keys[k_game_key_right]) || g_game_keys[k_game_key_up_right])
 		return k_direction_northeast;
-	if (g_game_keys[k_game_key_up] && g_game_keys[k_game_key_left] || g_game_keys[k_game_key_up_left])
+	if ((g_game_keys[k_game_key_up] && g_game_keys[k_game_key_left]) || g_game_keys[k_game_key_up_left])
 		return k_direction_northwest;
-	if (g_game_keys[k_game_key_down] && g_game_keys[k_game_key_right] || g_game_keys[k_game_key_down_right])
+	if ((g_game_keys[k_game_key_down] && g_game_keys[k_game_key_right]) || g_game_keys[k_game_key_down_right])
 		return k_direction_southeast;
-	if (g_game_keys[k_game_key_down] && g_game_keys[k_game_key_left] || g_game_keys[k_game_key_down_left])
+	if ((g_game_keys[k_game_key_down] && g_game_keys[k_game_key_left]) || g_game_keys[k_game_key_down_left])
 		return k_direction_southwest;
 	if (g_game_keys[k_game_key_up])
 		return k_direction_north;
@@ -1008,7 +1008,7 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 		{
 			PAINTSTRUCT paint;
 
-			HDC context = BeginPaint(window, &paint);
+			HDC context = BeginPaint(window, &paint); // Dead in retail (never read): paint.hdc is the same
 
 			t_screen_rect rect = from_windows_rect(paint.rcPaint);
 
@@ -1177,8 +1177,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR comman
 VA(0x008d2b60, 0xb2)
 static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* context)
 {
-	if (mode->dwWidth == 800 && mode->dwHeight == 600 || mode->dwWidth == 1024 && mode->dwHeight == 768
-	    || mode->dwWidth == 1280 && mode->dwHeight == 1024)
+	if ((mode->dwWidth == 800 && mode->dwHeight == 600) || (mode->dwWidth == 1024 && mode->dwHeight == 768)
+	    || (mode->dwWidth == 1280 && mode->dwHeight == 1024))
 	{
 		DDPIXELFORMAT format = mode->ddpfPixelFormat;
 

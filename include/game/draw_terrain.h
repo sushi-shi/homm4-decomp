@@ -407,21 +407,28 @@ namespace draw_terrain_details
 	class t_draw_tile_func
 	{
 	public:
-		t_draw_tile_func(t_abstract_bitmap<unsigned short>& dest, bool grid)
-			: m_dest(dest), m_grid(grid)
-		{
-		}
+		t_draw_tile_func(t_abstract_bitmap<unsigned short>& dest, bool grid);
 
 		void operator()(t_map map, t_level_map_point_2d const& point, t_screen_point const& pos,
-		                t_screen_rect const& clip_rect) const
-		{
-			draw_tile<t_map>(map, point, m_dest, pos, clip_rect, m_grid);
-		}
+		                t_screen_rect const& clip_rect) const;
 
 	private:
 		t_abstract_bitmap<unsigned short>& m_dest;
 		bool                               m_grid;
 	};
+
+	template <class t_map>
+	inline t_draw_tile_func<t_map>::t_draw_tile_func(t_abstract_bitmap<unsigned short>& dest, bool grid)
+		: m_dest(dest), m_grid(grid)
+	{
+	}
+
+	template <class t_map>
+	inline void t_draw_tile_func<t_map>::operator()(t_map map, t_level_map_point_2d const& point, t_screen_point const& pos,
+	                                                t_screen_rect const& clip_rect) const
+	{
+		draw_tile<t_map>(map, point, m_dest, pos, clip_rect, m_grid);
+	}
 }
 
 // Calls the function for each tile that shows in a part of the view, row by row of the screen. The

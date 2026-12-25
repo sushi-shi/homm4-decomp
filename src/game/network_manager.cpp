@@ -16,9 +16,6 @@
 #include "owned_array.h"
 #include "streambuf_operators.h"
 #include "va.h"
-
-// The library is compiled with /Gr.
-#define ZEXPORT __fastcall
 #include "zlib.h"
 
 // Evidence: folded with the ordinary functions at 0x0040f600, so this one is no inline function.

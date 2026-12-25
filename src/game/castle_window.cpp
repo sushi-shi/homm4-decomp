@@ -517,9 +517,9 @@ void t_castle_window::recruit_portal(t_button* button)
 VA(0x005c6d00, 0x9f1)
 void t_castle_window::purchase_all_click(t_button* button)
 {
-	t_material_array const&      funds = m_player->get_funds();
-	int                          gold = m_player->get_funds()[k_gold];
-	int                          total_cost = 0;
+	t_material_array const&      funds = m_player->get_funds(); // Dead in retail (never read)
+	int                          gold = m_player->get_funds()[k_gold]; // Dead in retail (never read)
+	int                          total_cost = 0; // Dead in retail (never read)
 	int                          count = 0;
 	bool                         has_bought = false;
 	bool                         has_creatures = false;

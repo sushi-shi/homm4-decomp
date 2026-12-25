@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_drag_creature::accepted(t_window *)	dd9cd9f743fd	offset from top_left(), window assigned twice; as long as 2002
+t_drag_creature::accepted(t_window *)	c6428d92976c	offset from top_left(), window assigned twice; as long as 2002
 t_drag_creature::get_drag_source() const	f3ee6786cc0e	offset from top_left(), window assigned twice; as long as 2002
 t_drag_creature::swap(t_counted_ptr<t_creature_stack> &, int)	8d36510f99c3	offset from top_left(), window assigned twice; as long as 2002
 t_drag_creature::t_drag_creature(t_creature_stack *, t_creature_array_window *, int, int, bool)	170e660b2cdb	offset from top_left(), window assigned twice; as long as 2002
-t_drag_creature::~t_drag_creature()	60fae9e8692f	offset from top_left(), window assigned twice; as long as 2002
+t_drag_creature::~t_drag_creature()	5fe89047eb06	offset from top_left(), window assigned twice; as long as 2002

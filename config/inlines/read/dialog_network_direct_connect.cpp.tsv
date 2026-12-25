@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_network_direct_connect::cancel_clicked(t_button *)	48e0dd101c95	Complete's own, not in 2002; read, nothing written out
-t_network_direct_connect::create_text()	1ca003fcf107	Complete's own, not in 2002; read, nothing written out
+t_network_direct_connect::cancel_clicked(t_button *)	b59a9b1054ba	Complete's own, not in 2002; read, nothing written out
+t_network_direct_connect::create_text()	00f76046cad9	Complete's own, not in 2002; read, nothing written out
 t_network_direct_connect::find_location(const std::string &) const	c4e6ccd8d814	Complete's own, not in 2002; read, nothing written out
 t_network_direct_connect::get_ip_address() const	b8ae45784410	Complete's own, not in 2002; read, nothing written out
-t_network_direct_connect::ok_clicked(t_button *)	2336ec373bda	Complete's own, not in 2002; read, nothing written out
-t_network_direct_connect::t_network_direct_connect(t_window *)	e684ad9ca755	Complete's own, not in 2002; read, nothing written out
+t_network_direct_connect::ok_clicked(t_button *)	1fde174eb3d7	Complete's own, not in 2002; read, nothing written out
+t_network_direct_connect::t_network_direct_connect(t_window *)	3c9784c785d0	Complete's own, not in 2002; read, nothing written out

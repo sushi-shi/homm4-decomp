@@ -346,6 +346,7 @@ rva	name	reason
 0xf610	?player_name_change@t_impl@t_high_score_dialog@@QAEXPAVt_text_edit_window@@@Z	equal bodies; the copy that was kept has another name
 0xf610	?read_postplacement@t_creature_stack@@UAEXAAVt_adventure_map@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfa20	?get_version@t_battlefield_cell@@SAGXZ	returns 1; the copy that was kept stands in abstract_combat_object
+0xfbd0	??B?$t_counted_const_ptr@Vt_combat_creature@@@@QBEPBVt_combat_creature@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_counted_ptr@Vt_adv_dwelling@@@@QBEPAVt_adv_dwelling@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_counted_ptr@Vt_adventure_frame@@@@QBEPAVt_adventure_frame@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_counted_ptr@Vt_bitmap_layer_window@@@@QBEPAVt_bitmap_layer_window@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object

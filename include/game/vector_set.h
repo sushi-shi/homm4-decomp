@@ -111,9 +111,11 @@ t_vector_set<t_key, t_less, t_allocator>::find(t_key const& key) const
 	return i;
 }
 
-// Evidence: get_differing_points, which only the campaign editor has kept, wants this to
-// cost 2 to 7 more than without the braces of the else; no function of the game decides it.
-// Chosen for that, not proven.
+// Evidence: get_differing_points, which only the campaign editor has kept, wants this to cost 2
+// to 7 more than without the braces of the else; no function of the game decides it, in
+// Complete, the Chinese edition, 2.2, 1.1 or 1.0. Chosen for that, not proven: `!= false`
+// behind key_comp() would do as well. One bool set in front of the test, or two returns, fit
+// none of them.
 template <class t_key, class t_less, class t_allocator>
 inline std::pair<t_vector_set<t_key, t_less, t_allocator>::iterator, bool>
 t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)

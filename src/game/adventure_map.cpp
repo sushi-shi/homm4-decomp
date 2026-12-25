@@ -565,7 +565,7 @@ t_adventure_map::t_adventure_map()
 // guards_can_move is not used: read_from_map and read set the member.
 VA(0x004ccf40, 0x6c7)
 t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
-                                 bool guards_can_move, int expansion)
+                                 bool guards_can_move, long expansion)
 {
 	initialize();
 	initialize(size, level_count, terrain_random_seed, difficulty, turn_duration, expansion);
@@ -641,7 +641,7 @@ float t_adventure_map::get_percent_explored(int team) const
 
 VA(0x004ce030, 0x435)
 void t_adventure_map::initialize(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
-                                 int expansion)
+                                 long expansion)
 {
 	t_params params;
 
@@ -2233,9 +2233,11 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 	return true;
 }
 
-// Evidence: the game has only the copies in place_object and remove_object. That an "else" stands
-// behind the first return is chosen, not proven: only the copy in place_object speaks for it, and
-// the size of the debug build fits both.
+// Evidence: the game has only the copies in place_object and remove_object. That an "else"
+// stands behind the first return is chosen, not proven. Without it Complete, 2.2, 1.1 and 1.0
+// would have another place_object, but braces round the return fit them as well; the Chinese
+// edition and the debug build fit all three. A single positive test fits neither the four nor
+// the debug build.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
 	if (global_id == 0)
@@ -4817,9 +4819,10 @@ void t_adventure_map::add_deletion_marker(std::string const& name, t_adv_map_poi
 		i->second.push_back(point);
 }
 
-// Evidence: that the list of points is const is chosen, not proven. The function of the Chinese
-// edition calls list::end once, and for its compiler only the const one is dear enough. The debug
-// build looks the same either way.
+// Evidence: the function of the Chinese edition calls list::end once, and for its compiler only
+// that of a const list is dear enough. So the list of points is const. Complete and the debug
+// build look the same either way, but the debug build rules out a const_iterator over a list
+// that is not const.
 VA(0x004df4b0, 0x241)
 void t_adventure_map::remove_by_deletion_marker(std::string const& name)
 {
@@ -5191,9 +5194,9 @@ bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
 	return true;
 }
 
-// Evidence: the type of `tile` is chosen, not proven. All six functions called on it are the base
-// class's, and with t_abstract_adventure_tile the compiler of the Chinese edition does not give its
-// code. The debug build looks the same either way.
+// Evidence: all six functions called on `tile` are the base class's, and so is its type. With
+// t_abstract_adventure_tile the compiler of the Chinese edition does not give its code, and
+// t_adventure_tile is ruled out by all releases and the debug build.
 VA(0x004e0a60, 0x44e)
 void t_adventure_map::remove_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
                                         t_vector_set<t_visibility_point>& changes)
@@ -5871,9 +5874,10 @@ bool t_adventure_map::record_look_trigger_event(t_actor* actor, t_direction dire
 	return true;
 }
 
-// Evidence: the game has only the copies in its callers. That an "else" stands behind the return is
-// chosen, not proven: only the copy in place_object speaks for it, and the size of the debug build
-// fits both.
+// Evidence: the game has only the copies in its callers. That an "else" stands behind the
+// return is chosen, not proven, as in assign_global_id: without it Complete, 2.2, 1.1 and 1.0
+// would have another place_object, but braces round the return fit them as well, and the others
+// fit all three.
 bool t_adventure_map::record_placement_event(t_adventure_object* object, t_level_map_point_2d position)
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)

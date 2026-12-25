@@ -525,10 +525,11 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	}
 }
 
-// Evidence: the debug build constructs an object without arguments before anything else. Chosen,
-// not proven: that `point` is a t_screen_point, and that the generator has a variable. A map
-// point and a variable for the player in the first loop fit as well. `int i;` at the top is needed
-// too: declared in the first `for`, it gives another code.
+// Evidence: the debug build constructs an object without arguments before anything else.
+// `int i;` at the top is needed too: declared in the first `for`, it gives another code.
+// Chosen, not proven: that `point` is a t_screen_point, and that the generator has a variable.
+// A map point, and a variable for the player in the first loop instead, fit Complete and the
+// Chinese edition as well. A rectangle, both variables or neither fit neither.
 VA(0x00561150, 0x64e)
 void t_battlefield::initialize(int seed)
 {
@@ -5776,10 +5777,12 @@ bool t_battlefield::gate_is_open() const
 	return m_gate->is_open();
 }
 
-// Chosen for the match, not proven: the closing `return;`. In all releases and in the debug build
-// open_gate and check_gate_close call this function, so it costs 175 or more, and without the
-// `return;` it costs 174 and is copied into both. A closing `return;` is proven in net_join of the
-// main menu.
+// Chosen for the match, not proven: the closing `return;`. In all releases and in the debug
+// build open_gate and check_gate_close call this function, so it costs 175 or more, and without
+// the `return;` it costs 174 and is copied into both. A closing `return;` is proven in net_join
+// of the main menu. Braces round the statement of the inner loop and a t_map_point_3d for the
+// cell fit Complete, the Chinese edition, 2.2, 1.1, 1.0 and the debug build as well. An
+// initialized rect fits none of them, and a local for the cell of the map not the debug build.
 VA(0x00577b00, 0x9b)
 void t_battlefield::mark_gate(bool is_open)
 {

@@ -115,9 +115,9 @@ namespace t_artifact_prop
 		{
 			init(spell, melee, ranged, amount);
 		}
-		t_effect(t_spell spell, int charges, int recharge_days)
+		t_effect(t_spell spell, int charges, int points_per_round)
 		{
-			init(spell, charges, recharge_days);
+			init(spell, charges, points_per_round);
 		}
 		t_effect(t_spell spell, t_artifact_target target, int amount)
 		{
@@ -417,7 +417,7 @@ namespace t_artifact_prop
 	class t_spell_charges_base : public t_single_spell
 	{
 	public:
-		// Rounded up so that each day gives the same part of it.
+		// Rounded up to what a whole number of rounds gives back.
 		int get_max_spell_points() const;
 
 		virtual bool accept(t_artifact_effect_visitor& visitor);
@@ -429,10 +429,10 @@ namespace t_artifact_prop
 			return m_spell_points;
 		}
 
-		void init(t_spell spell, int charges, int recharge_days)
+		void init(t_spell spell, int charges, int points_per_round)
 		{
 			t_single_spell::init(spell, k_artifact_target_owner, charges);
-			m_recharge_days = recharge_days;
+			m_points_per_round = points_per_round;
 			m_spell_points = get_max_spell_points();
 		}
 		void use_spell_points(int amount)
@@ -447,14 +447,14 @@ namespace t_artifact_prop
 		}
 		void recharge()
 		{
-			m_spell_points += m_recharge_days;
+			m_spell_points += m_points_per_round;
 			if (m_spell_points > get_max_spell_points())
 				m_spell_points = get_max_spell_points();
 		}
 
 	protected:
 		int m_spell_points;
-		int m_recharge_days; // 0 if it never fills up again
+		int m_points_per_round; // 0: nothing comes back during the combat
 	};
 
 	class t_spell_list_effect : public t_artifact_effect

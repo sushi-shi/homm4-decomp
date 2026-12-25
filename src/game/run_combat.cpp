@@ -266,10 +266,12 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 				else
 					has_to_ask = true;
 			}
-			else if (!is_defender_human || !is_defender_remote)
+			else if (!is_defender_human)
 				is_quick_combat = use_quick_combat();
-			else
+			else if (is_defender_remote)
 				has_to_ask = use_quick_combat();
+			else
+				is_quick_combat = use_quick_combat();
 			if (has_to_ask)
 			{
 				t_counted_ptr<t_network_message> question = new t_network_message(k_message_quick_combat_question);

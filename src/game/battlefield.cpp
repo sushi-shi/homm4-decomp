@@ -5734,9 +5734,10 @@ bool t_battlefield::gate_is_open() const
 	return m_gate->is_open();
 }
 
-// Chosen for the match, not proven: the braces of the inner loop, as in gate_is_blocked() above. In
-// all releases and in the debug build open_gate and check_gate_close call this function, so it
-// costs 175 or more. Without the braces it costs 174 and is copied into both.
+// Chosen for the match, not proven: the closing `return;`. In all releases and in the debug build
+// open_gate and check_gate_close call this function, so it costs 175 or more, and without the
+// `return;` it costs 174 and is copied into both. A closing `return;` is proven in net_join of the
+// main menu.
 VA(0x00577b00, 0x9b)
 void t_battlefield::mark_gate(bool is_open)
 {
@@ -5747,10 +5748,9 @@ void t_battlefield::mark_gate(bool is_open)
 	for (cell.row = rect.top(); cell.row < rect.bottom(); cell.row++)
 	{
 		for (cell.column = rect.left(); cell.column < rect.right(); cell.column++)
-		{
 			m_map.get(cell).set_gate(is_open);
-		}
 	}
+	return;
 }
 
 VA(0x00577ba0, 0x89)

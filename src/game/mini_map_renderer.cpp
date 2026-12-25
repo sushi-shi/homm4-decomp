@@ -24,9 +24,9 @@
 #include <algorithm>
 #include <map>
 
+#include "abstract_adv_object.h"
 #include "abstract_adventure_map.h"
 #include "abstract_adventure_tile.h"
-#include "adventure_object.h"
 #include "clip_list.h"
 #include "convert_16_bit.h"
 #include "counted_object.h"

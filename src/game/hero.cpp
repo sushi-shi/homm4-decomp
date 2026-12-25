@@ -79,17 +79,17 @@ t_external_string const k_waiting_for_remote_player("waiting_for_remote_player")
 
 // By the mastery of the skill, from none.
 DATA(0x00988f70)
-static int const k_tactics_defense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
+extern int const k_tactics_defense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
 DATA(0x00988f88)
-static int const k_tactics_offense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
+extern int const k_tactics_offense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
 DATA(0x00988fa0)
-static int const k_tactics_speed_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
+extern int const k_tactics_speed[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
 DATA(0x00988fb8)
-static int const k_leadership_morale_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
+extern int const k_leadership_morale_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
 DATA(0x00988fd0)
-static int const k_tactics_move_bonus[k_skill_mastery_count + 1] = {0, 300, 450, 600, 750, 900};
+extern int const k_tactics_move_bonus[k_skill_mastery_count + 1] = {0, 300, 450, 600, 750, 900};
 DATA(0x00988fe8)
-static int const k_leadership_luck_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
+extern int const k_leadership_luck_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
 
 // The skills that give spell points.
 DATA(0x00989000)
@@ -2413,7 +2413,7 @@ int t_hero::get_tactics_offense_bonus(bool at_sea) const
 VA(0x007319b0, 0x3e)
 int t_hero::get_tactics_speed_bonus(bool at_sea) const
 {
-	return k_tactics_speed_bonus[get_tactics_skill(*this, k_skill_tactics, at_sea) + 1];
+	return k_tactics_speed[get_tactics_skill(*this, k_skill_tactics, at_sea) + 1];
 }
 
 VA(0x007319f0, 0x3e)

@@ -79,7 +79,7 @@
 #include <iostream>
 
 // Texts of other files.
-extern t_external_string const k_text_ask_quit;
+extern t_external_string const k_text_do_you_want_to_quit;
 extern t_external_string const k_text_infinity_abbreviation;
 extern t_external_string const k_text_not_applicable;
 extern t_external_string const k_text_shots;
@@ -2299,7 +2299,7 @@ bool t_combat_window::menu_click(int item)
 			load_game();
 			break;
 		case k_menu_quit:
-			if (yes_no_dialog(k_text_ask_quit, false))
+			if (yes_no_dialog(k_text_do_you_want_to_quit, false))
 				m_context->get_adventure_frame()->do_quit(0);
 			break;
 		case k_menu_save_game:

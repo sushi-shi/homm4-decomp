@@ -30,8 +30,8 @@ class t_army_array;
 class t_window;
 enum t_combat_result;
 
-extern std::bitset<k_spell_count> const k_no_spells;
-extern std::bitset<k_spell_count> const k_all_spells;
+extern std::bitset<k_spell_count> const k_town_default_required_spells;
+extern std::bitset<k_spell_count> const k_town_default_potential_spells;
 
 int const k_dwelling_count = 8; // of a town, two for each level of creatures
 

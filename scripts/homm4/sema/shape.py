@@ -11,6 +11,7 @@ It is evidence only: it writes no table, and no score and no ledger depends on i
 from __future__ import annotations
 
 import argparse
+import difflib
 import re
 from collections import Counter
 from collections.abc import Sequence
@@ -278,20 +279,25 @@ def ends(row: Row) -> tuple[list[int], list[int], int, int]:
 
 
 def apart(row: Row) -> list[tuple[int, int, int]]:
-    """The stretches of our function that are not as long in the debug build: start, end, how many bytes more there."""
+    """The stretches of our function that the debug build does not have so: start, end, how many bytes more there. A stretch ends at a
+    call, and three in a row that are as long as three there are the same code."""
     if row.verdict not in (SIZE, CALLS):
         return []
-    ours, debug, front, back = ends(row)
+    ours, debug = [0, *(at for at, _ in row.ours.calls)], [0, *row.debug.calls]
+    distances = [[end - start for start, end in zip(side, side[1:])] for side in (ours, debug)]
+    found = []
     if len(ours) == len(debug):                             # each stretch between two calls has its counterpart
-        found = [(here, end, other - there - (end - here))
-                 for here, there, end, other in zip([0, *ours], [0, *debug], ours, debug) if other - there != end - here]
+        found = [(ours[at], ours[at + 1], there - here) for at, (here, there) in enumerate(zip(*distances)) if here != there]
     else:
-        start, there = (ours[front - 1], debug[front - 1]) if front else (0, 0)
-        end = ours[len(ours) - back] if back else row.ours.size
-        found = [(start, end, (debug[len(debug) - back] if back else row.debug.sizes[-1]) - there - (end - start))]
-    last, room_ = ours[-1] if ours else 0, row.debug.sizes
-    if (back or len(ours) == len(debug)) and row.ours.size - last + (debug[-1] if debug else 0) not in room_:
-        found.append((last, row.ours.size, room_[-1] - (debug[-1] if debug else 0) - (row.ours.size - last)))
+        here = there = 0
+        for block in difflib.SequenceMatcher(None, *distances, autojunk=False).get_matching_blocks():
+            if block.size >= 3 or not block.size:
+                if (here, there) != (block.a, block.b):
+                    found.append((ours[here], ours[block.a], debug[block.b] - debug[there] - (ours[block.a] - ours[here])))
+                here, there = block.a + block.size, block.b + block.size
+    last, more = ours[-1], row.debug.sizes[-1] - debug[-1] - (row.ours.size - ours[-1])
+    if not 0 <= more < len(row.debug.sizes):
+        found.append((last, row.ours.size, more))
     return found
 
 

@@ -1916,14 +1916,15 @@ void t_town_window::create_dwelling_icons()
 	t_screen_point  portrait_origin;
 	t_screen_point  position;
 	t_bitmap_layer* inset_layer;
+	t_bitmap_layer* text_layer;
 	t_bitmap_layer* layer;
 	int             i;
 
 	m_creature_rings = g_creature_rings.get();
 	portrait_origin = m_creature_rings->find("portrait")->get_rect().top_left();
 	inset_layer = m_creature_rings->find("inset");
-	layer = m_creature_rings->find("inset_text");
-	text_rect = layer->get_rect() - inset_layer->get_rect().top_left();
+	text_layer = m_creature_rings->find("inset_text");
+	text_rect = text_layer->get_rect() - inset_layer->get_rect().top_left();
 	for (i = 0; i < k_dwelling_icon_count; i++)
 	{
 		layer = m_bitmaps->find(format_string("dwelling_%i", i + 1));
@@ -1940,7 +1941,10 @@ void t_town_window::create_dwelling_icons()
 	}
 	layer = m_bitmaps->find("creature_portrait_rings");
 	if (layer != 0)
-		new t_bitmap_layer_window(layer, -origin, m_background, true);
+	{
+		// Evidence: the build of 2002 keeps the new window in a variable, 9 bytes, and nothing reads it.
+		t_bitmap_layer_window* rings = new t_bitmap_layer_window(layer, -origin, m_background, true);
+	}
 	for (i = 0; i < k_dwelling_icon_count; i++)
 	{
 		t_dwelling_icon& icon = m_dwelling_icons[i];

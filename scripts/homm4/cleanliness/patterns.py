@@ -32,7 +32,7 @@ def weight(node: list) -> float:
 
 def last(name: str) -> str:
     """The name without its class and its template arguments."""
-    return name.rpartition("::")[2].partition("<")[0] if "operator" not in name else name.rpartition("::")[2]
+    return name.rpartition("::")[2].partition("{")[0]
 
 
 def names(node: list, found: set[str] | None = None) -> set[str]:
@@ -210,7 +210,7 @@ def named_alike(one: str, other: str) -> bool:
         return True
     (class_, _, name), (other_class, _, other_name) = one.rpartition("::"), other.rpartition("::")
     return last(name) == last(other_name) and (class_ == other_class or not class_ or not other_class) and \
-        ("<" not in name or "<" not in other_name or name == other_name)
+        ("{" not in name or "{" not in other_name or name == other_name)
 
 
 def bind(name: str, target: list, bound: dict) -> dict | None:
@@ -326,6 +326,8 @@ class Patterns:
                         if (bound := unify(tree, target, bound)) is None:
                             break
                     else:
+                        if one.constructor and not fresh(bound.get("S"), statements[:at]):
+                            continue
                         # `m_x = 1;` of its own class is no setter written out.
                         if size > 1 or first[0] != "=" or one.trees[0][3][0] != "." or not own(first[3]) or weight(one.trees[0]) > 4:
                             yield Place(one, first[2], lowest(statements[at + size - 1]), bound)
@@ -354,6 +356,11 @@ class Patterns:
                 for one in self.values.get(root(whole), ()):
                     if one.names <= have:
                         yield from self.value(one, whole)
+
+
+def fresh(object_: list | None, before: list[list]) -> bool:
+    """A local that was declared without a value just before: only there could its members have come from a constructor."""
+    return object_ is not None and object_[0] == "l" and any(one[:2] == ["decl", object_[1]] and len(one) == 3 for one in before[-3:])
 
 
 def own(member: list) -> bool:

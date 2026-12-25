@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_dialog_cheat::cheat_input_change(t_text_edit_window *)	b4f911769096	codecs2	0x5cf240: if (!m_window)
+t_dialog_cheat::cheat_input_finished(t_text_edit_window *)	161328e9e957	codecs2	0x5cf240: if (!m_window)
+t_dialog_cheat::do_cheat(int)	f8dd8a852211	codecs2	0x5cf240: if (!m_window)
+t_dialog_cheat::t_dialog_cheat(t_window *, t_adventure_map *)	91f24c29fe59	codecs2	0x5cf240: if (!m_window)

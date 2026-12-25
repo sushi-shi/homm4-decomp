@@ -1,0 +1,27 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+fill_trapezoid(unsigned char *, int, int, unsigned char, t_screen_point, t_screen_point, t_screen_point, t_screen_point)	487775019052	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::blocks_movement() const	471923a36e09	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::clear(t_battlefield &)	0c50c7127b84	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	b4f911769096	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::draw_shadow_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	b4f911769096	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	22bbc8944649	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	c98b2087b433	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::get_depth() const	61873f726591	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::get_footprint_size() const	44f218f2509f	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::get_height() const	44f218f2509f	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::get_object_type() const	5ed34944049b	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::get_rect() const	75bc82f04c26	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::get_rect(unsigned long) const	07d63c1b9f4d	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::get_shadow_rect() const	9f061d7b1f78	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::get_shadow_rect(unsigned long) const	9f061d7b1f78	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::hit_test(unsigned long, const t_screen_point &) const	471923a36e09	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::is_animated() const	471923a36e09	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::is_underlay() const	471923a36e09	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::place_during_read(t_battlefield &)	b4f911769096	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::read(t_combat_reader &)	11664b9bcd20	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::set_area(const t_combat_area_shader_map &, t_battlefield &)	c458eac5f263	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::t_combat_area_shader(t_battlefield *)	558db373b0be	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::write(t_combat_writer &) const	11664b9bcd20	codecs2	0x5e7ad0: the row's width is a local
+t_combat_area_shader::~t_combat_area_shader()	b4f911769096	codecs2	0x5e7ad0: the row's width is a local

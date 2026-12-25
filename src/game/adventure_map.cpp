@@ -1480,7 +1480,6 @@ void t_adventure_map::clear_saved_combat()
 	m_saved_combat = 0;
 }
 
-// Evidence: every instruction is that of the game; only its frame has one place of 4 bytes more.
 VA(0x004d2190, 0x11d3)
 void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
                             t_counted_ptr<t_saved_combat> combat)
@@ -1538,7 +1537,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 
 	int                  level_count = m_tiles.get_levels();
 	int                  size = m_tiles.get_size();
-	t_level_map_point_2d point;
+	t_adv_map_point      point;
 
 	for (point.level = 0; point.level < level_count; point.level++)
 	{
@@ -6095,7 +6094,7 @@ unsigned int t_adventure_map::get_event_tick() const
 // The game has only the copies in its callers.
 bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
 {
-	for (t_player_color color = t_player_color(0); color < k_player_color_count; enum_incr(color))
+	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
 		if (!write_string16(stream, m_loss_condition_strings[color]))
 			return false;

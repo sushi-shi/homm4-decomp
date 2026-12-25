@@ -454,12 +454,7 @@ void t_win_lose_window::cancel()
 VA(0x004a3760, 0x51)
 void t_win_lose_window::end(t_window* window)
 {
-	if (!m_ended)
-	{
-		m_ended = true;
-		m_input_handler.reset();
-		m_handler();
-	}
+	cancel();
 }
 
 namespace
@@ -1683,12 +1678,9 @@ void t_adventure_frame::creature_double_click(t_creature_array_window* window, i
 VA(0x004af200, 0x81)
 void t_adventure_frame::creature_array_changed(t_creature_array_window_change_type change)
 {
-	if (change != k_creature_array_change_dropped)
-	{
-		if (change != k_creature_array_change_added)
-			return;
-	}
-	else
+	if (change != k_creature_array_change_dropped && change != k_creature_array_change_added)
+		return;
+	if (change == k_creature_array_change_dropped)
 	{
 		t_drag_creature* drag = dynamic_cast<t_drag_creature*>(get_drag_object());
 
@@ -2061,17 +2053,17 @@ void t_adventure_frame::process_arriving_caravans()
 	}
 }
 
-DATA(0x00a992c9)
-static bool s_is_forcing_end_turn = false;
-
 // When the time of the turn is up. A window that the player has open closes first, and the function comes again.
 VA(0x004b26f0, 0x22b)
 void t_adventure_frame::force_end_turn()
 {
-	if (s_is_forcing_end_turn)
+	DATA(0x00a992c9)
+	static bool is_running = false;
+
+	if (is_running)
 		return;
 
-	t_flag_guard guard(s_is_forcing_end_turn);
+	t_flag_guard guard(is_running);
 
 	if (m_playback != 0)
 	{
@@ -2157,10 +2149,8 @@ void t_adventure_frame::set_day(int day)
 VA(0x004b2ce0, 0x4cb)
 void t_adventure_frame::do_end_turn(bool is_resumed)
 {
-	while (true)
+	while (!m_map->is_game_over())
 	{
-		if (m_map->is_game_over())
-			return;
 		discard_free_memory();
 		m_turn_duration_timer = 0;
 		if (!is_resumed)
@@ -4536,8 +4526,8 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	return false;
 }
 
-// Evidence: process_queued_messages calls net_drop, get and hold_updates although it has room for copies, so it reaches them
-// through functions that it has inline. The map of 2002 has the names and parameters of the first two.
+// Evidence: process_queued_messages calls net_drop although it has room for a copy, so it reaches it through a function that it
+// has inline. The map of 2002 has the names and parameters of this one and of the next.
 bool t_adventure_frame::net_async_disconnected(long reason)
 {
 	net_drop(0);
@@ -4553,13 +4543,6 @@ bool t_adventure_frame::net_async_drop_player(unsigned long player_id)
 	return true;
 }
 
-void t_adventure_frame::net_hold_updates(t_network_message* message)
-{
-	bool held = get<bool>(*message);
-
-	hold_updates(held);
-}
-
 VA(0x004c0eb0, 0x8a8)
 void t_adventure_frame::process_queued_messages(unsigned long player_id)
 {
@@ -4570,11 +4553,8 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 
 	t_message_list& messages = position->second;
 
-	while (!messages.empty())
+	while (!messages.empty() && !m_map->is_game_over())
 	{
-		if (m_map->is_game_over())
-			return;
-
 		t_counted_ptr<t_network_message> message = messages.front();
 
 		message->reset_for_read();
@@ -4701,18 +4681,18 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 	}
 }
 
-DATA(0x00a992ca)
-static bool s_processes_messages = false;
-
 VA(0x004c1760, 0x120)
 void t_adventure_frame::process_queued_messages()
 {
 	t_counted_ptr<t_adventure_frame> frame = this; // a message can close the window
 
-	if (s_processes_messages)
+	DATA(0x00a992ca)
+	static bool is_running = false;
+
+	if (is_running)
 		return;
 
-	t_flag_guard  guard(s_processes_messages);
+	t_flag_guard  guard(is_running);
 	unsigned long player_id;
 
 	process_queued_messages(k_no_sender);
@@ -4891,103 +4871,111 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 {
 	std::vector<t_counted_ptr<t_player> > const& players = m_map->get_players();
 	int                                          count = players.size();
+	bool                                         found = false;
+	int                                          i;
 	int                                          j;
 
-	for (int i = 0; i < count; i++)
+	for (i = 0; i < count; i++)
 	{
-		if (players[i]->is_computer() || players[i]->get_network_id() != player_id)
-			continue;
-		if (m_is_out_of_game[i])
-			return;
-		m_is_out_of_game[i] = true;
-
-		t_player& current_player = m_map->get_current_player();
-
-		// Dead in retail (never used):
-		unsigned long this_id = get_network_manager()->get_local_player_id();
-
-		if (current_player.is_local())
+		if (!players[i]->is_computer() && players[i]->get_network_id() == player_id)
 		{
-			ok_dialog(k_text_multiplayer_dropped_player_non_host);
-
-			int next = get_next_human_player(m_map, i);
-
-			if (next == -1)
-				return;
-			for (j = 0; j < count; j++)
-			{
-				if (players[j]->get_network_id() == player_id)
-				{
-					players[j]->set_to_local_computer();
-					players[j]->set_network_player_id(players[next]->get_network_id());
-				}
-			}
-			return;
+			found = true;
+			break;
 		}
-		else if (player_id != current_player.get_network_id())
-		{
-			int next = get_next_human_player(m_map, i);
+	}
+	if (!found)
+		return;
+	if (m_is_out_of_game[i])
+		return;
+	m_is_out_of_game[i] = true;
 
-			if (next == -1)
-				return;
-			for (j = 0; j < count; j++)
+	t_player& current_player = m_map->get_current_player();
+
+	// Dead in retail (never used):
+	unsigned long this_id = get_network_manager()->get_local_player_id();
+
+	if (current_player.is_local())
+	{
+		ok_dialog(k_text_multiplayer_dropped_player_non_host);
+
+		int next = get_next_human_player(m_map, i);
+
+		if (next == -1)
+			return;
+		for (j = 0; j < count; j++)
+		{
+			if (players[j]->get_network_id() == player_id)
 			{
-				if (players[j]->get_network_id() == player_id)
+				players[j]->set_to_local_computer();
+				players[j]->set_network_player_id(players[next]->get_network_id());
+			}
+		}
+		return;
+	}
+	else if (player_id != current_player.get_network_id())
+	{
+		int next = get_next_human_player(m_map, i);
+
+		if (next == -1)
+			return;
+		for (j = 0; j < count; j++)
+		{
+			if (players[j]->get_network_id() == player_id)
+			{
+				players[j]->set_to_local_computer();
+				players[j]->set_network_player_id(players[next]->get_network_id());
+			}
+		}
+		ok_dialog(k_text_multiplayer_dropped_player_non_host);
+		return;
+	}
+	else
+	{
+		int local = get_local_player_number(m_map);
+
+		if (local == -1)
+			return;
+
+		int next = get_next_human_player(m_map, local);
+
+		if (next == -1)
+			return;
+
+		unsigned long local_id = get_network_manager()->get_local_player_id();
+
+		if (m_map->get_player(next).get_network_id() == player_id)
+		{
+			// This computer goes on with the turn that the other one did not finish.
+			ok_dialog(k_text_multiplayer_dropped_player_host);
+			restore_map_image();
+
+			std::vector<t_counted_ptr<t_player> > const& new_players = m_map->get_players();
+			int                                          new_count = new_players.size();
+
+			m_map->get_current_player();
+			for (j = 0; j < new_count; j++)
+			{
+				t_player& player = *new_players[j];
+
+				// Dead in retail (redundant): the second half, which the Mac version still has.
+				if (player.get_network_id() == player_id || (player.is_computer() && player.get_network_id() == player_id))
 				{
-					players[j]->set_to_local_computer();
-					players[j]->set_network_player_id(players[next]->get_network_id());
+					player.set_to_local_computer();
+					player.set_network_player_id(local_id);
 				}
 			}
-			ok_dialog(k_text_multiplayer_dropped_player_non_host);
+			m_full_update_needed = true;
+			m_playback = 0;
+			m_is_replaying = false;
+			m_army_window->set_allow_drags(true);
+			initialize();
+			do_end_turn(true);
 			return;
 		}
 		else
 		{
-			int local = get_local_player_number(m_map);
-
-			if (local == -1)
-				return;
-
-			int next = get_next_human_player(m_map, local);
-
-			if (next == -1)
-				return;
-
-			unsigned long local_id = get_network_manager()->get_local_player_id();
-
-			if (m_map->get_player(next).get_network_id() == player_id)
-			{
-				// This computer goes on with the turn that the other one did not finish.
-				ok_dialog(k_text_multiplayer_dropped_player_host);
-				restore_map_image();
-
-				std::vector<t_counted_ptr<t_player> > const& new_players = m_map->get_players();
-				int                                          new_count = new_players.size();
-
-				m_map->get_current_player();
-				for (j = 0; j < new_count; j++)
-				{
-					t_player& player = *new_players[j];
-
-					if (player.get_network_id() == player_id)
-					{
-						player.set_to_local_computer();
-						player.set_network_player_id(local_id);
-					}
-				}
-				m_full_update_needed = true;
-				m_playback = 0;
-				m_is_replaying = false;
-				m_army_window->set_allow_drags(true);
-				initialize();
-				do_end_turn(true);
-				return;
-			}
-			else
-			{
-				ok_dialog(k_text_multiplayer_dropped_player_non_host);
-				return;
-			}
+			ok_dialog(k_text_multiplayer_dropped_player_non_host);
+			return;
 		}
 	}
 }
@@ -5811,4 +5799,12 @@ void t_adventure_frame::net_send_hold_updates(bool held)
 		put<bool>(*message, held);
 		get_network_manager()->send(0, message, false, true);
 	}
+}
+
+// Evidence: the Mac version has it here, as the last function of the file; process_queued_messages has it inline.
+void t_adventure_frame::net_hold_updates(t_network_message* message)
+{
+	bool held = get<bool>(*message);
+
+	hold_updates(held);
 }

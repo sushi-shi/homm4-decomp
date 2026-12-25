@@ -1,7 +1,9 @@
 #ifndef GREATEST_COMMON_DIVISOR_H
 #define GREATEST_COMMON_DIVISOR_H
 
-inline int greatest_common_divisor(int left, int right)
+// Evidence: a template, because the copy of battlefield.cpp stands with those of the templates at the end, far behind its first user.
+template <class t_type>
+inline t_type greatest_common_divisor(t_type left, t_type right)
 {
 	if (left < 0)
 		left = -left;
@@ -9,7 +11,7 @@ inline int greatest_common_divisor(int left, int right)
 		right = -right;
 	while (right != 0)
 	{
-		int remainder = left % right;
+		t_type remainder = left % right;
 
 		left = right;
 		right = remainder;
@@ -17,7 +19,8 @@ inline int greatest_common_divisor(int left, int right)
 	return left;
 }
 
-inline int least_common_multiple(int left, int right)
+template <class t_type>
+inline t_type least_common_multiple(t_type left, t_type right)
 {
 	return left * (right / greatest_common_divisor(left, right));
 }

@@ -1,10 +1,11 @@
 // What stands in front of a saved game: enough to choose it from a list and to start it.
 //
-// Evidence: t_adventure_map::write fills all fields, and its constructor takes seven of them. Only the names of the
-// structure and of the two functions with the stream are known.
+// Evidence: t_adventure_map::write fills all fields, and its constructor takes seven of them. Only
+// the names of the structure and of the two functions with the stream are known.
 //
-// Evidence: the types of version, id, turn_duration, expansion and map_difficulty follow from t_adventure_map::read, whose
-// inliner counts each conversion to int, and from the write of dialog_file, which makes a temporary only for a value that is no long.
+// Evidence: the types of version, id, turn_duration, expansion and map_difficulty follow from
+// t_adventure_map::read, whose inliner counts each conversion to int, and from the write of
+// dialog_file, which makes a temporary only for a value that is no long.
 #ifndef SAVED_GAME_HEADER_H
 #define SAVED_GAME_HEADER_H
 

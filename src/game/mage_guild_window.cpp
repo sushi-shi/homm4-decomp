@@ -44,7 +44,8 @@ static t_bitmap_group_cache const k_mage_guild_bitmaps("dialog.mage_guild.book")
 DATA(0x00abe000)
 extern t_bitmap_group_cache const k_frame_bitmaps("icons.spellbook_frames");
 
-// One for a screen 1024 pixels wide and one for a wider screen, of each type of town that has a mage guild.
+// One for a screen 1024 pixels wide and one for a wider screen, of each type of
+// town that has a mage guild.
 DATA(0x00abdfb0)
 static t_bitmap_group_cache const k_backgrounds[] =
 {
@@ -90,20 +91,20 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 		window_rect = m_background_bitmaps->get_rect();
 		window_rect += (rect.size() - window_rect.size()) / 2;
 		layer = m_background_bitmaps->find("top");
-		window = new t_bitmap_layer_window(layer, origin, this, true);
+		window = new t_bitmap_layer_window(layer, origin, this);
 		layer = m_background_bitmaps->find("left");
-		window = new t_bitmap_layer_window(layer, origin, this, true);
+		window = new t_bitmap_layer_window(layer, origin, this);
 		layer = m_background_bitmaps->find("bottom");
-		window = new t_bitmap_layer_window(layer, origin, this, true);
+		window = new t_bitmap_layer_window(layer, origin, this);
 		layer = m_background_bitmaps->find("right");
-		window = new t_bitmap_layer_window(layer, origin, this, true);
+		window = new t_bitmap_layer_window(layer, origin, this);
 		position = m_background_bitmaps->find("book_pages")->get_rect().top_left();
 	}
 	else
 		window_rect = rect;
 	init(window_rect);
 	layer = m_bitmaps->find("book_pages");
-	window = new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this);
 
 	window_rect = window->get_client_rect();
 	m_index_window = new t_window(window_rect, k_invisible, window);
@@ -136,7 +137,7 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 
 void t_mage_guild_window::close_click(t_button* button)
 {
-	close(true);
+	close();
 }
 
 // Folded with t_scenario_info_window::close_dialog.
@@ -171,7 +172,7 @@ void t_mage_guild_window::create_buttons(t_screen_point origin)
 	button = new t_button(k_mage_guild_close_button.get(), rect.top_left() + origin, this, "");
 	button->set_click_handler(bound_handler(*this, &t_mage_guild_window::close_click));
 	set_help(button, shared_help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	rect = m_bitmaps->find("last_spell_button")->get_rect();
 	m_last_spell_button = new t_button(k_last_spell_button.get(), rect.top_left(), m_detail_window, "");
 	m_last_spell_button->set_click_handler(bound_handler(*this, &t_mage_guild_window::last_spell_click));
@@ -196,7 +197,7 @@ void t_mage_guild_window::create_buttons(t_screen_point origin)
 	button = new t_button(k_spellbook_index_button.get(), rect.top_left(), m_detail_window, "");
 	button->set_click_handler(bound_handler(*this, &t_mage_guild_window::index_click));
 	set_help(button, help, "back_to_index");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 }
 
 DATA(0x00abdf38)
@@ -227,7 +228,7 @@ void t_mage_guild_window::create_labels()
 			index = 2;
 		layer = m_bitmaps->find(format_string("level_%i_spells_background", index));
 		rect = layer->get_rect();
-		window = new t_bitmap_layer_window(layer, origin, m_index_window, true);
+		window = new t_bitmap_layer_window(layer, origin, m_index_window);
 		window->set_visible(false);
 
 		int page = 0;
@@ -237,33 +238,32 @@ void t_mage_guild_window::create_labels()
 		m_level_backgrounds[page].push_back(window);
 		rect = m_bitmaps->find(format_string("level_%i_spells", level))->get_rect();
 		text = replace_keywords(k_text_level_spells, "%level", format_string("%i", level));
-		text_window = new t_text_window(get_font(rect.height()), rect, m_index_window, text, t_pixel_24(0, 0, 0), false, false);
-		text_window->set_center_horizontal(true);
-		text_window->set_center_vertical(true);
+		text_window = new t_text_window(get_font(rect.height()), rect, m_index_window, text, t_pixel_24(0, 0, 0));
+		text_window->set_center_horizontal();
+		text_window->set_center_vertical();
 		text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		text_window->set_visible(false);
 		m_level_texts[page].push_back(text_window);
 	}
 	rect = m_bitmaps->find("spell_name")->get_rect();
-	m_spell_name = new t_text_window(get_font(rect.height()), rect, m_detail_window, "", t_pixel_24(0, 0, 0), false, false);
-	m_spell_name->set_center_horizontal(true);
-	m_spell_name->set_center_vertical(true);
+	m_spell_name = new t_text_window(get_font(rect.height()), rect, m_detail_window, "", t_pixel_24(0, 0, 0));
+	m_spell_name->set_center_horizontal();
+	m_spell_name->set_center_vertical();
 	m_spell_name->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	rect = m_bitmaps->find("description_text")->get_rect();
-	m_description = new t_text_window(get_font(20), rect, m_detail_window, "", t_pixel_24(0, 0, 0), false, false);
+	m_description = new t_text_window(get_font(20), rect, m_detail_window, "", t_pixel_24(0, 0, 0));
 	m_description->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_description_height = rect.height();
-	m_flavor_text = new t_text_window(k_script_font.get(), rect, m_detail_window, "", t_pixel_24(0, 0, 0), false, false);
+	m_flavor_text = new t_text_window(k_script_font.get(), rect, m_detail_window, "", t_pixel_24(0, 0, 0));
 	m_flavor_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	rect = m_bitmaps->find("hero_list")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, m_detail_window, k_text_hero_list, t_pixel_24(0, 0, 0), false,
-	                                false);
-	text_window->set_center_horizontal(true);
-	text_window->set_center_vertical(true);
+	text_window = new t_text_window(get_font(rect.height()), rect, m_detail_window, k_text_hero_list, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 }
 
-// Dead in retail (never reached): it is empty, as in the debug build of 2002.
+// Dead in retail (never reached): it is empty, as in the debug build.
 void t_mage_guild_window::create_detail_page()
 {
 }
@@ -289,7 +289,7 @@ void t_mage_guild_window::create_hero_icons()
 		                                                             portrait_origin + rect.top_left(), m_detail_window, false);
 		m_hero_windows[i].frame = new t_bitmap_layer_window(layer, rect.top_left(), m_detail_window, false);
 		m_hero_windows[i].text = new t_text_window(get_font(16), text_rect + rect.top_left(), m_detail_window, "",
-		                                           t_pixel_24(0, 0, 0), false, false);
+		                                           t_pixel_24(0, 0, 0));
 		m_hero_windows[i].text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	}
 }
@@ -305,12 +305,15 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 	{{1, 0, 0}, {2, 0, 0}, {3, 0, 0}},
 };
 
-// Evidence: Heroes IV 1.x adds 6 to top and bottom of the name of a spell; Complete still adds a point, now (0, 0).
+// Evidence: Heroes IV 1.x adds 6 to top and bottom of the name of a spell; Complete still
+// adds a point, now (0, 0).
 //
-// Evidence: the debug build of 2002 has one call in front of layer_name whose result it stores and never reads here; the compiler
-// of the Chinese edition needs one, too. Which getter it is remains open: m_spells.begin() fits as well. The distances of 2002
-// also say which locals lie within 128 bytes of the frame pointer. Hence the locals at the top, frame and window as variables of
-// their own, and the names layer_name, column_counts and spell_background_rect. 2002 has eight calls more where layer is 0.
+// Evidence: the debug build has one call in front of layer_name whose result it stores and never
+// reads here; the compiler of the Chinese edition needs one, too. Which getter it is remains open:
+// m_spells.begin() fits as well. The distances of the debug build also say which locals lie within
+// 128 bytes of the frame pointer. Hence the locals at the top, frame and window as variables of
+// their own, and the names layer_name, column_counts and spell_background_rect. The debug build has
+// eight calls more where layer is 0.
 VA(0x007628b0, 0xe87)
 void t_mage_guild_window::create_spell_icons()
 {
@@ -383,10 +386,10 @@ void t_mage_guild_window::create_spell_icons()
 
 		t_text_window* text_window
 			= new t_text_window(get_font(14), name_rect + rect.top_left() + t_screen_point(0, 0), m_index_window,
-			                    get_spell_name(spell), t_pixel_24(0, 0, 0), false, false);
+			                    get_spell_name(spell), t_pixel_24(0, 0, 0));
 
-		text_window->set_center_horizontal(true);
-		text_window->set_center_vertical(true);
+		text_window->set_center_horizontal();
+		text_window->set_center_vertical();
 		text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		text_window->set_visible(false);
 		m_spell_names[page].push_back(text_window);
@@ -399,7 +402,7 @@ void t_mage_guild_window::create_spell_icons()
 	rect = layer->get_rect();
 	window = new t_bitmap_layer_window(layer, rect.top_left(), m_detail_window, false);
 	rect = m_bitmaps->find("spell_frame")->get_rect();
-	m_spell_frame = new t_bitmap_layer_window(0, rect.top_left(), m_detail_window, true);
+	m_spell_frame = new t_bitmap_layer_window(0, rect.top_left(), m_detail_window);
 	m_spell_icon = new t_spell_icon_window(k_spell_none, icon_rect + rect.top_left(), m_detail_window);
 	rect = m_bitmaps->find("icon_silhouette")->get_rect();
 	m_silhouette_window = new t_blended_bitmap_window(0, rect.top_left(), m_detail_window, true, 4);
@@ -642,7 +645,8 @@ void t_mage_guild_window::change_spell_set_visibility(bool visible)
 	for (window = m_spell_names[m_page].begin(); window != m_spell_names[m_page].end(); ++window)
 		(*window)->set_visible(visible);
 	i = 0;
-	// Retail bug: the second page begins with the texts of level 3, but they are counted from 0 here too.
+	// Retail bug: the second page begins with the texts of level 3, but they are
+	// counted from 0 here too.
 	for (window = m_level_texts[m_page].begin(); window != m_level_texts[m_page].end(); ++window, i++)
 	{
 		if (visible && i >= max_level)

@@ -54,7 +54,7 @@ protected:
 
 // A shared file that is opened later, not by its constructor.
 //
-// Evidence: the debug map of 2002 has the class. The game has no type information of it: nothing makes one.
+// Evidence: the debug map has the class. The game has no type information of it: nothing makes one.
 class t_resource_shared_file : public t_shared_file
 {
 public:

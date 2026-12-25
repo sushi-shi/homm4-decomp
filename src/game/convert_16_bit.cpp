@@ -37,7 +37,8 @@ DATA(0x00aaf0d8)
 int g_red_blue_16_bit_mask_shifted;
 DATA(0x00aaf0d4)
 int g_inverse_green_16_bit_mask;
-// Dead in retail (never read). The three names come from the debug build, their order among each other is ours.
+// Dead in retail (never read). The three names come from the debug build, their order
+// among each other is ours.
 DATA(0x00aaf0d0)
 int g_inverse_green_16_bit_mask_shifted;
 DATA(0x00aaf0cc)

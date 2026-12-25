@@ -90,7 +90,8 @@ void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_poi
 	}
 }
 
-// Evidence: the places of the two asserts and the lengths of their conditions are those of the debug build, the words are ours.
+// Evidence: the places of the two asserts and the lengths of their conditions are those of the
+// debug build, the words are ours.
 VA(0x0060cae0, 0x120)
 void t_combat_path_finder::tower_initialization()
 {
@@ -302,8 +303,8 @@ void t_combat_path_finder::initialize()
 		battlefield.mark_gate(false);
 }
 
-// Evidence: with get_direction_offset(direction) in place of the table, as in 2002, the function is exact in the Chinese
-// edition too. The table came later.
+// Evidence: with get_direction_offset(direction) in place of the table, as in the debug build, the
+// function is exact in the Chinese edition too. The table came later.
 VA(0x0060d610, 0x871)
 void t_combat_path_finder::generate_paths()
 {

@@ -219,7 +219,7 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 		if (connection_failed)
 			window->show_communications_failure();
 		if (window->is_open())
-			window->run_modal(false);
+			window->run_modal();
 		new_army = window->get_new_army_ptr();
 		result = window->get_result();
 	}

@@ -59,19 +59,19 @@ t_options_dialog::t_options_dialog(t_window* parent)
 	m_show_adventure_animations = show_adventure_animations();
 
 	rect = m_bitmaps->find("title")->get_rect();
-	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_options_title, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_options_title, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 
 	rect = m_bitmaps->find("resolution_text")->get_rect();
-	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_screen_resolution, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_screen_resolution, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 
 	rect = m_bitmaps->find("options")->get_rect();
-	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_right_options, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_right_options, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 
 	create_checkboxes();
 	create_scrollbars();
@@ -233,8 +233,8 @@ void t_options_dialog::ok_clicked(t_button* button)
 	set_enemy_animation_speed(m_enemy_speed);
 	set_show_enemy_moves(m_enemy_speed < k_enemy_speed_off);
 	set_quick_combat(m_quick_combat);
-	set_config_value("resolution", m_resolution, true);
-	set_config_value("full_screen", m_full_screen, true);
+	set_config_value("resolution", m_resolution);
+	set_config_value("full_screen", m_full_screen);
 	set_show_adventure_animations(m_show_adventure_animations);
 	set_show_adventure_coordinates(m_show_coordinates);
 	set_show_move_path(m_show_move_path);

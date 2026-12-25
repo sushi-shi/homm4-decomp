@@ -113,7 +113,7 @@ static t_external_string const k_text_difficulty[k_difficulty_count] =
 
 VA(0x006f4bf0, 0xea)
 t_score_dialog::t_score_dialog(t_window* parent, t_adventure_map const& map, int team)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0, true), m_map(&map), m_owner(parent), m_team(team)
+	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0), m_map(&map), m_owner(parent), m_team(team)
 {
 	initialize();
 }
@@ -133,7 +133,7 @@ t_text_window* t_score_dialog::add_text(std::string const& text, std::string con
 		font = get_font(line_count);
 	else
 		font = get_font(rect.height() / line_count);
-	window = new t_text_window(font, rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(font, rect, this, text, t_pixel_24(0, 0, 0));
 	if (center)
 		window->set_justification(k_justify_center);
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
@@ -159,16 +159,16 @@ void t_score_dialog::ok_clicked(t_button* button)
 
 	t_counted_ptr<t_window> parent = m_owner;
 
-	close(true);
+	close();
 	if (is_high_score)
 	{
 		if (!write_high_scores_file(scores))
-			ok_dialog(k_text_save_problem, true, "", false);
+			ok_dialog(k_text_save_problem);
 
 		t_counted_ptr<t_high_score_dialog> dialog;
 
 		dialog = new t_high_score_dialog(parent, *scores, is_standard);
-		dialog->run_modal(false);
+		dialog->run_modal();
 	}
 }
 
@@ -183,7 +183,7 @@ void t_score_dialog::create_buttons()
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_score_dialog::ok_clicked));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 }
 
 VA(0x006f57a0, 0xd89)
@@ -202,38 +202,38 @@ void t_score_dialog::create_icons()
 	{
 		portrait = m_scores.strongest_hero->get_portrait(k_small_portrait_size, true);
 		window->set_bitmap(portrait, false);
-		window->set_help_balloon_text(m_scores.strongest_hero->get_name(false, -1));
+		window->set_help_balloon_text(m_scores.strongest_hero->get_name(false));
 	}
 	layer = m_bitmaps->find("rank_icon");
 	window = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
 	portrait = get_creature_portrait(m_scores.rank_creature, k_small_portrait_size);
 	window->set_bitmap(portrait, false);
 	layer = m_bitmaps->find("hero_frame");
-	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
+	layer_window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("rank_frame");
-	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
+	layer_window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("player_difficulty");
 	rect = layer->get_rect();
 	layer = m_difficulty_icons->find(k_difficulty_icon_names[m_map->get_player_difficulty()]);
-	layer_window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
+	layer_window = new t_bitmap_layer_window(layer, rect.top_left(), this);
 	layer = m_bitmaps->find("map_difficulty");
 	rect = layer->get_rect();
 	layer = m_difficulty_icons->find(k_difficulty_icon_names[m_map->get_map_difficulty()]);
-	layer_window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
+	layer_window = new t_bitmap_layer_window(layer, rect.top_left(), this);
 	layer = m_bitmaps->find("time");
-	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
+	layer_window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("battles_won");
-	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
+	layer_window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("army_size");
-	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
+	layer_window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("wealth");
-	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
+	layer_window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("quests");
-	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
+	layer_window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("artifacts");
-	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
+	layer_window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("exploration");
-	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
+	layer_window = new t_bitmap_layer_window(layer, origin, this);
 
 	t_town_type alignment = m_scores.human_player->get_alignment();
 	std::string town_name;
@@ -241,14 +241,14 @@ void t_score_dialog::create_icons()
 	town_name = k_town_keyword[alignment];
 	town_name += "_town";
 	layer = m_bitmaps->find(town_name);
-	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
+	layer_window = new t_bitmap_layer_window(layer, origin, this);
 }
 
 VA(0x006f6530, 0x1572)
 void t_score_dialog::create_text()
 {
 	std::string    text;
-	t_screen_point origin(0, 0); // Dead in retail (never used): the build of 2002 constructs it
+	t_screen_point origin(0, 0); // Dead in retail (never used): the debug build constructs it
 	t_screen_rect  rect;
 
 	add_text(k_text_town_title, "town_title", 1, false, true);
@@ -336,23 +336,22 @@ void t_score_dialog::initialize()
 	m_bitmaps = k_bitmaps.get();
 	m_difficulty_icons = k_difficulty_icons.get();
 
-	t_screen_point        origin(0, 0); // Dead in retail (never used): the build of 2002 constructs it
+	t_screen_point        origin(0, 0); // Dead in retail (never used): the debug build constructs it
 	t_bitmap_layer const* layer = m_bitmaps->find("background");
 	t_screen_rect         rect = layer->get_rect();
 
 	set_bitmap(layer, false);
 	rect += t_screen_point((m_parent->get_screen_rect().width() - rect.width()) / 2,
 	                       (m_parent->get_screen_rect().height() - rect.height()) / 2);
-	move(rect, true);
+	move(rect);
 	set_drop_shadow(true);
 	layer = m_bitmaps->find("title");
 	rect = layer->get_rect();
 
-	t_text_window* title = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false,
-	                                         false);
+	t_text_window* title = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0));
 
 	title->set_justification(k_justify_center);
-	title->set_center_vertical(true);
+	title->set_center_vertical();
 	title->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	create_text();
 	create_icons();

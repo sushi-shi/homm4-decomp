@@ -53,18 +53,18 @@ void t_campfire::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 		materials[k_gold] = m_gold;
 		materials[m_material.material] = m_material.amount;
 		text = replace_keywords(text, materials);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_materials(materials, true);
 		dialog->add_ok_button();
 		frame->update_funds();
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+		dialog->open(get_dialog_bottom(point));
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 	destroy();

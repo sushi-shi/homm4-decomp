@@ -71,12 +71,12 @@ void t_single_use_object::activate_trigger(t_army* army, t_adv_map_point const& 
 
 		if (are_ineligible)
 		{
-			ok_dialog(get_text("heroes_full"), get_dialog_bottom(point), "", false);
+			ok_dialog(get_text("heroes_full"), get_dialog_bottom(point));
 			return;
 		}
 		if (!has_heroes)
 		{
-			ok_dialog(get_text("no_heroes"), get_dialog_bottom(point), "", false);
+			ok_dialog(get_text("no_heroes"), get_dialog_bottom(point));
 			return;
 		}
 		if (are_dead)
@@ -84,12 +84,12 @@ void t_single_use_object::activate_trigger(t_army* army, t_adv_map_point const& 
 			text = get_text("heroes_dead");
 			if (text == "")
 				text = k_text_dead_heroes_ineligible;
-			ok_dialog(text, get_dialog_bottom(point), "", false);
+			ok_dialog(text, get_dialog_bottom(point));
 			return;
 		}
 		if (heroes.size() == 0)
 		{
-			ok_dialog(get_text("visited"), get_dialog_bottom(point), "", false);
+			ok_dialog(get_text("visited"), get_dialog_bottom(point));
 			return;
 		}
 		if (heroes.size() == 1)
@@ -100,11 +100,11 @@ void t_single_use_object::activate_trigger(t_army* army, t_adv_map_point const& 
 		t_basic_dialog* dialog = new t_basic_dialog(0);
 
 		text = add_icons(dialog, text, heroes);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-		dialog->run_modal(false);
+		dialog->open(get_dialog_bottom(point));
+		dialog->run_modal();
 	}
 	for (i = 0; i < heroes.size(); i++)
 		heroes[i]->check_level(*get_map(), frame, army->get_owner());

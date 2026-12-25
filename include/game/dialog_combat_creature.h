@@ -1,4 +1,5 @@
-// The popup with everything about a creature in a battle: its portrait, its numbers and the spells on it.
+// The popup with everything about a creature in a battle: its portrait, its
+// numbers and the spells on it.
 #ifndef DIALOG_COMBAT_CREATURE_H
 #define DIALOG_COMBAT_CREATURE_H
 
@@ -46,8 +47,8 @@ protected:
 	void create_spells(t_combat_creature const* creature);
 	void create_stats_icons();
 	void create_stats_text(t_combat_creature const* creature);
-	// The name is that of the layer that gives the place of the text. The font has the height of the layer if
-	// `height` is 0.
+	// The name is that of the layer that gives the place of the text. The font has the height of
+	// the layer if `height` is 0.
 	void create_text_window(char const* name, std::string const& text, int height, t_justification justification,
 	                        std::string const& help);
 	void show_blessed_spells(t_scrollbar* scrollbar, int row);

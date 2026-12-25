@@ -1,8 +1,8 @@
 // Finds the ways of an army over the adventure map.
 //
-// Evidence: only what the towns and the adventure objects use is described. The debug map has the names of the class and of push. The places of the
-// army and of the kind of search are those that t_town::pathing_destination_query (0x0089d990) reads; the names of the
-// members are ours.
+// Evidence: only what the towns and the adventure objects use is described. The debug map has the
+// names of the class and of push. The places of the army and of the kind of search are those that
+// t_town::pathing_destination_query (0x0089d990) reads; the names of the members are ours.
 #ifndef ADVENTURE_PATH_FINDER_H
 #define ADVENTURE_PATH_FINDER_H
 
@@ -60,8 +60,8 @@ public:
 	// The place can be reached from the point.
 	bool push(t_adv_map_point const& place, t_adventure_path_point const& point, unsigned int move_cost,
 	          unsigned int penalty, float barrier, t_army_path_state state);
-	// Puts the points that the search comes to, up to the limit of movement, behind the others in the list. The kind of search
-	// tells which of them.
+	// Puts the points that the search comes to, up to the limit of movement, behind the others in
+	// the list. The kind of search tells which of them.
 	void seed_position(std::list<t_adv_map_point>& points, unsigned int limit);
 	void set_danger_map(t_counted_ptr<t_danger_map> map)
 	{
@@ -74,7 +74,8 @@ protected:
 	bool                check_water(t_path_step& step);
 	bool                enter_blocked_tile(t_path_step& step);
 	bool                push(t_path_step& step);
-	// Until the destination is reached, the limit of movement is passed or the handler says that this is enough.
+	// Until the destination is reached, the limit of movement is passed or the handler
+	// says that this is enough.
 	void                search_to(t_adv_map_point const* destination, unsigned int limit,
 	                              t_handler_2<t_adventure_path_point const&, bool&> handler =
 	                                  t_handler_2<t_adventure_path_point const&, bool&>());
@@ -99,7 +100,8 @@ t_army* find_enemy(t_adventure_map& map, t_adventure_enemy_marker const& marker,
 t_army* find_restrictive_enemy(t_adventure_map& map, t_adventure_enemy_marker const& marker, t_adv_map_point point,
                                t_creature_array const& army, t_direction* direction);
 
-// Starts a search from the cells next to the object; the handler puts the army on each of them first.
+// Starts a search from the cells next to the object; the handler puts the army
+// on each of them first.
 bool start_object_adjacent_pathfind(t_adventure_path_finder& finder, t_adventure_object const& object, t_creature_array& army,
                                     t_path_search_type search_type, t_handler_1<t_adv_map_point const&> place_army);
 

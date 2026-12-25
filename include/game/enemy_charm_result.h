@@ -1,7 +1,8 @@
-// Tells a player which creatures an enemy hero has won over before a combat, by charm or by diplomacy.
+// Tells a player which creatures an enemy hero has won over before a combat, by
+// charm or by diplomacy.
 //
-// Evidence: the name of the header is ours; the unit stands in the order of the names between dump_entire_map_image and
-// enum_map.
+// Evidence: the name of the header is ours; the unit stands in the order of the names between
+// dump_entire_map_image and enum_map.
 #ifndef ENEMY_CHARM_RESULT_H
 #define ENEMY_CHARM_RESULT_H
 

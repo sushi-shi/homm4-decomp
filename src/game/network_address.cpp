@@ -64,7 +64,8 @@ void t_network_address::release()
 	}
 }
 
-// Retail bug: an address that was made here stays marked as owned, so that the new one is released without a reference of its own.
+// Retail bug: an address that was made here stays marked as owned, so that the new one is released
+// without a reference of its own.
 VA(0x007a51d0, 0x38)
 void t_network_address::set(IDirectPlay8Address* address, bool adds_reference)
 {

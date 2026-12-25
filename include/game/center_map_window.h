@@ -1,7 +1,7 @@
 // A small map that shows a place without the frame around the view.
 //
-// Evidence: the name of the file is ours. The windows of the kingdom and of the quests both use the class, and
-// kingdom_overview_window.cpp has the bodies.
+// Evidence: the name of the file is ours. The windows of the kingdom and of the quests both use the
+// class, and kingdom_overview_window.cpp has the bodies.
 #ifndef CENTER_MAP_WINDOW_H
 #define CENTER_MAP_WINDOW_H
 

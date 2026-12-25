@@ -1,12 +1,13 @@
 // The images of one movement: frames and shadows, each of them a layer of a group.
 //
-// The names of the layers say which frames they belong to: "frame 1 2" is the first and the second frame,
-// "shadow 1 2" their shadow. "base_frame" and "base_shadow" are drawn below all frames.
+// The names of the layers say which frames they belong to: "frame 1 2" is the first and the second
+// frame, "shadow 1 2" their shadow. "base_frame" and "base_shadow" are drawn below all frames.
 #ifndef IMAGE_SEQUENCE_H
 #define IMAGE_SEQUENCE_H
 
-// These stand first. In copy_backward of t_bitmap_layer_24, the compiler evaluates size() before capacity() only if
-// at least 1452 more symbols come before them than with the headers of the game in front (docs/vc6/regalloc.md).
+// These stand first. In copy_backward of t_bitmap_layer_24, the compiler evaluates size() before
+// capacity() only if at least 1452 more symbols come before them than with the headers of the game
+// in front (docs/vc6/regalloc.md).
 #include <assert.h>
 #include <list>
 #include <limits>
@@ -281,7 +282,8 @@ public:
 	bool read(std::streambuf& stream);
 	// Version 1 has a name behind the offset.
 	bool read_version(std::streambuf& stream, int version, std::string* name);
-	// Finds out from the names of the layers what they are. Fails if there is no frame, or a layer twice.
+	// Finds out from the names of the layers what they are. Fails if there is no
+	// frame, or a layer twice.
 	bool set_frames(t_bitmap_group_24 const& frames);
 	bool write(std::streambuf& stream) const;
 };
@@ -363,7 +365,8 @@ public:
 		if (layer != 0)
 			layer->draw_to(bitmap, point, opacity);
 	}
-	// The base frame, and the frame on it. The point belongs to the upper left corner of the rectangle.
+	// The base frame, and the frame on it. The point belongs to the upper left
+	// corner of the rectangle.
 	void draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
 	             t_screen_point const& point, int opacity) const
 	{

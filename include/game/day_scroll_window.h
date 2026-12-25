@@ -1,4 +1,5 @@
-// The scroll with the date above the adventure map. It closes and opens again when a new day begins.
+// The scroll with the date above the adventure map. It closes and opens again
+// when a new day begins.
 #ifndef DAY_SCROLL_WINDOW_H
 #define DAY_SCROLL_WINDOW_H
 

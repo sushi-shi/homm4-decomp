@@ -1,7 +1,7 @@
 // How the computer player deals out the creatures of two armies.
 //
-// Evidence: adventure_ai has the bodies, and t_army::do_charm (0x00521780) builds two of them and calls the public functions;
-// so the class stands in a header. The name of the header is ours.
+// Evidence: adventure_ai has the bodies, and t_army::do_charm (0x00521780) builds two of them and
+// calls the public functions; so the class stands in a header. The name of the header is ours.
 #ifndef AI_ARMY_BUILDER_H
 #define AI_ARMY_BUILDER_H
 
@@ -13,7 +13,8 @@
 #include "creature_array.h"
 #include "creature_stack.h"
 
-// Divides the creatures of two armies so that the stronger one becomes as strong as it can. It works with copies.
+// Divides the creatures of two armies so that the stronger one becomes as strong as it
+// can. It works with copies.
 class t_ai_army_builder
 {
 public:

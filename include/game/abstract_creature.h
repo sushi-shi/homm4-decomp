@@ -1,7 +1,7 @@
 // What a stack of creatures and a hero have in common with a creature in combat.
 //
-// Evidence: the order of the virtual functions is that of the table of t_hero in the executable, and the debug map
-// has their names.
+// Evidence: the order of the virtual functions is that of the table of t_hero in the executable,
+// and the debug map has their names.
 #ifndef ABSTRACT_CREATURE_H
 #define ABSTRACT_CREATURE_H
 
@@ -51,7 +51,7 @@ public:
 	virtual int               get_experience_value(int count) const = 0;
 	virtual int               get_hit_points() const = 0;
 	virtual int               get_luck() const = 0;
-	virtual std::string       get_name(bool with_article, int count) const = 0;
+	virtual std::string       get_name(bool with_article, int count = -1) const = 0;
 	virtual int               get_maximum_spell_points() const = 0;
 	virtual int               get_number() const = 0;
 	virtual float             get_offense(bool ranged) const = 0;

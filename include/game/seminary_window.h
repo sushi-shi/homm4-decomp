@@ -1,8 +1,8 @@
-// The window of a university, a war college or a seminary of a town: the heroes of the army and of the town learn the skills
-// that are taught there.
+// The window of a university, a war college or a seminary of a town: the heroes of the army and of
+// the town learn the skills that are taught there.
 //
-// Evidence: the constructor (0x0083d7f0) and the destructor have the members, a t_seminary_window has 0x20c bytes; the debug map
-// has the names of the functions.
+// Evidence: the constructor (0x0083d7f0) and the destructor have the members, a t_seminary_window
+// has 0x20c bytes; the debug map has the names of the functions.
 #ifndef SEMINARY_WINDOW_H
 #define SEMINARY_WINDOW_H
 
@@ -31,7 +31,8 @@ class t_stationary_adventure_object;
 class t_seminary_window : public t_window, public t_adventure_frame_listener
 {
 public:
-	// The other army may be 0. In a town the first one is the garrison and the other one the visiting army.
+	// The other army may be 0. In a town the first one is the garrison and the
+	// other one the visiting army.
 	t_seminary_window(t_creature_array* army, t_creature_array* other_army, t_stationary_adventure_object const& object,
 	                  std::string const& name, std::vector<t_skill_type> const& skill_types, t_window* parent,
 	                  t_adventure_frame* frame);

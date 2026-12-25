@@ -55,8 +55,8 @@ t_basic_dialog::t_basic_dialog(t_window* parent)
 	: t_dialog_box(parent), m_color(0, 0, 0)
 {
 	m_font = get_font(18);
-	m_drop_shadow_color = t_pixel_24(200, 200, 200);
 	m_has_drop_shadow = true;
+	m_drop_shadow_color = t_pixel_24(200, 200, 200);
 	m_has_default_result = false;
 }
 

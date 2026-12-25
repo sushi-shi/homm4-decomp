@@ -1,11 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::set_potion_spell(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_potion_spell_data)	d01c10440820	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_banish::ai_weight(const t_combat_creature &) const	0461098f32bc	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_banish::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	f57de16ca810	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_banish::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_banish::t_banish(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_bind_wounds::ai_weight(const t_combat_creature &) const	470ccbc19e78	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_bind_wounds::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	62134b1a57c3	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_bind_wounds::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_bind_wounds::t_bind_wounds(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
@@ -13,15 +11,12 @@ name	hash	note
 -::t_damage_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	e0d9f192e489	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_damage_spell::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_damage_spell::t_damage_spell(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_exorcism::ai_weight(const t_combat_creature &) const	e0541c869b4c	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_exorcism::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	640f4b365f2c	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_exorcism::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_exorcism::t_exorcism(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_hand_of_death::ai_weight(const t_combat_creature &) const	0ce10ce268e0	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_hand_of_death::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	df6067271728	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_hand_of_death::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_hand_of_death::t_hand_of_death(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_heal::ai_weight(const t_combat_creature &) const	3e40f1d54991	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_heal::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	43477c712cf5	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_heal::t_heal(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_holy_water::ai_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
@@ -30,8 +25,6 @@ name	hash	note
 -::t_incapacitation_factory::create(t_battlefield &, t_spell) const	a7370d25c944	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_incapacitation_factory::t_incapacitation_factory(int)	a3ac9a57a7dc	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_incapacitation_registration::t_incapacitation_registration(t_spell, int)	724dd970d4e0	read with the distances of 2002; conditions that end the function are returns of their own
--::t_incapacitation_spell::ai_weight(const t_combat_creature &) const	6c34a7efebf0	read with the distances of 2002; conditions that end the function are returns of their own
--::t_incapacitation_spell::get_cancel_weight(const t_combat_creature &) const	5031563d3a17	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_incapacitation_spell::t_incapacitation_spell(t_battlefield &, t_spell, int)	229c0b64c4a6	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_magic_leech::ai_weight(const t_combat_creature &) const	ee7c7c42fc3c	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_magic_leech::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	a453ad1fc96c	read with the distances of 2002; conditions that end the function are returns of their own
@@ -40,14 +33,11 @@ name	hash	note
 -::t_mana::ai_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_mana::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	7f6814273f4a	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_mana::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
--::t_mana::t_mana(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_missile_spell::ai_weight(const t_combat_creature &) const	826e97bb9e8d	read with the distances of 2002; conditions that end the function are returns of their own
--::t_missile_spell::cast(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	69d29953e92a	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_missile_spell::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	8f0464952c5e	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_missile_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature>, int)	68c2558bfdb0	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_missile_spell::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_missile_spell::t_missile_spell(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_negative_spell::ai_weight(const t_combat_creature &) const	251b0a1fcb36	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_negative_spell::get_cancel_weight(const t_combat_creature &) const	0141c3d97915	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_negative_spell::t_negative_spell(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_poison_spell::ai_weight(const t_combat_creature &) const	dd2267fd1b67	read with the distances of 2002; conditions that end the function are returns of their own
@@ -59,13 +49,10 @@ name	hash	note
 -::t_potion_missile_spell::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_potion_missile_spell::t_potion_missile_spell(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_powered_blessing::ai_weight(const t_combat_creature &) const	a6a60b621e52	read with the distances of 2002; conditions that end the function are returns of their own
--::t_powered_blessing::get_cancel_weight(const t_combat_creature &) const	8e71bd1708b8	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_powered_blessing::t_powered_blessing(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_self_target_spell::begin_casting()	47e3ff05a9f7	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_self_target_spell::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_self_target_spell::execute(t_combat_creature &)	4d7ca31fb585	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_self_target_spell::generate_combat_ai_action_list(t_combat_ai &)	34f30d09416d	read with the distances of 2002; conditions that end the function are returns of their own
--::t_self_target_spell::get_value(const t_combat_creature &, int) const	f9877817d663	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_self_target_spell::initiate_remote_casting()	6b4c700ca9a6	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_self_target_spell::t_self_target_spell(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_simple_single_target_spell::ai_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
@@ -74,76 +61,51 @@ name	hash	note
 -::t_spell_aging::ai_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_aging::get_cancel_weight(const t_combat_creature &) const	64db30dcc664	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_aging::t_spell_aging(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_anti_magic::ai_weight(const t_combat_creature &) const	c89696976c6a	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_anti_magic::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_anti_magic::get_spell_protection(const t_combat_creature &) const	23d538c5cdd5	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_anti_magic::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	4a02f1008978	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_anti_magic::t_spell_anti_magic(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_berserk::ai_weight(const t_combat_creature &) const	8994e4bcf50b	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_berserk::get_cancel_weight(const t_combat_creature &) const	56d2a519e727	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_berserk::get_weight(const t_combat_creature &, bool) const	378c672497aa	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_berserk::t_spell_berserk(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_bless::ai_weight(const t_combat_creature &) const	750182acc003	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_bless::get_cancel_weight(const t_combat_creature &) const	98424203b601	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_bless::t_spell_bless(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_blessing::get_cancel_weight(const t_combat_creature &) const	8a6423e0fbfe	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_blessing::t_spell_blessing(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_blind::ai_weight(const t_combat_creature &) const	c4065ff4b149	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_blind::get_basic_weight(const t_combat_creature &) const	b0d6705a0a6f	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_blind::get_cancel_weight(const t_combat_creature &) const	f2674cc0342c	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_blind::t_spell_blind(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_bloodlust::ai_weight(const t_combat_creature &) const	1dc46267d422	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_bloodlust::get_cancel_weight(const t_combat_creature &) const	797f25d6817e	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_bloodlust::t_spell_bloodlust(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_blur::ai_weight(const t_combat_creature &) const	36ac023acbd1	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_blur::get_cancel_weight(const t_combat_creature &) const	598531fc614c	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_blur::t_spell_blur(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_cancellation::ai_weight(const t_combat_creature &) const	5fae5ebb9e67	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_cancellation::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_cancellation::t_spell_cancellation(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_cowardice::ai_weight(const t_combat_creature &) const	b21660b89680	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_cowardice::get_cancel_weight(const t_combat_creature &) const	965e5606adbb	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_cowardice::get_value(const t_combat_creature &) const	7a59ed637c2b	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_cowardice::t_spell_cowardice(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_curse::ai_weight(const t_combat_creature &) const	bece43775eb4	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_curse::get_cancel_weight(const t_combat_creature &) const	fb334eb32c2b	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_curse::t_spell_curse(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_dispel::ai_weight(const t_combat_creature &) const	9c10dc75e25f	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_dispel::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_dispel::t_spell_dispel(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_disrupting_ray::get_value(const t_combat_creature &) const	29a7f7dda658	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_disrupting_ray::t_spell_disrupting_ray(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_dragon_strength::t_spell_dragon_strength(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_fear::ai_weight(const t_combat_creature &) const	3f4484211145	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_fear::t_spell_fear(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_fire_aura::get_value(const t_combat_creature &, int) const	2941eda9d4fa	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_fire_aura::t_spell_fire_aura(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_first_strike::ai_weight(const t_combat_creature &) const	ffb476b0f88e	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_first_strike::get_cancel_weight(const t_combat_creature &) const	05635eae160a	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_first_strike::get_value(const t_combat_creature &) const	b0afe649bb2d	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_first_strike::t_spell_first_strike(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_flight::ai_weight(const t_combat_creature &) const	8d84fa05b512	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_flight::get_cancel_weight(const t_combat_creature &) const	5af4ee4cdfc5	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_flight::get_value(const t_combat_creature &) const	ab0a00dda08d	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_flight::t_spell_flight(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_forgetfulness::ai_weight(const t_combat_creature &) const	9f21b4a03baf	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_forgetfulness::get_cancel_weight(const t_combat_creature &) const	6867fe23a638	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_forgetfulness::t_spell_forgetfulness(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_fortune::ai_weight(const t_combat_creature &) const	d0917ab908c3	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_fortune::get_cancel_weight(const t_combat_creature &) const	e76400038e4b	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_fortune::t_spell_fortune(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_freezing_attack::ai_weight(const t_combat_creature &) const	36a3e4c65bf9	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_freezing_attack::t_spell_freezing_attack(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_giant_strength::t_spell_giant_strength(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_guardian_angel::ai_weight(const t_combat_creature &) const	a624fae95a3e	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_guardian_angel::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	e612061d9809	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_guardian_angel::get_value(const t_combat_creature &, int) const	bd0b1cb9d661	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_guardian_angel::t_spell_guardian_angel(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_haste::ai_weight(const t_combat_creature &) const	c66ad9c5630c	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_haste::get_cancel_weight(const t_combat_creature &) const	ef4d846fa8b4	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_haste::t_spell_haste(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_hypnotize::ai_weight(const t_combat_creature &) const	0a2e9d4fa7c8	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_hypnotize::get_cancel_weight(const t_combat_creature &) const	0d4bb5be99ba	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_hypnotize::t_spell_hypnotize(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_mirth::ai_weight(const t_combat_creature &) const	6851a8bd7209	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_mirth::get_cancel_weight(const t_combat_creature &) const	13c51d9fc9b6	read with the distances of 2002; conditions that end the function are returns of their own
@@ -151,52 +113,32 @@ name	hash	note
 -::t_spell_misfortune::ai_weight(const t_combat_creature &) const	5fa1df215b98	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_misfortune::get_cancel_weight(const t_combat_creature &) const	383a5c4436ac	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_misfortune::t_spell_misfortune(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_power_drain::ai_weight(const t_combat_creature &) const	09c0c467c3a9	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_power_drain::get_cancel_weight(const t_combat_creature &) const	3c647d587dc5	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_power_drain::t_spell_power_drain(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_precision::ai_weight(const t_combat_creature &) const	d949180459f5	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_precision::get_cancel_weight(const t_combat_creature &) const	ec61acbcab28	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_precision::get_value(const t_combat_creature &, const t_abstract_creature &) const	369df7f37abe	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_precision::t_spell_precision(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_reflexes::ai_weight(const t_combat_creature &) const	bea88163aba6	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_reflexes::get_cancel_weight(const t_combat_creature &) const	186ea3046810	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_reflexes::t_spell_reflexes(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_regeneration::get_value(const t_combat_creature &, int) const	d5f5443fec53	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_regeneration::t_spell_regeneration(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_retribution::get_value(const t_combat_creature &, int) const	2c881089f437	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_retribution::t_spell_retribution(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_slayer::ai_weight(const t_combat_creature &) const	fbe506e52f83	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_slayer::get_cancel_weight(const t_combat_creature &) const	b217daab55cd	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_slayer::get_value(const t_combat_creature &) const	57045885597b	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_slayer::get_value(const t_combat_creature &, bool) const	714243fa14dd	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_slayer::t_spell_slayer(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_slow::ai_weight(const t_combat_creature &) const	a68e24bbb6f8	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_slow::get_cancel_weight(const t_combat_creature &) const	32babb60fca4	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_slow::t_spell_slow(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_song_of_peace::get_value(const t_combat_creature &) const	76cfbff85597	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_song_of_peace::t_spell_song_of_peace(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_sorrow::ai_weight(const t_combat_creature &) const	52faeb2f6304	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_sorrow::get_cancel_weight(const t_combat_creature &) const	233e6d36190a	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_sorrow::t_spell_sorrow(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_spell_shackle::get_value(const t_combat_creature &) const	c324c461c8c8	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_spell_shackle::t_spell_spell_shackle(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_toughness::t_spell_toughness(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_vampiric_touch::ai_weight(const t_combat_creature &) const	b27bb6187e59	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_vampiric_touch::t_spell_vampiric_touch(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_ward::ai_weight(const t_combat_creature &) const	82fefe3cdf91	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_ward::get_cancel_weight(const t_combat_creature &) const	1d9bcbc6d7c7	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_ward::get_spell_protection(const t_combat_creature &) const	309201a384fb	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_ward::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	d98817f56acb	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_ward::t_spell_ward(t_battlefield &, t_spell, t_town_type)	752f548c42e6	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_weakness::ai_weight(const t_combat_creature &) const	615759f51e1d	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_weakness::get_cancel_weight(const t_combat_creature &) const	8ab075bee67c	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_weakness::t_spell_weakness(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_strength_spell::ai_weight(const t_combat_creature &) const	1a85842800a9	read with the distances of 2002; conditions that end the function are returns of their own
--::t_strength_spell::get_cancel_weight(const t_combat_creature &) const	37ef1619abe0	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_strength_spell::t_strength_spell(t_battlefield &, t_spell, double, double)	7dbd1b5f161c	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_town_gate::ai_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
--::t_town_gate::begin_casting()	0ad05d811433	read with the distances of 2002; conditions that end the function are returns of their own
--::t_town_gate::begin_remote_casting(const std::list<t_combat_target> &)	39d846ec25f9	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_town_gate::execute(t_combat_creature &)	28ace13ca101	one condition with && and ++iterator as 2002's distances want; exact with SP5 and RTM
 -::t_town_gate::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_town_gate::initiate_remote_casting()	6b4c700ca9a6	read with the distances of 2002; conditions that end the function are returns of their own
@@ -204,19 +146,76 @@ name	hash	note
 -::t_ward_factory::create(t_battlefield &, t_spell) const	00f5ba55f6ae	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_ward_factory::t_ward_factory(t_town_type)	63c85d864fcb	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_ward_registration::t_ward_registration(t_spell, t_town_type)	a656c4433d7f	read with the distances of 2002; conditions that end the function are returns of their own
-get_enemy_alignment_ratio(t_battlefield &, bool, t_town_type)	dab3317691da	read with the distances of 2002; conditions that end the function are returns of their own
-get_poison_value(const t_combat_creature &, int)	d74f9e40f1ee	read with the distances of 2002; conditions that end the function are returns of their own
-get_spell_cost_per_turn(const t_combat_creature &)	0cb9bb00d997	read with the distances of 2002; conditions that end the function are returns of their own
-get_spell_protection_value(const t_combat_creature &, const t_combat_creature &, t_spell, double, double)	4a1fb058b59f	read with the distances of 2002; conditions that end the function are returns of their own
-t_combat_spell_single_target::begin_casting()	655ca2a56f53	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::begin_remote_casting(const t_combat_target_list &)	4f9987ce8a51	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::can_cast(const t_screen_point &) const	1ab83ccc950f	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	a4066159e187	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	0464e1cced38	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::execute(t_combat_creature &)	de9ad8efa471	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::execute_mirror_spell(t_counted_ptr<t_combat_creature>, int)	c3097db7db85	read with the distances of 2002; conditions that end the function are returns of their own
-t_combat_spell_single_target::generate_combat_ai_action_list(t_combat_ai &)	c9678d8aebb4	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::get_spell_cursor() const	64ec1fbc7fb4	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::initiate_remote_casting()	d2cb1c576e73	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::left_click(const t_screen_point &)	65e433d669d8	read with the distances of 2002; conditions that end the function are returns of their own
-t_combat_spell_single_target::mouse_move(const t_screen_point &, std::string &)	88cb1ea5f467	read with the distances of 2002; conditions that end the function are returns of their own
+-::set_potion_spell(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_potion_spell_data)	e8797c279663	every distance of 2002: get_cell(position) stands in the call
+-::t_bind_wounds::ai_weight(const t_combat_creature &) const	16a51e9b9f30	every distance of 2002: battlefield, cache and losses are named, the power is the first operand
+-::t_exorcism::ai_weight(const t_combat_creature &) const	c4cabffac311	every distance of 2002: active_spells is named, spell is declared in front of the loop, spell++, and an assert that the spell is active on the target
+-::t_hand_of_death::ai_weight(const t_combat_creature &) const	45c3fa30eeb9	every distance of 2002: the power is the first operand
+-::t_heal::ai_weight(const t_combat_creature &) const	f4ef2118f8fe	every distance of 2002: cache and losses are named
+-::t_incapacitation_spell::ai_weight(const t_combat_creature &) const	73263f292a56	every distance of 2002: early returns of their own
+-::t_incapacitation_spell::get_cancel_weight(const t_combat_creature &) const	bf073a96284a	every distance of 2002: value per action * duration in one expression, no named duration
+-::t_mana::t_mana(t_battlefield &, t_spell)	b4f911769096	every distance of 2002: it asserts that the spell is mana (cmp with a byte, then the call of the assert)
+-::t_missile_spell::cast(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	3245a97b5ef8	every distance of 2002: is_potion() was written out here
+-::t_negative_spell::ai_weight(const t_combat_creature &) const	83e854e9870b	every distance of 2002: early returns of their own
+-::t_powered_blessing::get_cancel_weight(const t_combat_creature &) const	e8d572adcaaf	every distance of 2002: the power is named
+-::t_self_target_spell::begin_casting()	47e3ff05a9f7	every distance of 2002 except ok_dialog (15 for 13: a parameter more in Complete)
+-::t_self_target_spell::get_value(const t_combat_creature &, int) const	5c4543ef3aa5	2002 calls one function more, first of all (36 to the check of its stack, as for a virtual function without parameters, then its result is stored: get_hit_points as in regeneration would fit); Complete does not call it; all the rest is equal
+-::t_spell_anti_magic::ai_weight(const t_combat_creature &) const	bd8bd252edbe	2002 has a second iterator that nothing uses and one return expression; it calls get_friendly_weighing_factor with m_battlefield (7 bytes, not 4) and has no reference in front (9 bytes fewer), but then the frame is 8 bytes smaller with SP5 (57 instructions; RTM is exact)
+-::t_spell_anti_magic::get_spell_protection(const t_combat_creature &) const	2fd1febf651b	every distance of 2002: ++iterator, result behind the iterators
+-::t_spell_anti_magic::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	7c7de786acd5	every distance of 2002: the value per hit is called first
+-::t_spell_berserk::get_weight(const t_combat_creature &, bool) const	95cbc79833aa	same calls and statements as 2002; 9 bytes are the place of `this` in the frame: it uses it three times with 3 bytes, we with 6
+-::t_spell_blind::ai_weight(const t_combat_creature &) const	ef05fd58d936	every distance of 2002: one || return, the weight stands in front of the chance
+-::t_spell_blind::get_cancel_weight(const t_combat_creature &) const	a3b41fe3ff11	every distance of 2002: value is set in both arms and returned once
+-::t_spell_bloodlust::ai_weight(const t_combat_creature &) const	df5350057dcd	every distance of 2002: the result is named before it is returned
+-::t_spell_blur::get_cancel_weight(const t_combat_creature &) const	119f049cad29	every distance of 2002: value = -value * factor, one return
+-::t_spell_cancellation::ai_weight(const t_combat_creature &) const	e2bd49dd461c	every distance of 2002: size is named, ++spell, and an assert that the spell is active on the target
+-::t_spell_cowardice::ai_weight(const t_combat_creature &) const	9b4dfdb9ed87	every distance of 2002: the value stands in front of the chance
+-::t_spell_cowardice::get_cancel_weight(const t_combat_creature &) const	90e93b4fb962	every distance of 2002: return -value
+-::t_spell_cowardice::get_value(const t_combat_creature &) const	7cc81cde427d	every distance of 2002: early returns of their own, ++iterator
+-::t_spell_curse::ai_weight(const t_combat_creature &) const	edd9b8ac826e	every distance of 2002: early returns of their own, the chance is called last in the expression
+-::t_spell_dispel::ai_weight(const t_combat_creature &) const	57ce93e85ba2	every distance of 2002: active_spells is named, ++spell
+-::t_spell_disrupting_ray::get_value(const t_combat_creature &) const	a38672c4464f	every distance of 2002: the sum is named before it is returned
+-::t_spell_fire_aura::get_value(const t_combat_creature &, int) const	5f2786313973	every distance of 2002: damage is the first operand of melee_value
+-::t_spell_first_strike::get_value(const t_combat_creature &) const	b0afe649bb2d	OPEN, 0x5f bytes: 2002 has three calls more between get_closest and get_cell_position (distances 12, d, 20, then 1a as here), and the frame is over 0x80 bytes; its first has_ability has 5 bytes more in front
+-::t_spell_flight::get_value(const t_combat_creature &) const	b713ec7fd5d5	every distance of 2002: the value per hit is called first, the cache is named
+-::t_spell_forgetfulness::ai_weight(const t_combat_creature &) const	a65d9c96a7f3	every distance of 2002: early returns, the battlefield is named, the bonus is called in front of the chance
+-::t_spell_freezing_attack::ai_weight(const t_combat_creature &) const	36a3e4c65bf9	every distance of 2002: ++iterator
+-::t_spell_guardian_angel::get_value(const t_combat_creature &, int) const	64511a4ecc74	every distance of 2002: the battlefield is named, value *= factor
+-::t_spell_haste::ai_weight(const t_combat_creature &) const	a7df0f833639	every distance of 2002: early returns, the value of the movement is called first
+-::t_spell_haste::get_cancel_weight(const t_combat_creature &) const	d1cf9b96c81c	every distance of 2002: the value of the movement is called first
+-::t_spell_hypnotize::ai_weight(const t_combat_creature &) const	b888351f3668	every distance of 2002: one constant, * 0.06
+-::t_spell_hypnotize::get_cancel_weight(const t_combat_creature &) const	7ab310f56e09	every distance of 2002: one expression, no named duration
+-::t_spell_power_drain::ai_weight(const t_combat_creature &) const	f516d624d115	every distance of 2002: new_turns is set and then halved, the difference of the values is the first operand; `turns /= cost` as a statement of its own fits as well as the halving
+-::t_spell_power_drain::get_cancel_weight(const t_combat_creature &) const	256515b82302	every distance of 2002: new_turns is set and then doubled, the difference of the values is the first operand; `turns /= cost` fits as well
+-::t_spell_precision::get_value(const t_combat_creature &, const t_abstract_creature &) const	ea1f104180f8	every distance of 2002: bonus /= battle_length, and `if (...) {...} else continue;` for the best effect
+-::t_spell_reflexes::ai_weight(const t_combat_creature &) const	eb61fc2a3e2c	every distance of 2002: own_value is one expression, value per hit * number * hit points
+-::t_spell_reflexes::get_cancel_weight(const t_combat_creature &) const	e6cf120b9b90	every distance of 2002: value *= number * offense * 0.5 * reduction
+-::t_spell_regeneration::get_value(const t_combat_creature &, int) const	b4e2bff6ba7b	every distance of 2002: the battlefield is named
+-::t_spell_retribution::get_value(const t_combat_creature &, int) const	ea4bac9bd6ef	every distance of 2002: ++iterator, best_value is set before it is returned
+-::t_spell_slow::ai_weight(const t_combat_creature &) const	bd64310b7f28	every distance of 2002: early returns, the value of the movement first, -value * chance * 0.01
+-::t_spell_slow::get_cancel_weight(const t_combat_creature &) const	5ad1c6a138f3	every distance of 2002: the value of the movement is called first
+-::t_spell_song_of_peace::get_value(const t_combat_creature &) const	d104c3634402	2002 has 6 bytes more between get_ai_value_per_action and get_data_cache (1a for 14), no call; a multiplication by a constant would have this size, Complete has none; all the rest is equal
+-::t_spell_spell_shackle::get_value(const t_combat_creature &) const	b3428f7ab23e	every distance of 2002: early returns, one test for both values, cost is named, damage is the first operand
+-::t_spell_vampiric_touch::ai_weight(const t_combat_creature &) const	a34827b9872a	as long as 2002; it calls the offense before the attacks (31, 10, 1d, 24, 1d for 1b, 2c, 24, 14, 20). `average * offense * (attacks + 1) * 0.5 * reduction * number` has every distance of 2002, but then SP5 and RTM call the offense first and 22 instructions differ: Complete has another order
+-::t_spell_ward::ai_weight(const t_combat_creature &) const	e29460536088	every distance of 2002: value += protection, then return
+-::t_spell_ward::get_spell_protection(const t_combat_creature &) const	59886a6a8e26	every distance of 2002: ++iterator, result behind the iterators
+-::t_spell_ward::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	003694e52b10	every distance of 2002: the value per hit is called first
+-::t_spell_weakness::ai_weight(const t_combat_creature &) const	e63662a2db27	every distance of 2002: early returns, decrease is named, the chance is called last
+-::t_spell_weakness::get_cancel_weight(const t_combat_creature &) const	55bdcf211b04	every distance of 2002: * 0.5 * 0.25, not * 0.125 (h4-tidy2 found this cause)
+-::t_strength_spell::get_cancel_weight(const t_combat_creature &) const	ad304c0ab524	every distance of 2002: value = -value * factor, one return
+-::t_town_gate::begin_casting()	0ad05d811433	2002 is 0x28 shorter and asks for the state of the gate through other calls (after get_controller: f, 8, 11, then begin_spell at 25); Complete changed the data of t_combat_escape_data; the texts below it are string constants there in other places
+get_enemy_alignment_ratio(t_battlefield &, bool, t_town_type)	167b3206d925	every distance of 2002: ++iterator, the totals stand behind the iterators, continue for another alignment
+get_poison_value(const t_combat_creature &, int)	8e729356986d	every distance of 2002: the free spellcasting_is_worthwhile, no named defender
+get_spell_cost_per_turn(const t_combat_creature &)	9ed09929bbed	every distance of 2002: continue for a spell that the creature cannot cast
+get_spell_protection_value(const t_combat_creature &, const t_combat_creature &, t_spell, double, double)	9a9bc573e410	every distance of 2002: value += in both tests of the curse
+t_combat_spell_single_target::begin_casting()	6761e41ce3a5	every distance of 2002 except the last ok_dialog (15 for 13: a parameter more in Complete); the assert on m_target and is_potion are from its distances
+t_combat_spell_single_target::generate_combat_ai_action_list(t_combat_ai &)	20d009948c7f	every distance of 2002: the battlefield is taken in front of the iterators
+t_combat_spell_single_target::mouse_move(const t_screen_point &, std::string &)	d154c6fb8da4	every distance of 2002: return cursor of its own for no creature, else for the cursor that says no

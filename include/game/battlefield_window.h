@@ -12,7 +12,6 @@
 #include <string>
 #include <vector>
 
-#include "abstract_bitmap.h"
 #include "battlefield.h"
 #include "battlefield_preset_map_in_game.h"
 #include "cached_ptr.h"
@@ -20,6 +19,7 @@
 #include "combat_object_list.h"
 #include "counted_ptr.h"
 #include "owned_ptr.h"
+#include "paint_surface.h"
 #include "screen_point.h"
 #include "window.h"
 

@@ -27,17 +27,7 @@ public:
 
 private:
 	static std::string build_msg();
-	// The debug build names the class in the text. The texts are ours.
-	static std::string build_msg(std::string const& reason)
-	{
-#ifdef _DEBUG
-		if (reason.size() == 0)
-			return format_string("The constructor of %s failed.", typeid(t_type).name());
-		return format_string("The constructor of %s failed: %s", typeid(t_type).name(), reason.c_str());
-#else
-		return reason;
-#endif
-	}
+	static std::string build_msg(std::string const& reason);
 };
 
 template <class t_type, class t_base>
@@ -47,6 +37,19 @@ inline std::string t_constructor_failure<t_type, t_base>::build_msg()
 	return build_msg(std::string());
 #else
 	return std::string();
+#endif
+}
+
+// The debug build names the class in the text. The texts are ours.
+template <class t_type, class t_base>
+inline std::string t_constructor_failure<t_type, t_base>::build_msg(std::string const& reason)
+{
+#ifdef _DEBUG
+	if (reason.size() == 0)
+		return format_string("The constructor of %s failed.", typeid(t_type).name());
+	return format_string("The constructor of %s failed: %s", typeid(t_type).name(), reason.c_str());
+#else
+	return reason;
 #endif
 }
 

@@ -16,7 +16,6 @@ mac	rva	name	how
 0x1b30	0xdc40	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z	read
 0x1c70	-	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV?$allocator@D@1@@Z	calls
 0x1d90	0x1ce0	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z	calls
-0x1f30	0x6d240	?test@?$bitset@$0LM@@std@@QBE_NI@Z	calls
 0x2340	0xee10	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z	calls
 0x2900	0xbdb0	?get_damage_spell_weight@@YANABVt_combat_creature@@0W4t_spell@@@Z	calls
 0x2b60	0xbc10	?get_cancel_value@@YANAAVt_battlefield@@ABVt_combat_creature@@ABVt_spell_list@@@Z	calls
@@ -1202,7 +1201,6 @@ mac	rva	name	how
 0xe1b70	0xcab30	?read_old_timed_event@?%C:\Work\game\adventure_map.cpp2581117314@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@HAAVt_global_timed_event@@@Z	unit
 0xe20f0	-	??4?$t_counted_const_ptr@Vt_carryover_data@@@@QAEAAV0@ABV0@@Z	calls
 0xe2210	0x2eb170	?resize@?$vector@HV?$allocator@H@std@@@std@@QAEXIABH@Z	calls
-0xe22f0	-	?has_ability@t_creature_traits@@QBE_NW4t_creature_ability@@@Z	calls
 0xe2320	-	??S?$bitset@$0CE@@std@@QBE?AV01@XZ	calls
 0xe2480	-	?any@?$bitset@$0PI@@std@@QBE_NXZ	calls
 0xe2530	-	?square@@YAHABH@Z	calls
@@ -2422,7 +2420,6 @@ mac	rva	name	how
 0x1c57e0	0x1a2bd0	?enable@t_button_group@@QAEXH_N@Z	calls
 0x1c5830	0x1a2b90	?enable@t_button_group@@QAEX_N@Z	calls
 0x1c58c0	0x1a2af0	?clicked@t_button_group@@IAEXPAVt_button@@V?$t_handler_1@PAVt_button@@@@@Z	unit
-0x1c5de0	0x1a29a0	?add@t_button_group@@QAEXPAVt_toggle_button@@@Z	unit
 0x1c6170	0x1a2d90	??R?$t_bound_handler_2@Vt_button_group@@PAVt_button@@V?$t_handler_1@PAVt_button@@@@@@UAEXPAVt_button@@V?$t_handler_1@PAVt_button@@@@@Z	table
 0x1c66a0	0x1a2e60	??R?$t_add_2nd_handler_1@PAVt_button@@V?$t_handler_1@PAVt_button@@@@@@UAEXPAVt_button@@@Z	table
 0x1c6a50	-	?close_dialog@t_buy_building_detail@@UAEXXZ	table
@@ -8392,3 +8389,7 @@ mac	rva	name	how
 0x642dd0	-	??1?$t_owned_array@G@@QAE@XZ	calls
 0xff60	0x18b90	?test@?$bitset@$0CL@@std@@QBE_NI@Z	read
 0x5c66f0	0x46d9f0	?add_artifact@t_spellbook_window@@IAEXABVt_artifact@@W4t_artifact_slot@@HABVt_spell_tester@@@Z	read
+0x1c5970	0x1a29a0	?add@t_button_group@@QAEXPAVt_toggle_button@@@Z	read
+0x56c7c0	0xf0f00	?get@@YAHAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	read
+0x56c830	0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABH@Z	read
+0xe22f0	0x6d240	?test@?$bitset@$0LM@@std@@QBE_NI@Z	read

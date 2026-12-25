@@ -34,9 +34,11 @@ them, and kept their data behind that of windows_game, the last C++ object:
     0xa87ac4    80 00 00 ... (64 bytes)                    the padding of MD5
     0xa87b04    1
 
-What they imported counts, too. LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those that it drops later included. The
-order of the original's import tables comes out for one set of dropped imports that also has the Rich header's sum: 13 of
-WSOCK32, 3 of KERNEL32 behind CreateProcessA, one each of USER32, ole32 and mss32, and 7 that the libraries need.
+What they imported counts, too. LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those included that it drops later.
+The order of the original's import tables comes out for few sets of dropped imports, and one of them has the Rich header's sum, if
+one import of DirectX is in the old form: 13 of WSOCK32, 3 of KERNEL32 behind CreateProcessA, one each of USER32, ole32 and mss32,
+and 7 that the libraries need. LIBCMT's strncpy, tolower, strchr and clock stand right in front of the entry point: these
+objects were the first to name them, as the last on the line. clock brings GetSystemTimeAsFileTime into the import table.
 
     cause of an unresolved symbol
     wrong name     we have the function or variable with another type or as a static, and the map of 2002 does not know this name

@@ -13,6 +13,7 @@
 #include "combat_obstacle_placer.h"
 #include "combat_spell_cell_target.h"
 #include "combat_spell_registration.h"
+#include "compound_object_model.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "spell_actor_animation.h"

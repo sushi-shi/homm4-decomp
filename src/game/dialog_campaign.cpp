@@ -23,6 +23,7 @@
 #include "owned_ptr.h"
 #include "scenario_cut_scene_id.h"
 #include "sound_cache.h"
+#include "sound.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"
 #include "text_window.h"

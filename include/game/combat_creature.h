@@ -65,6 +65,12 @@ class t_spell_list : public std::list<t_spell>
 {
 }; // SIZE(t_spell_list, 0xc)
 
+struct t_creature_influence;
+
+class t_influence_list : public std::list< t_counted_ptr<t_creature_influence> >
+{
+}; // SIZE(t_influence_list, 0xc)
+
 // What a creature gets from another one that stands near it.
 struct t_creature_influence_bonus
 {
@@ -89,12 +95,6 @@ struct t_creature_influence_bonus
 	int                                    tactics_move;
 	int                                    tactics_speed;
 }; // SIZE(t_creature_influence_bonus, 0x6c)
-
-struct t_creature_influence;
-
-class t_influence_list : public std::list< t_counted_ptr<t_creature_influence> >
-{
-}; // SIZE(t_influence_list, 0xc)
 
 // One end of an influence. Both creatures keep one in a list, and each knows its counterpart there.
 struct t_creature_influence : public t_counted_object, public t_creature_influence_bonus

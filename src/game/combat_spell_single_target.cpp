@@ -216,8 +216,8 @@ t_spell const k_simple_spells[] = {k_spell_fire_resistance, k_spell_luck, k_spel
                                    k_spell_morale, k_spell_pain_mirror, k_spell_poison_attack, k_spell_quickness,
                                    k_spell_speed, k_spell_strength, k_spell_terrain_walk};
 
-t_combat_spell_registration<t_simple_single_target_spell> const k_simple_registration(k_simple_spells,
-                                                                                     ELEMENTS_OF(k_simple_spells));
+t_combat_spell_registration<t_simple_single_target_spell> const k_simple_register(k_simple_spells,
+                                                                                  ELEMENTS_OF(k_simple_spells));
 }
 
 namespace
@@ -2563,7 +2563,7 @@ protected:
 	double get_value(t_combat_creature const& target, t_abstract_creature const& creature) const;
 }; // SIZE(t_spell_precision, 0x3c)
 
-t_combat_spell_registration<t_spell_precision> const k_precision_registration(k_spell_precision);
+t_combat_spell_registration<t_spell_precision> const k_precision_register(k_spell_precision);
 }
 
 VA(0x0061bb60, 0x24)
@@ -2780,7 +2780,7 @@ public:
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 }; // SIZE(t_exorcism, 0x3c)
 
-t_combat_spell_registration<t_exorcism> const k_exorcism_registration(k_spell_exorcism);
+t_combat_spell_registration<t_exorcism> const k_exorcism_register(k_spell_exorcism);
 }
 
 t_exorcism::t_exorcism(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
@@ -3002,7 +3002,7 @@ public:
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 }; // SIZE(t_hand_of_death, 0x3c)
 
-t_combat_spell_registration<t_hand_of_death> const k_hand_of_death_registration(k_spell_hand_of_death);
+t_combat_spell_registration<t_hand_of_death> const k_hand_of_death_register(k_spell_hand_of_death);
 }
 
 VA(0x0061d550, 0xe7)

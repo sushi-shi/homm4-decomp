@@ -3476,17 +3476,17 @@ void t_town::use_up_mana_vortex()
 }
 
 DATA(0x00acfa28)
-static t_external_string const k_killed_both_victor("caravan_arrived.killed_both_victor");
+static t_external_string const k_arrived_caravan_killed_both_victor("caravan_arrived.killed_both_victor");
 DATA(0x00acfa10)
-static t_external_string const k_killed_both_loser("caravan_arrived.killed_both_loser");
+static t_external_string const k_arrived_caravan_killed_both_loser("caravan_arrived.killed_both_loser");
 DATA(0x00acf9f8)
-static t_external_string const k_killed_heroes_victor("caravan_arrived.killed_heroes_victor");
+static t_external_string const k_arrived_caravan_killed_heroes_victor("caravan_arrived.killed_heroes_victor");
 DATA(0x00acf9e0)
-static t_external_string const k_killed_heroes_loser("caravan_arrived.killed_heroes_loser");
+static t_external_string const k_arrived_caravan_killed_heroes_loser("caravan_arrived.killed_heroes_loser");
 DATA(0x00acf9c8)
-static t_external_string const k_killed_creatures_victor("caravan_arrived.killed_creatures_victor");
+static t_external_string const k_arrived_caravan_killed_creatures_victor("caravan_arrived.killed_creatures_victor");
 DATA(0x00acf9b0)
-static t_external_string const k_killed_creatures_loser("caravan_arrived.killed_creatures_loser");
+static t_external_string const k_arrived_caravan_killed_creatures_loser("caravan_arrived.killed_creatures_loser");
 
 namespace
 {
@@ -3577,24 +3577,24 @@ void t_town::kill_arrived_caravans(t_army* army)
 				if (killed_creatures)
 				{
 					if (victor_is_local)
-						text = replacer(k_killed_both_victor);
+						text = replacer(k_arrived_caravan_killed_both_victor);
 					else
-						text = replacer(k_killed_both_loser);
+						text = replacer(k_arrived_caravan_killed_both_loser);
 				}
 				else
 				{
 					if (victor_is_local)
-						text = replacer(k_killed_heroes_victor);
+						text = replacer(k_arrived_caravan_killed_heroes_victor);
 					else
-						text = replacer(k_killed_heroes_loser);
+						text = replacer(k_arrived_caravan_killed_heroes_loser);
 				}
 			}
 			else
 			{
 				if (victor_is_local)
-					text = replacer(k_killed_creatures_victor);
+					text = replacer(k_arrived_caravan_killed_creatures_victor);
 				else
-					text = replacer(k_killed_creatures_loser);
+					text = replacer(k_arrived_caravan_killed_creatures_loser);
 			}
 			ok_dialog(text);
 		}
@@ -3674,12 +3674,12 @@ void receive_killed_caravans(t_network_message* message)
 		if (killed_heroes)
 		{
 			if (killed_creatures)
-				text = replacer(k_killed_both_loser);
+				text = replacer(k_arrived_caravan_killed_both_loser);
 			else
-				text = replacer(k_killed_heroes_loser);
+				text = replacer(k_arrived_caravan_killed_heroes_loser);
 		}
 		else
-			text = replacer(k_killed_creatures_loser);
+			text = replacer(k_arrived_caravan_killed_creatures_loser);
 		ok_dialog(text);
 	}
 	catch (std::exception& error)

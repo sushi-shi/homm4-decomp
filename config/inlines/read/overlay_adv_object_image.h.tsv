@@ -1,0 +1,26 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_overlay_adv_object_image_base::build_subimage_vector(int, int)	58eb32df727b	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base::get_image_rect() const	c3cf6b195f89	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base::get_subimage(int) const	80d42e981e27	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base::get_subimage_count() const	7919142575da	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base::on_rect_changed(const t_screen_rect &, const t_screen_rect &)	c91b23ed41ca	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base::t_overlay_adv_object_image_base<t_base, t_image, t_subimage>(const t_base &, const t_image &)	2bbad7f92ef4	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base::t_overlay_adv_object_image_base<t_base, t_image, t_subimage>(const t_image &)	e198ccb409aa	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base::t_overlay_adv_object_image_base<t_base, t_image, t_subimage>(const t_overlay_adv_object_image_base<t_base, t_image, t_subimage> &, const t_image &)	924658b06718	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base::t_overlay_adv_object_image_base<t_base, t_image, t_subimage>(const t_overlay_adv_object_image_base<t_other_base, t_other_image, t_other_subimage> &, const t_image &)	2bbad7f92ef4	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::get_left_col(int)	757c4b59263c	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::get_left_column() const	5ef264221a6a	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::get_right_col(int)	fbdc4b519f75	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::get_right_column() const	3f72152ab8ed	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::t_overlay_adv_object_image_base_base()	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_image_base_base::~t_overlay_adv_object_image_base_base()	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage::t_overlay_adv_object_subimage(const t_overlay_adv_object_image &, int)	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage_24::t_overlay_adv_object_subimage_24(const t_overlay_adv_object_image_24 &, int)	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage_base::get_column() const	e04d35b9d832	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage_base::get_depth_offset() const	baefe1a1ed2d	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage_base::get_image() const	88e6363415ac	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage_base::get_rect() const	baefe1a1ed2d	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage_base::get_rect(int) const	baefe1a1ed2d	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage_base::is_underlay() const	471923a36e09	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_overlay_adv_object_subimage_base::t_overlay_adv_object_subimage_base<t_base, t_image>(const t_image &, int)	27249def7959	h4-combatwin	nothing proposed, nothing found; as in 2002

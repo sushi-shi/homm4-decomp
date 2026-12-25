@@ -275,6 +275,8 @@ class Patterns:
         self.values, self.runs, self.count = defaultdict(list), defaultdict(list), 0
         seen = {}
         for one in found:
+            if not one.trees:                               # `return;`: nothing that could be found
+                continue
             first = one.trees[0]
             if one.weight < least or first[0] == "$" or not any(map(is_open, one.trees)):
                 continue

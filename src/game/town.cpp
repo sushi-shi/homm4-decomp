@@ -3465,7 +3465,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 	{
 		t_adv_map_point position = army->get_position();
 
-		hero->hero->execute_script(k_hero_event_killed,
+		hero->hero->execute_script(k_hero_event_lose_combat,
 		                           t_script_context_hero(map.get(), hero->hero, hero->caravan.get(), hero->caravan->get_owner(),
 		                                                 army, get_owner(), &position));
 		if (map->is_game_over())

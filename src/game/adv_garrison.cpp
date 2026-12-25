@@ -91,7 +91,7 @@ void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point
 			creatures = 0;
 		}
 
-		execute_hero_script(k_hero_event_battle_won,
+		execute_hero_script(k_hero_event_win_combat,
 		                    t_script_context_hero(map.get(), 0, creatures, army_owner, this, get_owner(), 0), 0);
 		if (map->is_game_over())
 			return;

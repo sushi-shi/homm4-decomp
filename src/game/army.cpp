@@ -823,10 +823,10 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 	{
 		if (m_is_graveyard)
 			return;
-		execute_script(k_army_event_0, army);
+		execute_script(k_army_event_begin_combat, army);
 		if (get_map()->is_game_over())
 			return;
-		army->execute_script(k_army_event_0, this);
+		army->execute_script(k_army_event_begin_combat, this);
 		if (get_map()->is_game_over())
 			return;
 		if (army->has_action(k_adv_actor_action_attack))
@@ -914,23 +914,23 @@ void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 	if (result == k_combat_result_both_lost)
 	{
 		if (!m_map->is_game_over())
-			execute_script(k_army_event_defeated, army);
+			execute_script(k_army_event_lose_combat, army);
 		if (!m_map->is_game_over())
-			army->execute_script(k_army_event_defeated, this);
+			army->execute_script(k_army_event_lose_combat, this);
 	}
 	else if (defender_won(result))
 	{
 		if (!m_map->is_game_over())
-			execute_script(k_army_event_victorious, army);
+			execute_script(k_army_event_win_combat, army);
 		if (!m_map->is_game_over())
-			army->execute_script(k_army_event_defeated, this);
+			army->execute_script(k_army_event_lose_combat, this);
 	}
 	else
 	{
 		if (!m_map->is_game_over())
-			execute_script(k_army_event_defeated, army);
+			execute_script(k_army_event_lose_combat, army);
 		if (!m_map->is_game_over())
-			army->execute_script(k_army_event_victorious, this);
+			army->execute_script(k_army_event_win_combat, this);
 	}
 	if (m_map != 0)
 		m_map->get_ai().reset_danger();
@@ -1633,7 +1633,7 @@ bool t_army::read_built_in_events(std::streambuf& stream, int version, int scrip
 {
 	t_army_scriptable_event type;
 
-	for (type = k_army_event_0; type < k_army_scriptable_event_count; enum_incr(type))
+	for (type = k_army_event_begin_combat; type < k_army_scriptable_event_count; enum_incr(type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 
@@ -1648,7 +1648,7 @@ bool t_army::write_built_in_events(std::streambuf& stream) const
 {
 	t_army_scriptable_event type;
 
-	for (type = k_army_event_0; type < k_army_scriptable_event_count; enum_incr(type))
+	for (type = k_army_event_begin_combat; type < k_army_scriptable_event_count; enum_incr(type))
 	{
 		if (!m_built_in_events[type]->write(stream))
 			return false;
@@ -1790,7 +1790,7 @@ bool t_army::t_events::read_built_in_events_from_map(std::streambuf& stream, int
 {
 	t_army_scriptable_event type;
 
-	for (type = k_army_event_0; type < k_army_scriptable_event_count; enum_incr(type))
+	for (type = k_army_event_begin_combat; type < k_army_scriptable_event_count; enum_incr(type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 

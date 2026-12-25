@@ -19,12 +19,13 @@
 #include "town_type.h"
 #include "university_diploma.h"
 
-// The scripts of a hero that something other than time starts. The names are ours; what the first is for is not known.
+// The standard events of a hero in the campaign editor: Encountered, Defeated, Victorious. The names follow the keywords of its
+// texts (hero_event_begin_combat_str). Defeated also runs for a hero who died in a battle that the army won.
 enum t_hero_scriptable_event
 {
-	k_hero_event_unknown_0,
-	k_hero_event_killed,
-	k_hero_event_battle_won
+	k_hero_event_begin_combat,
+	k_hero_event_lose_combat,
+	k_hero_event_win_combat
 };
 
 class t_abstract_town;

@@ -144,7 +144,6 @@ namespace
 	t_sound_cache g_current_music; // that played before the town was opened
 
 	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
-	int const    k_opaque_alpha = 15;            // of a t_blended_bitmap_window
 	int const    k_highlight_brightness = 384;   // in parts of 256
 
 	// Remembers the music that plays and begins that of the town.

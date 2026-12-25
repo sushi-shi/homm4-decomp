@@ -34,6 +34,8 @@ struct t_bitmap_line
 	int right;
 };
 
+int const k_opaque_alpha = 15; // an opacity of so much covers what is there
+
 class t_bitmap_layer
 {
 public:
@@ -55,12 +57,11 @@ public:
 	{
 		draw(rect, bitmap, t_screen_point(0, 0));
 	}
-	// An opacity of 15 covers what is there.
 	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
 	{
 		if (opacity == 0)
 			return;
-		if (opacity == 15)
+		if (opacity == k_opaque_alpha)
 			draw(rect, bitmap, point);
 		else
 			draw(rect, bitmap, point, opacity);

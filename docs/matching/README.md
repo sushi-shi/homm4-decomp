@@ -218,8 +218,8 @@ line.
 | `open` | not finished |
 
 `not determinable` says nothing about whether Complete's source still had the function. The linker leaves out what nobody calls, so
-the executable looks the same either way. It only says that we cannot write the body without guessing, and a guessed body does not go into
-the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
+the code looks the same either way (only [the choice among equal functions](#what-the-choice-among-equal-functions-says) does not).
+It only says that we cannot write the body without guessing, and a guessed body does not go into the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
 
 ## The flags
 
@@ -343,6 +343,42 @@ round later, among those that only the runtime needs. The map of 2002 has such a
   game calls them. `color_cube` and `color_sum` lie there, whose functions reckon with `__int64` in 2002 and were dropped.
 - `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in 2002 too. Our
   first user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
+
+## What the choice among equal functions says
+
+Of several equal functions LINK keeps one, and the address of that one names its unit. Nothing in the function itself decides which
+it is. The rule was read from this linker in the reconstruction of Heroes III, and it gives our own fourth image exactly, 881 of 881
+groups with every copy in LINK's order:
+
+- LINK writes down all functions that can be merged: object by object as they stand on the command line, then the library members in
+  the order in which they are loaded, and section by section in each object. Of an inline function only the first copy counts. The
+  exception parts of a function are an entry of their own; a static initializer (`_$E`) is none.
+- It sorts this list by size (as the section has it, so usually rounded up to 16) and number of relocations, and by nothing else,
+  neither contents nor name. The `qsort` of MSVCRT does it, which does not keep the order of equal entries.
+- The first copy in the sorted list stays.
+- **Functions that LINK drops are in the list, too.** Without the 1,182 that it drops from our image the same calculation gives 377
+  of 881 groups, and pure chance 320. So a function that nobody calls does leave a trace in the executable: its size and its
+  number of relocations have part in every choice, though not in a way that names it.
+
+What one change does to the 889 groups of our image, 200 samples of each kind:
+
+| change | groups with another choice, median | no effect in |
+|---|---:|---:|
+| one function more or less | 540 | 0% |
+| a function 16 bytes longer | 63 | 10% |
+| two neighbouring units swapped | 72 | 0% |
+| one relocation more | 0 | 64% |
+| two neighbours in one object swapped | 0 | 72% |
+
+So the choice is right in all groups or, but for chance, in none. In 724 groups the original's copy can be told from the others, and
+chance alone gives 254 of them. Our fifth image has 225, and the calculation 292 with the original's size and relocations for each
+function that is not exact. With all else that the executable shows (the inline functions in the objects where they stand there, the
+order inside the units, the functions that we lack) it gives 262. What is still wrong does not show in the code: functions that LINK
+dropped and that we do not have, or have with another size, or have and the original had not. We know of 126 (`not determinable` in
+`absent.tsv`), and the nine objects of GameSpy had some.
+
+So no single wrong choice is worth a look, and none of them points at its cause. They come right together, as the last thing of `.text`.
+What it takes is no body, only the size and the number of relocations of each dropped function, at its place.
 
 ## The precompiled header
 

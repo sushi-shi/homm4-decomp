@@ -59,11 +59,11 @@ only names four functions of the C runtime that missing C files of GameSpy calle
 Known gaps: data of the original for which we have no variable, listed in
 [config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.
 
-| Address    | Section | Bytes | Between                                     | What it seems to be                                                                          |
-| :--------- | :------ | ----: | :------------------------------------------ | :------------------------------------------------------------------------------------------- |
-| `0xa49630` | `.data` |     4 | `the runtime's tables`, `abbreviate_number` | an object without code in front of all others, or the first file includes SmartHeap's header |
-| `0xa81d80` | `.data` |     4 | `skill_set`, `sound`                        | a file between the two in the alphabet, or one of them includes SmartHeap's header           |
-| `0xad255c` | `.bss`  | 2,876 | `windows_game`, `haw32m`                    | the GameSpy library                                                                          |
+| Address    | Section | Bytes | Between                                     | What it seems to be                                                                                    |
+| :--------- | :------ | ----: | :------------------------------------------ | :----------------------------------------------------------------------------------------------------- |
+| `0xa49630` | `.data` |     4 | `the runtime's tables`, `abbreviate_number` | a C file in front of all others: every version has one C object that is not GameSpy's                  |
+| `0xa81d80` | `.data` |     4 | `skill_set`, `sorted_clip_list`             | a second C file, which stands between the two in the alphabet: Complete has one C object more than 2.2 |
+| `0xad255c` | `.bss`  | 2,876 | `windows_game`, `haw32m`                    | the GameSpy library                                                                                    |
 
 | Module       | Units |      Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | -----------------------: | --------: |

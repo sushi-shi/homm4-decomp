@@ -77,9 +77,6 @@ function	t_dialog_password::get_password	include/game/dialog_password.h	-
 function	t_external_string::is_found	include/game/external_string.h	-
 function	t_flag_guard::release	include/game/flag_guard.h	-
 function	discard_1st_argument	include/game/handler.h	-
-function	t_handler::get	include/game/handler.h	-
-function	t_handler_2::get	include/game/handler.h	-
-function	t_handler_3::get	include/game/handler.h	-
 function	t_hero_carryover_data::get_player_color	include/game/hero_carryover_data.h	-
 function	t_hero_carryover_data::set_player_color	include/game/hero_carryover_data.h	-
 function	t_kingdom_overview_window::clear_army_list	include/game/kingdom_overview_window.h	-
@@ -566,7 +563,6 @@ function	t_network_setup::kick_clicked	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::kick_player	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::lock_free_panels	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::name_edited	src/game/dialog_network_setup.cpp	-
-function	t_network_setup::needs_setup	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::next_alignment_clicked	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::password_clicked	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::previous_alignment_clicked	src/game/dialog_network_setup.cpp	-
@@ -999,7 +995,6 @@ class	t_server_info	include/game/dialog_network_join.h	-
 class	t_dialog_password	include/game/dialog_password.h	-
 class	t_flag_guard	include/game/flag_guard.h	-
 class	t_discard_1st_handler_2	include/game/handler.h	-
-class	t_function_handler_1	include/game/handler.h	-
 class	t_host_game	include/game/host_game.h	-
 class	t_isometric_map_row_data	include/game/isometric_map.h	-
 class	t_mage_guild_window::t_hero_window	include/game/mage_guild_window.h	-
@@ -8366,7 +8361,6 @@ member	t_discard_1st_handler_2::m_handler	include/game/handler.h	-
 member	t_discard_2nd_handler_3::m_handler	include/game/handler.h	-
 member	t_discard_handler_1::m_handler	include/game/handler.h	-
 member	t_function_handler::m_function	include/game/handler.h	-
-member	t_function_handler_1::m_function	include/game/handler.h	-
 member	t_function_handler_2::m_function	include/game/handler.h	-
 member	t_function_handler_3::m_function	include/game/handler.h	-
 member	t_handler::m_handler	include/game/handler.h	-

@@ -2278,7 +2278,6 @@ rva	kind	unit	name
 0x6a6130	data	-	?_Nilrefs@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_caravan_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_caravan_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_caravan_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_caravan_memory_cache@@@@@2@@std@@1IA
 0x6a6134	data	-	?_Nil@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_caravan_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_caravan_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_caravan_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_caravan_memory_cache@@@@@2@@std@@1PAU_Node@12@A
 0x6a6140	data	carryover_hero	_k_tile_size
-0x6a6148	data	castle_gate	_k_text_gate
 0x6a6218	data	castle_gate	_k_unknown_battlefield_size_4
 0x6a6220	data	castle_gate	_k_half_battlefield_cell
 0x6a6228	data	castle_gate	_k_unknown_battlefield_size_2

@@ -112,11 +112,14 @@ namespace
 		}
 	}
 
+	DATA(0x00988218)
+	char const k_file_name[] = "entire_map.bmp";
+
 	void write_bitmap(t_abstract_bitmap<unsigned short> const& bitmap)
 	{
 		std::filebuf file;
 
-		if (file.open("entire_map.bmp", std::ios::out | std::ios::binary) != 0)
+		if (file.open(k_file_name, std::ios::out | std::ios::binary) != 0)
 			write_bitmap(file, bitmap);
 	}
 }

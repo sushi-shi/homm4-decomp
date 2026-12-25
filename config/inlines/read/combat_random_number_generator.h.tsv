@@ -3,4 +3,4 @@ name	hash	note
 t_combat_random_number_generator::get_seed() const	a570039aa109	Complete's own, not in 2002; read, nothing written out
 t_combat_random_number_generator::operator()(t_number, int, int, int)	19f679674616	the class is not in 2002; one line around the operator with three arguments
 t_combat_random_number_generator::operator()(t_number, t_number, int, int, int)	6122ec20cf23	the class is not in 2002; one line around the operator with three arguments
-t_combat_random_number_generator::t_key::t_key(unsigned int, unsigned int, int)	2b3bedc6e4c0	Complete's own, not in 2002; read, nothing written out
+t_combat_random_number_generator::t_key::t_key(unsigned int, unsigned int, int)	54b911e90d31	read whole, natural and inferred; Complete's own, not in 2002; the two ids can also be a row and a column; before: Complete's own, not in 2002; read, nothing written out

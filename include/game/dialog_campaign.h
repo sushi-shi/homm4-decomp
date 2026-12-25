@@ -1,4 +1,6 @@
-// The dialog in front of a scenario and after it, for a campaign or for a map alone.
+// The dialog in front of a scenario of a campaign and after it: the text and the voice that tell
+// the story, the difficulty and the conditions of the map. The game uses only
+// t_multi_scenario_dialog.
 #ifndef DIALOG_CAMPAIGN_H
 #define DIALOG_CAMPAIGN_H
 
@@ -64,7 +66,7 @@ protected:
 	virtual void     scenario_info_clicked(t_button* button);
 	void             set_difficulty(t_difficulty difficulty);
 
-	t_adventure_map*                      m_map;                     // unset in front of the first scenario
+	t_adventure_map*                      m_map;                     // 0 in front of the first scenario and after one
 	t_counted_ptr<t_window>               m_background;
 	t_difficulty                          m_difficulty;
 	t_cached_ptr<t_bitmap_group>          m_difficulty_icons;

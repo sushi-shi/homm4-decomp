@@ -67,15 +67,28 @@ device for the inliner	src/game/combat_ai_melee_action.cpp	t_battlefield&*battle
 device for the inliner	src/game/combat_ai_ranged_area_action.cpp	t_battlefield&*battlefield*=*m_battlefield;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_obstacle_placer.cpp	t_map_point_2d*last_offset(-1,*-1);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_window.cpp	t_battlefield**battlefield*=*saved_combat.get_battlefield();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/dialog_caravan_creation.cpp	m_new_army = 0;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/dialog_caravan_creation.cpp	m_buy_text->set_text(replacer(k_text_buy_*));	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/dialog_network_setup.cpp	return;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/dialog_network_setup.cpp	update_player_list();	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/kingdom_overview_window.cpp	t_screen_point*point(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/mine.cpp	std::string*unused_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*get_caster()->belongs_to_defender();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/resurrection_spell.cpp	std::string*reason;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	t_skill_set*required_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	t_skill_set*excluded_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town.cpp	m_tavern_delay = *;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	has_abbey_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	has_seminary_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	needs_skills = !has_*_skills;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_school_skills = *_skills;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_prisoners.clear();	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_treasury_income = *;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_mana_vortex_delay = *;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_building_delay = *;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town_window.cpp	t_screen_point*position;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town_window.cpp	t_screen_point*offset;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town_window.cpp	std::string*text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -170,8 +183,6 @@ bare number:array size	src/game/streambuf_operators.cpp	char *chunk?512?;	The te
 bare number:array size	src/game/windows_game.cpp	char buffer?512?;	Room for a path, for _getcwd.
 bare number:array size	include/game/circle_calculator.h	t_map_point_2d *m_points?8?;*	One offset of an eighth of the circle stands for up to eight points.
 bare number:array size	include/game/university_diploma.h	t_skill skills?4?;	The four places of a university.
-bare number:array size	src/game/abstract_adventure_map.cpp	static t_map_point_2d const k_tile_offset?4?	The four tiles that meet at a corner, listed right there.
-bare number:loop bound	src/game/abstract_adventure_map.cpp	for (int j = 0; j < 4; j++)	The four tiles that meet at a corner, listed right in front of the loop.
 bare number:array size	src/game/ai_value.cpp	static t_spell const k_generic_spells?5? = {	One for each alignment that has magic: all but might.
 bare number:loop bound	src/game/ai_value.cpp	for (i = 0; i < 4; i++)	The places from k_artifact_slot_misc_1 to k_artifact_slot_misc_4.
 bare number:array size	src/game/combat_start_position.cpp	*k_combat_start_position??????7? =	For the attacker and the defender, the seven places of an army; the header does not know t_creature_array.
@@ -284,8 +295,8 @@ warning of clang:conditional-uninitialized	src/game/creature_array_window.cpp	se
 warning of clang:conditional-uninitialized	src/game/default_heroes.cpp	*g_default_heroes[[]best];	Never happens: the game has generic heroes of both sexes, 100 men and 95 women.
 warning of clang:conditional-uninitialized	src/game/dialog_file.cpp	*color < count;*	Not read before it has a value: from version 48 on the count is read, and this needs version 49.
 warning of clang:conditional-uninitialized	src/game/dialog_teleporter_entrance.cpp	*mini_map->*	Not read before it has a value: the loop always runs at least once.
-warning of clang:conditional-uninitialized	src/game/draw_adventure_tile.cpp	result += more*	Never happens: the light of a tile is at most 0xeaab, which makes 29 here or 30 with the pattern, and the switch goes up to 32.
 warning of clang:conditional-uninitialized	src/game/hue_pixel.cpp	return *(red, green, blue);	Never happens: a hue goes from 0 to 767. adjust_hue() lets 768 pass, but nothing asks for such a hue.
+warning of clang:sometimes-uninitialized	src/game/draw_adventure_tile.cpp	default:	Never happens: the light of a tile is at most 0xeaab, which makes 29 here or 30 with the pattern, and the switch goes up to 32.
 warning of clang:sometimes-uninitialized	src/game/main_menu.cpp	else if (width == 1280)	Never happens: the game knows only these three widths, also for a wrong number in the registry.
 warning of clang:conditional-uninitialized	src/game/mana_leech.cpp	*result_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:sometimes-uninitialized	src/game/material_pile.cpp	default:	Never happens: there are only these seven materials, and an assert stands there.
@@ -320,6 +331,7 @@ warning of clang:shadow	src/game/*	t_hero? hero = (?army)[[]i].get_hero();	A loo
 warning of clang:shadow	src/game/main_menu.cpp	*map_header = *	The header of the next map, and outside that of the map that is over.
 warning of clang:shadow	src/game/metatile_map.cpp	*metatile_data = *	One element, and outside the iterator of the loop before.
 warning of clang:shadow	src/game/run_combat.cpp	*armies[[]2] = *	The game makes the array twice, as the Chinese edition does. An Evidence paragraph stands there.
+warning of clang:parentheses	src/game/ai_combat_data_cache.cpp	= enemy.get_attack_range() + *	Retail bug, with a remark at the function.
 warning of clang:parentheses	src/game/ai_value.cpp	m_value += *	Retail bug, with a remark there.
 warning of clang:tautological-constant-out-of-range-compare	src/game/adventure_ai.cpp	*get_patrol_type() == -1*	Retail bug, with a remark there.
 warning of clang:enum-compare	src/game/hero.cpp	if (skill.type == k_mastery_basic)	Retail bug, with a remark there.
@@ -331,6 +343,7 @@ warning of clang:dangling-gsl	src/game/default_artifacts.cpp	*spell_name = *	The
 warning of clang:dangling-assignment-gsl	src/game/quest_log_window.cpp	entry.text = *	The string dies, but its letters live on in the table of the texts. The source says so.
 warning of clang:tautological-undefined-compare	include/game/counted_object.h	if (this != 0)	The authors called it for null pointers, and the game has the test.
 warning of clang:constant-conversion	src/game/compressed_filter.cpp	header[[]1] = gz_magic[[]1];	The second byte of every gzip file, 0x8b, in an array of char.
+warning of clang:unreachable-code	src/game/adventure_ai.cpp	m_map.is_game_over();	The flagged block of do_turn, see docs/cleanup/levers.md.
 warning of clang:unreachable-code	src/game/sorted_clip_list.cpp	int missing = 0;	The return in front switches the test off. The source says so.
 goto	src/game/draw_adventure_tile.cpp	*next_*_column*	Nothing of the column is to be drawn. The jump leaves two blocks and still counts the light for the next column, which continue would not.
 comma operator	src/game/compressed_filter.cpp	*deflate(*	The debug build of 2002 has one call of deflate and these distances; a loop that calls it at its head and tests in its body gives other code there and in the game.

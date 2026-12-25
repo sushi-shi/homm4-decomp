@@ -8,6 +8,9 @@
 //! homm4-oracle show    ARCHIVE NAME                    a member as text
 //! homm4-oracle show    FILE                            a file outside the archives as text
 //! homm4-oracle fields  KIND FIELDS FILE|FOLDER...      what the readers find in all files of a kind
+//! homm4-oracle unpack  ARCHIVE FOLDER                  an archive as a new folder with a file for each member
+//! homm4-oracle pack    FOLDER ARCHIVE                  a new archive of such a folder
+//! homm4-oracle repack  FILE|FOLDER...                  everything packed again and compared with the old bytes
 //! ```
 //!
 //! FILE is an archive or a file that the game keeps outside of them.
@@ -17,9 +20,12 @@ mod campaign;
 mod census;
 mod dump;
 mod fields;
+mod folder;
+mod layout;
 mod loose;
 mod palette;
 mod read;
+mod repack;
 mod show;
 
 use std::path::{Path, PathBuf};
@@ -35,7 +41,10 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle census [--kind KIND] FILE|FOLDER...
        homm4-oracle show ARCHIVE NAME
        homm4-oracle show FILE
-       homm4-oracle fields KIND FIELDS FILE|FOLDER...";
+       homm4-oracle fields KIND FIELDS FILE|FOLDER...
+       homm4-oracle unpack ARCHIVE FOLDER
+       homm4-oracle pack FOLDER ARCHIVE
+       homm4-oracle repack FILE|FOLDER...";
 
 fn main() -> ExitCode {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
@@ -66,6 +75,14 @@ fn main() -> ExitCode {
                 sources.iter().for_each(|source| println!("{}", source.display()));
                 !sources.is_empty()
             }),
+        ["unpack", archive, folder] => folder::unpack(Path::new(archive), Path::new(folder)).map(|others| {
+            others.iter().for_each(|name| println!("{name}: pack will not give the bytes that the archive has now"));
+            true
+        }),
+        ["pack", folder, archive] => folder::pack(Path::new(folder), Path::new(archive)).map(|()| true),
+        ["repack", ref paths @ ..] if !paths.is_empty() => {
+            Input::open(paths).and_then(|input| repack::run(&input.archives, &input.files))
+        }
         _ => Err(USAGE.to_owned()),
     };
     match result {
@@ -137,7 +154,7 @@ fn list(archive: &Archive) {
     for entry in archive.entries() {
         let name = latin1(entry.name);
         match entry.content {
-            Content::Alias(target) => println!("{}\t{name}\talias of {}", archive.name(), latin1(target)),
+            Content::Alias { target, .. } => println!("{}\t{name}\talias of {}", archive.name(), latin1(target)),
             Content::Stored(extent) => println!("{}\t{name}\tstored\t{}", archive.name(), extent.size),
             Content::Gzip { extent, unpacked } => {
                 let unpacked = unpacked.map_or_else(|| "?".to_owned(), |size| size.to_string());

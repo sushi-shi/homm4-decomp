@@ -350,7 +350,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 //
 // Evidence: the debug build has the first army in a local. With it the function is the one of the
 // Chinese edition, but for the line of the timer, which is 503 there. Chosen, not proven: the
-// parentheses of the two iterators, which that compiler needs.
+// parentheses of the two iterators, which the compiler of that edition needs.
 VA(0x00498460, 0x3a0)
 void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
 {

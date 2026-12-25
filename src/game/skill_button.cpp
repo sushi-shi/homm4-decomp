@@ -44,6 +44,8 @@ void create_skill_button(t_button* button, t_skill const& skill, t_cached_ptr<t_
 }
 
 // Retail bug: the image for a highlighted button takes the place of the one for a pressed button.
+// So the choice in the window of a treasure chest shines like a button under the mouse, and a
+// button under the mouse does not change.
 VA(0x0084dba0, 0x5ef)
 void create_frame_button(t_button* button, t_cached_ptr<t_bitmap_group> const& frames,
                          t_cached_ptr<t_bitmap_group> const& icons, std::string const& name)

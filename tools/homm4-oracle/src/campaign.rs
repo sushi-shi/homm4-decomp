@@ -18,12 +18,16 @@ pub fn member(reader: &mut Reader<'_>) -> Result<Vec<u8>, Failure> {
     Ok(memory.parts.iter().collect::<Vec<_>>().concat())
 }
 
-/// The unpacked maps of a campaign, whose streams of gzip must fill the file.
-pub fn unpack(campaign: &Campaign<'_>) -> Result<Vec<Vec<u8>>, Failure> {
-    let packed = match campaign.scenarios {
+/// The streams of gzip with the maps of a campaign.
+pub fn packed<'a>(campaign: &Campaign<'a>) -> Vec<&'a [u8]> {
+    match campaign.scenarios {
         Scenarios::One(map) => vec![map],
         Scenarios::Story { maps, .. } => maps.iter().collect(),
-    };
+    }
+}
+
+/// The unpacked maps of a campaign, whose streams of gzip must fill the file.
+pub fn unpack(campaign: &Campaign<'_>) -> Result<Vec<Vec<u8>>, Failure> {
     let unpack = |(number, mut packed): (usize, &[u8])| {
         let size = packed.len();
         let mut map = Vec::new();
@@ -33,7 +37,7 @@ pub fn unpack(campaign: &Campaign<'_>) -> Result<Vec<Vec<u8>>, Failure> {
             left => Err(format!("map {number}: {} of {size} packed bytes used", size - left)),
         }
     };
-    packed.into_iter().enumerate().map(unpack).collect()
+    packed(campaign).into_iter().enumerate().map(unpack).collect()
 }
 
 /// Reads a campaign and every map in it to the last byte.

@@ -15,7 +15,7 @@
 
 static int const k_hero_portrait_count = 312;
 
-// The number of the file and the name of the image in it.
+// The number of the file, which is the alignment, and the name of the image in it.
 DATA(0x00989ad8)
 static t_char_ptr_pair const k_portraits[k_hero_portrait_count] =
 {

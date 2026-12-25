@@ -50,7 +50,7 @@ device for the inliner	include/game/abstract_script_*.h	k_factory;	The compiler 
 device for the inliner	src/game/bitmap_layer.cpp	int *pitch = dest.get_pitch();	Nobody reads it, but ten functions of the debug build of 2002 have their size only with it, and two of the game their code.
 device for the inliner	include/game/adventure_enemy_marker.h	int*index*=*calculate_data_index(point);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/adv_keymaster_tent.cpp	t_creature_array&*creatures*=*army->get_creatures();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*option->cost***max_count;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*option.cost***option.count;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/adventure_frame.cpp	bool*has_bitmaps*=*false;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/adventure_map.cpp	std::string*name;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/adventure_path_finder.cpp	bool*is_computer*=*owner*!=*0*?*owner->is_computer()*:*false;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -63,7 +63,6 @@ device for the inliner	src/game/battlefield.cpp	t_map_point_2d*other_center;*	No
 device for the inliner	src/game/castle_window.cpp	std::string*name;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/castle_window.cpp	t_counted_ptr<t_skill_icon>*icon_window;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/castle_window.cpp	std::vector<t_creature_ability>*abilities*=*traits.ability_list;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
-device for the inliner	src/game/combat_ai_melee_action.cpp	t_ai_combat_data_cache&*cache*=*battlefield.get_data_cache();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_ai_melee_action.cpp	t_battlefield&*battlefield*=*creature.get_battlefield();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_ai_ranged_area_action.cpp	t_battlefield&*battlefield*=*m_battlefield;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_obstacle_placer.cpp	t_map_point_2d*last_offset(-1,*-1);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -75,7 +74,6 @@ device for the inliner	src/game/heroes4.cpp	t_counted_ptr<t_window>*unused_windo
 device for the inliner	src/game/kingdom_overview_window.cpp	t_screen_point*point(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/mine.cpp	std::string*unused_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/new_map_dialog.cpp	t_string_vector*missing_campaigns;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
-device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_point*player_box_point;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*get_caster()->belongs_to_defender();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/resurrection_spell.cpp	std::string*reason;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	t_skill_set*required_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -263,5 +261,4 @@ bare number:in code	*	return *[0-9]*;*	The name of the function says what the nu
 enum kept as int	src/game/adventure_events_set_owner.cpp	m_kind = *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
 enum kept as int	src/game/adventure_events_spells_effect.cpp	m_effect = *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
 bare block	src/game/adventure_ai.cpp	{	PROFILE_BLOCK measures until the end of the block, and that is the whole move.
-bare block	src/game/adventure_map.cpp	{	The filters write their rest when they are destroyed, and that has to come before compact and reset_for_read; the list of waiting objects is destroyed before the objects are placed.
 bare block	src/game/new_map_dialog.cpp	{	t_directory_changer goes back to the old folder there.

@@ -711,7 +711,7 @@ protected:
 	}
 	void sink_object(int object_id)
 	{
-		on_object_placed(object_id);
+		on_object_sunk(object_id);
 	}
 	void calculate_ferry_groups() const; // again, after a ferry has been added or removed
 	void calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry, t_level_map_point_2d_list& points, t_bool_array& tested,

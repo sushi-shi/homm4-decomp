@@ -17,7 +17,7 @@ t_abstract_town::get_name() const	96d0638a38b7	read beside 2002, nothing lost
 t_abstract_town::get_nobility_bonus() const	9f7d0327a8f6	read beside 2002, nothing lost
 t_abstract_town::get_towndwelling_count() const	b7d3aec93f0d	read beside 2002, nothing lost
 t_abstract_town::gets_global_grail_effects(t_town_type) const	9144dce7febe	read beside 2002, nothing lost
-t_abstract_town::initialize(t_adventure_map &)	8c978a41c6dd	read beside 2002, nothing lost
+t_abstract_town::initialize(t_adventure_map &)	053194fb0dde	read beside 2002, nothing lost; the Mac program has two functions with this code and calls the other one here: get_model_type (0x4a2ce0), which t_gateway_base::initialize calls too; before: read beside 2002, nothing lost
 t_abstract_town::is_deleted_by_deletion_marker() const	471923a36e09	read beside 2002, nothing lost
 t_abstract_town::on_adventure_map_destruction()	4743a5343b9c	2002 calls only clear_nobility_heroes(); the call of the base is new in Complete; compiled so: equal
 t_abstract_town::post_change()	e34f32a3210c	read beside 2002, nothing lost

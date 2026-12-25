@@ -56,7 +56,7 @@ void t_gateway_base::initialize(t_adventure_map& map)
 {
 	t_stationary_adventure_object::initialize(map);
 	if (m_name.empty())
-		m_name = map.get_random_name(get_type());
+		m_name = map.get_random_name(get_model_type());
 }
 
 VA(0x00723560, 0x29)

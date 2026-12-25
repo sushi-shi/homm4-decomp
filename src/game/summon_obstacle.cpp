@@ -8,6 +8,7 @@
 #include "can_cast.h"
 #include "combat_actor.h"
 #include "combat_actor_model_cache.h"
+#include "combat_object_model_cache.h"
 #include "combat_obstacle_placer.h"
 #include "combat_spell_cell_target.h"
 #include "combat_spell_registration.h"

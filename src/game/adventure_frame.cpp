@@ -131,10 +131,7 @@ struct t_creature_cheat
 };
 
 extern t_animation_cache g_sample_cursor;
-static void        choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window);
-static void        choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type primary_skill, t_window* window);
 static void        execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
-static std::string get_skill_name(t_skill_type skill);
 static bool        possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
 
 // Dead in retail (never read):
@@ -2967,6 +2964,58 @@ void t_adventure_frame::free_experience()
 	::free_experience_cheat(m_selected_army->get_creatures(), m_army_window->get_selected_slot(), m_map.get(), this);
 }
 
+VA(0x004b86f0, 0xa7)
+static std::string get_skill_name(t_skill_type skill)
+{
+	std::string name = get_name(t_skill(skill, k_mastery_basic));
+
+	return name.substr(6); // without "Basic "
+}
+
+VA(0x004b87a0, 0x280)
+static void choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window)
+{
+	t_hero*                      hero = army_and_hero.second;
+	t_handler_1<t_skill>         level_handler;
+	t_handler                    handler;
+	t_counted_ptr<t_scroll_menu> menu = new t_scroll_menu(window);
+	t_skill_mastery              mastery;
+
+	level_handler = add_1st_argument(function_2_handler(execute_learn_skill_cheat), army_and_hero);
+	for (mastery = t_skill_mastery(hero->get_skill(skill) + 1); mastery < k_skill_mastery_count; enum_incr(mastery))
+	{
+		handler = add_argument(level_handler, t_skill(skill, mastery));
+		menu->add_item(get_name(t_skill(skill, mastery)), handler, "");
+	}
+	menu->open(get_mouse_position(window));
+}
+
+VA(0x004b8430, 0x2b4)
+static void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type primary_skill, t_window* window)
+{
+	t_hero*                      hero = army_and_hero.second;
+	t_handler_1<t_skill_type>    type_handler;
+	t_handler                    handler;
+	t_counted_ptr<t_scroll_menu> menu = new t_scroll_menu(window);
+	t_skill_type                 skill;
+	int                          count = 0;
+
+	type_handler = add_2nd_argument(add_1st_argument(function_3_handler(choose_skill_level_cheat), army_and_hero), window);
+	for (skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
+	{
+		if (hero->get_skill(skill) < k_mastery_grandmaster && get_primary_skill(skill) == primary_skill)
+		{
+			handler = add_argument(type_handler, skill);
+			menu->add_item(get_skill_name(skill), handler, "");
+			count++;
+		}
+	}
+	if (count == 1)
+		handler();
+	else
+		menu->open(get_mouse_position(window));
+}
+
 VA(0x004b7440, 0xfe8)
 void learn_skill_cheat(t_army* army, int slot, t_window* window)
 {
@@ -3047,58 +3096,6 @@ void learn_skill_cheat(t_army* army, int slot, t_window* window)
 		handler();
 	else
 		menu->open(get_mouse_position(window));
-}
-
-VA(0x004b8430, 0x2b4)
-static void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type primary_skill, t_window* window)
-{
-	t_hero*                      hero = army_and_hero.second;
-	t_handler_1<t_skill_type>    type_handler;
-	t_handler                    handler;
-	t_counted_ptr<t_scroll_menu> menu = new t_scroll_menu(window);
-	t_skill_type                 skill;
-	int                          count = 0;
-
-	type_handler = add_2nd_argument(add_1st_argument(function_3_handler(choose_skill_level_cheat), army_and_hero), window);
-	for (skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
-	{
-		if (hero->get_skill(skill) < k_mastery_grandmaster && get_primary_skill(skill) == primary_skill)
-		{
-			handler = add_argument(type_handler, skill);
-			menu->add_item(get_skill_name(skill), handler, "");
-			count++;
-		}
-	}
-	if (count == 1)
-		handler();
-	else
-		menu->open(get_mouse_position(window));
-}
-
-VA(0x004b86f0, 0xa7)
-static std::string get_skill_name(t_skill_type skill)
-{
-	std::string name = get_name(t_skill(skill, k_mastery_basic));
-
-	return name.substr(6); // without "Basic "
-}
-
-VA(0x004b87a0, 0x280)
-static void choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window)
-{
-	t_hero*                      hero = army_and_hero.second;
-	t_handler_1<t_skill>         level_handler;
-	t_handler                    handler;
-	t_counted_ptr<t_scroll_menu> menu = new t_scroll_menu(window);
-	t_skill_mastery              mastery;
-
-	level_handler = add_1st_argument(function_2_handler(execute_learn_skill_cheat), army_and_hero);
-	for (mastery = t_skill_mastery(hero->get_skill(skill) + 1); mastery < k_skill_mastery_count; enum_incr(mastery))
-	{
-		handler = add_argument(level_handler, t_skill(skill, mastery));
-		menu->add_item(get_name(t_skill(skill, mastery)), handler, "");
-	}
-	menu->open(get_mouse_position(window));
 }
 
 VA(0x004b8a20, 0x3cd)

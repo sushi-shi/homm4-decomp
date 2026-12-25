@@ -36,8 +36,6 @@
 
 #include <iostream>
 
-extern t_external_string const k_text_resurrect_heroes;
-
 // Gives the artifacts to a hero who lives, or to any hero, or to anybody who can carry them.
 VA(0x007fb560, 0x1bf)
 void auto_distribute_booty(t_creature_array& creatures, t_artifact_list& artifacts)

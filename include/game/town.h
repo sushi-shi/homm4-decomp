@@ -30,6 +30,7 @@ class t_army_array;
 class t_window;
 enum t_combat_result;
 
+extern t_external_string const        k_text_resurrect_heroes;
 extern std::bitset<k_spell_count> const k_town_default_required_spells;
 extern std::bitset<k_spell_count> const k_town_default_potential_spells;
 

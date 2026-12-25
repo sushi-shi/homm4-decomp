@@ -1420,7 +1420,7 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 }
 
 DATA(0x00acfb30)
-extern t_external_string const k_text_resurrect_heroes("town_resurrect_heroes.misc");
+t_external_string const k_text_resurrect_heroes("town_resurrect_heroes.misc");
 
 static void gain_spell_points(t_creature_array& army, t_town const& town);
 

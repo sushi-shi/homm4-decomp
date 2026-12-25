@@ -6,7 +6,7 @@ get_cost(t_artifact_type)	f0d89e6bd32b	equal to 2002
 get_expansion_version(t_artifact_type)	c82b004f1e97	not in 2002 with this signature; read, no helper is written out
 get_help_text(t_artifact_type)	f091f3fff662	equal to 2002
 get_history_text(t_artifact_type)	067d5d2a960f	equal to 2002
-get_icon(t_artifact_type)	be23c0b7592e	2002 has a named local more (+6)
+get_icon(t_artifact_type)	be23c0b7592e	2002 has a named local more (+6); compiled: the 34 calls agree, left one difference of 6 bytes, a place in the frame
 get_level(t_artifact_type)	122594f40ee0	equal to 2002
 get_name(t_artifact_type, bool)	ab854d7e5c83	equal to 2002
 get_pickup_text(t_artifact_type)	930cf66a983e	equal to 2002

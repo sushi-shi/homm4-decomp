@@ -11,7 +11,7 @@ t_adv_subterranean_gate::on_adventure_map_destruction()	f4cd23bdf7cf	the call of
 t_adv_subterranean_gate::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	7823f69ea262	equal to 2002
 t_adv_subterranean_gate::place(t_adventure_map &, const t_adv_map_point &)	05465a1f9e78	equal to 2002
 t_adv_subterranean_gate::read(std::streambuf &, const t_qualified_adv_object_type &, int)	11c1346b9ff6	equal to 2002
-t_adv_subterranean_gate::read_postplacement(t_adventure_map &)	f36cb9ddf814	same calls as 2002; 2 longer there, 1 byte each at two calls, probably another register
+t_adv_subterranean_gate::read_postplacement(t_adventure_map &)	f36cb9ddf814	same calls as 2002; 2 longer there, 1 byte each at two calls, probably another register; compiled: the 9 calls agree, left 2 times one byte, another register
 t_adv_subterranean_gate::t_adv_subterranean_gate(const std::string &)	b4f911769096	equal to 2002
 t_adv_subterranean_gate::write(std::streambuf &) const	1ddf02fba58d	equal to 2002
 t_adv_subterranean_gate::~t_adv_subterranean_gate()	b4f911769096	equal to 2002

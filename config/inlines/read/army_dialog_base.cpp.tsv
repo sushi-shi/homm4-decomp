@@ -9,7 +9,7 @@ t_army_dialog_base::biography_click(t_button *)	c64121b0e87a	compiled without th
 t_army_dialog_base::can_accept(t_drag_artifact *, t_drag_artifact_source *) const	9c2e1017bb06	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::cancel_divide_mode()	33cd82c46ea2	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::cast_spell(const t_spellbook_window_data &) const	5f83b24634ff	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
-t_army_dialog_base::check_for_allied()	88ea66fa0f7f	form of 2002, put in: the restricted case first, map and player_number as locals, if (m_army_window) without a comparison; all 29 calls at the same distances. +3: one local more there that nothing uses
+t_army_dialog_base::check_for_allied()	88ea66fa0f7f	the restricted case first, map and player_number as locals, if (m_army_window) without a comparison; all 29 calls at the same distances. +3: one local more there that nothing uses; compiled: the 29 calls agree, left one difference of 3 bytes, a place in the frame
 t_army_dialog_base::close_click(t_button *)	b409c9de14b1	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::close_creature_windows()	d100f67d4624	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::close_dialog()	41ecce34e47e	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
@@ -19,7 +19,7 @@ t_army_dialog_base::create_buttons()	94d73e01194f	equal to 2002, the point start
 t_army_dialog_base::create_creature_windows()	9d31f8d2e383	compiled without the frame for t_creature_array_window: equal
 t_army_dialog_base::create_hero_artifact_icons()	5ea4084f76dd	equal to 2002; exact with the compiler of the Chinese edition too
 t_army_dialog_base::create_icons()	5a45a31c4948	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
-t_army_dialog_base::create_skill_icons()	58012d57cc64	equal to 2002: -3 is the place of a local
+t_army_dialog_base::create_skill_icons()	58012d57cc64	equal to 2002: -3 is the place of a local; compiled: the 49 calls agree, left one difference of 3 bytes, a place in the frame
 t_army_dialog_base::create_text_boxes()	dd7b21b6bfaf	equal to 2002; exact with the compiler of the Chinese edition too but for its fonts: 18 for name and class, the height less 3 for the experience
 t_army_dialog_base::create_toggle_button(const std::string &)	6ad4c264ff13	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::dismiss_creature(t_button *)	730997c14f05	compiled without the last argument of yes_no_dialog: equal

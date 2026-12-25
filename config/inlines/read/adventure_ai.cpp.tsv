@@ -14,7 +14,7 @@ set_combat_effectiveness(t_simulated_combat &, const t_creature_array &, const t
 shuffle_armies(const t_adventure_ai &, t_creature_array &, t_creature_array &, bool &, bool)	a24c55f78253	2002 does not call swap_artifacts
 survives_combat_series(t_creature_array *, std::list<t_creature_array *> *, float &)	70eefb89aea6	compiled without the escape data, the magic dampeners and the array of the two armies: equal; the local for the enemy is not called enemy there (enemy_army fits the frame and stands in the source now)
 t_adv_ai_data_cache::get_alignment_modifier(const t_creature_array *, t_town_type)	8c9ba6d62363	named reference as in 2002
-t_adv_ai_data_cache::get_alignment_modifiers(const t_creature_array *)	17a49310fdcf	only places in the frame
+t_adv_ai_data_cache::get_alignment_modifiers(const t_creature_array *)	17a49310fdcf	only places in the frame; compiled: the 20 calls agree, left one difference of 3 bytes, a place in the frame and one byte, another register
 t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	00f91de6dd3d	the list is named first, as in 2002; exact with both compilers
 t_adv_ai_data_cache::get_value_points(t_adventure_map *, const t_adventure_object *, t_player *)	afec01b51f37	compiled with get_direction_offset(direction) instead of the static table: 45 calls each; left: -2 where the state for push is chosen
 t_adv_ai_data_cache::value_lost_in_combat(const t_creature_array &, const t_creature_array &, bool)	b552f3e81ef6	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
@@ -24,24 +24,24 @@ t_adventure_ai::calculate_threat()	ce04deba7455	the local is called finder, by i
 t_adventure_ai::calculate_value_of_location(const t_adv_map_point &)	d7aaf28476d2	2002 returns the product at once; Complete stores the value twice
 t_adventure_ai::choose_alternate_destination(t_adv_map_point &, float &)	da2919ddbd5a	one condition as in 2002
 t_adventure_ai::consider_alternate_destinations(bool)	d634064a3d57	nested as in 2002
-t_adventure_ai::consider_building_options()	07c4b2b04174	only places in the frame
+t_adventure_ai::consider_building_options()	07c4b2b04174	only places in the frame; compiled: the 64 calls agree, left 14 differences, all multiples of 3, places in the frame
 t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling>, t_town_list &)	02921840ed68	all calls equal; the statements are those of 1.0 of March 2002 (0x7dd10; there the payment of the materials is expanded in place). Left: every difference is a multiple of 3, places in the frame, so names of locals
 t_adventure_ai::consider_town_caravans(t_town_list &)	ddee560eb2b9	form of 2002, put in: a point behind town that nothing uses (a call of its constructor). town->update_state() at the end is Complete's (2 calls, 46 bytes); all other differences are 3 for places in the frame
 t_adventure_ai::convert_town_values_to_scaling_factors(int, std::vector<float> &)	ff117d588bf1	order as in 2002
 t_adventure_ai::do_neutral_player()	8197af984c06	named patrol type as in 2002
 t_adventure_ai::do_turn(t_adventure_frame *)	24a5862d3977	read beside 2002 and the Mac 2.2.2: every statement agrees; set_cursor_visible in front of the first return is Complete's. Not explained: four calls behind the first flush and one behind the second (0x12 0x11 0xd 0x2d and 0x12; no arguments to clean up behind the single one), a switched-off block in Complete (docs/vc6/inlining.md)
-t_adventure_ai::get_product_value(t_town *, t_town_building)	c7cb25a15e66	only places in the frame, and the power is computed in another order
+t_adventure_ai::get_product_value(t_town *, t_town_building)	c7cb25a15e66	only places in the frame, and the power is computed in another order; compiled: the 12 calls agree, left 5 differences, all multiples of 3, places in the frame
 t_adventure_ai::impending_defeat() const	1edb5e7c0ac9	named town as in 2002
-t_adventure_ai::log_path(int)	70b4a493ab67	-1 is a register: equal to 2002
-t_adventure_ai::mark_army_on_danger_map(t_creature_array *, bool)	c33aea1fc16a	only places in the frame
+t_adventure_ai::log_path(int)	70b4a493ab67	-1 is a register: equal to 2002; compiled: the 15 calls agree, left one byte, another register
+t_adventure_ai::mark_army_on_danger_map(t_creature_array *, bool)	c33aea1fc16a	only places in the frame; compiled: the 17 calls agree, left one difference of 3 bytes, a place in the frame and one byte, another register
 t_adventure_ai::move_current_army()	a08f97e56ca8	assert at the start (words ours), searches_all set before movement and one condition with || came back from 2002. +17 not explained: 2002 tests one more bool member behind the visibility (load, test and two short jumps) and does something without a call
-t_adventure_ai::process_garrisoned_army()	bc26a799dea6	-1 is a register: equal to 2002 (supplement_army found: the bare block was its body)
+t_adventure_ai::process_garrisoned_army()	bc26a799dea6	-1 is a register: equal to 2002 (supplement_army found: the bare block was its body); compiled: the 38 calls agree, left one byte, another register
 t_adventure_ai::process_guarding_army(t_army &)	775e0194791a	equal to 2002 up to the end of the loop; there it asks one more function (two arguments, result tested) in front of request_player, which has no third argument yet; the rest is near and far places
 t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town>)	bc849866395a	compiled without the discount, the local copy of the cost, the price for hire_creatures and update_state: equal; the continue for can_add is the form of 2002 and stands in the source now
 t_adventure_ai::select_wandering_destination(t_army &, int, int, bool, bool, int &)	26265162767a	compiled with get_direction_offset(i) instead of the static table; twelve locals lie on the other side of 0x80; left: -5 at the loop over the directions (one continue less), -1 at get_trigger_object, one call more on the enemy (34 bytes) and -3 at get_owner behind it, 10 in front of the vector of the directions, 1 at its push_back, 24 in front of the size of the candidates; -2 at request_player is the last argument, which is Complete's
 t_adventure_ai::t_adventure_ai(t_adventure_map &)	774b3e2409d9	m_mover(0) as in 2002
 t_adventure_ai::visit_town(t_town &, t_creature_array &)	cde3d9569a7f	2002 ends after reinforce_army without supplement_army
-t_ai_army_builder::add_creature(const t_creature_stack &)	09fff69e4a67	one byte: another register
+t_ai_army_builder::add_creature(const t_creature_stack &)	09fff69e4a67	one byte: another register; compiled: the 15 calls agree, left 2 times one byte, another register
 t_ai_army_builder::build_initial_armies(const t_creature_array &, const t_creature_array &)	1b47e5b407b5	compiled in the form of 2002: a flag for a fixed army, both armies locked first, then one test for the flag or more than two heroes with transfer_armies: equal; Complete has the graveyards and another order of the locks
 t_ai_army_builder::merge_with_existing_data(const t_creature_stack &)	814af683057c	2002 has more locals at the start
 t_ai_army_builder::shuffle_armies()	bc724f6de9ef	2002 does not call swap_artifacts
@@ -49,7 +49,7 @@ t_ai_army_builder::swap_artifacts(t_creature_array &, t_creature_array &)	80edc1
 t_ai_progress_bar::t_ai_progress_bar(t_window *, const char *, const char *)	5a1c9e5b165d	point as in 2002
 t_creature_purchaser::apply_charges(t_town &)	eb878a45d484	*iter++ as in 2002
 t_creature_purchaser::calculate_dwelling_purchase_options(const t_adv_dwelling &)	bedb3b55c615	2002 has no discount
-t_creature_purchaser::calculate_tavern_options(const t_town &)	88c2cf2df05a	equal to 2002: -6 is the place of index, near there
+t_creature_purchaser::calculate_tavern_options(const t_town &)	88c2cf2df05a	equal to 2002: -6 is the place of index, near there; compiled: the 51 calls agree, left one difference of 6 bytes, a place in the frame
 t_creature_purchaser::calculate_town_purchase_options(const t_town &)	d7d188b4db6a	2002 has no discount
 t_creature_purchaser::execute_best_purchase(std::vector<t_production_option>::iterator, int, int, int)	9a7a49efeef6	+5 in front of the first operator-= not explained (all else is equal to 2002; read beside the Mac 2.2.2, same tests and order)
 t_creature_purchaser::go_shopping(t_adv_dwelling &, t_creature_array &)	22869a0d41df	compiled without the two update_state and with *iter++ (one more function of the iterator that iter++ returns, seven bytes): all 14 calls; left 1 byte in front of the first call and 2 behind it, at the endless loop, not known
@@ -61,4 +61,4 @@ t_creature_purchaser::t_creature_purchaser(const t_town &, const t_creature_arra
 t_creature_purchaser::~t_creature_purchaser()	01cdf74dd475	compiled without the loop that frees the unused heroes: equal
 value_lost_in_combat(const t_creature_array *, const t_creature_array *, bool)	acdcb4fb4b8d	compiled without the escape data and the magic dampeners, with two locals for the armies (attacker_army and defender_army fit the frame), the position chosen in the argument, and combat.set_effectiveness for both sides with a global each (names by fit) instead of set_combat_effectiveness: equal
 value_of_combat(const t_creature_array *, const t_creature_array *)	f31cbf6b2b82	compiled without the escape data and the magic dampeners, with two locals for the armies (attacker_army and defender_army fit the frame) and combat.set_effectiveness for both sides with a global each (names by fit) instead of set_combat_effectiveness: equal
-value_of_reinforcement(const t_town *, const t_creature_array &, const t_creature_array &)	959133d0249f	assert behind the two copies (words ours) and a named result came back from 2002; the rest is near and far places of the two armies and the result
+value_of_reinforcement(const t_town *, const t_creature_array &, const t_creature_array &)	959133d0249f	assert behind the two copies (words ours) and a named result came back from 2002; the rest is near and far places of the two armies and the result; compiled: the 21 calls agree, left 7 differences, all multiples of 3, places in the frame

@@ -93,7 +93,7 @@ namespace
 			int                  count = *source_ptr++;
 			bool                 is_transparent = true;
 
-			while (true)
+			for (;;)
 			{
 				if (count > height)
 					count = height;
@@ -112,7 +112,9 @@ namespace
 				{
 					for (int i = 0; i < count; i++)
 					{
-						*dest_ptr = alpha_blend16(*dest_ptr, palette[*source_ptr], (*mask_ptr >> mask_shift) & 15);
+						int index = *source_ptr;
+
+						*dest_ptr = alpha_blend16(*dest_ptr, palette[index], (*mask_ptr >> mask_shift) & 15);
 						dest_ptr++;
 						source_ptr++;
 						mask_shift = 4 - mask_shift;

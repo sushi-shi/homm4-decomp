@@ -77,7 +77,7 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 {
 	bool              has_effect = false;
 	bool              is_refused = true;
-	bool              has_unaffected = false;
+	bool              has_unaffected = false; // Dead in retail (never read)
 	t_creature_array& creatures = army->get_creatures();
 	std::string       text;
 	t_basic_dialog*   dialog = new t_basic_dialog(0); // Retail bug: for an army of the computer it is never deleted

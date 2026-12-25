@@ -1342,9 +1342,9 @@ bool read_from_map(std::streambuf& stream, t_artifact& artifact)
 			artifact = get_scroll_artifact(t_spell(spell));
 		else
 			artifact = get_parchment(t_spell(spell));
+		return true;
 	}
-	else
-		artifact = get_default_artifact(t_artifact_type(type));
+	artifact = get_default_artifact(t_artifact_type(type));
 	return true;
 }
 

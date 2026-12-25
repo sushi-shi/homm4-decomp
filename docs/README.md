@@ -9,6 +9,7 @@ Start with [Quickstart](../README.md#quickstart) and
 
 - [Matching one function](matching/README.md)
 - [The second target](matching/second-target.md), the same source from another compiler
+- [The Mac program](matching/mac-program.md), helpers that it still calls
 - [Naming conventions](matching/naming.md)
 - [VC6 compiler reference](vc6/README.md): the [inliner](vc6/inliner.md), [control flow](vc6/control-flow.md),
   [registers](vc6/regalloc.md) and the [state oracle](vc6/state-oracle.md)
@@ -22,11 +23,17 @@ Start with [Quickstart](../README.md#quickstart) and
 
 - [Source cleanup](cleanup/README.md)
 
+## What the code shows about the game
+
+- [Errors, cut features and hidden things](research/dead-code.md), for players
+- [Limits of the engine](engine-limits.md): the most of everything, and what happens above it
+
 ## Tooling and reference
 
 - [Data flow](tooling/data-flow.md) through the tools
 - [The tables in `config`](../config/README.md)
 - [Versions of the game](reference/retail-versions.md)
+- [Objects by compiler](reference/linked-objects.md): which libraries our link still lacks
 - [Vendor dependencies](../vendor/README.md)
 
 ## Outstanding work

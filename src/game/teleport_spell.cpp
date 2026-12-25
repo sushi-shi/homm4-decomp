@@ -1,6 +1,5 @@
 #include "precompiled.h"
 
-#include "battlefield.h"
 #include "battlefield_window.h"
 #include "bitmap_cursor.h"
 #include "bitmap_group_cache.h"

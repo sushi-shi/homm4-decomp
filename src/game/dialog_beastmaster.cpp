@@ -42,7 +42,7 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 	t_cached_ptr<t_bitmap_group> frames;
 	t_bitmap_layer const*        layer;
 	t_window*                    background;
-	t_window*                    window;
+	t_window*                    window; // the parent keeps each of them
 	t_text_window*               text_window;
 	t_button*                    button;
 	t_help_block const&          help = get_help_block("shared");

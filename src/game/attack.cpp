@@ -12,6 +12,7 @@
 #include "creature_stack.h"
 #include "damage_type.h"
 #include "delay_effect.h"
+#include "elements_of.h"
 #include "get_artifact_damage_modifier.h"
 #include "handler.h"
 #include "magic_mirror.h"
@@ -213,7 +214,7 @@ void t_attack::check_random_curse()
 	                               k_spell_ray_of_suffering, k_spell_slow, k_spell_sorrow,
 	                               k_spell_weakness, k_spell_cowardice, k_spell_forgetfulness};
 
-	for (i = 0; i < sizeof(curses) / sizeof(curses[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(curses); i++)
 	{
 		if (!can_affect(*m_attacker, curses[i], *target))
 			continue;

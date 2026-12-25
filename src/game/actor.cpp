@@ -54,7 +54,7 @@ VA(0x0041ac60, 0x1c)
 void t_actor::on_model_changed()
 {
 	// Evidence: the call is in both builds, and nothing uses its result.
-	t_adv_actor_model const& model = get_model();
+	t_adv_actor_model const& model = get_model(); // Dead in retail (never read)
 
 	t_abstract_adv_actor::on_model_changed();
 	set_action(m_action);

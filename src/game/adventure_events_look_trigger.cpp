@@ -4,7 +4,6 @@
 
 #include "actor.h"
 #include "adventure_map.h"
-#include "army.h"
 #include "game_time.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"

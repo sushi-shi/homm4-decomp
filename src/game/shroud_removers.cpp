@@ -124,7 +124,7 @@ void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_dire
 	t_vector_set<t_visibility_point> changes;
 	t_adventure_map*                 map = frame->get_map();
 
-	bool visited = get_visited(army->get_owner()->get_team());
+	bool visited = get_visited(army->get_owner()->get_team()); // Dead in retail (never read)
 
 	t_shroud_remover::activate_trigger(army, point, direction, frame);
 
@@ -339,7 +339,7 @@ void t_tower::do_logic(t_army* army, t_adv_map_point const& point, t_direction d
 	t_vector_set<t_visibility_point> changes;
 	t_adventure_map*                 map = frame->get_map();
 
-	bool visited = get_visited(army->get_owner()->get_team());
+	bool visited = get_visited(army->get_owner()->get_team()); // Dead in retail (never read)
 
 	t_shroud_remover::activate_trigger(army, point, direction, frame);
 

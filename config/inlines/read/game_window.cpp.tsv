@@ -71,7 +71,7 @@ t_window::set_cursor(t_mouse_window *, bool)	86d8055431ee	read beside 2002, noth
 t_window::set_drop_shadow(bool)	38bcc3fda9ab	read beside 2002, nothing lost
 t_window::set_keyboard_focus()	78ba919d34cf	read beside 2002, nothing lost
 t_window::set_size_from_children()	a43da03ccb3d	read beside 2002, nothing lost
-t_window::set_visible(bool)	e29621857f40	equal to 2002: one block under the comparison; before: read beside 2002, nothing lost
+t_window::set_visible(bool)	e29621857f40	2002 has the operands of the comparison the other way round; Complete's instruction has the member first
 t_window::set_visible_regions(t_clip_list &, t_window_clip_list &, const t_screen_rect &)	816baacc8235	read beside 2002, nothing lost
 t_window::t_window(const t_screen_rect &, t_transparency, t_window *)	c315ddf32498	read beside 2002, nothing lost
 t_window::t_window(t_transparency, t_window *)	2a0a224bd971	read beside 2002, nothing lost

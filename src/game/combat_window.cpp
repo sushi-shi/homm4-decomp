@@ -1488,10 +1488,12 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 	draw_river(map, start, end, random);
 }
 
-// Evidence: exact with SP5 and RTM. The debug build calls the same four getters of the context at the start (47 7 14 7 14 7 14 7)
-// and makes the size with get_parent(), get_client_rect() and bottom_right() (13 7 7). That the two between the map and the place
-// are the armies is a guess: its get_preset_maps takes them. The seed is a `long`, as for the generator: the Mac program reads the
-// seed of a remote combat with get<int>, and with both compilers the constructor 0x0062b470 has to convert one of its arguments.
+// Evidence: exact with SP5 and RTM. The debug build calls the same four getters of the context at
+// the start (47 7 14 7 14 7 14 7) and makes the size with get_parent(), get_client_rect() and
+// bottom_right() (13 7 7). That the two between the map and the place are the armies is a guess:
+// its get_preset_maps takes them. The seed is a `long`, as for the generator: the Mac version reads
+// the seed of a remote combat with get<int>, and with both compilers the constructor 0x0062b470 has
+// to convert one of its arguments.
 VA(0x0062bf60, 0x71d)
 void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
                                          t_town_type defender_boat_type, long seed)
@@ -1800,8 +1802,9 @@ static void tighten_square_formation(t_battlefield& battlefield, t_combat_creatu
 	shift_toward(battlefield, creatures[4], creatures[5], k_any_distance);
 }
 
-// Evidence: 2002 has `position` outside of the loop and beside it a local of 8 bytes with a constructor that nothing uses. It has a
-// last parameter, `t_player const*`, for the constructor of the creature, and does not have the part with the hero.
+// Evidence: the debug build has `position` outside of the loop and beside it a local of 8 bytes
+// with a constructor that nothing uses. It has a last parameter, `t_player const*`, for the
+// constructor of the creature, and does not have the part with the hero.
 VA(0x0062df10, 0x67e)
 static void place_army(t_battlefield& battlefield, t_creature_array& army, t_formation_type formation, t_player_color,
                        bool defender)
@@ -2385,7 +2388,7 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 
 void t_combat_window::quit()
 {
-	if (yes_no_dialog(k_text_do_you_want_to_quit, false))
+	if (yes_no_dialog(k_text_do_you_want_to_quit))
 		m_context->get_adventure_frame()->do_quit(0);
 }
 

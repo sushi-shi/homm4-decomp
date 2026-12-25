@@ -22,10 +22,6 @@ public:
 	                  bool prefers_first);
 
 	void build_armies(t_creature_array& army, t_creature_array& other);
-	bool cannot_change() const
-	{
-		return m_cannot_change;
-	}
 	bool is_target_stronger() const; // the first army gets the best creatures
 	float shuffle_armies(); // returns what the stronger army gains
 

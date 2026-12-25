@@ -81,7 +81,9 @@ inline bool t_circle_calculator::get_next_point(t_map_point_2d& point)
 			{
 				m_points[2] = m_center + t_map_point_2d(m_cur_offset->column, m_cur_offset->row);
 				m_points[3] = m_center + t_map_point_2d(m_cur_offset->column, -m_cur_offset->row);
-				if (m_cur_offset->column != 0)
+				if (m_cur_offset->column == 0)
+					m_point_count = 4;
+				else
 				{
 					m_points[4] = m_center + t_map_point_2d(m_cur_offset->row, -m_cur_offset->column);
 					m_points[5] = m_center + t_map_point_2d(-m_cur_offset->row, -m_cur_offset->column);
@@ -89,8 +91,6 @@ inline bool t_circle_calculator::get_next_point(t_map_point_2d& point)
 					m_points[7] = m_center + t_map_point_2d(-m_cur_offset->column, -m_cur_offset->row);
 					m_point_count = 8;
 				}
-				else
-					m_point_count = 4;
 			}
 			else
 			{
@@ -137,8 +137,7 @@ inline t_ring_calculator::t_ring_calculator(t_map_point_2d const& center, int in
 	       || sqrt(square<int>(m_cur_offset->row) + square<int>(m_cur_offset->column)) < inner_diameter / 2.0);
 	assert(sqrt(square<int>((m_cur_offset + 1)->row) + square<int>((m_cur_offset + 1)->column)) >= inner_diameter / 2.0);
 	assert(k_stop_points[outer_diameter] == ELEMENTS_OF(k_offsets)
-	       || sqrt(square<int>(k_offsets[k_stop_points[outer_diameter]].row)
-	               + square<int>(k_offsets[k_stop_points[outer_diameter]].column))
+	       || sqrt(square<int>(k_offsets[m_stop_point].row) + square<int>(k_offsets[m_stop_point].column))
 	              > outer_diameter / 2.0);
 	assert(sqrt(square<int>(k_offsets[m_stop_point - 1].row) + square<int>(k_offsets[m_stop_point - 1].column))
 	       <= outer_diameter / 2.0);

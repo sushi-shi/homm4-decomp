@@ -31,7 +31,7 @@ public:
 		return m_owner_number;
 	}
 
-	static unsigned short __stdcall get_caravan_version();
+	static unsigned short get_caravan_version();
 
 	bool add_caravan_to_army(t_creature_array& army); // true if nothing is left
 	void assign_id();

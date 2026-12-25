@@ -49,6 +49,8 @@ private:
 
 // Lets the side that has to act retreat or surrender if it is about to lose. A human player is asked.
 bool ai_check_retreat(t_battlefield& battlefield);
+// Asks the player of the other side whether the computer player may surrender.
+bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forced);
 bool threatens_enemies(t_combat_creature const& creature);
 
 #endif

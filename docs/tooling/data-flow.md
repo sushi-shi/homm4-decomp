@@ -94,17 +94,33 @@ place without a review.
  reviews/debt.tsv -------------------------------> debt ----> text
 ```
 
+The map of our debug build beside that of October 2002, `homm4 debug-map`. What Complete changed since then has its reason in
+`reviews/debug_map.tsv`; the model asks the same table before it reports a name that differs from homm4-symbols.
+
+```
+ debug/UNIT.obj, of here or of the main checkout --> link/debug.map --\
+ symbols/shapes.tsv  symbols/places.tsv -------------------------------+--> debug-map ----> text
+ reviews/debug_map.tsv ------------------------------------------------/
+```
+
 The inline functions and macros, and where one of them is written out by hand, `homm4 sema inlines` (its `--help` says how to read a
-line). `inlines/game.tsv` is written by `homm4 inlines --write` from our source and the map of 2002; the other tables hold what the libraries give
-and were collected, in the same columns. `inlines/read/FILE.tsv` is the ledger of the functions that somebody has read beside them.
-`homm4 inlines --repeats` looks the other way, for text that stands three times and has no helper. The column `cost` comes from
-`homm4 vc6 costs`.
+line). The debug build of 2002 is the strong witness and stands first: a function with its size and calls is settled, and where it has a
+call more, the functions that fit its distance are named. Code that only looks like a helper is proposed for functions that 2002 does not
+have. `homm4 inlines --progress` counts both kinds and what is left to read.
+
+`inlines/game.tsv` is written by `homm4 inlines --write` from our source and the map of 2002, its column `cost` by `homm4 vc6 costs`; the
+other tables hold what the libraries give and were collected, in the same columns. `inlines/lost.tsv` says what became of the inline
+functions that 2002 has first in a unit and ours lacked, `inlines/read/FILE.tsv` which functions somebody has read. `homm4 inlines --repeats`
+looks for text that stands three times and has no helper.
 
 ```
  src/  include/ ---------- trees, with libclang --> trees/UNIT.json --\
- inlines/*.tsv ---------------------------------------------------------+--> inlines.bin (rows, their users)
-                                                                            |
- debug/UNIT.obj  symbols/shapes.tsv --> sema shape ---------> sema inlines ----> text, inlines/read/FILE.tsv
+ inlines/*.tsv ---------------------------------------------------------+--> inlines.bin (rows, their users) --\
+                                                                                                                |
+ debug/UNIT.obj  symbols/shapes.tsv --> sema shape --> places of a function that 2002 has otherwise ------------+--> sema inlines --> text
+              \                                                                                                 |
+               \--- inlines --progress --> inlines-calls.bin (how far behind the call in front each is called) -+
+                                      \--> inlines-state.tsv (every function: equal, differs, not in 2002)
 ```
 
 And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/README.md)):

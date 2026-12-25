@@ -6,15 +6,15 @@
 #include "game_application.h"
 #include "handler.h"
 #include "key_event.h"
-#include "mouse_event.h"
-#include "screen_point.h"
-#include "screen_rect.h"
-#include "window_rect.h"
 
 #include <string>
 #include <vector>
 
 class t_window;
+struct t_mouse_event;
+struct t_screen_point;
+struct t_screen_rect;
+struct t_window_rect;
 
 enum t_game_key
 {

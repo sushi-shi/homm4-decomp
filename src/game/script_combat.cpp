@@ -54,12 +54,12 @@ t_script_combat::t_script_combat(t_script_combat const& other)
 {
 }
 
-VA(0x00823FE0, 0xb1)
+VA(0x00823fe0, 0xb1)
 t_script_combat::~t_script_combat()
 {
 }
 
-VA(0x008240A0, 0x97)
+VA(0x008240a0, 0x97)
 bool t_script_combat::read(std::streambuf& stream, int version)
 {
 	if (!t_script_branch_action::read(stream, version))
@@ -79,7 +79,7 @@ bool t_script_combat::read_from_map(std::streambuf& stream, int version)
 	       && t_script_branch_action::read_from_map(stream, version);
 }
 
-VA(0x008241C0, 0x58)
+VA(0x008241c0, 0x58)
 bool t_script_combat::write(std::streambuf& stream) const
 {
 	if (!t_script_branch_action::write(stream))
@@ -118,7 +118,7 @@ bool t_script_combat::choose_branch(t_script_context_object const& context) cons
 	return false;
 }
 
-VA(0x008242B0, 0x26)
+VA(0x008242b0, 0x26)
 bool t_script_combat::choose_branch(t_script_context_army const& context) const
 {
 	if (context.army == 0)

@@ -522,7 +522,7 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
 			point = location;
 		if (pile == 0)
 		{
-			pile = new t_adv_artifact_pile(!map->is_land(point));
+			pile = new t_adv_artifact_pile(map->is_ocean(point));
 			pile->place(*map, point);
 		}
 		pile->add_artifacts(artifacts, winner_player, loser_player);

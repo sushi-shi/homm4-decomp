@@ -17,6 +17,7 @@
 
 class t_army;
 class t_bitmap_group;
+class t_bitmap_group_cache;
 class t_bitmap_layer;
 
 class t_army_list_window : public t_window, public t_list_viewer
@@ -110,5 +111,7 @@ protected:
 	t_handler_1<t_army*>         m_double_click_handler;
 	t_counted_ptr<t_scrollbar>   m_scrollbar; // 0 if there is none
 };
+
+extern t_bitmap_group_cache g_army_rings;
 
 #endif

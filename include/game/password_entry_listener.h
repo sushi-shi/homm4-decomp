@@ -34,8 +34,6 @@ private:
 
 	typedef std::map<t_player_color, t_entry> t_entry_map;
 
-	void cancel();
-	void close_dialog();
 	bool is_canceled() const
 	{
 		return m_is_cancelled;

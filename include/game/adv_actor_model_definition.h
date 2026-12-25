@@ -25,6 +25,7 @@ class t_adv_actor_model_definition : public t_actor_model_definition<t_adv_actor
 {
 public:
 	t_adv_actor_model_definition()
+		: m_flag_offset(0, 0)
 	{
 		set_prewalk_length(16);
 		set_walk_length(32);

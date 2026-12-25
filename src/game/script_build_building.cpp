@@ -15,7 +15,7 @@ bool t_script_build_building::read(std::streambuf& stream, int version)
 	return true;
 }
 
-VA(0x008239E0, 0x5b)
+VA(0x008239e0, 0x5b)
 bool t_script_build_building::read_from_map(std::streambuf& stream, int version)
 {
 	m_building = static_cast<t_town_building>(get<unsigned char>(stream));
@@ -36,7 +36,7 @@ void t_script_build_building::execute(t_script_context_hero const& context,
 	assert(false);
 }
 
-VA(0x00823A40, 0x37)
+VA(0x00823a40, 0x37)
 void t_script_build_building::execute(t_script_context_town const& context,
                                       t_counted_ptr<t_script_action_execution_context>& execution) const
 {

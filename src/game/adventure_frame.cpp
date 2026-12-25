@@ -73,6 +73,7 @@
 #include "main_menu.h"
 #include "memory_manager.h"
 #include "memory_window.h"
+#include "menu_commands.h"
 #include "mini_map_window.h"
 #include "mouse_event.h"
 #include "music.h"
@@ -122,19 +123,6 @@
 #include <iostream>
 
 #include "va.h"
-
-// The menu items that are no cheats.
-enum t_menu_item
-{
-	k_menu_quit = 0x69,
-	k_menu_load_game = 0x8060,
-	k_menu_save_game,
-	k_menu_hide_animations = 0x807c,
-	k_menu_show_animations,
-	k_menu_new_scenario = 0x8081,
-	k_menu_dump_map = 0x8083,
-	k_menu_verify_strings
-};
 
 struct t_creature_cheat
 {
@@ -344,6 +332,10 @@ void set_visible_materials(t_material_display& display, bool only_gold)
 
 DATA(0x00a98c6c)
 t_counted_ptr<t_dialog_cheat> g_cheats_window;
+
+// Evidence: its place in .bss, in front of the flags of force_end_turn and process_messages.
+DATA(0x00a992c8)
+bool g_enter_down_was_pressed = false;
 }
 
 VA(0x004a32a0, 0xed)
@@ -988,9 +980,9 @@ static t_external_string const k_text_confirm_restart("restart_game.misc");
 VA(0x004a8600, 0x1c1)
 void t_adventure_frame::restart_game()
 {
+	assert(m_map_window);
 	if (!yes_no_dialog(k_text_confirm_restart))
 		return;
-	assert(m_map_window);
 	replay_turn_finish();
 	if (!m_map_window->halt_movement())
 		return;
@@ -1349,7 +1341,7 @@ DATA(0x00a98a68)
 static t_external_string const k_text_dig_on_bridge("dig_on_bridge.dialog");
 
 DATA(0x00a50f88)
-static char const* const k_dig_holes[] = {
+static char const* k_dig_holes[] = {
 	"cracks-holes.hole01",
 	"cracks-holes.hole02",
 };
@@ -2069,7 +2061,7 @@ void t_adventure_frame::process_arriving_caravans()
 }
 
 DATA(0x00a992c9)
-static bool s_is_forcing_end_turn;
+static bool s_is_forcing_end_turn = false;
 
 // When the time of the turn is up. A window that the player has open closes first, and the function comes again.
 VA(0x004b26f0, 0x22b)
@@ -2328,7 +2320,7 @@ VA(0x004b41b0, 0x23)
 void t_adventure_frame::end_turn_animation_finished(t_window* window)
 {
 	window->set_visible(false);
-	if (m_end_turn_button != 0)
+	if (m_end_turn_button)
 		m_end_turn_button->set_visible(true);
 }
 
@@ -3062,13 +3054,12 @@ static void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t
 	type_handler = add_2nd_argument(add_1st_argument(function_3_handler(choose_skill_level_cheat), army_and_hero), window);
 	for (skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 	{
-		if (hero->get_skill(skill) >= k_mastery_grandmaster)
-			continue;
-		if (get_primary_skill(skill) != primary_skill)
-			continue;
-		handler = add_argument(type_handler, skill);
-		menu->add_item(get_skill_name(skill), handler, "");
-		count++;
+		if (hero->get_skill(skill) < k_mastery_grandmaster && get_primary_skill(skill) == primary_skill)
+		{
+			handler = add_argument(type_handler, skill);
+			menu->add_item(get_skill_name(skill), handler, "");
+			count++;
+		}
 	}
 	if (count == 1)
 		handler();
@@ -3317,14 +3308,12 @@ t_army* t_adventure_frame::create_army(t_adventure_object* source, t_army* army,
 		return 0;
 	if (army == old_army)
 	{
-		t_creature_array& creatures = army->get_creatures();
-
-		if (creatures.empty())
+		if (army->get_creatures().empty())
 			return 0;
 
 		t_adv_map_point point;
 
-		if (!source->find_adjacent_space(point, creatures) && !source->find_nearby_space(point, creatures))
+		if (!source->find_adjacent_space(point, *army) && !source->find_nearby_space(point, *army))
 			return 0;
 		army = new t_army(old_army);
 		army->update_state();
@@ -3721,7 +3710,7 @@ bool t_adventure_frame::menu_click(int item)
 	case k_menu_save_game:
 		save_game();
 		return true;
-	case k_menu_new_scenario:
+	case k_menu_new_game:
 		new_scenario();
 		return true;
 	}
@@ -3747,11 +3736,11 @@ bool t_adventure_frame::menu_click(int item)
 			m_map->add_free_materials();
 			update_funds();
 			return true;
-		case k_menu_hide_animations:
+		case k_menu_suspend_animation:
 			set_show_adventure_animations(false);
 			m_map_window->enable_animation(false);
 			return true;
-		case k_menu_show_animations:
+		case k_menu_resume_animation:
 			set_show_adventure_animations(true);
 			m_map_window->enable_animation(true);
 			return true;
@@ -3787,10 +3776,10 @@ bool t_adventure_frame::menu_click(int item)
 			          true);
 			return true;
 		}
-		case k_menu_dump_map:
+		case k_menu_dump_entire_map_image:
 			dump_entire_map_image(*m_map, m_map_window->get_view_level());
 			return true;
-		case k_menu_verify_strings:
+		case k_menu_verify_external_strings:
 			verify_external_strings();
 			return true;
 		// Dead in retail (never used): the menu of the released game has other texts for these.
@@ -3837,7 +3826,7 @@ void t_adventure_frame::set_army_mode(bool army_mode)
 				m_army_window->set_army(0);
 			else
 			{
-				m_army_window->set_army(m_selected_army.get());
+				m_army_window->set_army(&m_selected_army->get_creatures());
 				m_creature_details.set_boat(m_selected_army->is_boat());
 				m_map->display_selection(m_selected_army.get());
 			}
@@ -3920,13 +3909,12 @@ void t_adventure_frame::mouse_move(t_mouse_event const& event)
 	if (get_mouse_position(this) != event.point)
 		return;
 	m_scroll_direction = get_scroll_direction(event.point, m_border_distance);
-	if (m_scroll_direction != k_direction_count)
-	{
-		m_mouse_scrolls = true;
-		if (!is_active())
-			resume_idle_processing();
-		on_idle();
-	}
+	if (m_scroll_direction == k_direction_count)
+		return;
+	m_mouse_scrolls = true;
+	if (!is_active())
+		resume_idle_processing();
+	on_idle();
 }
 
 VA(0x004be1f0, 0x4c)
@@ -3970,12 +3958,17 @@ void t_adventure_frame::on_idle()
 		set_cursor(m_scroll_cursor.window.get(), true);
 
 		// The directions of the map are turned by an eighth against those of the screen.
-		t_map_point_2d offset = get_direction_offset(t_direction((direction + 1) & 7));
+		direction = clockwise(direction, 1);
+
+		t_map_point_2d offset = get_direction_offset(direction);
+		t_screen_point delta;
 		t_screen_point position = m_map_window->get_view_pos();
 
 		if (border_distance < 5)
 			step *= 4;
-		m_map_window->move_view(position + t_screen_point(offset.column * step, offset.row * step));
+		delta.x = offset.column * step;
+		delta.y = offset.row * step;
+		m_map_window->move_view(position + delta);
 		m_key_scroll_direction = get_key_direction();
 	}
 	else
@@ -4018,9 +4011,9 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 		if (get_map()->is_valid(point))
 		{
 			t_adventure_path path;
-			t_adventure_map* map = get_map();
+			t_adventure_map*        map = get_map();
+			t_adventure_tile const& tile = (*map)[point];
 
-			(*map)[point];
 			if (map->is_ramp_open(position, direction))
 				point.on_bridge = !point.on_bridge;
 			get_path_finder()->get_path(point, path);
@@ -4034,12 +4027,6 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 	}
 	else
 		m_map_window->halt_movement();
-}
-
-namespace
-{
-	DATA(0x00a992c8)
-	bool g_enter_down_was_pressed;
 }
 
 VA(0x004be660, 0x149)
@@ -4276,13 +4263,16 @@ bool t_adventure_frame::key_down(t_key_event event)
 VA(0x004bf690, 0x2e)
 bool t_adventure_frame::key_press(char character)
 {
-	if (character != '`')
-		return t_window::key_press(character);
-	if (memory_window_is_open())
-		close_memory_window();
-	else
-		show_memory_window();
-	return true;
+	switch (character)
+	{
+		case '`':
+			if (memory_window_is_open())
+				close_memory_window();
+			else
+				show_memory_window();
+			return true;
+	}
+	return t_window::key_press(character);
 }
 
 DATA(0x00a985f0)
@@ -4678,7 +4668,7 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 }
 
 DATA(0x00a992ca)
-static bool s_processes_messages;
+static bool s_processes_messages = false;
 
 VA(0x004c1760, 0x120)
 void t_adventure_frame::process_queued_messages()
@@ -5133,33 +5123,33 @@ void t_adventure_frame::set_view_level(int level)
 {
 	if (m_map->get_num_levels() <= 1)
 	{
-		if (m_underground_button != 0)
+		if (m_underground_button)
 		{
 			m_underground_button->enable(false);
 			m_underground_button->set_visible(true);
 		}
-		if (m_surface_button != 0)
+		if (m_surface_button)
 			m_surface_button->set_visible(false);
 		return;
 	}
 	if (level == 1)
 	{
-		if (m_surface_button != 0)
+		if (m_surface_button)
 		{
 			m_surface_button->enable(true);
 			m_surface_button->set_visible(true);
 		}
-		if (m_underground_button != 0)
+		if (m_underground_button)
 			m_underground_button->set_visible(false);
 	}
 	else
 	{
-		if (m_underground_button != 0)
+		if (m_underground_button)
 		{
 			m_underground_button->enable(true);
 			m_underground_button->set_visible(true);
 		}
-		if (m_surface_button != 0)
+		if (m_surface_button)
 			m_surface_button->set_visible(false);
 	}
 	get_map_window()->set_view_level(level);
@@ -5576,7 +5566,9 @@ void t_adventure_frame::toggle_players_as_ai(bool enabled)
 		{
 			t_player& player = get_map()->get_player(i);
 
-			player.set_to_player(s_saved_players[i].is_computer, s_saved_players[i].is_local, s_saved_players[i].network_id);
+			t_saved_player& saved = s_saved_players[i];
+
+			player.set_to_player(saved.is_computer, saved.is_local, saved.network_id);
 		}
 	}
 }

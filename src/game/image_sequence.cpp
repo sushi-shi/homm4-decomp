@@ -49,12 +49,12 @@ bool parse_layer_name(char const* name, t_layer_info& info)
 	std::vector<int> frames;
 	t_layer_type     type;
 
-	if (_memicmp(name, "frame ", 6) == 0)
+	if (memicmp(name, "frame ", 6) == 0)
 	{
 		type = k_layer_frame;
 		name += 6;
 	}
-	else if (_memicmp(name, "shadow ", 7) == 0)
+	else if (memicmp(name, "shadow ", 7) == 0)
 	{
 		type = k_layer_shadow;
 		name += 7;
@@ -212,7 +212,7 @@ t_image_sequence_base_base::~t_image_sequence_base_base()
 {
 }
 
-// Dead in retail (never called), like the five functions below. They change a sequence, which only an editor of images does.
+// Dead in retail (never called): only an editor of images changes a sequence.
 //
 // Evidence: delete_layer(), which only these need, is still in the table of virtual functions. The size and the calls of the six
 // are those of the debug build of October 2002.
@@ -231,6 +231,7 @@ void t_image_sequence_base_base::delete_frame(int frame_num)
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::delete_shadow(int frame_num)
 {
 	int last;
@@ -246,6 +247,7 @@ void t_image_sequence_base_base::delete_shadow(int frame_num)
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::duplicate_frame(int frame_num)
 {
 	int i;
@@ -258,6 +260,7 @@ void t_image_sequence_base_base::duplicate_frame(int frame_num)
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::duplicate_shadow(int frame_num)
 {
 	int i;
@@ -270,6 +273,7 @@ void t_image_sequence_base_base::duplicate_shadow(int frame_num)
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::move_frame(int from, int to)
 {
 	int           i;
@@ -295,6 +299,7 @@ void t_image_sequence_base_base::move_frame(int from, int to)
 	resync_frames();
 }
 
+// Dead in retail (never called).
 void t_image_sequence_base_base::move_shadow(int from, int to)
 {
 	int           i;
@@ -455,7 +460,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 		}
 		else
 		{
-			if (_memicmp(layer->get_name().c_str(), "base_shadow", 11) == 0)
+			if (memicmp(layer->get_name().c_str(), "base_shadow", 11) == 0)
 			{
 				m_sequence_type = 2;
 				m_base_shadow = layer_count;
@@ -463,7 +468,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 				layer_count++;
 				base_shadow_rect = layer->get_rect();
 			}
-			if (_memicmp(layer->get_name().c_str(), "base_frame", 10) == 0)
+			if (memicmp(layer->get_name().c_str(), "base_frame", 10) == 0)
 			{
 				m_sequence_type = 2;
 				m_base_frame = layer_count;

@@ -12,6 +12,7 @@
 #include "adv_object_flag.h"
 #include "adv_object_model.h"
 #include "adv_object_model_cache.h"
+#include "resource_traits.h"
 #include "strip_resource_name.h"
 #include "tile_size.h"
 #include "va.h"
@@ -235,7 +236,7 @@ t_adv_object_model const& t_abstract_stationary_adv_object::get_model() const
 
 namespace
 {
-	std::string const k_prefix = "adv_object";
+	std::string const k_prefix = t_resource_traits<t_adv_object_model_24>::prefix;
 	std::string const k_extension = ".h4d";
 }
 

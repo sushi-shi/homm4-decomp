@@ -51,7 +51,7 @@ void t_transition_set_group::initialize() const
 		{
 			t_transition_set const& set = (*sets)[j];
 
-			if (_strcmpi(k_names[i], set.get_name().c_str()) == 0)
+			if (stricmp(k_names[i], set.get_name().c_str()) == 0)
 				transition_masks[i] = set;
 		}
 	}

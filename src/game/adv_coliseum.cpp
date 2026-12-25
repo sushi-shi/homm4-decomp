@@ -145,7 +145,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 			stop_music();
 			get_dialog_sound(k_dialog_sound_combat_start)->play(get_sound_volume(), false, false);
 
-			t_counted_ptr<t_dialog_coliseum> dialog = new t_dialog_coliseum(frame, this, heroes);
+			t_counted_ptr<t_dialog_coliseum> dialog(new t_dialog_coliseum(frame, this, heroes));
 
 			if (dialog->run_modal(false))
 				selected_hero = dialog->get_hero();
@@ -158,8 +158,9 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 
 			for (j = 0; j < heroes.size(); j++)
 			{
-				if (heroes[j].can_fight
-				    && (selected_hero == 0 || heroes[j].hero->get_level() > selected_hero->get_level()))
+				if (!heroes[j].can_fight)
+					continue;
+				if (selected_hero == 0 || heroes[j].hero->get_level() > selected_hero->get_level())
 					selected_hero = heroes[j].hero;
 			}
 		}

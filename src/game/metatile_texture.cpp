@@ -56,7 +56,11 @@ bool t_adventure_tile_texture::write(std::streambuf& stream) const
 		if (::write(stream, &m_data[0], m_data.size()) != m_data.size())
 			return false;
 		for (int i = 0; i < k_adventure_tile_width; i++)
-			stream << m_offsets[i];
+		{
+			int offset = m_offsets[i];
+
+			stream << offset;
+		}
 	}
 	catch (t_streambuf_write_failure const&)
 	{

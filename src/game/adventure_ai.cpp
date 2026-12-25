@@ -43,6 +43,7 @@
 #include "owned_ptr.h"
 #include "player.h"
 #include "player_color.h"
+#include "player_info_hider.h"
 #include "production_option.h"
 #include "profile.h"
 #include "progress_bar.h"
@@ -65,7 +66,7 @@
 namespace
 {
 
-float const k_forbidden_value = -500000.0f; // is not used any more
+float const k_forbidden_value = -500000.0f; // Dead in retail (never used)
 float const k_value_scale = 100.0f;         // the value of a place is that for each part of a day's move
 float const k_first_unexplored_value = 10000.0f; // of the cells that the player has not seen, for the first army that goes there
 float const k_next_unexplored_value = 0.5f;
@@ -172,7 +173,7 @@ static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_arra
 namespace
 {
 
-// Takes all artifacts from the stack. Nothing calls it any more.
+// Dead in retail (never called). Takes all artifacts from the stack.
 void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 {
 	int count = stack.get_backpack_count();
@@ -266,26 +267,6 @@ bool get_adjacent_space(t_adventure_map& map, t_adventure_object const* object, 
 }
 
 } // namespace
-
-// The next player must not see what the one before had.
-class t_player_info_hider
-{
-public:
-	t_player_info_hider(t_adventure_frame& frame)
-		: m_is_hiding(true), m_frame(frame)
-	{
-		m_frame.hide_player_info();
-	}
-	~t_player_info_hider()
-	{
-		if (m_is_hiding)
-			m_frame.show_player_info();
-	}
-
-private:
-	bool               m_is_hiding;
-	t_adventure_frame& m_frame;
-};
 
 VA(0x00479710, 0x279)
 void request_player(t_adventure_map& map, t_player const* player, bool always)
@@ -907,7 +888,7 @@ void t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town> town)
 VA(0x0047cbd0, 0x4b4)
 void t_adventure_ai::calculate_threat()
 {
-	t_adventure_path_finder path_finder(m_map); // is not used
+	t_adventure_path_finder path_finder(m_map); // Dead in retail (never used)
 
 	path_finder.set_path_type(k_path_search_14);
 
@@ -1966,12 +1947,13 @@ void t_adventure_ai::build_damage_spell_list()
 	}
 }
 
-// Dead in retail (never called), as the next one.
+// Dead in retail (never called).
 std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
 {
 	return m_damage_spells;
 }
 
+// Dead in retail (never called).
 int t_adventure_ai::get_buildable_mage_guild_level() const
 {
 	return m_buildable_mage_guild_level;
@@ -2441,6 +2423,7 @@ t_adventure_path const& t_adventure_ai::get_current_path() const
 	return m_path;
 }
 
+// Dead in retail (never called).
 void t_adventure_ai::set_current_path(t_adventure_path const& path)
 {
 	m_path = path;
@@ -2452,6 +2435,7 @@ float t_adventure_ai::get_ship_construction_barrier() const
 	return m_ship_cost_value;
 }
 
+// Dead in retail (never called).
 // Evidence: in 2002 the class has this function here and get_boat_cost() in the header. The game has none at this place: nothing
 // calls it, or the linker has folded it.
 t_material_array const& t_adventure_ai::get_ship_cost() const
@@ -3499,17 +3483,19 @@ float t_adv_ai_data_cache::get_ai_value(t_town const* town)
 	return result.first->second;
 }
 
-// Dead in retail (never called), as the next two.
+// Dead in retail (never called).
 void t_adv_ai_data_cache::reset_ai_value(t_creature_stack const* stack)
 {
 	m_stack_values.erase(stack);
 }
 
+// Dead in retail (never called).
 void t_adv_ai_data_cache::reset_ai_value(t_creature_array const* army)
 {
 	m_army_values.erase(army);
 }
 
+// Dead in retail (never called).
 void t_adv_ai_data_cache::reset_ai_value(t_town const* town)
 {
 	m_town_values.erase(town);

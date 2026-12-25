@@ -42,6 +42,8 @@ NORMALIZED = ROOT / "build/objdiff/normalized"
 FINDINGS = ROOT / "build/objdiff/findings"
 PRIVATE = re.compile(r"\$[EST]G?\d+")
 LITERAL = re.compile(r"\?\?_C@|__real@")
+#: What the compiler numbers: an initializer, the constructor and the destructor that it calls, the destructor of a local static.
+NUMBERED = re.compile(r"_\$E\d+$")
 
 
 class Fixup(NamedTuple):
@@ -169,24 +171,27 @@ class Comparison:
                  funclets: dict[int, int], stubs: dict[int, int], initializers: dict[str, int] | None = None):
         self.ours, self.theirs, self.names, self.image = Ourselves(base), theirs, names, image
         self.funclets, self.stubs = funclets, stubs     # funclet -> size, function -> its stub
-        # The number in the name of an initializer changes with every declaration in front of it, and the table of the names may
-        # be older than the object. So its place among the initializers of the unit decides.
-        self.initializers = initializers or {}          # name -> RVA
-        self.learned: dict[str, int] = dict(self.initializers)      # private name -> RVA
+        # These numbers change with every declaration in front, and the table of the names may be older than the object. So the
+        # place of an initializer among those of the unit decides, then what refers to a function, and last its name.
+        self.learned: dict[str, int] = dict(initializers or {})     # private name -> RVA
+        self.numbers = False                            # whether the names of NUMBERED count already
         self.constants: dict[int, tuple[str, int]] = {}      # RVA -> our name for it, addend
         self.findings: list[tuple[str, str, str]] = []
         self.pairs: dict[int, Ours] = {}                # RVA -> our function
         self.handlers: set[int] = set()                 # functions whose exception records are equal
-        self.pair()
-        while self.learn():
+        for self.numbers in (False, True):
             self.pair()
+            while self.learn():
+                self.pair()
         self.read_constants()
 
     def address(self, symbol: coff.Symbol) -> int | None:
         """Where the executable has what this symbol of our object names."""
         rva = self.learned.get(symbol.name)
-        if rva is None and (rva := self.names.address(symbol.name)) in self.initializers.values():
-            return None                                 # this number belonged to an initializer once
+        if rva is None:
+            rva = self.names.address(symbol.name)
+            if rva is not None and NUMBERED.match(symbol.name) and (not self.numbers or rva in self.learned.values()):
+                return None
         if rva is None and symbol.name in self.ours.weak:
             rva = self.names.address(self.ours.weak[symbol.name].name)
         return rva
@@ -216,7 +221,8 @@ class Comparison:
         fresh = {}
         for name, found in places.items():
             rva = min(found)
-            if len(found) > 1 or len(users[rva]) > 1 or name in self.learned or self.names.address(name) is not None:
+            if len(found) > 1 or len(users[rva]) > 1 or name in self.learned or \
+                    self.names.address(name) is not None and (self.numbers or not NUMBERED.match(name)):
                 continue
             symbol = sections.get(name)
             if symbol is not None and symbol.type != coff.FUNCTION_TYPE:

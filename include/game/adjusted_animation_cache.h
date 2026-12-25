@@ -28,6 +28,7 @@ class t_adjusted_animation_cache : public t_abstract_cache<t_animation>
 {
 public:
 	t_adjusted_animation_cache()
+		: t_abstract_cache<t_animation>(0)
 	{
 	}
 	t_adjusted_animation_cache(t_abstract_cache<t_animation> const& source, int brightness)

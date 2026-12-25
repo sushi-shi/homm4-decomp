@@ -6,7 +6,7 @@
 #include "script_targeting.h"
 #include "va.h"
 
-VA(0x008308C0, 0x3c)
+VA(0x008308c0, 0x3c)
 void t_script_player_action::execute(t_script_context_hero const& context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -46,7 +46,7 @@ void t_script_player_action::execute(t_script_context_army const& context,
 		do_action(context.adventure_map, player, execution);
 }
 
-VA(0x008309A0, 0x36)
+VA(0x008309a0, 0x36)
 void t_script_player_action::execute(t_script_context_global const& context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {

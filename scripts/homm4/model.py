@@ -218,7 +218,8 @@ def main(argv: list[str] | None = None) -> int:
 
     changed = [(rva, name, where) for rva, (_, name, where) in claimed.items()
                if rva in imported and tables.names()[rva].tier in "AB"
-               and plain(name) != plain(imported[rva]) and (rva, imported[rva]) not in tables.folds()]
+               and plain(name) != plain(imported[rva]) and (rva, imported[rva]) not in tables.folds()
+               and not any(change.covers("types", owner[rva], plain(imported[rva])) for change in tables.changes())]
     for rva, name, where in sorted(changed):
         print(f"[model] FINDING {rva + image.base:#x} {where}: the source says {name}, "
               f"homm4-symbols (tier {tables.names()[rva].tier}) {imported[rva]}")

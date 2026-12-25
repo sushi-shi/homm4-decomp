@@ -93,7 +93,7 @@ void t_string_table::import(t_table const& table)
 	new_table.swap(m_table);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called): operator[] of a row gives a copy, so a new row keeps empty strings and an old one its text.
 void t_string_table::insert(std::string const& key, std::string const& value)
 {
 	std::vector<unsigned int>::iterator position
@@ -103,11 +103,12 @@ void t_string_table::insert(std::string const& key, std::string const& value)
 	{
 		m_index.insert(position, m_table.size());
 		m_table.push_back(t_table_row());
-		m_table.back().push_back(key);
-		m_table.back().push_back(value);
+		m_table.back().resize(2);
+		m_table.back()[0] = key;
+		m_table.back()[1] = value;
 	}
 	else
-		m_table[*position].front() = value;
+		m_table[*position][1] = value;
 }
 
 // The table, then the number of its index entries and the entries, each in 32 bits.

@@ -540,6 +540,13 @@ of a template, first ask where its members are defined.
 - **A member of a class template that stands a round or two too late with us** was asked for by ordinary code in the original, and
   with us only by other templates. Look for a class that is no template and uses it inline. In `adventure_ai` the constructor of
   `basic_ostream`, `_Init` and `setg` of `basic_streambuf` stand early because the unit includes `<strstream>`.
+- **A list, map or vector of a header that comes too early with us**: a header of ours includes the other, where the original only
+  declares its class and the sources include it. `creature_array.h` and `town.h` do not include the two caches of the computer
+  player; the sources that use them do.
+- **The first includes of a source** are the headers of all classes that it implements: `adventure_ai.cpp` begins with
+  `adventure_ai.h`, `ai_army_builder.h` and `creature_purchaser.h`.
+- **`std::vector<...>::iterator` in a declaration** completes the vector, a pointer to the element does not, and both have the same
+  decorated name.
 - **Two inline functions of a header in the reverse order** name the one that is defined behind its class.
 - **`bitset::test`** in the round of its first user is a call in the source, and in the next round it comes from `operator[]`.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In

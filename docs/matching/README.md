@@ -560,9 +560,14 @@ added and nobody calls are in no list. The calculation tells within milliseconds
 the number in each unit is right, although sizes are still wrong; with a few functions missing it looks as wrong as with a hundred.
 Until it is decided whether such functions may be filled in at all, no function is written for this.
 
+**What is proven of them.** Our objects have some 1,370 functions that LINK drops. For 46 of them, 15,994 bytes, the campaign editor
+shows the code, and ours is the same byte for byte ([how](second-target.md#the-campaign-editor-of-complete)). For the others the debug
+map tells the size and the calls, or nothing.
+
 ## The precompiled header
 
-**That there was one** in the release build. The debug build had none ([its numbers](#what-the-numbers-of-_e-say)).
+**That there was one** in the release build. The debug build had none ([its numbers](#what-the-numbers-of-_e-say)), and neither had the
+[campaign editor](second-target.md#the-campaign-editor-of-complete), whose objects come from the same source.
 
 - Uninitialized variables: with `/Yu` they have [an order](#what-bss-says) that no object without it has. 285 units of the
   original have two or more variables that an initializer fills, and 280 of them have this order. In

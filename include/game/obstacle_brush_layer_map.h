@@ -4,7 +4,8 @@
 //
 // Evidence: new in Complete; the debug build does not have it. The type information of the campaign
 // editor has the name of the class and shows that t_counted_object is its only base, so the map is
-// a member. The other names are proposals.
+// a member. Its function at 0x609d00 makes one and has the code of the constructor and of set_layer
+// in it, so what they do is proven, but not where one ends. The other names are proposals.
 #ifndef OBSTACLE_BRUSH_LAYER_MAP_H
 #define OBSTACLE_BRUSH_LAYER_MAP_H
 
@@ -17,6 +18,12 @@
 class t_obstacle_brush_layer_map : public t_counted_object
 {
 public:
+	// Dead in retail (never called): only the campaign editor makes one. No tile has a layer yet.
+	t_obstacle_brush_layer_map(int size, int levels, int max_layer)
+		: m_layers(size, levels, 1, -1), m_max_layer(max_layer)
+	{
+	}
+
 	t_isometric_map<int> const& get_layers() const
 	{
 		return m_layers;
@@ -24,6 +31,11 @@ public:
 	int get_max_layer() const
 	{
 		return m_max_layer;
+	}
+	// Dead in retail (never called): only the campaign editor calls it.
+	void set_layer(t_level_map_point_2d const& point, int layer)
+	{
+		m_layers.get(point) = layer;
 	}
 
 private:

@@ -118,7 +118,42 @@ A form is better proven if it gives the code of both programs. What it has decid
 **What it does not prove.** Where both programs agree, any text that gives this code will do for both, as with Complete alone. A
 form that only fills a gap in the budget stays unproven even if 1.0 has the same gap: for `mark_gate` twelve forms do.
 
+## The campaign editor of Complete
+
+`campaign_editor.exe` was linked four days after the game, from the same source and by the same compiler. It cannot say more about a
+function that the game has, but it calls some that nobody calls in the game. LINK dropped those from `heroes4.exe`, and the debug map
+of October 2002 gives only their size and their calls. The editor is the one program that shows their code.
+
+```sh
+homm4 init --editor-exe FILE                       # once in a checkout: campaign_editor.exe, 4,513,792 bytes
+homm4 second-target --editor map_renderer          # the pairs of config/retail/editor-pairs.tsv, at most 12 units
+homm4 second-target --editor --find map_renderer   # and rows for functions that the table does not have yet
+```
+
+The table has 46 functions of 12 units, 15,994 bytes, and our source gives every byte of them outside of the fields. A pair is only
+in it when no other function of ours has the same code, so the short ones and most templates are not.
+
+**What is different in it.** Two flags, and `[inputs.editor-3_0]` in `config/project.toml` names them:
+
+- `/Gr`, as in the old games: a function that is no member takes its first two arguments in ECX and EDX.
+- No precompiled header. It shows in the variables of a unit's own: their order in `.bss` is the one that an object without `/Yu`
+  has ([what .bss says](README.md#what-bss-says)). In the code it shows only where two 16-bit variables lie side by side, since the
+  compiler loads the one whose place is divisible by 4 with 32 bits. `draw_tile_passability` has 883 bytes with the header, 841
+  without, and 841 in the editor. Of 8,621 other functions in 54 units four have other code without the header: twice an exit is
+  copied and not joined, once two places of the frame are exchanged, once a load stands one instruction earlier.
+
+Whether 1.0 and 1.1 had the header is open: the four functions tried (`get_flag_animation`, `get_alignment_name`, `activate_trigger` and
+`draw_adventure_tile`) have the same code with it and without it.
+
+**What it has shown.** `t_obstacle_brush_layer_map` has its name from the editor's type information, which also says that the map is a
+member of it and not a base. In `on_terrain_changed_helper` one line and one `else` were wrong, although the debug build agreed with the
+old text in the size and in all 80 calls: it does not tell `a - b + c` from `c - b + a`, nor an `else` behind a `return`.
+
 ## All functions against three programs with `/Gr`
+
+The comparison of this section was made with the precompiled header. What was found equal stays equal; of the functions that differed,
+`draw_tile_passability` is the one that the header explains.
+
 
 There is no map editor beside the campaign editor: one program edits both. But 1.0 (March 2002) and the Simplified Chinese 1.1
 (July 2002) are the whole game, compiled with `/Gr` like the campaign editor of Complete (December 2002), and all three with

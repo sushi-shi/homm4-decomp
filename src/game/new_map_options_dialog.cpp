@@ -250,7 +250,7 @@ VA(0x007c07e0, 0x183)
 void t_new_map_options_dialog::set_difficulty(t_difficulty difficulty)
 {
 	m_difficulty = difficulty;
-	m_difficulty_icon->set_frame(k_difficulty_icon_names[difficulty]);
+	m_difficulty_icon->set_frame(k_difficulty_icon_names[m_difficulty]);
 	m_difficulty_icon->set_help_balloon_text(k_text_difficulty_names[difficulty]);
 	m_difficulty_icon->set_right_click_text(k_text_difficulty_help[difficulty]);
 	m_difficulty_text->set_text(k_text_difficulty_names[difficulty]);

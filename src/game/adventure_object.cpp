@@ -694,19 +694,19 @@ void t_adventure_object::on_scouting_range_changed(int new_range, int old_range)
 	}
 }
 
-bool t_adventure_object::process_timed_events(t_adventure_map& map, bool unknown)
+bool t_adventure_object::process_timed_events(t_adventure_map& map, bool new_day)
 {
-	return true;
+	return false;
 }
 
 bool t_adventure_object::process_continuous_events(t_adventure_map& map)
 {
-	return true;
+	return false;
 }
 
 bool t_adventure_object::process_triggerable_events(t_adventure_map& map, std::string const& name)
 {
-	return true;
+	return false;
 }
 
 bool t_adventure_object::is_under_fog_of_war(int team) const

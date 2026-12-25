@@ -84,6 +84,7 @@ class OurNames:
         self.image, self.names = images.ours, defaultdict(set)
         self.sites: list[int] = []                      # where LINK filled in an address, in the sections that are placed
         self.placed: list[tuple[int, int]] = []         # their ends
+        self.sections: dict[int, tuple[str, coff.Section]] = {}         # what stands at an address, and the unit that brought it
         public: dict[str, tuple[int, str]] = {}
         static: dict[Name, int] = {}
         for symbol in images.symbols:
@@ -125,6 +126,8 @@ class OurNames:
                 continue
             homes[number] = rva
             self.placed.append((rva, rva + section.size))
+            if rva not in self.sections or section.size > self.sections[rva][1].size:
+                self.sections[rva] = unit, section
             self.sites += (rva + fixup.offset for fixup in section.relocations if fixup.kind in (coff.DIR32, coff.REL32))
             for fixup in section.relocations:
                 target = fixup.symbol

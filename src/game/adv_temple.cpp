@@ -30,16 +30,16 @@
 
 #include <assert.h>
 
+enum t_temple_result
+{
+	k_temple_negative, // nobody can pray here
+	k_temple_empty,    // all have done it
+	k_temple_some,     // the army also has creatures that cannot
+	k_temple_positive
+};
+
 namespace
 {
-	enum t_temple_result
-	{
-		k_temple_negative, // nobody can pray here
-		k_temple_empty,    // all have done it
-		k_temple_some,     // the army also has creatures that cannot
-		k_temple_positive
-	};
-
 	int const k_random_map_version = 1;
 
 	DATA(0x00a4f9a4)

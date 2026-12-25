@@ -883,6 +883,10 @@ the second row. A `typedef`, a reference or a pointer does not complete a class;
 by value in a definition or an inline function that uses it does. So when `homm4 order` says `read order` for a member
 of a template, first ask where its members are defined.
 
+Two more programs show such an order where Complete's own does not, because LINK took a member from another unit there:
+`homm4 debug-map UNIT` (`order`) for October 2002, and `homm4 second-target --editor --order UNIT` for the campaign editor of
+Complete ([what they agree in](second-target.md#the-order-of-its-functions)).
+
 **A member that comes too late tells of a function that we do not have.** What functions outside of templates ask for comes in the
 first round, what only a function template or a member of the second row asks for comes a round later. When a member stands in the
 first round of the original and in our second, something there asked for it that we lack. This need not be a function that LINK dropped.

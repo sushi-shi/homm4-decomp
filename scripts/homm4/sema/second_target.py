@@ -4,6 +4,7 @@
     homm4 sema diff TARGET --second-target       one function, with every view of `sema diff`; `base` is ours, `target` the program
     homm4 second-target --editor [--find] UNIT...    another program: the campaign editor of Complete has functions that LINK dropped
                                                  from the game. homm4.sema.editor_target tells how; the rest here is about the first
+    homm4 second-target --editor --order UNIT...     and the order of its functions, against ours: homm4.sema.editor_order
 
 The localizer linked Complete's source with Visual C++ 6.0 as it was released; Complete was made with Service Pack 5. Both compilers
 expand the same inline functions at slightly other prices and keep other traces of how a statement was written:
@@ -50,7 +51,7 @@ from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import SPEC, find_ci, sources
 from homm4.match import status
-from homm4.sema import editor_target, listing
+from homm4.sema import editor_order, editor_target, listing
 from homm4.sema.function import Function, SourceMap, disassemble, single, source_map
 
 TREE = second_program.FOLDER / "toolchain"
@@ -292,6 +293,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("unit", nargs="+")
     parser.add_argument("--editor", action="store_true", help="the pairs of config/retail/editor-pairs.tsv, against the campaign editor")
     parser.add_argument("--find", action="store_true", help="with --editor: rows for functions that the editor has and the table has not")
+    parser.add_argument("--order", action="store_true", help="with --editor: our functions that stand in another place there")
     args = parser.parse_args(argv)
     units = args.unit
     if strangers := [unit for unit in units if unit not in sources()]:
@@ -300,7 +302,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"[second-target] {len(units)} units: name at most {hold.MANY}")
     if args.editor:
         for unit in units:
-            editor_target.show(unit, args.find)
+            editor_order.show(unit) if args.order else editor_target.show(unit, args.find)
         return 0
     second_program.refresh()
     build.make(units)

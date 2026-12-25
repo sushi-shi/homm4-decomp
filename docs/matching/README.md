@@ -1,5 +1,7 @@
 # Matching one function
 
+(A function that is exact and may still be written otherwise than the original: [The second target](second-target.md).)
+
 This goes through one function from the machine code to a score of 100%. The function is
 `insert_commas` in the unit `abbreviate_number`, which writes 1234567 as 1,234,567.
 

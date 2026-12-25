@@ -105,6 +105,16 @@ reports a name that differs from homm4-symbols.
  reviews/debug_map.tsv  reviews/absent.tsv ---------------------------/
 ```
 
+Our source with the compiler of the Traditional Chinese edition beside that program, `homm4 second-target`
+([how to read it](../matching/second-target.md)). The compiler and the program are pinned in `project.toml`, `[second_toolchain]` and
+`[inputs.cht-3_0]`; nothing else reads them:
+
+```
+ gen/link_view.exe  orig/cht-3.0/heroes4.exe ---- once --> second-target/functions.tsv  fields.tsv --\
+ src/  include/  second-target/toolchain/ ---------------> second-target/objects/UNIT.obj -------------+--> second-target ----> text
+ gen/symbol_names.tsv  objdiff/raw/  objdiff/report/ -------------------------------------------------/     sema diff --second-target
+```
+
 The inline functions and macros, and where one of them is written out by hand, `homm4 sema inlines` (its `--help` says how to read a
 line). The debug build of 2002 is the strong witness and stands first: a function with its size and calls is settled, and where it has a
 call more, the functions that fit its distance are named. Code that only looks like a helper is proposed for functions that 2002 does not

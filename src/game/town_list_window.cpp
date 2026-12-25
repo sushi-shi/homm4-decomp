@@ -188,7 +188,6 @@ void t_town_list_window::set_map(t_adventure_map const& map)
 	m_map = &map;
 }
 
-// The game keeps the address of item.map from set_renderer to the test of item.built; the debug build has more in front.
 VA(0x008a4bd0, 0x497)
 void t_town_list_window::update()
 {
@@ -285,7 +284,7 @@ void t_town_list_window::set_highlight(int selected)
 	int i;
 
 	m_selected = selected;
-	index = selected - m_first_visible;
+	index = m_selected - m_first_visible;
 	for (i = 0; i < m_items.size(); i++)
 	{
 		t_item& item = m_items[i];

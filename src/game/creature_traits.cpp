@@ -12,6 +12,7 @@
 #include "external_string.h"
 #include "installed_expansion.h"
 #include "pointer_cache.h"
+#include "portrait_size.h"
 #include "spell_properties.h"
 #include "string_pair.h"
 #include "table.h"
@@ -45,9 +46,6 @@ namespace
 		k_column_short_help_text,
 		k_column_help_text
 	};
-
-
-	int const k_large_portrait_size = 82;
 
 	class t_abilities : public std::vector<t_creature_ability>
 	{

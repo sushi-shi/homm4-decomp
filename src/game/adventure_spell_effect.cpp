@@ -227,7 +227,7 @@ bool t_adventure_spell_effect::subimage_needs_redrawing(int subimage, unsigned l
 bool t_adventure_spell_effect::write_object(std::streambuf& stream) const
 {
 	assert(false);
-	return false;
+	return true;
 }
 
 t_map_point_2d t_adventure_spell_effect::get_size() const

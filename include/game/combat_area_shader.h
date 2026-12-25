@@ -18,6 +18,7 @@ public:
 	t_combat_area_shader(t_battlefield* battlefield);
 	virtual ~t_combat_area_shader();
 
+	virtual bool                 blocks_movement() const;
 	virtual void                 draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
 	                                            t_screen_point const& position) const;
 	virtual void                 draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,

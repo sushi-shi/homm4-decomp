@@ -13,6 +13,7 @@
 #include "creature_ability.h"
 #include "creature_array.h"
 #include "default_artifacts.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
@@ -44,7 +45,7 @@ static t_terrain_mastery k_terrain_masteries[] = {
 	{ k_terrain_dirt, k_stat_dirt_mastery }
 };
 
-size_t const k_terrain_mastery_count = sizeof(k_terrain_masteries) / sizeof(k_terrain_masteries[0]);
+size_t const k_terrain_mastery_count = ELEMENTS_OF(k_terrain_masteries);
 
 // Dead in retail (never called):
 // Retail bug: the table has a place for each terrain, not for each statistic.
@@ -274,7 +275,7 @@ static t_terrain_cost const k_terrain_costs[] = {
 	{ k_terrain_special_combat, 125 }
 };
 
-size_t const k_terrain_cost_count = sizeof(k_terrain_costs) / sizeof(k_terrain_costs[0]);
+size_t const k_terrain_cost_count = ELEMENTS_OF(k_terrain_costs);
 
 VA(0x00651260, 0x56)
 int get_terrain_cost(t_terrain_type terrain)
@@ -352,12 +353,12 @@ bool t_creature_stack::has_ability(t_creature_ability ability) const
 
 bool t_creature_stack::can_add(t_creature_type type) const
 {
-	return false;
+	return true;
 }
 
 bool t_creature_stack::can_add(t_creature_stack const& stack) const
 {
-	return false;
+	return true;
 }
 
 t_creature const* t_creature_stack::get_const_creature() const
@@ -782,7 +783,7 @@ int t_creature_stack::get_wounds() const
 
 bool t_creature_stack::is_active() const
 {
-	return true;
+	return false;
 }
 
 bool t_creature_stack::is_spell_active(t_spell spell) const

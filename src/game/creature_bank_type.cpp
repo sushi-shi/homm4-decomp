@@ -2,6 +2,7 @@
 
 #include "creature_bank_type.h"
 
+#include "elements_of.h"
 #include "enum_map.h"
 #include "va.h"
 
@@ -31,7 +32,7 @@ namespace
 		{ k_bank_crypt, "crypt" },
 		{ k_bank_harpy_nest, "harpy_nest" },
 	};
-	int const k_keyword_count = sizeof(k_keywords) / sizeof(k_keywords[0]);
+	int const k_keyword_count = ELEMENTS_OF(k_keywords);
 
 	DATA(0x00ab0bb0)
 	t_enum_map<t_creature_bank_type> const k_bank_map(

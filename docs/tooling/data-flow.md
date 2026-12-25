@@ -62,6 +62,7 @@ and from the pointers in the data itself:
 ```
 
 The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
+LINK runs on Microsoft's MSVCRT.DLL, because its qsort decides the order of the imports and which of several equal functions stays.
 SmartHeap, one object of Miles and the DirectX 8 GUIDs are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
 
 ```
@@ -71,6 +72,15 @@ SmartHeap, one object of Miles and the DirectX 8 GUIDs are cut out of the execut
                                                          |                  |
  src/game/heroes4.rc ----------> link/heroes4.res -------+                  +--> link/unresolved.tsv
  the libraries of Visual C++ ----------------------------+
+```
+
+`homm4 link-diff` compares the two images: the sections, the imports, the objects by compiler, and one line for each unit whose
+length is another one, with the cause:
+
+```
+ link/heroes4.exe  link/heroes4.map -------------+
+ gen/link_view.exe  link-order.tsv --------------+
+ gen/symbol_names.tsv  functions.tsv ------------+--> link-diff ----> text
 ```
 
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors

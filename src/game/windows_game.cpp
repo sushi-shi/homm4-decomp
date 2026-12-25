@@ -10,6 +10,7 @@
 #include "dib_section.h"
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
+#include "elements_of.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"
 #include "owned_array.h"
@@ -833,7 +834,7 @@ static t_key_code translate_key_code(int windows_key)
 	{
 		for (i = 0; i < 256; i++)
 			key_codes[i] = k_key_none;
-		for (i = 0; i < sizeof(k_key_codes) / sizeof(k_key_codes[0]); i++)
+		for (i = 0; i < ELEMENTS_OF(k_key_codes); i++)
 			key_codes[k_key_codes[i].windows_key] = k_key_codes[i].code;
 		is_initialized = true;
 	}

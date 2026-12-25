@@ -7,6 +7,7 @@
 #include "adventure_map.h"
 #include "army.h"
 #include "carryover_data.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "hero.h"
 #include "hero_events.h"
@@ -58,7 +59,7 @@ t_carryover_hero::t_carryover_hero(std::string const& model_name)
 	: t_stationary_adventure_object(model_name), m_owner_color(k_player_gray), m_patrol_radius(-1),
 	  m_patrol_type(k_patrol_none)
 {
-	std::fill_n(m_built_in_events, sizeof(m_built_in_events) / sizeof(m_built_in_events[0]),
+	std::fill_n(m_built_in_events, ELEMENTS_OF(m_built_in_events),
 	            t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));
 }
 

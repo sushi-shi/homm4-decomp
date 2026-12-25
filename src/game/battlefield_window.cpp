@@ -28,7 +28,7 @@ namespace
 	int const k_view_cell_shift = 5;
 	int const k_view_cell_size = 1 << k_view_cell_shift;
 
-	int get_common_divisor(int left, int right)
+	int greatest_common_divisor(int left, int right)
 	{
 		while (right != 0)
 		{
@@ -85,8 +85,8 @@ namespace
 	VA(0x00587180, 0x105)
 	t_bitmap16_scaler::t_bitmap16_scaler(t_abstract_bitmap<unsigned short> const& source, t_screen_point const& size)
 		: m_source(source), m_dest_size(size), m_source_size(m_source.get_width(), m_source.get_height()),
-		  m_divisor(get_common_divisor(m_source_size.x, m_dest_size.x),
-	                get_common_divisor(m_source_size.y, m_dest_size.y)),
+		  m_divisor(greatest_common_divisor(m_source_size.x, m_dest_size.x),
+	                greatest_common_divisor(m_source_size.y, m_dest_size.y)),
 		  m_source_step(m_dest_size.x / m_divisor.x, m_dest_size.y / m_divisor.y),
 		  m_dest_step(m_source_size.x / m_divisor.x, m_source_size.y / m_divisor.y),
 		  m_dest_area(m_dest_step.x * m_dest_step.y),
@@ -131,9 +131,9 @@ namespace
 	VA(0x005874f0, 0x128)
 	void t_bitmap16_scaler::accumulate_src_row(unsigned short const* src, int height)
 	{
-		int           x = 0;
-		t_work_pixel* work_pixel = m_work_row.begin();
 		int           dest_x = 0;
+		t_work_pixel* work_pixel = m_work_row.begin();
+		int           x = 0;
 		int           next_x;
 		int           width;
 
@@ -151,11 +151,11 @@ namespace
 
 				dest_x += m_dest_step.x;
 				width = dest_x - x;
+				x = dest_x;
 				sum.red += red * width;
 				sum.green += green * width;
 				sum.blue += blue * width;
 				work_pixel++;
-				x = dest_x;
 			}
 
 			t_work_pixel& sum = *work_pixel;

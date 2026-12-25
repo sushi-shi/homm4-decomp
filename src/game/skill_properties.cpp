@@ -6,6 +6,7 @@
 #include <assert.h>
 
 #include "bitmap_group_cache.h"
+#include "elements_of.h"
 #include "enum_map.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -82,7 +83,7 @@ namespace
 		{ k_skill_meditation, "meditation" },
 		{ k_skill_summoning, "summoning" },
 	};
-	int const k_skill_keyword_count = sizeof(k_skill_keywords) / sizeof(k_skill_keywords[0]);
+	int const k_skill_keyword_count = ELEMENTS_OF(k_skill_keywords);
 
 	DATA(0x00994620)
 	t_char_ptr_pair const k_mastery_keywords[] = {
@@ -92,7 +93,7 @@ namespace
 		{ k_mastery_master, "master" },
 		{ k_mastery_grandmaster, "grandmaster" },
 	};
-	int const k_mastery_keyword_count = sizeof(k_mastery_keywords) / sizeof(k_mastery_keywords[0]);
+	int const k_mastery_keyword_count = ELEMENTS_OF(k_mastery_keywords);
 
 	// The mastery of another skill that a hero must have for each mastery of a skill.
 	DATA(0x00994648)
@@ -232,9 +233,9 @@ static void set_requirements()
 	};
 	int i;
 
-	for (i = 0; i < sizeof(secular_skills) / sizeof(secular_skills[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(secular_skills); i++)
 		set_secular_requirements(secular_skills[i][0], secular_skills[i] + 1);
-	for (i = 0; i < sizeof(magic_skills) / sizeof(magic_skills[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(magic_skills); i++)
 		set_magic_requirements(magic_skills[i][0], magic_skills[i] + 1);
 
 	// Stealth alone needs the same mastery of its primary skill.
@@ -338,7 +339,7 @@ static void set_properties(std::vector<t_skill_properties>& properties)
 	std::string keyword;
 	int         i;
 
-	for (i = 0; i < sizeof(k_mastery_keywords) / sizeof(k_mastery_keywords[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(k_mastery_keywords); i++)
 		mastery_keywords[k_mastery_keywords[i].value] = k_mastery_keywords[i].name;
 	for (t_skill_type type = t_skill_type(0); type < k_skill_type_count; enum_incr(type))
 	{

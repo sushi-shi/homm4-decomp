@@ -8,6 +8,7 @@
 #include <string>
 
 #include "convert_16_bit.h"
+#include "elements_of.h"
 #include "string_insensitive_compare.h"
 #include "table.h"
 #include "pointer_cache.h"
@@ -99,7 +100,7 @@ t_combat_grid_colors const& get_combat_grid_colors(t_terrain_type terrain, bool 
 	if (on_bridge)
 		return g_bridge_colors;
 	terrain = get_basic_terrain(terrain);
-	if (terrain < 0 || terrain >= sizeof(g_terrain_colors) / sizeof(g_terrain_colors[0]))
+	if (terrain < 0 || terrain >= ELEMENTS_OF(g_terrain_colors))
 		return g_terrain_colors[0];
 	return g_terrain_colors[terrain];
 }

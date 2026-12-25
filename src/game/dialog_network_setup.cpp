@@ -215,7 +215,7 @@ t_network_setup::~t_network_setup()
 {
 }
 
-// Not exact: one stack slot; the original's limits are gone before the name of the picture is built, as in a block of their own.
+// Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
 VA(0x006dd4c0, 0x2f0)
 void t_network_setup::initialize(t_window* parent)
 {
@@ -232,11 +232,11 @@ void t_network_setup::initialize(t_window* parent)
 	m_guards_button = 0;
 
 	t_screen_rect        rect;
-	t_screen_rect const& limits = parent->get_client_rect();
+	t_screen_rect const* limits = &parent->get_client_rect();
 
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
-	rect += t_screen_point((limits.width() - rect.width()) / 2, (limits.height() - rect.height()) / 2);
+	rect += t_screen_point((limits->width() - rect.width()) / 2, (limits->height() - rect.height()) / 2);
 	rect.right += 5;
 	rect.bottom += 5;
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
@@ -325,7 +325,6 @@ t_screen_rect t_network_setup::find_rect(std::string const& name) const
 	return layer->get_rect();
 }
 
-// Not exact: only the choice of registers differs.
 VA(0x006ddd20, 0x33c)
 void t_network_setup::set_map_header(t_map_header const& header)
 {
@@ -1285,11 +1284,11 @@ bool t_network_setup::send_setup(unsigned long id)
 	return get_network_manager()->send(id, message_ptr, false, true);
 }
 
-// Not exact: the original inlines the release of the message in front of the second return too, and the budgets before it differ.
 VA(0x006e58f0, 0x418)
 bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr)
 {
 	t_network_message* message = message_ptr;
+	bool               has_password;
 
 	m_local_panel = 0;
 	if (!read_string16(*message, m_map_name))
@@ -1308,20 +1307,23 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 	set_guards_move(m_guards_move);
 	*message >> m_turn_limit;
 	set_turn_limit(m_turn_limit);
-	m_password_button->set_pressed(get<bool>(*message));
+	*message >> has_password;
+	m_password_button->set_pressed(has_password);
 	*message >> m_is_saved_game;
 	create_game_type_icon();
 	*message >> m_player_count;
 
-	int i;
-
 	if (m_player_count == 0)
 	{
-		for (i = 1; i <= k_last_panel; i++)
-			m_panels[i].set_visible(false);
+		for (int i = 1; i <= k_last_panel; i++)
+		{
+			t_player_panel& panel = m_panels[i];
+
+			panel.set_visible(false);
+		}
 		return true;
 	}
-	for (i = 0; i < m_player_count; i++)
+	for (int i = 0; i < m_player_count; i++)
 	{
 		t_player_panel& panel = m_panels[i + 1];
 
@@ -1330,7 +1332,11 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 		panel.read(*message);
 	}
 	for (i = m_player_count + 1; i <= k_last_panel; i++)
-		m_panels[i].set_visible(false);
+	{
+		t_player_panel& panel = m_panels[i];
+
+		panel.set_visible(false);
+	}
 	update_player_list();
 	set_panel_handlers();
 	return true;

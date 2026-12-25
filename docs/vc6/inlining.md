@@ -55,6 +55,39 @@ inline one.
   by hand for a base (`base::operator=(other); return *this;`) costs 40. As 40 is free, the cost can tell a member from a base.
   Example: `t_handler_1`.
 
+- **An object in a branch that is never taken leaves a mark.** When a constant decides a branch, in the function itself or in
+  a copy that was called with a constant, the second pass removes the code but keeps the exception state of each object in it.
+  Such a state has no action in the unwind map. An object with an empty destructor still has one.
+  So a state without an action in the original names a dead branch with one object: `key_down` 0x004be7b0 has two from
+  `sleep_selected_army(false)` and `(true)`, each of which removes one of two message texts. `vector::swap` leaves one (the branch
+  for unequal allocators) and a `std::string` operation with a `try` block two.
+
+### The same code at another cost
+
+These pairs have the same release code and the same debug code, and still move the budget. They explain a few tuples too many
+or too few when every call agrees with the debug build. Choose the form that the rest of the file uses; none of them is a
+reason to write what nobody would write.
+
+| Form | Cost | Other form | Cost |
+|---|---:|---|---:|
+| `if (x)`, for a number or a pointer; `!x` | 27 | `if (x != 0)`; `x == 0` | 29 |
+| `if (b)`, for a `bool` | 27 | `if (b != false)`, `if (b == false)` | 30 |
+| `if (a && b)` | 35 | `if (a) if (b)` | 40 |
+| `x += 2` | 24 | `x = x + 2` | 27 |
+| `if (x != 0) return 1; return 0;` | 28 | the same with `else { return 0; }` and braces | 36 |
+| `else if` | 0 | `else { if ... }` | +2 |
+| a last `case` without `break` | 0 | with `break` | +1 |
+| no `default` | 0 | `default: break;` | +3 |
+| `a.set(d = n)` | 0 | `d = n; a.set(d)` | +3 |
+| `bool b = f() == 0` | 0 | `bool b = !f()` | +1 |
+| `P& q = *p` | 0 | `P const& q = *p` | +2 |
+| `int a` | 0 | `int const a` | +2 |
+| end of a `void` function | 0 | with `return;` | +1 |
+| a pointer as it is | 0 | converted to a base class | +3 |
+
+`++i`, `i++` and `i += 1` cost the same, and so do two variables in one declaration or in two, and a value in the
+declaration or in a statement behind it.
+
 ## Calls that are never replaced
 
 | `homm4 vc6 predict-inline` says | Meaning |

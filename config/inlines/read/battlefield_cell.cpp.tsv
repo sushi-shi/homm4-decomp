@@ -7,8 +7,8 @@ t_battlefield_cell::get_creature() const	ac5111843164	read beside 2002, no diffe
 t_battlefield_cell::get_obstacle() const	322510e3b83b	read beside 2002, no difference
 t_battlefield_cell::get_obstacle(t_obstacle_type) const	2b4c6d1fb25d	read beside 2002, no difference
 t_battlefield_cell::get_version()	8b3316bdc822	came with the version, which 2002 does not have
-t_battlefield_cell::is_blocked(const t_combat_object_base *) const	839aaa6ab7a0	test
-t_battlefield_cell::is_blocked(const t_combat_object_base *, const t_combat_object_base *) const	5abc87de4951	test
+t_battlefield_cell::is_blocked(const t_combat_object_base *) const	531e3ac8435f	read beside the debug build, no difference: it reads m_is_forbidden and does not call is_forbidden()
+t_battlefield_cell::is_blocked(const t_combat_object_base *, const t_combat_object_base *) const	ac01be9af8b0	read beside the debug build, no difference: it reads m_is_forbidden and does not call is_forbidden()
 t_battlefield_cell::read(std::streambuf &, unsigned short)	e0d93e7d1d6c	compiled without the version, whose tests are Complete's: equal
 t_battlefield_cell::remove(t_abstract_combat_object *)	8a3656e27c03	read beside 2002, no difference
 t_battlefield_cell::remove_threat(t_combat_creature *)	2e99533ab202	read beside 2002, no difference

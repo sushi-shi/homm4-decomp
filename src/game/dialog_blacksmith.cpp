@@ -174,6 +174,8 @@ void t_dialog_blacksmith::create_creature_windows()
 	m_selected_slot = m_creature_window->get_selected_slot();
 }
 
+// One ware: a button with its picture, an arrow on each side for less and for more, the number and
+// the price. The layers are named after the kind and the number, such as l_arrow_potion_1.
 VA(0x00672520, 0x126a)
 void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* kind, t_window* parent,
                                               t_blacksmith_item_struct* item, int index)

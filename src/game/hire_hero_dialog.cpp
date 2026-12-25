@@ -269,6 +269,7 @@ void t_hire_hero_dialog::change_portrait()
 	data.portrait = small_portrait;
 	m_name_window->set_text(m_hero.name);
 	m_biography_window->set_text(m_hero.biography);
+
 	int position = data.selected; // the limits move the scrollbar, which selects another hero
 
 	m_scrollbar->set_limits(0, data.heroes.size() - 1);

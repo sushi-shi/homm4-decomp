@@ -1,4 +1,3 @@
-// The window with the armies, the heroes and the towns of a player and with what they earn.
 #include "precompiled.h"
 
 #include "kingdom_overview_window.h"
@@ -469,6 +468,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	set_bar_height(value, maximum, experience_bar, experience_image, experience_window);
 }
 
+// Retail bug: the frame around the selected army stays where it is when the list moves.
 VA(0x00754cd0, 0x1f3)
 void t_kingdom_overview_window::show_army_list_screen(int position)
 {
@@ -871,6 +871,8 @@ void t_kingdom_overview_window::show_skill_frames(t_hero const* hero)
 	}
 }
 
+// Retail bug: a player without heroes keeps the scrollbar of the list that was open before, and it
+// still moves that list.
 VA(0x007580f0, 0x215)
 void t_kingdom_overview_window::show_hero_list_screen(int position)
 {
@@ -1315,6 +1317,9 @@ void t_kingdom_overview_window::close_dialog()
 		close_click(0);
 }
 
+// Retail bug: the selected army and the selected hero are taken by their old numbers, although the
+// lists can be shorter now. And if the selected army is not among the five that the window shows,
+// army_leader_clicked finds no place for its number, does not test for that, and the game crashes.
 VA(0x0075acc0, 0x26d)
 void t_kingdom_overview_window::on_armies_changed()
 {
@@ -1361,6 +1366,7 @@ void t_kingdom_overview_window::on_armies_changed()
 		modal_window->move_to_front();
 }
 
+// Retail bug: takes the selected hero by its old number too.
 VA(0x0075af30, 0x21d)
 void t_kingdom_overview_window::on_towns_changed()
 {

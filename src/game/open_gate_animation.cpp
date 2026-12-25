@@ -1,4 +1,3 @@
-// Lets a creature go on when the gate of the castle has opened.
 #include "precompiled.h"
 
 #include "open_gate_animation.h"

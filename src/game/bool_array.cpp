@@ -1,4 +1,3 @@
-// A list of flags of any length, one byte each in a file.
 #include "precompiled.h"
 
 #include "bool_array.h"

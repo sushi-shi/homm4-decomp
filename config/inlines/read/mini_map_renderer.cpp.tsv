@@ -29,7 +29,7 @@ mini_map_renderer_details::t_internal_map_data::remove_renderer(t_mini_map_rende
 mini_map_renderer_details::t_internal_map_data::t_internal_map_data(const t_abstract_adventure_map &)	fea1708472cd	compiled without the color map, which is Complete's: equal, 3 calls
 t_mini_map_renderer::create_back_buffer(const t_screen_point &)	285165291342	equal to 2002
 t_mini_map_renderer::get_adventure_map() const	4347db9a1a4c	equal to 2002
-t_mini_map_renderer::get_tile_rect(const t_map_point_2d &) const	2dff13a16f48	compiled with the y axis multiplied out as in get_object_extent: equal, 4 calls; here the x axis would have the same length
+t_mini_map_renderer::get_tile_rect(const t_map_point_2d &) const	28725d376ee7	equal to 2002, 4 calls: the y axis is multiplied out as in get_object_extent, exact in Complete too; before: compiled with the y axis multiplied out as in get_object_extent: equal, 4 calls; here the x axis would have the same length
 t_mini_map_renderer::get_view_level() const	0122fdd27aa2	equal to 2002
 t_mini_map_renderer::get_view_size() const	4b81541be779	equal to 2002
 t_mini_map_renderer::get_viewport_rect() const	f2901f3c78e3	equal to 2002
@@ -50,8 +50,8 @@ t_mini_map_renderer::set_view_level(int)	ce6e2190cff5	equal to 2002
 t_mini_map_renderer::set_viewport_rect(const t_screen_rect &)	2c09ca79ace9	equal to 2002
 t_mini_map_renderer::t_impl::dirty(const t_clip_list &)	dcafdc6caf4f	equal to 2002
 t_mini_map_renderer::t_impl::dirty(const t_screen_rect &)	43ba49b87d1e	equal to 2002
-t_mini_map_renderer::t_impl::draw(const t_screen_rect &)	2a2e3282e735	compiled without the colors of the tiles (tile_colors, m_tile_color_map and their two parameters of get_color): equal; the view of nothing is in 2002 too
-t_mini_map_renderer::t_impl::get_object_extent(int) const	c4a58d23d3fb	compiled with the y axis multiplied out ((row + column) * 2 * m_view_size.y - map_size * m_view_size.y, above and below): equal, 10 calls; the x axis multiplied out gives 2 bytes less, so it is y
+t_mini_map_renderer::t_impl::draw(const t_screen_rect &)	2a2e3282e735	suspicious: the local pointer tile_color_map is chosen, and the loop reads the member all the same. Tried: the pointer in the loop too 94.71; no local, a count in its place, black and white at the top, or a local for the color in the loop 99.58 each. Compiled without the colors of the tiles (tile_colors, m_tile_color_map and their two parameters of get_color): equal to 2002; the view of nothing is in 2002 too
+t_mini_map_renderer::t_impl::get_object_extent(int) const	4b5e1aa4cfd3	equal to 2002, 10 calls: the y axis is multiplied out, exact in Complete too; before: compiled with the y axis multiplied out ((row + column) * 2 * m_view_size.y - map_size * m_view_size.y, above and below): equal, 10 calls; the x axis multiplied out gives 2 bytes less, so it is y
 t_mini_map_renderer::t_impl::invalidate_object(int)	d1f667ebba59	equal to 2002
 t_mini_map_renderer::t_impl::on_adv_object_moved(int)	abbeea185cdb	equal to 2002
 t_mini_map_renderer::t_impl::on_adv_object_placed(int)	abbeea185cdb	equal to 2002

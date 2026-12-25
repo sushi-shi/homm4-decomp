@@ -81,7 +81,8 @@ public:
 	virtual bool               visible_through_obstacles(int subimage) const;
 };
 
-// What a player remembers of the object: 0x004fbc50 and 0x004fbc90 set the members, 0x004f25e0 copies them.
+// The reference of an object to its last recorded state (adventure_object_memory_cache.h).
+// Evidence: 0x004fbc50 and 0x004fbc90 set the members, 0x004f25e0 copies them.
 class t_adventure_object_memory_cache_refrence
 {
 public:
@@ -190,7 +191,7 @@ public:
 		return m_map_id >= 0;
 	}
 	t_adventure_map_window* get_map_window() const; // 0 if the object is not on a map or nobody sees it
-	// Whether the player does not see the object now, or never saw it.
+	// Whether the team does not see the object now, or never saw it.
 	bool hidden_by_fog_of_war(int team) const;
 	bool hidden_by_shroud(int team) const;
 	bool is_under_fog_of_war(int team) const; // the same without regard to the options and to the kind of object
@@ -223,7 +224,7 @@ protected:
 	void on_scouting_range_changed(int new_range, int old_range);
 
 	bool             m_event_recordable;
-	bool             m_is_floating; // is drawn above the ground
+	bool             m_is_floating; // taken off the tiles while it is moved or changed
 	unsigned int     m_global_id;
 	t_adventure_map* m_map;
 	int              m_map_id;

@@ -68,6 +68,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	t_bitmap_layer*  layer;
 	t_button*        button;
 	int              i;
+	t_town_building  building;
 
 	m_town_window = town_window;
 	m_town = town;
@@ -103,12 +104,12 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	t_screen_point  creature_origin = -creature_layer->get_rect().top_left();
 	int             index = 0;
 
-	for (i = k_building_dwelling_1; i <= k_building_dwelling_8; i++)
+	for (building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
 	{
-		if (!m_town->has(t_town_building(i)))
+		if (!m_town->has(building))
 			continue;
 
-		t_building_traits const& traits = get_traits(town_type, t_town_building(i));
+		t_building_traits const& traits = get_traits(town_type, building);
 
 		if (index < 3)
 			name = format_string("monster_%d", index + 1);
@@ -118,7 +119,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 			name = format_string("monster_%d_of_5", index + 1);
 		rect = m_bitmaps->find(name)->get_rect();
 		new t_bitmap_layer_window(creature_layer, rect.top_left() + creature_origin, this, true);
-		create_creature_window(rect, traits.creature, t_town_building(i), m_town->get_population(traits.creature), index);
+		create_creature_window(rect, traits.creature, building, m_town->get_population(traits.creature), index);
 		m_creature_count++;
 		m_creature_buttons[index]->set_click_handler(add_2nd_argument(bound_handler(*this, &t_castle_window::recruit_creatures),
 		                                                              index));

@@ -100,7 +100,7 @@ void t_network_setup::t_player_panel::get_setup(t_player_setup& setup) const
 	setup.name = m_name_window->get_text();
 	setup.color = m_color;
 	setup.is_human = m_is_taken;
-	setup.alignment = (t_town_type)m_alignments[m_alignment];
+	setup.alignment = t_town_type(m_alignments[m_alignment]);
 	setup.network_id = m_network_id;
 }
 

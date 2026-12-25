@@ -11,7 +11,7 @@ void t_combat_flinch::add(t_attackable_object& target, bool only_check_robe)
 {
 	t_flincher flincher;
 
-	flincher.m_object = const_cast<t_abstract_combat_object*>(target.get_const_object());
+	flincher.m_object = target.get_object();
 	flincher.m_only_check_robe = only_check_robe;
 	m_flinchers.push_back(flincher);
 }

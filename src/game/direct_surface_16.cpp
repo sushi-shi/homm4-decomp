@@ -42,7 +42,7 @@ t_surface_adaptor_16::t_surface_adaptor_16(IDirectDrawSurface7* surface, t_scree
 			size.x = description.dwWidth;
 		if (size.y > description.dwHeight)
 			size.y = description.dwHeight;
-		init(size.x, size.y, description.lPitch, reinterpret_cast<unsigned short*>(description.lpSurface));
+		init(size.x, size.y, description.lPitch, static_cast<unsigned short*>(description.lpSurface));
 	}
 }
 

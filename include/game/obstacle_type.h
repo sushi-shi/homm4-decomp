@@ -8,6 +8,7 @@
 
 enum t_obstacle_type
 {
+	k_obstacle_none = -1,
 	k_obstacle_autumn_tree,
 	k_obstacle_black_rock,
 	k_obstacle_bones,

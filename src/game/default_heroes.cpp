@@ -141,7 +141,8 @@ t_default_hero_list::t_default_hero_list()
 	m_biography_use_counts.insert(m_biography_use_counts.end(), g_default_heroes.size(), 0);
 }
 
-// The least used generic biography of the same sex. The table has to have one that is available: best has no value otherwise.
+// The least used generic biography of the same sex. The table has 100 for men and 95 for women; none names a portrait, so
+// all are available, and best always gets a value.
 VA(0x00667f10, 0x2c3)
 t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 {

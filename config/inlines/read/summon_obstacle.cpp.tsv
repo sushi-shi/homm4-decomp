@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::t_summon_smoke::can_cast_here(const t_map_point_2d &, std::string *) const	3b7dafcdf12d	equal to 2002
--::t_summon_smoke::execute(t_combat_creature &)	668f4af16c2e	open: 2002 calls one function more that gives a 3D point of the caster into a further local; its name is not known
+-::t_summon_smoke::execute(t_combat_creature &)	668f4af16c2e	the call more in 2002 is caster.get_cell_position(), behind get_spell_origin, into a t_map_point_2d that nobody reads (compiled: all 19 calls, 6 bytes left, four bytes of locals more there). Complete has no such variable (93.13 with it)
 -::t_summon_smoke::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	equal to 2002
 -::t_summon_smoke::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 -::t_summon_smoke::get_footprint_size() const	6605b31d9ee5	equal to 2002

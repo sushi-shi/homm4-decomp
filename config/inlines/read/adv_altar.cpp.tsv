@@ -10,5 +10,5 @@ t_adv_altar::t_adv_altar(t_skill_type)	3556bc46a592	equal to 2002
 t_adv_altar::write(std::streambuf &) const	1e15fa8306ae	equal to 2002
 t_random_altar::place(t_adventure_map &, const t_adv_map_point &)	7b6915fd2eea	equal to 2002
 t_random_altar::preplacement(t_adventure_map &, int)	88857db44981	equal to 2002
-t_random_altar::read_from_map(std::streambuf &, t_progress_handler *)	ca216af98be5	+7 (3 and 4), all calls equal; not found
+t_random_altar::read_from_map(std::streambuf &, t_progress_handler *)	ca216af98be5	2002 has one local of 4 bytes more (+3 in the prologue) and 4 bytes more behind the reading of m_linkage_data, all calls equal; an early return true there fits neither (+2) nor is it exact; not found
 t_random_altar::t_random_altar(const std::string &)	c021be0fa9df	equal to 2002

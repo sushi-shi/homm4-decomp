@@ -147,7 +147,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 		else if (is_denied == true)
 			text = get_text("denied");
 		else
-			text = get_text("no_heroes"); // Dead in retail (never reached): who is alive and not denied is in the list
+			text = get_text("no_heroes"); // Dead in retail (never reached)
 		if (yes_no_dialog(text, get_dialog_bottom(point), false))
 			destroy();
 		return;

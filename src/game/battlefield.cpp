@@ -3588,10 +3588,8 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
                                                     t_combat_creature const* wanted) const
 {
 	t_map_point_2d start = creature.get_footprint_center();
-	t_map_point_2d distance;
-	int            length;
-
-	distance = position - start;
+	t_map_point_2d cell;
+	t_map_point_2d distance = position - start;
 
 	t_combat_creature* previous = 0;
 	int                own_step = 0;
@@ -3600,9 +3598,8 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 	bool               has_wall = false;
 	int                last_wall_step = 0;
 	t_combat_creature* found = 0;
-	t_map_point_2d     cell;
 
-	length = abs(distance.row);
+	int length = abs(distance.row);
 	if (length < abs(distance.column))
 		length = abs(distance.column);
 	length >>= 4;

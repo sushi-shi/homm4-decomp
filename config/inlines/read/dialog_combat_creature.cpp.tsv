@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_dialog_combat_creature::children_handle_mouse()	11664b9bcd20	read beside 2002, nothing lost
-t_dialog_combat_creature::close_click(t_button *)	48e0dd101c95	read beside 2002, nothing lost
-t_dialog_combat_creature::create_bitmap(const char *)	33d94a5915d9	read beside 2002, nothing lost
+t_dialog_combat_creature::close_click(t_button *)	b59a9b1054ba	read beside 2002, nothing lost
+t_dialog_combat_creature::create_bitmap(const char *)	1de130277574	read beside 2002, nothing lost
 t_dialog_combat_creature::create_spells(const t_combat_creature *)	6b53c75c316a	compiled without the robe of the guardian, which is of Complete: equal to the debug build in size and calls
-t_dialog_combat_creature::create_stats_icons()	ea1d4fbe26a6	read beside 2002, nothing lost
-t_dialog_combat_creature::create_stats_text(const t_combat_creature *)	dff7d799e1bd	`int i` stands at the top of the function in 2002, put in (exact with SP5 and RTM). Equal to the debug build but for one statement behind the first line, with two calls: if (stack != 0) { a pointer = stack->X(); pointer->Y(); }, Y virtual and without an answer; 1.0 of March 2002 has no such code either, so it belongs to the debug build. X and Y are not known; before: 2002 had one statement more behind the first line, with two calls: `if (stack != 0) stack->X()->Y();`, Y virtual and without an answer; Complete has none. The rest is places in the frame
-t_dialog_combat_creature::create_text_window(const char *, const std::string &, int, t_justification, const std::string &)	78225658eca0	read beside 2002, nothing lost
+t_dialog_combat_creature::create_stats_icons()	691491603f5f	read beside 2002, nothing lost
+t_dialog_combat_creature::create_stats_text(const t_combat_creature *)	dff7d799e1bd	`int i` stands at the top of the function in 2002, put in (exact with SP5 and RTM). Equal to the debug build but for one statement behind the first line, with two calls: if (stack != 0) { a pointer = stack->X(); pointer->Y(); }, Y virtual and without an answer; 1.0 of March 2002 has no such code either, so it belongs to the debug build. X and Y are not known
+t_dialog_combat_creature::create_text_window(const char *, const std::string &, int, t_justification, const std::string &)	83320c4d4be9	read beside 2002, nothing lost
 t_dialog_combat_creature::on_close()	4b5f4d1b2e6a	not in 2002
 t_dialog_combat_creature::show_blessed_spells(t_scrollbar *, int)	2b026f561746	equal to 2002: row is multiplied itself, the empty icons stand in a while
 t_dialog_combat_creature::show_cursed_spells(t_scrollbar *, int)	365e0cc51d4f	equal to 2002: row is multiplied itself, the empty icons stand in a while

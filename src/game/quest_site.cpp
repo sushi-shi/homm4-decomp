@@ -325,12 +325,14 @@ void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& 
 	if (!is_visited)
 	{
 		on_initial_visit(army, point, direction, frame);
-		if (get_completion_condition().evaluate(context))
+		is_complete = get_completion_condition().evaluate(context);
+		if (is_complete)
 			on_complete(army, point, direction, frame);
 	}
 	else if (!is_complete)
 	{
-		if (get_completion_condition().evaluate(context))
+		is_complete = get_completion_condition().evaluate(context);
+		if (is_complete)
 			on_complete(army, point, direction, frame);
 		else
 			on_revisited(army, point, direction, frame);

@@ -531,12 +531,7 @@ t_item_locker::~t_item_locker()
 class t_menu_button : public t_button
 {
 public:
-	t_menu_button(t_screen_point point, int index, t_main_menu* menu)
-		: t_button(point, menu)
-		, m_menu(menu)
-		, m_index(index)
-	{
-	}
+	t_menu_button(t_screen_point point, int index, t_main_menu* menu);
 
 	virtual void mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
 	virtual void mouse_move(t_mouse_event const& event);
@@ -603,6 +598,13 @@ void t_main_menu::t_item::set_selected(bool is_selected)
 	if (m_is_locked || m_button == 0)
 		return;
 	m_button->set_highlighted(is_selected);
+}
+
+t_menu_button::t_menu_button(t_screen_point point, int index, t_main_menu* menu)
+	: t_button(point, menu)
+	, m_menu(menu)
+	, m_index(index)
+{
 }
 
 VA(0x0076cdf0, 0x5e)
@@ -739,7 +741,7 @@ void t_main_menu::set_resolution(int width)
 	}
 
 	t_screen_point       origin(0, 0);
-	t_bitmap_raw_window* window = new t_bitmap_raw_window(m_background, origin, this, true);
+	t_bitmap_raw_window* window = new t_bitmap_raw_window(m_background, origin, this, true); // the parent keeps it
 
 	create_buttons(width);
 }

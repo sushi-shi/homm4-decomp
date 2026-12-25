@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::position_click(t_button *, t_position_selection_data &, t_player_color)	ea893d573f77	read beside 2002, no difference
-do_campaign_position_choice_dialog(const t_campaign_position_choice &, const t_map_header &, std::vector<t_player_setup> &)	54d052f1142d	read beside 2002, no difference
+do_campaign_position_choice_dialog(const t_campaign_position_choice &, const t_map_header &, std::vector<t_player_setup> &)	353a029f6109	read beside 2002, no difference

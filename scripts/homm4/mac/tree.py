@@ -67,15 +67,6 @@ def items(name: str) -> tuple[Item, ...]:
     return tuple(found)
 
 
-@lru_cache(None)
-def room(name: str) -> float:
-    """What the function can have at most on the Mac: a compiler copies what it calls, but it writes nothing of its own. Every pair that
-    the virtual tables or the order in the file give is within this."""
-    functions = ours.source().functions
-    return 64 + 1.6 * (functions[name].size + sum(functions[item.name].size * (4 if library(item.name) else 1)
-                                                  for item in items(name) if item.name in functions))
-
-
 @cache
 def reached(name: str, depth: int = 5) -> frozenset[str]:
     """Every function that this one calls, itself or through what it calls, however that is defined."""
@@ -85,6 +76,16 @@ def reached(name: str, depth: int = 5) -> frozenset[str]:
                  if event.kind == "call"} - found
         found |= open_
     return frozenset(found)
+
+
+@lru_cache(None)
+def room(name: str) -> float:
+    """What the function can have at most on the Mac: a compiler copies what it calls, but it writes nothing of its own. Every pair that
+    the virtual tables or the order in the file give is within this."""
+    functions = ours.source().functions
+    inside = [item.name for item in items(name) if item.name in functions]
+    templates = {one for item in set(inside) if library(item) for one in reached(item, 4) if one in functions}
+    return 64 + 1.6 * (functions[name].size + sum(functions[item].size for item in inside) + sum(functions[one].size for one in templates))
 
 
 def laid(there: list[str | None], here: tuple[Item, ...], weights: dict[str, float]) -> list[tuple[int, int]]:

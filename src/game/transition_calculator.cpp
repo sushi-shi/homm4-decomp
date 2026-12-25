@@ -89,6 +89,57 @@ int const k_corner_count = 4;
 std::vector<unsigned char> g_transition_ids[k_tile_code_count];
 unsigned char g_corner_transitions[k_corner_count];
 
+// The numbers of the transitions around a tile, of one byte for each kind of terrain.
+class t_terrain_mask_code_array
+{
+public:
+	void clear()
+	{
+		memset(m_codes, 0, sizeof(m_codes));
+	}
+	unsigned char& operator[](t_full_terrain_type type)
+	{
+		return m_codes[type.get_type()][type.get_subtype()];
+	}
+
+private:
+	unsigned char m_codes[k_terrain_count][2];
+};
+
+class t_road_mask_code_array
+{
+public:
+	void clear()
+	{
+		memset(m_codes, 0, sizeof(m_codes));
+	}
+	unsigned char& operator[](t_road_type index)
+	{
+		assert(index >= 0 && index < k_road_type_count);
+		return m_codes[index];
+	}
+
+private:
+	unsigned char m_codes[k_road_type_count];
+};
+
+class t_shroud_mask_code_array
+{
+public:
+	void clear()
+	{
+		memset(m_codes, 0, sizeof(m_codes));
+	}
+	unsigned char& operator[](t_tile_visibility index)
+	{
+		assert(index >= 0 && index < k_tile_visibility_count);
+		return m_codes[index];
+	}
+
+private:
+	unsigned char m_codes[k_tile_visibility_count];
+};
+
 void initialize_transition_ids()
 {
 	static bool is_first_call = true;
@@ -281,57 +332,6 @@ std::vector<t_full_terrain_type> const& get_terrain_evaluation_type_vector()
 	}
 	return types;
 }
-
-// The numbers of the transitions around a tile, of one byte for each kind of terrain.
-class t_terrain_mask_code_array
-{
-public:
-	void clear()
-	{
-		memset(m_codes, 0, sizeof(m_codes));
-	}
-	unsigned char& operator[](t_full_terrain_type type)
-	{
-		return m_codes[type.get_type()][type.get_subtype()];
-	}
-
-private:
-	unsigned char m_codes[k_terrain_count][2];
-};
-
-class t_road_mask_code_array
-{
-public:
-	void clear()
-	{
-		memset(m_codes, 0, sizeof(m_codes));
-	}
-	unsigned char& operator[](t_road_type index)
-	{
-		assert(index >= 0 && index < k_road_type_count);
-		return m_codes[index];
-	}
-
-private:
-	unsigned char m_codes[k_road_type_count];
-};
-
-class t_shroud_mask_code_array
-{
-public:
-	void clear()
-	{
-		memset(m_codes, 0, sizeof(m_codes));
-	}
-	unsigned char& operator[](t_tile_visibility index)
-	{
-		assert(index >= 0 && index < k_tile_visibility_count);
-		return m_codes[index];
-	}
-
-private:
-	unsigned char m_codes[k_tile_visibility_count];
-};
 
 // What the calculator has to know of the terrains, the roads and the shroud.
 struct t_terrain_transition_traits_base

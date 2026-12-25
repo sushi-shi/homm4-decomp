@@ -131,12 +131,12 @@ def run(common: Path | None = None, chosen: list[Choice] | None = None) -> int:
     made = {"zlib", *vendor.libraries(FOLDER)}
     coff.archive(FOLDER / "zlib.lib", [(f"{unit}.obj", have[unit].read_bytes()) for unit in zlib])
     tree = toolchain(SPEC["toolchain"]["default"])
-    libraries = [f"{name}.lib" if name in made else find_ci(tree / "lib", f"{name}.lib").name for name in LIBRARIES]
+    libraries = vendor.command(LIBRARIES, made)
     lines = [*OPTIONS, "/OUT:debug.exe", f"/MAP:{MAP.name}", *(wine.windows(have[unit]) for unit in [*first, *later]), *libraries]
     (FOLDER / "debug.rsp").write_text("\n".join(lines) + "\n")
     MAP.unlink(missing_ok=True)
     code, text = wine.run([str(find_ci(tree / "bin", "link.exe")), "@debug.rsp"], cwd=FOLDER, outputs=[MAP],
-                          clock=CLOCK, native=True, LIB=wine.windows(tree / "lib"))
+                          clock=CLOCK, native=True, LIB=vendor.folders())
     (FOLDER / "debug.log").write_text(text + "\n")
     count = Counter(re.findall(r"LNK\d+", text))
     print(f"[link] {MAP.relative_to(ROOT)}: {count['LNK2001']} unresolved, {count['LNK4006']} defined twice: build/link/debug.log")

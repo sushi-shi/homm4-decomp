@@ -1,10 +1,11 @@
 """homm4.build.vendor - the libraries of other makers that the game was linked with and that we do not have.
 
-    config/retail/vendor-imports.tsv   DirectX 8, Bink and Miles: only the DLLs hold code
-        --> build/link/ddraw.lib, dsound.lib, binkw32.lib, mss32.lib       import libraries, written here
-    config/retail/stand-ins.tsv        SmartHeap, one object of Miles, the DirectX 8 GUIDs
-        --> build/link/haw32m.lib, mss32.lib, dxguid.lib
-            cut out of the executable: STAND-INS, NOT RECONSTRUCTED
+    config/retail/vendor-imports.tsv   Bink and Miles: only the DLLs hold code
+        --> build/link/binkw32.lib, mss32.lib       import libraries, written here
+    config/retail/stand-ins.tsv        SmartHeap, one object of Miles
+        --> build/link/haw32m.lib, mss32.lib        cut out of the executable: STAND-INS, NOT RECONSTRUCTED
+
+The libraries of DirectX 8.0 are the SDK's own.
 
 A stand-in is one object with the ranges of the table: code with its relocations, data with its pointers, and the
 names that other objects use.
@@ -16,13 +17,8 @@ names that other objects use.
     haw32m.obj   .text  .rdata  .data  .bss          _malloc, ??2@YAPAXI@Z, ...
 
 An import library has two objects for its DLL, which LINK loads whenever it takes an import, and one member for each import: an
-object in the old form (`lib /link50compat`), only the names in the new one. The Rich header of the executable tells them apart:
-
-    22 objects of LIB 6.00.8447      Bink 2 + 13, Miles 2 + 4, and one more import of Miles that was dropped: the old form
-     5 objects of LIB 6.20.8755      DDRAW 2, DSOUND 2, and one of their two imports: one library has the old form
-
-Which of the two that is cannot be told: both make the same bytes. The table gives the old form to DDRAW,
-whose import has a name; that of DSOUND is an ordinal.
+object in the old form (`lib /link50compat`), only the names in the new one. Bink and Miles have the old form, as the Rich header of
+the executable says: 22 objects of LIB 6.00.8447 are 2 + 13 of Bink, 2 + 4 of Miles, and one more import of Miles that was dropped.
 """
 from __future__ import annotations
 
@@ -33,10 +29,10 @@ from functools import cache
 from pathlib import Path
 
 from homm4 import model
-from homm4.core import coff, tables, tsv
+from homm4.core import coff, tables, tsv, wine
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
-from homm4.core.project import SPEC, find_ci, toolchain
+from homm4.core.project import SPEC, directx, find_ci, toolchain
 
 IMPORTS = tables.RETAIL / "vendor-imports.tsv"
 STAND_INS = tables.RETAIL / "stand-ins.tsv"
@@ -77,9 +73,6 @@ def import_library(dll: str, rows: list[dict[str, str]]) -> list[tuple[str, byte
                   [*identity(lib), coff.Symbol(ends[1].name, 0, 1, 0, coff.EXTERNAL)])]
     files = [(dll, object_.write()) for object_ in objects]
     for row in sorted(rows, key=lambda row: row["name"]):
-        if row["form"] == "names":
-            files.append((dll, coff.short_import(dll, row["symbol"], row["name"], int(row["hint"]))))
-            continue
         entry = struct.pack("<H", int(row["hint"])) + row["name"].encode() + b"\0"
         entry += b"\0" * (len(entry) % 2)
         word = coff.Section(".idata$6", SHORT | coff.COMDAT, entry, len(entry))
@@ -193,3 +186,21 @@ def libraries(folder: Path) -> dict[str, int]:
     for library, objects in files.items():
         coff.archive(folder / f"{library}.lib", objects)
     return {library: own[library] for library in files}
+
+
+def places() -> list[Path]:
+    """Where the finished libraries stand: the SDK's folder in front of Visual C++'s, as its dxsetenv.bat sets it."""
+    return [directx() / "lib", toolchain(SPEC["toolchain"]["default"]) / "lib"]
+
+
+def folders() -> str:
+    """LIB, as LINK reads it."""
+    return ";".join(map(wine.windows, places()))
+
+
+def command(names: tuple[str, ...], made: set[str]) -> list[str]:
+    """The libraries on LINK's line: those that this module writes, and the others as their files are called."""
+    found = {}
+    for folder in reversed(places()):
+        found |= {file.name.lower(): file.name for file in folder.iterdir()}
+    return [f"{name}.lib" if name in made else found[f"{name}.lib"] for name in names]

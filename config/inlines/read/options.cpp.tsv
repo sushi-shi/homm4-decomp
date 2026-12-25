@@ -12,25 +12,25 @@ get_show_combat_deaths()	b6308788848d	read beside 2002, nothing lost
 get_show_combat_grid()	f30d7ea987b3	Complete's own
 get_show_combat_movement_shading()	55206d6a8cf7	Complete's own
 get_show_other_combat_text()	b2f77b09c47e	read beside 2002, nothing lost
-load_options()	e19607c204d6	enable_auto_play is a number as in 2002; compiled without the options for the combat's grid and shading: equal; before: the options for the combat's grid and shading are Complete's additions; rest equal
-set_army_animation_speed(int)	0b839af43c9c	read beside 2002, nothing lost
-set_army_movement_reminder(bool)	2364d44136d2	read beside 2002, nothing lost
-set_combat_animation_speed(int)	2e8ff535fc6e	read beside 2002, nothing lost
+load_options()	ecf5a7d5ff9f	enable_auto_play is a number as in 2002; compiled without the options for the combat's grid and shading: equal; before: the options for the combat's grid and shading are Complete's additions; rest equal
+set_army_animation_speed(int)	293f8cbabe2b	read beside 2002, nothing lost
+set_army_movement_reminder(bool)	bac6afbe329b	read beside 2002, nothing lost
+set_combat_animation_speed(int)	ec396c59c1bb	read beside 2002, nothing lost
 set_enable_auto_play(bool)	813c311954cb	read beside 2002, nothing lost
-set_enable_shroud(bool)	b861ad94b07c	read beside 2002, nothing lost
-set_enemy_animation_speed(int)	ed368c1373e9	read beside 2002, nothing lost
-set_guard_move_preference(bool)	4eb69500dd79	read beside 2002, nothing lost
-set_quick_combat(bool)	ca0e98a22f35	read beside 2002, nothing lost
-set_show_adventure_animations(bool)	27ce8144074e	read beside 2002, nothing lost
-set_show_adventure_coordinates(bool)	09af5ed76bbf	read beside 2002, nothing lost
+set_enable_shroud(bool)	ed80f24ee12c	read beside 2002, nothing lost
+set_enemy_animation_speed(int)	0ee6ab0dc365	read beside 2002, nothing lost
+set_guard_move_preference(bool)	9426541aa555	read beside 2002, nothing lost
+set_quick_combat(bool)	b8144cde79bd	read beside 2002, nothing lost
+set_show_adventure_animations(bool)	d37489966541	read beside 2002, nothing lost
+set_show_adventure_coordinates(bool)	fabe65440235	read beside 2002, nothing lost
 set_show_cheat_menus(bool)	a8d276099a8a	read beside 2002, nothing lost
-set_show_combat_damage(bool)	8614d9c2abaf	read beside 2002, nothing lost
-set_show_combat_deaths(bool)	513295b13dca	read beside 2002, nothing lost
-set_show_combat_grid(bool)	517736aa0cac	Complete's own
-set_show_combat_movement_shading(bool)	70e357f590e7	Complete's own
-set_show_enemy_moves(bool)	73f00517a506	read beside 2002, nothing lost
-set_show_move_path(bool)	8c051e9aa5a0	read beside 2002, nothing lost
-set_show_other_combat_text(bool)	4c0809f5fcda	read beside 2002, nothing lost
+set_show_combat_damage(bool)	6161e77dd048	read beside 2002, nothing lost
+set_show_combat_deaths(bool)	cf1d57a2379e	read beside 2002, nothing lost
+set_show_combat_grid(bool)	31ea0b3782a6	Complete's own
+set_show_combat_movement_shading(bool)	c512d0de8025	Complete's own
+set_show_enemy_moves(bool)	0b26a3290ff9	read beside 2002, nothing lost
+set_show_move_path(bool)	411636454afd	read beside 2002, nothing lost
+set_show_other_combat_text(bool)	8786a4a89e0f	read beside 2002, nothing lost
 show_adventure_animations()	403a0e139d06	read beside 2002, nothing lost
 show_adventure_coordinates()	b49822924b82	read beside 2002, nothing lost
 show_cheat_menus()	fe9b9aad699d	read beside 2002, nothing lost

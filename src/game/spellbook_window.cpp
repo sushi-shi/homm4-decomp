@@ -1216,8 +1216,8 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	else
 		frame = m_frames->find(k_town_keyword[alignment]);
 
-	// Evidence: the debug build has one call here that takes `this` and one address, and its
-	// result is not used. That the call is get_rect is a reading, after scroll_spells, which
+	// Evidence: the debug build has one call here that takes `this` and one address, and
+	// drops the result. That the call is get_rect is a reading, after scroll_spells, which
 	// has it in the same place.
 	t_screen_rect rect = frame->get_rect(); // Dead in retail (never used)
 

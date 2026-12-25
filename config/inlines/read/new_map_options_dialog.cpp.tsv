@@ -2,11 +2,11 @@
 name	hash	note
 -::t_compare_setups::operator()(const t_player_setup &, const t_player_setup &) const	d8eb32abf6c7	equal to 2002
 -::t_compare_setups::t_compare_setups(const t_map_header &)	f25ac12ea57e	equal to 2002
-create_color_button(t_screen_point, t_window *, std::string, t_cached_ptr<t_bitmap_group>, t_color_button_images *)	0557ace9f3ad	equal to 2002
+create_color_button(t_screen_point, t_window *, std::string, t_cached_ptr<t_bitmap_group>, t_color_button_images *)	622522a882fa	equal to 2002
 get_first_color(const t_map_header &, int)	76f9e3333ce9	equal to 2002
 has_human_members(const t_map_header &, int)	9275e246d195	equal to 2002
-t_new_map_options_dialog::begin(t_button *)	1b3bbda3bf34	equal to 2002
-t_new_map_options_dialog::cancel(t_button *)	313bb20a90ea	equal to 2002
+t_new_map_options_dialog::begin(t_button *)	2a3e5d1d4bb2	equal to 2002
+t_new_map_options_dialog::cancel(t_button *)	146806225c3a	equal to 2002
 t_new_map_options_dialog::change_alignment(t_button *, int, int)	6ffa73de5d34	equal to 2002
 t_new_map_options_dialog::change_color(t_button *, int, int)	cd9982824965	equal to 2002
 t_new_map_options_dialog::find_location(const std::string &) const	7969ebbdac3c	equal to 2002
@@ -20,5 +20,5 @@ t_new_map_options_dialog::set_color(int, t_player_color)	a0c799d09b55	2002 has a
 t_new_map_options_dialog::set_controls()	37d9c4cac706	equal to 2002
 t_new_map_options_dialog::set_difficulty(t_difficulty)	4b1fe4412dc5	equal to 2002
 t_new_map_options_dialog::set_human(int, bool)	849ddc3daf76	equal to 2002
-t_new_map_options_dialog::t_new_map_options_dialog(t_window *, const t_map_header &)	66be9bca6190	equal to 2002
-t_new_map_options_dialog::create_controls()	33c97f66471b	read: 450 calls in the same order; every distance that differs is 3, 6, 9 or 12 for locals on the other side of 0x80 (help_block, player_point, the order of the 14 rectangles): only names of locals; nothing lost; before: only places in the frame and the order of the 14 rectangles differ from 2002
+t_new_map_options_dialog::t_new_map_options_dialog(t_window *, const t_map_header &)	5936a9a68d84	equal to 2002
+t_new_map_options_dialog::create_controls()	a37b929a6f2b	read: 450 calls in the same order; every distance that differs is 3, 6, 9 or 12 for locals on the other side of 0x80 (help_block, player_point, the order of the 14 rectangles): only names of locals; nothing lost; before: only places in the frame and the order of the 14 rectangles differ from 2002

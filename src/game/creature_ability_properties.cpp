@@ -3,6 +3,7 @@
 #include "creature_ability_properties.h"
 
 #include "bitmap_group_cache.h"
+#include "elements_of.h"
 #include "enum_map.h"
 #include "pointer_cache.h"
 #include "table.h"
@@ -99,11 +100,11 @@ namespace
 		{ k_ability_arc_breath_attack, "arc_breath_attack" },
 		{ k_ability_no_ranged_penalties, "no_ranged_penalties" },
 	};
-	int const k_ability_keyword_count = sizeof(k_ability_keywords) / sizeof(k_ability_keywords[0]);
+	int const k_ability_keyword_count = ELEMENTS_OF(k_ability_keywords);
 
 	DATA(0x00aafc30)
 	t_enum_map<t_creature_ability> const k_ability_map(
-		k_ability_keywords, k_ability_keywords + k_ability_keyword_count, k_ability_count, t_creature_ability(-1));
+		k_ability_keywords, k_ability_keywords + k_ability_keyword_count, k_ability_count, k_ability_none);
 
 	DATA(0x00aafc28)
 	t_bitmap_group_cache const k_ability_icons("icons.skills.creature.52");
@@ -131,8 +132,7 @@ namespace
 	// Each row has a keyword, a name and a help text. The row with the headings has no known keyword.
 	//
 	// Evidence: the debug build of 2002 has the same calls at the same places with the first two statements about the
-	// row, which the second begin() makes useless. Retail differs from this source only at the end, where it expands
-	// the destructor of the table pointer in full.
+	// row, which the second begin() makes useless.
 	VA(0x0063ec70, 0x213)
 	t_property_table::t_property_table()
 	{

@@ -4,6 +4,7 @@
 
 #include "adv_object_type.h"
 #include "cached_ptr.h"
+#include "elements_of.h"
 #include "pointer_cache.h"
 #include "string_insensitive_compare.h"
 #include "string_vector.h"
@@ -16,7 +17,7 @@
 namespace
 {
 	DATA(0x00ac18b8)
-	t_pointer_cache<t_table> const g_random_names_table("random_names");
+	t_pointer_cache<t_table> g_random_names_table("random_names");
 
 	struct t_type_string
 	{
@@ -48,19 +49,17 @@ static t_type_string const k_type_strings[] =
 	t_type_string(k_adv_object_ferry, -1, "Ferry"),
 	t_type_string(k_adv_object_gateway, -1, "Gateway"),
 };
-static int const k_type_string_count = sizeof(k_type_strings) / sizeof(k_type_strings[0]);
+static int const k_type_string_count = ELEMENTS_OF(k_type_strings);
 
 VA(0x007f4de0, 0x37)
 int get_random_name_list_index(t_qualified_adv_object_type const& type)
 {
-	int i;
+	int i = 0;
 
-	for (i = 0; i < k_type_string_count; i++)
-	{
-		if (k_type_strings[i].type == type.get()
-		    && (k_type_strings[i].subtype == -1 || k_type_strings[i].subtype == type.major_subtype()))
-			break;
-	}
+	while (i < k_type_string_count
+	       && !(k_type_strings[i].type == type.get()
+	            && (k_type_strings[i].subtype == -1 || k_type_strings[i].subtype == type.major_subtype())))
+		i++;
 	if (i == k_type_string_count)
 		return -1;
 	return i;

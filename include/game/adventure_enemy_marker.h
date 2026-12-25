@@ -74,7 +74,9 @@ public:
 	}
 	bool point_exists(t_adv_map_point const& point) const // whether somebody has asked for it
 	{
-		return m_data[calculate_data_index(point)] != 0;
+		int index = calculate_data_index(point);
+
+		return m_data[index];
 	}
 	void set_parent(t_adventure_enemy_marker* parent)
 	{
@@ -87,11 +89,11 @@ protected:
 		int row = point.row >> t_adv_path_sector::k_size_shift;
 		int column = point.column >> t_adv_path_sector::k_size_shift;
 
-		assert(point.level >= 0 && point.level < m_level_count);
+		assert(point.level >= 0 && point.level < m_levels);
 		assert(row >= 0 && row < m_size);
 		assert(column >= 0 && column < m_size);
 
-		int index = point.on_bridge * m_level_count + point.level;
+		int index = point.on_bridge * m_levels + point.level;
 
 		index = (index * m_size + row) * m_size + column;
 		assert(index < m_data.size());
@@ -101,7 +103,7 @@ protected:
 	t_adv_path_sector* get_sector(t_adv_map_point const& point, bool mark_enemies) const;
 
 	int                                             m_size; // in sectors
-	int                                             m_level_count;
+	int                                             m_levels;
 	t_adventure_enemy_marker*                       m_parent;
 	mutable std::vector<t_counted_ptr<t_adv_path_sector> > m_data;
 };

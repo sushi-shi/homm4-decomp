@@ -154,7 +154,7 @@ bool t_luck_object::visited(t_army const* army) const
 }
 
 VA(0x0075dff0, 0x1a)
-float t_luck_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+float t_luck_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	return ai_value_of_luck_change(army, get_type(), m_bonus);
 }
@@ -164,7 +164,8 @@ extern t_external_string const k_text_no_benefit;
 VA(0x0075e010, 0x228)
 std::string t_luck_object::get_balloon_help() const
 {
-	t_army* army = get_adventure_frame()->get_selected_army();
+	t_adventure_frame* frame = get_adventure_frame();
+	t_army*            army = frame->get_selected_army();
 
 	if (visited(army))
 	{
@@ -187,11 +188,9 @@ VA(0x0075e240, 0x62)
 bool t_luck_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	if (version < 1)
-	{
 		m_bonus = 1;
-		return true;
-	}
-	m_bonus = get<unsigned char>(stream);
+	else
+		m_bonus = get<unsigned char>(stream);
 	return true;
 }
 
@@ -228,7 +227,7 @@ void t_morale_object::add_icons(t_basic_dialog* dialog)
 }
 
 VA(0x0075e580, 0x1a)
-float t_morale_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+float t_morale_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	return ai_value_of_morale_change(army, get_type(), m_bonus);
 }
@@ -248,7 +247,7 @@ void t_adv_blattner_stone::add_icons(t_basic_dialog* dialog)
 }
 
 VA(0x0075e610, 0x3d)
-float t_adv_blattner_stone::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+float t_adv_blattner_stone::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	return ai_value_of_morale_change(army, get_type(), m_bonus) + ai_value_of_luck_change(army, get_type(), m_bonus);
 }
@@ -280,7 +279,7 @@ void t_adv_idol_of_fortune::add_icons(t_basic_dialog* dialog)
 }
 
 VA(0x0075e720, 0x43)
-float t_adv_idol_of_fortune::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+float t_adv_idol_of_fortune::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	return (ai_value_of_morale_change(army, get_type(), m_bonus) + ai_value_of_luck_change(army, get_type(), m_bonus)) * 0.5f;
 }

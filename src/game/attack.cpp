@@ -177,7 +177,7 @@ void t_attack::check_random_curse()
 		return;
 
 	int choice
-		= m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_curse) % count;
+		= m_battlefield->get_random()(count, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_curse);
 	std::list<t_spell>::iterator spell;
 
 	for (spell = candidates.begin(); spell != candidates.end(); spell++)
@@ -215,7 +215,8 @@ void t_attack::check_stone_gaze()
 	{
 		for (i = 0; i < 100; i++)
 		{
-			if (m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_stone_gaze) % 1000
+			if (m_battlefield->get_random()(1000, target->get_creature_id(), m_attacker->get_creature_id(),
+			                                  k_combat_random_stone_gaze)
 			    < chance)
 				count++;
 		}
@@ -225,7 +226,8 @@ void t_attack::check_stone_gaze()
 	{
 		for (i = 0; i < m_attacker_count; i++)
 		{
-			if (m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_stone_gaze) % 1000
+			if (m_battlefield->get_random()(1000, target->get_creature_id(), m_attacker->get_creature_id(),
+			                                  k_combat_random_stone_gaze)
 			    < chance)
 				count++;
 		}
@@ -290,7 +292,7 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 
 // Applies the damage and then all that an attack does besides.
 //
-// Not exact: the game has a copy of get_effect_text for the binding, ours calls it.
+// Not exact: the original has one call less after the text of the binding.
 VA(0x00553440, 0xed7)
 void t_attack::resolve()
 {
@@ -344,7 +346,7 @@ void t_attack::resolve()
 		{
 			int hits = target->get_total_hits(false, k_spell_none) + m_damage;
 
-			if (m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_stun) % 100
+			if (m_battlefield->get_random()(100, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_stun)
 			    < m_damage * 100 / hits - 5)
 			{
 				t_combat_action_message message(*m_attacker, get_effect_text(k_spell_stun), k_combat_action_message_priority_2);
@@ -359,7 +361,8 @@ void t_attack::resolve()
 	if (m_attacker->has_ability(k_ability_aging))
 		cast_and_mirror(m_attacker, target, k_spell_aging, "");
 	if (m_attacker->has_ability(k_ability_blinding)
-	    && m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_blinding) % 100 < 30)
+	    && m_battlefield->get_random()(100, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_blinding)
+	           < 30)
 		cast_and_mirror(m_attacker, target, k_spell_blind, "");
 	if (m_attacker->has_ability(k_ability_curse))
 		cast_and_mirror(m_attacker, target, k_spell_curse, "");
@@ -373,7 +376,8 @@ void t_attack::resolve()
 		{
 			for (i = 0; i < 100; i++)
 			{
-				if (m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_devouring) % 10
+				if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
+				                                  k_combat_random_devouring)
 				    == 0)
 					count++;
 			}
@@ -384,7 +388,8 @@ void t_attack::resolve()
 		{
 			for (i = 0; i < m_attacker_count; i++)
 			{
-				if (m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_devouring) % 10
+				if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
+				                                  k_combat_random_devouring)
 				    == 0)
 					count++;
 			}
@@ -398,7 +403,8 @@ void t_attack::resolve()
 			m_battlefield->add_action(new t_devour(*m_battlefield, *m_attacker, *target, count), true);
 	}
 	if (m_attacker->has_ability(k_ability_hypnotize)
-	    && m_battlefield->get_random(target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_hypnotize) % 10 < 3
+	    && m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
+	                                         k_combat_random_hypnotize) < 3
 	    && m_battlefield->check_resistance(*m_attacker, *target, k_spell_short_hypnotism))
 	{
 		t_combat_action_message message(*m_attacker, get_effect_text(k_spell_short_hypnotism), k_combat_action_message_priority_2);
@@ -425,8 +431,8 @@ void t_attack::resolve()
 	}
 	if (m_attacker->is_active(k_spell_firebreathing) && can_affect(k_spell_fire_aura_effect, *target))
 	{
-		int power = m_attacker->get_effect_power(k_spell_firebreathing);
-		int damage = target->modify_spell_damage(0, power, k_spell_fire_aura_effect);
+		int damage
+		    = target->modify_spell_damage(0, m_attacker->get_effect_power(k_spell_firebreathing), k_spell_fire_aura_effect);
 
 		m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
 	}
@@ -446,7 +452,7 @@ static void check_freeze(t_battlefield& battlefield, t_counted_ptr<t_combat_crea
 		return;
 	if (!can_affect(k_spell_frozen, *target))
 		return;
-	if (battlefield.get_random(target->get_creature_id(), attacker->get_creature_id(), k_combat_random_freeze) % 100 >= 30)
+	if (battlefield.get_random()(100, target->get_creature_id(), attacker->get_creature_id(), k_combat_random_freeze) >= 30)
 		return;
 	if (!battlefield.check_resistance(*attacker, *target, k_spell_frozen))
 		return;

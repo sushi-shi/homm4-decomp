@@ -609,7 +609,7 @@ void t_blacksmith_window::close_dialog()
 }
 
 VA(0x0059e300, 0xc3)
-void t_blacksmith_window::unknown_10()
+void t_blacksmith_window::on_materials_changed()
 {
 	if (!is_open())
 		return;

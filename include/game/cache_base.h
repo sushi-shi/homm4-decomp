@@ -9,7 +9,7 @@
 
 class t_cache_base_list;
 
-class t_cache_base : private t_uncopyable
+class t_cache_base : public t_uncopyable
 {
 public:
 	t_cache_base();

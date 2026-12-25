@@ -225,7 +225,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	t_help_block const& help = get_help_block("caravan_create");
 	t_keyword_replacer  replacer;
 
-	replacer.add("%town", m_town->get_name());
+	replacer.add_keyword("%town", m_town->get_name());
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
 	t_window*       background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
@@ -612,7 +612,7 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 // Takes the places out of the lists that do not belong to the player any more.
 // Not exact: here the iterator has a second copy that runs along for the target of erase.
 VA(0x0068d570, 0x4dd)
-void t_dialog_caravan_creation::unknown_14()
+void t_dialog_caravan_creation::on_towns_changed()
 {
 	if (!is_open())
 		return;
@@ -1213,13 +1213,13 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		bool                    can_buy;
 
 		replacer.add_creature(count, type, false);
-		replacer.add("%origin", dwelling->get_name());
-		replacer.add("%destination", destination->get_name());
-		replacer.add("%population", format_string("%d", count));
+		replacer.add_keyword("%origin", dwelling->get_name());
+		replacer.add_keyword("%destination", destination->get_name());
+		replacer.add_keyword("%population", format_string("%d", count));
 		switch (result)
 		{
 			case k_reachable:
-				replacer.add("%days", format_string("%d", days));
+				replacer.add_keyword("%days", format_string("%d", days));
 				if (count <= 0)
 				{
 					if (days == 1)

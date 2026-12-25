@@ -535,8 +535,8 @@ bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forc
 	t_skill                 skill;
 	t_hero*                 hero;
 
-	replacer.add("%surrender_cost", cost);
-	replacer.add("%town_name", battlefield.get_escape_data().town_names[defender + 2]);
+	replacer.add_keyword("%surrender_cost", cost);
+	replacer.add_keyword("%town_name", battlefield.get_escape_data().town_names[defender + 2]);
 	was_forced = battlefield.can_force_surrender(defender, hero, skill);
 	if (was_forced)
 	{
@@ -581,23 +581,22 @@ bool ai_check_retreat(t_battlefield& battlefield)
 			}
 			return result;
 		}
+		else
+		{
+			t_suggest_retreat_done_listener listener(battlefield, window);
 
-		t_suggest_retreat_done_listener listener(battlefield, window);
-
-		while (!listener.is_done())
-			listener.process();
-		return listener.get_result();
+			while (!listener.is_done())
+				listener.process();
+			return listener.get_result();
+		}
 	}
 	bool was_forced;
 
 	if (battlefield.can_surrender(defender, 0) && request_surrender(battlefield, defender, was_forced))
-	{
 		battlefield.surrender();
-		return true;
-	}
-	if (!battlefield.can_retreat(defender, 0))
+	else if (!battlefield.can_retreat(defender, 0))
 		return false;
-	if (defender)
+	else if (defender)
 		window->force_combat_termination(k_combat_result_5);
 	else
 		window->force_combat_termination(k_combat_result_1);

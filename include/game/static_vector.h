@@ -1,4 +1,8 @@
 // An array of a fixed size whose elements are constructed one by one, as those of std::vector.
+//
+// Evidence: the debug build of 2002 keeps no temporary for end() inside the try blocks of the
+// constructors, so end() was declared throw(); and it uses the constructors, the destructor and
+// operator= one round later than the other members, so they stood outside the class.
 #ifndef STATIC_VECTOR_H
 #define STATIC_VECTOR_H
 
@@ -15,111 +19,40 @@ public:
 	typedef t_type*       iterator;
 	typedef t_type const* const_iterator;
 
-	t_static_vector()
-	{
-		iterator element = begin() + 1;
+	t_static_vector();
+	explicit t_static_vector(t_type const& value);
+	t_static_vector(t_static_vector const& other);
+	~t_static_vector();
 
-		try
-		{
-			for (; element != end(); element++)
-				new (element) t_type;
-		}
-		catch (...)
-		{
-			while (element != begin() + 1)
-			{
-				element--;
-				element->~t_type();
-			}
-			throw;
-		}
-	}
-	explicit t_static_vector(t_type const& value)
-		: m_first(value)
-	{
-		iterator element = begin() + 1;
+	t_static_vector const& operator=(t_static_vector const& other);
 
-		try
-		{
-			for (; element != end(); element++)
-				new (element) t_type(value);
-		}
-		catch (...)
-		{
-			while (element != begin() + 1)
-			{
-				element--;
-				element->~t_type();
-			}
-			throw;
-		}
-	}
-	t_static_vector(t_static_vector const& other)
-		: m_first(other.m_first)
-	{
-		const_iterator source = other.begin() + 1;
-		iterator       element = begin() + 1;
-
-		try
-		{
-			for (; element != end(); element++)
-				new (element) t_type(*source++);
-		}
-		catch (...)
-		{
-			while (element != begin() + 1)
-			{
-				element--;
-				element->~t_type();
-			}
-			throw;
-		}
-	}
-	~t_static_vector()
-	{
-		iterator element = end();
-
-		while (element != begin() + 1)
-		{
-			element--;
-			element->~t_type();
-		}
-	}
-
-	t_static_vector const& operator=(t_static_vector const& other)
-	{
-		if (this != &other)
-			std::copy(other.begin(), other.end(), begin());
-		return *this;
-	}
-
-	static size_t size()
+	static size_t size() throw()
 	{
 		return t_size;
 	}
 
-	iterator begin()
+	iterator begin() throw()
 	{
 		return &m_first;
 	}
-	const_iterator begin() const
+	const_iterator begin() const throw()
 	{
 		return &m_first;
 	}
-	iterator end()
+	iterator end() throw()
 	{
 		return &m_first + t_size;
 	}
-	const_iterator end() const
+	const_iterator end() const throw()
 	{
 		return &m_first + t_size;
 	}
 
-	reference operator[](size_t index)
+	reference operator[](size_t index) throw()
 	{
 		return begin()[index];
 	}
-	const_reference operator[](size_t index) const
+	const_reference operator[](size_t index) const throw()
 	{
 		return begin()[index];
 	}
@@ -128,5 +61,91 @@ private:
 	t_type m_first;
 	char   m_rest[(t_size - 1) * sizeof(t_type)];
 };
+
+template <class t_type, int t_size>
+inline t_static_vector<t_type, t_size>::t_static_vector()
+{
+	iterator element = begin() + 1;
+
+	try
+	{
+		for (; element != end(); element++)
+			new (element) t_type;
+	}
+	catch (...)
+	{
+		while (element != begin() + 1)
+		{
+			element--;
+			element->~t_type();
+		}
+		throw;
+	}
+}
+
+template <class t_type, int t_size>
+inline t_static_vector<t_type, t_size>::t_static_vector(t_type const& value)
+	: m_first(value)
+{
+	iterator element = begin() + 1;
+
+	try
+	{
+		for (; element != end(); element++)
+			new (element) t_type(value);
+	}
+	catch (...)
+	{
+		while (element != begin() + 1)
+		{
+			element--;
+			element->~t_type();
+		}
+		throw;
+	}
+}
+
+template <class t_type, int t_size>
+inline t_static_vector<t_type, t_size>::t_static_vector(t_static_vector const& other)
+	: m_first(other.m_first)
+{
+	const_iterator source = other.begin() + 1;
+	iterator       element = begin() + 1;
+
+	try
+	{
+		for (; element != end(); element++)
+			new (element) t_type(*source++);
+	}
+	catch (...)
+	{
+		while (element != begin() + 1)
+		{
+			element--;
+			element->~t_type();
+		}
+		throw;
+	}
+}
+
+template <class t_type, int t_size>
+inline t_static_vector<t_type, t_size>::~t_static_vector()
+{
+	iterator element = end();
+
+	while (element != begin() + 1)
+	{
+		element--;
+		element->~t_type();
+	}
+}
+
+template <class t_type, int t_size>
+inline t_static_vector<t_type, t_size> const& t_static_vector<t_type, t_size>::operator=(t_static_vector const& other)
+{
+	if (this != &other)
+		std::copy(other.begin(), other.end(), begin());
+	return *this;
+}
 
 #endif

@@ -14,27 +14,27 @@ int const k_top_border_size = 305; // mountains reach into it
 
 VA(0x004f8e50, 0xa2)
 t_adventure_map_window_base::t_adventure_map_window_base(t_screen_rect const& rect, t_adventure_frame* frame, t_window* parent)
-	: t_window(k_opaque, parent), t_map_renderer(*frame->get_map()), m_frame(frame), m_map(frame->get_map())
+	: t_window(k_opaque, parent), t_map_renderer(*frame->get_map()), m_frame(frame), m_adventure_map(frame->get_map())
 {
 }
 
 VA(0x004f8f20, 0x11)
 t_adventure_map& t_adventure_map_window_base::get_map()
 {
-	return *m_map;
+	return *m_adventure_map;
 }
 
 // Folded with the one above.
 t_adventure_map const& t_adventure_map_window_base::get_map() const
 {
-	return *m_map;
+	return *m_adventure_map;
 }
 
 VA(0x004f8f40, 0xa6)
 void t_adventure_map_window_base::move_view(t_screen_point point)
 {
 	t_screen_point size = get_view_size();
-	t_screen_point map_size = m_map->get_view_size();
+	t_screen_point map_size = m_adventure_map->get_view_size();
 
 	if (point.x < -k_border_size)
 		point.x = -k_border_size;
@@ -60,9 +60,9 @@ void t_adventure_map_window_base::center_view(t_screen_point point)
 VA(0x004f9060, 0xd4)
 void t_adventure_map_window_base::center_view(t_level_map_point_2d const& point)
 {
-	t_screen_point screen_point = m_map->get_screen_point(point);
+	t_screen_point screen_point = m_adventure_map->get_screen_point(point);
 
-	screen_point.y -= m_map->get_tile_vertex(point).get_height();
+	screen_point.y -= m_adventure_map->get_tile_vertex(point).get_height();
 	center_view(screen_point);
 	m_frame->set_view_level(point.level);
 }

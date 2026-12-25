@@ -37,36 +37,24 @@ static t_external_string const k_text_obelisk("puzzle_obelisk.misc");
 static int const k_piece_count = 30;
 static int const k_opaque_alpha = 15;
 
-inline void t_puzzle_window::on_idle()
-{
-	int i;
-
-	if (m_alpha > 0)
-	{
-		if (m_alpha == k_opaque_alpha)
-			m_treasure_map->draw_grayscale();
-		m_alpha--;
-		for (i = 0; i < m_fading_pieces.size(); i++)
-			m_fading_pieces[i]->set_alpha(m_alpha);
-	}
-}
-
 namespace
 {
 	class t_fader : public t_idle_processor
 	{
 	public:
-		t_fader(t_puzzle_window* window)
-			: t_idle_processor(0, 20)
-		{
-			m_window = window;
-		}
+		t_fader(t_puzzle_window* window);
 
 		virtual void on_idle();
 
 	protected:
 		t_puzzle_window* m_window;
 	};
+
+	t_fader::t_fader(t_puzzle_window* window)
+		: t_idle_processor(0, 20)
+	{
+		m_window = window;
+	}
 
 	VA(0x007e90b0, 0x5c)
 	void t_fader::on_idle()
@@ -98,10 +86,10 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	m_alpha = 0;
 	m_fader = new t_fader(this);
 
+	t_screen_rect parent_rect;
+
 	m_bitmaps = k_puzzle_background_bitmaps.get();
-
-	t_screen_rect parent_rect = get_parent()->get_client_rect();
-
+	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
@@ -217,6 +205,20 @@ void t_puzzle_window::display_artifact_location()
 		m_fading_pieces.push_back(window);
 	}
 	m_alpha = k_opaque_alpha;
+}
+
+void t_puzzle_window::on_idle()
+{
+	int i;
+
+	if (m_alpha > 0)
+	{
+		if (m_alpha == k_opaque_alpha)
+			m_treasure_map->draw_grayscale();
+		m_alpha--;
+		for (i = 0; i < m_fading_pieces.size(); i++)
+			m_fading_pieces[i]->set_alpha(m_alpha);
+	}
 }
 
 VA(0x007ea5b0, 0x389)

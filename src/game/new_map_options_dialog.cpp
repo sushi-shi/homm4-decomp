@@ -65,7 +65,7 @@ t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_heade
 	t_help_block const& help_block = get_help_block("file_open");
 	int                 i;
 
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 		m_setups[i].is_human = false;
 	m_names.push_back(k_text_player);
 	parent_rect = parent->get_client_rect();
@@ -307,9 +307,9 @@ void t_new_map_options_dialog::change_color(t_button* button, int player, int ch
 	int             color = setup.color;
 	int             i;
 
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
-		color = (color + change + k_player_color_count) % k_player_color_count;
+		color = (color + change + k_max_players) % k_max_players;
 		if (m_header->can_be_human[color])
 			break;
 	}
@@ -331,7 +331,7 @@ void t_new_map_options_dialog::change_color(t_button* button, int player, int ch
 // Retail bug: these loops look at the gray of no player too, and so behind the arrays.
 static bool has_human_members(t_map_header const& header, int team)
 {
-	for (t_player_color color = k_player_red; color < k_player_color_count + 1; enum_incr(color))
+	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
 		if (header.is_present[color] && header.can_be_human[color] && header.team[color] == team)
 			return true;
@@ -343,7 +343,7 @@ static t_player_color get_first_color(t_map_header const& header, int team)
 {
 	t_player_color color;
 
-	for (color = k_player_red; color < k_player_color_count + 1; enum_incr(color))
+	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
 		if (header.is_present[color] && header.team[color] == team)
 			break;
@@ -417,7 +417,7 @@ void t_new_map_options_dialog::set_controls()
 	int            i;
 	t_player_color color;
 
-	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+	for (color = k_player_red; color < k_max_players; enum_incr(color))
 	{
 		if (!m_header->is_present[color])
 			continue;
@@ -427,7 +427,7 @@ void t_new_map_options_dialog::set_controls()
 
 	int team_count = 0;
 
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 		m_team_numbers[i] = -1;
 	for (i = 0; i < count; i++)
 	{
@@ -483,7 +483,7 @@ void t_new_map_options_dialog::set_controls()
 		controls.window->set_visible(true);
 		set_alignment(i, setup.alignment);
 	}
-	while (i < k_player_color_count)
+	while (i < k_max_players)
 	{
 		m_setups[i].is_human = false;
 		m_controls[i].window->set_visible(false);
@@ -494,7 +494,7 @@ void t_new_map_options_dialog::set_controls()
 VA(0x007c1410, 0x1b0)
 void t_new_map_options_dialog::begin(t_button* button)
 {
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 		m_setups[i].name = m_controls[i].name_window->get_text();
 	set_guard_move_preference(m_guards_move);
 	m_modal_result = 1;
@@ -691,7 +691,7 @@ void t_new_map_options_dialog::create_controls()
 	small_banners = g_banners_38.get();
 	large_banners = g_banners_55.get();
 	m_arrow_bitmaps = k_arrow_bitmaps.get();
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 	{
 		t_player_setup_controls& controls = m_controls[i];
 

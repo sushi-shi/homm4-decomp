@@ -47,27 +47,10 @@ t_shroud_remover::t_shroud_remover(t_stationary_adventure_object const& other)
 {
 }
 
-int t_shroud_remover::get_version() const
-{
-	return 1;
-}
-
 bool t_shroud_remover::write(std::streambuf& stream) const
 {
 	put(stream, m_visited);
 	return true;
-}
-
-VA(0x00842010, 0x34)
-bool t_shroud_remover::get_visited(unsigned int team)
-{
-	return m_visited.test(team);
-}
-
-VA(0x00842050, 0x34)
-void t_shroud_remover::set_visited(unsigned int team)
-{
-	m_visited.set(team);
 }
 
 VA(0x00842120, 0x56)
@@ -102,7 +85,7 @@ VA(0x00842200, 0x53)
 bool t_shroud_remover::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	if (version > 0)
-		m_visited = get<std::bitset<k_player_color_count> >(stream);
+		m_visited = get<std::bitset<k_max_players> >(stream);
 	return true;
 }
 

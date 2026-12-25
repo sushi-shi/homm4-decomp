@@ -11,7 +11,7 @@ class t_combat_obstruction_finder : public t_combat_path_finder_base
 public:
 	t_combat_obstruction_finder(t_battlefield& battlefield, bool is_siege);
 
-	bool find_obstruction(t_map_point_2d& point); // false if there is none
+	bool find_obstruction(t_map_point_2d& result); // false if there is none
 	void get_path(t_map_point_2d const& point, t_combat_path& path);
 	void seed(t_map_point_2d const& point);
 

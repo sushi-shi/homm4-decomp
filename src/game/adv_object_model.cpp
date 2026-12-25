@@ -4,6 +4,7 @@
 
 #include "adv_object_image_visitor.h"
 #include "overlay_adv_object_image.h"
+#include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "streambuf_screen_point.h"
 #include "underlay_adv_object_image.h"
@@ -12,6 +13,11 @@
 #include <algorithm>
 #include <assert.h>
 #include <memory>
+
+DATA(0x00976698)
+char const t_resource_traits<t_adv_object_model_24>::prefix[] = "adv_object";
+DATA(0x009766a4)
+char const t_resource_traits<t_adv_object_model_24>::extension[] = "psd";
 
 namespace
 {
@@ -141,18 +147,18 @@ inline bool t_adv_object_model_base_base::is_right_edge_trigger_impl(t_map_point
 	return m_right_edge_triggers[m_size.column * point.row + point.column];
 }
 
-inline int t_adv_object_model_base_base::get_blocked_left_edge_index(t_map_point_2d const& point, bool flag) const
+inline int t_adv_object_model_base_base::get_blocked_left_edge_index(t_map_point_2d const& point, bool on_ground) const
 {
 	assert(point.row >= 0 && point.row < m_size.row);
 	assert(point.column >= 0 && point.column <= m_size.column);
-	return (m_size.row * point.column + point.row) * 2 + flag;
+	return (m_size.row * point.column + point.row) * 2 + on_ground;
 }
 
-inline int t_adv_object_model_base_base::get_blocked_right_edge_index(t_map_point_2d const& point, bool flag) const
+inline int t_adv_object_model_base_base::get_blocked_right_edge_index(t_map_point_2d const& point, bool on_ground) const
 {
 	assert(point.row >= 0 && point.row <= m_size.row);
 	assert(point.column >= 0 && point.column < m_size.column);
-	return (m_size.column * point.row + point.column) * 2 + flag;
+	return (m_size.column * point.row + point.column) * 2 + on_ground;
 }
 
 VA(0x0044ccb0, 0x32)
@@ -441,27 +447,27 @@ static bool write_bool_array(std::streambuf& stream, std::vector<bool> const& bi
 }
 
 VA(0x0044d7d0, 0x27)
-bool t_adv_object_model_base_base::is_left_edge_blocked(t_map_point_2d const& point, bool flag) const
+bool t_adv_object_model_base_base::is_left_edge_blocked(t_map_point_2d const& point, bool on_ground) const
 {
-	return m_left_edges_blocked[get_blocked_left_edge_index(point, flag)];
+	return m_left_edges_blocked[get_blocked_left_edge_index(point, on_ground)];
 }
 
 VA(0x0044d800, 0x27)
-bool t_adv_object_model_base_base::is_right_edge_blocked(t_map_point_2d const& point, bool flag) const
+bool t_adv_object_model_base_base::is_right_edge_blocked(t_map_point_2d const& point, bool on_ground) const
 {
-	return m_right_edges_blocked[get_blocked_right_edge_index(point, flag)];
+	return m_right_edges_blocked[get_blocked_right_edge_index(point, on_ground)];
 }
 
 // Only the editor calls this.
-void t_adv_object_model_base_base::set_left_edge_blocked(t_map_point_2d const& point, bool flag, bool blocked)
+void t_adv_object_model_base_base::set_left_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked)
 {
-	m_left_edges_blocked[get_blocked_left_edge_index(point, flag)] = blocked;
+	m_left_edges_blocked[get_blocked_left_edge_index(point, on_ground)] = blocked;
 }
 
 // Only the editor calls this.
-void t_adv_object_model_base_base::set_right_edge_blocked(t_map_point_2d const& point, bool flag, bool blocked)
+void t_adv_object_model_base_base::set_right_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked)
 {
-	m_right_edges_blocked[get_blocked_right_edge_index(point, flag)] = blocked;
+	m_right_edges_blocked[get_blocked_right_edge_index(point, on_ground)] = blocked;
 }
 
 VA(0x0044d830, 0x22)

@@ -11,6 +11,13 @@ char const t_resource_traits<t_battlefield_preset_map>::prefix[] = "battlefield_
 DATA(0x0097d080)
 char const t_resource_traits<t_battlefield_preset_map>::extension[] = "bpm";
 
+namespace
+{
+	// Dead in retail (never read).
+	DATA(0x00a5a784)
+	unsigned short k_bitmap_24_version = 1;
+}
+
 VA(0x00584790, 0xa2)
 t_battlefield_preset_map::t_battlefield_preset_map()
 {

@@ -346,8 +346,11 @@ double t_spell_anti_magic::get_spell_protection(t_combat_creature const& target)
 VA(0x006156e0, 0x34a)
 double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 {
-	t_spell_list            spells;
-	t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
+	t_spell_list::const_iterator spell;
+	t_spell_list const&          active_spells = target.get_active_spells();
+	t_spell_list                 spells;
+	t_battlefield&               battlefield = m_battlefield;
+	t_ai_combat_data_cache&      cache = battlefield.get_data_cache();
 
 	if (target.is_active(m_spell))
 		return 0.0;
@@ -358,19 +361,17 @@ double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 	if (cache.get_approximate_losses(target) < 1)
 		return 0.0;
 
-	t_spell_list::const_iterator spell;
-
-	for (spell = target.get_active_spells().begin(); spell != target.get_active_spells().end(); spell++)
+	for (spell = active_spells.begin(); spell != active_spells.end(); ++spell)
 	{
 		if (!is_physical(*spell) && target.can_remove(*spell))
 			spells.push_back(*spell);
 	}
-
-	t_battlefield& battlefield = m_battlefield;
-	double         factor = get_friendly_weighing_factor(battlefield, m_caster->get_controller());
-
 	// Retail bug: the spells that end are in the list `spells`, but the value of all active ones is taken.
-	return get_cancel_value(m_battlefield, target, target.get_active_spells()) + get_spell_protection(target) * factor;
+	t_battlefield& spell_battlefield = m_battlefield;
+	double         factor = get_friendly_weighing_factor(spell_battlefield, m_caster->get_controller());
+	double value = get_cancel_value(m_battlefield, target, target.get_active_spells());
+
+	return value + get_spell_protection(target) * factor;
 }
 
 namespace
@@ -402,7 +403,7 @@ double t_spell_berserk::get_weight(t_combat_creature const& target, bool defende
 
 	t_battlefield& battlefield = m_battlefield;
 
-	if (!spellcasting_is_worthwhile(battlefield, defender))
+	if (!spellcasting_is_worthwhile(m_battlefield, defender))
 		return 0.0;
 
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
@@ -411,20 +412,23 @@ double t_spell_berserk::get_weight(t_combat_creature const& target, bool defende
 	int                     count = 0;
 
 	battlefield.get_berserk_targets(target, targets);
-	if (targets.size() == 0)
+
+	int size = targets.size();
+
+	if (size == 0)
 		return 0.0;
 
-	t_combat_creature_list::iterator iterator;
+	t_combat_creature_list::iterator iterator = targets.begin();
+	t_combat_creature_list::iterator end = targets.end();
 
-	for (iterator = targets.begin(); iterator != targets.end(); iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature::t_effect_map effects;
 		t_combat_creature*              victim = *iterator;
-		t_attack_angle const&           angle = *cache.get_attack_angles(target, *victim, false).get_closest();
-		int                             battle_length = cache.get_approximate_battle_length();
-		int                             turns = angle.path_cost / target.get_combat_movement() + 1;
+		t_attack_angle_list const&      angles = cache.get_attack_angles(target, *victim, false);
+		t_attack_angle const&           angle = *angles.get_closest();
 
-		if (battle_length <= turns)
+		if (cache.get_approximate_battle_length() <= angle.path_cost / target.get_combat_movement() + 1)
 			return 0.0;
 
 		bool retaliates = victim->can_retaliate(target, false, 1);
@@ -1222,6 +1226,7 @@ double t_spell_fear::ai_weight(t_combat_creature const& target) const
 	double                           best_value = 0.0;
 	int                              enemies = 0;
 	int                              frightened = 0;
+	int                              time;
 
 	for (; iterator != end; ++iterator)
 	{
@@ -1239,8 +1244,6 @@ double t_spell_fear::ai_weight(t_combat_creature const& target) const
 		if (target.get_attack_range() > creature->get_attack_range())
 			continue;
 		frightened++;
-
-		int time;
 
 		if (!cache.get_attack_time(target, *creature, time))
 			continue;
@@ -1510,12 +1513,12 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 	if (get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
+	t_ai_combat_data_cache&          cache = battlefield.get_data_cache();
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	t_ai_combat_data_cache&          cache = battlefield.get_data_cache();
 	double                           best_value = 0.0;
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* creature = *iterator;
 
@@ -1542,17 +1545,13 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 		target.get_melee_exchange_effect(*creature, target.get_combat_movement(), effects, angle, creature->get_cell_position(), true,
 		                                 false, strikes_first);
 
-		int const& damage = effects[creature];
-		int const& losses = effects[&target];
-		double     normal_value = creature->get_ai_value(damage) - target.get_ai_value(losses);
+		double normal_value = creature->get_ai_value(effects[creature]) - target.get_ai_value(effects[&target]);
 
 		effects.clear();
 		target.get_melee_exchange_effect(*creature, target.get_combat_movement(), effects, angle, creature->get_cell_position(), true,
 		                                 true, strikes_first);
 
-		int const& new_damage = effects[creature];
-		int const& new_losses = effects[&target];
-		double     value = creature->get_ai_value(new_damage) - target.get_ai_value(new_losses) - normal_value;
+		double value = creature->get_ai_value(effects[creature]) - target.get_ai_value(effects[&target]) - normal_value;
 
 		if (best_value < value)
 			best_value = value;
@@ -2541,7 +2540,7 @@ double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* enemy = *iterator;
 		t_ranged_result    result;
@@ -2552,25 +2551,29 @@ double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_
 			continue;
 		if (enemy->is_active(k_spell_sanctuary))
 			continue;
-		if (battlefield.get_ranged_target(target, enemy->get_footprint_center(), result, false, 0) != enemy
-		    || result == k_ranged_result_blocked)
+		// Dead in retail (never read): the height.
+		int                height = enemy->get_footprint_center().height >> 4;
+		t_combat_creature* found = battlefield.get_ranged_target(target, enemy->get_footprint_center(), result, false, 0);
+
+		if (result == k_ranged_result_blocked || found != enemy)
 			continue;
 
 		int effect = creature.get_range_effect(target.get_edge_distance(*enemy), result == k_ranged_result_behind_wall);
 
-		if (is_first || effect < best_effect)
-		{
-			is_first = false;
-			best_effect = effect;
-			if (best_effect == 1)
-				break;
-		}
+		if (!is_first && effect >= best_effect)
+			continue;
+		is_first = false;
+		best_effect = effect;
+		if (best_effect == 1)
+			break;
 	}
 	if (is_first)
 		return 0.0;
 	if (best_effect > 1)
 	{
-		double bonus = (best_effect - 1) * 1.25 / battlefield.get_data_cache().get_approximate_battle_length();
+		t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+		int                     battle_length = cache.get_approximate_battle_length();
+		double                  bonus = (best_effect - 1) * 1.25 / battle_length;
 
 		if (creature.has_ability(k_ability_short_range))
 			bonus *= 1.5;
@@ -3479,8 +3482,8 @@ double t_spell_slayer::get_value(t_combat_creature const& target, bool ranged) c
 	t_battlefield&                   battlefield = m_battlefield;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	double                           total_bonus = 0.0;
 	double                           total_value = 0.0;
+	double                           total_bonus = 0.0;
 	int                              damage = (target.get_damage_low() + target.get_damage_high()) * (target.get_attacks(ranged) + 1)
 	                                          * target.get_number() / 4;
 	int                              new_damage = damage * 3 / 2;
@@ -3777,38 +3780,34 @@ t_combat_spell_registration<t_spell_vampiric_touch> const k_vampiric_touch_regis
 VA(0x0061fea0, 0x292)
 double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
 {
-	t_battlefield& battlefield = m_battlefield;
+	t_battlefield&          battlefield = m_battlefield;
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
 
-	if (battlefield.get_data_cache().get_approximate_losses(target) < 1)
+	if (cache.get_approximate_losses(target) < 1)
 		return 0.0;
 	if (get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-	double value = target.get_attacks(false) + 1;
-
-	value *= target.get_offense(false);
-	value *= target.get_number();
-	value *= target.get_ai_melee_reduction();
-	value *= average * 0.5;
-
+	double attacks = target.get_attacks(false) + 1;
+	double strength = attacks * target.get_offense(false);
+	double total_strength = strength * target.get_number();
+	double value = total_strength * target.get_ai_melee_reduction() * average * 0.5;
 	double new_value = value * 1.5;
-	double own_value = target.get_number();
+	double own_value = double(target.get_number()) * target.get_hit_points() * target.get_ai_value_per_hit();
 
-	own_value *= target.get_hit_points();
-	own_value *= target.get_ai_value_per_hit();
 	if (value < own_value)
 		value = own_value;
 	if (new_value < value)
 		return 0.0;
-	value = new_value - value;
 
+	double                           result = new_value - value;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	double                           total = 0.0;
 	double                           living = 0.0;
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* creature = *iterator;
 
@@ -3820,13 +3819,10 @@ double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
 		double creature_value = creature->get_total_hits(false, k_spell_none) * creature->get_ai_value_per_hit();
 
 		total += creature_value;
-		if (!creature->has_ability(k_ability_death_protection) && !creature->has_ability(k_ability_undead)
-		    && !creature->has_ability(k_ability_mechanical) && !creature->has_ability(k_ability_elemental))
-		{
+		if (!creature->has_ability(k_ability_death_protection) && creature->is_living_creature())
 			living += creature_value;
-		}
 	}
 	if (total > 0.0)
-		value = living / total * value;
-	return value;
+		result = living / total * result;
+	return result;
 }

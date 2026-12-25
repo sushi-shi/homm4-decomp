@@ -106,9 +106,8 @@ private:
 		int                      effect;
 	};
 
-	class t_creature_effect_predicate
+	struct t_creature_effect_predicate
 	{
-	public:
 		bool operator()(t_creature_effect_key const& left, t_creature_effect_key const& right) const;
 	};
 
@@ -118,9 +117,8 @@ private:
 		t_combat_creature const* target;
 	};
 
-	class t_turns_to_combat_predicate
+	struct t_turns_to_combat_predicate
 	{
-	public:
 		bool operator()(t_turns_to_combat_key const& left, t_turns_to_combat_key const& right) const;
 	};
 

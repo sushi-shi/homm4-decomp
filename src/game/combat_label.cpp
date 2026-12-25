@@ -203,7 +203,7 @@ void t_combat_label::draw_to(unsigned long time, t_abstract_bitmap<unsigned shor
 
 int t_combat_label::get_footprint_size() const
 {
-	return 1;
+	return 0;
 }
 
 int t_combat_label::get_height() const
@@ -229,12 +229,12 @@ t_screen_rect t_combat_label::get_rect(unsigned long time) const
 
 t_screen_rect t_combat_label::get_shadow_rect() const
 {
-	return t_screen_rect();
+	return t_screen_rect(0, 0, 0, 0);
 }
 
 t_screen_rect t_combat_label::get_shadow_rect(unsigned long time) const
 {
-	return t_screen_rect();
+	return t_screen_rect(0, 0, 0, 0);
 }
 
 bool t_combat_label::hit_test(unsigned long time, t_screen_point const& point) const
@@ -273,15 +273,23 @@ int t_combat_label::get_depth() const
 VA(0x006018f0, 0x14)
 void t_combat_label::on_placed()
 {
-	if (m_creature != 0)
-		m_creature->get_battlefield().add_creature_label(this);
+	if (m_creature == 0)
+		return;
+
+	t_battlefield& battlefield = m_creature->get_battlefield();
+
+	battlefield.add_creature_label(this);
 }
 
 VA(0x00601910, 0x14)
 void t_combat_label::on_removed()
 {
-	if (m_creature != 0)
-		m_creature->get_battlefield().remove_creature_label(this);
+	if (m_creature == 0)
+		return;
+
+	t_battlefield& battlefield = m_creature->get_battlefield();
+
+	battlefield.remove_creature_label(this);
 }
 
 t_combat_object_type t_combat_label::get_object_type() const

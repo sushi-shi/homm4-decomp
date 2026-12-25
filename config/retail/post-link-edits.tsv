@@ -6,6 +6,10 @@
 # kind `gog`: GOG's patch. The unwrapped disc copy (sha256 2eb82f32..., the
 # same link) holds the `link` bytes: the call site at 0x4d3750, and four
 # caves in the padding between functions.
+# In the header it stored a checksum and a load configuration that binds the
+# game to the first processor. No other build of the game has them. It also wrote .rsrc anew, sorted and with a manifest: only the two
+# lengths are here, LINK writes the rest from src/game/heroes4.rc. The disc copy still has LINK's length in the directory; SafeDisc
+# added 0x46 bytes to that of the section, as in Heroes III.
 #
 # kind `decoy`: SafeDisc's false calls, 260 of them between 0x1446 and
 # 0x110f4. Behind a function's last `ret` stands `call [import]`, then a copy
@@ -17,7 +21,14 @@
 # behind the last byte LINK wrote to .text, and the section's length, which
 # counts it. No call or address refers to it.
 kind	rva	size	retail	link	what
+gog	0x170	4	ce3d6900	00000000	checksum
+gog	0x1a4	4	582d0000	782b0000	length of the resources
+gog	0x1e0	8	b002000040000000	0000000000000000	place of the load configuration
 disc	0x218	4	0ae35600	f2e25600	length of .text
+gog	0x290	4	582d0000	782b0000	length of .rsrc
+gog	0x2e0	1	01	00	load configuration: the game runs on processor 1 only
+gog	0x2f8	96	21004c0103000000c00059018800000006005a01f36e397798155a0100000000000000000100000028004c010b0000000001010000000000aaaaaaaa0000000021004c010300000018f547014073150000004c0133000000bcf647012e5f3977	000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	left over behind the load configuration
+disc	0xfd4	41	426f475f202a39302e30262121202059793e0000000000000000000000000000020000003300000015	0000000000000000000000000000000000000000000000000000000000000000000000000000000000	the mark of SafeDisc and its version, 2.51.21
 decoy	0x1446	10	ff1540029700000000c3	90909090909090909090	-
 decoy	0x1ad9	7	ff1520009700c3	90909090909090	-
 decoy	0x1d28	8	ff153c0397000400	9090909090909090	-

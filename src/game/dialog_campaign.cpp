@@ -38,7 +38,7 @@ namespace
 {
 
 DATA(0x00ab82e8)
-int g_old_music_volume; // before the dialog has made the music quieter
+int g_old_music_volume = 0; // before the dialog has made the music quieter
 
 DATA(0x00a659fc)
 char const* k_map_size_keywords[] = {"small_map", "medium_map", "large_map", "extra_large_map"};
@@ -165,11 +165,10 @@ void t_scenario_dialog::add_tab(char const* name, std::string const& text, std::
 {
 	t_toggle_button* button = add_tab(name, text, help_name, pressed);
 
-	if (button != 0)
-	{
-		button->set_click_handler(bound_handler(*this, handler));
-		m_tabs.add(button);
-	}
+	if (button == 0)
+		return;
+	button->set_click_handler(bound_handler(*this, handler));
+	m_tabs.add(button);
 }
 
 // The size is that of the font, or the number of lines that have to fit into the layer.
@@ -189,10 +188,12 @@ t_text_window* t_scenario_dialog::add_text(std::string const& text, std::string 
 	else
 		font = get_font(rect.height() / size);
 
-	t_window* text_parent = parent;
+	t_window* text_parent;
 
-	if (text_parent == 0)
+	if (parent == 0)
 		text_parent = this;
+	else
+		text_parent = parent;
 
 	t_text_window* window = new t_text_window(font, rect, text_parent, text, t_pixel_24(0, 0, 0), false, false);
 
@@ -520,21 +521,19 @@ void t_scenario_dialog::create_scenario_info_controls()
 VA(0x0067c680, 0x2f)
 void t_scenario_dialog::scenario_info_clicked(t_button* button)
 {
-	if (button->is_pressed())
-	{
-		m_scenario_info_window->set_visible(true);
-		m_scenario_details_window->set_visible(false);
-	}
+	if (!button->is_pressed())
+		return;
+	m_scenario_info_window->set_visible(true);
+	m_scenario_details_window->set_visible(false);
 }
 
 VA(0x0067c6b0, 0x2f)
 void t_scenario_dialog::scenario_details_clicked(t_button* button)
 {
-	if (button->is_pressed())
-	{
-		m_scenario_info_window->set_visible(false);
-		m_scenario_details_window->set_visible(true);
-	}
+	if (!button->is_pressed())
+		return;
+	m_scenario_info_window->set_visible(false);
+	m_scenario_details_window->set_visible(true);
 }
 
 VA(0x0067c6e0, 0xb4)
@@ -663,12 +662,11 @@ void t_multi_scenario_dialog::add_tab(char const* name, std::string const& text,
 VA(0x0067cf80, 0x3c)
 void t_multi_scenario_dialog::campaign_info_clicked(t_button* button)
 {
-	if (button->is_pressed())
-	{
-		m_campaign_info_window->set_visible(true);
-		m_scenario_info_window->set_visible(false);
-		m_scenario_details_window->set_visible(false);
-	}
+	if (!button->is_pressed())
+		return;
+	m_campaign_info_window->set_visible(true);
+	m_scenario_info_window->set_visible(false);
+	m_scenario_details_window->set_visible(false);
 }
 
 VA(0x0067cfc0, 0x39c)
@@ -760,21 +758,19 @@ void t_multi_scenario_dialog::player_difficulty_right_clicked(t_button* button)
 VA(0x0067d7f0, 0x3c)
 void t_multi_scenario_dialog::scenario_info_clicked(t_button* button)
 {
-	if (button->is_pressed())
-	{
-		m_campaign_info_window->set_visible(false);
-		m_scenario_info_window->set_visible(true);
-		m_scenario_details_window->set_visible(false);
-	}
+	if (!button->is_pressed())
+		return;
+	m_campaign_info_window->set_visible(false);
+	m_scenario_info_window->set_visible(true);
+	m_scenario_details_window->set_visible(false);
 }
 
 VA(0x0067d830, 0x3c)
 void t_multi_scenario_dialog::scenario_details_clicked(t_button* button)
 {
-	if (button->is_pressed())
-	{
-		m_campaign_info_window->set_visible(false);
-		m_scenario_info_window->set_visible(false);
-		m_scenario_details_window->set_visible(true);
-	}
+	if (!button->is_pressed())
+		return;
+	m_campaign_info_window->set_visible(false);
+	m_scenario_info_window->set_visible(false);
+	m_scenario_details_window->set_visible(true);
 }

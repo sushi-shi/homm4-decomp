@@ -1,6 +1,7 @@
 #include "precompiled.h"
 #include "town_drawing.h"
 
+#include "elements_of.h"
 #include "va.h"
 
 namespace
@@ -13,7 +14,7 @@ t_town_building k_replacement_list[] = {
 	k_building_mage_guild_2, k_building_mage_guild_1, k_building_mage_guild_3, k_building_mage_guild_2,
 	k_building_mage_guild_4, k_building_mage_guild_3, k_building_mage_guild_5, k_building_mage_guild_4};
 
-unsigned int const k_replacement_count = sizeof(k_replacement_list) / sizeof(k_replacement_list[0]);
+unsigned int const k_replacement_count = ELEMENTS_OF(k_replacement_list);
 
 class t_replacement_array
 {
@@ -104,12 +105,12 @@ static t_town_building const k_stronghold_order[] = {
 
 DATA(0x00996488)
 static t_town_drawing_order const k_drawing_orders[k_town_type_count] = {
-	{k_haven_order, sizeof(k_haven_order) / sizeof(k_haven_order[0])},
-	{k_academy_order, sizeof(k_academy_order) / sizeof(k_academy_order[0])},
-	{k_necropolis_order, sizeof(k_necropolis_order) / sizeof(k_necropolis_order[0])},
-	{k_asylum_order, sizeof(k_asylum_order) / sizeof(k_asylum_order[0])},
-	{k_preserve_order, sizeof(k_preserve_order) / sizeof(k_preserve_order[0])},
-	{k_stronghold_order, sizeof(k_stronghold_order) / sizeof(k_stronghold_order[0])}};
+	{k_haven_order, ELEMENTS_OF(k_haven_order)},
+	{k_academy_order, ELEMENTS_OF(k_academy_order)},
+	{k_necropolis_order, ELEMENTS_OF(k_necropolis_order)},
+	{k_asylum_order, ELEMENTS_OF(k_asylum_order)},
+	{k_preserve_order, ELEMENTS_OF(k_preserve_order)},
+	{k_stronghold_order, ELEMENTS_OF(k_stronghold_order)}};
 
 VA(0x008a32b0, 0xc)
 t_town_drawing_order const& get_drawing_order(t_town_type type)

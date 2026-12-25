@@ -42,18 +42,9 @@ namespace
 
 		virtual void close_dialog();
 
-		void enable_entry(bool enabled)
-		{
-			m_enter_button->enable(enabled);
-		}
-		void set_text(std::string const& text)
-		{
-			m_text_window->set_text(text);
-		}
-		void set_title(std::string const& title)
-		{
-			m_title_window->set_text(title);
-		}
+		void enable_entry(bool enabled);
+		void set_text(std::string const& text);
+		void set_title(std::string const& title);
 
 	protected:
 		void close_click(t_button* button, int result);
@@ -197,7 +188,7 @@ bool t_sanctuary::read(std::streambuf& stream, t_qualified_adv_object_type const
 	if (version < 1)
 		return true;
 	t_owned_adv_object::read(stream, type, version);
-	stream.sgetn(reinterpret_cast<char*>(m_paid), sizeof(m_paid));
+	::read(stream, m_paid, sizeof(m_paid));
 	if (version <= 1)
 		return t_creature_array::read_version(stream, 0);
 	if (version < 3)
@@ -218,7 +209,7 @@ VA(0x0080bc40, 0x2c)
 bool t_sanctuary::write(std::streambuf& stream) const
 {
 	t_owned_adv_object::write(stream);
-	stream.sputn(reinterpret_cast<char const*>(m_paid), sizeof(m_paid));
+	::write(stream, m_paid, sizeof(m_paid));
 	return t_creature_array::write(stream);
 }
 
@@ -227,7 +218,9 @@ int t_sanctuary::compute_scouting_range() const
 	int result = t_owned_adv_object::compute_scouting_range();
 	int visitor_range = t_creature_array::compute_scouting_range();
 
-	return visitor_range > result ? visitor_range : result;
+	if (visitor_range > result)
+		return visitor_range;
+	return result;
 }
 
 VA(0x0080bc90, 0x23)
@@ -272,6 +265,22 @@ void t_sanctuary::set_owner(int player_number)
 	t_owned_adv_object::set_owner(player_number);
 	if (get_owner() != 0)
 		get_owner()->add(this);
+}
+
+// Folded with t_adv_dwelling::update_state.
+void t_sanctuary::update_state()
+{
+	t_owned_adv_object::update_state();
+	if (m_map != 0)
+		m_map->record_update_event(this, false);
+}
+
+// Folded with t_creature_bank::on_event_record_start.
+void t_sanctuary::on_event_record_start()
+{
+	t_owned_adv_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
 }
 
 VA(0x0080bd50, 0x44)
@@ -338,6 +347,21 @@ t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame* frame)
 	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, k_text_entry, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_center_horizontal(true);
+}
+
+void t_dialog_sanctuary::enable_entry(bool enabled)
+{
+	m_enter_button->enable(enabled);
+}
+
+void t_dialog_sanctuary::set_text(std::string const& text)
+{
+	m_text_window->set_text(text);
+}
+
+void t_dialog_sanctuary::set_title(std::string const& title)
+{
+	m_title_window->set_text(title);
 }
 
 void t_dialog_sanctuary::close_click(t_button* button, int result)

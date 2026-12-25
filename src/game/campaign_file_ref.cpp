@@ -108,13 +108,13 @@ void t_campaign_file_ref_accessor::access(t_standard_campaign_id)
 
 VA(0x005ad170, 0x8f)
 t_campaign_file_ref::t_campaign_file_ref(std::string const& file_name)
-	: m_body(new t_file_name_body(file_name))
+	: m_body_ptr(new t_file_name_body(file_name))
 {
 }
 
 VA(0x005ad200, 0x38)
 t_campaign_file_ref::t_campaign_file_ref(t_standard_campaign_id id)
-	: m_body(new t_standard_campaign_id_body(id))
+	: m_body_ptr(new t_standard_campaign_id_body(id))
 {
 }
 
@@ -134,7 +134,7 @@ bool t_campaign_file_ref::read(std::streambuf& stream)
 
 		if (id < 0 || id >= k_standard_campaign_count)
 			return false;
-		m_body = new t_standard_campaign_id_body(id);
+		m_body_ptr = new t_standard_campaign_id_body(id);
 	}
 	else
 	{
@@ -142,7 +142,7 @@ bool t_campaign_file_ref::read(std::streambuf& stream)
 
 		if (!read_string16(stream, file_name))
 			return false;
-		m_body = new t_file_name_body(file_name);
+		m_body_ptr = new t_file_name_body(file_name);
 	}
 	return true;
 }
@@ -151,9 +151,9 @@ bool t_campaign_file_ref::read(std::streambuf& stream)
 VA(0x005ad490, 0x53)
 bool t_campaign_file_ref::write(std::streambuf& stream) const
 {
-	assert(m_body.get());
+	assert(m_body_ptr.get() != 0);
 
 	t_write_helper helper(stream);
 
-	return helper(*m_body);
+	return helper(*m_body_ptr);
 }

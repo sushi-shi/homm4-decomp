@@ -183,7 +183,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	else
 		set_current_direction(k_direction_northeast);
 	label = new t_combat_label(*this, color, scale);
-	m_morale_roll = m_battlefield.get_random(0, m_creature_id, k_combat_random_morale) % 10;
+	m_morale_roll = get_battlefield().get_random()(10, 0, get_creature_id(), k_combat_random_morale);
 	m_got_good_morale = false;
 	m_got_bad_morale = false;
 	m_morale_shown = false;
@@ -764,7 +764,7 @@ void t_combat_creature::process_new_turn()
 	m_waiting = false;
 	m_ai_data->is_nudged = false;
 	recharge_wands(*this);
-	m_morale_roll = m_battlefield.get_random(0, m_creature_id, k_combat_random_morale) % 10;
+	m_morale_roll = get_battlefield().get_random()(10, 0, get_creature_id(), k_combat_random_morale);
 	m_got_good_morale = false;
 	m_got_bad_morale = false;
 	m_morale_shown = false;
@@ -867,6 +867,12 @@ VA(0x005edb70, 0x33)
 void t_combat_creature::set_label(t_combat_label* label)
 {
 	m_label = label;
+}
+
+// Folded with on_moving.
+void t_combat_creature::on_turning()
+{
+	m_battlefield.remove_threat(this);
 }
 
 VA(0x005edbb0, 0xd)
@@ -1164,12 +1170,12 @@ int t_combat_creature::get_damage(t_attackable_object const& target, bool ranged
 	if (m_number < 10)
 	{
 		for (int i = 0; i < m_number; i++)
-			damage += low + m_battlefield.get_random(target_id, m_creature_id, k_combat_random_damage) % (high - low + 1);
+			damage += get_battlefield().get_random()(low, high, target_id, get_creature_id(), k_combat_random_damage);
 	}
 	else
 	{
 		for (int i = 0; i < 10; i++)
-			damage += low + m_battlefield.get_random(target_id, m_creature_id, k_combat_random_damage) % (high - low + 1);
+			damage += get_battlefield().get_random()(low, high, target_id, get_creature_id(), k_combat_random_damage);
 		damage = damage * m_number / 10;
 	}
 	return adjust_attack_damage(damage, target, ranged, distance, wall_bonus);
@@ -2492,7 +2498,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 	m_new_damage_is_spell = is_spell;
 	if (luck_applies)
 	{
-		int luck_roll = m_battlefield.get_random(m_creature_id, attacker->m_creature_id, k_combat_random_luck) % 10;
+		int luck_roll = get_battlefield().get_random()(10, m_creature_id, attacker->get_creature_id(), k_combat_random_luck);
 
 		if (luck_roll < get_luck())
 		{
@@ -2553,12 +2559,12 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 VA(0x005f3080, 0x44)
 void t_combat_creature::check_morale()
 {
-	int morale_roll = m_battlefield.get_random(0, m_creature_id, k_combat_random_morale);
+	int morale_roll = get_battlefield().get_random()(10, 0, get_creature_id(), k_combat_random_morale);
 
 	m_got_good_morale = false;
 	m_got_bad_morale = false;
 	m_morale_shown = false;
-	m_morale_roll = morale_roll % 10;
+	m_morale_roll = morale_roll;
 }
 
 VA(0x005f30d0, 0x2d)
@@ -2782,7 +2788,7 @@ void t_combat_creature::check_blocking()
 		return;
 	if (m_block_chance <= 0)
 		return;
-	if (m_battlefield.get_random(m_creature_id, 0, k_combat_random_block) % 100 < m_block_chance)
+	if (get_battlefield().get_random()(100, get_creature_id(), 0, k_combat_random_block) < m_block_chance)
 		m_is_blocking = true;
 }
 
@@ -3239,6 +3245,12 @@ void t_combat_creature::set_wait_animation()
 		set_animation(k_combat_actor_action_wait, get_wait_direction(m_current_direction), t_handler_1<t_combat_creature&>());
 }
 
+// Folded with t_combat_object_base::is_permanent.
+bool t_combat_creature::is_creature() const
+{
+	return true;
+}
+
 VA(0x005f6250, 0x38)
 bool t_combat_creature::is_native_terrain(t_terrain_type terrain) const
 {
@@ -3610,7 +3622,7 @@ void t_combat_creature::change_active_spell_effect()
 VA(0x005f7420, 0xce)
 t_pixel_24 const& t_combat_creature::get_message_color() const
 {
-	static t_pixel_24 const colors[k_player_color_count + 1] =
+	static t_pixel_24 const colors[k_player_color_count] =
 	{
 		t_pixel_24(255, 0, 0),
 		t_pixel_24(32, 62, 255),
@@ -4208,7 +4220,8 @@ void t_combat_creature::add_creatures(int hits)
 	int                       old_number = get_number();
 	int                       total = get_total_hits(false, k_spell_none) + hits;
 	int                       hit_points = get_hit_points();
-	int                       number = (total + hit_points - 1) / hit_points - old_number;
+	int                       new_number = (total + hit_points - 1) / hit_points;
+	int                       number = new_number - old_number;
 
 	if (number > 0)
 	{
@@ -4231,6 +4244,12 @@ void t_combat_creature::on_battlefield_destruction()
 	set_martyr_protector(0);
 	m_new_poison_attacker = 0;
 	t_abstract_combat_object::on_battlefield_destruction();
+}
+
+// Folded with t_adv_blacksmith_base::get_version.
+t_combat_object_type t_combat_creature::get_object_type() const
+{
+	return k_combat_object_creature;
 }
 
 static int const k_version = 3;

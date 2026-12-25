@@ -106,7 +106,7 @@ void t_player::common_construct()
 	m_graveyards = new t_army_array;
 	m_towns = new t_town_list;
 	m_alignment = k_town_none;
-	m_color = (t_player_color)random(k_player_color_count);
+	m_color = (t_player_color)random(k_max_players);
 	m_has_max_level = false;
 	m_has_password = false;
 	m_max_level = std::numeric_limits<unsigned short>::max();
@@ -120,7 +120,7 @@ void t_player::common_construct()
 	m_ai_importance = k_ai_importance_normal;
 	m_is_eliminated = false;
 	m_force_elimination = false;
-	m_unknown_e4 = false;
+	m_can_be_human = false;
 	m_last_event_tick = 0;
 }
 
@@ -656,7 +656,7 @@ bool t_player::write(std::streambuf& stream) const
 	put(stream, m_is_eliminated);
 	put(stream, m_force_elimination);
 	put_bitset(stream, m_seen_town_boosters);
-	put(stream, m_unknown_e4);
+	put(stream, m_can_be_human);
 	put(stream, m_last_event_tick);
 	if (!m_replay_shroud.write(stream) || !m_replay_terrain.write(stream))
 		return false;
@@ -748,9 +748,9 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	else
 		m_seen_town_boosters = get_bitset<k_town_building_count>(stream);
 	if (version < 10)
-		m_unknown_e4 = false;
+		m_can_be_human = false;
 	else
-		m_unknown_e4 = get<bool>(stream);
+		m_can_be_human = get<bool>(stream);
 	if (version < 11)
 	{
 		m_last_event_tick = m_map->get_event_tick();
@@ -1166,7 +1166,7 @@ void t_player::remove(t_sanctuary* sanctuary)
 }
 
 VA(0x007e3a00, 0x7)
-t_player::t_sanctuary_list const& t_player::get_sanctuaries() const
+t_player::t_sanctuary_list const& t_player::get_sanctuary_list() const
 {
 	return m_sanctuaries;
 }
@@ -1221,7 +1221,7 @@ void t_player::on_end_turn()
 
 	for (i = m_objects.begin(); i != end; i++)
 		(*i)->on_end_turn();
-	m_map->record_replay_shroud(m_replay_terrain, m_replay_shroud);
+	record_replay_shroud();
 	m_map->increment_event_tick();
 	m_last_event_tick = m_map->get_event_tick();
 	m_map->update_event_buffer();
@@ -1230,8 +1230,7 @@ void t_player::on_end_turn()
 VA(0x007e3b00, 0x51)
 void t_player::ai_spend_discretionary(t_material_array const& materials)
 {
-	m_funds -= materials;
-	net_send_funds();
+	spend(materials);
 	m_ai_discretionary_funds -= materials;
 }
 

@@ -11,9 +11,6 @@
 #include "string_insensitive_compare.h"
 #include "va.h"
 
-// Evidence: the original has no initializer of tile_size.h, which adventure_map.h brings to 16 other units. So it knew
-// t_adventure_map from somewhere else; from where is not known.
-
 static int const k_version = 2;
 
 VA(0x007d6f50, 0x1d5)
@@ -51,7 +48,7 @@ bool t_owned_scriptable_adv_object::read_from_map(std::streambuf& stream, t_prog
 	if (version >= 1)
 	{
 		color = get<unsigned char>(stream);
-		if (color < 0 || color >= k_player_color_count + 1)
+		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
 	else

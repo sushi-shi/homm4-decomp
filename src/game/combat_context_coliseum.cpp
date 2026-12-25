@@ -93,6 +93,18 @@ bool t_combat_context_coliseum::allows_auto_arrange(bool unknown) const
 	return !unknown;
 }
 
+// Folded with t_combat_object_base::is_permanent.
+bool t_combat_context_coliseum::keeps_artifacts() const
+{
+	return true;
+}
+
+// Folded with t_combat_object_base::is_permanent.
+bool t_combat_context_coliseum::save_allowed() const
+{
+	return true;
+}
+
 VA(0x005ea0e0, 0x7ce)
 void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 {

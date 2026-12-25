@@ -8,7 +8,7 @@
 #include "window.h"
 
 // All times are in milliseconds.
-class t_timed_window : public t_window, protected t_idle_processor
+class t_timed_window : public t_window, public t_idle_processor
 {
 public:
 	t_timed_window(t_screen_point point, t_window* parent, int duration, t_screen_point drift, int drift_delay);

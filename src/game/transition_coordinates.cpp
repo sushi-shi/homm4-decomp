@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <string.h>
 
+#include "elements_of.h"
 #include "va.h"
 
 DATA(0x00996924)
@@ -116,7 +117,8 @@ int translate_transition_code(int code)
 
 		if (digit == 4)
 			return k_transition_code_count - 1 - i;
-		result = result << 2 | digit;
+		result <<= 2;
+		result |= digit;
 		divisor *= 10;
 	}
 	return result;
@@ -139,7 +141,7 @@ bool is_ocean_transition_code(int code)
 	{
 		s_is_initialized = true;
 		set_codes(s_is_ocean_transition_code, k_ocean_transition_codes,
-		          sizeof(k_ocean_transition_codes) / sizeof(k_ocean_transition_codes[0]));
+		          ELEMENTS_OF(k_ocean_transition_codes));
 	}
 	return s_is_ocean_transition_code[code];
 }
@@ -156,7 +158,7 @@ bool is_land_transition_code(int code)
 	{
 		s_is_land_initialized = true;
 		set_codes(s_is_land_transition_code, k_land_transition_codes,
-		          sizeof(k_land_transition_codes) / sizeof(k_land_transition_codes[0]));
+		          ELEMENTS_OF(k_land_transition_codes));
 	}
 	return s_is_land_transition_code[code];
 }
@@ -171,7 +173,7 @@ bool is_river_transition_code(int code)
 	{
 		s_is_initialized = true;
 		set_codes(s_is_river_transition_code, k_river_transition_codes,
-		          sizeof(k_river_transition_codes) / sizeof(k_river_transition_codes[0]));
+		          ELEMENTS_OF(k_river_transition_codes));
 	}
 	return s_is_river_transition_code[code];
 }

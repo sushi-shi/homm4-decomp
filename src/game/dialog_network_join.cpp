@@ -219,7 +219,9 @@ inline void t_network_join::move_selection()
 		m_selection->move(m_row_positions[m_selected_row]);
 }
 
-// Not exact: one more call below m_selection is needed, and the limits end early as in t_network_setup::initialize.
+// Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
+//
+// Evidence: only the inliner speaks for t_screen_point() instead of t_screen_point(0, 0).
 VA(0x006cf720, 0x6cd)
 t_network_join::t_network_join(t_window* parent)
 	: t_window(k_invisible, parent)
@@ -236,17 +238,17 @@ t_network_join::t_network_join(t_window* parent)
 	m_first_server = 0;
 
 	t_screen_rect        rect;
-	t_screen_rect const& limits = parent->get_client_rect();
+	t_screen_rect const* limits = &parent->get_client_rect();
 
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
-	rect += t_screen_point((limits.width() - rect.width()) / 2, (limits.height() - rect.height()) / 2);
+	rect += t_screen_point((limits->width() - rect.width()) / 2, (limits->height() - rect.height()) / 2);
 	rect.right += 5;
 	rect.bottom += 5;
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(), this, true);
 	m_background->set_drop_shadow(true);
 	m_offset = -m_background->get_screen_rect().top_left();
-	m_selection = new t_bitmap_layer_window(m_bitmaps->find("Selection_Hightlight"), t_screen_point(0, 0), this, true);
+	m_selection = new t_bitmap_layer_window(m_bitmaps->find("Selection_Hightlight"), t_screen_point(), this, true);
 	m_selection->set_visible(false);
 	create_text();
 	create_server_rows();

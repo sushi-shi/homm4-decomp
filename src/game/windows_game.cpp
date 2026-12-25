@@ -10,6 +10,7 @@
 #include "dib_section.h"
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
+#include "elements_of.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"
 #include "owned_array.h"
@@ -135,29 +136,32 @@ HINSTANCE t_operating_system_interface::get_game_windows_instance()
 	return g_instance;
 }
 
-DATA(0x00ad24d8)
-t_mouse_event_handler g_left_button_down_handler;
+namespace
+{
+	DATA(0x00ad24d8)
+	t_mouse_event_handler g_left_button_down_handler;
 
-DATA(0x00ad24d4)
-t_mouse_event_handler g_left_button_up_handler;
+	DATA(0x00ad24d4)
+	t_mouse_event_handler g_left_button_up_handler;
 
-DATA(0x00ad24d0)
-t_mouse_event_handler g_left_button_double_clicked_handler;
+	DATA(0x00ad24d0)
+	t_mouse_event_handler g_left_button_double_clicked_handler;
 
-DATA(0x00ad24cc)
-t_mouse_event_handler g_right_button_down_handler;
+	DATA(0x00ad24cc)
+	t_mouse_event_handler g_right_button_down_handler;
 
-DATA(0x00ad24c8)
-t_mouse_event_handler g_right_button_up_handler;
+	DATA(0x00ad24c8)
+	t_mouse_event_handler g_right_button_up_handler;
 
-DATA(0x00ad24c4)
-t_mouse_event_handler g_right_button_double_clicked_handler;
+	DATA(0x00ad24c4)
+	t_mouse_event_handler g_right_button_double_clicked_handler;
 
-DATA(0x00ad24c0)
-t_key_pressed_handler g_key_pressed_handler;
+	DATA(0x00ad24c0)
+	t_key_pressed_handler g_key_pressed_handler;
 
-DATA(0x00ad24bc)
-t_char_pressed_handler g_char_pressed_handler;
+	DATA(0x00ad24bc)
+	t_char_pressed_handler g_char_pressed_handler;
+}
 
 VA(0x008d0600, 0x75)
 void set_left_button_down_handler(t_mouse_event_handler handler)
@@ -276,12 +280,12 @@ void paint_windows()
 	if (g_back_buffer != 0)
 	{
 		if (g_back_buffer->IsLost() != DD_OK)
-			g_back_buffer->Restore();
+			result = g_back_buffer->Restore();
 		result = g_back_buffer->GetBltStatus(DDGBS_CANBLT);
 		if (result == DDERR_SURFACEBUSY || result == DDERR_WASSTILLDRAWING)
 			return;
 		if (result == DDERR_SURFACELOST)
-			g_back_buffer->Restore();
+			result = g_back_buffer->Restore();
 	}
 
 	g_paint_surface = g_primary_surface;
@@ -291,7 +295,7 @@ void paint_windows()
 	t_screen_rect rect;
 
 	if (g_primary_surface->IsLost() != DD_OK)
-		g_primary_surface->Restore();
+		result = g_primary_surface->Restore();
 	if (g_back_buffer != 0)
 	{
 		g_paint_surface = g_back_buffer;
@@ -303,18 +307,20 @@ void paint_windows()
 		RECT destination = to_windows_rect(rect);
 		RECT source = to_windows_rect(rect - g_paint_origin);
 
-		if (g_primary_surface->GetBltStatus(DDGBS_CANBLT) == DDERR_SURFACELOST)
-			g_primary_surface->Restore();
+		result = g_primary_surface->GetBltStatus(DDGBS_CANBLT);
+		if (result == DDERR_SURFACELOST)
+			result = g_primary_surface->Restore();
 		if (g_full_screen)
 		{
-			if (g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, 0)
-			    == DDERR_WASSTILLDRAWING)
-				g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, DDBLTFAST_WAIT);
+			result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, 0);
+			if (result == DDERR_WASSTILLDRAWING)
+				result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, DDBLTFAST_WAIT);
 		}
 		else
 		{
-			if (g_primary_surface->Blt(&destination, g_back_buffer, &source, DDBLT_ASYNC, 0) == DDERR_WASSTILLDRAWING)
-				g_primary_surface->Blt(&destination, g_back_buffer, &source, DDBLT_WAIT, 0);
+			result = g_primary_surface->Blt(&destination, g_back_buffer, &source, DDBLT_ASYNC, 0);
+			if (result == DDERR_WASSTILLDRAWING)
+				result = g_primary_surface->Blt(&destination, g_back_buffer, &source, DDBLT_WAIT, 0);
 		}
 	}
 }
@@ -394,12 +400,11 @@ void t_windows_game::load_menu(int id)
 	HMENU old_menu = GetMenu(g_main_window);
 	HMENU menu = LoadMenu(g_instance, MAKEINTRESOURCE(id));
 
-	if (menu == 0)
-		return;
-	if (menu == old_menu)
-		return;
-	SetMenu(g_main_window, menu);
-	DestroyMenu(old_menu);
+	if (menu != 0 && menu != old_menu)
+	{
+		SetMenu(g_main_window, menu);
+		DestroyMenu(old_menu);
+	}
 }
 
 VA(0x008d11f0, 0x32)
@@ -466,7 +471,7 @@ void process_message()
 	unsigned long time = g_windows_game->idle();
 
 	if (!processed)
-		MsgWaitForMultipleObjects(0, 0, FALSE, time, QS_ALLEVENTS);
+		DWORD result = MsgWaitForMultipleObjects(0, 0, FALSE, time, QS_ALLEVENTS); // not used
 }
 
 VA(0x008d1440, 0x23)
@@ -832,7 +837,7 @@ static t_key_code translate_key_code(int windows_key)
 	{
 		for (i = 0; i < 256; i++)
 			key_codes[i] = k_key_none;
-		for (i = 0; i < sizeof(k_key_codes) / sizeof(k_key_codes[0]); i++)
+		for (i = 0; i < ELEMENTS_OF(k_key_codes); i++)
 			key_codes[k_key_codes[i].windows_key] = k_key_codes[i].code;
 		is_initialized = true;
 	}

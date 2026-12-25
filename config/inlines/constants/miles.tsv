@@ -1,0 +1,5 @@
+# Named numbers of the Miles Sound System, with the value that clang finds for them.
+name	value	home
+RIB_FUNCTION	0	mss.h
+RIB_NONE	0	mss.h
+RIB_PREFERENCE	2	mss.h

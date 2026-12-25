@@ -56,6 +56,11 @@ void t_adv_sign::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	play_music(music);
 }
 
+int t_adv_sign::get_version() const
+{
+	return 2;
+}
+
 VA(0x0046ddb0, 0x69)
 bool t_adv_sign::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -92,7 +97,7 @@ void t_adv_sign::right_click(t_mouse_event const& event, t_adventure_frame* fram
 	t_skill_mastery level = get_information_level();
 	int             player_number = get_map()->get_local_player_number();
 
-	if (level >= 0)
+	if (level >= k_mastery_basic)
 		m_was_read[player_number] = true;
 	if (!m_was_read[player_number])
 	{

@@ -26,7 +26,9 @@ import argparse
 import re
 from collections import Counter, defaultdict
 from functools import cache
+from pathlib import Path
 
+from homm4.compile import cc
 from homm4.compile.claims import CLAIMS
 from homm4.core import tables, tsv
 from homm4.core.pe import Pe
@@ -127,6 +129,13 @@ def claims_of(source: Path) -> set[int]:
     return {int(address, 16) - 0x400000 for address in re.findall(r"\b(?:VA|DATA)\((0x[0-9a-fA-F]+)", text)}
 
 
+@cache
+def is_old(unit: str) -> bool:
+    """Whether a fast build left the unit's table as it was before its sources changed."""
+    record = cc.BASE / f"{unit}.obj.key"
+    return not record.is_file() or record.read_text() != cc.wanted(unit, cc.flags_of(unit))
+
+
 def main(argv: list[str] | None = None) -> int:
     argparse.ArgumentParser(prog="homm4 model", description=__doc__,
                             formatter_class=argparse.RawDescriptionHelpFormatter).parse_args(argv)
@@ -134,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     own = {rva for rva, name in tables.names().items() if name.kind == "static"}
     claimed: dict[int, tuple[str, str, str]] = {}           # rva -> scope, name, where
     data: dict[int, tuple[str, str, str]] = {}
+    owner: dict[int, str] = {}
     for unit in sources():
         for row in tsv.read(CLAIMS / f"{unit}.tsv"):
             if row["rva"] == "-":
@@ -146,12 +156,15 @@ def main(argv: list[str] | None = None) -> int:
             table = data if row["kind"] in ("data", "static") else claimed
             # Only the line differs: a header has changed since one of the two tables was made.
             if rva in table and (*table[rva][:2], table[rva][2].split(":")[0]) != (*entry[:2], row["file"]):
-                raise SystemExit(f"[model] {rva + image.base:#x} is claimed twice: {table[rva][1]} at {table[rva][2]}, "
-                                 f"{row['name']} at {where}, of {unit}. If its table is old, build {unit} again")
+                if is_old(unit):
+                    continue
+                if not is_old(owner[rva]):
+                    raise SystemExit(f"[model] {rva + image.base:#x} is claimed twice: {table[rva][1]} at "
+                                     f"{table[rva][2]}, {row['name']} at {where}, of {unit}")
             if table is claimed and (rva not in functions or functions[rva].size != int(row["size"], 16)):
                 known = f"has size {functions[rva].size:#x}" if rva in functions else "is no function"
                 raise SystemExit(f"[model] {where}: VA({rva + image.base:#010x}, {row['size']}): the address {known}")
-            table[rva] = entry
+            table[rva], owner[rva] = entry, unit
     imported, statics, untranslated = {}, set(), 0
     for rva, name in tables.names().items():
         text = name.name

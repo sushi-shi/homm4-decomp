@@ -224,13 +224,12 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 	return get_network_manager()->send(player_id, message, false, true);
 }
 
-// Not exact: 40 more has to be left at the first return of the saved combat, where the original copies the release of `context`.
 VA(0x007a6000, 0x749)
 bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 {
 	t_combat_escape_data                   escape_data;
 	t_adventure_map*                       map = frame->get_map();
-	t_counted_ptr<t_combat_context_remote> context = new t_combat_context_remote;
+	t_counted_ptr<t_combat_context_remote> context(new t_combat_context_remote);
 
 	context->set_location(read_position(stream));
 	context->set_keeps_artifacts(get<bool>(stream));
@@ -244,7 +243,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 	for (int i = 0; i < 2; i++)
 	{
 		int                          player_number = get<char>(stream);
-		t_creature_array_wrapper_ptr army = context->create_army(i != 0, map, player_number);
+		t_creature_array_wrapper_ptr army(context->create_army(i != 0, map, player_number));
 
 		if (!army->read(stream))
 			return false;
@@ -266,18 +265,23 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		castle_level = static_cast<t_town_image_level>(get<unsigned char>(stream));
 		town_type = static_cast<t_town_type>(get<unsigned char>(stream));
 	}
+	else if (place == k_place_garrison)
+	{
+		castle_level = static_cast<t_town_image_level>(get<unsigned char>(stream));
+		town_type = k_town_none;
+	}
 	else
 	{
-		if (place == k_place_garrison)
-			castle_level = static_cast<t_town_image_level>(get<unsigned char>(stream));
-		else
-			castle_level = k_town_image_village;
+		castle_level = k_town_image_village;
 		town_type = k_town_none;
 	}
 	frame->set_in_combat(true);
-	if (get<bool>(stream))
+
+	bool has_saved_combat = get<bool>(stream);
+
+	if (has_saved_combat)
 	{
-		t_counted_ptr<t_saved_combat> saved_combat = new t_saved_combat(context.get(), escape_data, seed);
+		t_counted_ptr<t_saved_combat> saved_combat(new t_saved_combat(context.get(), escape_data, seed));
 
 		if (!saved_combat->read(stream, map))
 			return false;

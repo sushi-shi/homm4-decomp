@@ -391,13 +391,13 @@ void t_army_dialog::enemy_attack_handler()
 
 // The adventure frame tells that an army changed.
 VA(0x0052a030, 0x7b)
-void t_army_dialog::unknown_c()
+void t_army_dialog::on_armies_changed()
 {
 	if (!is_open() || m_is_closing || m_is_closing_creature_windows)
 		return;
 	if (m_main_army != 0 && m_main_army->is_on_map() && m_main_army->get_information_level() >= k_mastery_grandmaster)
 	{
-		t_army_dialog_base::unknown_c();
+		t_army_dialog_base::on_armies_changed();
 		m_army_list->update();
 	}
 	else

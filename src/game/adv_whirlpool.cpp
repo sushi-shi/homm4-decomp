@@ -93,6 +93,7 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 	std::vector<t_creature_amount_pair> amounts;
 	bool                                has_hero = false;
 	int                                 i;
+	int                                 j;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -108,12 +109,16 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 			hero->set_wounds(wounds);
 			has_hero = true;
 		}
-		else if (creatures[i].get_creature() != 0)
+		else
 		{
+			t_creature const* creature = creatures[i].get_const_creature();
+
+			if (creature == 0)
+				continue;
+
 			t_creature_type type = creatures[i].get_creature_type();
 			int             number = creatures[i].get_number();
 			bool            found = false;
-			int             j;
 
 			for (j = 0; j < amounts.size(); j++)
 			{
@@ -138,29 +143,39 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 
 	for (i = 0; i < amounts.size(); i++)
 	{
-		int amount = amounts[i].amount;
-		int loss = amount > 1 ? (amount + k_loss_divisor - 1) / k_loss_divisor : 1;
-		int j;
+		int loss;
 
-		if (loss < amount)
+		if (amounts[i].amount > 1)
+			loss = (amounts[i].amount + k_loss_divisor - 1) / k_loss_divisor;
+		else
+			loss = 1;
+		if (loss < amounts[i].amount)
 			has_survivor = true;
 		else if (!has_hero && !has_survivor && i == amounts.size() - 1)
-			loss = amount - 1;
-		for (j = 0; j < t_creature_array::k_size && loss != 0; j++)
+			loss = amounts[i].amount - 1;
+		for (j = 0; j < t_creature_array::k_size; j++)
 		{
-			if (creatures[j].get_creature() == 0 || creatures[j].get_creature_type() != amounts[i].type)
+			if (loss == 0)
+				break;
+
+			int               slot = j;
+			t_creature const* creature = creatures[slot].get_const_creature();
+
+			if (creature == 0)
+				continue;
+			if (creatures[slot].get_creature_type() != amounts[i].type)
 				continue;
 
-			int number = creatures[j].get_number();
+			int number = creatures[slot].get_number();
 
 			if (number <= loss)
 			{
-				creatures.clear(j);
+				creatures.clear(slot);
 				loss -= number;
 			}
 			else
 			{
-				creatures[j].remove(loss);
+				creatures[slot].remove(loss);
 				loss = 0;
 			}
 		}

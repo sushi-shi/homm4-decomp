@@ -1038,7 +1038,7 @@ void t_army_dialog_base::set_skill_icons(t_hero const* hero)
 					text = k_text_nobility_no_town;
 				else
 				{
-					replacer.add("%town_name", town->get_name());
+					replacer.add_keyword("%town_name", town->get_name());
 
 					t_hero* best_hero = town->get_best_nobility_hero();
 
@@ -1048,7 +1048,7 @@ void t_army_dialog_base::set_skill_icons(t_hero const* hero)
 						text = k_text_nobility_ruling;
 					else
 					{
-						replacer.add("%other_hero", best_hero->get_name(false, -1));
+						replacer.add_keyword("%other_hero", best_hero->get_name(false, -1));
 						text = k_text_nobility_overruled;
 					}
 				}
@@ -1706,7 +1706,19 @@ void t_army_dialog_town::get_artifact_pile_position(t_adv_map_point&            
 }
 
 VA(0x005390f0, 0x28)
-void t_army_dialog_base::unknown_c()
+void t_army_dialog_base::on_armies_changed()
+{
+	if (is_open())
+	{
+		if (m_army_window != 0)
+			m_army_window->update(false);
+		if (m_creature_window != 0)
+			m_creature_window->update(false);
+	}
+}
+
+// Folded with t_army_dialog_base::on_armies_changed.
+void t_army_dialog_town::on_towns_changed()
 {
 	if (is_open())
 	{

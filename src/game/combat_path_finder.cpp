@@ -359,9 +359,9 @@ void t_combat_path_finder::generate_paths()
 					continue;
 				data.cost = old_data.cost + k_attack_only_cost;
 				data.last_point = point;
+				data.is_attack_only = true;
 				data.direction = direction;
 				data.attack_distance = distance;
-				data.is_attack_only = true;
 				m_queue.push(t_combat_path_point(position, data));
 				continue;
 			}
@@ -418,9 +418,9 @@ void t_combat_path_finder::generate_paths()
 			data.attack_distance = (direction & 1) + 2;
 			data.is_attack_only = old_data.cost <= movement;
 			data.landing_point = position;
+			data.cost = cost;
 			data.blocked_cost = blocked_cost;
 			data.is_reached = true;
-			data.cost = cost;
 			data.can_land = !data.is_obstacle;
 			data.last_point = point;
 			data.direction = direction;

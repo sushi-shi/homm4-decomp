@@ -59,7 +59,7 @@ VA(0x008cbd10, 0x1c9)
 t_weekly_generator::t_weekly_generator(t_material material, t_player_color color)
 	: t_owned_scriptable_adv_object(k_model_names[material])
 {
-	set_initial_color(color);
+	set_player_color(color);
 	m_days_left = 0;
 	reset(material);
 }
@@ -130,6 +130,8 @@ void t_weekly_generator::activate_trigger(t_army* army, t_adv_map_point const& p
 		m_days_left = k_days_in_week;
 }
 
+// Retail bug: in a week that brings gold instead, the text has the amount of gold with the name of the usual material,
+// such as 1000 wood.
 VA(0x008cc940, 0x236)
 void t_weekly_generator::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {

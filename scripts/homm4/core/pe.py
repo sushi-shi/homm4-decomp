@@ -29,7 +29,7 @@ class Pe:
         self.path = Path(path)
         self.data = data = self.path.read_bytes()
         header = struct.unpack_from("<I", data, 0x3C)[0]
-        count, optional = struct.unpack_from("<H12xH", data, header + 6)
+        count, self.stamp, optional = struct.unpack_from("<HI8xH", data, header + 6)
         magic = struct.unpack_from("<H", data, header + 24)[0]
         if magic != 0x10B:
             raise ValueError(f"{path}: not a PE32 image (magic {magic:#x})")
@@ -82,6 +82,14 @@ class Pe:
                     found.append(page + (entry & 0xFFF))
             at += length
         return found
+
+    def rich(self) -> list[tuple[int, int, int]]:
+        """(product, build, objects) of the Rich header: LINK counts its objects by compiler. What it met first comes last."""
+        end = self.data.index(b"Rich")
+        key = struct.unpack_from("<I", self.data, end + 4)[0]
+        words = [word ^ key for word in struct.unpack_from(f"<{end // 4}I", self.data)]
+        rows = words[words.index(int.from_bytes(b"DanS", "little")) + 4:]
+        return [(kind >> 16, kind & 0xFFFF, count) for kind, count in zip(rows[::2], rows[1::2])]
 
     def imports(self) -> dict[int, tuple[str, str]]:
         """IAT slot -> (DLL, name or `#ordinal`)."""

@@ -1,0 +1,37 @@
+# Macros and inline functions of ddraw.h, dsound.h and d3dtypes.h of DirectX 7, and the samples of the SDK. Collected from the headers.
+# Left out: the 442 macros that name a method of an interface (IDirectDraw_Release).
+name	kind	origin	home	evidence	signature	body	cost	first	uses	note
+CI_GETALPHA	macro	directx	d3dtypes.h	vendor	unsigned long CI_GETALPHA(unsigned long ci)	return ((ci) >> 24);	-	-	-	-
+CI_GETFRACTION	macro	directx	d3dtypes.h	vendor	unsigned long CI_GETFRACTION(unsigned long ci)	return ((ci) & 0xff);	-	-	-	-
+CI_GETINDEX	macro	directx	d3dtypes.h	vendor	unsigned long CI_GETINDEX(unsigned long ci)	return (((ci) >> 8) & 0xffff);	-	-	-	-
+CI_MAKE	macro	directx	d3dtypes.h	vendor	unsigned long CI_MAKE(unsigned long a, unsigned long i, unsigned long f)	return (((a) << 24) | ((i) << 8) | (f));	-	-	-	-
+CI_MASKALPHA	macro	directx	d3dtypes.h	vendor	unsigned long CI_MASKALPHA(unsigned long ci)	return ((ci) & 0xffffff);	-	-	-	-
+CI_ROUNDINDEX	macro	directx	d3dtypes.h	vendor	unsigned long CI_ROUNDINDEX(unsigned long ci)	return ((((ci) + 0x80) >> 8) & 0xffff);	-	-	-	-
+D3DDivide	macro	directx	d3dtypes.h	vendor	float D3DDivide(float a, float b)	return (float)((double) (a) / (double) (b));	-	-	-	-
+D3DMultiply	macro	directx	d3dtypes.h	vendor	T D3DMultiply(T a, T b)	return ((a) * (b));	-	-	-	-
+D3DRGB	macro	directx	d3dtypes.h	vendor	unsigned long D3DRGB(float r, float g, float b)	return (0xff000000L | ( ((long)((r) * 255)) << 16) | (((long)((g) * 255)) << 8) | (long)((b) * 255));	-	-	-	-
+D3DRGBA	macro	directx	d3dtypes.h	vendor	unsigned long D3DRGBA(float r, float g, float b, float a)	return ( (((long)((a) * 255)) << 24) | (((long)((r) * 255)) << 16) | (((long)((g) * 255)) << 8) | (long)((b) * 255) );	-	-	-	-
+D3DVAL	macro	directx	d3dtypes.h	vendor	float D3DVAL(double val)	return ((float)(val));	-	-	-	-
+DSSPEAKER_COMBINED	macro	directx	dsound.h	vendor	DWORD DSSPEAKER_COMBINED(BYTE c, BYTE g)	return ((DWORD)(((BYTE)(c)) | ((DWORD)((BYTE)(g))) << 16));	-	-	-	-
+DSSPEAKER_CONFIG	macro	directx	dsound.h	vendor	BYTE DSSPEAKER_CONFIG(DWORD a)	return ((BYTE)(a));	-	-	-	-
+DSSPEAKER_GEOMETRY	macro	directx	dsound.h	vendor	BYTE DSSPEAKER_GEOMETRY(DWORD a)	return ((BYTE)(((DWORD)(a) >> 16) & 0x00FF));	-	-	-	-
+GET_WHQL_DAY	macro	directx	ddraw.h	vendor	DWORD GET_WHQL_DAY(DWORD dwWHQLLevel)	return ( (dwWHQLLevel) & 0xff );	-	-	-	-
+GET_WHQL_MONTH	macro	directx	ddraw.h	vendor	DWORD GET_WHQL_MONTH(DWORD dwWHQLLevel)	return ( ( (dwWHQLLevel) / 0x100 ) & 0x00ff );	-	-	-	-
+GET_WHQL_YEAR	macro	directx	ddraw.h	vendor	DWORD GET_WHQL_YEAR(DWORD dwWHQLLevel)	return ( (dwWHQLLevel) / 0x10000 );	-	-	-	-
+MAKE_DDHRESULT	macro	directx	ddraw.h	vendor	HRESULT MAKE_DDHRESULT(unsigned long code)	return ((HRESULT) (((unsigned long)(1)<<31) | ((unsigned long)(_FACDD)<<16) | ((unsigned long)(code))) );	-	-	-	-
+MAKE_DSHRESULT	macro	directx	dsound.h	vendor	HRESULT MAKE_DSHRESULT(unsigned long code)	return ((HRESULT) (((unsigned long)(1)<<31) | ((unsigned long)(_FACDS)<<16) | ((unsigned long)(code))) );	-	-	-	-
+RGBA_GETALPHA	macro	directx	d3dtypes.h	vendor	unsigned long RGBA_GETALPHA(unsigned long rgb)	return ((rgb) >> 24);	-	-	-	-
+RGBA_GETBLUE	macro	directx	d3dtypes.h	vendor	unsigned long RGBA_GETBLUE(unsigned long rgb)	return ((rgb) & 0xff);	-	-	-	-
+RGBA_GETGREEN	macro	directx	d3dtypes.h	vendor	unsigned long RGBA_GETGREEN(unsigned long rgb)	return (((rgb) >> 8) & 0xff);	-	-	-	-
+RGBA_GETRED	macro	directx	d3dtypes.h	vendor	unsigned long RGBA_GETRED(unsigned long rgb)	return (((rgb) >> 16) & 0xff);	-	-	-	-
+RGBA_MAKE	macro	directx	d3dtypes.h	vendor	D3DCOLOR RGBA_MAKE(unsigned long r, unsigned long g, unsigned long b, unsigned long a)	return ((D3DCOLOR) (((a) << 24) | ((r) << 16) | ((g) << 8) | (b)));	-	-	-	-
+RGBA_SETALPHA	macro	directx	d3dtypes.h	vendor	unsigned long RGBA_SETALPHA(unsigned long rgba, unsigned long x)	return (((x) << 24) | ((rgba) & 0x00ffffff));	-	-	-	-
+RGBA_TORGB	macro	directx	d3dtypes.h	vendor	D3DCOLOR RGBA_TORGB(unsigned long rgba)	return ((D3DCOLOR) ((rgba) & 0xffffff));	-	-	-	-
+RGB_GETBLUE	macro	directx	d3dtypes.h	vendor	unsigned long RGB_GETBLUE(unsigned long rgb)	return ((rgb) & 0xff);	-	-	-	-
+RGB_GETGREEN	macro	directx	d3dtypes.h	vendor	unsigned long RGB_GETGREEN(unsigned long rgb)	return (((rgb) >> 8) & 0xff);	-	-	-	-
+RGB_GETRED	macro	directx	d3dtypes.h	vendor	unsigned long RGB_GETRED(unsigned long rgb)	return (((rgb) >> 16) & 0xff);	-	-	-	-
+RGB_MAKE	macro	directx	d3dtypes.h	vendor	D3DCOLOR RGB_MAKE(unsigned long r, unsigned long g, unsigned long b)	return ((D3DCOLOR) (((r) << 16) | ((g) << 8) | (b)));	-	-	-	-
+RGB_TORGBA	macro	directx	d3dtypes.h	vendor	D3DCOLOR RGB_TORGBA(unsigned long rgb)	return ((D3DCOLOR) ((rgb) | 0xff000000));	-	-	-	-
+SAFE_DELETE	macro	directx	dxutil.h	ours	void SAFE_DELETE(T*& p)	{ if (p) { delete (p); (p) = NULL; } }	-	-	-	of the samples of the DirectX SDK, written from memory: the header is not at hand
+SAFE_DELETE_ARRAY	macro	directx	dxutil.h	ours	void SAFE_DELETE_ARRAY(T*& p)	{ if (p) { delete[] (p); (p) = NULL; } }	-	-	-	of the samples of the DirectX SDK, written from memory: the header is not at hand
+SAFE_RELEASE	macro	directx	dxutil.h	ours	void SAFE_RELEASE(T*& p)	{ if (p) { (p)->Release(); (p) = NULL; } }	-	-	-	of the samples of the DirectX SDK, written from memory: the header is not at hand

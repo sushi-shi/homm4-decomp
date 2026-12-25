@@ -50,7 +50,7 @@ t_char_ptr_pair const k_frequency_keywords[] = {
 };
 
 DATA(0x00aaa3c8)
-t_enum_map<t_frequency_type> const k_frequency_keyword_map(
+t_enum_map<t_frequency_type> k_frequency_keyword_map(
 	k_frequency_keywords, k_frequency_keywords + sizeof(k_frequency_keywords) / sizeof(k_frequency_keywords[0]), k_frequency_count,
 	t_frequency_type(-1));
 
@@ -377,7 +377,7 @@ void t_combat_obstacle_placer::cut_path(t_map_point_2d const& start, t_map_point
 		int bend = length / 2;
 
 		if (bend > 0)
-			bend = m_battlefield.get_random(-bend, bend, 0, 0, 30);
+			bend = m_battlefield.get_random()(-bend, bend, 0, 0, 30);
 		if (bend != 0)
 		{
 			middle.row = -(offset.column * bend / length);
@@ -397,11 +397,13 @@ void t_combat_obstacle_placer::cut_path(int width)
 	t_map_point_2d end;
 
 	start.row = k_combat_start_position[0][0][0].row;
-	start.column = m_battlefield.get_random(k_combat_start_position[0][0][0].column, k_combat_start_position[0][0][6].column, 0, 0, 31);
+	start.column = m_battlefield.get_random()(k_combat_start_position[0][0][0].column,
+	                                            k_combat_start_position[0][0][6].column, 0, 0, 31);
 	end.row = k_combat_start_position[0][1][0].row;
 	if (m_is_siege)
 		end.row = m_castle_row + 4;
-	end.column = m_battlefield.get_random(k_combat_start_position[0][1][0].column, k_combat_start_position[0][1][6].column, 0, 0, 32);
+	end.column = m_battlefield.get_random()(k_combat_start_position[0][1][0].column,
+	                                            k_combat_start_position[0][1][6].column, 0, 0, 32);
 	cut_path(start, end, width);
 }
 
@@ -416,7 +418,8 @@ void t_combat_obstacle_placer::cut_paths()
 		t_map_point_2d end;
 
 		start.row = k_combat_start_position[0][0][0].row;
-		start.column = m_battlefield.get_random(k_combat_start_position[0][0][0].column, k_combat_start_position[0][0][6].column, 0, 0, 33);
+		start.column = m_battlefield.get_random()(k_combat_start_position[0][0][0].column,
+	                                            k_combat_start_position[0][0][6].column, 0, 0, 33);
 		end.row = m_castle_row + 3;
 		end.column = m_battlefield.get_gate_position().column + 3;
 		cut_path(start, end, 7);
@@ -579,8 +582,9 @@ VA(0x0060A3B0, 0x2C8)
 void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 {
 	t_obstacle_placer_data& data = m_map.get(point);
+	int                     roll = m_battlefield.get_random()(1000, point.row, point.column, 35);
 
-	if (m_battlefield.get_random(point.row, point.column, 35) % 1000 >= data.chance || !data.is_free)
+	if (roll >= data.chance || !data.is_free)
 	{
 		push_points(point, 1);
 		return;
@@ -629,9 +633,9 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 		return;
 	}
 
-	int number = m_battlefield.get_random(point.row, point.column, 34) % total;
+	int number = m_battlefield.get_random()(total, point.row, point.column, 34);
 
-	for (place = weights.begin(); place != stop; ++place)
+	for (place = weights.begin(); place != stop; place++)
 	{
 		choice = *place;
 		number -= choice.weight;
@@ -641,6 +645,8 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	place_obstacle(choice.data->name, point);
 }
 
+// Not exact: VC6 copies more functions into the last part than in the original. The 2002 build has four more calls here,
+// from the finder on; Complete's code shows nothing of them, not even the zeros that another point would store.
 VA(0x0060A680, 0x469)
 void t_combat_obstacle_placer::execute()
 {
@@ -651,7 +657,8 @@ void t_combat_obstacle_placer::execute()
 
 	clear_start_positions();
 
-	t_combat_context* context = m_battlefield.get_combat_window()->get_context();
+	t_combat_window*  window = m_battlefield.get_combat_window();
+	t_combat_context* context = window->get_context();
 	t_adv_map_point   location = context->get_location();
 
 	if (!location.on_bridge)
@@ -687,8 +694,7 @@ void t_combat_obstacle_placer::execute()
 			t_map_rect_2d rect;
 
 			rect.top_left = path[i];
-			rect.bottom_right.row = rect.top_left.row + 7;
-			rect.bottom_right.column = rect.top_left.column + 7;
+			rect.bottom_right = rect.top_left + t_map_point_2d(7, 7);
 			clear_rect(rect);
 		}
 		finder.seed(path.back());

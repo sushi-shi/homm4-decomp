@@ -15,9 +15,9 @@ public:
 	virtual void        adventure_event_finished(t_adventure_event_base* event);
 	virtual std::string get_cannot_act_text() const;
 	virtual int         get_player_number() const;
-	virtual bool        unknown_10() const;
+	virtual bool        can_be_stopped() const;
 	virtual bool        is_playing() const;
-	virtual bool        unknown_18() const;
+	virtual bool        can_be_paused() const;
 	virtual void        start();
 	virtual void        stop();
 	virtual void        pause();

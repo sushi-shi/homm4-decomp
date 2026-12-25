@@ -133,10 +133,8 @@ private:
 };
 
 t_exit_scanner::t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_base const& exit, bool attack_own_army)
-	: m_map(map), m_army(army), m_exit(exit), m_attack_own_army(attack_own_army)
+	: m_blocking_army(0), m_is_poor_choice(false), m_exit(exit), m_map(map), m_army(army), m_attack_own_army(attack_own_army)
 {
-	m_blocking_army = 0;
-	m_is_poor_choice = false;
 }
 
 t_army* t_exit_scanner::get_blocking_army(t_adv_map_point& point)
@@ -254,7 +252,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 
 					std::string denied;
 
-					if (army->get_owner_number() == blocking_army->get_owner_number())
+					if (blocking_army->get_owner_number() == army->get_owner_number())
 						denied = get_text("denied_own_army");
 					else
 						denied = get_text("denied_allied_army");
@@ -318,7 +316,5 @@ bool t_gateway_base::read_from_map(std::streambuf& stream, t_progress_handler* h
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 1)
-		return read_string16(stream, m_name);
-	return true;
+	return version < 1 || read_string16(stream, m_name);
 }

@@ -2,6 +2,7 @@
 
 #include "artifact_keyword.h"
 
+#include "elements_of.h"
 #include "enum_map.h"
 #include "va.h"
 
@@ -258,7 +259,7 @@ namespace
 		{ k_artifact_ring_of_flares, "ring_of_flares" },
 		{ k_artifact_angelfeather_cloak, "angelfeather_cloak" },
 	};
-	int const k_type_keyword_count = sizeof(k_type_keywords) / sizeof(k_type_keywords[0]);
+	int const k_type_keyword_count = ELEMENTS_OF(k_type_keywords);
 
 	DATA(0x0097c4f0)
 	t_char_ptr_pair const k_level_keywords[] = {
@@ -270,7 +271,7 @@ namespace
 		{ k_artifact_relic, "relic" },
 		{ k_artifact_divine, "divine" },
 	};
-	int const k_level_keyword_count = sizeof(k_level_keywords) / sizeof(k_level_keywords[0]);
+	int const k_level_keyword_count = ELEMENTS_OF(k_level_keywords);
 
 	DATA(0x0097c528)
 	t_char_ptr_pair const k_slot_keywords[] = {
@@ -295,7 +296,7 @@ namespace
 		{ k_artifact_slot_miscellaneous, "miscellaneous" },
 		{ k_artifact_slot_ring, "ring" },
 	};
-	int const k_slot_keyword_count = sizeof(k_slot_keywords) / sizeof(k_slot_keywords[0]);
+	int const k_slot_keyword_count = ELEMENTS_OF(k_slot_keywords);
 }
 
 VA(0x0054efc0, 0x3f)
@@ -303,7 +304,7 @@ t_enum_map<t_artifact_slot> const& get_slot_map()
 {
 	DATA(0x00a9a1c8)
 	static t_enum_map<t_artifact_slot> const slot_map(
-		k_slot_keywords, k_slot_keywords + k_slot_keyword_count, k_artifact_slot_keyword_count, t_artifact_slot(-1));
+		k_slot_keywords, k_slot_keywords + k_slot_keyword_count, k_artifact_slot_keyword_count, k_artifact_slot_none);
 
 	return slot_map;
 }

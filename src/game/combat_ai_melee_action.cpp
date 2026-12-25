@@ -664,10 +664,11 @@ static void mark_path_area(t_isometric_map<bool>& map, t_combat_creature const& 
 {
 	t_combat_path_finder& path_finder = creature.get_path_finder(true);
 	t_combat_path         path;
+	int                   i;
 
 	if (!path_finder.get_path(position, path))
 		return;
-	for (int i = 0; i < path.size(); i++)
+	for (i = 0; i < path.size(); i++)
 		mark_path_cell(map, creature, path[i]);
 }
 
@@ -771,11 +772,35 @@ static void nudge_creatures(t_combat_creature const& creature, t_map_point_2d co
 	}
 }
 
+bool less_than(t_combat_ai_melee_action& left, t_combat_ai_melee_action& right, t_combat_ai const& ai)
+{
+	if (left.get_unreachable())
+	{
+		if (!right.get_unreachable())
+			return true;
+	}
+	else
+	{
+		if (right.get_unreachable())
+			return false;
+
+		int left_turns = left.get_turns();
+		int right_turns = right.get_turns();
+
+		if (left_turns > 1)
+		{
+			if (right_turns <= 1)
+				return true;
+		}
+		else if (right_turns > 1)
+			return false;
+	}
+	return left.get_weight(ai) < right.get_weight(ai);
+}
+
 static t_counted_ptr<t_combat_ai_melee_action> generate_melee_action(t_combat_creature* target, t_combat_ai const& ai,
                                                                      bool stay_in_castle);
 static bool                                    has_creatures_outside_castle(t_battlefield& battlefield, bool defender);
-static bool                                    less_than(t_combat_ai_melee_action& left, t_combat_ai_melee_action& right,
-                                                         t_combat_ai const& ai);
 
 VA(0x005e55f0, 0x46b)
 t_counted_ptr<t_abstract_combat_ai_action> generate_best_melee_action(t_combat_ai& ai)
@@ -813,32 +838,6 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_best_melee_action(t_combat_a
 			best = action;
 	}
 	return best;
-}
-
-static bool less_than(t_combat_ai_melee_action& left, t_combat_ai_melee_action& right, t_combat_ai const& ai)
-{
-	if (left.get_unreachable())
-	{
-		if (!right.get_unreachable())
-			return true;
-	}
-	else
-	{
-		if (right.get_unreachable())
-			return false;
-
-		int left_turns = left.get_turns();
-		int right_turns = right.get_turns();
-
-		if (left_turns > 1)
-		{
-			if (right_turns <= 1)
-				return true;
-		}
-		else if (right_turns > 1)
-			return false;
-	}
-	return left.get_weight(ai) < right.get_weight(ai);
 }
 
 static int get_move_time(int distance, t_combat_creature const& creature);

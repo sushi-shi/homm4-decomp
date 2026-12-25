@@ -35,17 +35,16 @@ void t_adventure_event_visiblity::execute_event(t_adventure_map* map, t_saved_ga
 	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 	t_adventure_object* remover_object = map->get_adventure_object_with_gid(m_remover_id);
 
-	if (object != 0 && remover_object != 0)
-	{
-		t_army*           army = dynamic_cast<t_army*>(object);
-		t_shroud_remover* remover = dynamic_cast<t_shroud_remover*>(remover_object);
+	if (object == 0 || remover_object == 0)
+		return;
 
-		if (army != 0 && remover != 0)
-		{
-			remover->do_logic(army, m_point, m_direction, army->get_map()->get_map_window()->get_frame());
-			m_end_time = get_time();
-		}
-	}
+	t_army*           army = dynamic_cast<t_army*>(object);
+	t_shroud_remover* remover = dynamic_cast<t_shroud_remover*>(remover_object);
+
+	if (army == 0 || remover == 0)
+		return;
+	remover->do_logic(army, m_point, m_direction, army->get_map()->get_map_window()->get_frame());
+	m_end_time = get_time();
 }
 
 void t_adventure_event_visiblity::undo_event(t_adventure_map* map, t_saved_game_header const& header)

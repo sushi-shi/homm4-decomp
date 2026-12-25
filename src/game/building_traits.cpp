@@ -6,6 +6,7 @@
 #include <string.h>
 
 #include "creature_traits.h"
+#include "elements_of.h"
 #include "pointer_cache.h"
 #include "table.h"
 #include "va.h"
@@ -91,7 +92,7 @@ namespace
 		{ k_building_blacksmith, "blacksmith" },
 		{ k_building_grail, "grail" },
 	};
-	int const k_common_layer_count = sizeof(k_common_layer_names) / sizeof(k_common_layer_names[0]);
+	int const k_common_layer_count = ELEMENTS_OF(k_common_layer_names);
 
 	DATA(0x0097dd58)
 	t_layout_layer_name const k_life_layer_names[] = {
@@ -114,7 +115,7 @@ namespace
 		{ k_building_dwelling_7, "knight chapter" },
 		{ k_building_dwelling_8, "altar of light" },
 	};
-	int const k_life_layer_count = sizeof(k_life_layer_names) / sizeof(k_life_layer_names[0]);
+	int const k_life_layer_count = ELEMENTS_OF(k_life_layer_names);
 
 	DATA(0x0097dde8)
 	t_layout_layer_name const k_order_layer_names[] = {
@@ -136,7 +137,7 @@ namespace
 		{ k_building_dwelling_7, "dragon factory" },
 		{ k_building_dwelling_8, "cloud castle" },
 	};
-	int const k_order_layer_count = sizeof(k_order_layer_names) / sizeof(k_order_layer_names[0]);
+	int const k_order_layer_count = ELEMENTS_OF(k_order_layer_names);
 
 	DATA(0x0097de70)
 	t_layout_layer_name const k_death_layer_names[] = {
@@ -158,7 +159,7 @@ namespace
 		{ k_building_dwelling_7, "dragon graveyard" },
 		{ k_building_dwelling_8, "temple of the damned" },
 	};
-	int const k_death_layer_count = sizeof(k_death_layer_names) / sizeof(k_death_layer_names[0]);
+	int const k_death_layer_count = ELEMENTS_OF(k_death_layer_names);
 
 	DATA(0x0097def8)
 	t_layout_layer_name const k_chaos_layer_names[] = {
@@ -181,7 +182,7 @@ namespace
 		{ k_building_dwelling_7, "hydra pond" },
 		{ k_building_dwelling_8, "dragon cave" },
 	};
-	int const k_chaos_layer_count = sizeof(k_chaos_layer_names) / sizeof(k_chaos_layer_names[0]);
+	int const k_chaos_layer_count = ELEMENTS_OF(k_chaos_layer_names);
 
 	DATA(0x0097df88)
 	t_layout_layer_name const k_nature_layer_names[] = {
@@ -204,7 +205,7 @@ namespace
 		{ k_building_dwelling_7, "funeral pyre" },
 		{ k_building_dwelling_8, "magic forest" },
 	};
-	int const k_nature_layer_count = sizeof(k_nature_layer_names) / sizeof(k_nature_layer_names[0]);
+	int const k_nature_layer_count = ELEMENTS_OF(k_nature_layer_names);
 
 	DATA(0x0097e018)
 	t_layout_layer_name const k_might_layer_names[] = {
@@ -221,7 +222,7 @@ namespace
 		{ k_building_dwelling_7, "cliff nest" },
 		{ k_building_dwelling_8, "behemoth crag" },
 	};
-	int const k_might_layer_count = sizeof(k_might_layer_names) / sizeof(k_might_layer_names[0]);
+	int const k_might_layer_count = ELEMENTS_OF(k_might_layer_names);
 
 	// Those that a creature portal can bring.
 	DATA(0x0097e078)
@@ -235,7 +236,7 @@ namespace
 		k_creature_waspwort,
 		k_creature_mantis,
 	};
-	int const k_portal_creature_count = sizeof(k_portal_creatures) / sizeof(k_portal_creatures[0]);
+	int const k_portal_creature_count = ELEMENTS_OF(k_portal_creatures);
 
 	int const k_name_column = 1;
 	int const k_cost_column = 2;
@@ -336,7 +337,7 @@ static void init_layer_names()
 	int town;
 	int building;
 
-	// Retail bug: the second loop counts towns instead of buildings. Nothing has a name yet, so it does no harm.
+	// The second loop counts towns instead of buildings. Nothing has a name yet, so it does no harm.
 	for (town = 0; town < k_town_type_count; town++)
 	{
 		for (building = 0; building < k_town_type_count; building++)

@@ -53,6 +53,36 @@ The order of the functions is compared without a link, by `homm4 order`:
  objdiff/raw/  link-order.tsv -------------------> order ----> text
 ```
 
+The data, by `homm4 data`: contents and order of .rdata, .data and .bss. The addresses come from the pairs of exact functions
+and from the pointers in the data itself:
+
+```
+ objdiff/base/  gen/symbol_names.tsv ------------+
+ objdiff/raw/  link-order.tsv  link_view.exe ----+--> data ----> text
+```
+
+The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
+LINK runs on Microsoft's MSVCRT.DLL, because its qsort decides the order of the imports and which of several equal functions stays.
+SmartHeap, one object of Miles and the DirectX 8 GUIDs are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
+
+```
+ objdiff/base/  link-order.tsv --------------------------+
+ gen/link_view.exe  relocs.tsv  stand-ins.tsv            |
+ vendor-imports.tsv ------------------------> link/*.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
+                                                         |                  |
+ src/game/heroes4.rc ----------> link/heroes4.res -------+                  +--> link/unresolved.tsv
+ the libraries of Visual C++ ----------------------------+
+```
+
+`homm4 link-diff` compares the two images: the sections, the imports, the objects by compiler, and one line for each unit whose
+length is another one, with the cause:
+
+```
+ link/heroes4.exe  link/heroes4.map -------------+
+ gen/link_view.exe  link-order.tsv --------------+
+ gen/symbol_names.tsv  functions.tsv ------------+--> link-diff ----> text
+```
+
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
 place without a review.
@@ -62,6 +92,17 @@ place without a review.
                                                       |
  symbols/variables.tsv  symbols/shapes.tsv            |
  reviews/debt.tsv -------------------------------> debt ----> text
+```
+
+The inline functions and macros, and where one of them is written out by hand, `homm4 sema inlines` (its `--help` says how to read a
+line). `inlines/game.tsv` is written by `homm4 inlines --write` from our source and the map of 2002; the other tables hold what the libraries give
+and were collected, in the same columns. `inlines/read/FILE.tsv` is the ledger of the functions that somebody has read beside them.
+
+```
+ src/  include/ ---------- trees, with libclang --> trees/UNIT.json --\
+ inlines/*.tsv ---------------------------------------------------------+--> inlines.bin (rows, their users)
+                                                                            |
+ debug/UNIT.obj  symbols/shapes.tsv --> sema shape ---------> sema inlines ----> text, inlines/read/FILE.tsv
 ```
 
 And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/README.md)):

@@ -13,6 +13,7 @@
 #include "creature_ability.h"
 #include "creature_array.h"
 #include "default_artifacts.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
@@ -44,7 +45,7 @@ static t_terrain_mastery k_terrain_masteries[] = {
 	{ k_terrain_dirt, k_stat_dirt_mastery }
 };
 
-size_t const k_terrain_mastery_count = sizeof(k_terrain_masteries) / sizeof(k_terrain_masteries[0]);
+size_t const k_terrain_mastery_count = ELEMENTS_OF(k_terrain_masteries);
 
 // Dead in retail (never called):
 // Retail bug: the table has a place for each terrain, not for each statistic.
@@ -138,12 +139,14 @@ float t_abstract_creature::get_damage_modifier(t_has_defense const& defender, bo
 	else
 		attack_factor *= reduction;
 
-	float result = attack_factor / (defense * defender.get_defense_bonus(ranged));
+	defense *= defender.get_defense_bonus(ranged);
+
+	float result = attack_factor / defense;
 
 	if (result < 0.05f)
-		return 0.05f;
+		result = 0.05f;
 	if (result > 20.0f)
-		return 20.0f;
+		result = 20.0f;
 	return result;
 }
 
@@ -272,7 +275,7 @@ static t_terrain_cost const k_terrain_costs[] = {
 	{ k_terrain_special_combat, 125 }
 };
 
-size_t const k_terrain_cost_count = sizeof(k_terrain_costs) / sizeof(k_terrain_costs[0]);
+size_t const k_terrain_cost_count = ELEMENTS_OF(k_terrain_costs);
 
 VA(0x00651260, 0x56)
 int get_terrain_cost(t_terrain_type terrain)
@@ -307,7 +310,7 @@ int t_creature_stack::get_move_cost(t_terrain_type terrain) const
 	return get_terrain_cost(terrain);
 }
 
-bool t_creature_stack::add(t_artifact const& artifact, bool unknown)
+bool t_creature_stack::add(t_artifact const& artifact, bool equip_it)
 {
 	return false;
 }
@@ -350,12 +353,12 @@ bool t_creature_stack::has_ability(t_creature_ability ability) const
 
 bool t_creature_stack::can_add(t_creature_type type) const
 {
-	return false;
+	return true;
 }
 
 bool t_creature_stack::can_add(t_creature_stack const& stack) const
 {
-	return false;
+	return true;
 }
 
 t_creature const* t_creature_stack::get_const_creature() const
@@ -511,17 +514,17 @@ t_skill_mastery t_creature_stack::get_skill(t_skill_type skill) const
 	return k_mastery_none;
 }
 
-int t_creature_stack::get_tactics_defense_bonus(bool ranged) const
+int t_creature_stack::get_tactics_defense_bonus(bool at_sea) const
 {
 	return 0;
 }
 
-int t_creature_stack::get_tactics_offense_bonus(bool ranged) const
+int t_creature_stack::get_tactics_offense_bonus(bool at_sea) const
 {
 	return 0;
 }
 
-int t_creature_stack::get_tactics_speed_bonus(bool ranged) const
+int t_creature_stack::get_tactics_speed_bonus(bool at_sea) const
 {
 	return 0;
 }
@@ -536,7 +539,7 @@ int t_creature_stack::get_leadership_morale_bonus() const
 	return 0;
 }
 
-int t_creature_stack::get_tactics_move_bonus(bool ranged) const
+int t_creature_stack::get_tactics_move_bonus(bool at_sea) const
 {
 	return 0;
 }
@@ -780,7 +783,7 @@ int t_creature_stack::get_wounds() const
 
 bool t_creature_stack::is_active() const
 {
-	return true;
+	return false;
 }
 
 bool t_creature_stack::is_spell_active(t_spell spell) const
@@ -823,7 +826,7 @@ t_cached_ptr<t_sound> t_creature_stack::get_sound(t_adv_actor_action_id action)
 }
 
 VA(0x00652390, 0x4c)
-bool t_creature_stack::preplacement(t_adventure_map& map, int player_number, t_player* player)
+bool t_creature_stack::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
 	m_raw_adventure_movement_left = get_raw_adventure_movement();
 	return false;
@@ -910,7 +913,7 @@ t_skill_mastery t_creature_stack::get_stealth_level() const
 }
 
 VA(0x00652850, 0x1fa)
-bool t_stack_with_backpack::add(t_artifact const& artifact, bool unknown)
+bool t_stack_with_backpack::add(t_artifact const& artifact, bool equip_it)
 {
 	m_backpack.insert(m_backpack.begin(), artifact);
 	return true;
@@ -1097,6 +1100,7 @@ void t_stack_with_backpack::on_end_turn(t_player* player, t_creature_array* army
 VA(0x00653ac0, 0x62)
 int t_stack_with_backpack::get_army_move_cost(t_terrain_type terrain) const
 {
+	assert(terrain >= 0 && terrain < k_terrain_count);
 	if (is_spell_active(k_spell_pathfinding))
 		return 100;
 	return t_creature_stack::get_army_move_cost(terrain);

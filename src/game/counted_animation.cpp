@@ -23,9 +23,8 @@ VA(0x0063C5E0, 0x1E)
 void t_counted_animation::animation_ended()
 {
 	erase_action_message();
-	if (!m_has_ended)
-	{
-		m_has_ended = true;
-		m_battlefield.animation_ended(this);
-	}
+	if (m_has_ended)
+		return;
+	m_has_ended = true;
+	m_battlefield.animation_ended(this);
 }

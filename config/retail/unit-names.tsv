@@ -1,5 +1,5 @@
-# Names of objects that no symbol gives: 45 objects only Complete has, and five that `homm4 link-order` would
-# give their neighbour's name, because the initializer in them was named by its place in the debug map.
+# Names of objects that no symbol gives: 45 objects only Complete has, one with nothing but tables, and five that
+# `homm4 link-order` would give their neighbour's name, because the initializer in them was named by its place in the debug map.
 # The objects were linked in the order of their names, so a name is wrong when the alphabet does not allow it.
 start	unit	why
 0x3a510	adv_coliseum	what it defines; the alphabet allows it
@@ -11,6 +11,7 @@ start	unit	why
 0xca8f0	adventure_frame_listener	what it defines; the alphabet allows it
 0x1ad520	campaign_position_choice	what it defines; the alphabet allows it
 0x1b8610	caravan_memory_cache	what it defines; the alphabet allows it
+0x1d1190	circle_calculator	its tables, which the map of 2002 gives circle_calculator, stand in .rdata in front of those of clip_list; it has no code
 0x1e78f0	combat_area_shader	what it defines; the alphabet allows it
 0x1e8870	combat_area_shader_map	what it defines; the alphabet allows it
 0x1e9a10	combat_context_coliseum	what it defines; the alphabet allows it

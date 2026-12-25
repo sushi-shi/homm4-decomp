@@ -94,14 +94,14 @@ void t_quest_log_window::gather_data()
 	{
 		t_adv_keymaster_tent* tent = dynamic_cast<t_adv_keymaster_tent*>(&m_map->get_adv_object(i));
 
-		if (tent == 0 || !player.has_key(tent->get_guard_color()))
-			continue;
+		if (tent != 0 && player.has_key(tent->get_guard_color()))
+		{
+			t_quest_entry entry;
 
-		t_quest_entry entry;
-
-		entry.text = tent->get_name().c_str();
-		entry.position = tent->get_position();
-		m_quests.push_back(entry);
+			entry.text = tent->get_name().c_str();
+			entry.position = tent->get_position();
+			m_quests.push_back(entry);
+		}
 	}
 }
 
@@ -228,4 +228,9 @@ void t_quest_log_window::mini_map_clicked(t_button* button, int index)
 	t_adventure_map_window* map_window = m_map->get_map_window();
 
 	map_window->center_view(point);
+}
+
+void t_quest_log_window::close_clicked(t_button* button)
+{
+	close(true);
 }

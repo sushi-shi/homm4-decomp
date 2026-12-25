@@ -225,6 +225,13 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 	destroy();
 }
 
+// Folded with t_adv_magic_gem::read.
+bool t_adv_altar::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+{
+	m_skill = static_cast<t_skill_type>(get<int>(stream));
+	return true;
+}
+
 VA(0x0042e120, 0x3f)
 bool t_adv_altar::write(std::streambuf& stream) const
 {

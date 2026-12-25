@@ -97,7 +97,7 @@ void t_adventure_event_playback::play_event(t_adventure_event_base* event)
 	}
 }
 
-bool t_adventure_event_playback::unknown_10() const
+bool t_adventure_event_playback::can_be_stopped() const
 {
 	return true;
 }
@@ -110,7 +110,7 @@ bool t_adventure_event_playback::is_playing() const
 	return m_event != m_map->get_events_list().end();
 }
 
-bool t_adventure_event_playback::unknown_18() const
+bool t_adventure_event_playback::can_be_paused() const
 {
 	return true;
 }

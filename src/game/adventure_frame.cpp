@@ -835,6 +835,7 @@ extern t_external_string const k_text_new_campaigns[k_expansion_version_count] =
 	t_external_string("new_campaign_x2"),
 };
 
+// Not exact: new_expansion_campaign or replay_turn_finish has to cost 8 tuples less.
 VA(0x004a7870, 0x30b)
 void t_adventure_frame::new_campaign()
 {
@@ -1973,7 +1974,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 			for (int i = 0; i < arrived_occupied_towns.size(); i++)
 				replacer.add_to_list("%town_list", i + 1, arrived_occupied_towns[i]->get_name());
-			replacer.add("%count", format_string("%d", arrived_occupied_count));
+			replacer.add_keyword("%count", format_string("%d", arrived_occupied_count));
 			if (arrived_occupied_count == 1)
 				text += replacer(k_text_arrived_occupied_singular);
 			else if (arrived_occupied_towns.size() == 1)
@@ -1990,7 +1991,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 			for (int i = 0; i < failed_occupied_towns.size(); i++)
 				replacer.add_to_list("%town_list", i + 1, failed_occupied_towns[i]->get_name());
-			replacer.add("%count", format_string("%d", failed_occupied_count));
+			replacer.add_keyword("%count", format_string("%d", failed_occupied_count));
 			if (failed_occupied_count == 1)
 				text += replacer(k_text_failed_occupied_singular);
 			else if (failed_occupied_towns.size() == 1)
@@ -2004,7 +2005,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 			for (int i = 0; i < arrived_full_dropped_towns.size(); i++)
 				replacer.add_to_list("%town_list", i + 1, arrived_full_dropped_towns[i]->get_name());
-			replacer.add("%count", format_string("%d", arrived_full_dropped_count));
+			replacer.add_keyword("%count", format_string("%d", arrived_full_dropped_count));
 			if (arrived_full_dropped_count == 1)
 				text += replacer(k_text_arrived_full_dropped_singular);
 			else if (arrived_full_dropped_towns.size() == 1)
@@ -2021,7 +2022,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 			for (int i = 0; i < arrived_full_towns.size(); i++)
 				replacer.add_to_list("%town_list", i + 1, arrived_full_towns[i]->get_name());
-			replacer.add("%count", format_string("%d", arrived_full_count));
+			replacer.add_keyword("%count", format_string("%d", arrived_full_count));
 			if (arrived_full_count == 1)
 				text += replacer(k_text_arrived_full_singular);
 			else if (arrived_full_towns.size() == 1)
@@ -2038,7 +2039,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 			for (int i = 0; i < arrived_ally_towns.size(); i++)
 				replacer.add_to_list("%town_list", i + 1, arrived_ally_towns[i]->get_name());
-			replacer.add("%count", format_string("%d", arrived_ally_count));
+			replacer.add_keyword("%count", format_string("%d", arrived_ally_count));
 			if (arrived_ally_count == 1)
 				text += replacer(k_text_arrived_occupied_by_ally_singular);
 			else if (arrived_ally_towns.size() == 1)
@@ -2074,7 +2075,7 @@ void t_adventure_frame::force_end_turn()
 
 	if (m_playback != 0)
 	{
-		if (m_playback->unknown_10())
+		if (m_playback->can_be_stopped())
 			replay_turn_finish();
 		else
 		{
@@ -2151,6 +2152,7 @@ void t_adventure_frame::set_day(int day)
 	m_day_window->new_day(day);
 }
 
+// Not exact: the original costs 18 to 24 tuples more and has one call more after the second update().
 VA(0x004b2ce0, 0x4cb)
 void t_adventure_frame::do_end_turn(bool is_resumed)
 {
@@ -2235,6 +2237,7 @@ static t_external_string const k_text_defeat_pending_plural("defeat_pending_plur
 DATA(0x00a98878)
 static t_external_string const k_text_defeat_pending_singular("defeat_pending_singular.adventure_map");
 
+// Not exact: the original costs 14 to 38 tuples less and has two calls more at the end.
 VA(0x004b3710, 0xa96)
 void t_adventure_frame::start_human_turn()
 {
@@ -2270,7 +2273,7 @@ void t_adventure_frame::start_human_turn()
 		}
 	}
 
-	int victory_team = m_map->get_victory_team();
+	int victory_team = m_map->get_winning_team();
 
 	if (victory_team == m_map->get_current_player().get_team())
 	{
@@ -2289,7 +2292,7 @@ void t_adventure_frame::start_human_turn()
 		}
 		else
 		{
-			game_over(k_game_over_won, m_map->get_victory_team(), true);
+			game_over(k_game_over_won, m_map->get_winning_team(), true);
 			return;
 		}
 	}
@@ -2494,15 +2497,15 @@ void t_adventure_frame::options()
 	switch (dialog->get_resolution())
 	{
 	case 800:
-		::set_resolution(800, 600, true, dialog->is_full_screen());
+		::set_resolution(800, 600, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 800, 600), true);
 		break;
 	case 1024:
-		::set_resolution(1024, 768, true, dialog->is_full_screen());
+		::set_resolution(1024, 768, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 1024, 768), true);
 		break;
 	case 1280:
-		::set_resolution(1280, 1024, true, dialog->is_full_screen());
+		::set_resolution(1280, 1024, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 1280, 1024), true);
 		break;
 	}
@@ -2842,7 +2845,7 @@ void t_adventure_frame::update_armies()
 {
 	if (m_army_list != 0)
 		m_army_list->update();
-	call_listeners(&t_adventure_frame_listener::unknown_c);
+	call_listeners(&t_adventure_frame_listener::on_armies_changed);
 }
 
 VA(0x004b6a60, 0x38)
@@ -2850,7 +2853,7 @@ void t_adventure_frame::update_towns()
 {
 	if (m_town_list != 0)
 		m_town_list->update();
-	call_listeners(&t_adventure_frame_listener::unknown_14);
+	call_listeners(&t_adventure_frame_listener::on_towns_changed);
 }
 
 VA(0x004b6aa0, 0x3f)
@@ -2858,7 +2861,7 @@ void t_adventure_frame::update_funds()
 {
 	m_materials.update();
 	m_gold.update();
-	call_listeners(&t_adventure_frame_listener::unknown_10);
+	call_listeners(&t_adventure_frame_listener::on_materials_changed);
 }
 
 DATA(0x00a987d0)
@@ -3691,6 +3694,7 @@ bool create_creature_cheat(int command, t_creature_array& army)
 	return false;
 }
 
+// Not exact: the original costs 20 to 22 tuples less.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {
@@ -3804,6 +3808,12 @@ bool t_adventure_frame::menu_click(int item)
 		}
 	}
 	return t_window::menu_click(item);
+}
+
+// Folded with t_network_setup::get_difficulty.
+t_adventure_map_window* t_adventure_frame::get_map_window() const
+{
+	return m_map_window;
 }
 
 VA(0x004bdf30, 0x11e)
@@ -4055,7 +4065,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 		return true;
 	if (m_is_replaying)
 	{
-		if (m_playback->unknown_18() && event.check_key_event(' ', 0))
+		if (m_playback->can_be_paused() && event.check_key_event(' ', 0))
 		{
 			if (m_unknown_2c8)
 				resume_playback();
@@ -4063,7 +4073,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 				pause_playback();
 			return true;
 		}
-		if (m_playback->unknown_10())
+		if (m_playback->can_be_stopped())
 		{
 			replay_turn_finish();
 			return true;
@@ -5364,24 +5374,24 @@ void t_adventure_frame::evaluate_victory_condition()
 
 					if (owner != -1)
 					{
-						if (m_map->get_victory_team() == -1)
+						if (m_map->get_winning_team() == -1)
 						{
 							ok_dialog(k_text_victory_initiated, false);
 							m_map->set_winning_team(owner);
 						}
 					}
-					else if (m_map->get_victory_team() != -1)
+					else if (m_map->get_winning_team() != -1)
 					{
 						ok_dialog(k_text_victory_terminated, false);
 						m_map->set_winning_team(-1);
 					}
 				}
 			}
-			else if (m_map->get_victory_team() != -1)
+			else if (m_map->get_winning_team() != -1)
 			{
 				if (m_map->which_team_owns_all_towns() == -1)
 				{
-					if (m_map->get_local_player().get_team() == m_map->get_victory_team())
+					if (m_map->get_local_player().get_team() == m_map->get_winning_team())
 						ok_dialog(k_text_victory_terminated, false);
 					m_map->set_winning_team(-1);
 				}
@@ -5528,7 +5538,7 @@ struct t_saved_player
 };
 
 DATA(0x00a98420)
-static t_saved_player s_saved_players[k_player_color_count];
+static t_saved_player s_saved_players[k_max_players];
 
 VA(0x004c6500, 0x11c)
 void t_adventure_frame::toggle_players_as_ai(bool enabled)
@@ -5597,7 +5607,7 @@ void t_adventure_frame::center_view_on_selected_creature()
 VA(0x004c6620, 0x9d)
 void t_adventure_frame::hide_player_info()
 {
-	set_team_view(k_player_color_count);
+	set_team_view(k_max_players);
 	set_view_level(0);
 	assert(m_map_window != 0);
 	m_map_window->move_view(t_screen_point(0, 0));

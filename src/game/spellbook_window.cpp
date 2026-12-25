@@ -11,6 +11,7 @@
 #include "button.h"
 #include "button_cache.h"
 #include "cached_grail_data_source.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
@@ -331,10 +332,8 @@ void t_spellbook_window::close_click(t_button* button)
 // Folded with t_dialog_choose_lord::close_dialog.
 void t_spellbook_window::close_dialog()
 {
-	if (!is_open())
-		return;
-	m_modal_result = 0;
-	close(true);
+	if (is_open())
+		close_click(0);
 }
 
 VA(0x0086ac40, 0x2a)
@@ -537,7 +536,7 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 	int              i;
 
 	memset(m_has_tab, 0, sizeof(m_has_tab));
-	for (i = 0; i < sizeof(tabs) / sizeof(tabs[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(tabs); i++)
 	{
 		t_tab_button const& data = tabs[i];
 
@@ -879,7 +878,9 @@ void t_spellbook_window::school_click(t_button* button, t_town_type school)
 {
 	if (!button->is_pressed())
 		return;
-	add_spells(t_school_tester(school));
+	t_school_tester tester(school);
+
+	add_spells(tester);
 	set_spell_type(k_town_keyword[school]);
 }
 

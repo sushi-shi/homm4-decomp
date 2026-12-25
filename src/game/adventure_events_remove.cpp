@@ -43,7 +43,7 @@ t_adventure_event_remove::t_adventure_event_remove(t_adventure_object* object, t
 VA(0x0049c5a0, 0x2f)
 void t_adventure_event_remove::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	m_object->size();
+	int size = m_object->size(); // not used
 	map->remove_object(m_object_id);
 	m_end_time = get_time();
 }
@@ -56,8 +56,9 @@ void t_adventure_event_remove::undo_event(t_adventure_map* map, t_saved_game_hea
 	{
 		t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 
-		if (object != 0)
-			t_adventure_event_functions::read_object_from_state_cache(object, m_state);
+		if (object == 0)
+			return;
+		t_adventure_event_functions::read_object_from_state_cache(object, m_state);
 	}
 }
 
@@ -65,11 +66,15 @@ VA(0x0049c640, 0xfa)
 bool t_adventure_event_remove::read(std::streambuf& stream, int version)
 {
 	m_object->clear_buffer();
-	if (get<int>(stream) != 0)
+	int object_size = get<int>(stream);
+
+	if (object_size != 0)
 		m_object->read(stream);
 	if (version >= 28)
 	{
-		if (get<int>(stream) != 0)
+		int state_size = get<int>(stream);
+
+		if (state_size != 0)
 			m_state->read(stream);
 		m_has_state = get<bool>(stream);
 	}

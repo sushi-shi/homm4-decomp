@@ -33,7 +33,7 @@ public:
 	virtual void accept(t_abstract_adv_object_visitor& visitor) const;
 	virtual bool animates() const;
 	virtual void draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
-	                              t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point, int unknown) const;
+	                              t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point, int opacity) const;
 	virtual void draw_subimage_to(int subimage, unsigned long time, t_abstract_bitmap<unsigned short>& destination,
 	                              t_screen_point const& point) const;
 	virtual void draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
@@ -65,7 +65,7 @@ protected:
 private:
 	virtual bool do_animates() const = 0;
 	virtual void do_draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
-	                        t_screen_point const& point, int unknown) const = 0;
+	                        t_screen_point const& point, int opacity) const = 0;
 	virtual void do_draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination,
 	                        t_screen_point const& point) const = 0;
 	virtual t_screen_rect do_get_rect() const = 0;
@@ -127,7 +127,7 @@ protected:
 private:
 	virtual bool do_animates() const;
 	virtual void do_draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
-	                        t_screen_point const& point, int unknown) const;
+	                        t_screen_point const& point, int opacity) const;
 	virtual void do_draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
 	virtual t_screen_rect do_get_rect() const;
 	virtual t_screen_rect do_get_rect(unsigned long time) const;

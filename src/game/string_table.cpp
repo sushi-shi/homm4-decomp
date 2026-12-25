@@ -4,9 +4,15 @@
 
 #include <algorithm>
 
+#include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
 #include "va.h"
+
+DATA(0x00995630)
+char const t_resource_traits<t_string_table>::prefix[] = "strings";
+DATA(0x00995638)
+char const t_resource_traits<t_string_table>::extension[] = "txt";
 
 namespace
 {
@@ -32,7 +38,7 @@ namespace
 	};
 
 	// A row without a key or with a comment for a key is no entry.
-	bool is_table_entry(t_string_vector const& row)
+	inline bool is_table_entry(t_string_vector const& row)
 	{
 		if (row.size() < 2)
 			return false;

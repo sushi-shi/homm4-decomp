@@ -33,7 +33,7 @@ public:
 	t_window(t_screen_rect const& rect, t_transparency transparency, t_window* parent);
 	virtual ~t_window();
 
-	// The functions stand in alphabetical order in the original: the order of the virtual ones is known.
+	// Evidence: the original has the functions in alphabetical order, as the order of the virtual ones shows.
 	static void                           begin_drag(t_drag_object* object);
 	static void                           cancel_drag();
 	bool                                  accept_drag(t_mouse_event const& event);

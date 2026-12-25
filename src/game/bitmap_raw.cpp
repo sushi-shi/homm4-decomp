@@ -3,10 +3,20 @@
 #include "bitmap_raw.h"
 
 #include "convert_16_bit.h"
+#include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "va.h"
 
-static unsigned short k_bitmap_24_version = 1;
+DATA(0x0097d8f8)
+char const t_resource_traits<t_bitmap_raw_24>::prefix[] = "bitmap_raw";
+DATA(0x0097d904)
+char const t_resource_traits<t_bitmap_raw_24>::extension[] = "tga";
+
+namespace
+{
+	DATA(0x00a5adac)
+	unsigned short k_bitmap_24_version = 1;
+}
 
 VA(0x005996b0, 0x17)
 t_bitmap_raw_24::t_bitmap_raw_24()

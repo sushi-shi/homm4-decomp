@@ -66,6 +66,6 @@ private:
 	class t_impl;
 
 	t_owned_ptr<t_impl> m_impl;
-};
+}; // SIZE(t_battlefield_terrain_map, 0xc)
 
 #endif

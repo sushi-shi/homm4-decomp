@@ -41,6 +41,6 @@ public:
 protected:
 	t_file_state m_state;
 	std::string  m_name;
-};
+}; // SIZE(t_abstract_file, 0x1c)
 
 #endif

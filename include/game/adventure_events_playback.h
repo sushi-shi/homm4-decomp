@@ -33,6 +33,6 @@ private:
 	t_event_list::const_iterator m_event; // that is shown now
 	bool                         m_is_paused;
 	bool                         m_must_play; // the event was due while the playback was paused
-};
+}; // SIZE(t_adventure_event_playback, 0x34)
 
 #endif

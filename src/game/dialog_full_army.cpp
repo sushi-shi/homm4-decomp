@@ -57,7 +57,7 @@ private:
 	bool                         m_is_remote;
 	t_creature_array*            m_creatures; // those that found no place
 	t_creature_array_window*     m_creature_window;
-};
+}; // SIZE(t_dialog_full_army, 0xec)
 
 // Waits until a player at another computer has chosen.
 class t_full_army_listener : public t_network_message_processor

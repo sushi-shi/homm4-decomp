@@ -55,7 +55,7 @@ public:
 
 class t_handler_base : public t_counted_object, public t_abstract_function_0<void>
 {
-};
+}; // SIZE(t_handler_base, 0xc)
 
 template <class t_arg_1>
 class t_handler_base_1 : public t_counted_object, public t_abstract_function_1<void, t_arg_1>
@@ -103,7 +103,7 @@ public:
 
 protected:
 	t_counted_ptr<t_handler_base> m_handler;
-};
+}; // SIZE(t_handler, 0x4)
 
 template <class t_arg_1>
 class t_handler_1

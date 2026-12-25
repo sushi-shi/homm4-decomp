@@ -38,7 +38,7 @@ protected:
 	t_skill_type m_first_skill;
 	t_skill_type m_second_skill;
 	t_bool_array m_visited_players;
-};
+}; // SIZE(t_school_of_magic, 0x84)
 
 class t_school_of_war : public t_school_of_magic
 {
@@ -49,6 +49,6 @@ public:
 
 protected:
 	virtual t_skill_set const& get_default_available_skill_set();
-};
+}; // SIZE(t_school_of_war, 0x84)
 
 #endif

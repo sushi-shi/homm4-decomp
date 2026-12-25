@@ -27,6 +27,6 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_button_bitmaps;
 	t_button_group               m_buttons;
 	int                          m_discount; // in percent
-};
+}; // SIZE(t_dialog_creature_portal, 0x1e0)
 
 #endif

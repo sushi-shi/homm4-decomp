@@ -532,16 +532,16 @@ int t_combat_obstacle_placer::get_weight(t_combat_object_model_base const& model
 VA(0x00609f50, 0x456)
 void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_point_2d const& position)
 {
-	double                              scale = m_battlefield.get_model_scale();
-	t_combat_object_model_cache         cache = get_combat_object_model_cache(name, scale);
+	double                                scale = m_battlefield.get_model_scale();
+	t_combat_object_model_cache           cache = get_combat_object_model_cache(name, scale);
 	t_cached_ptr<t_compound_object_model> model = cache.get();
-	t_map_point_2d                      start = position;
-	t_map_point_2d                      size = model->get_footprint_size();
-	t_map_point_2d                      offset;
-	t_map_point_2d                      point;
-	t_obstacle_type                     type = model->get_type();
-	t_obstacle_weighting const&         weighting = get_weighting(type);
-	t_map_rect_2d                       rect;
+	t_map_point_2d                        start = position;
+	t_map_point_2d                        size = model->get_footprint_size();
+	t_map_point_2d                        offset;
+	t_map_point_2d                        point;
+	t_obstacle_type                       type = model->get_type();
+	t_obstacle_weighting const&           weighting = get_weighting(type);
+	t_map_rect_2d                         rect;
 
 	start.row -= (size.row - 1) / 2;
 	start.column -= (size.column - 1) / 2;

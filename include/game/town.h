@@ -31,7 +31,7 @@ class t_army;
 class t_army_array;
 enum t_combat_result;
 
-extern t_external_string const        k_text_resurrect_heroes;
+extern t_external_string const          k_text_resurrect_heroes;
 extern std::bitset<k_spell_count> const k_town_default_required_spells;
 extern std::bitset<k_spell_count> const k_town_default_potential_spells;
 
@@ -54,7 +54,7 @@ struct t_town_prisoner
 {
 	t_counted_ptr<t_hero> hero;
 	long                  player_number; // whom the hero belongs to
-};
+}; // SIZE(t_town_prisoner, 0x8)
 
 void ai_distribute_value_to_requirements(t_town* town, t_town_building building, float const* values, float* result);
 
@@ -66,26 +66,26 @@ public:
 	t_town(t_abstract_town* other); // takes the place of the other
 	virtual ~t_town();
 
-	void add_prisoner(t_town_prisoner* prisoner);
-	bool adjust_population(int dwelling, int amount);
+	void  add_prisoner(t_town_prisoner* prisoner);
+	bool  adjust_population(int dwelling, int amount);
 	float ai_value(bool for_owner) const;
-	void apply_building_delay();
-	void army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv_map_point const& town_point,
-	                       t_adventure_frame* frame, t_combat_result& result);
-	void army_visits_town(t_army* army, t_adventure_frame* frame, bool script_only);
-	bool build_ship() const;
-	void buy_building(t_town_building building);
-	bool can_afford(t_town_building building) const;
-	bool can_build(t_town_building building) const;
-	bool can_buy(t_town_building building) const;
-	void check_bonus_buildings(t_army* army, t_window* window, bool visit_garrison);
-	void create_building(t_town_building building);
-	void create_spells(std::bitset<k_spell_count> const& required_spells, std::bitset<k_spell_count> const& allowed_spells,
-	                   t_adventure_map& map);
-	void display_growth_breakdown_window(t_creature_type type, t_window* window);
-	void display_growth_breakdown_window(t_town_building building, t_window* window);
-	bool find_new_ship_position(t_adv_map_point& result, bool ignore_objects) const;
-	void free_prisoners();
+	void  apply_building_delay();
+	void  army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv_map_point const& town_point,
+	                        t_adventure_frame* frame, t_combat_result& result);
+	void  army_visits_town(t_army* army, t_adventure_frame* frame, bool script_only);
+	bool  build_ship() const;
+	void  buy_building(t_town_building building);
+	bool  can_afford(t_town_building building) const;
+	bool  can_build(t_town_building building) const;
+	bool  can_buy(t_town_building building) const;
+	void  check_bonus_buildings(t_army* army, t_window* window, bool visit_garrison);
+	void  create_building(t_town_building building);
+	void  create_spells(std::bitset<k_spell_count> const& required_spells, std::bitset<k_spell_count> const& allowed_spells,
+	                    t_adventure_map& map);
+	void  display_growth_breakdown_window(t_creature_type type, t_window* window);
+	void  display_growth_breakdown_window(t_town_building building, t_window* window);
+	bool  find_new_ship_position(t_adv_map_point& result, bool ignore_objects) const;
+	void  free_prisoners();
 	t_army_array*         get_adjacent_armies();
 	t_ai_town_data_cache* get_ai_town_data_cache() const;
 	int                   get_gold_production() const;
@@ -99,19 +99,19 @@ public:
 	{
 		return m_last_visiting_army;
 	}
-	t_town_type           get_library_type(t_town_building building) const;
-	unsigned char         get_mana_vortex_delay() const // in days, until it can be used again
+	t_town_type     get_library_type(t_town_building building) const;
+	unsigned char   get_mana_vortex_delay() const // in days, until it can be used again
 	{
 		return m_mana_vortex_delay;
 	}
-	int                   get_population(t_creature_type creature);
-	int                   get_population(int dwelling) const;
-	t_creature_type       get_portal_creature() const
+	int             get_population(t_creature_type creature);
+	int             get_population(int dwelling) const;
+	t_creature_type get_portal_creature() const
 	{
 		return m_portal_creature;
 	}
-	int                   get_portal_population() const;
-	int get_tavern_delay() const // in days, until a hero can be hired again
+	int             get_portal_population() const;
+	int             get_tavern_delay() const // in days, until a hero can be hired again
 	{
 		return m_tavern_delay;
 	}
@@ -123,7 +123,7 @@ public:
 	{
 		return m_prisoners;
 	}
-	std::string           get_requirements_text(t_town_building building) const;
+	std::string                      get_requirements_text(t_town_building building) const;
 	std::vector<t_skill_type> const& get_school_skills() const
 	{
 		return m_school_skills;
@@ -164,16 +164,16 @@ public:
 	virtual void                   destroy();
 	virtual t_skill_mastery        get_anti_stealth_level() const;
 	virtual t_bitmap_cursor const& get_cursor(t_adventure_map_window const& window, t_army const* army) const;
-	virtual t_town* get_town()
+	virtual t_town*                get_town()
 	{
 		return this;
 	}
-	virtual int                    get_version() const;
-	virtual bool                   get_virtual_position(t_adv_map_point& result) const;
-	virtual void                   initialize(t_adventure_map& map);
-	virtual bool                   is_triggered_by(t_creature_array const& army) const;
-	virtual void                   left_double_click(t_mouse_event const& event, t_adventure_frame* frame);
-	virtual void                   on_begin_turn();
+	virtual int  get_version() const;
+	virtual bool get_virtual_position(t_adv_map_point& result) const;
+	virtual void initialize(t_adventure_map& map);
+	virtual bool is_triggered_by(t_creature_array const& army) const;
+	virtual void left_double_click(t_mouse_event const& event, t_adventure_frame* frame);
+	virtual void on_begin_turn();
 	virtual void on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame);
 	virtual void on_end_turn();
 	virtual void pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const;
@@ -218,23 +218,23 @@ private:
 
 	void remove_mage_guilds();
 
-	t_owned_ptr<t_ai_town_data_cache> m_ai_data_cache;
-	unsigned char                     m_building_delay; // in days, until the town can build again
-	t_counted_ptr<t_army>             m_last_visiting_army;
-	unsigned long                     m_treasury_income; // paid on the last new day, in parts of 256 of a gold piece
-	unsigned char                     m_mana_vortex_delay;
-	long                              m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
-	long                              m_portal_experience; // for the creatures of the portal, 100 more each day
-	t_creature_type                   m_portal_creature;
-	std::vector<t_town_prisoner>      m_prisoners;
-	long                              m_single_use_id; // of the academy, the grove or the arena
-	std::vector<t_guild_spell>        m_spells;
-	std::vector<t_skill_type>         m_school_skills;
-	int                               m_tavern_delay;
+	t_owned_ptr<t_ai_town_data_cache>      m_ai_data_cache;
+	unsigned char                          m_building_delay; // in days, until the town can build again
+	t_counted_ptr<t_army>                  m_last_visiting_army;
+	unsigned long                          m_treasury_income; // paid on the last new day, in parts of 256 of a gold piece
+	unsigned char                          m_mana_vortex_delay;
+	long                                   m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
+	long                                   m_portal_experience; // for the creatures of the portal, 100 more each day
+	t_creature_type                        m_portal_creature;
+	std::vector<t_town_prisoner>           m_prisoners;
+	long                                   m_single_use_id; // of the academy, the grove or the arena
+	std::vector<t_guild_spell>             m_spells;
+	std::vector<t_skill_type>              m_school_skills;
+	int                                    m_tavern_delay;
 	t_owned_ptr<t_temp_read_from_map_data> m_temp_read_from_map_data;
-	t_terrain_type                    m_terrain;
-	long                              m_training_grounds_id;
-};
+	t_terrain_type                         m_terrain;
+	long                                   m_training_grounds_id;
+}; // SIZE(t_town, 0x1ac)
 
 // Messages about towns from the players at other computers.
 void receive_killed_caravans(t_network_message* message);

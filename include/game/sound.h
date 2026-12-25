@@ -47,7 +47,7 @@ class t_sound_stream : public t_counted_object
 public:
 	// Returns the number of bytes, which is less than size at the end.
 	virtual int read(void* data, unsigned long size) = 0;
-};
+}; // SIZE(t_sound_stream, 0x8)
 
 // A sound in one of the formats that the game knows.
 class t_abstract_sound : public t_counted_object, public t_sound_header
@@ -56,7 +56,7 @@ public:
 	virtual char const*                   get_extension() const = 0;
 	virtual t_counted_ptr<t_sound_stream> get_stream() const = 0;
 	virtual bool                          is_mp3() const = 0;
-};
+}; // SIZE(t_abstract_sound, 0x20)
 
 class t_playing_sound;
 
@@ -73,7 +73,7 @@ public:
 	t_counted_ptr<t_playing_sound> play(int volume, bool loop = false, bool fade_in = false) const;
 
 	t_counted_ptr<t_abstract_sound> m_sound;
-};
+}; // SIZE(t_sound, 0x4)
 
 template <>
 class t_resource_traits<t_sound>
@@ -122,7 +122,7 @@ protected:
 	t_sound                       m_sound;
 	t_counted_ptr<t_sound_stream> m_stream;
 	int                           m_type;
-};
+}; // SIZE(t_playing_sound, 0x20)
 
 // Turns a volume of 0 to 100 into hundredths of a decibel, as DirectSound takes them, and back.
 int get_millibel_volume(int volume);

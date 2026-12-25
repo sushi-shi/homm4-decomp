@@ -21,6 +21,6 @@ private:
 	t_counted_ptr<t_text_edit_window> m_edit_window;
 	t_window*                         m_window; // of the adventure map: carries out the cheats
 	t_adventure_map*                  m_map;
-};
+}; // SIZE(t_dialog_cheat, 0xd0)
 
 #endif

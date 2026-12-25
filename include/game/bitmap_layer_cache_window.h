@@ -16,6 +16,6 @@ public:
 
 protected:
 	t_cached_ptr<t_bitmap_layer> m_cached_bitmap;
-};
+}; // SIZE(t_bitmap_layer_cache_window, 0xd0)
 
 #endif

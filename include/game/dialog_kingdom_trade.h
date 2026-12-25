@@ -64,6 +64,6 @@ protected:
 	t_player*                    m_receiver;
 	int                          m_unknown_188; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_scrollbar*                 m_scrollbar;
-};
+}; // SIZE(t_dialog_kingdom_trade, 0x190)
 
 #endif

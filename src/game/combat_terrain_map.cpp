@@ -36,8 +36,8 @@ static int get_terrain_bit(t_terrain_type terrain)
 		{k_terrain_dirt, k_terrain_bit_dirt},
 		{k_terrain_subterranean, k_terrain_bit_subterranean},
 	};
-	static int       bits[k_terrain_count];
-	static bool      is_initialized = false;
+	static int                      bits[k_terrain_count];
+	static bool                     is_initialized = false;
 
 	if (!is_initialized)
 	{
@@ -67,8 +67,8 @@ static int get_brush_terrain_bit(t_terrain_type terrain)
 		{k_terrain_dirt, k_terrain_brush_dirt},
 		{k_terrain_subterranean, k_terrain_brush_subterranean},
 	};
-	static int       bits[k_terrain_count];
-	static bool      is_initialized = false;
+	static int                      bits[k_terrain_count];
+	static bool                     is_initialized = false;
 
 	if (!is_initialized)
 	{

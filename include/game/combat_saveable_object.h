@@ -16,6 +16,6 @@ public:
 	virtual t_combat_object_type get_object_type() const = 0;
 	virtual bool                 read(t_combat_reader& reader) = 0;
 	virtual bool                 write(t_combat_writer& writer) const = 0;
-};
+}; // SIZE(t_combat_saveable_object, 0x8)
 
 #endif

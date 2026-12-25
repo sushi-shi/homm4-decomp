@@ -10,7 +10,7 @@
 
 class t_idle_list : public std::list<t_idle_processor*>, public t_counted_object
 {
-};
+}; // SIZE(t_idle_list, 0x14)
 
 namespace
 {

@@ -23,6 +23,6 @@ public:
 private:
 	bool m_is_empty;  // a player has hired the hero, and the next one has not come yet
 	int  m_day_count; // since the last hero came
-};
+}; // SIZE(t_adv_tavern, 0x60)
 
 #endif

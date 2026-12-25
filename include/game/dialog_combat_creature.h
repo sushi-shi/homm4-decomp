@@ -42,11 +42,11 @@ protected:
 		k_spell_icon_count = 4 // of the curses and of the blessings; a scroll bar shows the others
 	};
 
-	void close_click(t_button* button);
+	void      close_click(t_button* button);
 	t_window* create_bitmap(char const* name); // the whole layer, at its own place
-	void create_spells(t_combat_creature const* creature);
-	void create_stats_icons();
-	void create_stats_text(t_combat_creature const* creature);
+	void      create_spells(t_combat_creature const* creature);
+	void      create_stats_icons();
+	void      create_stats_text(t_combat_creature const* creature);
 	// The name is that of the layer that gives the place of the text. The font has the height of
 	// the layer if `height` is 0.
 	void create_text(char const* name, std::string const& text, t_justification justification);
@@ -66,6 +66,6 @@ protected:
 	t_morale_icon_window*        m_morale_icon;
 	t_screen_point               m_origin; // of the background within the popup
 	t_counted_ptr<t_skill_icon>  m_skill_icons[k_skill_count];
-};
+}; // SIZE(t_dialog_combat_creature, 0x140)
 
 #endif

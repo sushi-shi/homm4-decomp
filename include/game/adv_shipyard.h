@@ -36,6 +36,6 @@ public:
 
 protected:
 	void build_ship(t_town_type type);
-};
+}; // SIZE(t_adv_shipyard, 0x74)
 
 #endif

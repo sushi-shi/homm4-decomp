@@ -94,7 +94,7 @@ protected:
 	int                                   m_path_index;
 	t_adventure_path_point                m_trigger_point;
 	t_counted_ptr<t_adventure_map_window> m_window;
-};
+}; // SIZE(t_army_mover, 0x104)
 
 // An army of another player.
 class t_enemy_army_mover : public t_army_mover
@@ -107,7 +107,7 @@ protected:
 	virtual void expend_movement(int amount);
 	virtual void mark_eluded_armies();
 	virtual void on_end();
-};
+}; // SIZE(t_enemy_army_mover, 0x104)
 
 // It attacks an army that has come too near.
 class t_enemy_army_attack : public t_enemy_army_mover
@@ -121,6 +121,6 @@ protected:
 	virtual void on_end();
 
 	t_counted_ptr<t_army> m_target;
-};
+}; // SIZE(t_enemy_army_attack, 0x108)
 
 #endif

@@ -61,11 +61,11 @@ public:
 	virtual t_skill_mastery              get_skill(t_skill_type skill) const = 0;
 	virtual int                          get_speed() const = 0;
 	virtual int                          get_spell_cost(t_spell spell) const = 0;
-	virtual int  get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const = 0;
-	virtual int  get_spell_points() const = 0;
-	virtual bool is_native_terrain(t_terrain_type terrain) const;
-	virtual bool has_ability(t_creature_ability ability) const = 0;
-	virtual bool knows_spell(t_spell spell) const = 0;
+	virtual int        get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const = 0;
+	virtual int        get_spell_points() const = 0;
+	virtual bool       is_native_terrain(t_terrain_type terrain) const;
+	virtual bool       has_ability(t_creature_ability ability) const = 0;
+	virtual bool       knows_spell(t_spell spell) const = 0;
 	virtual t_artifact remove_backpack(int index) = 0;
 
 	bool  can_cast_spells() const;

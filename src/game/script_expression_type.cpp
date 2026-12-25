@@ -77,7 +77,7 @@ t_numeric_type_map const& get_numeric_type_map()
 
 	if (!s_numeric_map_is_initialized)
 	{
-		t_numeric_keyword_table&          table = get_numeric_keyword_table();
+		t_numeric_keyword_table&         table = get_numeric_keyword_table();
 		t_script_numeric_expression_type type;
 
 		for (type = k_expression_creatures_in_army; type < k_script_numeric_expression_type_count; enum_incr(type))
@@ -135,7 +135,7 @@ t_boolean_type_map const& get_boolean_type_map()
 
 	if (!s_boolean_map_is_initialized)
 	{
-		t_boolean_keyword_table&          table = get_boolean_keyword_table();
+		t_boolean_keyword_table&         table = get_boolean_keyword_table();
 		t_script_boolean_expression_type type;
 
 		for (type = k_expression_and; type < k_script_boolean_expression_type_count; enum_incr(type))

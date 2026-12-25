@@ -19,6 +19,6 @@ public:
 
 private:
 	std::string m_name;
-};
+}; // SIZE(t_adv_object_deletion_marker, 0x68)
 
 #endif

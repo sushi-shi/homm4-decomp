@@ -28,9 +28,9 @@ public:
 	{
 		return m_battlefield;
 	}
-	t_combat_context* get_context() const;
+	t_combat_context*          get_context() const;
 	t_battlefield_terrain_map* get_terrain_map();
-	bool is_remote() const
+	bool                       is_remote() const
 	{
 		return m_is_remote;
 	}
@@ -45,6 +45,6 @@ private:
 	bool                                     m_is_remote; // the adventure map of the combat is at another computer
 	t_combat_escape_data                     m_escape_data;
 	t_counted_ptr<t_battlefield_terrain_map> m_terrain_map;
-};
+}; // SIZE(t_saved_combat, 0x120)
 
 #endif

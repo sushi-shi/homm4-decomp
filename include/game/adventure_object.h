@@ -43,27 +43,27 @@ public:
 	virtual ~t_adventure_object();
 
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
-	virtual t_adventure_ai const*      get_ai() const;
-	virtual t_adventure_frame*         get_adventure_frame() const;
-	virtual t_adventure_object*        get_adventure_object();
-	virtual t_adventure_map*           get_map() const;
-	virtual std::string                get_name() const = 0;
-	virtual t_adv_map_point            get_position() const
+	virtual t_adventure_ai const*                get_ai() const;
+	virtual t_adventure_frame*                   get_adventure_frame() const;
+	virtual t_adventure_object*                  get_adventure_object();
+	virtual t_adventure_map*                     get_map() const;
+	virtual std::string                          get_name() const = 0;
+	virtual t_adv_map_point                      get_position() const
 	{
 		return m_position;
 	}
-	virtual bool                       uses_bridge_heights() const;
-	virtual std::string                get_balloon_help() const;
+	virtual bool                   uses_bridge_heights() const;
+	virtual std::string            get_balloon_help() const;
 	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                t_adventure_frame* frame);
-	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
-	virtual float                      ai_activation_value_drop(t_creature_array const& army) const;
+	virtual float                  ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
+	virtual float                  ai_activation_value_drop(t_creature_array const& army) const;
 	virtual bool                   blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual void                   destroy();
-	virtual t_bitmap_cursor const&     get_cursor(t_adventure_map_window const& window, t_army const* army) const;
-	virtual t_skill_mastery            get_anti_stealth_level() const;
+	virtual t_bitmap_cursor const& get_cursor(t_adventure_map_window const& window, t_army const* army) const;
+	virtual t_skill_mastery        get_anti_stealth_level() const;
 	virtual int                    get_attack_range() const;
-	virtual t_adv_object_icon_type     get_icon_type() const;
+	virtual t_adv_object_icon_type get_icon_type() const;
 	virtual int                    get_scouting_range() const;
 	virtual int                    get_version() const;
 	virtual void                   initialize(t_adventure_map& map);
@@ -140,7 +140,7 @@ public:
 	                         t_handler_2<t_adv_map_point const&, bool&> filter
 	                         = t_handler_2<t_adv_map_point const&, bool&>()) const;
 	// Finds the nearest cell that the army can reach from the object.
-	bool find_nearby_space(t_adv_map_point& result, t_creature_array const& army) const;
+	bool            find_nearby_space(t_adv_map_point& result, t_creature_array const& army) const;
 	t_skill_mastery get_information_level() const; // what the local player may know of it; less than 0 for nothing
 	// Calls the handler with each cell next to the object that sets it off, and with the cell of
 	// the object there, until it accepts one.

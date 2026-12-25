@@ -58,7 +58,7 @@ protected:
 	t_handler_2<t_creature_select_window*, t_creature_stack*> m_handler;
 	std::vector<t_counted_ptr<t_window> >                     m_unknown_100; // Dead in retail (never used): the destructor shows it, nothing names it
 	bool                                                      m_select_one;
-};
+}; // SIZE(t_creature_select_window, 0x114)
 
 // One creature at a time is selected.
 class t_creature_toggle_window : public t_creature_select_window
@@ -68,6 +68,6 @@ public:
 
 protected:
 	void button_click(t_button* button, t_creature_stack* creature);
-};
+}; // SIZE(t_creature_toggle_window, 0x114)
 
 #endif

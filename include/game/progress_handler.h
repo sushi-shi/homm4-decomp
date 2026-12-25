@@ -42,6 +42,6 @@ protected:
 
 	int m_progress;
 	int m_maximum;
-};
+}; // SIZE(t_progress_handler, 0xc)
 
 #endif

@@ -89,6 +89,6 @@ private:
 	long                 m_seed;
 	t_counts             m_counts; // how many numbers were asked for
 	std::vector<long>    m_seeds;  // after every 128 numbers
-};
+}; // SIZE(t_combat_random_number_generator, 0x28)
 
 #endif

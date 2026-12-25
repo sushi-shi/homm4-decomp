@@ -60,6 +60,6 @@ protected:
 	t_handler          m_handler;       // called at the end of the animation
 	t_map_point_2d     m_place_position; // where it was placed
 	t_town_type        m_town_type;     // k_town_none for a garrison
-};
+}; // SIZE(t_castle_gate, 0xc0)
 
 #endif

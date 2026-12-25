@@ -84,6 +84,6 @@ struct t_combat_escape_data
 	t_town_gate_status          town_gate_status[2]; // for the attacker and the defender
 	unsigned int                town_ids[k_escape_town_count]; // the numbers that the map gives its objects
 	std::string                 town_names[k_escape_town_count];
-};
+}; // SIZE(t_combat_escape_data, 0x104)
 
 #endif

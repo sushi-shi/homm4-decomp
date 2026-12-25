@@ -15,6 +15,6 @@ public:
 protected:
 	unsigned char  m_opacity; // 0 to 15
 	unsigned short m_color;
-};
+}; // SIZE(t_blend_window, 0xc8)
 
 #endif

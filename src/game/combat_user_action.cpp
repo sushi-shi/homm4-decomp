@@ -32,7 +32,7 @@ public:
 private:
 	t_combat_creature* m_creature; // 0 if there is none
 	t_map_point_2d     m_position;
-};
+}; // SIZE(t_combat_user_action_area, 0x1c)
 
 class t_combat_user_action_melee : public t_combat_user_action
 {
@@ -47,7 +47,7 @@ private:
 	t_attack_angle            m_angle;
 	t_attackable_object*      m_target;
 	t_abstract_combat_object* m_object;
-};
+}; // SIZE(t_combat_user_action_melee, 0x2c)
 
 class t_combat_user_action_move : public t_combat_user_action
 {
@@ -60,7 +60,7 @@ public:
 
 private:
 	t_map_point_2d m_position;
-};
+}; // SIZE(t_combat_user_action_move, 0x18)
 
 // Nothing, but the help tells what is known about the creature.
 class t_combat_user_action_none : public t_combat_user_action
@@ -75,7 +75,7 @@ public:
 private:
 	std::string        m_help_text;
 	t_combat_creature* m_creature;
-};
+}; // SIZE(t_combat_user_action_none, 0x24)
 
 class t_combat_user_action_ranged : public t_combat_user_action
 {
@@ -88,7 +88,7 @@ public:
 
 private:
 	t_combat_creature* m_target;
-};
+}; // SIZE(t_combat_user_action_ranged, 0x14)
 
 class t_combat_user_action_spell : public t_combat_user_action
 {
@@ -98,7 +98,7 @@ public:
 	virtual void                 execute(t_battlefield& battlefield) const;
 	virtual t_combat_cursor_mode get_action() const;
 	virtual t_mouse_window*      get_cursor(t_battlefield& battlefield, std::string& help_text);
-};
+}; // SIZE(t_combat_user_action_spell, 0x10)
 }
 
 t_combat_user_action::~t_combat_user_action()

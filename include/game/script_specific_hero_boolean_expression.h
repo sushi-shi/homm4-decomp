@@ -21,13 +21,13 @@ public:
 
 private:
 	std::string m_hero_name;
-};
+}; // SIZE(t_script_specific_hero_boolean_expression, 0x18)
 
 class t_script_hero_is_dead : public t_script_specific_hero_boolean_expression
 {
 public:
 	virtual bool do_evaluate(t_hero const* hero) const;
-};
+}; // SIZE(t_script_hero_is_dead, 0x18)
 
 template <>
 class t_script_boolean_expression<k_expression_hero_is_dead>
@@ -39,7 +39,7 @@ class t_script_hero_is_imprisoned : public t_script_specific_hero_boolean_expres
 {
 public:
 	virtual bool do_evaluate(t_hero const* hero) const;
-};
+}; // SIZE(t_script_hero_is_imprisoned, 0x18)
 
 template <>
 class t_script_boolean_expression<k_expression_hero_is_imprisoned>

@@ -71,7 +71,7 @@ struct t_map_point_3d : public t_map_point_2d
 	}
 
 	int height;
-};
+}; // SIZE(t_map_point_3d, 0xc)
 
 inline t_map_point_3d operator+(t_map_point_3d const& left, t_map_point_2d const& right)
 {

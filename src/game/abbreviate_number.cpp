@@ -33,7 +33,7 @@ std::string abbreviate_number(int number, int max_length)
 {
 	std::string sign;
 	std::string result;
-	int i;
+	int         i;
 
 	if (number < 0)
 	{
@@ -60,7 +60,7 @@ std::string abbreviate_number(int number, t_font const& font, int max_width)
 {
 	std::string sign;
 	std::string result;
-	int i;
+	int         i;
 
 	if (number < 0)
 	{

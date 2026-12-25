@@ -42,6 +42,6 @@ protected:
 	{
 		assert(false);
 	}
-};
+}; // SIZE(t_script_army_action, 0xc)
 
 #endif

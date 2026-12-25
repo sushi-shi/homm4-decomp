@@ -45,7 +45,7 @@ private:
 
 	t_script_army_target           m_target;
 	t_shared_ptr<t_creature_array> m_opponents;
-};
+}; // SIZE(t_script_combat, 0x20)
 
 template <>
 class t_script_action<k_script_combat> : public t_script_action_base<k_script_combat, t_script_combat>

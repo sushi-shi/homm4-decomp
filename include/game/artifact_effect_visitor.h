@@ -62,6 +62,6 @@ public:
 
 protected:
 	t_artifact const* m_artifact;
-};
+}; // SIZE(t_artifact_effect_visitor, 0x8)
 
 #endif

@@ -46,7 +46,7 @@ protected:
 	t_spell                      m_spell;
 	t_hero*                      m_hero; // the chosen one
 	t_text_window*               m_title_window;
-};
+}; // SIZE(t_dialog_adv_spell_target, 0x13c)
 
 inline t_dialog_adv_spell_target::t_dialog_adv_spell_target(t_window* parent, t_adventure_frame* frame)
 	: t_dialog_box(parent), t_adventure_frame_listener(frame)
@@ -64,7 +64,7 @@ public:
 
 protected:
 	virtual std::string get_status_text(t_hero const* hero) const;
-};
+}; // SIZE(t_dialog_healing_target, 0x13c)
 
 class t_dialog_mana_target : public t_dialog_adv_spell_target
 {
@@ -77,6 +77,6 @@ public:
 
 protected:
 	virtual std::string get_status_text(t_hero const* hero) const;
-};
+}; // SIZE(t_dialog_mana_target, 0x13c)
 
 #endif

@@ -310,11 +310,11 @@ void t_combat_path_finder::generate_paths()
 		return;
 	initialize();
 
-	t_combat_path_point point;
-	int                 maximum_attack_distance = m_creature->get_attack_range() * 2;
-	int                 movement = m_creature->get_combat_movement();
-	int                 impeded_cost = movement >> 2;
-	bool                can_fly = m_creature->is_flying();
+	t_combat_path_point          point;
+	int                          maximum_attack_distance = m_creature->get_attack_range() * 2;
+	int                          movement = m_creature->get_combat_movement();
+	int                          impeded_cost = movement >> 2;
+	bool                         can_fly = m_creature->is_flying();
 	t_battlefield const&         battlefield = m_creature->get_battlefield();
 	static t_map_point_2d const* offsets = get_direction_offsets();
 

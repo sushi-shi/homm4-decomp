@@ -66,7 +66,7 @@ protected:
 	bool                                        get_visited(t_player_color color) const;
 	// Whether the condition of the quest holds for the army now. get_completed() says whether
 	// a player has finished it.
-	bool                                        is_completed(t_creature_array const& army) const;
+	bool is_completed(t_creature_array const& army) const;
 	bool read_data(std::streambuf& stream, int* script_version);
 	bool read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, int version);
 	bool read_version(std::streambuf& stream, int version, int* script_version);
@@ -82,6 +82,6 @@ protected:
 	std::bitset<k_max_players>                          m_completed; // by the players
 	std::string                                         m_site_name;
 	std::bitset<k_max_players>                          m_visited; // by the players
-};
+}; // SIZE(t_quest_origin_site, 0xa8)
 
 #endif

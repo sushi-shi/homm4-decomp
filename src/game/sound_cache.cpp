@@ -24,7 +24,7 @@ namespace
 
 	protected:
 		t_shared_ptr<std::streambuf> m_stream;
-	};
+	}; // SIZE(t_wave_disk_stream, 0x14)
 
 	VA(0x0085d3a0, 0x79)
 	t_wave_disk_stream::t_wave_disk_stream(t_shared_ptr<std::streambuf> stream)
@@ -52,7 +52,7 @@ namespace
 		t_counted_ptr<t_abstract_resource_file> m_file;
 		t_shared_array<char>                    m_data; // 0 if the sound stays on the disk
 		int                                     m_offset;
-	};
+	}; // SIZE(t_wave, 0x34)
 
 	VA(0x0085d4e0, 0xa6)
 	t_wave::t_wave(t_counted_ptr<t_abstract_resource_file> file, int offset)
@@ -113,7 +113,7 @@ namespace
 		t_counted_ptr<t_abstract_resource_file> m_file;
 		int                                     m_compressed_size;
 		int                                     m_offset;
-	};
+	}; // SIZE(t_mp3, 0x2c)
 
 	VA(0x0085d880, 0x9f)
 	t_mp3::t_mp3(t_counted_ptr<t_abstract_resource_file> file, int offset)
@@ -138,7 +138,7 @@ namespace
 	protected:
 		int                          m_size; // what is left
 		t_shared_ptr<std::streambuf> m_stream;
-	};
+	}; // SIZE(t_mp3_data_stream, 0x14)
 
 	// Retail bug: the limit for the stream is the size of the expanded samples, not that of
 	// the compressed data, which nothing uses after it is read. So only the end of the
@@ -180,7 +180,7 @@ namespace
 	protected:
 		virtual char const* get_prefix() const;
 		virtual t_sound*    do_read(std::streambuf& stream, t_progress_handler* handler);
-	};
+	}; // SIZE(t_sound_cache_data, 0x48)
 
 	VA(0x0085dbc0, 0x6)
 	char const* t_sound_cache_data::get_prefix() const

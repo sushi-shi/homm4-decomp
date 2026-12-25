@@ -90,6 +90,6 @@ protected:
 	t_counted_ptr<t_combat_creature> m_caster;
 	bool                             m_is_from_artifact;
 	t_spell                          m_spell;
-};
+}; // SIZE(t_combat_spell, 0x38)
 
 #endif

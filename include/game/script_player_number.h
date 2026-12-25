@@ -8,7 +8,7 @@ class t_script_player_number : public t_script_targeted_numeric_expression<t_scr
 {
 public:
 	virtual int evaluate(t_expression_context_global const& context) const;
-};
+}; // SIZE(t_script_player_number, 0xc)
 
 template <>
 class t_script_numeric_expression<k_expression_player_number>

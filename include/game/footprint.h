@@ -28,6 +28,6 @@ public:
 			return is_right_edge_blocked(point, on_ground);
 		return is_left_edge_blocked(point, on_ground);
 	}
-};
+}; // SIZE(t_footprint, 0x4)
 
 #endif

@@ -17,7 +17,7 @@ public:
 
 private:
 	unsigned int m_counter;
-};
+}; // SIZE(t_adventure_global_id_factory, 0x4)
 
 unsigned int read_adventure_global_id(std::streambuf& stream);
 void         write_adventure_global_id(std::streambuf& stream, unsigned int id);

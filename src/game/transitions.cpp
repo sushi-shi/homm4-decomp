@@ -19,7 +19,7 @@ static char const* k_names[] = {
 	"road 1",          "road 1",          "road 2",          "road 2",          "road 2",
 	"land 1",          "land 2",          "land 2",          "land 3",          "land 3",
 };
-int const k_transition_set_count = ELEMENTS_OF(k_names);
+int const          k_transition_set_count = ELEMENTS_OF(k_names);
 
 namespace
 {

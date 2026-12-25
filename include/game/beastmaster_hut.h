@@ -37,7 +37,7 @@ protected:
 	t_skill_set  m_preferred_skills;
 	t_skill_type m_skill;
 	t_bool_array m_visited_players;
-};
+}; // SIZE(t_beastmaster_hut, 0x7c)
 
 class t_witch_hut : public t_beastmaster_hut
 {
@@ -46,6 +46,6 @@ public:
 
 protected:
 	virtual t_skill_set const& get_default_available_skill_set();
-};
+}; // SIZE(t_witch_hut, 0x7c)
 
 #endif

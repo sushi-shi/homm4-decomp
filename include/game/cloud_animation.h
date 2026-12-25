@@ -26,7 +26,7 @@ protected:
 	void         end_animation();
 
 	t_combat_actor& m_actor;
-};
+}; // SIZE(t_cloud_animation, 0x54)
 
 // The position is the center of the cloud. Returns 0 if the cloud does not fit on the battlefield.
 t_cloud_animation* start_cloud_animation(t_combat_creature* creature, t_battlefield& battlefield,

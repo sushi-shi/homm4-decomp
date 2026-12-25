@@ -21,7 +21,7 @@ protected:
 
 private:
 	std::string m_name;
-};
+}; // SIZE(t_triggerable_event, 0x48)
 
 inline t_triggerable_event::~t_triggerable_event()
 {

@@ -130,7 +130,7 @@ public:
 	}
 	int         get_most_powerful_skill_power(t_skill_type skill) const;
 	int         get_move_cost(t_terrain_type terrain) const;
-	int get_movement() const
+	int         get_movement() const
 	{
 		return get_movement(is_boat());
 	}
@@ -240,7 +240,7 @@ protected:
 	t_adv_map_point m_initial_location;
 	t_patrol_type   m_patrol_type;
 	signed char     m_patrol_radius; // -1 without a limit
-};
+}; // SIZE(t_creature_array, 0x50)
 
 // Would the creatures of the two fit into one army?
 bool can_combine(t_creature_array const& left, t_creature_array const& right);

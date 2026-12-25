@@ -113,7 +113,7 @@ namespace
 	{
 	public:
 		t_simple_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id, t_player_color color);
-	};
+	}; // SIZE(t_simple_icon_window, 0xd0)
 
 	// Evidence: an ordinary function in the debug build. It is expanded everywhere.
 	t_simple_icon_window::t_simple_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id,
@@ -130,7 +130,7 @@ namespace
 
 	private:
 		static t_icon_layer_id get_flag_layer_id(t_player_color color);
-	};
+	}; // SIZE(t_flagged_icon_window, 0xc4)
 
 	VA(0x006fdc30, 0x25a)
 	t_flagged_icon_window::t_flagged_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id,
@@ -321,19 +321,19 @@ namespace
 		           t_screen_point const& viewport_pos, int level, int team, t_handler_1<t_screen_point const&> move_handler);
 
 		t_adventure_map const& get_adventure_map() const;
-		t_screen_rect  get_map_view_rect() const;
-		int            get_view_level() const;
-		t_screen_point get_viewport_pos() const;
-		t_screen_point get_viewport_size() const;
-		t_screen_point get_viewport_size(t_zoom_level zoom_level) const;
-		t_zoom_level   get_zoom_level() const;
-		virtual void left_button_down(t_mouse_event const& event);
-		virtual void left_button_up(t_mouse_event const& event);
-		virtual void mouse_move(t_mouse_event const& event);
-		void         move_viewport(t_screen_point const& point);
-		virtual void paint(t_paint_surface& surface);
-		void         set_view_level(int level);
-		void         set_zoom_level(t_zoom_level zoom_level, t_screen_point const& viewport_pos);
+		t_screen_rect          get_map_view_rect() const;
+		int                    get_view_level() const;
+		t_screen_point         get_viewport_pos() const;
+		t_screen_point         get_viewport_size() const;
+		t_screen_point         get_viewport_size(t_zoom_level zoom_level) const;
+		t_zoom_level           get_zoom_level() const;
+		virtual void           left_button_down(t_mouse_event const& event);
+		virtual void           left_button_up(t_mouse_event const& event);
+		virtual void           mouse_move(t_mouse_event const& event);
+		void                   move_viewport(t_screen_point const& point);
+		virtual void           paint(t_paint_surface& surface);
+		void                   set_view_level(int level);
+		void                   set_zoom_level(t_zoom_level zoom_level, t_screen_point const& viewport_pos);
 
 	private:
 		struct t_icon_info
@@ -341,7 +341,7 @@ namespace
 			t_counted_ptr<t_window> window;
 			t_screen_point          pos; // on the map
 			int                     level;
-		};
+		}; // SIZE(t_icon_info, 0x10)
 
 		struct t_zoom_level_properties
 		{
@@ -359,17 +359,17 @@ namespace
 		// The upper left corner of the view stands here in the buffer. What would lie beyond its
 		// right or its lower edge continues at the opposite one, so only the new strips are
 		// drawn when the view moves.
-		t_screen_point                               m_buffer_origin;
+		t_screen_point                                  m_buffer_origin;
 		t_owned_ptr<t_abstract_bitmap<unsigned short> > m_buffer;
-		t_scaled_adventure_map_drawer                m_map_drawer;
-		std::vector<t_icon_info>                     m_icons;
-		t_adventure_map const&                       m_adventure_map;
-		t_handler_1<t_screen_point const&>           m_move_handler;
-		t_screen_point                               m_viewport_pos; // on the map
-		t_zoom_level                                 m_zoom_level;
-		bool                                         m_is_dragging;
-		t_screen_point                               m_drag_point; // where the mouse was, on the screen
-	};
+		t_scaled_adventure_map_drawer                   m_map_drawer;
+		std::vector<t_icon_info>                        m_icons;
+		t_adventure_map const&                          m_adventure_map;
+		t_handler_1<t_screen_point const&>              m_move_handler;
+		t_screen_point                                  m_viewport_pos; // on the map
+		t_zoom_level                                    m_zoom_level;
+		bool                                            m_is_dragging;
+		t_screen_point                                  m_drag_point; // where the mouse was, on the screen
+	}; // SIZE(t_map_pane, 0x104)
 
 	DATA(0x00987b5c)
 	t_map_pane::t_zoom_level_properties const t_map_pane::k_zoom_level_properties_array[k_zoom_level_count] = {
@@ -712,8 +712,8 @@ namespace
 	void t_map_pane::drag(t_screen_point const& point)
 	{
 		t_scaled_adventure_map_drawer::t_scale map_scale = k_zoom_level_properties_array[m_zoom_level].scale;
-		t_screen_point offset = m_drag_point - point;
-		t_screen_point viewport_pos = unscale(scale(m_viewport_pos, map_scale) + offset, map_scale);
+		t_screen_point                         offset = m_drag_point - point;
+		t_screen_point                         viewport_pos = unscale(scale(m_viewport_pos, map_scale) + offset, map_scale);
 
 		m_drag_point = point;
 		m_move_handler(viewport_pos);
@@ -837,7 +837,7 @@ namespace
 		bool                                         m_is_dragging;
 		t_handler_1<t_screen_point const&>           m_move_handler;
 		t_owned_ptr<t_mini_map_renderer>             m_renderer;
-	};
+	}; // SIZE(t_mini_map_pane, 0xe0)
 
 	VA(0x006ffa50, 0x216)
 	t_mini_map_pane::t_mini_map_pane(t_screen_rect const& rect, t_window* parent, t_adventure_map const& adventure_map,
@@ -1047,7 +1047,7 @@ private:
 	t_counted_ptr<t_button>        m_underground_button;
 	t_button_group                 m_zoom_buttons;
 	t_cached_ptr<t_bitmap_group>   m_zoom_bitmaps;
-};
+}; // SIZE(t_impl, 0x34)
 
 VA(0x00700300, 0x3c1)
 t_view_world_dialog::t_impl::t_impl(t_view_world_dialog& dialog, t_adventure_map const& adventure_map,

@@ -14,6 +14,6 @@ class t_spell_ai_importance_map : public std::map<t_spell, t_ai_importance>
 public:
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
-};
+}; // SIZE(t_spell_ai_importance_map, 0x10)
 
 #endif

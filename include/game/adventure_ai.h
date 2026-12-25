@@ -59,25 +59,25 @@ class t_adv_ai_data_cache
 public:
 	t_adv_ai_data_cache();
 
-	float                           get_ai_value(t_creature_array const* army);
-	float                           get_ai_value(t_creature_stack const* stack);
-	float                           get_ai_value(t_town const* town);
-	int                             get_alignment_modifier(t_creature_array const* army, t_town_type alignment);
+	float                                 get_ai_value(t_creature_array const* army);
+	float                                 get_ai_value(t_creature_stack const* stack);
+	float                                 get_ai_value(t_town const* town);
+	int                                   get_alignment_modifier(t_creature_array const* army, t_town_type alignment);
 	t_int_array<k_town_type_count> const& get_alignment_modifiers(t_creature_array const* army);
 	// The places that the army can attack in its next turn.
 	std::list<t_adv_map_point> const& get_danger_points(t_adventure_map* map, t_creature_array* army);
 	// The places near the object.
 	std::list<t_adv_map_point> const& get_value_points(t_adventure_map* map, t_adventure_object const* object, t_player* player);
-	void                            reset_ai_value(t_creature_array const* army);
-	void                            reset_ai_value(t_creature_stack const* stack);
-	void                            reset_ai_value(t_town const* town);
-	void                            reset_army();
-	void                            reset_danger();
-	void                            reset_player();
-	float                           value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender,
-	                                                     bool at_attacker);
-	float                           value_of_combat(t_creature_array const& attacker, t_creature_array const& defender);
-	float                           value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
+	void                              reset_ai_value(t_creature_array const* army);
+	void                              reset_ai_value(t_creature_stack const* stack);
+	void                              reset_ai_value(t_town const* town);
+	void                              reset_army();
+	void                              reset_danger();
+	void                              reset_player();
+	float                             value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender,
+	                                                       bool at_attacker);
+	float                             value_of_combat(t_creature_array const& attacker, t_creature_array const& defender);
+	float value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
 
 private:
 	struct t_distance_point
@@ -102,16 +102,16 @@ private:
 	typedef std::map<t_creature_array_pair, float, t_compare_creature_array_pair>           t_pair_value_map;
 
 	std::map<t_creature_array const*, t_int_array<k_town_type_count> > m_alignment_modifiers;
-	std::map<t_creature_array const*, float>                         m_army_values;
-	t_pair_value_map                                                 m_combat_values;
-	t_pair_value_map                                                 m_combat_losses;
-	std::map<t_creature_array const*, std::list<t_adv_map_point> >   m_danger_points;
-	std::map<t_creature_array const*, t_distance_map_info>           m_distance_maps;
-	std::map<t_creature_stack const*, float>                         m_stack_values;
-	t_pair_value_map                                                 m_swap_values;
-	std::map<t_town const*, float>                                   m_town_values;
-	std::map<t_adventure_object const*, std::list<t_adv_map_point> > m_value_points;
-};
+	std::map<t_creature_array const*, float>                           m_army_values;
+	t_pair_value_map                                                   m_combat_values;
+	t_pair_value_map                                                   m_combat_losses;
+	std::map<t_creature_array const*, std::list<t_adv_map_point> >     m_danger_points;
+	std::map<t_creature_array const*, t_distance_map_info>             m_distance_maps;
+	std::map<t_creature_stack const*, float>                           m_stack_values;
+	t_pair_value_map                                                   m_swap_values;
+	std::map<t_town const*, float>                                     m_town_values;
+	std::map<t_adventure_object const*, std::list<t_adv_map_point> >   m_value_points;
+}; // SIZE(t_adv_ai_data_cache, 0xa0)
 
 class t_adventure_ai
 {
@@ -119,42 +119,42 @@ public:
 	t_adventure_ai(t_adventure_map& map);
 	~t_adventure_ai();
 
-	t_army*                 get_army(); // the current one; a garrison marches out of its town for it
-	t_adv_ai_data_cache&    get_cache() const
+	t_army*                     get_army(); // the current one; a garrison marches out of its town for it
+	t_adv_ai_data_cache&        get_cache() const
 	{
 		return m_cache;
 	}
-	int                     get_buildable_mage_guild_level() const;
-	t_adventure_path const& get_current_path() const; // of the army that it moves
-	void                    set_current_path(t_adventure_path const& path);
+	int                         get_buildable_mage_guild_level() const;
+	t_adventure_path const&     get_current_path() const; // of the army that it moves
+	void                        set_current_path(t_adventure_path const& path);
 	std::vector<t_spell> const& get_damage_spells() const;
-	int                     get_hero_count() const;
-	float                   get_land_coverage() const;  // the part of the map that is land
-	float                   get_rough_coverage() const; // the part of the map where an army moves slowly
-	t_material_array const& get_boat_cost() const
+	int                         get_hero_count() const;
+	float                       get_land_coverage() const;  // the part of the map that is land
+	float                       get_rough_coverage() const; // the part of the map where an army moves slowly
+	t_material_array const&     get_boat_cost() const
 	{
 		return m_ship_cost;
 	}
-	float                   get_ship_construction_barrier() const;
-	t_material_array const& get_ship_cost() const;
-	int                     get_spell_immunity_levels() const;
-	bool                    consider_alternate_destinations(bool clear_paths); // while an army moves
-	void                    do_neutral_player();
-	void                    do_turn(t_adventure_frame* frame);
-	void                    halt_movement();
-	bool                    ignore_pathing_danger() const;
-	bool                    impending_defeat() const;
-	bool                    moving_last_army() const
+	float                       get_ship_construction_barrier() const;
+	t_material_array const&     get_ship_cost() const;
+	int                         get_spell_immunity_levels() const;
+	bool                        consider_alternate_destinations(bool clear_paths); // while an army moves
+	void                        do_neutral_player();
+	void                        do_turn(t_adventure_frame* frame);
+	void                        halt_movement();
+	bool                        ignore_pathing_danger() const;
+	bool                        impending_defeat() const;
+	bool                        moving_last_army() const
 	{
 		return m_moving_last_army;
 	}
-	bool                    read(std::streambuf& stream, int version);
-	void                    reset_danger();
-	void                    start_game();
-	void                    visit_town(t_town& town, t_creature_array& army);
-	bool                    write(std::streambuf& stream) const;
-	float                   scale_for_aggression(t_player const* player, t_player const* victim) const; // 0 for an ally
-	float                   scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
+	bool                        read(std::streambuf& stream, int version);
+	void                        reset_danger();
+	void                        start_game();
+	void                        visit_town(t_town& town, t_creature_array& army);
+	bool                        write(std::streambuf& stream) const;
+	float                       scale_for_aggression(t_player const* player, t_player const* victim) const; // 0 for an ally
+	float                       scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
 
 protected:
 	enum t_wander_target
@@ -164,50 +164,50 @@ protected:
 		k_wander_enemy
 	};
 
-	void  apply_trim(int step, int last_step, t_adv_map_point const& destination);
-	void  attempt_move(t_adv_map_point const& destination, bool can_change);
-	void  build_danger_map();
-	void  build_damage_spell_list();
-	void  calculate_land_coverage();
-	void  calculate_spell_immunity_levels();
-	void  calculate_threat();
-	int   calculate_value_of_alt_location(t_adv_map_point const& point, float& value);
-	float calculate_value_of_location(t_adv_map_point const& point);
-	bool  can_create_army() const;
-	bool  choose_alternate_destination(t_adv_map_point& destination, float& value);
-	bool  choose_destination(int movement, t_adv_map_point& destination, float& value);
-	void  clear_danger_map();
-	void  clear_shipyards();
-	void  clear_value_map();
-	void  consider_army_creation();
-	void  consider_building_options();
-	void  consider_caravans();
-	void  consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwelling, t_town_list& towns);
-	void  consider_town_caravans(t_town_list& towns);
-	void  convert_town_values_to_scaling_factors(int count, std::vector<float>& values);
-	void  count_assets();
-	void  end_turn();
-	void  find_potential_destinations(std::vector<t_adv_map_point>& destinations, int movement, bool keep_values);
-	bool  get_next_army(); // the weakest that can still move
-	void  get_point_indices(t_adv_map_point const& point, int& danger_index, int& value_index); // for the two maps
-	float get_product_value(t_town* town, t_town_building building);
-	void  apply_value_of_building_prerequisites(t_town* town, float* values);
-	void  log_path(int trimmed_step);
-	void  mark_army_on_danger_map(t_creature_array* army, bool count_bounty);
-	void  mark_object_on_value_map(t_adventure_object const& object, float value);
-	void  mark_shipyards();
-	void  move_current_army();
-	void  process_garrisoned_army();
-	void  process_guarding_army(t_army& army);
-	void  process_wandering_army(t_army& army);
-	void  reinforce_threatened_town(t_counted_ptr<t_town> town);
-	void  reinforce_threatened_towns();
+	void            apply_trim(int step, int last_step, t_adv_map_point const& destination);
+	void            attempt_move(t_adv_map_point const& destination, bool can_change);
+	void            build_danger_map();
+	void            build_damage_spell_list();
+	void            calculate_land_coverage();
+	void            calculate_spell_immunity_levels();
+	void            calculate_threat();
+	int             calculate_value_of_alt_location(t_adv_map_point const& point, float& value);
+	float           calculate_value_of_location(t_adv_map_point const& point);
+	bool            can_create_army() const;
+	bool            choose_alternate_destination(t_adv_map_point& destination, float& value);
+	bool            choose_destination(int movement, t_adv_map_point& destination, float& value);
+	void            clear_danger_map();
+	void            clear_shipyards();
+	void            clear_value_map();
+	void            consider_army_creation();
+	void            consider_building_options();
+	void            consider_caravans();
+	void            consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwelling, t_town_list& towns);
+	void            consider_town_caravans(t_town_list& towns);
+	void            convert_town_values_to_scaling_factors(int count, std::vector<float>& values);
+	void            count_assets();
+	void            end_turn();
+	void            find_potential_destinations(std::vector<t_adv_map_point>& destinations, int movement, bool keep_values);
+	bool            get_next_army(); // the weakest that can still move
+	void            get_point_indices(t_adv_map_point const& point, int& danger_index, int& value_index); // for the two maps
+	float           get_product_value(t_town* town, t_town_building building);
+	void            apply_value_of_building_prerequisites(t_town* town, float* values);
+	void            log_path(int trimmed_step);
+	void            mark_army_on_danger_map(t_creature_array* army, bool count_bounty);
+	void            mark_object_on_value_map(t_adventure_object const& object, float value);
+	void            mark_shipyards();
+	void            move_current_army();
+	void            process_garrisoned_army();
+	void            process_guarding_army(t_army& army);
+	void            process_wandering_army(t_army& army);
+	void            reinforce_threatened_town(t_counted_ptr<t_town> town);
+	void            reinforce_threatened_towns();
 	t_wander_target select_wandering_destination(t_army& army, int direction, int movement, bool only_enemies,
 	                                             bool any_direction, int& new_direction);
-	void  set_current_army(t_creature_array* army, bool build_map);
-	bool  skip_danger_validation(t_creature_array* army) const;
-	void  start_turn();
-	void  trim_path(t_adv_map_point const& destination);
+	void            set_current_army(t_creature_array* army, bool build_map);
+	bool            skip_danger_validation(t_creature_array* army) const;
+	void            start_turn();
+	void            trim_path(t_adv_map_point const& destination);
 
 private:
 	t_adv_map_point                   m_alternate_destination;
@@ -257,7 +257,7 @@ private:
 	int                               m_ship_cost_value;
 	bool                              m_town_is_threatened;
 	std::vector<float>                m_value_map; // by get_map_index()
-};
+}; // SIZE(t_adventure_ai, 0x348)
 
 // An army that only the computer thinks of: it is of a player, but does not stand on the map.
 class t_ai_army : public t_creature_array
@@ -272,7 +272,7 @@ public:
 private:
 	t_adventure_map* m_map;
 	t_player*        m_player;
-};
+}; // SIZE(t_ai_army, 0x58)
 
 // The place of a cell in the maps of the computer player, such as t_danger_map.
 int get_map_index(t_adventure_map& map, t_adv_map_point const& point);

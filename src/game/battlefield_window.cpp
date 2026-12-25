@@ -102,12 +102,12 @@ namespace
 	std::auto_ptr<t_abstract_bitmap<unsigned short> > t_bitmap16_scaler::operator()()
 	{
 		std::auto_ptr<t_abstract_bitmap<unsigned short> > result(new t_memory_bitmap<unsigned short>(m_dest_size.x, m_dest_size.y));
-		unsigned short*       dest = result->get_data_ptr();
-		int                   y = 0;
-		int                   dest_y = 0;
-		unsigned short const* source;
-		int                   next_y;
-		int                   height;
+		unsigned short*                                   dest = result->get_data_ptr();
+		int                                               y = 0;
+		int                                               dest_y = 0;
+		unsigned short const*                             source;
+		int                                               next_y;
+		int                                               height;
 
 		for (source = m_source.get_data_ptr(); y < m_grid_size.y; y = next_y, source = m_source.advance_line(source))
 		{

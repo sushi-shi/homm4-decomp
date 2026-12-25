@@ -25,6 +25,6 @@ protected:
 	t_adv_map_point  m_position;
 	t_adventure_map* m_map;
 	int              m_player_number;
-};
+}; // SIZE(t_creature_array_wrapper, 0x74)
 
 #endif

@@ -16,7 +16,7 @@ public:
 protected:
 	virtual char const*      get_prefix() const;
 	virtual t_bitmap_raw_16* do_read(std::streambuf& stream, t_progress_handler* handler);
-};
+}; // SIZE(t_bitmap_raw_cache_data, 0x48)
 
 VA(0x00599a40, 0x6)
 char const* t_bitmap_raw_cache_data::get_prefix() const

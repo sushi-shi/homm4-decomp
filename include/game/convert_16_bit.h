@@ -18,7 +18,7 @@ public:
 	virtual ~t_pixel_mask_viewer();
 
 	virtual void on_pixel_masks_changed() = 0;
-};
+}; // SIZE(t_pixel_mask_viewer, 0x4)
 
 // The bits of each color, and how far a color of 8 bits is shifted: red and green to the
 // left, blue to the right.

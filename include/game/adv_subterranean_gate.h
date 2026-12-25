@@ -32,6 +32,6 @@ public:
 private:
 	t_counted_ptr<t_adv_subterranean_gate> m_exit;
 	unsigned int                           m_exit_id; // the number of the exit in a saved game, 0 for none
-};
+}; // SIZE(t_adv_subterranean_gate, 0x70)
 
 #endif

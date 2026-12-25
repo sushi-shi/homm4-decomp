@@ -26,6 +26,6 @@ protected:
 	t_combat_actor&               m_actor;
 	t_handler                     m_handler; // called once, at the key frame
 	t_counted_ptr<t_combat_spell> m_spell;   // lives as long as the animation
-};
+}; // SIZE(t_spell_actor_animation, 0x5c)
 
 #endif

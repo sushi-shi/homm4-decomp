@@ -24,6 +24,6 @@ public:
 
 private:
 	std::vector<t_artifact_type> m_potions;
-};
+}; // SIZE(t_adv_medicine_wagon, 0x68)
 
 #endif

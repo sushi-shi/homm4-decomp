@@ -147,13 +147,13 @@ VA(0x0050c050, 0x22b)
 static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells, bool defender_casts_spells,
                           t_simulated_creature_list& creatures)
 {
-	t_combat_window*        window = battlefield.get_combat_window();
-	t_combat_context const& context = *window->get_context();
-	t_simulated_combat      combat(battlefield.get_armies(), battlefield.get_players(), context.get_town(),
-	                               context.get_location(), battlefield.is_sea_battle(), battlefield.get_grail_data(false),
-	                               battlefield.get_magic_dampener_bonus(false), battlefield.get_grail_data(true),
-	                               battlefield.get_magic_dampener_bonus(true), battlefield.get_escape_data());
-	t_simulated_creature_index       data;
+	t_combat_window*           window = battlefield.get_combat_window();
+	t_combat_context const&    context = *window->get_context();
+	t_simulated_combat         combat(battlefield.get_armies(), battlefield.get_players(), context.get_town(),
+	                                  context.get_location(), battlefield.is_sea_battle(), battlefield.get_grail_data(false),
+	                                  battlefield.get_magic_dampener_bonus(false), battlefield.get_grail_data(true),
+	                                  battlefield.get_magic_dampener_bonus(true), battlefield.get_escape_data());
+	t_simulated_creature_index data;
 	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 
@@ -1203,9 +1203,9 @@ static void mark_multi_headed_attacks(t_battlefield& battlefield, t_isometric_ma
 	int                                    arc = enemy.get_arc_attack();
 	int                                    range
 		= enemy.has_ability(k_ability_arc_breath_attack) + enemy.get_attack_range() != 0 ? k_breath_range : 2;
-	int                   size = enemy.get_footprint_size() + range * 2;
-	t_attack_angle_list   angles;
-	t_isometric_map<bool> is_marked(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);
+	int                                    size = enemy.get_footprint_size() + range * 2;
+	t_attack_angle_list                    angles;
+	t_isometric_map<bool>                  is_marked(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);
 
 	for (; iter != end; ++iter)
 	{

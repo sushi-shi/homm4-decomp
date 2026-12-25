@@ -36,7 +36,7 @@ class t_script_expression_day : public t_script_simple_expression<t_abstract_scr
 {
 public:
 	virtual int evaluate(t_expression_context_global const& context) const;
-};
+}; // SIZE(t_script_expression_day, 0x8)
 
 template <>
 class t_script_numeric_expression<k_expression_day>
@@ -49,7 +49,7 @@ class t_script_expression_day_of_week : public t_script_simple_expression<t_abst
 {
 public:
 	virtual int evaluate(t_expression_context_global const& context) const;
-};
+}; // SIZE(t_script_expression_day_of_week, 0x8)
 
 template <>
 class t_script_numeric_expression<k_expression_day_of_week>
@@ -62,7 +62,7 @@ class t_script_expression_week : public t_script_simple_expression<t_abstract_sc
 {
 public:
 	virtual int evaluate(t_expression_context_global const& context) const;
-};
+}; // SIZE(t_script_expression_week, 0x8)
 
 template <>
 class t_script_numeric_expression<k_expression_week>
@@ -75,7 +75,7 @@ class t_script_expression_week_of_month : public t_script_simple_expression<t_ab
 {
 public:
 	virtual int evaluate(t_expression_context_global const& context) const;
-};
+}; // SIZE(t_script_expression_week_of_month, 0x8)
 
 template <>
 class t_script_numeric_expression<k_expression_week_of_month>
@@ -88,7 +88,7 @@ class t_script_expression_month : public t_script_simple_expression<t_abstract_s
 {
 public:
 	virtual int evaluate(t_expression_context_global const& context) const;
-};
+}; // SIZE(t_script_expression_month, 0x8)
 
 template <>
 class t_script_numeric_expression<k_expression_month>
@@ -100,7 +100,7 @@ class t_script_expression_true : public t_script_simple_expression<t_abstract_sc
 {
 public:
 	virtual bool evaluate(t_expression_context_global const& context) const;
-};
+}; // SIZE(t_script_expression_true, 0x8)
 
 template <>
 class t_script_boolean_expression<k_expression_true>
@@ -112,7 +112,7 @@ class t_script_expression_false : public t_script_simple_expression<t_abstract_s
 {
 public:
 	virtual bool evaluate(t_expression_context_global const& context) const;
-};
+}; // SIZE(t_script_expression_false, 0x8)
 
 template <>
 class t_script_boolean_expression<k_expression_false>

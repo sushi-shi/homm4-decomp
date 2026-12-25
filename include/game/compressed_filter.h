@@ -58,7 +58,7 @@ public:
 		friend class t_inflate_filter;
 
 		t_data_error();
-	};
+	}; // SIZE(t_data_error, 0x1c)
 
 	t_inflate_filter(std::streambuf& stream, long compression = k_default_compression);
 	virtual ~t_inflate_filter();
@@ -114,6 +114,6 @@ private:
 	bool                m_at_end;
 	bool                m_is_inflating;
 	bool                m_is_open;
-};
+}; // SIZE(t_inflate_filter, 0x8c)
 
 #endif

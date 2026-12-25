@@ -13,6 +13,6 @@ class t_combat_creature;
 
 class t_combat_creature_list : public std::list<t_counted_ptr<t_combat_creature> >
 {
-};
+}; // SIZE(t_combat_creature_list, 0xc)
 
 #endif

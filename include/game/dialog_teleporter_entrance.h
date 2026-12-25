@@ -57,6 +57,6 @@ protected:
 	std::vector<t_screen_point>            m_marker_positions;
 	t_scrollbar*                           m_scrollbar;
 	int                                    m_selected_map;
-};
+}; // SIZE(t_dialog_teleporter_entrance, 0x170)
 
 #endif

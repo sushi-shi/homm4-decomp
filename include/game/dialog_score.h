@@ -40,6 +40,6 @@ protected:
 	t_counted_ptr<t_window>           m_unknown_e4[2]; // Dead in retail (never read): the constructor clears them, nothing names them
 	t_final_scores                    m_scores;
 	int                               m_team;
-};
+}; // SIZE(t_score_dialog, 0x16c)
 
 #endif

@@ -35,7 +35,7 @@ namespace
 
 		t_creature_info_window* m_window;
 		int                     m_slot;
-	};
+	}; // SIZE(t_portrait_window, 0xcc)
 }
 
 DATA(0x00a64810)

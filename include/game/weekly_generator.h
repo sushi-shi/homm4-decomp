@@ -42,7 +42,7 @@ protected:
 private:
 	t_material_amount m_production; // of this week, which may be gold instead
 	int               m_days_left;  // 0 if the material is ready
-};
+}; // SIZE(t_weekly_generator, 0x80)
 
 // Becomes a generator of any material but gold.
 class t_random_weekly_generator : public t_owned_scriptable_adv_object
@@ -52,6 +52,6 @@ public:
 
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
-};
+}; // SIZE(t_random_weekly_generator, 0x74)
 
 #endif

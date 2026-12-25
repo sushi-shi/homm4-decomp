@@ -66,7 +66,7 @@ struct t_map_rect_2d
 
 	t_map_point_2d top_left;
 	t_map_point_2d bottom_right;
-};
+}; // SIZE(t_map_rect_2d, 0x10)
 
 inline bool operator==(t_map_rect_2d const& left, t_map_rect_2d const& right)
 {

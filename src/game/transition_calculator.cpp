@@ -87,7 +87,7 @@ int const k_corner_count = 4;
 
 // The numbers of the masks by the codes of the transitions.
 std::vector<unsigned char> g_transition_ids[k_tile_code_count];
-unsigned char g_corner_transitions[k_corner_count];
+unsigned char              g_corner_transitions[k_corner_count];
 
 // The numbers of the transitions around a tile, of one byte for each kind of terrain.
 class t_terrain_mask_code_array
@@ -365,7 +365,7 @@ struct t_terrain_transition_traits : public t_terrain_transition_traits_base
 	}
 	static t_full_terrain_type get_type(t_abstract_tile const* tile);
 	static t_full_terrain_type get_type(t_terrain_transition const& transition);
-	static void set_type(t_terrain_transition& transition, t_full_terrain_type type)
+	static void                set_type(t_terrain_transition& transition, t_full_terrain_type type)
 	{
 		transition.set_terrain(type);
 		transition.set_terrain_subtype(type.get_subtype());
@@ -389,7 +389,7 @@ struct t_road_transition_traits : public t_terrain_transition_traits_base
 	}
 	static t_road_type get_type(t_abstract_tile const* tile);
 	static t_road_type get_type(t_road_transition const& transition);
-	static void set_type(t_road_transition& transition, t_road_type type)
+	static void        set_type(t_road_transition& transition, t_road_type type)
 	{
 		transition.set_road_type(type);
 	}
@@ -434,10 +434,10 @@ struct t_shroud_transition_traits
 		assert(evaluation_num >= 0 && evaluation_num < k_tile_visibility_count);
 		return static_cast<t_tile_visibility>(evaluation_num);
 	}
-	static t_shroud_tile get_tile(t_shroud_map const& map, t_level_map_point_2d const& point, t_direction direction);
+	static t_shroud_tile     get_tile(t_shroud_map const& map, t_level_map_point_2d const& point, t_direction direction);
 	static t_tile_visibility get_type(t_shroud_tile tile);
 	static t_tile_visibility get_type(t_shroud_transition const& transition);
-	static void set_type(t_shroud_transition& transition, t_tile_visibility type)
+	static void              set_type(t_shroud_transition& transition, t_tile_visibility type)
 	{
 		transition.set_visibility(type);
 	}

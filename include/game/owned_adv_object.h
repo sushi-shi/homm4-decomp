@@ -48,6 +48,6 @@ protected:
 	int            m_owner;
 	t_player_color m_initial_color; // the owner that the map gives, until the map is ready to number the players
 	int            m_scouting_range;
-};
+}; // SIZE(t_owned_adv_object, 0x64)
 
 #endif

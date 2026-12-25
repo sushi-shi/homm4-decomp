@@ -95,6 +95,6 @@ private:
 	std::vector<t_counted_ptr<t_ownable_timed_event> >       m_timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;
 	bool                                                     m_can_remove_garrison; // the owner may take the creatures away
-};
+}; // SIZE(t_ownable_garrisonable_adv_object, 0xf0)
 
 #endif

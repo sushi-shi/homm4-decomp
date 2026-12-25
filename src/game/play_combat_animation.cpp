@@ -69,9 +69,9 @@ void t_play_combat_animation::set_reverse(bool reverse)
 VA(0x007dcf60, 0x3a9)
 void t_play_combat_animation::on_idle()
 {
-	unsigned long                          now = get_time();
-	unsigned long                          time = get_next_time() - get_delay();
-	t_battlefield&                         battlefield = m_battlefield;
+	unsigned long                           now = get_time();
+	unsigned long                           time = get_next_time() - get_delay();
+	t_battlefield&                          battlefield = m_battlefield;
 	t_counted_ptr<t_counted_idle_processor> self(this); // the creature lets it go
 
 	if (m_creature->is_active(k_spell_frozen))

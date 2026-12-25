@@ -47,6 +47,6 @@ private:
 	t_map_rect_2d                  m_bounds; // of the cells that were set
 	std::vector<unsigned short>    m_colors;
 	t_isometric_map<unsigned char> m_cells;
-};
+}; // SIZE(t_combat_area_shader_map, 0x4c)
 
 #endif

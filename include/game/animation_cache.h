@@ -21,6 +21,6 @@ protected:
 		: t_conversion_cache<t_animation_24, t_animation>(data)
 	{
 	}
-};
+}; // SIZE(t_animation_cache, 0xc)
 
 #endif

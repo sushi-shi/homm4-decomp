@@ -35,6 +35,6 @@ protected:
 
 	bool                    m_handling_event;
 	t_counted_ptr<t_window> m_window_under_mouse;
-};
+}; // SIZE(t_popup_window, 0xcc)
 
 #endif

@@ -38,7 +38,7 @@ protected:
 	virtual t_mouse_window* get_spell_cursor() const;
 
 	t_counted_ptr<t_combat_creature> m_target;
-};
+}; // SIZE(t_combat_spell_single_target, 0x3c)
 
 double get_poison_value(t_combat_creature const& target, int poison);
 // The spell points for the dearest spell that the creature can cast, at least 1.

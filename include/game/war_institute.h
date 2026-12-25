@@ -35,6 +35,6 @@ protected:
 
 	t_skill_set m_allowed_skills;
 	t_skill_set m_preferred_skills;
-};
+}; // SIZE(t_war_institute, 0x6c)
 
 #endif

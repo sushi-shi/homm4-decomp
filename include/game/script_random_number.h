@@ -31,7 +31,7 @@ private:
 
 	int m_min_value;
 	int m_max_value;
-};
+}; // SIZE(t_script_random_number, 0x10)
 
 template <>
 class t_script_numeric_expression<k_expression_random_number>

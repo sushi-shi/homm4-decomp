@@ -30,7 +30,7 @@ public:
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual bool trigger_event(t_army& army);
 	virtual bool write(std::streambuf& stream) const;
-};
+}; // SIZE(t_quest_gate, 0xa8)
 
 // A place with a second script, for the end of the quest.
 class t_quest_site : public t_quest_origin_site
@@ -49,14 +49,14 @@ protected:
 	bool                            read_completion_script(std::streambuf& stream, int version);
 	bool                            read_completion_script_from_map(std::streambuf& stream);
 	bool                            read_data(std::streambuf& stream, int* script_version);
-	bool read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, int version);
-	bool read_version(std::streambuf& stream, int version, int* script_version);
-	bool write_impl(std::streambuf& stream) const;
+	bool                            read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, int version);
+	bool                            read_version(std::streambuf& stream, int version, int* script_version);
+	bool                            write_impl(std::streambuf& stream) const;
 
 private:
 	std::string                             m_completion_question; // the player can say no
 	t_counted_ptr<t_abstract_script_action> m_completion_script;
-};
+}; // SIZE(t_quest_site, 0xbc)
 
 class t_quest_guard : public t_quest_site
 {
@@ -71,7 +71,7 @@ public:
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual bool write(std::streambuf& stream) const;
-};
+}; // SIZE(t_quest_guard, 0xbc)
 
 class t_seers_hut : public t_quest_site
 {
@@ -89,6 +89,6 @@ public:
 
 private:
 	std::string m_completed_text;
-};
+}; // SIZE(t_seers_hut, 0xcc)
 
 #endif

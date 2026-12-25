@@ -52,6 +52,6 @@ protected:
 	bool                         m_show_players;
 	bool                         m_show_human_players;
 	bool                         m_show_allies;
-};
+}; // SIZE(t_new_game_details_dialog, 0x108)
 
 #endif

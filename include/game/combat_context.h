@@ -53,7 +53,7 @@ public:
 	}
 	t_adventure_frame* get_adventure_frame() const; // 0 if the combat did not begin on an adventure map
 	t_adventure_map*   get_adventure_map() const;
-	t_creature_array* get_losses()
+	t_creature_array*  get_losses()
 	{
 		return m_losses;
 	}
@@ -103,6 +103,6 @@ protected:
 	t_creature_array                         m_losses[2];
 	t_town*                                  m_town;
 	bool                                     m_was_cursor_visible;
-};
+}; // SIZE(t_combat_context, 0xcc)
 
 #endif

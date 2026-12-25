@@ -44,7 +44,7 @@ public:
 		~t_abstract_tile_map()
 		{
 		}
-	};
+	}; // SIZE(t_abstract_tile_map, 0x4)
 
 	class t_metatile_info;
 	class t_tile_info;
@@ -62,7 +62,7 @@ private:
 	class t_impl;
 
 	t_owned_ptr<t_impl> m_impl;
-};
+}; // SIZE(t_metatile_map, 0x8)
 
 // Which texture a metatile shows, for each kind of ground that a tile of it can have.
 class t_metatile_map::t_metatile_info
@@ -110,7 +110,7 @@ private:
 	int            m_road_texture_nums[k_road_type_count - 1];
 	int            m_terrain_texture_nums[k_terrain_count][2];
 	t_map_point_2d m_offset;
-};
+}; // SIZE(t_metatile_info, 0xac)
 
 // The metatiles that show on a tile, from the lowest to the highest.
 class t_metatile_map::t_tile_info

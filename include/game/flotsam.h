@@ -20,6 +20,6 @@ public:
 private:
 	int m_gold;
 	int m_wood;
-};
+}; // SIZE(t_flotsam, 0x60)
 
 #endif

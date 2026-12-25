@@ -25,7 +25,7 @@ public:
 
 private:
 	t_material_amount m_contents;
-};
+}; // SIZE(t_material_pile, 0x60)
 
 // Puts a pile of any material in its place.
 class t_random_material_pile : public t_stationary_adventure_object
@@ -34,6 +34,6 @@ public:
 	t_random_material_pile(std::string const& model_name);
 
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-};
+}; // SIZE(t_random_material_pile, 0x58)
 
 #endif

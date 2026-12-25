@@ -13,7 +13,7 @@ public:
 
 	// Returns the number of bytes, 0 at the end.
 	virtual long read(void* data, long size) = 0;
-};
+}; // SIZE(t_mp3_data, 0x4)
 
 class t_mp3_stream : public t_sound_stream
 {
@@ -41,6 +41,6 @@ private:
 
 	static bool g_Miles_is_initialized;
 	static bool g_ASI_is_intitalized;
-};
+}; // SIZE(t_mp3_stream, 0x10)
 
 #endif

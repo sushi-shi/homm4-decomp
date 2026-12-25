@@ -34,6 +34,6 @@ protected:
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_cached_ptr<t_bitmap_group> m_difficulty_icons;
-};
+}; // SIZE(t_scenario_info_window, 0xdc)
 
 #endif

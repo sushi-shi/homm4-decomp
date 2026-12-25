@@ -18,6 +18,6 @@ private:
 	virtual void on_idle();
 
 	bool m_is_active; // the time of a message is running
-};
+}; // SIZE(t_combat_non_blocking_message_displayer, 0x44)
 
 #endif

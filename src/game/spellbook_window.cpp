@@ -533,9 +533,9 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 		{ "combat", &t_spellbook_window::combat_spells_click, has_combat, k_text_combat_hotkeys.c_str()[0] },
 		{ "items", &t_spellbook_window::items_click, has_spell_items, k_text_artifacts_hotkeys.c_str()[0] },
 	};
-	std::string      name;
-	t_toggle_button* tab;
-	int              i;
+	std::string         name;
+	t_toggle_button*    tab;
+	int                 i;
 
 	memset(m_has_tab, 0, sizeof(m_has_tab));
 	for (i = 0; i < ELEMENTS_OF(tabs); i++)

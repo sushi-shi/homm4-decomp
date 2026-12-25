@@ -69,8 +69,8 @@ t_army* find_nearest_owned_boat(t_adventure_map& map, int player_number, t_level
 			continue;
 
 		t_level_map_point_2d offset = army->get_position() - point;
-		int             distance = offset.row * offset.row + offset.column * offset.column;
-		int             level_distance = offset.level >= 0 ? offset.level : -offset.level;
+		int                  distance = offset.row * offset.row + offset.column * offset.column;
+		int                  level_distance = offset.level >= 0 ? offset.level : -offset.level;
 
 		if (result == 0 || level_distance < best_level_distance
 		    || (level_distance == best_level_distance && distance < best_distance))
@@ -159,7 +159,7 @@ private:
 	int                     m_caster;
 	t_adventure_frame&      m_frame;
 	t_spellbook_window_data m_data;
-};
+}; // SIZE(t_mire_targeter, 0x30)
 
 t_mire_targeter::t_mire_targeter(t_adventure_frame& frame, t_creature_array& army, int caster,
                                  t_spellbook_window_data const& data)

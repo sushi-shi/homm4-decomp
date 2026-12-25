@@ -29,7 +29,7 @@ protected:
 	virtual void add_icons(t_basic_dialog* dialog);
 
 	int m_bonus;
-};
+}; // SIZE(t_luck_object, 0x5c)
 
 class t_morale_object : public t_luck_object
 {
@@ -44,7 +44,7 @@ public:
 protected:
 	virtual void add_bonus(t_creature_stack& creature);
 	virtual void add_icons(t_basic_dialog* dialog);
-};
+}; // SIZE(t_morale_object, 0x5c)
 
 // Gives both.
 class t_adv_blattner_stone : public t_luck_object
@@ -60,7 +60,7 @@ public:
 protected:
 	virtual void add_bonus(t_creature_stack& creature);
 	virtual void add_icons(t_basic_dialog* dialog);
-};
+}; // SIZE(t_adv_blattner_stone, 0x5c)
 
 // Gives one of the two, by chance.
 class t_adv_idol_of_fortune : public t_luck_object
@@ -79,6 +79,6 @@ protected:
 	virtual void add_icons(t_basic_dialog* dialog);
 
 	bool m_gives_luck; // to the present visitor
-};
+}; // SIZE(t_adv_idol_of_fortune, 0x60)
 
 #endif

@@ -83,7 +83,7 @@ private:
 	int            m_height;
 	int            m_key_frames[k_combat_actor_action_count]; // the frame in which a blow or shot takes effect
 	t_map_point_3d m_missile_origins[k_direction_count];
-};
+}; // SIZE(t_combat_actor_model_definition, 0x900)
 
 template <>
 class t_resource_traits<t_combat_actor_model_definition>

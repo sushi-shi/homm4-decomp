@@ -44,6 +44,6 @@ protected:
 	int            m_material_count; // in the lists of the names so far
 	int            m_creature_count;
 	t_replacements m_replacements;
-};
+}; // SIZE(t_keyword_replacer, 0x1c)
 
 #endif

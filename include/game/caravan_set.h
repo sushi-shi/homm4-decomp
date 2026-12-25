@@ -26,6 +26,6 @@ public:
 	}
 	iterator       get_lower_bound_of_destination(t_town* town);
 	const_iterator get_lower_bound_of_destination(t_town* town) const;
-};
+}; // SIZE(t_caravan_set, 0x10)
 
 #endif

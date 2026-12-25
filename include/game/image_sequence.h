@@ -199,7 +199,7 @@ public:
 	}
 
 protected:
-	virtual void delete_layer(unsigned long layer_index);
+	virtual void          delete_layer(unsigned long layer_index);
 	t_bitmap_layer const* get_frame_shadow_ptr(int frame_num) const
 	{
 		unsigned long index = get_shadow_index(frame_num);
@@ -208,9 +208,9 @@ protected:
 			return 0;
 		return &m_frames[index];
 	}
-	virtual t_bitmap_layer& get_layer_base(unsigned long layer_index);
+	virtual t_bitmap_layer&       get_layer_base(unsigned long layer_index);
 	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const;
-	virtual unsigned long get_layer_count() const;
+	virtual unsigned long         get_layer_count() const;
 
 	t_group m_frames;
 };
@@ -280,7 +280,7 @@ public:
 	// frame, or a layer twice.
 	bool set_frames(t_bitmap_group_24 const& frames);
 	bool write(std::streambuf& stream) const;
-};
+}; // SIZE(t_image_sequence_24, 0x64)
 
 // In the colors of the screen.
 class t_image_sequence : public t_image_sequence_base<t_bitmap_group>
@@ -407,6 +407,6 @@ public:
 		if (layer != 0)
 			layer->draw_to(bitmap, point + get_offset(), opacity);
 	}
-};
+}; // SIZE(t_image_sequence, 0x68)
 
 #endif

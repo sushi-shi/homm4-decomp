@@ -26,6 +26,6 @@ private:
 	t_counted_ptr<t_army> m_defending_army;
 	bool                  m_is_restored; // from a saved game
 	t_adv_map_point       m_origin;
-};
+}; // SIZE(t_combat_context_army, 0xe8)
 
 #endif

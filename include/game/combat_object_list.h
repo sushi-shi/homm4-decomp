@@ -16,6 +16,6 @@ public:
 	t_combat_object_list()
 	{
 	}
-};
+}; // SIZE(t_combat_object_list, 0xc)
 
 #endif

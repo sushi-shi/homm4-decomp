@@ -28,7 +28,7 @@ public:
 
 private:
 	std::string m_event_name;
-};
+}; // SIZE(t_placed_event_base, 0x68)
 
 // Lies unseen on a cell.
 class t_placed_event_trigger : public t_placed_event_base
@@ -44,7 +44,7 @@ public:
 	virtual t_screen_rect get_shadow_rect(unsigned long time) const;
 	virtual int           get_subimage_count() const;
 	virtual bool          is_triggered_by(t_creature_array const& army) const;
-};
+}; // SIZE(t_placed_event_trigger, 0x68)
 
 class t_adv_object_pandoras_box : public t_placed_event_base
 {
@@ -59,6 +59,6 @@ public:
 	virtual bool blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual bool is_triggered_by(t_creature_array const& army) const;
 	virtual bool is_visible_to(int team) const;
-};
+}; // SIZE(t_adv_object_pandoras_box, 0x68)
 
 #endif

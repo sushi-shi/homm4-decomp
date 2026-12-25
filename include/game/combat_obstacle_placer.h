@@ -46,7 +46,7 @@ struct t_obstacle_placer_data
 	unsigned short chance; // of an obstacle, in thousandths
 	int            adjacent[k_obstacle_type_count]; // what the obstacles nearby add to the weight of each kind
 	int            overlap[k_obstacle_type_count];
-};
+}; // SIZE(t_obstacle_placer_data, 0x138)
 
 class t_combat_obstacle_placer
 {

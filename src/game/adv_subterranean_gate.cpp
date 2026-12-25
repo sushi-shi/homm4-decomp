@@ -71,7 +71,7 @@ namespace
 		int                                    distance;
 		t_counted_ptr<t_adv_subterranean_gate> upper;
 		t_counted_ptr<t_adv_subterranean_gate> lower;
-	};
+	}; // SIZE(t_gate_pair, 0xc)
 
 	VA(0x0046eaf0, 0xe5)
 	bool operator<(t_gate_pair const& left, t_gate_pair const& right)

@@ -40,7 +40,7 @@ protected:
 	t_screen_point                 m_position;
 	t_window*                      m_window;
 	t_cached_ptr<t_actor_sequence> m_sequences[k_combat_actor_action_count]; // those shown so far, so they stay in memory
-};
+}; // SIZE(t_combat_actor_display, 0x148)
 
 namespace
 {
@@ -59,7 +59,7 @@ namespace
 	private:
 		double               m_scale;
 		t_bitmap_group_cache m_caches[k_town_type_count];
-	};
+	}; // SIZE(t_backdrop_cache_set, 0x38)
 }
 
 VA(0x00604000, 0x1e8)

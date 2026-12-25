@@ -36,19 +36,19 @@ public:
 	{
 	}
 
-	void add_creature(t_counted_ptr<t_combat_creature> creature);
-	void add_point(t_map_point_2d const& point);
+	void                         add_creature(t_counted_ptr<t_combat_creature> creature);
+	void                         add_point(t_map_point_2d const& point);
 	t_combat_creature_set const& get_affected_list() const;
-	void set_range_factor(int factor);
-	int get_range_factor() const;
-	t_map_point_2d_list const& get_point_list() const;
+	void                         set_range_factor(int factor);
+	int                          get_range_factor() const;
+	t_map_point_2d_list const&   get_point_list() const;
 
 private:
 	t_map_point_2d_list   m_point_list;
 	t_combat_creature_set m_affected_list;
 	int                   m_unknown_24; // Dead in retail (never read): always 0; neither the debug build nor Complete names it
 	int                   m_range_factor;
-};
+}; // SIZE(t_area_effect_point, 0x2c)
 
 inline void t_area_effect_point::add_creature(t_counted_ptr<t_combat_creature> creature)
 {

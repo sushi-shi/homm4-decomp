@@ -151,16 +151,16 @@ template <class t_base, class t_type>
 class t_basic_isometric_map : public t_base
 {
 public:
-	t_type& get(t_map_point_2d const& point);
+	t_type&       get(t_map_point_2d const& point);
 	t_type const& get(t_map_point_2d const& point) const;
-	t_type& get(t_level_map_point_2d const& point);
+	t_type&       get(t_level_map_point_2d const& point);
 	t_type const& get(t_level_map_point_2d const& point) const;
-	int get_levels() const;
-	void initialize(int size, int tile_height, int levels, t_type const& value);
-	void initialize(int size, int tile_height, t_screen_point const& view_size, t_type const& value);
-	void initialize(t_screen_point const& view_size, int tile_height, t_type const& value);
-	bool is_valid(t_map_point_2d const& point) const;
-	bool is_valid(t_level_map_point_2d const& point) const;
+	int           get_levels() const;
+	void          initialize(int size, int tile_height, int levels, t_type const& value);
+	void          initialize(int size, int tile_height, t_screen_point const& view_size, t_type const& value);
+	void          initialize(t_screen_point const& view_size, int tile_height, t_type const& value);
+	bool          is_valid(t_map_point_2d const& point) const;
+	bool          is_valid(t_level_map_point_2d const& point) const;
 
 protected:
 	t_basic_isometric_map(int size, int levels, int tile_height, t_type const& value);

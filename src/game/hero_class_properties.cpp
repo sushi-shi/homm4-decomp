@@ -41,7 +41,7 @@ namespace
 		std::vector<t_skill> skills;
 		std::string          name;
 		std::string          description;
-	};
+	}; // SIZE(t_class_properties, 0x38)
 
 	class t_hero_class_keyword_list : public std::vector<t_char_ptr_pair>
 	{

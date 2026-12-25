@@ -43,6 +43,6 @@ protected:
 	bool                               m_is_destroyed;
 	std::list<t_cache_base*>::iterator m_position; // in the free list; 0 while the object is in use
 	int                                m_reference_count;
-};
+}; // SIZE(t_cache_base, 0x14)
 
 #endif

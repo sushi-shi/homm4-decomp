@@ -52,7 +52,7 @@ protected:
 	t_text_window*               m_level_window;
 	t_text_window*               m_damage_window;
 	t_text_window*               m_hit_points_window;
-};
+}; // SIZE(t_skill_choice_dialog, 0x160)
 
 void receive_skill_choice(t_network_message* message, t_window* parent, t_adventure_map* map);
 

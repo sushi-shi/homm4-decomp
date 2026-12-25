@@ -36,7 +36,7 @@ public:
 	virtual void draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
 	                     t_screen_point const& point, int opacity) const = 0;
 	virtual void draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const = 0;
-};
+}; // SIZE(t_adv_object_subimage, 0x4)
 
 template <class t_image, class t_subimage, class t_visitor> class t_adv_object_image_base
 {

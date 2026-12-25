@@ -23,6 +23,6 @@ public:
 private:
 	std::string  m_text;
 	t_bool_array m_was_read; // by the player of this number
-};
+}; // SIZE(t_adv_sign, 0x78)
 
 #endif

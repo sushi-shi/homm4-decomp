@@ -51,6 +51,6 @@ protected:
 	int                          m_funds; // what the player has of the material
 	int                          m_price_type;
 	t_single_use_object const*   m_object;
-};
+}; // SIZE(t_dialog_tree_of_knowledge, 0x114)
 
 #endif

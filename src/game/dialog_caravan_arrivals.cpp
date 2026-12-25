@@ -47,10 +47,10 @@ t_dialog_caravan_arrivals::t_dialog_caravan_arrivals(t_town_window* town_window,
 {
 }
 
-// Evidence: `point` and `offset` stand inside the loop over the caravans, as in the debug build.
-// The compiler of the Chinese edition then gives 92.50: that program copies string::assign for
-// "move_caravan_to_garrison_button". Both in front of the loop would be exact with both compilers,
-// but the debug build constructs `point` once for each caravan.
+// Evidence: `point` and `offset` stand inside the loop over the caravans: the debug build
+// constructs `point` once for each. One thing speaks against it: the Chinese edition copies
+// string::assign for "move_caravan_to_garrison_button", as our text does only with both in front
+// of the loop.
 VA(0x00682e10, 0x2171)
 bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 {

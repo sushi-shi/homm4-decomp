@@ -34,7 +34,7 @@ namespace
 	protected:
 		int  m_modifier;
 		bool m_ranged;
-	};
+	}; // SIZE(t_artifact_weapon_visitor, 0x10)
 }
 
 t_artifact_weapon_visitor::t_artifact_weapon_visitor(bool ranged)

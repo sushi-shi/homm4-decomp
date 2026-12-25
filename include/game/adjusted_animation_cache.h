@@ -24,7 +24,7 @@ protected:
 	int                           m_brightness;
 	int                           m_reference_count;
 	t_animation*                  m_data;
-};
+}; // SIZE(t_adjusted_animation_cache_data, 0x20)
 
 class t_adjusted_animation_cache : public t_abstract_cache<t_animation>
 {
@@ -37,6 +37,6 @@ public:
 		: t_abstract_cache<t_animation>(new t_adjusted_animation_cache_data(source, brightness))
 	{
 	}
-};
+}; // SIZE(t_adjusted_animation_cache, 0x8)
 
 #endif

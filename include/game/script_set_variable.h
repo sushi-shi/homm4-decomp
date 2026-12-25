@@ -68,7 +68,7 @@ protected:
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_global const&                    context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_set_numeric_variable, 0x1c)
 
 template <>
 class t_script_action<k_script_set_numeric_variable> : public t_script_action_base<k_script_set_numeric_variable, t_script_set_numeric_variable>
@@ -88,7 +88,7 @@ protected:
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_global const&                    context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_set_boolean_variable, 0x1c)
 
 template <>
 class t_script_action<k_script_set_boolean_variable> : public t_script_action_base<k_script_set_boolean_variable, t_script_set_boolean_variable>

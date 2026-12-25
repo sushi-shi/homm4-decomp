@@ -50,7 +50,7 @@ protected:
 	t_data_lock                  m_data_lock;
 	t_owned_ptr<t_abstract_file> m_file;
 	t_derived_file_systems       m_file_system;
-};
+}; // SIZE(t_shared_file, 0x24)
 
 // A shared file that is opened later, not by its constructor.
 //
@@ -83,6 +83,6 @@ private:
 	unsigned int                 m_size;
 	t_owned_ptr<char>            m_buffer;
 	int                          m_unknown_48;      // Dead in retail (never used); the size of the class is 0x4c
-};
+}; // SIZE(t_shared_file_buffer, 0x4c)
 
 #endif

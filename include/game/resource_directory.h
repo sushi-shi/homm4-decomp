@@ -13,11 +13,11 @@
 
 struct t_resource_entry
 {
-	std::string                            m_name;
-	int                                    m_offset;
-	int                                    m_uncompressed_size;
+	std::string                             m_name;
+	int                                     m_offset;
+	int                                     m_uncompressed_size;
 	t_counted_ptr<t_abstract_resource_file> m_file;
-};
+}; // SIZE(t_resource_entry, 0x1c)
 
 // Evidence: only Complete has it, the debug build has one directory for the whole program. The
 // destructor (a copy stands at 0x005a9a40) fixes the kinds and the places of the members.

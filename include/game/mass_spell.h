@@ -23,7 +23,7 @@ public:
 	virtual void          initiate_remote_casting();
 
 	virtual bool spell_can_affect(t_combat_creature const& caster, t_combat_creature const& target) const;
-};
+}; // SIZE(t_mass_spell_base, 0x38)
 
 // Casts a spell for a single target on all of them.
 class t_mass_spell : public t_mass_spell_base
@@ -40,6 +40,6 @@ public:
 protected:
 	t_spell                       m_base_spell;
 	t_counted_ptr<t_combat_spell> m_spell_for_one;
-};
+}; // SIZE(t_mass_spell, 0x40)
 
 #endif

@@ -31,6 +31,6 @@ private:
 
 	t_event_list m_events; // the first is shown now
 	bool         m_must_call_handler;
-};
+}; // SIZE(t_network_event_playback, 0x3c)
 
 #endif

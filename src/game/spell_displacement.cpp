@@ -47,7 +47,7 @@ protected:
 	t_cached_ptr<t_bitmap_group>  m_cursors[k_cursor_count];
 	t_counted_ptr<t_mouse_window> m_cursor;
 	int                           m_cursor_direction;
-};
+}; // SIZE(t_spell_displacement, 0xcc)
 
 DATA(0x00ac71b0)
 static t_combat_spell_registration<t_spell_displacement> const k_displacement_registration(k_spell_displacement);
@@ -170,7 +170,7 @@ void t_spell_displacement::cast_and_mirror(t_counted_ptr<t_combat_creature> targ
 		t_map_point_2d                         position;
 		t_handler                              handler;
 		int                                    angle = get_angle(m_direction);
-		t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+		t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 		t_counted_ptr<t_spell_actor_animation> animation;
 
 		play_sound();

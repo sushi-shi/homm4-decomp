@@ -19,7 +19,7 @@ protected:
 private:
 	virtual void make_adjustment(t_adventure_map* map, t_hero* hero,
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_increase_experience, 0x10)
 
 class t_script_increase_experience_level : public t_script_hero_adjustment_action<unsigned char>
 {
@@ -36,7 +36,7 @@ protected:
 private:
 	virtual void make_adjustment(t_adventure_map* map, t_hero* hero,
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_increase_experience_level, 0x10)
 
 template <>
 class t_script_action<k_script_increase_experience> : public t_script_action_base<k_script_increase_experience, t_script_increase_experience>

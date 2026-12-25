@@ -50,6 +50,6 @@ protected:
 	t_counted_ptr<t_creature_array_window> m_source;
 	int                                    m_slot;
 	int                                    m_transfer_charge;
-};
+}; // SIZE(t_drag_creature, 0xf0)
 
 #endif

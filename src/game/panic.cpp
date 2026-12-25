@@ -30,7 +30,7 @@ namespace
 		t_counted_ptr<t_combat_creature> m_creature;
 		t_combat_action_message          m_message;
 		t_combat_path                    m_path;
-	};
+	}; // SIZE(t_panic_move, 0x38)
 }
 
 VA(0x007d7f70, 0x215)

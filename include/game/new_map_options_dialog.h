@@ -55,7 +55,7 @@ struct t_player_setup_controls
 	t_window*              background; // t_window is chosen, not proven
 	int                    unknown_64[2]; // Dead in retail (never used)
 	t_window*              window;        // has all the others
-};
+}; // SIZE(t_player_setup_controls, 0x70)
 
 class t_new_map_options_dialog : public t_window
 {
@@ -118,7 +118,7 @@ private:
 	t_counted_ptr<t_window>              m_unknown_4b8; // Dead in retail (never read): only the constructor sets it to 0
 	t_counted_ptr<t_window>              m_unknown_4bc; // Dead in retail (never read): only the constructor sets it to 0
 	int                                  m_turn_duration_index;
-};
+}; // SIZE(t_new_map_options_dialog, 0x4c4)
 
 extern t_external_string const k_text_player;
 extern t_external_string const k_text_computer_player;

@@ -19,6 +19,6 @@ public:
 private:
 	t_adv_map_point      m_from;
 	t_level_map_point_2d m_to;
-};
+}; // SIZE(t_adventure_event_teleport, 0x50)
 
 #endif

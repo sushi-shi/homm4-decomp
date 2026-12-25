@@ -11,10 +11,10 @@ public:
 	{
 	}
 
-	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
-	virtual float                  ai_activation_value_drop(t_creature_array const& army) const;
-	virtual float                  ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
-	virtual bool                   blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
+	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
+	virtual float ai_activation_value_drop(t_creature_array const& army) const;
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
+	virtual bool  blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual t_town_image_level     get_castle_level() const;
 	virtual t_bitmap_cursor const& get_cursor(t_adventure_map_window const& window, t_army const* army) const;
 	virtual int                    get_version() const;
@@ -27,6 +27,6 @@ public:
 
 private:
 	void visit(t_army* army, t_adventure_frame* frame);
-};
+}; // SIZE(t_adv_garrison, 0xf0)
 
 #endif

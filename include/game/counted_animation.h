@@ -16,6 +16,6 @@ public:
 
 protected:
 	bool m_has_ended;
-};
+}; // SIZE(t_counted_animation, 0x28)
 
 #endif

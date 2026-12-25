@@ -25,6 +25,6 @@ protected:
 
 	t_path_arrow*                                m_marker; // at the place of the treasure
 	t_shared_ptr<t_dib_section<unsigned short> > m_gray_buffer;
-};
+}; // SIZE(t_adventure_treasure_map, 0xf4)
 
 #endif

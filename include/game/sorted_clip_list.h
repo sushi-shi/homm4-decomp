@@ -14,13 +14,13 @@
 
 struct t_quadtree_node
 {
-	t_screen_rect                                   area;
-	short                                           top_left; // the children, as indices in the list of nodes
-	short                                           top_right;
-	short                                           bottom_left;
-	short                                           bottom_right;
+	t_screen_rect                                 area;
+	short                                         top_left; // the children, as indices in the list of nodes
+	short                                         top_right;
+	short                                         bottom_left;
+	short                                         bottom_right;
 	std::list<std::list<t_screen_rect>::iterator> rects;
-};
+}; // SIZE(t_quadtree_node, 0x24)
 
 class t_sorted_clip_list
 {
@@ -47,7 +47,7 @@ protected:
 	                                              t_screen_rect& bottom_right, t_screen_rect& area);
 	void             check_m_rects();
 	t_quadtree_node* find_insert_node(t_quadtree_node& node, t_screen_rect& rect, int level);
-	void insert_rect(t_quadtree_node& node, t_screen_rect& rect, std::list<t_screen_rect>& pieces, bool& is_visible);
+	void             insert_rect(t_quadtree_node& node, t_screen_rect& rect, std::list<t_screen_rect>& pieces, bool& is_visible);
 	void insert_rect_into_tree(t_quadtree_node& node, t_screen_rect& rect, std::list<t_screen_rect>& pieces, int level,
 	                           bool& is_visible);
 	void intersect(t_quadtree_node& node, t_screen_rect const& rect, std::list<t_screen_rect>& result, int level);
@@ -69,6 +69,6 @@ protected:
 	unsigned int                     m_remove_limit;
 	std::list<t_screen_rect>         m_new_rects; // only used during a change
 	int                              m_level_count;
-};
+}; // SIZE(t_sorted_clip_list, 0x74)
 
 #endif

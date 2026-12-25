@@ -35,7 +35,7 @@ public:
 
 private:
 	t_combat_result m_result;
-};
+}; // SIZE(t_combat_context_script, 0xd0)
 
 // Dead in retail (never called).
 t_combat_result t_combat_context_script::get_result() const

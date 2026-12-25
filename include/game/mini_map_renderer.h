@@ -34,7 +34,7 @@ protected:
 	~t_mini_map_renderer_client()
 	{
 	}
-};
+}; // SIZE(t_mini_map_renderer_client, 0x4)
 
 class t_mini_map_renderer : private t_uncopyable
 {
@@ -79,6 +79,6 @@ private:
 	friend class mini_map_renderer_details::t_internal_map_data;
 
 	t_owned_ptr<t_impl> m_impl;
-};
+}; // SIZE(t_mini_map_renderer, 0x8)
 
 #endif

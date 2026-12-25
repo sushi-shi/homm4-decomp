@@ -138,7 +138,7 @@ public:
 		: t_overlay_adv_object_subimage_base<t_adv_object_subimage_24, t_overlay_adv_object_image_24>(image, column)
 	{
 	}
-};
+}; // SIZE(t_overlay_adv_object_subimage_24, 0xc)
 
 class t_overlay_adv_object_subimage
 	: public t_overlay_adv_object_subimage_base<t_adv_object_subimage, t_overlay_adv_object_image>
@@ -152,7 +152,7 @@ public:
 	virtual void draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
 	                     t_screen_point const& point, int opacity) const;
 	virtual void draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const;
-};
+}; // SIZE(t_overlay_adv_object_subimage, 0xc)
 
 template <class t_base, class t_image, class t_subimage> class t_overlay_adv_object_image_base
 	: public t_base, public t_overlay_adv_object_image_base_base, private t_uncopyable
@@ -184,7 +184,7 @@ protected:
 	virtual void on_rect_changed(t_screen_rect const& old_rect, t_screen_rect const& new_rect);
 
 private:
-	void build_subimage_vector(int left_column, int right_column);
+	void                  build_subimage_vector(int left_column, int right_column);
 	virtual t_screen_rect get_image_rect() const;
 
 	t_image const&          m_image;
@@ -278,7 +278,7 @@ public:
 	bool                                         read(std::streambuf& stream);
 	bool                                         read_version(std::streambuf& stream, int version);
 	bool                                         write(std::streambuf& stream) const;
-};
+}; // SIZE(t_overlay_adv_object_image_24, 0xb4)
 
 class t_overlay_adv_object_image
 	: public t_overlay_adv_object_image_base<t_simple_adv_object_image, t_overlay_adv_object_image,
@@ -296,8 +296,8 @@ public:
 	void                                      draw_column_to(int column, int frame_num, t_screen_rect const& rect,
 	                                                         t_abstract_bitmap<unsigned short>& bitmap,
 	                                                         t_screen_point const& point, int opacity) const;
-	void draw_column_to(int column, int frame_num, t_abstract_bitmap<unsigned short>& bitmap,
-	                    t_screen_point const& point) const;
-};
+	void                                      draw_column_to(int column, int frame_num, t_abstract_bitmap<unsigned short>& bitmap,
+	                                                         t_screen_point const& point) const;
+}; // SIZE(t_overlay_adv_object_image, 0xb8)
 
 #endif

@@ -26,7 +26,7 @@ namespace
 		std::string          name;
 		std::string          help_text;
 		std::vector<t_skill> requirements;
-	};
+	}; // SIZE(t_skill_properties, 0x40)
 
 	struct t_sort_properties
 	{
@@ -83,7 +83,7 @@ namespace
 		{ k_skill_meditation, "meditation" },
 		{ k_skill_summoning, "summoning" },
 	};
-	int const k_skill_keyword_count = ELEMENTS_OF(k_skill_keywords);
+	int const             k_skill_keyword_count = ELEMENTS_OF(k_skill_keywords);
 
 	DATA(0x00994620)
 	t_char_ptr_pair const k_mastery_keywords[] = {
@@ -93,7 +93,7 @@ namespace
 		{ k_mastery_master, "master" },
 		{ k_mastery_grandmaster, "grandmaster" },
 	};
-	int const k_mastery_keyword_count = ELEMENTS_OF(k_mastery_keywords);
+	int const             k_mastery_keyword_count = ELEMENTS_OF(k_mastery_keywords);
 
 	// The mastery of another skill that a hero must have for each mastery of a skill.
 	DATA(0x00994648)
@@ -232,7 +232,7 @@ static void set_requirements()
 		{ k_skill_chaos, k_skill_conjuration, k_skill_pyromancy, k_skill_sorcery },
 		{ k_skill_nature, k_skill_herbalism, k_skill_meditation, k_skill_summoning },
 	};
-	int i;
+	int                i;
 
 	for (i = 0; i < ELEMENTS_OF(k_secular_skills); i++)
 		set_secular_requirements(k_secular_skills[i][0], k_secular_skills[i] + 1);

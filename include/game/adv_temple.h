@@ -22,11 +22,11 @@ public:
 		return static_cast<t_town_type>(get_major_subtype());
 	}
 
-	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                              t_adventure_frame* frame);
+	virtual void        activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+	                                     t_adventure_frame* frame);
 	virtual std::string get_balloon_help() const;
 	virtual void        right_click(t_mouse_event const& event, t_adventure_frame* frame);
-};
+}; // SIZE(t_adv_temple, 0x58)
 
 // Becomes a temple when the game starts.
 class t_random_temple : public t_stationary_adventure_object
@@ -41,6 +41,6 @@ public:
 private:
 	t_town_type    m_alignment;
 	t_linkage_data m_linkage_data;
-};
+}; // SIZE(t_random_temple, 0x78)
 
 #endif

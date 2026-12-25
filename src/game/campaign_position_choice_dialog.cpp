@@ -123,7 +123,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 			t_handler_3<t_button*, t_position_selection_data&, t_player_color> color_handler = function_3_handler(position_click);
 			t_handler_2<t_button*, t_position_selection_data&>                 data_handler
 				= add_3rd_argument<t_button*, t_position_selection_data&, t_player_color>(color_handler, color);
-			t_handler_1<t_button*> click_handler
+			t_handler_1<t_button*>                                             click_handler
 				= add_2nd_argument<t_button*, t_position_selection_data&>(data_handler, data);
 
 			button->set_click_handler(click_handler);

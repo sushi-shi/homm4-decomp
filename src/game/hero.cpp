@@ -233,11 +233,11 @@ public:
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 
 private:
-	t_skill                        m_skill;
-	bool                           m_has_failed;
-	unsigned long                  m_player_id;
+	t_skill                         m_skill;
+	bool                            m_has_failed;
+	unsigned long                   m_player_id;
 	t_turn_duration_timer_suspender m_timer_suspender;
-	t_counted_ptr<t_basic_dialog>  m_dialog;
+	t_counted_ptr<t_basic_dialog>   m_dialog;
 };
 } // namespace
 
@@ -2550,10 +2550,10 @@ static bool accept_combined_effects(t_artifact_set_map& sets, t_artifact const& 
 		if (effect->get_effect() != k_artifact_effect_combined)
 			continue;
 
-		t_artifact_prop::t_combined_effect* combined = static_cast<t_artifact_prop::t_combined_effect*>(effect.get());
+		t_artifact_prop::t_combined_effect*           combined = static_cast<t_artifact_prop::t_combined_effect*>(effect.get());
 		std::pair<t_artifact_set_map::iterator, bool> result
 			= sets.insert(t_artifact_set_map::value_type(combined->get_set(), std::vector<t_artifact_type>()));
-		std::vector<t_artifact_type>& artifacts = result.first->second;
+		std::vector<t_artifact_type>&                 artifacts = result.first->second;
 
 		if (!result.second && artifacts.empty())
 			continue;

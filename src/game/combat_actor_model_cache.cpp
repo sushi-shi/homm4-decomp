@@ -33,7 +33,7 @@ namespace
 		double                                           m_scale;
 		t_pointer_cache<t_combat_actor_model_definition> m_definition;
 		t_owned_ptr<t_combat_actor_model>                m_model;
-	};
+	}; // SIZE(t_combat_actor_model_cache_data, 0x40)
 }
 
 VA(0x005d7f20, 0x10)
@@ -277,7 +277,7 @@ namespace
 	private:
 		t_combat_actor_model_cache m_caches[k_missile_type_count];
 		double                     m_scale;
-	};
+	}; // SIZE(t_missile_caches, 0xb8)
 
 	VA(0x005d95a0, 0x1fb)
 	t_missile_caches::t_missile_caches(double scale)

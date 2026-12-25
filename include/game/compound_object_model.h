@@ -35,7 +35,7 @@ public:
 protected:
 	int            m_footprint_size;
 	t_map_point_2d m_segment_offset;
-};
+}; // SIZE(t_object_segment, 0x9c)
 
 class t_compound_object_model
 {
@@ -64,7 +64,7 @@ protected:
 	t_map_point_2d                                m_footprint_size;
 	std::vector<t_counted_ptr<t_object_segment> > m_segments;
 	t_obstacle_type                               m_type;
-};
+}; // SIZE(t_compound_object_model, 0x1c)
 
 // Where a point of the battlefield, in cells, lies on the screen, from the point 0.
 t_screen_point get_base_point(t_map_point_3d const& point, double scale);

@@ -25,6 +25,6 @@ struct t_key_event
 	bool control_key;
 	bool alt_key;
 	bool shift_key;
-};
+}; // SIZE(t_key_event, 0x8)
 
 #endif

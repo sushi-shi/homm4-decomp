@@ -8,6 +8,6 @@
 
 class t_map_point_2d_list : public std::list<t_map_point_2d>
 {
-};
+}; // SIZE(t_map_point_2d_list, 0xc)
 
 #endif

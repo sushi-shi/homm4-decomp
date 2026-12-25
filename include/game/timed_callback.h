@@ -20,6 +20,6 @@ public:
 
 private:
 	t_handler m_handler;
-};
+}; // SIZE(t_timed_callback, 0x20)
 
 #endif

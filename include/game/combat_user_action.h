@@ -33,7 +33,7 @@ public:
 
 protected:
 	t_screen_point m_screen_point;
-};
+}; // SIZE(t_combat_user_action, 0x10)
 
 // While the mouse moves: the old action if the new one is about the same place, so that the
 // cursor does not flicker.

@@ -47,7 +47,7 @@ private:
 	void visit(t_army* army, t_adventure_frame* frame, bool after_combat);
 
 	std::string m_guards_text; // the names of the creatures that an army has just met here
-};
+}; // SIZE(t_mine, 0x100)
 
 class t_adv_vein : public t_stationary_adventure_object
 {
@@ -61,6 +61,6 @@ public:
 private:
 	t_material       m_material;
 	t_material_array m_cost; // of the mine
-};
+}; // SIZE(t_adv_vein, 0x78)
 
 #endif

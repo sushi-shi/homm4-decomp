@@ -36,6 +36,6 @@ protected:
 private:
 	int             m_gold; // 0 if it holds an artifact
 	t_artifact_type m_artifact;
-};
+}; // SIZE(t_adv_treasure_chest, 0x60)
 
 #endif

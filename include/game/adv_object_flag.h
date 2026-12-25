@@ -41,6 +41,6 @@ private:
 	t_screen_point            m_position;
 	int                       m_depth_offset;
 	unsigned long             m_time_offset; // so that not all flags move in step
-};
+}; // SIZE(t_adv_object_flag, 0x28)
 
 #endif

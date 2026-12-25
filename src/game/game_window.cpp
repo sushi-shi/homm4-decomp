@@ -301,7 +301,7 @@ void t_window::close(bool for_children)
 
 	t_window_list::iterator child;
 	t_window_list::iterator end;
-	t_window_list          windows;
+	t_window_list           windows;
 
 	m_transparent_regions.clear();
 	windows.push_back(this);

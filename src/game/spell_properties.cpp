@@ -87,7 +87,7 @@ namespace
 		std::string     spellbook_text;
 		t_ai_spell_type ai_type;
 		int             ai_value;
-	};
+	}; // SIZE(t_spell_properties, 0x88)
 
 	// A column in which any mark sets a property.
 	struct t_property_column
@@ -330,7 +330,7 @@ namespace
 		{ k_ai_spell_sacrifice, "sacrifice" },
 		{ k_ai_spell_summoning, "summoning" },
 	};
-	int const k_ai_type_keyword_count = ELEMENTS_OF(k_ai_type_keywords);
+	int const             k_ai_type_keyword_count = ELEMENTS_OF(k_ai_type_keywords);
 }
 
 VA(0x00863ef0, 0xc0)

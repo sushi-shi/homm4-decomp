@@ -31,7 +31,7 @@ namespace
 		bool         is_available; // not if its addition is not installed
 		std::string  model_name;
 		std::string  ranged_model_name;
-	};
+	}; // SIZE(t_hero_biography, 0x60)
 
 	// The heroes that were used least come first.
 	class t_sort_biography

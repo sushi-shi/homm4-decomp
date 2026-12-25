@@ -14,6 +14,6 @@ public:
 	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
 	                       bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_chain_lightning, 0x3c)
 
 #endif

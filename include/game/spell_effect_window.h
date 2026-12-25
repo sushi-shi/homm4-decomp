@@ -19,7 +19,7 @@ public:
 
 protected:
 	t_counted_ptr<t_combat_creature> m_creature;
-};
+}; // SIZE(t_spell_effect_window, 0x14c)
 
 // The animation of a spell without pictures of its own is that of misfortune.
 t_cached_ptr<t_animation> get_spell_animation(t_spell spell, double scale);

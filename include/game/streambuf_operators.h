@@ -12,13 +12,13 @@ class t_streambuf_read_failure : public std::exception
 {
 public:
 	virtual char const* what() const;
-};
+}; // SIZE(t_streambuf_read_failure, 0xc)
 
 class t_streambuf_write_failure : public std::exception
 {
 public:
 	virtual char const* what() const;
-};
+}; // SIZE(t_streambuf_write_failure, 0xc)
 
 // Both return the number of bytes that were read or written.
 inline int read(std::streambuf& stream, void* data, int size)

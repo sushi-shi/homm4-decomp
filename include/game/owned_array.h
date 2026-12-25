@@ -18,8 +18,8 @@ public:
 	~t_owned_array();
 
 	t_type* get() const;
-	void reset(t_type* new_array = 0);
-	void swap(t_owned_array& other);
+	void    reset(t_type* new_array = 0);
+	void    swap(t_owned_array& other);
 	t_type& operator[](int index) const;
 
 private:

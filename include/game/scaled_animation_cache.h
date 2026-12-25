@@ -26,7 +26,7 @@ private:
 
 	t_screen_point m_origin; // the point of the pictures that keeps its place
 	double         m_scale;
-};
+}; // SIZE(t_scaled_animation_cache_data, 0x58)
 
 class t_scaled_animation_cache : public t_animation_cache
 {
@@ -42,6 +42,6 @@ public:
 
 private:
 	t_scaled_animation_cache_data* m_data;
-};
+}; // SIZE(t_scaled_animation_cache, 0x10)
 
 #endif

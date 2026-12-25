@@ -31,7 +31,7 @@ namespace
 	private:
 		bool                                             m_branch;
 		t_counted_ptr<t_script_action_execution_context> m_subaction_context;
-	};
+	}; // SIZE(t_branch_execution_context, 0x10)
 }
 
 VA(0x00822e90, 0x10d)

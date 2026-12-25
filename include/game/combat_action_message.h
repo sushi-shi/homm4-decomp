@@ -37,6 +37,6 @@ private:
 	t_counted_const_ptr<t_combat_creature> m_creature;
 	std::string                            m_text;
 	t_combat_action_message_priority       m_priority;
-};
+}; // SIZE(t_combat_action_message, 0x18)
 
 #endif

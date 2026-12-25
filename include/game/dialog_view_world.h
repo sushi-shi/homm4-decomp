@@ -28,6 +28,6 @@ private:
 	class t_impl;
 
 	t_owned_ptr<t_impl> m_impl;
-};
+}; // SIZE(t_view_world_dialog, 0xd4)
 
 #endif

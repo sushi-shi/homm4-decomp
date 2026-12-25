@@ -110,7 +110,7 @@ public:
 	                                                                                int             version);
 
 	static void register_factory(t_script_numeric_expression_type type, t_factory const& factory);
-};
+}; // SIZE(t_abstract_script_numeric_expression, 0x8)
 
 class t_abstract_script_boolean_expression
 	: public t_abstract_script_expression_base<t_abstract_script_boolean_expression, t_script_boolean_expression_type,
@@ -125,7 +125,7 @@ public:
 	                                                                                int             version);
 
 	static void register_factory(t_script_boolean_expression_type type, t_factory const& factory);
-};
+}; // SIZE(t_abstract_script_boolean_expression, 0x8)
 
 template <t_script_numeric_expression_type t_type>
 class t_script_numeric_expression;

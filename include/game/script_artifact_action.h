@@ -22,7 +22,7 @@ protected:
 
 private:
 	t_artifact_list m_artifacts;
-};
+}; // SIZE(t_script_artifact_action, 0x1c)
 
 class t_script_give_artifact : public t_script_artifact_action
 {
@@ -31,7 +31,7 @@ protected:
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void make_adjustment(t_creature_array*                                 army,
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_give_artifact, 0x1c)
 
 template <>
 class t_script_action<k_script_give_artifact> : public t_script_action_base<k_script_give_artifact, t_script_give_artifact>
@@ -45,7 +45,7 @@ protected:
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void make_adjustment(t_creature_array*                                 army,
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_take_artifact, 0x1c)
 
 template <>
 class t_script_action<k_script_take_artifact> : public t_script_action_base<k_script_take_artifact, t_script_take_artifact>

@@ -33,6 +33,6 @@ private:
 
 	t_material_amount m_production; // of this week
 	int               m_days_left;  // 0 if the material is ready
-};
+}; // SIZE(t_adv_windmill, 0x80)
 
 #endif

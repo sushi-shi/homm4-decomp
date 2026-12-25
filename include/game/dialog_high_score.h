@@ -17,6 +17,6 @@ private:
 	class t_impl;
 
 	t_owned_ptr<t_impl> m_impl;
-};
+}; // SIZE(t_high_score_dialog, 0xcc)
 
 #endif

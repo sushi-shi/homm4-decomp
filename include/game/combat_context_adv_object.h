@@ -24,6 +24,6 @@ public:
 
 private:
 	t_counted_ptr<t_army> m_army; // the attacker
-};
+}; // SIZE(t_combat_context_adv_object, 0xd0)
 
 #endif

@@ -52,7 +52,7 @@ private:
 	std::vector<t_town_prisoner>        m_prisoners;
 	t_scrollbar*                        m_scrollbar;
 	t_counted_ptr<t_town>               m_town;
-};
+}; // SIZE(t_town_prison_window, 0x168)
 
 extern t_external_string const k_text_class_level;
 

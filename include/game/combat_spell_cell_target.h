@@ -27,6 +27,6 @@ protected:
 
 	t_map_point_2d                          m_target_cell;
 	t_counted_ptr<t_abstract_combat_object> m_shadow;
-};
+}; // SIZE(t_combat_spell_cell_target, 0x44)
 
 #endif

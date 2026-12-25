@@ -109,7 +109,7 @@ VA(0x00722d70, 0x106)
 void t_gateway::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
 {
 	std::vector<t_counted_ptr<t_gateway> > exits = m_map->get_gateways(get_gateway_type());
-	int i;
+	int                                    i;
 
 	for (i = 0; i < exits.size(); i++)
 	{

@@ -66,7 +66,7 @@ struct t_screen_point
 
 	int x;
 	int y;
-};
+}; // SIZE(t_screen_point, 0x8)
 
 inline bool operator==(t_screen_point const& left, t_screen_point const& right)
 {

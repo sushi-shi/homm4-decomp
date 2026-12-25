@@ -48,7 +48,7 @@ private:
 	t_creature_type m_portrait_type;
 	std::string     m_score;
 	bool            m_highlighted;
-};
+}; // SIZE(t_high_score_entry, 0x50)
 
 class t_high_scores : public t_counted_object
 {
@@ -78,7 +78,7 @@ private:
 
 	t_high_score_entry m_standard_entries[k_entry_count];
 	t_high_score_entry m_campaign_entries[k_entry_count];
-};
+}; // SIZE(t_high_scores, 0x648)
 
 t_counted_ptr<t_high_scores> read_high_scores_file();
 bool                         write_high_scores_file(t_counted_ptr<t_high_scores> scores);

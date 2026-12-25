@@ -52,7 +52,7 @@ namespace
 
 	protected:
 		t_handler_1<t_button*> m_mouse_leaving_handler;
-	};
+	}; // SIZE(t_scrollbar_button, 0x17c)
 
 	VA(0x0083abd0, 0x3f)
 	void t_scrollbar_button::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)

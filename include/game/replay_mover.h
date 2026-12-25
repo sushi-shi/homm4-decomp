@@ -16,6 +16,6 @@ protected:
 	virtual void mark_eluded_armies();
 	virtual void on_end();
 	virtual void trigger_event();
-};
+}; // SIZE(t_replay_mover, 0x104)
 
 #endif

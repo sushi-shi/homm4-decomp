@@ -22,7 +22,7 @@ public:
 
 private:
 	std::list<t_screen_rect> m_free_rects;
-};
+}; // SIZE(t_rect_list_cache, 0x14)
 
 int const k_free_rect_count = 5000;
 int const k_max_free_rect_count = 10000;

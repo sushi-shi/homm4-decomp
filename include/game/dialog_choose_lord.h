@@ -41,7 +41,7 @@ private:
 		t_counted_ptr<t_text_window>                           name;
 		t_counted_ptr<t_text_window>                           skill;
 		t_counted_ptr<t_text_window>                           town; // that the hero governs
-	};
+	}; // SIZE(t_hero_display, 0x20)
 
 	void cancel_clicked(t_button* button);
 	void hero_clicked(t_button* button, int index);
@@ -56,7 +56,7 @@ private:
 	std::vector<t_hero*>         m_heroes; // the best noble comes first
 	t_counted_ptr<t_scrollbar>   m_scrollbar;
 	t_abstract_town*             m_town;
-};
+}; // SIZE(t_dialog_choose_lord, 0x170)
 
 extern t_external_string const k_choose_lord_title;
 

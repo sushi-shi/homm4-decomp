@@ -42,7 +42,7 @@ struct t_blacksmith_item_struct
 	int                     m_unknown_7c; // Dead in retail (never used): neither the debug build nor Complete names it
 	bool                    m_is_used;
 	t_button*               m_up_button;
-};
+}; // SIZE(t_blacksmith_item_struct, 0x88)
 
 class t_blacksmith_window : public t_window, public t_adventure_frame_listener
 {
@@ -89,7 +89,7 @@ protected:
 	t_text_window*               m_total_cost_window;
 	t_text_window*               m_gold_window;
 	t_button*                    m_buy_button;
-};
+}; // SIZE(t_blacksmith_window, 0x5d4)
 
 // Pressing it presses the button of the item, too.
 class t_blacksmith_button : public t_button
@@ -104,7 +104,7 @@ public:
 
 protected:
 	t_button* m_item_button;
-};
+}; // SIZE(t_blacksmith_button, 0x17c)
 
 // The dialog of the blacksmith on the map uses them, too.
 extern t_external_string const k_hotkey_buy;

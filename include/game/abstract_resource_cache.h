@@ -52,7 +52,7 @@ public:
 	virtual int get_load_cost();
 
 protected:
-	virtual void add_reference();
+	virtual void    add_reference();
 	virtual t_type* do_get(t_progress_handler* handler);
 	virtual t_type* do_read(std::streambuf& stream, t_progress_handler* handler) = 0;
 	virtual void    release_memory();
@@ -157,7 +157,7 @@ public:
 
 private:
 	virtual char const* get_prefix() const;
-	virtual t_type* do_read(std::streambuf& stream, t_progress_handler* handler);
+	virtual t_type*     do_read(std::streambuf& stream, t_progress_handler* handler);
 };
 
 template <class t_file_type, class t_type>

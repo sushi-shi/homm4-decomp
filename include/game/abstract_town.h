@@ -52,8 +52,8 @@ public:
 	t_abstract_town(std::string const& model_name);
 	virtual ~t_abstract_town();
 
-	void add_hero_to_nobility_list(t_hero* hero);
-	t_hero* get_best_nobility_hero() const;
+	void                                      add_hero_to_nobility_list(t_hero* hero);
+	t_hero*                                   get_best_nobility_hero() const;
 	std::bitset<k_town_building_count> const& get_buildings() const
 	{
 		return m_buildings;
@@ -111,12 +111,12 @@ protected:
 	void         clear_nobility_heroes();
 	virtual int  compute_scouting_range() const;
 	virtual void post_change();
-	bool read_map_data(std::streambuf& stream, t_progress_handler* handler, bool& has_custom_garrison,
-	                   bool& has_custom_buildings, bool& has_custom_school_skills, t_skill_set& allowed_skills,
-	                   t_skill_set& required_skills);
-	bool read_map_data(std::streambuf& stream, t_progress_handler* handler, bool& has_custom_garrison,
-	                   bool& has_custom_buildings, bool& has_custom_school_skills, t_skill_set& allowed_skills,
-	                   t_skill_set& required_skills, int version);
+	bool         read_map_data(std::streambuf& stream, t_progress_handler* handler, bool& has_custom_garrison,
+	                           bool& has_custom_buildings, bool& has_custom_school_skills, t_skill_set& allowed_skills,
+	                           t_skill_set& required_skills);
+	bool         read_map_data(std::streambuf& stream, t_progress_handler* handler, bool& has_custom_garrison,
+	                           bool& has_custom_buildings, bool& has_custom_school_skills, t_skill_set& allowed_skills,
+	                           t_skill_set& required_skills, int version);
 
 private:
 	bool read_ai_importance_from_map(std::streambuf& stream, int version);

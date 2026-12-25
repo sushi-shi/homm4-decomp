@@ -63,7 +63,7 @@ enum t_cheating_state
 
 class t_spell_list : public std::list<t_spell>
 {
-};
+}; // SIZE(t_spell_list, 0xc)
 
 // What a creature gets from another one that stands near it.
 struct t_creature_influence_bonus
@@ -88,13 +88,13 @@ struct t_creature_influence_bonus
 	int                                    tactics_offense;
 	int                                    tactics_move;
 	int                                    tactics_speed;
-};
+}; // SIZE(t_creature_influence_bonus, 0x6c)
 
 struct t_creature_influence;
 
 class t_influence_list : public std::list< t_counted_ptr<t_creature_influence> >
 {
-};
+}; // SIZE(t_influence_list, 0xc)
 
 // One end of an influence. Both creatures keep one in a list, and each knows its counterpart there.
 struct t_creature_influence : public t_counted_object, public t_creature_influence_bonus
@@ -103,7 +103,7 @@ struct t_creature_influence : public t_counted_object, public t_creature_influen
 
 	t_counted_ptr<t_combat_creature> creature; // at the other end
 	t_influence_list::iterator       position; // of the counterpart
-};
+}; // SIZE(t_creature_influence, 0x7c)
 
 int const k_haste_speed = 3; // what haste adds
 int const k_haste_movement = 900;
@@ -230,8 +230,8 @@ public:
 	{
 		return m_active_spells;
 	}
-	int                      get_adjusted_number(int damage) const;
-	int                      get_adjusted_speed() const;
+	int                        get_adjusted_number(int damage) const;
+	int                        get_adjusted_speed() const;
 	t_combat_creature_ai_data& get_ai_data() const
 	{
 		return *m_ai_data;
@@ -294,13 +294,13 @@ public:
 	{
 		return m_spell_effects[spell].duration;
 	}
-	t_combat_label*          get_label() const;
-	int                      get_luck_without_spells() const;
+	t_combat_label*                  get_label() const;
+	int                              get_luck_without_spells() const;
 	t_counted_ptr<t_combat_creature> get_magic_leech_client() const
 	{
 		return m_magic_leech_client;
 	}
-	int                      get_magic_resistance(t_combat_creature const& caster, t_spell spell) const;
+	int                              get_magic_resistance(t_combat_creature const& caster, t_spell spell) const;
 	t_counted_ptr<t_combat_creature> get_martyr_protector() const
 	{
 		return m_martyr_protector;
@@ -355,233 +355,233 @@ public:
 		return m_ai_retaliation_weight_reduction[ranged];
 	}
 	t_counted_ptr<t_spell_effect_window> get_spell_animation() const;
-	int                      get_spell_chance(t_combat_creature const& target, t_spell spell) const;
-	int                      get_spell_damage(t_combat_creature const& target, t_spell spell) const;
-	int                      get_spell_damage(t_combat_creature const& target, t_spell spell, int power) const;
-	int                      get_spell_damage(t_combat_creature const& target, t_spell spell,
-	                                          t_abstract_grail_data_source const& grail_data) const
+	int                                  get_spell_chance(t_combat_creature const& target, t_spell spell) const;
+	int                                  get_spell_damage(t_combat_creature const& target, t_spell spell) const;
+	int                                  get_spell_damage(t_combat_creature const& target, t_spell spell, int power) const;
+	int                                  get_spell_damage(t_combat_creature const& target, t_spell spell,
+	                                                      t_abstract_grail_data_source const& grail_data) const
 	{
 		int power = get_spell_power(spell, grail_data, -1);
 
 		return get_spell_damage(target, spell, power);
 	}
-	int                      get_stoning_chance(t_combat_creature const& target) const;
-	int                      get_tactics_defense_bonus() const;
-	int                      get_tactics_move_bonus() const;
-	int                      get_tactics_offense_bonus() const;
-	int                      get_tactics_speed_bonus() const;
-	t_threat_footprint const& get_threat_footprint() const;
-	double                   get_threat_type_weight(bool ranged) const;
-	int                      get_total_damage_high(t_attackable_object const& target, bool ranged, int distance,
-	                                               t_wall_bonus wall_bonus) const;
-	int                      get_total_damage_low(t_attackable_object const& target, bool ranged, int distance,
-	                                              t_wall_bonus wall_bonus) const;
+	int                         get_stoning_chance(t_combat_creature const& target) const;
+	int                         get_tactics_defense_bonus() const;
+	int                         get_tactics_move_bonus() const;
+	int                         get_tactics_offense_bonus() const;
+	int                         get_tactics_speed_bonus() const;
+	t_threat_footprint const&   get_threat_footprint() const;
+	double                      get_threat_type_weight(bool ranged) const;
+	int                         get_total_damage_high(t_attackable_object const& target, bool ranged, int distance,
+	                                                  t_wall_bonus wall_bonus) const;
+	int                         get_total_damage_low(t_attackable_object const& target, bool ranged, int distance,
+	                                                 t_wall_bonus wall_bonus) const;
 	t_stationary_combat_object* get_tower() const; // on which the creature stands
-	t_direction              get_wait_direction(t_direction direction) const
+	t_direction                 get_wait_direction(t_direction direction) const
 	{
 		return get_wait_direction(direction, get_cell_position());
 	}
-	t_direction              get_wait_direction(t_direction direction, t_map_point_2d const& position) const;
-	bool                     got_bad_luck() const
+	t_direction                    get_wait_direction(t_direction direction, t_map_point_2d const& position) const;
+	bool                           got_bad_luck() const
 	{
 		return m_got_bad_luck;
 	}
-	bool                     got_bad_morale() const;
-	bool                     got_good_luck() const
+	bool                           got_bad_morale() const;
+	bool                           got_good_luck() const
 	{
 		return m_got_good_luck;
 	}
-	bool                     got_good_morale() const;
-	bool                     has_area_effect_attack() const;
-	bool                     has_damage_spells() const;
-	bool                     has_leeched() const
+	bool                           got_good_morale() const;
+	bool                           has_area_effect_attack() const;
+	bool                           has_damage_spells() const;
+	bool                           has_leeched() const
 	{
 		return m_has_leeched;
 	}
-	bool                     has_magic_mirror() const
+	bool                           has_magic_mirror() const
 	{
 		return has_ability(k_ability_magic_mirror) || is_active(k_spell_magic_mirror);
 	}
-	bool                     has_missile_spells() const;
-	bool                     has_nonmissile_damage_spells() const;
-	bool                     has_regenerated() const
+	bool                           has_missile_spells() const;
+	bool                           has_nonmissile_damage_spells() const;
+	bool                           has_regenerated() const
 	{
 		return m_has_regenerated;
 	}
-	int                      heal(int amount) // returns how much of it was needed
+	int                            heal(int amount) // returns how much of it was needed
 	{
 		if (amount > m_wounds)
 			amount = m_wounds;
 		m_wounds -= amount;
 		return amount;
 	}
-	bool                     interferes(t_map_point_2d const& center, int angle, t_combat_creature const& target,
-	                                    t_map_point_2d const& target_position) const;
-	bool                     interferes(t_combat_creature const& target) const;
-	bool                     is_busy() const;
-	bool                     is_flying() const
+	bool                           interferes(t_map_point_2d const& center, int angle, t_combat_creature const& target,
+	                                          t_map_point_2d const& target_position) const;
+	bool                           interferes(t_combat_creature const& target) const;
+	bool                           is_busy() const;
+	bool                           is_flying() const
 	{
 		if (is_active(k_spell_bind_flyer))
 			return false;
 		return has_ability(k_ability_flying) || is_active(k_spell_flight);
 	}
-	bool                     is_incapacitated() const;
-	bool                     is_ranged() const;
-	bool                     is_selected() const
+	bool                           is_incapacitated() const;
+	bool                           is_ranged() const;
+	bool                           is_selected() const
 	{
 		return m_is_selected;
 	}
-	bool                     is_waiting() const
+	bool                           is_waiting() const
 	{
 		return m_waiting;
 	}
-	void                     kill(int count);
-	void                     kill_permanently(int count, t_combat_action_message const& message);
-	bool                     moves_before(t_combat_creature const& other, bool last_controller) const;
-	void                     place_in_tower();
-	void                     place_in_tower(t_map_point_2d const& position);
-	void                     pre_action_flinch(t_combat_action_message const& message);
+	void                           kill(int count);
+	void                           kill_permanently(int count, t_combat_action_message const& message);
+	bool                           moves_before(t_combat_creature const& other, bool last_controller) const;
+	void                           place_in_tower();
+	void                           place_in_tower(t_map_point_2d const& position);
+	void                           pre_action_flinch(t_combat_action_message const& message);
 	t_counted_ptr<t_playing_sound> play_sound(t_combat_actor_action_id action, bool loop) const;
-	void                     process_new_turn();
-	double                   project_interference_bonus(int damage) const;
-	int                      project_ranged_damage(t_combat_creature const& target, int& retaliation_damage,
-	                                               t_combat_creature const*& retaliation_target) const;
-	void                     refresh_label_position(bool avoids_others);
-	void                     remove_bodies(int count)
+	void                           process_new_turn();
+	double                         project_interference_bonus(int damage) const;
+	int                            project_ranged_damage(t_combat_creature const& target, int& retaliation_damage,
+	                                                     t_combat_creature const*& retaliation_target) const;
+	void                           refresh_label_position(bool avoids_others);
+	void                           remove_bodies(int count)
 	{
 		m_permanent_deaths += count;
 	}
-	void                     remove_from_map();
-	void                     remove_from_tower();
-	void                     remove_martyr_client(t_counted_ptr<t_combat_creature> client);
-	void                     resurrect(int hit_points, bool show);
-	bool                     robe_blocked_damage() const
+	void                           remove_from_map();
+	void                           remove_from_tower();
+	void                           remove_martyr_client(t_counted_ptr<t_combat_creature> client);
+	void                           resurrect(int hit_points, bool show);
+	bool                           robe_blocked_damage() const
 	{
 		return m_robe_blocked_damage;
 	}
-	void                     set_ability(t_creature_ability ability, bool value)
+	void                           set_ability(t_creature_ability ability, bool value)
 	{
 		m_abilities[ability] = value;
 		m_own_abilities[ability] = value;
 	}
-	void                     set_active_shadow(bool enabled);
-	void                     set_animation(t_counted_idle_processor* animation)
+	void                           set_active_shadow(bool enabled);
+	void                           set_animation(t_counted_idle_processor* animation)
 	{
 		t_combat_actor::set_animation(animation);
 	}
-	void                     set_animation(t_combat_actor_action_id action)
+	void                           set_animation(t_combat_actor_action_id action)
 	{
 		set_animation(action, m_current_direction);
 	}
-	void                     set_animation(t_combat_actor_action_id action, t_combat_action_message const& message)
+	void                           set_animation(t_combat_actor_action_id action, t_combat_action_message const& message)
 	{
 		set_animation(action, m_current_direction, message);
 	}
-	void                     set_animation(t_combat_actor_action_id action, t_direction direction);
-	void                     set_animation(t_combat_actor_action_id action, t_handler_1<t_combat_creature&> handler,
-	                                       t_combat_action_message const& message)
+	void                           set_animation(t_combat_actor_action_id action, t_direction direction);
+	void                           set_animation(t_combat_actor_action_id action, t_handler_1<t_combat_creature&> handler,
+	                                             t_combat_action_message const& message)
 	{
 		set_animation(action, m_current_direction, handler, message);
 	}
-	void                     set_animation(t_combat_actor_action_id action, t_direction direction,
-	                                       t_combat_action_message const& message);
-	void                     set_animation(t_combat_actor_action_id action, t_direction direction,
-	                                       t_handler_1<t_combat_creature&> handler);
-	void                     set_animation(t_combat_actor_action_id action, t_direction direction,
-	                                       t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message);
-	void                     set_binding(t_combat_creature& target, t_combat_action_message const& message);
-	void                     set_block_chance(int chance)
+	void                           set_animation(t_combat_actor_action_id action, t_direction direction,
+	                                             t_combat_action_message const& message);
+	void                           set_animation(t_combat_actor_action_id action, t_direction direction,
+	                                             t_handler_1<t_combat_creature&> handler);
+	void                           set_animation(t_combat_actor_action_id action, t_direction direction,
+	                                             t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message);
+	void                           set_binding(t_combat_creature& target, t_combat_action_message const& message);
+	void                           set_block_chance(int chance)
 	{
 		m_block_chance = chance;
 	}
-	void                     set_blocking(bool blocking)
+	void                           set_blocking(bool blocking)
 	{
 		m_is_blocking = blocking;
 	}
-	void                     set_cheating(t_cheating_state state)
+	void                           set_cheating(t_cheating_state state)
 	{
 		m_cheating_state = state;
 		if (state != k_cheating_none && m_shots < 10)
 			m_shots = 10;
 	}
-	void                     set_default_spell(t_spell spell)
+	void                           set_default_spell(t_spell spell)
 	{
 		m_default_spell = spell;
 		m_preferred_action = k_combat_cursor_mode_spell;
 	}
-	void                     set_defending(bool defending)
+	void                           set_defending(bool defending)
 	{
 		m_is_defending = defending;
 	}
-	void                     set_guardian_robe(int charges)
+	void                           set_guardian_robe(int charges)
 	{
 		m_guardian_robe = charges;
 	}
-	void                     set_influence();
-	void                     set_label(t_combat_label* label);
-	void                     set_leeched(bool leeched)
+	void                           set_influence();
+	void                           set_label(t_combat_label* label);
+	void                           set_leeched(bool leeched)
 	{
 		m_has_leeched = leeched;
 	}
-	void                     set_magic_leech_client(t_counted_ptr<t_combat_creature> client)
+	void                           set_magic_leech_client(t_counted_ptr<t_combat_creature> client)
 	{
 		m_magic_leech_client = client;
 	}
-	void                     set_martyr_protector(t_counted_ptr<t_combat_creature> protector);
-	void                     set_melee_action(t_counted_ptr<t_combat_ai_melee_action> action)
+	void                           set_martyr_protector(t_counted_ptr<t_combat_creature> protector);
+	void                           set_melee_action(t_counted_ptr<t_combat_ai_melee_action> action)
 	{
 		m_ai_melee_action = action;
 	}
-	void                     set_normal_alpha(int alpha)
+	void                           set_normal_alpha(int alpha)
 	{
 		m_normal_alpha = alpha;
 	}
-	void                     set_number(int number)
+	void                           set_number(int number)
 	{
 		m_number = number;
 	}
-	void                     set_plague_checked(bool checked)
+	void                           set_plague_checked(bool checked)
 	{
 		m_plague_checked = checked;
 	}
-	void                     set_poison_checked(bool checked)
+	void                           set_poison_checked(bool checked)
 	{
 		m_poison_checked = checked;
 	}
-	void                     set_preferred_action(t_combat_cursor_mode action)
+	void                           set_preferred_action(t_combat_cursor_mode action)
 	{
 		m_preferred_action = action;
 	}
-	void                     set_regenerated(bool regenerated)
+	void                           set_regenerated(bool regenerated)
 	{
 		m_has_regenerated = regenerated;
 	}
-	void                     set_retaliated(bool retaliated);
-	void                     set_retaliation_weight_reduction(bool ranged, double reduction)
+	void                           set_retaliated(bool retaliated);
+	void                           set_retaliation_weight_reduction(bool ranged, double reduction)
 	{
 		m_ai_retaliation_weight_reduction[ranged] = reduction;
 	}
-	void                     set_selected(bool selected)
+	void                           set_selected(bool selected)
 	{
 		m_is_selected = selected;
 	}
-	void                     set_selection_shadow(bool enabled);
-	void                     set_spell_animation(t_counted_ptr<t_spell_effect_window> window);
-	void                     set_underlay(bool underlay);
-	void                     set_wait_animation();
-	void                     set_waiting(bool waiting)
+	void                           set_selection_shadow(bool enabled);
+	void                           set_spell_animation(t_counted_ptr<t_spell_effect_window> window);
+	void                           set_underlay(bool underlay);
+	void                           set_wait_animation();
+	void                           set_waiting(bool waiting)
 	{
 		m_waiting = waiting;
 	}
-	bool                     show_morale_animation();
-	void                     show_resurrection(t_combat_action_message const& message);
-	void                     update_retaliation(int time);
-	void                     use_guardian_angel();
+	bool                           show_morale_animation();
+	void                           show_resurrection(t_combat_action_message const& message);
+	void                           update_retaliation(int time);
+	void                           use_guardian_angel();
 
 private:
 
-	void add_influence(t_combat_creature* target, t_creature_influence_bonus const& bonus);
-	void begin_rebirth();
+	void         add_influence(t_combat_creature* target, t_creature_influence_bonus const& bonus);
+	void         begin_rebirth();
 	// Not in Complete, no source yet.
 	void clear_spells(t_town_type alignment, t_combat_action_message const& message);
 	// Whether the spell would be active with one spell more and one less.
@@ -590,16 +590,16 @@ private:
 		return added == spell || (is_active(spell) && removed != spell);
 	}
 	virtual void do_update_original_army(t_creature_array** armies);
-	int  get_damage_done_limit(bool ranged) const;
-	int  get_damage_taken_limit(bool ranged) const;
-	void increase_permanent_death_count(int count);
-	void increase_spell_points(int amount);
-	void initialize();
-	void place_in_tower(t_stationary_combat_object* tower);
-	void resolve_damage();
-	void set_sounds();
-	void show_angels(t_window* window, int count);
-	void transfer_spells(t_creature_stack* stack);
+	int          get_damage_done_limit(bool ranged) const;
+	int          get_damage_taken_limit(bool ranged) const;
+	void         increase_permanent_death_count(int count);
+	void         increase_spell_points(int amount);
+	void         initialize();
+	void         place_in_tower(t_stationary_combat_object* tower);
+	void         resolve_damage();
+	void         set_sounds();
+	void         show_angels(t_window* window, int count);
+	void         transfer_spells(t_creature_stack* stack);
 
 	t_counted_ptr<t_abstract_combat_object> m_active_shadow;
 	t_cached_ptr<t_animation>               m_active_spell_animation;
@@ -663,7 +663,7 @@ private:
 	int                                     m_speed_bonus;
 	int                                     m_terrain_bonus; // of the defense, 25 in the brush of the native terrain
 	bool                                    m_waiting;
-};
+}; // SIZE(t_combat_creature, 0xc24)
 
 inline void t_combat_creature::get_interfere_with_list(t_combat_creature_list& result) const
 {

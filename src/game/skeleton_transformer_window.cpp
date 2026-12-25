@@ -48,7 +48,7 @@ namespace
 
 	protected:
 		t_cached_ptr<t_bitmap_group> m_rings;
-	};
+	}; // SIZE(t_creature_select_array_window, 0xcc)
 
 	t_bitmap_group_cache k_skeleton_transformer_bitmaps("dialog.skeleton_transformer");
 }

@@ -55,7 +55,7 @@ private:
 		t_counted_ptr<t_window>                    m_highlighted_ring;
 		t_counted_ptr<t_text_window>               m_inset_text; // always empty
 		t_counted_ptr<t_text_window>               m_number_text;
-	};
+	}; // SIZE(t_creature_portrait_window, 0x14)
 
 	t_creature_array const*                   m_army;
 	t_counted_ptr<t_window>                   m_frame; // Dead in retail (never used): only get_frame_height() reads it
@@ -66,6 +66,6 @@ private:
 	int                                       m_selected_slot;
 	t_skill_mastery                           m_scouting_level;
 	t_creature_portrait_window                m_portraits[t_creature_array::k_size];
-};
+}; // SIZE(t_creature_info_window, 0x17c)
 
 #endif

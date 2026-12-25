@@ -18,17 +18,17 @@ public:
 	t_memory_buffer(t_memory_buffer* other);
 	virtual ~t_memory_buffer();
 
-	void        clear_buffer();
-	void        compact();                    // gives back the memory of both working buffers
-	std::string copy_buffer();
-	void        dump_memory(std::streambuf& stream) const;
-	char*       get_buffer();
-	void        merge_buffers_for_read();
-	bool        operator==(t_memory_buffer const& other) const;
+	void         clear_buffer();
+	void         compact();                    // gives back the memory of both working buffers
+	std::string  copy_buffer();
+	void         dump_memory(std::streambuf& stream) const;
+	char*        get_buffer();
+	void         merge_buffers_for_read();
+	bool         operator==(t_memory_buffer const& other) const;
 	virtual bool read(std::streambuf& stream);
-	void        reset_for_read();
-	void        resize_working_buffer(int size);
-	int         size();
+	void         reset_for_read();
+	void         resize_working_buffer(int size);
+	int          size();
 	virtual bool write(std::streambuf& stream) const;
 
 	virtual std::streampos seekoff(std::streamoff offset, std::ios_base::seekdir direction,
@@ -51,7 +51,7 @@ protected:
 	int                          m_block_size;
 	t_block_list::const_iterator m_current_block;    // the one in the get buffer
 	bool                         m_is_merged;        // all is in one block, so that seeking works
-};
+}; // SIZE(t_memory_buffer, 0x70)
 
 class t_memory_buffer_counted : public t_memory_buffer, public t_counted_object
 {
@@ -61,6 +61,6 @@ public:
 	virtual ~t_memory_buffer_counted();
 
 	t_counted_ptr<t_memory_buffer_counted> clone();
-};
+}; // SIZE(t_memory_buffer_counted, 0x78)
 
 #endif

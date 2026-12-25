@@ -22,6 +22,6 @@ public:
 
 private:
 	t_town_type_set m_values;
-};
+}; // SIZE(t_persistant_grail_data_source, 0x8)
 
 #endif

@@ -162,7 +162,7 @@ public:
 	bool                                         read(std::streambuf& stream);
 	bool                                         read_version(std::streambuf& stream, int version);
 	bool                                         write(std::streambuf& stream) const;
-};
+}; // SIZE(t_underlay_adv_object_image_24, 0x74)
 
 class t_underlay_adv_object_image
 	: public t_underlay_adv_object_image_base<t_simple_adv_object_image, t_underlay_adv_object_image,
@@ -177,6 +177,6 @@ public:
 	virtual void                              accept(t_adv_object_image_visitor& visitor);
 	virtual void                              accept(t_adv_object_image_visitor& visitor) const;
 	virtual std::auto_ptr<t_adv_object_image> clone() const;
-};
+}; // SIZE(t_underlay_adv_object_image, 0x78)
 
 #endif

@@ -12,6 +12,6 @@ public:
 	}
 
 	virtual void on_combat_terminated() = 0;
-};
+}; // SIZE(t_combat_termination_listener, 0x4)
 
 #endif

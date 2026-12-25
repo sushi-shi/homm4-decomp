@@ -23,6 +23,6 @@ public:
 protected:
 	int     m_size;
 	t_spell m_spell;
-};
+}; // SIZE(t_spell_icon_window, 0xd8)
 
 #endif

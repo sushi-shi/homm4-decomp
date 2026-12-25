@@ -439,9 +439,9 @@ bool t_adventure_object::find_nearby_space(t_adv_map_point& result, t_creature_a
 	if (m_map == 0)
 		return false;
 
-	t_adventure_path_finder              finder(*m_map);
+	t_adventure_path_finder                 finder(*m_map);
 	t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(m_map, army.get_owner_number(), 1000);
-	int                                  i;
+	int                                     i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 		subject->add(army[i].clone(), -1);

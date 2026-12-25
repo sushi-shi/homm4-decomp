@@ -9,6 +9,6 @@
 
 class t_army_array : public t_counted_object, public t_viewed_list<t_counted_ptr<t_army> >
 {
-};
+}; // SIZE(t_army_array, 0x2c)
 
 #endif

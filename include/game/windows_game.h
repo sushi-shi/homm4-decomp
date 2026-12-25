@@ -26,7 +26,7 @@ protected:
 	std::string m_name; // of the class of the main window
 	int         m_icon;
 	int         m_menu;
-};
+}; // SIZE(t_windows_game, 0x2c)
 
 // A handler sees the event before the windows do and sets the bool to keep it from them.
 typedef t_handler_2<t_mouse_event*, bool*> t_mouse_event_handler;
@@ -47,20 +47,20 @@ void set_right_button_handlers(t_mouse_event_handler const& down, t_mouse_event_
                                t_mouse_event_handler const& double_clicked);
 void get_left_button_handlers(t_mouse_event_handler& down, t_mouse_event_handler& up, t_mouse_event_handler& double_clicked);
 void get_right_button_handlers(t_mouse_event_handler& down, t_mouse_event_handler& up, t_mouse_event_handler& double_clicked);
-t_key_pressed_handler get_key_pressed_handler();
+t_key_pressed_handler  get_key_pressed_handler();
 t_char_pressed_handler get_char_pressed_handler();
 
-void check_menu_item(int id, bool checked);
-void close_game();
-void create_empty_file(std::string const& name);
-void enable_menu_item(int id, bool enabled);
-void fatal_error(std::string const& message);
+void        check_menu_item(int id, bool checked);
+void        close_game();
+void        create_empty_file(std::string const& name);
+void        enable_menu_item(int id, bool enabled);
+void        fatal_error(std::string const& message);
 std::string get_current_folder();
 std::string get_product_version();
-void initialize_platform();
-void load_cheat_menu();
-void load_menu_without_cheats();
-bool run_program(std::string const& command_line);
-void set_hardware_cursor_visible(bool visible);
+void        initialize_platform();
+void        load_cheat_menu();
+void        load_menu_without_cheats();
+bool        run_program(std::string const& command_line);
+void        set_hardware_cursor_visible(bool visible);
 
 #endif

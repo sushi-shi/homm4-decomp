@@ -47,6 +47,6 @@ protected:
 	int                                   m_color; // that is shown
 	t_adventure_treasure_map*             m_treasure_map; // 0 until the place of the artifact is known
 	t_text_window*                        m_text_window;
-};
+}; // SIZE(t_puzzle_window, 0x118)
 
 #endif

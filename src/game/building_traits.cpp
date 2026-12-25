@@ -45,7 +45,7 @@ namespace
 		{ k_building_blacksmith, "blacksmith" },
 		{ k_building_grail, "grail" },
 	};
-	int const k_common_layer_count = ELEMENTS_OF(k_common_layer_names);
+	int const                 k_common_layer_count = ELEMENTS_OF(k_common_layer_names);
 
 	DATA(0x0097dd58)
 	t_layout_layer_name const k_life_layer_names[] = {
@@ -68,7 +68,7 @@ namespace
 		{ k_building_dwelling_7, "knight chapter" },
 		{ k_building_dwelling_8, "altar of light" },
 	};
-	int const k_life_layer_count = ELEMENTS_OF(k_life_layer_names);
+	int const                 k_life_layer_count = ELEMENTS_OF(k_life_layer_names);
 
 	DATA(0x0097dde8)
 	t_layout_layer_name const k_order_layer_names[] = {
@@ -90,7 +90,7 @@ namespace
 		{ k_building_dwelling_7, "dragon factory" },
 		{ k_building_dwelling_8, "cloud castle" },
 	};
-	int const k_order_layer_count = ELEMENTS_OF(k_order_layer_names);
+	int const                 k_order_layer_count = ELEMENTS_OF(k_order_layer_names);
 
 	DATA(0x0097de70)
 	t_layout_layer_name const k_death_layer_names[] = {
@@ -112,7 +112,7 @@ namespace
 		{ k_building_dwelling_7, "dragon graveyard" },
 		{ k_building_dwelling_8, "temple of the damned" },
 	};
-	int const k_death_layer_count = ELEMENTS_OF(k_death_layer_names);
+	int const                 k_death_layer_count = ELEMENTS_OF(k_death_layer_names);
 
 	DATA(0x0097def8)
 	t_layout_layer_name const k_chaos_layer_names[] = {
@@ -135,7 +135,7 @@ namespace
 		{ k_building_dwelling_7, "hydra pond" },
 		{ k_building_dwelling_8, "dragon cave" },
 	};
-	int const k_chaos_layer_count = ELEMENTS_OF(k_chaos_layer_names);
+	int const                 k_chaos_layer_count = ELEMENTS_OF(k_chaos_layer_names);
 
 	DATA(0x0097df88)
 	t_layout_layer_name const k_nature_layer_names[] = {
@@ -158,7 +158,7 @@ namespace
 		{ k_building_dwelling_7, "funeral pyre" },
 		{ k_building_dwelling_8, "magic forest" },
 	};
-	int const k_nature_layer_count = ELEMENTS_OF(k_nature_layer_names);
+	int const                 k_nature_layer_count = ELEMENTS_OF(k_nature_layer_names);
 
 	DATA(0x0097e018)
 	t_layout_layer_name const k_might_layer_names[] = {
@@ -175,7 +175,7 @@ namespace
 		{ k_building_dwelling_7, "cliff nest" },
 		{ k_building_dwelling_8, "behemoth crag" },
 	};
-	int const k_might_layer_count = ELEMENTS_OF(k_might_layer_names);
+	int const                 k_might_layer_count = ELEMENTS_OF(k_might_layer_names);
 
 	// Those that a creature portal can bring.
 	DATA(0x0097e078)
@@ -189,7 +189,7 @@ namespace
 		k_creature_waspwort,
 		k_creature_mantis,
 	};
-	int const k_portal_creature_count = ELEMENTS_OF(k_portal_creatures);
+	int const             k_portal_creature_count = ELEMENTS_OF(k_portal_creatures);
 
 	int const k_name_column = 1;
 	int const k_cost_column = 2;

@@ -24,7 +24,7 @@ public:
 
 private:
 	int m_value;
-};
+}; // SIZE(t_script_numeric_literal, 0xc)
 
 inline int t_script_numeric_literal::evaluate(t_expression_context_global const& context) const
 {

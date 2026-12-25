@@ -29,7 +29,7 @@ namespace
 
 	private:
 		t_artifact_list m_artifacts;
-	};
+	}; // SIZE(t_artifact_execution_context, 0x18)
 }
 
 VA(0x00821840, 0x248)

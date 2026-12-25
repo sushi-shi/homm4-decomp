@@ -37,7 +37,7 @@ namespace t_artifact_prop
 
 	protected:
 		t_creature_ability m_ability;
-	};
+	}; // SIZE(t_give_ability, 0x14)
 }
 
 #endif

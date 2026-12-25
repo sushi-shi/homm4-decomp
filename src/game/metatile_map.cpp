@@ -42,7 +42,7 @@ public:
 	{
 		t_metatile_info                                                                           metatile_info;
 		t_static_vector<t_static_vector<t_tile_info, k_tiles_per_metatile>, k_tiles_per_metatile> tile_infos;
-	};
+	}; // SIZE(t_metatile_data, 0x12c)
 
 	int  compute_metatile_index(t_level_map_point_2d const& metatile_point) const;
 	void randomize_metatile_data(long seed);
@@ -52,7 +52,7 @@ private:
 	int                          m_metatiles_per_level;
 	std::vector<t_row_data>      m_row_data_vector;
 	std::vector<t_metatile_data> m_metatile_data_vector;
-};
+}; // SIZE(t_impl, 0x28)
 
 inline int t_metatile_map::t_impl::compute_metatile_index(t_level_map_point_2d const& metatile_point) const
 {
@@ -78,7 +78,7 @@ namespace
 		t_map_point_2d point;
 		int            ordinal;
 		bool           covers_tile;
-	};
+	}; // SIZE(t_intersecting_metatile_info, 0x10)
 
 	// The highest comes first.
 	struct t_intersecting_metatile_info_ordinal_compare

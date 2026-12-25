@@ -47,6 +47,6 @@ private:
 	t_town_window*                         m_town_window;
 	t_counted_ptr<t_creature_array_window> m_caravan_windows[k_visible_count];
 	t_counted_ptr<t_creature_array_window> m_visiting_window;
-};
+}; // SIZE(t_dialog_caravan_arrivals, 0x104)
 
 #endif

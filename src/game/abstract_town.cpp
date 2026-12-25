@@ -608,7 +608,7 @@ VA(0x00418080, 0x266)
 bool t_abstract_town::read_timed_events_from_map(std::streambuf& stream, int version)
 {
 	assert(version >= k_oldest_map_version);
-	int                                                     count = get<unsigned short>(stream);
+	int                                                count = get<unsigned short>(stream);
 	std::vector<t_counted_ptr<t_ownable_timed_event> > events;
 
 	events.reserve(count);
@@ -629,7 +629,7 @@ VA(0x004182f0, 0x260)
 bool t_abstract_town::read_triggerable_events_from_map(std::streambuf& stream, int version)
 {
 	assert(version >= k_oldest_map_version);
-	int                                                     count = get<unsigned short>(stream);
+	int                                                      count = get<unsigned short>(stream);
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > events;
 
 	events.reserve(count);

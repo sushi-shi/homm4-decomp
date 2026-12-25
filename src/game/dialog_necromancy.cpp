@@ -139,8 +139,8 @@ VA(0x006c7840, 0x580)
 void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string const& name, t_skill_type skill_type,
                                       t_hero const* hero, t_creature_stack const* creatures, std::string const& text)
 {
-	t_screen_rect rect;
-	t_screen_rect creature_rect;
+	t_screen_rect  rect;
+	t_screen_rect  creature_rect;
 	t_screen_point position; // Dead in retail (never used)
 
 	creature_rect = m_bitmaps->find(name + "_creature")->get_rect() + origin;

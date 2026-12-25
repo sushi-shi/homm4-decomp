@@ -58,7 +58,7 @@ protected:
 		t_text_window*              m_shots_text;
 		t_text_window*              m_speed_text;
 		t_counted_ptr<t_skill_icon> m_ability_icons[k_ability_count];
-	};
+	}; // SIZE(t_castle_creature_window, 0x5c)
 
 	void close_click(t_button* button);
 	void create_creature_window(t_screen_rect& position, t_creature_type type, t_town_building building, int quantity, int index);
@@ -82,6 +82,6 @@ protected:
 	bool                         m_has_portal;
 	t_town_window*               m_town_window;
 	t_town*                      m_town;
-};
+}; // SIZE(t_castle_window, 0x358)
 
 #endif

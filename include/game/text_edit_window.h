@@ -50,6 +50,6 @@ protected:
 	bool                             m_is_enabled;
 	t_handler_1<t_text_edit_window*> m_end_edit_handler;
 	int                              m_max_rows; // that fit into the window
-};
+}; // SIZE(t_text_edit_window, 0x144)
 
 #endif

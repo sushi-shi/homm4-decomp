@@ -17,6 +17,6 @@ protected:
 	virtual void on_closed();
 
 	int m_day;
-};
+}; // SIZE(t_day_scroll_window, 0x48)
 
 #endif

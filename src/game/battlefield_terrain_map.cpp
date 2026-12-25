@@ -73,7 +73,7 @@ public:
 	t_tile_map                   m_tiles;
 	t_vertex_map                 m_vertices;
 	t_shared_ptr<t_metatile_map> m_metatile_map;
-};
+}; // SIZE(t_impl, 0x68)
 
 VA(0x00585620, 0x1b1)
 t_battlefield_terrain_map::t_impl::t_impl()

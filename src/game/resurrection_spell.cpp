@@ -340,7 +340,7 @@ protected:
 	virtual int                              get_health_power(t_combat_creature const& target) const;
 	virtual std::string                      get_text(t_combat_creature* creature);
 	virtual t_counted_ptr<t_combat_creature> create_creature(t_counted_ptr<t_combat_creature> target, double scale, bool defender);
-};
+}; // SIZE(t_animate_dead, 0x40)
 
 t_combat_spell_registration<t_animate_dead> const k_animate_dead_registration(k_spell_animate_dead);
 t_combat_spell_registration<t_animate_dead> const k_death_call_registration(k_spell_death_call);
@@ -523,7 +523,7 @@ protected:
 	virtual std::string                      get_text(t_combat_creature* creature);
 	int                                      get_undead_number(t_combat_creature const* creature) const;
 	virtual t_counted_ptr<t_combat_creature> create_creature(t_counted_ptr<t_combat_creature> target, double scale, bool defender);
-};
+}; // SIZE(t_raise_undead, 0x40)
 
 t_combat_spell_registration<t_raise_undead> const k_raise_ghost_registration(k_spell_raise_ghost);
 t_combat_spell_registration<t_raise_undead> const k_raise_skeletons_registration(k_spell_raise_skeletons);
@@ -622,7 +622,7 @@ public:
 
 protected:
 	virtual std::string get_text(t_combat_creature* creature);
-};
+}; // SIZE(t_acid, 0x40)
 
 t_combat_spell_registration<t_acid> const k_acid_registration(k_spell_acid);
 }
@@ -747,7 +747,7 @@ protected:
 	t_bitmap_cursor                  m_client_cursor;
 	t_bitmap_cursor                  m_sacrifice_cursor;
 	bool                             m_is_choosing_sacrifice;
-};
+}; // SIZE(t_sacrifice, 0x5c)
 
 t_combat_spell_registration<t_sacrifice> const k_sacrifice_registration(k_spell_sacrifice);
 }

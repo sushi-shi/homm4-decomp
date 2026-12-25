@@ -48,7 +48,7 @@ protected:
 		t_counted_ptr<t_drag_artifact_source> m_source;
 		t_counted_ptr<t_bitmap_layer_window>  m_frame;
 		t_counted_ptr<t_bitmap_layer_window>  m_highlight; // instead of the frame while the artifact is dragged
-	};
+	}; // SIZE(t_booty_display, 0x10)
 
 	void ok_clicked();
 	void scroll_left();
@@ -64,7 +64,7 @@ protected:
 	t_counted_ptr<t_button>                m_right_button;
 	t_creature_array*                      m_creatures;
 	t_counted_ptr<t_creature_array_window> m_creature_window;
-};
+}; // SIZE(t_dialog_booty, 0x13c)
 
 void receive_booty(t_adventure_frame* frame, t_adventure_map* map, t_network_message* message);
 bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& artifacts, t_adventure_frame* frame);

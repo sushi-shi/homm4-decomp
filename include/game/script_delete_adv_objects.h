@@ -33,7 +33,7 @@ protected:
 
 private:
 	std::string m_marker_name;
-};
+}; // SIZE(t_script_delete_adv_objects, 0x18)
 
 template <>
 class t_script_action<k_script_delete_adv_objects> : public t_script_action_base<k_script_delete_adv_objects, t_script_delete_adv_objects>

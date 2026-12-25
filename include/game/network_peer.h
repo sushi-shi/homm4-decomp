@@ -54,15 +54,15 @@ public:
 	void add_host(_DPNMSG_ENUM_HOSTS_RESPONSE const* message);
 	bool set_session_description(t_network_application_description const& description) const;
 	bool enumerate_hosts(t_network_address const& address, unsigned long* operation);
-	t_network_player_info add_player(unsigned long player_id);
-	void remove_player(unsigned long player_id);
-	void lock(bool locked); // the lists of hosts and players
-	t_player_map const& get_players() const;
+	t_network_player_info                            add_player(unsigned long player_id);
+	void                                             remove_player(unsigned long player_id);
+	void                                             lock(bool locked); // the lists of hosts and players
+	t_player_map const&                              get_players() const;
 	std::auto_ptr<t_network_application_description> get_session_description() const;
-	void destroy_peer(unsigned long player_id);
-	void set_host_player_id(unsigned long player_id);
-	unsigned long get_host_player_id() const;
-	t_host_list const& get_hosts() const;
+	void                                             destroy_peer(unsigned long player_id);
+	void                                             set_host_player_id(unsigned long player_id);
+	unsigned long                                    get_host_player_id() const;
+	t_host_list const&                               get_hosts() const;
 
 private:
 	void close();
@@ -73,6 +73,6 @@ private:
 	IDirectPlay8Peer*             m_peer;
 	t_player_map                  m_players;
 	t_owned_array<unsigned short> m_player_name;
-};
+}; // SIZE(t_network_peer, 0x2c)
 
 #endif

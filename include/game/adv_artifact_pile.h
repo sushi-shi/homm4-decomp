@@ -34,8 +34,8 @@ public:
 
 	void add_artifacts(t_artifact_list const& artifacts, t_player* player, t_player* enemy);
 
-	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                               t_adventure_frame* frame);
+	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+	                              t_adventure_frame* frame);
 	virtual bool can_be_hidden() const;
 	virtual int  get_version() const;
 	virtual bool is_deleted_by_deletion_marker() const;
@@ -48,6 +48,6 @@ private:
 
 	t_artifact_list m_artifacts;
 	t_bool_array    m_visible_to; // by team
-};
+}; // SIZE(t_adv_artifact_pile, 0x78)
 
 #endif

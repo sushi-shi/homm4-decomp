@@ -1201,7 +1201,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR comman
 #ifdef _DEBUG
 	// The debug build lists the arguments of the command line. The texts are ours.
 	{
-		t_game_application::t_argument_map const& arguments = t_game_application::get().get_command_line_arguments_map();
+		t_game_application::t_argument_map const&          arguments = t_game_application::get().get_command_line_arguments_map();
 		t_game_application::t_argument_map::const_iterator argument;
 
 		for (argument = arguments.begin(); argument != arguments.end(); ++argument)

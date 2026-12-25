@@ -20,7 +20,7 @@ class t_network_message_processor
 public:
 	virtual void message_processed(); // for the one that took the message, after the manager is ready for the next
 	virtual bool process_message(t_counted_ptr<t_network_message> message) = 0; // true when nobody else has to see it
-};
+}; // SIZE(t_network_message_processor, 0x4)
 
 // Shows the messages to a processor as long as it lives.
 class t_network_message_processor_registration

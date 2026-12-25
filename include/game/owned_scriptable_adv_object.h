@@ -35,6 +35,6 @@ private:
 	bool write_events(std::streambuf& stream) const;
 
 	t_event_vector m_events;
-};
+}; // SIZE(t_owned_scriptable_adv_object, 0x74)
 
 #endif

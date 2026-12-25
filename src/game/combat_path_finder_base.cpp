@@ -26,8 +26,8 @@ VA(0x0060e380, 0x117)
 void t_combat_path_map::init_map(t_battlefield const& battlefield, t_combat_path_blockage_map const& blockage_map,
                                  t_combat_footprint const& footprint)
 {
-	t_map_point_2d point;
-	int            size = footprint.get_size();
+	t_map_point_2d         point;
+	int                    size = footprint.get_size();
 	t_combat_path_blockage blockage;
 
 	point.row = get_size();
@@ -244,8 +244,8 @@ void t_combat_path_blockage_map::mark_obstacles(t_battlefield& battlefield)
 
 	t_stationary_combat_object_list::iterator stationary_object;
 	t_stationary_combat_object_list::iterator stationary_stop;
-	t_combat_path_blockage                          tower_blockage;
-	t_combat_path_blockage                          wall_blockage;
+	t_combat_path_blockage                    tower_blockage;
+	t_combat_path_blockage                    wall_blockage;
 
 	stationary_object = battlefield.castle_begin();
 	stationary_stop = battlefield.castle_end();

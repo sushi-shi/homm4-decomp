@@ -17,6 +17,6 @@ public:
 
 protected:
 	t_counted_ptr<t_shared_file> m_file;
-};
+}; // SIZE(t_resource_file, 0xc)
 
 #endif

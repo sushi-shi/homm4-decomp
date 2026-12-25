@@ -50,7 +50,7 @@ namespace
 		t_combat_creature&      m_creature;
 		t_combat_action_message m_message;
 		int                     m_count;
-	};
+	}; // SIZE(t_devour_end, 0x30)
 
 	t_devour_end::t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, int count,
 	                           t_combat_action_message const& message)
@@ -79,7 +79,7 @@ namespace
 		t_battlefield&     m_battlefield;
 		t_combat_creature& m_target;
 		int                m_count;
-	};
+	}; // SIZE(t_devour, 0x1c)
 
 	t_devour::t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, int count)
 		: m_attacker(attacker), m_battlefield(battlefield), m_target(target), m_count(count)
@@ -111,7 +111,7 @@ namespace
 		t_counted_ptr<t_combat_creature> m_source;
 		int                              m_damage;
 		t_spell                          m_spell;
-	};
+	}; // SIZE(t_fire_shield, 0x20)
 
 	VA(0x005527c0, 0xba)
 	t_fire_shield::t_fire_shield(t_battlefield& battlefield, t_combat_creature* target, t_combat_creature* source, int damage,
@@ -227,7 +227,7 @@ void t_attack::check_random_curse()
 	if (candidates.empty())
 		return;
 
-	int choice
+	int                          choice
 		= m_battlefield->get_random()(count, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_curse);
 	std::list<t_spell>::iterator spell;
 
@@ -509,7 +509,7 @@ namespace
 		t_battlefield&     m_battlefield;
 		t_combat_creature& m_creature;
 		int                m_hits;
-	};
+	}; // SIZE(t_vampirism, 0x18)
 
 	VA(0x00554890, 0x26)
 	void t_vampirism::operator()(t_window* window)

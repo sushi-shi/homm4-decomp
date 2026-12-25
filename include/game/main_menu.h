@@ -62,7 +62,7 @@ public:
 		bool           m_is_locked; // the button stays as it is when the line is selected
 		t_window*      m_unknown_c; // Dead in retail (never used): the same
 		t_text_window* m_text;
-	};
+	}; // SIZE(t_item, 0x14)
 
 	enum
 	{
@@ -130,7 +130,7 @@ protected:
 	t_button*                          m_multiplayer_button;
 	t_counted_ptr<t_dialog_password>   m_password_dialog;
 	t_counted_ptr<t_network_message>   m_setup_message; // that came before the dialog for it was open
-};
+}; // SIZE(t_main_menu, 0x15c)
 
 void                           launch_new_game(t_counted_ptr<t_adventure_map> map);
 void                           launch_saved_game(t_counted_ptr<t_adventure_map> map);

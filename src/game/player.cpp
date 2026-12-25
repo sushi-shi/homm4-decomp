@@ -565,8 +565,8 @@ void t_player::get_income_text(int day, int material, std::string& text)
 
 	for (garrison = m_garrisons.begin(); garrison != m_garrisons.end(); garrison++)
 	{
-		t_ownable_garrisonable_adv_object*  object = (*garrison).get();
-		t_creature_array const& creatures = *object;
+		t_ownable_garrisonable_adv_object* object = (*garrison).get();
+		t_creature_array const&            creatures = *object;
 
 		add_creature_array_income(creatures, garrison_income, day);
 	}
@@ -1043,13 +1043,13 @@ void t_player::ai_start_turn(t_adventure_map& map)
 VA(0x007e3080, 0x3b9)
 void t_player::ai_calculate_resource_demand(int day)
 {
-	t_material_array                          demand;
-	std::vector<t_production_option>          options;
+	t_material_array                           demand;
+	std::vector<t_production_option>           options;
 	std::vector<t_production_option>::iterator option;
-	t_town_list::iterator                     i = m_towns->begin();
-	t_town_list::iterator                     end = m_towns->end();
-	t_town_building                           building;
-	int                                       material;
+	t_town_list::iterator                      i = m_towns->begin();
+	t_town_list::iterator                      end = m_towns->end();
+	t_town_building                            building;
+	int                                        material;
 
 	while (i != end)
 	{

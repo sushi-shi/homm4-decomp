@@ -48,7 +48,7 @@ public:
 		signed char duration; // in turns; 0 if the spell does not end
 		int         power;
 		bool        sources[k_spell_source_count];
-	};
+	}; // SIZE(t_spell_effect, 0xc)
 
 	// `place` is the place in the original army, -1 for summoned creatures.
 	// `magic_dampener` is what the building of that name adds to the resistance, in percent.
@@ -68,33 +68,33 @@ public:
 	virtual float             get_defense_basic(bool ranged) const;
 	virtual float             get_defense_bonus(bool ranged) const;
 
-	virtual bool              can_cast(t_spell spell) const;
-	virtual t_town_type       get_alignment() const;
-	virtual t_artifact const& get_artifact(t_artifact_slot slot) const;
-	virtual int               get_backpack_count() const;
-	virtual t_artifact const& get_backpack_slot(int index) const;
-	virtual int               get_combat_movement() const;
-	virtual t_hero const*     get_const_hero() const;
-	virtual t_creature_type   get_creature_type() const;
-	virtual int               get_damage_high() const;
-	virtual int               get_damage_low() const;
-	virtual float             get_defense_reduction(bool ranged) const;
-	virtual int               get_experience_value(int count) const;
-	virtual int               get_hit_points() const;
-	virtual int               get_luck() const;
-	virtual int               get_maximum_spell_points() const;
-	virtual std::string       get_name(bool with_article, int count = -1) const;
-	virtual int               get_number() const;
-	virtual float             get_offense(bool ranged) const;
+	virtual bool                         can_cast(t_spell spell) const;
+	virtual t_town_type                  get_alignment() const;
+	virtual t_artifact const&            get_artifact(t_artifact_slot slot) const;
+	virtual int                          get_backpack_count() const;
+	virtual t_artifact const&            get_backpack_slot(int index) const;
+	virtual int                          get_combat_movement() const;
+	virtual t_hero const*                get_const_hero() const;
+	virtual t_creature_type              get_creature_type() const;
+	virtual int                          get_damage_high() const;
+	virtual int                          get_damage_low() const;
+	virtual float                        get_defense_reduction(bool ranged) const;
+	virtual int                          get_experience_value(int count) const;
+	virtual int                          get_hit_points() const;
+	virtual int                          get_luck() const;
+	virtual int                          get_maximum_spell_points() const;
+	virtual std::string                  get_name(bool with_article, int count = -1) const;
+	virtual int                          get_number() const;
+	virtual float                        get_offense(bool ranged) const;
 	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool as_living) const;
 	virtual int                          get_shots() const;
 	virtual t_skill_mastery              get_skill(t_skill_type skill) const;
 	virtual int                          get_speed() const;
 	virtual int                          get_spell_cost(t_spell spell) const;
 	virtual int                          get_spell_points() const;
-	virtual int  get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const;
-	virtual bool has_ability(t_creature_ability ability) const;
-	virtual bool knows_spell(t_spell spell) const;
+	virtual int        get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const;
+	virtual bool       has_ability(t_creature_ability ability) const;
+	virtual bool       knows_spell(t_spell spell) const;
 	virtual t_artifact remove_backpack(int index);
 
 	virtual bool                                get_controller() const; // true for the defender

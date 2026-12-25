@@ -22,6 +22,6 @@ public:
 	virtual void  place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual bool  read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual void  set_owner(int player_number);
-};
+}; // SIZE(t_lighthouse, 0x74)
 
 #endif

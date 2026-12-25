@@ -24,6 +24,6 @@ protected:
 	int                m_steps_left;
 	t_map_point_3d     m_start;
 	t_map_point_3d     m_moved; // so far, times the number of steps
-};
+}; // SIZE(t_translation_animation, 0x88)
 
 #endif

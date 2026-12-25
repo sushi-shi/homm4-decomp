@@ -18,6 +18,6 @@ struct t_bitmap_cursor
 
 	t_counted_ptr<t_mouse_window>        window;
 	t_counted_ptr<t_bitmap_group_window> bitmap_window;
-};
+}; // SIZE(t_bitmap_cursor, 0x8)
 
 #endif

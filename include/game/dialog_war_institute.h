@@ -49,6 +49,6 @@ protected:
 	t_single_use_object const*   m_object;
 	std::vector<t_hero*>         m_selected_heroes;
 	std::vector<t_hero*>         m_rejected_heroes; // Dead in retail (never used)
-};
+}; // SIZE(t_dialog_war_institute, 0x120)
 
 #endif

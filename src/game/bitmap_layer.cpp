@@ -450,10 +450,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                   offset = row->offset - row->left + left;
 			unsigned short const* source = data + offset;
-			int count = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
+			int                   count = right - left;
+			unsigned short*       dest_ptr = dest_row + left - rect.left;
 
 			memcpy(dest_ptr, source, count * sizeof(unsigned short));
 		}
@@ -496,14 +496,14 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                   offset = row->offset - row->left + left;
 			unsigned short const* source = data + offset;
-			int remaining = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
-			int block = offset >> 5;
-			int shift = (block & 3) << 1;
-			unsigned char const* block_ptr = block_alpha + (block >> 2);
-			int count = 0x20 - (offset & 0x1f);
+			int                   remaining = right - left;
+			unsigned short*       dest_ptr = dest_row + left - rect.left;
+			int                   block = offset >> 5;
+			int                   shift = (block & 3) << 1;
+			unsigned char const*  block_ptr = block_alpha + (block >> 2);
+			int                   count = 0x20 - (offset & 0x1f);
 
 			while (remaining > 0)
 			{
@@ -617,10 +617,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                   offset = row->offset - row->left + left;
 			unsigned short const* source = data + offset;
-			int count = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
+			int                   count = right - left;
+			unsigned short*       dest_ptr = dest_row + left - rect.left;
 
 			while (count--)
 			{
@@ -666,11 +666,11 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                   offset = row->offset - row->left + left;
 			unsigned short const* source = data + offset;
-			int count = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
-			unsigned char const* alpha_ptr = alpha_mask + (offset >> 1);
+			int                   count = right - left;
+			unsigned short*       dest_ptr = dest_row + left - rect.left;
+			unsigned char const*  alpha_ptr = alpha_mask + (offset >> 1);
 
 			if (offset & 1)
 			{
@@ -1032,10 +1032,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                  offset = row->offset - row->left + left;
 			unsigned char const* source = data + offset;
-			int count = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
+			int                  count = right - left;
+			unsigned short*      dest_ptr = dest_row + left - rect.left;
 
 			while (count--)
 				*dest_ptr++ = palette[*source++];
@@ -1077,10 +1077,10 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                  offset = row->offset - row->left + left;
 			unsigned char const* source = data + offset;
-			int count = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
+			int                  count = right - left;
+			unsigned short*      dest_ptr = dest_row + left - rect.left;
 
 			while (count--)
 			{
@@ -1129,14 +1129,14 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                  offset = row->offset - row->left + left;
 			unsigned char const* source = data + offset;
-			int remaining = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
-			int block = offset >> 5;
-			int shift = (block & 3) << 1;
+			int                  remaining = right - left;
+			unsigned short*      dest_ptr = dest_row + left - rect.left;
+			int                  block = offset >> 5;
+			int                  shift = (block & 3) << 1;
 			unsigned char const* block_ptr = block_alpha + (block >> 2);
-			int count = 0x20 - (offset & 0x1f);
+			int                  count = 0x20 - (offset & 0x1f);
 
 			while (remaining > 0)
 			{
@@ -1341,10 +1341,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                  offset = row->offset - row->left + left;
 			unsigned char const* source = data + offset;
-			int count = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
+			int                  count = right - left;
+			unsigned short*      dest_ptr = dest_row + left - rect.left;
 
 			while (count--)
 			{
@@ -1389,10 +1389,10 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                  offset = row->offset - row->left + left;
 			unsigned char const* source = data + offset;
-			int count = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
+			int                  count = right - left;
+			unsigned short*      dest_ptr = dest_row + left - rect.left;
 
 			while (count--)
 			{
@@ -1441,10 +1441,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                  offset = row->offset - row->left + left;
 			unsigned char const* source = data + offset;
-			int count = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
+			int                  count = right - left;
+			unsigned short*      dest_ptr = dest_row + left - rect.left;
 			unsigned char const* alpha_ptr = alpha_mask + (offset >> 1);
 
 			if (offset & 1)
@@ -1744,7 +1744,7 @@ namespace
 
 	protected:
 		t_pixel_24 const* m_palette;
-	};
+	}; // SIZE(t_paletted_24_source, 0x4)
 
 	// The same, but the layer as a whole lets the background through.
 	class t_blended_paletted_24_source : public t_paletted_24_source
@@ -1893,10 +1893,10 @@ void draw_layer(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_s
 			right = rect.right;
 		if (left < right)
 		{
-			int offset = row->offset - row->left + left;
+			int                  offset = row->offset - row->left + left;
 			unsigned char const* source = data + offset;
-			int count = right - left;
-			unsigned short* dest_ptr = dest_row + left - rect.left;
+			int                  count = right - left;
+			unsigned short*      dest_ptr = dest_row + left - rect.left;
 
 			pixel_draw.draw(count, dest_ptr, source, offset);
 		}

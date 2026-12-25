@@ -40,6 +40,6 @@ protected:
 	t_creature_array_window*     m_army_window;
 	int                          m_unknown_fc;         // Dead in retail (never used): neither the debug build nor Complete names it
 	t_creature_array_window*     m_second_army_window; // nothing sets it if there is no second army
-};
+}; // SIZE(t_dialog_mana_vortex, 0x104)
 
 #endif

@@ -79,10 +79,10 @@ public:
 		return m_is_quicksand != 0;
 	}
 	static unsigned short get_version(); // of the saved cells
-	bool read(std::streambuf& stream, unsigned short version);
-	void remove(t_abstract_combat_object* object);
-	void remove_threat(t_combat_creature* creature);
-	void set_forbidden(bool is_forbidden)
+	bool                  read(std::streambuf& stream, unsigned short version);
+	void                  remove(t_abstract_combat_object* object);
+	void                  remove_threat(t_combat_creature* creature);
+	void                  set_forbidden(bool is_forbidden)
 	{
 		m_is_forbidden = is_forbidden;
 	}
@@ -119,7 +119,7 @@ private:
 	unsigned char          m_has_gate            : 1;
 	t_combat_object_list   m_objects;
 	t_combat_creature_list m_threats; // the creatures that can strike who stands here
-};
+}; // SIZE(t_battlefield_cell, 0x1c)
 
 // A corner of the cells.
 class t_battlefield_cell_vertex

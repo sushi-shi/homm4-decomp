@@ -30,7 +30,7 @@ public:
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_data_buffer; // a t_carryover_data
 	bool                                   m_has_data;    // else it says only that the campaign was won
-};
+}; // SIZE(t_cross_campaign_carryover, 0xc)
 
 template <>
 class t_resource_traits<t_cross_campaign_carryover>

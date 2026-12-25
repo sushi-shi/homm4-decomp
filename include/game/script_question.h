@@ -29,7 +29,7 @@ protected:
 
 private:
 	std::string m_text;
-};
+}; // SIZE(t_script_question, 0x20)
 
 template <>
 class t_script_action<k_script_question> : public t_script_action_base<k_script_question, t_script_question>

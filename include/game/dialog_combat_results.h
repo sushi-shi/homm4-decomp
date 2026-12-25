@@ -49,6 +49,6 @@ protected:
 	t_combat_result                 m_result;
 	t_text_window*                  m_title;
 	bool                            m_in_town;
-};
+}; // SIZE(t_combat_results_dialog, 0x108)
 
 #endif

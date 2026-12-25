@@ -33,7 +33,7 @@ protected:
 	int                              m_index;   // of the layer in the group, -1 until it is known
 	int                              m_reference_count;
 	t_bitmap_layer*                  m_layer;
-};
+}; // SIZE(t_bitmap_layer_cache_data, 0x38)
 
 class t_bitmap_layer_cache : public t_abstract_cache<t_bitmap_layer>
 {
@@ -52,6 +52,6 @@ public:
 
 private:
 	t_bitmap_layer_cache_data* m_layer_data; // the same object as in the base class
-};
+}; // SIZE(t_bitmap_layer_cache, 0xc)
 
 #endif

@@ -43,7 +43,7 @@ public:
 	}
 	t_adventure_map&       get_map();
 	t_adventure_map const& get_map() const;
-	void               move_view(t_screen_point point);
+	void                   move_view(t_screen_point point);
 
 	virtual void paint(t_paint_surface& surface);
 
@@ -55,7 +55,7 @@ protected:
 	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;
 	t_adventure_frame*                           m_frame;
 	t_counted_ptr<t_adventure_map>               m_adventure_map;
-};
+}; // SIZE(t_adventure_map_window_base, 0xe4)
 
 class t_adventure_map_window : public t_adventure_map_window_base
 {
@@ -125,7 +125,7 @@ public:
 
 protected:
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
-	void                   drag(t_screen_point point);
+	void                                                     drag(t_screen_point point);
 	bool                   get_bridge_point(t_screen_point const& point, t_adv_map_point& result) const;
 	t_bitmap_cursor const& get_move_cursor(t_adventure_path_point const& point) const;
 	t_mouse_window*        get_new_cursor(t_screen_point point) const;
@@ -152,6 +152,6 @@ protected:
 	t_cached_ptr<t_animation>                    m_spell_animation;
 	t_counted_ptr<t_adventure_spell_targeter>    m_spell_targeter; // while the player chooses the target of a spell
 	t_bitmap_cursor                              m_transfer_cursor;
-};
+}; // SIZE(t_adventure_map_window, 0x154)
 
 #endif

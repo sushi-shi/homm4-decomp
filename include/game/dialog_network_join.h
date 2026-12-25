@@ -42,7 +42,7 @@ struct t_server_info
 	std::string       map_name;
 	GUID              session_id;
 	int               expansion; // the addition to the game that the map needs
-};
+}; // SIZE(t_server_info, 0x60)
 
 class t_network_join : public t_window, public t_network_message_processor
 {
@@ -120,6 +120,6 @@ private:
 	std::vector<t_text_window*>          m_ping_windows;
 	std::vector<t_text_window*>          m_player_windows;
 	std::vector<t_text_window*>          m_server_name_windows;
-};
+}; // SIZE(t_network_join, 0x1b4)
 
 #endif

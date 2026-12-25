@@ -26,7 +26,7 @@ public:
 
 protected:
 	t_counted_ptr<t_combat_creature> m_creature; // new, or from an earlier spell
-};
+}; // SIZE(t_summoning_spell, 0x3c)
 
 double get_summoning_value(t_combat_creature const& caster, t_combat_creature const& target, t_creature_type type, int number);
 // Looks for a free place beside the caster. Returns false if there is none.

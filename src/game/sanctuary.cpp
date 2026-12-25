@@ -53,7 +53,7 @@ namespace
 		t_button*                    m_enter_button;
 		t_text_window*               m_text_window;
 		t_text_window*               m_title_window;
-	};
+	}; // SIZE(t_dialog_sanctuary, 0xe0)
 }
 
 VA(0x0080adb0, 0x19d)

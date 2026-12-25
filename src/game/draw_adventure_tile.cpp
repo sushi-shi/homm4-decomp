@@ -1094,12 +1094,12 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	{
 		draw_rect = intersection(draw_rect, clip_rect);
 
-		int start_column = draw_rect.left - pos.x;
-		int stop_column = draw_rect.right - pos.x;
-		int top_light_step = (light.top - light.left) / 32;
-		int bottom_light_step = (light.bottom - light.left) / 32;
-		int top_light = light.left + top_light_step * start_column;
-		int bottom_light = light.left + bottom_light_step * start_column;
+		int  start_column = draw_rect.left - pos.x;
+		int  stop_column = draw_rect.right - pos.x;
+		int  top_light_step = (light.top - light.left) / 32;
+		int  bottom_light_step = (light.bottom - light.left) / 32;
+		int  top_light = light.left + top_light_step * start_column;
+		int  bottom_light = light.left + bottom_light_step * start_column;
 		bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
 
 		for (int column = start_column; column < stop_column; column++)
@@ -1222,12 +1222,12 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	{
 		draw_rect = intersection(draw_rect, clip_rect);
 
-		int start_column = draw_rect.left - pos.x - 32;
-		int stop_column = draw_rect.right - pos.x - 32;
-		int top_light_step = (light.right - light.top) / 32;
-		int bottom_light_step = (light.right - light.bottom) / 32;
-		int top_light = light.top + top_light_step * start_column;
-		int bottom_light = light.bottom + bottom_light_step * start_column;
+		int  start_column = draw_rect.left - pos.x - 32;
+		int  stop_column = draw_rect.right - pos.x - 32;
+		int  top_light_step = (light.right - light.top) / 32;
+		int  bottom_light_step = (light.right - light.bottom) / 32;
+		int  top_light = light.top + top_light_step * start_column;
+		int  bottom_light = light.bottom + bottom_light_step * start_column;
 		bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
 
 		for (int column = start_column; column < stop_column; column++)

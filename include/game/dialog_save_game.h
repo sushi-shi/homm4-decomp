@@ -24,6 +24,6 @@ protected:
 
 	t_counted_ptr<t_text_edit_window> m_edit_window;
 	t_button*                         m_save_button;
-};
+}; // SIZE(t_dialog_save_game, 0x130)
 
 #endif

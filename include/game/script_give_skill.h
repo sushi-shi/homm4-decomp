@@ -27,7 +27,7 @@ private:
 	virtual void do_action(t_hero* hero, t_counted_ptr<t_script_action_execution_context>& execution) const;
 
 	t_skill m_skill;
-};
+}; // SIZE(t_script_give_skill, 0x14)
 
 class t_script_can_give_skill : public t_script_targeted_boolean_expression<t_script_hero_target>
 {
@@ -50,7 +50,7 @@ private:
 	bool do_evaluate(t_hero const* hero) const;
 
 	t_skill m_skill;
-};
+}; // SIZE(t_script_can_give_skill, 0x14)
 
 // This gives a hero some levels of a skill, and before them what the skill requires.
 class t_script_increase_skill : public t_script_hero_adjustment_action<unsigned char>
@@ -78,7 +78,7 @@ private:
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
 
 	t_skill_type m_skill_type;
-};
+}; // SIZE(t_script_increase_skill, 0x14)
 
 template <>
 class t_script_action<k_script_give_skill> : public t_script_action_base<k_script_give_skill, t_script_give_skill>

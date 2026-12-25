@@ -125,7 +125,7 @@ namespace
 		{ k_building_dwelling_7, k_creature_thunderbird },
 		{ k_building_dwelling_8, k_creature_behemoth },
 	};
-	int const k_dwelling_creature_count = ELEMENTS_OF(k_dwelling_creatures);
+	int const                 k_dwelling_creature_count = ELEMENTS_OF(k_dwelling_creatures);
 
 	DATA(0x00985550)
 	t_creature_type const k_gathering_storm_creatures[] = {
@@ -134,7 +134,7 @@ namespace
 		k_creature_gargantuan,
 		k_creature_dark_champion,
 	};
-	int const k_gathering_storm_count = ELEMENTS_OF(k_gathering_storm_creatures);
+	int const             k_gathering_storm_count = ELEMENTS_OF(k_gathering_storm_creatures);
 
 	DATA(0x00985560)
 	t_creature_type const k_winds_of_war_creatures[] = {
@@ -142,7 +142,7 @@ namespace
 		k_creature_frenzied_gnasher,
 		k_creature_mega_dragon,
 	};
-	int const k_winds_of_war_count = ELEMENTS_OF(k_winds_of_war_creatures);
+	int const             k_winds_of_war_count = ELEMENTS_OF(k_winds_of_war_creatures);
 
 	// The spells that creatures cast.
 	class t_creature_spell_library
@@ -550,7 +550,7 @@ t_creature_spell_library::t_creature_spell_library()
 		{ k_creature_evil_sorceress, k_spell_mass_slow },
 		{ k_creature_dark_champion, k_spell_terror },
 	};
-	int i;
+	int                    i;
 
 	for (i = 0; i < k_creature_count; i++)
 		m_default_spells[i] = k_spell_none;
@@ -625,7 +625,7 @@ t_missile_type get_missile_type(t_creature_type type)
 			{ k_creature_evil_sorceress, k_missile_magic },
 			{ k_creature_catapult, k_missile_fireball_2 },
 		};
-		int i;
+		int                      i;
 
 		s_missiles_set = true;
 		for (i = 0; i < k_creature_count; i++)

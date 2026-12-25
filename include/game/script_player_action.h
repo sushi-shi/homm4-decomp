@@ -22,7 +22,7 @@ protected:
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_global const&                    context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_player_action, 0xc)
 
 template <>
 class t_script_action<k_script_clear_loss_condition_text> : public t_script_action_base<k_script_clear_loss_condition_text, t_script_player_action>

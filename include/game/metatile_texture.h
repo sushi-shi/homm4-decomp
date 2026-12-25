@@ -46,7 +46,7 @@ public:
 protected:
 	int                        m_offsets[k_adventure_tile_width];
 	std::vector<unsigned char> m_data;
-};
+}; // SIZE(t_adventure_tile_texture, 0x110)
 
 class t_metatile_texture_base : private t_uncopyable
 {
@@ -69,7 +69,7 @@ protected:
 	}
 
 	t_adventure_tile_texture m_tiles[k_metatile_texture_full_size * k_metatile_texture_full_size];
-};
+}; // SIZE(t_metatile_texture_base, 0x6a40)
 
 // A picture as its file has it.
 class t_metatile_texture_24 : public t_metatile_texture_base
@@ -107,7 +107,7 @@ public:
 
 protected:
 	std::vector<unsigned short> m_palette;
-};
+}; // SIZE(t_metatile_texture, 0x6a50)
 
 inline bool read(std::streambuf& stream, t_metatile_texture_24& texture)
 {

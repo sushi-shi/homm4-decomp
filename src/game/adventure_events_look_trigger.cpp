@@ -33,7 +33,7 @@ VA(0x0049a880, 0x47)
 void t_adventure_event_look_trigger::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
 	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
-	t_actor* actor = dynamic_cast<t_actor*>(object);
+	t_actor*            actor = dynamic_cast<t_actor*>(object);
 
 	if (actor == 0)
 		return;

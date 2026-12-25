@@ -48,7 +48,7 @@ protected:
 	t_screen_point         m_origin;
 	int                    m_volume;
 	bool                   m_is_first_film;
-};
+}; // SIZE(t_bink_window, 0x174)
 
 // False if no resource file and no folder has the film.
 bool bink_exists(std::string name);

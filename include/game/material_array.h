@@ -86,7 +86,7 @@ public:
 	// Both in player.cpp.
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
-};
+}; // SIZE(t_material_array, 0x1c)
 
 inline t_material_array operator+(t_material_array left, t_material_array const& right)
 {

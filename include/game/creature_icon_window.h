@@ -23,6 +23,6 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_bitmap_layer_cache_window* m_portrait;
 	int                          m_size;
-};
+}; // SIZE(t_creature_icon_window, 0xd4)
 
 #endif

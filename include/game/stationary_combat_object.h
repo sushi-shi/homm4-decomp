@@ -64,7 +64,7 @@ public:
 
 	bool            can_be_destroyed() const;
 	t_obstacle_type get_obstacle_type() const;
-	long get_id() const
+	long            get_id() const
 	{
 		return m_id;
 	}
@@ -89,6 +89,6 @@ protected:
 	t_counted_ptr<t_compound_object>      m_compound_object; // 0 for one that stands alone, such as a shadow
 	t_counted_ptr<t_object_segment>       m_segment;
 	unsigned long                         m_id; // names it for the other player of a network game
-};
+}; // SIZE(t_stationary_combat_object, 0xa8)
 
 #endif

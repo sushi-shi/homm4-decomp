@@ -18,7 +18,7 @@ public:
 	{
 	}
 	t_combat_object_model_cache(std::string const& name, double scale);
-};
+}; // SIZE(t_combat_object_model_cache, 0xc)
 
 t_combat_object_model_cache get_combat_object_model_cache(std::string const& name, double scale);
 

@@ -81,6 +81,6 @@ private:
 	t_owned_ptr<t_abstract_bitmap<unsigned short> > m_background;
 	t_battle_view_cells                             m_shadow_cells;
 	t_battle_view_cells                             m_cells;
-};
+}; // SIZE(t_battlefield_window, 0x104)
 
 #endif

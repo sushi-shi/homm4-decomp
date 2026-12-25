@@ -44,41 +44,41 @@ public:
 	public:
 		t_player_panel();
 
-		void            add_alignment(int alignment);
-		bool            can_be_human() const;
-		void            clear_alignments();
-		void            create_windows(t_network_setup* setup, t_screen_point const& position, t_help_block const& help);
-		void            enable_alignment_buttons(bool enabled);
-		void            show_alignment_buttons(bool visible); // and enables them with it
-		int             get_alignment() const; // the index of the chosen one
-		t_button*       get_alignment_down_button() const;
-		t_button*       get_alignment_up_button() const;
-		t_player_color  get_color() const;
-		t_toggle_button* get_human_button() const;
+		void                add_alignment(int alignment);
+		bool                can_be_human() const;
+		void                clear_alignments();
+		void                create_windows(t_network_setup* setup, t_screen_point const& position, t_help_block const& help);
+		void                enable_alignment_buttons(bool enabled);
+		void                show_alignment_buttons(bool visible); // and enables them with it
+		int                 get_alignment() const; // the index of the chosen one
+		t_button*           get_alignment_down_button() const;
+		t_button*           get_alignment_up_button() const;
+		t_player_color      get_color() const;
+		t_toggle_button*    get_human_button() const;
 		t_text_edit_window* get_name_window() const;
-		unsigned long get_network_id() const;
-		t_toggle_button* get_ready_button() const;
-		void             get_setup(t_player_setup& setup) const;
-		bool is_ready() const;
-		bool is_taken() const;
-		void next_alignment();
-		void previous_alignment();
-		bool read(std::streambuf& stream);
-		void reset();
-		void select_alignment(int index);
-		void set_alignments(t_town_type_set alignments);
-		void set_can_be_human(bool can_be_human);
-		void set_color(t_player_color color);
-		void set_human_button_locked(bool locked);
-		void set_name(std::string name);
-		void set_name_dimmed(bool dimmed);
-		void set_network_id(unsigned long id);
-		void set_ready(bool ready);
-		void set_ready_button_locked(bool locked);
-		void set_taken(bool taken);
-		void set_team(int team);
-		void set_visible(bool visible);
-		bool write(std::streambuf& stream) const;
+		unsigned long       get_network_id() const;
+		t_toggle_button*    get_ready_button() const;
+		void                get_setup(t_player_setup& setup) const;
+		bool                is_ready() const;
+		bool                is_taken() const;
+		void                next_alignment();
+		void                previous_alignment();
+		bool                read(std::streambuf& stream);
+		void                reset();
+		void                select_alignment(int index);
+		void                set_alignments(t_town_type_set alignments);
+		void                set_can_be_human(bool can_be_human);
+		void                set_color(t_player_color color);
+		void                set_human_button_locked(bool locked);
+		void                set_name(std::string name);
+		void                set_name_dimmed(bool dimmed);
+		void                set_network_id(unsigned long id);
+		void                set_ready(bool ready);
+		void                set_ready_button_locked(bool locked);
+		void                set_taken(bool taken);
+		void                set_team(int team);
+		void                set_visible(bool visible);
+		bool                write(std::streambuf& stream) const;
 
 	private:
 		static std::vector<std::string> g_alignment_frames;
@@ -109,7 +109,7 @@ public:
 		int                    m_team;
 		t_bitmap_group_window* m_team_color_window;
 		t_bitmap_group_window* m_team_window;
-	};
+	}; // SIZE(t_player_panel, 0x58)
 
 	t_network_setup(t_window* parent);
 	t_network_setup(t_window* parent, t_map_header const& header, std::string const& file_name, bool shows_address);
@@ -156,49 +156,49 @@ private:
 		k_other_player_count = k_max_players - 1
 	};
 
-	void           add_chat_line(std::string const& line);
-	void           add_chat_message(std::string const& name, std::string const& text);
-	void           back_clicked(t_button* button);
-	void           begin(t_button* button);
-	void           chat_entered(t_text_edit_window* window);
-	void           create_buttons();
-	void           create_controls();
-	void           create_game_type_icon();
-	void           create_kick_buttons();
-	void           create_text();
-	void           decrease_difficulty(t_button* button);
-	t_screen_point find_location(std::string const& name) const;
+	void            add_chat_line(std::string const& line);
+	void            add_chat_message(std::string const& name, std::string const& text);
+	void            back_clicked(t_button* button);
+	void            begin(t_button* button);
+	void            chat_entered(t_text_edit_window* window);
+	void            create_buttons();
+	void            create_controls();
+	void            create_game_type_icon();
+	void            create_kick_buttons();
+	void            create_text();
+	void            decrease_difficulty(t_button* button);
+	t_screen_point  find_location(std::string const& name) const;
 	t_player_panel* find_panel(unsigned long id);
-	void           guards_clicked(t_button* button);
-	void           human_clicked(int index, t_button* button);
-	void           increase_difficulty(t_button* button);
-	void           initialize(t_window* parent);
-	void           kick_clicked(int index, t_button* button);
-	void           kick_player(int index);
-	void           lock_free_panels(bool locked);
-	void           name_edited(int index, t_text_edit_window* window);
-	void           next_alignment_clicked(int index, t_button* button);
-	void           password_clicked(t_button* button);
-	void           previous_alignment_clicked(int index, t_button* button);
-	void           ready_clicked(int index, t_button* button);
-	void           receive_name(t_counted_ptr<t_network_message> message);
-	void           receive_position(t_counted_ptr<t_network_message> message);
-	void           receive_position_request(t_counted_ptr<t_network_message> message);
-	void           receive_ready(t_counted_ptr<t_network_message> message);
-	bool           receive_setup(t_counted_ptr<t_network_message> message_ptr);
-	void           drop_player(unsigned long id);
-	void           remove_player(unsigned long id);
-	bool           send_setup(unsigned long id);
-	void           set_difficulty(t_difficulty difficulty);
-	void           set_guards_move(bool guards_move);
-	void           set_map_header(t_map_header const& header);
-	void           set_panel_handlers();
-	void           set_saved_game_header(t_saved_game_header const& header);
-	void           set_turn_limit(int index);
-	void           store_player_setup();
-	void           turn_limit_scrollbar_move(t_scrollbar* scrollbar, int position);
-	void           update_begin_button();
-	void           update_player_list();
+	void            guards_clicked(t_button* button);
+	void            human_clicked(int index, t_button* button);
+	void            increase_difficulty(t_button* button);
+	void            initialize(t_window* parent);
+	void            kick_clicked(int index, t_button* button);
+	void            kick_player(int index);
+	void            lock_free_panels(bool locked);
+	void            name_edited(int index, t_text_edit_window* window);
+	void            next_alignment_clicked(int index, t_button* button);
+	void            password_clicked(t_button* button);
+	void            previous_alignment_clicked(int index, t_button* button);
+	void            ready_clicked(int index, t_button* button);
+	void            receive_name(t_counted_ptr<t_network_message> message);
+	void            receive_position(t_counted_ptr<t_network_message> message);
+	void            receive_position_request(t_counted_ptr<t_network_message> message);
+	void            receive_ready(t_counted_ptr<t_network_message> message);
+	bool            receive_setup(t_counted_ptr<t_network_message> message_ptr);
+	void            drop_player(unsigned long id);
+	void            remove_player(unsigned long id);
+	bool            send_setup(unsigned long id);
+	void            set_difficulty(t_difficulty difficulty);
+	void            set_guards_move(bool guards_move);
+	void            set_map_header(t_map_header const& header);
+	void            set_panel_handlers();
+	void            set_saved_game_header(t_saved_game_header const& header);
+	void            set_turn_limit(int index);
+	void            store_player_setup();
+	void            turn_limit_scrollbar_move(t_scrollbar* scrollbar, int position);
+	void            update_begin_button();
+	void            update_player_list();
 
 	t_counted_ptr<t_bitmap_layer_window> m_background;
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
@@ -238,7 +238,7 @@ private:
 	t_text_window*                       m_conditions_window;
 	t_toggle_button*                     m_guards_button;
 	t_text_window*                       m_guards_window;
-};
+}; // SIZE(t_network_setup, 0x288)
 
 int  get_turn_time_limit(int index); // in thousandths of a second
 void set_pressed(t_button* button, bool pressed); // does not call the handler of the button

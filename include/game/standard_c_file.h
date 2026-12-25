@@ -22,6 +22,6 @@ public:
 
 private:
 	FILE* m_file;
-};
+}; // SIZE(t_standard_c_file, 0x20)
 
 #endif

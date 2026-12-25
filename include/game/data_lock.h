@@ -17,7 +17,7 @@ private:
 	struct t_data;
 
 	t_owned_ptr<t_data> m_data;
-};
+}; // SIZE(t_data_lock, 0x4)
 
 // Holds a lock as long as it lives.
 class t_data_locker

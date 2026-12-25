@@ -200,12 +200,12 @@ bool t_adv_artifact_pile::scan_for_good_creation_point(t_adventure_object const&
 	data.map = object.get_map();
 	data.army = &army;
 
-	t_adv_map_point                                                    trigger;
+	t_adv_map_point                                                         trigger;
 	t_handler_3<t_adv_map_point const&, bool&, t_object_pile_scanner_data&> function
 		= function_3_handler(object_pile_scanner);
-	t_handler_2<t_adv_map_point const&, bool&>                         handler
+	t_handler_2<t_adv_map_point const&, bool&>                              handler
 		= add_3rd_argument<t_adv_map_point const&, bool&, t_object_pile_scanner_data&>(function, data);
-	t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> scanner
+	t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>      scanner
 		= new t_discard_2nd_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>(handler);
 	object.scan_adjacent_spaces(scanner, trigger);
 	pile = data.pile;

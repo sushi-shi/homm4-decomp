@@ -17,7 +17,7 @@ struct t_attack_angle
 	t_map_point_2d position;
 	int            distance;  // between the centers of the two footprints, in 16ths of a cell
 	int            path_cost; // of the way to the position, 0 if the creature stands there
-};
+}; // SIZE(t_attack_angle, 0x14)
 
 bool operator<(t_attack_angle const& left, t_attack_angle const& right);
 

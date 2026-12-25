@@ -31,7 +31,7 @@ private:
 	void execute_dialog(t_basic_dialog* dialog) const;
 
 	std::string m_text;
-};
+}; // SIZE(t_script_display_text, 0x28)
 
 template <>
 class t_script_action<k_script_display_text> : public t_script_action_base<k_script_display_text, t_script_display_text>

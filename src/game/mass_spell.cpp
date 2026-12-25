@@ -76,7 +76,7 @@ public:
 
 protected:
 	t_spell m_spell; // for a single target
-};
+}; // SIZE(t_mass_spell_factory, 0x8)
 
 class t_mass_spell_register : private t_combat_spell_registration_base
 {
@@ -263,7 +263,7 @@ public:
 	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
 	                       bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_divine_intervention, 0x38)
 
 t_combat_spell_registration<t_divine_intervention> const k_divine_intervention_registration(k_spell_divine_intervention);
 }
@@ -352,7 +352,7 @@ public:
 
 	virtual bool cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
 	                     bool mirrored);
-};
+}; // SIZE(t_mass_only_spell, 0x38)
 }
 
 t_mass_only_spell::t_mass_only_spell(t_battlefield& battlefield, t_spell spell) : t_mass_spell_base(battlefield, spell)
@@ -379,7 +379,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_divine_protection, 0x38)
 
 t_combat_spell_registration<t_spell_divine_protection> const k_divine_protection_registration(k_spell_divine_protection);
 
@@ -395,7 +395,7 @@ public:
 	virtual void          execute(t_combat_creature& target);
 	virtual t_action_list generate_combat_ai_action_list(t_combat_ai& ai);
 	virtual double        get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_sanctuary, 0x38)
 
 t_combat_spell_registration<t_spell_sanctuary> const k_sanctuary_registration(k_spell_sanctuary);
 }
@@ -470,7 +470,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 	virtual double get_value(t_combat_creature const& target) const = 0; // for the creature
-};
+}; // SIZE(t_spell_affects_all, 0x38)
 
 class t_spell_evil_hour : public t_spell_affects_all
 {
@@ -480,7 +480,7 @@ public:
 	}
 
 	virtual double get_value(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_evil_hour, 0x38)
 
 t_combat_spell_registration<t_spell_evil_hour> const k_evil_hour_registration(k_spell_evil_hour);
 }
@@ -536,7 +536,7 @@ public:
 	}
 
 	virtual double get_value(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_prayer, 0x38)
 
 t_combat_spell_registration<t_spell_prayer> const k_prayer_registration(k_spell_prayer);
 }
@@ -567,7 +567,7 @@ public:
 	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
 	                       bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_plague, 0x38)
 
 t_combat_spell_registration<t_spell_plague> const k_plague_registration(k_spell_plague);
 }
@@ -623,7 +623,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_mana_flare, 0x38)
 
 int const k_mana_flare_cost_reduction = 2;
 
@@ -756,7 +756,7 @@ public:
 
 private:
 	double get_spell_protection(t_combat_creature const& caster, t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_necromancy_ward, 0x38)
 
 t_combat_spell_registration<t_spell_necromancy_ward> const k_necromancy_ward_registration(k_spell_sacred_ground);
 }
@@ -863,7 +863,7 @@ protected:
 	void receive_life(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, t_combat_action_message message);
 
 	int m_life; // hits for the caster that are on the way
-};
+}; // SIZE(t_life_drain, 0x3c)
 
 t_combat_spell_registration<t_life_drain> const k_life_drain_registration(k_spell_life_drain);
 }

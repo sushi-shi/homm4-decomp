@@ -32,7 +32,7 @@ public:
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_data;
 	unsigned short                         m_version;
-};
+}; // SIZE(t_caravan_memory_cache, 0x10)
 
 class t_caravan_cache_manager : public t_counted_object
 {
@@ -52,6 +52,6 @@ private:
 	typedef std::map<unsigned long, t_counted_ptr<t_caravan_memory_cache> > t_cache_map;
 
 	t_cache_map m_caches; // by the number of the caravan
-};
+}; // SIZE(t_caravan_cache_manager, 0x18)
 
 #endif

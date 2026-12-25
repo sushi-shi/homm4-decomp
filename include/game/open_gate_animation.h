@@ -24,6 +24,6 @@ protected:
 	t_combat_path                   m_path;
 	t_map_point_2d                  m_destination;
 	t_handler_1<t_combat_creature&> m_handler;
-};
+}; // SIZE(t_open_gate_animation, 0x54)
 
 #endif

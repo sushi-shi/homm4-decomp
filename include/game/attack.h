@@ -33,6 +33,6 @@ private:
 	t_counted_ptr<t_abstract_combat_object> m_target;
 	int                                     m_attacker_count; // how many creatures the attacker has
 	bool                                    m_is_ranged;
-};
+}; // SIZE(t_attack, 0x18)
 
 #endif

@@ -1232,9 +1232,9 @@ void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 {
 	assert(object.get_list_position() != 0);
 
-	int                            depth = object.get_depth();
-	t_combat_object_list::iterator position = object.get_list_position();
-	t_combat_object_list::iterator place = next_iterator(position);
+	int                                                 depth = object.get_depth();
+	t_combat_object_list::iterator                      position = object.get_list_position();
+	t_combat_object_list::iterator                      place = next_iterator(position);
 	std::list<t_counted_ptr<t_abstract_combat_object> > list;
 
 	list.splice(list.end(), m_objects, position);
@@ -2635,7 +2635,7 @@ private:
 	t_counted_ptr<t_combat_creature> m_attacker;
 	bool                             m_is_physical_attack;
 	t_combat_action_message          m_message;
-};
+}; // SIZE(t_delayed_missile_impact, 0x34)
 
 VA(0x0056a550, 0xad)
 void t_delayed_missile_impact::operator()(t_combat_creature& creature)
@@ -3460,7 +3460,7 @@ void t_battlefield::end_melee_attack(int attacks, bool returns)
 	    && m_start_position != creature->get_cell_position())
 	{
 		t_handler_1<t_combat_creature&> handler;
-		t_direction direction = get_direction(*creature, m_start_position, *m_target);
+		t_direction                     direction = get_direction(*creature, m_start_position, *m_target);
 
 		handler = add_2nd_argument(bound_handler(*this, &t_battlefield::end_strike_and_return), direction);
 		m_data_cache.new_action();
@@ -5034,7 +5034,7 @@ private:
 	t_spell                 m_spell;
 	t_handler_1<t_window*>  m_previous_handler; // of the animation that is shown now
 	t_handler_1<t_window*>  m_handler;
-};
+}; // SIZE(t_delayed_spell_animation, 0x5c)
 
 VA(0x00575010, 0xec)
 t_delayed_spell_animation::t_delayed_spell_animation(t_battlefield& battlefield, t_combat_creature& creature, t_spell spell,
@@ -5090,7 +5090,7 @@ void t_battlefield::start_animation(t_combat_creature& creature, t_spell spell, 
 	window = creature.get_spell_animation();
 	if (window != 0)
 	{
-		t_handler_1<t_window*> previous_handler = window->get_end_handler();
+		t_handler_1<t_window*>     previous_handler = window->get_end_handler();
 		t_delayed_spell_animation* delayed
 			= new t_delayed_spell_animation(*this, creature, spell, previous_handler, handler);
 

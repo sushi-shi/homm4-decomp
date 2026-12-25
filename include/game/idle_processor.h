@@ -56,7 +56,7 @@ protected:
 	std::list<t_idle_processor*>::iterator m_position; // among the active ones; 0 while it is not one of them
 	unsigned long                          m_next_time;
 	unsigned long                          m_suspend_count;
-};
+}; // SIZE(t_idle_processor, 0x1c)
 
 // One that is called whenever the game is idle.
 class t_idle_processor_no_delay : public t_idle_processor
@@ -64,6 +64,6 @@ class t_idle_processor_no_delay : public t_idle_processor
 public:
 	t_idle_processor_no_delay(unsigned long suspend_count);
 	t_idle_processor_no_delay(t_idle_processor const& other);
-};
+}; // SIZE(t_idle_processor_no_delay, 0x1c)
 
 #endif

@@ -26,6 +26,6 @@ private:
 	unsigned int m_army_id;
 	int          m_effect; // a k_spell_effects_event_id
 	bool         m_run_modal;
-};
+}; // SIZE(t_adventure_event_spells_effect, 0x40)
 
 #endif

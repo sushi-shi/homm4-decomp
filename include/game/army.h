@@ -53,7 +53,7 @@ public:
 		t_continuous_event_vector               m_continuous_events;
 		t_timed_event_vector                    m_timed_events;
 		t_triggerable_event_vector              m_triggerable_events;
-	};
+	}; // SIZE(t_events, 0x3c)
 
 	t_army();
 	t_army(t_creature_array* creatures); // takes the creatures away
@@ -218,7 +218,7 @@ private:
 	t_timed_event_vector                    m_timed_events;
 	t_adv_map_point                         m_trigger_location; // where the army last set off the objects of a cell
 	t_triggerable_event_vector              m_triggerable_events;
-};
+}; // SIZE(t_army, 0x180)
 
 // Moves the creatures of the second army that have a place in the first one.
 void merge(t_creature_array& destination, t_creature_array& source);

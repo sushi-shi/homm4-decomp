@@ -47,7 +47,7 @@ public:
 	virtual std::string const&            get_name() const = 0;
 	virtual int                           get_number_of_maps() const = 0;
 	virtual std::string const&            get_victory_condition() const = 0;
-};
+}; // SIZE(t_new_map_file_info, 0x8)
 
 // The texts of a line. A line has them twice, for its two pictures.
 struct t_new_map_line
@@ -61,7 +61,7 @@ struct t_new_map_line
 	t_counted_ptr<t_text_window> players;
 	t_counted_ptr<t_text_window> humans;
 	t_counted_ptr<t_text_window> allies;
-};
+}; // SIZE(t_new_map_line, 0x14)
 
 class t_new_map_item
 {
@@ -93,7 +93,7 @@ protected:
 	t_counted_ptr<t_bitmap_layer_window> m_map_type_window;
 	t_cached_ptr<t_bitmap_group>         m_map_type_icons;
 	t_new_map_dialog*                    m_dialog;
-};
+}; // SIZE(t_new_map_item, 0x54)
 
 // Evidence for m_loss_button and m_victory_button: version 1.0 sorts by the two conditions as well
 // (the debug build names t_sort_loss and t_sort_victory) and has a place for each of their columns,
@@ -187,7 +187,7 @@ protected:
 	t_window_list                                     m_vertical_lines;
 	t_counted_ptr<t_toggle_button>                    m_victory_button; // Dead in retail (never read): of a column that was never shown
 	int                                               m_top_line;
-};
+}; // SIZE(t_new_map_dialog, 0x1b8)
 
 inline t_campaign_file_header& t_new_map_dialog::get_file_header()
 {

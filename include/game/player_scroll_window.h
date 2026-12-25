@@ -17,6 +17,6 @@ public:
 
 protected:
 	void clicked();
-};
+}; // SIZE(t_player_scroll_window, 0x44)
 
 #endif

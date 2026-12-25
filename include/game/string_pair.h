@@ -16,6 +16,6 @@ struct t_string_pair
 {
 	int         value;
 	std::string name;
-};
+}; // SIZE(t_string_pair, 0x14)
 
 #endif

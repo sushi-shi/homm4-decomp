@@ -63,7 +63,7 @@ private:
 	t_cached_ptr<t_animation> m_animation;
 	t_screen_point            m_base_point; // of the animation
 	unsigned long             m_time_offset;
-};
+}; // SIZE(t_highlight_subimage, 0x18)
 
 t_highlight_subimage::t_highlight_subimage()
 	: m_animation(g_highlight_animation.get()), m_base_point(get_base_point(*m_animation)), m_time_offset(pick_time_offset())

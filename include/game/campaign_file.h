@@ -24,7 +24,7 @@ public:
 
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_data_buffer;
-};
+}; // SIZE(t_campaign_file, 0x8)
 
 template <>
 class t_resource_traits<t_campaign_file>

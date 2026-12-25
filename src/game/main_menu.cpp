@@ -81,7 +81,7 @@
 
 #include <iostream>
 
-extern t_animation_cache g_sample_cursor;
+extern t_animation_cache       g_sample_cursor;
 extern t_external_string const k_text_cinematic_sound_track; // a number, only where the films have several
 extern t_external_string const k_text_cinematic_voice_over;
 extern t_external_string const k_text_new_campaigns[k_expansion_version_count];
@@ -542,7 +542,7 @@ public:
 private:
 	t_main_menu* m_menu;
 	int          m_index;
-};
+}; // SIZE(t_menu_button, 0x180)
 }
 
 VA(0x0076c990, 0x214)
@@ -1756,8 +1756,8 @@ VA(0x007740d0, 0x2ec)
 void t_main_menu::credits_clicked()
 {
 	t_screen_rect const& rect = m_bitmaps->find("credits")->get_rect();
-	t_cinematic_window* window = new t_cinematic_window(this);
-	int                 i;
+	t_cinematic_window*  window = new t_cinematic_window(this);
+	int                  i;
 
 	window->init_text_only(k_text_credits, rect, 90000, t_pixel_24(255, 255, 255), true, t_pixel_24(0, 0, 0));
 	for (i = 0; i < k_item_count; i++)

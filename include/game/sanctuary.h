@@ -40,7 +40,7 @@ protected:
 	virtual int compute_scouting_range() const;
 
 	bool m_paid[k_max_players]; // today, for each player
-};
+}; // SIZE(t_sanctuary, 0xb4)
 
 // Its visitors leave by ship.
 class t_sea_sanctuary : public t_sanctuary
@@ -50,6 +50,6 @@ public:
 
 	virtual void dump_visitors();
 	virtual bool is_triggered_by(t_creature_array const& army) const;
-};
+}; // SIZE(t_sea_sanctuary, 0xb4)
 
 #endif

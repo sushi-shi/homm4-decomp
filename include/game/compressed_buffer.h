@@ -29,6 +29,6 @@ public:
 		  t_inflate_filter(*stream)
 	{
 	}
-};
+}; // SIZE(t_inflate_buffer, 0x98)
 
 #endif

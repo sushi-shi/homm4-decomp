@@ -52,7 +52,7 @@ public:
 
 private:
 	t_screen_point m_flag_offset;
-};
+}; // SIZE(t_adv_actor_model_definition, 0x4c8)
 
 template <>
 class t_resource_traits<t_adv_actor_model_definition>

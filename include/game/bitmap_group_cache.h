@@ -22,7 +22,7 @@ public:
 protected:
 	virtual char const*     get_prefix() const;
 	virtual t_bitmap_group* do_read(std::streambuf& stream, t_progress_handler* handler);
-};
+}; // SIZE(t_bitmap_group_cache_data, 0x48)
 
 class t_bitmap_group_cache : public t_abstract_cache<t_bitmap_group>
 {
@@ -32,6 +32,6 @@ public:
 	{
 	}
 	t_bitmap_group_cache(std::string const& name, double scale = 1.0);
-};
+}; // SIZE(t_bitmap_group_cache, 0x8)
 
 #endif

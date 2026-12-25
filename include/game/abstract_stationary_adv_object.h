@@ -41,9 +41,9 @@ public:
 	void                      set_model(std::string const& name);
 	void                      set_model(t_resource_cache<t_adv_object_model> const& model);
 
-	virtual void               accept(t_abstract_adv_object_visitor& visitor);
-	virtual void               accept(t_abstract_adv_object_visitor& visitor) const;
-	virtual bool               animates() const;
+	virtual void accept(t_abstract_adv_object_visitor& visitor);
+	virtual void accept(t_abstract_adv_object_visitor& visitor) const;
+	virtual bool animates() const;
 	virtual void draw_shadow_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
 	                            t_screen_point const& point) const;
 	virtual void draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;

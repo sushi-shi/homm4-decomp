@@ -34,6 +34,6 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_material_display           m_materials;
 	t_cached_ptr<t_bitmap_group> m_building_icons;
-};
+}; // SIZE(t_buy_building_window, 0x124)
 
 #endif

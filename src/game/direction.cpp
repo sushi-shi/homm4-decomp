@@ -18,7 +18,7 @@ namespace
 
 		std::string    name;
 		t_map_point_2d offset;
-	};
+	}; // SIZE(t_direction_properties, 0x18)
 
 	VA(0x007057b0, 0x386)
 	inline t_direction_properties const& get_direction_properties(t_direction direction)

@@ -18,7 +18,7 @@ public:
 	virtual ~t_turn_duration_timer();
 
 	virtual void on_idle();
-	void suspend(bool is_suspended); // each call with true needs one with false
+	void         suspend(bool is_suspended); // each call with true needs one with false
 
 protected:
 	void         on_time_expired();
@@ -30,7 +30,7 @@ protected:
 	int                          m_seconds; // what the window shows
 	unsigned long                m_last_time; // when the time was counted for the last time
 	int                          m_suspend_count;
-};
+}; // SIZE(t_turn_duration_timer, 0x3c)
 
 // The time stands still while one of these exists.
 class t_turn_duration_timer_suspender
@@ -50,6 +50,6 @@ public:
 
 private:
 	t_counted_ptr<t_turn_duration_timer> m_timer;
-};
+}; // SIZE(t_turn_duration_timer_suspender, 0x4)
 
 #endif

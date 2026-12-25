@@ -21,6 +21,6 @@ protected:
 
 	t_button* m_load_button;
 	bool      m_is_network_game;
-};
+}; // SIZE(t_dialog_load_game, 0x130)
 
 #endif

@@ -37,7 +37,7 @@ protected:
 
 private:
 	t_town_building m_building;
-};
+}; // SIZE(t_script_build_building, 0xc)
 
 template <>
 class t_script_action<k_script_build_building> : public t_script_action_base<k_script_build_building, t_script_build_building>

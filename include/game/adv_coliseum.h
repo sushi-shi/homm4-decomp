@@ -22,6 +22,6 @@ public:
 
 protected:
 	virtual void visit(t_hero* hero);
-};
+}; // SIZE(t_adv_coliseum, 0x5c)
 
 #endif

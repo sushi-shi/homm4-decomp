@@ -15,13 +15,13 @@ public:
 
 protected:
 	virtual bool do_evaluation(int left, int right) const = 0;
-};
+}; // SIZE(t_script_relational_expression, 0x10)
 
 class t_script_expression_equals : public t_script_relational_expression
 {
 protected:
 	virtual bool do_evaluation(int left, int right) const;
-};
+}; // SIZE(t_script_expression_equals, 0x10)
 
 template <>
 class t_script_boolean_expression<k_expression_equals>
@@ -33,7 +33,7 @@ class t_script_expression_less_than : public t_script_relational_expression
 {
 protected:
 	virtual bool do_evaluation(int left, int right) const;
-};
+}; // SIZE(t_script_expression_less_than, 0x10)
 
 template <>
 class t_script_boolean_expression<k_expression_less_than>
@@ -45,7 +45,7 @@ class t_script_expression_greater_than : public t_script_relational_expression
 {
 protected:
 	virtual bool do_evaluation(int left, int right) const;
-};
+}; // SIZE(t_script_expression_greater_than, 0x10)
 
 template <>
 class t_script_boolean_expression<k_expression_greater_than>
@@ -57,7 +57,7 @@ class t_script_expression_less_than_or_equals : public t_script_relational_expre
 {
 protected:
 	virtual bool do_evaluation(int left, int right) const;
-};
+}; // SIZE(t_script_expression_less_than_or_equals, 0x10)
 
 template <>
 class t_script_boolean_expression<k_expression_less_than_or_equals>
@@ -69,7 +69,7 @@ class t_script_expression_greater_than_or_equals : public t_script_relational_ex
 {
 protected:
 	virtual bool do_evaluation(int left, int right) const;
-};
+}; // SIZE(t_script_expression_greater_than_or_equals, 0x10)
 
 template <>
 class t_script_boolean_expression<k_expression_greater_than_or_equals>

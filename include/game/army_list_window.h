@@ -28,7 +28,7 @@ public:
 
 	void         attach(t_scrollbar* scrollbar);
 	virtual void detach();
-	int get_num_rings()
+	int          get_num_rings()
 	{
 		return m_items.size();
 	}
@@ -79,7 +79,7 @@ protected:
 		t_counted_ptr<t_window>                    strength_window;
 		t_counted_ptr<t_window>                    strength_image;
 		t_counted_ptr<t_window>                    strength_bar;
-	};
+	}; // SIZE(t_item, 0x30)
 
 	void add_item(t_screen_point point, t_bitmap_layer const* move_image, t_bitmap_layer const* strength_image,
 	              t_screen_point portrait_point, t_bitmap_layer const* frame, t_bitmap_layer const* highlight,
@@ -110,7 +110,7 @@ protected:
 	t_handler_1<t_army*>         m_select_handler;
 	t_handler_1<t_army*>         m_double_click_handler;
 	t_counted_ptr<t_scrollbar>   m_scrollbar; // 0 if there is none
-};
+}; // SIZE(t_army_list_window, 0x100)
 
 extern t_bitmap_group_cache g_army_rings;
 

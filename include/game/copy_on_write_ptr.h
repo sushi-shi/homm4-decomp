@@ -66,9 +66,9 @@ public:
 		return get();
 	}
 	// The members that are not constant give this pointer a value of its own first.
-	t_type* get();
+	t_type*              get();
 	t_copy_on_write_ptr& operator=(t_copy_on_write_ptr const& other);
-	t_type& operator*()
+	t_type&              operator*()
 	{
 		return *get();
 	}

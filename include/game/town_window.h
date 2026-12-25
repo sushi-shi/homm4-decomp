@@ -43,7 +43,7 @@ extern t_external_string const k_buy_creatures_not_owner;
 // Images that have to stay in the memory.
 class t_bitmap_group_array : public std::vector<t_cached_ptr<t_bitmap_group> >
 {
-};
+}; // SIZE(t_bitmap_group_array, 0x10)
 
 class t_town_window : public t_window, public t_network_message_processor, public t_adventure_frame_listener
 {
@@ -55,7 +55,7 @@ public:
 		t_button*                                  button; // 0 if the image has no place for it
 		t_counted_ptr<t_bitmap_layer_window>       inset;
 		t_counted_ptr<t_text_window>               text; // the number of creatures
-	};
+	}; // SIZE(t_dwelling_icon, 0x14)
 
 	t_town_window(t_town* town, t_army* army, t_adventure_frame* frame);
 	virtual ~t_town_window();
@@ -187,7 +187,7 @@ protected:
 	t_counted_ptr<t_text_window>                      m_name_window;
 	std::map<t_town*, t_counted_ptr<t_army> >         m_visiting_armies; // of the towns that were shown before
 	t_counted_ptr<t_creature_array_window>            m_army_window;
-};
+}; // SIZE(t_town_window, 0x6f0)
 
 bool check_garrison_space(t_town* town, t_creature_type creature); // tells the player if there is none
 

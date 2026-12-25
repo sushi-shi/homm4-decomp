@@ -48,7 +48,7 @@ private:
 	unsigned short m_visibility : 2;
 	unsigned short m_id : 9;
 	unsigned short m_mask_set : 5;
-};
+}; // SIZE(t_shroud_transition, 0x2)
 
 class t_shroud_transition_map : private t_uncopyable
 {
@@ -77,6 +77,6 @@ public:
 
 private:
 	t_isometric_map<t_copy_on_write_ptr<std::vector<t_shroud_transition> > > m_impl;
-};
+}; // SIZE(t_shroud_transition_map, 0x2c)
 
 #endif

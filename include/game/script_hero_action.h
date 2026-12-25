@@ -41,6 +41,6 @@ protected:
 	{
 		assert(false);
 	}
-};
+}; // SIZE(t_script_hero_action, 0xc)
 
 #endif

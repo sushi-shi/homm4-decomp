@@ -60,7 +60,7 @@ protected:
 	t_cached_ptr<t_bitmap_group>                         m_bitmaps;
 	int                                                  m_unknown_ec; // Dead in retail (never used): neither the debug build nor Complete names it
 	std::vector<t_player_setup>                          m_player_setups;
-};
+}; // SIZE(t_campaign_selection_dialog, 0x100)
 
 // False if one of the campaigns of this version cannot be read.
 bool are_campaigns_available(t_expansion_version version);

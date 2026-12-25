@@ -51,7 +51,7 @@ namespace
 
 		t_creature_array_window* m_window;
 		int                      m_slot;
-	};
+	}; // SIZE(t_drop_target, 0xcc)
 }
 
 t_drop_target::t_drop_target(t_screen_rect const& rect, t_creature_array_window* window, int slot)
@@ -193,7 +193,7 @@ VA(0x00643810, 0x108)
 void t_creature_array_window::t_linked_windows::merge_window_into_list(t_creature_array_window* window)
 {
 	t_counted_ptr<t_linked_windows> other = window->m_linked_windows;
-	t_list::iterator         i = other->m_windows.begin();
+	t_list::iterator                i = other->m_windows.begin();
 
 	while (i != other->m_windows.end())
 	{

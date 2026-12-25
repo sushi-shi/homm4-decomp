@@ -62,7 +62,7 @@ protected:
 		t_buffer_window*                     picture;
 		t_micro_map_window*                  map;
 		t_counted_ptr<t_bitmap_layer_window> built; // marks a town that has built today; 0 if the image has no mark
-	};
+	}; // SIZE(t_item, 0x1c)
 
 	void         double_click(t_button* button, int index);
 	virtual void on_visibility_change();
@@ -84,7 +84,7 @@ protected:
 	t_counted_ptr<t_scrollbar>           m_scrollbar; // 0 if there is none
 	int                                  m_team; // that sees the maps
 	t_screen_point                       m_map_size;
-};
+}; // SIZE(t_town_list_window, 0x120)
 
 extern t_bitmap_group_cache g_small_town_list_bitmaps;
 

@@ -147,8 +147,8 @@ namespace
 		if (left.is_town)
 			return left.town->get_type() < right.town->get_type();
 
-		t_creature_type           left_type = static_cast<t_creature_type>(left.dwelling->get_major_subtype());
-		t_creature_type           right_type = static_cast<t_creature_type>(right.dwelling->get_major_subtype());
+		t_creature_type          left_type = static_cast<t_creature_type>(left.dwelling->get_major_subtype());
+		t_creature_type          right_type = static_cast<t_creature_type>(right.dwelling->get_major_subtype());
 		t_creature_traits const& left_traits = get_traits(left_type);
 		t_creature_traits const& right_traits = get_traits(right_type);
 

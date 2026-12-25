@@ -43,6 +43,6 @@ protected:
 	t_stationary_adventure_object* m_altar;
 	int                            m_hero_index;
 	t_skill_type                   m_skill;
-};
+}; // SIZE(t_dialog_altar, 0xfc)
 
 #endif

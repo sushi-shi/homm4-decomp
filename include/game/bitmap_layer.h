@@ -25,7 +25,7 @@ struct t_bitmap_row
 	unsigned short left;
 	unsigned short right;
 	int            offset; // of the first pixel in the data
-};
+}; // SIZE(t_bitmap_row, 0x8)
 
 // A part of a line, in the coordinates of the image.
 struct t_bitmap_line
@@ -129,7 +129,7 @@ protected:
 	t_shared_array<t_bitmap_row>  m_rows;
 	t_shared_array<unsigned char> m_alpha_mask;  // 4 bits for a pixel, the first one in the lower half of a byte
 	t_shared_array<unsigned char> m_block_alpha; // 2 bits for 32 pixels: what set_block_alpha found
-};
+}; // SIZE(t_bitmap_layer, 0x4c)
 
 // In the colors of the screen.
 class t_bitmap_layer_16 : public t_bitmap_layer
@@ -149,7 +149,7 @@ protected:
 	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
 
 	t_shared_array<unsigned short> m_data;
-};
+}; // SIZE(t_bitmap_layer_16, 0x58)
 
 // With a table of colors. The color 0 is transparent in a layer with one bit of transparency.
 class t_paletted_layer : public t_bitmap_layer
@@ -164,7 +164,7 @@ protected:
 	virtual bool data_contains(int offset) const;
 
 	t_shared_array<unsigned char> m_data;
-};
+}; // SIZE(t_paletted_layer, 0x58)
 
 // As the files store it.
 class t_bitmap_layer_24 : public t_paletted_layer
@@ -190,7 +190,7 @@ protected:
 	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
 
 	std::vector<t_pixel_24> m_palette;
-};
+}; // SIZE(t_bitmap_layer_24, 0x68)
 
 class t_paletted_16_layer : public t_paletted_layer
 {
@@ -210,6 +210,6 @@ protected:
 	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
 
 	std::vector<unsigned short> m_palette;
-};
+}; // SIZE(t_paletted_16_layer, 0x68)
 
 #endif

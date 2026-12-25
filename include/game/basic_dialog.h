@@ -105,7 +105,7 @@ protected:
 	t_cached_ptr<t_bitmap_group>              m_title_bitmaps;
 	t_counted_ptr<t_window_background>        m_text_background;
 	t_counted_ptr<t_text_window>              m_text;
-};
+}; // SIZE(t_basic_dialog, 0x14c)
 
 extern t_bitmap_group_cache    k_stat_icons_82;
 extern t_external_string const k_text_damage;

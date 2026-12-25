@@ -19,7 +19,7 @@ public:
 	t_morale_icon_display(t_screen_rect const& rect, t_window* parent, int morale);
 
 	void set_value(int morale);
-};
+}; // SIZE(t_morale_icon_display, 0xdc)
 
 // Shows the morale of one stack of an army.
 class t_morale_icon_window : public t_morale_icon_display
@@ -33,6 +33,6 @@ public:
 protected:
 	t_creature_array const* m_army;
 	t_creature_stack const* m_creature;
-};
+}; // SIZE(t_morale_icon_window, 0xe4)
 
 #endif

@@ -35,7 +35,7 @@ private:
 	t_counted_ptr<t_memory_buffer_counted> m_data;
 	bool                                   m_unused_flag; // read and saved, but always false: nothing sets or asks for it
 	int                                    m_use_count;
-};
+}; // SIZE(t_adventure_object_memory_cache, 0x14)
 
 class t_adventure_object_cache_manager : public t_counted_object
 {
@@ -58,7 +58,7 @@ private:
 	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object_memory_cache> > t_cache_map;
 
 	t_cache_map m_caches; // by the global number of the object
-};
+}; // SIZE(t_adventure_object_cache_manager, 0x18)
 
 // The reference of an object to its last recorded state: a base class of t_adventure_object.
 //
@@ -77,6 +77,6 @@ private:
 	t_counted_ptr<t_adventure_object_memory_cache>  m_cache;
 	t_counted_ptr<t_adventure_object_cache_manager> m_cache_manager;
 	unsigned int                                    m_global_id_for_cache;
-};
+}; // SIZE(t_adventure_object_memory_cache_refrence, 0x10)
 
 #endif

@@ -38,7 +38,7 @@ struct t_final_scores
 	int             town_count;
 	int             town_score;
 	int             wealth_score;
-};
+}; // SIZE(t_final_scores, 0x7c)
 
 // For all players of the team together. A cheater gets no points.
 void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scores);

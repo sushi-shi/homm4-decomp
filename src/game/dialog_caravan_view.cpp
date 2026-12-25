@@ -111,7 +111,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	m_bitmaps = k_view_bitmaps.get();
 	m_banners = g_banners_55.get();
 
-	t_help_block const& help = get_help_block("caravan_view");
+	t_help_block const&    help = get_help_block("caravan_view");
 	t_bitmap_layer const*  layer = m_bitmaps->find("background");
 	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 

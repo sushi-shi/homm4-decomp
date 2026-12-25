@@ -14,11 +14,11 @@ public:
 	{
 	}
 
-	virtual int evaluate(t_expression_context_hero const& context) const;
-	virtual int evaluate(t_expression_context_town const& context) const;
-	virtual int evaluate(t_expression_context_object const& context) const;
-	virtual int evaluate(t_expression_context_army const& context) const;
-	virtual int evaluate(t_expression_context_global const& context) const;
+	virtual int  evaluate(t_expression_context_hero const& context) const;
+	virtual int  evaluate(t_expression_context_town const& context) const;
+	virtual int  evaluate(t_expression_context_object const& context) const;
+	virtual int  evaluate(t_expression_context_army const& context) const;
+	virtual int  evaluate(t_expression_context_global const& context) const;
 	virtual bool read(std::streambuf& stream, int version);
 	virtual bool read_from_map(std::streambuf& stream, int version);
 	virtual bool write(std::streambuf& stream) const;
@@ -30,7 +30,7 @@ public:
 
 private:
 	t_material m_material;
-};
+}; // SIZE(t_script_material_quantity, 0x10)
 
 template <>
 class t_script_numeric_expression<k_expression_material_quantity>

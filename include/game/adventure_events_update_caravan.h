@@ -29,6 +29,6 @@ private:
 	t_counted_ptr<t_memory_buffer_counted> m_old_state;
 	unsigned short                         m_new_version;
 	unsigned short                         m_old_version;
-};
+}; // SIZE(t_adventure_event_update_caravan, 0x44)
 
 #endif

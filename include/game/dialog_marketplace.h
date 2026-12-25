@@ -72,6 +72,6 @@ protected:
 	t_player*                    m_player;
 	int                          m_gold;
 	t_scrollbar*                 m_scrollbar;
-};
+}; // SIZE(t_dialog_marketplace, 0x1b8)
 
 #endif

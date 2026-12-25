@@ -52,8 +52,8 @@ public:
 	virtual bool                     needs_redrawing(unsigned long old_time, unsigned long new_time) const;
 	virtual bool                     subimage_animates(int subimage) const;
 	virtual bool                     subimage_is_underlay(int subimage) const;
-	virtual bool subimage_needs_redrawing(int subimage, unsigned long old_time, unsigned long new_time) const;
-	virtual bool visible_through_obstacles(int subimage) const;
+	virtual bool                     subimage_needs_redrawing(int subimage, unsigned long old_time, unsigned long new_time) const;
+	virtual bool                     visible_through_obstacles(int subimage) const;
 
 	void enable_highlight(bool enable);
 	bool is_highlighted() const;

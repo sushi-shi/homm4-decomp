@@ -18,6 +18,6 @@ struct t_network_game_info : public t_counted_object
 	std::string m_player_name;
 	std::string m_session_name;
 	int         m_unknown_68; // Dead in retail (never used): the size of the class shows it
-};
+}; // SIZE(t_network_game_info, 0x6c)
 
 #endif

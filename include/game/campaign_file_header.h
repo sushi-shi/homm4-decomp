@@ -49,7 +49,7 @@ public:
 	virtual bool                            has_been_completed() const = 0;
 	virtual bool                            has_required_campaigns(t_string_vector& missing) const = 0;
 	virtual bool                            is_multi_scenario() const = 0;
-};
+}; // SIZE(t_campaign_file_header, 0x8)
 
 class t_single_scenario_campaign_file_header : public t_campaign_file_header
 {
@@ -77,7 +77,7 @@ private:
 	t_owned_ptr<t_map_header> m_map_header;
 	std::streampos            m_map_data_start;
 	std::streampos            m_map_data_end;
-};
+}; // SIZE(t_single_scenario_campaign_file_header, 0x40)
 
 class t_multi_scenario_campaign_file_header : public t_campaign_file_header
 {
@@ -98,7 +98,7 @@ public:
 	virtual bool                            has_required_campaigns(t_string_vector& missing) const;
 	virtual bool                            is_multi_scenario() const;
 
-	std::string const& get_description() const;
+	std::string const&                get_description() const;
 	t_campaign_position_choice const& get_position_choice() const
 	{
 		return m_position_choice;
@@ -126,7 +126,7 @@ private:
 	bool                       m_can_carry_out;      // from version 2: other campaigns can take its heroes and artifacts
 	std::vector<t_map_info>    m_map_info;
 	t_campaign_position_choice m_position_choice;    // from version 3
-};
+}; // SIZE(t_multi_scenario_campaign_file_header, 0x154)
 
 // Unset if there is no such file, or if it is not of the kind that is asked for.
 t_counted_ptr<t_campaign_file_header> create_campaign_file_header(t_campaign_file_ref const& ref,

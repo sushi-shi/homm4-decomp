@@ -37,7 +37,7 @@ private:
 	std::bitset<k_player_color_count> m_players; // by color, and the neutral one
 	bool                              m_human_players;
 	bool                              m_computer_players;
-};
+}; // SIZE(t_ownable_event, 0x8)
 
 // What the game itself calls, such as a siege or the capture of a mine.
 class t_ownable_built_in_event : public t_discrete_event, public t_ownable_event
@@ -52,7 +52,7 @@ public:
 	{
 		return t_discrete_event::write(stream) && t_ownable_event::write(stream);
 	}
-};
+}; // SIZE(t_ownable_built_in_event, 0x40)
 
 class t_ownable_timed_event : public t_timed_event, public t_ownable_event
 {
@@ -80,7 +80,7 @@ public:
 
 private:
 	bool m_has_executed; // on this day
-};
+}; // SIZE(t_ownable_timed_event, 0x4c)
 
 class t_ownable_triggerable_event : public t_triggerable_event, public t_ownable_event
 {
@@ -94,7 +94,7 @@ public:
 	{
 		return t_triggerable_event::write(stream) && t_ownable_event::write(stream);
 	}
-};
+}; // SIZE(t_ownable_triggerable_event, 0x50)
 
 class t_ownable_continuous_event : public t_continuous_event, public t_ownable_event
 {
@@ -118,6 +118,6 @@ public:
 
 private:
 	bool m_run_only_during_owners_turn;
-};
+}; // SIZE(t_ownable_continuous_event, 0x28)
 
 #endif

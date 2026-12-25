@@ -49,14 +49,14 @@ struct t_spellbook_window_data
 	t_spell         spell;
 	int             spell_points; // of the artifact
 	int             max_spell_points;
-};
+}; // SIZE(t_spellbook_window_data, 0x1c)
 
 // Says which spells the book shows. This one takes all.
 class t_spell_tester
 {
 public:
 	virtual bool operator()(t_spell spell) const;
-};
+}; // SIZE(t_spell_tester, 0x4)
 
 class t_spellbook_window : public t_window, public t_adventure_frame_listener
 {
@@ -108,7 +108,7 @@ protected:
 		t_text_window*       name;
 		t_text_window*       cost;
 		t_window*            window;
-	};
+	}; // SIZE(t_spell_entry, 0x1c)
 
 	void         add_artifact(t_artifact const& artifact, t_artifact_slot slot, int backpack_index,
 	                          t_spell_tester const& tester);
@@ -163,7 +163,7 @@ protected:
 	t_text_window*                       m_detail_names[2];
 	t_tab                                m_tab;
 	bool                                 m_has_tab[k_tab_count];
-};
+}; // SIZE(t_spellbook_window, 0x38c)
 
 // The description of a spell. There are two of them side by side.
 class t_spellbook_detail_window : public t_window
@@ -204,6 +204,6 @@ protected:
 	t_spellbook_window*               m_spellbook;
 	t_string_vector                   m_flavor_lines;
 	t_string_vector                   m_help_lines;
-};
+}; // SIZE(t_spellbook_detail_window, 0x160)
 
 #endif

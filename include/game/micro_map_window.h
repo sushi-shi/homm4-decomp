@@ -37,7 +37,7 @@ private:
 	t_cached_ptr<t_bitmap_layer>                 m_frame;
 	t_screen_point                               m_frame_position;
 	t_micro_map_window*                          m_window;
-};
+}; // SIZE(t_micro_map_renderer, 0x30)
 
 class t_micro_map_window : public t_window
 {
@@ -54,6 +54,6 @@ private:
 	void on_rect_dirtied(t_screen_rect const& rect);
 
 	t_counted_ptr<t_micro_map_renderer> m_renderer;
-};
+}; // SIZE(t_micro_map_window, 0xc8)
 
 #endif

@@ -37,6 +37,6 @@ public:
 	std::string                        text;
 	t_scenario_cut_scene_image_id      image_id;
 	t_scenario_cut_scene_voice_over_id voice_over_id;
-};
+}; // SIZE(t_scenario_cut_scene_info, 0x18)
 
 #endif

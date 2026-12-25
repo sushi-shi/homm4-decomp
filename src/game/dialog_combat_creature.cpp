@@ -111,13 +111,13 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 VA(0x006a3490, 0x1bcd)
 void t_dialog_combat_creature::create_stats_icons()
 {
-	t_screen_rect       rect;
-	t_screen_point      position(0, 0);
-	t_screen_point      origin(0, 0);
-	t_screen_point      offset(0, 0);
-	t_help_block const& shared_help = get_help_block("shared");
-	t_help_block const& army_help = get_help_block("army_screen");
-	t_help_block const& creature_help = get_help_block("combat_creature");
+	t_screen_rect         rect;
+	t_screen_point        position(0, 0);
+	t_screen_point        origin(0, 0);
+	t_screen_point        offset(0, 0);
+	t_help_block const&   shared_help = get_help_block("shared");
+	t_help_block const&   army_help = get_help_block("army_screen");
+	t_help_block const&   creature_help = get_help_block("combat_creature");
 	t_bitmap_layer const* value_background = m_bitmaps->find("value_background");
 	t_bitmap_layer*       layer = m_bitmaps->find("shots");
 	t_window*             window;

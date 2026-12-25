@@ -12,6 +12,6 @@ class t_adv_chain_link : public t_stationary_adventure_object
 {
 public:
 	t_adv_chain_link(std::string const& model_name);
-};
+}; // SIZE(t_adv_chain_link, 0x58)
 
 #endif

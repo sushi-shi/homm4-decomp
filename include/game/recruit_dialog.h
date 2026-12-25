@@ -101,6 +101,6 @@ protected:
 	int                          m_unknown_1a0[3]; // Dead in retail (never used): neither the debug build nor Complete names them
 	t_text_window*               m_speed_text;
 	t_counted_ptr<t_window>      m_unknown_1b0[4]; // Dead in retail (never used): the constructor shows them, nothing names them
-};
+}; // SIZE(t_recruit_dialog, 0x1c0)
 
 #endif

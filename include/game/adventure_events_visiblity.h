@@ -23,6 +23,6 @@ private:
 	t_direction     m_direction;
 	t_adv_map_point m_point;
 	unsigned int    m_remover_id;
-};
+}; // SIZE(t_adventure_event_visiblity, 0x4c)
 
 #endif

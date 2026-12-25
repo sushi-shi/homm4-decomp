@@ -16,7 +16,7 @@ namespace
 
 	private:
 		std::string m_file_name;
-	};
+	}; // SIZE(t_file_name_body, 0x18)
 
 	t_file_name_body::t_file_name_body(std::string const& file_name)
 		: m_file_name(file_name)
@@ -38,7 +38,7 @@ namespace
 
 	private:
 		t_standard_campaign_id m_id;
-	};
+	}; // SIZE(t_standard_campaign_id_body, 0xc)
 
 	t_standard_campaign_id_body::t_standard_campaign_id_body(t_standard_campaign_id id)
 		: m_id(id)

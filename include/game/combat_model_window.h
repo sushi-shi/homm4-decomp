@@ -42,6 +42,6 @@ protected:
 	t_screen_point                                      m_backdrop_origin;
 	t_cached_ptr<t_bitmap_group>                        m_layout; // where the creatures stand, for each number of them
 	double                                              m_scale;
-};
+}; // SIZE(t_combat_model_window, 0xf8)
 
 #endif

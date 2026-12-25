@@ -29,7 +29,7 @@ public:
 protected:
 	t_counted_ptr<t_combat_spell> m_spell;
 	double                        m_unknown_28; // Dead in retail (never read): not a number for every plan of the game
-};
+}; // SIZE(t_abstract_combat_ai_spell_action, 0x30)
 
 // Casts a spell that knows its target already.
 class t_combat_ai_spell_action : public t_abstract_combat_ai_spell_action
@@ -42,7 +42,7 @@ public:
 
 	virtual void perform_action();
 	virtual void weigh_action(t_combat_ai const& ai);
-};
+}; // SIZE(t_combat_ai_spell_action, 0x30)
 
 // What the end of all these spells is worth to the caster.
 double get_cancel_value(t_battlefield& battlefield, t_combat_creature const& creature, t_spell_list const& spells);

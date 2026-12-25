@@ -115,6 +115,6 @@ private:
 	float              m_target_value;
 	std::list<t_town*> m_threats; // the towns that the army threatens
 	bool               m_urgent_target;
-};
+}; // SIZE(t_ai_army_data_cache, 0x44)
 
 #endif

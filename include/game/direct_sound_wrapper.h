@@ -17,7 +17,7 @@ public:
 	// Both return 0 if there is none.
 	virtual IDirectSound* const get_directsound_ptr();
 	virtual _DIG_DRIVER* const  get_miles_digitial_driver();
-};
+}; // SIZE(t_direct_sound_wrapper_base, 0x8)
 
 t_direct_sound_wrapper_base& get_directsound_wrapper();
 

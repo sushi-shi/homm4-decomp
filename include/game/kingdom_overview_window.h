@@ -133,6 +133,6 @@ protected:
 	t_text_window*                       m_morale_text;
 	t_text_window*                       m_spell_points_text;
 	t_text_window*                       m_speed_text;
-};
+}; // SIZE(t_kingdom_overview_window, 0x20c)
 
 #endif

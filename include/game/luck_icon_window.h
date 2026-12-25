@@ -13,7 +13,7 @@ public:
 	t_luck_icon_display(t_screen_rect const& rect, t_window* parent, int luck);
 
 	void set_value(int luck);
-};
+}; // SIZE(t_luck_icon_display, 0xdc)
 
 // Shows the luck of one stack of an army.
 class t_luck_icon_window : public t_luck_icon_display
@@ -30,6 +30,6 @@ public:
 
 protected:
 	t_creature_stack const* m_creature;
-};
+}; // SIZE(t_luck_icon_window, 0xe0)
 
 #endif

@@ -90,23 +90,23 @@ protected:
 		return m_selected_slot;
 	}
 	t_stack_with_backpack* get_selected_stack();
-	virtual void get_transfer_costs(int& creature_cost, int& army_cost) const;
-	void         handle_selected_stack_removal();
-	void         hide_potions(t_button* button);
-	void         highlight_artifact_slots();
-	virtual bool is_restricted(bool army) const; // the army or the other creatures
-	bool         is_restricted(t_creature_array const* creatures) const;
-	virtual bool key_down(t_key_event event);
-	void         move_down_clicked(t_button* button);
-	void         move_up_clicked(t_button* button);
-	virtual void on_close();
-	void         scrollbar_move(t_scrollbar* scrollbar, int position);
-	void         select(t_creature_array_window* window, int slot);
-	void         select_leader();
-	void         set_artifact_icons(t_creature_stack& stack);
-	void         set_skill_icons(t_hero const* hero);
-	void         set_skill_icons(t_creature_type type);
-	void         spellbook_click(t_button* button);
+	virtual void           get_transfer_costs(int& creature_cost, int& army_cost) const;
+	void                   handle_selected_stack_removal();
+	void                   hide_potions(t_button* button);
+	void                   highlight_artifact_slots();
+	virtual bool           is_restricted(bool army) const; // the army or the other creatures
+	bool                   is_restricted(t_creature_array const* creatures) const;
+	virtual bool           key_down(t_key_event event);
+	void                   move_down_clicked(t_button* button);
+	void                   move_up_clicked(t_button* button);
+	virtual void           on_close();
+	void                   scrollbar_move(t_scrollbar* scrollbar, int position);
+	void                   select(t_creature_array_window* window, int slot);
+	void                   select_leader();
+	void                   set_artifact_icons(t_creature_stack& stack);
+	void                   set_skill_icons(t_hero const* hero);
+	void                   set_skill_icons(t_creature_type type);
+	void                   spellbook_click(t_button* button);
 
 	enum
 	{
@@ -184,7 +184,7 @@ protected:
 	t_counted_ptr<t_bitmap_layer_window>   m_spell_points_icon;
 	t_counted_ptr<t_button>                m_spellbook_button;
 	t_counted_ptr<t_toggle_button>         m_split_button;
-};
+}; // SIZE(t_army_dialog_base, 0x308)
 
 // The dialog of the creatures in a town, or of the army that visits it.
 class t_army_dialog_town : public t_army_dialog_base
@@ -199,7 +199,7 @@ protected:
 	virtual void get_artifact_pile_position(t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile);
 
 	t_town* m_town;
-};
+}; // SIZE(t_army_dialog_town, 0x30c)
 
 extern t_bitmap_group_cache    g_army_layout;
 extern t_external_string const k_text_infinity_abbreviation;

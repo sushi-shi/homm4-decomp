@@ -10,6 +10,6 @@ class t_town;
 
 class t_town_list : public t_counted_object, public t_viewed_list<t_counted_ptr<t_town> >
 {
-};
+}; // SIZE(t_town_list, 0x2c)
 
 #endif

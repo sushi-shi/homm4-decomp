@@ -117,7 +117,7 @@ namespace
 	{
 	public:
 		t_town_creature_window(t_screen_point const& point, std::vector<t_creature_type> creatures, t_window* parent);
-	};
+	}; // SIZE(t_town_creature_window, 0xc4)
 }
 
 VA(0x00751900, 0x507)
@@ -328,9 +328,9 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 VA(0x00753b20, 0x286)
 void t_kingdom_overview_window::create_army_list_screen()
 {
-	t_screen_rect rect = m_layout->find("views")->get_rect();
+	t_screen_rect         rect = m_layout->find("views")->get_rect();
 	t_bitmap_layer const* layer;
-	int           i;
+	int                   i;
 
 	m_army_layout = k_kingdom_overview_army_list_bitmaps.get();
 	m_army_list_window = new t_window(rect, k_invisible, this);

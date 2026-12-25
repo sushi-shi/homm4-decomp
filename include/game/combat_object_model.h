@@ -115,7 +115,7 @@ protected:
 	int             m_ticks_per_frame;
 	t_obstacle_type m_type;
 	bool            m_is_underlay;
-};
+}; // SIZE(t_combat_object_model_root, 0x20)
 
 class t_combat_object_model_base : public t_combat_object_model_root
 {
@@ -153,7 +153,7 @@ public:
 
 protected:
 	t_map_point_2d m_footprint_size;
-};
+}; // SIZE(t_combat_object_model_base, 0x28)
 
 template <>
 class t_resource_traits<t_combat_object_model_base>

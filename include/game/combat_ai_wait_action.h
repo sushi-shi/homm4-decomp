@@ -15,6 +15,6 @@ public:
 
 	virtual void perform_action();
 	virtual void weigh_action(t_combat_ai const& ai);
-};
+}; // SIZE(t_combat_ai_wait_action, 0x20)
 
 #endif

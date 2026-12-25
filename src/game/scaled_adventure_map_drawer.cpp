@@ -41,7 +41,7 @@ public:
 
 	t_map_renderer                                   map_renderer;
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > back_buffer;
-};
+}; // SIZE(t_impl, 0x18)
 
 namespace
 {

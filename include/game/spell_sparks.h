@@ -36,6 +36,6 @@ protected:
 
 	t_map_point_2d                   m_destination; // where the caster goes first
 	t_counted_ptr<t_combat_creature> m_target;      // the creature that the caster turns to
-};
+}; // SIZE(t_spell_sparks, 0x44)
 
 #endif

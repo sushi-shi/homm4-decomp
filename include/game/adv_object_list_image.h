@@ -47,15 +47,15 @@ protected:
 	              int maximum);
 
 private:
-	t_cached_ptr<t_bitmap_group>       m_bars;
-	std::string                        m_layer_name; // of the picture on the ground
-	std::bitset<k_town_building_count> m_buildings;  // what the town had when the picture was made
-	t_image_buffer                     m_bitmap;
+	t_cached_ptr<t_bitmap_group>        m_bars;
+	std::string                         m_layer_name; // of the picture on the ground
+	std::bitset<k_town_building_count>  m_buildings;  // what the town had when the picture was made
+	t_image_buffer                      m_bitmap;
 	t_counted_ptr<t_micro_map_renderer> m_renderer;
-	t_mode                             m_mode;
-	t_counted_ptr<t_adventure_object>  m_object;
-	t_cached_ptr<t_bitmap_group>       m_thumbnail;
-	t_terrain_type                     m_terrain;
-};
+	t_mode                              m_mode;
+	t_counted_ptr<t_adventure_object>   m_object;
+	t_cached_ptr<t_bitmap_group>        m_thumbnail;
+	t_terrain_type                      m_terrain;
+}; // SIZE(t_adv_object_list_image, 0x44)
 
 #endif

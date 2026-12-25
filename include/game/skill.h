@@ -30,7 +30,7 @@ struct t_skill
 
 	t_skill_type    type;
 	t_skill_mastery mastery;
-};
+}; // SIZE(t_skill, 0x8)
 
 bool read(std::streambuf& stream, t_skill& skill);
 bool write(std::streambuf& stream, t_skill const& skill);

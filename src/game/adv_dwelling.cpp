@@ -42,10 +42,10 @@
 
 namespace
 {
-	int const k_map_version = 2;
-	int const k_random_map_version = 3;
-	int const k_version = 6;
-	int const k_creature_level_count = 5;
+	int const          k_map_version = 2;
+	int const          k_random_map_version = 3;
+	int const          k_version = 6;
+	int const          k_creature_level_count = 5;
 	unsigned int const k_old_population_unit = 256; // of a creature
 
 	// The names of the models, by the creatures that live there.

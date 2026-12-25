@@ -55,6 +55,6 @@ public:
 	virtual bool               subimage_needs_redrawing(int subimage, unsigned long old_time, unsigned long new_time) const = 0;
 	virtual bool               uses_bridge_heights() const;
 	virtual bool               visible_through_obstacles(int subimage) const;
-};
+}; // SIZE(t_abstract_adv_object, 0x4)
 
 #endif

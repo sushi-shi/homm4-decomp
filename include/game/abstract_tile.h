@@ -69,7 +69,7 @@ private:
 	unsigned m_terrain_subtype : 1;
 	unsigned m_id : 9;
 	unsigned m_mask_set : 5;
-};
+}; // SIZE(t_terrain_transition, 0x4)
 
 class t_road_transition
 {
@@ -105,7 +105,7 @@ private:
 	unsigned short m_road_type : 2;
 	unsigned short m_id : 9;
 	unsigned short m_mask_set : 5;
-};
+}; // SIZE(t_road_transition, 0x2)
 
 class t_abstract_tile
 {
@@ -116,8 +116,8 @@ public:
 	{
 	}
 
-	t_skill_mastery          get_anti_stealth(int team_num) const;
-	t_road_type get_road_type() const
+	t_skill_mastery get_anti_stealth(int team_num) const;
+	t_road_type     get_road_type() const
 	{
 		return static_cast<t_road_type>(m_road_type);
 	}
@@ -162,7 +162,7 @@ public:
 	t_tile_visibility get_visibility(int team_num) const;
 	bool              read(std::streambuf& stream, int version);
 	void              set_anti_stealth(int team_num, t_skill_mastery level);
-	void set_road_type(t_road_type new_road_type)
+	void              set_road_type(t_road_type new_road_type)
 	{
 		assert(new_road_type >= 0 && new_road_type < k_road_type_count);
 		m_road_type = new_road_type;
@@ -218,7 +218,7 @@ private:
 	unsigned                               m_has_rock_terrain_transition : 1;
 	unsigned                               m_visibility_data : 21;
 	t_copy_on_write_ptr<t_transition_info> m_transition_info_ptr;
-};
+}; // SIZE(t_abstract_tile, 0x8)
 
 VA(0x00414110, 0x1a2)
 inline void t_abstract_tile::swap_transition_vectors(std::vector<t_terrain_transition>& terrain_transitions,

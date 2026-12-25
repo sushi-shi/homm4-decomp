@@ -47,19 +47,19 @@ public:
 
 	virtual int compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
 	// The objects have numbers. -1 stands for none.
-	virtual int                            get_first_object_id() const = 0;
-	virtual int                            get_last_object_id() const = 0;
-	virtual int                            get_next_object_id(int object_id) const = 0;
-	virtual t_abstract_adv_object&         get_object(int object_id) = 0;
-	virtual t_abstract_adv_object const&   get_object(int object_id) const = 0;
-	virtual t_level_map_point_2d           get_object_pos(int object_id) const = 0;
-	virtual int                            get_prev_object_id(int object_id) const = 0;
-	virtual t_shroud_transition_map*       get_shroud_transition_map_ptr(int team) = 0;
-	virtual t_shroud_transition_map const* get_shroud_transition_map_ptr(int team) const = 0;
-	virtual t_abstract_adventure_tile const&        get_tile(t_level_map_point_2d point) const = 0;
-	virtual t_abstract_adventure_tile&              get_tile(t_level_map_point_2d point) = 0;
-	virtual t_abstract_adventure_tile_vertex const& get_tile_vertex(t_level_map_point_2d point) const = 0;
-	virtual t_abstract_adventure_tile_vertex&       get_tile_vertex(t_level_map_point_2d point) = 0;
+	virtual int                                             get_first_object_id() const = 0;
+	virtual int                                             get_last_object_id() const = 0;
+	virtual int                                             get_next_object_id(int object_id) const = 0;
+	virtual t_abstract_adv_object&                          get_object(int object_id) = 0;
+	virtual t_abstract_adv_object const&                    get_object(int object_id) const = 0;
+	virtual t_level_map_point_2d                            get_object_pos(int object_id) const = 0;
+	virtual int                                             get_prev_object_id(int object_id) const = 0;
+	virtual t_shroud_transition_map*                        get_shroud_transition_map_ptr(int team) = 0;
+	virtual t_shroud_transition_map const*                  get_shroud_transition_map_ptr(int team) const = 0;
+	virtual t_abstract_adventure_tile const&                get_tile(t_level_map_point_2d point) const = 0;
+	virtual t_abstract_adventure_tile&                      get_tile(t_level_map_point_2d point) = 0;
+	virtual t_abstract_adventure_tile_vertex const&         get_tile_vertex(t_level_map_point_2d point) const = 0;
+	virtual t_abstract_adventure_tile_vertex&               get_tile_vertex(t_level_map_point_2d point) = 0;
 	virtual t_quad<t_abstract_adventure_tile_vertex const&> get_tile_vertex_quad(t_level_map_point_2d point) const;
 	virtual t_quad<t_abstract_adventure_tile_vertex&>       get_tile_vertex_quad(t_level_map_point_2d point);
 	virtual bool                                            is_floating(int object_id) const = 0;
@@ -110,16 +110,16 @@ protected:
 
 	friend class t_adventure_object;
 
-	void init(t_params const& params);
-	void on_floating_object(int object_id); // it is taken off the tiles while it is moved or changed
-	void on_moving_object(int object_id);
-	void on_object_moved(int object_id);
-	void on_object_placed(int object_id);
-	void on_object_sunk(int object_id); // it is on the tiles again
-	void on_removing_object(int object_id);
-	void set_map_description(std::string const& description);
-	void set_map_difficulty(t_difficulty difficulty);
-	void set_map_name(std::string const& name);
+	void         init(t_params const& params);
+	void         on_floating_object(int object_id); // it is taken off the tiles while it is moved or changed
+	void         on_moving_object(int object_id);
+	void         on_object_moved(int object_id);
+	void         on_object_placed(int object_id);
+	void         on_object_sunk(int object_id); // it is on the tiles again
+	void         on_removing_object(int object_id);
+	void         set_map_description(std::string const& description);
+	void         set_map_difficulty(t_difficulty difficulty);
+	void         set_map_name(std::string const& name);
 	virtual void set_num_levels(int level_count);
 	virtual void stamp_object(int object_id);
 	virtual void unstamp_object(int object_id);
@@ -138,7 +138,7 @@ private:
 	void                       unstamp_object_image(int object_id);
 
 	t_copy_on_write_ptr<t_impl> m_impl;
-};
+}; // SIZE(t_abstract_adventure_map, 0x8)
 
 // Where an object is drawn when it stands on the point.
 inline t_screen_point get_screen_point(t_abstract_adventure_map const& map, t_abstract_adv_object const& object,

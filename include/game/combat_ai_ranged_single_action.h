@@ -23,6 +23,6 @@ private:
 protected:
 	t_counted_ptr<t_combat_creature> m_target;
 	int                              m_range_factor;
-};
+}; // SIZE(t_combat_ai_ranged_single_action, 0x28)
 
 #endif

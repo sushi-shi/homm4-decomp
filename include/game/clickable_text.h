@@ -16,6 +16,6 @@ public:
 
 protected:
 	t_handler m_click_handler;
-};
+}; // SIZE(t_clickable_text, 0x124)
 
 #endif

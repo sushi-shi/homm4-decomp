@@ -22,21 +22,21 @@ public:
 
 private:
 	std::string m_text;
-};
+}; // SIZE(t_script_set_player_message, 0x1c)
 
 class t_script_set_loss_condition_text : public t_script_set_player_message
 {
 protected:
 	virtual void do_action(t_adventure_map* map, t_player* player,
 	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_set_loss_condition_text, 0x1c)
 
 class t_script_set_win_condition_text : public t_script_set_player_message
 {
 protected:
 	virtual void do_action(t_adventure_map* map, t_player* player,
 	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_set_win_condition_text, 0x1c)
 
 template <>
 class t_script_action<k_script_set_loss_condition_text> : public t_script_action_base<k_script_set_loss_condition_text, t_script_set_loss_condition_text>

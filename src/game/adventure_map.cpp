@@ -136,7 +136,7 @@ namespace
 
 		t_counted_ptr<t_adventure_object> object;
 		t_level_map_point_2d              position;
-	};
+	}; // SIZE(t_object_position, 0x10)
 
 	typedef std::list<t_object_position> t_object_position_list;
 
@@ -2554,8 +2554,6 @@ void t_adventure_map::unstamp_object(int object_id)
 	}
 }
 
-// Evidence: the debug build and the Chinese edition call get_direction_offset(direction); with that
-// call it is their function. The table in a static variable came later.
 VA(0x004d7300, 0x278)
 t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& point, t_direction direction,
                                                         t_creature_array const* army) const
@@ -2677,8 +2675,6 @@ bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point
 	return false;
 }
 
-// Evidence: the debug build and the Chinese edition call get_direction_offset(direction); with that
-// call it is their function. The table in a static variable came later.
 VA(0x004d79d0, 0x1fb)
 bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direction) const
 {
@@ -2702,8 +2698,6 @@ bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direc
 	return m_tiles.get(new_point).is_edge_blocked(direction == k_direction_southwest, new_point.on_bridge);
 }
 
-// Evidence: the debug build and the Chinese edition call get_direction_offset(direction); with that
-// call it is their function. The table in a static variable came later.
 VA(0x004d7bd0, 0x218)
 bool t_adventure_map::is_ramp_open(t_adv_map_point const& point, t_direction direction) const
 {
@@ -3178,7 +3172,7 @@ void t_adventure_map::do_new_month()
 }
 
 // The last of these groups is that of the creatures of the sea.
-int const k_water_group = k_town_type_count;
+int const          k_water_group = k_town_type_count;
 unsigned int const k_group_count = k_town_type_count + 1;
 
 // Chooses the creature whose armies appear at the start of the next month, by what was defeated.
@@ -3807,12 +3801,9 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 // Evidence: all 91 calls of the debug build stand at their distances. That the two loops over the
 // footprint have no braces is chosen, not proven: with both pairs SP5 copies one call too many.
 //
-// Evidence: the compiler of the Chinese edition gives 61.54, and one decision does it. In the
-// copied insert of ferry_points the constructor of the pair that insert returns costs 41 and has a
-// budget of 41; there it is a call. Something is 6 tuples cheaper in their text, or a helper
-// dearer. Exact with both would be: the last loop without `neighbor`, no `result` with its assert,
-// or three asserts fewer, all against the debug build; or `result(left)` in operator+
-// (adv_map_point.h), but then the transitions of the roads (0x8c3180) are wrong with SP5.
+// Evidence: the Chinese edition differs in one decision of its compiler: in the copied insert of
+// ferry_points the constructor of the pair that insert returns is a call. From our text that
+// compiler expands it, at a cost that is just what the budget allows.
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {
@@ -4616,8 +4607,6 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 // A boat needs land beside it, and a way from there over the water.
 // Retail bug: for a cell beside the edge of the map the tile is read all the same.
 //
-// Evidence: the debug build and the Chinese edition call get_direction_offset(direction); with that
-// call it is their function. The table in a static variable came later.
 VA(0x004de5e0, 0x314)
 bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const
 {
@@ -5063,7 +5052,7 @@ bool t_adventure_map::read_allowed_spells(std::streambuf& stream, int version)
 		if (bit_count > m_allowed_spells.size())
 			return false;
 
-		unsigned short                byte_count = (bit_count + 7) / 8;
+		unsigned short               byte_count = (bit_count + 7) / 8;
 		t_owned_array<unsigned char> buffer(new unsigned char[byte_count]);
 
 		if (::read(stream, buffer.get(), byte_count) == 0)
@@ -5101,7 +5090,7 @@ bool t_adventure_map::write_allowed_spells(std::streambuf& stream) const
 
 	put<unsigned short>(stream, bit_count);
 
-	unsigned short                byte_count = (bit_count + 7) / 8;
+	unsigned short               byte_count = (bit_count + 7) / 8;
 	t_owned_array<unsigned char> buffer(new unsigned char[byte_count]);
 
 	memset(buffer.get(), 0, byte_count);
@@ -5500,8 +5489,8 @@ bool t_adventure_map::write_shroud_transition_maps(std::streambuf& stream) const
 			continue;
 
 		t_shroud_transition_map const& transition_map = *m_shroud_transition_maps[team];
-		int size = get_size();
-		int level_count = get_num_levels();
+		int                            size = get_size();
+		int                            level_count = get_num_levels();
 
 		for (int level = 0; level < level_count; level++)
 		{
@@ -6332,7 +6321,7 @@ t_ai_importance t_adventure_map::get_ai_importance_for_artifact(t_artifact_type 
 {
 	if (type == k_artifact_parchment || type == k_artifact_scroll)
 	{
-		t_spell_ai_importance_map const& spells =
+		t_spell_ai_importance_map const&          spells =
 			type == k_artifact_parchment ? m_parchment_importance : m_scroll_importance;
 		t_spell_ai_importance_map::const_iterator i = spells.find(spell);
 

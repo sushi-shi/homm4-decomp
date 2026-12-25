@@ -37,6 +37,6 @@ protected:
 	t_window_list                m_army_bars;
 	t_window_list                m_income_bars;
 	t_window_list                m_town_bars;
-};
+}; // SIZE(t_thieves_guild_window, 0xf8)
 
 #endif

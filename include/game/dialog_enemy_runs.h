@@ -30,6 +30,6 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	bool                         m_enemy_ran;
 	bool                         m_use_quick_combat;
-};
+}; // SIZE(t_dialog_enemy_runs, 0xd0)
 
 #endif

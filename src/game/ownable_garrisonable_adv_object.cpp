@@ -559,9 +559,9 @@ bool t_ownable_garrisonable_adv_object::process_triggerable_events(t_adventure_m
 
 VA(0x007d5ec0, 0x269)
 void t_ownable_garrisonable_adv_object::copy_events(
-	t_counted_ptr<t_ownable_built_in_event>                   built_in_events[k_garrison_scriptable_event_count],
-	std::vector<t_counted_ptr<t_ownable_continuous_event> > const&  continuous_events,
-	std::vector<t_counted_ptr<t_ownable_timed_event> > const&       timed_events,
+	t_counted_ptr<t_ownable_built_in_event>                        built_in_events[k_garrison_scriptable_event_count],
+	std::vector<t_counted_ptr<t_ownable_continuous_event> > const& continuous_events,
+	std::vector<t_counted_ptr<t_ownable_timed_event> > const&      timed_events,
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > const& triggerable_events)
 {
 	int i;

@@ -33,13 +33,13 @@ public:
 	virtual void                 remove(t_battlefield& battlefield);
 	virtual bool                 write(t_combat_writer& writer) const;
 
-	void          enable_animation(bool enable);
-	t_map_rect_2d get_cell_rect() const;
+	void                                            enable_animation(bool enable);
+	t_map_rect_2d                                   get_cell_rect() const;
 	std::vector<t_stationary_combat_object*> const& get_objects() const
 	{
 		return m_segments;
 	}
-	bool          is_underlay() const
+	bool                                            is_underlay() const
 	{
 		return m_is_underlay;
 	}
@@ -56,6 +56,6 @@ protected:
 	t_map_point_3d                           m_position; // in parts of a cell
 	bool                                     m_is_removed;
 	std::vector<t_stationary_combat_object*> m_segments;
-};
+}; // SIZE(t_compound_object, 0x60)
 
 #endif

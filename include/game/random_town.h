@@ -30,6 +30,6 @@ private:
 	t_skill_set           m_allowed_skills;
 	t_skill_set           m_required_skills;
 	t_counted_ptr<t_town> m_town;
-};
+}; // SIZE(t_random_town, 0x160)
 
 #endif

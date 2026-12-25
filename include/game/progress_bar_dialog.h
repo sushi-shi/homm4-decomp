@@ -18,6 +18,6 @@ public:
 
 private:
 	t_progress_bar* m_progress_bar;
-};
+}; // SIZE(t_progress_bar_dialog, 0x150)
 
 #endif

@@ -71,6 +71,6 @@ protected:
 	t_button*                    m_buy_button;
 	int                          m_selected_slot;
 	bool                         m_army_was_shown; // the army may have changed in its dialog
-};
+}; // SIZE(t_dialog_blacksmith, 0x5d0)
 
 #endif

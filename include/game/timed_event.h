@@ -29,7 +29,7 @@ protected:
 private:
 	int m_first_occurrence;    // counted from 1; 0 for never
 	int m_recurrence_interval; // 0 if it happens only once
-};
+}; // SIZE(t_timed_event, 0x40)
 
 inline t_timed_event::~t_timed_event()
 {

@@ -29,6 +29,6 @@ protected:
 	t_toggle_button* m_show_deaths;
 	t_toggle_button* m_show_movement_shading;
 	t_toggle_button* m_show_other_text;
-};
+}; // SIZE(t_dialog_combat_options, 0x104)
 
 #endif

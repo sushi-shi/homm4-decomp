@@ -192,7 +192,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_simple_single_target_spell, 0x3c)
 }
 
 t_simple_single_target_spell::t_simple_single_target_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
@@ -231,7 +231,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_aging, 0x3c)
 
 t_combat_spell_registration<t_spell_aging> k_aging_register(k_spell_aging);
 }
@@ -268,7 +268,7 @@ public:
 protected:
 	double get_spell_protection(t_combat_creature const& caster, t_combat_creature const& target) const;
 	double get_spell_protection(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_anti_magic, 0x3c)
 
 t_combat_spell_registration<t_spell_anti_magic> k_anti_magic_register(k_spell_anti_magic);
 }
@@ -405,7 +405,7 @@ public:
 
 protected:
 	double get_weight(t_combat_creature const& target, bool defender) const;
-};
+}; // SIZE(t_spell_berserk, 0x3c)
 
 t_combat_spell_registration<t_spell_berserk> k_berserk_registration(k_spell_berserk);
 }
@@ -483,7 +483,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_bless, 0x3c)
 
 t_combat_spell_registration<t_spell_bless> k_bless_registration(k_spell_bless);
 }
@@ -540,7 +540,7 @@ public:
 
 protected:
 	double get_basic_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_blind, 0x3c)
 
 t_combat_spell_registration<t_spell_blind> k_blind_registration(k_spell_blind);
 }
@@ -598,7 +598,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_bloodlust, 0x3c)
 
 t_combat_spell_registration<t_spell_bloodlust> k_bloodlust_registration(k_spell_bloodlust);
 }
@@ -646,7 +646,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_blur, 0x3c)
 
 t_combat_spell_registration<t_spell_blur> k_blur_registration(k_spell_blur);
 }
@@ -688,7 +688,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_cancellation, 0x3c)
 
 t_combat_spell_registration<t_spell_cancellation> k_cancellation_registration(k_spell_cancellation);
 }
@@ -735,7 +735,7 @@ public:
 
 protected:
 	int m_duration; // in turns
-};
+}; // SIZE(t_incapacitation_spell, 0x40)
 
 class t_incapacitation_factory : public t_spell_factory_base
 {
@@ -818,7 +818,7 @@ public:
 
 protected:
 	virtual double get_value(t_combat_creature const& target) const = 0;
-};
+}; // SIZE(t_negative_spell, 0x3c)
 }
 
 VA(0x00616e40, 0xc0)
@@ -860,7 +860,7 @@ public:
 
 protected:
 	virtual double get_value(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_song_of_peace, 0x3c)
 
 t_combat_spell_registration<t_spell_song_of_peace> k_song_of_peace_registration(k_spell_song_of_peace);
 }
@@ -917,7 +917,7 @@ public:
 
 protected:
 	double get_value(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_cowardice, 0x3c)
 
 t_combat_spell_registration<t_spell_cowardice> k_cowardice_registration(k_spell_cowardice);
 }
@@ -982,7 +982,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_curse, 0x3c)
 
 t_combat_spell_registration<t_spell_curse> k_curse_registration(k_spell_curse);
 }
@@ -1037,7 +1037,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_dispel, 0x3c)
 
 t_combat_spell_registration<t_spell_dispel> k_dispel_registration(k_spell_dispel);
 }
@@ -1078,7 +1078,7 @@ public:
 protected:
 	double m_damage_bonus; // 1 is twice the damage
 	double m_defense_bonus;
-};
+}; // SIZE(t_strength_spell, 0x50)
 
 class t_spell_dragon_strength : public t_strength_spell
 {
@@ -1086,7 +1086,7 @@ public:
 	t_spell_dragon_strength(t_battlefield& battlefield, t_spell spell) : t_strength_spell(battlefield, spell, 1.0, 1.0)
 	{
 	}
-};
+}; // SIZE(t_spell_dragon_strength, 0x50)
 
 t_combat_spell_registration<t_spell_dragon_strength> k_dragon_strength_registration(k_spell_dragon_strength);
 
@@ -1096,7 +1096,7 @@ public:
 	t_spell_giant_strength(t_battlefield& battlefield, t_spell spell) : t_strength_spell(battlefield, spell, 0.25, 0.25)
 	{
 	}
-};
+}; // SIZE(t_spell_giant_strength, 0x50)
 
 t_combat_spell_registration<t_spell_giant_strength> k_giant_strength_registration(k_spell_giant_strength);
 
@@ -1106,7 +1106,7 @@ public:
 	t_spell_toughness(t_battlefield& battlefield, t_spell spell) : t_strength_spell(battlefield, spell, 0.0, 0.25)
 	{
 	}
-};
+}; // SIZE(t_spell_toughness, 0x50)
 
 DATA(0x00aae820)
 t_combat_spell_registration<t_spell_toughness> k_toughness_registration(k_spell_health_boost);
@@ -1159,7 +1159,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_weakness, 0x3c)
 
 t_combat_spell_registration<t_spell_weakness> k_weakness_registration(k_spell_weakness);
 }
@@ -1206,7 +1206,7 @@ public:
 	}
 
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_blessing, 0x3c)
 }
 
 VA(0x00617e80, 0x4a)
@@ -1229,7 +1229,7 @@ public:
 	}
 
 	virtual double ai_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_fear, 0x3c)
 
 t_combat_spell_registration<t_spell_fear> k_fear_registration(k_spell_fear);
 }
@@ -1307,7 +1307,7 @@ public:
 	}
 
 	virtual double ai_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_freezing_attack, 0x3c)
 
 t_combat_spell_registration<t_spell_freezing_attack> k_freezing_attack_registration(k_spell_freeze);
 }
@@ -1376,7 +1376,7 @@ public:
 
 protected:
 	virtual double get_value(t_combat_creature const& target, int power) const = 0;
-};
+}; // SIZE(t_powered_blessing, 0x3c)
 }
 
 VA(0x006183d0, 0xcf)
@@ -1422,7 +1422,7 @@ public:
 
 protected:
 	virtual double get_value(t_combat_creature const& target, int power) const;
-};
+}; // SIZE(t_spell_fire_aura, 0x3c)
 
 t_combat_spell_registration<t_spell_fire_aura> k_fire_aura_registration(k_spell_firebreathing);
 }
@@ -1508,7 +1508,7 @@ public:
 
 protected:
 	double get_value(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_first_strike, 0x3c)
 
 DATA(0x00aae804)
 t_combat_spell_registration<t_spell_first_strike> k_first_strike_registration(k_spell_first_strike);
@@ -1615,7 +1615,7 @@ public:
 
 protected:
 	double get_value(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_flight, 0x3c)
 
 t_combat_spell_registration<t_spell_flight> k_flight_registration(k_spell_flight);
 }
@@ -1680,7 +1680,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_forgetfulness, 0x3c)
 
 t_combat_spell_registration<t_spell_forgetfulness> k_forgetfulness_registration(k_spell_forgetfulness);
 }
@@ -1724,7 +1724,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_fortune, 0x3c)
 
 t_combat_spell_registration<t_spell_fortune> k_fortune_registration(k_spell_fortune);
 
@@ -1737,7 +1737,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_misfortune, 0x3c)
 
 t_combat_spell_registration<t_spell_misfortune> k_misfortune_registration(k_spell_misfortune);
 }
@@ -1837,7 +1837,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_mirth, 0x3c)
 
 t_combat_spell_registration<t_spell_mirth> const k_mirth_registration(k_spell_spiritual_fervor);
 
@@ -1850,7 +1850,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_sorrow, 0x3c)
 
 t_combat_spell_registration<t_spell_sorrow> const k_sorrow_registration(k_spell_sorrow);
 }
@@ -1957,7 +1957,7 @@ public:
 	}
 
 	virtual double get_value(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_disrupting_ray, 0x3c)
 
 t_combat_spell_registration<t_spell_disrupting_ray> k_disrupting_ray_registration(k_spell_ray_of_suffering);
 }
@@ -1984,7 +1984,7 @@ public:
 
 protected:
 	virtual double get_value(t_combat_creature const& target, int power) const;
-};
+}; // SIZE(t_spell_guardian_angel, 0x3c)
 
 DATA(0x00aae7e0)
 t_combat_spell_registration<t_spell_guardian_angel> k_guardian_angel_registration(k_spell_guardian_angel);
@@ -2042,7 +2042,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_haste, 0x3c)
 
 DATA(0x00aae7d8)
 t_combat_spell_registration<t_spell_haste> k_haste_registration(k_spell_haste);
@@ -2058,7 +2058,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_slow, 0x3c)
 
 DATA(0x00aae7d0)
 t_combat_spell_registration<t_spell_slow> k_slow_registration(k_spell_slow);
@@ -2160,7 +2160,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_hypnotize, 0x3c)
 
 DATA(0x00aae7c8)
 t_combat_spell_registration<t_spell_hypnotize> k_hypnotize_registration(k_spell_hypnotize);
@@ -2208,7 +2208,7 @@ public:
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 
 	void cast(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
-};
+}; // SIZE(t_missile_spell, 0x3c)
 
 t_spell const k_missile_spells[] = {k_spell_fire_bolt, k_spell_ice_bolt, k_spell_magic_arrow, k_spell_magic_fist};
 
@@ -2298,7 +2298,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_potion_missile_spell, 0x3c)
 
 struct t_potion_spell_data
 {
@@ -2366,7 +2366,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_damage_spell, 0x3c)
 
 t_spell const k_damage_spells[] = {k_spell_holy_word, k_spell_implosion, k_spell_lightning, k_spell_disintegrate};
 
@@ -2408,7 +2408,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_banish, 0x3c)
 
 t_combat_spell_registration<t_banish> const k_banish_registration(k_spell_banish);
 }
@@ -2464,7 +2464,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_poison_spell, 0x3c)
 
 t_combat_spell_registration<t_poison_spell> const k_poison_registration(k_spell_poison);
 }
@@ -2543,7 +2543,7 @@ public:
 
 protected:
 	double get_value(t_combat_creature const& target, t_abstract_creature const& creature) const;
-};
+}; // SIZE(t_spell_precision, 0x3c)
 
 t_combat_spell_registration<t_spell_precision> const k_precision_registration(k_spell_precision);
 }
@@ -2645,7 +2645,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_bind_wounds, 0x3c)
 
 t_combat_spell_registration<t_bind_wounds> const k_bind_wounds_registration(k_spell_bind_wound);
 }
@@ -2705,7 +2705,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
-};
+}; // SIZE(t_heal, 0x3c)
 
 t_combat_spell_registration<t_heal> const k_heal_registration(k_spell_heal);
 t_combat_spell_registration<t_heal> const k_simple_healing_registration(k_spell_simple_healing);
@@ -2760,7 +2760,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_exorcism, 0x3c)
 
 t_combat_spell_registration<t_exorcism> const k_exorcism_registration(k_spell_exorcism);
 }
@@ -2817,7 +2817,7 @@ public:
 
 protected:
 	virtual double get_value(t_combat_creature const& target, int power) const;
-};
+}; // SIZE(t_spell_retribution, 0x3c)
 
 t_combat_spell_registration<t_spell_retribution> k_retribution_registration(k_spell_holy_retribution);
 }
@@ -2893,7 +2893,7 @@ public:
 	virtual t_action_list generate_combat_ai_action_list(t_combat_ai& ai);
 	virtual double        get_value(t_combat_creature const& target, int power) const;
 	virtual void          initiate_remote_casting();
-};
+}; // SIZE(t_self_target_spell, 0x3c)
 
 t_combat_spell_registration<t_self_target_spell> const k_self_target_registration(k_spell_celestial_armor);
 }
@@ -2978,7 +2978,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_hand_of_death, 0x3c)
 
 t_combat_spell_registration<t_hand_of_death> const k_hand_of_death_registration(k_spell_hand_of_death);
 }
@@ -3042,7 +3042,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
-};
+}; // SIZE(t_holy_water, 0x3c)
 
 t_combat_spell_registration<t_holy_water> const k_holy_water_registration(k_spell_holy_water);
 }
@@ -3080,7 +3080,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_power_drain, 0x3c)
 
 t_combat_spell_registration<t_spell_power_drain> const k_power_drain_registration(k_spell_power_drain);
 }
@@ -3218,7 +3218,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_magic_leech, 0x3c)
 
 t_combat_spell_registration<t_magic_leech> const k_magic_leech_registration(k_spell_magic_leech);
 }
@@ -3256,7 +3256,7 @@ public:
 	}
 
 	virtual double get_value(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_spell_shackle, 0x3c)
 
 t_combat_spell_registration<t_spell_spell_shackle> const k_spell_shackle_registration(k_spell_spell_shackle);
 }
@@ -3294,7 +3294,7 @@ public:
 	virtual void   execute(t_combat_creature& target);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 	virtual void   initiate_remote_casting();
-};
+}; // SIZE(t_town_gate, 0x3c)
 
 t_combat_spell_registration<t_town_gate> const k_town_gate_registration(k_spell_town_gate);
 }
@@ -3421,7 +3421,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_mana, 0x3c)
 
 t_combat_spell_registration<t_mana> const k_mana_registration(k_spell_mana);
 }
@@ -3461,7 +3461,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_reflexes, 0x3c)
 
 t_combat_spell_registration<t_spell_reflexes> const k_reflexes_registration(k_spell_reflexes);
 }
@@ -3519,7 +3519,7 @@ public:
 
 protected:
 	virtual double get_value(t_combat_creature const& target, int power) const;
-};
+}; // SIZE(t_spell_regeneration, 0x3c)
 
 t_combat_spell_registration<t_spell_regeneration> const k_regeneration_registration(k_spell_regeneration);
 }
@@ -3557,7 +3557,7 @@ public:
 protected:
 	double get_value(t_combat_creature const& target) const;
 	double get_value(t_combat_creature const& target, bool ranged) const;
-};
+}; // SIZE(t_spell_slayer, 0x3c)
 
 t_combat_spell_registration<t_spell_slayer> const k_slayer_registration(k_spell_slayer);
 }
@@ -3685,7 +3685,7 @@ protected:
 	double get_spell_protection(t_combat_creature const& target) const;
 
 	t_town_type m_alignment;
-};
+}; // SIZE(t_spell_ward, 0x40)
 
 class t_ward_factory : public t_spell_factory_base
 {
@@ -3862,7 +3862,7 @@ public:
 	}
 
 	virtual double ai_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_spell_vampiric_touch, 0x3c)
 
 t_combat_spell_registration<t_spell_vampiric_touch> const k_vampiric_touch_registration(k_spell_vampiric_touch);
 }

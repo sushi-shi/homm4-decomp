@@ -59,6 +59,6 @@ protected:
 	t_screen_point       m_surface_origin;
 	bool                 m_is_changed; // someone has asked for the bitmap since it was shown
 	t_screen_rect        m_screen_rect;
-};
+}; // SIZE(t_paint_surface, 0x2c)
 
 #endif

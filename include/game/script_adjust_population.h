@@ -42,7 +42,7 @@ private:
 	int m_dwelling_number;
 	int m_adjustment;
 	int m_sign;
-};
+}; // SIZE(t_script_adjust_population, 0x14)
 
 class t_script_decrease_population : public t_script_adjust_population
 {
@@ -51,7 +51,7 @@ public:
 		: t_script_adjust_population(-1)
 	{
 	}
-};
+}; // SIZE(t_script_decrease_population, 0x14)
 
 class t_script_increase_population : public t_script_adjust_population
 {
@@ -60,7 +60,7 @@ public:
 		: t_script_adjust_population(1)
 	{
 	}
-};
+}; // SIZE(t_script_increase_population, 0x14)
 
 template <>
 class t_script_action<k_script_decrease_population> : public t_script_action_base<k_script_decrease_population, t_script_decrease_population>

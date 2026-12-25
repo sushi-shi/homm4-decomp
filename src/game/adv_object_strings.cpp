@@ -19,7 +19,7 @@ namespace
 	// The texts by their keywords.
 	class t_string_map : public std::map<std::string, std::string, t_string_insensitive_less>
 	{
-	};
+	}; // SIZE(t_string_map, 0x10)
 
 	// The texts for a major subtype, and those for its minor ones.
 	class t_minor_type_strings
@@ -34,7 +34,7 @@ namespace
 		t_adv_object_major_subtype_properties const* m_properties;
 		t_string_map                                 m_strings;
 		std::vector<t_string_map>                    m_subtype_strings;
-	};
+	}; // SIZE(t_minor_type_strings, 0x24)
 
 	// The texts for a kind of object, and those for its subtypes.
 	class t_major_type_strings
@@ -42,15 +42,15 @@ namespace
 	public:
 		t_major_type_strings(t_adv_object_type type);
 
-		void add(std::string const& major_keyword, std::string const& minor_keyword, std::string const& keyword,
-		         std::string const& text);
+		void        add(std::string const& major_keyword, std::string const& minor_keyword, std::string const& keyword,
+		                std::string const& text);
 		std::string get_string(t_qualified_adv_object_type const& type, std::string keyword) const;
 
 	private:
 		t_adv_object_type                 m_type;
 		t_string_map                      m_strings;
 		std::vector<t_minor_type_strings> m_subtype_strings;
-	};
+	}; // SIZE(t_major_type_strings, 0x24)
 
 	// The texts of the table "adventure object".
 	class t_adv_object_strings : public std::vector<t_major_type_strings>

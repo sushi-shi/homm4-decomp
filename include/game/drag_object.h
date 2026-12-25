@@ -12,6 +12,6 @@ public:
 	virtual void      accepted(t_window* window);
 	// Evidence: the name is ours
 	virtual t_window* get_drag_source() const = 0;
-};
+}; // SIZE(t_drag_object, 0xcc)
 
 #endif

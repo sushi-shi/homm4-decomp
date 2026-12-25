@@ -30,6 +30,6 @@ public:
 private:
 	short m_visibility;
 	short m_anti_stealth;
-};
+}; // SIZE(t_visibility_point, 0xc)
 
 #endif

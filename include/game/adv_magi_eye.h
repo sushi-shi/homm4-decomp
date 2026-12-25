@@ -17,6 +17,6 @@ public:
 	}
 
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-};
+}; // SIZE(t_adv_magi_eye, 0x58)
 
 #endif

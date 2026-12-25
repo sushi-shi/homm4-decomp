@@ -31,7 +31,7 @@ struct t_transformer_window_item
 	t_counted_ptr<t_bitmap_layer_window> portrait;
 	t_counted_ptr<t_bitmap_layer_window> inset;
 	t_counted_ptr<t_text_window>         number;
-};
+}; // SIZE(t_transformer_window_item, 0x10)
 
 class t_skeleton_transformer_window : public t_window, public t_adventure_frame_listener
 {
@@ -55,6 +55,6 @@ protected:
 	int                                    m_unknown_fc;  // Dead in retail (never used): neither the debug build nor Complete names it
 	t_counted_ptr<t_window>                m_unknown_100; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_button*                              m_transform_button;
-};
+}; // SIZE(t_skeleton_transformer_window, 0x108)
 
 #endif

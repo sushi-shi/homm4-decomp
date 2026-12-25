@@ -70,6 +70,6 @@ public:
 		: t_image_sequence(sequence, scale, offset)
 	{
 	}
-};
+}; // SIZE(t_actor_sequence, 0x68)
 
 #endif

@@ -33,7 +33,7 @@ protected:
 
 private:
 	std::string m_event_name;
-};
+}; // SIZE(t_script_trigger_event, 0x18)
 
 template <>
 class t_script_action<k_script_trigger_event> : public t_script_action_base<k_script_trigger_event, t_script_trigger_event>

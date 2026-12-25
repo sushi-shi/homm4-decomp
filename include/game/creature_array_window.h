@@ -64,16 +64,16 @@ public:
 	                        t_window* parent, t_adventure_frame* frame, bool accepts_others, bool allow_drags = true);
 	virtual ~t_creature_array_window();
 
-	void              accept_artifact_drag(t_drag_artifact* drag, int slot);
-	void              accept_creature_drag(t_drag_creature* drag, int slot);
-	void              add(t_counted_ptr<t_creature_stack> stack, int slot, int cost, int transfer_charge);
-	void              cancel_divide_mode();
-	void              changed(t_creature_array_window_change_type change)
+	void accept_artifact_drag(t_drag_artifact* drag, int slot);
+	void accept_creature_drag(t_drag_creature* drag, int slot);
+	void add(t_counted_ptr<t_creature_stack> stack, int slot, int cost, int transfer_charge);
+	void cancel_divide_mode();
+	void changed(t_creature_array_window_change_type change)
 	{
 		m_change_handler(change);
 	}
-	void              clear_slot(int slot);
-	void              double_click(int slot);
+	void clear_slot(int slot);
+	void double_click(int slot);
 	bool in_divide_mode() const
 	{
 		return m_in_divide_mode;
@@ -95,12 +95,12 @@ public:
 	{
 		return m_selected_slot;
 	}
-	bool              get_allow_drags() const
+	bool get_allow_drags() const
 	{
 		return m_allow_drags;
 	}
 	int  get_transfer_cost(t_creature_stack const& stack, t_creature_array const& other_army) const;
-	int get_transfer_charge(int slot) const
+	int  get_transfer_charge(int slot) const
 	{
 		return m_windows[slot].m_transfer_charge;
 	}
@@ -178,7 +178,7 @@ protected:
 		t_bar_graph                                m_health;
 		t_bar_graph                                m_mana;
 		int                                        m_transfer_charge;
-	};
+	}; // SIZE(t_creature_windows, 0x3c)
 
 	// The windows of which only one can have a selection.
 	class t_linked_windows : public t_counted_object, public t_uncopyable
@@ -194,7 +194,7 @@ protected:
 		typedef std::list<t_creature_array_window*> t_list;
 
 		t_list m_windows;
-	};
+	}; // SIZE(t_linked_windows, 0x14)
 	friend class t_linked_windows;
 
 	bool check_transfer_cost(t_creature_stack const& stack, int slot, int cost);
@@ -207,7 +207,7 @@ protected:
 	t_creature_array*                                    m_army;
 	int                                                  m_transfer_cost;
 	t_handler                                            m_divide_mode_handler;
-	t_handler_1<t_creature_array_window_change_type> m_change_handler;
+	t_handler_1<t_creature_array_window_change_type>     m_change_handler;
 	t_counted_ptr<t_mouse_window>                        m_divide_cursor;
 	t_cached_ptr<t_bitmap_group>                         m_divide_cursor_bitmaps;
 	t_handler_2<t_creature_array_window*, int>           m_double_click_handler;
@@ -221,6 +221,6 @@ protected:
 	t_handler_1<t_split_min_max_data&>                   m_split_min_max_handler;
 	bool                                                 m_selects_many; // a click changes only its own slot
 	t_creature_windows                                   m_windows[t_creature_array::k_size];
-};
+}; // SIZE(t_creature_array_window, 0x2c0)
 
 #endif

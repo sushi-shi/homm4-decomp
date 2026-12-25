@@ -34,7 +34,7 @@ protected:
 	bool                              m_is_choosing_target;
 	t_owned_ptr<t_combat_path_finder> m_path_finder; // of the target
 	t_bitmap_cursor                   m_cursor;
-};
+}; // SIZE(t_teleport_spell, 0x54)
 
 DATA(0x00acefd0)
 static t_combat_spell_registration<t_teleport_spell> const k_teleport_registration(k_spell_teleport);

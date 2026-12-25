@@ -63,7 +63,7 @@ public:
 			t_adv_dwelling* dwelling;
 		};
 		bool is_town;
-	};
+	}; // SIZE(t_location_ptr, 0x8)
 
 	t_dialog_caravan_creation(t_adventure_map* map, t_town_window* town_window, t_adventure_frame* frame, t_town* town);
 
@@ -105,7 +105,7 @@ private:
 		t_counted_ptr<t_bitmap_layer_window> frame;
 		t_counted_ptr<t_buffer_window>       picture;
 		t_counted_ptr<t_micro_map_window>    map;
-	};
+	}; // SIZE(t_visible_location, 0x20)
 
 	void buy_clicked(t_button* button);
 	void cancel_clicked(t_button* button);
@@ -182,6 +182,6 @@ private:
 	t_visible_location                                  m_visible_locations[k_visible_count];
 	t_counted_ptr<t_army>                               m_visiting_army;
 	t_counted_ptr<t_creature_array_window>              m_visiting_window;
-};
+}; // SIZE(t_dialog_caravan_creation, 0x358)
 
 #endif

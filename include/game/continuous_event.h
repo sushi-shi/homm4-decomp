@@ -16,7 +16,7 @@ protected:
 
 private:
 	std::string m_name;
-};
+}; // SIZE(t_continuous_event, 0x1c)
 
 inline t_continuous_event::~t_continuous_event()
 {

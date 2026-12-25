@@ -21,6 +21,6 @@ public:
 private:
 	int                   m_unknown_34; // Dead in retail (never used): not even the files of the events have it; neither the debug build nor Complete names it
 	t_adv_actor_action_id m_action;
-};
+}; // SIZE(t_adventure_event_set_action, 0x3c)
 
 #endif

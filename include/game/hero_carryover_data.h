@@ -182,6 +182,6 @@ private:
 	t_skill_mastery            m_skills[k_skill_type_count];
 	std::bitset<k_spell_count> m_spellbook;
 	bool                       m_use_spellcaster_model;
-};
+}; // SIZE(t_hero_carryover_data, 0x64c)
 
 #endif

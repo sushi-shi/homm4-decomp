@@ -21,7 +21,7 @@ public:
 			return std::string();
 		return begin()[arg];
 	}
-};
+}; // SIZE(t_table_row, 0x10)
 
 class t_table : public std::vector<t_table_row>
 {

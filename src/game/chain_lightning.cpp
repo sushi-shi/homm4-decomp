@@ -40,7 +40,7 @@ protected:
 	t_battlefield&                   m_battlefield;
 	t_counted_ptr<t_combat_creature> m_caster;
 	int                              m_power;
-};
+}; // SIZE(t_chain_bolt, 0x3c)
 }
 
 VA(0x005c7960, 0x159)

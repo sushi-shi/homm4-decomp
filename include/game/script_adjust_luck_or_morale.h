@@ -25,7 +25,7 @@ protected:
 private:
 	t_stat_type m_attribute;
 	int         m_sign;
-};
+}; // SIZE(t_script_adjust_attribute, 0x18)
 
 class t_script_decrease_luck : public t_script_adjust_attribute
 {
@@ -34,7 +34,7 @@ public:
 		: t_script_adjust_attribute(k_stat_luck, -1)
 	{
 	}
-};
+}; // SIZE(t_script_decrease_luck, 0x18)
 
 class t_script_increase_luck : public t_script_adjust_attribute
 {
@@ -43,7 +43,7 @@ public:
 		: t_script_adjust_attribute(k_stat_luck, 1)
 	{
 	}
-};
+}; // SIZE(t_script_increase_luck, 0x18)
 
 class t_script_decrease_morale : public t_script_adjust_attribute
 {
@@ -52,7 +52,7 @@ public:
 		: t_script_adjust_attribute(k_stat_morale, -1)
 	{
 	}
-};
+}; // SIZE(t_script_decrease_morale, 0x18)
 
 class t_script_increase_morale : public t_script_adjust_attribute
 {
@@ -61,7 +61,7 @@ public:
 		: t_script_adjust_attribute(k_stat_morale, 1)
 	{
 	}
-};
+}; // SIZE(t_script_increase_morale, 0x18)
 
 template <>
 class t_script_action<k_script_decrease_luck> : public t_script_action_base<k_script_decrease_luck, t_script_decrease_luck>

@@ -23,6 +23,6 @@ public:
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
 	virtual std::string                          get_name() const;
 	virtual bool                                 is_event_recordable() const;
-};
+}; // SIZE(t_path_arrow, 0x58)
 
 #endif

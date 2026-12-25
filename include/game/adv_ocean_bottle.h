@@ -11,6 +11,6 @@ public:
 
 	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                              t_adventure_frame* frame);
-};
+}; // SIZE(t_adv_ocean_bottle, 0x78)
 
 #endif

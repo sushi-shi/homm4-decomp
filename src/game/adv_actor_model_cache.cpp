@@ -35,7 +35,7 @@ namespace
 
 		t_pointer_cache<t_adv_actor_model_definition> m_definition;
 		t_owned_ptr<t_adv_actor_model>                m_model;
-	};
+	}; // SIZE(t_cache_data, 0x30)
 
 	VA(0x0042a870, 0xd9)
 	t_cache_data::t_cache_data(std::string const& name)
@@ -88,7 +88,7 @@ namespace
 			: t_abstract_cache<t_adv_actor_model>(new t_cache_data(name))
 		{
 		}
-	};
+	}; // SIZE(t_cache, 0x8)
 
 	typedef std::map<std::string, t_shared_ptr<t_cache>, t_string_insensitive_less> t_cache_ptr_map;
 

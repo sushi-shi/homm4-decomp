@@ -48,7 +48,7 @@ namespace
 		bool             allowed_by_default;
 		bool             is_cut;
 		int              expansion; // 0: the first game, 1: The Gathering Storm
-	};
+	}; // SIZE(t_artifact_properties, 0x68)
 
 	DATA(0x00a58038)
 	char const* k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };

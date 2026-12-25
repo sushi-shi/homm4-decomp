@@ -84,7 +84,7 @@ public:
 	virtual int  get_version() const;
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
-};
+}; // SIZE(t_outpost, 0x64)
 
 namespace
 {
@@ -139,7 +139,7 @@ public:
 	// What is missing. found is set if something is.
 	virtual std::string get_text(t_town const* town, bool& found, t_town_building building) const = 0;
 	virtual bool        test(t_town const* town) const = 0;
-};
+}; // SIZE(t_requires, 0x8)
 
 DATA(0x00acfbe0)
 t_counted_ptr<t_requires> k_requirements[k_town_type_count][k_town_building_count];
@@ -157,7 +157,7 @@ public:
 	virtual bool                      enabled(t_town const* town) const;
 	virtual std::string               get_text(t_town const* town, bool& found, t_town_building building) const;
 	virtual bool                      test(t_town const* town) const;
-};
+}; // SIZE(t_requires_nothing, 0x8)
 
 class t_requires_building : public t_requires
 {
@@ -172,7 +172,7 @@ public:
 
 private:
 	t_town_building m_building;
-};
+}; // SIZE(t_requires_building, 0xc)
 
 class t_or : public t_requires
 {
@@ -188,7 +188,7 @@ public:
 private:
 	t_counted_ptr<t_requires> m_left;
 	t_counted_ptr<t_requires> m_right;
-};
+}; // SIZE(t_or, 0x10)
 
 class t_and : public t_requires
 {
@@ -202,7 +202,7 @@ public:
 
 private:
 	std::vector<t_counted_ptr<t_requires> > m_requirements;
-};
+}; // SIZE(t_and, 0x18)
 
 // Of two buildings that exclude each other the town can have only one.
 class t_not : public t_requires
@@ -217,7 +217,7 @@ public:
 
 private:
 	t_town_building m_building;
-};
+}; // SIZE(t_not, 0xc)
 
 // Fills the tables of all towns. The members are what more than one kind of town needs.
 class t_initializer
@@ -313,15 +313,15 @@ void t_initializer::magic_guild(t_counted_ptr<t_requires> requirements[k_town_bu
 VA(0x0088db60, 0xb32)
 void t_initializer::life()
 {
-	t_counted_ptr<t_requires> abbey = new t_requires_building(k_building_abbey);
-	t_counted_ptr<t_requires> seminary = new t_requires_building(k_building_seminary);
-	t_counted_ptr<t_requires> stables = new t_requires_building(k_building_stables);
-	t_counted_ptr<t_requires> dwelling_1 = new t_requires_building(k_building_dwelling_1);
-	t_counted_ptr<t_requires> dwelling_2 = new t_requires_building(k_building_dwelling_2);
-	t_counted_ptr<t_requires> dwelling_3 = new t_requires_building(k_building_dwelling_3);
-	t_counted_ptr<t_requires> dwelling_4 = new t_requires_building(k_building_dwelling_4);
-	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
-	t_counted_ptr<t_requires> dwelling_5 = new t_requires_building(k_building_dwelling_5);
+	t_counted_ptr<t_requires>  abbey = new t_requires_building(k_building_abbey);
+	t_counted_ptr<t_requires>  seminary = new t_requires_building(k_building_seminary);
+	t_counted_ptr<t_requires>  stables = new t_requires_building(k_building_stables);
+	t_counted_ptr<t_requires>  dwelling_1 = new t_requires_building(k_building_dwelling_1);
+	t_counted_ptr<t_requires>  dwelling_2 = new t_requires_building(k_building_dwelling_2);
+	t_counted_ptr<t_requires>  dwelling_3 = new t_requires_building(k_building_dwelling_3);
+	t_counted_ptr<t_requires>  dwelling_4 = new t_requires_building(k_building_dwelling_4);
+	t_counted_ptr<t_requires>  dwelling_6 = new t_requires_building(k_building_dwelling_6);
+	t_counted_ptr<t_requires>  dwelling_5 = new t_requires_building(k_building_dwelling_5);
 	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_life];
 
 	common(requirements);
@@ -366,14 +366,14 @@ static t_counted_ptr<t_requires> not(t_town_building building)
 VA(0x0088e890, 0xa4d)
 void t_initializer::order()
 {
-	t_counted_ptr<t_requires> university = new t_requires_building(k_building_university);
-	t_counted_ptr<t_requires> treasury = new t_requires_building(k_building_treasury);
-	t_counted_ptr<t_requires> dwelling_1 = new t_requires_building(k_building_dwelling_1);
-	t_counted_ptr<t_requires> dwelling_2 = new t_requires_building(k_building_dwelling_2);
-	t_counted_ptr<t_requires> dwelling_3 = new t_requires_building(k_building_dwelling_3);
-	t_counted_ptr<t_requires> dwelling_4 = new t_requires_building(k_building_dwelling_4);
-	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
-	t_counted_ptr<t_requires> dwelling_5 = new t_requires_building(k_building_dwelling_5);
+	t_counted_ptr<t_requires>  university = new t_requires_building(k_building_university);
+	t_counted_ptr<t_requires>  treasury = new t_requires_building(k_building_treasury);
+	t_counted_ptr<t_requires>  dwelling_1 = new t_requires_building(k_building_dwelling_1);
+	t_counted_ptr<t_requires>  dwelling_2 = new t_requires_building(k_building_dwelling_2);
+	t_counted_ptr<t_requires>  dwelling_3 = new t_requires_building(k_building_dwelling_3);
+	t_counted_ptr<t_requires>  dwelling_4 = new t_requires_building(k_building_dwelling_4);
+	t_counted_ptr<t_requires>  dwelling_6 = new t_requires_building(k_building_dwelling_6);
+	t_counted_ptr<t_requires>  dwelling_5 = new t_requires_building(k_building_dwelling_5);
 	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_order];
 
 	common(requirements);
@@ -398,14 +398,14 @@ void t_initializer::order()
 VA(0x0088f2e0, 0xaf4)
 void t_initializer::death()
 {
-	t_counted_ptr<t_requires> dwelling_1 = new t_requires_building(k_building_dwelling_1);
-	t_counted_ptr<t_requires> dwelling_2 = new t_requires_building(k_building_dwelling_2);
-	t_counted_ptr<t_requires> dwelling_3 = new t_requires_building(k_building_dwelling_3);
-	t_counted_ptr<t_requires> dwelling_4 = new t_requires_building(k_building_dwelling_4);
-	t_counted_ptr<t_requires> dwelling_5 = new t_requires_building(k_building_dwelling_5);
-	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
-	t_counted_ptr<t_requires> skeleton_transformer = new t_requires_building(k_building_skeleton_transformer);
-	t_counted_ptr<t_requires> necromancy_amplifier = new t_requires_building(k_building_necromancy_amplifier);
+	t_counted_ptr<t_requires>  dwelling_1 = new t_requires_building(k_building_dwelling_1);
+	t_counted_ptr<t_requires>  dwelling_2 = new t_requires_building(k_building_dwelling_2);
+	t_counted_ptr<t_requires>  dwelling_3 = new t_requires_building(k_building_dwelling_3);
+	t_counted_ptr<t_requires>  dwelling_4 = new t_requires_building(k_building_dwelling_4);
+	t_counted_ptr<t_requires>  dwelling_5 = new t_requires_building(k_building_dwelling_5);
+	t_counted_ptr<t_requires>  dwelling_6 = new t_requires_building(k_building_dwelling_6);
+	t_counted_ptr<t_requires>  skeleton_transformer = new t_requires_building(k_building_skeleton_transformer);
+	t_counted_ptr<t_requires>  necromancy_amplifier = new t_requires_building(k_building_necromancy_amplifier);
 	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_death];
 
 	common(requirements);
@@ -429,13 +429,13 @@ void t_initializer::death()
 VA(0x0088fde0, 0xabb)
 void t_initializer::chaos()
 {
-	t_counted_ptr<t_requires> dwelling_1 = new t_requires_building(k_building_dwelling_1);
-	t_counted_ptr<t_requires> dwelling_2 = new t_requires_building(k_building_dwelling_2);
-	t_counted_ptr<t_requires> dwelling_3 = new t_requires_building(k_building_dwelling_3);
-	t_counted_ptr<t_requires> dwelling_4 = new t_requires_building(k_building_dwelling_4);
-	t_counted_ptr<t_requires> dwelling_5 = new t_requires_building(k_building_dwelling_5);
-	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
-	t_counted_ptr<t_requires> training_grounds = new t_requires_building(k_building_training_grounds);
+	t_counted_ptr<t_requires>  dwelling_1 = new t_requires_building(k_building_dwelling_1);
+	t_counted_ptr<t_requires>  dwelling_2 = new t_requires_building(k_building_dwelling_2);
+	t_counted_ptr<t_requires>  dwelling_3 = new t_requires_building(k_building_dwelling_3);
+	t_counted_ptr<t_requires>  dwelling_4 = new t_requires_building(k_building_dwelling_4);
+	t_counted_ptr<t_requires>  dwelling_5 = new t_requires_building(k_building_dwelling_5);
+	t_counted_ptr<t_requires>  dwelling_6 = new t_requires_building(k_building_dwelling_6);
+	t_counted_ptr<t_requires>  training_grounds = new t_requires_building(k_building_training_grounds);
 	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_chaos];
 
 	common(requirements);
@@ -461,15 +461,15 @@ void t_initializer::chaos()
 VA(0x008908a0, 0xad3)
 void t_initializer::nature()
 {
-	t_counted_ptr<t_requires> dwelling_1 = new t_requires_building(k_building_dwelling_1);
-	t_counted_ptr<t_requires> dwelling_2 = new t_requires_building(k_building_dwelling_2);
-	t_counted_ptr<t_requires> dwelling_3 = new t_requires_building(k_building_dwelling_3);
-	t_counted_ptr<t_requires> dwelling_4 = new t_requires_building(k_building_dwelling_4);
-	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
-	t_counted_ptr<t_requires> dwelling_5 = new t_requires_building(k_building_dwelling_5);
-	t_counted_ptr<t_requires> grove = new t_requires_building(k_building_grove);
-	t_counted_ptr<t_requires> rainbow = new t_requires_building(k_building_rainbow);
-	t_counted_ptr<t_requires> creature_portal = new t_requires_building(k_building_creature_portal);
+	t_counted_ptr<t_requires>  dwelling_1 = new t_requires_building(k_building_dwelling_1);
+	t_counted_ptr<t_requires>  dwelling_2 = new t_requires_building(k_building_dwelling_2);
+	t_counted_ptr<t_requires>  dwelling_3 = new t_requires_building(k_building_dwelling_3);
+	t_counted_ptr<t_requires>  dwelling_4 = new t_requires_building(k_building_dwelling_4);
+	t_counted_ptr<t_requires>  dwelling_6 = new t_requires_building(k_building_dwelling_6);
+	t_counted_ptr<t_requires>  dwelling_5 = new t_requires_building(k_building_dwelling_5);
+	t_counted_ptr<t_requires>  grove = new t_requires_building(k_building_grove);
+	t_counted_ptr<t_requires>  rainbow = new t_requires_building(k_building_rainbow);
+	t_counted_ptr<t_requires>  creature_portal = new t_requires_building(k_building_creature_portal);
 	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_nature];
 
 	common(requirements);
@@ -495,14 +495,14 @@ void t_initializer::nature()
 VA(0x00891380, 0xb3d)
 void t_initializer::might()
 {
-	t_counted_ptr<t_requires> dwelling_1 = new t_requires_building(k_building_dwelling_1);
-	t_counted_ptr<t_requires> dwelling_2 = new t_requires_building(k_building_dwelling_2);
-	t_counted_ptr<t_requires> dwelling_3 = new t_requires_building(k_building_dwelling_3);
-	t_counted_ptr<t_requires> dwelling_4 = new t_requires_building(k_building_dwelling_4);
-	t_counted_ptr<t_requires> dwelling_5 = new t_requires_building(k_building_dwelling_5);
-	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
-	t_counted_ptr<t_requires> training_grounds = new t_requires_building(k_building_training_grounds);
-	t_counted_ptr<t_requires> arena = new t_requires_building(k_building_arena);
+	t_counted_ptr<t_requires>  dwelling_1 = new t_requires_building(k_building_dwelling_1);
+	t_counted_ptr<t_requires>  dwelling_2 = new t_requires_building(k_building_dwelling_2);
+	t_counted_ptr<t_requires>  dwelling_3 = new t_requires_building(k_building_dwelling_3);
+	t_counted_ptr<t_requires>  dwelling_4 = new t_requires_building(k_building_dwelling_4);
+	t_counted_ptr<t_requires>  dwelling_5 = new t_requires_building(k_building_dwelling_5);
+	t_counted_ptr<t_requires>  dwelling_6 = new t_requires_building(k_building_dwelling_6);
+	t_counted_ptr<t_requires>  training_grounds = new t_requires_building(k_building_training_grounds);
+	t_counted_ptr<t_requires>  arena = new t_requires_building(k_building_arena);
 	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_might];
 
 	common(requirements);
@@ -2650,11 +2650,11 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 		return;
 
 	std::bitset<k_spell_count> const& map_spells = map.get_allowed_spells();
-	std::bitset<k_spell_count> chosen_spells;
-	std::vector<t_guild_spell> spells;
-	int                        level;
-	t_town_type                alignment;
-	t_spell                    spell;
+	std::bitset<k_spell_count>        chosen_spells;
+	std::vector<t_guild_spell>        spells;
+	int                               level;
+	t_town_type                       alignment;
+	t_spell                           spell;
 
 	chosen_spells.reset();
 	for (level = 1; level <= k_max_spell_level; level++)
@@ -3468,7 +3468,7 @@ struct t_caravaning_hero
 
 	t_counted_ptr<t_hero>    hero;
 	t_counted_ptr<t_caravan> caravan;
-};
+}; // SIZE(t_caravaning_hero, 0x8)
 } // namespace
 
 // The caravans of other teams that wait in the town fall to the army that has taken it: the

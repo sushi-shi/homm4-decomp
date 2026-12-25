@@ -22,7 +22,7 @@ namespace
 
 	protected:
 		int m_megabytes;
-	};
+	}; // SIZE(t_memory_window, 0x140)
 
 	t_counted_ptr<t_memory_window> g_memory_window;
 }

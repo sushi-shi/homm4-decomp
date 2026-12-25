@@ -15,6 +15,6 @@ class t_adventure_spell_targeter : public t_counted_object
 public:
 	virtual void cast_spell(t_adventure_map_window& window, t_screen_point const& point) = 0;
 	virtual bool is_valid_target(t_adventure_map_window const& window, t_screen_point const& point) = 0;
-};
+}; // SIZE(t_adventure_spell_targeter, 0x8)
 
 #endif

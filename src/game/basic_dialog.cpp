@@ -156,11 +156,11 @@ static t_screen_point const k_button_spacing(10, 0);
 const int k_text_spacing = 10;
 
 static t_screen_point find_extent(t_window_list::const_iterator begin, t_window_list::const_iterator end);
-static int arrange(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
-                   t_screen_point spacing, t_screen_rect& rect, t_vertical_alignment alignment);
-static int arrange_display_window_line(t_window_list::iterator begin, t_window_list::iterator end,
-                                       t_window_list::iterator captions_begin, t_window_list::iterator captions_end,
-                                       t_screen_rect& rect, bool with_sizes);
+static int            arrange(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
+                              t_screen_point spacing, t_screen_rect& rect, t_vertical_alignment alignment);
+static int            arrange_display_window_line(t_window_list::iterator begin, t_window_list::iterator end,
+                                                  t_window_list::iterator captions_begin, t_window_list::iterator captions_end,
+                                                  t_screen_rect& rect, bool with_sizes);
 
 // Divides the windows into lines that are not wider than the width.
 static void arrange_display_windows(t_window_list::iterator begin, t_window_list::iterator end,
@@ -821,8 +821,8 @@ void t_basic_dialog::add_skill(t_skill const& skill, bool show_frame)
 	t_cached_ptr<t_bitmap_group> frames = k_frame_52.get();
 	t_window*                    window = new t_window(rect, k_invisible, this);
 	t_screen_point               origin = frames->find("icon")->get_rect().top_left();
-	t_window*             icon = new t_skill_icon(skill, rect + origin, window); // the parent keeps it
-	t_bitmap_layer const* released = frames->find("released");
+	t_window*                    icon = new t_skill_icon(skill, rect + origin, window); // the parent keeps it
+	t_bitmap_layer const*        released = frames->find("released");
 	// the parent keeps it
 	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window);
 
@@ -921,8 +921,8 @@ void t_basic_dialog::add_spell(t_spell spell, bool show_frame)
 	t_screen_rect                rect(0, 0, 52, 52);
 	t_window*                    window = new t_window(rect, k_invisible, this);
 	t_screen_point               origin = frames->find("icon")->get_rect().top_left();
-	t_window*             icon = new t_spell_icon_window(spell, rect + origin, window); // the parent keeps it
-	t_bitmap_layer const* released = frames->find("released");
+	t_window*                    icon = new t_spell_icon_window(spell, rect + origin, window); // the parent keeps it
+	t_bitmap_layer const*        released = frames->find("released");
 	// the parent keeps it
 	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window);
 

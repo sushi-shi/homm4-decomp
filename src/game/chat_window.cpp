@@ -52,7 +52,7 @@ namespace
 	private:
 		bool                   m_is_pressed;
 		t_handler_1<t_window*> m_click_handler;
-	};
+	}; // SIZE(t_hidden_button, 0xcc)
 
 	// The key that opens the window closes it as well.
 	class t_custom_edit_window : public t_text_edit_window
@@ -61,7 +61,7 @@ namespace
 		t_custom_edit_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, t_pixel_24 color);
 
 		virtual bool key_down(t_key_event event);
-	};
+	}; // SIZE(t_custom_edit_window, 0x144)
 
 	// The text window moves its scroll bar, but not the other way round.
 	class t_custom_text_window : public t_text_window
@@ -71,7 +71,7 @@ namespace
 		                     t_pixel_24 const& color, bool scrolls_by_itself, bool start_at_bottom);
 
 		virtual void set_scroll_position(int position);
-	};
+	}; // SIZE(t_custom_text_window, 0x120)
 
 	VA(0x005c9280, 0x7b)
 	void t_hidden_button::set_click_handler(t_handler_1<t_window*> handler)

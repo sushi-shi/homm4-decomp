@@ -32,6 +32,6 @@ protected:
 	t_window*                    m_background; // covers the image behind the dialog
 	t_button_group               m_buttons;
 	t_adv_treasure_chest*        m_chest;
-};
+}; // SIZE(t_treasure_chest_window, 0xec)
 
 #endif

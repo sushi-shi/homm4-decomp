@@ -22,6 +22,6 @@ public:
 	                              t_adventure_frame* frame);
 	virtual void destroy();
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-};
+}; // SIZE(t_adv_teleporter_exit, 0x68)
 
 #endif

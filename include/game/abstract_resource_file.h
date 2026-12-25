@@ -15,7 +15,7 @@ public:
 
 	virtual t_shared_ptr<std::streambuf> get_stream(int offset) = 0;
 	virtual std::string                  get_filename() = 0;
-};
+}; // SIZE(t_abstract_resource_file, 0x8)
 
 inline t_abstract_resource_file::~t_abstract_resource_file()
 {

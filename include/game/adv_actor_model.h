@@ -47,9 +47,9 @@ private:
 
 		bool                           is_loaded;
 		t_cached_ptr<t_actor_sequence> sequence; // 0 if there are no pictures
-	};
+	}; // SIZE(t_sequence_info, 0xc)
 
 	mutable t_sequence_info m_sequence_info[k_adv_actor_action_count][k_direction_count];
-};
+}; // SIZE(t_adv_actor_model, 0x5b0)
 
 #endif

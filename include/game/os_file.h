@@ -22,6 +22,6 @@ public:
 
 private:
 	HANDLE m_handle;
-};
+}; // SIZE(t_os_file, 0x20)
 
 #endif

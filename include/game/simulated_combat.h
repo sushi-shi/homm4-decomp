@@ -36,17 +36,17 @@ public:
 	                            t_abstract_grail_data_source const& grail_data, int magic_dampener);
 	t_simulated_combat_creature(t_combat_creature const& creature);
 
-	void add_wounds(int damage, int time);
-	bool can_retaliate(t_simulated_combat_creature const& attacker) const;
-	bool can_shoot() const;
-	void cast_spell_on(t_spell spell, t_simulated_combat_creature& target);
-	bool casts_spells() const
+	void   add_wounds(int damage, int time);
+	bool   can_retaliate(t_simulated_combat_creature const& attacker) const;
+	bool   can_shoot() const;
+	void   cast_spell_on(t_spell spell, t_simulated_combat_creature& target);
+	bool   casts_spells() const
 	{
 		return m_spell_points >= 10;
 	}
-	void do_melee(t_simulated_combat_creature& target, int time);
-	void do_ranged_attack(t_simulated_combat_creature& target, int time);
-	int  get_damage(t_simulated_combat_creature const& target) const;
+	void   do_melee(t_simulated_combat_creature& target, int time);
+	void   do_ranged_attack(t_simulated_combat_creature& target, int time);
+	int    get_damage(t_simulated_combat_creature const& target) const;
 	double get_effectiveness() const
 	{
 		return m_effectiveness;
@@ -56,7 +56,7 @@ public:
 		return m_first_casualty_time;
 	}
 	virtual t_abstract_grail_data_source const& get_grail_data() const;
-	int get_lifespan() const
+	int                                         get_lifespan() const
 	{
 		return m_lifespan;
 	}
@@ -76,9 +76,9 @@ public:
 	{
 		return m_number * get_hit_points() - m_wounds;
 	}
-	void process_new_turn();
-	void resurrect(int hits);
-	void set_defense(double defense)
+	void   process_new_turn();
+	void   resurrect(int hits);
+	void   set_defense(double defense)
 	{
 		m_defense = defense;
 	}
@@ -102,7 +102,7 @@ public:
 	{
 		m_position = position;
 	}
-	void set_spell(t_spell spell, int power, t_spell_source source);
+	void         set_spell(t_spell spell, int power, t_spell_source source);
 	virtual void set_spell(t_spell spell, t_combat_action_message const& message, int power, t_spell_source source);
 
 protected:
@@ -119,11 +119,11 @@ protected:
 	double                              m_position;
 	double                              m_spell_defense;
 	double                              m_spell_offense;
-};
+}; // SIZE(t_simulated_combat_creature, 0x97c)
 
 class t_simulated_combat_creature_list : public std::list< t_counted_ptr<t_simulated_combat_creature> >
 {
-};
+}; // SIZE(t_simulated_combat_creature_list, 0xc)
 
 class t_simulated_combat
 {
@@ -144,7 +144,7 @@ public:
 	}
 	void finalize_combat(t_adventure_frame* frame, bool const* are_real_armies, t_counted_ptr<t_army>& new_army);
 	t_creature_array const* get_losses() const;
-	t_combat_result get_result() const
+	t_combat_result         get_result() const
 	{
 		return m_result;
 	}
@@ -193,7 +193,7 @@ protected:
 	t_creature_array                          m_losses[2];
 	int                                       m_magic_dampener[2];
 	t_player*                                 m_players[2];
-	t_combat_escape_data const&                 m_escape_data;
+	t_combat_escape_data const&               m_escape_data;
 	t_combat_result                           m_result;
 	bool                                      m_at_sea;
 	bool                                      m_casts_spells[2];

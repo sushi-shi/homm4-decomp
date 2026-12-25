@@ -50,7 +50,7 @@ protected:
 	t_artifact   m_items[k_item_count];
 	t_artifact   m_weapons[k_weapon_count];
 	t_bool_array m_visited; // by the players, who then know what it sells
-};
+}; // SIZE(t_adv_blacksmith_base, 0x3a8)
 
 class t_adv_blacksmith : public t_adv_blacksmith_base
 {
@@ -59,7 +59,7 @@ public:
 
 protected:
 	virtual void create_items_list();
-};
+}; // SIZE(t_adv_blacksmith, 0x3a8)
 
 class t_adv_conservatory : public t_adv_blacksmith_base
 {
@@ -85,7 +85,7 @@ private:
 
 	std::bitset<k_spell_count> m_allowed_spells;
 	std::bitset<k_spell_count> m_required_spells;
-};
+}; // SIZE(t_adv_conservatory, 0x3d8)
 
 // Becomes a conservatory when the game starts.
 class t_adv_random_conservatory : public t_stationary_adventure_object
@@ -102,6 +102,6 @@ private:
 	t_linkage_data             m_linkage_data;
 	std::bitset<k_spell_count> m_allowed_spells;
 	std::bitset<k_spell_count> m_required_spells;
-};
+}; // SIZE(t_adv_random_conservatory, 0xa8)
 
 #endif

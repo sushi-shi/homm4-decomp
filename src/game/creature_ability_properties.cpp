@@ -113,7 +113,7 @@ namespace
 	{
 		std::string name;
 		std::string help;
-	};
+	}; // SIZE(t_ability_property, 0x20)
 
 	class t_property_table
 	{

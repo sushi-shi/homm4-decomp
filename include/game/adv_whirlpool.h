@@ -20,6 +20,6 @@ public:
 
 private:
 	void cause_damage_to_army(t_army* army);
-};
+}; // SIZE(t_adv_whirlpool, 0x68)
 
 #endif

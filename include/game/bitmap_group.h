@@ -66,7 +66,7 @@ public:
 	{
 		return *begin()[index];
 	}
-};
+}; // SIZE(t_bitmap_group, 0x14)
 
 template <>
 class t_resource_traits<t_bitmap_group_24>

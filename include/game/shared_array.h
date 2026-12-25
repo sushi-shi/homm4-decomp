@@ -13,11 +13,11 @@ public:
 	t_shared_array(t_shared_array const& other);
 	~t_shared_array();
 
-	t_type* get() const;
+	t_type*         get() const;
 	t_shared_array& operator=(t_shared_array const& other);
 	t_shared_array& operator=(t_type* ptr);
-	t_type& operator[](int index) const;
-	bool operator!=(t_type const* ptr) const
+	t_type&         operator[](int index) const;
+	bool            operator!=(t_type const* ptr) const
 	{
 		return get() != ptr;
 	}

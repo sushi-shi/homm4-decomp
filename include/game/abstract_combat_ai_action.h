@@ -56,6 +56,6 @@ protected:
 	bool           m_never_use;
 	double         m_weight; // not a number as long as nobody has weighed the action
 	double         m_random_weight; // meant to be a little more, so that the computer does not always do the same; it is 0
-};
+}; // SIZE(t_abstract_combat_ai_action, 0x20)
 
 #endif

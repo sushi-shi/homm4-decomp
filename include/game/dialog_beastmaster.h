@@ -42,6 +42,6 @@ protected:
 	t_button*                    m_learn_button;
 	t_creature_select_window*    m_hero_window;
 	t_skill_type                 m_skill;
-};
+}; // SIZE(t_dialog_beastmaster, 0x100)
 
 #endif

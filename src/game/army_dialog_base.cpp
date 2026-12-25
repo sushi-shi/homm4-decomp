@@ -99,7 +99,7 @@ struct t_sorted_artifacts_index
 {
 	t_artifact artifact;
 	int        index;
-};
+}; // SIZE(t_sorted_artifacts_index, 0x60)
 }
 
 // A button of the dialog's own bitmaps. The bitmaps lie relative to the point.

@@ -19,6 +19,6 @@ public:
 
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_object;
-};
+}; // SIZE(t_adventure_event_place, 0x38)
 
 #endif

@@ -13,11 +13,11 @@ public:
 	{
 	}
 
-	virtual int evaluate(t_expression_context_hero const& context) const;
-	virtual int evaluate(t_expression_context_town const& context) const;
-	virtual int evaluate(t_expression_context_object const& context) const;
-	virtual int evaluate(t_expression_context_army const& context) const;
-	virtual int evaluate(t_expression_context_global const& context) const;
+	virtual int  evaluate(t_expression_context_hero const& context) const;
+	virtual int  evaluate(t_expression_context_town const& context) const;
+	virtual int  evaluate(t_expression_context_object const& context) const;
+	virtual int  evaluate(t_expression_context_army const& context) const;
+	virtual int  evaluate(t_expression_context_global const& context) const;
 	virtual bool read(std::streambuf& stream, int version);
 	virtual bool read_from_map(std::streambuf& stream, int version);
 	virtual bool write(std::streambuf& stream) const;
@@ -31,7 +31,7 @@ private:
 	int do_evaluate(t_creature_array const* army) const;
 
 	t_creature_type m_creature_type;
-};
+}; // SIZE(t_script_creatures_in_army, 0x10)
 
 template <>
 class t_script_numeric_expression<k_expression_creatures_in_army>
@@ -50,7 +50,7 @@ public:
 
 private:
 	int do_evaluate(t_creature_array const* army) const;
-};
+}; // SIZE(t_script_total_creatures_in_army, 0xc)
 
 template <>
 class t_script_numeric_expression<k_expression_total_creatures_in_army>
@@ -69,7 +69,7 @@ public:
 
 private:
 	int do_evaluate(t_creature_array const* army) const;
-};
+}; // SIZE(t_script_total_heroes_in_army, 0xc)
 
 template <>
 class t_script_numeric_expression<k_expression_total_heroes_in_army>

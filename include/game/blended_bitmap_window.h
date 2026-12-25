@@ -23,6 +23,6 @@ protected:
 	virtual void on_bitmap_changed();
 
 	int m_alpha;
-};
+}; // SIZE(t_blended_bitmap_window, 0xcc)
 
 #endif

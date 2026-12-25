@@ -27,7 +27,7 @@ namespace
 	private:
 		t_animation_cache m_effects[k_spell_effect_count];
 		double            m_scale;
-	};
+	}; // SIZE(t_spell_effect_cache, 0xa40)
 }
 
 VA(0x00861b30, 0x1da)

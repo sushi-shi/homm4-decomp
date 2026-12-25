@@ -13,7 +13,7 @@ struct t_combat_castle_item
 {
 	std::string    model_name;
 	t_map_point_2d position;
-};
+}; // SIZE(t_combat_castle_item, 0x18)
 
 class t_combat_castle
 {

@@ -25,7 +25,7 @@ public:
 
 private:
 	t_shared_ptr<t_dib_section<unsigned short> > m_bitmap;
-};
+}; // SIZE(t_image_buffer, 0xc)
 
 class t_buffer_window : public t_window
 {
@@ -38,6 +38,6 @@ public:
 
 private:
 	t_image_buffer m_bitmap;
-};
+}; // SIZE(t_buffer_window, 0xd0)
 
 #endif

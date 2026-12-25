@@ -142,8 +142,8 @@ public:
 	virtual bool  process_triggerable_events(t_adventure_map& map, std::string const& name, t_creature_array* army,
 	                                         t_player* player, t_adv_map_point const* location);
 
-	bool accept(t_artifact_effect_visitor& visitor) const;
-	void add_book_spell(t_spell spell) // the hero can cast it with the skill for it
+	bool        accept(t_artifact_effect_visitor& visitor) const;
+	void        add_book_spell(t_spell spell) // the hero can cast it with the skill for it
 	{
 		m_book_spells.set(spell);
 	}
@@ -159,23 +159,23 @@ public:
 		if (frame != 0 && player != 0 && map != 0)
 			check_level(*map, frame, player);
 	}
-	int  add_experience_level(); // returns the experience that the hero got for it
-	void add_primary_skill(std::vector<t_skill>& choices, t_adventure_map const& map, bool* chosen) const;
-	void add_scroll_spell(t_spell spell) // the hero can cast it without a skill
+	int         add_experience_level(); // returns the experience that the hero got for it
+	void        add_primary_skill(std::vector<t_skill>& choices, t_adventure_map const& map, bool* chosen) const;
+	void        add_scroll_spell(t_spell spell) // the hero can cast it without a skill
 	{
 		m_scroll_spells.set(spell);
 	}
-	int  ai_get_total_offense(t_offense_type type) const;
-	bool can_add_experience(t_player* player) const; // not above the highest level of the map
-	bool can_learn(t_skill const& skill) const;
-	bool can_learn(t_spell spell) const;
-	void check_level(t_adventure_map const& map, t_adventure_frame* frame, t_player* player);
-	void check_level(t_adventure_map const& map, t_window* window, t_adventure_frame* frame, t_player* player);
-	void clear_nobility_town();
-	void derandomize(t_adventure_map& map, t_player* player);
-	bool equip(t_artifact const& artifact);
-	bool equip(t_artifact const& artifact, t_artifact_slot slot);
-	void execute_script(t_hero_scriptable_event event_type, t_script_context_hero const& context);
+	int         ai_get_total_offense(t_offense_type type) const;
+	bool        can_add_experience(t_player* player) const; // not above the highest level of the map
+	bool        can_learn(t_skill const& skill) const;
+	bool        can_learn(t_spell spell) const;
+	void        check_level(t_adventure_map const& map, t_adventure_frame* frame, t_player* player);
+	void        check_level(t_adventure_map const& map, t_window* window, t_adventure_frame* frame, t_player* player);
+	void        clear_nobility_town();
+	void        derandomize(t_adventure_map& map, t_player* player);
+	bool        equip(t_artifact const& artifact);
+	bool        equip(t_artifact const& artifact, t_artifact_slot slot);
+	void        execute_script(t_hero_scriptable_event event_type, t_script_context_hero const& context);
 	std::string get_accusative_pronoun() const;
 	std::string get_biography() const
 	{
@@ -199,8 +199,8 @@ public:
 	{
 		return m_experience;
 	}
-	int get_experience_needed_for_next_level() const;
-	int get_hit_points(int level) const;
+	int  get_experience_needed_for_next_level() const;
+	int  get_hit_points(int level) const;
 	bool in_spellbook(t_spell spell) const
 	{
 		return m_known_spells.test(spell);
@@ -265,14 +265,14 @@ public:
 		assert(m_gender != k_gender_unknown);
 		return m_gender == k_gender_male;
 	}
-	void learn_all_spells_cheat();
-	void learn_skill(t_skill const& skill);
-	void learn_skill(t_skill const& skill, t_player* player); // tells the player about a new class
-	void learn_skill(t_skill const& skill, t_player* player, bool update);
-	bool mark_eluded(t_army const& army); // false if the hero has eluded the army before
-	bool was_eluded(t_army const& army) const;
-	void lower_nobility_priority();
-	void raise_nobility_priority();
+	void       learn_all_spells_cheat();
+	void       learn_skill(t_skill const& skill);
+	void       learn_skill(t_skill const& skill, t_player* player); // tells the player about a new class
+	void       learn_skill(t_skill const& skill, t_player* player, bool update);
+	bool       mark_eluded(t_army const& army); // false if the hero has eluded the army before
+	bool       was_eluded(t_army const& army) const;
+	void       lower_nobility_priority();
+	void       raise_nobility_priority();
 	t_artifact remove(t_artifact_slot slot)
 	{
 		t_artifact result = m_artifacts[slot];
@@ -387,11 +387,11 @@ private:
 	int                                                     m_sphinx_count;
 	std::vector<t_counted_ptr<t_ownable_timed_event> >      m_timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;
-	t_university_diploma_array                              m_diplomas;
-	bool                                                    m_uses_spellcaster_model;
-	std::vector<bool>                                       m_visited; // by the numbers of the single use objects
-	int                                                     m_well_recharge_level; // the spell points that wells have given today, in percent of the maximum
-	int                                                     m_wounds;
-};
+	t_university_diploma_array                               m_diplomas;
+	bool                                                     m_uses_spellcaster_model;
+	std::vector<bool>                                        m_visited; // by the numbers of the single use objects
+	int m_well_recharge_level; // the spell points that wells have given today, in percent of the maximum
+	int m_wounds;
+}; // SIZE(t_hero, 0x7f8)
 
 #endif

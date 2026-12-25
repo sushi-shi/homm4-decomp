@@ -31,7 +31,7 @@ private:
 	int              m_minimum_strength;
 	t_patrol_type    m_patrol_type;
 	int              m_patrol_radius; // -1 without a limit
-};
+}; // SIZE(t_random_monster_base, 0xc4)
 
 // Of any level.
 class t_random_random_monster : public t_random_monster_base
@@ -45,7 +45,7 @@ public:
 private:
 	virtual void get_default_experience_range(int& minimum, int& maximum) const;
 	virtual void get_valid_creatue_levels(int& minimum, int& maximum) const;
-};
+}; // SIZE(t_random_random_monster, 0xc4)
 
 // Of the level that its subtype says.
 class t_random_monster : public t_random_monster_base
@@ -64,7 +64,7 @@ public:
 private:
 	virtual void get_default_experience_range(int& minimum, int& maximum) const;
 	virtual void get_valid_creatue_levels(int& minimum, int& maximum) const;
-};
+}; // SIZE(t_random_monster, 0xc4)
 
 // Gives the army weaker creatures as company of its leader, for the experience that is left.
 void add_random_helpers(t_army* army, bool in_water, int experience, int expansion);

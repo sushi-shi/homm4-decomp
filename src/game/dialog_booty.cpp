@@ -47,7 +47,7 @@ public:
 
 private:
 	t_counted_ptr<t_dialog_booty> m_dialog;
-};
+}; // SIZE(t_holding_drag_artifact, 0x130)
 
 // Evidence: an ordinary function in the debug build. It is expanded everywhere.
 t_holding_drag_artifact::t_holding_drag_artifact(t_artifact const& artifact, t_drag_artifact_source* source, t_dialog_booty* dialog)

@@ -38,7 +38,7 @@ namespace
 		virtual t_bitmap_group* do_read(std::streambuf& stream, t_progress_handler* handler);
 
 		double m_scale;
-	};
+	}; // SIZE(t_scaled_bitmap_group_cache_data, 0x50)
 
 	VA(0x0058f920, 0x11a)
 	t_bitmap_group* t_scaled_bitmap_group_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)

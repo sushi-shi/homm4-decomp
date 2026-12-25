@@ -57,7 +57,7 @@ public:
 		assert(subtype >= 0 && subtype < m_subtype_count);
 		return m_subtypes[subtype];
 	}
-	int  get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
+	int get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
 	int get_subtype_count() const
 	{
 		return m_subtype_count;
@@ -68,7 +68,7 @@ private:
 	int                                          m_subtype_count;
 	t_adv_object_subtype_map                     m_subtype_map;
 	t_adv_object_minor_subtype_properties const* m_subtypes;
-};
+}; // SIZE(t_adv_object_major_subtype_properties, 0x28)
 
 class t_adv_object_type_properties
 {
@@ -110,7 +110,7 @@ private:
 	t_adv_object_subtype_map                     m_subtype_map;
 	t_adv_object_major_subtype_properties const* m_subtypes;
 	t_adv_object_type                            m_type;
-};
+}; // SIZE(t_adv_object_type_properties, 0x2c)
 
 t_adv_object_type_properties const& get_adv_object_type_properties(t_adv_object_type type);
 t_adv_object_type                   get_adv_object_type(std::string const& keyword); // k_adv_object_nothing without one

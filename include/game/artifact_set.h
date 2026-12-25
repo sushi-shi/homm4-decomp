@@ -28,6 +28,6 @@ public:
 private:
 	// count: how many artifacts the file knows.
 	bool read_impl(std::streambuf& stream, int& count);
-};
+}; // SIZE(t_artifact_set, 0x20)
 
 #endif

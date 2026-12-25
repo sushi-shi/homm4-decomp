@@ -65,7 +65,7 @@ private:
 	t_counted_ptr<t_stationary_combat_object> m_object;
 	t_map_point_2d                            m_position;
 	t_combat_target_type                      m_type;
-};
+}; // SIZE(t_combat_target, 0x14)
 
 typedef std::list<t_combat_target> t_combat_target_list;
 

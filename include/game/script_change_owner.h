@@ -37,7 +37,7 @@ protected:
 
 private:
 	t_player_color m_owner_color;
-};
+}; // SIZE(t_script_change_owner, 0xc)
 
 template <>
 class t_script_action<k_script_change_owner> : public t_script_action_base<k_script_change_owner, t_script_change_owner>

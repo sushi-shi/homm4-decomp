@@ -49,7 +49,7 @@ public:
 	t_attack_angle_list const&    get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
 	                                                bool ignores_targets);
 	// False if the creature cannot reach the target. The time is in turns.
-	bool                          get_attack_time(t_combat_creature const& creature, t_combat_creature const& target, int& time);
+	bool                           get_attack_time(t_combat_creature const& creature, t_combat_creature const& target, int& time);
 	t_area_effect_point_set const& get_base_area_effect_point_set(t_area_effect_shape shape, bool is_fire)
 	{
 		assert(shape >= 0);
@@ -166,6 +166,6 @@ private:
 	t_terrain_map_map                       m_terrain_maps;
 	double                                  m_total_combat_values[2];
 	t_turns_to_combat_map                   m_unknown_1f0; // Dead in retail (never read): new_action clears it
-};
+}; // SIZE(t_ai_combat_data_cache, 0x200)
 
 #endif

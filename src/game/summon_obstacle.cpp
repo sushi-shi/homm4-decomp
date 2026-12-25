@@ -30,7 +30,7 @@ public:
 protected:
 	virtual bool can_cast_here(t_map_point_2d const& cell, std::string* reason) const;
 	virtual int  get_footprint_size() const;
-};
+}; // SIZE(t_summon_obstacle, 0x44)
 
 DATA(0x00aceecc)
 static t_combat_spell_registration<t_summon_obstacle> const k_rock_growth_registration(k_spell_rock_growth);
@@ -224,7 +224,7 @@ protected:
 
 	t_combat_object_model_cache           m_model_cache;
 	t_cached_ptr<t_compound_object_model> m_model;
-};
+}; // SIZE(t_summon_smoke, 0x58)
 
 DATA(0x00aceeb4)
 t_combat_spell_registration<t_summon_smoke> const k_smoke_registration(k_spell_smoke);
@@ -289,7 +289,7 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 	t_map_point_2d                         corner;
 	int                                    size = get_footprint_size();
 	int                                    half_size = (size - 1) / 2;
-	t_combat_action_message message(*caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message                message(*caster, get_action_text(false), k_combat_action_message_priority_2);
 	t_counted_ptr<t_spell_actor_animation> animation;
 
 	model = models.get(battlefield.get_model_scale());

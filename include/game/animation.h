@@ -102,6 +102,6 @@ public:
 	{
 		return begin()[m_frame_order[frame]].get();
 	}
-};
+}; // SIZE(t_animation, 0x34)
 
 #endif

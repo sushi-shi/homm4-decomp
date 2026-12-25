@@ -41,6 +41,6 @@ protected:
 	t_combat_creature&      m_attacker;
 	t_combat_action_message m_message;
 	t_flincher_list         m_flinchers;
-};
+}; // SIZE(t_combat_flinch, 0x34)
 
 #endif

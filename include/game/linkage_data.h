@@ -41,6 +41,6 @@ private:
 	t_random_object_link_type m_link_type;
 	std::string               m_town_name;
 	t_player_color            m_player_color;
-};
+}; // SIZE(t_linkage_data, 0x1c)
 
 #endif

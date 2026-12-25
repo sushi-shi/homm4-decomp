@@ -39,7 +39,7 @@ private:
 	class t_impl;
 
 	t_owned_ptr<t_impl> m_impl;
-};
+}; // SIZE(t_scaled_adventure_map_drawer, 0x4)
 
 int            get_factor(t_scaled_adventure_map_drawer::t_scale scale);
 int            get_shift(t_scaled_adventure_map_drawer::t_scale scale);

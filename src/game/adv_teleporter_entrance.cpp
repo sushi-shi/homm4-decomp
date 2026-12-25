@@ -88,7 +88,7 @@ VA(0x00471b80, 0x101)
 void t_adv_teleporter_entrance::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
 {
 	std::vector<t_counted_ptr<t_adv_teleporter_exit> > exits = m_map->get_teleporter_exits(get_teleporter_type());
-	int i;
+	int                                                i;
 
 	for (i = 0; i < exits.size(); i++)
 	{

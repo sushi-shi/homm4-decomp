@@ -32,7 +32,7 @@ public:
 	void set_indexes(unsigned short index);
 	void verify();
 
-	t_color_sum                               m_sum;
+	t_color_sum                              m_sum;
 	std::list<t_counted_ptr<t_color_count> > m_colors[3]; // the same ones, sorted by each axis
 
 protected:

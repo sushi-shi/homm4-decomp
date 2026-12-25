@@ -38,7 +38,7 @@ public:
 
 private:
 	unsigned short m_bridge_height; // of the ground where there is no bridge
-};
+}; // SIZE(t_adventure_tile_vertex, 0x6)
 
 class t_adventure_tile : public t_abstract_adventure_tile
 {
@@ -187,6 +187,6 @@ private:
 	unsigned char    m_ramp_open_counts[2]; // by edge
 	unsigned char    m_right_trigger_counts[2];
 	std::vector<int> m_triggers[2]; // on the ground and on a bridge
-};
+}; // SIZE(t_adventure_tile, 0x44)
 
 #endif

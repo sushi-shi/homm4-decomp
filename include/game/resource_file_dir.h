@@ -60,7 +60,7 @@ struct t_resource_dir_entry
 private:
 	int           m_length;
 	unsigned long m_uncompressed_size;
-};
+}; // SIZE(t_resource_dir_entry, 0x44)
 
 class t_resource_file_dir
 {

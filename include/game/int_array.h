@@ -9,16 +9,16 @@ public:
 	t_int_array();
 
 	// How many of them are not zero.
-	int get_count() const;
-	int get_sum() const;
-	int& operator[](int index);
-	int operator[](int index) const;
+	int        get_count() const;
+	int        get_sum() const;
+	int&       operator[](int index);
+	int        operator[](int index) const;
 	int const* get() const;
 
 	t_int_array& operator+=(t_int_array const& other);
 	t_int_array& operator-=(t_int_array const& other);
 	t_int_array& operator*=(int factor);
-	void set(int value);
+	void         set(int value);
 
 protected:
 	int m_data[t_size];

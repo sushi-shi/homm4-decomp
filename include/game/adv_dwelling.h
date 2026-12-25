@@ -45,9 +45,9 @@ public:
 	}
 	void run_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_array& army);
 
-	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                               t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
+	virtual void            activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+	                                         t_adventure_frame* frame);
+	virtual float           ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual float           ai_activation_value_drop(t_creature_array const& army) const;
 	virtual void            destroy();
 	virtual t_skill_mastery get_anti_stealth_level() const;
@@ -76,7 +76,7 @@ protected:
 private:
 	int          m_population;
 	t_bool_array m_visited; // the players who know the creatures: after a visit, or a right click with enough scouting
-};
+}; // SIZE(t_adv_dwelling, 0xd0)
 
 // Becomes a dwelling of the wanted level when the map starts.
 class t_random_adv_dwelling : public t_owned_scriptable_adv_object
@@ -96,6 +96,6 @@ public:
 private:
 	t_creature_type m_creature_type;
 	t_linkage_data  m_linkage_data;
-};
+}; // SIZE(t_random_adv_dwelling, 0x94)
 
 #endif

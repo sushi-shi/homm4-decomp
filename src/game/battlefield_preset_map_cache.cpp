@@ -18,7 +18,7 @@ public:
 protected:
 	virtual t_battlefield_preset_map_in_game* do_read(std::streambuf& stream, t_progress_handler* handler);
 	virtual char const*                       get_prefix() const;
-};
+}; // SIZE(t_battlefield_preset_map_cache_data, 0x48)
 
 VA(0x00584fc0, 0x6)
 char const* t_battlefield_preset_map_cache_data::get_prefix() const

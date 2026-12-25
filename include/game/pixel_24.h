@@ -24,6 +24,6 @@ struct t_pixel_24
 	unsigned char blue;
 	unsigned char green;
 	unsigned char red;
-};
+}; // SIZE(t_pixel_24, 0x3)
 
 #endif

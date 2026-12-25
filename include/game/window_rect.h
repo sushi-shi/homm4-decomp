@@ -11,7 +11,7 @@ class t_window;
 
 class t_window_list : public std::list<t_counted_ptr<t_window> >
 {
-};
+}; // SIZE(t_window_list, 0xc)
 
 struct t_window_rect : public t_screen_rect
 {
@@ -22,6 +22,6 @@ struct t_window_rect : public t_screen_rect
 	t_window_rect(t_screen_rect const& rect, t_window* window);
 
 	t_window_list windows;
-};
+}; // SIZE(t_window_rect, 0x1c)
 
 #endif

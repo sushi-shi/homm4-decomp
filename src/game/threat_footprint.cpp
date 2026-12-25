@@ -98,7 +98,7 @@ t_threat_footprint const& get_threat_footprint(int size, t_direction direction, 
 	static std::map<t_key, t_threat_footprint> footprints;
 
 	std::map<t_key, t_threat_footprint>::iterator position;
-	t_key                                            key(size, direction, arc);
+	t_key                                         key(size, direction, arc);
 
 	position = footprints.find(key);
 	if (position == footprints.end())

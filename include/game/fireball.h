@@ -69,7 +69,7 @@ protected:
 	void                   place_spell(t_cached_ptr<t_combat_actor_model> model, t_map_point_2d position, bool mirrored);
 
 	t_map_point_2d m_target;
-};
+}; // SIZE(t_area_spell, 0x40)
 
 class t_fireball : public t_area_spell
 {
@@ -85,6 +85,6 @@ protected:
 	virtual void show_impact(t_map_point_2d position, bool mirrored);
 
 	void place_fireball(t_map_point_2d position, bool mirrored);
-};
+}; // SIZE(t_fireball, 0x40)
 
 #endif

@@ -54,6 +54,6 @@ protected:
 	t_button_group               m_skill_buttons;
 	t_cached_ptr<t_bitmap_group> m_skill_frames;
 	int                          m_skill_index; // of the chosen one
-};
+}; // SIZE(t_dialog_school_of_magic, 0x124)
 
 #endif

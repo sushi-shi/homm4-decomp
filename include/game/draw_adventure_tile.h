@@ -61,7 +61,7 @@ public:
 		std::fill_n(m_columns, k_adventure_tile_width, 0xfffffffful);
 	}
 
-	void exclude(t_transition_mask const& mask);
+	void           exclude(t_transition_mask const& mask);
 	unsigned long& get_column_mask(int column)
 	{
 		assert(column >= 0 && column < k_adventure_tile_width);

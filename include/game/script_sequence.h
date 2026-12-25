@@ -42,7 +42,7 @@ protected:
 
 private:
 	std::vector<t_counted_ptr<t_abstract_script_action> > m_subactions;
-};
+}; // SIZE(t_script_sequence, 0x18)
 
 template <>
 class t_script_action<k_script_sequence> : public t_script_action_base<k_script_sequence, t_script_sequence>

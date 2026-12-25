@@ -12,7 +12,7 @@ class t_spell_factory_base
 {
 public:
 	virtual t_combat_spell* create(t_battlefield& battlefield, t_spell spell) const = 0;
-};
+}; // SIZE(t_spell_factory_base, 0x4)
 
 template <class t_object>
 class t_spell_factory : public t_spell_factory_base

@@ -24,7 +24,7 @@ public:
 private:
 	t_magic_gem_type m_type;
 	int              m_unknown_4c; // Dead in retail (never used): neither the debug build nor Complete names it, and no saved game has it
-};
+}; // SIZE(t_adv_magic_gem, 0x60)
 
 extern t_bitmap_group_cache k_pick_hero_bitmaps;
 

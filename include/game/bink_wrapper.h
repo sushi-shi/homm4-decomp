@@ -27,7 +27,7 @@ public:
 	t_bink_wrapper(std::string name);
 	virtual ~t_bink_wrapper();
 
-	void                                                cleanup();
+	void                                                 cleanup();
 	t_owned_ptr<t_memory_bitmap<unsigned short> > const& get_bink_bitmap() const
 	{
 		return m_bitmap;
@@ -81,7 +81,7 @@ protected:
 	int                                           m_volume;
 	int                                           m_surface_type; // the kind of the pixels
 	bool                                          m_is_frame_due;
-};
+}; // SIZE(t_bink_wrapper, 0x58)
 
 template <>
 class t_resource_traits<t_bink_wrapper>

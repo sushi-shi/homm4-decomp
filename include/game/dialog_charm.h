@@ -46,6 +46,6 @@ protected:
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	int                          m_diplomacy_cost;
-};
+}; // SIZE(t_dialog_charm, 0xd0)
 
 #endif

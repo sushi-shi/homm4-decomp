@@ -20,6 +20,6 @@ public:
 
 private:
 	t_direction m_direction;
-};
+}; // SIZE(t_adventure_event_look_trigger, 0x38)
 
 #endif

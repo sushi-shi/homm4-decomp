@@ -41,7 +41,7 @@ protected:
 	t_hero*                         m_healer; // 0 if nobody resurrected creatures
 	t_creature_array const*         m_resurrected;
 	t_cached_ptr<t_bitmap_group>    m_skill_frames;
-};
+}; // SIZE(t_dialog_necromancy, 0x118)
 
 void receive_necromancy_results(t_window* window, t_adventure_map* map, std::streambuf& stream);
 void send_necromancy_results(t_player* player, t_hero* healer, t_creature_array const& resurrected, t_hero* necromancer,

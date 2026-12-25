@@ -49,7 +49,7 @@ public:
 	t_combat_creature*          read_creature();
 	t_castle_gate*              read_gate();
 	t_combat_label*             read_label();
-	t_object_segment*          read_segment();
+	t_object_segment*           read_segment();
 	t_stationary_combat_object* read_stationary_object();
 
 private:

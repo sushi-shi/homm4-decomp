@@ -45,7 +45,7 @@ struct t_saved_game_header
 	int                 turn_duration;                    // from 51: in milliseconds, 0 without a limit
 	long                version;                          // from 12 to 58
 	int                 expansion;                        // from 57
-};
+}; // SIZE(t_saved_game_header, 0xb4)
 
 int  get_saved_game_version();
 bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handler* handler);

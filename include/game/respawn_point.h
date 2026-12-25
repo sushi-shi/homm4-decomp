@@ -42,6 +42,6 @@ private:
 	unsigned char   m_patrol_radius;
 	t_patrol_type   m_patrol_type;
 	t_adv_map_point m_location;
-};
+}; // SIZE(t_respawn_point, 0x28)
 
 #endif

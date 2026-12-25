@@ -81,6 +81,6 @@ protected:
 	t_creature_array_window*             m_army_window;
 	t_text_window*                       m_text;
 	t_creature_array_window*             m_other_army_window; // 0 without a second row
-};
+}; // SIZE(t_seminary_window, 0x20c)
 
 #endif

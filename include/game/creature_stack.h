@@ -37,13 +37,13 @@ struct t_temporary_bonus
 	t_stat_type                 stat;
 	int                         amount;
 	t_qualified_adv_object_type source;
-};
+}; // SIZE(t_temporary_bonus, 0x14)
 
 // A bonus that lasts for some days.
 struct t_timed_bonus : public t_temporary_bonus
 {
 	int time;
-};
+}; // SIZE(t_timed_bonus, 0x18)
 
 int get_terrain_cost(t_terrain_type terrain); // of a step of an army
 
@@ -198,7 +198,7 @@ protected:
 	std::vector<t_temporary_bonus> m_temporary_bonuses;
 	std::vector<t_timed_bonus>     m_timed_bonuses;
 	float                          m_raw_adventure_movement_left;
-};
+}; // SIZE(t_creature_stack, 0x7c)
 
 // A stack that carries more artifacts than it wears.
 class t_stack_with_backpack : public t_creature_stack

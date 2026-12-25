@@ -16,8 +16,8 @@ class t_army_dialog : public t_army_dialog_base
 public:
 	t_army_dialog(t_army* army, t_army* other_army, t_adventure_frame* frame, int slot);
 
-	void set_enemy_attack_handler(t_handler handler);
-	void trigger_events();
+	void         set_enemy_attack_handler(t_handler handler);
+	void         trigger_events();
 	virtual void on_armies_changed();
 
 protected:
@@ -36,7 +36,7 @@ protected:
 	void         validate_allied_graveyard_drag_drop(
 		t_creature_array_window::t_drag_drop_validate_data const& data, bool& is_valid,
 		t_handler_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&> handler);
-	void validate_graveyard_drag_drop(t_creature_array_window::t_drag_drop_validate_data const& data, bool& is_valid);
+	void         validate_graveyard_drag_drop(t_creature_array_window::t_drag_drop_validate_data const& data, bool& is_valid);
 
 	typedef std::map<t_counted_ptr<t_army>, t_counted_ptr<t_army> > t_army_map;
 
@@ -50,6 +50,6 @@ protected:
 	t_counted_ptr<t_army>             m_temp_army; // takes what leaves the army; not on the map yet
 	t_adv_map_point                   m_temp_army_position;
 	t_army_map                        m_other_armies; // which army was next to each one that was seen
-};
+}; // SIZE(t_army_dialog, 0x344)
 
 #endif

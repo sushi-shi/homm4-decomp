@@ -23,6 +23,6 @@ public:
 	virtual void destroy();
 	virtual void pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const;
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-};
+}; // SIZE(t_gateway, 0x68)
 
 #endif

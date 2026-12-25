@@ -9,7 +9,7 @@
 
 class t_script_army_boolean_expression : public t_script_targeted_boolean_expression<t_script_army_target>
 {
-};
+}; // SIZE(t_script_army_boolean_expression, 0xc)
 
 class t_script_army_has_alignment : public t_script_army_boolean_expression
 {
@@ -37,7 +37,7 @@ private:
 	virtual bool do_evaluate(t_creature_array const* army) const;
 
 	t_town_type m_alignment;
-};
+}; // SIZE(t_script_army_has_alignment, 0x10)
 
 template <>
 class t_script_boolean_expression<k_expression_army_has_alignment>
@@ -63,7 +63,7 @@ private:
 	virtual bool do_evaluate(t_creature_array const* army) const;
 
 	std::string m_hero_name;
-};
+}; // SIZE(t_script_army_has_hero, 0x1c)
 
 template <>
 class t_script_boolean_expression<k_expression_army_has_hero>

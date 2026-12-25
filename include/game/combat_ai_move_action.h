@@ -24,7 +24,7 @@ public:
 
 protected:
 	t_map_point_2d m_point;
-};
+}; // SIZE(t_combat_ai_move_action, 0x28)
 
 // 0 if the creature has no such place to go.
 t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_combat_creature const& creature);

@@ -21,7 +21,7 @@ namespace
 		virtual t_actor_sequence* do_read(std::streambuf& stream, t_progress_handler* handler);
 
 		t_screen_point m_offset;
-	};
+	}; // SIZE(t_sequence_cache_data, 0x50)
 
 	VA(0x0041ea50, 0x9b)
 	t_sequence_cache_data::t_sequence_cache_data(std::string const& name, t_screen_point const& offset)
@@ -44,7 +44,7 @@ namespace
 	{
 	public:
 		t_sequence_cache(std::string const& name, t_screen_point const& offset);
-	};
+	}; // SIZE(t_sequence_cache, 0xc)
 
 	t_sequence_cache::t_sequence_cache(std::string const& name, t_screen_point const& offset)
 		: t_conversion_cache<t_actor_sequence_24, t_actor_sequence>(new t_sequence_cache_data(name, offset))
@@ -60,7 +60,7 @@ namespace
 
 		std::string    name;
 		t_screen_point offset;
-	};
+	}; // SIZE(t_sequence_cache_key, 0x18)
 
 	VA(0x0041ed00, 0x2d)
 	int compare_sequence_cache_key(t_sequence_cache_key const& left, t_sequence_cache_key const& right)
@@ -93,7 +93,7 @@ namespace
 
 		t_screen_point m_offset;
 		double         m_scale;
-	};
+	}; // SIZE(t_scaled_sequence_cache_data, 0x58)
 
 	VA(0x0041ed30, 0xa9)
 	t_scaled_sequence_cache_data::t_scaled_sequence_cache_data(std::string const& name, t_screen_point const& offset,
@@ -117,7 +117,7 @@ namespace
 	{
 	public:
 		t_scaled_sequence_cache(std::string const& name, t_screen_point const& offset, double scale);
-	};
+	}; // SIZE(t_scaled_sequence_cache, 0xc)
 
 	t_scaled_sequence_cache::t_scaled_sequence_cache(std::string const& name, t_screen_point const& offset, double scale)
 		: t_conversion_cache<t_actor_sequence_24, t_actor_sequence>(new t_scaled_sequence_cache_data(name, offset, scale))

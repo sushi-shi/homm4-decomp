@@ -47,7 +47,7 @@ public:
 class t_adventure_path_queue
 	: public std::priority_queue<t_adventure_path_point, std::vector<t_adventure_path_point>, t_compare_adjusted_move_cost>
 {
-};
+}; // SIZE(t_adventure_path_queue, 0x14)
 
 class t_adventure_path_finder : public t_adventure_enemy_marker
 {
@@ -96,7 +96,7 @@ protected:
 	t_adv_map_point             m_start;
 	bool                        m_boat_checked;
 	std::list<t_adv_map_point>* m_seeds;
-};
+}; // SIZE(t_adventure_path_finder, 0x70)
 
 // The first enemy army that guards the point; its direction from there comes into *direction.
 t_army* find_enemy(t_adventure_map& map, t_adventure_enemy_marker const& marker, t_adv_map_point point,

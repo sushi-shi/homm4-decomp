@@ -21,7 +21,7 @@ struct t_production_option
 	int                     value; // of one creature
 	int                     total_value;
 	t_creature_type         type; // k_creature_none for a hero
-};
+}; // SIZE(t_production_option, 0x38)
 
 // The options with the least value first.
 class t_production_value_order

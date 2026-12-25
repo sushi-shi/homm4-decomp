@@ -25,6 +25,6 @@ public:
 		t_base::operator=(other);
 		return *this;
 	}
-};
+}; // SIZE(t_town_type_set, 0x4)
 
 #endif

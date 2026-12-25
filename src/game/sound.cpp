@@ -58,7 +58,7 @@ namespace
 	protected:
 		std::vector<HANDLE>    m_events;
 		std::vector<t_handler> m_handlers;
-	};
+	}; // SIZE(t_sync_list, 0x20)
 
 	// Looks after the sounds that play, four times a second.
 	class t_sound_thread : public t_thread
@@ -99,7 +99,7 @@ protected:
 	std::vector<t_counted_ptr<t_sound_player> > m_players;
 	t_data_lock                                 m_data_lock;
 	t_sound_thread                              m_thread;
-};
+}; // SIZE(t_direct_sound_object, 0x34)
 
 static t_direct_sound_object& get_direct_sound();
 
@@ -147,7 +147,7 @@ namespace
 		int                                  m_volume;
 		int                                  m_target_volume;
 		t_counted_ptr<t_direct_sound_object> m_direct_sound;
-	};
+	}; // SIZE(t_sound_player, 0x74)
 }
 
 VA(0x0085b150, 0x7)

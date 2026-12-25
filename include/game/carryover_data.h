@@ -28,13 +28,13 @@ public:
 
 private:
 	t_player_color m_player_color;
-};
+}; // SIZE(t_carryover_artifact, 0x60)
 
 struct t_scenario_score
 {
 	int score;
 	int days;
-};
+}; // SIZE(t_scenario_score, 0x8)
 
 // Evidence: the constructor, a copy of which stands in create_carryover_data (0x005aa580), gives
 // the size 0x1008 and the places. The debug map has the names of the class and of its functions.
@@ -57,8 +57,8 @@ public:
 		scenario_score.days = days;
 		m_scenario_scores.push_back(scenario_score);
 	}
-	bool append(std::streambuf& stream); // adds what another campaign has kept
-	void distribute_human_heroes();
+	bool             append(std::streambuf& stream); // adds what another campaign has kept
+	void             distribute_human_heroes();
 	t_scenario_score get_scenario_score(int scenario_num) const
 	{
 		assert(scenario_num >= 0 && scenario_num < m_scenario_scores.size());
@@ -74,10 +74,10 @@ public:
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero(t_player_color color);
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero_for_human();
 	t_counted_ptr<t_hero_carryover_data> retrieve_named_hero(std::string const& name);
-	bool                              read(std::streambuf& stream);
-	void                              take_artifacts_from_heroes(t_artifact_set const& artifacts);
-	bool                              write(std::streambuf& stream) const;
-	bool                              write_without_scores(std::streambuf& stream) const;
+	bool                                 read(std::streambuf& stream);
+	void                                 take_artifacts_from_heroes(t_artifact_set const& artifacts);
+	bool                                 write(std::streambuf& stream) const;
+	bool                                 write_without_scores(std::streambuf& stream) const;
 
 private:
 	void add(t_carryover_artifact const& artifact)
@@ -90,6 +90,6 @@ private:
 	std::vector< t_counted_ptr<t_hero_carryover_data> > m_heroes[k_max_players];
 	std::vector< t_counted_ptr<t_hero_carryover_data> > m_human_heroes;
 	std::vector<t_scenario_score>                       m_scenario_scores;
-};
+}; // SIZE(t_carryover_data, 0x1008)
 
 #endif

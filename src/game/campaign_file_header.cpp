@@ -610,7 +610,7 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 			}
 		} while (!file.is_open());
 
-		std::string name = std::string(t_resource_traits<t_cross_campaign_carryover>::prefix) + "." + k_internal_prefix
+		std::string           name = std::string(t_resource_traits<t_cross_campaign_carryover>::prefix) + "." + k_internal_prefix
 		                   + m_name + ".h4d";
 		t_resource_file_dir   directory;
 		t_resource_dir_entry  new_entry;

@@ -32,7 +32,7 @@ public:
 protected:
 	virtual bool read_data(std::streambuf& stream, int version) = 0;
 	virtual bool read_data_from_map(std::streambuf& stream, int version) = 0;
-};
+}; // SIZE(t_obelisk_reward, 0x8)
 
 class t_obelisk_reward_artifact : public t_obelisk_reward
 {
@@ -51,7 +51,7 @@ protected:
 private:
 	t_artifact    m_artifact;
 	unsigned long m_count;
-};
+}; // SIZE(t_obelisk_reward_artifact, 0x68)
 
 class t_obelisk_reward_material : public t_obelisk_reward
 {
@@ -70,6 +70,6 @@ protected:
 private:
 	unsigned long m_amount;
 	t_material    m_material;
-};
+}; // SIZE(t_obelisk_reward_material, 0x10)
 
 #endif

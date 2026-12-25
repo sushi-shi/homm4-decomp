@@ -23,7 +23,7 @@ protected:
 	int                              m_brightness;
 	int                              m_reference_count;
 	t_bitmap_group*                  m_data;
-};
+}; // SIZE(t_adjusted_bitmap_cache_data, 0x20)
 
 class t_adjusted_bitmap_cache : public t_abstract_cache<t_bitmap_group>
 {
@@ -36,6 +36,6 @@ public:
 		: t_abstract_cache<t_bitmap_group>(new t_adjusted_bitmap_cache_data(source, brightness))
 	{
 	}
-};
+}; // SIZE(t_adjusted_bitmap_cache, 0x8)
 
 #endif

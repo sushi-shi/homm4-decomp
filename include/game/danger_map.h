@@ -9,6 +9,6 @@
 
 class t_danger_map : public std::vector<float>, public t_counted_object
 {
-};
+}; // SIZE(t_danger_map, 0x18)
 
 #endif

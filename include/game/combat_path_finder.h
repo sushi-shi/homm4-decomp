@@ -32,6 +32,6 @@ protected:
 	t_combat_creature const* m_creature;
 	bool                     m_is_teleporting;
 	bool                     m_ignores_targets; // as if those who can be attacked were dead already
-};
+}; // SIZE(t_combat_path_finder, 0x54)
 
 #endif

@@ -47,6 +47,6 @@ protected:
 	t_idle_processor*                    m_animator;
 	t_screen_point                       m_position; // of the next item
 	bool                                 m_is_passing_event; // to an item, which must not send it back
-};
+}; // SIZE(t_scroll_menu, 0x11c)
 
 #endif

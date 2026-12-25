@@ -36,8 +36,8 @@ public:
 
 	static unsigned short get_caravan_version();
 
-	bool add_caravan_to_army(t_creature_array& army); // true if nothing is left
-	void assign_id();
+	bool          add_caravan_to_army(t_creature_array& army); // true if nothing is left
+	void          assign_id();
 	unsigned long get_id() const
 	{
 		return m_id;
@@ -66,6 +66,6 @@ private:
 	t_adventure_map*      m_map;
 	std::string           m_origin_name;
 	int                   m_owner_number;
-};
+}; // SIZE(t_caravan, 0x7c)
 
 #endif

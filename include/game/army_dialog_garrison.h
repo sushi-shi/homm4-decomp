@@ -20,6 +20,6 @@ protected:
 	virtual bool is_restricted(bool army) const;
 
 	t_ownable_garrisonable_adv_object* m_garrison;
-};
+}; // SIZE(t_army_dialog_garrison, 0x30c)
 
 #endif

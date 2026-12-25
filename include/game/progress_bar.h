@@ -22,6 +22,6 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	int                          m_width;      // of the full bar
 	unsigned long                m_paint_time; // when the bar was last painted
-};
+}; // SIZE(t_progress_bar, 0xe4)
 
 #endif

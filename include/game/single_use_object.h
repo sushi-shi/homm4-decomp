@@ -49,6 +49,6 @@ protected:
 	bool visited() const; // by all heroes of the selected army
 
 	int m_single_use_id;
-};
+}; // SIZE(t_single_use_object, 0x5c)
 
 #endif

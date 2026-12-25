@@ -28,7 +28,7 @@ public:
 
 private:
 	unsigned short m_radius;
-};
+}; // SIZE(t_adv_obelisk_marker, 0x5c)
 
 namespace
 {

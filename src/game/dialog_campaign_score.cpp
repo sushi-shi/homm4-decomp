@@ -131,16 +131,16 @@ void t_dialog_campaign_score::create_buttons()
 	m_close_button->add_hotkey(t_key_event(k_key_enter));
 	set_help(m_close_button, help, "ok");
 
-	t_bitmap_layer*       background = m_bitmaps->find("map_background");
-	t_screen_rect         background_rect = background->get_rect();
-	t_screen_point        origin = background_rect.top_left();
-	t_screen_rect         name_rect = m_bitmaps->find("map_name")->get_rect() - origin;
-	t_screen_rect         score_rect = m_bitmaps->find("map_score")->get_rect() - origin;
-	t_pixel_24            color(0, 0, 0);
-	t_pixel_24            shadow_color(200, 200, 200); // Dead in retail (never used)
+	t_bitmap_layer*        background = m_bitmaps->find("map_background");
+	t_screen_rect          background_rect = background->get_rect();
+	t_screen_point         origin = background_rect.top_left();
+	t_screen_rect          name_rect = m_bitmaps->find("map_name")->get_rect() - origin;
+	t_screen_rect          score_rect = m_bitmaps->find("map_score")->get_rect() - origin;
+	t_pixel_24             color(0, 0, 0);
+	t_pixel_24             shadow_color(200, 200, 200); // Dead in retail (never used)
 	t_bitmap_layer_window* window = 0;
-	t_text_window*        text_window = 0;
-	t_screen_point        position = m_bitmaps->find("map_average")->get_rect().top_left();
+	t_text_window*         text_window = 0;
+	t_screen_point         position = m_bitmaps->find("map_average")->get_rect().top_left();
 
 	window = new t_bitmap_layer_window(background, position - origin, this);
 	text_window = new t_text_window(get_font(name_rect.height()), name_rect, window, k_text_average, color);

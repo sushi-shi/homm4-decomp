@@ -40,7 +40,7 @@ namespace
 	private:
 		t_sound_cache              m_sound;
 		std::vector<t_sound_cache> m_minor_sounds;
-	};
+	}; // SIZE(t_major_type_sounds, 0x18)
 
 	class t_adv_object_sound
 	{
@@ -50,7 +50,7 @@ namespace
 	private:
 		t_sound_cache                    m_sound;
 		std::vector<t_major_type_sounds> m_major_sounds;
-	};
+	}; // SIZE(t_adv_object_sound, 0x18)
 
 	class t_adv_object_sounds
 	{
@@ -245,7 +245,7 @@ t_cached_ptr<t_sound> t_major_type_sounds::get_sound(t_qualified_adv_object_type
 
 		t_adv_object_minor_subtype_properties const& minor_properties
 		    = major_properties.get_subtype_properties(type.minor_subtype());
-		std::string keyword = get_major_keyword(type);
+		std::string                                  keyword = get_major_keyword(type);
 
 		keyword += '.';
 		keyword += minor_properties.get_keyword();

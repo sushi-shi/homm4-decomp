@@ -32,7 +32,7 @@ protected:
 	virtual void        resurrect(t_counted_ptr<t_combat_creature> creature);
 
 	t_counted_ptr<t_scroll_menu> m_menu; // of the dead creatures in one place
-};
+}; // SIZE(t_resurrection_spell, 0x40)
 
 // Brings the caster itself back to life.
 class t_rebirth_spell : public t_resurrection_spell
@@ -44,6 +44,6 @@ public:
 	virtual void          begin_remote_casting(std::list<t_combat_target> const& targets);
 	virtual t_action_list generate_combat_ai_action_list(t_combat_ai& ai);
 	virtual void          initiate_remote_casting();
-};
+}; // SIZE(t_rebirth_spell, 0x40)
 
 #endif

@@ -38,7 +38,7 @@ struct t_level_map_point_2d : public t_map_point_2d
 	}
 
 	int level;
-};
+}; // SIZE(t_level_map_point_2d, 0xc)
 
 inline bool operator==(t_level_map_point_2d const& left, t_level_map_point_2d const& right)
 {
@@ -125,7 +125,7 @@ struct t_adv_map_point : public t_level_map_point_2d
 	}
 
 	bool on_bridge;
-};
+}; // SIZE(t_adv_map_point, 0x10)
 
 inline bool operator==(t_adv_map_point const& left, t_adv_map_point const& right)
 {

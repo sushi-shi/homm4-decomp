@@ -58,7 +58,7 @@ public:
 	{
 		return m_event_tick;
 	}
-	int get_event_type();
+	int  get_event_type();
 	void set_players_turn_on(int player_number)
 	{
 		m_player_number = player_number;
@@ -78,6 +78,6 @@ protected:
 	bool                             m_is_valid;
 	int                              m_player_number;
 	unsigned long                    m_end_time; // when the event has been shown long enough
-};
+}; // SIZE(t_adventure_event_base, 0x34)
 
 #endif

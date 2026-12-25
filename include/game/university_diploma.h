@@ -17,6 +17,6 @@ struct t_university_diploma
 // By the number of the university.
 class t_university_diploma_array : public std::map<int, t_university_diploma>
 {
-};
+}; // SIZE(t_university_diploma_array, 0x10)
 
 #endif

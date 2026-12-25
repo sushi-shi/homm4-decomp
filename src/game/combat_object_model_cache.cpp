@@ -22,7 +22,7 @@ namespace
 		virtual t_compound_object_model* do_read(std::streambuf& stream, t_progress_handler* handler);
 
 		double m_scale;
-	};
+	}; // SIZE(t_combat_object_model_cache_data, 0x50)
 
 	VA(0x00606f00, 0x8e)
 	t_combat_object_model_cache_data::t_combat_object_model_cache_data(std::string const& name, double scale)

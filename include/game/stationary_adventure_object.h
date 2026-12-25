@@ -29,11 +29,11 @@ public:
 	virtual int                    get_subimage_depth_offset(int subimage) const;
 	virtual bool                   is_bridge() const;
 	virtual bool                   is_ramp() const;
-	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
-	virtual bool is_deleted_by_deletion_marker() const;
-	virtual void right_click(t_mouse_event const& event, t_adventure_frame* frame);
-	virtual bool write(std::streambuf& stream) const;
-	virtual bool write_object(std::streambuf& stream) const;
-};
+	virtual bool                   read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool                   is_deleted_by_deletion_marker() const;
+	virtual void                   right_click(t_mouse_event const& event, t_adventure_frame* frame);
+	virtual bool                   write(std::streambuf& stream) const;
+	virtual bool                   write_object(std::streambuf& stream) const;
+}; // SIZE(t_stationary_adventure_object, 0x58)
 
 #endif

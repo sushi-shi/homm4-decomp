@@ -52,6 +52,6 @@ protected:
 	t_text_edit_window*                m_password_window;
 	t_scrollbar*                       m_max_players_scrollbar;
 	t_counted_ptr<t_network_game_info> m_game_info;
-};
+}; // SIZE(t_host_game, 0xf0)
 
 #endif

@@ -83,9 +83,9 @@ t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* fram
 VA(0x007eb8f0, 0x397)
 void t_quest_log_window::gather_data()
 {
-	t_player&                                                player = m_map->get_local_player();
+	t_player&                                               player = m_map->get_local_player();
 	std::vector<t_counted_ptr<t_quest_origin_site> > const& sites = player.get_quest_origin_sites();
-	int                                                      i;
+	int                                                     i;
 
 	for (i = 0; i < sites.size(); i++)
 	{

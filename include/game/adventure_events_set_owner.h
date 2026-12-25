@@ -32,6 +32,6 @@ protected:
 	int m_new_owner;
 	int m_old_owner;
 	int m_kind; // a t_object_kind
-};
+}; // SIZE(t_adventure_event_set_owner, 0x44)
 
 #endif

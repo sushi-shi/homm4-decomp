@@ -27,7 +27,7 @@ private:
 	bool        m_permanent;
 	t_stat_type m_attribute;
 	int         m_sign;
-};
+}; // SIZE(t_script_adjust_hero_attribute, 0x1c)
 
 class t_script_adjust_hero_attack : public t_script_adjust_hero_attribute
 {
@@ -39,7 +39,7 @@ public:
 
 private:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
-};
+}; // SIZE(t_script_adjust_hero_attack, 0x1c)
 
 class t_script_hero_decrease_attack : public t_script_adjust_hero_attack
 {
@@ -48,7 +48,7 @@ public:
 		: t_script_adjust_hero_attack(-1)
 	{
 	}
-};
+}; // SIZE(t_script_hero_decrease_attack, 0x1c)
 
 class t_script_hero_decrease_defense : public t_script_adjust_hero_attribute
 {
@@ -60,7 +60,7 @@ public:
 
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
-};
+}; // SIZE(t_script_hero_decrease_defense, 0x1c)
 
 class t_script_hero_decrease_max_spell_points : public t_script_adjust_hero_attribute
 {
@@ -72,7 +72,7 @@ public:
 
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
-};
+}; // SIZE(t_script_hero_decrease_max_spell_points, 0x1c)
 
 class t_script_hero_decrease_speed : public t_script_adjust_hero_attribute
 {
@@ -84,7 +84,7 @@ public:
 
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
-};
+}; // SIZE(t_script_hero_decrease_speed, 0x1c)
 
 class t_script_hero_increase_attack : public t_script_adjust_hero_attack
 {
@@ -93,7 +93,7 @@ public:
 		: t_script_adjust_hero_attack(1)
 	{
 	}
-};
+}; // SIZE(t_script_hero_increase_attack, 0x1c)
 
 class t_script_hero_increase_defense : public t_script_adjust_hero_attribute
 {
@@ -105,7 +105,7 @@ public:
 
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
-};
+}; // SIZE(t_script_hero_increase_defense, 0x1c)
 
 class t_script_hero_increase_max_spell_points : public t_script_adjust_hero_attribute
 {
@@ -117,7 +117,7 @@ public:
 
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
-};
+}; // SIZE(t_script_hero_increase_max_spell_points, 0x1c)
 
 class t_script_hero_increase_speed : public t_script_adjust_hero_attribute
 {
@@ -129,7 +129,7 @@ public:
 
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
-};
+}; // SIZE(t_script_hero_increase_speed, 0x1c)
 
 template <>
 class t_script_action<k_script_decrease_damage> : public t_script_action_base<k_script_decrease_damage, t_script_hero_decrease_attack>

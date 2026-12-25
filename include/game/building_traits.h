@@ -21,7 +21,7 @@ struct t_building_traits
 	t_material_array cost;
 	std::string      help_text;
 	t_creature_type  creature; // that lives in it, or k_creature_none
-};
+}; // SIZE(t_building_traits, 0x44)
 
 std::vector<t_creature_type> const& get_portal_creature_types(); // the creatures that a creature portal can bring
 char const*                         get_town_image_keyword(t_town_image_level level);

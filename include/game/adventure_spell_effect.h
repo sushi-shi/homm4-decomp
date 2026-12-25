@@ -22,9 +22,9 @@ class t_adventure_spell_effect : public t_adventure_object, private t_footprint
 public:
 	t_adventure_spell_effect(t_adventure_object const& object, bool is_underlay);
 
-	virtual void               accept(t_abstract_adv_object_visitor& visitor);
-	virtual void               accept(t_abstract_adv_object_visitor& visitor) const;
-	virtual bool               animates() const;
+	virtual void                                 accept(t_abstract_adv_object_visitor& visitor);
+	virtual void                                 accept(t_abstract_adv_object_visitor& visitor) const;
+	virtual bool                                 animates() const;
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
 	virtual void               draw_shadow_to(unsigned long time, t_screen_rect const& clip,
 	                                          t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
@@ -48,8 +48,8 @@ public:
 	virtual void               run_modal(); // returns when the effect is finished
 	virtual bool               subimage_animates(int subimage) const;
 	virtual bool               subimage_is_underlay(int subimage) const;
-	virtual bool subimage_needs_redrawing(int subimage, unsigned long old_time, unsigned long new_time) const;
-	virtual bool write_object(std::streambuf& stream) const;
+	virtual bool               subimage_needs_redrawing(int subimage, unsigned long old_time, unsigned long new_time) const;
+	virtual bool               write_object(std::streambuf& stream) const;
 
 	void finish()
 	{
@@ -86,7 +86,7 @@ private:
 	t_cached_ptr<t_animation> m_animation;
 	int                       m_frame;
 	unsigned long             m_start_time;
-};
+}; // SIZE(t_adventure_animation_spell_effect, 0x8c)
 
 class t_adv_magic_resistance_effect : public t_adventure_animation_spell_effect
 {
@@ -95,7 +95,7 @@ public:
 
 private:
 	static t_cached_ptr<t_animation> get_animation();
-};
+}; // SIZE(t_adv_magic_resistance_effect, 0x8c)
 
 class t_adv_mire_effect : public t_adventure_animation_spell_effect
 {
@@ -104,6 +104,6 @@ public:
 
 private:
 	static t_cached_ptr<t_animation> get_animation();
-};
+}; // SIZE(t_adv_mire_effect, 0x8c)
 
 #endif

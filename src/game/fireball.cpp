@@ -470,7 +470,7 @@ VA(0x00717e70, 0x300)
 void t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model> model, t_map_point_2d position, bool mirrored)
 {
 	t_counted_ptr<t_combat_actor> actor;
-	t_combat_action_message message(*m_caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message       message(*m_caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_prewalk, k_direction_northeast);
 	if (!actor->has_action(k_combat_actor_action_prewalk, k_direction_northeast))
@@ -579,7 +579,7 @@ public:
 protected:
 	virtual int  get_radius() const;
 	virtual void show_impact(t_map_point_2d position, bool mirrored);
-};
+}; // SIZE(t_inferno, 0x40)
 
 t_combat_spell_registration<t_inferno> const k_inferno_registration(k_spell_inferno);
 
@@ -649,7 +649,7 @@ public:
 
 protected:
 	t_fireball_releaser m_releaser;
-};
+}; // SIZE(t_armageddon, 0x9c)
 
 t_combat_spell_registration<t_armageddon> const k_armageddon_registration(k_spell_armageddon);
 
@@ -706,7 +706,7 @@ void t_armageddon::execute(t_combat_creature& target)
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
 	t_map_point_2d                   position;
-	t_combat_action_message message(target, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message          message(target, get_action_text(false), k_combat_action_message_priority_2);
 
 	m_releaser.display_action_message(message);
 	for (; iterator != end; iterator++)
@@ -727,7 +727,7 @@ t_combat_spell::t_action_list t_armageddon::generate_combat_ai_action_list(t_com
 	t_action_list                    list;
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
-	double value = 0.0;
+	double                           value = 0.0;
 
 	for (; iterator != end; iterator++)
 	{
@@ -852,7 +852,7 @@ public:
 protected:
 	virtual void cast(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, int power, bool mirrored);
 	virtual void show_impact(t_map_point_2d position, bool mirrored);
-};
+}; // SIZE(t_cloud_of_confusion, 0x40)
 
 t_combat_spell_registration<t_cloud_of_confusion> const k_cloud_of_confusion_registration(k_spell_cloud_of_confusion);
 
@@ -917,7 +917,7 @@ public:
 
 protected:
 	virtual void show_impact(t_map_point_2d position, bool mirrored);
-};
+}; // SIZE(t_choking_gas, 0x40)
 
 t_combat_spell_registration<t_choking_gas> const k_choking_gas_registration(k_spell_choking_gas);
 
@@ -959,7 +959,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual void   show_impact(t_map_point_2d position, bool mirrored);
-};
+}; // SIZE(t_cloud_of_despair, 0x40)
 
 t_combat_spell_registration<t_cloud_of_despair> const k_cloud_of_despair_registration(k_spell_despair);
 

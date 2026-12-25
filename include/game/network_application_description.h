@@ -43,6 +43,6 @@ private:
 	t_owned_array<char>           m_application_data;
 	t_owned_array<unsigned short> m_password;
 	t_owned_array<unsigned short> m_name;
-};
+}; // SIZE(t_network_application_description, 0x10)
 
 #endif

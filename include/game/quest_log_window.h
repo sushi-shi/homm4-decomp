@@ -52,6 +52,6 @@ protected:
 	t_scrollbar*                      m_scrollbar; // unset if all quests fit
 	std::vector<t_window*>            m_unknown_134; // Dead in retail (never used): neither the debug build nor Complete names it
 	std::vector<t_text_window*>       m_text_windows;
-};
+}; // SIZE(t_quest_log_window, 0x154)
 
 #endif

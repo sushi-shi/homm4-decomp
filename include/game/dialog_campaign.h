@@ -42,27 +42,27 @@ public:
 
 protected:
 	t_toggle_button* add_tab(char const* name, std::string const& text, std::string const& help_name, bool pressed);
-	void add_tab(char const* name, std::string const& text, std::string const& help_name,
-	             void (t_scenario_dialog::*handler)(t_button*), bool pressed);
-	t_text_window* add_text(std::string const& text, std::string const& layer_name, int size, bool size_is_height,
-	                        bool centered, t_window* const parent);
-	void           begin_clicked(t_button* button);
-	void           cancel_clicked(t_button* button);
-	void           create_buttons();
-	void           create_icons();
-	void           create_scenario_details_controls();
-	void           create_scenario_info_controls();
-	void           create_text();
-	t_screen_point find_location(std::string const& name) const;
-	void           guard_clicked(t_button* button);
-	void           init_voice_over();
-	void           initialize();
-	void           pause_clicked(t_button* button);
-	void           play_voice_over_sound();
-	void           replay_clicked(t_button* button);
-	virtual void   scenario_details_clicked(t_button* button);
-	virtual void   scenario_info_clicked(t_button* button);
-	void           set_difficulty(t_difficulty difficulty);
+	void             add_tab(char const* name, std::string const& text, std::string const& help_name,
+	                         void (t_scenario_dialog::*handler)(t_button*), bool pressed);
+	t_text_window*   add_text(std::string const& text, std::string const& layer_name, int size, bool size_is_height,
+	                          bool centered, t_window* const parent);
+	void             begin_clicked(t_button* button);
+	void             cancel_clicked(t_button* button);
+	void             create_buttons();
+	void             create_icons();
+	void             create_scenario_details_controls();
+	void             create_scenario_info_controls();
+	void             create_text();
+	t_screen_point   find_location(std::string const& name) const;
+	void             guard_clicked(t_button* button);
+	void             init_voice_over();
+	void             initialize();
+	void             pause_clicked(t_button* button);
+	void             play_voice_over_sound();
+	void             replay_clicked(t_button* button);
+	virtual void     scenario_details_clicked(t_button* button);
+	virtual void     scenario_info_clicked(t_button* button);
+	void             set_difficulty(t_difficulty difficulty);
 
 	t_adventure_map*                      m_map;                     // unset in front of the first scenario
 	t_counted_ptr<t_window>               m_background;
@@ -91,7 +91,7 @@ protected:
 	bool                                  m_is_paused;
 	t_scrolling_text_window*              m_voice_text;
 	bool                                  m_is_prologue;             // it stands in front of the scenario
-};
+}; // SIZE(t_scenario_dialog, 0x14c)
 
 class t_multi_scenario_dialog : public t_scenario_dialog
 {
@@ -115,6 +115,6 @@ protected:
 
 	t_counted_ptr<t_window>                              m_campaign_info_window;
 	t_counted_ptr<t_multi_scenario_campaign_file_header> m_multi_header;
-};
+}; // SIZE(t_multi_scenario_dialog, 0x154)
 
 #endif

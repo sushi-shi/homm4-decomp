@@ -15,7 +15,7 @@ namespace
 	{
 		t_sound_cache                  cache;
 		t_counted_ptr<t_playing_sound> sound;
-	};
+	}; // SIZE(t_sound_pair, 0xc)
 }
 
 // Everything that has played.

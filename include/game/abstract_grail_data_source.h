@@ -14,6 +14,6 @@ public:
 	virtual bool gets_global_grail_effects(t_town_type town_type) const = 0;
 
 	int get_grail_spell_bonus(t_town_type town_type) const;
-};
+}; // SIZE(t_abstract_grail_data_source, 0x4)
 
 #endif

@@ -41,6 +41,6 @@ public:
 protected:
 	t_stationary_combat_object* m_center_segment; // that the creatures aim at
 	int                         m_hit_points;
-};
+}; // SIZE(t_attackable_obstacle, 0xa0)
 
 #endif

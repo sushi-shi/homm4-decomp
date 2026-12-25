@@ -10,6 +10,6 @@ struct t_artifact_spell_immunity
 {
 	t_spell     spell;
 	std::string artifact_name;
-};
+}; // SIZE(t_artifact_spell_immunity, 0x14)
 
 #endif

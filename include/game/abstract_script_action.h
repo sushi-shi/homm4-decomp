@@ -90,7 +90,7 @@ private:
 	static t_counted_ptr<t_abstract_script_action> construct(std::streambuf& stream);
 
 	static bool m_removal_flag;
-};
+}; // SIZE(t_abstract_script_action, 0x8)
 
 class t_abstract_script_action::t_factory : private t_uncopyable
 {
@@ -130,7 +130,7 @@ class t_script_action_base : public t_base
 {
 public:
 	virtual t_counted_ptr<t_abstract_script_action> clone() const;
-	virtual t_script_action_type get_type() const;
+	virtual t_script_action_type                    get_type() const;
 
 private:
 	static t_script_action_factory<t_type> const k_factory;

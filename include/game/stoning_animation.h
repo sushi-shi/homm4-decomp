@@ -19,7 +19,7 @@ public:
 protected:
 	t_combat_creature& m_creature;
 	int                m_count; // of the creatures that die
-};
+}; // SIZE(t_stoning_animation, 0x58)
 
 class t_freeze_animation : public t_counted_idle_processor, public t_counted_animation
 {
@@ -30,6 +30,6 @@ public:
 
 protected:
 	t_combat_creature& m_creature;
-};
+}; // SIZE(t_freeze_animation, 0x54)
 
 #endif

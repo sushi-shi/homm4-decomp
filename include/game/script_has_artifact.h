@@ -38,7 +38,7 @@ private:
 	bool       m_is_player_target;
 	t_target   m_target;
 	t_artifact m_artifact;
-};
+}; // SIZE(t_script_has_artifact, 0x6c)
 
 inline t_script_has_artifact::t_script_has_artifact()
 	: m_is_player_target(false)

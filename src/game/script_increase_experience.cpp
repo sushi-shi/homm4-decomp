@@ -44,7 +44,7 @@ namespace
 		int                            m_experience;
 		t_counted_ptr<t_hero>          m_hero;
 		t_counted_ptr<t_player>        m_player; // the owner of the hero
-	};
+	}; // SIZE(t_increase_experience_execution_context, 0x18)
 
 	inline t_increase_experience_execution_context::t_increase_experience_execution_context(t_counted_ptr<t_hero> hero, int experience,
 	                                                                                        t_counted_ptr<t_adventure_map> map)

@@ -42,7 +42,7 @@ protected:
 	int                        m_leading_space;
 	int                        m_trailing_space;
 	std::vector<unsigned char> m_data;
-};
+}; // SIZE(t_font_bitmap, 0x2c)
 
 class t_font
 {
@@ -74,8 +74,8 @@ public:
 	bool read(std::streambuf& stream);
 	// Both return the width of the longest line. The second makes the lines longer, but not longer
 	// than max_width, until the text is at least four times as wide as high.
-	int wrap_text(t_string_vector& result, char const* text, int width) const;
-	int wrap_text(t_string_vector& result, char const* text, int width, int max_width) const;
+	int  wrap_text(t_string_vector& result, char const* text, int width) const;
+	int  wrap_text(t_string_vector& result, char const* text, int width, int max_width) const;
 	int  longest_word_length(char const* text) const;
 	bool write(std::streambuf& stream) const;
 
@@ -110,7 +110,7 @@ protected:
 	int            m_unknown_10; // Dead in retail (never read): grows with the height, 11 for 10 and 40 for 36
 	int            m_character_count;
 	t_font_bitmap* m_characters;
-};
+}; // SIZE(t_font, 0x1c)
 
 template <>
 class t_resource_traits<t_font>

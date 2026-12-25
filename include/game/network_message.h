@@ -19,7 +19,7 @@ public:
 
 private:
 	unsigned long m_sender_id;
-};
+}; // SIZE(t_network_message, 0x7c)
 
 // The first six come from the connection.
 //

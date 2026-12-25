@@ -20,6 +20,6 @@ public:
 
 	void read(std::streambuf& stream, int version);
 	void write(std::streambuf& stream, t_progress_handler* handler);
-};
+}; // SIZE(t_battlefield_passablity_map, 0x34)
 
 #endif

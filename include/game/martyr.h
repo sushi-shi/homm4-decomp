@@ -21,6 +21,6 @@ protected:
 	t_counted_ptr<t_combat_creature> m_martyr;
 	int                              m_damage;
 	bool                             m_is_permanent;
-};
+}; // SIZE(t_martyr_action, 0x1c)
 
 #endif

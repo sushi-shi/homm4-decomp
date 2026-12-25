@@ -21,6 +21,6 @@ public:
 
 protected:
 	t_battlefield& m_battlefield;
-};
+}; // SIZE(t_quicksand, 0x9c)
 
 #endif

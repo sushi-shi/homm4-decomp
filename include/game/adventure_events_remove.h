@@ -25,6 +25,6 @@ private:
 	t_counted_ptr<t_memory_buffer_counted> m_state; // before the event
 	t_level_map_point_2d                   m_position;
 	bool                                   m_has_state;
-};
+}; // SIZE(t_adventure_event_remove, 0x4c)
 
 #endif

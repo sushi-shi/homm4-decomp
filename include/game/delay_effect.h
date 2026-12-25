@@ -15,7 +15,7 @@ class t_delayed_effect : public t_handler_base
 {
 public:
 	virtual void execute(t_window* window) = 0;
-};
+}; // SIZE(t_delayed_effect, 0xc)
 
 class t_delay_effect : public t_handler_base_1<t_window*>
 {
@@ -26,6 +26,6 @@ public:
 
 protected:
 	t_counted_ptr<t_delayed_effect> m_effect;
-};
+}; // SIZE(t_delay_effect, 0x10)
 
 #endif

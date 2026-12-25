@@ -1662,15 +1662,15 @@ double t_combat_creature::get_combat_value() const
 	if (hits == 0)
 		return 0.0;
 
-	double melee_value
+	double               melee_value
 		= (get_damage_low() + get_damage_high()) * (get_attacks(false) + 1) * 0.25 * get_offense(false) * get_number();
-	double ranged_value
+	double               ranged_value
 		= (get_damage_low() + get_damage_high()) * (get_attacks(true) + 1) * 0.25 * get_offense(true) * get_number();
-	double melee_defense = hits * get_defense_basic(false) * get_defense_bonus(false);
-	double ranged_defense = hits * get_defense_basic(true) * get_defense_bonus(true);
-	double defense = (melee_defense + ranged_defense) * 0.5;
-	double spellcasting_value = get_ai_spellcasting_value_per_hit() * hits;
-	double value = melee_value;
+	double               melee_defense = hits * get_defense_basic(false) * get_defense_bonus(false);
+	double               ranged_defense = hits * get_defense_basic(true) * get_defense_bonus(true);
+	double               defense = (melee_defense + ranged_defense) * 0.5;
+	double               spellcasting_value = get_ai_spellcasting_value_per_hit() * hits;
+	double               value = melee_value;
 	t_battlefield const& battlefield = m_battlefield;
 
 	if (melee_value < ranged_value && battlefield.can_shoot(*this))
@@ -2581,7 +2581,7 @@ namespace
 		t_counted_ptr<t_combat_creature> m_attacker;
 		int                              m_damage;
 		bool                             m_is_permanent;
-	};
+	}; // SIZE(t_pain_mirror_action, 0x20)
 }
 
 VA(0x005f2c50, 0x42a)
@@ -3530,10 +3530,10 @@ void t_combat_creature::get_interfere_with_list(t_combat_creature_list& result, 
 {
 	result.clear();
 
-	t_battlefield&                   battlefield = m_battlefield;
+	t_battlefield&                         battlefield = m_battlefield;
 	t_combat_creature_list::const_iterator it;
 	t_combat_creature_list::const_iterator end = battlefield.creatures_end();
-	t_map_point_2d                   center;
+	t_map_point_2d                         center;
 
 	if (!is_awake())
 		return;
@@ -3559,7 +3559,7 @@ void t_combat_creature::get_interfered_by_list(t_combat_creature_list& result, t
 	if (!is_ranged())
 		return;
 
-	t_battlefield&                   battlefield = m_battlefield;
+	t_battlefield&                         battlefield = m_battlefield;
 	t_combat_creature_list::const_iterator it;
 	t_combat_creature_list::const_iterator end = battlefield.creatures_end();
 

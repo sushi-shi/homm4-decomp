@@ -55,7 +55,7 @@ protected:
 	t_screen_rect                    m_extent;
 	t_counted_ptr<t_rect_list_cache> m_free_rects;
 	std::list<t_screen_rect>         m_rects;
-};
+}; // SIZE(t_clip_list, 0x20)
 
 inline std::list<t_screen_rect>::iterator t_clip_list::begin()
 {

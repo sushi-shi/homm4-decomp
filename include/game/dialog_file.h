@@ -21,7 +21,7 @@ struct t_file_dialog_data
 	std::string         name; // without the extension
 	time_t              time; // of the last change
 	t_saved_game_header header;
-};
+}; // SIZE(t_file_dialog_data, 0xcc)
 
 class t_dialog_file : public t_window
 {
@@ -60,6 +60,6 @@ protected:
 	t_scrollbar*                    m_scrollbar;
 	int                             m_selected_file;
 	int                             m_first_file; // in the first line
-};
+}; // SIZE(t_dialog_file, 0x128)
 
 #endif

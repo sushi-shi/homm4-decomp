@@ -66,7 +66,7 @@ protected:
 	int            m_code;
 	unsigned char  m_bits;
 	unsigned char* m_data;
-};
+}; // SIZE(t_transition_mask, 0xc)
 
 // The masks of one kind, for example "road 1".
 class t_transition_set : public std::vector<t_transition_mask>
@@ -90,7 +90,7 @@ public:
 
 protected:
 	std::string m_name;
-};
+}; // SIZE(t_transition_set, 0x20)
 
 class t_transition_set_array : public std::vector<t_transition_set>
 {

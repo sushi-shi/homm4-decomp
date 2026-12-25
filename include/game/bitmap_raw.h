@@ -36,6 +36,6 @@ public:
 	~t_bitmap_raw_16();
 
 	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const;
-};
+}; // SIZE(t_bitmap_raw_16, 0x14)
 
 #endif

@@ -48,6 +48,6 @@ protected:
 	bool                             m_has_shown_key_frame;
 	bool                             m_is_reversed;
 	bool                             m_has_begun; // the creature shows the first pictures of the action
-};
+}; // SIZE(t_play_combat_animation, 0x64)
 
 #endif

@@ -40,6 +40,6 @@ protected:
 	int                             m_remainder;  // of the last step
 	int                             m_threshold;
 	int                             m_walk_count; // how often the pictures of the walk are shown again
-};
+}; // SIZE(t_play_combat_walk, 0x8c)
 
 #endif

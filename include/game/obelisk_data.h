@@ -34,8 +34,8 @@ private:
 	void clear_needed_count();
 	void set_reward_list_to_defaults(t_obelisk_color color);
 
-	unsigned short                                 m_needed_count; // 65535 for all
+	unsigned short                                m_needed_count; // 65535 for all
 	std::vector<t_counted_ptr<t_obelisk_reward> > m_rewards;
-};
+}; // SIZE(t_obelisk_data, 0x14)
 
 #endif

@@ -19,6 +19,6 @@ private:
 
 	bool           m_is_dragging;
 	t_screen_point m_drag_point;
-};
+}; // SIZE(t_dialog_box, 0xf8)
 
 #endif

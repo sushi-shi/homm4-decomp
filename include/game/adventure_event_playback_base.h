@@ -34,6 +34,6 @@ public:
 protected:
 	t_handler        m_handler; // called after the last event
 	t_adventure_map* m_map;
-};
+}; // SIZE(t_adventure_event_playback_base, 0x2c)
 
 #endif

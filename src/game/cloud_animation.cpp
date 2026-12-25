@@ -114,7 +114,7 @@ protected:
 	void end_animation();
 
 	t_combat_actor& m_actor;
-};
+}; // SIZE(t_boulder_animation, 0x54)
 } // namespace
 
 t_boulder_animation::t_boulder_animation(t_battlefield& battlefield, t_combat_actor& actor)

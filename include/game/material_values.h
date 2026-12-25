@@ -15,6 +15,6 @@ public:
 	t_material_array  operator*(t_material_array const& materials) const;
 	// Multiplies the amounts themselves.
 	t_material_array& adjust_material_values(t_material_array& materials) const;
-};
+}; // SIZE(t_material_values, 0x1c)
 
 #endif

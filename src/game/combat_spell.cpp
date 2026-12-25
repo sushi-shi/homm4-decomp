@@ -137,7 +137,7 @@ namespace
 		t_counted_ptr<t_combat_creature> m_caster;
 		t_counted_ptr<t_combat_creature> m_client;
 		int                              m_power;
-	};
+	}; // SIZE(t_magic_leech_action, 0x18)
 }
 
 static void execute_spell_shackle(t_counted_ptr<t_combat_creature> creature, int damage);

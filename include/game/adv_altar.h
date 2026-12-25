@@ -31,7 +31,7 @@ protected:
 
 private:
 	t_skill_type m_skill; // a primary skill
-};
+}; // SIZE(t_adv_altar, 0x5c)
 
 class t_random_altar : public t_stationary_adventure_object
 {
@@ -46,7 +46,7 @@ private:
 	std::bitset<k_primary_skill_count> m_skills; // that the map allows
 	t_linkage_data                     m_linkage_data;
 	t_skill_type                       m_skill; // the one of chance
-};
+}; // SIZE(t_random_altar, 0x7c)
 
 // The first skill that the hero can learn next out of those that belong to a
 // primary skill, or k_skill_none.

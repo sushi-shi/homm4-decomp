@@ -38,7 +38,7 @@ private:
 	std::bitset<k_max_players> m_players; // by color
 	bool                       m_human_players;
 	bool                       m_computer_players;
-};
+}; // SIZE(t_global_player_filtered_event, 0x8)
 
 class t_global_timed_event : public t_timed_event, public t_global_player_filtered_event
 {
@@ -46,7 +46,7 @@ public:
 	bool read(std::streambuf& stream, int version);
 	bool read_from_map(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
-};
+}; // SIZE(t_global_timed_event, 0x48)
 
 class t_global_triggerable_event : public t_triggerable_event
 {
@@ -60,7 +60,7 @@ public:
 	{
 		return t_triggerable_event::write(stream);
 	}
-};
+}; // SIZE(t_global_triggerable_event, 0x48)
 
 class t_global_continuous_event : public t_continuous_event
 {
@@ -74,7 +74,7 @@ public:
 	{
 		return t_continuous_event::write(stream);
 	}
-};
+}; // SIZE(t_global_continuous_event, 0x1c)
 
 // Happens when an army comes to the object on the map that names it.
 class t_global_placed_event : public t_discrete_event, public t_global_player_filtered_event
@@ -90,6 +90,6 @@ public:
 
 private:
 	std::string m_name;
-};
+}; // SIZE(t_global_placed_event, 0x50)
 
 #endif

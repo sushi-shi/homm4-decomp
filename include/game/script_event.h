@@ -27,6 +27,6 @@ protected:
 
 private:
 	t_counted_ptr<t_abstract_script_action> m_script;
-};
+}; // SIZE(t_script_event, 0xc)
 
 #endif

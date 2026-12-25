@@ -51,7 +51,7 @@ class t_script_numeric_variable : public t_script_variable_expression<t_abstract
 {
 public:
 	virtual int evaluate(t_expression_context_global const& context) const;
-};
+}; // SIZE(t_script_numeric_variable, 0x18)
 
 template <>
 class t_script_numeric_expression<k_expression_numeric_variable>
@@ -63,7 +63,7 @@ class t_script_boolean_variable : public t_script_variable_expression<t_abstract
 {
 private:
 	virtual bool evaluate(t_expression_context_global const& context) const;
-};
+}; // SIZE(t_script_boolean_variable, 0x18)
 
 template <>
 class t_script_boolean_expression<k_expression_boolean_variable>

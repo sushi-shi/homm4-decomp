@@ -79,6 +79,6 @@ protected:
 	t_creature_type m_type;
 	int             m_number;
 	int             m_fraction; // of a creature that has grown, in 256ths
-};
+}; // SIZE(t_creature, 0xb0)
 
 #endif

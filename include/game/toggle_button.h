@@ -26,6 +26,6 @@ public:
 protected:
 	bool m_is_locked;     // the button takes no input
 	bool m_stays_pressed; // a click does not release the button: only its group does
-};
+}; // SIZE(t_toggle_button, 0x17c)
 
 #endif

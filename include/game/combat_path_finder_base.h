@@ -37,7 +37,7 @@ struct t_combat_path_data
 
 	t_map_point_2d last_point; // from which the way leads here, -1 at the start
 	t_map_point_2d landing_point;
-};
+}; // SIZE(t_combat_path_data, 0x1c)
 
 inline bool operator>(t_combat_path_data const& left, t_combat_path_data const& right)
 {
@@ -57,12 +57,12 @@ struct t_combat_path_point : public t_combat_path_data, public t_map_point_2d
 		: t_combat_path_data(data), t_map_point_2d(point)
 	{
 	}
-};
+}; // SIZE(t_combat_path_point, 0x24)
 
 // The last step comes first.
 class t_combat_path : public std::vector<t_combat_path_point>
 {
-};
+}; // SIZE(t_combat_path, 0x10)
 
 // What stands on a cell.
 struct t_combat_path_blockage
@@ -71,7 +71,7 @@ struct t_combat_path_blockage
 	unsigned int is_blocked  : 1;
 	unsigned int is_tower    : 1;
 	unsigned int is_wall     : 1;
-};
+}; // SIZE(t_combat_path_blockage, 0x4)
 
 class t_combat_path_blockage_map : public t_isometric_map<t_combat_path_blockage>
 {
@@ -107,7 +107,7 @@ public:
 	{
 		c.clear();
 	}
-};
+}; // SIZE(t_combat_path_queue, 0x14)
 
 class t_combat_path_finder_base
 {
@@ -148,6 +148,6 @@ protected:
 	bool                m_is_initialized;
 	t_combat_path_queue m_queue;
 	t_combat_path_map   m_map;
-};
+}; // SIZE(t_combat_path_finder_base, 0x4c)
 
 #endif

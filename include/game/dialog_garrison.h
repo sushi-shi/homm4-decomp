@@ -47,7 +47,7 @@ protected:
 	t_counted_ptr<t_button>                          m_split_button;
 	t_counted_ptr<t_army>                            m_army;
 	t_counted_ptr<t_creature_array_window>           m_army_window;
-};
+}; // SIZE(t_dialog_garrison, 0xf0)
 
 extern t_bitmap_group_cache k_garrison_bitmaps;
 

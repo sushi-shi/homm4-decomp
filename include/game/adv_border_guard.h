@@ -23,7 +23,7 @@ public:
 
 private:
 	int m_color;
-};
+}; // SIZE(t_adv_border_guard, 0x5c)
 
 void remove_chains(t_adventure_object& object); // that hang on the object, and on each other
 

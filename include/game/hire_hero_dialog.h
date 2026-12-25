@@ -31,7 +31,7 @@ public:
 	t_hire_hero_dialog(int const* costs, int gold, t_adventure_map const& map, t_window* parent,
 	                   t_adventure_frame* frame);
 
-	virtual void close_dialog();
+	virtual void          close_dialog();
 	t_default_hero const& get_data() const
 	{
 		return m_hero;
@@ -47,7 +47,7 @@ protected:
 		int                                  selected;
 		int                                  cost;
 		bool                                 is_male;
-	};
+	}; // SIZE(t_hero_data, 0x28)
 
 	void         change_portrait();
 	void         class_selected(t_button* button, t_hero_class hero_class);
@@ -81,6 +81,6 @@ protected:
 	t_counted_ptr<t_bitmap_layer_window> m_might_highlight;
 	t_button_group                       m_sex_buttons;
 	t_counted_ptr<t_skill_icon>          m_skill_icons[k_skill_count];
-};
+}; // SIZE(t_hire_hero_dialog, 0x368)
 
 #endif

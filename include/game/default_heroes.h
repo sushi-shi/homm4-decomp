@@ -24,7 +24,7 @@ struct t_default_hero
 	int          portrait_id;
 	std::string  model_name;        // of the hero on the map and in combat, empty for the model of the town
 	std::string  ranged_model_name; // in combat, if the hero shoots
-};
+}; // SIZE(t_default_hero, 0x50)
 
 // How often a map has used each hero already.
 class t_default_hero_list
@@ -60,7 +60,7 @@ private:
 	std::vector<int> m_portrait_count;
 	std::vector<int> m_biography_count;
 	t_bool_array     m_allowed_portraits;
-};
+}; // SIZE(t_default_hero_list, 0x30)
 
 std::string    get_default_biography(int biography_id);
 int            get_default_biography_id_from_portrait_id(int portrait_id);

@@ -31,6 +31,6 @@ protected:
 	t_handler_1<t_button*>       m_unknown_d0; // Dead in retail (never used): the constructor shows it, nothing names it
 	std::string                  m_ip_address;
 	t_text_edit_window*          m_ip_address_window;
-};
+}; // SIZE(t_network_direct_connect, 0xe8)
 
 #endif

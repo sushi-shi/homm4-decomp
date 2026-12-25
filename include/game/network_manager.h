@@ -33,7 +33,7 @@ public:
 	virtual void create_player(unsigned long player_id) = 0;
 	virtual void destroy_player(unsigned long player_id, unsigned long reason) = 0;
 	virtual void receive(unsigned long player_id, unsigned char* data, unsigned long size, unsigned long handle) = 0;
-};
+}; // SIZE(t_notification_handler, 0x4)
 
 class t_network_manager : public t_notification_handler, public t_counted_object, public t_idle_processor
 {
@@ -41,11 +41,11 @@ public:
 	t_network_manager();
 	virtual ~t_network_manager();
 
-	void add_message_processor(t_network_message_processor* processor);
-	bool create_peer(t_notification_handler* handler); // without a handler the manager itself hears what happens
-	bool enumerate_hosts(t_network_address const& address);
+	void          add_message_processor(t_network_message_processor* processor);
+	bool          create_peer(t_notification_handler* handler); // without a handler the manager itself hears what happens
+	bool          enumerate_hosts(t_network_address const& address);
 	unsigned long get_host_player_id() const;
-	bool get_local_ip_address(std::string& result) const;
+	bool          get_local_ip_address(std::string& result) const;
 	unsigned long get_local_player_id() const
 	{
 		return m_local_player_id;
@@ -55,10 +55,10 @@ public:
 		return m_max_payload;
 	}
 	t_network_peer* get_peer() const;
-	bool get_player_name(unsigned long player_id, std::string& result) const;
-	bool is_active() const;
-	void kick_player(unsigned long player_id);
-	void remove_message_processor(t_network_message_processor* processor);
+	bool            get_player_name(unsigned long player_id, std::string& result) const;
+	bool            is_active() const;
+	void            kick_player(unsigned long player_id);
+	void            remove_message_processor(t_network_message_processor* processor);
 	// A message goes in one piece, or in pieces that DirectPlay can send at once.
 	bool send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece = false,
 	          bool returns_at_once = true);

@@ -32,7 +32,7 @@ private:
 	bool      m_keys_call_handler;
 	bool      m_mouse_calls_handler;
 	bool      m_characters_call_handler;
-};
+}; // SIZE(t_override_input, 0x8)
 
 // The state of the modifier keys, as t_key_event takes it.
 unsigned int build_extended_key_flags();

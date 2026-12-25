@@ -31,6 +31,6 @@ public:
 private:
 	t_counted_ptr<t_hero> m_hero;
 	bool                  m_is_hero_missing; // in a game saved before the prison had a hero of its own
-};
+}; // SIZE(t_adv_prison, 0x60)
 
 #endif

@@ -29,7 +29,7 @@ private:
 	virtual void do_action(t_hero* hero, t_counted_ptr<t_script_action_execution_context>& execution) const;
 
 	t_spell m_spell;
-};
+}; // SIZE(t_script_give_spell, 0x10)
 
 template <>
 class t_script_action<k_script_give_spell> : public t_script_action_base<k_script_give_spell, t_script_give_spell>

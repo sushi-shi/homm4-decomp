@@ -148,10 +148,10 @@ VA(0x006a9160, 0x4ef)
 void t_dialog_combat_options::quit_game_clicked(t_button* button)
 {
 	t_counted_ptr<t_window> keep_alive = this;
-	t_help_block const&                    help = get_help_block("combat_options");
-	t_basic_dialog*                        dialog = new t_basic_dialog(0);
-	t_handler_1<t_button*>                 handler;
-	t_button*                              dialog_button;
+	t_help_block const&     help = get_help_block("combat_options");
+	t_basic_dialog*         dialog = new t_basic_dialog(0);
+	t_handler_1<t_button*>  handler;
+	t_button*               dialog_button;
 
 	dialog_button = new t_button(g_large_button.get(), t_screen_point(0, 0), dialog, k_text_quit);
 	handler = add_1st_argument(bound_handler(*this, &t_dialog_combat_options::quit_clicked), dialog);

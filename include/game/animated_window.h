@@ -59,6 +59,6 @@ protected:
 	t_handler_1<t_window*> m_end_handler;
 	int                    m_frame_position;
 	std::vector<int>       m_frame_order;
-};
+}; // SIZE(t_animated_window, 0x11c)
 
 #endif

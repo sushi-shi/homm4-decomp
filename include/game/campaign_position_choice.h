@@ -68,7 +68,7 @@ private:
 		std::string name; // these two only with custom text
 		std::string biography;
 		int         portrait;
-	};
+	}; // SIZE(t_position, 0x28)
 
 	void clear_custom_text(t_player_color color);
 

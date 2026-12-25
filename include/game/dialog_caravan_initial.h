@@ -32,6 +32,6 @@ private:
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_counted_ptr<t_town>        m_town;
-};
+}; // SIZE(t_dialog_caravan_initial, 0xd8)
 
 #endif

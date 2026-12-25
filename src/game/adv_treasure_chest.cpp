@@ -77,7 +77,7 @@ void t_adv_treasure_chest::give_gold(t_player* player, t_level_map_point_2d poin
 	if (player->is_computer())
 		return;
 
-	std::string                   text;
+	std::string     text;
 	t_basic_dialog* dialog = new t_basic_dialog(0);
 
 	dialog->set_title(get_text("name"));

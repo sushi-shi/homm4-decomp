@@ -105,7 +105,7 @@ public:
 
 protected:
 	t_quicksand& m_quicksand;
-};
+}; // SIZE(t_quicksand_creator, 0x54)
 
 t_quicksand_creator::t_quicksand_creator(t_battlefield& battlefield, t_quicksand& quicksand)
 	: t_counted_idle_processor(100000 / (quicksand.get_frames_per_second() * get_combat_animation_speed())),
@@ -171,7 +171,7 @@ protected:
 	t_counted_ptr<t_quicksand>          m_quicksand; // only for its size
 	t_map_point_2d_list                 m_points;
 	t_counted_ptr<t_mouse_window>       m_cursor;
-};
+}; // SIZE(t_quicksand_spell, 0xac)
 
 DATA(0x00ac1688)
 static t_combat_spell_registration<t_quicksand_spell> const k_quicksand_registration(k_spell_quicksand);
@@ -266,7 +266,7 @@ void t_quicksand_spell::execute(t_combat_creature& caster)
 	t_counted_ptr<t_quicksand>         quicksand;
 	t_counted_ptr<t_quicksand_creator> animation;
 	t_battlefield&                     battlefield = m_battlefield;
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message            message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 
 	pay_cost();
 	play_sound();

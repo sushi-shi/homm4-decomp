@@ -167,7 +167,7 @@ private:
 	t_screen_rect                 m_screen_rect;
 	bool                          m_is_visible;
 	t_clip_list                   m_visible_regions;
-};
+}; // SIZE(t_window, 0xc4)
 
 inline t_window_list::iterator t_window::get_children_begin()
 {

@@ -38,7 +38,7 @@ protected:
 	t_bitmap_cursor                  m_client_cursor;
 	t_bitmap_cursor                  m_martyr_cursor;
 	bool                             m_is_choosing_martyr;
-};
+}; // SIZE(t_spell_martyr, 0x54)
 
 static t_combat_spell_registration<t_spell_martyr> const k_registration(k_spell_martyr);
 

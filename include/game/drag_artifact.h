@@ -25,7 +25,7 @@ public:
 	virtual void begin_artifact_drag(t_drag_artifact_source* source) = 0;
 	virtual void restore(t_drag_artifact_source* source) = 0;
 	virtual void update_artifacts() = 0;
-};
+}; // SIZE(t_drag_artifact_source_holder, 0x4)
 
 class t_drag_artifact_source : public t_window
 {
@@ -33,8 +33,8 @@ public:
 	t_drag_artifact_source(t_screen_rect const& rect, t_artifact_slot slot, t_drag_artifact_source_holder* holder,
 	                       t_window* parent);
 
-	virtual bool accept_drag(t_drag_object* object, t_mouse_event const& event);
-	void         drag_accepted(t_window* window);
+	virtual bool      accept_drag(t_drag_object* object, t_mouse_event const& event);
+	void              drag_accepted(t_window* window);
 	void              update();
 	virtual void      drag_event(t_mouse_event const& event);
 	t_artifact const& get_artifact() const
@@ -63,7 +63,7 @@ protected:
 	t_counted_ptr<t_creature_stack> m_stack;
 	t_drag_artifact_source_holder*  m_holder;
 	t_counted_ptr<t_artifact_icon>  m_icon;
-};
+}; // SIZE(t_drag_artifact_source, 0x134)
 
 class t_drag_artifact : public t_drag_object
 {
@@ -85,6 +85,6 @@ public:
 protected:
 	t_counted_ptr<t_drag_artifact_source> m_source;
 	t_artifact                            m_artifact;
-};
+}; // SIZE(t_drag_artifact, 0x12c)
 
 #endif

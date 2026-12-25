@@ -34,7 +34,7 @@ protected:
 
 	int               m_size;
 	std::vector<bool> m_cells; // row after row, true for a cell that is covered
-};
+}; // SIZE(t_combat_footprint, 0x14)
 
 t_combat_footprint const& get_combat_footprint(int size);
 t_combat_footprint const& get_footprint_overlap(int left_size, int right_size);

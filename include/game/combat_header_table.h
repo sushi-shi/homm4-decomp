@@ -17,7 +17,7 @@ struct t_combat_header_obstacle_data
 {
 	std::string                name;
 	t_combat_object_model_base model;
-};
+}; // SIZE(t_combat_header_obstacle_data, 0x38)
 
 class t_combat_header_table
 {
@@ -44,7 +44,7 @@ private:
 	int m_year;
 	int m_hour;
 	int m_minute;
-};
+}; // SIZE(t_combat_header_table, 0x24)
 
 template <>
 class t_resource_traits<t_combat_header_table>

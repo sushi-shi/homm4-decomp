@@ -98,11 +98,11 @@ public:
 
 	t_type* get() const;
 	operator t_type*() const;
-	t_type* operator->() const;
-	t_type& operator*() const;
+	t_type*       operator->() const;
+	t_type&       operator*() const;
 	t_cached_ptr& operator=(t_cached_ptr const& other);
-	bool operator==(t_type const* data) const;
-	bool operator!=(t_type const* data) const;
+	bool          operator==(t_type const* data) const;
+	bool          operator!=(t_type const* data) const;
 
 private:
 	friend class t_abstract_cache<t_type>;

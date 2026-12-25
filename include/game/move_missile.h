@@ -35,6 +35,6 @@ protected:
 	t_map_point_3d                                                m_remainder; // of the last step, times the distance
 	int                                                           m_rise;      // of an arcing missile with the next step
 	t_map_point_3d                                                m_end;
-};
+}; // SIZE(t_move_missile, 0x9c)
 
 #endif

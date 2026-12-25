@@ -15,6 +15,6 @@ public:
 	{
 	}
 	t_sound_cache(std::string const& name);
-};
+}; // SIZE(t_sound_cache, 0x8)
 
 #endif

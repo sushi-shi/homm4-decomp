@@ -23,7 +23,7 @@ public:
 	t_artifact();
 
 	// The visitor gets each effect. True if it ended the visit.
-	bool            accept(t_artifact_effect_visitor& visitor) const;
+	bool                          accept(t_artifact_effect_visitor& visitor) const;
 	t_artifact_effect_list const& get_effects() const
 	{
 		return m_effects;
@@ -105,7 +105,7 @@ private:
 	std::string            m_name;
 	std::string            m_name_with_article;
 	std::string            m_pickup_text;
-};
+}; // SIZE(t_artifact, 0x5c)
 
 inline bool t_artifact::accept(t_artifact_effect_visitor& visitor) const
 {
@@ -127,6 +127,6 @@ inline bool t_artifact::accept(t_artifact_effect_visitor& visitor) const
 
 class t_artifact_list : public std::vector<t_artifact>
 {
-};
+}; // SIZE(t_artifact_list, 0x10)
 
 #endif

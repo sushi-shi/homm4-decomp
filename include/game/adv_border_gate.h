@@ -20,6 +20,6 @@ public:
 	virtual bool is_triggered_by(t_creature_array const& army) const;
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual bool write(std::streambuf& stream) const;
-};
+}; // SIZE(t_adv_border_gate, 0x58)
 
 #endif

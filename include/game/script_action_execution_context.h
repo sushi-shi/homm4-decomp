@@ -12,6 +12,6 @@ public:
 	t_script_action_execution_context()
 	{
 	}
-};
+}; // SIZE(t_script_action_execution_context, 0x8)
 
 #endif

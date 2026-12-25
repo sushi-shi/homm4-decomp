@@ -15,13 +15,13 @@ public:
 
 protected:
 	virtual bool do_evaluation(bool value) const = 0;
-};
+}; // SIZE(t_script_unary_logical_expression, 0xc)
 
 class t_script_expression_not : public t_script_unary_logical_expression
 {
 protected:
 	virtual bool do_evaluation(bool value) const;
-};
+}; // SIZE(t_script_expression_not, 0xc)
 
 template <>
 class t_script_boolean_expression<k_expression_not>
@@ -40,13 +40,13 @@ public:
 
 protected:
 	virtual bool do_evaluation(bool left, bool right) const = 0;
-};
+}; // SIZE(t_script_binary_logical_expression, 0x10)
 
 class t_script_expression_and : public t_script_binary_logical_expression
 {
 protected:
 	virtual bool do_evaluation(bool left, bool right) const;
-};
+}; // SIZE(t_script_expression_and, 0x10)
 
 template <>
 class t_script_boolean_expression<k_expression_and>
@@ -58,7 +58,7 @@ class t_script_expression_or : public t_script_binary_logical_expression
 {
 protected:
 	virtual bool do_evaluation(bool left, bool right) const;
-};
+}; // SIZE(t_script_expression_or, 0x10)
 
 template <>
 class t_script_boolean_expression<k_expression_or>

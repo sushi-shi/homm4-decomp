@@ -271,7 +271,7 @@ namespace
 		{ k_artifact_relic, "relic" },
 		{ k_artifact_divine, "divine" },
 	};
-	int const k_level_keyword_count = ELEMENTS_OF(k_level_keywords);
+	int const             k_level_keyword_count = ELEMENTS_OF(k_level_keywords);
 
 	DATA(0x0097c528)
 	t_char_ptr_pair const k_slot_keywords[] = {
@@ -296,7 +296,7 @@ namespace
 		{ k_artifact_slot_miscellaneous, "miscellaneous" },
 		{ k_artifact_slot_ring, "ring" },
 	};
-	int const k_slot_keyword_count = ELEMENTS_OF(k_slot_keywords);
+	int const             k_slot_keyword_count = ELEMENTS_OF(k_slot_keywords);
 }
 
 VA(0x0054efc0, 0x3f)

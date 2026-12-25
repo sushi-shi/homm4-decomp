@@ -86,10 +86,10 @@ namespace
 		// enough for the compiler.
 		class t_obj_info_vector_ptr : public t_copy_on_write_ptr<std::vector<t_object_info> >
 		{
-		};
+		}; // SIZE(t_obj_info_vector_ptr, 0x4)
 		class t_obj_info_vector_ptr_vector_ptr : public t_copy_on_write_ptr<std::vector<t_obj_info_vector_ptr> >
 		{
-		};
+		}; // SIZE(t_obj_info_vector_ptr_vector_ptr, 0x4)
 
 		class t_obj_info_vector_ptr_vector_ptr_vector_ptr : public t_copy_on_write_ptr<std::vector<t_obj_info_vector_ptr_vector_ptr> >
 		{
@@ -184,10 +184,10 @@ namespace
 
 		typedef t_static_vector<t_static_vector<t_adventure_map_view_cell, k_block_size>, k_block_size> t_block;
 
-		t_screen_point                                              m_top_left;
-		int                                                         m_width; // in blocks
+		t_screen_point                                                   m_top_left;
+		int                                                              m_width; // in blocks
 		t_copy_on_write_ptr<std::vector<t_copy_on_write_ptr<t_block> > > m_blocks;
-	};
+	}; // SIZE(t_adventure_map_view_cell_grid, 0x10)
 
 	VA(0x004050c0, 0x1dc)
 	void t_adventure_map_view_cell_grid::resize(t_screen_rect const& rect)
@@ -416,7 +416,7 @@ public:
 		{
 			int start;
 			int end;
-		};
+		}; // SIZE(t_row_info, 0x8)
 
 		int                     m_size;
 		int                     m_num_levels;

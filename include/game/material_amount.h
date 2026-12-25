@@ -16,6 +16,6 @@ struct t_material_amount
 
 	t_material material;
 	int        amount;
-};
+}; // SIZE(t_material_amount, 0x8)
 
 #endif

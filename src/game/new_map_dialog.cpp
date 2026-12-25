@@ -69,7 +69,7 @@ public:
 
 private:
 	std::string m_name;
-};
+}; // SIZE(t_subfolder_info, 0x18)
 
 class t_campaign_file_info : public t_new_map_file_info
 {
@@ -88,7 +88,7 @@ public:
 private:
 	std::string                           m_file_name;
 	t_counted_ptr<t_campaign_file_header> m_header;
-};
+}; // SIZE(t_campaign_file_info, 0x1c)
 
 t_campaign_file_header* t_subfolder_info::get_file_header_ptr()
 {
@@ -326,7 +326,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		return 0;
 	if (header.is_multi_scenario())
 	{
-		t_campaign_file_ref                                 file(file_name);
+		t_campaign_file_ref                                  file(file_name);
 		t_counted_ptr<t_multi_scenario_campaign_file_header> campaign_header
 			= create_multi_scenario_campaign_file_header(file, 0);
 

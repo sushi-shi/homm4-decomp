@@ -37,6 +37,6 @@ protected:
 	t_direction                   m_first_direction; // of the path
 	t_direction                   m_direction;      // of the army
 	t_counted_ptr<t_replay_mover> m_mover;
-};
+}; // SIZE(t_adventure_event_mover, 0x78)
 
 #endif

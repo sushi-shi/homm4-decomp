@@ -25,6 +25,6 @@ protected:
 	t_battlefield&          m_battlefield;
 	bool                    m_is_displayed;
 	t_combat_action_message m_message;
-};
+}; // SIZE(t_combat_action_message_displayer, 0x24)
 
 #endif

@@ -81,7 +81,7 @@ private:
 		t_text_edit_window*          player_name;
 		t_bitmap_layer_cache_window* portrait;
 		t_text_window*               score;
-	};
+	}; // SIZE(t_line, 0x1c)
 
 	t_button*                    m_campaign_button;
 	t_window*                    m_campaign_window;
@@ -96,7 +96,7 @@ private:
 	t_window*                    m_standard_window;
 	t_line                       m_standard_lines[k_line_count];
 	std::vector<t_text_window*>  m_text_windows; // Dead in retail (never used)
-};
+}; // SIZE(t_impl, 0x154)
 
 VA(0x006b9970, 0x18c)
 t_high_score_dialog::t_impl::t_impl(t_high_score_dialog& dialog, t_high_scores& high_scores, bool show_standard)
@@ -117,10 +117,10 @@ t_high_score_dialog::t_impl::t_impl(t_high_score_dialog& dialog, t_high_scores& 
 VA(0x006b9b00, 0x1785)
 void t_high_score_dialog::t_impl::initialize()
 {
-	t_screen_point      offset(0, 0);
-	t_screen_rect       rect;
-	t_help_block const& shared_help = get_help_block("shared");
-	t_help_block const& help = get_help_block("high_score");
+	t_screen_point        offset(0, 0);
+	t_screen_rect         rect;
+	t_help_block const&   shared_help = get_help_block("shared");
+	t_help_block const&   help = get_help_block("high_score");
 	t_bitmap_layer const* layer;
 	t_button*             button;
 

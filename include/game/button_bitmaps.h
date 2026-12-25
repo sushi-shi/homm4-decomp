@@ -63,6 +63,6 @@ protected:
 	t_screen_rect         m_highlighted_rect;
 	t_bitmap_layer const* m_highlighted_pressed_bitmap;
 	t_screen_rect         m_highlighted_pressed_rect;
-};
+}; // SIZE(t_button_bitmaps, 0x78)
 
 #endif

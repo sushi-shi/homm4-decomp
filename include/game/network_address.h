@@ -23,17 +23,17 @@ public:
 	t_network_address(t_network_protocol protocol);
 	~t_network_address();
 
-	IDirectPlay8Address*        get_address() const;
+	IDirectPlay8Address*  get_address() const;
 	IDirectPlay8Address** get_address_list() const; // an array that holds only this address
-	void                        set(IDirectPlay8Address* address, bool adds_reference);
-	bool                        set_port(int port);
-	bool                        set_host_name(std::string const& name);
+	void                  set(IDirectPlay8Address* address, bool adds_reference);
+	bool                  set_port(int port);
+	bool                  set_host_name(std::string const& name);
 
 private:
 	void release();
 
 	IDirectPlay8Address* m_address;
 	bool                 m_is_owner;
-};
+}; // SIZE(t_network_address, 0x8)
 
 #endif

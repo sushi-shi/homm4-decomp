@@ -20,7 +20,7 @@ struct t_player_setup
 	t_player_color color;
 	t_town_type    alignment; // -1 for a random one
 	unsigned long  network_id; // of the player who has taken the color, or 0
-};
+}; // SIZE(t_player_setup, 0x20)
 
 std::vector<t_player_setup> create_default_player_setup_vector(t_map_header const& header);
 

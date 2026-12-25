@@ -113,7 +113,7 @@ public:
 	t_adv_object_model_base(t_shared_ptr<t_image> image, t_adv_object_model_base_base const& other);
 
 	t_image const& get_image() const;
-	void set_image(t_shared_ptr<t_image> image);
+	void           set_image(t_shared_ptr<t_image> image);
 
 private:
 	t_shared_ptr<t_image> m_image_ptr;
@@ -164,7 +164,7 @@ class t_adv_object_model : public t_adv_object_model_base<t_adv_object_image>
 {
 public:
 	t_adv_object_model(t_adv_object_model_24 const& other);
-};
+}; // SIZE(t_adv_object_model, 0x98)
 
 inline bool read(std::streambuf& stream, t_adv_object_model_24& model)
 {

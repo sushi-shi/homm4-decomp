@@ -121,7 +121,7 @@ namespace t_artifact_prop
 		t_town_type m_alignment;
 		int         m_bonus_2;
 		int         m_bonus_3;
-	};
+	}; // SIZE(t_aligned_bonus_base, 0x1c)
 
 	// Five kinds have a function that makes one of them. Nothing in the game calls these functions.
 	//
@@ -175,7 +175,7 @@ namespace t_artifact_prop
 		virtual bool write(std::streambuf& stream) const;
 
 		void init(bool melee, bool ranged, t_artifact_target target, int amount);
-	};
+	}; // SIZE(t_combat, 0x14)
 
 	inline void t_combat::init(bool melee, bool ranged, t_artifact_target target, int amount)
 	{
@@ -208,7 +208,7 @@ namespace t_artifact_prop
 	protected:
 		t_artifact_type m_artifact; // the whole
 		int             m_count;    // how many parts it has
-	};
+	}; // SIZE(t_fragment, 0x18)
 
 	// More creatures of each level grow in the towns.
 	class t_creature_growth : public t_base<k_artifact_effect_creature_growth>
@@ -237,7 +237,7 @@ namespace t_artifact_prop
 
 	protected:
 		int m_bonus[k_level_count];
-	};
+	}; // SIZE(t_creature_growth, 0x20)
 
 	// A weapon that does damage of its own kind, more of it for heroes of higher levels.
 	class t_damage_bonus_base : public t_artifact_effect, public t_attack
@@ -274,7 +274,7 @@ namespace t_artifact_prop
 		int           m_additional_bonus;
 		t_damage_type m_damage_type;
 		int           m_levels_per_bonus;
-	};
+	}; // SIZE(t_damage_bonus_base, 0x20)
 
 	class t_income : public t_base<k_artifact_effect_income>
 	{
@@ -301,7 +301,7 @@ namespace t_artifact_prop
 
 	protected:
 		t_material_array m_bonus;
-	};
+	}; // SIZE(t_income, 0x2c)
 
 	class t_movement : public t_artifact_effect
 	{
@@ -333,7 +333,7 @@ namespace t_artifact_prop
 
 		bool m_land;
 		bool m_sea;
-	};
+	}; // SIZE(t_movement, 0x14)
 
 	inline t_artifact_effect* create_movement(int amount, bool land, bool sea)
 	{
@@ -361,13 +361,13 @@ namespace t_artifact_prop
 
 	protected:
 		t_spell m_spell;
-	};
+	}; // SIZE(t_single_spell, 0x14)
 
 	class t_cast_once_in_combat_base : public t_single_spell
 	{
 	public:
 		virtual bool accept(t_artifact_effect_visitor& visitor);
-	};
+	}; // SIZE(t_cast_once_in_combat_base, 0x14)
 
 	class t_skill_effect : public t_artifact_effect
 	{
@@ -389,7 +389,7 @@ namespace t_artifact_prop
 
 	protected:
 		t_skill_type m_skill;
-	};
+	}; // SIZE(t_skill_effect, 0x14)
 
 	inline t_artifact_effect* create_skill(t_skill_type skill, int amount)
 	{
@@ -410,7 +410,7 @@ namespace t_artifact_prop
 			m_melee = melee;
 			m_ranged = ranged;
 		}
-	};
+	}; // SIZE(t_spell_with_attack_base, 0x18)
 
 	inline t_artifact_effect* create_spell_with_attack(t_spell spell, bool melee, bool ranged, int amount)
 	{
@@ -461,7 +461,7 @@ namespace t_artifact_prop
 	protected:
 		int m_spell_points;
 		int m_points_per_round; // 0: nothing comes back during the combat
-	};
+	}; // SIZE(t_spell_charges_base, 0x1c)
 
 	inline t_artifact_effect* create_spell_charges(t_spell spell, int charges, int points_per_round)
 	{
@@ -495,7 +495,7 @@ namespace t_artifact_prop
 		std::vector<t_artifact_type> m_artifacts;
 		t_artifact_effect_list       m_effects;
 		int                          m_set;
-	};
+	}; // SIZE(t_combined_effect, 0x34)
 
 	class t_spell_list_effect : public t_artifact_effect
 	{
@@ -521,7 +521,7 @@ namespace t_artifact_prop
 
 	protected:
 		t_spell_list m_spells;
-	};
+	}; // SIZE(t_spell_list_effect, 0x20)
 
 	// The spells of the list cost less.
 	class t_spell_cost_base : public t_spell_list_effect
@@ -544,7 +544,7 @@ namespace t_artifact_prop
 
 	protected:
 		int m_percentage;
-	};
+	}; // SIZE(t_spell_cost_base, 0x24)
 
 }
 

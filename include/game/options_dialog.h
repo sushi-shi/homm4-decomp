@@ -47,7 +47,7 @@ protected:
 	bool           m_show_adventure_animations;
 	bool           m_show_coordinates;
 	bool           m_show_move_path;
-};
+}; // SIZE(t_options_dialog, 0x118)
 
 extern t_external_string const k_text_ok;
 

@@ -54,7 +54,7 @@ public:
 	virtual bool          is_underlay() const;
 	virtual bool          needs_redrawing(unsigned long old_time, unsigned long new_time) const;
 
-	void                                    enable_shadow(bool enabled)
+	void                               enable_shadow(bool enabled)
 	{
 		m_is_shadow_enabled = enabled;
 	}
@@ -62,17 +62,17 @@ public:
 	{
 		return m_animation;
 	}
-	t_map_point_3d                          get_body_center() const;
-	int                                     get_brightness() const
+	t_map_point_3d                     get_body_center() const;
+	int                                get_brightness() const
 	{
 		return m_brightness;
 	}
-	t_combat_actor_action_id                get_current_action() const
+	t_combat_actor_action_id           get_current_action() const
 	{
 		return m_current_action;
 	}
-	t_abstract_cache<t_actor_sequence>      get_cache(t_combat_actor_action_id action, t_direction direction) const;
-	t_direction get_current_direction() const
+	t_abstract_cache<t_actor_sequence> get_cache(t_combat_actor_action_id action, t_direction direction) const;
+	t_direction                        get_current_direction() const
 	{
 		return m_current_direction;
 	}
@@ -91,16 +91,16 @@ public:
 	int            get_key_frame(t_combat_actor_action_id action) const;
 	t_map_point_3d get_missile_offset() const; // where the missile starts on the battlefield; the model has the offset alone
 	t_combat_actor_model const& get_model() const;
-	int            get_postwalk_distance() const;
-	int            get_prewalk_distance() const;
-	int            get_saturation() const
+	int                         get_postwalk_distance() const;
+	int                         get_prewalk_distance() const;
+	int                         get_saturation() const
 	{
 		return m_saturation;
 	}
 	t_map_point_3d get_spell_origin() const;
 	int            get_walk_distance() const;
 	bool           has_action(t_combat_actor_action_id action, t_direction direction) const;
-	bool                                    has_action(t_combat_actor_action_id action) const
+	bool           has_action(t_combat_actor_action_id action) const
 	{
 		return has_action(action, m_current_direction);
 	}
@@ -129,7 +129,7 @@ protected:
 	t_cached_ptr<t_combat_actor_model>      m_model;
 	int                                     m_saturation; // k_normal_saturation for the colors of the model
 	bool                                    m_is_shadow_enabled;
-};
+}; // SIZE(t_combat_actor, 0x98)
 
 // One that lives only for a short time: it does not go into a saved game.
 class t_unsaved_combat_actor : public t_combat_actor
@@ -144,6 +144,6 @@ public:
 	virtual t_combat_object_type get_object_type() const;
 	virtual bool                 read(t_combat_reader& reader);
 	virtual bool                 write(t_combat_writer& writer) const;
-};
+}; // SIZE(t_unsaved_combat_actor, 0x98)
 
 #endif

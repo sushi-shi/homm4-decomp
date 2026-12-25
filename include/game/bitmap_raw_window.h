@@ -23,6 +23,6 @@ protected:
 	virtual void on_bitmap_changed();
 
 	t_bitmap_raw_16 const* m_bitmap;
-};
+}; // SIZE(t_bitmap_raw_window, 0xc8)
 
 #endif

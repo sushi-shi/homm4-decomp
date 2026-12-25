@@ -25,6 +25,6 @@ public:
 
 protected:
 	t_adventure_frame* m_frame; // 0 after the frame has closed
-};
+}; // SIZE(t_adventure_frame_listener, 0x8)
 
 #endif

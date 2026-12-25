@@ -22,6 +22,6 @@ protected:
 	t_combat_creature&              m_creature;
 	t_map_point_3d                  m_destination;
 	t_handler_1<t_combat_creature&> m_handler; // called when it has arrived
-};
+}; // SIZE(t_teleport_ability, 0x64)
 
 #endif

@@ -50,6 +50,6 @@ protected:
 	virtual void initialize();
 
 	t_argument_map m_arguments; // of the command line
-};
+}; // SIZE(t_game_application, 0x14)
 
 #endif

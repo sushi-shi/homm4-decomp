@@ -114,7 +114,7 @@ public:
 	{
 		m_right_click_handler = handler;
 	}
-	void set_text(std::string const& text);
+	void         set_text(std::string const& text);
 	virtual void update_size();
 	virtual void update_transparency();
 
@@ -148,7 +148,7 @@ protected:
 	t_text_window*                 m_highlighted_pressed_text;
 	t_text_window*                 m_pressed_text;
 	t_text_window*                 m_released_text;
-};
+}; // SIZE(t_button, 0x178)
 
 // Makes a button from the layers name_released, name_pressed and so on of an image. Without the
 // first there is no button.

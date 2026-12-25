@@ -28,6 +28,6 @@ protected:
 
 private:
 	int m_guard_color;
-};
+}; // SIZE(t_adv_keymaster_tent, 0x60)
 
 #endif

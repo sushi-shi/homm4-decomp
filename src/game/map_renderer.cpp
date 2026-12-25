@@ -76,7 +76,7 @@ namespace
 		private:
 			t_abstract_adventure_map const& m_map;
 		};
-	};
+	}; // SIZE(t_adventure_metatile_map, 0x8)
 
 	VA(0x0077ad10, 0x23)
 	void t_adventure_metatile_map::t_adventure_map_adapter::get_size(int& row_count, int& level_count) const
@@ -276,10 +276,10 @@ namespace map_renderer_details
 	public:
 		t_internal_map_data(t_abstract_adventure_map const& adventure_map);
 
-		int add_map_renderer(t_map_renderer* map_renderer, t_counted_ptr<t_tile_color_map>& tile_color_map);
-		int get_bottom_margin_height(int level, int x) const;
-		int get_top_margin_height(int level, int x) const;
-		int remove_map_renderer(t_map_renderer* map_renderer);
+		int  add_map_renderer(t_map_renderer* map_renderer, t_counted_ptr<t_tile_color_map>& tile_color_map);
+		int  get_bottom_margin_height(int level, int x) const;
+		int  get_top_margin_height(int level, int x) const;
+		int  remove_map_renderer(t_map_renderer* map_renderer);
 		void on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points,
 		                           t_vector_set<t_map_point_2d> const& shroud_points);
 
@@ -357,7 +357,7 @@ namespace map_renderer_details
 		t_owned_ptr<t_metatile_map>                           m_metatile_map;
 		std::vector<std::vector<t_map_margin_point_heights> > m_margin_point_heights; // for each level
 		t_counted_ptr<t_tile_color_map>                       m_tile_color_map;
-	};
+	}; // SIZE(t_internal_map_data, 0x34)
 
 	VA(0x0077b460, 0x82)
 	t_internal_map_data::t_internal_map_data(t_abstract_adventure_map const& adventure_map)
@@ -498,7 +498,7 @@ namespace map_renderer_details
 
 			t_quad<t_abstract_adventure_tile_vertex const&> vertices
 				= m_adventure_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, level));
-			int left_margin_point_height = vertices.left.get_height();
+			int                                             left_margin_point_height = vertices.left.get_height();
 			int middle_margin_point_height = (vertices.top.get_height() + vertices.bottom.get_height()) / 2;
 			int right_margin_point_height = vertices.right.get_height();
 			int middle_margin_point_num = tile_point.column - tile_point.row + half_size;
@@ -599,7 +599,7 @@ namespace
 	class t_internal_map_data_map : public t_counted_object,
 	                                public std::map<t_abstract_adventure_map const*, t_counted_ptr<t_internal_map_data> >
 	{
-	};
+	}; // SIZE(t_internal_map_data_map, 0x18)
 
 	VA(0x0077b830, 0x133)
 	t_counted_ptr<t_internal_map_data_map> get_internal_map_list()
@@ -1341,9 +1341,9 @@ namespace
 			}
 
 			std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
-			t_shroud_transition const& first_transition = *iterator;
-			unsigned char              first_alpha = get_visibility_alpha(first_transition.get_visibility());
-			t_transition_mask const&   first_mask = g_transition_masks[first_transition.get_mask_set()][first_transition.get_id()];
+			t_shroud_transition const&                       first_transition = *iterator;
+			unsigned char            first_alpha = get_visibility_alpha(first_transition.get_visibility());
+			t_transition_mask const& first_mask = g_transition_masks[first_transition.get_mask_set()][first_transition.get_id()];
 
 			fill_adventure_tile_alpha_mask(first_alpha, alpha, dest, pos, clip_rect, heights, first_mask);
 
@@ -1744,19 +1744,19 @@ public:
 	t_impl(t_map_renderer& map_renderer, t_map_renderer_client* client, t_abstract_adventure_map const& adventure_map);
 	virtual ~t_impl();
 
-	bool           add_animating_object_id(int object_id);
-	void           adjust_object_animation_for_shroud_change(t_vector_set<t_map_point_2d> const& points, t_clip_list& clip_list);
-	void           adjust_object_visibility_for_visibility_change(t_vector_set<t_visibility_point> const& points,
-	                                                              t_clip_list&                            clip_list);
-	t_clip_list    build_clip_list(t_vector_set<t_map_point_2d> const& points) const;
-	t_clip_list    build_clip_list_for_shroud(t_vector_set<t_map_point_2d> const& points) const;
+	bool        add_animating_object_id(int object_id);
+	void        adjust_object_animation_for_shroud_change(t_vector_set<t_map_point_2d> const& points, t_clip_list& clip_list);
+	void        adjust_object_visibility_for_visibility_change(t_vector_set<t_visibility_point> const& points,
+	                                                           t_clip_list&                            clip_list);
+	t_clip_list build_clip_list(t_vector_set<t_map_point_2d> const& points) const;
+	t_clip_list build_clip_list_for_shroud(t_vector_set<t_map_point_2d> const& points) const;
 	t_vector_set<t_map_point_2d> build_map_rect_point_set(t_map_point_2d const& point, t_map_point_2d const& size) const;
-	void           clear_animating_object_ids();
-	void           dirty(t_screen_rect const& rect);
-	void           dirty(t_clip_list const& clip_list);
-	void           draw_bottom_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
-	void           draw_bottom_left_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
-	void           draw_bottom_margin_column(t_screen_rect const& rect, int column);
+	void                         clear_animating_object_ids();
+	void                         dirty(t_screen_rect const& rect);
+	void                         dirty(t_clip_list const& clip_list);
+	void                         draw_bottom_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
+	void                         draw_bottom_left_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
+	void                         draw_bottom_margin_column(t_screen_rect const& rect, int column);
 	void           draw_bottom_margin_column_shroud_mask(int column, t_screen_rect const& rect, t_screen_point const& offset);
 	void           draw_bottom_right_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
 	void           draw_edges_and_adjust_rect(t_screen_rect& rect);
@@ -1819,8 +1819,8 @@ public:
 	void           refresh_terrain(t_vector_set<t_map_point_2d> const& points, t_clip_list& clip_list);
 	void           remove_animating_object_id(int object_id);
 	t_vector_set<int>::const_iterator remove_animating_object_id(t_vector_set<int>::const_iterator object_id);
-	void           update_shroud_mask(t_screen_rect const& rect);
-	void           update_terrain_buffer(t_screen_rect const& rect);
+	void                              update_shroud_mask(t_screen_rect const& rect);
+	void                              update_terrain_buffer(t_screen_rect const& rect);
 
 	t_internal_map_data& get_internal_map_data() const
 	{
@@ -1856,7 +1856,7 @@ public:
 	t_border_frame_layers                              m_border_frame;
 	t_margin_texture_layers                            m_margin_texture;
 	t_counted_ptr<t_tile_color_map>                    m_tile_color_map;
-};
+}; // SIZE(t_impl, 0x17c)
 
 void t_map_renderer_client::on_rects_dirtied(std::vector<t_screen_rect> const& rects)
 {
@@ -1944,9 +1944,9 @@ void t_map_renderer::t_impl::adjust_object_animation_for_shroud_change(t_vector_
 	for (point = points.begin(); point != end_point; ++point)
 	{
 		t_abstract_adventure_tile const& tile = m_map.get_tile(t_level_map_point_2d(*point, m_view_level));
-		t_vector_set<int>& object_ids =
+		t_vector_set<int>&               object_ids =
 			tile.get_visibility(m_team_view) == k_tile_visible ? visible_object_ids : hidden_object_ids;
-		int object_count = tile.get_intersecting_object_count();
+		int                              object_count = tile.get_intersecting_object_count();
 
 		for (int i = 0; i < object_count; i++)
 		{
@@ -2002,8 +2002,8 @@ void t_map_renderer::t_impl::adjust_object_visibility_for_visibility_change(t_ve
 		bool                             is_revealed =
 			visibility > point->get_visibility()
 					|| (visibility == point->get_visibility() && tile.get_anti_stealth(m_team_view) > point->get_anti_stealth());
-		t_vector_set<int>& object_ids = is_revealed ? revealed_object_ids : hidden_object_ids;
-		int object_count = tile.get_intersecting_object_count();
+		t_vector_set<int>&               object_ids = is_revealed ? revealed_object_ids : hidden_object_ids;
+		int                              object_count = tile.get_intersecting_object_count();
 
 		for (int i = 0; i < object_count; i++)
 		{
@@ -2644,7 +2644,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 
 			clip_rect = intersection(clip_rect, rect);
 
-			t_adventure_map_view_cell const& cell = m_map.get_view_cell(m_view_level, cell_point);
+			t_adventure_map_view_cell const&                         cell = m_map.get_view_cell(m_view_level, cell_point);
 			t_adventure_map_view_cell::t_object_subimage_info const* subimage;
 
 			for (subimage = cell.object_subimage_begin(); subimage != cell.object_subimage_end(); ++subimage)
@@ -2663,8 +2663,8 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(object_id);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long  time = get_last_update_time(object_id, object);
-				t_screen_rect  object_rect = object.get_rect(time);
+				unsigned long time = get_last_update_time(object_id, object);
+				t_screen_rect object_rect = object.get_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
 					object.draw_subimage_to(subimage->subimage, time, intersection(object_clip_rect, object_rect), *m_back_buffer, pos,
@@ -2683,8 +2683,8 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(*shadow);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long  time = get_last_update_time(*shadow, object);
-				t_screen_rect  object_rect = object.get_shadow_rect(time);
+				unsigned long time = get_last_update_time(*shadow, object);
+				t_screen_rect object_rect = object.get_shadow_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
 					object.draw_shadow_to(time, intersection(object_clip_rect, object_rect), *m_back_buffer, pos);
@@ -2703,8 +2703,8 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(object_id);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long  time = get_last_update_time(object_id, object);
-				t_screen_rect  object_rect = object.get_rect(time);
+				unsigned long time = get_last_update_time(object_id, object);
+				t_screen_rect object_rect = object.get_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
 					object.draw_subimage_to(subimage->subimage, time, intersection(object_clip_rect, object_rect), *m_back_buffer, pos,
@@ -2731,8 +2731,8 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(object_id);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long  time = get_last_update_time(object_id, object);
-				t_screen_rect  object_rect = object.get_rect(time);
+				unsigned long time = get_last_update_time(object_id, object);
+				t_screen_rect object_rect = object.get_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
 				{
@@ -2812,7 +2812,7 @@ void t_map_renderer::t_impl::draw_shroud(t_screen_rect const& rect)
 		return;
 
 	t_shroud_bitmap const& texture = get_shroud_texture();
-	t_screen_rect part;
+	t_screen_rect          part;
 
 	part.left = 0;
 	part.top = 0;
@@ -4330,7 +4330,7 @@ namespace
 	VA(0x00784450, 0xc6)
 	inline t_internal_map_data* get_internal_map_data_ptr(t_abstract_adventure_map const& adventure_map)
 	{
-		t_counted_ptr<t_internal_map_data_map> internal_map_list = get_internal_map_list();
+		t_counted_ptr<t_internal_map_data_map>  internal_map_list = get_internal_map_list();
 		t_internal_map_data_map::const_iterator internal_map = internal_map_list->find(&adventure_map);
 
 		if (internal_map == internal_map_list->end())
@@ -4851,7 +4851,7 @@ bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2
 
 	t_quad<t_abstract_adventure_tile_vertex const&> vertices
 		= impl.m_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, impl.m_view_level));
-	t_screen_point pos = point + impl.m_view_pos - impl.m_map.get_screen_point(tile_point);
+	t_screen_point                                  pos = point + impl.m_view_pos - impl.m_map.get_screen_point(tile_point);
 
 	int top_y = -vertices.top.get_height();
 	int bottom_y = k_adventure_tile_height - vertices.bottom.get_height();

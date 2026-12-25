@@ -10,6 +10,6 @@ public:
 	t_help_balloon(t_screen_point point, char const* text);
 
 	virtual void paint(t_paint_surface& surface);
-};
+}; // SIZE(t_help_balloon, 0x120)
 
 #endif

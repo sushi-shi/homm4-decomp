@@ -32,12 +32,12 @@ public:
 	t_type* get() const;
 	// The object is only given away when no other pointer shares it.
 	std::auto_ptr<t_type> release();
-	bool unique() const;
-	t_shared_ptr& operator=(t_type* ptr);
-	t_shared_ptr& operator=(t_shared_ptr const& other);
-	t_type* operator->() const;
-	t_type& operator*() const;
-	bool operator==(t_type const* ptr) const
+	bool                  unique() const;
+	t_shared_ptr&         operator=(t_type* ptr);
+	t_shared_ptr&         operator=(t_shared_ptr const& other);
+	t_type*               operator->() const;
+	t_type&               operator*() const;
+	bool                  operator==(t_type const* ptr) const
 	{
 		return get() == ptr;
 	}

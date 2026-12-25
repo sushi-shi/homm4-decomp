@@ -11,7 +11,7 @@ public:
 	virtual bool read(std::streambuf& stream, int version);
 	virtual bool read_from_map(std::streambuf& stream, int version);
 	virtual bool write(std::streambuf& stream) const;
-};
+}; // SIZE(t_script_simple_action, 0x8)
 
 class t_script_no_op : public t_script_simple_action
 {
@@ -26,7 +26,7 @@ protected:
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_global const&                    context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_no_op, 0x8)
 
 template <>
 class t_script_action<k_script_no_op> : public t_script_action_base<k_script_no_op, t_script_no_op>
@@ -47,7 +47,7 @@ protected:
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_global const&                    context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_remove, 0x8)
 
 template <>
 class t_script_action<k_script_remove_event> : public t_script_action_base<k_script_remove_event, t_script_remove>
@@ -68,7 +68,7 @@ protected:
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_global const&                    context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_remove_this_adv_object, 0x8)
 
 template <>
 class t_script_action<k_script_remove_this_adv_object> : public t_script_action_base<k_script_remove_this_adv_object, t_script_remove_this_adv_object>

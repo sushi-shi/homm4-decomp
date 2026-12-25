@@ -144,7 +144,7 @@ private:
 	t_adv_object_type m_type;
 	int               m_major_subtype;
 	int               m_minor_subtype;
-};
+}; // SIZE(t_qualified_adv_object_type, 0xc)
 
 inline bool operator==(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right)
 {

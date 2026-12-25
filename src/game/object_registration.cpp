@@ -46,7 +46,7 @@ namespace
 	private:
 		t_object_factory_base const* m_default;
 		std::vector<t_subtype_table> m_subtypes;
-	};
+	}; // SIZE(t_function_entry, 0x14)
 
 	class t_object_creator
 	{
@@ -54,7 +54,7 @@ namespace
 		t_stationary_adventure_object* create(std::string const&                 model_name,
 		                                      t_qualified_adv_object_type const& type) const;
 		void                           add(t_adv_object_type type, t_object_factory_base const* factory);
-		void add(t_adv_object_type type, int major_subtype, t_object_factory_base const* factory);
+		void                           add(t_adv_object_type type, int major_subtype, t_object_factory_base const* factory);
 		void add(t_adv_object_type type, int major_subtype, int minor_subtype, t_object_factory_base const* factory);
 
 	private:

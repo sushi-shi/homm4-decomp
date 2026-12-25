@@ -77,7 +77,7 @@ protected:
 	t_counted_ptr<t_skill_icon>          m_skills[k_skill_count];
 	int                                  m_unknown_15c[3]; // Dead in retail (never used): neither the debug build nor Complete names them
 	t_text_window*                       m_outcome_text; // of a battle against the army that the player has selected
-};
+}; // SIZE(t_army_info_window, 0x16c)
 
 void run_army_info_window(t_creature_array* army, t_adventure_frame* frame);
 

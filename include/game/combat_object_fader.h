@@ -26,6 +26,6 @@ protected:
 	t_counted_ptr<t_abstract_combat_object> m_object;
 	bool                                    m_is_fading_in;
 	t_handler                               m_end_handler;
-};
+}; // SIZE(t_combat_object_fader, 0x5c)
 
 #endif

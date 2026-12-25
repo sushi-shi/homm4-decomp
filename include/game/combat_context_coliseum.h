@@ -37,6 +37,6 @@ private:
 	int                                     m_hero_index; // in the army and among the attackers
 	t_counted_ptr<t_army>                   m_army;       // has a copy of the hero until the combat ends
 	t_counted_ptr<t_creature>               m_opponent;
-};
+}; // SIZE(t_combat_context_coliseum, 0xe4)
 
 #endif

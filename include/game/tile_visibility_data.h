@@ -30,6 +30,6 @@ public:
 private:
 	t_skill_mastery m_anti_stealth;
 	bool            m_is_visible;
-};
+}; // SIZE(t_tile_visibility_data, 0x8)
 
 #endif

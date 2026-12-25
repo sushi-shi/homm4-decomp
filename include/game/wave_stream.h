@@ -16,6 +16,6 @@ protected:
 	int                  m_position;
 	int                  m_size;
 	t_shared_array<char> m_data;
-};
+}; // SIZE(t_wave_stream, 0x1c)
 
 #endif

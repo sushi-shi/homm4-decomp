@@ -17,7 +17,7 @@ class t_combat_actor_model_cache : public t_abstract_cache<t_combat_actor_model>
 public:
 	t_combat_actor_model_cache();
 	t_combat_actor_model_cache(std::string const& name, double scale);
-};
+}; // SIZE(t_combat_actor_model_cache, 0x8)
 
 // One model in all the sizes that have been asked for.
 class t_combat_actor_model_cache_set

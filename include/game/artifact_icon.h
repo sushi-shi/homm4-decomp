@@ -20,6 +20,6 @@ protected:
 
 	t_artifact                   m_artifact;
 	t_bitmap_layer_cache_window* m_window;
-};
+}; // SIZE(t_artifact_icon, 0x124)
 
 #endif

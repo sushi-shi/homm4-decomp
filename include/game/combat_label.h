@@ -77,6 +77,6 @@ private:
 	t_screen_point               m_offset; // puts the middle of the picture at the position
 	bool                         m_is_selected;
 	t_screen_rect                m_text_rect;
-};
+}; // SIZE(t_combat_label, 0xf8)
 
 #endif

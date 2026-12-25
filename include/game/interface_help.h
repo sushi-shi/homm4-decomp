@@ -22,7 +22,7 @@ struct t_item_help : public t_counted_object
 
 	std::string name;
 	std::string help;
-};
+}; // SIZE(t_item_help, 0x28)
 
 class t_help_block : public t_counted_object
 {
@@ -41,7 +41,7 @@ private:
 	typedef std::map<std::string, t_counted_ptr<t_item_help>, t_string_insensitive_less> t_item_map;
 
 	t_item_map m_items;
-};
+}; // SIZE(t_help_block, 0x18)
 
 t_help_block const& get_help_block(std::string const& name);
 std::string         get_element_help(std::string const& block, std::string const& keyword);

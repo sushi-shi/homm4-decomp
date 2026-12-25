@@ -32,7 +32,7 @@ namespace
 		{ k_bank_crypt, "crypt" },
 		{ k_bank_harpy_nest, "harpy_nest" },
 	};
-	int const k_keyword_count = ELEMENTS_OF(k_keywords);
+	int const       k_keyword_count = ELEMENTS_OF(k_keywords);
 
 	DATA(0x00ab0bb0)
 	t_enum_map<t_creature_bank_type> k_bank_map(

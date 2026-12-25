@@ -182,7 +182,7 @@ namespace
 	private:
 		double               m_scale;
 		t_bitmap_group_cache m_caches[k_town_type_count][k_terrain_count];
-	};
+	}; // SIZE(t_backdrop_caches, 0x398)
 
 	// The image with the buildings of a town, which remembers where the layers stood
 	// before it was made smaller.
@@ -202,7 +202,7 @@ namespace
 		{
 			std::string    name;
 			t_screen_point origin;
-		};
+		}; // SIZE(t_layer_origin, 0x18)
 
 		struct t_find_origin
 		{
@@ -216,7 +216,7 @@ namespace
 
 		std::vector<t_layer_origin> m_origins; // sorted by name
 		double                      m_scale;
-	};
+	}; // SIZE(t_layout_cache_data, 0x60)
 
 	class t_layout_cache : public t_bitmap_group_cache
 	{
@@ -237,7 +237,7 @@ namespace
 
 	private:
 		t_layout_cache_data* m_layout_data;
-	};
+	}; // SIZE(t_layout_cache, 0xc)
 
 	// The buildings of all kinds of towns, and the brighter ones for the building under the mouse.
 	class t_layout_array
@@ -263,7 +263,7 @@ namespace
 		t_layout_cache          m_caches[k_town_type_count];
 		t_adjusted_bitmap_cache m_highlights[k_town_type_count];
 		double                  m_scale;
-	};
+	}; // SIZE(t_layout_array, 0x80)
 
 	// The buildings that move.
 	class t_town_animation_array
@@ -288,7 +288,7 @@ namespace
 		double                     m_scale;
 		t_scaled_animation_cache   m_caches[k_town_type_count][k_town_building_count];
 		t_adjusted_animation_cache m_highlights[k_town_type_count][k_town_building_count];
-	};
+	}; // SIZE(t_town_animation_array, 0x1838)
 
 	// Lets buildings appear and vanish.
 	class t_animator : public t_idle_processor
@@ -300,7 +300,7 @@ namespace
 
 	private:
 		t_town_window* m_window;
-	};
+	}; // SIZE(t_animator, 0x20)
 
 	// Finds the army of the player that stands at the town, if possible the one
 	// that was in it before.
@@ -2264,7 +2264,7 @@ void t_town_window::describe_treasury(t_button* button)
 {
 	t_building_traits const&      traits = get_traits(m_town->get_type(), k_building_treasury);
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(this);
-	std::string text = replace_keywords(k_treasury_left_click, m_town->get_last_treasury_bonus(), k_gold);
+	std::string                   text = replace_keywords(k_treasury_left_click, m_town->get_last_treasury_bonus(), k_gold);
 
 	dialog->set_text(text);
 	dialog->add_ok_button();

@@ -26,6 +26,6 @@ protected:
 	virtual void add_child(t_window* child);
 
 	t_screen_point m_hot_spot;
-};
+}; // SIZE(t_mouse_window, 0xcc)
 
 #endif

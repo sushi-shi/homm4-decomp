@@ -29,7 +29,7 @@ public:
 private:
 	t_creature_type m_creature_type;
 	int             m_quantity;
-};
+}; // SIZE(t_script_creature_action, 0x14)
 
 class t_script_give_creatures : public t_script_creature_action
 {
@@ -38,7 +38,7 @@ protected:
 	virtual void do_action(t_creature_array*                                 army,
 	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void finish_execute(t_counted_ptr<t_script_action_execution_context> execution) const;
-};
+}; // SIZE(t_script_give_creatures, 0x14)
 
 template <>
 class t_script_action<k_script_give_creatures> : public t_script_action_base<k_script_give_creatures, t_script_give_creatures>
@@ -51,7 +51,7 @@ protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
 	virtual void do_action(t_creature_array*                                 army,
 	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
-};
+}; // SIZE(t_script_take_creatures, 0x14)
 
 template <>
 class t_script_action<k_script_take_creatures> : public t_script_action_base<k_script_take_creatures, t_script_take_creatures>

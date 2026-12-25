@@ -21,7 +21,7 @@ public:
 
 protected:
 	t_artifact_type m_artifact;
-};
+}; // SIZE(t_adv_mages_chest, 0x5c)
 
 class t_adv_shipwreck_survivor : public t_adv_mages_chest
 {
@@ -35,7 +35,7 @@ public:
 	virtual void initialize(t_adventure_map& map);
 	// The first version of the saved games has nothing.
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
-};
+}; // SIZE(t_adv_shipwreck_survivor, 0x5c)
 
 class t_adv_skeleton : public t_adv_mages_chest
 {
@@ -46,7 +46,7 @@ public:
 	}
 
 	virtual void initialize(t_adventure_map& map);
-};
+}; // SIZE(t_adv_skeleton, 0x5c)
 
 class t_adv_travelers_backpack : public t_adv_mages_chest
 {
@@ -57,6 +57,6 @@ public:
 	}
 
 	virtual void initialize(t_adventure_map& map);
-};
+}; // SIZE(t_adv_travelers_backpack, 0x5c)
 
 #endif

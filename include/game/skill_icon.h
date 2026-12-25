@@ -40,6 +40,6 @@ protected:
 	t_creature_ability           m_ability;
 	t_bitmap_layer_window*       m_mastery_window;
 	std::string                  m_popup_text; // instead of the help for the skill or the ability
-};
+}; // SIZE(t_skill_icon, 0xf4)
 
 #endif

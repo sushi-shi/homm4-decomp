@@ -19,6 +19,6 @@ public:
 
 protected:
 	t_counted_ptr<t_area_effect_point> m_target;
-};
+}; // SIZE(t_combat_ai_ranged_area_action, 0x28)
 
 #endif

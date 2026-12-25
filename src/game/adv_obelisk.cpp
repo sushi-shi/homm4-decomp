@@ -216,7 +216,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 
 					while (k-- > 0)
 					{
-						int id = tile.get_intersecting_object_id(k);
+						int                            id = tile.get_intersecting_object_id(k);
 						t_stationary_adventure_object* object
 							= dynamic_cast<t_stationary_adventure_object*>(&map->get_adv_object(id));
 

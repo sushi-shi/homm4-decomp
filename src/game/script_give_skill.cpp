@@ -42,7 +42,7 @@ namespace
 
 	private:
 		std::list<t_skill> m_skills;
-	};
+	}; // SIZE(t_skill_execution_context, 0x14)
 }
 
 bool t_script_give_skill::read_from_map(std::streambuf& stream, int version)

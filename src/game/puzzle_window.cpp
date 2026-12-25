@@ -51,7 +51,7 @@ namespace
 
 	protected:
 		t_puzzle_window* m_window;
-	};
+	}; // SIZE(t_fader, 0x20)
 
 	t_fader::t_fader(t_puzzle_window* window)
 		: t_idle_processor(0, 20)

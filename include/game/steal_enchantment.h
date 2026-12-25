@@ -16,6 +16,6 @@ public:
 
 	bool steal(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, bool set_text,
 	           t_combat_action_message& message); // false: there is nothing to steal, or nobody to give it to
-};
+}; // SIZE(t_steal_enchantment, 0x3c)
 
 #endif

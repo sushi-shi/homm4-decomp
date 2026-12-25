@@ -28,7 +28,7 @@ namespace
 	protected:
 		int        m_is_shown;
 		t_pixel_24 m_color;
-	};
+	}; // SIZE(t_caret_window, 0xe8)
 }
 
 // Dead in retail (never called):

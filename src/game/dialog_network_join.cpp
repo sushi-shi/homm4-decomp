@@ -114,7 +114,7 @@ namespace
 		t_handler_1<int> m_click_handler;
 		t_handler_1<int> m_double_click_handler;
 		bool             m_is_pressed;
-	};
+	}; // SIZE(t_simple_hidden_button, 0xd4)
 
 	struct t_sort_by_difficulty
 	{

@@ -30,6 +30,6 @@ private:
 	t_signal                                        m_signal;
 	t_data_lock                                     m_loaded_lock;
 	std::list<t_cached_ptr<t_actor_sequence> >      m_loaded;
-};
+}; // SIZE(t_sequence_loader, 0x2c)
 
 #endif

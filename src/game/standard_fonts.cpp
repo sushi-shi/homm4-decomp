@@ -71,7 +71,7 @@ namespace
 		{ 34, &g_font_34 },
 		{ 36, &g_font_36 },
 	};
-	int const k_font_count = ELEMENTS_OF(g_fonts);
+	int const    k_font_count = ELEMENTS_OF(g_fonts);
 
 	struct t_search_font
 	{

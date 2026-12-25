@@ -23,7 +23,7 @@ namespace
 
 	struct t_out_of_range
 	{
-	};
+	}; // SIZE(t_out_of_range, 0x1)
 
 	template <class t_type, class t_minimum, class t_maximum>
 	inline t_type validate_range(t_type value, t_minimum minimum, t_maximum maximum)

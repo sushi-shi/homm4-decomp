@@ -51,11 +51,11 @@ protected:
 
 	t_artifact_target m_target;
 	int               m_amount;
-};
+}; // SIZE(t_artifact_effect, 0x10)
 
 class t_artifact_effect_list : public std::vector<t_counted_ptr<t_artifact_effect> >
 {
-};
+}; // SIZE(t_artifact_effect_list, 0x10)
 
 // A new effect of that kind without content.
 t_counted_ptr<t_artifact_effect> create_effect(t_artifact_effect_type type);

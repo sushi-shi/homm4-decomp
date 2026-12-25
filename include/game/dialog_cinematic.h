@@ -45,7 +45,7 @@ private:
 	t_counted_ptr<t_bink_window>  m_bink_window;
 	t_screen_point                m_bink_origin;
 	t_scrolling_text_window*      m_text_window; // unset if init_bink got no text
-};
+}; // SIZE(t_cinematic_window, 0xd8)
 
 bool cinematic_exists(std::string name);
 

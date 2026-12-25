@@ -29,6 +29,6 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_building_icons;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_cached_ptr<t_bitmap_group> m_material_icons;
-};
+}; // SIZE(t_buy_building_detail, 0xe4)
 
 #endif

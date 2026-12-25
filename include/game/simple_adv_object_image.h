@@ -26,15 +26,15 @@ public:
 	}
 	t_simple_adv_object_image_base(t_simple_adv_object_image_base const& other);
 
-	virtual int get_frame_count() const;
+	virtual int            get_frame_count() const;
 	virtual t_screen_point get_offset() const;
-	virtual t_screen_rect get_rect() const;
-	virtual t_screen_rect get_rect(int frame_num) const;
+	virtual t_screen_rect  get_rect() const;
+	virtual t_screen_rect  get_rect(int frame_num) const;
 	virtual unsigned short get_sequence_type() const;
-	virtual t_screen_rect get_shadow_rect() const;
-	virtual t_screen_rect get_shadow_rect(int frame_num) const;
-	virtual bool hit_test(int frame_num, t_screen_point const& point) const;
-	virtual void toggle_base_frame_draw(bool draw);
+	virtual t_screen_rect  get_shadow_rect() const;
+	virtual t_screen_rect  get_shadow_rect(int frame_num) const;
+	virtual bool           hit_test(int frame_num, t_screen_point const& point) const;
+	virtual void           toggle_base_frame_draw(bool draw);
 
 protected:
 	virtual void on_rect_changed(t_screen_rect const& old_rect, t_screen_rect const& new_rect);
@@ -125,7 +125,7 @@ public:
 	bool         set_frames(t_bitmap_group_24 const& frames);
 	bool         set_frames(t_bitmap_group_24 const& frames, t_screen_point const& offset);
 	bool         write(std::streambuf& stream) const;
-};
+}; // SIZE(t_simple_adv_object_image_24, 0x68)
 
 class t_simple_adv_object_image
 	: public t_simple_adv_object_image_base<t_adv_object_image, t_simple_adv_object_image, t_image_sequence>
@@ -146,6 +146,6 @@ public:
 	virtual void draw_shadow_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
 	                            t_screen_point const& point) const;
 	virtual void draw_shadow_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const;
-};
+}; // SIZE(t_simple_adv_object_image, 0x6c)
 
 #endif

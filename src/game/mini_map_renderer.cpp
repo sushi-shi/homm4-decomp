@@ -61,7 +61,7 @@ namespace mini_map_renderer_details
 		t_abstract_adventure_map const&    m_map;
 		t_vector_set<t_mini_map_renderer*> m_renderers;
 		t_counted_ptr<t_tile_color_map>    m_tile_color_map;
-	};
+	}; // SIZE(t_internal_map_data, 0x20)
 
 	void t_internal_map_data::add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map)
 	{
@@ -88,7 +88,7 @@ namespace
 	class t_map_data_map : public t_counted_object,
 	                       public std::map<t_abstract_adventure_map const*, t_counted_ptr<t_internal_map_data> >
 	{
-	};
+	}; // SIZE(t_map_data_map, 0x18)
 
 	VA(0x0079eb40, 0x12d)
 	inline t_counted_ptr<t_map_data_map> get_map_data_map_ptr()
@@ -314,7 +314,7 @@ namespace
 		assert(color >= 0 && color < k_player_color_count);
 
 		DATA(0x00ad3dc0)
-		static unsigned short player_color_table[k_player_color_count];
+		static unsigned short                        player_color_table[k_player_color_count];
 		static t_player_color_table_maintainer const k_maintainer(player_color_table);
 
 		return player_color_table[color];
@@ -535,7 +535,7 @@ public:
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > m_back_buffer;
 	t_clip_list                                      m_dirty_list;
 	t_counted_ptr<t_tile_color_map>                  m_tile_color_map;
-};
+}; // SIZE(t_impl, 0x64)
 
 VA(0x007a0120, 0x22a)
 t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer& renderer, t_mini_map_renderer_client* client,

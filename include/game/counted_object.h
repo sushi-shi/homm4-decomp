@@ -41,6 +41,6 @@ private:
 	}
 
 	mutable int m_reference_count;
-};
+}; // SIZE(t_counted_object, 0x8)
 
 #endif

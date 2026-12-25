@@ -20,6 +20,6 @@ private:
 	mutable t_town_type_set             m_values;
 	mutable t_town_type_set             m_is_cached;
 	t_abstract_grail_data_source const& m_source;
-};
+}; // SIZE(t_cached_grail_data_source, 0x10)
 
 #endif

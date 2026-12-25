@@ -36,7 +36,7 @@ namespace
 		}
 
 		t_artifact_effect_list effects;
-	};
+	}; // SIZE(t_artifact_definition, 0x18)
 
 	// The effects of an artifact. Copies share the list.
 	class t_trait_base
@@ -163,7 +163,7 @@ static t_artifact_effect* get_spell_book(int level)
 {
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_book>(k_artifact_target_owner, 0);
-	t_spell spell;
+	t_spell              spell;
 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		if (get_spell_level(spell) == level && is_teachable(spell))
@@ -176,7 +176,7 @@ static t_artifact_effect* get_spell_book(t_town_type alignment)
 {
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_book>(k_artifact_target_owner, 0);
-	t_spell spell;
+	t_spell              spell;
 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		if (get_spell_alignment(spell) == alignment && is_teachable(spell))
@@ -272,7 +272,7 @@ VA(0x0065f850, 0x165)
 static t_artifact_trait<t_artifact_type> get_badge_of_courage()
 {
 	t_artifact_trait<t_artifact_type> result(k_artifact_badge_of_courage);
-	t_spell_list_effect* effect =
+	t_spell_list_effect*              effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_immunity>(k_artifact_target_friendly_creatures, 0);
 
 	add_spells(effect, k_spell_property_fear);
@@ -292,7 +292,7 @@ t_artifact_effect* get_spell_cost_effect(t_artifact_target target, int amount, i
 {
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_cost_base, k_artifact_effect_spell_cost>(target, amount, percentage);
-	t_spell spell;
+	t_spell              spell;
 
 	for (spell = t_spell(0); spell != k_spell_count; enum_incr(spell))
 		effect->add(spell);
@@ -507,7 +507,7 @@ static t_artifact_trait<t_artifact_type> get_immunity(t_spell spell)
 VA(0x006609f0, 0x235)
 static t_artifact_trait<t_artifact_type> get_mind_shield()
 {
-	t_artifact_trait<t_artifact_type> result;
+	t_artifact_trait<t_artifact_type>                          result;
 	t_effect<t_spell_list_effect, k_artifact_effect_immunity>* effect;
 
 	effect = new t_effect<t_spell_list_effect, k_artifact_effect_immunity>(k_artifact_target_owner, 0);
@@ -537,7 +537,7 @@ static void add_ring_of_permanency(
 VA(0x00660c30, 0x359)
 static t_artifact_trait<t_artifact_type> get_ring_of_permanency()
 {
-	t_artifact_trait<t_artifact_type> result;
+	t_artifact_trait<t_artifact_type>                          result;
 	t_effect<t_spell_list_effect, k_artifact_effect_immunity>* effect;
 
 	effect = new t_effect<t_spell_list_effect, k_artifact_effect_immunity>(k_artifact_target_owner, 0);
@@ -613,7 +613,7 @@ static t_artifact_effect* get_staff_of_enchantment()
 {
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_cost_base, k_artifact_effect_spell_cost>(k_artifact_target_owner, 0, -50);
-	t_spell spell;
+	t_spell              spell;
 
 	for (spell = t_spell(0); spell != k_spell_count; enum_incr(spell))
 		if (get_spell_alignment(spell) == k_town_order && is_teachable(spell))
@@ -679,9 +679,9 @@ static t_artifact_effect* get_combined_effect(int set)
 {
 	t_effect<t_combined_effect, k_artifact_effect_combined>* result =
 		new t_effect<t_combined_effect, k_artifact_effect_combined>;
-	t_artifact_effect_list            effects; // Dead in retail (never used)
-	std::vector<t_artifact_type>      artifacts;
-	t_artifact_trait<t_artifact_type> trait;
+	t_artifact_effect_list                                   effects; // Dead in retail (never used)
+	std::vector<t_artifact_type>                             artifacts;
+	t_artifact_trait<t_artifact_type>                        trait;
 
 	switch (set)
 	{
@@ -814,7 +814,7 @@ VA(0x00662b80, 0x1b9)
 static t_artifact_trait<t_artifact_type> get_necklace_of_balance()
 {
 	t_artifact_trait<t_artifact_type> result;
-	t_spell_list_effect* effect =
+	t_spell_list_effect*              effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_power>(k_artifact_target_owner, 25);
 
 	add_spells(effect, k_town_order);
@@ -840,7 +840,7 @@ VA(0x00662f00, 0x1d6)
 static t_artifact_trait<t_artifact_type> get_flame_of_chaos()
 {
 	t_artifact_trait<t_artifact_type> result;
-	t_spell_list_effect* effect =
+	t_spell_list_effect*              effect =
 		new t_effect<t_spell_cost_base, k_artifact_effect_spell_cost>(k_artifact_target_owner, -2, 0);
 
 	add_spells(effect, k_town_chaos);
@@ -855,7 +855,7 @@ VA(0x006630e0, 0x1d6)
 static t_artifact_trait<t_artifact_type> get_ice_scales()
 {
 	t_artifact_trait<t_artifact_type> result;
-	t_spell_list_effect* effect =
+	t_spell_list_effect*              effect =
 		new t_effect<t_spell_cost_base, k_artifact_effect_spell_cost>(k_artifact_target_owner, -2, 0);
 
 	add_spells(effect, k_town_order);
@@ -1366,7 +1366,7 @@ static t_artifact_effect* get_archmage_ability()
 {
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_power>(k_artifact_target_owner, 20);
-	t_spell spell;
+	t_spell              spell;
 
 	for (spell = t_spell(0); spell != k_spell_count; enum_incr(spell))
 		if (has_strength(spell))
@@ -1438,7 +1438,7 @@ static t_trait_base get_fire_diviner_ability()
 {
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_power>(k_artifact_target_owner, 20);
-	t_spell spell;
+	t_spell              spell;
 
 	for (spell = t_spell(0); spell != k_spell_count; enum_incr(spell))
 		if (has_strength(spell) && is_fire(spell))
@@ -1451,7 +1451,7 @@ static t_trait_base get_enchanter_ability()
 {
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_power>(k_artifact_target_owner, 20);
-	t_spell spell;
+	t_spell              spell;
 
 	for (spell = t_spell(0); spell != k_spell_count; enum_incr(spell))
 		if (has_strength(spell) && is_summoning(spell))

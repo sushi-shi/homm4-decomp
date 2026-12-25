@@ -249,7 +249,7 @@ void t_adv_blacksmith::create_items_list()
 		k_artifact_plate_mail, k_artifact_shield,    k_artifact_telescope,
 	};
 	DATA(0x00a4c7e8)
-	static t_artifact_type weapons[] = {
+	static t_artifact_type                    weapons[] = {
 		k_artifact_greatsword,
 		k_artifact_longbow,
 		k_artifact_longsword,

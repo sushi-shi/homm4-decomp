@@ -24,6 +24,6 @@ private:
 	t_counted_ptr<t_memory_buffer_counted> m_caravan;
 	unsigned long                          m_caravan_id;
 	unsigned short                         m_caravan_version;
-};
+}; // SIZE(t_adventure_events_destroy_caravan, 0x40)
 
 #endif

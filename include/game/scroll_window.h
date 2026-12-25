@@ -52,6 +52,6 @@ protected:
 	t_state                         m_state;
 	t_counted_ptr<t_clickable_text> m_text_window;
 	t_counted_ptr<t_window>         m_background;
-};
+}; // SIZE(t_scroll_window, 0x44)
 
 #endif

@@ -31,8 +31,8 @@ class t_text_window;
 class t_town;
 
 extern t_bitmap_group_cache const k_frame_bitmaps;
-extern t_button_cache          k_spellbook_index_button;
-extern t_external_string       k_text_cost;
+extern t_button_cache             k_spellbook_index_button;
+extern t_external_string          k_text_cost;
 
 class t_mage_guild_window : public t_window, public t_adventure_frame_listener
 {
@@ -53,7 +53,7 @@ protected:
 		t_bitmap_layer_window*       frame;
 		t_bitmap_layer_cache_window* portrait;
 		t_text_window*               text;
-	};
+	}; // SIZE(t_hero_window, 0xc)
 
 	void change_spell_set_visibility(bool visible); // of the page m_page
 	void close_click(t_button* button);
@@ -107,6 +107,6 @@ protected:
 	t_window_list                m_level_backgrounds[k_page_count];
 	t_window_list                m_spell_backgrounds[k_page_count];
 	t_window_list                m_spell_frames[k_page_count];
-};
+}; // SIZE(t_mage_guild_window, 0x22c)
 
 #endif

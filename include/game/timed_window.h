@@ -42,6 +42,6 @@ protected:
 	int                    m_duration; // what is left of it
 	unsigned long          m_last_drift_time;
 	unsigned long          m_last_time;
-};
+}; // SIZE(t_timed_window, 0xfc)
 
 #endif

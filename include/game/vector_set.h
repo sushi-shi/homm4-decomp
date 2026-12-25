@@ -40,17 +40,17 @@ public:
 		return m_data.end();
 	}
 	std::pair<const_iterator, const_iterator> equal_range(t_key const& key) const;
-	iterator erase(iterator first, iterator last);
-	iterator erase(iterator position);
-	size_type erase(t_key const& key);
-	const_iterator find(t_key const& key) const;
-	std::pair<iterator, bool> insert(t_key const& key);
-	t_less key_comp() const
+	iterator                                  erase(iterator first, iterator last);
+	iterator                                  erase(iterator position);
+	size_type                                 erase(t_key const& key);
+	const_iterator                            find(t_key const& key) const;
+	std::pair<iterator, bool>                 insert(t_key const& key);
+	t_less                                    key_comp() const
 	{
 		return *this;
 	}
 	const_iterator lower_bound(t_key const& key) const;
-	size_type size() const
+	size_type      size() const
 	{
 		return m_data.size();
 	}

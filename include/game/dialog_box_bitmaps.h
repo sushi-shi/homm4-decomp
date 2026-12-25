@@ -56,6 +56,6 @@ protected:
 	t_bitmap_layer const* m_bottom_left;
 	t_bitmap_layer const* m_bottom;
 	t_bitmap_layer const* m_bottom_right;
-};
+}; // SIZE(t_dialog_box_bitmaps, 0x38)
 
 #endif

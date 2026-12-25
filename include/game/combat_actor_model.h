@@ -44,6 +44,6 @@ protected:
 private:
 	mutable t_cached_ptr<t_actor_sequence> m_sequence; // the last one that was used, so it stays in memory
 	double                                 m_scale;
-};
+}; // SIZE(t_combat_actor_model, 0x420)
 
 #endif

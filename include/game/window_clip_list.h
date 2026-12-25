@@ -42,7 +42,7 @@ protected:
 
 	t_screen_rect            m_extent;
 	std::list<t_window_rect> m_rects;
-};
+}; // SIZE(t_window_clip_list, 0x1c)
 
 inline std::list<t_window_rect>::iterator t_window_clip_list::begin()
 {

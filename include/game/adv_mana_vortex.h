@@ -23,6 +23,6 @@ protected:
 	virtual bool write(std::streambuf& stream) const;
 
 	int m_days_left; // until it is full again
-};
+}; // SIZE(t_adv_mana_vortex, 0x5c)
 
 #endif

@@ -19,13 +19,13 @@ public:
 
 protected:
 	virtual bool do_evaluate(t_adventure_map const* map, t_player const* player) const = 0;
-};
+}; // SIZE(t_script_player_boolean_expression, 0xc)
 
 class t_script_player_is_computer : public t_script_player_boolean_expression
 {
 protected:
 	virtual bool do_evaluate(t_adventure_map const* map, t_player const* player) const;
-};
+}; // SIZE(t_script_player_is_computer, 0xc)
 
 template <>
 class t_script_boolean_expression<k_expression_player_is_computer>
@@ -37,7 +37,7 @@ class t_script_player_is_human : public t_script_player_boolean_expression
 {
 protected:
 	virtual bool do_evaluate(t_adventure_map const* map, t_player const* player) const;
-};
+}; // SIZE(t_script_player_is_human, 0xc)
 
 template <>
 class t_script_boolean_expression<k_expression_player_is_human>
@@ -49,7 +49,7 @@ class t_script_player_is_eliminated : public t_script_player_boolean_expression
 {
 protected:
 	virtual bool do_evaluate(t_adventure_map const* map, t_player const* player) const;
-};
+}; // SIZE(t_script_player_is_eliminated, 0xc)
 
 template <>
 class t_script_boolean_expression<k_expression_player_is_eliminated>
@@ -79,7 +79,7 @@ protected:
 
 private:
 	t_town_type m_alignment;
-};
+}; // SIZE(t_script_player_is_alignment, 0x10)
 
 template <>
 class t_script_boolean_expression<k_expression_player_is_alignment>
@@ -109,7 +109,7 @@ protected:
 
 private:
 	t_player_color m_color;
-};
+}; // SIZE(t_script_player_is_color, 0x10)
 
 template <>
 class t_script_boolean_expression<k_expression_player_is_color>
@@ -129,7 +129,7 @@ protected:
 
 private:
 	std::string m_hero_name;
-};
+}; // SIZE(t_script_player_owns_hero, 0x1c)
 
 template <>
 class t_script_boolean_expression<k_expression_player_owns_hero>
@@ -149,7 +149,7 @@ protected:
 
 private:
 	std::string m_town_name;
-};
+}; // SIZE(t_script_player_owns_town, 0x1c)
 
 template <>
 class t_script_boolean_expression<k_expression_player_owns_town>

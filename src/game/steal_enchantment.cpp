@@ -37,7 +37,7 @@ protected:
 	t_combat_action_message          m_message;
 	t_spell                          m_spell;
 	t_counted_ptr<t_combat_creature> m_creature;
-};
+}; // SIZE(t_receive_spell, 0x2c)
 }
 
 VA(0x00877ce0, 0x147)
@@ -153,7 +153,7 @@ public:
 
 	virtual void   execute(t_combat_creature& target);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_steal_all, 0x38)
 
 t_combat_spell_registration<t_steal_all> const k_steal_all_registration(k_spell_steal_all_enchantments);
 }

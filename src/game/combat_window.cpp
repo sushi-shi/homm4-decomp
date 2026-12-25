@@ -140,7 +140,7 @@ static t_terrain_texture const k_terrain_textures[] = {
 	{k_terrain_snow, 0, 1},     {k_terrain_sand, 0, 0},  {k_terrain_dirt, 0, 1},  {k_terrain_subterranean, 0, 1}};
 
 unsigned int const k_terrain_texture_count = ELEMENTS_OF(k_terrain_textures);
-int const k_basic_terrain_count = k_terrain_subterranean + 1;
+int const          k_basic_terrain_count = k_terrain_subterranean + 1;
 
 namespace
 {
@@ -268,7 +268,7 @@ public:
 	virtual t_counted_ptr<t_battlefield> create(t_screen_point const& view_size, t_battlefield_terrain_map& map,
 	                                            std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
 	                                            bool is_sea_battle, int seed) = 0;
-};
+}; // SIZE(t_battlefield_creator, 0x4)
 
 namespace
 {
@@ -323,7 +323,7 @@ namespace
 
 	VA(0x006296c0, 0x8f)
 	t_counted_ptr<t_battlefield> t_normal_battlefield_creator::create(
-		t_screen_point const& view_size, t_battlefield_terrain_map& map,
+		t_screen_point const&                                               view_size, t_battlefield_terrain_map& map,
 		std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle, int seed)
 	{
 		return new t_battlefield(*m_context, view_size, map, m_window, preset_maps, is_sea_battle, m_escape_data, seed);
@@ -349,7 +349,7 @@ namespace
 
 	VA(0x00629770, 0x9f)
 	t_counted_ptr<t_battlefield> t_remote_battlefield_creator::create(
-		t_screen_point const& view_size, t_battlefield_terrain_map& map,
+		t_screen_point const&                                               view_size, t_battlefield_terrain_map& map,
 		std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle, int seed)
 	{
 		return new t_battlefield(*m_context, view_size, map, m_window, preset_maps, is_sea_battle, m_dampener_bonuses,
@@ -1087,7 +1087,7 @@ namespace
 	struct t_elevation_rect : public t_map_rect_2d
 	{
 		double range; // how far the middle may lie above or below the corners
-	};
+	}; // SIZE(t_elevation_rect, 0x18)
 }
 
 // The height of a corner of a rectangle. Limits that of the middle to what the slope allows.

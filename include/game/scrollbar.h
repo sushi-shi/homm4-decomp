@@ -76,6 +76,6 @@ protected:
 	int                               m_position;
 	bool                              m_is_vertical;
 	t_pressed_button                  m_pressed_button;
-};
+}; // SIZE(t_scrollbar, 0x124)
 
 #endif

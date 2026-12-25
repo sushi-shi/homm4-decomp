@@ -52,7 +52,7 @@ public:
 private:
 	bool                  m_enemies_marked;
 	t_adventure_path_data m_data[k_size * k_size];
-};
+}; // SIZE(t_adv_path_sector, 0x3c0c)
 
 // The sectors are made when somebody first asks for one of their cells.
 class t_adv_path_map
@@ -105,11 +105,11 @@ protected:
 
 	t_adv_path_sector* get_sector(t_adv_map_point const& point, bool mark_enemies) const;
 
-	int                                             m_size; // in sectors
-	int                                             m_levels;
-	t_adventure_enemy_marker*                       m_parent;
+	int                                                    m_size; // in sectors
+	int                                                    m_levels;
+	t_adventure_enemy_marker*                              m_parent;
 	mutable std::vector<t_counted_ptr<t_adv_path_sector> > m_data;
-};
+}; // SIZE(t_adv_path_map, 0x1c)
 
 // What mark_enemy() writes into the data of the map: the enemies as they are, or
 // as the player sees them.
@@ -175,6 +175,6 @@ protected:
 	bool               m_initialized;
 	t_adventure_map*   m_map;
 	t_path_search_type m_path_type;
-};
+}; // SIZE(t_adventure_enemy_marker, 0x2c)
 
 #endif

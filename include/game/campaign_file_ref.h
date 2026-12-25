@@ -22,13 +22,13 @@ protected:
 	~t_campaign_file_ref_accessor()
 	{
 	}
-};
+}; // SIZE(t_campaign_file_ref_accessor, 0x4)
 
 class t_campaign_file_ref_body : public t_counted_object
 {
 public:
 	virtual void accept(t_campaign_file_ref_accessor& accessor) const = 0;
-};
+}; // SIZE(t_campaign_file_ref_body, 0x8)
 
 class t_campaign_file_ref
 {
@@ -49,6 +49,6 @@ public:
 
 private:
 	t_counted_ptr<t_campaign_file_ref_body> m_body_ptr;
-};
+}; // SIZE(t_campaign_file_ref, 0x4)
 
 #endif

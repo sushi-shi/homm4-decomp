@@ -28,6 +28,6 @@ protected:
 	void clicked(t_button* button, t_handler_1<t_button*> handler);
 
 	std::vector<t_counted_ptr<t_toggle_button> > m_buttons;
-};
+}; // SIZE(t_button_group, 0x10)
 
 #endif

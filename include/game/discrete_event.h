@@ -27,7 +27,7 @@ protected:
 private:
 	t_material_array m_materials;
 	std::string      m_message;
-};
+}; // SIZE(t_discrete_event, 0x38)
 
 inline t_discrete_event::~t_discrete_event()
 {

@@ -24,7 +24,7 @@ namespace
 
 	private:
 		bool m_has_hero;
-	};
+	}; // SIZE(t_adjust_spell_points_execution_context, 0xc)
 }
 
 // The number is that of the script, also if the hero got less.

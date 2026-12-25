@@ -42,6 +42,6 @@ protected:
 	t_bitmap_layer const* m_thumb;
 	t_bitmap_layer const* m_up_pressed;
 	t_bitmap_layer const* m_up_released;
-};
+}; // SIZE(t_scrollbar_bitmaps, 0x2c)
 
 #endif

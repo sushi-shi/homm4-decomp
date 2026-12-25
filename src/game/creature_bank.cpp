@@ -109,7 +109,7 @@ namespace
 		int              value; // of the reward at the start
 		int              maximum[k_reward_artifact_type_count];
 		int              maximum_artifacts; // of all kinds together
-	};
+	}; // SIZE(t_bank_traits, 0xb4)
 
 	class t_bank_traits_table
 	{

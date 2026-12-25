@@ -1015,7 +1015,7 @@ namespace
 
 		t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> handler =
 			bound_handler(*this, &t_adjacent_point_pusher::scanner);
-		t_adv_map_point point;
+		t_adv_map_point                                                    point;
 
 		object.scan_adjacent_spaces(handler, point);
 		return m_found;

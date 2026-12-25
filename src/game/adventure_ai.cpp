@@ -124,11 +124,11 @@ VA(0x00479000, 0x180)
 void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker,
                               t_creature_array const& defender)
 {
-	t_player* attacking_player = attacker.get_owner();
-	t_player* defending_player = defender.get_owner();
-	bool      attacker_is_human =
+	t_player*        attacking_player = attacker.get_owner();
+	t_player*        defending_player = defender.get_owner();
+	bool             attacker_is_human =
 		attacking_player != 0 && !attacking_player->is_computer() && !attacking_player->is_eliminated();
-	bool defender_is_human =
+	bool             defender_is_human =
 		defending_player != 0 && !defending_player->is_computer() && !defending_player->is_eliminated();
 	t_adventure_map* map = attacker.get_map();
 
@@ -361,7 +361,7 @@ protected:
 
 	bool            m_can_change;
 	t_adventure_ai* m_ai;
-};
+}; // SIZE(t_ai_army_mover, 0x10c)
 
 t_ai_army_mover::t_ai_army_mover(t_adventure_map_window* window, t_army* army, t_adventure_ai* ai,
                                  t_adventure_path_finder const* path_finder, bool can_change)
@@ -456,7 +456,7 @@ struct t_creation_info
 	t_shared_ptr<t_creature_purchaser> purchaser;
 	t_shared_ptr<t_creature_array>     army;
 	float                              value; // of its best destination
-};
+}; // SIZE(t_creation_info, 0x20)
 
 t_creation_info::t_creation_info(t_creation_info const& other)
 {
@@ -2102,8 +2102,6 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 // Sets the path of the army to an enemy near it, or to a free cell. The new direction is one
 // where it has much space.
 //
-// Evidence: exact in the Chinese edition too with get_direction_offset(i) in place of the
-// table, which came later.
 VA(0x004814b0, 0xe1c)
 t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_army& army, int direction, int movement,
                                                                              bool only_enemies, bool any_direction,
@@ -2883,8 +2881,8 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 VA(0x004841f0, 0x613)
 void t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwelling, t_town_list& towns)
 {
-	int                                  player_number = m_map.get_player_number(m_player->get_color());
-	t_adventure_path_finder              path_finder(m_map);
+	int                                     player_number = m_map.get_player_number(m_player->get_color());
+	t_adventure_path_finder                 path_finder(m_map);
 	t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
 
 	if (!start_object_adjacent_pathfind(path_finder, *dwelling, *subject, k_path_search_caravan,
@@ -3462,8 +3460,6 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 	return result.first->second;
 }
 
-// Evidence: exact in the Chinese edition too with get_direction_offset(direction) in place of the
-// table, which came later.
 VA(0x00485fb0, 0x555)
 std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_adventure_map* map, t_adventure_object const* object,
                                                                         t_player* player)
@@ -3960,10 +3956,10 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 
 			std::vector<t_default_hero> heroes =
 				random(0, 1) == 0 ? m_map->get_unused_heroes(hero_class, true) : m_map->get_unused_heroes(hero_class, false);
-			int                   index = random(0, heroes.size() - 1);
-			t_default_hero const& default_hero = heroes[index];
-			t_counted_ptr<t_hero> hero = m_map->create_hero(default_hero, get_alignment(hero_class));
-			t_production_option   option;
+			int                         index = random(0, heroes.size() - 1);
+			t_default_hero const&       default_hero = heroes[index];
+			t_counted_ptr<t_hero>       hero = m_map->create_hero(default_hero, get_alignment(hero_class));
+			t_production_option         option;
 
 			option.type = k_creature_none;
 			option.hero = hero;
@@ -4136,7 +4132,7 @@ float t_creature_purchaser::do_best_purchase()
 			if (option.building_cost != 0)
 				cost += *option.building_cost;
 
-			float price = m_player->get_material_values().adjust_material_values(cost).get_sum();
+			float                           price = m_player->get_material_values().adjust_material_values(cost).get_sum();
 			t_counted_ptr<t_creature_stack> stack;
 
 			if (option.type == k_creature_none)

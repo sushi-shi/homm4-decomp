@@ -10,6 +10,6 @@ public:
 	virtual void detach() = 0; // the list is about to go
 	virtual void inserted(int index) = 0;
 	virtual void removed(int index) = 0;
-};
+}; // SIZE(t_list_viewer, 0x4)
 
 #endif

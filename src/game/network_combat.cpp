@@ -36,7 +36,7 @@ namespace
 
 	private:
 		t_abstract_grail_data_source const* m_grail_data;
-	};
+	}; // SIZE(t_creature_array_wrapper_with_grail_data, 0x78)
 
 	typedef t_counted_ptr<t_creature_array_wrapper_with_grail_data> t_creature_array_wrapper_ptr;
 
@@ -70,7 +70,7 @@ namespace
 	private:
 		t_creature_array_wrapper_ptr m_armies[2];
 		bool                         m_keeps_artifacts; // the answer of the other computer's context
-	};
+	}; // SIZE(t_combat_context_remote, 0xd8)
 
 	// What the combat window has to know about the place.
 	enum t_combat_place

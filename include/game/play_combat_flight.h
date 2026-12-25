@@ -42,6 +42,6 @@ protected:
 	t_map_point_3d                                      m_remainder;   // of the last step, times the number of steps
 	int                                                 m_steps;
 	t_map_point_3d                                      m_waypoint;
-};
+}; // SIZE(t_play_combat_flight, 0xb4)
 
 #endif

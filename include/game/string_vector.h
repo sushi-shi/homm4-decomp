@@ -10,7 +10,7 @@
 
 class t_string_vector : public std::vector<std::string>
 {
-};
+}; // SIZE(t_string_vector, 0x10)
 
 template <>
 class t_resource_traits<t_string_vector>

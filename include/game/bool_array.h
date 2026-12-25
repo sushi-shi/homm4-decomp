@@ -34,6 +34,6 @@ public:
 
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
-};
+}; // SIZE(t_bool_array, 0x10)
 
 #endif

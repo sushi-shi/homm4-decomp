@@ -116,7 +116,7 @@ private:
 	t_level_map_point_2d           m_position;
 	t_counted_ptr<t_playing_sound> m_sound;
 	int                            m_former_volume; // while the game is minimized
-};
+}; // SIZE(t_managed_sound, 0x20)
 
 void                  close_active_sounds();
 t_cached_ptr<t_sound> get_adventure_sound(t_adventure_sound_type type);

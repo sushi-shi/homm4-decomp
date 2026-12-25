@@ -18,7 +18,7 @@ namespace
 		}
 
 		std::string name;
-	};
+	}; // SIZE(t_adv_actor_action_properties, 0x10)
 
 	VA(0x004283d0, 0x365)
 	inline t_adv_actor_action_properties const& get_adv_actor_action_properties(t_adv_actor_action_id action_id)

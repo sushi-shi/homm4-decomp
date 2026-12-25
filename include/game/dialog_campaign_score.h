@@ -28,26 +28,26 @@ private:
 	{
 		std::string name;
 		std::string score;
-	};
+	}; // SIZE(t_line_data, 0x20)
 	struct t_line_display
 	{
 		t_window*      window;
 		t_text_window* name;
 		t_text_window* score;
-	};
+	}; // SIZE(t_line_display, 0xc)
 
-	t_creature_type             m_creature; // that stands for the score
-	int                         m_days;
-	std::string                 m_campaign_name;
-	int                         m_score;
-	std::vector<t_line_data>    m_lines;
+	t_creature_type              m_creature; // that stands for the score
+	int                          m_days;
+	std::string                  m_campaign_name;
+	int                          m_score;
+	std::vector<t_line_data>     m_lines;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
-	std::vector<t_line_display> m_displays;
-	t_button*                   m_close_button;
-	std::string                 m_player_name;
-	t_scrollbar*                m_scrollbar; // 0 if all lines fit
-	int                         m_average;
-	int                         m_position;  // the first line that is shown
-};
+	std::vector<t_line_display>  m_displays;
+	t_button*                    m_close_button;
+	std::string                  m_player_name;
+	t_scrollbar*                 m_scrollbar; // 0 if all lines fit
+	int                          m_average;
+	int                          m_position;  // the first line that is shown
+}; // SIZE(t_dialog_campaign_score, 0x12c)
 
 #endif

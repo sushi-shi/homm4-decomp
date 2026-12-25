@@ -40,7 +40,7 @@ public:
 	t_scenario_cut_scene_info epilogue;           // from 24
 	std::string               carryover_description; // from 27
 	bool                      is_multiplayer;         // from 29
-};
+}; // SIZE(t_map_header, 0xd8)
 
 bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* handler);
 

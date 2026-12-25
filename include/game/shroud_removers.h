@@ -50,7 +50,7 @@ public:
 
 private:
 	std::bitset<k_max_players> m_visited; // by team
-};
+}; // SIZE(t_shroud_remover, 0x5c)
 
 class t_cartographer : public t_shroud_remover
 {
@@ -61,7 +61,7 @@ public:
 	                              t_adventure_frame* frame);
 	virtual void do_logic(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
 	virtual void show_dialog(bool visited, t_adv_map_point const& point);
-};
+}; // SIZE(t_cartographer, 0x5c)
 
 // Shows one eye of the magi after the other.
 class t_magi_hut : public t_shroud_remover, public t_idle_processor
@@ -86,7 +86,7 @@ protected:
 	t_owned_ptr<t_override_input>               m_input;
 	int                                         m_old_level; // what the window showed before
 	t_screen_point                              m_old_position;
-};
+}; // SIZE(t_magi_hut, 0x94)
 
 class t_tower : public t_shroud_remover
 {
@@ -97,6 +97,6 @@ public:
 	                              t_adventure_frame* frame);
 	virtual void do_logic(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
 	virtual void show_dialog(bool visited, t_adv_map_point const& point);
-};
+}; // SIZE(t_tower, 0x5c)
 
 #endif

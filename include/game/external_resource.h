@@ -15,6 +15,6 @@ public:
 
 protected:
 	std::string m_filename;
-};
+}; // SIZE(t_external_resource, 0x18)
 
 #endif

@@ -33,7 +33,7 @@ namespace
 
 	protected:
 		t_scroll_menu* m_menu;
-	};
+	}; // SIZE(t_animator, 0x20)
 }
 
 t_animator::t_animator(t_scroll_menu* menu)

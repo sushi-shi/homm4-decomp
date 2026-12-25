@@ -41,7 +41,7 @@ private:
 		t_counted_ptr<t_text_window>          days_subtext;
 		t_counted_ptr<t_text_window>          location;
 		t_counted_ptr<t_creature_info_window> creatures;
-	};
+	}; // SIZE(t_visible_caravan, 0x14)
 
 	void add_caravans_for_town(t_town* town, int excluded_player);
 	void close_clicked(t_button* button);
@@ -56,6 +56,6 @@ private:
 	t_adventure_map*              m_map;
 	t_counted_ptr<t_town>         m_town;
 	t_visible_caravan             m_visible_caravans[k_visible_count];
-};
+}; // SIZE(t_dialog_caravan_view, 0x134)
 
 #endif

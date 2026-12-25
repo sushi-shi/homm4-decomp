@@ -38,6 +38,6 @@ protected:
 	int                          m_frame;
 	t_screen_point               m_origin; // what stands in the upper left corner of the window
 	t_bitmap_layer const*        m_bitmap;
-};
+}; // SIZE(t_bitmap_group_window, 0xdc)
 
 #endif

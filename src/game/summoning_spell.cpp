@@ -323,7 +323,7 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
+}; // SIZE(t_summon_phantom, 0x3c)
 
 DATA(0x00acef04)
 t_combat_spell_registration<t_summon_phantom> const k_phantom_registration(k_spell_illusionary_ally);
@@ -384,18 +384,18 @@ double t_summon_phantom::get_cancel_weight(t_combat_creature const& target) cons
 VA(0x0087d050, 0x469)
 void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 {
-	t_combat_creature*               caster = get_caster();
-	t_direction                      direction = caster->get_current_direction(); // Dead in retail (never used)
-	double                           scale = m_battlefield.get_model_scale();
-	bool                             defender = caster->get_controller();
-	t_counted_ptr<t_combat_creature> creature;
-	t_battlefield&                   battlefield = m_battlefield;
+	t_combat_creature*                     caster = get_caster();
+	t_direction                            direction = caster->get_current_direction(); // Dead in retail (never used)
+	double                                 scale = m_battlefield.get_model_scale();
+	bool                                   defender = caster->get_controller();
+	t_counted_ptr<t_combat_creature>       creature;
+	t_battlefield&                         battlefield = m_battlefield;
 	// Evidence: the game asks for the army and gives none to the creature.
-	t_creature_array&                army = battlefield.get_army(m_caster->get_controller());
-	t_combat_action_message          message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_creature_array&                      army = battlefield.get_army(m_caster->get_controller());
+	t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 	t_counted_ptr<t_translation_animation> animation;
-	t_combat_creature*               summoned = battlefield.find_summoned_creature(m_spell, target->get_creature_type(),
-	                                                                               caster->get_controller());
+	t_combat_creature*                     summoned = battlefield.find_summoned_creature(m_spell, target->get_creature_type(),
+	                                                                                     caster->get_controller());
 
 	if (summoned != 0)
 	{

@@ -26,7 +26,7 @@ struct t_coliseum_hero
 	t_hero*     hero;
 	bool        can_fight;
 	std::string help_text;
-};
+}; // SIZE(t_coliseum_hero, 0x18)
 
 class t_dialog_coliseum : public t_window, public t_adventure_frame_listener
 {
@@ -55,6 +55,6 @@ protected:
 	t_creature_icon_window*      m_creature_window;
 	int                          m_unknown_e0; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_hero*                      m_hero;       // the selected one
-};
+}; // SIZE(t_dialog_coliseum, 0xe8)
 
 #endif

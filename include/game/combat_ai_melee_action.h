@@ -42,7 +42,7 @@ private:
 	t_counted_ptr<t_combat_creature>        m_target;
 	int                                     m_turns;         // until the attack
 	bool                                    m_unreachable;
-};
+}; // SIZE(t_combat_ai_melee_action, 0x50)
 
 t_counted_ptr<t_abstract_combat_ai_action> generate_best_melee_action(t_combat_ai& ai);
 

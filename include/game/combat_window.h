@@ -95,7 +95,7 @@ public:
 		return m_battlefield_window;
 	}
 	t_battlefield_terrain_map* get_terrain_map();
-	bool is_network_game() const
+	bool                       is_network_game() const
 	{
 		return m_is_network_game;
 	}
@@ -222,6 +222,6 @@ private:
 	t_button*                                m_surrender_button;
 	t_counted_ptr<t_battlefield_terrain_map> m_terrain_map;
 	t_button*                                m_wait_button;
-};
+}; // SIZE(t_combat_window, 0x19c)
 
 #endif

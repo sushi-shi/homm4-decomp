@@ -25,6 +25,6 @@ public:
 protected:
 	t_combat_spell_single_target*    m_single_target_spell;
 	t_counted_ptr<t_combat_creature> m_target;
-};
+}; // SIZE(t_combat_ai_spell_single_action, 0x38)
 
 #endif

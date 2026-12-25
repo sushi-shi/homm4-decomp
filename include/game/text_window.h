@@ -119,7 +119,7 @@ protected:
 	int                        m_scroll_range;
 	int                        m_scroll_position; // the first row that shows, or a number of pixels
 	int                        m_scroll_step;
-};
+}; // SIZE(t_text_window, 0x120)
 
 // One that moves its text up until all of it has been shown.
 class t_scrolling_text_window : public t_text_window, public t_idle_processor
@@ -148,6 +148,6 @@ protected:
 	int                    m_elapsed_time;       // nothing reads it
 	int                    m_pixel_time;         // the text moves by one pixel after this
 	int                    m_pixel_elapsed_time; // since the text has moved
-};
+}; // SIZE(t_scrolling_text_window, 0x154)
 
 #endif

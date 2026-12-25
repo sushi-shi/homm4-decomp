@@ -13,7 +13,7 @@ struct t_town_drawing_order
 	int                    count;
 };
 
-t_town_drawing_order const&              get_drawing_order(t_town_type type);
+t_town_drawing_order const&               get_drawing_order(t_town_type type);
 std::bitset<k_town_building_count> const& get_replaced_buildings(t_town_building building); // that vanish behind it
 
 #endif

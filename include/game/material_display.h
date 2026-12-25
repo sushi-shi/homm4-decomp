@@ -44,6 +44,6 @@ protected:
 	std::bitset<k_material_count> m_visible_materials;
 	t_counted_ptr<t_window>       m_icons[k_material_count];
 	bool                          m_is_visible;
-};
+}; // SIZE(t_material_display, 0x44)
 
 #endif

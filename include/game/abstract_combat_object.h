@@ -65,7 +65,7 @@ public:
 
 protected:
 	t_map_point_3d m_position;
-};
+}; // SIZE(t_combat_object_base, 0x10)
 
 class t_abstract_combat_object : public t_combat_saveable_object, public t_combat_object_base
 {
@@ -190,6 +190,6 @@ private:
 	t_screen_point                       m_shadow_screen_point;
 	t_screen_rect                        m_shadow_view_rect;
 	t_screen_rect                        m_view_rect;
-};
+}; // SIZE(t_abstract_combat_object, 0x60)
 
 #endif

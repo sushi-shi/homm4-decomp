@@ -60,6 +60,6 @@ protected:
 	bool                         m_is_boat;
 	t_counted_ptr<t_window>      m_parent;
 	t_screen_point               m_origin;
-};
+}; // SIZE(t_creature_detail_display, 0x58)
 
 #endif

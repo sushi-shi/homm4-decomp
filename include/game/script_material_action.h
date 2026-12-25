@@ -25,13 +25,13 @@ protected:
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
 
 	t_material_array m_materials; // negative amounts are taken away
-};
+}; // SIZE(t_script_material_action, 0x28)
 
 class t_script_give_material : public t_script_material_action
 {
 public:
 	virtual bool read_from_map(std::streambuf& stream, int version);
-};
+}; // SIZE(t_script_give_material, 0x28)
 
 template <>
 class t_script_action<k_script_give_material> : public t_script_action_base<k_script_give_material, t_script_give_material>
@@ -42,7 +42,7 @@ class t_script_take_material : public t_script_material_action
 {
 public:
 	virtual bool read_from_map(std::streambuf& stream, int version);
-};
+}; // SIZE(t_script_take_material, 0x28)
 
 template <>
 class t_script_action<k_script_take_material> : public t_script_action_base<k_script_take_material, t_script_take_material>

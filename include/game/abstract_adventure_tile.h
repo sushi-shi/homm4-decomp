@@ -45,6 +45,6 @@ private:
 	void remove_intersecting_object_id(int object_id);
 
 	t_copy_on_write_ptr<std::vector<int> > m_intersecting_object_ids; // sorted
-};
+}; // SIZE(t_abstract_adventure_tile, 0xc)
 
 #endif

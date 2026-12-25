@@ -37,7 +37,7 @@ namespace
 	private:
 		t_counted_ptr<t_counted_object> m_army; // set if the player still has to choose who stays in the army
 		bool                            m_has_army;
-	};
+	}; // SIZE(t_add_creature_action_context, 0x10)
 
 	inline void t_add_creature_action_context::set_army(t_counted_ptr<t_counted_object> army)
 	{
@@ -59,7 +59,7 @@ namespace
 
 	private:
 		int m_quantity; // how many creatures were taken away
-	};
+	}; // SIZE(t_remove_creature_action_context, 0xc)
 }
 
 VA(0x00824ed0, 0xda)

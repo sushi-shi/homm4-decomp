@@ -21,6 +21,6 @@ public:
 private:
 	int               m_gold;
 	t_material_amount m_material;
-};
+}; // SIZE(t_campfire, 0x64)
 
 #endif

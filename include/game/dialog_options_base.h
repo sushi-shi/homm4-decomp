@@ -65,6 +65,6 @@ protected:
 	int                          m_old_music_volume; // for "cancel"
 	int                          m_old_sound_volume; // in hundredths of a decibel
 	int                          m_sound_volume;     // the same until the scrollbar moves, then its position, 0 to 100
-};
+}; // SIZE(t_dialog_options_base, 0xec)
 
 #endif

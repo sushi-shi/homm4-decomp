@@ -45,6 +45,6 @@ protected:
 	t_cached_ptr<t_dialog_box_bitmaps> m_bitmaps;
 	t_screen_rect                      m_extent; // of all parts of the frame, in the coordinates of the image
 	t_screen_rect                      m_border; // the widths of the frame
-};
+}; // SIZE(t_window_background, 0xec)
 
 #endif

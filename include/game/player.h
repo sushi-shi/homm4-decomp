@@ -111,7 +111,7 @@ public:
 		return m_battle_score;
 	}
 	unsigned char       get_building_delay() const; // in days, after a town has built
-	unsigned int get_battles_won() const
+	unsigned int        get_battles_won() const
 	{
 		return m_battles_won;
 	}
@@ -266,9 +266,8 @@ public:
 	void set_to_computer();
 	// The computer of this machine plays on for one whose machine left the game.
 	//
-	// Evidence: net_player_retired expands its strings only with a helper of less than 40 tuples
-	// here; the name is ours. It is not set_to_player(true, true, 0): net_drop_player falls to
-	// 92.10 with it and net_player_retired to 69.58.
+	// Evidence: the name is ours. net_player_retired expands its strings only with a helper of less
+	// than 40 tuples here, so it is not set_to_player(true, true, 0).
 	void set_to_local_computer()
 	{
 		m_is_local = true;
@@ -293,15 +292,15 @@ public:
 	void spend(t_material_array const& materials);
 	bool write(std::streambuf& stream) const;
 
-	void  ai_calculate_reserved_funds(int day);
-	void  ai_calculate_resource_demand(int day);
-	float ai_get_artifact_value(t_artifact_level level) const;
-	int   ai_get_discretionary_amount(int material) const;
+	void                    ai_calculate_reserved_funds(int day);
+	void                    ai_calculate_resource_demand(int day);
+	float                   ai_get_artifact_value(t_artifact_level level) const;
+	int                     ai_get_discretionary_amount(int material) const;
 	t_material_array const& ai_get_discretionary_funds() const;
-	void  ai_set_discretionary_amount(int material, int amount);
-	void  ai_set_discretionary_funds(t_material_array const& funds);
-	void  ai_spend_discretionary(t_material_array const& materials);
-	void  ai_start_turn(t_adventure_map& map);
+	void                    ai_set_discretionary_amount(int material, int amount);
+	void                    ai_set_discretionary_funds(t_material_array const& funds);
+	void                    ai_spend_discretionary(t_material_array const& materials);
+	void                    ai_start_turn(t_adventure_map& map);
 
 protected:
 	void ai_calculate_artifact_values();
@@ -356,7 +355,7 @@ private:
 	std::bitset<k_town_building_count>                  m_seen_town_boosters;
 	int                                                 m_team;
 	t_counted_ptr<t_town_list>                          m_towns;
-};
+}; // SIZE(t_player, 0x2c0)
 
 void receive_player_funds(t_adventure_frame* frame, t_network_message* message);
 

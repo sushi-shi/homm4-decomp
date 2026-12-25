@@ -98,7 +98,7 @@ protected:
 	t_combat_action_message          m_message;
 	t_combat_creature_list           m_targets;
 	int                              m_power;
-};
+}; // SIZE(t_sparks_damage, 0x38)
 }
 
 VA(0x00866450, 0x191)

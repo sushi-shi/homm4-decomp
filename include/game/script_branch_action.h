@@ -44,6 +44,6 @@ protected:
 private:
 	t_counted_ptr<t_abstract_script_action> m_true_subaction_ptr;
 	t_counted_ptr<t_abstract_script_action> m_false_subaction_ptr;
-};
+}; // SIZE(t_script_branch_action, 0x10)
 
 #endif

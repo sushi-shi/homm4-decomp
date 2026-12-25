@@ -50,7 +50,7 @@ protected:
 
 private:
 	void set_available_skills();
-};
+}; // SIZE(t_magic_university, 0x88)
 
 class t_war_college : public t_magic_university
 {
@@ -61,6 +61,6 @@ public:
 
 protected:
 	virtual t_skill_set const& get_default_available_skill_set();
-};
+}; // SIZE(t_war_college, 0x88)
 
 #endif

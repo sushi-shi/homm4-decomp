@@ -40,8 +40,8 @@ void t_adv_border_gate::activate_trigger(t_army* army, t_adv_map_point const& po
 	{
 		if (player != 0 && !player->is_computer())
 		{
-			std::string text;
-			std::string tent_name;
+			std::string                   text;
+			std::string                   tent_name;
 			t_counted_ptr<t_basic_dialog> dialog;
 
 			t_qualified_adv_object_type tent_type(k_adv_object_keymaster_tent, color);

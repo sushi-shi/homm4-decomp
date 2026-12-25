@@ -25,7 +25,7 @@ namespace
 
 	private:
 		bool m_changed;
-	};
+	}; // SIZE(t_give_spell_execution_context, 0xc)
 }
 
 VA(0x0082bda0, 0xbe)

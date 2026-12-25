@@ -19,9 +19,7 @@ public:
 	t_counted_ptr<t_creature> get_opponent(t_creature_stack const& hero, bool is_human) const;
 
 protected:
-	virtual void visit(t_hero* hero)
-	{
-	}
+	virtual void visit(t_hero* hero);
 };
 
 #endif

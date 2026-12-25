@@ -19,6 +19,7 @@
 #include "foreign_creature_array_window_controls.h"
 #include "handler.h"
 #include "interface_help.h"
+#include "minimum_maximum.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "player.h"
 #include "standard_fonts.h"
@@ -28,7 +29,6 @@
 
 #include "va.h"
 
-#include <algorithm>
 #include <iostream>
 
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
@@ -193,8 +193,8 @@ void t_dialog_garrison::create_garrison_window()
 VA(0x006b8360, 0x304)
 void t_dialog_garrison::close_click(t_button* button)
 {
-	t_counted_ptr<t_dialog_garrison> reference(this);
-	bool                             is_closed = false;
+	t_counted_ptr<t_window> reference(this);
+	bool                    is_closed = false;
 
 	if (m_army.get())
 	{
@@ -284,9 +284,9 @@ VA(0x006b8770, 0xb3)
 void t_dialog_garrison::check_split(t_creature_array_window::t_split_min_max_data& data)
 {
 	if (data.source == m_garrison.get() && !m_garrison->can_remove_garrison())
-		*data.source_minimum = std::_cpp_max(1, (*data.source)[data.source_slot].get_number());
+		*data.source_minimum = maximum(1, (*data.source)[data.source_slot].get_number());
 	if (data.dest == m_garrison.get() && !m_garrison->can_remove_garrison())
-		*data.dest_minimum = std::_cpp_max(1, (*data.dest)[data.dest_slot].get_number());
+		*data.dest_minimum = maximum(1, (*data.dest)[data.dest_slot].get_number());
 }
 
 VA(0x006b8830, 0xe0)

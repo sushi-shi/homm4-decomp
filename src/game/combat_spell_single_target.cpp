@@ -3241,10 +3241,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual bool   begin_casting();
-	virtual void   begin_remote_casting(std::list<t_combat_target> const& targets)
-	{
-		m_battlefield.begin_spell(0);
-	}
+	virtual void   begin_remote_casting(std::list<t_combat_target> const& targets);
 	virtual void   execute(t_combat_creature& target);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 	virtual void   initiate_remote_casting();
@@ -3321,6 +3318,12 @@ bool t_town_gate::begin_casting()
 	text = replace_spell_keywords(text, *m_caster, m_spell, m_caster);
 	ok_dialog(text);
 	return false;
+}
+
+// Evidence: folded with t_self_target_spell::begin_remote_casting, an ordinary function, so this one is no inline function.
+void t_town_gate::begin_remote_casting(t_combat_target_list const& targets)
+{
+	m_battlefield.begin_spell(0);
 }
 
 VA(0x0061eaf0, 0xb2)

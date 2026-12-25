@@ -58,3 +58,9 @@ bool t_cross_campaign_carryover::write(std::streambuf& stream) const
 		m_data_buffer->write(stream);
 	return true;
 }
+
+// Evidence: folded with t_campaign_file::get_data_buffer, an ordinary function, so this one is no inline function.
+t_counted_ptr<t_memory_buffer_counted> t_cross_campaign_carryover::get_data_buffer()
+{
+	return m_data_buffer;
+}

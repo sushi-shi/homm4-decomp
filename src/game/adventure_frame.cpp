@@ -833,7 +833,7 @@ extern t_external_string const k_text_new_campaigns[k_expansion_version_count] =
 	t_external_string("new_campaign_x2"),
 };
 
-// Not exact: new_expansion_campaign or replay_turn_finish has to cost 8 tuples less.
+// Not exact: replay_turn_finish has to cost 2 tuples less, so that the empty text has its _Eos inline.
 VA(0x004a7870, 0x30b)
 void t_adventure_frame::new_campaign()
 {
@@ -2241,7 +2241,6 @@ static t_external_string const k_text_defeat_pending_plural("defeat_pending_plur
 DATA(0x00a98878)
 static t_external_string const k_text_defeat_pending_singular("defeat_pending_singular.adventure_map");
 
-// Not exact: the original costs 14 to 38 tuples less and has two calls more at the end.
 // Lets the resources and the lists of towns and armies show the player at this computer. The name is ours.
 //
 // Evidence: the game has it only expanded, in start_human_turn; of all groups of its statements only this one, as a
@@ -3511,16 +3510,15 @@ unsigned int const k_creature_cheat_count = sizeof(k_creature_cheats) / sizeof(k
 VA(0x004bb8e0, 0x231)
 void t_adventure_frame::replay_turn_finish()
 {
-	if (!m_is_replaying || m_replay_map == 0)
-		return;
-	if (dynamic_cast<t_adventure_event_playback*>(m_playback.get()) == 0)
-		return;
-	m_playback->stop();
-	attach_normal_adventure_map();
-	m_replay_map = 0;
-	m_playback = 0;
-	m_army_window->set_allow_drags(true);
-	update();
+	if (m_is_replaying && m_replay_map != 0 && dynamic_cast<t_adventure_event_playback*>(m_playback.get()) != 0)
+	{
+		m_playback->stop();
+		attach_normal_adventure_map();
+		m_replay_map = 0;
+		m_playback = 0;
+		m_army_window->set_allow_drags(true);
+		update();
+	}
 }
 
 // Evidence: key_down tests m_playback once more before both calls.
@@ -3708,7 +3706,7 @@ bool create_creature_cheat(int command, t_creature_array& army)
 	return false;
 }
 
-// Not exact: the original costs 20 to 22 tuples less.
+// Not exact: the original costs 1 to 6 tuples more and joins the ends of the last two arms.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {
@@ -3736,7 +3734,8 @@ bool t_adventure_frame::menu_click(int item)
 		switch (item)
 		{
 		case k_cheat_unlimited_movement:
-			unlimited_move();
+			if (m_selected_army != 0)
+				unlimited_move();
 			return true;
 		case k_cheat_increase_level:
 			if (m_selected_army != 0)
@@ -3786,23 +3785,25 @@ bool t_adventure_frame::menu_click(int item)
 			return true;
 		case k_cheat_win_scenario:
 		case k_cheat_lose_scenario:
-		{
-			t_counted_ptr<t_adventure_frame> frame = this; // the end of the game closes the window
+			{
+				t_counted_ptr<t_adventure_frame> frame = this; // the end of the game closes the window
 
-			game_over(item == k_cheat_win_scenario ? k_game_over_won : k_game_over_lost, m_map->get_local_player().get_team(),
-			          true);
+				game_over(item == k_cheat_win_scenario ? k_game_over_won : k_game_over_lost, m_map->get_local_player().get_team(),
+				          true);
+			}
 			return true;
-		}
+		// Dead in retail (never used): the menu of the released game has other texts for these.
+		case k_cheat_max_luck:
+			return true;
+		case k_cheat_max_morale:
+			return true;
+		case k_cheat_reveal_puzzle_map:
+			return true;
 		case k_menu_dump_entire_map_image:
 			dump_entire_map_image(*m_map, m_map_window->get_view_level());
 			return true;
 		case k_menu_verify_external_strings:
 			verify_external_strings();
-			return true;
-		// Dead in retail (never used): the menu of the released game has other texts for these.
-		case k_cheat_max_morale:
-		case k_cheat_reveal_puzzle_map:
-		case k_cheat_max_luck:
 			return true;
 		default:
 		{

@@ -5,8 +5,8 @@
 #include "battlefield_size.h"
 #include "enum_operators.h"
 #include "resource_traits.h"
+#include "screen_point.h"
 #include "streambuf_operators.h"
-#include "streambuf_screen_point.h"
 #include "va.h"
 
 DATA(0x00982170)

@@ -1559,9 +1559,11 @@ t_missile_type t_hero::get_missile_type() const
 VA(0x0072e230, 0x75e)
 bool t_hero::write(std::streambuf& stream) const
 {
+	int i;
+
 	write_header(stream);
 	put(stream, m_alignment);
-	for (int i = 0; i < k_artifact_slot_count; i++)
+	for (i = 0; i < k_artifact_slot_count; i++)
 		m_artifacts[i].write(stream);
 	write_string16(stream, m_biography);
 	put<short>(stream, m_biography_id);
@@ -1595,7 +1597,7 @@ bool t_hero::write(std::streambuf& stream) const
 	put<char>(stream, m_sphinx_count);
 	put<char>(stream, m_is_imprisoned);
 	put(stream, m_was_named_by_map);
-	if (m_nobility_town == 0)
+	if (!m_nobility_town)
 		write_adventure_global_id(stream, 0);
 	else
 		write_adventure_global_id(stream, m_nobility_town->get_global_id());
@@ -1605,9 +1607,9 @@ bool t_hero::write(std::streambuf& stream) const
 	put<char>(stream, m_ai_importance);
 	put<char>(stream, m_max_experience_flag);
 
-	bool result = write_string16(stream, m_ranged_model_name) && write_string16(stream, m_model_name);
-
-	return result;
+	if (!write_string16(stream, m_ranged_model_name) || !write_string16(stream, m_model_name))
+		return false;
+	return true;
 }
 
 VA(0x0072e990, 0xb46)
@@ -1694,7 +1696,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 20)
 		m_is_imprisoned = false;
 	else
-		m_is_imprisoned = get<char>(stream) != 0;
+		m_is_imprisoned = get<unsigned char>(stream) != 0;
 	if (version < 8)
 		m_was_named_by_map = false;
 	else
@@ -1733,7 +1735,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 22)
 		m_max_experience_flag = false;
 	else
-		m_max_experience_flag = get<char>(stream) != 0;
+		m_max_experience_flag = get<unsigned char>(stream) != 0;
 	if (version < 23)
 	{
 		if (m_biography_id > -1)

@@ -2327,6 +2327,8 @@ void t_combat_window::new_game()
 	launch_new_game(map);
 }
 
+// Retail bug: in a network game the others get the loaded map in place of theirs. Nobody asks them,
+// or whether it is a game of the same players. The same goes for t_adventure_frame::load_game.
 VA(0x006321f0, 0xf2)
 void t_combat_window::load_game()
 {

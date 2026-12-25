@@ -9,7 +9,7 @@ t_adventure_object::clone() const	29d173bb468f	equal to 2002
 t_adventure_object::destroy()	60bfff9fdac1	equal to 2002
 t_adventure_object::find_adjacent_space(t_adv_map_point &, const t_creature_array &, bool, t_handler_2<const t_adv_map_point &, bool &>) const	25ed655a3cd4	equal to 2002
 t_adventure_object::find_adjacent_space(t_adv_map_point &, const t_creature_array &, t_handler_2<const t_adv_map_point &, bool &>) const	37da63f788cc	equal to 2002
-t_adventure_object::find_nearby_space(t_adv_map_point &, const t_creature_array &) const	7fb3d7637323	compiled: all 19 calls, left 3 bytes at each use of `subject`, which passes 0x80 of the frame in 2002, and 12 bytes in front of the loop, not known
+t_adventure_object::find_nearby_space(t_adv_map_point &, const t_creature_array &) const	53153be10e58	equal to 2002 with a local in the loop that nothing reads, set from a member of the object (15 bytes; the map is our reading, any 4 bytes near its start fit), and with army_clone for subject, whose place in the frame says that it had another name (clone, actor, object fit too); before: compiled: all 19 calls, left 3 bytes at each use of `subject`, which passes 0x80 of the frame in 2002, and 12 bytes in front of the loop, not known
 t_adventure_object::float_object()	cabc2894a6bc	equal to 2002
 t_adventure_object::get_adventure_frame() const	cd8292183573	equal to 2002
 t_adventure_object::get_adventure_object()	53dedd0ef0a7	equal to 2002

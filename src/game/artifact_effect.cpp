@@ -32,7 +32,7 @@ namespace
 		t_effect<t_artifact_effect, k_artifact_effect_creature_attack>::create,
 		t_effect<t_damage_bonus_base, k_artifact_effect_magic_weapon>::create,
 		t_effect<t_combat, k_artifact_effect_defense>::create,
-		t_effect<t_combat, k_artifact_effect_creature_defense>::create,
+		t_effect<t_combat, k_artifact_effect_demon_slayer>::create,
 		t_effect<t_combat, k_artifact_effect_unknown_12>::create,
 		t_effect<t_combat, k_artifact_effect_unknown_14>::create,
 		t_fragment::create,

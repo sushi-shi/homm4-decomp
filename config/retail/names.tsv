@@ -1590,7 +1590,7 @@ rva	kind	unit	name
 0x5961c4	data	-	??_8t_outpost@@7Bt_adventure_object@@@
 0x596574	data	-	??_7t_town_prison_window@@6Bt_window@@@
 0x5965e0	data	-	??_7t_town_prison_window@@6Bt_adventure_frame_listener@@@
-0x596658	data	town_window	_k_scale_per_pixel
+0x596658	data	-	__real@8@3ff4ccccccccccccd000
 0x5966bc	data	-	??_7t_town_window@@6Bt_adventure_frame_listener@@@
 0x5966d8	data	-	??_7t_town_window@@6Bt_network_message_processor@@@
 0x5966e4	data	-	??_7t_town_window@@6Bt_window@@@

@@ -595,18 +595,18 @@ void t_mini_map_renderer::t_impl::on_terrain_changed(t_vector_set<t_map_point_2d
 {
 	t_vector_set<t_map_point_2d>::const_iterator point = points.begin();
 
-	if (point == points.end())
-		return;
+	if (point != points.end())
+	{
+		t_screen_rect rect = m_renderer.get_tile_rect(*point);
 
-	t_screen_rect rect = m_renderer.get_tile_rect(*point);
+		for (++point; point != points.end(); ++point)
+			rect = get_extent(rect, m_renderer.get_tile_rect(*point));
 
-	for (++point; point != points.end(); ++point)
-		rect = get_extent(rect, m_renderer.get_tile_rect(*point));
+		t_screen_rect view_rect(t_screen_point(0, 0), m_view_size);
 
-	t_screen_rect view_rect(t_screen_point(0, 0), m_view_size);
-
-	if (intersect(rect, view_rect))
-		dirty(intersection(rect, view_rect));
+		if (intersect(rect, view_rect))
+			dirty(intersection(rect, view_rect));
+	}
 }
 
 void t_mini_map_renderer::t_impl::on_visibility_changed(int team, int level, t_vector_set<t_map_point_2d> const& points)

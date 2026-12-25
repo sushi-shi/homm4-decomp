@@ -5746,7 +5746,6 @@ constant	k_town_type_set_version	src/game/town_type_set.cpp	-
 constant	-::k_highlight_brightness	src/game/town_window.cpp	-
 constant	-::k_library_count	src/game/town_window.cpp	-
 constant	-::k_mage_guild_count	src/game/town_window.cpp	-
-constant	-::k_scale_per_pixel	src/game/town_window.cpp	-
 constant	k_buy_boat	src/game/town_window.cpp	-
 constant	k_buy_heroes_not_owner	src/game/town_window.cpp	-
 constant	k_cannot_build_boat_in_enemy	src/game/town_window.cpp	-

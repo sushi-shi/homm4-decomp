@@ -176,6 +176,8 @@ void t_sanctuary::process_new_day()
 	}
 }
 
+// Retail bug: it does not ask can_act(). In the turn of another player of a network game it seems
+// to work, and with the next map from that player all is as before.
 VA(0x0080b890, 0x170)
 void t_sanctuary::left_double_click(t_mouse_event const& event, t_adventure_frame* frame)
 {

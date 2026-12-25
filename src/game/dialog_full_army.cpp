@@ -358,6 +358,7 @@ static bool can_create_army(t_creature_array& army, t_adv_map_point& position)
 	return object->find_adjacent_space(position, army, false);
 }
 
+// Retail bug: a hero who governs a town by Nobility loses it here, as in receive_booty().
 VA(0x006b6250, 0x40d)
 void receive_full_army(t_adventure_frame* frame, t_adventure_map* map, t_network_message* message)
 {

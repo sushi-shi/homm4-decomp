@@ -205,6 +205,9 @@ void t_dialog_necromancy::create_resurrection(t_screen_point const& origin)
 	}
 }
 
+// Retail bug: if only one of the two skills had a result, the hero with the other one is sent, too.
+// post_combat_victor() asks for that only at its own computer, so the other player reads "raises 0"
+// beside an empty picture.
 VA(0x006c8260, 0x2d8)
 void send_necromancy_results(t_player* player, t_hero* healer, t_creature_array const& resurrected, t_hero* necromancer,
                              t_creature_array const& undead)

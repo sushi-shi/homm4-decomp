@@ -3,6 +3,8 @@
 /result*
 /src/game/Debug/
 /src/game/Release/
+/src/libraries/*_Debug/
+/src/libraries/*_Release/
 /src/zlib/Debug/
 /src/zlib/Release/
 *.ncb

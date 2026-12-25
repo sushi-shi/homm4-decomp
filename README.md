@@ -83,14 +83,15 @@ The scores of each function are in [config/match_baseline.tsv](config/match_base
 ## Branches
 
 ```text
-decomp-complete-3.0 (you are here)
+decomp-complete-3.0 (you are here) --homm4 clean--> source-complete-3.0
 ```
 
 - [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0#branches) — Complete 3.0 `heroes4.exe` (Dec 2002), VC6 SP5
+- [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) — the same program as ordinary C++ to read and build, without the decompilation's marks and tools. It is [generated](docs/tooling/clean-source.md) from this branch
 
 The other branches will follow those of
-[homm3-decomp](https://github.com/sushi-shi/homm3-decomp#branches): the same
-source without the tools, small improvements to it, and ports to other systems.
+[homm3-decomp](https://github.com/sushi-shi/homm3-decomp#branches): small
+improvements to the source, and ports to other systems.
 
 ## Pinned executables
 

@@ -41,9 +41,9 @@ although the code there is the same.
   two small files in [src/libraries](../src/libraries) for them.
 - **A few C files.** The original was linked with the network library of
   GameSpy, but never calls it, so only some data of it is left. The files
-  `gamespy_*.c` in [src/game](../src/game) have that data. The functions in
-  them are placeholders: they only name what the lost ones called, because
-  the linker counts such names. Only the exact build has these files.
+  `gamespy_*.c` in [src/game](../src/game) have that data. The rest of them
+  is a placeholder: it only names what the lost functions called, because the
+  linker counts such names. Only the exact build has these files.
 
 ## Changes after the link
 
@@ -75,9 +75,9 @@ build used two versions of the compiler. These options repeat that:
 
 ```sh
 cmake -S . -B build/exact -G Ninja -DHOMM4_EXACT=ON \
-  -DHOMM4_MSVC_DIR=/path/to/msvc6-sp5 \
-  -DHOMM4_DIRECTX_DIR=/path/to/directx-8.0 \
-  -DHOMM4_MSVC_SP3_DIR=/path/to/msvc6-sp3 \
+  -DHOMM4_MSVC_DIR=/path/to/homm4-toolchain-vc6-sp5/msvc \
+  -DHOMM4_DIRECTX_DIR=/path/to/homm4-toolchain-directx-8.0/directx \
+  -DHOMM4_MSVC_SP3_DIR=/path/to/homm3-toolchain-vc6-sp3/msvc \
   -DHOMM4_MSVCRT=/path/to/MSVCRT-6.00.8797.DLL \
   -DHOMM4_FAKETIME_LIB=/path/to/libfaketime.so.1 \
   -DHOMM4_GAME_EXE=/path/to/heroes4.exe

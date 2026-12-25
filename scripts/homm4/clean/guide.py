@@ -96,7 +96,7 @@ Which files the game reads, and the function that reads each. The [archives](arc
 | `storm.h4r`, `storm_override.h4r` | 124, 1,142 | The Gathering Storm |
 | `x2.h4r`, `x2_override.h4r` | 220, 2,121 | Winds of War |
 """, only=("Formats",), columns=("Rust", "read", "there and back"),
-        drop=("Two columns say", "**read**:", "**there and back**:", "addresses are", "campaign_editor.exe", "the campaign editor", "heroes4.exe does not name")),
+        drop=("Two columns say", "**read**:", "**there and back**:", "Nothing was", '"No" says', "The gzip around", "addresses are", "campaign_editor.exe", "the campaign editor", "heroes4.exe does not name")),
     "docs/formats/archives.md": Page("docs/formats/archives.md", """# Archives
 
 [File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md)

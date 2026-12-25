@@ -657,20 +657,24 @@ namespace
 
 		virtual bool visit_spell(t_artifact_prop::t_single_spell& effect);
 
-		std::string get_message() const
-		{
-			return m_message;
-		}
-		bool used() const
-		{
-			return m_used;
-		}
+		std::string get_message() const;
+		bool        used() const;
 
 	protected:
 		t_hero&     m_hero;
 		std::string m_message; // a line for each spell
 		bool        m_used;
 	};
+
+	inline std::string t_parchment_visitor::get_message() const
+	{
+		return m_message;
+	}
+
+	inline bool t_parchment_visitor::used() const
+	{
+		return m_used;
+	}
 }
 
 DATA(0x00abad58)

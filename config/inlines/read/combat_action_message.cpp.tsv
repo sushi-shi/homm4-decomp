@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_action_message::clear()	f2626d98855f	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_combat_action_message::get_creature() const	c777a7a23974	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_combat_action_message::get_priority() const	c8644e629241	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_combat_action_message::get_text() const	753c7529386f	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_combat_action_message::is_displayable() const	d7f10fa5865b	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_combat_action_message::set_creature(const t_combat_creature &)	51cafe12f220	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_combat_action_message::set_priority(t_combat_action_message_priority)	942e448400cd	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_combat_action_message::set_text(const std::string &)	ef41931f8314	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_combat_action_message::t_combat_action_message()	cf45da832d3c	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_combat_action_message::t_combat_action_message(const t_combat_creature &, const std::string &, t_combat_action_message_priority)	99281bd1cb54	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

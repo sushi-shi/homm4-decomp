@@ -220,11 +220,11 @@ public:
 	void nature();
 	void might();
 
-private:
 	void common(t_counted_ptr<t_requires> requirements[k_town_building_count]);
 	void magic_guild(t_counted_ptr<t_requires> requirements[k_town_building_count]);
 	void set_legal(std::bitset<k_town_building_count>& legal, t_counted_ptr<t_requires> requirements[k_town_building_count]);
 
+private:
 	t_counted_ptr<t_requires> m_village_hall;
 	t_counted_ptr<t_requires> m_town_hall;
 	t_counted_ptr<t_requires> m_city_hall;
@@ -3209,7 +3209,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 	}
 	else if (type == k_path_search_caravan)
 	{
-		if (point.state != 0)
+		if (point.state != k_army_path_on_land)
 			return;
 		if (!same_team(finder.get_army()->get_owner(), get_owner()))
 			return;

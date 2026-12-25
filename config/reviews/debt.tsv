@@ -2,7 +2,6 @@
 kind	file	text	reason
 proven name	src/game/abstract_town.cpp	invalid bitset<N> position	The text stands in <bitset> of the library.
 proven name	src/game/network_session.cpp	*	Complete has no t_network_session: t_network_manager took its place, and this unit holds other functions.
-proven name	src/game/script_action_type.cpp	t_script_context	Only available() uses it, which says to an editor what a script may contain. The linker left it out.
 same function twice	src/game/adventure_events_destroy_caravan.cpp	*	The type information of the game gives the two events no common base below t_adventure_event_base: each has its own body, and LINK folded them.
 same function twice	src/game/cloud_animation.cpp	*	The type information of the game gives the two animations no common base with this function.
 same function twice	src/game/password_entry_listener.cpp	*	The type information of the game gives the two listeners no common base but t_network_message_processor.
@@ -30,6 +29,65 @@ device for the inliner	src/game/chat_window.cpp	std::string*line;*	Nobody reads 
 device for the inliner	src/game/dialog_network_join.cpp	t_counted_ptr<t_window>*unused;*	Nobody reads it, but the game sets it to zero at 0x6d3d38.
 device for the inliner	src/game/dialog_network_setup.cpp	t_counted_ptr<t_window>*unused;*	Nobody reads it, but the game sets it to zero at 0x6e329c and releases it at 0x6e48a8.
 device for the inliner	src/game/main_menu.cpp	t_saved_game_header*header;*	Nobody reads it, but the game constructs it at 0x770921.
+device for the inliner	include/game/adventure_enemy_marker.h	int*index*=*calculate_data_index(point);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adv_altar.cpp	std::vector<t_hero*>*denied_heroes;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/adv_artifact.cpp	std::string*name*=*m_artifact.get_name(false);*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adv_keymaster_tent.cpp	t_creature_array&*creatures*=*army->get_creatures();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*option->cost***max_count;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_enemy_marker.cpp	t_adv_map_point*new_position;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_frame.cpp	bool*has_bitmaps*=*false;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_map.cpp	std::string*name;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/adventure_map_window.cpp	t_counted_ptr<t_army_mover>*mover;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_path_finder.cpp	bool*is_computer*=*owner*!=*0*?*owner->is_computer()*:*false;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/army_dialog_base.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/army_dialog_base.cpp	int*player_number*=*map->get_local_player_number();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/battlefield.cpp	t_cached_ptr<t_bitmap_group>*bitmaps;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/battlefield.cpp	t_map_point_2d*target_center;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/battlefield.cpp	t_handler_1<t_combat_creature&>*handler;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/battlefield.cpp	t_map_point_2d*other_center;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	std::string*name;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/castle_window.cpp	t_counted_ptr<t_skill_icon>*icon_window;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/castle_window.cpp	std::vector<t_creature_ability>*abilities*=*traits.ability_list;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/combat_ai_melee_action.cpp	t_ai_combat_data_cache&*cache*=*battlefield.get_data_cache();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_ai_melee_action.cpp	t_battlefield&*battlefield*=*creature.get_battlefield();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_ai_ranged_area_action.cpp	t_battlefield&*battlefield*=*m_battlefield;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_obstacle_placer.cpp	t_map_point_2d*offset;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_obstacle_placer.cpp	t_map_point_2d*last_offset(-1,*-1);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_window.cpp	t_battlefield**battlefield*=*saved_combat.get_battlefield();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_window.cpp	t_cached_ptr<t_sound>*sound;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/compound_object.cpp	t_screen_point*displacement;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/dialog_score.cpp	t_screen_point*origin(0,*0);*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/fireball.cpp	t_counted_ptr<t_combat_creature>*target;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/fireball.cpp	std::string*reason;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/heroes4.cpp	t_counted_ptr<t_window>*unused_window;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/kingdom_overview_window.cpp	t_screen_point*position;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/kingdom_overview_window.cpp	t_creature_array&*garrison*=*town->get_garrison();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/mass_spell.cpp	t_counted_ptr<t_combat_creature>*target;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/mass_spell.cpp	std::string*reason;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/mass_spell.cpp	std::string*reason;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/mine.cpp	std::string*unused_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_dialog.cpp	t_string_vector*missing_campaigns;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_point*offset;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_counted_ptr<t_window>*window;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_options_dialog.cpp	std::string*text;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_point*player_box_point;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_rect*name_text_rect;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_rect*difficulty_rect;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_rect*guard_rect;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_rect*alignment_banner_rect;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_rect*team_number_rect;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*get_caster()->belongs_to_defender();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/resurrection_spell.cpp	std::string*reason;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/spell_sparks.cpp	std::string*text;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town.cpp	t_skill_set*required_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town.cpp	t_skill_set*excluded_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town_window.cpp	t_screen_point*position;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town_window.cpp	t_screen_point*offset;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town_window.cpp	std::string*text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/war_institute.cpp	std::string*name;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 true or false as number	src/game/adv_altar.cpp	*is_denied == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adv_mana_vortex.cpp	*all_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adv_obelisk.cpp	*m_visited[[]number] != true*	The game compares with 1 there, and with the plain condition its code would be another.
@@ -57,6 +115,7 @@ declared in a source	src/game/dialog_combat_options.cpp	k_text_*	The header of i
 declared in a source	src/game/spellbook_window.cpp	k_arrow_button_bitmaps	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/adv_medicine_wagon.cpp	k_text_and	keyword_replacer has it, but adventure_frame has another text of that name and includes keyword_replacer.h.
 true or false as number	include/game/image_sequence.h	*(g_disable_* == true*	The game compares with 1 there, and with the plain condition the code of simple_adv_object_image and stationary_combat_object would be another.
+only set	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show it in is_valid_drag_drop: one more call of 11 bytes before that of get_data, and one more local in the frame.
 bare number:file version	*	*	What a version of a file brought stands in the code behind the comparison; a name could only repeat the number.
 bare number:geometry	*	*	A place or a size on the screen or on the map: the name beside the number says what it measures. The sizes of a whole screen have a detail of their own and are counted.
 true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*	Two functions of the debug build of 2002 have their size only with it, and the third stands beside them.

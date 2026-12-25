@@ -21,7 +21,6 @@
 #include "va.h"
 
 int const k_map_version = 1;
-int const k_version = 2;
 
 VA(0x0063cf80, 0xf4)
 t_creature::t_creature()

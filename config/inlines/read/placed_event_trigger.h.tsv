@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adv_object_pandoras_box::t_adv_object_pandoras_box(const std::string &)	b4f911769096	names1	read beside 2002, nothing lost
+t_placed_event_base::get_event_name() const	1c86e821a02f	names1	read beside 2002, nothing lost
+t_placed_event_base::t_placed_event_base(const std::string &)	b4f911769096	names1	read beside 2002, nothing lost
+t_placed_event_trigger::t_placed_event_trigger(const std::string &)	b4f911769096	names1	read beside 2002, nothing lost

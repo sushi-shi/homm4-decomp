@@ -24,7 +24,6 @@
 #include "va.h"
 
 static int const k_score_multiplier = 5;
-static int const k_maximum_score = 5000;
 
 DATA(0x00ab8340)
 static t_bitmap_group_cache const k_bitmaps("dialog.campaign_score");
@@ -100,7 +99,7 @@ void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
 	}
 	m_average = m_score / i;
 	m_score = m_average * k_score_multiplier;
-	m_creature = get_rank_creature(m_score, k_maximum_score);
+	m_creature = get_rank_creature(m_score, k_max_campaign_score);
 }
 
 VA(0x0067e6d0, 0x1df)

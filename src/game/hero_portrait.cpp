@@ -386,6 +386,9 @@ DATA(0x00abd628)
 static t_bitmap_pool g_large_portraits(g_bitmap_82_cache, k_portraits, k_portraits + k_hero_portrait_count);
 DATA(0x00abd600)
 static std::bitset<k_hero_portrait_count> g_available_portraits;
+// Evidence: it lies in .bss in front of the variables of get_dead_portrait.
+DATA(0x00abd6c8)
+static bool g_available_portraits_are_known = false;
 
 VA(0x0073bac0, 0x10)
 int find_hero_portrait(std::string const& keyword)
@@ -410,10 +413,10 @@ int get_hero_portrait_count()
 VA(0x0073bb30, 0x10d)
 t_cached_ptr<t_bitmap_layer> get_dead_portrait(int size)
 {
+	DATA(0x00abd6cc)
+	static int portrait_id = 0;
 	DATA(0x00abd6d0)
 	static bool is_found = false;
-	DATA(0x00abd6cc)
-	static int portrait_id;
 
 	if (!is_found)
 	{
@@ -435,14 +438,12 @@ bool is_hero_portrait_available(int portrait_id)
 VA(0x0073bc90, 0x12a)
 void initialize_available_portraits()
 {
-	DATA(0x00abd6c8)
-	static bool is_initialized = false;
 	unsigned int i;
 	unsigned int j;
 
-	if (is_initialized)
+	if (g_available_portraits_are_known)
 		return;
-	is_initialized = true;
+	g_available_portraits_are_known = true;
 	g_available_portraits.set();
 	if (get_installed_expansion() < 1)
 	{

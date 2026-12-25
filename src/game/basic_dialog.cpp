@@ -234,8 +234,11 @@ void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_s
 		if (size.right > 0)
 			window_rect += t_screen_point((size.width() - window_rect.width()) / 2, 0);
 		m_title_window->move(window_rect, true);
-		if (window_rect.bottom > rect.top)
-			rect.top = window_rect.bottom;
+
+		int bottom = window_rect.bottom;
+
+		if (bottom > rect.top)
+			rect.top = bottom;
 	}
 	if (m_text != 0)
 	{
@@ -250,10 +253,13 @@ void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_s
 		m_text->move(window_rect, true);
 		rect.top += m_text_background->get_height() + k_text_spacing;
 	}
+	int max_width = limits.width() - get_left_border() - get_right_border();
+
 	arrange_display_windows(m_display_windows.begin(), m_display_windows.end(), m_captions.begin(), m_captions.end(),
-	                        rect, with_sizes, limits.width() - get_left_border() - get_right_border());
+	                        rect, with_sizes, max_width);
 
 	t_screen_point extent;
+	t_screen_point position; // Dead in retail (never used)
 
 	extent = find_extent(m_buttons.begin(), m_buttons.end());
 	arrange(m_buttons.begin(), m_buttons.end(), extent, k_button_spacing, rect, k_align_bottom);
@@ -342,6 +348,7 @@ static int arrange_display_window_line(t_window_list::iterator begin, t_window_l
                                        t_screen_rect& rect, bool with_sizes)
 {
 	t_screen_point extent;
+	t_screen_point position; // Dead in retail (never used)
 	t_screen_point caption_extent;
 	int            result = 0;
 	int            width;

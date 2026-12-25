@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+dump_profile_markers()	d5b2078d34fa	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+enable_profiling(bool)	70b51d3e52e0	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+profiling_is_enabled()	569c2c6dbc86	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_compare_profiles::operator()(const t_profile_marker *, const t_profile_marker *)	816cac5dbc4d	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_profile_marker::t_profile_marker(const std::string &, const std::string &)	3c8a3329a463	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_profile_marker::update(long)	12e163d5fa09	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_profile_timer::start()	5f715fd45fc5	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_profile_timer::stop()	211dccfa3bb6	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_profile_timer::t_profile_timer(t_profile_marker &, bool)	4d69b10803c5	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_profile_timer::~t_profile_timer()	715b0906416a	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

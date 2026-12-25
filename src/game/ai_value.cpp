@@ -864,7 +864,7 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 
 		if (hero == 0)
 			continue;
-		if (hero->get_primary_skill_count() >= 5)
+		if (hero->get_primary_skill_count() >= k_primary_skill_limit)
 			continue;
 		if (object != 0 && hero->has_visited(*object))
 			continue;
@@ -1916,8 +1916,8 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		t_hero* hero = best_stack->get_hero();
 
 		// Retail bug: it is always the first artifact that goes into the backpack.
-		if (hero == 0 || current.get_slot() == -1 || current.get_slot() == k_artifact_slot_potion || best_query.is_rejected
-		    || !hero->equip(current))
+		if (hero == 0 || current.get_slot() == k_artifact_slot_none || current.get_slot() == k_artifact_slot_potion
+		    || best_query.is_rejected || !hero->equip(current))
 			best_stack->add_to_backpack(artifact, 32000);
 		assert(loop_count++ < 100);
 	}

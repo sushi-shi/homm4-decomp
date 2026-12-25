@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_bitmap_layer_cache_window::set_bitmap(const t_cached_ptr<t_bitmap_layer> &, bool)	b8312f8ae216	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_bitmap_layer_cache_window::set_bitmap(const t_cached_ptr<t_bitmap_layer> &, t_screen_point)	b8312f8ae216	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_bitmap_layer_cache_window::t_bitmap_layer_cache_window(const t_cached_ptr<t_bitmap_layer> &, t_screen_point, t_window *, bool)	529cb3db43a7	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

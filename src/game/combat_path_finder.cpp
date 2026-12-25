@@ -2,6 +2,7 @@
 #include "precompiled.h"
 #include "combat_path_finder.h"
 
+#include <assert.h>
 #include <memory.h>
 
 #include "angle.h"
@@ -89,10 +90,12 @@ void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_poi
 	}
 }
 
+// Evidence: the places of the two asserts and the lengths of their conditions are those of the debug build, the words are ours.
 VA(0x0060CAE0, 0x120)
 void t_combat_path_finder::tower_initialization()
 {
 	t_map_point_2d position;
+	t_battlefield& battlefield = m_creature->get_battlefield(); // Dead in retail (never read).
 	int            size = m_creature->get_footprint_size();
 	t_map_rect_2d  rect;
 	t_map_point_2d step;
@@ -102,6 +105,8 @@ void t_combat_path_finder::tower_initialization()
 	t_stationary_combat_object* tower = m_creature->get_tower();
 	int                         tower_size;
 
+	assert(tower != 0);
+	assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 	position = tower->get_cell_position();
 	tower_size = tower->get_footprint_size();
 
@@ -350,6 +355,8 @@ void t_combat_path_finder::generate_paths()
 			{
 				if (data.is_reached)
 					continue;
+				// Evidence: place and length are those of the debug build, the words are ours.
+				assert(old_data.is_in_attack_reach);
 
 				int distance = old_data.attack_distance + (direction & 1) + 2;
 

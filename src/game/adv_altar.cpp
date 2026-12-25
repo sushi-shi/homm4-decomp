@@ -26,7 +26,6 @@
 
 namespace
 {
-	int const   k_maximum_primary_skills = 5;
 	int const   k_random_map_version = 1;
 	float const k_base_value = 100.0f;
 
@@ -119,7 +118,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 		are_dead = false;
 		if (hero->get_skill(skill) == k_mastery_none)
 		{
-			if (hero->get_primary_skill_count() >= k_maximum_primary_skills)
+			if (hero->get_primary_skill_count() >= k_primary_skill_limit)
 			{
 				is_denied = true;
 				continue;
@@ -188,7 +187,7 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 
 		if (mastery == k_mastery_none)
 		{
-			if (!ai_wants_primary_skill(hero, m_skill, &army) || hero->get_primary_skill_count() >= k_maximum_primary_skills)
+			if (!ai_wants_primary_skill(hero, m_skill, &army) || hero->get_primary_skill_count() >= k_primary_skill_limit)
 				continue;
 
 			t_skill skill(m_skill, enum_add(mastery, 1));
@@ -258,7 +257,7 @@ float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& ar
 
 		if (mastery == k_mastery_none)
 		{
-			if (ai_wants_primary_skill(hero, m_skill, &army) && hero->get_primary_skill_count() < k_maximum_primary_skills)
+			if (ai_wants_primary_skill(hero, m_skill, &army) && hero->get_primary_skill_count() < k_primary_skill_limit)
 			{
 				t_skill skill(m_skill, enum_add(mastery, 1));
 				float   value = ai_value_of_skill_increase(hero, skill, &army, true) + k_base_value;

@@ -68,7 +68,7 @@ inline void set_help(std::string* help, std::string const& text)
 
 VA(0x005b57e0, 0x200)
 inline void set_help(std::string* help, t_abstract_combat_creature const& creature, std::string const& singular,
-                            std::string const& plural)
+                     std::string const& plural)
 {
 	if (help != 0)
 	{
@@ -747,6 +747,9 @@ static bool check_resistance(t_abstract_combat_creature const* caster, t_spell s
 	return true;
 }
 
+// Retail bug: the power of the old spell is looked up under the number of the new one, not of its
+// effect. Immortality has the effect of the Guardian Angel and finds 0 there, so it can be cast on
+// a creature that has a stronger Guardian Angel, which it replaces.
 VA(0x005b5d10, 0x1e1)
 static bool check_existing(t_abstract_combat_creature const* caster, t_spell spell,
                            t_abstract_combat_creature const& target, std::string* help)

@@ -157,6 +157,89 @@ src/game/cached_grail_data_source.cpp	1	0	-
 include/game/cached_ptr.h	25	0	-
 include/game/campaign_file.h	1	0	-
 src/game/campaign_file.cpp	8	0	comments
+include/game/campaign_file_header.h	2	0	-
+src/game/campaign_file_header.cpp	49	0	five headings "Dead in retail" and one "never used" ended with a colon
+include/game/campaign_file_ref.h	3	0	-
+src/game/campaign_file_ref.cpp	14	0	-
+include/game/campaign_position_choice.h	8	0	-
+src/game/campaign_position_choice.cpp	4	0	-
+src/game/campaign_position_choice_dialog.cpp	2	0	layout: the namespace indented; the right click shows the name, not the story of the hero: said there
+include/game/campfire.h	0	0	-
+src/game/campfire.cpp	5	0	-
+include/game/can_cast.h	0	0	-
+src/game/can_cast.cpp	35	0	new Retail bug: Immortality replaces a stronger Guardian Angel (check_existing)
+include/game/caravan.h	6	0	-
+src/game/caravan.cpp	9	0	-
+include/game/caravan_memory_cache.h	0	0	-
+src/game/caravan_memory_cache.cpp	16	0	-
+include/game/caravan_set.h	1	0	-
+src/game/caravan_set.cpp	8	0	-
+include/game/carryover_data.h	5	0	the hero lists are heaps: said at the members
+src/game/carryover_data.cpp	37	1	new Retail bug: append and distribute_human_heroes break the heaps; k_town_none and k_hero_class_none for -1
+include/game/carryover_hero.h	0	0	-
+src/game/carryover_hero.cpp	5	0	-
+include/game/castle_gate.h	1	0	-
+src/game/castle_gate.cpp	22	0	layout: the namespace indented
+include/game/castle_window.h	0	0	-
+src/game/castle_window.cpp	10	0	k_icon_stats_27 is never read; the movement is in cells: both said now
+include/game/center_map_window.h	0	0	-
+include/game/chain_lightning.h	0	0	-
+src/game/chain_lightning.cpp	11	0	layout: the namespace indented
+include/game/chat_window.h	3	0	-
+src/game/chat_window.cpp	26	0	the picture has a button to close the window that the game does not make: said there
+include/game/cheat_commands.h	0	0	-
+src/game/cheats.cpp	4	0	-
+include/game/check_artifact_influence.h	0	0	-
+src/game/check_artifact_influence.cpp	18	0	-
+include/game/circle_calculator.h	4	0	-
+src/game/circle_calculator.cpp	0	0	-
+include/game/clickable_text.h	0	0	-
+include/game/clip_list.h	7	0	-
+src/game/clip_list.cpp	28	0	-
+include/game/cloud_animation.h	0	0	-
+src/game/cloud_animation.cpp	8	0	layout: the namespace and a switch
+include/game/color_count.h	0	0	-
+src/game/color_count.cpp	1	0	-
+include/game/color_cube.h	1	0	-
+src/game/color_cube.cpp	6	0	read only, somebody else held it; layout: the namespace is not indented
+include/game/color_sum.h	3	0	-
+src/game/color_sum.cpp	5	0	-
+include/game/combat_action_message.h	0	0	-
+src/game/combat_action_message.cpp	10	0	-
+include/game/combat_action_message_displayer.h	1	0	-
+src/game/combat_action_message_displayer.cpp	4	0	-
+include/game/combat_actor.h	10	0	-
+src/game/combat_actor.cpp	46	0	get_spell_origin has "<< 3" where get_half_footprint_size stands ready; 2002 has it so
+include/game/combat_actor_action.h	0	0	-
+src/game/combat_actor_action.cpp	2	0	-
+include/game/combat_actor_model.h	6	0	-
+src/game/combat_actor_model.cpp	5	0	-
+include/game/combat_actor_model_cache.h	0	0	-
+src/game/combat_actor_model_cache.cpp	25	0	-
+include/game/combat_actor_model_definition.h	7	0	-
+src/game/combat_actor_model_definition.cpp	3	0	-
+include/game/combat_ai.h	2	0	-
+src/game/combat_ai.cpp	23	0	read only, somebody else held it; layout: the namespace is not indented
+include/game/combat_ai_defend_action.h	1	0	-
+src/game/combat_ai_defend_action.cpp	2	0	-
+include/game/combat_ai_melee_action.h	3	0	-
+src/game/combat_ai_melee_action.cpp	26	0	new Retail bug: the angle to a target that cannot be reached is always 0 (constructor)
+include/game/combat_ai_move_action.h	1	0	-
+src/game/combat_ai_move_action.cpp	8	0	-
+include/game/combat_ai_ranged_area_action.h	1	0	-
+src/game/combat_ai_ranged_area_action.cpp	2	0	-
+include/game/combat_ai_ranged_single_action.h	1	0	-
+src/game/combat_ai_ranged_single_action.cpp	4	0	-
+include/game/combat_ai_spell_single_action.h	1	0	-
+src/game/combat_ai_spell_single_action.cpp	2	0	-
+include/game/combat_ai_wait_action.h	1	0	-
+src/game/combat_ai_wait_action.cpp	2	0	-
+include/game/combat_castle.h	2	0	-
+src/game/combat_castle.cpp	2	0	-
+include/game/combat_context.h	9	0	-
+include/game/combat_context_adv_object.h	0	0	-
+include/game/combat_context_army.h	0	0	-
+src/game/combat_context_army.cpp	6	0	-
 
 # 4: combat_context_coliseum to default_artifacts
 include/game/combat_escape_data.h	3	1	public members, and getters that only report_combat_results uses

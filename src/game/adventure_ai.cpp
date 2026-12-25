@@ -3528,7 +3528,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 	return result.first->second;
 }
 
-// This one and the next are only expanded in retail.
+// Dead in retail (never called): only the stacks and the towns are asked for.
 float t_adv_ai_data_cache::get_ai_value(t_creature_array const* army)
 {
 	typedef std::map<t_creature_array const*, float> t_value_map;
@@ -3541,6 +3541,7 @@ float t_adv_ai_data_cache::get_ai_value(t_creature_array const* army)
 	return result.first->second;
 }
 
+// Only expanded in the game.
 float t_adv_ai_data_cache::get_ai_value(t_town const* town)
 {
 	typedef std::map<t_town const*, float> t_value_map;

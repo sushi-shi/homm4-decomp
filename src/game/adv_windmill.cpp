@@ -47,11 +47,13 @@ t_adv_windmill::t_adv_windmill(std::string const& model_name)
 	reset();
 }
 
+// Dead in retail (never called).
 t_material t_adv_windmill::get_material() const
 {
 	return m_production.material;
 }
 
+// Dead in retail (never called).
 int t_adv_windmill::get_production()
 {
 	return m_production.amount;

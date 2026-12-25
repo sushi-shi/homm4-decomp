@@ -532,6 +532,9 @@ bool t_adventure_object::uses_bridge_heights() const
 VA(0x004fa7b0, 0x3b4)
 void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
 {
+	// Evidence: place and length of the assertion are those of the debug build. It asks a
+	// function of t_adv_object_map_info for a pointer or a number; which one is a guess.
+	assert(get_owner() != 0);
 	if (!is_on_map() || m_position.level != level)
 		return;
 	assert(m_map != 0);
@@ -724,6 +727,7 @@ bool t_adventure_object::process_triggerable_events(t_adventure_map& map, std::s
 	return false;
 }
 
+// Dead in retail (never called).
 bool t_adventure_object::is_under_fog_of_war(int team) const
 {
 	return is_on_map() && ::is_under_fog_of_war(*m_map, team, m_position, get_footprint().get_size());

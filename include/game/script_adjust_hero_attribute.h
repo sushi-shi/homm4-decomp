@@ -156,6 +156,9 @@ class t_script_action<k_script_increase_damage> : public t_script_action_base<k_
 {
 };
 
+// The debug build made t_script_hero_increase_attack here, so more defense was more attack.
+//
+// Evidence: the type names in the program have t_script_hero_increase_defense for action 0x1f.
 template <>
 class t_script_action<k_script_increase_max_hit_points> : public t_script_action_base<k_script_increase_max_hit_points, t_script_hero_increase_defense>
 {

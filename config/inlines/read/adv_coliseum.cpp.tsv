@@ -3,4 +3,5 @@ name	hash	note
 t_adv_coliseum::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	0429d295bf8c	not in 2002 with this signature; read, no helper is written out
 t_adv_coliseum::get_opponent(const t_creature_stack &, bool) const	a2cae62f8251	not in 2002 with this signature; read, no helper is written out
 t_adv_coliseum::t_adv_coliseum(const std::string &)	1539565add15	not in 2002 with this signature; read, no helper is written out
+t_adv_coliseum::visit(t_hero *)	b4f911769096	2002 lacks it; empty, one argument is taken off the stack; folded with the empty functions at 0x0040f610, so nothing can be written out in it
 t_adv_coliseum::~t_adv_coliseum()	b4f911769096	not in 2002 with this signature; read, no helper is written out

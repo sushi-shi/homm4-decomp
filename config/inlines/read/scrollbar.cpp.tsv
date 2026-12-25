@@ -7,12 +7,12 @@ set_button_images(t_button *, const t_bitmap_layer *, const t_bitmap_layer *, t_
 t_scrollbar::button_released(t_button *)	49c67ebb80cb	Complete's own, not in 2002; read, nothing written out (2002: click_up, click_down)
 t_scrollbar::down_button_down_clicked(t_button *)	4c7e9c1ac224	equal to 2002
 t_scrollbar::drag(t_screen_point)	8543e076fc61	equal to 2002
-t_scrollbar::init(t_screen_point, int, int, int, bool, t_cached_ptr<t_scrollbar_bitmaps>)	201a114b327d	2002 had plain buttons without the handlers for leaving and releasing, and set one member more
+t_scrollbar::init(t_screen_point, int, int, int, bool, t_cached_ptr<t_scrollbar_bitmaps>)	b27a49bdb595	compiled with t_button for both buttons and without the handler for leaving: equal
 t_scrollbar::left_button_down(const t_mouse_event &)	cae66076e430	equal to 2002
 t_scrollbar::left_button_up(const t_mouse_event &)	00f9e1fa585d	equal to 2002
 t_scrollbar::mouse_leaving(t_window *, t_window *, const t_mouse_event &)	842e81bca57c	equal to 2002
 t_scrollbar::mouse_move(const t_mouse_event &)	1f0d4f601005	equal to 2002
-t_scrollbar::on_idle()	5a7aa939d567	2002 did not ask is_open
+t_scrollbar::on_idle()	5a7aa939d567	is_open and its test are Complete's, one short jump is longer for it (1): every distance has its reason
 t_scrollbar::set_limits(int, int)	42d10bf4372a	equal to 2002
 t_scrollbar::set_position(int)	3919aa5cceab	equal to 2002
 t_scrollbar::t_scrollbar(t_screen_point, int, t_window *, int, int, bool)	7574c2a61710	equal to 2002

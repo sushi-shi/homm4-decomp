@@ -582,18 +582,19 @@ void t_adv_dwelling::update_state()
 		m_map->record_update_event(this, false);
 }
 
+VA(0x0043ec80, 0x10)
+void t_adv_dwelling::read_postplacement(t_adventure_map& map)
+{
+	t_creature_array::read_postplacement(map);
+}
+
 // Evidence: folded with t_creature_bank::on_event_record_start.
+// The Mac program has it at this place (0x2f780).
 void t_adv_dwelling::on_event_record_start()
 {
 	t_owned_scriptable_adv_object::on_event_record_start();
 	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
 		m_map->cache_adventure_object_state(this);
-}
-
-VA(0x0043ec80, 0x10)
-void t_adv_dwelling::read_postplacement(t_adventure_map& map)
-{
-	t_creature_array::read_postplacement(map);
 }
 
 VA(0x0043ec90, 0x38)

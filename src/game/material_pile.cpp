@@ -45,6 +45,7 @@ namespace
 	{
 		int result;
 
+		assert(material >= 0 && material < k_material_count);
 		switch (material)
 		{
 		case k_gold:
@@ -60,6 +61,8 @@ namespace
 		case k_gems:
 			result = random(2, 4);
 			break;
+		default:
+			assert(false);
 		}
 		return result;
 	}

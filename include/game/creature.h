@@ -40,7 +40,7 @@ public:
 	virtual float                        get_defense_reduction(bool ranged) const;
 	virtual int                          get_experience_value(int count) const; // of the whole stack if count is negative
 	virtual int                          get_hit_points() const;
-	virtual void                         get_income(int days, t_material_array& result) const;
+	virtual void                         get_income(int day, t_material_array& result) const;
 	virtual int                          get_magic_resistance(int percentage, t_spell spell) const;
 	virtual int                          get_maximum_spell_points() const;
 	virtual t_missile_type               get_missile_type() const;
@@ -66,7 +66,7 @@ public:
 	virtual bool                         is_undead() const;
 	virtual bool                         knows_spell(t_spell spell) const;
 	virtual bool                         preplacement(t_adventure_map& map, int pass, t_player* player);
-	virtual void                         process_new_day(t_player* player, bool in_town, t_creature_array* army, int day);
+	virtual void                         process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day);
 	virtual bool                         read(std::streambuf& stream);
 	virtual bool                         read_from_map(std::streambuf& stream);
 	virtual void                         remove(int count);

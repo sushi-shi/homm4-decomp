@@ -436,11 +436,11 @@ VA(0x00549d20, 0x29)
 int t_spell_charges_base::get_max_spell_points() const
 {
 	int points = m_amount * get_spell_cost(m_spell);
-	int days = m_recharge_days;
+	int points_per_round = m_points_per_round;
 
-	if (days < 1)
-		days = points;
-	return (points + days - 1) / days * days;
+	if (points_per_round < 1)
+		points_per_round = points;
+	return (points + points_per_round - 1) / points_per_round * points_per_round;
 }
 
 VA(0x00549d50, 0x126)
@@ -449,7 +449,7 @@ bool t_spell_charges_base::read(std::streambuf& stream)
 	if (!t_single_spell::read(stream))
 		return false;
 	m_spell_points = get<short>(stream);
-	m_recharge_days = get<unsigned char>(stream);
+	m_points_per_round = get<unsigned char>(stream);
 	return true;
 }
 
@@ -465,7 +465,7 @@ bool t_spell_charges_base::write(std::streambuf& stream) const
 	if (!t_single_spell::write(stream))
 		return false;
 	put<short>(stream, m_spell_points);
-	put<unsigned char>(stream, m_recharge_days);
+	put<unsigned char>(stream, m_points_per_round);
 	return true;
 }
 

@@ -1353,7 +1353,7 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 	std::list<t_adv_map_point> safe_points;
 	std::list<t_adv_map_point> unexplored_points;
 
-	m_path_finder.set_path_type(k_path_search_7);
+	m_path_finder.set_path_type(k_path_search_destinations);
 	m_path_finder.set_army(m_army);
 	m_path_finder.set_danger_map(m_danger_map);
 	m_path_finder.seed_position(points, movement);
@@ -1986,7 +1986,7 @@ void t_adventure_ai::do_neutral_player()
 		do
 			++iter;
 		while (iter != m_map.get_armies_end() && ((*iter)->get_owner() != 0 || (*iter)->is_graveyard()));
-		if (army->get_patrol_type() == k_patrol_radius)
+		if (army->get_patrol_type() == k_patrol_guard)
 		{
 			if (m_map.guards_can_move())
 				process_guarding_army(*army);
@@ -2092,7 +2092,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	t_adventure_path_finder    path_finder(m_map);
 
 	path_finder.set_army(&army);
-	path_finder.set_path_type(k_path_search_12);
+	path_finder.set_path_type(k_path_search_wandering);
 	path_finder.seed_position(points, movement);
 
 	t_adv_map_point                      start = army.get_position();
@@ -2320,7 +2320,7 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 	std::list<t_adv_map_point> points;
 
 	path_finder.set_army(&army);
-	path_finder.set_path_type(k_path_search_13);
+	path_finder.set_path_type(k_path_search_guarding);
 	path_finder.seed_position(points, army.get_movement() / 2);
 
 	bool                                 is_attacking = false;
@@ -2812,7 +2812,7 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 
 		t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
 
-		if (!start_object_adjacent_pathfind(path_finder, *town, *subject, k_path_search_2,
+		if (!start_object_adjacent_pathfind(path_finder, *town, *subject, k_path_search_caravan,
 		                                    bound_handler(*subject, &t_creature_array_wrapper::set_position)))
 			continue;
 		path_finder.get_path(destination_point, path);
@@ -2847,7 +2847,7 @@ void t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwe
 	t_adventure_path_finder              path_finder(m_map);
 	t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
 
-	if (!start_object_adjacent_pathfind(path_finder, *dwelling, *subject, k_path_search_2,
+	if (!start_object_adjacent_pathfind(path_finder, *dwelling, *subject, k_path_search_caravan,
 	                                    bound_handler(*subject, &t_creature_array_wrapper::set_position)))
 		return;
 
@@ -2982,7 +2982,7 @@ bool t_adventure_ai::can_create_army() const
 	{
 		t_counted_ptr<t_army> army = *iter++;
 
-		if (army->get_patrol_type() != k_patrol_radius)
+		if (army->get_patrol_type() != k_patrol_guard)
 			count++;
 	}
 	switch (m_map.get_map_size_type())
@@ -3378,10 +3378,10 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 		t_adventure_path_finder path_finder(*map);
 
 		path_finder.set_army(army);
-		if (army->get_patrol_type() == k_patrol_radius)
-			path_finder.set_path_type(k_path_search_8);
+		if (army->get_patrol_type() == k_patrol_guard)
+			path_finder.set_path_type(k_path_search_guard_danger);
 		else
-			path_finder.set_path_type(k_path_search_9);
+			path_finder.set_path_type(k_path_search_danger);
 
 		PROFILE_BLOCK("t_adv_ai_data_cache::get_danger_points() generating points", 3740);
 
@@ -3415,7 +3415,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 		t_adventure_path_finder     path_finder(*map);
 
 		path_finder.set_army(&subject);
-		path_finder.set_path_type(k_path_search_15);
+		path_finder.set_path_type(k_path_search_value);
 
 		t_footprint const& footprint = object->get_footprint();
 		t_map_point_2d     size = footprint.get_size();

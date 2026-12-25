@@ -489,7 +489,7 @@ public:
 	{
 		t_adventure_tile const& tile = get_adv_tile(point);
 
-		return !tile.blocks_army(army, *this, point.on_bridge, k_path_search_5);
+		return !tile.blocks_army(army, *this, point.on_bridge, k_path_search_open);
 	}
 	bool is_land(t_level_map_point_2d const& point) const
 	{

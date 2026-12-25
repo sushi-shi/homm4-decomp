@@ -118,9 +118,9 @@ public:
 	{
 		m_allow_drags = allow_drags;
 	}
-	void set_unknown_cd(bool value)
+	void set_split_can_be_interrupted(bool value)
 	{
-		m_unknown_cd = value;
+		m_split_can_be_interrupted = value;
 	}
 	void set_army(t_creature_array* army);
 	void set_change_handler(t_handler handler);
@@ -202,7 +202,7 @@ protected:
 	bool                                                 m_accepts_others; // creatures of other windows
 	t_adventure_frame*                                   m_frame;
 	bool                                                 m_allow_drags;
-	bool                                                 m_unknown_cd; // goes to the split dialog
+	bool                                                 m_split_can_be_interrupted; // for the dialog that divides a stack
 	t_creature_array*                                    m_army;
 	int                                                  m_transfer_cost;
 	t_handler                                            m_divide_mode_handler;

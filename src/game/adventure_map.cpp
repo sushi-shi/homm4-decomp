@@ -530,7 +530,8 @@ VA(0x004cbc10, 0xee)
 bool t_adventure_tile::blocks_army(t_creature_array const& army, t_adventure_map const& map, bool on_bridge,
                                    t_path_search_type search_type) const
 {
-	if (search_type == k_path_search_15 || search_type == k_path_search_9 || search_type == k_path_search_8)
+	if (search_type == k_path_search_value || search_type == k_path_search_danger
+	    || search_type == k_path_search_guard_danger)
 	{
 		if (!is_trigger(on_bridge) && is_blocked(on_bridge))
 			return true;
@@ -2758,7 +2759,7 @@ void t_adventure_map::mark_danger()
 	std::list<t_counted_ptr<t_army> >::iterator end = m_armies.end();
 	t_adventure_path_finder                     finder(*this);
 
-	finder.set_path_type(k_path_search_6);
+	finder.set_path_type(k_path_search_shown_danger);
 	for (i = m_armies.begin(); i != end; i++)
 	{
 		t_army& army = **i;

@@ -92,7 +92,7 @@ public:
 	virtual float                                      get_defense_reduction(bool ranged) const;
 	virtual int                                        get_experience_value(int level) const;
 	virtual int                                        get_hit_points() const;
-	virtual void                                       get_income(int days, t_material_array& result) const;
+	virtual void                                       get_income(int day, t_material_array& result) const;
 	virtual int                                        get_leadership_luck_bonus() const;
 	virtual int                                        get_leadership_morale_bonus() const;
 	virtual int                                        get_luck() const;
@@ -134,7 +134,8 @@ public:
 	virtual void                                       on_begin_turn(t_player* player, t_creature_array* army);
 	virtual void                                       on_end_turn(t_player* player, t_creature_array* army);
 	virtual bool                                       preplacement(t_adventure_map& map, int pass, t_player* player);
-	virtual void                                       process_new_day(t_player* player, bool in_town, t_creature_array* army, int day);
+	virtual void                                       process_new_day(t_player* player, bool creatures_grow, t_creature_array* army,
+	                                                                   int day);
 	virtual bool                                       read(std::streambuf& stream);
 	virtual bool                                       read_from_map(std::streambuf& stream);
 	virtual void                                       read_postplacement(t_adventure_map& map);

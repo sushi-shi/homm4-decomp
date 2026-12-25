@@ -412,7 +412,7 @@ VA(0x00640100, 0xbd)
 t_hero* t_creature_array::get_weakest_hero()
 {
 	t_hero* result = 0;
-	int     best_strength = -1;
+	int     lowest_strength = -1;
 
 	for (int i = 0; i < k_size; i++)
 	{
@@ -426,9 +426,9 @@ t_hero* t_creature_array::get_weakest_hero()
 
 			for (int j = 0; j < count; j++)
 				strength += skills[j].mastery + 1;
-			if (strength < best_strength || best_strength == -1)
+			if (strength < lowest_strength || lowest_strength == -1)
 			{
-				best_strength = strength;
+				lowest_strength = strength;
 				result = hero;
 			}
 		}
@@ -467,7 +467,7 @@ bool t_creature_array::is_graveyard() const
 }
 
 VA(0x00640220, 0x8a)
-void t_creature_array::process_new_day(bool in_town)
+void t_creature_array::process_new_day(bool creatures_grow)
 {
 	t_adventure_map* map = get_map();
 	t_player*        owner = get_owner();
@@ -480,7 +480,7 @@ void t_creature_array::process_new_day(bool in_town)
 	{
 		if (m_stacks[i]->get_number() == 0)
 			continue;
-		m_stacks[i]->process_new_day(owner, in_town, this, day);
+		m_stacks[i]->process_new_day(owner, creatures_grow, this, day);
 	}
 }
 

@@ -65,7 +65,7 @@ public:
 	bool adjust_population(int dwelling, int amount);
 	float ai_value(bool for_owner) const;
 	void apply_building_delay();
-	void army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv_map_point const& army_point,
+	void army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv_map_point const& town_point,
 	                       t_adventure_frame* frame, t_combat_result& result);
 	void army_visits_town(t_army* army, t_adventure_frame* frame, bool script_only);
 	bool build_ship() const;
@@ -221,10 +221,10 @@ private:
 	t_owned_ptr<t_ai_town_data_cache> m_ai_data_cache;
 	unsigned char                     m_building_delay; // in days, until the town can build again
 	t_counted_ptr<t_army>             m_last_visiting_army;
-	unsigned int                      m_treasury_income; // of the next day, in parts of 256
+	unsigned int                      m_treasury_income; // paid on the last new day, in parts of 256 of a gold piece
 	unsigned char                     m_mana_vortex_delay;
 	int                               m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
-	int                               m_portal_population;
+	int                               m_portal_experience; // for the creatures of the portal, 100 more each day
 	t_creature_type                   m_portal_creature;
 	std::vector<t_town_prisoner>      m_prisoners;
 	int                               m_single_use_id; // of the academy, the grove or the arena

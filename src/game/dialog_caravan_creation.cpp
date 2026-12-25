@@ -640,6 +640,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 			if (m_location_type == type && position > index)
 				position--;
 			m_locations[type].erase(i);
+			// Retail bug: the flag in m_unreachable_origins stays, so that the places behind it get the answer of the one before them.
 			if (type == k_to_town)
 				m_origin_path_finders.erase(m_origin_path_finders.begin() + index);
 			if (m_selection[type] > index || m_selection[type] >= m_locations[type].size())
@@ -981,7 +982,7 @@ bool t_dialog_caravan_creation::setup_pathfinder(t_adventure_object* origin, t_a
 
 	t_counted_ptr<t_creature_array_wrapper> army = m_path_armies.back();
 
-	return start_object_adjacent_pathfind(finder, *origin, *army, k_path_search_2,
+	return start_object_adjacent_pathfind(finder, *origin, *army, k_path_search_caravan,
 	                                      bound_handler(*army, &t_creature_array_wrapper::set_position));
 }
 

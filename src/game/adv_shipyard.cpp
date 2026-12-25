@@ -247,7 +247,7 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 {
 	t_path_search_type type = finder.get_path_type();
 
-	if (type == k_path_search_7)
+	if (type == k_path_search_destinations)
 	{
 		if (same_team(get_owner(), finder.get_army()->get_owner()))
 			return;
@@ -262,7 +262,7 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(), k_army_path_state_2);
 		return;
 	}
-	if (type != k_path_search_2)
+	if (type != k_path_search_caravan)
 		return;
 	if (point.state != 0)
 		return;

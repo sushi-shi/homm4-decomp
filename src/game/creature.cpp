@@ -502,19 +502,19 @@ bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 }
 
 VA(0x0063e2c0, 0x18)
-void t_creature::get_income(int days, t_material_array& result) const
+void t_creature::get_income(int day, t_material_array& result) const
 {
 	if (m_type == k_creature_peasant)
 		result[k_gold] += m_number;
 }
 
 VA(0x0063e2e0, 0xbf)
-void t_creature::process_new_day(t_player* player, bool in_town, t_creature_array* army, int day)
+void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
 {
-	t_creature_stack::process_new_day(player, in_town, army, day);
+	t_creature_stack::process_new_day(player, creatures_grow, army, day);
 	if (m_type == k_creature_peasant && player != 0)
 		player->gain(k_gold, get_number());
-	if (player != 0 || !in_town)
+	if (player != 0 || !creatures_grow)
 		return;
 
 	int growth = (m_number << 8) / 10;

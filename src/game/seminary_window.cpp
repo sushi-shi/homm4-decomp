@@ -75,7 +75,7 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 		if (m_army_heroes.empty())
 			copy_heroes(m_army_heroes, *other_army);
 		else
-			copy_heroes(m_town_heroes, *other_army);
+			copy_heroes(m_other_heroes, *other_army);
 	}
 	create_background();
 	create_rings();
@@ -215,14 +215,14 @@ void t_seminary_window::create_rings()
 
 	t_screen_rect rect = m_bitmaps->find("hero_ring_portraits")->get_rect() + origin;
 
-	if (m_town_heroes.empty())
+	if (m_other_heroes.empty())
 	{
 		layer = m_bitmaps->find("single_ring_background");
 		new t_bitmap_layer_window(layer, origin, m_background, true);
 		m_army_window = new t_creature_array_window(layer->get_rect().top_left() + origin, &m_army_heroes,
 		                                            t_creature_array_window::k_layout_single, 0, m_background, m_frame, false,
 		                                            false);
-		m_town_army_window = 0;
+		m_other_army_window = 0;
 	}
 	else
 	{
@@ -234,12 +234,12 @@ void t_seminary_window::create_rings()
 		m_army_window = new t_creature_array_window(point, &m_army_heroes, t_creature_array_window::k_layout_upper, 0,
 		                                            m_background, m_frame, false, false);
 		point.y += m_army_window->get_frame_height();
-		m_town_army_window = new t_creature_array_window(point, &m_town_heroes, t_creature_array_window::k_layout_lower, 0,
+		m_other_army_window = new t_creature_array_window(point, &m_other_heroes, t_creature_array_window::k_layout_lower, 0,
 		                                                 m_background, 0, false, true);
-		m_town_army_window->set_select_handler(bound_handler(*this, &t_seminary_window::hero_selection_change));
-		m_town_army_window->set_allow_drags(false);
-		m_town_army_window->move_before(m_army_window);
-		m_town_army_window->link_selection(m_army_window);
+		m_other_army_window->set_select_handler(bound_handler(*this, &t_seminary_window::hero_selection_change));
+		m_other_army_window->set_allow_drags(false);
+		m_other_army_window->move_before(m_army_window);
+		m_other_army_window->link_selection(m_army_window);
 	}
 	m_army_window->set_select_handler(bound_handler(*this, &t_seminary_window::hero_selection_change));
 	m_army_window->set_allow_drags(false);

@@ -19,12 +19,13 @@
 #include "town_type.h"
 #include "university_diploma.h"
 
-// The scripts of a hero that something other than time starts. The names are ours; what the first is for is not known.
+// The standard events of a hero in the campaign editor: Encountered, Defeated, Victorious. The names follow the keywords of its
+// texts (hero_event_begin_combat_str). Defeated also runs for a hero who died in a battle that the army won.
 enum t_hero_scriptable_event
 {
-	k_hero_event_unknown_0,
-	k_hero_event_killed,
-	k_hero_event_battle_won
+	k_hero_event_begin_combat,
+	k_hero_event_lose_combat,
+	k_hero_event_win_combat
 };
 
 class t_abstract_town;
@@ -93,14 +94,14 @@ public:
 	virtual float                              get_defense_reduction(bool ranged) const;
 	virtual int                                get_experience_value(int level) const;
 	virtual int                                get_hit_points() const;
-	virtual void                               get_income(int days, t_material_array& result) const;
+	virtual void                               get_income(int day, t_material_array& result) const;
 	virtual int                                get_leadership_luck_bonus() const;
 	virtual int                                get_leadership_morale_bonus() const;
 	virtual int                                get_luck() const;
 	virtual int                                get_maximum_spell_points() const;
 	virtual t_missile_type                     get_missile_type() const;
 	virtual int                                get_morale(t_creature_array const& army) const;
-	virtual std::string                        get_name(bool capitalize, int count) const;
+	virtual std::string                        get_name(bool with_article, int count) const;
 	virtual int                                get_number() const;
 	virtual float                              get_offense(bool ranged) const;
 	virtual t_cached_ptr<t_bitmap_layer>       get_portrait(int size, bool living) const;
@@ -127,7 +128,7 @@ public:
 	virtual bool                               knows_spell(t_spell spell) const;
 	virtual void                               learn_spells(t_town const* town);
 	virtual bool                               preplacement(t_adventure_map& map, int player_number, t_player* player);
-	virtual void                               process_new_day(t_player* player, bool in_town, t_creature_array* army,
+	virtual void                               process_new_day(t_player* player, bool creatures_grow, t_creature_array* army,
 	                                                           int day);
 	virtual bool                               read(std::streambuf& stream);
 	virtual bool                               read_from_map(std::streambuf& stream);
@@ -144,7 +145,7 @@ public:
 	virtual bool  process_continuous_events(t_adventure_map& map, t_creature_array* army, t_player* player,
 	                                        t_adv_map_point const* location);
 	virtual bool  process_timed_events(t_adventure_map& map, t_creature_array* army, t_player* player,
-	                                   t_adv_map_point const* location, bool unknown);
+	                                   t_adv_map_point const* location, bool new_day);
 	virtual bool  process_triggerable_events(t_adventure_map& map, std::string const& name, t_creature_array* army,
 	                                         t_player* player, t_adv_map_point const* location);
 
@@ -361,7 +362,7 @@ private:
 	bool read_triggerable_events_from_map(std::streambuf& stream, int version);
 	bool write_events(std::streambuf& stream) const;
 
-	int                                                     m_unknown_9c;       // for the computer player
+	int                                                     m_unknown_9c;       // only ever set to -1
 	int                                                     m_ai_spell_offense; // less than 0 until it is computed
 	int                                                     m_ai_importance;
 	t_town_type                                             m_alignment;
@@ -401,7 +402,7 @@ private:
 	t_university_diploma_array                              m_diplomas;
 	bool                                                    m_uses_spellcaster_model;
 	std::vector<bool>                                       m_visited; // by the numbers of the single use objects
-	int                                                     m_well_recharge_level;
+	int                                                     m_well_recharge_level; // the spell points that wells have given today, in percent of the maximum
 	int                                                     m_wounds;
 };
 

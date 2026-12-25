@@ -132,12 +132,12 @@ void run_result_scripts(t_combat_context& context, t_creature_array const* losse
 
 		defending_player->inc_battle_score(score);
 	}
-	execute_hero_script(k_hero_event_killed, attacker_context, losses);
-	execute_hero_script(k_hero_event_killed, defender_context, losses);
+	execute_hero_script(k_hero_event_lose_combat, attacker_context, losses);
+	execute_hero_script(k_hero_event_lose_combat, defender_context, losses);
 	if (attacker_won(result))
-		execute_hero_script(k_hero_event_battle_won, attacker_context, losses);
+		execute_hero_script(k_hero_event_win_combat, attacker_context, losses);
 	else if (defender_won(result))
-		execute_hero_script(k_hero_event_battle_won, defender_context, losses);
+		execute_hero_script(k_hero_event_win_combat, defender_context, losses);
 }
 
 VA(0x00809df0, 0x28d)
@@ -208,8 +208,8 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	t_script_context_hero            attacker_context(map, 0, attacker, attacking_player, defender, defending_player, &location);
 	t_script_context_hero            defender_context(map, 0, defender, defending_player, attacker, attacking_player, &location);
 
-	execute_hero_script(k_hero_event_unknown_0, attacker_context, 0);
-	execute_hero_script(k_hero_event_unknown_0, defender_context, 0);
+	execute_hero_script(k_hero_event_begin_combat, attacker_context, 0);
+	execute_hero_script(k_hero_event_begin_combat, defender_context, 0);
 
 	bool is_attacker_human = is_human(attacking_player);
 	bool is_defender_human = is_human(defending_player);

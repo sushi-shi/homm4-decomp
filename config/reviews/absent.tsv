@@ -37,15 +37,15 @@ adv_blacksmith	?read@t_adv_blacksmith@@UAE_NAAV?$basic_streambuf@DU?$char_traits
 adv_blacksmith	?right_click@t_adv_blacksmith@@UAEXABUt_mouse_event@@PAVt_adventure_frame@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
 adv_blacksmith	?visit@t_adv_blacksmith@@MAEXPAVt_hero@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
 adv_blacksmith	?write@t_adv_blacksmith@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
-adventure_ai	?build_distance_map@t_adventure_ai@@IAEXXZ	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
-adventure_ai	?build_distance_points@t_adv_ai_data_cache@@IAEXAAVt_adventure_map@@AAUt_distance_map_info@1@ABUt_adv_map_point@@HPAVt_creature_array@@@Z	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
-adventure_ai	?calculate_mage_guild_level@t_adventure_ai@@IAEXXZ	not determinable	adventure_ai.h	m_buildable_mage_guild_level is still there with its -1, but nothing computes it.
-adventure_ai	?clear_distance_map@t_adventure_ai@@IAEXXZ	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
-adventure_ai	?get_distance_points@t_adv_ai_data_cache@@QAEABV?$vector@Ut_distance_point@t_adv_ai_data_cache@@V?$allocator@Ut_distance_point@t_adv_ai_data_cache@@@std@@@std@@PAVt_adventure_map@@ABUt_adv_map_point@@HPAVt_creature_array@@@Z	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
-adventure_ai	?get_mage_guild_level@t_adventure_ai@@QBEHXZ	not determinable	adventure_ai.h	m_buildable_mage_guild_level is still there with its -1, but nothing computes it.
+adventure_ai	?build_distance_map@t_adventure_ai@@IAEXXZ	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it. Complete's source has 70 lines more than ours between find_potential_destinations and build_danger_map, where this function stood with one other.
+adventure_ai	?build_distance_points@t_adv_ai_data_cache@@IAEXAAVt_adventure_map@@AAUt_distance_map_info@1@ABUt_adv_map_point@@HPAVt_creature_array@@@Z	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it. Complete's source has 121 lines more than ours between attempt_move and get_danger_points, where this function stood with three others.
+adventure_ai	?calculate_mage_guild_level@t_adventure_ai@@IAEXXZ	not determinable	adventure_ai.h	m_buildable_mage_guild_level is still there with its -1, but nothing computes it. Complete's source has 121 lines more than ours between attempt_move and get_danger_points, where this function stood with three others.
+adventure_ai	?clear_distance_map@t_adventure_ai@@IAEXXZ	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it. Complete's source has no line more than ours between start_turn and clear_danger_map, where it stood, so it is probably gone there.
+adventure_ai	?get_distance_points@t_adv_ai_data_cache@@QAEABV?$vector@Ut_distance_point@t_adv_ai_data_cache@@V?$allocator@Ut_distance_point@t_adv_ai_data_cache@@@std@@@std@@PAVt_adventure_map@@ABUt_adv_map_point@@HPAVt_creature_array@@@Z	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it. Complete's source has 121 lines more than ours between attempt_move and get_danger_points, where this function stood with three others.
+adventure_ai	?get_mage_guild_level@t_adventure_ai@@QBEHXZ	not determinable	adventure_ai.h	m_buildable_mage_guild_level is still there with its -1, but nothing computes it. Complete's source has 121 lines more than ours between attempt_move and get_danger_points, where this function stood with three others.
 adventure_ai	?is_expendable_object@?%c:\work\game\adventure_ai.cpp@@YA_NPBVt_adventure_object@@@Z	not determinable		Its class or file is still there; size and calls do not settle the body.
-adventure_ai	?mark_army_on_distance_map@t_adventure_ai@@IAEXPAVt_army@@@Z	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it.
-adventure_ai	?update_invalidated_threat@t_adventure_ai@@IAEXXZ	not determinable		Its class or file is still there; size and calls do not settle the body.
+adventure_ai	?mark_army_on_distance_map@t_adventure_ai@@IAEXPAVt_army@@@Z	not determinable	adventure_ai.h	m_distance_maps is still there, but nothing puts one into it. Complete's source has 70 lines more than ours between find_potential_destinations and build_danger_map, where this function stood with one other.
+adventure_ai	?update_invalidated_threat@t_adventure_ai@@IAEXXZ	not determinable		Its class or file is still there; size and calls do not settle the body. Complete's source has no line more than ours between start_turn and clear_danger_map, where it stood, so it is probably gone there.
 adventure_events_base	?get_team_turn_on@t_adventure_event_base@@QAEHXZ	reworked	set_playback	Complete's events know their playback.
 adventure_events_base	?set_handler@t_adventure_event_base@@QAEXABV?$t_handler_1@PAVt_adventure_event_base@@@@@Z	reworked	set_playback	Complete's events know their playback.
 adventure_events_mover	?mover_finish@t_adventure_event_mover@@IAEXXZ	dropped	update (0x49af20)	A handler for the end of the movement; Complete's update() asks m_mover->is_done().
@@ -136,7 +136,6 @@ color_sum	?get_delta@t_color_sum@@QBE_JXZ	not determinable		A tool of the artist
 combat_ai	?no_heroes@@YA_NAAVt_battlefield@@_N@Z	not determinable		Size and calls do not settle the body.
 combat_creature	?clear_spells@t_combat_creature@@AAEXW4t_town_type@@ABVt_combat_action_message@@@Z	not determinable		Size and calls do not settle the body.
 combat_creature	?get_basic_damage_multiplier@@YANABVt_combat_creature@@_N@Z	not determinable		Size and calls do not settle the body.
-combat_creature	?increase_permanent_death_count@t_combat_creature@@AAEXH@Z	not determinable		No calls and 0x4f bytes more than an addition: a limit that is not known.
 combat_object_visitor	??1t_combat_object_visitor@@UAE@XZ	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
 combat_object_visitor	?visit@t_combat_object_visitor@@UAEXAAVt_combat_actor@@@Z	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
 combat_object_visitor	?visit@t_combat_object_visitor@@UAEXAAVt_stationary_combat_object@@@Z	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
@@ -157,7 +156,7 @@ combat_window	?place_terrain@@YAXAAVt_battlefield_terrain_map@@ABUt_map_point_2d
 creature_array_window	?set_disabled@t_creature_array_window@@QAEXH_N@Z	not determinable		It shows three windows (disabled, !disabled, disabled); which ones is open.
 creature_select_window	?button_click@t_creature_toggle_window@@IAEXPAVt_button@@PAVt_creature_stack@@@Z	reworked	t_creature_select_window::select	Complete's window calls select(int).
 creature_traits	?is_ownable@@YA_NW4t_creature_type@@@Z	not determinable		Two creature types, but nothing says which.
-dialog_campaign	?init_voice_over@t_scenario_dialog@@IAEXXZ	not determinable		It calls one function of the dialog without arguments, perhaps play_voice_over_sound.
+dialog_campaign	?init_voice_over@t_scenario_dialog@@IAEXXZ	not determinable		It calls one function of the dialog without arguments, perhaps play_voice_over_sound: initialize has one call of that kind at the place where Complete calls play_voice_over_sound.
 dialog_campaign_selection	?add_text@t_campaign_selection_dialog@@IAEPAVt_text_window@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0H_N1@Z	dropped		The function create_text is empty in 2002, and only it needs add_text.
 dialog_campaign_selection	?create_text@t_campaign_selection_dialog@@IAEXXZ	dropped		The function create_text is empty in 2002, and only it needs add_text.
 dialog_campaign_selection	?chaos_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	reworked	dialog_campaign_selection.cpp:172	Complete makes the buttons in a loop, with the campaign as the argument of one handler.
@@ -286,7 +285,7 @@ sound	?verify_fill_second_half@t_sound_player@?%c:\work\game\sound.cpp@@IAE_NXZ	
 stationary_combat_object	?on_placed@t_stationary_combat_object@@UAEXXZ	dropped		Slot 28 of Complete's table (0x982c24) has the empty function of the base.
 string_table	??0t_string_table@@QAE@ABV0@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		It copies the rows of the other table that is_table_entry() takes and ends with create_index_vector(m_table).swap(m_index); the two calls between (0x98, 0xa5), where the string is used, can be several things.
 strip_resource_name	?get_folder_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	not determinable		Eleven calls that do not tell what it cuts off.
-town	??0t_town@@QAE@XZ	not determinable		t_abstract_town with a name whose text is unknown, init(), then two calls (0x1df, 0x1f6) that can be several things.
+town	??0t_town@@QAE@XZ	not determinable		t_abstract_town("castle-towns.order fort") by the texts of the Mac program, init(), then two calls (0x1df, 0x1f6) that can be several things.
 windows_game	?handle_network_event@@YAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 windows_game	?post_network_event@@YA_NPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 windows_game	?set_hardware_cursor_visible@@YAX_N@Z	not determinable		Size and calls do not settle the body.

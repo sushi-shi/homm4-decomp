@@ -9,8 +9,9 @@ t_magic_university::place(t_adventure_map &, const t_adv_map_point &)	4ab586e830
 t_magic_university::read(std::streambuf &, const t_qualified_adv_object_type &, int)	0992828053e4	equal to 2002
 t_magic_university::read_from_map(std::streambuf &, t_progress_handler *)	dfce3117b539	-2, the constructor of t_skill
 t_magic_university::right_click(const t_mouse_event &, t_adventure_frame *)	6254ba54e04b	equal to 2002
+t_magic_university::select_heroes_dialog(const std::vector<t_hero *> &, t_adventure_frame *, t_army *)	1c7ff999d039	Complete: the window has a frame beside the parent (one parameter by its name in 2002), -4 for the push and -1 for the other register; every other distance is equal
 t_magic_university::set_available_skills()	6567f9ef7157	equal to 2002
-t_magic_university::sum_available_skill_values(const t_creature_array &) const	a4f411d3b3fd	+14, all calls equal; not found
+t_magic_university::sum_available_skill_values(const t_creature_array &) const	aa340cef6bfc	one condition with && instead of continue (2 bytes, exact with both). Left: +16 between army[i] and get_hero, without a call; not explained, 1.0 has our code; before: +14, all calls equal; not found
 t_magic_university::t_magic_university(const t_stationary_adventure_object &)	037bd1b8d760	equal to 2002
 t_magic_university::write(std::streambuf &) const	add602fa6dae	equal to 2002
 t_war_college::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	199311c00243	equal to 2002

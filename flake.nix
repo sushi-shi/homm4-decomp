@@ -29,10 +29,11 @@
 
       # The original compilers, linker and libraries, one directory for each
       # compiler name of config/units.toml.
-      toolchains = import ./scripts/create-toolchain-release.nix {
+      inherit (import ./scripts/create-toolchain-release.nix {
         inherit pkgs;
         pins = project.toolchain;
-      };
+        second = project.second_toolchain;
+      }) toolchains toolchain-release;
 
       # The compiler of the second target. No shell depends on it: only who runs `homm4 second-target` builds it.
       second-toolchain = import ./scripts/create-second-toolchain.nix {
@@ -152,7 +153,7 @@
       '';
     in {
       packages.${system} = {
-        inherit toolchains second-toolchain vostok-delinker objdiff objdiff-cli;
+        inherit toolchains second-toolchain toolchain-release vostok-delinker objdiff objdiff-cli;
         default = toolchains;
       };
 

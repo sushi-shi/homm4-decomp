@@ -574,7 +574,7 @@ void t_new_map_options_dialog::create_controls()
 	t_screen_point          origin = -m_background->get_screen_rect().top_left();
 	t_help_block const&     shared_help_block = get_help_block("shared");
 	t_help_block const&     help_block = get_help_block("file_open");
-	t_counted_ptr<t_window> window; // Dead in retail (never used): the original constructs it
+	t_counted_ptr<t_window> window; // Dead in retail (never used): the game constructs it
 	t_screen_rect           rect;
 	t_screen_point          point;
 	t_text_window*          text_window;
@@ -616,7 +616,7 @@ void t_new_map_options_dialog::create_controls()
 	m_condition_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	std::string name;
-	std::string text; // Dead in retail (never used): the original constructs it
+	std::string text; // Dead in retail (never used): the game constructs it
 
 	m_turn_duration_index = k_turn_duration_unlimited;
 

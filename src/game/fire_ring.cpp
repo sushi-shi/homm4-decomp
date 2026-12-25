@@ -22,11 +22,6 @@ t_fire_ring::t_fire_ring(t_battlefield& battlefield, t_spell spell) : t_combat_s
 {
 }
 
-double t_fire_ring::ai_weight(t_combat_creature const&) const
-{
-	return 0.0;
-}
-
 bool t_fire_ring::begin_casting()
 {
 	return true;

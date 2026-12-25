@@ -510,7 +510,8 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
-// Not exact: a block that a constant switches off is missing in front of start_turn and probably another behind the last flush.
+// Evidence: not exact: a block that a constant switches off is missing in front of start_turn and probably another behind the last
+// flush.
 //
 // Evidence: the function costs 62 to 74 tuples more with both compilers. The marks of do_turn and start_turn lie 71 lines apart in the
 // original and 52 here. The debug build of 2002 has four more calls behind the first flush and one behind the second. The exception
@@ -899,9 +900,9 @@ void t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town> town)
 VA(0x0047cbd0, 0x4b4)
 void t_adventure_ai::calculate_threat()
 {
-	t_adventure_path_finder path_finder(m_map); // Dead in retail (never used)
+	t_adventure_path_finder finder(m_map); // Dead in retail (never used)
 
-	path_finder.set_path_type(k_path_search_14);
+	finder.set_path_type(k_path_search_14);
 
 	std::list<t_counted_ptr<t_army> >::iterator army_iter = m_map.get_armies_begin();
 	std::list<t_counted_ptr<t_army> >::iterator army_end = m_map.get_armies_end();
@@ -2084,6 +2085,7 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 }
 
 // Sets the path of the army to an enemy near it, or to a free cell. The new direction is one where it has much space.
+//
 // Evidence: exact in the Chinese edition too with get_direction_offset(i) in place of the table, which came later.
 VA(0x004814b0, 0xe1c)
 t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_army& army, int direction, int movement,
@@ -2453,6 +2455,7 @@ float t_adventure_ai::get_ship_construction_barrier() const
 }
 
 // Dead in retail (never called).
+//
 // Evidence: in 2002 the class has this function here and get_boat_cost() in the header. The game has none at this place: nothing
 // calls it, or the linker has folded it.
 t_material_array const& t_adventure_ai::get_ship_cost() const
@@ -3024,7 +3027,6 @@ bool t_adventure_ai::can_create_army() const
 	return true;
 }
 
-// ---------------------------------------------------------------------------------------------------------------------
 
 namespace
 {
@@ -3374,7 +3376,6 @@ void t_ai_army_builder::swap_artifacts(t_creature_array& army, t_creature_array&
 		ai_give_artifact_to_army(army, *artifact++);
 }
 
-// ---------------------------------------------------------------------------------------------------------------------
 
 VA(0x00485b20, 0x147)
 t_adv_ai_data_cache::t_adv_ai_data_cache()
@@ -3649,7 +3650,6 @@ int t_adv_ai_data_cache::get_alignment_modifier(t_creature_array const* army, t_
 	return modifiers[alignment];
 }
 
-// ---------------------------------------------------------------------------------------------------------------------
 
 // The creatures that the town has for hire. If it can build, the ones of the dwellings that it could build today too.
 VA(0x004869c0, 0x3a3)
@@ -3794,7 +3794,6 @@ void reinforce_army(t_adventure_ai const& ai, t_creature_array& army, t_creature
 	}
 }
 
-// ---------------------------------------------------------------------------------------------------------------------
 
 VA(0x004874b0, 0x25a)
 t_creature_purchaser::t_creature_purchaser(t_town const& town, t_creature_array const& army, t_creature_array const* other,
@@ -4249,7 +4248,6 @@ void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option
 		option->total_value = option->value * option->count;
 }
 
-// ---------------------------------------------------------------------------------------------------------------------
 
 VA(0x00489560, 0x390)
 float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other)

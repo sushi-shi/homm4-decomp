@@ -331,7 +331,9 @@ namespace
 	}
 
 	// Draws through a mask of four bits; see draw_adventure_tile for how a column is stretched.
-	// Not exact: in the right half the original keeps g_green_16_bit_mask in EBX and the light in memory, here it is the reverse.
+	//
+	// Evidence: not exact: in the right half the original keeps g_green_16_bit_mask in EBX and the light in memory, here it is the
+	// reverse.
 	VA(0x00707a90, 0x18e0)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,

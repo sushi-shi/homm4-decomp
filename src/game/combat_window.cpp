@@ -55,6 +55,7 @@
 #include "main_menu.h"
 #include "map_rect_2d.h"
 #include "memory_window.h"
+#include "menu_commands.h"
 #include "music.h"
 #include "network_manager.h"
 #include "network_message.h"
@@ -86,14 +87,6 @@ extern t_external_string const k_text_shots;
 
 // Of combat_ai.cpp: asks the player whether the other side may surrender.
 bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forced);
-
-enum t_menu_item
-{
-	k_menu_quit = 0x69,
-	k_menu_load_game = 0x8060,
-	k_menu_save_game = 0x8061,
-	k_menu_new_game = 0x8081
-};
 
 DATA(0x00aaeff8)
 static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");

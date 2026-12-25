@@ -58,10 +58,34 @@ std::auto_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const& 
 
 } // namespace
 
-using abstract_stationary_adv_object_details::t_impl;
-
 namespace abstract_stationary_adv_object_details
 {
+
+class t_impl
+{
+public:
+	t_impl();
+	t_impl(t_impl const& other);
+
+	t_impl& operator=(t_impl const& other);
+
+	int                          compute_frame(unsigned long time) const;
+	// The flag comes after the subimages of the model.
+	t_adv_object_subimage const& get_subimage(int subimage) const;
+	t_adv_object_subimage const& get_subimage(int subimage, unsigned long time, int& frame) const;
+	int                          get_subimage_count() const
+	{
+		return m_flag_subimage + (m_flag.get() != 0);
+	}
+	void                         set_model(t_resource_cache<t_adv_object_model> const& model);
+
+	t_cached_ptr<t_adv_object_model> m_model;
+	int                              m_flag_subimage;
+	std::string                      m_model_name; // of the resource
+	unsigned long                    m_time_offset; // so that not all objects of a kind move in step
+	t_player_color                   m_flag_color;
+	t_owned_ptr<t_adv_object_flag>   m_flag; // 0 without a flag
+};
 
 t_impl::t_impl()
 	: m_flag_subimage(0), m_time_offset(0), m_flag_color(k_player_gray)
@@ -136,6 +160,8 @@ t_impl& t_impl::operator=(t_impl const& other)
 }
 
 } // namespace abstract_stationary_adv_object_details
+
+using abstract_stationary_adv_object_details::t_impl;
 
 VA(0x00411f00, 0x4b)
 t_abstract_stationary_adv_object::t_abstract_stationary_adv_object(t_abstract_stationary_adv_object const& other)

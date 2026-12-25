@@ -138,7 +138,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 			}
 			if (is_boat)
 			{
-				if (map.is_land(point))
+				if (!map.is_ocean(point))
 				{
 					m_leaves_boat = true;
 					m_trigger_point = point;

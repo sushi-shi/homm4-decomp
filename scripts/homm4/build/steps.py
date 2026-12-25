@@ -9,7 +9,7 @@ is too long, missing or in another place moves everything behind it:
 
     cause       meaning
     length      the same function, and its code or its switch tables have another length
-    filler      the same function and length, but not the same distance to the next one
+    filler      the same function and length, but not the same distance to the next one, and nothing came or went between them
     order       a function stands at another place of its unit (`homm4 order`)
     thunk       the same for an adjustor of a virtual function
     fold        LINK kept another of several equal functions, or did not merge their adjustors for that reason
@@ -161,13 +161,16 @@ class Walk:
                 parts.append(Part(self.cause(item), -item.span, item, None))
             for item in self.here[bisect_right(lists[1], ours.rva):bisect_left(lists[1], our_after.rva)]:
                 parts.append(Part(self.our_cause(item, back.get(item.rva)), item.span, None, item))
+            if parts and parts[0].cause == "filler" and len(parts) > 1:
+                parts[0] = parts[0]._replace(cause=parts[1].cause)      # it changed because something else came or went behind it
             if parts:
                 found.append(Step(theirs, after, sum(part.change for part in parts), parts))
         return found
 
     def length(self, theirs: Item, ours: Item) -> Part:
-        cause = "library" if theirs.function >= END else "filler" if theirs.size == ours.size else "length"
-        return Part(cause, ours.span - theirs.span, theirs, ours)
+        same = theirs.size == ours.size or theirs.rva == theirs.function \
+            and self.beside.compare(theirs.rva, ours.rva, theirs.size)[0]
+        return Part("filler" if same else "library" if theirs.function >= END else "length", ours.span - theirs.span, theirs, ours)
 
     def cause(self, item: Item) -> str:
         """Why something of the original stands at another place in ours, or not at all."""

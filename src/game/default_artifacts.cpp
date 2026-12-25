@@ -81,13 +81,10 @@ namespace
 		t_artifact_trait(t_type type, t_artifact_effect* effect);
 		t_artifact_trait(t_type type, t_trait_base base);
 
+		t_type get_type() const;
+
 		t_artifact_trait operator<<(t_artifact_effect* effect);
 		t_artifact_trait operator<<(t_trait_base const& other);
-
-		t_type get_type() const
-		{
-			return m_type;
-		}
 
 	protected:
 		t_type m_type;
@@ -118,6 +115,12 @@ namespace
 		: t_trait_base(base)
 	{
 		m_type = type;
+	}
+
+	template <class t_type>
+	t_type t_artifact_trait<t_type>::get_type() const
+	{
+		return m_type;
 	}
 
 	template <class t_type>

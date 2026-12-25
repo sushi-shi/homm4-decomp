@@ -6,17 +6,17 @@ name	hash	note
 -::t_recruitment_discount_scanner::scan(const t_adv_map_point &, const t_adv_map_point &, bool &)	77517dfd0de6	only in Complete; read
 -::t_recruitment_discount_scanner::t_recruitment_discount_scanner(const t_town &)	a10beb19a903	only in Complete; read
 get_map_index(t_adventure_map &, const t_adv_map_point &)	55e6647f3844	order as in 2002
-get_production_options(t_player *, std::vector<t_production_option> &, int)	5b62ee4af96a	2002 has no discount
-get_town_production_options(const t_town *, std::vector<t_production_option> &, int, bool, bool)	e4e6e15cc938	2002 has no discount and no half growth
+get_production_options(t_player *, std::vector<t_production_option> &, int)	e70cc3072bbe	compiled without the discount: equal; the nested condition is the form of 2002 and stands in the source now
+get_town_production_options(const t_town *, std::vector<t_production_option> &, int, bool, bool)	f8bbd34b8296	compiled without the discount: 16 calls each; the nested condition is the form of 2002 and stands in the source now; left: 22 bytes in front of get_population (where Complete takes half the growth), not known
 reinforce_army(const t_adventure_ai &, t_creature_array &, t_creature_array &)	fa1b55cedec6	2002 does not call swap_artifacts
-request_player(t_adventure_map &, const t_player *, bool)	1ba8f59756f4	1.x of 2002 is another code here; Complete's is exact (one more call at the start, one block)
+request_player(t_adventure_map &, const t_player *, bool)	1ba8f59756f4	2002 has no third argument; its beginning and the part from get_local_player_number to the string are other code, with two calls more: read by order of the calls only and not accounted for; from the string on equal but for 2 bytes in front of get_name, not known
 set_combat_effectiveness(t_simulated_combat &, const t_creature_array &, const t_creature_array &)	fefb74e5d5a2	only in Complete; read
 shuffle_armies(const t_adventure_ai &, t_creature_array &, t_creature_array &, bool &, bool)	a24c55f78253	2002 does not call swap_artifacts
-survives_combat_series(t_creature_array *, std::list<t_creature_array *> *, float &)	0291264763b7	as in value_of_combat: the escape data and the magic dampeners are Complete's, 2002's t_simulated_combat takes a town; 2002 copies the army with a virtual function, Complete with ai_deep_copy_of_creature_array
+survives_combat_series(t_creature_array *, std::list<t_creature_array *> *, float &)	70eefb89aea6	compiled without the escape data, the magic dampeners and the array of the two armies: equal; the local for the enemy is not called enemy there (enemy_army fits the frame and stands in the source now)
 t_adv_ai_data_cache::get_alignment_modifier(const t_creature_array *, t_town_type)	8c9ba6d62363	named reference as in 2002
 t_adv_ai_data_cache::get_alignment_modifiers(const t_creature_array *)	17a49310fdcf	only places in the frame
 t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	cd00ac5b9b50	the list is named first, as in 2002; exact with both compilers
-t_adv_ai_data_cache::get_value_points(t_adventure_map *, const t_adventure_object *, t_player *)	afec01b51f37	2002 and the Chinese edition call get_direction_offset(); one condition as in 2002
+t_adv_ai_data_cache::get_value_points(t_adventure_map *, const t_adventure_object *, t_player *)	afec01b51f37	compiled with get_direction_offset(direction) instead of the static table: 45 calls each; left: -2 where the state for push is chosen
 t_adv_ai_data_cache::value_lost_in_combat(const t_creature_array &, const t_creature_array &, bool)	b552f3e81ef6	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adv_ai_data_cache::value_of_combat(const t_creature_array &, const t_creature_array &)	d661b64859fa	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adventure_ai::apply_value_of_building_prerequisites(t_town *, float *)	664da76ecd4a	only places in the frame
@@ -37,12 +37,12 @@ t_adventure_ai::mark_army_on_danger_map(t_creature_array *, bool)	c33aea1fc16a	o
 t_adventure_ai::move_current_army()	a08f97e56ca8	assert at the start (words ours), searches_all set before movement and one condition with || came back from 2002. +17 not explained: 2002 tests one more bool member behind the visibility (load, test and two short jumps) and does something without a call
 t_adventure_ai::process_garrisoned_army()	bc26a799dea6	-1 is a register: equal to 2002 (supplement_army found: the bare block was its body)
 t_adventure_ai::process_guarding_army(t_army &)	775e0194791a	equal to 2002 up to the end of the loop; there it asks one more function (two arguments, result tested) in front of request_player, which has no third argument yet; the rest is near and far places
-t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town>)	660e1c9320ec	2002 has no discount
-t_adventure_ai::select_wandering_destination(t_army &, int, int, bool, bool, int &)	26265162767a	2002 and the Chinese edition call get_direction_offset(); the rest is only places in the frame and a test of 1.x
+t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town>)	bc849866395a	compiled without the discount, the local copy of the cost, the price for hire_creatures and update_state: equal; the continue for can_add is the form of 2002 and stands in the source now
+t_adventure_ai::select_wandering_destination(t_army &, int, int, bool, bool, int &)	26265162767a	compiled with get_direction_offset(i) instead of the static table; twelve locals lie on the other side of 0x80; left: -5 at the loop over the directions (one continue less), -1 at get_trigger_object, one call more on the enemy (34 bytes) and -3 at get_owner behind it, 10 in front of the vector of the directions, 1 at its push_back, 24 in front of the size of the candidates; -2 at request_player is the last argument, which is Complete's
 t_adventure_ai::t_adventure_ai(t_adventure_map &)	774b3e2409d9	m_mover(0) as in 2002
 t_adventure_ai::visit_town(t_town &, t_creature_array &)	cde3d9569a7f	2002 ends after reinforce_army without supplement_army
 t_ai_army_builder::add_creature(const t_creature_stack &)	09fff69e4a67	one byte: another register
-t_ai_army_builder::build_initial_armies(const t_creature_array &, const t_creature_array &)	1b47e5b407b5	1.x of 2002 is another code here; Complete's is exact (fewer locks)
+t_ai_army_builder::build_initial_armies(const t_creature_array &, const t_creature_array &)	1b47e5b407b5	compiled in the form of 2002: a flag for a fixed army, both armies locked first, then one test for the flag or more than two heroes with transfer_armies: equal; Complete has the graveyards and another order of the locks
 t_ai_army_builder::merge_with_existing_data(const t_creature_stack &)	814af683057c	2002 has more locals at the start
 t_ai_army_builder::shuffle_armies()	bc724f6de9ef	2002 does not call swap_artifacts
 t_ai_army_builder::swap_artifacts(t_creature_array &, t_creature_array &)	80edc12aa075	equal to 2002 but for the switch, which 2002 does not have (nobody calls the function there)
@@ -59,6 +59,6 @@ t_creature_purchaser::t_creature_purchaser(const t_adv_dwelling &, const t_creat
 t_creature_purchaser::t_creature_purchaser(const t_town &)	70865b466f5b	2002 has no discount
 t_creature_purchaser::t_creature_purchaser(const t_town &, const t_creature_array &, const t_creature_array *, bool, bool)	86d5b9f5eeb4	2002 has no discount
 t_creature_purchaser::~t_creature_purchaser()	01cdf74dd475	the loop that frees the unused heroes is Complete's; the two members are destroyed as in 2002
-value_lost_in_combat(const t_creature_array *, const t_creature_array *, bool)	acdcb4fb4b8d	as in value_of_combat: the escape data and the magic dampeners are Complete's, 2002's t_simulated_combat takes a town
-value_of_combat(const t_creature_array *, const t_creature_array *)	f31cbf6b2b82	2002 has no escape data (constructor, find_towns, destructor and the calls for their arguments) and no magic dampeners: its t_simulated_combat takes a town; the calls that both have stand in the same order, with the same distances behind the constructor
+value_lost_in_combat(const t_creature_array *, const t_creature_array *, bool)	acdcb4fb4b8d	compiled without the escape data and the magic dampeners, with two locals for the armies (attacker_army and defender_army fit the frame), the position chosen in the argument, and combat.set_effectiveness for both sides with a global each (names by fit) instead of set_combat_effectiveness: equal
+value_of_combat(const t_creature_array *, const t_creature_array *)	f31cbf6b2b82	compiled without the escape data and the magic dampeners, with two locals for the armies (attacker_army and defender_army fit the frame) and combat.set_effectiveness for both sides with a global each (names by fit) instead of set_combat_effectiveness: equal
 value_of_reinforcement(const t_town *, const t_creature_array &, const t_creature_array &)	959133d0249f	assert behind the two copies (words ours) and a named result came back from 2002; the rest is near and far places of the two armies and the result

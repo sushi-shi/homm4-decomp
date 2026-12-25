@@ -887,10 +887,11 @@ campaign editor shows 65 functions that no version of the game has ([how](second
 **Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
 and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
 56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 52 constants
-of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)). In `main_menu`
-12 names of 56 do not fit, and `k_frame` of `dialog_booty`. One of them is `k_text_human`: the text is "Player", and
-`k_text_default_player_name` fits all three windows that the programs give. With one fitting name for each of the 13, all variables of both
-units stand at the distances of the original, so nothing else is wrong there. But most of these names are choices, no findings.
+of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)). So it
+showed that 12 names of 56 in `main_menu` were wrong, and `k_frame` of `dialog_booty`. They have others now, and all variables of both
+units stand at the distances of the original. `k_text_default_player_name`, for the text "Player", fits all three windows that the
+programs give, and `k_text_campaign_carryin_data_not_available` is the whole key. The other eleven are choices: plain names that fit,
+where [others would, too](../../config/reviews/bss-names.tsv).
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:

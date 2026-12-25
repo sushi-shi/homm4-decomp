@@ -172,7 +172,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 					number++;
 				}
 				else
-					setup->name = k_text_human;
+					setup->name = k_text_default_player_name;
 				break;
 			}
 		}

@@ -325,19 +325,20 @@ void t_image_sequence_base_base::move_shadow(int from, int to)
 
 // Finds out from the frames what each layer is. Layers that no frame uses go away, the others get their names again.
 //
-// Dead in retail (never called): the six functions above use it. Evidence: the first loop and the last one have the calls of the
-// debug build of October 2002; how the second one counts the numbers down is ours.
+// Dead in retail (never called): the six functions above use it. Evidence: size and calls are those of the debug build of October
+// 2002. layer_count is not lowered when a layer goes, so the last loop runs past the end of both lists: all distances are taken
+// there, and a decrement would need 9 bytes more.
 void t_image_sequence_base_base::resync_frames()
 {
 	int                       layer_count = get_layer_count();
 	std::vector<t_layer_info> info(layer_count, t_layer_info());
-	int                       frame_count = m_frame_info_vector.size();
+	int                       frame_count = get_frame_count();
 	int                       i;
 	int                       j;
 
-	for (i = 0; i < frame_count; i++)
+	for (int frame_num = 0; frame_num < frame_count; frame_num++)
 	{
-		t_image_sequence_frame_info& layers = m_frame_info_vector[i];
+		t_image_sequence_frame_info& layers = m_frame_info_vector[frame_num];
 
 		if (layers.frame != empty_frame_index())
 		{
@@ -347,7 +348,7 @@ void t_image_sequence_base_base::resync_frames()
 
 			assert(layer.type == k_layer_none || layer.type == k_layer_frame);
 			layer.type = k_layer_frame;
-			layer.frames.push_back(i);
+			layer.frames.push_back(frame_num);
 		}
 		if (layers.shadow != empty_frame_index())
 		{
@@ -357,29 +358,32 @@ void t_image_sequence_base_base::resync_frames()
 
 			assert(layer.type == k_layer_none || layer.type == k_layer_shadow);
 			layer.type = k_layer_shadow;
-			layer.frames.push_back(i);
+			layer.frames.push_back(frame_num);
 		}
 	}
 	i = layer_count;
 	while (i > 0)
 	{
 		i--;
-
-		t_layer_info& layer = info[i];
-
-		if (layer.type == k_layer_none)
+		if (info[i].type == k_layer_none)
 		{
 			delete_layer(i);
 			info.erase(info.begin() + i);
-			layer_count--;
-			for (j = 0; j < frame_count; j++)
+			for (j = i; j < layer_count; j++)
 			{
-				t_image_sequence_frame_info& layers = m_frame_info_vector[j];
+				t_layer_info& layer = info[j];
+				unsigned long t_image_sequence_frame_info::*member =
+					layer.type == k_layer_frame ? &t_image_sequence_frame_info::frame : &t_image_sequence_frame_info::shadow;
+				std::vector<int>::iterator frame = layer.frames.begin();
+				std::vector<int>::iterator end = layer.frames.end();
 
-				if (layers.frame != empty_frame_index() && layers.frame > i)
-					layers.frame--;
-				if (layers.shadow != empty_frame_index() && layers.shadow > i)
-					layers.shadow--;
+				for (; frame != end; frame++)
+				{
+					unsigned long& layer_num = m_frame_info_vector[*frame].*member;
+
+					assert(layer_num == j + 1);
+					layer_num--;
+				}
 			}
 		}
 	}

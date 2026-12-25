@@ -89,12 +89,21 @@ reason to write what nobody would write.
 | `P& q = *p` | 0 | `P const& q = *p` | +2 |
 | `int a` | 0 | `int const a` | +2 |
 | end of a `void` function | 0 | with `return;` | +1 |
-| a pointer as it is | 0 | converted to a base class | +3 |
+| a pointer or an object as it is | 0 | handed on as its base class: `map.get(point_3d)` for a `t_map_point_2d const&` | +3 |
+| a member of the object's own class | 0 | a member that a base class has, at any depth | +2 |
+| a function that returns nothing | 0 | one whose result nobody takes | +1 |
+| `int f()` | 0 | `int const f()` | +1 for each call |
+| `f(b)`; `r = f()` | 0 | `f((bool)b)`; `r = t_rect(f())`, a cast to the type that it has | +1 |
+| `x.n++` | 0 | `x.n = x.n + 1` | +5 |
+| `t_rect r;` | 0 | `t_rect r = t_rect();` | -4 |
 
 What a macro leaves costs too, although it makes no code (compiled with SP5's first pass). So "one pair of braces would fit" can
-always be read as "one `assert` would fit", and the assert is the likelier one: the game has hundreds, and `mark_gate` 0x00577b00
-and `create_buttons` 0x0083eeb0 were solved by one. In the debug build an assert is a call of `__assert`, so a function that
-agrees with it there lacks none that was written before October 2002.
+always be read as "one `assert` would fit", and the assert is the likelier one: the game has hundreds, and `create_buttons`
+0x0083eeb0 was solved by one. In the debug build an assert is a call of `__assert`, so a function that agrees with it there
+lacks none that the 1.x versions had; what an add-on brought it cannot show. Then look at the types first: `mark_gate` 0x00577b00 has to cost 175 or more so
+that its two callers call it. It costs 174 with a `t_map_point_2d` for the cell and 177 with a `t_map_point_3d`, and both have
+the same release code and the same distances between the calls of the debug build. An assert is ruled out: the release of July
+2002 (Simplified Chinese 1.1) calls it too, and the debug build of October has none there.
 
 | Form | Cost |
 |---|---:|
@@ -106,7 +115,14 @@ agrees with it there lacks none that was written before October 2002.
 | `if (0) f(x);` | +14 |
 
 `++i`, `i++` and `i += 1` cost the same, and so do two variables in one declaration or in two, and a value in the
-declaration or in a statement behind it.
+declaration or in a statement behind it. The declaration of a class does not count either: `struct` or `class`, who may use a
+member, a copy constructor of its own, members that stand in a base class, in a structure or in a union, `mutable`, a `const` member function, `throw()`; nor
+does a `const` parameter, a local type, or `p->f()`, `(*p).f()` and `p.get()->f()`.
+
+Code that a constant switches off (`if (false)`, or a condition that is false only when its function is copied) costs as much as
+other code and leaves no instruction. It can still be seen: an object with a destructor in it leaves a state without an action
+in the exception table, one for each copy. The library does the same: `vector::swap` has a branch for unequal allocators.
+`reinforce_army` 0x00487270 has one such state, and `shuffle_armies` 0x00486f80 two; what makes them is not known.
 
 ## Calls that are never replaced
 

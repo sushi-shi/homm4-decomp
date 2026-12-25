@@ -42,12 +42,7 @@ namespace
 	class t_hidden_button : public t_window
 	{
 	public:
-		t_hidden_button(t_screen_rect rect, t_window* parent)
-			: t_window(k_transparent, parent)
-		{
-			init(rect);
-			m_is_pressed = false;
-		}
+		t_hidden_button(t_screen_rect rect, t_window* parent);
 
 		virtual bool is_contained(t_screen_point point) const;
 		virtual void left_button_down(t_mouse_event const& event);
@@ -63,10 +58,7 @@ namespace
 	class t_custom_edit_window : public t_text_edit_window
 	{
 	public:
-		t_custom_edit_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, t_pixel_24 color)
-			: t_text_edit_window(font, rect, parent, "", color)
-		{
-		}
+		t_custom_edit_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, t_pixel_24 color);
 
 		virtual bool key_down(t_key_event event);
 	};
@@ -76,10 +68,7 @@ namespace
 	{
 	public:
 		t_custom_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
-		                     t_pixel_24 const& color, bool scrolls_by_itself, bool start_at_bottom)
-			: t_text_window(font, rect, parent, text, color, scrolls_by_itself, start_at_bottom)
-		{
-		}
+		                     t_pixel_24 const& color, bool scrolls_by_itself, bool start_at_bottom);
 
 		virtual void set_scroll_position(int position);
 	};
@@ -88,6 +77,13 @@ namespace
 	void t_hidden_button::set_click_handler(t_handler_1<t_window*> handler)
 	{
 		m_click_handler = handler;
+	}
+
+	t_hidden_button::t_hidden_button(t_screen_rect rect, t_window* parent)
+		: t_window(k_transparent, parent)
+	{
+		init(rect);
+		m_is_pressed = false;
 	}
 
 	VA(0x005c9380, 0x43)
@@ -116,6 +112,12 @@ namespace
 		}
 	}
 
+	t_custom_edit_window::t_custom_edit_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent,
+	                                           t_pixel_24 color)
+		: t_text_edit_window(font, rect, parent, "", color)
+	{
+	}
+
 	VA(0x005c97d0, 0xb4)
 	bool t_custom_edit_window::key_down(t_key_event event)
 	{
@@ -125,6 +127,13 @@ namespace
 			return true;
 		}
 		return t_text_edit_window::key_down(event);
+	}
+
+	t_custom_text_window::t_custom_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent,
+	                                           std::string const& text, t_pixel_24 const& color, bool scrolls_by_itself,
+	                                           bool start_at_bottom)
+		: t_text_window(font, rect, parent, text, color, scrolls_by_itself, start_at_bottom)
+	{
 	}
 
 	VA(0x005c99f0, 0x17)

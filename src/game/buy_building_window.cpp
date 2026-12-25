@@ -309,14 +309,17 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	bars[k_state_not_owner] = bars[k_state_not_possible];
 	bars[k_state_available] = m_bitmaps->find("green bar");
 
-	int                   row_counts[k_button_rows] = { 0 };
+	int                   row_counts[k_button_rows];
 	int                   row_steps[k_button_rows];
 	int                   row_starts[k_button_rows];
 	t_bitmap_layer const* rows[k_button_rows];
 	int                   row;
 
 	for (row = 0; row < k_button_rows; row++)
+	{
+		row_counts[row] = 0;
 		rows[row] = m_bitmaps->find(format_string("row %i", row + 1));
+	}
 	for (i = 0; i < k_button_count; i++)
 	{
 		if (buttons[i].state != k_state_none)

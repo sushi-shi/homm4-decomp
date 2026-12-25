@@ -30,9 +30,9 @@ t_combat_path_finder::t_combat_path_finder(t_combat_creature const& creature, bo
 	m_ignores_targets = ignores_targets;
 	m_is_initialized = false;
 	if (m_creature->has_ability(k_ability_teleport))
-		m_ignores_obstacles = true;
+		m_is_teleporting = true;
 	else
-		m_ignores_obstacles = false;
+		m_is_teleporting = false;
 }
 
 VA(0x0060C810, 0x2C3)
@@ -241,7 +241,7 @@ void t_combat_path_finder::initialize()
 	t_combat_terrain_map     terrain_map = cache.get_terrain_map(size);
 	t_terrain_bit_cost_array costs;
 
-	if (!m_ignores_obstacles && !m_creature->is_flying())
+	if (!m_is_teleporting && !m_creature->is_flying())
 	{
 		costs.compute(*m_creature);
 		if (battlefield.has_gate() && !battlefield.gate_is_open() && m_creature->controlled_by(true))
@@ -326,7 +326,7 @@ void t_combat_path_finder::generate_paths()
 	int  wall_cost;
 
 	memset(is_impeded, 0, sizeof(is_impeded));
-	if (m_ignores_obstacles)
+	if (m_is_teleporting)
 		wall_cost = k_step_cost;
 	else
 	{
@@ -338,7 +338,7 @@ void t_combat_path_finder::generate_paths()
 	{
 		point = m_queue.top();
 		m_queue.pop();
-		if (!m_ignores_obstacles)
+		if (!m_is_teleporting)
 			battlefield.get_impeded_angles(*m_creature, point, is_impeded);
 
 		t_combat_path_data const& old_data = m_map.get(point);
@@ -377,7 +377,7 @@ void t_combat_path_finder::generate_paths()
 			}
 			if (data.is_reached && data.cost <= old_data.cost)
 				continue;
-			if (data.is_obstacle && !can_fly && !m_ignores_obstacles)
+			if (data.is_obstacle && !can_fly && !m_is_teleporting)
 			{
 				if (old_data.cost > movement)
 					continue;
@@ -404,7 +404,7 @@ void t_combat_path_finder::generate_paths()
 				else
 					cost = movement;
 			}
-			else if (!can_fly && !m_ignores_obstacles)
+			else if (!can_fly && !m_is_teleporting)
 				cost = data.move_cost;
 			else if (data.is_wall && (direction <= k_direction_east || direction == k_direction_count - 1))
 				cost = wall_cost;

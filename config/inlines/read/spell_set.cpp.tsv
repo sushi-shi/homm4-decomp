@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+read(std::streambuf &, std::bitset<k_spell_count> &)	5175678fe79b	names2	equal to 2002 in size and calls
+read_version(std::streambuf &, std::bitset<k_spell_count> &, int)	a9aba81ff283	names2	equal to 2002 in size and calls
+write(std::streambuf &, const std::bitset<k_spell_count> &)	377aefe46a9e	names2	equal to 2002 in size and calls

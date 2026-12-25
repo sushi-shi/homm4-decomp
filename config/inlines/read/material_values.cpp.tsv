@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_material_values::adjust_material_values(t_material_array &) const	bb8974b08e2f	names2	equal to 2002 in size and calls
+t_material_values::operator*(const t_material_array &) const	43ec298b2375	names2	equal to 2002 in size and calls
+t_material_values::t_material_values()	b4f911769096	names2	equal to 2002 in size and calls

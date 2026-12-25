@@ -23,9 +23,9 @@ public:
 	virtual void undo_event(t_adventure_map* map, t_saved_game_header const& header);
 
 private:
-	unsigned int             m_army_id;
-	k_spell_effects_event_id m_effect;
-	bool                     m_run_modal;
+	unsigned int m_army_id;
+	int          m_effect; // a k_spell_effects_event_id
+	bool         m_run_modal;
 };
 
 #endif

@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_adv_object_list_image::create_renderer(const t_adventure_map &, int, const t_screen_point &, t_cached_ptr<t_bitmap_layer>)	19cf594d3953	leaf5	read with the distances of 2002
-t_adv_object_list_image::draw_bar(std::string, std::string, t_town *, const t_town_building *, int, int)	17a0cde7f045	leaf5	read with the distances of 2002
-t_adv_object_list_image::get_bitmap()	ec15a816f53e	leaf5	read with the distances of 2002
-t_adv_object_list_image::get_map_renderer(const t_adventure_map &, int, const t_screen_point &, t_cached_ptr<t_bitmap_layer>)	135016d1538b	leaf5	read with the distances of 2002
-t_adv_object_list_image::set_dwelling(t_adv_dwelling *)	16661baaaf62	leaf5	read with the distances of 2002
-t_adv_object_list_image::set_town(t_town *)	4e7038a32cc9	leaf5	read with the distances of 2002
-t_adv_object_list_image::t_adv_object_list_image(t_mode)	5dd6e5dce5d2	leaf5	read with the distances of 2002
+t_adv_object_list_image::create_renderer(const t_adventure_map &, int, const t_screen_point &, t_cached_ptr<t_bitmap_layer>)	19cf594d3953	names5	equal to 2002
+t_adv_object_list_image::draw_bar(std::string, std::string, t_town *, const t_town_building *, int, int)	17a0cde7f045	names5	equal to 2002
+t_adv_object_list_image::get_bitmap()	ec15a816f53e	names5	equal to 2002
+t_adv_object_list_image::get_map_renderer(const t_adventure_map &, int, const t_screen_point &, t_cached_ptr<t_bitmap_layer>)	135016d1538b	names5	equal to 2002
+t_adv_object_list_image::set_dwelling(t_adv_dwelling *)	16661baaaf62	names5	equal to 2002
+t_adv_object_list_image::set_town(t_town *)	4e7038a32cc9	names5	equal to 2002
+t_adv_object_list_image::t_adv_object_list_image(t_mode)	5dd6e5dce5d2	names5	equal to 2002

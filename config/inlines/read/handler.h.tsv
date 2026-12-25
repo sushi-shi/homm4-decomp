@@ -1,0 +1,15 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+discard_1st_argument(t_handler_base_1<t_arg_2> *)	e8938d921351	names2	new in Complete: coliseum and campaign selection
+function_1_handler(void (*)(t_arg_1))	dc5a8fc8fa2d	names2	nobody calls it, 2002 has none; those with two and three arguments are equal
+t_discard_1st_handler_2::operator()(t_arg_1, t_arg_2)	fa02eb032491	names2	new in Complete: coliseum and campaign selection
+t_discard_1st_handler_2::t_discard_1st_handler_2<t_arg_1, t_arg_2>(t_handler_base_1<t_arg_2> *)	38cc708a2fb1	names2	new in Complete: coliseum and campaign selection
+t_function_handler_1::operator()(t_arg_1)	f192f93a1cb2	names2	nobody calls it, 2002 has none; those with two and three arguments are equal
+t_function_handler_1::t_function_handler_1<t_function, t_arg_1>(t_function)	71ac160b7560	names2	nobody calls it, 2002 has none; those with two and three arguments are equal
+t_handler::get() const	6d7dc94387dd	names2	2002 has get of t_handler_1 alone; used in town_window only, where the conversion does
+t_handler::t_handler()	b4f911769096	names2	equal to 2002
+t_handler_1::t_handler_1<t_arg_1>()	b4f911769096	names2	equal to 2002
+t_handler_2::get() const	af64966410c9	names2	2002 has get of t_handler_1 alone; nobody calls this one
+t_handler_2::t_handler_2<t_arg_1, t_arg_2>()	b4f911769096	names2	equal to 2002
+t_handler_3::get() const	b25972cbfb2d	names2	2002 has get of t_handler_1 alone; nobody calls this one
+t_handler_3::t_handler_3<t_arg_1, t_arg_2, t_arg_3>()	b4f911769096	names2	equal to 2002

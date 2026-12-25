@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_creature_action::get_creature_type() const	5e067058afe9	names2	read beside 2002, nothing lost
+t_script_creature_action::get_quantity() const	b3ae45d395b7	names2	read beside 2002, nothing lost
+t_script_creature_action::t_script_creature_action()	edabefe1c21a	names2	read beside 2002, nothing lost

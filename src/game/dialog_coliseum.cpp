@@ -84,7 +84,7 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 		hero_window->select(best);
 	}
 	hero_window->set_handler(discard_1st_argument<t_creature_select_window*, t_creature_stack*>(
-		bound_handler(*this, &t_dialog_coliseum::hero_selection_change).get()));
+		bound_handler(*this, &t_dialog_coliseum::hero_selection_change)));
 
 	t_counted_ptr<t_creature> creature = coliseum->get_opponent(*m_hero, true);
 

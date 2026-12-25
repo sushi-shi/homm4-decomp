@@ -82,13 +82,11 @@ public:
 	t_full_army_listener(t_player* player, t_adventure_frame* frame, t_creature_array* army, t_creature_array* creatures);
 	~t_full_army_listener();
 
-	t_basic_dialog* get_dialog() const
+	bool wait_for_answer() // false if it did not come
 	{
-		return m_dialog.get();
-	}
-	bool has_failed() const
-	{
-		return m_has_failed;
+		if (m_dialog->is_open())
+			m_dialog->run_modal(false);
+		return !m_has_failed;
 	}
 
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
@@ -323,25 +321,13 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 		t_adv_map_point                  position;
 
 		put<bool>(*message, can_create_army(army, position));
+		// Retail bug: the last condition lacks its `!`. After the answer of the other player a new army is made even if no
+		// creature is left for it, and after a failure only if one is left.
 		if (!army.write(*message) || !creatures.write(*message)
-		    || !get_network_manager()->send(player->get_network_id(), message, false, true))
+		    || !get_network_manager()->send(player->get_network_id(), message, false, true) || listener.wait_for_answer())
 			failed = true;
-		else
-		{
-			t_basic_dialog* dialog = listener.get_dialog();
-
-			if (dialog->is_open())
-				dialog->run_modal(false);
-			// Retail bug: the two cases are exchanged. After the answer of the other player a new army is made even if no
-			// creature is left for it.
-			if (listener.has_failed())
-			{
-				if (!creatures.empty())
-					create_army(army, creatures);
-			}
-			else
-				failed = true;
-		}
+		else if (!creatures.empty())
+			create_army(army, creatures);
 	}
 	catch (std::exception& error)
 	{

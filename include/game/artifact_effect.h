@@ -73,11 +73,14 @@ namespace t_artifact_prop
 	class t_base : public t_artifact_effect
 	{
 	public:
-		virtual t_artifact_effect_type get_effect() const
-		{
-			return t_type;
-		}
+		virtual t_artifact_effect_type get_effect() const;
 	};
+
+	template <t_artifact_effect_type t_type>
+	t_artifact_effect_type t_base<t_type>::get_effect() const
+	{
+		return t_type;
+	}
 
 	// One of several kinds of effects with the same class.
 	template <class t_base_effect, t_artifact_effect_type t_type>
@@ -128,20 +131,29 @@ namespace t_artifact_prop
 			init(alignment, amount, bonus_2, bonus_3, target);
 		}
 
-		static t_artifact_effect* create()
-		{
-			return new t_effect;
-		}
+		static t_artifact_effect* create();
 
-		virtual t_artifact_effect* clone() const
-		{
-			return new t_effect(*this);
-		}
-		virtual t_artifact_effect_type get_effect() const
-		{
-			return t_type;
-		}
+		virtual t_artifact_effect*     clone() const;
+		virtual t_artifact_effect_type get_effect() const;
 	};
+
+	template <class t_base_effect, t_artifact_effect_type t_type>
+	t_artifact_effect* t_effect<t_base_effect, t_type>::create()
+	{
+		return new t_effect;
+	}
+
+	template <class t_base_effect, t_artifact_effect_type t_type>
+	t_artifact_effect* t_effect<t_base_effect, t_type>::clone() const
+	{
+		return new t_effect(*this);
+	}
+
+	template <class t_base_effect, t_artifact_effect_type t_type>
+	t_artifact_effect_type t_effect<t_base_effect, t_type>::get_effect() const
+	{
+		return t_type;
+	}
 
 	// For creatures of one alignment. What the three amounts add is not known; the best artifact of each alignment
 	// has 50, 50 and 2.
@@ -244,6 +256,32 @@ namespace t_artifact_prop
 		}
 	};
 
+	// The artifact is a part of a better one. Nothing in the game reads this, so all the parts together do not make the
+	// whole.
+	class t_fragment : public t_base<k_artifact_effect_fragment>
+	{
+	public:
+		t_fragment()
+		{
+		}
+		t_fragment(t_artifact_type artifact, int count)
+		{
+			m_artifact = artifact;
+			m_count = count;
+		}
+
+		static t_artifact_effect* create();
+
+		virtual bool               accept(t_artifact_effect_visitor& visitor);
+		virtual t_artifact_effect* clone() const;
+		virtual bool               read(std::streambuf& stream);
+		virtual bool               write(std::streambuf& stream) const;
+
+	protected:
+		t_artifact_type m_artifact; // the whole
+		int             m_count;    // how many parts it has
+	};
+
 	// More creatures of each level grow in the towns.
 	class t_creature_growth : public t_base<k_artifact_effect_creature_growth>
 	{
@@ -271,32 +309,6 @@ namespace t_artifact_prop
 
 	protected:
 		int m_bonus[k_level_count];
-	};
-
-	// The artifact is a part of a better one. Nothing in the game reads this, so all the parts together do not make the
-	// whole.
-	class t_fragment : public t_base<k_artifact_effect_fragment>
-	{
-	public:
-		t_fragment()
-		{
-		}
-		t_fragment(t_artifact_type artifact, int count)
-		{
-			m_artifact = artifact;
-			m_count = count;
-		}
-
-		static t_artifact_effect* create();
-
-		virtual bool               accept(t_artifact_effect_visitor& visitor);
-		virtual t_artifact_effect* clone() const;
-		virtual bool               read(std::streambuf& stream);
-		virtual bool               write(std::streambuf& stream) const;
-
-	protected:
-		t_artifact_type m_artifact; // the whole
-		int             m_count;    // how many parts it has
 	};
 
 	// A weapon that does damage of its own kind, more of it for heroes of higher levels.

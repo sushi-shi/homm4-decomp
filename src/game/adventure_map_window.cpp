@@ -68,7 +68,7 @@ t_adventure_map_window::t_adventure_map_window(t_screen_rect const& rect, t_adve
 	m_spell_cursor = new t_mouse_window(t_screen_point(0, 0));
 	m_spell_cursor->set_visible(false);
 	m_spell_cursor->set_hot_spot(cursor_rect.size() / 2);
-	new t_animated_window(m_spell_animation, t_screen_point(0, 0), 100, m_spell_cursor);
+	t_animated_window* window = new t_animated_window(m_spell_animation, t_screen_point(0, 0), 100, m_spell_cursor);
 	init(rect);
 	t_map_renderer::move_view(t_screen_point(0, 0), t_screen_point(get_width(), get_height()));
 	update_cursor();
@@ -279,7 +279,7 @@ t_bitmap_cursor const& t_adventure_map_window::get_move_cursor(t_adventure_path_
 		return object->get_cursor(*this, army);
 	if (point.visible_enemy_near)
 		return m_attack_cursor;
-	if (use_boat_cursors() && get_map().get_adv_tile(point).is_land())
+	if (use_boat_cursors() && get_map().is_land(point))
 		return m_anchor_cursor;
 	return get_move_cursor();
 }
@@ -314,7 +314,7 @@ t_mouse_window* t_adventure_map_window::get_new_cursor(t_screen_point point) con
 	int turns;
 
 	if (path_point.move_cost > army->get_movement())
-		turns = (path_point.move_cost - army->get_movement() + max_movement - 1) / max_movement;
+		turns = (path_point.move_cost + max_movement - army->get_movement() - 1) / max_movement;
 	else
 		turns = 0;
 
@@ -340,8 +340,9 @@ VA(0x004f6a40, 0x71)
 void t_adventure_map_window::update_cursor()
 {
 	t_screen_point point = get_mouse_position(this);
+	t_screen_rect  rect = get_client_rect();
 
-	if (!is_point_in_rect(point, get_client_rect()))
+	if (!is_point_in_rect(point, rect))
 		return;
 	update_cursor(point);
 }
@@ -351,8 +352,9 @@ void t_adventure_map_window::mouse_move(t_mouse_event const& event)
 {
 	if (!m_is_dragging)
 	{
-		if (get_mouse_position(this) == event.point)
-			update_cursor(event.point);
+		if (get_mouse_position(this) != event.point)
+			return;
+		update_cursor(event.point);
 		return;
 	}
 	if (!event.left_button)
@@ -361,8 +363,9 @@ void t_adventure_map_window::mouse_move(t_mouse_event const& event)
 		m_is_dragging = false;
 		return;
 	}
-	if (get_mouse_position(this) == event.point)
-		drag(event.screen_point);
+	if (get_mouse_position(this) != event.point)
+		return;
+	drag(event.screen_point);
 }
 
 VA(0x004f6bd0, 0x159)
@@ -539,12 +542,11 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 
 			t_adventure_path_point path_point;
 
-			if (!get_path_point(map_point, path_point))
-				continue;
-			if (is_found && path_point.move_cost >= result.move_cost)
-				continue;
-			is_found = true;
-			result = path_point;
+			if (get_path_point(map_point, path_point) && (!is_found || path_point.move_cost < result.move_cost))
+			{
+				result = path_point;
+				is_found = true;
+			}
 		}
 	}
 	return is_found;
@@ -620,29 +622,27 @@ std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 	bool                           show_coordinates = show_adventure_coordinates();
 	t_adv_map_point                map_point;
 	bool                           is_explored = false;
+	bool                           is_on_map = false;
 	int                            team = get_team_view();
 	t_army*                        army = m_frame->get_selected_army();
 
 	map_point.level = get_view_level();
 	map_point.on_bridge = false;
-
-	bool is_on_map = false;
-
 	if (army == 0 || !army->is_boat())
 		is_on_map = get_bridge_point(point, map_point);
 	if (!is_on_map)
 		is_on_map = tile_hit_test(point, map_point);
 	if (is_on_map)
 	{
-		if (team < 0)
-			is_explored = true;
-		else
+		if (team >= 0)
 		{
 			t_abstract_adventure_tile const& tile = m_adventure_map->get_tile(map_point);
 
 			if (tile.get_visibility(team) != k_tile_unexplored)
 				is_explored = true;
 		}
+		else
+			is_explored = true;
 	}
 	coordinates = format_string(k_coordinates, map_point.row, map_point.column);
 
@@ -650,7 +650,7 @@ std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 
 	if (object != 0 && object->is_visible_to(team))
 	{
-		std::string help_text = object->get_balloon_help();
+		std::string const& help_text = object->get_balloon_help();
 
 		if (!help_text.empty())
 		{
@@ -834,7 +834,7 @@ bool t_adventure_map_window::hidden_by_fog_of_war(t_adventure_object const& obje
 VA(0x004f89f0, 0x9e)
 void t_adventure_map_window::clear_spell_targeter()
 {
-	if (m_spell_targeter != 0)
+	if (m_spell_targeter.get() != 0)
 	{
 		m_spell_targeter = 0;
 		update_cursor();

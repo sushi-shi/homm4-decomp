@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_counted_object::t_counted_object()	034a243b9d45	names2	equal to 2002
+t_counted_object::t_counted_object(const t_counted_object &)	034a243b9d45	names2	equal to 2002

@@ -67,7 +67,7 @@ private:
 	t_adventure_frame*           m_frame;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	bool                         m_can_create_army;
-	int                          m_unknown_d4;
+	int                          m_unknown_d4; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_creature_array*            m_army;
 	t_creature_array_window*     m_army_window;
 	bool                         m_is_remote;

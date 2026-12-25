@@ -3,7 +3,7 @@
 // Evidence: partial. The virtual functions stand in the order of the tables 0x00982430 to 0x00982540; every other declaration is
 // from the debug map, and so are the names of the short functions that have no code of their own in the executable. The members
 // come from the constructors, from initialize (0x005ebbe0), check_influences (0x005f12f0) and read (0x005f97a0).
-// They stand in the order of the alphabet, and that is how several names were chosen; the ones that say unknown are open.
+// They stand in the order of the alphabet, and that is how several names were chosen.
 #ifndef COMBAT_CREATURE_H
 #define COMBAT_CREATURE_H
 
@@ -629,7 +629,7 @@ private:
 	int                                     m_added_movement;
 	int                                     m_artifact_spell_cost; // a percentage, the least of the influences
 	t_battlefield&                          m_battlefield;
-	int                                     m_unknown_a1c[2]; // goes into a saved game, nothing else uses it
+	int                                     m_unused_values[2]; // read and saved, but nothing sets or asks for them
 	bool                                    m_is_blocking;
 	int                                     m_block_chance;
 	t_cheating_state                        m_cheating_state;

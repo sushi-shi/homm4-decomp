@@ -1,7 +1,8 @@
 // What the computer player computed about the present state of a combat.
 //
 // Evidence: the constructor 0x0050b1b0, clear_paths (0x0050bbc0) and new_action (0x0050bc10) have all members. The debug map has
-// the names of the functions and of the types of the maps; the members are ours, those without a name are never read in this unit.
+// the names of the functions and of the types of the maps; the members are ours. Nothing in Complete reads
+// those without a name, and none of the functions of 2002 speaks of them.
 #ifndef AI_COMBAT_DATA_CACHE_H
 #define AI_COMBAT_DATA_CACHE_H
 
@@ -94,6 +95,7 @@ private:
 		bool                       ignores_targets;
 	};
 
+	// Dead in retail (never used): the maps that would keep them stay empty, so that nothing shows what the numbers were.
 	struct t_best_damage_data
 	{
 		int unknown_0;
@@ -142,25 +144,25 @@ private:
 	int                                     m_approximate_battle_length; // -1 if it is not known
 	t_area_effect_point_set                 m_area_effect_points[k_num_area_effect_shapes][2];
 	t_attack_angle_map                      m_attack_angles;
-	double                                  m_unknown_0f8[2];
+	double                                  m_unknown_0f8[2]; // Dead in retail (never read): new_action sets them to -1
 	t_battlefield*                          m_battlefield;
-	t_best_damage_map                       m_unknown_10c;
-	t_creature_effect_map                   m_unknown_11c;
-	t_creature_effect_map                   m_unknown_12c;
-	int                                     m_unknown_13c[2];
-	int                                     m_unknown_144[2];
+	t_best_damage_map                       m_unknown_10c; // Dead in retail (never read): new_action clears these three
+	t_creature_effect_map                   m_unknown_11c; // Dead in retail (never read)
+	t_creature_effect_map                   m_unknown_12c; // Dead in retail (never read)
+	int                                     m_unknown_13c[2]; // Dead in retail (never read): new_action sets these four to -1
+	int                                     m_unknown_144[2]; // Dead in retail (never read)
 	int                                     m_losses_without_spells[2]; // the dead of both sides if this side casts no spells and the other does
 	t_interference_map                      m_creature_interferes_with;
 	t_isometric_map<double>                 m_influence_map;
 	bool                                    m_influence_map_is_valid;
 	t_interference_map                      m_interferes_with_creature;
 	t_owned_ptr<t_combat_path_blockage_map> m_blockage_map;
-	t_creature_number_map                   m_unknown_1a8;
+	t_creature_number_map                   m_unknown_1a8; // Dead in retail (never read): new_action clears it
 	t_obstacle_map_map                      m_obstacle_maps; // by the size of the footprint
 	bool                                    m_retaliation_weight_reductions_are_valid[2][2]; // for each side, melee and ranged
 	t_terrain_map_map                       m_terrain_maps;
 	double                                  m_total_combat_values[2];
-	t_turns_to_combat_map                   m_unknown_1f0;
+	t_turns_to_combat_map                   m_unknown_1f0; // Dead in retail (never read): new_action clears it
 };
 
 #endif

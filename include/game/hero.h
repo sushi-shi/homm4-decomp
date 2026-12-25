@@ -362,7 +362,7 @@ private:
 	bool read_triggerable_events_from_map(std::streambuf& stream, int version);
 	bool write_events(std::streambuf& stream) const;
 
-	int                                                     m_unknown_9c;       // only ever set to -1
+	int                                                     m_unknown_9c;       // Dead in retail (never read): always -1, nothing names it
 	int                                                     m_ai_spell_offense; // less than 0 until it is computed
 	int                                                     m_ai_importance;
 	t_town_type                                             m_alignment;

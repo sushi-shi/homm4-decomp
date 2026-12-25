@@ -168,14 +168,16 @@ void t_game::initialize()
 		unsigned long size;
 		unsigned long type;
 
-		if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0", 0,
-		                 KEY_READ, &key)
-		    != ERROR_SUCCESS)
+		long          result;
+
+		result = RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0", 0,
+		                      KEY_READ, &key);
+		if (result != ERROR_SUCCESS)
 			exit(1);
 
 		size = 390;
 
-		long result = RegQueryValueEx(key, "apppath", 0, &type, reinterpret_cast<unsigned char*>(path), &size);
+		result = RegQueryValueEx(key, "apppath", 0, &type, reinterpret_cast<unsigned char*>(path), &size);
 
 		RegCloseKey(key);
 		if (result != ERROR_SUCCESS)

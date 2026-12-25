@@ -1758,6 +1758,7 @@ rva	name	reason
 0x117070	??0?$t_handler_1@PAVt_window@@@@QAE@PAV?$t_handler_base_1@PAVt_window@@@@@Z	equal bodies and references; the copy that was kept stands in artifact_effect
 0x117070	??0?$t_counted_ptr@Vt_carryover_data@@@@QAE@PAVt_carryover_data@@@Z	equal bodies and references; the copy that was kept stands in artifact_effect
 0x117070	??0?$t_counted_ptr@V?$t_abstract_cache_data@Vt_combat_header_table@@@@@@QAE@PAV?$t_abstract_cache_data@Vt_combat_header_table@@@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
+0x117070	??0?$t_counted_ptr@V?$t_abstract_cache_data@Vt_string_table@@@@@@QAE@PAV?$t_abstract_cache_data@Vt_string_table@@@@@Z	equal bodies and references; the copy that was kept stands in artifact_effect
 0x117100	??0?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Vt_adventure_tile@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117100	??0?$t_basic_isometric_map@Vt_isometric_vertex_map_base@@Vt_adventure_tile_vertex@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117390	?_Construct@std@@YAXPAU?$pair@$$CBV?$t_counted_ptr@Vt_army@@@@V1@@1@ABU21@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache

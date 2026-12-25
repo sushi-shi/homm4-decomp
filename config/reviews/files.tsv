@@ -151,14 +151,10 @@ include/game/adventure_events_visiblity.h	0	0	-
 src/game/adventure_events_visiblity.cpp	6	0	-
 
 # 2: adventure_frame to attackable_obstacle
+include/game/adventure_frame.h	3	0	m_unknown_e8, m_unknown_168 and m_unknown_31c have no use and no known name
+src/game/adventure_frame.cpp	182	2	three forms are chosen, the calls that 2002 has first here and ours lacks have no place
 include/game/adventure_frame_listener.h	1	0	-
 src/game/adventure_frame_listener.cpp	8	0	the Mac version has the four empty functions in front of stop_listening
-include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads
-src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses
-include/game/ai_town_data_cache.h	6	0	-
-src/game/ai_town_data_cache.cpp	2	0	-
-include/game/attackable_obstacle.h	1	0	-
-src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
 include/game/adventure_map_view_cell.h	12	0	-
 include/game/adventure_map_window.h	9	0	-
 src/game/adventure_map_window.cpp	36	0	-
@@ -181,7 +177,11 @@ include/game/adventure_treasure_map.h	0	0	-
 src/game/adventure_treasure_map.cpp	8	0	-
 include/game/ai_army_builder.h	0	0	-
 include/game/ai_army_data_cache.h	16	0	three members that nothing in Complete reads
+include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads
+src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses
 include/game/ai_importance.h	0	0	-
+include/game/ai_town_data_cache.h	6	0	-
+src/game/ai_town_data_cache.cpp	2	0	-
 include/game/alignment_relationship.h	0	0	-
 src/game/alignment_relationship.cpp	1	0	-
 include/game/angle.h	1	0	-
@@ -211,6 +211,9 @@ src/game/artifact_cost.cpp	4	0	-
 include/game/artifact_effect.h	5	0	read twice
 include/game/artifact_effect_type.h	0	0	19 numbers that no artifact has and nothing names
 src/game/artifact_effect.cpp	61	0	read twice
+include/game/artifact_effect.h	5	0	-
+src/game/artifact_effect.cpp	61	0	-
+include/game/artifact_effect_type.h	0	0	19 numbers that no artifact has and nothing names
 include/game/artifact_effect_visitor.h	3	0	-
 src/game/artifact_effect_visitor.cpp	16	0	-
 include/game/artifact_icon.h	0	0	-
@@ -243,6 +246,8 @@ src/game/attack.cpp	19	0	resolve names the ids of the creatures in front of thre
 include/game/attack_angle.h	0	0	-
 include/game/attackable_object.h	6	0	-
 src/game/attackable_object.cpp	15	0	-
+include/game/attackable_obstacle.h	1	0	-
+src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
 
 # 3: automatic_spells to combat_context_army
 include/game/automatic_spells.h	0	0	-
@@ -900,7 +905,7 @@ src/game/new_map_dialog.cpp	55	0	set: exact only in MAX today; the constructor h
 # 7: new_map_options_dialog to scrollbar
 include/game/new_map_options_dialog.h	3	0	-
 include/game/null_grail_data_source.h	1	0	-
-include/game/obelisk_color.h	0	0	the loop of t_adventure_frame::dig begins with t_obelisk_color(0): not exact now, so left
+include/game/obelisk_color.h	0	0	-
 include/game/obelisk_data.h	2	0	-
 include/game/obelisk_marker.h	4	0	-
 include/game/obelisk_reward.h	0	0	-

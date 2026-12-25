@@ -230,8 +230,8 @@ private:
 	std::vector<unsigned long>           m_player_ids;
 	std::string                          m_unknown_19c; // is not used
 	t_player_setup                       m_player_setup[k_max_players];
-	bool                                 m_shows_address; // of this computer, for those that shall join
-	int                                  m_turn_limit;    // the number in the list
+	bool                                 m_shows_address;    // of this computer, for those that shall join
+	int                                  m_turn_limit_index; // in the list of the times
 	t_text_window*                       m_turn_limit_window;
 	t_scrollbar*                         m_turn_limit_scrollbar;
 	t_text_window*                       m_conditions_window;

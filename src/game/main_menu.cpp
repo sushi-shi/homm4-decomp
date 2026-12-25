@@ -1048,7 +1048,7 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 	t_game_application::set_cursor_visible(false);
 	try
 	{
-		map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration_index,
+		map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration,
 		                          header.guards_can_move, header.expansion);
 		success = map->read(filter, handler, players);
 	}

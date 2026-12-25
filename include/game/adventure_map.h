@@ -324,9 +324,9 @@ public:
 	{
 		return m_towns.size();
 	}
-	int get_turn_duration_index() const // 0 without a limit
+	int get_turn_duration_index() const // in milliseconds, in spite of the name; 0 without a limit
 	{
-		return m_turn_duration_index;
+		return m_turn_duration;
 	}
 	void set_day(int day)
 	{
@@ -873,7 +873,7 @@ private:
 	t_timed_event_vector                  m_timed_events;
 	int                                   m_total_income; // of the best player
 	t_town_list                           m_towns;
-	int                                   m_turn_duration_index;
+	int                                   m_turn_duration;
 	int                                   m_turn_time; // what the player has used of it
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;

@@ -643,7 +643,7 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	m_standard_victory_condition = true;
 	m_is_game_over = false;
 	m_next_caravan_id = 1;
-	m_turn_duration_index = turn_duration;
+	m_turn_duration = turn_duration;
 	m_expansion = expansion;
 	m_current_player = 0;
 	m_local_player = 0;
@@ -1483,7 +1483,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	header.description = get_map_description();
 	header.guards_can_move = guards_can_move();
 	header.is_network_game = is_network();
-	header.turn_duration_index = m_turn_duration_index;
+	header.turn_duration = m_turn_duration;
 	header.expansion = m_expansion;
 	header.loss_condition = m_loss_condition;
 	header.victory_condition = m_victory_condition;
@@ -1689,7 +1689,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 		put<int>(stream, m_obelisk_artifact_positions[i].column);
 		put<char>(stream, m_obelisk_artifact_positions[i].level);
 	}
-	put(stream, m_turn_duration_index);
+	put(stream, m_turn_duration);
 	put(stream, m_turn_time);
 }
 
@@ -1920,7 +1920,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_is_multi_scenario = header.is_multi_scenario;
 	m_terrain_random_seed = header.terrain_random_seed;
 	random.set_seed(header.id);
-	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration_index, header.expansion);
+	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration, header.expansion);
 	m_saved_game_version = header.version;
 	set_map_name(header.map_name);
 	set_map_difficulty(static_cast<t_difficulty>(header.map_difficulty));
@@ -2101,12 +2101,12 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	}
 	if (header.version >= 53)
 	{
-		m_turn_duration_index = get<int>(stream);
+		m_turn_duration = get<int>(stream);
 		m_turn_time = get<int>(stream);
 	}
 	else
 	{
-		m_turn_duration_index = 0;
+		m_turn_duration = 0;
 		m_turn_time = 0;
 	}
 	start_event_record();
@@ -5505,7 +5505,7 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 
 	t_inflate_filter               filter(buffer, 3);
 	t_counted_ptr<t_adventure_map> map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed,
-	                                                         header.difficulty, header.turn_duration_index, m_guards_can_move,
+	                                                         header.difficulty, header.turn_duration, m_guards_can_move,
 	                                                         header.expansion);
 
 	if (!map->read(filter, handler, 0))

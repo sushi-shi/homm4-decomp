@@ -575,16 +575,15 @@ void t_scenario_dialog::pause_clicked(t_button* button)
 VA(0x0067c7a0, 0x61)
 void t_scenario_dialog::replay_clicked(t_button* button)
 {
-	if (!m_is_pause_pressed)
-	{
-		m_voice_text->set_scroll_position(20);
-		m_voice_text->set_elapsed_time(0);
-		if (!m_voice_text->is_active())
-			m_voice_text->resume_idle_processing();
-		if (m_voice_over)
-			m_voice_over->stop(true);
-		play_voice_over_sound();
-	}
+	if (m_is_pause_pressed)
+		return;
+	m_voice_text->set_scroll_position(20);
+	m_voice_text->set_elapsed_time(0);
+	if (!m_voice_text->is_active())
+		m_voice_text->resume_idle_processing();
+	if (m_voice_over)
+		m_voice_over->stop(true);
+	play_voice_over_sound();
 }
 
 VA(0x0067c810, 0x26d)

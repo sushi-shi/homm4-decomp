@@ -320,9 +320,8 @@ static void set_data()
 	for (unsigned int i = 0; i < ELEMENTS_OF(k_class_data); i++)
 	{
 		t_class_data const& data = k_class_data[i];
-		t_class_properties  properties(data);
 
-		k_class_properties[data.hero_class] = properties;
+		k_class_properties[data.hero_class] = data;
 	}
 }
 
@@ -341,8 +340,6 @@ std::vector<t_skill> const& get_starting_skills(t_hero_class hero_class)
 	return k_class_properties[hero_class].skills;
 }
 
-// Evidence: one instruction of the copied string has base and index the other way round, here and
-// in get_class_description. The debug build has the same shape as ours.
 VA(0x00737750, 0x1da)
 std::string get_class_name(t_hero_class hero_class)
 {

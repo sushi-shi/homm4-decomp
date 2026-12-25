@@ -114,6 +114,7 @@ public:
 	{
 		m_right_click_handler = handler;
 	}
+	void set_text(std::string const& text);
 	virtual void update_size();
 	virtual void update_transparency();
 

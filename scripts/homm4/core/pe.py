@@ -104,3 +104,8 @@ class Pe:
                 names, slot = names + 4, slot + 4
             descriptor += 20
         return slots
+
+    def loaded_imports(self) -> list[tuple[str, str]]:
+        """(DLL, name) as LINK loaded them, which is the order of their hints. An import by its number has none."""
+        slots = self.imports()
+        return [slots[slot] for slot in sorted(slots, key=self.dword) if not self.dword(slot) >> 31]

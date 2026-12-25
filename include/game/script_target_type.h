@@ -147,24 +147,10 @@ public:
 	}
 };
 
-inline bool read_script_target_from_map(std::streambuf& stream, int version, t_script_army_target& target)
+template <class t_target>
+inline bool read_script_target_from_map(std::streambuf& stream, int version, t_target& target)
 {
-	return t_read_script_target_from_map_helper<t_script_army_target>::read(stream, version, target);
-}
-
-inline bool read_script_target_from_map(std::streambuf& stream, int version, t_script_hero_target& target)
-{
-	return t_read_script_target_from_map_helper<t_script_hero_target>::read(stream, version, target);
-}
-
-inline bool read_script_target_from_map(std::streambuf& stream, int version, t_script_player_target& target)
-{
-	return t_read_script_target_from_map_helper<t_script_player_target>::read(stream, version, target);
-}
-
-inline bool read_script_target_from_map(std::streambuf& stream, int version, t_script_stack_target& target)
-{
-	return t_read_script_target_from_map_helper<t_script_stack_target>::read(stream, version, target);
+	return t_read_script_target_from_map_helper<t_target>::read(stream, version, target);
 }
 
 // Whether a script of this kind has such a target.

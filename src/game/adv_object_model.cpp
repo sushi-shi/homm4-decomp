@@ -55,7 +55,7 @@ void t_adv_object_image_writer::visit(t_underlay_adv_object_image_24 const& imag
 {
 	try
 	{
-		put<char>(*m_stream, k_underlay_image);
+		put<signed char>(*m_stream, k_underlay_image);
 		m_result = image.write(*m_stream);
 	}
 	catch (t_streambuf_write_failure const&)
@@ -67,7 +67,7 @@ void t_adv_object_image_writer::visit(t_overlay_adv_object_image_24 const& image
 {
 	try
 	{
-		put<char>(*m_stream, k_overlay_image);
+		put<signed char>(*m_stream, k_overlay_image);
 		m_result = image.write(*m_stream);
 	}
 	catch (t_streambuf_write_failure const&)
@@ -82,7 +82,7 @@ namespace
 	VA(0x0044cab0, 0x1fc)
 	std::auto_ptr<t_adv_object_image_24> reconstruct_adv_object_image(std::streambuf& stream, int version)
 	{
-		int type = get<char>(stream);
+		int type = get<signed char>(stream);
 
 		if (type < 0 || type >= k_image_type_count)
 			return std::auto_ptr<t_adv_object_image_24>(0);

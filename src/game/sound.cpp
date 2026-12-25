@@ -338,8 +338,8 @@ bool t_sound_header::read(std::streambuf& stream)
 		return false;
 	m_bits_per_sample = get<unsigned char>(stream);
 	m_channels = get<unsigned char>(stream);
-	m_samples_per_second = get<int>(stream);
-	m_size = get<int>(stream);
+	m_samples_per_second = get<unsigned long>(stream);
+	m_size = get<unsigned long>(stream);
 	m_unknown_c = get<unsigned short>(stream);
 	return true;
 }

@@ -279,14 +279,14 @@ int t_memory_buffer::underflow()
 VA(0x00793960, 0x278)
 bool t_memory_buffer::read(std::streambuf& stream)
 {
-	unsigned int count;
+	unsigned long count;
 
 	clear_buffer();
-	count = get<unsigned int>(stream);
-	m_block_size = get<unsigned int>(stream);
+	count = get<unsigned long>(stream);
+	m_block_size = get<unsigned long>(stream);
 	for (unsigned int i = 0; i < count; i++)
 	{
-		int         length = get<unsigned int>(stream);
+		int         length = get<unsigned long>(stream);
 		std::string block;
 
 		block.resize(length);
@@ -305,19 +305,19 @@ bool t_memory_buffer::read(std::streambuf& stream)
 VA(0x00793be0, 0x12b)
 bool t_memory_buffer::write(std::streambuf& stream) const
 {
-	bool         has_put_buffer = false;
-	unsigned int count;
+	bool          has_put_buffer = false;
+	unsigned long count;
 
 	if (m_put_buffer.size() > 0)
 		has_put_buffer = true;
 	count = m_blocks.size();
 	if (has_put_buffer == true)
 		count++;
-	put<unsigned int>(stream, count);
-	put<unsigned int>(stream, m_block_size);
+	put<unsigned long>(stream, count);
+	put<unsigned long>(stream, m_block_size);
 	if (has_put_buffer == true)
 	{
-		put<unsigned int>(stream, m_put_buffer.size());
+		put<unsigned long>(stream, m_put_buffer.size());
 		stream.sputn(m_put_buffer.begin(), m_put_buffer.size());
 	}
 
@@ -325,7 +325,7 @@ bool t_memory_buffer::write(std::streambuf& stream) const
 
 	for (i = m_blocks.begin(); i != m_blocks.end(); i++)
 	{
-		put<unsigned int>(stream, i->size());
+		put<unsigned long>(stream, i->size());
 		stream.sputn(i->begin(), i->size());
 	}
 	return true;

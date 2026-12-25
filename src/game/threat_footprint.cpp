@@ -40,7 +40,7 @@ t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)
 	int                                  angle;
 	int                                  x;
 	int                                  y;
-	std::vector<unsigned char>::iterator cell;
+	std::vector<bool>::iterator          cell;
 	std::vector<t_direction>::iterator   cell_direction;
 	t_direction                          current_direction;
 	bool                                 is_threatened;

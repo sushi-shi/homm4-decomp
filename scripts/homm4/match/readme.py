@@ -98,8 +98,12 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         "is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address",
         "counts as different with all its bytes. Unknown is what refers to something that has no name in the original, mostly in the",
         "libraries. What nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.", "",
-        *table("lrrr", ("Section", "Equal", "Unknown", "Different"),
-               *((f"`{p.name}`", *(f"{count:,} ({percent(100.0 * count / size)}%)" for count in (p.beside, p.unknown, size - p.beside - p.unknown)))
+        "Stand-ins are not recovered and count as equal in neither table: code and data of SmartHeap and Miles that `homm4 link` cuts",
+        "out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). One more object holds no code and no data. It",
+        "only names four functions of the C runtime that missing C files of GameSpy called.", "",
+        *table("lrrrr", ("Section", "Equal", "Unknown", "Different", "Stand-ins"),
+               *((f"`{p.name}`", *(f"{count:,} ({percent(100.0 * count / size)}%)"
+                                         for count in (p.beside, p.unknown, size - p.beside - p.unknown - p.cut, p.cut)))
                  for p in state.parts if p.beside for size in [min(p.size, p.memory)])), "",
         "Known gaps: data of the original for which we have no variable, listed in",
         "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",

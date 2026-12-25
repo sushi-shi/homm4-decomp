@@ -294,10 +294,10 @@ bool t_ownable_garrisonable_adv_object::read_events(std::streambuf& stream, int 
 VA(0x007d4f20, 0xac)
 bool t_ownable_garrisonable_adv_object::write(std::streambuf& stream) const
 {
-	put<short>(stream, k_version);
+	put<unsigned short>(stream, k_version);
 	if (!t_owned_adv_object::write(stream) || !t_creature_array::write(stream) || !write_events(stream))
 		return false;
-	put<char>(stream, m_can_remove_garrison);
+	put<unsigned char>(stream, m_can_remove_garrison);
 	return true;
 }
 
@@ -308,28 +308,28 @@ bool t_ownable_garrisonable_adv_object::write_events(std::streambuf& stream) con
 	int                         i;
 	int                         count;
 
-	put<short>(stream, t_abstract_script_action::get_version());
+	put<unsigned short>(stream, t_abstract_script_action::get_version());
 	for (event_type = k_garrison_event_attacked; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 	{
 		if (!m_built_in_events[event_type]->write(stream))
 			return false;
 	}
 	count = m_timed_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_timed_events[i]->write(stream))
 			return false;
 	}
 	count = m_triggerable_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_triggerable_events[i]->write(stream))
 			return false;
 	}
 	count = m_continuous_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_continuous_events[i]->write(stream))

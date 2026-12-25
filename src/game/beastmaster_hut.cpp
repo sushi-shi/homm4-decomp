@@ -269,7 +269,7 @@ void t_beastmaster_hut::place(t_adventure_map& map, t_adv_map_point const& point
 VA(0x0058c220, 0x4e)
 bool t_beastmaster_hut::write(std::streambuf& stream) const
 {
-	put<char>(stream, m_skill);
+	put<unsigned char>(stream, m_skill);
 	return m_visited_players.write(stream);
 }
 

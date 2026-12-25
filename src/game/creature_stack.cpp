@@ -868,6 +868,12 @@ t_counted_ptr<t_creature_stack> t_creature_stack::clone() const
 	return new t_creature_stack(*this);
 }
 
+// Dead in retail (never called).
+std::vector<t_temporary_bonus> const& t_creature_stack::get_bonus_array() const
+{
+	return m_temporary_bonuses;
+}
+
 VA(0x00652640, 0x5)
 bool t_creature_stack::set_spell(t_spell spell, bool active)
 {

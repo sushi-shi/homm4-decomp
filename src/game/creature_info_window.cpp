@@ -184,6 +184,12 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	update();
 }
 
+// Dead in retail (never called): nothing makes the frame any more.
+int t_creature_info_window::get_frame_height() const
+{
+	return m_frame->get_height();
+}
+
 VA(0x0064f380, 0x3a)
 t_creature_stack const* t_creature_info_window::get_selected_army()
 {

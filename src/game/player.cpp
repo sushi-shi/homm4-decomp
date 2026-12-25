@@ -1160,6 +1160,12 @@ t_material_array const& t_player::ai_get_discretionary_funds() const
 	return m_ai_discretionary_funds;
 }
 
+// Dead in retail (never called).
+void t_player::ai_set_discretionary_amount(int material, int amount)
+{
+	m_ai_discretionary_funds[material] = amount;
+}
+
 VA(0x007e3960, 0xb)
 int t_player::ai_get_discretionary_amount(int material) const
 {

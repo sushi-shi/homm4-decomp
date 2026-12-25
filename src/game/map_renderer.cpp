@@ -511,9 +511,9 @@ namespace map_renderer_details
 		}
 
 		for (std::map<int, int>::const_iterator height = new_top_heights.begin(); height != new_top_heights.end(); ++height)
-			heights[(*height).first].top = (*height).second;
+			heights[height->first].top = height->second;
 		for (height = new_bottom_heights.begin(); height != new_bottom_heights.end(); ++height)
-			heights[(*height).first].bottom = (*height).second;
+			heights[height->first].bottom = height->second;
 		new_top_margin_changes.swap(top_margin_changes);
 		new_bottom_margin_changes.swap(bottom_margin_changes);
 	}
@@ -1727,7 +1727,7 @@ public:
 
 	t_internal_map_data& get_internal_map_data() const
 	{
-		return *(*m_internal_map).second;
+		return *m_internal_map->second;
 	}
 	bool is_under_fog_of_war(int object_id) const
 	{
@@ -1791,7 +1791,7 @@ t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_clie
 	if (internal_map != m_internal_map_list->end())
 	{
 		m_internal_map = internal_map;
-		(*m_internal_map).second->add_map_renderer(&m_map_renderer, m_tile_color_map);
+		m_internal_map->second->add_map_renderer(&m_map_renderer, m_tile_color_map);
 	}
 	else
 	{
@@ -1800,7 +1800,7 @@ t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_clie
 		m_internal_map = m_internal_map_list->insert(std::make_pair(&adventure_map, new_data)).first;
 		try
 		{
-			(*m_internal_map).second->add_map_renderer(&m_map_renderer, m_tile_color_map);
+			m_internal_map->second->add_map_renderer(&m_map_renderer, m_tile_color_map);
 		}
 		catch (...)
 		{
@@ -1813,7 +1813,7 @@ t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_clie
 VA(0x0077dcf0, 0x1ee)
 t_map_renderer::t_impl::~t_impl()
 {
-	int renderer_count = (*m_internal_map).second->remove_map_renderer(&m_map_renderer);
+	int renderer_count = m_internal_map->second->remove_map_renderer(&m_map_renderer);
 
 	if (renderer_count <= 0)
 		m_internal_map_list->erase(m_internal_map);
@@ -2869,9 +2869,9 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 			for (t_adventure_map_view_cell::t_const_reverse_iterator top_subimage = cell.object_subimage_rbegin();
 			     top_subimage != cell.object_subimage_rend(); ++top_subimage)
 			{
-				int                          object_id = (*top_subimage).object_id;
+				int                          object_id = top_subimage->object_id;
 				t_abstract_adv_object const& object = m_map.get_object(object_id);
-				int                          subimage_num = (*top_subimage).subimage;
+				int                          subimage_num = top_subimage->subimage;
 
 				if (object.subimage_is_underlay(subimage_num))
 					break;
@@ -3167,13 +3167,13 @@ void t_map_renderer::t_impl::invalidate(std::map<int, int> const& height_changes
 
 	for (std::map<int, int>::const_iterator iterator = height_changes.begin(); iterator != height_changes.end(); ++iterator)
 	{
-		int                          object_id = (*iterator).first;
+		int                          object_id = iterator->first;
 		t_abstract_adv_object const& object = m_map.get_object(object_id);
 
 		if (!object.is_visible_to(m_team_view))
 			continue;
 
-		int            height_change = (*iterator).second;
+		int            height_change = iterator->second;
 		int            height = m_map.get_object_height(object_id);
 		t_screen_point pos = m_map.get_screen_point(m_map.get_object_pos(object_id)) - m_view_pos;
 
@@ -3458,8 +3458,8 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 	for (std::map<int, int>::const_iterator iterator = top_margin_changes.begin(); iterator != top_margin_changes.end();
 	     ++iterator)
 	{
-		int column = (*iterator).first;
-		int change = (*iterator).second;
+		int column = iterator->first;
+		int change = iterator->second;
 		int left = column * (k_adventure_tile_width / 2) - m_view_pos.x;
 
 		if (left >= view_rect.right || left + k_adventure_tile_width / 2 <= view_rect.left)
@@ -3476,8 +3476,8 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 
 	for (iterator = bottom_margin_changes.begin(); iterator != bottom_margin_changes.end(); ++iterator)
 	{
-		int column = (*iterator).first;
-		int change = (*iterator).second;
+		int column = iterator->first;
+		int change = iterator->second;
 		int left = column * (k_adventure_tile_width / 2) - m_view_pos.x;
 
 		if (left >= view_rect.right || left + k_adventure_tile_width / 2 <= view_rect.left)
@@ -3645,7 +3645,7 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> 
 
 	for (; iterator != stop; ++iterator)
 	{
-		int                          object_id = (*iterator).first;
+		int                          object_id = iterator->first;
 		t_abstract_adv_object const& object = m_map.get_object(object_id);
 
 		// Retail bug (editor only): the first object that does not move, or that the darkness hides, ends the loop.
@@ -4078,7 +4078,7 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 	for (t_adventure_map_view_cell::t_const_reverse_iterator subimage = cell.object_subimage_rbegin();
 	     subimage != cell.object_subimage_rend(); ++subimage)
 	{
-		int object_id = (*subimage).object_id;
+		int object_id = subimage->object_id;
 
 		if (is_excluded(object_id))
 			continue;
@@ -4224,7 +4224,7 @@ namespace
 
 		if (internal_map == internal_map_list->end())
 			return 0;
-		return (*internal_map).second.get();
+		return internal_map->second.get();
 	}
 }
 

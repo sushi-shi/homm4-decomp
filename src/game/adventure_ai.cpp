@@ -861,7 +861,7 @@ void t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town> town)
 	{
 		if (town->has(building))
 		{
-			t_creature_type creature = get_traits(town->get_town_type(), building).creature;
+			t_creature_type creature = get_traits(town->get_type(), building).creature;
 			int             population = town->get_population(creature);
 
 			if (population != 0)
@@ -1618,7 +1618,7 @@ void t_adventure_ai::mark_shipyards()
 		if (has_shipyard
 		    || town->can_build(k_building_shipyard) && town->is_enabled(k_building_shipyard) && !town->has_built())
 		{
-			t_building_traits const& traits = get_traits(town->get_town_type(), k_building_shipyard);
+			t_building_traits const& traits = get_traits(town->get_type(), k_building_shipyard);
 			t_material_array         cost = m_ship_cost;
 
 			if (!has_shipyard)
@@ -3910,11 +3910,11 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 		if (has_tavern)
 			building_cost = 0;
 		else
-			building_cost = &get_traits(town.get_town_type(), k_building_tavern).cost;
+			building_cost = &get_traits(town.get_type(), k_building_tavern).cost;
 
 		int costs[k_hero_class_basic_count];
 
-		get_hero_hiring_cost(town.get_town_type(), costs);
+		get_hero_hiring_cost(town.get_type(), costs);
 		for (t_hero_class hero_class = t_hero_class(0); hero_class < k_hero_class_basic_count; enum_incr(hero_class))
 		{
 			int const& cost = costs[hero_class];
@@ -3999,7 +3999,7 @@ void t_creature_purchaser::apply_charges(t_town& town)
 	while (iter != end)
 	{
 		town.adjust_population(get_traits(iter->first).dwelling - k_building_dwelling_1, -iter->second);
-		++iter;
+		iter++;
 	}
 }
 
@@ -4019,7 +4019,7 @@ void t_creature_purchaser::go_shopping(t_adv_dwelling& dwelling, t_creature_arra
 	{
 		dwelling.set_fractional_population(dwelling.get_fractional_population()
 		                                   - iter->second * t_adv_dwelling::k_population_unit);
-		++iter;
+		iter++;
 	}
 	save_cost();
 	dwelling.update_state();

@@ -47,11 +47,12 @@ t_network_manager::~t_network_manager()
 	disconnect();
 }
 
+// Evidence: not exact, at the end the original loads `description` again, ours copies it from ECX.
 VA(0x007a7ae0, 0xbf)
 void t_network_manager::set_accepting_players(bool accepting_players)
 {
 	m_accepts_players = accepting_players;
-	if (!accepting_players && is_active())
+	if (!accepting_players && m_peer.get() != 0)
 	{
 		t_owned_ptr<t_network_application_description> description(m_peer->get_session_description());
 
@@ -122,7 +123,7 @@ VA(0x007a7cf0, 0xd7)
 bool t_network_manager::send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
                              bool returns_at_once)
 {
-	if (!is_active())
+	if (m_peer.get() == 0)
 		return false;
 	return m_peer->send(player_id, message, in_one_piece, returns_at_once);
 }
@@ -232,7 +233,7 @@ void t_network_manager::create_player(unsigned long player_id)
 VA(0x007a82e0, 0x104)
 void t_network_manager::destroy_player(unsigned long player_id, unsigned long reason)
 {
-	if (!is_active())
+	if (m_peer.get() == 0)
 		return;
 	m_peer->remove_player(player_id);
 
@@ -243,8 +244,7 @@ void t_network_manager::destroy_player(unsigned long player_id, unsigned long re
 	add_message(message);
 }
 
-// Evidence: not exact. `size - 1` is loaded into EAX, not ECX, so one value more was loaded in front of it, and lower_bound is a
-// copy in erase where the original calls it: one site more for the inliner behind the erase gives that.
+// Evidence: not exact, `size - 1` is computed from EAX, not ECX, and lower_bound is a copy in erase, where the original has a call.
 VA(0x007a83f0, 0x5e2)
 void t_network_manager::receive(unsigned long player_id, void* data, unsigned long size, unsigned long handle)
 {
@@ -419,7 +419,7 @@ void t_network_manager::disconnect()
 VA(0x007a8e60, 0x8d)
 void t_network_manager::terminate()
 {
-	if (is_active() && m_peer->cancel_async_operation(m_operation))
+	if (m_peer.get() != 0 && m_peer->cancel_async_operation(m_operation))
 		m_operation = 0;
 	clear_pending_messages();
 	m_processors.clear();
@@ -458,7 +458,7 @@ t_network_peer* t_network_manager::get_peer() const
 VA(0x007a90e0, 0xf)
 unsigned long t_network_manager::get_host_player_id() const
 {
-	if (is_active())
+	if (m_peer.get() != 0)
 		return m_peer->get_host_player_id();
 	return 0;
 }
@@ -466,7 +466,7 @@ unsigned long t_network_manager::get_host_player_id() const
 VA(0x007a90f0, 0x18a)
 bool t_network_manager::get_local_ip_address(std::string& result) const
 {
-	if (!is_active())
+	if (m_peer.get() == 0)
 		return false;
 
 	char        name[256];
@@ -508,7 +508,7 @@ bool t_network_manager::get_local_ip_address(std::string& result) const
 VA(0x007a9280, 0x14)
 void t_network_manager::kick_player(unsigned long player_id)
 {
-	if (is_active())
+	if (m_peer.get() != 0)
 		m_peer->destroy_peer(player_id);
 }
 

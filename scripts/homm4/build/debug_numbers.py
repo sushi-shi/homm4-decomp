@@ -15,7 +15,8 @@ The debug build had no common header, so the source is compiled without the text
 from __future__ import annotations
 
 import re
-from collections import Counter
+from collections import Counter, defaultdict
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from homm4.compile import cc
@@ -28,17 +29,21 @@ PROBE = 3
 TYPE = "struct t_header_probe { t_header_probe(int); };"
 
 
-def initializers(data: bytes, unit: str) -> dict[int, str]:
-    """Number -> the variable that the initializer fills; empty where it has no name of its own."""
-    found = {}
-    for function in (parsed := coff.Coff.parse(data, unit)).symbols:
-        if function and function.section > 0 and (match := NUMBER.match(function.name)):
-            section = parsed.sections[function.section - 1]
-            after = min((one.value for one in parsed.symbols if one and one.section == function.section and NUMBER.match(one.name)
-                         and one.value > function.value), default=section.size)
-            names = [one.symbol.name for one in section.relocations if function.value <= one.offset < after
-                     and one.symbol.section and not parsed.sections[one.symbol.section - 1].code and "$S" not in one.symbol.name]
-            found[int(match[1])] = names[0] if names else ""
+def initializers(data: bytes, unit: str) -> dict[int, tuple[str, tuple[int, ...]]]:
+    """Number -> the variable that the initializer fills, empty where it has no name of its own, and the places of its calls."""
+    parsed, found = coff.Coff.parse(data, unit), {}
+    starts = defaultdict(list)                  # section -> where its initializers begin
+    for one in parsed.symbols:
+        if one and one.section > 0 and (match := NUMBER.match(one.name)):
+            starts[one.section].append((one.value, int(match[1])))
+    for at, functions in starts.items():
+        section = parsed.sections[at - 1]
+        functions.sort()
+        for (start, number), (end, _) in zip(functions, [*functions[1:], (section.size, 0)]):
+            fixups = [one for one in section.relocations if start <= one.offset < end]
+            names = [one.symbol.name for one in fixups if one.symbol.section and "$S" not in one.symbol.name
+                     and not parsed.sections[one.symbol.section - 1].code]
+            found[number] = names[0] if names else "", tuple(one.offset - start for one in fixups if one.kind == coff.REL32)
     return found
 
 
@@ -47,6 +52,7 @@ def compiled(unit: str, name: str, *extra: str, source: str) -> bytes:
     folder, row = ROOT / "build/debug-numbers" / unit, sources()[unit]
     folder.mkdir(parents=True, exist_ok=True)
     (folder / name).unlink(missing_ok=True)
+    wine.gather()
     code, text = wine.run([str(cc.program(row.compiler)), *cc.flags_of(unit, True), *extra, source], cwd=folder,
                           outputs=[folder / name], clock=cc.clock(unit), INCLUDE=cc.search(row.compiler))
     if code:
@@ -66,36 +72,48 @@ def probed(text: str) -> tuple[str, list[str]]:
 
 
 def show(unit: str) -> list[str]:
-    """Where the distance between our numbers and those of 2002 changes, and which of our headers took numbers there."""
+    """Where the distance between our numbers and those of 2002 changes, and which of our headers took numbers there. The two lists
+    are paired by the places of the calls in the initializers: the counts can differ."""
     path = sources()[unit].path
     text = compiled(unit, f"{path.stem}.i", "/P", "/DPRECOMPILED_H", source=wine.drive(path)).decode("latin-1")
     source, headers = probed(text)
     (ROOT / "build/debug-numbers" / unit / "probed.cpp").write_text(source, "latin-1")
     probes, others = {}, {}
-    for number, name in sorted(initializers(compiled(unit, "probed.obj", "/Foprobed.obj", source="probed.cpp"), unit).items()):
+    for number, (name, calls) in sorted(initializers(compiled(unit, "probed.obj", "/Foprobed.obj", source="probed.cpp"), unit).items()):
         if match := re.search(r"header_probe_(\d+)", name):
             probes[int(match[1])] = number
         elif not probes or number != max(probes.values()) + 1:                  # a probe has two functions
-            others[number] = name
+            others[number] = name, calls
     begin = [probes[at] - PROBE * at for at in range(len(headers))]             # the counter at each change of header
-    ours = [(number - PROBE * sum(probe < number for probe in probes.values()), name) for number, name in others.items()]
-    theirs = sorted(int(match[1]) for one in tables.shapes() if one.unit == unit and (match := NUMBER.match(one.name)))
+    ours = [(number - PROBE * sum(probe < number for probe in probes.values()), *rest) for number, rest in others.items()]
+    theirs = sorted((int(match[1]), one.calls) for one in tables.shapes() if one.unit == unit and (match := NUMBER.match(one.name)))
+
+    def took(last: int, number: int) -> str:
+        """Which headers took numbers between two."""
+        count = Counter()
+        for header, start, end in zip(headers, begin, [*begin[1:], begin[-1]]):
+            own = (ROOT / "include/game" / header).is_file() or header == path.name.lower()
+            count[header if own else "the library"] += max(0, min(end, number) - max(start, last))
+        return ", ".join(f"{header} {number}" for header, number in count.items() if number) or f"the text of {path.name}"
+
+    def title(number: int, name: str) -> str:
+        where = [header for header, start in zip(headers, begin) if start <= number][-1] if number <= begin[-1] else path.name
+        return f"{name.lstrip('_') or 'an initializer'} in {where}"
+
     lines, distance, last = [], 0, 0
-    for (number, name), there in zip(ours, theirs):
-        if number - there != distance:
-            took = Counter()
-            for header, start, end in zip(headers, begin, [*begin[1:], begin[-1]]):
-                own = (ROOT / "include/game" / header).is_file() or header == path.name.lower()
-                took[header if own else "the library"] += max(0, min(end, number) - max(start, last))
-            where = [header for header, start in zip(headers, begin) if start <= number][-1] if number <= begin[-1] else "the end of the unit"
-            change = number - there - distance
-            lines += [f"    {name.lstrip('_') or 'an initializer'} in {where}: {number}, in 2002 {there}, {abs(change)} "
-                      f"{'more' if change > 0 else 'fewer'} than there in front of it. Ours are from",
-                      "        " + (", ".join(f"{header} {count}" for header, count in took.items() if count) or "templates at the end of the unit")]
-            distance = number - there
-            if len(ours) != len(theirs):
-                lines.append("    What follows cannot be paired: the one has other initializers than the other.")
+    for what, i1, i2, j1, j2 in SequenceMatcher(None, [one[2] for one in ours], [one[1] for one in theirs], autojunk=False).get_opcodes():
+        if what != "equal":
+            names = dict.fromkeys(title(number, name) for number, name, _ in ours[i1:i2] if name)
+            lines += [f"    only with us: {', '.join(names)} (from {ours[i1][0]} on)"] * bool(names)
+            lines += [f"    only in 2002: {', '.join(str(number) for number, _ in theirs[j1:j2])}"] * (j2 > j1)
+            if i1 < len(ours) and ours[i1][0] > begin[-1]:
+                lines.append(f"    What follows is the text of {path.name} itself, which has other variables than in 2002.")
                 break
-        last = number
-    same = not lines and len(ours) == len(theirs)
-    return [f"{unit}: {len(ours)} initializers, {len(theirs)} in 2002{', all with the same numbers' if same else ''}", *lines]
+            continue
+        for (number, name, _), (there, _) in zip(ours[i1:i2], theirs[j1:j2]):
+            if change := number - there - distance:
+                lines += [f"    {title(number, name)}: {number}, in 2002 {there}, {abs(change)} {'more' if change > 0 else 'fewer'} "
+                          "than there since the line above.", f"        Ours are from {took(last, number)}"]
+                distance = number - there
+            last = number
+    return [f"{unit}: {len(ours)} initializers, {len(theirs)} in 2002{'' if lines else ', all with the same numbers'}", *lines]

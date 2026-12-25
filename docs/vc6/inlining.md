@@ -100,8 +100,7 @@ reason to write what nobody would write.
 What a macro leaves costs too, although it makes no code (compiled with SP5's first pass). So "one pair of braces would fit" can
 always be read as "one `assert` would fit", and the assert is the likelier one: the game has hundreds, and `create_buttons`
 0x0083eeb0 was solved by one. In the debug build an assert is a call of `__assert`, so a function that agrees with it there
-lacks none that 1.x had. (That build is of 1.x, although US 2.2 was linked before it: it has no Coliseum and none of the new
-network units.) Then look at the types first: `mark_gate` 0x00577b00 has to cost 175 or more so
+lacks none that the 1.x versions had; what an add-on brought it cannot show. Then look at the types first: `mark_gate` 0x00577b00 has to cost 175 or more so
 that its two callers call it. It costs 174 with a `t_map_point_2d` for the cell and 177 with a `t_map_point_3d`, and both have
 the same release code and the same distances between the calls of the debug build. An assert is ruled out: the release of July
 2002 (Simplified Chinese 1.1) calls it too, and the debug build of October has none there.

@@ -999,6 +999,7 @@ rva	name	reason
 0x4e120	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@ABV01@@Z	equal bodies and references; the copy that was kept stands in adv_object_model
 0x4e7b0	??1?$t_abstract_cache@Vt_adv_object_model@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_model_cache
 0x4e7b0	??1?$t_resource_cache@Vt_adv_object_model@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_model_cache
+0x4f610	??_G?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@UAEPAXI@Z	equal bodies and references; both copies are in this unit, and the one that was kept has the place of this one
 0x500a0	??1?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_strings
 0x51600	??A?$vector@Vt_major_type_strings@?%C:\Work\game\adv_object_strings.cpp2209617094@@V?$allocator@Vt_major_type_strings@?%C:\Work\game\adv_object_strings.cpp2209617094@@@std@@@std@@QBEABVt_major_type_strings@?%C:\Work\game\adv_object_strings.cpp2209617094@@I@Z	equal bodies and references; the copy that was kept stands in adv_object_strings
 0x535d0	??1?$t_abstract_cache@Vt_table@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_strings

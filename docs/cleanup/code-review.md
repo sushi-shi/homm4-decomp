@@ -29,6 +29,7 @@ what is left to judge is names, constants and comments. The others get the full 
 
 | Function | Finding | Why it stays |
 | --- | --- | --- |
+| `0x006ee140` `t_dialog_password::ok_clicked` | its last two statements are the body of `close_with_result(1)` | the call in their place is not exact: it takes the budget from the copy of the text in front of it. `cancel_clicked` is therefore written the same way, although there the call gives the same code |
 
 ## Errors of the original
 

@@ -11,6 +11,14 @@ file	functions	changed	left
 # 4: combat_context_coliseum to default_artifacts
 
 # 5: default_heroes to help_balloon
+include/game/default_heroes.h	4	0	-
+src/game/default_heroes.cpp	17	2	-
+include/game/dialog_beastmaster.h	1	0	-
+src/game/dialog_beastmaster.cpp	5	3	-
+include/game/dialog_password.h	1	0	-
+src/game/dialog_password.cpp	5	1	ok_clicked writes close_with_result out
+include/game/fireball.h	0	0	-
+src/game/fireball.cpp	63	12	3 bytes of t_fireball_releaser::compute_origin in the debug build have no explanation
 
 # 6: hero to new_map_dialog
 

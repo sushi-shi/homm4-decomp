@@ -13,15 +13,17 @@
 #include <vector>
 
 #include "abstract_combat_object.h"
+// Evidence: t_rational<int> and t_cached_ptr<t_combat_actor_model> are completed in front of and behind the maps of the next one.
+#include "battlefield_metrics.h"
 #include "ai_combat_data_cache.h"
 #include "animation.h"
 #include "attack.h"
 #include "battlefield_cell.h"
-#include "battlefield_metrics.h"
 #include "battlefield_size.h"
 #include "bitmap_cursor.h"
 #include "cached_ptr.h"
 #include "combat_action_message.h"
+#include "combat_actor.h"
 #include "combat_actor_action.h"
 #include "combat_creature_list.h"
 #include "combat_cursor_mode.h"
@@ -444,14 +446,8 @@ public:
 	{
 		return m_gate;
 	}
-	t_battlefield_cell&                 get_cell(t_map_point_2d const& position)
-	{
-		return m_map.get(t_level_map_point_2d(position, 0));
-	}
-	t_battlefield_cell const&           get_cell(t_map_point_2d const& position) const
-	{
-		return m_map.get(t_level_map_point_2d(position, 0));
-	}
+	t_battlefield_cell&                 get_cell(t_map_point_2d const& position);
+	t_battlefield_cell const&           get_cell(t_map_point_2d const& position) const;
 	t_combat_window*                    get_combat_window() const;
 	t_combat_creature*                  get_creature(t_map_point_2d const& position) const;
 	t_combat_creature*                  get_creature(int id) const;              // 0 if there is none
@@ -778,6 +774,17 @@ protected:
 	t_bitmap_cursor                                   m_walk_cursor;
 	t_stationary_combat_object_list                   m_castle_objects;
 };
+
+// Evidence: place_castle needs both, and the copy of place_object stands in front of this one, so it is defined behind the class.
+inline t_battlefield_cell& t_battlefield::get_cell(t_map_point_2d const& position)
+{
+	return m_map.get(t_level_map_point_2d(position, 0));
+}
+
+inline t_battlefield_cell const& t_battlefield::get_cell(t_map_point_2d const& position) const
+{
+	return m_map.get(t_level_map_point_2d(position, 0));
+}
 
 int         get_area_attack_radius(t_combat_creature const& creature); // in cells
 bool        is_hero_or_catapult(t_combat_creature const& creature); // the name is a guess

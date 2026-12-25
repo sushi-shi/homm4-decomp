@@ -98,7 +98,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
 
-	t_screen_point point(0, 0);
+	t_screen_point point = t_screen_point(0, 0);
 
 	layer = m_bitmaps->find("background");
 	window = new t_bitmap_layer_window(layer, point, this, true);

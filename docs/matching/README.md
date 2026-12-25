@@ -130,6 +130,7 @@ functions with 65,880 calls:
 | the same, if the second base class only hands on to one table: `get_creature()`, `get_attack_range()` | nothing | |
 | `get()`, the conversion, `->` and `*` of a counted or cached pointer | nothing: both compilers copy them, one load is left | |
 | a const and a plain getter, or a twin in the base class, each with its own address | which one is called | none |
+| two functions of equal code, which LINK folds to one address: `get_type()` and `get_model_type()`, the const and the plain `get_current_player()` | the call leads to another function than that of the pair, with the same code. All 7,594 paired functions compared | five calls, all changed: `on_move_begin`, `sink_object`, the `initialize` of the town and of the gateway, `process_arriving_caravans_list_waiting_caravans` |
 
 The rules of the Mac's page hold here, too. The type counts only where the function lives on unchanged: of 86 functions
 whose types differed 26 are the Mac's own code, which writes an array or a point value by value. The type must also be

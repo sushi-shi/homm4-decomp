@@ -258,6 +258,7 @@ public:
 	void            attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event);
 	bool            record_remove_event(t_adventure_object* object);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
+	bool            record_set_owner_event(t_army* army, int player_number);
 	bool            record_placement_event(t_adventure_object* object, t_level_map_point_2d position);
 	bool            record_update_event(t_adventure_object* object, bool has_new_model);
 	bool            record_update_event(t_caravan* caravan);
@@ -443,10 +444,6 @@ public:
 		m_loss_condition_strings[color] = text;
 	}
 	void            set_numeric_script_variable(std::string const& name, int value);
-	bool            has_standard_victory_condition() const
-	{
-		return m_standard_victory_condition;
-	}
 	void            set_standard_victory_condition(bool value)
 	{
 		m_standard_victory_condition = value;
@@ -512,6 +509,10 @@ public:
 	bool is_land(t_level_map_point_2d const& point) const
 	{
 		return get_adv_tile(point).is_land();
+	}
+	bool is_river(t_level_map_point_2d const& point) const
+	{
+		return get_adv_tile(point).is_river();
 	}
 	// Evidence: in 2002 it was !is_land(point). With this body the callers are exact but calculate_ferry_groups and, for a budget,
 	// t_army_mover::initialize. A named tile makes the first exact (not in the Chinese build) and loses four others.

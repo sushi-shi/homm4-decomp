@@ -27,9 +27,9 @@ bool read(std::streambuf& stream, t_adv_actor_model_definition& definition)
 		definition.set_footprint_size(get<unsigned char>(stream));
 		if (version < 2)
 		{
-			definition.set_prewalk_length(16);
-			definition.set_walk_length(32);
-			definition.set_postwalk_length(16);
+			definition.set_prewalk_length(t_adv_actor_model_definition::k_default_prewalk_length);
+			definition.set_walk_length(t_adv_actor_model_definition::k_default_walk_length);
+			definition.set_postwalk_length(t_adv_actor_model_definition::k_default_postwalk_length);
 		}
 		else
 		{

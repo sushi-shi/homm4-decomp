@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_scrolling_text_window::on_idle()	a22d9e547ae7	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font> &, const t_screen_rect &, t_window *, const std::string &, const t_pixel_24 &, int)	53d33b25fd62	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_scrolling_text_window::on_idle()	7628ada697d4	h4-combatwin	read beside 2002, no difference
+t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font>, const t_screen_rect &, t_window *, const std::string &, const t_pixel_24 &, int)	25a2e3811c95	h4-combatwin	+1 at the start and at the end = one saved register more in 2002, undecided
 t_text_window::button_scroll_down_arrow(t_button *)	5b57f0deb243	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::button_scroll_up_arrow(t_button *)	b3adde3b00cd	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::get_row_start(int) const	734f35ce6c9c	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
@@ -12,10 +12,10 @@ t_text_window::on_text_change()	b4f911769096	h4-inline	get_row_count in get_row_
 t_text_window::paint(t_paint_surface &)	38f4ab0ffefe	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::set_color(t_pixel_24)	b3fdc1dfe1ee	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::set_drop_shadow(bool, const t_pixel_24 &)	d5426b486181	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::set_font(t_cached_ptr<t_font> &)	36d367cc6d66	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::set_font(t_cached_ptr<t_font>)	36d367cc6d66	h4-combatwin	read beside 2002, no difference
 t_text_window::set_text(const std::string &)	ca0ae0911db0	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::set_wrapped_text(const t_string_vector &, int)	997995f04095	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::slider_change(t_scrollbar *, int)	8ef566bcd908	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::t_text_window(t_cached_ptr<t_font> &, const t_screen_rect &, t_window *, const std::string &, const t_pixel_24 &, bool, bool)	7ed56a967cfe	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::t_text_window(t_cached_ptr<t_font> &, t_screen_point, t_window *, const std::string &, const t_pixel_24 &)	3fc3efd28abd	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::t_text_window(t_cached_ptr<t_font> &, t_window *, const char *, t_pixel_24)	74c19e22de64	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::t_text_window(t_cached_ptr<t_font>, const t_screen_rect &, t_window *, const std::string &, const t_pixel_24 &, bool, bool)	7ed56a967cfe	h4-combatwin	read beside 2002, no difference
+t_text_window::t_text_window(t_cached_ptr<t_font>, t_screen_point, t_window *, const std::string &, const t_pixel_24 &)	3fc3efd28abd	h4-combatwin	read beside 2002, no difference
+t_text_window::t_text_window(t_cached_ptr<t_font>, t_window *, const char *, t_pixel_24)	74c19e22de64	h4-combatwin	read beside 2002, no difference

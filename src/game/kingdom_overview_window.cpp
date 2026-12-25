@@ -29,6 +29,7 @@
 #include "creature_stack.h"
 #include "creature_traits.h"
 #include "dib_section.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
@@ -109,7 +110,7 @@ namespace
 	DATA(0x0098a740)
 	t_ring_place const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
 
-	int const k_ring_count = sizeof(k_ring_positions) / sizeof(k_ring_positions[0]);
+	int const k_ring_count = ELEMENTS_OF(k_ring_positions);
 
 	// The creatures that a town can hire, in a row of rings.
 	class t_town_creature_window : public t_window

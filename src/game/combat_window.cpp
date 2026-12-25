@@ -46,6 +46,7 @@
 #include "dialog_cheat.h"
 #include "dialog_combat_options.h"
 #include "direction.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "flag_guard.h"
@@ -137,7 +138,7 @@ static t_terrain_texture const k_terrain_textures[] = {
 	{k_terrain_grass, 1, 0},    {k_terrain_rough, 0, 0}, {k_terrain_swamp, 1, 0}, {k_terrain_volcanic, 0, 0},
 	{k_terrain_snow, 0, 1},     {k_terrain_sand, 0, 0},  {k_terrain_dirt, 0, 1},  {k_terrain_subterranean, 0, 1}};
 
-unsigned int const k_terrain_texture_count = sizeof(k_terrain_textures) / sizeof(k_terrain_textures[0]);
+unsigned int const k_terrain_texture_count = ELEMENTS_OF(k_terrain_textures);
 int const k_basic_terrain_count = k_terrain_subterranean + 1;
 
 namespace
@@ -708,7 +709,7 @@ void t_combat_window::initialize()
 	frame->get_map_window()->enable_animation(false);
 	t_game_application::set_cursor_visible(false);
 	::paint_windows();
-	play_music(k_combat_music[random(sizeof(k_combat_music) / sizeof(k_combat_music[0]))]);
+	play_music(k_combat_music[random(ELEMENTS_OF(k_combat_music))]);
 	m_result = t_combat_result(-1);
 	switch (rect.width())
 	{

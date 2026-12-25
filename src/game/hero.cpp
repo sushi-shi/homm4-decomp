@@ -29,6 +29,7 @@
 #include "creature_traits.h"
 #include "default_artifacts.h"
 #include "default_heroes.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "get_artifact_damage_modifier.h"
@@ -97,7 +98,7 @@ extern int const k_leadership_luck_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 
 DATA(0x00989000)
 static t_skill_type const k_spell_point_skills[] = {k_skill_healing, k_skill_enchantment, k_skill_black,
                                                     k_skill_conjuration, k_skill_herbalism};
-static int const          k_spell_point_skill_count = sizeof(k_spell_point_skills) / sizeof(k_spell_point_skills[0]);
+static int const          k_spell_point_skill_count = ELEMENTS_OF(k_spell_point_skills);
 
 // The skills that make the spells of an alignment stronger.
 DATA(0x00989014)

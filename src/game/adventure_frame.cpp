@@ -55,6 +55,7 @@
 #include "direction.h"
 #include "drag_creature.h"
 #include "dump_entire_map_image.h"
+#include "elements_of.h"
 #include "enemy_charm_result.h"
 #include "enum_operators.h"
 #include "expansion_version.h"
@@ -3493,7 +3494,7 @@ static int const k_creature_cheats[][2] = {
 	{ 0x8093, k_creature_frenzied_gnasher },
 };
 
-unsigned int const k_creature_cheat_count = sizeof(k_creature_cheats) / sizeof(k_creature_cheats[0]);
+unsigned int const k_creature_cheat_count = ELEMENTS_OF(k_creature_cheats);
 
 VA(0x004bb8e0, 0x231)
 void t_adventure_frame::replay_turn_finish()

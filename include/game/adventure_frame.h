@@ -1,6 +1,6 @@
 // The window that holds the adventure map and everything around it.
 //
-// Evidence: the type information of the executable has the bases; the destructor (0x004A48D0) fixes the places of the
+// Evidence: the type information of the executable has the bases; the destructor (0x004a48d0) fixes the places of the
 // members that own something. The debug map has the names of the functions.
 #ifndef ADVENTURE_FRAME_H
 #define ADVENTURE_FRAME_H

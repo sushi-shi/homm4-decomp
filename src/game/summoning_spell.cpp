@@ -15,6 +15,7 @@
 #include "combat_window.h"
 #include "creature.h"
 #include "creature_traits.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "map_point_2d_list.h"
 #include "replace_keywords.h"
@@ -49,7 +50,7 @@ static t_spell const k_summoning_spells[] = {
 	k_spell_summon_wolf
 };
 
-int const k_summoning_spell_count = sizeof(k_summoning_spells) / sizeof(k_summoning_spells[0]);
+int const k_summoning_spell_count = ELEMENTS_OF(k_summoning_spells);
 
 DATA(0x00acef1c)
 static t_combat_spell_registration<t_summoning_spell> const k_summoning_registration(k_summoning_spells, k_summoning_spell_count);

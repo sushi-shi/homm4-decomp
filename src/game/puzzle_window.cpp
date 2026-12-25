@@ -27,16 +27,15 @@ namespace
 {
 	DATA(0x00ac1608)
 	t_bitmap_group_cache k_puzzle_background_bitmaps("dialog.puzzle");
+	DATA(0x00ac15f0)
+	t_external_string const k_text_puzzle_visit("puzzle_visit.misc");
+	DATA(0x00ac15d8)
+	t_external_string const k_text_intro("puzzle_intro.misc");
+	DATA(0x00ac15c0)
+	t_external_string const k_text_title("puzzle_title.misc");
+	DATA(0x00ac15a8)
+	t_external_string const k_text_puzzle_obelisk("puzzle_obelisk.misc");
 }
-
-DATA(0x00ac15f0)
-static t_external_string const k_text_puzzle_visit("puzzle_visit.misc");
-DATA(0x00ac15d8)
-static t_external_string const k_text_intro("puzzle_intro.misc");
-DATA(0x00ac15c0)
-static t_external_string const k_text_title("puzzle_title.misc");
-DATA(0x00ac15a8)
-static t_external_string const k_text_puzzle_obelisk("puzzle_obelisk.misc");
 
 static int const k_piece_count = 30;
 

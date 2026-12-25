@@ -446,7 +446,8 @@ the names. A namespace has a table of its own with 256 places.
 Visual C++ 6 with a service pack (build 8966), probably seven of the nine that Complete has
 ([linked-objects.md](../reference/linked-objects.md)). LINK dropped all their functions, since nobody calls them, but data that is no
 COMDAT stays when its object was loaded. So we have no code to match here. The initialized data is written from the program's bytes, in
-`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. The `.bss` is a gap in our image:
+`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. Our `.bss` there is a placeholder
+([levers.md](../cleanup/levers.md#placeholders-of-the-link)):
 
 | address | bytes | what it is |
 |:---|---:|:---|
@@ -462,7 +463,7 @@ COMDAT stays when its object was loaded. So we have no code to match here. The i
 The words, the server and the default structure with a pointer to it are those of GameSpy's Query & Reporting, a library that games
 of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What these
 objects needed of Windows and of the runtime still shows in the import tables and in the order of LIBCMT's objects
-(`scripts/homm4/build/link.py`).
+([linked-objects.md](../reference/linked-objects.md)).
 
 ## What the order of the runtime's objects says
 

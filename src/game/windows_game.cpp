@@ -7,6 +7,7 @@
 #include "adventure_sounds.h"
 #include "configuration.h"
 #include "convert_16_bit.h"
+#include "debug_message.h"
 #include "dib_section.h"
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
@@ -368,14 +369,14 @@ static bool process_one_windows_message()
 	{
 		switch (message.message)
 		{
-			case WM_QUIT:
-				t_game_application::exit(message.wParam);
-				break;
 			case WM_LBUTTONDOWN:
 			case WM_RBUTTONDOWN:
 			case WM_MBUTTONDOWN:
 				if (g_main_window != 0 && GetActiveWindow() != g_main_window)
 					SetActiveWindow(g_main_window);
+				break;
+			case WM_QUIT:
+				t_game_application::exit(message.wParam);
 				break;
 		}
 		if (!TranslateAccelerator(message.hwnd, g_accelerators, &message))
@@ -523,7 +524,23 @@ static ATOM register_window_class(HINSTANCE instance, char const* name, int icon
         LoadImage(instance, MAKEINTRESOURCE(132), IMAGE_CURSOR, 32, 32, LR_CREATEDIBSECTION));
 
 	if (cursor == 0)
+	{
+#ifdef _DEBUG
+		// The debug build tells what Windows says about the cursor. The texts are ours.
+		void* message;
+
+		FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, 0,
+		              GetLastError(), MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), reinterpret_cast<char*>(&message), 0, 0);
+
+		std::string text("LoadImage: ");
+
+		text += static_cast<char const*>(message);
+		text += "\n";
+		LocalFree(message);
+		DEBUG_MESSAGE(text.c_str());
+#endif
 		cursor = LoadCursor(0, IDC_ARROW);
+	}
 	window_class.cbSize = sizeof(window_class);
 	window_class.style = CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS;
 	window_class.lpfnWndProc = window_handler;
@@ -562,6 +579,9 @@ static void handle_move(int x, int y)
 	origin.y = 0;
 	ClientToScreen(g_main_window, &origin);
 	GetClientRect(g_main_window, &client_rect);
+	// The text is ours.
+	DEBUG_MESSAGE(format_string("handle_move: %i, %i, %i, %i, %i, %i\n", origin.x, origin.y, client_rect.left,
+	                            client_rect.top, client_rect.right, client_rect.bottom).c_str());
 	if (client_rect.left == 0 && client_rect.right == 0 && client_rect.top == 0 && client_rect.bottom == 0)
 		return;
 	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + client_rect.right, origin.y + client_rect.bottom));
@@ -736,6 +756,7 @@ static void create_back_buffer()
 {
 	t_surface_description description;
 	RECT                  rect;
+	HRESULT               result;
 
 	if (g_full_screen)
 	{
@@ -745,12 +766,18 @@ static void create_back_buffer()
 		rect.right = g_resolution.x;
 	}
 	else
+	{
 		GetClientRect(g_main_window, &rect);
+		// The text is ours.
+		DEBUG_MESSAGE(format_string("create_back_buffer: %i, %i, %i, %i\n", rect.left, rect.top, rect.right,
+		                            rect.bottom).c_str());
+	}
 	set_capabilities(description, DDSCAPS_OFFSCREENPLAIN | DDSCAPS_VIDEOMEMORY);
 	set_size(description, rect.right, rect.bottom);
 	g_back_buffer_size.x = rect.right;
 	g_back_buffer_size.y = rect.bottom;
-	if (g_direct_draw->CreateSurface(&description, &g_back_buffer, 0) != DD_OK)
+	result = g_direct_draw->CreateSurface(&description, &g_back_buffer, 0);
+	if (result != DD_OK)
 		g_back_buffer = 0;
 }
 
@@ -1144,6 +1171,8 @@ static void read_product_version()
 VA(0x008d2580, 0x3df)
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR command_line, int show_command)
 {
+	HRESULT result; // Dead in retail (never read)
+
 	timeBeginPeriod(1);
 	g_instance = instance;
 	g_show_command = show_command;
@@ -1156,7 +1185,22 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR comman
 	g_windows_game->create_window();
 	if (g_main_window == 0)
 		return 0;
-	DirectDrawCreateEx(0, reinterpret_cast<void**>(&g_direct_draw), IID_IDirectDraw7, 0);
+#ifdef _DEBUG
+	// The debug build lists the arguments of the command line. The texts are ours.
+	{
+		t_game_application::t_argument_map const& arguments = t_game_application::get().get_command_line_arguments_map();
+		t_game_application::t_argument_map::const_iterator argument;
+
+		for (argument = arguments.begin(); argument != arguments.end(); ++argument)
+		{
+			if (argument->second.size() > 0)
+				DEBUG_MESSAGE(format_string("%s = %s\n", argument->first.c_str(), argument->second.c_str()).c_str());
+			else
+				DEBUG_MESSAGE(format_string("%s\n", argument->first.c_str()).c_str());
+		}
+	}
+#endif
+	result = DirectDrawCreateEx(0, reinterpret_cast<void**>(&g_direct_draw), IID_IDirectDraw7, 0);
 	if (g_direct_draw != 0)
 	{
 		g_direct_draw->SetCooperativeLevel(g_main_window, DDSCL_NORMAL);
@@ -1213,9 +1257,10 @@ static void create_surfaces()
 	DATA(0x00ad2558)
 	static bool           desktop_is_known = false;
 	t_surface_description description;
+	HRESULT               result;
 
 	set_primary_surface(description);
-	g_direct_draw->CreateSurface(&description, &g_primary_surface, 0);
+	result = g_direct_draw->CreateSurface(&description, &g_primary_surface, 0);
 	if (g_primary_surface == 0)
 		return;
 	if (!desktop_is_known)
@@ -1233,8 +1278,8 @@ static void create_surfaces()
 	}
 	if (!g_full_screen)
 	{
-		g_direct_draw->CreateClipper(0, &g_clipper, 0);
-		g_clipper->SetHWnd(0, g_main_window);
+		result = g_direct_draw->CreateClipper(0, &g_clipper, 0);
+		result = g_clipper->SetHWnd(0, g_main_window);
 	}
 	create_back_buffer();
 	if (g_back_buffer != 0 && g_clipper != 0)
@@ -1245,20 +1290,25 @@ static void create_surfaces()
 		return;
 	}
 
-	t_pixel_format format;
+	t_pixel_format surface_format;
 
-	g_primary_surface->GetPixelFormat(&format);
-	g_paint_directly = format.dwRGBBitCount == 16 || format.dwRGBBitCount == 15;
+	g_primary_surface->GetPixelFormat(&surface_format);
+	g_paint_directly = surface_format.dwRGBBitCount == 16 || surface_format.dwRGBBitCount == 15;
 }
 
 VA(0x008d2e20, 0x59)
 t_screen_rect get_main_window_rect()
 {
-	t_screen_point origin(0, 0);
-	RECT           rect;
+	POINT origin;
+	RECT  rect;
 
-	ClientToScreen(g_main_window, reinterpret_cast<POINT*>(&origin));
+	origin.x = 0;
+	origin.y = 0;
+	ClientToScreen(g_main_window, &origin);
 	GetClientRect(g_main_window, &rect);
+	// The text is ours.
+	DEBUG_MESSAGE(format_string("get_main_window_rect: %i, %i, %i, %i, %i, %i\n", origin.x, origin.y, rect.left,
+	                            rect.top, rect.right, rect.bottom).c_str());
 	return t_screen_rect(origin.x, origin.y, origin.x + rect.right, origin.y + rect.bottom);
 }
 

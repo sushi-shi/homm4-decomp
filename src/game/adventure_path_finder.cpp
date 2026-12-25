@@ -1042,11 +1042,8 @@ namespace
 
 		bool is_land = m_map->is_land(point);
 
-		if (!m_map->is_valid(adjacent_point))
-			return;
-		if (m_map->is_land(adjacent_point) != is_land)
-			return;
-		m_finder->push(adjacent_point, m_point, 0, 0, 0, k_army_path_by_terrain);
+		if (m_map->is_valid(adjacent_point) && m_map->is_land(adjacent_point) == is_land)
+			m_finder->push(adjacent_point, m_point, 0, 0, 0, k_army_path_by_terrain);
 	}
 } // namespace
 

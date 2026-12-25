@@ -78,6 +78,8 @@ t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* fram
 	show_quests(0);
 }
 
+// The name of the tent comes as a copy that dies at once. The pointer stays good because the copy shares its letters
+// with the table of the texts.
 VA(0x007eb8f0, 0x397)
 void t_quest_log_window::gather_data()
 {

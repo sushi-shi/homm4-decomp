@@ -3189,6 +3189,7 @@ rva	name	reason
 0x4191d0	?close_clicked@t_seminary_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?ok_clicked@t_combat_results_dialog@@IAEXPAVt_button@@@Z	close(true) and nothing else, like the kept t_scenario_info_window::back_click
 0x4191d0	?ok_clicked@t_thieves_guild_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
+0x41ea20	??1?$t_script_action@$0BL@@@UAE@XZ	equal bodies and references; the copy that was kept stands behind clone() of this action, so it is this one, not that of action 9
 0x425b10	??1?$t_script_targeted_boolean_expression@W4t_script_army_target@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_abstract_combat_ai_action@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_abstract_resource_file@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action

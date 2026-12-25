@@ -30,11 +30,6 @@ public:
 
 	virtual float get_defense_basic(bool ranged) const = 0;
 	virtual float get_defense_bonus(bool ranged) const = 0;
-
-	float get_defense(bool ranged) const
-	{
-		return get_defense_basic(ranged) * get_defense_bonus(ranged);
-	}
 };
 
 class t_abstract_creature : virtual public t_has_defense

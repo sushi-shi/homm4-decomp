@@ -810,6 +810,29 @@ static void __cdecl forcePriority(Registers *r)
             DWORD_AT(group_, 0x40) = forcedHere[i]->b;
 }
 
+/* The same for a group that a cut made: it stands in the list of those that wait already, and moves there. */
+static void moveForced(void)
+{
+    int i;
+    Byte **first = (Byte **)(real + PLACE_waitingGroups), *group_, *before, *behind;
+    for (i = 0; i < hereCount; ++i) {
+        if (strcmp(forcedHere[i]->kind, "priority") || !(group_ = (Byte *)record(forcedHere[i]->a))) continue;
+        for (behind = *first; behind && behind != group_; behind = *(Byte **)(behind + 0x14)) ;
+        if (!behind || (long)DWORD_AT(group_, 0x0c) == forcedHere[i]->b) continue;
+        before = *(Byte **)(group_ + 0x18);
+        behind = *(Byte **)(group_ + 0x14);
+        if (before) *(Byte **)(before + 0x14) = behind; else *first = behind;
+        if (behind) *(Byte **)(behind + 0x18) = before;
+        DWORD_AT(group_, 0x0c) = forcedHere[i]->b;
+        for (before = 0, behind = *first; behind && (long)DWORD_AT(behind, 0x0c) > forcedHere[i]->b; behind = *(Byte **)(behind + 0x14))
+            before = behind;
+        *(Byte **)(group_ + 0x14) = behind;
+        *(Byte **)(group_ + 0x18) = before;
+        if (before) *(Byte **)(before + 0x14) = group_; else *first = group_;
+        if (behind) *(Byte **)(behind + 0x18) = group_;
+    }
+}
+
 static int isIn(const Byte *set, Dword member)
 {
     return ((int (__fastcall *)(const Byte *, Dword))(real + PLACE_setHas))(set, member);
@@ -820,6 +843,7 @@ static void __cdecl forceColor(Registers *r)
 {
     const Force *one;
     enterBody();
+    moveForced();
     one = due("color", choices++);
     if (one && isIn(*(Byte **)(r->ebx + 0x20), one->b)) r->edi = one->b;
 }

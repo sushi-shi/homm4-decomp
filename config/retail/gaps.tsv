@@ -2,6 +2,5 @@
 # `homm4 link` puts nothing in its place: `homm4 link-diff` and README.md show the gaps. A row goes when its owner is known.
 # `read` is what the program says, `conclusion` what follows from the comparison with other versions.
 section	start	end	before	after	read	conclusion
-.data	0x687938	0x687b08	windows_game	deflate	a table of nine query names, a record of 240 bytes, master.gamespy.com, the padding of MD5, a 1; no code names it	the GameSpy library in C, whose functions the linker dropped
 .bss	0x6be880	0x6bf880	memory_manager	memory_window	4,096 bytes that no code names, also in 2.2, not in 1.x	a variable of memory_manager.cpp, as old as its pool initializer
 .bss	0x6d255c	0x6d3098	windows_game	haw32m	2,876 bytes that no code names, also in 2.2, not in 1.x	the GameSpy library

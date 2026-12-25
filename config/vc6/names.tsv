@@ -150,6 +150,7 @@ byteRegisterLeft	C2.DLL	hook	0x4c684	no byte register is free at a tuple: ESI an
 chooseGroupRegister	C2.DLL	hook	0x245c3	choose the register of a group: ECX the group, EDX the class, [ESP+4] the set of the groups that live at the same time
 groupRegisterChosen	C2.DLL	hook	0x24748	EDI the register, EBX the group
 registerCosts	C2.DLL	data	0x9d868	cost of each register for the group at hand
+waitingGroups	C2.DLL	data	0x9d864	the first of the groups that wait for a register, the largest priority first; [+14] the next one, [+18] the one before
 setHas	C2.DLL	function	0x19b5	whether the set ECX holds the member EDX
 rebindRegisterPreferenceLoop	C2.DLL	site	0x8be6c	first free register in the order of preference
 chooseCandidateRegister	C2.DLL	site	0x8c1dc	first register of the candidates in the order of preference

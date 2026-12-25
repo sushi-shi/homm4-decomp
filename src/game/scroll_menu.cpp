@@ -193,7 +193,7 @@ void t_scroll_menu::left_button_up(t_mouse_event const& event)
 }
 
 // Retail bug: an item gets the event with the point in the menu. The point in the item
-// is computed, but not used.
+// is computed for nothing.
 VA(0x00838f60, 0x16d)
 void t_scroll_menu::mouse_move(t_mouse_event const& event)
 {

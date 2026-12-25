@@ -50,9 +50,8 @@ void t_external_string::add_table(t_string_table const& table)
 
 VA(0x00713ab0, 0x135)
 t_external_string::t_external_string(std::string const& name)
-	: m_text(name)
+	: m_text(name), m_is_loaded(false)
 {
-	m_is_loaded = false;
 	m_is_found = false;
 }
 

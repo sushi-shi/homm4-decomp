@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 cinematic_exists(std::string)	e49a11ec5d54	Complete's own, not in 2002; read, nothing written out
-t_cinematic_window::cancel()	0b596ed8a8bf	equal to 2002
-t_cinematic_window::end(t_window *)	df9d95c815af	2002 did not give the input back (m_input.reset); Complete's change
-t_cinematic_window::init_bink(t_window *, std::string, std::string, std::string, t_cinematic_frame, bool, int)	0b4f7042493b	2002 had two flags where Complete has the kind of frame and one flag; Complete's third frame, the rest is the same
+t_cinematic_window::cancel()	2b9db10e3c4f	equal to 2002
+t_cinematic_window::end(t_window *)	a037f36d468b	2002 did not give the input back (m_input.reset); Complete's change
+t_cinematic_window::init_bink(t_window *, std::string, std::string, std::string, t_cinematic_frame, bool, int)	74bd04d68dd3	2002 had two flags where Complete has the kind of frame and one flag; Complete's third frame, the rest is the same
 t_cinematic_window::init_text_only(const std::string &, const t_screen_rect &, int, const t_pixel_24 &, bool, const t_pixel_24 &)	3ee4a61791ff	equal to 2002
 t_cinematic_window::t_cinematic_window(t_window *)	2b307e167225	equal to 2002

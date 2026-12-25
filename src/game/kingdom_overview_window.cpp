@@ -433,7 +433,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 {
 	t_creature_array& creatures = army->get_creatures();
 	t_creature_stack& leader = creatures.get_leader();
-	t_hero*           hero = leader.get_hero();
+	t_hero*           hero = leader.get_hero(); // Dead in retail (never read)
 	t_screen_rect     rect;
 	t_screen_point    origin(0, 0);
 	t_screen_point    position; // Dead in retail (never used): the debug build has it

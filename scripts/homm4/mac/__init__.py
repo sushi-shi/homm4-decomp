@@ -19,7 +19,9 @@ that our source calls. So a call there that ours reaches nowhere can be a helper
 2.  The versions differ. The Mac program is 2.2.2, Complete is 3.0, the debug build of October 2002 is older than both. A call that only
     the Mac has can be code that changed. The US program of 2.2 for Windows tells where it can: if Complete still has its code, the version
     is not the reason.
-3.  A pair of functions can be wrong. `calls` shows whether the rest of the function agrees.
+3.  The Mac has code of its own: it calls another system, and with the other byte order it reads and writes numbers one by one where
+    Windows takes a whole array.
+4.  A pair of functions can be wrong. `calls` shows whether the rest of the function agrees.
 
 Look at each row beside Complete, 2002 and the Chinese program before the source changes. Complete's own code decides, then 2002, which
 copied nothing (`homm4 sema inlines`, `homm4 sema shape`), and the Mac last. What became of a row goes into config/reviews/mac.tsv.

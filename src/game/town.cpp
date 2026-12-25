@@ -11,6 +11,7 @@
 #include "adventure_map_window.h"
 #include "adventure_path_finder.h"
 #include "adventure_sounds.h"
+#include "ai_town_data_cache.h"
 #include "alignment_relationship.h"
 #include "army.h"
 #include "army_array.h"

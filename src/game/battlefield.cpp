@@ -307,10 +307,11 @@ static t_cached_ptr<t_combat_castle> get_castle(t_town_image_level level, t_town
 DATA(0x00aa1158)
 static t_pointer_cache<t_combat_castle> const k_garrison_castle("garrison.garrison"); // for a place that is no town
 
-static t_cached_ptr<t_combat_castle> get_castle(t_town const* town);
-static void draw_moat(t_battlefield_terrain_map& map, int start, int end);
-static void flatten_area(t_compound_object_model const& model, t_map_point_2d const& position, t_battlefield_terrain_map& map,
-                         int height);
+VA(0x00560790, 0x39)
+static t_cached_ptr<t_combat_castle> get_castle(t_town const* town)
+{
+	return get_castle(town->get_castle_level(), town->get_type());
+}
 
 static void get_castle_objects(t_combat_castle& castle, std::vector<t_combat_object_model_cache>& result, double scale)
 {
@@ -320,6 +321,32 @@ static void get_castle_objects(t_combat_castle& castle, std::vector<t_combat_obj
 	result.reserve(items.size());
 	for (int i = 0; i < items.size(); i++)
 		result.push_back(get_combat_object_model_cache(items[i].model_name, scale));
+}
+
+VA(0x00561bc0, 0x9e)
+static void flatten_area(t_compound_object_model const& model, t_map_point_2d const& position, t_battlefield_terrain_map& map, int height)
+{
+	t_map_point_2d size = model.get_footprint_size();
+	t_map_rect_2d  rect;
+	t_map_point_2d point;
+
+	size <<= 4;
+	rect.top_left = position;
+	rect.bottom_right = position + size;
+	rect.top_left >>= 5;
+	rect.bottom_right.column += 31;
+	rect.bottom_right.row += 31;
+	rect.bottom_right >>= 5;
+
+	for (point.row = rect.top(); point.row <= rect.bottom(); point.row++)
+	{
+		for (point.column = rect.left(); point.column <= rect.right(); point.column++)
+		{
+			if (!map.is_valid(point))
+				continue;
+			map.reset_height(point, height);
+		}
+	}
 }
 
 static void flatten_castle(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models,
@@ -366,6 +393,28 @@ static int find_castle_inside_row(t_combat_castle const& castle, std::vector<t_c
 			result = row;
 	}
 	return result;
+}
+
+VA(0x00561c60, 0x82)
+static void draw_moat(t_battlefield_terrain_map& map, int start, int end)
+{
+	t_map_point_2d point;
+
+	for (point.row = start; point.row < end; point.row++)
+	{
+		point.column = map.get_tile_row_start(point.row);
+
+		int stop = map.get_tile_row_end(point.row);
+
+		for (; point.column < stop; point.column++)
+		{
+			t_battlefield_terrain_tile& tile = map.get_tile(point);
+
+			tile.set_terrain(k_terrain_river);
+			tile.set_terrain_subtype(0);
+		}
+	}
+	map.set_river_height();
 }
 
 DATA(0x00aa1140)
@@ -425,12 +474,6 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 		else if (m_magic_dampener_bonus[i] > 100)
 			m_magic_dampener_bonus[i] = 100;
 	}
-}
-
-VA(0x00560790, 0x39)
-static t_cached_ptr<t_combat_castle> get_castle(t_town const* town)
-{
-	return get_castle(town->get_castle_level(), town->get_type());
 }
 
 VA(0x00560b50, 0x5f3)
@@ -576,54 +619,6 @@ void t_battlefield::initialize_map(t_combat_context& context, t_battlefield_terr
 	t_combat_obstacle_placer placer(*this, castle.get() != 0, m_castle_row);
 
 	placer.execute();
-}
-
-VA(0x00561bc0, 0x9e)
-static void flatten_area(t_compound_object_model const& model, t_map_point_2d const& position, t_battlefield_terrain_map& map, int height)
-{
-	t_map_point_2d size = model.get_footprint_size();
-	t_map_rect_2d  rect;
-	t_map_point_2d point;
-
-	size <<= 4;
-	rect.top_left = position;
-	rect.bottom_right = position + size;
-	rect.top_left >>= 5;
-	rect.bottom_right.column += 31;
-	rect.bottom_right.row += 31;
-	rect.bottom_right >>= 5;
-
-	for (point.row = rect.top(); point.row <= rect.bottom(); point.row++)
-	{
-		for (point.column = rect.left(); point.column <= rect.right(); point.column++)
-		{
-			if (!map.is_valid(point))
-				continue;
-			map.reset_height(point, height);
-		}
-	}
-}
-
-VA(0x00561c60, 0x82)
-static void draw_moat(t_battlefield_terrain_map& map, int start, int end)
-{
-	t_map_point_2d point;
-
-	for (point.row = start; point.row < end; point.row++)
-	{
-		point.column = map.get_tile_row_start(point.row);
-
-		int stop = map.get_tile_row_end(point.row);
-
-		for (; point.column < stop; point.column++)
-		{
-			t_battlefield_terrain_tile& tile = map.get_tile(point);
-
-			tile.set_terrain(k_terrain_river);
-			tile.set_terrain_subtype(0);
-		}
-	}
-	map.set_river_height();
 }
 
 VA(0x00561de0, 0x645)

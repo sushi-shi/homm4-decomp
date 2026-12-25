@@ -15,8 +15,6 @@
 #include "counted_ptr.h"
 #include "creature_array.h"
 #include "owned_adv_object.h"
-// Evidence: behind owned_adv_object.h, because abstract_town.cpp has the table of t_discrete_event behind those of the objects.
-#include "ownable_event.h"
 #include "town_building.h"
 #include "town_image_level.h"
 #include "town_type.h"
@@ -37,6 +35,10 @@ enum t_town_scriptable_event
 
 class t_external_string;
 class t_hero;
+class t_ownable_built_in_event;
+class t_ownable_continuous_event;
+class t_ownable_timed_event;
+class t_ownable_triggerable_event;
 class t_progress_handler;
 class t_skill_set;
 

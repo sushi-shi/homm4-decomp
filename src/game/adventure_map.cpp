@@ -549,7 +549,9 @@ bool t_adventure_tile::blocks_army(t_creature_array const& army, t_adventure_map
 
 	for (int i = 0; i < m_triggers[on_bridge].size(); i++)
 	{
-		if (map.get_adv_object(m_triggers[on_bridge][i]).blocks_army(army, search_type))
+		t_adventure_object const& object = map.get_adv_object(m_triggers[on_bridge][i]);
+
+		if (object.blocks_army(army, search_type))
 			return true;
 	}
 	return false;
@@ -4593,11 +4595,10 @@ bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool igno
 		return false;
 	for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction, 2))
 	{
-		if (blocked[direction])
-		{
-			blocked[clockwise(direction, 1)] = true;
-			blocked[counter_clockwise(direction, 1)] = true;
-		}
+		if (!blocked[direction])
+			continue;
+		blocked[clockwise(direction, 1)] = true;
+		blocked[counter_clockwise(direction, 1)] = true;
 	}
 	for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 	{

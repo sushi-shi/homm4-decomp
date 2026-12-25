@@ -1,4 +1,4 @@
-# Functions of the Mac program of 2.2.2 and ours: `homm4 mac pairs --write`, which keeps the rows `read`.
+# Functions of the Mac program of 2.2.2 and ours: `homm4 mac pairs --write`, which keeps the rows `read` and `not`.
 # mac: the offset in its code section; rva: in Complete, or - where Complete has only copies; how: see scripts/homm4/mac/pairs.py.
 mac	rva	name	how
 0xa30	0x1660	?abbreviate_number@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HABVt_font@@H@Z	calls
@@ -112,7 +112,7 @@ mac	rva	name	how
 0xad00	0x18c640	??_Dt_stationary_adventure_object@@QAEXXZ	calls
 0xae80	0x11f50	??0t_abstract_stationary_adv_object@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	calls
 0xafc0	0x11f00	??0t_abstract_stationary_adv_object@@QAE@ABV0@@Z	calls
-0xb0e0	-	??4t_impl@abstract_stationary_adv_object_details@@QAEAAV01@ABV01@@Z	unit
+0xb0e0	-	??4t_impl@abstract_stationary_adv_object_details@@QAEAAV01@ABV01@@Z	not
 0xb4a0	0x1c1240	?get_name@?$t_resource_cache@Vt_adv_object_model@@@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	calls
 0xb6f0	0x11bd0	??0t_impl@abstract_stationary_adv_object_details@@QAE@ABV01@@Z	unit
 0xc190	-	?read_postplacement@t_abstract_town@@UAEXAAVt_adventure_map@@@Z	unit
@@ -2243,7 +2243,7 @@ mac	rva	name	how
 0x1acf00	0x184860	??1t_battlefield_preset_map@@UAE@XZ	unit
 0x1acfd0	0x184790	??0t_battlefield_preset_map@@QAE@XZ	unit
 0x1ad0a0	-	?push_back@?$vector@Vt_bitmap_layer_24@@V?$allocator@Vt_bitmap_layer_24@@@std@@@std@@QAEXABVt_bitmap_layer_24@@@Z	calls
-0x1adc80	-	?initialize_backdrop@t_battlefield_preset_map@@QAEXABVt_bitmap_layer_24@@@Z	unit
+0x1adc80	-	?initialize_backdrop@t_battlefield_preset_map@@QAEXABVt_bitmap_layer_24@@@Z	not
 0x1ae7e0	0x185060	??0t_battlefield_preset_map_cache@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	unit
 0x1ae9e0	0x184fd0	?do_read@t_battlefield_preset_map_cache_data@@MAEPAVt_battlefield_preset_map_in_game@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	unit
 0x1aead0	-	?get_load_cost@?$t_abstract_resource_cache_data@Vt_battlefield_preset_map_in_game@@@@UAEHXZ	table
@@ -2325,7 +2325,7 @@ mac	rva	name	how
 0x1b9a10	0x18d780	?get_total_time@t_bink_wrapper@@QAEIXZ	calls
 0x1b9a70	0x18d620	??1t_bink_wrapper@@UAE@XZ	unit
 0x1b9d60	0x18d540	??0t_bink_wrapper@@QAE@XZ	unit
-0x1b9e50	-	?size@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QBEIXZ	calls
+0x1b9e50	0x1d3820	?insert@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@ABUt_screen_rect@@@Z	read
 0x1b9f70	0x18e0d0	?set_frame@t_bitmap_cursor@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	unit
 0x1ba080	0x18e1e0	?get_bitmaps@t_bitmap_group_window@@QBE?AV?$t_cached_ptr@Vt_bitmap_group@@@@XZ	calls
 0x1ba130	0x18df40	?create@t_bitmap_cursor@@QAEXABV?$t_cached_ptr@Vt_bitmap_group@@@@@Z	calls
@@ -2896,7 +2896,7 @@ mac	rva	name	how
 0x21a700	0x1fc770	??0t_combat_footprint@@QAE@H@Z	calls
 0x21bef0	0x1ff3f0	?fill_obstacle_array@t_combat_header_table@@QBEXAAV?$vector@Ut_combat_header_obstacle_data@@V?$allocator@Ut_combat_header_obstacle_data@@@std@@@std@@@Z	calls
 0x21c060	-	??_Gt_combat_header_table@@QAEPAXI@Z	calls
-0x21c140	-	?insert@t_combat_header_table@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_combat_object_model_base@@@Z	unit
+0x21c140	-	?insert@t_combat_header_table@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_combat_object_model_base@@@Z	not
 0x21c260	0x394300	?resize@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	calls
 0x21c2e0	0x394270	?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADXZ	calls
 0x21c460	-	?begin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADXZ	calls
@@ -6331,8 +6331,7 @@ mac	rva	name	how
 0x495b00	-	?width@t_screen_rect@@QBEHXZ	calls
 0x495b10	0x459140	?intersect@t_sorted_clip_list@@QAEXABUt_screen_rect@@@Z	calls
 0x4960a0	0x459740	?intersect@t_sorted_clip_list@@IAEXAAUt_quadtree_node@@ABUt_screen_rect@@AAV?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@H@Z	calls
-0x497780	-	?insert@t_sorted_clip_list@@QAEXABV?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@_N@Z	unit
-0x4977c0	0x1d36f0	?push_back@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXABUt_screen_rect@@@Z	calls
+0x497780	0x1d36f0	?push_back@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXABUt_screen_rect@@@Z	read
 0x497920	0x458ba0	?insert@t_sorted_clip_list@@QAEXABUt_screen_rect@@_N@Z	calls
 0x4987a0	0x459c00	?insert_rect_into_tree@t_sorted_clip_list@@IAEXAAUt_quadtree_node@@AAUt_screen_rect@@AAV?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@HAA_N@Z	calls
 0x499080	-	?insert_rect@t_sorted_clip_list@@IAEXAAUt_quadtree_node@@AAUt_screen_rect@@AAV?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@AA_N@Z	calls
@@ -7868,7 +7867,7 @@ mac	rva	name	how
 0x5f04b0	0x4d2e80	?get_main_window_visible_rects@@YAXAAV?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@Z	unit
 0x5f0e80	0x4d14c0	?get_desktop_size@@YA?AUt_screen_point@@XZ	calls
 0x5f0ea0	0x4d2c20	?create_surfaces@@YAXXZ	calls
-0x5f0fd0	-	?create_window@t_windows_game@@QAEXXZ	unit
+0x5f0fd0	0x4d2b60	?check_display_mode_bits@@YGJPAU_DDSURFACEDESC2@@PAX@Z	read
 0x5f1120	0x4d1470	?get_mouse_position@@YA?AUt_screen_point@@PBVt_window@@@Z	calls
 0x5f11e0	0x4d1440	?get_mouse_screen_position@@YA?AUt_screen_point@@XZ	calls
 0x5f1260	0x4d1360	?process_message@@YAXXZ	calls

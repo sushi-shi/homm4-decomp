@@ -505,6 +505,7 @@ the names. A namespace has a table of its own with 256 places, which stands at t
 that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the characters of the bare name, then
 `((h >> 16) ^ (h & 0xffff))` modulo 1,024 or 256. The name of an unnamed namespace is `?%C:\Work\game\main_menu.cpp231449081`, and
 its number stands in the executable. So the place of each variable can be calculated, and all those of our two objects are right.
+Of two names with the same place the one declared later comes first.
 
 ### Names and scopes from the programs without `/Yu`
 
@@ -537,6 +538,9 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
 - **The scope shows itself.** The number in the name of an unnamed namespace differs from build to build, so its block moves
   among the global variables. In `dialog_score`, `k_bitmaps`, `k_text_save_problem`, the icons and `k_text_title` stand in front of
   the block in 1.0 and behind it in 1.1: they are global. In 1.x the texts of `main_menu` are global, in Complete they are not.
+  Every program holds the numbers of its namespaces, so the place of the block is known in each: that of `main_menu` stands at 377,
+  989 and 515 in the three 1.x, and at 29 to 888 in the later ones. `campaign.carryin_data_not_available` always stands directly in
+  front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
 
@@ -765,11 +769,11 @@ campaign editor shows 65 functions that no version of the game has ([how](second
 
 **Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
 and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
-56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 51 constants
-of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)): 41 of the 51 are
-in order, and random names give 8 to 17. So at least ten others have wrong names, and so have `k_text_human` and
-`k_text_carryin_data_not_available`, and `k_frame` of `dialog_booty`. The parts of the keys contain 30 of 33 names that
-fit, but for the wrong ones they give no more hits than chance, except for `k_text_credits`.
+56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 52 constants
+of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)). In `main_menu`
+12 names of 56 do not fit, and `k_frame` of `dialog_booty`. One of them is `k_text_human`: the text is "Player", and
+`k_text_default_player_name` fits all three windows that the programs give. With one fitting name for each of the 13, all variables of both
+units stand at the distances of the original, so nothing else is wrong there. But most of these names are choices, no findings.
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:

@@ -191,7 +191,7 @@ t_combat_creature::preload_flinch(const t_combat_creature &)	96fb3c2a6eb4	equal 
 t_combat_creature::process_new_turn()	c17446ab28bf	equal to 2002
 t_combat_creature::project_interference_bonus(int) const	5a2dd3c755b4	equal to 2002
 t_combat_creature::project_ranged_damage(const t_combat_creature &, int &, const t_combat_creature *&) const	1bf6f77b3536	equal to 2002
-t_combat_creature::read(t_combat_reader &)	05f3d2ea2aa7	compiled without the creature id and without the repair of the sanctuary for old saved games, both of Complete: equal
+t_combat_creature::read(t_combat_reader &)	638a2f94b14c	compiled without the creature id and without the repair of the sanctuary for old saved games, both of Complete: equal
 t_combat_creature::refresh_label_position(bool)	2f324a44fe02	equal to 2002
 t_combat_creature::remove_from_map()	667765811ee0	equal to 2002
 t_combat_creature::remove_from_tower()	f82fb0a7c5c1	equal to 2002

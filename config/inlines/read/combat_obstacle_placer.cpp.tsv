@@ -13,7 +13,7 @@ t_combat_obstacle_placer::cut_path(const t_map_point_2d &, const t_map_point_2d 
 t_combat_obstacle_placer::cut_path(int)	0e0242a963e5	2002 has one random generator for the program, without the numbers behind the bounds: -d and -e for the two calls
 t_combat_obstacle_placer::cut_paths()	90255d687623	2002 has one random generator for the program, without the numbers behind the bounds: -d
 t_combat_obstacle_placer::examine(const t_map_point_2d &)	94a221337688	2002 has one random generator for the program (-19 and -12, one call less each); all other differences are 3 for each use of weights, maximum and weight, which stand in front of counts there (another name for the array)
-t_combat_obstacle_placer::execute()	b6b3b73a928a	vector::empty() of the path as in 2002; the loop there has two calls more (+20 +13, a second comparison of points, see the comment in the function)
+t_combat_obstacle_placer::execute()	8df599cc489e	vector::empty() of the path as in 2002; the loop there has two calls more (+20 +13, a second comparison of points, see the comment in the function)
 t_combat_obstacle_placer::get_weight(const t_combat_object_model_base &, const t_map_point_2d &) const	b9002fb61d2e	equal to 2002; equal to 2002 since the two parts of the sum have their locals (+c), exact with both compilers
 t_combat_obstacle_placer::place_obstacle(const std::string &, const t_map_point_2d &)	86377b6f6205	in 2002 the frame is 4 numbers smaller, as with one data and one i for the three loops, but with one i get_weight falls to 85.55; +9 in the first loop not explained: data.chance = n has this length, Complete stores nothing there
 t_combat_obstacle_placer::push_points(const t_map_point_2d &, int)	4f31d01362ec	equal to 2002

@@ -377,8 +377,16 @@ order inside the units, the functions that we lack) it gives 262. What is still 
 dropped and that we do not have, or have with another size, or have and the original had not. We know of 126 (`not determinable` in
 `absent.tsv`), and the nine objects of GameSpy had some.
 
-So no single wrong choice is worth a look, and none of them points at its cause. They come right together, as the last thing of `.text`.
-What it takes is no body, only the size and the number of relocations of each dropped function, at its place.
+So no single wrong choice is worth a look, and none of them points at its cause. They come right together, as the last thing of
+`.text`, when all lengths are right.
+
+**What is needed then**, for each function that the original's LINK dropped: its size rounded up to 16, its number of relocations (and
+the same two numbers of its exception part, if it has one), its object, and its place among the functions there. Its body is not
+needed. The best source is the map of 2002: LINK dropped nothing from that build, so it lists the dead functions, too, between the
+neighbours that tell their place, with a size and the calls, a lower bound of the relocations. The functions that Complete added
+and nobody calls are in no list. The calculation tells within milliseconds whether a set of guesses fits, but only the whole set
+shows: with one function missing the choice looks as wrong as with a hundred. Until it is decided whether such functions may be
+filled in at all, no function is written for this.
 
 ## The precompiled header
 

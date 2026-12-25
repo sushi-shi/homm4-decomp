@@ -474,15 +474,15 @@ void t_blacksmith_window::item_clicked_up(t_button* button, t_blacksmith_item_st
 	}
 	if (m_selected_window->get_selected_slot() < 0)
 		return;
-	if (item->m_count >= 9999)
-		return;
+	if (item->m_count < 9999)
+	{
+		int cost = get_artifact_cost(item->m_artifact);
 
-	int cost = get_artifact_cost(item->m_artifact);
-
-	item->m_count++;
-	add_to_total_cost(cost);
-	item->m_count_window->set_text(format_string("%i", item->m_count));
-	check_buy_button_disable();
+		item->m_count++;
+		add_to_total_cost(cost);
+		item->m_count_window->set_text(format_string("%i", item->m_count));
+		check_buy_button_disable();
+	}
 }
 
 VA(0x0059da80, 0x135)
@@ -490,15 +490,15 @@ void t_blacksmith_window::item_clicked_down(t_button* button, t_blacksmith_item_
 {
 	if (m_selected_window->get_selected_slot() < 0)
 		return;
-	if (item->m_count <= 0)
-		return;
+	if (item->m_count > 0)
+	{
+		int cost = get_artifact_cost(item->m_artifact);
 
-	int cost = get_artifact_cost(item->m_artifact);
-
-	item->m_count--;
-	subtract_from_total_cost(cost);
-	item->m_count_window->set_text(format_string("%i", item->m_count));
-	check_buy_button_disable();
+		item->m_count--;
+		subtract_from_total_cost(cost);
+		item->m_count_window->set_text(format_string("%i", item->m_count));
+		check_buy_button_disable();
+	}
 }
 
 VA(0x0059dbc0, 0x311)
@@ -561,9 +561,12 @@ t_creature_stack* t_blacksmith_window::get_selected_creature()
 VA(0x0059dee0, 0x201)
 void t_blacksmith_window::show_current_creature()
 {
-	t_creature_stack* stack = get_selected_creature();
+	t_creature_stack* stack = 0;
 
-	if (stack == 0 || stack->get_number() == 0)
+	stack = get_selected_creature();
+	if (stack == 0)
+		return;
+	if (stack->get_number() == 0)
 		return;
 	m_portrait->set_bitmap(stack->get_portrait(k_large_portrait_size, false), false);
 	m_portrait->set_help_balloon_text(stack->get_name(false, -1));
@@ -583,6 +586,8 @@ void t_blacksmith_window::hero_select(t_creature_array_window* window, int slot)
 VA(0x0059e140, 0x1b5)
 bool t_blacksmith_window::check_buy_button_disable()
 {
+	t_creature_stack* stack = 0;
+
 	if (m_selected_window->get_selected_slot() < 0)
 	{
 		m_buy_button->enable(false);
@@ -591,13 +596,15 @@ bool t_blacksmith_window::check_buy_button_disable()
 
 	t_adventure_map* map = m_town->get_map();
 	t_player*        player = &map->get_local_player();
+	t_player*        owner = &map->get_player(m_selected_window->get_army()->get_owner_number());
 
-	if (!same_team(&map->get_player(m_selected_window->get_army()->get_owner_number()), player))
+	if (!same_team(owner, player))
 	{
 		m_buy_button->enable(false);
 		return true;
 	}
-	if (get_selected_creature() == 0)
+	stack = get_selected_creature();
+	if (stack == 0)
 	{
 		m_buy_button->enable(false);
 		return true;
@@ -671,10 +678,11 @@ void t_blacksmith_button::mouse_leaving(t_window* old_window, t_window* new_wind
 {
 	if (is_child(new_window))
 		return;
-	if (!m_is_pressed && !m_is_highlighted)
-		return;
-	m_is_pressed = false;
-	m_is_highlighted = false;
-	set_image();
-	m_item_button->set_pressed(false);
+	if (m_is_pressed || m_is_highlighted)
+	{
+		m_is_pressed = false;
+		m_is_highlighted = false;
+		set_image();
+		m_item_button->set_pressed(false);
+	}
 }

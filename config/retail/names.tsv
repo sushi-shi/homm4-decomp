@@ -1008,7 +1008,7 @@ rva	kind	unit	name
 0x576f48	data	-	??_8t_adv_sea_chest@@7Bt_adventure_object@@@
 0x576f54	data	-	??_8t_adv_sea_chest@@7Bt_abstract_stationary_adv_object@@@
 0x576f60	data	-	__real@4@3ffbcccccd0000000000
-0x576f64	data	-	__real@4@4009a8c0000000000000
+0x576f64	data	-	__real@4@4009a8bfffb500000000
 0x577100	data	-	??_8t_adv_shipyard@@7Bt_adventure_object@@@
 0x57710c	data	-	??_8t_adv_shipyard@@7Bt_abstract_stationary_adv_object@@@
 0x5772b0	data	-	??_8t_adv_shrine@@7Bt_adventure_object@@@

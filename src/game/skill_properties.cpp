@@ -106,6 +106,10 @@ namespace
 	// Magic: the first two secondary skills are also required for the higher
 	// masteries of their primary skill.
 	int const k_required_magic_count = 2;
+	// Retail bug: nine skill texts say that Master is enough for a Grandmaster of the school, and
+	// four that Advanced of the second skill is enough for a Master. That of Expert Pathfinding is
+	// one mastery too low for Grandmaster Scouting, too, and that of Master Combat one too high
+	// for Grandmaster Melee.
 	DATA(0x00994670)
 	t_skill_mastery const k_primary_magic_masteries[k_required_magic_count][k_skill_mastery_count] = {
 		{ k_mastery_none, k_mastery_basic, k_mastery_advanced, k_mastery_expert, k_mastery_grandmaster },

@@ -15,7 +15,7 @@ the function in `heroes4.exe`. What matters to a player is on [the page of the e
 | Spells and what potions do | 192 | 7 |
 | Creatures and abilities | 78 and 78 | 9 |
 | Buildings of the six towns | 124 | 4 |
-| Places on the map | 78 kinds | 16 |
+| Places on the map | 78 kinds | 26 |
 | Help lines of the windows | 14 with a promise | 0 |
 
 Of the schools, the portals, the quests and the Mana Vortex on the map only the numbers were compared. A text that is only vague ("some",
@@ -136,6 +136,8 @@ Demon Fire, "same as the Fireball spell", is exactly that: its own row in the ta
 
 ## Places on the map
 
+What each place gives, to whom and how often is on [a page of its own](places.md).
+
 | Place | The text | The game | Where |
 | --- | --- | --- | --- |
 | Fountain of Strength, Fountain of Vigor, Pool of Power | the dialog shows 20% | 25% | `0x00441950` |
@@ -145,5 +147,11 @@ Demon Fire, "same as the Fireball spell", is exactly that: its own row in the ta
 | Idol of Fortune | luck and morale | one of the two, by chance | `0x0075E650` |
 | Sulfur Vein | "It requires 4000 gold and 20 wood", when the player has too little | 10 wood, as its other texts say | `0x0079DCA0` |
 | Medicine Wagon | a potion or two | two or three | `0x004474E0` |
+| Cartographer | the text of a tower that one climbs | its own text is never shown | `0x008425E0` |
+| Tavern on the map | "It generally takes another seven days" | one night, if the tavern has stood for a week | `0x00470DF0` |
+| Trough | the dialog shows 7 points of movement | 7.5 | `0x00448950` |
+| Brimstone Lodge and the four like it | the dialog shows 2 points of movement | nothing today, 2 on each of the next six days | `0x00448EA0` |
+| Sea Sanctuary | says nothing about a price | 200 gold a day, as on land | `0x0080B120` |
+| Mana Vortex | "You have already used" it | somebody has, perhaps another player | `0x00445BF0` |
 | Temple | can be desecrated, which changes the morale | cannot | `adv_temple.cpp` |
 | Stagecoach, Toll Gate, Victory Flag | a fast ride, a toll, morale | the game has no such places | `adv_object_type.cpp` |

@@ -36,7 +36,7 @@ include/game/abstract_stationary_adv_object.h	0	0
 include/game/abstract_target.h	2	0	
 src/game/abstract_tile.cpp	14	0	read twice
 include/game/abstract_tile.h	39	0	
-src/game/abstract_town.cpp	44	0	
+src/game/abstract_town.cpp	44	0	read twice
 include/game/abstract_town.h	7	0	
 src/game/academy.cpp	5	0	
 include/game/academy.h	0	0	
@@ -73,7 +73,7 @@ src/game/adv_chain_link.cpp	1	0
 include/game/adv_chain_link.h	0	0	
 src/game/adv_coliseum.cpp	5	0	
 include/game/adv_coliseum.h	0	0	
-src/game/adv_dwelling.cpp	36	1	
+src/game/adv_dwelling.cpp	36	1	read twice
 include/game/adv_dwelling.h	5	0	
 src/game/adv_ferry.cpp	5	0	
 include/game/adv_ferry.h	0	0	
@@ -151,7 +151,7 @@ src/game/adv_teleporter_exit.cpp	4	0
 include/game/adv_teleporter_exit.h	1	0	
 src/game/adv_temple.cpp	11	0	show_bonus and get_result stand in front of their callers; the thunks are in the order of the executable now
 include/game/adv_temple.h	1	0	
-src/game/adv_trading_post.cpp	2	0	
+src/game/adv_trading_post.cpp	2	0	read twice
 include/game/adv_trading_post.h	0	0	
 src/game/adv_training_grounds.cpp	4	0	
 include/game/adv_training_grounds.h	0	0	
@@ -382,7 +382,7 @@ include/game/button_cache.h	1	0	-
 include/game/button_group.h	1	0	-
 src/game/button_group.cpp	7	0	comments
 include/game/buy_building_detail.h	0	0	-
-src/game/buy_building_detail.cpp	5	0	-
+src/game/buy_building_detail.cpp	5	0	read twice
 include/game/buy_building_window.h	0	0	read twice
 src/game/buy_building_window.cpp	8	0	comments, and the indentation of two switches; read twice
 include/game/cache_base.h	2	0	-
@@ -404,11 +404,11 @@ src/game/campfire.cpp	5	0	-
 include/game/can_cast.h	0	0	-
 src/game/can_cast.cpp	35	0	new Retail bug: Immortality replaces a stronger Guardian Angel (check_existing)
 include/game/caravan.h	6	0	-
-src/game/caravan.cpp	9	0	-
+src/game/caravan.cpp	9	0	read twice
 include/game/caravan_memory_cache.h	0	0	-
-src/game/caravan_memory_cache.cpp	16	0	-
+src/game/caravan_memory_cache.cpp	16	0	read twice
 include/game/caravan_set.h	1	0	-
-src/game/caravan_set.cpp	8	0	-
+src/game/caravan_set.cpp	8	0	read twice
 include/game/carryover_data.h	5	0	the hero lists are heaps: said at the members
 src/game/carryover_data.cpp	37	1	new Retail bug: append and distribute_human_heroes break the heaps; k_town_none and k_hero_class_none for -1; read twice
 include/game/carryover_hero.h	0	0	-
@@ -634,7 +634,7 @@ src/game/dialog_adv_spell_target.cpp	6	1	-
 include/game/dialog_altar.h	0	0	-
 src/game/dialog_altar.cpp	6	0	-
 include/game/dialog_beastmaster.h	1	0	-
-src/game/dialog_beastmaster.cpp	5	0	the hut gives no new class: an error of the original, noted at learn_clicked
+src/game/dialog_beastmaster.cpp	5	0	the Witch's Hut can make an Archmage too late: an error of the original, noted at learn_clicked
 include/game/dialog_blacksmith.h	0	0	-
 src/game/dialog_blacksmith.cpp	18	0	-
 include/game/dialog_booty.h	0	0	-
@@ -653,7 +653,7 @@ src/game/dialog_campaign_selection.cpp	9	0	read twice
 include/game/dialog_caravan_arrivals.h	0	0	-
 src/game/dialog_caravan_arrivals.cpp	9	0	the place of `point` and `offset` in init_dialog: the Chinese edition speaks against that of the debug build
 include/game/dialog_caravan_creation.h	2	0	a member that nothing uses has no name
-src/game/dialog_caravan_creation.cpp	37	1	cancel without `inline`; the braces in update_text_and_creators and the two centered texts in init_dialog are chosen
+src/game/dialog_caravan_creation.cpp	37	1	cancel without `inline`; the braces in update_text_and_creators and the two centered texts in init_dialog are chosen; read twice
 include/game/dialog_caravan_initial.h	0	0	-
 src/game/dialog_caravan_initial.cpp	3	0	-
 include/game/dialog_caravan_view.h	0	0	-
@@ -662,7 +662,7 @@ include/game/dialog_charm.h	1	0	-
 src/game/dialog_charm.cpp	8	0	-
 include/game/dialog_cheat.h	0	0	-
 include/game/dialog_choose_lord.h	0	0	-
-src/game/dialog_choose_lord.cpp	10	0	-
+src/game/dialog_choose_lord.cpp	10	0	read twice
 include/game/dialog_cinematic.h	0	0	-
 src/game/dialog_cinematic.cpp	6	0	-
 include/game/dialog_coliseum.h	2	0	a member that nothing uses has no name
@@ -674,7 +674,7 @@ src/game/dialog_combat_options.cpp	8	0	-
 include/game/dialog_combat_results.h	0	0	-
 src/game/dialog_combat_results.cpp	11	0	-
 include/game/dialog_creature_portal.h	0	0	-
-src/game/dialog_creature_portal.cpp	3	0	-
+src/game/dialog_creature_portal.cpp	3	0	read twice
 include/game/dialog_enemy_runs.h	2	0	-
 src/game/dialog_enemy_runs.cpp	4	0	-
 include/game/dialog_file.h	0	0	-
@@ -686,7 +686,7 @@ src/game/dialog_garrison.cpp	12	0	create_garrison_window: a third question of th
 include/game/dialog_high_score.h	0	0	-
 src/game/dialog_high_score.cpp	15	0	-
 include/game/dialog_kingdom_trade.h	0	0	a member that nothing uses has no name
-src/game/dialog_kingdom_trade.cpp	13	0	-
+src/game/dialog_kingdom_trade.cpp	13	0	read twice
 src/game/dialog_learned_spells.cpp	3	0	-
 include/game/dialog_load_game.h	0	0	-
 src/game/dialog_load_game.cpp	7	0	-
@@ -697,7 +697,7 @@ src/game/dialog_magic_university.cpp	1	0	-
 include/game/dialog_mana_vortex.h	0	0	a member that nothing uses has no name
 src/game/dialog_mana_vortex.cpp	6	0	-
 include/game/dialog_marketplace.h	1	0	-
-src/game/dialog_marketplace.cpp	16	0	market_material_clicked: a call at the start of the debug build is not known, Complete has none
+src/game/dialog_marketplace.cpp	16	0	market_material_clicked: a call at the start of the debug build is not known, Complete has none; read twice
 include/game/dialog_necromancy.h	0	0	-
 src/game/dialog_necromancy.cpp	10	0	-
 src/game/dialog_network_direct_connect.cpp	6	0	-
@@ -1077,7 +1077,7 @@ src/game/ownable_garrisonable_adv_object.cpp	39	0	-
 src/game/owned_adv_object.cpp	11	0	-
 src/game/owned_scriptable_adv_object.cpp	9	0	-
 src/game/paint_surface.cpp	4	0	-
-src/game/palette_creator.cpp	0	0	-
+src/game/palette_creator.cpp	1	0	-
 src/game/panic.cpp	4	0	-
 src/game/password_challenge_listener.cpp	6	4	the loop of is_finished stands twice, as in the original
 src/game/password_entry_listener.cpp	7	2	the loop of is_finished stands twice, as in the original
@@ -1180,7 +1180,7 @@ src/game/script_arithmetic_expression.cpp	16	0	-
 src/game/script_army_boolean_expression.cpp	19	0	-
 src/game/script_artifact_action.cpp	10	0	-
 src/game/script_branch_action.cpp	13	0	-
-src/game/script_build_building.cpp	8	0	-
+src/game/script_build_building.cpp	8	0	read twice
 src/game/script_change_owner.cpp	8	0	-
 src/game/script_combat.cpp	20	0	-
 src/game/script_conditional_action.cpp	8	0	-
@@ -1238,7 +1238,7 @@ src/game/scenario_info_window.cpp	5	0	-
 src/game/school_of_magic.cpp	16	0	read twice
 src/game/score_computer.cpp	6	0	read twice
 include/game/map_renderer.h	4	0	-
-src/game/map_renderer.cpp	230	0	draw_tile_passability: an assertion of 2002 that costs another function; two lines chosen against the debug build
+src/game/map_renderer.cpp	230	0	draw_tile_passability: two lines chosen against the debug build
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-
@@ -1392,7 +1392,7 @@ src/game/town_prison_window.cpp	8	0	-
 include/game/town_properties.h	0	0	-
 src/game/town_properties.cpp	3	0	-
 include/game/town_school_skills.h	0	0	-
-src/game/town_school_skills.cpp	1	0	-
+src/game/town_school_skills.cpp	1	0	read twice
 include/game/town_type.h	0	0	-
 src/game/town_type.cpp	1	0	-
 include/game/town_type_set.h	2	0	-
@@ -1432,7 +1432,7 @@ src/game/war_institute.cpp	15	0	read twice
 include/game/wave_stream.h	0	0	-
 src/game/wave_stream.cpp	2	0	-
 include/game/weekly_generator.h	2	0	-
-src/game/weekly_generator.cpp	20	0	-
+src/game/weekly_generator.cpp	20	0	read twice
 include/game/window.h	23	0	-
 include/game/window_background.h	4	0	-
 src/game/window_background.cpp	8	0	-

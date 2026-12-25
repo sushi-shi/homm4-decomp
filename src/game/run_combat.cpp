@@ -325,7 +325,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 			if (!is_attacker_human && !is_defender_human
 			    && (attacking_player == 0 && defending_player != 0 || attacking_player != 0 && defending_player == 0))
 			{
-				// The computer players are better than the monsters, so that they do not lose too much time with them.
+				// A computer player does more damage to neutral armies the higher the difficulty is.
 				float effectiveness = 0.0f;
 
 				switch (map->get_player_difficulty())

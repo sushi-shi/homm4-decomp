@@ -4,7 +4,8 @@
 
 #include "script_compound_expression.h"
 
-class t_script_relational_expression : public t_script_binary_expression<t_abstract_script_boolean_expression, t_abstract_script_numeric_expression>
+class t_script_relational_expression
+	: public t_script_binary_expression<t_abstract_script_boolean_expression, t_abstract_script_numeric_expression>
 {
 public:
 	virtual bool evaluate(t_expression_context_hero const& context) const;

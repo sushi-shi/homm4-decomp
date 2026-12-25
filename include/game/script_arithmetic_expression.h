@@ -4,7 +4,8 @@
 
 #include "script_compound_expression.h"
 
-class t_script_unary_arithmetic_expression : public t_script_unary_expression<t_abstract_script_numeric_expression, t_abstract_script_numeric_expression>
+class t_script_unary_arithmetic_expression
+	: public t_script_unary_expression<t_abstract_script_numeric_expression, t_abstract_script_numeric_expression>
 {
 public:
 	virtual int evaluate(t_expression_context_hero const& context) const;
@@ -29,7 +30,8 @@ class t_script_numeric_expression<k_expression_negate>
 {
 };
 
-class t_script_binary_arithmetic_expression : public t_script_binary_expression<t_abstract_script_numeric_expression, t_abstract_script_numeric_expression>
+class t_script_binary_arithmetic_expression
+	: public t_script_binary_expression<t_abstract_script_numeric_expression, t_abstract_script_numeric_expression>
 {
 public:
 	virtual int evaluate(t_expression_context_hero const& context) const;

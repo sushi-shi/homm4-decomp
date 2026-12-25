@@ -4,7 +4,8 @@
 
 #include "script_compound_expression.h"
 
-class t_script_unary_logical_expression : public t_script_unary_expression<t_abstract_script_boolean_expression, t_abstract_script_boolean_expression>
+class t_script_unary_logical_expression
+	: public t_script_unary_expression<t_abstract_script_boolean_expression, t_abstract_script_boolean_expression>
 {
 public:
 	virtual bool evaluate(t_expression_context_hero const& context) const;
@@ -29,7 +30,8 @@ class t_script_boolean_expression<k_expression_not>
 {
 };
 
-class t_script_binary_logical_expression : public t_script_binary_expression<t_abstract_script_boolean_expression, t_abstract_script_boolean_expression>
+class t_script_binary_logical_expression
+	: public t_script_binary_expression<t_abstract_script_boolean_expression, t_abstract_script_boolean_expression>
 {
 public:
 	virtual bool evaluate(t_expression_context_hero const& context) const;

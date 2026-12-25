@@ -20,54 +20,6 @@ namespace
 	t_pointer_cache<t_table> g_building_table("buildings");
 }
 
-DATA(0x00a5b5c8)
-static char const* k_town_image_keywords[k_town_image_level_count] = {
-	"village",
-	"fort",
-	"citadel",
-	"castle",
-};
-
-DATA(0x00a5b5d8)
-static char const* k_town_model_names[k_town_type_count][k_town_image_level_count][k_two_way_facing_count] = {
-	{
-		{ "castle.haven.village", "castle.haven.village R" },
-		{ "castle.haven.fort", "castle.haven.fort R" },
-		{ "castle.haven.citadel", "castle.haven.citadel R" },
-		{ "castle.haven.castle", "castle.haven.castle R" },
-	},
-	{
-		{ "castle.academy.village", "castle.academy.village R" },
-		{ "castle.academy.fort", "castle.academy.fort R" },
-		{ "castle.academy.citadel", "castle.academy.citadel R" },
-		{ "castle.academy.castle", "castle.academy.castle R" },
-	},
-	{
-		{ "castle.necropolis.village", "castle.necropolis.village R" },
-		{ "castle.necropolis.fort", "castle.necropolis.fort R" },
-		{ "castle.necropolis.citadel", "castle.necropolis.citadel R" },
-		{ "castle.necropolis.castle", "castle.necropolis.castle R" },
-	},
-	{
-		{ "castle.asylum.village", "castle.asylum.village R" },
-		{ "castle.asylum.fort", "castle.asylum.fort R" },
-		{ "castle.asylum.citadel", "castle.asylum.citadel R" },
-		{ "castle.asylum.castle", "castle.asylum.castle R" },
-	},
-	{
-		{ "castle.preserve.village", "castle.preserve.village R" },
-		{ "castle.preserve.fort", "castle.preserve.fort R" },
-		{ "castle.preserve.citadel", "castle.preserve.citadel R" },
-		{ "castle.preserve.castle", "castle.preserve.castle R" },
-	},
-	{
-		{ "castle.stronghold.village", "castle.stronghold.village R" },
-		{ "castle.stronghold.fort", "castle.stronghold.fort R" },
-		{ "castle.stronghold.citadel", "castle.stronghold.citadel R" },
-		{ "castle.stronghold.castle", "castle.stronghold.castle R" },
-	},
-};
-
 namespace
 {
 	// The name of a building in the table of buildings, which is also that of its layer in
@@ -243,6 +195,54 @@ namespace
 	int const k_cost_column = 2;
 	int const k_help_column = 9;
 }
+
+DATA(0x00a5b5c8)
+static char const* k_town_image_keywords[k_town_image_level_count] = {
+	"village",
+	"fort",
+	"citadel",
+	"castle",
+};
+
+DATA(0x00a5b5d8)
+static char const* k_town_model_names[k_town_type_count][k_town_image_level_count][k_two_way_facing_count] = {
+	{
+		{ "castle.haven.village", "castle.haven.village R" },
+		{ "castle.haven.fort", "castle.haven.fort R" },
+		{ "castle.haven.citadel", "castle.haven.citadel R" },
+		{ "castle.haven.castle", "castle.haven.castle R" },
+	},
+	{
+		{ "castle.academy.village", "castle.academy.village R" },
+		{ "castle.academy.fort", "castle.academy.fort R" },
+		{ "castle.academy.citadel", "castle.academy.citadel R" },
+		{ "castle.academy.castle", "castle.academy.castle R" },
+	},
+	{
+		{ "castle.necropolis.village", "castle.necropolis.village R" },
+		{ "castle.necropolis.fort", "castle.necropolis.fort R" },
+		{ "castle.necropolis.citadel", "castle.necropolis.citadel R" },
+		{ "castle.necropolis.castle", "castle.necropolis.castle R" },
+	},
+	{
+		{ "castle.asylum.village", "castle.asylum.village R" },
+		{ "castle.asylum.fort", "castle.asylum.fort R" },
+		{ "castle.asylum.citadel", "castle.asylum.citadel R" },
+		{ "castle.asylum.castle", "castle.asylum.castle R" },
+	},
+	{
+		{ "castle.preserve.village", "castle.preserve.village R" },
+		{ "castle.preserve.fort", "castle.preserve.fort R" },
+		{ "castle.preserve.citadel", "castle.preserve.citadel R" },
+		{ "castle.preserve.castle", "castle.preserve.castle R" },
+	},
+	{
+		{ "castle.stronghold.village", "castle.stronghold.village R" },
+		{ "castle.stronghold.fort", "castle.stronghold.fort R" },
+		{ "castle.stronghold.citadel", "castle.stronghold.citadel R" },
+		{ "castle.stronghold.castle", "castle.stronghold.castle R" },
+	},
+};
 
 VA(0x0059f950, 0x235)
 std::vector<t_creature_type> const& get_portal_creature_types()

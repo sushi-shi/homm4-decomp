@@ -6,6 +6,7 @@
 #include "creature_array_window.h"
 #include "creature_stack.h"
 #include "drag_creature.h"
+#include "function_handler.h"
 #include "handler.h"
 #include "minimum_maximum.h"
 

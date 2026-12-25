@@ -73,7 +73,7 @@ SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`
  vendor-imports.tsv ------------------------> link/*.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
  src/game/gamespy_*.c --> link/gamespy_*.obj ------------+                  |
- four names in link.py --> link/called.obj --------------+                  |
+ five names in link.py --> link/called.obj --------------+                  |
  src/game/heroes4.rc ----------> link/heroes4.res -------+                  +--> link/unresolved.tsv
  the libraries of Visual C++ and of DirectX 8.0 ---------+
 ```
@@ -215,6 +215,16 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
 ```
 
 `homm4 COMMAND --help` describes each step; the command has the name in the picture.
+
+`homm4 build` runs the four steps between the compiler and the score. By hand one of them is of use when it stops or when its
+table does not say what one expects:
+
+| Command | Its answer | Read it when |
+| --- | --- | --- |
+| `homm4 claims UNIT` | which compiled function is which definition, and which address it claims | a claim is lost, or a static initializer got the wrong address |
+| `homm4 model` | the one name of each address, and `FINDING` where the source and homm4-symbols differ | an address is claimed twice, or a renamed function still has its old row in `names.tsv` or `folds.tsv` |
+| `homm4 normalize UNIT` | both objects with the same names, and in `objdiff/findings/UNIT.tsv` what has none | a function has the right code and still not 100 |
+| `homm4 report UNIT` | the score of each function, by objdiff | never by hand: `homm4 build --fast UNIT` prints it |
 
 ## What follows from it
 

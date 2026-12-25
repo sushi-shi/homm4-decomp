@@ -831,11 +831,12 @@ bool is_legal(t_town_type town, t_town_building building)
 	return k_legal[town][building];
 }
 
-// Dead in retail (never called), and incomplete: in the debug build (0x21f bytes) two more calls
-// follow init(), at 0x1df and at 0x1f6. By their distances the first asks a member function without
-// arguments, stores its result in a member of the town, and the second calls a function of another
-// member. Which ones is not known. The name of the model is from the Mac version, which kept the
-// text without the function.
+// Dead in retail (never called), and incomplete: two more calls follow init().
+//
+// Evidence: in the debug build (0x21f bytes) they stand at 0x1df and at 0x1f6. By their distances
+// the first asks a member function without arguments and stores its result in a member of the town,
+// and the second calls a function of another member. Which ones is not known. The name of the model
+// is from the Mac version, which kept the text without the function.
 t_town::t_town()
 	: t_abstract_town("castle-towns.order fort")
 {
@@ -2931,10 +2932,9 @@ int t_town::get_version() const
 	return k_version;
 }
 
-// FLAGGED FOR CLEANUP (accepted for 100%): braces round the fifteen single statements that are arms
-// of an `if` with `else`. They make no code and cost 30 tuples. What is known: the original costs
-// 29 to 34 more than the text without them, in the first release too, whose text differs only by
-// the call of remove_mage_guilds(). The other functions of this file have no such braces.
+// Chosen for the match, not proven: braces round both arms of each `if` with `else`. The original
+// costs 29 to 34 tuples more than the text without them, in the first release too, whose text
+// differs only by the call of remove_mage_guilds(). The braces cost 30 and make no code.
 //
 // Evidence: too few by themselves are a `const` version (14), `count-- != 0` (10) and other integer
 // types (4). A call under `if (false)` is out: the debug build keeps it, and its calls and

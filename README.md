@@ -35,15 +35,17 @@ You need [Nix](https://nixos.org/download) with flakes enabled and this file:
 nix develop .#build
 export HOMM4_EXE=/path/to/heroes4.exe
 homm4 init
-HOMM4_ALLOW_CHECKS=1 homm4 build
+homm4 build --fast abbreviate_number
 ```
 
-`homm4 init` checks the program, sets up Wine and tries both compilers.
-`homm4 build` compiles every source file, compares it with the original and
-prints the scores. Everything it writes is in `build/`, which Git ignores.
+The first `nix develop` downloads the original compilers and builds the other
+tools. `homm4 init` checks the program, sets up Wine and tries both compilers.
+`homm4 build --fast` compiles a source file, compares it with the original and
+prints its score. The first time it also compiles the files that this one refers
+to, for their names. Everything it writes is in `build/`, which Git ignores.
 
-For now, builds of the whole tree and the other checks need
-`HOMM4_ALLOW_CHECKS=1`, because [matching comes first](AGENTS.md#the-order-of-the-work).
+`homm4 build` alone compiles all source files. It refuses to start for now, like
+the other checks of the whole tree: [matching comes first](AGENTS.md#the-order-of-the-work).
 
 ## Working on a function
 
@@ -59,7 +61,8 @@ homm4 build --fast abbreviate_number        # compile src/game/abbreviate_number
 homm4 sema diff 0x00401450 --summary        # what still differs
 ```
 
-`homm4 status functions --non-exact` lists what is not finished.
+`homm4 status functions --non-exact` lists what is not finished. For files that
+you have not built it shows the scores of the last full build.
 [Matching one function](docs/matching/README.md) goes through an example, and
 the full method is in [AGENTS.md](AGENTS.md). The commands are those of
 homm3-decomp wherever both projects have them.
@@ -69,11 +72,11 @@ homm3-decomp wherever both projects have them.
 | Folder | Contents |
 | --- | --- |
 | [src/game](src/game), [include/game](include/game) | The game |
-| [vendor](vendor) | Libraries with source that the game contains |
+| [vendor](vendor) | zlib 1.1.3, the library that the game contains and that has public source |
 | [config](config/README.md) | Facts about the program, names, compiler flags and scores |
 | [scripts/homm4](scripts/homm4) | The tools |
 | [tools](tools) | Readers of the game's files in Rust, and the compiler tools |
-| [nix](nix) | The compilers and other programs |
+| [flake.nix](flake.nix), [nix](nix) | The compilers and other programs, with our patches |
 
 ## Documentation
 

@@ -20,7 +20,7 @@ t_adv_ai_data_cache::get_value_points(t_adventure_map *, const t_adventure_objec
 t_adv_ai_data_cache::value_lost_in_combat(const t_creature_array &, const t_creature_array &, bool)	b552f3e81ef6	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adv_ai_data_cache::value_of_combat(const t_creature_array &, const t_creature_array &)	d661b64859fa	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adventure_ai::apply_value_of_building_prerequisites(t_town *, float *)	664da76ecd4a	only places in the frame
-t_adventure_ai::calculate_threat()	292ce90f331e	2002 calls two members more at the start; neither Complete nor the Mac
+t_adventure_ai::calculate_threat()	ce04deba7455	the local is called finder, by its place in 2002; left: two calls at the start of 2002, a member below 0x80 and one of what it points to, the result kept; neither Complete nor the Mac has them; before: 2002 calls two members more at the start; neither Complete nor the Mac
 t_adventure_ai::calculate_value_of_location(const t_adv_map_point &)	d7aaf28476d2	2002 returns the product at once; Complete stores the value twice
 t_adventure_ai::choose_alternate_destination(t_adv_map_point &, float &)	da2919ddbd5a	one condition as in 2002
 t_adventure_ai::consider_alternate_destinations(bool)	d634064a3d57	nested as in 2002

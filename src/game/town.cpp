@@ -1265,28 +1265,28 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 		switch (building)
 		{
 		case k_building_grove:
-			get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume());
 			dialog->add_spell_points(3);
 			key = "sacred_grove.";
 			keyword = "%spell_points";
 			amount = "3";
 			break;
 		case k_building_arena:
-			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume());
 			dialog->add_defense(3);
 			key = "arena_of_honor.";
 			keyword = "%defense";
 			amount = "3";
 			break;
 		case k_building_academy:
-			get_dialog_sound(k_dialog_sound_experience)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_experience)->play(get_sound_volume());
 			dialog->add_experience(1000);
 			key = "battle_academy.";
 			keyword = "%experience";
 			amount = "1000";
 			break;
 		case k_building_training_grounds:
-			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume());
 			dialog->add_attack(3);
 			key = "training_grounds.";
 			keyword = "%attack";
@@ -1304,14 +1304,14 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 			text = replace_keywords(get_text(key), heroes);
 		}
 		text = replace_keywords(text, keyword, amount);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 
 		t_building_traits const& traits = get_traits(m_type, building);
 
 		dialog->set_title(traits.name);
-		dialog->open(false);
-		dialog->run_modal(false);
+		dialog->open();
+		dialog->run_modal();
 		play_music(music);
 	}
 	if (is_visited && building == k_building_academy)
@@ -1335,20 +1335,20 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 	if (building == k_building_rainbow)
 	{
 		stat = k_stat_luck;
-		type = t_qualified_adv_object_type(k_adv_object_rainbow, 0, 0);
+		type = t_qualified_adv_object_type(k_adv_object_rainbow);
 		amount = 2;
 	}
 	else if (building == k_building_stables)
 	{
 		stat = k_stat_adventure_movement;
-		type = t_qualified_adv_object_type(k_adv_object_movement_booster, 0, 0);
+		type = t_qualified_adv_object_type(k_adv_object_movement_booster);
 		amount = 500;
 	}
 	else
 	{
 		assert(building == k_building_abbey);
 		stat = k_stat_morale;
-		type = t_qualified_adv_object_type(k_adv_object_abbey, 0, 0);
+		type = t_qualified_adv_object_type(k_adv_object_abbey);
 		amount = 2;
 	}
 	if (visit_garrison)
@@ -1400,26 +1400,26 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 		if (stat == k_stat_luck)
 		{
 			dialog->add_luck(amount);
-			get_dialog_sound(k_dialog_sound_luck)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_luck)->play(get_sound_volume());
 		}
 		else if (stat == k_stat_adventure_movement)
 		{
 			dialog->add_movement(amount / 100);
-			get_dialog_sound(k_dialog_sound_stables)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_stables)->play(get_sound_volume());
 		}
 		else
 		{
 			dialog->add_morale(amount);
-			get_dialog_sound(k_dialog_sound_morale)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_morale)->play(get_sound_volume());
 		}
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 
 		t_building_traits const& traits = get_traits(m_type, building);
 
 		dialog->set_title(traits.name);
-		dialog->open(false);
-		dialog->run_modal(false);
+		dialog->open();
+		dialog->run_modal();
 		get_map()->get_local_player().set_seen_town_booster(building);
 	}
 }
@@ -1565,7 +1565,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 				t_counted_ptr<t_network_message> message = new t_network_message(k_message_town_lost);
 
 				if (write_string16(*message, get_name()))
-					get_network_manager()->send(old_owner->get_network_id(), message, false, true);
+					get_network_manager()->send(old_owner->get_network_id(), message);
 			}
 			catch (std::exception& error)
 			{
@@ -1784,15 +1784,15 @@ void t_town::free_prisoners()
 			text += unfreed(k_unfreed_prisoner);
 		}
 		dialog = new t_basic_dialog(0);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
-		dialog->open(false);
+		dialog->open();
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_thieves_guild)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_thieves_guild)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 	for (i = army_count; i < armies->size(); i++)
@@ -1992,7 +1992,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		text += replace_keywords(k_nobility_growth, "%growth",
 		                         format_string(format, nobility_growth * (1.0 / k_population_scale)), "%skill_name",
 		                         ::get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))), "%hero_name",
-		                         hero->get_name(false, -1));
+		                         hero->get_name(false));
 	}
 	if (breeding_growth != 0)
 	{
@@ -2018,12 +2018,12 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(window);
 
 	dialog->set_title(title);
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->add_creature_icon(creature, label, "");
 	dialog->set_default_result(1);
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
 // Whether a number of creatures is so small, and so far from a whole number, that its first decimal counts.
@@ -2118,7 +2118,7 @@ void t_town::neutral_growth()
 
 		if (amount <= 0)
 			continue;
-		add(creature, amount, -1);
+		add(creature, amount);
 		m_population[building - k_building_dwelling_1] -= amount * k_population_scale;
 	}
 	if (has(k_building_creature_portal))
@@ -2160,7 +2160,7 @@ void t_town::neutral_growth()
 		if (amount > 0)
 		{
 			m_portal_experience -= amount * traits.experience;
-			add(m_portal_creature, amount, -1);
+			add(m_portal_creature, amount);
 		}
 	}
 }
@@ -2497,7 +2497,7 @@ bool t_town::preplacement(t_adventure_map& map, int pass)
 			t_counted_ptr<t_hero> hero = m_prisoners[i].hero;
 
 			if (hero->was_named_by_map())
-				map.add_mapped_name(hero->get_name(false, -1), hero);
+				map.add_mapped_name(hero->get_name(false), hero);
 		}
 	}
 	return t_abstract_town::preplacement(map, pass);
@@ -3394,7 +3394,7 @@ void t_town::read_postplacement(t_adventure_map& map)
 		t_counted_ptr<t_hero> hero = m_prisoners[i].hero;
 
 		if (hero->was_named_by_map())
-			map.add_mapped_name(hero->get_name(false, -1), hero);
+			map.add_mapped_name(hero->get_name(false), hero);
 	}
 }
 
@@ -3549,7 +3549,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 						failed = true;
 				}
 				if (!failed)
-					get_network_manager()->send((*loser)->get_network_id(), message, false, true);
+					get_network_manager()->send((*loser)->get_network_id(), message);
 			}
 			catch (std::exception& error)
 			{

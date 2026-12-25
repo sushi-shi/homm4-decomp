@@ -86,10 +86,10 @@ void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point,
 	dialog = new t_basic_dialog(0);
 	if (!player->is_computer() && map->get_obelisk_completed(color))
 	{
-		dialog->set_text(get_text("completed"), k_justify_center);
+		dialog->set_text(get_text("completed"));
 		dialog->add_ok_button();
-		dialog->open(get_dialog_bottom(point), true, k_align_center, false);
-		dialog->run_modal(false);
+		dialog->open(get_dialog_bottom(point), true, k_align_center);
+		dialog->run_modal();
 		return;
 	}
 
@@ -110,19 +110,19 @@ void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point,
 			}
 			if (player->is_computer())
 				return;
-			dialog->set_text(get_text("initial"), k_justify_center);
+			dialog->set_text(get_text("initial"));
 			dialog->add_ok_button();
-			dialog->open(get_dialog_bottom(point), true, k_align_center, false);
-			dialog->run_modal(false);
+			dialog->open(get_dialog_bottom(point), true, k_align_center);
+			dialog->run_modal();
 		}
 		else
 		{
 			if (player->is_computer())
 				return;
-			dialog->set_text(get_text("empty"), k_justify_center);
+			dialog->set_text(get_text("empty"));
 			dialog->add_ok_button();
-			dialog->open(get_dialog_bottom(point), true, k_align_center, false);
-			dialog->run_modal(false);
+			dialog->open(get_dialog_bottom(point), true, k_align_center);
+			dialog->run_modal();
 
 			return;
 		}
@@ -134,8 +134,8 @@ void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point,
 	t_sound_cache    music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_puzzle)->play(get_sound_volume(), false, false);
-	window->run_modal(false);
+	get_dialog_sound(k_dialog_sound_puzzle)->play(get_sound_volume());
+	window->run_modal();
 	play_music(music);
 }
 

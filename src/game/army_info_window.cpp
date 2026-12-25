@@ -63,7 +63,7 @@ t_army_info_window::t_army_info_window(t_creature_array* army, t_skill_mastery i
 	t_screen_point  point(0, 0);
 	t_bitmap_layer* layer = m_bitmaps->find("background");
 
-	m_background = new t_bitmap_layer_window(layer, origin, this, true);
+	m_background = new t_bitmap_layer_window(layer, origin, this);
 	create_icons();
 	create_text_windows();
 	create_buttons();
@@ -95,41 +95,41 @@ void t_army_info_window::create_icons()
 	int                    i;
 
 	layer = m_bitmaps->find("damage");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(window, help, "damage");
 	layer = m_bitmaps->find("melee_attack");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(window, army_help, "melee_attack");
 	layer = m_bitmaps->find("melee_defense");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(window, army_help, "melee_defense");
 	layer = m_bitmaps->find("hit_points");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(window, help, "hit_points");
 	rect = m_bitmaps->find("morale")->get_rect();
 	m_morale_icon = new t_morale_icon_window(rect, m_background);
 	layer = m_bitmaps->find("speed");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(window, help, "speed");
 	layer = m_bitmaps->find("movement");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(window, help, "adventure_movement");
 	layer = m_bitmaps->find("ranged_attack");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(window, army_help, "ranged_attack");
 	layer = m_bitmaps->find("ranged_defense");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(window, army_help, "ranged_defense");
 	layer = m_bitmaps->find("shots");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(window, help, "shots");
 	layer = m_bitmaps->find("spell_points");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(window, help, "spell_points");
 	rect = m_bitmaps->find("luck")->get_rect();
 	m_luck_icon = new t_luck_icon_window(rect, m_background);
 	layer = m_bitmaps->find("experience");
-	m_experience_icon = new t_bitmap_layer_window(layer, origin, m_background, true);
+	m_experience_icon = new t_bitmap_layer_window(layer, origin, m_background);
 	set_help(m_experience_icon, help, "experience");
 
 	t_screen_point position(0, 0);
@@ -143,7 +143,7 @@ void t_army_info_window::create_icons()
 		m_skills[i] = new t_skill_icon(rect, m_background);
 	}
 	layer = m_bitmaps->find("skills_frame");
-	window = new t_bitmap_layer_window(layer, origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background);
 }
 
 VA(0x0053b9b0, 0x793)
@@ -160,7 +160,7 @@ void t_army_info_window::create_buttons()
 	handler = bound_handler(*this, &t_army_info_window::close_click);
 	button->set_click_handler(handler);
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	if (m_information_level < k_mastery_grandmaster)
 		return;
 	if (m_army->get_town() != 0)
@@ -226,14 +226,14 @@ void t_army_info_window::create_text_windows()
 			title = object->get_name();
 	}
 	rect = m_bitmaps->find("title")->get_rect();
-	window = new t_text_window(get_font(rect.height()), rect, m_background, title, color, false, false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, title, color);
 	window->set_drop_shadow(true, shadow_color);
 	window->set_justification(k_justify_center);
 	rect = m_bitmaps->find("level")->get_rect();
-	m_level_text = new t_text_window(get_font(rect.height()), rect, m_background, "", color, false, false);
+	m_level_text = new t_text_window(get_font(rect.height()), rect, m_background, "", color);
 	m_level_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("alignment")->get_rect();
-	m_alignment_text = new t_text_window(get_font(rect.height()), rect, m_background, "", color, false, false);
+	m_alignment_text = new t_text_window(get_font(rect.height()), rect, m_background, "", color);
 	m_alignment_text->set_drop_shadow(true, shadow_color);
 
 	std::string outcome;
@@ -241,60 +241,52 @@ void t_army_info_window::create_text_windows()
 	if (m_information_level >= k_mastery_expert)
 		outcome = get_outcome_text(*m_army);
 	rect = m_bitmaps->find("stealth")->get_rect();
-	m_outcome_text = new t_text_window(get_font(rect.height()), rect, m_background, outcome, color, false, false);
+	m_outcome_text = new t_text_window(get_font(rect.height()), rect, m_background, outcome, color);
 	m_outcome_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("damage_text")->get_rect();
-	m_damage_text = new t_text_window(get_font(14), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_damage_text->set_center_horizontal(true);
+	m_damage_text = new t_text_window(get_font(14), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_damage_text->set_center_horizontal();
 	rect = m_bitmaps->find("melee_attack_text")->get_rect();
-	m_melee_attack_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
-	                                        false);
-	m_melee_attack_text->set_center_horizontal(true);
+	m_melee_attack_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_melee_attack_text->set_center_horizontal();
 	rect = m_bitmaps->find("melee_defense_text")->get_rect();
-	m_melee_defense_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
-	                                         false);
-	m_melee_defense_text->set_center_horizontal(true);
+	m_melee_defense_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_melee_defense_text->set_center_horizontal();
 	rect = m_bitmaps->find("hit_points_text")->get_rect();
-	m_hit_points_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
-	                                      false);
-	m_hit_points_text->set_center_horizontal(true);
+	m_hit_points_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_hit_points_text->set_center_horizontal();
 	rect = m_bitmaps->find("morale_text")->get_rect();
-	m_morale_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_morale_text->set_center_horizontal(true);
+	m_morale_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_morale_text->set_center_horizontal();
 	rect = m_bitmaps->find("luck_text")->get_rect();
-	m_luck_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_luck_text->set_center_horizontal(true);
+	m_luck_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_luck_text->set_center_horizontal();
 	rect = m_bitmaps->find("speed_text")->get_rect();
-	m_speed_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_speed_text->set_center_horizontal(true);
+	m_speed_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_speed_text->set_center_horizontal();
 	rect = m_bitmaps->find("movement_text")->get_rect();
-	m_movement_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
-	                                    false);
-	m_movement_text->set_center_horizontal(true);
+	m_movement_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_movement_text->set_center_horizontal();
 	rect = m_bitmaps->find("ranged_attack_text")->get_rect();
-	m_ranged_attack_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
-	                                         false);
-	m_ranged_attack_text->set_center_horizontal(true);
+	m_ranged_attack_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_ranged_attack_text->set_center_horizontal();
 	rect = m_bitmaps->find("ranged_defense_text")->get_rect();
-	m_ranged_defense_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
-	                                          false);
-	m_ranged_defense_text->set_center_horizontal(true);
+	m_ranged_defense_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_ranged_defense_text->set_center_horizontal();
 	rect = m_bitmaps->find("shots_text")->get_rect();
-	m_shots_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_shots_text->set_center_horizontal(true);
+	m_shots_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_shots_text->set_center_horizontal();
 	rect = m_bitmaps->find("spell_points_text")->get_rect();
-	m_spell_points_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
-	                                        false);
-	m_spell_points_text->set_center_horizontal(true);
+	m_spell_points_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_spell_points_text->set_center_horizontal();
 	rect = m_bitmaps->find("experience_text")->get_rect();
-	m_experience_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
-	                                      false);
-	m_experience_text->set_center_horizontal(true);
+	m_experience_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_experience_text->set_center_horizontal();
 }
 
 void t_army_info_window::close_click(t_button* button)
 {
-	close(true);
+	close();
 }
 
 VA(0x0053e6b0, 0x3a9)
@@ -321,7 +313,7 @@ void t_army_info_window::army_select(t_creature_info_window* window, int slot)
 		if (m_information_level < k_mastery_advanced)
 			text = stack->get_name(false, 2);
 		else
-			text = stack->get_name(false, -1);
+			text = stack->get_name(false);
 		text = capitalize_words(text);
 	}
 	m_level_text->set_text(text);
@@ -385,7 +377,7 @@ void t_army_info_window::open_army_click(t_button* button)
 	t_army*                           army = m_army->get_army();
 
 	assert(army != 0);
-	close(true);
+	close();
 	if (army != 0 && army->is_on_map() && army->get_information_level() >= k_mastery_grandmaster)
 		m_frame->run_army_dialog(army, 0, -1, true, 0);
 }
@@ -397,7 +389,7 @@ void t_army_info_window::open_town_click(t_button* button)
 	t_town*                           town = m_army->get_town();
 
 	assert(town != 0);
-	close(true);
+	close();
 	if (town != 0 && town->get_information_level() >= k_mastery_grandmaster)
 		m_frame->do_town_dialog(town, 0);
 }
@@ -410,7 +402,7 @@ void t_army_info_window::open_garrison_click(t_button* button)
 	t_ownable_garrisonable_adv_object* garrison = m_army->get_ownable_garrison();
 
 	assert(garrison != 0);
-	close(true);
+	close();
 	if (garrison != 0 && garrison->get_information_level() >= k_mastery_grandmaster)
 	{
 		if (garrison->get_owner_number() == map->get_local_player_number())
@@ -419,7 +411,7 @@ void t_army_info_window::open_garrison_click(t_button* button)
 		{
 			t_counted_ptr<t_army_dialog_garrison> dialog = new t_army_dialog_garrison(garrison, 0, m_frame, 0, -1);
 
-			dialog->run_modal(false);
+			dialog->run_modal();
 		}
 	}
 }
@@ -533,12 +525,12 @@ void run_army_info_window(t_creature_array* army, t_adventure_frame* frame)
 	t_skill_mastery                   information_level = object->get_information_level();
 	t_counted_ptr<t_army_info_window> window = new t_army_info_window(army, information_level, frame);
 
-	window->run_modal(false);
+	window->run_modal();
 }
 
 // Evidence: folded with the ordinary functions at 0x00840b10, so this one is no inline function.
 void t_army_info_window::close_dialog()
 {
 	if (is_open())
-		close(true);
+		close();
 }

@@ -136,17 +136,17 @@ t_toggle_button* t_scenario_dialog::add_tab(char const* name, std::string const&
 
 	t_toggle_button*     button = new t_toggle_button(origin, this, true);
 	t_cached_ptr<t_font> font = get_font(rect.height() - 10);
-	t_window*            image = new t_bitmap_layer_window(layer, -origin, button, true);
+	t_window*            image = new t_bitmap_layer_window(layer, -origin, button);
 	t_text_window*       text_window
-		= new t_text_window(font, rect, image, text.c_str(), t_pixel_24(0, 0, 0), false, false);
+		= new t_text_window(font, rect, image, text.c_str(), t_pixel_24(0, 0, 0));
 
-	text_window->set_center_horizontal(true);
-	text_window->set_center_vertical(true);
+	text_window->set_center_horizontal();
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	button->set_pressed_image(image);
-	image = new t_bitmap_layer_window(m_bitmaps->find((base_name + "_released").c_str()), -origin, button, true);
-	text_window = new t_text_window(font, rect, image, text.c_str(), t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	image = new t_bitmap_layer_window(m_bitmaps->find((base_name + "_released").c_str()), -origin, button);
+	text_window = new t_text_window(font, rect, image, text.c_str(), t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	button->set_released_image(image);
 	button->set_pressed(pressed);
@@ -190,7 +190,7 @@ t_text_window* t_scenario_dialog::add_text(std::string const& text, std::string 
 	else
 		text_parent = parent;
 
-	t_text_window* window = new t_text_window(font, rect, text_parent, text, t_pixel_24(0, 0, 0), false, false);
+	t_text_window* window = new t_text_window(font, rect, text_parent, text, t_pixel_24(0, 0, 0));
 
 	if (centered)
 		window->set_justification(k_justify_center);
@@ -204,7 +204,7 @@ void t_scenario_dialog::begin_clicked(t_button* button)
 	set_music_volume(g_old_music_volume);
 	if (m_voice_over)
 		m_voice_over->fade_out(true);
-	close(true);
+	close();
 	m_modal_result = 1;
 }
 
@@ -214,7 +214,7 @@ void t_scenario_dialog::cancel_clicked(t_button* button)
 	set_music_volume(g_old_music_volume);
 	if (m_voice_over)
 		m_voice_over->fade_out(true);
-	close(true);
+	close();
 }
 
 VA(0x00679230, 0xd4)
@@ -244,18 +244,18 @@ void t_scenario_dialog::create_buttons()
 	{
 		button = new t_button(g_large_button.get(), find_location("back"), this, k_text_cancel_button);
 		button->set_click_handler(bound_handler(*this, &t_scenario_dialog::cancel_clicked));
-		button->add_hotkey(t_key_event(k_key_escape, 0));
+		button->add_hotkey(t_key_event(k_key_escape));
 		set_help(button, shared_help, "cancel");
 		button = new t_button(g_large_button.get(), find_location("begin"), this, k_text_begin);
 		button->set_click_handler(bound_handler(*this, &t_scenario_dialog::begin_clicked));
-		button->add_hotkey(t_key_event(k_key_enter, 0));
+		button->add_hotkey(t_key_event(k_key_enter));
 		set_help(button, help, "begin");
 	}
 	else
 	{
 		button = new t_button(g_large_button.get(), find_location("next"), this, k_text_next);
 		button->set_click_handler(bound_handler(*this, &t_scenario_dialog::cancel_clicked));
-		button->add_hotkey(t_key_event(k_key_enter, 0));
+		button->add_hotkey(t_key_event(k_key_enter));
 		set_help(button, shared_help, "next");
 	}
 	button = create_button(m_bitmaps, "replay", this, origin);
@@ -287,24 +287,24 @@ void t_scenario_dialog::create_icons()
 		m_picture_bitmaps = get_cache(image_id).get();
 		rect = m_bitmaps->find("picture")->get_rect();
 		layer = m_picture_bitmaps->find("frame 001");
-		window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
+		window = new t_bitmap_layer_window(layer, rect.top_left(), this);
 	}
 	layer = m_bitmaps->find("picture_frame");
 	if (layer != 0)
-		window = new t_bitmap_layer_window(layer, point, this, true);
+		window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("title_background");
 	if (layer != 0)
-		window = new t_bitmap_layer_window(layer, point, this, true);
+		window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("win_loss_box");
 	if (layer != 0)
-		window = new t_bitmap_layer_window(layer, point, this, true);
+		window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("carryover_box");
 	if (layer != 0)
-		window = new t_bitmap_layer_window(layer, point, this, true);
+		window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("player_difficulty_box");
 	if (layer != 0)
 	{
-		m_difficulty_box = new t_bitmap_layer_window(layer, point, m_background.get(), true);
+		m_difficulty_box = new t_bitmap_layer_window(layer, point, m_background.get());
 		point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();
 		m_difficulty_icon = new t_bitmap_group_window(m_difficulty_icons, point, 0, m_difficulty_box.get());
 		set_help(m_difficulty_icon, help, "player_difficulty");
@@ -340,7 +340,7 @@ void t_scenario_dialog::create_icons()
 			size = 3;
 		point = m_bitmaps->find("map_size")->get_rect().top_left();
 		layer = m_map_size_icons->find(k_map_size_icon_names[size]);
-		window = new t_bitmap_layer_window(layer, point, this, true);
+		window = new t_bitmap_layer_window(layer, point, this);
 		set_help(window, help, k_map_size_keywords[size]);
 	}
 }
@@ -367,9 +367,9 @@ void t_scenario_dialog::create_text()
 	{
 		layer = m_bitmaps->find("title");
 		rect = layer->get_rect();
-		text_window = new t_text_window(get_font(rect.height()), rect, this, title, t_pixel_24(0, 0, 0), false, false);
-		text_window->set_center_horizontal(true);
-		text_window->set_center_vertical(true);
+		text_window = new t_text_window(get_font(rect.height()), rect, this, title, t_pixel_24(0, 0, 0));
+		text_window->set_center_horizontal();
+		text_window->set_center_vertical();
 		text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	}
 	if (!text.empty())
@@ -389,19 +389,18 @@ void t_scenario_dialog::create_text()
 	if (m_is_prologue)
 	{
 		rect = m_bitmaps->find("creature_guard_text")->get_rect() + origin;
-		m_guard_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), "", t_pixel_24(0, 0, 0),
-		                                 false, false);
+		m_guard_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), "", t_pixel_24(0, 0, 0));
 		m_guard_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		m_guard_text->set_center_horizontal(true);
+		m_guard_text->set_center_horizontal();
 		if (m_guards_can_move)
 			m_guard_text->set_text(k_text_guards_move);
 		else
 			m_guard_text->set_text(k_text_guards_dont_move);
 		rect = m_bitmaps->find("player_difficulty_text")->get_rect() + origin;
 		m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), "",
-		                                      t_pixel_24(0, 0, 0), false, false);
+		                                      t_pixel_24(0, 0, 0));
 		m_difficulty_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		m_difficulty_text->set_center_horizontal(true);
+		m_difficulty_text->set_center_horizontal();
 		set_difficulty(m_difficulty);
 	}
 }
@@ -440,7 +439,7 @@ void t_scenario_dialog::initialize()
 		m_difficulty_icons = k_difficulty_icons.get();
 		m_map_size_icons = k_map_size_icons.get();
 	}
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
 
 	t_screen_rect rect = m_bitmaps->get_rect();
@@ -605,7 +604,7 @@ void t_scenario_dialog::play_voice_over_sound()
 		t_cached_ptr<t_sound> sound = cache.get();
 
 		if (sound->m_sound.get() != 0)
-			m_voice_over = sound->play(0, false, false);
+			m_voice_over = sound->play(0);
 
 		t_abstract_sound* data = sound->m_sound.get();
 

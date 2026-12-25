@@ -107,7 +107,7 @@ t_army::t_army(t_creature_type creature, int count, int creature_experience, int
 	m_initial_location = location;
 	if (creature == k_creature_pirate)
 		m_boat_type = k_town_chaos;
-	add(creature, count, -1);
+	add(creature, count);
 }
 
 VA(0x005204f0, 0x253)
@@ -481,7 +481,7 @@ void merge(t_creature_array& destination, t_creature_array& source)
 	{
 		if (source[i].get_number() == 0)
 			continue;
-		if (destination.add(source[i].get_creature_type(), source[i].get_number(), -1))
+		if (destination.add(source[i].get_creature_type(), source[i].get_number()))
 			source.clear(i);
 	}
 }
@@ -581,7 +581,7 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 		if (count == 0)
 			continue;
 		experience -= count * value;
-		result.add(creature->get_creature_type(), count, -1);
+		result.add(creature->get_creature_type(), count);
 	}
 }
 
@@ -638,7 +638,7 @@ static void get_diplomacy_creatures(t_creature_array& result, t_creature_array c
 		if (count == 0)
 			continue;
 		experience -= count * value;
-		result.add(creature->get_creature_type(), count, -1);
+		result.add(creature->get_creature_type(), count);
 	}
 }
 
@@ -666,7 +666,7 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 	for (i = 0; i < k_size; i++)
 	{
 		if ((*this)[i].get_number() != 0 && (*this)[i].get_creature() != 0)
-			creatures.add((*this)[i].get_creature_type(), (*this)[i].get_number(), -1);
+			creatures.add((*this)[i].get_creature_type(), (*this)[i].get_number());
 	}
 
 	t_hero* charm_hero = army_creatures.get_most_powerful_skill(k_skill_charm);
@@ -750,7 +750,7 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 
 	dialog = new t_dialog_charm(diplomacy_creatures, charmed_creatures, diplomacy_mastery, charm_mastery,
 	                            player->get_funds()[k_gold], frame);
-	switch (dialog->run_modal(false))
+	switch (dialog->run_modal())
 	{
 		case t_dialog_charm::k_result_close:
 			return;
@@ -857,7 +857,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 			{
 				t_counted_ptr<t_dialog_enemy_runs> dialog = new t_dialog_enemy_runs(frame);
 
-				dialog->run_modal(false);
+				dialog->run_modal();
 				gives_up = dialog->enemy_ran();
 				is_quick_combat = dialog->use_quick_combat();
 			}

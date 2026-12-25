@@ -47,7 +47,7 @@ t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int sou
 	t_screen_rect          rect;
 	t_bitmap_layer const*  layer = m_bitmaps->find("background");
 	// the parent keeps it
-	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	std::string            text;
 
 	text = replace_keywords(k_text_title, "%creatures", get_traits(type).plural_name);
@@ -111,9 +111,9 @@ t_text_window* t_split_creatures_dialog::add_text(std::string const& text, std::
 	rect = layer->get_rect();
 	font = get_font(rect.height());
 
-	t_text_window* window = new t_text_window(font, rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	t_text_window* window = new t_text_window(font, rect, this, text, t_pixel_24(0, 0, 0));
 
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	return window;
 }
@@ -134,6 +134,6 @@ void t_split_creatures_dialog::close_dialog()
 	if (is_open() && m_can_be_interrupted)
 	{
 		m_modal_result = 0;
-		close(true);
+		close();
 	}
 }

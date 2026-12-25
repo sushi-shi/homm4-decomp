@@ -116,11 +116,11 @@ t_mouse_window* t_spell_martyr::mouse_move(t_screen_point const& point, std::str
 		return cursor;
 	if (creature == m_target)
 	{
-		help_text = replace_keywords(k_text_same_creature, "%the_creatures", m_target->get_name(true, -1));
+		help_text = replace_keywords(k_text_same_creature, "%the_creatures", m_target->get_name(true));
 		return cursor;
 	}
-	help_text = replace_keywords(k_text_protect_creatures, "%the_client", creature->get_name(true, -1), "%the_creatures",
-	                             m_target->get_name(true, -1));
+	help_text = replace_keywords(k_text_protect_creatures, "%the_client", creature->get_name(true), "%the_creatures",
+	                             m_target->get_name(true));
 	return m_client_cursor.window;
 }
 

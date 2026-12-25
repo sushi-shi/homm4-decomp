@@ -63,7 +63,7 @@ namespace
 	VA(0x006675e0, 0x5af)
 	void read_table_helper()
 	{
-		t_cached_ptr<t_table>         table = g_hero_table.get(0);
+		t_cached_ptr<t_table>         table = g_hero_table.get();
 		t_table::const_iterator       row = table->begin();
 		t_hero_biography              biography;
 		std::vector<t_hero_biography> biographies;

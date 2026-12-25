@@ -383,7 +383,7 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 	if (steps < abs(offset.column))
 		steps = abs(offset.column);
 
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 	int i;
 
 	for (i = 0; i < steps; i++)
@@ -438,7 +438,7 @@ bool t_quicksand_spell::left_click(t_screen_point const& point)
 	m_squares = count_squares(cell);
 	m_points.push_back(cell);
 	m_last_point = point;
-	m_battlefield.get_window()->set_cursor(m_cursor, true);
+	m_battlefield.get_window()->set_cursor(m_cursor);
 	m_is_drawing = true;
 	return true;
 }

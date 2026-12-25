@@ -29,7 +29,7 @@ t_dialog_enemy_runs::t_dialog_enemy_runs(t_window* parent)
 	m_bitmaps = k_bitmaps.get();
 
 	t_bitmap_layer const* layer = m_bitmaps->find("background");
-	t_window*             background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	t_window*             background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 
 	set_drop_shadow(true);
 
@@ -50,17 +50,15 @@ t_dialog_enemy_runs::t_dialog_enemy_runs(t_window* parent)
 	t_text_window* text_window;
 
 	rect = m_bitmaps->find("text")->get_rect();
-	text_window = new t_text_window(get_font(20), rect, background, k_text_question, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
-	text_window->set_center_vertical(true);
+	text_window = new t_text_window(get_font(20), rect, background, k_text_question, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
+	text_window->set_center_vertical();
 	rect = m_bitmaps->find("run_text")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, background, k_text_run, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, background, k_text_run, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("fight_text")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, background, k_text_fight, t_pixel_24(0, 0, 0), false,
-	                                false);
+	text_window = new t_text_window(get_font(rect.height()), rect, background, k_text_fight, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("quick_combat_text")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, background, k_text_quick_combat, t_pixel_24(0, 0, 0), false,
-	                                false);
+	text_window = new t_text_window(get_font(rect.height()), rect, background, k_text_quick_combat, t_pixel_24(0, 0, 0));
 
 	rect = background->get_client_rect();
 	rect += (parent->get_client_rect().size() - rect.size()) / 2;
@@ -71,7 +69,7 @@ VA(0x006aede0, 0x11)
 void t_dialog_enemy_runs::run_clicked(t_button* button)
 {
 	m_enemy_ran = true;
-	close(true);
+	close();
 }
 
 VA(0x006aee00, 0x18)
@@ -79,7 +77,7 @@ void t_dialog_enemy_runs::fight_clicked(t_button* button)
 {
 	m_enemy_ran = false;
 	m_use_quick_combat = false;
-	close(true);
+	close();
 }
 
 VA(0x006aee20, 0x18)
@@ -87,5 +85,5 @@ void t_dialog_enemy_runs::quick_combat_clicked(t_button* button)
 {
 	m_enemy_ran = false;
 	m_use_quick_combat = true;
-	close(true);
+	close();
 }

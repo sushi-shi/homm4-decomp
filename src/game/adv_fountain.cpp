@@ -137,7 +137,7 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume());
 
 	std::string text;
 
@@ -146,10 +146,10 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 		text = get_text("no_heroes");
 	else if (!is_new)
 		text = get_text("empty");
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_ok_button();
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-	dialog->run_modal(false);
+	dialog->open(get_dialog_bottom(point));
+	dialog->run_modal();
 	play_music(music);
 }
 

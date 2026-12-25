@@ -104,7 +104,7 @@ void t_text_window::init_scrollbar()
 			t_screen_rect control_rect = rect;
 
 			control_rect.left = rect.width() - m_scrollbar->get_width();
-			m_scrollbar->move(control_rect, true);
+			m_scrollbar->move(control_rect);
 			m_scrollbar_is_visible = true;
 			m_scrollbar->set_position(0);
 			control_rect = rect;

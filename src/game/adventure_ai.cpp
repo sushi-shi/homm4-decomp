@@ -290,7 +290,7 @@ void request_player(t_adventure_map& map, t_player const* player, bool always)
 	frame->select_town(0, true);
 	map.clear_path();
 	map.clear_selection();
-	ok_dialog(replace_keywords(k_next_player, "%player_name", player->get_name()), true, "", false);
+	ok_dialog(replace_keywords(k_next_player, "%player_name", player->get_name()));
 	map.set_local_player(number);
 	frame->update();
 }
@@ -573,7 +573,7 @@ void t_adventure_ai::do_turn(t_adventure_frame* frame)
 		m_log << "<**>\n";
 		m_log.flush();
 	}
-	progress_bar->close(true);
+	progress_bar->close();
 	t_game_application::set_cursor_visible(true);
 }
 
@@ -2917,7 +2917,7 @@ void t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwe
 		t_counted_ptr<t_caravan> caravan =
 			new t_caravan(&m_map, m_map.get_day() + days, dwelling, best_town, player_number);
 
-		caravan->add(dwelling->get_creature_type(), count, -1);
+		caravan->add(dwelling->get_creature_type(), count);
 		m_map.add_caravan(caravan);
 		m_player->add(caravan);
 	}

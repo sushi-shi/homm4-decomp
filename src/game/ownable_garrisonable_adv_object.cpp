@@ -660,8 +660,8 @@ void t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army* army)
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 }
 

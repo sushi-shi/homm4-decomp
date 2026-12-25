@@ -210,21 +210,21 @@ t_buy_building_window::t_buy_building_window(t_town* town, t_window* parent, t_a
 
 	t_help_block const&   help = get_help_block("town_hall");
 	t_bitmap_layer const* layer = m_bitmaps->find("background");
-	t_window*             background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	t_window*             background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	t_screen_rect         rect;
 	t_text_window*        text_window;
 	t_button*             button;
 
 	rect = m_bitmaps->find("title")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_title);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	layer = m_bitmaps->find("ok_button");
 	button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), background, "");
 	button->set_click_handler(bound_handler(*this, &t_buy_building_window::close_click));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	create_buttons(background);
 	m_materials.init(m_bitmaps, &town->get_map()->get_local_player(), t_screen_point(0, 0), background);
@@ -358,27 +358,27 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		button = new t_button(position, parent);
 		rect = frame->get_rect() - frame->get_rect().top_left();
 		image = new t_window(rect, k_invisible, button);
-		window = new t_bitmap_layer_window(frame, -frame->get_rect().top_left(), image, true);
+		window = new t_bitmap_layer_window(frame, -frame->get_rect().top_left(), image);
 
 		t_bitmap_layer const* icon = m_building_icons->find(traits.layer_name);
 
-		window = new t_bitmap_layer_window(icon, icon_point, image, true);
+		window = new t_bitmap_layer_window(icon, icon_point, image);
 		switch (buttons[i].state)
 		{
 			case k_state_disabled:
 			case k_state_not_possible:
 			case k_state_too_expensive:
-				window = new t_bitmap_layer_window(cannot_build, -frame_point, image, true);
+				window = new t_bitmap_layer_window(cannot_build, -frame_point, image);
 				break;
 		}
 
 		t_bitmap_layer const* bar = bars[buttons[i].state - 1];
-		t_window*             bar_window = new t_bitmap_layer_window(bar, -frame_point, image, true);
+		t_window*             bar_window = new t_bitmap_layer_window(bar, -frame_point, image);
 
 		text_window = new t_text_window(get_font(text_rect.height() / 2), text_rect - bar->get_rect().top_left(), bar_window,
-		                                traits.name, t_pixel_24(0, 0, 0), false, false);
-		text_window->set_center_horizontal(true);
-		text_window->set_center_vertical(true);
+		                                traits.name, t_pixel_24(0, 0, 0));
+		text_window->set_center_horizontal();
+		text_window->set_center_vertical();
 		switch (buttons[i].state)
 		{
 			case k_state_built:
@@ -417,7 +417,7 @@ VA(0x005a7940, 0x11)
 void t_buy_building_window::close_click(t_button* button)
 {
 	m_modal_result = -1;
-	close(true);
+	close();
 }
 
 VA(0x005a7960, 0x1cc)
@@ -426,7 +426,7 @@ void t_buy_building_window::building_click(t_button* button, int building)
 	t_counted_ptr<t_buy_building_detail> dialog =
 		new t_buy_building_detail(m_town, t_town_building(building), this, m_frame);
 
-	if (dialog->run_modal(false) == 0)
+	if (dialog->run_modal() == 0)
 		return;
 	if (!m_frame->can_act())
 	{
@@ -434,7 +434,7 @@ void t_buy_building_window::building_click(t_button* button, int building)
 		return;
 	}
 	m_modal_result = building;
-	close(true);
+	close();
 }
 
 VA(0x005a7b30, 0xc9)
@@ -442,11 +442,11 @@ void t_buy_building_window::disabled_building_click(t_button* button, int buildi
 {
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(this);
 
-	dialog->set_text(k_text_disabled_building, k_justify_center);
+	dialog->set_text(k_text_disabled_building);
 	dialog->add_ok_button();
 	dialog->set_default_result(1);
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
 VA(0x005a7c00, 0xda)
@@ -455,12 +455,12 @@ void t_buy_building_window::describe_building(t_button* button, int building)
 	t_building_traits const&      traits = get_traits(m_town->get_type(), t_town_building(building));
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(this);
 
-	dialog->set_text(traits.help_text, k_justify_center);
+	dialog->set_text(traits.help_text);
 	dialog->add_ok_button();
 	dialog->set_default_result(1);
 	dialog->set_title(traits.name);
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
 VA(0x005a7ce0, 0x1c)

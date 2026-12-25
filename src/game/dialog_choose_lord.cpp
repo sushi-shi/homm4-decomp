@@ -96,28 +96,26 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 
 	m_bitmaps = k_bitmaps.get();
 	layer = m_bitmaps->find("background");
-	background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	layer = m_bitmaps->find("title");
-	text_window = new t_text_window(get_font(20), layer->get_rect(), background, k_choose_lord_title, t_pixel_24(0, 0, 0),
-	                                false, false);
+	text_window = new t_text_window(get_font(20), layer->get_rect(), background, k_choose_lord_title, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("text");
 	text_window = new t_text_window(get_font(18), layer->get_rect(), background,
-	                                replace_keywords(k_text_choose, "%town_name", m_town->get_name()), t_pixel_24(0, 0, 0),
-	                                false, false);
+	                                replace_keywords(k_text_choose, "%town_name", m_town->get_name()), t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	layer = m_bitmaps->find("ok_button");
 	button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_choose_lord::ok_clicked));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	layer = m_bitmaps->find("cancel_button");
 	button = new t_button(g_cancel_button.get(), layer->get_rect().top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_choose_lord::cancel_clicked));
 	set_help(button, help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 
 	layer = m_bitmaps->find("scrollbar");
 	m_scrollbar = new t_scrollbar(layer->get_rect().top_left(), layer->get_rect().height(), this, 0,
@@ -163,24 +161,22 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 		}
 		m_displays[i].hero = i;
 		layer = m_bitmaps->find("text_background");
-		new t_bitmap_layer_window(layer, origin - hero_origin, this, true);
+		new t_bitmap_layer_window(layer, origin - hero_origin, this);
 		m_displays[i].button = new t_toggle_button(origin + portrait_rect.top_left(), this, true);
 		m_displays[i].button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_dialog_choose_lord::hero_clicked), i));
 		set_help(m_displays[i].button.get(), help, "portrait");
 		create_creature_button(m_displays[i].button.get(), k_creature_select_bitmaps.get().get(),
 		                       m_heroes[i]->get_portrait(k_small_portrait_size, false), "", false, &m_displays[i].portraits);
-		m_displays[i].name = new t_text_window(get_font(k_lord_font_size), origin + name_rect, this, "", t_pixel_24(0, 0, 0),
-		                                 false, false);
+		m_displays[i].name = new t_text_window(get_font(k_lord_font_size), origin + name_rect, this, "", t_pixel_24(0, 0, 0));
 		m_displays[i].name->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_displays[i].name->set_justification(k_justify_center);
 		set_help(m_displays[i].name.get(), help, "name");
 		m_displays[i].skill = new t_text_window(get_font(k_lord_font_size), origin + skill_rect, this, "",
-		                                  t_pixel_24(0, 0, 0), false, false);
+		                                  t_pixel_24(0, 0, 0));
 		m_displays[i].skill->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_displays[i].skill->set_justification(k_justify_center);
 		set_help(m_displays[i].skill.get(), help, "skill_level");
-		m_displays[i].town = new t_text_window(get_font(k_lord_font_size), origin + town_rect, this, "", t_pixel_24(0, 0, 0),
-		                                 false, false);
+		m_displays[i].town = new t_text_window(get_font(k_lord_font_size), origin + town_rect, this, "", t_pixel_24(0, 0, 0));
 		m_displays[i].town->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_displays[i].town->set_justification(k_justify_center);
 		set_help(m_displays[i].town.get(), help, "current_town");
@@ -206,7 +202,7 @@ void t_dialog_choose_lord::close_dialog()
 void t_dialog_choose_lord::cancel_clicked(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 VA(0x0069de90, 0x44)
@@ -241,11 +237,11 @@ void t_dialog_choose_lord::ok_clicked(t_button* button)
 		ok_dialog(replacer(k_text_succeeded));
 	else
 	{
-		replacer.add_keyword("%governer", lord->get_name(false, -1));
+		replacer.add_keyword("%governer", lord->get_name(false));
 		ok_dialog(replacer(k_text_failed));
 	}
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 VA(0x0069e260, 0x2f)
@@ -279,7 +275,7 @@ void t_dialog_choose_lord::update_display(int index)
 
 	t_hero* hero = m_heroes[m_displays[index].hero];
 
-	m_displays[index].name->set_text(hero->get_name(false, -1));
+	m_displays[index].name->set_text(hero->get_name(false));
 	m_displays[index].skill->set_text(get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))));
 
 	t_counted_ptr<t_abstract_town> town = hero->get_nobility_town();

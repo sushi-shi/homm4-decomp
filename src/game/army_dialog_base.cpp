@@ -115,12 +115,12 @@ t_button* create_dialog_button(std::string const& name, t_cached_ptr<t_bitmap_gr
 	layer = bitmaps->find(name + "_released");
 	rect = layer->get_rect();
 	button = new t_button(rect.top_left() + point, parent);
-	image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+	image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 	button->set_released_image(image);
 	layer = bitmaps->find(name + "_pressed");
 	if (layer != 0)
 	{
-		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 		button->set_pressed_image(image);
 	}
 	else
@@ -128,20 +128,20 @@ t_button* create_dialog_button(std::string const& name, t_cached_ptr<t_bitmap_gr
 		layer = bitmaps->find(name + "_depressed");
 		if (layer != 0)
 		{
-			image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+			image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 			button->set_pressed_image(image);
 		}
 	}
 	layer = bitmaps->find(name + "_disabled");
 	if (layer != 0)
 	{
-		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 		button->set_disabled_image(image);
 	}
 	layer = bitmaps->find(name + "_highlighted");
 	if (layer != 0)
 	{
-		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 		button->set_highlighted_image(image);
 	}
 	button->update_size();
@@ -150,7 +150,7 @@ t_button* create_dialog_button(std::string const& name, t_cached_ptr<t_bitmap_gr
 
 VA(0x0052c5d0, 0x873)
 t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int selected_slot)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), frame, true), t_adventure_frame_listener(frame)
+	: t_bitmap_layer_window(0, t_screen_point(0, 0), frame), t_adventure_frame_listener(frame)
 {
 	assert(creatures != 0);
 	m_bitmaps = g_army_layout.get();
@@ -172,17 +172,17 @@ t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army
 	rect += t_screen_point(parent_rect.width() / 2, parent_rect.height() / 2);
 	rect -= rect.size() / 2;
 	set_bitmap(layer, false);
-	move(rect, true);
+	move(rect);
 	set_drop_shadow(true);
 	layer = m_bitmaps->find("hero_background");
-	m_hero_background = new t_bitmap_layer_window(layer, origin, this, true);
+	m_hero_background = new t_bitmap_layer_window(layer, origin, this);
 	m_hero_windows.push_back(m_hero_background.get());
 	layer = m_bitmaps->find("hero_inventory");
-	m_hero_inventory = new t_bitmap_layer_window(layer, origin, this, true);
+	m_hero_inventory = new t_bitmap_layer_window(layer, origin, this);
 	m_hero_windows.push_back(m_hero_inventory.get());
 	layer = m_bitmaps->find("creature_background");
 	position = layer->get_rect().top_left();
-	m_creature_background = new t_bitmap_layer_window(layer, origin, this, true);
+	m_creature_background = new t_bitmap_layer_window(layer, origin, this);
 	m_creature_windows.push_back(m_creature_background.get());
 	rect = m_bitmaps->find("creature_box")->get_rect() - position;
 	m_model_window = new t_combat_model_window(rect, m_creature_background);
@@ -216,7 +216,7 @@ void t_army_dialog_base::create_creature_windows()
 	if (m_army == 0)
 	{
 		layer = m_bitmaps->find("single_ring_background");
-		m_ring_background = new t_bitmap_layer_window(layer, origin, this, true);
+		m_ring_background = new t_bitmap_layer_window(layer, origin, this);
 		layout = t_creature_array_window::k_layout_single;
 		button_rect = m_bitmaps->find("single_split_button")->get_rect();
 		m_split_button = new t_toggle_button(g_divide_single_button.get(), button_rect.top_left(), this, false, "");
@@ -226,7 +226,7 @@ void t_army_dialog_base::create_creature_windows()
 	else
 	{
 		layer = m_bitmaps->find("double_ring_background");
-		m_ring_background = new t_bitmap_layer_window(layer, origin, this, true);
+		m_ring_background = new t_bitmap_layer_window(layer, origin, this);
 		layout = t_creature_array_window::k_layout_upper;
 		button_rect = m_bitmaps->find("split_button")->get_rect();
 		m_split_button = new t_toggle_button(g_divide_button.get(), button_rect.top_left(), this, false, "");
@@ -234,14 +234,14 @@ void t_army_dialog_base::create_creature_windows()
 		m_split_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::divide_clicked));
 	}
 	m_ring_background->move_to_back();
-	m_split_button->add_hotkey(t_key_event(k_hotkey_split.c_str()[0], 0));
+	m_split_button->add_hotkey(t_key_event(k_hotkey_split.c_str()[0]));
 
 	int creature_cost = 0;
 	int army_cost = 0;
 
 	get_transfer_costs(creature_cost, army_cost);
 	m_creature_window = new t_creature_array_window(rect.top_left(), m_creatures, layout, creature_cost, this, m_frame,
-	                                                true, true);
+	                                                true);
 	m_creature_window->set_select_handler(bound_handler(*this, &t_army_dialog_base::select));
 	m_army_window = 0;
 
@@ -259,7 +259,7 @@ void t_army_dialog_base::create_creature_windows()
 		m_move_tombstone_down_button->set_visible(false);
 		m_move_garrison_down_button->set_visible(false);
 		rect += t_screen_point(0, (rect.bottom - point.y) / 2);
-		m_creature_window->move(rect, true);
+		m_creature_window->move(rect);
 		return;
 	}
 	m_move_up_button->set_visible(!m_army->is_graveyard());
@@ -285,7 +285,7 @@ void t_army_dialog_base::create_creature_windows()
 		}
 	}
 	m_army_window = new t_creature_array_window(point, &m_army->get_creatures(), t_creature_array_window::k_layout_lower,
-	                                            army_cost, this, m_frame, true, true);
+	                                            army_cost, this, m_frame, true);
 	m_army_window->set_select_handler(bound_handler(*this, &t_army_dialog_base::select));
 	m_army_window->move_before(m_creature_window);
 	m_army_window->link_selection(m_creature_window);
@@ -307,21 +307,21 @@ t_button* t_army_dialog_base::create_button(std::string const& name, t_bitmap_gr
 	layer = group->find(name + "_released");
 	rect = layer->get_rect();
 	button = new t_button(rect.top_left(), this);
-	image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+	image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 	button->set_released_image(image);
 	layer = group->find(name + "_pressed");
-	image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+	image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 	button->set_pressed_image(image);
 	layer = group->find(name + "_disabled");
 	if (layer != 0)
 	{
-		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 		button->set_disabled_image(image);
 	}
 	layer = group->find(name + "_highlighted");
 	if (layer != 0)
 	{
-		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 		button->set_highlighted_image(image);
 	}
 	return button;
@@ -338,15 +338,15 @@ t_toggle_button* t_army_dialog_base::create_toggle_button(std::string const& nam
 	layer = m_bitmaps->find(name + "_released");
 	rect = layer->get_rect();
 	button = new t_toggle_button(rect.top_left(), this, true);
-	image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+	image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 	button->set_released_image(image);
 	layer = m_bitmaps->find(name + "_pressed");
-	image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+	image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 	button->set_pressed_image(image);
 	layer = m_bitmaps->find(name + "_disabled");
 	if (layer != 0)
 	{
-		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 		button->set_disabled_image(image);
 	}
 	return button;
@@ -362,37 +362,37 @@ void t_army_dialog_base::create_icons()
 	t_bitmap_layer_window* window;
 
 	layer = m_bitmaps->find("spell_points");
-	m_spell_points_icon = new t_bitmap_layer_window(layer, origin, this, true);
+	m_spell_points_icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(m_spell_points_icon, help, "spell_points");
 	layer = m_bitmaps->find("damage");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, help, "damage");
 	layer = m_bitmaps->find("hit points");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, help, "hit_points");
 	layer = m_bitmaps->find("move");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, help, "adventure_movement");
 	layer = m_bitmaps->find("speed");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, help, "speed");
 	layer = m_bitmaps->find("experience");
-	m_experience_icon = new t_bitmap_layer_window(layer, origin, this, true);
+	m_experience_icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(m_experience_icon, help, "experience");
 	layer = m_bitmaps->find("shots");
-	m_shots_icon = new t_bitmap_layer_window(layer, origin, this, true);
+	m_shots_icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(m_shots_icon, help, "shots");
 	layer = m_bitmaps->find("melee_attack");
-	m_melee_attack_icon = new t_bitmap_layer_window(layer, origin, this, true);
+	m_melee_attack_icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(m_melee_attack_icon, army_help, "melee_attack");
 	layer = m_bitmaps->find("melee_defense");
-	m_melee_defense_icon = new t_bitmap_layer_window(layer, origin, this, true);
+	m_melee_defense_icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(m_melee_defense_icon, army_help, "melee_defense");
 	layer = m_bitmaps->find("ranged_attack");
-	m_ranged_attack_icon = new t_bitmap_layer_window(layer, origin, this, true);
+	m_ranged_attack_icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(m_ranged_attack_icon, army_help, "ranged_attack");
 	layer = m_bitmaps->find("ranged_defense");
-	m_ranged_defense_icon = new t_bitmap_layer_window(layer, origin, this, true);
+	m_ranged_defense_icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(m_ranged_defense_icon, army_help, "ranged_defense");
 
 	t_screen_rect rect;
@@ -406,7 +406,7 @@ void t_army_dialog_base::create_icons()
 	m_portrait_window = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0),
 	                                                    m_portrait_button, false);
 	layer = m_bitmaps->find("portrait_border");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	m_portrait_button->set_released_image(m_portrait_window);
 	m_portrait_button->enable(true);
 	m_portrait_button->update_size();
@@ -430,7 +430,7 @@ void t_army_dialog_base::create_buttons()
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	set_help(button, help, "ok");
 	button->set_click_handler(bound_handler(*this, &t_army_dialog_base::close_click));
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	t_handler_1<t_button*> handler;
 	t_toggle_button*       toggle_button = create_toggle_button("loose");
@@ -439,25 +439,25 @@ void t_army_dialog_base::create_buttons()
 	toggle_button->set_click_handler(handler);
 	m_formation_buttons.add(toggle_button);
 	set_help(toggle_button, help, "spread");
-	toggle_button->add_hotkey(t_key_event(k_hotkey_loose.c_str()[0], 0));
+	toggle_button->add_hotkey(t_key_event(k_hotkey_loose.c_str()[0]));
 	toggle_button = create_toggle_button("tight");
 	handler = bound_handler(*this, &t_army_dialog_base::formation_tight);
 	toggle_button->set_click_handler(handler);
 	m_formation_buttons.add(toggle_button);
 	set_help(toggle_button, help, "tight");
-	toggle_button->add_hotkey(t_key_event(k_hotkey_tight.c_str()[0], 0));
+	toggle_button->add_hotkey(t_key_event(k_hotkey_tight.c_str()[0]));
 	toggle_button = create_toggle_button("square");
 	handler = bound_handler(*this, &t_army_dialog_base::formation_square);
 	toggle_button->set_click_handler(handler);
 	m_formation_buttons.add(toggle_button);
 	set_help(toggle_button, help, "square");
-	toggle_button->add_hotkey(t_key_event(k_hotkey_square.c_str()[0], 0));
+	toggle_button->add_hotkey(t_key_event(k_hotkey_square.c_str()[0]));
 	rect = m_bitmaps->find("dismiss")->get_rect();
 	m_dismiss_button = new t_button(g_dismiss_button.get(), rect.top_left(), this, "");
 	set_help(m_dismiss_button, help, "dismiss");
 	m_dismiss_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::dismiss_creature));
 	m_creature_windows.push_back(m_dismiss_button.get());
-	m_dismiss_button->add_hotkey(t_key_event(k_hotkey_dismiss.c_str()[0], 0));
+	m_dismiss_button->add_hotkey(t_key_event(k_hotkey_dismiss.c_str()[0]));
 	rect = m_bitmaps->find("hide_potions_button")->get_rect();
 	m_hide_potions_button = create_dialog_button("hide_potions", g_hide_potion_button.get(), this, rect.top_left());
 	m_hide_potions_button->set_visible(m_potions_are_hidden);
@@ -471,7 +471,7 @@ void t_army_dialog_base::create_buttons()
 	set_help(m_spellbook_button, help, "spellbook");
 	m_spellbook_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::spellbook_click));
 	m_hero_windows.push_back(m_spellbook_button.get());
-	m_spellbook_button->add_hotkey(t_key_event(k_hotkey_cast_spell.c_str()[0], 0));
+	m_spellbook_button->add_hotkey(t_key_event(k_hotkey_cast_spell.c_str()[0]));
 
 	t_screen_point position(0, 0);
 
@@ -479,24 +479,24 @@ void t_army_dialog_base::create_buttons()
 	m_move_up_button = new t_button(k_move_up_button.get(), position, this, "");
 	m_move_up_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::move_up_clicked));
 	set_help(m_move_up_button, help, "move_army_up");
-	m_move_up_button->add_hotkey(t_key_event(k_key_up, 0));
+	m_move_up_button->add_hotkey(t_key_event(k_key_up));
 	m_move_tombstone_up_button = new t_button(g_move_tombstone_up_button.get(), position, this, "");
 	m_move_tombstone_up_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::move_up_clicked));
 	set_help(m_move_tombstone_up_button, help, "move_army_up");
-	m_move_tombstone_up_button->add_hotkey(t_key_event(k_key_up, 0));
+	m_move_tombstone_up_button->add_hotkey(t_key_event(k_key_up));
 	position = m_bitmaps->find("move_army_down")->get_rect().top_left();
 	m_move_down_button = new t_button(g_move_down_button.get(), position, this, "");
 	m_move_down_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::move_down_clicked));
 	set_help(m_move_down_button, help, "move_army_down");
-	m_move_down_button->add_hotkey(t_key_event(k_key_down, 0));
+	m_move_down_button->add_hotkey(t_key_event(k_key_down));
 	m_move_garrison_down_button = new t_button(k_move_garrison_down_button.get(), position, this, "");
 	m_move_garrison_down_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::move_down_clicked));
 	set_help(m_move_garrison_down_button, help, "move_army_down");
-	m_move_garrison_down_button->add_hotkey(t_key_event(k_key_down, 0));
+	m_move_garrison_down_button->add_hotkey(t_key_event(k_key_down));
 	m_move_tombstone_down_button = new t_button(g_move_tombstone_down_button.get(), position, this, "");
 	m_move_tombstone_down_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::move_down_clicked));
 	set_help(m_move_tombstone_down_button, help, "move_army_down");
-	m_move_tombstone_down_button->add_hotkey(t_key_event(k_key_down, 0));
+	m_move_tombstone_down_button->add_hotkey(t_key_event(k_key_down));
 }
 
 VA(0x00530df0, 0x1e)
@@ -606,13 +606,13 @@ void t_army_dialog_base::create_hero_artifact_icons()
 
 		highlight_rect = m_inventory_bitmaps->find(name)->get_rect() + offset;
 		if (m_slot_highlights[slot] != 0)
-			m_slot_highlights[slot]->close(true);
+			m_slot_highlights[slot]->close();
 		m_slot_highlights[slot] =
 			new t_bitmap_layer_window(highlight, highlight_rect.top_left() + highlight_offset, this, false);
 		m_slot_highlights[slot]->set_visible(false);
 		rect = m_inventory_bitmaps->find(name)->get_rect();
 		if (m_artifact_windows[slot])
-			m_artifact_windows[slot]->close(true);
+			m_artifact_windows[slot]->close();
 		m_artifact_windows[slot] = new t_drag_artifact_source(rect, slot, this, m_hero_inventory);
 	}
 }
@@ -651,10 +651,10 @@ void t_army_dialog_base::create_skill_icons()
 		}
 	}
 	layer = m_bitmaps->find("abilities_frame");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	m_creature_windows.push_back(window);
 	layer = m_bitmaps->find("skill_frame");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	m_hero_windows.push_back(window);
 }
 
@@ -668,83 +668,83 @@ void t_army_dialog_base::create_text_boxes()
 	t_pixel_24    shadow_color(200, 200, 200);
 
 	rect = m_bitmaps->find("name_text")->get_rect();
-	m_name_text = new t_text_window(get_font(16), rect, this, "", color, false, false);
+	m_name_text = new t_text_window(get_font(16), rect, this, "", color);
 	m_name_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("class_text")->get_rect();
-	m_class_text = new t_text_window(get_font(16), rect, this, "", color, false, false);
+	m_class_text = new t_text_window(get_font(16), rect, this, "", color);
 	m_class_text->set_drop_shadow(true, shadow_color);
 	m_hero_windows.push_back(m_class_text.get());
 	rect = m_bitmaps->find("spell_points_text")->get_rect();
-	m_spell_points_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
+	m_spell_points_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
 	m_spell_points_text->set_drop_shadow(true, shadow_color);
-	m_spell_points_text->set_center_horizontal(true);
-	m_spell_points_text->set_center_vertical(true);
+	m_spell_points_text->set_center_horizontal();
+	m_spell_points_text->set_center_vertical();
 	m_hero_windows.push_back(m_spell_points_text.get());
 	rect = m_bitmaps->find("damage_text")->get_rect();
-	m_damage_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
-	m_damage_text->set_center_horizontal(true);
-	m_damage_text->set_center_vertical(true);
+	m_damage_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
+	m_damage_text->set_center_horizontal();
+	m_damage_text->set_center_vertical();
 	m_damage_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("hit_points_text")->get_rect();
-	m_hit_points_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
-	m_hit_points_text->set_center_horizontal(true);
-	m_hit_points_text->set_center_vertical(true);
+	m_hit_points_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
+	m_hit_points_text->set_center_horizontal();
+	m_hit_points_text->set_center_vertical();
 	m_hit_points_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("move_text")->get_rect();
-	m_move_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
-	m_move_text->set_center_horizontal(true);
-	m_move_text->set_center_vertical(true);
+	m_move_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
+	m_move_text->set_center_horizontal();
+	m_move_text->set_center_vertical();
 	m_move_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("speed_text")->get_rect();
-	m_speed_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
-	m_speed_text->set_center_horizontal(true);
-	m_speed_text->set_center_vertical(true);
+	m_speed_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
+	m_speed_text->set_center_horizontal();
+	m_speed_text->set_center_vertical();
 	m_speed_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("shots_text")->get_rect();
-	m_shots_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
-	m_shots_text->set_center_horizontal(true);
-	m_shots_text->set_center_vertical(true);
+	m_shots_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
+	m_shots_text->set_center_horizontal();
+	m_shots_text->set_center_vertical();
 	m_shots_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("experience_text")->get_rect();
-	m_experience_text = new t_text_window(get_font(rect.height()), rect, this, "", color, false, false);
-	m_experience_text->set_center_horizontal(true);
-	m_experience_text->set_center_vertical(true);
+	m_experience_text = new t_text_window(get_font(rect.height()), rect, this, "", color);
+	m_experience_text->set_center_horizontal();
+	m_experience_text->set_center_vertical();
 	m_experience_text->set_drop_shadow(true, shadow_color);
 	m_hero_windows.push_back(m_experience_text.get());
 	rect = m_bitmaps->find("melee_attack_text")->get_rect();
-	m_melee_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
-	m_melee_attack_text->set_center_horizontal(true);
-	m_melee_attack_text->set_center_vertical(true);
+	m_melee_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
+	m_melee_attack_text->set_center_horizontal();
+	m_melee_attack_text->set_center_vertical();
 	m_melee_attack_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("melee_defense_text")->get_rect();
-	m_melee_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
-	m_melee_defense_text->set_center_horizontal(true);
-	m_melee_defense_text->set_center_vertical(true);
+	m_melee_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
+	m_melee_defense_text->set_center_horizontal();
+	m_melee_defense_text->set_center_vertical();
 	m_melee_defense_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("ranged_attack_text")->get_rect();
-	m_ranged_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
-	m_ranged_attack_text->set_center_horizontal(true);
-	m_ranged_attack_text->set_center_vertical(true);
+	m_ranged_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
+	m_ranged_attack_text->set_center_horizontal();
+	m_ranged_attack_text->set_center_vertical();
 	m_ranged_attack_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("ranged_defense_text")->get_rect();
-	m_ranged_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
-	m_ranged_defense_text->set_center_horizontal(true);
-	m_ranged_defense_text->set_center_vertical(true);
+	m_ranged_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
+	m_ranged_defense_text->set_center_horizontal();
+	m_ranged_defense_text->set_center_vertical();
 	m_ranged_defense_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("creature_text")->get_rect();
-	m_creature_text = new t_text_window(get_font(20), rect, this, "", color, false, false);
-	m_creature_text->set_center_vertical(true);
+	m_creature_text = new t_text_window(get_font(20), rect, this, "", color);
+	m_creature_text->set_center_vertical();
 	m_creature_text->set_drop_shadow(true, shadow_color);
 	m_creature_windows.push_back(m_creature_text.get());
 	rect = m_bitmaps->find("morale_text")->get_rect();
-	m_morale_text = new t_text_window(get_font(rect.height()), rect, this, "", color, false, false);
-	m_morale_text->set_center_horizontal(true);
-	m_morale_text->set_center_vertical(true);
+	m_morale_text = new t_text_window(get_font(rect.height()), rect, this, "", color);
+	m_morale_text->set_center_horizontal();
+	m_morale_text->set_center_vertical();
 	m_morale_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("luck_text")->get_rect();
-	m_luck_text = new t_text_window(get_font(rect.height()), rect, this, "", color, false, false);
-	m_luck_text->set_center_horizontal(true);
-	m_luck_text->set_center_vertical(true);
+	m_luck_text = new t_text_window(get_font(rect.height()), rect, this, "", color);
+	m_luck_text->set_center_horizontal();
+	m_luck_text->set_center_vertical();
 	m_luck_text->set_drop_shadow(true, shadow_color);
 }
 
@@ -752,7 +752,7 @@ VA(0x00533b20, 0x15)
 void t_army_dialog_base::close_click(t_button* button)
 {
 	close_creature_windows();
-	close(true);
+	close();
 }
 
 VA(0x00535670, 0x247)
@@ -943,7 +943,7 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 				m_class_text->set_text(text);
 				m_class_text->set_right_click_text(hero->get_class_description());
 				set_skill_icons(hero);
-				m_name_text->set_text(stack.get_name(false, -1));
+				m_name_text->set_text(stack.get_name(false));
 				m_experience_text->set_text(abbreviate_number(hero->get_experience(), *m_experience_text->get_font(),
 				                                              m_experience_text->get_width()));
 
@@ -963,14 +963,14 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 				m_portrait_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::biography_click));
 				m_portrait_button->set_right_click_text(hero->get_biography());
 				create_hero_artifact_icons();
-				m_portrait_button->add_hotkey(t_key_event(k_hotkey_biography.c_str()[0], 0));
+				m_portrait_button->add_hotkey(t_key_event(k_hotkey_biography.c_str()[0]));
 			}
 			else
 			{
 				t_creature const* creature = stack.get_creature();
 
 				set_skill_icons(creature->get_creature_type());
-				m_name_text->set_text(format_string("%i ", stack.get_number()) + stack.get_name(false, -1));
+				m_name_text->set_text(format_string("%i ", stack.get_number()) + stack.get_name(false));
 				m_creature_text->set_text(creature->get_traits().help_text);
 				m_model_window->set(creature->get_creature_type());
 				m_experience_icon->set_right_click_text(get_element_help("shared", "creature_experience"));
@@ -987,7 +987,7 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 			m_formation_buttons.enable(!is_restricted(m_selected_army));
 			m_formation_buttons.enable(m_selected_army->get_formation(), true);
 			m_portrait_window->set_bitmap(stack.get_portrait(k_large_portrait_size, false), false);
-			m_portrait_window->set_help_balloon_text(stack.get_name(false, -1));
+			m_portrait_window->set_help_balloon_text(stack.get_name(false));
 			set_artifact_icons(stack);
 			update_statistics();
 		}
@@ -1062,7 +1062,7 @@ void t_army_dialog_base::set_skill_icons(t_hero const* hero)
 						text = k_text_nobility_ruling;
 					else
 					{
-						replacer.add_keyword("%other_hero", best_hero->get_name(false, -1));
+						replacer.add_keyword("%other_hero", best_hero->get_name(false));
 						text = k_text_nobility_overruled;
 					}
 				}
@@ -1206,11 +1206,11 @@ void t_army_dialog_base::set_skill_icons(t_creature_type type)
 VA(0x00536d00, 0x85)
 void t_army_dialog_base::close_creature_windows()
 {
-	m_creature_window->close(true);
-	m_ring_background->close(true);
-	m_split_button->close(true);
+	m_creature_window->close();
+	m_ring_background->close();
+	m_split_button->close();
 	if (m_army_window != 0)
-		m_army_window->close(true);
+		m_army_window->close();
 	m_creature_window = 0;
 	m_army_window = 0;
 	m_army = 0;
@@ -1449,7 +1449,7 @@ void t_army_dialog_base::scrollbar_move(t_scrollbar* scrollbar, int position)
 VA(0x00537eb0, 0x1dc)
 bool t_army_dialog_base::key_down(t_key_event event)
 {
-	if (event.check_key_event(' ', 0))
+	if (event.check_key_event(' '))
 	{
 		t_adventure_map* map = m_frame->get_map();
 		int              player_number = map->get_local_player_number(); // Dead in retail (never read)
@@ -1522,25 +1522,25 @@ void t_army_dialog_base::handle_selected_stack_removal()
 	assert(m_selected_army != 0);
 	assert(m_selected_slot >= 0);
 	assert((*m_selected_army)[m_selected_slot].get_number() == 0);
-	m_selected_window->update(false);
+	m_selected_window->update();
 	m_selected_window->select_first();
 	if (m_selected_army->empty())
 	{
 		if (m_army_window && m_selected_window == m_creature_window)
 		{
 			m_army_window->select_first();
-			m_army_window->update(false);
+			m_army_window->update();
 		}
 		else
 		{
 			m_creature_window->select_first();
-			m_creature_window->update(false);
+			m_creature_window->update();
 		}
 	}
 	if (m_creatures->empty() && (m_army == 0 || m_army->t_creature_array::empty()))
 	{
 		close_creature_windows();
-		close(true);
+		close();
 	}
 }
 
@@ -1611,7 +1611,7 @@ void t_army_dialog_base::spellbook_click(t_button* button)
 	t_cached_grail_data_source        grail_data(m_selected_army->get_grail_data());
 
 	window = new t_spellbook_window(&stack, get_parent(), m_frame, grail_data, t_spellbook_window::k_open_all_spells);
-	if (window->run_modal(false) == 0)
+	if (window->run_modal() == 0)
 		return;
 	if (!m_frame->can_act())
 	{
@@ -1629,13 +1629,13 @@ void t_army_dialog_base::spellbook_click(t_button* button)
 			else
 			{
 				update_artifacts();
-				m_selected_window->update(false);
+				m_selected_window->update();
 			}
 		}
 		else
 		{
 			close_creature_windows();
-			close(true);
+			close();
 		}
 	}
 }
@@ -1760,9 +1760,9 @@ void t_army_dialog_base::on_armies_changed()
 	if (is_open())
 	{
 		if (m_army_window != 0)
-			m_army_window->update(false);
+			m_army_window->update();
 		if (m_creature_window != 0)
-			m_creature_window->update(false);
+			m_creature_window->update();
 	}
 }
 
@@ -1772,8 +1772,8 @@ void t_army_dialog_town::on_towns_changed()
 	if (is_open())
 	{
 		if (m_army_window != 0)
-			m_army_window->update(false);
+			m_army_window->update();
 		if (m_creature_window != 0)
-			m_creature_window->update(false);
+			m_creature_window->update();
 	}
 }

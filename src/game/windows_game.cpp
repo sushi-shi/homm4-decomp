@@ -563,8 +563,7 @@ static void handle_move(int x, int y)
 	GetClientRect(g_main_window, &client_rect);
 	if (client_rect.left == 0 && client_rect.right == 0 && client_rect.top == 0 && client_rect.bottom == 0)
 		return;
-	main_window->move(
-	    t_screen_rect(origin.x, origin.y, origin.x + client_rect.right, origin.y + client_rect.bottom), true);
+	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + client_rect.right, origin.y + client_rect.bottom));
 }
 
 // Fills the event and returns the window that the mouse is on.
@@ -783,7 +782,7 @@ static void handle_size(int type, int width, int height)
 	origin.x = 0;
 	origin.y = 0;
 	ClientToScreen(g_main_window, &origin);
-	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + width, origin.y + height), true);
+	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + width, origin.y + height));
 }
 
 DATA(0x00a877c8)
@@ -1397,7 +1396,7 @@ bool changing_resolutions()
 VA(0x008d3710, 0x3d)
 void toggle_fullscreen()
 {
-	set_config_value("full_screen", !g_full_screen, true);
+	set_config_value("full_screen", !g_full_screen);
 	set_resolution(g_resolution.x, g_resolution.y, true, !g_full_screen);
 }
 

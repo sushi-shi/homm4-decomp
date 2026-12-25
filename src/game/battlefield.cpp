@@ -1755,13 +1755,13 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 
 	handler = bound_handler(*this, &t_battlefield::set_cursor_mode);
 	if (m_acting_creature->get_spell_points() > 0)
-		menu->add_item(k_text_mode_cast_spell, add_argument(handler, k_combat_cursor_mode_spell), "");
-	menu->add_item(k_text_mode_melee, add_argument(handler, k_combat_cursor_mode_melee), "");
-	menu->add_item(k_text_mode_move, add_argument(handler, k_combat_cursor_mode_move), "");
+		menu->add_item(k_text_mode_cast_spell, add_argument(handler, k_combat_cursor_mode_spell));
+	menu->add_item(k_text_mode_melee, add_argument(handler, k_combat_cursor_mode_melee));
+	menu->add_item(k_text_mode_move, add_argument(handler, k_combat_cursor_mode_move));
 	if (can_shoot(*m_acting_creature))
-		menu->add_item(k_text_mode_ranged, add_argument(handler, k_combat_cursor_mode_ranged), "");
+		menu->add_item(k_text_mode_ranged, add_argument(handler, k_combat_cursor_mode_ranged));
 	if (m_acting_creature->has_ability(k_ability_strike_and_return))
-		menu->add_item(k_text_mode_strike_and_return, add_argument(handler, k_combat_cursor_mode_strike_and_return), "");
+		menu->add_item(k_text_mode_strike_and_return, add_argument(handler, k_combat_cursor_mode_strike_and_return));
 	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
 }
 
@@ -2201,7 +2201,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 		creature->set_poison_checked(true);
 		start_pre_action_animation(*creature, k_spell_poison, message);
 		creature->add_damage(creature->get_effect_power(k_spell_poison), 0, false, false, message);
-		if (creature->get_new_damage() < creature->get_total_hits(false, k_spell_none))
+		if (creature->get_new_damage() < creature->get_total_hits())
 			creature->pre_action_flinch(message);
 		creature->apply_damage(*this, true);
 		if (creature->get_number() == 0)
@@ -2215,7 +2215,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 		creature->set_plague_checked(true);
 		start_pre_action_animation(*creature, k_spell_plague, message);
 		creature->add_damage(creature->get_effect_power(k_spell_plague), 0, false, false, message);
-		if (creature->get_new_damage() < creature->get_total_hits(false, k_spell_none))
+		if (creature->get_new_damage() < creature->get_total_hits())
 			creature->pre_action_flinch(message);
 		creature->apply_damage(*this, true);
 		if (creature->get_number() == 0)
@@ -2352,7 +2352,7 @@ void t_battlefield::preload_flinch(t_combat_creature& creature, t_direction dire
 
 	// Retail bug: the direction that the creature turns to is lost here.
 	direction = creature.get_current_direction();
-	if (creature.get_new_damage() >= creature.get_total_hits(false, k_spell_none))
+	if (creature.get_new_damage() >= creature.get_total_hits())
 		action = k_combat_actor_action_die;
 	else
 		action = k_combat_actor_action_flinch;
@@ -2653,7 +2653,7 @@ void t_battlefield::missile_impact(t_combat_creature& creature, t_direction dire
 		creature.append_handler(handler);
 		return;
 	}
-	if (creature.get_new_damage() >= creature.get_total_hits(false, k_spell_none))
+	if (creature.get_new_damage() >= creature.get_total_hits())
 	{
 		if (direction != creature.get_current_direction())
 			set_current_direction(creature, direction);
@@ -2818,7 +2818,7 @@ void t_battlefield::start_damage_spell(t_counted_ptr<t_combat_creature> caster, 
 
 	target.add_damage(damage, caster, true, spell == k_spell_disintegrate, message);
 	handler = add_2nd_argument(bound_handler(*this, &t_battlefield::end_damage_spell), data);
-	get_combat_sound(spell)->play(get_sound_volume(), false, false);
+	get_combat_sound(spell)->play(get_sound_volume());
 	start_animation(target, spell, handler, message);
 	if (spell == k_spell_lightning)
 	{
@@ -3091,7 +3091,7 @@ void t_battlefield::close_creature_dialog()
 	{
 		m_is_dialog_delay = true;
 		m_dialog_delay_callback.start(1000, bound_handler(*this, &t_battlefield::end_dialog_delay));
-		m_creature_dialog->close(true);
+		m_creature_dialog->close();
 		update_movement_shading();
 	}
 }
@@ -3999,7 +3999,7 @@ t_mouse_window* t_battlefield::get_ranged_cursor(t_combat_creature const* target
 			low = 1;
 		if (high < 1)
 			high = 1;
-		text = replace_keywords(k_text_attack, "%creature_name", target->get_name(false, -1), "%damage", damage_range_text(low, high));
+		text = replace_keywords(k_text_attack, "%creature_name", target->get_name(false), "%damage", damage_range_text(low, high));
 	}
 	m_shoot_cursor.bitmap_window->set_frame(format_string("%i", range_factor));
 	return m_shoot_cursor.window;
@@ -4179,7 +4179,7 @@ t_mouse_window* t_battlefield::get_new_cursor(t_screen_point point)
 		if (creature != m_last_moused_creature && creature->get_current_action() == k_combat_actor_action_wait
 		    && !creature->is_active(k_spell_frozen))
 			creature->set_animation(k_combat_actor_action_fidget);
-		m_help_text = creature->get_name(false, -1);
+		m_help_text = creature->get_name(false);
 	}
 	m_last_moused_creature = creature;
 	if (m_state != k_combat_state_player_turn)
@@ -4410,7 +4410,7 @@ void t_battlefield::open_spellbook(t_window* window)
 
 	spellbook = new t_spellbook_window(m_acting_creature, window, frame, *m_grail_data[m_acting_creature->belongs_to_defender()],
 	                                   t_spellbook_window::k_open_combat_spells);
-	if (!spellbook->run_modal(false))
+	if (!spellbook->run_modal())
 		return;
 	data = spellbook->get_selected_spell();
 	m_spell = create_combat_spell(*this, data.spell);
@@ -4548,7 +4548,7 @@ void t_battlefield::end_combat()
 	t_counted_ptr<t_battlefield> self(this);
 
 	clear();
-	m_combat_window->close(true);
+	m_combat_window->close();
 	if (m_combat_window->is_remote(false))
 	{
 		if (!m_combat_window->is_network_game())
@@ -5095,7 +5095,7 @@ void t_battlefield::start_animation(t_combat_creature& creature, t_spell spell, 
 	window->set_end_handler(handler);
 	window->display_action_message(message);
 	window->set_range(0, animation->get_frame_count(), false);
-	get_combat_sound(spell)->play(get_sound_volume(), false, false);
+	get_combat_sound(spell)->play(get_sound_volume());
 	creature.set_spell_animation(window);
 }
 
@@ -5263,7 +5263,7 @@ void t_battlefield::initialize_morale()
 	for (; position != stop; position++)
 	{
 		(*position)->check_morale();
-		m_initial_hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits(false, k_spell_none);
+		m_initial_hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits();
 	}
 }
 
@@ -5280,7 +5280,7 @@ void t_battlefield::update_morale()
 	for (i = 0; i < 2; i++)
 		hits[i] = 0;
 	for (; position != stop; position++)
-		hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits(false, k_spell_none);
+		hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits();
 	for (i = 0; i < 2; i++)
 	{
 		losses[i] = 0;

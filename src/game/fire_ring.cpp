@@ -92,7 +92,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 
 	pay_cost();
 
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 
 	play_sound();
 	for (; iterator != end; iterator++)

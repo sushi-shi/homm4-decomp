@@ -4202,7 +4202,7 @@ void t_map_renderer::set_team_view(int team)
 			impl.update_shroud_mask(view_rect);
 		}
 		else if (team >= 0)
-			impl.m_shroud_mask.reset(0);
+			impl.m_shroud_mask.reset();
 		impl.record_animating_object_ids_in_rect(view_rect);
 		impl.m_sorted_dirty_list.clear(view_rect);
 
@@ -4628,8 +4628,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		else
 			assert(terrain_buffer.get() == 0);
 		back_buffer = 0;
-		terrain_buffer.reset(0);
-		shroud_mask.reset(0);
+		terrain_buffer.reset();
+		shroud_mask.reset();
 		impl.m_origin = t_screen_point(0, 0);
 		impl.reevaluate_animating_object_ids();
 
@@ -4696,8 +4696,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 	else
 	{
 		impl.m_back_buffer = 0;
-		impl.m_terrain_buffer.reset(0);
-		impl.m_shroud_mask.reset(0);
+		impl.m_terrain_buffer.reset();
+		impl.m_shroud_mask.reset();
 		impl.clear_animating_object_ids();
 	}
 }

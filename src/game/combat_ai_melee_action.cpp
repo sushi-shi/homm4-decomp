@@ -81,7 +81,7 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 			t_attackable_object& object = *obstacle->get_attackable_object();
 			int                  damage = creature.get_melee_damage(object, 0) * creature.get_attacks(false);
 
-			turns += (object.get_total_hits(false, k_spell_none) - 1) / damage;
+			turns += (object.get_total_hits() - 1) / damage;
 			if (turns > 9)
 				turns = 9;
 			break;
@@ -278,7 +278,7 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 
 	t_combat_creature_list creatures;
 
-	if (effects[&creature] < creature.get_total_hits(false, k_spell_none))
+	if (effects[&creature] < creature.get_total_hits())
 	{
 		creature.get_interfere_with_list(creatures, angle.position, direction);
 		weight += get_zoc_add_value(battlefield, creatures, &creature);
@@ -299,7 +299,7 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 	int damage = effects[&target];
 
 	creatures.clear();
-	if (damage < target.get_total_hits(false, k_spell_none))
+	if (damage < target.get_total_hits())
 	{
 		target.get_interfere_with_list(creatures, target.get_cell_position(), target_direction);
 		weight -= get_zoc_add_value(battlefield, creatures, &target);
@@ -316,7 +316,7 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 		}
 		if (iter == end)
 		{
-			if (target_retaliates && damage < target.get_total_hits(false, k_spell_none))
+			if (target_retaliates && damage < target.get_total_hits())
 				weight -= bonus;
 			else
 			{
@@ -350,7 +350,7 @@ static double get_zoc_removal_value(t_combat_creature const& creature)
 	t_battlefield& battlefield = creature.get_battlefield();
 	double         value = 0.0;
 
-	int            hits = creature.get_total_hits(false, k_spell_none);
+	int            hits = creature.get_total_hits();
 
 	assert(hits > 0);
 
@@ -525,7 +525,7 @@ static bool attack_gate(t_combat_creature const& creature, t_combat_creature con
 	int                  low = creature.get_damage_low();
 	int                  high = creature.get_damage_high();
 	int                  damage = (low + high) * creature.get_number() / 2;
-	int                  hits = gate->get_total_hits(false, k_spell_none);
+	int                  hits = gate->get_total_hits();
 
 	damage = creature.adjust_attack_damage(damage, *gate, false, 0, k_wall_bonus_none);
 	if (damage > hits)

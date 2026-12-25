@@ -98,7 +98,7 @@ void t_play_combat_flight::on_idle()
 				m_handler(m_creature);
 				return;
 			}
-			battlefield.set_current_action(m_creature, k_combat_actor_action_prewalk, 0);
+			battlefield.set_current_action(m_creature, k_combat_actor_action_prewalk);
 			compute_next_waypoint();
 			compute_distances(0);
 			if (!m_creature.has_ability(k_ability_flying))
@@ -135,9 +135,9 @@ void t_play_combat_flight::on_idle()
 			if (position == m_end)
 			{
 				if (m_creature.has_action(k_combat_actor_action_base_frame))
-					battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame, 0);
+					battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame);
 				else
-					battlefield.set_current_action(m_creature, k_combat_actor_action_wait, 0);
+					battlefield.set_current_action(m_creature, k_combat_actor_action_wait);
 				if (m_shadow != 0)
 					battlefield.remove_object(m_shadow);
 				m_creature.enable_shadow(true);
@@ -301,7 +301,7 @@ void t_play_combat_flight::compute_distances(int frame)
 			distance -= walk_distance * frame / frame_count;
 		else
 		{
-			m_battlefield.set_current_action(m_creature, k_combat_actor_action_walk, 0);
+			m_battlefield.set_current_action(m_creature, k_combat_actor_action_walk);
 			frame_count = m_creature.get_frame_count();
 			frame = 0;
 		}
@@ -314,7 +314,7 @@ void t_play_combat_flight::compute_distances(int frame)
 			m_frames_left = frame_count - frame;
 		else
 		{
-			m_battlefield.set_current_action(m_creature, k_combat_actor_action_postwalk, 0);
+			m_battlefield.set_current_action(m_creature, k_combat_actor_action_postwalk);
 			m_frames_left = m_creature.get_frame_count();
 		}
 		distance = part;

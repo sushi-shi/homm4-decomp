@@ -26,7 +26,7 @@ void display_skill(t_skill const& skill, t_window* parent, std::vector<t_hero*> 
 	t_basic_dialog* dialog = new t_basic_dialog(0);
 
 	if (text != "")
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 	dialog->add_skill(skill, false);
 	for (int i = 0; i < heroes.size(); i++)
 	{
@@ -35,11 +35,11 @@ void display_skill(t_skill const& skill, t_window* parent, std::vector<t_hero*> 
 
 		rect = icon->get_client_rect();
 		rect -= t_screen_point(rect.width() / 2, 0);
-		icon->move(rect, true);
+		icon->move(rect);
 		window->set_size_from_children();
-		dialog->add_display_window(window, heroes[i]->get_name(false, -1));
+		dialog->add_display_window(window, heroes[i]->get_name(false));
 	}
 	dialog->add_ok_button();
 	dialog->open(true);
-	dialog->run_modal(false);
+	dialog->run_modal();
 }

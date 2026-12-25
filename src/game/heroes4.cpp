@@ -275,13 +275,13 @@ void t_game::initialize()
 
 	// the parent keeps it
 	t_animated_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
-	m_window->set_cursor(cursor, true);
+	m_window->set_cursor(cursor);
 
 	int width;
 	int height;
 	int full_screen;
 
-	if (!get_config_value("resolution", width, true))
+	if (!get_config_value("resolution", width))
 		width = 1024;
 	switch (width)
 	{
@@ -309,7 +309,7 @@ void t_game::initialize()
 		width = 800;
 		height = 600;
 	}
-	if (!get_config_value("full_screen", full_screen, true))
+	if (!get_config_value("full_screen", full_screen))
 		full_screen = 1;
 	if (desktop_size.x <= width)
 		full_screen = 1;
@@ -341,11 +341,11 @@ void t_game::initialize()
 		name = "storm_intro";
 	else
 		name = "game_intro";
-	get_config_value(name, was_shown, true);
+	get_config_value(name, was_shown);
 	if (was_shown == 0)
 	{
 		was_shown = 1;
-		set_config_value(name, was_shown, true);
+		set_config_value(name, was_shown);
 
 		bool selects_sound_track = false;
 		int  sound_track = 0;

@@ -333,7 +333,7 @@ void t_area_spell::execute(t_combat_creature& target)
 
 	targets = get_targets(m_caster, m_target);
 
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 
 	iterator = targets.begin();
 	list_end = targets.end();
@@ -345,7 +345,7 @@ void t_area_spell::execute(t_combat_creature& target)
 	}
 	if (!m_is_from_artifact)
 		m_caster->set_default_spell(m_spell);
-	cast(m_caster, m_target, m_caster->get_spell_power(m_spell, -1), false);
+	cast(m_caster, m_target, m_caster->get_spell_power(m_spell), false);
 }
 
 VA(0x00717690, 0x3d9)
@@ -474,7 +474,7 @@ void t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model> model, t_map_p
 
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_prewalk, k_direction_northeast);
 	if (!actor->has_action(k_combat_actor_action_prewalk, k_direction_northeast))
-		actor->set_current_action(k_combat_actor_action_walk, 0);
+		actor->set_current_action(k_combat_actor_action_walk);
 
 	int half_size = actor->get_half_footprint_size();
 
@@ -745,7 +745,7 @@ void t_armageddon::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point
 {
 	t_map_point_2d     cell = get_cell(position);
 	t_combat_creature* creature = m_battlefield.get_creature(cell);
-	int                power = attacker->get_spell_power(m_spell, -1);
+	int                power = attacker->get_spell_power(m_spell);
 
 	if (creature != 0)
 		cast_on(attacker, creature, power, mirrored);

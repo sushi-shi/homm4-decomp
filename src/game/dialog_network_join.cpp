@@ -187,7 +187,7 @@ namespace
 		if (!m_is_pressed)
 		{
 			m_is_pressed = true;
-			get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 		}
 	}
 
@@ -251,10 +251,10 @@ t_network_join::t_network_join(t_window* parent)
 	rect += t_screen_point((limits.width() - rect.width()) / 2, (limits.height() - rect.height()) / 2);
 	rect.right += 5;
 	rect.bottom += 5;
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(), this, true);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(), this);
 	m_background->set_drop_shadow(true);
 	m_offset = -m_background->get_screen_rect().top_left();
-	m_selection = new t_bitmap_layer_window(m_bitmaps->find("Selection_Hightlight"), t_screen_point(), this, true);
+	m_selection = new t_bitmap_layer_window(m_bitmaps->find("Selection_Hightlight"), t_screen_point(), this);
 	m_selection->set_visible(false);
 	create_text();
 	create_server_rows();
@@ -305,7 +305,7 @@ void t_network_join::server_name_clicked(int id)
 
 void t_network_join::back_clicked(t_button* button)
 {
-	close(true);
+	close();
 }
 
 VA(0x006d0260, 0x8)
@@ -327,7 +327,7 @@ void t_network_join::lan_clicked(t_button* button)
 	}
 	catch (...)
 	{
-		ok_dialog(k_text_creation_failure, true, "", false);
+		ok_dialog(k_text_creation_failure);
 		return;
 	}
 	enumerate_servers();
@@ -340,7 +340,7 @@ void t_network_join::specific_ip_clicked(t_button* button)
 
 	t_counted_ptr<t_network_direct_connect> dialog = new t_network_direct_connect(this);
 
-	if (!dialog->run_modal(false))
+	if (!dialog->run_modal())
 		return;
 	try
 	{
@@ -349,7 +349,7 @@ void t_network_join::specific_ip_clicked(t_button* button)
 	}
 	catch (...)
 	{
-		ok_dialog(k_text_creation_failure, true, "", false);
+		ok_dialog(k_text_creation_failure);
 		return;
 	}
 	enumerate_servers();
@@ -371,7 +371,7 @@ void t_network_join::enumerate_servers()
 	if (!manager->enumerate_hosts(*m_address))
 	{
 		manager->terminate();
-		ok_dialog(k_text_enumeration_failed, true, "", false);
+		ok_dialog(k_text_enumeration_failed);
 		return;
 	}
 }
@@ -388,7 +388,7 @@ void t_network_join::join_clicked(t_button* button)
 {
 	if (m_selected_id == 0)
 	{
-		ok_dialog(k_text_no_selection, true, "", false);
+		ok_dialog(k_text_no_selection);
 		return;
 	}
 
@@ -397,9 +397,9 @@ void t_network_join::join_clicked(t_button* button)
 	if (server.expansion > get_installed_expansion())
 	{
 		if (server.expansion == 1)
-			ok_dialog(k_map_needs_addition, true, "", false);
+			ok_dialog(k_map_needs_addition);
 		else
-			ok_dialog(k_map_needs_second_addition, true, "", false);
+			ok_dialog(k_map_needs_second_addition);
 		return;
 	}
 
@@ -412,15 +412,15 @@ void t_network_join::join_clicked(t_button* button)
 	}
 	if (name.size() == 0 || name[0] == 0)
 	{
-		ok_dialog(k_text_valid_player_name, true, "", false);
+		ok_dialog(k_text_valid_player_name);
 		m_name_edit->begin_edit();
 		return;
 	}
 	get_network_manager()->terminate();
-	set_config_value(k_player_name_value, name, true);
+	set_config_value(k_player_name_value, name);
 	m_password = m_password_edit->get_text();
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 VA(0x006d0e70, 0x43)
@@ -596,11 +596,11 @@ void t_network_join::create_buttons()
 	button = new t_button(k_large_button.get(), find_location("Back_Button"), this, k_text_back);
 	button->set_click_handler(bound_handler(*this, &t_network_join::back_clicked));
 	set_help(button, shared_help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	button = new t_button(k_large_button.get(), find_location("Go_Button"), this, k_text_go);
 	button->set_click_handler(bound_handler(*this, &t_network_join::join_clicked));
 	set_help(button, help, "join");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	button = new t_button(k_large_button.get(), find_location("Refresh_Button"), this, k_text_refresh);
 	button->set_click_handler(bound_handler(*this, &t_network_join::refresh_clicked));
 	set_help(button, help, "refresh");
@@ -700,43 +700,42 @@ void t_network_join::create_text()
 	t_text_window* window;
 
 	rect = m_bitmaps->find("join.game.text")->get_rect() + offset;
-	window = new t_text_window(get_font(rect.height()), rect, this, k_text_title, m_text_color, false, false);
+	window = new t_text_window(get_font(rect.height()), rect, this, k_text_title, m_text_color);
 	window->set_drop_shadow(true, m_shadow_color);
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	rect = m_bitmaps->find("player.name.text")->get_rect() + offset;
-	window = new t_text_window(get_font(rect.height()), rect, this, k_text_player_name, m_text_color, false, false);
+	window = new t_text_window(get_font(rect.height()), rect, this, k_text_player_name, m_text_color);
 	window->set_drop_shadow(true, m_shadow_color);
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	rect = m_bitmaps->find("Ping_Title")->get_rect() + offset;
-	window = new t_text_window(get_font(rect.height()), rect, this, k_text_ping, m_text_color, false, false);
+	window = new t_text_window(get_font(rect.height()), rect, this, k_text_ping, m_text_color);
 	window->set_drop_shadow(true, m_shadow_color);
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	rect = m_bitmaps->find("ServerName_Title")->get_rect() + offset;
-	window = new t_text_window(get_font(rect.height()), rect, this, k_text_server, m_text_color, false, false);
+	window = new t_text_window(get_font(rect.height()), rect, this, k_text_server, m_text_color);
 	window->set_drop_shadow(true, m_shadow_color);
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	rect = m_bitmaps->find("Map_Name_Title")->get_rect() + offset;
-	window = new t_text_window(get_font(rect.height()), rect, this, k_text_map, m_text_color, false, false);
+	window = new t_text_window(get_font(rect.height()), rect, this, k_text_map, m_text_color);
 	window->set_drop_shadow(true, m_shadow_color);
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	rect = m_bitmaps->find("Description")->get_rect() + offset;
-	m_description_window = new t_text_window(get_font(16), rect, this, "", m_text_color, false, false);
+	m_description_window = new t_text_window(get_font(16), rect, this, "", m_text_color);
 	m_description_window->set_drop_shadow(true, m_shadow_color);
 	set_help(m_description_window, help, "description");
 
 	std::string player_name;
 
-	get_config_value(k_player_name_value, player_name, true);
+	get_config_value(k_player_name_value, player_name);
 	rect = m_bitmaps->find("player.name.input")->get_rect();
 	m_name_edit = new t_text_edit_window(get_font(rect.height()), rect, this, player_name, m_text_color);
 	m_name_edit->set_drop_shadow(true, m_shadow_color);
 	set_help(m_name_edit, help, "player_name");
-	m_password_background = new t_bitmap_layer_window(m_bitmaps->find("Password_Input"), t_screen_point(), this, true);
+	m_password_background = new t_bitmap_layer_window(m_bitmaps->find("Password_Input"), t_screen_point(), this);
 	rect = m_bitmaps->find("password.text")->get_rect() - m_password_background->get_screen_rect().top_left() + offset;
-	m_password_label = new t_text_window(get_font(rect.height()), rect, m_password_background, k_text_password, m_text_color,
-	                                     false, false);
+	m_password_label = new t_text_window(get_font(rect.height()), rect, m_password_background, k_text_password, m_text_color);
 	m_password_label->set_drop_shadow(true, m_shadow_color);
-	m_password_label->set_center_horizontal(true);
+	m_password_label->set_center_horizontal();
 	set_help(m_password_label, help, "password");
 	rect = m_bitmaps->find("password.input")->get_rect() + offset;
 	m_password_edit = new t_text_edit_window(get_font(rect.height()), rect, this, "", m_text_color);
@@ -759,7 +758,7 @@ void t_network_join::create_server_rows()
 	{
 		name = format_string("%s%i", prefix.c_str(), i);
 		rect = m_bitmaps->find(name)->get_rect() + m_offset;
-		window = new t_text_window(get_font(rect.height()), rect, this, "test", t_pixel_24(0, 0, 0), false, false);
+		window = new t_text_window(get_font(rect.height()), rect, this, "test", t_pixel_24(0, 0, 0));
 		window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		window->set_visible(false);
 		m_server_name_windows[i] = window;
@@ -769,7 +768,7 @@ void t_network_join::create_server_rows()
 	{
 		name = format_string("%s%i", prefix.c_str(), i);
 		rect = m_bitmaps->find(name)->get_rect() + m_offset;
-		window = new t_text_window(get_font(rect.height()), rect, this, "test", t_pixel_24(0, 0, 0), false, false);
+		window = new t_text_window(get_font(rect.height()), rect, this, "test", t_pixel_24(0, 0, 0));
 		window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		window->set_visible(false);
 		m_map_name_windows[i] = window;
@@ -779,9 +778,9 @@ void t_network_join::create_server_rows()
 	{
 		name = format_string("%s%i", prefix.c_str(), i);
 		rect = m_bitmaps->find(name)->get_rect() + m_offset;
-		window = new t_text_window(get_font(rect.height()), rect, this, "test", t_pixel_24(0, 0, 0), false, false);
+		window = new t_text_window(get_font(rect.height()), rect, this, "test", t_pixel_24(0, 0, 0));
 		window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		window->set_center_horizontal(true);
+		window->set_center_horizontal();
 		window->set_visible(false);
 		m_ping_windows[i] = window;
 	}
@@ -790,9 +789,9 @@ void t_network_join::create_server_rows()
 	{
 		name = format_string("%s%i", prefix.c_str(), i);
 		rect = m_bitmaps->find(name)->get_rect() + m_offset;
-		window = new t_text_window(get_font(rect.height()), rect, this, "4", t_pixel_24(0, 0, 0), false, false);
+		window = new t_text_window(get_font(rect.height()), rect, this, "4", t_pixel_24(0, 0, 0));
 		window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		window->set_center_horizontal(true);
+		window->set_center_horizontal();
 		window->set_visible(false);
 		m_player_windows[i] = window;
 	}

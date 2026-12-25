@@ -397,15 +397,15 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 
 		dialog->add_ok_button();
 		dialog->add_artifact(m_artifact, 1, true);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->set_title(get_name());
-		dialog->open(screen_point, true, k_align_bottom, false);
+		dialog->open(screen_point);
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 	else

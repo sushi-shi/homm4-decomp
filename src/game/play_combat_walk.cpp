@@ -122,9 +122,9 @@ void t_play_combat_walk::end_move()
 	t_battlefield& battlefield = m_battlefield;
 
 	if (m_creature.has_action(k_combat_actor_action_base_frame))
-		battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame, 0);
+		battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame);
 	else
-		battlefield.set_current_action(m_creature, k_combat_actor_action_wait, 0);
+		battlefield.set_current_action(m_creature, k_combat_actor_action_wait);
 	if (m_sound != 0)
 	{
 		m_sound->stop(true);
@@ -234,7 +234,7 @@ void t_play_combat_walk::on_idle()
 		frame++;
 		if (frame == frame_count && action == k_combat_actor_action_prewalk)
 		{
-			m_battlefield.set_current_action(m_creature, k_combat_actor_action_walk, 0);
+			m_battlefield.set_current_action(m_creature, k_combat_actor_action_walk);
 			if (m_walk_count == 0)
 				calculate_threshold(k_combat_actor_action_postwalk);
 			else
@@ -245,7 +245,7 @@ void t_play_combat_walk::on_idle()
 		{
 			if (m_walk_count == 0)
 			{
-				m_battlefield.set_current_action(m_creature, k_combat_actor_action_postwalk, 0);
+				m_battlefield.set_current_action(m_creature, k_combat_actor_action_postwalk);
 				calculate_threshold(k_combat_actor_action_postwalk);
 				return;
 			}

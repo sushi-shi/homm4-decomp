@@ -32,19 +32,19 @@ t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char cons
 	m_bitmaps = g_bitmaps.get();
 	layer = m_bitmaps->find(bar_name);
 	assert(layer != 0);
-	m_bar = new t_bitmap_layer_window(layer, origin, this, true);
+	m_bar = new t_bitmap_layer_window(layer, origin, this);
 	rect = layer->get_rect();
 	m_width = rect.width();
 	rect.right = rect.left;
-	m_bar->move(rect, true);
+	m_bar->move(rect);
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	m_progress = 0;
 	m_maximum = 0;
 	m_paint_time = get_time();
@@ -66,7 +66,7 @@ void t_progress_bar::update_progress()
 	if (rect.width() == width)
 		return;
 	rect.right = rect.left + width;
-	m_bar->move(rect, true);
+	m_bar->move(rect);
 	if (elapsed_time(m_paint_time) > 100)
 	{
 		::paint_windows();

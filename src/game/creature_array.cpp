@@ -871,11 +871,11 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 				text = replace_keywords(k_max_level_reached, limited_heroes.front());
 			else
 				text = replace_keywords(k_max_level_reached_multiple, limited_heroes);
-			dialog->set_text(text, k_justify_center);
+			dialog->set_text(text);
 			dialog->add_ok_button();
 			dialog->set_title(k_max_level_reached_title);
-			dialog->open(false);
-			dialog->run_modal(false);
+			dialog->open();
+			dialog->run_modal();
 		}
 	}
 }

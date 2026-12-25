@@ -229,7 +229,7 @@ t_adv_dwelling::t_adv_dwelling(std::string const& model_name, t_qualified_adv_ob
 	if (get_installed_expansion() < 2
 	    && get_traits(static_cast<t_creature_type>(type.major_subtype())).expansion > 0)
 	{
-		ok_dialog(k_map_needs_second_addition, true);
+		ok_dialog(k_map_needs_second_addition);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 }
@@ -305,7 +305,7 @@ void t_adv_dwelling::set_initial_values(t_creature_type type)
 
 	clear();
 	if (get_owner_number() < 0 && experience > 0)
-		add(type, (experience + traits.experience / 2) / traits.experience, -1);
+		add(type, (experience + traits.experience / 2) / traits.experience);
 	m_population = traits.growth * k_population_unit;
 }
 
@@ -354,7 +354,7 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 	if (army->is_local_human())
 	{
 		stop_music();
-		get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume(), false, false);
+		get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume());
 	}
 
 	if (is_ally(player, get_owner()))
@@ -363,7 +363,7 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 		{
 			std::string message = replace_keywords(get_text("refused_ally"), "%name", get_name());
 
-			ok_dialog(message, get_dialog_bottom(point), get_name(), false);
+			ok_dialog(message, get_dialog_bottom(point), get_name());
 			play_music(music);
 		}
 		return;
@@ -386,19 +386,19 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 
 			t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
 
-			dialog->set_text(text, k_justify_center);
+			dialog->set_text(text);
 			dialog->add_creatures(*this, approximate);
 			dialog->add_cancel_button();
 			dialog->add_ok_button();
 			dialog->set_default_result(0);
 			dialog->set_title(get_name());
-			dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+			dialog->open(get_dialog_bottom(point));
 
 			t_sound_cache music = get_music_playing();
 
 			stop_music();
-			get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume(), false, false);
-			if (dialog->run_modal(false) == 0)
+			get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume());
+			if (dialog->run_modal() == 0)
 				return;
 			play_music(music);
 		}
@@ -428,7 +428,7 @@ void t_adv_dwelling::visit(t_army* army, t_adventure_frame* frame)
 		if (army->get_living_hero_count() == 0)
 		{
 			if (army->is_local_human())
-				ok_dialog(get_text("no_heroes"), true);
+				ok_dialog(get_text("no_heroes"));
 			return;
 		}
 		set_owner(player_number);
@@ -448,7 +448,7 @@ void t_adv_dwelling::visit(t_army* army, t_adventure_frame* frame)
 			return;
 		text = get_text("empty");
 		text = replace_keywords(text, "%creature_name", traits.plural_name);
-		ok_dialog(text, get_dialog_bottom(army->get_position()), get_name(), false);
+		ok_dialog(text, get_dialog_bottom(army->get_position()), get_name());
 		return;
 	}
 	if (player->is_computer())
@@ -462,7 +462,7 @@ void t_adv_dwelling::visit(t_army* army, t_adventure_frame* frame)
 	{
 		text = k_text_no_room;
 		text = replace_keywords(k_text_no_room, "%creature_name", traits.plural_name);
-		ok_dialog(text, true);
+		ok_dialog(text);
 		return;
 	}
 	run_recruit_dialog(frame, frame, *army);
@@ -486,13 +486,13 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 	t_player*                       player = get_owner();
 
 	dialog = new t_recruit_dialog(parent, frame, type, count, player->get_funds(), cost);
-	if (dialog->run_modal(false) == 0)
+	if (dialog->run_modal() == 0)
 		return;
 	count = dialog->get_amount();
 	if (count == 0)
 		return;
 	m_population -= count * k_population_unit;
-	army.add(type, count, -1);
+	army.add(type, count);
 	player->spend(dialog->get_total_cost());
 }
 
@@ -513,7 +513,7 @@ void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* 
 
 	t_popup_window* popup = new t_popup_window(point, main_window);
 
-	popup->set_cursor(frame->get_cursor(false), true);
+	popup->set_cursor(frame->get_cursor(false));
 	dialog = new t_basic_dialog(popup);
 	if (!m_visited[player_number])
 		text = get_text("help");
@@ -545,7 +545,7 @@ void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* 
 		}
 	}
 	text = replace_keywords(text, m_population / k_population_unit, type, false);
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->open(t_screen_point(0, 0), main_window->get_client_rect() - point, true, k_align_top, false);
 	popup->fit_to_parent_rect();
 }

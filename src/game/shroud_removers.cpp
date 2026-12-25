@@ -155,16 +155,16 @@ void t_cartographer::show_dialog(bool visited, t_adv_map_point const& point)
 		text = replace_keywords(k_first_visit_text, "%name", get_name());
 	else
 		text = replace_keywords(k_revisit_text, "%name", get_name());
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->set_title(get_name());
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+	dialog->open(get_dialog_bottom(point));
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_tower)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_tower)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 }
 
@@ -296,16 +296,16 @@ void t_magi_hut::show_dialog(bool visited, t_adv_map_point const& point)
 		text = k_magi_first_visit_text;
 	else
 		text = k_magi_revisit_text;
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->set_title(get_name());
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+	dialog->open(get_dialog_bottom(point));
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_tower)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_tower)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 }
 
@@ -368,15 +368,15 @@ void t_tower::show_dialog(bool visited, t_adv_map_point const& point)
 		text = replace_keywords(k_first_visit_text, "%name", get_name());
 	else
 		text = replace_keywords(k_revisit_text, "%name", get_name());
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->set_title(get_name());
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+	dialog->open(get_dialog_bottom(point));
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_tower)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_tower)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 }

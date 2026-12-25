@@ -59,17 +59,17 @@ void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& po
 		text = get_text("Initial");
 		text = replace_keywords(text, "%artifact_name", artifact.get_name(false));
 		text = replace_keywords(text, "%an_artifact", artifact.get_name(true));
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_artifact(artifact, 1, false);
 		dialog->add_ok_button();
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+		dialog->open(get_dialog_bottom(point));
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 	else

@@ -64,10 +64,10 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 	text = format_string("+%i", bonus);
 
 	t_text_window* label = new t_text_window(get_font(text_rect.height()), text_rect, window, text,
-	                                         t_pixel_24(0, 0, 0), false, false);
+	                                         t_pixel_24(0, 0, 0));
 
 	label->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	label->set_center_horizontal(true);
+	label->set_center_horizontal();
 	point.y = text_rect.bottom + 5;
 	rect = t_screen_rect(0, 0, 52, 52);
 
@@ -76,9 +76,9 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 	rect = portrait->get_client_rect();
 	rect -= t_screen_point(rect.width() / 2, 0);
 	rect += point;
-	portrait->move(rect, true);
+	portrait->move(rect);
 	window->set_size_from_children();
-	dialog->add_display_window(window, hero->get_name(false, -1));
+	dialog->add_display_window(window, hero->get_name(false));
 }
 
 VA(0x00778dc0, 0xc33)
@@ -135,16 +135,16 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume(), false, false);
+		get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume());
 		if (!has_heroes)
 		{
-			ok_dialog(replace_text(get_text("no_heroes")), get_dialog_bottom(point), "", false);
+			ok_dialog(replace_text(get_text("no_heroes")), get_dialog_bottom(point));
 			play_music(music);
 			return;
 		}
 		if (heroes.size() == 0)
 		{
-			ok_dialog(replace_text(get_text("full")), get_dialog_bottom(point), "", false);
+			ok_dialog(replace_text(get_text("full")), get_dialog_bottom(point));
 			play_music(music);
 			return;
 		}
@@ -155,10 +155,10 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 		text = replace_keywords(get_text("initial"), heroes);
 		text = replace_text(text);
 		get_adventure_frame()->update();
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-		dialog->run_modal(false);
+		dialog->open(get_dialog_bottom(point));
+		dialog->run_modal();
 		play_music(music);
 	}
 }

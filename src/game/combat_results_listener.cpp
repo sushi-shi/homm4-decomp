@@ -21,8 +21,8 @@ t_combat_results_listener::t_combat_results_listener(t_combat_context& context, 
 {
 	get_network_manager()->add_message_processor(this);
 	m_dialog = new t_basic_dialog(0);
-	m_dialog->set_text(k_waiting_for_remote_player, k_justify_center);
-	m_dialog->open(false);
+	m_dialog->set_text(k_waiting_for_remote_player);
+	m_dialog->open();
 }
 
 VA(0x006105a0, 0x173)
@@ -30,14 +30,14 @@ t_combat_results_listener::~t_combat_results_listener()
 {
 	get_network_manager()->remove_message_processor(this);
 	if (m_dialog->is_open())
-		m_dialog->close(true);
+		m_dialog->close();
 }
 
 VA(0x00610720, 0x5e)
 void t_combat_results_listener::wait_for_results()
 {
 	if (m_dialog->is_open())
-		m_dialog->run_modal(false);
+		m_dialog->run_modal();
 	if (m_player_left)
 	{
 		set_default_results();
@@ -110,7 +110,7 @@ bool t_combat_results_listener::process_message(t_counted_ptr<t_network_message>
 		if (get<unsigned long>(*message) == m_player_id)
 		{
 			m_player_left = true;
-			m_dialog->close(true);
+			m_dialog->close();
 		}
 		return false;
 	case k_message_combat_results:
@@ -139,5 +139,5 @@ void t_combat_results_listener::message_processed()
 		set_default_results();
 	}
 	apply_results();
-	m_dialog->close(true);
+	m_dialog->close();
 }

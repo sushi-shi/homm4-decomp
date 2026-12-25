@@ -118,16 +118,16 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 			text = get_text("pray.empty");
 		else
 			text = get_text("pray.positive");
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+		dialog->open(get_dialog_bottom(point));
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_morale)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_morale)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 }
@@ -158,10 +158,10 @@ static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_obje
 	text = format_string("+%i", amount);
 
 	t_text_window* text_window =
-		new t_text_window(get_font(text_rect.height()), text_rect, window, text, t_pixel_24(0, 0, 0), false, false);
+		new t_text_window(get_font(text_rect.height()), text_rect, window, text, t_pixel_24(0, 0, 0));
 
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	center.y = text_rect.bottom + 5;
 
 	rect = t_screen_rect(0, 0, 52, 52);
@@ -171,9 +171,9 @@ static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_obje
 	rect = portrait->get_client_rect();
 	rect -= t_screen_point(rect.width() / 2, 0);
 	rect += center;
-	portrait->move(rect, true);
+	portrait->move(rect);
 	window->set_size_from_children();
-	dialog->add_display_window(window, stack.get_name(false, -1));
+	dialog->add_display_window(window, stack.get_name(false));
 }
 
 VA(0x00473170, 0x423)

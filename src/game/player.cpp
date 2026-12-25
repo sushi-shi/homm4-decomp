@@ -1311,7 +1311,7 @@ void t_player::net_send_funds()
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_player_funds);
 
 		::write(*message, &m_funds, sizeof(m_funds));
-		get_network_manager()->send(get_network_id(), message, false, true);
+		get_network_manager()->send(get_network_id(), message);
 	}
 	catch (std::exception& error)
 	{

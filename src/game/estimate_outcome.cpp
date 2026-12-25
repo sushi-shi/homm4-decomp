@@ -53,7 +53,7 @@ std::string get_outcome_text(t_creature_array& defender)
 	t_estimated_outcome outcome = estimate_outcome(*attacker, defender);
 	std::string         result = k_text_outcome[outcome];
 
-	result = replace_keywords(result, "%hero_name", attacker->get_leader().get_name(true, -1));
+	result = replace_keywords(result, "%hero_name", attacker->get_leader().get_name(true));
 	return result;
 }
 

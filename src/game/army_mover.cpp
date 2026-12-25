@@ -741,10 +741,10 @@ void t_army_mover::report_stealth()
 			text = replacer(k_stealth_singular);
 		else
 			text = replacer(k_stealth_plural);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
-		dialog->open(false);
-		dialog->run_modal(false);
+		dialog->open();
+		dialog->run_modal();
 	}
 	m_army->check_hero_levels(true);
 	m_stealth_experience.clear();

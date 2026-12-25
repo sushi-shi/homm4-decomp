@@ -78,7 +78,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
 
-	dialog->set_text(choice.get_text(), k_justify_center);
+	dialog->set_text(choice.get_text());
 	dialog->add_cancel_button();
 	dialog->add_ok_button();
 
@@ -147,8 +147,8 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 		}
 		return true;
 	}
-	dialog->open(false);
-	if (!dialog->run_modal(false))
+	dialog->open();
+	if (!dialog->run_modal())
 		return false;
 	if (data.selected.empty())
 		return false;

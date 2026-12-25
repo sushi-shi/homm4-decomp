@@ -96,8 +96,8 @@ void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_sanctuary)->play(get_sound_volume(), false, false);
-	switch (dialog->run_modal(false))
+	get_dialog_sound(k_dialog_sound_sanctuary)->play(get_sound_volume());
+	switch (dialog->run_modal())
 	{
 	case 0:
 		return;
@@ -321,18 +321,18 @@ t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame* frame)
 	t_screen_point origin(0, 0);
 
 	layer = m_bitmaps->find("background");
-	background = new t_bitmap_layer_window(layer, origin, this, true);
+	background = new t_bitmap_layer_window(layer, origin, this);
 	origin = layer->get_rect().top_left();
 
 	rect = m_bitmaps->find("title")->get_rect() - origin;
-	m_title_window = new t_text_window(get_font(rect.height()), rect, background, "", t_pixel_24(0, 0, 0), false, false);
+	m_title_window = new t_text_window(get_font(rect.height()), rect, background, "", t_pixel_24(0, 0, 0));
 	m_title_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	m_title_window->set_center_horizontal(true);
+	m_title_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("text")->get_rect() - origin;
-	m_text_window = new t_text_window(get_font(20), rect, background, "", t_pixel_24(0, 0, 0), false, false);
+	m_text_window = new t_text_window(get_font(20), rect, background, "", t_pixel_24(0, 0, 0));
 	m_text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	m_text_window->set_center_horizontal(true);
+	m_text_window->set_center_horizontal();
 
 	t_handler_1<t_button*> handler;
 
@@ -344,12 +344,12 @@ t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame* frame)
 	button = new t_button(k_close_button.get(), rect.top_left(), background, "");
 	handler = add_2nd_argument(bound_handler(*this, &t_dialog_sanctuary::close_click), 0);
 	button->set_click_handler(handler);
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 
 	rect = m_bitmaps->find("enter_text")->get_rect() - origin;
-	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, k_text_entry, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, k_text_entry, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 }
 
 void t_dialog_sanctuary::enable_entry(bool enabled)
@@ -370,7 +370,7 @@ void t_dialog_sanctuary::set_title(std::string const& title)
 void t_dialog_sanctuary::close_click(t_button* button, int result)
 {
 	m_modal_result = result;
-	close(true);
+	close();
 }
 
 VA(0x0080cce0, 0x1f)
@@ -379,7 +379,7 @@ void t_dialog_sanctuary::close_dialog()
 	if (is_open())
 	{
 		m_modal_result = 0;
-		close(true);
+		close();
 	}
 }
 

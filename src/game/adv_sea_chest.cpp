@@ -65,20 +65,20 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 			text = get_text("Artifact");
 			text = replace_keywords(text, "%an_artifact", artifact.get_name(false));
-			dialog->set_text(text, k_justify_center);
+			dialog->set_text(text);
 			window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), dialog, false);
 			window->set_help_balloon_text(artifact.get_name(false));
 			window->set_right_click_text(artifact.get_help_text());
 			dialog->add_display_window(window, artifact.get_name(false));
 			dialog->add_ok_button();
 			dialog->set_title(get_name());
-			dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+			dialog->open(get_dialog_bottom(point));
 
 			t_sound_cache music = get_music_playing();
 
 			stop_music();
-			get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume(), false, false);
-			dialog->run_modal(false);
+			get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume());
+			dialog->run_modal();
 			play_music(music);
 		}
 	}
@@ -98,15 +98,15 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 			dialog->add_material(k_gold, m_gold, true, false);
 			text = get_text("gold");
 			text = replace_keywords(text, m_gold, k_gold);
-			dialog->set_text(text, k_justify_center);
+			dialog->set_text(text);
 			dialog->add_ok_button();
-			dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+			dialog->open(get_dialog_bottom(point));
 
 			t_sound_cache music = get_music_playing();
 
 			stop_music();
-			get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume(), false, false);
-			dialog->run_modal(false);
+			get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume());
+			dialog->run_modal();
 			play_music(music);
 		}
 	}

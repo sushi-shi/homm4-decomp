@@ -75,34 +75,34 @@ t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_sing
 	m_rejected_text = object.get_text("rejected");
 
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("background");
-	background = new t_bitmap_layer_window(layer, origin, this, true);
+	background = new t_bitmap_layer_window(layer, origin, this);
 	origin = -layer->get_rect().top_left();
 	layer = m_bitmaps->find("gold_icon");
-	window = new t_bitmap_layer_window(layer, origin, background, true);
+	window = new t_bitmap_layer_window(layer, origin, background);
 
 	std::string text;
 
 	text = object.get_text("name");
 	rect = m_bitmaps->find("text_title")->get_rect();
-	text_window = new t_text_window(get_font(22), rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(22), rect, this, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text = object.get_text("initial");
 	rect = m_bitmaps->find("text_dialog")->get_rect() + origin;
-	text_window = new t_text_window(get_font(18), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(18), rect, background, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text_gold")->get_rect() + origin;
 	m_price_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_price),
-	                                   t_pixel_24(0, 0, 0), false, false);
+	                                   t_pixel_24(0, 0, 0));
 	m_price_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_price_window->set_justification(k_justify_center);
 
@@ -115,8 +115,8 @@ t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_sing
 	create_skill_toggle_buttons(rect, skill, background, 0);
 	text = get_name(skill);
 	rect = m_bitmaps->find("text_icon_1")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	skill.type = m_skills[1];
 	skill.mastery = k_mastery_basic;
@@ -124,8 +124,8 @@ t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_sing
 	create_skill_toggle_buttons(rect, skill, background, 1);
 	text = get_name(skill);
 	rect = m_bitmaps->find("text_icon_2")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
@@ -134,7 +134,7 @@ t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_sing
 	{
 		m_hero_window->add(heroes[i], false, false);
 		m_hero_window->enable(i, false);
-		m_hero_window->set_help_text(i, heroes[i]->get_name(false, -1));
+		m_hero_window->set_help_text(i, heroes[i]->get_name(false));
 	}
 	m_hero_window->set_handler(bound_handler(*this, &t_dialog_school_of_magic::hero_selection_change));
 
@@ -143,13 +143,13 @@ t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_sing
 	handler = bound_handler(*this, &t_dialog_school_of_magic::buy_clicked);
 	m_buy_button->set_click_handler(handler);
 	set_help(m_buy_button, help, "learn");
-	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	position = m_bitmaps->find("close_button")->get_rect().top_left() + origin;
 	button = new t_button(g_ok_button.get(), position, background, "");
 	handler = bound_handler(*this, &t_dialog_school_of_magic::close_clicked);
 	button->set_click_handler(handler);
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
@@ -195,7 +195,7 @@ void t_dialog_school_of_magic::choose_skill(t_button* button, int index)
 		if (hero->get_primary_skill_count() < k_primary_skill_limit)
 		{
 			m_hero_window->enable(i, true);
-			m_hero_window->set_help_text(i, hero->get_name(false, -1));
+			m_hero_window->set_help_text(i, hero->get_name(false));
 			if (m_hero_window->is_selected(i))
 				m_price += k_price;
 		}
@@ -266,7 +266,7 @@ void t_dialog_school_of_magic::hero_selection_change(t_creature_select_window* w
 void t_dialog_school_of_magic::close_clicked(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 // Evidence: folded with t_dialog_choose_lord::close_dialog.

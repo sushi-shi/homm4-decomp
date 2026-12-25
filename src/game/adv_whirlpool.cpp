@@ -69,7 +69,7 @@ void t_adv_whirlpool::activate_trigger(t_army* army, t_adv_map_point const& poin
 	}
 	if (exits.empty())
 	{
-		ok_dialog(get_text("denied"), true, get_text("name"), false);
+		ok_dialog(get_text("denied"), true, get_text("name"));
 		return;
 	}
 

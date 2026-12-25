@@ -247,7 +247,7 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 	if (!army->get_owner()->is_computer())
 	{
 		stop_music();
-		get_dialog_sound(k_dialog_sound_creature_bank)->play(get_sound_volume(), false, false);
+		get_dialog_sound(k_dialog_sound_creature_bank)->play(get_sound_volume());
 	}
 	if (player_number >= m_visited.size())
 		m_visited.insert(m_visited.end(), player_number - m_visited.size() + 1, false);
@@ -259,7 +259,7 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 	if (empty())
 	{
 		if (is_human)
-			ok_dialog(get_text("empty"), get_dialog_bottom(point), "", false);
+			ok_dialog(get_text("empty"), get_dialog_bottom(point));
 		if (!army->get_owner()->is_computer())
 			play_music(music);
 		return;
@@ -279,14 +279,14 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 		if (level >= k_mastery_expert)
 			text += "  " + get_outcome_text(*this);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_creatures(*this, level < k_mastery_advanced);
 		dialog->add_cancel_button();
 		dialog->add_ok_button();
 		dialog->set_default_result(0);
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-		if (dialog->run_modal(false) == 0)
+		dialog->open(get_dialog_bottom(point));
+		if (dialog->run_modal() == 0)
 		{
 			if (!army->get_owner()->is_computer())
 				play_music(music);
@@ -332,11 +332,11 @@ void t_creature_bank::on_combat_end(t_army* army, t_combat_result result, t_crea
 		for (i = 0; i < m_artifacts.size(); i++)
 			dialog->add_artifact(m_artifacts[i], 1, false);
 		text = replacer(get_text("defeat"));
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(army->get_position()), true, k_align_bottom, false);
-		dialog->run_modal(false);
+		dialog->open(get_dialog_bottom(army->get_position()));
+		dialog->run_modal();
 	}
 	clear();
 	m_artifacts.clear();
@@ -375,7 +375,7 @@ void t_creature_bank::reset()
 	for (i = 0; i < traits.creatures.size(); i++)
 	{
 		m_growth[i].amount = 0;
-		add(m_growth[i].type, traits.counts[i], -1);
+		add(m_growth[i].type, traits.counts[i]);
 	}
 	m_value = traits.value;
 	m_visited.clear();
@@ -693,7 +693,7 @@ void t_creature_bank::add_value(int days, t_adventure_map& map)
 		{
 			int count = m_growth[i].amount >> 8;
 
-			add(m_growth[i].type, count, -1);
+			add(m_growth[i].type, count);
 			m_growth[i].amount &= 0xff;
 			m_value += ::get_traits(m_growth[i].type).experience * count * k_value_of_experience;
 			changed = true;

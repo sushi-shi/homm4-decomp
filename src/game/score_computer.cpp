@@ -150,7 +150,7 @@ static void tally_army(t_creature_array const& army, t_player& player, t_map_siz
 			if (!player.is_computer())
 				scores.human_player = &player;
 		}
-		scores.hero_name = scores.strongest_hero->get_name(false, -1);
+		scores.hero_name = scores.strongest_hero->get_name(false);
 	}
 
 	for (int i = 0; i < t_creature_array::k_size; i++)

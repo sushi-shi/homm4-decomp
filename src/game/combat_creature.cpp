@@ -80,7 +80,7 @@ void t_combat_creature_ai_data::clear()
 	spellcasting_value_per_hit = -1.0;
 	tactics_value_per_hit = -1.0;
 	for (int i = 0; i < 2; i++)
-		path_finders[i].reset(0);
+		path_finders[i].reset();
 	for (i = 0; i < 2; i++)
 	{
 		damage_done_limits[i] = -1;
@@ -103,7 +103,7 @@ void t_combat_creature::transfer_spells(t_creature_stack* stack)
 	{
 		if (spell_is(spell, k_spell_property_combat, true) && stack->is_spell_active(spell))
 		{
-			set_spell(spell, t_combat_action_message(), get_spell_power(spell, -1), k_spell_source_cast);
+			set_spell(spell, t_combat_action_message(), get_spell_power(spell), k_spell_source_cast);
 			if (spell != k_spell_guardian_angel)
 				stack->set_spell(spell, false);
 		}
@@ -182,9 +182,9 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	t_player_color                color = m_battlefield.get_player_color(defender);
 
 	if (has_action(k_combat_actor_action_base_frame))
-		set_current_action(k_combat_actor_action_base_frame, 0);
+		set_current_action(k_combat_actor_action_base_frame);
 	else
-		set_current_action(k_combat_actor_action_wait, 0);
+		set_current_action(k_combat_actor_action_wait);
 	if (defender)
 		set_current_direction(k_direction_southwest);
 	else
@@ -531,7 +531,7 @@ static double get_damage_spell_value(t_battlefield& battlefield, bool defender, 
 			continue;
 
 		double hits = damage;
-		double total_hits = creature->get_total_hits(false, k_spell_none);
+		double total_hits = creature->get_total_hits();
 
 		if (hits > total_hits)
 			hits = total_hits;
@@ -569,7 +569,7 @@ static double get_estimated_enchantment_value(t_battlefield& battlefield, bool d
 
 		if (value < ranged_value)
 			value = ranged_value;
-		value = value * creature->get_total_hits(false, k_spell_none) * get_ai_spell_value(spell) * 0.005;
+		value = value * creature->get_total_hits() * get_ai_spell_value(spell) * 0.005;
 		if (affects_offense(spell) && affects_defense(spell))
 			value *= 2.0;
 		if (is_mass_effect(spell))
@@ -605,7 +605,7 @@ static double get_estimated_hand_of_death_value(t_combat_creature const& caster,
 			continue;
 
 		double hits = creature->get_hit_points() * power;
-		double total_hits = creature->get_total_hits(false, k_spell_none);
+		double total_hits = creature->get_total_hits();
 
 		if (hits > total_hits)
 			hits = total_hits;
@@ -641,7 +641,7 @@ double t_combat_creature::get_ai_spellcasting_value_per_hit() const
 					value = spell_value;
 			}
 			if (get_number() > 0)
-				value /= get_total_hits(false, k_spell_none);
+				value /= get_total_hits();
 			else
 				value /= get_hit_points();
 			if (is_summoned())
@@ -799,7 +799,7 @@ VA(0x005ed520, 0x4a)
 t_counted_ptr<t_playing_sound> t_combat_creature::play_sound(t_combat_actor_action_id action, bool loop) const
 {
 	if (m_sounds[action] != 0)
-		return m_sounds[action]->play(get_sound_volume(), loop, false);
+		return m_sounds[action]->play(get_sound_volume(), loop);
 	return 0;
 }
 
@@ -1297,7 +1297,7 @@ static int adjust_projected_damage(t_combat_creature const& attacker, int number
 		}
 	}
 
-	int remaining = target.get_total_hits(true, k_spell_none);
+	int remaining = target.get_total_hits(true);
 
 	remaining -= previous_damage;
 
@@ -1606,7 +1606,7 @@ double t_combat_creature::project_interference_bonus(int damage) const
 {
 	if (!is_ranged())
 		return 0.0;
-	int hits = get_total_hits(false, k_spell_none);
+	int hits = get_total_hits();
 
 	if (damage >= hits)
 		return 0.0;
@@ -1654,7 +1654,7 @@ int t_combat_creature::get_combat_movement() const
 VA(0x005efcb0, 0x1ee)
 double t_combat_creature::get_combat_value() const
 {
-	int hits = get_total_hits(false, k_spell_none);
+	int hits = get_total_hits();
 
 	if (hits == 0)
 		return 0.0;
@@ -1822,7 +1822,7 @@ static void cast_cancellation(t_combat_creature* creature, t_combat_action_messa
 		current = it;
 		it++;
 		assert(creature->is_active(*current));
-		if (!is_physical(*current) && spell_is(*current, k_spell_property_summoning | k_spell_property_blessing, false)
+		if (!is_physical(*current) && spell_is(*current, k_spell_property_summoning | k_spell_property_blessing)
 		    && creature->can_remove(*current))
 			creature->clear_spell(*current, message);
 	}
@@ -2587,7 +2587,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 	{
 		martyr_damage = damage;
 
-		int hits = m_martyr_protector->get_total_hits(false, k_spell_none) - m_martyr_protector->get_new_damage();
+		int hits = m_martyr_protector->get_total_hits() - m_martyr_protector->get_new_damage();
 
 		if (hits < 0)
 			hits = 0;
@@ -2605,7 +2605,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 			m_new_damage_is_permanent = false;
 	}
 
-	int total_hits = get_total_hits(false, k_spell_none);
+	int total_hits = get_total_hits();
 
 	if (m_new_damage + damage > total_hits)
 		damage = total_hits - m_new_damage;
@@ -2783,7 +2783,7 @@ bool t_combat_creature::check_flinch(t_combat_action_message const& message)
 	check_guardian_robe();
 	if (m_new_damage <= 0)
 		return false;
-	if (m_new_damage >= get_total_hits(false, k_spell_none))
+	if (m_new_damage >= get_total_hits())
 		return false;
 	set_animation(k_combat_actor_action_flinch, message);
 	return true;
@@ -3193,7 +3193,7 @@ bool t_combat_creature::check_cowardice(t_combat_creature const& target) const
 {
 	if (!is_active(k_spell_cowardice))
 		return false;
-	return target.get_total_hits(false, k_spell_none) >= get_total_hits(false, k_spell_none);
+	return target.get_total_hits() >= get_total_hits();
 }
 
 // How many hit points it takes to kill the whole group, with `permanent` also those that the guardian angel brings back. The
@@ -3378,7 +3378,7 @@ void t_combat_creature::preload_flinch(t_combat_creature const& attacker)
 VA(0x005f62e0, 0x19b)
 static t_combat_actor_action_id get_action(t_combat_creature const& attacker, t_combat_creature const& target, t_direction& direction)
 {
-	if (target.get_new_damage() >= target.get_total_hits(false, k_spell_none))
+	if (target.get_new_damage() >= target.get_total_hits())
 	{
 		direction = get_direction(target, attacker);
 		return k_combat_actor_action_die;
@@ -3722,7 +3722,7 @@ void t_combat_creature::change_active_spell_effect()
 {
 	if (m_active_spell_window != 0)
 	{
-		m_active_spell_window->close(true);
+		m_active_spell_window->close();
 		m_active_spell_window = 0;
 	}
 	m_active_spell_animation = t_cached_ptr<t_animation>();
@@ -3930,7 +3930,7 @@ int t_combat_creature::get_damage_done_limit(bool ranged) const
 			if (creature->is_active(k_spell_sanctuary))
 				continue;
 
-			int hits = creature->get_total_hits(false, k_spell_none);
+			int hits = creature->get_total_hits();
 
 			hits = hits * 100 / adjust_attack_damage(100, *creature, ranged, get_combat_movement(), k_wall_bonus_none);
 			if (is_first || m_ai_data->damage_done_limits[ranged] < hits)
@@ -4072,7 +4072,7 @@ double t_combat_creature::get_damage_decrease_ai_value(double amount, bool range
 
 	if (other_value < tactics_value)
 		other_value = tactics_value;
-	other_value *= get_total_hits(false, k_spell_none);
+	other_value *= get_total_hits();
 	if (old_value < other_value)
 		old_value = other_value;
 	if (new_value < other_value)
@@ -4124,7 +4124,7 @@ double t_combat_creature::get_damage_increase_ai_value(double amount, bool range
 		new_value *= get_ai_melee_reduction();
 
 	int    hit_points = get_hit_points();
-	int    hits = get_total_hits(false, k_spell_none);
+	int    hits = get_total_hits();
 	double old_value = get_ai_value_per_hit() * hits;
 
 	new_value = new_value * hits / (get_number() * hit_points);
@@ -4162,7 +4162,7 @@ double t_combat_creature::get_defense_increase_ai_value(double factor, bool rang
 	{
 		double old_damage = get_damage_taken_limit(ranged);
 		double new_damage = old_damage / (factor + 1.0);
-		double hits = get_total_hits(false, k_spell_none);
+		double hits = get_total_hits();
 
 		if (old_damage > hits)
 			old_damage = hits;
@@ -4191,7 +4191,7 @@ double t_combat_creature::get_defense_decrease_ai_value(double factor, bool rang
 	{
 		double old_damage = get_damage_taken_limit(ranged);
 		double new_damage = (factor + 1.0) * old_damage;
-		double hits = get_total_hits(false, k_spell_none);
+		double hits = get_total_hits();
 
 		if (old_damage > hits)
 			old_damage = hits;
@@ -4210,7 +4210,7 @@ double t_combat_creature::get_defense_decrease_ai_value(double factor, bool rang
 VA(0x005f8dd0, 0xd1)
 double t_combat_creature::get_ai_value_per_action() const
 {
-	return get_ai_value_per_hit() * get_total_hits(false, k_spell_none) * 0.2;
+	return get_ai_value_per_hit() * get_total_hits() * 0.2;
 }
 
 static bool can_cast_spells(t_combat_creature const& creature, t_spell const* spells, int count)
@@ -4335,7 +4335,7 @@ double t_combat_creature::get_ai_speed_value(int speed, int morale) const
 		if (creature->is_incapacitated())
 			continue;
 
-		double value = creature->get_ai_value_per_hit() * creature->get_total_hits(false, k_spell_none);
+		double value = creature->get_ai_value_per_hit() * creature->get_total_hits();
 
 		total += value;
 
@@ -4361,7 +4361,7 @@ void t_combat_creature::add_creatures(int hits)
 {
 	t_counted_ptr<t_creature> creature;
 	int                       old_number = get_number();
-	int                       total = get_total_hits(false, k_spell_none) + hits;
+	int                       total = get_total_hits() + hits;
 	int                       hit_points = get_hit_points();
 	int                       new_number = (total + hit_points - 1) / hit_points;
 	int                       number = new_number - old_number;

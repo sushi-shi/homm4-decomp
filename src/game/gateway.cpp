@@ -69,7 +69,7 @@ void t_gateway::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_portal)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_portal)->play(get_sound_volume());
 	if (choices.empty())
 	{
 		ok_dialog(get_text("denied"), true, get_text("name"));
@@ -81,7 +81,7 @@ void t_gateway::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 
 	dialog = new t_dialog_teleporter_entrance(frame);
 	dialog->init_dialog(points, names, 0, get_text("Name"), get_text("Initial"));
-	dialog->run_modal(false);
+	dialog->run_modal();
 	play_music(music);
 
 	selected = dialog->get_selected_exit();

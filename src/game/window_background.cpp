@@ -95,13 +95,13 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	bottom_edge = rect.bottom - m_extent.height();
 	right_edge = rect.right - m_extent.width();
 
-	layer_window = new t_bitmap_layer_window(top_left, -origin, this, true);
+	layer_window = new t_bitmap_layer_window(top_left, -origin, this);
 	layer_window->move_to_back();
-	layer_window = new t_bitmap_layer_window(top_right, t_screen_point(right_edge, 0) - origin, this, true);
+	layer_window = new t_bitmap_layer_window(top_right, t_screen_point(right_edge, 0) - origin, this);
 	layer_window->move_to_back();
-	layer_window = new t_bitmap_layer_window(bottom_left, t_screen_point(0, bottom_edge) - origin, this, true);
+	layer_window = new t_bitmap_layer_window(bottom_left, t_screen_point(0, bottom_edge) - origin, this);
 	layer_window->move_to_back();
-	layer_window = new t_bitmap_layer_window(bottom_right, t_screen_point(right_edge, bottom_edge) - origin, this, true);
+	layer_window = new t_bitmap_layer_window(bottom_right, t_screen_point(right_edge, bottom_edge) - origin, this);
 	layer_window->move_to_back();
 
 	t_screen_rect window_rect;
@@ -116,7 +116,7 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	layer_window = 0;
 	while (point.y < end)
 	{
-		layer_window = new t_bitmap_layer_window(layer, point - offset, this, true);
+		layer_window = new t_bitmap_layer_window(layer, point - offset, this);
 		layer_window->move_to_back();
 		point.y += layer->get_height();
 	}
@@ -124,7 +124,7 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	{
 		window_rect = to_client(layer_window->get_screen_rect());
 		window_rect.bottom = bottom_left_rect.top + bottom_edge - origin.y;
-		layer_window->move(window_rect, true);
+		layer_window->move(window_rect);
 	}
 
 	// The right edge.
@@ -137,7 +137,7 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	layer_window = 0;
 	while (point.y < end)
 	{
-		layer_window = new t_bitmap_layer_window(layer, point - offset, this, true);
+		layer_window = new t_bitmap_layer_window(layer, point - offset, this);
 		layer_window->move_to_back();
 		point.y += layer->get_height();
 	}
@@ -145,7 +145,7 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	{
 		window_rect = to_client(layer_window->get_screen_rect());
 		window_rect.bottom = bottom_right_rect.top + bottom_edge - origin.y;
-		layer_window->move(window_rect, true);
+		layer_window->move(window_rect);
 	}
 
 	// The top edge.
@@ -158,7 +158,7 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	layer_window = 0;
 	while (point.x < end)
 	{
-		layer_window = new t_bitmap_layer_window(layer, point - offset, this, true);
+		layer_window = new t_bitmap_layer_window(layer, point - offset, this);
 		layer_window->move_to_back();
 		point.x += layer->get_width();
 	}
@@ -166,7 +166,7 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	{
 		window_rect = to_client(layer_window->get_screen_rect());
 		window_rect.right = top_right_rect.left + right_edge - origin.x;
-		layer_window->move(window_rect, true);
+		layer_window->move(window_rect);
 	}
 
 	// The bottom edge.
@@ -179,7 +179,7 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	layer_window = 0;
 	while (point.x < end)
 	{
-		layer_window = new t_bitmap_layer_window(layer, point - offset, this, true);
+		layer_window = new t_bitmap_layer_window(layer, point - offset, this);
 		layer_window->move_to_back();
 		point.x += layer->get_width();
 	}
@@ -187,7 +187,7 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	{
 		window_rect = to_client(layer_window->get_screen_rect());
 		window_rect.right = bottom_right_rect.left + right_edge - origin.x;
-		layer_window->move(window_rect, true);
+		layer_window->move(window_rect);
 	}
 
 	// The background, cut off at the right and at the bottom.
@@ -203,14 +203,14 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	{
 		for (point.x = background_rect.left; point.x < background_rect.right; point.x += layer->get_width())
 		{
-			layer_window = new t_bitmap_layer_window(layer, point - offset, this, true);
+			layer_window = new t_bitmap_layer_window(layer, point - offset, this);
 			layer_window->move_to_back();
 			window_rect = to_client(layer_window->get_screen_rect());
 			if (window_rect.right > background_rect.right)
 				window_rect.right = background_rect.right;
 			if (window_rect.bottom > background_rect.bottom)
 				window_rect.bottom = background_rect.bottom;
-			layer_window->move(window_rect, true);
+			layer_window->move(window_rect);
 		}
 	}
 	t_window::init(screen_rect);
@@ -221,21 +221,21 @@ void t_window_background::add_close_button(t_button* button, int result)
 {
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_window_background::close_click_result), result));
 	if (result == 0)
-		button->add_hotkey(t_key_event(k_key_escape, 0));
+		button->add_hotkey(t_key_event(k_key_escape));
 	else if (result == 1)
-		button->add_hotkey(t_key_event(k_key_enter, 0));
+		button->add_hotkey(t_key_event(k_key_enter));
 }
 
 // Dead in retail (never called):
 void t_window_background::close_click(t_button* button)
 {
-	close(true);
+	close();
 }
 
 void t_window_background::close_click_result(t_button* button, int result)
 {
 	m_modal_result = result;
-	close(true);
+	close();
 }
 
 VA(0x008ce5f0, 0xd3)

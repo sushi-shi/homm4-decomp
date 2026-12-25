@@ -481,7 +481,7 @@ std::string t_creature_stack::get_name(bool with_article, int count) const
 VA(0x00651720, 0x23)
 std::string t_creature_stack::get_army_name() const
 {
-	return get_name(false, -1);
+	return get_name(false);
 }
 
 int t_creature_stack::get_number() const

@@ -49,9 +49,9 @@ t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* fram
 	t_screen_point point(0, 0);
 
 	layer = m_bitmaps->find("background");
-	window = new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("title_scroll");
-	window = new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this);
 
 	t_screen_rect parent_rect;
 
@@ -66,10 +66,10 @@ t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* fram
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_quest_log_window::close_clicked));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	rect = m_bitmaps->find("title")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_quest_log);
 	text_window->set_justification(k_justify_center);
 
@@ -141,7 +141,7 @@ void t_quest_log_window::create_quests_windows()
 	background_offset -= m_bitmaps->find("text_background")->get_rect().top_left();
 	text_offset = m_bitmaps->find("quest_text")->get_rect().top_left() - m_bitmaps->find("quest_1")->get_rect().top_left();
 	layer = m_bitmaps->find("frame");
-	m_frame_window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	m_frame_window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	m_frame_window->set_visible(false);
 	frame_offset = layer->get_rect().top_left() - m_bitmaps->find("quest_1")->get_rect().top_left();
 	map_offset = m_bitmaps->find("mini_map")->get_rect().top_left() - m_bitmaps->find("quest_1")->get_rect().top_left();
@@ -153,13 +153,13 @@ void t_quest_log_window::create_quests_windows()
 		name = format_string("quest_%i", i);
 		point = m_bitmaps->find(name)->get_rect().top_left();
 		position = point + background_offset;
-		window = new t_bitmap_layer_window(background, position, this, true);
+		window = new t_bitmap_layer_window(background, position, this);
 
 		position = point + text_offset;
 		rect = m_bitmaps->find("quest_text")->get_rect();
 		rect -= m_bitmaps->find("quest_text")->get_rect().top_left();
 		rect += position;
-		text_window = new t_text_window(get_font(20), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+		text_window = new t_text_window(get_font(20), rect, this, "", t_pixel_24(0, 0, 0));
 		text_window->set_justification(k_justify_center);
 		m_text_windows.push_back(text_window);
 
@@ -180,8 +180,8 @@ void t_quest_log_window::create_quests_windows()
 		m_maps.push_back(map_window);
 
 		layer = m_bitmaps->find("frame");
-		window = new t_bitmap_layer_window(layer, frame_position - layer->get_rect().top_left(), this, true);
-		window = new t_bitmap_layer_window(marker, t_screen_point(0, 0), map_window, true);
+		window = new t_bitmap_layer_window(layer, frame_position - layer->get_rect().top_left(), this);
+		window = new t_bitmap_layer_window(marker, t_screen_point(0, 0), map_window);
 		m_markers.push_back(window);
 	}
 	if (m_quests.size() > k_visible_quests)
@@ -240,12 +240,12 @@ void t_quest_log_window::mini_map_clicked(t_button* button, int index)
 
 void t_quest_log_window::close_clicked(t_button* button)
 {
-	close(true);
+	close();
 }
 
 // Evidence: folded with the ordinary functions at 0x00840b10, so this one is no inline function.
 void t_quest_log_window::close_dialog()
 {
 	if (is_open())
-		close(true);
+		close();
 }

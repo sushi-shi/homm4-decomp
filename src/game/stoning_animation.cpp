@@ -69,7 +69,7 @@ t_freeze_animation::t_freeze_animation(t_combat_creature& creature)
 	: t_counted_idle_processor(10000 / get_combat_animation_speed()), t_counted_animation(creature.get_battlefield()),
 	  m_creature(creature)
 {
-	get_combat_sound(k_spell_frozen)->play(get_sound_volume(), false, false);
+	get_combat_sound(k_spell_frozen)->play(get_sound_volume());
 }
 
 VA(0x00879280, 0x12c)

@@ -97,7 +97,7 @@ void t_weekly_generator::activate_trigger(t_army* army, t_adv_map_point const& p
 		if (army->get_living_hero_count() == 0)
 		{
 			if (army->is_local_human())
-				ok_dialog(get_text("no_heroes"), true, "", false);
+				ok_dialog(get_text("no_heroes"));
 			return;
 		}
 		set_owner(army->get_owner_number());
@@ -125,11 +125,11 @@ void t_weekly_generator::activate_trigger(t_army* army, t_adv_map_point const& p
 			text = get_text("empty");
 		text = replace_keywords(text, m_production.amount, m_production.material);
 		text = replace_keywords(text, "%object_name", name);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-		dialog->run_modal(false);
+		dialog->open(get_dialog_bottom(point));
+		dialog->run_modal();
 	}
 	if (m_days_left == 0)
 		m_days_left = k_days_in_week;

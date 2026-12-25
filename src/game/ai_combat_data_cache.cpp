@@ -881,7 +881,7 @@ double t_ai_combat_data_cache::get_influence_weight(t_map_point_2d const& point)
 
 	t_battlefield&     battlefield = *m_battlefield;
 	t_combat_creature* creature = battlefield.get_acting_creature();
-	int                hits = creature->get_total_hits(false, k_spell_none);
+	int                hits = creature->get_total_hits();
 	double             value = creature->get_ai_value(hits);
 	double             result = get_lowest_value(m_influence_map, creature->get_footprint(), point);
 

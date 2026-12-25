@@ -44,23 +44,23 @@ t_treasure_chest_window::t_treasure_chest_window(t_window* parent, t_adv_treasur
 
 	layer = m_bitmaps->find("background");
 	origin = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 	m_background = new t_window(layer->get_rect() - origin, k_invisible, window);
 
 	layer = m_bitmaps->find("ok_button");
 	button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_treasure_chest_window::close_click));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 
 	create_buttons(origin);
 	create_labels(origin);
@@ -106,16 +106,16 @@ void t_treasure_chest_window::create_labels(t_screen_point origin)
 
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window =
-		new t_text_window(get_font(20), rect, this, m_chest->get_text("name"), t_pixel_24(0, 0, 0), false, false);
+		new t_text_window(get_font(20), rect, this, m_chest->get_text("name"), t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	layer = m_bitmaps->find("dialog_text");
 	rect = layer->get_rect();
 	text_window =
-		new t_text_window(get_font(20), rect, this, m_chest->get_text("Initial"), t_pixel_24(0, 0, 0), false, false);
+		new t_text_window(get_font(20), rect, this, m_chest->get_text("Initial"), t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	layer = m_bitmaps->find("ok_button");
 
@@ -123,18 +123,18 @@ void t_treasure_chest_window::create_labels(t_screen_point origin)
 	rect = layer->get_rect();
 	text = m_chest->get_text("gold");
 	text = replace_keywords(text, m_chest->get_gold(), k_gold);
-	text_window = new t_text_window(get_font(14), rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(14), rect, this, text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	layer = m_bitmaps->find("experience_label");
 	rect = layer->get_rect();
 	text = m_chest->get_text("experience");
 	amount = format_string("%i", m_chest->get_gold() - k_gold_minus_experience);
 	text = replace_keywords(text, "%experience", amount);
-	text_window = new t_text_window(get_font(14), rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(14), rect, this, text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 }
 
 VA(0x008c8c80, 0x22)
@@ -157,5 +157,5 @@ void t_treasure_chest_window::gold_change(t_button* button)
 
 void t_treasure_chest_window::close_click(t_button* button)
 {
-	close(true);
+	close();
 }

@@ -392,7 +392,7 @@ void t_attack::resolve()
 		    && (m_attacker->has_ability(k_ability_stunning) && !m_is_ranged
 		        || m_attacker->has_ability(k_ability_ranged_stun) && m_is_ranged))
 		{
-			int  hits = target->get_total_hits(false, k_spell_none) + m_damage;
+			int  hits = target->get_total_hits() + m_damage;
 			long attacker_id = m_attacker->get_creature_id();
 			long target_id = target->get_creature_id();
 

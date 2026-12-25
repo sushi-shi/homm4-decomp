@@ -111,11 +111,11 @@ void t_window::init(t_screen_rect const& rect)
 	{
 		g_main_window = this;
 		g_modal_window = this;
-		move(get_main_window_rect(), true);
+		move(get_main_window_rect());
 	}
 	else
 	{
-		move(rect, true);
+		move(rect);
 		m_parent->add_child(this);
 	}
 	m_is_open = true;
@@ -201,10 +201,10 @@ void t_window::move_screen_rect(t_screen_rect const& rect, bool move_children)
 	if (move_children)
 	{
 		for (child = m_children.begin(); child != m_children.end(); child++)
-			(*child)->move(to_client((*child)->m_screen_rect + distance), true);
+			(*child)->move(to_client((*child)->m_screen_rect + distance));
 	}
 	if (m_drop_shadow != 0)
-		m_drop_shadow->move(m_parent->to_client(m_screen_rect + t_screen_point(k_drop_shadow_distance, k_drop_shadow_distance)), true);
+		m_drop_shadow->move(m_parent->to_client(m_screen_rect + t_screen_point(k_drop_shadow_distance, k_drop_shadow_distance)));
 	if (m_is_open)
 	{
 		if (old_rect.width() != new_rect.width() || old_rect.height() != new_rect.height())
@@ -285,7 +285,7 @@ void t_window::close_children()
 	}
 	if (m_drop_shadow != 0)
 	{
-		m_drop_shadow->close(true);
+		m_drop_shadow->close();
 		m_drop_shadow = 0;
 	}
 	m_children.clear();
@@ -853,7 +853,7 @@ void t_window::close_help_balloon()
 {
 	if (g_help_balloon == 0)
 		return;
-	g_help_balloon->close(true);
+	g_help_balloon->close();
 	g_help_balloon = 0;
 }
 
@@ -1040,7 +1040,7 @@ void t_window::cancel_drag()
 {
 	if (g_drag_object == 0)
 		return;
-	g_drag_object->close(true);
+	g_drag_object->close();
 	g_drag_object = 0;
 	t_game_application::update_cursor();
 }
@@ -1199,5 +1199,5 @@ void t_window::fit_to_parent_rect()
 		rect += t_screen_point(parent_rect.right - rect.right, 0);
 	if (rect.left < 0)
 		rect -= t_screen_point(rect.left, 0);
-	move(rect, true);
+	move(rect);
 }

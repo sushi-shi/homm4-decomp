@@ -219,7 +219,7 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 	}
 	else
 		put(*message, false);
-	return get_network_manager()->send(player_id, message, false, true);
+	return get_network_manager()->send(player_id, message);
 }
 
 VA(0x007a6000, 0x749)
@@ -299,7 +299,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		window = new t_combat_window(context.get(), frame, dampener_bonuses, &escape_data, castle_level, town_type,
 		                             place == k_place_town, place == k_place_garrison, boat_types[0], boat_types[1], seed);
 		window->start();
-		window->run_modal(false);
+		window->run_modal();
 		t_game_application::set_cursor_visible(context->was_cursor_visible());
 	}
 	frame->set_in_combat(false);
@@ -330,7 +330,7 @@ bool send_combat_results(unsigned long player_id, t_creature_array** armies, t_c
 		if (!artifact->write(*message))
 			return false;
 	}
-	return get_network_manager()->send(player_id, message, false, true);
+	return get_network_manager()->send(player_id, message);
 }
 
 VA(0x007a6a70, 0x39a)

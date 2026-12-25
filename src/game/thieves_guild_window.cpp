@@ -53,7 +53,7 @@ t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adven
 	t_text_window*        text_window;
 
 	layer = m_bitmaps->find("background");
-	new t_bitmap_layer_window(layer, origin, this, true);
+	new t_bitmap_layer_window(layer, origin, this);
 
 	t_screen_rect parent_rect;
 
@@ -66,32 +66,32 @@ t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adven
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_thieves_guild_window::ok_clicked));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	rect = m_bitmaps->find("title")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_title);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("text")->get_rect();
-	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_introduction);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("town_text")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_towns);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("army_text")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_armies);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("income_text")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_income);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	show_town_bars(map);
 	show_army_bars(map);
@@ -317,7 +317,7 @@ static void close_bars(t_window_list& bars)
 	t_window_list::iterator bar;
 
 	for (bar = bars.begin(); bar != bars.end(); bar++)
-		(*bar)->close(true);
+		(*bar)->close();
 	bars.clear();
 }
 
@@ -345,7 +345,7 @@ void t_thieves_guild_window::on_towns_changed()
 
 void t_thieves_guild_window::ok_clicked(t_button* button)
 {
-	close(true);
+	close();
 }
 
 // Evidence: folded with t_scenario_info_window::close_dialog.

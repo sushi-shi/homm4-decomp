@@ -135,7 +135,7 @@ void play_sound(t_spell spell)
 	t_cached_ptr<t_sound> sound = get_combat_sound(spell);
 
 	if (sound.get() != 0)
-		sound->play(get_sound_volume(), false, false);
+		sound->play(get_sound_volume());
 }
 
 // The player chooses the army that the mire slows down.
@@ -332,7 +332,7 @@ bool t_adventure_frame::cast_healing(t_creature_array& army, int caster, t_spell
 		t_counted_ptr<t_dialog_healing_target> dialog;
 
 		dialog = new t_dialog_healing_target(this, heroes, data.spell, this);
-		if (!dialog->run_modal(false))
+		if (!dialog->run_modal())
 			return false;
 		target = dialog->get_target();
 	}
@@ -385,7 +385,7 @@ bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellboo
 		t_counted_ptr<t_dialog_mana_target> dialog;
 
 		dialog = new t_dialog_mana_target(this, heroes, data.spell, this);
-		if (!dialog->run_modal(false))
+		if (!dialog->run_modal())
 			return false;
 		target = dialog->get_target();
 	}
@@ -517,7 +517,7 @@ bool t_adventure_frame::cast_targeted_adventure_spell(t_creature_array& army, in
 		t_counted_ptr<t_dialog_adv_spell_target> dialog;
 
 		dialog = new t_dialog_adv_spell_target(this, heroes, data.spell, this);
-		if (!dialog->run_modal(false))
+		if (!dialog->run_modal())
 			return false;
 		target = dialog->get_target();
 	}

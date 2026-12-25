@@ -47,14 +47,14 @@ void t_adv_keymaster_tent::activate_trigger(t_army* army, t_adv_map_point const&
 	if (!player->is_computer())
 	{
 		stop_music();
-		get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume(), false, false);
+		get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume());
 	}
 	if (player->has_key(get_guard_color()))
 	{
 		if (player->is_computer())
 			return;
 		text = get_text("Empty");
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
@@ -64,10 +64,10 @@ void t_adv_keymaster_tent::activate_trigger(t_army* army, t_adv_map_point const&
 
 	t_basic_dialog* dialog = new t_basic_dialog(0);
 
-	dialog->set_text(get_text("Initial"), k_justify_center);
+	dialog->set_text(get_text("Initial"));
 	dialog->add_ok_button();
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-	dialog->run_modal(false);
+	dialog->open(get_dialog_bottom(point));
+	dialog->run_modal();
 	play_music(music);
 }
 

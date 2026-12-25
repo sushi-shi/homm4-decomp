@@ -28,20 +28,20 @@ t_button::t_button(t_cached_ptr<t_button_bitmaps>& bitmaps, t_screen_point point
 	if (bitmaps != 0)
 	{
 		if (bitmaps->get_up_bitmap() != 0)
-			m_released_image = new t_bitmap_layer_window(bitmaps->get_up_bitmap(), t_screen_point(0, 0), this, true);
+			m_released_image = new t_bitmap_layer_window(bitmaps->get_up_bitmap(), t_screen_point(0, 0), this);
 		m_released_rect = bitmaps->get_up_rect();
 		if (bitmaps->get_down_bitmap() != 0)
-			m_pressed_image = new t_bitmap_layer_window(bitmaps->get_down_bitmap(), t_screen_point(0, 0), this, true);
+			m_pressed_image = new t_bitmap_layer_window(bitmaps->get_down_bitmap(), t_screen_point(0, 0), this);
 		m_pressed_rect = bitmaps->get_down_rect();
 		if (bitmaps->get_highlighted_bitmap() != 0)
-			m_highlighted_image = new t_bitmap_layer_window(bitmaps->get_highlighted_bitmap(), t_screen_point(0, 0), this, true);
+			m_highlighted_image = new t_bitmap_layer_window(bitmaps->get_highlighted_bitmap(), t_screen_point(0, 0), this);
 		m_highlighted_rect = bitmaps->get_highlighted_rect();
 		if (bitmaps->get_highlighted_pressed_bitmap() != 0)
 			m_highlighted_pressed_image
-				= new t_bitmap_layer_window(bitmaps->get_highlighted_pressed_bitmap(), t_screen_point(0, 0), this, true);
+				= new t_bitmap_layer_window(bitmaps->get_highlighted_pressed_bitmap(), t_screen_point(0, 0), this);
 		m_highlighted_pressed_rect = bitmaps->get_highlighted_pressed_rect();
 		if (bitmaps->get_disabled_bitmap() != 0)
-			m_disabled_image = new t_bitmap_layer_window(bitmaps->get_disabled_bitmap(), t_screen_point(0, 0), this, true);
+			m_disabled_image = new t_bitmap_layer_window(bitmaps->get_disabled_bitmap(), t_screen_point(0, 0), this);
 		m_disabled_rect = bitmaps->get_disabled_rect();
 	}
 
@@ -131,7 +131,7 @@ bool t_button::key_down(t_key_event event)
 	{
 		m_is_pressed = false;
 		set_image();
-		get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume(), false, false);
+		get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 		m_click_handler(this);
 		return true;
 	}
@@ -151,7 +151,7 @@ void t_button::left_button_down(t_mouse_event const& event)
 		return;
 	m_is_pressed = true;
 	set_image();
-	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 	m_down_click_handler(this);
 }
 
@@ -327,11 +327,10 @@ void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_p
 			rect = m_disabled_image->to_screen(m_disabled_rect);
 			font = get_font(rect.height());
 		}
-		m_disabled_text = new t_text_window(font, m_disabled_image->to_client(rect), m_disabled_image, text.c_str(), disabled_color,
-		                                    false, false);
+		m_disabled_text = new t_text_window(font, m_disabled_image->to_client(rect), m_disabled_image, text.c_str(), disabled_color);
 		m_disabled_text->set_drop_shadow(has_drop_shadow, drop_shadow_color);
-		m_disabled_text->set_center_vertical(true);
-		m_disabled_text->set_center_horizontal(true);
+		m_disabled_text->set_center_vertical();
+		m_disabled_text->set_center_horizontal();
 	}
 	if (m_released_image != 0)
 	{
@@ -341,10 +340,10 @@ void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_p
 			font = get_font(rect.height());
 		}
 		m_released_text
-			= new t_text_window(font, m_released_image->to_client(rect), m_released_image, text.c_str(), color, false, false);
+			= new t_text_window(font, m_released_image->to_client(rect), m_released_image, text.c_str(), color);
 		m_released_text->set_drop_shadow(has_drop_shadow, drop_shadow_color);
-		m_released_text->set_center_vertical(true);
-		m_released_text->set_center_horizontal(true);
+		m_released_text->set_center_vertical();
+		m_released_text->set_center_horizontal();
 	}
 	if (m_highlighted_image != 0)
 	{
@@ -354,10 +353,10 @@ void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_p
 			font = get_font(rect.height());
 		}
 		m_highlighted_text = new t_text_window(font, m_highlighted_image->to_client(rect), m_highlighted_image, text.c_str(),
-		                                       highlighted_color, false, false);
+		                                       highlighted_color);
 		m_highlighted_text->set_drop_shadow(has_drop_shadow, drop_shadow_color);
-		m_highlighted_text->set_center_vertical(true);
-		m_highlighted_text->set_center_horizontal(true);
+		m_highlighted_text->set_center_vertical();
+		m_highlighted_text->set_center_horizontal();
 	}
 	if (m_highlighted_pressed_image != 0)
 	{
@@ -367,10 +366,10 @@ void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_p
 			font = get_font(rect.height());
 		}
 		m_highlighted_pressed_text = new t_text_window(font, m_highlighted_pressed_image->to_client(rect), m_highlighted_pressed_image,
-		                                               text.c_str(), highlighted_color, false, false);
+		                                               text.c_str(), highlighted_color);
 		m_highlighted_pressed_text->set_drop_shadow(has_drop_shadow, drop_shadow_color);
-		m_highlighted_pressed_text->set_center_vertical(true);
-		m_highlighted_pressed_text->set_center_horizontal(true);
+		m_highlighted_pressed_text->set_center_vertical();
+		m_highlighted_pressed_text->set_center_horizontal();
 	}
 	if (m_pressed_image != 0)
 	{
@@ -380,10 +379,10 @@ void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_p
 			font = get_font(rect.height());
 		}
 		m_pressed_text
-			= new t_text_window(font, m_pressed_image->to_client(rect), m_pressed_image, text.c_str(), color, false, false);
+			= new t_text_window(font, m_pressed_image->to_client(rect), m_pressed_image, text.c_str(), color);
 		m_pressed_text->set_drop_shadow(has_drop_shadow, drop_shadow_color);
-		m_pressed_text->set_center_vertical(true);
-		m_pressed_text->set_center_horizontal(true);
+		m_pressed_text->set_center_vertical();
+		m_pressed_text->set_center_horizontal();
 	}
 }
 
@@ -401,34 +400,34 @@ void set_button_layers(t_button* button, t_cached_ptr<t_bitmap_group> group, std
 		return;
 	rect = layer->get_rect();
 	origin = button->get_screen_rect().top_left() - rect.top_left();
-	window = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+	window = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 	button->set_released_image(window);
 	layer = group->find(name + "_pressed");
 	if (layer != 0)
 	{
 		point = origin - button->get_screen_rect().top_left();
-		window = new t_bitmap_layer_window(layer, point, button, true);
+		window = new t_bitmap_layer_window(layer, point, button);
 		button->set_pressed_image(window);
 	}
 	layer = group->find(name + "_disabled");
 	if (layer != 0)
 	{
 		point = origin - button->get_screen_rect().top_left();
-		window = new t_bitmap_layer_window(layer, point, button, true);
+		window = new t_bitmap_layer_window(layer, point, button);
 		button->set_disabled_image(window);
 	}
 	layer = group->find(name + "_highlighted");
 	if (layer != 0)
 	{
 		point = origin - button->get_screen_rect().top_left();
-		window = new t_bitmap_layer_window(layer, point, button, true);
+		window = new t_bitmap_layer_window(layer, point, button);
 		button->set_highlighted_image(window);
 	}
 	layer = group->find(name + "_highlighted_pressed");
 	if (layer != 0)
 	{
 		point = origin - button->get_screen_rect().top_left();
-		window = new t_bitmap_layer_window(layer, point, button, true);
+		window = new t_bitmap_layer_window(layer, point, button);
 		button->set_highlighted_pressed_image(window);
 	}
 }

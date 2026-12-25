@@ -93,7 +93,7 @@ t_combat_results_dialog::t_combat_results_dialog(t_window* window, t_creature_ar
                                                  t_creature_array* losses, t_combat_result result, bool in_town,
                                                  t_counted_ptr<t_creature_stack> (&leaders)[2],
                                                  t_combat_escape_data const& escape_data)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0, true)
+	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0)
 {
 	m_window = window;
 	m_result = result;
@@ -122,10 +122,10 @@ t_text_window* t_combat_results_dialog::add_text(std::string const& text, std::s
 		font = get_font(size);
 	else
 		font = get_font(rect.height() / size);
-	window = new t_text_window(font, rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(font, rect, this, text, t_pixel_24(0, 0, 0));
 	window->set_justification(k_justify_center);
 	if (center_vertical)
-		window->set_center_vertical(true);
+		window->set_center_vertical();
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	return window;
 }
@@ -141,7 +141,7 @@ void t_combat_results_dialog::create_buttons()
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_combat_results_dialog::ok_clicked));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 }
 
 static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creature const* creature, int size, bool as_living)
@@ -150,7 +150,7 @@ static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creatur
 
 	portrait = creature->get_portrait(size, as_living);
 	window->set_bitmap(portrait, false);
-	window->set_help_balloon_text(creature->get_name(false, -1));
+	window->set_help_balloon_text(creature->get_name(false));
 }
 
 VA(0x006aa620, 0x841)
@@ -176,9 +176,9 @@ void t_combat_results_dialog::create_icons()
 	if (m_leaders[!winner] != 0)
 		set_creature(portrait, m_leaders[!winner], k_large_portrait_size, true);
 	layer = m_bitmaps->find("winner_frame");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("loser_frame");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("winner_rings");
 	rect = layer->get_rect();
 	origin.x = rect.left;
@@ -201,7 +201,7 @@ void t_combat_results_dialog::create_icons()
 	}
 	layer = m_bitmaps->find("cut_scene_frame");
 	origin.x = origin.y = 0;
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 }
 
 // Dead in retail (never used): the sounds.
@@ -383,16 +383,16 @@ void t_combat_results_dialog::initialize(t_combat_escape_data const& escape_data
 
 	set_bitmap(layer, false);
 	rect += t_screen_point((get_parent()->get_width() - rect.width()) / 2, (get_parent()->get_height() - rect.height()) / 2);
-	move(rect, true);
+	move(rect);
 	set_drop_shadow(true);
 
 	std::string text;
 
 	layer = m_bitmaps->find("title");
 	rect = layer->get_rect();
-	m_title = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
-	m_title->set_center_horizontal(true);
-	m_title->set_center_vertical(true);
+	m_title = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0));
+	m_title->set_center_horizontal();
+	m_title->set_center_vertical();
 	m_title->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	create_text(escape_data);
 	create_icons();
@@ -401,5 +401,5 @@ void t_combat_results_dialog::initialize(t_combat_escape_data const& escape_data
 
 void t_combat_results_dialog::ok_clicked(t_button* button)
 {
-	close(true);
+	close();
 }

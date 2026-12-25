@@ -1747,7 +1747,7 @@ bool t_adventure_map::read_defeated_heroes(std::streambuf& stream, int version)
 		if (!hero->read(stream))
 			return false;
 		m_defeated_heroes[i] = hero;
-		add_mapped_name(hero->get_name(false, -1), hero.get());
+		add_mapped_name(hero->get_name(false), hero.get());
 	}
 	return true;
 }
@@ -1887,9 +1887,9 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_enter_password);
 
 			put<char>(*message, color);
-			if (!get_network_manager()->send(players->get_network_id(color), message, false, true))
+			if (!get_network_manager()->send(players->get_network_id(color), message))
 			{
-				ok_dialog(k_text_communications_failure, true, "", false);
+				ok_dialog(k_text_communications_failure);
 				throw t_read_failure_no_message();
 			}
 		}
@@ -1907,17 +1907,17 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 			{
 				t_counted_ptr<t_dialog_password> dialog = new t_dialog_password(false, color, 0);
 
-				if (!dialog->run_modal(false))
+				if (!dialog->run_modal())
 				{
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_canceled);
 
 					put<char>(*message, color);
-					get_network_manager()->send(0, message, false, true);
+					get_network_manager()->send(0, message);
 					throw t_read_failure_no_message();
 				}
 				password = dialog->get_password();
 				if (password != player->get_password())
-					ok_dialog(k_text_password_incorrect, true, "", false);
+					ok_dialog(k_text_password_incorrect);
 			} while (password != player->get_password());
 		}
 	}
@@ -5634,7 +5634,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	{
 		terrain.clear_buffer();
 
-		t_deflate_filter filter(terrain, k_default_compression);
+		t_deflate_filter filter(terrain);
 
 		write_terrain_map(filter);
 		filter.pubsync();
@@ -5642,7 +5642,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	{
 		shroud.clear_buffer();
 
-		t_deflate_filter filter(shroud, k_default_compression);
+		t_deflate_filter filter(shroud);
 
 		write_shroud_transition_maps(filter);
 		filter.pubsync();
@@ -5664,12 +5664,12 @@ bool t_adventure_map::use_replay_shroud()
 		return false;
 	terrain.reset_for_read();
 
-	t_inflate_filter terrain_filter(terrain, k_default_compression);
+	t_inflate_filter terrain_filter(terrain);
 
 	read_terrain_map(terrain_filter, m_event_header.version);
 	shroud.reset_for_read();
 
-	t_inflate_filter shroud_filter(shroud, k_default_compression);
+	t_inflate_filter shroud_filter(shroud);
 
 	read_shroud_transition_maps(shroud_filter, m_event_header.version);
 	return true;
@@ -5684,7 +5684,7 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	t_memory_buffer buffer;
 
 	{
-		t_deflate_filter filter(buffer, k_default_compression);
+		t_deflate_filter filter(buffer);
 
 		write(filter, handler, 0);
 		filter.pubsync();
@@ -5694,14 +5694,14 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	buffer.reset_for_read();
 
 	t_saved_game_header header;
-	t_inflate_filter    header_filter(buffer, k_default_compression);
+	t_inflate_filter    header_filter(buffer);
 
 	if (!::read(header_filter, header, handler))
 		return 0;
 	m_event_header = header;
 	buffer.reset_for_read();
 
-	t_inflate_filter               filter(buffer, k_default_compression);
+	t_inflate_filter               filter(buffer);
 	t_counted_ptr<t_adventure_map> map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed,
 	                                                         header.difficulty, header.turn_duration, m_guards_can_move,
 	                                                         header.expansion);
@@ -5755,7 +5755,7 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 		put<int>(*message, event->get_event_type());
 		if (!event->write(*message))
 			return;
-		get_network_manager()->send(0, message, false, true);
+		get_network_manager()->send(0, message);
 	}
 }
 

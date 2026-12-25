@@ -419,7 +419,7 @@ void t_abstract_combat_creature::record_losses(t_creature_array* losses) const
 	if (get_hero() != 0)
 		army.add(stack, -1);
 	else
-		army.add(get_creature_type(), count, -1);
+		army.add(get_creature_type(), count);
 }
 
 VA(0x0040d180, 0x26)

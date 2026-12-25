@@ -58,17 +58,17 @@ void t_dialog_garrison::init_dialog(t_army* army, t_ownable_garrisonable_adv_obj
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
 
-	new t_bitmap_layer_window(layer, origin, this, true);
+	new t_bitmap_layer_window(layer, origin, this);
 	create_garrison_window();
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 
-	t_text_window* window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0), false, false);
+	t_text_window* window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0));
 
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text")->get_rect() + origin;
-	window = new t_text_window(get_font(18), rect, this, message, t_pixel_24(0, 0, 0), false, false);
-	window->set_center_horizontal(true);
+	window = new t_text_window(get_font(18), rect, this, message, t_pixel_24(0, 0, 0));
+	window->set_center_horizontal();
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	t_help_block const& help = get_help_block("shared");
@@ -79,7 +79,7 @@ void t_dialog_garrison::init_dialog(t_army* army, t_ownable_garrisonable_adv_obj
 
 	button->set_click_handler(bound_handler(*this, &t_dialog_garrison::close_click));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
@@ -122,14 +122,14 @@ void t_dialog_garrison::create_garrison_window()
 	if (m_army.get())
 	{
 		m_army_window = new t_creature_array_window(position, &m_army->get_creatures(), t_creature_array_window::k_layout_lower, 0,
-		                                            this, m_frame, true, true);
+		                                            this, m_frame, true);
 		m_army_window->set_double_click_handler(bound_handler(*this, &t_dialog_garrison::creature_double_click));
 		layout = t_creature_array_window::k_layout_upper;
 
 		t_screen_rect button_rect = m_bitmaps->find("split_button")->get_rect();
 
 		m_split_button = new t_toggle_button(g_divide_button.get(), button_rect.top_left(), this, false, "");
-		m_split_button->add_hotkey(t_key_event(k_hotkey_split.c_str()[0], 0));
+		m_split_button->add_hotkey(t_key_event(k_hotkey_split.c_str()[0]));
 		button_rect = m_bitmaps->find("move_up")->get_rect();
 		move_up_button = new t_button(k_move_up_button.get(), button_rect.top_left(), this, "");
 		move_up_button->set_click_handler(bound_handler(*this, &t_dialog_garrison::move_up_clicked));
@@ -143,7 +143,7 @@ void t_dialog_garrison::create_garrison_window()
 		t_bitmap_layer* layer = m_bitmaps->find("Single_Row_Background");
 
 		if (layer != 0)
-			new t_bitmap_layer_window(layer, origin, this, true);
+			new t_bitmap_layer_window(layer, origin, this);
 		layout = t_creature_array_window::k_layout_single;
 
 		t_screen_rect button_rect = m_bitmaps->find("single_split_button")->get_rect();
@@ -151,7 +151,7 @@ void t_dialog_garrison::create_garrison_window()
 		m_split_button = new t_toggle_button(g_divide_single_button.get(), button_rect.top_left(), this, false, "");
 	}
 	m_split_button->set_click_handler(bound_handler(*this, &t_dialog_garrison::split_clicked));
-	m_garrison_window = new t_creature_array_window(rect.top_left(), m_garrison, layout, 0, this, m_frame, true, true);
+	m_garrison_window = new t_creature_array_window(rect.top_left(), m_garrison, layout, 0, this, m_frame, true);
 	m_garrison_window->set_double_click_handler(bound_handler(*this, &t_dialog_garrison::creature_double_click));
 
 	int army_owner = player_number;
@@ -204,7 +204,7 @@ void t_dialog_garrison::close_click(t_button* button)
 
 			if (m_garrison->find_adjacent_space(point, *m_army))
 			{
-				close(true);
+				close();
 				is_closed = true;
 
 				t_counted_ptr<t_adventure_map> map = m_frame->get_map();
@@ -224,7 +224,7 @@ void t_dialog_garrison::close_click(t_button* button)
 		m_frame->update_army(m_army);
 	}
 	if (!is_closed)
-		close(true);
+		close();
 	m_garrison->update_state();
 	if (m_army.get())
 	{
@@ -295,10 +295,10 @@ void t_dialog_garrison::creature_double_click(t_creature_array_window* window, i
 	t_counted_ptr<t_army_dialog_garrison> dialog(
 		new t_army_dialog_garrison(m_garrison, m_army, m_frame, window->get_army(), slot));
 
-	dialog->run_modal(false);
-	m_garrison_window->update(false);
+	dialog->run_modal();
+	m_garrison_window->update();
 	if (m_army_window.get())
-		m_army_window->update(false);
+		m_army_window->update();
 }
 
 VA(0x006b8910, 0x63)

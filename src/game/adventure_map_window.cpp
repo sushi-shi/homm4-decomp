@@ -334,7 +334,7 @@ void t_adventure_map_window::update_cursor(t_screen_point point)
 	t_mouse_window* cursor = get_new_cursor(point);
 
 	if (cursor != get_cursor(false))
-		set_cursor(cursor, true);
+		set_cursor(cursor);
 }
 
 VA(0x004f6a40, 0x71)

@@ -292,7 +292,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 				t_counted_ptr<t_network_message> question = new t_network_message(k_message_quick_combat_question);
 				t_quick_combat_response_listener listener(defending_player->get_network_id());
 
-				if (!get_network_manager()->send(defending_player->get_network_id(), question, false, true))
+				if (!get_network_manager()->send(defending_player->get_network_id(), question))
 					is_quick_combat = true;
 				else
 				{
@@ -393,7 +393,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 				window = new t_combat_window(&context, 0, &escape_data, seed);
 				window->start();
-				window->run_modal(false);
+				window->run_modal();
 				result = window->get_result();
 				new_army = window->get_new_army_ptr();
 			}
@@ -410,7 +410,7 @@ void send_quick_combat_response(t_network_message* question)
 		t_counted_ptr<t_network_message> response = new t_network_message(k_message_quick_combat_response);
 
 		put(*response, use_quick_combat());
-		get_network_manager()->send(question->get_sender_id(), response, false, true);
+		get_network_manager()->send(question->get_sender_id(), response);
 	}
 	catch (std::exception& error)
 	{

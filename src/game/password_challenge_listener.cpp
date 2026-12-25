@@ -54,10 +54,10 @@ bool t_password_challenge_listener::wait_for_passwords()
 	if (!is_finished())
 	{
 		m_dialog = new t_basic_dialog(0);
-		m_dialog->set_text(k_waiting_for_remote_player, k_justify_center);
+		m_dialog->set_text(k_waiting_for_remote_player);
 		m_dialog->add_cancel_button();
-		m_dialog->open(false);
-		m_dialog->run_modal(false);
+		m_dialog->open();
+		m_dialog->run_modal();
 	}
 	if (is_canceled())
 		return false;
@@ -95,7 +95,7 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 				{
 					m_is_canceled = true;
 					if (m_dialog != 0 && m_dialog->is_open())
-						m_dialog->close(true);
+						m_dialog->close();
 					break;
 				}
 			}
@@ -111,28 +111,28 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 			{
 				entry->second.has_answered = true;
 				if (is_finished() && m_dialog != 0 && m_dialog->is_open())
-					m_dialog->close(true);
+					m_dialog->close();
 			}
 			else
 			{
 				t_counted_ptr<t_network_message> answer = new t_network_message(k_message_wrong_password);
 
 				put<unsigned char>(*answer, color);
-				get_network_manager()->send(entry->second.network_id, answer, false, true);
+				get_network_manager()->send(entry->second.network_id, answer);
 			}
 			return true;
 		case k_message_password_canceled:
 			m_is_canceled = true;
 			if (m_dialog != 0 && m_dialog->is_open())
-				m_dialog->close(true);
+				m_dialog->close();
 		}
 	}
 	catch (...)
 	{
 		m_is_canceled = true;
 		if (m_dialog != 0 && m_dialog->is_open())
-			m_dialog->close(true);
-		ok_dialog(k_text_communications_failure, true, "", false);
+			m_dialog->close();
+		ok_dialog(k_text_communications_failure);
 	}
 	return false;
 }

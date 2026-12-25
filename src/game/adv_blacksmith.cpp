@@ -71,8 +71,8 @@ void t_adv_blacksmith_base::activate_trigger(t_army* army, t_adv_map_point const
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_marketplace)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_marketplace)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 	frame->update_funds();
 }
@@ -321,7 +321,7 @@ t_adv_conservatory::t_adv_conservatory(std::string const& model_name)
 {
 	if (get_installed_expansion() < 1)
 	{
-		ok_dialog(k_map_needs_addition, true);
+		ok_dialog(k_map_needs_addition);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 	m_allowed_spells.set();
@@ -434,7 +434,7 @@ t_adv_random_conservatory::t_adv_random_conservatory(std::string const& model_na
 {
 	if (get_installed_expansion() < 2)
 	{
-		ok_dialog(k_map_needs_second_addition, true);
+		ok_dialog(k_map_needs_second_addition);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 	m_allowed_spells.set();

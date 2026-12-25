@@ -112,9 +112,9 @@ t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, 
 
 		if (count < 1)
 			continue;
-		resurrected.add(losses[i].get_creature_type(), count, -1);
+		resurrected.add(losses[i].get_creature_type(), count);
 		if (add_to_army)
-			army.add(losses[i].get_creature_type(), count, -1);
+			army.add(losses[i].get_creature_type(), count);
 	}
 	return hero;
 }
@@ -190,7 +190,7 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 		count = number;
 	if (count <= 0)
 		return;
-	raised.add(type, count, -1);
+	raised.add(type, count);
 }
 
 DATA(0x00ac1998)
@@ -204,10 +204,10 @@ void show_prisoner_message(std::string const& heroes, std::string const& town)
 
 	message = replace_keywords(k_text_prisoner, "%heroes", heroes, "%town", town);
 	dialog = new t_basic_dialog(0);
-	dialog->set_text(message, k_justify_center);
+	dialog->set_text(message);
 	dialog->add_ok_button();
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
 VA(0x007fc030, 0x171)
@@ -288,7 +288,7 @@ static void show_combat_results(t_creature_array** armies, bool is_defender, t_c
 
 	stop_music();
 	dialog = new t_combat_results_dialog(window, armies, is_defender, losses, result, in_town, leaders, escape_data);
-	dialog->run_modal(false);
+	dialog->run_modal();
 	play_music(music);
 }
 
@@ -325,7 +325,7 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 
 		t_player& receiver = map->get_player(player_numbers[1]);
 
-		if (!get_network_manager()->send(receiver.get_network_id(), message, false, true))
+		if (!get_network_manager()->send(receiver.get_network_id(), message))
 			return;
 	}
 	catch (std::exception& error)
@@ -498,7 +498,7 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
 				t_counted_ptr<t_dialog_booty> dialog = new t_dialog_booty(window, map->get_map_window()->get_frame(), *winner,
 				                                                          artifacts, k_text_booty_title, text);
 
-				dialog->run_modal(false);
+				dialog->run_modal();
 			}
 			else if (!send_booty(winner_player, *winner, artifacts, map->get_map_window()->get_frame()))
 				auto_distribute_booty(*winner, artifacts);
@@ -727,7 +727,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 		town->add_prisoner(&prisoner);
 		if (!is_first)
 			heroes = heroes + ", ";
-		heroes = heroes + hero->get_name(false, -1);
+		heroes = heroes + hero->get_name(false);
 		loser.clear(i);
 		is_first = false;
 	}
@@ -755,7 +755,7 @@ static void send_prisoner_message(t_player* player, std::string const& heroes, s
 	{
 		if (!write_string16(*message, heroes) || !write_string16(*message, town))
 			return;
-		if (!get_network_manager()->send(player->get_network_id(), message, false, true))
+		if (!get_network_manager()->send(player->get_network_id(), message))
 			return;
 	}
 	catch (std::exception& error)
@@ -892,7 +892,7 @@ static void post_combat_victor(t_creature_array& army, t_player* player, t_creat
 				if (!undead.empty())
 					dialog->set_necromancy(necromancer, &undead[0]);
 				dialog->open();
-				dialog->run_modal(false);
+				dialog->run_modal();
 			}
 			else
 				send_necromancy_results(player, healer, resurrected, necromancer, undead);

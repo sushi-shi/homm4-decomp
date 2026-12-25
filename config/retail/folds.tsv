@@ -999,6 +999,7 @@ rva	name	reason
 0x4e120	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@ABV01@@Z	equal bodies and references; the copy that was kept stands in adv_object_model
 0x4e7b0	??1?$t_abstract_cache@Vt_adv_object_model@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_model_cache
 0x4e7b0	??1?$t_resource_cache@Vt_adv_object_model@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_model_cache
+0x4f610	??_G?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@UAEPAXI@Z	equal bodies and references; both copies are in this unit, and the one that was kept has the place of this one
 0x500a0	??1?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_strings
 0x51600	??A?$vector@Vt_major_type_strings@?%C:\Work\game\adv_object_strings.cpp2209617094@@V?$allocator@Vt_major_type_strings@?%C:\Work\game\adv_object_strings.cpp2209617094@@@std@@@std@@QBEABVt_major_type_strings@?%C:\Work\game\adv_object_strings.cpp2209617094@@I@Z	equal bodies and references; the copy that was kept stands in adv_object_strings
 0x535d0	??1?$t_abstract_cache@Vt_table@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_strings
@@ -2061,6 +2062,7 @@ rva	name	reason
 0x12b4c0	??_E?$t_bound_handler_2@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in army_dialog
 0x12b4c0	??_E?$t_bound_handler_2@Vt_dialog_garrison@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in army_dialog
 0x12b4c0	??_E?$t_handler_base_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in army_dialog
+0x12b4c0	??_G?$t_handler_base_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAEPAXI@Z	equal bodies and references; both copies are in army_dialog, and the one that was kept has the place of this one
 0x1369a0	??1t_carryover_artifact@@QAE@XZ	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x137630	?get_click_handler@t_button@@QBE?AV?$t_handler_1@PAVt_button@@@@XZ	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x139170	?_Buynode@?$list@PAVt_adventure_frame_listener@@V?$allocator@PAVt_adventure_frame_listener@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base
@@ -3023,6 +3025,7 @@ rva	name	reason
 0x3ed050	??R?$t_bound_handler_2@Vt_network_setup@@HPAVt_button@@@@UAEXHPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in -
 0x3ed050	??R?$t_bound_handler_2@Vt_network_setup@@HPAVt_text_edit_window@@@@UAEXHPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in -
 0x3ed050	??R?$t_bound_handler_2@Vt_network_setup@@PAVt_scrollbar@@H@@UAEXPAVt_scrollbar@@H@Z	equal bodies and references; the copy that was kept stands in -
+0x3efe30	?evaluate@?$t_abstract_script_expression_base@Vt_abstract_script_boolean_expression@@W4t_script_boolean_expression_type@@_N@@UBE_NABUt_expression_context_town@@@Z	equal bodies and references; both copies are in quest_site, and the one that was kept has the place of this one
 0x3f0ba0	??1?$t_abstract_script_expression_factory@Vt_abstract_script_boolean_expression@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$00@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$01@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site

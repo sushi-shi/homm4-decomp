@@ -189,11 +189,12 @@ namespace
 			traits.maximum[k_reward_major] = atoi(cells[k_column_majors].c_str());
 			traits.maximum_artifacts = atoi(cells[k_column_artifacts].c_str());
 
-			int experience = 0;
+			int value = 0;
 
 			for (i = 0; i < traits.creatures.size(); i++)
-				experience += ::get_traits(traits.creatures[i]).experience * traits.counts[i];
-			traits.value = experience * k_value_of_experience + 1000.0;
+				value += ::get_traits(traits.creatures[i]).experience * traits.counts[i];
+			value = value * k_value_of_experience + 1000.0;
+			traits.value = value;
 		}
 	}
 

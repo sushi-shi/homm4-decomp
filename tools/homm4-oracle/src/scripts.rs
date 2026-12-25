@@ -118,6 +118,26 @@ pub fn build(file: &[u8], text: &str) -> Result<Vec<u8>, Failure> {
     pack(file, &campaign, maps.collect::<Result<_, _>>()?)
 }
 
+/// A map that has only empty places for its events of the calendar, its placed ones and its quests gets their texts, in the
+/// order of the file.
+pub fn fill(map: &[u8], texts: impl Iterator<Item = &'static str>) -> Result<Vec<u8>, Failure> {
+    let (_, sources) = sources(0, map)?;
+    let mut places = sources
+        .iter()
+        .map(|(_, source)| source)
+        .filter(|source| matches!(source.item, Source::Timed(..) | Source::Placed(_) | Source::Quest(_)));
+    let mut changes = Changes::new();
+    for text in texts {
+        let source = places.next().ok_or_else(|| format!("no place for {text}"))?;
+        let bytes = compile(&source.item, text).map_err(|(line, what)| format!("line {line}: {what} in {text}"))?;
+        changes.insert(source.at, (source.at..source.at + source.bytes.len(), bytes));
+    }
+    if let Some(source) = places.next() {
+        return Err(format!("no text for {}", source.item));
+    }
+    Ok(change(map, &changes))
+}
+
 fn change(map: &[u8], changes: &Changes) -> Vec<u8> {
     let mut new = Vec::with_capacity(map.len());
     let mut at = 0;

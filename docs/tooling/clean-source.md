@@ -59,8 +59,8 @@ them.
 It repeats what our build has and the sources do not show: folder names, the clock of each source, the C runtime of the linker, and
 some lines. Clean files give the same code as ours, but in 111 of the 656 objects in another order, for two reasons:
 
-- Behind line 127 the compiler needs two bytes more for the number of a line, and that moves functions against those of the precompiled
-  header. A clean file has fewer lines.
+- Behind line 127 the compiler needs two bytes more for the number of a line. A clean file has fewer lines. This seldom matters: of 167
+  units compiled without the empty lines only `compressed_filter` was different.
 - `va.h` takes memory in the compiler, which writes some types in the order of their addresses. An empty header is not enough, the names
   of its two macros must be there; that they are used does not matter.
 

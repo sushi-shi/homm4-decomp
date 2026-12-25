@@ -370,7 +370,9 @@ namespace
 			return;
 		for (int i = 0; i < m_events.size(); i++)
 		{
-			if (WaitForSingleObject(m_events[i], 0) == WAIT_OBJECT_0)
+			unsigned long result = WaitForSingleObject(m_events[i], 0);
+
+			if (result == WAIT_OBJECT_0)
 				m_handlers[i]();
 		}
 	}

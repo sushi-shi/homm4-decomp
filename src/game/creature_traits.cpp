@@ -562,8 +562,8 @@ t_creature_spell_library::t_creature_spell_library()
 
 // Dead in retail (never called): the creatures that a player can have.
 //
-// Evidence: the debug build has it here, two comparisons long. Chosen for the match, not proven: the
-// two creatures. Charm and Diplomacy leave out just these two (get_charmed_creatures and
+// Evidence: the debug build has it here, two comparisons long. Chosen for the match, not proven:
+// the two creatures. Charm and Diplomacy leave out just these two (get_charmed_creatures and
 // get_diplomacy_creatures); any other pair would have the same size.
 bool is_ownable(t_creature_type type)
 {

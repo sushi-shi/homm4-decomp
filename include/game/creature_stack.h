@@ -196,7 +196,7 @@ protected:
 	virtual int                                        get_luck_bonus(t_hero const& hero) const;
 	virtual int                                        get_morale_bonus(t_hero const& hero) const;
 
-	int                            m_bonuses[k_stat_count]; // the sums of all bonuses
+	int                            m_bonuses[k_stat_type_count]; // the sums of all bonuses
 	std::vector<t_temporary_bonus> m_temporary_bonuses;
 	std::vector<t_timed_bonus>     m_timed_bonuses;
 	float                          m_raw_adventure_movement_left;

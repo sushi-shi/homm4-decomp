@@ -603,6 +603,8 @@ public:
 t_combat_spell_registration<t_spell_bloodlust> k_bloodlust_registration(k_spell_bloodlust);
 }
 
+// Retail bug: the damage of shots counts too, though the spell helps only in hand to hand combat.
+// So the computer casts it on shooters, who have nothing of it. For Precision only shots count.
 VA(0x00616410, 0xb7)
 double t_spell_bloodlust::ai_weight(t_combat_creature const& target) const
 {
@@ -1017,10 +1019,15 @@ double t_spell_curse::get_cancel_weight(t_combat_creature const& target) const
 	if (get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
+	// Retail bug: the creature is under the curse already, so that its average is the low damage
+	// itself and nothing is left of the difference, as in Bless. The computer player sees no value
+	// in the end of the spell.
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
 	double loss = average - stack->get_damage_low();
 	double value = target.get_damage_increase_ai_value(loss);
 
+	// Retail bug: the wrong way round, copied from Bless: for a curse the end is good on a friend.
+	// It shows only if a spell like Strength leaves a difference.
 	if (target.get_controller() == m_caster->get_controller())
 		value = -value;
 	return value;
@@ -3475,6 +3482,8 @@ public:
 t_combat_spell_registration<t_spell_reflexes> const k_reflexes_registration(k_spell_reflexes);
 }
 
+// Retail bug: only the blows count, though the spell gives a further shot too (get_attacks). For
+// most shooters the value is 0.
 VA(0x0061f010, 0x186)
 double t_spell_reflexes::ai_weight(t_combat_creature const& target) const
 {

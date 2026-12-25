@@ -755,7 +755,7 @@ DATA(0x00aafc60)
 static t_external_string const k_max_level_reached_multiple("max_level_reached_multiple.misc");
 
 // A hero above the limit loses what is too much, and the others get it. That happens only if a map
-// sets such a hero.
+// sets such a hero, or a hero brings a higher level from the map before.
 //
 // Evidence: the debug build passes the map, the player and the window to
 // t_hero::add_experience, and calls the same functions in the same order as this source.

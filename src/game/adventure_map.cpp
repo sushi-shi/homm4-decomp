@@ -308,7 +308,7 @@ namespace
 	VA(0x004cb0d0, 0x297)
 	void strip_extra_artifacts(t_hero_carryover_data& hero, t_artifact_set const& allowed)
 	{
-		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_artifact_type artifact = hero.get_artifact(slot).get_icon();
 
@@ -1317,18 +1317,6 @@ bool t_adventure_map::read_cut_scene_info_from_map(std::streambuf& stream, t_map
 	return true;
 }
 
-bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header)
-{
-	if (header.version < 23)
-	{
-		m_artifact_importance.clear();
-		m_parchment_importance.clear();
-		m_scroll_importance.clear();
-		return true;
-	}
-	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
-}
-
 void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
                                 t_map_header const& header)
 {
@@ -1926,7 +1914,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 
 				if (!dialog->run_modal())
 				{
-					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_canceled);
+					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_cancelled);
 
 					put<unsigned char>(*message, color);
 					get_network_manager()->send(0, message);
@@ -5152,21 +5140,6 @@ bool t_adventure_map::write_carryover_artifacts(std::streambuf& stream) const
 	return m_carry_in_artifacts.write(stream) && m_carry_out_artifacts.write(stream);
 }
 
-// Evidence: the game has only the copies in its callers.
-bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
-{
-	if (m_carry_in_data.get() != 0)
-	{
-		assert(m_carry_out_data.get() != 0);
-		put<bool>(stream, true);
-		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
-			return false;
-	}
-	else
-		put<bool>(stream, false);
-	return true;
-}
-
 VA(0x004e0620, 0x324)
 bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 {
@@ -5193,6 +5166,21 @@ bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 		m_carry_in_data = 0;
 		m_carry_out_data = 0;
 	}
+	return true;
+}
+
+// Evidence: the game has only the copies in its callers.
+bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
+{
+	if (m_carry_in_data.get() != 0)
+	{
+		assert(m_carry_out_data.get() != 0);
+		put<bool>(stream, true);
+		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
+			return false;
+	}
+	else
+		put<bool>(stream, false);
 	return true;
 }
 
@@ -6153,6 +6141,12 @@ void t_adventure_map::stop_event_record()
 	m_is_recording_events = false;
 }
 
+VA(0x004e4ca0, 0x7)
+void t_adventure_map::increment_event_tick()
+{
+	m_event_tick++;
+}
+
 // Takes all recorded events back, the last one first. The number of the player is not used.
 //
 // Evidence: the debug map has the name; the only caller has it inline, so the
@@ -6170,29 +6164,10 @@ void t_adventure_map::rollback_replay_events(int player_number)
 	}
 }
 
-VA(0x004e4ca0, 0x7)
-void t_adventure_map::increment_event_tick()
-{
-	m_event_tick++;
-}
-
 VA(0x004e4cb0, 0x7)
 unsigned int t_adventure_map::get_event_tick() const
 {
 	return m_event_tick;
-}
-
-// Evidence: the game has only the copies in its callers.
-bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
-{
-	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
-	{
-		if (!write_string16(stream, m_loss_condition_strings[color]))
-			return false;
-		if (!write_string16(stream, m_victory_condition_strings[color]))
-			return false;
-	}
-	return true;
 }
 
 VA(0x004e4cc0, 0xd7)
@@ -6217,6 +6192,19 @@ bool t_adventure_map::write_terrain_map(std::streambuf& stream) const
 				tile++;
 			}
 		}
+	}
+	return true;
+}
+
+// Evidence: the game has only the copies in its callers.
+bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
+{
+	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
+	{
+		if (!write_string16(stream, m_loss_condition_strings[color]))
+			return false;
+		if (!write_string16(stream, m_victory_condition_strings[color]))
+			return false;
 	}
 	return true;
 }
@@ -6376,6 +6364,18 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
+bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header)
+{
+	if (header.version < 23)
+	{
+		m_artifact_importance.clear();
+		m_parchment_importance.clear();
+		m_scroll_importance.clear();
+		return true;
+	}
+	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
+}
+
 // Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_ai_importance_maps(std::streambuf& stream) const
 {
@@ -6451,10 +6451,10 @@ void t_adventure_map::store_carry_out_data()
 				hero_data->set_player_color(player.get_color());
 				hero.store(*hero_data);
 				strip_extra_artifacts(*hero_data, m_carry_out_artifacts);
-				if (!is_first_human && !m_can_choose_position)
-					m_carry_out_data->add(hero_data, player.get_color());
-				else
+				if (is_first_human || m_can_choose_position)
 					m_carry_out_data->add_for_human(hero_data);
+				else
+					m_carry_out_data->add(hero_data, player.get_color());
 			}
 			else if (is_first_human || m_can_choose_position)
 			{

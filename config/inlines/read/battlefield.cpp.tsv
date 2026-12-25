@@ -204,7 +204,6 @@ t_combat_creature::set_spell_animation(t_counted_ptr<t_spell_effect_window>)	cc9
 touches_gate(t_battlefield &, const t_map_point_2d &, const t_combat_footprint &)	1b673ed38f14	end_combat: creature outside of the loops, armies and players as locals
 write_vertex_map(std::streambuf &, const t_isometric_vertex_map<t_battlefield_cell_vertex> &)	1d11613ca8a6	end_combat: creature outside of the loops, armies and players as locals
 -::t_delayed_spell_animation::operator()(t_window *)	4835729b9fe8	`= 0` for both handlers as in 2002
-find_castle_row(const t_combat_castle &, const std::vector<t_cached_ptr<t_compound_object_model> > &)	c419936ab6e6	asserts and locals as in 2002; `int result = 0` first would be 2002's, but costs initialize_map
 get_castle(const t_town *)	46e492d9a98c	2002 has one function for the town (24 calls), Complete splits off get_castle(level, type); 4 places inside not explained
 get_direction(const t_combat_object_base &, t_map_point_2d, const t_combat_object_base &, t_map_point_2d)	11fe83290ae1	size and offset reused as in 2002
 get_next_waypoint_index(const t_combat_path &, int)	e2d395fa1a29	reference to the point and assert(false) at the end as in 2002
@@ -288,3 +287,4 @@ t_battlefield::~t_battlefield()	99586e28834c	Complete has five members with dest
 write_cell_map(std::streambuf &, const t_isometric_map<t_battlefield_cell> &)	c3071f5d69bb	the version field is Complete's; cell and count as in 2002
 t_battlefield::check_ranged_retaliation(t_combat_creature *, t_combat_creature *)	857a13fc8de5	victim declared with 0 at the top, as 2002 has 7 bytes there; left: 24 bytes at has_area_effect_attack, which is Complete's (2002 asks for one ability), not compiled without it
 t_battlefield::end_ranged_attack(int)	19619817d899	assert of the area ability before add_action as in 2002 (there has_ability(k_ability_area_effect), has_area_effect_attack is Complete's); the rest equal
+find_castle_row(const t_combat_castle &, const std::vector<t_cached_ptr<t_compound_object_model> > &)	c419936ab6e6	row stands in front of the loop as in 2002; 2002 has result = 0 first, but the copy in initialize_map clears it behind the model: Complete's own order

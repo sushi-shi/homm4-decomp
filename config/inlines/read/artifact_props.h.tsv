@@ -1,4 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+t_artifact_prop::create_aligned_bonus(t_town_type, int, int, int, t_artifact_target)	ab6547aa0d3b	not in 2002, name and form are ours: it stands for what constructs this effect in the header there, as the order of the instances shows; nobody calls it
+t_artifact_prop::create_movement(int, bool, bool)	9f499f313fd8	not in 2002, name and form are ours: it stands for what constructs this effect in the header there, as the order of the instances shows; nobody calls it
+t_artifact_prop::create_skill(t_skill_type, int)	6d28a1fa026b	not in 2002, name and form are ours: it stands for what constructs this effect in the header there, as the order of the instances shows; nobody calls it
+t_artifact_prop::create_spell_charges(t_spell, int, int)	f90e90d935ca	not in 2002, name and form are ours: it stands for what constructs this effect in the header there, as the order of the instances shows; nobody calls it
+t_artifact_prop::create_spell_with_attack(t_spell, bool, bool, int)	e45367a39ed7	not in 2002, name and form are ours: it stands for what constructs this effect in the header there, as the order of the instances shows; nobody calls it
 t_artifact_prop::t_combined_effect::get_artifacts() const	5739e5cefd0e	returns the member; not in 2002, which has no sets of artifacts
 t_artifact_prop::t_combined_effect::get_set() const	3c5735318a08	returns the member; not in 2002, which has no sets of artifacts

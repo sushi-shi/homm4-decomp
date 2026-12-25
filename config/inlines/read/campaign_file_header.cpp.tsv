@@ -31,8 +31,8 @@ t_multi_scenario_campaign_file_header::has_required_campaigns(t_string_vector &)
 t_multi_scenario_campaign_file_header::is_multi_scenario() const	11664b9bcd20	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_multi_scenario_campaign_file_header::read(std::streambuf &, t_progress_handler *)	08cdd160552b	compiled without the versions 2 and 3 (carry in, choice of the position), which are of Complete: equal to 2002 in size and calls
 t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_carryover_data>) const	8a084d6003ce	not in 2002; read beside the Mac: the same calls in the same order; which results have names there cannot be told; before: not in 2002; the results of the calls have names, which ones is ours
-t_multi_scenario_campaign_file_header::t_multi_scenario_campaign_file_header()	4e6d6f16ce08	accounted for: m_carry_in_campaigns, m_position_choice and the two flags are Complete's (two calls)
-t_multi_scenario_campaign_file_header::~t_multi_scenario_campaign_file_header()	b4f911769096	accounted for: m_carry_in_campaigns and m_position_choice are Complete's (two calls of f)
+t_multi_scenario_campaign_file_header::t_multi_scenario_campaign_file_header()	4e6d6f16ce08	m_carry_in_campaigns, m_position_choice and the two flags are Complete's (two calls); compiled so: equal
+t_multi_scenario_campaign_file_header::~t_multi_scenario_campaign_file_header()	b4f911769096	m_carry_in_campaigns and m_position_choice are Complete's (two calls of f); compiled so: equal
 t_single_scenario_campaign_file_header::accept(t_campaign_file_header_visitor &)	450686d624d0	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_single_scenario_campaign_file_header::accept(t_campaign_file_header_visitor &) const	450686d624d0	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_single_scenario_campaign_file_header::can_choose_position() const	49fa47ec8961	read beside 2002, no difference

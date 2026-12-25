@@ -329,6 +329,7 @@ rva	name	reason
 0xf470	?get_subimage_count@t_placed_event_trigger@@UBEHXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf470	?get_type@t_combat_context_adv_object@@UBE?AW4t_combat_context_type@@XZ	a body that only returns 0, by its slot of the virtual table
 0xf470	?get_version@t_adventure_object@@UBEHXZ	returns 0; the copy that was kept stands in abstract_combat_object
+0xf470	?return_zero@@YAHXZ	returns 0; a pointer in .data of memory_manager leads to it
 0xf600	??1t_key_event@@QAE@XZ	an empty function; the copy that was kept stands in abstract_combat_object
 0xf600	?on_begin_turn@t_adventure_object@@UAEXXZ	an empty function; the copy that was kept stands in abstract_combat_object
 0xf600	?on_close@t_window@@UAEXXZ	equal bodies and references; the copy that was kept stands in -
@@ -3314,6 +3315,7 @@ rva	name	reason
 0x441a00	??1?$t_owned_array@D@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x441a00	??1?$t_owned_array@E@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
 0x441a00	??1?$t_owned_array@G@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
+0x441a00	??1?$t_owned_array@Ut_bitmap_row@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x441a00	??1?$t_owned_array@Ut_point@t_tile_info@t_metatile_map@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x441a00	??1?$t_owned_ptr@Ut_temp_read_from_map_data@t_town@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
 0x441a00	??1t_tile_info@t_metatile_map@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map

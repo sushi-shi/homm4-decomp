@@ -550,12 +550,11 @@ t_creature_spell_library::t_creature_spell_library()
 		{ k_creature_evil_sorceress, k_spell_mass_slow },
 		{ k_creature_dark_champion, k_spell_terror },
 	};
-	int const k_creature_spell_count = ELEMENTS_OF(k_creature_spells);
-	int       i;
+	int i;
 
 	for (i = 0; i < k_creature_count; i++)
 		m_default_spells[i] = k_spell_none;
-	for (i = 0; i < k_creature_spell_count; i++)
+	for (i = 0; i < ELEMENTS_OF(k_creature_spells); i++)
 	{
 		t_creature_type creature = k_creature_spells[i].creature;
 		t_spell         spell = k_creature_spells[i].spell;
@@ -626,13 +625,12 @@ t_missile_type get_missile_type(t_creature_type type)
 			{ k_creature_evil_sorceress, k_missile_magic },
 			{ k_creature_catapult, k_missile_fireball_2 },
 		};
-		int const k_creature_missile_count = ELEMENTS_OF(k_creature_missiles);
-		int       i;
+		int i;
 
 		s_missiles_set = true;
 		for (i = 0; i < k_creature_count; i++)
 			s_missiles[i] = k_missile_none;
-		for (i = 0; i < k_creature_missile_count; i++)
+		for (i = 0; i < ELEMENTS_OF(k_creature_missiles); i++)
 			s_missiles[k_creature_missiles[i].creature] = k_creature_missiles[i].missile;
 	}
 	return s_missiles[type];

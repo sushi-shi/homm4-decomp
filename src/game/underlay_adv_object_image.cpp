@@ -88,7 +88,7 @@ bool t_underlay_adv_object_image_24::read_version(std::streambuf& stream, int ve
 	return t_simple_adv_object_image_24::read(stream);
 }
 
-// Dead in retail (never called): only the editor calls it.
+// Dead in retail (never called).
 bool t_underlay_adv_object_image_24::write(std::streambuf& stream) const
 {
 	try

@@ -2,12 +2,12 @@
 // to weigh such a plan.
 //
 // Evidence: nothing reads m_unknown_28, and no caller gives a value for it. The debug map has
-// the second number of the constructor of t_combat_ai_spell_single_action, without a name.
-//
-// t_abstract_combat_ai_spell_action does not declare a destructor: in Complete (0x005dfd80, and
-// expanded in 0x00615160 and 0x00716fd0) as in the debug build it does not set the table of virtual
-// functions, which one that is written does. Open: in Complete it stands in front of
-// t_combat_spell::get_caster (0x005dfde0), as if a header needed it before the constructor does.
+// the second number of the constructor of t_combat_ai_spell_single_action, without a name. The
+// classes write no destructor: 0x005dfd80, 0x00716fd0 and 0x00615160 store no table of their
+// own. In Complete that of t_abstract_combat_ai_spell_action stands in front of get_caster of
+// the spell (0x005dfde0), with us behind it. So one more inline function of the class needs the
+// destructor, one that no unit keeps, and it is read in front of combat_spell.h. An inline
+// constructor that nobody calls gives this order; nothing says what it was.
 #ifndef ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 #define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 

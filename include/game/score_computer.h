@@ -1,3 +1,4 @@
+// The score at the end of a map, and the creature that stands for a score among the best games.
 #ifndef SCORE_COMPUTER_H
 #define SCORE_COMPUTER_H
 

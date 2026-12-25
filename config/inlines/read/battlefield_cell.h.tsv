@@ -12,7 +12,7 @@ t_battlefield_cell::is_obstacle_allowed() const	169cc2999410	read beside 2002, n
 t_battlefield_cell::is_quicksand() const	5a88ab15c3e1	read beside 2002, no difference
 t_battlefield_cell::set_forbidden(bool)	608490ff7c29	read beside 2002, no difference
 t_battlefield_cell::set_gate(bool)	2f4cd71ece99	read beside 2002, no difference
-t_battlefield_cell::set_no_grid(bool)	cc96a1d999bc	a plain accessor
+t_battlefield_cell::set_no_grid(bool)	cc96a1d999bc	Complete's own: 2002 has no function for this bit; a plain accessor
 t_battlefield_cell::set_obstacle_allowed(bool)	197c1c2a4d65	read beside 2002, no difference
 t_battlefield_cell::set_quicksand(bool)	ff7ebbc7c3ce	read beside 2002, no difference
 t_battlefield_cell_vertex::get_height() const	a99565f74cd2	read beside 2002, no difference

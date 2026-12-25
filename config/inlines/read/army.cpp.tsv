@@ -53,13 +53,13 @@ t_army::get_respawn_data() const	5c04f696c509	0x520b30: the names are built in p
 t_army::get_scouting_range() const	755c5a6d01a1	0x520b30: the names are built in place
 t_army::get_subimage_depth_offset(int) const	293a84fd343e	0x520b30: the names are built in place
 t_army::get_version() const	21669551f51c	0x520b30: the names are built in place
-t_army::init()	9a1a2ab31b5f	one member has 16 bits in 2002 (-1); the statements are the same
-t_army::initialize(t_adventure_map &)	63378a358772	see the comment: the point is copied twice in 2002, the reference is what retail needs
+t_army::init()	9a1a2ab31b5f	m_initial_growth has 16 bits in 2002 (or another of the members set to -1); compiled so: all 15 calls, left 3 bytes: m_model lies farther than 0x80 there
+t_army::initialize(t_adventure_map &)	63378a358772	the point is copied twice in 2002, into a local; the reference is what the game's code needs; compiled so: equal
 t_army::is_boat() const	65e4aa68bcd8	0x520b30: the names are built in place
 t_army::is_graveyard() const	d67b9055bab6	0x520b30: the names are built in place
 t_army::is_removable() const	11664b9bcd20	0x520b30: the names are built in place
 t_army::is_triggered_by(const t_creature_array &) const	9560b24499e5	0x520b30: the names are built in place
-t_army::is_visible_to(int) const	dad90f9d09e7	see the comment at ai_value: the point is copied twice in 2002, a local breaks retail
+t_army::is_visible_to(int) const	dad90f9d09e7	the point is copied twice in 2002, t_level_map_point_2d of a t_level_map_point_2d; a local breaks the game's code; compiled so: equal
 t_army::leave_boat(const t_level_map_point_2d &)	f878734b7f22	compiled without the event for the playback and its local for the old position: equal
 t_army::move(const t_level_map_point_2d &)	52943fa6ffe5	0x520b30: the names are built in place
 t_army::on_begin_turn()	d274928887f6	0x520b30: the names are built in place
@@ -69,7 +69,7 @@ t_army::place(t_adventure_map &, const t_adv_map_point &)	62423e4337ab	0x520b30:
 t_army::preplacement(t_adventure_map &, int)	bdc4810ef3be	0x520b30: the names are built in place
 t_army::process_continuous_events(t_adventure_map &)	76b774e3f326	compiled with a virtual execute: equal
 t_army::process_new_day()	37e66dc6f431	0x520b30: the names are built in place
-t_army::process_timed_events(t_adventure_map &, bool)	d6bf72e0de32	equal but for execute, which was virtual in 2002 (+12), and the two tests of is_game_over, which are Complete's
+t_army::process_timed_events(t_adventure_map &, bool)	d6bf72e0de32	equal but for execute, which was virtual in 2002 (+12), and two of the three tests of is_game_over, those in the loop over the heroes, which are Complete's; compiled so: equal
 t_army::process_triggerable_events(t_adventure_map &, const std::string &)	877056f93a0f	compiled with a virtual execute: equal
 t_army::read(std::streambuf &, int)	1e2f22ab3c74	0x520b30: the names are built in place
 t_army::read_built_in_events(std::streambuf &, int, int)	6ad1941662be	0x520b30: the names are built in place
@@ -79,7 +79,7 @@ t_army::remove_from_owner_army_list()	9f4ee58d769b	0x520b30: the names are built
 t_army::remove_from_owner_graveyard_list()	472084035c07	0x520b30: the names are built in place
 t_army::remove_from_owner_lists()	94e8bf64cb93	0x520b30: the names are built in place
 t_army::remove_from_owner_object_list()	0ff4d8bb06c1	0x520b30: the names are built in place
-t_army::right_click(const t_mouse_event &, t_adventure_frame *)	689917d71ec7	equal but for the test of get_map(), which is Complete's
+t_army::right_click(const t_mouse_event &, t_adventure_frame *)	689917d71ec7	equal but for the test of get_map(), which is Complete's; compiled so: equal
 t_army::select_on_map()	3592aa33d7f5	0x520b30: the names are built in place
 t_army::set_in_combat(bool)	7677fd9c10fb	0x520b30: the names are built in place
 t_army::set_owner(int)	aa20f8bb945a	equal but for the place of a virtual function in its table (-3); compiled: the 14 calls agree, left one difference of 3 bytes, a place in the frame

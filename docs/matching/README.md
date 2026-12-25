@@ -467,7 +467,8 @@ loaded a round later, among those that only the runtime needs. The debug map has
   the game calls them. `color_cube` and `color_sum` lie there, whose functions reckon with `__int64` in the debug build and were
   dropped.
 - `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in the debug build
-  too. Our first user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
+  too. Our first user is `standard_c_file`. Among the functions that we lack there, only `t_bink_wrapper::write` could read a file:
+  it opens the film with `"rb"`, and LINK dropped it.
 
 ## What the imports say
 
@@ -693,9 +694,20 @@ of a template, first ask where its members are defined.
   order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
 - **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
 - **A written `~t_class() {}` in the class** puts the destructor and `??_G` at the place of the class in its header; without it they
-  stand behind the first function that needs them. The base of the inflating buffer has one. The code tells the two apart: a
-  written destructor sets the table of virtual functions first (`mov dword ptr [esi], offset ??_7...`), one that the compiler
-  makes does not. So do not write one for the order alone: `t_abstract_combat_ai_spell_action` has none, though its place asks for it.
+  stand behind the first function that needs them. The base of the inflating buffer has one. The place alone does not prove it where the
+  class has virtual functions: a written destructor stores the table of its class first, so read the bytes. That store was missing in
+  `t_abstract_combat_ai_spell_action`; there an inline function of the class needs the destructor.
+- **`N/N at MAX 100` is not the current score.** A function that falls through a header keeps its MAX. After a change of a header read
+  `matched_functions` of the units in `build/objdiff/report/`, or `homm4 status functions --unit UNIT --below 100 --cur`.
+- **The classes of templates show the order of the includes.** In the debug build the members of `std::list<X>` stand in front of those
+  of `std::vector<Y>` when the list was completed first. A member of that type, a base class, `::iterator` in a declaration or an
+  inline function completes it. So the first of two lists that stand the wrong way round belongs to a header that is read earlier,
+  or the header of the second one is not read there at all, and a name is enough. Inside of a class the same order gives that of its
+  members and nested classes (`t_adventure_map::t_town_list`, `t_metatile_map::t_tile_info`).
+- **`too early` in `homm4 order`**, a function that the executable keeps in a later unit than ours: of an inline function LINK takes the
+  copy of the first object. If it stands in a later one, two functions with equal code and different names were merged, so the
+  earlier unit asked for another type. The Chinese edition can keep the other copy, which proves it. `should_retreat` in `combat_ai`
+  asks for a random number of type `long`.
 - **A constructor of its own in the debug map** proves no constructor in the source where the class derives from a `std::list` or a
   `std::set`: the compiler makes one with the same calls. Its place tells which it is (the lists of `combat_creature_list.h`).
 - **A template that comes too late with us** can be asked for by a header that our unit reads too late. An inline function of an ordinary

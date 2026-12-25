@@ -5,8 +5,8 @@
 // t_town::pathing_destination_query (0x0089d990) reads; the names of the members are ours.
 //
 // Something is missing among the includes: the debug build has two more numbers in its counter for
-// initializers here, as one std::map or std::set takes. It cannot be ai_town_data_cache.h, whose map
-// Complete and the debug build have much later in adventure_ai. A guess: a map whose values are
+// initializers here, as one std::map or std::set takes. It cannot be ai_town_data_cache.h, whose
+// map Complete and the debug build have much later in adventure_ai. A guess: a map whose values are
 // std::list<t_creature_array*>, for the debug build completes that list between
 // adventure_enemy_marker.h and danger_map.h.
 #ifndef ADVENTURE_PATH_FINDER_H

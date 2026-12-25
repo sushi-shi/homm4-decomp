@@ -143,13 +143,16 @@ the objects that it points to can come for the first time inside it:
 the fifth object    the sixth       the creature around it     the label again: only the number
 ```
 
+The order of the objects changes when a creature moves, and these numbers with it. `show` and `compare` call the objects by
+the numbers that the battlefield has given them (`creature #3`, `stationary #458`), which stay.
+
 A creature of an army has its side and place there, and not its own number; one that was summoned has kind and number.
 
 ## What is written without being set
 
 Two saved games of the same moment differ in their bytes. The lists call the fields that do it `Unset`, `Sometimes` and
-`Clock`; `show` marks them, and `compare` counts them without taking them for a difference. The original game was played twice with the same moves and the same random
-numbers, and saved 13 times each: no two files had the same bytes, and all 13 pairs were equal but for these fields.
+`Clock`; `show` marks them, and `compare` only counts them. Two runs with the same moves and the same random numbers saved
+13 games each: no two files had the same bytes, and all 13 pairs were equal but for these fields.
 
 | Where | What | Why |
 |---|---|---|
@@ -158,9 +161,10 @@ numbers, and saved 13 times each: no two files had the same bytes, and all 13 pa
 | spells of a mage guild | 3 bytes for each | behind a `bool` too |
 | spells on a creature in a combat | 2 and 1 bytes for each | between numbers of different size |
 | creature in a combat | 8 bytes | two numbers that nothing sets or asks for |
-| steps of a way in the replay | 3 numbers, `Sometimes` | the search for a human player does not set them |
+| creature in a combat | when it can strike back again, and what that takes off the price of an attack | `Sometimes`: set when it strikes back, and when the computer player reckons |
+| steps of a way in the replay | 3 numbers | `Sometimes`: only the search for a computer player sets them |
 | the same before version 42 | also the address of a creature | the step was written as it lay in memory |
-| army | when its action began | milliseconds since the computer was started |
+| army | when its action began | `Clock`: milliseconds since the computer was started |
 
 They come again in the packed parts. The random numbers are not among them: the header has their state, and the game goes on
 from there. Games with other random numbers differ in much more.

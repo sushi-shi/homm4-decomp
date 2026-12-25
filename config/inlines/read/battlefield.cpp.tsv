@@ -92,7 +92,7 @@ t_battlefield::check_gate_close()	2ebcc07fdffb	codecs2	end_combat: creature outs
 t_battlefield::check_ranged_retaliation(t_combat_creature *, t_combat_creature *)	a88dc46ce880	leaf5	assert(victim != 0) as in 2002; 2002 asks has_ability(k_ability_area_effect), has_area_effect_attack is Complete's; open: one int local (+7)
 t_battlefield::check_regeneration(t_combat_creature &)	5513b66b12ce	codecs2	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::check_resistance(const t_combat_creature &, t_combat_creature &, t_spell)	54e9d00f2cb9	leaf5	2002 has 6 calls fewer: another version of the body, not explained place by place
-t_battlefield::choose_action()	ba1204650703	leaf5	2002 has 10 calls fewer (no net_send_action_started, set_buttons, shading): another version, not explained place by place
+t_battlefield::choose_action()	ba1204650703	leaf5	2002 has 10 calls fewer (no net_send_action_started, set_buttons, shading): another version, not explained place by place; get_acting_side() for the controller is not exact (91)
 t_battlefield::choose_berserk_melee_action()	fad4c82aa115	leaf5	reference to the angles and position++ as in 2002; 2002 has a global generator, m_random is Complete's
 t_battlefield::choose_berserk_ranged_action()	e5232c70a3fe	leaf5	order of the locals, targets.size() twice and target as in 2002; generator is Complete's
 t_battlefield::clear()	4759bfac879c	leaf5	Complete's own: m_shading_creature = 0 before the loop over the animations
@@ -112,7 +112,7 @@ t_battlefield::end_animation(t_combat_creature &)	09cf27f68303	codecs2	end_comba
 t_battlefield::end_combat()	a623a9572a5b	leaf5	2002 has 10 calls fewer: another version of the body (no m_escape_data); mostly 3 bytes for our larger frame, not explained place by place
 t_battlefield::end_damage_spell(t_window *, t_end_damage_spell_data)	3ce5867c401f	codecs2	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::end_dialog_delay()	eccf144efe5e	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::end_melee_attack(int, bool)	62391921c0f4	leaf5	locals of 2002; `returns` and bound arguments are Complete's
+t_battlefield::end_melee_attack(int, bool)	62391921c0f4	leaf5	locals of 2002; 2002 asks has_ability(strike and return) where Complete has `returns`; the bound arguments follow from it
 t_battlefield::end_pre_action_animation(t_window *, t_combat_creature &)	09cf27f68303	codecs2	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::end_ranged_attack(int)	19619817d899	leaf5	assert of the area ability before add_action as in 2002 (there has_ability(k_ability_area_effect), has_area_effect_attack is Complete's); the rest equal
 t_battlefield::end_spell(t_window *, t_combat_creature &)	09cf27f68303	codecs2	end_combat: creature outside of the loops, armies and players as locals

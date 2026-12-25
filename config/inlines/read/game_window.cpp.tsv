@@ -65,7 +65,7 @@ t_window::remove_from_drawing()	d857da32f3e6	read beside 2002, nothing lost
 t_window::right_button_down(const t_mouse_event &)	29f61d5a0902	read beside 2002, nothing lost
 t_window::right_button_up(const t_mouse_event &)	878824caae86	read beside 2002, nothing lost
 t_window::right_double_click(const t_mouse_event &)	33b330f73fa2	read beside 2002, nothing lost
-t_window::run_modal(bool)	0d6f0734d7bf	compiled with m_modal_result = 0 in front of the loop (Complete has it at the top) and is_cursor_visible() == false for the negation (1 byte): equal, 64 calls; the first alone is equal to 1.0 and 1.1 of 2002
+t_window::run_modal(bool)	0d6f0734d7bf	compiled with m_modal_result = 0 in front of the loop: equal to 2002, 1.0 and 1.1, 64 calls; Complete: 99.3, it has it at the top
 t_window::set_child_cursor(t_mouse_window *)	59a40cf36df5	read beside 2002, nothing lost
 t_window::set_cursor(t_mouse_window *, bool)	86d8055431ee	read beside 2002, nothing lost
 t_window::set_drop_shadow(bool)	38bcc3fda9ab	read beside 2002, nothing lost

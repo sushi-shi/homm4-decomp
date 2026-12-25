@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_dialog_garrison::cancel_divide_mode()	731edb98b03b	equal to 2002
-t_dialog_garrison::check_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &)	f4e41484d955	two asserts of 2002; compiled with get_source_window() == m_garrison_window in place of get_drag_source: equal
+t_dialog_garrison::check_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &)	f4e41484d955	two asserts of 2002; compiled with get_source_window() == m_garrison_window in place of get_drag_source: equal; Complete: 71
 t_dialog_garrison::check_split(t_creature_array_window::t_split_min_max_data &)	8c363af32f3b	equal to 2002
 t_dialog_garrison::close_click(t_button *)	2afc4033a57e	compiled with a message for the developers (the macro DEBUG_MESSAGE) in front of the merge in the else: equal to the debug build in size and calls. 1.0 has no such call, the text is not known, so it is not written; before: 2002 shows a message before the merge, which Complete dropped; else equal
 t_dialog_garrison::close_dialog()	0bad06f8e586	Complete's own, not in 2002; read, nothing written out

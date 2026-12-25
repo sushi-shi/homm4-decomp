@@ -53,6 +53,7 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 	bool                 are_dead = true;
 	t_creature_array*    creatures = &army->get_creatures();
 	std::string          name; // Dead in retail (never used)
+	int const            price = k_price;
 	t_hero*              hero;
 	bool                 has_heroes;
 	int                  i;
@@ -69,13 +70,11 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 
 			if (hero == 0)
 				continue;
-			if (!player_can_afford(army, k_price))
+			if (!player_can_afford(army, price))
 				break;
 
-			float first_value = ai_value_of_skill_increase_minus_cost(hero, t_skill(m_first_skill, k_mastery_basic), k_price, army,
-			                                                          true);
-			float second_value = ai_value_of_skill_increase_minus_cost(hero, t_skill(m_second_skill, k_mastery_basic), k_price, army,
-			                                                           true);
+			float first_value = ai_value_of_skill_increase_minus_cost(hero, t_skill(m_first_skill, k_mastery_basic), price, army, true);
+			float second_value = ai_value_of_skill_increase_minus_cost(hero, t_skill(m_second_skill, k_mastery_basic), price, army, true);
 			t_skill_type skill;
 
 			if (first_value > second_value)
@@ -92,7 +91,7 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 			}
 			hero->learn_skill(t_skill(skill, k_mastery_basic));
 			hero->update_class();
-			army->get_owner()->spend(k_gold, k_price);
+			army->get_owner()->spend(k_gold, price);
 			hero->set_visited(*this, true);
 		}
 		return;

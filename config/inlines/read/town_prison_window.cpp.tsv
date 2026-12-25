@@ -2,9 +2,9 @@
 name	hash	note
 t_town_prison_window::close_click(t_button *)	b59a9b1054ba	read beside 2002, nothing lost
 t_town_prison_window::close_dialog()	f2b70a073259	read beside 2002, nothing lost
-t_town_prison_window::portrait_clicked(t_button *, int)	abcedc18ee25	read beside 2002, nothing lost
-t_town_prison_window::set_highlight(int)	374496683c7a	read beside 2002, nothing lost
-t_town_prison_window::t_town_prison_window(t_town *, t_adventure_frame *, t_window *)	002b0eb97633	compiled without the listener, without the last argument of ok_dialog and with one int set to 0 in front of the scrollbar: the calls agree; 1 byte less in front of the layer of the first picture (the register). The first two are Complete's, nothing in the game shows the int; before: the listener is Complete's; +7 in front of the test for the scrollbar: 2002 sets a number to 0 there
-t_town_prison_window::update_frames(int)	4a66e494f700	equal to 2002 now: position declared first, the prisoner in a local
 t_town_prison_window::create_frames(const t_screen_point &, int, t_window *)	dc997d33b458	a point that nobody uses and a variable for the flag put in, as the debug build has them. All 73 calls agree; left 3 bytes more in front of "_highlight" and 1 less in front of the first picture, not known; the rest are locals near or far; before: 2002 has four plain points or rectangles more (two in front of name, one with (0, 0) and one behind portrait_rect), assigns offset and button_position in the loop, and takes t_hero* hero = m_prisoners[i].hero in the last loop; the names for equal places are not found
+t_town_prison_window::portrait_clicked(t_button *, int)	abcedc18ee25	read beside 2002, nothing lost
 t_town_prison_window::scrollbar_move(t_scrollbar *, int)	d09a24677914	compiled without the line that moves the selection, which is Complete's: equal
+t_town_prison_window::set_highlight(int)	374496683c7a	read beside 2002, nothing lost
+t_town_prison_window::t_town_prison_window(t_town *, t_adventure_frame *, t_window *)	4968f98e7b62	limit is declared with 0 in front of the test for the scrollbar, as in 2002, put in; compiled without the listener and without the last argument of ok_dialog, both Complete's: the calls agree; left 1 byte less in front of the layer of the first picture (the register)
+t_town_prison_window::update_frames(int)	4a66e494f700	equal to 2002 now: position declared first, the prisoner in a local

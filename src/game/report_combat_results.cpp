@@ -590,31 +590,37 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 		point = escape_data.get_position(k_town_for_retreat + k_combat_side_attacker);
 		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_attacker);
 		retreat_army(map, *armies[0], players[0], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_defender_retreated:
 		point = escape_data.get_position(k_town_for_retreat + k_combat_side_defender);
 		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_defender);
 		retreat_army(map, *armies[1], players[1], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_attacker_surrendered:
 		point = escape_data.get_position(k_town_for_surrender + k_combat_side_attacker);
 		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_attacker);
 		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_defender_surrendered:
 		point = escape_data.get_position(k_town_for_surrender + k_combat_side_defender);
 		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_defender);
 		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_attacker_used_town_gate:
 		point = escape_data.get_position(k_town_for_gate + k_combat_side_attacker);
 		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_attacker);
 		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_defender_used_town_gate:
 		point = escape_data.get_position(k_town_for_gate + k_combat_side_defender);
 		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_defender);
 		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
+		assert(artifacts.empty());
 		break;
 	case k_combat_result_attacker_defeated:
 		check_for_prisoners(*armies[1], players[1], *armies[0], players[0], location, town, artifacts, keeps_artifacts);

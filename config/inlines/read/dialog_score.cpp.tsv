@@ -4,7 +4,7 @@ t_score_dialog::add_text(const std::string &, const std::string &, int, bool, bo
 t_score_dialog::create_buttons()	951ef459f669	read beside 2002, nothing lost
 t_score_dialog::create_icons()	a66862a93c72	read beside 2002, nothing lost
 t_score_dialog::create_text()	23f262bef93f	+7 unexplained: one mov of a constant to a near local (or to a member of rect) beside left, never seen again in 2002's calls and not in Complete; an int set to a constant and not used has these bytes, its name and value are not known; all other distances are equal
-t_score_dialog::initialize()	c1f6168f3334	compiled with get_screen_rect() for m_parent->get_screen_rect(), twice: equal, 44 calls. 1.x of July 2002 and US 2.2 ask the parent as Complete does
+t_score_dialog::initialize()	c1f6168f3334	compiled with get_screen_rect() for m_parent->get_screen_rect(), twice: equal, 44 calls; Complete: 92. 1.x of July 2002 and US 2.2 ask the parent as Complete does
 t_score_dialog::name_change(t_text_edit_window *)	b4f911769096	read beside 2002, nothing lost
 t_score_dialog::name_finished(t_text_edit_window *)	b4f911769096	read beside 2002, nothing lost
 t_score_dialog::ok_clicked(t_button *)	19b43c802293	compiled without the last argument of ok_dialog: equal

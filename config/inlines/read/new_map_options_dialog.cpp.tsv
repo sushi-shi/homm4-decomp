@@ -11,7 +11,7 @@ t_new_map_options_dialog::change_alignment(t_button *, int, int)	df60b8544ccc	eq
 t_new_map_options_dialog::change_color(t_button *, int, int)	cd9982824965	equal to 2002
 t_new_map_options_dialog::create_controls()	a37b929a6f2b	read: 450 calls in the same order; every distance that differs is 3, 6, 9 or 12 for locals on the other side of 0x80 (help_block, player_point, the order of the 14 rectangles): only names of locals; nothing lost; compiled: the 450 calls agree, left 14 differences, all multiples of 3, places in the frame
 t_new_map_options_dialog::find_location(const std::string &) const	7969ebbdac3c	equal to 2002
-t_new_map_options_dialog::get_turn_duration() const	19289450eb8b	compiled with return table[m_turn_duration_index] of a global int table: equal, no call
+t_new_map_options_dialog::get_turn_duration() const	19289450eb8b	compiled with return table[m_turn_duration_index] of a global int table: equal, no call; Complete: 73
 t_new_map_options_dialog::guard_clicked(t_button *)	3c5d53b67728	equal to 2002
 t_new_map_options_dialog::human_checkbox_click(t_button *, int)	81168026c717	equal to 2002
 t_new_map_options_dialog::options_decrease_difficulty(t_button *)	f55d0f9c820f	equal to 2002

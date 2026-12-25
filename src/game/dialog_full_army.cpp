@@ -171,7 +171,8 @@ void t_dialog_full_army::create_full_army_window()
 	m_army_window->select_first();
 }
 
-// A hero can only move inside a row while no new army can be made.
+// While no new army can be made, no hero can leave the army for the row of those that found no place, also not in exchange; the
+// other way is open.
 VA(0x006b5640, 0xbd)
 void t_dialog_full_army::check_drag_drop(t_creature_array_window::t_drag_drop_validate_data const& data, bool& valid)
 {

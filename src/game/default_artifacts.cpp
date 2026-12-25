@@ -740,7 +740,7 @@ static t_artifact_trait<t_artifact_type> get_ring_of_light()
 {
 	t_artifact_trait<t_artifact_type> result;
 
-	result << get_magic_weapon(10, 0, 1, true, true, k_damage_unknown_0);
+	result << get_magic_weapon(10, 0, 1, true, true, k_damage_normal);
 
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_power>(k_artifact_target_owner, 25);
@@ -770,7 +770,7 @@ static t_artifact_trait<t_artifact_type> get_tiger_helm()
 	t_artifact_trait<t_artifact_type> result;
 
 	result << get_defense(true, true, k_artifact_target_owner, 50);
-	result << get_magic_weapon(5, 0, 1, true, true, k_damage_unknown_0);
+	result << get_magic_weapon(5, 0, 1, true, true, k_damage_normal);
 	result << get_ability(k_ability_first_strike_immunity);
 	result << get_combined_effect(2);
 	return result;

@@ -400,6 +400,8 @@ void t_combat_ai_melee_action::perform_action()
 {
 	t_battlefield&     battlefield = m_battlefield;
 	t_combat_creature& actor = *battlefield.get_acting_creature();
+	// Evidence: October 2002 asks for the data cache here and makes one more call, with the creature and one member of the action,
+	// such as can_see_cell(actor, m_attack_angle.position), and keeps its result; Complete does neither.
 
 	if (!actor.is_waiting() && !actor.get_ai_data().is_nudged && !actor.has_ability(k_ability_berserk)
 	    && battlefield.get_difficulty() >= k_difficulty_advanced

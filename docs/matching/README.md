@@ -312,8 +312,8 @@ round later, among those that only the runtime needs. The map of 2002 has such a
   `memicmp`.
 - `lldiv.obj` and `llmul.obj` stand between `time.obj` (`campaign_file_header`) and `ieeemisc.obj` (`combat_ai`), and nothing in the
   game calls them. `color_cube` and `color_sum` lie there, whose functions reckon with `__int64` in 2002 and were dropped.
-- `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in 2002 too. Our first
-  user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
+- `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in 2002 too. Our
+  first user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
 
 ## The precompiled header
 

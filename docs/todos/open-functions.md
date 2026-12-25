@@ -16,7 +16,6 @@ compiler brings the original, `source` if none does.
 | `0x004c4a50` `t_adventure_frame::evaluate_victory_condition` | `adventure_frame` | source | one place in the frame |
 | `0x004daff0` `t_adventure_map::calculate_ferry_groups` | `adventure_map` | | not examined |
 | `0x00500160` `t_adventure_path_finder::get_path` | `adventure_path_finder` | source | registers: the original keeps the column of the previous point in EBP through the loop |
-| `0x00562620` `t_battlefield::place_castle` | `battlefield` | source | one distinct expression less in front of `items[i]`; 2002 sets a local to 0 before the test for the gate |
 | `0x00563580` `t_battlefield::initialize_cell_vertex_map` | `battlefield` | | not examined |
 | `0x00572370` `t_battlefield::get_impeded_angles` | `battlefield` | source | registers from line 53 on |
 | `0x00577ba0` `t_battlefield::open_gate` | `battlefield` | one | `mark_gate` stays a call in the original, ours is copied |

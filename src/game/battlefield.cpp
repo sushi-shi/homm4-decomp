@@ -684,8 +684,8 @@ static void mark_as_grass(t_compound_object_model const& model, t_map_point_2d c
 	rect.top_left = position;
 	rect.bottom_right = position + size;
 	rect.top_left >>= 4;
-	rect.bottom_right.row += 15;
 	rect.bottom_right.column += 15;
+	rect.bottom_right.row += 15;
 	rect.bottom_right >>= 4;
 
 	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
@@ -699,9 +699,8 @@ static void mark_as_grass(t_compound_object_model const& model, t_map_point_2d c
 	}
 }
 
-// Evidence: not exact: the original has at least one distinct expression less, which turns the operands of items[i] round.
-// In 2002 a statement of 7 bytes more stands in front of the test for the gate, a local that is set to 0 or false; neither its
-// name nor its type is known, and it costs more than Complete allows unless i is unsigned.
+// Evidence: the first version, 1.0, has the same code for a text with an unsigned i, with the local that 2002 sets to 0 in front
+// of the test for the gate, and with the column first in mark_as_grass. The name and the type of the local are not known.
 VA(0x00562620, 0x564)
 void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_combat_object_model_cache> const& models,
                                  t_town_type town_type)
@@ -712,7 +711,7 @@ void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_co
 	t_map_point_2d                           position;
 
 	m_castle_row = 0;
-	for (int i = 0; i < items.size(); i++)
+	for (unsigned int i = 0; i < items.size(); i++)
 	{
 		cache = models[i];
 		model = cache.get();
@@ -733,6 +732,7 @@ void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_co
 		else
 		{
 			t_counted_ptr<t_compound_object> object;
+			t_castle_gate*                   gate = 0; // Dead in retail (never read)
 
 			if (model->get_type() == k_obstacle_castle_gate)
 			{

@@ -2,15 +2,15 @@
 //
 // The ground is not painted tile by tile: a metatile is a picture of several tiles that belong together. Every square of 4 by
 // 4 tiles has one, which is shifted a little and overlaps its neighbors. Which of two metatiles lies on top is random. So a
-// tile shows the lowest metatile that covers it completely, and over it the parts of the higher ones.
+// tile shows the highest metatile that covers it completely, and over it the parts of the still higher ones.
 //
-//   +-------+-------+     The metatile of a square starts at its offset, 0 to 2 tiles in each direction, covers the
-//   |  .....|...    |     tiles up to offset + 4 completely, and runs out over the 2 tiles beside them.
-//   |  .    |  .    |
-//   +--.----+--.----+
-//   |  .....|...    |
-//   |       |       |
-//   +-------+-------+
+// The picture has 10 by 10 tiles. It covers the 6 in the middle completely (#) and the 2 on each side of them partly (.).
+// Where it lies says the offset, 0 to 2 in each direction. 1 is the middle of the square:
+//
+//   tile of the square   -4  -3  -2  -1 | 0   1   2   3 | 4   5   6   7
+//   offset 0              .   .   #   # | #   #   #   # | .   .
+//   offset 1                  .   .   # | #   #   #   # | #   .   .
+//   offset 2                      .   . | #   #   #   # | #   #   .   .
 #ifndef METATILE_MAP_H
 #define METATILE_MAP_H
 
@@ -72,7 +72,7 @@ public:
 			assert(terrain_subtype >= 0 && terrain_subtype < get_terrain_subtype_count(terrain));
 			m_terrain_texture_nums[terrain][terrain_subtype] = texture_num;
 		}
-		// The first tile of the square that the metatile covers.
+		// How far the metatile is shifted, 0 to 2 tiles. 1 is the middle of its square.
 		t_map_point_2d const& get_offset() const
 		{
 			return m_offset;

@@ -330,7 +330,7 @@ t_cached_ptr<t_metatile_texture> get_metatile_texture(t_road_type road_type, int
 
 	t_cached_ptr<t_metatile_texture>& texture = get_road_texture_ptr(road_type, texture_num);
 
-	if (!texture)
+	if (texture.get() == 0)
 		texture = get_road_texture_info(road_type).caches[texture_num]->get();
 	return texture;
 }
@@ -344,7 +344,7 @@ t_cached_ptr<t_metatile_texture> get_metatile_texture(t_terrain_type terrain, in
 
 	t_cached_ptr<t_metatile_texture>& texture = get_terrain_texture_ptr(terrain, terrain_subtype, texture_num);
 
-	if (!texture)
+	if (texture.get() == 0)
 		texture = get_terrain_texture_info(terrain, terrain_subtype).caches[texture_num]->get();
 	return texture;
 }

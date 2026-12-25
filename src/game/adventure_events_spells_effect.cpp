@@ -102,7 +102,7 @@ VA(0x0049d210, 0x90)
 bool t_adventure_event_spells_effect::read(std::streambuf& stream, int version)
 {
 	m_army_id = read_adventure_global_id(stream);
-	m_effect = static_cast<k_spell_effects_event_id>(get<int>(stream));
+	m_effect = get<int>(stream);
 	m_run_modal = get<bool>(stream);
 	return t_adventure_event_base::read(stream, version);
 }

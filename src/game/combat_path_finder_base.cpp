@@ -241,13 +241,13 @@ void t_combat_path_blockage_map::mark_obstacles(t_battlefield& battlefield)
 		mark(object->get_cell_position(), object->get_footprint(), blockage);
 	}
 
-	t_stationary_combat_object_list::const_iterator stationary_object;
-	t_stationary_combat_object_list::const_iterator stationary_stop;
+	t_stationary_combat_object_list::iterator stationary_object;
+	t_stationary_combat_object_list::iterator stationary_stop;
 	t_combat_path_blockage                          tower_blockage;
 	t_combat_path_blockage                          wall_blockage;
 
-	stationary_object = battlefield.stationary_objects_begin();
-	stationary_stop = battlefield.stationary_objects_end();
+	stationary_object = battlefield.castle_begin();
+	stationary_stop = battlefield.castle_end();
 	tower_blockage.is_obstacle = false;
 	tower_blockage.is_tower = true;
 	tower_blockage.is_wall = false;

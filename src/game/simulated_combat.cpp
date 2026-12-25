@@ -29,6 +29,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 DATA(0x009940f8)
 static float const k_value_of_defeat = -500000.0f;
 

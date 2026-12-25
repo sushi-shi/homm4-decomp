@@ -194,7 +194,7 @@ DATA(0x00ac1998)
 static t_external_string const k_text_prisoner("combat_results_prisoner.misc");
 
 VA(0x007fbe40, 0x1e8)
-static void show_prisoner_message(std::string const& heroes, std::string const& town)
+void show_prisoner_message(std::string const& heroes, std::string const& town)
 {
 	t_counted_ptr<t_basic_dialog> dialog;
 	std::string                   message;

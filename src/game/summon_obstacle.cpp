@@ -267,7 +267,7 @@ int t_summon_smoke::get_footprint_size() const
 VA(0x0087b150, 0x4cf)
 void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position)
 {
-	t_counted_ptr<t_unsaved_combat_actor>  actor;
+	t_counted_ptr<t_combat_actor>          actor;
 	t_cached_ptr<t_combat_actor_model>     model;
 	// Dead in retail (never used): the constructor of a point is called here in the debug map.
 	t_map_point_2d                         cell;

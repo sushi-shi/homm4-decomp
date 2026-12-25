@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adv_dwelling::get_creature_type() const	88fa370c4d67	names1	equal to 2002
+t_adv_dwelling::get_fractional_population() const	26493a5ebf66	names1	equal to 2002
+t_adv_dwelling::get_population() const	4601c8e80d48	names1	equal to 2002
+t_adv_dwelling::set_fractional_population(int)	502b08767d17	names1	equal to 2002
+t_random_adv_dwelling::get_creature_level() const	037c7c0c801d	names1	equal to 2002

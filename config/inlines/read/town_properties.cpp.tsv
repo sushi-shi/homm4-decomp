@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+get_alignment_name(t_town_type)	c68c1f2dd794	names5	only places in the frame beyond 0x80 (+15); the same text otherwise
+get_town_thumbnail(t_town_type, int)	143b7803e1d3	names5	equal to 2002
+get_town_type_name(t_town_type)	bddff4814e23	names5	only places in the frame beyond 0x80 (+15); the same text otherwise

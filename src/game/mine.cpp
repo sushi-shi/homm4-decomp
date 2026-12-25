@@ -42,12 +42,12 @@ namespace
 	int const k_material_income = 500;
 
 	DATA(0x00a7382c)
-	char const* k_model_names[k_material_count] = { "mine.gold",   "mine.sawmill",        "mine.ore pit", "mine.crystal",
-		                                            "mine.sulfur", "mine.alchemists lab", "mine.gem" };
+	static char const* k_model_names[k_material_count] = { "mine.gold",   "mine.sawmill",        "mine.ore pit", "mine.crystal",
+		                                                   "mine.sulfur", "mine.alchemists lab", "mine.gem" };
 	DATA(0x00a73848)
-	char const* k_right_model_names[k_material_count] = { "mine.gold R",    "mine.sawmill R", "mine.ore pit R",
-		                                                  "mine.crystal R", "mine.sulfur R",  "mine.alchemists lab R",
-		                                                  "mine.gem R" };
+	static char const* k_right_model_names[k_material_count] = { "mine.gold R",    "mine.sawmill R", "mine.ore pit R",
+		                                                         "mine.crystal R", "mine.sulfur R",  "mine.alchemists lab R",
+		                                                         "mine.gem R" };
 }
 
 VA(0x0079c250, 0xc)
@@ -226,33 +226,34 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 		if (!empty())
 			place_gravestone();
 		set_owner(owner_number);
-		if (owner_number != -1 && !army->get_owner()->is_computer())
+		if (owner_number == -1 || army->get_owner()->is_computer())
 		{
-			std::string title = get_name();
-			std::string material_text;
-
-			material_text = format_string("%i %s", get_production(), get_material_name(get_material()).c_str());
-
-			std::string             text;
-			t_hero_keyword_replacer replacer;
-
-			replacer.add_keyword("%object_name", get_name());
-			replacer.add_keyword("%material", material_text);
-			replacer.add_keyword("%the_creatures", m_guards_text);
-
-			text = replacer(get_text(after_combat ? "defeat" : "initial"));
-
-			t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
-
-			dialog->set_text(text, k_justify_center);
-			dialog->set_title(get_name());
-			dialog->add_ok_button();
-			dialog->add_material(get_material(), get_production(), true, true);
-			dialog->open(get_dialog_bottom(army->get_position()), true, k_align_bottom, false);
-			dialog->run_modal(false);
-		}
-		else
 			report_capture(get_map(), get_owner(), army == 0 ? 0 : army->get_owner());
+			return;
+		}
+
+		std::string title = get_name();
+		std::string material_text;
+
+		material_text = format_string("%i %s", get_production(), get_material_name(get_material()).c_str());
+
+		std::string             text;
+		t_hero_keyword_replacer replacer;
+
+		replacer.add_keyword("%object_name", get_name());
+		replacer.add_keyword("%material", material_text);
+		replacer.add_keyword("%the_creatures", m_guards_text);
+
+		text = replacer(get_text(after_combat ? "defeat" : "initial"));
+
+		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
+
+		dialog->set_text(text, k_justify_center);
+		dialog->set_title(get_name());
+		dialog->add_ok_button();
+		dialog->add_material(get_material(), get_production(), true, true);
+		dialog->open(get_dialog_bottom(army->get_position()), true, k_align_bottom, false);
+		dialog->run_modal(false);
 	}
 	else
 	{

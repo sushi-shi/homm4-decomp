@@ -85,7 +85,7 @@ void t_adventure_event_set_owner::set_owner(t_adventure_object* object, int play
 VA(0x0049cca0, 0xb6)
 bool t_adventure_event_set_owner::read(std::streambuf& stream, int version)
 {
-	m_kind = static_cast<t_object_kind>(get<int>(stream));
+	m_kind = get<int>(stream);
 	m_new_owner = get<int>(stream);
 	m_old_owner = get<int>(stream);
 	return t_adventure_event_base::read(stream, version);

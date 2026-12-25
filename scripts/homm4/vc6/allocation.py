@@ -96,6 +96,7 @@ class Split:
     used: tuple[int, ...]
     busy: tuple[int, ...]
     register: int
+    look: int                           # number of the look for a free register
 
 
 @dataclass
@@ -152,6 +153,7 @@ class Function:
     choices: list[Choice] = field(default_factory=list)
     requests: list[Request] = field(default_factory=list)
     splits: list[Split] = field(default_factory=list)
+    looks: int = 0              # for a free register
     values: list[Value] = field(default_factory=list)
     bins: list[Bin] = field(default_factory=list)
     by_esp: bool = False
@@ -370,11 +372,12 @@ class Replay:
         used, busy = _numbers(row[3]), _numbers(row[4])
         self.count["free"] += 1
         while found := self.take("split"):
-            split = Split(found[1], bool(byte), used, busy, int(found[0]))
+            split = Split(found[1], bool(byte), used, busy, int(found[0]), one.looks)
             self.count["split"] += 1
             register = free_register(self.order, last, count, split)
             self.expect(register == split.register, f"a value of memory gets {split.register}, not {register}")
             one.splits.append(split)
+        one.looks += 1
 
     # ---- the frame
 

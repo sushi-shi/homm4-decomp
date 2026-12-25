@@ -79,8 +79,8 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 	else
 		right = window->get_width() - 1;
 
-	int                          width = right - left;
 	int                          height = bottom - top;
+	int                          width = right - left;
 	int                          size = width * height;
 	t_owned_array<unsigned char> mask(new unsigned char[size]);
 
@@ -139,8 +139,10 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		{
 			while (row.right > row.left && mask[y * width + row.right - 1] == 0)
 				row.right--;
-			memcpy(&data[offset], &mask[y * width + row.left], row.get_width());
-			offset += row.get_width();
+			int row_width = row.get_width();
+
+			memcpy(&data[offset], &mask[y * width + row.left], row_width);
+			offset += row_width;
 		}
 		row_count++;
 	}

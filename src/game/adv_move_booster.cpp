@@ -24,6 +24,8 @@ namespace
 {
 	DATA(0x00a8f0b8)
 	t_object_registration<t_adv_move_booster> const k_registration(k_adv_object_movement_booster);
+	DATA(0x00a8f0b4)
+	t_object_registration<t_adv_pathfinder> const k_pathfinder_registration(k_adv_object_pathfinder);
 }
 
 VA(0x00448460, 0x111)
@@ -144,12 +146,6 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 
 	weight *= 0.3f;
 	return weight * (static_cast<float>(amount) / max_movement) * value;
-}
-
-namespace
-{
-	DATA(0x00a8f0b4)
-	t_object_registration<t_adv_pathfinder> const k_pathfinder_registration(k_adv_object_pathfinder);
 }
 
 VA(0x00448d50, 0xc0)

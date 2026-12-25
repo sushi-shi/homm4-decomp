@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+add_to_spell_points(t_hero *, int)	99b089009120	names5	equal to 2002
+give_hero_gem_bonus(t_hero *, t_magic_gem_type, t_basic_dialog *)	da13cbf3083c	names5	equal to 2002
+t_dialog_magic_gem::cancel_click(t_button *)	313bb20a90ea	names5	equal to 2002
+t_dialog_magic_gem::close_click(t_button *)	47df33489f5d	names5	equal to 2002
+t_dialog_magic_gem::close_dialog()	73ac271fcbe5	names5	not in 2002 with this signature; read, no helper is written out
+t_dialog_magic_gem::hero_selection_change(t_creature_select_window *, t_creature_stack *)	273dfadb1164	names5	equal to 2002
+t_dialog_magic_gem::init_dialog(const std::vector<t_hero *> &, t_magic_gem_type, t_stationary_adventure_object &)	b78ca1df4c30	names5	2002 returns int without a return statement and sets one variable more in front of the switch; the game (93.09) has a smaller share of the budget at the frame position, about two inline sites more behind it would fit, 2002 has none there
+t_dialog_magic_gem::t_dialog_magic_gem(t_adventure_frame *)	b4f911769096	names5	the constructor of 2002 takes the window and is no listener of the frame; the rest agrees

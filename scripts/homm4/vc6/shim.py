@@ -1,6 +1,8 @@
 """homm4.vc6.shim - a copy of a toolchain whose second pass tells what it does.
 
     the toolchain + tools/vc6/shim.c + places.tsv --> build/vc6/<compiler>/bin/   CL with the shim as C2.DLL
+                                                      build/vc6/<compiler>/back/  the same without a first pass: it starts
+                                                                                  from saved streams
     a unit --that CL--> build/vc6/units/<unit>/   ilin ilgl ilsy ilex   what the first pass handed over
                                                   trace.txt             the events of the inline pass
                                                   flow.txt              the events of the passes over jumps
@@ -61,6 +63,11 @@ def overlay(compiler: str) -> Path:
     wine.tool("cl.exe", ["/c", "/O1", "/W3", "/MT", "/Foshim.obj", "shim.c"], folder / "shim.obj")
     wine.tool("link.exe", ["/dll", "/out:C2.DLL", "/export:_InvokeCompilerPass@12", "/export:_AbortCompilerPass@4",
                            "shim.obj"], folder / "C2.DLL")
+    back = folder.parent / "back"
+    shutil.rmtree(back, ignore_errors=True)
+    shutil.copytree(folder, back)
+    for name in ("C1.DLL", "C1XX.DLL"):
+        shutil.copyfile(folder / "C2.DLL", back / name)
     record.write_text(key)
     return folder / "CL.EXE"
 
@@ -68,7 +75,8 @@ def overlay(compiler: str) -> Path:
 def compile_with(unit: str, out: Path, **say: str) -> bytes:
     """The object of a unit from the copied toolchain; `say` goes to the shim."""
     out.parent.mkdir(parents=True, exist_ok=True)
-    cc.compile_to(out, unit, cc.flags_of(unit), overlay(sources()[unit].compiler), **say)
+    cl = overlay(sources()[unit].compiler)
+    cc.compile_to(out, unit, cc.flags_of(unit), cl.parent.parent / "back" / cl.name if "VC6_FEED" in say else cl, **say)
     data = out.read_bytes()
     out.unlink()
     return data

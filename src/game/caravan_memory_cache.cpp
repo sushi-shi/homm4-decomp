@@ -10,7 +10,7 @@
 
 static int const k_version = 0;
 
-inline t_caravan_memory_cache::t_caravan_memory_cache()
+t_caravan_memory_cache::t_caravan_memory_cache()
 {
 	m_data = 0;
 }

@@ -1,0 +1,13 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::build_script_context_mask(const t_script_context *, unsigned int)	97765f78dd20	names5	equal to 2002
+-::get_boolean_keyword_table()	7da653a4654e	names5	equal to 2002
+-::get_boolean_type_map()	d8482a162e91	names5	equal to 2002
+-::get_numeric_keyword_table()	e3ed9913f2ae	names5	equal to 2002
+-::get_numeric_type_map()	7f7ecd23a392	names5	equal to 2002
+available(t_script_boolean_expression_type, t_script_context)	c140953c606a	names5	equal to 2002
+available(t_script_numeric_expression_type, t_script_context)	ebfa6cc342a5	names5	equal to 2002
+get_keyword(t_script_boolean_expression_type)	26307e7decae	names5	equal to 2002
+get_keyword(t_script_numeric_expression_type)	4e4fcc66b4e5	names5	equal to 2002
+get_script_boolean_expression_type(const std::string &)	d96ba4186398	names5	equal to 2002
+get_script_numeric_expression_type(const std::string &)	fd95336d75c4	names5	equal to 2002

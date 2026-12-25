@@ -401,13 +401,6 @@ int t_single_spell::get_level() const
 	return get_spell_level(m_spell);
 }
 
-// Evidence: the name of the class is certain, that of the function in the visitor is ours.
-VA(0x0054aed0, 0xf)
-bool t_cast_once_in_combat_base::accept(t_artifact_effect_visitor& visitor)
-{
-	return visitor.visit_cast_once(*this);
-}
-
 VA(0x00549b50, 0xe0)
 bool t_skill_effect::read(std::streambuf& stream)
 {
@@ -662,4 +655,11 @@ bool t_combined_effect::write(std::streambuf& stream) const
 bool t_combined_effect::accept(t_artifact_effect_visitor& visitor)
 {
 	return false;
+}
+
+// Evidence: the name of the class is certain, that of the function in the visitor is ours.
+VA(0x0054aed0, 0xf)
+bool t_cast_once_in_combat_base::accept(t_artifact_effect_visitor& visitor)
+{
+	return visitor.visit_cast_once(*this);
 }

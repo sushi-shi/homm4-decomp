@@ -303,8 +303,6 @@ stationary_combat_object	?on_placed@t_stationary_combat_object@@UAEXXZ	dropped		
 string_table	??0t_string_table@@QAE@ABV0@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 strip_resource_name	?get_folder_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	not determinable		Eleven calls that do not tell what it cuts off.
 town	??0t_town@@QAE@XZ	not determinable		An overload that Complete does not call; our source has the other one.
-town	?display_growth_breakdown_window@t_town@@QAEXW4t_creature_type@@PAVt_window@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
-town	?get_growth@t_town@@QBEHW4t_creature_type@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 windows_game	?handle_network_event@@YAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 windows_game	?post_network_event@@YA_NPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 windows_game	?set_hardware_cursor_visible@@YAX_N@Z	not determinable		Size and calls do not settle the body.

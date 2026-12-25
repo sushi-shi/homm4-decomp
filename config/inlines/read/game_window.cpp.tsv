@@ -16,7 +16,6 @@ t_window::close_window()	dee6b83a2485	read beside 2002, nothing lost
 t_window::drag_event(const t_mouse_event &)	9728d5f843b4	read beside 2002, nothing lost
 t_window::fit_to_parent_rect()	b031f894ee06	read beside 2002, nothing lost
 t_window::get_child(t_screen_point, bool)	130d16b10f1b	equal to 2002: the iterator declared first; before: read beside 2002, nothing lost
-t_window::get_child(t_screen_point, bool)	ccad602a94be	read beside 2002, nothing lost
 t_window::get_cursor(bool) const	c25202642f55	read beside 2002, nothing lost
 t_window::get_drag_object()	2c7ae442fe2c	read beside 2002, nothing lost
 t_window::get_help_text(t_screen_point) const	4a3a9cd2194e	read beside 2002, nothing lost

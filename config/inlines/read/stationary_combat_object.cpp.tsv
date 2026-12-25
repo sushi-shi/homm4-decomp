@@ -35,3 +35,4 @@ t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, const t_
 t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, t_compound_object *)	f55785562ee9	the id is Complete's; else equal to 2002 but for the place of m_battlefield (+3, a larger base class there)
 t_stationary_combat_object::write(t_combat_writer &) const	1f582bdd2a52	the id is Complete's; else equal to 2002
 t_stationary_combat_object::~t_stationary_combat_object()	b4f911769096	equal to 2002
+t_stationary_combat_object::on_placed()	b4f911769096	in the map of 2002 and in the Mac's table, equal to 2002 in size and calls; Complete folds it with other empty functions

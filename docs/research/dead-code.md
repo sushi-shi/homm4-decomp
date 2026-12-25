@@ -14,9 +14,7 @@ developers.
   times to twice the plain amount. The game looks at the wrong team, so it works only while all humans are in the first
   team.
 - **[bug] The computer gets part of its creatures and buildings for nothing.** In a town it pays the bill before the
-  price is known.
-- **[bug] The computer never uses a War Institute or a library.** The value of the lessons is 0 divided by 0 for every
-  hero.
+  price is known. Its heroes also learn at the War Institute without paying.
 - **[bug] The computer never exchanges an artifact for a better one.** The hero keeps the old one, and the better one lies
   in the backpack, twice.
 - **[bug] In combat the computer has no surprises.** The random part of its choice is always 0. It also never casts 16
@@ -124,8 +122,7 @@ The computer player rates everything in gold, and some of the sums are wrong.
 
 - It pays for creatures and buildings in a town before the price is known, so what it buys there at once is free. What it
   buys in dwellings is paid. `0x00488650`
-- It never goes to a War Institute or a library, and its heroes learn nothing there: a skill counts only if the basic
-  level of it is worth more than its price, but the value that is asked for the basic level is always 0. `0x0051A420`
+- Its heroes learn at the War Institute without paying. `0x008C9FD0`
 - Its caravans between towns arrive too early: the days are those of an army on its way. `0x00483C40`
 - It sends an army that has nothing better to do to the nearest place within three steps, not to the most useful one.
   `0x004835A0`

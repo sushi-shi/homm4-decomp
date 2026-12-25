@@ -4336,12 +4336,11 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 	t_map_point_2d                         center;
 	t_map_point_2d                         other_center; // never used
 	bool                                   is_flying = creature.is_flying();
-	int                                    half_size;
 
 	center = position << 4;
-	half_size = footprint_size << 3;
-	center.row += half_size;
-	center.column += half_size;
+	footprint_size <<= 3;
+	center.row += footprint_size;
+	center.column += footprint_size;
 	if (!creature.has_ability(k_ability_ignore_zones_of_control))
 	{
 		for (offset.row = 0; offset.row < size; offset.row++)

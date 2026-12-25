@@ -1,20 +1,20 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_battlefield_cell::add(t_abstract_combat_object *)	86fba8c08d3b	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::add_threat(t_combat_creature *)	048aad0360a8	tidy0	2002 only appends; the search in front of it is Complete's
-t_battlefield_cell::get_attackable_object() const	c8adbcca365e	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::get_creature() const	ac5111843164	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::get_obstacle() const	322510e3b83b	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::get_obstacle(t_obstacle_type) const	2b4c6d1fb25d	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::get_version()	8b3316bdc822	tidy0	came with the version, which 2002 does not have
-t_battlefield_cell::is_blocked(const t_combat_object_base *) const	839aaa6ab7a0	tidy0	test
-t_battlefield_cell::is_blocked(const t_combat_object_base *, const t_combat_object_base *) const	5abc87de4951	tidy0	test
-t_battlefield_cell::read(std::streambuf &, unsigned short)	562d561f8ba7	tidy0	2002 has no version and reads four more values and an assert: another format
-t_battlefield_cell::remove(t_abstract_combat_object *)	8a3656e27c03	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::remove_threat(t_combat_creature *)	2e99533ab202	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::set_terrain_type(t_terrain_type, int)	be0238c9cd32	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::t_battlefield_cell()	d12110762ec6	tidy0	equal but for one bit, m_has_gate, which came with Complete
-t_battlefield_cell::update_obstacles()	0191e8dae535	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::write(std::streambuf &) const	af21abcb93f9	tidy0	2002 writes one value less: another format
-t_battlefield_cell_vertex::set_height(int)	e42a1fdc0a2d	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell_vertex::t_battlefield_cell_vertex()	d1df5923b34e	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_battlefield_cell::add(t_abstract_combat_object *)	86fba8c08d3b	read beside 2002, no difference
+t_battlefield_cell::add_threat(t_combat_creature *)	048aad0360a8	2002 only appends; the search in front of it is Complete's
+t_battlefield_cell::get_attackable_object() const	c8adbcca365e	read beside 2002, no difference
+t_battlefield_cell::get_creature() const	ac5111843164	read beside 2002, no difference
+t_battlefield_cell::get_obstacle() const	322510e3b83b	read beside 2002, no difference
+t_battlefield_cell::get_obstacle(t_obstacle_type) const	2b4c6d1fb25d	read beside 2002, no difference
+t_battlefield_cell::get_version()	8b3316bdc822	came with the version, which 2002 does not have
+t_battlefield_cell::is_blocked(const t_combat_object_base *) const	839aaa6ab7a0	test
+t_battlefield_cell::is_blocked(const t_combat_object_base *, const t_combat_object_base *) const	5abc87de4951	test
+t_battlefield_cell::read(std::streambuf &, unsigned short)	8ded4c94bbcb	2002 without the version is equal: three get and five asserts; the bits of the third and fourth assert are our reading
+t_battlefield_cell::remove(t_abstract_combat_object *)	8a3656e27c03	read beside 2002, no difference
+t_battlefield_cell::remove_threat(t_combat_creature *)	2e99533ab202	read beside 2002, no difference
+t_battlefield_cell::set_terrain_type(t_terrain_type, int)	be0238c9cd32	read beside 2002, no difference
+t_battlefield_cell::t_battlefield_cell()	d12110762ec6	equal but for one bit, m_has_no_grid, which came with Complete; 2002 has set_gate and has_gate
+t_battlefield_cell::update_obstacles()	0191e8dae535	read beside 2002, no difference
+t_battlefield_cell::write(std::streambuf &) const	af21abcb93f9	2002 is equal without m_has_no_grid
+t_battlefield_cell_vertex::set_height(int)	e42a1fdc0a2d	read beside 2002, no difference
+t_battlefield_cell_vertex::t_battlefield_cell_vertex()	d1df5923b34e	read beside 2002, no difference

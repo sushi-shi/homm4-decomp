@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_new_game_details_dialog::add_item(const std::string &, bool *, const std::string &, t_bitmap_group *)	a5a6fc5560bd	h4-combatwin	set_help is of Complete; nothing else differs
-t_new_game_details_dialog::button_clicked(t_button *, bool *)	fa0f531ec675	h4-combatwin	read beside 2002, no difference
-t_new_game_details_dialog::t_new_game_details_dialog(bool, bool, bool, bool, bool, bool, t_window *)	744e6c8b88c1	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_new_game_details_dialog::add_item(const std::string &, bool *, const std::string &, t_bitmap_group *)	a5a6fc5560bd	set_help is of Complete; nothing else differs
+t_new_game_details_dialog::button_clicked(t_button *, bool *)	fa0f531ec675	read beside 2002, no difference
+t_new_game_details_dialog::t_new_game_details_dialog(bool, bool, bool, bool, bool, bool, t_window *)	744e6c8b88c1	read beside 2002, no difference

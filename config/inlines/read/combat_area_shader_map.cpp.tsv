@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_area_shader_map::set(const t_map_point_2d &, unsigned char)	7cbf1efcb21d	h4-combatwin	class of Complete, read, nothing lost
-t_combat_area_shader_map::t_combat_area_shader_map(int)	a73c228542f6	h4-combatwin	class of Complete, read, nothing lost
+name	hash	note
+t_combat_area_shader_map::set(const t_map_point_2d &, unsigned char)	7cbf1efcb21d	class of Complete, read, nothing lost
+t_combat_area_shader_map::t_combat_area_shader_map(int)	a73c228542f6	class of Complete, read, nothing lost

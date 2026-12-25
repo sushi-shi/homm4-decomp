@@ -1,20 +1,20 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short> &) const	f7ca96dfe425	names2	read beside 2002, nothing lost
-t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short> &, t_screen_point) const	f2c7333a92ea	names2	read beside 2002, nothing lost
-t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	baec9d23fb04	names2	read beside 2002, nothing lost
-t_bitmap_layer::draw_to(t_screen_rect, t_abstract_bitmap<unsigned short> &) const	1ba4a3d1bbac	names2	read beside 2002, nothing lost
-t_bitmap_layer::draw_to(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point) const	18070e1c7c90	names2	read beside 2002, nothing lost
-t_bitmap_layer::draw_to(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	0269921b0bdd	names2	read beside 2002, nothing lost
-t_bitmap_layer::get_alpha_depth() const	9553b186ce55	names2	read beside 2002, nothing lost
-t_bitmap_layer::get_alpha_mask() const	bca111a48436	names2	read beside 2002, nothing lost
-t_bitmap_layer::get_height() const	ea86a15f0853	names2	read beside 2002, nothing lost
-t_bitmap_layer::get_name() const	bf36591ab9be	names2	read beside 2002, nothing lost
-t_bitmap_layer::get_rect() const	50a1becaafc5	names2	read beside 2002, nothing lost
-t_bitmap_layer::get_row(int) const	afea7f86accc	names2	read beside 2002, nothing lost
-t_bitmap_layer::get_width() const	abf981e64f37	names2	read beside 2002, nothing lost
-t_bitmap_layer::offset(t_screen_point)	16363c4b5e0b	names2	read beside 2002, nothing lost
-t_bitmap_layer::set_name(const std::string &)	7a4df2e41740	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::get_palette() const	6ff64cd7830e	names2	read beside 2002, nothing lost
-t_bitmap_row::get_width() const	7c9128f8a18b	names2	read beside 2002, nothing lost
-t_paletted_layer::get_data() const	134d6167239a	names2	read beside 2002, nothing lost
+name	hash	note
+t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short> &) const	f7ca96dfe425	read beside 2002, nothing lost
+t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short> &, t_screen_point) const	f2c7333a92ea	read beside 2002, nothing lost
+t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	baec9d23fb04	read beside 2002, nothing lost
+t_bitmap_layer::draw_to(t_screen_rect, t_abstract_bitmap<unsigned short> &) const	1ba4a3d1bbac	read beside 2002, nothing lost
+t_bitmap_layer::draw_to(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point) const	18070e1c7c90	read beside 2002, nothing lost
+t_bitmap_layer::draw_to(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	0269921b0bdd	read beside 2002, nothing lost
+t_bitmap_layer::get_alpha_depth() const	9553b186ce55	read beside 2002, nothing lost
+t_bitmap_layer::get_alpha_mask() const	bca111a48436	read beside 2002, nothing lost
+t_bitmap_layer::get_height() const	ea86a15f0853	read beside 2002, nothing lost
+t_bitmap_layer::get_name() const	bf36591ab9be	read beside 2002, nothing lost
+t_bitmap_layer::get_rect() const	50a1becaafc5	read beside 2002, nothing lost
+t_bitmap_layer::get_row(int) const	afea7f86accc	read beside 2002, nothing lost
+t_bitmap_layer::get_width() const	abf981e64f37	read beside 2002, nothing lost
+t_bitmap_layer::offset(t_screen_point)	16363c4b5e0b	read beside 2002, nothing lost
+t_bitmap_layer::set_name(const std::string &)	7a4df2e41740	read beside 2002, nothing lost
+t_bitmap_layer_24::get_palette() const	6ff64cd7830e	read beside 2002, nothing lost
+t_bitmap_row::get_width() const	7c9128f8a18b	read beside 2002, nothing lost
+t_paletted_layer::get_data() const	134d6167239a	read beside 2002, nothing lost

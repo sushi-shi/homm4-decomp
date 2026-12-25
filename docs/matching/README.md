@@ -62,7 +62,7 @@ homm4 build --fast abbreviate_number
 This prints each function whose score moved, and then what could not be compared, for example:
 
 ```
-[build]   unnamed: _k_suffixes has no address; it may be 0x970358 (5 uses)
+[build]   unnamed: _k_suffixes has no address; it may be 0x970358 (6 uses)
 ```
 
 The proposal comes from the place where the original has its reference. Check that the address holds what you
@@ -78,8 +78,8 @@ homm4 sema diff insert_commas --source       # the same with our source lines
 homm4 sema diff insert_commas --why-bytes    # the first byte that differs, and its kind
 ```
 
-With the condition written as `result.empty() || number > 0`, the summary shows two different branches and
-names the source line. The original tests `number` first.
+With the condition written as `result.empty() || number > 0`, the score falls to 98.60%. The summary says `branches flips`, names
+the source line and proposes `--branches` as the next view. The original tests `number` first.
 
 When the statements look right and the code still differs, ask the compiler ([docs/vc6](../vc6/README.md)):
 
@@ -95,7 +95,7 @@ nothing is wrong with its source: the unit lacks a function in front of it, ofte
 
 ## 4. Commit
 
-Commit the source. The coordinator banks the scores when the checks run.
+Commit the source, and not the tables of scores: `homm4 status update` writes them after a build of all units.
 
 ## References that need a reason
 
@@ -122,8 +122,7 @@ statement of 2.2 or later in Complete. As long as it is not exact, look for that
 ```sh
 homm4 sema shape abbreviate_number              # every function of a unit, those of its headers included
 homm4 sema shape get_grail_spell_bonus          # one function: where it differs, with our source lines
-homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances
-homm4 sema shape                                # every unit with source
+homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances. The first time it compiles every unit with one
 homm4 sema shape --helpers adv_shrine           # inline functions that its first user no longer calls, and shorter functions
 ```
 
@@ -414,7 +413,7 @@ filled in at all, no function is written for this.
   original have two or more variables that an initializer fills, and 280 of them have this order. In
   `combat_area_shader_map`, `dialog_network_setup` and `transitions` one variable stands apart. `main_menu` and
   `dialog_booty` have the order of an object without `/Yu`.
-- The copy constructor at `0x0063afa0` differs without it ([flow.md](../vc6/flow.md) says why).
+- The copy constructor at `0x0063afa0` differs without it ([control-flow.md](../vc6/control-flow.md) says why).
 
 **Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
 and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
@@ -438,7 +437,7 @@ nothing else. So:
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
 
 **It did not hold the Windows headers, as far as the functions tell.** Which of two calls of equal cost comes first depends on
-the number of symbols in front ([registers.md](../vc6/registers.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
+the number of symbols in front ([regalloc.md](../vc6/regalloc.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
 which numbers each function is the original's. In the units that still have open functions, 15 functions are witnesses. All of them
 hold with 0 to 3,446 symbols more than ours, or with 58,676 to 68,983. `<windows.h>` adds 40,955 to 45,758, and what else the game
 needs (`<dsound.h>` with `<ddraw.h>`, the containers) 8,237: that lies between the two. The function that once asked for these
@@ -518,7 +517,7 @@ of a template, first ask where its members are defined.
 
 ## What the order of code and data says
 
-`homm4 order` and `homm4 data` compare it. What was behind the findings, in the order of their number:
+`homm4 order` and `homm4 data` compare it, once all units are compiled. What was behind the findings, in the order of their number:
 
 - **Type information** (`??_R0` to `??_R4`). The classes that one function needs are written in the order of a hash of
   addresses in the compiler's memory. Such a group can turn with any edit above it, so it says nothing about the source. To
@@ -545,6 +544,11 @@ of a template, first ask where its members are defined.
   player; the sources that use them do.
 - **The first includes of a source** are the headers of all classes that it implements: `adventure_ai.cpp` begins with
   `adventure_ai.h`, `ai_army_builder.h` and `creature_purchaser.h`.
+- **Members of a class template that stand a round too early** are defined outside of the class in the original. This compiler takes no
+  `typename t_base::t_name` in the result of such a function; a typedef in the class itself works (`t_overlay_adv_object_image_base`).
+- **Two instances with equal bodies**: LINK keeps some functions of the one and some of the other. If each of the two groups is in
+  order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
+- **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
 - **`template class ...;`** writes the members in the order in which the class declares them, and the overloads of one name in the
   reverse order. Where they are defined does not matter (measured with a small source). `t_actor_model` is the example.
 - **`std::vector<...>::iterator` in a declaration** completes the vector, a pointer to the element does not, and both have the same

@@ -11,6 +11,7 @@
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
 #include "elements_of.h"
+#include "main_window.h"
 #include "menu_commands.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"
@@ -115,6 +116,14 @@ DATA(0x00a87760)
 t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
 	{ 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false }
 };
+
+// Where the resources of the program keep its version.
+// Evidence: the texts stand among the variables of the file, so they are arrays and no literals.
+DATA(0x00a87774)
+static char g_unicode_version_name[] = "\\StringFileInfo\\040904B0\\ProductVersion";
+
+DATA(0x00a8779c)
+static char g_ansi_version_name[] = "\\StringFileInfo\\040904e4\\ProductVersion";
 
 DATA(0x00ad24f8)
 static HANDLE g_mutex; // exists while the game runs, so that it cannot be started twice
@@ -821,6 +830,11 @@ static t_key_code_pair k_key_codes[] = {
 	{ VK_F12, k_key_f12 }
 };
 
+// Dead in retail (never read): what it is for is not known, nor its type.
+// Evidence: a 1 stands behind the table, among the variables of the file. The name is ours.
+DATA(0x00a87910)
+static int g_unread_value = 1;
+
 int const k_windows_key_count = 256;
 
 // Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So on the number pad
@@ -1116,8 +1130,8 @@ static void read_product_version()
 	void* text = 0;
 	UINT  length;
 
-	if (!VerQueryValue(info.get(), "\\StringFileInfo\\040904B0\\ProductVersion", &text, &length)
-	    && !VerQueryValue(info.get(), "\\StringFileInfo\\040904e4\\ProductVersion", &text, &length))
+	if (!VerQueryValue(info.get(), g_unicode_version_name, &text, &length)
+	    && !VerQueryValue(info.get(), g_ansi_version_name, &text, &length))
 		return;
 	if (text == 0)
 		return;

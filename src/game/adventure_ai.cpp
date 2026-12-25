@@ -2,7 +2,6 @@
 
 #include "adventure_ai.h"
 #include "ai_army_builder.h"
-#include "creature_purchaser.h"
 
 #include <algorithm>
 #include <bitset>
@@ -29,6 +28,7 @@
 #include "combat_escape_data.h"
 #include "creature_array_wrapper.h"
 #include "creature.h"
+#include "creature_purchaser.h"
 #include "creature_traits.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -38,7 +38,7 @@
 #include "handler.h"
 #include "hero.h"
 #include "hero_class_properties.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "options.h"
 #include "override_input_handler.h"
 #include "ownable_garrisonable_adv_object.h"
@@ -50,6 +50,7 @@
 #include "profile.h"
 #include "progress_bar.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "shared_ptr.h"
 #include "simple_dialog.h"
 #include "simulated_combat.h"
@@ -59,7 +60,6 @@
 #include "tile_size.h"
 #include "town.h"
 #include "town_list.h"
-#include "windows_game.h"
 
 #include "va.h"
 
@@ -98,8 +98,6 @@ double const k_wander_angle = k_pi * 0.49f;
 DATA(0x00a98208)
 double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half_pi, k_quarter_pi, 0, -k_quarter_pi, -k_half_pi,
 	                                  -k_three_quarters_pi, -k_pi };
-
-int const k_caravan_movement = 3000; // of a caravan in a day
 
 bool is_fixed_army(t_creature_array const& army)
 {
@@ -500,8 +498,8 @@ t_adventure_ai::t_adventure_ai(t_adventure_map& map)
 	m_map_size = m_map.get_size();
 	m_level_count = m_map.get_num_levels();
 	m_cell_count = m_map_size * m_map_size * m_level_count * 2;
-	m_ship_cost[k_gold] = 1000;
-	m_ship_cost[k_wood] = 10;
+	m_ship_cost[k_gold] = k_ship_gold_cost;
+	m_ship_cost[k_wood] = k_ship_wood_cost;
 	m_danger_map = new t_danger_map;
 	if (m_is_logging)
 		m_log.open("ai_log.txt");
@@ -512,9 +510,11 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
-// Something is missing here that leaves no code in the release: the 2002 debug build has four more calls between the
-// first flush and start_turn, and one more between the last flush and close. With code of that size (62 to 78 tuples)
-// in both places the compiler makes the same decisions as the original. What the calls are is not known.
+// Not exact: a block that a constant switches off is missing in front of start_turn and probably another behind the last flush.
+//
+// Evidence: the function costs 62 to 74 tuples more with both compilers. The marks of do_turn and start_turn lie 71 lines apart in the
+// original and 52 here. The debug build of 2002 has four more calls behind the first flush and one behind the second. The exception
+// table has no state without an action, so no object with a destructor is built there. What the calls are is not known.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {
@@ -4067,7 +4067,7 @@ float t_creature_purchaser::query_shopping_value()
 VA(0x00488a90, 0x76d)
 float t_creature_purchaser::do_best_purchase()
 {
-	std::vector<t_production_option>::iterator option = m_options.begin();
+	std::vector<t_production_option>::iterator iter = m_options.begin();
 	std::vector<t_production_option>::iterator end = m_options.end();
 	std::vector<t_production_option>::iterator best_option;
 	float                                      best_rate = 0;
@@ -4076,52 +4076,53 @@ float t_creature_purchaser::do_best_purchase()
 	float                                      best_value = 0;
 	int                                        day = m_map->get_day();
 
-	while (option != end)
+	while (iter != end)
 	{
-		if (m_hero != 0 && option->hero != 0) // only one hero
+		t_production_option& option = *iter;
+
+		if (m_hero != 0 && option.hero != 0) // only one hero
 		{
-			option++;
+			iter++;
 			continue;
 		}
 
-		int              max_count = option->count;
-		t_material_array total_cost = option->cost * max_count;
+		t_material_array total_cost = option.cost * option.count;
 
-		if (option->building_cost != 0 && m_has_built)
+		if (option.building_cost != 0 && m_has_built)
 		{
-			option++;
+			iter++;
 			continue;
 		}
 
 		int count;
 
-		if (option->building_cost != 0)
+		if (option.building_cost != 0)
 		{
 			// Retail bug: nothing is bought if there is just as much as that of one material, even if both are zero.
-			if (m_funds > *option->building_cost)
-				count = (m_funds - *option->building_cost) / option->cost;
+			if (m_funds > *option.building_cost)
+				count = (m_funds - *option.building_cost) / option.cost;
 			else
 				count = 0;
 		}
 		else
-			count = m_funds / option->cost;
-		if (count > option->count)
-			count = option->count;
+			count = m_funds / option.cost;
+		if (count > option.count)
+			count = option.count;
 		if (count > 0)
 		{
-			t_material_array cost = option->cost * count;
+			t_material_array cost = option.cost * count;
 
-			if (option->building_cost != 0)
-				cost += *option->building_cost;
+			if (option.building_cost != 0)
+				cost += *option.building_cost;
 
 			float price = m_player->get_material_values().adjust_material_values(cost).get_sum();
 			t_counted_ptr<t_creature_stack> stack;
 
-			if (option->type == k_creature_none)
-				stack = option->hero;
+			if (option.type == k_creature_none)
+				stack = option.hero;
 			else
 			{
-				stack = new t_creature(option->type, count);
+				stack = new t_creature(option.type, count);
 				stack->process_new_day(0, false, 0, day);
 			}
 
@@ -4132,7 +4133,7 @@ float t_creature_purchaser::do_best_purchase()
 			{
 				t_creature_stack& place = (*m_army)[i];
 				bool              is_empty = place.get_creature_type() == k_creature_none && place.get_const_hero() == 0;
-				bool              can_add = place.can_add(option->type);
+				bool              can_add = place.can_add(option.type);
 
 				// What stands there goes to the other army.
 				if (is_empty || !can_add && m_other.get() != 0 && m_other->can_add(place.get_creature_type()))
@@ -4153,7 +4154,7 @@ float t_creature_purchaser::do_best_purchase()
 						best_rate = rate;
 						best_index = i;
 						best_value = value;
-						best_option = option;
+						best_option = iter;
 						best_count = count;
 					}
 					m_army->swap(stack, i);
@@ -4183,14 +4184,14 @@ float t_creature_purchaser::do_best_purchase()
 						best_rate = rate;
 						best_index = i;
 						best_value = value;
-						best_option = option;
+						best_option = iter;
 						best_count = count;
 					}
 					m_army->swap(joined, i);
 				}
 			}
 		}
-		option++;
+		iter++;
 	}
 	if (best_index != -1 && best_value > 0)
 		execute_best_purchase(best_option, best_index, best_count, day);

@@ -1,23 +1,23 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-create_button(t_cached_ptr<t_bitmap_group>, std::string, t_window *, t_screen_point)	be53094420c5	names2	read beside 2002, nothing lost
-set_button_layers(t_button *, t_cached_ptr<t_bitmap_group>, std::string)	dd5f682ea90f	names2	read beside 2002, nothing lost
-t_button::add_text(const std::string &, t_cached_ptr<t_font>, const t_pixel_24 &, const t_pixel_24 &, const t_pixel_24 &, bool, const t_pixel_24 &)	bf03168524c9	names2	read beside 2002, nothing lost
-t_button::compute_size()	02b7bdbdb06c	names2	read beside 2002, nothing lost
-t_button::get_child(t_screen_point, bool)	72a8a6776ed3	names2	read beside 2002, nothing lost
-t_button::is_contained(t_screen_point) const	6c9d30de65ba	names2	read beside 2002, nothing lost
-t_button::key_down(t_key_event)	62671866c9c9	names2	read beside 2002, nothing lost
-t_button::key_press(char)	9f99071ac6d4	names2	read beside 2002, nothing lost
-t_button::left_button_down(const t_mouse_event &)	40f6136f86bc	names2	read beside 2002, nothing lost
-t_button::left_button_up(const t_mouse_event &)	760c92502e42	names2	read beside 2002, nothing lost
-t_button::left_double_click(const t_mouse_event &)	259b74fd31e4	names2	read beside 2002, nothing lost
-t_button::mouse_leaving(t_window *, t_window *, const t_mouse_event &)	b2611554ddd7	names2	2002 ends with set_image(): the handler for leaving is new in Complete
-t_button::mouse_move(const t_mouse_event &)	73470e199c4a	names2	read beside 2002, nothing lost
-t_button::right_button_up(const t_mouse_event &)	848fc05d58ce	names2	read beside 2002, nothing lost
-t_button::set_highlighted(bool)	8153a854d5f4	names2	read beside 2002, nothing lost
-t_button::set_image()	e0ae89119be0	names2	read beside 2002, nothing lost
-t_button::set_pressed(bool)	65a1c7e9229d	names2	read beside 2002, nothing lost
-t_button::t_button(t_cached_ptr<t_button_bitmaps>, t_screen_point, t_window *, const std::string &)	e0c19e52aecd	names2	2002 has one rectangle less among the members; all else equal
-t_button::t_button(t_screen_point, t_window *)	9cca35e8bc23	names2	2002 has one rectangle less among the members; all else equal
-t_button::update_size()	83404fdf5fa6	names2	read beside 2002, nothing lost
-t_button::update_transparency()	5eab0d39955d	names2	read beside 2002, nothing lost
+name	hash	note
+create_button(t_cached_ptr<t_bitmap_group>, std::string, t_window *, t_screen_point)	be53094420c5	read beside 2002, nothing lost
+set_button_layers(t_button *, t_cached_ptr<t_bitmap_group>, std::string)	dd5f682ea90f	read beside 2002, nothing lost
+t_button::add_text(const std::string &, t_cached_ptr<t_font>, const t_pixel_24 &, const t_pixel_24 &, const t_pixel_24 &, bool, const t_pixel_24 &)	bf03168524c9	read beside 2002, nothing lost
+t_button::compute_size()	02b7bdbdb06c	read beside 2002, nothing lost
+t_button::get_child(t_screen_point, bool)	72a8a6776ed3	read beside 2002, nothing lost
+t_button::is_contained(t_screen_point) const	6c9d30de65ba	read beside 2002, nothing lost
+t_button::key_down(t_key_event)	62671866c9c9	read beside 2002, nothing lost
+t_button::key_press(char)	9f99071ac6d4	read beside 2002, nothing lost
+t_button::left_button_down(const t_mouse_event &)	40f6136f86bc	read beside 2002, nothing lost
+t_button::left_button_up(const t_mouse_event &)	760c92502e42	read beside 2002, nothing lost
+t_button::left_double_click(const t_mouse_event &)	259b74fd31e4	read beside 2002, nothing lost
+t_button::mouse_leaving(t_window *, t_window *, const t_mouse_event &)	b2611554ddd7	2002 ends with set_image(): the handler for leaving is new in Complete
+t_button::mouse_move(const t_mouse_event &)	73470e199c4a	read beside 2002, nothing lost
+t_button::right_button_up(const t_mouse_event &)	848fc05d58ce	read beside 2002, nothing lost
+t_button::set_highlighted(bool)	8153a854d5f4	read beside 2002, nothing lost
+t_button::set_image()	e0ae89119be0	read beside 2002, nothing lost
+t_button::set_pressed(bool)	65a1c7e9229d	read beside 2002, nothing lost
+t_button::t_button(t_cached_ptr<t_button_bitmaps>, t_screen_point, t_window *, const std::string &)	e0c19e52aecd	2002 has one rectangle less among the members; all else equal
+t_button::t_button(t_screen_point, t_window *)	9cca35e8bc23	2002 has one rectangle less among the members; all else equal
+t_button::update_size()	83404fdf5fa6	read beside 2002, nothing lost
+t_button::update_transparency()	5eab0d39955d	read beside 2002, nothing lost

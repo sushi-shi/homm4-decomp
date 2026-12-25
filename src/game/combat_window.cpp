@@ -16,8 +16,8 @@
 #include "army.h"
 #include "army_dialog_base.h"
 #include "army_info_window.h"
-#include "artifact_effect.h"
 #include "artifact_effect_visitor.h"
+#include "artifact_props.h"
 #include "basic_dialog.h"
 #include "battlefield_preset_map_cache.h"
 #include "battlefield_terrain_map.h"
@@ -56,6 +56,7 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "main_menu.h"
+#include "main_window.h"
 #include "map_rect_2d.h"
 #include "memory_window.h"
 #include "menu_commands.h"
@@ -78,9 +79,11 @@
 #include "text_window.h"
 #include "toggle_button.h"
 #include "va.h"
-#include "windows_game.h"
 
 #include <iostream>
+
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
 
 DATA(0x00aaeff8)
 static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");
@@ -124,8 +127,8 @@ namespace
 	struct t_terrain_texture
 	{
 		t_terrain_type terrain;
-		int            normal;    // of most cells
-		int            preferred; // strewn over some of the cells
+		int            preferred; // of most cells
+		int            alternate; // strewn over some of the cells
 	};
 }
 
@@ -638,8 +641,9 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
 
-// Not exact: the function lacks 1 to 12 tuples of its own, so the list of termination listeners calls _Buynode and the list of
-// messages copies it, where the original does the reverse. One assert would do; 2002 has no such constructor to prove it.
+// Not exact: with both compilers the function lacks 1 to 3 tuples of its own, so the list of termination listeners calls _Buynode
+// and the list of messages copies it, where the original does the reverse. One assert or a `const` on castle_level makes it exact;
+// the debug build has no such constructor, so neither is proven.
 VA(0x0062b470, 0x223)
 t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses,
                                  t_combat_escape_data const* escape_data, t_town_image_level castle_level, t_town_type town_type,
@@ -809,6 +813,17 @@ void set_height(t_battlefield_terrain_map& map, t_map_point_2d const& first, t_m
 }
 
 VA(0x0062c680, 0x36)
+static int get_alternate_texture(t_terrain_type terrain)
+{
+	int          textures[k_basic_terrain_count];
+	unsigned int i;
+
+	memset(textures, 0, sizeof(textures));
+	for (i = 0; i < k_terrain_texture_count; i++)
+		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].alternate;
+	return textures[terrain];
+}
+
 static int get_preferred_texture(t_terrain_type terrain)
 {
 	int          textures[k_basic_terrain_count];
@@ -817,17 +832,6 @@ static int get_preferred_texture(t_terrain_type terrain)
 	memset(textures, 0, sizeof(textures));
 	for (i = 0; i < k_terrain_texture_count; i++)
 		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].preferred;
-	return textures[terrain];
-}
-
-static int get_normal_texture(t_terrain_type terrain)
-{
-	int          textures[k_basic_terrain_count];
-	unsigned int i;
-
-	memset(textures, 0, sizeof(textures));
-	for (i = 0; i < k_terrain_texture_count; i++)
-		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].normal;
 	return textures[terrain];
 }
 
@@ -901,14 +905,18 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
 			int                         value = random(total, position.row, position.column, 0x24);
 
-			for (terrain = k_terrain_subterranean; terrain > k_terrain_grass; enum_decr(terrain))
+			terrain = t_terrain_type(k_basic_terrain_count);
+			while (enum_decr(terrain) > k_terrain_grass)
 			{
 				value -= weights[terrain];
 				if (value < 0)
 					break;
 			}
 			tile.set_terrain(terrain);
-			tile.set_terrain_subtype(get_normal_texture(terrain) & 1);
+
+			int texture = get_preferred_texture(terrain);
+
+			tile.set_terrain_subtype(texture);
 		}
 	}
 }
@@ -1025,6 +1033,8 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 	int                  weights[k_basic_terrain_count];
 	int                  other_weights[k_basic_terrain_count];
 	int                  radius;
+	t_direction          direction;
+	int                  i;
 
 	get_terrain_weights(map, weights, location, t_map_point_2d(0, 0));
 	for (radius = 0; radius <= 1 && points.empty(); radius++)
@@ -1033,15 +1043,10 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 		{
 			for (offset.column = -radius; offset.column <= radius; offset.column++)
 			{
-				int direction;
-
 				point = location + offset;
-				// 2002 calls enum_incr here; Complete's code has the plain form.
-				for (direction = 0; direction < k_direction_count; direction++)
+				for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 				{
-					int i;
-
-					direction_offset = get_direction_offset(t_direction(direction)) * 8;
+					direction_offset = get_direction_offset(direction) * 8;
 					get_terrain_weights(map, other_weights, point, direction_offset);
 					for (i = k_terrain_grass; i < k_basic_terrain_count; i++)
 					{
@@ -1049,7 +1054,7 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 							break;
 					}
 					if (i < k_basic_terrain_count)
-						points.push_back(get_direction_offset(t_direction(direction)) * 25 + offset * 80);
+						points.push_back(get_direction_offset(direction) * 25 + offset * 80);
 				}
 			}
 		}
@@ -1057,10 +1062,10 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 	if (points.empty())
 		return t_map_point_2d(0, 0);
 
-	unsigned int                  i = random(points.size(), 0, 0, 0x25);
+	unsigned int                  index = random(points.size(), 0, 0, 0x25);
 	t_map_point_2d_list::iterator it = points.begin();
 
-	while (i-- != 0)
+	while (index-- != 0)
 		++it;
 	return *it;
 }
@@ -1423,7 +1428,7 @@ static void place_alternate_texture(t_battlefield_terrain_map& map, t_combat_ran
 			if (random(point.row, point.column, 0x27) % 100 < 15)
 			{
 				t_terrain_type terrain = map.get_tile(point).get_terrain();
-				int            texture = get_preferred_texture(terrain);
+				int            texture = get_alternate_texture(terrain);
 
 				map.get_tile(point).set_terrain_subtype(texture);
 			}
@@ -1470,11 +1475,16 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 	draw_river(map, start, end, random);
 }
 
+// Evidence: exact with SP5 and RTM. The debug build calls the same four getters of the context at the start (47 7 14 7 14 7 14 7)
+// and makes the size with get_parent(), get_client_rect() and bottom_right() (13 7 7). That the two between the map and the place
+// are the armies is a guess: its get_preset_maps takes them.
 VA(0x0062bf60, 0x71d)
 void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
                                          t_town_type defender_boat_type, int seed)
 {
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
+	t_creature_array*          attacker = m_context->get_attacker(); // Dead in retail (never read)
+	t_creature_array*          defender = m_context->get_defender(); // Dead in retail (never read)
 	t_adv_map_point const&     location = m_context->get_location();
 	t_battlefield_terrain_map& map = *m_terrain_map;
 	int                        rows = map.get_size(); // Dead in retail (never read)
@@ -1509,9 +1519,9 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
 		}
 	}
 
-	t_screen_rect rect = m_parent->get_client_rect();
+	t_screen_point size_of_window = get_parent()->get_client_rect().bottom_right();
 
-	m_battlefield = creator.create(t_screen_point(rect.right, rect.bottom), map, preset_maps, is_sea_battle, random(0, 0, 0x2b));
+	m_battlefield = creator.create(size_of_window, map, preset_maps, is_sea_battle, random(0, 0, 0x2b));
 	if (!is_sea_battle)
 		map.establish_transitions();
 	initialize();
@@ -1545,6 +1555,9 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 	t_creature_array stacks(&army);
 	int              counts[2];
 	int              i;
+	int              slot;
+	bool             back_row;
+	int              number;
 
 	for (i = 0; i < 2; i++)
 		counts[i] = 0;
@@ -1554,9 +1567,9 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 		if (stacks[i].get_number() == 0)
 			continue;
 
-		bool back_row = back_row_creature(stacks[i]);
-		int  place;
-		int  slot;
+		int place;
+
+		back_row = back_row_creature(stacks[i]);
 
 		counts[back_row]++;
 		for (place = 0; place < t_creature_array::k_size; place++)
@@ -1605,12 +1618,16 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 		if (army[i].get_number() == 0)
 			continue;
 
-		bool back_row = back_row_creature(army[i]);
+		back_row = back_row_creature(army[i]);
 
 		if (army[i].get_number() > 1)
 		{
-			int row_size = back_row ? 3 : 4;
+			int row_size;
 
+			if (back_row)
+				row_size = 3;
+			else
+				row_size = 4;
 			if (row_size > extra_count + 1)
 				row_size = extra_count + 1;
 
@@ -1619,7 +1636,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 
 			for (place = 0; place < row_size; place++)
 			{
-				int slot = k_arrange_order[back_row][place];
+				slot = k_arrange_order[back_row][place];
 
 				if (slot != i && army[slot].can_add(army[i]))
 					part_count++;
@@ -1637,13 +1654,11 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 
 			while (part_count-- > 1)
 			{
-				int slot;
-
 				do
 					slot = k_arrange_order[back_row][place++];
 				while (slot == i || !army[slot].can_add(army[i]));
 
-				int number = army[i].get_number() / (part_count + 1);
+				number = army[i].get_number() / (part_count + 1);
 
 				army.add(new t_creature(type, number), slot);
 				is_handled[slot] = true;
@@ -1994,8 +2009,8 @@ VA(0x006307b0, 0x118c)
 void t_combat_window::create_displays(t_window* background)
 {
 	t_bitmap_layer const* layer;
+	t_screen_rect         rect;
 	t_screen_point        origin = background->get_screen_rect().top_left();
-	t_screen_rect         rect(0, 0, 0, 0);
 	t_help_block const&   help = get_help_block("combat_screen");
 	int                   i;
 
@@ -2095,7 +2110,10 @@ void t_combat_window::update_status_icons()
 	int  i;
 
 	if (shows_action)
+	{
+		assert(m_message.is_displayable());
 		m_creature_icon->set_creature(m_message.get_creature(), true);
+	}
 	else if (shows_creature)
 		m_creature_icon->set_creature(m_ready_creature, false);
 	else
@@ -2114,12 +2132,13 @@ void t_combat_window::update_status_icons()
 		m_shots_text->set_visible(shows_creature);
 	for (i = 0; i < k_spell_icon_count; i++)
 	{
-		if (m_spell_icons[i] == 0)
-			continue;
-		if (m_spell_icons[i]->get_spell() == k_spell_none)
-			m_spell_icons[i]->set_visible(false);
-		else
-			m_spell_icons[i]->set_visible(shows_creature);
+		if (m_spell_icons[i] != 0)
+		{
+			if (m_spell_icons[i]->get_spell() == k_spell_none)
+				m_spell_icons[i]->set_visible(false);
+			else
+				m_spell_icons[i]->set_visible(shows_creature);
+		}
 	}
 	m_action_text->set_visible(shows_action);
 }
@@ -2159,7 +2178,8 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 			m_shots_text->set_text(text);
 		}
 
-		t_spell_list::const_iterator it = creature->get_active_spells().begin();
+		t_spell_list const&          spells = creature->get_active_spells();
+		t_spell_list::const_iterator it = spells.begin();
 		int                          i = 0;
 
 		if (creature->get_guardian_robe() > 0)
@@ -2168,18 +2188,20 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 				m_spell_icons[0]->set_spell(k_spell_robe_of_the_guardian);
 			i = 1;
 		}
-		for (; it != creature->get_active_spells().end() && i != k_spell_icon_count; i++)
+		while (it != spells.end() && i != k_spell_icon_count)
 		{
 			if (m_spell_icons[i] != 0)
 			{
 				m_spell_icons[i]->set_spell(*it);
-				++it;
+				it++;
 			}
+			i++;
 		}
-		for (; i != k_spell_icon_count; i++)
+		while (i != k_spell_icon_count)
 		{
 			if (m_spell_icons[i] != 0)
 				m_spell_icons[i]->set_spell(k_spell_none);
+			i++;
 		}
 	}
 	update_status_icons();
@@ -2198,6 +2220,8 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 				return;
 			m_displayers.clear();
 		}
+		else
+			assert(message.get_priority() == m_message.get_priority());
 	}
 	m_displayers.push_back(&displayer);
 	m_message = message;
@@ -2352,58 +2376,56 @@ bool t_combat_window::menu_click(int item)
 
 	switch (item)
 	{
+		case k_menu_new_game:
+			new_game();
+			return true;
 		case k_menu_load_game:
 			load_game();
-			break;
+			return true;
+		case k_menu_save_game:
+			save_game();
+			return true;
 		case k_menu_quit:
 			if (yes_no_dialog(k_text_do_you_want_to_quit, false))
 				m_context->get_adventure_frame()->do_quit(0);
-			break;
-		case k_menu_save_game:
-			save_game();
-			break;
-		default:
-			if (!m_context->get_adventure_map()->is_network())
-			{
-				switch (item)
-				{
-					case k_cheat_lose_combat:
-						if (is_defender)
-							force_combat_termination(k_combat_result_defender_defeated);
-						else
-							force_combat_termination(k_combat_result_attacker_defeated);
-						return true;
-					case k_cheat_win_combat:
-						if (is_defender)
-							force_combat_termination(k_combat_result_attacker_defeated);
-						else
-							force_combat_termination(k_combat_result_defender_defeated);
-						return true;
-					case k_cheat_win_scenario:
-					case k_cheat_lose_scenario:
-					{
-						t_counted_ptr<t_combat_window> self = this;
-						t_adventure_frame*             frame = m_context->get_adventure_frame();
-
-						if (frame != 0)
-							frame->game_over(t_game_over_result(item == k_cheat_win_scenario),
-							                 frame->get_map()->get_local_player().get_team(), true);
-						return true;
-					}
-					case k_cheat_tatooed_white_trash:
-						hero_model_cheat(*m_battlefield, k_cheating_adam);
-						return true;
-					case k_cheat_old_man_jack:
-						hero_model_cheat(*m_battlefield, k_cheating_jack);
-						return true;
-				}
-			}
-			return t_window::menu_click(item);
-		case k_menu_new_game:
-			new_game();
-			break;
+			return true;
 	}
-	return true;
+	if (!m_context->get_adventure_map()->is_network())
+	{
+		switch (item)
+		{
+			case k_cheat_lose_combat:
+				if (is_defender)
+					force_combat_termination(k_combat_result_defender_defeated);
+				else
+					force_combat_termination(k_combat_result_attacker_defeated);
+				return true;
+			case k_cheat_win_combat:
+				if (is_defender)
+					force_combat_termination(k_combat_result_attacker_defeated);
+				else
+					force_combat_termination(k_combat_result_defender_defeated);
+				return true;
+			case k_cheat_win_scenario:
+			case k_cheat_lose_scenario:
+			{
+				t_counted_ptr<t_combat_window> self = this;
+				t_adventure_frame*             frame = m_context->get_adventure_frame();
+
+				if (frame != 0)
+					frame->game_over(t_game_over_result(item == k_cheat_win_scenario),
+					                 frame->get_map()->get_local_player().get_team(), true);
+				return true;
+			}
+			case k_cheat_tatooed_white_trash:
+				hero_model_cheat(*m_battlefield, k_cheating_adam);
+				return true;
+			case k_cheat_old_man_jack:
+				hero_model_cheat(*m_battlefield, k_cheating_jack);
+				return true;
+		}
+	}
+	return t_window::menu_click(item);
 }
 
 VA(0x00632bc0, 0x122)
@@ -2578,15 +2600,13 @@ void t_combat_window::on_close()
 		m_is_message_processor = false;
 	}
 
-	t_adventure_frame* frame = m_context->get_adventure_frame();
+	t_adventure_frame*      frame = m_context->get_adventure_frame();
+	t_adventure_map_window* window = 0;
 
 	if (frame != 0)
-	{
-		t_adventure_map_window* window = frame->get_map_window();
-
-		if (window != 0)
-			window->enable_animation(show_adventure_animations());
-	}
+		window = frame->get_map_window();
+	if (window != 0)
+		window->enable_animation(show_adventure_animations());
 	if (g_cheats_window != 0 && g_cheats_window->is_open())
 		g_cheats_window->close(true);
 	g_cheats_window = 0;
@@ -2627,11 +2647,10 @@ bool t_combat_window::key_down(t_key_event event)
 	{
 		if (g_cheats_window != 0 && g_cheats_window->is_open())
 			g_cheats_window->close(true);
-		if (!m_context->get_adventure_map()->is_network())
-		{
-			g_cheats_window = 0;
-			g_cheats_window = new t_dialog_cheat(this, m_context->get_adventure_map());
-		}
+		if (m_context->get_adventure_map()->is_network())
+			return true;
+		g_cheats_window = 0;
+		g_cheats_window = new t_dialog_cheat(this, m_context->get_adventure_map());
 		return true;
 	}
 	if (event.check_key_event(k_key_f4, 0))
@@ -3038,7 +3057,12 @@ void t_combat_window::net_begin_ranged_attack(t_network_message* message)
 {
 	t_combat_target target;
 
-	if (!target.read(*message, *m_battlefield) || !m_battlefield->begin_ranged_attack(target))
+	if (target.read(*message, *m_battlefield))
+	{
+		if (!m_battlefield->begin_ranged_attack(target))
+			show_communications_failure();
+	}
+	else
 		show_communications_failure();
 }
 

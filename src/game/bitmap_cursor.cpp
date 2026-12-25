@@ -2,6 +2,8 @@
 
 #include "bitmap_cursor.h"
 
+#include "bitmap_group.h"
+#include "bitmap_group_window.h"
 #include "va.h"
 
 VA(0x0058df40, 0x18c)

@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_ai_town_data_cache::get_threat_map() const	5acffc146d53	names5	equal to 2002
-t_ai_town_data_cache::get_value_drop() const	994ad1438037	names5	equal to 2002
-t_ai_town_data_cache::is_threatened() const	462576624a25	names5	equal to 2002
-t_ai_town_data_cache::set_value_drop(float)	003458c96372	names5	equal to 2002
-t_ai_town_data_cache::start_turn()	2ac639dc1537	names5	equal to 2002
-t_ai_town_data_cache::t_ai_town_data_cache()	f15ff78f566f	names5	equal to 2002
+name	hash	note
+t_ai_town_data_cache::get_threat_map() const	5acffc146d53	equal to 2002
+t_ai_town_data_cache::get_value_drop() const	994ad1438037	equal to 2002
+t_ai_town_data_cache::is_threatened() const	462576624a25	equal to 2002
+t_ai_town_data_cache::set_value_drop(float)	003458c96372	equal to 2002
+t_ai_town_data_cache::start_turn()	2ac639dc1537	equal to 2002
+t_ai_town_data_cache::t_ai_town_data_cache()	f15ff78f566f	equal to 2002

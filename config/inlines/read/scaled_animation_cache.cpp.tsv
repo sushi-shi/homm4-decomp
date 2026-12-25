@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_scaled_animation_cache::set_origin(t_screen_point)	7e66e6af921e	tidy1	equal to 2002
-t_scaled_animation_cache::t_scaled_animation_cache(const std::string &, double)	19ce704b2045	tidy1	equal to 2002
-t_scaled_animation_cache_data::do_read(std::streambuf &, t_progress_handler *)	47a725b422eb	tidy1	-29: set_is_valid for the two directions is Complete's; the rest equal
+name	hash	note
+t_scaled_animation_cache::set_origin(t_screen_point)	7e66e6af921e	equal to 2002
+t_scaled_animation_cache::t_scaled_animation_cache(const std::string &, double)	19ce704b2045	equal to 2002
+t_scaled_animation_cache_data::do_read(std::streambuf &, t_progress_handler *)	47a725b422eb	-29: set_is_valid for the two directions is Complete's; the rest equal

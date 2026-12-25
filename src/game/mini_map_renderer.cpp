@@ -43,11 +43,7 @@ namespace mini_map_renderer_details
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
-		// Evidence: 2002 has it as an ordinary function in front of add_renderer. Complete, which added the third member, is
-		// inline here: with the ordinary one the state of the unwinding is stored before the members and not behind them.
-		t_internal_map_data(t_abstract_adventure_map const& adventure_map) : m_map(adventure_map)
-		{
-		}
+		t_internal_map_data(t_abstract_adventure_map const& adventure_map);
 
 		void add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map);
 		int  remove_renderer(t_mini_map_renderer* renderer);
@@ -734,6 +730,14 @@ void t_mini_map_renderer::t_impl::on_removing_adv_object(int object_id)
 void t_mini_map_renderer::t_impl::refresh()
 {
 	dirty(t_screen_rect(0, 0, m_view_size.x, m_view_size.y));
+}
+
+// Evidence: 2002 has it in front of add_renderer. Complete, which added the third member, has it here: the destructor that the
+// compiler makes for the class stands behind get_object_extent, and with a constructor above its caller the state of the
+// unwinding is stored before the members and not behind them.
+t_internal_map_data::t_internal_map_data(t_abstract_adventure_map const& adventure_map)
+	: m_map(adventure_map)
+{
 }
 
 void t_internal_map_data::on_adv_object_moved(int object_id)

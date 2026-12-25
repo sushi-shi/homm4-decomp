@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_spell_single_target::set_target(t_counted_ptr<t_combat_creature>)	71914cbb3265	leaf5	read with the distances of 2002; conditions that end the function are returns of their own
-t_combat_spell_single_target::t_combat_spell_single_target(t_battlefield &, t_spell)	b4f911769096	leaf5	read with the distances of 2002; conditions that end the function are returns of their own
+name	hash	note
+t_combat_spell_single_target::set_target(t_counted_ptr<t_combat_creature>)	71914cbb3265	read with the distances of 2002; conditions that end the function are returns of their own
+t_combat_spell_single_target::t_combat_spell_single_target(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own

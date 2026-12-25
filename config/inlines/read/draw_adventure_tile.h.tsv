@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-fill_adventure_tile(t_pixel, t_abstract_bitmap<t_pixel> &, const t_screen_point &, const t_screen_rect &, const t_quad<int> &)	dcc81eca3ce4	h4-spells	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
-t_composite_tile_texture::get_column_offset(int)	0244e02bc16d	h4-spells	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
-t_composite_tile_texture::get_column_ptr(int)	86306a24fd45	h4-spells	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
-t_composite_tile_texture::get_column_ptr(int) const	86306a24fd45	h4-spells	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
-t_composite_transition_mask::get_column_mask(int)	83b123333565	h4-spells	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
-t_composite_transition_mask::get_column_mask(int) const	83b123333565	h4-spells	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
-t_composite_transition_mask::t_composite_transition_mask()	e8121a1bba52	h4-spells	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
+name	hash	note
+fill_adventure_tile(t_pixel, t_abstract_bitmap<t_pixel> &, const t_screen_point &, const t_screen_rect &, const t_quad<int> &)	dcc81eca3ce4	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
+t_composite_tile_texture::get_column_offset(int)	0244e02bc16d	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
+t_composite_tile_texture::get_column_ptr(int)	86306a24fd45	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
+t_composite_tile_texture::get_column_ptr(int) const	86306a24fd45	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
+t_composite_transition_mask::get_column_mask(int)	83b123333565	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
+t_composite_transition_mask::get_column_mask(int) const	83b123333565	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro
+t_composite_transition_mask::t_composite_transition_mask()	e8121a1bba52	compared call by call with 2002: none is missing; ?: or __min/__max is the same code and nothing proves the macro

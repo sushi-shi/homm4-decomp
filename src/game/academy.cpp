@@ -6,9 +6,9 @@
 #include "army.h"
 #include "basic_dialog.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "object_registration.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "va.h"
 
 namespace

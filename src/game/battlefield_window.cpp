@@ -15,12 +15,12 @@
 #include "convert_16_bit.h"
 #include "draw_terrain.h"
 #include "game_time.h"
+#include "main_window.h"
 #include "mouse_event.h"
 #include "mouse_window.h"
 #include "paint_surface.h"
 #include "shared_ptr.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {
@@ -439,8 +439,8 @@ void t_battlefield_window::paint(t_paint_surface& surface)
 	t_combat_object_list                             shadow_list;
 	t_combat_object_list                             list;
 	t_screen_rect                                    view_rect;
-	t_combat_object_list::iterator                   position;
-	t_combat_object_list::iterator                   end;
+	t_combat_object_list::const_iterator             position;
+	t_combat_object_list::const_iterator             end;
 	t_screen_point                                   point;
 	t_abstract_combat_object*                        object;
 

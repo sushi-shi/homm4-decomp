@@ -20,8 +20,8 @@
 #include "animation.h"
 #include "animation_cache.h"
 #include "artifact.h"
-#include "artifact_effect.h"
 #include "artifact_properties.h"
+#include "artifact_props.h"
 #include "attack.h"
 #include "attack_angle.h"
 #include "attackable_obstacle.h"
@@ -77,7 +77,7 @@
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "mana_leech.h"
 #include "missile_type.h"
 #include "move_missile.h"
@@ -92,6 +92,7 @@
 #include "player.h"
 #include "pointer_cache.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "report_combat_results.h"
 #include "run_combat.h"
 #include "scroll_menu.h"
@@ -111,7 +112,6 @@
 #include "timed_window.h"
 #include "town.h"
 #include "va.h"
-#include "windows_game.h"
 
 inline t_combat_path_finder& t_battlefield::get_current_path_finder() const
 {
@@ -437,8 +437,9 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
                              t_combat_window* window,
                              std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle,
                              t_combat_escape_data const* escape_data, int seed)
-	: t_idle_processor(0, 20), m_map(map.get_size() * 2, 16, k_battlefield_size, t_battlefield_cell()),
-	  m_vertices(map.get_size() * 2, 16, k_battlefield_size, t_battlefield_cell_vertex()), m_escape_data(escape_data),
+	: t_idle_processor(0, 20), m_map(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell()),
+	  m_vertices(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell_vertex()),
+	  m_escape_data(escape_data),
 	  m_view_size(compute_view_size_id(view_size))
 {
 	m_armies[0] = context.get_attacker();
@@ -482,8 +483,9 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
                              std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle,
                              int const* magic_dampener_bonus, t_combat_escape_data const* escape_data,
                              t_town_image_level castle_level, t_town_type town_type, bool is_garrison, int seed)
-	: t_idle_processor(0, 20), m_map(map.get_size() * 2, 16, k_battlefield_size, t_battlefield_cell()),
-	  m_vertices(map.get_size() * 2, 16, k_battlefield_size, t_battlefield_cell_vertex()), m_escape_data(escape_data),
+	: t_idle_processor(0, 20), m_map(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell()),
+	  m_vertices(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell_vertex()),
+	  m_escape_data(escape_data),
 	  m_view_size(compute_view_size_id(view_size))
 {
 	m_armies[0] = context.get_attacker();
@@ -514,15 +516,24 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	}
 }
 
+// The October 2002 build constructs an object without arguments before anything else. That it is a t_screen_point is
+// chosen, not proven (a map point fits as well), and so is the variable for the generator (one for the player in the
+// first loop fits as well).
 VA(0x00561150, 0x64e)
 void t_battlefield::initialize(int seed)
 {
+	t_screen_point point; // Dead in retail (never used): the original constructs it
+	int            i;
+
 	m_data_cache.initialize(*this);
-	m_random.reset(new t_combat_random_number_generator(seed, this));
+
+	t_combat_random_number_generator* generator = new t_combat_random_number_generator(seed, this);
+
+	m_random.reset(generator);
 	m_action_is_announced = false;
 	m_waits_for_remote_action = false;
 	m_is_dialog_delay = false;
-	for (int i = 0; i < 2; i++)
+	for (i = 0; i < 2; i++)
 	{
 		m_players[i] = m_armies[i]->get_owner();
 		m_auto_combat[i] = false;
@@ -1376,7 +1387,7 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 	if (!m_map.is_valid(t_level_map_point_2d(cell, 0)))
 		return false;
 
-	t_screen_point  corner = convert_map_point_to_screen(cell, 16, k_battlefield_size, m_map.get_size());
+	t_screen_point  corner = convert_map_point_to_screen(cell, k_combat_tile_height, k_battlefield_size, m_map.get_size());
 	t_rational<int> distance(0);
 	t_map_point_2d  vertex = cell;
 	bool            is_left;
@@ -1425,7 +1436,8 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 VA(0x00564b80, 0x180)
 t_screen_point t_battlefield::cell_to_screen_point(t_map_point_3d const& position) const
 {
-	t_screen_point                      result = convert_map_point_to_screen(position, 16, k_battlefield_size, m_map.get_size());
+	t_screen_point                      result =
+		convert_map_point_to_screen(position, k_combat_tile_height, k_battlefield_size, m_map.get_size());
 	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
 
 	result.x = round_to_nearest(result.x * ratio.x);
@@ -1965,7 +1977,7 @@ t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object co
 
 	int moved = top - rect.top;
 
-	moved = round_toward_zero(moved / get_view_ratio().y);
+	moved = as(moved / get_view_ratio().y);
 
 	t_map_point_3d result = position;
 
@@ -5834,7 +5846,7 @@ static bool read_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_
 	else
 		version = 0;
 	size = get<short>(stream);
-	map = t_isometric_map<t_battlefield_cell>(size, 16, k_battlefield_size, t_battlefield_cell());
+	map = t_isometric_map<t_battlefield_cell>(size, k_combat_tile_height, k_battlefield_size, t_battlefield_cell());
 	for (position.row = 0; position.row < map.get_size(); position.row++)
 	{
 		position.column = map.get_row_start(position.row);
@@ -5857,7 +5869,7 @@ static bool read_vertex_map(std::streambuf& stream, t_isometric_vertex_map<t_bat
 	t_map_point_2d position;
 	int            size = get<unsigned short>(stream);
 
-	map = t_isometric_vertex_map<t_battlefield_cell_vertex>(size, 16, k_battlefield_size,
+	map = t_isometric_vertex_map<t_battlefield_cell_vertex>(size, k_combat_tile_height, k_battlefield_size,
 	                                                        t_battlefield_cell_vertex());
 	for (position.row = 0; position.row < map.get_size(); position.row++)
 	{

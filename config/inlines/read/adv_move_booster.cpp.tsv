@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
+name	hash	note
 t_adv_move_booster::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	52968d95bf76	h4-codecs	equal to 2002: *army for the call of get_bonus put in; before: read beside 2002, nothing lost
 t_adv_move_booster::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	0ff9379b7fd4	h4-codecs	2002 multiplied army.ai_value() by 0.3 at once; Complete multiplies the weight (exact only so)
-t_adv_move_booster::get_balloon_help() const	619d2cff59a1	h4-inline	read beside 2002, nothing lost
+t_adv_move_booster::get_balloon_help() const	619d2cff59a1	read beside 2002, nothing lost
 t_adv_move_booster::get_bonus(const t_creature_array &, int &, int &) const	3b7d6555b3f4	h4-codecs	equal to 2002: default with an assertion put in; before: read beside 2002, nothing lost
-t_adv_move_booster::show_dialog(t_army *, int, int, const t_level_map_point_2d &) const	532dfd87d3f4	h4-inline	read beside 2002, nothing lost
-t_adv_move_booster::t_adv_move_booster(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
+t_adv_move_booster::show_dialog(t_army *, int, int, const t_level_map_point_2d &) const	532dfd87d3f4	read beside 2002, nothing lost
+t_adv_move_booster::t_adv_move_booster(const std::string &)	b4f911769096	read beside 2002, nothing lost
 t_adv_pathfinder::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	408fed4f2a43	h4-codecs	equal to 2002: continue for an empty slot put in; before: read beside 2002, nothing lost
 t_adv_pathfinder::get_bonus(const t_creature_array &, int &, int &) const	6371b607de67	h4-codecs	equal to 2002: the steps in a day in a variable put in; before: read beside 2002, nothing lost
-t_adv_pathfinder::t_adv_pathfinder(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
+t_adv_pathfinder::t_adv_pathfinder(const std::string &)	b4f911769096	read beside 2002, nothing lost

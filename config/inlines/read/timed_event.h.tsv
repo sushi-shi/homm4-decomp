@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_timed_event::get_first_occurrence() const	0752f2532e43	tidy1	equal to 2002
-t_timed_event::get_recurrence_interval() const	d4ec1d0bcd25	tidy1	equal to 2002
-t_timed_event::set_first_occurrence(int)	b515b5ebf911	tidy1	equal to 2002
-t_timed_event::set_recurrence_interval(int)	8e334dcd1ce4	tidy1	equal to 2002
-t_timed_event::t_timed_event()	4368cf072d01	tidy1	equal to 2002
-t_timed_event::~t_timed_event()	b4f911769096	tidy1	equal to 2002
+name	hash	note
+t_timed_event::get_first_occurrence() const	0752f2532e43	equal to 2002
+t_timed_event::get_recurrence_interval() const	d4ec1d0bcd25	equal to 2002
+t_timed_event::set_first_occurrence(int)	b515b5ebf911	equal to 2002
+t_timed_event::set_recurrence_interval(int)	8e334dcd1ce4	equal to 2002
+t_timed_event::t_timed_event()	4368cf072d01	equal to 2002
+t_timed_event::~t_timed_event()	b4f911769096	equal to 2002

@@ -13,6 +13,7 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "score_computer.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"

@@ -16,11 +16,10 @@
 #include "format_string.h"
 #include "handler.h"
 #include "hero.h"
-#include "hero_keyword_replacer.h"
 #include "interface_help.h"
 #include "key_event.h"
-#include "keyword_replacer.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "skill_button.h"
 #include "skill_properties.h"
@@ -430,7 +429,12 @@ void t_seminary_window::choose_skill(t_button* button, int index)
 	set_text();
 }
 
-// Evidence: not exact. It is with two calls without code before the new dialog; the 2002 build has two unknown calls there.
+// The width of the window is asked for in front of the new dialog and not used.
+//
+// Evidence: the 2002 build has two calls there. The first one returns 16 bytes, the second one takes them, and its result
+// is thrown away. Of the inline functions of that build only get_client_rect with width or height does this; width is chosen.
+// Open: the empty title in the check has another place in the frame. It gets the right one when choose_skill has one more
+// temporary of eight bytes or more, also in the branch that is dead here; 2002 has a call at +22 there that is not known.
 VA(0x00840770, 0x385)
 void t_seminary_window::buy_clicked(t_button* button)
 {
@@ -449,6 +453,7 @@ void t_seminary_window::buy_clicked(t_button* button)
 	t_basic_dialog* dialog;
 
 	text = replace_keywords(text, m_hero);
+	get_client_rect().width();
 	dialog = new t_basic_dialog(0);
 	dialog->set_text(text, k_justify_center);
 	dialog->add_skill(skill, false);

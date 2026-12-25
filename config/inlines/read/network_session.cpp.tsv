@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-receive_new_class(std::streambuf &)	39a5caf18f45	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-send_new_class(t_player *, t_hero *)	b8527a870b3a	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-show_new_class(t_hero *)	b2d7008aa3fc	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+receive_new_class(std::streambuf &)	39a5caf18f45	read whole; the calls lie where 2002 has them, nothing of the database fits
+send_new_class(t_player *, t_hero *)	b8527a870b3a	read whole; the calls lie where 2002 has them, nothing of the database fits
+show_new_class(t_hero *)	b2d7008aa3fc	read whole; the calls lie where 2002 has them, nothing of the database fits

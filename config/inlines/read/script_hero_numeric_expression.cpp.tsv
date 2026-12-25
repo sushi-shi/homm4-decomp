@@ -1,15 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_hero_experience_level::evaluate(const t_expression_context_army &) const	85005202be15	h4-combatwin	no difference to 2002
-t_script_hero_experience_level::evaluate(const t_expression_context_global &) const	44f218f2509f	h4-combatwin	no difference to 2002
-t_script_hero_experience_level::evaluate(const t_expression_context_hero &) const	97ac7eef5c02	h4-combatwin	no difference to 2002
-t_script_hero_experience_level::evaluate(const t_expression_context_object &) const	44f218f2509f	h4-combatwin	no difference to 2002
-t_script_hero_experience_level::evaluate(const t_expression_context_town &) const	67d42761da6d	h4-combatwin	no difference to 2002
-t_script_hero_skill_mastery::evaluate(const t_expression_context_army &) const	f36137cb67ae	h4-combatwin	no difference to 2002
-t_script_hero_skill_mastery::evaluate(const t_expression_context_global &) const	44f218f2509f	h4-combatwin	no difference to 2002
-t_script_hero_skill_mastery::evaluate(const t_expression_context_hero &) const	e15eb29d1f44	h4-combatwin	no difference to 2002
-t_script_hero_skill_mastery::evaluate(const t_expression_context_object &) const	44f218f2509f	h4-combatwin	no difference to 2002
-t_script_hero_skill_mastery::evaluate(const t_expression_context_town &) const	acb4a95ed652	h4-combatwin	no difference to 2002
-t_script_hero_skill_mastery::read(std::streambuf &, int)	5ace3de753be	h4-combatwin	no difference to 2002
-t_script_hero_skill_mastery::read_from_map(std::streambuf &, int)	2c9a8d35cf7f	h4-combatwin	no difference to 2002
-t_script_hero_skill_mastery::write(std::streambuf &) const	ea54ee019892	h4-combatwin	no difference to 2002
+name	hash	note
+t_script_hero_experience_level::evaluate(const t_expression_context_army &) const	85005202be15	no difference to 2002
+t_script_hero_experience_level::evaluate(const t_expression_context_global &) const	44f218f2509f	no difference to 2002
+t_script_hero_experience_level::evaluate(const t_expression_context_hero &) const	97ac7eef5c02	no difference to 2002
+t_script_hero_experience_level::evaluate(const t_expression_context_object &) const	44f218f2509f	no difference to 2002
+t_script_hero_experience_level::evaluate(const t_expression_context_town &) const	67d42761da6d	no difference to 2002
+t_script_hero_skill_mastery::evaluate(const t_expression_context_army &) const	f36137cb67ae	no difference to 2002
+t_script_hero_skill_mastery::evaluate(const t_expression_context_global &) const	44f218f2509f	no difference to 2002
+t_script_hero_skill_mastery::evaluate(const t_expression_context_hero &) const	e15eb29d1f44	no difference to 2002
+t_script_hero_skill_mastery::evaluate(const t_expression_context_object &) const	44f218f2509f	no difference to 2002
+t_script_hero_skill_mastery::evaluate(const t_expression_context_town &) const	acb4a95ed652	no difference to 2002
+t_script_hero_skill_mastery::read(std::streambuf &, int)	5ace3de753be	no difference to 2002
+t_script_hero_skill_mastery::read_from_map(std::streambuf &, int)	2c9a8d35cf7f	no difference to 2002
+t_script_hero_skill_mastery::write(std::streambuf &) const	ea54ee019892	no difference to 2002

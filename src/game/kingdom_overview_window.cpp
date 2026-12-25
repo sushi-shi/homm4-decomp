@@ -37,7 +37,6 @@
 #include "handler.h"
 #include "hero.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
 #include "material_array.h"
 #include "material_keywords.h"
@@ -48,6 +47,7 @@
 #include "ownable_garrisonable_adv_object.h"
 #include "paint_surface.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "skill.h"
@@ -70,7 +70,7 @@
 #include <vector>
 
 DATA(0x00abde10)
-extern t_external_string const k_text_day("day.text");
+t_external_string const k_text_day("day.text");
 namespace
 {
 	DATA(0x00abde08)

@@ -8,6 +8,7 @@
 #include "bitmap_layer_window.h"
 #include "blacksmith_window.h"
 #include "button_cache.h"
+#include "caravan.h"
 #include "creature.h"
 #include "creature_traits.h"
 #include "external_string.h"
@@ -19,6 +20,7 @@
 #include "interface_help.h"
 #include "minimum_maximum.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "resurrect_heroes.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
@@ -30,8 +32,6 @@
 #include <assert.h>
 
 #include "va.h"
-
-int const k_movement_per_day = 3000; // of a caravan
 
 DATA(0x00ab8978)
 static t_external_string const k_text_no_other_locations("caravan.no_other_locations");
@@ -155,10 +155,9 @@ static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& 
 	return left_type < right_type;
 }
 
-// Open: the original stops copying two calls earlier, at find("to_town_released"). One inline call of 41 to 50 tuples more
-// somewhere in front of it, with 4 to 10 in the function itself, gives the calls of this build and of the Chinese one. It
-// leaves no code and is not in 1.x, so it cannot be named. US 2.2 has the same code as Complete. An unread t_pixel_24 gives
-// the bytes of this build alone, `t_bitmap_layer const* layer` those of the Chinese one alone.
+// Chosen, not proven: `location` declared in its loop, and set_center_horizontal at one of the first seven texts. Only the sum
+// of what they cost is known, from the calls that this build and the Chinese one still copy. A t_window for one of the
+// pictures of a visible location fits as well as the loop, and any other of the seven texts as well as m_garrison_text.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -212,9 +211,8 @@ bool t_dialog_caravan_creation::init_dialog()
 	std::stable_sort(m_locations[k_to_town].begin(), m_locations[k_to_town].end(), is_location_before);
 	std::stable_sort(m_locations[k_from_town].begin(), m_locations[k_from_town].end(), is_location_before);
 
-	std::vector<t_location_ptr>::iterator location;
-
-	for (location = m_locations[k_to_town].begin(); location != m_locations[k_to_town].end(); location++)
+	for (std::vector<t_location_ptr>::iterator location = m_locations[k_to_town].begin();
+	     location != m_locations[k_to_town].end(); location++)
 	{
 		t_shared_ptr<t_adventure_path_finder> finder(new t_adventure_path_finder(*m_map));
 
@@ -286,7 +284,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_garrison_text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_garrison_title,
 	                                    t_pixel_24(0, 0, 0), false, false);
 	m_garrison_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	m_garrison_text->set_justification(k_justify_center);
+	m_garrison_text->set_center_horizontal(true);
 	layer = m_bitmaps->find("caravan_text_background");
 	m_caravan_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
 	layer = m_bitmaps->find("caravan_text");
@@ -621,7 +619,9 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 }
 
 // Takes the places out of the lists that do not belong to the player any more.
-// Not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator.
+// Not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator. The Mac has these
+// statements in this order. With a result for each arm (`next = i` or `next = i - 1`) and `i = next + 1` as the step 16
+// instructions differ, because the result has a register of its own. None of the forms tried with one iterator comes near.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()
 {
@@ -817,7 +817,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 		return k_unreachable;
 	if (best->blocked_by_enemy)
 		return k_blocked_by_enemy;
-	days = (best->move_cost + k_movement_per_day - 1) / k_movement_per_day;
+	days = (best->move_cost + k_caravan_movement - 1) / k_caravan_movement;
 	if (days < 1)
 		days = 1;
 	return k_reachable;
@@ -854,7 +854,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 		return k_unreachable;
 	if (best->blocked_by_enemy)
 		return k_blocked_by_enemy;
-	days = (best->move_cost + k_movement_per_day - 1) / k_movement_per_day;
+	days = (best->move_cost + k_caravan_movement - 1) / k_caravan_movement;
 	if (days < 1)
 		days = 1;
 	return k_reachable;
@@ -1009,7 +1009,7 @@ VA(0x0068e990, 0x165)
 bool t_dialog_caravan_creation::setup_pathfinder(t_adventure_object* origin, t_adventure_path_finder& finder)
 {
 	m_path_armies.push_back(
-		new t_creature_array_wrapper(m_map, m_map->get_local_player_number(), k_movement_per_day));
+		new t_creature_array_wrapper(m_map, m_map->get_local_player_number(), k_caravan_movement));
 
 	t_counted_ptr<t_creature_array_wrapper> army = m_path_armies.back();
 

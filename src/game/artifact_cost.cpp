@@ -3,9 +3,9 @@
 #include "artifact_cost.h"
 
 #include "artifact.h"
-#include "artifact_effect.h"
 #include "artifact_effect_visitor.h"
 #include "artifact_properties.h"
+#include "artifact_props.h"
 #include "spell_artifact_cost.h"
 #include "va.h"
 

@@ -16,6 +16,7 @@
 #include "idle_processor.h"
 #include "installed_expansion.h"
 #include "main_menu.h"
+#include "main_window.h"
 #include "memory_manager.h"
 #include "menu_commands.h"
 #include "mouse_window.h"
@@ -157,8 +158,6 @@ DATA(0x00abd740) static t_external_string const k_text_missing_components("missi
 DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
 DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // Dead in retail (never used)
 
-// Not exact: the original costs 3 to 16 tuples more, so that the constructor of the cache with the missing storm text is a copy.
-//
 // Evidence: the Mac version has the resolutions like this (a switch for the height, then a test of each mode), a test of its own
 // for each storm file, and one run_modal behind the movies. The length of the code in 2002 agrees with the resolutions. By the
 // same lengths the key of the registry and the new animated window stand in variables.
@@ -266,7 +265,8 @@ void t_game::initialize()
 		disable_newer_creature_cheats();
 	}
 
-	t_screen_point desktop_size = get_desktop_size();
+	// The brackets are chosen, not proven: the function costs 3 to 16 tuples more than with `=`, and four other forms would do.
+	t_screen_point desktop_size(get_desktop_size());
 
 	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), 0);
 	m_window = s_window;

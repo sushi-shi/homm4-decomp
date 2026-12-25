@@ -21,6 +21,44 @@
 
 namespace
 {
+	int const k_version = 2;
+
+	int to_gateway_base_save_version(int version)
+	{
+		if (version == 0)
+			return 0;
+		return 1;
+	}
+
+	DATA(0x00a97efc)
+	t_object_registration<t_adv_subterranean_gate> g_adv_subterranean_gate_registration(k_adv_object_subterranean_gate);
+}
+
+VA(0x0046e620, 0x16f)
+t_adv_subterranean_gate::t_adv_subterranean_gate(std::string const& model_name)
+	: t_gateway_base(model_name)
+{
+}
+
+VA(0x0046e7c0, 0xe4)
+t_adv_subterranean_gate::~t_adv_subterranean_gate()
+{
+}
+
+VA(0x0046e8b0, 0x23b)
+void t_adv_subterranean_gate::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+                                               t_adventure_frame* frame)
+{
+	if (army->get_owner() == 0)
+		return;
+	if (m_exit.get() != 0)
+		teleport_army(*m_exit, army, frame, true, get_text("initial"));
+	else
+		ok_dialog(get_text("denied"), true, get_name(), false);
+}
+
+namespace
+{
 	// The two gates that are nearest to each other belong together.
 	struct t_gate_pair
 	{
@@ -34,18 +72,6 @@ namespace
 		t_counted_ptr<t_adv_subterranean_gate> upper;
 		t_counted_ptr<t_adv_subterranean_gate> lower;
 	};
-
-	int const k_version = 2;
-
-	int to_gateway_base_save_version(int version)
-	{
-		if (version == 0)
-			return 0;
-		return 1;
-	}
-
-	DATA(0x00a97efc)
-	t_object_registration<t_adv_subterranean_gate> g_adv_subterranean_gate_registration(k_adv_object_subterranean_gate);
 
 	VA(0x0046eaf0, 0xe5)
 	bool operator<(t_gate_pair const& left, t_gate_pair const& right)
@@ -78,29 +104,6 @@ namespace
 			return false;
 		return false;
 	}
-}
-
-VA(0x0046e620, 0x16f)
-t_adv_subterranean_gate::t_adv_subterranean_gate(std::string const& model_name)
-	: t_gateway_base(model_name)
-{
-}
-
-VA(0x0046e7c0, 0xe4)
-t_adv_subterranean_gate::~t_adv_subterranean_gate()
-{
-}
-
-VA(0x0046e8b0, 0x23b)
-void t_adv_subterranean_gate::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-                                               t_adventure_frame* frame)
-{
-	if (army->get_owner() == 0)
-		return;
-	if (m_exit.get() != 0)
-		teleport_army(*m_exit, army, frame, true, get_text("initial"));
-	else
-		ok_dialog(get_text("denied"), true, get_name(), false);
 }
 
 VA(0x0046ebe0, 0x29b)

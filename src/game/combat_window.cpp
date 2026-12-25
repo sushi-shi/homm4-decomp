@@ -2003,8 +2003,8 @@ VA(0x006307b0, 0x118c)
 void t_combat_window::create_displays(t_window* background)
 {
 	t_bitmap_layer const* layer;
+	t_screen_rect         rect;
 	t_screen_point        origin = background->get_screen_rect().top_left();
-	t_screen_rect         rect(0, 0, 0, 0);
 	t_help_block const&   help = get_help_block("combat_screen");
 	int                   i;
 

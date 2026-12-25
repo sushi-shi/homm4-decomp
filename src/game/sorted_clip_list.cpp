@@ -650,8 +650,7 @@ inline t_quadtree_node* t_sorted_clip_list::find_insert_node(t_quadtree_node& no
 
 inline void t_sorted_clip_list::resort_all()
 {
-	int level = 0;
-
+	check_m_rects();
 	m_free_rects->clear_rect_list(m_new_rects);
 
 	std::vector<t_quadtree_node>::iterator node = m_nodes.begin();
@@ -665,6 +664,7 @@ inline void t_sorted_clip_list::resort_all()
 	}
 
 	std::list<t_screen_rect>::iterator position;
+	int                                level = 0;
 
 	for (position = m_rects.begin(); position != m_rects.end(); position++)
 	{

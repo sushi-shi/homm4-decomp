@@ -392,9 +392,7 @@ void t_sea_sanctuary::dump_visitors()
 	t_counted_ptr<t_army> army;
 
 	army = new t_army(this);
-	t_creature_array& creatures = *army;
-
-	army->set_boat_type(creatures.get_leader().get_alignment());
+	army->set_boat_type(army->get_creatures().get_leader().get_alignment());
 	army->set_owner(get_owner_number());
 	if (!find_adjacent_space(point, *army))
 		return;

@@ -166,7 +166,7 @@ void t_steal_all::execute(t_combat_creature&)
 	spell = new t_steal_enchantment(m_battlefield, k_spell_steal_enchantment);
 	spell->set_cast_spell(m_spell);
 	pay_cost();
-	for (;;)
+	while (true)
 	{
 		t_combat_creature_list::iterator target = m_battlefield.creatures_begin();
 		t_combat_creature_list::iterator end = m_battlefield.creatures_end();

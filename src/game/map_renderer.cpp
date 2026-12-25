@@ -427,14 +427,16 @@ namespace map_renderer_details
 	// Only the editor calls this. Stores the new heights of the border, and returns for each column of a margin how far its
 	// outermost point moved.
 	//
-	// Evidence: agrees with the editor's 0x5d2400 in every branch and call; the wording of the two asserts is ours.
+	// Evidence: agrees with the editor's 0x5d2400 in every branch and call, and with the debug build of 2002 in its size and in
+	// each distance between its 80 calls. The names are those that fit the places in its frame.
 	void t_internal_map_data::on_terrain_changed_helper(int level, t_vector_set<t_map_point_2d> const& points,
 	                                                    std::map<int, int>& top_margin_changes,
 	                                                    std::map<int, int>& bottom_margin_changes)
 	{
-		int half_size = m_adventure_map.get_size() / 2;
-
 		assert(level >= 0 && level < m_margin_point_heights.size());
+
+		int size = m_adventure_map.get_size();
+		int half_size = size / 2;
 
 		std::map<int, int>                           new_top_heights;
 		std::map<int, int>                           new_bottom_heights;
@@ -445,75 +447,103 @@ namespace map_renderer_details
 
 		for (iterator = points.begin(); iterator != points.end(); ++iterator)
 		{
-			t_map_point_2d    point = *iterator;
-			t_map_margin_type margin_type = compute_tile_point_margin_type(m_adventure_map, point);
+			t_map_point_2d    tile_point = *iterator;
+			t_map_margin_type margin = compute_tile_point_margin_type(m_adventure_map, tile_point);
 
-			if (margin_type == k_map_margin_none)
+			if (margin == k_map_margin_none)
 				continue;
 
 			t_quad<t_abstract_adventure_tile_vertex const&> vertices
-				= m_adventure_map.get_tile_vertex_quad(t_level_map_point_2d(point, level));
-			int left_height = vertices.left.get_height();
-			int middle_height = (vertices.top.get_height() + vertices.bottom.get_height()) / 2;
-			int right_height = vertices.right.get_height();
-			int middle = point.column - point.row + half_size;
-			int left = middle - 1;
-			int right = middle + 1;
+				= m_adventure_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, level));
+			int left_margin_point_height = vertices.left.get_height();
+			int middle_margin_point_height = (vertices.top.get_height() + vertices.bottom.get_height()) / 2;
+			int right_margin_point_height = vertices.right.get_height();
+			int middle_margin_point_num = tile_point.column - tile_point.row + half_size;
 
-			assert(middle > 0 && middle < m_adventure_map.get_size());
+			assert(middle_margin_point_num > 0 && middle_margin_point_num < size);
+			assert((middle_margin_point_num & 1) != 0);
 
-			if (margin_type == k_map_margin_top)
+			int left_margin_point_num = middle_margin_point_num - 1;
+			int right_margin_point_num = middle_margin_point_num + 1;
+
+			if (margin == k_map_margin_top)
 			{
-				int old_left_height = heights[left].top;
-				int old_middle_height = heights[middle].top;
-				int old_right_height = heights[right].top;
+				int old_left_height = heights[left_margin_point_num].top;
+				int old_middle_height = heights[middle_margin_point_num].top;
+				int old_right_height = heights[right_margin_point_num].top;
 
-				if (left_height != old_left_height)
-					new_top_heights.insert(std::make_pair(left, left_height));
-				if (middle_height != old_middle_height)
-					new_top_heights.insert(std::make_pair(middle, middle_height));
-				if (right_height != old_right_height)
-					new_top_heights.insert(std::make_pair(right, right_height));
+				if (left_margin_point_height != old_left_height)
+					new_top_heights.insert(std::make_pair(left_margin_point_num, left_margin_point_height));
+				if (middle_margin_point_height != old_middle_height)
+					new_top_heights.insert(std::make_pair(middle_margin_point_num, middle_margin_point_height));
+				if (right_margin_point_height != old_right_height)
+					new_top_heights.insert(std::make_pair(right_margin_point_num, right_margin_point_height));
 
-				int left_column_height = left_height > middle_height ? left_height : middle_height;
-				int right_column_height = middle_height > right_height ? middle_height : right_height;
+				int left_column_height = left_margin_point_height > middle_margin_point_height
+				    ? left_margin_point_height : middle_margin_point_height;
+				int right_column_height = middle_margin_point_height > right_margin_point_height
+				    ? middle_margin_point_height : right_margin_point_height;
 				int old_left_column_height = old_left_height > old_middle_height ? old_left_height : old_middle_height;
 				int old_right_column_height = old_middle_height > old_right_height ? old_middle_height : old_right_height;
 
 				if (left_column_height < old_left_column_height)
-					new_top_margin_changes.insert(std::make_pair(left, left_column_height - old_left_column_height));
+					new_top_margin_changes.insert(
+					    std::make_pair(left_margin_point_num, left_column_height - old_left_column_height));
 				if (right_column_height < old_right_column_height)
-					new_top_margin_changes.insert(std::make_pair(middle, right_column_height - old_right_column_height));
+					new_top_margin_changes.insert(
+					    std::make_pair(middle_margin_point_num, right_column_height - old_right_column_height));
 			}
 			else
 			{
-				int old_left_height = heights[left].bottom;
-				int old_middle_height = heights[middle].bottom;
-				int old_right_height = heights[right].bottom;
+				assert(margin == k_map_margin_bottom);
 
-				if (left_height != old_left_height)
-					new_bottom_heights.insert(std::make_pair(left, left_height));
-				if (middle_height != old_middle_height)
-					new_bottom_heights.insert(std::make_pair(middle, middle_height));
-				if (right_height != old_right_height)
-					new_bottom_heights.insert(std::make_pair(right, right_height));
+				int old_left_height = heights[left_margin_point_num].bottom;
+				int old_middle_height = heights[middle_margin_point_num].bottom;
+				int old_right_height = heights[right_margin_point_num].bottom;
 
-				int left_column_height = left_height < middle_height ? left_height : middle_height;
-				int right_column_height = middle_height < right_height ? middle_height : right_height;
+				if (left_margin_point_height != old_left_height)
+					new_bottom_heights.insert(std::make_pair(left_margin_point_num, left_margin_point_height));
+				if (middle_margin_point_height != old_middle_height)
+					new_bottom_heights.insert(std::make_pair(middle_margin_point_num, middle_margin_point_height));
+				if (right_margin_point_height != old_right_height)
+					new_bottom_heights.insert(std::make_pair(right_margin_point_num, right_margin_point_height));
+
+				int left_column_height = left_margin_point_height < middle_margin_point_height
+				    ? left_margin_point_height : middle_margin_point_height;
+				int right_column_height = middle_margin_point_height < right_margin_point_height
+				    ? middle_margin_point_height : right_margin_point_height;
 				int old_left_column_height = old_left_height < old_middle_height ? old_left_height : old_middle_height;
 				int old_right_column_height = old_middle_height < old_right_height ? old_middle_height : old_right_height;
 
 				if (left_column_height > old_left_column_height)
-					new_bottom_margin_changes.insert(std::make_pair(left, left_column_height - old_left_column_height));
+					new_bottom_margin_changes.insert(
+					    std::make_pair(left_margin_point_num, left_column_height - old_left_column_height));
 				if (right_column_height > old_right_column_height)
-					new_bottom_margin_changes.insert(std::make_pair(middle, right_column_height - old_right_column_height));
+					new_bottom_margin_changes.insert(
+					    std::make_pair(middle_margin_point_num, right_column_height - old_right_column_height));
 			}
 		}
 
 		for (std::map<int, int>::const_iterator height = new_top_heights.begin(); height != new_top_heights.end(); ++height)
-			heights[height->first].top = height->second;
+		{
+			int margin_point_num = height->first;
+
+			assert(margin_point_num > 0 && margin_point_num < size);
+
+			int new_height = height->second;
+
+			heights[margin_point_num].top = new_height;
+		}
 		for (height = new_bottom_heights.begin(); height != new_bottom_heights.end(); ++height)
-			heights[height->first].bottom = height->second;
+		{
+			int margin_point_num = height->first;
+
+			assert(margin_point_num > 0 && margin_point_num < size);
+
+			int new_height = height->second;
+
+			heights[margin_point_num].bottom = new_height;
+		}
 		new_top_margin_changes.swap(top_margin_changes);
 		new_bottom_margin_changes.swap(bottom_margin_changes);
 	}
@@ -2481,6 +2511,7 @@ VA(0x0077fb20, 0x138)
 void t_map_renderer::t_impl::draw_map(t_screen_rect const& original_rect)
 {
 	assert(m_back_buffer.get() != 0); // the build of 2002 has an assertion of a member's pointer here; which one is ours
+	assert(is_normalized(original_rect));
 	if (original_rect.width() <= 0 || original_rect.height() <= 0)
 		return;
 

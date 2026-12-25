@@ -9,5 +9,4 @@ t_drag_artifact_source::drag_accepted(t_window *)	46f2c3f6149d	h4-townwin	local 
 t_drag_artifact_source::drag_event(const t_mouse_event &)	5bda1a4a57f7	h4-townwin	local window put back; the rest is as in 2002
 t_drag_artifact_source::restore(const t_artifact &)	8eaa6bc3ef05	h4-townwin	local window put back; the rest is as in 2002
 t_drag_artifact_source::set(const t_artifact &, t_creature_stack *, int)	6c8639992183	h4-townwin	local window put back; the rest is as in 2002
-t_drag_artifact_source::t_drag_artifact_source(const t_screen_rect &, t_artifact_slot, t_drag_artifact_source_holder *, t_window *)	fafd0a39b089	h4-townwin	local window put back; the rest is as in 2002
 t_drag_artifact_source::update()	2122e10168a6	h4-townwin	local window put back; the rest is as in 2002

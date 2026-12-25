@@ -12,8 +12,6 @@ name	hash	by	note
 -::t_graveyard_footprint::is_trigger_cell(const t_map_point_2d &) const	11664b9bcd20	codecs2	0x520b30: the names are built in place
 -::write_events(std::streambuf &, const std::vector<t_counted_ptr<t_event> > &)	b176d5547c96	codecs2	0x520b30: the names are built in place
 get_charm_skill_level(const t_hero *, t_skill_type)	65fea23b1575	codecs2	0x520b30: the names are built in place
-get_charmed_creatures(t_creature_array &, const t_creature_array &, int, const t_hero &)	43fa4d2953ce	codecs2	0x520b30: the names are built in place
-get_diplomacy_creatures(t_creature_array &, const t_creature_array &, const t_creature_array &, int, const t_hero &)	93a8b8ab9483	codecs2	0x520b30: the names are built in place
 get_skill_power(const t_hero *, t_skill_type)	11df6605c7e0	codecs2	0x520b30: the names are built in place
 merge(t_creature_array &, t_creature_array &)	0b88797401de	codecs2	0x520b30: the names are built in place
 remove(t_creature_array &, const t_creature_array &)	b86d320b869c	codecs2	0x520b30: the names are built in place
@@ -24,15 +22,11 @@ t_army::add_to_owner_lists()	11339ae13dbe	codecs2	0x520b30: the names are built 
 t_army::add_to_owner_object_list()	3d464952a363	codecs2	0x520b30: the names are built in place
 t_army::ai_get_wander_direction() const	ea7c318c7efa	codecs2	0x520b30: the names are built in place
 t_army::ai_set_wander_direction(int)	e1fe1f9b0c63	codecs2	0x520b30: the names are built in place
-t_army::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	67f9b6589b03	codecs2	0x520b30: the names are built in place
-t_army::blocks_army(const t_creature_array &, t_path_search_type) const	e1c8a57a0853	codecs2	0x520b30: the names are built in place
 t_army::can_be_hidden() const	11664b9bcd20	codecs2	0x520b30: the names are built in place
 t_army::change_movement(int)	94a3fb799d84	codecs2	0x520b30: the names are built in place
 t_army::compute_initial_alignment_and_xp()	2f8b2ff1c305	codecs2	0x520b30: the names are built in place
 t_army::compute_scouting_range() const	24ffed26e685	codecs2	0x520b30: the names are built in place
 t_army::destroy()	98e190ee0a4b	codecs2	0x520b30: the names are built in place
-t_army::do_charm(t_army *, t_adventure_frame *)	abf2c6adf279	codecs2	0x520b30: the names are built in place
-t_army::execute_script(t_army_scriptable_event, t_army *)	d50ac8922ebd	codecs2	0x520b30: the names are built in place
 t_army::expend_all_movement()	684a862594b6	codecs2	0x520b30: the names are built in place
 t_army::expend_embarkation_movement()	119186ca8ef7	codecs2	0x520b30: the names are built in place
 t_army::expend_most_movement(int)	576be0cb86e9	codecs2	0x520b30: the names are built in place
@@ -48,29 +42,21 @@ t_army::get_name() const	4dcc09690d8d	codecs2	0x520b30: the names are built in p
 t_army::get_next_step_cost() const	8be1221959a2	codecs2	0x520b30: the names are built in place
 t_army::get_owner_color() const	e168367e5e01	codecs2	0x520b30: the names are built in place
 t_army::get_owner_number() const	1f667e41304c	codecs2	0x520b30: the names are built in place
-t_army::get_player_color() const	e168367e5e01	codecs2	0x520b30: the names are built in place
 t_army::get_respawn_data() const	5c04f696c509	codecs2	0x520b30: the names are built in place
 t_army::get_scouting_range() const	755c5a6d01a1	codecs2	0x520b30: the names are built in place
 t_army::get_subimage_depth_offset(int) const	293a84fd343e	codecs2	0x520b30: the names are built in place
 t_army::get_version() const	21669551f51c	codecs2	0x520b30: the names are built in place
-t_army::init()	9a1a2ab31b5f	codecs2	0x520b30: the names are built in place
-t_army::initialize(t_adventure_map &)	63378a358772	codecs2	0x520b30: the names are built in place
 t_army::is_boat() const	65e4aa68bcd8	codecs2	0x520b30: the names are built in place
 t_army::is_graveyard() const	d67b9055bab6	codecs2	0x520b30: the names are built in place
 t_army::is_removable() const	11664b9bcd20	codecs2	0x520b30: the names are built in place
 t_army::is_triggered_by(const t_creature_array &) const	9560b24499e5	codecs2	0x520b30: the names are built in place
-t_army::is_visible_to(int) const	dad90f9d09e7	codecs2	0x520b30: the names are built in place
-t_army::leave_boat(const t_level_map_point_2d &)	f878734b7f22	codecs2	0x520b30: the names are built in place
 t_army::move(const t_level_map_point_2d &)	52943fa6ffe5	codecs2	0x520b30: the names are built in place
 t_army::on_begin_turn()	d274928887f6	codecs2	0x520b30: the names are built in place
 t_army::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	512ac417b589	codecs2	0x520b30: the names are built in place
 t_army::on_end_turn()	0478783be694	codecs2	0x520b30: the names are built in place
 t_army::place(t_adventure_map &, const t_adv_map_point &)	62423e4337ab	codecs2	0x520b30: the names are built in place
 t_army::preplacement(t_adventure_map &, int)	bdc4810ef3be	codecs2	0x520b30: the names are built in place
-t_army::process_continuous_events(t_adventure_map &)	76b774e3f326	codecs2	0x520b30: the names are built in place
 t_army::process_new_day()	37e66dc6f431	codecs2	0x520b30: the names are built in place
-t_army::process_timed_events(t_adventure_map &, bool)	d6bf72e0de32	codecs2	0x520b30: the names are built in place
-t_army::process_triggerable_events(t_adventure_map &, const std::string &)	877056f93a0f	codecs2	0x520b30: the names are built in place
 t_army::read(std::streambuf &, int)	1e2f22ab3c74	codecs2	0x520b30: the names are built in place
 t_army::read_built_in_events(std::streambuf &, int, int)	6ad1941662be	codecs2	0x520b30: the names are built in place
 t_army::read_from_map(std::streambuf &, t_progress_handler *)	a6664b63ba45	codecs2	0x520b30: the names are built in place
@@ -79,10 +65,8 @@ t_army::remove_from_owner_army_list()	9f4ee58d769b	codecs2	0x520b30: the names a
 t_army::remove_from_owner_graveyard_list()	472084035c07	codecs2	0x520b30: the names are built in place
 t_army::remove_from_owner_lists()	94e8bf64cb93	codecs2	0x520b30: the names are built in place
 t_army::remove_from_owner_object_list()	0ff4d8bb06c1	codecs2	0x520b30: the names are built in place
-t_army::right_click(const t_mouse_event &, t_adventure_frame *)	689917d71ec7	codecs2	0x520b30: the names are built in place
 t_army::select_on_map()	3592aa33d7f5	codecs2	0x520b30: the names are built in place
 t_army::set_in_combat(bool)	7677fd9c10fb	codecs2	0x520b30: the names are built in place
-t_army::set_owner(int)	aa20f8bb945a	codecs2	0x520b30: the names are built in place
 t_army::set_path(const t_adventure_path &)	09dceb236bde	codecs2	0x520b30: the names are built in place
 t_army::subimage_is_underlay(int) const	ac1212019465	codecs2	0x520b30: the names are built in place
 t_army::t_army()	fba4fbabe73e	codecs2	0x520b30: the names are built in place
@@ -92,14 +76,10 @@ t_army::t_army(t_creature_type, int, int, int, int, t_patrol_type, unsigned char
 t_army::t_army(t_town_type)	f1623ec3063c	codecs2	0x520b30: the names are built in place
 t_army::t_events::read_built_in_events_from_map(std::streambuf &, int)	65492025cbb5	codecs2	0x520b30: the names are built in place
 t_army::t_events::read_from_map(std::streambuf &, int)	11da065a8af8	codecs2	0x520b30: the names are built in place
-t_army::t_events::t_events()	fb3b0e40311a	codecs2	0x520b30: the names are built in place
 t_army::take_events(t_events &)	4395e7862de6	codecs2	0x520b30: the names are built in place
-t_army::touch_armies(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *, const t_adv_map_point &)	8e25a5b85d03	codecs2	0x520b30: the names are built in place
-t_army::trigger_event(t_army &)	112530839e3e	codecs2	0x520b30: the names are built in place
 t_army::trigger_events()	89ad4b88b9bc	codecs2	0x520b30: the names are built in place
 t_army::update_frame()	638177daa1b2	codecs2	0x520b30: the names are built in place
 t_army::update_scouting_range()	17333cb064e1	codecs2	0x520b30: the names are built in place
-t_army::update_state()	3edf7191b14c	codecs2	0x520b30: the names are built in place
 t_army::write_built_in_events(std::streambuf &) const	1168a4f22db5	codecs2	0x520b30: the names are built in place
 t_army::write_object(std::streambuf &) const	0e1acf222928	codecs2	0x520b30: the names are built in place
 t_army::~t_army()	b4f911769096	codecs2	0x520b30: the names are built in place

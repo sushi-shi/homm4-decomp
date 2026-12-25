@@ -1,7 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-get_combat_sound(const t_creature_stack &, t_adv_actor_action_id)	1a1cc17dcf94	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 get_combat_sound(const t_creature_stack &, t_combat_actor_action_id)	2726e00ea451	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 get_combat_sound(t_spell)	c5f908c18bfe	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 get_sound(t_creature_type, t_combat_actor_action_id)	f42c06383ae7	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-get_sound(t_town_type, bool, bool, bool, t_combat_actor_action_id)	28b7ce8b624f	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

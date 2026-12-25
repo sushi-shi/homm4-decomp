@@ -214,7 +214,6 @@ t_combat_creature::show_angels(t_window *, int)	93834552bdf3	codecs2	equal to 20
 t_combat_creature::show_morale_animation()	26f4988f479c	codecs2	equal to 2002
 t_combat_creature::show_resurrection(const t_combat_action_message &)	8ff98d21511d	codecs2	2 calls only in 2002; 1 place differs
 t_combat_creature::t_combat_creature(t_battlefield &)	af7a8151b28f	codecs2	equal to 2002
-t_combat_creature::t_combat_creature(t_battlefield &, t_creature_stack *, int, const t_creature_array *, double, bool)	7f25cbac55bb	codecs2	only in Complete, no helper fits
 t_combat_creature::transfer_spells(t_creature_stack *)	f644ef874dde	codecs2	all calls equal; -2 bytes at 1 place, read beside 2002, reason not found
 t_combat_creature::update_retaliation(int)	79e7b7c051e7	codecs2	equal to 2002
 t_combat_creature::use_guardian_angel()	217a25129f99	codecs2	equal to 2002

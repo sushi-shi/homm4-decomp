@@ -5,6 +5,7 @@
 #include "enum_operators.h"
 
 #include "simulated_combat.h"
+#include "simulated_combat_creature.h"
 
 #include "adventure_ai.h"
 #include "adventure_frame.h"

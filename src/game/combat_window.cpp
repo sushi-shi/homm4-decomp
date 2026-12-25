@@ -1219,8 +1219,9 @@ static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_
 }
 
 // Evidence: the logic is that of the executable, but its compiler had copied about 250 more of inlined functions between the
-// difference and the sum of the points. The debug build of 2002 makes two more calls there: its payloads behind the second
-// abs are 11, 7, 16, 34, 15, 48 and 3 bytes up to the conversion of the length, ours 15, 15, 15, 18 and 3.
+// difference and the sum of the points. The loop is that of t_combat_obstacle_placer::cut_path. Where that one has a rectangle
+// that it clears, the debug build of 2002 has two calls that we lack: a constructor without arguments in front of the
+// push_back, and behind it a call with 16 bytes before it and 19 after it.
 VA(0x0062d4d0, 0x283)
 static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& start, t_map_point_2d const& end,
                        t_combat_random_number_generator& random)
@@ -1244,25 +1245,23 @@ static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& sta
 			path.push_back(current);
 			current = target;
 			pending.pop_back();
+			continue;
 		}
-		else
+		offset = offset / 2;
+
+		int length = sqrt(offset.row * offset.row + offset.column * offset.column);
+		int shift = length / 2;
+
+		if (shift > 0)
+			shift = random(-shift, shift, target.row, target.column, 0x2a);
+		if (shift != 0)
 		{
-			offset = offset / 2;
-
-			int length = distance(offset);
-			int shift = length / 2;
-
-			if (shift > 0)
-				shift = random(-shift, shift, target.row, target.column, 0x2a);
-			if (shift != 0)
-			{
-				side.row = -(shift * offset.column / length);
-				side.column = shift * offset.row / length;
-				offset += side;
-			}
-			middle = current + offset;
-			pending.push_back(middle);
+			side.row = -(shift * offset.column / length);
+			side.column = shift * offset.row / length;
+			offset += side;
 		}
+		middle = current + offset;
+		pending.push_back(middle);
 	}
 	while (!path.empty())
 	{

@@ -14,7 +14,7 @@ public:
 	{
 	}
 
-	virtual void visit(t_underlay_image const& image)
+	virtual void visit(t_overlay_image& image)
 	{
 	}
 	virtual void visit(t_overlay_image const& image)
@@ -23,7 +23,7 @@ public:
 	virtual void visit(t_underlay_image& image)
 	{
 	}
-	virtual void visit(t_overlay_image& image)
+	virtual void visit(t_underlay_image const& image)
 	{
 	}
 };

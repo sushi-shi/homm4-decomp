@@ -103,7 +103,10 @@ t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t
 void t_dialog_caravan_initial::close_dialog()
 {
 	if (is_open())
-		on_button(0, k_result_close);
+	{
+		m_modal_result = k_result_close;
+		close(true);
+	}
 }
 
 void t_dialog_caravan_initial::on_button(t_button* button, t_result result)

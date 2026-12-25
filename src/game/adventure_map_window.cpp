@@ -578,10 +578,10 @@ bool t_adventure_map_window::is_visible(t_screen_point const& point) const
 	t_screen_point view_point = get_view_pos();
 	t_screen_rect  rect(view_point, size);
 
+	rect.left += k_view_margin;
+	rect.top += k_view_margin;
 	rect.right -= k_view_margin;
 	rect.bottom -= k_view_margin;
-	rect.top += k_view_margin;
-	rect.left += k_view_margin;
 	if (rect.height() < k_minimum_view_size)
 	{
 		int middle = (rect.bottom + rect.top) / 2;
@@ -764,16 +764,24 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 		return;
 	// Evidence: in 2002 the enemy could retreat here (attempt_retreat, then return); of that the game has only this call.
 	enemy->get_position();
-	if (enemy->get_owner_number() >= 0
-	    && !enemy->is_visible_to(army->get_owner_number() < 0 ? -1 : army->get_owner()->get_team()))
-		return;
+	if (enemy->get_owner_number() >= 0)
+	{
+		int team;
+
+		if (army->get_owner_number() < 0)
+			team = -1;
+		else
+			team = army->get_owner()->get_team();
+		if (!enemy->is_visible_to(team))
+			return;
+	}
 
 	t_adventure_path path;
 
 	new_path_finder.reset(new t_adventure_path_finder(*m_adventure_map));
 	path_finder = new_path_finder.get();
 	path_finder->set_army(enemy);
-	path_finder->set_path_type(k_path_search_1);
+	path_finder->set_path_type(k_path_search_enemy_attack);
 	if (!path_finder->get_path(army->get_position(), path))
 		return;
 	handler();
@@ -802,7 +810,7 @@ void t_adventure_map_window::move_enemy_army(t_army* army, t_adv_map_point const
 	t_adventure_path_finder path_finder(*m_adventure_map);
 
 	path_finder.set_army(army);
-	path_finder.set_path_type(k_path_search_1);
+	path_finder.set_path_type(k_path_search_enemy_attack);
 	if (!path_finder.get_path(point, path))
 		return;
 	m_enemy_army = army;

@@ -11,10 +11,11 @@ It is evidence only: it writes no table, and no score and no ledger depends on i
 from __future__ import annotations
 
 import argparse
+import difflib
 import re
 from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
 
@@ -61,15 +62,29 @@ class Row:
             return NEW
         if self.ours is None:
             return ABSENT
-        if self.ours.size not in self.debug.sizes:
+        ours = renumbered(self.ours, self.debug)
+        if ours.size not in self.debug.sizes:
             return SIZE
-        if tuple(at for at, _ in self.ours.calls) != self.debug.calls:
+        if tuple(at for at, _ in ours.calls) != self.debug.calls:
             return CALLS
         return EQUAL if self.used else UNUSED
 
     def text(self) -> str:
         ours = f"{self.ours.size:#x}" if self.ours else "-"
         return f"  {self.verdict:<21}{ours:>7}{room(self.debug) if self.debug else '-':>14}  {self.name}{self.note}"
+
+
+def renumbered(ours: Compiled, debug: Shape) -> Compiled:
+    """Ours with the line numbers of the debug build, as far as they show: an `assert` hands over its line,
+    and the push of a number above 127 takes 3 bytes more."""
+    if len(ours.calls) != len(debug.calls):
+        return ours
+    moved, shift = [], 0
+    for (at, name), there in zip(ours.calls, debug.calls):
+        if name == "__assert" and abs(there - at - shift) == 3:
+            shift = there - at
+        moved.append((at + shift, name))
+    return replace(ours, size=ours.size + shift, calls=tuple(moved))
 
 
 def room(shape: Shape) -> str:
@@ -267,6 +282,64 @@ def hexadecimal(offsets: Sequence[int]) -> str:
     return " ".join(f"{at:x}" for at in offsets) or "none"
 
 
+def ends(row: Row) -> tuple[list[int], list[int], int, int]:
+    """The calls of both sides, and how many agree from the front by their offset and from the back by the distance to the call behind."""
+    ours, debug = [at for at, _ in row.ours.calls], list(row.debug.calls)
+    front = next((i for i, (a, b) in enumerate(zip(ours, debug)) if a != b), min(len(ours), len(debug)))
+    back = 0
+    while back < min(len(ours), len(debug)) - front and ours[-1] - ours[-1 - back] == debug[-1] - debug[-1 - back]:
+        back += 1
+    return ours, debug, front, back
+
+
+def apart(row: Row) -> list[tuple[int, int, int]]:
+    """The stretches of our function that the debug build does not have so: start, end, how many bytes more there. A stretch ends at a
+    call, and three in a row that are as long as three there are the same code."""
+    if row.verdict not in (SIZE, CALLS):
+        return []
+    ours, debug = [0, *(at for at, _ in row.ours.calls)], [0, *row.debug.calls]
+    distances = [[end - start for start, end in zip(side, side[1:])] for side in (ours, debug)]
+    found = []
+    if len(ours) == len(debug):                             # each stretch between two calls has its counterpart
+        found = [(ours[at], ours[at + 1], there - here) for at, (here, there) in enumerate(zip(*distances)) if here != there]
+    else:
+        here = there = 0
+        for block in difflib.SequenceMatcher(None, *distances, autojunk=False).get_matching_blocks():
+            if block.size >= 3 or not block.size:
+                if (here, there) != (block.a, block.b):
+                    found.append((ours[here], ours[block.a], debug[block.b] - debug[there] - (ours[block.a] - ours[here])))
+                here, there = block.a + block.size, block.b + block.size
+    last, more = ours[-1], row.debug.sizes[-1] - debug[-1] - (row.ours.size - ours[-1])
+    if not 0 <= more < len(row.debug.sizes):
+        found.append((last, row.ours.size, more))
+    return found
+
+
+def within(function: Compiled) -> tuple[str, ...]:
+    """What a function calls, without the check of the stack at its end."""
+    calls = [name for _, name in function.calls]
+    if calls and calls[-1] == "__chkesp" and function.size - function.calls[-1][0] < 16:
+        calls.pop()
+    return tuple(calls)
+
+
+def written_out(row: Row, helpers: dict[tuple[str, ...], list[str]]) -> list[tuple[int, int, list[str]]]:
+    """Where 2002 has one call and ours all calls of a helper, in its order: the offsets of our first and last call, the helpers."""
+    if row.verdict not in (SIZE, CALLS):
+        return []
+    names = [name for _, name in row.ours.calls]
+    ours, debug = [0, *(at for at, _ in row.ours.calls)], [0, *row.debug.calls]
+    distances = [[end - start for start, end in zip(side, side[1:])] for side in (ours, debug)]
+    found = []
+    for tag, first, last, there, end in difflib.SequenceMatcher(None, *distances, autojunk=False).get_opcodes():
+        most = (last - first) - (end - there) + 1           # calls of a helper that makes the counts agree; fewer if ours has more besides
+        if tag != "equal":
+            found += [(ours[at + 1], ours[at + length], sorted(set(which) - {row.name}))
+                      for length in range(2, most + 1) for at in range(first, last - length + 1)
+                      if (which := helpers.get(tuple(names[at:at + length]))) and set(which) != {row.name}]
+    return found
+
+
 def detail(row: Row, verbose: bool) -> None:
     """The stretch of the function that differs, with our statements; --verbose lists all calls."""
     print(f"[shape {row.name} [{row.unit}]: ours {f'{row.ours.size:#x}' if row.ours else '-'}, "
@@ -274,12 +347,7 @@ def detail(row: Row, verbose: bool) -> None:
     if row.ours is None:
         print(f"  {ABSENT}. The debug build has it as {row.debug.kind}; calls: {hexadecimal(row.debug.calls)}")
         return
-    ours, debug = [at for at, _ in row.ours.calls], list(row.debug.calls)
-    # Calls agree from the front by their offset, and from the back by the distance to the call behind them.
-    front = next((i for i, (a, b) in enumerate(zip(ours, debug)) if a != b), min(len(ours), len(debug)))
-    back = 0
-    while back < min(len(ours), len(debug)) - front and ours[-1] - ours[-1 - back] == debug[-1] - debug[-1 - back]:
-        back += 1
+    ours, debug, front, back = ends(row)
     lines = source_map(object_of(row.unit), row.name)
     if verbose:
         for at, (offset, name) in enumerate(row.ours.calls):
@@ -290,7 +358,7 @@ def detail(row: Row, verbose: bool) -> None:
         return
     first, last = front, len(ours) - back                   # our calls first..last-1 have no partner
     start = ours[front - 1] if front else 0
-    ends = (ours[last] if back else row.ours.size, debug[len(debug) - back] if back else row.debug.sizes[-1])
+    limits = (ours[last] if back else row.ours.size, debug[len(debug) - back] if back else row.debug.sizes[-1])
     if first < len(ours):
         there = (f"call {first + 1} of the debug build's {len(debug)} at +{debug[first]:x}" if first < len(debug)
                  else f"the debug build has only {len(debug)}")
@@ -300,14 +368,14 @@ def detail(row: Row, verbose: bool) -> None:
         print(f"  first difference: the debug build has {len(debug) - first} more calls, the first at +{debug[first]:x}")
     else:
         print(f"  first difference: behind the last call at +{start:x}")
-    if len(ours) == len(debug) and last > first:            # each stretch between two calls has its counterpart
+    if len(ours) == len(debug) and last > first:
         for (here, there), (end, other), call in zip(zip([0, *ours], [0, *debug]), zip(ours, debug), row.ours.calls):
             if (more := other - there - (end - here)):
                 print(f"  +{here:x} to +{end:x}, the call of {call[1]}: {abs(more)} byte{'s' * (abs(more) > 1)} "
                       f"{'more' if more > 0 else 'fewer'} there, {other - there:#x} for {end - here:#x}")
                 show(lines, here, end)
     else:
-        stretch(lines, start, ends, ours[first:last], debug[first:len(debug) - back])
+        stretch(lines, start, limits, ours[first:last], debug[first:len(debug) - back])
     if back and row.ours.size - ours[-1] + debug[-1] not in row.debug.sizes:
         print("  the code behind the last call differs too")
 

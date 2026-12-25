@@ -18,12 +18,11 @@
 #include "map_header.h"
 #include "new_map_options_dialog.h"
 #include "player_setup.h"
+#include "portrait_size.h"
 #include "text_window.h"
 #include "toggle_button.h"
 
 #include "va.h"
-
-int const k_portrait_size = 52;
 
 namespace
 {
@@ -97,7 +96,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 			t_toggle_button* button = new t_toggle_button(t_screen_point(0, 0), dialog, data.maximum_count < 2);
 			int              portrait = choice.get_portrait(color);
 
-			create_creature_button(button, bitmaps.get(), get_hero_portrait(portrait, k_portrait_size), "", false, 0);
+			create_creature_button(button, bitmaps.get(), get_hero_portrait(portrait, k_small_portrait_size), "", false, 0);
 
 			std::string name;
 			std::string biography;

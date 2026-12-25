@@ -85,9 +85,9 @@ enum k_spell_effects_event_id;
 // Which of the points increase_visibility() shows.
 enum t_increase_visibility_type
 {
-	k_increase_visibility_0, // the eyes of the magi and the towers
-	k_increase_visibility_1, // the cartographers, for the nearer points
-	k_increase_visibility_2  // the cartographers, for the points farther away
+	k_increase_visibility_all,  // land and water
+	k_increase_visibility_land, // only the land
+	k_increase_visibility_water // only the water
 };
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
@@ -99,8 +99,8 @@ public:
 	};
 
 	t_adventure_map();
-	t_adventure_map(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, bool guards_can_move,
-	                int expansion);
+	t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
+	                bool guards_can_move, int expansion);
 	virtual ~t_adventure_map();
 
 	virtual int                          compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
@@ -151,7 +151,7 @@ public:
 	void            display_path(t_adventure_path const& path, int movement); // that the army still has
 	void            add_defeated_hero(t_hero* hero);
 	void            add_free_materials(); // to the current player
-	void            add_to_total_income(int amount); // of gold in a day, from all towns
+	void            add_to_total_income(int amount); // in gold a day, of a town or a mine, whoever owns it
 	void            add_obelisk_marker(t_obelisk_color color, t_obelisk_marker const& marker)
 	{
 		m_obelisk_markers[color].push_back(marker);
@@ -224,7 +224,7 @@ public:
 	t_town const*   get_mapped_town(std::string const& name) const;
 	int             get_next_human_player() const;
 	bool            get_numeric_script_variable(std::string const& name, int& value) const;
-	void            increment_spell_count(t_spell spell) // of the spells that the mage guilds have
+	void            increment_spell_count(t_spell spell) // a mage guild, a shrine or a parchment got it
 	{
 		m_spell_counts[spell]++;
 	}
@@ -251,13 +251,12 @@ public:
 	void            attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event);
 	bool            record_remove_event(t_adventure_object* object);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
-	bool            record_update_event(t_adventure_object* object, bool unknown);
+	bool            record_update_event(t_adventure_object* object, bool has_new_model);
 	bool            record_update_event(t_caravan* caravan);
 	bool            record_look_trigger_event(t_actor* actor, t_direction direction);
 	bool            record_set_action_event(t_actor* actor, t_adv_actor_action_id action);
 	bool            record_mover_event(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
-	// map_number: which of the maps of the campaign it is.
 	void decrement_victory_timer() // after the day of the last player
 	{
 		if (m_victory_team != -1)
@@ -324,9 +323,9 @@ public:
 	{
 		return m_towns.size();
 	}
-	int get_turn_duration_index() const // 0 without a limit
+	int get_turn_duration_index() const // in milliseconds, in spite of the name; 0 without a limit
 	{
-		return m_turn_duration_index;
+		return m_turn_duration;
 	}
 	void set_day(int day)
 	{
@@ -336,10 +335,11 @@ public:
 	{
 		return m_is_replay_map;
 	}
+	// map_number: which of the maps of the campaign it is.
 	bool read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
-	                   t_difficulty difficulty, int unknown_9f8, t_counted_const_ptr<t_carryover_data> carryover_data,
-	                   bool guards_can_move, bool unknown_618);
+	                   t_difficulty difficulty, int turn_duration, t_counted_const_ptr<t_carryover_data> carryover_data,
+	                   bool guards_can_move, bool is_password_protected);
 	void                              add_magi_eye(t_adv_magi_eye& eye);
 	void                              add_gateway(t_counted_ptr<t_gateway> const& gateway);
 	void                              add_obelisk(t_adv_obelisk& obelisk);
@@ -364,8 +364,8 @@ public:
 	void                              set_obelisk_treasure_placed(t_obelisk_color color, bool placed);
 
 	void                              add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
-	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int color);
-	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int color);
+	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int type);
+	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int type);
 	void                              remove_gateway(t_counted_ptr<t_gateway> const& gateway);
 	void                              remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
 	bool                              activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
@@ -373,7 +373,7 @@ public:
 	void assign_global_id(t_adventure_object* object, unsigned int const& global_id);
 	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
 	t_adventure_object_cache_manager* get_cache_manager();
-	t_hero*         create_hero(t_default_hero const& hero, t_town_type alignment) const;
+	t_hero*         create_hero(t_default_hero const& default_hero, t_town_type alignment) const;
 	unsigned int    get_new_global_adventure_id()
 	{
 		return m_global_id_factory.get_new_id();
@@ -390,8 +390,8 @@ public:
 	void increase_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
 	                         int attack_range, t_tile_visibility visibility, t_skill_mastery anti_stealth,
 	                         t_vector_set<t_visibility_point>& changes, t_increase_visibility_type type);
-	// The army has set off an object that shows a part of the map.
 	bool record_adv_spell_effect(t_army* army, k_spell_effects_event_id effect, bool run_modal);
+	// The army has set off an object that shows a part of the map.
 	bool record_visiblity_event(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_object* object);
 	bool is_ramp_open(t_adv_map_point const& point, t_direction direction) const;
 	void on_visibility_changed(int team, int level, t_vector_set<t_visibility_point>& changes);
@@ -411,7 +411,6 @@ public:
 	                                                           t_counted_ptr<t_adventure_object>& object);
 	bool                       write_adventure_object(std::streambuf& stream, t_saved_game_header const& header,
 	                                                  t_adventure_object* object) const;
-	// The ones that the fewest mage guilds have.
 	void add_subterranean_gate(t_counted_ptr<t_adv_subterranean_gate> gate);
 	std::vector<t_counted_ptr<t_adv_subterranean_gate> > const& get_subterranean_gates();
 	void remove_subterranean_gate(t_counted_ptr<t_adv_subterranean_gate> const& gate);
@@ -419,6 +418,7 @@ public:
 	// The ferries between which an army can travel.
 	std::vector<t_counted_const_ptr<t_adv_ferry> > get_ferries_in_group(t_counted_const_ptr<t_adv_ferry> ferry) const;
 	void                       remove_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry);
+	// The ones that were given out least so far.
 	std::bitset<k_spell_count> select_spells(std::bitset<k_spell_count> const& spells) const;
 	void            set_loss_condition_string(t_player_color color, std::string const& text)
 	{
@@ -489,7 +489,7 @@ public:
 	{
 		t_adventure_tile const& tile = get_adv_tile(point);
 
-		return !tile.blocks_army(army, *this, point.on_bridge, k_path_search_5);
+		return !tile.blocks_army(army, *this, point.on_bridge, k_path_search_open);
 	}
 	bool is_land(t_level_map_point_2d const& point) const
 	{
@@ -539,7 +539,7 @@ public:
 	{
 		m_used_artifacts.set(artifact);
 	}
-	t_artifact_type             get_random_artifact(t_artifact_type const* artifacts, int count);
+	t_artifact_type             get_random_artifact(t_artifact_type const* artifacts, int artifact_count);
 	int get_local_player_number() const
 	{
 		return m_local_player;
@@ -677,7 +677,8 @@ protected:
 	                                      int group_number, std::vector<t_counted_const_ptr<t_adv_ferry> >& group,
 	                                      std::map<t_adv_ferry const*, t_level_map_point_2d_list> const& ferry_points) const;
 	void initialize();
-	void initialize(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, int expansion);
+	void initialize(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
+	                int expansion);
 	void process_new_day();
 	void begin_neutral_turn(); // of the objects that have no owner
 	int  get_next_player() const;
@@ -748,11 +749,11 @@ protected:
 	void store_carry_out_data();
 	virtual void unstamp_object(int object_id);
 
-private:
 	friend class t_adventure_object;
 
 	int place_object(t_adventure_object* object, t_adv_map_point point); // returns its number
 
+private:
 	class t_town_list : public std::list<t_counted_ptr<t_town> >
 	{
 	};
@@ -783,6 +784,9 @@ private:
 	t_skill_set                           m_allowed_skills;
 	std::bitset<k_spell_count>            m_allowed_spells;
 	std::list<t_counted_ptr<t_army> >     m_armies;
+	// How much the computer players want an artifact, from the campaign editor. The game reads and saves the three tables and does
+	// not use them. Evidence: the editor of Complete fills them on one page, t_artifact_ai_importance_page; the second belongs to
+	// artifact 0x7c, the parchment (0x004eac96), the third to 0xa6, the scroll (0x004eaef2).
 	t_artifact_ai_importance_map          m_artifact_importance;
 	t_caravan_set                         m_caravans;
 	t_artifact_set                        m_carry_in_artifacts; // that the heroes of the map before may keep
@@ -813,12 +817,12 @@ private:
 	bool                                  m_is_game_over;
 	char                                  m_unknown_23e[2];
 	std::list<t_counted_ptr<t_ownable_garrisonable_adv_object> > m_garrisons;
-	std::vector<std::vector<t_counted_ptr<t_gateway> > > m_gateways; // by color
+	std::vector<std::vector<t_counted_ptr<t_gateway> > > m_gateways; // by type
 	t_adventure_global_id_factory         m_global_id_factory;
 	t_global_id_map                       m_global_ids;
 	bool                                  m_guards_can_move;
-	bool                                  m_unknown_271;
-	bool                                  m_unknown_272;
+	bool                                  m_is_neutral_turn;
+	bool                                  m_is_processing_new_day;
 	bool                                  m_is_replay_map;
 	int                                   m_last_object_id;
 	int                                   m_local_player; // the player at this computer
@@ -831,7 +835,7 @@ private:
 	std::string                           m_loss_condition; // of the map
 	int                                   m_map_number;     // in the campaign
 	t_numeric_variable_map                m_numeric_script_variables;
-	int                                   m_terrain_random_seed;   // t_map_header::unknown_30
+	int                                   m_terrain_random_seed;
 	t_mapped_town_map                     m_mapped_towns;
 	t_adventure_map_window*               m_map_window; // 0 while nobody sees the map
 	std::string                           m_victory_condition; // of the map
@@ -848,7 +852,7 @@ private:
 	std::list<t_obelisk_marker>           m_obelisk_markers[k_obelisk_color_count];
 	std::bitset<k_obelisk_color_count>    m_obelisk_treasures_placed;
 	std::vector<t_object_node>            m_objects;
-	t_spell_ai_importance_map             m_spell_importance;
+	t_spell_ai_importance_map             m_parchment_importance; // by the spell on it
 	bool                                  m_is_password_protected;
 	std::vector<t_counted_ptr<t_path_arrow> > m_path_arrows; // of the path that is shown
 	t_placed_event_vector                 m_placed_events;
@@ -865,15 +869,15 @@ private:
 	std::list<t_counted_ptr<t_adv_shipyard> > m_shipyards;
 	t_owned_ptr<t_shroud_transition_map>  m_shroud_transition_maps[k_max_players]; // by team; 0 for the computer's
 	int                                   m_next_single_use_id; // at 0x6b0
-	t_spell_ai_importance_map             m_unknown_6b4;
-	int                                   m_spell_counts[k_spell_count]; // how many mage guilds have the spell
+	t_spell_ai_importance_map             m_scroll_importance; // by the spell on it
+	int                                   m_spell_counts[k_spell_count]; // how often a mage guild, a shrine or a parchment got it
 	bool                                  m_standard_victory_condition;
 	std::vector<t_counted_ptr<t_adv_subterranean_gate> > m_subterranean_gates;
-	std::vector<std::vector<t_counted_ptr<t_adv_teleporter_exit> > > m_teleporter_exits; // by color
+	std::vector<std::vector<t_counted_ptr<t_adv_teleporter_exit> > > m_teleporter_exits; // by type
 	t_timed_event_vector                  m_timed_events;
-	int                                   m_total_income; // of the best player
+	int                                   m_total_income; // in gold a day, of all towns and mines on the map, whoever owns them
 	t_town_list                           m_towns;
-	int                                   m_turn_duration_index;
+	int                                   m_turn_duration;
 	int                                   m_turn_time; // what the player has used of it
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
@@ -892,7 +896,7 @@ inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const
 	return minimum<int>(m_obelisk_counts[color], m_obelisk_data[color].get_needed_count());
 }
 
-// The cells that something of the size covers at the point, and one more on each side, inside a map of map_size.
-t_map_rect_2d get_visibility_rect(t_map_point_2d const& point, int size, int map_size);
+// The cells that may be within the scouting range of the center, which is in halves of a cell, inside a map of map_size.
+t_map_rect_2d get_visibility_rect(t_map_point_2d const& center, int scouting_range, int map_size);
 
 #endif

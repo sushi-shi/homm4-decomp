@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "script_context_type.h"
+
 enum t_script_action_type
 {
 	k_script_build_building,
@@ -70,5 +72,7 @@ enum t_script_action_type
 std::string const& get_keyword(t_script_action_type type);
 // The type for a keyword in upper or lower case, or a value outside the enumeration.
 t_script_action_type get_script_action_type(std::string const& keyword);
+// Whether the editor offers the action to a script of this kind.
+bool available(t_script_action_type type, t_script_context context);
 
 #endif

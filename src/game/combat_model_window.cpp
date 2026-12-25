@@ -115,16 +115,6 @@ t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model
 	set_action(k_combat_actor_action_wait);
 }
 
-inline void t_combat_actor_display::invalidate()
-{
-	t_screen_rect rect;
-
-	rect = get_shadow_rect(0) + m_position;
-	m_window->invalidate(rect);
-	rect = get_rect(0) + m_position;
-	m_window->invalidate(rect);
-}
-
 VA(0x006044a0, 0x580)
 void t_combat_actor_display::on_idle()
 {
@@ -198,6 +188,16 @@ void t_combat_actor_display::on_idle()
 	if (!has_action(action))
 		action = k_combat_actor_action_wait;
 	set_action(action);
+}
+
+void t_combat_actor_display::invalidate()
+{
+	t_screen_rect rect;
+
+	rect = get_shadow_rect(0) + m_position;
+	m_window->invalidate(rect);
+	rect = get_rect(0) + m_position;
+	m_window->invalidate(rect);
 }
 
 VA(0x00604a20, 0x2eb)

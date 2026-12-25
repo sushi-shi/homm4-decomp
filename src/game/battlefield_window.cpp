@@ -28,7 +28,7 @@ namespace
 	int const k_view_cell_shift = 5;
 	int const k_view_cell_size = 1 << k_view_cell_shift;
 
-	int get_common_divisor(int left, int right)
+	int greatest_common_divisor(int left, int right)
 	{
 		while (right != 0)
 		{
@@ -85,8 +85,8 @@ namespace
 	VA(0x00587180, 0x105)
 	t_bitmap16_scaler::t_bitmap16_scaler(t_abstract_bitmap<unsigned short> const& source, t_screen_point const& size)
 		: m_source(source), m_dest_size(size), m_source_size(m_source.get_width(), m_source.get_height()),
-		  m_divisor(get_common_divisor(m_source_size.x, m_dest_size.x),
-	                get_common_divisor(m_source_size.y, m_dest_size.y)),
+		  m_divisor(greatest_common_divisor(m_source_size.x, m_dest_size.x),
+	                greatest_common_divisor(m_source_size.y, m_dest_size.y)),
 		  m_source_step(m_dest_size.x / m_divisor.x, m_dest_size.y / m_divisor.y),
 		  m_dest_step(m_source_size.x / m_divisor.x, m_source_size.y / m_divisor.y),
 		  m_dest_area(m_dest_step.x * m_dest_step.y),
@@ -131,9 +131,9 @@ namespace
 	VA(0x005874f0, 0x128)
 	void t_bitmap16_scaler::accumulate_src_row(unsigned short const* src, int height)
 	{
-		int           x = 0;
-		t_work_pixel* work_pixel = m_work_row.begin();
 		int           dest_x = 0;
+		t_work_pixel* work_pixel = m_work_row.begin();
+		int           x = 0;
 		int           next_x;
 		int           width;
 
@@ -151,11 +151,11 @@ namespace
 
 				dest_x += m_dest_step.x;
 				width = dest_x - x;
+				x = dest_x;
 				sum.red += red * width;
 				sum.green += green * width;
 				sum.blue += blue * width;
 				work_pixel++;
-				x = dest_x;
 			}
 
 			t_work_pixel& sum = *work_pixel;
@@ -568,7 +568,9 @@ void t_battlefield_window::show_combat_grid(bool show)
 {
 	if (show)
 	{
-		if (m_battlefield == 0 || m_battlefield->get_combat_window() == 0)
+		if (m_battlefield == 0)
+			return;
+		if (m_battlefield->get_combat_window() == 0)
 			return;
 
 		t_counted_ptr<t_combat_context> context = m_battlefield->get_combat_window()->get_context();
@@ -576,8 +578,10 @@ void t_battlefield_window::show_combat_grid(bool show)
 		if (context == 0)
 			return;
 
-		t_adv_map_point const& location = context->get_location();
-		t_terrain_type         terrain = context->get_adventure_map()->get_adv_tile(location).get_terrain();
+		t_adv_map_point const&  location = context->get_location();
+		t_adventure_map*        adventure_map = context->get_adventure_map();
+		t_adventure_tile const& tile = adventure_map->get_adv_tile(location);
+		t_terrain_type          terrain = tile.get_terrain();
 
 		if (m_battlefield->is_sea_battle())
 			terrain = k_terrain_water;
@@ -606,9 +610,12 @@ void t_battlefield_window::show_combat_grid(bool show)
 
 				t_battlefield_cell const& cell = m_battlefield->get_cell(point);
 
-				if (cell.has_gate())
+				if (cell.has_no_grid())
 					continue;
-				map.set(point, color_numbers[(point.row + point.column) & 1]);
+
+				int index = (point.row + point.column) & 1;
+
+				map.set(point, color_numbers[index]);
 			}
 		}
 		m_area_shader->set_alpha(*m_battlefield, colors.alpha);

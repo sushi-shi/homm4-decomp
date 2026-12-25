@@ -244,7 +244,7 @@ void t_network_manager::destroy_player(unsigned long player_id, unsigned long re
 	add_message(message);
 }
 
-// Evidence: not exact, `bytes` begins in EAX, not EDI, and lower_bound is a copy in erase, where the original has a call.
+// Evidence: not exact, `size - 1` is computed from EAX, not ECX, and lower_bound is a copy in erase, where the original has a call.
 VA(0x007a83f0, 0x5e2)
 void t_network_manager::receive(unsigned long player_id, void* data, unsigned long size, unsigned long handle)
 {
@@ -263,7 +263,7 @@ void t_network_manager::receive(unsigned long player_id, void* data, unsigned lo
 		           size - 1);
 		if (g_network_log_enabled)
 		{
-			g_network_receive_log << format_string("Receiving unfragmented msg *%d* : (%d)-%d\n", get_time(), player_id,
+			g_network_receive_log << format_string("Receiving unfragmented msg *%d* : (%d) - %d\n", get_time(), player_id,
 			                                       size - 1).c_str();
 			g_network_receive_log.flush();
 		}
@@ -303,7 +303,7 @@ void t_network_manager::receive(unsigned long player_id, void* data, unsigned lo
 		partial_message.buffer->sputn(static_cast<char const*>(data), count);
 		if (g_network_log_enabled)
 		{
-			g_network_receive_log << format_string("Received bytes *%d*: (%d)-%d %d\n", get_time() / 100, player_id, count,
+			g_network_receive_log << format_string("Received bytes *%d*: (%d) - %d %d\n", get_time() / 100, player_id, count,
 			                                       partial_message.bytes_left).c_str();
 			g_network_receive_log.flush();
 		}

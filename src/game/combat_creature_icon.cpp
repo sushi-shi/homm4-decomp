@@ -27,10 +27,10 @@ void t_combat_creature_icon::right_button_up(t_mouse_event const& event)
 }
 
 VA(0x005fc440, 0x5e)
-void t_combat_creature_icon::set_creature(t_combat_creature const* creature, bool living)
+void t_combat_creature_icon::set_creature(t_combat_creature const* creature, bool as_living)
 {
 	m_creature = creature;
-	t_creature_icon_window::set_creature(creature, living);
+	t_creature_icon_window::set_creature(creature, as_living);
 }
 
 VA(0x005fc4a0, 0x2f)

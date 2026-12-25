@@ -16,7 +16,7 @@ namespace
 	int const k_experience = 1000;
 
 	DATA(0x00a8da38)
-	t_object_registration<t_academy> k_registration(k_adv_object_academy);
+	t_object_registration<t_academy> const k_registration(k_adv_object_academy);
 }
 
 VA(0x0041a0a0, 0x157)
@@ -64,7 +64,7 @@ void t_academy::visit(t_hero* hero)
 }
 
 VA(0x0041a510, 0x85)
-float t_academy::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_academy::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float result = 0.0f;
 	int   i;

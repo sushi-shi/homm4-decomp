@@ -46,12 +46,22 @@ void t_drag_artifact_source::restore(t_artifact const& artifact)
 	m_holder->restore(this);
 }
 
+void t_drag_artifact_source::drag_accepted(t_window* window)
+{
+	m_holder->artifact_accepted(this, window);
+}
+
 VA(0x00706770, 0x1a)
 void t_drag_artifact_source::drag_event(t_mouse_event const& event)
 {
 	if (m_artifact.get_icon() == k_artifact_none)
 		return;
 	m_holder->begin_artifact_drag(this);
+}
+
+void t_drag_artifact_source::update()
+{
+	m_holder->update_artifacts();
 }
 
 VA(0x00706790, 0x19d)
@@ -62,7 +72,7 @@ t_drag_artifact::t_drag_artifact(t_artifact const& artifact, t_drag_artifact_sou
 	t_screen_rect                rect = icon->get_rect();
 
 	set_hot_spot(t_screen_point(rect.right / 2, rect.bottom / 2));
-	new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), this, true);
+	t_window* window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), this, true);
 }
 
 VA(0x00706960, 0x1be)

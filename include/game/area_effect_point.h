@@ -10,6 +10,7 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "map_point_2d_list.h"
+#include "uncopyable.h"
 
 enum t_area_effect_shape
 {
@@ -24,8 +25,8 @@ enum t_area_effect_shape
 	k_num_area_effect_shapes
 };
 
-// In 2002 it was also a t_uncopyable; two functions of Complete (0x0050d100, 0x005dff50) have no room for that constructor.
-class t_area_effect_point : public t_counted_object
+// Evidence: the type information of Complete (0x009A5550) and the debug build have both bases.
+class t_area_effect_point : public t_counted_object, private t_uncopyable
 {
 public:
 	t_area_effect_point()
@@ -66,6 +67,9 @@ private:
 };
 
 // Points that affect the same creatures are equal.
+//
+// Evidence: in 2002 different range factors decided first. The game has no code for that, but insert (0x00510A10) wants 20 tuples
+// or more for something here that leaves none.
 class t_area_effect_set_predicate
 {
 public:

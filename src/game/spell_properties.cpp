@@ -6,6 +6,7 @@
 #include <stdlib.h>
 
 #include "creature_traits.h"
+#include "elements_of.h"
 #include "enum_map.h"
 #include "enum_operators.h"
 #include "pointer_cache.h"
@@ -26,7 +27,7 @@ namespace
 		k_column_alignment,
 		k_column_base_power,
 		k_column_power_increase,
-		k_column_power_per_level,
+		k_column_levels_per_increase,
 		k_column_summoned_creature,
 		k_column_adventure,
 		k_column_blessing,
@@ -72,10 +73,10 @@ namespace
 		std::string     short_name;
 		int             level;
 		int             cost;
-		// The power is base_power, and power_increase more for each power_per_level points of the caster's skill.
+		// The power is base_power, and power_increase more for each levels_per_increase levels of the hero.
 		int             base_power;
 		int             power_increase;
-		int             power_per_level;
+		int             levels_per_increase;
 		t_creature_type summoned_creature;
 		t_town_type     alignment;
 		int             properties; // the bits k_spell_property_
@@ -315,7 +316,7 @@ namespace
 		{ k_spell_speed_potion, "speed_potion" },
 		{ k_spell_strength_potion, "strength_potion" },
 	};
-	int const k_spell_keyword_count = sizeof(k_spell_keywords) / sizeof(k_spell_keywords[0]);
+	int const k_spell_keyword_count = ELEMENTS_OF(k_spell_keywords);
 
 	DATA(0x00995190)
 	t_char_ptr_pair const k_ai_type_keywords[] = {
@@ -328,7 +329,7 @@ namespace
 		{ k_ai_spell_sacrifice, "sacrifice" },
 		{ k_ai_spell_summoning, "summoning" },
 	};
-	int const k_ai_type_keyword_count = sizeof(k_ai_type_keywords) / sizeof(k_ai_type_keywords[0]);
+	int const k_ai_type_keyword_count = ELEMENTS_OF(k_ai_type_keywords);
 }
 
 VA(0x00863ef0, 0xc0)
@@ -338,14 +339,17 @@ t_spell_properties::t_spell_properties()
 	cost = 0;
 	base_power = 0;
 	power_increase = 0;
-	power_per_level = 0;
+	levels_per_increase = 0;
 	summoned_creature = k_creature_none;
 	alignment = k_town_life;
 	properties = 0;
 }
 
-DATA(0x00ace9f8)
-static t_pointer_cache<t_table> g_spell_table("spells");
+namespace
+{
+	DATA(0x00ace9f8)
+	t_pointer_cache<t_table> g_spell_table("spells");
+}
 
 VA(0x00864a70, 0x42)
 static t_enum_map<t_spell> const& get_spell_map()
@@ -441,11 +445,11 @@ t_spell_properties const& get_properties(t_spell spell)
 			properties.alignment = get_town_type((*row)[k_column_alignment].c_str());
 			properties.base_power = atoi((*row)[k_column_base_power].c_str());
 			properties.power_increase = atoi((*row)[k_column_power_increase].c_str());
-			properties.power_per_level = atoi((*row)[k_column_power_per_level].c_str());
+			properties.levels_per_increase = atoi((*row)[k_column_levels_per_increase].c_str());
 			properties.summoned_creature = get_creature((*row)[k_column_summoned_creature].c_str());
 			assert(properties.summoned_creature != k_creature_none || (*row)[k_column_summoned_creature].empty());
 			properties.properties = 0;
-			for (int i = 0; i < sizeof(columns) / sizeof(columns[0]); i++)
+			for (int i = 0; i < ELEMENTS_OF(columns); i++)
 			{
 				if (!(*row)[columns[i].column].empty())
 					properties.properties |= columns[i].property;
@@ -528,14 +532,14 @@ std::string get_spell_flavor_text(t_spell spell)
 }
 
 VA(0x00865200, 0x9e)
-int get_basic_spell_power(t_spell spell, int skill_power, int percentage)
+int get_basic_spell_power(t_spell spell, int level, int percentage)
 {
 	t_spell_properties const& properties = get_properties(spell);
 	int                       result;
 
-	if (properties.power_increase != 0 && properties.power_per_level != 0)
-		result = (properties.base_power * properties.power_per_level + properties.power_increase * skill_power)
-		         * percentage / (properties.power_per_level * 100);
+	if (properties.power_increase != 0 && properties.levels_per_increase != 0)
+		result = (properties.base_power * properties.levels_per_increase + properties.power_increase * level)
+		         * percentage / (properties.levels_per_increase * 100);
 	else
 		result = properties.base_power * percentage / 100;
 

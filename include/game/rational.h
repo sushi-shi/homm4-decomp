@@ -1,10 +1,29 @@
 // A fraction in its lowest terms, with a denominator above 0.
+//
+// Evidence: battlefield_window.cpp has a greatest_common_divisor(int, int) of its own in an unnamed namespace, so there the calls
+// in this file are ambiguous. VC6 compiles a friend only where it is used, an ordinary inline operator always.
 #ifndef RATIONAL_H
 #define RATIONAL_H
 
 #include <cassert>
 
 #include "greatest_common_divisor.h"
+
+template <class t_type>
+class t_rational;
+
+namespace rational_details
+{
+	template <class t_type>
+	inline bool less_than_helper(t_rational<t_type> const& left, t_rational<t_type> const& right)
+	{
+		t_type divisor_1 = greatest_common_divisor(left.numerator(), right.numerator());
+		t_type divisor_2 = greatest_common_divisor(left.denominator(), right.denominator());
+
+		return left.numerator() / divisor_1 * (right.denominator() / divisor_2)
+		       < right.numerator() / divisor_1 * (left.denominator() / divisor_2);
+	}
+}
 
 template <class t_type>
 class t_rational
@@ -75,6 +94,39 @@ public:
 		return *this;
 	}
 
+	friend bool operator<(t_rational const& left, t_rational const& right)
+	{
+		return rational_details::less_than_helper(left, right);
+	}
+	friend bool operator>=(t_rational const& left, t_rational const& right)
+	{
+		return !rational_details::less_than_helper(left, right);
+	}
+	friend t_rational operator+(t_rational const& left, t_rational const& right)
+	{
+		t_rational result = left;
+
+		return result += right;
+	}
+	friend t_rational operator-(t_rational const& left, t_rational const& right)
+	{
+		t_rational result = left;
+
+		return result -= right;
+	}
+	friend t_rational operator*(t_rational const& left, t_rational const& right)
+	{
+		t_rational result = left;
+
+		return result *= right;
+	}
+	friend t_rational operator/(t_rational const& left, t_rational const& right)
+	{
+		t_rational result = left;
+
+		return result /= right;
+	}
+
 private:
 	void normalize()
 	{
@@ -94,57 +146,6 @@ private:
 	t_type m_numerator;
 	t_type m_denominator;
 };
-
-namespace rational_details
-{
-	template <class t_type>
-	inline bool less_than_helper(t_rational<t_type> const& left, t_rational<t_type> const& right)
-	{
-		t_type divisor_1 = greatest_common_divisor(left.numerator(), right.numerator());
-		t_type divisor_2 = greatest_common_divisor(left.denominator(), right.denominator());
-
-		return left.numerator() / divisor_1 * (right.denominator() / divisor_2)
-		       < right.numerator() / divisor_1 * (left.denominator() / divisor_2);
-	}
-}
-
-inline bool operator<(t_rational<int> const& left, t_rational<int> const& right)
-{
-	return rational_details::less_than_helper(left, right);
-}
-
-inline bool operator>=(t_rational<int> const& left, t_rational<int> const& right)
-{
-	return !rational_details::less_than_helper(left, right);
-}
-
-inline t_rational<int> operator+(t_rational<int> const& left, t_rational<int> const& right)
-{
-	t_rational<int> result = left;
-
-	return result += right;
-}
-
-inline t_rational<int> operator-(t_rational<int> const& left, t_rational<int> const& right)
-{
-	t_rational<int> result = left;
-
-	return result -= right;
-}
-
-inline t_rational<int> operator*(t_rational<int> const& left, t_rational<int> const& right)
-{
-	t_rational<int> result = left;
-
-	return result *= right;
-}
-
-inline t_rational<int> operator/(t_rational<int> const& left, t_rational<int> const& right)
-{
-	t_rational<int> result = left;
-
-	return result /= right;
-}
 
 inline int round_down(t_rational<int> const& value)
 {

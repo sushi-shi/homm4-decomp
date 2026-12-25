@@ -152,7 +152,7 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 		description.pBufferData = reinterpret_cast<BYTE*>(buffer.get());
 		if (g_network_log_enabled)
 		{
-			g_network_send_log << format_string("Sending unfragmented message *%d*: (%d)-%d\n", get_time() / 100, player_id,
+			g_network_send_log << format_string("Sending unfragmented message *%d*: (%d) - %d\n", get_time() / 100, player_id,
 			                                    description.dwBufferSize).c_str();
 			g_network_send_log.flush();
 		}
@@ -295,7 +295,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 		address->AddRef();
 	if (data == 0)
 	{
-		info.difficulty = 0;
+		info.map_difficulty = 0;
 		info.map_name = "Not selected";
 		info.is_started = false;
 		info.has_password = false;
@@ -305,7 +305,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 	{
 		info.map_name = std::string(data->text);
 		info.map_description = std::string(data->text + strlen(data->text) + 1);
-		info.difficulty = data->difficulty;
+		info.map_difficulty = data->map_difficulty;
 		info.is_started = data->is_started;
 		info.has_password = data->has_password;
 		info.expansion = data->expansion;

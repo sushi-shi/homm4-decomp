@@ -30,7 +30,7 @@ int const k_spell_property_fear = 0x4000;
 int const k_spell_property_fire = 0x8000;
 int const k_spell_property_has_strength = 0x10000; // its base power is more than zero
 int const k_spell_property_healing = 0x20000;
-int const k_spell_property_high_priority = 0x40000; // for the computer
+int const k_spell_property_high_priority = 0x40000; // a mage guild gets one of them for each level and alignment
 int const k_spell_property_line_of_sight = 0x80000;
 int const k_spell_property_mass_effect = 0x100000;
 int const k_spell_property_mind = 0x200000;
@@ -40,7 +40,7 @@ int const k_spell_property_resisted_if_enemy = 0x1000000;
 int const k_spell_property_single_target = 0x2000000;
 int const k_spell_property_summoning = 0x4000000;
 int const k_spell_property_targets_bodies = 0x8000000;
-int const k_spell_property_teachable = 0x10000000; // a hero can learn it from a script
+int const k_spell_property_teachable = 0x10000000; // a hero can learn it
 
 // The kinds of spells between which the computer chooses.
 enum t_ai_spell_type
@@ -59,8 +59,8 @@ enum t_ai_spell_type
 
 t_ai_spell_type get_ai_spell_type(t_spell spell);
 int             get_ai_spell_value(t_spell spell);
-// The power of a hero with that much skill, or how many creatures the spell summons.
-int             get_basic_spell_power(t_spell spell, int skill_power, int percentage);
+// The power for a hero of that level (0 for creatures), or how many creatures the spell summons.
+int             get_basic_spell_power(t_spell spell, int level, int percentage);
 // How many spells of a level a mage guild gets, from its own alignment or from a neighbouring one.
 int             get_mage_guild_spell_count(int level, bool is_neighbour);
 std::string     get_mage_guild_text(t_spell spell); // for a hero in a mage guild

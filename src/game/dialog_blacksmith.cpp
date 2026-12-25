@@ -22,6 +22,7 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "town_type.h"
@@ -65,7 +66,7 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	}
 	m_selected_slot = -1;
 	m_army_was_shown = false;
-	m_bitmaps = k_layout.get();
+	m_bitmaps = k_blacksmith_background_bitmaps.get();
 
 	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
@@ -88,7 +89,7 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	layer = m_bitmaps->find("border");
 	window = new t_bitmap_layer_window(layer, point, background, true);
 
-	m_item_bitmaps = k_town_bitmaps[k_town_type_count].get();
+	m_item_bitmaps = k_blacksmith_picture_bitmaps[k_town_type_count].get();
 	layer = m_item_bitmaps->find("bg_picture");
 	rect = m_bitmaps->find("picture")->get_rect();
 	window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
@@ -315,7 +316,7 @@ void t_dialog_blacksmith::show_current_creature()
 		return;
 	if (stack->get_number() == 0)
 		return;
-	m_portrait->set_bitmap(stack->get_portrait(82, false), false);
+	m_portrait->set_bitmap(stack->get_portrait(k_large_portrait_size, false), false);
 	m_portrait->set_help_balloon_text(stack->get_name(false, -1));
 }
 

@@ -30,8 +30,8 @@ class t_army_array;
 class t_window;
 enum t_combat_result;
 
-extern std::bitset<k_spell_count> const k_no_spells;
-extern std::bitset<k_spell_count> const k_all_spells;
+extern std::bitset<k_spell_count> const k_town_default_required_spells;
+extern std::bitset<k_spell_count> const k_town_default_potential_spells;
 
 int const k_dwelling_count = 8; // of a town, two for each level of creatures
 
@@ -65,7 +65,7 @@ public:
 	bool adjust_population(int dwelling, int amount);
 	float ai_value(bool for_owner) const;
 	void apply_building_delay();
-	void army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv_map_point const& army_point,
+	void army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv_map_point const& town_point,
 	                       t_adventure_frame* frame, t_combat_result& result);
 	void army_visits_town(t_army* army, t_adventure_frame* frame, bool script_only);
 	bool build_ship() const;
@@ -160,7 +160,7 @@ public:
 	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                t_adventure_frame* frame);
 	virtual float                  ai_activation_value_drop(t_creature_array const& army) const;
-	virtual float                  ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float                  ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual void                   destroy();
 	virtual t_skill_mastery        get_anti_stealth_level() const;
 	virtual t_bitmap_cursor const& get_cursor(t_adventure_map_window const& window, t_army const* army) const;
@@ -174,11 +174,11 @@ public:
 	virtual bool                   is_triggered_by(t_creature_array const& army) const;
 	virtual void                   left_double_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual void                   on_begin_turn();
-	virtual void on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame);
+	virtual void on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame);
 	virtual void on_end_turn();
 	virtual void pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const;
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool preplacement(t_adventure_map& map, int player_number);
+	virtual bool preplacement(t_adventure_map& map, int pass);
 	virtual void preprocess_new_day();
 	virtual void process_new_day();
 	virtual bool process_timed_events(t_adventure_map& map, bool new_day);
@@ -221,10 +221,10 @@ private:
 	t_owned_ptr<t_ai_town_data_cache> m_ai_data_cache;
 	unsigned char                     m_building_delay; // in days, until the town can build again
 	t_counted_ptr<t_army>             m_last_visiting_army;
-	unsigned int                      m_treasury_income; // of the next day, in parts of 256
+	unsigned int                      m_treasury_income; // paid on the last new day, in parts of 256 of a gold piece
 	unsigned char                     m_mana_vortex_delay;
 	int                               m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
-	int                               m_portal_population;
+	int                               m_portal_experience; // for the creatures of the portal, 100 more each day
 	t_creature_type                   m_portal_creature;
 	std::vector<t_town_prisoner>      m_prisoners;
 	int                               m_single_use_id; // of the academy, the grove or the arena

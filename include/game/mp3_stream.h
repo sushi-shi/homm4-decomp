@@ -25,9 +25,12 @@ public:
 	virtual int read(void* data, unsigned long size);
 
 	static bool get_mp3_stream(t_mp3_stream* stream, t_sound_header const& header);
+	static void initialize_miles();
 	static bool intitialize_asi_interface();
 	static bool is_asi_active();
+	static bool is_miles_active();
 	static void shutdown_asi_interface();
+	static void shutdown_miles();
 
 protected:
 	t_owned_ptr<t_mp3_data> m_data;

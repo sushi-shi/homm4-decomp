@@ -43,11 +43,13 @@ namespace
 	class t_sequence_cache : public t_conversion_cache<t_actor_sequence_24, t_actor_sequence>
 	{
 	public:
-		t_sequence_cache(std::string const& name, t_screen_point const& offset)
-			: t_conversion_cache<t_actor_sequence_24, t_actor_sequence>(new t_sequence_cache_data(name, offset))
-		{
-		}
+		t_sequence_cache(std::string const& name, t_screen_point const& offset);
 	};
+
+	t_sequence_cache::t_sequence_cache(std::string const& name, t_screen_point const& offset)
+		: t_conversion_cache<t_actor_sequence_24, t_actor_sequence>(new t_sequence_cache_data(name, offset))
+	{
+	}
 
 	struct t_sequence_cache_key
 	{
@@ -114,11 +116,13 @@ namespace
 	class t_scaled_sequence_cache : public t_conversion_cache<t_actor_sequence_24, t_actor_sequence>
 	{
 	public:
-		t_scaled_sequence_cache(std::string const& name, t_screen_point const& offset, double scale)
-			: t_conversion_cache<t_actor_sequence_24, t_actor_sequence>(new t_scaled_sequence_cache_data(name, offset, scale))
-		{
-		}
+		t_scaled_sequence_cache(std::string const& name, t_screen_point const& offset, double scale);
 	};
+
+	t_scaled_sequence_cache::t_scaled_sequence_cache(std::string const& name, t_screen_point const& offset, double scale)
+		: t_conversion_cache<t_actor_sequence_24, t_actor_sequence>(new t_scaled_sequence_cache_data(name, offset, scale))
+	{
+	}
 
 	struct t_scaled_sequence_cache_key : public t_sequence_cache_key
 	{
@@ -154,14 +158,14 @@ namespace
 	typedef std::map<t_scaled_sequence_cache_key, t_scaled_sequence_cache_ptr, t_scaled_sequence_cache_key_less>
 	    t_scaled_sequence_cache_ptr_map;
 
-	t_sequence_cache_ptr_map& get_sequence_cache_ptr_map()
+	inline t_sequence_cache_ptr_map& get_sequence_cache_ptr_map()
 	{
 		static t_sequence_cache_ptr_map sequence_cache_ptr_map;
 
 		return sequence_cache_ptr_map;
 	}
 
-	t_scaled_sequence_cache_ptr_map& get_scaled_sequence_cache_ptr_map()
+	inline t_scaled_sequence_cache_ptr_map& get_scaled_sequence_cache_ptr_map()
 	{
 		static t_scaled_sequence_cache_ptr_map scaled_sequence_cache_ptr_map;
 

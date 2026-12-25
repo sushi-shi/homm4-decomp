@@ -18,7 +18,7 @@
 namespace
 {
 	// The map renderer draws into a buffer of the size of the whole map, which is taken away from it afterwards.
-	class t_entire_map_bitmap_creater : public t_map_renderer_client
+	class t_entire_map_bitmap_creater : private t_map_renderer_client
 	{
 	public:
 		std::auto_ptr<t_abstract_bitmap<unsigned short> > operator()(t_abstract_adventure_map const& map, int level);
@@ -70,8 +70,8 @@ namespace
 
 	// Writes a bitmap file with 24 bits per pixel, the lowest row first.
 	//
-	// Retail bug: the format wants rows of a multiple of four bytes, and nothing fills them up. If the width of the map in
-	// pixels is no multiple of four, the picture comes out slanted.
+	// The format wants rows of a multiple of four bytes. Nothing fills them up, but the width of a map is always a multiple of
+	// 32 pixels.
 	VA(0x00711370, 0x14c)
 	void write_bitmap(std::streambuf& stream, t_abstract_bitmap<unsigned short> const& bitmap)
 	{

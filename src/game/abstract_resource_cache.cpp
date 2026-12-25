@@ -52,7 +52,7 @@ bool t_abstract_resource_cache_base::find_resource(t_resource_directory const* d
 	}
 	m_offset = entry->m_offset;
 	m_file = entry->m_file;
-	m_data_size = entry->m_length;
+	m_data_size = entry->m_uncompressed_size;
 	m_name = entry->m_name;
 	return true;
 }

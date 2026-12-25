@@ -36,7 +36,7 @@ public:
 private:
 	t_town_type     m_alignment;
 	int             m_creature_experience; // 700 at most, and so is the sum with that of the heroes
-	int             m_growth;              // of the experience, in a week
+	int             m_growth;              // of the experience, in a day; saved, but nothing uses it
 	int             m_hero_experience;
 	bool            m_on_water;
 	unsigned char   m_patrol_radius;

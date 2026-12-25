@@ -4,6 +4,8 @@
 
 #include <math.h>
 
+#include "screen_point.h"
+
 struct t_map_point_2d
 {
 	t_map_point_2d()
@@ -155,7 +157,7 @@ inline int distance_squared(t_map_point_2d const& distance)
 
 inline double distance(t_map_point_2d const& offset)
 {
-	return sqrt(double(offset.row * offset.row + offset.column * offset.column));
+	return sqrt(double(distance_squared(offset)));
 }
 
 inline int sign_of(int value)

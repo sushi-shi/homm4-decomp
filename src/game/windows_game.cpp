@@ -10,6 +10,8 @@
 #include "dib_section.h"
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
+#include "elements_of.h"
+#include "menu_commands.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"
 #include "owned_array.h"
@@ -113,7 +115,7 @@ DATA(0x00a8775c)
 static int g_desktop_color_bits = 16;
 
 DATA(0x00a87760)
-t_screen_resolution g_screen_resolutions[3] = { { 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false } };
+t_graphics_mode g_game_graphics_modes[3] = { { 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false } };
 
 DATA(0x00ad24f8)
 static HANDLE g_mutex; // exists while the game runs, so that it cannot be started twice
@@ -135,29 +137,32 @@ HINSTANCE t_operating_system_interface::get_game_windows_instance()
 	return g_instance;
 }
 
-DATA(0x00ad24d8)
-t_mouse_event_handler g_left_button_down_handler;
+namespace
+{
+	DATA(0x00ad24d8)
+	t_mouse_event_handler g_left_button_down_handler;
 
-DATA(0x00ad24d4)
-t_mouse_event_handler g_left_button_up_handler;
+	DATA(0x00ad24d4)
+	t_mouse_event_handler g_left_button_up_handler;
 
-DATA(0x00ad24d0)
-t_mouse_event_handler g_left_button_double_clicked_handler;
+	DATA(0x00ad24d0)
+	t_mouse_event_handler g_left_button_double_clicked_handler;
 
-DATA(0x00ad24cc)
-t_mouse_event_handler g_right_button_down_handler;
+	DATA(0x00ad24cc)
+	t_mouse_event_handler g_right_button_down_handler;
 
-DATA(0x00ad24c8)
-t_mouse_event_handler g_right_button_up_handler;
+	DATA(0x00ad24c8)
+	t_mouse_event_handler g_right_button_up_handler;
 
-DATA(0x00ad24c4)
-t_mouse_event_handler g_right_button_double_clicked_handler;
+	DATA(0x00ad24c4)
+	t_mouse_event_handler g_right_button_double_clicked_handler;
 
-DATA(0x00ad24c0)
-t_key_pressed_handler g_key_pressed_handler;
+	DATA(0x00ad24c0)
+	t_key_pressed_handler g_key_pressed_handler;
 
-DATA(0x00ad24bc)
-t_char_pressed_handler g_char_pressed_handler;
+	DATA(0x00ad24bc)
+	t_char_pressed_handler g_char_pressed_handler;
+}
 
 VA(0x008d0600, 0x75)
 void set_left_button_down_handler(t_mouse_event_handler handler)
@@ -424,9 +429,6 @@ void enable_menu_item(int id, bool enabled)
 	else
 		EnableMenuItem(menu, id, MF_GRAYED);
 }
-
-int const k_menu_without_cheats = 133;
-int const k_menu_with_cheats = 109;
 
 VA(0x008d1270, 0x46)
 void load_cheat_menu()
@@ -815,8 +817,8 @@ static t_key_code_pair k_key_codes[] = {
 	{ VK_F12, k_key_f12 }
 };
 
-// Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So minus, point and
-// slash of the number pad come out as the codes 109 to 111 of Windows, which are point and slash here.
+// Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So on the number pad
+// minus counts as the point, the point as the slash, and the slash as a key that does not exist.
 static t_key_code translate_key_code(int windows_key)
 {
 	DATA(0x00ad20ac)
@@ -833,7 +835,7 @@ static t_key_code translate_key_code(int windows_key)
 	{
 		for (i = 0; i < 256; i++)
 			key_codes[i] = k_key_none;
-		for (i = 0; i < sizeof(k_key_codes) / sizeof(k_key_codes[0]); i++)
+		for (i = 0; i < ELEMENTS_OF(k_key_codes); i++)
 			key_codes[k_key_codes[i].windows_key] = k_key_codes[i].code;
 		is_initialized = true;
 	}
@@ -930,8 +932,9 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			}
 			break;
 
-		// Retail bug: the break is missing. Each released key also counts as a double click of the left button, at the
-		// place that the flags of the key give.
+		// Retail bug: the break is missing, so each released key also counts as a double click of the left button. The place
+		// that the flags of the key give lies below the screen: only a window that holds the mouse, and t_override_input, get
+		// it.
 		case WM_KEYUP:
 		case WM_SYSKEYUP:
 		{
@@ -1160,8 +1163,8 @@ static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* contex
 			set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
 			for (i = 0; i < 3; i++)
 			{
-				if (mode->dwWidth == g_screen_resolutions[i].width && mode->dwHeight == g_screen_resolutions[i].height)
-					g_screen_resolutions[i].is_available = true;
+				if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
+					g_game_graphics_modes[i].is_available = true;
 			}
 		}
 	}

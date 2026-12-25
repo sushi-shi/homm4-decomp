@@ -4,6 +4,7 @@
 #include "bitmap_layer_window.h"
 #include "creature_array_window.h"
 #include "creature_rings.h"
+#include "portrait_size.h"
 
 #include "va.h"
 
@@ -24,7 +25,7 @@ t_drag_creature::t_drag_creature(t_creature_stack* stack, t_creature_array_windo
 	t_screen_rect         border_rect = border->get_rect();
 
 	set_hot_spot(t_screen_point(border_rect.right / 2, border_rect.bottom / 2));
-	m_portrait = m_stack->get_portrait(52, false);
+	m_portrait = m_stack->get_portrait(k_small_portrait_size, false);
 	new t_bitmap_layer_cache_window(m_portrait, t_screen_point(0, 0), this, true);
 	new t_bitmap_layer_window(border, -rect.top_left(), this, true);
 }

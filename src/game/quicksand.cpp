@@ -137,7 +137,12 @@ class t_quicksand_spell : public t_combat_spell
 {
 public:
 	t_quicksand_spell(t_battlefield& battlefield, t_spell spell);
-	virtual ~t_quicksand_spell();
+	VA(0x007f1e70, 0x169)
+	virtual ~t_quicksand_spell()
+	{
+		if (m_shader != 0)
+			m_battlefield.remove_object(m_shader.get());
+	}
 
 	virtual bool            begin_casting();
 	virtual void            begin_remote_casting(t_combat_target_list const& targets);
@@ -184,13 +189,6 @@ t_quicksand_spell::t_quicksand_spell(t_battlefield& battlefield, t_spell spell)
 	cursor.create(k_quicksand_cursor.get());
 	m_cursor = cursor.window;
 	m_color = m_shader_map.add_color(convert_to_16_bit(0xa9, 0x83, 0x4f));
-}
-
-VA(0x007f1e70, 0x169)
-t_quicksand_spell::~t_quicksand_spell()
-{
-	if (m_shader != 0)
-		m_battlefield.remove_object(m_shader.get());
 }
 
 bool t_quicksand_spell::begin_casting()

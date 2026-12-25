@@ -19,7 +19,7 @@
 #include "translation_animation.h"
 #include "va.h"
 
-// Moves a creature by some cells, to the side of it that the player points at.
+// Pushes a creature some cells away from the side of it that the player points at.
 class t_spell_displacement : public t_combat_spell_single_target
 {
 public:
@@ -67,9 +67,6 @@ static t_bitmap_group_cache const k_arrow_cursors[16] = {
 	t_bitmap_group_cache("cursor.combat.arrow.north_northeast"),
 };
 
-DATA(0x009948d8)
-static double const k_pi = 3.14159265358979323846;
-
 VA(0x0085fb40, 0x175)
 t_spell_displacement::t_spell_displacement(t_battlefield& battlefield, t_spell spell)
 	: t_combat_spell_single_target(battlefield, spell)
@@ -82,8 +79,6 @@ t_spell_displacement::t_spell_displacement(t_battlefield& battlefield, t_spell s
 }
 
 // Retail bug: m_cursor_direction is never set, so each move of the mouse makes a new cursor.
-//
-// Not exact: the game calls operator- for the difference of the two windows, ours copies it.
 VA(0x0085fdc0, 0x2c2)
 t_mouse_window* t_spell_displacement::get_cursor(int direction)
 {

@@ -38,7 +38,7 @@ namespace
 {
 
 DATA(0x00ab82e8)
-int g_old_music_volume; // before the dialog has made the music quieter
+int g_old_music_volume = 0; // before the dialog has made the music quieter
 
 DATA(0x00a659fc)
 char const* k_map_size_keywords[] = {"small_map", "medium_map", "large_map", "extra_large_map"};
@@ -103,9 +103,9 @@ VA(0x00678590, 0x184)
 void t_scenario_dialog::set_difficulty(t_difficulty difficulty)
 {
 	m_difficulty_icon->set_frame(k_difficulty_icon_names[difficulty]);
-	m_difficulty_icon->set_help_balloon_text(k_text_difficulty_names[difficulty]);
-	m_difficulty_icon->set_right_click_text(k_text_difficulty_help[difficulty]);
-	m_difficulty_text->set_text(k_text_difficulty_names[difficulty]);
+	m_difficulty_icon->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
+	m_difficulty_icon->set_right_click_text(k_difficulty_help[difficulty]);
+	m_difficulty_text->set_text(k_difficult_balloon_help[difficulty]);
 	if (m_difficulty_left_button.get() != 0)
 	{
 		if (m_difficulty == k_difficulty_novice)
@@ -500,7 +500,7 @@ void t_scenario_dialog::create_scenario_details_controls()
 	text += "\n";
 	text += k_text_map_difficulty;
 	text += ":   ";
-	text += k_text_difficulty_names[map_header.difficulty].c_str();
+	text += k_difficult_balloon_help[map_header.difficulty].c_str();
 	text += "\n";
 	text += k_text_carryover;
 	text += ":   ";

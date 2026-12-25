@@ -19,7 +19,7 @@
 namespace
 {
 	DATA(0x00a8ef30)
-	t_object_registration<t_adv_border_gate> k_registration(k_adv_object_border_gate);
+	t_object_registration<t_adv_border_gate> const k_registration(k_adv_object_border_gate);
 }
 
 VA(0x00438de0, 0x111)

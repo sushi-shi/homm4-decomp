@@ -21,31 +21,31 @@
 namespace
 {
 	DATA(0x00a8f078)
-	t_register_with_type<t_adv_magic_gem> k_registration(k_adv_object_magic_gem);
+	t_register_with_type<t_adv_magic_gem> const k_registration(k_adv_object_magic_gem);
+
+	float value_of_gem(t_creature_stack const& stack, t_magic_gem_type type)
+	{
+		t_hero const* hero = stack.get_hero();
+
+		if (hero != 0)
+		{
+			switch (type)
+			{
+				case k_opal_of_magic:
+					return ai_value_of_additional_spell_points(hero, 6);
+				case k_sapphire_of_health:
+					return ai_value_of_additional_hit_points(hero, 12);
+				case k_ruby_of_offense:
+					return ai_value_of_additional_damage(&stack, 2, 4);
+				case k_emerald_of_speed:
+					return ai_value_of_additional_speed(&stack, 2);
+			}
+		}
+		return 0.0f;
+	}
 }
 
 t_bitmap_group_cache k_pick_hero_bitmaps("dialog.pick_hero");
-
-static float value_of_gem(t_creature_stack const& stack, t_magic_gem_type type)
-{
-	t_hero const* hero = stack.get_hero();
-
-	if (hero != 0)
-	{
-		switch (type)
-		{
-			case k_opal_of_magic:
-				return ai_value_of_additional_spell_points(hero, 6);
-			case k_sapphire_of_health:
-				return ai_value_of_additional_hit_points(hero, 12);
-			case k_ruby_of_offense:
-				return ai_value_of_additional_damage(&stack, 2, 4);
-			case k_emerald_of_speed:
-				return ai_value_of_additional_speed(&stack, 2);
-		}
-	}
-	return 0.0f;
-}
 
 VA(0x00445220, 0x11b)
 t_adv_magic_gem::t_adv_magic_gem(std::string const& model_name, t_qualified_adv_object_type const& type)
@@ -138,7 +138,7 @@ bool t_adv_magic_gem::write(std::streambuf& stream) const
 }
 
 VA(0x00445830, 0xb8)
-float t_adv_magic_gem::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_magic_gem::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float best_value = 0.0f;
 	int   i;

@@ -436,9 +436,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	std::string name;
 	std::string description;
 
-	if (!read_string16(stream, name))
-		return false;
-	if (version >= 1 && !read_string16(stream, description))
+	if (!read_string16(stream, name) || version >= 1 && !read_string16(stream, description))
 		return false;
 	if (version < 2)
 	{
@@ -509,7 +507,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	return true;
 }
 
-// Lists the campaigns that must be won before this one.
+// Whether all campaigns that this one needs have been won. "missing" gets the others.
 VA(0x005aa330, 0x249)
 bool t_multi_scenario_campaign_file_header::has_required_campaigns(t_string_vector& missing) const
 {

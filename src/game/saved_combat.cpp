@@ -8,6 +8,7 @@
 #include "adventure_object_global_id.h"
 #include "army.h"
 #include "battlefield.h"
+#include "battlefield_terrain_map.h"
 #include "combat_context_adv_object.h"
 #include "combat_context_army.h"
 #include "combat_context_coliseum.h"
@@ -84,7 +85,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 			context = new t_combat_context_coliseum;
 			break;
 		case k_combat_context_2:
-		case k_combat_context_3:
+		case k_combat_context_remote:
 		case k_combat_context_script:
 			return false;
 		default:
@@ -323,7 +324,7 @@ bool t_combat_context::keeps_artifacts() const
 }
 
 // Folded with t_adv_actor_model::is_trigger_cell.
-bool t_combat_context::allows_auto_arrange(bool unknown) const
+bool t_combat_context::allows_auto_arrange(bool is_defender) const
 {
 	return true;
 }

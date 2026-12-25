@@ -120,7 +120,7 @@ namespace
 	{
 		bool operator()(t_server_info const& left, t_server_info const& right) const
 		{
-			return left.difficulty < right.difficulty;
+			return left.map_difficulty < right.map_difficulty;
 		}
 	};
 
@@ -199,7 +199,7 @@ inline t_server_info::t_server_info()
 {
 	players = 0;
 	ping = 0;
-	difficulty = 0;
+	map_difficulty = 0;
 	id = g_next_server_id;
 	g_next_server_id++;
 	has_password = false;
@@ -219,7 +219,9 @@ inline void t_network_join::move_selection()
 		m_selection->move(m_row_positions[m_selected_row]);
 }
 
-// Not exact: one more call below m_selection is needed, and the limits end early as in t_network_setup::initialize.
+// Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
+//
+// Evidence: only the inliner speaks for t_screen_point() instead of t_screen_point(0, 0).
 VA(0x006cf720, 0x6cd)
 t_network_join::t_network_join(t_window* parent)
 	: t_window(k_invisible, parent)
@@ -236,17 +238,17 @@ t_network_join::t_network_join(t_window* parent)
 	m_first_server = 0;
 
 	t_screen_rect        rect;
-	t_screen_rect const& limits = parent->get_client_rect();
+	t_screen_rect const* limits = &parent->get_client_rect();
 
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
-	rect += t_screen_point((limits.width() - rect.width()) / 2, (limits.height() - rect.height()) / 2);
+	rect += t_screen_point((limits->width() - rect.width()) / 2, (limits->height() - rect.height()) / 2);
 	rect.right += 5;
 	rect.bottom += 5;
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(), this, true);
 	m_background->set_drop_shadow(true);
 	m_offset = -m_background->get_screen_rect().top_left();
-	m_selection = new t_bitmap_layer_window(m_bitmaps->find("Selection_Hightlight"), t_screen_point(0, 0), this, true);
+	m_selection = new t_bitmap_layer_window(m_bitmaps->find("Selection_Hightlight"), t_screen_point(), this, true);
 	m_selection->set_visible(false);
 	create_text();
 	create_server_rows();
@@ -519,7 +521,7 @@ void t_network_join::show_server(t_server_info const& server, int row)
 	if (row <= 0 || row > k_visible_row_count)
 		return;
 	m_server_ids[row] = server.id;
-	m_difficulty_windows[row]->set_frame(k_difficulty_icon_names[server.difficulty]);
+	m_difficulty_windows[row]->set_frame(k_difficulty_icon_names[server.map_difficulty]);
 	m_map_name_windows[row]->set_text(server.map_name);
 	m_ping_windows[row]->set_text(format_string("%i", server.ping));
 	m_player_windows[row]->set_text(format_string("%i", server.players));
@@ -869,7 +871,7 @@ void t_network_join::update_servers()
 			server.players = host->player_count;
 			server.has_password = host->has_password;
 			server.ping = host->ping;
-			server.difficulty = host->difficulty;
+			server.map_difficulty = host->map_difficulty;
 			server.map_name = host->map_name;
 			server.server_name = host->name;
 			server.address = host->address;

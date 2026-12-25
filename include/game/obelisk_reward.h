@@ -1,4 +1,4 @@
-// What a player gets for finding all the obelisks of a color.
+// What lies buried where the obelisks of a color lead. The army that digs at the right place gets it.
 //
 // Evidence: the debug map has the names of the classes and of their functions. The virtual functions stand in the tables of
 // t_obelisk_reward_artifact and t_obelisk_reward_material in this order.
@@ -17,7 +17,7 @@
 class t_army;
 class t_basic_dialog;
 
-class t_obelisk_reward : public t_counted_object, private t_uncopyable
+class t_obelisk_reward : public t_counted_object, public t_uncopyable
 {
 public:
 	virtual void add_to_basic_dialog(t_basic_dialog& dialog);

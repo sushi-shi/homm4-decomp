@@ -22,6 +22,7 @@
 #include "screen_point.h"
 #include "screen_rect.h"
 #include "toggle_button.h"
+#include "town_type_set.h"
 #include "window.h"
 
 class t_bitmap_group_window;
@@ -64,7 +65,7 @@ public:
 		bool read(std::streambuf& stream);
 		void reset();
 		void select_alignment(int index);
-		void set_alignments(std::bitset<6> alignments);
+		void set_alignments(t_town_type_set alignments);
 		void set_can_be_human(bool can_be_human);
 		void set_color(t_player_color color);
 		void set_human_button_locked(bool locked);
@@ -183,7 +184,7 @@ private:
 	void           receive_position(t_counted_ptr<t_network_message> message);
 	void           receive_position_request(t_counted_ptr<t_network_message> message);
 	void           receive_ready(t_counted_ptr<t_network_message> message);
-	bool           receive_setup(t_counted_ptr<t_network_message> message);
+	bool           receive_setup(t_counted_ptr<t_network_message> message_ptr);
 	void           drop_player(unsigned long id);
 	void           remove_player(unsigned long id);
 	bool           send_setup(unsigned long id);
@@ -229,8 +230,8 @@ private:
 	std::vector<unsigned long>           m_player_ids;
 	std::string                          m_unknown_19c; // is not used
 	t_player_setup                       m_player_setup[k_max_players];
-	bool                                 m_shows_address; // of this computer, for those that shall join
-	int                                  m_turn_limit;    // the number in the list
+	bool                                 m_shows_address;    // of this computer, for those that shall join
+	int                                  m_turn_limit_index; // in the list of the times
 	t_text_window*                       m_turn_limit_window;
 	t_scrollbar*                         m_turn_limit_scrollbar;
 	t_text_window*                       m_conditions_window;

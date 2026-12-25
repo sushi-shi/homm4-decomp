@@ -38,7 +38,7 @@ get_damage(int)	7edda635f81b	read beside 2002, nothing lost
 get_default_artifact(t_artifact_type)	e96c5e0f7af4	no statement differs: a t_artifact had 4 bytes less in 2002
 get_defense(bool, bool, t_artifact_target, int)	db48df00ed6b	read beside 2002, nothing lost
 get_defense(int)	8386938948cd	read beside 2002, nothing lost
-get_definitions(int &)	f98740355425	the artifacts of the expansions are Complete's; read by calls, the shared rows agree
+get_definitions(int &)	60f358945062	binding liquid and cloud of despair are get_potion() as in 2002 (put in); compiled without the 16 rows of The Gathering Storm and with the brimstone breastplate as get_magic_armor() of a spell, which Complete replaced by the ability: equal; before: the artifacts of the expansions are Complete's; read by calls, the shared rows agree
 get_demonary(int)	acd4930368d3	read beside 2002, nothing lost
 get_effects(t_artifact_type)	519aafaaeaca	read beside 2002, nothing lost
 get_elemental_ring()	bb58487a63a2	read beside 2002, nothing lost

@@ -61,7 +61,20 @@ void close_resource_directory()
 	g_directory.m_entries.clear();
 }
 
-static void add_alias(std::string name, std::string alias, t_resource_directory& directory);
+VA(0x007ff720, 0x1ea)
+static void add_alias(std::string name, std::string alias, t_resource_directory& directory)
+{
+	std::map<std::string, std::string, t_string_insensitive_less>::const_iterator entry = directory.m_aliases.find(name);
+
+	while (entry != directory.m_aliases.end())
+	{
+		name = entry->second;
+		entry = directory.m_aliases.find(name);
+	}
+	if (string_insensitive_compare(name, alias) == 0)
+		return;
+	directory.m_aliases.insert(std::pair<std::string const, std::string>(alias, name));
+}
 
 // Adds the files of a folder that hold one resource each. They do not take the place of
 // resources that are there already.
@@ -122,21 +135,6 @@ void add_resource_folder(char const* folder)
 		g_directory.m_indices.insert(std::make_pair(entry.m_name, index));
 	}
 	while (_findnext(handle, &file_struct) == 0);
-}
-
-VA(0x007ff720, 0x1ea)
-static void add_alias(std::string name, std::string alias, t_resource_directory& directory)
-{
-	std::map<std::string, std::string, t_string_insensitive_less>::const_iterator entry = directory.m_aliases.find(name);
-
-	while (entry != directory.m_aliases.end())
-	{
-		name = entry->second;
-		entry = directory.m_aliases.find(name);
-	}
-	if (string_insensitive_compare(name, alias) == 0)
-		return;
-	directory.m_aliases.insert(std::pair<std::string const, std::string>(alias, name));
 }
 
 VA(0x007ff910, 0x13)

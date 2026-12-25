@@ -275,8 +275,16 @@ void t_scrollbar::drag(t_screen_point point)
 	m_drag_point += to_client(m_thumb->get_screen_rect().top_left()) - old_position;
 }
 
+VA(0x0083c210, 0x163)
 static void set_button_images(t_button* button, t_bitmap_layer const* released, t_bitmap_layer const* pressed,
-                              t_screen_point& origin);
+                              t_screen_point& origin)
+{
+	t_screen_rect rect = get_extent(released->get_rect(), pressed->get_rect());
+
+	origin = rect.top_left();
+	button->set_released_image(new t_bitmap_layer_window(released, -origin, button));
+	button->set_pressed_image(new t_bitmap_layer_window(pressed, -origin, button));
+}
 
 VA(0x0083b710, 0x8e7)
 void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_value, bool is_vertical,
@@ -388,17 +396,6 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	up_button->move_to_front();
 	down_button->move_to_front();
 	t_window::init(rect);
-}
-
-VA(0x0083c210, 0x163)
-static void set_button_images(t_button* button, t_bitmap_layer const* released, t_bitmap_layer const* pressed,
-                              t_screen_point& origin)
-{
-	t_screen_rect rect = get_extent(released->get_rect(), pressed->get_rect());
-
-	origin = rect.top_left();
-	button->set_released_image(new t_bitmap_layer_window(released, -origin, button));
-	button->set_pressed_image(new t_bitmap_layer_window(pressed, -origin, button));
 }
 
 VA(0x0083c380, 0x52)

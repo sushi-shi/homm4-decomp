@@ -121,7 +121,7 @@ void t_combat_spell_single_target::execute(t_combat_creature& target)
 
 	pay_cost();
 	m_battlefield.set_spell(0);
-	cast_and_mirror(m_target, m_caster->get_spell_power(m_spell, -1));
+	cast_and_mirror(m_target, m_caster->get_spell_power(m_spell));
 }
 
 VA(0x006149e0, 0x129)
@@ -295,10 +295,10 @@ double get_spell_protection_value(t_combat_creature const& caster, t_combat_crea
 				value += get_ai_spell_value(spell) * target_value * 0.005;
 			break;
 		case k_ai_spell_damage:
-			value = caster.get_spell_power(spell, -1) * target.get_defense_basic(false) * target.get_defense_bonus(false);
+			value = caster.get_spell_power(spell) * target.get_defense_basic(false) * target.get_defense_bonus(false);
 			break;
 		case k_ai_spell_hand_of_death:
-			value = caster.get_spell_power(spell, -1) * target.get_hit_points() * target.get_defense_basic(false)
+			value = caster.get_spell_power(spell) * target.get_hit_points() * target.get_defense_basic(false)
 			        * target.get_defense_bonus(false);
 			break;
 	}
@@ -311,7 +311,7 @@ double get_spell_protection_value(t_combat_creature const& caster, t_combat_crea
 double t_spell_anti_magic::get_spell_protection(t_combat_creature const& caster, t_combat_creature const& target) const
 {
 	double result = 0.0;
-	double target_value = target.get_ai_value_per_hit() * target.get_total_hits(false, k_spell_none);
+	double target_value = target.get_ai_value_per_hit() * target.get_total_hits();
 	double chance = (100 - target.get_magic_resistance(caster, k_spell_none)) * 0.01;
 
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
@@ -378,7 +378,8 @@ double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 		if (!is_physical(*spell) && target.can_remove(*spell))
 			spells.push_back(*spell);
 	}
-	// Retail bug: the spells that end are in the list `spells`, but the value of all active ones is taken.
+	// Retail bug: the spells that end are in the list `spells`, but the value of
+	// all active ones is taken.
 
 	return get_cancel_value(m_battlefield, target, active_spells)
 	       + get_spell_protection(target) * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
@@ -512,8 +513,9 @@ double t_spell_bless::get_cancel_weight(t_combat_creature const& target) const
 	if (get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
-	// Retail bug: the creature is under the bless already, so that its average is the high damage itself and nothing is
-	// left of the difference. The computer player sees no value in the end of the spell.
+	// Retail bug: the creature is under the bless already, so that its average is the high
+	// damage itself and nothing is left of the difference. The computer player sees no value
+	// in the end of the spell.
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
 	double decrease = stack->get_damage_high() - average;
 	double value = target.get_damage_decrease_ai_value(decrease);
@@ -565,7 +567,7 @@ double t_spell_blind::get_cancel_weight(t_combat_creature const& target) const
 VA(0x00616320, 0xcb)
 double t_spell_blind::get_basic_weight(t_combat_creature const& target) const
 {
-	int            hits = target.get_total_hits(false, k_spell_none);
+	int            hits = target.get_total_hits();
 	t_battlefield& battlefield = m_battlefield;
 
 	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
@@ -704,7 +706,7 @@ double t_spell_cancellation::ai_weight(t_combat_creature const& target) const
 	for (; spell != active_spells.end(); ++spell)
 	{
 		assert(target.is_active(*spell));
-		if (!is_physical(*spell) && spell_is(*spell, k_spell_property_blessing | k_spell_property_summoning, false)
+		if (!is_physical(*spell) && spell_is(*spell, k_spell_property_blessing | k_spell_property_summoning)
 		    && target.can_remove(*spell))
 			spells.push_back(*spell);
 	}
@@ -952,7 +954,7 @@ double t_spell_cowardice::get_value(t_combat_creature const& target) const
 	t_battlefield&                   battlefield = m_battlefield;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	int                              hits = target.get_total_hits(false, k_spell_none);
+	int                              hits = target.get_total_hits();
 
 	for (; iterator != end; ++iterator)
 	{
@@ -962,7 +964,7 @@ double t_spell_cowardice::get_value(t_combat_creature const& target) const
 			continue;
 		if (creature->get_controller() == target.get_controller())
 			continue;
-		if (creature->get_total_hits(false, k_spell_none) <= hits)
+		if (creature->get_total_hits() <= hits)
 			return 0.0;
 	}
 	return target.get_ai_value_per_action() * 2.5;
@@ -1384,7 +1386,7 @@ double t_powered_blessing::ai_weight(t_combat_creature const& target) const
 	if (get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 
 	if (target.is_active(m_spell))
 		power -= target.get_effect_power(m_spell) * 2;
@@ -1455,7 +1457,7 @@ double t_spell_fire_aura::get_value(t_combat_creature const& target, int power) 
 
 		int    spell_damage = creature->modify_spell_damage(0, power, k_spell_fire_aura_effect);
 		int    attack_damage = target.adjust_attack_damage(damage, *creature, false, target.get_combat_movement(), k_wall_bonus_none);
-		double remaining = creature->get_total_hits(false, k_spell_none) - attack_damage;
+		double remaining = creature->get_total_hits() - attack_damage;
 
 		if (remaining <= 0.0)
 			continue;
@@ -1656,7 +1658,7 @@ double t_spell_flight::get_value(t_combat_creature const& target) const
 	t_combat_creature* victim = target.get_closest_melee_target();
 
 	if (victim == 0)
-		return target.get_ai_value_per_hit() * target.get_total_hits(false, k_spell_none) * 0.5;
+		return target.get_ai_value_per_hit() * target.get_total_hits() * 0.5;
 
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
 	int                     time = 1;
@@ -2422,7 +2424,7 @@ double t_banish::ai_weight(t_combat_creature const& target) const
 	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
 		return 0.0;
 
-	int damage = target.modify_spell_damage(m_caster, m_caster->get_spell_power(m_spell, -1), m_spell);
+	int damage = target.modify_spell_damage(m_caster, m_caster->get_spell_power(m_spell), m_spell);
 
 	damage = damage / hit_points * hit_points; // only whole creatures go
 
@@ -2480,7 +2482,7 @@ double get_poison_value(t_combat_creature const& target, int poison)
 		turns = battle_length;
 
 	int          damage = turns * poison;
-	int          hits = target.get_total_hits(false, k_spell_none);
+	int          hits = target.get_total_hits();
 	double const factors[] = {1.0, 1.0, 0.9, 0.81, 0.74, 0.67, 0.61, 0.56, 0.52, 0.48};
 
 	if (damage > hits)
@@ -2496,7 +2498,7 @@ double get_poison_value(t_combat_creature const& target, int poison)
 VA(0x0061b910, 0x68)
 double t_poison_spell::ai_weight(t_combat_creature const& target) const
 {
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 
 	power = target.modify_spell_damage(m_caster, power, m_spell);
 	power -= target.get_effect_power(m_spell);
@@ -2661,7 +2663,7 @@ double t_bind_wounds::ai_weight(t_combat_creature const& target) const
 	if (losses < 1)
 		return 0.0;
 
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 	int wounds = target.get_wounds();
 
 	if (target.has_ability(k_ability_regeneration))
@@ -2852,7 +2854,7 @@ double t_spell_retribution::get_value(t_combat_creature const& target, int power
 
 		int    spell_damage = creature->modify_spell_damage(0, power, m_spell);
 		int    attack_damage = target.adjust_attack_damage(damage, *creature, false, target.get_combat_movement(), k_wall_bonus_none);
-		double remaining = creature->get_total_hits(false, k_spell_none) - attack_damage;
+		double remaining = creature->get_total_hits() - attack_damage;
 
 		if (remaining <= 0.0)
 			continue;
@@ -2949,7 +2951,7 @@ void t_self_target_spell::execute(t_combat_creature& target)
 	pay_cost();
 	m_battlefield.set_spell(0);
 
-	m_battlefield.cast_spell(*m_caster, *m_caster, m_spell, message, m_caster->get_spell_power(m_spell, -1));
+	m_battlefield.cast_spell(*m_caster, *m_caster, m_spell, message, m_caster->get_spell_power(m_spell));
 }
 
 VA(0x0061d360, 0x1ca)
@@ -2983,13 +2985,13 @@ t_combat_spell_registration<t_hand_of_death> const k_hand_of_death_registration(
 VA(0x0061d550, 0xe7)
 double t_hand_of_death::ai_weight(t_combat_creature const& target) const
 {
-	int power = m_caster->get_spell_power(k_spell_hand_of_death, -1);
+	int power = m_caster->get_spell_power(k_spell_hand_of_death);
 	int damage;
 
 	if (power >= target.get_number())
 	{
 		if (!target.is_active(k_spell_guardian_angel))
-			damage = target.get_total_hits(false, k_spell_none);
+			damage = target.get_total_hits();
 		else
 			damage = target.get_number() * target.get_hit_points();
 	}
@@ -3143,7 +3145,7 @@ double t_spell_power_drain::ai_weight(t_combat_creature const& target) const
 	if (new_turns >= turns)
 		return 0.0;
 
-	double value = (spellcasting_value - other_value) * target.get_total_hits(false, k_spell_none);
+	double value = (spellcasting_value - other_value) * target.get_total_hits();
 
 	value = value * (turns - new_turns) / turns;
 	return value;
@@ -3194,7 +3196,7 @@ double t_spell_power_drain::get_cancel_weight(t_combat_creature const& target) c
 	if (new_turns <= turns)
 		return 0.0;
 
-	double value = (spellcasting_value - other_value) * target.get_total_hits(false, k_spell_none);
+	double value = (spellcasting_value - other_value) * target.get_total_hits();
 
 	value = value * (new_turns - turns) / turns;
 
@@ -3366,7 +3368,8 @@ bool t_town_gate::begin_casting()
 	return false;
 }
 
-// Evidence: folded with t_self_target_spell::begin_remote_casting, an ordinary function, so this one is no inline function.
+// Evidence: folded with t_self_target_spell::begin_remote_casting, an ordinary function, so this
+// one is no inline function.
 void t_town_gate::begin_remote_casting(t_combat_target_list const& targets)
 {
 	m_battlefield.begin_spell(0);
@@ -3581,13 +3584,13 @@ double t_spell_slayer::get_value(t_combat_creature const& target, bool ranged) c
 		if (creature->is_active(k_spell_sanctuary))
 			continue;
 
-		double value = creature->get_ai_value_per_hit() * creature->get_total_hits(false, k_spell_none);
+		double value = creature->get_ai_value_per_hit() * creature->get_total_hits();
 
 		total_value += value;
 		if (!creature->is_giant())
 			continue;
 
-		int hits = creature->get_total_hits(false, k_spell_none);
+		int hits = creature->get_total_hits();
 		int percentage = target.adjust_attack_damage(100, *creature, ranged, target.get_combat_movement(), k_wall_bonus_none);
 
 		if (ranged)
@@ -3755,7 +3758,7 @@ static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defende
 		if (creature->belongs_to_defender() == defender)
 			continue;
 
-		double value = creature->get_ai_value_per_hit() * creature->get_total_hits(false, k_spell_none);
+		double value = creature->get_ai_value_per_hit() * creature->get_total_hits();
 
 		total += value;
 		if (creature->get_alignment() != alignment)
@@ -3789,7 +3792,7 @@ double t_spell_ward::get_spell_protection(t_combat_creature const& caster, t_com
 {
 	double best_other_value = 0.0;
 	double best_ward_value = 0.0;
-	double target_value = target.get_ai_value_per_hit() * target.get_total_hits(false, k_spell_none);
+	double target_value = target.get_ai_value_per_hit() * target.get_total_hits();
 	double chance = (100 - target.get_magic_resistance(caster, k_spell_none)) * 0.01;
 
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
@@ -3812,8 +3815,8 @@ double t_spell_ward::get_spell_protection(t_combat_creature const& caster, t_com
 	}
 	if (best_other_value > best_ward_value)
 		return 0.0;
-	// Retail bug: the other value is not above that of the ward here, so that its half is always below it and the last line only
-	// ever gives 0.
+	// Retail bug: the other value is not above that of the ward here, so that its half is always
+	// below it and the last line only ever gives 0.
 	if (best_other_value * 0.5 < best_ward_value)
 		return best_ward_value * 0.5;
 	return best_ward_value - best_other_value;
@@ -3904,7 +3907,7 @@ double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
 		if (creature->belongs_to_defender() == target.belongs_to_defender())
 			continue;
 
-		double creature_value = creature->get_ai_value_per_hit() * creature->get_total_hits(false, k_spell_none);
+		double creature_value = creature->get_ai_value_per_hit() * creature->get_total_hits();
 
 		total += creature_value;
 		if (creature->has_ability(k_ability_death_protection) || !creature->is_living_creature())

@@ -1,8 +1,9 @@
 // The menu items of the adventure window that are cheats. The dialog for cheats sends them too.
 //
-// Retail bug: the cheats for the elven chainmail and the sword of the gods are not in the menu, and their numbers are those of
-// "New Game" and "Dump Entire Map Image" (menu_commands.h). Typed in the adventure window, the first starts a new game and
-// the second writes the image of the map to a file; only the dialogs of an army give the artifact.
+// Retail bug: the cheats for the elven chainmail and the sword of the gods are not in the menu, and
+// their numbers are those of "New Game" and "Dump Entire Map Image" (menu_commands.h). Typed in the
+// adventure window, the first starts a new game and the second writes the image of the map to a
+// file; only the dialogs of an army give the artifact.
 #ifndef CHEAT_COMMANDS_H
 #define CHEAT_COMMANDS_H
 

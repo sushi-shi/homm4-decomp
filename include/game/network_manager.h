@@ -1,7 +1,7 @@
 // Sends and receives the messages of a network game.
 //
-// Evidence: the bases stand in the constructor (0x007a76e0) and in the function table (0x0098d3a0). The names of the members are
-// ours, those of most functions are proposals of homm4-symbols.
+// Evidence: the bases stand in the constructor (0x007a76e0) and in the function table (0x0098d3a0).
+// The names of the members are ours, those of most functions are proposals of homm4-symbols.
 #ifndef NETWORK_MANAGER_H
 #define NETWORK_MANAGER_H
 
@@ -60,7 +60,8 @@ public:
 	void kick_player(unsigned long player_id);
 	void remove_message_processor(t_network_message_processor* processor);
 	// A message goes in one piece, or in pieces that DirectPlay can send at once.
-	bool send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece, bool returns_at_once);
+	bool send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece = false,
+	          bool returns_at_once = true);
 	void set_accepting_players(bool accepting_players);
 	void set_max_payload(int max_payload)
 	{

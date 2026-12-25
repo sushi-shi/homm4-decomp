@@ -220,7 +220,7 @@ void t_spell_sparks::execute(t_combat_creature& target)
 	pay_cost();
 	m_battlefield.set_spell(0);
 
-	int power = target.get_spell_power(m_spell, -1);
+	int power = target.get_spell_power(m_spell);
 
 	cast(m_caster, direction, power, targets, false);
 

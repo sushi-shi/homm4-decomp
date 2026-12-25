@@ -1,6 +1,7 @@
 // The combat that an army begins with an object of the adventure map.
 //
-// Evidence: the constructor 0x0080eb70 and the size that its callers allocate. The unit is saved_combat.
+// Evidence: the constructor 0x0080eb70 and the size that its callers allocate.
+// The unit is saved_combat.
 #ifndef COMBAT_CONTEXT_ADV_OBJECT_H
 #define COMBAT_CONTEXT_ADV_OBJECT_H
 

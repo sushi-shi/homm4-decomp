@@ -28,8 +28,8 @@ namespace
 	bool operator<(t_key const& left, t_key const& right);
 }
 
-// Retail bug: with an arc of 360 degrees the directions of the threatened cells never get a value. It does no harm, because
-// t_battlefield::add_threat() only counts along and does not look at them.
+// Retail bug: with an arc of 360 degrees the directions of the threatened cells never get a value.
+// It does no harm, because t_battlefield::add_threat() only counts along and does not look at them.
 VA(0x0088aeb0, 0x26c)
 t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)
 {

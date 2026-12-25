@@ -75,7 +75,8 @@ void t_adv_object_image_writer::visit(t_overlay_adv_object_image_24 const& image
 	}
 }
 
-// The picture of a model of the given version, or nothing. Before version 1 the picture has no version of its own.
+// The picture of a model of the given version, or nothing. Before version 1 the picture
+// has no version of its own.
 namespace
 {
 	VA(0x0044cab0, 0x1fc)
@@ -224,7 +225,8 @@ bool t_adv_object_model_base_base::is_right_edge_trigger(t_map_point_2d const& p
 	return is_right_edge_trigger_impl(point);
 }
 
-// A cell that sets the object off when one enters it from outside the object or from an impassable cell of it.
+// A cell that sets the object off when one enters it from outside the object or from
+// an impassable cell of it.
 VA(0x0044cdd0, 0xc4)
 bool t_adv_object_model_base_base::is_trigger_cell(t_map_point_2d const& point) const
 {

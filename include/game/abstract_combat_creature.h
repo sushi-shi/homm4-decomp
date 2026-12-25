@@ -1,10 +1,11 @@
-// A creature or a hero in combat without its place on the battlefield: the rules look at this part, and the calculation of a
-// combat that nobody watches needs no more.
+// A creature or a hero in combat without its place on the battlefield: the rules look at this part,
+// and the calculation of a combat that nobody watches needs no more.
 //
-// Evidence: partial. The virtual functions stand in the order of the tables 0x0097065c, 0x0097066c and 0x0097067c, with the names
-// of the debug map. The members come from the constructors 0x0040c040 and 0x0040c400 and from read (0x0040d2b0), their names
-// from the functions of one line behind them. The place of t_abstract_target in front of t_has_defense and the table of
-// virtual bases, where it is the second, give the order of the bases.
+// Evidence: partial. The virtual functions stand in the order of the tables 0x0097065c, 0x0097066c
+// and 0x0097067c, with the names of the debug map. The members come from the constructors
+// 0x0040c040 and 0x0040c400 and from read (0x0040d2b0), their names from the functions of one line
+// behind them. The place of t_abstract_target in front of t_has_defense and the table of virtual
+// bases, where it is the second, give the order of the bases.
 #ifndef ABSTRACT_COMBAT_CREATURE_H
 #define ABSTRACT_COMBAT_CREATURE_H
 
@@ -52,8 +53,9 @@ public:
 	// `place` is the place in the original army, -1 for summoned creatures.
 	// `magic_dampener` is what the building of that name adds to the resistance, in percent.
 	//
-	// Evidence: the debug build has the player as the last argument. The game gives get_magic_resistance a number here and in
-	// t_hero, and 0x005eb4a0 takes it from the battlefield.
+	// Evidence: the debug build has the player as the last argument. The game
+	// gives get_magic_resistance a number here and in t_hero, and 0x005eb4a0 takes
+	// it from the battlefield.
 	t_abstract_combat_creature(t_creature_stack* stack, int place, bool defender, int magic_dampener);
 
 	virtual bool              belongs_to(bool defender) const;
@@ -81,7 +83,7 @@ public:
 	virtual int               get_hit_points() const;
 	virtual int               get_luck() const;
 	virtual int               get_maximum_spell_points() const;
-	virtual std::string       get_name(bool with_article, int count) const;
+	virtual std::string       get_name(bool with_article, int count = -1) const;
 	virtual int               get_number() const;
 	virtual float             get_offense(bool ranged) const;
 	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool as_living) const;
@@ -130,7 +132,7 @@ public:
 			return 0;
 		return bodies;
 	}
-	int  get_spell_power(t_spell spell, int number) const;
+	int  get_spell_power(t_spell spell, int number = -1) const;
 	bool has_artifact_immunity(t_spell spell, std::string* artifact_name) const;
 	bool has_moved() const
 	{

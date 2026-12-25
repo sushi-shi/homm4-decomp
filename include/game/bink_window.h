@@ -1,6 +1,7 @@
 // A window that shows a film and then, if there is one, a second film again and again.
 //
-// Evidence: the constructor (0x0058ca10) and on_idle (0x0058cfe0) have the members; the names of the members are ours.
+// Evidence: the constructor (0x0058ca10) and on_idle (0x0058cfe0) have the members; the names
+// of the members are ours.
 #ifndef BINK_WINDOW_H
 #define BINK_WINDOW_H
 
@@ -43,7 +44,7 @@ protected:
 	t_handler_1<t_window*> m_end_handler;
 	std::string            m_name;
 	std::string            m_loop_name;
-	int                    m_unknown_160; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                    m_unknown_160; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_screen_point         m_origin;
 	int                    m_volume;
 	bool                   m_is_first_film;

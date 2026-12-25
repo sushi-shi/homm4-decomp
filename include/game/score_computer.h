@@ -42,7 +42,8 @@ struct t_final_scores
 // For all players of the team together. A cheater gets no points.
 void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scores);
 
-// The creature that stands for this score, by its value among all creatures. max_score gives the best one.
+// The creature that stands for this score, by its value among all creatures.
+// max_score gives the best one.
 t_creature_type get_rank_creature(int score, int max_score);
 
 // The scores that give the best creature.

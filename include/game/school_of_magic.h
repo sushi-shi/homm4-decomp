@@ -1,8 +1,9 @@
-// A school teaches every hero, once and for gold, one of two primary skills: of magic in the school of magic, of might in the
-// school of war.
+// A school teaches every hero, once and for gold, one of two primary skills: of magic in the school
+// of magic, of might in the school of war.
 //
-// Evidence: the constructor (0x00819340), read, write and place have the members; the debug map has the names of the classes and
-// functions. select_heroes_dialog gets a window there, but the game's dialog needs the frame.
+// Evidence: the constructor (0x00819340), read, write and place have the members; the debug map
+// has the names of the classes and functions. select_heroes_dialog gets a window there, but the
+// game's dialog needs the frame.
 #ifndef SCHOOL_OF_MAGIC_H
 #define SCHOOL_OF_MAGIC_H
 

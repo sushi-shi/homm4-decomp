@@ -54,8 +54,9 @@ void t_resource_file_dir::clear()
 	m_empty_blocks.push_back(block);
 }
 
-// Version 3 added the aliases, version 4 the uncompressed sizes, and version 5 the kind of compression. Before
-// version 4 every resource is compressed, and its last four bytes give the size.
+// Version 3 added the aliases, version 4 the uncompressed sizes, and version 5 the
+// kind of compression. Before version 4 every resource is compressed, and its last
+// four bytes give the size.
 VA(0x00801450, 0x5c7)
 bool t_resource_file_dir::read(std::streambuf& stream)
 {
@@ -306,8 +307,8 @@ void t_resource_file_dir::update(t_resource_dir_entry const& entry)
 		*i = entry;
 }
 
-// Writes the data of an entry, which is new or replaces one with the same name. The directory itself is written
-// only when the file has none.
+// Writes the data of an entry, which is new or replaces one with the same name. The directory
+// itself is written only when the file has none.
 VA(0x00802170, 0x21c)
 bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& entry, std::string const& data)
 {

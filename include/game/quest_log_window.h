@@ -1,6 +1,7 @@
 // Shows the quests of a player, three at a time, each with a small map of its place.
 //
-// Evidence: the constructor describes every member; the debug map has the names of the functions and of t_quest_entry.
+// Evidence: the constructor describes every member; the debug map has the names of the
+// functions and of t_quest_entry.
 #ifndef QUEST_LOG_WINDOW_H
 #define QUEST_LOG_WINDOW_H
 
@@ -47,9 +48,9 @@ protected:
 	t_window*                         m_frame_window;
 	std::vector<t_window*>            m_markers; // of the places on the maps
 	std::vector<t_center_map_window*> m_maps;
-	std::vector<t_window*>            m_unknown_120; // Dead in retail (never used): neither 2002 nor Complete names it
+	std::vector<t_window*>            m_unknown_120; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_scrollbar*                      m_scrollbar; // unset if all quests fit
-	std::vector<t_window*>            m_unknown_134; // Dead in retail (never used): neither 2002 nor Complete names it
+	std::vector<t_window*>            m_unknown_134; // Dead in retail (never used): neither the debug build nor Complete names it
 	std::vector<t_text_window*>       m_text_windows;
 };
 

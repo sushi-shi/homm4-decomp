@@ -1,7 +1,7 @@
 // An army on the adventure map, or an empty ship, or what is left of a beaten army.
 //
-// Evidence: as for adventure_object.h; the constructors, the functions that read and write an army, and init() (0x005204f0)
-// fix the members.
+// Evidence: as for adventure_object.h; the constructors, the functions that read and write an army,
+// and init() (0x005204f0) fix the members.
 #ifndef ARMY_H
 #define ARMY_H
 
@@ -18,8 +18,8 @@
 
 class t_respawn_point;
 
-// The standard events of an army in the campaign editor: Encountered, Defeated, Victorious. The names follow the keywords of its
-// texts (army_event_begin_combat_str).
+// The standard events of an army in the campaign editor: Encountered, Defeated, Victorious. The
+// names follow the keywords of its texts (army_event_begin_combat_str).
 enum t_army_scriptable_event
 {
 	k_army_event_begin_combat, // for both armies, before they fight
@@ -165,7 +165,8 @@ public:
 		m_sleeping = sleeping;
 	}
 	void take_events(t_events& events);
-	// The origin is where this army, not the other one, stood before the combat. It goes back there if it wins.
+	// The origin is where this army, not the other one, stood before the combat. It
+	// goes back there if it wins.
 	void touch_armies(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame,
 	                  t_adv_map_point const& origin);
 	void trigger_events(); // of the objects on the cell of the army

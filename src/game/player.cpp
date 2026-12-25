@@ -518,9 +518,11 @@ t_material_array t_player::get_income(int day) const
 	return income;
 }
 
-// The text that the kingdom window shows for a material: what mines, towns, creatures and garrisons bring in a day.
+// The text that the kingdom window shows for a material: what mines, towns, creatures and
+// garrisons bring in a day.
 //
-// Evidence: size and calls of the debug build, but for 3 bytes: there the creatures of a garrison lie behind the first 128 bytes.
+// Evidence: size and calls of the debug build, but for 3 bytes: there the creatures of a garrison
+// lie behind the first 128 bytes.
 VA(0x007e1260, 0x7cc)
 void t_player::get_income_text(int day, int material, std::string& text)
 {
@@ -763,9 +765,9 @@ bool t_player::write(std::streambuf& stream) const
 	return true;
 }
 
-// Evidence: up to version 9 the debug build has the same calls and sizes. The Mac version (0x406420) tests in the same order.
-// The `else` in front of the test for the name is chosen, not proven: the code of Complete speaks for it, the
-// Chinese edition and 2002 fit both.
+// Evidence: up to version 9 the debug build has the same calls and sizes. The Mac version
+// (0x406420) tests in the same order. The `else` in front of the test for the name is chosen, not
+// proven: the code of Complete speaks for it, the Chinese edition and the debug build fit both.
 VA(0x007e2600, 0x63d)
 bool t_player::read(std::streambuf& stream, int map_version)
 {
@@ -1017,7 +1019,8 @@ void t_player::ai_start_turn(t_adventure_map& map)
 			{
 				t_creature_type          creature = get_traits(type, building).creature;
 				t_creature_traits const& traits = get_traits(creature);
-				// Retail bug: the bonus is at most 50 percent, so the division gives 0 and the computer does not count a noble.
+				// Retail bug: the bonus is at most 50 percent, so the division gives 0 and the
+				// computer does not count a noble.
 				float                    factor = 1.0f + town.get_nobility_bonus() / 100;
 
 				if (town.has(k_building_breeding_pit))
@@ -1035,7 +1038,8 @@ void t_player::ai_start_turn(t_adventure_map& map)
 	ai_calculate_reserved_funds(-1);
 }
 
-// Evidence: calls and size of the debug build, but for 3 bytes (its new_option lies 4 bytes further down in the frame).
+// Evidence: calls and size of the debug build, but for 3 bytes (its new_option lies 4 bytes
+// further down in the frame).
 VA(0x007e3080, 0x3b9)
 void t_player::ai_calculate_resource_demand(int day)
 {
@@ -1393,7 +1397,7 @@ void t_player::net_send_funds()
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_player_funds);
 
 		::write(*message, &m_funds, sizeof(m_funds));
-		get_network_manager()->send(get_network_id(), message, false, true);
+		get_network_manager()->send(get_network_id(), message);
 	}
 	catch (std::exception& error)
 	{
@@ -1517,8 +1521,9 @@ void t_player::set_password(std::string const& password)
 	m_has_password = true;
 }
 
-// Evidence: 2002 sets the flag without a call and has no clear_password here. In Complete the call is needed: with a plain
-// assignment the compiler copies _Tidy into clear_password, and the original calls it.
+// Evidence: the debug build sets the flag without a call and has no clear_password here. In
+// Complete the call is needed: with a plain assignment the compiler copies _Tidy into
+// clear_password, and the original calls it.
 VA(0x007e4290, 0xe2)
 void t_player::set_to_computer()
 {
@@ -1569,8 +1574,8 @@ void enemy_point_filterer(t_adv_map_point const& point, bool& is_blocked, t_enem
 
 }
 
-// Evidence: the debug build has two asserts of this size in front of the marker; what they say is ours. It is older and does
-// not have the last argument.
+// Evidence: the debug build has two asserts of this size in front of the marker; what they say is
+// ours. It is older and does not have the last argument.
 VA(0x007e4410, 0x45a)
 t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_point const& start, t_adv_map_point& destination,
                           t_creature_array* army, t_town const* excluded_town, bool* enemy_near, bool* no_space,
@@ -1674,8 +1679,8 @@ void t_player::eliminate()
 	clear_password();
 }
 
-// By the size of the map, and by how strong the winner was: up to a third, a half, two thirds, one and one and a
-// half times the loser.
+// By the size of the map, and by how strong the winner was: up to a third, a half, two thirds, one
+// and one and a half times the loser.
 DATA(0x0098eb00)
 static int const k_victory_points[k_map_size_count][5] =
 {

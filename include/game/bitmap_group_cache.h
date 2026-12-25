@@ -9,7 +9,8 @@
 
 class t_bitmap_group;
 
-// Evidence: t_layout_cache_data of town_window.cpp has this class among its bases in the type information.
+// Evidence: t_layout_cache_data of town_window.cpp has this class among its bases
+// in the type information.
 class t_bitmap_group_cache_data : public t_abstract_resource_cache_data<t_bitmap_group>
 {
 public:

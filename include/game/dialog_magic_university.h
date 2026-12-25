@@ -1,6 +1,7 @@
 // What heroes have learned in a place on the map.
 //
-// Evidence: the source file has its name from the debug map, which lists no other function of it than this one.
+// Evidence: the source file has its name from the debug map, which lists no other
+// function of it than this one.
 #ifndef DIALOG_MAGIC_UNIVERSITY_H
 #define DIALOG_MAGIC_UNIVERSITY_H
 

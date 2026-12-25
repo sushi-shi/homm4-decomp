@@ -53,11 +53,11 @@ t_army_dialog::t_army_dialog(t_army* army, t_army* other_army, t_adventure_frame
 	m_army_up_button = create_button("army_up", 0);
 	m_army_up_button->set_click_handler(bound_handler(*this, &t_army_dialog::army_up_clicked));
 	set_help(m_army_up_button, help, "click_army_up");
-	m_army_up_button->add_hotkey(t_key_event(k_key_page_up, 0));
+	m_army_up_button->add_hotkey(t_key_event(k_key_page_up));
 	m_army_down_button = create_button("army_down", 0);
 	m_army_down_button->set_click_handler(bound_handler(*this, &t_army_dialog::army_down_clicked));
 	set_help(m_army_down_button, help, "click_army_down");
-	m_army_down_button->add_hotkey(t_key_event(k_key_page_down, 0));
+	m_army_down_button->add_hotkey(t_key_event(k_key_page_down));
 
 	t_screen_rect rect = m_bitmaps->find("army_list")->get_rect();
 
@@ -105,8 +105,8 @@ void t_army_dialog::setup_temp_army()
 	m_temp_army_position = position;
 }
 
-// The cost of a step onto the cell of each army, for the creatures that come to it; half as much again if the step is
-// diagonal.
+// The cost of a step onto the cell of each army, for the creatures that come to it; half as much
+// again if the step is diagonal.
 VA(0x00528e80, 0x1c8)
 void t_army_dialog::get_transfer_costs(int& creature_cost, int& army_cost) const
 {
@@ -393,7 +393,7 @@ VA(0x0052a000, 0x21)
 void t_army_dialog::enemy_attack_handler()
 {
 	m_enemy_attack_handler();
-	close(true);
+	close();
 }
 
 // The adventure frame tells that an army changed.
@@ -408,5 +408,5 @@ void t_army_dialog::on_armies_changed()
 		m_army_list->update();
 	}
 	else
-		close(true);
+		close();
 }

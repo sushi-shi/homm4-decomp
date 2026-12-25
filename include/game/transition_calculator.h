@@ -1,4 +1,5 @@
-// Finds which terrains and roads reach into a tile from its neighbors, and which part of it the shroud covers.
+// Finds which terrains and roads reach into a tile from its neighbors, and which part
+// of it the shroud covers.
 #ifndef TRANSITION_CALCULATOR_H
 #define TRANSITION_CALCULATOR_H
 

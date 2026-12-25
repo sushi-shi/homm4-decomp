@@ -1,7 +1,9 @@
-// Something that wants to see the messages of a network game, such as a dialog that waits for the answer of a player.
+// Something that wants to see the messages of a network game, such as a dialog that waits
+// for the answer of a player.
 //
-// Evidence: from its function table (0x0097978c), and from the network manager (0x007a8b10), which gives a message to
-// one after another until one of them takes it. The names of the functions are ours.
+// Evidence: from its function table (0x0097978c), and from the network manager
+// (0x007a8b10), which gives a message to one after another until one of them takes it. The
+// names of the functions are ours.
 #ifndef NETWORK_MESSAGE_PROCESSOR_H
 #define NETWORK_MESSAGE_PROCESSOR_H
 

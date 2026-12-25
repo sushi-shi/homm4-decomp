@@ -45,37 +45,37 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	for (i = 0; i < k_hero_class_basic_count; i++)
 		m_hero_data[i].cost = costs[i];
 	m_gold = gold;
-	m_bitmaps = k_hire_hero_bitmaps.get(0);
+	m_bitmaps = k_hire_hero_bitmaps.get();
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
 	t_window*       window; // the parent keeps each of them
 
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 
 	t_screen_rect rect;
 
 	rect = m_bitmaps->find("selected_portrait")->get_rect();
-	m_portrait = new t_bitmap_layer_window(0, rect.top_left(), this, true);
+	m_portrait = new t_bitmap_layer_window(0, rect.top_left(), this);
 	rect = m_bitmaps->find("scrollbar")->get_rect();
 	m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
 	m_scrollbar->set_handler(bound_handler(*this, &t_hire_hero_dialog::portrait_change));
 	rect = m_bitmaps->find("male_checkbox")->get_rect();
-	m_male_button = new t_toggle_button(g_checkbox.get(0), rect.top_left(), this, true, "");
+	m_male_button = new t_toggle_button(g_checkbox.get(), rect.top_left(), this, true, "");
 	m_male_button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_hire_hero_dialog::sex_selected), true));
 	m_sex_buttons.add(m_male_button);
 
 	t_text_window* text_window;
 
 	rect = m_bitmaps->find("male_text")->get_rect();
-	text_window = new t_text_window(get_font(18), rect, this, k_text_male, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(18), rect, this, k_text_male, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	rect = m_bitmaps->find("female_checkbox")->get_rect();
-	m_female_button = new t_toggle_button(g_checkbox.get(0), rect.top_left(), this, true, "");
+	m_female_button = new t_toggle_button(g_checkbox.get(), rect.top_left(), this, true, "");
 	m_female_button->set_click_handler(
 		add_2nd_argument(bound_handler(*this, &t_hire_hero_dialog::sex_selected), false));
 	m_sex_buttons.add(m_female_button);
 	rect = m_bitmaps->find("female_text")->get_rect();
-	text_window = new t_text_window(get_font(18), rect, this, k_text_female, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(18), rect, this, k_text_female, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	t_handler_1<t_text_edit_window*> handler;
@@ -85,15 +85,15 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	handler = bound_handler(*this, &t_hire_hero_dialog::name_change);
 	m_name_window->set_end_edit_handler(handler);
 	m_name_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_name_window->set_center_horizontal(true);
+	m_name_window->set_center_horizontal();
 	rect = m_bitmaps->find("hero_class")->get_rect();
-	m_class_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	m_class_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0));
 	m_class_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_class_window->set_center_horizontal(true);
+	m_class_window->set_center_horizontal();
 	rect = m_bitmaps->find("title")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	std::string name;
 
@@ -105,44 +105,44 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 		m_skill_icons[i]->set_visible(false);
 	}
 	rect = m_bitmaps->find("biography")->get_rect();
-	m_biography_window = new t_text_window(get_font(20), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	m_biography_window = new t_text_window(get_font(20), rect, this, "", t_pixel_24(0, 0, 0));
 	m_biography_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	layer = m_bitmaps->find("gold");
 
-	t_bitmap_layer_window* gold_window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	t_bitmap_layer_window* gold_window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 
 	gold_window->set_help_balloon_text(k_material_name[k_gold]);
 	rect = m_bitmaps->find("gold_number")->get_rect();
 	m_cost_window =
-		new t_text_window(get_font(rect.height()), rect, this, "2000", t_pixel_24(0, 0, 0), false, false);
+		new t_text_window(get_font(rect.height()), rect, this, "2000", t_pixel_24(0, 0, 0));
 	m_cost_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_cost_window->set_center_horizontal(true);
+	m_cost_window->set_center_horizontal();
 	layer = m_bitmaps->find("buy_button");
-	m_buy_button = new t_button(k_buy_button.get(0), layer->get_rect().top_left(), this, "");
+	m_buy_button = new t_button(k_buy_button.get(), layer->get_rect().top_left(), this, "");
 	add_close_button(m_buy_button, 1);
 	set_help(m_buy_button, help, "purchase");
-	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	layer = m_bitmaps->find("ok_button");
 
-	t_button* button = new t_button(k_close_button.get(0), layer->get_rect().top_left(), this, "");
+	t_button* button = new t_button(k_close_button.get(), layer->get_rect().top_left(), this, "");
 
 	add_close_button(button, 0);
 	set_help(button, help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	layer = m_bitmaps->find("might_highlight");
 	m_highlight_offset = m_bitmaps->find("knight_portrait")->get_rect().top_left() - layer->get_rect().top_left();
-	m_might_highlight = new t_bitmap_layer_window(layer, -layer->get_rect().top_left(), this, true);
+	m_might_highlight = new t_bitmap_layer_window(layer, -layer->get_rect().top_left(), this);
 	m_might_highlight->set_visible(false);
 	layer = m_bitmaps->find("magic_highlight");
-	m_magic_highlight = new t_bitmap_layer_window(layer, -layer->get_rect().top_left(), this, true);
+	m_magic_highlight = new t_bitmap_layer_window(layer, -layer->get_rect().top_left(), this);
 	m_magic_highlight->set_visible(false);
 	create_class_buttons();
 	layer = m_bitmaps->find("foreground");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	layer = m_bitmaps->find("selected_ring");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	layer = m_bitmaps->find("skill_frame");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	m_might_highlight->move_to_front();
 	m_magic_highlight->move_to_front();
 
@@ -157,7 +157,7 @@ VA(0x007465f0, 0x18)
 void t_hire_hero_dialog::close_dialog()
 {
 	if (is_open())
-		close(true);
+		close();
 }
 
 VA(0x00746610, 0x7bc)

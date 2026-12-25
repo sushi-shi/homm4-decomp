@@ -32,13 +32,13 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 {
 	if (is_small)
 	{
-		m_bitmaps = g_small_town_list_bitmaps.get(0);
-		m_marker = g_small_town_marker.get(0);
+		m_bitmaps = g_small_town_list_bitmaps.get();
+		m_marker = g_small_town_marker.get();
 	}
 	else
 	{
-		m_bitmaps = g_town_list_bitmaps.get(0);
-		m_marker = g_town_marker.get(0);
+		m_bitmaps = g_town_list_bitmaps.get();
+		m_marker = g_town_marker.get();
 	}
 	m_map = 0;
 	m_towns = 0;
@@ -69,12 +69,12 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 		item.map = new t_micro_map_window(point + map_point, this);
 		item.button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_town_list_window::select), index));
 		item.button->set_double_click_handler(add_2nd_argument(bound_handler(*this, &t_town_list_window::double_click), index));
-		item.frame = new t_bitmap_layer_window(frame, point, this, true);
-		item.highlight = new t_bitmap_layer_window(highlight, point, this, true);
+		item.frame = new t_bitmap_layer_window(frame, point, this);
+		item.highlight = new t_bitmap_layer_window(highlight, point, this);
 		item.highlight->set_visible(false);
 		if (built)
 		{
-			item.built = new t_bitmap_layer_window(built, point, this, true);
+			item.built = new t_bitmap_layer_window(built, point, this);
 			item.built->set_visible(false);
 		}
 		m_items.push_back(item);
@@ -306,13 +306,13 @@ void t_town_list_window::scroll_list(t_scrollbar* scrollbar, int position)
 VA(0x008a5270, 0xe1)
 bool t_town_list_window::key_down(t_key_event event)
 {
-	if (event.check_key_event(k_key_page_up, 0))
+	if (event.check_key_event(k_key_page_up))
 	{
 		if (m_towns->size() > 0)
 			move_selection(-1, false);
 		return true;
 	}
-	if (event.check_key_event(k_key_page_down, 0))
+	if (event.check_key_event(k_key_page_down))
 	{
 		if (m_towns->size() > 0)
 			move_selection(1, false);

@@ -1,7 +1,5 @@
 // A mage's chest holds an artifact for the army that finds it. The things that a shipwreck survivor, a backpack and a
 // skeleton hold are of other levels.
-//
-// Evidence: read and the constructor have the member.
 #ifndef ADV_MAGES_CHEST_H
 #define ADV_MAGES_CHEST_H
 

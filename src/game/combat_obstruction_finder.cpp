@@ -128,7 +128,9 @@ void t_combat_obstruction_finder::generate_paths()
 			int                       cost = 0;
 			t_combat_path_data const& data = m_map.get(next);
 
-			if (data.is_blocked || data.is_off_map)
+			if (data.is_blocked)
+				continue;
+			if (data.is_off_map)
 				continue;
 			if (data.is_obstacle || point.cost > 0)
 				cost = 2;
@@ -236,6 +238,8 @@ bool t_combat_obstruction_finder::find_obstruction(t_map_point_2d& result)
 VA(0x0060c020, 0xdb)
 void t_combat_obstruction_finder::get_path(t_map_point_2d const& point, t_combat_path& path)
 {
+	t_map_point_2d last_point = point;
+
 	generate_paths();
 
 	t_combat_path_data const* data = &m_map.get(point);
@@ -244,8 +248,7 @@ void t_combat_obstruction_finder::get_path(t_map_point_2d const& point, t_combat
 	path.push_back(t_combat_path_point(point));
 	while (data->cost > 0)
 	{
-		t_map_point_2d last_point = data->last_point;
-
+		last_point = data->last_point;
 		path.push_back(t_combat_path_point(last_point));
 		data = &m_map.get(last_point);
 	}

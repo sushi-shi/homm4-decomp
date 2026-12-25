@@ -1,0 +1,26 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adventure_object_cache_manager::attach_adv_objects_to_their_cache(t_adventure_map *)	48a924d3ab4b	tidy1	equal to 2002
+t_adventure_object_cache_manager::get_memory_cache(t_adventure_object *)	7151324d86bc	tidy1	equal to 2002
+t_adventure_object_cache_manager::insert(t_adventure_object *)	c6b8d7734328	tidy1	equal to 2002
+t_adventure_object_cache_manager::is_empty(const unsigned int &)	81366d866ba6	tidy1	equal to 2002
+t_adventure_object_cache_manager::read(std::streambuf &)	312627c9207e	tidy1	equal to 2002
+t_adventure_object_cache_manager::remove(t_adventure_object *)	8baba80adeb6	tidy1	equal to 2002
+t_adventure_object_cache_manager::remove(unsigned int)	8092cbcf2794	tidy1	equal to 2002
+t_adventure_object_cache_manager::t_adventure_object_cache_manager()	b4f911769096	tidy1	equal to 2002
+t_adventure_object_cache_manager::update(t_adventure_object *)	5b0e236113a6	tidy1	equal to 2002
+t_adventure_object_cache_manager::write(std::streambuf &)	792d35be9103	tidy1	equal to 2002
+t_adventure_object_cache_manager::~t_adventure_object_cache_manager()	b4f911769096	tidy1	open: 2002 has one call more in front of the map's destructor (0xf bytes before it, 0xd behind); Complete's code has nothing there
+t_adventure_object_memory_cache::decrement()	55aa7d8f0d29	tidy1	equal to 2002
+t_adventure_object_memory_cache::get_data_buffer()	4f9b81ce06fc	tidy1	equal to 2002
+t_adventure_object_memory_cache::increment()	d8949c8851dd	tidy1	equal to 2002
+t_adventure_object_memory_cache::read(std::streambuf &)	226ca0221585	tidy1	equal to 2002
+t_adventure_object_memory_cache::t_adventure_object_memory_cache()	fb9b47c077a5	tidy1	equal to 2002
+t_adventure_object_memory_cache::update_state(t_adventure_object *)	b7ad58adf784	tidy1	equal to 2002
+t_adventure_object_memory_cache::write(std::streambuf &)	afc3d433dcb1	tidy1	equal to 2002
+t_adventure_object_memory_cache::~t_adventure_object_memory_cache()	e44854593d85	tidy1	equal to 2002
+t_adventure_object_memory_cache_refrence::set_adventure_manager_for_memory_cache(t_adventure_map *)	ee570e0942bc	tidy1	equal to 2002
+t_adventure_object_memory_cache_refrence::set_cache_for_memory_cache(t_adventure_object_memory_cache *)	d322972a2e21	tidy1	equal to 2002
+t_adventure_object_memory_cache_refrence::set_global_id_for_memory_cache(unsigned int)	fe2e9884ae68	tidy1	equal to 2002
+t_adventure_object_memory_cache_refrence::t_adventure_object_memory_cache_refrence()	f3fa6285483a	tidy1	equal to 2002
+t_adventure_object_memory_cache_refrence::~t_adventure_object_memory_cache_refrence()	616a87b093b2	tidy1	equal to 2002

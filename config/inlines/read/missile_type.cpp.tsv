@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+get_keyword(t_missile_type)	36fa0d59cff5	names1	equal to 2002
+is_parabolic(t_missile_type)	a1f914f15821	names1	same calls; 2002 had two missiles less in the list (then equal), Complete's added ones

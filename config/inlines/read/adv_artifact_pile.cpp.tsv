@@ -1,0 +1,17 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+object_pile_scanner(const t_adv_map_point &, bool &, t_object_pile_scanner_data &)	134731349fc3	names1	2002 had a second return behind the open space (then equal); with it the game's code differs, so Complete's form is the one here
+t_adv_artifact_pile::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	9d6e8c424ca1	names1	same calls as 2002; ok_dialog has one parameter more in Complete, t_dialog_booty too
+t_adv_artifact_pile::add_artifacts(const t_artifact_list &, t_player *, t_player *)	ea2b504ce15e	names1	equal to 2002
+t_adv_artifact_pile::add_player(t_player *)	576368672516	names1	equal to 2002
+t_adv_artifact_pile::can_be_hidden() const	11664b9bcd20	names1	equal to 2002
+t_adv_artifact_pile::drop_graveyard_artifacts(t_creature_array &, t_player *)	72bd1c506448	names1	Complete's own, not in 2002; read, nothing written out
+t_adv_artifact_pile::get_version() const	e8bbd2f875d0	names1	equal to 2002
+t_adv_artifact_pile::is_deleted_by_deletion_marker() const	471923a36e09	names1	equal to 2002
+t_adv_artifact_pile::is_good_creation_point(t_adv_map_point, t_counted_ptr<t_adv_artifact_pile> &, t_adventure_map *)	7d31a46ca932	names1	2002 did not ask is_valid but had 36 bytes without a call in its place; the rest is equal
+t_adv_artifact_pile::is_visible_to(int) const	237e65f64651	names1	equal to 2002
+t_adv_artifact_pile::read(std::streambuf &, const t_qualified_adv_object_type &, int)	e968f983e8cc	names1	equal to 2002
+t_adv_artifact_pile::scan_for_good_creation_point(const t_adventure_object &, const t_creature_array &, t_adv_map_point &, t_counted_ptr<t_adv_artifact_pile> &)	5cbc05293ce3	names1	equal to 2002
+t_adv_artifact_pile::t_adv_artifact_pile(bool)	b4f911769096	names1	equal to 2002
+t_adv_artifact_pile::t_adv_artifact_pile(const std::string &)	b4f911769096	names1	equal to 2002
+t_adv_artifact_pile::write(std::streambuf &) const	61faae76feb0	names1	equal to 2002

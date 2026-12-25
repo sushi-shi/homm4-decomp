@@ -67,14 +67,16 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	if (army->get_owner_number() < 0)
 		return;
 
-	if (army->get_owner()->is_computer())
+	t_player* owner = army->get_owner();
+
+	if (owner->is_computer())
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			if (!player_can_afford(army, k_price))
 				return;
 
-			t_hero* hero = (*army)[i].get_hero();
+			t_hero* hero = army->get_creatures()[i].get_hero();
 
 			if (hero == 0 || hero->has_visited(*this) || ai_value_to_hero(hero, army) <= 0.0f)
 				continue;

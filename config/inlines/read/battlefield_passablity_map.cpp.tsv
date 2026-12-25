@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_battlefield_passablity_map::read(std::streambuf &, int)	3d6b3005b453	names1	equal to 2002
+t_battlefield_passablity_map::t_battlefield_passablity_map()	b4f911769096	names1	equal to 2002
+t_battlefield_passablity_map::t_battlefield_passablity_map(int, int, const t_screen_point &, const signed char &)	b4f911769096	names1	equal to 2002
+t_battlefield_passablity_map::write(std::streambuf &, t_progress_handler *)	52fb2d0fc6f9	names1	equal to 2002
+t_battlefield_passablity_map::~t_battlefield_passablity_map()	b4f911769096	names1	equal to 2002

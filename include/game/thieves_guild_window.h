@@ -1,7 +1,7 @@
 // The window of a thieves' guild: a bar for each player shows how many towns it has, how strong its armies and garrisons are, by
 // the experience that they are worth to an enemy, and its income.
 //
-// Evidence: the constructor (0x00887b40) and the destructor have the members; the debug map has the names of the functions.
+// Evidence: the debug map has the names of the functions.
 #ifndef THIEVES_GUILD_WINDOW_H
 #define THIEVES_GUILD_WINDOW_H
 

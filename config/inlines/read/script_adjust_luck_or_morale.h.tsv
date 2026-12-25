@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_adjust_attribute::t_script_adjust_attribute(t_stat_type, int)	229f696d405d	tidy1	equal to 2002
+t_script_decrease_luck::t_script_decrease_luck()	b4f911769096	tidy1	equal to 2002
+t_script_decrease_morale::t_script_decrease_morale()	b4f911769096	tidy1	equal to 2002
+t_script_increase_luck::t_script_increase_luck()	b4f911769096	tidy1	equal to 2002
+t_script_increase_morale::t_script_increase_morale()	b4f911769096	tidy1	equal to 2002

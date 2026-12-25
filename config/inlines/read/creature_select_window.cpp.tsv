@@ -1,0 +1,14 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_creature_select_window::add(const t_creature_stack *, bool, bool)	d6b2859374ee	names5	equal to 2002
+t_creature_select_window::button_click(t_button *, t_creature_stack *)	65a3e1fb497e	names5	equal to 2002
+t_creature_select_window::enable(int, bool)	13c648db5d86	names5	equal to 2002
+t_creature_select_window::is_enabled(int) const	53c2404ce3ad	names5	equal to 2002
+t_creature_select_window::is_selected(int) const	aa9962bd2206	names5	equal to 2002
+t_creature_select_window::select(int)	2f0a1e91f5ca	names5	not in 2002 with this signature; read, no helper is written out
+t_creature_select_window::select_all()	960e51e6df07	names5	equal to 2002
+t_creature_select_window::select_first()	92818d994ac6	names5	equal to 2002
+t_creature_select_window::select_none()	3ecb00020aba	names5	equal to 2002
+t_creature_select_window::set_help_text(int, const std::string &)	231661bfc761	names5	equal to 2002
+t_creature_select_window::t_creature_select_window(t_screen_point, bool, t_window *)	3054248446ac	names5	equal to 2002
+t_creature_toggle_window::t_creature_toggle_window(t_screen_point, t_window *)	b4f911769096	names5	equal to 2002

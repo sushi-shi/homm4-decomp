@@ -1,0 +1,15 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_options_dialog::adventure_animations_clicked(t_button *)	0ec70f08d18a	h4-combatwin	read beside 2002, no difference
+t_options_dialog::army_speed_change(t_scrollbar *, int)	428ffccb164e	h4-combatwin	read beside 2002, no difference
+t_options_dialog::coordinates_clicked(t_button *)	bcc114fbf9b9	h4-combatwin	read beside 2002, no difference
+t_options_dialog::create_checkboxes()	85f42b8fe41e	h4-combatwin	Complete passes one argument more; nothing else differs
+t_options_dialog::create_scrollbars()	0e0e84eb88d4	h4-combatwin	read beside 2002, no difference
+t_options_dialog::enemy_speed_change(t_scrollbar *, int)	6fdbb08c4f2e	h4-combatwin	read beside 2002, no difference
+t_options_dialog::full_screen_clicked(t_button *)	7211fb8eecdc	h4-combatwin	read beside 2002, no difference
+t_options_dialog::move_army_reminder_clicked(t_button *)	e7b4ee3060a9	h4-combatwin	read beside 2002, no difference
+t_options_dialog::ok_clicked(t_button *)	9736b5acd81b	h4-combatwin	read beside 2002, no difference
+t_options_dialog::quick_combat_clicked(t_button *)	e710f1850ed6	h4-combatwin	read beside 2002, no difference
+t_options_dialog::resolution_clicked(t_button *, int)	0d83fd20d5d2	h4-combatwin	read beside 2002, no difference
+t_options_dialog::show_move_path_clicked(t_button *)	6116224e249d	h4-combatwin	read beside 2002, no difference
+t_options_dialog::t_options_dialog(t_window *)	3547f2d38b71	h4-combatwin	read beside 2002, no difference

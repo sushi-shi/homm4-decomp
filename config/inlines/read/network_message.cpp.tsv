@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_network_message::get_sender_id() const	773e76967b93	h4-combatwin	not in 2002
+t_network_message::get_type()	3e2741cb0a10	h4-combatwin	not in 2002
+t_network_message::set_sender_id(unsigned long)	f3e024ac3700	h4-combatwin	not in 2002
+t_network_message::t_network_message(const void *, int)	c1b5a6304db8	h4-combatwin	not in 2002
+t_network_message::t_network_message(int)	b744cc49b548	h4-combatwin	not in 2002

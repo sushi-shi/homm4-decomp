@@ -75,7 +75,7 @@ t_player const* select_player_by_target(t_script_player_target target, t_adventu
 		case k_script_player_target_other:
 			return other_player;
 		default:
-			assert(map != 0);
+			assert(map != 0 && target >= k_script_player_target_first_color);
 			return map != 0 ? map->get_player(get_player_color(target)) : 0;
 	}
 }

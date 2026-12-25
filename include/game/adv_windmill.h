@@ -1,6 +1,4 @@
 // A windmill gives some material of chance to its owner each week.
-//
-// Evidence: the constructor, read and process_new_day have all members.
 #ifndef ADV_WINDMILL_H
 #define ADV_WINDMILL_H
 

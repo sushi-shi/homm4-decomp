@@ -696,7 +696,7 @@ bool t_random_adv_dwelling::preplacement(t_adventure_map& map, int pass)
 
 	t_linkage_data::t_link_alignment alignment = m_linkage_data.get_link_alignment(map, pass);
 
-	if (alignment == t_linkage_data::k_link_unknown)
+	if (alignment == t_linkage_data::k_link_not_ready)
 		return true;
 	do
 	{

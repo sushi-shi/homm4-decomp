@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_adjust_attribute_execution_context::get_changed() const	489a0fd47efc	tidy1	Complete's own, not in 2002: a getter
+-::t_adjust_attribute_execution_context::t_adjust_attribute_execution_context(bool)	318f2a98c807	tidy1	Complete's own, not in 2002: the result of the action for its icons
+t_script_adjust_attribute::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	dfb51a8e4b82	tidy1	2002 had no execution context; behind Complete's test the calls and distances agree
+t_script_adjust_attribute::make_adjustment(t_creature_array *, t_counted_ptr<t_script_action_execution_context> &) const	0cfa5d33ef9b	tidy1	2002 had no execution context; behind Complete's statement the calls and distances agree
+t_script_adjust_attribute::make_adjustment(t_creature_stack *, t_counted_ptr<t_script_action_execution_context> &) const	72bffc66ee24	tidy1	2002 had no execution context; behind Complete's statement the calls and distances agree
+t_script_adjust_attribute::read_from_map(std::streambuf &, int)	017d0bffe83e	tidy1	equal to 2002

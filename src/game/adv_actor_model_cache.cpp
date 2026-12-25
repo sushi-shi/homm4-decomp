@@ -10,6 +10,7 @@
 #include "hero_class_properties.h"
 #include "owned_ptr.h"
 #include "pointer_cache.h"
+#include "resource_directory.h"
 #include "shared_ptr.h"
 #include "string_insensitive_compare.h"
 #include "va.h"
@@ -119,6 +120,41 @@ t_abstract_cache<t_adv_actor_model>& get_adv_actor_model_cache(std::string const
 	}
 	return *position->second;
 }
+
+// The name that a model has after the aliases of the resources: without the prefix and the extension of its file, and as it is where
+// it is no alias.
+//
+// Only the editor calls this.
+std::string map_adv_actor_model_name(std::string const& name)
+{
+	static std::string prefix = "adv_actor";
+	static std::string extension = ".h4d";
+	static int         prefix_length = prefix.size();
+	static int         extension_length = extension.size();
+
+	std::string result = prefix;
+
+	result += '.';
+	result += name;
+	result += extension;
+
+	t_resource_entry const* entry = find_resource(result);
+
+	if (entry == 0 || string_insensitive_compare(result, entry->m_name) == 0)
+		return name;
+	result = entry->m_name;
+
+	int length = result.size();
+
+	if (result.size() <= prefix_length + extension_length + 1 || result.c_str()[prefix_length] != '.'
+	    || string_insensitive_compare(prefix, std::string(result, 0, prefix_length)) != 0
+	    || string_insensitive_compare(extension, std::string(result, length - extension_length, extension_length)) != 0)
+		return name;
+	result.erase(length - extension_length, extension_length);
+	result.erase(0, prefix_length + 1);
+	return result;
+}
+
 
 VA(0x0042b1b0, 0x21)
 std::string get_adv_model_name(t_creature_type type)

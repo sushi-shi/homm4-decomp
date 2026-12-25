@@ -2,6 +2,7 @@
 
 #include "automatic_spells.h"
 
+#include "elements_of.h"
 #include "spell_properties.h"
 
 #include "va.h"
@@ -59,14 +60,14 @@ std::vector<t_automatic_spell_set> const& get_automatic_spells()
 
 	if (!is_initialized)
 	{
-		add_spells(sets, k_skill_chaos, k_chaos_spells, sizeof(k_chaos_spells) / sizeof(k_chaos_spells[0]));
-		add_spells(sets, k_skill_death, k_death_spells, sizeof(k_death_spells) / sizeof(k_death_spells[0]));
-		add_spells(sets, k_skill_life, k_life_spells, sizeof(k_life_spells) / sizeof(k_life_spells[0]));
-		add_spells(sets, k_skill_nature, k_nature_spells, sizeof(k_nature_spells) / sizeof(k_nature_spells[0]));
-		add_spells(sets, k_skill_order, k_order_spells, sizeof(k_order_spells) / sizeof(k_order_spells[0]));
+		add_spells(sets, k_skill_chaos, k_chaos_spells, ELEMENTS_OF(k_chaos_spells));
+		add_spells(sets, k_skill_death, k_death_spells, ELEMENTS_OF(k_death_spells));
+		add_spells(sets, k_skill_life, k_life_spells, ELEMENTS_OF(k_life_spells));
+		add_spells(sets, k_skill_nature, k_nature_spells, ELEMENTS_OF(k_nature_spells));
+		add_spells(sets, k_skill_order, k_order_spells, ELEMENTS_OF(k_order_spells));
 
 		// The demons come with demonology, each as soon as the hero could learn it.
-		for (int i = 0; i < sizeof(k_demon_spells) / sizeof(k_demon_spells[0]); i++)
+		for (int i = 0; i < ELEMENTS_OF(k_demon_spells); i++)
 		{
 			t_spell               spell = k_demon_spells[i];
 			int                   level = get_spell_level(spell);

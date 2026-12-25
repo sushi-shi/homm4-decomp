@@ -29,6 +29,7 @@
 #include "creature_traits.h"
 #include "default_artifacts.h"
 #include "default_heroes.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "get_artifact_damage_modifier.h"
@@ -97,7 +98,7 @@ extern int const k_leadership_luck_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 
 DATA(0x00989000)
 static t_skill_type const k_spell_point_skills[] = {k_skill_healing, k_skill_enchantment, k_skill_black,
                                                     k_skill_conjuration, k_skill_herbalism};
-static int const          k_spell_point_skill_count = sizeof(k_spell_point_skills) / sizeof(k_spell_point_skills[0]);
+static int const          k_spell_point_skill_count = ELEMENTS_OF(k_spell_point_skills);
 
 // The skills that make the spells of an alignment stronger.
 DATA(0x00989014)
@@ -464,7 +465,7 @@ std::vector<t_skill> t_hero::get_upgradable_skills() const
 	{
 		skill.mastery = m_skills[skill.type];
 
-		t_skill_type primary_skill = get_primary_skill(skill.type);
+		t_skill_type primary_skill = get_primary_skill(skill.type); // Dead in retail (never read)
 
 		if (skill.mastery < k_mastery_basic || skill.mastery >= k_mastery_grandmaster)
 			continue;
@@ -1788,7 +1789,7 @@ bool t_hero::read_from_map(std::streambuf& stream)
 	    || !read_string16(stream, m_biography) || !read_name_from_map(stream, version)
 	    || !read_skills_from_map(stream, version, skills) || !read_spellbook_from_map(stream, version)
 	    || !read_artifacts_from_map(stream, version)
-	    || version >= 1 && !t_stack_with_backpack::read_from_map(stream)
+	    || (version >= 1 && !t_stack_with_backpack::read_from_map(stream))
 	    || !read_built_in_events_from_map(stream, version) || !read_timed_events_from_map(stream, version)
 	    || !read_triggerable_events_from_map(stream, version) || !read_continuous_events_from_map(stream, version)
 	    || !read_ai_importance_from_map(stream, version))
@@ -1973,7 +1974,7 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 	while (count > 0)
 	{
 		t_counted_ptr<t_ownable_timed_event> event = new t_ownable_timed_event;
-		bool                                 succeeded;
+		bool                                 succeeded; // Dead in retail (never read): a failure is not noticed
 
 		if (version < 10)
 			succeeded = read_old_timed_event(stream, script_version, *event);
@@ -3039,6 +3040,7 @@ void t_hero::redistribute_artifacts(t_creature_array& army, t_artifact_list& art
 
 		if (artifact.get_icon() != k_artifact_none)
 			add(artifact, false);
+		assert(get_artifact(slot).get_icon() == k_artifact_none);
 	}
 	t_stack_with_backpack::redistribute_artifacts(army, artifacts);
 }

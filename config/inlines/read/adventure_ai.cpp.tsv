@@ -15,7 +15,7 @@ shuffle_armies(const t_adventure_ai &, t_creature_array &, t_creature_array &, b
 survives_combat_series(t_creature_array *, std::list<t_creature_array *> *, float &)	0291264763b7	as in value_of_combat: the escape data and the magic dampeners are Complete's, 2002's t_simulated_combat takes a town; 2002 copies the army with a virtual function, Complete with ai_deep_copy_of_creature_array
 t_adv_ai_data_cache::get_alignment_modifier(const t_creature_array *, t_town_type)	8c9ba6d62363	named reference as in 2002
 t_adv_ai_data_cache::get_alignment_modifiers(const t_creature_array *)	17a49310fdcf	only places in the frame
-t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	cd00ac5b9b50	the list is named first, as in 2002; exact with both compilers
+t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	00f91de6dd3d	the list is named first, as in 2002; exact with both compilers
 t_adv_ai_data_cache::get_value_points(t_adventure_map *, const t_adventure_object *, t_player *)	afec01b51f37	2002 and the Chinese edition call get_direction_offset(); one condition as in 2002
 t_adv_ai_data_cache::value_lost_in_combat(const t_creature_array &, const t_creature_array &, bool)	b552f3e81ef6	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adv_ai_data_cache::value_of_combat(const t_creature_array &, const t_creature_array &)	d661b64859fa	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
@@ -25,7 +25,7 @@ t_adventure_ai::calculate_value_of_location(const t_adv_map_point &)	d7aaf28476d
 t_adventure_ai::choose_alternate_destination(t_adv_map_point &, float &)	da2919ddbd5a	one condition as in 2002
 t_adventure_ai::consider_alternate_destinations(bool)	d634064a3d57	nested as in 2002
 t_adventure_ai::consider_building_options()	07c4b2b04174	only places in the frame
-t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling>, t_town_list &)	1f67b24daa0d	all calls equal; every difference is a multiple of 3: places in the frame, names of locals (path_finder probably)
+t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling>, t_town_list &)	1f67b24daa0d	all calls equal; the statements are those of 1.0 of March 2002 (0x7dd10; there the payment of the materials is expanded in place). Left: every difference is a multiple of 3, places in the frame, so names of locals
 t_adventure_ai::consider_town_caravans(t_town_list &)	ddee560eb2b9	form of 2002, put in: a point behind town that nothing uses (a call of its constructor). town->update_state() at the end is Complete's (2 calls, 46 bytes); all other differences are 3 for places in the frame
 t_adventure_ai::convert_town_values_to_scaling_factors(int, std::vector<float> &)	ff117d588bf1	order as in 2002
 t_adventure_ai::do_neutral_player()	8197af984c06	named patrol type as in 2002

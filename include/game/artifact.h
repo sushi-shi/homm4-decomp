@@ -20,12 +20,6 @@ class t_artifact
 {
 public:
 	t_artifact();
-	t_artifact(t_artifact const& other)
-		: m_is_combined(other.m_is_combined), m_level(other.m_level), m_icon(other.m_icon), m_effects(other.m_effects),
-		  m_help_text(other.m_help_text), m_name(other.m_name), m_name_with_article(other.m_name_with_article),
-		  m_pickup_text(other.m_pickup_text)
-	{
-	}
 
 	// The visitor gets each effect. True if it ended the visit.
 	bool            accept(t_artifact_effect_visitor& visitor) const;

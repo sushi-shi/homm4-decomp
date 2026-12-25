@@ -107,6 +107,7 @@ t_abstract_script_boolean_expression const& t_quest_origin_site::get_completion_
 	return *m_completion_condition;
 }
 
+// Dead in retail (never called).
 t_abstract_script_action const& t_quest_origin_site::get_triggered_script() const
 {
 	assert(m_triggered_script.get() != 0);

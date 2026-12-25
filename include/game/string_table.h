@@ -19,6 +19,7 @@ public:
 	{
 	}
 	t_string_table(t_string_table const& other);
+	t_string_table(t_string_table const& other, std::string const& suffix);
 
 	t_string_table& operator=(t_string_table const& other);
 

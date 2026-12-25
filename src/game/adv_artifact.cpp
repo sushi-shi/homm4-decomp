@@ -16,6 +16,7 @@
 #include "bitmap_layer.h"
 #include "creature_array.h"
 #include "default_artifacts.h"
+#include "elements_of.h"
 #include "format_string.h"
 #include "map_renderer.h"
 #include "minimum_maximum.h"
@@ -327,21 +328,21 @@ static std::string get_artifact_model_name(t_artifact_type type)
 	if (!initialized)
 	{
 		initialized = true;
-		set_model_names(names, "artifacts.amulets.", k_amulet_names, sizeof(k_amulet_names) / sizeof(k_amulet_names[0]));
-		set_model_names(names, "artifacts.armor.", k_armor_names, sizeof(k_armor_names) / sizeof(k_armor_names[0]));
-		set_model_names(names, "artifacts.boots.", k_boot_names, sizeof(k_boot_names) / sizeof(k_boot_names[0]));
-		set_model_names(names, "artifacts.bows.", k_bow_names, sizeof(k_bow_names) / sizeof(k_bow_names[0]));
-		set_model_names(names, "artifacts.cloaks.", k_cloak_names, sizeof(k_cloak_names) / sizeof(k_cloak_names[0]));
-		set_model_names(names, "artifacts.helms.", k_helm_names, sizeof(k_helm_names) / sizeof(k_helm_names[0]));
-		set_model_names(names, "artifacts.item.", k_item_names, sizeof(k_item_names) / sizeof(k_item_names[0]));
-		set_model_names(names, "artifacts.miscellaneous.", k_miscellaneous_names, sizeof(k_miscellaneous_names) / sizeof(k_miscellaneous_names[0]));
-		set_model_names(names, "artifacts.potions.", k_potion_names, sizeof(k_potion_names) / sizeof(k_potion_names[0]));
-		set_model_names(names, "artifacts.rings.", k_ring_names, sizeof(k_ring_names) / sizeof(k_ring_names[0]));
-		set_model_names(names, "artifacts.shields.", k_shield_names, sizeof(k_shield_names) / sizeof(k_shield_names[0]));
-		set_model_names(names, "artifacts.staves.", k_staff_names, sizeof(k_staff_names) / sizeof(k_staff_names[0]));
-		set_model_names(names, "artifacts.tomes-books-manuals.", g_tome_names, sizeof(g_tome_names) / sizeof(g_tome_names[0]));
-		set_model_names(names, "artifacts.wands.", g_wand_names, sizeof(g_wand_names) / sizeof(g_wand_names[0]));
-		set_model_names(names, "artifacts.weapons.", g_weapon_names, sizeof(g_weapon_names) / sizeof(g_weapon_names[0]));
+		set_model_names(names, "artifacts.amulets.", k_amulet_names, ELEMENTS_OF(k_amulet_names));
+		set_model_names(names, "artifacts.armor.", k_armor_names, ELEMENTS_OF(k_armor_names));
+		set_model_names(names, "artifacts.boots.", k_boot_names, ELEMENTS_OF(k_boot_names));
+		set_model_names(names, "artifacts.bows.", k_bow_names, ELEMENTS_OF(k_bow_names));
+		set_model_names(names, "artifacts.cloaks.", k_cloak_names, ELEMENTS_OF(k_cloak_names));
+		set_model_names(names, "artifacts.helms.", k_helm_names, ELEMENTS_OF(k_helm_names));
+		set_model_names(names, "artifacts.item.", k_item_names, ELEMENTS_OF(k_item_names));
+		set_model_names(names, "artifacts.miscellaneous.", k_miscellaneous_names, ELEMENTS_OF(k_miscellaneous_names));
+		set_model_names(names, "artifacts.potions.", k_potion_names, ELEMENTS_OF(k_potion_names));
+		set_model_names(names, "artifacts.rings.", k_ring_names, ELEMENTS_OF(k_ring_names));
+		set_model_names(names, "artifacts.shields.", k_shield_names, ELEMENTS_OF(k_shield_names));
+		set_model_names(names, "artifacts.staves.", k_staff_names, ELEMENTS_OF(k_staff_names));
+		set_model_names(names, "artifacts.tomes-books-manuals.", g_tome_names, ELEMENTS_OF(g_tome_names));
+		set_model_names(names, "artifacts.wands.", g_wand_names, ELEMENTS_OF(g_wand_names));
+		set_model_names(names, "artifacts.weapons.", g_weapon_names, ELEMENTS_OF(g_weapon_names));
 	}
 	return names[type];
 }
@@ -541,7 +542,7 @@ VA(0x00431570, 0xb3)
 void t_random_tome::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_counted_ptr<t_adv_artifact> artifact;
-	t_artifact_type               type = map.get_random_artifact(k_tomes, sizeof(k_tomes) / sizeof(k_tomes[0]));
+	t_artifact_type               type = map.get_random_artifact(k_tomes, ELEMENTS_OF(k_tomes));
 
 	artifact = new t_adv_artifact(type);
 	artifact->place(map, point);
@@ -563,7 +564,7 @@ VA(0x00431800, 0xb3)
 void t_random_staff::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_counted_ptr<t_adv_artifact> artifact;
-	t_artifact_type               type = map.get_random_artifact(k_staves, sizeof(k_staves) / sizeof(k_staves[0]));
+	t_artifact_type               type = map.get_random_artifact(k_staves, ELEMENTS_OF(k_staves));
 
 	artifact = new t_adv_artifact(type);
 	artifact->place(map, point);

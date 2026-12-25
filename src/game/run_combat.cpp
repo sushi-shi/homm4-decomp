@@ -115,7 +115,7 @@ void run_result_scripts(t_combat_context& context, t_creature_array const* losse
 	t_player*              defending_player = defender->get_owner();
 	t_adventure_map*       map = context.get_adventure_map();
 	t_adv_map_point const* location = &context.get_location();
-	t_adventure_frame*     frame = context.get_adventure_frame();
+	t_adventure_frame*     frame = context.get_adventure_frame(); // Dead in retail (never read)
 	t_script_context_hero  attacker_context(map, 0, attacker, attacking_player, defender, defending_player, location);
 	t_script_context_hero  defender_context(map, 0, defender, defending_player, attacker, attacking_player, location);
 	t_map_size             size = map->get_map_size_type();
@@ -319,7 +319,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 			combat.set_keeps_artifacts(context.keeps_artifacts());
 			if (!is_attacker_human && !is_defender_human
-			    && (attacking_player == 0 && defending_player != 0 || attacking_player != 0 && defending_player == 0))
+			    && ((attacking_player == 0 && defending_player != 0) || (attacking_player != 0 && defending_player == 0)))
 			{
 				// A computer player does more damage to neutral armies the higher the difficulty is.
 				float effectiveness = 0.0f;

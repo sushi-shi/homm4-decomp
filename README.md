@@ -15,7 +15,7 @@ authoritative. Supply your own executables.
 
 **Windows `heroes4.exe`: 99.96% matched (MAX)**
 
-- Functions exact: 23,543 / 23,570 (99.88%), 99.08% of the code by size
+- Functions exact: 23,546 / 23,570 (99.89%), 99.12% of the code by size
 - Linked executable: 10.32% of the file identical to the original at the same offsets (710,976 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
 
 <details><summary>Details</summary>
@@ -24,8 +24,8 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,542 |   99.96% | last measured score                            |
-| MAX   |          23,543 |   99.96% | best result for each function's current source |
+| CUR   |          23,542 |   99.95% | last measured score                            |
+| MAX   |          23,546 |   99.96% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
@@ -41,9 +41,18 @@ changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot b
 | `.rsrc`    |      3,683 / 12,288 |    29.97% |                    12,288 / 12,288 |                  11,128 / 11,128 |
 | whole file | 710,976 / 6,885,376 |    10.32% |              6,885,376 / 6,885,376 |                                  |
 
+Known gaps: data of the original for which we have no variable, listed in
+[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.
+
+| Address    | Section | Bytes | Between                           | What it seems to be                                              |
+| :--------- | :------ | ----: | :-------------------------------- | :--------------------------------------------------------------- |
+| `0xa87938` | `.data` |   464 | `windows_game`, `deflate`         | the GameSpy library in C, whose functions the linker dropped     |
+| `0xabe880` | `.bss`  | 4,096 | `memory_manager`, `memory_window` | a variable of memory_manager.cpp, as old as its pool initializer |
+| `0xad255c` | `.bss`  | 2,876 | `windows_game`, `haw32m`          | the GameSpy library                                              |
+
 | Module       | Units |      Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | -----------------------: | --------: |
-| `game`       |   643 | 23,485 / 23,512 (99.88%) |    99.96% |
+| `game`       |   643 | 23,488 / 23,512 (99.89%) |    99.96% |
 | `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):
@@ -129,9 +138,12 @@ commands are those of homm3-decomp wherever both projects have them.
 - [File formats](docs/formats/README.md) and
   [how data flows through the tools](docs/tooling/data-flow.md)
 - Contributor rules and the full method are in [AGENTS.md](AGENTS.md)
+| `heroes4.exe` | 2.2, English. Optional: tells `homm4 mac` what changed between the versions. | Visual C++ 6.0 SP5 |
+| `Heroes 4.pef` | 2.2.2 for the Mac, PowerPC. Optional: shows [helpers that it still calls](docs/matching/mac-program.md). | CodeWarrior |
 
 ## License
 
-Project-authored source and tooling use [CC0 1.0](LICENSE). Files with their
-own notices, notably everything under `vendor/`, keep their terms; retail
-inputs, compiler binaries and game assets are excluded.
+The project's own source and tools are [CC0 1.0](LICENSE). Files with their
+own notices, such as those in `vendor/`, keep their terms;
+[vendor/README.md](vendor/README.md) says where each comes from. The original
+programs, the compilers and the game's data are not covered.

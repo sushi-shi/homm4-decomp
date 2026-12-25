@@ -65,7 +65,7 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
                                        t_window* icon_parent, t_screen_point icon_origin)
 {
 	t_bitmap_layer const*  layer;
-	t_bitmap_layer_window* window;
+	t_bitmap_layer_window* window; // the parent keeps it
 	int                    i;
 
 	m_bitmaps = bitmaps;

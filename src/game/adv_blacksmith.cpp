@@ -14,6 +14,7 @@
 #include "conservatory_spell_counts.h"
 #include "default_artifacts.h"
 #include "dialog_blacksmith.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "hero_keyword_replacer.h"
@@ -239,8 +240,8 @@ void t_adv_blacksmith::create_items_list()
 		k_artifact_mages_staff,
 	};
 	static std::vector<t_artifact_type> const potion_vector = get_potion_vector();
-	static std::vector<t_artifact_type> const item_vector(items, items + sizeof(items) / sizeof(items[0]));
-	static std::vector<t_artifact_type> const weapon_vector(weapons, weapons + sizeof(weapons) / sizeof(weapons[0]));
+	static std::vector<t_artifact_type> const item_vector(items, items + ELEMENTS_OF(items));
+	static std::vector<t_artifact_type> const weapon_vector(weapons, weapons + ELEMENTS_OF(weapons));
 
 	if (m_potions[0].get_icon() != k_artifact_none)
 		return;
@@ -263,7 +264,7 @@ void t_adv_blacksmith::create_items_list()
 		do
 		{
 			choice = random(0, potion_vector.size() - 1);
-		} while (used[choice] || allowed[potion_vector[choice]] == false && count > 0);
+		} while (used[choice] || (allowed[potion_vector[choice]] == false && count > 0));
 		m_potions[i] = get_default_artifact(potion_vector[choice]);
 		used[choice] = true;
 		count--;
@@ -280,7 +281,7 @@ void t_adv_blacksmith::create_items_list()
 		do
 		{
 			choice = random(0, item_vector.size() - 1);
-		} while (used[choice] || allowed[item_vector[choice]] == false && count > 0);
+		} while (used[choice] || (allowed[item_vector[choice]] == false && count > 0));
 		m_items[i] = get_default_artifact(item_vector[choice]);
 		used[choice] = true;
 		count--;

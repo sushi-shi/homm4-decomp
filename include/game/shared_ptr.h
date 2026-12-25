@@ -3,7 +3,6 @@
 #ifndef SHARED_PTR_H
 #define SHARED_PTR_H
 
-#include "implicit_cast.h"
 
 #include <memory>
 

@@ -53,7 +53,6 @@
 #include "town_type.h"
 #include "uncopyable.h"
 
-class t_animation;
 class t_abstract_grail_data_source;
 class t_attack_angle_list;
 class t_attackable_object;
@@ -64,8 +63,6 @@ class t_battlefield_window;
 class t_button;
 class t_cached_grail_data_source;
 class t_castle_gate;
-class t_combat_action_message;
-class t_combat_actor;
 class t_combat_actor_model;
 class t_combat_area_shader;
 class t_combat_castle;
@@ -75,7 +72,6 @@ class t_combat_footprint;
 class t_combat_non_blocking_message_displayer;
 class t_combat_object_model_cache;
 class t_combat_path;
-class t_combat_object_base;
 class t_combat_spell;
 class t_combat_target;
 class t_combat_user_action;

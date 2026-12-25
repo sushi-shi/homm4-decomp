@@ -5,7 +5,6 @@
 #include <streambuf>
 #include <string>
 
-#include "difficulty.h"
 #include "external_string.h"
 #include "player_color.h"
 #include "scenario_cut_scene_info.h"

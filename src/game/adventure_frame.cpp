@@ -828,7 +828,6 @@ extern t_external_string const k_text_new_campaigns[k_expansion_version_count] =
 	t_external_string("new_campaign_x2"),
 };
 
-// Not exact: replay_turn_finish has to cost 2 tuples less, so that the empty text has its _Eos inline.
 VA(0x004a7870, 0x30b)
 void t_adventure_frame::new_campaign()
 {
@@ -3500,7 +3499,8 @@ unsigned int const k_creature_cheat_count = sizeof(k_creature_cheats) / sizeof(k
 VA(0x004bb8e0, 0x231)
 void t_adventure_frame::replay_turn_finish()
 {
-	if (m_is_replaying && m_replay_map != 0 && dynamic_cast<t_adventure_event_playback*>(m_playback.get()) != 0)
+	// The last test without `!= 0` is chosen, not proven: new_campaign, which copies this body, needs it 2 tuples cheaper.
+	if (m_is_replaying && m_replay_map != 0 && dynamic_cast<t_adventure_event_playback*>(m_playback.get()))
 	{
 		m_playback->stop();
 		attach_normal_adventure_map();
@@ -5386,7 +5386,7 @@ void t_adventure_frame::evaluate_victory_condition()
 		}
 		if (only_computers)
 			game_over(k_game_over_lost, -1, true);
-		else if (!m_map->has_standard_victory_condition())
+		else if (!m_map->get_standard_victory_condition())
 		{
 			if (turn_ends && !m_map->is_game_over())
 				do_end_turn(false);

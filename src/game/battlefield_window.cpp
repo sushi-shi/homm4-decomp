@@ -439,8 +439,8 @@ void t_battlefield_window::paint(t_paint_surface& surface)
 	t_combat_object_list                             shadow_list;
 	t_combat_object_list                             list;
 	t_screen_rect                                    view_rect;
-	t_combat_object_list::iterator                   position;
-	t_combat_object_list::iterator                   end;
+	t_combat_object_list::const_iterator             position;
+	t_combat_object_list::const_iterator             end;
 	t_screen_point                                   point;
 	t_abstract_combat_object*                        object;
 

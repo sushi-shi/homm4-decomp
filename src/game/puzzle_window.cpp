@@ -39,7 +39,6 @@ DATA(0x00ac15a8)
 static t_external_string const k_text_obelisk("puzzle_obelisk.misc");
 
 static int const k_piece_count = 30;
-static int const k_opaque_alpha = 15;
 
 namespace
 {

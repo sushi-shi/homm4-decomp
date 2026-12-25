@@ -154,6 +154,13 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	init(window_rect);
 }
 
+VA(0x007465f0, 0x18)
+void t_hire_hero_dialog::close_dialog()
+{
+	if (is_open())
+		close(true);
+}
+
 VA(0x00746610, 0x7bc)
 void t_hire_hero_dialog::create_class_buttons()
 {
@@ -331,11 +338,4 @@ void t_hire_hero_dialog::sex_selected(t_button* button, bool is_male)
 	data.heroes = m_map.get_unused_heroes(m_hero.hero_class, is_male);
 	data.selected = random(data.heroes.size());
 	change_portrait();
-}
-
-VA(0x007465f0, 0x18)
-void t_hire_hero_dialog::close_dialog()
-{
-	if (is_open())
-		close(true);
 }

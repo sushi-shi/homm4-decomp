@@ -12,7 +12,7 @@ void t_underlay_adv_object_subimage::draw_to(int frame_num, t_screen_rect const&
                                              t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
                                              int opacity) const
 {
-	get_image().draw_to(frame_num, rect, bitmap, point, 15);
+	get_image().draw_to(frame_num, rect, bitmap, point, k_opaque_alpha);
 }
 
 VA(0x008c9580, 0x1a)

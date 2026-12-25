@@ -211,4 +211,9 @@ inline int round_toward_zero(t_rational<int> const& value)
 	return value.numerator() / value.denominator();
 }
 
+inline int as(t_rational<int> const& value)
+{
+	return value.numerator() / value.denominator();
+}
+
 #endif

@@ -70,12 +70,13 @@ VA(0x005b57e0, 0x200)
 inline void set_help(std::string* help, t_abstract_combat_creature const& creature, std::string const& singular,
                             std::string const& plural)
 {
-	if (help == 0)
-		return;
-	if (creature.get_number() == 1)
-		*help = singular;
-	else
-		*help = plural;
+	if (help != 0)
+	{
+		if (creature.get_number() == 1)
+			*help = singular;
+		else
+			*help = plural;
+	}
 }
 
 VA(0x005b0bc0, 0x206)
@@ -411,12 +412,13 @@ inline bool check_divine_intervention(t_abstract_combat_creature const& target)
 {
 	if (target.get_number() == 0)
 		return target.get_hero() != 0;
-	if (target.get_wounds() != 0)
-		return true;
-	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	if (target.get_wounds() == 0)
 	{
-		if (target.is_active(spell) && is_curse(spell))
-			return false;
+		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+		{
+			if (target.is_active(spell) && is_curse(spell))
+				return false;
+		}
 	}
 	return true;
 }
@@ -445,7 +447,10 @@ static bool check_steal_enchantment(t_combat_creature const& caster, t_combat_cr
 
 	for (; spell != end; spell++)
 	{
-		if (target.can_remove(*spell) && check_steal_enchantment(caster, *spell))
+		assert(target.is_active(*spell));
+		if (!target.can_remove(*spell))
+			continue;
+		if (check_steal_enchantment(caster, *spell))
 			return true;
 	}
 	set_help(help, target, k_text_cannot_steal_has, k_text_cannot_steal_have);
@@ -485,7 +490,9 @@ static bool check_drain_life(t_abstract_combat_creature const* caster, t_abstrac
 
 	if (alignment != k_town_life && alignment != k_town_nature)
 		return false;
-	return caster != &target;
+	if (caster == &target)
+		return false;
+	return true;
 }
 
 VA(0x005b4a00, 0xd7d)
@@ -750,12 +757,12 @@ static bool check_existing(t_abstract_combat_creature const* caster, t_spell spe
 
 	if (effect == k_spell_hypnotize || effect == k_spell_short_hypnotism)
 		return true;
-	if (!target.is_active(effect))
-		return true;
-	if (effect == k_spell_acid && target.get_number() == 0)
-		return true;
-	if (caster == 0 || caster->get_spell_power(effect, -1) <= target.get_effect_power(spell))
+	if (target.is_active(effect))
 	{
+		if (effect == k_spell_acid && target.get_number() == 0)
+			return true;
+		if (caster != 0 && caster->get_spell_power(effect, -1) > target.get_effect_power(spell))
+			return true;
 		set_help(help, k_text_exists);
 		return false;
 	}
@@ -877,10 +884,12 @@ static bool can_see(t_combat_creature const& caster, t_spell spell, t_combat_cre
 
 	t_battlefield& battlefield = caster.get_battlefield();
 
-	if (battlefield.can_see(caster, target))
-		return true;
-	set_help(help, k_text_cannot_see);
-	return false;
+	if (!battlefield.can_see(caster, target))
+	{
+		set_help(help, k_text_cannot_see);
+		return false;
+	}
+	return true;
 }
 
 VA(0x005b6c60, 0x19a)

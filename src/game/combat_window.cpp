@@ -82,6 +82,9 @@
 
 #include <iostream>
 
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 DATA(0x00aaeff8)
 static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");
 DATA(0x00aaefe0)
@@ -638,8 +641,9 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
 
-// Not exact: the function lacks 1 to 12 tuples of its own, so the list of termination listeners calls _Buynode and the list of
-// messages copies it, where the original does the reverse. One assert would do; 2002 has no such constructor to prove it.
+// Not exact: with both compilers the function lacks 1 to 3 tuples of its own, so the list of termination listeners calls _Buynode
+// and the list of messages copies it, where the original does the reverse. One assert or a `const` on castle_level makes it exact;
+// the debug build has no such constructor, so neither is proven.
 VA(0x0062b470, 0x223)
 t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses,
                                  t_combat_escape_data const* escape_data, t_town_image_level castle_level, t_town_type town_type,
@@ -1470,11 +1474,16 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 	draw_river(map, start, end, random);
 }
 
+// Evidence: exact with SP5 and RTM. The debug build calls the same four getters of the context at the start (47 7 14 7 14 7 14 7)
+// and makes the size with get_parent(), get_client_rect() and bottom_right() (13 7 7). That the two between the map and the place
+// are the armies is a guess: its get_preset_maps takes them.
 VA(0x0062bf60, 0x71d)
 void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
                                          t_town_type defender_boat_type, int seed)
 {
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
+	t_creature_array*          attacker = m_context->get_attacker(); // Dead in retail (never read)
+	t_creature_array*          defender = m_context->get_defender(); // Dead in retail (never read)
 	t_adv_map_point const&     location = m_context->get_location();
 	t_battlefield_terrain_map& map = *m_terrain_map;
 	int                        rows = map.get_size(); // Dead in retail (never read)
@@ -1509,9 +1518,9 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
 		}
 	}
 
-	t_screen_rect rect = m_parent->get_client_rect();
+	t_screen_point size_of_window = get_parent()->get_client_rect().bottom_right();
 
-	m_battlefield = creator.create(t_screen_point(rect.right, rect.bottom), map, preset_maps, is_sea_battle, random(0, 0, 0x2b));
+	m_battlefield = creator.create(size_of_window, map, preset_maps, is_sea_battle, random(0, 0, 0x2b));
 	if (!is_sea_battle)
 		map.establish_transitions();
 	initialize();
@@ -2095,7 +2104,10 @@ void t_combat_window::update_status_icons()
 	int  i;
 
 	if (shows_action)
+	{
+		assert(m_message.is_displayable());
 		m_creature_icon->set_creature(m_message.get_creature(), true);
+	}
 	else if (shows_creature)
 		m_creature_icon->set_creature(m_ready_creature, false);
 	else
@@ -2114,12 +2126,13 @@ void t_combat_window::update_status_icons()
 		m_shots_text->set_visible(shows_creature);
 	for (i = 0; i < k_spell_icon_count; i++)
 	{
-		if (m_spell_icons[i] == 0)
-			continue;
-		if (m_spell_icons[i]->get_spell() == k_spell_none)
-			m_spell_icons[i]->set_visible(false);
-		else
-			m_spell_icons[i]->set_visible(shows_creature);
+		if (m_spell_icons[i] != 0)
+		{
+			if (m_spell_icons[i]->get_spell() == k_spell_none)
+				m_spell_icons[i]->set_visible(false);
+			else
+				m_spell_icons[i]->set_visible(shows_creature);
+		}
 	}
 	m_action_text->set_visible(shows_action);
 }
@@ -2159,7 +2172,8 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 			m_shots_text->set_text(text);
 		}
 
-		t_spell_list::const_iterator it = creature->get_active_spells().begin();
+		t_spell_list const&          spells = creature->get_active_spells();
+		t_spell_list::const_iterator it = spells.begin();
 		int                          i = 0;
 
 		if (creature->get_guardian_robe() > 0)
@@ -2168,18 +2182,20 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 				m_spell_icons[0]->set_spell(k_spell_robe_of_the_guardian);
 			i = 1;
 		}
-		for (; it != creature->get_active_spells().end() && i != k_spell_icon_count; i++)
+		while (it != spells.end() && i != k_spell_icon_count)
 		{
 			if (m_spell_icons[i] != 0)
 			{
 				m_spell_icons[i]->set_spell(*it);
-				++it;
+				it++;
 			}
+			i++;
 		}
-		for (; i != k_spell_icon_count; i++)
+		while (i != k_spell_icon_count)
 		{
 			if (m_spell_icons[i] != 0)
 				m_spell_icons[i]->set_spell(k_spell_none);
+			i++;
 		}
 	}
 	update_status_icons();
@@ -2198,6 +2214,8 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 				return;
 			m_displayers.clear();
 		}
+		else
+			assert(message.get_priority() == m_message.get_priority());
 	}
 	m_displayers.push_back(&displayer);
 	m_message = message;

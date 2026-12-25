@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adventure_path_finder::set_danger_map(t_counted_ptr<t_danger_map>)	c75d30330f64	names5	equal to 2002
+t_compare_adjusted_move_cost::operator()(const t_adventure_path_point &, const t_adventure_path_point &) const	c6a6818d65b7	names5	equal to 2002

@@ -238,8 +238,8 @@ void t_play_combat_flight::compute_next_waypoint()
 VA(0x007de2a0, 0x4c8)
 void t_play_combat_flight::compute_distances(int frame)
 {
-	int                      total_distance = 0;
 	int                      prewalk_distance = 0;
+	int                      total_distance = 0;
 	int                      walk_distance = m_creature.get_walk_distance();
 	t_combat_actor_action_id action = m_creature.get_current_action();
 	int                      frame_count = m_creature.get_frame_count();
@@ -290,16 +290,16 @@ void t_play_combat_flight::compute_distances(int frame)
 	}
 	else if (walk_count > 0)
 	{
-		part = walk_count * walk_distance;
+		distance = walk_count * walk_distance;
 		if (action == k_combat_actor_action_walk)
-			part -= walk_distance * frame / frame_count;
+			distance -= walk_distance * frame / frame_count;
 		else
 		{
 			m_battlefield.set_current_action(m_creature, k_combat_actor_action_walk, 0);
 			frame_count = m_creature.get_frame_count();
 			frame = 0;
 		}
-		distance = part * total_distance / animation_distance;
+		distance = distance * total_distance / animation_distance;
 		m_frames_left = walk_count * frame_count - frame;
 	}
 	else

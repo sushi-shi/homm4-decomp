@@ -565,6 +565,9 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 	return button;
 }
 
+// Evidence: with the rectangles and points that the frame of 2002 has room for, this build and the Chinese edition both need
+// two texts with set_justification, four with set_center_horizontal, and m_background as a t_window. Chosen, not proven:
+// which two texts, and that player_box and background are both t_window (one of them would do).
 VA(0x007c1e20, 0x3160)
 void t_new_map_options_dialog::create_controls()
 {
@@ -583,27 +586,27 @@ void t_new_map_options_dialog::create_controls()
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_name, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	rect = m_bitmaps->find("team_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_team, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	rect = m_bitmaps->find("alignment_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_alignment,
 	                                t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	rect = m_bitmaps->find("color_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_color, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	rect = m_bitmaps->find("difficulty_text")->get_rect() + origin;
 	m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), k_text_difficulty,
 	                                      t_pixel_24(0, 0, 0), false, false);
 	m_difficulty_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_difficulty_text->set_center_horizontal(true);
+	m_difficulty_text->set_justification(k_justify_center);
 	m_difficulty_text->set_center_vertical(true);
 	rect = m_bitmaps->find("map_description")->get_rect() + origin;
 	m_description_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false, false);
@@ -647,7 +650,7 @@ void t_new_map_options_dialog::create_controls()
 	m_guard_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false,
 	                                 false);
 	m_guard_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_guard_text->set_center_horizontal(true);
+	m_guard_text->set_justification(k_justify_center);
 	if (m_guards_move)
 		m_guard_text->set_text(k_text_guards_move);
 	else
@@ -664,21 +667,22 @@ void t_new_map_options_dialog::create_controls()
 		bound_handler(*this, &t_new_map_options_dialog::options_increase_difficulty));
 	set_help(m_difficulty_right_button.get(), campaign_help_block, "player_difficulty_right");
 
-	// The debug build of 2002 constructs fourteen rectangles and points here; the five without a use have our names.
+	// The debug build of 2002 constructs fourteen rectangles and points here. Its frame has room near the front for the two
+	// unused ones only as points; the names of the five unused ones are ours.
 	t_screen_rect                name_rect;
-	t_screen_rect                name_text_rect; // Dead in retail (never used)
+	t_screen_rect                name_text_rect;        // Dead in retail (never used)
+	t_screen_rect                color_rect;
 	t_screen_rect                checkbox_rect;
-	t_screen_rect                difficulty_rect; // Dead in retail (never used)
-	t_screen_rect                guard_rect;      // Dead in retail (never used)
 	t_screen_point               background_point;
 	t_screen_rect                banner_rect;
-	t_screen_rect                color_rect;
 	t_screen_rect                alignment_rect;
 	t_screen_rect                alignment_banner_rect; // Dead in retail (never used)
 	t_screen_rect                team_rect;
-	t_screen_rect                team_number_rect; // Dead in retail (never used)
+	t_screen_rect                team_number_rect;      // Dead in retail (never used)
 	t_screen_rect                window_rect;
+	t_screen_point               name_point;            // Dead in retail (never used)
 	t_screen_point               player_point;
+	t_screen_point               team_point;            // Dead in retail (never used)
 	t_cached_ptr<t_bitmap_group> small_banners;
 	t_cached_ptr<t_bitmap_group> large_banners;
 

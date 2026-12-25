@@ -1831,6 +1831,7 @@ rva	name	reason
 0x1173c0	?_Construct@std@@YAXPAVt_handler@@ABV2@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x1173c0	?_Construct@std@@YAXPAV?$t_counted_ptr@Vt_object_segment@@@@ABV2@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x1173c0	?_Construct@std@@YAXPAV?$t_counted_ptr@Vt_combat_actor_display@@@@ABV2@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
+0x1173c0	?_Construct@std@@YAXPAV?$t_counted_ptr@Ut_creature_influence@@@@ABV2@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x1177a0	?_Construct@std@@YAXPAU?$pair@$$CBW4t_artifact_type@@W4t_ai_importance@@@1@ABU21@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x1177a0	?_Construct@std@@YAXPAU?$pair@$$CBW4t_creature_type@@H@1@ABU21@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x1177a0	?_Construct@std@@YAXPAU?$pair@$$CBW4t_player_color@@K@1@ABU21@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache

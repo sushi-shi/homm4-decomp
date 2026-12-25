@@ -1,5 +1,6 @@
 #include "precompiled.h"
 
+#include "main_window.h"
 #include "window.h"
 
 #include "blend_window.h"
@@ -180,9 +181,8 @@ void t_window::move_screen_rect(t_screen_rect const& rect, bool move_children)
 {
 	t_screen_rect old_rect = m_screen_rect;
 	t_screen_rect new_rect = rect;
-	t_screen_rect minimized_rect;
+	t_screen_rect minimized_rect = rect;
 
-	minimized_rect = rect;
 	if (old_rect == new_rect)
 		return;
 
@@ -257,14 +257,15 @@ void t_window::close_window()
 VA(0x0071f490, 0x91)
 void t_window::set_visible(bool visible)
 {
-	if (m_is_visible == visible)
-		return;
-	if (m_drop_shadow != 0)
-		m_drop_shadow->set_visible(visible);
-	m_is_visible = visible;
-	if (m_is_open && m_parent != 0)
-		m_parent->invalidate(m_parent->to_client(m_screen_rect));
-	on_visibility_change();
+	if (m_is_visible != visible)
+	{
+		if (m_drop_shadow != 0)
+			m_drop_shadow->set_visible(visible);
+		m_is_visible = visible;
+		if (m_is_open && m_parent != 0)
+			m_parent->invalidate(m_parent->to_client(m_screen_rect));
+		on_visibility_change();
+	}
 }
 
 void t_window::on_visibility_change()
@@ -798,8 +799,8 @@ t_window* t_window::get_child(t_screen_point point, bool even_if_hidden)
 	if (!is_contained(point))
 		return 0;
 
-	t_screen_point                  screen_point = to_screen(point);
 	t_window_list::reverse_iterator child;
+	t_screen_point                  screen_point = to_screen(point);
 
 	for (child = m_children.rbegin(); child != m_children.rend(); child++)
 	{
@@ -896,7 +897,7 @@ int t_window::run_modal(bool keep_handlers)
 	g_modal_window = this;
 	if (g_keyboard_focus != 0 && !is_child(g_keyboard_focus))
 		set_keyboard_focus();
-	while (is_open())
+	while (m_is_open)
 		process_message();
 	g_modal_window = old_modal_window;
 	if (cursor_was_hidden)

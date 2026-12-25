@@ -1,6 +1,6 @@
 """homm4.vc6.symbols - how many symbols stood in front of the functions that the original's units call.
 
-Which of two operands is evaluated first can depend on a hash of the number of a called function (docs/vc6/registers.md).
+Which of two operands is evaluated first can depend on a hash of the number of a called function (docs/vc6/regalloc.md).
 The first pass numbers the functions of a unit in the order in which it meets them, so all of them move when the
 precompiled header holds more. A function whose code changes with that is a witness: it says for which numbers of further
 symbols it is exact. Each unit with such a function is compiled in every form that these pairs can take.

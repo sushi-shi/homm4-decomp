@@ -28,14 +28,15 @@
 #include "format_string.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
+#include "main_window.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "network_message_processor.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {

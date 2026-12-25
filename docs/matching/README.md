@@ -277,21 +277,29 @@ the whole unit, headers included. Measured with one-line sources:
 
 - A static data member declared in a class takes one number. A class template with static members takes them again for
   each instance: `std::map<int, int>` takes two, `_Nil` and `_Nilrefs`.
-- A variable with a dynamic initializer takes three or more.
-- `<string>` alone takes 18, so a unit that includes nothing else of this kind has `_$E18` and `_$E19`. 49 units do.
+- A constant with a constructor takes three.
+- `<string>` and the headers that include it bring the count to 14, `<iostream>` adds eleven more.
+- The declaration `extern`, a local static variable and a function take none.
 
-So `_$E20` and `_$E21` in `abbreviate_number` mean that one of its headers declares two more static members, or uses
-one `map` or `set`. The number checks our headers against the original ones, unit by unit. It says nothing about the
-code: all functions of `abbreviate_number` match without them.
+So a number checks the headers in front of a constant against the original ones, unit by unit, and tells their order, since a
+constant takes its number where its header stands. It says nothing about the code: all functions of `abbreviate_number` matched
+with the wrong numbers. `homm4 debug-map --numbers UNIT` prints ours beside those of 2002 and the headers that ours come from.
 
-The numbers also tell the order of the headers, since a constant takes its number where its header stands. The first one of most
-units is `k_tile_size` of `tile_size.h`. 54 of 317 units have all the numbers of the map. In 74 units our first constant stands ten
-or more numbers behind the original's; 63 of them reach `tile_size.h` through `adventure_map.h` and 7 through `battlefield.h`:
+What this decided about headers:
 
-- `battlefield.h` had `battlefield_size.h` in front of `ai_combat_data_cache.h`, or a header with it. With that order the first
-  number of `attack`, `attackable_object` and `combat_user_action` falls from 35 to 14; the map has 13, 13 and 14.
-- `adventure_map.h` also reached `tile_size.h` near its front. Ours has it through `shroud_transition_map.h`, near the end. Of the
-  places tried none gives the numbers of all units.
+- The debug build had no common header like `precompiled.h`: units that include nothing of the kind begin at 13 or 14.
+- `battlefield.h` has `battlefield_size.h` in front of `ai_combat_data_cache.h`.
+- `artifact.h` does not know the effects that have a class of their own. They stand in a header behind `artifact_prop_ability.h`.
+- A function that only calls `replace_keywords` or `get_mouse_position` does not see the classes `t_keyword_replacer` and
+  `t_windows_game`. 27 units and about ten said so, against four that did.
+- 43 units include `<iostream>` in 2002 and 43 in Complete, but only 24 are the same.
+
+When a number is wrong, look for the header whose numbers are missing or too many in several units, and for what those units have
+in common that the others lack. In one unit alone many headers explain a difference of 2.
+
+What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`, the statics of `resource_directory.h` and
+`cross_campaign_carryover.h`. One difference is not explained: `abstract_adventure_map.h` takes one number fewer in 2002, although
+the map of 2002 names everything that takes one in ours.
 
 The order can decide about code: `add_damage` at `0x00555ef0` is the original's only with a large header in front of
 `attackable_object.h`.
@@ -407,13 +415,13 @@ filled in at all, no function is written for this.
 
 ## The precompiled header
 
-**That there was one.**
+**That there was one** in the release build. The debug build of 2002 had none ([its numbers](#what-the-numbers-of-_e-say)).
 
 - Uninitialized variables: with `/Yu` they have [an order](#what-bss-says) that no object without it has. 285 units of the
   original have two or more variables that an initializer fills, and 280 of them have this order. In
   `combat_area_shader_map`, `dialog_network_setup` and `transitions` one variable stands apart. `main_menu` and
   `dialog_booty` have the order of an object without `/Yu`.
-- The copy constructor at `0x0063afa0` differs without it ([flow.md](../vc6/flow.md) says why).
+- The copy constructor at `0x0063afa0` differs without it ([control-flow.md](../vc6/control-flow.md) says why).
 
 **Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
 and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
@@ -437,7 +445,7 @@ nothing else. So:
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
 
 **It did not hold the Windows headers, as far as the functions tell.** Which of two calls of equal cost comes first depends on
-the number of symbols in front ([registers.md](../vc6/registers.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
+the number of symbols in front ([regalloc.md](../vc6/regalloc.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
 which numbers each function is the original's. In the units that still have open functions, 15 functions are witnesses. All of them
 hold with 0 to 3,446 symbols more than ours, or with 58,676 to 68,983. `<windows.h>` adds 40,955 to 45,758, and what else the game
 needs (`<dsound.h>` with `<ddraw.h>`, the containers) 8,237: that lies between the two. The function that once asked for these

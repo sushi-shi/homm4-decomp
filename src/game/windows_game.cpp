@@ -11,6 +11,7 @@
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
 #include "elements_of.h"
+#include "main_window.h"
 #include "menu_commands.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"

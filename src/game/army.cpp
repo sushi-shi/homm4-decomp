@@ -32,6 +32,7 @@
 #include "float_object.h"
 #include "footprint.h"
 #include "hero.h"
+#include "main_window.h"
 #include "options.h"
 #include "path_search_type.h"
 #include "player.h"
@@ -44,7 +45,6 @@
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
 #include "va.h"
-#include "windows_game.h"
 
 DATA(0x00a99b60)
 extern t_external_string const k_text_empty_ship_name("empty_ship_name.misc");

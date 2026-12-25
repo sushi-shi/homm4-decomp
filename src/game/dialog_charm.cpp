@@ -16,6 +16,7 @@
 #include "format_string.h"
 #include "key_event.h"
 #include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "skill_icon.h"
 #include "standard_fonts.h"
 #include "text_window.h"

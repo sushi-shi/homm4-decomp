@@ -30,9 +30,6 @@ bool g_list_destroyed = false;
 class t_cache_base_list : public std::list<t_cache_base*>
 {
 public:
-	t_cache_base_list()
-	{
-	}
 	~t_cache_base_list();
 
 	void lock()

@@ -19,14 +19,14 @@ t_adventure_event_update::t_adventure_event_update()
 
 VA(0x0049dc00, 0x167)
 t_adventure_event_update::t_adventure_event_update(t_adventure_object* object, t_level_map_point_2d position,
-                                                   t_counted_ptr<t_memory_buffer_counted> old_state, bool unknown)
+                                                   t_counted_ptr<t_memory_buffer_counted> old_state, bool has_new_model)
 	: t_adventure_event_base(k_adventure_event_update)
 {
 	m_object_id = object->get_global_id();
 	m_old_state = old_state->clone();
 	m_new_state = t_adventure_event_functions::create_state_cahce_buffer(object);
 	m_position = position;
-	m_unknown_48 = unknown;
+	m_has_new_model = has_new_model;
 }
 
 VA(0x0049dd70, 0x3f)
@@ -37,7 +37,7 @@ void t_adventure_event_update::execute_event(t_adventure_map* map, t_saved_game_
 	if (object == 0)
 		return;
 	t_adventure_event_functions::read_object_from_state_cache(object, m_new_state);
-	// Differs: the game also reads m_unknown_48 here, and does nothing with it.
+	// Differs: the game also reads m_has_new_model here, and does nothing with it.
 	m_end_time = get_time();
 }
 
@@ -71,9 +71,9 @@ bool t_adventure_event_update::read(std::streambuf& stream, int version)
 	if (get<int>(stream) != 0)
 		m_new_state->read(stream);
 	if (version < 55)
-		m_unknown_48 = true;
+		m_has_new_model = true;
 	else
-		m_unknown_48 = get<bool>(stream);
+		m_has_new_model = get<bool>(stream);
 	return t_adventure_event_base::read(stream, version);
 }
 
@@ -94,6 +94,6 @@ bool t_adventure_event_update::write(std::streambuf& stream)
 	}
 	else
 		put<int>(stream, 0);
-	put(stream, m_unknown_48);
+	put(stream, m_has_new_model);
 	return t_adventure_event_base::write(stream);
 }

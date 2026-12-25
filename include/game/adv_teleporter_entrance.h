@@ -1,4 +1,4 @@
-// An army that enters it comes out at an exit of the same color.
+// An army that enters it comes out at an exit of the same type, 1 to 6.
 //
 // Evidence: the debug map has the class.
 #ifndef ADV_TELEPORTER_ENTRANCE_H

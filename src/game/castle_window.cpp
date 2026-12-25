@@ -46,9 +46,9 @@ extern t_external_string const k_text_infinity_abbreviation;
 extern t_external_string const k_text_not_applicable;
 
 DATA(0x00aa62d0)
-static t_bitmap_group_cache const k_castle_background_bitmaps("dialog.castle_screen");
+t_bitmap_group_cache              k_castle_background_bitmaps("dialog.castle_screen");
 DATA(0x00aa62c8)
-static t_bitmap_group_cache const k_icon_stats_27("icons.stats.27");
+t_bitmap_group_cache              k_icon_stats_27("icons.stats.27");
 DATA(0x00aa62b0)
 static t_external_string const    k_not_enough_resources("not_enough_resources.castle_window");
 DATA(0x00aa6298)
@@ -152,7 +152,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		text_name = format_string("text_%s", g_material_keywords[i]);
+		text_name = format_string("text_%s", k_material_keyword[i]);
 		rect = m_bitmaps->find(text_name)->get_rect();
 		m_material_texts[i] = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 		m_material_texts[i]->set_justification(k_justify_center);
@@ -389,7 +389,7 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 		if (cost == 0)
 			continue;
 
-		t_bitmap_layer* layer = m_material_icons->find(g_material_keywords[material]);
+		t_bitmap_layer* layer = m_material_icons->find(k_material_keyword[material]);
 
 		window.m_cost_icons[count]->set_bitmap(layer, false);
 		window.m_cost_texts[count]->set_text(format_string("%i", cost));
@@ -482,7 +482,11 @@ void t_castle_window::recruit_portal(t_button* button)
 		t_creature_type selected_type = dialog->get_creature_type();
 
 		if (check_garrison_space(m_town, selected_type))
-			m_town->use_portal(dialog->get_amount(), ((100 - m_discount) * get_traits(selected_type).cost[k_gold] + 50) / 100);
+		{
+			int cost = ((100 - m_discount) * get_traits(selected_type).cost[k_gold] + 50) / 100;
+
+			m_town->use_portal(dialog->get_amount(), cost);
+		}
 	}
 
 	t_creature_type portal_type = m_town->get_portal_creature();

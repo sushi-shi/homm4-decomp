@@ -6,6 +6,7 @@
 
 #include "artifact_effect_visitor.h"
 #include "artifact_prop_ability.h"
+#include "elements_of.h"
 #include "spell_properties.h"
 #include "streambuf_operators.h"
 #include "va.h"
@@ -69,7 +70,7 @@ namespace
 		t_effect<t_artifact_effect, k_artifact_effect_unknown_48>::create,
 		t_effect<t_spell_with_attack_base, k_artifact_effect_spell_with_attack>::create,
 		t_effect<t_skill_effect, k_artifact_effect_skill>::create,
-		t_effect<t_skill_effect, k_artifact_effect_unknown_51>::create,
+		t_effect<t_skill_effect, k_artifact_effect_skill_level>::create,
 		t_effect<t_artifact_effect, k_artifact_effect_unknown_52>::create,
 		t_effect<t_artifact_effect, k_artifact_effect_unknown_53>::create,
 		t_effect<t_artifact_effect, k_artifact_effect_terrain>::create,
@@ -79,7 +80,7 @@ namespace
 		t_effect<t_cast_once_in_combat_base, k_artifact_effect_cast_once_in_combat>::create,
 		t_effect<t_combined_effect, k_artifact_effect_combined>::create,
 	};
-	int const k_creator_count = sizeof(k_create_funcs) / sizeof(k_create_funcs[0]);
+	int const k_creator_count = ELEMENTS_OF(k_create_funcs);
 
 	DATA(0x00a9a080)
 	t_creator k_create_table[k_artifact_effect_type_count];
@@ -372,7 +373,6 @@ bool t_income::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x00549b50, 0xe0)
 bool t_single_spell::read(std::streambuf& stream)
 {
 	if (!t_artifact_effect::read(stream))
@@ -387,7 +387,6 @@ bool t_single_spell::accept(t_artifact_effect_visitor& visitor)
 	return visitor.visit_spell(*this);
 }
 
-VA(0x00549c40, 0xdc)
 bool t_single_spell::write(std::streambuf& stream) const
 {
 	if (!t_artifact_effect::write(stream))
@@ -409,6 +408,7 @@ bool t_cast_once_in_combat_base::accept(t_artifact_effect_visitor& visitor)
 	return visitor.visit_cast_once(*this);
 }
 
+VA(0x00549b50, 0xe0)
 bool t_skill_effect::read(std::streambuf& stream)
 {
 	if (!t_artifact_effect::read(stream))
@@ -423,6 +423,7 @@ bool t_skill_effect::accept(t_artifact_effect_visitor& visitor)
 	return visitor.visit_skill(*this);
 }
 
+VA(0x00549c40, 0xdc)
 bool t_skill_effect::write(std::streambuf& stream) const
 {
 	if (!t_artifact_effect::write(stream))
@@ -435,11 +436,11 @@ VA(0x00549d20, 0x29)
 int t_spell_charges_base::get_max_spell_points() const
 {
 	int points = m_amount * get_spell_cost(m_spell);
-	int days = m_recharge_days;
+	int points_per_round = m_points_per_round;
 
-	if (days < 1)
-		days = points;
-	return (points + days - 1) / days * days;
+	if (points_per_round < 1)
+		points_per_round = points;
+	return (points + points_per_round - 1) / points_per_round * points_per_round;
 }
 
 VA(0x00549d50, 0x126)
@@ -448,7 +449,7 @@ bool t_spell_charges_base::read(std::streambuf& stream)
 	if (!t_single_spell::read(stream))
 		return false;
 	m_spell_points = get<short>(stream);
-	m_recharge_days = get<unsigned char>(stream);
+	m_points_per_round = get<unsigned char>(stream);
 	return true;
 }
 
@@ -464,7 +465,7 @@ bool t_spell_charges_base::write(std::streambuf& stream) const
 	if (!t_single_spell::write(stream))
 		return false;
 	put<short>(stream, m_spell_points);
-	put<unsigned char>(stream, m_recharge_days);
+	put<unsigned char>(stream, m_points_per_round);
 	return true;
 }
 

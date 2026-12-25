@@ -28,11 +28,13 @@ class t_dialog_combat_creature : public t_popup_window
 public:
 	// The popup stands within the rectangle of the parent, nearer to its left side.
 	t_dialog_combat_creature(t_combat_creature const* creature, t_counted_ptr<t_battlefield> battlefield,
-	                         t_screen_point const& point, t_window* parent, t_screen_rect const& rect);
+	                         t_screen_point const& point, t_window* parent, t_screen_rect const& area);
 
 	virtual void on_close();
 
 protected:
+	virtual bool children_handle_mouse(); // the scroll bars of the spells work while the popup is open
+
 	enum
 	{
 		k_skill_count = 5,

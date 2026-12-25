@@ -199,7 +199,7 @@ class, which only returns true and leaves nothing in the release code but other 
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
 - The size of an inline function and of the last function of a unit is known to 16 bytes only.
-- An `assert` hands over its line number, which takes 3 bytes more from line 128 on. So the line can matter.
+- An `assert` hands over its line number, which takes 3 bytes more from line 128 on. `homm4 sema shape` accepts these 3 bytes.
 - Initializers are compared in order, because their numbers move with every header. Where the debug build lacks the two
   of `<string>`, the command says so: the common header is younger.
 
@@ -261,16 +261,36 @@ So `_$E20` and `_$E21` in `abbreviate_number` mean that one of its headers decla
 one `map` or `set`. The number checks our headers against the original ones, unit by unit. It says nothing about the
 code: all functions of `abbreviate_number` match without them.
 
+## What .bss says
+
+An object that reads the precompiled header with `/Yu` lists its uninitialized variables so:
+
+1. In the reverse order of their first use or definition. An `extern` alone counts for nothing; a use in an inline function of
+   a header counts. The body of a static function counts where it is defined, although its code stands behind its first user.
+2. Behind them those that the source sets to zero (`= 0`, `= false`), in the order of their definitions. A flag at the end of
+   its unit was written with `= false`.
+3. The static variable of an `inline` function is a common symbol: LINK puts all of them behind the units, from `0x00ad3a78` on.
+   So the address of a function's static variable says whether the function was `inline`.
+
+Without `/Yu`, also with `/Yc` or `/YX`, the first group has the order of a table with 1,024 places that is sorted by a hash of
+the names. A namespace has a table of its own with 256 places.
+
 ## The precompiled header
 
 **That there was one.**
 
-- Uninitialized statics. With `/Yu` they stand in memory in the reverse order of their declarations; without it, also with
-  `/Yc` or `/YX`, in the order of a table that is sorted by a hash of the names. 124 units of the original have three or more
-  statics that an initializer fills: in 119 the addresses fall from first to last, in 5 one of them stands apart, and none
-  has the order of the table. In the units with source the order fits better with `/Yu` in 31, without it in one, which has
-  two statics.
+- Uninitialized variables: with `/Yu` they have [an order](#what-bss-says) that no object without it has. 285 units of the
+  original have two or more variables that an initializer fills, and 280 of them have this order. In
+  `combat_area_shader_map`, `dialog_network_setup` and `transitions` one variable stands apart. `main_menu` and
+  `dialog_booty` have the order of an object without `/Yu`.
 - The copy constructor at `0x0063afa0` differs without it ([flow.md](../vc6/flow.md) says why).
+
+**Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
+and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
+56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and all 52 constants
+at the front of the file stand together: an anonymous namespace has a table of its own, with 256 places. By the hash of the
+names 32 of the 52 are in order; other patterns than `k_text_...` give 10 to 15, and so do random names. In these units a
+variable's address therefore tests its name.
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:

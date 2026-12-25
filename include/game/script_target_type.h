@@ -10,6 +10,7 @@
 #include <streambuf>
 
 #include "player_color.h"
+#include "script_context_type.h"
 #include "streambuf_operators.h"
 
 enum t_script_army_target
@@ -41,7 +42,7 @@ enum t_script_player_target
 	k_script_player_target_current,
 	k_script_player_target_other,
 	k_script_player_target_first_color, // one value for each color follows
-	k_script_player_target_count = k_script_player_target_first_color + k_player_color_count
+	k_script_player_target_count = k_script_player_target_first_color + k_max_players
 };
 
 // The hero itself, or all creatures of an army.
@@ -60,7 +61,7 @@ enum t_old_script_player_target
 	k_old_script_player_target_owner,
 	k_old_script_player_target_other,
 	k_old_script_player_target_first_color,
-	k_old_script_player_target_count = k_old_script_player_target_first_color + k_player_color_count
+	k_old_script_player_target_count = k_old_script_player_target_first_color + k_max_players
 };
 
 inline t_player_color get_player_color(t_script_player_target target)
@@ -164,5 +165,11 @@ inline bool read_script_target_from_map(std::streambuf& stream, int version, t_s
 {
 	return t_read_script_target_from_map_helper<t_script_stack_target>::read(stream, version, target);
 }
+
+// Whether a script of this kind has such a target.
+bool is_valid(t_script_context context, t_script_stack_target target);
+bool is_valid(t_script_context context, t_script_hero_target target);
+bool is_valid(t_script_context context, t_script_army_target target);
+bool is_valid(t_script_context context, t_script_player_target target);
 
 #endif

@@ -146,7 +146,7 @@ void t_bink_wrapper::get_dirty_screen_rects(std::list<t_screen_rect>& rects) con
 }
 
 VA(0x0058dad0, 0x353)
-bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool has_sound_track, int sound_track)
+bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound_track, int sound_track)
 {
 	DATA(0x00aa145c)
 	static int is_sound_system_set = 0;
@@ -170,10 +170,10 @@ bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool has_sound_tra
 	m_direct_sound = &get_directsound_wrapper();
 	if (is_sound_system_set == 0)
 	{
-		BinkSetSoundSystem(BinkOpenDirectSound, reinterpret_cast<unsigned int>(m_direct_sound->get_directsound_ptr()));
+		BinkSoundUseDirectSound(m_direct_sound->get_directsound_ptr());
 		is_sound_system_set = 1;
 	}
-	if (has_sound_track)
+	if (selects_sound_track)
 	{
 		BinkSetSoundTrack(sound_track);
 		m_bink = BinkOpen(m_file->get_file_handle(), BINKFILEHANDLE | BINKSNDTRACK);

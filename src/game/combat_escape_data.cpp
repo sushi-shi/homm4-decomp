@@ -47,7 +47,7 @@ void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* co
 				continue;
 			}
 			if (town != 0)
-				retreat_status[i] = k_escape_from_town;
+				retreat_status[i] = k_escape_from_town_or_to_neutral;
 		}
 
 		t_player* player = armies[i]->get_owner();
@@ -63,7 +63,7 @@ void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* co
 			continue;
 		}
 		if (surrender_status[i] == k_escape_status_count && armies[i == 0]->get_owner() == 0)
-			surrender_status[i] = k_escape_from_town;
+			surrender_status[i] = k_escape_from_town_or_to_neutral;
 
 		t_adv_map_point destination;
 

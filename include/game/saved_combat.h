@@ -6,7 +6,6 @@
 
 #include <streambuf>
 
-#include "battlefield_terrain_map.h"
 #include "combat_context.h"
 #include "combat_escape_data.h"
 #include "counted_object.h"
@@ -15,6 +14,7 @@
 class t_adventure_frame;
 class t_adventure_map;
 class t_battlefield;
+class t_battlefield_terrain_map;
 class t_combat_window;
 
 class t_saved_combat : public t_counted_object

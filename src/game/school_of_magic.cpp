@@ -297,7 +297,7 @@ float t_school_of_magic::sum_available_skill_values(t_creature_array const& army
 }
 
 VA(0x0081a540, 0x10e)
-float t_school_of_magic::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_school_of_magic::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;
@@ -340,7 +340,7 @@ t_skill_set const& t_school_of_war::get_default_available_skill_set()
 }
 
 VA(0x0081aa00, 0x10e)
-float t_school_of_war::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_school_of_war::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;

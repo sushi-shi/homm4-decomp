@@ -7,7 +7,7 @@
 class t_creature_array;
 class t_window;
 
-// The text is shown for the heroes of a player at this computer, unless it is empty.
+// The text is shown for the heroes of a player at this computer, unless the window is 0.
 void resurrect_heroes(t_creature_array& army, std::string const& text, t_window* window);
 
 #endif

@@ -269,7 +269,7 @@ inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage c
 VA(0x00402f60, 0x175)
 void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
                                             t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point,
-                                            int unknown) const
+                                            int opacity) const
 {
 	t_impl const& impl = *m_impl;
 
@@ -277,19 +277,19 @@ void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_
 	{
 		if (subimage == 0)
 		{
-			draw_subimage_helper(*this, *impl.m_highlight, time, clip, destination, point, unknown);
+			draw_subimage_helper(*this, *impl.m_highlight, time, clip, destination, point, opacity);
 			return;
 		}
 		subimage--;
 	}
 	if (subimage == 0)
 	{
-		do_draw_to(time, clip, destination, point, unknown);
+		do_draw_to(time, clip, destination, point, opacity);
 		return;
 	}
 	assert(subimage == 1);
 	assert(impl.m_flag.get() != 0);
-	draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, unknown);
+	draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, opacity);
 }
 
 VA(0x004030e0, 0x104)
@@ -586,7 +586,7 @@ void t_abstract_adv_actor::on_model_changed()
 	t_adv_actor_model const& model = get_model();
 	int                      depth = -model.get_footprint_size();
 
-	m_impl->m_flag.reset(new t_adv_object_flag(impl.m_flag_color, model.get_definition().get_flag_offset(), depth));
+	m_impl->m_flag.reset(new t_adv_object_flag(impl.m_flag_color, model.get_flag_offset(), depth));
 }
 
 VA(0x00403fc0, 0x112)
@@ -602,7 +602,7 @@ void t_abstract_adv_actor::set_flag_color(t_player_color color)
 		t_adv_actor_model const& model = get_model();
 		int                      depth = -model.get_footprint_size();
 
-		flag.reset(new t_adv_object_flag(color, model.get_definition().get_flag_offset(), depth));
+		flag.reset(new t_adv_object_flag(color, model.get_flag_offset(), depth));
 	}
 
 	t_impl& impl = *m_impl;

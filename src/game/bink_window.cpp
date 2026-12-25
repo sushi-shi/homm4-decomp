@@ -31,7 +31,7 @@ std::string get_bink_resource_name(std::string name)
 
 VA(0x0058ca10, 0x463)
 t_bink_window::t_bink_window(t_screen_point origin, std::string name, std::string loop_name, t_window* parent,
-                             int volume, bool loops, bool has_sound_track, int sound_track)
+                             int volume, bool loops, bool selects_sound_track, int sound_track)
 	: t_idle_processor(0, 20), t_window(k_opaque, parent), m_name(name), m_loop_name(loop_name)
 {
 	m_loops = loops;
@@ -46,19 +46,19 @@ t_bink_window::t_bink_window(t_screen_point origin, std::string name, std::strin
 	if (m_loops == true && loop_name.empty() && !name.empty())
 	{
 		resource_name = get_bink_resource_name(m_name);
-		open(resource_name, origin, volume, m_loops, has_sound_track, sound_track);
+		open(resource_name, origin, volume, m_loops, selects_sound_track, sound_track);
 	}
 	else if (!loop_name.empty() && name.empty())
 	{
 		m_name = m_loop_name;
 		m_loop_name = "";
 		resource_name = get_bink_resource_name(m_name);
-		open(resource_name, origin, volume, m_loops, has_sound_track, sound_track);
+		open(resource_name, origin, volume, m_loops, selects_sound_track, sound_track);
 	}
 	else
 	{
 		resource_name = get_bink_resource_name(m_name);
-		open(resource_name, origin, volume, false, has_sound_track, sound_track);
+		open(resource_name, origin, volume, false, selects_sound_track, sound_track);
 	}
 }
 
@@ -122,12 +122,12 @@ void t_bink_window::on_close()
 
 VA(0x0058d250, 0x12c)
 bool t_bink_window::open(std::string resource_name, t_screen_point const& origin, int volume, bool loops,
-                         bool has_sound_track, int sound_track)
+                         bool selects_sound_track, int sound_track)
 {
 	bool result = false;
 
 	m_bink_wrapper.set_bink_resource_name(resource_name);
-	result = m_bink_wrapper.open_bink_stream(loops, volume, has_sound_track, sound_track);
+	result = m_bink_wrapper.open_bink_stream(loops, volume, selects_sound_track, sound_track);
 
 	if (result == true)
 	{

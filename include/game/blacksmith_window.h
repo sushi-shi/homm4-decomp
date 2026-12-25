@@ -62,7 +62,7 @@ public:
 	t_blacksmith_window(t_town const* town, t_army const* army, t_adventure_frame* frame, t_window* parent);
 
 	virtual void close_dialog();
-	virtual void unknown_10(); // the materials of the player have changed
+	virtual void on_materials_changed(); // the materials of the player have changed
 
 protected:
 	void              add_to_total_cost(int amount);
@@ -112,12 +112,12 @@ protected:
 };
 
 // The dialog of the blacksmith on the map uses them, too.
-extern t_external_string const    k_hotkey_buy;
-extern t_button_cache const       k_l_arrow;
-extern t_button_cache const       k_r_arrow;
-extern t_bitmap_group_cache const k_center_box;
-extern t_bitmap_group_cache const k_layout;
-extern t_bitmap_group_cache const k_town_bitmaps[]; // the last one is not that of a town
+extern t_external_string const k_hotkey_buy;
+extern t_button_cache          k_l_arrow;
+extern t_button_cache          k_r_arrow;
+extern t_bitmap_group_cache    k_center_box;
+extern t_bitmap_group_cache    k_blacksmith_background_bitmaps;
+extern t_bitmap_group_cache    k_blacksmith_picture_bitmaps[]; // the last one is not that of a town
 
 // The images of the button are the layers whose names begin with the name.
 t_button* create_blacksmith_button(std::string const& name, t_cached_ptr<t_bitmap_group> bitmaps, t_window* parent);

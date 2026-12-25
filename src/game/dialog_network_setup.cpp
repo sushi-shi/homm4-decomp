@@ -117,12 +117,13 @@ static inline bool is_local_player(unsigned long id)
 }
 
 // Returns the next color that takes part, or -1.
-// Retail bug: the last color that is looked at does not exist.
+// Retail bug: it goes up to k_player_gray, for which is_present has no place, and reads the byte behind the array. The
+// callers stop after as many colors as take part, so they never get that far.
 static inline int find_next_color(bool const* is_present, int color)
 {
-	if (color >= k_player_color_count + 1)
+	if (color >= k_player_color_count)
 		return -1;
-	for (int i = color + 1; i < k_player_color_count + 1; i++)
+	for (int i = color + 1; i < k_player_color_count; i++)
 	{
 		if (is_present[i] == true)
 			return i;
@@ -215,7 +216,7 @@ t_network_setup::~t_network_setup()
 {
 }
 
-// Not exact: one stack slot; the original's limits are gone before the name of the picture is built, as in a block of their own.
+// Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
 VA(0x006dd4c0, 0x2f0)
 void t_network_setup::initialize(t_window* parent)
 {
@@ -232,11 +233,11 @@ void t_network_setup::initialize(t_window* parent)
 	m_guards_button = 0;
 
 	t_screen_rect        rect;
-	t_screen_rect const& limits = parent->get_client_rect();
+	t_screen_rect const* limits = &parent->get_client_rect();
 
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
-	rect += t_screen_point((limits.width() - rect.width()) / 2, (limits.height() - rect.height()) / 2);
+	rect += t_screen_point((limits->width() - rect.width()) / 2, (limits->height() - rect.height()) / 2);
 	rect.right += 5;
 	rect.bottom += 5;
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
@@ -325,7 +326,6 @@ t_screen_rect t_network_setup::find_rect(std::string const& name) const
 	return layer->get_rect();
 }
 
-// Not exact: only the choice of registers differs.
 VA(0x006ddd20, 0x33c)
 void t_network_setup::set_map_header(t_map_header const& header)
 {
@@ -399,16 +399,16 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 	std::string text;
 
 	text = k_text_loss_condition;
-	text += header.unknown_20; // that for the loss
+	text += header.loss_condition; // that for the loss
 	text += "\n\n";
 	text += k_text_win_condition;
-	text += header.unknown_30; // that for the victory
+	text += header.victory_condition; // that for the victory
 	m_conditions_window->set_text(text);
 
 	int count = 0;
 	int i;
 
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (header.is_present[i])
 			count++;
@@ -448,7 +448,7 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 		panel.reset();
 		panel.set_visible(true);
 		panel.set_color(t_player_color(color));
-		panel.set_can_be_human(header.unknown_18[color]);
+		panel.set_can_be_human(header.can_be_human[color]);
 		panel.set_team(header.teams[color]);
 		panel.clear_alignments();
 		panel.add_alignment(header.alignments[color]);
@@ -460,13 +460,13 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 		m_panels[i].set_visible(false);
 	for (i = 0; i < k_turn_limit_count; i++)
 	{
-		if (k_turn_times[i] == header.unknown_a8)
+		if (k_turn_times[i] == header.turn_duration)
 		{
 			set_turn_limit(i);
 			break;
 		}
 	}
-	m_password_button->set_pressed(header.unknown_7d);
+	m_password_button->set_pressed(header.is_password_protected);
 	set_panel_handlers();
 }
 
@@ -869,7 +869,7 @@ void t_network_setup::set_turn_limit(int index)
 {
 	if (index < 0 || index >= k_turn_limit_count)
 		return;
-	m_turn_limit = index;
+	m_turn_limit_index = index;
 
 	int         minutes = k_turn_minutes[index];
 	std::string text;
@@ -882,7 +882,7 @@ void t_network_setup::set_turn_limit(int index)
 		text = k_text_no_time_limit;
 	m_turn_limit_window->set_text(text);
 	if (m_turn_limit_scrollbar != 0)
-		m_turn_limit_scrollbar->set_position(m_turn_limit);
+		m_turn_limit_scrollbar->set_position(m_turn_limit_index);
 }
 
 VA(0x006e25f0, 0x288)
@@ -1217,7 +1217,7 @@ void t_network_setup::store_player_setup()
 {
 	unsigned long local_id = get_network_manager()->get_local_player_id();
 
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 	{
 		if (m_panels[i + 1].get_network_id() == local_id)
 		{
@@ -1252,7 +1252,7 @@ bool t_network_setup::get_guards_move() const
 VA(0x006e5530, 0xe)
 int t_network_setup::get_turn_time_limit() const
 {
-	return k_turn_times[m_turn_limit];
+	return k_turn_times[m_turn_limit_index];
 }
 
 VA(0x006e5540, 0x7)
@@ -1272,7 +1272,7 @@ bool t_network_setup::send_setup(unsigned long id)
 	put(*message, m_difficulty);
 	put(*message, m_host_id);
 	put(*message, m_guards_move);
-	put(*message, m_turn_limit);
+	put(*message, m_turn_limit_index);
 	put(*message, m_password_button->is_pressed());
 	put(*message, m_is_saved_game);
 	put(*message, m_player_count);
@@ -1285,11 +1285,11 @@ bool t_network_setup::send_setup(unsigned long id)
 	return get_network_manager()->send(id, message_ptr, false, true);
 }
 
-// Not exact: the original inlines the release of the message in front of the second return too, and the budgets before it differ.
 VA(0x006e58f0, 0x418)
 bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr)
 {
 	t_network_message* message = message_ptr;
+	bool               is_password_protected;
 
 	m_local_panel = 0;
 	if (!read_string16(*message, m_map_name))
@@ -1306,22 +1306,25 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 	*message >> m_host_id;
 	*message >> m_guards_move;
 	set_guards_move(m_guards_move);
-	*message >> m_turn_limit;
-	set_turn_limit(m_turn_limit);
-	m_password_button->set_pressed(get<bool>(*message));
+	*message >> m_turn_limit_index;
+	set_turn_limit(m_turn_limit_index);
+	*message >> is_password_protected;
+	m_password_button->set_pressed(is_password_protected);
 	*message >> m_is_saved_game;
 	create_game_type_icon();
 	*message >> m_player_count;
 
-	int i;
-
 	if (m_player_count == 0)
 	{
-		for (i = 1; i <= k_last_panel; i++)
-			m_panels[i].set_visible(false);
+		for (int i = 1; i <= k_last_panel; i++)
+		{
+			t_player_panel& panel = m_panels[i];
+
+			panel.set_visible(false);
+		}
 		return true;
 	}
-	for (i = 0; i < m_player_count; i++)
+	for (int i = 0; i < m_player_count; i++)
 	{
 		t_player_panel& panel = m_panels[i + 1];
 
@@ -1330,7 +1333,11 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 		panel.read(*message);
 	}
 	for (i = m_player_count + 1; i <= k_last_panel; i++)
-		m_panels[i].set_visible(false);
+	{
+		t_player_panel& panel = m_panels[i];
+
+		panel.set_visible(false);
+	}
 	update_player_list();
 	set_panel_handlers();
 	return true;

@@ -1,5 +1,5 @@
-// The window of a thieves' guild: a bar for each player shows how many towns it has, the experience of its armies and its
-// income.
+// The window of a thieves' guild: a bar for each player shows how many towns it has, how strong its armies and garrisons are, by
+// the experience that they are worth to an enemy, and its income.
 //
 // Evidence: the constructor (0x00887b40) and the destructor have the members; the debug map has the names of the functions.
 #ifndef THIEVES_GUILD_WINDOW_H
@@ -24,8 +24,8 @@ public:
 	t_thieves_guild_window(t_adventure_frame* frame, t_adventure_map& map);
 
 	virtual void close_dialog();
-	virtual void unknown_c();  // the armies have changed
-	virtual void unknown_14(); // the towns have changed
+	virtual void on_armies_changed(); // the armies have changed
+	virtual void on_towns_changed();  // the towns have changed
 
 protected:
 	void draw_bar(t_window* parent, t_screen_point point, int value, int maximum, t_player_color color, t_window_list& bars);

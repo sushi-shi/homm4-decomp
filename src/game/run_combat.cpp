@@ -132,12 +132,12 @@ void run_result_scripts(t_combat_context& context, t_creature_array const* losse
 
 		defending_player->inc_battle_score(score);
 	}
-	execute_hero_script(k_hero_event_killed, attacker_context, losses);
-	execute_hero_script(k_hero_event_killed, defender_context, losses);
+	execute_hero_script(k_hero_event_lose_combat, attacker_context, losses);
+	execute_hero_script(k_hero_event_lose_combat, defender_context, losses);
 	if (attacker_won(result))
-		execute_hero_script(k_hero_event_battle_won, attacker_context, losses);
+		execute_hero_script(k_hero_event_win_combat, attacker_context, losses);
 	else if (defender_won(result))
-		execute_hero_script(k_hero_event_battle_won, defender_context, losses);
+		execute_hero_script(k_hero_event_win_combat, defender_context, losses);
 }
 
 VA(0x00809df0, 0x28d)
@@ -189,7 +189,8 @@ static inline bool is_human(t_player const* player)
 	return player != 0 && !player->is_computer() && !player->is_eliminated();
 }
 
-// Not exact: the game keeps three calls of use_quick_combat and copies the destructor of the artifact list.
+// Evidence: the place of the three calls of use_quick_combat shows the order of the branches that ask for it. That each of them sets
+// has_to_ask leaves no trace in the code; without it the compiler no longer expands the destructor of the artifact list as in the game.
 VA(0x0080a080, 0xae0)
 void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick_combat)
 {
@@ -207,8 +208,8 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	t_script_context_hero            attacker_context(map, 0, attacker, attacking_player, defender, defending_player, &location);
 	t_script_context_hero            defender_context(map, 0, defender, defending_player, attacker, attacking_player, &location);
 
-	execute_hero_script(k_hero_event_unknown_0, attacker_context, 0);
-	execute_hero_script(k_hero_event_unknown_0, defender_context, 0);
+	execute_hero_script(k_hero_event_begin_combat, attacker_context, 0);
+	execute_hero_script(k_hero_event_begin_combat, defender_context, 0);
 
 	bool is_attacker_human = is_human(attacking_player);
 	bool is_defender_human = is_human(defending_player);
@@ -232,9 +233,10 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 	if (defender->empty() || defender_gives_up)
 	{
+		result = k_combat_result_defender_defeated;
+
 		t_creature_array losses[2];
 
-		result = k_combat_result_4;
 		run_result_scripts(context, losses, result);
 
 		t_artifact_list artifacts;
@@ -255,21 +257,35 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 		{
 			// A combat between computer players is always a quick one. All players who take part have to want it: the one at
 			// another computer is asked, and it is a quick one when that player does not answer.
-			bool has_to_ask = false;
+			bool has_to_ask;
 
 			if (!is_attacker_human)
 			{
 				if (!is_defender_human)
+				{
 					is_quick_combat = true;
-				else if (!is_defender_remote)
-					is_quick_combat = use_quick_combat();
-				else
+					has_to_ask = false;
+				}
+				else if (is_defender_remote)
 					has_to_ask = true;
+				else
+				{
+					is_quick_combat = use_quick_combat();
+					has_to_ask = false;
+				}
 			}
-			else if (!is_defender_human || !is_defender_remote)
+			else if (!is_defender_human)
+			{
 				is_quick_combat = use_quick_combat();
-			else
+				has_to_ask = false;
+			}
+			else if (is_defender_remote)
 				has_to_ask = use_quick_combat();
+			else
+			{
+				is_quick_combat = use_quick_combat();
+				has_to_ask = false;
+			}
 			if (has_to_ask)
 			{
 				t_counted_ptr<t_network_message> question = new t_network_message(k_message_quick_combat_question);
@@ -309,7 +325,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 			if (!is_attacker_human && !is_defender_human
 			    && (attacking_player == 0 && defending_player != 0 || attacking_player != 0 && defending_player == 0))
 			{
-				// The computer players are better than the monsters, so that they do not lose too much time with them.
+				// A computer player does more damage to neutral armies the higher the difficulty is.
 				float effectiveness = 0.0f;
 
 				switch (map->get_player_difficulty())
@@ -346,10 +362,11 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 			if (is_attacker_human || is_defender_human)
 				combat.report_results(frame);
 
+			result = combat.get_result();
+
 			t_creature_array* armies[2] = {attacker, defender};
 			t_player*         players[2] = {attacking_player, defending_player};
 
-			result = combat.get_result();
 			post_process_apply_combat_results(armies, players, combat.get_losses(), result, context.get_location(), frame,
 			                                  context.get_town());
 			run_result_scripts(context, combat.get_losses(), result);

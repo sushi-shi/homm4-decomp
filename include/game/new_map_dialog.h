@@ -77,10 +77,7 @@ public:
 	void set(t_new_map_file_info const& info);
 	void set_columns(int name_width, int size_x, int players_x, int humans_x, int allies_x, int difficulty_x, int map_type_x,
 	                 int column_width);
-	void set_highlighted(bool highlighted)
-	{
-		m_button->set_pressed(highlighted);
-	}
+	void set_highlighted(bool highlighted);
 	void set_visible(bool visible);
 
 protected:
@@ -164,7 +161,7 @@ protected:
 	t_button_group                                    m_header_buttons;
 	t_counted_ptr<t_scrollbar>                        m_scrollbar;
 	std::string                                       m_folder; // ends with a backslash
-	std::vector<t_counted_ptr<t_new_map_file_info> >  m_files;
+	std::vector<t_counted_ptr<t_new_map_file_info> >  m_folder_entries;
 	t_counted_ptr<t_bitmap_layer_window>              m_grid;
 	t_counted_ptr<t_toggle_button>                    m_humans_button;
 	t_counted_ptr<t_toggle_button>                    m_players_button;
@@ -176,8 +173,8 @@ protected:
 	t_cached_ptr<t_bitmap_group>                      m_map_type_icons;
 	bool                                              m_only_select;
 	t_counted_ptr<t_text_window>                      m_description_window;
-	t_counted_ptr<t_window>                           m_unknown_178; // not used: only the constructor sets it to 0
-	int                                               m_selected;    // among the files
+	t_counted_ptr<t_window>                           m_unknown_178;   // not used: only the constructor sets it to 0
+	int                                               m_selected_item; // among the files
 	bool                                              m_show_allies;
 	bool                                              m_show_difficulty;
 	bool                                              m_show_humans;
@@ -195,13 +192,13 @@ protected:
 
 inline t_campaign_file_header& t_new_map_dialog::get_file_header()
 {
-	assert(m_files[m_selected]->get_file_header_ptr() != 0);
-	return *m_files[m_selected]->get_file_header_ptr();
+	assert(m_folder_entries[m_selected_item]->get_file_header_ptr() != 0);
+	return *m_folder_entries[m_selected_item]->get_file_header_ptr();
 }
 
 inline std::string t_new_map_dialog::get_file_name()
 {
-	return m_folder + m_files[m_selected]->get_file_name();
+	return m_folder + m_folder_entries[m_selected_item]->get_file_name();
 }
 
 extern t_bitmap_group_cache const k_new_map_bitmaps;

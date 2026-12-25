@@ -203,7 +203,7 @@ static void tally_player_armies(t_player& player, t_final_scores& scores, t_map_
 	for (garrison = garrisons.begin(); garrison != garrisons.end(); garrison++)
 		tally_army(*garrison->get(), player, map_size, scores);
 
-	t_player::t_sanctuary_list const&          sanctuaries = player.get_sanctuaries();
+	t_player::t_sanctuary_list const&          sanctuaries = player.get_sanctuary_list();
 	t_player::t_sanctuary_list::const_iterator sanctuary;
 
 	for (sanctuary = sanctuaries.begin(); sanctuary != sanctuaries.end(); sanctuary++)
@@ -296,8 +296,8 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 		value = 0;
 	scores.resource_value = value;
 	scores.wealth_score = std::_cpp_min(int(value * k_points_per_gold[map_size]), k_maximum_wealth_score);
-	scores.percent_explored = map.get_percent_explored(team);
-	scores.exploration_score = scores.percent_explored * 12.0f;
+	scores.explored_fraction = map.get_percent_explored(team);
+	scores.exploration_score = scores.explored_fraction * 12.0f;
 	scores.map_difficulty_percent = k_map_difficulty_percent[map_difficulty];
 
 	unsigned int period = map.get_day() / 7 / k_weeks_per_period[map_size];

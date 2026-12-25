@@ -39,7 +39,7 @@ void t_adv_training_grounds::visit(t_hero* hero)
 }
 
 VA(0x00474770, 0x5d)
-float t_adv_training_grounds::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_training_grounds::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float result = 0.0f;
 	int   i;

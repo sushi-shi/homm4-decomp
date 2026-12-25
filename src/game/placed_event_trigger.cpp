@@ -24,7 +24,7 @@ int t_placed_event_base::get_version() const
 	return 1;
 }
 
-bool t_placed_event_base::is_visible_to(int player_number) const
+bool t_placed_event_base::is_visible_to(int team) const
 {
 	return false;
 }
@@ -107,7 +107,7 @@ void t_adv_object_pandoras_box::activate_trigger(t_army* army, t_adv_map_point c
 }
 
 VA(0x007dc510, 0x17)
-bool t_adv_object_pandoras_box::is_visible_to(int player_number) const
+bool t_adv_object_pandoras_box::is_visible_to(int team) const
 {
-	return t_abstract_adv_object::is_visible_to(player_number);
+	return t_abstract_adv_object::is_visible_to(team);
 }

@@ -218,7 +218,7 @@ int t_abstract_combat_creature::get_luck() const
 VA(0x0040cac0, 0xd8)
 int t_abstract_combat_creature::get_magic_resistance(t_spell spell) const
 {
-	int chance = 100 - m_magic_resistance; // that a spell works
+	int chance = 100 - m_magic_resistance; // in percent: that a spell works, or the part of its damage that gets through
 
 	if (has_ability(k_ability_spell_vulnerability))
 		return 0;
@@ -293,9 +293,9 @@ t_skill_mastery t_abstract_combat_creature::get_skill(t_skill_type skill) const
 	return m_creature_stack->get_skill(skill);
 }
 
-// Shows the creature alive, also when it is dead.
+// The flag is not handed on: a hero that is marked as dead looks dead.
 VA(0x0040cc50, 0x28)
-t_cached_ptr<t_bitmap_layer> t_abstract_combat_creature::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_abstract_combat_creature::get_portrait(int size, bool as_living) const
 {
 	return m_creature_stack->get_portrait(size, false);
 }
@@ -325,15 +325,15 @@ int t_abstract_combat_creature::get_spell_cost(t_spell spell) const
 }
 
 VA(0x0040ccd0, 0x1e)
-int t_abstract_combat_creature::get_spell_power(t_spell spell, int base) const
+int t_abstract_combat_creature::get_spell_power(t_spell spell, int number) const
 {
-	return get_spell_power(spell, get_grail_data(), base);
+	return get_spell_power(spell, get_grail_data(), number);
 }
 
 VA(0x0040ccf0, 0x1f)
-int t_abstract_combat_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const
+int t_abstract_combat_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
-	return m_creature_stack->get_spell_power(spell, grail_data, m_number);
+	return m_creature_stack->get_spell_power(spell, grail_data, m_number); // not the number that the caller gave
 }
 
 VA(0x0040cd10, 0x13)

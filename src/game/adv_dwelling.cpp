@@ -176,12 +176,12 @@ namespace
 		return choices[random(choices.size())];
 	}
 
-	int to_base_class_map_format_version(int version)
+	inline int to_base_class_map_format_version(int version)
 	{
 		return version;
 	}
 
-	int to_base_class_save_format_version(int version)
+	inline int to_base_class_save_format_version(int version)
 	{
 		if (version == 0)
 			return 0;
@@ -190,7 +190,7 @@ namespace
 		return 2;
 	}
 
-	int random_to_base_class_map_format_version(int version)
+	inline int random_to_base_class_map_format_version(int version)
 	{
 		if (version == 0)
 			return 0;
@@ -204,7 +204,7 @@ VA(0x0043c1f0, 0x1fa)
 t_adv_dwelling::t_adv_dwelling(t_creature_type type, t_player_color color)
 	: t_owned_scriptable_adv_object(create_model_name(type))
 {
-	set_initial_color(color);
+	set_player_color(color);
 	set_initial_values(type);
 }
 
@@ -280,7 +280,7 @@ bool t_adv_dwelling::write(std::streambuf& stream) const
 	return true;
 }
 
-inline void t_adv_dwelling::set_initial_values(t_creature_type type)
+void t_adv_dwelling::set_initial_values(t_creature_type type)
 {
 	t_creature_traits const& traits = get_traits(type);
 	int                      experience = g_guard_experience[traits.level - 1];
@@ -291,7 +291,7 @@ inline void t_adv_dwelling::set_initial_values(t_creature_type type)
 	m_population = traits.growth * k_population_unit;
 }
 
-inline void t_adv_dwelling::grow(int population)
+void t_adv_dwelling::grow(int population)
 {
 	m_population += population;
 }
@@ -589,7 +589,7 @@ void t_adv_dwelling::place(t_adventure_map& map, t_adv_map_point const& point)
 }
 
 VA(0x0043ed90, 0x288)
-float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 
@@ -611,14 +611,15 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 
 			if (loss >= 0.95f)
 				return 0.0f;
-			value = -lost_value;
+			value -= lost_value;
 		}
 
-		int        count = get_traits(get_creature_type()).growth * k_population_unit / 2;
+		int        growth = get_traits(get_creature_type()).growth;
+		int        count = growth * k_population_unit / 2;
 		t_creature creature(get_creature_type(), count);
+		float      result = (creature.ai_value() + value) * scale;
 
-		scale = (creature.ai_value() + value) * scale;
-		return scale;
+		return result;
 	}
 	else
 	{

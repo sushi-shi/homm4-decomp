@@ -15,10 +15,10 @@ namespace
 {
 	int const k_oldest_version = 20;
 	int const k_version_with_cut_scenes = 24;
-	int const k_version_with_unknown_64 = 25;
+	int const k_version_with_standard_victory_condition = 25;
 	int const k_version_with_carryover_description = 27;
 	int const k_version_with_expansion = 28;
-	int const k_version_with_unknown_d4 = 29;
+	int const k_version_with_multiplayer = 29;
 	int const k_current_version = 29;
 
 	int const k_team_version = 0;
@@ -45,22 +45,22 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		header.expansion = 0;
 	header.size = get<unsigned short>(stream);
 	header.level_count = get<unsigned char>(stream);
-	header.unknown_30 = get<unsigned int>(stream);
+	header.terrain_random_seed = get<unsigned int>(stream);
 	std::fill_n(header.is_present, sizeof(header.is_present), false);
 	std::fill_n(header.can_be_human, sizeof(header.can_be_human), false);
 	header.player_count = get<unsigned char>(stream);
 	header.human_player_count = 0;
-	if (header.player_count <= 0 || header.player_count > k_player_color_count)
+	if (header.player_count <= 0 || header.player_count > k_max_players)
 		return false;
 	for (i = 0; i < header.player_count; i++)
 	{
 		int color = get<unsigned char>(stream);
 
-		if (color < 0 || color >= k_player_color_count)
+		if (color < 0 || color >= k_max_players)
 			return false;
 		header.is_present[color] = true;
 		header.can_be_human[color] = get<unsigned char>(stream) != 0;
-		get<unsigned char>(stream); // whether the computer can play it
+		get<unsigned char>(stream); // not used; 0 for nearly all colors, also for those that only the computer plays
 		header.alignments[color].read(stream);
 		if (header.can_be_human[color])
 			header.human_player_count++;
@@ -88,10 +88,10 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 
 	for (team = 0; team < team_count; team++)
 	{
-		bool                              has_human = false;
-		std::bitset<k_player_color_count> members = get_bitset<k_player_color_count>(stream);
+		bool                       has_human = false;
+		std::bitset<k_max_players> members = get_bitset<k_max_players>(stream);
 
-		for (i = 0; i < k_player_color_count; i++)
+		for (i = 0; i < k_max_players; i++)
 		{
 			if (members[i])
 			{
@@ -105,7 +105,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		if (has_human)
 			header.human_team_count++;
 	}
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (header.is_present[i])
 		{
@@ -138,10 +138,10 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 	}
 	else
 		header.victory_condition = k_default_victory_condition;
-	if (header.version >= k_version_with_unknown_64)
-		header.unknown_64 = get<unsigned char>(stream) != 0;
+	if (header.version >= k_version_with_standard_victory_condition)
+		header.standard_victory_condition = get<unsigned char>(stream) != 0;
 	else
-		header.unknown_64 = true;
+		header.standard_victory_condition = true;
 	if (header.version >= k_version_with_cut_scenes)
 	{
 		if (get<unsigned char>(stream) != 0)
@@ -163,10 +163,10 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 	}
 	else
 		header.carryover_description = std::string();
-	if (header.version < k_version_with_unknown_d4)
-		header.unknown_d4 = false;
+	if (header.version < k_version_with_multiplayer)
+		header.is_multiplayer = false;
 	else
-		header.unknown_d4 = get<unsigned char>(stream) != 0;
+		header.is_multiplayer = get<unsigned char>(stream) != 0;
 	if (handler != 0)
 		handler->increment(k_progress);
 	return true;

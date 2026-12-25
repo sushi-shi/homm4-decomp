@@ -65,7 +65,7 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	}
 	m_selected_slot = -1;
 	m_army_was_shown = false;
-	m_bitmaps = k_layout.get();
+	m_bitmaps = k_blacksmith_background_bitmaps.get();
 
 	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
@@ -88,7 +88,7 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	layer = m_bitmaps->find("border");
 	window = new t_bitmap_layer_window(layer, point, background, true);
 
-	m_item_bitmaps = k_town_bitmaps[k_town_type_count].get();
+	m_item_bitmaps = k_blacksmith_picture_bitmaps[k_town_type_count].get();
 	layer = m_item_bitmaps->find("bg_picture");
 	rect = m_bitmaps->find("picture")->get_rect();
 	window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
@@ -449,7 +449,7 @@ void t_dialog_blacksmith::close_dialog()
 }
 
 VA(0x00674480, 0x14f)
-void t_dialog_blacksmith::unknown_10()
+void t_dialog_blacksmith::on_materials_changed()
 {
 	if (!is_open())
 		return;

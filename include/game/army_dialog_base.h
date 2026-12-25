@@ -53,7 +53,7 @@ public:
 	virtual void close_dialog();
 	virtual bool menu_click(int command);
 	virtual void restore(t_drag_artifact_source* window);
-	virtual void unknown_c();
+	virtual void on_armies_changed();
 	virtual void update_artifacts();
 	void         update_statistics();
 
@@ -87,23 +87,13 @@ protected:
 	{
 		return m_selected_slot;
 	}
-	t_stack_with_backpack* get_selected_stack()
-	{
-		if (m_selected_army == 0)
-			return 0;
-		if (m_selected_slot < 0)
-			return 0;
-		return dynamic_cast<t_stack_with_backpack*>(&(*m_selected_army)[m_selected_slot]);
-	}
+	t_stack_with_backpack* get_selected_stack();
 	virtual void get_transfer_costs(int& creature_cost, int& army_cost) const;
 	void         handle_selected_stack_removal();
 	void         hide_potions(t_button* button);
 	void         highlight_artifact_slots();
 	virtual bool is_restricted(bool army) const; // the army or the other creatures
-	bool         is_restricted(t_creature_array const* creatures) const
-	{
-		return is_restricted(creatures == m_army);
-	}
+	bool         is_restricted(t_creature_array const* creatures) const;
 	virtual bool key_down(t_key_event event);
 	void         move_down_clicked(t_button* button);
 	void         move_up_clicked(t_button* button);
@@ -200,6 +190,8 @@ class t_army_dialog_town : public t_army_dialog_base
 public:
 	t_army_dialog_town(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, t_creature_array* selected,
 	                   t_town* town, int slot);
+
+	virtual void on_towns_changed();
 
 protected:
 	virtual void get_artifact_pile_position(t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile);

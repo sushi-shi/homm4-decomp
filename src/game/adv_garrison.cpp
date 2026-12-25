@@ -20,7 +20,10 @@
 #include "script_targeting.h"
 #include "va.h"
 
-static t_object_registration<t_adv_garrison> g_garrison_registration(k_adv_object_garrison);
+namespace
+{
+	t_object_registration<t_adv_garrison> g_garrison_registration(k_adv_object_garrison);
+}
 
 static int const k_version = 6;
 
@@ -46,7 +49,6 @@ bool t_adv_garrison::write(std::streambuf& stream) const
 	return t_ownable_garrisonable_adv_object::write(stream);
 }
 
-// Evidence: 96.45%. The original tests the army once for its creatures and its owner, ours twice.
 VA(0x004423f0, 0x320)
 void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
@@ -88,7 +90,7 @@ void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point
 			creatures = 0;
 		}
 
-		execute_hero_script(k_hero_event_battle_won,
+		execute_hero_script(k_hero_event_win_combat,
 		                    t_script_context_hero(map.get(), 0, creatures, army_owner, this, get_owner(), 0), 0);
 		if (map->is_game_over())
 			return;
@@ -99,7 +101,7 @@ void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point
 }
 
 VA(0x00442710, 0x147)
-void t_adv_garrison::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_adv_garrison::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	t_counted_ptr<t_adventure_map> map = get_map();
 
@@ -164,8 +166,8 @@ void t_adv_garrison::right_click(t_mouse_event const& event, t_adventure_frame* 
 VA(0x00442a90, 0x9f)
 bool t_adv_garrison::blocks_army(t_creature_array const& army, t_path_search_type search_type) const
 {
-	if (search_type != k_path_search_0 && search_type != k_path_search_5 && search_type != k_path_search_4
-	    && search_type != k_path_search_2)
+	if (search_type != k_path_search_visible && search_type != k_path_search_open && search_type != k_path_search_move
+	    && search_type != k_path_search_caravan)
 		return false;
 	if (empty())
 		return false;
@@ -203,7 +205,7 @@ float t_adv_garrison::ai_activation_value_drop(t_creature_array const& army) con
 }
 
 VA(0x00442c40, 0xd6)
-float t_adv_garrison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_garrison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float scale = ai.scale_for_combat_aggression(army.get_owner(), get_owner());
 

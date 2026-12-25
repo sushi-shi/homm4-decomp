@@ -9,6 +9,7 @@
 
 #include "adventure_map.h"
 #include "compressed_filter.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "keyword_replacer.h"
@@ -259,12 +260,12 @@ bool t_high_scores::read(std::streambuf& stream)
 
 	if (version != 0)
 		return false;
-	for (i = 0; i < sizeof(m_standard_entries) / sizeof(m_standard_entries[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(m_standard_entries); i++)
 	{
 		if (!read_score_entry(stream, &m_standard_entries[i]))
 			return false;
 	}
-	for (i = 0; i < sizeof(m_campaign_entries) / sizeof(m_campaign_entries[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(m_campaign_entries); i++)
 	{
 		if (!read_score_entry(stream, &m_campaign_entries[i]))
 			return false;
@@ -358,7 +359,7 @@ void t_high_score_entry::set_score(std::string const& score)
 VA(0x00743050, 0x26)
 t_high_score_entry const* t_high_scores::get_campaign_entry(int index)
 {
-	if (index >= 0 && index < sizeof(m_campaign_entries) / sizeof(m_campaign_entries[0]))
+	if (index >= 0 && index < ELEMENTS_OF(m_campaign_entries))
 		return &m_campaign_entries[index];
 	return &m_campaign_entries[0];
 }
@@ -366,7 +367,7 @@ t_high_score_entry const* t_high_scores::get_campaign_entry(int index)
 VA(0x00743080, 0x20)
 t_high_score_entry const* t_high_scores::get_standard_entry(int index)
 {
-	if (index >= 0 && index < sizeof(m_standard_entries) / sizeof(m_standard_entries[0]))
+	if (index >= 0 && index < ELEMENTS_OF(m_standard_entries))
 		return &m_standard_entries[index];
 	return &m_standard_entries[0];
 }
@@ -393,12 +394,12 @@ bool t_high_scores::write(std::streambuf& stream) const
 	int i;
 
 	put<short>(stream, 0);
-	for (i = 0; i < sizeof(m_standard_entries) / sizeof(m_standard_entries[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(m_standard_entries); i++)
 	{
 		if (!write_score_entry(stream, &m_standard_entries[i]))
 			return false;
 	}
-	for (i = 0; i < sizeof(m_campaign_entries) / sizeof(m_campaign_entries[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(m_campaign_entries); i++)
 	{
 		if (!write_score_entry(stream, &m_campaign_entries[i]))
 			return false;
@@ -417,7 +418,7 @@ bool t_high_scores::check_high_scores(std::string const& map_name, int days, int
 
 	if (!is_standard)
 		entries = m_campaign_entries;
-	for (i = 0; i < sizeof(m_standard_entries) / sizeof(m_standard_entries[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(m_standard_entries); i++)
 	{
 		if (score > atoi(entries[i].get_score().c_str()))
 		{

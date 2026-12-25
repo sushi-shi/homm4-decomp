@@ -23,13 +23,13 @@ namespace
 	bool g_enable_flag = true;
 }
 
-DATA(0x00ac7064)
-int g_rects_seached;
 // Dead in retail (never read).
 DATA(0x00ac7060)
-int g_node_searched;
+int g_node_searched = 0;
+DATA(0x00ac7064)
+int g_rects_seached = 0;
 
-static int calcualte_quadtree_size(int levels)
+int calcualte_quadtree_size(int levels)
 {
 	int size = 0;
 
@@ -102,7 +102,9 @@ bool t_sorted_clip_list::preallocate_quadtree_nodes(int levels, t_screen_rect ar
 	int next = 0;
 	int level = 0;
 
-	if (!assign_nodes(&m_root, next, level))
+	bool result = assign_nodes(&m_root, next, level);
+
+	if (!result)
 	{
 		assert(false);
 		return false;
@@ -126,8 +128,10 @@ bool t_sorted_clip_list::assign_nodes(t_quadtree_node* node, int& next, int leve
 	node->top_right = next++;
 	node->bottom_left = next++;
 	node->bottom_right = next++;
-	if (!calcuate_quadtree_child_area(m_nodes[node->top_left].area, m_nodes[node->top_right].area,
-	                                  m_nodes[node->bottom_left].area, m_nodes[node->bottom_right].area, node->area))
+	bool result = calcuate_quadtree_child_area(m_nodes[node->top_left].area, m_nodes[node->top_right].area,
+	                                             m_nodes[node->bottom_left].area, m_nodes[node->bottom_right].area, node->area);
+
+	if (!result)
 		return false;
 	if (!assign_nodes(&m_nodes[node->top_left], next, level))
 		return false;
@@ -325,9 +329,11 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect)
 	}
 }
 
+// Evidence: 2002 took the sizes of m_rects and m_new_rects into two locals in front of the last loop; Complete's code compares directly.
 VA(0x00859340, 0x3fe)
 void t_sorted_clip_list::remove(t_screen_rect const& rect)
 {
+	bool          is_visible = true; // Dead in retail (never read).
 	int           level = 0;
 	t_screen_rect hole = rect;
 
@@ -376,7 +382,7 @@ void t_sorted_clip_list::remove(t_screen_rect const& rect)
 	}
 }
 
-static bool quadnode_intersect_with_rect(t_quadtree_node& node, t_screen_rect& rect)
+bool quadnode_intersect_with_rect(t_quadtree_node& node, t_screen_rect& rect)
 {
 	if (node.area.left < rect.right && rect.left < node.area.right && node.area.top < rect.bottom
 	    && rect.top < node.area.bottom)
@@ -650,8 +656,7 @@ inline t_quadtree_node* t_sorted_clip_list::find_insert_node(t_quadtree_node& no
 
 inline void t_sorted_clip_list::resort_all()
 {
-	int level = 0;
-
+	check_m_rects();
 	m_free_rects->clear_rect_list(m_new_rects);
 
 	std::vector<t_quadtree_node>::iterator node = m_nodes.begin();
@@ -665,6 +670,7 @@ inline void t_sorted_clip_list::resort_all()
 	}
 
 	std::list<t_screen_rect>::iterator position;
+	int                                level = 0;
 
 	for (position = m_rects.begin(); position != m_rects.end(); position++)
 	{

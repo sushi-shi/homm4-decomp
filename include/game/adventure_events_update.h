@@ -12,7 +12,7 @@ class t_adventure_event_update : public t_adventure_event_base
 public:
 	t_adventure_event_update();
 	t_adventure_event_update(t_adventure_object* object, t_level_map_point_2d position,
-	                         t_counted_ptr<t_memory_buffer_counted> old_state, bool unknown);
+	                         t_counted_ptr<t_memory_buffer_counted> old_state, bool has_new_model);
 
 	virtual void execute_event(t_adventure_map* map, t_saved_game_header const& header);
 	virtual bool read(std::streambuf& stream, int version);
@@ -25,7 +25,7 @@ private:
 	t_counted_ptr<t_memory_buffer_counted> m_old_state;
 	t_counted_ptr<t_memory_buffer_counted> m_new_state;
 	t_level_map_point_2d                   m_position;
-	bool                                   m_unknown_48;
+	bool                                   m_has_new_model;
 };
 
 #endif

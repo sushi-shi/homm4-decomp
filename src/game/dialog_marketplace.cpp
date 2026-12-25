@@ -44,10 +44,10 @@ VA(0x006c5880, 0x242)
 static t_button* create_marketplace_player_button(t_screen_point& point, t_window* parent, int material,
                                                   std::string keyword, t_help_block const& help)
 {
-	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_screen_point               origin(0, 0);
 	t_button*                    button = new t_button(point, parent);
-	t_bitmap_layer*              layer = icons->find(g_material_keywords[material]);
+	t_bitmap_layer*              layer = icons->find(k_material_keyword[material]);
 	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button, true);
 
 	set_help(window, help, keyword);
@@ -64,7 +64,7 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 	t_screen_point               offset(0, 0);
 	t_screen_point               position(0, 0);
 	t_screen_rect                rect;
-	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 
 	t_help_block const&          material_help = get_help_block("material_display");
 	t_help_block const&          help = get_help_block("marketplace");
@@ -98,17 +98,17 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		name = format_string("%s_icon", g_material_keywords[i]);
+		name = format_string("%s_icon", k_material_keyword[i]);
 		rect = m_bitmaps->find(name)->get_rect();
 		m_player_buttons[i] =
-			create_marketplace_player_button(rect.top_left(), background, i, g_material_keywords[i], help);
+			create_marketplace_player_button(rect.top_left(), background, i, k_material_keyword[i], help);
 		m_player_buttons[i]->set_click_handler(
 			add_2nd_argument(bound_handler(*this, &t_dialog_marketplace::player_material_clicked), i));
 		m_player_positions.push_back(rect.top_left() - icon_offset);
-		name = format_string("%s_icon_2", g_material_keywords[i]);
+		name = format_string("%s_icon_2", k_material_keyword[i]);
 		rect = m_bitmaps->find(name)->get_rect();
 		m_market_buttons[i] = create_marketplace_player_button(
-			rect.top_left(), background, i, format_string("%s_%s", "available", g_material_keywords[i]), help);
+			rect.top_left(), background, i, format_string("%s_%s", "available", k_material_keyword[i]), help);
 		m_market_buttons[i]->set_click_handler(
 			add_2nd_argument(bound_handler(*this, &t_dialog_marketplace::market_material_clicked), i));
 		m_market_positions.push_back(rect.top_left() - icon_offset);
@@ -159,11 +159,11 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		text_name = format_string("kingdom_%s", g_material_keywords[i]);
+		text_name = format_string("kingdom_%s", k_material_keyword[i]);
 		rect = m_bitmaps->find(text_name)->get_rect();
 		m_player_texts[i] = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 		m_player_texts[i]->set_center_horizontal(true);
-		text_name = format_string("%s_exchange", g_material_keywords[i]);
+		text_name = format_string("%s_exchange", k_material_keyword[i]);
 		rect = m_bitmaps->find(text_name)->get_rect();
 		m_rate_texts[i] = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 		m_rate_texts[i]->set_center_horizontal(true);
@@ -204,7 +204,7 @@ void t_dialog_marketplace::show_player_material_amount()
 }
 
 VA(0x006c6760, 0x3c)
-void t_dialog_marketplace::unknown_10()
+void t_dialog_marketplace::on_materials_changed()
 {
 	if (is_open())
 		show_player_material_amount();
@@ -247,7 +247,7 @@ void t_dialog_marketplace::market_material_clicked(t_button* button, int materia
 VA(0x006c5cd0, 0x49b)
 void t_dialog_marketplace::show_exchange_items()
 {
-	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_bitmap_layer*              layer;
 	t_screen_rect                rect;
 
@@ -264,14 +264,14 @@ void t_dialog_marketplace::show_exchange_items()
 	if (m_player_selected)
 	{
 		rect = m_bitmaps->find("selling_icon")->get_rect();
-		layer = icons->find(g_material_keywords[m_player_material]);
+		layer = icons->find(k_material_keyword[m_player_material]);
 		m_player_icon = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
 		set_text(m_player_text, m_player_amount);
 	}
 	if (m_market_selected)
 	{
 		rect = m_bitmaps->find("buying_icon")->get_rect();
-		layer = icons->find(g_material_keywords[m_market_material]);
+		layer = icons->find(k_material_keyword[m_market_material]);
 		m_market_icon = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
 		set_text(m_market_text, m_market_amount);
 	}

@@ -36,7 +36,7 @@ namespace
 	DATA(0x0098cbb8)
 	int const k_production[k_material_count] = { 1000, 2, 2, 1, 1, 1, 1 };
 
-	// What all mines and veins of a map give in a day counts for the prices of the marketplaces.
+	// What a mine or a vein counts for the full length of the income bars in the thieves' guild.
 	int const k_gold_income = 1000;
 	int const k_material_income = 500;
 
@@ -118,7 +118,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 
 	t_hero_keyword_replacer replacer;
 
-	replacer.add("%object_name", get_name());
+	replacer.add_keyword("%object_name", get_name());
 
 	t_hero_keyword_replacer guards_replacer;
 
@@ -168,7 +168,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 }
 
 VA(0x0079cdf0, 0x133)
-void t_mine::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_mine::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	t_counted_ptr<t_adventure_map> map = get_map();
 
@@ -188,12 +188,13 @@ void t_mine::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 	visit(army, frame, true);
 }
 
-// Dead in retail (never used): the caller still finds out who takes the mine and from whom, but nothing is done with it.
+// Dead in retail (never used): the caller still asks for the owner of the mine, who is the new one by then, and for the
+// owner of the army, but nothing is done with them.
 //
 // Evidence: retail code. At 0x0079d6b7 to 0x0079d6f0, where the message to the player is skipped, visit() calls get_owner()
 // of the army (after a test for 0), get_owner() of the mine and get_map(), last argument first, and drops all three
 // results; no call follows. The name of the function is ours.
-static inline void report_capture(t_adventure_map* map, t_player* old_owner, t_player* new_owner)
+static inline void report_capture(t_adventure_map* map, t_player* mine_owner, t_player* army_owner)
 {
 }
 
@@ -234,9 +235,9 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 			std::string             text;
 			t_hero_keyword_replacer replacer;
 
-			replacer.add("%object_name", get_name());
-			replacer.add("%material", material_text);
-			replacer.add("%the_creatures", m_guards_text);
+			replacer.add_keyword("%object_name", get_name());
+			replacer.add_keyword("%material", material_text);
+			replacer.add_keyword("%the_creatures", m_guards_text);
 
 			text = replacer(get_text(after_combat ? "defeat" : "initial"));
 
@@ -331,7 +332,7 @@ void t_mine::read_postplacement(t_adventure_map& map)
 }
 
 VA(0x0079d930, 0xce)
-float t_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 
@@ -464,7 +465,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 }
 
 VA(0x0079e5a0, 0xba)
-float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player*               player = army.get_owner();
 	t_material_array const& funds = player->ai_get_discretionary_funds();

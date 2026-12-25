@@ -332,7 +332,7 @@ bool t_single_scenario_campaign_file_header::can_choose_position() const
 
 	int human_count = 0;
 
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 	{
 		if (m_map_header->can_be_human[i])
 			human_count++;
@@ -436,9 +436,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	std::string name;
 	std::string description;
 
-	if (!read_string16(stream, name))
-		return false;
-	if (version >= 1 && !read_string16(stream, description))
+	if (!read_string16(stream, name) || version >= 1 && !read_string16(stream, description))
 		return false;
 	if (version < 2)
 	{
@@ -509,7 +507,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	return true;
 }
 
-// Lists the campaigns that must be won before this one.
+// Whether all campaigns that this one needs have been won. "missing" gets the others.
 VA(0x005aa330, 0x249)
 bool t_multi_scenario_campaign_file_header::has_required_campaigns(t_string_vector& missing) const
 {
@@ -580,7 +578,7 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 {
 	t_keyword_replacer replacer;
 
-	replacer.add("%filename", k_carryover_file_name);
+	replacer.add_keyword("%filename", k_carryover_file_name);
 	try
 	{
 		create_empty_file(k_carryover_file_name);

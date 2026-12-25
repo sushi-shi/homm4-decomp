@@ -29,7 +29,7 @@ int const k_map_version = 2;
 int const k_version = 5;
 
 // The version of the base object that belongs to a version of this one.
-int to_owned_version(int version)
+inline int to_owned_version(int version)
 {
 	return 0;
 }
@@ -77,12 +77,12 @@ bool t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf& strea
 	if (version >= 1)
 	{
 		color = get<unsigned char>(stream);
-		if (color < 0 || color >= k_player_color_count + 1)
+		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
 	else
 		color = k_player_gray;
-	set_initial_color((t_player_color)color);
+	set_player_color((t_player_color)color);
 	if (version >= 2 && color != k_player_gray)
 		m_can_remove_garrison = get<unsigned char>(stream) != 0;
 	else
@@ -337,11 +337,11 @@ bool t_ownable_garrisonable_adv_object::write_events(std::streambuf& stream) con
 }
 
 VA(0x007d51d0, 0x6e)
-bool t_ownable_garrisonable_adv_object::preplacement(t_adventure_map& map, int player_number)
+bool t_ownable_garrisonable_adv_object::preplacement(t_adventure_map& map, int pass)
 {
-	bool      result = t_owned_adv_object::preplacement(map, player_number);
+	bool      result = t_owned_adv_object::preplacement(map, pass);
 	t_player* player = map.get_player(get_player_color());
-	bool      garrison_result = t_creature_array::preplacement(map, player_number, player);
+	bool      garrison_result = t_creature_array::preplacement(map, pass, player);
 
 	return result || garrison_result;
 }

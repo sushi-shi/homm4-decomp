@@ -35,6 +35,18 @@ game_o2_ob1_mt_gx_gr = [
   "/Fpprecompiled.pch",
 ]
 
+# The same without the precompiled header: two units, see docs/matching/README.md.
+game_o2_ob2_mt_gx_gr_no_yu = [
+  "/nologo",
+  "/c",
+  "/O2",
+  "/Ob2",
+  "/GX",
+  "/GR",
+  "/MT",
+  "/DNDEBUG",
+]
+
 # The same for the one source that makes the precompiled header.
 game_o2_ob2_mt_gx_gr_yc = [
   "/nologo",
@@ -76,6 +88,7 @@ game_od_gz_mtd_gx_gr = [
 # What the debug build used in place of each set of flags.
 [debug]
 game_o2_ob2_mt_gx_gr = "game_od_gz_mtd_gx_gr"
+game_o2_ob2_mt_gx_gr_no_yu = "game_od_gz_mtd_gx_gr"
 game_o2_ob1_mt_gx_gr = "game_od_gz_mtd_gx_gr"
 game_o2_ob2_mt_gx_gr_yc = "game_od_gz_mtd_gx_gr"
 zlib_o2_mt_fastcall_c = "zlib_o2_mt_fastcall_c"
@@ -2406,7 +2419,7 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "dialog_booty"
 source = "src/game/dialog_booty.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
+flags = "game_o2_ob2_mt_gx_gr_no_yu"
 
 [[unit]]
 unit = "dialog_teleporter_entrance"
@@ -2631,7 +2644,7 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "main_menu"
 source = "src/game/main_menu.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
+flags = "game_o2_ob2_mt_gx_gr_no_yu"
 
 [[unit]]
 unit = "buy_building_detail"

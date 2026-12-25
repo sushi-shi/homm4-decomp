@@ -12,6 +12,7 @@
 #include "artifact_type.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "hero_class.h"
 #include "keyword_replacer.h"
@@ -371,9 +372,9 @@ static t_artifact_effect* get_magic_weapon(int amount, int additional_bonus, int
 }
 
 VA(0x006602d0, 0x73)
-static t_artifact_effect* get_spell_charges(t_spell spell, int charges, int recharge_days)
+static t_artifact_effect* get_spell_charges(t_spell spell, int charges, int points_per_round)
 {
-	return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, recharge_days);
+	return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, points_per_round);
 }
 
 VA(0x00660350, 0x6f)
@@ -739,7 +740,7 @@ static t_artifact_trait<t_artifact_type> get_ring_of_light()
 {
 	t_artifact_trait<t_artifact_type> result;
 
-	result << get_magic_weapon(10, 0, 1, true, true, k_damage_unknown_0);
+	result << get_magic_weapon(10, 0, 1, true, true, k_damage_normal);
 
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_power>(k_artifact_target_owner, 25);
@@ -769,7 +770,7 @@ static t_artifact_trait<t_artifact_type> get_tiger_helm()
 	t_artifact_trait<t_artifact_type> result;
 
 	result << get_defense(true, true, k_artifact_target_owner, 50);
-	result << get_magic_weapon(5, 0, 1, true, true, k_damage_unknown_0);
+	result << get_magic_weapon(5, 0, 1, true, true, k_damage_normal);
 	result << get_ability(k_ability_first_strike_immunity);
 	result << get_combined_effect(2);
 	return result;
@@ -1215,7 +1216,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 			<< get_cast_once_in_combat(k_spell_celestial_armor, k_artifact_target_owner, 300)
 			<< get_combined_effect(4)};
 
-	count = sizeof(k_definitions) / sizeof(k_definitions[0]);
+	count = ELEMENTS_OF(k_definitions);
 	return k_definitions;
 }
 
@@ -1270,7 +1271,7 @@ t_artifact get_scroll_artifact(t_spell spell)
 	int                               level = get_spell_level(spell);
 	t_keyword_replacer                replacer;
 
-	replacer.add("%spell_name", spell_name);
+	replacer.add_keyword("%spell_name", spell_name);
 	result.set_name(replacer(get_name(k_artifact_scroll, false)));
 	result.set_name_with_article(replacer(get_name(k_artifact_scroll, true)));
 	result.set_help_text(replacer(get_help_text(k_artifact_scroll)));
@@ -1290,7 +1291,7 @@ t_artifact get_parchment(t_spell spell)
 	int                               level = get_spell_level(spell);
 	t_keyword_replacer                replacer;
 
-	replacer.add("%spell_name", spell_name);
+	replacer.add_keyword("%spell_name", spell_name);
 	trait << get_parchment_effect(spell);
 	result.set_name(replacer(get_name(k_artifact_parchment, false)));
 	result.set_name_with_article(replacer(get_name(k_artifact_parchment, true)));
@@ -1484,7 +1485,7 @@ static t_artifact_trait<t_hero_class> const* get_class_definitions(int& count)
 		t_artifact_trait<t_hero_class>(k_hero_class_demonologist, get_demonary(50)),
 		t_artifact_trait<t_hero_class>(k_hero_class_warlock, get_mana(10, 1))};
 
-	count = sizeof(k_class_definitions) / sizeof(k_class_definitions[0]);
+	count = ELEMENTS_OF(k_class_definitions);
 	return k_class_definitions;
 }
 

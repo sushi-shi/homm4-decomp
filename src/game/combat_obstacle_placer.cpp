@@ -50,7 +50,7 @@ t_char_ptr_pair const k_frequency_keywords[] = {
 };
 
 DATA(0x00aaa3c8)
-t_enum_map<t_frequency_type> const k_frequency_keyword_map(
+t_enum_map<t_frequency_type> k_frequency_keyword_map(
 	k_frequency_keywords, k_frequency_keywords + sizeof(k_frequency_keywords) / sizeof(k_frequency_keywords[0]), k_frequency_count,
 	t_frequency_type(-1));
 
@@ -74,6 +74,16 @@ enum t_weight_section
 };
 
 static void read_weights(t_obstacle_weighting* weights);
+
+t_obstacle_placer_data::t_obstacle_placer_data()
+{
+	unknown_1 = false;
+	is_queued = false;
+	allows_obstacles = true;
+	chance = 20;
+	memset(adjacent, 0, sizeof(adjacent));
+	memset(overlap, 0, sizeof(overlap));
+}
 
 VA(0x00608A70, 0x28D)
 std::vector<t_combat_header_obstacle_data> const& get_obstacle_data()
@@ -259,7 +269,7 @@ void t_combat_obstacle_placer::clear_rect(t_map_rect_2d const& rect)
 
 			t_obstacle_placer_data& data = m_map.get(point);
 
-			data.is_free = false;
+			data.allows_obstacles = false;
 
 			t_battlefield_cell const&            cell = m_battlefield.get_cell(point);
 			t_combat_object_list const&          objects = cell.get_objects();
@@ -397,11 +407,13 @@ void t_combat_obstacle_placer::cut_path(int width)
 	t_map_point_2d end;
 
 	start.row = k_combat_start_position[0][0][0].row;
-	start.column = m_battlefield.get_random(k_combat_start_position[0][0][0].column, k_combat_start_position[0][0][6].column, 0, 0, 31);
+	start.column = m_battlefield.get_random()(k_combat_start_position[0][0][0].column,
+	                                            k_combat_start_position[0][0][6].column, 0, 0, 31);
 	end.row = k_combat_start_position[0][1][0].row;
 	if (m_is_siege)
 		end.row = m_castle_row + 4;
-	end.column = m_battlefield.get_random(k_combat_start_position[0][1][0].column, k_combat_start_position[0][1][6].column, 0, 0, 32);
+	end.column = m_battlefield.get_random()(k_combat_start_position[0][1][0].column,
+	                                            k_combat_start_position[0][1][6].column, 0, 0, 32);
 	cut_path(start, end, width);
 }
 
@@ -416,7 +428,8 @@ void t_combat_obstacle_placer::cut_paths()
 		t_map_point_2d end;
 
 		start.row = k_combat_start_position[0][0][0].row;
-		start.column = m_battlefield.get_random(k_combat_start_position[0][0][0].column, k_combat_start_position[0][0][6].column, 0, 0, 33);
+		start.column = m_battlefield.get_random()(k_combat_start_position[0][0][0].column,
+	                                            k_combat_start_position[0][0][6].column, 0, 0, 33);
 		end.row = m_castle_row + 3;
 		end.column = m_battlefield.get_gate_position().column + 3;
 		cut_path(start, end, 7);
@@ -445,7 +458,7 @@ void t_combat_obstacle_placer::push_points(t_map_rect_2d const& rect, int distan
 	}
 }
 
-inline void t_combat_obstacle_placer::push_points(t_map_point_2d const& point, int distance)
+void t_combat_obstacle_placer::push_points(t_map_point_2d const& point, int distance)
 {
 	t_map_rect_2d rect(point.row, point.column, point.row + 1, point.column + 1);
 
@@ -477,7 +490,7 @@ int t_combat_obstacle_placer::get_weight(t_combat_object_model_base const& model
 
 			t_obstacle_placer_data const& data = m_map.get(point);
 
-			if (model.blocks_movement() && !data.is_free)
+			if (model.blocks_movement() && !data.allows_obstacles)
 				return 0;
 
 			t_battlefield_cell const& cell = m_battlefield.get_cell(point);
@@ -579,8 +592,9 @@ VA(0x0060A3B0, 0x2C8)
 void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 {
 	t_obstacle_placer_data& data = m_map.get(point);
+	int                     roll = m_battlefield.get_random()(1000, point.row, point.column, 35);
 
-	if (m_battlefield.get_random(point.row, point.column, 35) % 1000 >= data.chance || !data.is_free)
+	if (roll >= data.chance || !data.allows_obstacles)
 	{
 		push_points(point, 1);
 		return;
@@ -629,7 +643,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 		return;
 	}
 
-	int number = m_battlefield.get_random(point.row, point.column, 34) % total;
+	int number = m_battlefield.get_random()(total, point.row, point.column, 34);
 
 	for (place = weights.begin(); place != stop; place++)
 	{
@@ -641,7 +655,8 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	place_obstacle(choice.data->name, point);
 }
 
-// Not exact: the 2002 build adds t_map_point_2d(7, 7) to the corner, and calls four more functions after find_obstruction.
+// Not exact: VC6 copies more functions into the last part than in the original. The 2002 build has four more calls here,
+// from the finder on; Complete's code shows nothing of them, not even the zeros that another point would store.
 VA(0x0060A680, 0x469)
 void t_combat_obstacle_placer::execute()
 {
@@ -672,7 +687,12 @@ void t_combat_obstacle_placer::execute()
 		return;
 
 	t_combat_obstruction_finder finder(m_battlefield, m_is_siege);
+	// offset and last_offset are not used; their names and this reading are ours. Evidence: the distances between the calls of
+	// the 2002 build, which makes three points here and, as we read it, also ends the loop when the offset from the last point
+	// is the same as before. The game compares the points only.
+	t_map_point_2d              offset;
 	t_map_point_2d              last_point(-1, -1);
+	t_map_point_2d              last_offset(-1, -1);
 
 	while (finder.find_obstruction(point))
 	{
@@ -689,8 +709,7 @@ void t_combat_obstacle_placer::execute()
 			t_map_rect_2d rect;
 
 			rect.top_left = path[i];
-			rect.bottom_right.row = rect.top_left.row + 7;
-			rect.bottom_right.column = rect.top_left.column + 7;
+			rect.bottom_right = rect.top_left + t_map_point_2d(7, 7);
 			clear_rect(rect);
 		}
 		finder.seed(path.back());

@@ -8,6 +8,8 @@
 
 #include <string>
 
+#include "script_context_type.h"
+
 enum t_script_numeric_expression_type
 {
 	k_expression_creatures_in_army,
@@ -69,5 +71,8 @@ std::string const& get_keyword(t_script_boolean_expression_type type);
 // The type for a keyword in upper or lower case, or a value outside the enumeration.
 t_script_numeric_expression_type get_script_numeric_expression_type(std::string const& keyword);
 t_script_boolean_expression_type get_script_boolean_expression_type(std::string const& keyword);
+// Whether the editor offers the expression to a script of this kind.
+bool available(t_script_numeric_expression_type type, t_script_context context);
+bool available(t_script_boolean_expression_type type, t_script_context context);
 
 #endif

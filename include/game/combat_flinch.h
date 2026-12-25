@@ -18,10 +18,10 @@ class t_combat_flinch : public t_handler_base_1<t_combat_creature&>
 {
 public:
 	t_combat_flinch(t_combat_creature& attacker, t_attackable_object& target, t_combat_action_message const& message,
-	                bool is_retaliation)
+	                bool only_check_robe)
 		: m_attacker(attacker), m_message(message)
 	{
-		add(target, is_retaliation);
+		add(target, only_check_robe);
 	}
 
 	void add(t_attackable_object& target, bool only_check_robe);

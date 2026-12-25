@@ -40,6 +40,8 @@ namespace mini_map_renderer_details
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
+		// Evidence: 2002 has it as an ordinary function in front of add_renderer. Complete, which added the third member, is
+		// inline here: with the ordinary one the state of the unwinding is stored before the members and not behind them.
 		t_internal_map_data(t_abstract_adventure_map const& adventure_map) : m_map(adventure_map)
 		{
 		}
@@ -156,7 +158,7 @@ namespace
 	}
 
 	// Keeps the colors of the terrains in the layout of the screen.
-	class t_terrain_color_table_maintainer : public t_pixel_mask_viewer
+	class t_terrain_color_table_maintainer : private t_pixel_mask_viewer
 	{
 	public:
 		t_terrain_color_table_maintainer(unsigned short* (&color_table)[k_terrain_count]);
@@ -196,9 +198,9 @@ namespace
 		build_color_table();
 	}
 
-	t_pixel_24 const (&get_player_color_source_table())[k_player_color_count + 1]
+	t_pixel_24 const (&get_player_color_source_table())[k_player_color_count]
 	{
-		static t_pixel_24 const color_table[k_player_color_count + 1] =
+		static t_pixel_24 const color_table[k_player_color_count] =
 		{
 			t_pixel_24(0xe6, 0x3c, 0x3c),
 			t_pixel_24(0x16, 0x33, 0xe0),
@@ -213,20 +215,20 @@ namespace
 	}
 
 	// Keeps the colors of the players in the layout of the screen.
-	class t_player_color_table_maintainer : public t_pixel_mask_viewer
+	class t_player_color_table_maintainer : private t_pixel_mask_viewer
 	{
 	public:
-		t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count + 1]);
+		t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count]);
 
 	private:
 		void         build_color_table();
 		virtual void on_pixel_masks_changed();
 
-		unsigned short (&m_color_table)[k_player_color_count + 1];
+		unsigned short (&m_color_table)[k_player_color_count];
 	};
 
 	VA(0x0079f560, 0x193)
-	t_player_color_table_maintainer::t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count + 1])
+	t_player_color_table_maintainer::t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count])
 		: m_color_table(color_table)
 	{
 		build_color_table();
@@ -234,10 +236,10 @@ namespace
 
 	void t_player_color_table_maintainer::build_color_table()
 	{
-		static t_pixel_24 const (&source_table)[k_player_color_count + 1] = get_player_color_source_table();
+		static t_pixel_24 const (&source_table)[k_player_color_count] = get_player_color_source_table();
 		t_player_color color;
 
-		for (color = k_player_red; color < k_player_color_count + 1; enum_incr(color))
+		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
 			m_color_table[color] = convert_to_16_bit(source_table[color]);
 	}
 
@@ -305,7 +307,7 @@ namespace
 		assert(color >= 0 && color < k_player_color_count);
 
 		DATA(0x00ad3dc0)
-		static unsigned short player_color_table[k_player_color_count + 1];
+		static unsigned short player_color_table[k_player_color_count];
 		static t_player_color_table_maintainer const k_maintainer(player_color_table);
 
 		return player_color_table[color];

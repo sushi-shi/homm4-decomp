@@ -112,7 +112,7 @@ int t_abstract_combat_object::get_depth() const
 
 bool t_abstract_combat_object::blocks_movement() const
 {
-	return false;
+	return true;
 }
 
 bool t_abstract_combat_object::is_quicksand() const
@@ -168,7 +168,7 @@ void t_abstract_combat_object::on_moving()
 }
 
 VA(0x0040f610, 0x3)
-void t_abstract_combat_object::on_moved(bool teleported)
+void t_abstract_combat_object::on_moved(bool cell_changed)
 {
 }
 

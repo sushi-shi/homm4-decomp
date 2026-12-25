@@ -28,7 +28,7 @@ bool t_campaign_position_choice::read(std::streambuf& stream)
 	if (!read_string16(stream, m_text))
 		return false;
 	m_maximum_count = get<unsigned char>(stream);
-	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
+	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
 		clear_custom_text(color);
 		m_positions[color].is_enabled = get<char>(stream) != 0;
@@ -57,7 +57,7 @@ void t_campaign_position_choice::clear()
 	m_is_enabled = false;
 	m_text.erase();
 	m_maximum_count = 1;
-	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
+	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
 		m_positions[color].is_enabled = false;
 		m_positions[color].portrait = -1;

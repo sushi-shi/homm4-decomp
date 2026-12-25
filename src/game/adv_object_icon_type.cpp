@@ -47,12 +47,14 @@ namespace
 		k_adv_object_icon_sulfur, k_adv_object_icon_mercury, k_adv_object_icon_gems,
 	};
 
-	inline t_adv_object_type_info const* get_adv_object_type_info_table()
+	typedef t_adv_object_type_info const t_adv_object_type_info_table[k_adv_object_type_count];
+
+	t_adv_object_type_info_table& get_adv_object_type_info_table()
 	{
 		DATA(0x00a8f168)
 		static t_adv_object_type_info table[k_adv_object_type_count];
 		DATA(0x00a8f4b1)
-		static bool is_initialized;
+		static bool is_initialized = false;
 
 		if (!is_initialized)
 		{
@@ -74,8 +76,8 @@ VA(0x0044b790, 0xc5)
 t_adv_object_icon_type get_icon_type(t_qualified_adv_object_type const& type)
 {
 	DATA(0x00a8f160)
-	static t_adv_object_type_info const* type_info_table = get_adv_object_type_info_table();
-	t_adv_object_type_info const&        info = type_info_table[type.get()];
+	static t_adv_object_type_info_table& type_info_table = get_adv_object_type_info_table();
+	t_adv_object_type_info const&         info = type_info_table[type.get()];
 
 	if (info.subtype_icon_types == 0)
 		return info.icon_type;

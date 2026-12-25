@@ -112,7 +112,7 @@ void t_adv_mages_chest::right_click(t_mouse_event const& event, t_adventure_fram
 }
 
 VA(0x00444700, 0x1f)
-float t_adv_mages_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_mages_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	return army.get_owner()->ai_get_artifact_value(k_artifact_minor);
 }
@@ -154,12 +154,12 @@ namespace
 	t_object_registration<t_adv_skeleton> k_skeleton_registration(k_adv_object_corpse);
 }
 
-VA(0x004447f0, 0x15)
 void t_adv_shipwreck_survivor::initialize(t_adventure_map& map)
 {
 	m_artifact = map.get_random_artifact(k_artifact_treasure);
 }
 
+VA(0x004447f0, 0x15)
 void t_adv_skeleton::initialize(t_adventure_map& map)
 {
 	m_artifact = map.get_random_artifact(k_artifact_treasure);

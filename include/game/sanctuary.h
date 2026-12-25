@@ -1,4 +1,5 @@
-// A sanctuary, in which an army is safe. Whoever wants to stay longer than a day pays for each day.
+// A sanctuary, in which an army is safe. It pays 200 gold when it goes in and for each further
+// day. Who cannot pay is put out.
 //
 // Evidence: every function of the class; read (0x0080BA00) and write show that the bytes of the players are its only data.
 #ifndef SANCTUARY_H
@@ -31,12 +32,14 @@ public:
 	virtual void            left_double_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual void            on_begin_turn();
 	virtual void            on_end_turn();
+	virtual void            on_event_record_start();
 	virtual void            place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual void            process_new_day();
 	virtual bool            read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual void            read_postplacement(t_adventure_map& map);
 	virtual void            right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual void            set_owner(int player_number);
+	virtual void            update_state();
 	virtual bool            write(std::streambuf& stream) const;
 
 	virtual void dump_visitors(); // the army leaves
@@ -44,7 +47,7 @@ public:
 protected:
 	virtual int compute_scouting_range() const;
 
-	bool m_paid[k_player_color_count]; // today, for each player
+	bool m_paid[k_max_players]; // today, for each player
 };
 
 // Its visitors leave by ship.

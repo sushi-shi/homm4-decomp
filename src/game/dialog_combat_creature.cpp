@@ -363,6 +363,11 @@ void t_dialog_combat_creature::on_close()
 	t_popup_window::on_close();
 }
 
+bool t_dialog_combat_creature::children_handle_mouse()
+{
+	return true;
+}
+
 void t_dialog_combat_creature::close_click(t_button* button)
 {
 	close(true);

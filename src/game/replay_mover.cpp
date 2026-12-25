@@ -27,6 +27,11 @@ void t_replay_mover::activate_trigger()
 {
 }
 
+// Dead in retail (never called): it does not replace t_army_mover::expend_movement, which takes a number.
+void t_replay_mover::expend_movement(t_adv_map_point const& point, t_direction direction)
+{
+}
+
 void t_replay_mover::mark_eluded_armies()
 {
 }

@@ -111,7 +111,7 @@ enum
 DATA(0x00a71514)
 static char const* k_player_name_value = "Multiplayer_Player_Name";
 DATA(0x00a71518)
-static char const* k_gamespy_key = "Software\\GameSpy\\GameSpyArcade";
+static char const* k_gamespy_key = "Software\\GameSpy\\GameSpy Arcade";
 DATA(0x00a7151c)
 static char const* k_intro_names[k_expansion_version_count] = {"intro", "storm_intro", "wow_intro"};
 DATA(0x00a71528)
@@ -141,7 +141,7 @@ static t_bitmap_raw_cache const k_background_1280("menu.main.1280");
 namespace
 {
 // Finds the name of a map or campaign that the player has chosen. A campaign of the game itself has none.
-class t_campaign_file_name_getter : public t_campaign_file_ref_accessor
+class t_campaign_file_name_getter : private t_campaign_file_ref_accessor
 {
 public:
 	std::string operator()(t_campaign_file_ref const& file);
@@ -275,7 +275,8 @@ static t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> ma
 	return 0;
 }
 
-// The setups say who sits at which computer. The computer with the first human player moves those of the computer.
+// The setups say who sits at which computer. A computer player is moved by the machine of the last human player before it, or
+// by that of the first human if there is none before it.
 VA(0x0076b630, 0x1ce)
 void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
 {
@@ -436,7 +437,7 @@ bool check_carryin_data(t_campaign_file_header& header)
 	{
 		t_keyword_replacer replacer;
 
-		replacer.add("%campaign_name", header.get_name());
+		replacer.add_keyword("%campaign_name", header.get_name());
 		for (std::vector<std::string>::iterator it = missing.begin(); it != missing.end(); it++)
 			replacer.add_to_list("%other_campaigns", std::distance(missing.begin(), it) + 1, *it);
 		ok_dialog(replacer(k_text_carryin_data_not_available), true, "", false);
@@ -453,7 +454,7 @@ std::vector<t_player_setup> create_default_player_setup_vector(t_map_header cons
 	std::vector<t_player_setup> result;
 	bool                        has_human = false;
 
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 	{
 		if (!header.is_present[i])
 			continue;
@@ -502,20 +503,22 @@ namespace
 class t_item_locker
 {
 public:
-	t_item_locker(t_main_menu::t_item* items, int index)
-		: m_items(items)
-	{
-		for (int i = 0; i < t_main_menu::k_item_count; i++)
-		{
-			items[i].set_selected(i == index);
-			items[i].lock(true);
-		}
-	}
+	t_item_locker(t_main_menu::t_item* items, int index);
 	~t_item_locker();
 
 private:
 	t_main_menu::t_item* m_items;
 };
+
+t_item_locker::t_item_locker(t_main_menu::t_item* items, int index)
+	: m_items(items)
+{
+	for (int i = 0; i < t_main_menu::k_item_count; i++)
+	{
+		items[i].set_selected(i == index);
+		items[i].lock(true);
+	}
+}
 
 VA(0x0076c950, 0x35)
 t_item_locker::~t_item_locker()
@@ -571,6 +574,30 @@ t_main_menu::t_item::t_item()
 	m_unknown_c = 0;
 	m_text = 0;
 	m_is_locked = false;
+}
+
+void t_main_menu::t_item::set(t_button* button, t_text_window* text)
+{
+	m_button = button;
+	m_text = text;
+	m_is_locked = false;
+}
+
+void t_main_menu::t_item::set_visible(bool is_visible)
+{
+	if (m_button != 0)
+		m_button->set_visible(is_visible);
+	if (m_unknown_0 != 0)
+		m_unknown_0->set_visible(is_visible);
+	if (m_unknown_c != 0)
+		m_unknown_c->set_visible(is_visible);
+	if (m_text != 0)
+		m_text->set_visible(is_visible);
+}
+
+void t_main_menu::t_item::lock(bool is_locked)
+{
+	m_is_locked = is_locked;
 }
 
 VA(0x0076cbd0, 0x1b)
@@ -640,10 +667,10 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 		if (name == end)
 			return;
 		m_game_info = new t_network_game_info;
-		m_game_info->m_max_players = k_player_color_count;
+		m_game_info->m_max_players = k_max_players;
 		m_game_info->m_session_name = "GameSpy Server";
 		m_game_info->m_player_name = name->second;
-		m_game_info->m_unknown_1c = false;
+		m_game_info->m_is_lan = false;
 		m_game_info->m_port = k_tcp_ip_port;
 
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
@@ -682,6 +709,12 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 		host.set_port(k_tcp_ip_port);
 		net_join(player_name, host, "");
 	}
+}
+
+void t_main_menu::select(int index)
+{
+	for (int i = 0; i < k_item_count; i++)
+		m_items[i].set_selected(i == index);
 }
 
 VA(0x0076d9b0, 0x252)
@@ -846,13 +879,13 @@ void t_main_menu::start_tutorial()
 	t_counted_ptr<t_window> parent = get_parent();
 	std::string             path;
 
+	// Dead in retail (never read): the path. The tutorial comes from the archive of the game.
 	path = get_current_folder();
 	if (path[path.length() - 1] != '\\')
 		path += '\\';
 	path += "maps\\tutorial.h4c";
 
-	// Retail bug: the path is not used. The reference is that of the first campaign of the game.
-	t_campaign_file_ref                                   ref(static_cast<t_standard_campaign_id>(0));
+	t_campaign_file_ref                                   ref(k_standard_campaign_tutorial);
 	t_counted_ptr<t_single_scenario_campaign_file_header> header = create_single_scenario_campaign_file_header(ref, 0);
 
 	if (header == 0)
@@ -939,7 +972,7 @@ void t_main_menu::launch_game(t_counted_ptr<t_adventure_map> map)
 }
 
 VA(0x0076f7a0, 0x1a3)
-void t_main_menu::start_new_game(bool unknown)
+void t_main_menu::start_new_game(bool)
 {
 	t_counted_ptr<t_window>        parent = get_parent();
 	t_counted_ptr<t_adventure_map> map;
@@ -1048,8 +1081,8 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 	t_game_application::set_cursor_visible(false);
 	try
 	{
-		map = new t_adventure_map(header.size, header.level_count, header.unknown_78, header.difficulty, header.unknown_a8,
-		                          header.guards_can_move, header.unknown_b0);
+		map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration,
+		                          header.guards_can_move, header.expansion);
 		success = map->read(filter, handler, players);
 	}
 	catch (t_adventure_map::t_read_failure_no_message&)
@@ -1176,7 +1209,7 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	t_map_header const&         map_header = header->get_map_header(map->get_map_number());
 	std::vector<t_player_setup> setups;
 
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 	{
 		if (!map_header.is_present[i])
 			continue;
@@ -1253,7 +1286,7 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 		bool                has_human = false;
 		int                 i;
 
-		for (i = 0; !has_human && i < k_player_color_count; i++)
+		for (i = 0; !has_human && i < k_max_players; i++)
 		{
 			t_player_color color = static_cast<t_player_color>(i);
 
@@ -1262,7 +1295,7 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 		}
 		if (has_human)
 		{
-			for (i = 0; i < k_player_color_count; i++)
+			for (i = 0; i < k_max_players; i++)
 			{
 				t_player_color                        color = static_cast<t_player_color>(i);
 				std::vector<t_player_setup>::iterator it;
@@ -1490,7 +1523,7 @@ void t_main_menu::host_game(bool is_lan)
 	if (result == 0)
 		return;
 	m_game_info = dialog->get_game_info();
-	m_game_info->m_unknown_1c = is_lan;
+	m_game_info->m_is_lan = is_lan;
 	net_host(result == t_host_game::k_result_new_game);
 }
 
@@ -1503,7 +1536,7 @@ void t_main_menu::net_host(bool is_new_game)
 
 	try
 	{
-		if (!game_info->m_unknown_1c)
+		if (!game_info->m_is_lan)
 		{
 			get_network_manager()->set_max_payload(k_tcp_ip_payload);
 			address.reset(new t_network_address(k_network_protocol_tcp_ip));
@@ -1560,7 +1593,7 @@ void t_main_menu::net_host(bool is_new_game)
 		}
 
 		t_counted_ptr<t_network_setup> setup =
-			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_unknown_1c);
+			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_is_lan);
 
 		manager->set_accepting_players(true);
 		if (!setup->run_modal(false))
@@ -1598,8 +1631,8 @@ void t_main_menu::net_host(bool is_new_game)
 			ok_dialog(k_text_old_version, true, "", false);
 			return;
 		}
-		description.set_application_data(header.map_name, header.description, header.player_count, has_password,
-		                                 header.unknown_b0);
+		description.set_application_data(header.map_name, header.description, header.map_difficulty, has_password,
+		                                 header.expansion);
 		if (!manager->start_host(m_game_info->m_player_name, description, *address))
 		{
 			get_network_manager()->terminate();
@@ -1608,7 +1641,7 @@ void t_main_menu::net_host(bool is_new_game)
 		}
 
 		t_counted_ptr<t_network_setup> setup =
-			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_unknown_1c);
+			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_is_lan);
 
 		manager->set_accepting_players(true);
 		if (!setup->run_modal(false))
@@ -1643,16 +1676,16 @@ void t_main_menu::replay_intro_clicked(t_expansion_version version)
 	stop_music();
 
 	t_cinematic_window* window = new t_cinematic_window(t_window::get_main_window());
-	bool                has_sound_track = false;
+	bool                selects_sound_track = false;
 	int                 sound_track = 0;
 
 	if (k_text_cinematic_sound_track.c_str() != 0)
 	{
 		sound_track = atoi(k_text_cinematic_sound_track.c_str());
-		has_sound_track = true;
+		selects_sound_track = true;
 	}
 	window->init_bink(window, k_intro_names[version], std::string(), *k_intro_texts[version], k_intro_frames[version],
-	                  has_sound_track, sound_track);
+	                  selects_sound_track, sound_track);
 	window->run_modal(true);
 	set_visible(true);
 	play_music(music);
@@ -1699,15 +1732,15 @@ void t_main_menu::settings_clicked()
 	switch (dialog->get_resolution())
 	{
 	case 800:
-		::set_resolution(800, 600, true, dialog->is_full_screen());
+		::set_resolution(800, 600, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 800, 600), true);
 		break;
 	case 1024:
-		::set_resolution(1024, 768, true, dialog->is_full_screen());
+		::set_resolution(1024, 768, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 1024, 768), true);
 		break;
 	case 1280:
-		::set_resolution(1280, 1024, true, dialog->is_full_screen());
+		::set_resolution(1280, 1024, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 1280, 1024), true);
 		break;
 	}

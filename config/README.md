@@ -12,6 +12,9 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `symbols/units.tsv` | the debug map's objects in link order | `homm4 import-symbols` |
 | `symbols/shapes.tsv` | sizes of the debug build's functions and the offsets of their calls: `unit kind size name calls` | `homm4 import-symbols` |
 | `symbols/variables.tsv` | the debug build's variables, and the conditions of the asserts in its headers: `unit kind size name` | `homm4 import-symbols` |
+| `inlines/game.tsv` | the inline functions, helpers and short functions of the source and of the map of 2002, with their bodies | `homm4 inlines --write` |
+| `inlines/ORIGIN.tsv` | the inline functions and macros of a library, in the same columns | hand or a script |
+| `inlines/read/FILE.tsv` | functions that somebody has read beside them: `name hash by note` | `homm4 sema inlines --read` |
 | `reviews/debt.tsv` | places that `homm4 debt` finds and that stay, with the reason: `kind file text reason` | hand |
 | `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches in the code and the header, SafeDisc's decoys | hand |
 | `retail/functions.tsv` | start and size of every function | `homm4 census --write` |

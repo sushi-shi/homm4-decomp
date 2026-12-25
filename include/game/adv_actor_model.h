@@ -19,6 +19,11 @@ public:
 
 	t_adv_actor_model& operator=(t_adv_actor_model const& other);
 
+	t_screen_point const& get_flag_offset() const
+	{
+		return get_definition().get_flag_offset();
+	}
+
 	virtual bool           are_any_cells_flat() const;
 	virtual bool           are_any_cells_impassable() const;
 	virtual t_map_point_2d get_size() const;

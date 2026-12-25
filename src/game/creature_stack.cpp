@@ -13,6 +13,7 @@
 #include "creature_ability.h"
 #include "creature_array.h"
 #include "default_artifacts.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
@@ -44,7 +45,7 @@ static t_terrain_mastery k_terrain_masteries[] = {
 	{ k_terrain_dirt, k_stat_dirt_mastery }
 };
 
-size_t const k_terrain_mastery_count = sizeof(k_terrain_masteries) / sizeof(k_terrain_masteries[0]);
+size_t const k_terrain_mastery_count = ELEMENTS_OF(k_terrain_masteries);
 
 // Dead in retail (never called):
 // Retail bug: the table has a place for each terrain, not for each statistic.
@@ -99,7 +100,7 @@ t_abstract_creature::~t_abstract_creature()
 }
 
 VA(0x00650dc0, 0x6d)
-int t_abstract_creature::get_range_effect(int range, bool behind_wall) const
+int t_abstract_creature::get_range_effect(int range, bool is_obscured) const
 {
 	int result;
 
@@ -118,7 +119,7 @@ int t_abstract_creature::get_range_effect(int range, bool behind_wall) const
 		result = 2;
 	else
 		result = 1;
-	if (behind_wall && !has_ability(k_ability_siege_machine))
+	if (is_obscured && !has_ability(k_ability_siege_machine))
 		result <<= 1;
 	return result;
 }
@@ -190,7 +191,7 @@ t_creature_stack::~t_creature_stack()
 }
 
 VA(0x00651070, 0xfe)
-void t_creature_stack::process_new_day(t_player* player, bool in_town, t_creature_array* army, int day)
+void t_creature_stack::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
 {
 	int i = m_timed_bonuses.size();
 
@@ -212,7 +213,7 @@ t_creature_type t_creature_stack::get_creature_type() const
 	return k_creature_none;
 }
 
-void t_creature_stack::get_income(int days, t_material_array& result) const
+void t_creature_stack::get_income(int day, t_material_array& result) const
 {
 }
 
@@ -274,7 +275,7 @@ static t_terrain_cost const k_terrain_costs[] = {
 	{ k_terrain_special_combat, 125 }
 };
 
-size_t const k_terrain_cost_count = sizeof(k_terrain_costs) / sizeof(k_terrain_costs[0]);
+size_t const k_terrain_cost_count = ELEMENTS_OF(k_terrain_costs);
 
 VA(0x00651260, 0x56)
 int get_terrain_cost(t_terrain_type terrain)
@@ -352,12 +353,12 @@ bool t_creature_stack::has_ability(t_creature_ability ability) const
 
 bool t_creature_stack::can_add(t_creature_type type) const
 {
-	return false;
+	return true;
 }
 
 bool t_creature_stack::can_add(t_creature_stack const& stack) const
 {
-	return false;
+	return true;
 }
 
 t_creature const* t_creature_stack::get_const_creature() const
@@ -472,7 +473,7 @@ t_missile_type t_creature_stack::get_missile_type() const
 }
 
 VA(0x00651650, 0xc7)
-std::string t_creature_stack::get_name(bool capitalize, int count) const
+std::string t_creature_stack::get_name(bool with_article, int count) const
 {
 	return "";
 }
@@ -550,7 +551,7 @@ int t_creature_stack::get_spell_cost(t_spell spell) const
 }
 
 VA(0x00651760, 0x2b)
-int t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const
+int t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
 	int percentage = 100 + grail_data.get_grail_spell_bonus(get_spell_alignment(spell));
 
@@ -558,7 +559,7 @@ int t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_sourc
 }
 
 VA(0x00651790, 0x36)
-t_cached_ptr<t_bitmap_layer> t_creature_stack::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_creature_stack::get_portrait(int size, bool as_living) const
 {
 	return t_cached_ptr<t_bitmap_layer>();
 }
@@ -603,7 +604,7 @@ t_town_type t_creature_stack::get_alignment() const
 	return k_town_none;
 }
 
-int t_creature_stack::get_experience_value(int level) const
+int t_creature_stack::get_experience_value(int count) const
 {
 	return 0;
 }
@@ -782,7 +783,7 @@ int t_creature_stack::get_wounds() const
 
 bool t_creature_stack::is_active() const
 {
-	return true;
+	return false;
 }
 
 bool t_creature_stack::is_spell_active(t_spell spell) const

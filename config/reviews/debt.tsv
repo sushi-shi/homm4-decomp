@@ -6,7 +6,6 @@ proven name	src/game/script_action_type.cpp	t_script_context	Only available() us
 same function twice	src/game/adventure_events_destroy_caravan.cpp	*	The type information of the game gives the two events no common base below t_adventure_event_base: each has its own body, and LINK folded them.
 same function twice	src/game/cloud_animation.cpp	*	The type information of the game gives the two animations no common base with this function.
 same function twice	src/game/password_entry_listener.cpp	*	The type information of the game gives the two listeners no common base but t_network_message_processor.
-same function twice	src/game/spellbook_window.cpp	*	Two windows answer the same call of t_adventure_frame_listener, their only common base that has it.
 same class twice	src/game/dialog_file.cpp	t_directory_changer *	The debug build has both: this one takes a bool*, that of directory_changer.h throws.
 same class twice	src/game/script_adjust_luck_or_morale.cpp	*t_adjust_attribute_execution_context *	The type information of the game names the class once in each of the two files.
 same enum twice	include/game/*_actor_model_definition.h	*	The two sets of traits for the template t_actor_model_definition, which reads the same names from each.
@@ -20,12 +19,17 @@ bare block	src/game/adventure_events_base.cpp	{	The filter writes its rest when 
 bare block	src/game/image_sequence.cpp	{	The offsetter moves the frames of the source back when it is destroyed.
 bare block	src/game/network_manager.cpp	{	The lock ends there, before the message goes to the processors.
 bare block	src/game/window_paint_surface.cpp	{	The selector gives the old bitmap back there.
+bare block	src/game/main_menu.cpp	{	The lock ends there, before the game starts: its loop at 0x76f8e0 and 0x7719b2 runs before launch_game (0x76f8ff) and close (0x7719d5).
 bare block	src/game/windows_game.cpp	{	A case with a variable behind the test that leaves it.
 enum kept as int	*	m_modal_result = *	The result of a dialog is an int, and each dialog has its own enum for it.
 compiler expansion	src/game/adjusted_*_cache.cpp	if (m_data != 0)	The count goes to 0 only where there was something to delete.
 declared in a source	src/game/dialog_war_institute.cpp	k_hotkey_buy	With blacksmith_window.h the thunks of the object leave the order of the executable, so the original did not include it there.
 device for the inliner	include/game/abstract_script_*.h	k_factory;	The compiler makes a static member of a template only where something names it.
 device for the inliner	src/game/bitmap_layer.cpp	int *pitch = dest.get_pitch();	Nobody reads it, but ten functions of the debug build of 2002 have their size only with it, and two of the game their code.
+device for the inliner	src/game/chat_window.cpp	std::string*line;*	Nobody reads it, but the game constructs it at 0x5cb9bf.
+device for the inliner	src/game/dialog_network_join.cpp	t_counted_ptr<t_window>*unused;*	Nobody reads it, but the game sets it to zero at 0x6d3d38.
+device for the inliner	src/game/dialog_network_setup.cpp	t_counted_ptr<t_window>*unused;*	Nobody reads it, but the game sets it to zero at 0x6e329c and releases it at 0x6e48a8.
+device for the inliner	src/game/main_menu.cpp	t_saved_game_header*header;*	Nobody reads it, but the game constructs it at 0x770921.
 true or false as number	src/game/adv_altar.cpp	*is_denied == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adv_mana_vortex.cpp	*all_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adv_obelisk.cpp	*m_visited[[]number] != true*	The game compares with 1 there, and with the plain condition its code would be another.

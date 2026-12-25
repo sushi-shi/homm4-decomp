@@ -105,7 +105,8 @@ void draw_adventure_tile(t_composite_tile_texture const& source, t_abstract_bitm
                          t_screen_point const& pos, t_screen_rect const& clip_rect, t_quad<int> const& heights,
                          t_quad<int> const& light, t_composite_transition_mask const& mask);
 
-// Darkens a tile that lies under the shroud: mixes the color into every pixel, half and half.
+// Lays a color over a tile: mixes it into every pixel, half and half. For the views that show where one can pass, or a color
+// for each tile.
 void shade_adventure_tile(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
                           t_screen_rect const& clip_rect, t_quad<int> const& heights);
 // The left or the right half of the tile.

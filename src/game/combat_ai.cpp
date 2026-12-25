@@ -40,7 +40,7 @@
 namespace
 {
 
-// Waits until the computer player on the other computer of a network game has thought about a retreat.
+// Waits until the player at the other computer of a network game has answered whether to retreat.
 class t_suggest_retreat_done_listener : public t_network_message_processor, public t_combat_termination_listener
 {
 public:
@@ -215,7 +215,7 @@ void t_combat_ai::generate_ranged()
 
 				int range_factor = m_actor.get_range_factor(point);
 
-				if (result == k_ranged_result_behind_wall)
+				if (result == k_ranged_result_obscured)
 					range_factor *= 2;
 
 				t_range_map::value_type                entry(range_factor, t_counted_ptr<t_area_effect_point>());
@@ -268,7 +268,7 @@ void t_combat_ai::generate_ranged()
 		}
 		for (best_iter = best_set.begin(); best_iter != best_set.end(); best_iter++)
 		{
-			t_counted_ptr<t_abstract_combat_ai_action> action = new t_combat_ai_ranged_area_action(battlefield, *best_iter);
+			t_counted_ptr<t_abstract_combat_ai_action> action(new t_combat_ai_ranged_area_action(battlefield, *best_iter));
 
 			consider_action(action);
 		}
@@ -295,7 +295,7 @@ void t_combat_ai::generate_ranged()
 		if (range_factor == 0)
 			continue;
 
-		t_counted_ptr<t_abstract_combat_ai_action> action = new t_combat_ai_ranged_single_action(battlefield, target, range_factor);
+		t_counted_ptr<t_abstract_combat_ai_action> action(new t_combat_ai_ranged_single_action(battlefield, target, range_factor));
 
 		consider_action(action);
 	}
@@ -535,8 +535,8 @@ bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forc
 	t_skill                 skill;
 	t_hero*                 hero;
 
-	replacer.add("%surrender_cost", cost);
-	replacer.add("%town_name", battlefield.get_escape_data().town_names[defender + 2]);
+	replacer.add_keyword("%surrender_cost", cost);
+	replacer.add_keyword("%town_name", battlefield.get_escape_data().town_names[defender + 2]);
 	was_forced = battlefield.can_force_surrender(defender, hero, skill);
 	if (was_forced)
 	{
@@ -581,26 +581,25 @@ bool ai_check_retreat(t_battlefield& battlefield)
 			}
 			return result;
 		}
+		else
+		{
+			t_suggest_retreat_done_listener listener(battlefield, window);
 
-		t_suggest_retreat_done_listener listener(battlefield, window);
-
-		while (!listener.is_done())
-			listener.process();
-		return listener.get_result();
+			while (!listener.is_done())
+				listener.process();
+			return listener.get_result();
+		}
 	}
 	bool was_forced;
 
 	if (battlefield.can_surrender(defender, 0) && request_surrender(battlefield, defender, was_forced))
-	{
 		battlefield.surrender();
-		return true;
-	}
-	if (!battlefield.can_retreat(defender, 0))
+	else if (!battlefield.can_retreat(defender, 0))
 		return false;
-	if (defender)
-		window->force_combat_termination(k_combat_result_5);
+	else if (defender)
+		window->force_combat_termination(k_combat_result_defender_retreated);
 	else
-		window->force_combat_termination(k_combat_result_1);
+		window->force_combat_termination(k_combat_result_attacker_retreated);
 	return true;
 }
 
@@ -698,8 +697,8 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 	if (window->is_network_game())
 		window->net_send_retreat();
 	if (defender)
-		window->force_combat_termination(k_combat_result_5);
+		window->force_combat_termination(k_combat_result_defender_retreated);
 	else
-		window->force_combat_termination(k_combat_result_1);
+		window->force_combat_termination(k_combat_result_attacker_retreated);
 	return true;
 }

@@ -39,9 +39,9 @@ void t_adv_move_booster::show_dialog(t_army* army, int amount, int days, t_level
 
 	dialog = new t_basic_dialog(0);
 
-	bool is_moved = army->get_creatures().add_move_bonus(amount, get_type(), days);
+	bool has_effect = army->get_creatures().add_move_bonus(amount, get_type(), days);
 
-	if (is_moved)
+	if (has_effect)
 	{
 		dialog->add_movement(amount / 100);
 		dialog->set_text(get_text("initial"), k_justify_center);
@@ -118,7 +118,7 @@ void t_adv_move_booster::get_bonus(t_creature_array const& army, int& amount, in
 }
 
 VA(0x00448c60, 0xed)
-float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	int amount;
 	int days;
@@ -135,7 +135,7 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 		if (army[i].get_number() != 0 && !army[i].has_timed_bonus(get_type()))
 			has_effect = true;
 	}
-	if (!has_effect || (distance > amount / 2 && days == 1))
+	if (!has_effect || (move_cost > amount / 2 && days == 1))
 		return 0;
 
 	float value = army.ai_value();
@@ -158,6 +158,7 @@ t_adv_pathfinder::t_adv_pathfinder(std::string const& model_name)
 {
 }
 
+// Only a human player's army gets the 200 points of movement: show_dialog adds them.
 VA(0x00448ea0, 0xe0)
 void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                         t_adventure_frame* frame)

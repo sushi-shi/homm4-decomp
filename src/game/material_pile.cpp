@@ -133,7 +133,7 @@ void t_material_pile::right_click(t_mouse_event const& event, t_adventure_frame*
 }
 
 VA(0x00791ac0, 0x28)
-float t_material_pile::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+float t_material_pile::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player const* player = army.get_owner();
 

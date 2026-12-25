@@ -75,8 +75,8 @@ public:
 	void                  update_nobility_display();
 
 	virtual void close_dialog();
-	virtual void unknown_10(); // the materials have changed
-	virtual void unknown_14(); // the towns have changed
+	virtual void on_materials_changed(); // the materials have changed
+	virtual void on_towns_changed();     // the towns have changed
 
 protected:
 	enum
@@ -99,7 +99,7 @@ protected:
 	void           close_click(t_button* button);
 	void           close_garrison_window();
 	void           create_army(); // of the creatures that visit the town
-	void           create_building_image(t_town_building building, int index);
+	void           create_building_image(t_town_building building, int height);
 	void           create_building_windows();
 	void           create_buildings();
 	void           create_buttons();
@@ -140,7 +140,7 @@ protected:
 	void           skeleton_transformer(t_button* button);
 	void           town_menu(t_button* button);
 	void           university(t_button* button);
-	void           update_town_window(); // later while another dialog is open; the name is ours
+	void           close_with_dialogs(); // one dialog after the other, then the window; the name is ours
 
 	t_counted_ptr<t_army>                             m_army; // that visits the town
 	t_bitmap_group_array                              m_unknown_d4;
@@ -152,7 +152,7 @@ protected:
 	t_counted_ptr<t_blended_bitmap_window>            m_building_images[k_town_building_count];
 	t_counted_ptr<t_chat_window>                      m_chat_window;
 	std::set<t_town*>                                 m_grail_towns; // where the player was asked to build the grail
-	t_timed_callback                                  m_update_callback;
+	t_timed_callback                                  m_close_callback;
 	t_creature_detail_display                         m_creature_detail;
 	t_bitmap_layer_window*                            m_icon_detail;
 	t_bitmap_layer_window*                            m_text_detail;

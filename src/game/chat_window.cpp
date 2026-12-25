@@ -149,13 +149,15 @@ t_chat_window::~t_chat_window()
 	m_processor->remove_window(this);
 }
 
-// Not exact: the original calls the assignment of the counted pointer for m_background; one more inline call below it is needed.
+// Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
+//
+// Evidence: only the inliner speaks for t_screen_point() instead of t_screen_point(0, 0).
 VA(0x005c9c50, 0xa5f)
 void t_chat_window::initialize()
 {
 	t_help_block const&  help = get_help_block("multiplayer_chat");
 	t_screen_rect        rect;
-	t_screen_rect const& limits = get_parent()->get_client_rect();
+	t_screen_rect const* limits = &get_parent()->get_client_rect();
 
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
@@ -166,8 +168,8 @@ void t_chat_window::initialize()
 	if (get_config_value("chat_window_x", x, true) && get_config_value("chat_window_y", y, true))
 		rect += t_screen_point(x, y);
 	else
-		rect += t_screen_point((limits.width() - rect.width()) / 2, limits.height() - rect.height() - 10);
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
+		rect += t_screen_point((limits->width() - rect.width()) / 2, limits->height() - rect.height() - 10);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(), this, true);
 
 	t_pixel_24    color(0, 0, 0);
 	t_screen_rect output_rect = get_layer_rect("output");

@@ -171,7 +171,7 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 			t_hero_keyword_replacer replacer;
 
 			replacer.add_creatures(losses, true);
-			replacer.add("%material", material_text);
+			replacer.add_keyword("%material", material_text);
 			text = replacer(get_text("defeat"));
 		}
 		dialog = new t_basic_dialog(0);
@@ -571,7 +571,7 @@ bool t_adv_abandoned_mine::read_triggerable_events_from_map(std::streambuf& stre
 }
 
 VA(0x00426ba0, 0xc9)
-float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 
@@ -587,10 +587,10 @@ float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array 
 }
 
 VA(0x00426c70, 0x3c)
-bool t_adv_abandoned_mine::preplacement(t_adventure_map& map, int player_number)
+bool t_adv_abandoned_mine::preplacement(t_adventure_map& map, int pass)
 {
-	bool result = t_stationary_adventure_object::preplacement(map, player_number);
-	bool garrison_result = t_creature_array::preplacement(map, player_number, 0);
+	bool result = t_stationary_adventure_object::preplacement(map, pass);
+	bool garrison_result = t_creature_array::preplacement(map, pass, 0);
 
 	return result || garrison_result;
 }

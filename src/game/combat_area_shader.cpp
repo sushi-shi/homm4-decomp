@@ -145,12 +145,11 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		row_count++;
 	}
 
-	int last;
+	int last = row_count - 1;
 
-	for (last = row_count - 1; last >= 0; last--)
+	while (last >= 0 && rows[last].get_width() == 0)
 	{
-		if (rows[last].get_width() != 0)
-			break;
+		last--;
 		rect.bottom--;
 	}
 	if (last == -1)
@@ -228,6 +227,11 @@ VA(0x005e87c0, 0x6)
 int t_combat_area_shader::get_depth() const
 {
 	return 10000;
+}
+
+bool t_combat_area_shader::blocks_movement() const
+{
+	return false;
 }
 
 int t_combat_area_shader::get_footprint_size() const

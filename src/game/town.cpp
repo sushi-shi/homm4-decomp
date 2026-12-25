@@ -16,7 +16,7 @@
 #include "alignment_relationship.h"
 // Evidence: in the debug build <iostream> is read here, behind ai_town_data_cache.h and in front
 // of army.h: with it all initializers have their numbers.
-#include <iostream>
+#include "debug_message.h"
 #include "army.h"
 #include "army_array.h"
 #include "army_info_window.h"
@@ -1596,6 +1596,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 			}
 		}
 	}
@@ -1638,6 +1639,7 @@ void receive_town_lost(t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -3620,6 +3622,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 			}
 		}
 	}
@@ -3679,6 +3682,7 @@ void receive_killed_caravans(t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 

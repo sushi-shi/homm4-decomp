@@ -24,7 +24,7 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 namespace
 {
@@ -94,6 +94,7 @@ void t_gateway_base::send_battle_message(t_army const* army, std::string const& 
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 

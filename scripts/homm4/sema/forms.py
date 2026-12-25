@@ -93,7 +93,7 @@ def declared(one: Target) -> tuple[Path, int, str]:
     """The file with the class, the place behind the declaration of the function, and the declaration."""
     for path in (one.path, *scan.closure(one.path)):
         text = scan.texts()[path]
-        for match in re.finditer(rf"\b(?:class|struct)\s+{re.escape(one.class_)}\b[^;{{}}()]*\{{", text):
+        for match in re.finditer(rf"\b(?:class|struct)\s+(?:\w+::)*{re.escape(one.class_)}\b[^;{{}}()]*\{{", text):
             depth, end = 1, match.end()
             while depth and end < len(text):
                 depth += (text[end] == "{") - (text[end] == "}")

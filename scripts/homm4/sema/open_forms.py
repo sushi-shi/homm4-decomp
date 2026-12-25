@@ -18,8 +18,9 @@ newest part of the note, in front of "; before: ", says how far it is:
     tried       "tried DATE: two locals more (+6), the loop from the back (one call too many)"      no form was equal, and no idea is left
     ideas       "tried DATE: ...; untried: the point as a temporary in the call", or words about the difference and no trial
     never       "not looked at", "-" or no note
-    class       the compiler makes the function, a destructor, a copy or `=`. Its members and bases decide, so it has no row in the ledger;
-                a reason stands in config/reviews/debug_map.tsv
+    class       the compiler makes the function, a destructor, a copy or `=`. Its members and bases decide, so it has no row in the ledger.
+                Where Complete has code for it, or for another one of the class, that code proves the members: changed. For the others a
+                reason stands in config/reviews/debug_map.tsv
     table       the compiler makes it for a variable with a constructor, `_$E12`: a table with other entries, as a rule. Only counted
 
 The debug build has the source of the 1.x versions. So where Complete has the code of 1.1 (July 2002), the text did not change, and the form of
@@ -51,6 +52,9 @@ VERSIONS = ROOT / "config/retail/older-versions.tsv"
 EQUAL, CHANGED, TRIED, IDEAS, NEVER, CLASS, TABLE = STATES = ("equal", "changed", "tried", "ideas", "never", "class", "table")
 MEANING = {IDEAS: "looked at, with an idea that nobody compiled", NEVER: "never looked at", TRIED: "tried out, no idea left"}
 BEFORE = "; before: "
+#: Of a function that Complete copies into every caller, has folded with another or has left out.
+NO_ADDRESS = "no address"
+PROVEN = "made by the compiler; Complete's code proves the members of the class"
 SOLVED = re.compile(r"(?:compiled|tried|written anew)\b.*?[:,] equal\b(?! but)|equal to the debug build in size and calls(?! but)|^equal to 2002 in size")
 LEFT = re.compile(r"\bleft\b|\bopen\b|not known|not explained|unexplained|equal but for|in size and calls but", re.I)
 UNTRIED = re.compile(r"\buntried:(?! *(?:none\b|nothing\b|-))", re.I)
@@ -210,6 +214,7 @@ def collect(units: list[str]) -> list[Function]:
         old = best.get(key)
         if old is None or (form.equal, -form.more) > (old.equal, -old.more):
             best[key] = form
+    proven = {class_of(form) for form in best.values() if form.made == CLASS and unchanged(form) != NO_ADDRESS}
     found = []
     for (file, title), form in best.items():
         if not file and form.equal:
@@ -219,13 +224,17 @@ def collect(units: list[str]) -> list[Function]:
             continue
         if form.made:
             reason = next((change.reason for change in tables.changes() if any(change.covers(cause, form.unit, form.name)
-                           for cause in ("calls", "size"))), "")
+                           for cause in ("calls", "size"))), PROVEN if form.made == CLASS and class_of(form) in proven else "")
             found.append(Function(form, title, reason, CHANGED if reason else form.made))
             continue
         row = inlines.ledger(file).get(title) if file else None
         note = row["note"] if row else ""
         found.append(Function(form._replace(file=file), title, note, EQUAL if form.equal else state(note)))
     return found
+
+
+def class_of(form: Form) -> str:
+    return form.name[3:].lstrip("?").partition("@@")[0]
 
 
 @cache
@@ -239,7 +248,7 @@ def unchanged(form: Form) -> str:
     """The programs in which Complete's code stands as it is: there 2002 has the text of ours."""
     code = versions().get(plain(form.name))
     if code is None:
-        return "no address"             # copied into every caller, folded with another, or left out
+        return NO_ADDRESS
     return " and ".join(f"{'offsets in ' if one == 'offsets' else ''}{version}" for version, one in zip(("1.1", "2.2"), code) if one != "-") or "-"
 
 
@@ -299,7 +308,7 @@ def sums(known: dict[str, list[Function]]) -> str:
     count = Counter(one.state for own in known.values() for one in own)
     whole, rest = count.total(), sum(count[what] for what in MEANING)
     lines = sum(one.form.rule == "line" for own in known.values() for one in own)
-    return (f"{whole - count[CLASS] - count[TABLE]:,} functions that 2002 has too: {count[EQUAL]:,} equal ({lines} but for the line of an assertion), {count[CHANGED]:,} changed by Complete, {rest:,} open "
+    return (f"{whole - count[CLASS] - count[TABLE]:,} functions that 2002 has too: {count[EQUAL]:,} equal (in {lines} an assertion stands on another line), {count[CHANGED]:,} changed since, {rest:,} open "
             f"({', '.join(f'{count[what]} {meaning}' for what, meaning in MEANING.items())}); "
             f"made by the compiler and otherwise: {count[CLASS]} for a class, {count[TABLE]} for a variable")
 
@@ -327,7 +336,7 @@ def write() -> int:
         "and this page again with the command above. `homm4 sema open UNIT` shows one unit with its objects as they are.", "",
         "| Functions that 2002 has too | |", "| --- | ---: |",
         f"| equal to 2002: the size and every call | {count[EQUAL]:,} |",
-        f"| changed by Complete: compiled without the change, it was equal | {count[CHANGED]:,} |",
+        f"| changed by Complete, or in the branch of 2002 alone: compiled so it was equal, or the difference is accounted for | {count[CHANGED]:,} |",
         *(f"| open: {meaning} | {count[what]:,} |" for what, meaning in MEANING.items()),
         f"| of those that Complete changed, 1.1 of July 2002 has the code to the byte: [doubt](#doubt-called-a-change-of-complete-but-11-has-the-code) "
         f"| {sum(doubtful(one) for own in known.values() for one in own):,} |",

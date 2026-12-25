@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 DECODER = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 DECODER.detail = True
-PARAM, NESTING, LOCAL, ROWS, CONSTANT, PLAYERS, LISTENER = "param", "nesting", "local", "rows", "constant", "players", "listener"
+PARAM, NESTING, LOCAL, ROWS, CONSTANT, PLAYERS, ASSERTION, LISTENER = "param", "nesting", "local", "rows", "constant", "players", "assertion", "listener"
 TEXT = {
     PARAM: "10 bytes more, or 6 with a short jump, in a condition: one more `&& param != 0`. The release drops it where the function has returned for it",
     NESTING: "1 byte at the first condition that differs. Fewer: the body stands inside the condition (`je` over it, 6 bytes). "
@@ -28,6 +28,8 @@ TEXT = {
     ROWS: "7 bytes more where a loop begins: `offset.column = 0;` in front of `for (offset.column = 0; ...)`",
     CONSTANT: "7 bytes more elsewhere: `int const k_x = N;` in the function",
     PLAYERS: "two calls more of 7 bytes at get_player(i): `*m_map->get_players()[i]`",
+    ASSERTION: "one call more and 26 to 33 bytes: an assertion. 26 or 29 for a local or `false`, 28 or 31 for the first member of a parameter, 29 or 32 "
+               "for another member; the higher number is a line above 127",
     LISTENER: "the base t_adventure_frame_listener, only in Complete, and something else besides",
 }
 ARGUMENT = "argument"
@@ -60,6 +62,9 @@ def of(place: Stretch, code: bytes, first: bool) -> str:
         return LISTENER
     if len(place.there) == len(names) + 2 and any(name.startswith("?get_player@") for name in names) and place.there.count(7) >= 2:
         return PLAYERS
+    if len(names) == 1 and len(place.there) == 2 and 26 <= place.more <= 33:
+        # Behind the call of _assert stands `add esp, 12`, and then what we have in front of our call, or a part of it.
+        return ASSERTION if place.there[0] >= place.more - 3 and place.there[1] >= 8 else ""
     if len(names) != len(place.there):
         return ""
     condition, loop = jumps(code, 0 if not place.start else place.start + 4, place.end - 1)

@@ -100,7 +100,6 @@ battlefield_preset_map	?is_iso_cell_invisible@t_alpha_iterator@@QAE_NHHH@Z	not d
 bink_wrapper	?draw_to@t_bink_wrapper@@QAEXAAV?$t_abstract_bitmap@G@@ABUt_screen_rect@@1@Z	not determinable		Four calls and no test of m_bink, so its body is not that of its neighbours.
 bitmap_raw_cache	?do_read@t_scaled_bitmap_raw_cache_data@?%c:\work\game\bitmap_raw_cache.cpp@@MAEPAVt_bitmap_raw_16@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	dropped		Virtual, and the executable has no type information of t_scaled_bitmap_raw_cache_data.
 blacksmith_window	?creature_double_click@t_blacksmith_window@@IAEXPAVt_creature_array_window@@H@Z	not determinable		One call with two arguments; which function is open.
-button	?set_text@t_button@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		Four times the same five calls, for the four images.
 color_cube	?cut@t_color_cube@@IAEXHAAV1@H@Z	not determinable		It moves the colors below the value to the other cube, axis by axis; the 142 bytes behind that, without a call, are open.
 color_cube	?cut@t_color_cube@@QAE?AW4t_axis@@AAV1@@Z	not determinable		It has a local t_color_cube and calls find_best_cut; size and calls do not settle the body.
 color_cube	?init@t_color_cube@@QAEXAAV?$vector@V?$t_counted_ptr@Ut_color_count@@@@V?$allocator@V?$t_counted_ptr@Ut_color_count@@@@@std@@@std@@@Z	not determinable		It sorts the colors by each axis into the lists; the statements of the loop behind that are open.

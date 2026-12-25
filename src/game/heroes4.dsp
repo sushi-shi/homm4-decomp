@@ -3609,6 +3609,18 @@ SOURCE=..\..\include\game\cloud_animation.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\color_count.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\color_cube.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\color_sum.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\combat_action_message.h
 # End Source File
 # Begin Source File

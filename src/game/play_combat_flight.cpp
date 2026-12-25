@@ -237,6 +237,7 @@ void t_play_combat_flight::compute_next_waypoint()
 VA(0x007de2a0, 0x4c8)
 void t_play_combat_flight::compute_distances(int frame)
 {
+	int                      total_distance = 0;
 	int                      prewalk_distance = 0;
 	int                      walk_distance = m_creature.get_walk_distance();
 	t_combat_actor_action_id action = m_creature.get_current_action();
@@ -246,26 +247,25 @@ void t_play_combat_flight::compute_distances(int frame)
 		walk_distance = 80;
 	m_distance = m_end - m_creature.get_position();
 
-	int total_distance = sqrt(m_distance.row * m_distance.row + m_distance.column * m_distance.column);
+	total_distance = sqrt(m_distance.row * m_distance.row + m_distance.column * m_distance.column);
 
 	m_distance = m_waypoint - m_creature.get_position();
 
 	int waypoint_distance = sqrt(m_distance.row * m_distance.row + m_distance.column * m_distance.column);
-	int distance; // that the pictures of the action show
 
 	if (action == k_combat_actor_action_prewalk && frame < frame_count)
 		prewalk_distance = (frame_count - frame) * m_creature.get_prewalk_distance() / frame_count;
 
-	int postwalk_distance = m_creature.get_postwalk_distance();
+	int distance = m_creature.get_postwalk_distance();
 
 	if (action == k_combat_actor_action_postwalk)
 	{
+		distance = distance * (frame_count - frame) / frame_count;
 		m_frames_left = frame_count - frame;
-		distance = m_frames_left * postwalk_distance / frame_count;
 	}
 	else
 	{
-		int rest = total_distance - postwalk_distance - prewalk_distance;
+		int rest = total_distance - distance - prewalk_distance;
 
 		if (action == k_combat_actor_action_walk)
 			rest += walk_distance * frame / frame_count;
@@ -274,10 +274,10 @@ void t_play_combat_flight::compute_distances(int frame)
 
 		if (walk_count < 0)
 			walk_count = 0;
-		if (rest - walk_count * walk_distance > (prewalk_distance + postwalk_distance) * 2)
+		if (rest - walk_count * walk_distance > (prewalk_distance + distance) * 2)
 			walk_count++;
 
-		int animation_distance = walk_count * walk_distance + postwalk_distance + prewalk_distance;
+		int animation_distance = walk_count * walk_distance + distance + prewalk_distance;
 
 		if (action == k_combat_actor_action_walk && walk_count > 0)
 			animation_distance -= walk_distance * frame / frame_count;
@@ -305,7 +305,6 @@ void t_play_combat_flight::compute_distances(int frame)
 			action = k_combat_actor_action_postwalk;
 			m_battlefield.set_current_action(m_creature, action, 0);
 			m_frames_left = m_creature.get_frame_count();
-			distance = postwalk_distance;
 		}
 	}
 	if (action == k_combat_actor_action_postwalk)

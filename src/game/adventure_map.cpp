@@ -2113,7 +2113,8 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 			if (m_carry_in_data != 0)
 			{
 				assert(m_carry_out_data != 0);
-				// 2002 checks the count of m_carry_in_data and adds the score there as well; Complete does neither.
+				// The debug build checks the count of m_carry_in_data and adds the score there as
+				// well; Complete does neither.
 				assert(m_carry_out_data->get_scenario_score_count() == i);
 				m_carry_out_data->add_scenario_score(score, 0);
 			}
@@ -2779,7 +2780,8 @@ static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_pat
 	}
 }
 
-// Evidence: with this name of the path finder the size and all distances from call to call are those of 2002.
+// Evidence: with this name of the path finder the size and all distances from call to call are
+// those of the debug build.
 VA(0x004d7e90, 0x3b7)
 void t_adventure_map::mark_danger()
 {

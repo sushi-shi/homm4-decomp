@@ -102,8 +102,6 @@
 #include "visibility_point.h"
 #include "va.h"
 
-static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
-
 inline int square(int const& value)
 {
 	return value * value;
@@ -963,6 +961,36 @@ void t_adventure_map::add_player(t_counted_ptr<t_player> player)
 	m_players.push_back(player);
 }
 
+VA(0x004cf9a0, 0xe4)
+static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
+{
+	if (setup.alignment != k_town_none)
+	{
+		player.set_alignment(setup.alignment);
+		return;
+	}
+
+	t_town_type_set const& alignments = header.alignments[setup.color];
+	int                    count = alignments.count();
+
+	if (count == 0)
+	{
+		player.set_alignment(random(k_town_type_count));
+		return;
+	}
+
+	count = random(count);
+
+	t_town_type alignment;
+
+	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
+	{
+		if (alignments[alignment] && --count < 0)
+			break;
+	}
+	player.set_alignment(alignment);
+}
+
 // Evidence: the debug build neither gives a player the map nor calls set_can_be_human.
 VA(0x004cf440, 0x451)
 bool t_adventure_map::set_players(t_map_header const& header, t_player_setup const* setups)
@@ -1012,36 +1040,6 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 		m_local_player = 0;
 		return true;
 	}
-}
-
-VA(0x004cf9a0, 0xe4)
-static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
-{
-	if (setup.alignment != k_town_none)
-	{
-		player.set_alignment(setup.alignment);
-		return;
-	}
-
-	t_town_type_set const& alignments = header.alignments[setup.color];
-	int                    count = alignments.count();
-
-	if (count == 0)
-	{
-		player.set_alignment(random(k_town_type_count));
-		return;
-	}
-
-	count = random(count);
-
-	t_town_type alignment;
-
-	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
-	{
-		if (alignments[alignment] && --count < 0)
-			break;
-	}
-	player.set_alignment(alignment);
 }
 
 // Evidence: this reader and the next two compare a member of the header with a small number

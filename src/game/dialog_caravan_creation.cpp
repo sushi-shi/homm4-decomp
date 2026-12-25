@@ -484,7 +484,7 @@ bool t_dialog_caravan_creation::init_dialog()
 }
 
 // The name is a guess. Every caller expands it.
-inline void t_dialog_caravan_creation::cancel()
+void t_dialog_caravan_creation::cancel()
 {
 	if (!m_caravan.empty() && !remerge_caravan())
 		return;

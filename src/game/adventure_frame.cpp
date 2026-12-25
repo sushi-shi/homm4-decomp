@@ -1745,9 +1745,12 @@ static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town*
 			result = true;
 		}
 		else
+		{
 			cannot_make_army = true;
+			return false;
+		}
 	}
-	else if (can_combine(*caravan, *army))
+	if (!result && can_combine(*caravan, *army))
 	{
 		result = caravan->add_caravan_to_army(*army);
 		assert(result);
@@ -2675,9 +2678,9 @@ void t_adventure_frame::select_army(t_army* army)
 		set_music(m_map->get_tile(position).get_terrain());
 		set_army_mode(true);
 
-		t_adv_map_point army_position = m_selected_army->get_creatures().get_position();
+		t_level_map_point_2d const& army_position = m_selected_army->get_creatures().get_position();
 
-		update_active_sounds(army_position, *m_map);
+		update_active_sounds(army_position, *get_map());
 		update_buttons();
 	}
 	else
@@ -2717,9 +2720,9 @@ void t_adventure_frame::select_town(t_town* town, bool with_music)
 			set_music(town->get_terrain());
 		set_army_mode(false);
 
-		t_adv_map_point town_position = town->get_position();
+		t_level_map_point_2d const& town_position = town->get_position();
 
-		update_active_sounds(town_position, *m_map);
+		update_active_sounds(town_position, *get_map());
 	}
 	else if (m_army_window != 0)
 		m_army_window->set_army(0);
@@ -2811,9 +2814,9 @@ void t_adventure_frame::do_town_dialog(t_town* town, t_army* army)
 	}
 	if (m_selected_army.get() != 0 && !is_computer)
 	{
-		t_adv_map_point position = m_selected_army->get_creatures().get_position();
+		t_level_map_point_2d const& position = m_selected_army->get_creatures().get_position();
 
-		update_active_sounds(position, *m_map);
+		update_active_sounds(position, *get_map());
 	}
 	window->trigger_temporary_army_events();
 }

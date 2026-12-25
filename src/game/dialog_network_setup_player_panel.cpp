@@ -106,30 +106,21 @@ void t_network_setup::t_player_panel::get_setup(t_player_setup& setup) const
 	setup.network_id = m_network_id;
 }
 
-int t_network_setup::t_player_panel::get_alignment() const
-{
-	return m_alignment;
-}
-
+// Evidence: the Mac program has the eight functions from here in this order (0x62e6a0 to 0x62e630).
 unsigned long t_network_setup::t_player_panel::get_network_id() const
 {
 	return m_network_id;
-}
-
-t_toggle_button* t_network_setup::t_player_panel::get_human_button() const
-{
-	return m_human_button;
-}
-
-t_text_edit_window* t_network_setup::t_player_panel::get_name_window() const
-{
-	return m_name_window;
 }
 
 VA(0x006e86e0, 0x4)
 t_player_color t_network_setup::t_player_panel::get_color() const
 {
 	return m_color;
+}
+
+t_toggle_button* t_network_setup::t_player_panel::get_human_button() const
+{
+	return m_human_button;
 }
 
 VA(0x006e86f0, 0x4)
@@ -147,6 +138,16 @@ VA(0x006e8700, 0x4)
 t_button* t_network_setup::t_player_panel::get_alignment_down_button() const
 {
 	return m_alignment_down_button;
+}
+
+int t_network_setup::t_player_panel::get_alignment() const
+{
+	return m_alignment;
+}
+
+t_text_edit_window* t_network_setup::t_player_panel::get_name_window() const
+{
+	return m_name_window;
 }
 
 VA(0x006e8710, 0x503)

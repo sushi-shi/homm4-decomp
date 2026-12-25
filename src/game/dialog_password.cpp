@@ -76,19 +76,20 @@ t_dialog_password::~t_dialog_password()
 {
 }
 
-// Evidence: folded with t_dialog_coliseum::cancel_clicked, an ordinary function, so this
-// one is no inline function.
-void t_dialog_password::cancel_clicked()
-{
-	m_modal_result = 0;
-	close();
-}
-
 VA(0x006ee140, 0x175)
 void t_dialog_password::ok_clicked()
 {
 	m_password = m_edit_window->get_text();
 	m_modal_result = 1;
+	close();
+}
+
+// Evidence: folded with t_dialog_coliseum::cancel_clicked, an ordinary function, so this
+// one is no inline function.
+// The Mac program has it at this place (0x62f580).
+void t_dialog_password::cancel_clicked()
+{
+	m_modal_result = 0;
 	close();
 }
 

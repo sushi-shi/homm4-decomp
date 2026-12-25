@@ -24,8 +24,30 @@ t_combat_area_shader::~t_combat_area_shader()
 {
 }
 
+VA(0x005e85a0, 0xb8)
 static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned char color, t_screen_point upper_left,
-                           t_screen_point upper_right, t_screen_point lower_left, t_screen_point lower_right);
+                           t_screen_point upper_right, t_screen_point lower_left, t_screen_point lower_right)
+{
+	// The numbers have 16 bits behind the point.
+	int upper_step = ((upper_left.y - upper_right.y) << 16) / (upper_left.x - upper_right.x);
+	int lower_step = ((lower_left.y - lower_right.y) << 16) / (lower_left.x - lower_right.x);
+	int upper = upper_left.y << 16;
+	int lower = lower_left.y << 16;
+
+	for (int x = upper_left.x; x <= upper_right.x; x++)
+	{
+		if (x >= 0 && x < width)
+		{
+			for (int y = upper >> 16; y <= lower >> 16; y++)
+			{
+				if (y >= 0 && y < height)
+					mask[y * width + x] = color;
+			}
+		}
+		upper += upper_step;
+		lower += lower_step;
+	}
+}
 
 // Lays a shade over the cells of the map: draws them into a mask, and makes a layer of the rows of it that are not empty.
 //
@@ -167,31 +189,6 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		battlefield.invalidate(*this);
 }
 
-VA(0x005e85a0, 0xb8)
-static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned char color, t_screen_point upper_left,
-                           t_screen_point upper_right, t_screen_point lower_left, t_screen_point lower_right)
-{
-	// The numbers have 16 bits behind the point.
-	int upper_step = ((upper_left.y - upper_right.y) << 16) / (upper_left.x - upper_right.x);
-	int lower_step = ((lower_left.y - lower_right.y) << 16) / (lower_left.x - lower_right.x);
-	int upper = upper_left.y << 16;
-	int lower = lower_left.y << 16;
-
-	for (int x = upper_left.x; x <= upper_right.x; x++)
-	{
-		if (x >= 0 && x < width)
-		{
-			for (int y = upper >> 16; y <= lower >> 16; y++)
-			{
-				if (y >= 0 && y < height)
-					mask[y * width + x] = color;
-			}
-		}
-		upper += upper_step;
-		lower += lower_step;
-	}
-}
-
 VA(0x005e8660, 0x32)
 void t_combat_area_shader::clear(t_battlefield& battlefield)
 {
@@ -199,6 +196,11 @@ void t_combat_area_shader::clear(t_battlefield& battlefield)
 		battlefield.invalidate(*this);
 	if (m_layer.get() != 0)
 		m_layer.reset();
+}
+
+bool t_combat_area_shader::blocks_movement() const
+{
+	return false;
 }
 
 void t_combat_area_shader::draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
@@ -231,11 +233,6 @@ VA(0x005e87c0, 0x6)
 int t_combat_area_shader::get_depth() const
 {
 	return 10000;
-}
-
-bool t_combat_area_shader::blocks_movement() const
-{
-	return false;
 }
 
 int t_combat_area_shader::get_footprint_size() const
@@ -297,7 +294,15 @@ bool t_combat_area_shader::needs_redrawing(unsigned long old_time, unsigned long
 	return false;
 }
 
-// Folded with other empty functions.
+// The next three are folded with other empty functions.
+void t_combat_area_shader::on_placed()
+{
+}
+
+void t_combat_area_shader::on_removed()
+{
+}
+
 void t_combat_area_shader::place_during_read(t_battlefield& battlefield)
 {
 }

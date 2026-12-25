@@ -121,6 +121,18 @@ Our source with the compiler of the Traditional Chinese edition beside that prog
  gen/symbol_names.tsv  objdiff/raw/  objdiff/report/ -------------------------------------------------/     sema diff --second-target
 ```
 
+The calls that the Mac program still makes and our source does not, `homm4 mac` ([what they are worth](../matching/mac-program.md)). Both
+programs are optional inputs in `project.toml`, and nothing else reads them. `homm4 mac pairs --write` is the only writer of the pairs:
+
+```
+ orig/mac-2.2/Heroes 4.pef ---------------------+
+ debug/UNIT.obj --> mac/ours.pickle ------------+--> mac pairs --> retail/mac-pairs.tsv --\
+                                                                                           |
+ gen/link_view.exe  orig/us-2.2/heroes4.exe -- once --> mac/us-2.2.tsv --------------------+--> mac leads --> mac/leads.tsv  groups.tsv
+ symbols/shapes.tsv --> mac/2002.pickle ---------------------------------------------------+--> mac calls --> text
+ reviews/mac.tsv --------------------------------------------------------------------------/
+```
+
 The inline functions and macros, and where one of them is written out by hand, `homm4 sema inlines` (its `--help` says how to read
 a line). The debug build is the strong witness and stands first: a function with its size and calls is settled, and where it has a
 call more, the functions that fit its distance are named. Code that only looks like a helper is proposed for functions that the
@@ -167,6 +179,8 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
 - **Names meet in one place.** `model` joins claims, imported names and names given by hand. Two claims on one
   address, a claim that is not the start of a function and a wrong size stop it. `normalize` reads only its
   result.
+- **A line is a line of the file.** The compiler counts anew behind a `#line` (it stands above each use of `__LINE__` whose number the
+  original has kept); `core.line_numbers` turns its numbers back before anything else reads them.
 - **`normalize` gives both objects of a unit the same names** and writes down what it could not settle:
 
   | Finding | Meaning |

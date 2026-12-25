@@ -31,10 +31,22 @@ this project, CC0, covers only what is ours, so not these files.
 | GameSpy, query and reporting | linked in, all functions dropped | its terms forbid a copy; the 468 bytes of data are written from the program: `src/game/gamespy_*.c` |
 | Windows | DLLs | the headers and import libraries of the toolchain |
 | SmartHeap 6.01 | linked in | [include/smrtheap.h](../include/smrtheap.h), our own declarations of what the game calls |
+| GameSpy's query and reporting library | linked in, but never called: only its data is left | nothing; [config/retail/gaps.tsv](../config/retail/gaps.tsv) lists the ranges |
 | The C and C++ runtime | linked in | the libraries of the toolchain |
 
 SmartHeap's headers say that they may not be redistributed without the written permission of the owner, so there is no copy of
 them here. The closest version that was published is 5.0; our declarations were checked against it.
+
+GameSpy's library was compiled in the game's project, as C. The text of `gqueryreporting.c` whose last change is of 9 November
+2000 declares what the program has at `0x00a87938`, in the same order: nine names of queries, a record of 240 bytes that
+begins with two invalid sockets, the pointer to it, and `master.gamespy.com` in 64 bytes. The next text that we know, with
+changes up to 6 May 2002, has a record of 260 bytes, so the game had an older one. Behind it stand the padding table of
+`md5c.c` and the 1 that the random numbers of `nonport.c` start with; `nonport.c` also calls `clock()`. That is read in the
+sources and not compiled.
+
+Nothing of it is here. The files have a copyright line of GameSpy Industries and no terms. The copy with the older text came
+with the source release of Aliens versus Predator 2 by Monolith Productions (July 2002), whose agreement forbids passing it
+on.
 
 For `homm4 link`, `config/retail/vendor-imports.tsv` and `config/retail/stand-ins.tsv` say what the missing libraries supply
 and which ranges of the executable stand for them. Nothing of that counts as reconstructed.

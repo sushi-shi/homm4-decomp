@@ -12,7 +12,7 @@ int const k_steps = 15;
 
 VA(0x008c6cb0, 0x13d)
 t_translation_animation::t_translation_animation(t_combat_creature& creature, t_map_point_3d const& end)
-	: t_counted_idle_processor(0, 100), t_counted_animation(creature.get_battlefield()), m_creature(creature)
+	: t_counted_idle_processor(100), t_counted_animation(creature.get_battlefield()), m_creature(creature)
 {
 	m_start = creature.get_position();
 	creature.clear_influence();

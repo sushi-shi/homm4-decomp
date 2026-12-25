@@ -99,8 +99,6 @@
 #include <string>
 #include <vector>
 
-extern t_external_string const k_text_marketplace;
-
 DATA(0x00ad09f0)
 t_button_cache g_divide_button("button.split");
 DATA(0x00ad09e0)

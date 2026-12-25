@@ -12,6 +12,8 @@
 #include "owned_adv_object.h"
 #include "skill_type.h"
 
+class t_hero;
+
 class t_adv_altar : public t_stationary_adventure_object
 {
 public:
@@ -45,5 +47,8 @@ private:
 	t_linkage_data                     m_linkage_data;
 	t_skill_type                       m_skill; // the one of chance
 };
+
+// The first skill that the hero can learn next out of those that belong to a primary skill, or k_skill_none.
+t_skill_type hero_can_learn_more_skill(t_skill_type primary_skill, t_hero const* hero);
 
 #endif

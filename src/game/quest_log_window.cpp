@@ -242,3 +242,10 @@ void t_quest_log_window::close_clicked(t_button* button)
 {
 	close(true);
 }
+
+// Evidence: folded with the ordinary functions at 0x00840b10, so this one is no inline function.
+void t_quest_log_window::close_dialog()
+{
+	if (is_open())
+		close(true);
+}

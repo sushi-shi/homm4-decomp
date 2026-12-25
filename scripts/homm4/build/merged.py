@@ -19,16 +19,14 @@ import struct
 import zlib
 from collections import defaultdict
 from functools import cache
+from pathlib import Path
 from typing import TYPE_CHECKING, Iterator, NamedTuple
 
-from homm4 import model
 from homm4.core import coff, tsv
-from homm4.core.project import ROOT
 
 if TYPE_CHECKING:
     from homm4.build.link_diff import Images
 
-BASE = ROOT / "build/objdiff/base"
 CHECKSUM, SELECTION = 8, 14             # in the auxiliary record of a section symbol
 ASSOCIATIVE = 5
 SHOWN = 4                               # functions of one place
@@ -47,9 +45,9 @@ def crc(data: bytes) -> int:
 
 
 @cache
-def comdats(unit: str) -> list[Comdat]:
+def comdats(objects: Path, unit: str) -> list[Comdat]:
     """The COMDAT functions of an object, in its order, without the exception parts."""
-    path = BASE / f"{unit}.obj"
+    path = objects / f"{unit}.obj"
     if not path.is_file():
         return []
     parsed = coff.Coff.read(path)
@@ -69,18 +67,18 @@ def comdats(unit: str) -> list[Comdat]:
 
 
 @cache
-def owners(unit: str, name: str) -> list[str]:
+def owners(objects: Path, unit: str, name: str) -> list[str]:
     """The units that have the function: the map gives a merged one to the object whose copy LINK kept."""
-    if any(function.name == name for function in comdats(unit)):
+    if any(function.name == name for function in comdats(objects, unit)):
         return [unit]
     text = name.encode()
-    return [path.stem for path in sorted(BASE.glob("*.obj"))
-            if text in path.read_bytes() and any(function.name == name for function in comdats(path.stem))]
+    return [path.stem for path in sorted(objects.glob("*.obj"))
+            if text in path.read_bytes() and any(function.name == name for function in comdats(objects, path.stem))]
 
 
-def checksum_of(unit: str, name: str) -> str:
+def checksum_of(objects: Path, unit: str, name: str) -> str:
     """What went into the checksum of a function."""
-    functions = comdats(unit)
+    functions = comdats(objects, unit)
     place = next(n for n, function in enumerate(functions) if function.name == name)
     function = functions[place]
     if function.checksum == crc(function.data):
@@ -93,7 +91,7 @@ def checksum_of(unit: str, name: str) -> str:
 
 def slots(images: Images) -> set[tuple[int, int]]:
     """(RVA in the original, RVA in ours) of the functions in the same slot of the same table."""
-    rows = [(row["name"], int(row["rva"], 16)) for row in tsv.read(model.OUTPUT)]
+    rows = [(row["name"], int(row["rva"], 16)) for row in tsv.read(images.named)]
     tables = {name: rva for name, rva in rows if name.startswith("??_7")}
     ours = {symbol.name: symbol.rva for symbol in images.symbols if symbol.name in tables}
     after = []
@@ -121,8 +119,8 @@ def lines(images: Images) -> Iterator[str]:
         same = names[rva]
         yield f"    ours {rva + images.ours.base:#x}" + (f", {len(same)} functions" if len(same) > 1 else "")
         for symbol in same[:SHOWN]:
-            for unit in owners(symbol.object, symbol.name):
-                yield f"      {unit}: {symbol.name}\n        checksum of {checksum_of(unit, symbol.name)}"
+            for unit in owners(images.objects, symbol.object, symbol.name):
+                yield f"      {unit}: {symbol.name}\n        checksum of {checksum_of(images.objects, unit, symbol.name)}"
 
     pairs = slots(images)
     there, here = defaultdict(set), defaultdict(set)

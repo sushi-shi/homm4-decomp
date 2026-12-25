@@ -6,12 +6,12 @@ get_cost(t_artifact_type)	f0d89e6bd32b	equal to 2002
 get_expansion_version(t_artifact_type)	c82b004f1e97	not in 2002 with this signature; read, no helper is written out
 get_help_text(t_artifact_type)	f091f3fff662	equal to 2002
 get_history_text(t_artifact_type)	067d5d2a960f	equal to 2002
-get_icon(t_artifact_type)	be23c0b7592e	2002 has a named local more (+6); compiled: the 34 calls agree, left one difference of 6 bytes, a place in the frame
+get_icon(t_artifact_type)	be23c0b7592e	tried 2026-12-25: 34 calls agree, 6 bytes too few in the loop between is_cut and get_properties; a bool local or a copy of the type gives the 6 but turns the registers behind it by one (last distance +1), so it is code that uses no register: `cmp [type], number` with a jump, or a store of 16 bits; untried: a second condition of the loop, an assertion that is compiled out to a comparison
 get_level(t_artifact_type)	122594f40ee0	equal to 2002
 get_name(t_artifact_type, bool)	ab854d7e5c83	equal to 2002
 get_pickup_text(t_artifact_type)	930cf66a983e	equal to 2002
 get_potion_effect(t_artifact_type)	564083611fba	2002 had one potion more in the table (+20); compiled so: equal
-get_properties(t_artifact_type)	25770b605375	compiled without the expansion and with the check behind the reading, a loop with one assert on a bool and a number of each row (put in under NDEBUG, an ordinary loop would leave 22 bytes in Complete): equal but for one local that lies within 0x80 there
+get_properties(t_artifact_type)	e9270908fae4	compiled without the expansion, which is Complete's: equal; the type is one variable for both loops, as in 2002; before: the check behind the reading is a loop with one assert on a bool and a number of each row (under NDEBUG, an ordinary loop would leave 22 bytes in Complete)
 get_slot(t_artifact_type)	d8c2dfa97433	equal to 2002
 is_cut(t_artifact_type)	ec253594d1ac	equal to 2002
 read_file_id(std::string)	19be6c600be7	equal to 2002

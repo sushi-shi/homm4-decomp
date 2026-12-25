@@ -5,5 +5,5 @@ t_artifact::has_effect(t_artifact_effect_type) const	8a0e62759864	read beside 20
 t_artifact::is_potion() const	9205263f6be1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
 t_artifact::read(std::streambuf &)	4dc7a77873bf	exact with both; compiled without m_is_combined, the member and its line, which are Complete's: equal in all 19 calls
 t_artifact::set_effects(const t_artifact_effect_list &)	e1c8d4fa76ef	the second statement and its call belong to m_is_combined of Complete
-t_artifact::t_artifact()	847150bac96e	2002 sets m_icon in the body and has no m_is_combined (0xb8, equal in a test); in Complete the icon in the body gives 91.0, so it moved to the initializers with the new member; compiled so: equal
+t_artifact::t_artifact()	847150bac96e	2002 has no m_is_combined and sets m_icon in the body: compiled so: equal. In Complete both must stand in the initializers: in the body 91.0, 75.5 and 71.1
 t_artifact::write(std::streambuf &) const	203c3239d817	m_is_combined of Complete accounts for all 20 bytes and the call: with the member and its line taken out for a test 0x1aa, equal; compiled so: equal

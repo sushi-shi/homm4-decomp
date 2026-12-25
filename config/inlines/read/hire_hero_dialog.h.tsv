@@ -1,4 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_hire_hero_dialog::get_cost() const	4cecb4bedf45	read beside 2002, nothing lost
 t_hire_hero_dialog::get_data() const	b66068509130	read beside 2002, nothing lost

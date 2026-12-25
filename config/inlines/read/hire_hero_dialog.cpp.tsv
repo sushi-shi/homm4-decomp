@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_hire_hero_dialog::change_portrait()	7a4d3b6f00e1	read beside 2002, nothing lost
-t_hire_hero_dialog::class_selected(t_button *, t_hero_class)	87b902cd24e1	read beside 2002, nothing lost
 t_hire_hero_dialog::close_dialog()	959e5ef06716	read beside 2002, nothing lost
-t_hire_hero_dialog::create_class_buttons()	b13b641ea63f	read beside 2002, nothing lost
 t_hire_hero_dialog::name_change(t_text_edit_window *)	1448651214ce	read beside 2002, nothing lost
 t_hire_hero_dialog::on_close()	714d69761de4	read beside 2002, nothing lost
 t_hire_hero_dialog::portrait_change(t_scrollbar *, int)	6662157126a3	read beside 2002, nothing lost
-t_hire_hero_dialog::sex_selected(t_button *, bool)	b7b934ece8d4	tried 2026-12-25: nine forms: data.is_male = m_hero.is_male and data.is_male as the argument of get_unused_heroes: equal to 2002, 8 calls, and the same code in Complete; both read from m_hero +3 too many, data first or a chain -3 to -9, a local for the class +3 at another place; not put in, another worker holds the unit; untried: nothing, only to be put in; before: +9 not explained, no call: one statement more between is_pressed and get_unused_heroes, with the bytes of data.x = is_male; the rest is equal
+t_hire_hero_dialog::sex_selected(t_button *, bool)	ad42079e0acb	in the form of 2002 now: size and calls equal, exact with both compilers; before: tried 2026-12-25: nine forms: data.is_male = m_hero.is_male and data.is_male as the argument of get_unused_heroes: equal to 2002, 8 calls, and the same code in Complete; both read from m_hero +3 too many, data first or a chain -3 to -9, a local for the class +3 at another place; not put in, another worker holds the unit; untried: nothing, only to be put in; before: +9 not explained, no call: one statement more between is_pressed and get_unused_heroes, with the bytes of data.x = is_male; the rest is equal
 t_hire_hero_dialog::t_hire_hero_dialog(const int *, int, const t_adventure_map &, t_window *, t_adventure_frame *)	662b34263ef8	2002 has neither frame nor parent as a parameter: compiled with t_dialog_box(0), without the listener and with one local, t_window* parent = get_parent(), behind m_bitmaps->get_rect(): equal, 346 calls
+t_hire_hero_dialog::change_portrait()	db467f429acb	before: read beside 2002, nothing lost
+t_hire_hero_dialog::class_selected(t_button *, t_hero_class)	3d17fca5ddfb	before: read beside 2002, nothing lost
+t_hire_hero_dialog::create_class_buttons()	752c79870233	before: read beside 2002, nothing lost

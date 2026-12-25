@@ -18,7 +18,7 @@ t_hero::get_nobility_town() const	8db283d1ce1f	read beside 2002, nothing lost
 t_hero::get_portrait_id() const	09ef93e60596	read beside 2002, nothing lost
 t_hero::get_sphinx_count() const	5f43119366f2	read beside 2002, nothing lost
 t_hero::get_well_recharge_level() const	d2dbe2ef46c5	read beside 2002, nothing lost
-t_hero::in_spellbook(t_spell) const	2a1694f19d75	read beside 2002, nothing lost
+t_hero::in_spellbook(t_spell) const	bdb2c47f7ccb	before: read beside 2002, nothing lost
 t_hero::is_imprisoned() const	9c724c5fbf14	read beside 2002, nothing lost
 t_hero::is_male() const	ed3153a7d4e9	read beside 2002, nothing lost
 t_hero::remove(t_artifact_slot)	93b9959f5295	read beside 2002, nothing lost

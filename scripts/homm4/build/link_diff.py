@@ -7,12 +7,14 @@
     homm4 link-diff --beside   the functions and variables that differ when each lies beside the one of its name
     homm4 link-diff --causes   why each byte is not equal when each thing lies beside the one of its name, and all that is a mistake of
                                ours (homm4.build.causes)
-    homm4 link-diff --in-order what is not equal in the data when each section lies at its place in the original, and where the room
-                               there does not fit ours: what the right order alone would not repair (homm4.build.in_order)
+    homm4 link-diff --laid     what is really wrong: the whole file, with each thing at the place that it has in the original
+                               (homm4.build.laid)
     homm4 link-diff --merged   the functions that LINK made one in one of the two images and not in the other, and what went into
                                the checksum of each (homm4.build.merged)
     homm4 link-diff --shifts N the first N places in .text where the distance to the original changes, why, and what each cause does
                                to the whole section (homm4.build.steps); 0 for the sums alone, `--cause order` for one cause
+    ... --image FOLDER         an image that was kept: heroes4.exe, .map, .rsp and .res, the libraries, the objects in `base` (those that
+                               we make for the libraries beside the image) and symbol_names.tsv, the names of its time
 
 LINK copies the units one behind the other, so a unit that is too long or too short moves everything behind it, and a comparison
 byte by byte says little. The length of a unit is the sum of its functions, each up to the start of the next:
@@ -42,8 +44,8 @@ do not work on it before all lengths are right. The bytes of `fold` are chance t
 The line `objects by compiler` compares the Rich headers, where LINK counts every object that it met, also one whose functions it
 dropped (docs/reference/linked-objects.md). The known gaps are config/retail/gaps.tsv.
 
-It reads the image and the map of the last `homm4 link` and compiles nothing. `homm4 order` compares the order inside a unit,
-`homm4 data` the data.
+It reads the image and the map of the last `homm4 link` and compiles nothing; it says which objects are newer than the image.
+`homm4 order` compares the order inside a unit, `homm4 data` the data.
 """
 from __future__ import annotations
 
@@ -51,23 +53,26 @@ import argparse
 import re
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
+from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
 from homm4.build import merged, vendor
 from homm4.build.beside import EQUAL, UNKNOWN, Beside
 from homm4.build.causes import Causes
-from homm4.build.in_order import InOrder
-from homm4.build.link import IMAGE
+from homm4.build.laid import Laid
+from homm4.build.link import FOLDER
 from homm4.build.steps import CAUSES as STEP_CAUSES
 from homm4.build.steps import Walk
 from homm4.census.link_order import in_order
+from homm4.compile import cc
 from homm4.core import linker_map, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
 from homm4.match import link_state
 
+IMAGE = "heroes4.exe"
 CAUSES = ("length", "fold", "object", "missing", "ours only")
 #: What the compiler numbers in our objects: a static initializer, and there also what destroys a static variable of a function,
 #: which names.tsv calls after its variable.
@@ -90,14 +95,18 @@ def spans(starts: list[int], end: int) -> dict[int, int]:
 
 
 class Images:
-    def __init__(self):
-        self.theirs, self.ours = Pe(VIEW), Pe(IMAGE)
+    def __init__(self, folder: Path = FOLDER):
+        """`folder` is that of the link, or one where an image was kept with its objects and names."""
+        self.folder, kept = folder, folder.resolve() != FOLDER.resolve()
+        self.objects = folder / "base" if kept else cc.BASE
+        self.named = folder / model.OUTPUT.name if kept else model.OUTPUT
+        self.theirs, self.ours = Pe(VIEW), Pe(folder / IMAGE)
         self.units = [unit for unit in tables.link_order() if unit.unit in sources()]
         self.names: dict[int, list[tuple[str, str]]] = defaultdict(list)
-        for row in tsv.read(model.OUTPUT):
+        for row in tsv.read(self.named):
             if row["kind"] in ("function", "fold"):
                 self.names[int(row["rva"], 16)].append((row["scope"], model.plain(row["name"])))
-        self.symbols = linker_map.symbols(IMAGE.with_suffix(".map").read_text("latin-1"))
+        self.symbols = linker_map.symbols((folder / IMAGE).with_suffix(".map").read_text("latin-1"))
         symbols = [symbol for symbol in self.symbols if symbol.function and self.ours.in_text(symbol.rva)]
         self.titles = {symbol.rva: symbol.name for symbol in reversed(symbols)}
         self.folded = {rva for rva, count in Counter(symbol.rva for symbol in symbols).items() if count > 1}
@@ -122,6 +131,11 @@ class Images:
             if (unit := tables.unit_of(function.rva)) in known:
                 self.there[unit].append(function.rva)
         self.pair_numbered()
+
+    def newer(self) -> list[str]:
+        """The units compiled since the link."""
+        linked = (self.folder / IMAGE).stat().st_mtime
+        return sorted(path.stem for path in self.objects.glob("[!.]*.obj") if path.stat().st_mtime > linked)
 
     def pair_numbered(self) -> None:
         """Pair what only its unit and its place there identify: the initializers, which the compiler numbers, and functions without
@@ -232,25 +246,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cause", action="append", choices=STEP_CAUSES, help="only steps of this cause, with --shifts")
     parser.add_argument("--beside", action="store_true", help="what differs when each thing lies beside the one of its name")
     parser.add_argument("--causes", action="store_true", help="why each byte that is not equal by name is not, and all mistakes")
-    parser.add_argument("--in-order", action="store_true", help="what the right order would not repair in the data")
+    parser.add_argument("--laid", action="store_true", help="what is wrong in the file apart from the places of the things")
     parser.add_argument("--merged", action="store_true", help="functions that are one in one image and several in the other")
     parser.add_argument("--write", action="store_true", help="write config/link_state.tsv")
+    parser.add_argument("--image", type=Path, default=FOLDER, metavar="FOLDER", help="an image that was kept, not the last one")
     options = parser.parse_args(argv)
     named = options.unit
     if strangers := [unit for unit in named if unit not in sources()]:
         raise SystemExit(f"[link-diff] config/units.toml has no unit {', '.join(strangers)}")
-    if not IMAGE.is_file():
-        raise SystemExit(f"[link-diff] {IMAGE.relative_to(ROOT)} does not exist: run `homm4 link`")
+    kept = options.image.resolve() != FOLDER.resolve()
+    for path in (options.image / IMAGE, options.image / model.OUTPUT.name if kept else model.OUTPUT):
+        if not path.is_file():
+            raise SystemExit(f"[link-diff] {path} does not exist: run `homm4 link`")
+    images = Images(options.image)
+    if newer := images.newer():
+        print(f"[link-diff] newer than the image, so what is said of them may be wrong: {len(newer)} objects, " + " ".join(newer[:8]))
     if options.write:
-        sections = {name: (row[EQUAL], row[UNKNOWN]) for name, row in Beside(Images()).measure().items() if name != ".rsrc"}
-        state = link_state.measure(Pe(VIEW), Pe(IMAGE), sections, vendor.cut_out())
+        sections = {name: (row[EQUAL], row[UNKNOWN]) for name, row in Beside(images).measure().items() if name != ".rsrc"}
+        state = link_state.measure(images.theirs, images.ours, sections, vendor.cut_out())
         link_state.write(state)
         for part in state.parts:
             print(f"[link-diff] {part.name:<10} {part.same:>9,} of {part.bytes:>9,} bytes are the original's"
                   + (f"; beside each other by name {part.beside:,}, unknown {part.unknown:,}" if part.beside else "")
                   + (f"; {part.cut:,} cut out of it" if part.cut else ""))
         return 0
-    images = Images()
     if options.beside:
         for line in Beside(images).lines():
             print(line)
@@ -259,8 +278,8 @@ def main(argv: list[str] | None = None) -> int:
         for line in Causes(Beside(images)).lines():
             print(line)
         return 0
-    if options.in_order:
-        for line in InOrder(Beside(images), IMAGE.parent).lines():
+    if options.laid:
+        for line in Laid(Beside(images)).lines():
             print(line)
         return 0
     if options.merged:

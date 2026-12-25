@@ -1113,6 +1113,11 @@ static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> c
 // Retail bug: the health is kept in whole percent. A hero who comes out of a combat with less than
 // one percent of the hit points and gains a level there has none left: it is not dead, but takes
 // part in no combat until the next day.
+//
+// Retail bug: only a player who is asked gets the new class here. A hero of the computer keeps the
+// class it began with, whatever it learns, and so goes without the gift of the pair. It gets the
+// class at an altar, a school, a university or a hut, after a script of the map for its army, or
+// when it has passed an army unseen.
 VA(0x0072bca0, 0x700)
 void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventure_frame* frame, t_player* player)
 {

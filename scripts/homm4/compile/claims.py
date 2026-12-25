@@ -230,6 +230,7 @@ def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
 def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[list[object]]:
     """DATA(address) above a variable: the object's symbol with that identifier.
     A static of a function is called _?s_instance@?1??get@...: the name, then the function's.
+    In a constructor it is _?s_instance@?1???0t_table@...: ?0 and the class, in a destructor ?1.
     `files` have functions in the object. Of a header that is only `reached` every inline function may be expanded, and its
     static is in the object all the same: there the function that the symbol names has to stand above the claim."""
     names, private = defaultdict(set), set()
@@ -252,7 +253,7 @@ def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[
                 words.append(token)
             found = names.get(words[-1].text, set())
             if len(found) > 1 or path not in files: # statics of functions: the function is the last one named above
-                owners = {match[1]: symbol for symbol in found if (match := re.search(r"\?\?(\w+)@", symbol))}
+                owners = {match[1]: symbol for symbol in found if (match := re.search(r"\?\?(?:\?[01])?(\w+)@", symbol))}
                 named = [token.text for token in text.items[:at] if token.text in owners]
                 found = {owners[named[-1]]} if named else found if path in files else set()
             if len(found) > 1:              # t_traits<t_table>::prefix and t_traits<t_font>::prefix: the names in front of ::

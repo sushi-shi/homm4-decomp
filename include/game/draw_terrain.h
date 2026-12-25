@@ -96,8 +96,8 @@ namespace draw_terrain_details
 	{
 		if (is_terrain_type_overlapped(terrain))
 		{
-		t_metatile_map const&              metatile_map = map.get_metatile_map();
-		t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
+			t_metatile_map const&              metatile_map = map.get_metatile_map();
+			t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
 			int                                metatile_count = tile_info.get_intersecting_metatile_count();
 
 			for (int i = 0; i < metatile_count; i++)
@@ -136,8 +136,8 @@ namespace draw_terrain_details
 
 		if (is_terrain_type_overlapped(terrain))
 		{
-		t_metatile_map const&              metatile_map = map.get_metatile_map();
-		t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
+			t_metatile_map const&              metatile_map = map.get_metatile_map();
+			t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
 			int                                metatile_count = tile_info.get_intersecting_metatile_count();
 
 			for (int i = 0; i < metatile_count; i++)

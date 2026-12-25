@@ -128,8 +128,9 @@ void t_weekly_generator::activate_trigger(t_army* army, t_adv_map_point const& p
 		m_days_left = k_days_in_week;
 }
 
-// Retail bug: in a week that brings gold instead, the text has the amount of gold with the name of
-// the usual material, such as 1000 wood.
+// Retail bug: get_production() and get_material() do not belong together in a week that brings gold
+// instead: the amount is that of the gold, the name that of the usual material. No player can see
+// it, because the help texts of the game have no amount in them.
 void t_weekly_generator::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
 	std::string text = get_text("help");
@@ -185,6 +186,7 @@ bool t_weekly_generator::read(std::streambuf& stream, t_qualified_adv_object_typ
 	return true;
 }
 
+// Retail bug: what the place gives next is not saved. A loaded game draws it again.
 bool t_weekly_generator::write(std::streambuf& stream) const
 {
 	t_owned_scriptable_adv_object::write(stream);

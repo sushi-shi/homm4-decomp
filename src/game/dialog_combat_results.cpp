@@ -49,8 +49,6 @@ struct t_bink_info
 };
 }
 
-static std::string format_hero_list(t_creature_array const& army, std::string const& single, std::string const& several);
-
 static t_bitmap_group_cache const k_bitmaps("dialog.combat_results");
 
 namespace
@@ -235,6 +233,27 @@ static t_external_string const k_text_defeated("defeated.combat");
 static t_external_string const k_text_creatures_lost_victor("creatures_lost_victor.combat");
 static t_external_string const k_text_creatures_lost_loser("creatures_lost_loser.combat");
 
+static std::string format_hero_list(t_creature_array const& army, std::string const& single, std::string const& several)
+{
+	int                     count = 0;
+	t_hero_keyword_replacer replacer;
+
+	for (int i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_hero const* hero = army[i].get_hero();
+
+		if (hero == 0)
+			continue;
+		count++;
+		replacer.add_hero(hero);
+	}
+	if (count == 0)
+		return replace_keywords(single, "%hero_name", k_text_the_army);
+	if (count == 1)
+		return replacer(single);
+	return replacer(several);
+}
+
 // Retail bug: the text for an enemy who surrenders is that for one who retreats,
 // and nothing reads k_text_enemy_surrenders.
 void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_data)
@@ -345,27 +364,6 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	add_text(k_text_creatures_lost_victor, "victor_losses", 1, false, false);
 	add_text(k_text_creatures_lost_loser, "defeated_losses", 1, false, false);
 	play_combat_results_bink_file(cinematic, this, position, true);
-}
-
-static std::string format_hero_list(t_creature_array const& army, std::string const& single, std::string const& several)
-{
-	int                     count = 0;
-	t_hero_keyword_replacer replacer;
-
-	for (int i = 0; i < t_creature_array::k_size; i++)
-	{
-		t_hero const* hero = army[i].get_hero();
-
-		if (hero == 0)
-			continue;
-		count++;
-		replacer.add_hero(hero);
-	}
-	if (count == 0)
-		return replace_keywords(single, "%hero_name", k_text_the_army);
-	if (count == 1)
-		return replacer(single);
-	return replacer(several);
 }
 
 static t_external_string const k_text_title("combat_results_title.combat");

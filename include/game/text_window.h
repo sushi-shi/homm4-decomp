@@ -145,7 +145,7 @@ protected:
 	int                    m_delay;
 	int                    m_time;
 	t_handler_1<t_window*> m_end_handler;
-	int                    m_elapsed_time;       // nothing reads it
+	int                    m_elapsed_time;       // Never read
 	int                    m_pixel_time;         // the text moves by one pixel after this
 	int                    m_pixel_elapsed_time; // since the text has moved
 };

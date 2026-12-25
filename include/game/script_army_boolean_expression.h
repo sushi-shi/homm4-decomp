@@ -40,8 +40,8 @@ private:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_army_has_alignment>
-	: public t_script_boolean_expression_base<k_expression_army_has_alignment, t_script_army_has_alignment>
+class t_script_boolean_expression<k_script_boolean_army_has_alignment>
+	: public t_script_boolean_expression_base<k_script_boolean_army_has_alignment, t_script_army_has_alignment>
 {
 };
 
@@ -66,8 +66,8 @@ private:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_army_has_hero>
-	: public t_script_boolean_expression_base<k_expression_army_has_hero, t_script_army_has_hero>
+class t_script_boolean_expression<k_script_boolean_army_has_hero>
+	: public t_script_boolean_expression_base<k_script_boolean_army_has_hero, t_script_army_has_hero>
 {
 };
 

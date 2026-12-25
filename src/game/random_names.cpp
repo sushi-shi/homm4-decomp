@@ -19,17 +19,15 @@ namespace
 
 	struct t_type_string
 	{
-		t_type_string(t_adv_object_type new_type, int new_subtype, std::string new_name);
+		t_type_string(t_adv_object_type new_type, int new_subtype, std::string new_name)
+			: type(new_type), subtype(new_subtype), name(new_name)
+		{
+		}
 
 		t_adv_object_type type;
 		int               subtype; // -1 for all
 		std::string       name;    // in the first column of the table
 	};
-
-	inline t_type_string::t_type_string(t_adv_object_type new_type, int new_subtype, std::string new_name)
-		: type(new_type), subtype(new_subtype), name(new_name)
-	{
-	}
 }
 
 static t_type_string const k_type_strings[] =

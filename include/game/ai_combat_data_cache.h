@@ -139,7 +139,7 @@ private:
 	void generate_base_area_effect_point_set(t_area_effect_shape shape, bool is_fire, t_area_effect_point_set& result);
 	void generate_total_combat_values();
 
-	int                                     m_approximate_battle_length; // -1 if it is not known
+	long                                    m_approximate_battle_length; // -1 if it is not known
 	t_area_effect_point_set                 m_area_effect_points[k_num_area_effect_shapes][2];
 	t_attack_angle_map                      m_attack_angles;
 	double                                  m_unknown_0f8[2]; // Never read: new_action sets them to -1

@@ -64,7 +64,7 @@ t_treasure_chest_window::t_treasure_chest_window(t_window* parent, t_adv_treasur
 void t_treasure_chest_window::create_buttons(t_screen_point origin)
 {
 	t_cached_ptr<t_bitmap_group> frames = k_skill_frames.get();
-	t_screen_point               icon_point;
+	t_screen_point               icon_point; // Never read
 	t_screen_rect                rect;
 	t_help_block const&          help = get_help_block("material_display");
 	t_help_block const&          shared_help = get_help_block("shared");

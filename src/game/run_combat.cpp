@@ -327,10 +327,10 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 				case k_difficulty_advanced:
 					effectiveness = 1.37f;
 					break;
-				case k_difficulty_champion:
+				case k_difficulty_expert:
 					effectiveness = 1.44f;
 					break;
-				case k_difficulty_heroic:
+				case k_difficulty_champion:
 					effectiveness = 1.5f;
 					break;
 				}

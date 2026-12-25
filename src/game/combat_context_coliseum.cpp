@@ -1,4 +1,3 @@
-// A combat of one hero in the coliseum of the adventure map.
 #include "precompiled.h"
 #include "combat_context_coliseum.h"
 
@@ -20,6 +19,9 @@ t_combat_context_coliseum::t_combat_context_coliseum()
 {
 }
 
+// The hero goes into an army of its own, and a copy takes the place in the army of the player until
+// the combat ends. Black dragons stand in the front row. Faerie dragons stand behind, and up to two
+// of them on their own at the sides.
 t_combat_context_coliseum::t_combat_context_coliseum(t_army* army, t_hero* hero, t_adv_coliseum* coliseum)
 {
 	m_army = army;
@@ -27,8 +29,8 @@ t_combat_context_coliseum::t_combat_context_coliseum(t_army* army, t_hero* hero,
 
 	t_player* player = army->get_owner();
 
-	m_defenders = new t_creature_array_wrapper(coliseum->get_map(), -1, 1000);
-	m_attackers = new t_creature_array_wrapper(coliseum->get_map(), army->get_owner_number(), 1000);
+	m_defenders = new t_creature_array_wrapper(coliseum->get_map(), -1, k_creature_array_wrapper_movement);
+	m_attackers = new t_creature_array_wrapper(coliseum->get_map(), army->get_owner_number(), k_creature_array_wrapper_movement);
 	m_opponent = coliseum->get_opponent(*hero, player != 0 && !player->is_computer());
 	if (m_opponent->get_creature_type() == k_creature_faerie_dragon)
 	{
@@ -157,8 +159,9 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 	get_adventure_map()->post_trigger(m_army, m_coliseum, get_adventure_frame());
 }
 
-// Retail bug: m_attacker and m_defender are not set, so that get_adventure_frame has no army to ask
-// after the game is loaded.
+// Retail bug: m_attacker and m_defender stay 0. t_saved_combat::read gives them to the constructor
+// of the battlefield, which asks them for their players: a game that was saved during a combat in
+// a coliseum breaks off when it is loaded.
 bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat)
 {
 	unsigned short version = get<unsigned short>(stream);
@@ -182,8 +185,8 @@ bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& ma
 		if (m_army == 0)
 			return false;
 	}
-	m_defenders = new t_creature_array_wrapper(&map, -1, 1000);
-	m_attackers = new t_creature_array_wrapper(&map, m_army->get_owner_number(), 1000);
+	m_defenders = new t_creature_array_wrapper(&map, -1, k_creature_array_wrapper_movement);
+	m_attackers = new t_creature_array_wrapper(&map, m_army->get_owner_number(), k_creature_array_wrapper_movement);
 	if (!m_defenders->read(stream) || !m_attackers->read(stream))
 		return false;
 	m_defenders->read_postplacement(map);

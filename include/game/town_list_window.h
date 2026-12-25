@@ -55,7 +55,7 @@ protected:
 	// The windows of a town.
 	struct t_item
 	{
-		t_counted_ptr<t_town>                town; // 0 for an empty place
+		t_counted_ptr<t_town>                town; // Never read: always 0
 		t_button*                            button;
 		t_bitmap_layer_window*               highlight;
 		t_bitmap_layer_window*               frame;

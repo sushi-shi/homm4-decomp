@@ -16,13 +16,14 @@
 #include "town_image_level.h"
 #include "town_type.h"
 
-// The scripts of a town that something other than time starts.
+// The standard events of a town in the campaign editor: Attacked, Captured, Victorious, Entered.
+// The names follow the keywords of its texts (town_event_begin_combat_str).
 enum t_town_scriptable_event
 {
-	k_town_event_attacked,
-	k_town_event_captured,
-	k_town_event_defended,
-	k_town_event_visited,
+	k_town_event_begin_combat,
+	k_town_event_lose_combat,
+	k_town_event_win_combat,
+	k_town_event_entered,
 
 	k_town_scriptable_event_count
 };

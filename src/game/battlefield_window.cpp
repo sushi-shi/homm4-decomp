@@ -252,17 +252,11 @@ t_battlefield_window::~t_battlefield_window()
 	m_battlefield->remove_viewer(this);
 }
 
-static void remove_underlays(t_battlefield& battlefield, t_abstract_bitmap<unsigned short>& bitmap);
-
-void t_battlefield_window::remove_underlays()
-{
-	::remove_underlays(*m_battlefield, *m_background);
-}
-
 // Retail bug: only the first part of an object is drawn into the picture of the ground, and
 // remove_object takes all parts away. t_compound_object_model divides an object whose footprint is
 // no square into parts of one cell or a few. So of most cracks and of many bushes on the ground
-// only the corner at the back shows, and the rest of a crack is an obstacle that nobody sees.
+// only the corner at the back shows. The rest hinders nobody: is_blocked() passes over what lies
+// flat.
 static void remove_underlays(t_battlefield& battlefield, t_abstract_bitmap<unsigned short>& bitmap)
 {
 	t_combat_object_list::iterator position = battlefield.objects_begin();
@@ -293,6 +287,11 @@ static void remove_underlays(t_battlefield& battlefield, t_abstract_bitmap<unsig
 	}
 }
 
+void t_battlefield_window::remove_underlays()
+{
+	::remove_underlays(*m_battlefield, *m_background);
+}
+
 void t_battlefield_window::draw_preset_background_onto(
 	std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, t_abstract_bitmap<unsigned short>* bitmap)
 {
@@ -305,35 +304,6 @@ void t_battlefield_window::draw_preset_background_onto(
 }
 
 // The squares that a part of the window touches.
-static void compute_view_rect(t_screen_rect const& rect, t_screen_rect& view_rect, t_screen_point const& size);
-static void update_view_rect(t_battlefield& battlefield, t_screen_rect const& new_rect, t_counted_ptr<t_abstract_combat_object> object,
-                             t_screen_rect const& old_rect, t_battle_view_cells& cells);
-
-void t_battlefield_window::invalidate_object(t_abstract_combat_object& object)
-{
-	t_screen_rect  rect;
-	t_screen_rect  view_rect;
-	t_screen_point point;
-
-	point = object.get_shadow_screen_point();
-	rect = object.get_shadow_rect(0) + point;
-	invalidate(rect);
-	if (object.get_alpha() == 0 || object.get_list_position() == 0)
-		view_rect = t_screen_rect(0, 0, 0, 0);
-	else
-		compute_view_rect(rect, view_rect, m_cells.get_size());
-	update_view_rect(*m_battlefield, view_rect, &object, object.get_shadow_view_rect(), m_shadow_cells);
-	object.set_shadow_view_rect(view_rect);
-	point = object.get_screen_position();
-	rect = object.get_rect(0) + point;
-	invalidate(rect);
-	if (object.get_alpha() == 0 || object.get_list_position() == 0)
-		view_rect = t_screen_rect(0, 0, 0, 0);
-	else
-		compute_view_rect(rect, view_rect, m_cells.get_size());
-	update_view_rect(*m_battlefield, view_rect, &object, object.get_view_rect(), m_cells);
-	object.set_view_rect(view_rect);
-}
 
 static void compute_view_rect(t_screen_rect const& rect, t_screen_rect& view_rect, t_screen_point const& size)
 {
@@ -349,28 +319,6 @@ static void compute_view_rect(t_screen_rect const& rect, t_screen_rect& view_rec
 		view_rect.right = size.x;
 	if (view_rect.bottom > size.y)
 		view_rect.bottom = size.y;
-}
-
-static void insert_in_draw_order(t_battlefield& battlefield, t_abstract_combat_object* object, t_combat_object_list& list);
-
-static void update_view_rect(t_battlefield& battlefield, t_screen_rect const& new_rect, t_counted_ptr<t_abstract_combat_object> object,
-                             t_screen_rect const& old_rect, t_battle_view_cells& cells)
-{
-	if (new_rect != old_rect)
-	{
-		t_screen_point point;
-
-		for (point.y = old_rect.top; point.y < old_rect.bottom; point.y++)
-		{
-			for (point.x = old_rect.left; point.x < old_rect.right; point.x++)
-				cells.get(point).remove(object);
-		}
-		for (point.y = new_rect.top; point.y < new_rect.bottom; point.y++)
-		{
-			for (point.x = new_rect.left; point.x < new_rect.right; point.x++)
-				insert_in_draw_order(battlefield, object, cells.get(point));
-		}
-	}
 }
 
 // The greatest depth comes first. Objects of the same depth keep the order of the battlefield.
@@ -414,13 +362,85 @@ static void insert_in_draw_order(t_battlefield& battlefield, t_abstract_combat_o
 	list.insert(position, object);
 }
 
+static void update_view_rect(t_battlefield& battlefield, t_screen_rect const& new_rect, t_counted_ptr<t_abstract_combat_object> object,
+                             t_screen_rect const& old_rect, t_battle_view_cells& cells)
+{
+	if (new_rect != old_rect)
+	{
+		t_screen_point point;
+
+		for (point.y = old_rect.top; point.y < old_rect.bottom; point.y++)
+		{
+			for (point.x = old_rect.left; point.x < old_rect.right; point.x++)
+				cells.get(point).remove(object);
+		}
+		for (point.y = new_rect.top; point.y < new_rect.bottom; point.y++)
+		{
+			for (point.x = new_rect.left; point.x < new_rect.right; point.x++)
+				insert_in_draw_order(battlefield, object, cells.get(point));
+		}
+	}
+}
+
+void t_battlefield_window::invalidate_object(t_abstract_combat_object& object)
+{
+	t_screen_rect  rect;
+	t_screen_rect  view_rect;
+	t_screen_point point;
+
+	point = object.get_shadow_screen_point();
+	rect = object.get_shadow_rect(0) + point;
+	invalidate(rect);
+	if (object.get_alpha() == 0 || object.get_list_position() == 0)
+		view_rect = t_screen_rect(0, 0, 0, 0);
+	else
+		compute_view_rect(rect, view_rect, m_cells.get_size());
+	update_view_rect(*m_battlefield, view_rect, &object, object.get_shadow_view_rect(), m_shadow_cells);
+	object.set_shadow_view_rect(view_rect);
+	point = object.get_screen_position();
+	rect = object.get_rect(0) + point;
+	invalidate(rect);
+	if (object.get_alpha() == 0 || object.get_list_position() == 0)
+		view_rect = t_screen_rect(0, 0, 0, 0);
+	else
+		compute_view_rect(rect, view_rect, m_cells.get_size());
+	update_view_rect(*m_battlefield, view_rect, &object, object.get_view_rect(), m_cells);
+	object.set_view_rect(view_rect);
+}
+
 std::string t_battlefield_window::get_help_text(t_screen_point point) const
 {
 	return m_battlefield->get_help_text();
 }
 
 static void create_draw_list(t_battlefield& battlefield, t_screen_rect const& view_rect, t_battle_view_cells const& cells,
-                             t_combat_object_list& list);
+                             t_combat_object_list& list)
+{
+	t_screen_point                               point;
+	t_combat_object_list::const_reverse_iterator position;
+	t_combat_object_list::const_reverse_iterator end;
+
+	for (point.y = view_rect.top; point.y < view_rect.bottom; point.y++)
+	{
+		for (point.x = view_rect.left; point.x < view_rect.right; point.x++)
+		{
+			t_combat_object_list const& cell = cells.get(point);
+
+			position = cell.rbegin();
+			end = cell.rend();
+			for (; position != end; position++)
+			{
+				t_abstract_combat_object* object = *position;
+
+				if (!object->is_on_draw_list() && object->get_list_position() != 0)
+				{
+					insert_in_draw_order(battlefield, object, list);
+					object->set_on_draw_list(true);
+				}
+			}
+		}
+	}
+}
 
 void t_battlefield_window::paint(t_paint_surface& surface)
 {
@@ -471,35 +491,6 @@ void t_battlefield_window::paint(t_paint_surface& surface)
 		object->set_on_draw_list(false);
 	}
 	list.clear();
-}
-
-static void create_draw_list(t_battlefield& battlefield, t_screen_rect const& view_rect, t_battle_view_cells const& cells,
-                             t_combat_object_list& list)
-{
-	t_screen_point                               point;
-	t_combat_object_list::const_reverse_iterator position;
-	t_combat_object_list::const_reverse_iterator end;
-
-	for (point.y = view_rect.top; point.y < view_rect.bottom; point.y++)
-	{
-		for (point.x = view_rect.left; point.x < view_rect.right; point.x++)
-		{
-			t_combat_object_list const& cell = cells.get(point);
-
-			position = cell.rbegin();
-			end = cell.rend();
-			for (; position != end; position++)
-			{
-				t_abstract_combat_object* object = *position;
-
-				if (!object->is_on_draw_list() && object->get_list_position() != 0)
-				{
-					insert_in_draw_order(battlefield, object, list);
-					object->set_on_draw_list(true);
-				}
-			}
-		}
-	}
 }
 
 void t_battlefield_window::left_button_down(t_mouse_event const& event)

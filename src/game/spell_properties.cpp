@@ -548,12 +548,12 @@ t_creature_type get_summoned_creature(t_spell spell)
 	return get_properties(spell).summoned_creature;
 }
 
-int get_mage_guild_spell_count(int level, bool is_neighbour)
+int get_mage_guild_spell_count(int level, bool is_neighbor)
 {
 	static int const k_counts[2][5] = { { 3, 3, 2, 2, 1 }, { 2, 2, 2, 1, 1 } };
 
 	assert(level >= 1 && level <= 5);
-	return k_counts[is_neighbour][level - 1];
+	return k_counts[is_neighbor][level - 1];
 }
 
 t_ai_spell_type get_ai_spell_type(t_spell spell)

@@ -1,4 +1,4 @@
-// An army or a creature turned to look at something.
+// An army that came to the end of its way turned to what it visits.
 #ifndef ADVENTURE_EVENTS_LOOK_TRIGGER_H
 #define ADVENTURE_EVENTS_LOOK_TRIGGER_H
 

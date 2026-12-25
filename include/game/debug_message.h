@@ -4,6 +4,7 @@
 
 #include "format_string.h"
 
+#include <iostream>
 #include <string>
 
 void do_debug_message(std::string const& place, char const* text);

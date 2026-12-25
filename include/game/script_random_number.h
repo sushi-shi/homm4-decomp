@@ -34,8 +34,8 @@ private:
 };
 
 template <>
-class t_script_numeric_expression<k_expression_random_number>
-	: public t_script_numeric_expression_base<k_expression_random_number, t_script_random_number>
+class t_script_numeric_expression<k_script_numeric_random>
+	: public t_script_numeric_expression_base<k_script_numeric_random, t_script_random_number>
 {
 };
 

@@ -78,8 +78,6 @@
 #include "text_window.h"
 #include "windows_game.h"
 
-#include <iostream>
-
 extern t_animation_cache       g_sample_cursor;
 extern t_external_string const k_text_cinematic_sound_track; // a number, only where the films have several
 extern t_external_string const k_text_cinematic_voice_over;
@@ -161,7 +159,7 @@ t_external_string const k_text_new_game("new_game.main_menu");
 t_external_string const k_text_load_game("load_game.main_menu");
 t_external_string const k_text_multiplayer("multiplayer.main_menu");
 t_external_string const k_text_options("options.main_menu");
-t_external_string const k_text_quit_game("quit.main_menu");
+t_external_string const k_text_quit("quit.main_menu");
 t_external_string const k_text_scenario("main_menu_scenario.misc");
 t_external_string const k_text_campaign("main_menu_campaign.misc");
 t_external_string const k_text_tutorial("main_menu_tutorial.misc");
@@ -516,6 +514,14 @@ void t_main_menu::t_item::set_visible(bool is_visible)
 		m_text->set_visible(is_visible);
 }
 
+// Never called: does what a click on the button does. Only t_main_menu::click, which
+// is dead as well, calls it.
+void t_main_menu::t_item::click()
+{
+	if (m_button != 0)
+		m_button->get_click_handler()(m_button);
+}
+
 void t_main_menu::t_item::lock(bool is_locked)
 {
 	m_is_locked = is_locked;
@@ -639,6 +645,15 @@ void t_main_menu::select(int index)
 		m_items[i].set_selected(i == index);
 }
 
+// Never called: clicks a line of the menu.
+void t_main_menu::click(int index)
+{
+	if (index >= 0)
+		m_items[index].click();
+	else
+		assert(false);
+}
+
 void t_main_menu::set_resolution(int width)
 {
 	t_window_list::iterator it;
@@ -701,7 +716,7 @@ void t_main_menu::create_buttons(int width)
 	             bound_handler(*this, &t_main_menu::load_game_clicked), "load_game");
 	create_group("options", "options_text", k_text_options, m_items[k_item_options], k_item_options,
 	             bound_handler(*this, &t_main_menu::options_clicked), "options");
-	create_group("quit", "quit_text", k_text_quit_game, m_items[k_item_quit], k_item_quit,
+	create_group("quit", "quit_text", k_text_quit, m_items[k_item_quit], k_item_quit,
 	             bound_handler(*this, &t_main_menu::quit_clicked), "quit");
 	m_multiplayer_button = create_group("network", "network_text", k_text_multiplayer, m_items[k_item_multiplayer],
 	                                    k_item_multiplayer, bound_handler(*this, &t_main_menu::multiplayer_clicked),

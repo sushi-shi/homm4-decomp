@@ -1,11 +1,11 @@
 #include "precompiled.h"
 
-#include "campaign_file_header.h"
-
 #include <fstream>
 #include <iostream>
 #include <string.h>
 #include <time.h>
+
+#include "campaign_file_header.h"
 
 #include "campaign_file.h"
 #include "campaign_file_ref.h"

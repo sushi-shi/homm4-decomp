@@ -1,4 +1,3 @@
-// Moves a creature to another place in a straight line without the pictures of a walk.
 #include "precompiled.h"
 
 #include "translation_animation.h"
@@ -7,6 +6,7 @@
 #include "combat_creature.h"
 
 #include <assert.h>
+
 int const k_steps = 15;
 
 t_translation_animation::t_translation_animation(t_combat_creature& creature, t_map_point_3d const& end)

@@ -254,7 +254,7 @@ void t_new_map_options_dialog::set_difficulty(t_difficulty difficulty)
 		m_difficulty_left_button->enable(false);
 	else
 		m_difficulty_left_button->enable(true);
-	if (m_difficulty == k_difficulty_heroic)
+	if (m_difficulty == k_difficulty_champion)
 		m_difficulty_right_button->enable(false);
 	else
 		m_difficulty_right_button->enable(true);
@@ -264,7 +264,7 @@ void t_new_map_options_dialog::options_increase_difficulty(t_button* button)
 {
 	enum_incr(m_difficulty);
 	if (m_difficulty >= k_difficulty_count)
-		m_difficulty = k_difficulty_heroic;
+		m_difficulty = k_difficulty_champion;
 	set_difficulty(m_difficulty);
 }
 
@@ -293,6 +293,12 @@ void t_new_map_options_dialog::change_alignment(t_button* button, int player, in
 	set_alignment(player, alignment);
 }
 
+// The two players exchange their colors, and with them the alignments.
+//
+// Retail bug: the arrows for the alignment do not go along. set_controls() makes them gray
+// in the line of a color that has only one alignment, and there they stay gray, also when
+// the player now has a color with a choice. The line that gets the color with one
+// alignment keeps arrows that work.
 void t_new_map_options_dialog::change_color(t_button* button, int player, int change)
 {
 	t_player_setup& setup = m_setups[player];
@@ -311,7 +317,6 @@ void t_new_map_options_dialog::change_color(t_button* button, int player, int ch
 			break;
 	}
 
-	// The other player gets what this one had.
 	t_town_type alignment = m_setups[i].alignment;
 
 	set_color(i, setup.color);
@@ -554,8 +559,8 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 // the player with the sign of the alignment on it, arrows to change both, and the flag of
 // the team with its number.
 //
-// Ours, not proven: which two texts, and that player_box and background are both
-// t_window (one of them would do).
+// Ours, not proven: the two texts with set_justification, and that player_box and background are
+// both t_window (one of them would do).
 void t_new_map_options_dialog::create_controls()
 {
 	t_screen_point          origin = -m_background->get_screen_rect().top_left();
@@ -563,7 +568,7 @@ void t_new_map_options_dialog::create_controls()
 	t_help_block const&     help_block = get_help_block("file_open");
 	t_counted_ptr<t_window> window; // Unused: the game constructs it
 	t_screen_rect           rect;
-	t_screen_point          point;
+	t_screen_point          point; // stays at 0, 0
 	t_text_window*          text_window;
 	t_bitmap_layer const*   layer;
 	t_window*               player_box; // the parent keeps it
@@ -686,7 +691,7 @@ void t_new_map_options_dialog::create_controls()
 		t_player_setup_controls& controls = m_controls[i];
 
 		name = format_string("player_%d", i + 1);
-		rect = m_bitmaps->find(name)->get_rect();
+		rect = m_bitmaps->find(name)->get_rect(); // Never read
 		window_rect = m_bitmaps->find(name)->get_rect() + origin;
 		controls.window = new t_window(window_rect, k_invisible, m_background.get());
 		controls.window->set_visible(false);

@@ -122,8 +122,82 @@ An object, `read_objects` in the same unit:
 | 3 × `int32` | row, column, level |
 | `bool` | whether it is an army |
 | text | not for an army: name of its model, which says what the object is |
-| kind | not for an army: the kind of the object as in [saved games](saved-games.md); it must be that of the model |
+| kind | not for an army: `int16` version 0, then three times an `int16` and its keyword: type, first and second number of the kind; the keyword decides. It must be that of the model |
 |  | what `read_from_map` of the object's class reads |
 
 After reading, lava closes its cells. The objects then get their turn in passes until none asks for another
 (`preplacement`), are placed, and are initialized.
+
+## Army in a map
+
+`t_army::read_from_map`.
+
+| Type | Meaning |
+| --- | --- |
+| `uint16` | version, at most 9; 0 for an army without data |
+| `uint8` | from 2: color of the owner, 6 for nobody |
+| `uint8` | only 1 and 2: not 0 if only the first stack follows |
+| creature array | in the form of the map |
+| `uint8` | from 5: 0 if nothing is set for patrols: then an army without an owner goes 3 cells far and others do not patrol |
+| `int8` | from 4, unless the byte above is 0: way of patrol, less 1 |
+| `int8` | from 4, unless the byte above is 0: how far; less than 0 for no patrol |
+| events | from 6: 3 built-in, then lists of timed, triggerable and continuous events |
+| `int8` | from 7: alignment of the ship, -1 on land |
+| `uint8` | from 8: importance for the computer player |
+| `bool` | from 9: the army gets start creatures of its town |
+
+If the way of patrol is "within a radius", the game always sets the radius to 3.
+
+## Hero in a map
+
+`t_hero::read_from_map`. It takes the versions 8 to 10.
+
+| Type | Meaning |
+| --- | --- |
+| `uint16` | version |
+| `int16` | portrait, -1 for a random hero |
+| `int8` | class, -1 for a random one |
+| `int8` | 1: male, 0: female, -1: random |
+| `uint8` | level, 0 for the level that fits the skills |
+| 2 × (`uint16`; from 10 `uint8`) | bonus on attack, bonus on defence |
+| `uint8` | bonus on speed |
+| `uint8` | bonus on spell points |
+| `uint16`, characters | biography, empty for the usual one |
+| `uint16`, characters | name, empty for the usual one |
+| `uint8`, 36 × `int8` | 1 if skills follow: mastery of each skill |
+| spell set | known spells |
+| 14 × (`uint8`, artifact) | 1 if the slot has an artifact, then the artifact |
+| artifacts | backpack |
+| events | built-in, timed, triggerable and continuous |
+| `uint8` | from 9: importance for the computer player |
+
+## Town in a map
+
+`t_abstract_town::read_map_data`, versions 6 to 8.
+
+| Type | Meaning |
+| --- | --- |
+| `uint8` | color of the owner, 6 for nobody |
+| `uint16`, characters | name, empty for a name that the game chooses |
+| `bool`, creature array | 1 if a garrison follows |
+| `bool` | 1 if the buildings are set: then 6 bytes for those that stand and 6 bytes for those that may be built; otherwise a `bool` for a fort |
+| events | 4 built-in, then lists of timed, triggerable and continuous events |
+| `bool`, 2 × skill set | from 7: 1 if the skills of the school are set: then the skills it must teach and those it may not, each as `uint8` version and one bit for a skill |
+| `uint8` | from 8: importance for the computer player |
+
+## Mine or garrison in a map
+
+`read_from_map`, `read_data_from_map`.
+
+| Type | Meaning |
+| --- | --- |
+| `uint16` | version, at most 2 |
+| `uint8` | from 1: color of the owner, 6 for nobody |
+| `bool` | from 2, unless nobody owns it: the owner may take the garrison away |
+| events | from 2: 4 built-in, then lists of continuous, timed and triggerable events |
+| `bool`, creature array | from 2: 1 if a garrison follows |
+
+## Object with an owner and events in a map
+
+A map gives the color of the owner (`uint8`, 6 for nobody) in place of the number, no version of the scripts, and the
+events in the form of the map.

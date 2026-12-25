@@ -456,8 +456,8 @@ heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Yuprecompiled.h
     obelisk_reward.cpp
     obelisk_reward_type.cpp
     object_registration.cpp
-    tile_color_table.cpp
-    unit_3c87d0.cpp
+    obstacle_brush_layer_colors.cpp
+    obstacle_brush_layer_map.cpp
     obstacle_type.cpp
     open_gate_animation.cpp
     options.cpp
@@ -652,7 +652,7 @@ heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Yuprecompiled.h
     triggerable_event.cpp
     turn_duration_timer.cpp
     underlay_adv_object_image.cpp
-    unit_4c9ac0.cpp
+    version.cpp
     war_institute.cpp
     wave_stream.cpp
     weekly_generator.cpp

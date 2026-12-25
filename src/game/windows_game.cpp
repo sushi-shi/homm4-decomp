@@ -28,7 +28,6 @@
 #include <direct.h>
 #include <fcntl.h>
 #include <io.h>
-#include <iostream>
 #include <malloc.h>
 #include <objbase.h>
 #include <stdlib.h>

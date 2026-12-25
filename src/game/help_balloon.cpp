@@ -59,8 +59,9 @@ static void draw_horizontal(t_abstract_bitmap<unsigned short>& bitmap, t_screen_
 		*ptr++ = color;
 }
 
-// Retail bug: a line is left out if its upper end lies below the width of the
-// bitmap, not right of it.
+// Retail bug: the second test compares the y with the right edge, and not the x. A balloon that is
+// wider than the paint buffer is painted in parts. There the right border is drawn into the left
+// part, too, but the background covers it.
 static void draw_vertical(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int bottom, unsigned short color)
 {
 	t_screen_rect   rect = bitmap.get_rect();
@@ -88,6 +89,7 @@ static void draw_vertical(t_abstract_bitmap<unsigned short>& bitmap, t_screen_po
 
 void t_help_balloon::paint(t_paint_surface& surface)
 {
+	// The bitmap may lock the surface, so it is given back before the text takes it again.
 	{
 		t_screen_rect                                    rect = get_client_rect();
 		t_screen_rect                                    surface_rect = surface.get_rect();

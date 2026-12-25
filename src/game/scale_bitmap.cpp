@@ -14,22 +14,21 @@
 
 namespace
 {
+	// The sum of what falls on one pixel of the result. A whole pixel weighs k_full_weight.
+	struct t_int_pixel
+	{
+		unsigned int blue;
+		unsigned int green;
+		unsigned int red;
+		unsigned int alpha;  // opacities from 0 to k_opaque_alpha, by the weight of their pixels
+		unsigned int weight; // the same divided by 15: what the colors are multiplied with
+	};
 
-// The sum of what falls on one pixel of the result. A whole pixel weighs k_full_weight.
-struct t_int_pixel
-{
-	unsigned int blue;
-	unsigned int green;
-	unsigned int red;
-	unsigned int alpha;  // opacities from 0 to k_opaque_alpha, by the weight of their pixels
-	unsigned int weight; // the same divided by 15: what the colors are multiplied with
-};
-
-// Lengths and places are calculated in parts of a pixel.
-int const          k_scale_shift = 10;
-int const          k_scale_unit = 1 << k_scale_shift;
-unsigned int const k_full_weight = k_scale_unit * k_scale_unit;
-
+	// Lengths and places are calculated in parts of a pixel.
+	int const          k_scale_shift = 10;
+	int const          k_scale_unit = 1 << k_scale_shift;
+	int const          k_full_weight_shift = 2 * k_scale_shift;
+	unsigned int const k_full_weight = 1 << k_full_weight_shift;
 }
 
 // Adds a line to the pixels of the result, whose first one stands where the first pixel of the line
@@ -214,9 +213,9 @@ inline unsigned short convert_pixel(t_int_pixel const* pixel)
 
 	if (pixel->weight == k_full_weight)
 	{
-		color.red = pixel->red >> 20;
-		color.green = pixel->green >> 20;
-		color.blue = pixel->blue >> 20;
+		color.red = pixel->red >> k_full_weight_shift;
+		color.green = pixel->green >> k_full_weight_shift;
+		color.blue = pixel->blue >> k_full_weight_shift;
 	}
 	else if (pixel->weight > 0)
 	{
@@ -246,7 +245,7 @@ static void convert_line(t_int_pixel const* source, unsigned short* dest, unsign
 		{
 			if (source->alpha > 0)
 				*dest = convert_pixel(source);
-			*alpha_mask |= (source->alpha >> 20) << 4;
+			*alpha_mask |= (source->alpha >> k_full_weight_shift) << 4;
 			alpha_mask++;
 			dest++;
 			source++;
@@ -260,12 +259,12 @@ static void convert_line(t_int_pixel const* source, unsigned short* dest, unsign
 		{
 			if (source->alpha > 0)
 				*dest = convert_pixel(source);
-			*alpha_mask = source->alpha >> 20;
+			*alpha_mask = source->alpha >> k_full_weight_shift;
 			dest++;
 			source++;
 			if (source->alpha > 0)
 				*dest = convert_pixel(source);
-			*alpha_mask |= (source->alpha >> 20) << 4;
+			*alpha_mask |= (source->alpha >> k_full_weight_shift) << 4;
 			alpha_mask++;
 			dest++;
 			source++;
@@ -274,7 +273,7 @@ static void convert_line(t_int_pixel const* source, unsigned short* dest, unsign
 		{
 			if (source->alpha > 0)
 				*dest = convert_pixel(source);
-			*alpha_mask = source->alpha >> 20;
+			*alpha_mask = source->alpha >> k_full_weight_shift;
 		}
 	}
 }

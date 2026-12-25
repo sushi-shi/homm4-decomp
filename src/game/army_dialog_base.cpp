@@ -65,7 +65,7 @@ t_button_cache g_dismiss_button("button.dismiss");
 static t_button_cache g_move_down_button("button.move_down");
 static t_button_cache g_move_tombstone_down_button("button.move_tombstone_down");
 static t_button_cache g_move_tombstone_up_button("button.move_tombstone_up");
-extern t_external_string const k_text_not_applicable("not_applicable.dialog");
+t_external_string const k_text_not_applicable("not_applicable.dialog");
 t_bitmap_group_cache g_hide_potion_button("button.hide_potion");
 static t_external_string const k_hotkey_cast_spell("cast_spell_army.hot_keys");
 static t_external_string const k_hotkey_dismiss("dismiss_creatures.hot_keys");
@@ -541,7 +541,7 @@ void t_army_dialog_base::cancel_divide_mode()
 		m_army_window->cancel_divide_mode();
 }
 
-// The places for the artifacts depend on the bitmap of the hero.
+// The places of the backpack.
 void t_army_dialog_base::create_artifact_icons()
 {
 	t_screen_rect rect;
@@ -555,6 +555,7 @@ void t_army_dialog_base::create_artifact_icons()
 	}
 }
 
+// The places for the artifacts depend on the bitmap of the hero.
 void t_army_dialog_base::create_hero_artifact_icons()
 {
 	t_screen_point  offset;
@@ -745,7 +746,7 @@ static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero)
 	return bitmaps[hero->get_alignment()][hero->is_male()][hero->uses_spellcaster_model()].get();
 }
 
-extern t_external_string const k_text_infinity_abbreviation("infinity_abbreviation.misc");
+t_external_string const k_text_infinity_abbreviation("infinity_abbreviation.misc");
 
 void t_army_dialog_base::update_statistics()
 {
@@ -781,6 +782,7 @@ void t_army_dialog_base::update_statistics()
 		{
 			m_spell_points_text->set_text(format_string("%i", stack.get_maximum_spell_points()));
 			m_spell_points_text->set_visible(true);
+			// Redundant: nothing hides the icon. Creatures without spells have it too, with no number.
 			m_spell_points_icon->set_visible(true);
 		}
 	}
@@ -853,6 +855,9 @@ void t_army_dialog_base::update_statistics()
 	m_ranged_defense_text->set_text(text);
 }
 
+// Retail bug: the backpack of another hero is shown from its beginning, but the scrollbar stays
+// where it was. If that was the lower end, its button leads no further down, and the rest of the
+// backpack is out of reach until it has moved up once.
 void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 {
 	t_window_list::iterator it;
@@ -1476,7 +1481,7 @@ void t_army_dialog_base::handle_selected_stack_removal()
 			m_creature_window->update();
 		}
 	}
-	if (m_creatures->empty() && (m_army == 0 || m_army->t_creature_array::empty()))
+	if (m_creatures->empty() && (m_army == 0 || m_army->empty()))
 	{
 		close_creature_windows();
 		close();
@@ -1556,6 +1561,7 @@ void t_army_dialog_base::spellbook_click(t_button* button)
 	{
 		t_spell spell = window->get_selected_spell().spell;
 
+		// Town Gate takes the army away, and Mire asks for an army on the map.
 		if (spell != k_spell_town_gate && spell != k_spell_mire)
 		{
 			if ((*m_selected_army)[m_selected_slot].get_number() == 0)

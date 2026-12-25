@@ -127,7 +127,7 @@ static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point
 
 // On dirt no rock has a weight: then nothing happens, and nothing is paid.
 //
-// `!total` is ours, not proven.
+// `!total` in place of `total == 0` is ours, not proven.
 void t_summon_obstacle::execute(t_combat_creature& caster)
 {
 	std::vector<t_combat_header_obstacle_data> const& obstacles = get_obstacle_data();

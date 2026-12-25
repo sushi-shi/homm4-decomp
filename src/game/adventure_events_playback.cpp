@@ -126,7 +126,7 @@ void t_adventure_event_playback::resume()
 		if (m_event != m_map->get_events_list().end())
 		{
 			if (m_must_play)
-				play_event(*m_event);
+				play_event(m_event->get());
 			else
 				m_event->get()->resume();
 		}

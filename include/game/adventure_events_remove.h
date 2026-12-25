@@ -23,7 +23,7 @@ public:
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_object;
 	t_counted_ptr<t_memory_buffer_counted> m_state; // before the event
-	t_level_map_point_2d                   m_position;
+	t_level_map_point_2d                   m_position; // Never read
 	bool                                   m_has_state;
 };
 

@@ -12,129 +12,127 @@
 
 namespace
 {
-
-// One bit for each context of a list. Only available() uses it.
-std::bitset<k_script_context_count> build_script_context_mask(t_script_context const* contexts, unsigned int count)
-{
-	std::bitset<k_script_context_count> mask;
-
-	while (count > 0)
+	// One bit for each context of a list. Only available() uses it.
+	std::bitset<k_script_context_count> build_script_context_mask(t_script_context const* contexts, unsigned int count)
 	{
-		t_script_context context = *contexts++;
+		std::bitset<k_script_context_count> mask;
 
-		assert(context >= 0 && context < k_script_context_count);
-		assert(!mask.test(context));
-		mask.set(context);
-		count--;
+		while (count > 0)
+		{
+			t_script_context context = *contexts++;
+
+			assert(context >= 0 && context < k_script_context_count);
+			assert(!mask.test(context));
+			mask.set(context);
+			count--;
+		}
+		return mask;
 	}
-	return mask;
-}
 
-// The words in the order of the enumerations.
-typedef std::string const t_numeric_keyword_table[k_script_numeric_expression_type_count];
-typedef std::map<std::string, t_script_numeric_expression_type, t_string_insensitive_less> t_numeric_type_map;
+	// The words in the order of the enumerations.
+	typedef std::string const t_numeric_keyword_table[k_script_numeric_expression_type_count];
+	typedef std::map<std::string, t_script_numeric_expression_type, t_string_insensitive_less> t_numeric_type_map;
 
-t_numeric_keyword_table& get_numeric_keyword_table()
-{
-	static t_numeric_keyword_table s_numeric_keyword_table =
+	t_numeric_keyword_table& get_numeric_keyword_table()
 	{
-		"creatures",
-		"day",
-		"dow",
-		"/",
-		"exp_level",
-		"mastery",
-		"lit",
-		"materials",
-		"-",
-		"month",
-		"neg",
-		"player",
-		"+",
-		"rand",
-		"%",
-		"*",
-		"total_creatures",
-		"total_heroes",
-		"var",
-		"week",
-		"wom",
-	};
+		static t_numeric_keyword_table s_numeric_keyword_table =
+		{
+			"creatures",
+			"day",
+			"dow",
+			"/",
+			"exp_level",
+			"mastery",
+			"lit",
+			"materials",
+			"-",
+			"month",
+			"neg",
+			"player",
+			"+",
+			"rand",
+			"%",
+			"*",
+			"total_creatures",
+			"total_heroes",
+			"var",
+			"week",
+			"wom",
+		};
 
-	return s_numeric_keyword_table;
-}
-
-t_numeric_type_map const& get_numeric_type_map()
-{
-	static t_numeric_type_map s_numeric_type_map;
-	static bool s_numeric_map_is_initialized = false;
-
-	if (!s_numeric_map_is_initialized)
-	{
-		t_numeric_keyword_table&         table = get_numeric_keyword_table();
-		t_script_numeric_expression_type type;
-
-		for (type = k_expression_creatures_in_army; type < k_script_numeric_expression_type_count; enum_incr(type))
-			s_numeric_type_map.insert(std::make_pair(table[type], type));
-		s_numeric_map_is_initialized = true;
+		return s_numeric_keyword_table;
 	}
-	return s_numeric_type_map;
-}
 
-typedef std::string const t_boolean_keyword_table[k_script_boolean_expression_type_count];
-typedef std::map<std::string, t_script_boolean_expression_type, t_string_insensitive_less> t_boolean_type_map;
-
-t_boolean_keyword_table& get_boolean_keyword_table()
-{
-	static t_boolean_keyword_table s_boolean_keyword_table =
+	t_numeric_type_map const& get_numeric_type_map()
 	{
-		"and",
-		"has_alignment",
-		"has_hero",
-		"give_skill?",
-		"==",
-		"false",
-		">",
-		">=",
-		"has_artifact",
-		"is_dead",
-		"is_imprisoned",
-		"<",
-		"<=",
-		"not",
-		"or",
-		"is_alignment",
-		"is_color",
-		"is_computer",
-		"is_eliminated",
-		"is_human",
-		"owns_hero",
-		"owns_town",
-		"true",
-		"var",
-	};
+		static t_numeric_type_map s_numeric_type_map;
+		static bool s_numeric_map_is_initialized = false;
 
-	return s_boolean_keyword_table;
-}
+		if (!s_numeric_map_is_initialized)
+		{
+			t_numeric_keyword_table&         table = get_numeric_keyword_table();
+			t_script_numeric_expression_type type;
 
-t_boolean_type_map const& get_boolean_type_map()
-{
-	static t_boolean_type_map s_boolean_type_map;
-	static bool s_boolean_map_is_initialized = false;
-
-	if (!s_boolean_map_is_initialized)
-	{
-		t_boolean_keyword_table&         table = get_boolean_keyword_table();
-		t_script_boolean_expression_type type;
-
-		for (type = k_expression_and; type < k_script_boolean_expression_type_count; enum_incr(type))
-			s_boolean_type_map.insert(std::make_pair(table[type], type));
-		s_boolean_map_is_initialized = true;
+			for (type = k_script_numeric_creatures_in_army; type < k_script_numeric_expression_type_count; enum_incr(type))
+				s_numeric_type_map.insert(std::make_pair(table[type], type));
+			s_numeric_map_is_initialized = true;
+		}
+		return s_numeric_type_map;
 	}
-	return s_boolean_type_map;
-}
 
-}
+	typedef std::string const t_boolean_keyword_table[k_script_boolean_expression_type_count];
+	typedef std::map<std::string, t_script_boolean_expression_type, t_string_insensitive_less> t_boolean_type_map;
+
+	t_boolean_keyword_table& get_boolean_keyword_table()
+	{
+		static t_boolean_keyword_table s_boolean_keyword_table =
+		{
+			"and",
+			"has_alignment",
+			"has_hero",
+			"give_skill?",
+			"==",
+			"false",
+			">",
+			">=",
+			"has_artifact",
+			"is_dead",
+			"is_imprisoned",
+			"<",
+			"<=",
+			"not",
+			"or",
+			"is_alignment",
+			"is_color",
+			"is_computer",
+			"is_eliminated",
+			"is_human",
+			"owns_hero",
+			"owns_town",
+			"true",
+			"var",
+		};
+
+		return s_boolean_keyword_table;
+	}
+
+	t_boolean_type_map const& get_boolean_type_map()
+	{
+		static t_boolean_type_map s_boolean_type_map;
+		static bool s_boolean_map_is_initialized = false;
+
+		if (!s_boolean_map_is_initialized)
+		{
+			t_boolean_keyword_table&         table = get_boolean_keyword_table();
+			t_script_boolean_expression_type type;
+
+			for (type = k_script_boolean_and; type < k_script_boolean_expression_type_count; enum_incr(type))
+				s_boolean_type_map.insert(std::make_pair(table[type], type));
+			s_boolean_map_is_initialized = true;
+		}
+		return s_boolean_type_map;
+	}
+} // namespace
 
 std::string const& get_keyword(t_script_numeric_expression_type type)
 {
@@ -162,11 +160,11 @@ bool available(t_script_numeric_expression_type type, t_script_context context)
 
 	switch (type)
 	{
-	case k_expression_creatures_in_army:
-	case k_expression_hero_experience_level:
-	case k_expression_hero_skill_mastery:
-	case k_expression_total_creatures_in_army:
-	case k_expression_total_heroes_in_army:
+	case k_script_numeric_creatures_in_army:
+	case k_script_numeric_hero_experience_level:
+	case k_script_numeric_hero_skill_mastery:
+	case k_script_numeric_total_creatures_in_army:
+	case k_script_numeric_total_heroes_in_army:
 	{
 		static t_script_context const k_contexts[] =
 		{
@@ -221,9 +219,9 @@ bool available(t_script_boolean_expression_type type, t_script_context context)
 
 	switch (type)
 	{
-	case k_expression_army_has_alignment:
-	case k_expression_army_has_hero:
-	case k_expression_can_give_skill:
+	case k_script_boolean_army_has_alignment:
+	case k_script_boolean_army_has_hero:
+	case k_script_boolean_can_give_skill:
 	{
 		static t_script_context const k_contexts[] =
 		{

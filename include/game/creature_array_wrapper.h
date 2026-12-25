@@ -6,6 +6,9 @@
 #include "counted_object.h"
 #include "creature_array.h"
 
+// The `movement` for those who only show the creatures or let them fight. They never walk.
+int const k_creature_array_wrapper_movement = 1000;
+
 class t_creature_array_wrapper : public t_creature_array, public t_counted_object
 {
 public:
@@ -21,7 +24,7 @@ public:
 	void                       set_position(t_adv_map_point const& position);
 
 protected:
-	int              m_movement;
+	int              m_movement; // of a day, at sea too
 	t_adv_map_point  m_position;
 	t_adventure_map* m_map;
 	int              m_player_number;

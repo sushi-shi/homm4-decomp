@@ -1037,6 +1037,9 @@ void t_player::ai_calculate_resource_demand(int day)
 	}
 	if (!options.empty())
 	{
+		// Retail bug: the least value comes first, so these are the three least worth
+		// buying. Creatures that are sold out have the value 0 and take a place too,
+		// though they need nothing.
 		std::sort(options.begin(), options.end(), t_production_value_order());
 
 		int                                        count = 0;

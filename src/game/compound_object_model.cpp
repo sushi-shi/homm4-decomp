@@ -1,4 +1,3 @@
-// The segments of an object of the battlefield.
 #include "precompiled.h"
 #include "compound_object_model.h"
 
@@ -20,6 +19,7 @@ t_screen_point get_base_point(t_map_point_3d const& point, double scale)
 {
 	t_screen_point result;
 
+	// A cell is 32 pixels wide and 16 high.
 	result.x = point.column * 16 * scale - point.row * 16 * scale;
 	result.y = point.row * 8 * scale + point.column * 8 * scale;
 	result.y = result.y - point.height * scale;
@@ -39,6 +39,20 @@ static void copy_bitmaps(t_bitmap_group const& source, t_bitmap_group& result, t
 	}
 }
 
+// Cuts the picture into segments, each of them for a square of the ground. Rows go to the lower
+// left and columns to the lower right, so that a square looks like this, at the height of the
+// obstacle:
+//
+//            top          A segment has the lines from `top` down, the first one also those above it.
+//          /     \        Where another segment follows on one of the four sides, that side is the
+//      left       right   edge. Where none follows behind, the segment goes on to the end of the
+//          \     /        picture. Where none follows in front, it has the wall of the obstacle below
+//           bottom        that side, down to the last line.
+//
+// Retail bug: a side goes two pixels to the left or right with each line, whatever the scale is,
+// but here it is less than two on screens smaller than 1280x1024. There the segments part beside
+// the true edge, up to four pixels for each cell of their length, and what lies between may cover
+// a creature that should stand in front of it.
 t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const& model, double scale)
 {
 	t_bitmap_group frames;

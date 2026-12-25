@@ -11,7 +11,7 @@
 #include "resource_traits.h"
 #include "screen_rect.h"
 
-// The name with the prefix and the extension of a resource file, if it has them not already.
+// The name of the resource file: a name that begins with the prefix counts as complete.
 std::string get_bink_resource_name(std::string name)
 {
 	std::string result;

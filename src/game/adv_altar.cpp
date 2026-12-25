@@ -141,7 +141,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 		else if (is_denied == true)
 			text = get_text("denied");
 		else
-			text = get_text("no_heroes");
+			text = get_text("no_heroes"); // Unreachable
 		if (yes_no_dialog(text, get_dialog_bottom(point), false))
 			destroy();
 		return;
@@ -161,6 +161,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	play_music(music);
 }
 
+// The altar is gone afterwards even if no hero could learn anything.
 void t_adv_altar::select_skill_for_computer(t_army& army)
 {
 	t_skill_type best_skill = k_skill_none;

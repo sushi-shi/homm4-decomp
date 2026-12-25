@@ -137,12 +137,14 @@ class t_script_action<k_script_decrease_damage> : public t_script_action_base<k_
 };
 
 template <>
-class t_script_action<k_script_decrease_max_hit_points> : public t_script_action_base<k_script_decrease_max_hit_points, t_script_hero_decrease_defense>
+class t_script_action<k_script_decrease_max_hit_points>
+	: public t_script_action_base<k_script_decrease_max_hit_points, t_script_hero_decrease_defense>
 {
 };
 
 template <>
-class t_script_action<k_script_decrease_max_spell_points> : public t_script_action_base<k_script_decrease_max_spell_points, t_script_hero_decrease_max_spell_points>
+class t_script_action<k_script_decrease_max_spell_points>
+	: public t_script_action_base<k_script_decrease_max_spell_points, t_script_hero_decrease_max_spell_points>
 {
 };
 
@@ -157,12 +159,14 @@ class t_script_action<k_script_increase_damage> : public t_script_action_base<k_
 };
 
 template <>
-class t_script_action<k_script_increase_max_hit_points> : public t_script_action_base<k_script_increase_max_hit_points, t_script_hero_increase_defense>
+class t_script_action<k_script_increase_max_hit_points>
+	: public t_script_action_base<k_script_increase_max_hit_points, t_script_hero_increase_defense>
 {
 };
 
 template <>
-class t_script_action<k_script_increase_max_spell_points> : public t_script_action_base<k_script_increase_max_spell_points, t_script_hero_increase_max_spell_points>
+class t_script_action<k_script_increase_max_spell_points>
+	: public t_script_action_base<k_script_increase_max_spell_points, t_script_hero_increase_max_spell_points>
 {
 };
 

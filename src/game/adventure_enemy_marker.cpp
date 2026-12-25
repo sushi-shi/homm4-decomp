@@ -333,8 +333,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 // Marks what the enemies in a part of the map reach. Which enemies count depends
 // on the type of the search.
 //
-// Ours, not proven: the parentheses of the two iterators, which the compiler of
-// that edition needs.
+// Ours, not proven: the parentheses of the two iterators.
 void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
 {
 	if (m_path_type == k_path_search_enemy_attack || m_path_type == k_path_search_open

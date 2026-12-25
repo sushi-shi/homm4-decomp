@@ -56,7 +56,19 @@ void close_resource_directory()
 	g_directory.m_entries.clear();
 }
 
-static void add_alias(std::string name, std::string alias, t_resource_directory& directory);
+static void add_alias(std::string name, std::string alias, t_resource_directory& directory)
+{
+	std::map<std::string, std::string, t_string_insensitive_less>::const_iterator entry = directory.m_aliases.find(name);
+
+	while (entry != directory.m_aliases.end())
+	{
+		name = entry->second;
+		entry = directory.m_aliases.find(name);
+	}
+	if (string_insensitive_compare(name, alias) == 0)
+		return;
+	directory.m_aliases.insert(std::pair<std::string const, std::string>(alias, name));
+}
 
 // Adds the files of a folder that hold one resource each. They do not take the place of
 // resources that are there already.
@@ -73,63 +85,51 @@ void add_resource_folder(char const* folder)
 
 	handle = _findfirst("*.h4d", &file_struct);
 	if (handle != -1)
-	do
 	{
-		if (g_directory.m_aliases.count(file_struct.name) > 0)
-			continue;
-		found = g_directory.m_indices.find(file_struct.name);
-		if (found != g_directory.m_indices.end())
-			continue;
-		if (file_struct.attrib & _A_SUBDIR)
-			continue;
-
-		std::filebuf file;
-
-		if (!file.open(file_struct.name, std::ios_base::in | std::ios_base::binary))
-			continue;
-		entry.m_name = file_struct.name;
-		entry.m_offset = 0;
-
-		t_resource_file_dir file_dir;
-
-		if (file_dir.read(file))
+		do
 		{
-			if (file_dir.get_size() < 1)
+			if (g_directory.m_aliases.count(file_struct.name) > 0)
 				continue;
-			else if (!file_dir[0].m_alias.empty())
-			{
-				add_alias(file_dir[0].m_alias, file_struct.name, g_directory);
+			found = g_directory.m_indices.find(file_struct.name);
+			if (found != g_directory.m_indices.end())
 				continue;
-			}
-			else
+			if (file_struct.attrib & _A_SUBDIR)
+				continue;
+
+			std::filebuf file;
+
+			if (!file.open(file_struct.name, std::ios_base::in | std::ios_base::binary))
+				continue;
+			entry.m_name = file_struct.name;
+			entry.m_offset = 0;
+
+			t_resource_file_dir file_dir;
+
+			if (file_dir.read(file))
 			{
-				entry.m_offset = file_dir[0].m_offset;
-				file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
-				entry.m_uncompressed_size = get<unsigned long>(file);
+				if (file_dir.get_size() < 1)
+					continue;
+				else if (!file_dir[0].m_alias.empty())
+				{
+					add_alias(file_dir[0].m_alias, file_struct.name, g_directory);
+					continue;
+				}
+				else
+				{
+					entry.m_offset = file_dir[0].m_offset;
+					file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
+					entry.m_uncompressed_size = get<unsigned long>(file);
+				}
 			}
+			entry.m_file = new t_external_resource(folder, file_struct.name);
+
+			int index = g_directory.m_entries.size();
+
+			g_directory.m_entries.push_back(entry);
+			g_directory.m_indices.insert(std::make_pair(entry.m_name, index));
 		}
-		entry.m_file = new t_external_resource(folder, file_struct.name);
-
-		int index = g_directory.m_entries.size();
-
-		g_directory.m_entries.push_back(entry);
-		g_directory.m_indices.insert(std::make_pair(entry.m_name, index));
+		while (_findnext(handle, &file_struct) == 0);
 	}
-	while (_findnext(handle, &file_struct) == 0);
-}
-
-static void add_alias(std::string name, std::string alias, t_resource_directory& directory)
-{
-	std::map<std::string, std::string, t_string_insensitive_less>::const_iterator entry = directory.m_aliases.find(name);
-
-	while (entry != directory.m_aliases.end())
-	{
-		name = entry->second;
-		entry = directory.m_aliases.find(name);
-	}
-	if (string_insensitive_compare(name, alias) == 0)
-		return;
-	directory.m_aliases.insert(std::pair<std::string const, std::string>(alias, name));
 }
 
 bool add_resource_file(char const* file_name)

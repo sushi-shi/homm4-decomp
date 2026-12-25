@@ -20,8 +20,8 @@ Nearly all of it is later than version 1.1 of July 2002.
   and use the artifact that makes creatures cheaper when they defend a town.
 - **New:** 7 creatures, 4 abilities of creatures, 16 artifacts, 2 kinds of places on the map, 12 campaigns.
 - **The network game** was written anew.
-- **Old errors stayed.** 35 of the 64 functions that our [list of errors and cut features](bugs.md) names
-  are the same in the first release.
+- **Old errors stayed.** Of the 64 functions that the first [list of errors](bugs.md) and [cut features](cut-features.md)
+  named, 35 are the same in the first release.
 
 ## Rules of combat
 

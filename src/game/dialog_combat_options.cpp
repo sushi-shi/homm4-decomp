@@ -17,6 +17,12 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
+// These stand in adventure_frame.
+extern t_external_string const k_text_cancel_quit;
+extern t_external_string const k_text_quit;
+extern t_external_string const k_text_quit_title;
+extern t_external_string const k_text_save;
+
 static t_bitmap_group_cache const k_combat_options_bitmaps("dialog.combat.options");
 static t_external_string const k_text_combat_options_title("combat_options_title.misc");
 static t_external_string const k_text_combat_options_new("combat_options_new.misc");

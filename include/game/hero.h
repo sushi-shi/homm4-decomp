@@ -199,7 +199,7 @@ public:
 	int  get_hit_points(int level) const;
 	bool in_spellbook(t_spell spell) const
 	{
-		return m_known_spells.test(spell);
+		return m_known_spells[spell];
 	}
 	int get_level() const
 	{

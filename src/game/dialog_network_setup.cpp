@@ -52,15 +52,19 @@ static t_external_string const k_text_begin("multiplayer_setup_begin");
 static t_external_string const k_text_cancel("multiplayer_setup_cancel");
 static t_external_string const k_text_exit("multiplayer_setup_exit");
 static t_external_string const k_text_name("Name.new_game");
+// Unused.
 static t_external_string const k_text_human("Human.new_game");
+// Unused.
 static t_external_string const k_text_color("Color.new_game");
 static t_external_string const k_text_ready("multiplayer_setup_ready");
 static t_external_string const k_text_team("new_map_team.misc");
+// Unused.
 static t_external_string const k_text_difficulty("new_map_difficulty.misc");
 static t_external_string const k_text_alignment("Alignment.new_game");
 static t_external_string const k_text_minutes("multiplayer_setup_minutes");
 static t_external_string const k_text_minute("multiplayer_setup_minute");
 static t_external_string const k_text_no_time_limit("multiplayer_setup_no_time_limit");
+// Unused.
 static t_external_string const k_text_direct_connection("main_menu_direct_connect_game");
 static t_external_string const k_text_computer("multiplayer_host_computer");
 static t_external_string const k_text_ip_message("multiplayer_setup_ip_message");
@@ -79,9 +83,10 @@ int get_turn_time_limit(int index)
 	return k_turn_times[index];
 }
 
-// Returns the next color that takes part, or -1. Retail bug: it goes up to k_player_gray, for which
-// is_present has no place, and reads the byte behind the array. The callers stop after as many
-// colors as take part, so they never get that far.
+// Returns the next color that takes part, or -1.
+//
+// Retail bug: it goes up to k_player_gray, for which is_present has no place, and reads the byte
+// behind the array. The callers stop after as many colors as take part, so they never get that far.
 static inline int find_next_color(bool const* is_present, int color)
 {
 	if (color >= k_player_color_count)
@@ -352,10 +357,10 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 	std::string text;
 
 	text = k_text_loss_condition;
-	text += header.loss_condition; // that for the loss
+	text += header.loss_condition;
 	text += "\n\n";
 	text += k_text_win_condition;
-	text += header.victory_condition; // that for the victory
+	text += header.victory_condition;
 	m_conditions_window->set_text(text);
 
 	int count = 0;
@@ -973,15 +978,8 @@ void t_network_setup::create_text()
 }
 
 // The manager of the first test for the local player is among the objects of the inline functions,
-// that of the second is among those written here. So the first test stands in a function, and
-// add_player beside drop_player explains why only the first does. The compiler counts the cost of
-// both functions: without either one it copies the constructor of the read failure with the
-// difficulty, where the original calls it. In place of add_player a function that finds the panel
-// and sets its alignment would do for that, or one round close() with one round set_pressed.
-//
-// These change the code: the message type or the difficulty used without a local, the panel without
-// a reference of its own or from a function that returns it, a message handed on with get(), and
-// the last return behind the switch.
+// that of the second among those written here. So the first test stands in a function, add_player,
+// and the second does not.
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {
 	t_network_message_type type = get<t_network_message_type>(*message);
@@ -1107,6 +1105,8 @@ void t_network_setup::receive_name(t_counted_ptr<t_network_message> message)
 	panel->set_name(name);
 }
 
+// Retail bug: nothing calls update_begin_button() here. If the only player who was not ready
+// leaves or is kicked, the host still cannot begin until somebody clicks on "ready" again.
 void t_network_setup::remove_player(unsigned long id)
 {
 	for (int i = 0; i < m_player_count; i++)

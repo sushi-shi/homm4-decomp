@@ -52,6 +52,7 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 	std::vector<t_hero*> heroes;
 	t_creature_array*    creatures = &army->get_creatures();
 	std::string          name; // Unused
+	int const            price = k_price;
 	t_hero*              hero;
 	int                  i;
 
@@ -73,7 +74,7 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 			while (skill != k_skill_none)
 			{
 				hero->learn_skill(t_skill(skill, k_mastery_basic), 0);
-				army->get_owner()->spend(k_gold, k_price);
+				army->get_owner()->spend(k_gold, price);
 				skill = get_best_compatible_skill(hero, army);
 			}
 		}
@@ -207,9 +208,8 @@ bool t_magic_university::read_from_map(std::streambuf& stream, t_progress_handle
 	{
 		m_allowed_skills = get_default_available_skill_set();
 		m_preferred_skills.reset();
-		return true;
 	}
-	if (!m_allowed_skills.read(stream) || !m_preferred_skills.read(stream))
+	else if (!m_allowed_skills.read(stream) || !m_preferred_skills.read(stream))
 		return false;
 	return true;
 }
@@ -298,11 +298,12 @@ float t_magic_university::sum_available_skill_values(t_creature_array const& arm
 
 t_skill_type t_magic_university::get_best_compatible_skill(t_hero const* hero, t_creature_array const* army) const
 {
+	int const    price = k_price;
 	t_skill_type best_skill = k_skill_none;
 	float        best_value;
 	int          i;
 
-	if (!player_can_afford(army, k_price))
+	if (!player_can_afford(army, price))
 		return k_skill_none;
 	best_value = 0.0f;
 	for (i = 0; i < k_skill_count; i++)
@@ -311,7 +312,7 @@ t_skill_type t_magic_university::get_best_compatible_skill(t_hero const* hero, t
 
 		if (hero->get_skill(skill) == k_mastery_none && hero->can_learn(t_skill(skill, k_mastery_basic)))
 		{
-			float value = ai_value_of_skill_increase_minus_cost(hero, t_skill(skill, k_mastery_basic), k_price, army, true);
+			float value = ai_value_of_skill_increase_minus_cost(hero, t_skill(skill, k_mastery_basic), price, army, true);
 
 			if (value > best_value)
 			{

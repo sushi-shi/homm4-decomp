@@ -373,6 +373,8 @@ bool t_sea_sanctuary::is_triggered_by(t_creature_array const& army) const
 	return true;
 }
 
+// Retail bug: the creatures are in the new army before a place for it is sought. If no cell beside
+// the sanctuary is free, they are lost with it.
 void t_sea_sanctuary::dump_visitors()
 {
 	t_adv_map_point       point;

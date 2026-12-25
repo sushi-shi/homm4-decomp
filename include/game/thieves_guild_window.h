@@ -21,8 +21,8 @@ public:
 	t_thieves_guild_window(t_adventure_frame* frame, t_adventure_map& map);
 
 	virtual void close_dialog();
-	virtual void on_armies_changed(); // the armies have changed
-	virtual void on_towns_changed();  // the towns have changed
+	virtual void on_armies_changed();
+	virtual void on_towns_changed();
 
 protected:
 	void draw_bar(t_window* parent, t_screen_point point, int value, int maximum, t_player_color color, t_window_list& bars);

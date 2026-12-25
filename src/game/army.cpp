@@ -53,15 +53,13 @@ static int const k_version = 9;
 
 namespace
 {
-
-template <class t_event>
-bool read_events(std::streambuf& stream, int version, int script_version, std::vector<t_counted_ptr<t_event> >& events);
-template <class t_event>
-bool read_events_from_map(std::streambuf& stream, int version, std::vector<t_counted_ptr<t_event> >& events);
-template <class t_event>
-bool write_events(std::streambuf& stream, std::vector<t_counted_ptr<t_event> > const& events);
-
-} // namespace
+	template <class t_event>
+	bool read_events(std::streambuf& stream, int version, int script_version, std::vector<t_counted_ptr<t_event> >& events);
+	template <class t_event>
+	bool read_events_from_map(std::streambuf& stream, int version, std::vector<t_counted_ptr<t_event> >& events);
+	template <class t_event>
+	bool write_events(std::streambuf& stream, std::vector<t_counted_ptr<t_event> > const& events);
+}
 
 t_army::t_army()
 {
@@ -99,6 +97,7 @@ t_army::t_army(t_creature_type creature, int count, int creature_experience, int
 	m_patrol_type = patrol_type;
 	m_patrol_radius = patrol_radius;
 	m_initial_location = location;
+	// Pirates come on a ship.
 	if (creature == k_creature_pirate)
 		m_boat_type = k_town_chaos;
 	add(creature, count);
@@ -491,13 +490,11 @@ static void remove(t_creature_array& army, t_creature_array const& losses)
 
 namespace
 {
-
-// How many experience points of creatures a hero of the first level charms or, for gold, wins over;
-// the first place is for no skill.
-int const k_charm_experience[k_skill_mastery_count + 1] = {60, 60, 120, 180, 240, 300};
-int const k_diplomacy_experience[k_skill_mastery_count + 1] = {120, 120, 240, 360, 480, 600};
-
-} // namespace
+	// How many experience points of creatures a hero of the first level charms or, for gold, wins
+	// over; the first place is for no skill.
+	int const k_charm_experience[k_skill_mastery_count + 1] = {60, 60, 120, 180, 240, 300};
+	int const k_diplomacy_experience[k_skill_mastery_count + 1] = {120, 120, 240, 360, 480, 600};
+}
 
 inline int get_skill_power(t_hero const* hero, t_skill_type skill)
 {
@@ -515,7 +512,8 @@ inline t_skill_mastery get_charm_skill_level(t_hero const* hero, t_skill_type sk
 	return hero->get_skill(skill);
 }
 
-// What of the creatures a hero with so much more power than the other side wins through charm.
+// The creatures that the hero wins over through Charm. The power is what the hero has more than the
+// other side, in percent.
 static void get_charmed_creatures(t_creature_array& result, t_creature_array const& creatures, int power, t_hero const& hero)
 {
 	assert(power > 0);
@@ -554,8 +552,8 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 	}
 }
 
-// The same through diplomacy: creatures come only if no creature of the army is of a town
-// that is opposed to theirs.
+// The same through Diplomacy: creatures come only if no creature of the army is of a town that is
+// opposed to theirs.
 static void get_diplomacy_creatures(t_creature_array& result, t_creature_array const& creatures, t_creature_array const& army,
                                     int power, t_hero const& hero)
 {
@@ -613,7 +611,8 @@ static void get_diplomacy_creatures(t_creature_array& result, t_creature_array c
 }
 
 // The heroes of an army that is three times as strong win creatures of this one over. What they
-// charm comes for nothing; what comes through diplomacy costs half of its price.
+// charm comes for nothing; what comes through Diplomacy costs half of its price. The player gets
+// one of the two, and the computer takes what is worth more.
 void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 {
 	t_player* player = army->get_owner();
@@ -725,23 +724,23 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 
 	switch (result)
 	{
-		case t_dialog_charm::k_result_close:
-			return;
-		case t_dialog_charm::k_result_buy:
-			if (get_owner() != 0 && !get_owner()->is_local())
-				show_enemy_charm_result(get_owner(), false, diplomacy_hero, diplomacy_creatures, get_adventure_frame());
-			player->spend(k_gold, dialog->get_diplomacy_cost());
-			::remove(*this, diplomacy_creatures);
-			merge(army_creatures, diplomacy_creatures);
-			charmed_creatures.clear();
-			merge(charmed_creatures, diplomacy_creatures);
-			break;
-		case t_dialog_charm::k_result_ok:
-			if (get_owner() != 0 && !get_owner()->is_local())
-				show_enemy_charm_result(get_owner(), true, charm_hero, charmed_creatures, get_adventure_frame());
-			::remove(*this, charmed_creatures);
-			merge(army_creatures, charmed_creatures);
-			break;
+	case t_dialog_charm::k_result_close:
+		return;
+	case t_dialog_charm::k_result_buy:
+		if (get_owner() != 0 && !get_owner()->is_local())
+			show_enemy_charm_result(get_owner(), false, diplomacy_hero, diplomacy_creatures, get_adventure_frame());
+		player->spend(k_gold, dialog->get_diplomacy_cost());
+		::remove(*this, diplomacy_creatures);
+		merge(army_creatures, diplomacy_creatures);
+		charmed_creatures.clear();
+		merge(charmed_creatures, diplomacy_creatures);
+		break;
+	case t_dialog_charm::k_result_ok:
+		if (get_owner() != 0 && !get_owner()->is_local())
+			show_enemy_charm_result(get_owner(), true, charm_hero, charmed_creatures, get_adventure_frame());
+		::remove(*this, charmed_creatures);
+		merge(army_creatures, charmed_creatures);
+		break;
 	}
 	if (!charmed_creatures.empty())
 		run_full_army_dialog(player, frame, army_creatures, charmed_creatures);
@@ -759,6 +758,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 {
 	if (empty() && is_boat())
 	{
+		// An army on a ship takes the empty one over, and the two exchange creatures below.
 		if (army->is_boat())
 		{
 			set_owner(army->get_owner_number());
@@ -862,6 +862,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 		frame->run_army_dialog(this, army, -1, true, t_handler());
 }
 
+// The army has attacked this one.
 void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	t_counted_ptr<t_army>            self = this;
@@ -1305,21 +1306,19 @@ bool t_army::blocks_army(t_creature_array const& army, t_path_search_type search
 
 namespace
 {
-
-class t_graveyard_footprint : public t_footprint
-{
-private:
-	virtual bool           are_any_cells_flat() const;
-	virtual bool           are_any_cells_impassable() const;
-	virtual t_map_point_2d get_size() const;
-	virtual bool           is_cell_flat(t_map_point_2d const& point) const;
-	virtual bool           is_cell_impassable(t_map_point_2d const& point) const;
-	virtual bool           is_left_edge_trigger(t_map_point_2d const& point) const;
-	virtual bool           is_right_edge_trigger(t_map_point_2d const& point) const;
-	virtual bool           is_trigger_cell(t_map_point_2d const& point) const;
-};
-
-} // namespace
+	class t_graveyard_footprint : public t_footprint
+	{
+	private:
+		virtual bool           are_any_cells_flat() const;
+		virtual bool           are_any_cells_impassable() const;
+		virtual t_map_point_2d get_size() const;
+		virtual bool           is_cell_flat(t_map_point_2d const& point) const;
+		virtual bool           is_cell_impassable(t_map_point_2d const& point) const;
+		virtual bool           is_left_edge_trigger(t_map_point_2d const& point) const;
+		virtual bool           is_right_edge_trigger(t_map_point_2d const& point) const;
+		virtual bool           is_trigger_cell(t_map_point_2d const& point) const;
+	};
+}
 
 t_footprint const& t_army::get_footprint() const
 {
@@ -1938,27 +1937,26 @@ bool t_graveyard_footprint::is_trigger_cell(t_map_point_2d const& point) const
 
 namespace
 {
-
-template <class t_event>
-bool read_events(std::streambuf& stream, int version, int script_version, std::vector<t_counted_ptr<t_event> >& events)
-{
-	assert(version >= 4);
-
-	int                                  count = get<unsigned short>(stream);
-	std::vector<t_counted_ptr<t_event> > new_events;
-
-	new_events.reserve(count);
-	while (count > 0)
+	template <class t_event>
+	bool read_events(std::streambuf& stream, int version, int script_version, std::vector<t_counted_ptr<t_event> >& events)
 	{
-		t_counted_ptr<t_event> event = new t_event;
+		assert(version >= 4);
 
-		if (!event->read(stream, script_version))
-			return false;
-		new_events.push_back(event);
-		count--;
-	}
-	events.swap(new_events);
-	return true;
+		int                                  count = get<unsigned short>(stream);
+		std::vector<t_counted_ptr<t_event> > new_events;
+
+		new_events.reserve(count);
+		while (count > 0)
+		{
+			t_counted_ptr<t_event> event = new t_event;
+
+			if (!event->read(stream, script_version))
+				return false;
+			new_events.push_back(event);
+			count--;
+		}
+		events.swap(new_events);
+		return true;
 }
 
 template <class t_event>

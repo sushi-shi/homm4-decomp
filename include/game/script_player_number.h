@@ -11,8 +11,8 @@ public:
 };
 
 template <>
-class t_script_numeric_expression<k_expression_player_number>
-	: public t_script_numeric_expression_base<k_expression_player_number, t_script_player_number>
+class t_script_numeric_expression<k_script_numeric_player_number>
+	: public t_script_numeric_expression_base<k_script_numeric_player_number, t_script_player_number>
 {
 };
 

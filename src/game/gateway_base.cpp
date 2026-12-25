@@ -103,110 +103,110 @@ void receive_gateway_battle(t_adventure_frame* frame, t_network_message* message
 
 namespace
 {
-// Looks for the army that keeps another from coming out of a gateway.
-class t_exit_scanner
-{
-public:
-	t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_base const& exit, bool meet_own_army);
-
-	t_army* get_blocking_army(t_adv_map_point& point);
-
-private:
-	void scan_callback(t_adv_map_point const& trigger_point, t_adv_map_point const& point, bool& stop);
-
-	t_army*               m_blocking_army;
-	bool                  m_is_poor_choice; // that of an ally, which counts only if there is no other
-	t_gateway_base const& m_exit;
-	t_adventure_map&      m_map;
-	t_army*               m_army;
-	bool                  m_meet_own_army;
-	t_adv_map_point       m_point;
-};
-
-t_exit_scanner::t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_base const& exit, bool meet_own_army)
-	: m_blocking_army(0), m_is_poor_choice(false), m_exit(exit), m_map(map), m_army(army), m_meet_own_army(meet_own_army)
-{
-}
-
-t_army* t_exit_scanner::get_blocking_army(t_adv_map_point& point)
-{
-	if (!m_blocking_army)
+	// Looks for the army that keeps another from coming out of a gateway.
+	class t_exit_scanner
 	{
-		t_adv_map_point unused;
+	public:
+		t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_base const& exit, bool meet_own_army);
 
-		m_exit.scan_adjacent_spaces(bound_handler(*this, &t_exit_scanner::scan_callback), unused);
+		t_army* get_blocking_army(t_adv_map_point& point);
+
+	private:
+		void scan_callback(t_adv_map_point const& trigger_point, t_adv_map_point const& point, bool& stop);
+
+		t_army*               m_blocking_army;
+		bool                  m_is_poor_choice; // that of an ally, which counts only if there is no other
+		t_gateway_base const& m_exit;
+		t_adventure_map&      m_map;
+		t_army*               m_army;
+		bool                  m_meet_own_army;
+		t_adv_map_point       m_point;
+	};
+
+	t_exit_scanner::t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_base const& exit, bool meet_own_army)
+		: m_blocking_army(0), m_is_poor_choice(false), m_exit(exit), m_map(map), m_army(army), m_meet_own_army(meet_own_army)
+	{
 	}
-	if (m_blocking_army)
-		point = m_point;
-	return m_blocking_army;
-}
 
-void t_exit_scanner::scan_callback(t_adv_map_point const& trigger_point, t_adv_map_point const& point, bool& stop)
-{
-	t_adventure_tile const& tile = m_map.get_adv_tile(trigger_point);
-	int const*              object;
-
-	for (object = tile.triggers_begin(trigger_point.on_bridge); object != tile.triggers_end(trigger_point.on_bridge); object++)
+	t_army* t_exit_scanner::get_blocking_army(t_adv_map_point& point)
 	{
-		t_army* army = m_map.get_adv_object(*object).get_army();
-
-		if (army != 0)
+		if (!m_blocking_army)
 		{
-			if (m_meet_own_army)
+			t_adv_map_point unused;
+
+			m_exit.scan_adjacent_spaces(bound_handler(*this, &t_exit_scanner::scan_callback), unused);
+		}
+		if (m_blocking_army)
+			point = m_point;
+		return m_blocking_army;
+	}
+
+	void t_exit_scanner::scan_callback(t_adv_map_point const& trigger_point, t_adv_map_point const& point, bool& stop)
+	{
+		t_adventure_tile const& tile = m_map.get_adv_tile(trigger_point);
+		int const*              object;
+
+		for (object = tile.triggers_begin(trigger_point.on_bridge); object != tile.triggers_end(trigger_point.on_bridge); object++)
+		{
+			t_army* army = m_map.get_adv_object(*object).get_army();
+
+			if (army != 0)
 			{
-				if (army->get_owner_number() == m_army->get_owner_number())
+				if (m_meet_own_army)
 				{
-					m_point = point;
-					m_blocking_army = army;
-					stop = true;
-					return;
+					if (army->get_owner_number() == m_army->get_owner_number())
+					{
+						m_point = point;
+						m_blocking_army = army;
+						stop = true;
+						return;
+					}
+					if ((m_blocking_army == 0 || m_is_poor_choice) && !same_team(army->get_owner(), m_army->get_owner()))
+					{
+						m_point = point;
+						m_blocking_army = army;
+						m_is_poor_choice = false;
+					}
+					else if (m_blocking_army == 0)
+					{
+						m_point = point;
+						m_blocking_army = army;
+						m_is_poor_choice = true;
+					}
 				}
-				if ((m_blocking_army == 0 || m_is_poor_choice) && !same_team(army->get_owner(), m_army->get_owner()))
+				else
 				{
-					m_point = point;
-					m_blocking_army = army;
-					m_is_poor_choice = false;
-				}
-				else if (m_blocking_army == 0)
-				{
-					m_point = point;
-					m_blocking_army = army;
-					m_is_poor_choice = true;
-				}
-			}
-			else
-			{
-				if (!same_team(army->get_owner(), m_army->get_owner()))
-				{
-					m_point = point;
-					m_blocking_army = army;
-					stop = true;
-					return;
-				}
-				if ((m_blocking_army == 0 || m_is_poor_choice) && army->get_owner_number() == m_army->get_owner_number())
-				{
-					m_point = point;
-					m_blocking_army = army;
-					m_is_poor_choice = false;
-				}
-				else if (m_blocking_army == 0)
-				{
-					m_point = point;
-					m_blocking_army = army;
-					m_is_poor_choice = true;
+					if (!same_team(army->get_owner(), m_army->get_owner()))
+					{
+						m_point = point;
+						m_blocking_army = army;
+						stop = true;
+						return;
+					}
+					if ((m_blocking_army == 0 || m_is_poor_choice) && army->get_owner_number() == m_army->get_owner_number())
+					{
+						m_point = point;
+						m_blocking_army = army;
+						m_is_poor_choice = false;
+					}
+					else if (m_blocking_army == 0)
+					{
+						m_point = point;
+						m_blocking_army = army;
+						m_is_poor_choice = true;
+					}
 				}
 			}
 		}
 	}
 }
-} // namespace
 
 void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_adventure_frame* frame, bool meet_own_army,
                                    std::string const& text, t_handler_1<t_army*> handler)
 {
 	t_adv_map_point point;
 
-	t_adv_actor_model const&       model = army->get_model(); // nobody reads it
+	t_adv_actor_model const&       model = army->get_model(); // Never read
 	t_counted_ptr<t_adventure_map> map = get_map();
 	t_adv_map_point                trigger_point;
 

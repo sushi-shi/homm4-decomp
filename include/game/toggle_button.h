@@ -16,7 +16,6 @@ public:
 	virtual void left_button_up(t_mouse_event const& event);
 	virtual void mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
 	virtual void mouse_move(t_mouse_event const& event);
-	// A button that is locked takes no input.
 	void set_locked(bool locked)
 	{
 		m_is_locked = locked;

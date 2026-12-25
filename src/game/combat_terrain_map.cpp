@@ -1,4 +1,3 @@
-// The terrain of the battlefield as the search for a path sees it.
 #include "precompiled.h"
 #include "combat_terrain_map.h"
 
@@ -83,35 +82,6 @@ static int get_brush_terrain_bit(t_terrain_type terrain)
 }
 
 static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2d const& position,
-                                       t_combat_footprint const& footprint, t_combat_creature const* creature);
-
-t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& battlefield)
-	: t_isometric_map<unsigned long>(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0),
-	  m_battlefield(battlefield)
-{
-	t_combat_footprint const& footprint = get_combat_footprint(footprint_size);
-	t_map_point_2d            point;
-
-	m_footprint_size = footprint_size;
-	point.row = get_size();
-	while (point.row--)
-	{
-		int            end;
-		unsigned long* flags;
-
-		point.column = get_row_start(point.row);
-		end = get_row_end(point.row);
-		flags = &get(point);
-		while (point.column < end)
-		{
-			*flags = get_terrain_flags(battlefield, point, footprint, 0);
-			flags++;
-			point.column++;
-		}
-	}
-}
-
-static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2d const& position,
                                        t_combat_footprint const& footprint, t_combat_creature const* creature)
 {
 	int            size = footprint.get_size();
@@ -149,6 +119,32 @@ static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2
 		}
 	}
 	return result;
+}
+
+t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& battlefield)
+	: t_isometric_map<unsigned long>(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0),
+	  m_battlefield(battlefield)
+{
+	t_combat_footprint const& footprint = get_combat_footprint(footprint_size);
+	t_map_point_2d            point;
+
+	m_footprint_size = footprint_size;
+	point.row = get_size();
+	while (point.row--)
+	{
+		int            end;
+		unsigned long* flags;
+
+		point.column = get_row_start(point.row);
+		end = get_row_end(point.row);
+		flags = &get(point);
+		while (point.column < end)
+		{
+			*flags = get_terrain_flags(battlefield, point, footprint, 0);
+			flags++;
+			point.column++;
+		}
+	}
 }
 
 void t_combat_terrain_map::set_points(t_map_rect_2d const& rect, t_combat_creature const* creature)
@@ -223,6 +219,7 @@ void t_terrain_bit_cost_array::compute(t_combat_creature const& creature)
 	if (hero != 0)
 		pathfinding = hero->get_skill(k_skill_pathfinding);
 	movement = creature.get_combat_movement();
+	// Half of a turn, but never less than a step on good ground.
 	if (movement > 200)
 		push_back(t_terrain_bit_cost(k_terrain_bit_quicksand, movement >> 1));
 	if (movement > 400)

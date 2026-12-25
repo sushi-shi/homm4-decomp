@@ -238,6 +238,8 @@ static t_artifact_effect* get_statue(int amount)
 	return effect;
 }
 
+// Retail bug: the text says that the four pieces can be joined to the Statue of Legion. Nothing in
+// the game asks for t_fragment, so they stay four pieces.
 static t_artifact_trait<t_artifact_type> get_statue_piece(int level, int amount)
 {
 	t_artifact_trait<t_artifact_type> result;
@@ -611,6 +613,9 @@ static t_artifact_effect* get_ability(t_creature_ability ability, t_artifact_tar
 	return new t_give_ability(ability, target);
 }
 
+// Retail bug: the text says 25 percent more movement at sea, and the skills of a hero with
+// Seamanship 20 percent higher. This gives 50 percent and all friendly creatures the 20, and
+// nobody asks for the skill.
 static t_artifact_trait<t_artifact_type> get_logbook()
 {
 	t_artifact_trait<t_artifact_type> result;
@@ -838,6 +843,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_amulet_of_fear,
 			get_spell_effect(k_spell_fear, k_artifact_target_owner)),
 		t_artifact_trait<t_artifact_type>(k_artifact_amulet_of_the_undertaker, get_skill(k_skill_necromancy, 10)),
+		// Retail bug: the text says 5 percent.
 		t_artifact_trait<t_artifact_type>(k_artifact_ankh_of_life, get_skill(k_skill_resurrection, 10)),
 		t_artifact_trait<t_artifact_type>(k_artifact_apprentices_handbook, get_spell_book(1)),
 		t_artifact_trait<t_artifact_type>(k_artifact_archmages_spellbook, get_spell_book(5)),
@@ -897,6 +903,8 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_davids_sling,
 			get_ability(k_ability_ranged_giantslayer, k_artifact_target_friendly_creatures))
 			<< get_ability(k_ability_ranged),
+		// Retail bug: the 50 percent more damage against the creatures of Death never come. No
+		// combat asks for this effect, only the computer player when it values the artifact.
 		t_artifact_trait<t_artifact_type>(k_artifact_demon_slayer,
 			new t_effect<t_combat, k_artifact_effect_creature_defense>(
 			true, true, k_artifact_target_friendly_creatures, 50))
@@ -904,6 +912,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_demonary, get_demonary(100)),
 		t_artifact_trait<t_artifact_type>(k_artifact_dragon_scale_armor, get_armor(250))
 			<< get_spell_effect(k_spell_fire_resistance, k_artifact_target_owner),
+		// Retail bug: the text says 30 percent.
 		t_artifact_trait<t_artifact_type>(k_artifact_dragon_scale_shield, get_shield(25))
 			<< get_spell_effect(k_spell_fire_resistance, k_artifact_target_friendly_creatures),
 		t_artifact_trait<t_artifact_type>(k_artifact_druids_chain, get_skill(k_skill_summoning, 1)),
@@ -918,6 +927,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 			get_spell_effect(k_spell_misfortune, k_artifact_target_enemy_creatures))
 			<< get_spell_effect(k_spell_misfortune, k_artifact_target_enemy_heroes),
 		t_artifact_trait<t_artifact_type>(k_artifact_flaming_arrow, get_ability(k_ability_area_effect)),
+		// Retail bug: the text says 30 points of damage and 3 more for each level of the hero.
 		t_artifact_trait<t_artifact_type>(k_artifact_flaming_sword, get_sword(30, 30))
 			<< get_magic_weapon(40, 4, 1, true, false, k_damage_fire),
 		t_artifact_trait<t_artifact_type>(k_artifact_flask_of_mercury, get_income(k_mercury, 1)),
@@ -983,6 +993,8 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_nomad_blackbow, get_weapon(false, true, 200))
 			<< get_ability(k_ability_ranged),
 		t_artifact_trait<t_artifact_type>(k_artifact_ogs_sandals, get_terrain(k_terrain_rough)),
+		// Retail bug: the text says Nature, against Order and Death. The game never places it by
+		// itself.
 		t_artifact_trait<t_artifact_type>(k_artifact_orb_of_summoning,
 			get_supreme_artifact(k_town_order, k_spell_protection_from_chaos, k_spell_protection_from_nature)),
 		t_artifact_trait<t_artifact_type>(k_artifact_parchment,
@@ -1125,6 +1137,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_head_of_legion, get_statue_piece(3, 50)),
 		t_artifact_trait<t_artifact_type>(k_artifact_legs_of_legion, get_statue_piece(0, 50)),
 		t_artifact_trait<t_artifact_type>(k_artifact_torso_of_legion, get_statue_piece(1, 50)),
+		// Retail bug: the text says 2.
 		t_artifact_trait<t_artifact_type>(k_artifact_breeze_the_falcon, get_scouting(1)),
 		t_artifact_trait<t_artifact_type>(k_artifact_deadwood_staff, get_spell_charges(k_spell_hand_of_death, 1, 4)),
 		t_artifact_trait<t_artifact_type>(k_artifact_true_gryphonheart_blade, get_sword(80, 80)) << get_damage(40),

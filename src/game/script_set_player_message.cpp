@@ -16,9 +16,8 @@ bool t_script_set_player_message::read(std::streambuf& stream, int version)
 {
 	if (!t_script_player_action::read(stream, version))
 		return false;
-	if (version >= 6)
-		if (!read_string16(stream, m_text))
-			return false;
+	if (version >= 6 && !read_string16(stream, m_text))
+		return false;
 	return true;
 }
 

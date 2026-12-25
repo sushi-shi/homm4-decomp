@@ -1,21 +1,23 @@
 # Cheats, hidden things and cut features
 
-[Source guide](README.md) | [Errors in the original game](bugs.md)
+[Source guide](README.md) | [Errors in the original game](bugs.md) | [What the archives still remember](old-members.md)
 
-Features that were planned and never came, and things that work but are never shown. The code that the game never runs has a
-comment that starts with `Never called`, `Never read`, `Unreachable` or `Unused`.
+Features that were planned and never came, and things that work but are never shown. All of this is read in the source and in the data,
+not played through. The code that the game never runs has a comment that starts with `Never called`, `Never read`, `Unreachable` or
+`Unused`.
 
 ## The short version
 
 - **Nine pages of the stories** of the campaigns are written and cannot be reached: four in the campaign of Order,
-  one in that of Nature, four in The Gathering Storm.
+  one in that of Nature, four in The Gathering Storm. They are [in the list](bugs.md#stories-and-rewards-that-the-maps-lose).
+- **A menu of cheats.** Start the program with `heroes4.exe nwcImAGod`, and the window gets a menu with every
+  creature and a good part of the artifacts.
+- **Three cheats do nothing at all**, and two others start a new game or save a picture of the map.
 - **Six artifacts of a "divine" level**, each made from pieces: the Holy Crown, the Vampiric Amulet, the Book of
   Enchantment, the Rod of Chaos, the Orb of Summoning and the Shield of Resistance.
 - **Random maps.** The texts of the dialog are all there, with water, monster strength and the number of players.
 - **Caravans that attack.** One that found its town in the hands of an enemy was to storm it.
 - **The stories of 215 artifacts.** Each has a text about its past, and the game never shows one.
-- **A menu of cheats.** Start the program with `heroes4.exe nwcImAGod`, and the window gets a menu with every
-  creature and a good part of the artifacts.
 
 ## Cheats and hidden menus
 
@@ -57,11 +59,12 @@ them.
   | Orb of Summoning | Nature | In a box with four keys: Sandalwood, Ebony, Ivory, Mahogany |
   | Shield of Resistance | none | Shield, two Elephant Tusks, Rhino Horn, Rising Sun |
 
+  A map that has the Orb of Summoning all the same gets an orb of Order, where the text says Nature.
+
   The game has 40 artifacts in a list of those that never appear. The note of an author is still in the
   text of the Vial of Sulfur: "Need to change this name! It's confusing, sounds like an item that gives you sulfur."
 - **The Statue of Legion** and its four parts, known from Heroes III, are in the same list with finished texts, and so are
-  the **Boots of Levitation** and the **Victory Banner**. Not even in the list are a **Blowgun**, **Hiking Boots**,
-  **Ranger's Moccasins** and a **Padded Helm**.
+  the **Boots of Levitation** and the **Victory Banner**. Nothing in the game joins the four parts, as their texts promise. Not even in the list are a **Blowgun**, **Hiking Boots**, **Ranger's Moccasins** and a **Padded Helm**.
 - **The history of the artifacts.** 215 rows of the table have a text about the past of the artifact. The game loads them
   all and never shows one. An example, of the Potion of Immortality: "A paranoid enchanter named Staad spent several years
   visiting seers and soothsayers before he came up with the ingredients for this potion, only to discover that he couldn't

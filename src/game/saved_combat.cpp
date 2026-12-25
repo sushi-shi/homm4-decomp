@@ -1,4 +1,5 @@
 #include "precompiled.h"
+
 #include "saved_combat.h"
 
 #include "adventure_frame.h"
@@ -67,21 +68,21 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 
 	switch (get<signed char>(stream))
 	{
-		case k_combat_context_adv_object:
-			context = new t_combat_context_adv_object;
-			break;
-		case k_combat_context_army:
-			context = new t_combat_context_army;
-			break;
-		case k_combat_context_coliseum:
-			context = new t_combat_context_coliseum;
-			break;
-		case k_combat_context_2:
-		case k_combat_context_remote:
-		case k_combat_context_script:
-			return false;
-		default:
-			return false;
+	case k_combat_context_adv_object:
+		context = new t_combat_context_adv_object;
+		break;
+	case k_combat_context_army:
+		context = new t_combat_context_army;
+		break;
+	case k_combat_context_coliseum:
+		context = new t_combat_context_coliseum;
+		break;
+	case k_combat_context_2:
+	case k_combat_context_remote:
+	case k_combat_context_script:
+		return false;
+	default:
+		return false;
 	}
 	if (!context->read(stream, *map, *this))
 		return false;
@@ -397,6 +398,7 @@ bool t_combat_context_adv_object::write(std::streambuf& stream) const
 	put<unsigned short>(stream, 1);
 	if (!t_combat_context::write(stream))
 		return false;
+
 	unsigned int id = m_army->get_adventure_object()->get_global_id();
 
 	write_adventure_global_id(stream, id);

@@ -70,11 +70,13 @@ public:
 		m_shipyard_id = shipyard_id;
 	}
 	bool blocks_army(t_creature_array const& army, t_adventure_map const& map, bool on_bridge, t_path_search_type search_type) const;
+	// Ours, not proven: the `else`.
 	bool is_blocked(bool on_bridge) const
 	{
 		if (on_bridge)
 			return !has_bridge();
-		return m_block_count > 0;
+		else
+			return m_block_count > 0;
 	}
 	bool has_bridge() const
 	{

@@ -129,8 +129,7 @@ namespace
 	}
 }
 
-// Ours, not proven: `location` declared in its loop, and set_center_horizontal at one
-// of the first seven texts.
+// Ours, not proven: which texts are centered by set_center_horizontal.
 bool t_dialog_caravan_creation::init_dialog()
 {
 	int       player_number = m_map->get_local_player_number();
@@ -199,8 +198,8 @@ bool t_dialog_caravan_creation::init_dialog()
 
 	replacer.add_keyword("%town", m_town->get_name());
 
-	t_bitmap_layer* layer = m_bitmaps->find("background");
-	t_window*       background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
+	t_bitmap_layer const* layer = m_bitmaps->find("background");
+	t_window*             background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 
 	layer = m_bitmaps->find("title");
 
@@ -237,7 +236,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	set_help(picture, help, "town");
 	layer = m_bitmaps->find("target_town_map");
 
-	t_screen_rect       rect(layer->get_rect());
+	t_screen_rect       rect = layer->get_rect();
 	t_micro_map_window* map = new t_micro_map_window(rect.top_left(), background);
 
 	map->set_renderer(&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), rect.size(),
@@ -262,7 +261,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_caravan_text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_new_caravan_title,
 	                                   t_pixel_24(0, 0, 0));
 	m_caravan_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	m_caravan_text->set_justification(k_justify_center);
+	m_caravan_text->set_center_horizontal();
 	layer = m_bitmaps->find("ok_button");
 
 	t_button* button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), background, "");
@@ -346,7 +345,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	                                                0, background, m_frame, true);
 	m_garrison_window->link_selection(m_caravan_window);
 
-	t_screen_point point(layer->get_rect().top_left());
+	t_screen_point point = layer->get_rect().top_left();
 
 	point.y += m_garrison_window->get_frame_height();
 	m_visiting_window = new t_creature_array_window(point, 0, t_creature_array_window::k_layout_lower, 0, background,
@@ -357,7 +356,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	                                              0, background, m_frame, true);
 	m_single_window->link_selection(m_caravan_window);
 
-	t_screen_point single_point(layer->get_rect().top_left());
+	t_screen_point single_point = layer->get_rect().top_left();
 
 	single_point.y += (m_garrison_window->get_frame_height() + m_visiting_window->get_frame_height()
 	                   - m_single_window->get_frame_height()) / 2;
@@ -376,22 +375,22 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_buy_portrait = new t_creature_icon_window(layer->get_rect(), background, 0, false);
 	layer = m_bitmaps->find("location_1");
 
-	t_screen_rect   location_rect(layer->get_rect());
-	t_bitmap_layer* name_background = m_bitmaps->find("location_1_name_background");
-	t_bitmap_layer* frame = m_bitmaps->find("location_1_frame");
-	t_bitmap_layer* highlighted_frame = m_bitmaps->find("location_1_frame_highlighted");
+	t_screen_rect         location_rect = layer->get_rect();
+	t_bitmap_layer const* name_background = m_bitmaps->find("location_1_name_background");
+	t_bitmap_layer const* frame = m_bitmaps->find("location_1_frame");
+	t_bitmap_layer const* highlighted_frame = m_bitmaps->find("location_1_frame_highlighted");
 
 	layer = m_bitmaps->find("location_1_picture");
 
-	t_screen_rect picture_rect(layer->get_rect());
+	t_screen_rect picture_rect = layer->get_rect();
 
 	layer = m_bitmaps->find("location_1_map");
 
-	t_screen_rect map_rect(layer->get_rect());
+	t_screen_rect map_rect = layer->get_rect();
 
 	layer = m_bitmaps->find("location_1_name");
 
-	t_screen_rect name_rect(layer->get_rect());
+	t_screen_rect name_rect = layer->get_rect();
 	int           count =
 		minimum<unsigned int>(k_visible_count, maximum(m_locations[k_to_town].size(), m_locations[k_from_town].size()));
 
@@ -403,14 +402,14 @@ bool t_dialog_caravan_creation::init_dialog()
 			position = location_rect.top_left();
 		else
 		{
-			std::string name(format_string("location_%d", i + 1));
+			std::string name = format_string("location_%d", i + 1);
 
 			layer = m_bitmaps->find(name);
 			position = layer->get_rect().top_left();
 		}
 
 		t_visible_location& visible = m_visible_locations[i];
-		t_screen_point      offset(position - location_rect.top_left());
+		t_screen_point      offset = position - location_rect.top_left();
 
 		visible.button = new t_button(frame->get_rect().top_left() + offset, background);
 		visible.button->set_click_handler(
@@ -428,7 +427,7 @@ bool t_dialog_caravan_creation::init_dialog()
 		visible.index = i;
 	}
 
-	t_screen_rect dialog_rect(m_bitmaps->get_rect());
+	t_screen_rect dialog_rect = m_bitmaps->get_rect();
 
 	dialog_rect += (m_town_window->get_client_rect().size() - dialog_rect.size()) / 2;
 	init(dialog_rect);

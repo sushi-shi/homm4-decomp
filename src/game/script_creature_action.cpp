@@ -210,6 +210,7 @@ void t_script_take_creatures::do_action(t_creature_array*                       
 			}
 		}
 	}
+	// Nobody loses an army this way: one creature stays.
 	if (army->empty() || !army->is_alive())
 	{
 		army->add(get_creature_type(), 1);

@@ -1,4 +1,3 @@
-// The objects that flinch and take their damage when the key frame of an attack is shown.
 #include "precompiled.h"
 #include "combat_flinch.h"
 

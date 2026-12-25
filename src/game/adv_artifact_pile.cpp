@@ -88,6 +88,11 @@ int t_adv_artifact_pile::get_version() const
 	return k_version;
 }
 
+bool t_adv_artifact_pile::is_deleted_by_deletion_marker() const
+{
+	return false;
+}
+
 bool t_adv_artifact_pile::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	if (version < 0 || version > k_version)
@@ -106,11 +111,6 @@ bool t_adv_artifact_pile::read(std::streambuf& stream, t_qualified_adv_object_ty
 	if (!m_visible_to.read(stream))
 		return false;
 	return true;
-}
-
-bool t_adv_artifact_pile::is_deleted_by_deletion_marker() const
-{
-	return false;
 }
 
 bool t_adv_artifact_pile::is_visible_to(int team) const
@@ -174,35 +174,6 @@ bool t_adv_artifact_pile::is_good_creation_point(t_adv_map_point point, t_counte
 	return !tile.is_blocked(point.on_bridge);
 }
 
-static void object_pile_scanner(t_adv_map_point const& point, bool& stop, t_object_pile_scanner_data& data);
-
-bool t_adv_artifact_pile::scan_for_good_creation_point(t_adventure_object const& object, t_creature_array const& army,
-                                                       t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile)
-{
-	assert(object.is_on_map());
-
-	t_object_pile_scanner_data data;
-
-	data.found = false;
-	data.found_open = false;
-	data.point = object.get_position();
-	data.pile = pile;
-	data.map = object.get_map();
-	data.army = &army;
-
-	t_adv_map_point                                                         trigger;
-	t_handler_3<t_adv_map_point const&, bool&, t_object_pile_scanner_data&> function
-		= function_3_handler(object_pile_scanner);
-	t_handler_2<t_adv_map_point const&, bool&>                              handler
-		= add_3rd_argument<t_adv_map_point const&, bool&, t_object_pile_scanner_data&>(function, data);
-	t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>      scanner
-		= new t_discard_2nd_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>(handler);
-	object.scan_adjacent_spaces(scanner, trigger);
-	pile = data.pile;
-	point = data.point;
-	return data.found;
-}
-
 static void object_pile_scanner(t_adv_map_point const& point, bool& stop, t_object_pile_scanner_data& data)
 {
 	if (!point.on_bridge && data.map->get_adv_tile(point).has_ramp())
@@ -231,6 +202,33 @@ static void object_pile_scanner(t_adv_map_point const& point, bool& stop, t_obje
 	}
 	else if (!data.found)
 		data.point = point;
+}
+
+bool t_adv_artifact_pile::scan_for_good_creation_point(t_adventure_object const& object, t_creature_array const& army,
+                                                       t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile)
+{
+	assert(object.is_on_map());
+
+	t_object_pile_scanner_data data;
+
+	data.found = false;
+	data.found_open = false;
+	data.point = object.get_position();
+	data.pile = pile;
+	data.map = object.get_map();
+	data.army = &army;
+
+	t_adv_map_point                                                         trigger;
+	t_handler_3<t_adv_map_point const&, bool&, t_object_pile_scanner_data&> function
+		= function_3_handler(object_pile_scanner);
+	t_handler_2<t_adv_map_point const&, bool&>                              handler
+		= add_3rd_argument<t_adv_map_point const&, bool&, t_object_pile_scanner_data&>(function, data);
+	t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>      scanner
+		= new t_discard_2nd_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>(handler);
+	object.scan_adjacent_spaces(scanner, trigger);
+	pile = data.pile;
+	point = data.point;
+	return data.found;
 }
 
 void t_adv_artifact_pile::drop_graveyard_artifacts(t_creature_array& army, t_player* player)

@@ -21,8 +21,36 @@ namespace
 	t_object_registration<t_random_monster>        k_level_registration(k_adv_object_random_monster);
 }
 
+// One of those that fit, each with the same chance; k_creature_none if there is none.
+//
+// The leader of the army may be chosen again, but nothing else that is worth exactly the maximum.
 static t_creature_type choose_creature(t_town_type alignment, bool in_water, int maximum_experience, t_creature_type leader,
-                                       int minimum_level, int maximum_level, int expansion);
+                                       int minimum_level, int maximum_level, int expansion)
+{
+	int             count = 0;
+	t_creature_type result = k_creature_none;
+
+	for (t_creature_type type = t_creature_type(0); type < k_creature_count; enum_incr(type))
+	{
+		t_creature_traits const& traits = get_traits(type);
+
+		if (traits.expansion > expansion)
+			continue;
+		if (traits.experience > maximum_experience)
+			continue;
+		if (leader != k_creature_none && type != leader && traits.experience == maximum_experience)
+			continue;
+		if ((type == k_creature_mermaid || type == k_creature_sea_monster || type == k_creature_pirate) != in_water)
+			continue;
+		if (traits.level < minimum_level || traits.level > maximum_level)
+			continue;
+		if (alignment != k_town_none && traits.alignment != alignment)
+			continue;
+		if (random(++count) == 0)
+			result = type;
+	}
+	return result;
+}
 
 void add_random_helpers(t_army* army, bool in_water, int experience, int expansion)
 {
@@ -58,37 +86,6 @@ void add_random_helpers(t_army* army, bool in_water, int experience, int expansi
 		if (count > 0)
 			army->get_creatures().add(type, count);
 	}
-}
-
-// One of those that fit, each with the same chance; k_creature_none if there is none.
-//
-// The leader of the army may be chosen again, but nothing else that is worth exactly the maximum.
-static t_creature_type choose_creature(t_town_type alignment, bool in_water, int maximum_experience, t_creature_type leader,
-                                       int minimum_level, int maximum_level, int expansion)
-{
-	int             count = 0;
-	t_creature_type result = k_creature_none;
-
-	for (t_creature_type type = t_creature_type(0); type < k_creature_count; enum_incr(type))
-	{
-		t_creature_traits const& traits = get_traits(type);
-
-		if (traits.expansion > expansion)
-			continue;
-		if (traits.experience > maximum_experience)
-			continue;
-		if (leader != k_creature_none && type != leader && traits.experience == maximum_experience)
-			continue;
-		if ((type == k_creature_mermaid || type == k_creature_sea_monster || type == k_creature_pirate) != in_water)
-			continue;
-		if (traits.level < minimum_level || traits.level > maximum_level)
-			continue;
-		if (alignment != k_town_none && traits.alignment != alignment)
-			continue;
-		if (random(++count) == 0)
-			result = type;
-	}
-	return result;
 }
 
 t_random_monster_base::t_random_monster_base(std::string const& model_name)

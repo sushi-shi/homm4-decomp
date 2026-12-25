@@ -318,6 +318,7 @@ void t_recruit_dialog::create_text()
 	add_text(m_funds[k_gems], "gems_text", 1);
 }
 
+// The movement in cells of the battlefield. The window of a creature in combat shows a third of it.
 void t_recruit_dialog::set_stats()
 {
 	m_damage_text->set_text(format_string("%i-%i", m_traits->damage_low, m_traits->damage_high));
@@ -475,6 +476,7 @@ void t_recruit_dialog::set_creature(t_creature_type type, int available, int cos
 void t_recruit_dialog::slider_change(t_scrollbar* scrollbar, int position)
 {
 	m_count_text->set_text(format_string("%i", position));
+
 	t_material_array total_cost = m_cost;
 
 	m_count = position;

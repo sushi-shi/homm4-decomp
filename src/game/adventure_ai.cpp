@@ -133,10 +133,10 @@ void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const
 			case k_difficulty_advanced:
 				effectiveness = 1.37f;
 				break;
-			case k_difficulty_champion:
+			case k_difficulty_expert:
 				effectiveness = 1.44f;
 				break;
-			case k_difficulty_heroic:
+			case k_difficulty_champion:
 				effectiveness = 1.5f;
 				break;
 		}
@@ -482,7 +482,7 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
-// Ours, not proven: the block under `if (false)`.
+// Ours, not proven: the two blocks under `if (false)`.
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {
 	t_owned_ptr<t_override_input> override_input;
@@ -511,7 +511,6 @@ void t_adventure_ai::do_turn(t_adventure_frame* frame)
 	}
 	if (false)
 	{
-		m_map.is_game_over();
 		m_map.is_game_over();
 		m_map.is_game_over();
 		m_map.is_game_over();
@@ -548,6 +547,8 @@ void t_adventure_ai::do_turn(t_adventure_frame* frame)
 		m_log << "<**>\n";
 		m_log.flush();
 	}
+	if (false)
+		m_map.is_game_over();
 	progress_bar->close();
 	t_game_application::set_cursor_visible(true);
 }

@@ -48,6 +48,7 @@ namespace
 	                t_scaled_adventure_map_drawer::t_scale scale)
 	{
 		assert(scale >= 0 && scale < t_scaled_adventure_map_drawer::k_scale_count);
+
 		int                   factor = k_scale_info[scale].factor;
 		unsigned short const* source_row = source.advance_line(source.get_data_ptr(), source_pos.y) + source_pos.x;
 		unsigned short*       dest_row = dest.advance_line(dest.get_data_ptr(), dest_pos.y) + dest_pos.x;

@@ -15,10 +15,11 @@ bool t_script_adjust_population::read(std::streambuf& stream, int version)
 	return true;
 }
 
+// The number behind the last dwelling passes too. adjust_population() then does nothing.
 bool t_script_adjust_population::read_from_map(std::streambuf& stream, int version)
 {
 	m_dwelling_number = get<unsigned char>(stream);
-	if (m_dwelling_number < 0 || m_dwelling_number > 8)
+	if (m_dwelling_number < 0 || m_dwelling_number > k_dwelling_count)
 		return false;
 	m_adjustment = get<unsigned short>(stream) * m_sign;
 	return true;

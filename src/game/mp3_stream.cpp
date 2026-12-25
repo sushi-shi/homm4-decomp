@@ -39,6 +39,8 @@ namespace
 	};
 }
 
+// Unused.
+static bool g_is_initialized = false;
 bool t_mp3_stream::g_ASI_is_intitalized = false;
 bool t_mp3_stream::g_Miles_is_initialized = false;
 

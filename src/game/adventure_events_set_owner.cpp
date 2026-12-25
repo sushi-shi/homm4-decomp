@@ -24,6 +24,7 @@ t_adventure_event_set_owner::t_adventure_event_set_owner(t_owned_adv_object* obj
 	m_kind = k_owned_object;
 }
 
+// Never called.
 t_adventure_event_set_owner::t_adventure_event_set_owner(t_army* army, int player_number)
 	: t_adventure_event_base(k_adventure_event_set_owner)
 {

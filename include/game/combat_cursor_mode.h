@@ -1,4 +1,7 @@
 // What a click on the battlefield does, by the choice of the player.
+//
+// The game tries the action of the mode first, and others if that one is not possible at the place.
+// After an attack in the melee mode a creature stays, also one that could strike and return.
 #ifndef COMBAT_CURSOR_MODE_H
 #define COMBAT_CURSOR_MODE_H
 

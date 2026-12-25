@@ -39,7 +39,7 @@ namespace
 		t_combat_creature const&    m_source;
 		t_creature_influence_bonus& m_bonus;
 		t_combat_creature const&    m_target;
-		int                         m_distance;
+		int                         m_distance; // Never read
 		bool                        m_friendly;
 	};
 

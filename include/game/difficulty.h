@@ -7,8 +7,8 @@ enum t_difficulty
 	k_difficulty_novice,
 	k_difficulty_intermediate,
 	k_difficulty_advanced,
+	k_difficulty_expert,
 	k_difficulty_champion,
-	k_difficulty_heroic,
 	k_difficulty_count
 };
 

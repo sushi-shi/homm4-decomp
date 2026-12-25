@@ -1,6 +1,6 @@
 #include "precompiled.h"
 
-#include "tile_color_table.h"
+#include "obstacle_brush_layer_colors.h"
 
 #include "convert_16_bit.h"
 #include "elements_of.h"
@@ -31,7 +31,7 @@ inline void clamp(int& value)
 		value = 0;
 }
 
-void build_tile_color_table(int count, std::vector<unsigned short>& colors)
+void build_obstacle_brush_layer_colors(int count, std::vector<unsigned short>& colors)
 {
 	colors.clear();
 	colors.reserve(count);

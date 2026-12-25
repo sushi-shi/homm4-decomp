@@ -21,7 +21,7 @@ class t_compound_object : public t_combat_saveable_object, public t_idle_process
 {
 public:
 	t_compound_object();
-	t_compound_object(t_battlefield& battlefield);
+	t_compound_object(t_battlefield& battlefield); // for a saved game
 	t_compound_object(t_combat_object_model_cache const& cache);
 
 	virtual t_combat_object_type get_object_type() const;

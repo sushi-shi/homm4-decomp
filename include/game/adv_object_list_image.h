@@ -39,8 +39,8 @@ public:
 
 protected:
 	void create_renderer(t_adventure_map const& map, int team, t_screen_point const& size, t_cached_ptr<t_bitmap_layer> frame);
-	// How many of the buildings the town has, of those that it can have, but no
-	// more than the maximum.
+	// The bar is as long as the part of the buildings that the town has. All are those that it can
+	// have, but not more than the maximum.
 	void draw_bar(std::string area_name, std::string bar_name, t_town* town, t_town_building const* buildings, int count,
 	              int maximum);
 

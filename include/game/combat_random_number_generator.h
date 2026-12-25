@@ -9,14 +9,17 @@
 
 class t_battlefield;
 
-// What a number is for. Nothing asks for 1, 6, 7, 25 and 26.
+// What a number is for.
 enum t_combat_random_purpose
 {
 	k_combat_random_damage              = 0,
+	k_combat_random_magic_resistance    = 1,
 	k_combat_random_ai_melee            = 2, // 2 to 9: see t_abstract_combat_ai_action::set_weight
 	k_combat_random_ai_move             = 3,
 	k_combat_random_ai_ranged_area      = 4,
 	k_combat_random_ai_ranged           = 5,
+	k_combat_random_unknown_6           = 6, // nobody asks for it, nor for the next one
+	k_combat_random_unknown_7           = 7,
 	k_combat_random_ai_spell            = 8,
 	k_combat_random_ai_spell_target     = 9,
 	k_combat_random_ai_retreat          = 10,
@@ -34,6 +37,8 @@ enum t_combat_random_purpose
 	k_combat_random_blinding            = 22,
 	k_combat_random_hypnotize           = 23,
 	k_combat_random_chain_lightning     = 24,
+	k_combat_random_berserk_melee       = 25, // which of the nearest creatures
+	k_combat_random_berserk_ranged      = 26,
 	k_combat_random_luck                = 27,
 	k_combat_random_morale              = 28,
 	k_combat_random_panic               = 29,

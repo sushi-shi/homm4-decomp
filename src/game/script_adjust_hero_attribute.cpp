@@ -100,7 +100,8 @@ void t_script_hero_decrease_speed::add_icons(t_basic_dialog* dialog, t_counted_p
 		dialog->add_speed(get_adjustment());
 }
 
-void t_script_hero_increase_max_spell_points::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
+void t_script_hero_increase_max_spell_points::add_icons(t_basic_dialog*                                  dialog,
+                                                        t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
 
@@ -108,7 +109,8 @@ void t_script_hero_increase_max_spell_points::add_icons(t_basic_dialog* dialog, 
 		dialog->add_spell_points(get_adjustment());
 }
 
-void t_script_hero_decrease_max_spell_points::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
+void t_script_hero_decrease_max_spell_points::add_icons(t_basic_dialog*                                  dialog,
+                                                        t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
 

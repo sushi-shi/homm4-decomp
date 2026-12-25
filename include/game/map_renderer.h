@@ -17,6 +17,7 @@ class t_abstract_adv_object;
 class t_abstract_adventure_map;
 struct t_level_map_point_2d;
 struct t_map_point_2d;
+class t_obstacle_brush_layer_map;
 class t_visibility_point;
 
 namespace map_renderer_details
@@ -63,6 +64,7 @@ public:
 	t_map_renderer(t_map_renderer_client& client, t_abstract_adventure_map const& adventure_map);
 	virtual ~t_map_renderer();
 
+	static void clear_obstacle_brush_layer_map(t_abstract_adventure_map const& adventure_map);
 	static void on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id);
 	static void on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id, int level,
 	                                t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes);
@@ -72,6 +74,11 @@ public:
 	static void on_adv_object_removed(t_abstract_adventure_map const& adventure_map, t_abstract_adv_object const& object,
 	                                  t_level_map_point_2d const& point);
 	static void on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
+	// The points are tiles, for each level.
+	static void on_multiple_adv_objects_placed(t_abstract_adventure_map const& adventure_map,
+	                                           t_vector_set<int> const&        object_ids,
+	                                           std::vector<t_vector_set<t_map_point_2d> > const& points,
+	                                           std::map<int, int> const&                          height_changes);
 	static void on_multiple_adv_objects_removed(t_abstract_adventure_map const& adventure_map);
 	static void on_removing_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
 	static void on_removing_multiple_adv_objects(t_abstract_adventure_map const& adventure_map,
@@ -88,6 +95,8 @@ public:
 	                                  t_vector_set<t_visibility_point> const& visibility_points,
 	                                  t_vector_set<t_map_point_2d> const&     shroud_points);
 	static void refresh(t_abstract_adventure_map const& adventure_map);
+	static void set_obstacle_brush_layer_map(t_abstract_adventure_map const&   adventure_map,
+	                                         t_obstacle_brush_layer_map const& layer_map);
 
 	// The object that is drawn at the point of the window, or -1.
 	int                             adv_object_hit_test(t_screen_point const& point) const

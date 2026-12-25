@@ -126,7 +126,9 @@ t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
 		is_new = true;
 	}
 	else
+	{
 		is_new = false;
+	}
 	return std::pair<iterator, bool>(i, is_new);
 }
 

@@ -21,6 +21,23 @@
 
 namespace
 {
+	enum t_movement_booster_type
+	{
+		k_stables,
+		k_oasis,
+		k_watering_hole,
+		k_rally_flag
+	};
+
+	enum t_pathfinder_type
+	{
+		k_brimstone_lodge,
+		k_winter_lodge,
+		k_desert_hut,
+		k_barbarians_camp,
+		k_wet_log_inn
+	};
+
 	t_object_registration<t_adv_move_booster> const k_registration(k_adv_object_movement_booster);
 	t_object_registration<t_adv_pathfinder> const k_pathfinder_registration(k_adv_object_pathfinder);
 }
@@ -92,19 +109,19 @@ void t_adv_move_booster::get_bonus(t_creature_array const& army, int& amount, in
 {
 	switch (get_major_subtype())
 	{
-		case 0:
+		case k_stables:
 			amount = 500;
 			days = k_days_in_week;
 			break;
-		case 1:
+		case k_oasis:
 			amount = 1000;
 			days = 1;
 			break;
-		case 2:
+		case k_watering_hole:
 			amount = 750;
 			days = 1;
 			break;
-		case 3:
+		case k_rally_flag:
 			amount = 100;
 			days = 28;
 			break;
@@ -146,7 +163,8 @@ t_adv_pathfinder::t_adv_pathfinder(std::string const& model_name)
 {
 }
 
-// Only a human player's army gets the 200 points of movement: show_dialog adds them.
+// Retail bug: show_dialog adds the 200 points of movement, so an army of the computer does not get
+// them.
 void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                         t_adventure_frame* frame)
 {
@@ -156,19 +174,19 @@ void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& poi
 
 	switch (get_major_subtype())
 	{
-		case 0:
+		case k_brimstone_lodge:
 			stat = k_stat_volcanic_mastery;
 			break;
-		case 1:
+		case k_winter_lodge:
 			stat = k_stat_snow_mastery;
 			break;
-		case 2:
+		case k_desert_hut:
 			stat = k_stat_sand_mastery;
 			break;
-		case 3:
+		case k_barbarians_camp:
 			stat = k_stat_rough_mastery;
 			break;
-		case 4:
+		case k_wet_log_inn:
 			stat = k_stat_swamp_mastery;
 			break;
 	}
@@ -193,19 +211,19 @@ void t_adv_pathfinder::get_bonus(t_creature_array const& army, int& amount, int&
 
 	switch (get_major_subtype())
 	{
-		case 0:
+		case k_brimstone_lodge:
 			cost = army.get_move_cost(k_terrain_volcanic);
 			break;
-		case 1:
+		case k_winter_lodge:
 			cost = army.get_move_cost(k_terrain_snow);
 			break;
-		case 2:
+		case k_desert_hut:
 			cost = army.get_move_cost(k_terrain_sand);
 			break;
-		case 3:
+		case k_barbarians_camp:
 			cost = army.get_move_cost(k_terrain_rough);
 			break;
-		case 4:
+		case k_wet_log_inn:
 			cost = army.get_move_cost(k_terrain_swamp);
 			break;
 		default:

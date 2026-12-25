@@ -172,11 +172,14 @@ public:
 	              std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle,
 	              int const* magic_dampener_bonus, t_combat_escape_data const* escape_data, t_town_image_level castle_level,
 	              t_town_type town_type, bool is_garrison, int seed);
-	t_battlefield(t_creature_array* attacker, t_creature_array* defender, t_combat_escape_data const& escape_data, int seed); // to be read
+	// For a saved combat: read() does the rest.
+	t_battlefield(t_creature_array* attacker, t_creature_array* defender, t_combat_escape_data const& escape_data, int seed);
 	virtual ~t_battlefield();
 
 	virtual void on_idle();
 
+	// The distance is the cost of the path, 100 for a step. Each step beyond the fifth adds nearly
+	// three percent.
 	static void                         adjust_for_charging_bonus(int& damage, int distance)
 	{
 		if (distance > 500)
@@ -280,7 +283,6 @@ public:
 	void                      sanctuary_cast(bool defender);
 	void                      select_next_creature();
 	void                      select_targets(t_combat_creature_list const& targets);
-	void                      select_targets(t_map_point_2d const& position, int radius);
 	void                      select_targets(t_map_point_2d const& position, t_combat_creature const& attacker);
 	void                      set_auto_combat(bool is_local, bool enabled);
 	void                      set_buttons();
@@ -358,12 +360,8 @@ public:
 	bool                                can_see(t_combat_creature const& creature, t_combat_creature const& target) const;
 	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position) const;
 	bool                                can_shoot(t_combat_creature const& creature) const;
-	bool                                enemy_adjacent(t_combat_creature const& creature) const
-	{
-		t_combat_creature_list const& creatures = m_data_cache.get_interferes_with_creature_list(creature);
-
-		return !creatures.empty();
-	}
+	bool                                enemy_adjacent(t_combat_creature const& creature, t_map_point_2d const& position) const;
+	bool                                enemy_adjacent(t_combat_creature const& creature) const;
 	t_combat_creature_list::iterator    creatures_begin()
 	{
 		return m_creatures.begin();
@@ -676,9 +674,9 @@ protected:
 	bool                                                 m_auto_combat[2];
 	int                                                  m_base_height;
 	t_bitmap_cursor                                      m_blocked_cursor;
-	int                                                  m_castle_inside_row;
+	int                                                  m_castle_inside_row; // those above it lie in the castle
 	t_town_image_level                                   m_castle_level;
-	int                                                  m_castle_row;
+	int                                                  m_castle_row; // the first one in front of the castle
 	t_isometric_map<t_battlefield_cell>                  m_map;
 	t_vertex_map                                         m_vertices;
 	t_counted_ptr<t_combat_window>                       m_combat_window;
@@ -720,7 +718,7 @@ protected:
 	unsigned long                       m_next_battlefield_id;
 	unsigned long                       m_next_stationary_object_id;
 	t_bitmap_cursor                     m_normal_cursor;
-	std::list<t_counted_ptr<t_abstract_combat_object> > m_objects; // those with a smaller depth stand behind
+	std::list<t_counted_ptr<t_abstract_combat_object> > m_objects; // in the order of drawing, the farthest first
 	int                                                 m_initial_hits[2];
 	std::list<t_handler>                                m_delayed_actions; // wait until all animations have ended
 	t_player*                                           m_players[2];
@@ -731,7 +729,7 @@ protected:
 	std::list<t_counted_animation*>                     m_animations;
 	int                                                 m_animation_count;
 	int                                                 m_sanctuary_speeds[2];
-	int                                                 m_sanctuary_turns[2];
+	int                                                 m_sanctuary_turns[2]; // until when no new one can be cast, see sanctuary_cast
 	t_combat_creature_list                              m_selected_creatures;
 	t_sequence_loader                                   m_sequence_loader;
 	t_bitmap_cursor                                     m_shoot_cursor;
@@ -762,7 +760,7 @@ inline t_battlefield_cell const& t_battlefield::get_cell(t_map_point_2d const& p
 	return m_map.get(t_level_map_point_2d(position, 0));
 }
 
-int                get_area_attack_radius(t_combat_creature const& creature); // in cells
+int                get_area_attack_radius(t_combat_creature const& creature); // in parts of a cell, 16 for each
 bool               is_hero_or_catapult(t_combat_creature const& creature);
 t_direction        get_direction(t_combat_object_base const& object, t_map_point_2d position, t_combat_object_base const& target,
                                  t_map_point_2d target_position);

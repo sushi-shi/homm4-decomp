@@ -12,7 +12,8 @@ protected:
 };
 
 template <>
-class t_script_action<k_script_increase_cur_movement> : public t_script_action_base<k_script_increase_cur_movement, t_script_increase_cur_movement>
+class t_script_action<k_script_increase_cur_movement>
+	: public t_script_action_base<k_script_increase_cur_movement, t_script_increase_cur_movement>
 {
 };
 

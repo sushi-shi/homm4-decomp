@@ -121,7 +121,7 @@ public:
 	virtual void get_frames(t_bitmap_group_24& frames) const;
 	bool         read(std::streambuf& stream);
 	bool         read_version(std::streambuf& stream, int version);
-	// Not in the game. Finds out an offset as well.
+	// Moves the top left corner of the frames to (0, 0).
 	bool         set_frames(t_bitmap_group_24 const& frames);
 	bool         set_frames(t_bitmap_group_24 const& frames, t_screen_point const& offset);
 	bool         write(std::streambuf& stream) const;

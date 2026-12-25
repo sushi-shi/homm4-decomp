@@ -142,8 +142,8 @@ bool t_aligned_bonus_base::read(std::streambuf& stream)
 	if (!t_artifact_effect::read(stream))
 		return false;
 	m_alignment = t_town_type(get<unsigned char>(stream));
-	m_bonus_2 = get<short>(stream);
-	m_bonus_3 = get<signed char>(stream);
+	m_hit_points = get<short>(stream);
+	m_speed = get<signed char>(stream);
 	return true;
 }
 
@@ -157,8 +157,8 @@ bool t_aligned_bonus_base::write(std::streambuf& stream) const
 	if (!t_artifact_effect::write(stream))
 		return false;
 	put<unsigned char>(stream, m_alignment);
-	put<short>(stream, m_bonus_2);
-	put<signed char>(stream, m_bonus_3);
+	put<short>(stream, m_hit_points);
+	put<signed char>(stream, m_speed);
 	return true;
 }
 

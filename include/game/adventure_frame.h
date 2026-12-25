@@ -66,11 +66,7 @@ enum t_creature_array_window_change_type;
 enum t_expansion_version;
 enum t_direction;
 
-extern t_external_string const k_text_cancel_quit;
 extern t_external_string const k_text_marketplace;
-extern t_external_string const k_text_quit;
-extern t_external_string const k_text_quit_title;
-extern t_external_string const k_text_save;
 
 enum t_game_over_result
 {

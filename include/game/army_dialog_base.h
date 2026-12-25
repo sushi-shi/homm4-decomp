@@ -118,10 +118,10 @@ protected:
 	t_army*                                m_army;
 	t_counted_ptr<t_creature_array_window> m_army_window;
 	t_counted_ptr<t_bitmap_layer_window>   m_shots_icon;
-	std::vector<int>                       m_unknown_e0; // Unused
+	std::vector<t_screen_point>            m_unknown_e0;  // Unused: nothing names it
 	t_counted_ptr<t_creature_array_window> m_creature_window;
-	std::vector<int>                       m_unknown_f4;  // Unused
-	std::vector<int>                       m_unknown_104; // Unused
+	std::vector<t_bitmap_layer_window*>    m_unknown_f4;  // Unused: nothing names it
+	std::vector<t_bitmap_layer_window*>    m_unknown_104; // Unused: nothing names it
 	t_drag_artifact_source*                m_artifact_windows[k_artifact_slot_count];
 	t_drag_artifact_source*                m_backpack_windows[k_backpack_size];
 	t_counted_ptr<t_window>                m_unknown_174; // Unused

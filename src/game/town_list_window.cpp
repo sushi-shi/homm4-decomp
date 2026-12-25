@@ -190,7 +190,7 @@ void t_town_list_window::update()
 		t_item&                  item = m_items[i];
 		t_adv_object_list_image& image = m_images[i + m_first_visible];
 
-		position = town->get_position(); // nobody uses it
+		position = town->get_position(); // Unused
 		image.set_town(town);
 		item.picture->set_bitmap(image.get_bitmap());
 		item.map->set_renderer(&image.get_map_renderer(*m_map, m_team, m_map_size, m_marker));

@@ -12,6 +12,8 @@
 static t_bitmap_group_cache g_bitmaps("icons.progress_bar");
 
 // Retail bug: the point is not used. The bar stands where the image has it.
+//
+// Ours, not proven: the assignment of origin.
 t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char const* bar_name)
 	: t_window(k_invisible, parent)
 {

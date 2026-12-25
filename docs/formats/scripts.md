@@ -97,7 +97,7 @@ with the event, this army, the garrison or the other army; a hero of an army can
 - `/` and `%` give the number behind them, or 1 where the true result is 0; `neg` gives 1 for 0 and 0 for all others. The only use, `dow % 2 == 0`, is therefore never true.
 
 All of these are the same in the first release, in 2.2 and in Complete 3.0, by the instructions of the three programs. What
-players notice of them is in [Errors, cut features and hidden things](../bugs.md).
+players notice of them is in [Errors that one can meet](../bugs.md#maps-and-campaigns).
 
 ## What can never run
 

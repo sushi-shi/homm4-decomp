@@ -125,6 +125,19 @@ void t_bink_wrapper::set_bink_resource_name(std::string name)
 	m_resource_name = name;
 }
 
+// Never called: a bink window paints with the bitmap itself. Draws a part of the picture to the
+// top left corner of `rect`.
+void t_bink_wrapper::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& source_rect,
+                             t_screen_rect const& rect)
+{
+	if (m_bitmap.get() == 0)
+		return;
+
+	t_screen_point point(rect.left, rect.top);
+
+	draw(bitmap, point, *m_bitmap, source_rect);
+}
+
 t_screen_rect t_bink_wrapper::get_bink_rect() const
 {
 	t_screen_rect result(0, 0, 0, 0);

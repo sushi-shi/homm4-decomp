@@ -5,7 +5,6 @@
 #include "debug_message.h"
 
 #include <assert.h>
-#include <iostream>
 #include <math.h>
 
 int const   k_max_level_count = 4;

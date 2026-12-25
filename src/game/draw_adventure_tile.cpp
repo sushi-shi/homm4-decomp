@@ -137,14 +137,11 @@ namespace
 			int start_row;
 
 			if (column < 32)
-				start_row = 31 - column;
+				start_row = (32 - column - 1) / 2;
 			else
-				start_row = column - 32;
-			start_row /= 2;
+				start_row = (column - 32) / 2;
 
-			int height = 31 - start_row;
-
-			height -= start_row;
+			int height = 32 - start_row * 2 - 1;
 
 			unsigned short const* source_ptr = source.get_column_ptr(column);
 			unsigned char const*  mask_ptr = mask.get_column(column);
@@ -1028,14 +1025,11 @@ void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_til
 		int start_row;
 
 		if (column < 32)
-			start_row = 31 - column;
+			start_row = (32 - column - 1) / 2;
 		else
-			start_row = column - 32;
-		start_row /= 2;
+			start_row = (column - 32) / 2;
 
-		int height = 31 - start_row;
-
-		height -= start_row;
+		int height = 32 - start_row * 2 - 1;
 
 		unsigned short const* source_ptr = source.get_column_ptr(column);
 		unsigned short*       dest_ptr = dest.get_column_ptr(column);

@@ -242,6 +242,8 @@ int t_memory_buffer::sync()
 	return 0;
 }
 
+// Retail bug: whoever reads on after the end begins with the first block again, since the list is a
+// ring.
 int t_memory_buffer::underflow()
 {
 	m_current_block++;

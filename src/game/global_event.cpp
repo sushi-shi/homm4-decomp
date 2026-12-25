@@ -11,74 +11,62 @@
 // to_..._map_format_version give the version of a part of the event from it.
 namespace
 {
+	namespace player_filtered_event_details
+	{
+		int const k_map_format_version = 0;
+	}
 
-namespace player_filtered_event_details
-{
+	namespace timed_event_details
+	{
+		int const k_map_format_version = 0;
 
-int const k_map_format_version = 0;
+		inline int to_timed_event_map_format_version(int)
+		{
+			return 0;
+		}
 
-}
+		inline int to_player_filtered_map_format_version(int)
+		{
+			return 0;
+		}
+	}
 
-namespace timed_event_details
-{
+	namespace triggerable_event_details
+	{
+		int const k_map_format_version = 0;
 
-int const k_map_format_version = 0;
+		inline int to_base_map_format_version(int)
+		{
+			return 0;
+		}
+	}
 
-inline int to_timed_event_map_format_version(int)
-{
-	return 0;
-}
+	namespace continuous_event_details
+	{
+		int const k_map_format_version = 0;
 
-inline int to_player_filtered_map_format_version(int)
-{
-	return 0;
-}
+		inline int to_base_map_format_version(int)
+		{
+			return 0;
+		}
+	}
 
-}
+	namespace placed_event_details
+	{
+		int const k_map_format_version = 1;
+		int const k_first_player_filtered_map_format_version = 1;
+		int const k_first_player_filtered_version = 2; // in saved games
 
-namespace triggerable_event_details
-{
+		inline int to_discrete_event_map_format_version(int)
+		{
+			return 0;
+		}
 
-int const k_map_format_version = 0;
-
-inline int to_base_map_format_version(int)
-{
-	return 0;
-}
-
-}
-
-namespace continuous_event_details
-{
-
-int const k_map_format_version = 0;
-
-inline int to_base_map_format_version(int)
-{
-	return 0;
-}
-
-}
-
-namespace placed_event_details
-{
-
-int const k_map_format_version = 1;
-int const k_first_player_filtered_map_format_version = 1;
-int const k_first_player_filtered_version = 2; // in saved games
-
-inline int to_discrete_event_map_format_version(int)
-{
-	return 0;
-}
-
-inline int to_player_filtered_map_format_version(int)
-{
-	return 0;
-}
-
-}
-
+		inline int to_player_filtered_map_format_version(int)
+		{
+			return 0;
+		}
+	}
 }
 
 bool t_global_player_filtered_event::read(std::streambuf& stream, int version)

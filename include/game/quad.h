@@ -7,7 +7,7 @@ class t_quad
 {
 public:
 	t_quad(t_type new_left, t_type new_top, t_type new_right, t_type new_bottom);
-	// This compiler takes the template only in front of the copy constructor.
+	// VC6 takes the template only in front of the copy constructor.
 	template <class t_other>
 	t_quad(t_quad<t_other> const& other)
 		: left(other.left), top(other.top), right(other.right), bottom(other.bottom)

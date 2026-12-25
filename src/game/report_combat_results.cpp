@@ -221,22 +221,6 @@ void receive_prisoner_message(t_adventure_frame* frame, t_network_message* messa
 	show_prisoner_message(heroes, town);
 }
 
-static void strip_of_artifacts(t_creature_stack* stack, t_artifact_list& artifacts);
-
-void strip_artifacts(t_creature_array& army, t_artifact_list& artifacts)
-{
-	int i;
-
-	for (i = 0; i < t_creature_array::k_size; i++)
-	{
-		t_creature_stack& stack = army[i];
-
-		if (stack.get_number() == 0)
-			continue;
-		strip_of_artifacts(&stack, artifacts);
-	}
-}
-
 static void strip_of_artifacts(t_creature_stack* stack, t_artifact_list& artifacts)
 {
 	while (stack->get_backpack_count() != 0)
@@ -257,16 +241,18 @@ static void strip_of_artifacts(t_creature_stack* stack, t_artifact_list& artifac
 	}
 }
 
-static void show_combat_results(t_creature_array** armies, bool is_defender, t_creature_array* losses, t_combat_result result,
-                                t_window* window, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[2],
-                                t_combat_escape_data const& escape_data);
-
-void report_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses, t_combat_result result,
-                           t_window* window, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[2],
-                           t_combat_escape_data const& escape_data)
+void strip_artifacts(t_creature_array& army, t_artifact_list& artifacts)
 {
-	show_combat_results(armies, players[0] == 0 || !players[0]->is_local() || players[0]->is_computer(), losses, result, window, in_town,
-	                    leaders, escape_data);
+	int i;
+
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_creature_stack& stack = army[i];
+
+		if (stack.get_number() == 0)
+			continue;
+		strip_of_artifacts(&stack, artifacts);
+	}
 }
 
 static void show_combat_results(t_creature_array** armies, bool is_defender, t_creature_array* losses, t_combat_result result,
@@ -280,6 +266,14 @@ static void show_combat_results(t_creature_array** armies, bool is_defender, t_c
 	dialog = new t_combat_results_dialog(window, armies, is_defender, losses, result, in_town, leaders, escape_data);
 	dialog->run_modal();
 	play_music(music);
+}
+
+void report_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses, t_combat_result result,
+                           t_window* window, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[2],
+                           t_combat_escape_data const& escape_data)
+{
+	show_combat_results(armies, players[0] == 0 || !players[0]->is_local() || players[0]->is_computer(), losses, result, window, in_town,
+	                    leaders, escape_data);
 }
 
 void send_combat_report(t_creature_array** armies, int const* player_numbers, t_creature_array const* losses,
@@ -517,122 +511,21 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
 	}
 }
 
-static void check_for_prisoners(t_creature_array& winner, t_player* winner_player, t_creature_array& loser,
-                                t_player* loser_player, t_adv_map_point const& location, t_town* town,
-                                t_artifact_list& artifacts, bool keeps_artifacts);
-static void grab_artifacts(t_creature_array** armies, t_artifact_list& artifacts);
-static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
-                         unsigned int const& town_id, t_counted_ptr<t_army>& new_army);
-static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
-                           unsigned int const& town_id, t_counted_ptr<t_army>& new_army);
-static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array* army, t_player* player,
-                                          t_adv_map_point const& point, unsigned int const& town_id,
-                                          t_counted_ptr<t_army>& new_army);
-
-// Brings the army that got away to its town, takes the prisoners, and shares out the artifacts.
-void post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
-                                         t_combat_result result, t_adv_map_point const& location, t_window* window, t_town* town,
-                                         t_artifact_list artifacts, bool keeps_artifacts, bool const* are_real_armies,
-                                         t_counted_ptr<t_army>& new_army, t_combat_escape_data const& escape_data)
+static void send_prisoner_message(t_player* player, std::string const& heroes, std::string const& town)
 {
-	t_adventure_map* map = armies[0]->get_map();
-	t_combat_side    winner;
+	t_counted_ptr<t_network_message> message = new t_network_message(k_message_prisoners);
 
-	if (map == 0)
-		map = armies[1]->get_map();
-	new_army = 0;
-	if (attacker_won(result))
-		winner = k_combat_side_attacker;
-	else if (defender_won(result))
-		winner = k_combat_side_defender;
-	else
-		winner = k_combat_side_count;
-
-	t_adv_map_point army_location = location;
-
-	if (armies[0]->get_position() != army_location)
-		army_location = armies[0]->get_position();
-	else if (armies[1]->get_position() != army_location)
-		army_location = armies[1]->get_position();
-
-	t_adv_map_point point;
-	unsigned int    town_id;
-
-	switch (result)
+	try
 	{
-	case k_combat_result_attacker_retreated:
-		point = escape_data.get_position(k_town_for_retreat + k_combat_side_attacker);
-		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_attacker);
-		retreat_army(map, *armies[0], players[0], point, town_id, new_army);
-		break;
-	case k_combat_result_defender_retreated:
-		point = escape_data.get_position(k_town_for_retreat + k_combat_side_defender);
-		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_defender);
-		retreat_army(map, *armies[1], players[1], point, town_id, new_army);
-		break;
-	case k_combat_result_attacker_surrendered:
-		point = escape_data.get_position(k_town_for_surrender + k_combat_side_attacker);
-		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_attacker);
-		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
-		break;
-	case k_combat_result_defender_surrendered:
-		point = escape_data.get_position(k_town_for_surrender + k_combat_side_defender);
-		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_defender);
-		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
-		break;
-	case k_combat_result_attacker_used_town_gate:
-		point = escape_data.get_position(k_town_for_gate + k_combat_side_attacker);
-		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_attacker);
-		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
-		break;
-	case k_combat_result_defender_used_town_gate:
-		point = escape_data.get_position(k_town_for_gate + k_combat_side_defender);
-		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_defender);
-		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
-		break;
-	case k_combat_result_attacker_defeated:
-		check_for_prisoners(*armies[1], players[1], *armies[0], players[0], location, town, artifacts, keeps_artifacts);
-		break;
-	case k_combat_result_defender_defeated:
-		check_for_prisoners(*armies[0], players[0], *armies[1], players[1], location, town, artifacts, keeps_artifacts);
-		break;
-	case k_combat_result_both_lost:
-		if (!keeps_artifacts)
-			grab_artifacts(armies, artifacts);
-		break;
-	default:
-		assert(false);
-		return;
+		if (!write_string16(*message, heroes) || !write_string16(*message, town))
+			return;
+		if (!get_network_manager()->send(player->get_network_id(), message))
+			return;
 	}
-
-	t_creature_array* winner_army;
-	t_player*         winner_player;
-	t_creature_array* loser_army; // Never read: distribute_booty takes it and does not look at it
-	t_player*         loser_player;
-	bool              is_real_army;
-
-	if (winner == k_combat_side_count)
+	catch (std::exception& error)
 	{
-		winner_army = 0;
-		winner_player = players[0];
-		loser_army = 0;
-		loser_player = players[1];
-		is_real_army = false;
 	}
-	else
-	{
-		winner_army = armies[winner];
-		winner_player = players[winner];
-		loser_army = armies[other_side(winner)];
-		loser_player = players[other_side(winner)];
-		is_real_army = are_real_armies[winner];
-	}
-	if (!keeps_artifacts)
-		distribute_booty(window, winner_army, winner_player, loser_army, loser_player, is_real_army, location, army_location,
-		                 artifacts, map);
 }
-
-static void send_prisoner_message(t_player* player, std::string const& heroes, std::string const& town);
 
 // The heroes of the loser come back to life as prisoners, in the town of the combat or in the
 // town of the winner that is nearest to it. An army without a living hero does not take the
@@ -736,22 +629,6 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 		send_prisoner_message(loser_player, heroes, town->get_name());
 }
 
-static void send_prisoner_message(t_player* player, std::string const& heroes, std::string const& town)
-{
-	t_counted_ptr<t_network_message> message = new t_network_message(k_message_prisoners);
-
-	try
-	{
-		if (!write_string16(*message, heroes) || !write_string16(*message, town))
-			return;
-		if (!get_network_manager()->send(player->get_network_id(), message))
-			return;
-	}
-	catch (std::exception& error)
-	{
-	}
-}
-
 static void grab_artifacts(t_creature_array** armies, t_artifact_list& artifacts)
 {
 	strip_artifacts(*armies[0], artifacts);
@@ -817,40 +694,113 @@ static void surrender_army(t_adventure_map* map, t_creature_array& army, t_playe
 	transfer_army_to_nearest_town(map, &army, player, point, town_id, new_army);
 }
 
-static void post_combat_victor(t_creature_array& army, t_player* player, t_creature_array const& losses,
-                               t_creature_array const& enemy_losses, t_town* town, t_adventure_frame* frame);
-
-void post_process_apply_combat_results(t_creature_array** armies, t_player** players, t_creature_array const* losses,
-                                       t_combat_result result, t_adv_map_point const& location, t_adventure_frame* frame,
-                                       t_town* town)
+// Brings the army that got away to its town, takes the prisoners, and shares out the artifacts.
+void post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
+                                         t_combat_result result, t_adv_map_point const& location, t_window* window, t_town* town,
+                                         t_artifact_list artifacts, bool keeps_artifacts, bool const* are_real_armies,
+                                         t_counted_ptr<t_army>& new_army, t_combat_escape_data const& escape_data)
 {
 	t_adventure_map* map = armies[0]->get_map();
-	int              i;
+	t_combat_side    winner;
 
 	if (map == 0)
 		map = armies[1]->get_map();
-
-	t_hero* hero = 0;
-
-	for (i = 0; i < t_creature_array::k_size; i++)
-	{
-		if (players[1] == 0 && defender_lost(result))
-		{
-			hero = (*armies[1])[i].get_hero();
-			if (hero != 0)
-				map->add_defeated_hero(hero);
-		}
-		if (players[0] == 0 && attacker_lost(result))
-		{
-			hero = (*armies[0])[i].get_hero();
-			if (hero != 0)
-				map->add_defeated_hero(hero);
-		}
-	}
+	new_army = 0;
 	if (attacker_won(result))
-		post_combat_victor(*armies[0], players[0], losses[0], losses[1], town, frame);
+		winner = k_combat_side_attacker;
 	else if (defender_won(result))
-		post_combat_victor(*armies[1], players[1], losses[1], losses[0], town, frame);
+		winner = k_combat_side_defender;
+	else
+		winner = k_combat_side_count;
+
+	t_adv_map_point army_location = location;
+
+	if (armies[0]->get_position() != army_location)
+		army_location = armies[0]->get_position();
+	else if (armies[1]->get_position() != army_location)
+		army_location = armies[1]->get_position();
+
+	t_adv_map_point point;
+	unsigned int    town_id;
+
+	switch (result)
+	{
+	case k_combat_result_attacker_retreated:
+		point = escape_data.get_position(k_town_for_retreat + k_combat_side_attacker);
+		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_attacker);
+		retreat_army(map, *armies[0], players[0], point, town_id, new_army);
+		assert(artifacts.empty());
+		break;
+	case k_combat_result_defender_retreated:
+		point = escape_data.get_position(k_town_for_retreat + k_combat_side_defender);
+		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_defender);
+		retreat_army(map, *armies[1], players[1], point, town_id, new_army);
+		assert(artifacts.empty());
+		break;
+	case k_combat_result_attacker_surrendered:
+		point = escape_data.get_position(k_town_for_surrender + k_combat_side_attacker);
+		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_attacker);
+		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
+		assert(artifacts.empty());
+		break;
+	case k_combat_result_defender_surrendered:
+		point = escape_data.get_position(k_town_for_surrender + k_combat_side_defender);
+		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_defender);
+		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
+		assert(artifacts.empty());
+		break;
+	case k_combat_result_attacker_used_town_gate:
+		point = escape_data.get_position(k_town_for_gate + k_combat_side_attacker);
+		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_attacker);
+		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
+		assert(artifacts.empty());
+		break;
+	case k_combat_result_defender_used_town_gate:
+		point = escape_data.get_position(k_town_for_gate + k_combat_side_defender);
+		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_defender);
+		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
+		assert(artifacts.empty());
+		break;
+	case k_combat_result_attacker_defeated:
+		check_for_prisoners(*armies[1], players[1], *armies[0], players[0], location, town, artifacts, keeps_artifacts);
+		break;
+	case k_combat_result_defender_defeated:
+		check_for_prisoners(*armies[0], players[0], *armies[1], players[1], location, town, artifacts, keeps_artifacts);
+		break;
+	case k_combat_result_both_lost:
+		if (!keeps_artifacts)
+			grab_artifacts(armies, artifacts);
+		break;
+	default:
+		assert(false);
+		return;
+	}
+
+	t_creature_array* winner_army;
+	t_player*         winner_player;
+	t_creature_array* loser_army; // Never read: distribute_booty takes it and does not look at it
+	t_player*         loser_player;
+	bool              is_real_army;
+
+	if (winner == k_combat_side_count)
+	{
+		winner_army = 0;
+		winner_player = players[0];
+		loser_army = 0;
+		loser_player = players[1];
+		is_real_army = false;
+	}
+	else
+	{
+		winner_army = armies[winner];
+		winner_player = players[winner];
+		loser_army = armies[other_side(winner)];
+		loser_player = players[other_side(winner)];
+		is_real_army = are_real_armies[winner];
+	}
+	if (!keeps_artifacts)
+		distribute_booty(window, winner_army, winner_player, loser_army, loser_player, is_real_army, location, army_location,
+		                 artifacts, map);
 }
 
 // The winner resurrects, raises undead and learns from the combat.
@@ -906,3 +856,37 @@ static void post_combat_victor(t_creature_array& army, t_player* player, t_creat
 		town->check_bonus_buildings(visitor, 0, is_garrison);
 	}
 }
+
+void post_process_apply_combat_results(t_creature_array** armies, t_player** players, t_creature_array const* losses,
+                                       t_combat_result result, t_adv_map_point const& location, t_adventure_frame* frame,
+                                       t_town* town)
+{
+	t_adventure_map* map = armies[0]->get_map();
+	int              i;
+
+	if (map == 0)
+		map = armies[1]->get_map();
+
+	t_hero* hero = 0;
+
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		if (players[1] == 0 && defender_lost(result))
+		{
+			hero = (*armies[1])[i].get_hero();
+			if (hero != 0)
+				map->add_defeated_hero(hero);
+		}
+		if (players[0] == 0 && attacker_lost(result))
+		{
+			hero = (*armies[0])[i].get_hero();
+			if (hero != 0)
+				map->add_defeated_hero(hero);
+		}
+	}
+	if (attacker_won(result))
+		post_combat_victor(*armies[0], players[0], losses[0], losses[1], town, frame);
+	else if (defender_won(result))
+		post_combat_victor(*armies[1], players[1], losses[1], losses[0], town, frame);
+}
+

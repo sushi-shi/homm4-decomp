@@ -1862,11 +1862,11 @@ SOURCE=.\object_registration.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\tile_color_table.cpp
+SOURCE=.\obstacle_brush_layer_colors.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\unit_3c87d0.cpp
+SOURCE=.\obstacle_brush_layer_map.cpp
 # End Source File
 # Begin Source File
 
@@ -2652,7 +2652,7 @@ SOURCE=.\underlay_adv_object_image.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\unit_4c9ac0.cpp
+SOURCE=.\version.cpp
 # End Source File
 # Begin Source File
 
@@ -4832,6 +4832,14 @@ SOURCE=..\..\include\game\object_registration.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\obstacle_brush_layer_colors.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\obstacle_brush_layer_map.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\obstacle_type.h
 # End Source File
 # Begin Source File
@@ -5693,14 +5701,6 @@ SOURCE=..\..\include\game\thread.h
 # Begin Source File
 
 SOURCE=..\..\include\game\threat_footprint.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\..\include\game\tile_color_map.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\..\include\game\tile_color_table.h
 # End Source File
 # Begin Source File
 

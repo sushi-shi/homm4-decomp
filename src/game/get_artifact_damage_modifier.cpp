@@ -291,19 +291,17 @@ bool t_sum_visitor::visit(t_artifact_effect& effect)
 	return false;
 }
 
-static int get_artifact_modifier(t_hero const& hero, t_artifact_effect_type type, t_artifact_target target);
-
-int get_artifact_speed_modifier(t_hero const& hero, t_artifact_target target)
-{
-	return get_artifact_modifier(hero, k_artifact_effect_speed, target);
-}
-
 static int get_artifact_modifier(t_hero const& hero, t_artifact_effect_type type, t_artifact_target target)
 {
 	t_sum_visitor visitor(type, target);
 
 	hero.accept(visitor);
 	return visitor.get_modifier();
+}
+
+int get_artifact_speed_modifier(t_hero const& hero, t_artifact_target target)
+{
+	return get_artifact_modifier(hero, k_artifact_effect_speed, target);
 }
 
 int get_artifact_creature_attack_bonus(t_hero const& hero)
@@ -753,13 +751,6 @@ bool t_effect_presence_visitor::visit(t_artifact_effect& effect)
 	return effect.get_effect() == m_type;
 }
 
-static bool has_effect(t_hero const& hero, t_artifact_effect_type type, t_artifact const** artifact);
-
-bool has_seamans_hat(t_hero const& hero)
-{
-	return has_effect(hero, k_artifact_effect_seamans_hat, 0);
-}
-
 static bool has_effect(t_hero const& hero, t_artifact_effect_type type, t_artifact const** artifact)
 {
 	t_effect_presence_visitor visitor(type);
@@ -768,6 +759,11 @@ static bool has_effect(t_hero const& hero, t_artifact_effect_type type, t_artifa
 	if (result && artifact != 0)
 		*artifact = visitor.get_artifact();
 	return result;
+}
+
+bool has_seamans_hat(t_hero const& hero)
+{
+	return has_effect(hero, k_artifact_effect_seamans_hat, 0);
 }
 
 bool has_shackles_of_war(t_hero const& hero, t_artifact const*& artifact)

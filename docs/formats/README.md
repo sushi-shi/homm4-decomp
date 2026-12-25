@@ -46,4 +46,4 @@ Outside the archives:
 | --- | --- |
 | `maps/*.h4c`, `maps/Contest Maps/*.h4c` | as `game_maps`, without the [blocks](maps.md) around the file |
 | `high_scores.dat` | `read_high_scores_file` |
-| saved games | the `read` functions of the objects; [the first classes](saved-games.md) |
+| `*.h4s`, [saved games](saved-games.md) | `t_adventure_map::read` |

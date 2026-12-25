@@ -536,67 +536,7 @@ bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forc
 	return yes_no_dialog(text, true);
 }
 
-static bool should_retreat(t_battlefield& battlefield, bool defender);
-static bool suggest_retreat(t_battlefield& battlefield, bool defender);
-
-bool ai_check_retreat(t_battlefield& battlefield)
-{
-	bool defender = battlefield.get_acting_side();
-
-	if (battlefield.get_retreat_checked(defender))
-		return false;
-	if (!should_retreat(battlefield, defender))
-		return false;
-	battlefield.set_retreat_checked(defender, true);
-
-	t_player*                      player = battlefield.get_player(defender);
-	t_counted_ptr<t_combat_window> window = battlefield.get_combat_window();
-
-	if (!player->is_computer())
-	{
-		if (window->is_local(defender))
-		{
-			bool result = suggest_retreat(battlefield, defender);
-
-			if (!result)
-			{
-				if (window->is_network_game())
-				{
-					t_counted_ptr<t_network_message> message = new t_network_message(k_message_no_retreat);
-
-					get_network_manager()->send(window->get_remote_opponent_player_id(), message);
-				}
-			}
-			return result;
-		}
-		else
-		{
-			t_suggest_retreat_done_listener listener(battlefield, window);
-
-			listener.wait_for_answer();
-			return listener.get_result();
-		}
-	}
-	bool was_forced;
-
-	if (battlefield.can_surrender(defender, 0))
-	{
-		if (request_surrender(battlefield, defender, was_forced))
-		{
-			battlefield.surrender();
-			return true;
-		}
-	}
-	if (!battlefield.can_retreat(defender, 0))
-		return false;
-	if (defender)
-		window->force_combat_termination(k_combat_result_defender_retreated);
-	else
-		window->force_combat_termination(k_combat_result_attacker_retreated);
-	return true;
-}
-
-// That both numbers are written as `long` is ours, not proven.
+// That 100 and 50 are written as `long` is ours, not proven.
 static bool should_retreat(t_battlefield& battlefield, bool defender)
 {
 	t_player* player = battlefield.get_player(defender);
@@ -658,6 +598,24 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 	return false;
 }
 
+// Never called: whether a side has lost the last hero that it brought along.
+static bool no_heroes(t_battlefield& battlefield, bool defender)
+{
+	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+
+	for (; iter != end; ++iter)
+	{
+		t_combat_creature const& creature = **iter;
+
+		if (creature.belongs_to_defender() != defender || creature.is_summoned())
+			continue;
+		if (creature.get_hero() != 0)
+			return false;
+	}
+	return true;
+}
+
 static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 {
 	t_combat_window*            window = battlefield.get_combat_window();
@@ -697,3 +655,61 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 		window->force_combat_termination(k_combat_result_attacker_retreated);
 	return true;
 }
+
+bool ai_check_retreat(t_battlefield& battlefield)
+{
+	bool defender = battlefield.get_acting_side();
+
+	if (battlefield.get_retreat_checked(defender))
+		return false;
+	if (!should_retreat(battlefield, defender))
+		return false;
+	battlefield.set_retreat_checked(defender, true);
+
+	t_player*                      player = battlefield.get_player(defender);
+	t_counted_ptr<t_combat_window> window = battlefield.get_combat_window();
+
+	if (!player->is_computer())
+	{
+		if (window->is_local(defender))
+		{
+			bool result = suggest_retreat(battlefield, defender);
+
+			if (!result)
+			{
+				if (window->is_network_game())
+				{
+					t_counted_ptr<t_network_message> message = new t_network_message(k_message_no_retreat);
+
+					get_network_manager()->send(window->get_remote_opponent_player_id(), message);
+				}
+			}
+			return result;
+		}
+		else
+		{
+			t_suggest_retreat_done_listener listener(battlefield, window);
+
+			listener.wait_for_answer();
+			return listener.get_result();
+		}
+	}
+	bool was_forced;
+
+	if (battlefield.can_surrender(defender, 0))
+	{
+		if (request_surrender(battlefield, defender, was_forced))
+		{
+			battlefield.surrender();
+			return true;
+		}
+	}
+	if (!battlefield.can_retreat(defender, 0))
+		return false;
+	if (defender)
+		window->force_combat_termination(k_combat_result_defender_retreated);
+	else
+		window->force_combat_termination(k_combat_result_attacker_retreated);
+	return true;
+}
+

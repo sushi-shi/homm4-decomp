@@ -93,6 +93,8 @@ void t_text_edit_window::delete_char()
 	set_text(text);
 }
 
+// Retail bug: the keys 4 and 6 of the number pad move the caret, and Windows sends their digit
+// after that. So "14" typed there becomes "41".
 bool t_text_edit_window::key_down(t_key_event event)
 {
 	if (!m_is_editing)
@@ -137,6 +139,8 @@ bool t_text_edit_window::key_down(t_key_event event)
 	}
 }
 
+// Retail bug: a char has a sign, so the letters above 127, those with accents and umlauts, are less
+// than a space and cannot be typed.
 bool t_text_edit_window::key_press(char character)
 {
 	if (!m_is_editing)

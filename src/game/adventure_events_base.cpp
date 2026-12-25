@@ -76,7 +76,7 @@ namespace t_adventure_event_functions
 			t_float_object float_object(army);
 
 			army->clear();
-			get<bool>(filter);
+			get<bool>(filter); // that it is an army
 			army->read(filter, version);
 			army->read_postplacement(*army->get_map());
 			army->update_state();
@@ -91,7 +91,7 @@ namespace t_adventure_event_functions
 			t_qualified_adv_object_type type;
 			std::string                 model_name;
 
-			get<bool>(filter);
+			get<bool>(filter); // that it is no army
 			read_string16(filter, model_name);
 			if (!read(filter, type))
 				return;

@@ -34,8 +34,8 @@ private:
 };
 
 template <>
-class t_script_numeric_expression<k_expression_creatures_in_army>
-	: public t_script_numeric_expression_base<k_expression_creatures_in_army, t_script_creatures_in_army>
+class t_script_numeric_expression<k_script_numeric_creatures_in_army>
+	: public t_script_numeric_expression_base<k_script_numeric_creatures_in_army, t_script_creatures_in_army>
 {
 };
 
@@ -53,8 +53,8 @@ private:
 };
 
 template <>
-class t_script_numeric_expression<k_expression_total_creatures_in_army>
-	: public t_script_numeric_expression_base<k_expression_total_creatures_in_army, t_script_total_creatures_in_army>
+class t_script_numeric_expression<k_script_numeric_total_creatures_in_army>
+	: public t_script_numeric_expression_base<k_script_numeric_total_creatures_in_army, t_script_total_creatures_in_army>
 {
 };
 
@@ -72,8 +72,8 @@ private:
 };
 
 template <>
-class t_script_numeric_expression<k_expression_total_heroes_in_army>
-	: public t_script_numeric_expression_base<k_expression_total_heroes_in_army, t_script_total_heroes_in_army>
+class t_script_numeric_expression<k_script_numeric_total_heroes_in_army>
+	: public t_script_numeric_expression_base<k_script_numeric_total_heroes_in_army, t_script_total_heroes_in_army>
 {
 };
 

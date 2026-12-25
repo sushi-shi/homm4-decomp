@@ -30,9 +30,9 @@
 #include <set>
 #include <vector>
 
-extern float const k_ai_creature_value_modifier = 1.0f;
+float const k_ai_creature_value_modifier = 1.0f;
 
-extern int const k_ai_mine_value_multiplier = 3;
+int const k_ai_mine_value_multiplier = 3;
 
 static float const k_value_of_experience = 0.001f;
 
@@ -349,6 +349,8 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, int low, int 
 	       * sqrt(static_cast<double>(melee * stack->ai_get_total_defense()));
 }
 
+// Retail bug: a grandmaster of Tactics reads past the table, in this function and the next, and
+// gets the 0.3 of k_value_of_ranged_attack in place of 1.0.
 inline float ai_bonus_for_leadership_skill(t_skill_mastery leadership, t_skill_mastery tactics)
 {
 	return ai_bonus_for_morale(leadership + 1) * k_tactics_values[tactics + 1];
@@ -418,7 +420,8 @@ float ai_bonus_for_generalship_skills(t_creature_array const* army, bool includi
 	return result;
 }
 
-// Retail bug: a secondary skill that needs nothing divides 0 by 0.
+// Retail bug: this is always 0. The skills that a skill needs are compared with the skill itself,
+// and none needs itself. Every secondary skill needs another one, so the division is safe.
 float ai_value_of_related_skills(t_skill skill, t_hero const* hero, t_creature_array const* army)
 {
 	if (is_primary_skill(skill.type))
@@ -438,6 +441,8 @@ float ai_value_of_related_skills(t_skill skill, t_hero const* hero, t_creature_a
 	return result / count;
 }
 
+// Retail bug: in front of the first number of k_tactics_values stands not 0, but the 0.25 of
+// k_value_of_luck. So the first level of Tactics changes the bonus by -0.05 and not by 0.2.
 float ai_value_of_tactics_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
 	float change = k_tactics_values[mastery] - k_tactics_values[mastery - 1];
@@ -506,6 +511,8 @@ float ai_value_of_nobility_increase(t_hero const* hero, t_skill_mastery mastery,
 	return experience * (bonus * 0.01f);
 }
 
+// Retail bug: the morale is that of the mastery which the hero has already, so the first level of
+// Leadership is worth nothing. The table belongs to Tactics.
 float ai_value_of_leadership_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
 	return ai_bonus_for_morale(hero->get_skill(k_skill_leadership) + 1) * k_tactics_values[mastery]
@@ -612,7 +619,9 @@ float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_a
 	case k_skill_offense:
 	case k_skill_defense:
 	{
-		// Retail bug: the table is read with the skill instead of the mastery.
+		// Retail bug: the table is read with the skill instead of the mastery. The numbers of both
+		// skills lie behind the table, where the spells of k_generic_spells read as almost 0. So
+		// the first level is worth nothing, and each further one counts as a loss.
 		float bonus = k_tactics_values[skill.type];
 
 		if (skill.mastery > k_mastery_basic)
@@ -709,6 +718,7 @@ float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_a
 		result = ai_value_of_magic_skill_increase(k_town_nature, hero, skill, army);
 		break;
 	case k_skill_summoning:
+		// Retail bug: the first mastery is 0, so the first level of Summoning is worth nothing.
 		result = skill.mastery * 20;
 		result += hero->get_level() * result * 0.1;
 		break;
@@ -855,6 +865,9 @@ float ai_summed_skill_value(float cost, t_skill_type first, t_skill_type last, t
 	return result;
 }
 
+// Retail bug: a hero who wants none of the skills, or none at its price, divides 0 by 0. Then the
+// value for the whole army is no number, which is not above 0, so the computer passes the place by
+// although another hero of the army could learn there.
 float ai_summed_primary_skill_value(float cost, bool might, t_creature_array const* army, t_single_use_object const* object)
 {
 	t_skill_type first;
@@ -989,6 +1002,8 @@ float ai_value_of_drain_life_spell(t_hero const* hero, t_creature_array const* a
 	float enemy_value = army_value * 0.2f;
 	int   hit_points = ai_extract_hit_points(enemy_value);
 
+	// Retail bug: a spell that does more damage than the enemy has hit points gets nothing for the
+	// enemy.
 	if (damage > hit_points)
 		return result - loss;
 	return damage / hit_points * enemy_value + result - loss;
@@ -1084,7 +1099,8 @@ float ai_value_of_generic_healing_spell(t_hero const* hero, t_spell spell, t_cre
 	return value - best->ai_value();
 }
 
-// Never read: hit_points.
+// Retail bug: a stack counts as healed by the whole amount, also where it has fewer hit points. The
+// smaller of the two is worked out and goes nowhere.
 float ai_value_of_generic_mass_healing_spell(t_hero const* hero, t_spell spell, t_creature_array const* army)
 {
 	float result = 0;
@@ -1292,9 +1308,7 @@ float ai_value_of_bless_spell(t_hero const* hero, t_spell spell, t_creature_arra
 	case k_spell_freeze:
 		return best * 0.3f;
 	case k_spell_health_boost:
-	{
 		return ai_value_of_additional_hit_points(stack, stack->get_hit_points() * 0.25f);
-	}
 	case k_spell_giant_strength:
 		return best * 0.2f;
 	case k_spell_mass_bless:
@@ -1438,10 +1452,8 @@ bool t_artifact_value_visitor::visit_ability(t_artifact_prop::t_give_ability& ef
 		m_value += m_stack->ai_value() * get_generic_hero_artifact_effect_value(*m_artifact);
 		break;
 	case k_ability_area_effect:
-	{
 		m_value += ai_value_of_additional_damage(hero, hero->ai_get_total_offense(k_offense_ranged) * 0.3, k_offense_ranged);
 		break;
-	}
 	// Retail bug: here and below the whole product is the condition, so the value
 	// is always 0.5 or 1.
 	case k_ability_extra_melee_attack:
@@ -1471,6 +1483,8 @@ bool t_artifact_value_visitor::visit_aligned_bonus(t_artifact_prop::t_aligned_bo
 // Retail bug: the division by 200 leaves whole numbers only. Every shield and every armor
 // below 200, up to the plate mail with its 100, counts as nothing, and one with 300
 // counts like one with 200.
+//
+// Retail bug: the amount of a weapon is a percentage, and is taken for points of damage.
 bool t_artifact_value_visitor::visit_combat(t_artifact_prop::t_combat& effect)
 {
 	t_hero const* hero = m_stack->get_const_hero();
@@ -1514,6 +1528,7 @@ bool t_artifact_value_visitor::visit_combat(t_artifact_prop::t_combat& effect)
 	return false;
 }
 
+// The game works out whether the hero shoots with it, but uses that for nothing.
 bool t_artifact_value_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base& effect)
 {
 	t_hero const* hero = m_stack->get_const_hero();
@@ -1579,6 +1594,8 @@ bool t_artifact_value_visitor::visit_movement(t_artifact_prop::t_movement& effec
 	return false;
 }
 
+// Retail bug: `+ 1` leads past the tables for a grandmaster of Life, Nature or Death. The first two
+// get the 1.045 of k_combat_values, the third the 0.15 of k_charm_values.
 bool t_artifact_value_visitor::visit_skill(t_artifact_prop::t_skill_effect& effect)
 {
 	t_hero const* hero = m_stack->get_const_hero();
@@ -1649,6 +1666,7 @@ bool t_artifact_value_visitor::visit_spell(t_artifact_prop::t_single_spell& effe
 	return false;
 }
 
+// Here, too, nothing uses in the end whether the hero shoots.
 bool t_artifact_value_visitor::visit_spell_attack(t_artifact_prop::t_spell_with_attack_base& effect)
 {
 	t_hero const* hero = m_stack->get_const_hero();
@@ -1755,6 +1773,9 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	return false;
 }
 
+// Retail bug: what the hero wears on the head, neck, torso, shoulders and feet, in one hand or as a
+// bow is not looked at. So the new artifact is never rejected there, also if the old one is better,
+// and as the place is taken it goes into the backpack.
 float ai_value_of_artifact(t_artifact_value_query& query)
 {
 	t_hero const* hero = query.stack->get_const_hero();

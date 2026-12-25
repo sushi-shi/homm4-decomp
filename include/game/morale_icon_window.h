@@ -1,4 +1,4 @@
-// The image for the morale of an army.
+// The image for morale.
 #ifndef MORALE_ICON_WINDOW_H
 #define MORALE_ICON_WINDOW_H
 

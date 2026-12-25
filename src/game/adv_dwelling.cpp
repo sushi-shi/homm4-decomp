@@ -273,6 +273,8 @@ int t_adv_dwelling::get_version() const
 	return k_version;
 }
 
+// Retail bug: who has visited the dwelling is not saved, as it is for the blacksmith, the mine and
+// the creature bank. So after a saved game is loaded a right click tells nothing again.
 bool t_adv_dwelling::write(std::streambuf& stream) const
 {
 	if (!t_owned_scriptable_adv_object::write(stream))
@@ -351,8 +353,8 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 	}
 	if (player_number != get_owner_number() && !empty())
 	{
-		t_hero_keyword_replacer                    replacer;
-		t_counted_ptr<t_combat_context_adv_object> context;
+		t_hero_keyword_replacer         replacer;
+		t_counted_ptr<t_combat_context> context;
 
 		context = new t_combat_context_adv_object(army, this, point, 0, 0);
 		if (player != 0 && !player->is_computer())

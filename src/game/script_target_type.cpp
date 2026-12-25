@@ -1,4 +1,4 @@
-// Which targets the editor of maps offers to a script.
+// Which targets the campaign editor offers to a script.
 #include "precompiled.h"
 
 #include "script_target_type.h"

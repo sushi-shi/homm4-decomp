@@ -1,9 +1,9 @@
 #include "precompiled.h"
 
-#include "campaign_file.h"
-
 #include <fstream>
 #include <iostream>
+
+#include "campaign_file.h"
 
 #include "resource_traits.h"
 #include "streambuf_operators.h"

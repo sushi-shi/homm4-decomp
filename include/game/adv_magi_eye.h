@@ -1,4 +1,5 @@
-// It shows to its visitor what the huts of the magi see.
+// Who visits a Window of the Magi (the keyword is hut_of_the_magi) sees the land around each eye of
+// its color.
 #ifndef ADV_MAGI_EYE_H
 #define ADV_MAGI_EYE_H
 

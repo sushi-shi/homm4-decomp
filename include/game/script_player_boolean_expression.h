@@ -28,8 +28,8 @@ protected:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_player_is_computer>
-	: public t_script_boolean_expression_base<k_expression_player_is_computer, t_script_player_is_computer>
+class t_script_boolean_expression<k_script_boolean_player_is_computer>
+	: public t_script_boolean_expression_base<k_script_boolean_player_is_computer, t_script_player_is_computer>
 {
 };
 
@@ -40,8 +40,8 @@ protected:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_player_is_human>
-	: public t_script_boolean_expression_base<k_expression_player_is_human, t_script_player_is_human>
+class t_script_boolean_expression<k_script_boolean_player_is_human>
+	: public t_script_boolean_expression_base<k_script_boolean_player_is_human, t_script_player_is_human>
 {
 };
 
@@ -52,8 +52,8 @@ protected:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_player_is_eliminated>
-	: public t_script_boolean_expression_base<k_expression_player_is_eliminated, t_script_player_is_eliminated>
+class t_script_boolean_expression<k_script_boolean_player_is_eliminated>
+	: public t_script_boolean_expression_base<k_script_boolean_player_is_eliminated, t_script_player_is_eliminated>
 {
 };
 
@@ -82,8 +82,8 @@ private:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_player_is_alignment>
-	: public t_script_boolean_expression_base<k_expression_player_is_alignment, t_script_player_is_alignment>
+class t_script_boolean_expression<k_script_boolean_player_is_alignment>
+	: public t_script_boolean_expression_base<k_script_boolean_player_is_alignment, t_script_player_is_alignment>
 {
 };
 
@@ -112,8 +112,8 @@ private:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_player_is_color>
-	: public t_script_boolean_expression_base<k_expression_player_is_color, t_script_player_is_color>
+class t_script_boolean_expression<k_script_boolean_player_is_color>
+	: public t_script_boolean_expression_base<k_script_boolean_player_is_color, t_script_player_is_color>
 {
 };
 
@@ -132,8 +132,8 @@ private:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_player_owns_hero>
-	: public t_script_boolean_expression_base<k_expression_player_owns_hero, t_script_player_owns_hero>
+class t_script_boolean_expression<k_script_boolean_player_owns_hero>
+	: public t_script_boolean_expression_base<k_script_boolean_player_owns_hero, t_script_player_owns_hero>
 {
 };
 
@@ -152,8 +152,8 @@ private:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_player_owns_town>
-	: public t_script_boolean_expression_base<k_expression_player_owns_town, t_script_player_owns_town>
+class t_script_boolean_expression<k_script_boolean_player_owns_town>
+	: public t_script_boolean_expression_base<k_script_boolean_player_owns_town, t_script_player_owns_town>
 {
 };
 

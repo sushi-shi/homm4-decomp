@@ -253,7 +253,7 @@ void t_game::initialize()
 		disable_newer_creature_cheats();
 	}
 
-	// The brackets are ours, not proven.
+	// That desktop_size has brackets and no `=` is ours, not proven.
 	t_screen_point desktop_size(get_desktop_size());
 
 	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), 0);

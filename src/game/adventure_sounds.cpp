@@ -20,7 +20,7 @@ namespace
 	int const k_sound_range = 12; // in cells
 	int const k_minimized_volume = -9990;
 
-	// Ours, not proven: that t_managed_sound_iterator is this declaration.
+	// Ours, not proven: that t_managed_sound_iterator is declared here.
 	typedef std::vector<t_counted_ptr<t_managed_sound> > t_managed_sound_list;
 	typedef t_managed_sound_list::iterator               t_managed_sound_iterator;
 
@@ -70,7 +70,7 @@ namespace
 		"miscellaneous.pick_up.06", "miscellaneous.teleport_in", "miscellaneous.teleport_out"
 	};
 
-	// Retail bug: the name of the sound of a magi has a space at the end.
+	// Retail bug: the name of the sound of a magi has a space at the end. Nothing asks for it.
 	std::string dialog_sounds[k_dialog_sound_count] = {
 		"dialogue.abandoned_mine",   "dialogue.artifact",      "dialogue.creature_bank",  "dialogue.experience",
 		"dialogue.kingdom_overview", "dialogue.level_up",      "dialogue.luck",           "dialogue.magi ",
@@ -86,11 +86,31 @@ namespace
 	t_managed_sound_list active_sounds;
 }
 
-static std::string get_adv_keyword(t_qualified_adv_object_type const& type);
-static std::string get_major_keyword(t_qualified_adv_object_type const& type); // with the major subtype
+static std::string get_adv_keyword(t_qualified_adv_object_type const& type)
+{
+	std::string                         result = "adv_object.";
+	t_adv_object_type_properties const& properties = get_adv_object_type_properties(type.get());
+
+	result += properties.get_keyword();
+	return result;
+}
+
+// With the major subtype.
+static std::string get_major_keyword(t_qualified_adv_object_type const& type)
+{
+	std::string                                  result = get_adv_keyword(type);
+	t_adv_object_type_properties const&          properties = get_adv_object_type_properties(type.get());
+	t_adv_object_major_subtype_properties const& major_properties = properties.get_subtype_properties(type.major_subtype());
+
+	result += '.';
+	result += major_properties.get_keyword();
+	return result;
+}
 
 namespace
 {
+	// Looks at 12 by 12 cells around the point, so none is too far away and a sound begins within 6
+	// cells. It ends only beyond k_sound_range.
 	void play_sounds_for_nearby_adventure_objects(t_level_map_point_2d point, t_adventure_map const& map)
 	{
 		for (int i = 0; i < k_sound_range; i++)
@@ -188,26 +208,6 @@ t_cached_ptr<t_sound> t_major_type_sounds::get_major_sound(t_qualified_adv_objec
 		m_sound = default_sound;
 		result = default_sound.get();
 	}
-	return result;
-}
-
-static std::string get_major_keyword(t_qualified_adv_object_type const& type)
-{
-	std::string                                  result = get_adv_keyword(type);
-	t_adv_object_type_properties const&          properties = get_adv_object_type_properties(type.get());
-	t_adv_object_major_subtype_properties const& major_properties = properties.get_subtype_properties(type.major_subtype());
-
-	result += '.';
-	result += major_properties.get_keyword();
-	return result;
-}
-
-static std::string get_adv_keyword(t_qualified_adv_object_type const& type)
-{
-	std::string                         result = "adv_object.";
-	t_adv_object_type_properties const& properties = get_adv_object_type_properties(type.get());
-
-	result += properties.get_keyword();
 	return result;
 }
 
@@ -341,7 +341,7 @@ t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& ow
 	{
 		t_counted_ptr<t_managed_sound> result = new t_managed_sound(owner, position, playing_sound);
 
-		update_sound(position, result, false);
+		update_sound(position, result.get(), false);
 		active_sounds.push_back(result);
 		return result;
 	}

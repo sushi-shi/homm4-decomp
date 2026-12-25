@@ -15,7 +15,7 @@ struct t_player_setup
 	std::string    name;
 	bool           is_human;
 	t_player_color color;
-	t_town_type    alignment; // -1 for a random one
+	t_town_type    alignment; // k_town_none for a random one
 	unsigned long  network_id; // of the player who has taken the color, or 0
 };
 

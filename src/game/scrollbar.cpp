@@ -132,6 +132,11 @@ void t_scrollbar::mouse_move(t_mouse_event const& event)
 	}
 }
 
+// Retail bug: the size of a page stays what init() made of the first limits, a fifth of them. A
+// window that begins with 0 to 0 or 0 to 1 and does not call set_page_size() has pages of 0, and a
+// click beside the thumb does nothing: the files to load, the quest log, the prison, the
+// marketplace, the trade with a kingdom, the backpack, the heroes for hire, the exits of a
+// teleporter and the kingdom overview.
 void t_scrollbar::set_limits(int min_value, int max_value)
 {
 	m_min_value = min_value;
@@ -207,6 +212,7 @@ void t_scrollbar::down_button_down_clicked(t_button* button)
 	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 }
 
+// The end of a press, for both buttons.
 void t_scrollbar::button_released(t_button* button)
 {
 	if (is_active())
@@ -260,7 +266,14 @@ void t_scrollbar::drag(t_screen_point point)
 }
 
 static void set_button_images(t_button* button, t_bitmap_layer const* released, t_bitmap_layer const* pressed,
-                              t_screen_point& origin);
+                              t_screen_point& origin)
+{
+	t_screen_rect rect = get_extent(released->get_rect(), pressed->get_rect());
+
+	origin = rect.top_left();
+	button->set_released_image(new t_bitmap_layer_window(released, -origin, button));
+	button->set_pressed_image(new t_bitmap_layer_window(pressed, -origin, button));
+}
 
 void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_value, bool is_vertical,
                        t_cached_ptr<t_scrollbar_bitmaps>& bitmaps)
@@ -285,6 +298,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	down_button->set_click_handler(bound_handler(*this, &t_scrollbar::button_released));
 	down_button->set_down_click_handler(bound_handler(*this, &t_scrollbar::down_button_down_clicked));
 	down_button->set_mouse_leaving_handler(bound_handler(*this, &t_scrollbar::button_released));
+	// Redundant: both branches below set it for every scrollbar.
 	if (up_button->get_transparency() != k_opaque || down_button->get_transparency() != k_opaque
 	    || background->get_alpha_depth() > 0)
 		m_transparency = k_invisible;
@@ -371,16 +385,6 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	up_button->move_to_front();
 	down_button->move_to_front();
 	t_window::init(rect);
-}
-
-static void set_button_images(t_button* button, t_bitmap_layer const* released, t_bitmap_layer const* pressed,
-                              t_screen_point& origin)
-{
-	t_screen_rect rect = get_extent(released->get_rect(), pressed->get_rect());
-
-	origin = rect.top_left();
-	button->set_released_image(new t_bitmap_layer_window(released, -origin, button));
-	button->set_pressed_image(new t_bitmap_layer_window(pressed, -origin, button));
 }
 
 void t_scrollbar::on_idle()

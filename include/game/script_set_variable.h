@@ -71,7 +71,8 @@ protected:
 };
 
 template <>
-class t_script_action<k_script_set_numeric_variable> : public t_script_action_base<k_script_set_numeric_variable, t_script_set_numeric_variable>
+class t_script_action<k_script_set_numeric_variable>
+	: public t_script_action_base<k_script_set_numeric_variable, t_script_set_numeric_variable>
 {
 };
 
@@ -91,7 +92,8 @@ protected:
 };
 
 template <>
-class t_script_action<k_script_set_boolean_variable> : public t_script_action_base<k_script_set_boolean_variable, t_script_set_boolean_variable>
+class t_script_action<k_script_set_boolean_variable>
+	: public t_script_action_base<k_script_set_boolean_variable, t_script_set_boolean_variable>
 {
 };
 

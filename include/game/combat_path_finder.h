@@ -20,8 +20,8 @@ public:
 protected:
 	virtual void generate_paths();
 
-	bool contains_quicksand(t_map_point_2d const& point) const;
-	bool contains_water(t_map_point_2d const& point) const;
+	bool contains_quicksand(t_map_point_2d const& position) const;
+	bool contains_water(t_map_point_2d const& position) const;
 	void initialize();
 	void initialize_tower(t_map_rect_2d const& rect, t_map_point_2d const& step);
 	void tower_initialization(); // for a creature on a tower

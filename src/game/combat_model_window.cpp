@@ -1,4 +1,3 @@
-// A window with creatures or a hero on the terrain of a town, as they look in combat.
 #include "precompiled.h"
 #include "combat_model_window.h"
 
@@ -67,7 +66,7 @@ t_backdrop_cache_set::t_backdrop_cache_set(double scale)
 	t_town_type town_type;
 
 	m_scale = scale;
-	for (town_type = static_cast<t_town_type>(0); town_type < k_town_type_count; enum_incr(town_type))
+	for (town_type = k_town_life; town_type < k_town_type_count; enum_incr(town_type))
 	{
 		name = "control.creature_model.";
 		name += k_town_keyword[town_type];
@@ -108,6 +107,10 @@ t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model
 	set_action(k_combat_actor_action_wait);
 }
 
+// Shows the next image of the action. After the last one the creature stands still for a moment,
+// unless it walks, and the action begins again as often as set_action has said. Then comes another:
+// walking has three parts, all others are followed by waiting, and what follows on waiting is left
+// to chance.
 void t_combat_actor_display::on_idle()
 {
 	int                      frame = get_current_frame_num() + 1;
@@ -121,7 +124,6 @@ void t_combat_actor_display::on_idle()
 		invalidate();
 		return;
 	}
-	// The creature stands still for a moment after most actions.
 	if (action != k_combat_actor_action_prewalk && action != k_combat_actor_action_walk
 	    && action != k_combat_actor_action_base_frame && has_action(k_combat_actor_action_base_frame))
 	{
@@ -206,7 +208,7 @@ void t_combat_actor_display::set_action(t_combat_actor_action_id action)
 	invalidate();
 	switch (action)
 	{
-	case k_combat_actor_action_wait:
+	case k_combat_actor_action_wait: // for two seconds
 		m_repeat_count = (get_frames_per_second() * 2 + get_frame_count() - 1) / get_frame_count();
 		break;
 	case k_combat_actor_action_walk: // for six seconds
@@ -297,7 +299,7 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 	sequence = cache.get();
 	rect = sequence->get_rect();
 
-	int footprint_height = footprint_size * 16 * m_scale;
+	int footprint_height = footprint_size * 16 * m_scale; // a cell is 16 pixels high
 	int actor_count;
 
 	// As many creatures as fit into the window.

@@ -24,6 +24,8 @@ public:
 	virtual ~t_bink_wrapper();
 
 	void                                                 cleanup();
+	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& source_rect,
+	             t_screen_rect const& rect);
 	t_owned_ptr<t_memory_bitmap<unsigned short> > const& get_bink_bitmap() const
 	{
 		return m_bitmap;

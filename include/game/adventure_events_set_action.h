@@ -1,4 +1,4 @@
-// An army or a creature began to do something else.
+// An army began another movement. The map records only that of an attack.
 #ifndef ADVENTURE_EVENTS_SET_ACTION_H
 #define ADVENTURE_EVENTS_SET_ACTION_H
 
@@ -19,7 +19,8 @@ public:
 	virtual void undo_event(t_adventure_map* map, t_saved_game_header const& header);
 
 private:
-	int                   m_unknown_34; // Unused: not even the files of the events have it
+	// Not even the files of the events have it.
+	int                   m_unknown_34; // Unused
 	t_adv_actor_action_id m_action;
 };
 

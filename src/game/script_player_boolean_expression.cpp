@@ -110,6 +110,7 @@ bool t_script_player_is_alignment::write(std::streambuf& stream) const
 	return true;
 }
 
+// Where there is no player, the color is gray, that of what nobody owns.
 bool t_script_player_is_color::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
 	t_player_color color = get_color();

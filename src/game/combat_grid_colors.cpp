@@ -1,5 +1,3 @@
-// The colors of the grid that the player can lay over the battlefield, from a
-// table of the resource files.
 #include "precompiled.h"
 #include "combat_grid_colors.h"
 
@@ -11,11 +9,14 @@
 #include "convert_16_bit.h"
 #include "elements_of.h"
 #include "string_insensitive_compare.h"
-#include "table.h"
 #include "pointer_cache.h"
+#include "table.h"
 #include "terrain.h"
 
-int const k_terrain_colors_count = 9;
+int const k_terrain_colors_count = k_terrain_subterranean + 1;
+// Behind the keyword and the alpha. Each has four columns: transparent or not, red, green and blue.
+int const k_odd_squares_column = 2;
+int const k_even_squares_column = 6;
 
 static t_combat_grid_colors g_bridge_colors;
 static t_combat_grid_colors g_terrain_colors[k_terrain_colors_count];
@@ -71,7 +72,7 @@ void read_combat_grid_colors()
 		for (unsigned int i = 0; i < 2; i++)
 		{
 			t_combat_grid_color& color = colors->colors[i];
-			int                  column = i == 0 ? 2 : 6;
+			int                  column = i == 0 ? k_odd_squares_column : k_even_squares_column;
 
 			color.is_transparent = string_insensitive_compare((*row)[column], k_yes_keyword) == 0;
 

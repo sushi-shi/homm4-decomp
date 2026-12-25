@@ -374,7 +374,7 @@ public:
 
 	virtual double        ai_weight(t_combat_creature const& target) const;
 	virtual bool          begin_casting();
-	virtual void          execute(t_combat_creature& target);
+	virtual void          execute(t_combat_creature& caster);
 	virtual t_action_list generate_combat_ai_action_list(t_combat_ai& ai);
 	virtual double        get_cancel_weight(t_combat_creature const& target) const;
 };
@@ -429,10 +429,10 @@ double t_spell_sanctuary::get_cancel_weight(t_combat_creature const& target) con
 	return value;
 }
 
-void t_spell_sanctuary::execute(t_combat_creature& target)
+void t_spell_sanctuary::execute(t_combat_creature& caster)
 {
-	m_battlefield.sanctuary_cast(target.get_controller());
-	t_mass_spell_base::execute(target);
+	m_battlefield.sanctuary_cast(caster.get_controller());
+	t_mass_spell_base::execute(caster);
 }
 
 namespace

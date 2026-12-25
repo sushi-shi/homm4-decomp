@@ -3,7 +3,6 @@
 #include "debug_message.h"
 
 #include <fstream>
-#include <iostream>
 #include <windows.h>
 
 // Never called.

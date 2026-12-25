@@ -1,4 +1,5 @@
-// The little window with the number of a stack, beside the creature.
+// The little window with the number of a stack, beside the creature. A hero has bars for the health
+// and for the mana instead.
 #ifndef COMBAT_LABEL_H
 #define COMBAT_LABEL_H
 

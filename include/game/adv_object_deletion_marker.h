@@ -1,4 +1,5 @@
-// Stands in for an object of the map before that is not there any more in this map of the campaign.
+// A bomb that the map maker lays under objects. A script names it, and what
+// stands on its cell goes.
 #ifndef ADV_OBJECT_DELETION_MARKER_H
 #define ADV_OBJECT_DELETION_MARKER_H
 

@@ -30,8 +30,8 @@ public:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_hero_is_dead>
-	: public t_script_boolean_expression_base<k_expression_hero_is_dead, t_script_hero_is_dead>
+class t_script_boolean_expression<k_script_boolean_hero_is_dead>
+	: public t_script_boolean_expression_base<k_script_boolean_hero_is_dead, t_script_hero_is_dead>
 {
 };
 
@@ -42,8 +42,8 @@ public:
 };
 
 template <>
-class t_script_boolean_expression<k_expression_hero_is_imprisoned>
-	: public t_script_boolean_expression_base<k_expression_hero_is_imprisoned, t_script_hero_is_imprisoned>
+class t_script_boolean_expression<k_script_boolean_hero_is_imprisoned>
+	: public t_script_boolean_expression_base<k_script_boolean_hero_is_imprisoned, t_script_hero_is_imprisoned>
 {
 };
 

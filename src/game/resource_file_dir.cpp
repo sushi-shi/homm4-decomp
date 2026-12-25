@@ -133,7 +133,7 @@ void t_resource_file_dir::allocate(int offset, int length)
 
 	bool          is_used_up = true;
 	t_empty_block block = *i;
-	t_empty_block rest;
+	t_empty_block rest; // of the block, behind the range and then in front of it
 
 	assert(offset + length <= block.m_offset + block.m_length);
 	rest.m_offset = offset + length;
@@ -143,15 +143,19 @@ void t_resource_file_dir::allocate(int offset, int length)
 		*i = rest;
 		is_used_up = false;
 	}
-	block.m_length = offset - block.m_offset;
-	if (block.m_length > 0)
+	rest.m_offset = block.m_offset;
+	rest.m_length = offset - block.m_offset;
+	if (rest.m_length > 0)
 	{
 		if (!is_used_up)
-			m_empty_blocks.insert(i, block);
+			m_empty_blocks.insert(i, rest);
 		else
-			*i = block;
+		{
+			*i = rest;
+			is_used_up = false;
+		}
 	}
-	else if (is_used_up)
+	if (is_used_up)
 		m_empty_blocks.erase(i);
 }
 
@@ -320,6 +324,10 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 	}
 	if (m_length == 0)
 		write(stream);
+	assert(entry.m_alias.empty());
+
+	char const* size_position = data.begin() + data.size() - 4; // Never read
+
 	if (data.size() > 0 && entry.m_compression == k_uncompressed)
 		entry.set_uncompressed_size(data.size());
 	else if (data.size() > 0

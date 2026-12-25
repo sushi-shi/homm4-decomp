@@ -6,7 +6,6 @@
 #include <string>
 #include <windows.h>
 
-#include "installed_expansion.h"
 #include "windows_game.h"
 
 // Only the same version of the game can join: the version is added to the first part of the number.
@@ -30,9 +29,4 @@ GUID const& get_application_guid()
 		is_initialized = true;
 	}
 	return guid;
-}
-
-int get_installed_expansion()
-{
-	return 2;
 }

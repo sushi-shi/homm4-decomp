@@ -40,7 +40,7 @@ static int const k_player_difficulty_percent[k_map_size_count][k_difficulty_coun
 
 namespace
 {
-int k_map_difficulty_score_percentages[k_difficulty_count] = { 50, 75, 100, 125, 150 };
+	int k_map_difficulty_score_percentages[k_difficulty_count] = { 50, 75, 100, 125, 150 };
 }
 
 static int const k_maximum_town_score = 120;
@@ -95,23 +95,23 @@ static int get_artifact_value(t_artifact const& artifact, t_map_size map_size)
 	{
 		switch (artifact.get_level())
 		{
-			case k_artifact_treasure:
-				value = k_artifact_points[map_size][k_points_treasure];
-				break;
-			case k_artifact_minor:
-				value = k_artifact_points[map_size][k_points_minor];
-				break;
-			case k_artifact_major:
-				value = k_artifact_points[map_size][k_points_major];
-				break;
-			case k_artifact_relic:
-				value = k_artifact_points[map_size][k_points_relic];
-				break;
-			case k_artifact_divine:
-				value = k_artifact_points[map_size][k_points_divine];
-				break;
-			default:
-				value = 0;
+		case k_artifact_treasure:
+			value = k_artifact_points[map_size][k_points_treasure];
+			break;
+		case k_artifact_minor:
+			value = k_artifact_points[map_size][k_points_minor];
+			break;
+		case k_artifact_major:
+			value = k_artifact_points[map_size][k_points_major];
+			break;
+		case k_artifact_relic:
+			value = k_artifact_points[map_size][k_points_relic];
+			break;
+		case k_artifact_divine:
+			value = k_artifact_points[map_size][k_points_divine];
+			break;
+		default:
+			value = 0;
 		}
 	}
 	return value;
@@ -249,6 +249,7 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	}
 
 	scores.player_difficulty_percent = k_player_difficulty_percent[map_size][player_difficulty];
+
 	int town_count = scores.town_count;
 
 	scores.town_score = std::_cpp_min(town_count * k_points_per_town[map_size], k_maximum_town_score);
@@ -313,7 +314,8 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	if (scores.total_score < 0)
 		scores.total_score = 0;
 	scores.rank_creature = get_rank_creature(scores.total_score, k_max_scenario_score);
-
+	// Retail bug: the rank stays, so a cheater has no points and the creature of
+	// the score without them.
 	if (map.is_cheater())
 	{
 		scores.army_score = 0;
@@ -345,7 +347,7 @@ namespace
 		}
 	};
 
-} // namespace
+}
 
 t_creature_type get_rank_creature(int score, int max_score)
 {

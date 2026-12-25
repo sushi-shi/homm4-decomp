@@ -63,12 +63,14 @@ public:
 };
 
 template <>
-class t_script_action<k_script_decrease_population> : public t_script_action_base<k_script_decrease_population, t_script_decrease_population>
+class t_script_action<k_script_decrease_population>
+	: public t_script_action_base<k_script_decrease_population, t_script_decrease_population>
 {
 };
 
 template <>
-class t_script_action<k_script_increase_population> : public t_script_action_base<k_script_increase_population, t_script_increase_population>
+class t_script_action<k_script_increase_population>
+	: public t_script_action_base<k_script_increase_population, t_script_increase_population>
 {
 };
 

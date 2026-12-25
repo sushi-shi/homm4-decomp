@@ -60,6 +60,7 @@ void t_combat_results_listener::set_default_results()
 	defender.swap_creatures(defender_losses);
 }
 
+// Ours, not proven: the local is_over.
 void t_combat_results_listener::apply_results()
 {
 	if (m_results_applied)

@@ -68,7 +68,7 @@ bool t_script_sequence::write(std::streambuf& stream) const
 	return true;
 }
 
-void t_script_sequence::execute(t_script_context_hero const&             context,
+void t_script_sequence::execute(t_script_context_hero const&                      context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	int count = get_subaction_count();
@@ -88,7 +88,7 @@ void t_script_sequence::execute(t_script_context_hero const&             context
 	}
 }
 
-void t_script_sequence::execute(t_script_context_town const&             context,
+void t_script_sequence::execute(t_script_context_town const&                      context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	int count = get_subaction_count();
@@ -108,7 +108,7 @@ void t_script_sequence::execute(t_script_context_town const&             context
 	}
 }
 
-void t_script_sequence::execute(t_script_context_object const&           context,
+void t_script_sequence::execute(t_script_context_object const&                    context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	int count = get_subaction_count();
@@ -128,7 +128,7 @@ void t_script_sequence::execute(t_script_context_object const&           context
 	}
 }
 
-void t_script_sequence::execute(t_script_context_army const&             context,
+void t_script_sequence::execute(t_script_context_army const&                      context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	int count = get_subaction_count();
@@ -148,7 +148,7 @@ void t_script_sequence::execute(t_script_context_army const&             context
 	}
 }
 
-void t_script_sequence::execute(t_script_context_global const&           context,
+void t_script_sequence::execute(t_script_context_global const&                    context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	int count = get_subaction_count();

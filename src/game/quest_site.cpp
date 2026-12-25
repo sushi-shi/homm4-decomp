@@ -90,7 +90,7 @@ namespace
 }
 
 t_quest_origin_site::t_quest_origin_site(t_stationary_adventure_object const& other)
-	: t_stationary_adventure_object(other), m_completion_condition(new t_script_boolean_expression<k_expression_false>),
+	: t_stationary_adventure_object(other), m_completion_condition(new t_script_boolean_expression<k_script_boolean_false>),
 	  m_triggered_script(new t_script_action<k_script_sequence>)
 {
 	m_visited.reset();

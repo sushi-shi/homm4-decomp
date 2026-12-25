@@ -16,11 +16,10 @@
 #include "format_string.h"
 #include "handler.h"
 #include "hero.h"
-#include "hero_keyword_replacer.h"
 #include "interface_help.h"
 #include "key_event.h"
-#include "keyword_replacer.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "skill_button.h"
 #include "skill_properties.h"
@@ -416,9 +415,15 @@ void t_seminary_window::hero_selection_change(t_creature_array_window* window, i
 	choose_skill(0, m_skill_index);
 }
 
+// A button that is released again changes nothing. The first variable is not used.
+//
+// Evidence: the 2002 build builds a local of eight bytes in front of the condition. With it size and calls are those of 2002, and
+// buy_clicked, which has this function inside, keeps its variables where the game has them. The class t_skill is chosen.
 VA(0x00840720, 0x4a)
 void t_seminary_window::choose_skill(t_button* button, int index)
 {
+	t_skill skill;
+
 	if (button != 0)
 	{
 		if (!button->is_pressed())
@@ -434,8 +439,9 @@ void t_seminary_window::choose_skill(t_button* button, int index)
 //
 // Evidence: the 2002 build has two calls there. The first one returns 16 bytes, the second one takes them, and its result
 // is thrown away. Of the inline functions of that build only get_client_rect with width or height does this; width is chosen.
-// Open: the empty title in the check has another place in the frame. It gets the right one when choose_skill has one more
-// temporary of eight bytes or more, also in the branch that is dead here; 2002 has a call at +22 there that is not known.
+//
+// Evidence: not exact: the empty title in the check has another place in the frame. It gets the right one when choose_skill has one
+// more temporary of eight bytes or more, also in the branch that is dead here; 2002 has a call at +22 there that is not known.
 VA(0x00840770, 0x385)
 void t_seminary_window::buy_clicked(t_button* button)
 {

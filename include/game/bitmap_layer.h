@@ -166,28 +166,6 @@ protected:
 	t_shared_array<unsigned char> m_data;
 };
 
-class t_bitmap_layer_24;
-
-class t_paletted_16_layer : public t_paletted_layer
-{
-public:
-	t_paletted_16_layer(t_bitmap_layer_24 const& layer);
-	t_paletted_16_layer(std::string const& name, t_screen_rect const& rect, int alpha_depth,
-	                    std::vector<unsigned short> const& palette, t_bitmap_row const rows[],
-	                    t_shared_array<unsigned char>& data, t_shared_array<unsigned char>& alpha_mask);
-
-	virtual t_bitmap_layer* adjust_brightness(int brightness) const;
-	virtual t_bitmap_layer* adjust_color(int hue, int hue_amount, int saturation, int brightness) const;
-	virtual t_bitmap_layer* adjust_saturation(int saturation) const;
-	virtual t_bitmap_layer* copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const;
-
-protected:
-	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const;
-	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
-
-	std::vector<unsigned short> m_palette;
-};
-
 // As the files store it.
 class t_bitmap_layer_24 : public t_paletted_layer
 {
@@ -212,6 +190,26 @@ protected:
 	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
 
 	std::vector<t_pixel_24> m_palette;
+};
+
+class t_paletted_16_layer : public t_paletted_layer
+{
+public:
+	t_paletted_16_layer(t_bitmap_layer_24 const& layer);
+	t_paletted_16_layer(std::string const& name, t_screen_rect const& rect, int alpha_depth,
+	                    std::vector<unsigned short> const& palette, t_bitmap_row const rows[],
+	                    t_shared_array<unsigned char>& data, t_shared_array<unsigned char>& alpha_mask);
+
+	virtual t_bitmap_layer* adjust_brightness(int brightness) const;
+	virtual t_bitmap_layer* adjust_color(int hue, int hue_amount, int saturation, int brightness) const;
+	virtual t_bitmap_layer* adjust_saturation(int saturation) const;
+	virtual t_bitmap_layer* copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const;
+
+protected:
+	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const;
+	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
+
+	std::vector<unsigned short> m_palette;
 };
 
 #endif

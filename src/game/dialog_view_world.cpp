@@ -20,6 +20,7 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "key_code.h"
+#include "main_window.h"
 #include "mini_map_renderer.h"
 #include "mouse_event.h"
 #include "paint_surface.h"
@@ -31,7 +32,6 @@
 #include "text_window.h"
 #include "tile_size.h"
 #include "toggle_button.h"
-#include "windows_game.h"
 
 #include "va.h"
 
@@ -397,7 +397,6 @@ namespace
 		, m_viewport_pos(viewport_pos)
 		, m_zoom_level(k_zoom_4)
 		, m_is_dragging(false)
-		, m_drag_point(0, 0)
 	{
 		draw_map_to_buffer(t_screen_rect(t_screen_point(0, 0), t_screen_point(rect.width(), rect.height())));
 		create_icons();

@@ -3,11 +3,11 @@
 #include "toggle_button.h"
 
 #include "adventure_sounds.h"
+#include "main_window.h"
 #include "mouse_event.h"
 #include "override_input_handler.h"
 #include "sound.h"
 #include "sound_configurations.h"
-#include "windows_game.h"
 
 #include "va.h"
 

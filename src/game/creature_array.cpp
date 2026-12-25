@@ -19,9 +19,9 @@
 #include "external_string.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
-#include "hero_keyword_replacer.h"
 #include "null_grail_data_source.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "skill_type.h"
 #include "streambuf_operators.h"
 #include "terrain_type.h"
@@ -1599,7 +1599,7 @@ void add_start_creature(t_creature_array& army, t_town_type town, t_town_buildin
 		army.add(type, count, slot);
 }
 
-//VA(0x00642af0, 0x46)
+VA(0x00642af0, 0x46)
 static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count)
 {
 	for (int i = 0; i < count; i++)

@@ -5,9 +5,9 @@
 #include "basic_dialog.h"
 #include "creature_array.h"
 #include "hero.h"
-#include "hero_keyword_replacer.h"
 #include "player.h"
 
+#include "replace_keywords.h"
 #include "va.h"
 
 VA(0x00803660, 0x2f3)

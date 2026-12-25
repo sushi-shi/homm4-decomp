@@ -37,6 +37,7 @@ public:
 	bool preallocate_quadtree_nodes(int levels, t_screen_rect area);
 	bool preallocate_quadtree_nodes(t_screen_rect area);
 	void remove(t_screen_rect const& rect);
+	void verify_tree();
 
 protected:
 	void             add_rect(t_quadtree_node& node, t_screen_rect& rect);

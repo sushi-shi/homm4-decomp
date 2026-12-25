@@ -36,8 +36,28 @@ env = "HOMM4_CHT_EXE"
 option = "--cht-exe"
 image_base = 0x400000
 
+# The versions between: evidence for `homm4 mac`, which finds helper functions through a compiler that left their calls standing.
+[inputs.mac-2_2]
+name = "Mac 2.2.2 program (PowerPC)"
+optional = true
+path = "build/orig/mac-2.2/Heroes 4.pef"
+size = 8789817
+sha256 = "767959110bb5e3cc79c4fb97194a26fbdafe4174eae4ab581c7d4d8d6700a575"
+env = "HOMM4_MAC_PEF"
+option = "--mac-pef"
+
+[inputs.us-2_2]
+name = "English 2.2 executable"
+optional = true
+path = "build/orig/us-2.2/heroes4.exe"
+size = 6819840
+sha256 = "1deb844ce08a40373bf35a68cf03ac434062bd4dc5f083326bbdbf8a740370dd"
+env = "HOMM4_US22_EXE"
+option = "--us-2.2-exe"
+image_base = 0x400000
+
 # --------------------------------------------------------------- toolchain
-# scripts/create-toolchain-release.nix fetches the media and assembles one tree
+# scripts/create-toolchain-release.nix takes the archives of the releases and lays out one tree
 # for each compiler. config/units.toml chooses a compiler by its name here.
 [toolchain]
 default = "msvc6-sp5"
@@ -47,9 +67,19 @@ file = "homm3-toolchain-vc6-sp3.tar.xz"
 url = "https://github.com/sushi-shi/homm3-decomp/releases/download/toolchain-vc6-sp3/homm3-toolchain-vc6-sp3.tar.xz"
 sha256 = "9fd1b3b3df143b03a5f9f50184058b9d2edfc02d0520a71164e9d1866ed61bc9"
 
-[toolchain.media.vc6-sp5]        # archive.org item vs6sp5, 136,410,832 bytes
+[toolchain.media.vc6-sp5]
+file = "homm4-toolchain-vc6-sp5.tar.xz"
+url = "https://github.com/sushi-shi/homm4-decomp/releases/download/toolchain-vc6-sp5/homm4-toolchain-vc6-sp5.tar.xz"
+sha256 = "d68dbdcfb4d57a67ae58e192c56b46524f76fa972be3bc1550048b640e204e4c"
+
+[toolchain.media.runtime]        # Service Pack 5's
+file = "MSVCRT-6.00.8797.DLL"
+url = "https://github.com/sushi-shi/homm4-decomp/releases/download/toolchain-vc6-sp5/MSVCRT-6.00.8797.DLL"
+sha256 = "887eb5ce93edb7192ca3e9220f07f9ca0f94db02af5862ebcbdfcb852db99fd1"
+
+# The original media that the release was made from: `nix build .#toolchain-release`.
+[toolchain.original.vc6-sp5]     # Service Pack 5 as one file, 136,410,832 bytes
 file = "vs6sp5.exe"
-url = "https://archive.org/download/vs6sp5/vs6sp5.exe"
 sha256 = "10a834041223ad21181c0e87c0a90930d976498556af2e8f959a044101e6a604"
 
 # Visual C++ 6.0 SP5: the 652 objects of the game that build 8966 stamped.
@@ -89,13 +119,14 @@ probe = 8447
 # this table. scripts/create-second-toolchain.nix lays these files over the msvc6-sp3 tree of [toolchain]: the headers of both are
 # the same, apart from DirectX. CL.EXE is the same file in both.
 #     nix build .#second-toolchain -o build/second-target/toolchain
-# archive.org takes the single files out of the disc image (item 1998-10-01-visual-studio-6.0-enterprise-edition-disc-1).
-# Item 2000-01-01-visual-studio-6.0-enterprise-edition-disc-1 has build 8141, which was before the release.
+# They come from the first disc of Visual Studio 6.0 Enterprise. Another edition of that disc has build 8141, which was before the release.
 [second_toolchain]
 name = "msvc6-rtm"
 probe = 8168
 headers = "msvc6-sp3"
-folder = "https://archive.org/download/1998-10-01-visual-studio-6.0-enterprise-edition-disc-1/VSE600EUN1.ISO/VC98%2FBIN%2F"
+file = "homm4-toolchain-vc6-rtm.tar.xz"
+url = "https://github.com/sushi-shi/homm4-decomp/releases/download/toolchain-vc6-sp5/homm4-toolchain-vc6-rtm.tar.xz"
+sha256 = "5dc6897847eb48b6c96d8340bc104b5502b4eaf5ad3f5760d7b7a9144d52b522"
 
 [second_toolchain.files]
 "C1.DLL" = "ee14a2603a1339f95db2e396751f7e51b50e421731229fb2416a01f974689d80"

@@ -220,7 +220,8 @@ void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 static int get_player_total_gold_income(t_player* player, t_adventure_map& map)
 {
 	int              result = 0;
-	t_material_array income = player->get_income(map.get_day());
+	int              day = map.get_day();
+	t_material_array income = player->get_income(day);
 
 	for (int i = 0; i < k_material_count; i++)
 		result += income[i] / k_material_value[i];

@@ -16,6 +16,7 @@
 #include "idle_processor.h"
 #include "installed_expansion.h"
 #include "main_menu.h"
+#include "main_window.h"
 #include "memory_manager.h"
 #include "menu_commands.h"
 #include "mouse_window.h"
@@ -95,11 +96,11 @@ void t_gray_window::paint(t_paint_surface& surface)
 	int             skip = bitmap->get_pitch() - rect.width() * sizeof(unsigned short);
 	unsigned short* dest = bitmap->get_data_ptr();
 
-	for (int y = rect.height(); y > 0; y--)
+	for (int y = 0; y < rect.height(); y++)
 	{
-		for (int x = rect.width(); x > 0; x--)
+		for (int x = 0; x < rect.width(); x++)
 			*dest++ = color;
-		dest = t_abstract_bitmap<unsigned short>::byte_increment(dest, skip);
+		dest = bitmap->byte_increment(dest, skip);
 	}
 }
 
@@ -163,7 +164,7 @@ DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prer
 VA(0x0073ce40, 0x10ab)
 void t_game::initialize()
 {
-	t_counted_ptr<t_window> unused_window; // the original constructs it
+	t_counted_ptr<t_window> unused_window; // Dead in retail (never used): the game constructs it
 
 	set_default_configuration_key_name("SOFTWARE\\New World Computing\\Heroes of Might and Magic IV");
 	set_fast_memory_debug();

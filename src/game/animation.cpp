@@ -30,14 +30,13 @@ bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 		return false;
 
 	int version = get<unsigned short>(stream);
-	int i;
 
 	if (version > 10)
 	{
 		version = 0;
 		m_frame_delay = version;
 		m_frame_order.resize(size());
-		for (i = 0; i < size(); i++)
+		for (int i = 0; i < size(); i++)
 			m_frame_order[i] = i;
 	}
 	else
@@ -49,7 +48,7 @@ bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 		if (count == 0)
 		{
 			m_frame_order.resize(size());
-			for (i = 0; i < size(); i++)
+			for (int i = 0; i < size(); i++)
 				m_frame_order[i] = i;
 		}
 		else

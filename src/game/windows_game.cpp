@@ -11,6 +11,7 @@
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
 #include "elements_of.h"
+#include "main_window.h"
 #include "menu_commands.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"
@@ -117,6 +118,7 @@ t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
 };
 
 // Where the resources of the program keep its version.
+//
 // Evidence: the texts stand among the variables of the file, so they are arrays and no literals.
 DATA(0x00a87774)
 static char g_unicode_version_name[] = "\\StringFileInfo\\040904B0\\ProductVersion";
@@ -830,6 +832,7 @@ static t_key_code_pair k_key_codes[] = {
 };
 
 // Dead in retail (never read): what it is for is not known, nor its type.
+//
 // Evidence: a 1 stands behind the table, among the variables of the file. The name is ours.
 DATA(0x00a87910)
 static int g_unread_value = 1;

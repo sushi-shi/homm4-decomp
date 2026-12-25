@@ -20,7 +20,6 @@
 #include "format_string.h"
 #include "hero_keyword_replacer.h"
 #include "installed_expansion.h"
-#include "keyword_replacer.h"
 #include "mouse_event.h"
 #include "music.h"
 #include "object_registration.h"
@@ -28,6 +27,7 @@
 #include "popup_window.h"
 #include "random.h"
 #include "recruit_dialog.h"
+#include "replace_keywords.h"
 #include "run_combat.h"
 #include "simple_dialog.h"
 #include "sound.h"
@@ -471,9 +471,10 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 {
 	t_creature_type          type = get_creature_type();
 	t_creature_traits const& traits = get_traits(type);
-	int                      count = get_population();
-	int                      cost = traits.cost[k_gold] * count / count;
+	int                      count = m_population / k_population_unit;
+	int                      cost = traits.cost[k_gold] * count;
 
+	cost /= count;
 	cost = (cost * (100 - army.get_recruitment_discount()) + 50) / 100;
 	if (cost < 0)
 		cost = 0;

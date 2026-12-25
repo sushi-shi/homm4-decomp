@@ -12,9 +12,9 @@
 #include "combat_spell_registration.h"
 #include "external_string.h"
 #include "handler.h"
-#include "keyword_replacer.h"
 #include "mass_spell.h"
 #include "missile_type.h"
+#include "replace_keywords.h"
 #include "spell_properties.h"
 #include "va.h"
 

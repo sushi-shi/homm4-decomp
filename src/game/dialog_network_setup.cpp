@@ -15,13 +15,13 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "key_event.h"
-#include "keyword_replacer.h"
 #include "map_header.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "network_peer.h"
 #include "network_player_info.h"
 #include "new_map_options_dialog.h"
+#include "replace_keywords.h"
 #include "saved_game_header.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
@@ -188,6 +188,7 @@ inline t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned lon
 }
 
 // The host sends its setup to every player who joins, but not to itself.
+//
 // Evidence: the name is ours. Both compilers give the calls of the original with this function, not with the test in its place.
 inline bool t_network_setup::needs_setup(unsigned long id) const
 {

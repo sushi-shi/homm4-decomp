@@ -738,7 +738,7 @@ void t_new_map_dialog::create_controls()
 	title->set_center_vertical(true);
 	m_name_button->set_released_image(title);
 
-	t_screen_point title_origin = layer->get_rect().top_left(); // not used, but the debug build of 2002 constructs it here
+	t_screen_point title_origin = layer->get_rect().top_left();
 
 	m_name_button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_new_map_dialog::sort_maps), k_sort_name));
 	m_header_buttons.add(m_name_button.get());
@@ -749,16 +749,15 @@ void t_new_map_dialog::create_controls()
 	m_show_allies = false;
 	m_show_map_type = true;
 
-	t_screen_point grid_origin;
 	int            i = 0;
 	std::string    name;
 
-	grid_origin = layer->get_rect().top_left();
+	title_origin = layer->get_rect().top_left();
 	m_items.reserve(k_line_count);
 	while (i < k_line_count)
 	{
 		name = format_string("map_%d", i + 1);
-		point = m_bitmaps->find(name)->get_rect().top_left() - grid_origin;
+		point = m_bitmaps->find(name)->get_rect().top_left() - title_origin;
 
 		int name_x = point.x - m_line_rect.left;
 
